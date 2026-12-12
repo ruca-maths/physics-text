@@ -7,14 +7,14 @@ $U\subset\R\times X$ を開集合，$f\colon U\to X$ を連続とする．$f$ �
 \forall(t_0,x_0)\in U\ \exists V\ni(t_0,x_0)\text{ 近傍}\ \exists L\ \ \forall(t,x),(t,y)\in V\quad\norm{f(t,x)-f(t,y)}\le L\norm{x-y}
 \]
 が成り立つことをいう．$C^1$ 級の $f$ は局所 Lipschitz である（平均値不等式，ch03 定理~\ref{thm:03-mvi}）．
-初期値問題 $x'=f(t,x)$, $x(t_0)=x_0$ の\textbf{解}とは，区間 $I\ni t_0$ 上の $C^1$ 関数 $x$ で $(t,x(t))\in U$, $x'(t)=f(t,x(t))$ を満たすものをいう．微積分学の基本定理により，これは連続関数 $x$ が積分方程式
+初期値問題 $x'=f(t,x)$, $x(t_0)=x_0$ の\textbf{解}とは，区間 $I\ni t_0$ 上の $C^1$ 関数 $x$ で $x(t_0)=x_0$ かつ $(t,x(t))\in U$, $x'(t)=f(t,x(t))$（$t\in I$）を満たすものをいう．微積分学の基本定理により，これは連続関数 $x$ が積分方程式
 \[
 x(t)=x_0+\int_{t_0}^tf(s,x(s))\,\dd s\qquad(t\in I)
 \]
 を満たすことと同値である．
 \end{definition}
 
-\begin{theorem}[Picard--Lindelöf]\label{thm:11-picard}$R=[t_0-a,t_0+a]\times\bar B(x_0,b)\subset U$ 上で $\norm f\le M$，$\norm{f(t,x)-f(t,y)}\le L\norm{x-y}$ とする．$T=\min(a,b/M)$ とおくと，初期値問題は $[t_0-T,t_0+T]$ 上でただ一つの解をもつ．
+\begin{theorem}[Picard--Lindelöf]\label{thm:11-picard}$a,b>0$ とし，$R=[t_0-a,t_0+a]\times\bar B(x_0,b)\subset U$ 上で $\norm f\le M$，$\norm{f(t,x)-f(t,y)}\le L\norm{x-y}$ とする．$T=\min(a,b/M)$（$M=0$ なら $T=a$）とおくと，初期値問題は $[t_0-T,t_0+T]$ 上でただ一つの解をもつ．
 \end{theorem}
 \begin{proof}
 $I=[t_0-T,t_0+T]$，$\mathcal X=\{x\in C(I;X)\mid\norm{x(t)-x_0}\le b\}$ に重み付きノルム $\norm x_L\defeq\sup_{t\in I}e^{-2L|t-t_0|}\norm{x(t)}$ を入れる（上限ノルムと同値なので $\mathcal X$ は完備距離空間：ch01 例~\ref{ex:01-metrics} の議論）．
@@ -22,7 +22,7 @@ $(\Phi x)(t)=x_0+\int_{t_0}^tf(s,x(s))\dd s$ は $\norm{(\Phi x)(t)-x_0}\le M|t-
 \[
 \norm{(\Phi x)(t)-(\Phi y)(t)}\le L\int_{t_0}^te^{2L(s-t_0)}\norm{x-y}_L\,\dd s\le\tfrac12e^{2L(t-t_0)}\norm{x-y}_L,
 \]
-（$t<t_0$ も同様）なので $\norm{\Phi x-\Phi y}_L\le\frac12\norm{x-y}_L$．縮小写像の原理により $\Phi$ は唯一の不動点をもつ．どの解も（グラフが $R$ に留まるので）$\mathcal X$ に属し，不動点である．
+（$t<t_0$ も同様）なので $\norm{\Phi x-\Phi y}_L\le\frac12\norm{x-y}_L$．縮小写像の原理により $\Phi$ は唯一の不動点をもつ．逆に $x$ を $I$ 上の解とする．$s^*=\sup\{s\in[t_0,t_0+T]\st[t_0,s]\text{ 上で }\norm{x(t)-x_0}\le b\}$ とおくと，$[t_0,s^*]$ 上で $\norm{x(t)-x_0}\le M(t-t_0)$ である．$s^*<t_0+T$ ならば $M(s^*-t_0)<MT\le b$（$M=0$ なら $0<b$）なので，連続性により $s^*$ より少し先まで $\norm{x(t)-x_0}\le b$ となり $s^*$ の定義に反する．$t<t_0$ も同様で，$x$ のグラフは $R$ に留まり，$x\in\mathcal X$ は $\Phi$ の不動点である．$[t_0-T',t_0+T']$（$T'\le T$）上の解についても，$I$ をこの区間に替えた同じ議論により不動点の制限に一致する．
 \end{proof}
 
 \begin{lemma}[Gronwall]\label{lem:11-gronwall}連続な $u\ge0$ が $u(t)\le\alpha+\int_{t_0}^t\beta u(s)\,\dd s$（$t\ge t_0$, $\alpha,\beta\ge0$ 定数）を満たせば $u(t)\le\alpha e^{\beta(t-t_0)}$．
@@ -34,17 +34,17 @@ $w(t)=\alpha+\beta\int_{t_0}^tu$ とおくと $w'=\beta u\le\beta w$，$(e^{-\be
 \begin{corollary}[一意性と連続依存性]\label{cor:11-unique}$f$ が局所 Lipschitz ならば，同じ初期値をもつ二つの解は共通の定義区間上で一致する．さらに，$x,y$ がそれぞれ初期値 $x_0,y_0$ の解で，そのグラフが Lipschitz 定数 $L$ の領域にあれば $\norm{x(t)-y(t)}\le\norm{x_0-y_0}e^{L|t-t_0|}$．
 \end{corollary}
 \begin{proof}
-後半は $\norm{x(t)-y(t)}\le\norm{x_0-y_0}+L\int\norm{x-y}$ に Gronwall の補題．前半：一致する $t$ の集合は閉で，後半（局所的に適用）により開，区間は連結．
+後半は，$t\ge t_0$ では $\norm{x(t)-y(t)}\le\norm{x_0-y_0}+L\int_{t_0}^t\norm{x-y}$ に Gronwall の補題を適用する．$t<t_0$ では $\tilde x(s)=x(t_0-s)$, $\tilde y(s)=y(t_0-s)$ が $\tilde x'=-f(t_0-s,\tilde x)$（右辺の Lipschitz 定数は同じ $L$）を満たすので，$s=t_0-t>0$ について同じ評価を得る．前半：一致する $t$ の集合は閉で，後半（局所的に適用）により開，区間は連結．
 \end{proof}
 
 \begin{example}[一意性が破れる例]\label{ex:11-nonunique}
 $x'=|x|^{1/2}$, $x(0)=0$ は，$x\equiv0$ のほかに，任意の $c\ge0$ について $x(t)=\frac14(t-c)^2$ ($t\ge c$), $0$ ($t<c$) を解にもつ．右辺は $x=0$ で Lipschitz でない．
 \end{example}
 
-\begin{theorem}[Peano]\label{thm:11-peano}$X=\R^n$ で $f$ が連続ならば（Lipschitz 性を仮定せず），定理~\ref{thm:11-picard} の $[t_0-T,t_0+T]$ 上に少なくとも一つ解が存在する．
+\begin{theorem}[Peano]\label{thm:11-peano}$X=\R^n$ で $f$ が連続ならば（Lipschitz 性を仮定せず），$R\subset U$, $\norm f\le M$ のもとで定理~\ref{thm:11-picard} の $[t_0-T,t_0+T]$ 上に少なくとも一つ解が存在する．
 \end{theorem}
 \begin{proof}
-$f$ を有界連続な $\R\times\R^n$ 上の関数に延長し（$R$ の外では $x$ を $\bar B(x_0,b)$ に射影した値とする），延長した $f$ は一様連続なので，$x$ 変数について半径 $1/k$ の球上で平均をとった関数 $f_k$ は $x$ について Lipschitz で， $\sup\norm{f-f_k}\to0$, $\norm{f_k}\le M$ となるものをとる．$f_k$ の解 $x_k$（Picard--Lindelöf）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli（ch05 定理~\ref{thm:05-arzela-ascoli}）により一様収束部分列をもち，積分方程式で極限をとれば極限は $f$ の解．
+$\pi_1\colon\R\to[t_0-a,t_0+a]$ を最も近い点への射影，$\pi_2\colon\R^n\to\bar B(x_0,b)$ を最も近い点への射影（どちらも 1-Lipschitz）とし，$\tilde f(t,x)=f(\pi_1(t),\pi_2(x))$ とおくと，$\tilde f$ は $\R\times\R^n$ 上の有界連続関数で $R$ 上 $f$ に一致し，$\norm{\tilde f}\le M$．$\tilde f$ は一様連続である（コンパクト集合 $R$ 上の一様連続関数と 1-Lipschitz 写像の合成）．台が半径 $1/k$ の球に含まれる軟化子 $\rho_k\ge0$（$\int\rho_k=1$，ch08 \S\ref{sec:08-10}）で $x$ 変数について畳み込んだ $f_k(t,x)=\int\tilde f(t,x-y)\rho_k(y)\,\dd y$ は，$D_xf_k=\int\tilde f(t,x-y)\,D\rho_k(y)\,\dd y$ が有界なので $x$ について Lipschitz であり，一様連続性から $\sup\norm{\tilde f-f_k}\to0$，また $\norm{f_k}\le M$．$f_k$ の解 $x_k$（Picard--Lindelöf）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli（ch05 定理~\ref{thm:05-arzela-ascoli}）により一様収束部分列をもち，積分方程式で極限をとれば極限は $\tilde f$ の解であり，そのグラフは $R$ に留まる（$\norm{x(t)-x_0}\le M|t-t_0|\le b$）ので $f$ の解である．
 \end{proof}
 
 \subsection*{\S\ref{sec:11-1} の演習}

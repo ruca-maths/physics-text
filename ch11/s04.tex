@@ -8,21 +8,21 @@
 \begin{theorem}[流れの基本性質]\label{thm:11-flow}$\mathcal D$ は開集合で，$\varphi$ は $\mathcal D$ 上連続（$F\in C^k$ なら $C^k$）．$(s,x)\in\mathcal D$, $(t,\varphi_s(x))\in\mathcal D$ ならば $(t+s,x)\in\mathcal D$ で $\varphi_{t+s}(x)=\varphi_t(\varphi_s(x))$（\textbf{群の性質}）．特に $F$ が完備ならば $t\mapsto\varphi_t$ は $\R$ から $U$ の同相写像（$C^k$ 微分同相）の群への準同型である．$F$ がコンパクト台をもてば完備である．
 \end{theorem}
 \begin{proof}
-開性と滑らかさは定理~\ref{thm:11-smooth-dependence}．群の性質：$t\mapsto\varphi_{t+s}(x)$ と $t\mapsto\varphi_t(\varphi_s(x))$ はともに初期値 $\varphi_s(x)$ の解なので一意性．$\varphi_{-t}$ が逆写像．コンパクト台なら $F$ は有界（線形増大）なので系~\ref{cor:11-global}．
+開性と滑らかさは定理~\ref{thm:11-smooth-dependence}（$F$ が局所 Lipschitz なだけのときは，その証明の (i) により $\mathcal D$ は開で $\varphi$ は連続）．群の性質：$y(t)=\varphi_t(\varphi_s(x))$ の最大解の定義区間を $J$ とすると，$\tau\mapsto y(\tau-s)$（$\tau\in s+J$）は $\tau=s$ で $\varphi_s(x)$ を通る解であり，$\tau\mapsto\varphi_\tau(x)$ も同じ点を通る解なので，最大解の一意性（定理~\ref{thm:11-maximal}）により $s+J\subset(T_-(x),T_+(x))$ で両者は一致する．よって $(t+s,x)\in\mathcal D$ で $\varphi_{t+s}(x)=\varphi_t(\varphi_s(x))$．$\varphi_{-t}$ が逆写像．コンパクト台の場合：$K=\supp F\subset U$ は $\R^n\setminus U$ から正の距離にあるので，$F$ を $U$ の外で $0$ と延長したものは $\R^n$ 上で局所 Lipschitz かつ有界であり，系~\ref{cor:11-global} によりその解は $\R$ 全体で定義される．$F(x)=0$ なら解は定数であり，$F(x)\ne0$ なら一意性により解は零点（平衡点）に到達しないので $\{F\ne0\}\subset U$ に留まる．どちらの場合も解は $U$ 内の解なので $\mathcal D=\R\times U$．
 \end{proof}
 
 \begin{theorem}[線形系]\label{thm:11-linear}(1) $A\in M_n(\K)$ について $x'=Ax$, $x(0)=x_0$ の解は $x(t)=e^{tA}x_0$（ch02 定理~\ref{thm:02-exp}）．
-(2)（Duhamel の公式）$x'=Ax+g(t)$ の解は $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}g(s)\,\dd s$．
-(3)（Liouville）連続な $A(t)$ について $X'=A(t)X$, $X(t_0)=I$ の解（\textbf{基本行列}）は可逆で，$\det X(t)=\exp\int_{t_0}^t\tr A(s)\,\dd s$．
+(2)（Duhamel の公式）$g$ が $0$ を含む区間上で連続ならば，$x'=Ax+g(t)$, $x(0)=x_0$ の解は $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}g(s)\,\dd s$．
+(3)（Liouville）開区間 $I\ni t_0$ 上で連続な $A(t)$ について $X'=A(t)X$, $X(t_0)=I$ の解（\textbf{基本行列}）は可逆で，$\det X(t)=\exp\int_{t_0}^t\tr A(s)\,\dd s$．
 \end{theorem}
 \begin{proof}
-(1) ch02 定理~\ref{thm:02-exp}(3) と一意性．(2) 右辺を微分する（積分記号下の微分，ch03 定理~\ref{thm:03-leibniz}）．(3) $X(t+h)=(I+hA(t)+o(h))X(t)$ と $\det(I+hB)=1+h\tr B+O(h^2)$（行列式の多重線形性による展開）から $\frac{\dd}{\dd t}\det X=\tr A(t)\det X$．
+(1) ch02 定理~\ref{thm:02-exp}(3) と一意性．(2) 右辺を微分する（積分区間も変数に依存する積分記号下の微分，ch03 系~\ref{cor:03-leibniz-limits}）と方程式を満たし，$t=0$ で $x_0$．一意性（系~\ref{cor:11-unique}）．(3) 右辺は $X$ について線形なので，系~\ref{cor:11-global} の証明と同様に解は $I$ 全体で定義される．$\det$ は行について多重線形なので，積の微分法から $\frac{\dd}{\dd t}\det X=\sum_i\det X^{(i)}$（$X^{(i)}$ は $X$ の第 $i$ 行をその導関数に替えた行列）．$X'=AX$ から第 $i$ 行の導関数は $\sum_ja_{ij}(t)\times$（$X$ の第 $j$ 行）であり，$j\ne i$ の寄与は等しい 2 行をもつ行列式で $0$ なので $\det X^{(i)}=a_{ii}(t)\det X$．よって $\frac{\dd}{\dd t}\det X=\tr A(t)\det X$, $\det X(t_0)=1$ から $\det X(t)=\exp\int_{t_0}^t\tr A$，特に $X(t)$ は可逆である．
 \end{proof}
 
 \begin{proposition}[指数関数の評価]\label{prop:11-exp-bound}$A$ のすべての固有値の実部が $<-\alpha$ ならば，定数 $C$ があって $\norm{e^{tA}}\le Ce^{-\alpha t}$ ($t\ge0$)．
 \end{proposition}
 \begin{proof}
-Jordan 標準形（ch02 定理~\ref{thm:02-jordan}）$A=P(D+N)P^{-1}$ について $e^{tA}=Pe^{tD}e^{tN}P^{-1}$, $e^{tN}$ は $t$ の多項式．$e^{t\lambda}t^k\le C_ke^{-\alpha t}$（$\Re\lambda<-\alpha$）．
+Jordan 標準形（ch02 定理~\ref{thm:02-jordan}）$A=P(D+N)P^{-1}$ について $e^{tA}=Pe^{tD}e^{tN}P^{-1}$, $e^{tN}$ は $t$ の多項式．$|e^{t\lambda}|t^k\le C_ke^{-\alpha t}$（$t\ge0$, $\Re\lambda<-\alpha$）．
 \end{proof}
 
 \begin{proposition}[平面線形系の分類]\label{prop:11-planar}
@@ -35,5 +35,5 @@ $A\in M_2(\R)$, $\det A\ne0$ とし，$x'=Ax$ の原点の振る舞いを考え�
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-固有値 $\lambda_{1,2}$ は $\lambda^2-(\tr A)\lambda+\det A=0$ の根で，$\lambda_1\lambda_2=\det A$, $\lambda_1+\lambda_2=\tr A$．(1) 実根で積が負．(2)(3) 実根なら同符号で和の符号，複素根なら実部 $\tr A/2$．命題~\ref{prop:11-exp-bound} と定理~\ref{thm:11-instability}（線形の場合）．(4) $A^2=(\tr A)A-(\det A)I=-\omega^2I$ から $e^{tA}=\cos(\omega t)I+\omega^{-1}\sin(\omega t)A$（演習~\ref{ex:11-rotation} と同じ計算）で周期 $2\pi/\omega$．
+固有値 $\lambda_{1,2}$ は $\lambda^2-(\tr A)\lambda+\det A=0$ の根で，$\lambda_1\lambda_2=\det A$, $\lambda_1+\lambda_2=\tr A$．(1) 実根で積が負．(2)(3) 実根なら同符号で和の符号，複素根なら実部 $\tr A/2$．命題~\ref{prop:11-exp-bound} と，後の \S\ref{sec:11-5} の定理~\ref{thm:11-instability}（線形の場合）．(4) $A^2=(\tr A)A-(\det A)I=-\omega^2I$ から $e^{tA}=\cos(\omega t)I+\omega^{-1}\sin(\omega t)A$（演習~\ref{ex:11-rotation} と同じ計算）で周期 $2\pi/\omega$．
 \end{proof}

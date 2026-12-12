@@ -5,20 +5,20 @@
 $F(x_*)=0$ となる $x_*$ を\textbf{平衡点}という．$x_*$ が \textbf{Lyapunov 安定}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ があって $\norm{x-x_*}<\delta$ ならば $t\ge0$ で $\varphi_t(x)$ が定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ となることをいう．さらに $\varphi_t(x)\to x_*$（$t\to\infty$）が近傍の点で成り立つとき\textbf{漸近安定}という．
 \end{definition}
 
-\begin{theorem}[Lyapunov の安定性定理]\label{thm:11-lyapunov}$V$ を $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$ ($x\ne x_*$) とする．
+\begin{theorem}[Lyapunov の安定性定理]\label{thm:11-lyapunov}$x_*$ を平衡点（$F(x_*)=0$）とし，$V$ を $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$ ($x\ne x_*$) とする．
 (1) $\dot V\defeq\nabla V\cdot F\le0$ on $N$ ならば $x_*$ は Lyapunov 安定．
 (2) $\dot V<0$ on $N\setminus\{x_*\}$ ならば漸近安定．
 \end{theorem}
 \begin{proof}
-(1) $\bar B(x_*,\varepsilon)\subset N$ とし，$m=\min_{\norm{x-x_*}=\varepsilon}V>0$．$V$ の連続性から $\norm{x-x_*}<\delta\Rightarrow V(x)<m$．$\frac{\dd}{\dd t}V(\varphi_t(x))=\dot V\le0$ なので軌道は球面 $\norm{\cdot-x_*}=\varepsilon$ に達せず，コンパクト集合 $\bar B(x_*,\varepsilon)$ に留まるので定理~\ref{thm:11-maximal} により $t\ge0$ 全体で定義される．
-(2) $V(\varphi_t(x))$ は単調減少で極限 $c\ge0$ をもつ．$c>0$ なら軌道は $\{V\ge c\}\cap\bar B(x_*,\varepsilon)$（$x_*$ を含まないコンパクト集合）に留まり，そこで $\dot V\le-\eta<0$ なので $V\to-\infty$ となり矛盾．$c=0$ と $V$ の正値性・連続性から $\varphi_t(x)\to x_*$．
+(1) 十分小さい $\varepsilon>0$ について（$\bar B(x_*,\varepsilon)\subset N$ となるものについて示せば十分），$m=\min_{\norm{x-x_*}=\varepsilon}V>0$．$V$ の連続性から $\norm{x-x_*}<\delta\Rightarrow V(x)<m$．$\frac{\dd}{\dd t}V(\varphi_t(x))=\dot V\le0$ なので軌道は球面 $\norm{\cdot-x_*}=\varepsilon$ に達せず，コンパクト集合 $\bar B(x_*,\varepsilon)$ に留まるので定理~\ref{thm:11-maximal} により $t\ge0$ 全体で定義される．
+(2) $V(\varphi_t(x))$ は単調減少で極限 $c\ge0$ をもつ．$c>0$ なら軌道は $\{V\ge c\}\cap\bar B(x_*,\varepsilon)$（$x_*$ を含まないコンパクト集合）に留まり，そこで $\dot V\le-\eta<0$ なので $V\to-\infty$ となり矛盾．$c=0$ のとき，$\varphi_t(x)\not\to x_*$ ならば $\norm{\varphi_{t_k}(x)-x_*}\ge\eta>0$, $t_k\to\infty$ となる列があり，コンパクト集合 $\bar B(x_*,\varepsilon)$ の中で収束部分列の極限 $y\ne x_*$ をもつが，連続性から $V(y)=c=0$ となって $V$ の正値性に反する．よって $\varphi_t(x)\to x_*$．
 \end{proof}
 
 \begin{theorem}[線形化による安定性]\label{thm:11-linearization}$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ のすべての固有値の実部が負ならば，$x_*$ は漸近安定であり，近傍の解は指数的に $x_*$ に近づく．
 \end{theorem}
 \begin{proof}
 $x_*=0$ とする．命題~\ref{prop:11-exp-bound} により $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\dd s$ は収束し，正定値対称で $A^{\mathsf T}Q+QA=-I$（被積分関数の $s$ 微分を積分）．$V(x)=x\cdot Qx$ とおくと $F(x)=Ax+r(x)$, $\norm{r(x)}=o(\norm x)$ について
-$\dot V=2Qx\cdot(Ax+r(x))=-\norm x^2+2Qx\cdot r(x)\le-\frac12\norm x^2$（$\norm x$ が小さいとき）．$V\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$，$V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$．定理~\ref{thm:11-lyapunov} と合わせる．
+$\dot V=2Qx\cdot(Ax+r(x))=-\norm x^2+2Qx\cdot r(x)\le-\frac12\norm x^2$（$\norm x$ が小さいとき）．$V\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$，$V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$．$Q$ は正定値なので最小固有値 $q>0$ について $q\norm x^2\le V(x)$ であり，$\norm{\varphi_t(x)}\le(V(x)/q)^{1/2}e^{-t/(4\norm Q)}$ と指数的に減衰する．定理~\ref{thm:11-lyapunov} と合わせる．
 \end{proof}
 
 \begin{theorem}[線形化による不安定性]\label{thm:11-instability}
@@ -57,7 +57,7 @@ $x_0=(y,0)$（$y\in E_1$, $y\ne0$, $\|y\|$ は任意に小さい）とすると 
 $\varphi_t(x)$（$t\ge0$）がコンパクト集合 $K\subset U$ に含まれるならば，$\omega(x)$ は空でないコンパクトな不変集合で，$\operatorname{dist}(\varphi_t(x),\omega(x))\to0$（$t\to\infty$）．
 \end{lemma}
 \begin{proof}
-$\omega(x)=\bigcap_{T}\overline{\{\varphi_t(x)\st t\ge T\}}$ はコンパクト集合の減少族の共通部分で空でない（有限交叉性）コンパクト集合．$y=\lim\varphi_{t_k}(x)$, $s\in\R$ とする．$\varphi_{t_k+s}(x)\in K$（$k$ 大）の部分列が $z\in K$ に収束するとすると，流れの連続性（定理~\ref{thm:11-flow}）から $\varphi_{-s}(z)=\lim\varphi_{t_k}(x)=y$，すなわち $\varphi_s(y)=z\in\omega(x)$．距離の収束：そうでなければ $\operatorname{dist}(\varphi_{t_k}(x),\omega(x))\ge\varepsilon$ の列があり，その収束部分列の極限は $\omega(x)$ に属して矛盾．
+$\omega(x)=\bigcap_{T}\overline{\{\varphi_t(x)\st t\ge T\}}$ はコンパクト集合の減少族の共通部分で空でない（有限交叉性）コンパクト集合．不変性：$y=\lim\varphi_{t_k}(x)\in\omega(x)$（$t_k\to\infty$）とし，$y$ の最大解の定義区間を $J$ とする．$s\in J$ ならば $(s,y)\in\mathcal D$ で $\mathcal D$ は開なので，$k$ が大きければ $(s,\varphi_{t_k}(x))\in\mathcal D$ であり，流れの連続性と群の性質（定理~\ref{thm:11-flow}）から $\varphi_s(y)=\lim\varphi_s(\varphi_{t_k}(x))=\lim\varphi_{t_k+s}(x)\in\omega(x)$．よって $y$ の軌道は $J$ 上でコンパクト集合 $\omega(x)\subset K$ に留まり，定理~\ref{thm:11-maximal} により $J=\R$．すなわち $\varphi_s(y)\in\omega(x)$ がすべての $s\in\R$ で成り立つ．距離の収束：そうでなければ $\operatorname{dist}(\varphi_{t_k}(x),\omega(x))\ge\varepsilon$ の列があり，その収束部分列の極限は $\omega(x)$ に属して矛盾．
 \end{proof}
 
 \begin{theorem}[LaSalle の不変原理]\label{thm:11-lasalle}
@@ -68,13 +68,13 @@ $x\in K$ について $V(\varphi_t(x))$ は単調非増加で下に有界（$K$ 
 \end{proof}
 
 \begin{example}[減衰振り子の漸近安定性]
-$\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$），$V=\frac12v^2+1-\cos\theta$ について $\dot V=-\gamma v^2$．$K=\{V\le c\}\cap\{|\theta|\le\pi\}$（$c<2$）は正の不変なコンパクト集合で，$E=\{v=0\}\cap K$．不変集合では $v\equiv0$ なので $\dot v=-\sin\theta=0$，$M=\{(0,0)\}$．したがって原点は漸近安定（線形化を用いない証明）．
+$\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$），$V=\frac12v^2+1-\cos\theta$ について $\dot V=-\gamma v^2$．$K=\{V\le c\}\cap\{|\theta|\le\pi\}$（$0<c<2$）は正の不変なコンパクト集合で，$E=\{v=0\}\cap K$．不変集合では $v\equiv0$ なので $\dot v=-\sin\theta=0$，$M=\{(0,0)\}$．よって $K$ の点から出る軌道は原点に収束し，定理~\ref{thm:11-lyapunov}(1)（$V$ は原点の近傍で原点以外正）による Lyapunov 安定性と合わせて，原点は漸近安定である（線形化を用いない証明）．
 \end{example}
 
 \subsection*{\S\ref{sec:11-5} の演習}
 
 \begin{exercise}\label{ex:11-s6-lotka}
-Lotka--Volterra 方程式 $x'=x(a-by)$, $y'=y(-c+dx)$（$a,b,c,d>0$）について $V=dx-c\log x+by-a\log y$ が保存量であることを示し，平衡点 $(c/d,a/b)$ が Lyapunov 安定であることを示せ．
+状態空間 $\{x>0,\ y>0\}$ 上の Lotka--Volterra 方程式 $x'=x(a-by)$, $y'=y(-c+dx)$（$a,b,c,d>0$）について $V=dx-c\log x+by-a\log y$ が保存量であることを示し，平衡点 $(c/d,a/b)$ が Lyapunov 安定であることを示せ．
 \end{exercise}
 \begin{solution}
 $\dot V=(d-c/x)x(a-by)+(b-a/y)y(-c+dx)=0$．$V$ は $(c/d,a/b)$ で狭義の極小をとる（各変数について凸）ので $V-V(c/d,a/b)$ に定理~\ref{thm:11-lyapunov}(1)．

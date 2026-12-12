@@ -3,14 +3,14 @@
 \begin{theorem}[最大解]\label{thm:11-maximal}$f$ が $U$ 上で局所 Lipschitz ならば，各 $(t_0,x_0)\in U$ に対し，解 $x\colon(T_-,T_+)\to X$ で，他のすべての解はその制限であるもの（\textbf{最大解}）がただ一つ存在する．$X=\R^n$ で $T_+<\infty$ ならば，任意のコンパクト集合 $K\subset U$ について，$T_+$ に十分近い $t$ で $(t,x(t))\notin K$ となる．
 \end{theorem}
 \begin{proof}
-すべての解の定義区間の和の上で，解は一意性（系~\ref{cor:11-unique}）により矛盾なく貼り合わされる．
-後半：$(t_k,x(t_k))\in K$, $t_k\uparrow T_+$ となる列があるとする．$K$ のコンパクト性により，$K$ の $\delta$-近傍 $K_\delta\subset U$（閉包がコンパクト）上で $\norm f\le M$, Lipschitz 定数 $L$ をとれる（局所 Lipschitz 性と有限被覆）．定理~\ref{thm:11-picard} を $(t_k,x(t_k))$ を中心とする幅 $a=\delta/2$, 半径 $b=\delta/2$ の矩形に適用すると，解は $t_k+\min(\delta/2,\delta/(2M))$ まで延長でき，$t_k$ が $T_+$ に十分近ければ $T_+$ を超えて矛盾．
+すべての解の定義区間の和の上で，解は一意性（系~\ref{cor:11-unique}）により矛盾なく貼り合わされる．こうして得た解の定義区間は開区間である：右端 $T_+$ を含めば $(T_+,x(T_+))\in U$ を初期値として定理~\ref{thm:11-picard} を適用し，さらに右へ延長できて矛盾する（左端も同様）．
+後半：$(t_k,x(t_k))\in K$, $t_k\uparrow T_+$ となる列があるとする．各 $p\in K$ に，$f$ が有界で Lipschitz（定数 $L_p$）となる近傍 $V_p$ と，$p$ を中心とする幅・半径 $2r_p$ の矩形が $V_p$ に含まれる $r_p>0$ をとる．$K$ はコンパクトなので，有限個の $p_1,\dots,p_m$ について幅・半径 $r_{p_i}$ の矩形で覆われる．$\delta=\min_ir_{p_i}$ とおくと，$(t,x)\in K$ を中心とする幅・半径 $\delta$ の矩形は，$(t,x)$ を含む矩形の中心 $p_i$ を中心とする幅・半径 $2r_{p_i}$ の矩形，したがって $V_{p_i}$ に含まれる．よってこれらの矩形上で $\norm f\le M$（$M=\max_i\sup_{V_{p_i}}\norm f$），Lipschitz 定数 $L=\max_iL_{p_i}$ が成り立つ．定理~\ref{thm:11-picard} を $(t_k,x(t_k))$ を中心とする幅 $a=\delta$, 半径 $b=\delta$ の矩形に適用すると，解は $t_k+\min(\delta,\delta/M)$（$M=0$ なら $t_k+\delta$）まで延長でき，$t_k$ が $T_+$ に十分近ければ $T_+$ を超えて矛盾．$T_->-\infty$ の場合も同様．
 \end{proof}
 
-\begin{corollary}[大域解の判定]\label{cor:11-global}$U=\R\times\R^n$, $f$ 局所 Lipschitz で $\norm{f(t,x)}\le\alpha(t)+\beta(t)\norm x$（$\alpha,\beta$ 連続）ならば，最大解は $\R$ 全体で定義される．
+\begin{corollary}[大域解の判定]\label{cor:11-global}$U=\R\times\R^n$, $f$ 局所 Lipschitz で $\norm{f(t,x)}\le\alpha(t)+\beta(t)\norm x$（$\alpha,\beta\ge0$ 連続）ならば，最大解は $\R$ 全体で定義される．
 \end{corollary}
 \begin{proof}
-有界区間 $[t_0,T]$ 上で $\norm{x(t)}\le\norm{x_0}+\int(\alpha+\beta\norm x)$ に Gronwall の補題を適用すると $x$ は有界，定理~\ref{thm:11-maximal} により $T_+>T$．
+$T_+<\infty$ と仮定する．$A=\max_{[t_0,T_+]}\alpha$, $B=\max_{[t_0,T_+]}\beta$ とおくと，$t\in[t_0,T_+)$ について $\norm{x(t)}\le\norm{x_0}+\int_{t_0}^t(\alpha+\beta\norm x)\le\norm{x_0}+A(T_+-t_0)+\int_{t_0}^tB\norm{x(s)}\,\dd s$ なので，Gronwall の補題（を $[t_0,t]$ に適用したもの）により $\norm{x(t)}\le(\norm{x_0}+A(T_+-t_0))e^{B(T_+-t_0)}$．したがって $(t,x(t))$ はコンパクト集合 $[t_0,T_+]\times\bar B(0,\rho)$（$\rho$ は右辺）に留まり，定理~\ref{thm:11-maximal} に反する．$T_-=-\infty$ も時間反転 $t\mapsto t_0-(t-t_0)$ で同様．
 \end{proof}
 
 \begin{example}[有限時間爆発]\label{ex:11-blowup}
