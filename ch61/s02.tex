@@ -1,0 +1,42 @@
+\section{球面調和関数と $L^2(S^2)$ の分解}\label{sec:61-2}
+
+$\mathcal P_l$ を $\R^3$ 上の $l$ 次の複素係数同次多項式の空間，$\mathcal H_l\defeq\{p\in\mathcal P_l\st\Delta p=0\}$ を\textbf{調和同次多項式}の空間とする．
+
+\begin{lemma}[Fischer 分解]\label{lem:61-fischer}
+$\mathcal P_l=\mathcal H_l\oplus|x|^2\mathcal P_{l-2}$（$\mathcal P_{-1}=\mathcal P_{-2}\defeq0$）．特に $\dim\mathcal H_l=2l+1$．
+\end{lemma}
+\begin{proof}
+$\mathcal P_l$ 上の内積 $\ip pq_F\defeq\overline{p}(\partial)q$（$p(x)=\sum a_\alpha x^\alpha$ について $\bar p(\partial)=\sum\bar a_\alpha\partial^\alpha$）を考えると，単項式は直交し $\ip{x^\alpha}{x^\alpha}_F=\alpha!>0$ なので正定値である．$r\in\mathcal P_{l-2}$, $q\in\mathcal P_l$ について
+\[
+\ip{|x|^2r}q_F=\bar r(\partial)\Delta q=\ip r{\Delta q}_F
+\]
+（$|x|^2$ に対応する微分作用素は $\Delta$）．よって $(|x|^2\mathcal P_{l-2})^\perp=\{q\st\Delta q\perp\mathcal P_{l-2}\}=\{q\st\Delta q=0\}=\mathcal H_l$．$\dim\mathcal P_l=\binom{l+2}2$ なので $\dim\mathcal H_l=\binom{l+2}2-\binom l2=2l+1$．
+\end{proof}
+
+\begin{theorem}[球面調和関数による分解]\label{thm:61-spherical}
+$\mathcal Y_l\defeq\{p|_{S^2}\st p\in\mathcal H_l\}$（\textbf{$l$ 次の球面調和関数}の空間）について次が成り立つ．
+\begin{enumerate}
+\item $\dim\mathcal Y_l=2l+1$ で，$l\ne l'$ ならば $\mathcal Y_l\perp\mathcal Y_{l'}$（$L^2(S^2)$ で）．
+\item $L^2(S^2)=\widehat{\bigoplus}_{l=0}^\infty\mathcal Y_l$．
+\item 球面 Laplacian $\Delta_{S^2}$ について $\Delta_{S^2}Y=-l(l+1)Y$（$Y\in\mathcal Y_l$）．
+\item $\mathcal Y_l$ は回転 $(R\cdot Y)(\omega)=Y(R^{-1}\omega)$ のもとで不変で，$\SO(3)$ の既約表現 $D^l$ と同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 同次多項式は $S^2$ 上の値で決まるので制限は単射．$f\in\mathcal H_l$, $g\in\mathcal H_{l'}$ について，単位球 $B$ 上の Green の公式と $\partial_rg=l'g$（$S^2$ 上，Euler の同次関数定理）から
+\[
+0=\int_B(\bar f\Delta g-g\Delta\bar f)\dd x=\int_{S^2}(\bar f\partial_rg-g\partial_r\bar f)\dd\omega=(l'-l)\int_{S^2}\bar fg\,\dd\omega .
+\]
+(2) Fischer 分解を繰り返すと $\mathcal P_l=\mathcal H_l\oplus|x|^2\mathcal H_{l-2}\oplus|x|^4\mathcal H_{l-4}\oplus\cdots$ で，$S^2$ 上 $|x|=1$ なので，多項式の $S^2$ への制限はすべて $\bigoplus_{l'\le l}\mathcal Y_{l'}$ に属する．多項式の制限は $C(S^2)$ で一様に稠密（Stone--Weierstrass の定理）で，$C(S^2)$ は $L^2(S^2)$ で稠密．
+(3) 極座標で $\Delta=\partial_r^2+\frac2r\partial_r+\frac1{r^2}\Delta_{S^2}$．$p=r^lY\in\mathcal H_l$ に適用すると $0=r^{l-2}(l(l-1)+2l+\Delta_{S^2})Y$．
+(4) $\Delta$ は回転と可換なので $\mathcal H_l$ は不変．$L_3=-\ii\partial_\phi$ について，$(x_1+\ii x_2)^a(x_1-\ii x_2)^bx_3^c$（$a+b+c=l$）は固有値 $a-b$ の固有ベクトルで，これらは $\mathcal P_l$ の基底をなす．よって $\mathcal H_l$ の $L_3$ の固有値は $|m|\le l$ の整数で，$m=l$ の固有空間は $\mathcal P_l$ においても 1 次元 $\C(x_1+\ii x_2)^l$ であり，$(x_1+\ii x_2)^l$ は調和である（$\Delta=4\partial_z\partial_{\bar z}+\partial_3^2$，$z=x_1+\ii x_2$）．$\mathcal H_l$ を既約表現 $D^{j}$ の直和に分解すると（ch23 定理~\ref{thm:23-su2}），$D^j$ は $L_3$ の固有値 $j$ をもつので $j\le l$ で，$j=l$ の成分はちょうど一つ．$\dim D^l=2l+1=\dim\mathcal H_l$ から $\mathcal H_l\cong D^l$．
+\end{proof}
+
+\begin{corollary}[軌道角運動量の固有値]\label{cor:61-orbital}
+$L^2(\R^3)=\widehat\bigoplus_lL^2((0,\infty),r^2\dd r)\otimes\mathcal Y_l$ で，$\boldsymbol L^2$ は第 $l$ 成分上で $l(l+1)$ として作用する．軌道角運動量の大きさは整数 $l$ に限られ，半整数は現れない．
+\end{corollary}
+\begin{proof}
+極座標 $L^2(\R^3)\cong L^2((0,\infty),r^2\dd r)\otimes L^2(S^2)$ と定理~\ref{thm:61-spherical}．$\boldsymbol L$ は角度変数にのみ作用し，(4) により $\mathcal Y_l$ 上で $D^l$ の生成子であるから，$\boldsymbol L^2=l(l+1)$（ch23 命題~\ref{prop:23-casimir}）．
+\end{proof}
+
+これにより ch59 命題~\ref{prop:59-partial-wave} の部分波分解の角度部分が証明された（$-\Delta_{S^2}=\boldsymbol L^2$ は $\mathcal Y_l$ 上で両者が $l(l+1)$ となることから従う）．

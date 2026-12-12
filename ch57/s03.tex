@@ -1,0 +1,54 @@
+\section{Stone--von Neumann の一意性定理}\label{sec:57-3}
+
+\begin{definition}[Schrödinger 表現]\label{def:57-schrodinger-rep}
+$L^2(\R)$ 上で $(U_S(a)\psi)(x)\defeq\psi(x+a)$, $(V_S(b)\psi)(x)\defeq e^{\ii bx}\psi(x)$ とする．$(U_S(a)V_S(b)\psi)(x)=e^{\ii b(x+a)}\psi(x+a)=e^{\ii ab}(V_S(b)U_S(a)\psi)(x)$ なので Weyl の関係式を満たす．これを \textbf{Schrödinger 表現}といい，対応する Weyl 系を $W_S$ と書く．生成子は $P=-\ii\frac{\dd}{\dd x}$, $Q=x$ である（\S\ref{sec:57-4}）．
+\end{definition}
+
+\begin{proposition}[Schrödinger 表現の既約性]\label{prop:57-irreducible}
+$L^2(\R)$ の閉部分空間 $M$ がすべての $U_S(a)$, $V_S(b)$ で不変ならば，$M=0$ または $M=L^2(\R)$．
+\end{proposition}
+\begin{proof}
+$M$ への直交射影 $E$ はすべての $U_S(a),V_S(b)$ と可換である（$M$ と $M^\perp$ がともに不変なので）．$V_S(b)=e^{\ii bQ}$ のスペクトル射影は $V_S(\cdot)$ の生成する von Neumann 環に属する（ch16 定理~\ref{thm:16-bicommutant} と Stone の定理）ので，$E$ はすべての $M_{\mathbf 1_\Delta}$（Borel 集合 $\Delta$ の特性関数による乗法）と可換である．$h_n\defeq E\mathbf 1_{[-n,n]}\in L^2$ とおくと，$[-n,n]$ に台をもつ有界可測関数 $f$ について，$f$ は単関数の一様極限なので $Ef=EM_f\mathbf 1_{[-n,n]}=M_fE\mathbf 1_{[-n,n]}=fh_n$．$h_n$ は $[-n,n]$ 上で $h_{n+1}$ と一致するので，$h\defeq\lim h_n$（各点）について $E$ は $L^2$ の稠密部分空間上で $h$ の乗法で，$E$ の有界性から $h\in L^\infty$，$E=M_h$．$E^2=E=E^*$ から $h^2=h=\bar h$ a.e.，$h=\mathbf 1_S$．$E$ が平行移動 $U_S(a)$ と可換なので $\mathbf 1_S(x+a)=\mathbf 1_S(x)$ a.e.（各 $a$）で，$\int_{-n}^n|\mathbf 1_S(x+a)-\mathbf 1_S(x)|\dd x=0$ を $a\in[0,1]$ について積分し Fubini の定理を用いると，$\mathbf 1_S$ は局所的に平均値 $\int_0^1\mathbf 1_S(x+a)\dd a$ にほとんど至るところ等しく，それは $x$ の連続関数なので $\mathbf 1_S$ は a.e.\ 定数．よって $S$ は零集合か補集合が零集合で，$M=0$ または $L^2$．
+\end{proof}
+
+\begin{lemma}[von Neumann の射影]\label{lem:57-projection}
+Weyl 系 $W$ について，弱積分
+\[
+P_0\defeq\frac1{2\pi}\int_{\R^2}e^{-|z|^2/4}W(z)\,\dd^2z
+\]
+は $0$ でない直交射影で，すべての $z$ について $P_0W(z)P_0=e^{-|z|^2/4}P_0$ を満たす．
+\end{lemma}
+\begin{proof}
+$P_0$ は有界（$\norm{P_0}\le\frac1{2\pi}\int e^{-|z|^2/4}=2$）で，$W(z)^*=W(-z)$ と変数変換 $z\mapsto-z$ から $P_0^*=P_0$．
+\emph{主要な等式.} 補題~\ref{lem:57-weyl-product} を 2 回用いると $W(u)W(z)W(v)=e^{\ii[\sigma(u,z)+\sigma(u+z,v)]/2}W(u+z+v)$．変数を $w\defeq u+z+v$ に替え，$\sigma(u+z,w-u-z)=\sigma(u+z,w)$ を用いると
+\[
+P_0W(z)P_0=\frac1{4\pi^2}\int\!\!\int e^{-(|u|^2+|w-z-u|^2)/4}e^{\ii[\sigma(u,z)+\sigma(u,w)+\sigma(z,w)]/2}W(w)\,\dd^2u\,\dd^2w .
+\]
+$c\defeq w-z$ とおき $u=\frac c2+s$ と置換すると $|u|^2+|c-u|^2=2|s|^2+\frac{|c|^2}2$，また $\sigma(u,z+w)=\sigma(\frac c2,z+w)+\sigma(s,z+w)$ で，$\sigma(\frac c2,z+w)=\frac12\sigma(w-z,w+z)=\sigma(w,z)$ は外の $\sigma(z,w)$ と打ち消し合う．$\sigma(s,y)=s\cdot Jy$（$J(y_1,y_2)\defeq(y_2,-y_1)$, $|Jy|=|y|$）と Gauss 積分 $\int_{\R^2}e^{-|s|^2/2+\ii s\cdot k}\dd^2s=2\pi e^{-|k|^2/2}$（$k=\frac12J(z+w)$）から，$u$ についての積分は
+\[
+2\pi\,e^{-|w-z|^2/8-|w+z|^2/8}=2\pi\,e^{-(|w|^2+|z|^2)/4}.
+\]
+よって $P_0W(z)P_0=e^{-|z|^2/4}\cdot\frac1{2\pi}\int e^{-|w|^2/4}W(w)\dd^2w=e^{-|z|^2/4}P_0$．$z=0$ として $P_0^2=P_0$．
+\emph{$P_0\ne0$.} $W(-z)W(u)W(z)=e^{\ii\sigma(u,z)}W(u)$（補題~\ref{lem:57-weyl-product}）から $W(-z)P_0W(z)=\frac1{2\pi}\int e^{-|u|^2/4}e^{\ii\sigma(u,z)}W(u)\dd^2u$．$P_0=0$ ならば，任意の $\phi,\psi$ について連続な可積分関数 $F(u)\defeq e^{-|u|^2/4}\ip\phi{W(u)\psi}$ の Fourier 変換（$\sigma(u,z)=u\cdot Jz$）が恒等的に $0$ となり，Fourier 変換の単射性から $F\equiv0$，特に $F(0)=\ip\phi\psi=0$．これは $\Hil\ne0$ と矛盾する．
+\end{proof}
+
+\begin{theorem}[Stone--von Neumann の定理]\label{thm:57-stone-von-neumann}
+可分な Hilbert 空間 $\Hil\ne0$ 上の Weyl の関係式を満たす強連続ユニタリ群の組 $(U,V)$ について，Hilbert 空間 $\mathcal K$ とユニタリ作用素 $T\colon\Hil\to L^2(\R)\otimes\mathcal K$ が存在して
+\[
+TU(a)T^{-1}=U_S(a)\otimes\mathbf 1,\qquad TV(b)T^{-1}=V_S(b)\otimes\mathbf 1 .
+\]
+特に既約な表現は Schrödinger 表現とユニタリ同値である．$\dim\mathcal K=\dim\operatorname{Ran}P_0$（重複度）．
+\end{theorem}
+\begin{proof}
+\emph{(i) 巡回部分空間の構造.} 単位ベクトル $\Omega\in\operatorname{Ran}P_0$ について，補題~\ref{lem:57-weyl-product} と補題~\ref{lem:57-projection} から
+\[
+\ip{W(z)\Omega}{W(z')\Omega}=e^{-\ii\sigma(z,z')/2}\ip\Omega{P_0W(z'-z)P_0\Omega}=e^{-\ii\sigma(z,z')/2}e^{-|z'-z|^2/4}.
+\]
+右辺は Weyl 系によらない．特に，$\operatorname{Ran}P_0$ の直交する単位ベクトル $\Omega,\Omega'$ について $\ip{W(z)\Omega}{W(z')\Omega'}=e^{-\ii\sigma(z,z')/2}e^{-|z'-z|^2/4}\ip\Omega{\Omega'}=0$ で，$\Hil_\Omega\defeq\overline{\spn}\{W(z)\Omega\}$ と $\Hil_{\Omega'}$ は直交する $0$ でない不変閉部分空間である．Schrödinger 表現は既約（命題~\ref{prop:57-irreducible}）なので，$\operatorname{Ran}P_0^S$（補題~\ref{lem:57-projection} により $0$ でない）は 1 次元である．その単位ベクトル $\Omega_S$ をとる．
+\emph{(ii) 同値写像.} $T_\Omega\bigl(\sum_jc_jW(z_j)\Omega\bigr)\defeq\sum_jc_jW_S(z_j)\Omega_S$ は (i) により内積を保ち，well-defined で等長である（ノルムが $0$ のものは $0$ に写る）．$\Hil_\Omega$ から $\overline{\spn}\{W_S(z)\Omega_S\}$ への等長作用素に延長され，後者は $W_S$ 不変な $0$ でない閉部分空間なので既約性から $L^2(\R)$ 全体である．$T_\Omega W(z)=W_S(z)T_\Omega$ は生成元の上で明らか．
+\emph{(iii) 直交分解.} $\{\Omega_k\}$ を $\operatorname{Ran}P_0$ の正規直交基底とすると，$\ip{W(z)\Omega_k}{W(z')\Omega_l}=e^{-\ii\sigma(z,z')/2}e^{-|z'-z|^2/4}\ip{\Omega_k}{\Omega_l}=0$（$k\ne l$）なので $\Hil_{\Omega_k}$ は互いに直交する．$M\defeq(\bigoplus_k\Hil_{\Omega_k})^\perp$ は $W$ 不変な閉部分空間で，$M$ への射影 $E_M$ は $W(z)$ と，したがって $P_0$ と可換である．$M\ne0$ ならば $W|_M$ は Weyl 系で，補題~\ref{lem:57-projection} から $P_0E_M\ne0$ となるが，$\operatorname{Ran}P_0\subset\bigoplus_k\Hil_{\Omega_k}\perp M$ から $P_0E_M=0$ で矛盾．よって $\Hil=\bigoplus_k\Hil_{\Omega_k}$．$\mathcal K\defeq\ell^2(\{k\})$ とし $T\defeq\bigoplus_kT_{\Omega_k}$ とすればよい．既約な表現では直交分解の項が一つしかないので $\dim\operatorname{Ran}P_0=1$，$T=T_{\Omega_1}$ である．
+\end{proof}
+
+\begin{remark}
+$n$ 自由度（$\R^{2n}$ 上の Weyl 系 $U(a)V(b)=e^{\ii a\cdot b}V(b)U(a)$, $a,b\in\R^n$）でも，$P_0\defeq(2\pi)^{-n}\int e^{-|z|^2/4}W(z)\dd^{2n}z$ を用いて同じ証明が成り立つ（\RLabel{引用}\cite{Q05}, \cite{N12}）．無限自由度では類似の $P_0$ が定義できず，互いにユニタリ同値でない既約表現が非可算個存在する（ch62）．
+\end{remark}

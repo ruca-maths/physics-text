@@ -1,0 +1,43 @@
+\section{一般化された測定}\label{sec:54-7}
+
+\begin{definition}[POVM]\label{def:54-povm}
+可測空間 $(X,\mathcal B)$ 上の\textbf{正作用素値測度}（POVM）とは，写像 $E\colon\mathcal B\to\Bop(\Hil)$ で，各 $E(\Delta)\ge0$，$E(X)=\mathbf 1$，互いに素な $\Delta_n$ について $E(\bigcup\Delta_n)=\sum E(\Delta_n)$（弱収束）を満たすものをいう．状態 $\rho$ での結果の分布は $\Delta\mapsto\Tr(\rho E(\Delta))$ である．射影値測度は POVM の特別な場合である．
+\end{definition}
+
+\begin{example}[非鋭い測定]
+$\C^2$ 上で $E_\pm\defeq\frac12(\mathbf 1\pm\eta\sigma_3)$（$0<\eta<1$）は射影でない POVM で，検出効率 $\eta$ の不完全なスピン測定を表す．また，Bloch 球上の 4 つの正四面体の頂点 $n_j$ について $E_j\defeq\frac14(\mathbf 1+n_j\cdot\sigma)$ は POVM で，1 回の測定から状態 $\rho$ を復元できる情報完全な測定（SIC-POVM）である（$\sum_jn_j=0$ から $\sum E_j=\mathbf 1$）．
+\end{example}
+
+\begin{theorem}[Naimark の拡大定理（有限個の結果）]\label{thm:54-naimark}
+$\Hil$ 上の POVM $E_1,\dots,E_m\ge0$, $\sum_iE_i=\mathbf 1$ について，Hilbert 空間 $\mathcal K\defeq\Hil\otimes\C^m$，等長作用素 $V\colon\Hil\to\mathcal K$ と $\mathcal K$ 上の直交射影 $P_1,\dots,P_m$（$\sum P_i=\mathbf 1$）があって $E_i=V^*P_iV$．
+\end{theorem}
+\begin{proof}
+$V\psi\defeq\sum_iE_i^{1/2}\psi\otimes e_i$，$P_i\defeq\mathbf 1\otimes\ket{e_i}\bra{e_i}$ とする（$E_i^{1/2}$ は関数計算による正の平方根）．$\norm{V\psi}^2=\sum_i\norm{E_i^{1/2}\psi}^2=\sum_i\ip\psi{E_i\psi}=\norm\psi^2$ で等長．$\ip{V\phi}{P_iV\psi}=\ip{E_i^{1/2}\phi}{E_i^{1/2}\psi}=\ip\phi{E_i\psi}$．
+\end{proof}
+
+\begin{remark}
+Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）を合わせた大きな系の射影測定」として実現できることを示す．一般の可測空間上の POVM についても同様の拡大が成り立つ（\RLabel{引用}\cite{Q05}）．
+\end{remark}
+
+\begin{definition}[量子機器と Lüders 則]\label{def:54-instrument}
+結果 $i=1,\dots,m$ をもつ\textbf{量子機器}とは，トレースクラス作用素上の完全正値写像 $\mathcal I_i$ の族で $\sum_i\Tr\mathcal I_i(\rho)=\Tr\rho$ を満たすものであり（完全正値性は ch65），結果 $i$ を得る確率は $\Tr\mathcal I_i(\rho)$，そのときの測定後の状態は $\mathcal I_i(\rho)/\Tr\mathcal I_i(\rho)$ である．離散スペクトルの観測量 $A=\sum_ia_iP_i$ について
+\[
+\mathcal I_i(\rho)\defeq P_i\rho P_i
+\]
+を \textbf{Lüders 則}（射影仮説）という．
+\end{definition}
+
+\begin{proposition}[Lüders 則の再現性]\label{prop:54-repeatable}
+Lüders 則による測定で結果 $i$ を得た直後に同じ観測量を測定すると，確率 $1$ で同じ結果 $i$ を得る．また，Lüders 則の機器 $\{\mathcal I_i\}$ は量子機器の公理を満たす．
+\end{proposition}
+\begin{proof}
+測定後の状態 $\rho_i\defeq P_i\rho P_i/\Tr(P_i\rho P_i)$ について，$P_jP_i=\delta_{ij}P_i$ から
+\[
+\Tr(\rho_iP_j)=\frac{\Tr(P_jP_i\rho P_i)}{\Tr(P_i\rho P_i)}=\delta_{ij}.
+\]
+$\sum_i\Tr(P_i\rho P_i)=\sum_i\Tr(\rho P_i)=\Tr\rho$．$P_i\rho P_i\ge0$ であり，$\rho\mapsto P_i\rho P_i$ は Kraus 形（ch65）なので完全正値．
+\end{proof}
+
+\begin{remark}[測定問題]
+Lüders 則は Schrödinger 方程式（ユニタリな時間発展）とは異なる非線形・確率的な状態変化であり，両者の関係（\textbf{測定問題}）は量子論の解釈の問題として本書の範囲外とする．ただし，測定装置を量子系として扱い，系と装置の相互作用をユニタリに記述したうえで装置の指針を射影測定すると，系の状態変化は量子機器として表される（小澤の定理，\RLabel{引用}\cite{Q05}）．
+\end{remark}

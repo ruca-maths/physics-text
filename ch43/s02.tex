@@ -1,0 +1,56 @@
+\section{Riesz 超関数}\label{sec:43-2}
+
+本節では $n$ 次元 Minkowski 空間 $V=\R^{1,n-1}$ で考える．$\gamma(x)\defeq-\eta(x,x)=(x^0)^2-|\mathbf x|^2$ とおく．
+
+\begin{definition}[Riesz 超関数]\label{def:43-riesz}
+$\Re\alpha>n$ の複素数 $\alpha$ について，連続関数
+\[
+R_\pm(\alpha)(x)\defeq\begin{cases}C(\alpha,n)\,\gamma(x)^{(\alpha-n)/2}&x\in J^\pm(0),\\0&\text{それ以外}\end{cases},\qquad C(\alpha,n)\defeq\frac{2^{1-\alpha}\pi^{(2-n)/2}}{\Gamma(\frac\alpha2)\Gamma(\frac{\alpha-n}2+1)}
+\]
+を考え，超関数とみなす．$R_\pm(\alpha)$ を\textbf{遅延・先進 Riesz 超関数}という．
+\end{definition}
+
+\begin{lemma}[基本的な性質]\label{lem:43-riesz-basic}
+$\Re\alpha>n$ について：
+\begin{enumerate}
+\item 各 $\varphi\in C^\infty_c(V)$ について $\alpha\mapsto R_\pm(\alpha)[\varphi]$ は正則である．
+\item $\Re\alpha>n+2$ ならば $\Box R_\pm(\alpha+2)=-R_\pm(\alpha)$ が超関数として成り立つ（$\Box=\eta^{\mu\nu}\partial_\mu\partial_\nu$）．
+\item $\supp R_\pm(\alpha)\subset J^\pm(0)$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $J^+(0)\cap\supp\varphi$ はコンパクトで，そこで $|\gamma^{(\alpha-n)/2}|=\gamma^{(\Re\alpha-n)/2}$ は $\alpha$ について局所一様に有界．被積分関数は $\alpha$ について正則なので，Morera の定理と Fubini の定理から積分は正則．$1/\Gamma$ は整関数．
+(2) $\partial_\mu\gamma=-2x_\mu$，$\partial_\mu\partial_\nu\gamma=-2\eta_{\mu\nu}$ から $\Box\gamma=-2n$，$\eta^{\mu\nu}\partial_\mu\gamma\partial_\nu\gamma=-4\gamma$．$f(\gamma)$ について $\Box f(\gamma)=-4\gamma f''(\gamma)-2nf'(\gamma)$ で，$f=\gamma^s$ について
+\[
+\Box\gamma^s=-2s(2s-2+n)\gamma^{s-1}.
+\]
+$s=\frac{\alpha+2-n}2$ とすると $\Box\gamma^{(\alpha+2-n)/2}=-\alpha(\alpha+2-n)\gamma^{(\alpha-n)/2}$ が $I^+(0)$ で成り立つ．$\Gamma(z+1)=z\Gamma(z)$ から $C(\alpha+2,n)=\frac{C(\alpha,n)}{\alpha(\alpha+2-n)}$ なので，$I^\pm(0)$ 上で古典的に $\Box R_\pm(\alpha+2)=-R_\pm(\alpha)$．$\Re\alpha>n+2$ ならば $R_\pm(\alpha+2)$ は $\gamma^{(\Re\alpha+2-n)/2}$ の位数で光錐上で消え，その 0 による拡張は $C^2$ 級（1 階・2 階の微分は $\gamma$ の正の冪を含み，光錐上で連続に $0$ となる；原点の近くも同様）．$C^2$ 関数の超関数としての微分は古典的な微分なので主張が従う．
+(3) 定義から．
+\end{proof}
+
+\begin{definition}[解析接続]\label{def:43-riesz-continuation}
+すべての $\alpha\in\C$ について，$k\in\N$ を $\Re\alpha+2k>n$ となるようにとり
+\[
+R_\pm(\alpha)\defeq(-\Box)^kR_\pm(\alpha+2k)
+\]
+と定める．補題~\ref{lem:43-riesz-basic}(2) から $k$ の選び方によらず，$\alpha\mapsto R_\pm(\alpha)[\varphi]$ は整関数で，すべての $\alpha$ で $\Box R_\pm(\alpha+2)=-R_\pm(\alpha)$, $\supp R_\pm(\alpha)\subset J^\pm(0)$．
+\end{definition}
+
+\begin{theorem}[Riesz 超関数の性質]\label{thm:43-riesz}
+\RLabel{引用}\cite{R19}（命題 1.2.4）．
+\begin{enumerate}
+\item $R_\pm(0)=\delta_0$．したがって $-R_\pm(2)$ は $\Box$ の遅延・先進基本解である：$\Box(-R_\pm(2))=\delta_0$．
+\item $\Re\alpha\le n$ では $\supp R_\pm(\alpha)\subset C^\pm(0)$（光錐面）となる $\alpha$ がある：$n\ge4$ が偶数のとき $\alpha=2,4,\dots,n-2$ で $\supp R_\pm(\alpha)=C^\pm(0)$（\textbf{Huygens の原理}）．
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[$n=4$]\label{ex:43-riesz-4d}
+$n=4$ で $-R_+(2)$ は ch13 定理~\ref{thm:13-wave} の $E_{\mathrm{ret}}$ に一致する：$R_+(2)[\varphi]=\frac1{4\pi}\int_{\R^3}\frac{\varphi(|\mathbf y|,\mathbf y)}{|\mathbf y|}\dd^3y$．
+\end{example}
+\begin{proof}
+定理~\ref{thm:43-riesz}(1) から $-R_+(2)$ は台が $J^+(0)$ に含まれる $\Box$ の基本解である．台が $J^+(0)$ に含まれる基本解は一意である（二つの差 $w$ は $\Box w=0$ で台が $J^+(0)$ に含まれ，$w=w*\delta=w*\Box E_{\mathrm{ret}}=(\Box w)*E_{\mathrm{ret}}=0$；台が $J^+(0)$ に含まれる超関数どうしの畳み込みは定義される）．よって $-R_+(2)=E_{\mathrm{ret}}$．
+\end{proof}
+
+\begin{remark}
+曲がった時空では，点 $x$ の凸正規近傍 $U$ で $\gamma_x(y)\defeq-g_x(\exp_x^{-1}y,\exp_x^{-1}y)$ とし，$R_\pm(\alpha)$ を $\exp_x$ で引き戻して $\mu_x$（体積の比）で補正したもの $R^U_\pm(\alpha,x)$ を考える．これは $\Box^\nabla R^U_\pm(\alpha+2,x)=-\bigl(1+\frac{\Box\gamma_x+2n}{4\alpha}\bigr)R^U_\pm(\alpha,x)$ の形の関係を満たし（\RLabel{引用}\cite{R19} 命題 1.4.2），Hadamard の構成（\S\ref{sec:43-3}）の基礎となる．
+\end{remark}

@@ -1,0 +1,41 @@
+\section{複製不可能定理と量子テレポーテーション}\label{sec:65-6}
+
+\begin{theorem}[複製不可能定理（Wootters--Zurek, Dieks）]\label{thm:65-no-cloning}
+$\dim\Hil\ge2$ とする．次を満たすユニタリ $U$（$\Hil\otimes\Hil\otimes\mathcal E$ 上）と固定された状態 $\ket0\in\Hil$, $\ket e\in\mathcal E$ は存在しない：すべての単位ベクトル $\psi\in\Hil$ について，ある単位ベクトル $e_\psi\in\mathcal E$ で
+\[
+U(\psi\otimes\ket0\otimes\ket e)=\psi\otimes\psi\otimes e_\psi .
+\]
+より一般に，すべての純粋状態 $\rho$ について $\Phi(\rho)=\rho\otimes\rho$ を満たす量子チャネル $\Phi\colon M_d\to M_d\otimes M_d$ は存在しない．
+\end{theorem}
+\begin{proof}
+\emph{ユニタリの場合.} 単位ベクトル $\psi,\phi$ について内積を比べると
+\[
+\ip\psi\phi=\ip{\psi\otimes0\otimes e}{\phi\otimes0\otimes e}=\ip{\psi\otimes\psi\otimes e_\psi}{\phi\otimes\phi\otimes e_\phi}=\ip\psi\phi^2\ip{e_\psi}{e_\phi}.
+\]
+よって $\ip\psi\phi=0$ または $|\ip\psi\phi|=|\ip\psi\phi|^2|\ip{e_\psi}{e_\phi}|\le|\ip\psi\phi|^2$，すなわち $|\ip\psi\phi|\in\{0,1\}$．$\dim\Hil\ge2$ ならば $|\ip\psi\phi|=\frac1{\sqrt2}$ となる単位ベクトルがあり矛盾する．
+\emph{チャネルの場合.} $\Phi$ は線形なので，直交する $\psi_0,\psi_1$ と $\psi_\pm\defeq\frac1{\sqrt2}(\psi_0\pm\psi_1)$ について $\ket{\psi_+}\bra{\psi_+}+\ket{\psi_-}\bra{\psi_-}=\ket{\psi_0}\bra{\psi_0}+\ket{\psi_1}\bra{\psi_1}$ に $\Phi$ を作用させると
+\[
+\rho_+^{\otimes2}+\rho_-^{\otimes2}=\rho_0^{\otimes2}+\rho_1^{\otimes2}\qquad(\rho_\bullet\defeq\ket{\psi_\bullet}\bra{\psi_\bullet}).
+\]
+両辺の $\psi_0\otimes\psi_0$ と $\psi_1\otimes\psi_1$ の行列要素 $\langle\psi_0\psi_0|\cdot|\psi_1\psi_1\rangle$ を比べると，左辺は $2\cdot\frac14=\frac12$，右辺は $0$ で矛盾する．
+\end{proof}
+
+\begin{theorem}[量子テレポーテーション]\label{thm:65-teleportation}
+Alice が未知の状態 $\ket\psi_X\in\C^2$ と，Bob と共有する Bell 状態 $\ket{\Phi^+}_{AB}$ をもつとする．Alice が $XA$ を Bell 基底
+\[
+\ket{\Phi^\pm}=\tfrac1{\sqrt2}(\ket{00}\pm\ket{11}),\qquad\ket{\Psi^\pm}=\tfrac1{\sqrt2}(\ket{01}\pm\ket{10})
+\]
+で射影測定し，結果（2 ビット）を Bob に伝え，Bob がそれぞれ $\mathbf 1$, $\sigma_3$, $\sigma_1$, $\sigma_3\sigma_1$（$\ii\sigma_2$ の定数倍）を施すと，Bob の系の状態は $\ket\psi$ に等しくなる．各結果の確率は $\frac14$ で $\psi$ によらない．
+\end{theorem}
+\begin{proof}
+$\psi=\alpha\ket0+\beta\ket1$ とする．直接展開すると
+\begin{align*}
+\ket\psi_X\otimes\ket{\Phi^+}_{AB}=\frac12\Bigl[&\ket{\Phi^+}_{XA}(\alpha\ket0+\beta\ket1)_B+\ket{\Phi^-}_{XA}(\alpha\ket0-\beta\ket1)_B\\
+&+\ket{\Psi^+}_{XA}(\beta\ket0+\alpha\ket1)_B+\ket{\Psi^-}_{XA}(-\beta\ket0+\alpha\ket1)_B\Bigr]
+\end{align*}
+（$\ket{00}=\frac1{\sqrt2}(\Phi^++\Phi^-)$ などを代入して確かめる）．Bell 基底は正規直交なので，各結果の確率は $\frac14(|\alpha|^2+|\beta|^2)=\frac14$，測定後の Bob の状態はそれぞれ $\psi$, $\sigma_3\psi$, $\sigma_1\psi$, $\sigma_1\sigma_3\psi$ の形（後者は $(\sigma_1\sigma_3)(\alpha\ket0+\beta\ket1)=\alpha\ket1-\beta\ket0$）であり，対応する逆操作（$\sigma_3$, $\sigma_1$, $\sigma_3\sigma_1$）で $\psi$ に戻る．
+\end{proof}
+
+\begin{remark}
+テレポーテーションは複製不可能定理と矛盾しない：Alice の元の状態は測定によって失われる．また，古典通信（2 ビット）が必要なので，エンタングルメントによって超光速の信号が送れるわけではない（Bob の状態は測定結果を知らなければ $\frac14\sum=\frac{\mathbf 1}2$ で $\psi$ によらない）．
+\end{remark}

@@ -1,0 +1,58 @@
+\section{観測量と Born 則}\label{sec:54-3}
+
+\begin{definition}[射影値測度]\label{def:54-pvm}
+可測空間 $(X,\mathcal B)$ 上の\textbf{射影値測度}（PVM）とは，写像 $P\colon\mathcal B\to\Bop(\Hil)$ で，各 $P(\Delta)$ が直交射影，$P(X)=\mathbf 1$，互いに素な $\Delta_n$ について $P(\bigcup_n\Delta_n)=\sum_nP(\Delta_n)$（強収束）を満たすものをいう．
+\end{definition}
+
+\begin{lemma}[射影値測度の乗法性]\label{lem:54-pvm-multiplicative}
+射影値測度について $P(\Delta)P(\Delta')=P(\Delta\cap\Delta')$．特に $P(\Delta)$ と $P(\Delta')$ は可換である．
+\end{lemma}
+\begin{proof}
+\emph{互いに素な場合.} $Q_1\defeq P(\Delta)$, $Q_2\defeq P(\Delta')$ について $Q_1+Q_2=P(\Delta\cup\Delta')$ は射影なので $(Q_1+Q_2)^2=Q_1+Q_2$，すなわち $Q_1Q_2+Q_2Q_1=0$．左から $Q_1$ を掛けると $Q_1Q_2+Q_1Q_2Q_1=0$，右から $Q_1$ を掛けると $Q_1Q_2Q_1+Q_2Q_1=0$．差をとって $Q_1Q_2=Q_2Q_1$，よって $2Q_1Q_2=0$．
+\emph{一般の場合.} $P(\Delta)=P(\Delta\cap\Delta')+P(\Delta\setminus\Delta')$, $P(\Delta')=P(\Delta\cap\Delta')+P(\Delta'\setminus\Delta)$ を掛け合わせ，互いに素な場合の結果を使うと $P(\Delta)P(\Delta')=P(\Delta\cap\Delta')^2=P(\Delta\cap\Delta')$．
+\end{proof}
+
+ch12 \S\ref{sec:12-7} により，自己共役作用素 $A$ と $\R$ 上の射影値測度 $P^A$ は $A=\int\lambda\,\dd P^A(\lambda)$ により 1 対 1 に対応する．
+
+\begin{axiom}[Q2・Q3：観測量と Born 則]\label{ax:54-observables}
+\begin{enumerate}
+\item（Q2）観測量は $\Hil$ 上の自己共役作用素 $A$（同値に，$\R$ 上の射影値測度 $P^A$）で表される．
+\item（Q3，\textbf{Born 則}）状態 $\rho$ で観測量 $A$ を測定したとき，結果が Borel 集合 $\Delta\subset\R$ に入る確率は
+\[
+\mu^A_\rho(\Delta)\defeq\Tr\bigl(\rho P^A(\Delta)\bigr)
+\]
+である．ベクトル状態 $\psi$ では $\mu^A_\psi(\Delta)=\norm{P^A(\Delta)\psi}^2$．
+\end{enumerate}
+\end{axiom}
+
+\begin{proposition}[Born 則は確率測度]\label{prop:54-born}
+$\mu_\rho^A$ は $\R$ 上の Borel 確率測度で，その台は $A$ のスペクトル $\sigma(A)$ に含まれる．$\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}$ ならば $\mu_\rho^A=\sum_kp_k\mu^A_{\psi_k}$．
+\end{proposition}
+\begin{proof}
+$\Tr(\rho P^A(\Delta))=\sum_kp_k\ip{\psi_k}{P^A(\Delta)\psi_k}=\sum_kp_k\norm{P^A(\Delta)\psi_k}^2$（トレースを $\psi_k$ を含む正規直交基底で計算）．各 $\Delta\mapsto\norm{P^A(\Delta)\psi_k}^2$ は強 $\sigma$-加法性と直交性から $\sigma$-加法的な確率測度で，非負項の二重級数の和の順序交換（Tonelli）から $\mu_\rho^A$ も $\sigma$-加法的．$\mu_\rho^A(\R)=\Tr\rho=1$．$P^A(\R\setminus\sigma(A))=0$（ch12 定理~\ref{thm:12-functional-calculus}(4)）から台についての主張．
+\end{proof}
+
+\begin{proposition}[期待値と分散]\label{prop:54-expectation}
+単位ベクトル $\psi\in\Dom(A)$ について，$\mu^A_\psi$ は 2 次のモーメントをもち
+\[
+\langle A\rangle_\psi\defeq\int\lambda\,\dd\mu^A_\psi(\lambda)=\ip\psi{A\psi},\qquad(\Delta_\psi A)^2\defeq\int(\lambda-\langle A\rangle_\psi)^2\dd\mu^A_\psi=\norm{(A-\langle A\rangle_\psi)\psi}^2 .
+\]
+逆に $\int\lambda^2\dd\mu^A_\psi<\infty$ ならば $\psi\in\Dom(A)$．
+\end{proposition}
+\begin{proof}
+ch12 定理~\ref{thm:12-functional-calculus}(1) から $\Dom(A)=\{\psi\st\int\lambda^2\dd\mu_\psi<\infty\}$，$\norm{f(A)\psi}^2=\int|f|^2\dd\mu_\psi$．$f(\lambda)=\lambda$, $\lambda-c$ に適用し，$\ip\psi{A\psi}=\int\lambda\dd\mu_\psi$ も同定理による．
+\end{proof}
+
+\begin{theorem}[Robertson の不確定性関係]\label{thm:54-robertson}
+自己共役作用素 $A,B$ と単位ベクトル $\psi\in\Dom(AB)\cap\Dom(BA)$ について
+\[
+\Delta_\psi A\cdot\Delta_\psi B\ge\frac12\bigl|\ip\psi{[A,B]\psi}\bigr| .
+\]
+\end{theorem}
+\begin{proof}
+$A_0\defeq A-\langle A\rangle_\psi$, $B_0\defeq B-\langle B\rangle_\psi$ とおくと $[A_0,B_0]\psi=[A,B]\psi$．$\psi\in\Dom(AB)\cap\Dom(BA)$ と自己共役性から $\ip\psi{[A,B]\psi}=\ip{A_0\psi}{B_0\psi}-\ip{B_0\psi}{A_0\psi}=2\ii\operatorname{Im}\ip{A_0\psi}{B_0\psi}$．Cauchy--Schwarz の不等式から $|\ip\psi{[A,B]\psi}|\le2\norm{A_0\psi}\norm{B_0\psi}=2\Delta_\psi A\,\Delta_\psi B$．
+\end{proof}
+
+\begin{remark}[定義域の注意]
+位置 $Q$ と運動量 $P$ について $[Q,P]=\ii\hbar$ は $\Dom(QP)\cap\Dom(PQ)$ 上でのみ意味をもち，そこで Heisenberg の不等式 $\Delta Q\,\Delta P\ge\hbar/2$ が得られる．定義域の条件を外すと反例がある：区間 $[0,2\pi]$ 上の周期境界条件の運動量 $P=-\ii\frac{\dd}{\dd x}$ と位置 $Q=x$ について，$P$ の固有関数 $\psi=(2\pi)^{-1/2}$ では $\Delta P=0$ だが $\Delta Q>0$ は有限で，$\psi\notin\Dom(PQ)$（$Q\psi$ は周期的でない）なので矛盾しない（ch57）．
+\end{remark}

@@ -1,0 +1,37 @@
+\section{合成系：テンソル積と部分トレース}\label{sec:54-6}
+
+\begin{axiom}[Q5：合成系]\label{ax:54-composite}
+Hilbert 空間 $\Hil_A$, $\Hil_B$ で記述される二つの系の合成系は，テンソル積 $\Hil_A\otimes\Hil_B$ で記述される．系 A の観測量 $X$ は合成系では $X\otimes\mathbf 1$ で表される．
+\end{axiom}
+
+\begin{theorem}[部分トレースの存在と一意性]\label{thm:54-partial-trace}
+$\rho\in\mathcal L^1(\Hil_A\otimes\Hil_B)$ について，$\sigma\in\mathcal L^1(\Hil_A)$ で
+\[
+\Tr_{\Hil_A}(\sigma X)=\Tr_{\Hil_A\otimes\Hil_B}\bigl(\rho(X\otimes\mathbf 1)\bigr)\qquad(\text{すべての }X\in\Bop(\Hil_A))
+\]
+を満たすものがただ一つ存在する．これを $\Tr_B\rho$（\textbf{部分トレース}）と書く．$\norm{\Tr_B\rho}_1\le\norm\rho_1$ で，$\rho\in\mathcal S(\Hil_A\otimes\Hil_B)$ ならば $\Tr_B\rho\in\mathcal S(\Hil_A)$（\textbf{縮約密度作用素}）．
+\end{theorem}
+\begin{proof}
+\emph{一意性.} $\Tr(\sigma X)=0$ がすべての $X$ で成り立てば，$X=\ket v\bra u$ として $\ip u{\sigma v}=0$，$\sigma=0$．
+\emph{階数 1 の場合.} $\Hil_B$ の正規直交基底 $\{e_k\}$ を固定し，$\phi,\psi\in\Hil_A\otimes\Hil_B$ を $\phi=\sum_k\phi_k\otimes e_k$, $\psi=\sum_k\psi_k\otimes e_k$（$\phi_k,\psi_k\in\Hil_A$, $\sum\norm{\phi_k}^2=\norm\phi^2$）と展開する．$\ell^2$ から $\Hil_A$ への作用素 $F c\defeq\sum_kc_k\phi_k$, $G c\defeq\sum_kc_k\psi_k$ は Hilbert--Schmidt で $\norm F_2=\norm\phi$, $\norm G_2=\norm\psi$（ch09 命題~\ref{prop:09-hs}：$\norm F_2^2=\sum_k\norm{Fe_k}^2$）．$T_{\phi,\psi}\defeq FG^*=\sum_k\ket{\phi_k}\bra{\psi_k}$ とおくと，ch09 定理~\ref{thm:09-trace}(2) と Cauchy--Schwarz の不等式から，任意の正規直交系 $\{u_j\},\{v_j\}$ について
+\[
+\sum_j|\ip{u_j}{FG^*v_j}|\le\sum_j\norm{F^*u_j}\norm{G^*v_j}\le\norm{F^*}_2\norm{G^*}_2=\norm\phi\norm\psi,
+\]
+すなわち $\norm{T_{\phi,\psi}}_1\le\norm\phi\norm\psi$．さらに $X\in\Bop(\Hil_A)$ について
+\[
+\Tr(T_{\phi,\psi}X)=\sum_k\ip{\psi_k}{X\phi_k}=\ip\psi{(X\otimes\mathbf 1)\phi}=\Tr\bigl(\ket\phi\bra\psi(X\otimes\mathbf 1)\bigr).
+\]
+\emph{一般の場合.} Schmidt 分解（ch09 命題~\ref{prop:09-schmidt}）により $\rho=\sum_ns_n\ket{\phi_n}\bra{\psi_n}$（$s_n>0$, $\sum s_n=\norm\rho_1$，$\phi_n,\psi_n$ は正規直交系）．$\sigma\defeq\sum_ns_nT_{\phi_n,\psi_n}$ は $\mathcal L^1(\Hil_A)$ で絶対収束し $\norm\sigma_1\le\sum s_n=\norm\rho_1$．$X$ を掛けたトレースは $\mathcal L^1$ 上の連続線形汎関数なので，項ごとの等式から $\Tr(\sigma X)=\Tr(\rho(X\otimes\mathbf 1))$．
+\emph{状態の保存.} $\rho\ge0$ ならば $X=\ket u\bra u$ として $\ip u{\sigma u}=\Tr(\rho(\ket u\bra u\otimes\mathbf 1))\ge0$，$X=\mathbf 1$ として $\Tr\sigma=\Tr\rho=1$．
+\end{proof}
+
+\begin{proposition}[純粋状態の Schmidt 分解]\label{prop:54-schmidt}
+単位ベクトル $\Psi\in\Hil_A\otimes\Hil_B$ について，正規直交系 $\{a_n\}\subset\Hil_A$, $\{b_n\}\subset\Hil_B$ と $\lambda_n>0$, $\sum\lambda_n^2=1$ があって $\Psi=\sum_n\lambda_na_n\otimes b_n$．このとき $\Tr_B\ket\Psi\bra\Psi=\sum_n\lambda_n^2\ket{a_n}\bra{a_n}$ で，縮約状態が純粋であることと $\Psi$ が積 $a\otimes b$ であることは同値である．
+\end{proposition}
+\begin{proof}
+$\Psi=\sum_k\Psi_k\otimes e_k$ と展開し，$F\colon\ell^2\to\Hil_A$, $Fc=\sum c_k\Psi_k$（Hilbert--Schmidt）の Schmidt 分解 $F=\sum_n\lambda_n\ket{a_n}\bra{c^{(n)}}$（$c^{(n)}$ は $\ell^2$ の正規直交系）をとる．$\Psi_k=Fe_k=\sum_n\lambda_n\overline{c^{(n)}_k}a_n$ なので $\Psi=\sum_n\lambda_na_n\otimes b_n$，$b_n\defeq\sum_k\overline{c^{(n)}_k}e_k$（正規直交）．$\sum\lambda_n^2=\norm F_2^2=\norm\Psi^2=1$．縮約状態は定理~\ref{thm:54-partial-trace} の証明から $FF^*=\sum\lambda_n^2\ket{a_n}\bra{a_n}$．これが階数 $1$ であることは $\lambda_n$ が一つだけであること，すなわち $\Psi=a_1\otimes b_1$ と同値．
+\end{proof}
+
+\begin{definition}[もつれ]\label{def:54-entanglement}
+合成系の状態が\textbf{分離可能}であるとは，積状態 $\rho_A\otimes\rho_B$ の凸結合のトレースノルム閉包に属することをいい，そうでない状態を\textbf{もつれた状態}という．純粋状態 $\Psi$ については，もつれていないことと積であることが同値である（純粋状態が状態空間の端点であることと命題~\ref{prop:54-schmidt} による；\RLabel{引用}\cite{Q05}）．例えば Bell 状態 $\frac1{\sqrt2}(\ket{00}+\ket{11})$ はもつれており，その縮約状態は $\frac12\mathbf 1$ である．
+\end{definition}

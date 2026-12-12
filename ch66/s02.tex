@@ -1,0 +1,40 @@
+\section{コンパクト閉構造とテレポーテーション}\label{sec:66-2}
+
+ch31 命題~\ref{prop:31-fdhilb-compact} により，$\cat{FdHilb}$ は $\dagger$ コンパクト閉圏である．以下，$\Hil=\C^d$ の正規直交基底 $\{e_i\}$ を固定し，$\Hil^*$ を $\Hil$ と同一視して（$\bar e_i\leftrightarrow e_i$），
+\[
+\eta\defeq\sum_ie_i\otimes e_i\colon\C\to\Hil\otimes\Hil,\qquad\eta^\dagger\colon\Hil\otimes\Hil\to\C,\quad\eta^\dagger(x\otimes y)=\sum_i\ip{e_i}x\ip{e_i}y
+\]
+を\textbf{カップ}と\textbf{キャップ}とする．
+
+\begin{lemma}[ジグザグ等式と滑り]\label{lem:66-sliding}
+$\psi\in\Hil$ と線形写像 $f\colon\Hil\to\Hil$ について，$f^{\mathrm T}$ を基底 $\{e_i\}$ に関する転置（$\ip{e_i}{f^{\mathrm T}e_j}=\ip{e_j}{fe_i}$）とすると，
+\begin{enumerate}
+\item $(\eta^\dagger\otimes\mathrm{id})(\psi\otimes\eta)=\psi$（ジグザグ等式）．
+\item $(f\otimes\mathrm{id})\eta=(\mathrm{id}\otimes f^{\mathrm T})\eta$（射はカップに沿って滑り，転置になる）．
+\item $\bigl((\eta^\dagger\circ(f\otimes\mathrm{id}))\otimes\mathrm{id}\bigr)(\psi\otimes\eta)=f\psi$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $(\eta^\dagger\otimes\mathrm{id})(\psi\otimes\sum_je_j\otimes e_j)=\sum_j\eta^\dagger(\psi\otimes e_j)e_j=\sum_j\ip{e_j}\psi e_j=\psi$．
+(2) $(f\otimes\mathrm{id})\eta=\sum_{i,j}\ip{e_j}{fe_i}e_j\otimes e_i=\sum_je_j\otimes\sum_i\ip{e_i}{f^{\mathrm T}e_j}e_i=(\mathrm{id}\otimes f^{\mathrm T})\eta$．
+(3) (1) を $f\psi$ に適用する．
+\end{proof}
+
+\begin{theorem}[テレポーテーションの図式的証明]\label{thm:66-teleportation}
+$d$ 次元系について，ユニタリ $U_1,\dots,U_{d^2}$ で $\{\beta_k\defeq d^{-1/2}(U_k\otimes\mathrm{id})\eta\}$ が $\Hil\otimes\Hil$ の正規直交基底となるもの（\textbf{一般化 Bell 基底}）をとる．Alice が状態 $\psi$（系 $X$）と，Bob と共有する $d^{-1/2}\eta$（系 $AB$）について $XA$ を基底 $\{\beta_k\}$ で測定し，結果 $k$ を Bob に伝え，Bob が $U_k$ を施すと，Bob の系の状態は $\psi$ になる．各結果の確率は $d^{-2}$ である．
+\end{theorem}
+\begin{proof}
+結果 $k$ に対応する効果は $\beta_k^\dagger=d^{-1/2}\eta^\dagger(U_k^\dagger\otimes\mathrm{id})$．補題~\ref{lem:66-sliding} (3) により
+\[
+(\beta_k^\dagger\otimes\mathrm{id}_B)\bigl(\psi\otimes d^{-1/2}\eta\bigr)=d^{-1}\bigl((\eta^\dagger(U_k^\dagger\otimes\mathrm{id}))\otimes\mathrm{id}\bigr)(\psi\otimes\eta)=d^{-1}U_k^\dagger\psi .
+\]
+その確率は $\norm{d^{-1}U_k^\dagger\psi}^2=d^{-2}$，正規化した Bob の状態は $U_k^\dagger\psi$ で，$U_k$ を施すと $\psi$ に戻る．
+\end{proof}
+
+\begin{example}[一般化 Bell 基底の存在]
+$\Hil=\C^d$ で $X\ket j\defeq\ket{j+1}$, $Z\ket j\defeq\omega^j\ket j$（$\omega=e^{2\pi\ii/d}$，添字は $\bmod d$）とし，$U_{ab}\defeq X^aZ^b$ とする．$\ip{(U_{ab}\otimes\mathrm{id})\eta}{(U_{a'b'}\otimes\mathrm{id})\eta}=\Tr(U_{ab}^*U_{a'b'})=d\,\delta_{aa'}\delta_{bb'}$（$\Tr(X^aZ^b)=d\delta_{a0}\delta_{b0}$）から，$\{d^{-1/2}(U_{ab}\otimes\mathrm{id})\eta\}$ は正規直交基底である．$d=2$ では $\{\mathbf 1,\sigma_1,\sigma_3,\sigma_1\sigma_3\}$ で，ch65 定理~\ref{thm:65-teleportation} の Bell 基底になる．
+\end{example}
+
+\begin{remark}[ストリング図式]
+補題~\ref{lem:66-sliding} は，カップを「U 字型の線」，キャップを「逆 U 字型の線」として描くと，ジグザグ等式が「線をまっすぐに伸ばす」操作に，滑り等式が「箱を線に沿って動かす」操作になる．定理~\ref{thm:66-teleportation} の証明は，「$\psi$ の線が Alice のキャップと共有されたカップを通って Bob に届く」という一本の線の図式に還元される．これらの図式的推論は対称モノイダル圏の一貫性定理（ch31 定理~\ref{thm:31-coherence}）によって正当化される．
+\end{remark}

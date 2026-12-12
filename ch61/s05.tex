@@ -1,0 +1,40 @@
+\section{同種粒子：対称・反対称テンソル積}\label{sec:61-5}
+
+1 粒子の状態空間を $\mathfrak h$ とし，$N$ 粒子の空間 $\mathfrak h^{\otimes N}$ 上で置換 $\sigma\in S_N$ を
+\[
+U_\sigma(\phi_1\otimes\cdots\otimes\phi_N)\defeq\phi_{\sigma^{-1}(1)}\otimes\cdots\otimes\phi_{\sigma^{-1}(N)}
+\]
+で作用させる．$U_\sigma$ はユニタリで $\sigma\mapsto U_\sigma$ は $S_N$ のユニタリ表現である．
+
+\begin{proposition}[対称化・反対称化射影]\label{prop:61-projections}
+$P_+\defeq\frac1{N!}\sum_\sigma U_\sigma$，$P_-\defeq\frac1{N!}\sum_\sigma\operatorname{sgn}(\sigma)U_\sigma$ は直交射影で，$P_+P_-=0$（$N\ge2$）．$\mathcal F_\pm^{(N)}\defeq P_\pm\mathfrak h^{\otimes N}$ を \textbf{$N$ ボソン空間}・\textbf{$N$ フェルミオン空間}といい，$\mathcal F_+^{(N)}=\{\Psi\st U_\sigma\Psi=\Psi\ \forall\sigma\}$，$\mathcal F_-^{(N)}=\{\Psi\st U_\sigma\Psi=\operatorname{sgn}(\sigma)\Psi\ \forall\sigma\}$．
+\end{proposition}
+\begin{proof}
+$U_\tau P_\pm=\chi_\pm(\tau)P_\pm$（$\chi_+=1$, $\chi_-=\operatorname{sgn}$；和の添字の付け替え）から $P_\pm^2=\frac1{N!}\sum_\tau\chi_\pm(\tau)\chi_\pm(\tau)P_\pm=P_\pm$．$U_\sigma^*=U_{\sigma^{-1}}$，$\chi_\pm(\sigma^{-1})=\chi_\pm(\sigma)$ から $P_\pm^*=P_\pm$．$P_+P_-=\frac1{N!}\sum_\tau\operatorname{sgn}(\tau)U_\tau P_+=\frac1{N!}\sum_\tau\operatorname{sgn}(\tau)P_+=0$．値域の特徴づけは $U_\tau P_\pm=\chi_\pm(\tau)P_\pm$ と，逆に $U_\sigma\Psi=\chi_\pm(\sigma)\Psi$ ならば $P_\pm\Psi=\Psi$ から．
+\end{proof}
+
+\begin{theorem}[Slater 行列式と Pauli の排他原理]\label{thm:61-slater}
+$\{e_i\}_{i\in I}$ を $\mathfrak h$ の正規直交基底（$I$ は全順序集合）とする．$i_1<\cdots<i_N$ について
+\[
+e_{i_1}\wedge\cdots\wedge e_{i_N}\defeq\sqrt{N!}\,P_-(e_{i_1}\otimes\cdots\otimes e_{i_N})=\frac1{\sqrt{N!}}\sum_\sigma\operatorname{sgn}(\sigma)e_{i_{\sigma(1)}}\otimes\cdots\otimes e_{i_{\sigma(N)}}
+\]
+は $\mathcal F_-^{(N)}$ の正規直交基底をなす．$\mathfrak h=L^2(X)$ のとき，これは関数 $\frac1{\sqrt{N!}}\det(e_{i_k}(x_l))_{k,l}$（\textbf{Slater 行列式}）である．特に $\dim\mathfrak h=d<\infty$ ならば $\dim\mathcal F_-^{(N)}=\binom dN$ で，$N>d$ ならば $\mathcal F_-^{(N)}=0$（\textbf{Pauli の排他原理}）．
+\end{theorem}
+\begin{proof}
+$\{e_{j_1}\otimes\cdots\otimes e_{j_N}\}$ は $\mathfrak h^{\otimes N}$ の正規直交基底で，$P_-$ を作用させると，添字に重複があれば $0$（その 2 つを入れ替える互換 $\tau$ について $U_\tau v=v$ かつ $P_-U_\tau=-P_-$），重複がなければ並べ替えて $\pm P_-(e_{i_1}\otimes\cdots\otimes e_{i_N})$（$i_1<\cdots<i_N$）となる．よって列挙したベクトルは $\mathcal F_-^{(N)}=P_-\mathfrak h^{\otimes N}$ を張る．異なる添字集合の項は直交する基底ベクトルの和なので互いに直交し，ノルムは $\frac1{N!}\cdot N!=1$．行列式の表示は Leibniz の公式．
+\end{proof}
+
+\begin{proposition}[置換対称な観測量と超選択則]\label{prop:61-superselection}
+$\mathfrak h^{\otimes N}$ 上の有界作用素 $A$ がすべての $U_\sigma$ と可換ならば，$A$ は $S_N$ の各同型成分（isotypic component）を不変にする．特に $\mathcal F_\pm^{(N)}$ を不変にし，$\Psi\in\mathcal F_+^{(N)}$, $\Phi\in\mathcal F_-^{(N)}$ について $\ip\Phi{A\Psi}=0$．
+\end{proposition}
+\begin{proof}
+同型成分への射影 $P_\pi=\frac{d_\pi}{N!}\sum_\sigma\overline{\chi_\pi(\sigma)}U_\sigma$（ch23 の指標の直交関係による）は $U_\sigma$ の線形結合なので $A$ と可換である．$\ip\Phi{A\Psi}=\ip{P_-\Phi}{AP_+\Psi}=\ip\Phi{P_-P_+A\Psi}=0$．
+\end{proof}
+
+\begin{axiom}[対称化公理]\label{ax:61-symmetrization}
+【公理】同種粒子の $N$ 粒子系の状態空間は $\mathcal F_+^{(N)}$ または $\mathcal F_-^{(N)}$ のいずれかである．前者の粒子を\textbf{ボソン}，後者を\textbf{フェルミオン}という．整数スピンの粒子はボソン，半整数スピンの粒子はフェルミオンである．
+\end{axiom}
+
+\begin{remark}
+同種粒子の観測量は置換対称でなければならない（粒子に名前をつけて区別する観測は存在しない）．命題~\ref{prop:61-superselection} により，そのような観測量のもとでは $S_N$ の異なる同型成分の重ね合わせは観測できない．公理~\ref{ax:61-symmetrization} は，そのうち 1 次元の表現（自明表現と符号表現）だけが実現されることを要請する．高次元の表現に対応する\textbf{パラ統計}は原理的には矛盾しないが，自然界では観測されていない．スピンと統計の関係は非相対論的量子力学では独立の公理であり，相対論的場の量子論では定理となる（ch77）．
+\end{remark}

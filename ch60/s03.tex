@@ -1,0 +1,78 @@
+\section{短距離ポテンシャルの漸近完全性：Enss の方法}\label{sec:60-3}
+
+本節では $V$ を有界で $|V(x)|\le C(1+|x|)^{-1-\varepsilon}$ を満たす実数値関数とする．$F_r\defeq\mathbf 1_{\{|x|\ge r\}}$, $\bar F_r\defeq1-F_r$ と書く．
+
+\begin{lemma}[関数のコンパクトな差]\label{lem:60-compact-difference}
+$f\in C_c(\R)$ について $f(H)-f(H_0)$ はコンパクトである．
+\end{lemma}
+\begin{proof}
+$\mathcal A\defeq\{f\in C_\infty(\R)\st f(H)-f(H_0)\text{ はコンパクト}\}$（$C_\infty$ は無限遠で $0$ になる連続関数）とする．$f(H)g(H)-f(H_0)g(H_0)=(f(H)-f(H_0))g(H)+f(H_0)(g(H)-g(H_0))$ と $\norm{f(A)}\le\norm f_\infty$ から，$\mathcal A$ は一様ノルムで閉じた複素共役で閉じた部分代数である．$r_z(\lambda)\defeq(\lambda-z)^{-1}$（$z\notin\R$）は ch59 定理~\ref{thm:59-weyl} の証明により $\mathcal A$ に属する．$\{r_z\}$ は点を分離し，どの点でも同時には消えないので，Stone--Weierstrass の定理（局所コンパクト版）により $\mathcal A=C_\infty(\R)\supset C_c(\R)$．
+\end{proof}
+
+\begin{definition}[外向き・内向き状態]\label{def:60-outgoing}
+\textbf{伸張群} $(U(\theta)\psi)(x)\defeq e^{3\theta/2}\psi(e^\theta x)$ は $L^2(\R^3)$ 上の強連続ユニタリ群で，その生成子を $D$（$U(\theta)=e^{\ii\theta D}$；$\mathcal S$ 上で $D=\frac12(x\cdot p+p\cdot x)$，$p=-\ii\nabla$）とする．$P_+\defeq P_D((0,\infty))$，$P_-\defeq P_D((-\infty,0])$ を\textbf{外向き}・\textbf{内向き}状態への射影という．
+\end{definition}
+
+古典的には $D=x\cdot p$ は動径方向の運動量と距離の積であり，その符号は粒子が原点から遠ざかっているか近づいているかを表す．次の二つの補題が Enss の方法の技術的な核心である．
+
+\begin{lemma}[自由伝播の評価]\label{lem:60-propagation}
+\RLabel{引用}\cite{Q01}（Enss 1978；Perry の成書）．$f\in C_c^\infty((0,\infty))$ とし，$v>0$ を $\sqrt{\inf\operatorname{supp}f}$ より小さくとる．任意の $N$ について定数 $C_N$ が存在して，$\pm t\ge0$，$r\ge0$ について
+\[
+\norm{\bar F_{r+v|t|}\,e^{-\ii tH_0}f(H_0)P_\pm F_r}\le C_N(1+r+|t|)^{-N}.
+\]
+\end{lemma}
+
+\begin{lemma}[交換子のコンパクト性]\label{lem:60-commutator}
+\RLabel{引用}\cite{Q01}．$f\in C_c^\infty((0,\infty))$ について，交換子 $[f(H_0),P_\pm]$ はコンパクトである．
+\end{lemma}
+
+\begin{remark}
+補題~\ref{lem:60-propagation} は，エネルギーが正の範囲に制限された外向き（内向き）の自由な波束が，未来（過去）に向かって速さ $v$ 以上で原点から遠ざかることを，任意の多項式の速さの誤差で表す．証明は伸張の生成子のスペクトル表示（Mellin 変換）と非定常位相の方法による．補題~\ref{lem:60-commutator} は，Mellin 変換で $H_0$ と $D$ がそれぞれ乗法と微分にあたることから，$[g(x),\operatorname{sgn}(-\ii\frac{\dd}{\dd x})]$ が Hilbert--Schmidt 作用素であるという 1 次元の事実に帰着される．
+\end{remark}
+
+\begin{lemma}[外向き状態の波動作用素]\label{lem:60-key}
+$f\in C_c^\infty((0,\infty))$ について
+\[
+\lim_{r\to\infty}\norm{(\Omega_\pm-1)f(H_0)P_\pm F_r}=0 .
+\]
+\end{lemma}
+\begin{proof}
+$+$ の場合を示す．Cook の判定法の証明により，$\phi\in H^2$ について $(\Omega_+-1)\phi=\ii\int_0^\infty e^{\ii sH}Ve^{-\ii sH_0}\phi\,\dd s$（右辺の積分が絶対収束する場合）．$f$ はコンパクトな台をもつので $f(H_0)$ の値域は $H^2$ に含まれ，以下の評価で積分の絶対収束も示されるから，$\norm\eta\le1$ について
+\[
+\norm{(\Omega_+-1)f(H_0)P_+F_r\eta}\le\int_0^\infty\norm{Ve^{-\ii sH_0}f(H_0)P_+F_r}\dd s .
+\]
+$V=VF_{r+vs}+V\bar F_{r+vs}$ と分けると，被積分関数は
+\begin{align*}
+&\norm{VF_{r+vs}}\norm f_\infty+\norm V_\infty\norm{\bar F_{r+vs}e^{-\ii sH_0}f(H_0)P_+F_r}\\
+&\qquad\le C(1+r+vs)^{-1-\varepsilon}\norm f_\infty+\norm V_\infty C_2(1+r+s)^{-2}
+\end{align*}
+で押さえられる（補題~\ref{lem:60-propagation}）．右辺の $s$ についての積分は $O((1+r)^{-\varepsilon})\to0$．
+\end{proof}
+
+\begin{theorem}[Enss の定理：漸近完全性]\label{thm:60-enss}
+$V$ が有界で $|V(x)|\le C(1+|x|)^{-1-\varepsilon}$ を満たすならば，$(H,H_0)$ は漸近完全である．特に $H$ は特異連続スペクトルをもたず，$\Hil=\Hil_{\mathrm{pp}}(H)\oplus\operatorname{Ran}\Omega_\pm$．
+\end{theorem}
+\begin{proof}
+$\operatorname{Ran}\Omega_+\subset\Hil_{\mathrm c}(H)$ は命題~\ref{prop:60-properties} による．逆の包含 $\Hil_{\mathrm c}(H)\subset\operatorname{Ran}\Omega_+$ を示す（$\Omega_-$ も同様）．
+\emph{(i) エネルギーの切断.} $H$ の負のスペクトルは固有値からなり（ch59 定理~\ref{thm:59-weyl}），$0$ が固有値ならそれも $\Hil_{\mathrm{pp}}$ に属するので，$\Hil_{\mathrm c}(H)=P_H((0,\infty))\Hil_{\mathrm c}(H)$．よって $\{f(H)\psi\st\psi\in\Hil_{\mathrm c},\ f\in C_c^\infty((0,\infty))\}$ は $\Hil_{\mathrm c}$ で稠密である．$\operatorname{Ran}\Omega_+$ は閉なので，$\psi\in\Hil_{\mathrm c}$，$\norm\psi=1$，$\psi=f(H)\psi$（$f\in C_c^\infty((0,\infty))$；必要ならば $\psi=g(H)\psi'$ で $f\equiv1$ on $\operatorname{supp}g$ とする）について $\psi\in\operatorname{Ran}\Omega_+$ を示せばよい．
+\emph{(ii) 時刻の列の選択.} ch59 系~\ref{cor:59-rage-schrodinger} (2) により，各 $n$ について $\frac1T\int_0^T\norm{\bar F_ne^{-\ii tH}\psi}^2\dd t\to0$ なので，$t_n\ge n$ で $\norm{\bar F_n\phi_n}\le\frac1n$，$\phi_n\defeq e^{-\ii t_nH}\psi$，となるものがとれる．$\phi_n\rightharpoonup0$ である：$\eta\in\Hil$ について $|\ip\eta{\phi_n}|\le\norm\eta\norm{\bar F_n\phi_n}+\norm{F_n\eta}\to0$．
+\emph{(iii) 分解.} $\phi_n=f(H)\phi_n$ で，補題~\ref{lem:60-compact-difference} と $\phi_n\rightharpoonup0$ から $\norm{(f(H)-f(H_0))\phi_n}\to0$．また $\norm{f(H_0)\bar F_n\phi_n}\le\norm f_\infty/n$．よって
+\[
+\phi_n=a_n+b_n+o(1),\qquad a_n\defeq f(H_0)P_+F_n\phi_n,\quad b_n\defeq f(H_0)P_-F_n\phi_n .
+\]
+\emph{(iv) 外向き部分.} $\Pi\defeq\Omega_+\Omega_+^*$（$\operatorname{Ran}\Omega_+$ への射影）について，補題~\ref{lem:60-key} から $\norm{(1-\Pi)a_n}=\norm{(1-\Pi)(a_n-\Omega_+a_n)}\le\norm{(\Omega_+-1)f(H_0)P_+F_n}\to0$．
+\emph{(v) 内向き部分.} $\norm{b_n}\to0$ を示す．まず $\ip{b_n}{\phi_n}\to0$：補題~\ref{lem:60-key}（$-$ の場合）から $b_n=\Omega_-b_n+o(1)$ で，絡み合いの関係から
+\[
+\ip{\Omega_-b_n}{e^{-\ii t_nH}\psi}=\ip{e^{\ii t_nH}\Omega_-b_n}\psi=\ip{e^{\ii t_nH_0}b_n}{\Omega_-^*\psi}.
+\]
+補題~\ref{lem:60-propagation}（$-$，時刻 $-t_n\le0$）により $\norm{\bar F_{n+vt_n}e^{\ii t_nH_0}f(H_0)P_-F_n}\to0$ なので，右辺は $\ip{e^{\ii t_nH_0}b_n}{F_{n+vt_n}\Omega_-^*\psi}+o(1)$ で，$\norm{F_{n+vt_n}\Omega_-^*\psi}\to0$ から $0$ に収束する．次に $\ip{b_n}{a_n}\to0$：
+\[
+\ip{b_n}{a_n}=\ip{\phi_n}{F_nP_-f(H_0)^2P_+F_n\phi_n}
+\]
+で，$P_-f(H_0)^2P_+=P_-[f(H_0)^2,P_+]$ は補題~\ref{lem:60-commutator}（$f^2$ に適用）によりコンパクトである．$F_n\to0$（強収束）なので，コンパクト作用素 $K$ について $\norm{F_nK}\to0$（$K^*F_n\to0$ はコンパクト集合上一様）であり，$K\defeq P_-f(H_0)^2P_+$ について $|\ip{b_n}{a_n}|=|\ip{\phi_n}{F_nKF_n\phi_n}|\le\norm{F_nK}\to0$．以上から $\norm{b_n}^2=\ip{b_n}{\phi_n}-\ip{b_n}{a_n}+o(1)\to0$．
+\emph{(vi) 結論.} $\operatorname{Ran}\Omega_+$ は $e^{-\ii tH}$ で不変なので $\Pi$ は $e^{-\ii t_nH}$ と可換で，
+\[
+\norm{(1-\Pi)\psi}=\norm{(1-\Pi)\phi_n}\le\norm{(1-\Pi)a_n}+\norm{b_n}+o(1)\to0 .
+\]
+よって $\psi\in\operatorname{Ran}\Omega_+$．
+\end{proof}

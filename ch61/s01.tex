@@ -1,0 +1,35 @@
+\section{回転群の表現と角運動量・スピン}\label{sec:61-1}
+
+\begin{definition}[角運動量作用素]\label{def:61-angular-momentum}
+$U$ を $\SU(2)$ の Hilbert 空間 $\Hil$ 上の強連続ユニタリ表現とし，$\mathfrak{su}(2)$ の基底 $X_k\defeq-\frac\ii2\sigma_k$（$\sigma_k$ は Pauli 行列）について $U(e^{tX_k})=e^{-\ii tJ_k}$（Stone の定理）で自己共役作用素 $J_k$（$k=1,2,3$）を定める．$J_k$ を\textbf{角運動量作用素}という（$\hbar=1$）．
+\end{definition}
+
+\begin{proposition}[角運動量の交換関係]\label{prop:61-commutation}
+$U$ の Gårding 空間（ch24）$\mathcal D_G$ の上で $[J_1,J_2]=\ii J_3$（および巡回置換）が成り立つ．$J^2\defeq J_1^2+J_2^2+J_3^2$ は $\mathcal D_G$ 上ですべての $J_k$ と可換である．
+\end{proposition}
+\begin{proof}
+$[X_1,X_2]=-\frac14[\sigma_1,\sigma_2]=-\frac14\cdot2\ii\sigma_3=X_3$．微分表現 $\dd U$ は Lie 環の準同型で（ch24），$\dd U(X_k)=-\ii J_k$ なので $-[J_1,J_2]=[\dd U(X_1),\dd U(X_2)]=\dd U(X_3)=-\ii J_3$．$J^2$ の可換性は $[J_1^2,J_3]=J_1[J_1,J_3]+[J_1,J_3]J_1=-\ii(J_1J_2+J_2J_1)$，$[J_2^2,J_3]=\ii(J_2J_1+J_1J_2)$ を足して $0$．
+\end{proof}
+
+\begin{theorem}[角運動量の固有値]\label{thm:61-ladder}
+有限次元 Hilbert 空間 $V$ 上のエルミート行列 $J_1,J_2,J_3$ が $[J_1,J_2]=\ii J_3$（巡回）を満たし，$\{J_k\}$ について既約であるとする．このとき，ある $j\in\frac12\N$ について $\dim V=2j+1$，$J^2=j(j+1)\mathbf 1$ で，$V$ の正規直交基底 $\{\ket{j,m}\st m=-j,-j+1,\dots,j\}$ が存在して
+\[
+J_3\ket{j,m}=m\ket{j,m},\qquad J_\pm\ket{j,m}=\sqrt{(j\mp m)(j\pm m+1)}\,\ket{j,m\pm1}
+\]
+（$J_\pm\defeq J_1\pm\ii J_2$，$\ket{j,\pm(j+1)}\defeq0$）．
+\end{theorem}
+\begin{proof}
+$[J_3,J_\pm]=\pm J_\pm$，$J_\pm^*=J_\mp$，$J_\mp J_\pm=J^2-J_3^2\mp J_3$ が交換関係から直接従う．$J^2$ は $J_k$ と可換なので，Schur の補題（ch23 定理~\ref{thm:23-schur}）により $J^2=\lambda\mathbf 1$．$J_3$ の最大固有値を $j$，固有ベクトルを $\ket{j,j}$（単位）とする．$J_3J_+\ket{j,j}=(j+1)J_+\ket{j,j}$ から $J_+\ket{j,j}=0$ で，$0=J_-J_+\ket{j,j}=(\lambda-j^2-j)\ket{j,j}$ より $\lambda=j(j+1)$．$J_-$ を繰り返し作用させると，$J_3$ の固有値 $m$ の固有ベクトル $\ket{j,m}$ について
+\[
+\norm{J_-\ket{j,m}}^2=\langle j,m|J_+J_-|j,m\rangle=j(j+1)-m^2+m=(j+m)(j-m+1)
+\]
+で，$m=-j$ で初めて $0$ になる．$J_-^k\ket{j,j}$ が 0 でない間は $J_3$ の固有値 $j-k$ に属するので互いに直交し，有限次元性から $J_-^{n+1}\ket{j,j}=0$ となる最小の $n$ がある．$J_-^{n+1}\ket{j,j}$ は $J_-^n\ket{j,j}$（固有値 $m=j-n$）に $J_-$ を作用させたものなので，上の式から $(j+m)(j-m+1)=(2j-n)(n+1)=0$，すなわち $n=2j$ で $j\in\frac12\N$．$\ket{j,m}\defeq J_-\ket{j,m+1}/\norm{J_-\ket{j,m+1}}$ と定めると $J_-$ の公式が得られ，$J_+=J_-^*$ から $J_+$ の公式が従う．$\{\ket{j,m}\}$ の張る空間は $J_\pm,J_3$ で不変なので，既約性から $V$ 全体である．
+\end{proof}
+
+\begin{example}[スピン $\frac12$]\label{ex:61-spin-half}
+$V=\C^2$，$J_k=S_k\defeq\frac12\sigma_k$ は $j=\frac12$ の表現で，$\ket{\frac12,\frac12}=\binom10$（上向き），$\ket{\frac12,-\frac12}=\binom01$（下向き）．$2\pi$ 回転 $e^{-2\pi\ii S_3}=-\mathbf 1$ は状態ベクトルの符号を変える．これは $\SO(3)$ の射影表現が $\SU(2)$ の表現に持ち上がり，半整数のスピンが $\SO(3)$ の真の表現でないことの現れである（ch56 定理~\ref{thm:56-so3-lift}）．中性子干渉実験はこの符号を観測した（Rauch ら 1975）．
+\end{example}
+
+\begin{definition}[軌道角運動量とスピン]\label{def:61-orbital}
+$L^2(\R^3)$ 上の回転の表現 $(U(R)\psi)(x)\defeq\psi(R^{-1}x)$ の生成子 $L_k$ を\textbf{軌道角運動量}という．$C_c^\infty$ 上で $\boldsymbol L=\boldsymbol x\times\boldsymbol p$，$L_3=-\ii(x_1\partial_2-x_2\partial_1)$ である．スピン $s$ の粒子の状態空間は $L^2(\R^3)\otimes\C^{2s+1}$ で，回転は $U(R)\otimes D^s(\tilde R)$（$\tilde R\in\SU(2)$ は $R$ の持ち上げ）として作用し，その生成子 $\boldsymbol J=\boldsymbol L\otimes\mathbf 1+\mathbf 1\otimes\boldsymbol S$ を\textbf{全角運動量}という．
+\end{definition}

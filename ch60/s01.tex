@@ -1,0 +1,53 @@
+\section{波動作用素と Cook の判定法}\label{sec:60-1}
+
+本章を通じて $H_0=-\Delta$（$L^2(\R^3)$），$H=H_0+V$ とし，$V$ は ch58 命題~\ref{prop:58-l2-linf} の条件を満たす実数値関数とする（$\Dom(H)=H^2$）．
+
+\begin{definition}[波動作用素]\label{def:60-wave-operator}
+強極限 $\Omega_\pm\defeq\operatorname*{s-lim}_{t\to\pm\infty}e^{\ii tH}e^{-\ii tH_0}$ が存在するとき，これを\textbf{波動作用素}という．
+\end{definition}
+
+\begin{theorem}[Cook の判定法]\label{thm:60-cook}
+$H^2(\R^3)$ の稠密な部分集合 $\mathcal D$ があって，各 $\phi\in\mathcal D$ について，ある $T>0$ で
+\[
+\int_T^\infty\norm{Ve^{-\ii tH_0}\phi}\dd t<\infty\qquad\Bigl(\text{それぞれ}\int_{-\infty}^{-T}\Bigr)
+\]
+が成り立つならば，$\Omega_+$（それぞれ $\Omega_-$）が存在する．
+\end{theorem}
+\begin{proof}
+$W(t)\defeq e^{\ii tH}e^{-\ii tH_0}$ とおく．$\phi\in H^2=\Dom(H)=\Dom(H_0)$ について $t\mapsto W(t)\phi$ は強微分可能で
+\[
+\frac{\dd}{\dd t}W(t)\phi=e^{\ii tH}\ii(H-H_0)e^{-\ii tH_0}\phi=\ii e^{\ii tH}Ve^{-\ii tH_0}\phi
+\]
+（$e^{-\ii tH_0}\phi\in H^2$ で，積の微分は二つの強連続な一様有界作用素族について成り立つ）．よって $t'>t\ge T$ について
+\[
+\norm{W(t')\phi-W(t)\phi}\le\int_t^{t'}\norm{Ve^{-\ii sH_0}\phi}\dd s\to0\qquad(t,t'\to\infty)
+\]
+であり，$W(t)\phi$ は Cauchy 列で収束する．$\norm{W(t)}=1$ なので，$\epsilon/3$ 論法で極限の存在は $\mathcal D$ の閉包，すなわち $\Hil$ 全体に拡張される．
+\end{proof}
+
+\begin{theorem}[短距離ポテンシャルの波動作用素の存在]\label{thm:60-existence}
+$V$ が有界で，ある $C>0$, $\varepsilon>0$ について $|V(x)|\le C(1+|x|)^{-1-\varepsilon}$ を満たすならば，$\Omega_\pm$ は存在する．
+\end{theorem}
+\begin{proof}
+$0<\varepsilon<\frac12$ としてよい．$\phi_a(x)\defeq e^{-|x-a|^2/2}$（$a\in\R^3$）とする．
+\emph{(i) 稠密性.} $f\in L^2$ がすべての $\phi_a$ と直交すると，$f*\phi_0=0$（$\phi_0$ は偶関数）で，Fourier 変換すると $\hat f\cdot\hat\phi_0=0$．$\hat\phi_0$ は正の Gauss 関数なので $\hat f=0$．よって $\mathcal D\defeq\spn\{\phi_a\}$ は稠密で，$\mathcal D\subset\mathcal S\subset H^2$．
+\emph{(ii) 評価.} Gauss 積分（ch58 定理~\ref{thm:58-free-kernel} と同じ計算）により $|(e^{-\ii tH_0}\phi_0)(x)|=\sigma_t^{-3/2}e^{-|x|^2/(2\sigma_t^2)}$，$\sigma_t\defeq(1+4t^2)^{1/2}$．$x=\sigma_ty$ と置換すると
+\[
+\norm{Ve^{-\ii tH_0}\phi_0}^2=\int|V(\sigma_ty)|^2e^{-|y|^2}\dd y\le C^2\sigma_t^{-2-2\varepsilon}\int_{\R^3}|y|^{-2-2\varepsilon}e^{-|y|^2}\dd y .
+\]
+右辺の積分は $2+2\varepsilon<3$ なので有限である．$e^{-\ii tH_0}$ は平行移動と可換で，$V(\cdot+a)$ も $1+|x|\le(1+|a|)(1+|x+a|)$ から同じ形の評価（定数 $C(1+|a|)^{1+\varepsilon}$）を満たす．よって $\norm{Ve^{-\ii tH_0}\phi_a}=O(|t|^{-1-\varepsilon})$ は $|t|\ge1$ で可積分であり，Cook の判定法から結論が従う．
+\end{proof}
+
+\begin{proposition}[波動作用素の基本性質]\label{prop:60-properties}
+$\Omega_\pm$ が存在するとき，次が成り立つ．
+\begin{enumerate}
+\item $\Omega_\pm$ は等長作用素で，$\operatorname{Ran}\Omega_\pm$ は閉部分空間である．
+\item（絡み合いの関係）$e^{-\ii sH}\Omega_\pm=\Omega_\pm e^{-\ii sH_0}$（$s\in\R$）．したがって $\Omega_\pm\Dom(H_0)\subset\Dom(H)$，$H\Omega_\pm=\Omega_\pm H_0$ で，$\operatorname{Ran}\Omega_\pm$ は $H$ を簡約する．
+\item $\operatorname{Ran}\Omega_\pm\subset\Hil_{\mathrm{ac}}(H)$（$H$ の絶対連続部分空間）．特に $\operatorname{Ran}\Omega_\pm\perp\Hil_{\mathrm{pp}}(H)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\norm{\Omega_\pm\phi}=\lim\norm{W(t)\phi}=\norm\phi$．等長作用素の値域は閉である．
+(2) $e^{-\ii sH}W(t)=W(t-s)e^{-\ii sH_0}$ で $t\to\pm\infty$ とする．$s$ で微分すれば生成子の関係が得られる（Stone の定理）．値域が $e^{-\ii sH}$ で不変なので，その射影は $H$ のスペクトル射影と可換である．
+(3) (2) から，$\Omega_\pm$ は $H_0$ と $H|_{\operatorname{Ran}\Omega_\pm}$ のユニタリ同値を与え，スペクトル測度について $\mu^H_{\Omega_\pm\phi}=\mu^{H_0}_\phi$．$H_0$ のスペクトル測度は $\mu^{H_0}_\phi(\Delta)=\int_{\{|\xi|^2\in\Delta\}}|\hat\phi(\xi)|^2\dd\xi$ で，極座標で書けば Lebesgue 測度に関して絶対連続である（$\Delta$ が零集合ならば $\{|\xi|^2\in\Delta\}$ も零集合）．
+\end{proof}

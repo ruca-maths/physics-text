@@ -1,0 +1,34 @@
+\section{時間発展}\label{sec:54-5}
+
+\begin{axiom}[Q4：時間発展]\label{ax:54-dynamics}
+孤立した系の時間発展は強連続な 1 パラメータユニタリ群 $U(t)$ で与えられ，時刻 $0$ の状態 $\rho$ は時刻 $t$ で $\rho_t\defeq U(t)\rho U(t)^*$ になる．Stone の定理（ch12 定理~\ref{thm:12-stone}）により $U(t)=e^{-\ii tH/\hbar}$ となる自己共役作用素 $H$ がただ一つ存在し，これを \textbf{Hamiltonian} という．
+\end{axiom}
+
+\begin{proposition}[Schrödinger 方程式]\label{prop:54-schrodinger}
+$\psi\in\Dom(H)$ ならば $\psi_t\defeq U(t)\psi\in\Dom(H)$ で，$t\mapsto\psi_t$ は強微分可能であり
+\[
+\ii\hbar\frac{\dd}{\dd t}\psi_t=H\psi_t .
+\]
+逆に，強微分可能な $\phi\colon\R\to\Dom(H)$ がこの方程式を満たし $\phi(0)=\psi$ ならば $\phi(t)=U(t)\psi$．
+\end{proposition}
+\begin{proof}
+$U(t)$ と $H$ は関数計算で可換なので $U(t)\Dom(H)=\Dom(H)$．$\frac{U(t+s)\psi-U(t)\psi}s=U(t)\frac{U(s)\psi-\psi}s\to U(t)(-\ii H/\hbar)\psi$（Stone の定理と $U(t)$ の有界性）．一意性：$\chi(t)\defeq U(t)^*\phi(t)=U(-t)\phi(t)$ を微分すると，積の微分（$U(-t)$ は強連続で一様有界）により $\chi'(t)=U(-t)(\ii H/\hbar)\phi(t)+U(-t)\phi'(t)=0$ で，$\chi$ は定数 $\psi$．
+\end{proof}
+
+\begin{proposition}[Heisenberg 描像]\label{prop:54-heisenberg}
+観測量 $A$ について $A_t\defeq U(t)^*AU(t)$（$\Dom(A_t)=U(t)^*\Dom(A)$）は自己共役で，$P^{A_t}(\Delta)=U(t)^*P^A(\Delta)U(t)$．したがって
+\[
+\Tr\bigl(\rho_tP^A(\Delta)\bigr)=\Tr\bigl(\rho P^{A_t}(\Delta)\bigr)
+\]
+（Schrödinger 描像と Heisenberg 描像の同値性）．$A$ が有界で $\psi\in\Dom(H)$, $A\psi\in\Dom(H)$ などの条件のもとで $\frac{\dd}{\dd t}A_t=\frac\ii\hbar[H,A_t]$（弱い意味で）．
+\end{proposition}
+\begin{proof}
+ユニタリ同値は自己共役性と関数計算を保つ：$V$ をユニタリとすると $V^*AV$ は自己共役で，$f(V^*AV)=V^*f(A)V$（スペクトル定理の表示 $(X,\mu,a,U_0)$ を $(X,\mu,a,U_0V)$ に替える）．トレースの巡回性（ch09 定理~\ref{thm:09-trace}(3)）から $\Tr(U\rho U^*P)=\Tr(\rho U^*PU)$．微分の式は 命題~\ref{prop:54-schrodinger} を両側に用いる．
+\end{proof}
+
+\begin{corollary}[保存量]\label{cor:54-conserved}
+観測量 $A$ が $H$ と強可換ならば，任意の状態について $A$ の分布は時間によらない：$\mu^A_{\rho_t}=\mu^A_\rho$．
+\end{corollary}
+\begin{proof}
+強可換性から $P^A(\Delta)$ は $H$ のスペクトル射影と可換で，したがって $U(t)=e^{-\ii tH/\hbar}$（$H$ の関数計算の強極限）とも可換．$P^{A_t}(\Delta)=U(t)^*P^A(\Delta)U(t)=P^A(\Delta)$．
+\end{proof}

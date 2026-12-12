@@ -1,0 +1,37 @@
+\section{min--max 原理と変分法}\label{sec:59-2}
+
+\begin{theorem}[min--max 原理]\label{thm:59-minmax}
+$H$ を下に有界な自己共役作用素とし，形式定義域を $Q(H)$ とする．$n\ge1$ について
+\[
+\mu_n(H)\defeq\sup_{\phi_1,\dots,\phi_{n-1}\in\Hil}\ \inf\Bigl\{\ip\psi{H\psi}\Bigm|\psi\in Q(H),\ \norm\psi=1,\ \psi\perp\phi_1,\dots,\phi_{n-1}\Bigr\}
+\]
+とおく（$\ip\psi{H\psi}$ は二次形式の値）．$\Sigma\defeq\inf\sigma_{\mathrm{ess}}(H)$（$\sigma_{\mathrm{ess}}=\emptyset$ ならば $+\infty$）とする．このとき各 $n$ について次のいずれか一方が成り立つ．
+\begin{enumerate}
+\item $\mu_n<\Sigma$ であり，$\mu_n$ は $H$ の $\Sigma$ より下の固有値を多重度を込めて小さい順に並べたときの $n$ 番目である．
+\item $\mu_n=\Sigma$ であり，$\mu_n=\mu_{n+1}=\cdots$ で，$\Sigma$ より下には多重度を込めて高々 $n-1$ 個の固有値しかない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$E_1\le E_2\le\cdots$ を $(-\infty,\Sigma)$ 内の固有値を多重度を込めて並べたもの（$N\le\infty$ 個），$e_k$ を対応する正規直交固有ベクトルとする．$(-\infty,\Sigma)\cap\sigma(H)$ は離散スペクトルなので，$P_H((-\infty,\lambda))$ は $\lambda<\Sigma$ ならば有限階数で，その値域は $\{e_k\st E_k<\lambda\}$ で張られる．
+\emph{(a) 上からの評価.} $n\le N$ とし，$\phi_1,\dots,\phi_{n-1}$ を任意にとる．$\spn\{e_1,\dots,e_n\}$ には $\phi_j$ すべてと直交する単位ベクトル $\psi=\sum_{k\le n}c_ke_k$ がある（$n$ 次元空間に $n-1$ 個の線形条件）．$\ip\psi{H\psi}=\sum|c_k|^2E_k\le E_n$．よって $\mu_n\le E_n$．$n>N$ のときも，任意の $\varepsilon>0$ について $\operatorname{Ran}P_H((-\infty,\Sigma+\varepsilon))$ は無限次元（$\Sigma\in\sigma_{\mathrm{ess}}$）なので，同様にしてその中に $\phi_j$ と直交する単位ベクトルがとれ，$\mu_n\le\Sigma+\varepsilon$．よって $\mu_n\le\Sigma$．
+\emph{(b) 下からの評価.} $n\le N$ のとき $\phi_j\defeq e_j$（$j<n$）とおくと，$\psi\perp e_1,\dots,e_{n-1}$ ならば $\psi$ は $\operatorname{Ran}P_H((-\infty,E_n))=\spn\{e_k\st E_k<E_n\}\subset\spn\{e_1,\dots,e_{n-1}\}$ と直交し，そのスペクトル測度は $[E_n,\infty)$ に台をもつので，$\ip\psi{H\psi}\ge E_n$．よって $\mu_n\ge E_n$．$n>N$ のときは $\phi_j\defeq e_j$（$j\le N$），残りを $0$ とおくと，$\psi\perp e_1,\dots,e_N$ のスペクトル測度は $[\Sigma,\infty)$ に台をもち，$\mu_n\ge\Sigma$．
+以上から，$n\le N$ ならば $\mu_n=E_n<\Sigma$，$n>N$ ならば $\mu_n=\Sigma$．
+\end{proof}
+
+\begin{corollary}[比較定理と変分法]\label{cor:59-comparison}
+\begin{enumerate}
+\item $H\le H'$（$Q(H')\subset Q(H)$ で，$Q(H')$ 上で $\ip\psi{H\psi}\le\ip\psi{H'\psi}$）ならば，すべての $n$ で $\mu_n(H)\le\mu_n(H')$．
+\item（Rayleigh--Ritz）$Q(H)$ の $n$ 次元部分空間 $L$ について $\sup_{\psi\in L,\norm\psi=1}\ip\psi{H\psi}<\Sigma$ ならば，$H$ は $\Sigma$ より下に多重度を込めて少なくとも $n$ 個の固有値をもつ．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 定義の $\inf$ をとる集合が $H'$ のほうが小さく，被積分量も大きい．(2) 任意の $\phi_1,\dots,\phi_{n-1}$ について $L$ には $\phi_j$ と直交する単位ベクトルがあるので，$\mu_n\le\sup_L\ip\psi{H\psi}<\Sigma$．定理~\ref{thm:59-minmax} の (1) が成り立つ．
+\end{proof}
+
+\begin{example}[Coulomb ポテンシャルは無限個の束縛状態をもつ]
+$H=-\Delta-Z/|x|$（$Z>0$）．$\phi\in C_c^\infty(\R^3)$ を球対称で，$\norm\phi=1$，台が $\{1<|x|<2\}$ に含まれるものとし，$\phi_R(x)\defeq R^{-3/2}\phi(x/R)$ とおく．
+\[
+\ip{\phi_R}{H\phi_R}=R^{-2}\norm{\nabla\phi}^2-ZR^{-1}\ip\phi{|x|^{-1}\phi}.
+\]
+$R$ が大きければ右辺は負である．$R_k\defeq4^k$ とすると $\phi_{R_k}$ の台は互いに交わらないので，それらの張る $n$ 次元空間上で二次形式は $\max_k\ip{\phi_{R_k}}{H\phi_{R_k}}<0=\Sigma$ で押さえられる．系~\ref{cor:59-comparison} により $H$ は無限個の負の固有値をもつ．これは定理~\ref{thm:59-hydrogen} と整合する．
+\end{example}

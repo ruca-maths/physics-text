@@ -1,0 +1,70 @@
+\section{Weyl 量子化と Moyal 積}\label{sec:64-2}
+
+以下 $\R^{2n}$ の点を $(q,p)$，$z=(\alpha,\beta)\in\R^{2n}$ について $e_z(q,p)\defeq e^{\ii(\alpha\cdot q+\beta\cdot p)}$，$\sigma(z,w)\defeq\alpha\cdot\beta'-\beta\cdot\alpha'$（$w=(\alpha',\beta')$）とし，$L^2(\R^n)$ 上の Weyl 作用素を $U_z\defeq e^{\ii(\alpha\cdot Q+\beta\cdot P)}$（$P=-\ii\hbar\nabla$；ch57 の Weyl 系）とする．
+
+\begin{lemma}[Weyl 作用素の積]\label{lem:64-weyl-product}
+$U_zU_w=e^{-\ii\hbar\sigma(z,w)/2}U_{z+w}$．したがって $\frac1{\ii\hbar}[U_z,U_w]=-\frac2\hbar\sin\bigl(\frac{\hbar\sigma(z,w)}2\bigr)U_{z+w}$．
+\end{lemma}
+\begin{proof}
+ch57 補題~\ref{lem:57-weyl-product} を $\hbar$ を含めて書き直したもの（$[\alpha\cdot Q+\beta\cdot P,\alpha'\cdot Q+\beta'\cdot P]=\ii\hbar\sigma(z,w)$ と，交換子がスカラーの場合の $e^Ae^B=e^{A+B}e^{[A,B]/2}$；ch62 定理~\ref{thm:62-weyl} の証明と同様）．
+\end{proof}
+
+\begin{definition}[Weyl 量子化]\label{def:64-weyl}
+$a\in\mathcal S(\R^{2n})$ について
+\[
+\hat a(z)\defeq(2\pi)^{-2n}\int a(q,p)e^{-\ii(\alpha\cdot q+\beta\cdot p)}\dd q\,\dd p\qquad\Bigl(a=\int\hat a(z)e_z\dd z\Bigr)
+\]
+とおき，
+\[
+W_\hbar(a)\defeq\int_{\R^{2n}}\hat a(z)U_z\,\dd z\qquad(\text{強収束する Bochner 積分})
+\]
+を $a$ の \textbf{Weyl 量子化}という．
+\end{definition}
+
+\begin{proposition}[Weyl 量子化の基本性質]\label{prop:64-weyl-properties}
+$a\in\mathcal S(\R^{2n})$ について次が成り立つ．
+\begin{enumerate}
+\item $\norm{W_\hbar(a)}\le\norm{\hat a}_{L^1}$，$W_\hbar(\bar a)=W_\hbar(a)^*$．
+\item $W_\hbar(a)$ は積分核
+\[
+K_a(x,y)=(2\pi\hbar)^{-n}\int a\Bigl(\frac{x+y}2,\xi\Bigr)e^{\ii(x-y)\cdot\xi/\hbar}\dd\xi
+\]
+をもち，Hilbert--Schmidt 作用素で $\norm{W_\hbar(a)}_{\mathrm{HS}}=(2\pi\hbar)^{-n/2}\norm a_{L^2}$．
+\item（共変性）$U_wW_\hbar(a)U_w^*=W_\hbar(a\circ T_w)$，$T_w(q,p)\defeq(q+\hbar\beta',p-\hbar\alpha')$（$w=(\alpha',\beta')$；位相空間の平行移動）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\norm{U_z}=1$ と $U_z^*=U_{-z}$，$\widehat{\bar a}(z)=\overline{\hat a(-z)}$．
+(2) $U_z$ は $(U_z\psi)(x)=e^{\ii\alpha\cdot x+\ii\hbar\alpha\cdot\beta/2}\psi(x+\hbar\beta)$ と作用する（Weyl 系の積の公式から）．これを積分に代入し，$y=x+\hbar\beta$ と変数変換して $\alpha$ について Fourier 逆変換を行うと核の式が得られる．$u=\frac{x+y}2$, $v=x-y$ と変換すると（Jacobian $1$），$\xi$ についての Plancherel の定理から $\int|K_a|^2\dd x\dd y=(2\pi\hbar)^{-2n}(2\pi\hbar)^n\int|a(u,\xi)|^2\dd u\dd\xi$．
+(3) 補題~\ref{lem:64-weyl-product} から $U_wU_zU_w^*=e^{-\ii\hbar\sigma(w,z)}U_z$ で，$e^{-\ii\hbar\sigma(w,z)}e_z=e_z\circ T_w$ を確かめる．
+\end{proof}
+
+\begin{definition}[Moyal 積]\label{def:64-moyal}
+$a,b\in\mathcal S(\R^{2n})$ について $W_\hbar(a)W_\hbar(b)=W_\hbar(a\star_\hbar b)$ で定まる $a\star_\hbar b$ を \textbf{Moyal 積}という．補題~\ref{lem:64-weyl-product} から
+\[
+\widehat{a\star_\hbar b}(u)=\int\hat a(z)\hat b(u-z)e^{-\ii\hbar\sigma(z,u-z)/2}\dd z ,
+\]
+特に $e_z\star_\hbar e_w=e^{-\ii\hbar\sigma(z,w)/2}e_{z+w}$．
+\end{definition}
+
+\begin{theorem}[Weyl 量子化の漸近的な Dirac 条件]\label{thm:64-weyl-dirac}
+$a,b\in\mathcal S(\R^{2n})$ について，$C_k(a)\defeq\int|z|^k|\hat a(z)|\dd z$ とおくと
+\[
+\norm{W_\hbar(a)W_\hbar(b)-W_\hbar(ab)}\le\frac\hbar2C_1(a)C_1(b),
+\]
+\[
+\Bigl\|\frac1{\ii\hbar}[W_\hbar(a),W_\hbar(b)]-W_\hbar(\{a,b\})\Bigr\|\le\frac{\hbar^2}{24}C_3(a)C_3(b).
+\]
+特に $\hbar\to0$ で von Neumann の条件と Dirac の条件が成り立つ．
+\end{theorem}
+\begin{proof}
+$ab=\int\int\hat a(z)\hat b(w)e_{z+w}$ と補題~\ref{lem:64-weyl-product} から
+\[
+W_\hbar(a)W_\hbar(b)-W_\hbar(ab)=\int\!\!\int\hat a(z)\hat b(w)\bigl(e^{-\ii\hbar\sigma(z,w)/2}-1\bigr)U_{z+w}\dd z\dd w,
+\]
+$|e^{\ii t}-1|\le|t|$ と $|\sigma(z,w)|\le|z||w|$ から第 1 式．$\{e_z,e_w\}=(\ii\alpha\cdot\ii\beta'-\ii\beta\cdot\ii\alpha')e_{z+w}=-\sigma(z,w)e_{z+w}$ なので
+\[
+\frac1{\ii\hbar}[W_\hbar(a),W_\hbar(b)]-W_\hbar(\{a,b\})=\int\!\!\int\hat a(z)\hat b(w)\Bigl(\sigma(z,w)-\frac2\hbar\sin\frac{\hbar\sigma(z,w)}2\Bigr)U_{z+w}\dd z\dd w .
+\]
+$|t-2\hbar^{-1}\sin(\hbar t/2)|\le\frac{\hbar^2|t|^3}{24}$ と $|\sigma(z,w)|^3\le|z|^3|w|^3$ から第 2 式が従う（$\hat a,\hat b\in\mathcal S$ なので $C_k$ は有限）．
+\end{proof}

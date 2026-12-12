@@ -1,0 +1,39 @@
+\section{Kochen--Specker の定理}\label{sec:55-6}
+
+\begin{definition}[非文脈的な値の割り当て]\label{def:55-valuation}
+有限次元 Hilbert 空間 $\Hil$ 上のエルミート作用素の集合 $\mathcal O$ について，写像 $v\colon\mathcal O\to\R$ が\textbf{非文脈的な値の割り当て}であるとは，
+\begin{enumerate}
+\item（スペクトル条件）$v(A)\in\sigma(A)$，
+\item（関数条件）互いに可換な $A_1,\dots,A_k\in\mathcal O$ と多項式 $f$ について $f(A_1,\dots,A_k)\in\mathcal O$ ならば $v(f(A_1,\dots,A_k))=f(v(A_1),\dots,v(A_k))$
+\end{enumerate}
+を満たすことをいう．これは「すべての観測量が測定前に確定した値をもち，その値は同時に測定する他の観測量（文脈）によらない」という隠れた変数理論の要請を表す．
+\end{definition}
+
+\begin{lemma}[可換なエルミート行列の同時対角化]\label{lem:55-simultaneous}
+互いに可換なエルミート行列 $A_1,\dots,A_k$ は同時に対角化でき，あるエルミート行列 $C$ と実多項式 $g_i$ で $A_i=g_i(C)$ と書ける．
+\end{lemma}
+\begin{proof}
+$A_1$ の固有空間は $A_2,\dots,A_k$ で不変なので，帰納法により共通の固有ベクトルからなる正規直交基底がある．同時固有空間への分解 $\Hil=\bigoplus_jW_j$（$A_i|_{W_j}=a_{ij}$）について，相異なる実数 $c_j$ をとり $C\defeq\sum_jc_jP_{W_j}$ とする．Lagrange 補間で $g_i(c_j)=a_{ij}$ となる実多項式 $g_i$ をとれば $A_i=g_i(C)$．
+\end{proof}
+
+\begin{theorem}[Kochen--Specker の定理（Peres--Mermin の形）]\label{thm:55-kochen-specker}
+$\Hil=\C^2\otimes\C^2$ 上の次の 9 個の観測量の集合（とその積と $\pm\mathbf 1$）には，非文脈的な値の割り当てが存在しない：
+\[
+\begin{array}{ccc}
+\sigma_1\otimes\mathbf 1 & \mathbf 1\otimes\sigma_1 & \sigma_1\otimes\sigma_1\\
+\mathbf 1\otimes\sigma_2 & \sigma_2\otimes\mathbf 1 & \sigma_2\otimes\sigma_2\\
+\sigma_1\otimes\sigma_2 & \sigma_2\otimes\sigma_1 & \sigma_3\otimes\sigma_3
+\end{array}
+\]
+したがって $\dim\Hil=4m$（$m\ge1$）の Hilbert 空間では，すべての観測量に非文脈的な値を割り当てることはできない．
+\end{theorem}
+\begin{proof}
+\emph{(i) 各行・各列の 3 個の観測量は互いに可換.} 二つの観測量 $X\otimes Y$, $X'\otimes Y'$ は，$X,X'$ と $Y,Y'$ がそれぞれ可換か，ともに反可換ならば可換である（反可換なら符号 $(-1)^2=1$）．Pauli 行列の異なるもの同士は反可換なので，表の各行・各列について確かめられる（例：$\sigma_1\otimes\sigma_2$ と $\sigma_2\otimes\sigma_1$ は両成分とも反可換）．各観測量の 2 乗は $\mathbf 1$ で，固有値は $\pm1$．
+\emph{(ii) 各行・各列の積.} $\sigma_1\sigma_2=\ii\sigma_3$, $\sigma_2\sigma_1=-\ii\sigma_3$ を用いると，第 1 行と第 2 行の積は $\mathbf 1$，第 3 行の積は $(\ii\sigma_3\sigma_3)\otimes(-\ii\sigma_3\sigma_3)=\mathbf 1$．第 1 列と第 2 列の積は $\mathbf 1$，第 3 列の積は $(\sigma_1\sigma_2\sigma_3)\otimes(\sigma_1\sigma_2\sigma_3)=(\ii\mathbf 1)\otimes(\ii\mathbf 1)=-\mathbf 1$．
+\emph{(iii) 矛盾.} 非文脈的な値の割り当て $v$ があれば，(i) と関数条件（$f(x,y,z)=xyz$）から，各行・各列について $v$ の値の積は積の観測量の値 $v(\pm\mathbf 1)=\pm1$ に等しい．9 個の値 $v_{ij}\in\{\pm1\}$ の積を行ごとに計算すると $(+1)^3=1$，列ごとに計算すると $(+1)(+1)(-1)=-1$ で矛盾する．
+$\dim\Hil=4m$ の場合は $\Hil=\C^2\otimes\C^2\otimes\C^m$ とみなし，各観測量に $\otimes\mathbf 1_{\C^m}$ を付けて同じ議論を行う．
+\end{proof}
+
+\begin{remark}
+Kochen と Specker（1967）は $\dim\Hil=3$ で 117 個の射影を用いて定理を証明した（Peres による 33 個の射影の証明もある）．$\dim\Hil\ge3$ のすべての場合に，射影の有限集合で非文脈的な $\{0,1\}$ 値の割り当て（直交する射影の和が $\mathbf 1$ ならば値の和が $1$）が存在しないことが示される（\RLabel{引用}\cite{Q02}）．これは Gleason の定理からも従う：そのような割り当ては $L(\Hil)$ 上の $\{0,1\}$ 値の確率測度を与えるが，$\Tr(\rho P)$ は単位球面上で連続であり，$\{0,1\}$ 値をとる連続関数は球面の連結性から定数となり，枠関数の条件 $\sum_kf(e_k)=1$（$\dim\ge3$）と矛盾する．$\dim\Hil=2$ では非文脈的な割り当てが存在する（例~\ref{ex:55-dim2}）．
+\end{remark}

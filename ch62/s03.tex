@@ -1,0 +1,44 @@
+\section{Segal 場と Weyl 作用素}\label{sec:62-3}
+
+以下，本節と次節ではボソンを扱い，添字 $+$ を省略する．
+
+\begin{definition}[Segal 場]\label{def:62-segal}
+$f\in\mathfrak h$ について $\mathcal F_{\mathrm{fin}}$ 上の作用素 $\Phi_0(f)\defeq\frac1{\sqrt2}(a(f)+a^*(f))$ を考える．
+\end{definition}
+
+\begin{lemma}[解析ベクトル]\label{lem:62-analytic}
+$f_1,\dots,f_k\in\mathfrak h$，$\Psi\in\mathcal F^{(N)}$ について
+\[
+\norm{\Phi_0(f_1)\cdots\Phi_0(f_k)\Psi}\le2^{k/2}\prod_i\norm{f_i}\sqrt{\frac{(N+k)!}{N!}}\norm\Psi .
+\]
+したがって $\mathcal F_{\mathrm{fin}}$ の元は $\Phi_0(f)$ の解析ベクトルで，すべての $t\in\C$ について $\sum_k\frac{|t|^k}{k!}\norm{\Phi_0(f)^k\Psi}<\infty$．
+\end{lemma}
+\begin{proof}
+定理~\ref{thm:62-boundedness} (2) の証明により，$\mathcal F^{(M)}$ 上で $\norm{a^\#(f)}\le\sqrt{M+1}\norm f$，よって $\norm{\Phi_0(f)|_{\mathcal F^{(M)}}}\le\sqrt2\sqrt{M+1}\norm f$．$\Phi_0(f_k)\cdots$ を順に作用させると，途中のベクトルは $\mathcal F^{(M)}$（$M\le N+k-1$）の成分の和で，各段で因子 $\sqrt2\sqrt{N+j}\norm{f_j}$ 以下（$j=1,\dots,k$）がかかる．$\sum_k\frac{|t|^k}{k!}2^{k/2}\norm f^k\sqrt{(N+k)!/N!}$ は比判定法で収束する．
+\end{proof}
+
+\begin{proposition}[Segal 場の自己共役性]\label{prop:62-segal-sa}
+$\Phi_0(f)$ は本質的に自己共役である．その閉包を $\Phi(f)$ と書き，\textbf{Segal 場}という．$\mathcal F_{\mathrm{fin}}$ 上で $[\Phi(f),\Phi(g)]=\ii\operatorname{Im}\ip fg$．
+\end{proposition}
+\begin{proof}
+$\Phi_0(f)$ は対称で（補題~\ref{lem:62-adjoint}），解析ベクトルからなる不変な稠密部分空間 $\mathcal F_{\mathrm{fin}}$ をもつので，Nelson の解析ベクトル定理（\RLabel{引用}\cite{Q01}）により本質的に自己共役である．交換関係は CCR から $\frac12([a(f),a^*(g)]+[a^*(f),a(g)])=\frac12(\ip fg-\ip gf)=\ii\operatorname{Im}\ip fg$．
+\end{proof}
+
+\begin{theorem}[Weyl 作用素と Weyl の関係式]\label{thm:62-weyl}
+$W(f)\defeq e^{\ii\Phi(f)}$ はユニタリで，
+\begin{gather*}
+W(f)W(g)=e^{-\frac\ii2\operatorname{Im}\ip fg}W(f+g),\qquad W(f)^*=W(-f),\\
+\ip\Omega{W(f)\Omega}=e^{-\norm f^2/4}.
+\end{gather*}
+\end{theorem}
+\begin{proof}
+$\Psi\in\mathcal F_{\mathrm{fin}}$ について，$\Psi$ は $\Phi(f)$ の解析ベクトルなので $W(f)\Psi=\sum_k\frac{\ii^k}{k!}\Phi_0(f)^k\Psi$（スペクトル定理と優収束定理）．補題~\ref{lem:62-analytic} から二重級数 $\sum_{m,n}\frac1{m!n!}\norm{\Phi_0(f)^m\Phi_0(g)^n\Psi}$ は絶対収束し，$W(f)W(g)\Psi=\sum_{m,n}\frac{\ii^{m+n}}{m!n!}\Phi_0(f)^m\Phi_0(g)^n\Psi$．$A\defeq\ii\Phi_0(f)$, $B\defeq\ii\Phi_0(g)$ の交換子 $c\defeq[A,B]=-\ii\operatorname{Im}\ip fg$ はスカラーなので，非可換な多項式の恒等式
+\[
+\sum_{m+n=k}\frac{A^mB^n}{m!n!}=\sum_{2l+p=k}\frac{(c/2)^l}{l!}\frac{(A+B)^p}{p!}\qquad(k\ge0)
+\]
+（$(A+B)^p$ を $A^mB^n$ の順に並べ替えると，$B$ が $A$ を追い越すたびに $c$ が出ることによる．$e^Ae^B=e^{A+B}e^{c/2}$ の形式的冪級数としての等式）が成り立ち，絶対収束により並べ替えができるので，$W(f)W(g)\Psi=e^{c/2}W(f+g)\Psi$．$\mathcal F_{\mathrm{fin}}$ は稠密で両辺は有界なので，全体で成り立つ．$W(f)^*=e^{-\ii\Phi(f)}=W(-f)$．真空期待値：$A_\pm\defeq\frac\ii{\sqrt2}a^{\#}(f)$（$A_+=\frac\ii{\sqrt2}a^*(f)$, $A_-=\frac\ii{\sqrt2}a(f)$）について $[A_+,A_-]=\frac12\norm f^2$，上と同様にして $W(f)\Omega=e^{-\norm f^2/4}e^{A_+}e^{A_-}\Omega=e^{-\norm f^2/4}e^{A_+}\Omega$．$\ip\Omega{e^{A_+}\Omega}=1$（$e^{A_+}\Omega-\Omega$ は 1 粒子以上の成分のみをもつ）．
+\end{proof}
+
+\begin{definition}[コヒーレント状態]\label{def:62-coherent}
+$\eta\in\mathfrak h$ について $\varepsilon(\eta)\defeq\sum_{n=0}^\infty\frac{\eta^{\otimes n}}{\sqrt{n!}}$ を\textbf{指数ベクトル}という．$\norm{\varepsilon(\eta)}^2=e^{\norm\eta^2}$，$a(f)\varepsilon(\eta)=\ip f\eta\varepsilon(\eta)$ である（$a(f)\eta^{\otimes n}=\sqrt n\ip f\eta\eta^{\otimes(n-1)}$ から）．$e^{-\norm\eta^2/2}\varepsilon(\eta)$ を\textbf{コヒーレント状態}という．ch57 の 1 自由度のコヒーレント状態の無限自由度版である．
+\end{definition}

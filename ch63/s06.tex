@@ -1,0 +1,38 @@
+\section{量子と古典の統一的記述：変形量子化}\label{sec:63-6}
+
+\begin{definition}[厳密変形量子化]\label{def:63-strict-deformation}
+$I\subset[0,\infty)$ を $0$ を集積点とする集合とする．Poisson 多様体 $M$ の\textbf{厳密変形量子化}とは，C$^*$ 環の族 $\{\mathfrak A_\hbar\}_{\hbar\in I}$（$\mathfrak A_0=C_0(M)$）と，Poisson 代数の稠密部分代数 $\mathcal P\subset C_0(M)$ から $\mathfrak A_\hbar$ への線形写像 $Q_\hbar$（$Q_0=$ 包含，$Q_\hbar(\bar f)=Q_\hbar(f)^*$）の組で，$f,g\in\mathcal P$ について次を満たすものをいう．
+\begin{enumerate}
+\item（Rieffel の条件）$\hbar\mapsto\norm{Q_\hbar(f)}_\hbar$ は連続．
+\item（von Neumann の条件）$\norm{Q_\hbar(f)Q_\hbar(g)-Q_\hbar(fg)}_\hbar\to0$（$\hbar\to0$）．
+\item（Dirac の条件）$\norm{\frac1{\ii\hbar}[Q_\hbar(f),Q_\hbar(g)]-Q_\hbar(\{f,g\})}_\hbar\to0$（$\hbar\to0$）．
+\end{enumerate}
+\end{definition}
+
+本節では $M=\R^2\cong\C$（$z=(q+\ii p)/\sqrt2$）について，コヒーレント状態による量子化を調べる．$\hbar>0$ について，ch57 のコヒーレント状態を $\hbar$ でスケールした $\psi^\hbar_z$（$L^2(\R)$ の単位ベクトルで，$\ip{\psi^\hbar_z}{\psi^\hbar_w}$ の絶対値は $e^{-|z-w|^2/2\hbar}$）をとると，ch57 命題~\ref{prop:57-coherent} (3) から
+\[
+\frac1{\pi\hbar}\int_\C\ket{\psi^\hbar_z}\bra{\psi^\hbar_z}\dd A(z)=\mathbf 1\qquad\text{（弱積分）}.
+\]
+
+\begin{definition}[反 Wick（Berezin）量子化]\label{def:63-berezin}
+$f\in C_0(\C)$ について $Q_\hbar(f)\defeq\frac1{\pi\hbar}\int f(z)\ket{\psi^\hbar_z}\bra{\psi^\hbar_z}\dd A(z)$（弱積分）とする．
+\end{definition}
+
+\begin{theorem}[古典極限でのノルムの連続性]\label{thm:63-berezin-norm}
+$f\in C_0(\C)$ について，$Q_\hbar(f)$ は有界作用素で，$\norm{Q_\hbar(f)}\le\norm f_\infty$，$Q_\hbar(\bar f)=Q_\hbar(f)^*$，$f\ge0$ ならば $Q_\hbar(f)\ge0$ であり，
+\[
+\lim_{\hbar\to0}\norm{Q_\hbar(f)}=\norm f_\infty .
+\]
+すなわち，$\mathfrak A_0\defeq C_0(\C)$ と $\mathfrak A_\hbar\defeq$（$Q_\hbar(f)$ の生成する C$^*$ 環）は $\hbar=0$ でノルムについて連続につながる．
+\end{theorem}
+\begin{proof}
+$\phi,\psi\in L^2$ について $|\ip\phi{Q_\hbar(f)\psi}|\le\frac{\norm f_\infty}{\pi\hbar}\int|\ip\phi{\psi_z}||\ip{\psi_z}\psi|\dd A\le\norm f_\infty\norm\phi\norm\psi$（Cauchy--Schwarz と分解の恒等式 $\frac1{\pi\hbar}\int|\ip{\psi_z}\psi|^2\dd A=\norm\psi^2$）．随伴と正値性は定義から．下からの評価：$w\in\C$ について
+\[
+\ip{\psi_w}{Q_\hbar(f)\psi_w}=\frac1{\pi\hbar}\int f(z)e^{-|z-w|^2/\hbar}\dd A(z)=(f*G_\hbar)(w),
+\]
+$G_\hbar(z)\defeq\frac1{\pi\hbar}e^{-|z|^2/\hbar}$ は全積分 $1$ の Gauss 関数で，$\hbar\to0$ で原点に集中する．$f$ は一様連続なので $f*G_\hbar\to f$ が一様に成り立つ（$|f*G_\hbar(w)-f(w)|\le\sup_{|z|\le\delta}|f(w-z)-f(w)|+2\norm f_\infty\int_{|z|>\delta}G_\hbar$）．よって $\norm{Q_\hbar(f)}\ge\sup_w|(f*G_\hbar)(w)|\to\norm f_\infty$．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:63-berezin-norm} は Rieffel の条件の $\hbar=0$ での連続性である．von Neumann と Dirac の条件，および $\hbar>0$ での連続性も，$f$ が十分滑らかならば成り立ち，$\R^{2n}$ の厳密変形量子化が得られる（\RLabel{引用}\cite{Q12}, Rieffel 1989, Landsman の成書）．この枠組みでは，古典極限は「$\hbar\to0$ での C$^*$ 環の連続場」として，量子と古典を一つの数学的対象に統合する．Weyl 量子化と半古典解析による定式化は ch64 で扱う．
+\end{remark}

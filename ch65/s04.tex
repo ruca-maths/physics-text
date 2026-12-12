@@ -1,0 +1,55 @@
+\section{エントロピー}\label{sec:65-4}
+
+\begin{definition}[von Neumann エントロピーと相対エントロピー]\label{def:65-entropy}
+$\rho\in\mathcal D(\Hil)$ について $S(\rho)\defeq-\Tr(\rho\log\rho)$（$0\log0\defeq0$）を \textbf{von Neumann エントロピー}という．$\rho,\sigma\in\mathcal D(\Hil)$ について，$\operatorname{supp}\rho\subset\operatorname{supp}\sigma$ ならば
+\[
+S(\rho\|\sigma)\defeq\Tr\bigl(\rho(\log\rho-\log\sigma)\bigr),
+\]
+そうでなければ $S(\rho\|\sigma)\defeq+\infty$ を\textbf{相対エントロピー}という．合成系 $AB$ の状態 $\rho_{AB}$ について $S(A)\defeq S(\rho_A)$（$\rho_A=\Tr_B\rho_{AB}$）などと書く．
+\end{definition}
+
+\begin{proposition}[エントロピーの基本性質]\label{prop:65-entropy-basic}
+\begin{enumerate}
+\item $0\le S(\rho)\le\log\dim\Hil$．$S(\rho)=0$ は $\rho$ が純粋であることと同値．$S(\rho)=\log d$ は $\rho=\mathbf 1/d$ と同値．
+\item $S(U\rho U^*)=S(\rho)$，$S(\rho\otimes\sigma)=S(\rho)+S(\sigma)$．
+\item（Klein の不等式）$S(\rho\|\sigma)\ge0$ で，等号は $\rho=\sigma$ のときに限る．
+\item 純粋状態 $\ket\Psi\in\Hil_A\otimes\Hil_B$ について $S(A)=S(B)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 固有値 $p_i$ について $S=-\sum p_i\log p_i$ は Shannon エントロピーで，$0$ になるのは $p$ が 1 点に集中する場合に限る．上界は (3) を $\sigma=\mathbf 1/d$ に適用して $0\le S(\rho\|\mathbf 1/d)=-S(\rho)+\log d$．
+(2) 関数計算の性質と $\log(\rho\otimes\sigma)=\log\rho\otimes\mathbf 1+\mathbf 1\otimes\log\sigma$．
+(3) $\operatorname{supp}\rho\subset\operatorname{supp}\sigma$ の場合，$\rho=\sum p_i\ket{e_i}\bra{e_i}$，$\sigma=\sum q_j\ket{f_j}\bra{f_j}$，$P_{ij}\defeq|\ip{e_i}{f_j}|^2$（二重確率行列）とすると
+\begin{align*}
+S(\rho\|\sigma)&=\sum_ip_i\log p_i-\sum_{i,j}P_{ij}p_i\log q_j\\
+&\ge\sum_ip_i\Bigl(\log p_i-\log\sum_jP_{ij}q_j\Bigr)=\sum_ip_i\log\frac{p_i}{r_i}\ge0
+\end{align*}
+（$r_i\defeq\sum_jP_{ij}q_j$；第 1 の不等号は $\log$ の凹性（Jensen），第 2 は古典的な Gibbs の不等式 $\sum p_i\log(p_i/r_i)\ge0$，$\sum r_i=1$）．等号の場合は両方の不等式の等号条件から $\rho=\sigma$（ch52 補題~\ref{lem:52-klein} の等号条件と同じ）．
+(4) Schmidt 分解（ch54 命題~\ref{prop:54-schmidt}）により $\rho_A$ と $\rho_B$ は同じ 0 でない固有値 $\lambda_n^2$ をもつ．
+\end{proof}
+
+\begin{theorem}[劣加法性と Araki--Lieb の不等式]\label{thm:65-subadditivity}
+合成系の状態 $\rho_{AB}$ について
+\[
+|S(A)-S(B)|\le S(AB)\le S(A)+S(B).
+\]
+右の不等式の等号は $\rho_{AB}=\rho_A\otimes\rho_B$ のときに限る．
+\end{theorem}
+\begin{proof}
+\emph{劣加法性.} $\operatorname{supp}\rho_{AB}\subset\operatorname{supp}\rho_A\otimes\operatorname{supp}\rho_B$（$\rho_{AB}$ の値域は $\operatorname{supp}\rho_A\otimes\Hil_B$ に含まれる：$(\mathbf 1-P_A)\otimes\mathbf 1$ の期待値は $\Tr((\mathbf 1-P_A)\rho_A)=0$）なので，
+\begin{align*}
+S(\rho_{AB}\|\rho_A\otimes\rho_B)&=-S(AB)-\Tr\bigl(\rho_{AB}(\log\rho_A\otimes\mathbf 1+\mathbf 1\otimes\log\rho_B)\bigr)\\
+&=-S(AB)+S(A)+S(B).
+\end{align*}
+Klein の不等式から $S(A)+S(B)-S(AB)\ge0$ で，等号条件も従う．
+\emph{Araki--Lieb.} 補助系 $C$ をとり $\rho_{AB}$ を純粋状態 $\ket\Psi\in\Hil_A\otimes\Hil_B\otimes\Hil_C$ に純粋化する（$\rho_{AB}$ のスペクトル分解 $\sum p_k\ket{e_k}\bra{e_k}$ について $\Psi\defeq\sum\sqrt{p_k}e_k\otimes c_k$）．命題~\ref{prop:65-entropy-basic} (4) から $S(AB)=S(C)$, $S(AC)=S(B)$．劣加法性を $AC$ に適用すると $S(B)=S(AC)\le S(A)+S(C)=S(A)+S(AB)$．$A,B$ を入れ替えて結論を得る．
+\end{proof}
+
+\begin{theorem}[強劣加法性とデータ処理不等式]\label{thm:65-ssa}
+\RLabel{引用}\cite{Q18}（Lieb--Ruskai 1973, Lindblad 1975, Uhlmann 1977）．
+\begin{enumerate}
+\item（強劣加法性）3 者系の状態について $S(ABC)+S(B)\le S(AB)+S(BC)$．
+\item（データ処理不等式）任意の量子チャネル $\Phi$ について $S(\Phi(\rho)\|\Phi(\sigma))\le S(\rho\|\sigma)$．
+\end{enumerate}
+(1) と (2) は同値である（(2) を部分トレース $\Phi=\Tr_C$ と状態 $\rho_{ABC}$ と $\sigma=\frac{\mathbf 1_A}{d_A}\otimes\rho_{BC}$ に適用すると (1) が得られ，逆は Stinespring の表現で (2) を部分トレースの場合に帰着する）．証明の核心は Lieb の凹性定理（$A\mapsto\Tr(K^*A^tKB^{1-t})$ の凹性）である．
+\end{theorem}

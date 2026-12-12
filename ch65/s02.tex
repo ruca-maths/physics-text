@@ -1,0 +1,58 @@
+\section{Choi・Kraus・Stinespring の表現}\label{sec:65-2}
+
+$\{\ket i\}_{i=1}^n$ を $\C^n$ の標準基底，$E_{ij}\defeq\ket i\bra j$ とし，$\ket\Omega\defeq\sum_i\ket i\otimes\ket i\in\C^n\otimes\C^n$（正規化しない最大エンタングル状態）とする．
+
+\begin{definition}[Choi 行列]\label{def:65-choi}
+線形写像 $\Phi\colon M_n\to M_m$ の \textbf{Choi 行列}を
+\[
+C_\Phi\defeq(\mathrm{id}_n\otimes\Phi)(\ket\Omega\bra\Omega)=\sum_{i,j}E_{ij}\otimes\Phi(E_{ij})\in M_n\otimes M_m
+\]
+とする．$\Phi\mapsto C_\Phi$ は線形同型（\textbf{Choi--Jamio\l kowski 同型}）で，$\Phi(A)=\Tr_1\bigl((A^{\mathrm T}\otimes\mathbf 1)C_\Phi\bigr)$．
+\end{definition}
+
+\begin{proof}[同型であることの証明]
+$\Phi(E_{ij})$ が $C_\Phi$ の $(i,j)$ ブロックとして読み取れるので単射で，両辺の次元は $n^2m^2$．逆の式は $A=E_{kl}$ について $\Tr_1((E_{lk}\otimes\mathbf 1)\sum E_{ij}\otimes\Phi(E_{ij}))=\Phi(E_{kl})$．
+\end{proof}
+
+\begin{theorem}[Choi の定理]\label{thm:65-choi}
+線形写像 $\Phi\colon M_n\to M_m$ について次は同値である．
+\begin{enumerate}
+\item $\Phi$ は完全正値．
+\item $\Phi$ は $n$-正値．
+\item $C_\Phi\ge0$．
+\item（Kraus 表現）$K_1,\dots,K_r\in M_{m\times n}$（$r\le nm$）が存在して $\Phi(A)=\sum_{a=1}^rK_aAK_a^*$．
+\end{enumerate}
+さらに $\Phi$ が TP であることは $\sum_aK_a^*K_a=\mathbf 1_n$ と同値である．
+\end{theorem}
+\begin{proof}
+(1)$\Rightarrow$(2) は定義から．(2)$\Rightarrow$(3)：$\ket\Omega\bra\Omega\ge0$ なので $C_\Phi=(\mathrm{id}_n\otimes\Phi)(\ket\Omega\bra\Omega)\ge0$．
+(3)$\Rightarrow$(4)：$C_\Phi\ge0$ のスペクトル分解 $C_\Phi=\sum_{a=1}^r\ket{v_a}\bra{v_a}$（固有ベクトルに固有値の平方根を掛けたもの；$r\le nm$）をとる．$v_a=\sum_i\ket i\otimes w_{a,i}$（$w_{a,i}\in\C^m$）と書き，$K_a\ket i\defeq w_{a,i}$ で $K_a\in M_{m\times n}$ を定めると $v_a=(\mathbf 1\otimes K_a)\ket\Omega$．よって
+\[
+\sum_{i,j}E_{ij}\otimes\Phi(E_{ij})=C_\Phi=\sum_a(\mathbf 1\otimes K_a)\ket\Omega\bra\Omega(\mathbf 1\otimes K_a^*)=\sum_{i,j}E_{ij}\otimes\sum_aK_aE_{ij}K_a^* ,
+\]
+$(i,j)$ ブロックを比べて $\Phi(E_{ij})=\sum_aK_aE_{ij}K_a^*$，線形性から (4)．
+(4)$\Rightarrow$(1)：$(\mathrm{id}_k\otimes\Phi)(X)=\sum_a(\mathbf 1\otimes K_a)X(\mathbf 1\otimes K_a)^*$ は $X\ge0$ を正に写す．
+TP：$\Tr\sum K_aAK_a^*=\Tr\bigl((\sum K_a^*K_a)A\bigr)$ がすべての $A$ で $\Tr A$ に等しいことと $\sum K_a^*K_a=\mathbf 1$ は同値である．
+\end{proof}
+
+\begin{example}[転置写像は正値だが完全正値でない]\label{ex:65-transpose}
+$\theta(A)\defeq A^{\mathrm T}$ は正値（$A\ge0$ ならば $A^{\mathrm T}=\bar A\ge0$）．Choi 行列は $C_\theta=\sum E_{ij}\otimes E_{ji}$ で，これは交換作用素 $\mathrm{SWAP}$（$\ket i\otimes\ket j\mapsto\ket j\otimes\ket i$）である．$n\ge2$ のとき反対称なベクトル $\ket1\otimes\ket2-\ket2\otimes\ket1$ は固有値 $-1$ の固有ベクトルなので $C_\theta\not\ge0$ で，Choi の定理により $\theta$ は完全正値でない．
+\end{example}
+
+\begin{theorem}[Stinespring の表現定理（有限次元）]\label{thm:65-stinespring}
+$\Phi\colon M_n\to M_m$ を量子チャネルとすると，有限次元の Hilbert 空間 $\mathcal K$（$\dim\mathcal K\le nm$）と等長作用素 $V\colon\C^n\to\C^m\otimes\mathcal K$ が存在して
+\[
+\Phi(\rho)=\Tr_{\mathcal K}(V\rho V^*)\qquad(\rho\in M_n).
+\]
+Heisenberg 描像では $\Phi^*(B)=V^*(B\otimes\mathbf 1_{\mathcal K})V$．さらに $n=m$ のとき，環境 $\mathcal E$ の純粋状態 $\ket{e_0}$ と $\C^n\otimes\mathcal E$ 上のユニタリ $U$ で $\Phi(\rho)=\Tr_{\mathcal E}(U(\rho\otimes\ket{e_0}\bra{e_0})U^*)$ となるものが存在する．
+\end{theorem}
+\begin{proof}
+Kraus 表現（定理~\ref{thm:65-choi}）をとり，$\mathcal K\defeq\C^r$ の基底 $\{\ket a\}$ について $V\psi\defeq\sum_aK_a\psi\otimes\ket a$ とおく．$V^*V=\sum K_a^*K_a=\mathbf 1$ で等長．$\Tr_{\mathcal K}(V\rho V^*)=\sum_{a,b}K_a\rho K_b^*\Tr(\ket a\bra b)=\sum_aK_a\rho K_a^*$．Heisenberg 描像は随伴をとる．ユニタリ拡張：$\mathcal E\defeq\mathcal K$，$\ket{e_0}$ を単位ベクトルとし，$\psi\otimes\ket{e_0}\mapsto V\psi$ は $\C^n\otimes\ket{e_0}$ から $\C^n\otimes\mathcal E$ への等長写像なので，直交補空間の間の任意のユニタリで延長して $U$ を得る．
+\end{proof}
+
+\begin{proposition}[Kraus 表現の一意性]\label{prop:65-kraus-unique}
+$\{K_a\}_{a=1}^r$, $\{L_b\}_{b=1}^s$（$r\le s$ とし，$K_a\defeq0$ for $r<a\le s$ で補う）が同じ写像 $\Phi$ の Kraus 表現であることと，ユニタリ行列 $(u_{ab})$ で $L_b=\sum_au_{ba}K_a$ となるものが存在することは同値である．
+\end{proposition}
+\begin{proof}
+$\Leftarrow$ は $\sum_bL_bAL_b^*=\sum_{a,a'}(\sum_b u_{ba}\bar u_{ba'})K_aAK_{a'}^*=\sum_aK_aAK_a^*$．$\Rightarrow$：$v_a\defeq(\mathbf 1\otimes K_a)\ket\Omega$, $w_b\defeq(\mathbf 1\otimes L_b)\ket\Omega$ について $\sum_a\ket{v_a}\bra{v_a}=C_\Phi=\sum_b\ket{w_b}\bra{w_b}$．行列 $X\defeq[v_1,\dots,v_s]$, $Y\defeq[w_1,\dots,w_s]$ について $XX^*=YY^*$ なので，極分解により $X^*$ と $Y^*$ の値域の上の等長写像 $Y^*\phi\mapsto X^*\phi$（$\norm{X^*\phi}=\norm{Y^*\phi}$ から well-defined）を $\C^s$ のユニタリ $U$ に延長すると $X^*=UY^*$，すなわち $X=YU^*$．成分で書けば $v_a=\sum_bw_b\overline{u_{ab}}$ で，$K\mapsto(\mathbf 1\otimes K)\ket\Omega$ の単射性から主張が従う（$u$ を $U^*$ に替える）．
+\end{proof}

@@ -1,0 +1,31 @@
+\section{Kato の定理：原子・分子の Hamiltonian}\label{sec:58-3}
+
+\begin{definition}[原子・分子の Hamiltonian]\label{def:58-atomic}
+質量 $m_i>0$，電荷 $e_i\in\R$ の $N$ 個の粒子（座標 $x_i\in\R^3$）の Hamiltonian を，$L^2(\R^{3N})$ 上で
+\[
+H\defeq-\sum_{i=1}^N\frac1{2m_i}\Delta_{x_i}+\sum_{1\le i<j\le N}\frac{e_ie_j}{|x_i-x_j|}+\sum_{i=1}^N\sum_{k=1}^K\frac{-e_iZ_k}{|x_i-R_k|}
+\]
+とする（$R_k\in\R^3$ は固定された原子核の位置，$Z_k$ はその電荷；$\hbar=1$，Gauss 単位）．
+\end{definition}
+
+\begin{lemma}[部分変数のポテンシャル]\label{lem:58-partial}
+$V\colon\R^3\to\R$ が $V=V_1+V_2$（$V_1\in L^2$, $V_2\in L^\infty$）を満たし，$\ell\colon\R^{3N}\to\R^3$ が全射線形写像ならば，乗法作用素 $W(x)\defeq V(\ell(x))$ は $L^2(\R^{3N})$ 上で $-\Delta_{\R^{3N}}$-限界 $0$ をもつ．
+\end{lemma}
+\begin{proof}
+$\ell(x)=Lx$ と書く（$L$ は $3\times3N$ 行列，階数 $3$）．$L$ の行を Gram--Schmidt で正規直交化し，$\R^{3N}$ の直交座標 $x=(y,y')$（$y\in\R^3$ は $L$ の行の張る空間の座標）をとると，$\ell(x)=My$（$M$ は可逆な $3\times3$ 行列）．直交座標変換で Laplacian は不変で，$-\Delta=-\Delta_y-\Delta_{y'}$．$\tilde V(y)\defeq V(My)$ も $L^2+L^\infty$ に属する．$\psi\in H^2(\R^{3N})$ について，ほとんどすべての $y'$ で $\psi(\cdot,y')\in H^2(\R^3)$ であり，補題~\ref{lem:58-sobolev} と命題~\ref{prop:58-l2-linf} の評価から
+\[
+\int|\tilde V(y)\psi(y,y')|^2\dd y\le\bigl(a\norm{\Delta_y\psi(\cdot,y')}_2+b\norm{\psi(\cdot,y')}_2\bigr)^2 .
+\]
+$y'$ について積分し，Minkowski の不等式を用いると $\norm{W\psi}\le a\norm{\Delta_y\psi}+b\norm\psi$．Fourier 変換で $|\eta|^4\le(|\eta|^2+|\eta'|^2)^2$ から $\norm{\Delta_y\psi}\le\norm{\Delta\psi}$．$a$ は任意に小さい．
+\end{proof}
+
+\begin{theorem}[Kato の定理]\label{thm:58-kato}
+定義~\ref{def:58-atomic} の $H$ は $\Dom(H)=H^2(\R^{3N})$ 上で自己共役で，下に有界である．$C_c^\infty(\R^{3N})$ は $H$ の芯である．
+\end{theorem}
+\begin{proof}
+$T\defeq-\sum_i\frac1{2m_i}\Delta_{x_i}$ は Fourier 変換で $\sum\frac{|\xi_i|^2}{2m_i}$ の乗法になり，$\Dom(T)=H^2(\R^{3N})$ 上で自己共役，$\norm{\Delta\psi}\le2\max_im_i\norm{T\psi}$．各ポテンシャル項は $V(x)=\pm c/|x|$ を全射線形写像 $x\mapsto x_i-x_j$ または $x\mapsto x_i$（$-R_k$ の平行移動は $L^2+L^\infty$ を保つ）と合成したもので，Coulomb ポテンシャルは $L^2+L^\infty$（\S\ref{sec:58-2} の例）．補題~\ref{lem:58-partial} により各項は $-\Delta$-限界 $0$，したがって $T$-限界 $0$．有限和も $T$-限界 $0$．Kato--Rellich の定理（ch12 定理~\ref{thm:12-kato-rellich}）と $C_c^\infty$ が $T$ の芯であることから主張が従う．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:58-kato} により，原子・分子の時間発展 $e^{-\ii tH}$ は一意に定まる．古典力学では Coulomb 系の衝突特異点で運動が定義されないことがあるが，量子力学では Hamiltonian の自己共役性によりこの困難が生じない．一方，下に有界であること（エネルギーが $-\infty$ に落ち込まないこと）は 1 原子の安定性を意味するが，$N\to\infty$ で下界が $N$ に比例すること（物質の安定性）ははるかに深い定理である（ch59，Dyson--Lenard, Lieb--Thirring）．
+\end{remark}

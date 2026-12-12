@@ -1,0 +1,62 @@
+\section{拘束方程式の解法：共形法}\label{sec:44-7}
+
+拘束方程式は $(h,K)$ の 12 成分に対する 4 本の劣決定な方程式である．共形法（Lichnerowicz 1944，York 1973）は，一部のデータを自由に与え，残りを楕円型方程式で決める．
+
+\begin{lemma}[共形変換とスカラー曲率]\label{lem:44-conformal-scalar}
+$m$ 次元 Riemann 多様体で $\tilde h=e^{2f}h$ とすると
+\[
+\widetilde{\operatorname{Ric}}_{ij}=\operatorname{Ric}_{ij}-(m-2)(D_iD_jf-f_if_j)-\bigl(\Delta f+(m-2)|\dd f|^2\bigr)h_{ij},
+\]
+\[
+\tilde R=e^{-2f}\bigl(R-2(m-1)\Delta f-(m-2)(m-1)|\dd f|^2\bigr)
+\]
+（$f_i=\partial_if$, $\Delta=D^iD_i$）．特に $m=3$, $\tilde h=\phi^4h$（$\phi>0$）のとき $\tilde R=\phi^{-5}(R\phi-8\Delta\phi)$．
+\end{lemma}
+\begin{proof}
+二つの接続の差 $C^k{}_{ij}\defeq\tilde\Gamma^k_{ij}-\Gamma^k_{ij}$ は，Koszul の公式（ch25 式~\eqref{eq:25-koszul}）から $C^k{}_{ij}=\delta^k_if_j+\delta^k_jf_i-h_{ij}f^k$．Ricci テンソルの差は（定義から直接計算して）
+\[
+\widetilde{\operatorname{Ric}}_{ij}-\operatorname{Ric}_{ij}=D_kC^k{}_{ij}-D_jC^k{}_{ki}+C^k{}_{kl}C^l{}_{ij}-C^k{}_{jl}C^l{}_{ki}.
+\]
+$C^k{}_{ki}=mf_i$，$D_kC^k{}_{ij}=2D_iD_jf-h_{ij}\Delta f$，$C^k{}_{kl}C^l{}_{ij}=m(2f_if_j-h_{ij}|\dd f|^2)$，$C^k{}_{jl}C^l{}_{ki}=(m+2)f_if_j-2h_{ij}|\dd f|^2$（9 項を展開する）．代入すると第 1 式．$\tilde h^{ij}=e^{-2f}h^{ij}$ でトレースをとると $\tilde R=e^{-2f}\bigl(R-(m-2)(\Delta f-|\dd f|^2)-m(\Delta f+(m-2)|\dd f|^2)\bigr)$ で第 2 式．$m=3$, $f=2\log\phi$ では $\Delta f=2(\frac{\Delta\phi}\phi-\frac{|\dd\phi|^2}{\phi^2})$, $|\dd f|^2=4\frac{|\dd\phi|^2}{\phi^2}$ を代入して $\tilde R=\phi^{-4}(R-8\frac{\Delta\phi}\phi)$．
+\end{proof}
+
+\begin{lemma}[TT テンソルの共形不変性]\label{lem:44-tt}
+$m=3$, $\tilde h=\phi^4h$ とし，$\sigma$ を $h$ に関してトレースが $0$ で発散が $0$ の対称テンソル（\textbf{TT テンソル}）とすると，$\tilde\sigma_{ij}\defeq\phi^{-2}\sigma_{ij}$ は $\tilde h$ に関して TT テンソルである．
+\end{lemma}
+\begin{proof}
+トレース：$\tilde h^{ij}\tilde\sigma_{ij}=\phi^{-6}h^{ij}\sigma_{ij}=0$．発散：$\tilde\sigma^{ij}=\tilde h^{ia}\tilde h^{jb}\tilde\sigma_{ab}=\phi^{-10}\sigma^{ij}$．対称テンソル $T^{ij}$ について $\tilde D_jT^{ij}=D_jT^{ij}+C^i{}_{jk}T^{kj}+C^j{}_{jk}T^{ik}$ で，$f=2\log\phi$ のとき $C^j{}_{jk}=3f_k$，トレースが $0$ の $T$ について $C^i{}_{jk}T^{kj}=2f_kT^{ik}$．よって $\tilde D_jT^{ij}=D_jT^{ij}+5f_kT^{ik}=D_jT^{ij}+10\phi^{-1}\phi_kT^{ik}$．$T=\phi^{-10}\sigma$ を代入すると $\tilde D_j\tilde\sigma^{ij}=\phi^{-10}D_j\sigma^{ij}=0$．
+\end{proof}
+
+\begin{theorem}[Lichnerowicz 方程式]\label{thm:44-lichnerowicz}
+$(\Sigma,h)$ を 3 次元 Riemann 多様体，$\sigma$ を TT テンソル，$\tau\in\R$ を定数とする．正値関数 $\phi$ について
+\[
+\tilde h\defeq\phi^4h,\qquad\tilde K\defeq\phi^{-2}\sigma+\frac\tau3\tilde h
+\]
+とおくと，$(\tilde h,\tilde K)$ が真空の拘束方程式を満たすことは，\textbf{Lichnerowicz 方程式}
+\[
+8\Delta\phi-R\phi+|\sigma|_h^2\phi^{-7}-\frac23\tau^2\phi^5=0
+\]
+と同値である．$\tilde K$ の平均曲率は一定値 $\tau$ である（CMC データ）．
+\end{theorem}
+\begin{proof}
+運動量拘束：$\operatorname{tr}_{\tilde h}\tilde K=\tau$（定数）で，$\tilde D^j\tilde K_{ji}=\tilde D^j(\phi^{-2}\sigma_{ji})=0$（補題~\ref{lem:44-tt}，$\tilde D\tilde h=0$）．よって自動的に成り立つ．Hamilton 拘束：$|\tilde K|^2_{\tilde h}=\phi^{-12}|\sigma|_h^2+\frac{\tau^2}3$（交差項は $\operatorname{tr}\sigma=0$ で消える）なので，$\tilde R+\tau^2-|\tilde K|^2=\phi^{-5}(R\phi-8\Delta\phi)+\frac23\tau^2-\phi^{-12}|\sigma|^2$．これが $0$ であることに $-\phi^5$ を掛けると Lichnerowicz 方程式．
+\end{proof}
+
+\begin{theorem}[正値解の一意性]\label{thm:44-lichnerowicz-uniqueness}
+$\Sigma$ がコンパクトで $\tau\ne0$ ならば，Lichnerowicz 方程式の正値解は高々一つである．
+\end{theorem}
+\begin{proof}
+方程式は $8\frac{\Delta\phi}\phi=F(x,\phi)$, $F(x,\phi)\defeq R+\frac23\tau^2\phi^4-|\sigma|^2\phi^{-8}$ と書け，$F$ は $\phi$ について狭義増加である（$\tau\ne0$）．$\phi_1,\phi_2$ を正値解とし，$w\defeq\log(\phi_1/\phi_2)$ が最大値 $w(x_0)>0$ をとると仮定する．$\frac{\Delta\phi}\phi=\Delta\log\phi+|\dd\log\phi|^2$ なので
+\[
+8\Bigl(\frac{\Delta\phi_1}{\phi_1}-\frac{\Delta\phi_2}{\phi_2}\Bigr)=8\bigl(\Delta w+|\dd\log\phi_1|^2-|\dd\log\phi_2|^2\bigr).
+\]
+$x_0$ で $\dd w=0$ すなわち $\dd\log\phi_1=\dd\log\phi_2$，$\Delta w\le0$ なので左辺 $\le0$．一方 $\phi_1(x_0)>\phi_2(x_0)$ から $F(x_0,\phi_1)-F(x_0,\phi_2)>0$ で矛盾．よって $w\le0$，対称性から $w\ge0$．
+\end{proof}
+
+\begin{theorem}[CMC データの存在]\label{thm:44-isenberg}
+\RLabel{引用}\cite{R12}（Isenberg 1995）．$\Sigma$ がコンパクトで $\tau\ne0$ のとき，Lichnerowicz 方程式が正値解をもつための必要十分条件は，$h$ の共形類の Yamabe 型と $\sigma\equiv0$ かどうかにより完全に分類される．特に $\sigma\not\equiv0$ ならばすべての共形類で正値解が存在する．
+\end{theorem}
+
+\begin{remark}
+一般の（平均曲率が一定でない）データでは，Hamilton 拘束と運動量拘束が連立した楕円型系となり，存在と一意性は一般には知られていない（近 CMC の場合の結果がある）．
+\end{remark}

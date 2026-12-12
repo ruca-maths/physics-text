@@ -1,0 +1,45 @@
+\section{Bargmann--Fock 表現とコヒーレント状態}\label{sec:57-7}
+
+\begin{definition}[Bargmann--Fock 空間]\label{def:57-fock}
+$\C$ 上の正則関数 $f$ で
+\[
+\norm f_{\mathcal F}^2\defeq\frac1\pi\int_\C|f(z)|^2e^{-|z|^2}\dd A(z)<\infty
+\]
+を満たすものの全体を $\mathcal F$（\textbf{Bargmann--Fock 空間}）とする（$\dd A$ は Lebesgue 測度）．
+\end{definition}
+
+\begin{proposition}[正規直交基底]\label{prop:57-fock-basis}
+$u_n(z)\defeq z^n/\sqrt{n!}$ は $\mathcal F$ の正規直交基底であり，$f=\sum_nc_nz^n\in\mathcal F$ について $\norm f^2_{\mathcal F}=\sum_n n!|c_n|^2$．$\mathcal F$ は Hilbert 空間である．
+\end{proposition}
+\begin{proof}
+極座標で $\frac1\pi\int z^m\bar z^ne^{-|z|^2}\dd A=\frac1\pi\int_0^\infty\int_0^{2\pi}r^{m+n}e^{\ii(m-n)\theta}e^{-r^2}r\,\dd\theta\,\dd r=\delta_{mn}\int_0^\infty2r^{2n+1}e^{-r^2}\dd r=\delta_{mn}n!$．正則関数 $f=\sum c_nz^n$（$\C$ 全体で収束）について，各半径 $r$ の円周上で Parseval の等式 $\frac1{2\pi}\int_0^{2\pi}|f(re^{\ii\theta})|^2\dd\theta=\sum|c_n|^2r^{2n}$ が成り立つので，$r$ について $2re^{-r^2}\dd r$ で積分し単調収束定理を用いると $\norm f^2=\sum n!|c_n|^2$．よって $\{u_n\}$ は完全で，$\mathcal F\cong\ell^2$（完備）．
+\end{proof}
+
+\begin{theorem}[Bargmann 変換]\label{thm:57-bargmann}
+$Bh_n\defeq u_n$ で定まるユニタリ作用素 $B\colon L^2(\R)\to\mathcal F$ について，$\mathcal S$ 上（$B\mathcal S$ 上）で
+\[
+BaB^{-1}=\frac{\dd}{\dd z},\qquad Ba^\dagger B^{-1}=z\cdot,\qquad BNB^{-1}=z\frac{\dd}{\dd z}.
+\]
+\end{theorem}
+\begin{proof}
+$B$ は正規直交基底を正規直交基底に写すのでユニタリ．$\frac{\dd}{\dd z}u_n=\sqrt nu_{n-1}$, $zu_n=\sqrt{n+1}u_{n+1}$ が補題~\ref{lem:57-ladder} の $a,a^\dagger$ の作用と一致する．
+\end{proof}
+
+\begin{definition}[コヒーレント状態]\label{def:57-coherent}
+$w\in\C$ について $e_w(z)\defeq e^{\bar wz}=\sum_n\frac{\bar w^n}{\sqrt{n!}}u_n(z)$ とし，$\psi_w\defeq e^{-|w|^2/2}e_w$（単位ベクトル）を\textbf{コヒーレント状態}という．
+\end{definition}
+
+\begin{proposition}[コヒーレント状態の性質]\label{prop:57-coherent}
+\begin{enumerate}
+\item（再生核）$f\in\mathcal F$ について $f(w)=\ip{e_w}f_{\mathcal F}$．特に $|f(w)|\le e^{|w|^2/2}\norm f$．
+\item（固有ベクトル）$\psi_w$ は消滅作用素の固有ベクトルである：$\frac{\dd}{\dd z}e_w=\bar we_w$．
+\item（完全性）$\frac1\pi\int_\C\ket{\psi_w}\bra{\psi_w}\dd A(w)=\mathbf 1$（弱積分）．
+\item（最小不確定性）$B^{-1}\psi_w$ は $\Delta Q=\Delta P=\frac1{\sqrt2}$ を満たし，Heisenberg の不等式の等号を達成する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $f=\sum c_n\sqrt{n!}u_n$ について $\ip{e_w}f=\sum_n\frac{w^n}{\sqrt{n!}}c_n\sqrt{n!}=f(w)$．評価は Cauchy--Schwarz と $\norm{e_w}^2=e^{|w|^2}$．
+(2) 項別微分．
+(3) $\frac1\pi\int|\ip{\psi_w}f|^2\dd A(w)=\frac1\pi\int e^{-|w|^2}|f(w)|^2\dd A(w)=\norm f^2$（(1) より $\ip{\psi_w}f=e^{-|w|^2/2}f(w)$），偏極により主張．
+(4) $\psi_w$ は $a$ の固有値 $\bar w$ の固有ベクトルなので（$B^{-1}$ で移して）$\langle a\rangle=\bar w$，$\langle a^\dagger a\rangle=|w|^2$，$\langle a^2\rangle=\bar w^2$．$Q=\frac1{\sqrt2}(a+a^\dagger)$ から $\langle Q^2\rangle-\langle Q\rangle^2=\frac12(\langle a^2+a^{\dagger2}+2a^\dagger a+1\rangle-\langle a+a^\dagger\rangle^2)=\frac12$．$P$ も同様．（$\psi_w$ は解析ベクトルの級数で，期待値の計算は $u_n$ 展開で正当化される．）
+\end{proof}

@@ -1,0 +1,40 @@
+\section{局所基本解と Hadamard 係数}\label{sec:43-3}
+
+\begin{definition}[形式的基本解と Hadamard 係数]\label{def:43-hadamard}
+$P=\Box^\nabla+B$ とし，$U$ を凸正規近傍とする．$x\in U$ について，$y\in U$ の関数 $V^k_x(y)\in\operatorname{Hom}(E_x,E_y)$（$k=0,1,2,\dots$）が\textbf{Hadamard 係数}であるとは，\textbf{輸送方程式}
+\[
+\nabla_{\mathrm{grad}\,\gamma_x}V^k_x-\Bigl(\frac12\Box\gamma_x-n+2k\Bigr)V^k_x=2k\,PV^{k-1}_x,\qquad V^0_x(x)=\mathrm{id}_{E_x}
+\]
+（$V^{-1}\defeq0$，$P$ は $y$ について作用する）を満たし，$V^k_x$ が $y$ について滑らかであることをいう．形式的な級数
+\[
+\mathcal R_\pm(x)\defeq\sum_{k=0}^\infty V^k_x\,R^U_\pm(2+2k,x)
+\]
+を\textbf{形式的基本解}という．
+\end{definition}
+
+\begin{proposition}[Hadamard 係数の存在と一意性]\label{prop:43-hadamard-existence}
+各 $x\in U$ について Hadamard 係数はただ一組存在し，$(x,y)\mapsto V^k_x(y)$ は $U\times U$ 上滑らかである．
+\end{proposition}
+\begin{proof}
+$y=\exp_x(v)$ とし，動径方向 $s\mapsto\exp_x(sv)$ に沿って考える．$\mathrm{grad}\,\gamma_x=-2P_x$（$P_x$ は位置ベクトル場，Gauss の補題）なので，$\nabla_{\mathrm{grad}\gamma_x}=-2s\frac{\nabla}{\dd s}$．$\rho\defeq\frac12\Box\gamma_x-n$ は $y=x$ で $0$ となる滑らかな関数である（Minkowski 時空では $\Box\gamma=-2n$；一般には $\Box\gamma_x=-2n+O(|v|^2)$）．$\Pi(s)$ を動径測地線に沿った $\nabla$ に関する平行移動とし，$V^k_x(\exp_x(sv))=\Pi(s)W_k(s)$ と書くと，輸送方程式は
+\[
+-2s\,W_k'(s)-(\rho(sv)+2k)W_k(s)=2k\,\Pi(s)^{-1}(PV^{k-1}_x)(\exp_x(sv))
+\]
+となる．$k=0$ では $W_0(s)=\exp\bigl(-\frac12\int_0^s\rho(\sigma v)\frac{\dd\sigma}\sigma\bigr)$（$\rho(\sigma v)/\sigma$ は $\sigma=0$ で滑らか）がただ一つの滑らかな解で $W_0(0)=\mathrm{id}$．$k\ge1$ では積分公式
+\[
+W_k(s)=-k\,W_0(s)\int_0^1\tau^{k-1}W_0(\tau s)^{-1}\,\Pi(\tau s)^{-1}(PV^{k-1}_x)(\exp_x(\tau sv))\,\dd\tau
+\]
+が $s=0$ で滑らかなただ一つの解を与える（$s^kW_0(s)^{-1}W_k(s)$ の微分を計算して確かめられ，同次方程式の解 $s^{-k}W_0(s)$ は $s=0$ で発散するので一意）．$(x,y)$ についての滑らかさは，径数に依存する常微分方程式の解の滑らかさによる．
+\end{proof}
+
+\begin{theorem}[局所基本解]\label{thm:43-local-fundamental}
+\RLabel{引用}\cite{R19}（定理 2.4.2）．$x$ の十分小さい凸正規近傍で，形式的基本解の級数を適切に切断・修正すると，台が $J^\pm_U(x)$ に含まれる真の基本解 $\mathcal R^U_\pm(x)$（$P\mathcal R^U_\pm(x)=\delta_x$）が得られる．$\mathcal R^U_\pm(x)-\sum_{k=0}^NV^k_xR^U_\pm(2+2k,x)$ は $N$ が大きいほど滑らかである．
+\end{theorem}
+
+\begin{theorem}[Hadamard 係数と熱核係数の一致]\label{thm:43-heat-kernel}
+\RLabel{引用}\cite{R19}．Riemann 計量の場合の Laplace 型作用素の熱核の漸近展開 $K_t(x,y)\sim(4\pi t)^{-n/2}e^{-d(x,y)^2/4t}\sum_kt^ka_k(x,y)$ の係数 $a_k$ と，同じ公式で定義される Hadamard 係数 $V^k$ は，$a_k=V^k/k!$ の関係で対角線上で一致する（Lorentz の場合は形式的に同じ輸送方程式を満たす）．特に $V^1_x(x)=\frac16R-B$ 型の公式が成り立つ（符号は規約による）．
+\end{theorem}
+
+\begin{remark}
+Hadamard の形式は，基本解の特異性が光錐 $\gamma_x=0$ に集中し，その強さが Hadamard 係数（幾何学的な量）で決まることを示す．$n=4$ で $V^0_x\ne0$ が一般に $V^1\ne0$ を伴うため，曲がった時空では基本解は光錐の\emph{内部}にも台をもち，Huygens の原理は一般に破れる（尾，tail）．量子場の理論では，2 点関数が同じ Hadamard 特異性をもつことが物理的な状態の条件（\textbf{Hadamard 状態}，ch81）となる．
+\end{remark}

@@ -1,0 +1,41 @@
+\section{Bell 型不等式と Tsirelson の上限}\label{sec:55-7}
+
+二人の観測者 Alice と Bob が，離れた場所でそれぞれ二つの測定設定 $x,y\in\{0,1\}$ から一つを選び，結果 $\pm1$ を得る状況を考える．
+
+\begin{definition}[局所的な隠れた変数模型]\label{def:55-lhv}
+\textbf{局所的な隠れた変数模型}とは，確率空間 $(\Lambda,\mathcal F,\mu)$ と可測関数 $A_x,B_y\colon\Lambda\to[-1,1]$（$x,y\in\{0,1\}$）の組であり，相関関数は
+\[
+E(x,y)\defeq\int_\Lambda A_x(\lambda)B_y(\lambda)\,\dd\mu(\lambda)
+\]
+で与えられる．局所性は，Alice の結果 $A_x$ が Bob の設定 $y$ によらないこと（逆も同様），隠れた変数 $\lambda$ の分布が設定によらないこと（測定の独立性）に表れている．
+\end{definition}
+
+\begin{theorem}[CHSH 不等式]\label{thm:55-chsh}
+局所的な隠れた変数模型について
+\[
+|S|\le2,\qquad S\defeq E(0,0)+E(0,1)+E(1,0)-E(1,1).
+\]
+\end{theorem}
+\begin{proof}
+各 $\lambda$ について $A_0(B_0+B_1)+A_1(B_0-B_1)$ を考える．$a,b,b'\in[-1,1]$ について $|b+b'|+|b-b'|=2\max(|b|,|b'|)\le2$ なので，$|A_0(B_0+B_1)+A_1(B_0-B_1)|\le|B_0+B_1|+|B_0-B_1|\le2$．$\mu$ で積分して $|S|\le2$．
+\end{proof}
+
+\begin{definition}[量子的な相関]\label{def:55-quantum-correlation}
+Hilbert 空間 $\Hil_A,\Hil_B$，合成系の状態 $\rho$，自己共役作用素 $A_x\in\Bop(\Hil_A)$, $B_y\in\Bop(\Hil_B)$（$\norm{A_x},\norm{B_y}\le1$）について，量子的な相関関数を $E_Q(x,y)\defeq\Tr\bigl(\rho(A_x\otimes B_y)\bigr)$ とする（$A_x$ が $\pm1$ 値の観測量ならば，$E_Q$ は結果の積の期待値である）．
+\end{definition}
+
+\begin{theorem}[Tsirelson の上限]\label{thm:55-tsirelson}
+量子的な相関について $|S_Q|\le2\sqrt2$，ここで $S_Q\defeq E_Q(0,0)+E_Q(0,1)+E_Q(1,0)-E_Q(1,1)$．この上限は達成される．
+\end{theorem}
+\begin{proof}
+\emph{上限.} $\tilde A_x\defeq A_x\otimes\mathbf 1$, $\tilde B_y\defeq\mathbf 1\otimes B_y$ は自己共役で，$\tilde A_x$ と $\tilde B_y$ は可換．$C\defeq\tilde A_0(\tilde B_0+\tilde B_1)+\tilde A_1(\tilde B_0-\tilde B_1)$ とおくと，展開により
+\[
+\Bigl(\tilde A_0-\tfrac{\tilde B_0+\tilde B_1}{\sqrt2}\Bigr)^2+\Bigl(\tilde A_1-\tfrac{\tilde B_0-\tilde B_1}{\sqrt2}\Bigr)^2=\tilde A_0^2+\tilde A_1^2+\tilde B_0^2+\tilde B_1^2-\sqrt2\,C
+\]
+（$\frac12(\tilde B_0+\tilde B_1)^2+\frac12(\tilde B_0-\tilde B_1)^2=\tilde B_0^2+\tilde B_1^2$ を用いた）．左辺は正の作用素，$\tilde A_x^2,\tilde B_y^2\le\mathbf 1$ なので $\sqrt2\,C\le4\cdot\mathbf 1$，すなわち $C\le2\sqrt2\cdot\mathbf 1$．$A_x$ を $-A_x$ に替えると $-C\le2\sqrt2\cdot\mathbf 1$．よって $|S_Q|=|\Tr(\rho C)|\le2\sqrt2$．
+\emph{達成.} $\Hil_A=\Hil_B=\C^2$，$\Phi\defeq\frac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1)$，$A_0=\sigma_3$, $A_1=\sigma_1$, $B_0=\frac{\sigma_3+\sigma_1}{\sqrt2}$, $B_1=\frac{\sigma_3-\sigma_1}{\sqrt2}$ とする．$\ip\Phi{(\sigma_3\otimes\sigma_3)\Phi}=\ip\Phi{(\sigma_1\otimes\sigma_1)\Phi}=1$，$\ip\Phi{(\sigma_3\otimes\sigma_1)\Phi}=\ip\Phi{(\sigma_1\otimes\sigma_3)\Phi}=0$（直接計算）なので $E_Q(0,0)=E_Q(0,1)=E_Q(1,0)=\frac1{\sqrt2}$, $E_Q(1,1)=-\frac1{\sqrt2}$，$S_Q=2\sqrt2$．
+\end{proof}
+
+\begin{remark}[実験と解釈]
+CHSH 不等式の破れは Aspect ら（1982）以来の実験で確認され，2015 年には主要な抜け穴（検出効率，局所性）を同時に塞いだ実験が行われた．したがって，局所的な隠れた変数模型（定義~\ref{def:55-lhv} の仮定をすべて満たすもの）は実験的に排除される．ただし，どの仮定（局所性，測定の独立性，結果の確定性）を放棄するかは解釈の問題であり，数学の定理はその選択を決めない．量子的な相関は信号を超光速で送ることを許さない（Bob の結果の周辺分布は Alice の設定によらない：$\Tr_A$ を先にとればよい）．
+\end{remark}

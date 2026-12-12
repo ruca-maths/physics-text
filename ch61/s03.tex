@@ -1,0 +1,46 @@
+\section{角運動量の合成と Clebsch--Gordan 分解}\label{sec:61-3}
+
+\begin{lemma}[重みによる表現の決定]\label{lem:61-weights}
+$\SU(2)$ の有限次元ユニタリ表現 $V$ について，$n_V(m)\defeq\dim\ker(J_3-m)$（重み $m$ の重複度）とおく．$V\cong\bigoplus_jc_jD^j$ ならば $c_j=n_V(j)-n_V(j+1)$．特に，重みの重複度が等しい二つの表現は同値である．
+\end{lemma}
+\begin{proof}
+定理~\ref{thm:61-ladder} により $D^j$ の重みは $-j,\dots,j$ でそれぞれ重複度 $1$ なので，$n_V(m)=\sum_{j\ge|m|,\ j-m\in\Z}c_j$．$m\ge0$ について $n_V(m)-n_V(m+1)=c_m$．
+\end{proof}
+
+\begin{theorem}[Clebsch--Gordan 分解]\label{thm:61-clebsch-gordan}
+$j,k\in\frac12\N$ について
+\[
+D^j\otimes D^k\cong D^{|j-k|}\oplus D^{|j-k|+1}\oplus\cdots\oplus D^{j+k}.
+\]
+\end{theorem}
+\begin{proof}
+$D^j\otimes D^k$ の $J_3=J_3^{(1)}\otimes1+1\otimes J_3^{(2)}$ の重み $M$ の固有空間は $\{\ket{j,m}\otimes\ket{k,n}\st m+n=M\}$ で張られ，その次元は
+\[
+n(M)=\#\{(m,n)\st|m|\le j,\ |n|\le k,\ m+n=M\}
+\]
+である．$j\ge k$ としてよい．$M\ge0$, $M-(j+k)\in\Z$ について，$n$ は $\max(-k,M-j)\le n\le\min(k,M+j)=k$ を動くので，$n(M)=k-\max(-k,M-j)+1$，すなわち $M\le j-k$ ならば $2k+1$，$j-k\le M\le j+k$ ならば $j+k-M+1$．よって $n(M)-n(M+1)$ は $j-k\le M\le j+k$ で $1$，$M<j-k$ で $0$．補題~\ref{lem:61-weights} から結論が従う．
+\end{proof}
+
+\begin{definition}[Clebsch--Gordan 係数]\label{def:61-cg-coeff}
+定理~\ref{thm:61-clebsch-gordan} の同型により，$D^l$ 成分の標準基底 $\ket{l,M}$（定理~\ref{thm:61-ladder} の意味で）を
+\[
+\ket{l,M}=\sum_{m+n=M}\langle j,m;k,n|l,M\rangle\,\ket{j,m}\otimes\ket{k,n}
+\]
+と展開した係数を \textbf{Clebsch--Gordan 係数}という．位相は $\langle j,j;k,l-j|l,l\rangle>0$ で固定する（Condon--Shortley の規約）．係数は実数で，$\{\ket{l,M}\}$ は $D^j\otimes D^k$ の正規直交基底である．
+\end{definition}
+
+\begin{example}[2 つのスピン $\frac12$]\label{ex:61-two-spins}
+$D^{1/2}\otimes D^{1/2}\cong D^0\oplus D^1$．$\uparrow\defeq\ket{\frac12,\frac12}$，$\downarrow\defeq\ket{\frac12,-\frac12}$ と書くと，最高重みベクトル $\ket{1,1}=\uparrow\uparrow$ に $J_-=J_-^{(1)}+J_-^{(2)}$ を作用させて
+\[
+\ket{1,0}=\tfrac1{\sqrt2}(\uparrow\downarrow+\downarrow\uparrow),\qquad\ket{1,-1}=\downarrow\downarrow,\qquad\ket{0,0}=\tfrac1{\sqrt2}(\uparrow\downarrow-\downarrow\uparrow)
+\]
+（$\ket{0,0}$ は $\ket{1,0}$ に直交する重み $0$ のベクトル）．三重項は交換について対称，一重項は反対称である．$\boldsymbol S^{(1)}\cdot\boldsymbol S^{(2)}=\frac12(\boldsymbol J^2-\frac32)$ は三重項上で $\frac14$，一重項上で $-\frac34$ である．これは化学結合（Heitler--London）や磁性の交換相互作用の起源である．
+\end{example}
+
+\begin{theorem}[Wigner--Eckart の定理]\label{thm:61-wigner-eckart}
+\RLabel{引用}\cite{M23}, \cite{Q03}．階数 $k$ の既約テンソル作用素 $T^{(k)}_q$（$[J_3,T_q]=qT_q$，$[J_\pm,T_q]=\sqrt{(k\mp q)(k\pm q+1)}T_{q\pm1}$）の行列要素は
+\[
+\langle\alpha',j',m'|T^{(k)}_q|\alpha,j,m\rangle=\langle j,m;k,q|j',m'\rangle\,\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle
+\]
+と，Clebsch--Gordan 係数と $m,m',q$ によらない換算行列要素の積に分解される．特に $|j-k|\le j'\le j+k$，$m'=m+q$ でなければ $0$ である（\textbf{選択則}）．
+\end{theorem}

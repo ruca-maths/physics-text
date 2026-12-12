@@ -1,0 +1,51 @@
+\section{本質的スペクトルと Weyl の定理}\label{sec:59-1}
+
+本質的スペクトル $\sigma_{\mathrm{ess}}$ と離散スペクトル $\sigma_d$ の定義と特異 Weyl 列による特徴づけは ch12 命題~\ref{prop:12-ess} による．
+
+\begin{lemma}[弱零列による判定]\label{lem:59-weak-weyl}
+自己共役作用素 $A$ と $\lambda\in\R$ について，$\psi_n\in\Dom(A)$ が $\psi_n\rightharpoonup0$（弱収束），$\inf_n\norm{\psi_n}>0$，$\norm{(A-\lambda)\psi_n}\to0$ を満たすならば $\lambda\in\sigma_{\mathrm{ess}}(A)$．
+\end{lemma}
+\begin{proof}
+$\lambda\notin\sigma_{\mathrm{ess}}(A)$ と仮定すると，ch12 命題~\ref{prop:12-ess} により，ある $\varepsilon>0$ で $P\defeq P_A((\lambda-\varepsilon,\lambda+\varepsilon))$ は有限階数である．スペクトル定理により $\norm{(1-P)\psi_n}\le\varepsilon^{-1}\norm{(A-\lambda)\psi_n}\to0$．$P$ は有限階数なので弱零列を零列に写し，$P\psi_n\to0$．よって $\psi_n\to0$ となり $\inf\norm{\psi_n}>0$ に反する．
+\end{proof}
+
+\begin{theorem}[レゾルベントの差がコンパクトな場合]\label{thm:59-weyl-resolvent}
+自己共役作用素 $A,B$ と $z\in\rho(A)\cap\rho(B)$ について $(A-z)^{-1}-(B-z)^{-1}$ がコンパクトならば $\sigma_{\mathrm{ess}}(A)=\sigma_{\mathrm{ess}}(B)$．
+\end{theorem}
+\begin{proof}
+対称性から $\sigma_{\mathrm{ess}}(A)\subset\sigma_{\mathrm{ess}}(B)$ を示せばよい．$\lambda\in\sigma_{\mathrm{ess}}(A)$ について特異 Weyl 列 $\psi_n$（正規直交，$\norm{(A-\lambda)\psi_n}\to0$）をとる．
+\[
+(A-z)^{-1}\psi_n-(\lambda-z)^{-1}\psi_n=(\lambda-z)^{-1}(A-z)^{-1}(\lambda-A)\psi_n\to0 .
+\]
+$K\defeq(A-z)^{-1}-(B-z)^{-1}$ はコンパクトで $\psi_n\rightharpoonup0$ なので $K\psi_n\to0$．よって $\phi_n\defeq(B-z)^{-1}\psi_n$ について $\phi_n-(\lambda-z)^{-1}\psi_n\to0$ で，$\norm{\phi_n}\to|\lambda-z|^{-1}$，$\phi_n\rightharpoonup0$，
+\[
+(B-\lambda)\phi_n=\psi_n-(\lambda-z)\phi_n\to0 .
+\]
+補題~\ref{lem:59-weak-weyl} により $\lambda\in\sigma_{\mathrm{ess}}(B)$．
+\end{proof}
+
+\begin{lemma}[$f(x)g(-\ii\nabla)$ のコンパクト性]\label{lem:59-fg}
+$f,g\in L^2(\R^d)$ ならば，$f(x)g(-\ii\nabla)\defeq M_f\mathcal F^{-1}M_g\mathcal F$ は Hilbert--Schmidt 作用素で，$\norm{f(x)g(-\ii\nabla)}_{\mathrm{HS}}=(2\pi)^{-d/2}\norm f_2\norm g_2$．$f\in L^\infty$ が $|x|\to\infty$ で $0$ に収束し，$g\in L^\infty$ が $|\xi|\to\infty$ で $0$ に収束する場合も，$f(x)g(-\ii\nabla)$ はコンパクトである．
+\end{lemma}
+\begin{proof}
+$\psi\in\mathcal S$ について $(\mathcal F^{-1}M_g\mathcal F\psi)(x)=(2\pi)^{-d/2}\int\check g(x-y)\psi(y)\dd y$（$\check g$ は $g$ の逆 Fourier 変換で，$\norm{\check g}_2=\norm g_2$）．よって $f(x)g(-\ii\nabla)$ は核 $(2\pi)^{-d/2}f(x)\check g(x-y)\in L^2(\R^{2d})$ をもつ積分作用素で，その $L^2$ ノルムは $(2\pi)^{-d/2}\norm f\norm g$．$L^2$ 核の積分作用素は Hilbert--Schmidt でありコンパクトである（ch16）．後半：$f_R\defeq f\mathbf 1_{\{|x|\le R\}}$，$g_R\defeq g\mathbf 1_{\{|\xi|\le R\}}$ は $L^2$ に属し，
+\[
+\norm{fg(-\ii\nabla)-f_Rg_R(-\ii\nabla)}\le\norm{f-f_R}_\infty\norm g_\infty+\norm{f_R}_\infty\norm{g-g_R}_\infty\to0 .
+\]
+コンパクト作用素のノルム極限はコンパクトである．
+\end{proof}
+
+\begin{theorem}[Weyl の定理：減衰するポテンシャル]\label{thm:59-weyl}
+$V=V_1+V_2$（$V_1\in L^2(\R^3)$，$V_2\in L^\infty(\R^3)$ で $|x|\to\infty$ のとき $V_2(x)\to0$）を実数値とすると，$\sigma_{\mathrm{ess}}(H_0+V)=\sigma_{\mathrm{ess}}(H_0)=[0,\infty)$．特に $H_0+V$ の負のスペクトルは，$0$ にしか集積しない有限多重度の固有値からなる．
+\end{theorem}
+\begin{proof}
+$H\defeq H_0+V$ は $H^2$ 上で自己共役（ch58 命題~\ref{prop:58-l2-linf}）．$z\in\C\setminus\R$ について，第 2 レゾルベント公式
+\[
+(H_0-z)^{-1}-(H-z)^{-1}=(H-z)^{-1}V(H_0-z)^{-1}
+\]
+が成り立つ（右から $(H_0-z)$ を掛け，$\Dom(H)=\Dom(H_0)$ を用いて確かめる）．$V(H_0-z)^{-1}=V_1(x)g(-\ii\nabla)+V_2(x)g(-\ii\nabla)$，$g(\xi)\defeq(|\xi|^2-z)^{-1}$ で，$g\in L^2(\R^3)\cap L^\infty$ は $|\xi|\to\infty$ で $0$ に収束する．補題~\ref{lem:59-fg} により両項はコンパクトで，有界作用素 $(H-z)^{-1}$ を掛けてもコンパクトである．定理~\ref{thm:59-weyl-resolvent} と ch58 命題~\ref{prop:58-free-properties} から主張が従う．
+\end{proof}
+
+\begin{example}
+Coulomb ポテンシャル $-Z/|x|$ は $V_1=-Z|x|^{-1}\mathbf 1_{\{|x|<1\}}$，$V_2=-Z|x|^{-1}\mathbf 1_{\{|x|\ge1\}}$ と分解でき，定理~\ref{thm:59-weyl} の仮定を満たす．よって水素原子の本質的スペクトルは $[0,\infty)$ である．物理的には，エネルギー $E\ge0$ では電子が原子核から無限遠に離れることができる（電離）．
+\end{example}

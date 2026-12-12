@@ -1,0 +1,64 @@
+\section{量子化の問題と Groenewold--van Hove の定理}\label{sec:64-1}
+
+$\R^2$ の座標を $(q,p)$，Poisson 括弧を $\{f,g\}\defeq\partial_qf\partial_pg-\partial_pf\partial_qg$ とする．$\mathcal P_k$ を次数 $k$ 以下の多項式の空間とする．$L^2(\R)$ の稠密部分空間 $D\defeq\spn\{h_n\}$（エルミート関数の有限線形結合，ch57）は $Q=x$, $P=-\ii\hbar\frac{\dd}{\dd x}$ で不変である．
+
+\begin{lemma}[既約性]\label{lem:64-irreducible}
+線形写像 $T\colon D\to D$ が $D$ 上で $Q$ と $P$ に可換ならば，$T$ はスカラー倍である．
+\end{lemma}
+\begin{proof}
+$T$ は $a=\frac1{\sqrt{2\hbar}}(Q+\ii P)$ と $a^\dagger$ に可換である．$aTh_0=Tah_0=0$ で，$D$ における $\ker a$ は $\C h_0$（$a\sum c_nh_n=\sum c_n\sqrt nh_{n-1}$ が $0$ ならば $c_n=0$ for $n\ge1$）なので $Th_0=ch_0$．$h_n=(n!)^{-1/2}(a^\dagger)^nh_0$ から $Th_n=ch_n$．
+\end{proof}
+
+\begin{definition}[量子化写像]\label{def:64-quantization-map}
+線形写像 $\mathcal Q\colon\mathcal P_4\to\operatorname{End}(D)$ が次を満たすとき，\textbf{$\mathcal P_4$ 上の Dirac 量子化}という．
+\begin{enumerate}
+\item $\mathcal Q(1)=\mathbf 1$，$\mathcal Q(q)=Q$，$\mathcal Q(p)=P$．
+\item $f,g\in\mathcal P_4$ で $\{f,g\}\in\mathcal P_4$ ならば $[\mathcal Q(f),\mathcal Q(g)]=\ii\hbar\mathcal Q(\{f,g\})$．
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[次数 3 以下での一意性]\label{lem:64-low-degree}
+$\mathcal P_4$ 上の Dirac 量子化 $\mathcal Q$ について
+\[
+\mathcal Q(q^2)=Q^2,\quad\mathcal Q(p^2)=P^2,\quad\mathcal Q(qp)=\tfrac12(QP+PQ),\quad\mathcal Q(q^3)=Q^3,\quad\mathcal Q(p^3)=P^3,
+\]
+\[
+\mathcal Q(q^2p)=\tfrac12(Q^2P+PQ^2),\qquad\mathcal Q(qp^2)=\tfrac12(QP^2+P^2Q).
+\]
+\end{lemma}
+\begin{proof}
+各単項式 $m$ について，候補 $X_m$（右辺）が $[Q,X_m]=\ii\hbar\mathcal Q(\{q,m\})$, $[P,X_m]=\ii\hbar\mathcal Q(\{p,m\})$ を（次数の低い単項式についての結果を用いて）満たすことを確かめれば，$\mathcal Q(m)-X_m$ は $Q,P$ と可換で，補題~\ref{lem:64-irreducible} により定数 $c_m$ である．$\{q,m\}=\partial_pm$, $\{p,m\}=-\partial_qm$ に注意する．
+\emph{次数 2.} $[P,Q^2]=-2\ii\hbar Q=\ii\hbar\mathcal Q(\{p,q^2\})$，$[Q,Q^2]=0$ なので $\mathcal Q(q^2)=Q^2+c$．同様に $\mathcal Q(p^2)=P^2+c'$．$\{q^2,p^2\}=4qp$ から $\mathcal Q(qp)=\frac1{4\ii\hbar}[Q^2,P^2]=\frac1{4\ii\hbar}\cdot2\ii\hbar(QP+PQ)=\frac12(QP+PQ)$（定数は交換子に寄与しない）．$\{qp,q^2\}=-2q^2$ と $[\frac12(QP+PQ),Q^2]=-2\ii\hbar Q^2$ から $\ii\hbar\mathcal Q(-2q^2)=-2\ii\hbar Q^2$，すなわち $c=0$．同様に $c'=0$．
+\emph{次数 3.} $[P,Q^3]=-3\ii\hbar Q^2=\ii\hbar\mathcal Q(-3q^2)$，$[Q,Q^3]=0$ から $\mathcal Q(q^3)=Q^3+c$．$\{qp,q^3\}=-3q^3$ と $[\frac12(QP+PQ),Q^3]=-3\ii\hbar Q^3$ から $c=0$．$p^3$ も同様．$\{q^3,p^2\}=6q^2p$ から $\mathcal Q(q^2p)=\frac1{6\ii\hbar}[Q^3,P^2]$ で，$[Q^3,P]=3\ii\hbar Q^2$ を用いて $[Q^3,P^2]=3\ii\hbar(Q^2P+PQ^2)$．$\{q^2,p^3\}=6qp^2$ から $\mathcal Q(qp^2)=\frac1{6\ii\hbar}[Q^2,P^3]=\frac13(QP^2+PQP+P^2Q)$ で，$QP^2+P^2Q=2PQP$（$[Q,P]P+P[P,Q]=0$）から主張の形になる．
+\end{proof}
+
+\begin{theorem}[Groenewold--van Hove]\label{thm:64-groenewold}
+$\mathcal P_4$ 上の Dirac 量子化は存在しない．
+\end{theorem}
+\begin{proof}
+存在すると仮定する．$\{q^3,p^3\}=9q^2p^2$ と $\{q^2p,qp^2\}=4q^2p^2-q^2p^2=3q^2p^2$ から，補題~\ref{lem:64-low-degree} により
+\[
+\mathcal Q(q^2p^2)=\frac1{9\ii\hbar}[Q^3,P^3]=\frac1{3\ii\hbar}[A,B],\qquad A\defeq\tfrac12(Q^2P+PQ^2),\ B\defeq\tfrac12(QP^2+P^2Q).
+\]
+両者を $Q^aP^b$（$Q$ を左に置く順序）の形に書き直す．$[Q,P]=\ii\hbar$ から帰納法により
+\[
+P^mQ^n=\sum_{k\ge0}k!\binom mk\binom nk(-\ii\hbar)^kQ^{n-k}P^{m-k}.
+\]
+これを用いると $P^3Q^3=Q^3P^3-9\ii\hbar Q^2P^2-18\hbar^2QP+6\ii\hbar^3$ で
+\[
+\frac1{9\ii\hbar}[Q^3,P^3]=Q^2P^2-2\ii\hbar QP-\tfrac23\hbar^2 .
+\]
+一方 $A=Q^2P-\ii\hbar Q$，$B=QP^2-\ii\hbar P$ で，
+\[
+AB=Q^3P^3-3\ii\hbar Q^2P^2-\hbar^2QP,\qquad BA=Q^3P^3-6\ii\hbar Q^2P^2-7\hbar^2QP+\ii\hbar^3
+\]
+（$P^2Q^2=Q^2P^2-4\ii\hbar QP-2\hbar^2$ などを用いた直接計算）なので
+\[
+\frac1{3\ii\hbar}[A,B]=Q^2P^2-2\ii\hbar QP-\tfrac13\hbar^2 .
+\]
+両者の差は $-\frac13\hbar^2\mathbf 1\ne0$ で，矛盾する．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:64-groenewold} の証明は，Dirac の条件が 2 次以下の多項式（$\mathfrak{sp}(2,\R)\ltimes\mathfrak h_1$ をなす）では成り立つが，3 次と 3 次の括弧から 4 次に進むと $\hbar^2$ の項で破綻することを示す．$\R^{2n}$ でも，$S^2$ のようなコンパクトな相空間でも同様の否定定理が成り立つ（Gotay--Grabowski--Grundling 2000；\RLabel{引用}\cite{Q08}）．したがって量子化は，Dirac の条件を (a) $\hbar\to0$ の漸近的にのみ課す（変形量子化，\S\ref{sec:64-2}--\S\ref{sec:64-4}, \S\ref{sec:64-7}）か，(b) 観測量の部分代数に制限する（幾何学的量子化，\S\ref{sec:64-5}--\S\ref{sec:64-6}）かのいずれかでなければならない．
+\end{remark}

@@ -1,0 +1,74 @@
+\section{エネルギー評価と一意性}\label{sec:43-4}
+
+以下 $(M,g)$ は大域的双曲時空とし，Bernal--Sánchez の定理（ch41 定理~\ref{thm:41-bernal-sanchez}）により $M=\R\times\Sigma$, $g=-\beta\,\dd t^2+g_t$ と分解しておく．$\Sigma_s\defeq\{s\}\times\Sigma$ は滑らかな空間的 Cauchy 超曲面，$n\defeq-\nabla t/|\nabla t|_g=\beta^{-1/2}\partial_t$ はその未来向き単位法線，$\dd\sigma_s$ は誘導計量の体積要素である．$E$ にファイバー計量と計量接続 $\nabla$ を固定し，補題~\ref{lem:43-metric-connection} により $P=\Box^\nabla+A^\mu\nabla_\mu+B$ と書く．
+
+\begin{lemma}[発散定理]\label{lem:43-divergence}
+$V$ を滑らかなベクトル場とし，$S\defeq t^{-1}([s_0,s_1])$ 上で $\supp V\cap S$ がコンパクトとする．このとき
+\[
+\int_S\operatorname{div}V\,\mathrm{vol}_g=-\int_{\Sigma_{s_1}}g(V,n)\,\dd\sigma_{s_1}+\int_{\Sigma_{s_0}}g(V,n)\,\dd\sigma_{s_0}.
+\]
+\end{lemma}
+\begin{proof}
+$\operatorname{div}V\,\mathrm{vol}_g=\dd(\iota_V\mathrm{vol}_g)$（ch25 命題~\ref{prop:25-divergence}）．$V=-g(V,n)n+V^\parallel$（$V^\parallel$ は $\Sigma_s$ に接する）と分解すると，$\Sigma_s$ 上で $\iota_{V^\parallel}\mathrm{vol}_g$ の引き戻しは $0$（$3$ つの接ベクトルと $V^\parallel$ は一次従属）で，$\iota_n\mathrm{vol}_g$ の引き戻しは $\dd\sigma_s$（$\Sigma_s$ の向きをこれで定める）．$n$ は $S$ の上側の境界 $\Sigma_{s_1}$ で外向き，下側 $\Sigma_{s_0}$ で内向きなので，Stokes の定理から主張を得る．
+\end{proof}
+
+\begin{definition}[エネルギー]
+$u\in C^\infty(M;E)$ について，エネルギー運動量テンソルを
+\[
+T_{\mu\nu}(u)\defeq\Re\langle\nabla_\mu u,\nabla_\nu u\rangle-\frac12g_{\mu\nu}\bigl(\langle\nabla^\alpha u,\nabla_\alpha u\rangle+|u|^2\bigr)
+\]
+とし，$\mathcal E_s(u)\defeq\int_{\Sigma_s}T(n,n)\,\dd\sigma_s$ とおく．$e_1,\dots,e_{n-1}$ を $\Sigma_s$ の正規直交枠とすると
+\[
+T(n,n)=\frac12\Bigl(|\nabla_nu|^2+\sum_i|\nabla_{e_i}u|^2+|u|^2\Bigr)\ge0 .
+\]
+\end{definition}
+
+\begin{lemma}[エネルギーの発散]\label{lem:43-energy-divergence}
+$F^\nabla$ を $\nabla$ の曲率とすると
+\[
+\nabla^\mu T_{\mu\nu}=\Re\langle\Box^\nabla u-u,\nabla_\nu u\rangle+\Re\langle\nabla^\mu u,F^\nabla(\partial_\mu,\partial_\nu)u\rangle .
+\]
+\end{lemma}
+\begin{proof}
+$\nabla$ は計量接続なので $\nabla^\mu\Re\langle\nabla_\mu u,\nabla_\nu u\rangle=\Re\langle\Box^\nabla u,\nabla_\nu u\rangle+\Re\langle\nabla^\mu u,\nabla^2_{\mu\nu}u\rangle$，$\frac12\nabla_\nu\langle\nabla^\alpha u,\nabla_\alpha u\rangle=\Re\langle\nabla^\alpha u,\nabla^2_{\nu\alpha}u\rangle$，$\frac12\nabla_\nu|u|^2=\Re\langle u,\nabla_\nu u\rangle$．捩れのない Levi-Civita 接続とあわせて $\nabla^2_{\mu\nu}u-\nabla^2_{\nu\mu}u=F^\nabla(\partial_\mu,\partial_\nu)u$．
+\end{proof}
+
+\begin{theorem}[エネルギー評価]\label{thm:43-energy}
+$s_0<s_1$ とし，$K\subset M$ をコンパクト集合とする．定数 $C$（$K$, $s_0$, $s_1$, $P$ による）が存在して，$\supp u\cap t^{-1}([s_0,s_1])\subset K$ となるすべての $u\in C^\infty(M;E)$ と $s\in[s_0,s_1]$ について
+\[
+\mathcal E_s(u)\le e^{C(s-s_0)}\Bigl(\mathcal E_{s_0}(u)+C\int_{s_0}^s\int_{\Sigma_\tau}|Pu|^2\,\dd\sigma_\tau\,\dd\tau\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+$V\defeq T(\cdot,n)^\sharp$ に発散定理（補題~\ref{lem:43-divergence}）を $t^{-1}([s_0,s])$ 上で適用すると，$g(V,n)=T(n,n)$ から
+\[
+\mathcal E_s(u)=\mathcal E_{s_0}(u)-\int_{t^{-1}([s_0,s])}\operatorname{div}V\,\mathrm{vol}_g,\qquad\operatorname{div}V=(\nabla^\mu T_{\mu\nu})n^\nu+T^{\mu\nu}\nabla_\mu n_\nu .
+\]
+$K$ 上で Riemann 計量 $h\defeq g+2n^\flat\otimes n^\flat$ に関するノルム $e(u)\defeq|\nabla u|_h^2+|u|^2$ を用いると $T(n,n)=\frac12e(u)$．補題~\ref{lem:43-energy-divergence} と $\Box^\nabla u=Pu-A^\mu\nabla_\mu u-Bu$ から，$K$ 上の $|A|,|B|,|F^\nabla|,|\nabla n|$ の上界により
+\[
+|\operatorname{div}V|\le|Pu|\,|\nabla_nu|+C_1e(u)\le\frac12|Pu|^2+(C_1+\tfrac12)e(u).
+\]
+$\mathrm{vol}_g=\sqrt\beta\,\dd t\wedge\dd\sigma_t$ で $\sqrt\beta\le C_2$（$K$ 上）なので，$\phi(s)\defeq\mathcal E_s(u)$ は
+\[
+\phi(s)\le\phi(s_0)+C_3\int_{s_0}^s\phi(\tau)\dd\tau+C_2\int_{s_0}^s\int_{\Sigma_\tau}|Pu|^2\dd\sigma_\tau\dd\tau
+\]
+を満たす．Grönwall の不等式から $\phi(s)\le e^{C_3(s-s_0)}\bigl(\phi(s_0)+C_2\int_{s_0}^s\int_{\Sigma_\tau}|Pu|^2\bigr)$．$C\ge\max(C_3,C_2)$ ととれば主張を得る．
+\end{proof}
+
+\begin{corollary}[空間的にコンパクトな解の一意性]\label{cor:43-uniqueness-sc}
+$u\in C^\infty_{\mathrm{sc}}(M;E)$ が $Pu=0$ を満たし，ある $s_0$ で $u|_{\Sigma_{s_0}}=0$, $\nabla_nu|_{\Sigma_{s_0}}=0$ ならば $u=0$．
+\end{corollary}
+\begin{proof}
+$u$ の台は $J(K_0)$（$K_0$ コンパクト）に含まれ，$J(K_0)\cap t^{-1}([a,b])$ はコンパクト（大域的双曲性，\RLabel{引用}\cite{R10}）．$\Sigma_{s_0}$ 上で $u=0$, $\nabla_nu=0$ なので，接方向の微分も $0$ で $\mathcal E_{s_0}(u)=0$．定理~\ref{thm:43-energy}（過去向きにも同様）から $\mathcal E_s(u)=0$，したがって $u=0$．
+\end{proof}
+
+\begin{theorem}[依存領域]\label{thm:43-domain-dependence}
+$u\in C^\infty(M;E)$ が $J^+(\Sigma_{s_0})$ 上で $Pu=f$ を満たすとし，$A\defeq\supp(u|_{\Sigma_{s_0}})\cup\supp(\nabla_nu|_{\Sigma_{s_0}})$ とする．$p\in J^+(\Sigma_{s_0})$ が $J^-(p)\cap(A\cup\supp f)=\emptyset$ を満たせば $u(p)=0$．
+\end{theorem}
+\begin{proof}
+$D\defeq J^-(p)\cap J^+(\Sigma_{s_0})$ はコンパクトで（大域的双曲性），その境界は $\Sigma_{s_0}$ の一部と，$\partial J^-(p)$ の一部（過去光錐，Lipschitz な非年代的超曲面，\RLabel{引用}\cite{R10}）からなる．$D_s\defeq D\cap t^{-1}([s_0,s])$ に $V=T(\cdot,n)^\sharp$ の発散定理を適用する（Lipschitz 境界をもつ領域での発散定理，\RLabel{引用}\cite{R19}）．光錐部分での流束は $\int T(n,\ell)$（$\ell$ は過去光錐の未来向き光的法線）の形で，$T(n,\ell)\ge0$（\textbf{優勢エネルギー条件}：未来因果的な $X,Y$ について $T(X,Y)\ge0$，演習~\ref{ex:43-end-dominant}）なので
+\[
+\int_{\Sigma_s\cap D}T(n,n)\dd\sigma_s\le\int_{\Sigma_{s_0}\cap D}T(n,n)\dd\sigma_{s_0}-\int_{D_s}\operatorname{div}V\,\mathrm{vol}_g .
+\]
+$\Sigma_{s_0}\cap D$ 上で $u=\nabla u=0$，$D$ 上で $f=0$．定理~\ref{thm:43-energy} の証明と同じ評価と Grönwall の不等式から，$D$ 上で $u=0$．
+\end{proof}

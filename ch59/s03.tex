@@ -1,0 +1,44 @@
+\section{1 次元 Schrödinger 作用素と Weyl の極限点・極限円}\label{sec:59-3}
+
+$q\colon[0,\infty)\to\R$ を連続関数とし，微分式 $\tau u\defeq-u''+qu$ を考える．$z\in\C$ について $\tau u=zu$ の解空間は 2 次元である（線形常微分方程式の解の存在と一意性，ch02）．
+
+\begin{definition}[極限点と極限円]\label{def:59-lp-lc}
+ある $z\in\C$ について $\tau u=zu$ のすべての解が $L^2(1,\infty)$ に属するとき，$\tau$ は $\infty$ で\textbf{極限円型}であるという．そうでないとき\textbf{極限点型}であるという．
+\end{definition}
+
+\begin{lemma}[Weyl の交代定理]\label{lem:59-weyl-alternative}
+ある $z_0\in\C$ について $\tau u=z_0u$ のすべての解が $L^2(1,\infty)$ に属するならば，すべての $z\in\C$ について同じことが成り立つ．
+\end{lemma}
+\begin{proof}
+$u_1,u_2$ を $\tau u=z_0u$ の解で Wronskian $W(u_1,u_2)\defeq u_1u_2'-u_1'u_2=1$ を満たすものとする（Wronskian は定数）．$u$ を $\tau u=zu$ の解とすると $(\tau-z_0)u=(z-z_0)u$ で，定数変化法により，$a\ge1$ を固定して
+\[
+u(x)=c_1u_1(x)+c_2u_2(x)+(z-z_0)\int_a^x\bigl(u_1(x)u_2(y)-u_2(x)u_1(y)\bigr)u(y)\,\dd y
+\]
+（右辺が $(\tau-z_0)v=(z-z_0)u$ の解であることは直接微分して確かめられ，$c_1,c_2$ は $x=a$ での初期値から定まる）．$M_a\defeq\max_i\norm{u_i}_{L^2(a,\infty)}$ とおき，$\norm u_{(a,x)}\defeq\norm u_{L^2(a,x)}$ と書くと，Cauchy--Schwarz の不等式から
+\[
+|u(x)|\le\bigl(|u_1(x)|+|u_2(x)|\bigr)\bigl(|c_1|+|c_2|+|z-z_0|M_a\norm u_{(a,x)}\bigr).
+\]
+$t\in(a,x)$ についても $\norm u_{(a,t)}\le\norm u_{(a,x)}$ なので，両辺の $L^2(a,x)$ ノルムをとると
+\[
+\norm u_{(a,x)}\le2M_a\bigl(|c_1|+|c_2|\bigr)+2|z-z_0|M_a^2\norm u_{(a,x)} .
+\]
+$M_a\to0$（$a\to\infty$）なので，$a$ を $2|z-z_0|M_a^2\le\frac12$ となるようにとると $\norm u_{(a,x)}\le4M_a(|c_1|+|c_2|)$ が $x$ によらず成り立つ．よって $u\in L^2(1,\infty)$．
+\end{proof}
+
+\begin{theorem}[下に有界なポテンシャルは極限点型]\label{thm:59-lp-criterion}
+$q$ が下に有界（$q\ge-C$）ならば，$\tau$ は $\infty$ で極限点型である．
+\end{theorem}
+\begin{proof}
+極限円型と仮定すると，補題~\ref{lem:59-weyl-alternative} により $\lambda\defeq-C-1$ についても $\tau u=\lambda u$ のすべての解が $L^2(1,\infty)$ に属する．$u(0)=1$, $u'(0)=1$ を満たす実数値解 $u$ をとる．$u''=(q-\lambda)u$，$q-\lambda\ge1>0$．$u>0$ かつ $u'>0$ である限り $u''>0$ なので $u'$ は増加する．$x_*\defeq\sup\{x\st u>0,\ u'>0\text{ on }[0,x)\}$ とすると，$[0,x_*)$ で $u'\ge1$ かつ $u\ge1+x$ であり，$x_*<\infty$ ならば連続性から $u(x_*)\ge1+x_*$, $u'(x_*)\ge1$ で矛盾する．よって $u(x)\ge1+x$ がすべての $x$ で成り立ち，$u\notin L^2$．これは矛盾である．
+\end{proof}
+
+\begin{theorem}[不足指数と自己共役性]\label{thm:59-deficiency}
+$T_{\min}$ を $L^2(0,\infty)$ 上の $C_c^\infty(0,\infty)$ 上の $\tau$ の閉包とする．$T_{\min}^*=T_{\max}$（$\Dom(T_{\max})=\{u\in L^2\st u,u'\text{ は局所絶対連続},\ \tau u\in L^2\}$）である（\RLabel{引用}\cite{Q01}）．$\infty$ で極限点型ならば $T_{\min}$ の不足指数は $(1,1)$ で，$T_{\min}$ の自己共役拡張は，$0$ での境界条件 $u'(0)\cos\theta=u(0)\sin\theta$（$\theta\in[0,\pi)$）で与えられる 1 パラメータ族である．極限円型ならば不足指数は $(2,2)$ で，$\infty$ でも境界条件が必要である．
+\end{theorem}
+\begin{proof}
+$\ker(T_{\max}-z)$ は $\tau u=zu$ の解のうち $L^2(0,\infty)$ に属するものの全体である．$[0,1]$ 上ではすべての解が有界なので，これは $L^2(1,\infty)$ に属する解の全体と一致する．$z\notin\R$ のとき，それが少なくとも 1 次元であることは Weyl の円板の議論による（\RLabel{引用}\cite{Q01}）．極限点型では定義によりちょうど 1 次元，極限円型では 2 次元である．拡張の記述は ch58 定理~\ref{thm:58-robin} と同じ境界形式の議論（$\infty$ の境界項は極限点型では消える）による．
+\end{proof}
+
+\begin{remark}
+全直線 $\R$ 上の $\tau$ では，$\pm\infty$ の両方で極限点型ならば $C_c^\infty(\R)$ 上の $\tau$ は本質的に自己共役である．例えば $q(x)=-x^4$ は $\pm\infty$ で極限円型で（古典粒子が有限時間で無限遠に到達する），本質的に自己共役でない．これは古典力学の完全性の破れと量子力学の自己共役性の破れの対応の一例である．
+\end{remark}
