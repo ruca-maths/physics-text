@@ -24,7 +24,7 @@ $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log
 \[
 \log N!=N\log N-N+\tfrac12\log(2\pi N)+\frac{\theta_N}{12N}\qquad(0<\theta_N<1)
 \]
-という誤差つきの主張として正当化される．相対誤差は $O(\log N/N)$ である．
+という誤差つきの主張として正当化される．$\log N!$ に対する相対誤差は $O(1/N)$（$\frac{\frac12\log(2\pi N)}{N\log N}\sim\frac1{2N}$）であり，1 粒子あたりの量 $\frac1N\log N!$ の絶対誤差は $O(\log N/N)$ である．
 
 \textbf{反復法.}
 縮小写像の原理は，Picard の逐次近似による運動方程式の解の存在と一意性（ch11），陰関数定理（ch03），自己無撞着場の方法の収束の判定など，物理で用いる反復法の数学的な裏付けを与える．
@@ -56,14 +56,14 @@ $x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式）が帰納法�
 \end{solution}
 
 \begin{exercise}\label{ex:01-pendulum}
-単振り子の周期 $T(\theta_0)=4\sqrt{\ell/g}\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}$（$k=\sin(\theta_0/2)$）を $k$ の冪級数に展開し，
+振幅 $0<\theta_0<\pi$（すなわち $0<k<1$）の単振り子の周期 $T(\theta_0)=4\sqrt{\ell/g}\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}$（$k=\sin(\theta_0/2)$）を $k$ の冪級数に展開し，
 \[
 T(\theta_0)=2\pi\sqrt{\ell/g}\Bigl(1+\frac{\theta_0^2}{16}+O(\theta_0^4)\Bigr)
 \]
 を示せ．項別積分が許される理由を述べよ．
 \end{exercise}
 \begin{solution}
-$(1-u)^{-1/2}=\sum_j\binom{2j}j4^{-j}u^j$（$|u|<1$；係数は Taylor の定理から求まり，収束半径は比判定法で $1$）に $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で M 判定法により $[0,\pi/2]$ 上一様収束するので項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T=2\pi\sqrt{\ell/g}\sum_j\bigl(\binom{2j}j4^{-j}\bigr)^2k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+\cdots)$，$k^2=\frac{\theta_0^2}4+O(\theta_0^4)$．
+まず $(1-u)^{-1/2}=\sum_j\binom{2j}j4^{-j}u^j$（$|u|<1$）を示す．右辺の冪級数を $g(u)$ とすると，係数 $c_j=\binom{2j}j4^{-j}$ は $c_{j+1}/c_j=\frac{2j+1}{2(j+1)}\to1$ を満たすので収束半径は $1$（比判定法）であり，項別微分により $(1-u)g'(u)=\sum_j\bigl((j+1)c_{j+1}-jc_j\bigr)u^j=\frac12g(u)$．よって $\bigl((1-u)^{1/2}g(u)\bigr)'=(1-u)^{-1/2}\bigl((1-u)g'(u)-\frac12g(u)\bigr)=0$ で，$g(0)=1$ から $g(u)=(1-u)^{-1/2}$．これに $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で M 判定法により $[0,\pi/2]$ 上一様収束するので項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T=2\pi\sqrt{\ell/g}\sum_j\bigl(\binom{2j}j4^{-j}\bigr)^2k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+\cdots)$，$k^2=\frac{\theta_0^2}4+O(\theta_0^4)$．
 \end{solution}
 
 \begin{exercise}\label{ex:01-cesaro-converse}
