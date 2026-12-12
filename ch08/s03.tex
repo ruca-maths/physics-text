@@ -6,7 +6,7 @@ $f\colon X\to[-\infty,\infty]$ が\textbf{可測}であるとは
 \[
 \forall a\in\R\qquad\{x\in X\st f(x)>a\}\in\mathcal M
 \]
-となることをいう（同値に，Borel 集合の逆像が可測）．複素数値関数は実部と虚部が可測なとき可測という．可測関数の和・積・各点の $\sup,\inf,\limsup,\liminf$ は可測である（$\{\sup f_n>a\}=\bigcup\{f_n>a\}$ など）．$\sum_{j=1}^Na_j\1_{E_j}$（$a_j\in[0,\infty)$, $E_j$ 可測）の形の関数を\textbf{単関数}という．
+となることをいう（同値に，Borel 集合の逆像が可測）．複素数値関数は実部と虚部が可測なとき可測という．可測関数の和・積（実数値または複素数値の場合，あるいは $\infty-\infty$, $0\cdot\infty$ が生じない場合）・各点の $\sup,\inf,\limsup,\liminf$ は可測である（$\{\sup f_n>a\}=\bigcup\{f_n>a\}$ など）．$\sum_{j=1}^Na_j\1_{E_j}$（$a_j\in[0,\infty)$, $E_j$ 可測）の形の関数を\textbf{単関数}という．
 \end{definition}
 
 \begin{lemma}[単関数近似]\label{lem:08-simple-approx}可測な $f\colon X\to[0,\infty]$ に対し，単関数の増大列 $0\le s_1\le s_2\le\cdots$ で $s_n\to f$（各点）となるものがある．$f$ が有界ならば収束は一様である．
@@ -32,7 +32,7 @@ $\int f_n$ は増大で $\le\int f$ なので極限 $\alpha\le\int f$ がある�
 \begin{corollary}\label{cor:08-linearity}(1) 積分は線形である．(2) 可測な $f_n\ge0$ について $\int\sum f_n=\sum\int f_n$．(3) 可測な $f\ge0$ について $E\mapsto\int_Ef\,\dd\mu$ は測度である．(4) $\int|f|=0\Leftrightarrow f=0$ a.e.
 \end{corollary}
 \begin{proof}
-(1) 単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} で一般化する．(2)(3) 部分和に (1) と定理~\ref{thm:08-mct}．(4) $\mu(\{|f|>1/k\})\le k\int|f|$（Chebyshev）．
+(1) 単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} で一般化する．(2)(3) 部分和に (1) と定理~\ref{thm:08-mct}．(4) $\mu(\{|f|>1/k\})\le k\int|f|$（$\frac1k\1_{\{|f|>1/k\}}\le|f|$ を積分する）．
 \end{proof}
 
 \begin{lemma}[Fatou]\label{lem:08-fatou}可測な $f_n\ge0$ について $\int\liminf f_n\le\liminf\int f_n$．
@@ -41,16 +41,16 @@ $\int f_n$ は増大で $\le\int f$ なので極限 $\alpha\le\int f$ がある�
 $g_k=\inf_{n\ge k}f_n$ は増大で $\liminf f_n$ に収束し，$\int g_k\le\int f_n$ ($n\ge k$)．定理~\ref{thm:08-mct}．
 \end{proof}
 
-\begin{theorem}[優収束定理]\label{thm:08-dct}可測関数 $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\to0$，特に $\int f_n\to\int f$．
+\begin{theorem}[優収束定理]\label{thm:08-dct}可測関数 $f_n$ と可測関数 $f$ について $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\to0$，特に $\int f_n\to\int f$．
 \end{theorem}
 \begin{proof}
-$2g-|f_n-f|\ge0$ に Fatou の補題を適用すると $\int2g\le\int2g-\limsup\int|f_n-f|$．
+$|f|\le g$ a.e. なので $f$ は可積分．零集合（可算個の零集合の和）を除けば $f_n\to f$ かつ $|f_n|\le g$ がすべての $n$ で成り立つので，その外で $f_n,f$ を考え（零集合上の値は積分に影響しない），$2g-|f_n-f|\ge0$ に Fatou の補題を適用すると $\int2g\le\int2g-\limsup\int|f_n-f|$．$\int2g<\infty$ なので $\limsup\int|f_n-f|\le0$．
 \end{proof}
 
-\begin{corollary}[パラメータ付き積分]\label{cor:08-parameter}$f(t,x)$ が各 $t$ について $x$ の可積分関数で，(1) 各 $x$ で $t$ について連続，かつ $|f(t,x)|\le g(x)$（$g$ 可積分）ならば $\int f(t,x)\,\dd\mu(x)$ は $t$ について連続．(2) $t$ について微分可能で $|\partial_tf(t,x)|\le g(x)$ ならば $\frac{\dd}{\dd t}\int f\,\dd\mu=\int\partial_tf\,\dd\mu$．
+\begin{corollary}[パラメータ付き積分]\label{cor:08-parameter}$I\subset\R$ を区間とし，$f(t,x)$（$t\in I$，実数値または複素数値）が各 $t$ について $x$ の可積分関数で，(1) 各 $x$ で $t$ について連続，かつ $|f(t,x)|\le g(x)$（$g$ 可積分）ならば $\int f(t,x)\,\dd\mu(x)$ は $t$ について連続．(2) $t$ について微分可能で $|\partial_tf(t,x)|\le g(x)$ ならば $\frac{\dd}{\dd t}\int f\,\dd\mu=\int\partial_tf\,\dd\mu$．
 \end{corollary}
 \begin{proof}
-(1) 点列 $t_n\to t$ について優収束定理．(2) 差分商に平均値定理を用い $|\cdot|\le g$ で優収束定理．
+(1) 点列 $t_n\to t$ について優収束定理．(2) 実数値の場合，差分商に平均値定理を用い $|\cdot|\le g$ で優収束定理．複素数値の場合は実部と虚部（$|\partial_t\Re f|,|\partial_t\Im f|\le g$）にそれぞれ適用する．
 \end{proof}
 
 \subsection{積分の不等式}
@@ -75,14 +75,14 @@ $2g-|f_n-f|\ge0$ に Fatou の補題を適用すると $\int2g\le\int2g-\limsup\
 \end{definition}
 
 \begin{theorem}[Egorov]\label{thm:08-egorov}
-$\mu(X)<\infty$ で $f_n\to f$ a.e.（$f$ は a.e. 有限）ならば，任意の $\delta>0$ に対し可測集合 $E$ で $\mu(X\setminus E)<\delta$ かつ $E$ 上で $f_n\to f$ 一様となるものが存在する．
+$\mu(X)<\infty$ で，実数値または複素数値の可測関数 $f_n,f$ について $f_n\to f$ a.e. ならば，任意の $\delta>0$ に対し可測集合 $E$ で $\mu(X\setminus E)<\delta$ かつ $E$ 上で $f_n\to f$ 一様となるものが存在する．
 \end{theorem}
 \begin{proof}
 零集合を除いて各点収束するとしてよい．$E_{n,k}=\bigcup_{m\ge n}\{|f_m-f|\ge1/k\}$ は $n$ について減少し，共通部分は空（各点収束）．$\mu(X)<\infty$ なので命題~\ref{prop:08-continuity}(2) により $\mu(E_{n,k})\to0$．$\mu(E_{n_k,k})<\delta2^{-k}$ となる $n_k$ をとり $E=X\setminus\bigcup_kE_{n_k,k}$ とおくと，$E$ 上で $m\ge n_k\Rightarrow|f_m-f|<1/k$．
 \end{proof}
 
 \begin{proposition}[収束の関係]\label{prop:08-convergence-modes}
-(1) $f_n\to f$ が $L^p$（$1\le p<\infty$）で成り立てば測度収束する．
+(1) ある $1\le p<\infty$ について $\int|f_n-f|^p\dd\mu\to0$（$L^p$ 収束，\S\ref{sec:08-6}）ならば測度収束する．
 (2) $\mu(X)<\infty$ で $f_n\to f$ a.e. ならば測度収束する．
 (3) 測度収束する列は a.e. 収束する部分列をもつ．
 \end{proposition}
@@ -91,7 +91,7 @@ $\mu(X)<\infty$ で $f_n\to f$ a.e.（$f$ は a.e. 有限）ならば，任意�
 \end{proof}
 
 \begin{example}[収束の概念は異なる]\label{ex:08-typewriter}
-$[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイプライター列」）は $L^1$ でも測度でも $0$ に収束するが，どの点でも収束しない．$n\1_{(0,1/n)}$ は a.e. で $0$ に収束するが $L^1$ で収束しない．
+$[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイプライター列」）は $\int|f_n|\dd\lambda\to0$ の意味（$L^1$ 収束）でも測度でも $0$ に収束するが，どの点でも収束しない．$n\1_{(0,1/n)}$ は a.e. で $0$ に収束するが $L^1$ で収束しない．
 \end{example}
 
 \subsection*{\S\ref{sec:08-3} の演習}

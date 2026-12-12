@@ -11,7 +11,7 @@ $\mu\colon\mathcal M\to[0,\infty]$ が
 \[
 \mu(\emptyset)=0,\qquad\mu\Bigl(\bigsqcup_{i=1}^\infty E_i\Bigr)=\sum_{i=1}^\infty\mu(E_i)\quad(E_i\in\mathcal M\text{ は互いに素})
 \]
-（\textbf{可算加法性}）を満たすとき\textbf{測度}，$(X,\mathcal M,\mu)$ を\textbf{測度空間}という．$X=\bigcup X_k$, $\mu(X_k)<\infty$ と書けるとき \textbf{$\sigma$-有限}，$\mu(X)=1$ のとき\textbf{確率測度}という．$\mu$-零集合の部分集合がすべて可測であるとき\textbf{完備}という．性質がある零集合の外で成り立つとき「\textbf{ほとんどいたるところ}（a.e.）成り立つ」という．
+（\textbf{可算加法性}）を満たすとき\textbf{測度}，$(X,\mathcal M,\mu)$ を\textbf{測度空間}という．$X=\bigcup_{k=1}^\infty X_k$（$X_k\in\mathcal M$, $\mu(X_k)<\infty$）と書けるとき \textbf{$\sigma$-有限}，$\mu(X)=1$ のとき\textbf{確率測度}という．$\mu$-零集合の部分集合がすべて可測であるとき\textbf{完備}という．性質がある零集合の外で成り立つとき「\textbf{ほとんどいたるところ}（a.e.）成り立つ」という．
 \end{definition}
 
 \begin{example}[Dirac 測度]\label{ex:08-dirac}
@@ -23,7 +23,7 @@ $a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)
 (3) $\mu(\bigcup E_k)\le\sum\mu(E_k)$（可算劣加法性）．
 \end{proposition}
 \begin{proof}
-(1) $F_k=E_k\setminus E_{k-1}$ は互いに素で $\bigcup_{k\le n}F_k=E_n$．可算加法性から．(2) $E_1\setminus E_k$ に (1) を適用．(3) $F_k=E_k\setminus\bigcup_{j<k}E_j\subset E_k$ に可算加法性を適用．
+(1) $E_0=\emptyset$ とおくと $F_k=E_k\setminus E_{k-1}$ は互いに素で $\bigcup_{k\le n}F_k=E_n$．可算加法性から．(2) $E_1\setminus E_k$ に (1) を適用．(3) $F_k=E_k\setminus\bigcup_{j<k}E_j\subset E_k$ に可算加法性を適用．
 \end{proof}
 
 \begin{definition}[外測度と可測性]
@@ -44,12 +44,12 @@ $\mu^*(E)=\mu^*(E\cap A)+\mu^*(E\cap A^c\cap B)+\mu^*(E\cap A^c\cap B^c)\ge\mu^*
 互いに素な $A_j\in\mathcal M$ について $B_n=\bigcup_{j\le n}A_j$ とおくと，$B_n$ の可測性を $E\cap B_n$ に適用して $\mu^*(E\cap B_n)=\mu^*(E\cap A_n)+\mu^*(E\cap B_{n-1})=\cdots=\sum_{j\le n}\mu^*(E\cap A_j)$．$B=\bigcup A_j$ について
 $\mu^*(E)=\mu^*(E\cap B_n)+\mu^*(E\setminus B_n)\ge\sum_{j\le n}\mu^*(E\cap A_j)+\mu^*(E\setminus B)$．
 $n\to\infty$ として，劣加法性と合わせると $\mu^*(E)\ge\sum_j\mu^*(E\cap A_j)+\mu^*(E\setminus B)\ge\mu^*(E\cap B)+\mu^*(E\setminus B)$．よって $B\in\mathcal M$ で，すべて等号なので $E=B$ として $\mu^*(B)=\sum\mu^*(A_j)$．可算和は互いに素な可算和に書き直せるので $\mathcal M$ は $\sigma$-代数．
-完備性：$\mu^*(N)=0$ ならば $\mu^*(E\cap N)+\mu^*(E\setminus N)\le0+\mu^*(E)$．
+完備性：$\mu^*(N)=0$ かつ $S\subset N$ ならば，単調性から $\mu^*(S)=0$ なので $\mu^*(E\cap S)+\mu^*(E\setminus S)\le0+\mu^*(E)$ であり，$S\in\mathcal M$．
 \end{proof}
 
 \begin{definition}[前測度]
-\index{だいすう@代数（集合の）}\index{ぜんそくど@前測度}%
-$X$ の部分集合の\textbf{代数} $\mathcal A$（$\emptyset$ を含み，補集合と有限和で閉じる族）上の $\mu_0\colon\mathcal A\to[0,\infty]$ が $\mu_0(\emptyset)=0$ を満たし，互いに素な $A_j\in\mathcal A$ で $\bigcup A_j\in\mathcal A$ となるものについて $\mu_0(\bigcup A_j)=\sum\mu_0(A_j)$ を満たすとき\textbf{前測度}という．
+\index{だいすう@代数（集合の）}\index{ぜんそくど@前測度}\index{しゅうごうかん@集合環}%
+$X$ の部分集合の\textbf{代数} $\mathcal A$（$\emptyset$ を含み，補集合と有限和で閉じる族）上の $\mu_0\colon\mathcal A\to[0,\infty]$ が $\mu_0(\emptyset)=0$ を満たし，互いに素な $A_j\in\mathcal A$ で $\bigcup A_j\in\mathcal A$ となるものについて $\mu_0(\bigcup A_j)=\sum\mu_0(A_j)$ を満たすとき\textbf{前測度}という．より一般に，$\emptyset$ を含み有限和と差 $A\setminus B$ で閉じる族を\textbf{集合環}といい（代数は集合環である），集合環上でも同じ条件で前測度を定める．
 \end{definition}
 
 \begin{lemma}[Dynkin の $\pi$-$\lambda$ 定理]\label{lem:08-dynkin}有限個の共通部分で閉じた族（\textbf{$\pi$-系}）$\mathcal P$ を含み，$X\in\mathcal L$，差 $B\setminus A$（$A\subset B$）と増大列の和で閉じた族（\textbf{$\lambda$-系}）$\mathcal L$ は $\sigma(\mathcal P)$ を含む．
@@ -60,19 +60,19 @@ $\mathcal P$ を含む最小の $\lambda$-系を $\ell(\mathcal P)$ とする．
 後半：まず $\mu(P_k)$ を有限として，$\{E\in\sigma(\mathcal P)\mid\mu(E\cap P_k)=\nu(E\cap P_k)\}$ は $\mathcal P$ を含む $\lambda$-系（差については有限性を用いる）であるから $\sigma(\mathcal P)$ 全体．$k\to\infty$（命題~\ref{prop:08-continuity}(1)）．
 \end{proof}
 
-\begin{theorem}[Carathéodory の拡張定理]\label{thm:08-extension}代数 $\mathcal A$ 上の前測度 $\mu_0$ に対し，$\mu^*(E)\defeq\inf\{\sum_j\mu_0(A_j)\mid E\subset\bigcup_jA_j,\ A_j\in\mathcal A\}$ は外測度であり，$\mathcal A$ の元は $\mu^*$-可測で $\mu^*|_{\mathcal A}=\mu_0$．したがって $\mu^*$ は $\sigma(\mathcal A)$ 上の測度で $\mu_0$ を拡張する．$\mu_0$ が $\sigma$-有限ならば，拡張は $\sigma(\mathcal A)$ 上で一意である．
+\begin{theorem}[Carathéodory の拡張定理]\label{thm:08-extension}代数（より一般に集合環）$\mathcal A$ 上の前測度 $\mu_0$ に対し，$\mu^*(E)\defeq\inf\{\sum_j\mu_0(A_j)\mid E\subset\bigcup_jA_j,\ A_j\in\mathcal A\}$ は外測度であり，$\mathcal A$ の元は $\mu^*$-可測で $\mu^*|_{\mathcal A}=\mu_0$．したがって $\mu^*$ は $\sigma(\mathcal A)$ 上の測度で $\mu_0$ を拡張する（被覆が存在しない $E$ については $\mu^*(E)=\inf\emptyset=\infty$）．$\mu_0$ が $\sigma$-有限（$X=\bigcup_kX_k$, $X_k\in\mathcal A$, $\mu_0(X_k)<\infty$）ならば，拡張は $\sigma(\mathcal A)$ 上で一意である．
 \end{theorem}
 \begin{proof}
 外測度であること：単調性は明らか．劣加法性は，各 $E_k$ の被覆を $\sum<\mu^*(E_k)+\varepsilon2^{-k}$ ととって合わせる．
 $\mu^*(A)=\mu_0(A)$ ($A\in\mathcal A$)：$\le$ は明らか．$A\subset\bigcup A_j$ ならば $B_j=A\cap A_j\setminus\bigcup_{i<j}A_i\in\mathcal A$ は互いに素で和が $A$ なので，前測度の性質から $\mu_0(A)=\sum\mu_0(B_j)\le\sum\mu_0(A_j)$．
 $A\in\mathcal A$ の可測性：$E$ と被覆 $\{A_j\}$（$\sum\mu_0(A_j)\le\mu^*(E)+\varepsilon$）について，$\{A_j\cap A\}$, $\{A_j\setminus A\}$ はそれぞれ $E\cap A$, $E\setminus A$ の被覆で，$\mu_0$ の有限加法性から $\mu^*(E\cap A)+\mu^*(E\setminus A)\le\sum\mu_0(A_j)\le\mu^*(E)+\varepsilon$．
-一意性：補題~\ref{lem:08-dynkin}（$\mathcal A$ は $\pi$-系）．
+一意性：補題~\ref{lem:08-dynkin}（$\mathcal A$ は $\pi$-系で，$P_k=X_1\cup\cdots\cup X_k\in\mathcal A$ は増大列，$\mu_0(P_k)<\infty$）．
 \end{proof}
 
 \subsection*{\S\ref{sec:08-1} の演習}
 
 \begin{exercise}\label{ex:08-s1-countable}
-可算集合 $X$ 上で $\mu(E)=0$（$E$ 有限），$\infty$（$E$ 無限）とおくと有限加法的だが可算加法的でないことを示せ．
+可算無限集合 $X$ 上で $\mu(E)=0$（$E$ 有限），$\infty$（$E$ 無限）とおくと有限加法的だが可算加法的でないことを示せ．
 \end{exercise}
 \begin{solution}
 $X=\bigsqcup_x\{x\}$ で左辺 $\infty$，右辺 $0$．
