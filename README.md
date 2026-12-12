@@ -58,26 +58,6 @@
 |  | 41 | Lorentz 多様体の因果構造 |
 |  | 42 | 一般相対論の公理系と Einstein 方程式 |
 
-## ファイルの構成
-
-- `main.tex`：全章を一冊に組むための親ファイル（タイトル頁と部の見出しもここにあります）
-- `preamble.tex`：共通のプリアンブル（定理環境、ラベル、記号のマクロ）
-- `refs.bib`：参考文献
-- `chNN_*.tex`：各章の親ファイル（`\chapter` と各節の `\input` だけ）
-- `chNN/sXX.tex`：各節の本文（`s00` は導入、`s99` は章末の演習と文献）
-
-## ビルドのしかた
-
-LuaLaTeX（luatexja）と biber が必要です。TeX Live を入れていれば次の順で組めます。
-
-```sh
-lualatex main
-biber main
-lualatex main
-lualatex main
-```
-
-`latexmk -lualatex main` でも構いません。
 
 ## 誤りの報告・修正の提案
 
