@@ -47,7 +47,7 @@
 $\mathcal M$：Galilei 時空（ch32），配置空間 $\R^{3N}$，質量 $m_k>0$，力の場 $F\colon\R^{3N}\to\R^{3N}$ と常微分方程式 $m_k\ddot x_k=F_k(x)$．
 $\mathcal I$：$x_k(t)$ を，慣性系に固定した物差しと時計で測った第 $k$ 粒子の位置座標と読む．
 $\mathcal E$：「太陽系の惑星の運動は，$F$ を万有引力とする上の方程式の解で，観測精度の範囲で記述される」．
-このとき「中心力の下で角運動量が保存する」「逆二乗力の束縛軌道は楕円である」は $\mathcal M$ における定理であり（ch32, ch33），
+このとき「中心力の下で角運動量が保存する」「引力の逆二乗力の下で，角運動量が $0$ でない束縛軌道は楕円である」は $\mathcal M$ における定理であり（ch32），
 「水星の近日点移動は上の方程式で説明できない」という観測事実は $\mathcal E$ の反証例であって $\mathcal M$ の定理を少しも損なわない．
 \end{example}
 
@@ -69,7 +69,7 @@ $\mathcal E$：「太陽系の惑星の運動は，$F$ を万有引力とする�
 \LAxiom & 物理理論の公理として採用する主張（数学的構造の選択）．\\
 \LHyp & 物理的仮説・モデルの選択・実験事実．\\
 \LOpen & 数学的に未解決の問題．\\
-\LHeur & 形式的・発見的な計算．必ず枠で囲み，いかなる証明にも用いない（記法 \S13.3）．\\
+\LHeur & 形式的・発見的な計算．必ず枠で囲み，いかなる証明にも用いない．\\
 \RLabel{引用} & 本書の論理の流れの外にある参考事項（例：基礎論のメタ数学的事実）で，本書の定理の証明には一度も用いないもの．出典を明記する．
 \end{tabular}
 \end{center}
@@ -81,7 +81,7 @@ $\mathcal E$：「太陽系の惑星の運動は，$F$ を万有引力とする�
 \end{definition}
 
 \begin{remark}[前方参照]
-章番号の順序は依存関係の位相的順序になっている（設計図 \S2.3）．
+章番号の順序は依存関係の位相的順序になっている．
 後の章への参照は，動機付け・物理的解釈・注意の中でのみ行い，証明の中では行わない．
 \end{remark}
 
@@ -239,11 +239,21 @@ $\Gamma$ が充足不可能ならば $\Gamma\models\neg(p_0\to p_0)$，完全性
 \textbf{言語} $L$ とは，定数記号の集合，各 $n\ge1$ について $n$ 変数の関数記号の集合，$n$ 変数の関係記号の集合の組をいう．
 すべての言語は，論理記号 $\neg,\to,\forall,=$，括弧，可算個の\textbf{変数} $v_0,v_1,\dots$ を共通にもつ．
 \textbf{項}は，変数と定数記号から関数記号を有限回適用して得られる記号列である（$f$ が $n$ 変数で $t_1,\dots,t_n$ が項ならば $ft_1\cdots t_n$ は項）．
-\textbf{原子論理式}は $t_1=t_2$ と $Rt_1\cdots t_n$（$R$ は $n$ 変数の関係記号）であり，\textbf{論理式}は原子論理式から $\neg$, $\to$, $\forall x$（$x$ は変数）を有限回適用して得られる記号列である．
+\textbf{原子論理式}は $t_1=t_2$ と $Rt_1\cdots t_n$（$R$ は $n$ 変数の関係記号）である．
+\textbf{論理式}の全体は，次の規則で生成される記号列の最小の集合である．
+(i) 原子論理式は論理式である．
+(ii) $\varphi$ が論理式ならば $(\neg\varphi)$ は論理式である．
+(iii) $\varphi,\psi$ が論理式ならば $(\varphi\to\psi)$ は論理式である．
+(iv) $\varphi$ が論理式で $x$ が変数ならば $(\forall x\varphi)$ は論理式である．
+読みやすさのため，誤解のおそれがない限り外側の括弧は省略して書く．
 $\exists x\varphi$ は $\neg\forall x\neg\varphi$ の略記とし，$\vee,\wedge,\leftrightarrow$ は \S\ref{sec:00-3} と同様に略記する．
 \end{definition}
 
-前置記法と括弧により，項と論理式は補題~\ref{lem:00-unique-reading} と同様に一意に読み取れる（証明は同じ括弧の数え上げによる）．
+項と論理式は一意に読み取れる．
+項については括弧を用いないので，次の重みの数え上げによる：変数と定数記号に重み $1$，$n$ 変数の関数記号に重み $1-n$ を与え，記号列の重みを各記号の重みの和とする．
+項の帰納法により，(a) 項の重みは $1$，(b) 項の空でない真の始切片の重みは $0$ 以下である（$ft_1\cdots t_n$ の真の始切片は $f t_1\cdots t_{k-1}s$（$k\le n$，$s$ は $t_k$ の空または真の始切片）の形で，重みは $(1-n)+(k-1)+(\text{$s$ の重み})\le0$）．
+したがって $ft_1\cdots t_n=fs_1\cdots s_n$ ならば，$t_1$ と $s_1$ の一方は他方の始切片であり，真の始切片ならば (a)(b) に反するので $t_1=s_1$，以下同様に $t_k=s_k$ を得る．
+論理式については，原子論理式の読み取りは項の一意読み取りに帰着し，$\neg$, $\to$, $\forall$ による構成の一意性は補題~\ref{lem:00-unique-reading} と同じ括弧の数え上げで示される．
 
 \begin{definition}[自由変数・代入]
 \index{そくばく@束縛}\index{じゆう@自由}\index{ぶん@文}\index{だいにゅうかのう@代入可能}%
@@ -307,11 +317,13 @@ $\Gamma$ を満たす任意の構造と割り当てが $\varphi$ を満たすと
 \end{proof}
 
 \begin{lemma}[定数についての一般化]\label{lem:00-gen-constant}
-$\Gamma\vdash\varphi$ で，定数記号 $c$ が $\Gamma$ のどの元にも現れないならば，$\varphi$ のどこにも現れない変数 $y$ について $\Gamma\vdash\forall y\,\varphi[y/c]$ であり（$\varphi[y/c]$ は $c$ をすべて $y$ で置き換えたもの），さらに $\varphi=\psi[c/x]$ ならば $\Gamma\vdash\forall x\psi$．
+$\Gamma\vdash\varphi$ で，定数記号 $c$ が $\Gamma$ のどの元にも現れないならば，$\varphi$ のどこにも現れない変数 $y$ について $\Gamma\vdash\forall y\,\varphi[y/c]$ である（$\varphi[y/c]$ は $c$ をすべて $y$ で置き換えたもの）．
+さらに，$c$ が $\psi$ に現れず $\varphi=\psi[c/x]$ ならば $\Gamma\vdash\forall x\psi$．
 \end{lemma}
 \begin{proof}
-$\varphi$ の $\Gamma$ からの証明 $\theta_1,\dots,\theta_n$ をとり，$y$ をこの証明のどこにも現れない変数とする．各 $\theta_i$ の $c$ を $y$ で置き換えた列 $\theta_i[y/c]$ も $\Gamma$ からの証明である：$\Gamma$ の元は $c$ を含まないので変わらず，MP の形は保たれ，論理公理は論理公理に写る（(Q2) では $t[y/c]$ が $\varphi[y/c]$ で $x$ に代入可能であることを $y$ が新しいことから確かめる；他は明らか）．$\Gamma$ の有限個の元しか用いず，そのどれにも $y$ は現れないので，定理~\ref{thm:00-deduction}(2) により $\Gamma\vdash\forall y\varphi[y/c]$．
-後半：$\varphi[y/c]=\psi[y/x]$（$c$ は $\psi$ に現れないとする．以下の応用ではこれが成り立つ）．(Q2) $\forall y\psi[y/x]\to\psi$（$x$ は $\psi[y/x]$ において $y$ に代入可能で，結果は $\psi$ に戻る）から $\{\forall y\psi[y/x]\}\vdash\psi$，$x$ はこの仮定に自由に現れないので一般化定理で $\forall x\psi$ を得る．
+$\varphi$ の $\Gamma$ からの証明 $\theta_1,\dots,\theta_n$ をとり，$z$ をこの証明のどこにも現れない変数とする．各 $\theta_i$ の $c$ を $z$ で置き換えた列 $\theta_i[z/c]$ も $\Gamma$ からの証明である：$\Gamma$ の元は $c$ を含まないので変わらず，MP の形は保たれ，論理公理は論理公理に写る（(Q2) では $t[z/c]$ が $\varphi[z/c]$ で $x$ に代入可能であることを $z$ が新しいことから確かめる；他は明らか）．$\Gamma$ の有限個の元しか用いず，そのどれにも $z$ は現れないので，定理~\ref{thm:00-deduction}(2) により $\Gamma\vdash\forall z\,\varphi[z/c]$．
+次に $y$ を $\varphi$ に現れない任意の変数とする．$y$ は $\varphi[z/c]$ において $z$ に代入可能で（$y$ は $\varphi$ に現れないので $\forall y$ の作用域はない），$\varphi[z/c][y/z]=\varphi[y/c]$ である．(Q2) により $\{\forall z\,\varphi[z/c]\}\vdash\varphi[y/c]$，$y$ はこの仮定に自由に現れないので一般化定理で $\{\forall z\,\varphi[z/c]\}\vdash\forall y\,\varphi[y/c]$．演繹定理と MP により $\Gamma\vdash\forall y\,\varphi[y/c]$．
+後半：$y$ を $\psi$ に現れない変数とすると（$c$ は $\psi$ に現れないので $y$ は $\varphi$ にも現れない），$\varphi[y/c]=\psi[y/x]$ で，前半から $\Gamma\vdash\forall y\,\psi[y/x]$．(Q2) $\forall y\psi[y/x]\to\psi$（$x$ は $\psi[y/x]$ において $y$ に代入可能で，結果は $\psi$ に戻る）から $\{\forall y\psi[y/x]\}\vdash\psi$，$x$ はこの仮定に自由に現れないので一般化定理と演繹定理で $\Gamma\vdash\forall x\psi$ を得る．
 \end{proof}
 
 \begin{theorem}[健全性]\label{thm:00-soundness}
@@ -329,9 +341,9 @@ $L$ を可算言語とする．文の集合 $\Gamma$ が無矛盾ならば，$\G
 \begin{proof}
 \emph{第 1 段：Henkin 拡大.}
 $L$ に新しい定数記号 $c_0,c_1,\dots$ を加えた言語を $L'$ とする．
-$L'$ の論理式と変数の組 $(\varphi_n,x_n)$ を数え上げ，
+$L'$ の論理式と変数の組 $(\varphi_n,x_n)$ であって，$\varphi_n$ の自由変数が高々 $x_n$ のみであるもの（すなわち $\forall x_n\varphi_n$ が文になるもの）を数え上げ，
 $\theta_n=\bigl(\neg\forall x_n\varphi_n\to\neg\varphi_n[c_{k_n}/x_n]\bigr)$
-とおく．ここで $c_{k_n}$ は $\varphi_0,\dots,\varphi_n$ と $\theta_0,\dots,\theta_{n-1}$ のどれにも現れない最初の新定数である．
+とおく．ここで $c_{k_n}$ は $\varphi_0,\dots,\varphi_n$ と $\theta_0,\dots,\theta_{n-1}$ のどれにも現れない最初の新定数である．各 $\theta_n$ は文である．
 $\Theta=\Gamma\cup\{\theta_n\}_n$ が無矛盾であることを示す．そうでないとすると，$\Gamma\cup\{\theta_0,\dots,\theta_m\}$ が矛盾する最小の $m$ がある．$\Gamma_m=\Gamma\cup\{\theta_0,\dots,\theta_{m-1}\}$ は無矛盾で，補題~\ref{lem:00-consistency}(3)（その証明は (A1)--(A3) と MP のみを用いる）により $\Gamma_m\vdash\neg\theta_m$．恒真式 $\neg(\alpha\to\beta)\to\alpha$, $\neg(\alpha\to\neg\beta)\to\beta$ により
 $\Gamma_m\vdash\neg\forall x\varphi$ かつ $\Gamma_m\vdash\varphi[c/x]$（$\varphi=\varphi_m$, $x=x_m$, $c=c_{k_m}$）．
 $c$ は $\Gamma_m$ に現れないので，補題~\ref{lem:00-gen-constant} により $\Gamma_m\vdash\forall x\varphi$ となり，$\Gamma_m$ が矛盾する．これは仮定に反する．
@@ -351,7 +363,7 @@ $L'$ の閉じた項（変数を含まない項）の全体を $\mathrm{Tm}$ と
 $\psi=\forall x\varphi$ とする．$\psi\in\Delta$ ならば，各閉項 $t$ について (Q2) により $\varphi[t/x]\in\Delta$（閉項は常に代入可能），帰納法の仮定（$\varphi[t/x]$ の記号の個数は $\psi$ より少ない）により $\mathfrak M\models\varphi[t/x]$．$M$ の元はすべて $[t]=t^{\mathfrak M}$ の形なので，代入補題により $\mathfrak M\models\forall x\varphi$．
 $\psi\notin\Delta$ ならば $\neg\forall x\varphi\in\Delta$ で，(c) により $\neg\varphi[c/x]\in\Delta$，すなわち $\varphi[c/x]\notin\Delta$．帰納法の仮定から $\mathfrak M\not\models\varphi[c/x]$，代入補題から $\mathfrak M\not\models\forall x\varphi$．
 
-\emph{結論.} $\mathfrak M$ の $L$ への制限は $\Gamma$ のモデルで，$\mathrm{Tm}$ は可算なので $M$ は可算（あるいは有限）である．
+\emph{結論.} $\mathfrak M$ の $L$ への制限は $\Gamma$ のモデルで，$\mathrm{Tm}$ は可算なので $M$ は可算である（本書では有限の場合も可算という；定義は \S\ref{sec:00-card}）．
 後半：$\Gamma\nvdash\varphi$ ならば，$\varphi$ の全称閉包 $\bar\varphi$ についても $\Gamma\nvdash\bar\varphi$（(Q2) で外せる）で，$\Gamma\cup\{\neg\bar\varphi\}$ は無矛盾，そのモデルは $\Gamma\not\models\varphi$ を示す．
 \end{proof}
 
@@ -367,14 +379,14 @@ $\Gamma$ が矛盾すれば，その証明は有限個の元 $\Gamma_0$ しか�
 \end{proof}
 
 \begin{corollary}[無限小を含む順序体]\label{cor:00-nonarchimedean}
-順序体の公理（\S\ref{sec:00-5}）を満たす構造で，任意の自然数 $n$ について $0<\epsilon<1/n$ となる元 $\epsilon$（\textbf{無限小}）を含むものが存在する．
+順序体の公理（\S\ref{sec:00-5}）を満たす構造で，任意の正の整数 $n$ について $0<\epsilon<1/n$ となる元 $\epsilon$（\textbf{無限小}）を含むものが存在する．
 \end{corollary}
 \begin{proof}
 言語 $\{0,1,+,\cdot,<,\epsilon\}$ において，順序体の公理と文 $0<\epsilon$, $\underbrace{(1+\cdots+1)}_n\cdot\epsilon<1$（$n=1,2,\dots$）の集合を考える．その有限部分集合は $\Q$ で $\epsilon$ を十分小さい正の有理数と解釈すればモデルをもつ．コンパクト性定理．
 \end{proof}
 
 \begin{physics}
-系~\ref{cor:00-nonarchimedean} は，「無限小」が無矛盾な数学的対象として存在しうることを示す（Robinson の超準解析はこれを体系化したものである）．しかしそのような体は Archimedes 的でなく（補題~\ref{lem:00-archimedes}），したがって実数体とは異なる．物理の文献の「無限小 $dx$」は多くの場合このどちらの意味でもない形式的な記号であり，本書では用いない（記法 \S1）．
+系~\ref{cor:00-nonarchimedean} は，「無限小」が無矛盾な数学的対象として存在しうることを示す（Robinson の超準解析はこれを体系化したものである）．しかしそのような体は Archimedes 的でなく（補題~\ref{lem:00-archimedes}），したがって実数体とは異なる．物理の文献の「無限小 $dx$」は多くの場合このどちらの意味でもない形式的な記号であり，本書では用いない．
 \end{physics}
 
 \begin{remark}[不完全性定理]\label{rem:00-godel}
@@ -393,11 +405,11 @@ $x\subset y$ は $\forall z(z\in x\to z\in y)$ の略記である．
 \index{がいえんせい@外延性}\index{ぶんしゅつこうりずしき@分出公理図式}\index{つい@対（の公理）}\index{わしゅうごう@和集合}\index{べきしゅうごう@冪集合}\index{ちかんこうりずしき@置換公理図式}\index{むげん@無限}\index{きそ@基礎（の公理）}\index{せんたくこうり@選択公理}\index{せんたくかんすう@選択関数}%
 \begin{enumerate}
 \item[(Ext)] \textbf{外延性}：$\forall x\forall y\,(\forall z(z\in x\leftrightarrow z\in y)\to x=y)$．
-\item[(Sep)] \textbf{分出公理図式}：各論理式 $\varphi(z,\vec w)$ について，$\forall\vec w\,\forall x\,\exists y\,\forall z\,(z\in y\leftrightarrow z\in x\wedge\varphi)$．
+\item[(Sep)] \textbf{分出公理図式}：$y$ が自由に現れない各論理式 $\varphi(z,\vec w)$ について，$\forall\vec w\,\forall x\,\exists y\,\forall z\,(z\in y\leftrightarrow z\in x\wedge\varphi)$．
 \item[(Pair)] \textbf{対}：$\forall x\forall y\exists z\,(x\in z\wedge y\in z)$．
 \item[(Union)] \textbf{和集合}：$\forall x\exists y\,\forall z\,\forall w\,((w\in z\wedge z\in x)\to w\in y)$．
 \item[(Pow)] \textbf{冪集合}：$\forall x\exists y\,\forall z\,(z\subset x\to z\in y)$．
-\item[(Rep)] \textbf{置換公理図式}：各論理式 $\varphi(u,v,\vec w)$ について，$\forall\vec w\,\forall x\,\bigl(\forall u\in x\,\exists!v\,\varphi\to\exists y\,\forall u\in x\,\exists v\in y\,\varphi\bigr)$．
+\item[(Rep)] \textbf{置換公理図式}：$y$ が自由に現れない各論理式 $\varphi(u,v,\vec w)$ について，$\forall\vec w\,\forall x\,\bigl(\forall u\in x\,\exists!v\,\varphi\to\exists y\,\forall u\in x\,\exists v\in y\,\varphi\bigr)$．
 \item[(Inf)] \textbf{無限}：$\exists x\,(\emptyset\in x\wedge\forall y\in x\,(y\cup\{y\}\in x))$．
 \item[(Found)] \textbf{基礎}：$\forall x\,(x\ne\emptyset\to\exists y\in x\,(y\cap x=\emptyset))$．
 \item[(AC)] \textbf{選択公理}：空でない集合を元とする任意の集合 $x$ について，写像 $f\colon x\to\bigcup x$ で $f(y)\in y$（$y\in x$）となるもの（\textbf{選択関数}）が存在する．
@@ -454,7 +466,7 @@ $A\times B$ の部分集合を $A$ から $B$ への\textbf{関係}という．�
 
 \begin{definition}[von Neumann の自然数]
 \index{こうしゃ@後者}\index{きのうてき@帰納的}%
-$S(x)=x\cup\{x\}$ を $x$ の\textbf{後者}という．$\emptyset\in X$ かつ $X$ が $S$ で閉じているとき $X$ を\textbf{帰納的}という．無限公理により帰納的集合 $X_0$ が存在し，$\N=\omega=\{n\in X_0\mid n\text{ はすべての帰納的集合に属する}\}$ と定める（$X_0$ の選び方によらない）．$0=\emptyset$, $1=S(0)$, $2=S(1)$, \ldots\ と書く（記法 \S2：$\N$ は $0$ を含む）．
+$S(x)=x\cup\{x\}$ を $x$ の\textbf{後者}という．$\emptyset\in X$ かつ $X$ が $S$ で閉じているとき $X$ を\textbf{帰納的}という．無限公理により帰納的集合 $X_0$ が存在し，$\N=\omega=\{n\in X_0\mid n\text{ はすべての帰納的集合に属する}\}$ と定める（$X_0$ の選び方によらない）．$0=\emptyset$, $1=S(0)$, $2=S(1)$, \ldots\ と書く（$\N$ は $0$ を含む）．
 \end{definition}
 
 \begin{theorem}[Peano の公理]\label{thm:00-peano}
@@ -488,7 +500,10 @@ $(\N,+,\cdot,<)$ について，加法と乗法は結合的・可換で，分配
 \end{proposition}
 \begin{proof}
 いずれも帰納法による．代表として加法の可換性を示す．まず $0+n=n$ と $S(m)+n=S(m+n)$ を $n$ についての帰納法で示し（$S(m)+S(n)=S(S(m)+n)=S(S(m+n))=S(m+S(n))$），次に $m+n=n+m$ を $n$ についての帰納法で示す（$m+S(n)=S(m+n)=S(n+m)=S(n)+m$）．
-順序：各 $n$ について $\{m\mid m\in n\text{ または }m=n\text{ または }n\in m\}=\N$ を $m$ の帰納法で示すと三分律が得られ，推移性は各自然数が推移的集合であることから．
+順序：非反射性 $n\notin n$ は基礎公理から（$\{n\}$ に基礎公理を適用する），推移性は各自然数が推移的集合であること（演習~\ref{ex:00-6}）から従う．
+三分律のために，まず $n$ の帰納法で次の二つを示す．(i) $n=0$ または $0\in n$：$S(n)=n\cup\{n\}$ について，$n=0$ ならば $0\in S(n)$，$0\in n$ ならば $0\in S(n)$．(ii) $m\in n\Rightarrow(S(m)\in n$ または $S(m)=n)$：$n=0$ では仮定が偽．$n$ で成り立つとし $m\in S(n)$ とすると，$m=n$ ならば $S(m)=S(n)$；$m\in n$ ならば帰納法の仮定から $S(m)\in n\subset S(n)$ または $S(m)=n\in S(n)$．
+次に $n$ を固定し，$A_n=\{m\in\N\mid m\in n\text{ または }m=n\text{ または }n\in m\}$ が $\N$ に等しいことを $m$ の帰納法で示す．$0\in A_n$ は (i) から．$m\in A_n$ とする．$m\in n$ ならば (ii) から $S(m)\in n$ または $S(m)=n$；$m=n$ ならば $n\in S(m)$；$n\in m$ ならば $n\in m\subset S(m)$．いずれも $S(m)\in A_n$．
+三つの場合の排他性は，$m\in n$ かつ $n\in m$（または $m=n$）ならば推移性から $m\in m$ となり非反射性に反することから．
 整列性：$A\subset\N$ が最小元をもたないとし，$B=\{n\mid\forall k\le n\ (k\notin A)\}$ とする．$0\in B$（さもなければ $0$ が最小元）．$n\in B$ ならば $S(n)\notin A$（さもなければ最小元）なので $S(n)\in B$．よって $B=\N$ で $A=\emptyset$．
 他の法則も同様の帰納法で示される（演習~\ref{ex:00-arith}）．
 \end{proof}
@@ -551,7 +566,7 @@ $\alpha+1\defeq S(\alpha)$ を\textbf{後続順序数}，$0$ でも後続順序�
 \begin{proof}
 定義域が順序数 $\delta$ の写像 $f$ で，すべての $\beta<\delta$ について $f(\beta)=G(f|_\beta)$ を満たすものを\textbf{$\delta$-近似}とよぶ．
 二つの近似 $f$（$\delta$ 上）と $f'$（$\delta'$ 上）は共通の定義域で一致する（一致しない最小の $\beta$ があれば $f|_\beta=f'|_\beta$ から $f(\beta)=f'(\beta)$ で矛盾）．
-すべての $\delta$ について $\delta$-近似が存在することを超限帰納法で示す．$\beta<\delta$ について $\beta$-近似が（一意に）存在すれば，置換公理によりそれらの集合が存在し，その和 $g$ は $\sup_{\beta<\delta}\beta$ 上の近似である（両立性による）．$\delta$ が極限ならば $g$ が $\delta$-近似，$\delta=\beta+1$ ならば $g\cup\{(\beta,G(g))\}$ が $\delta$-近似．
+すべての $\delta$ について $\delta$-近似が存在することを超限帰納法で示す．$\beta<\delta$ について $\beta$-近似が（一意に）存在すれば，置換公理によりそれらの集合が存在し，その和 $g$ は $\sup_{\beta<\delta}\beta$ 上の近似である（両立性による）．$\delta=0$ または $\delta$ が極限順序数ならば $g$ が $\delta$-近似（$\delta=0$ のときは $g=\emptyset$），$\delta=\beta+1$ ならば $g\cup\{(\beta,G(g))\}$ が $\delta$-近似．
 $F(\alpha)$ を「$\alpha+1$-近似の $\alpha$ での値」と定めればよい．一意性は超限帰納法．
 \end{proof}
 
@@ -569,10 +584,18 @@ $F(\alpha)$ を「$\alpha+1$-近似の $\alpha$ での値」と定めればよ�
 \end{definition}
 
 \begin{theorem}[基礎公理と累積階層]\label{thm:00-cumulative}
-すべての集合はある $V_\alpha$ に属する．$x\in V_{\alpha+1}\setminus V_\alpha$ となる $\alpha$ を $x$ の\textbf{階数} $\operatorname{rk}x$ という．
+すべての集合はある $V_\alpha$ に属する．$x\in V_{\alpha+1}\setminus V_\alpha$ となる $\alpha$ を $x$ の\textbf{階数} $\operatorname{rk}x$ という．さらに，すべての集合 $x$ について
+\[
+\operatorname{rk}x=\sup_{y\in x}(\operatorname{rk}y+1)\qquad(\text{右辺は }x=\emptyset\text{ のとき }0)
+\]
+が成り立つ．
 \end{theorem}
 \begin{proof}
-各 $V_\alpha$ は推移的で $\alpha<\beta\Rightarrow V_\alpha\subset V_\beta$（超限帰納法）．$x$ がどの $V_\alpha$ にも属さないとする．$x$ を含む推移的集合 $T=\bigcup_n T_n$（$T_0=\{x\}$, $T_{n+1}=\bigcup T_n$，再帰定理と置換公理）をとり，$Y=\{y\in T\mid y\text{ はどの }V_\alpha\text{ にも属さない}\}\ni x$ に基礎公理を適用して $y\cap Y=\emptyset$ となる $y\in Y$ をとる．$y\subset T$ なので $y$ の各元 $z$ はある $V_{\alpha_z}$ に属し，置換公理で $\alpha=\sup_z(\alpha_z+1)$ をとると $y\subset V_\alpha$，$y\in V_{\alpha+1}$ となり矛盾．
+各 $V_\alpha$ は推移的で $\alpha<\beta\Rightarrow V_\alpha\subset V_\beta$（超限帰納法）．$x$ がどの $V_\alpha$ にも属さないとする．$x$ を含む推移的集合 $T=\bigcup_n T_n$（$T_0=\{x\}$, $T_{n+1}=\bigcup T_n$）をとる．ここで $n\mapsto T_n$ は，超限再帰定理（定理~\ref{thm:00-transfinite-recursion}）を $\omega$ に制限して用いて定め（$G(f)=\bigcup f(n)$（$f$ の定義域が $n+1$ のとき），$G(\emptyset)=\{x\}$），置換公理により $\{T_n\}_{n\in\omega}$ は集合である（この段階ではすべての $T_n$ を含む集合が与えられていないので，定理~\ref{thm:00-recursion} は直接には使えない）．
+$Y=\{y\in T\mid y\text{ はどの }V_\alpha\text{ にも属さない}\}\ni x$ に基礎公理を適用して $y\cap Y=\emptyset$ となる $y\in Y$ をとる．$y\subset T$ なので $y$ の各元 $z$ はある $V_\beta$ に属する．そのような $\beta$ の最小のものを $\alpha_z$ とし，置換公理で $\alpha=\sup_{z\in y}(\alpha_z+1)$ をとると $y\subset V_\alpha$，$y\in V_{\alpha+1}$ となり矛盾．
+
+階数は well-defined である：$x$ が属する $V_\beta$ の最小の $\beta$ は $0$ でなく，極限順序数でもない（$V_\lambda$ は $\alpha<\lambda$ の $V_\alpha$ の和なので）から後続順序数 $\gamma+1$ であり，$\operatorname{rk}x=\gamma$ はただ一つに定まる．とくに $y\in V_\beta\Leftrightarrow\operatorname{rk}y<\beta$ である．
+階数の公式：$\alpha=\sup_{y\in x}(\operatorname{rk}y+1)$ とおく．各 $y\in x$ について $y\in V_{\operatorname{rk}y+1}\subset V_\alpha$ なので $x\subset V_\alpha$，$x\in V_{\alpha+1}$，よって $\operatorname{rk}x\le\alpha$．逆に $x\in V_{\operatorname{rk}x+1}=\mathcal P(V_{\operatorname{rk}x})$ なので各 $y\in x$ について $y\in V_{\operatorname{rk}x}$，すなわち $\operatorname{rk}y+1\le\operatorname{rk}x$，よって $\alpha\le\operatorname{rk}x$．
 \end{proof}
 
 \section{選択公理と基数}\label{sec:00-card}
@@ -632,16 +655,16 @@ $a\mapsto\{a\}$ は単射．全射 $f\colon A\to\mathcal P(A)$ があれば $D=\
 
 \begin{definition}[基数]
 \index{きすう@基数}%
-（AC の下で）任意の集合 $A$ は整列可能なので，$A$ と対等な順序数が存在する．その最小のものを $A$ の\textbf{基数}（濃度）$|A|$ と同一視する．どの小さい順序数とも対等でない順序数を\textbf{基数}という．無限基数を小さい順に並べたものを $\aleph_0=\omega<\aleph_1<\cdots<\aleph_\alpha<\cdots$ と書く（$\aleph_{\alpha+1}=h(\aleph_\alpha)$ は $\aleph_\alpha$ の次の基数）．基数の和・積・冪を $\kappa+\lambda=|\kappa\sqcup\lambda|$, $\kappa\lambda=|\kappa\times\lambda|$, $\kappa^\lambda=|\kappa^\lambda|$ で定める．
+（AC の下で）任意の集合 $A$ は整列可能なので，$A$ と対等な順序数が存在する．その最小のものを $A$ の\textbf{基数}（濃度）$|A|$ と同一視する．どの小さい順序数とも対等でない順序数を\textbf{基数}という．無限基数を小さい順に並べたものを $\aleph_0=\omega<\aleph_1<\cdots<\aleph_\alpha<\cdots$ と書く（$\aleph_{\alpha+1}=h(\aleph_\alpha)$ は $\aleph_\alpha$ の次の基数）．基数の和・積・冪を $\kappa+\lambda=|\kappa\sqcup\lambda|$, $\kappa\lambda=|\kappa\times\lambda|$, $\kappa^\lambda=|\kappa^\lambda|$ で定める．ここで $\kappa\sqcup\lambda\defeq(\kappa\times\{0\})\cup(\lambda\times\{1\})$ は\textbf{非交和}\index{ひこうわ@非交和}であり，$\kappa^\lambda=|\kappa^\lambda|$ の右辺の $\kappa^\lambda$ は $\lambda$ から $\kappa$ への写像の集合（\S\ref{sec:00-3s} の $B^A$）を表す．
 \end{definition}
 
 \begin{theorem}[Hessenberg]\label{thm:00-hessenberg}
-無限基数 $\kappa$ について $\kappa\cdot\kappa=\kappa$．したがって無限基数 $\kappa,\lambda$（少なくとも一方が無限で他方が非零）について $\kappa+\lambda=\kappa\lambda=\max(\kappa,\lambda)$．
+無限基数 $\kappa$ について $\kappa\cdot\kappa=\kappa$．したがって基数 $\kappa,\lambda$（少なくとも一方が無限で他方が非零）について $\kappa+\lambda=\kappa\lambda=\max(\kappa,\lambda)$．
 \end{theorem}
 \begin{proof}
 $\kappa$ についての超限帰納法．$\kappa\times\kappa$ に次の整列順序（\textbf{Gödel 順序}）を入れる：$(\alpha,\beta)\prec(\gamma,\delta)\Leftrightarrow$ $\max(\alpha,\beta)<\max(\gamma,\delta)$，または最大値が等しく $(\alpha,\beta)$ が辞書式順序で小さい．
 これは整列順序であり（最大値・第一成分・第二成分の順に最小元を選ぶ），各元 $(\alpha,\beta)$ の始切片は $\mu\times\mu$（$\mu=\max(\alpha,\beta)+1$）に含まれる．$\mu<\kappa$ なので，$\mu$ が有限ならば $\mu\times\mu$ は有限，無限ならば帰納法の仮定から $|\mu\times\mu|=|\mu|<\kappa$．よって $(\kappa\times\kappa,\prec)$ の始切片はすべて濃度 $<\kappa$ で，その順序型は $\le\kappa$（定理~\ref{thm:00-ordinal-iso}；順序型 $\theta>\kappa$ ならば $\kappa$ に対応する元の始切片の濃度が $\kappa$ になる）．したがって $\kappa\cdot\kappa\le\kappa$，逆向きは明らか．
-後半：$\kappa\ge\lambda$ とすると $\kappa\le\kappa+\lambda\le\kappa\cdot2\le\kappa\cdot\kappa=\kappa$．
+後半：$\kappa\ge\lambda$ とすると（$\kappa$ は無限，$\lambda\ge1$）$\kappa\le\kappa+\lambda\le\kappa\cdot2\le\kappa\cdot\kappa=\kappa$．また $\kappa=\kappa\cdot1\le\kappa\lambda\le\kappa\cdot\kappa=\kappa$．
 \end{proof}
 
 \begin{corollary}\label{cor:00-countable-union}
@@ -651,7 +674,7 @@ $\kappa$ についての超限帰納法．$\kappa\times\kappa$ に次の整列�
 選択公理により各 $i$ に全射 $\kappa\to A_i$ を選び（$A_i\ne\emptyset$ のとき），全射 $\kappa\times\kappa\to\bigcup A_i$ を得る．全射の存在から $|\bigcup A_i|\le|\kappa\times\kappa|=\kappa$（整列順序で逆像の最小元を選ぶ）．
 \end{proof}
 
-\begin{definition}[共終数・正則基数・到達不能基数]
+\begin{definition}[共終数・正則基数・到達不能基数]\label{def:00-cofinality}
 \index{きょうしゅうすう@共終数}\index{せいそく@正則}\index{きょうきょくげん@強極限}\index{とうたつふのうきすう@（強）到達不能基数}%
 無限基数 $\kappa$ の\textbf{共終数} $\operatorname{cf}\kappa$ は，$\kappa$ の非有界な部分集合の濃度の最小値である．$\operatorname{cf}\kappa=\kappa$ のとき\textbf{正則}という（同値に，濃度 $<\kappa$ の集合を濃度 $<\kappa$ 個合わせた和は濃度 $<\kappa$：系~\ref{cor:00-countable-union} の証明と同様）．$\lambda<\kappa\Rightarrow2^\lambda<\kappa$ のとき\textbf{強極限}といい，非可算・正則・強極限な基数を\textbf{（強）到達不能基数}という．
 \end{definition}
@@ -675,7 +698,7 @@ $U$ の元を \textbf{$U$-小さい}集合という．
 宇宙 $U$ は部分集合・直積・写像の集合・商集合について閉じている．さらに，$y\subset U$ かつ $|y|\le|x|$（$x\in U$）ならば $y\in U$．
 \end{lemma}
 \begin{proof}
-$y\subset x\in U$ ならば $y\in\mathcal P(x)\in U$ と推移性から $y\in U$．$y\subset U$, $g\colon x\to y$ 全射ならば $y=\bigcup_{i\in x}\{g(i)\}\in U$（(U3), (U5)）．直積 $x\times y\subset\mathcal P(\mathcal P(x\cup y))$，$x\cup y=\bigcup\{x,y\}$，写像の集合 $y^x\subset\mathcal P(x\times y)$，商集合 $\subset\mathcal P(x)$．
+$y\subset x\in U$ ならば $y\in\mathcal P(x)\in U$ と推移性から $y\in U$．$y\subset U$ かつ $|y|\le|x|$ とする．$y=\emptyset$ ならば $\emptyset\in\omega\in U$ と (U1) から $y\in U$．$y\ne\emptyset$ ならば全射 $g\colon x\to y$ があり（単射 $y\to x$ の逆を像の上で考え，像の外は $y$ の一点に送る），$y=\bigcup_{i\in x}\{g(i)\}\in U$（(U3), (U5)）．直積 $x\times y\subset\mathcal P(\mathcal P(x\cup y))$，$x\cup y=\bigcup\{x,y\}$，写像の集合 $y^x\subset\mathcal P(x\times y)$，商集合 $\subset\mathcal P(x)$．
 \end{proof}
 
 \begin{theorem}[宇宙と到達不能基数]\label{thm:00-universe-inaccessible}
@@ -685,8 +708,9 @@ $y\subset x\in U$ ならば $y\in\mathcal P(x)\in U$ と推移性から $y\in U$
 ($\Rightarrow$) $\kappa=U\cap\mathrm{Ord}$ は推移的な順序数の集合なので順序数で，$\kappa\notin U$（さもなければ $\kappa\in\kappa$）．
 \emph{$x\in U\Rightarrow|x|<\kappa$.} そうでなければ $\kappa\le|x|$ で，$\kappa\subset U$ と補題~\ref{lem:00-universe-closure} から $\kappa\in U$ となり矛盾．
 \emph{$\kappa$ は到達不能.} $\omega\in U$ から $\kappa>\omega$．$\lambda<\kappa$ ならば $\lambda\in U$, $\mathcal P(\lambda)\in U$ なので $2^\lambda<\kappa$．$\kappa=\bigcup_{i\in I}A_i$（$|I|<\kappa$, $|A_i|<\kappa$）とすると，補題~\ref{lem:00-universe-closure} により $I$ と同濃度の順序数 $\mu\in U$ で添字づけ直せ，$A_i\in U$ なので (U5) から $\kappa\in U$ となり矛盾．よって正則．$\kappa$ が基数であることは，$\kappa$ と対等な $\mu<\kappa$ があれば $\mu\in U$ と補題から $\kappa\in U$ となることから．
-\emph{$U=V_\kappa$.} 超限帰納法で $\alpha<\kappa\Rightarrow V_\alpha\in U$（後続は (U4)，極限 $\lambda<\kappa$ は (U5) で $\lambda\in U$ 上の族の和）．よって $V_\kappa\subset U$．逆に $x\in U$ について $\operatorname{rk}x=\sup_{y\in x}(\operatorname{rk}y+1)$ は，$\in$ についての帰納法で $U$ に属する（(U5)）．$\operatorname{rk}x<\kappa$ なので $x\in V_{\operatorname{rk}x+1}\subset V_\kappa$．
-($\Leftarrow$) $\alpha<\kappa\Rightarrow|V_\alpha|<\kappa$ を帰納法で示す：後続は強極限性，極限 $\lambda$ は正則性（$|V_\lambda|\le\sum_{\alpha<\lambda}|V_\alpha|$）．(U1)--(U4) は階数の計算から．(U5)：$I\in V_\kappa$ なので $|I|<\kappa$，各 $f(i)$ の階数 $<\kappa$ の集合は正則性から $\kappa$ 内で有界で，和の階数も $<\kappa$．
+\emph{$U=V_\kappa$.} 超限帰納法で $\alpha<\kappa\Rightarrow V_\alpha\in U$（後続は (U4)，極限 $\lambda<\kappa$ は (U5) で $\lambda\in U$ 上の族の和）．よって $V_\kappa\subset U$．逆に，すべての $x\in U$ について $\operatorname{rk}x\in U$ であることを示す．そうでない $x\in U$ があれば，そのような $x$ の階数の最小値 $\alpha$（命題~\ref{prop:00-ordinals}(4)）をとり，$\operatorname{rk}x=\alpha$, $\operatorname{rk}x\notin U$ となる $x\in U$ を一つとる．各 $y\in x$ は $U$ に属し（(U1)），$\operatorname{rk}y<\alpha$ なので最小性から $\operatorname{rk}y\in U$，したがって $\operatorname{rk}y+1=\operatorname{rk}y\cup\{\operatorname{rk}y\}\in U$（(U3), (U5)）．階数の公式（定理~\ref{thm:00-cumulative}）と (U5) から $\operatorname{rk}x=\bigcup_{y\in x}(\operatorname{rk}y+1)\in U$ となり矛盾．
+よって $x\in U$ ならば $\operatorname{rk}x\in U\cap\mathrm{Ord}=\kappa$ で，$x\in V_{\operatorname{rk}x+1}\subset V_\kappa$．
+($\Leftarrow$) $\alpha<\kappa\Rightarrow|V_\alpha|<\kappa$ を帰納法で示す：後続は強極限性による．極限 $\lambda<\kappa$ では $V_\lambda=\bigcup_{\alpha<\lambda}V_\alpha$ は濃度 $<\kappa$ の集合 $V_\alpha$ を $|\lambda|<\kappa$ 個合わせた和なので，正則性の特徴づけ（定義~\ref{def:00-cofinality}）により $|V_\lambda|<\kappa$．(U1)--(U4) は階数の計算から．(U5)：$I\in V_\kappa$ なので $|I|<\kappa$，各 $f(i)$ の階数 $<\kappa$ の集合は正則性から $\kappa$ 内で有界で，和の階数も $<\kappa$．
 \end{proof}
 
 \begin{proposition}\label{prop:00-vkappa-model}
@@ -709,6 +733,22 @@ $V_\kappa$ は推移的なので，外延性・基礎公理は $V$ から引き�
 \section{数の体系}\label{sec:00-5}
 
 \subsection{整数と有理数}
+
+数の体系を述べるために，代数の基本用語を先に定めておく（環と体の一般論は ch07 で展開する）．
+
+\begin{definition}[環と体]\label{def:00-ring-field}
+\index{かん@環}\index{かかんかん@可換環}\index{れいいんし@零因子}\index{たい@体}\index{かんじゅんどうけい@環準同型}\index{たいどうけい@体同型}\index{じこどうけい@自己同型}\index{ひょうすう@標数}\index{いであある@イデアル}\index{しょうかん@商環}%
+集合 $R$ と二つの写像 $+,\cdot\colon R\times R\to R$ と元 $0,1\in R$ の組が\textbf{可換環}であるとは，任意の $x,y,z\in R$ について
+\begin{gather*}
+(x+y)+z=x+(y+z),\quad x+y=y+x,\quad x+0=x,\quad\exists\,{-x}\in R\ \ x+(-x)=0,\\
+(xy)z=x(yz),\quad xy=yx,\quad 1\cdot x=x,\quad x(y+z)=xy+xz
+\end{gather*}
+が成り立つことをいう．$x\ne0$, $y\ne0$, $xy=0$ となる $x$（および $y$）を\textbf{零因子}という．
+$0\ne1$ で，$0$ 以外のすべての元 $x$ に $xx^{-1}=1$ となる $x^{-1}\in R$ が存在する可換環を\textbf{体}という（体は零因子をもたない）．
+可換環の間の写像 $\phi\colon R\to R'$ で $\phi(x+y)=\phi(x)+\phi(y)$, $\phi(xy)=\phi(x)\phi(y)$, $\phi(1)=1$ を満たすものを\textbf{環準同型}（$R,R'$ が体のときは\textbf{体準同型}）といい，全単射な体準同型を\textbf{体同型}，体からそれ自身への体同型を\textbf{自己同型}という．
+体 $F$ において $n\cdot1\defeq1+\cdots+1$（$n$ 個）がすべての $n\ge1$ で $0$ でないとき $F$ の\textbf{標数}は $0$ であるという（そうでないとき，$n\cdot1=0$ となる最小の $n\ge1$ を標数という）．
+可換環 $R$ の部分集合 $I$ で，$0\in I$，$x,y\in I\Rightarrow x+y\in I$，$x\in I,\ r\in R\Rightarrow rx\in I$ を満たすものを\textbf{イデアル}という．このとき $x\sim y\Leftrightarrow x-y\in I$ は同値関係で，商集合 $R/I$ には $[x]+[y]=[x+y]$, $[x][y]=[xy]$ により可換環の構造が well-defined に入る（代表の取り替えで差が $I$ に属することから）．これを\textbf{商環}という．
+\end{definition}
 
 \begin{definition}[整数]
 \index{せいすう@整数}%
@@ -745,6 +785,15 @@ well-definedness と体の公理は $\Z$ の性質から直接確かめられる
 
 \subsection{実数：完備順序体}
 
+\begin{definition}[上界・上限と稠密性]\label{def:00-sup}
+\index{じょうかい@上界}\index{かかい@下界}\index{じょうげん@上限}\index{かげん@下限}\index{さいだいげん@最大元}\index{さいしょうげん@最小元}\index{ちゅうみつ@稠密}\index{ぜったいち@絶対値}%
+全順序集合 $(F,<)$ の部分集合 $A$ について，$\forall a\in A\ (a\le u)$ を満たす $u\in F$ を $A$ の\textbf{上界}，$\forall a\in A\ (l\le a)$ を満たす $l\in F$ を\textbf{下界}という．上界（下界）が存在するとき $A$ は\textbf{上に（下に）有界}であるという．
+$A$ に属する上界を\textbf{最大元} $\max A$，$A$ に属する下界を\textbf{最小元} $\min A$ という．
+上界の全体が最小元 $s$ をもつとき，$s$ を $A$ の\textbf{上限}（最小上界）といい $\sup A$ と書く．同様に下界の全体の最大元を\textbf{下限}（最大下界）といい $\inf A$ と書く．
+部分集合 $D\subset F$ が\textbf{稠密}であるとは，$x<y$ となる任意の $x,y\in F$ について $x<d<y$ となる $d\in D$ が存在することをいう．
+順序体 $F$ の元 $x$ の\textbf{絶対値}を $|x|=\max\{x,-x\}$ で定めると，$|xy|=|x||y|$, $|x+y|\le|x|+|y|$ が成り立つ（$x,y$ の符号で場合分けする）．
+\end{definition}
+
 \begin{definition}[完備順序体]\label{def:00-complete-ordered-field}
 \index{かんび@完備}\index{あるきめですてき@Archimedes 的}%
 順序体 $F$ が\textbf{完備}であるとは，上に有界な空でない部分集合が常に上限（最小上界）をもつことをいう．
@@ -765,8 +814,17 @@ $\N\cdot1$ が上に有界ならば上限 $s$ があり，$s-1$ は上界でな�
 \emph{構成.} 有理数列 $(a_n)$ が \textbf{Cauchy 列}であるとは，任意の有理数 $\epsilon>0$ に対し $N$ があって $m,n\ge N\Rightarrow|a_m-a_n|<\epsilon$ となることをいう．Cauchy 列の全体 $\mathcal C$ は成分ごとの和と積で可換環をなす（積の Cauchy 性は $|a_mb_m-a_nb_n|\le|a_m||b_m-b_n|+|b_n||a_m-a_n|$ と Cauchy 列の有界性から）．$0$ に収束する列の全体 $\mathcal N$ はイデアルである．$\R\defeq\mathcal C/\mathcal N$ とする．
 \emph{体であること.} $(a_n)\notin\mathcal N$ ならば，有理数 $\delta>0$ と $N$ があって $n\ge N\Rightarrow|a_n|\ge\delta$（そうでなければ部分列が $0$ に近づき，Cauchy 性から全体が $0$ に収束する）．$b_n=a_n^{-1}$（$n\ge N$），$b_n=1$（$n<N$）は $|b_m-b_n|\le|a_n-a_m|/\delta^2$ より Cauchy で，$a_nb_n-1\in\mathcal N$．
 \emph{順序.} $[(a_n)]>0$ を「有理数 $\delta>0$ と $N$ があって $n\ge N\Rightarrow a_n\ge\delta$」で定める（代表によらない）．上の議論から $x\ne0$ ならば $x>0$ か $-x>0$ のちょうど一方が成り立ち，正の元の和と積は正．$x<y\Leftrightarrow y-x>0$ とすれば順序体になる．$q\mapsto[(q,q,\dots)]$ は $\Q$ の順序を保つ埋め込みである．
-\emph{Archimedes 性と近似.} $x=[(a_n)]$ について $a_n$ は有界なので $x<m$ となる $m\in\N$ がある．また $x$ の代表 $(a_n)$ について $|x-a_n|\le\epsilon$（$n\ge N$，$\epsilon>0$ は有理数）となる：$a_m-a_n\in[-\epsilon,\epsilon]$（$m,n\ge N$）を定数列と比べればよい．したがって，各項が $\R$ に属する列 $x_n$ が「任意の有理数 $\epsilon>0$ について最終的に $|x_m-x_n|<\epsilon$」を満たせば，$|x_n-q_n|<1/n$ となる有理数 $q_n$ をとると $(q_n)$ は Cauchy 列で，$x_n\to[(q_n)]$．
+\emph{Archimedes 性と近似.} $x=[(a_n)]$ について $a_n$ は有界なので $x<m$ となる $m\in\N$ がある．また $x$ の代表 $(a_n)$ について $|x-a_n|\le\epsilon$（$n\ge N$，$\epsilon>0$ は有理数）となる：$a_m-a_n\in[-\epsilon,\epsilon]$（$m,n\ge N$）を定数列と比べればよい．以下，$\R$ の列 $(x_n)$ が $x\in\R$ に\textbf{収束}する（$x_n\to x$）とは，任意の有理数 $\epsilon>0$ に対し $N$ があって $n\ge N\Rightarrow|x_n-x|<\epsilon$ となることをいう．
+したがって，各項が $\R$ に属する列 $x_n$ が「任意の有理数 $\epsilon>0$ について最終的に $|x_m-x_n|<\epsilon$」を満たせば，$|x_n-q_n|<1/(n+1)$ となる有理数 $q_n$ をとると $(q_n)$ は Cauchy 列で，$x_n\to[(q_n)]$．
 \emph{完備性.} $S\subset\R$ を空でなく上に有界とする．上界でない有理数 $a_0$（$x\in S$ より小さい有理数）と上界である有理数 $b_0$（Archimedes 性）から始め，二分法で $c=(a_k+b_k)/2$ が上界ならば $b_{k+1}=c$, $a_{k+1}=a_k$，そうでなければ $a_{k+1}=c$, $b_{k+1}=b_k$ とおく．$b_k-a_k=(b_0-a_0)/2^k$ なので $(a_k)$, $(b_k)$ は同じ極限 $s$ をもつ（前段）．$b_k$ は上界なので $s$ は上界（$x\in S$, $x>s$ ならば $b_k<x$ となる $k$ がある）．$a_k$ は上界でないので，$s$ より小さい上界 $u$ があれば $a_k>u$ となる $k$ があって矛盾．よって $s=\sup S$．
+\end{proof}
+
+\begin{lemma}\label{lem:00-sup-sum}
+完備順序体 $F$ の空でない上に有界な部分集合 $A,B$ について，$A+B=\{a+b\mid a\in A,\ b\in B\}$ とおくと $\sup(A+B)=\sup A+\sup B$．$A,B$ が正の元からなるときは，$AB=\{ab\mid a\in A,\ b\in B\}$ について $\sup(AB)=\sup A\cdot\sup B$．
+\end{lemma}
+\begin{proof}
+$s=\sup A$, $t=\sup B$ とする．$a+b\le s+t$ なので $s+t$ は $A+B$ の上界．$u<s+t$ ならば $u-t<s$ なので $a>u-t$ となる $a\in A$ があり，$u-a<t$ なので $b>u-a$ となる $b\in B$ がある．$a+b>u$ なので $u$ は上界でない．
+積：$ab\le st$ なので $st$ は上界．$0<u<st$ ならば $u/t<s$ なので $a>u/t$（$a\in A$）があり，$u/a<t$ なので $b>u/a$（$b\in B$）がある．$ab>u$．$u\le0$ は $AB$ の元が正なので上界でない．
 \end{proof}
 
 \begin{theorem}[完備順序体の一意性]\label{thm:00-uniqueR}
@@ -776,8 +834,8 @@ $\N\cdot1$ が上に有界ならば上限 $s$ があり，$s-1$ は上界でな�
 命題~\ref{prop:00-Q} により $\Q\subset F$, $\Q\subset F'$ とみなす．$x\in F$ について $L_x=\{q\in\Q\mid q<x\}$ は（Archimedes 性により）空でなく上に有界なので，$\phi(x)=\sup_{F'}L_x$ と定める．
 \emph{$\phi$ は $\Q$ 上で恒等写像で，順序を保つ.} $q\in\Q$ について $\sup L_q=q$（稠密性）．$x<y$ ならば $x<q_1<q_2<y$ となる有理数があり（補題~\ref{lem:00-archimedes}），$\phi(x)\le q_1<q_2\le\phi(y)$．
 \emph{全射.} $x'\in F'$ に対し $x=\sup_F\{q\in\Q\mid q<x'\}$ とすると，稠密性から $L_x=\{q\mid q<x'\}$ で $\phi(x)=x'$．
-\emph{加法.} $q<x+y$ ならば $q-y<x$ で，$q-y<r<x$ となる有理数 $r$ をとると $q=r+(q-r)$, $q-r<y$．よって $L_{x+y}=L_x+L_y$ で，$F'$ において $\sup(A+B)=\sup A+\sup B$ なので $\phi(x+y)=\phi(x)+\phi(y)$．
-\emph{乗法.} $x,y>0$ について同様に $L_{xy}\cap\Q_{>0}=(L_x\cap\Q_{>0})(L_y\cap\Q_{>0})$ と $\sup(AB)=\sup A\sup B$（正の集合）から $\phi(xy)=\phi(x)\phi(y)$，一般の場合は符号で場合分けする．
+\emph{加法.} $q<x+y$ ならば $q-y<x$ で，$q-y<r<x$ となる有理数 $r$ をとると $q=r+(q-r)$, $q-r<y$．よって $L_{x+y}=L_x+L_y$ で，$F'$ において $\sup(A+B)=\sup A+\sup B$（補題~\ref{lem:00-sup-sum}）なので $\phi(x+y)=\phi(x)+\phi(y)$．
+\emph{乗法.} $x,y>0$ について同様に $L_{xy}\cap\Q_{>0}=(L_x\cap\Q_{>0})(L_y\cap\Q_{>0})$ と $\sup(AB)=\sup A\sup B$（正の集合，補題~\ref{lem:00-sup-sum}）から $\phi(xy)=\phi(x)\phi(y)$，一般の場合は符号で場合分けする．
 一意性：順序を保つ体準同型は $\Q$ 上で恒等で，$x=\sup L_x$ を保つ．
 \end{proof}
 
@@ -793,10 +851,20 @@ $|\R|=2^{\aleph_0}=|\mathcal P(\N)|$．特に $\R$ は非可算である．
 $x\mapsto L_x\subset\Q$ は単射 $\R\to\mathcal P(\Q)$（稠密性）で，$|\Q|=\aleph_0$（$\Q$ は $\Z\times\Z$ の商で，$|\Z\times\Z|=\aleph_0$ は定理~\ref{thm:00-hessenberg}）．逆に $a\in\{0,1\}^\N$ に $\sum_n2a_n3^{-n-1}$（有界単調列の上限）を対応させる写像は単射である：最初に異なる添字 $n$ で $a_n=0$, $b_n=1$ ならば，差は $2\cdot3^{-n-1}-\sum_{k>n}2\cdot3^{-k-1}=3^{-n-1}>0$ 以上．Schröder--Bernstein の定理．
 \end{proof}
 
+\begin{lemma}[平方根]\label{lem:00-sqrt}
+任意の $a\in\R$, $a\ge0$ に対し，$x^2=a$ を満たす $x\ge0$ がただ一つ存在する．これを $\sqrt a$ と書く．
+\end{lemma}
+\begin{proof}
+一意性：$0\le x<y$ ならば $x^2<y^2$．存在：$a=0$ ならば $x=0$．$a>0$ とし $S=\{x\ge0\mid x^2\le a\}$ とおく．$0\in S$ で，$x\in S$ ならば $x\le\max\{1,a\}$（$x>1$ なら $x<x^2\le a$）なので $S$ は上に有界．$s=\sup S$ とする．$s\ge\min\{1,a\}>0$（$\min\{1,a\}^2\le a$）．
+$s^2<a$ ならば $h=\min\{s,(a-s^2)/(3s)\}>0$ について $(s+h)^2=s^2+h(2s+h)\le s^2+3sh\le a$ で，$s+h\in S$ が $s$ より大きく矛盾．
+$s^2>a$ ならば $h=(s^2-a)/(2s)>0$ について $(s-h)^2>s^2-2sh=a$ で，$s-h<s$ は $S$ の上界（$x\in S$, $x>s-h\ge0$ ならば $x^2>(s-h)^2>a$）となり矛盾．よって $s^2=a$．
+\end{proof}
+
 \subsection{複素数}
 
 \begin{definition}
-$\C=\R^2$ に $(a,b)+(c,d)=(a+c,b+d)$，$(a,b)(c,d)=(ac-bd,ad+bc)$ を入れる．$\ii=(0,1)$，$a\equiv(a,0)$ とすると $(a,b)=a+b\ii$．$\overline{a+b\ii}=a-b\ii$，$|z|=\sqrt{z\bar z}$．
+\index{ふくそすう@複素数}\index{じつぶ@実部}\index{きょうやく@共役}%
+$\C=\R^2$ に $(a,b)+(c,d)=(a+c,b+d)$，$(a,b)(c,d)=(ac-bd,ad+bc)$ を入れる．$\ii=(0,1)$，$a\equiv(a,0)$ とすると $(a,b)=a+b\ii$．$a+b\ii$ の\textbf{実部}を $\Re(a+b\ii)=a$，\textbf{共役}を $\overline{a+b\ii}=a-b\ii$ とし，$z\bar z=a^2+b^2\ge0$ なので $|z|=\sqrt{z\bar z}$（補題~\ref{lem:00-sqrt}）と定める．
 \end{definition}
 
 \begin{proposition}\label{prop:00-C}
@@ -815,9 +883,9 @@ $\C$ は体で，$\ii^2=-1$．共役は体の自己同型で，$|zw|=|z||w|$，$
 \section{背景知識の範囲と記法の約束}\label{sec:00-6}
 
 \begin{itemize}
-\item 本書は，高校数学と，証明を読み書きする基本的な訓練だけを前提とする（設計図 \S2.7）．
-\item 記法と符号・規格化の規約はすべて \texttt{notation\_and\_conventions.md}（以下「記法」）に従う．特に，内積は第 1 変数について共役線形（記法 \S3.1），Lorentz 計量の符号は $(-,+,\dots,+)$（記法 \S7.1），Fourier 変換はユニタリな規格化（記法 \S5）である．
-\item 「無限小」は用いず，$\dd x$ は積分記号の一部・微分形式・測度のいずれかとして現れる（記法 \S1）．Dirac の「デルタ関数」は測度または超関数である（記法 \S8.3）．
+\item 本書は，高校数学と，証明を読み書きする基本的な訓練だけを前提とする．
+\item 記法と符号・規格化の規約は全巻で統一する．主なものとして，内積は第 1 変数について共役線形，Lorentz 計量の符号は $(-,+,\dots,+)$，Fourier 変換はユニタリな規格化である．
+\item 「無限小」は用いず，$\dd x$ は積分記号の一部・微分形式・測度のいずれかとして現れる．Dirac の「デルタ関数」は測度または超関数である．
 \item 場の量子論の現状，すなわちどのアプローチで何が厳密に確立しているかの概観には \cite{F01}, \cite{F35} を，数学的に未解決な問題の公式な定式化の例として \cite{G02}（4 次元量子 Yang--Mills 理論の存在と質量ギャップ）を参照する．これらは最終章 ch91 で再び整理する．
 \end{itemize}
 
@@ -848,7 +916,7 @@ $f=p/q$ の符号は $p,q$ の最高次係数の符号の積で決まり，正�
 命題~\ref{prop:00-arith} の残りの法則（加法の結合律，乗法の可換律・結合律・分配律，順序と演算の両立）を帰納法で証明せよ．
 \end{exercise}
 \begin{solution}
-結合律 $(l+m)+n=l+(m+n)$ は $n$ の帰納法（$(l+m)+S(n)=S((l+m)+n)=S(l+(m+n))=l+S(m+n)=l+(m+S(n))$）．分配律 $l(m+n)=lm+ln$ は $n$ の帰納法で加法の結合律を用いる．乗法の可換律は $0\cdot n=0$ と $S(m)n=mn+n$ を先に示してから $n$ の帰納法．結合律は分配律から．$m<n\Rightarrow m+k<n+k$ は $k$ の帰納法で $S$ が順序を保つこと（$m\in n\Rightarrow S(m)\in S(n)$，これは $n$ の帰納法）から．
+結合律 $(l+m)+n=l+(m+n)$ は $n$ の帰納法（$(l+m)+S(n)=S((l+m)+n)=S(l+(m+n))=l+S(m+n)=l+(m+S(n))$）．分配律 $l(m+n)=lm+ln$ は $n$ の帰納法で加法の結合律を用いる．乗法の可換律は $0\cdot n=0$ と $S(m)n=mn+n$ を先に示してから $n$ の帰納法．結合律は分配律から．$m<n\Rightarrow m+k<n+k$ は $k$ の帰納法で $S$ が順序を保つこと（$m\in n\Rightarrow S(m)\in S(n)$，これは $n$ の帰納法）から．$m<n$, $k\ne0\Rightarrow mk<nk$ は $k\ge1$ についての帰納法による：$k=1$ は $m\cdot1=m$ から明らかで，$mk<nk$ ならば加法の単調性を二回用いて $m\cdot S(k)=mk+m<nk+m<nk+n=n\cdot S(k)$．
 \end{solution}
 
 \begin{exercise}\label{ex:00-6}
@@ -861,12 +929,12 @@ $A=\{n\in\N\mid\forall m\,(m\in n\Rightarrow m\subset n)\}$ とおく．$0=\empt
 \begin{exercise}\label{ex:00-5}
 次の主張に本書の記述規則（\S\ref{sec:00-2}）に従ってラベルを付けよ（ラベルなしを含む）．
 (a)「惑星の運動は Newton の運動方程式と万有引力の法則で記述される」．
-(b)「逆二乗力の下で負のエネルギーをもつ解の軌道は楕円である」．
+(b)「引力の逆二乗力の下で，角運動量が $0$ でなく負のエネルギーをもつ解の軌道は楕円である」．
 (c)「4 次元の量子 Yang--Mills 理論は正の質量ギャップをもつ」．
 (d)「量子系の状態は Hilbert 空間上の密度作用素で表される」．
 \end{exercise}
 \begin{solution}
-(a) \LHyp（経験的主張）．(b) ラベルなし（Newton 力学の数学的構造の中の定理，ch33 で証明する）．(c) \LOpen（\cite{G02}）．(d) \LAxiom（量子力学の数学的構造の選択，ch54）．
+(a) \LHyp（経験的主張）．(b) ラベルなし（Newton 力学の数学的構造の中の定理，ch32 \S\ref{sec:32-5} で証明する）．(c) \LOpen（\cite{G02}）．(d) \LAxiom（量子力学の数学的構造の選択，ch54）．
 \end{solution}
 
 \begin{exercise}
