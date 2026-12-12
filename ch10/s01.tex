@@ -2,23 +2,23 @@
 
 \begin{definition}[Kolmogorov の公理系・独立性]\label{def:10-probability}
 \index{かくりつくうかん@確率空間}\index{かくりつへんすう@確率変数}\index{ぶんぷ@分布}\index{きたいち@期待値}\index{ぶんさん@分散}\index{どくりつ@独立}%
-\textbf{確率空間}とは $P(\Omega)=1$ を満たす測度空間 $(\Omega,\mathcal F,P)$ である．可測写像 $X\colon\Omega\to\R^d$ を\textbf{確率変数}といい，
+\textbf{確率空間}とは $P(\Omega)=1$ を満たす測度空間 $(\Omega,\mathcal F,P)$ である．可測写像 $X\colon(\Omega,\mathcal F)\to(\R^d,\mathcal B(\R^d))$ を\textbf{確率変数}といい，
 \[
 \mu_X(B)\defeq P(X\in B),\qquad E[X]\defeq\int_\Omega X\,\dd P,\qquad\mathrm{Var}(X)\defeq E[(X-E X)^2]
 \]
-をそれぞれ $X$ の\textbf{分布}，\textbf{期待値}，\textbf{分散}という．$\sigma$-代数の族 $\{\mathcal F_i\}_{i\in I}$ が\textbf{独立}であるとは
+をそれぞれ $X$ の\textbf{分布}（$B\in\mathcal B(\R^d)$），\textbf{期待値}（$E|X|<\infty$ のとき，成分ごとに定める），\textbf{分散}（$d=1$ で $E[X^2]<\infty$ のとき）という．$\sigma$-代数の族 $\{\mathcal F_i\}_{i\in I}$ が\textbf{独立}であるとは
 \[
 P(A_1\cap\cdots\cap A_n)=\prod_{k=1}^nP(A_k)\qquad(i_1,\dots,i_n\text{ は相異なる},\ A_k\in\mathcal F_{i_k})
 \]
-が成り立つことをいう．確率変数の独立性はそれらの生成する $\sigma$-代数 $\sigma(X_i)=\{X_i^{-1}(B)\}$ の独立性で定める．
+が成り立つことをいう．確率変数の独立性はそれらの生成する $\sigma$-代数 $\sigma(X_i)=\{X_i^{-1}(B)\st B\in\mathcal B(\R^d)\}$ の独立性で，事象 $A_n$ の独立性は $\sigma(A_n)=\{\emptyset,A_n,\Omega\setminus A_n,\Omega\}$ の独立性で定める．事象列について $\limsup A_n\defeq\bigcap_N\bigcup_{n\ge N}A_n$（無限個の $A_n$ が起こる事象）と書く．
 \end{definition}
 
 \begin{proposition}\label{prop:10-independence}(1) $\pi$-系 $\mathcal P_i$ の族が独立（上の等式を満たす）ならば，生成される $\sigma$-代数の族も独立である．
-(2) $X,Y$ が独立で可積分ならば $XY$ も可積分で $E[XY]=E[X]E[Y]$．独立な確率変数の和の分散は分散の和である．
-(3) 独立な $X,Y$ の分布は積測度 $\mu_X\otimes\mu_Y$ である．
+(2) 実数値の $X,Y$ が独立で可積分ならば $XY$ も可積分で $E[XY]=E[X]E[Y]$．有限個の独立な実数値確率変数 $X_1,\dots,X_n$ がすべて $E[X_k^2]<\infty$ を満たすならば，$\mathrm{Var}(X_1+\cdots+X_n)=\sum_k\mathrm{Var}(X_k)$．
+(3) 独立な $X,Y$ の組 $(X,Y)$ の同時分布 $\mu_{(X,Y)}$ は積測度 $\mu_X\otimes\mu_Y$ である．
 \end{proposition}
 \begin{proof}
-(1) $A_2,\dots,A_n$ を固定すると，等式を満たす $A_1$ の全体は $\lambda$-系なので Dynkin の定理（ch08 補題~\ref{lem:08-dynkin}）．各変数について順に行う．(3) 矩形上で一致し Dynkin．(2) (3) と Fubini（ch08 定理~\ref{thm:08-fubini}）．
+(1) $A_2,\dots,A_n$ を固定すると，等式を満たす $A_1$ の全体は $\lambda$-系なので Dynkin の定理（ch08 補題~\ref{lem:08-dynkin}）．各変数について順に行う．(3) $\mathcal B(\R^{d_1+d_2})=\mathcal B(\R^{d_1})\otimes\mathcal B(\R^{d_2})$（開集合は有理端点の矩形の可算和）で，両者は矩形 $B_1\times B_2$ 上で $P(X\in B_1)P(Y\in B_2)$ に一致するので Dynkin．(2) 像測度の積分公式 $E[g(X)]=\int g\,\dd\mu_X$（$g$ が指示関数なら $\mu_X$ の定義そのもので，線形性・単関数近似・単調収束定理により非負可測な $g$ へ，さらに $g^\pm$ に分けて拡張する）を $(X,Y)$ と $g(x,y)=xy$ に適用し，(3) と Fubini（ch08 定理~\ref{thm:08-fubini}）による．分散については $Y_k=X_k-EX_k$ も独立で，$\mathrm{Var}(\sum X_k)=\sum_{j,k}E[Y_jY_k]$ の $j\ne k$ の項は $E[Y_j]E[Y_k]=0$．
 \end{proof}
 
 \begin{lemma}[Borel--Cantelli]\label{lem:10-borel-cantelli}(1) $\sum P(A_n)<\infty$ ならば $P(A_n\text{ が無限回起こる})=P(\limsup A_n)=0$．
@@ -28,7 +28,7 @@ P(A_1\cap\cdots\cap A_n)=\prod_{k=1}^nP(A_k)\qquad(i_1,\dots,i_n\text{ は相異
 (1) $P(\bigcup_{n\ge N}A_n)\le\sum_{n\ge N}P(A_n)\to0$．(2) $P(\bigcap_{n=N}^MA_n^c)=\prod(1-P(A_n))\le\exp(-\sum_{n=N}^MP(A_n))\to0$．
 \end{proof}
 
-\begin{proposition}[Chebyshev・Jensen]\label{prop:10-inequalities}$P(|X|\ge a)\le E[|X|^p]/a^p$．$\varphi$ が凸で $X$, $\varphi(X)$ が可積分ならば $\varphi(E X)\le E\varphi(X)$．
+\begin{proposition}[Chebyshev・Jensen]\label{prop:10-inequalities}$a>0$, $p>0$ ならば $P(|X|\ge a)\le E[|X|^p]/a^p$．$X$ が実数値，$\varphi\colon\R\to\R$ が凸で $X$, $\varphi(X)$ が可積分ならば $\varphi(E X)\le E\varphi(X)$．
 \end{proposition}
 \begin{proof}
 前者は $a^p\1_{\{|X|\ge a\}}\le|X|^p$．後者は $\varphi$ の $E X$ における支持直線 $\varphi(x)\ge\varphi(EX)+c(x-EX)$ の期待値をとる．
