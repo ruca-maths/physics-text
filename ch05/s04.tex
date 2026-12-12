@@ -19,7 +19,7 @@ T1 かつ正則を \textbf{T3}，T1 かつ正規を \textbf{T4} という．T4 $
 \begin{lemma}\label{lem:05-normal}$X$ が正規 $\Leftrightarrow$ 閉集合 $A$ と開集合 $U\supset A$ に対し，開集合 $V$ で $A\subset V\subset\bar V\subset U$ となるものが存在する．距離空間は正規である．
 \end{lemma}
 \begin{proof}
-前半は $A$ と $X\setminus U$ に正規性を適用する（逆も同様）．距離空間：交わらない閉集合 $A,B$ について $\{x\mid d(x,A)<d(x,B)\}$ と $\{d(x,A)>d(x,B)\}$ が交わらない開近傍（$d(\cdot,A)$ は 1-Lipschitz で，閉集合 $A$ について $d(x,A)=0\Leftrightarrow x\in A$）．
+前半は $A$ と $X\setminus U$ に正規性を適用する（逆も同様）．距離空間：交わらない閉集合 $A,B$ の一方が空ならば $\emptyset$ と $X$ を近傍にとればよいので，$A,B\ne\emptyset$ とする．このとき $\{x\mid d(x,A)<d(x,B)\}$ と $\{d(x,A)>d(x,B)\}$ が交わらない開近傍（$d(\cdot,A)$ は 1-Lipschitz で，閉集合 $A$ について $d(x,A)=0\Leftrightarrow x\in A$）．
 \end{proof}
 
 \begin{theorem}[Urysohn の補題]\label{thm:05-urysohn}$X$ が正規，$A,B$ が交わらない閉集合ならば，連続関数 $f\colon X\to[0,1]$ で $f|_A=0$, $f|_B=1$ となるものが存在する．
@@ -27,15 +27,15 @@ T1 かつ正則を \textbf{T3}，T1 かつ正規を \textbf{T4} という．T4 $
 \begin{proof}
 $[0,1]$ の二進有理数の集合を $Q$ とする．$U_1\defeq X\setminus B$ とし，補題~\ref{lem:05-normal} により $A\subset U_0$, $\bar U_0\subset U_1$ となる開集合 $U_0$ をとる．分母 $2^n$ の二進有理数について帰納的に，$r<s$ ならば $\bar U_r\subset U_s$ となる開集合 $U_r$ を構成する：$r=(2k+1)/2^{n+1}$ に対し，隣り合う $r_-=k/2^n<r<r_+=(k+1)/2^n$ について $\bar U_{r_-}\subset U_{r_+}$ なので，補題により $\bar U_{r_-}\subset U_r\subset\bar U_r\subset U_{r_+}$ となる $U_r$ をとる．
 $f(x)\defeq\inf\{r\in Q\mid x\in U_r\}$（空集合の下限は $1$）とおく．$A\subset U_0$ より $f|_A=0$，$B\cap U_r=\emptyset$（$r\le1$）より $f|_B=1$．
-連続性：$f(x)<a\Leftrightarrow\exists r<a$, $x\in U_r$ なので $f^{-1}([0,a))=\bigcup_{r<a}U_r$ は開．
+連続性：$0<a<1$ とする（$[0,a)$ と $(a,1]$（$0<a<1$）の形の集合は $[0,1]$ の準開基をなす）．$f(x)<a\Leftrightarrow\exists r<a$, $x\in U_r$ なので $f^{-1}([0,a))=\bigcup_{r<a}U_r$ は開．
 $f(x)>a\Leftrightarrow\exists r>a$, $x\notin\bar U_r$ を示す：($\Leftarrow$) $x\notin\bar U_r$ ならば $s\le r$ について $x\notin U_s$ なので $f(x)\ge r>a$．($\Rightarrow$) $f(x)>a$ ならば $a<r<s<f(x)$ の二進有理数 $r,s$ をとると $x\notin U_s\supset\bar U_r$．
-よって $f^{-1}((a,1])=\bigcup_{r>a}(X\setminus\bar U_r)$ も開．$[0,a)$ と $(a,1]$ の形の集合は $[0,1]$ の準開基をなす．
+よって $f^{-1}((a,1])=\bigcup_{r>a}(X\setminus\bar U_r)$ も開．
 \end{proof}
 
 \begin{theorem}[Tietze の拡張定理]\label{thm:05-tietze}$X$ が正規，$A\subset X$ が閉，$f\colon A\to[-1,1]$ が連続ならば，連続な拡張 $F\colon X\to[-1,1]$ が存在する．
 \end{theorem}
 \begin{proof}
-\emph{主張}：$|g|\le c$ の連続関数 $g\colon A\to\R$ に対し，$X$ 上の連続関数 $h$ で $|h|\le c/3$, $|g-h|\le2c/3$（$A$ 上）となるものがある．実際 $A_\pm=\{\pm g\ge c/3\}$ は交わらない閉集合なので，Urysohn の補題による $[0,1]$ 値関数 $u$（$A_-$ で $0$，$A_+$ で $1$）から $h=\frac c3(2u-1)$ とすればよい．
+\emph{主張}：$c>0$ と $|g|\le c$ の連続関数 $g\colon A\to\R$ に対し，$X$ 上の連続関数 $h$ で $|h|\le c/3$, $|g-h|\le2c/3$（$A$ 上）となるものがある．実際 $A_\pm=\{\pm g\ge c/3\}$ は交わらない閉集合なので，Urysohn の補題による $[0,1]$ 値関数 $u$（$A_-$ で $0$，$A_+$ で $1$）から $h=\frac c3(2u-1)$ とすればよい．
 $g_0=f$ に主張を適用して $h_0$，$g_1=f-h_0$（$|g_1|\le2/3$）に適用して $h_1$（$|h_1|\le\frac13\cdot\frac23$）…と続けると，$|f-\sum_{k\le n}h_k|\le(2/3)^{n+1}$ on $A$，$|h_k|\le\frac13(2/3)^k$．$F=\sum h_k$ は一様収束（M 判定法）で連続（ch01 定理~\ref{thm:01-unif-limit} の議論は一般の位相空間上でも同じ），$|F|\le\sum\frac13(2/3)^k=1$，$F|_A=f$．
 \end{proof}
 
