@@ -6,21 +6,21 @@ $\gamma\in\mathcal P$ の像が一つの座標近傍に含まれるとき，固�
 \frac{\dd}{\dd s}\Big|_{s=0}S[\Gamma(s,\cdot)]=\int_a^bE_i(\gamma)(t)\,\delta\gamma^i(t)\,\dd t,\qquad
 E_i(\gamma)\defeq\frac{\partial L}{\partial q^i}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}
 \]
-（右辺の偏微分は $(t,\gamma(t),\dot\gamma(t))$ で評価）．端点を固定しない（$\Gamma(s,\cdot)$ が $C^2$ 曲線の族である）場合は境界項 $\bigl[\frac{\partial L}{\partial\dot q^i}\delta\gamma^i\bigr]_a^b$ が加わる．
+（右辺の偏微分は $(t,\gamma(t),\dot\gamma(t))$ で評価）．端点を固定しない場合（$C^2$ 写像 $\Gamma\colon(-\varepsilon,\varepsilon)\times[a,b]\to Q$, $\Gamma(0,\cdot)=\gamma$，像は一つの座標近傍に含まれる）は境界項 $\bigl[\frac{\partial L}{\partial\dot q^i}\delta\gamma^i\bigr]_a^b$ が加わる．
 \end{theorem}
 \begin{proof}
 被積分関数は $(s,t)$ について $C^1$ なので積分記号下で微分でき，$\partial_s\partial_t\Gamma=\partial_t\partial_s\Gamma$（$C^2$）から
 \[
-\frac{\dd}{\dd s}S=\int_a^b\Bigl(\frac{\partial L}{\partial q^i}\delta\gamma^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\delta\gamma^i\Bigr)\dd t .
+\frac{\dd}{\dd s}\Big|_{s=0}S=\int_a^b\Bigl(\frac{\partial L}{\partial q^i}\delta\gamma^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\delta\gamma^i\Bigr)\dd t .
 \]
 第 2 項を部分積分する（$\frac{\partial L}{\partial\dot q^i}(t,\gamma,\dot\gamma)$ は $\gamma\in C^2$ なので $C^1$）．
 \end{proof}
 
 \begin{lemma}[変分法の基本補題]\label{lem:33-fundamental}
-連続関数 $f\colon[a,b]\to\R$ が，$\eta(a)=\eta(b)=0$ を満たすすべての $\eta\in C^\infty([a,b])$ について $\int_a^bf\eta\,\dd t=0$ を満たすならば $f\equiv0$．
+連続関数 $f\colon[a,b]\to\R$ が，台が $(a,b)$ に含まれるすべての $\eta\in C_c^\infty((a,b))$ について $\int_a^bf\eta\,\dd t=0$ を満たすならば $f\equiv0$．（特に，$\eta(a)=\eta(b)=0$ を満たすすべての $\eta\in C^\infty([a,b])$ について積分が $0$ ならば $f\equiv0$．）
 \end{lemma}
 \begin{proof}
-$f(t_0)>0$（$a<t_0<b$）とすると，連続性から $t_0$ の近傍 $I$ で $f>f(t_0)/2$．$I$ に台をもつ非負の隆起関数 $\eta$（ch13 補題~\ref{lem:13-bump}）で $\int f\eta>0$ となり矛盾．端点は連続性から．
+$f(t_0)\ne0$（$a<t_0<b$）とする．必要なら $-f$ を考えて $f(t_0)>0$ としてよく，連続性から $t_0$ の開近傍 $I\subset(a,b)$ 上で $f>f(t_0)/2$．$I$ に台をもち $t_0$ の近傍で正となる非負の隆起関数 $\eta\in C_c^\infty((a,b))$（ch13 補題~\ref{lem:13-bump}）をとれば $\int_a^bf\eta\,\dd t>0$ となり矛盾．よって $f=0$ on $(a,b)$ で，端点でも連続性から $0$．
 \end{proof}
 
 \begin{theorem}[Euler--Lagrange 方程式]\label{thm:33-euler-lagrange}
@@ -32,8 +32,13 @@ $\gamma\in\mathcal P$ について次は同値である．
 さらに，$\gamma$ に沿った余ベクトル場 $\mathcal E(\gamma)(t)\defeq E_i(\gamma)(t)\,\dd q^i$ は座標によらない．
 \end{theorem}
 \begin{proof}
-$[a,b]$ を細分して各小区間の像が座標近傍に含まれるようにし，台が一つの小区間の内部に含まれる変分場を考えれば，定理~\ref{thm:33-first-variation} と補題~\ref{lem:33-variation-exists}, \ref{lem:33-fundamental} から (1)$\Rightarrow$(2)．逆に $E_i=0$ ならば，一般の変分場を 1 の分割で小区間に台をもつものの和に分けて，各々で第一変分は $0$（各小区間の端点での境界項は，隣り合う小区間で $\frac{\partial L}{\partial\dot q^i}\delta\gamma^i$ が連続なので打ち消し合う）．
-座標によらないこと：$\int\mathcal E(\gamma)(\delta\gamma)\dd t=\frac{\dd}{\dd s}S$ は座標によらず，$\delta\gamma$ は任意（補題~\ref{lem:33-variation-exists}）なので，補題~\ref{lem:33-fundamental} により二つの座標での $\mathcal E$ は一致する．
+$[a,b]$ を細分して各小区間の像が座標近傍に含まれるようにし，台が一つの小区間の内部に含まれる変分場を考えれば，定理~\ref{thm:33-first-variation} と補題~\ref{lem:33-variation-exists}, \ref{lem:33-fundamental} から (1)$\Rightarrow$(2)．逆を示すため，まず境界項の量が座標によらないことに注意する：座標変換 $(q^i)\leftrightarrow(\tilde q^j)$ について $\dot q^i=\frac{\partial q^i}{\partial\tilde q^j}\dot{\tilde q}^j$ なので $\frac{\partial L}{\partial\dot{\tilde q}^j}=\frac{\partial L}{\partial\dot q^i}\frac{\partial q^i}{\partial\tilde q^j}$，また $\delta\gamma^i=\frac{\partial q^i}{\partial\tilde q^j}\delta\tilde\gamma^j$ から $\frac{\partial L}{\partial\dot q^i}\delta\gamma^i=\frac{\partial L}{\partial\dot{\tilde q}^j}\delta\tilde\gamma^j$．
+$a=t_0<t_1<\dots<t_m=b$ を各 $\gamma([t_{k-1},t_k])$ が一つの座標近傍 $U_k$ に含まれ，さらに $\Gamma((-\varepsilon',\varepsilon')\times[t_{k-1},t_k])\subset U_k$ となる（$\varepsilon'>0$ を小さくとる）ようにとる．各小区間に端点を固定しない定理~\ref{thm:33-first-variation} を適用して加えると，内部の分点 $t_k$ での境界項は上の不変性により打ち消し合い，$\delta\gamma(a)=\delta\gamma(b)=0$ なので
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}S[\Gamma(s,\cdot)]=\sum_{k=1}^m\int_{t_{k-1}}^{t_k}E^{(k)}_i(\gamma)(t)\,\delta\gamma^i_{(k)}(t)\,\dd t
+\]
+（$E^{(k)}_i$, $\delta\gamma^i_{(k)}$ は $U_k$ の座標による成分）．したがって $E_i=0$ ならば (1) が成り立つ．
+座標によらないこと：二つの座標近傍の交わり $U\cap\tilde U$ に像が含まれる小区間の内部に台をもつ変分場について，上式を二つの座標で書くと $\int\mathcal E(\gamma)(\delta\gamma)\dd t$ はどちらも同じ第一変分に等しい．$\delta\gamma$ は任意（補題~\ref{lem:33-variation-exists}）なので，補題~\ref{lem:33-fundamental} を成分ごとに適用して二つの座標での $\mathcal E$ は一致する．
 \end{proof}
 
 \begin{remark}[停留原理]
