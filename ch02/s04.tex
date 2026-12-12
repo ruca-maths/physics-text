@@ -22,7 +22,7 @@ $T\in\End(V)$, $\lambda\in\K$ について
 \end{definition}
 
 \begin{example}\label{ex:02-eigen-examples}
-(1) $\R^2$ の回転 $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$（$\theta\notin\pi\Z$）は実固有値をもたない（$\det(R_\theta-\lambda)=\lambda^2-2\lambda\cos\theta+1$ の判別式 $4\cos^2\theta-4<0$）．$\C^2$ 上では固有値 $e^{\pm\ii\theta}$ をもつ．
+(1) $\R^2$ の回転 $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$（$\theta\notin\pi\Z$）は実固有値をもたない（$\det(R_\theta-\lambda)=\lambda^2-2\lambda\cos\theta+1$ の判別式 $4\cos^2\theta-4<0$）．$\C^2$ 上では固有値 $\cos\theta\pm\ii\sin\theta$ をもつ．
 (2) $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ の固有値は $0$ のみで，固有空間は $\spn(e_1)$ の 1 次元：固有ベクトルからなる基底をもたない．
 (3) 微分作用素 $D$ の $C^\infty(\R)$ 上の固有ベクトルは $e^{\lambda x}$（すべての $\lambda\in\R$）．
 \end{example}
@@ -127,7 +127,7 @@ $\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三
 \[
 \forall k\quad T\bigl(\spn(v_1,\dots,v_k)\bigr)\subset\spn(v_1,\dots,v_k)
 \]
-を満たす基底が存在する．このとき対角成分は（重複を込めて）$T$ の固有値の全体である．
+を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい（さらに各固有値が対角成分に現れる回数は，定義~\ref{def:02-charpoly} の代数的重複度に等しい）．
 \end{theorem}
 \begin{proof}
 $\dim V$ の帰納法．固有値 $\lambda$ と固有ベクトル $v_1$ をとり，$U=\spn(v_1)$ とし，$V/U$ 上の誘導作用素 $\tilde T$ に帰納法の仮定を適用して上三角基底 $(v_2+U,\dots,v_n+U)$ を得る．$Tv_k\in\spn(v_1,\dots,v_k)$ となり，$(v_1,\dots,v_n)$ は基底（$V/U$ の基底の代表と $v_1$）．上三角行列 $A$ について $\det(A-\mu)=\prod(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\mu$ はある $a_{jj}$．
@@ -135,7 +135,7 @@ $\dim V$ の帰納法．固有値 $\lambda$ と固有ベクトル $v_1$ をと�
 
 \begin{definition}[特性多項式]\label{def:02-charpoly}
 \index{とくせいたこうしき@特性多項式}\index{だいすうてきじゅうふくど@代数的重複度}%
-$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
+$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について $zI-A$ の成分を多項式環 $\K[z]$ の元とみなし，行列式の成分の公式（定義~\ref{def:02-det}）を $\K[z]$ の中で計算したものである（成分の公式は和と積しか用いないので可換環 $\K[z]$ 上でも意味をもち，基底変換で変わらないことも同じ計算で示される）．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
 \[
 \chi_T(z)=z^n-(\tr T)z^{n-1}+\dots+(-1)^n\det T
 \]
@@ -168,7 +168,7 @@ $\K=\C$ のとき，次は同値である．
 \begin{theorem}[可換な作用素の同時三角化・同時対角化]\label{thm:02-commuting}
 $\K=\C$ とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
 \begin{enumerate}
-\item $\mathcal F$ のすべての元に共通の固有ベクトルが存在する．
+\item $V\ne\{0\}$ ならば，$\mathcal F$ のすべての元に共通の固有ベクトルが存在する．
 \item $\mathcal F$ のすべての元の表現行列を同時に上三角にする基底が存在する．
 \item $\mathcal F$ の各元が対角化可能ならば，同時に対角化する基底が存在する．
 \end{enumerate}
@@ -176,7 +176,7 @@ $\K=\C$ とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
 \begin{proof}
 (1) $\dim V$ の帰納法．$\mathcal F$ のすべての元がスカラー倍ならば任意の $v\ne0$ でよい．そうでなければスカラー倍でない $S\in\mathcal F$ と固有値 $\lambda$ をとると，$E=E(\lambda,S)$ は $0$ でも $V$ でもなく，$T\in\mathcal F$, $v\in E$ について $S(Tv)=TSv=\lambda Tv$ から $E$ は $T$ 不変．$\{T|_E\}$ に帰納法の仮定を適用する．
 (2) (1) の共通固有ベクトル $v_1$ について，$V/\spn(v_1)$ 上の誘導作用素は互いに可換で，定理~\ref{thm:02-upper-tri} の証明と同様に帰納法．
-(3) $S\in\mathcal F$ の固有空間分解 $V=\bigoplus E(\lambda,S)$ の各成分は $\mathcal F$ 不変で，対角化可能な作用素の不変部分空間への制限は対角化可能（最小多項式が $m_T$ を割り切り重根をもたない）．$\dim V$ の帰納法．
+(3) $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので $V=\bigoplus_\lambda E(\lambda,S)$ で，$S$ がスカラー倍でないことから各成分の次元は $\dim V$ より真に小さい．各成分は $\mathcal F$ 不変で（(1) の証明と同じ計算），対角化可能な作用素の不変部分空間への制限は対角化可能（最小多項式が $m_T$ を割り切り重根をもたない）．各成分に帰納法の仮定を適用し，得られた基底を合わせればよい．
 \end{proof}
 
 \subsection*{\S\ref{sec:02-4} の演習}

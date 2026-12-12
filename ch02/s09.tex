@@ -32,7 +32,7 @@ $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ 
 \end{proof}
 
 \begin{remark}
-$[A,B]\defeq AB-BA$（\textbf{交換子}）について $\tr[A,B]=0$．したがって有限次元では正準交換関係 $[Q,P]=\ii\hbar I$ を満たす行列 $Q,P$ は存在しない（トレースをとると $0=\ii\hbar n$）．これが量子力学に無限次元 Hilbert 空間と非有界作用素が必要な理由の一つである（ch52, ch54）．
+$[A,B]\defeq AB-BA$（\textbf{交換子}）について $\tr[A,B]=0$．したがって有限次元では正準交換関係 $[Q,P]=\ii\hbar I$ を満たす行列 $Q,P$ は存在しない（トレースをとると $0=\ii\hbar n$）．これが量子力学に無限次元 Hilbert 空間と非有界作用素が必要な理由の一つである（ch12, ch54, ch57）．
 \end{remark}
 
 \subsection{行列のノルム}
@@ -114,7 +114,7 @@ x'(t)=Ax(t),\qquad x(0)=x_0
 \end{proof}
 
 \begin{example}
-(1) $A=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$ について $A^2=-\theta^2I$ から $e^A=\cos\theta\,I+\frac{\sin\theta}\theta A=R_\theta$（回転行列）．
+(1) $A=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$ について $A^2=-\theta^2I$ から，$\theta\ne0$ のとき $e^A=\cos\theta\,I+\frac{\sin\theta}\theta A=R_\theta$（$\theta=0$ でも $e^0=I=R_0$）（回転行列）．
 (2) $e^{tJ_k(\lambda)}=e^{\lambda t}\sum_{j<k}\frac{t^j}{j!}J_k(0)^j$．したがって Jordan 標準形により $e^{tA}$ の成分は $t^je^{\lambda t}$ の一次結合であり，すべての固有値の実部が負ならば $e^{tA}\to0$（$t\to\infty$）．
 \end{example}
 
@@ -140,7 +140,17 @@ $Y_m^m=e^{A+B}$（定理 (2)）．
 $\norm{A-I}<1$ ならば $\log A\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k(A-I)^k$ は収束し $e^{\log A}=A$．
 \end{proposition}
 \begin{proof}
-$\norm{A-I}^k/k$ の和は収束．$A$ が対角化可能ならば固有値ごとにスカラーの恒等式 $e^{\log(1+z)}=1+z$（$|z|<1$；ch01 \S\ref{sec:01-8} の冪級数の合成）に帰着する．一般の場合，$\norm{A-I}<1$ を保つ対角化可能行列 $A_k\to A$（相異なる固有値をもつように上三角 Schur 形の対角を摂動する）をとり，両辺の連続性（冪級数は一様収束）で極限をとる．
+$X=A-I$ とおく．$\norm X^k/k$ の和は収束するので級数は収束する．$t\in[0,1]$ について
+\[
+L(t)\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k\,t^kX^k
+\]
+とおくと，各成分は $t$ の冪級数で収束半径は $1/\norm X>1$ 以上なので，項別微分により $L'(t)=\sum_{k\ge1}(-1)^{k+1}t^{k-1}X^k=X\sum_{j\ge0}(-tX)^j=X(I+tX)^{-1}$（$\norm{tX}<1$ なので Neumann 級数が収束する）．$X$ の冪級数どうしは可換なので，$L(t)$, $L'(t)$, $(I+tX)^{-1}$ は互いに可換である．
+まず $\frac{\dd}{\dd t}e^{L(t)}=L'(t)e^{L(t)}$ を示す．$\Delta=L(t+h)-L(t)$ は $L(t)$ と可換なので定理~\ref{thm:02-exp}(2) により $e^{L(t+h)}=e^{L(t)}e^\Delta$ で，$\norm{e^\Delta-I-\Delta}\le\sum_{k\ge2}\norm\Delta^k/k!\le\norm\Delta^2e^{\norm\Delta}$，$\Delta/h\to L'(t)$ から $(e^{L(t+h)}-e^{L(t)})/h\to e^{L(t)}L'(t)$．
+次に $F(t)\defeq(I+tX)^{-1}e^{L(t)}$ とおく．$\frac{\dd}{\dd t}(I+tX)^{-1}=-(I+tX)^{-1}X(I+tX)^{-1}$（$(I+tX)(I+tX)^{-1}=I$ を微分する）なので，可換性から
+\[
+F'(t)=-(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}+(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}=0.
+\]
+よって $F$ の各成分は定数で，$F(1)=F(0)=I$，すなわち $e^{\log A}=e^{L(1)}=I+X=A$．
 \end{proof}
 
 \subsection*{\S\ref{sec:02-9} の演習}
