@@ -1,0 +1,84 @@
+\section{Fredholm 作用素と指数}\label{sec:71-1}
+
+$\Hil_1,\Hil_2$ を Hilbert 空間とし，$\Bop(\Hil_1,\Hil_2)$ を有界作用素の空間，$\mathcal K(\Hil_1,\Hil_2)$ をコンパクト作用素の空間とする．
+
+\begin{definition}[Fredholm 作用素]\label{def:71-fredholm}
+\index{ふれどほるむさようそ@Fredholm 作用素}\index{しすう@指数}%
+$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm 作用素}であるとは，$\ker T$ が有限次元で，$\operatorname{Ran}T$ が $\Hil_2$ の中で有限の（代数的な）余次元をもつことをいう．その\textbf{指数}を
+\[
+\operatorname{ind}T\defeq\dim\ker T-\dim(\Hil_2/\operatorname{Ran}T)
+\]
+で定める．
+\end{definition}
+
+\begin{lemma}[値域は閉]\label{lem:71-closed-range}
+$T\in\Bop(\Hil_1,\Hil_2)$ の値域が有限の代数的余次元をもつならば，$\operatorname{Ran}T$ は閉である．特に Fredholm 作用素について $\Hil_2/\operatorname{Ran}T\cong(\operatorname{Ran}T)^\perp=\ker T^*$ で，$\operatorname{ind}T=\dim\ker T-\dim\ker T^*$，$\operatorname{ind}T^*=-\operatorname{ind}T$．
+\end{lemma}
+\begin{proof}
+有限次元の部分空間 $W$ で $\Hil_2=\operatorname{Ran}T\oplus W$（代数的直和）となるものをとる．$\hat T\colon(\ker T)^\perp\oplus W\to\Hil_2$，$\hat T(x,w)\defeq Tx+w$ は有界な全単射なので，開写像定理により有界な逆をもつ．$\operatorname{Ran}T=\hat T((\ker T)^\perp\oplus0)$ は閉部分空間の同型写像による像なので閉である．閉値域について $(\operatorname{Ran}T)^\perp=\ker T^*$ で，$\operatorname{Ran}T^*$ も閉，$\ker(T^*)^*=\ker T$．
+\end{proof}
+
+\begin{lemma}[$1+K$ の Fredholm 性]\label{lem:71-riesz}
+$K\in\mathcal K(\Hil,\Hil)$ ならば $1+K$ は Fredholm 作用素である．
+\end{lemma}
+\begin{proof}
+$N\defeq\ker(1+K)$ 上で $K=-1$ なので，$N$ の単位球は $K$ によってそれ自身に写され，相対コンパクトである．よって $N$ は有限次元（Riesz の補題）．次に，$N^\perp$ 上で $\norm{(1+K)x}\ge c\norm x$ となる $c>0$ が存在することを示す．存在しないとすると，$x_j\in N^\perp$，$\norm{x_j}=1$，$(1+K)x_j\to0$ となる列がある．部分列をとって $Kx_j\to y$ とすると，$x_j=(1+K)x_j-Kx_j\to-y$．よって $\norm y=1$，$y\in N^\perp$ で，$(1+K)y=0$ から $y\in N$．これは矛盾である．したがって $\operatorname{Ran}(1+K)=(1+K)(N^\perp)$ は閉である．$(\operatorname{Ran}(1+K))^\perp=\ker(1+K^*)$ は，$K^*$ もコンパクトなので同じ理由で有限次元である．
+\end{proof}
+
+\begin{theorem}[Atkinson の定理]\label{thm:71-atkinson}
+$T\in\Bop(\Hil_1,\Hil_2)$ が Fredholm であるための必要十分条件は，$S\in\Bop(\Hil_2,\Hil_1)$ で $ST-1\in\mathcal K(\Hil_1)$，$TS-1\in\mathcal K(\Hil_2)$ を満たすもの（\textbf{パラメトリクス}）が存在することである．
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) $T|_{(\ker T)^\perp}\colon(\ker T)^\perp\to\operatorname{Ran}T$ は有界な全単射で，$\operatorname{Ran}T$ は閉（補題~\ref{lem:71-closed-range}）なので有界な逆 $S_0$ をもつ．$S\defeq S_0P_{\operatorname{Ran}T}$ とすると，$ST=1-P_{\ker T}$，$TS=P_{\operatorname{Ran}T}=1-P_{\ker T^*}$ で，差は有限階作用素である．
+($\Leftarrow$) $ST=1+K_1$ から $\ker T\subset\ker(1+K_1)$ は有限次元（補題~\ref{lem:71-riesz}）．$TS=1+K_2$ から $\operatorname{Ran}T\supset\operatorname{Ran}(1+K_2)$ は有限余次元である．
+\end{proof}
+
+\begin{lemma}[有限余次元の部分空間への制限]\label{lem:71-restriction}
+$T$ を Fredholm，$V\subset\Hil_1$ を余次元 $d<\infty$ の閉部分空間とすると，$T|_V$ は Fredholm で $\operatorname{ind}T|_V=\operatorname{ind}T-d$．
+\end{lemma}
+\begin{proof}
+$d$ についての帰納法により $d=1$ としてよい．$\Hil_1=V\oplus\C x$ とする．
+(i) $\ker T\not\subset V$ のとき：$\ker T|_V=\ker T\cap V$ は $\ker T$ の余次元 1 の部分空間である．$\ker T$ の元 $x'\notin V$ をとって $x=x'$ としてよく，$\operatorname{Ran}T|_V=\operatorname{Ran}T$．よって指数は 1 減る．
+(ii) $\ker T\subset V$ のとき：核は変わらない．$Tx\in T(V)$ と仮定すると，$Tx=Tv$ となる $v\in V$ があり，$x-v\in\ker T\subset V$ から $x\in V$ となって矛盾する．したがって $\operatorname{Ran}T=T(V)\oplus\C Tx$ で，余次元が 1 増え，指数は 1 減る．
+\end{proof}
+
+\begin{theorem}[有限階摂動とコンパクト摂動]\label{thm:71-compact}
+$T$ を Fredholm とする．
+\begin{enumerate}
+\item $F$ が有限階ならば $T+F$ は Fredholm で $\operatorname{ind}(T+F)=\operatorname{ind}T$．
+\item $K$ がコンパクトならば $T+K$ は Fredholm で $\operatorname{ind}(T+K)=\operatorname{ind}T$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $V\defeq\ker F$ は有限余次元 $d$ の閉部分空間で，$V$ 上で $T+F=T$．$T+F$ がパラメトリクス（$T$ のパラメトリクスがそのまま使える）をもつので Fredholm である．補題~\ref{lem:71-restriction} により $\operatorname{ind}(T+F)=\operatorname{ind}(T+F)|_V+d=\operatorname{ind}T|_V+d=\operatorname{ind}T$．
+(2) Fredholm 性は Atkinson の定理による（$T$ のパラメトリクスは $T+K$ のパラメトリクスでもある）．指数の不変性は，次の定理~\ref{thm:71-stability} により $t\mapsto\operatorname{ind}(T+tK)$ が $[0,1]$ 上で局所定数であることから従う．
+\end{proof}
+
+\begin{theorem}[安定性とホモトピー不変性]\label{thm:71-stability}
+Fredholm 作用素の全体 $\mathcal F(\Hil_1,\Hil_2)$ は $\Bop(\Hil_1,\Hil_2)$ の開集合であり，$\operatorname{ind}\colon\mathcal F\to\Z$ は局所定数である．したがって，Fredholm 作用素のノルム連続な道 $T_t$（$t\in[0,1]$）について $\operatorname{ind}T_0=\operatorname{ind}T_1$．
+\end{theorem}
+\begin{proof}
+$T\in\mathcal F$ とし，$n\defeq\dim\ker T$，$m\defeq\dim\ker T^*$，$\iota\colon\C^m\to\ker T^*\subset\Hil_2$ を同型，$p\colon\Hil_1\to\ker T\cong\C^n$ を直交射影とする．
+\[
+A_{T'}\colon\Hil_1\oplus\C^m\to\Hil_2\oplus\C^n,\qquad A_{T'}(x,c)\defeq(T'x+\iota c,\ px)
+\]
+とおく．$A_T$ は全単射である：$A_T(x,c)=0$ ならば $Tx=-\iota c\in\operatorname{Ran}T\cap\ker T^*=0$ から $c=0$，$x\in\ker T$，$px=x=0$．全射性は $\Hil_2=\operatorname{Ran}T\oplus\ker T^*$ と，$x\in(\ker T)^\perp$ に $\ker T$ の元を加えて $px$ を任意に調整できることによる．可逆作用素の集合は開なので，$\norm{T'-T}<\epsilon$ ならば $A_{T'}$ も可逆である．
+$A_{T'}$ は Fredholm で指数 $0$ である．一方，$A_{T'}$ は $T'\oplus0_{\C^m\to\C^n}$ と有限階作用素だけ異なる．$A_{T'}$ がパラメトリクスをもつので $T'\oplus0$ もパラメトリクスをもち，Atkinson の定理により $T'$ は Fredholm である．定理~\ref{thm:71-compact} (1) により
+\[
+0=\operatorname{ind}A_{T'}=\operatorname{ind}(T'\oplus0)=\operatorname{ind}T'+(m-n).
+\]
+よって $\operatorname{ind}T'=n-m=\operatorname{ind}T$．道 $T_t$ については，$t\mapsto\operatorname{ind}T_t$ が局所定数で，$[0,1]$ が連結であることから従う．
+\end{proof}
+
+\begin{theorem}[楕円型作用素の指数]\label{thm:71-elliptic-index}
+$M$ を閉多様体，$P\in\mathrm{Diff}^m(E,F)$ を楕円型とする．$P\colon H^{k+m}(M;E)\to H^k(M;F)$ は Fredholm であり，その指数
+\[
+\operatorname{ind}P=\dim\ker P-\dim\ker P^*
+\]
+は $k$ によらない（ここで $P^*$ は形式的随伴）．さらに $\operatorname{ind}P$ は $P$ の主表象 $\sigma_m(P)$ のみに依存し，楕円型の主表象のホモトピーで不変である．
+\end{theorem}
+\begin{proof}
+ch29 定理~\ref{thm:29-fredholm} により，$\ker P$ は有限次元で滑らかな切断からなり $k$ によらない．値域は閉で，その直交補空間（$H^k$ の内積での）は $\ker P^*$ に同型である．よって Fredholm である．
+主表象が同じ $P,P'$ について，$P-P'$ は $m-1$ 階なので $H^{k+m}\to H^{k+1}$ で有界であり，Rellich の定理（$H^{k+1}\hookrightarrow H^k$ はコンパクト；ch29）により $H^{k+m}\to H^k$ でコンパクトである．定理~\ref{thm:71-compact} (2) から $\operatorname{ind}P=\operatorname{ind}P'$．
+主表象が楕円型のままホモトピー $\sigma_t$ で変形されるとき，各 $\sigma_t$ を主表象にもつ作用素の族 $P_t$ をノルム連続にとれる（係数を連続に変える）．すると定理~\ref{thm:71-stability} により指数は不変である．
+\end{proof}

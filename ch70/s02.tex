@@ -1,0 +1,60 @@
+\section{ゲージ変換と準位の量子化}\label{sec:70-2}
+
+\begin{definition}[ゲージ変換の巻き付き数]\label{def:70-winding}
+\index{まきつきすう@巻き付き数（ゲージ変換の）}%
+滑らかな $g\colon M\to\SU(n)$ について
+\[
+w(g)\defeq\frac1{24\pi^2}\int_M\Tr\bigl((g^{-1}\dd g)^3\bigr)
+\]
+とおく．ここで $\Theta\defeq\Tr((h^{-1}\dd h)^3)$ は $\SU(n)$ 上の閉 3 形式で，$w(g)=\frac1{24\pi^2}\int_Mg^*\Theta$ である．
+\end{definition}
+
+\begin{lemma}[巻き付き数の性質]\label{lem:70-winding}
+\begin{enumerate}
+\item $\Theta$ は閉形式であり，$w(g)$ は $g$ のホモトピー類のみによる．
+\item $w(gh)=w(g)+w(h)$（点ごとの積）．
+\item $n=2$ のとき $w(g)=\deg g\in\Z$（$\SU(2)\cong S^3$ の向きを ch68 定理~\ref{thm:68-winding} のようにとる）．
+\item 一般の $n$ でも $w(g)\in\Z$ である（\RLabel{引用}\cite{G10}：$\frac1{24\pi^2}[\Theta]$ は $H^3(\SU(n);\Z)\cong\Z$ の生成元の像である；Bott）．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\theta\defeq h^{-1}\dd h$ は Maurer--Cartan 方程式 $\dd\theta=-\theta\wedge\theta$ を満たす．よって $\dd\Tr(\theta^3)=3\Tr(\dd\theta\wedge\theta^2)=-3\Tr(\theta^4)=0$（$\Tr(\theta^4)=0$ は ch69 命題~\ref{prop:69-cs} の証明と同じ）．閉形式の引き戻しの積分は，ホモトピー $g_t$ について Stokes の定理（$\int_{M\times[0,1]}\dd G^*\Theta=0$）により不変である．
+(2) $(gh)^{-1}\dd(gh)=h^{-1}\theta_gh+\theta_h$（$\theta_g\defeq g^{-1}\dd g$）．$\alpha\defeq h^{-1}\theta_gh$ とおくと $\Tr(\alpha^3)=\Tr(\theta_g^3)$ である．1 形式と 2 形式の積の跡は巡回させても符号が変わらないので，
+\[
+\Tr((\alpha+\theta_h)^3)=\Tr(\alpha^3)+\Tr(\theta_h^3)+3\Tr(\alpha^2\theta_h)+3\Tr(\alpha\theta_h^2).
+\]
+$\dd(h^{-1})=-\theta_hh^{-1}$ と $\dd\theta_g=-\theta_g^2$ から
+\[
+\dd\alpha=-\theta_h\alpha-\alpha^2-\alpha\theta_h .
+\]
+よって
+\begin{align*}
+\dd\Tr(\alpha\theta_h)&=\Tr(\dd\alpha\,\theta_h)-\Tr(\alpha\,\dd\theta_h)\\
+&=-\Tr(\theta_h\alpha\theta_h)-\Tr(\alpha^2\theta_h)-\Tr(\alpha\theta_h^2)+\Tr(\alpha\theta_h^2)\\
+&=-\Tr(\alpha\theta_h^2)-\Tr(\alpha^2\theta_h)
+\end{align*}
+（$\Tr(\theta_h\alpha\theta_h)=\Tr(\alpha\theta_h\theta_h)$）．したがって交差項は $-3\dd\Tr(\alpha\theta_h)$ という全微分であり，閉多様体上で積分すると消える．
+(3) ch68 定理~\ref{thm:68-winding} の証明により $\Theta=12\,\mathrm{vol}_{S^3}$，$\int_{\SU(2)}\Theta=24\pi^2$ である．閉多様体の間の滑らかな写像について $\int_Mg^*\Theta=\deg g\int_{\SU(2)}\Theta$（ch21）なので，$w(g)=\deg g$．
+\end{proof}
+
+\begin{theorem}[ゲージ変換による作用の変化]\label{thm:70-gauge}
+閉 3 次元多様体 $M$ 上で，すべてのゲージ変換 $g$ について
+\[
+S(A^g)=S(A)-w(g).
+\]
+\end{theorem}
+\begin{proof}
+ch28 命題~\ref{prop:28-cs} (3) により $\mathrm{CS}(A^g)=\mathrm{CS}(A)-\dd\Tr(\dd g\,g^{-1}\wedge A)-\frac13\Tr((g^{-1}\dd g)^3)$．閉多様体上で積分すると全微分の項は消え，$\frac1{8\pi^2}\cdot\frac13=\frac1{24\pi^2}$ から主張が従う．
+\end{proof}
+
+\begin{theorem}[準位の量子化]\label{thm:70-level}
+$k\in\R$ とする．$e^{2\pi\ii kS(A)}$ がすべての閉 3 次元多様体 $M$ 上ですべてのゲージ変換について不変であるための必要十分条件は $k\in\Z$ である．さらに，各 $M$ ごとに見ても，任意の閉連結 3 次元多様体 $M$ 上で $w(g)=1$ となる $g$ が存在するので，同じ結論が成り立つ．
+\end{theorem}
+\begin{proof}
+十分性は定理~\ref{thm:70-gauge} と補題~\ref{lem:70-winding} (4) から：$e^{2\pi\ii kS(A^g)}=e^{2\pi\ii kS(A)}e^{-2\pi\ii kw(g)}$ で，$kw(g)\in\Z$．
+必要性：$w(g)=1$ となる $g$ を構成すればよい．$M$ 内に閉球 $B$ をとり，$B$ の内部を $S^3\setminus\{\mathrm{pt}\}$ と向きを保って微分同相に写す．$M\setminus\operatorname{int}B$ を一点に潰す写像 $f\colon M\to S^3$ を（境界の近傍で滑らかになるように）構成すると，$\mathrm{pt}$ 以外の正則値の逆像は 1 点で，そこで向きを保つので $\deg f=1$ である．$\iota\colon S^3\cong\SU(2)\hookrightarrow\SU(n)$（左上のブロックへの埋め込み）とし，$g\defeq\iota\circ f$ とする．$\SU(n)$ 上の $\Theta$ の $\SU(2)$ への引き戻しは $\SU(2)$ の $\Theta$ に等しい（跡はブロックで計算される）ので，補題~\ref{lem:70-winding} (3) より $w(g)=\deg f\cdot w(\id_{S^3})=1$．このとき $e^{2\pi\ii kS(A^g)}=e^{2\pi\ii kS(A)}e^{-2\pi\ii k}$ で，不変性は $e^{2\pi\ii k}=1$，すなわち $k\in\Z$ を要求する．
+\end{proof}
+
+\begin{remark}
+量子論の経路積分 $\int\mathcal DA\,e^{2\pi\ii kS(A)}$ はゲージ不変でなければならないので，準位 $k$ は整数に量子化される．これは Dirac の磁荷の量子化（ch68 定理~\ref{thm:68-dirac-monopole}）と同じく，位相的な整合性から生じる量子化である．物理の文献では作用を $\frac k{4\pi}\int\Tr(A\dd A+\frac23A^3)$ と書くことが多く（エルミートな $A$ の規約では符号と $\ii$ が変わる），$2\pi\ii kS$ と一致する．
+\end{remark}

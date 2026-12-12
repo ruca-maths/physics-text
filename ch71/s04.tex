@@ -1,0 +1,56 @@
+\section{熱核による方法：McKean--Singer の公式}\label{sec:71-4}
+
+$S=S^+\oplus S^-$ を閉 Riemann 多様体 $M$ 上の $\Z_2$ 次数付き Hermite ベクトル束とし，$D$ を $S$ 上の形式的に自己共役な 1 階の楕円型作用素で，次数について奇（$D=\begin{pmatrix}0&D^-\\D^+&0\end{pmatrix}$，$D^-=(D^+)^*$）なものとする．次数作用素を $\Gamma=\pm1$（$S^\pm$ 上）とし，トレース類作用素 $A$ の\textbf{超跡}を $\operatorname{Str}A\defeq\Tr(\Gamma A)$ で定める．
+
+\begin{lemma}[熱作用素のトレース類性]\label{lem:71-trace-class}
+$t>0$ について $e^{-tD^2}$ はトレース類で，$\Tr e^{-tD^2}=\sum_ie^{-t\lambda_i}=\int_M\tr K_t(x,x)\,\mu(x)$．ここで $\lambda_i$ は $D^2$ の固有値（重複度込み），$K_t$ は熱核である．
+\end{lemma}
+\begin{proof}
+ch29 定理~\ref{thm:29-spectral} により $D^2$ は正規直交固有基底 $\{\varphi_i\}$ をもち，Weyl の法則（ch29 定理~\ref{thm:29-weyl}）により $\lambda_i\ge ci^{2/n}-C$ である．よって $\sum_ie^{-t\lambda_i}<\infty$ で，$e^{-tD^2}$ はトレース類である．熱核 $K_t(x,y)=\sum_ie^{-t\lambda_i}\varphi_i(x)\varphi_i(y)^*$ は滑らかに収束し（ch29 命題~\ref{prop:29-heat-kernel}），対角線上で積分すると $\sum_ie^{-t\lambda_i}\norm{\varphi_i}^2=\sum_ie^{-t\lambda_i}$．
+\end{proof}
+
+\begin{theorem}[McKean--Singer の公式]\label{thm:71-mckean-singer}
+すべての $t>0$ について
+\[
+\operatorname{ind}D^+=\operatorname{Str}e^{-tD^2}=\Tr\bigl(e^{-tD^-D^+}\bigr)-\Tr\bigl(e^{-tD^+D^-}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+$D^2=D^-D^+\oplus D^+D^-$ なので，第 2 の等号は定義から従う．$\lambda\ge0$ について $E^\pm_\lambda\defeq\ker(D^\mp D^\pm-\lambda)\subset\Gamma(S^\pm)$ とおく（有限次元，滑らかな切断からなる）．$\lambda>0$ ならば $D^+\colon E^+_\lambda\to E^-_\lambda$ は同型である．実際，$D^+D^-(D^+u)=D^+(D^-D^+u)=\lambda D^+u$ なので $D^+E^+_\lambda\subset E^-_\lambda$ である．さらに $\lambda^{-1}D^-$ が逆写像を与える（$\lambda^{-1}D^-D^+u=u$）．よって $\dim E^+_\lambda=\dim E^-_\lambda$．補題~\ref{lem:71-trace-class} により
+\[
+\operatorname{Str}e^{-tD^2}=\sum_{\lambda\ge0}e^{-t\lambda}(\dim E^+_\lambda-\dim E^-_\lambda)=\dim E^+_0-\dim E^-_0 .
+\]
+$E^+_0=\ker D^-D^+=\ker D^+$（$\ip{D^-D^+u}u=\norm{D^+u}^2$），同様に $E^-_0=\ker D^-$．よって右辺は $\operatorname{ind}D^+$ である．
+\end{proof}
+
+\begin{corollary}[局所指数公式への帰着]\label{cor:71-local}
+$\operatorname{ind}D^+=\lim_{t\downarrow0}\int_M\operatorname{str}K_t(x,x)\,\mu(x)$．ここで $\operatorname{str}$ はファイバーごとの超跡である．したがって，$t\downarrow0$ での熱核の対角成分の漸近形が分かれば指数が計算できる．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:71-mckean-singer} の左辺は $t$ によらないので，極限をとればよい．
+\end{proof}
+
+\begin{theorem}[熱核の漸近展開と局所指数定理]\label{thm:71-local-index}
+\RLabel{引用}\cite{G15}（Minakshisundaram--Pleijel；Patodi，Gilkey，Getzler）．
+\begin{enumerate}
+\item $t\downarrow0$ で，滑らかな切断 $a_j\in\Gamma(\End S)$ により
+\[
+K_t(x,x)\sim(4\pi t)^{-n/2}\sum_{j\ge0}t^ja_j(x)
+\]
+と漸近展開される．$a_j(x)$ は $x$ での計量と接続の曲率およびその共変微分の普遍的な多項式である．
+\item（局所指数定理）ねじれ Dirac 作用素 $D_E$ について，$t^{-n/2+j}$ の項の超跡は $j<n/2$ で $0$ になる（「奇跡的な打ち消し」）．定数項については
+\[
+\lim_{t\downarrow0}\operatorname{str}K_t(x,x)\mu(x)=\bigl[\hat A(TM)\operatorname{ch}(E)\bigr]_{(n)}(x)
+\]
+（右辺は $n$ 次形式の成分）が成り立つ．
+\end{enumerate}
+系~\ref{cor:71-local} と合わせて，定理~\ref{thm:71-atiyah-singer} が従う．
+\end{theorem}
+
+\begin{remark}[Getzler の再尺度化]
+局所指数定理の証明の要点は Getzler の再尺度化である．$x$ の周りの正規座標で，$t\mapsto\epsilon^2t$，$x\mapsto\epsilon x$ とし，Clifford 乗法 $c(e_i)$ の次数を $\epsilon^{-1}$ とみなす．すると $\epsilon\to0$ の極限で $D_E^2$ は調和振動子型の作用素
+\[
+-\sum_i\Bigl(\partial_i-\frac14\sum_jR_{ij}x^j\Bigr)^2+F_E
+\]
+に収束する．ここで $R_{ij}$ は曲率を外積代数に値をとるとみなしたものである．この調和振動子の熱核は Mehler の公式で陽に与えられ，その中に $\frac{R/2}{\sinh(R/2)}$ が現れる．超跡は Clifford 代数の最高次の成分を取り出す操作であり，これが $\hat A$ を生む．
+\end{remark}

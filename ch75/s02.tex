@@ -1,0 +1,52 @@
+\section{Dirac 作用素による距離公式}\label{sec:75-2}
+
+\begin{definition}[Connes の距離]\label{def:75-connes-distance}
+\index{こんぬのきょり@Connes の距離}%
+スペクトル三つ組 $(\mathcal A,\Hil,D)$ の $\bar{\mathcal A}$（C$^*$ 閉包）上の状態 $\phi,\psi$ について
+\[
+d_D(\phi,\psi)\defeq\sup\{|\phi(a)-\psi(a)|\st a\in\mathcal A,\ a=a^*,\ \norm{[D,a]}\le1\}\in[0,\infty]
+\]
+とおく．
+\end{definition}
+
+\begin{lemma}[勾配の小さい滑らかな近似]\label{lem:75-smoothing}
+$(M,g)$ を閉 Riemann 多様体，$f\colon M\to\R$ を Riemann 距離 $d_g$ について 1-Lipschitz な関数とする．任意の $\epsilon>0$ について，$g_\epsilon\in C^\infty(M)$ で $\sup|g_\epsilon-f|<\epsilon$，$\sup|\operatorname{grad}g_\epsilon|\le1+\epsilon$ を満たすものが存在する．
+\end{lemma}
+\begin{proof}
+$\delta>0$ を固定する．$M$ の有限被覆 $\{U_i\}$ と座標 $x_i\colon U_i\to\R^n$ で，$U_i$ 上の計量が $(1+\delta)^{-2}\delta_{\text{Eucl}}\le g\le(1+\delta)^2\delta_{\text{Eucl}}$ を満たすものをとる（正規座標の小さな近傍）．$\{U_i\}$ に従属する 1 の分割 $\{\chi_i\}$ をとり，$C\defeq\sum_i\sup|\operatorname{grad}\chi_i|$ とおく．$\operatorname{supp}\chi_i$ の近傍で，$f$ を座標上の Euclid の軟化子 $\rho_\eta$（半径 $\eta$）で畳み込んだ $f_i\defeq(f\circ x_i^{-1})*\rho_\eta\circ x_i$ を考える．
+\begin{itemize}
+\item $f\circ x_i^{-1}$ は Euclid 距離について $(1+\delta)$-Lipschitz である（2 点を結ぶ線分の $g$ での長さは Euclid の長さの $(1+\delta)$ 倍以下）．
+\item 畳み込みは Lipschitz 定数を保つので，$f_i$ の Euclid 勾配は $1+\delta$ 以下，$g$ での勾配は $(1+\delta)^2$ 以下である．
+\item $\sup|f_i-f|\le(1+\delta)\eta$ である．
+\end{itemize}
+$g_\epsilon'\defeq\sum_i\chi_if_i$ とすると，$\sum_i\operatorname{grad}\chi_i=0$ から
+\[
+\operatorname{grad}g_\epsilon'=\sum_i\chi_i\operatorname{grad}f_i+\sum_i(f_i-f)\operatorname{grad}\chi_i
+\]
+で，$|\operatorname{grad}g'_\epsilon|\le(1+\delta)^2+C(1+\delta)\eta$．また $|g'_\epsilon-f|\le(1+\delta)\eta$．$\delta$ と $\eta$ を十分小さくとればよい．
+\end{proof}
+
+\begin{theorem}[Connes の距離公式]\label{thm:75-distance}
+$M$ を連結な閉 Riemann スピン多様体，$(C^\infty(M),L^2(M,S),D_M)$ を正準スペクトル三つ組とする．点 $p,q\in M$ での評価状態 $\delta_p,\delta_q$ について
+\[
+d_{D_M}(\delta_p,\delta_q)=d_g(p,q)\qquad(\text{測地距離})
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:75-canonical} により，条件 $\norm{[D_M,f]}\le1$ は $\sup|\operatorname{grad}f|\le1$ と同値である．
+($\le$) $f$ を実数値で $|\operatorname{grad}f|\le1$ とする．$p$ と $q$ を結ぶ区分的に滑らかな曲線 $\gamma\colon[0,1]\to M$ について，
+\[
+|f(q)-f(p)|=\Bigl|\int_0^1\dd f(\dot\gamma(t))\dd t\Bigr|\le\int_0^1|\operatorname{grad}f||\dot\gamma|\dd t\le L(\gamma).
+\]
+$\gamma$ について下限をとると $|f(q)-f(p)|\le d_g(p,q)$．よって $d_{D_M}\le d_g$．
+($\ge$) $f\defeq d_g(p,\cdot)$ は三角不等式により 1-Lipschitz で，$f(q)-f(p)=d_g(p,q)$．$\epsilon>0$ について補題~\ref{lem:75-smoothing} の $g_\epsilon$ をとり，$h\defeq g_\epsilon/(1+\epsilon)$ とすると，$|\operatorname{grad}h|\le1$ で
+\[
+h(q)-h(p)\ge\frac{d_g(p,q)-2\epsilon}{1+\epsilon}.
+\]
+$\epsilon\to0$ として $d_{D_M}(\delta_p,\delta_q)\ge d_g(p,q)$．
+\end{proof}
+
+\begin{remark}
+距離公式は，「点の間の距離」を「関数の値の差の上限」という双対的な形で表す．これは測度の間の Kantorovich--Wasserstein 距離の双対表示と同じ形である．距離公式は点を必要としないので，非可換な $\mathcal A$ の状態の間にも距離を定める．次節では，この距離が有限の内部空間（離散的な点）の間にも意味をもつことを見る．
+\end{remark}

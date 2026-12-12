@@ -1,0 +1,51 @@
+\section{Yang--Mills 作用と Yang--Mills 方程式}\label{sec:68-2}
+
+$\operatorname{Ad}P$ 値の微分形式 $\alpha,\beta$ について，内積 $\langle\cdot,\cdot\rangle$ と Hodge 作用素 $\ast$（ch25 定理~\ref{thm:25-hodge}）を組み合わせた $\langle\alpha\wedge\ast\beta\rangle\in\Omega^n(M)$ を考える．外共変微分 $\dd^A\colon\Omega^k(M;\operatorname{Ad}P)\to\Omega^{k+1}(M;\operatorname{Ad}P)$（ch27 定義~\ref{def:27-exterior-covariant}；局所的に $\dd^A\alpha=\dd\alpha+[A\wedge\alpha]$）の形式的随伴を $\dd^{A*}$ とする．
+
+\begin{definition}[Yang--Mills 作用]\label{def:68-ym-action}
+\index{やんみるずさよう@Yang--Mills 作用}%
+コンパクトな台をもつ変分について，
+\[
+S_{\mathrm{YM}}(A)\defeq-\frac1{2g^2}\int_M\langle F_A\wedge\ast F_A\rangle
+\]
+を \textbf{Yang--Mills 作用}という（$g>0$ は結合定数）．Minkowski 時空 $\R^{1,3}$ では $\langle F\wedge\ast F\rangle=\frac12\langle F_{\mu\nu},F^{\mu\nu}\rangle\dd^4x$（$\ast$ の符号の規約による）であり，$\U(1)$ の場合には Maxwell の作用 $-\frac14\int F_{\mu\nu}F^{\mu\nu}$ に一致する．
+\end{definition}
+
+\begin{lemma}[外共変微分の性質]\label{lem:68-dA}
+\begin{enumerate}
+\item（Leibniz 則）$\dd\langle\alpha\wedge\beta\rangle=\langle\dd^A\alpha\wedge\beta\rangle+(-1)^{\deg\alpha}\langle\alpha\wedge\dd^A\beta\rangle$．
+\item $(\dd^A)^2\alpha=[F_A\wedge\alpha]$．
+\item（Bianchi 恒等式）$\dd^AF_A=0$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\dd^A=\dd+[A\wedge\cdot]$ と，$\operatorname{Ad}$ 不変性 $\langle[X,Y],Z\rangle+\langle Y,[X,Z]\rangle=0$ から，$[A\wedge\cdot]$ の項は打ち消し合う．
+(2) 局所的に $(\dd^A)^2\alpha=\dd[A\wedge\alpha]+[A\wedge\dd\alpha]+[A\wedge[A\wedge\alpha]]=[\dd A\wedge\alpha]+[A\wedge[A\wedge\alpha]]$ で，Jacobi 恒等式から $[A\wedge[A\wedge\alpha]]=\frac12[[A\wedge A]\wedge\alpha]$．
+(3) ch27 定理~\ref{thm:27-bianchi}．
+\end{proof}
+
+\begin{theorem}[Yang--Mills 方程式]\label{thm:68-ym-equation}
+$A$ が Yang--Mills 作用の停留点（コンパクトな台をもつすべての変分 $\tau\in\Omega^1_c(M;\operatorname{Ad}P)$ について $\frac{\dd}{\dd t}S_{\mathrm{YM}}(A+t\tau)|_{t=0}=0$）であることと，
+\[
+\dd^A\ast F_A=0\qquad(\text{すなわち }\dd^{A*}F_A=0)
+\]
+は同値である．成分では $D_\mu F^{\mu\nu}\defeq\partial_\mu F^{\mu\nu}+[A_\mu,F^{\mu\nu}]=0$．
+\end{theorem}
+\begin{proof}
+ch27 命題~\ref{prop:27-curvature-variation} から $F_{A+t\tau}=F_A+t\,\dd^A\tau+\frac{t^2}2[\tau\wedge\tau]$．よって
+\[
+\frac{\dd}{\dd t}S_{\mathrm{YM}}(A+t\tau)\Big|_{t=0}=-\frac1{2g^2}\int2\langle\dd^A\tau\wedge\ast F_A\rangle
+\]
+（$\langle\alpha\wedge\ast\beta\rangle=\langle\beta\wedge\ast\alpha\rangle$）．補題~\ref{lem:68-dA} (1) と Stokes の定理（$\tau$ はコンパクトな台をもつ）から $\int\langle\dd^A\tau\wedge\ast F\rangle=\int\langle\tau\wedge\dd^A\ast F\rangle$．これがすべての $\tau$ で $0$ になることは，$\langle\cdot\wedge\cdot\rangle$ の非退化性により $\dd^A\ast F=0$ と同値である．
+\end{proof}
+
+\begin{theorem}[電流の共変的保存]\label{thm:68-current}
+物質と結合した Yang--Mills 方程式 $\dd^A\ast F_A=\ast J$（$J\in\Omega^1(M;\operatorname{Ad}P)$ は物質のカレント）が解をもつならば，$J$ は共変的に保存する：$\dd^A\ast J=0$（成分では $D_\mu J^\mu=0$）．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:68-dA} (2) から $\dd^A\ast J=(\dd^A)^2\ast F=[F\wedge\ast F]$．$\mathfrak g$ の正規直交基底 $\{T_a\}$ と構造定数 $[T_a,T_b]=f_{ab}^cT_c$ について $[F\wedge\ast F]=\sum_{a,b}F^a\wedge\ast F^bf_{ab}^cT_c$．$F^a\wedge\ast F^b=\langle F^a,F^b\rangle\mathrm{vol}$ は $a,b$ について対称，$f_{ab}^c$ は反対称なので和は $0$．
+\end{proof}
+
+\begin{remark}
+$G=\U(1)$ では $\dd^A=\dd$ で，Yang--Mills 方程式と Bianchi 恒等式は Maxwell 方程式 $\dd\ast F=\ast J$, $\dd F=0$ になる（ch40）．非可換な場合，Yang--Mills 方程式は $A$ について非線形であり，ゲージ場自身が電荷（色荷）をもち，自己相互作用する．これが強い相互作用の閉じ込めや漸近的自由性の起源である．
+\end{remark}

@@ -1,0 +1,49 @@
+\section{境界をもつ多様体と位相空間}\label{sec:70-4}
+
+$M$ が境界 $\Sigma=\partial M$（閉曲面）をもつとき，$S(A)$ はゲージ不変でなく，その変分にも境界項が現れる．これは Chern--Simons 理論の位相空間の構造を定める．
+
+\begin{proposition}[境界をもつ場合のゲージ変換]\label{prop:70-boundary-gauge}
+$g\colon M\to\SU(n)$ について
+\[
+S(A^g)=S(A)-\frac1{8\pi^2}\int_\Sigma\Tr(\dd g\,g^{-1}\wedge A)-\frac1{24\pi^2}\int_M\Tr((g^{-1}\dd g)^3).
+\]
+右辺の最後の項は，$g|_\Sigma$ の延長のとり方について整数の差を除いて定まる（Wess--Zumino--Witten 項）．
+\end{proposition}
+\begin{proof}
+第 1 式は ch28 命題~\ref{prop:28-cs} (3) を積分して Stokes の定理を用いる．後半：$g,g'$ が $\Sigma$ 上で一致するならば，$M$ の二つのコピーを $\Sigma$ に沿って貼り合わせた閉 3 次元多様体 $\hat M=M\cup_\Sigma\overline M$ 上の写像 $\hat g$ が定まり（境界の近傍で $g=g'$ となるように修正しておく），その巻き付き数の差は $w(\hat g)\in\Z$（補題~\ref{lem:70-winding}）である．
+\end{proof}
+
+\begin{theorem}[境界上のシンプレクティック構造]\label{thm:70-symplectic}
+$M=\Sigma\times[0,1]$ とし，$\mathcal A_\Sigma\defeq\Omega^1(\Sigma;\mathfrak{su}(n))$ とする．$k$ を準位とし，$\mathcal A_\Sigma$ 上の 2 形式
+\[
+\omega(a,b)\defeq-\frac k{4\pi^2}\int_\Sigma\Tr(a\wedge b)\qquad(a,b\in T_A\mathcal A_\Sigma=\Omega^1(\Sigma;\mathfrak{su}(n)))
+\]
+は定数係数の非退化な閉 2 形式（シンプレクティック形式）である．ゲージ変換群 $\mathcal G_\Sigma=C^\infty(\Sigma,\SU(n))$ の作用はこれを保ち，その運動量写像は
+\[
+\mu(A)=\frac k{4\pi^2}F_A\in\Omega^2(\Sigma;\mathfrak{su}(n))\cong(\operatorname{Lie}\mathcal G_\Sigma)^*
+\]
+（対 $\langle\xi,\mu\rangle=-\int_\Sigma\Tr(\xi\mu)$）で与えられる．
+\end{theorem}
+\begin{proof}
+$\omega$ は $A$ によらない定数係数の 2 形式なので閉である．$-\Tr(XY)$ は $\mathfrak{su}(n)$ 上の正定値内積で，2 次元で 1 形式 $a$ に $\ast a$ を対応させると $-\int\Tr(a\wedge\ast a)=\norm a^2>0$ なので非退化である．ゲージ変換の作用は $a\mapsto g^{-1}ag$ を接ベクトルに誘導し，跡の不変性から $\omega$ を保つ．
+運動量写像：$\xi\in\Omega^0(\Sigma;\mathfrak{su}(n))$ の無限小作用は $A$ での接ベクトル $X_\xi=\dd^A\xi=\dd\xi+[A,\xi]$ である．$b\in T_A\mathcal A_\Sigma$ について
+\[
+\omega(\dd^A\xi,b)=-\frac k{4\pi^2}\int_\Sigma\Tr(\dd^A\xi\wedge b)=\frac k{4\pi^2}\int_\Sigma\Tr(\xi\,\dd^Ab)
+\]
+（ch68 補題~\ref{lem:68-dA} (1) と Stokes の定理）．一方 $F_{A+tb}=F_A+t\dd^Ab+O(t^2)$ なので，$\frac{\dd}{\dd t}\langle\xi,\mu(A+tb)\rangle|_{t=0}=-\frac k{4\pi^2}\int\Tr(\xi\,\dd^Ab)$．よって $\omega(X_\xi,b)=-\dd\langle\xi,\mu\rangle(b)$ で，これは（符号の規約 $\iota_{X_\xi}\omega=-\dd\langle\xi,\mu\rangle$ のもとで）運動量写像の定義式である．同変性 $\mu(A^g)=g^{-1}\mu(A)g$ は曲率の変換則から従う．
+\end{proof}
+
+\begin{corollary}[Chern--Simons 理論の位相空間]\label{cor:70-phase-space}
+時間的ゲージ $A_0=0$ で，$\Sigma\times\R$ 上の Chern--Simons 理論の Gauss 則は $F_{A_\Sigma}=0$ である．物理的な位相空間はシンプレクティック簡約
+\[
+\mu^{-1}(0)/\mathcal G_\Sigma=\{\text{$\Sigma$ 上の平坦接続}\}/\mathcal G_\Sigma\cong\operatorname{Hom}(\pi_1(\Sigma),\SU(n))/\SU(n)
+\]
+であり，有限次元である（既約な部分は次元 $(2\mathrm{genus}(\Sigma)-2)(n^2-1)$ の多様体；\RLabel{引用}\cite{G10}）．
+\end{corollary}
+\begin{proof}
+$A=A_0\dd t+A_\Sigma$ と書くと，$\mathrm{CS}(A)$ の $A_0$ を含む項は $2\Tr(A_0F_{A_\Sigma})\wedge\dd t$ と全微分の和である（定理~\ref{thm:70-variation} の計算を $a=A_0\dd t$ に適用）．したがって $A_0$ は Lagrange 未定乗数で，その方程式が $F_{A_\Sigma}=0$ である．残りの項 $\Tr(A_\Sigma\wedge\partial_tA_\Sigma)\wedge\dd t$ から $\omega$ が正準形式として読み取れる．簡約は定理~\ref{thm:70-symplectic} と ch27 定理~\ref{thm:27-flat-classification} による．
+\end{proof}
+
+\begin{remark}[直線束と量子化]
+境界をもつ $M$ では $e^{2\pi\ii kS(A)}$ は数ではなく，$\mathcal A_\Sigma$ 上の Hermite 直線束 $\mathcal L^{\otimes k}$ の切断となる（Ramadas--Singer--Weitsman，Freed；\RLabel{引用}\cite{G10}）．命題~\ref{prop:70-boundary-gauge} の境界項が $\mathcal G_\Sigma$ の作用の持ち上げを定め，そのコサイクル条件は Wess--Zumino--Witten 項の整数性から従う．この直線束は $\mathcal G_\Sigma$ 同変な前量子化束（ch64）であり，曲率は $-2\pi\ii\omega$ である．簡約された位相空間 $\mathcal M_\Sigma$ に降りた直線束を幾何学的量子化（複素構造による正則偏極）して得られる有限次元の空間が，Chern--Simons 理論の量子 Hilbert 空間（共形ブロックの空間）である（ch88）．
+\end{remark}
