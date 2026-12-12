@@ -3,7 +3,7 @@
 \eqref{eq:32-newton} は $u=(\mathbf X,\dot{\mathbf X})$ についての 1 階の系 $\dot u=f(t,u)$，$f(t,\mathbf X,\mathbf V)=(\mathbf V,(\mathbf F_a/m_a)_a)$ に書き換えられる．
 
 \begin{theorem}[存在・一意性・延長]\label{thm:32-existence}
-任意の初期条件 $(t_0,\mathbf X_0,\mathbf V_0)\in\Omega$ に対し，\eqref{eq:32-newton} の解がただ一つ最大存在区間 $(t_-,t_+)$ 上に存在する．$t_+<\infty$ ならば，$t\uparrow t_+$ のとき $(t,\mathbf X(t),\mathbf V(t))$ は $\Omega$ のどのコンパクト集合にもとどまらない．
+任意の初期条件 $(t_0,\mathbf X_0,\mathbf V_0)\in\Omega$ に対し，\eqref{eq:32-newton} の解がただ一つ最大存在区間 $(t_-,t_+)$ 上に存在する．$t_+<\infty$ ならば，$t\uparrow t_+$ のとき $(t,\mathbf X(t),\mathbf V(t))$ は $\Omega$ のどのコンパクト集合にもとどまらない．$t_->-\infty$ ならば，$t\downarrow t_-$ のときも同様である．
 \end{theorem}
 \begin{proof}
 $f$ は局所 Lipschitz なので，Picard の定理（ch11 定理~\ref{thm:11-picard}）と最大解の定理（ch11 定理~\ref{thm:11-maximal}）による．
@@ -29,7 +29,7 @@ $\dot E=\sum_am_a\dot{\mathbf x}_a\cdot\ddot{\mathbf x}_a+\sum_a\nabla_aU\cdot\d
 \begin{enumerate}
 \item 調和振動子の系 $U=\frac12\sum k_{ab}|\mathbf x_a-\mathbf x_b|^2$（$k_{ab}\ge0$）は $U\ge0$ で大域的に解ける．
 \item 重力の $N$ 体問題 $U=-\sum_{a<b}\frac{Gm_am_b}{|\mathbf x_a-\mathbf x_b|}$ は $D=\{\mathbf x_a\ne\mathbf x_b\}$ 上で定義され，下に有界でない．解は有限時間で衝突しうる（\S\ref{sec:32-6}）．
-\item 下に有界でないポテンシャルでは，衝突がなくても有限時間で無限遠に達しうる：1 次元 $U(x)=-x^4$ の解 $\ddot x=4x^3$ は $x(t)=\frac{1}{\sqrt2(t_+-t)}$ の形の解（$E=0$）をもつ．
+\item 下に有界でないポテンシャルでは，衝突がなくても有限時間で無限遠に達しうる：1 次元（質量 $m=1$）のポテンシャル $U(x)=-x^4$ に対する運動方程式 $\ddot x=4x^3$ は $x(t)=\frac{1}{\sqrt2(t_+-t)}$ の形の解（$E=0$）をもつ．
 \end{enumerate}
 \end{example}
 \begin{proof}
@@ -37,17 +37,17 @@ $\dot E=\sum_am_a\dot{\mathbf x}_a\cdot\ddot{\mathbf x}_a+\sum_a\nabla_aU\cdot\d
 \end{proof}
 
 \begin{theorem}[ビリアル定理]\label{thm:32-virial}
-保存力の系で，$U$ が $k$ 次斉次（$U(\lambda\mathbf X)=\lambda^kU(\mathbf X)$）とし，解が $t\ge0$ で有界（$\mathbf X$, $\dot{\mathbf X}$ がともに有界）ならば，運動エネルギー $T$ の長時間平均 $\langle T\rangle\defeq\lim\frac1\tau\int_0^\tau T\,\dd t$ が存在するとき $2\langle T\rangle=k\langle U\rangle$．
+保存力の系で，$U$ が $k$ 次正斉次（すべての $\lambda>0$ について $\lambda D\subset D$ かつ $U(\lambda\mathbf X)=\lambda^kU(\mathbf X)$；$D$ は $U$ の定義域）とし，解が $t\ge0$ で有界（$\mathbf X$, $\dot{\mathbf X}$ がともに有界）ならば，運動エネルギー $T$ の長時間平均 $\langle T\rangle\defeq\lim_{\tau\to\infty}\frac1\tau\int_0^\tau T\,\dd t$ が存在するとき，$\langle U\rangle$ も存在して $2\langle T\rangle=k\langle U\rangle$．
 \end{theorem}
 \begin{proof}
-$G\defeq\sum m_a\mathbf x_a\cdot\dot{\mathbf x}_a$ について $\dot G=2T+\sum\mathbf x_a\cdot\mathbf F_a=2T-\mathbf X\cdot\nabla U=2T-kU$（Euler の斉次関数定理）．$G$ は有界なので $\frac1\tau(G(\tau)-G(0))\to0$．
+$G\defeq\sum m_a\mathbf x_a\cdot\dot{\mathbf x}_a$ について $\dot G=2T+\sum\mathbf x_a\cdot\mathbf F_a=2T-\mathbf X\cdot\nabla U=2T-kU$（Euler の斉次関数定理）．$G$ は有界なので $\frac1\tau(G(\tau)-G(0))\to0$．$E=T+U$ は一定なので $\langle U\rangle=E-\langle T\rangle$ も存在し，$\dot G=2T-kU$ を $[0,\tau]$ で積分して $\tau$ で割り $\tau\to\infty$ とすると $0=2\langle T\rangle-k\langle U\rangle$．
 \end{proof}
 
 \subsection*{\S\ref{sec:32-4} の演習}
 
 \begin{exercise}\label{ex:32-s4-virial-kepler}
-重力ポテンシャル（$k=-1$）について，有界な運動では $\langle T\rangle=-\frac12\langle U\rangle$, $E=-\langle T\rangle<0$ を示せ．
+$N\ge2$ 個の質点の重力ポテンシャル（$k=-1$）について，$t\ge0$ で存在し位置と速度が有界で $\langle T\rangle$ が存在する運動では $\langle T\rangle=-\frac12\langle U\rangle$, $E=-\langle T\rangle<0$ を示せ．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:32-virial} で $k=-1$：$2\langle T\rangle=-\langle U\rangle$．$E=\langle T\rangle+\langle U\rangle=-\langle T\rangle$．
+定理~\ref{thm:32-virial} で $k=-1$：$2\langle T\rangle=-\langle U\rangle$．$E=\langle T\rangle+\langle U\rangle=-\langle T\rangle=\frac12\langle U\rangle$．$|\mathbf x_a(t)|\le R$ とすると $|\mathbf x_a-\mathbf x_b|\le2R$ なので $U(\mathbf X(t))\le-\sum_{a<b}\frac{Gm_am_b}{2R}<0$，よって $\langle U\rangle<0$ で $E<0$．
 \end{solution}
