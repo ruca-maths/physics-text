@@ -8,17 +8,17 @@ $T\in\Bop(X,Y)$ が\textbf{コンパクト}であるとは，単位球の像の�
 \begin{proposition}\label{prop:09-compact-ideal}(1) $\Kop(X,Y)$ は $\Bop(X,Y)$ の閉部分空間で，$\Kop(\Hil)$ は $\Bop(\Hil)$ の両側イデアルである．(2) Hilbert 空間では，コンパクト作用素は有限階作用素のノルム極限であり，$T$ がコンパクトなら $T^*$ もコンパクトである．
 \end{proposition}
 \begin{proof}
-(1) 閉性：$\norm{T_n-T}<\varepsilon$ なら $T(\text{単位球})$ は $T_n(\text{単位球})$ の有限 $\varepsilon$-網から $2\varepsilon$-網が得られ全有界．イデアル性は定義から．
+(1) 閉性（$Y$ は Banach 空間とする）：$\norm{T_n-T}<\varepsilon$ なら $T(\text{単位球})$ は $T_n(\text{単位球})$ の有限 $\varepsilon$-網から $2\varepsilon$-網が得られ全有界．$Y$ が完備なので，その閉包は完備かつ全有界であり，ch05 定理~\ref{thm:05-metric-compact} によりコンパクトである．イデアル性は定義から．
 (2) $K=\overline{T(B)}$ はコンパクトなので，有限個の $y_j$ の $\varepsilon$-網をもつ．$P$ を $\spn\{y_j\}$ への直交射影とすれば $\norm{Tx-PTx}\le\norm{Tx-y_j}<\varepsilon$（$y_j$ を最も近い点にとる）なので $\norm{T-PT}\le\varepsilon$．有限階作用素の随伴は有限階で，$\norm{T^*-(PT)^*}=\norm{T-PT}$．
 \end{proof}
 
-\begin{lemma}\label{lem:09-numerical-radius}$T\in\Bop(\Hil)$ が自己共役（$T=T^*$）ならば $\norm T=\sup_{\norm x=1}|\ip x{Tx}|$．
+\begin{lemma}\label{lem:09-numerical-radius}$\Hil\ne\{0\}$ とする．$T\in\Bop(\Hil)$ が自己共役（$T=T^*$）ならば $\norm T=\sup_{\norm x=1}|\ip x{Tx}|$．
 \end{lemma}
 \begin{proof}
-右辺を $m$ とする．$\norm x=\norm y=1$ について，$\ip{x\pm y}{T(x\pm y)}$ の差をとると $4\Re\ip y{Tx}\le m(\norm{x+y}^2+\norm{x-y}^2)=4m$．$y=Tx/\norm{Tx}$ とおけば $\norm{Tx}\le m$．
+右辺を $m$ とする．$\norm x=\norm y=1$ について，$\ip{x\pm y}{T(x\pm y)}$ の差をとると $4\Re\ip y{Tx}\le m(\norm{x+y}^2+\norm{x-y}^2)=4m$．$Tx\ne0$ のとき $y=Tx/\norm{Tx}$ とおけば $\norm{Tx}\le m$（$Tx=0$ なら明らか）．
 \end{proof}
 
-\begin{theorem}[コンパクト自己共役作用素のスペクトル定理]\label{thm:09-compact-spectral}$T\in\Kop(\Hil)$ が自己共役ならば，実数列 $\lambda_n\to0$（有限列でもよい）と正規直交系 $\{e_n\}$ が存在して
+\begin{theorem}[コンパクト自己共役作用素のスペクトル定理]\label{thm:09-compact-spectral}$T\in\Kop(\Hil)$ が自己共役ならば，$0$ でない実数の列 $\lambda_n\to0$（有限列・空列でもよい）と正規直交系 $\{e_n\}$ が存在して
 \[
 Tx=\sum_n\lambda_n\ip{e_n}xe_n\qquad(x\in\Hil)
 \]
@@ -27,7 +27,7 @@ Tx=\sum_n\lambda_n\ip{e_n}xe_n\qquad(x\in\Hil)
 \begin{proof}
 $T\ne0$ とする．補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm T$ と単位ベクトル列 $x_k$ で $\ip{x_k}{Tx_k}\to\lambda$ となるものがある．
 $\norm{Tx_k-\lambda x_k}^2=\norm{Tx_k}^2-2\lambda\ip{x_k}{Tx_k}+\lambda^2\le2\lambda^2-2\lambda\ip{x_k}{Tx_k}\to0$．コンパクト性により $Tx_{k_j}\to y$，すると $x_{k_j}\to y/\lambda=:e_1$, $\norm{e_1}=1$, $Te_1=\lambda e_1$．
-$\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役なので繰り返す．こうして $|\lambda_1|\ge|\lambda_2|\ge\cdots$ と $e_n$ を得る．無限個なら $\lambda_n\to0$（そうでなければ $Te_n=\lambda_ne_n$ が収束部分列をもたない：$\norm{\lambda_ne_n-\lambda_me_m}^2=\lambda_n^2+\lambda_m^2$）．$M=\overline{\spn\{e_n\}}$ について $T|_{M^\perp}$ のノルムは各段階の $|\lambda_n|$ 以下なので $0$，すなわち $M^\perp\subset\ker T$．
+$\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役なので繰り返す．ある段階で $\{e_1,\dots,e_n\}^\perp$ への制限が $0$ になれば手続きは終わる（$T=0$ なら空列）．こうして $|\lambda_1|\ge|\lambda_2|\ge\cdots>0$ と $e_n$ を得る．無限個なら $\lambda_n\to0$（そうでなければ $Te_n=\lambda_ne_n$ が収束部分列をもたない：$\norm{\lambda_ne_n-\lambda_me_m}^2=\lambda_n^2+\lambda_m^2$）．$M=\overline{\spn\{e_n\}}$ について $T|_{M^\perp}$ のノルムは各段階の $|\lambda_n|$ 以下なので $0$，すなわち $M^\perp\subset\ker T$．逆に $x\in\ker T$ ならば $\ip{e_n}x=\lambda_n^{-1}\ip{Te_n}x=\lambda_n^{-1}\ip{e_n}{Tx}=0$ なので $x\in M^\perp$．よって $\ker T=M^\perp$ で $\Hil=\ker T\oplus M$，展開式は $x$ の $M$ 成分の展開から従う．$Tx=\mu x$（$\mu\ne0$）ならば $x\in(\ker T)^\perp=M$ で，展開を比べると $\lambda_n\ne\mu$ となる $n$ について $\ip{e_n}x=0$．$\lambda_n\to0$ なので $\lambda_n=\mu$ となる $n$ は有限個であり，固有空間は有限次元である．
 \end{proof}
 
 \begin{theorem}[Fredholm の択一定理]\label{thm:09-fredholm}$K\in\Kop(\Hil)$, $A=I-K$ とすると：
@@ -44,7 +44,7 @@ $\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役�
 
 \begin{definition}[Fredholm 作用素]
 \index{ふれどほるむさようそ@Fredholm 作用素}\index{しすう@指数}%
-$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\operatorname{coker}T=\Hil_2/\operatorname{ran}T$ が有限次元であることをいい，$\operatorname{ind}T=\dim\ker T-\dim\operatorname{coker}T$ を\textbf{指数}という．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は ch71 で証明し，Atiyah--Singer の指数定理の出発点とする．
+$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\operatorname{coker}T=\Hil_2/\operatorname{ran}T$ が有限次元であることをいい（このとき $\operatorname{ran}T$ は閉である．$\operatorname{ran}T$ の有限次元の代数的補空間 $F$ をとり $(\ker T)^\perp\oplus F\to\Hil_2$, $(x,f)\mapsto Tx+f$ に逆写像定理を適用すればよい），$\operatorname{ind}T=\dim\ker T-\dim\operatorname{coker}T$ を\textbf{指数}という．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は ch71 で証明し，Atiyah--Singer の指数定理の出発点とする．
 \end{definition}
 
 \begin{theorem}[Riesz--Schauder]\label{thm:09-riesz-schauder}
