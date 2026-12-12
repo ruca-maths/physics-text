@@ -20,7 +20,12 @@ G'(x)=f(x,\beta(x))\beta'(x)-f(x,\alpha(x))\alpha'(x)+\int_{\alpha(x)}^{\beta(x)
 \]
 \end{corollary}
 \begin{proof}
-$H(x,s,t)=\int_s^tf(x,y)\,\dd y$ は $\partial_tH=f(x,t)$, $\partial_sH=-f(x,s)$, $\partial_xH=\int_s^t\partial_xf$（定理）で，これらは連続なので $H\in C^1$（定理~\ref{thm:03-C1-criterion}）．連鎖律．
+端点で開近傍がとれない場合も扱えるよう，直接示す．$x,x+h\in[a,b]$ について
+\[
+G(x+h)-G(x)=\int_{\alpha(x)}^{\beta(x)}\bigl(f(x+h,y)-f(x,y)\bigr)\dd y+\int_{\beta(x)}^{\beta(x+h)}f(x+h,y)\,\dd y-\int_{\alpha(x)}^{\alpha(x+h)}f(x+h,y)\,\dd y .
+\]
+第 1 項を $h$ で割ったものは，定理の証明と同様に差分商が $y$ について一様に $\partial_xf(x,y)$ に収束するので $\int_{\alpha(x)}^{\beta(x)}\partial_xf(x,y)\dd y$ に収束する．第 2 項は，積分の平均値定理により $\beta(x)$ と $\beta(x+h)$ の間の $\eta_h$ を用いて $f(x+h,\eta_h)(\beta(x+h)-\beta(x))$ と書け，$h$ で割ると $f$ の連続性と $\beta$ の微分可能性から $f(x,\beta(x))\beta'(x)$ に収束する．第 3 項も同様．
+$G'$ の連続性：境界項は連続関数の合成として連続．$K(x)=\int_{\alpha(x)}^{\beta(x)}g(x,y)\dd y$（$g=\partial_xf$，$|g|\le M$）は $|K(x')-K(x)|\le\int_c^d|g(x',y)-g(x,y)|\dd y+M\bigl(|\beta(x')-\beta(x)|+|\alpha(x')-\alpha(x)|\bigr)$ と $g$ の一様連続性から連続．
 \end{proof}
 
 \begin{theorem}[広義積分の場合]\label{thm:03-leibniz-improper}
@@ -135,7 +140,7 @@ $U=\R^2\setminus\{0\}$ 上の $F=\Bigl(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\Big
 $F(t)=\int_0^1\frac{x^t-1}{\log x}\,\dd x$（$t>-1$）について $F'(t)=\frac1{t+1}$ を示し，$F(t)=\log(1+t)$ を導け．
 \end{exercise}
 \begin{solution}
-被積分関数は $x\to0,1$ で連続に拡張でき，$\partial_t\frac{x^t-1}{\log x}=x^t$．$t\ge t_0>-1$ で $|x^t|\le x^{t_0}$（可積分）なので定理~\ref{thm:03-leibniz-improper} の議論（$x\to0$ の広義積分）により $F'(t)=\int_0^1x^t\,\dd x=\frac1{t+1}$．$F(0)=0$．
+被積分関数は $x\to1$ で $t$ に連続に拡張できる．$x\to+0$ では，$t\ge0$ ならば $0$ に収束するが，$-1<t<0$ ならば発散する．そこで $-1<t_0\le t$ とすると，$x\in(0,\frac12]$ で $\bigl|\frac{x^t-1}{\log x}\bigr|\le\frac{x^{t_0}+1}{\log2}$（可積分）であり，$\partial_t\frac{x^t-1}{\log x}=x^t$, $|x^t|\le x^{t_0}$（可積分）なので，定理~\ref{thm:03-leibniz-improper} の議論（$x\to0$ の広義積分）により $F'(t)=\int_0^1x^t\,\dd x=\frac1{t+1}$．$F(0)=0$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s5-helix}

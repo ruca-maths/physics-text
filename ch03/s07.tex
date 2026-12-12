@@ -13,7 +13,7 @@ $T\in\GL(n,\R)$, $b\in\R^n$, $f\in C_c(\R^n)$ について
 \[
 \int_{\R^n}f(y)\,\dd y=|\det T|\int_{\R^n}f(Tx+b)\,\dd x .
 \]
-特に Jordan 可測集合 $E$ について $T(E)+b$ は Jordan 可測で $|T(E)+b|=|\det T|\,|E|$．
+Jordan 可測集合の像の体積については系~\ref{cor:03-linear-jordan} で述べる．
 \end{theorem}
 \begin{proof}
 \emph{平行移動.} Fubini の定理で 1 変数ずつ積分し，1 変数の積分の平行移動不変性（置換積分）を用いる．以下 $b=0$ とする．
@@ -21,7 +21,6 @@ $T\in\GL(n,\R)$, $b\in\R^n$, $f\in C_c(\R^n)$ について
 (a) 二つの座標の入れ替え：Fubini の定理で積分の順序を交換する．$|\det|=1$．
 (b) 一つの座標の $c\ne0$ 倍：その座標について最初に積分し，1 変数の置換積分 $\int f(\dots,cx_j,\dots)\,\dd x_j=|c|^{-1}\int f(\dots,y_j,\dots)\,\dd y_j$．
 (c) $x_i\mapsto x_i+ax_j$（$i\ne j$）：$x_i$ について最初に積分し平行移動不変性を用いる．$\det=1$．
-\emph{後半.} $T(E)$ の境界は $T(\partial E)$ で，測度零集合の線形像は測度零（矩形 $R$ の像は体積 $\le\norm T^n(\sqrt n)^n|R|$ 程度の矩形に含まれる）．$\1_E$ を連続関数で上下から近似する議論（次の定理~\ref{thm:03-cov-jordan} の証明と同じ）で前半に帰着する．
 \end{proof}
 
 \subsection{1 の分割}
@@ -87,22 +86,29 @@ $\Phi\colon U\to V$ を $C^1$ 微分同相，$E\subset U$ を Jordan 可測で $
 \]
 \end{theorem}
 \begin{proof}
-$\partial\Phi(E)=\Phi(\partial E)$（$\Phi$ は同相）は補題~\ref{lem:03-null-image} により測度零なので $\Phi(E)$ は Jordan 可測．$f=f^+-f^-$（$f^\pm=\max\{\pm f,0\}$ は連続）と分けて，$f\ge0$ と仮定してよい．
+$E=\emptyset$ ならば両辺は $0$ なので，$E\ne\emptyset$ とする．$\partial\Phi(E)=\Phi(\partial E)$（$\Phi$ は $U$ から $V$ への同相写像で $\bar E\subset U$）は補題~\ref{lem:03-null-image} により測度零なので $\Phi(E)$ は Jordan 可測．$f=f^+-f^-$（$f^\pm=\max\{\pm f,0\}$ は連続）と分けて，$f\ge0$ と仮定してよい．
 $\delta>0$ について
 \[
 \chi_\delta(x)\defeq\max\{0,1-d(x,\bar E)/\delta\},\qquad\psi_\delta(x)\defeq\min\{1,d(x,\R^n\setminus E^\circ)/\delta\}
 \]
-とおくと，連続で $0\le\psi_\delta\le\1_{E^\circ}\le\1_E\le\1_{\bar E}\le\chi_\delta\le1$，$\chi_\delta-\psi_\delta$ の台は $\partial E$ の閉 $\delta$-近傍 $N_\delta$ に含まれ，$\delta$ が小さければ $\operatorname{supp}\chi_\delta\subset U$．$\partial E$ を総体積 $<\varepsilon$ の有限個の開矩形で覆うと，その和は $\partial E$ を含む開集合なので $\delta$ が小さければ $N_\delta$ を含み（命題~\ref{prop:03-distance}），$\int(\chi_\delta-\psi_\delta)\le\varepsilon$．$F\defeq(f\circ\Phi)|\det D\Phi|$ とおくと
+とおく（$E^\circ=\emptyset$ のときは $\psi_\delta=0$ とする）と，連続で $0\le\psi_\delta\le\1_{E^\circ}\le\1_E\le\1_{\bar E}\le\chi_\delta\le1$，$\chi_\delta-\psi_\delta$ の台は $\partial E$ の閉 $\delta$-近傍 $N_\delta$ に含まれ，$\delta\le\delta_0$ が小さければ $\operatorname{supp}\chi_\delta\subset U$ で，$N_\delta\subset N_{\delta_0}$ は $U$ のコンパクト部分集合である．$\partial E$ を総体積 $<\varepsilon$ の有限個の開矩形で覆うと，その和は $\partial E$ を含む開集合なので $\delta$ が小さければ $N_\delta$ を含み（命題~\ref{prop:03-distance}），$\int(\chi_\delta-\psi_\delta)\le\varepsilon$．$F\defeq(f\circ\Phi)|\det D\Phi|$ とおくと
 \[
-\int F\psi_\delta\le\int_EF\le\int F\chi_\delta,\qquad\int F(\chi_\delta-\psi_\delta)\le\varepsilon\max_{N_\delta}F .
+\int F\psi_\delta\le\int_EF\le\int F\chi_\delta,\qquad\int F(\chi_\delta-\psi_\delta)\le\varepsilon\max_{N_\delta}F\le\varepsilon\max_{N_{\delta_0}}F .
 \]
-一方，定理~\ref{thm:03-cov} を $f\cdot(\chi_\delta\circ\Phi^{-1})$ と $f\cdot(\psi_\delta\circ\Phi^{-1})$ に適用すると，$\int F\chi_\delta=\int f\cdot(\chi_\delta\circ\Phi^{-1})\ge\int_{\Phi(E)}f$，$\int F\psi_\delta\le\int_{\Phi(E)}f$（$\chi_\delta\circ\Phi^{-1}\ge\1_{\Phi(E)}\ge\psi_\delta\circ\Phi^{-1}$）．よって両辺の差は $\varepsilon\max F$ 以下で，$\varepsilon\to0$．
+一方，定理~\ref{thm:03-cov} を $f\cdot(\chi_\delta\circ\Phi^{-1})$ と $f\cdot(\psi_\delta\circ\Phi^{-1})$ に適用すると，$\int F\chi_\delta=\int f\cdot(\chi_\delta\circ\Phi^{-1})\ge\int_{\Phi(E)}f$，$\int F\psi_\delta\le\int_{\Phi(E)}f$（$\chi_\delta\circ\Phi^{-1}\ge\1_{\Phi(E)}\ge\psi_\delta\circ\Phi^{-1}$）．よって両辺の差は $\varepsilon\max_{N_{\delta_0}}F$ 以下で（$\delta_0$ は $\varepsilon$ によらない），$\varepsilon\to0$．
+\end{proof}
+
+\begin{corollary}\label{cor:03-linear-jordan}
+$T\in\GL(n,\R)$, $b\in\R^n$ とする．Jordan 可測集合 $E$ について $T(E)+b$ は Jordan 可測で $|T(E)+b|=|\det T|\,|E|$．
+\end{corollary}
+\begin{proof}
+$E$ は有界なので $\bar E$ はコンパクトである．定理~\ref{thm:03-cov-jordan} を $U=V=\R^n$, $\Phi(x)=Tx+b$, $f=1$ に適用する（$\det D\Phi=\det T$）．
 \end{proof}
 
 \subsection{例：極座標と Gauss 積分}
 
 \begin{example}[極座標]\label{ex:03-polar}
-$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2\setminus\{(x,0)\st x\ge0\}$ への $C^\infty$ 微分同相で $\det D\Phi=r$．$0<\varepsilon<R$, $0<\eta<\pi$ について $E=[\varepsilon,R]\times[\eta,2\pi-\eta]$ に定理~\ref{thm:03-cov-jordan} を適用し，$\varepsilon,\eta\to0$ とすると（円板 $D_R$ と $\Phi(E)$ の差の体積 $\to0$），$D_R$ 上の連続関数 $f$ について
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2\setminus\{(x,0)\st x\ge0\}$ への $C^\infty$ 微分同相で $\det D\Phi=r$．$0<\varepsilon<R$, $0<\eta<\pi$ と $D_R$ 上の連続関数 $f$ について，$\varepsilon<R/2$ として $E=[\varepsilon,R-\varepsilon]\times[\eta,2\pi-\eta]$ に，開円板から半直線を除いた開集合 $V=D_R^\circ\setminus\{(x,0)\st x\ge0\}$ 上で定理~\ref{thm:03-cov-jordan} を適用し，$\varepsilon,\eta\to0$ とすると（$D_R$ と $\Phi(E)$ の差の体積 $\to0$ で，$f$ は $D_R$ 上有界）
 \[
 \int_{D_R}f=\int_0^R\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,r\,\dd\theta\,\dd r .
 \]
@@ -122,7 +128,7 @@ $R\to\infty$ で $I(R)^2\to\pi$．$n$ 次元は Fubini の定理で $I(R)^n\to\p
 \end{proof}
 
 \begin{example}[球座標]
-$\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ について $\det D\Phi=r^2\sin\theta$（演習~\ref{ex:03-s7-spherical}）．$(0,\infty)\times(0,\pi)\times(0,2\pi)$ 上で微分同相（像は $\R^3$ から半平面 $\{y=0,x\ge0\}$ を除いた集合）であり，例~\ref{ex:03-polar} と同様に球 $B_R$ 上の連続関数 $f$ について
+$\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ について $\det D\Phi=r^2\sin\theta$（演習~\ref{ex:03-s7-spherical}）．$(0,\infty)\times(0,\pi)\times(0,2\pi)$ 上で微分同相（像は $\R^3$ から半平面 $\{y=0,x\ge0\}$ を除いた集合）であり，例~\ref{ex:03-polar} と同様に（$r\in[\varepsilon,R-\varepsilon]$ に制限して開集合上で定理を適用し極限をとる）球 $B_R$ 上の連続関数 $f$ について
 \[
 \int_{B_R}f=\int_0^R\int_0^\pi\int_0^{2\pi}f(\Phi(r,\theta,\phi))\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r .
 \]
