@@ -1,0 +1,41 @@
+\section{Peierls の議論}\label{sec:51-2}
+
+$\Lambda_n\defeq\{-n,\dots,n\}^d$ とし，最近接相互作用 $J>0$，外場 $0$ の Ising 模型の $+$ 境界条件の有限体積 Gibbs 分布を $\mu_n^+$（$\Lambda_n$ の外を $+1$ に固定した $\gamma_{\Lambda_n}(\cdot)(+)$，ch50 定義~\ref{def:50-specification}）と書く．$-$ 境界条件も同様．
+
+\begin{definition}[輪郭]\label{def:51-contour}
+$d=2$ とする．配置 $\sigma$（$\Lambda_n$ の外で $+1$）について，異なるスピンをもつ最近接対 $\{x,y\}$ ごとに，その辺に直交する双対格子 $(\Z+\frac12)^2$ の単位辺を描く．各双対頂点に接続するこれらの辺の数は偶数（$0,2,4$）であり，描いた辺の集合は閉曲線の和に分解される（次数 $4$ の頂点では一定の規則で分ける）．その連結成分を $\sigma$ の\textbf{輪郭}といい，長さ $|\gamma|$ は辺の数である．
+\end{definition}
+
+\begin{lemma}[輪郭の確率]\label{lem:51-contour-probability}
+双対格子の閉曲線 $\gamma$ について $\mu_n^+(\gamma\text{ は }\sigma\text{ の輪郭})\le e^{-2\beta J|\gamma|}$．
+\end{lemma}
+\begin{proof}
+$\gamma$ を輪郭にもつ配置の集合を $E_\gamma$ とする．$\sigma\in E_\gamma$ について，$\gamma$ の内部のスピンをすべて反転した配置を $\sigma^*$ とする．$\gamma$ を横切る対は異符号から同符号に変わり，それ以外の対の符号関係は変わらないので，Hamiltonian $H=-J\sum\sigma_x\sigma_y$ は $H(\sigma^*)=H(\sigma)-2J|\gamma|$．$\sigma\mapsto\sigma^*$ は $E_\gamma$ 上で単射（$\gamma$ がわかれば逆写像が定まる）．よって
+\[
+\mu_n^+(E_\gamma)=\frac{\sum_{\sigma\in E_\gamma}e^{-\beta H(\sigma)}}{Z}=e^{-2\beta J|\gamma|}\frac{\sum_{\sigma\in E_\gamma}e^{-\beta H(\sigma^*)}}{Z}\le e^{-2\beta J|\gamma|}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[輪郭の数え上げ]\label{lem:51-counting}
+原点を囲む長さ $\ell$ の双対格子の閉曲線の数は $\ell\cdot3^{\ell-1}$ 以下である．
+\end{lemma}
+\begin{proof}
+原点を囲む閉曲線は正の $x_1$ 軸と交わり，交点の座標は $\ell/2$ 以下である（曲線の長さが $\ell$ なので）．よって曲線は $\ell/2$ 個以下の双対辺のいずれかを含み，そこから出発して各段階で高々 $3$ 通り（後戻りしない）の選び方で $\ell-1$ 本の辺を選ぶ．出発辺の選び方と合わせて $\frac\ell2\cdot2\cdot3^{\ell-1}$（向き 2 通り）以下．
+\end{proof}
+
+\begin{theorem}[Peierls の定理]\label{thm:51-peierls}
+$d\ge2$ の最近接強磁性 Ising 模型（外場 $0$）について，$\beta_0<\infty$ があって $\beta>\beta_0$ ならば，すべての $n$ で $\mu_n^+(\sigma_0)\ge\frac12$ である．したがって $\mu_n^+$ の弱極限の一つ $\mu^+$ と $\mu_n^-$ の弱極限の一つ $\mu^-$ はともに Gibbs 測度で（ch50 定理~\ref{thm:50-existence}），$\mu^+(\sigma_0)\ge\frac12$，$\mu^-(\sigma_0)\le-\frac12$ なので $\mu^+\ne\mu^-$：$|\mathcal G(\beta\Phi)|\ge2$．
+\end{theorem}
+\begin{proof}
+\emph{$d=2$.} $\sigma_0=-1$ ならば，原点を囲む輪郭が存在する（原点を含む $-$ スピンの連結成分の外側の境界；$+$ 境界条件なのでこの成分は有界）．補題~\ref{lem:51-contour-probability}, \ref{lem:51-counting} から
+\[
+\mu_n^+(\sigma_0=-1)\le\sum_{\ell\ge4}\ell\,3^{\ell-1}e^{-2\beta J\ell}\eqqcolon\delta(\beta),
+\]
+右辺は $3e^{-2\beta J}<1$ で収束し，$\beta\to\infty$ で $0$ に収束する．$\delta(\beta)\le\frac14$ となる $\beta_0$ をとれば $\mu_n^+(\sigma_0)=1-2\mu_n^+(\sigma_0=-1)\ge\frac12$．
+\emph{$d\ge3$.} $+$ 境界条件は，$\Lambda_n$ 上の自由境界条件の模型に，境界の各サイト $x$ へ外場 $h_x=\beta J\cdot\#\{y\notin\Lambda_n\st|x-y|=1\}\ge0$ を加えたものと同じである．Griffiths 不等式（定理~\ref{thm:51-griffiths}）から $\mu_n^+(\sigma_0)$ は各結合定数 $J_{xy}$ と各外場 $h_x$ について単調増加である．平面 $P\defeq\{x_3=\cdots=x_d=0\}$ に含まれない対の結合と，$P$ の外の隣接サイトから来る外場を $0$ に下げると，$P\cap\Lambda_n$ 上の 2 次元の $+$ 境界条件の模型と，他のサイトの（原点と独立な）模型に分かれる．よって $\mu_n^+(\sigma_0)\ge\mu_{n,d=2}^+(\sigma_0)\ge\frac12$．
+最後に，スピン反転の対称性から $\mu_n^-(\sigma_0)=-\mu_n^+(\sigma_0)$．$\sigma_0$ は連続関数なので弱極限で不等式が保たれる．
+\end{proof}
+
+\begin{remark}
+1 次元では相転移は起こらない（ch50 演習~\ref{ex:50-end-transfer}）．輪郭の長さが一定（2 点）のため，エネルギーの損失 $2\beta J$ がエントロピーの利得（輪郭の位置の数 $\sim n$）に打ち勝てないからである．Peierls の議論は「エネルギー対エントロピー」の釣り合いを定量化したものである．
+\end{remark}

@@ -1,0 +1,36 @@
+\section{Gibbs 測度の存在と極値 Gibbs 測度}\label{sec:50-5}
+
+\begin{theorem}[Gibbs 測度の存在]\label{thm:50-existence}
+$\Phi\in\mathcal B$, $\beta>0$ について $\mathcal G(\beta\Phi)$ は空でない．より詳しく，任意の $\tau\in\Omega$ と立方体の列 $C_n$ について，確率測度 $\gamma_{C_n}(\cdot)(\tau)$ の弱収束する部分列の極限はすべて Gibbs 測度である．
+\end{theorem}
+\begin{proof}
+$\Omega$ はコンパクト距離空間なので，その上の確率測度の空間は弱位相（$\mu\mapsto\int f\dd\mu$，$f\in C(\Omega)$ の連続性）でコンパクトかつ距離付け可能である（Riesz--Markov--角谷の定理 ch08 定理~\ref{thm:08-riesz-markov} により確率測度は $C(\Omega)^*$ の単位球の閉部分集合と同一視され，Banach--Alaoglu の定理 ch09 定理~\ref{thm:09-banach-alaoglu} と $C(\Omega)$ の可分性による）．よって $\mu_n\defeq\gamma_{C_n}(\cdot)(\tau)$ は弱収束する部分列 $\mu_{n_k}\to\mu$ をもつ．有限集合 $\Lambda$ と $f\in C(\Omega)$ を固定する．$n$ が大きければ $\Lambda\subset C_n$ で，整合性（補題~\ref{lem:50-consistency}(1)）から $\mu_n(\gamma_\Lambda f)=\gamma_{C_n}(\gamma_\Lambda f)(\tau)=\gamma_{C_n}f(\tau)=\mu_n(f)$．$\gamma_\Lambda f$ は連続（補題~\ref{lem:50-consistency}(2)）なので，極限で $\mu(\gamma_\Lambda f)=\mu(f)$．連続関数は有界可測関数を（$L^1(\mu)$ と $L^1(\mu\gamma_\Lambda)$ で同時に）近似するので，$\mu\gamma_\Lambda=\mu$ がすべての有界可測関数について成り立つ（両辺は $\Omega$ 上の確率測度で，連続関数上で一致すれば等しい）．
+\end{proof}
+
+\begin{proposition}[凸性と閉性]\label{prop:50-convex}
+$\mathcal G(\beta\Phi)$ は凸で弱閉（したがってコンパクト）な集合である．
+\end{proposition}
+\begin{proof}
+凸性：DLR 条件 $\mu\gamma_\Lambda=\mu$ は $\mu$ について線形．閉性：$\mu_k\to\mu$（弱），$\mu_k\in\mathcal G$ ならば，$f\in C(\Omega)$ について $\mu(\gamma_\Lambda f)=\lim\mu_k(\gamma_\Lambda f)=\lim\mu_k(f)=\mu(f)$（$\gamma_\Lambda f$ の連続性）．
+\end{proof}
+
+\begin{definition}[尾部 $\sigma$ 代数]
+$\mathcal T\defeq\bigcap_{\Lambda\Subset\Z^d}\mathcal F_{\Lambda^c}$ を\textbf{尾部 $\sigma$ 代数}という（有限個のサイトの変更に影響されない事象，例えば「磁化の平均が正」）．$\mu$ が\textbf{尾部自明}であるとは，すべての $A\in\mathcal T$ について $\mu(A)\in\{0,1\}$ となることをいう．
+\end{definition}
+
+\begin{theorem}[極値 Gibbs 測度の特徴づけ]\label{thm:50-extremal}
+$\mu\in\mathcal G(\beta\Phi)$ が $\mathcal G(\beta\Phi)$ の極値点であることと，$\mu$ が尾部自明であることは同値である．
+\end{theorem}
+\begin{proof}
+\emph{極値 $\Rightarrow$ 尾部自明.} $A\in\mathcal T$ で $0<\mu(A)<1$ とする．$\mu_A\defeq\mu(\cdot\mid A)$ は Gibbs 測度である：$\mathbf 1_A$ はすべての $\Lambda$ について $\mathcal F_{\Lambda^c}$-可測なので，$\int\gamma_\Lambda f\,\mathbf 1_A\dd\mu=\int\gamma_\Lambda(f\mathbf 1_A)\dd\mu=\int f\mathbf 1_A\dd\mu$．同様に $\mu_{A^c}$ も Gibbs 測度で，$\mu=\mu(A)\mu_A+\mu(A^c)\mu_{A^c}$，$\mu_A\ne\mu_{A^c}$（$\mu_A(A)=1\ne0=\mu_{A^c}(A)$）．よって $\mu$ は極値でない．
+\emph{尾部自明 $\Rightarrow$ 極値.} $\mu=t\mu_1+(1-t)\mu_2$（$0<t<1$, $\mu_i\in\mathcal G$）とする．$\mu_1\le t^{-1}\mu$ なので $\mu_1\ll\mu$，$h\defeq\dd\mu_1/\dd\mu$ とおく．有限集合 $\Lambda$ を固定し，$h_\Lambda\defeq\mathbb E_\mu[h\mid\mathcal F_{\Lambda^c}]$ とする．$B\in\mathcal F$, $C\in\mathcal F_{\Lambda^c}$ について，$\mu_1$ と $\mu$ がともに DLR 条件を満たすことから
+\begin{align*}
+\mu_1(B\cap C)&=\int_C\gamma_\Lambda\mathbf 1_B\,\dd\mu_1=\int\mathbf 1_C(\gamma_\Lambda\mathbf 1_B)h\,\dd\mu\\
+&=\int\mathbf 1_C(\gamma_\Lambda\mathbf 1_B)h_\Lambda\,\dd\mu=\int\mathbf 1_C\mathbf 1_Bh_\Lambda\,\dd\mu
+\end{align*}
+（第 3 の等号は $\mathbf 1_C\gamma_\Lambda\mathbf 1_B$ が $\mathcal F_{\Lambda^c}$-可測であることによる；第 4 の等号は $h_\Lambda\mathbf 1_C$ が $\mathcal F_{\Lambda^c}$-可測で $\gamma_\Lambda\mathbf 1_B=\mathbb E_\mu[\mathbf 1_B\mid\mathcal F_{\Lambda^c}]$ であることによる）．$C=\Omega$ とすると $\mu_1=h_\Lambda\mu$，したがって $h=h_\Lambda$ $\mu$-a.e．よって $h$ はすべての $\Lambda$ について $\mathcal F_{\Lambda^c}$-可測な関数と a.e.\ で一致し，$\Lambda_n\uparrow\Z^d$ について $\tilde h\defeq\limsup_nh_{\Lambda_n}$ は $\mathcal T$-可測で $h=\tilde h$ a.e.（$\mathcal F_{\Lambda_m^c}\supset\mathcal F_{\Lambda_n^c}$，$n\ge m$）．尾部自明性から $\tilde h$ は a.e.\ 定数で，$\int h\dd\mu=1$ から $h=1$，$\mu_1=\mu$．同様に $\mu_2=\mu$．
+\end{proof}
+
+\begin{theorem}[極値分解]\label{thm:50-decomposition}
+\RLabel{引用}\cite{T06}．任意の $\mu\in\mathcal G(\beta\Phi)$ は極値 Gibbs 測度の上の確率測度 $w_\mu$ により $\mu=\int\nu\,w_\mu(\dd\nu)$ と一意的に分解され（$\mathcal G$ は Choquet 単体），異なる極値 Gibbs 測度は互いに特異である．さらに極値 Gibbs 測度 $\nu$ について，$\nu$-a.e.\ の $\tau$ で $\gamma_{\Lambda_n}(\cdot)(\tau)\to\nu$（弱）となる．
+\end{theorem}

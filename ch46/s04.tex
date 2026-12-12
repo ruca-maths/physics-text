@@ -1,0 +1,62 @@
+\section{エントロピーの存在と一意性}\label{sec:46-4}
+
+$\Gamma_{01}\defeq\{X\in\Gamma\st X_0\prec X\prec X_1\}$ とおく．
+
+\begin{definition}[正準エントロピー]\label{def:46-canonical-entropy}
+$X\in\Gamma_{01}$ について
+\[
+S(X)\defeq\sup\{\lambda\in[0,1]\st Z(\lambda)\prec X\}
+\]
+とする（$Z(0)=X_0\prec X$ なので集合は空でない）．
+\end{definition}
+
+\begin{lemma}[上限の達成]\label{lem:46-sup-attained}
+CH のもとで，$X\in\Gamma_{01}$ について $X\stackrel{A}{\sim}Z(S(X))$．
+\end{lemma}
+\begin{proof}
+$\lambda^*\defeq S(X)$ とする．
+\emph{$Z(\lambda^*)\prec X$.} $\lambda^*=0$ ならば明らか．$\lambda^*>0$ ならば $\lambda_n\uparrow\lambda^*$ で $Z(\lambda_n)\prec X$ となる列があり（補題~\ref{lem:46-reference-order} から集合は区間），$\delta_n\defeq\lambda^*-\lambda_n$ とおくと
+\[
+(Z(\lambda^*),\delta_nX_0)\stackrel{A}{\sim}((1-\lambda_n)X_0,\lambda_nX_1,\delta_nX_1)\prec(X,\delta_nX_1)
+\]
+（左の同値は補題~\ref{lem:46-splitting} による $(1-\lambda^*)X_0$ と $\delta_nX_0$ の再結合，$\lambda^*X_1$ の $\lambda_nX_1$ と $\delta_nX_1$ への分割）．(A6)（$Z_0=X_0$, $Z_1=X_1$, $\epsilon_n=\delta_n$；$\delta_n=0$ となる $n$ があれば直接）から $Z(\lambda^*)\prec X$．
+\emph{$X\prec Z(\lambda^*)$.} $\lambda^*=1$ ならば $X\prec X_1$ から明らか．$\lambda^*<1$ ならば，$\lambda\in(\lambda^*,1]$ について $Z(\lambda)\not\prec X$．(A5) から $X\stackrel{A}{\sim}((1-\lambda)X,\lambda X)$ は $Z(\lambda)$ と同じ多重縮尺コピー $\Gamma^{(1-\lambda)}\times\Gamma^{(\lambda)}$ の元と断熱的に同値なので，CH から $X\prec Z(\lambda)$．$\lambda_n\downarrow\lambda^*$ について，上と同様に $(X,\delta_nX_0)\prec(Z(\lambda_n),\delta_nX_0)\stackrel{A}{\sim}(Z(\lambda^*),\delta_nX_1)$（$\delta_n=\lambda_n-\lambda^*$）なので，(A6) から $X\prec Z(\lambda^*)$．
+\end{proof}
+
+\begin{theorem}[エントロピーの存在]\label{thm:46-entropy}
+公理 A1--A6 と CH のもとで，定義~\ref{def:46-canonical-entropy} の $S$ は $\Gamma_{01}$ 上で単調性を満たす：$X,Y\in\Gamma_{01}$ について $X\prec Y\iff S(X)\le S(Y)$．さらに，$\Gamma$ の多重縮尺コピーの状態 $(t_1Y_1,\dots,t_kY_k)$（$Y_i\in\Gamma_{01}$）について
+\[
+S(t_1Y_1,\dots,t_kY_k)\defeq\sum_it_iS(Y_i)
+\]
+と定めると，総量 $\sum t_i$ の等しい多重縮尺コピーの状態の間で単調性が成り立ち，$S$ は加法的かつ示量的である．
+\end{theorem}
+\begin{proof}
+前半：補題~\ref{lem:46-sup-attained} から $X\stackrel{A}{\sim}Z(S(X))$, $Y\stackrel{A}{\sim}Z(S(Y))$．(A2) から $X\prec Y\iff Z(S(X))\prec Z(S(Y))$ で，補題~\ref{lem:46-reference-order} から $\iff S(X)\le S(Y)$．
+後半：$T\defeq\sum_it_i$，$\sigma\defeq\frac1T\sum_it_iS(Y_i)$ とおく．補題~\ref{lem:46-sup-attained} と (A3)(A4) から
+\[
+(t_1Y_1,\dots,t_kY_k)\stackrel{A}{\sim}\bigl(t_1Z(S(Y_1)),\dots,t_kZ(S(Y_k))\bigr)\stackrel{A}{\sim}\bigl(T(1-\sigma)X_0,T\sigma X_1\bigr)=T\,Z(\sigma)
+\]
+（各 $t_iZ(S(Y_i))=(t_i(1-S(Y_i))X_0,t_iS(Y_i)X_1)$ の $X_0$ の部分と $X_1$ の部分を補題~\ref{lem:46-splitting} で再結合する）．総量 $T$ の二つの状態はそれぞれ $TZ(\sigma)$, $TZ(\sigma')$ と同値で，(A4) と補題~\ref{lem:46-reference-order} から $TZ(\sigma)\prec TZ(\sigma')\iff\sigma\le\sigma'\iff T\sigma\le T\sigma'$．加法性と示量性は定義から．
+\end{proof}
+
+\begin{remark}[$\Gamma_{01}$ の外への拡張]
+$X\notin\Gamma_{01}$（例えば $X\prec\prec X_0$）についても，「$Z(\lambda)\prec X$」を $\lambda>1$ では $\lambda X_1\prec(X,(\lambda-1)X_0)$，$\lambda<0$ では $(1-\lambda)X_0\prec(X,|\lambda|X_1)$ と解釈すれば，同じ定義・同じ証明（消去律の繰り返し）で $\Gamma$ 全体のエントロピーが得られる（\RLabel{引用}\cite{T01} §II.E）．
+\end{remark}
+
+\begin{theorem}[エントロピーの一意性]\label{thm:46-uniqueness}
+$S'$ を $\Gamma$ とその多重縮尺コピー上のエントロピー（定義~\ref{def:46-entropy-principle}）とすると，$a\defeq S'(X_1)-S'(X_0)>0$，$B\defeq S'(X_0)$ について $S'=aS+B$（$\Gamma_{01}$ 上）．すなわちエントロピーは正のアフィン変換を除いて一意である．
+\end{theorem}
+\begin{proof}
+$X\in\Gamma_{01}$ について $X\stackrel{A}{\sim}Z(S(X))$（補題~\ref{lem:46-sup-attained}）なので，$S'$ の単調性（両方向）から $S'(X)=S'(Z(S(X)))$．加法性と示量性から $S'(Z(\lambda))=(1-\lambda)S'(X_0)+\lambda S'(X_1)=B+a\lambda$．$X_0\prec\prec X_1$ と単調性から $a>0$．
+\end{proof}
+
+\begin{axiom}[凸性]\label{ax:46-convexity}
+（A7）状態空間 $\Gamma$ が線形空間の凸部分集合で，縮尺がスカラー倍で与えられるとき，$X,Y\in\Gamma$, $0<t<1$ について $(tX,(1-t)Y)\prec tX+(1-t)Y$．
+\end{axiom}
+
+\begin{theorem}[エントロピーの凹性]\label{thm:46-concavity}
+A1--A7 と CH のもとで，$S$ は $\Gamma$ 上の凹関数である．
+\end{theorem}
+\begin{proof}
+(A7) と単調性・加法性・示量性から $S(tX+(1-t)Y)\ge S((tX,(1-t)Y))=tS(X)+(1-t)S(Y)$．
+\end{proof}

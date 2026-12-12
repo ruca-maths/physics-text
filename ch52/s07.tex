@@ -1,0 +1,39 @@
+\section{エントロピー生成とゆらぎの関係}\label{sec:52-7}
+
+本節では有限次元の系 S と熱浴 R（逆温度 $\beta>0$，Hamiltonian $H_R$）を考える．初期状態を $\rho_S\otimes\rho_\beta^R$（$\rho_\beta^R\defeq e^{-\beta H_R}/Z_R$），全体の時間発展をユニタリ $U$ とし，$\rho'\defeq U(\rho_S\otimes\rho_\beta^R)U^*$，その部分トレースを $\rho_S'\defeq\Tr_R\rho'$, $\rho_R'\defeq\Tr_S\rho'$ とする．
+
+\begin{definition}[エントロピー生成]\label{def:52-entropy-production}
+$\Delta S_S\defeq S(\rho_S')-S(\rho_S)$，熱浴に流れた熱 $Q\defeq\Tr(\rho_R'H_R)-\Tr(\rho_\beta^RH_R)$ について，$\Sigma\defeq\Delta S_S+\beta Q$ を\textbf{エントロピー生成}という．
+\end{definition}
+
+\begin{theorem}[エントロピー生成の非負性（Clausius の不等式）]\label{thm:52-clausius}
+\[
+\Sigma=S\bigl(\rho'\,\big\|\,\rho_S'\otimes\rho_\beta^R\bigr)\ge0 .
+\]
+\end{theorem}
+\begin{proof}
+$\log(\rho_S'\otimes\rho_\beta^R)=\log\rho_S'\otimes\mathbf 1+\mathbf 1\otimes\log\rho_\beta^R$（可換な作用素の和の関数計算；$\rho_S'$ が可逆でない場合は核の上で $\rho'$ も $0$ であることに注意し，台に制限する）なので
+\begin{align*}
+S(\rho'\,\|\,\rho_S'\otimes\rho_\beta^R)&=-S(\rho')-\Tr(\rho_S'\log\rho_S')-\Tr(\rho_R'\log\rho_\beta^R)\\
+&=-S(\rho')+S(\rho_S')+\beta\Tr(\rho_R'H_R)+\log Z_R .
+\end{align*}
+ユニタリ不変性と直積のエントロピーの加法性（固有値が積になる）から $S(\rho')=S(\rho_S)+S(\rho_\beta^R)$，また $S(\rho_\beta^R)=\beta\Tr(\rho_\beta^RH_R)+\log Z_R$．代入すると右辺 $=\Delta S_S+\beta Q=\Sigma$．非負性は定理~\ref{thm:52-relative-entropy}．
+\end{proof}
+
+\begin{theorem}[Jarzynski 等式（2 回測定による定式化）]\label{thm:52-jarzynski}
+有限次元の系の Hamiltonian を時刻 $0$ で $H_0=\sum_nE_n^0\ket n\bra n$，時刻 $\tau$ で $H_1=\sum_mE_m^1\ket{m'}\bra{m'}$ とし，その間の時間発展をユニタリ $U$ とする．初期状態を Gibbs 状態 $e^{-\beta H_0}/Z_0$ とし，時刻 $0$ と $\tau$ にエネルギーを測定して得られる仕事 $W\defeq E_m^1-E_n^0$ の確率分布を $p(n,m)\defeq\frac{e^{-\beta E_n^0}}{Z_0}|\langle m'|U|n\rangle|^2$ とすると，
+\[
+\bigl\langle e^{-\beta W}\bigr\rangle=\frac{Z_1}{Z_0}=e^{-\beta\Delta F},\qquad\langle W\rangle\ge\Delta F
+\]
+（$\Delta F\defeq-\beta^{-1}\log(Z_1/Z_0)$ は自由エネルギーの差）．
+\end{theorem}
+\begin{proof}
+\[
+\sum_{n,m}p(n,m)e^{-\beta(E_m^1-E_n^0)}=\frac1{Z_0}\sum_me^{-\beta E_m^1}\sum_n|\langle m'|U|n\rangle|^2=\frac1{Z_0}\sum_me^{-\beta E_m^1}=\frac{Z_1}{Z_0}
+\]
+（$\sum_n|\langle m'|U|n\rangle|^2=\|U^*\ket{m'}\|^2=1$）．Jensen の不等式 $e^{-\beta\langle W\rangle}\le\langle e^{-\beta W}\rangle$ から第 2 式．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:52-jarzynski} は，非平衡過程の仕事のゆらぎから平衡の自由エネルギー差が厳密に得られることを示す．第二法則 $\langle W\rangle\ge\Delta F$ は平均についての主張であり，個々の実現では $W<\Delta F$ も起こりうる（確率は $\mathbb P(W\le\Delta F-a)\le e^{-\beta a}$，Markov の不等式から）．より詳しいゆらぎの定理（Crooks の関係，定常状態のゆらぎの定理）と無限系での定式化は \cite{T07} 参照（\RLabel{引用}）．
+\end{remark}

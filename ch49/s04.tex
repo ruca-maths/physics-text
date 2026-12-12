@@ -1,0 +1,45 @@
+\section{Varadhan の補題と縮約原理}\label{sec:49-4}
+
+\begin{lemma}[傾けた積分の評価]\label{lem:49-tilted-bounds}
+$\mu_n$ がレート関数 $I$ の LDP を満たし，$\varphi\colon\mathcal X\to\R$ が有界連続であるとする．閉集合 $F$ と開集合 $G$ について
+\[
+\limsup_n\frac1n\log\int_Fe^{n\varphi}\dd\mu_n\le\sup_F(\varphi-I),\qquad\liminf_n\frac1n\log\int_Ge^{n\varphi}\dd\mu_n\ge\sup_G(\varphi-I).
+\]
+\end{lemma}
+\begin{proof}
+上からの評価：$M\defeq\sup|\varphi|$，$\epsilon>0$ とし，$[-M,M]$ を長さ $\epsilon$ の閉区間 $[a_j,a_j+\epsilon]$（$j=1,\dots,J$）で覆う．$F_j\defeq F\cap\varphi^{-1}([a_j,a_j+\epsilon])$ は閉集合で，$\int_Fe^{n\varphi}\dd\mu_n\le\sum_je^{n(a_j+\epsilon)}\mu_n(F_j)$．よって
+\[
+\limsup\frac1n\log\int_Fe^{n\varphi}\le\max_j\bigl(a_j+\epsilon-\inf_{F_j}I\bigr)\le\max_j\sup_{F_j}(\varphi+\epsilon-I)\le\sup_F(\varphi-I)+\epsilon
+\]
+（$F_j$ 上で $\varphi\ge a_j$）．$\epsilon\to0$．
+下からの評価：$x\in G$, $\epsilon>0$ について $G_x\defeq G\cap\{\varphi>\varphi(x)-\epsilon\}$ は $x$ を含む開集合で，$\int_Ge^{n\varphi}\ge e^{n(\varphi(x)-\epsilon)}\mu_n(G_x)$．よって $\liminf\ge\varphi(x)-\epsilon-\inf_{G_x}I\ge\varphi(x)-\epsilon-I(x)$．$x$, $\epsilon$ について上限をとる．
+\end{proof}
+
+\begin{theorem}[Varadhan の補題]\label{thm:49-varadhan}
+$\mu_n$ がレート関数 $I$ の LDP を満たし，$\varphi$ が有界連続ならば
+\[
+\lim_{n\to\infty}\frac1n\log\int_{\mathcal X}e^{n\varphi}\,\dd\mu_n=\sup_{x\in\mathcal X}\bigl(\varphi(x)-I(x)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:49-tilted-bounds} で $F=G=\mathcal X$．
+\end{proof}
+
+\begin{corollary}[傾けた測度の LDP]\label{cor:49-tilted-ldp}
+上の状況で $\nu_n(\dd x)\defeq e^{n\varphi(x)}\mu_n(\dd x)/\int e^{n\varphi}\dd\mu_n$ は，レート関数 $I_\varphi\defeq I-\varphi-\inf(I-\varphi)$ の LDP を満たす．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:49-tilted-bounds} と定理~\ref{thm:49-varadhan} の差をとる．$I_\varphi$ は下半連続で非負．
+\end{proof}
+
+\begin{theorem}[縮約原理]\label{thm:49-contraction}
+$\mu_n$ が良いレート関数 $I$ の LDP を満たし，$f\colon\mathcal X\to\mathcal Y$ が距離空間への連続写像であるとする．このとき像測度 $\mu_n\circ f^{-1}$ は
+\[
+J(y)\defeq\inf\{I(x)\st f(x)=y\}
+\]
+を良いレート関数とする LDP を満たす．
+\end{theorem}
+\begin{proof}
+\emph{良さ.} $\{J\le\alpha\}=f(\{I\le\alpha\})$：$J(y)\le\alpha$ ならば，$f^{-1}(y)\cap\{I\le\alpha+\frac1k\}$ は空でないコンパクト集合の減少列なので共通部分は空でなく，$I(x)\le\alpha$, $f(x)=y$ となる $x$ がある（下限は達成される）．逆の包含は明らか．コンパクト集合の連続像なのでコンパクト．特に $J$ は下半連続（等位集合が閉）．
+\emph{評価.} $F\subset\mathcal Y$ が閉ならば $f^{-1}(F)$ は閉で，$\inf_{f^{-1}(F)}I=\inf_FJ$．開集合も同様．
+\end{proof}

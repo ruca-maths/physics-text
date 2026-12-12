@@ -1,0 +1,32 @@
+\section{大偏差原理とレート関数}\label{sec:49-1}
+
+以下 $\mathcal X$ は距離空間，$\mu_n$ は $\mathcal X$ 上の Borel 確率測度の列とする．
+
+\begin{definition}[レート関数と大偏差原理]\label{def:49-ldp}
+下半連続な関数 $I\colon\mathcal X\to[0,\infty]$ を\textbf{レート関数}といい，すべての $\alpha<\infty$ について等位集合 $\{I\le\alpha\}$ がコンパクトであるものを\textbf{良いレート関数}という．$\mu_n$ が $I$ をレート関数とする\textbf{大偏差原理}（LDP）を満たすとは，すべての閉集合 $F$ と開集合 $G$ について
+\[
+\limsup_{n\to\infty}\frac1n\log\mu_n(F)\le-\inf_FI,\qquad\liminf_{n\to\infty}\frac1n\log\mu_n(G)\ge-\inf_GI
+\]
+が成り立つことをいう（$\inf\emptyset=\infty$）．上の不等式がコンパクト集合 $F$ についてのみ成り立つとき\textbf{弱い LDP} という．
+\end{definition}
+
+\begin{proposition}[レート関数の一意性]\label{prop:49-rate-unique}
+LDP のレート関数は一意である（弱い LDP についても成り立つ，\RLabel{引用}\cite{T03}）．さらに $\mathcal X$ の各点 $x$ について
+\[
+-I(x)=\lim_{\delta\to0}\liminf_{n\to\infty}\frac1n\log\mu_n(B(x,\delta))=\lim_{\delta\to0}\limsup_{n\to\infty}\frac1n\log\mu_n(B(x,\delta)).
+\]
+\end{proposition}
+\begin{proof}
+開球について下からの評価から $\liminf\frac1n\log\mu_n(B(x,\delta))\ge-\inf_{B(x,\delta)}I\ge-I(x)$．閉球について上からの評価から $\limsup\frac1n\log\mu_n(B(x,\delta))\le\limsup\frac1n\log\mu_n(\bar B(x,\delta))\le-\inf_{\bar B(x,\delta)}I$ で，$I$ の下半連続性から $\inf_{\bar B(x,\delta)}I\to I(x)$（$\delta\to0$）．よって二つの極限はともに $-I(x)$ に等しく，$I$ は $\mu_n$ のみから決まる．
+\end{proof}
+
+\begin{definition}[指数的緊密性]
+$\mu_n$ が\textbf{指数的に緊密}であるとは，すべての $\alpha<\infty$ についてコンパクト集合 $K_\alpha$ があって $\limsup\frac1n\log\mu_n(K_\alpha^c)<-\alpha$ となることをいう．
+\end{definition}
+
+\begin{proposition}[弱い LDP と指数的緊密性]\label{prop:49-weak-to-full}
+$\mu_n$ が指数的に緊密で，レート関数 $I$ の弱い LDP を満たすならば，$\mu_n$ は LDP を満たし，$I$ は良いレート関数である．
+\end{proposition}
+\begin{proof}
+閉集合 $F$ について $\mu_n(F)\le\mu_n(F\cap K_\alpha)+\mu_n(K_\alpha^c)$ で，$F\cap K_\alpha$ はコンパクト．$\limsup\frac1n\log(a_n+b_n)=\max(\limsup\frac1n\log a_n,\limsup\frac1n\log b_n)$ から $\limsup\frac1n\log\mu_n(F)\le\max(-\inf_FI,-\alpha)$．$\alpha\to\infty$．良さ：$G=K_\alpha^c$（開）に下からの評価を適用すると $-\inf_{K_\alpha^c}I\le\limsup\frac1n\log\mu_n(K_\alpha^c)<-\alpha$ なので $\{I\le\alpha\}\subset K_\alpha$．$\{I\le\alpha\}$ は閉（下半連続性）なのでコンパクト．
+\end{proof}

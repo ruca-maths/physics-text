@@ -1,0 +1,33 @@
+\section{Gärtner--Ellis の定理}\label{sec:49-3}
+
+\begin{theorem}[Gärtner--Ellis]\label{thm:49-gartner-ellis}
+$Z_n$ を $\R^d$ 値の確率変数の列，$\mu_n$ をその分布とし，すべての $\lambda\in\R^d$ について極限
+\[
+\Lambda(\lambda)\defeq\lim_{n\to\infty}\frac1n\log\mathbb E\,e^{n\langle\lambda,Z_n\rangle}
+\]
+が存在して有限であり，$\Lambda$ が $\R^d$ 上微分可能であるとする．このとき $\mu_n$ は良いレート関数 $\Lambda^*$ をもつ LDP を満たす．
+\end{theorem}
+\begin{proof}
+$\Lambda_n(\lambda)\defeq\log\mathbb E\,e^{n\langle\lambda,Z_n\rangle}$ とおく．$\Lambda$ は凸関数の極限なので凸，$\Lambda(0)=0$．補題~\ref{lem:49-fenchel} が適用できる．
+\emph{1. 指数的緊密性.} 座標 $Z_n^i$ と $t>0$ について Chebyshev の不等式から $\mathbb P(Z_n^i>M)\le e^{-ntM}\mathbb E\,e^{ntZ_n^i}$，よって $\limsup\frac1n\log\mathbb P(Z_n^i>M)\le-tM+\Lambda(te_i)$．$-Z_n^i$ も同様．$M$ を大きくとれば，立方体 $[-M,M]^d$ の補集合の確率は任意の指数で減衰する．
+\emph{2. コンパクト集合の上からの評価.} $K$ をコンパクト，$\epsilon>0$ とする．各 $x\in K$ について $\lambda_x$ を $\langle\lambda_x,x\rangle-\Lambda(\lambda_x)\ge\min(\Lambda^*(x),\epsilon^{-1})-\epsilon$ ととり，$\delta_x>0$ を $\delta_x|\lambda_x|<\epsilon$ ととる．$z\in B(x,\delta_x)$ では $\langle\lambda_x,z\rangle\ge\langle\lambda_x,x\rangle-\epsilon$ なので，Chebyshev の不等式から
+\begin{gather*}
+\mu_n(B(x,\delta_x))\le e^{-n(\langle\lambda_x,x\rangle-\epsilon)}\mathbb E\,e^{n\langle\lambda_x,Z_n\rangle},\\
+\limsup\frac1n\log\mu_n(B(x,\delta_x))\le-\min(\Lambda^*(x),\epsilon^{-1})+2\epsilon .
+\end{gather*}
+$K$ を有限個の球で覆い，$\limsup\frac1n\log\sum_j a_n^{(j)}=\max_j\limsup\frac1n\log a_n^{(j)}$ を用いると $\limsup\frac1n\log\mu_n(K)\le-\min(\inf_K\Lambda^*,\epsilon^{-1})+2\epsilon$．$\epsilon\to0$．1 と命題~\ref{prop:49-weak-to-full} の証明から，閉集合についての上からの評価が従う．
+\emph{3. 露出点での下からの評価.} $y=\nabla\Lambda(\eta)$ とする．\textbf{傾けた測度} $\tilde\mu_n(\dd z)\defeq e^{n\langle\eta,z\rangle-\Lambda_n(\eta)}\mu_n(\dd z)$ は確率測度で，その対数モーメント母関数の極限は
+\[
+\tilde\Lambda(\lambda)=\lim\frac1n\bigl(\Lambda_n(\lambda+\eta)-\Lambda_n(\eta)\bigr)=\Lambda(\lambda+\eta)-\Lambda(\eta)
+\]
+で，微分可能で $\nabla\tilde\Lambda(0)=y$．1, 2 を $\tilde\mu_n$ に適用すると，$\tilde\mu_n$ は良いレート関数 $\tilde\Lambda^*$ の上からの評価を満たす．$\tilde\Lambda^*(z)=0$ は $\lambda\mapsto\langle\lambda,z\rangle-\tilde\Lambda(\lambda)$ の最大値が $\lambda=0$ でとられることと同値で，補題~\ref{lem:49-fenchel}(2) から $z=y$．$\tilde\Lambda^*$ は良いレート関数なので閉集合 $B(y,\delta)^c$ 上の下限は正で，$\tilde\mu_n(B(y,\delta)^c)\to0$，すなわち $\tilde\mu_n(B(y,\delta))\to1$．よって
+\[
+\mu_n(B(y,\delta))=\int_{B(y,\delta)}e^{-n\langle\eta,z\rangle+\Lambda_n(\eta)}\tilde\mu_n(\dd z)\ge e^{-n\langle\eta,y\rangle-n\delta|\eta|+\Lambda_n(\eta)}\tilde\mu_n(B(y,\delta))
+\]
+から $\liminf\frac1n\log\mu_n(B(y,\delta))\ge-\langle\eta,y\rangle+\Lambda(\eta)-\delta|\eta|=-\Lambda^*(y)-\delta|\eta|$（補題~\ref{lem:49-fenchel}(2)）．$y$ を含む開集合 $G$ について，$\delta$ を小さくとれば $\liminf\frac1n\log\mu_n(G)\ge-\Lambda^*(y)$．
+\emph{4. 一般の点での下からの評価.} 凸解析の結果（\RLabel{引用}\cite{T03}；Rockafellar の系 26.4.1）：至る所有限で微分可能な凸関数 $\Lambda$ について，$\nabla\Lambda(\R^d)$ は $\Lambda^*$ の有効定義域 $\{\Lambda^*<\infty\}$ の相対的内部を含む．$G$ を開集合，$x\in G$, $\Lambda^*(x)<\infty$ とし，$x_0$ を有効定義域の相対的内部の点とする．$x_t\defeq(1-t)x+tx_0$（$0<t\le1$）は相対的内部にあり（凸集合の基本性質），$\Lambda^*$ の凸性から $\Lambda^*(x_t)\le(1-t)\Lambda^*(x)+t\Lambda^*(x_0)$．小さい $t$ で $x_t\in G$ なので，3 から $\liminf\frac1n\log\mu_n(G)\ge-\Lambda^*(x_t)\ge-(1-t)\Lambda^*(x)-t\Lambda^*(x_0)$．$t\to0$ として $\ge-\Lambda^*(x)$．$x\in G$ について上限をとる．
+\end{proof}
+
+\begin{remark}
+$\Lambda$ が微分可能でない点があると，下からの評価は一般に $\Lambda^*$ では成り立たない（レート関数が凸でない場合，$\Lambda^*$ はその凸包を与えるだけである）．これが統計力学におけるアンサンブルの非同等性（\S\ref{sec:49-6}）の数学的な起源である．
+\end{remark}

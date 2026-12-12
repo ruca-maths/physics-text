@@ -1,0 +1,45 @@
+\section{Ising 模型・Potts 模型と相関不等式}\label{sec:51-1}
+
+\begin{definition}[Ising 模型と Potts 模型]\label{def:51-models}
+有限集合 $\Lambda\subset\Z^d$ 上の\textbf{強磁性 Ising 模型}は，$\{-1,1\}^\Lambda$ 上の確率測度
+\[
+\mu_{\Lambda,\beta,h}(\sigma)\defeq\frac1Z\exp\Bigl(\beta\sum_{\{x,y\}}J_{xy}\sigma_x\sigma_y+\sum_xh_x\sigma_x\Bigr)\qquad(J_{xy}\ge0)
+\]
+である（和は $\Lambda$ 内の最近接対；境界条件は外場 $h_x$ に含めて表せる）．$q$ 状態 \textbf{Potts 模型}は $\{1,\dots,q\}^\Lambda$ 上の $\frac1Z\exp(\beta\sum_{\{x,y\}}\delta_{\sigma_x\sigma_y})$ である（$q=2$ は $\beta$ を $2\beta$ に替えた Ising 模型と一致する）．
+\end{definition}
+
+\begin{definition}[FKG 格子条件]\label{def:51-fkg-condition}
+$\{-1,1\}^\Lambda$ に成分ごとの順序を入れ，$\sigma\vee\tau\defeq\max$, $\sigma\wedge\tau\defeq\min$（成分ごと）とする．正値の確率測度 $\mu$ が
+\[
+\mu(\sigma\vee\tau)\mu(\sigma\wedge\tau)\ge\mu(\sigma)\mu(\tau)
+\]
+を満たすとき \textbf{FKG 格子条件}を満たすという．関数 $f$ が\textbf{増加}であるとは，$\sigma\le\tau$ ならば $f(\sigma)\le f(\tau)$ となることをいう．
+\end{definition}
+
+\begin{theorem}[FKG 不等式]\label{thm:51-fkg}
+FKG 格子条件を満たす $\mu$ と増加関数 $f,g$ について $\mu(fg)\ge\mu(f)\mu(g)$．
+\end{theorem}
+\begin{proof}
+$|\Lambda|=n$ についての帰納法．
+\emph{$n=1$.} $\{-1,1\}$ 上の任意の確率測度と増加関数 $f,g$ について $\sum_{s,t}\mu(s)\mu(t)(f(s)-f(t))(g(s)-g(t))\ge0$（$f(s)-f(t)$ と $g(s)-g(t)$ は同符号）で，展開すると $2(\mu(fg)-\mu(f)\mu(g))\ge0$．
+\emph{帰納段階.} $\Lambda=\Lambda'\cup\{z\}$ とし，$\sigma=(\sigma',s)$ と書く．(i) 条件付き分布 $\mu(\cdot\mid\sigma')$（$s$ の分布）について，$n=1$ の場合から $\mu(fg\mid\sigma')\ge\mu(f\mid\sigma')\mu(g\mid\sigma')$．(ii) $F(\sigma')\defeq\mu(f\mid\sigma')$ は増加関数である：$\sigma'\le\tau'$ とすると，格子条件を $(\sigma',+),(\tau',-)$ に適用して $\mu(\tau',+)\mu(\sigma',-)\ge\mu(\sigma',+)\mu(\tau',-)$，すなわち $\mu(+\mid\tau')\ge\mu(+\mid\sigma')$（$s$ の条件付き分布が確率的に大きい）．$f$ は増加なので $F(\tau')=\mu(+\mid\tau')f(\tau',+)+\mu(-\mid\tau')f(\tau',-)\ge\mu(+\mid\sigma')f(\tau',+)+\mu(-\mid\sigma')f(\tau',-)\ge F(\sigma')$．(iii) 周辺分布 $\mu'(\sigma')\defeq\sum_s\mu(\sigma',s)$ は FKG 格子条件を満たす：$\sigma',\tau'$ を固定し，$a_s\defeq\mu(\sigma'\vee\tau',s)$, $b_s\defeq\mu(\sigma'\wedge\tau',s)$, $c_s\defeq\mu(\sigma',s)$, $d_s\defeq\mu(\tau',s)$ とおくと，格子条件から $a_{s\vee t}b_{s\wedge t}\ge c_sd_t$（すべての $s,t$）．示すべきは $(a_++a_-)(b_++b_-)\ge(c_++c_-)(d_++d_-)$ である．$a_+b_+\ge c_+d_+$, $a_-b_-\ge c_-d_-$ なので，$u\defeq a_+b_-$, $v\defeq a_-b_+$, $X\defeq c_+d_-$, $Y\defeq c_-d_+$ について $u+v\ge X+Y$ を示せばよい．$u\ge\max(X,Y)$ かつ $uv=(a_+b_+)(a_-b_-)\ge(c_+d_+)(c_-d_-)=XY$ である．$u>0$ ならば $u+v\ge u+\frac{XY}u$ で，$u\mapsto u+\frac{XY}u$ は $u\ge\sqrt{XY}$ で増加し $u=\max(X,Y)$ で $X+Y$ に等しいので $u+v\ge X+Y$．$u=0$ ならば $X=Y=0$．以上から，帰納法の仮定を $\mu'$ と増加関数 $F,G$ に適用して $\mu(fg)=\mu'(\mu(fg\mid\cdot))\ge\mu'(FG)\ge\mu'(F)\mu'(G)=\mu(f)\mu(g)$．
+\end{proof}
+
+\begin{proposition}[Ising 模型の格子条件]\label{prop:51-ising-fkg}
+強磁性 Ising 模型（$J_{xy}\ge0$，$h_x$ は任意）は FKG 格子条件を満たす．
+\end{proposition}
+\begin{proof}
+$\log\mu(\sigma\vee\tau)+\log\mu(\sigma\wedge\tau)-\log\mu(\sigma)-\log\mu(\tau)$ を計算する．外場の項は $(\sigma\vee\tau)_x+(\sigma\wedge\tau)_x=\sigma_x+\tau_x$ から打ち消し合う．各対 $\{x,y\}$ について，$\sigma,\tau$ の大小が $x$ と $y$ で同じならば寄与は $0$．異なる場合，$a\defeq\max(\sigma_x,\tau_x)$, $b\defeq\min$, $c\defeq\max(\sigma_y,\tau_y)$, $e\defeq\min$ とすると，例えば $\sigma_x=a$, $\sigma_y=e$, $\tau_x=b$, $\tau_y=c$ のとき寄与は $\beta J_{xy}(ac+be-ae-bc)=\beta J_{xy}(a-b)(c-e)\ge0$．
+\end{proof}
+
+\begin{theorem}[Griffiths 不等式（GKS）]\label{thm:51-griffiths}
+$\{-1,1\}^\Lambda$ 上の $\mu(\sigma)\propto\exp\bigl(\sum_BJ_B\sigma_B\bigr)$（$\sigma_B\defeq\prod_{x\in B}\sigma_x$，すべての $J_B\ge0$）について，すべての $A,B\subset\Lambda$ で
+\[
+\text{(GKS I)}\quad\langle\sigma_A\rangle\ge0,\qquad\text{(GKS II)}\quad\langle\sigma_A\sigma_B\rangle\ge\langle\sigma_A\rangle\langle\sigma_B\rangle .
+\]
+したがって $\langle\sigma_A\rangle$ は各 $J_B$ について単調増加である：$\frac{\partial}{\partial J_B}\langle\sigma_A\rangle=\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle\ge0$．
+\end{theorem}
+\begin{proof}
+(I) $e^{J_B\sigma_B}=\sum_n\frac{J_B^n}{n!}\sigma_B^n$ と展開すると，$Z\langle\sigma_A\rangle$ は非負係数の $\sum_\sigma\prod_x\sigma_x^{m_x}$ の和で，各項は $2^{|\Lambda|}$（すべての $m_x$ が偶数）か $0$．
+(II) 独立な複製 $\sigma,\sigma'$ を考えると $\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle=\frac12\langle(\sigma_A-\sigma'_A)(\sigma_B-\sigma'_B)\rangle_{\mu\otimes\mu}$．$\sigma'_x=\sigma_xt_x$（$t_x\in\{\pm1\}$）と変数変換すると，重みは $\exp\bigl(\sum_CJ_C\sigma_C(1+t_C)\bigr)$，被積分関数は $\sigma_A\sigma_B(1-t_A)(1-t_B)$．各 $t$ を固定して $\sigma$ について和をとると，(I) と同じ展開（係数 $J_C(1+t_C)\ge0$）により非負で，$(1-t_A)(1-t_B)\ge0$．$t$ について和をとって非負．最後の主張は $\partial_{J_B}\log Z=\langle\sigma_B\rangle$ から．
+\end{proof}

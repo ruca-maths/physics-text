@@ -1,0 +1,38 @@
+\section{理想 Bose 気体と Bose--Einstein 凝縮}\label{sec:52-8}
+
+$\hbar=1$ とし，質量 $m$ の自由粒子を一辺 $L$ の周期的な箱（体積 $V=L^3$）に置く．1 粒子の固有状態は $k\in\Gamma_L\defeq\frac{2\pi}L\Z^3$ の平面波で，エネルギーは $\varepsilon_k\defeq\frac{|k|^2}{2m}$．Bose 粒子の大正準集団（Fock 空間上の $e^{-\beta(H-\mu N)}/\Xi$，ch60）では，各モードの占有数は独立な幾何分布に従い，活量 $z\defeq e^{\beta\mu}\in(0,1)$ について
+\begin{gather*}
+\langle n_k\rangle=\frac1{z^{-1}e^{\beta\varepsilon_k}-1},\qquad\rho_L(z)\defeq\frac1V\sum_{k\in\Gamma_L}\langle n_k\rangle=\frac1V\frac z{1-z}+E_L(z),\\
+E_L(z)\defeq\frac1V\sum_{k\ne0}\frac1{z^{-1}e^{\beta\varepsilon_k}-1}
+\end{gather*}
+である（$\varepsilon_0=0$ なので $z<1$ が必要）．熱的波長を $\lambda\defeq\sqrt{2\pi\beta/m}$，$g_{3/2}(z)\defeq\sum_{j\ge1}z^j/j^{3/2}$（$0\le z\le1$）とする．
+
+\begin{lemma}[熱力学的極限での励起状態の密度]\label{lem:52-riemann}
+$0<z\le1$ について $\lim_{L\to\infty}E_L(z)=\lambda^{-3}g_{3/2}(z)$．特に臨界密度 $\rho_c\defeq\lambda^{-3}\zeta(3/2)=\lambda^{-3}g_{3/2}(1)$ は有限である．
+\end{lemma}
+\begin{proof}
+$f_z(k)\defeq(z^{-1}e^{\beta|k|^2/2m}-1)^{-1}$ とおくと $E_L(z)=(2\pi)^{-3}\sum_{k\in\Gamma_L\setminus0}f_z(k)\bigl(\frac{2\pi}L\bigr)^3$ は Riemann 和である．
+\emph{積分の値.} $f_z(k)=\sum_{j\ge1}z^je^{-j\beta|k|^2/2m}$ と Gauss 積分 $\int_{\R^3}e^{-j\beta|k|^2/2m}\dd k=(2\pi m/j\beta)^{3/2}$ から，単調収束定理により $(2\pi)^{-3}\int f_z=\sum_jz^j(m/2\pi j\beta)^{3/2}=\lambda^{-3}g_{3/2}(z)$．
+\emph{Riemann 和の収束.} $\delta>0$ を固定する．$\{|k|\ge\delta\}$ 上で $f_z\le f_1$ は連続で，$f_1(k)\le Ce^{-\beta|k|^2/4m}$（$|k|\ge\delta$）と指数的に減衰するので，$|k|\ge\delta$ の部分の Riemann 和は $\int_{|k|\ge\delta}f_z$ に収束する（各点収束する階段関数を可積分関数で押さえ，優収束定理）．$0<|k|<\delta$ の部分は，$e^x-1\ge x$ から $f_z(k)\le f_1(k)\le\frac{2m}{\beta|k|^2}$ で，$k=\frac{2\pi}Ln$ と書くと
+\[
+\Bigl(\frac{2\pi}L\Bigr)^3\sum_{0<|k|<\delta}\frac{2m}{\beta|k|^2}=\frac{2m}\beta\cdot\frac{2\pi}L\sum_{0<|n|<\delta L/2\pi}\frac1{|n|^2}\le\frac{2m}\beta\cdot\frac{2\pi}L\cdot c\Bigl(\frac{\delta L}{2\pi}+1\Bigr)\le c'\delta+\frac{c''}L .
+\]
+ここで $\sum_{0<|n|<R}|n|^{-2}\le c(R+1)$ は，各 $n\ne0$ について $|n|^{-2}\le4\int_{n+[-\frac12,\frac12]^3}|y|^{-2}\dd y$（$|y|\le|n|+\frac{\sqrt3}2\le2|n|$）と $\int_{|y|<R+1}|y|^{-2}\dd y=4\pi(R+1)$ による．同様に $\int_{|k|<\delta}f_z\le c'\delta$．よって $\limsup_L|E_L(z)-\lambda^{-3}g_{3/2}(z)|\le2c'\delta$，$\delta\to0$．
+\end{proof}
+
+\begin{theorem}[Bose--Einstein 凝縮]\label{thm:52-bec}
+密度 $\rho>0$ を固定し，$z_L\in(0,1)$ を $\rho_L(z_L)=\rho$ の唯一の解とする（$\rho_L$ は $(0,1)$ 上で $0$ から $\infty$ まで狭義単調増加）．
+\begin{enumerate}
+\item $\rho<\rho_c$ ならば，$z_L\to z_\infty<1$（$\lambda^{-3}g_{3/2}(z_\infty)=\rho$）で，基底状態の占有密度 $\frac1V\langle n_0\rangle\to0$．
+\item $\rho>\rho_c$ ならば，$z_L\to1$ で，$\frac1V\langle n_0\rangle=\frac1V\frac{z_L}{1-z_L}\to\rho-\rho_c>0$（\textbf{Bose--Einstein 凝縮}：巨視的な数の粒子が 1 つの 1 粒子状態を占める）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$E_L$ は $z$ について単調増加．
+(2) $E_L(z_L)\le E_L(1)\to\rho_c$ から $\liminf\frac1V\frac{z_L}{1-z_L}\ge\rho-\rho_c>0$．特に $1-z_L\le\frac2{V(\rho-\rho_c)}$（$L$ が大きいとき）で $z_L\to1$．任意の $z'<1$ について，$L$ が大きければ $z_L>z'$ なので $E_L(z_L)\ge E_L(z')\to\lambda^{-3}g_{3/2}(z')$．$z'\uparrow1$ で $g_{3/2}(z')\to\zeta(3/2)$（単調収束）なので $\liminf E_L(z_L)\ge\rho_c$．あわせて $E_L(z_L)\to\rho_c$，$\frac1V\langle n_0\rangle=\rho-E_L(z_L)\to\rho-\rho_c$．
+(1) $z_\infty<1$ を $\lambda^{-3}g_{3/2}(z_\infty)=\rho$ で定める．任意の $\epsilon>0$ について $z_\pm\defeq z_\infty\pm\epsilon$（$z_+<1$）をとると，$\rho_L(z_+)\ge E_L(z_+)\to\lambda^{-3}g_{3/2}(z_+)>\rho$ なので，$L$ が大きければ $z_L<z_+$．また $\rho_L(z_-)=\frac1V\frac{z_-}{1-z_-}+E_L(z_-)\to\lambda^{-3}g_{3/2}(z_-)<\rho$ なので $z_L>z_-$．よって $z_L\to z_\infty$ で，$\frac1V\frac{z_L}{1-z_L}\to0$．
+\end{proof}
+
+\begin{remark}
+凝縮は 3 次元以上で起こり，2 次元では $\int_{\R^2}f_1=\infty$（$\rho_c=\infty$）なので起こらない．相互作用のある Bose 気体での凝縮の証明は，希薄極限・Gross--Pitaevskii 極限（Lieb--Seiringer--Yngvason）などの特別な場合を除いて\textbf{【未解決】}である．
+\end{remark}

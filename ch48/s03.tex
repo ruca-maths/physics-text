@@ -1,0 +1,44 @@
+\section{Birkhoff の個別エルゴード定理}\label{sec:48-3}
+
+$f\in L^1(\mu)$ について $S_nf\defeq\sum_{k=0}^{n-1}f\circ T^k$（$S_0f=0$），$A_nf\defeq\frac1nS_nf$ とおく．
+
+\begin{lemma}[最大エルゴード定理]\label{lem:48-maximal}
+$f\in L^1(\mu)$，$N\ge1$ について $F_N\defeq\max_{1\le k\le N}S_kf$ とすると
+\[
+\int_{\{F_N>0\}}f\,\dd\mu\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+（Garsia の証明）$F_N^+\defeq\max(F_N,0)$ とする．$1\le k\le N$ について $S_kf=f+(S_{k-1}f)\circ T\le f+F_N^+\circ T$（$k=1$ では $S_0f=0\le F_N^+$）．$k$ について最大をとると $F_N\le f+F_N^+\circ T$．$\{F_N>0\}$ 上で $F_N=F_N^+$ なので $f\ge F_N^+-F_N^+\circ T$．よって
+\[
+\int_{\{F_N>0\}}f\ge\int_{\{F_N>0\}}F_N^+-\int_{\{F_N>0\}}F_N^+\circ T\ge\int_XF_N^+-\int_XF_N^+\circ T=0
+\]
+（第 2 の不等号：$F_N^+$ は $\{F_N>0\}$ の外で $0$，$F_N^+\circ T\ge0$；最後の等号は測度保存性）．
+\end{proof}
+
+\begin{definition}[不変 $\sigma$ 代数]
+$\mathcal I\defeq\{A\in\mathcal F\st T^{-1}A=A\}$ を\textbf{不変 $\sigma$ 代数}とし，$\mathbb E[f\mid\mathcal I]$ を $\mathcal I$ に関する条件付き期待値（Radon--Nikodym の定理 ch08 定理~\ref{thm:08-radon-nikodym} による；$\mathcal I$-可測で，すべての $A\in\mathcal I$ について $\int_A\mathbb E[f\mid\mathcal I]=\int_Af$）とする．
+\end{definition}
+
+\begin{theorem}[Birkhoff の個別エルゴード定理]\label{thm:48-birkhoff}
+測度保存系と $f\in L^1(\mu)$ について，$\mu$-a.e.\ の $x$ で
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}f(T^kx)=\bar f(x)
+\]
+が存在し，$\bar f=\mathbb E[f\mid\mathcal I]$ である．収束は $L^1(\mu)$ でも成り立つ．
+\end{theorem}
+\begin{proof}
+\emph{1. a.e.\ 収束.} $f^*\defeq\limsup A_nf$, $f_*\defeq\liminf A_nf$ とすると，$A_nf\circ T=\frac{n+1}nA_{n+1}f-\frac fn$ から $f^*\circ T=f^*$, $f_*\circ T=f_*$．有理数 $a<b$ について $E\defeq\{f_*<a<b<f^*\}$ は不変集合である．$g\defeq(f-b)\mathbf 1_E$ に最大エルゴード定理を適用する．$E$ は不変なので $S_kg=\mathbf 1_ES_k(f-b)$ で，$E$ の各点では $f^*>b$ からある $k$ で $S_k(f-b)>0$．よって $\{F_N(g)>0\}\uparrow E$（$N\to\infty$）．補題~\ref{lem:48-maximal} と優収束定理から $\int_E(f-b)\dd\mu\ge0$．同様に $(a-f)\mathbf 1_E$ に適用すると（$E$ の各点で $f_*<a$）$\int_E(a-f)\dd\mu\ge0$．足すと $(a-b)\mu(E)\ge0$ で $\mu(E)=0$．有理数の組は可算なので $f_*=f^*$ a.e.
+\emph{2. $L^1$ 収束.} $f$ が有界ならば $|A_nf|\le\|f\|_\infty$ で，優収束定理から $A_nf\to\bar f$ in $L^1$．一般の $f$ と $\epsilon>0$ について，有界な $g$ を $\|f-g\|_1<\epsilon$ ととる．$\|A_nh\|_1\le\|h\|_1$（測度保存性）から $\|A_nf-A_mf\|_1\le2\epsilon+\|A_ng-A_mg\|_1$ で，$(A_nf)$ は $L^1$ の Cauchy 列．その $L^1$ 極限は a.e.\ 極限 $\bar f$ に一致する（部分列が a.e.\ 収束）．
+\emph{3. 条件付き期待値.} $\bar f$ は不変なので $\mathcal I$-可測（a.e.\ の修正を除く）．$A\in\mathcal I$ について $\int_Af\circ T^k=\int_{T^{-k}A}f\circ T^k=\int_Af$（測度保存性）なので $\int_AA_nf=\int_Af$．$L^1$ 収束から $\int_A\bar f=\int_Af$．
+\end{proof}
+
+\begin{corollary}[時間平均と集団平均]\label{cor:48-time-ensemble}
+$T$ が\textbf{エルゴード的}（$A\in\mathcal I$ ならば $\mu(A)\in\{0,1\}$）ならば，すべての $f\in L^1(\mu)$ について a.e.\ の $x$ で
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}f(T^kx)=\int_Xf\,\dd\mu .
+\]
+\end{corollary}
+\begin{proof}
+$\mathcal I$ が自明なので $\mathcal I$-可測関数は a.e.\ 定数で，$\mathbb E[f\mid\mathcal I]=\int f\dd\mu$．
+\end{proof}

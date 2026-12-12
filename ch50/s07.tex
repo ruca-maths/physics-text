@@ -1,0 +1,39 @@
+\section{Gibbs の変分原理}\label{sec:50-7}
+
+\begin{definition}[エントロピー密度とエネルギー密度]\label{def:50-entropy-density}
+並進不変な確率測度 $\nu$ について
+\[
+s(\nu)\defeq\lim_{n\to\infty}\frac1{|C_n|}\Bigl(-\sum_{\sigma_{C_n}}\nu(\sigma_{C_n})\log\nu(\sigma_{C_n})\Bigr),\qquad e_\Phi(\nu)\defeq\int\sum_{A\ni0}\frac{\Phi_A}{|A|}\,\dd\nu
+\]
+をそれぞれ\textbf{エントロピー密度}，\textbf{エネルギー密度}という（$s$ の極限の存在は劣加法性と Fekete の補題 ch48 補題~\ref{lem:48-fekete} による）．
+\end{definition}
+
+\begin{lemma}[エントロピー密度の存在]\label{lem:50-entropy-density}
+$S_\Lambda(\nu)\defeq-\sum_{\sigma_\Lambda}\nu(\sigma_\Lambda)\log\nu(\sigma_\Lambda)$ は劣加法的（$S_{\Lambda_1\cup\Lambda_2}\le S_{\Lambda_1}+S_{\Lambda_2}$，互いに交わらない）で並進不変であり，立方体について $\frac{S_{C_n}}{n^d}$ は収束する．
+\end{lemma}
+\begin{proof}
+劣加法性は ch48 補題~\ref{lem:48-subadditive}（分割の結びのエントロピー）と同じ Jensen の不等式による．$a_n\defeq S_{C_n}$ について，$C_{km}$ を $k^d$ 個の $C_m$ の平行移動に分けて $a_{km}\le k^da_m$，さらに $C_n\subset C_{\lceil n/m\rceil m}$ と単調性（$S_\Lambda\le S_{\Lambda'}$，$\Lambda\subset\Lambda'$：周辺化でエントロピーは増えない）から $\frac{a_n}{n^d}\le\frac{\lceil n/m\rceil^dm^d}{n^d}\frac{a_m}{m^d}$．$\limsup\frac{a_n}{n^d}\le\frac{a_m}{m^d}$ がすべての $m$ で成り立つので，$\limsup\le\inf_m\frac{a_m}{m^d}\le\liminf$．
+\end{proof}
+
+\begin{theorem}[Gibbs の変分原理]\label{thm:50-variational}
+\RLabel{引用}\cite{T06}（Lanford--Robinson；【要文献】原論文）．$\Phi\in\mathcal B$ について
+\[
+p(\beta)=\sup_\nu\bigl(s(\nu)-\beta e_\Phi(\nu)\bigr)
+\]
+（上限は並進不変な確率測度全体について）であり，上限を達成する $\nu$ は並進不変な Gibbs 測度と一致する．
+\end{theorem}
+
+\begin{proposition}[変分原理の不等式の半分]\label{prop:50-variational-half}
+任意の有限集合 $\Lambda$ と $\Omega_0^\Lambda$ 上の確率分布 $q$ について
+\[
+-\sum_{\sigma_\Lambda}q(\sigma_\Lambda)\log q(\sigma_\Lambda)-\beta\sum_{\sigma_\Lambda}q(\sigma_\Lambda)H_\Lambda(\sigma_\Lambda)\le\log Z_\Lambda,
+\]
+等号は $q$ が有限体積の Gibbs 分布 $Z_\Lambda^{-1}e^{-\beta H_\Lambda}$ のときに限る．
+\end{proposition}
+\begin{proof}
+$g\defeq Z_\Lambda^{-1}e^{-\beta H_\Lambda}$ について，左辺 $-\log Z_\Lambda=-\sum q\log\frac qg=-H(q\mid g)\le0$（相対エントロピーの非負性，ch49 定義~\ref{def:49-relative-entropy}）．
+\end{proof}
+
+\begin{remark}
+命題~\ref{prop:50-variational-half} を $q=\nu|_{C_n}$ に適用し $|C_n|$ で割って極限をとれば，定理~\ref{thm:50-variational} の不等式 $s(\nu)-\beta e_\Phi(\nu)\le p(\beta)$ が得られる（境界項は補題~\ref{lem:50-boundary} で $o(|C_n|)$）．変分原理は，熱力学の「自由エネルギー最小の原理」（ch46）の統計力学的な形であり，平衡状態（Gibbs 測度）を熱力学的安定性によって特徴づける．
+\end{remark}

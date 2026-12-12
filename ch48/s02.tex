@@ -1,0 +1,30 @@
+\section{von Neumann の平均エルゴード定理}\label{sec:48-2}
+
+\begin{definition}[Koopman 作用素]\label{def:48-koopman}
+測度保存系について $U_Tf\defeq f\circ T$ は $L^2(\mu)$ 上の等長作用素である（$\int|f\circ T|^2\dd\mu=\int|f|^2\dd\mu$，測度保存性と単関数近似）．$U_T$ を \textbf{Koopman 作用素}という．$T$ が可逆（両可測な全単射）ならば $U_T$ はユニタリ．
+\end{definition}
+
+\begin{lemma}\label{lem:48-isometry-kernel}
+Hilbert 空間 $\mathcal H$ 上の等長作用素 $U$ について $\ker(U-1)=\ker(U^*-1)$ で，
+\[
+\mathcal H=\ker(U-1)\oplus\overline{\operatorname{Ran}(U-1)}\qquad(\text{直交直和}).
+\]
+\end{lemma}
+\begin{proof}
+$Uf=f$ ならば $U^*f=U^*Uf=f$（$U^*U=1$）．$U^*f=f$ ならば $\|Uf-f\|^2=\|Uf\|^2-2\Re\langle Uf,f\rangle+\|f\|^2=2\|f\|^2-2\Re\langle f,U^*f\rangle=0$．$\operatorname{Ran}(U-1)^\perp=\ker(U^*-1)=\ker(U-1)$ と射影定理（ch09 定理~\ref{thm:09-projection}）から直和分解．
+\end{proof}
+
+\begin{theorem}[von Neumann の平均エルゴード定理]\label{thm:48-von-neumann}
+$U$ を Hilbert 空間 $\mathcal H$ 上の等長作用素，$P$ を $\ker(U-1)$ への直交射影とする．すべての $f\in\mathcal H$ について
+\[
+A_nf\defeq\frac1n\sum_{k=0}^{n-1}U^kf\longrightarrow Pf\qquad(n\to\infty,\ \mathcal H\text{ のノルムで}).
+\]
+特に測度保存系について，$f\in L^2(\mu)$ の時間平均 $\frac1n\sum_{k<n}f\circ T^k$ は $L^2$ で $T$-不変な関数 $Pf$ に収束する．
+\end{theorem}
+\begin{proof}
+$f\in\ker(U-1)$ ならば $A_nf=f=Pf$．$f=Ug-g$ ならば $A_nf=\frac1n(U^ng-g)$ で $\|A_nf\|\le\frac2n\|g\|\to0=Pf$．$\|A_n\|\le1$ なので，$f\in\overline{\operatorname{Ran}(U-1)}$ について，$\epsilon>0$ に対し $\|f-(Ug-g)\|<\epsilon$ となる $g$ をとれば $\limsup\|A_nf\|\le\epsilon$．補題~\ref{lem:48-isometry-kernel} の直和分解から一般の $f$ で成り立つ．
+\end{proof}
+
+\begin{remark}
+流れ $\{\phi_t\}$ については，強連続な等長作用素の 1 径数群 $U_t$ について $\frac1T\int_0^TU_tf\,\dd t\to Pf$ が同様に示される（Stone の定理 ch16 で $U_t=e^{\ii tA}$ と書き，$P$ は $\ker A$ への射影；スペクトル定理による証明も可能）．
+\end{remark}

@@ -1,0 +1,37 @@
+\section{C$^*$ 力学系と KMS 条件}\label{sec:52-3}
+
+\begin{definition}[C$^*$ 力学系]\label{def:52-dynamical-system}
+単位的 C$^*$ 環 $\mathfrak A$ と，$\R$ から $\mathfrak A$ の $*$ 自己同型群への準同型 $t\mapsto\alpha_t$ で，各 $A\in\mathfrak A$ について $t\mapsto\alpha_t(A)$ がノルム連続なものの組 $(\mathfrak A,\alpha)$ を \textbf{C$^*$ 力学系}という．$A\in\mathfrak A$ が\textbf{解析的元}であるとは，$t\mapsto\alpha_t(A)$ が整関数 $z\mapsto\alpha_z(A)$ に延長されることをいう．解析的元の全体 $\mathfrak A_\alpha$ は $\alpha$ 不変なノルム稠密 $*$ 部分環である（$A_n\defeq\sqrt{n/\pi}\int e^{-nt^2}\alpha_t(A)\dd t$ は解析的で $A_n\to A$；\RLabel{引用}\cite{T07}）．
+\end{definition}
+
+\begin{definition}[KMS 状態]\label{def:52-kms}
+$\beta\in\R$ とする．$(\mathfrak A,\alpha)$ 上の状態 $\omega$ が \textbf{$(\alpha,\beta)$-KMS 状態}であるとは，すべての $A\in\mathfrak A$ と $B\in\mathfrak A_\alpha$ について
+\[
+\omega\bigl(A\,\alpha_{\ii\beta}(B)\bigr)=\omega(BA)
+\]
+が成り立つことをいう．これは「すべての $A,B\in\mathfrak A$ について，帯 $0\le\operatorname{Im}z\le\beta$ 上の有界連続関数 $F_{A,B}$ で内部で正則，$F_{A,B}(t)=\omega(A\alpha_t(B))$, $F_{A,B}(t+\ii\beta)=\omega(\alpha_t(B)A)$ となるものが存在する」ことと同値である（ch16 \S\ref{sec:16-7}；\RLabel{引用}\cite{T07}）．
+\end{definition}
+
+\begin{proposition}[KMS 状態の不変性]\label{prop:52-kms-invariant}
+$\mathfrak A$ が有限次元で $\alpha_t(A)=e^{\ii tH}Ae^{-\ii tH}$ のとき，$(\alpha,\beta)$-KMS 状態 $\omega$ は $\alpha$ 不変である：$\omega\circ\alpha_t=\omega$．（一般の C$^*$ 力学系でも成り立つ；\RLabel{引用}\cite{T07}．）
+\end{proposition}
+\begin{proof}
+KMS 条件で $A=\mathbf 1$ とすると $\omega(\alpha_{\ii\beta}(B))=\omega(B)$ がすべての $B$ で成り立つ．$B$ を $\alpha_s(B)$ に替えて $g(z)\defeq\omega(\alpha_z(B))$ は整関数で，$g(z+\ii\beta)=g(z)$．有限次元では $\alpha_z(B)=e^{\ii zH}Be^{-\ii zH}$ を $H$ の固有基底で展開すると $g(z)=\sum_{j,k}c_{jk}e^{\ii z(E_j-E_k)}$．周期性から $c_{jk}(e^{-\beta(E_j-E_k)}-1)=0$ で，$\beta\ne0$ ならば $E_j\ne E_k$ の項の係数は $0$，$g$ は定数．（$\beta=0$ の場合 $\omega$ はトレース状態で，$\omega(e^{\ii tH}Be^{-\ii tH})=\omega(B)$ はトレース性から明らか．）
+\end{proof}
+
+\begin{theorem}[有限次元では KMS 状態 = Gibbs 状態]\label{thm:52-kms-gibbs}
+$\mathfrak A=\mathcal B(\mathcal H)$（$\dim\mathcal H<\infty$），$\alpha_t(A)=e^{\ii tH}Ae^{-\ii tH}$，$\beta\in\R$ とする．$(\alpha,\beta)$-KMS 状態はただ一つ存在し，それは Gibbs 状態 $\omega_\beta(A)=\Tr(\rho_\beta A)$ である．
+\end{theorem}
+\begin{proof}
+有限次元ではすべての元が解析的で $\alpha_{\ii\beta}(B)=e^{-\beta H}Be^{\beta H}$．
+\emph{Gibbs 状態は KMS.} トレースの巡回性から
+\[
+\Tr\bigl(e^{-\beta H}Ae^{-\beta H}Be^{\beta H}\bigr)=\Tr\bigl(Ae^{-\beta H}B\bigr)=\Tr(e^{-\beta H}BA),
+\]
+すなわち $\omega_\beta(A\alpha_{\ii\beta}(B))=\omega_\beta(BA)$．
+\emph{一意性.} $\omega(A)=\Tr(\rho A)$ が KMS 状態とする．$\Tr(\rho Ae^{-\beta H}Be^{\beta H})=\Tr(\rho BA)$ がすべての $A,B$ で成り立つ．左辺 $=\Tr(e^{\beta H}\rho Ae^{-\beta H}B)$，右辺 $=\Tr(A\rho B)$ なので，$B$ が任意であることから $e^{\beta H}\rho Ae^{-\beta H}=A\rho$，すなわち $(e^{\beta H}\rho)A=A\rho e^{\beta H}$．$A=\mathbf 1$ から $e^{\beta H}\rho=\rho e^{\beta H}\eqdef C$ で，$CA=AC$ がすべての $A$ で成り立つので $C=c\mathbf 1$（$\mathcal B(\mathcal H)$ の中心はスカラー）．$\rho=ce^{-\beta H}$，$\Tr\rho=1$ から $c=Z^{-1}$．
+\end{proof}
+
+\begin{remark}
+ch16 定理~\ref{thm:16-kms-finite} は帯上の解析関数による定義から同じ結論を導いた．定理~\ref{thm:52-kms-gibbs} の証明は KMS 条件の代数的な形を直接用いる．無限系では KMS 状態は一意とは限らず，その非一意性が量子系の相転移を表す（ch50 の Gibbs 測度の非一意性の量子版）．古典格子系では，KMS 状態に相当するものは DLR 条件を満たす Gibbs 測度である（\RLabel{引用}\cite{T07}）．
+\end{remark}

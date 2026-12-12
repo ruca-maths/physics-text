@@ -1,0 +1,41 @@
+\section{Liouville 方程式と BBGKY 階層}\label{sec:53-1}
+
+$\R^3$ 内の $N$ 個の同種粒子（質量 $1$）の位相空間を $\R^{6N}$，点を $Z_N=(z_1,\dots,z_N)$，$z_i=(x_i,v_i)$ とし，Hamilton 関数を
+\[
+H_N(Z_N)=\sum_{i=1}^N\frac{|v_i|^2}2+\sum_{1\le i<j\le N}V(x_i-x_j)
+\]
+とする．$V\in C_c^\infty(\R^3)$ は偶関数（$V(-x)=V(x)$）とする．
+
+\begin{proposition}[Liouville 方程式]\label{prop:53-liouville}
+Hamilton 流を $\Phi_t$ とし，$f_N^0\in C_c^1(\R^{6N})$ を確率密度とする．$f_N(t)\defeq f_N^0\circ\Phi_{-t}$ は時刻 $t$ の分布の密度であり（すなわち $\Phi_t$ による $f_N^0\,\dd Z$ の押し出しの密度），\textbf{Liouville 方程式}
+\[
+\partial_tf_N+\sum_{i=1}^Nv_i\cdot\nabla_{x_i}f_N-\sum_{i\ne j}\nabla V(x_i-x_j)\cdot\nabla_{v_i}f_N=0
+\]
+を満たす．
+\end{proposition}
+\begin{proof}
+$\nabla V$ は有界かつ Lipschitz なので Hamilton 流は大域的に存在する（ch35 定理~\ref{thm:35-flow}）．Liouville の定理（ch35 定理~\ref{thm:35-liouville}）により $\Phi_t$ は Lebesgue 測度を保つので，可測な $g$ について $\int g(\Phi_tZ)f_N^0(Z)\dd Z=\int g(Z)f_N^0(\Phi_{-t}Z)\dd Z$，すなわち押し出しの密度は $f_N^0\circ\Phi_{-t}$．$f_N(t,\Phi_tZ)=f_N^0(Z)$ を $t$ で微分すると，$\dot x_i=v_i$, $\dot v_i=-\sum_{j\ne i}\nabla V(x_i-x_j)$ から主張が得られる．
+\end{proof}
+
+\begin{definition}[周辺分布]
+$f_N$ が粒子の入れ替えについて対称であるとき，$1\le s\le N$ について $s$ 粒子周辺分布を
+\[
+f_N^{(s)}(t,z_1,\dots,z_s)\defeq\int_{\R^{6(N-s)}}f_N(t,z_1,\dots,z_N)\,\dd z_{s+1}\cdots\dd z_N
+\]
+とする．
+\end{definition}
+
+\begin{theorem}[BBGKY 階層]\label{thm:53-bbgky}
+命題~\ref{prop:53-liouville} の $f_N$（対称）について，$1\le s<N$ で
+\begin{align*}
+&\partial_tf_N^{(s)}+\sum_{i=1}^sv_i\cdot\nabla_{x_i}f_N^{(s)}-\sum_{\substack{i,j\le s\\ i\ne j}}\nabla V(x_i-x_j)\cdot\nabla_{v_i}f_N^{(s)}\\
+&\qquad=(N-s)\sum_{i=1}^s\int_{\R^6}\nabla V(x_i-x_{s+1})\cdot\nabla_{v_i}f_N^{(s+1)}(z_1,\dots,z_{s+1})\,\dd z_{s+1}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Liouville 方程式を $z_{s+1},\dots,z_N$ について積分する．$f_N$ は各時刻でコンパクトな台をもつ（流れは有限速度で台を運ぶ）ので，$i>s$ についての $v_i\cdot\nabla_{x_i}f_N$ と $\nabla V(x_i-x_j)\cdot\nabla_{v_i}f_N$ の積分は，$x_i$ または $v_i$ についての発散の積分として $0$ になる（$v_i$ は $x_i$ によらず，$\nabla V(x_i-x_j)$ は $v_i$ によらない）．$i\le s$, $j\le s$ の項は積分と可換で左辺の第 3 項を与える．$i\le s<j$ の項は，対称性から $j=s+1,\dots,N$ の $N-s$ 個の項が等しく，$z_{s+2},\dots,z_N$ について積分すると $(N-s)\int\nabla V(x_i-x_{s+1})\cdot\nabla_{v_i}f_N^{(s+1)}\dd z_{s+1}$ となる．これを右辺に移す．
+\end{proof}
+
+\begin{remark}[閉じていない階層と分子的混沌]
+BBGKY 階層は $f^{(s)}$ の方程式が $f^{(s+1)}$ を含むので閉じていない．$f^{(2)}\approx f^{(1)}\otimes f^{(1)}$（粒子が衝突前には独立）という\textbf{分子的混沌}（Stoßzahlansatz）の\textbf{【仮説】}を置くと，$s=1$ の方程式が $f^{(1)}$ だけの方程式に閉じる．相互作用が弱く長距離（平均場スケーリング $V\to N^{-1}V$）の場合は Vlasov 方程式が，相互作用が強く短距離（Boltzmann--Grad スケーリング）の場合は Boltzmann 方程式が得られる．
+\end{remark}

@@ -1,0 +1,50 @@
+\section{有限量子系：Gibbs 状態とエントロピー}\label{sec:52-1}
+
+本節では $\mathcal H$ を有限次元 Hilbert 空間，$\mathcal B(\mathcal H)$ を $\mathcal H$ 上の線形作用素全体とする．\textbf{密度行列}とは正の作用素 $\rho\ge0$ で $\Tr\rho=1$ を満たすものであり，状態 $\omega(A)=\Tr(\rho A)$ と 1 対 1 に対応する（ch15）．
+
+\begin{definition}[Gibbs 状態とエントロピー]\label{def:52-gibbs}
+エルミート作用素 $H$（Hamiltonian）と $\beta\in\R$ について，
+\[
+\rho_\beta\defeq\frac{e^{-\beta H}}{Z(\beta)},\qquad Z(\beta)\defeq\Tr e^{-\beta H}
+\]
+を\textbf{Gibbs 状態}（正準状態）という．密度行列 $\rho$ の \textbf{von Neumann エントロピー}を $S(\rho)\defeq-\Tr(\rho\log\rho)$，密度行列 $\rho,\sigma$ の\textbf{相対エントロピー}を
+\[
+S(\rho\,\|\,\sigma)\defeq\Tr\bigl(\rho(\log\rho-\log\sigma)\bigr)\quad(\ker\sigma\subset\ker\rho\text{ のとき}),\qquad\text{それ以外は}+\infty
+\]
+とする（$0\log0\defeq0$ の規約で，関数計算により定義する；ch15 定理~\ref{thm:15-functional-calculus}）．
+\end{definition}
+
+\begin{proposition}[エントロピーの基本性質]\label{prop:52-entropy-basic}
+$\rho$ の固有値を $p_1,\dots,p_n$（$n=\dim\mathcal H$）とすると $S(\rho)=-\sum_ip_i\log p_i$ で，$0\le S(\rho)\le\log n$．$S(\rho)=0$ は $\rho$ が純粋状態（階数 $1$ の射影）であることと，$S(\rho)=\log n$ は $\rho=\frac1n\mathbf 1$ であることと同値である．また $S(U\rho U^*)=S(\rho)$（$U$ はユニタリ）．
+\end{proposition}
+\begin{proof}
+$\rho=\sum_ip_iP_i$（スペクトル分解）とすると $\rho\log\rho=\sum_ip_i\log p_iP_i$．$-p\log p\ge0$（$0\le p\le1$）で等号は $p\in\{0,1\}$．上界は $\log$ の凹性（Jensen の不等式）：$\sum_{p_i>0}p_i\log\frac1{p_i}\le\log\sum_{p_i>0}1\le\log n$，等号は $p_i$ がすべて等しく正のとき．ユニタリ不変性は固有値が変わらないことによる．
+\end{proof}
+
+\begin{lemma}[Klein の不等式]\label{lem:52-klein}
+$f\colon(0,\infty)\to\R$ が凸で微分可能ならば，正の可逆作用素 $A,B$ について
+\[
+\Tr\bigl(f(A)-f(B)-(A-B)f'(B)\bigr)\ge0 .
+\]
+$f$ が狭義凸ならば，等号は $A=B$ のときに限る．
+\end{lemma}
+\begin{proof}
+$A=\sum_ia_i\ket{u_i}\bra{u_i}$, $B=\sum_jb_j\ket{v_j}\bra{v_j}$（正規直交固有基底）とし，$c_{ij}\defeq|\langle u_i,v_j\rangle|^2\ge0$ とおく．$\sum_jc_{ij}=1=\sum_ic_{ij}$ である．
+\begin{gather*}
+\Tr f(A)=\sum_if(a_i)=\sum_{i,j}c_{ij}f(a_i),\quad\Tr f(B)=\sum_{i,j}c_{ij}f(b_j),\\
+\Tr(Af'(B))=\sum_{i,j}c_{ij}a_if'(b_j),
+\end{gather*}
+$\Tr(Bf'(B))=\sum_{i,j}c_{ij}b_jf'(b_j)$ なので，左辺は $\sum_{i,j}c_{ij}\bigl(f(a_i)-f(b_j)-(a_i-b_j)f'(b_j)\bigr)$ に等しい．凸性から各括弧は非負．$f$ が狭義凸ならば，括弧は $a_i\ne b_j$ のとき正なので，等号は「$c_{ij}>0\Rightarrow a_i=b_j$」を意味する．このとき $Av_j=\sum_ia_i\langle u_i,v_j\rangle u_i=b_j\sum_i\langle u_i,v_j\rangle u_i=b_jv_j=Bv_j$ がすべての $j$ で成り立ち，$A=B$．
+\end{proof}
+
+\begin{theorem}[相対エントロピーの非負性]\label{thm:52-relative-entropy}
+密度行列 $\rho,\sigma$ について $S(\rho\,\|\,\sigma)\ge0$ で，等号は $\rho=\sigma$ のときに限る．
+\end{theorem}
+\begin{proof}
+$\ker\sigma\not\subset\ker\rho$ ならば $+\infty$ なので，$\ker\sigma\subset\ker\rho$ とする．まず $\rho,\sigma$ がともに可逆な場合，$f(x)=x\log x$（狭義凸，$f'(x)=\log x+1$）に Klein の不等式を適用すると
+\begin{align*}
+0&\le\Tr\bigl(\rho\log\rho-\sigma\log\sigma-(\rho-\sigma)(\log\sigma+1)\bigr)\\
+&=\Tr(\rho\log\rho-\rho\log\sigma)-\Tr\rho+\Tr\sigma=S(\rho\,\|\,\sigma),
+\end{align*}
+等号は $\rho=\sigma$ のときに限る．一般の場合は，$\epsilon\in(0,1)$ について $\rho_\epsilon\defeq(1-\epsilon)\rho+\frac\epsilon n\mathbf 1$，$\sigma_\epsilon$ も同様とすると可逆で，$S(\rho_\epsilon\|\sigma_\epsilon)\ge0$．$\epsilon\to0$ で $\Tr\rho_\epsilon\log\rho_\epsilon\to\Tr\rho\log\rho$（$x\log x$ は $[0,1]$ で連続）．$\sigma$ の固有値 $s_j$ と固有射影 $Q_j$ について $\Tr\rho_\epsilon\log\sigma_\epsilon=\sum_j\log((1-\epsilon)s_j+\frac\epsilon n)\Tr(\rho_\epsilon Q_j)$ で，$s_j=0$ の項は $\Tr(\rho Q_j)=0$（$\ker\sigma\subset\ker\rho$ と $\rho\ge0$ から $\rho Q_j=0$）なので $\Tr(\rho_\epsilon Q_j)=\frac\epsilon n\Tr Q_j$，その寄与は $\frac\epsilon n\log\frac\epsilon n\Tr Q_j\to0$．よって $S(\rho_\epsilon\|\sigma_\epsilon)\to S(\rho\|\sigma)\ge0$．等号の場合：$\sigma$ の台 $\mathcal K\defeq(\ker\sigma)^\perp$ 上に制限すると，$\rho$ の台も $\mathcal K$ に含まれ，$\sigma|_{\mathcal K}$ は可逆である．$\rho|_{\mathcal K}$ が可逆でなくても，上の Klein の不等式の証明は $f(0)=0$ として $a_i\ge0$ で成り立ち（$f$ は $[0,\infty)$ で連続な狭義凸関数，$f'$ は $B$ の固有値 $b_j>0$ でのみ用いる），等号から $\rho=\sigma$．
+\end{proof}

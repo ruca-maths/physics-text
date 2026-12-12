@@ -1,0 +1,37 @@
+\section{受動性と第二法則}\label{sec:52-6}
+
+\begin{definition}[受動性]\label{def:52-passive}
+有限次元の系 $(\mathcal H,H)$ の状態 $\rho$ が\textbf{受動的}であるとは，すべてのユニタリ作用素 $U$ について
+\[
+\Tr(U\rho U^*H)\ge\Tr(\rho H)
+\]
+が成り立つことをいう．$U$ は外部から時間に依存する操作を加え，最後に元の Hamiltonian に戻す循環過程の時間発展を表し，左辺と右辺の差は外部が系にする仕事である．受動性は「循環過程で系から仕事を取り出せない」という \textbf{Kelvin の原理}（第二法則）の表現である．$\rho^{\otimes N}$ がすべての $N$ で受動的なとき（$H$ を $H_N\defeq\sum_iH^{(i)}$ として）\textbf{完全受動的}という．
+\end{definition}
+
+\begin{theorem}[KMS 状態は受動的]\label{thm:52-passive}
+$\beta\ge0$ の Gibbs 状態 $\rho_\beta$ は完全受動的である．
+\end{theorem}
+\begin{proof}
+$\beta=0$ のとき $\rho_0=\frac1n\mathbf 1$ で $\Tr(U\rho_0U^*H)=\Tr(\rho_0 H)$．$\beta>0$ とする．ユニタリ $U$ について $\rho'\defeq U\rho_\beta U^*$ とおくと，$S(\rho')=S(\rho_\beta)$（命題~\ref{prop:52-entropy-basic}）．相対エントロピーの非負性（定理~\ref{thm:52-relative-entropy}）から
+\begin{align*}
+0&\le S(\rho'\,\|\,\rho_\beta)=-S(\rho')+\beta\Tr(\rho'H)+\log Z\\
+&=-S(\rho_\beta)+\beta\Tr(\rho'H)+\log Z=\beta\bigl(\Tr(\rho'H)-\Tr(\rho_\beta H)\bigr)
+\end{align*}
+（最後の等号に $S(\rho_\beta)=\beta\Tr(\rho_\beta H)+\log Z$ を用いた）．$\beta>0$ で割って受動性を得る．$\rho_\beta^{\otimes N}$ は $H_N$ の Gibbs 状態（$e^{-\beta H_N}=(e^{-\beta H})^{\otimes N}$）なので完全受動的．
+\end{proof}
+
+\begin{proposition}[受動的状態の構造]\label{prop:52-passive-structure}
+$\rho$ が受動的であるための必要十分条件は，$\rho$ が $H$ と可換で，$H$ の固有値 $E_1\le\dots\le E_n$ に対応する固有ベクトル $\psi_i$ について $\rho\psi_i=p_i\psi_i$, $p_1\ge p_2\ge\dots\ge p_n$ となることである．
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) $\rho'=U\rho U^*$ の固有値も $p_i$ で，$\Tr(\rho'H)=\sum_{i,j}p_jE_i|\langle\psi_i,U\phi_j\rangle|^2$（$\phi_j$ は $\rho$ の固有ベクトル $=\psi_j$）．行列 $D_{ij}\defeq|\langle\psi_i,U\psi_j\rangle|^2$ は二重確率行列なので，$\Tr(\rho'H)=\sum_iE_i(Dp)_i$．$Dp$ は $p$ の成分の平均化で，$p$ が減少列のとき部分和 $\sum_{i\le m}(Dp)_i\le\sum_{i\le m}p_i$（$m=1,\dots,n$，等号は $m=n$）．Abel の総和公式から $\sum_iE_i(Dp)_i-\sum_iE_ip_i=\sum_{m<n}(E_m-E_{m+1})\sum_{i\le m}((Dp)_i-p_i)\ge0$（$E_m-E_{m+1}\le0$ と部分和の差 $\le0$）．
+($\Rightarrow$) $\rho$ の固有値を降順に $p_1\ge\dots\ge p_n$ とし，$\rho_0\defeq\sum_jp_j\ket{\psi_j}\bra{\psi_j}$ とおくと，あるユニタリ $U$ で $\rho_0=U\rho U^*$．受動性から $\Tr(\rho H)\le\Tr(\rho_0H)$．一方 ($\Leftarrow$) から $\rho_0$ は受動的なので $\Tr(\rho H)=\Tr(U^*\rho_0UH)\ge\Tr(\rho_0H)$．よって $\Tr(\rho H)=\min_V\Tr(V\rho V^*H)$．自己共役な $K$ について $s\mapsto\Tr(e^{\ii sK}\rho e^{-\ii sK}H)$ は $s=0$ で最小なので，微分 $\ii\Tr([K,\rho]H)=\ii\Tr(K[\rho,H])$ は $0$．$\ii[\rho,H]$ は自己共役なので $K=\ii[\rho,H]$ とおくと $\Tr(K^2)=0$，$[\rho,H]=0$．よって $H$ の固有ベクトルからなる基底 $\psi_i$ で $\rho\psi_i=q_i\psi_i$ となり（$q$ は $p$ の並べ替え），$E_i<E_j$ かつ $q_i<q_j$ となる $i,j$ があれば，$\psi_i$ と $\psi_j$ を入れ替えるユニタリで $\Tr(\rho H)$ は $(q_j-q_i)(E_i-E_j)<0$ だけ変化し，最小性に反する．縮退した固有空間の中では基底を並べ替えて $q$ を減少列にできる．
+\end{proof}
+
+\begin{theorem}[Pusz--Woronowicz]\label{thm:52-pusz-woronowicz}
+\RLabel{引用}\cite{T07}．C$^*$ 力学系 $(\mathfrak A,\alpha)$ の状態 $\omega$ が完全受動的であるための必要十分条件は，$\omega$ がある $\beta\in[0,\infty]$ について $(\alpha,\beta)$-KMS 状態（$\beta=\infty$ は基底状態）であることである．
+\end{theorem}
+
+\begin{remark}
+定理~\ref{thm:52-pusz-woronowicz} は，熱平衡状態（KMS 状態）を「第二法則（Kelvin の原理）を任意個の複製について満たす状態」として熱力学的に特徴づける．受動的だが完全受動的でない状態の例は，固有値が $H$ の固有値について減少するが Gibbs 形でない状態である（演習~\ref{ex:52-end-passive}）．
+\end{remark}

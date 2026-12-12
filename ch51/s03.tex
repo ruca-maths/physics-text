@@ -1,0 +1,45 @@
+\section{ランダムクラスター表現と Edwards--Sokal 結合}\label{sec:51-3}
+
+$G=(V,E)$ を有限グラフ，$q\ge2$ を整数，$p\defeq1-e^{-\beta}\in(0,1)$ とする．$\omega\in\{0,1\}^E$ について，$\omega_e=1$ の辺（\textbf{開いた辺}）で生成される部分グラフの連結成分（孤立点を含む）の数を $k(\omega)$，開いた辺の数を $o(\omega)$ とする．
+
+\begin{definition}[ランダムクラスター測度]\label{def:51-fk}
+\[
+\phi_{p,q}(\omega)\defeq\frac1{Z_{\mathrm{RC}}}p^{o(\omega)}(1-p)^{|E|-o(\omega)}q^{k(\omega)}
+\]
+を\textbf{ランダムクラスター測度}（FK 測度）という．$q=1$ は独立なボンドパーコレーションである．
+\end{definition}
+
+\begin{theorem}[Edwards--Sokal 結合]\label{thm:51-edwards-sokal}
+$\{1,\dots,q\}^V\times\{0,1\}^E$ 上の確率測度
+\[
+\psi(\sigma,\omega)\defeq\frac1{Z}\prod_{e=\{x,y\}\in E}\bigl((1-p)\mathbf 1_{\omega_e=0}+p\,\mathbf 1_{\omega_e=1}\mathbf 1_{\sigma_x=\sigma_y}\bigr)
+\]
+について：
+\begin{enumerate}
+\item $\sigma$ の周辺分布は Potts 測度 $\pi(\sigma)\propto\exp(\beta\sum_{\{x,y\}\in E}\delta_{\sigma_x\sigma_y})$．
+\item $\omega$ の周辺分布はランダムクラスター測度 $\phi_{p,q}$．
+\item $\omega$ を与えたときの $\sigma$ の条件付き分布は，$\omega$ の各連結成分上で $\sigma$ が定数で，その値が成分ごとに独立に $\{1,\dots,q\}$ から一様に選ばれる分布である．
+\item $\sigma$ を与えたとき，$\omega$ の各辺は独立で，$\sigma_x\ne\sigma_y$ ならば閉，$\sigma_x=\sigma_y$ ならば確率 $p$ で開．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\omega$ について和をとると，各辺の因子は $(1-p)+p\mathbf 1_{\sigma_x=\sigma_y}=e^{-\beta}+(1-e^{-\beta})\delta_{\sigma_x\sigma_y}=e^{-\beta}e^{\beta\delta_{\sigma_x\sigma_y}}$（$\delta=0,1$ で確かめる）．よって $\sum_\omega\psi\propto\exp(\beta\sum\delta_{\sigma_x\sigma_y})$．
+(2) $\omega$ を固定すると，$\psi(\sigma,\omega)\ne0$ は開いた辺の両端で $\sigma$ が等しいこと，すなわち $\sigma$ が各成分上で定数であることと同値で，そのとき $\psi\propto p^{o(\omega)}(1-p)^{|E|-o(\omega)}$．そのような $\sigma$ の数は $q^{k(\omega)}$．
+(3) (2) の計算から，$\omega$ を固定したとき許される $\sigma$ は等確率．
+(4) $\sigma$ を固定すると $\psi$ は辺ごとの因子の積で，各因子は (4) の分布に比例する．
+\end{proof}
+
+\begin{corollary}[相関とクラスターの連結性]\label{cor:51-fk-correlation}
+Potts 模型について，$x,y\in V$ に対し
+\[
+\pi(\sigma_x=\sigma_y)-\frac1q=\Bigl(1-\frac1q\Bigr)\phi_{p,q}(x\leftrightarrow y)
+\]
+（$x\leftrightarrow y$ は $x$ と $y$ が開いた辺の道で結ばれる事象）．特に Ising 模型（$q=2$，Ising の逆温度 $\beta_{\mathrm I}=\beta/2$）では $\langle\sigma_x\sigma_y\rangle=\phi_{p,2}(x\leftrightarrow y)$．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:51-edwards-sokal}(3) から，$x\leftrightarrow y$ ならば $\sigma_x=\sigma_y$，そうでなければ $\sigma_x$, $\sigma_y$ は独立一様で $\mathbb P(\sigma_x=\sigma_y)=\frac1q$．よって $\pi(\sigma_x=\sigma_y)=\phi(x\leftrightarrow y)+\frac1q(1-\phi(x\leftrightarrow y))$．Ising では $\sigma_x\sigma_y=2\delta_{\sigma_x\sigma_y}-1$．
+\end{proof}
+
+\begin{remark}
+系~\ref{cor:51-fk-correlation} により，スピン模型の長距離秩序はランダムクラスター模型の無限クラスターの存在（パーコレーション）と同値になる．ランダムクラスター測度は（$q\ge1$ で）FKG 格子条件を満たし，$p$ について単調であるので，臨界点 $p_c(q)$ が定義される（\RLabel{引用}\cite{T06}）．
+\end{remark}

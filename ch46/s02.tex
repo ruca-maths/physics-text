@@ -1,0 +1,47 @@
+\section{断熱到達可能性の公理}\label{sec:46-2}
+
+\begin{definition}[断熱到達可能性]\label{def:46-adiabatic}
+状態 $X,Y$（同じとは限らない状態空間の元）について，$X$ から $Y$ へ\textbf{断熱的に到達可能}であることを $X\prec Y$ と書く．物理的には，系の外部の装置が元の状態に戻り，その正味の変化が錘の位置の変化（力学的な仕事）だけであるような過程で $X$ を $Y$ に変えられることを意味する．
+\begin{itemize}
+\item $X\prec Y$ かつ $Y\prec X$ のとき $X\stackrel{A}{\sim}Y$（\textbf{断熱的に同値}）と書く．
+\item $X\prec Y$ かつ $Y\not\prec X$ のとき $X\prec\prec Y$ と書く．
+\end{itemize}
+\end{definition}
+
+\begin{axiom}[断熱到達可能性の公理]\label{ax:46-A}
+\begin{enumerate}
+\item[(A1)] 反射律：$X\stackrel{A}{\sim}X$．
+\item[(A2)] 推移律：$X\prec Y$ かつ $Y\prec Z$ ならば $X\prec Z$．
+\item[(A3)] 整合性：$X\prec X'$ かつ $Y\prec Y'$ ならば $(X,Y)\prec(X',Y')$．
+\item[(A4)] 縮尺不変性：$X\prec Y$ ならば，すべての $t>0$ について $tX\prec tY$．
+\item[(A5)] 分割と再結合：$0<\lambda<1$ について $X\stackrel{A}{\sim}(\lambda X,(1-\lambda)X)$．
+\item[(A6)] 安定性：状態 $Z_0,Z_1$ と正の数列 $\epsilon_n\to0$ について，すべての $n$ で $(X,\epsilon_nZ_0)\prec(Y,\epsilon_nZ_1)$ ならば $X\prec Y$．
+\end{enumerate}
+\end{axiom}
+
+\begin{axiom}[比較仮説]\label{ax:46-CH}
+（CH）各状態空間 $\Gamma$ の任意の多重縮尺コピーの中で，任意の 2 状態 $X,Y$ は比較可能である：$X\prec Y$ または $Y\prec X$．
+\end{axiom}
+
+\begin{remark}
+比較仮説は，単純系（\S\ref{sec:46-5}）については他の公理から導かれる定理であり（\RLabel{引用}\cite{T01}），単純系の合成についても熱的接触の公理から導かれる．異なる化学組成をもつ系の間の比較は，化学反応が実際に起こるかどうかに依存し，\S\ref{sec:46-7} で扱う．
+\end{remark}
+
+\begin{lemma}[分割の一般化]\label{lem:46-splitting}
+$\lambda_1,\dots,\lambda_k>0$, $\sum\lambda_i=1$ について $X\stackrel{A}{\sim}(\lambda_1X,\dots,\lambda_kX)$．また $s,t>0$ について $((sX,tX))\stackrel{A}{\sim}(s+t)X$．
+\end{lemma}
+\begin{proof}
+$k$ についての帰納法：(A5) から $X\stackrel{A}{\sim}(\lambda_1X,(1-\lambda_1)X)$，$(1-\lambda_1)X$ に帰納法の仮定と (A4) を適用し，(A3) で組み合わせる（$\mu_i=\lambda_i/(1-\lambda_1)$ として $(1-\lambda_1)X\stackrel{A}{\sim}((1-\lambda_1)\mu_2X,\dots)$）．後半は (A5) を $(s+t)X$ に $\lambda=\frac s{s+t}$ で適用し (A4) を用いる．
+\end{proof}
+
+\begin{lemma}[消去律]\label{lem:46-cancellation}
+$(X,Z)\prec(Y,Z)$ ならば $X\prec Y$．
+\end{lemma}
+\begin{proof}
+$n\in\N$ とする．(A4) から $(\frac1nX,\frac1nZ)\prec(\frac1nY,\frac1nZ)$．補題~\ref{lem:46-splitting} と (A3) を繰り返し用いると
+\begin{align*}
+\Bigl(X,\frac1nZ\Bigr)&\stackrel{A}{\sim}\Bigl(\frac{n-1}nX,\frac1nX,\frac1nZ\Bigr)\prec\Bigl(\frac{n-1}nX,\frac1nY,\frac1nZ\Bigr)\\
+&\stackrel{A}{\sim}\Bigl(\frac{n-2}nX,\frac1nY,\frac1nX,\frac1nZ\Bigr)\prec\Bigl(\frac{n-2}nX,\frac2nY,\frac1nZ\Bigr)\prec\cdots\prec\Bigl(Y,\frac1nZ\Bigr)
+\end{align*}
+（各段で $\frac1nX$ と $\frac1nZ$ の組を $\frac1nY$ と $\frac1nZ$ の組に置き換え，$\frac jnY$ と $\frac1nY$ を再結合する）．(A2) から $(X,\frac1nZ)\prec(Y,\frac1nZ)$ がすべての $n$ で成り立ち，(A6)（$Z_0=Z_1=Z$, $\epsilon_n=\frac1n$）から $X\prec Y$．
+\end{proof}

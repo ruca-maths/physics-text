@@ -1,0 +1,40 @@
+\section{Legendre--Fenchel 変換と Cramér の定理}\label{sec:49-2}
+
+\begin{definition}[Legendre--Fenchel 変換]\label{def:49-legendre-fenchel}
+$\Lambda\colon\R^d\to(-\infty,\infty]$ について
+\[
+\Lambda^*(x)\defeq\sup_{\lambda\in\R^d}\bigl(\langle\lambda,x\rangle-\Lambda(\lambda)\bigr)
+\]
+を \textbf{Legendre--Fenchel 変換}という．
+\end{definition}
+
+\begin{lemma}[基本性質]\label{lem:49-fenchel}
+$\Lambda$ が至る所有限な凸関数で $\Lambda(0)=0$ とする．
+\begin{enumerate}
+\item $\Lambda^*$ は凸，下半連続で $\Lambda^*\ge0$．
+\item $\Lambda$ が $\eta$ で微分可能ならば，$y\defeq\nabla\Lambda(\eta)$ について $\Lambda^*(y)=\langle\eta,y\rangle-\Lambda(\eta)$ で，$y$ は $\lambda\mapsto\langle\lambda,z\rangle-\Lambda(\lambda)$ の最大値を $\eta$ でとる唯一の $z$ である．
+\item $\Lambda^*$ は良いレート関数である（等位集合はコンパクト）．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) アフィン関数 $x\mapsto\langle\lambda,x\rangle-\Lambda(\lambda)$ の上限なので凸かつ下半連続．$\lambda=0$ で $\Lambda^*\ge0$．
+(2) 凸関数 $\lambda\mapsto\Lambda(\lambda)-\langle\lambda,y\rangle$ は $\eta$ で勾配 $0$ なので最小値をとる（凸関数の臨界点は最小点）．したがって $\Lambda^*(y)=\langle\eta,y\rangle-\Lambda(\eta)$．逆に $\langle\lambda,z\rangle-\Lambda(\lambda)$ が $\eta$ で最大ならば $z=\nabla\Lambda(\eta)=y$．
+(3) $|x|$ が大きいとき，$\lambda=t\frac x{|x|}$ について $\Lambda^*(x)\ge t|x|-\max_{|\lambda|=t}\Lambda(\lambda)$（$\Lambda$ は連続なので球面上で有界）．よって $\Lambda^*(x)\le\alpha$ ならば $|x|\le(\alpha+\max_{|\lambda|=t}\Lambda)/t$ で等位集合は有界，(1) から閉．
+\end{proof}
+
+\begin{theorem}[Cramér の定理]\label{thm:49-cramer}
+$X_1,X_2,\dots$ を $\R^d$ 値の独立同分布な確率変数とし，対数モーメント母関数 $\Lambda(\lambda)\defeq\log\mathbb E\,e^{\langle\lambda,X_1\rangle}$ がすべての $\lambda\in\R^d$ で有限であるとする．このとき $\bar X_n\defeq\frac1n\sum_{i=1}^nX_i$ の分布 $\mu_n$ は，良いレート関数 $\Lambda^*$ をもつ LDP を満たす．
+\end{theorem}
+\begin{proof}
+$\Lambda$ は凸（Hölder の不等式）で，優収束定理により微分可能（$|X|e^{\langle\lambda,X\rangle}\le C_\epsilon e^{\langle\lambda,X\rangle+\epsilon|X|}$ は $\lambda$ の近傍で一様に可積分；$e^{\epsilon|X|}\le\sum_\pm\sum_ie^{\pm\epsilon X^i}$）．独立性から $\frac1n\log\mathbb E\,e^{n\langle\lambda,\bar X_n\rangle}=\Lambda(\lambda)$．よって Gärtner--Ellis の定理（定理~\ref{thm:49-gartner-ellis}）の仮定が成り立つ．
+\end{proof}
+
+\begin{example}\label{ex:49-cramer-examples}
+\begin{enumerate}
+\item 公平な硬貨（$X_i\in\{0,1\}$，確率 $\frac12$）：$\Lambda(\lambda)=\log\frac{1+e^\lambda}2$，$\Lambda^*(x)=x\log x+(1-x)\log(1-x)+\log2$（$x\in[0,1]$），$[0,1]$ の外で $\infty$．
+\item 標準正規分布：$\Lambda(\lambda)=\frac{|\lambda|^2}2$，$\Lambda^*(x)=\frac{|x|^2}2$．
+\end{enumerate}
+\end{example}
+\begin{proof}
+(1) $x\in(0,1)$ で $\frac{\dd}{\dd\lambda}(\lambda x-\Lambda(\lambda))=x-\frac{e^\lambda}{1+e^\lambda}=0$ から $e^\lambda=\frac x{1-x}$．代入して $x\log\frac x{1-x}-\log\frac{1}{2(1-x)}=x\log x+(1-x)\log(1-x)+\log2$．$x>1$ では $\lambda\to\infty$ で $\lambda x-\Lambda(\lambda)\ge\lambda(x-1)\to\infty$．端点は連続性（下半連続な凸関数の線分上の極限）．(2) 最大は $\lambda=x$．
+\end{proof}

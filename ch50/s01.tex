@@ -1,0 +1,29 @@
+\section{有限系の統計集団}\label{sec:50-1}
+
+\begin{definition}[古典気体の統計集団]\label{def:50-ensembles}
+体積 $V$ の有界領域 $\Lambda\subset\R^3$ 内の $N$ 個の同種粒子の位相空間 $\Gamma_N\defeq(\Lambda\times\R^3)^N$ 上の Hamilton 関数 $H_N(q,p)=\sum_i\frac{|p_i|^2}{2m}+U_N(q)$ について，
+\begin{enumerate}
+\item \textbf{微小正準集団}：エネルギー面 $\{H_N=E\}$ 上の微小正準測度（ch48 定義~\ref{def:48-microcanonical}）を正規化したもの．$\Omega_N(E)\defeq\frac1{N!h^{3N}}\mathrm{vol}\{H_N\le E\}$ について $S(E)\defeq k\log\Omega_N'(E)$（または $k\log\Omega_N(E)$）を微小正準エントロピーという．
+\item \textbf{正準集団}：$\frac1{Z_N(\beta)}e^{-\beta H_N}\frac{\dd q\,\dd p}{N!h^{3N}}$，$Z_N(\beta)\defeq\int e^{-\beta H_N}\frac{\dd q\,\dd p}{N!h^{3N}}$（\textbf{分配関数}），$F\defeq-\beta^{-1}\log Z_N$（Helmholtz の自由エネルギー）．
+\item \textbf{大正準集団}：$\bigsqcup_N\Gamma_N$ 上の測度 $\frac1{\Xi}z^Ne^{-\beta H_N}\frac{\dd q\,\dd p}{N!h^{3N}}$（$z>0$ は活量），$\Xi\defeq\sum_Nz^NZ_N(\beta)$（\textbf{大分配関数}），$\beta PV\defeq\log\Xi$．
+\end{enumerate}
+（$h$ は Planck 定数，$N!$ は同種粒子の区別不可能性による補正で，古典論の内部からは導かれない；ch55, ch60 参照．）
+\end{definition}
+
+\begin{proposition}[分配関数と熱力学量]\label{prop:50-thermo-quantities}
+正準集団のもとで
+\[
+\langle H_N\rangle=-\frac{\partial}{\partial\beta}\log Z_N,\qquad\langle(H_N-\langle H_N\rangle)^2\rangle=\frac{\partial^2}{\partial\beta^2}\log Z_N\ge0
+\]
+（$Z_N$ が有限な範囲で微分と積分の交換が許される）．特に $\log Z_N$ は $\beta$ の凸関数で，比熱 $C=k\beta^2\langle(\Delta H)^2\rangle$ は非負である．
+\end{proposition}
+\begin{proof}
+$\partial_\beta Z=-\int He^{-\beta H}$, $\partial_\beta^2Z=\int H^2e^{-\beta H}$（優収束定理：$\beta$ の近傍で $H^ke^{-\beta H}\le C_\epsilon e^{-(\beta-\epsilon)H}$，$H$ は下に有界と仮定）．$\partial_\beta^2\log Z=\frac{Z''}{Z}-\bigl(\frac{Z'}Z\bigr)^2=\langle H^2\rangle-\langle H\rangle^2$．
+\end{proof}
+
+\begin{example}[理想気体]\label{ex:50-ideal-gas}
+$U_N=0$ のとき $Z_N(\beta)=\frac{V^N}{N!}\bigl(\frac{2\pi m}{\beta h^2}\bigr)^{3N/2}$，$\langle H_N\rangle=\frac32NkT$（$\beta=1/kT$），$\Xi=\exp\bigl(zV(\frac{2\pi m}{\beta h^2})^{3/2}\bigr)$ で $PV=\langle N\rangle kT$．
+\end{example}
+\begin{proof}
+Gauss 積分 $\int_{\R^3}e^{-\beta|p|^2/2m}\dd p=(2\pi m/\beta)^{3/2}$．$\langle H\rangle=-\partial_\beta\log Z=\frac{3N}{2\beta}$．$\log\Xi=zV\lambda^{-3}$（$\lambda\defeq h\sqrt{\beta/2\pi m}$），$\langle N\rangle=z\partial_z\log\Xi=zV\lambda^{-3}=\log\Xi=\beta PV$．
+\end{proof}

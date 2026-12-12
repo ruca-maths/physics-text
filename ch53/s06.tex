@@ -1,0 +1,52 @@
+\section{線形応答と揺動散逸関係}\label{sec:53-6}
+
+本節では $w$ が $\pi(x)\propto e^{-\beta E(x)}$ について詳細つり合いを満たす既約な Markov 連鎖とし，$\ell^2(\pi)$ の内積を $\langle f,g\rangle_\pi\defeq\sum_x\pi(x)f(x)g(x)$ とする．
+
+\begin{lemma}[Dirichlet 形式]\label{lem:53-dirichlet}
+$\langle f,Lg\rangle_\pi=-\frac12\sum_{x\ne y}\pi(x)w(x,y)\bigl(f(y)-f(x)\bigr)\bigl(g(y)-g(x)\bigr)$．特に $L$ は $\ell^2(\pi)$ 上で自己共役かつ非正である．
+\end{lemma}
+\begin{proof}
+$\langle f,Lg\rangle_\pi=\sum_{x\ne y}\pi(x)w(x,y)f(x)(g(y)-g(x))$．$x$ と $y$ を入れ替え，$\pi(x)w(x,y)=\pi(y)w(y,x)$ を用いると $=-\sum_{x\ne y}\pi(x)w(x,y)f(y)(g(y)-g(x))$．二つの表示を平均する．
+\end{proof}
+
+\begin{definition}[外場による摂動]\label{def:53-perturbation}
+観測量 $A\colon X\to\R$ と，有界な可測関数 $h\colon[0,\infty)\to\R$（外場）について，時刻 $t$ の遷移率を
+\[
+w_{h(t)}(x,y)\defeq w(x,y)\,e^{\beta h(t)(A(y)-A(x))/2}
+\]
+とする．各 $h$ について $w_h$ は $\pi_h(x)\propto\pi(x)e^{\beta hA(x)}$（エネルギー $E-hA$ の Gibbs 分布）について詳細つり合いを満たす．対応する生成作用素を $L_h$，$L'\defeq\frac{\dd}{\dd h}L_h|_{h=0}$ とする：$(L'g)(x)=\frac\beta2\sum_{y\ne x}w(x,y)(A(y)-A(x))(g(y)-g(x))$．
+\end{definition}
+
+\begin{theorem}[揺動散逸関係]\label{thm:53-fdt}
+初期分布を $\pi$ とし，摂動された時間発展の分布を $p_t$ とする．観測量 $B$ について
+\[
+\mathbb E_{p_t}[B]-\mathbb E_\pi[B]=\int_0^tR_{BA}(t-s)h(s)\,\dd s+O\bigl(\|h\|_\infty^2\bigr)\qquad(t\text{ は有界区間内}),
+\]
+ここで\textbf{応答関数} $R_{BA}$ は平衡時間相関関数 $C_{AB}(t)\defeq\mathbb E_\pi[A(X_0)B(X_t)]=\langle A,e^{tL}B\rangle_\pi$ により
+\[
+R_{BA}(t)=-\beta\frac{\dd}{\dd t}C_{AB}(t)\quad(t>0)
+\]
+と表される．
+\end{theorem}
+\begin{proof}
+$p_t$ は $\frac{\dd}{\dd t}p_t=p_tL_{h(t)}$ を満たす．$\frac{\dd}{\dd s}\bigl(p_se^{(t-s)L}\bigr)=p_s(L_{h(s)}-L)e^{(t-s)L}$ を $0$ から $t$ まで積分し，$\pi e^{tL}=\pi$ を用いると（Duhamel の公式）
+\[
+p_t-\pi=\int_0^tp_s\bigl(L_{h(s)}-L\bigr)e^{(t-s)L}\dd s .
+\]
+$L_h-L=hL'+O(h^2)$（行列ノルムで，$h$ が有界の範囲で一様）と $p_s-\pi=O(\|h\|_\infty)$（上の式から）を代入すると
+\[
+p_tB-\pi B=\int_0^th(s)\,\pi L'e^{(t-s)L}B\,\dd s+O(\|h\|_\infty^2).
+\]
+$\pi L'g=\sum_x\pi(x)(L'g)(x)=\frac\beta2\sum_{x\ne y}\pi(x)w(x,y)(A(y)-A(x))(g(y)-g(x))=-\beta\langle A,Lg\rangle_\pi$（補題~\ref{lem:53-dirichlet}）．$g=e^{uL}B$ とおくと $R_{BA}(u)=-\beta\langle A,Le^{uL}B\rangle_\pi=-\beta\frac{\dd}{\dd u}C_{AB}(u)$．
+\end{proof}
+
+\begin{corollary}[静的な揺動散逸関係]\label{cor:53-static-fdt}
+$\frac{\dd}{\dd h}\mathbb E_{\pi_h}[B]\big|_{h=0}=\beta\bigl(\mathbb E_\pi[AB]-\mathbb E_\pi[A]\mathbb E_\pi[B]\bigr)$．
+\end{corollary}
+\begin{proof}
+$\mathbb E_{\pi_h}[B]=\frac{\sum\pi Be^{\beta hA}}{\sum\pi e^{\beta hA}}$ を $h=0$ で微分する．定理~\ref{thm:53-fdt} で $h$ を定数とし $t\to\infty$ としても同じ結果を得る：$\int_0^\infty R_{BA}=\beta(C_{AB}(0)-C_{AB}(\infty))$，$C_{AB}(\infty)=\mathbb E_\pi A\,\mathbb E_\pi B$（系~\ref{cor:53-convergence}）．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:53-fdt} は，外場に対する応答（散逸）が平衡状態のゆらぎ（相関関数）で決まるという\textbf{揺動散逸関係}であり，Einstein の関係（拡散係数と移動度），Nyquist の定理（熱雑音と電気抵抗），久保公式（輸送係数の Green--久保公式）の原型である．Hamilton 力学系や量子系での久保公式の導出では，摂動の 1 次の項が熱力学的極限で一様に正当化されるかという問題（van Kampen の批判）が残り，一般には未解決である（\RLabel{引用}\cite{T15}）．
+\end{remark}

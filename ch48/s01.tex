@@ -1,0 +1,28 @@
+\section{測度保存変換と Poincaré の回帰定理}\label{sec:48-1}
+
+\begin{definition}[測度保存変換]\label{def:48-mpt}
+$(X,\mathcal F,\mu)$ を確率空間とする．可測写像 $T\colon X\to X$ が\textbf{測度保存}であるとは，すべての $A\in\mathcal F$ について $\mu(T^{-1}A)=\mu(A)$ となることをいう．$(X,\mathcal F,\mu,T)$ を\textbf{測度保存系}という．可測な流れ $\{\phi_t\}_{t\in\R}$（$(t,x)\mapsto\phi_t(x)$ が可測，$\phi_{t+s}=\phi_t\circ\phi_s$）で各 $\phi_t$ が測度保存のものを\textbf{測度保存流}という．
+\end{definition}
+
+\begin{example}\label{ex:48-mpt}
+\begin{enumerate}
+\item \textbf{回転}：$X=\R/\Z$，Lebesgue 測度，$T_\alpha x=x+\alpha$．
+\item \textbf{倍角写像}：$X=\R/\Z$，$Tx=2x$．$T^{-1}[a,b)=[\frac a2,\frac b2)\cup[\frac{a+1}2,\frac{b+1}2)$ で測度は $b-a$．
+\item \textbf{Bernoulli シフト}：$X=\{1,\dots,k\}^{\Z}$，直積測度 $\mu=p^{\otimes\Z}$（ch10 定理~\ref{thm:10-kolmogorov}），$(Tx)_n=x_{n+1}$．
+\item \textbf{Hamilton 流}：シンプレクティック多様体上の Hamilton 流は Liouville 測度を保存する（ch35 定理~\ref{thm:35-liouville}）．エネルギー面への制限は \S\ref{sec:48-6} で扱う．
+\end{enumerate}
+\end{example}
+\begin{proof}
+(1) Lebesgue 測度の平行移動不変性．(2) 区間で確かめれば，Dynkin の $\pi$-$\lambda$ 定理（ch08 補題~\ref{lem:08-dynkin}）によりすべての Borel 集合で成り立つ．(3) 筒集合 $\{x_m=a_m,\dots,x_{m+l}=a_{m+l}\}$ の逆像は添字をずらした筒集合で測度は等しく，$\pi$-$\lambda$ 定理による．
+\end{proof}
+
+\begin{theorem}[Poincaré の回帰定理]\label{thm:48-poincare}
+$(X,\mathcal F,\mu,T)$ を測度保存系，$A\in\mathcal F$ とする．このとき $\mu$-a.e.\ の $x\in A$ について，$T^nx\in A$ となる $n\ge1$ が無限に多く存在する．
+\end{theorem}
+\begin{proof}
+$B\defeq\{x\in A\st T^nx\notin A\ (\forall n\ge1)\}$（$A$ から出て二度と戻らない点）とする．$B=A\setminus\bigcup_{n\ge1}T^{-n}A$ は可測．$n\ne m$ について $T^{-n}B\cap T^{-m}B=\emptyset$：$n<m$ で $x\in T^{-n}B\cap T^{-m}B$ ならば $y\defeq T^nx\in B$ かつ $T^{m-n}y\in B\subset A$ となり $B$ の定義に反する．よって $\sum_{n\ge0}\mu(T^{-n}B)\le\mu(X)=1$ で，各項は $\mu(B)$ に等しいので $\mu(B)=0$．無限回の回帰：$C\defeq\{x\in A\st T^nx\in A\text{ となる }n\ge1\text{ は有限個}\}$ とする．$x\in C$ が一度も戻らなければ $x\in B$，そうでなければ最後の回帰時刻を $N$ として $T^Nx\in B$．よって $C\subset\bigcup_{N\ge0}T^{-N}B$ で，$\mu(T^{-N}B)=\mu(B)=0$ から $\mu(C)=0$．
+\end{proof}
+
+\begin{remark}
+Zermelo（1896）は回帰定理を根拠に，Boltzmann の H 定理（エントロピーの単調増加）は力学と矛盾すると批判した．回帰時間は巨視的な系では宇宙の年齢を桁違いに超え，この「矛盾」は H 定理を確率的・典型的な主張として理解することで解消される（ch53）．
+\end{remark}

@@ -1,0 +1,59 @@
+\section{Jarzynski 等式とゆらぎの定理}\label{sec:53-5}
+
+\begin{theorem}[Markov 連鎖の Jarzynski 等式]\label{thm:53-jarzynski}
+有限集合 $X$ 上のエネルギー関数の列 $E_0,E_1,\dots,E_n$ と $\beta>0$ について，$\pi_k(x)\defeq e^{-\beta E_k(x)}/Z_k$ とし，$P_k$ を $\pi_k$ を定常分布にもつ確率行列（$\pi_kP_k=\pi_k$）とする．次の過程を考える：$X_0\sim\pi_0$；$k=0,\dots,n-1$ について，まずパラメータを $E_k$ から $E_{k+1}$ に切り替え（系に仕事 $E_{k+1}(X_k)-E_k(X_k)$ がなされる），次に $X_{k+1}\sim P_{k+1}(X_k,\cdot)$ と遷移する（熱浴との熱のやりとり）．全仕事 $W\defeq\sum_{k=0}^{n-1}\bigl(E_{k+1}(X_k)-E_k(X_k)\bigr)$ について
+\[
+\mathbb E\bigl[e^{-\beta W}\bigr]=\frac{Z_n}{Z_0}=e^{-\beta\Delta F},\qquad\mathbb E[W]\ge\Delta F\defeq F_n-F_0,\quad F_k\defeq-\beta^{-1}\log Z_k .
+\]
+\end{theorem}
+\begin{proof}
+$W_k\defeq\sum_{j<k}(E_{j+1}(X_j)-E_j(X_j))$ とし，$g_k(x)\defeq\mathbb E[e^{-\beta W_k};X_k=x]$ とおく．$g_k(x)=e^{-\beta E_k(x)}/Z_0$ を帰納法で示す．$k=0$ では $g_0=\pi_0$．$k$ で成り立てば，Markov 性から
+\begin{align*}
+g_{k+1}(y)&=\sum_xg_k(x)e^{-\beta(E_{k+1}(x)-E_k(x))}P_{k+1}(x,y)\\
+&=\frac1{Z_0}\sum_xe^{-\beta E_{k+1}(x)}P_{k+1}(x,y)\\
+&=\frac{Z_{k+1}}{Z_0}(\pi_{k+1}P_{k+1})(y)=\frac{e^{-\beta E_{k+1}(y)}}{Z_0}.
+\end{align*}
+$\mathbb E[e^{-\beta W}]=\sum_xg_n(x)=Z_n/Z_0$．不等式は Jensen の不等式 $e^{-\beta\mathbb E W}\le\mathbb E e^{-\beta W}$ から．
+\end{proof}
+
+\begin{definition}[経路のエントロピー生成]\label{def:53-path-entropy}
+既約な確率行列 $P$ が「$P(x,y)>0\iff P(y,x)>0$」を満たし，$\pi$ をその定常分布とする．定常 Markov 連鎖 $X_0\sim\pi$ の経路 $\gamma=(x_0,\dots,x_n)$ の確率を $\mathbb P(\gamma)=\pi(x_0)\prod_{k}P(x_k,x_{k+1})$，逆向きの経路を $\hat\gamma\defeq(x_n,\dots,x_0)$ とし，
+\[
+S_n(\gamma)\defeq\log\frac{\mathbb P(\gamma)}{\mathbb P(\hat\gamma)}=\log\frac{\pi(x_0)}{\pi(x_n)}+\sum_{k=0}^{n-1}\log\frac{P(x_k,x_{k+1})}{P(x_{k+1},x_k)}
+\]
+を\textbf{エントロピー生成}という（$\mathbb P(\gamma)>0$ の経路について）．詳細つり合いのもとでは $S_n\equiv0$ である．
+\end{definition}
+
+\begin{theorem}[有限時間のゆらぎの定理]\label{thm:53-fluctuation}
+定義~\ref{def:53-path-entropy} の状況で，すべての $s\in\R$ について
+\begin{align*}
+\mathbb P(S_n&=-s)=e^{-s}\,\mathbb P(S_n=s),\qquad\mathbb E\bigl[e^{-S_n}\bigr]=1,\qquad\mathbb E[S_n]\ge0 .
+\end{align*}
+\end{theorem}
+\begin{proof}
+経路の反転 $\gamma\mapsto\hat\gamma$ は $\mathbb P>0$ の経路全体の上の全単射（対合）で，$S_n(\hat\gamma)=-S_n(\gamma)$．よって
+\begin{align*}
+\mathbb P(S_n=-s)&=\sum_{S_n(\gamma)=-s}\mathbb P(\gamma)=\sum_{S_n(\hat\gamma)=s}\mathbb P(\gamma)\\
+&=\sum_{S_n(\eta)=s}\mathbb P(\hat\eta)=\sum_{S_n(\eta)=s}e^{-S_n(\eta)}\mathbb P(\eta)=e^{-s}\mathbb P(S_n=s).
+\end{align*}
+$s$ について和をとると $\mathbb E[e^{-S_n}]=\sum_s e^{-s}\mathbb P(S_n=s)=\sum_s\mathbb P(S_n=-s)=1$．Jensen の不等式から $\mathbb E[S_n]\ge0$．
+\end{proof}
+
+\begin{corollary}[Gallavotti--Cohen 型の対称性]\label{cor:53-gallavotti-cohen}
+$S_n/n$ がレート関数 $I$ の LDP（ch49 定義~\ref{def:49-ldp}）を満たし，$I$ が $\pm s$ で連続（有限）ならば，$I(-s)=I(s)+s$．
+\end{corollary}
+\begin{proof}
+$\Lambda_n(\lambda)\defeq\log\mathbb E e^{\lambda S_n}$ について，定理~\ref{thm:53-fluctuation} から $\mathbb E e^{\lambda S_n}=\sum_se^{\lambda s}\mathbb P(S_n=s)=\sum_se^{-\lambda s}\mathbb P(S_n=-s)=\sum_se^{-\lambda s}e^{-s}\mathbb P(S_n=s)=\mathbb Ee^{-(1+\lambda)S_n}$．よって $\Lambda_n(\lambda)=\Lambda_n(-1-\lambda)$（Gärtner--Ellis の定理が使える場合はこれから直ちに従う）．一般に，$B_\pm\defeq(\pm s-\delta,\pm s+\delta)$ とすると，経路の反転により $\mathbb P(S_n/n\in B_-)=\mathbb E[e^{-S_n};S_n/n\in B_+]$ で，$S_n/n\in B_+$ のとき $e^{-S_n}\in[e^{-n(s+\delta)},e^{-n(s-\delta)}]$．したがって
+\[
+e^{-n(s+\delta)}\mathbb P(S_n/n\in B_+)\le\mathbb P(S_n/n\in B_-)\le e^{-n(s-\delta)}\mathbb P(S_n/n\in B_+).
+\]
+$\frac1n\log$ をとり，LDP の下界（開集合 $B_\pm$）と上界（閉包 $\bar B_\pm$）を適用すると
+\[
+-\inf_{B_-}I\le-(s-\delta)-\inf_{\bar B_+}I,\qquad-\inf_{B_+}I-(s+\delta)\le-\inf_{\bar B_-}I .
+\]
+$\delta\to0$ とすると $I$ の連続性から $I(-s)\ge I(s)+s$ かつ $I(s)+s\ge I(-s)$．
+\end{proof}
+
+\begin{remark}
+Gallavotti と Cohen（1995）は，Anosov 系（一様双曲的な力学系）の位相空間の収縮率について同じ対称性を証明した（\RLabel{引用}\cite{T15}）．定理~\ref{thm:53-fluctuation} は第二法則 $\mathbb E[S_n]\ge0$ を等式 $\mathbb E[e^{-S_n}]=1$ に精密化し，エントロピーが減少する事象の確率が $\mathbb P(S_n\le-a)\le e^{-a}$ のように指数的に小さいことを示す．
+\end{remark}

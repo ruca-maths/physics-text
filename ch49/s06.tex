@@ -1,0 +1,46 @@
+\section{統計力学への応用：アンサンブルの同等性}\label{sec:49-6}
+
+\begin{definition}[模型の設定]\label{def:49-ensemble-setting}
+各 $n$ について確率空間 $(\Omega_n,P_n)$（\textbf{事前測度}，例えば $n$ 個のスピンの一様分布）と，有界な可測関数 $h_n\colon\Omega_n\to[-M,M]$（\textbf{1 粒子あたりのエネルギー}）が与えられ，$h_n$ の分布が良いレート関数 $I$ の LDP を満たすとする．
+\begin{enumerate}
+\item \textbf{微小正準エントロピー}を $s(u)\defeq-I(u)$ とする（事前測度の全質量を $1$ に正規化した規約で，Boltzmann のエントロピー $\frac1n\log\#\{h_n\approx u\}$ から定数を引いたもの）．
+\item \textbf{正準集団}を $P_{n,\beta}(\dd\omega)\defeq e^{-n\beta h_n(\omega)}P_n(\dd\omega)/Z_n(\beta)$，\textbf{自由エネルギー}を $\varphi(\beta)\defeq\lim_n\frac1n\log Z_n(\beta)$ とする（$\beta\in\R$ は逆温度）．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[自由エネルギーとエントロピー]\label{prop:49-free-energy}
+$\varphi(\beta)$ は存在して $\varphi(\beta)=\sup_u\bigl(s(u)-\beta u\bigr)$ であり，$\varphi$ は凸である．正準集団のもとで $h_n$ の分布は，レート関数
+\[
+I_\beta(u)\defeq\beta u-s(u)+\varphi(\beta)
+\]
+の LDP を満たす．
+\end{proposition}
+\begin{proof}
+$h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上；$\mu_n$ の台は $[-M,M]$ に含まれる）に Varadhan の補題（定理~\ref{thm:49-varadhan}）を適用すると $\varphi(\beta)=\sup_u(-\beta u-I(u))$．アフィン関数の上限なので凸．後半は系~\ref{cor:49-tilted-ldp}．
+\end{proof}
+
+\begin{definition}[熱力学的同等性]\label{def:49-equivalence}
+エネルギー $u$ が逆温度 $\beta$ の正準集団と\textbf{同等}であるとは，$u$ が $I_\beta$ の唯一の零点であること，すなわち正準集団のもとで $h_n\to u$（指数的に速く）となることをいう．
+\end{definition}
+
+\begin{theorem}[アンサンブルの同等性と非同等性]\label{thm:49-equivalence}
+\begin{enumerate}
+\item $u$ が\textbf{ある} $\beta$ の正準集団の $I_\beta$ の零点ならば，$s(u)=s^{**}(u)$（$s^{**}$ は $s$ の凹包，$-s^{**}=(-s)^{**}$）である．したがって $s(u)<s^{**}(u)$ となる $u$（エントロピーが凹でない点）は，どの正準集団とも同等でない（\textbf{アンサンブルの非同等性}）．
+\item $s$ が $u$ で微分可能で，$\beta\defeq s'(u)$ について $s(v)<s(u)+\beta(v-u)$（すべての $v\ne u$）が成り立つならば（例えば $s$ が全体で狭義凹で $u$ が定義域の内点ならば），$u$ は逆温度 $\beta$ の正準集団と同等である．このとき $s(u)=\inf_\beta(\beta u+\varphi(\beta))$（エントロピーは自由エネルギーの Legendre 変換）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $I_\beta(u)=0$ は $\beta v-s(v)\ge\beta u-s(u)$（すべての $v$），すなわち $s(v)\le s(u)+\beta(v-u)$ を意味する．右辺は $s$ を上から押さえるアフィン関数なので，凹包の定義（$s$ 以上の凹関数の下限；アフィン関数の下限としても特徴づけられる）から $s^{**}(u)\le s(u)+\beta(u-u)=s(u)$．$s\le s^{**}$ は常に成り立つので等号．
+(2) 仮定から $v\mapsto\beta v-s(v)$ は $u$ で唯一の最小値をとり，$\varphi(\beta)=s(u)-\beta u$，$I_\beta(u)=0$，$I_\beta(v)>0$（$v\ne u$）．Legendre 変換：任意の $\beta'$ について $\varphi(\beta')\ge s(u)-\beta'u$ なので $\beta'u+\varphi(\beta')\ge s(u)$，$\beta'=\beta$ で等号．
+\end{proof}
+
+\begin{remark}
+短距離相互作用をもつ系では，部分系への分割の議論により $s$ は自動的に凹になり（ch50 の熱力学的極限），アンサンブルは同等である．長距離相互作用をもつ系（自己重力系，平均場模型，プラズマ）では $s$ が凹でないことがあり，負の比熱（微小正準集団でのみ現れる）などの現象が起こる（\RLabel{引用}\cite{T03}, \cite{T04}）．相転移点では $\varphi$ が微分可能でなく，Gärtner--Ellis の定理の仮定が破れる（\S\ref{sec:49-3} の注意）．
+\end{remark}
+
+\begin{example}[独立なスピン]\label{ex:49-spins}
+$\Omega_n=\{-1,1\}^n$（一様分布），$h_n=-\frac1n\sum_i\sigma_i$（外場中のスピンのエネルギー）とすると，Cramér の定理から $s(u)=-\frac{1+u}2\log(1+u)-\frac{1-u}2\log(1-u)$（$|u|\le1$）で，$\varphi(\beta)=\log\cosh\beta$．$s$ は狭義凹で，アンサンブルは同等である．
+\end{example}
+\begin{proof}
+$X_i=-\sigma_i$ は $\pm1$ を確率 $\frac12$ でとり，$\Lambda(\lambda)=\log\cosh\lambda$．例~\ref{ex:49-cramer-examples}(1) を $x=\frac{1+u}2$ で変数変換すると $\Lambda^*(u)=\frac{1+u}2\log(1+u)+\frac{1-u}2\log(1-u)$，$s=-\Lambda^*$．$\varphi(\beta)=\lim\frac1n\log\mathbb E\,e^{-n\beta h_n}=\Lambda(\beta)=\log\cosh\beta$．
+\end{proof}

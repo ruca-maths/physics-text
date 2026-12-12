@@ -1,0 +1,54 @@
+\section{Kolmogorov--Sinai エントロピー}\label{sec:48-5}
+
+\begin{definition}[分割のエントロピー]\label{def:48-partition-entropy}
+$X$ の有限可測分割 $\mathcal P=\{P_1,\dots,P_k\}$ について
+\[
+H(\mathcal P)\defeq-\sum_i\mu(P_i)\log\mu(P_i)\qquad(0\log0\defeq0)
+\]
+とし，二つの分割の\textbf{結び} $\mathcal P\vee\mathcal Q\defeq\{P\cap Q\}$，$T^{-1}\mathcal P\defeq\{T^{-1}P_i\}$ とする．
+\end{definition}
+
+\begin{lemma}[劣加法性]\label{lem:48-subadditive}
+$H(\mathcal P\vee\mathcal Q)\le H(\mathcal P)+H(\mathcal Q)$，$H(T^{-1}\mathcal P)=H(\mathcal P)$．また $k$ 個の原子をもつ分割について $H(\mathcal P)\le\log k$．
+\end{lemma}
+\begin{proof}
+$\varphi(t)\defeq-t\log t$ は $[0,1]$ 上の凹関数で，
+\[
+H(\mathcal P\vee\mathcal Q)-H(\mathcal Q)=\sum_j\mu(Q_j)\sum_i\varphi\Bigl(\frac{\mu(P_i\cap Q_j)}{\mu(Q_j)}\Bigr).
+\]
+ここで，Jensen の不等式（重み $\mu(Q_j)$）から $\sum_i\sum_j\mu(Q_j)\varphi(\cdot)\le\sum_i\varphi\bigl(\sum_j\mu(P_i\cap Q_j)\bigr)=H(\mathcal P)$．第 2 式は測度保存性．最後は Jensen の不等式 $\frac1k\sum\varphi(\mu(P_i))\le\varphi(\frac1k)$．
+\end{proof}
+
+\begin{lemma}[Fekete の補題]\label{lem:48-fekete}
+実数列 $a_n$ が $a_{n+m}\le a_n+a_m$ を満たせば，$\lim\frac{a_n}n=\inf_n\frac{a_n}n$（$-\infty$ を許す）．
+\end{lemma}
+\begin{proof}
+$m$ を固定し $n=qm+r$（$0\le r<m$）と書くと $a_n\le qa_m+a_r$，$\frac{a_n}n\le\frac{qm}n\frac{a_m}m+\frac{a_r}n$．$n\to\infty$ で $\limsup\frac{a_n}n\le\frac{a_m}m$．$m$ について下限をとる．
+\end{proof}
+
+\begin{definition}[Kolmogorov--Sinai エントロピー]\label{def:48-ks}
+$\mathcal P^{(n)}\defeq\mathcal P\vee T^{-1}\mathcal P\vee\cdots\vee T^{-(n-1)}\mathcal P$ とし，
+\[
+h(T,\mathcal P)\defeq\lim_{n\to\infty}\frac1nH(\mathcal P^{(n)}),\qquad h_{\mathrm{KS}}(T)\defeq\sup_{\mathcal P}h(T,\mathcal P)
+\]
+とする．極限は，$a_n\defeq H(\mathcal P^{(n)})$ が $a_{n+m}\le a_n+H(T^{-n}\mathcal P^{(m)})=a_n+a_m$（補題~\ref{lem:48-subadditive}）を満たすので Fekete の補題により存在する．
+\end{definition}
+
+\begin{theorem}[Kolmogorov--Sinai の生成定理]\label{thm:48-generator}
+\RLabel{引用}\cite{T14}．可逆な $T$ について，分割 $\mathcal P$ が\textbf{生成的}（$\bigvee_{n\in\Z}T^n\mathcal P$ が零集合を除いて $\mathcal F$ を生成する）ならば $h_{\mathrm{KS}}(T)=h(T,\mathcal P)$．非可逆な $T$ では $\bigvee_{n\ge0}T^{-n}\mathcal P$ が $\mathcal F$ を生成すれば同じ結論が成り立つ．
+\end{theorem}
+
+\begin{proposition}[例]\label{prop:48-entropy-examples}
+\begin{enumerate}
+\item $(p_1,\dots,p_k)$-Bernoulli シフトについて $h_{\mathrm{KS}}=-\sum_ip_i\log p_i$．
+\item 回転 $T_\alpha$ について $h_{\mathrm{KS}}=0$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\mathcal P\defeq\{\{x_0=i\}\}$ は生成的で，$\mathcal P^{(n)}$ の原子は筒集合 $\{x_0=i_0,\dots,x_{n-1}=i_{n-1}\}$（測度 $p_{i_0}\cdots p_{i_{n-1}}$）なので $H(\mathcal P^{(n)})=-n\sum p_i\log p_i$．定理~\ref{thm:48-generator} による．
+(2) $\alpha\notin\mathbb Q$ のとき $\mathcal P\defeq\{[0,\frac12),[\frac12,1)\}$ は生成的（軌道 $\{n\alpha\}$ の稠密性から，端点の像 $\{-n\alpha,\frac12-n\alpha\}$ で区切られた区間が任意に細かくなる）．$\mathcal P^{(n)}$ の原子は $2n$ 個の点 $-k\alpha,\frac12-k\alpha$（$0\le k<n$）で区切られた高々 $2n$ 個の区間なので，$H(\mathcal P^{(n)})\le\log(2n)$ で $h(T,\mathcal P)=0$．$\alpha\in\mathbb Q$ では $T^q=\mathrm{id}$ で，$\mathcal P^{(n)}$ の原子の数は $n$ について有界なので，任意の分割について $h=0$．
+\end{proof}
+
+\begin{remark}
+KS エントロピーは測度保存系の同型不変量である．Ornstein の定理（1970）は，Bernoulli シフトがエントロピーで完全に分類されることを示す：$(\frac12,\frac12)$-シフトと $(\frac14,\frac14,\frac14,\frac14)$-シフトはエントロピーが異なる（$\log2\ne\log4$）ので同型でない．物理的には，KS エントロピーは系の予測不可能性（単位時間あたりの情報の生成率）を測り，Pesin の公式により Lyapunov 指数の正の部分の和と関係する．
+\end{remark}

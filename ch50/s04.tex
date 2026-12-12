@@ -1,0 +1,40 @@
+\section{Gibbs 測度と DLR 条件}\label{sec:50-4}
+
+\begin{definition}[Gibbs 指定]\label{def:50-specification}
+$\Phi\in\mathcal B$，$\beta>0$，有限集合 $\Lambda$ について，$\Omega$ 上の確率核
+\[
+\gamma_\Lambda(f)(\tau)\defeq\frac1{Z_\Lambda^\tau}\sum_{\sigma_\Lambda\in\Omega_0^\Lambda}e^{-\beta H_\Lambda^\tau(\sigma_\Lambda)}f(\sigma_\Lambda\tau_{\Lambda^c}),\qquad Z_\Lambda^\tau\defeq\sum_{\sigma_\Lambda}e^{-\beta H_\Lambda^\tau(\sigma_\Lambda)}
+\]
+（$f$ は有界可測関数）を考える．$\gamma_\Lambda(f)$ は $\mathcal F_{\Lambda^c}$-可測で，$\gamma_\Lambda(\cdot)(\tau)$ は「$\Lambda$ の外を $\tau$ に固定したときの $\Lambda$ 内の Gibbs 分布」である．$\{\gamma_\Lambda\}$ を \textbf{Gibbs 指定}という．
+\end{definition}
+
+\begin{lemma}[整合性と準局所性]\label{lem:50-consistency}
+\begin{enumerate}
+\item $\Lambda\subset\Delta$ について $\gamma_\Delta\gamma_\Lambda=\gamma_\Delta$（$\gamma_\Delta(\gamma_\Lambda f)=\gamma_\Delta f$）．
+\item $f$ が連続ならば $\gamma_\Lambda f$ も連続である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\xi\defeq\sigma_{\Delta\setminus\Lambda}\tau_{\Delta^c}$ と書くと $H_\Delta^\tau(\sigma_\Delta)=H_\Lambda^\xi(\sigma_\Lambda)+K(\sigma_{\Delta\setminus\Lambda},\tau)$，ここで $K$ は $\Delta$ と交わり $\Lambda$ と交わらない $A$ の和で $\sigma_\Lambda$ によらない．$\gamma_\Lambda f(\sigma_{\Delta\setminus\Lambda}\tau)$ は $\sigma_\Lambda$ によらないので
+\begin{align*}
+Z_\Delta^\tau\,\gamma_\Delta(\gamma_\Lambda f)(\tau)&=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}\sum_{\sigma_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma_\Lambda)}\,\gamma_\Lambda f(\xi)=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}\sum_{\sigma'_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma'_\Lambda)}f(\sigma'_\Lambda\xi)\\
+&=\sum_{\sigma_\Delta}e^{-\beta H_\Delta^\tau(\sigma_\Delta)}f(\sigma_\Delta\tau_{\Delta^c})=Z_\Delta^\tau\,\gamma_\Delta f(\tau)
+\end{align*}
+（第 2 の等号で $Z_\Lambda^\xi\gamma_\Lambda f(\xi)=\sum_{\sigma'_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma'_\Lambda)}f(\sigma'_\Lambda\xi)$ を用いた）．
+(2) $\tau\mapsto H_\Lambda^\tau(\sigma_\Lambda)$ は連続である：$\sum_{A\cap\Lambda\ne\emptyset}\|\Phi_A\|<\infty$ から，有限個の $A$ の和で一様に近似され，各 $\Phi_A$ は局所関数で連続．$f$ の連続性とあわせて，$\gamma_\Lambda f$ は連続関数の有限和と商．
+\end{proof}
+
+\begin{definition}[Gibbs 測度（DLR 条件）]\label{def:50-gibbs}
+$\Omega$ 上の確率測度 $\mu$ が相互作用 $\Phi$，逆温度 $\beta$ の \textbf{Gibbs 測度}であるとは，すべての有限集合 $\Lambda$ と有界可測関数 $f$ について
+\[
+\mathbb E_\mu[f\mid\mathcal F_{\Lambda^c}]=\gamma_\Lambda f\quad\mu\text{-a.s.}
+\]
+（\textbf{DLR 方程式}）が成り立つことをいう．同値には，$\mu\gamma_\Lambda=\mu$（すべての $f$ で $\int\gamma_\Lambda f\,\dd\mu=\int f\,\dd\mu$）．Gibbs 測度の全体を $\mathcal G(\beta\Phi)$ と書く．
+\end{definition}
+\begin{proof}[同値性の証明]
+DLR 方程式から期待値をとれば $\mu\gamma_\Lambda=\mu$．逆に $\mu\gamma_\Lambda=\mu$ ならば，$\mathcal F_{\Lambda^c}$-可測な有界関数 $g$ について $\gamma_\Lambda(fg)=g\gamma_\Lambda f$（$\gamma_\Lambda$ は $\Lambda^c$ の配置を固定する）なので $\int fg\,\dd\mu=\int\gamma_\Lambda(fg)\dd\mu=\int g\,\gamma_\Lambda f\,\dd\mu$，すなわち $\gamma_\Lambda f$ は $f$ の条件付き期待値である．
+\end{proof}
+
+\begin{remark}[【仮説】平衡状態 = Gibbs 測度]
+無限系の熱平衡状態が Gibbs 測度で記述されることは，統計力学の基本的な\textbf{【仮説】}である．その根拠は，有限系の正準分布の自然な拡張であること，Gibbs の変分原理（\S\ref{sec:50-7}）により熱力学的な安定性（自由エネルギーの最小化）と同値であること，および微小正準集団からの導出（ch49 系~\ref{cor:49-gibbs-conditioning} の一般化）である．動力学から Gibbs 測度への収束を一般に示すことは未解決の問題である（ch48 \S\ref{sec:48-7}）．
+\end{remark}

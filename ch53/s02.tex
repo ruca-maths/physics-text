@@ -1,0 +1,69 @@
+\section{Boltzmann 方程式と H 定理}\label{sec:53-2}
+
+\begin{definition}[剛体球の衝突]\label{def:53-collision}
+速度 $v,v_*\in\R^3$ と単位ベクトル $\omega\in S^2$ について
+\[
+v'\defeq v-\bigl((v-v_*)\cdot\omega\bigr)\omega,\qquad v'_*\defeq v_*+\bigl((v-v_*)\cdot\omega\bigr)\omega
+\]
+を衝突後の速度という（$\omega$ は衝突の瞬間に二つの球の中心を結ぶ方向）．
+\end{definition}
+
+\begin{lemma}[衝突写像の性質]\label{lem:53-collision}
+$\omega$ を固定した写像 $T_\omega\colon(v,v_*)\mapsto(v',v'_*)$ について：
+\begin{enumerate}
+\item 運動量とエネルギーを保存する：$v'+v'_*=v+v_*$, $|v'|^2+|v'_*|^2=|v|^2+|v_*|^2$．
+\item $(v'-v'_*)\cdot\omega=-(v-v_*)\cdot\omega$，$|v'-v'_*|=|v-v_*|$．
+\item $T_\omega$ は $\R^6$ の線形な対合（$T_\omega^2=\mathrm{id}$）で，$|\det T_\omega|=1$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$a\defeq(v-v_*)\cdot\omega$ とおく．(1) 運動量は明らか．$|v'|^2+|v'_*|^2=|v|^2+|v_*|^2-2a\,(v-v_*)\cdot\omega+2a^2=|v|^2+|v_*|^2$．(2) $(v'-v'_*)\cdot\omega=a-2a=-a$；$v'-v'_*=(v-v_*)-2a\omega$ は $v-v_*$ の $\omega^\perp$ に関する鏡映なので長さを保つ．(3) $T_\omega$ は線形で，(2) から $T_\omega$ を 2 回施すと $a$ が $-a$，さらに $a$ に戻り，$T_\omega^2(v,v_*)=(v-a\omega+a\omega,\dots)=(v,v_*)$．$T_\omega^2=\mathrm{id}$ から $(\det T_\omega)^2=1$．
+\end{proof}
+
+\begin{definition}[Boltzmann 方程式]\label{def:53-boltzmann}
+$f(t,x,v)\ge0$ についての方程式
+\[
+\partial_tf+v\cdot\nabla_xf=Q(f,f),\qquad Q(f,f)(v)\defeq\int_{\R^3}\int_{S^2}\bigl(f'f'_*-ff_*\bigr)\,\bigl((v-v_*)\cdot\omega\bigr)_+\,\dd\omega\,\dd v_*
+\]
+を（剛体球の）\textbf{Boltzmann 方程式}という．ここで $f'=f(t,x,v')$, $f'_*=f(t,x,v'_*)$, $f_*=f(t,x,v_*)$，$(\cdot)_+$ は正の部分である（定数は Boltzmann--Grad 極限の $N\varepsilon^2$ に吸収した）．より一般に，$((v-v_*)\cdot\omega)_+$ を $B(|v-v_*|,|\cos\theta|)$ の形の\textbf{衝突核}に替えてもよい．
+\end{definition}
+
+\begin{lemma}[衝突作用素の弱形式]\label{lem:53-weak}
+$f$ が速度について十分速く減衰する滑らかな正値関数で，$\varphi$ が多項式的な増大度の連続関数ならば
+\[
+\int_{\R^3}Q(f,f)\varphi\,\dd v=\frac14\int_{\R^3}\int_{\R^3}\int_{S^2}\bigl(f'f'_*-ff_*\bigr)\bigl(\varphi+\varphi_*-\varphi'-\varphi'_*\bigr)\,b\,\dd\omega\,\dd v_*\,\dd v,
+\]
+ここで $b\defeq|(v-v_*)\cdot\omega|/2$ とおき，$\omega$ を $-\omega$ に替えても $(v',v'_*)$ が変わらないことを用いて $(\cdot)_+$ を対称化した．
+\end{lemma}
+\begin{proof}
+$(v',v'_*)$ は $\omega\mapsto-\omega$ で不変なので，$\int_{S^2}F(v',v'_*)((v-v_*)\cdot\omega)_+\dd\omega=\int_{S^2}F(v',v'_*)\,b\,\dd\omega$．$I\defeq\int Q\varphi=\iiint(f'f'_*-ff_*)\varphi\,b$．(i) 変数 $(v,v_*)\mapsto(v_*,v)$ の交換（$\omega\mapsto-\omega$ と合わせると $(v',v'_*)\mapsto(v'_*,v')$，$b$ は不変）で $I=\iiint(f'f'_*-ff_*)\varphi_*b$．(ii) 各 $\omega$ について $(v,v_*)\mapsto(v',v'_*)=T_\omega(v,v_*)$ と変数変換すると（補題~\ref{lem:53-collision}(3)：Jacobian $1$，対合，(2) から $b$ は不変），$I=\iiint(ff_*-f'f'_*)\varphi'b$．(iii) (i) と (ii) を合わせて $I=\iiint(ff_*-f'f'_*)\varphi'_*b$．4 つの表示を平均して主張を得る．減衰の仮定により，すべての積分は絶対収束し Fubini の定理が使える．
+\end{proof}
+
+\begin{corollary}[保存則]\label{cor:53-conservation}
+$\varphi(v)=1,v_k,|v|^2$（\textbf{衝突不変量}）について $\int Q(f,f)\varphi\,\dd v=0$．したがって Boltzmann 方程式の滑らかで減衰の速い解（$x$ について周期的，または $\R^3$ で減衰）について，質量 $\iint f$，運動量 $\iint vf$，エネルギー $\iint\frac{|v|^2}2f$ は時間によらない．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:53-collision}(1) から $\varphi+\varphi_*=\varphi'+\varphi'_*$．時間微分は $\iint(Q-v\cdot\nabla_xf)\varphi$ で，輸送項は $x$ についての発散の積分なので $0$．
+\end{proof}
+
+\begin{theorem}[H 定理]\label{thm:53-h-theorem}
+$f>0$ を Boltzmann 方程式の滑らかな解とし，$x$ について周期的（$x\in\mathbb T^3$）で，$f$, $f\log f$ とそれらの微分が速度について十分速く減衰するとする．\textbf{H 関数} $H(t)\defeq\iint f\log f\,\dd x\,\dd v$ について
+\[
+\frac{\dd H}{\dd t}=-\frac14\int_{\mathbb T^3}\iiint\bigl(f'f'_*-ff_*\bigr)\log\frac{f'f'_*}{ff_*}\,b\,\dd\omega\,\dd v_*\,\dd v\,\dd x\le0 .
+\]
+等号が成り立つのは，各 $x$ で $f'f'_*=ff_*$（ほとんどすべての $v,v_*,\omega$ で）となるときに限る．
+\end{theorem}
+\begin{proof}
+$\frac{\dd}{\dd t}(f\log f)=(\log f+1)\partial_tf=(\log f+1)(Q-v\cdot\nabla_xf)$．$\int(\log f+1)v\cdot\nabla_xf\dd x=\int v\cdot\nabla_x(f\log f)\dd x=0$（周期性）．$\int Q\cdot1\,\dd v=0$ なので，補題~\ref{lem:53-weak} を $\varphi=\log f$ に適用して $\varphi+\varphi_*-\varphi'-\varphi'_*=-\log\frac{f'f'_*}{ff_*}$．$(a-b)\log\frac ab\ge0$（$a,b>0$）で，等号は $a=b$ のときに限るので，被積分関数は非負．
+\end{proof}
+
+\begin{proposition}[平衡解は Maxwell 分布]\label{prop:53-maxwellian}
+連続な正値関数 $f$ が $f(v')f(v'_*)=f(v)f(v_*)$（すべての $v,v_*,\omega$）を満たすならば，$\log f$ は衝突不変量の 1 次結合で，$f(v)=a\exp(-c|v-u|^2)$（$a,c>0$, $u\in\R^3$）または（$c=0$ で可積分でない）定数である．
+\end{proposition}
+\begin{proof}
+$\psi\defeq\log f$ は $\psi(v)+\psi(v_*)=\psi(v')+\psi(v'_*)$ を満たす．この関数方程式の連続解が $\psi(v)=\alpha+\beta\cdot v+\gamma|v|^2$ に限ることは古典的な結果である（\RLabel{引用}\cite{T08}；Boltzmann，Carleman）．可積分性から $\gamma<0$ で，平方完成して主張の形を得る．
+\end{proof}
+
+\begin{remark}[H 定理の意味と限界]
+$-H$ は Boltzmann のエントロピー（の $k$ 倍を除いたもの）であり，H 定理は Boltzmann 方程式が不可逆であることを示す．しかしこれは Boltzmann 方程式という近似方程式についての定理であり，可逆な Hamilton 力学についての定理ではない．Liouville 方程式の解 $f_N$ については Gibbs のエントロピー $-\int f_N\log f_N$ は時間によらない（$\Phi_t$ が測度を保つので）．不可逆性は分子的混沌の仮定（\S\ref{sec:53-1}）を通して入る．
+\end{remark}
