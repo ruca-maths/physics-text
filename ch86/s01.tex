@@ -1,0 +1,40 @@
+\section{格子ゲージ理論：Wilson 作用と Haar 測度}\label{sec:86-1}
+
+$G$ をコンパクト Lie 群（$\U(1)$ や $\SU(N)$），$\mathrm{d}U$ をその正規化された Haar 測度（ch23 補題~\ref{lem:23-compact-haar}）とする．$\Lambda\subset a\Z^d$（格子間隔 $a$）を有限な格子とする．
+
+\begin{definition}[格子ゲージ場と Wilson 作用]\label{def:86-lattice}
+\index{りんく@リンク（格子の）}\index{ぷらけっと@プラケット}\index{うぃるそんさよう@Wilson 作用}\index{こうしやんみるずそくど@格子 Yang--Mills 測度}%
+$\Lambda$ の向きのついた辺（\textbf{リンク}）$\ell=(x,x+a\hat\mu)$ の全体を $\mathcal L$ とし，各リンクに $U_\ell\in G$ を対応させる（$U_{\ell^{-1}}\defeq U_\ell^{-1}$）．単位正方形（\textbf{プラケット}）$p$ の境界 $\ell_1\ell_2\ell_3\ell_4$ について $U_p\defeq U_{\ell_1}U_{\ell_2}U_{\ell_3}U_{\ell_4}$ とおく．$G$ の忠実なユニタリ表現（$\SU(N)$ では基本表現）の指標を $\chi$，その次元を $N$ とする．\textbf{Wilson 作用}を
+\[
+S_\Lambda(U)\defeq\beta\sum_p\Bigl(1-\frac1N\operatorname{Re}\chi(U_p)\Bigr)\qquad(\beta>0)
+\]
+で定める．\textbf{格子 Yang--Mills 測度}を
+\[
+\dd\mu_{\Lambda,\beta}(U)\defeq Z_{\Lambda,\beta}^{-1}e^{-S_\Lambda(U)}\prod_{\ell\in\mathcal L_+}\dd U_\ell,\qquad Z_{\Lambda,\beta}\defeq\int e^{-S_\Lambda(U)}\prod_{\ell\in\mathcal L_+}\dd U_\ell
+\]
+とする（$\mathcal L_+$ は各辺に向きを一つ選んだもの）．
+\end{definition}
+
+\begin{theorem}[格子 Yang--Mills 測度の存在とゲージ不変性]\label{thm:86-measure}
+\begin{enumerate}
+\item $0<Z_{\Lambda,\beta}\le1$ であり，$\mu_{\Lambda,\beta}$ は $G^{\mathcal L_+}$ 上の確率測度である．
+\item \textbf{ゲージ変換} $g\colon\Lambda\to G$ を $U_{(x,y)}\mapsto g_xU_{(x,y)}g_y^{-1}$ で作用させると，$S_\Lambda$ と $\mu_{\Lambda,\beta}$ は不変である．
+\item 閉じた道 $C$ に沿った \textbf{Wilson ループ} $W_C(U)\defeq\frac1N\chi\bigl(\prod_{\ell\in C}U_\ell\bigr)$ はゲージ不変であり，$|W_C|\le1$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\chi$ は連続で，ユニタリ表現の固有値は絶対値 1 なので $|\chi(U)|\le N$ である．よって $0\le1-\frac1N\operatorname{Re}\chi(U_p)\le2$ で，$e^{-S_\Lambda}$ は $[e^{-2\beta|\mathcal P|},1]$ に値をとる連続関数である（$|\mathcal P|$ はプラケットの数）．$G^{\mathcal L_+}$ はコンパクトで，Haar 測度の積は確率測度なので，$e^{-2\beta|\mathcal P|}\le Z\le1$．
+(2) プラケット $p$ の頂点を $x_1,\dots,x_4$ とすると，$U_p\mapsto g_{x_1}U_pg_{x_1}^{-1}$ となり，指標は共役で不変なので $S_\Lambda$ は不変である．Haar 測度は左右の移動で不変（ch23 補題~\ref{lem:23-compact-haar}）なので，各 $\dd U_\ell$ は $U_\ell\mapsto g_xU_\ell g_y^{-1}$ で不変である．
+(3) 閉じた道では $\prod U_\ell\mapsto g_{x_0}(\prod U_\ell)g_{x_0}^{-1}$ となり，指標は不変である．$|\chi|\le N$ による．
+\end{proof}
+
+\begin{proposition}[素朴な連続極限]\label{prop:86-naive-continuum}
+$G=\SU(N)$ とし，$U_{(x,x+a\hat\mu)}=e^{\ii agA_\mu(x)}$（$A_\mu$ は滑らかな Hermite 行列値の関数）とおく．このとき，次が成り立つ．
+\[
+1-\frac1N\operatorname{Re}\operatorname{tr}U_p=\frac{a^4g^2}{2N}\operatorname{tr}\bigl(F_{\mu\nu}(x)^2\bigr)+O(a^5)
+\]
+ここで $p$ は $(\mu,\nu)$ 平面のプラケットで，$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+\ii g[A_\mu,A_\nu]$ である．したがって $\beta=\frac{2N}{g^2}$ とおき，各プラケットを $\mu<\nu$ の一つの向きで数えると，$a\to0$ で $S_\Lambda\to\frac12\int\sum_{\mu,\nu}\operatorname{tr}F_{\mu\nu}^2\dd^4x$ となる．規格化 $\operatorname{tr}(T_aT_b)=\frac12\delta_{ab}$ のもとで，これは Euclid の Yang--Mills 作用 $\frac14\int F^a_{\mu\nu}F^a_{\mu\nu}$ である．
+\end{proposition}
+\begin{proof}
+Baker--Campbell--Hausdorff の公式により，$U_p=e^{\ii a^2gF_{\mu\nu}(x)+O(a^3)}$ である（4 つの因子の指数の和は $\ii ag(A_\mu(x)+A_\nu(x+a\hat\mu)-A_\mu(x+a\hat\nu)-A_\nu(x))=\ii a^2g(\partial_\mu A_\nu-\partial_\nu A_\mu)+O(a^3)$ で，交換子の項が $\ii a^2g\cdot\ii g[A_\mu,A_\nu]$ を与える）．$X\defeq a^2gF_{\mu\nu}+O(a^3)$ は Hermite で，$\operatorname{tr}X=O(a^3)$（$\mathfrak{su}(N)$ は跡が 0）である．$\operatorname{Re}\operatorname{tr}e^{\ii X}=N-\frac12\operatorname{tr}X^2+O(X^4)$ なので，$1-\frac1N\operatorname{Re}\operatorname{tr}U_p=\frac1{2N}\operatorname{tr}X^2+O(a^5)=\frac{a^4g^2}{2N}\operatorname{tr}F_{\mu\nu}^2+O(a^5)$．和 $\sum_p\to a^{-4}\int\sum_{\mu<\nu}$ を用いると，$S\to\frac{\beta g^2}{2N}\int\sum_{\mu<\nu}\operatorname{tr}F_{\mu\nu}^2=\frac{\beta g^2}{4N}\int\sum_{\mu,\nu}\operatorname{tr}F_{\mu\nu}^2$ となり，$\beta=\frac{2N}{g^2}$ のとき $\frac12\int\sum_{\mu,\nu}\operatorname{tr}F_{\mu\nu}^2$ である．
+\end{proof}

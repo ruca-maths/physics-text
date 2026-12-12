@@ -1,0 +1,81 @@
+\section{ゲージ対称性による退化と古典 BV 形式}\label{sec:84-1}
+
+\subsection{Koszul--Tate 複体}
+
+有限次元のモデルで述べる．$A\defeq C^\infty(\R^n)$ とし，座標を $x=(x',x'')$，$x'=(x_1,\dots,x_k)$，$x''=(x_{k+1},\dots,x_n)$ と書く．「運動方程式」を $x_1=\cdots=x_k=0$ とする．その解空間 $\Sigma\defeq\{x'=0\}\cong\R^{n-k}$ 上の関数環は $A/I$（$I=(x_1,\dots,x_k)$ は $x_i$ が生成するイデアル）である．
+
+\begin{definition}[Koszul--Tate 複体]\label{def:84-koszul}
+\index{はんば@反場}%
+奇な変数（\textbf{反場}）$x^*_1,\dots,x^*_k$（反可換：$x^*_ix^*_j=-x^*_jx^*_i$）を導入する．$K\defeq A\otimes\Lambda[x^*_1,\dots,x^*_k]$ を反場の次数（反場の個数）で $K=\bigoplus_{j\ge0}K_j$ と次数付ける．$\delta\colon K_j\to K_{j-1}$ を
+\[
+\delta x_i^*\defeq x_i\quad(i\le k),\qquad\delta f\defeq0\quad(f\in A)
+\]
+と次数付き Leibniz 則 $\delta(\alpha\beta)=(\delta\alpha)\beta+(-1)^{|\alpha|}\alpha\,\delta\beta$ で定める．
+\end{definition}
+
+\begin{theorem}[Koszul--Tate 複体は分解である]\label{thm:84-koszul-tate}
+$\delta^2=0$ であり，ホモロジーは
+\[
+H_0(K,\delta)\cong A/I\cong C^\infty(\Sigma),\qquad H_j(K,\delta)=0\quad(j\ge1)
+\]
+である．
+\end{theorem}
+\begin{proof}
+\emph{$\delta^2=0$.} $\delta^2$ は（奇な微分の 2 乗として）偶な微分である．$\delta^2x_i^*=\delta x_i=0$，$\delta^2f=0$ なので，生成元上で 0 となり，$\delta^2=0$．
+\emph{ホモトピー.} 奇な微分 $e$ を $e(x_i)\defeq x_i^*$（$i\le k$），$e(x_j)\defeq0$（$j>k$），$e(x_i^*)\defeq0$ で定める．ここで $e$ は $A$ の元に $e(f)=\sum_{i\le k}x_i^*\partial_if$ として作用する．$N\defeq\delta e+e\delta$ は偶な微分であり，生成元上で
+\[
+N(x_i)=\delta(x_i^*)=x_i,\qquad N(x_i^*)=e(x_i)=x_i^*\quad(i\le k),\qquad N(x_j)=0\quad(j>k)
+\]
+となる．したがって $N=\sum_{i\le k}\bigl(x_i\partial_{x_i}+x_i^*\partial_{x_i^*}\bigr)$（Euler 微分）である．$t\in[0,1]$ について，$\rho_t\colon K\to K$ を $x'\mapsto tx'$，$x^*\mapsto tx^*$，$x''\mapsto x''$ による代入とする．$\delta$ と $e$ は生成元の対応 $x_i^*\leftrightarrow x_i$ を保つ（両辺とも $t$ 倍される）ので，$\rho_t$ と可換である．また $\frac{\dd}{\dd t}\rho_t\omega=t^{-1}\rho_tN\omega$（$t>0$）である．$\omega\in K_j$ について
+\[
+h\omega\defeq\int_0^1t^{-1}\rho_t(e\omega)\,\dd t
+\]
+とおく．$e\omega$ は $x^*$ について 1 次以上なので，$\rho_t(e\omega)=O(t)$ で積分は収束し，$h\omega\in K_{j+1}$ である．すると
+\[
+(\delta h+h\delta)\omega=\int_0^1t^{-1}\rho_t(N\omega)\dd t=\int_0^1\frac{\dd}{\dd t}\rho_t\omega\,\dd t=\omega-\rho_0\omega
+\]
+となる．$j\ge1$ ならば $\rho_0\omega=0$ なので，$\delta\omega=0$ から $\omega=\delta(h\omega)$．よって $H_j=0$．$j=0$ では $\rho_0f=f(0,x'')$ で，$f-f(0,x'')=\delta(hf)\in\delta K_1$ である．一方 $\delta K_1=\{\sum x_ig_i\}=I$ である．よって $H_0=A/I$ で，$f\mapsto f|_\Sigma$ により $C^\infty(\Sigma)$ と同型である．
+\end{proof}
+
+\begin{remark}
+一般に，運動方程式 $\frac{\partial S_0}{\partial\varphi^i}=0$ が正則（その微分が解空間上で一定の階数をもつ）でゲージ対称性がなければ，局所的に座標変換で上の形に帰着する．Koszul--Tate 複体は解空間上の関数環の分解を与える（\RLabel{引用}\cite{F22}）．ゲージ対称性があると，運動方程式の間に関係（Noether の恒等式）があり，それを殺すために次数 2 の反場（ゴーストの反場）が必要になる．
+\end{remark}
+
+\subsection{Chevalley--Eilenberg 複体}
+
+\begin{definition}[Chevalley--Eilenberg 複体]\label{def:84-ce}
+\index{ごーすと@ゴースト}%
+Lie 代数 $\mathfrak g$（基底 $T_a$，構造定数 $[T_a,T_b]=f^c_{ab}T_c$）が，ベクトル場 $R_a=R_a^i(x)\partial_i$ として $\R^n$ に作用しているとする：$[R_a,R_b]=f^c_{ab}R_c$．奇な変数（\textbf{ゴースト}）$c^1,\dots,c^{\dim\mathfrak g}$ を導入し，$C\defeq A\otimes\Lambda[c]$ をゴースト数で次数付ける．奇な微分 $s$ を
+\[
+s\,x^i\defeq R_a^i(x)c^a,\qquad s\,c^a\defeq-\tfrac12f^a_{bc}c^bc^c
+\]
+で定める（$sf=(R_af)c^a$，$f\in A$）．
+\end{definition}
+
+\begin{theorem}[$s$ の冪零性と 0 次コホモロジー]\label{thm:84-ce}
+$s^2=0$ であり，$H^0(C,s)=A^{\mathfrak g}\defeq\{f\in A\st R_af=0\ \forall a\}$（ゲージ不変な関数）である．
+\end{theorem}
+\begin{proof}
+$s^2$ は偶な微分なので，生成元で 0 となることを示せばよい．
+\emph{$x^i$ について.} $s(R_a^ic^a)=(sR_a^i)c^a+R_a^i\,sc^a$ である（$R_a^i$ は偶）．$sR_a^i=(R_bR_a^i)c^b$ なので，第 1 項は $(R_bR_a^i)c^bc^a$ である．$c^bc^a$ は $a,b$ について反対称なので，これは $\frac12(R_bR_a^i-R_aR_b^i)c^bc^a=\frac12[R_b,R_a]^ic^bc^a=\frac12f^c_{ba}R_c^ic^bc^a$ に等しい．第 2 項は $-\frac12R_c^if^c_{ba}c^bc^a$（添字を付け替えた）である．よって和は 0．
+\emph{$c^a$ について.} $sc^b$ は偶なので $c^b$ と可換である．$f^a_{bc}$ の $b,c$ についての反対称性を用いると，
+\[
+s^2c^a=-\tfrac12f^a_{bc}\bigl((sc^b)c^c-c^b(sc^c)\bigr)=-f^a_{bc}(sc^b)c^c=\tfrac12f^a_{bc}f^b_{de}c^dc^ec^c
+\]
+となる．$c^dc^ec^c$ は $(d,e,c)$ について完全反対称なので，これは $\frac12\cdot\frac13\sum_{\text{巡回}}f^a_{bc}f^b_{de}\,c^dc^ec^c$ に比例する．Jacobi 恒等式 $f^a_{bc}f^b_{de}+f^a_{bd}f^b_{ec}+f^a_{be}f^b_{cd}=0$ により 0 である．
+\emph{$H^0$.} ゴースト数 0 の元は $f\in A$ で，$sf=(R_af)c^a=0$ と $R_af=0$（$\forall a$）は同値である．ゴースト数 $-1$ の元はないので，$H^0=\ker s|_{C^0}=A^{\mathfrak g}$．
+\end{proof}
+
+\subsection{古典 BV 形式}
+
+\begin{remark}[反括弧と古典マスター方程式]
+BV 形式では，場 $\Phi^\alpha$（物理的な場とゴースト）に対して，ゴースト数 $-\operatorname{gh}(\Phi^\alpha)-1$ の\textbf{反場} $\Phi^*_\alpha$ を導入する．そして，次数 1 の奇な Poisson 括弧（\textbf{反括弧}）
+\[
+\{F,G\}\defeq\sum_\alpha\Bigl(\frac{\partial_rF}{\partial\Phi^\alpha}\frac{\partial_lG}{\partial\Phi^*_\alpha}-\frac{\partial_rF}{\partial\Phi^*_\alpha}\frac{\partial_lG}{\partial\Phi^\alpha}\Bigr)
+\]
+（$\partial_r,\partial_l$ は右・左微分）を考える．\textbf{拡張された作用}は，次の形の汎関数である．
+\[
+S=S_0+\Phi^*_\alpha\,s\Phi^\alpha+\cdots
+\]
+これは\textbf{古典マスター方程式} $\{S,S\}=0$ を満たす．このとき，$\{S,\cdot\}$ は冪零な微分になる．反場の 1 次の部分は Koszul--Tate 微分 $\delta$ を，ゴーストの部分は Chevalley--Eilenberg 微分 $s$ を与える．定理~\ref{thm:84-koszul-tate} と定理~\ref{thm:84-ce} は，そのコホモロジーが「運動方程式の解空間上のゲージ不変な関数」であることの有限次元版である（\RLabel{引用}\cite{F22}, \cite{G04}）．
+\end{remark}

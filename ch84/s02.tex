@@ -1,0 +1,57 @@
+\section{ゲージ固定と BRST 対称性}\label{sec:84-2}
+
+Minkowski 時空 $\R^{1,3}$ 上の Yang--Mills 理論（ch68）を考える．$\mathfrak g$ をコンパクト Lie 群 $G$ の Lie 代数，$T_a$ をその基底，$[T_a,T_b]=f^c_{ab}T_c$ とする．ゲージ場を $A_\mu=A_\mu^aT_a$，ゴースト場を $c=c^aT_a$（$c^a$ は反可換）と書く．$\mathfrak g$ 値の場 $X,Y$ について $[X,Y]\defeq X^aY^bf^c_{ab}T_c$ とおく．
+
+\begin{definition}[BRST 変換]\label{def:84-brst}
+\index{はんごーすと@反ゴースト}\index{なかにしらうとるっぷば@中西--Lautrup 場}%
+奇な微分 $s$ を，場の汎関数の上に次で定める．
+\[
+sA_\mu\defeq D_\mu c=\partial_\mu c+[A_\mu,c],\qquad sc\defeq-\tfrac12[c,c],\qquad s\bar c\defeq B,\qquad sB\defeq0
+\]
+ここで $\bar c$（\textbf{反ゴースト}，奇）と $B$（\textbf{中西--Lautrup 場}，偶）は $\mathfrak g$ 値の補助場である．
+\end{definition}
+
+\begin{theorem}[BRST 変換の冪零性]\label{thm:84-brst-nilpotent}
+$s^2=0$．さらに $S_0[A]=-\frac1{4}\int\operatorname{tr}F_{\mu\nu}F^{\mu\nu}$ について $sS_0=0$ である（$\operatorname{tr}$ は $\operatorname{ad}$ 不変な正定値内積の符号を変えたもの）．
+\end{theorem}
+\begin{proof}
+奇な $\mathfrak g$ 値の場 $X,Y$ について $[Y,X]=Y^bX^af^c_{ba}T_c=X^aY^bf^c_{ab}T_c=[X,Y]$（反可換性と構造定数の反対称性の符号が打ち消す）である．
+\emph{$c$ について.} 定理~\ref{thm:84-ce} の $s^2c^a=0$ の計算と同じである（$x$ に依存しない部分）．
+\emph{$A_\mu$ について.} $s$ は奇な微分なので，$s[A_\mu,c]=[sA_\mu,c]+[A_\mu,sc]$ である（$A_\mu^a$ は偶）．よって
+\[
+s^2A_\mu=-\tfrac12\partial_\mu[c,c]+[\partial_\mu c+[A_\mu,c],c]-\tfrac12[A_\mu,[c,c]]
+\]
+となる．$\partial_\mu[c,c]=[\partial_\mu c,c]+[c,\partial_\mu c]=2[\partial_\mu c,c]$（上の対称性）なので，第 1 項と第 2 項の $[\partial_\mu c,c]$ は打ち消す．残りは $[[A_\mu,c],c]-\frac12[A_\mu,[c,c]]$ である．成分で書くと，$c^bc^d$ の反対称性により
+\[
+[[A_\mu,c],c]=\tfrac12A^a_\mu c^bc^d\bigl(f^e_{ab}f^g_{ed}-f^e_{ad}f^g_{eb}\bigr)T_g
+\]
+となる．Jacobi 恒等式 $f^e_{ab}f^g_{ed}+f^e_{bd}f^g_{ea}+f^e_{da}f^g_{eb}=0$ により，括弧の中は $f^e_{bd}f^g_{ae}$ に等しい．よって $[[A_\mu,c],c]=\frac12A^a_\mu c^bc^df^e_{bd}f^g_{ae}T_g=\frac12[A_\mu,[c,c]]$ となり，$s^2A_\mu=0$．
+\emph{$\bar c$，$B$ について.} $s^2\bar c=sB=0$，$s^2B=0$．
+\emph{$sS_0=0$.} $sA_\mu=D_\mu c$ は無限小ゲージ変換（パラメータ $c$）である．$sF_{\mu\nu}=[F_{\mu\nu},c]$ となり（ch68 命題~\ref{prop:68-gauge-local} の無限小版），$\operatorname{tr}$ の $\operatorname{ad}$ 不変性により $s\operatorname{tr}F^2=0$．
+\end{proof}
+
+\begin{definition}[ゲージ固定]\label{def:84-gauge-fixing}
+\index{げーじこていふぇるみおん@ゲージ固定フェルミオン}%
+\textbf{ゲージ固定フェルミオン} $\Psi\defeq\int\operatorname{tr}\bigl(\bar c\,(\partial^\mu A_\mu+\tfrac\xi2B)\bigr)$（$\xi>0$）について，ゲージ固定した作用を
+\[
+S_{\mathrm{gf}}\defeq S_0+s\Psi=S_0+\int\operatorname{tr}\Bigl(B\,\partial^\mu A_\mu+\frac\xi2B^2-\bar c\,\partial^\mu D_\mu c\Bigr)
+\]
+で定める（$s(\bar cX)=BX-\bar c\,sX$）．
+\end{definition}
+
+\begin{proposition}[ゲージ固定の性質]\label{prop:84-gauge-fixed}
+\begin{enumerate}
+\item $sS_{\mathrm{gf}}=0$．
+\item $B$ についての運動方程式 $B=-\frac1\xi\partial^\mu A_\mu$ を代入すると，$S_{\mathrm{gf}}$ は Faddeev--Popov の作用 $S_0-\frac1{2\xi}\int\operatorname{tr}(\partial^\mu A_\mu)^2-\int\operatorname{tr}\bar c\,\partial^\mu D_\mu c$ になる．
+\item ゲージ場の 2 次の部分の作用素の運動量表示 $K_{\mu\nu}(k)=k^2g_{\mu\nu}-(1-\frac1\xi)k_\mu k_\nu$ は，$k^2\ne0$ で可逆である．逆は $K^{-1}(k)^{\mu\nu}=\frac1{k^2}\bigl(g^{\mu\nu}-(1-\xi)\frac{k^\mu k^\nu}{k^2}\bigr)$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $sS_0=0$ と $s^2=0$ による．
+(2) $B$ について 2 次式を完成する：$B\partial A+\frac\xi2B^2=\frac\xi2(B+\frac1\xi\partial A)^2-\frac1{2\xi}(\partial A)^2$．
+(3) $P^{\mu\nu}_{\mathrm L}\defeq\frac{k^\mu k^\nu}{k^2}$，$P_{\mathrm T}\defeq g-P_{\mathrm L}$ は直交射影（$P_{\mathrm L}^2=P_{\mathrm L}$，$P_{\mathrm L}P_{\mathrm T}=0$）である．$K=k^2P_{\mathrm T}+\frac{k^2}\xi P_{\mathrm L}$ なので，$K^{-1}=\frac1{k^2}P_{\mathrm T}+\frac\xi{k^2}P_{\mathrm L}=\frac1{k^2}\bigl(g-(1-\xi)P_{\mathrm L}\bigr)$．ゲージ固定の前（$\xi\to\infty$ に相当）は $K=k^2P_{\mathrm T}$ で，縦成分の上で 0 となり可逆でない．
+\end{proof}
+
+\begin{remark}
+ゲージ固定した作用は，$s\Psi$ の項によって伝播子をもつ．BRST 不変性 $sS_{\mathrm{gf}}=0$ は，ゲージ不変性の名残である．物理的な結果（$s$ のコホモロジーの元の期待値）は $\Psi$ の選び方によらない（\S\ref{sec:84-3}）．BV 形式では，ゲージ固定は反場を $\Phi^*_\alpha=\frac{\partial\Psi}{\partial\Phi^\alpha}$ と置く操作（Lagrange 部分多様体への制限）として定式化される．
+\end{remark}

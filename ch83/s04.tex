@@ -1,0 +1,47 @@
+\section{繰り込みの主定理と Stückelberg--Petermann 繰り込み群}\label{sec:83-4}
+
+形式的 S 行列 $\mathcal S(V)=\sum_n\frac{\ii^n}{\hbar^nn!}T_n(V^{\otimes n})$（ch82 定義~\ref{def:82-S-matrix}）を，局所汎関数の上の写像 $\mathcal S\colon\mathcal F_{\mathrm{loc}}\to\mathcal F_{\mu c}[[\hbar]]$ とみる．
+
+\begin{definition}[Stückelberg--Petermann 繰り込み群]\label{def:83-sp-group}
+\index{きょくしょせい@局所性（繰り込み群の）}\index{だいのほぞん@台の保存}%
+写像 $Z\colon\mathcal F_{\mathrm{loc}}[[\hbar]]\to\mathcal F_{\mathrm{loc}}[[\hbar]]$ で，次を満たすもの全体を $\mathcal R$ と書く．
+\begin{enumerate}
+\item $Z(0)=0$，$Z^{(1)}(0)=\mathrm{id}$．
+\item \textbf{局所性}：$\supp F\cap\supp H=\emptyset$ ならば $Z(F+G+H)=Z(F+G)-Z(G)+Z(G+H)$．
+\item \textbf{台の保存}：$\supp Z(F)\subset\supp F$．
+\item $Z=\mathrm{id}+O(\hbar)$（$Z-\mathrm{id}$ は $\hbar$ の正の冪をもつ）．
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[加法性]\label{lem:83-additivity}
+$Z\in\mathcal R$，$\supp F\cap\supp H=\emptyset$ ならば $Z(F+H)=Z(F)+Z(H)$．
+\end{lemma}
+\begin{proof}
+局所性で $G=0$ とし，$Z(0)=0$ を用いる．
+\end{proof}
+
+\begin{theorem}[繰り込み群は因果的分解を保つ]\label{thm:83-sp-preserves}
+$\mathcal S$ が因果的分解 $\mathcal S(F+G)=\mathcal S(F)\star\mathcal S(G)$（$F\gtrsim G$）を満たし，$Z\in\mathcal R$ とする．このとき $\mathcal S'\defeq\mathcal S\circ Z$ も因果的分解を満たす．また，$\mathcal S'(0)=1$ と $\mathcal S'^{(1)}(0)=\mathcal S^{(1)}(0)$ が成り立つ．
+\end{theorem}
+\begin{proof}
+$F\gtrsim G$ ならば $\supp F\cap J^-(\supp G)=\emptyset$，特に $\supp F\cap\supp G=\emptyset$ である．補題~\ref{lem:83-additivity} により $Z(F+G)=Z(F)+Z(G)$ である．台の保存により，$\supp Z(F)\subset\supp F$，$\supp Z(G)\subset\supp G$ なので，$Z(F)\gtrsim Z(G)$ である．よって
+\[
+\mathcal S'(F+G)=\mathcal S(Z(F)+Z(G))=\mathcal S(Z(F))\star\mathcal S(Z(G))=\mathcal S'(F)\star\mathcal S'(G).
+\]
+後半は連鎖律と $Z(0)=0$，$Z^{(1)}(0)=\mathrm{id}$ による．
+\end{proof}
+
+\begin{proposition}[$\mathcal R$ は群である]\label{prop:83-group}
+$\mathcal R$ は写像の合成について群をなす（形式べき級数として逆写像が存在する）．
+\end{proposition}
+\begin{proof}
+合成について閉じていること：(1) は連鎖律による．(2) は，$Z_2$ に局所性を適用した後，$Z_1$ に局所性を適用することによる．台の保存により，$Z_2(F+G)-Z_2(G)$ は $\supp F$ の近くの寄与，$Z_2(G+H)-Z_2(G)$ は $\supp H$ の近くの寄与として分離されるので，$Z_1$ の局所性が適用できる（\RLabel{引用}\cite{F22} §7 に詳細）．(3)，(4) は明らかである．逆写像：$Z=\mathrm{id}+\hbar Z_1+\hbar^2Z_2+\cdots$ について，$Z^{-1}=\mathrm{id}-\hbar Z_1+\cdots$ を $\hbar$ の次数ごとに帰納的に定めると，各次数の条件は一意に解ける．
+\end{proof}
+
+\begin{theorem}[繰り込みの主定理]\label{thm:83-main}
+\RLabel{引用}\cite{F22}（Popineau--Stora 1982；Dütsch--Fredenhagen 2004；Hollands--Wald 2003）．T1--T4 を満たす二つの S 行列 $\mathcal S,\mathcal S'$ について，$\mathcal S'=\mathcal S\circ Z$ を満たす $Z\in\mathcal R$ がただ一つ存在する．逆に，任意の $Z\in\mathcal R$（T4 の条件と両立するもの）について $\mathcal S\circ Z$ は T1--T4 を満たす．
+\end{theorem}
+
+\begin{remark}[走る結合定数]
+Minkowski 時空で，尺度変換 $x\mapsto\rho x$ は $\mathcal S$ を別の（スケーリングで写した）S 行列 $\mathcal S_\rho$ に写す．主定理により $\mathcal S_\rho=\mathcal S\circ Z_\rho$ となる $Z_\rho$ が存在する．これは $\rho$ について（コサイクルとして）群の性質をもつ．$V=\lambda\int\varphi^4$ について $Z_\rho(V)=\lambda(\rho)\int\varphi^4+\cdots$ と書くと，$\lambda(\rho)$ が\textbf{走る結合定数}であり，$\rho\frac{\dd\lambda}{\dd\rho}=\beta(\lambda)$ が繰り込み群方程式（Gell-Mann--Low，Callan--Symanzik）である（\RLabel{引用}\cite{F22} §7）．
+\end{remark}

@@ -1,0 +1,47 @@
+\section{2 次元 TQFT と可換 Frobenius 代数}\label{sec:88-5}
+
+\begin{definition}[可換 Frobenius 代数]\label{def:88-frobenius}
+\index{かかんふろべにうすだいすう@可換 Frobenius 代数}%
+$\K$ 上の有限次元の可換な結合的単位的代数 $A$ と線形形式 $\varepsilon\colon A\to\K$ の組で，双線形形式 $\langle a,b\rangle\defeq\varepsilon(ab)$ が非退化であるものを，\textbf{可換 Frobenius 代数}という（ch31 定理~\ref{thm:31-frobenius-form}）．射は，単位と $\varepsilon$ を保つ代数準同型である．
+\end{definition}
+
+\begin{theorem}[2 次元 TQFT と可換 Frobenius 代数]\label{thm:88-2d}
+\begin{enumerate}
+\item 2 次元 TQFT $Z$ について，$A\defeq Z(S^1)$ は次の構造により可換 Frobenius 代数となる．
+\begin{itemize}
+\item 乗法 $m\defeq Z(\text{ズボン}\colon S^1\sqcup S^1\to S^1)$．
+\item 単位 $\eta\defeq Z(\text{円板}\colon\emptyset\to S^1)$．
+\item $\varepsilon\defeq Z(\text{円板}\colon S^1\to\emptyset)$．
+\end{itemize}
+\item \RLabel{引用}\cite{F09} §3.3（Dijkgraaf 1989，Abrams 1996，Kock 2004）．$Z\mapsto Z(S^1)$ は，2 次元 TQFT の圏から可換 Frobenius 代数の圏への圏同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 以下の位相的な事実を用いる．いずれも，コンパクト曲面が種数と境界成分の数で分類されること（\RLabel{引用}\cite{F09} §1.4）から従う．
+\begin{itemize}
+\item \emph{結合性}：二つのズボンを二通りに貼り合わせたもの（入力 3，出力 1）は，どちらも種数 0 で境界成分 4 の曲面である．よって境界を固定して微分同相であり，$m\circ(m\otimes\mathrm{id})=m\circ(\mathrm{id}\otimes m)$．
+\item \emph{単位律}：ズボンの一方の入力に円板を貼ると柱になる．よって $m\circ(\eta\otimes\mathrm{id})=\mathrm{id}$．
+\item \emph{可換性}：入力の二つの円周を入れ替える微分同相がズボンに延長される（ズボンの「半回転」）．よって $m\circ\tau=m$．
+\item \emph{非退化性}：$\langle a,b\rangle=\varepsilon\circ m(a\otimes b)$ は，ズボンの出力に円板を貼ったもの，すなわち柱 $S^1\times[0,1]$ を $S^1\sqcup S^1\to\emptyset$ とみたもの（$\mathrm{ev}_{S^1}$）の値である．補題~\ref{lem:88-bord-dualizable} と補題~\ref{lem:88-functor-dual} により，$Z(\mathrm{ev})$ は双対の評価写像である．したがって，$A\to A^*$，$a\mapsto\langle a,\cdot\rangle$ は同型であり，形式は非退化である．
+\end{itemize}
+有限次元性は定理~\ref{thm:88-finite} による．
+\end{proof}
+
+\begin{theorem}[閉曲面の不変量]\label{thm:88-genus}
+$Z$ を 2 次元 TQFT とし，$A=Z(S^1)$ の Frobenius 形式の非退化性から定まる余乗法を $\Delta$ とする．\textbf{ハンドル元}を $H\defeq m\circ\Delta(1)\in A$ とおく．このとき，種数 $g$ の閉曲面 $\Sigma_g$ について $Z(\Sigma_g)=\varepsilon(H^g)$ である．さらに $A$ が半単純で，原始冪等元 $e_1,\dots,e_r$（$e_ie_j=\delta_{ij}e_i$，$\sum e_i=1$）をもち，$\theta_i\defeq\varepsilon(e_i)$ とすると，
+\[
+Z(\Sigma_g)=\sum_{i=1}^r\theta_i^{\,1-g}
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+$\Sigma_g$ は，円板（$\eta$），$g$ 個の「ハンドル」（$m\circ\Delta$：ズボンの逆とズボンの合成，種数 1 で境界成分 2 の曲面），円板（$\varepsilon$）の合成に分解される（曲面の分類）．よって $Z(\Sigma_g)=\varepsilon\circ(m\circ\Delta)^g\circ\eta(1)$ である．Frobenius 関係式により $m\circ\Delta$ は $A$-加群写像で，$(m\circ\Delta)(a)=aH$ となる．したがって $(m\circ\Delta)^g(1)=H^g$．
+半単純な場合：$\langle e_i,e_j\rangle=\varepsilon(e_ie_j)=\delta_{ij}\theta_i$ で，非退化性から $\theta_i\ne0$ である．$\Delta$ は $\langle\cdot,\cdot\rangle$ の双対基底による余積 $\Delta(a)=\sum_ia e_i\otimes\frac{e_i}{\theta_i}$ である（$(\varepsilon\otimes\mathrm{id})\Delta=\mathrm{id}$ と $A$-双加群性を満たす）．よって $H=\sum_i\frac{e_i}{\theta_i}$，$H^g=\sum_i\theta_i^{-g}e_i$，$\varepsilon(H^g)=\sum_i\theta_i^{1-g}$．
+\end{proof}
+
+\begin{corollary}[トーラスと球面]\label{cor:88-torus}
+$Z(S^2)=\varepsilon(1)=\sum_i\theta_i$，$Z(T^2)=\dim A$ である．
+\end{corollary}
+\begin{proof}
+$g=0,1$ の場合．$g=1$ では $\sum_i\theta_i^0=r=\dim A$（半単純な場合）であり，一般には定理~\ref{thm:88-finite} (2) で $\Sigma=S^1$ とすればよい．
+\end{proof}

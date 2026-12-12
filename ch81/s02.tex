@@ -1,0 +1,73 @@
+\section{CCR 量子化関手}\label{sec:81-2}
+
+各 $\boldsymbol M\in\mathbf{Loc}$ 上で，Klein--Gordon 作用素 $P_M\defeq\Box_g+m^2+\xi R_g$（$m\ge0$，$\xi\in\R$，$R_g$ はスカラー曲率）を考える．これは正規双曲型であり，遅延・先進 Green 作用素 $G_{M,\pm}$ と因果伝播子 $G_M\defeq G_{M,+}-G_{M,-}$ をもつ（ch43 定理~\ref{thm:43-green}）．
+
+\begin{definition}[シンプレクティック空間]\label{def:81-symplectic-space}
+\index{しんぷれくてぃっくくうかん@シンプレクティック空間}%
+$\mathsf V(\boldsymbol M)\defeq C_c^\infty(M;\R)/P_MC_c^\infty(M;\R)$ とし，
+\[
+\sigma_M([f],[h])\defeq\int_Mf\,(G_Mh)\,\dd\mathrm{vol}_g
+\]
+とおく．ch43 定理~\ref{thm:43-exact} により $[f]\mapsto G_Mf$ は $\mathsf V(\boldsymbol M)$ と空間的コンパクトな台をもつ実解の空間 $\mathrm{Sol}_{\mathrm{sc}}$ との線形同型である．$\sigma_M$ は ch43 定理~\ref{thm:43-symplectic} のシンプレクティック形式に対応し，well-defined で非退化な反対称形式である．
+\end{definition}
+
+\begin{lemma}[Green 作用素の自然性]\label{lem:81-green-natural}
+$\psi\colon\boldsymbol M\to\boldsymbol N$ を $\mathbf{Loc}$ の射とし，$\psi_*\colon C_c^\infty(M)\to C_c^\infty(N)$ を押し出し（$\psi(M)$ の外では 0 に延長）とする．このとき $f\in C_c^\infty(M)$ について
+\[
+\psi^*\bigl(G_{N,\pm}\psi_*f\bigr)=G_{M,\pm}f .
+\]
+\end{lemma}
+\begin{proof}
+$\psi$ は等長的なので $\psi^*\circ P_N=P_M\circ\psi^*$（$P$ は計量から作られる）．$\tilde G_\pm f\defeq\psi^*(G_{N,\pm}\psi_*f)$ とおくと，$P_M\tilde G_\pm f=\psi^*(P_NG_{N,\pm}\psi_*f)=\psi^*\psi_*f=f$ である．また $\supp G_{N,\pm}\psi_*f\subset J^\pm_N(\psi(\supp f))$ である．因果的凸性により，$J^\pm_N(\psi(K))\cap\psi(M)=\psi(J^\pm_M(K))$ が成り立つ．実際，$\psi(M)$ の点 $\psi(y)$ が $\psi(x)$（$x\in K$）の $N$ での因果的未来にあれば，それらを結ぶ $N$ の因果曲線は $\psi(M)$ に含まれ，$M$ の因果曲線に引き戻される．よって $\supp\tilde G_\pm f\subset J^\pm_M(\supp f)$ である．$\tilde G_\pm$ の連続性も明らかなので，$\tilde G_\pm$ は $M$ の遅延・先進 Green 作用素の定義を満たす．一意性（ch43 定理~\ref{thm:43-green}）により $\tilde G_\pm=G_{M,\pm}$．
+\end{proof}
+
+\begin{proposition}[シンプレクティック関手]\label{prop:81-symplectic-functor}
+$\mathsf V(\psi)[f]\defeq[\psi_*f]$ は well-defined な単射のシンプレクティック線形写像 $\mathsf V(\boldsymbol M)\to\mathsf V(\boldsymbol N)$ を与え，$\mathsf V$ は $\mathbf{Loc}$ から（非退化な）実シンプレクティック空間の圏への関手である．
+\end{proposition}
+\begin{proof}
+well-defined 性：$\psi_*(P_Mh)=P_N(\psi_*h)$（$h\in C_c^\infty(M)$；等長性と，$\psi_*h$ が $\psi(M)$ の内部にコンパクトな台をもつことによる）．シンプレクティック性：補題~\ref{lem:81-green-natural} により
+\[
+\sigma_N([\psi_*f],[\psi_*h])=\int_N\psi_*f\,G_N\psi_*h=\int_Mf\,\psi^*(G_N\psi_*h)=\int_Mf\,G_Mh=\sigma_M([f],[h]).
+\]
+単射性：$\mathsf V(\psi)[f]=0$ ならば，すべての $[h]$ について $\sigma_M([f],[h])=\sigma_N(0,\cdot)=0$ であり，$\sigma_M$ の非退化性により $[f]=0$．関手性 $\mathsf V(\psi\circ\phi)=\mathsf V(\psi)\circ\mathsf V(\phi)$，$\mathsf V(\mathrm{id})=\mathrm{id}$ は押し出しの性質から明らかである．
+\end{proof}
+
+\begin{theorem}[CCR 量子化関手]\label{thm:81-ccr-functor}
+$\mathfrak A(\boldsymbol M)\defeq\operatorname{CCR}(\mathsf V(\boldsymbol M),\sigma_M)$（Weyl 代数；ch62 定義~\ref{def:62-weyl-algebra}）とおく．$\mathfrak A(\psi)$ を $W_M([f])\mapsto W_N([\psi_*f])$ で定める．このとき $\mathfrak A\colon\mathbf{Loc}\to\mathbf{Alg}$ は関手であり，$\mathfrak A(\psi)$ は単射な単位的 $*$ 準同型である．ここで $\mathbf{Alg}$ は単位的 C$^*$ 環と単射な単位的 $*$ 準同型の圏である．
+\end{theorem}
+\begin{proof}
+$\{W_N([\psi_*f])\st[f]\in\mathsf V(\boldsymbol M)\}$ は $\mathsf V(\psi)$ がシンプレクティックなので，$(\mathsf V(\boldsymbol M),\sigma_M)$ についての Weyl 関係式 $W(u)W(v)=e^{-\frac\ii2\sigma(u,v)}W(u+v)$，$W(u)^*=W(-u)$ を満たす 0 でないユニタリの族である．Weyl 代数の一意性（ch62 定理~\ref{thm:62-weyl-algebra}）により，$W_M([f])\mapsto W_N([\psi_*f])$ は $\mathfrak A(\boldsymbol M)$ から，これらが生成する $\mathfrak A(\boldsymbol N)$ の C$^*$ 部分環への $*$ 同型に延長される．よって単射である．関手性は $\mathsf V$ の関手性から従う．
+\end{proof}
+
+\begin{theorem}[局所性（Einstein 因果律）]\label{thm:81-locality}
+$\psi_j\colon\boldsymbol M_j\to\boldsymbol N$（$j=1,2$）を射とし，$\psi_1(M_1)$ と $\psi_2(M_2)$ が因果的に離れているとする．このとき $[\mathfrak A(\psi_1)\mathfrak A(\boldsymbol M_1),\mathfrak A(\psi_2)\mathfrak A(\boldsymbol M_2)]=0$．
+\end{theorem}
+\begin{proof}
+$f_j$ の台が $\psi_j(M_j)$ にあるとき，$\supp G_Nf_2\subset J(\supp f_2)$ は $\supp f_1$ と交わらないので，$\sigma_N([f_1],[f_2])=\int f_1G_Nf_2=0$．Weyl 関係式から $W(u)W(v)=e^{-\ii\sigma(u,v)}W(v)W(u)$ なので，生成元は可換である．
+\end{proof}
+
+\begin{theorem}[時間スライス公理]\label{thm:81-time-slice}
+$\psi\colon\boldsymbol M\to\boldsymbol N$ が Cauchy 射ならば，$\mathfrak A(\psi)$ は同型である．
+\end{theorem}
+\begin{proof}
+$\mathsf V(\psi)$ が全射であることを示せば，$\mathfrak A(\psi)$ の像は $\mathfrak A(\boldsymbol N)$ の生成元をすべて含み，同型となる．$O\defeq\psi(M)$ は $N$ の Cauchy 面 $\Sigma$ を含む開集合である．$O$ に含まれる Cauchy 面 $\Sigma_\pm$ で $\Sigma_+\subset I^+(\Sigma_-)$ となるものをとる（Bernal--Sánchez の時間関数による分解，ch41 定理~\ref{thm:41-bernal-sanchez}；$\Sigma$ の近くの時間関数の等位面をとればよい）．$\chi\in C^\infty(N)$ を，$J^+(\Sigma_+)$ で $\chi=1$，$J^-(\Sigma_-)$ で $\chi=0$ となるようにとる．
+$f\in C_c^\infty(N)$，$K\defeq\supp f$ とし，$u_\pm\defeq G_{N,\pm}f$ とおく．
+\[
+f'\defeq P_N\bigl(\chi(u_+-u_-)\bigr)
+\]
+とおく．$P_N(u_+-u_-)=0$ なので，$f'=[P_N,\chi](u_+-u_-)$ は $\supp\dd\chi\cap J(K)$ に台をもつ．$\supp\dd\chi\subset J^+(\Sigma_-)\cap J^-(\Sigma_+)$ であり，大域的双曲性により $J(K)\cap J^+(\Sigma_-)\cap J^-(\Sigma_+)$ はコンパクトである．さらに $J^+(\Sigma_-)\cap J^-(\Sigma_+)\subset O$ である．実際，この集合の点 $p$ を通る延長不能な時間的曲線は $\Sigma_-$ と $\Sigma_+$ に（$O$ の中で）交わり，$p$ はその二点を結ぶ因果曲線上にあるので，因果的凸性により $p\in O$．よって $f'\in C_c^\infty(O)$．また
+\[
+f-f'=P_Nu_+-P_N\bigl(\chi u_+-\chi u_-\bigr)=P_N\bigl((1-\chi)u_++\chi u_-\bigr)
+\]
+である．$(1-\chi)u_+$ の台は $J^+(K)\cap J^-(\Sigma_+)$ に，$\chi u_-$ の台は $J^-(K)\cap J^+(\Sigma_-)$ に含まれ，いずれもコンパクトである．よって $f-f'\in P_NC_c^\infty(N)$ で，$[f]=[f']=\mathsf V(\psi)[\psi^*f']$．
+\end{proof}
+
+\begin{remark}[Haag--Kastler の公理の一般共変版]
+定理~\ref{thm:81-ccr-functor}--\ref{thm:81-time-slice} は，Minkowski 時空の Haag--Kastler の公理（ch79）のうち，次の三つの一般共変版である．
+\begin{itemize}
+\item 等方性：埋め込みが単射準同型を与えること．
+\item 局所性．
+\item 時間スライス：Cauchy 面の近傍の観測量で全体が決まること，すなわち力学の存在．
+\end{itemize}
+共変性は関手性に置き換わる．Minkowski 時空の Poincaré 変換は $\mathbf{Loc}$ の自己同型射であり，関手性により代数の自己同型を与える．
+\end{remark}

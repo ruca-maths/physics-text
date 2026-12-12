@@ -1,0 +1,56 @@
+\section{Peierls 括弧による Poisson 代数}\label{sec:82-2}
+
+自由場の作用 $S_0(\varphi)=\frac12\int(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi-m^2\varphi^2)$ の運動方程式は $P\varphi=0$（$P=\Box+m^2$）である．$G_\pm$ を遅延・先進 Green 作用素，$\Delta\defeq G_+-G_-$ を因果伝播子とする（ch43）．$\Delta$ の積分核を $\Delta(x,y)$（$(\Delta f)(x)=\int\Delta(x,y)f(y)\dd y$）と書く．$P$ は形式的に自己共役なので $G_\pm$ の形式的随伴は $G_\mp$ であり（ch43 命題~\ref{prop:43-green-adjoint}），$\Delta(x,y)=-\Delta(y,x)$ である．
+
+\begin{definition}[Peierls 括弧]\label{def:82-peierls}
+\index{ぱいえるすかっこ@Peierls 括弧}%
+$F,G\in\mathcal F_{\mu c}$ について
+\[
+\{F,G\}(\varphi)\defeq\bigl\langle F^{(1)}(\varphi),\Delta\,G^{(1)}(\varphi)\bigr\rangle=\iint F^{(1)}(\varphi)(x)\,\Delta(x,y)\,G^{(1)}(\varphi)(y)\,\dd x\,\dd y
+\]
+と定める．
+\end{definition}
+
+\begin{remark}[well-defined 性]
+$F^{(1)}(\varphi)$ はコンパクト台の超関数で，$\Delta G^{(1)}$ は一般に超関数である．その対はかならずしも定義されない．微局所性と $\operatorname{WF}(\Delta)=\{(x,\xi;y,-\eta)\st(x,\xi)\sim(y,\eta)\}$（ch81 定義~\ref{def:81-musc} の記法；Duistermaat--Hörmander）を用いると，Hörmander の条件（ch30 定理~\ref{thm:30-product}）が満たされ，対が定義される（\RLabel{引用}\cite{F22} §4）．さらに $\{F,G\}\in\mathcal F_{\mu c}$ である．以下の代数的な計算は，この well-defined 性を前提とする．$F,G$ が正則ならば，すべての対は滑らかな関数の積分であり，前提は不要である．
+\end{remark}
+
+\begin{theorem}[Peierls 括弧は Poisson 括弧である]\label{thm:82-peierls-poisson}
+$\{\cdot,\cdot\}$ は $\mathcal F_{\mu c}$ 上で次を満たす．
+\begin{enumerate}
+\item 反対称性：$\{F,G\}=-\{G,F\}$．
+\item Leibniz 則：$\{F,GH\}=\{F,G\}H+G\{F,H\}$．
+\item Jacobi 恒等式：$\{F,\{G,H\}\}+\{G,\{H,F\}\}+\{H,\{F,G\}\}=0$．
+\end{enumerate}
+したがって $(\mathcal F_{\mu c},\cdot,\{\cdot,\cdot\})$ は Poisson 代数である．
+\end{theorem}
+\begin{proof}
+以下，$\varphi$ を固定して省略し，$F'\defeq F^{(1)}$，$F''\defeq F^{(2)}$ と書く．$\langle u,\Delta v\rangle=-\langle\Delta u,v\rangle$（$\Delta$ の反対称性）である．
+(1) $\{G,F\}=\langle G',\Delta F'\rangle=-\langle\Delta G',F'\rangle=-\langle F',\Delta G'\rangle=-\{F,G\}$．
+(2) $(GH)'=G'H+GH'$ から明らか．
+(3) $\{G,H\}$ を $\varphi$ について微分する．$\Delta$ は $\varphi$ によらない（自由場）ので，
+\[
+\{G,H\}'(x)=\int G''(x,y)(\Delta H')(y)\dd y+\int H''(x,y)\bigl(\Delta^{\mathsf T}G'\bigr)(y)\dd y
+\]
+となる．ここで $\Delta^{\mathsf T}=-\Delta$ である．$G''(u,v)\defeq\iint G''(x,y)u(x)v(y)$ と書くと，$\{G,H\}'=G''(\cdot,\Delta H')-H''(\cdot,\Delta G')$ である．したがって
+\[
+\{F,\{G,H\}\}=-\langle\Delta F',\{G,H\}'\rangle=-G''(\Delta F',\Delta H')+H''(\Delta F',\Delta G').
+\]
+巡回置換 $F\to G\to H\to F$ をした二つの式を加えると，
+\begin{align*}
+&-G''(\Delta F',\Delta H')+H''(\Delta F',\Delta G')-H''(\Delta G',\Delta F')\\
+&\quad+F''(\Delta G',\Delta H')-F''(\Delta H',\Delta G')+G''(\Delta H',\Delta F')
+\end{align*}
+を得る．2 階微分は対称（$G''(u,v)=G''(v,u)$）なので，これは 0 である．
+\end{proof}
+
+\begin{proposition}[運動方程式のイデアル]\label{prop:82-on-shell}
+$\mathcal J\defeq\{F\in\mathcal F_{\mu c}\st F(\varphi)=0\ \forall\varphi\in\mathrm{Sol}\}$（$\mathrm{Sol}=\{P\varphi=0\}$）とおく．$F(\varphi)=\int(P\varphi)(x)h(x)\dd x$（$h\in C_c^\infty$）の形の汎関数 $F$ について，$\{F,G\}=0$ がすべての $G$ について $\mathrm{Sol}$ 上で成り立つ．さらに $\{F,\cdot\}$ は $\mathcal J$ を保つ．
+\end{proposition}
+\begin{proof}
+$F'=Ph$（$P$ の形式的自己共役性）で，$\{F,G\}=\langle Ph,\Delta G'\rangle=-\langle\Delta Ph,G'\rangle=0$（$\Delta P=0$ on $C_c^\infty$；ch43 定理~\ref{thm:43-exact}）．これは $\varphi$ によらず成り立つ．後半は Leibniz 則による：$F\in\mathcal J$ が $\sum_jF_jK_j$（$F_j$ は上の形）と書ける場合は明らかである．一般の場合は \RLabel{引用}\cite{F22} の「運動方程式のイデアル」の特徴づけによる．
+\end{proof}
+
+\begin{remark}
+商 $\mathcal F_{\mu c}/\mathcal J$ は解空間上の汎関数の Poisson 代数である．正則な線形汎関数 $F_f(\varphi)=\int f\varphi$ について $\{F_f,F_h\}=\langle f,\Delta h\rangle=\sigma([f],[h])$ であり，これは ch81 のシンプレクティック形式に一致する．
+\end{remark}

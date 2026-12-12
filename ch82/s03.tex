@@ -1,0 +1,78 @@
+\section{変形量子化：Wick 積}\label{sec:82-3}
+
+Hadamard 状態（ch81 定理~\ref{thm:81-radzikowski}）の 2 点関数を $\Delta_+$ と書く．$\Delta_+(x,y)=\frac\ii2\Delta(x,y)+H(x,y)$ と分解すると，$H$ は実対称である．$\Delta_+$ はマイクロ局所スペクトル条件を満たす．
+
+\begin{definition}[双微分作用素]\label{def:82-bidifferential}
+\index{そうびぶんさようそ@双微分作用素}%
+$M\times M$ 上の超関数 $K$ について，$\mathcal F\otimes\mathcal F$ に作用する作用素 $D_K$ を
+\[
+D_K(F\otimes G)(\varphi_1,\varphi_2)\defeq\bigl\langle F^{(1)}(\varphi_1)\otimes G^{(1)}(\varphi_2),K\bigr\rangle
+\]
+の形で定め，$D_K^n$ は $\langle F^{(n)}\otimes G^{(n)},K^{\otimes n}\rangle$（変数を対ごとに $K$ で結ぶ）とする．$m(F\otimes G)(\varphi)\defeq F(\varphi)G(\varphi)$ を対角線への制限とする．
+\end{definition}
+
+\begin{definition}[星積]\label{def:82-star}
+\index{ほしせき@星積}%
+$F,G\in\mathcal F_{\mu c}[[\hbar]]$ について
+\[
+F\star_HG\defeq m\circ e^{\hbar D_{\Delta_+}}(F\otimes G)=\sum_{n=0}^\infty\frac{\hbar^n}{n!}\bigl\langle F^{(n)},\Delta_+^{\otimes n}G^{(n)}\bigr\rangle
+\]
+と定める（$\hbar$ の形式べき級数）．各項の超関数の対は，微局所性と Hadamard 条件により Hörmander の条件を満たし定義される（\RLabel{引用}\cite{F22} §5）．
+\end{definition}
+
+\begin{lemma}[作用素の交換と Leibniz 則]\label{lem:82-leibniz}
+三つの汎関数のテンソル積 $F\otimes G\otimes H$ に作用する $D_K^{ij}$（$i$ 番目と $j$ 番目の因子の微分を $K$ で結ぶ）は互いに可換である．さらに
+\[
+D_K^{(12)3}\circ(m\otimes\mathrm{id})=(m\otimes\mathrm{id})\circ\bigl(D_K^{13}+D_K^{23}\bigr)
+\]
+が成り立つ．ここで左辺の $D_K^{(12)3}$ は，第 1 因子 $FG$ と第 2 因子 $H$ を $K$ で結ぶ作用素である．
+\end{lemma}
+\begin{proof}
+可換性は，各 $D_K^{ij}$ が異なる因子の汎関数微分の対であり，汎関数微分が互いに可換（2 階微分の対称性）であることによる．Leibniz 則は $(FG)^{(1)}=F^{(1)}G+FG^{(1)}$ から従う．
+\end{proof}
+
+\begin{theorem}[星積の結合性]\label{thm:82-associative}
+$\star_H$ は結合的である：$(F\star_HG)\star_HK=F\star_H(G\star_HK)$．さらに，次が成り立つ．
+\[
+F\star_HG=FG+\hbar\langle F^{(1)},\Delta_+G^{(1)}\rangle+O(\hbar^2),\qquad F\star_HG-G\star_HF=\ii\hbar\{F,G\}+O(\hbar^2)
+\]
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:82-leibniz} を繰り返し用いると，$e^{\hbar D^{(12)3}}\circ(m\otimes\mathrm{id})=(m\otimes\mathrm{id})\circ e^{\hbar(D^{13}+D^{23})}$ が得られる（$D^{13}$ と $D^{23}$ は可換）．よって
+\[
+\begin{aligned}(F\star G)\star K&=m\circ(m\otimes\mathrm{id})\circ e^{\hbar(D^{13}+D^{23})}e^{\hbar D^{12}}(F\otimes G\otimes K)\\&=m^{(3)}\circ e^{\hbar(D^{12}+D^{13}+D^{23})}(F\otimes G\otimes K)\end{aligned}
+\]
+である．ここで $m^{(3)}$ は三つの因子の対角線への制限，$D=D_{\Delta_+}$ である．同様に $F\star(G\star K)$ も同じ式に等しい．よって結合的である．
+1 次の項は定義そのものである．交換子の 1 次の項は
+\[
+\langle F',\Delta_+G'\rangle-\langle G',\Delta_+F'\rangle=\iint F'(x)\bigl(\Delta_+(x,y)-\Delta_+(y,x)\bigr)G'(y)=\ii\langle F',\Delta G'\rangle
+\]
+である（$H$ は対称で相殺し，$\frac\ii2\Delta$ は反対称なので 2 倍になる）．
+\end{proof}
+
+\begin{theorem}[Hadamard 関数の選び方によらないこと]\label{thm:82-independence}
+$H'=H+d$ を別の Hadamard 状態に対応するものとする．$d$ は滑らかな実対称関数である（ch81 命題~\ref{prop:81-difference-smooth}）．$\alpha_d\defeq e^{\frac\hbar2\mathcal D_d}$，$\mathcal D_d F\defeq\langle F^{(2)},d\rangle$ とおく．このとき $\alpha_d$ は $\mathcal F_{\mu c}[[\hbar]]$ の線形同型であり，
+\[
+\alpha_d(F\star_HG)=\alpha_d(F)\star_{H'}\alpha_d(G)
+\]
+が成り立つ．したがって $(\mathcal F_{\mu c}[[\hbar]],\star_H)$ と $(\mathcal F_{\mu c}[[\hbar]],\star_{H'})$ は同型な代数である．
+\end{theorem}
+\begin{proof}
+$\alpha_d$ の逆は $\alpha_{-d}$ である（$\mathcal D_d$ と $\mathcal D_{-d}=-\mathcal D_d$ は可換）．$d$ は滑らかなので，$\mathcal D_d$ は $\mathcal F_{\mu c}$ を保つ．積に対する Leibniz 則：$(FG)^{(2)}=F^{(2)}G+2\operatorname{Sym}(F^{(1)}\otimes G^{(1)})+FG^{(2)}$ と $d$ の対称性から，
+\[
+\mathcal D_d\circ m=m\circ\bigl(\mathcal D_d^1+\mathcal D_d^2+2D_d^{12}\bigr)
+\]
+が成り立つ．右辺の三つの作用素は互いに可換であり，$D^{12}_{\Delta_+}$ とも可換である．よって
+\[
+\alpha_d\circ m=m\circ e^{\frac\hbar2(\mathcal D_d^1+\mathcal D_d^2)}e^{\hbar D_d^{12}}
+\]
+となる．したがって
+\[
+\alpha_d(F\star_HG)=m\circ e^{\hbar D^{12}_d}e^{\hbar D^{12}_{\Delta_+}}\bigl(\alpha_dF\otimes\alpha_dG\bigr)=m\circ e^{\hbar D^{12}_{\Delta_++d}}\bigl(\alpha_dF\otimes\alpha_dG\bigr)=\alpha_dF\star_{H'}\alpha_dG
+\]
+を得る．ここで $\Delta_+'=\frac\ii2\Delta+H+d=\Delta_++d$ を用いた．
+\end{proof}
+
+\begin{remark}[Wick 積と正規順序化]
+線形汎関数 $\Phi(f)=\int f\varphi$ について，$\Phi(f)\star\Phi(h)=\Phi(f)\Phi(h)+\hbar\Delta_+(f,h)$ である．これは GNS 表現で $\phi(f)\phi(h)={:}\phi(f)\phi(h){:}+\Delta_+(f,h)$ に対応する．汎関数の各点ごとの積が正規順序積（Wick 積）の役割を果たす．局所汎関数 $\int f\varphi^2$ は Wick 2 乗 ${:}\phi^2{:}_H(f)$（ch81 定義~\ref{def:81-wick-square}）に対応する．$\alpha_d$ は，Hadamard 関数の取り替えに伴う Wick 積の再定義である．
+\end{remark}

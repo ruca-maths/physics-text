@@ -1,0 +1,54 @@
+\section{形式的 S 行列と Bogoliubov の公式}\label{sec:82-5}
+
+\begin{definition}[形式的 S 行列]\label{def:82-S-matrix}
+\index{けいしきてきえすぎょうれつ@形式的 S 行列}%
+$V\in\mathcal F_{\mathrm{loc}}$（相互作用）について，
+\[
+\mathcal S(V)\defeq\sum_{n=0}^\infty\frac{\ii^n}{\hbar^nn!}T_n(V,\dots,V)
+\]
+を\textbf{形式的 S 行列}という．各 $T_n$ は $\hbar$ の正の冪のみを含むとは限らないが，$\mathcal S(\lambda V)$ は $\lambda$ の形式べき級数で，各係数は $\hbar$ のローラン級数である．
+\end{definition}
+
+\begin{theorem}[S 行列の因果的分解]\label{thm:82-S-factorization}
+$F\gtrsim G$ ならば $\mathcal S(F+G)=\mathcal S(F)\star\mathcal S(G)$．
+\end{theorem}
+\begin{proof}
+$T_n$ の多重線形性と対称性から，
+\[
+T_n\bigl((F+G)^{\otimes n}\bigr)=\sum_{k=0}^n\binom nkT_n(F^{\otimes k}\otimes G^{\otimes(n-k)})
+\]
+である．T3 により，これは $\sum_{k}\binom nkT_k(F^{\otimes k})\star T_{n-k}(G^{\otimes(n-k)})$ に等しい．よって
+\[
+\mathcal S(F+G)=\sum_n\sum_{k+l=n}\frac{\ii^{k+l}}{\hbar^{k+l}k!\,l!}T_k(F^{\otimes k})\star T_l(G^{\otimes l})=\mathcal S(F)\star\mathcal S(G).
+\]
+\end{proof}
+
+\begin{definition}[相互作用場（Bogoliubov の公式）]\label{def:82-bogoliubov}
+\index{そうごさようば@相互作用場}%
+$\mathcal S(V)$ は $\star$ について逆元をもつ（0 次が 1 の形式べき級数）．相対 S 行列を $\mathcal S_V(F)\defeq\mathcal S(V)^{\star-1}\star\mathcal S(V+F)$ とし，\textbf{相互作用場}を
+\[
+R_V(F)\defeq\frac\hbar\ii\frac{\dd}{\dd\lambda}\mathcal S_V(\lambda F)\Big|_{\lambda=0}=\mathcal S(V)^{\star-1}\star\frac\hbar\ii\frac{\dd}{\dd\lambda}\mathcal S(V+\lambda F)\Big|_{\lambda=0}
+\]
+で定める．$V$ の 0 次では $R_0(F)=F$ である．
+\end{definition}
+
+\begin{theorem}[相互作用場の因果性]\label{thm:82-causality}
+$V=V_1+V_2$ で，$V_2\gtrsim V_1$ かつ $V_2\gtrsim F$ とする．このとき $R_{V_1+V_2}(F)=R_{V_1}(F)$．すなわち，相互作用場は $F$ の未来にある相互作用の部分によらない．
+\end{theorem}
+\begin{proof}
+$V_2\gtrsim V_1+\lambda F$ なので，定理~\ref{thm:82-S-factorization} により $\mathcal S(V_1+V_2+\lambda F)=\mathcal S(V_2)\star\mathcal S(V_1+\lambda F)$ である．$\lambda=0$ として $\mathcal S(V)=\mathcal S(V_2)\star\mathcal S(V_1)$，$\mathcal S(V)^{\star-1}=\mathcal S(V_1)^{\star-1}\star\mathcal S(V_2)^{\star-1}$ を得る．よって
+\[
+R_V(F)=\mathcal S(V_1)^{\star-1}\star\mathcal S(V_2)^{\star-1}\star\mathcal S(V_2)\star\frac\hbar\ii\frac{\dd}{\dd\lambda}\mathcal S(V_1+\lambda F)\Big|_0=R_{V_1}(F).
+\]
+\end{proof}
+
+\begin{proposition}[1 次の展開]\label{prop:82-first-order}
+$R_V(F)=F+\frac\ii\hbar\bigl(T_2(V,F)-V\star F\bigr)+O(V^2)$ が成り立つ．$F,V$ が正則ならば，1 次の項は $\frac\ii\hbar(T_2(V,F)-V\star F)=-\langle V^{(1)},G_-F^{(1)}\rangle+O(\hbar)$ である．すなわち，古典極限では遅延 Green 作用素による摂動論の 1 次（相互作用による場の変形）を再現する．
+\end{proposition}
+\begin{proof}
+$\mathcal S(V)^{\star-1}=1-\frac\ii\hbar V+O(V^2)$，$\frac\hbar\ii\frac{\dd}{\dd\lambda}\mathcal S(V+\lambda F)|_0=F+\frac\ii\hbar T_2(V,F)+O(V^2)$ から，第 1 の式が従う．正則な場合，定理~\ref{thm:82-regular-T} により
+\[
+T_2(V,F)-V\star F=m\circ\bigl(e^{\hbar D_{\Delta_F}}-e^{\hbar D_{\Delta_+}}\bigr)(V\otimes F)=\hbar\langle V^{(1)},(\Delta_F-\Delta_+)F^{(1)}\rangle+O(\hbar^2)
+\]
+である．$\Delta_F-\Delta_+=\ii G_-$ なので，1 次の項は $\frac\ii\hbar\cdot\hbar\cdot\ii\langle V^{(1)},G_-F^{(1)}\rangle+O(\hbar)=-\langle V^{(1)},G_-F^{(1)}\rangle+O(\hbar)$ である．$\langle V^{(1)},G_-F^{(1)}\rangle=\langle G_+V^{(1)},F^{(1)}\rangle$ は，$F$ を，相互作用 $V$ の遅延応答で動かした場で評価したときの 1 次の変化である（符号は作用の規約による）．
+\end{proof}

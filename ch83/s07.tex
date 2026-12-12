@@ -1,0 +1,37 @@
+\section{Wilson--Polchinski の流れの方程式}\label{sec:83-7}
+
+Wilson の繰り込み群の考え方では，短距離（高運動量）の自由度を少しずつ積分して，長距離の有効作用の変化を追う．Polchinski（1984）は，これを有効作用の流れの方程式として定式化し，$\varphi^4_4$ 理論の摂動論的繰り込み可能性の簡潔な証明を与えた．
+
+\begin{lemma}[Gauss 積分の熱方程式]\label{lem:83-gaussian-heat}
+$C(t)$（$t\in(a,b)$）を $\R^N$ 上の正定値対称行列の滑らかな族とし，$\mu_{C(t)}$ を共分散 $C(t)$ の中心化 Gauss 測度とする．多項式増大の滑らかな関数 $F$ について
+\[
+\frac{\dd}{\dd t}\int F\,\dd\mu_{C(t)}=\frac12\sum_{i,j}\dot C_{ij}(t)\int\partial_i\partial_jF\,\dd\mu_{C(t)}
+\]
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$F(x)=e^{\ii\xi\cdot x}$ のとき，左辺は $\frac{\dd}{\dd t}e^{-\frac12\xi\cdot C\xi}=-\frac12\xi\cdot\dot C\xi\,e^{-\frac12\xi\cdot C\xi}$ である．右辺は $\frac12\sum\dot C_{ij}(-\xi_i\xi_j)e^{-\frac12\xi\cdot C\xi}$ で，両者は一致する．$F$ が Schwartz 関数のときは，Fourier 変換 $F(x)=(2\pi)^{-N}\int\hat F(\xi)e^{\ii\xi\cdot x}\dd\xi$ を代入し，積分の順序を交換する（Fubini と微分の交換は $\hat F$ の急減少性による）．多項式増大の場合は，$F$ を $F\chi(x/R)$（$\chi$ は原点の近くで 1 のコンパクト台関数）で近似する．Gauss 測度の積率の有限性により，両辺は $R\to\infty$ で収束する．
+\end{proof}
+
+\begin{proposition}[Polchinski の方程式]\label{prop:83-polchinski}
+$C_\Lambda$ を紫外切断 $\Lambda$ をもつ共分散の族（例えば $\hat C_\Lambda(p)=\frac{K(p^2/\Lambda^2)}{p^2+m^2}$，$K$ は滑らかな切断関数）とし，有限次元に離散化した設定で考える．$\Lambda_0>\Lambda$ について，有効相互作用 $L_\Lambda$ を
+\[
+e^{-L_\Lambda(\phi)}\defeq\int e^{-L_{\Lambda_0}(\phi+\chi)}\dd\mu_{C_{\Lambda_0}-C_\Lambda}(\chi)
+\]
+で定める．このとき，$L_\Lambda$ は次の\textbf{Polchinski の流れの方程式}を満たす．
+\[
+\partial_\Lambda L_\Lambda=\frac12\bigl\langle\partial_\Lambda C_\Lambda,\ \partial^2L_\Lambda\bigr\rangle-\frac12\bigl\langle\partial L_\Lambda,\ \partial_\Lambda C_\Lambda\,\partial L_\Lambda\bigr\rangle
+\]
+ここで $\partial$ は $\phi$ についての勾配である．
+\end{proposition}
+\begin{proof}
+$Z_\Lambda(\phi)\defeq e^{-L_\Lambda(\phi)}=\int F_\phi\,\dd\mu_{D(\Lambda)}$ とおく．ここで $F_\phi(\chi)\defeq e^{-L_{\Lambda_0}(\phi+\chi)}$，$D(\Lambda)\defeq C_{\Lambda_0}-C_\Lambda$ である．補題~\ref{lem:83-gaussian-heat} を $t=\Lambda$ に適用すると，$\dot D=-\partial_\Lambda C_\Lambda$ である．$\partial_\chi F_\phi=\partial_\phi F_\phi$ なので，
+\[
+\partial_\Lambda Z_\Lambda=-\frac12\bigl\langle\partial_\Lambda C_\Lambda,\partial_\phi^2\bigr\rangle Z_\Lambda
+\]
+を得る（微分と積分の交換）．$Z=e^{-L}$ について $\partial^2Z=(-\partial^2L+\partial L\otimes\partial L)Z$，$\partial_\Lambda Z=-\partial_\Lambda L\,Z$ を代入して $Z$ で割ればよい．
+\end{proof}
+
+\begin{theorem}[$\varphi^4_4$ の摂動論的繰り込み可能性]\label{thm:83-polchinski-renormalizable}
+\RLabel{引用}\cite{F48}（Polchinski 1984，Keller--Kopper--Salmhofer 1992）．$\R^4$ 上の $\varphi^4$ 理論で，紫外切断 $\Lambda_0$ での初期条件として，裸の相互作用 $L_{\Lambda_0}=\int\bigl(\frac{\lambda_0}{4!}\varphi^4+\frac{\delta m^2}2\varphi^2+\frac{\delta z}2(\partial\varphi)^2\bigr)$ を考える．繰り込み条件（$\Lambda=0$ での 2 点・4 点関数の低運動量での値）を固定し，$\Lambda_0$ に依存する $\lambda_0,\delta m^2,\delta z$ を適切に選ぶ．このとき，$L_\Lambda$ の $\lambda$ についての各次数の Taylor 係数（$n$ 点関数）は，$\Lambda_0\to\infty$ で収束する．その収束は，誘導法で得られる評価 $|\partial^w\mathcal L^{(r)}_{\Lambda,n}|\le\Lambda^{4-n-|w|}\mathcal P(\log\frac{\Lambda_0}\Lambda)$ による．
+\end{theorem}

@@ -1,0 +1,47 @@
+\section{Gauss 自由場}\label{sec:78-4}
+
+$m>0$ とし，$\mathcal S(\R^d)$（実数値）上の双線形形式を
+\[
+C(f,g)\defeq\int_{\R^d}\frac{\overline{\hat f(k)}\hat g(k)}{|k|^2+m^2}\frac{\dd^dk}{(2\pi)^d}=\ip f{(-\Delta+m^2)^{-1}g}_{L^2}
+\]
+で定める．
+
+\begin{theorem}[Euclid 自由場の Gauss 測度]\label{thm:78-gaussian}
+$\mathcal S'(\R^d)$ 上の確率測度 $\mu_C$ で
+\[
+\int_{\mathcal S'}e^{\ii\langle\phi,f\rangle}\dd\mu_C(\phi)=e^{-\frac12C(f,f)}\qquad(f\in\mathcal S(\R^d)\text{ 実数値})
+\]
+を満たすものが一意に存在する（\textbf{Euclid 自由場}）．その Schwinger 関数は $S_2(x,y)=G(x-y)$（$G$ は $-\Delta+m^2$ の Green 関数），$S_{2k+1}=0$，$S_{2k}$ は $S_2$ の積の対への分割についての和（Wick の定理）である．
+\end{theorem}
+\begin{proof}
+$C$ は対称で，$C(f,f)=\int|\hat f|^2(|k|^2+m^2)^{-1}\ge0$ である．さらに $|C(f,f)|\le m^{-2}\norm f_{L^2}^2$ から $\mathcal S$ 上で連続である．$\mathcal S(\R^d)$ は Hermite 関数による展開で急減少数列の空間 $\mathfrak s$ と線形位相同型である（\RLabel{引用}\cite{N22}）．よって ch10 系~\ref{cor:10-gaussian-minlos}（Minlos の定理）により $\mu_C$ が一意に存在する．$\langle\phi,f\rangle$ は分散 $C(f,f)$ の中心化 Gauss 確率変数で，$(\langle\phi,f_1\rangle,\dots,\langle\phi,f_n\rangle)$ は共分散 $C(f_i,f_j)$ の Gauss ベクトルである．その積率は Wick の公式（Isserlis の定理；ch10）で与えられる．
+\end{proof}
+
+\begin{theorem}[反射正値性]\label{thm:78-gaussian-rp}
+$\mathcal E_+$ を，$\{e^{\ii\langle\phi,f\rangle}\st f\in C_c^\infty(\R^d_+;\R)\}$ の張る $L^2(\mathcal S',\mu_C)$ の閉部分空間とし，$(\Theta_0F)(\phi)\defeq F(\phi\circ\theta)$ とする．このとき $(\mu_C,\Theta_0,\mathcal E_+)$ は反射正値である．
+\end{theorem}
+\begin{proof}
+\emph{1 段階目：共分散の反射正値性.} 実数値の $f,g\in C_c^\infty(\R^d_+)$ について $B(f,g)\defeq C(\theta f,g)$（$\theta f(x)\defeq f(\theta x)$）とおく．空間の Fourier 変換をとり，時間方向の積分を先に行うと，$-\partial_0^2+\omega^2$（$\omega\defeq\sqrt{|\boldsymbol k|^2+m^2}$）の Green 関数は $\frac{e^{-\omega|t-s|}}{2\omega}$ である．よって
+\[
+C(f,g)=\int\frac{\dd^{d-1}\boldsymbol k}{(2\pi)^{d-1}}\iint\overline{\tilde f(t,\boldsymbol k)}\,\frac{e^{-\omega|t-s|}}{2\omega}\,\tilde g(s,\boldsymbol k)\,\dd t\,\dd s
+\]
+（$\tilde f$ は空間変数の Fourier 変換）．$\theta f$ の台は $t<0$，$g$ の台は $s>0$ にあるので，$|t-s|=|t|+s$ で，$\widetilde{\theta f}(t,\boldsymbol k)=\tilde f(-t,\boldsymbol k)$ である．したがって
+\[
+B(f,g)=\int\frac{\dd^{d-1}\boldsymbol k}{(2\pi)^{d-1}2\omega}\overline{\Bigl(\int_0^\infty e^{-\omega t}\tilde f(t,\boldsymbol k)\dd t\Bigr)}\Bigl(\int_0^\infty e^{-\omega s}\tilde g(s,\boldsymbol k)\dd s\Bigr)
+\]
+となる．特に $B$ は対称で半正定値である．
+\emph{2 段階目：指数関数の反射正値性.} $F=\sum_jc_je^{\ii\langle\phi,f_j\rangle}$（$f_j\in C_c^\infty(\R^d_+;\R)$）について，$\Theta_0F=\sum_jc_je^{\ii\langle\phi,\theta f_j\rangle}$ である．$C(\theta f,\theta f)=C(f,f)$（$C$ は $\theta$ で不変）を用いると，
+\[
+\ip{\Theta_0F}F=\sum_{i,j}\bar c_ic_j\int e^{\ii\langle\phi,f_j-\theta f_i\rangle}\dd\mu_C=\sum_{i,j}\bar c_ic_j\,e^{-\frac12C(f_i,f_i)}e^{-\frac12C(f_j,f_j)}e^{B(f_i,f_j)}
+\]
+となる．$d_j\defeq c_je^{-\frac12C(f_j,f_j)}$ とおくと，これは $\sum_{i,j}\bar d_id_j\,e^{B(f_i,f_j)}$ である．行列 $K_{ij}\defeq B(f_i,f_j)$ は実対称で半正定値である．Schur の積定理により，その成分ごとの冪 $K^{\circ n}$ も半正定値で，$e^{\circ K}=\sum_n\frac{K^{\circ n}}{n!}$ も半正定値である．よって $\ip{\Theta_0F}F\ge0$．
+\emph{3 段階目.} 形式 $F\mapsto\ip{\Theta_0F}F$ は $L^2$ で連続なので，閉包 $\mathcal E_+$ でも非負である．
+\end{proof}
+
+\begin{remark}[再構成される理論]
+定理~\ref{thm:78-hilbert} と定理~\ref{thm:78-hamiltonian} を Gauss 自由場に適用すると，$\Hil$ は ch76 の 1 粒子空間 $L^2(H_m^+,\tilde\mu_m)$ の Fock 空間と同型になる．$H$ は第二量子化 $\dd\Gamma(\omega)$ になる（1 段階目の公式で，$\hat f\mapsto\int_0^\infty e^{-\omega t}\tilde f(t,\cdot)\dd t$ が 1 粒子空間への写像を与える）．Schwinger 関数 $S_2$ を時間について解析接続すると，Wightman 関数 $\Delta_+$ が得られる．
+\end{remark}
+
+\begin{proposition}[Markov 性]\label{prop:78-markov}
+\RLabel{引用}\cite{F46}（Nelson 1973）．$\Lambda\subset\R^d$ を開集合，$\Sigma_\Lambda$ を $\operatorname{supp}f\subset\Lambda$ の $\langle\phi,f\rangle$ が生成する $\sigma$ 代数とする．Gauss 自由場について，$\Lambda^c$ の内部と $\Lambda$ を分ける境界 $\partial\Lambda$ に対して，$\Sigma_\Lambda$ と $\Sigma_{\overline{\Lambda}^c}$ は $\Sigma_{\partial\Lambda}$（境界の任意に小さい近傍の $\sigma$ 代数の共通部分）を与えたとき条件付き独立である．これは $(-\Delta+m^2)$ が局所的な作用素であることの帰結である．
+\end{proposition}

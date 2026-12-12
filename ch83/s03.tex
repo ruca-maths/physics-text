@@ -1,0 +1,52 @@
+\section{Epstein--Glaser 繰り込み：帰納的構成と曖昧さ}\label{sec:83-3}
+
+ch82 定義~\ref{def:82-time-ordered} の時間順序積 $T_n$ を，$n$ についての帰納法で構成する．以下，$\boldsymbol M$ を大域的双曲時空，$\tau\colon M\to\R$ を Cauchy 時間関数（因果曲線に沿って狭義増加；ch41 定理~\ref{thm:41-bernal-sanchez}）とする．$\Delta_n\defeq\{(x,\dots,x)\}\subset M^n$ を\textbf{細い対角線}とする．
+
+\begin{lemma}[被覆補題]\label{lem:83-covering}
+$\{1,\dots,n\}$ の空でない真部分集合 $I$ と $J\defeq I^c$ について，
+\[
+\mathcal C_I\defeq\bigl\{(x_1,\dots,x_n)\in M^n\st x_i\notin J^-(x_j)\ (i\in I,\ j\in J)\bigr\}
+\]
+とおく．このとき $\bigcup_I\mathcal C_I=M^n\setminus\Delta_n$．
+\end{lemma}
+\begin{proof}
+$\mathcal C_I\cap\Delta_n=\emptyset$ は明らかである（$x\in J^-(x)$）．逆に $x=(x_1,\dots,x_n)\notin\Delta_n$ とする．
+\emph{場合 1：$\tau(x_i)$ がすべて等しいわけではない．} $\tau_{\max}\defeq\max_i\tau(x_i)$，$I\defeq\{i\st\tau(x_i)=\tau_{\max}\}$ とすると，$I$ は空でない真部分集合である．$i\in I$，$j\in J$ について $\tau(x_i)>\tau(x_j)$ である．$x_i\in J^-(x_j)$ ならば，$x_i$ から $x_j$ への未来向きの因果曲線（または $x_i=x_j$）があり，$\tau(x_i)\le\tau(x_j)$ となって矛盾する．よって $x\in\mathcal C_I$．
+\emph{場合 2：$\tau(x_i)$ がすべて等しい．} $I\defeq\{i\st x_i=x_1\}$ とすると，$x\notin\Delta_n$ なので $J\ne\emptyset$ である．$i\in I$，$j\in J$ について $x_i\ne x_j$ かつ $\tau(x_i)=\tau(x_j)$ である．$x_i\in J^-(x_j)$ ならば，$x_i$ から $x_j$ への 0 でない長さの因果曲線があり，$\tau(x_i)<\tau(x_j)$ となって矛盾する．よって $x\in\mathcal C_I$．
+\end{proof}
+
+\begin{theorem}[対角線の外での一意性]\label{thm:83-off-diagonal}
+$T_1,\dots,T_{n-1}$ が T1--T3 を満たすとする．$T_n$ が T3 を満たすならば，その積分核（局所汎関数 $F_j=\int f_j(x)\varphi(x)^{k_j}\dd x$ に対する $T_n$ を $f_1\otimes\cdots\otimes f_n$ の関数とみたもの）の $M^n\setminus\Delta_n$ への制限は，$T_1,\dots,T_{n-1}$ から一意に定まる．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:83-covering} により，$M^n\setminus\Delta_n$ は開集合 $\mathcal C_I$ の内部（$\mathcal C_I$ は閉集合で，その内部の和も $M^n\setminus\Delta_n$ を覆うことが同じ議論で示される；$J^-$ が閉集合で，条件は開条件で置き換えられる）で覆われる．$f_1\otimes\cdots\otimes f_n$ の台が $\mathcal C_I$ の内部にあるとき，T3 により
+\[
+T_n(F_1,\dots,F_n)=T_{|I|}(F_I)\star T_{|J|}(F_J)
+\]
+である．右辺は低次の $T$ で定まる．1 の分割により，一般の台をもつ $f$ の値も定まる．これは，異なる $I$ の上での定義が重なりの上で一致すれば矛盾なく定まる．
+\end{proof}
+
+\begin{theorem}[Epstein--Glaser の帰納的構成]\label{thm:83-eg}
+\RLabel{引用}\cite{F29}, \cite{F11}（Epstein--Glaser 1973，Brunetti--Fredenhagen 2000）．
+\begin{enumerate}
+\item \emph{整合性}：定理~\ref{thm:83-off-diagonal} の定義は重なりの上で一致する．したがって，$T_n$ は $M^n\setminus\Delta_n$ 上で一意な超関数 $T_n^0$ を定める．
+\item \emph{拡張}：$T_n^0$ は，Wick 展開の係数（相対座標の超関数）ごとに，対角線の近くで定理~\ref{thm:83-extension} の形の拡張問題に帰着する．スケーリング次数は有限であり，拡張は常に存在する．
+\item \emph{曖昧さ}：拡張の不定性は，$\Delta_n$ に台をもつ局所的な項 $\sum c_\alpha\partial^\alpha\delta(x_1-x_n,\dots,x_{n-1}-x_n)$ である（命題~\ref{prop:83-ambiguity}）．ここで $|\alpha|\le\operatorname{sd}-4(n-1)$ である．
+\item 局所共変性などの T4 の条件を課しても，拡張は存在する．
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[次元の数え上げ]\label{prop:83-power-counting}
+4 次元の無質量 $\varphi^k$ 理論で，$n$ 個の頂点，$I$ 本の内線，$E$ 本の外線をもつ Feynman 図の係数（$\Delta_F$ の $I$ 個の積）を考える．相対座標 $\R^{4(n-1)}$ 上のスケーリング次数を $\operatorname{sd}$ とすると，拡張の不定性の次数は
+\[
+\omega\defeq\operatorname{sd}-4(n-1)=4-E+n(k-4)
+\]
+以下である（\textbf{表面的な発散の次数}）．
+\end{proposition}
+\begin{proof}
+$\Delta_F$ の各因子のスケーリング次数は 2 で（例~\ref{ex:83-feynman-powers}），全体を同時にスケールすると $\operatorname{sd}=2I$（斉次性から）．各頂点から $k$ 本の線が出るので $kn=2I+E$．よって $\omega=2I-4n+4=kn-E-4n+4$．
+\end{proof}
+
+\begin{remark}[繰り込み可能性]
+$k\le4$ ならば，$\omega\ge0$ となるのは $E\le4+n(k-4)\le4$ の場合に限られ，不定性をもつ係数は有限種類（$\varphi^4$ では $E=0,2,4$）である．これが\textbf{繰り込み可能性}である．$k>4$ では，$n$ とともに不定性の種類が無限に増える（\textbf{繰り込み不可能}）．ただし，有効場の理論としては予言力をもつ．
+\end{remark}

@@ -1,0 +1,63 @@
+\section{量子 BV 演算子と量子マスター方程式}\label{sec:84-3}
+
+有限次元のモデルで述べる．偶な変数 $x^1,\dots,x^n$ と奇な変数 $\xi_1,\dots,\xi_n$（$\xi_i$ は $x^i$ の反場）をとり，$\mathcal O\defeq C^\infty(\R^n)\otimes\Lambda[\xi_1,\dots,\xi_n]$ を考える．$\partial_{\xi_i}$ は左微分（奇な微分）とする．
+
+\begin{definition}[BV 演算子と反括弧]\label{def:84-bv-laplacian}
+\index{びーぶいえんざんし@BV 演算子}%
+\[
+\Delta\defeq\sum_{i=1}^n\frac{\partial}{\partial x^i}\frac{\partial}{\partial\xi_i}
+\]
+を \textbf{BV 演算子}（BV ラプラシアン）という．偶な $F$ と任意の $G$ について
+\[
+\{F,G\}\defeq\sum_i\Bigl(\frac{\partial F}{\partial x^i}\frac{\partial G}{\partial\xi_i}+\frac{\partial F}{\partial\xi_i}\frac{\partial G}{\partial x^i}\Bigr)
+\]
+と定める．
+\end{definition}
+
+\begin{theorem}[BV 演算子の性質]\label{thm:84-bv-properties}
+\begin{enumerate}
+\item $\Delta^2=0$．
+\item 偶な $F$ と任意の $G$ について $\Delta(FG)=(\Delta F)G+F\Delta G+\{F,G\}$．
+\item 偶な $F$ について，$G\mapsto\{F,G\}$ は（偶な）微分である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Delta^2=\sum_{i,j}\partial_{x^i}\partial_{\xi_i}\partial_{x^j}\partial_{\xi_j}=\sum_{i,j}\partial_{x^i}\partial_{x^j}\partial_{\xi_i}\partial_{\xi_j}$（$\partial_x$ と $\partial_\xi$ は可換）である．$\partial_{x^i}\partial_{x^j}$ は $(i,j)$ について対称で，$\partial_{\xi_i}\partial_{\xi_j}=-\partial_{\xi_j}\partial_{\xi_i}$ は反対称なので，和は 0．
+(2) $F$ が偶なので，$\partial_{\xi_i}(FG)=(\partial_{\xi_i}F)G+F\partial_{\xi_i}G$．これを $x^i$ で微分すると
+\[
+\partial_{x^i}\partial_{\xi_i}(FG)=(\partial_{x^i}\partial_{\xi_i}F)G+\partial_{\xi_i}F\,\partial_{x^i}G+\partial_{x^i}F\,\partial_{\xi_i}G+F\,\partial_{x^i}\partial_{\xi_i}G
+\]
+となる．$i$ について和をとればよい．
+(3) 定義が $G$ について 1 階の微分作用素の和であることによる．
+\end{proof}
+
+\begin{lemma}[指数関数の BV 演算子]\label{lem:84-exp}
+偶な $W$ について $\Delta e^W=\bigl(\Delta W+\tfrac12\{W,W\}\bigr)e^W$．
+\end{lemma}
+\begin{proof}
+$n$ についての帰納法で $\Delta(W^n)=nW^{n-1}\Delta W+\frac{n(n-1)}2W^{n-2}\{W,W\}$ を示す．$n=0,1$ は明らかである．定理~\ref{thm:84-bv-properties} (2)，(3) により
+\[
+\Delta(W\cdot W^n)=(\Delta W)W^n+W\Delta(W^n)+\{W,W^n\},\qquad\{W,W^n\}=nW^{n-1}\{W,W\}
+\]
+となる（$W$ は偶なので $W^{n-1}$ と可換）．帰納法の仮定を代入すると，$W^n\Delta W$ の係数は $1+n$，$W^{n-1}\{W,W\}$ の係数は $\frac{n(n-1)}2+n=\frac{(n+1)n}2$ となる．$e^W=\sum W^n/n!$ について和をとれば（形式べき級数，または $W$ が多項式の場合は絶対収束），主張を得る．
+\end{proof}
+
+\begin{theorem}[量子マスター方程式]\label{thm:84-qme}
+偶な $S\in\mathcal O[[\hbar]]$ について，次は同値である．
+\begin{enumerate}
+\item $\Delta e^{\ii S/\hbar}=0$．
+\item \textbf{量子マスター方程式}：$\frac12\{S,S\}=\ii\hbar\Delta S$．
+\end{enumerate}
+特に $\hbar\to0$ の極限で古典マスター方程式 $\{S,S\}=0$ を得る．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:84-exp} を $W=\ii S/\hbar$ に適用すると，$\Delta e^{\ii S/\hbar}=\bigl(\frac\ii\hbar\Delta S-\frac1{2\hbar^2}\{S,S\}\bigr)e^{\ii S/\hbar}$．$e^{\ii S/\hbar}$ は可逆なので，(1) は $\frac\ii\hbar\Delta S=\frac1{2\hbar^2}\{S,S\}$，すなわち (2) と同値である．
+\end{proof}
+
+\begin{theorem}[BV 積分のゲージ固定によらないこと]\label{thm:84-bv-gauge-independence}
+\RLabel{引用}\cite{G04}, \cite{N27}（Batalin--Vilkovisky 1981，Schwarz 1993）．$\Delta e^{\ii S/\hbar}=0$ ならば，ゲージ固定フェルミオン $\Psi(x)$ で定まる Lagrange 部分多様体 $\mathcal L_\Psi\defeq\{\xi_i=\partial_i\Psi\}$ 上の積分
+\[
+Z_\Psi\defeq\int_{\mathcal L_\Psi}e^{\ii S/\hbar}
+\]
+は，$\Psi$ の連続的な変形のもとで不変である．これは，$\Delta$ が奇なシンプレクティック多様体上の微分形式の de Rham 微分と対応し，$\Delta$-閉な関数の Lagrange 部分多様体上の積分がホモトピー不変であることによる．
+\end{theorem}

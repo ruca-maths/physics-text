@@ -1,0 +1,53 @@
+\section{時間順序積の公理（Epstein--Glaser）}\label{sec:82-4}
+
+\begin{definition}[因果的な順序]\label{def:82-later}
+$F,G$ について，$\supp F\cap J^-(\supp G)=\emptyset$ のとき「$F$ は $G$ より後にある」といい，$F\gtrsim G$ と書く．
+\end{definition}
+
+\begin{definition}[時間順序積]\label{def:82-time-ordered}
+\index{じかんじゅんじょせき@時間順序積}\index{ばのどくりつせい@場の独立性}%
+\textbf{時間順序積}とは，多重線形写像の列 $T_n\colon\mathcal F_{\mathrm{loc}}^{\otimes n}\to\mathcal F_{\mu c}[[\hbar]]$（$n\ge0$）で，次を満たすものである．
+\begin{description}
+\item[T1（初期条件）] $T_0=1$，$T_1(F)=F$．
+\item[T2（対称性）] $T_n$ は変数の置換について対称である．
+\item[T3（因果的分解）] $F_1,\dots,F_k\gtrsim F_{k+1},\dots,F_n$（前者のどの元も後者のどの元より後にある）ならば，
+\[
+T_n(F_1,\dots,F_n)=T_k(F_1,\dots,F_k)\star T_{n-k}(F_{k+1},\dots,F_n).
+\]
+\item[T4（局所共変性・場の独立性など）] 局所共変性，$\varphi$ についての微分との可換性（\textbf{場の独立性}），スケーリング次数の条件，ユニタリ性などを満たす（\RLabel{引用}\cite{F23}, \cite{F11}）．
+\end{description}
+\end{definition}
+
+\begin{definition}[Feynman 伝播子]\label{def:82-feynman}
+\index{ふぁいんまんでんぱし@Feynman 伝播子}%
+$\Delta_F\defeq\Delta_++\ii G_-$ とおく．積分核で書くと $\Delta_F(x,y)=\Delta_+(x,y)+\ii G_-(x,y)$ である．$G_-(x,y)$ は $x\in J^-(y)$ に台をもつ．
+\end{definition}
+
+\begin{lemma}[Feynman 伝播子の性質]\label{lem:82-feynman}
+$\Delta_F$ は対称である：$\Delta_F(x,y)=\Delta_F(y,x)$．さらに，$x\notin J^-(y)$ ならば $\Delta_F(x,y)=\Delta_+(x,y)$ であり，$y\notin J^-(x)$ ならば $\Delta_F(x,y)=\Delta_+(y,x)$ である．
+\end{lemma}
+\begin{proof}
+$G_-$ の転置は $G_+$ なので（ch43 命題~\ref{prop:43-green-adjoint}），$\Delta_F^{\mathsf T}=\Delta_+^{\mathsf T}+\ii G_+$ である．$\Delta_+^{\mathsf T}=\Delta_+-\ii\Delta=\Delta_+-\ii(G_+-G_-)$ なので，$\Delta_F^{\mathsf T}=\Delta_++\ii G_-=\Delta_F$．$x\notin J^-(y)$ ならば $G_-(x,y)=0$ なので，第 2 の主張が従う．第 3 の主張は対称性と第 2 の主張による．
+\end{proof}
+
+\begin{theorem}[正則汎関数の時間順序積]\label{thm:82-regular-T}
+正則汎関数について
+\[
+T(F_1\otimes\cdots\otimes F_n)\defeq m^{(n)}\circ\exp\Bigl(\hbar\sum_{i<j}D^{ij}_{\Delta_F}\Bigr)(F_1\otimes\cdots\otimes F_n)
+\]
+とおくと，$T_n\defeq T|_{\mathcal F_{\mathrm{reg}}^{\otimes n}}$ は T1--T3 を満たす．
+\end{theorem}
+\begin{proof}
+T1 は明らかである．T2 は $\Delta_F$ の対称性（補題~\ref{lem:82-feynman}）による．T3：$I=\{1,\dots,k\}$，$J=\{k+1,\dots,n\}$ とし，$i\in I$，$j\in J$ について $F_i\gtrsim F_j$ とする．$\sum_{i<j}D^{ij}=\sum_{I}+\sum_J+\sum_{i\in I,j\in J}$ と分ける．$i\in I$，$j\in J$ の項では，$F_i^{(1)}$ と $F_j^{(1)}$ の台はそれぞれ $\supp F_i$，$\supp F_j$ に含まれ，$\supp F_i\cap J^-(\supp F_j)=\emptyset$ である．補題~\ref{lem:82-feynman} により，そこでは $\Delta_F(x,y)=\Delta_+(x,y)$ となる．よって $D^{ij}_{\Delta_F}=D^{ij}_{\Delta_+}$ である．$\sum_{i\in I,j\in J}D^{ij}_{\Delta_+}$ は，補題~\ref{lem:82-leibniz} の Leibniz 則により $m^{(I)}$ と $m^{(J)}$ を施した後の $D_{\Delta_+}$（二つの因子の間）に等しい．したがって
+\[
+T(F_1,\dots,F_n)=m\circ e^{\hbar D_{\Delta_+}}\bigl(T(F_I)\otimes T(F_J)\bigr)=T(F_I)\star T(F_J).
+\]
+\end{proof}
+
+\begin{remark}[局所汎関数への拡張と繰り込み]
+局所汎関数では，$\Delta_F^n$ が対角線 $x=y$ で定義されない（例えば 4 次元の無質量場では $\Delta_F\sim(x-y)^{-2}$ で，$\Delta_F^2$ は対角線で可積分でない）．そのため，定理~\ref{thm:82-regular-T} の式は意味をもたない．Epstein--Glaser の帰納的構成では，$T_n$ は対角線 $\{x_1=\cdots=x_n\}$ の外では T3 によって低次の $T_k$ から一意に定まる．対角線での拡張は ch30 定理~\ref{thm:30-extension} による．拡張の不定性（$\delta$ 関数の微分の有限個の線形結合）が\emph{繰り込みの自由度}である．
+\end{remark}
+
+\begin{theorem}[時間順序積の存在]\label{thm:82-existence}
+\RLabel{引用}\cite{F11}, \cite{F23}（Brunetti--Fredenhagen 2000，Hollands--Wald 2001, 2002）．任意の大域的双曲時空上の自由スカラー場について，T1--T4 を満たす時間順序積が存在する．二つの時間順序積の族の違いは，Stückelberg--Petermann の繰り込み群の元で記述される（ch83）．
+\end{theorem}

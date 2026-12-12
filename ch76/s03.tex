@@ -1,0 +1,57 @@
+\section{微視的因果律，Weyl 代数と Poincaré 共変性}\label{sec:76-3}
+
+\begin{lemma}[Klein--Gordon 方程式の依存領域]\label{lem:76-energy}
+$u\in C^\infty(\R\times\R^3)$ を $(\Box+m^2)u=0$ の実数値の解とし，各 $t$ で $u(t,\cdot)$ とその微分は $|\boldsymbol x|\to\infty$ で急減少するとする．$u(0,\cdot)$ と $\partial_tu(0,\cdot)$ が球 $B(\boldsymbol x_0,R)$ 上で $0$ ならば，$|\boldsymbol x-\boldsymbol x_0|<R-|t|$ で $u(t,\boldsymbol x)=0$．
+\end{lemma}
+\begin{proof}
+$t\ge0$ の場合を示す（$t\le0$ も同様）．$0\le t<R$ について
+\[
+e(t)\defeq\frac12\int_{B(\boldsymbol x_0,R-t)}\bigl(u_t^2+|\nabla u|^2+m^2u^2\bigr)\dd^3\boldsymbol x
+\]
+とおく．球の半径が速さ 1 で縮むことに注意して微分すると，
+\[
+e'(t)=\int_B\bigl(u_tu_{tt}+\nabla u\cdot\nabla u_t+m^2uu_t\bigr)-\frac12\oint_{\partial B}\bigl(u_t^2+|\nabla u|^2+m^2u^2\bigr)\dd S .
+\]
+部分積分 $\int_B\nabla u\cdot\nabla u_t=-\int_Bu_t\Delta u+\oint_{\partial B}u_t\partial_\nu u\,\dd S$ と方程式 $u_{tt}-\Delta u+m^2u=0$ から，
+\[
+e'(t)=\oint_{\partial B}\Bigl(u_t\partial_\nu u-\frac12\bigl(u_t^2+|\nabla u|^2+m^2u^2\bigr)\Bigr)\dd S\le0
+\]
+（$|u_t\partial_\nu u|\le\frac12(u_t^2+|\nabla u|^2)$）．$e(0)=0$ かつ $e\ge0$ なので $e\equiv0$ で，$u_t=0$，$\nabla u=0$，$u=0$ が錐の中で成り立つ（$m>0$；$m=0$ でも $u_t=\nabla u=0$ と $u(0)=0$ から $u=0$）．
+\end{proof}
+
+\begin{theorem}[微視的因果律]\label{thm:76-causality}
+Pauli--Jordan 関数 $\Delta$ の台は閉光円錐 $\{z\st z^2\ge0\}$ に含まれる．したがって，実数値の $f,g$ の台が空間的に離れている（$\operatorname{supp}f$ のすべての点と $\operatorname{supp}g$ のすべての点が空間的）ならば，$E(f,g)=0$ で，$\mathcal F_{\mathrm{fin}}$ 上で $[\phi(f),\phi(g)]=0$ である．
+\end{theorem}
+\begin{proof}
+$\rho_\epsilon\in C_c^\infty(\R^3)$ を台が $B(0,\epsilon)$ に含まれる軟化子とし，
+\[
+v_\epsilon(t,\boldsymbol x)\defeq-\int\frac{\sin(\omega_{\boldsymbol p}t)}{\omega_{\boldsymbol p}}\hat\rho_\epsilon(\boldsymbol p)e^{-\ii\boldsymbol p\cdot\boldsymbol x}\frac{\dd^3\boldsymbol p}{(2\pi)^3}
+\]
+とおく．$v_\epsilon$ は滑らかで実数値の Klein--Gordon 方程式の解であり（$\hat\rho_\epsilon$ は急減少，$\rho_\epsilon$ は実で偶にとる），各 $t$ で急減少である．その初期値は $v_\epsilon(0,\cdot)=0$，$\partial_tv_\epsilon(0,\cdot)=-\rho_\epsilon$ で，$B(0,\epsilon)$ の外で $0$ である．補題~\ref{lem:76-energy} を $|\boldsymbol x_0|>\epsilon$ の各点の周りの球に適用すると，$|\boldsymbol x|>|t|+\epsilon$ で $v_\epsilon(t,\boldsymbol x)=0$．
+一方，$\Delta$ の定義を $p^0=\omega_{\boldsymbol p}$ について書き下すと，試験関数 $F\in\mathcal S(\R^4)$ について
+\[
+\Delta(F)=-\int\dd t\int\frac{\sin(\omega_{\boldsymbol p}t)}{\omega_{\boldsymbol p}}\,\widetilde F(t,\boldsymbol p)\frac{\dd^3\boldsymbol p}{(2\pi)^3}
+\]
+（$\widetilde F(t,\cdot)$ は空間変数の Fourier 変換，$\sin$ の奇性を用いた）であり，これは $\lim_{\epsilon\to0}\int v_\epsilon F\,\dd^4x$ に等しい（$\hat\rho_\epsilon\to1$ が各点で有界に収束し，優収束定理による）．$F$ の台が $\{|\boldsymbol x|>|t|\}$ のコンパクト部分集合に含まれれば，十分小さい $\epsilon$ について $\int v_\epsilon F=0$．よって $\Delta$ は開集合 $\{z^2<0\}$ 上で $0$ である．
+後半：$E(f,g)=\int f(x)(\Delta*g)(x)\dd x$ で，$\Delta*g$ の台は $\operatorname{supp}g+\{z^2\ge0\}$ に含まれ，これは $\operatorname{supp}f$ と交わらない．
+\end{proof}
+
+\begin{definition}[Weyl 作用素と局所代数]\label{def:76-local-algebra}
+実数値の $f$ について $W(f)\defeq e^{\ii\overline{\phi(f)}}=W_{\mathrm{Segal}}(\sqrt2Ef)$（ch62 定理~\ref{thm:62-weyl}）とおく．時空の開集合 $\mathcal O$ について，局所代数を
+\[
+\mathcal R(\mathcal O)\defeq\{W(f)\st f\in C_c^\infty(\mathcal O;\R)\}''
+\]
+（von Neumann 代数）で定める．
+\end{definition}
+
+\begin{theorem}[自由場の局所ネット]\label{thm:76-net}
+\begin{enumerate}
+\item（Weyl 関係）$W(f)W(g)=e^{-\frac\ii2E(f,g)}W(f+g)$．
+\item（等方性）$\mathcal O_1\subset\mathcal O_2$ ならば $\mathcal R(\mathcal O_1)\subset\mathcal R(\mathcal O_2)$．
+\item（局所性）$\mathcal O_1$ と $\mathcal O_2$ が空間的に離れていれば，$\mathcal R(\mathcal O_1)$ と $\mathcal R(\mathcal O_2)$ は可換である．
+\item（共変性）$U(a,\Lambda)\mathcal R(\mathcal O)U(a,\Lambda)^*=\mathcal R(\Lambda\mathcal O+a)$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) ch62 定理~\ref{thm:62-weyl} で $\operatorname{Im}\ip{\sqrt2Ef}{\sqrt2Eg}=E(f,g)$．(2) は定義から明らか．(3) (1) から $W(f)W(g)=e^{-\ii E(f,g)}W(g)W(f)$ で，定理~\ref{thm:76-causality} により $E(f,g)=0$．生成元が可換なら von Neumann 代数も可換．(4) 定理~\ref{thm:76-basic} (4) から $U W(f)U^*=e^{\ii U\overline{\phi(f)}U^*}=W(f_{(a,\Lambda)})$ で，$\operatorname{supp}f_{(a,\Lambda)}=\Lambda\operatorname{supp}f+a$．
+\end{proof}

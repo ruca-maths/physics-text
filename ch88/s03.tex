@@ -1,0 +1,43 @@
+\section{TQFT の状態空間の有限次元性と双対性}\label{sec:88-3}
+
+対称モノイダル圏 $(\mathcal C,\otimes,I)$ の対象 $X$ が\textbf{双対化可能}であるとは，対象 $X^\vee$ と射 $\mathrm{ev}\colon X^\vee\otimes X\to I$，$\mathrm{coev}\colon I\to X\otimes X^\vee$ があって，次の\textbf{ジグザグ等式}が成り立つことをいう（ch31 の右双対）．
+\[
+(\mathrm{id}_X\otimes\mathrm{ev})\circ(\mathrm{coev}\otimes\mathrm{id}_X)=\mathrm{id}_X,\qquad(\mathrm{ev}\otimes\mathrm{id}_{X^\vee})\circ(\mathrm{id}_{X^\vee}\otimes\mathrm{coev})=\mathrm{id}_{X^\vee}
+\]
+（結合性の同型は省略する）．
+
+\begin{lemma}[$\cat{Bord}_n$ のすべての対象は双対化可能]\label{lem:88-bord-dualizable}
+$\Sigma\in\cat{Bord}_n$ について，$\Sigma^\vee\defeq\bar\Sigma$ とする．$\mathrm{ev}_\Sigma$ を柱 $\Sigma\times[0,1]$ を $\bar\Sigma\sqcup\Sigma\to\emptyset$ のコボルディズムとみたもの，$\mathrm{coev}_\Sigma$ を同じ柱を $\emptyset\to\Sigma\sqcup\bar\Sigma$ とみたものとする．このとき，ジグザグ等式が成り立つ．
+\end{lemma}
+\begin{proof}
+$(\mathrm{id}_\Sigma\sqcup\mathrm{ev})\circ(\mathrm{coev}\sqcup\mathrm{id}_\Sigma)$ は，三つの柱を端で貼り合わせたもので，$\Sigma\times\gamma$ の形をしている．ここで $\gamma$ は平面内の「S 字型」の曲線（両端が入力と出力，二つの折り返しをもつ）である．$\gamma$ は線分 $[0,1]$ と微分同相で，その微分同相は端点を保つ．よって，このコボルディズムは境界を固定して $\Sigma\times[0,1]$ と微分同相であり，$\cat{Bord}_n$ の射として恒等射に等しい．第 2 の等式も同様である．
+\end{proof}
+
+\begin{lemma}[対称モノイダル関手は双対を保つ]\label{lem:88-functor-dual}
+$F\colon\mathcal C\to\mathcal D$ を（強）モノイダル関手，$\phi_{X,Y}\colon F(X)\otimes F(Y)\xrightarrow\sim F(X\otimes Y)$，$\phi_0\colon I\xrightarrow\sim F(I)$ をその構造同型とする．$(X^\vee,\mathrm{ev},\mathrm{coev})$ が $X$ の双対ならば，次の組は $F(X)$ の双対である．
+\[
+\bigl(F(X^\vee),\ \phi_0^{-1}\circ F(\mathrm{ev})\circ\phi_{X^\vee,X},\ \phi_{X,X^\vee}^{-1}\circ F(\mathrm{coev})\circ\phi_0\bigr)
+\]
+\end{lemma}
+\begin{proof}
+ジグザグ等式の左辺に $F$ を施し，$\phi$ の自然性とモノイダル関手の整合性条件（結合性の同型との両立）を用いて構造同型を移動すると，$F$ を施したジグザグ等式 $F(\mathrm{id}_X)=\mathrm{id}_{F(X)}$ に帰着する．
+\end{proof}
+
+\begin{lemma}[$\cat{Vect}_\K$ の双対化可能な対象]\label{lem:88-vect-dualizable}
+$V\in\cat{Vect}_\K$ が双対化可能であることと，$V$ が有限次元であることは同値である．このとき $V^\vee\cong V^*$ である．
+\end{lemma}
+\begin{proof}
+有限次元ならば，基底 $v_i$ と双対基底 $v^i$ について $\mathrm{ev}(f\otimes v)=f(v)$，$\mathrm{coev}(1)=\sum_iv_i\otimes v^i$ がジグザグ等式を満たす．逆に，$(W,\mathrm{ev},\mathrm{coev})$ が双対であるとし，$\mathrm{coev}(1)=\sum_{i=1}^kv_i\otimes w_i$（有限和）と書く．第 1 のジグザグ等式を $v\in V$ に施すと，$v=\sum_iv_i\,\mathrm{ev}(w_i\otimes v)$ となる．よって $V$ は $v_1,\dots,v_k$ で張られ，有限次元である．$W\to V^*$，$w\mapsto\mathrm{ev}(w\otimes\cdot)$ は，第 2 のジグザグ等式により同型である（逆写像は $f\mapsto\sum_if(v_i)w_i$）．
+\end{proof}
+
+\begin{theorem}[状態空間の有限次元性と双対性]\label{thm:88-finite}
+$n$ 次元 TQFT $Z$ と $\Sigma\in\cat{Bord}_n$ について，次が成り立つ．
+\begin{enumerate}
+\item $Z(\Sigma)$ は有限次元であり，$Z(\bar\Sigma)\cong Z(\Sigma)^*$．
+\item $\dim Z(\Sigma)=Z(\Sigma\times S^1)$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 補題~\ref{lem:88-bord-dualizable}，補題~\ref{lem:88-functor-dual}，補題~\ref{lem:88-vect-dualizable} による．
+(2) $\Sigma\times S^1$ は，$\mathrm{ev}_\Sigma\circ\tau\circ\mathrm{coev}_\Sigma$（$\tau\colon\Sigma\sqcup\bar\Sigma\to\bar\Sigma\sqcup\Sigma$ は入れ替え）に微分同相である．三つの柱をつなぐと，$\Sigma$ と円周の積になる．$Z$ は対称モノイダルなので，$Z(\Sigma\times S^1)=\mathrm{ev}_V\circ\tau_{V,V^*}\circ\mathrm{coev}_V(1)$（$V=Z(\Sigma)$）となる．これは $\sum_iv^i(v_i)=\dim V$ に等しい．
+\end{proof}

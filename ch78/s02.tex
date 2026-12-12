@@ -1,0 +1,45 @@
+\section{反射正値性と物理的 Hilbert 空間}\label{sec:78-2}
+
+ここでは確率論的な枠組みで述べる．$(Q,\Sigma,\mu)$ を確率空間とし，$L^2(Q,\mu)$ の閉部分空間 $\mathcal E_+$（「正の時刻の観測量」）と，$L^2$ 上のユニタリ作用素 $\Theta_0$（時間反転）および $\R$ のユニタリ群 $\tau_t$（時間の平行移動）を考える．次を仮定する．
+\begin{itemize}
+\item $\Theta_0^2=1$，$\Theta_0\tau_t\Theta_0=\tau_{-t}$，$\Theta_0$ と $\tau_t$ は複素共役と可換で $\Theta_0\mathbf 1=\tau_t\mathbf 1=\mathbf 1$．
+\item $\tau_t\mathcal E_+\subset\mathcal E_+$（$t\ge0$）．
+\end{itemize}
+
+\begin{definition}[反射正値性]\label{def:78-rp}
+\index{はんしゃせいち@反射正値性}%
+$(\mu,\Theta_0,\mathcal E_+)$ が\textbf{反射正値}であるとは，すべての $F\in\mathcal E_+$ について $\ip{\Theta_0F}F_{L^2}\ge0$ が成り立つことをいう．
+\end{definition}
+
+\begin{theorem}[物理的 Hilbert 空間の構成]\label{thm:78-hilbert}
+反射正値性のもとで，$\mathcal E_+$ 上の $\langle F,G\rangle_{\mathrm{OS}}\defeq\ip{\Theta_0F}G_{L^2}$ は Hermite 的な半正定値形式である．$\mathcal N\defeq\{F\in\mathcal E_+\st\langle F,F\rangle_{\mathrm{OS}}=0\}$ は部分空間であり，商 $\mathcal E_+/\mathcal N$ の完備化 $\Hil$ は Hilbert 空間となる．標準写像を $F\mapsto\hat F$，$\Omega\defeq\hat{\mathbf 1}$ と書く．
+\end{theorem}
+\begin{proof}
+$\langle G,F\rangle_{\mathrm{OS}}=\ip{\Theta_0G}F=\ip G{\Theta_0F}=\overline{\ip{\Theta_0F}G}=\overline{\langle F,G\rangle_{\mathrm{OS}}}$（$\Theta_0$ はユニタリで $\Theta_0^2=1$ なので自己共役）．よって Hermite 的で，反射正値性により半正定値である．半正定値 Hermite 形式について Cauchy--Schwarz の不等式 $|\langle F,G\rangle|^2\le\langle F,F\rangle\langle G,G\rangle$ が成り立つ．そのため $\mathcal N=\{F\st\langle F,G\rangle=0\ \forall G\}$ であり，これは部分空間である．商空間では形式は正定値になり，完備化して Hilbert 空間を得る．
+\end{proof}
+
+\begin{theorem}[正の Hamiltonian]\label{thm:78-hamiltonian}
+上の設定で，$\mu$ が $\tau_t$ で不変（$\tau_t$ はユニタリ）とし，$t\mapsto\tau_t$ は強連続とする．$t\ge0$ について $P(t)\hat F\defeq\widehat{\tau_tF}$ とおく．このとき $P(t)$ は $\Hil$ 上の well-defined な縮小作用素に延長される．さらに $\{P(t)\}_{t\ge0}$ は自己共役作用素の強連続半群であり，ある自己共役作用素 $H\ge0$ により $P(t)=e^{-tH}$，$H\Omega=0$ と書ける．
+\end{theorem}
+\begin{proof}
+\emph{対称性.} $F,G\in\mathcal E_+$，$t\ge0$ について，$\Theta_0\tau_t=\tau_{-t}\Theta_0$ と $\tau$ のユニタリ性から
+\[
+\langle F,\tau_tG\rangle_{\mathrm{OS}}=\ip{\Theta_0F}{\tau_tG}=\ip{\tau_{-t}\Theta_0F}G=\ip{\Theta_0\tau_tF}G=\langle\tau_tF,G\rangle_{\mathrm{OS}}.
+\]
+\emph{縮小性.} $F\in\mathcal E_+$ について，Cauchy--Schwarz と対称性から
+\[
+\langle\tau_tF,\tau_tF\rangle_{\mathrm{OS}}=\langle F,\tau_{2t}F\rangle_{\mathrm{OS}}\le\langle F,F\rangle^{1/2}_{\mathrm{OS}}\langle\tau_{2t}F,\tau_{2t}F\rangle^{1/2}_{\mathrm{OS}}.
+\]
+これを $n$ 回繰り返すと，
+\[
+\langle\tau_tF,\tau_tF\rangle_{\mathrm{OS}}\le\langle F,F\rangle_{\mathrm{OS}}^{1/2+1/4+\cdots+1/2^n}\langle\tau_{2^nt}F,\tau_{2^nt}F\rangle_{\mathrm{OS}}^{1/2^n}
+\]
+となる．$|\langle G,G\rangle_{\mathrm{OS}}|\le\norm G_{L^2}^2$ で $\norm{\tau_sF}_{L^2}=\norm F_{L^2}$ なので，最後の因子は $\norm F_{L^2}^{2/2^n}\to1$ である．よって $\norm{\widehat{\tau_tF}}\le\norm{\hat F}$．特に $F\in\mathcal N$ ならば $\tau_tF\in\mathcal N$ で，$P(t)$ は well-defined な縮小作用素である．
+\emph{半群と自己共役性.} $P(s)P(t)=P(s+t)$，$P(0)=1$ は定義から，自己共役性は対称性から従う．$P(t)\Omega=\Omega$ は $\tau_t\mathbf 1=\mathbf 1$ から従う．
+\emph{強連続性.} $\norm{P(t)\hat F-\hat F}^2=\langle\tau_tF-F,\tau_tF-F\rangle_{\mathrm{OS}}\le\norm{\tau_tF-F}_{L^2}^2\to0$ が稠密な集合上で成り立ち，$\norm{P(t)}\le1$ なので全体で成り立つ．
+\emph{生成子.} 自己共役な縮小作用素の強連続半群は，スペクトル定理により $P(t)=\int_{[0,1]}\lambda^t\dd E(\lambda)$ と書ける（$P(1)$ のスペクトル分解；$P(t)$ は $P(1)$ の関数として一意に定まる．これは $P(1/n)^n=P(1)$ と正値性 $P(t)=P(t/2)^2\ge0$ による）．$E(\{0\})=0$ である．実際，$E(\{0\})\psi=\psi$ ならば $P(t)\psi=0$（$t>0$）で，強連続性から $\psi=P(0)\psi=0$．よって $H\defeq-\int\log\lambda\,\dd E(\lambda)\ge0$ とおけば $P(t)=e^{-tH}$ である．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:78-hamiltonian} は OS 再構成の核心である．Euclid 時間の平行移動はユニタリだが，正の時刻の部分空間への制限は「虚時間発展」$e^{-tH}$ となり，$H\ge0$（スペクトル条件のエネルギー部分）が自動的に得られる．空間の平行移動と回転は $\Hil$ 上のユニタリ表現を誘導する．Euclid 群の残りの部分（時間と空間を混ぜる回転）を解析接続すると，Lorentz ブーストの表現が得られる（\RLabel{引用}\cite{N22}）．
+\end{remark}
