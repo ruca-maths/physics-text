@@ -1,0 +1,32 @@
+\section{関数計算・射影値測度・可換な作用素}\label{sec:12-7}
+
+\begin{definition}[Borel 関数計算]
+定理~\ref{thm:12-spectral} の表示について，Borel 可測な $f\colon\R\to\C$ に対し $f(A)\defeq U^{-1}M_{f\circ a}U$ と定める．$\Omega\subset\R$（Borel）について $P_A(\Omega)\defeq\1_\Omega(A)$ を $A$ の\textbf{射影値測度}（スペクトル射影）という．
+\end{definition}
+
+\begin{theorem}[関数計算の性質]\label{thm:12-functional-calculus}(1) $f(A)$ は表示 $(X,\mu,a,U)$ の選び方によらず，$\ip\psi{f(A)\psi}=\int f\,\dd\mu_\psi$（$\psi\in\Dom(f(A))$, $\Dom(f(A))=\{\psi\mid\int|f|^2\dd\mu_\psi<\infty\}$）．
+(2) 有界 Borel 関数について $f\mapsto f(A)$ は $*$-準同型で $\norm{f(A)}\le\sup|f|$．一様有界な $f_n\to f$（各点）ならば $f_n(A)\to f(A)$（強位相）．
+(3) $P_A$ は射影値測度：各 $P_A(\Omega)$ は直交射影，$P_A(\R)=I$，互いに素な $\Omega_n$ について $P_A(\bigcup\Omega_n)=\sum P_A(\Omega_n)$（強収束）．$\mu_\psi(\Omega)=\norm{P_A(\Omega)\psi}^2$ で，$A=\int\lambda\,\dd P_A(\lambda)$．
+(4) $\sigma(A)=\{\lambda\mid P_A((\lambda-\varepsilon,\lambda+\varepsilon))\ne0\ \forall\varepsilon>0\}$（$P_A$ の台），$\lambda$ が固有値 $\Leftrightarrow$ $P_A(\{\lambda\})\ne0$．
+(5)（Weyl の判定法）$\lambda\in\sigma(A)$ $\Leftrightarrow$ 単位ベクトル列 $\psi_n\in\Dom(A)$ で $\norm{(A-\lambda)\psi_n}\to0$ となるものがある．
+\end{theorem}
+\begin{proof}
+(1) 表示の下で $\ip\psi{g(A)\psi}=\int g(a)|U\psi|^2\dd\mu$ であり，この右辺は $g=(\lambda-z)^{-1}$ について $\ip\psi{R(z)\psi}=F_\psi(z)$ に等しいので，Herglotz 表現の一意性から $a_*(|U\psi|^2\mu)=\mu_\psi$．よって $\ip\psi{f(A)\psi}=\int f\,\dd\mu_\psi$ は表示によらず，分極恒等式により $f(A)$ も表示によらない（非有界な $f$ は $\Dom$ の特徴づけと有界な切断 $f\1_{\{|f|\le n\}}$ の強極限で）．
+(2) 乗法作用素の性質と優収束定理．(3) (2) から．$A=\int\lambda\,\dd P_A$ は $\ip\psi{A\psi}=\int\lambda\,\dd\mu_\psi$ の意味．
+(4) $\lambda\notin\operatorname{supp}P_A$ ならば $(\cdot-\lambda)^{-1}$ は $\operatorname{supp}$ 上で有界で $R(\lambda)$ を与える．逆に $\lambda\in\operatorname{supp}$ ならば $\psi_n\in\operatorname{Ran}P_A((\lambda-\frac1n,\lambda+\frac1n))$ の単位ベクトルについて $\norm{(A-\lambda)\psi_n}\le\frac1n$ で，(5) の Weyl 列になり $\lambda\in\sigma(A)$．固有値：$M_a\psi=\lambda\psi\Leftrightarrow\psi$ が $\{a=\lambda\}$ に台をもつ．
+(5) ($\Leftarrow$) $R(\lambda)$ が有界なら $1=\norm{\psi_n}\le\norm{R(\lambda)}\norm{(A-\lambda)\psi_n}\to0$ で矛盾．($\Rightarrow$) (4) の証明．
+\end{proof}
+
+\begin{definition}[強可換性]
+自己共役作用素 $A,B$ が\textbf{強可換}であるとは，スペクトル射影 $P_A(\Omega)$, $P_B(\Omega')$ がすべて可換であることをいう（同値に，レゾルベントが可換であること）．
+\end{definition}
+
+\begin{theorem}[同時スペクトル分解]\label{thm:12-joint}強可換な自己共役作用素 $A_1,\dots,A_n$ に対し，$\R^n$ 上の射影値測度 $P$ で $P(\Omega_1\times\cdots\times\Omega_n)=P_{A_1}(\Omega_1)\cdots P_{A_n}(\Omega_n)$ となるものがただ一つ存在する．したがって Borel 関数 $f\colon\R^n\to\C$ について $f(A_1,\dots,A_n)=\int f\,\dd P$ が定義される．
+\end{theorem}
+\begin{proof}
+$\psi$ を固定すると，可測矩形の有限互いに素和の代数上の $\nu_\psi(\prod\Omega_i)=\norm{\prod P_{A_i}(\Omega_i)\psi}^2$ は（射影の可換性から）有限加法的で，各変数について $\sigma$-加法的（$P_{A_i}$ の強 $\sigma$-加法性）．$\R$ 上の有限測度の内正則性を用いて ch10 定理~\ref{thm:10-kolmogorov} の証明と同じコンパクト性の議論を行えば前測度であり，Carathéodory の拡張定理で $\R^n$ 上の測度 $\nu_\psi$ を得る．分極により $\nu_{\varphi,\psi}$ を定め，Riesz の表現定理で $\ip\varphi{P(E)\psi}=\nu_{\varphi,\psi}(E)$ となる有界作用素 $P(E)$ を得る．$P(E)$ が射影で射影値測度をなすことは，矩形上で成り立ち，条件を満たす $E$ の全体が Dynkin 系をなすことから従う（ch08 補題~\ref{lem:08-dynkin}）．
+\end{proof}
+
+\begin{remark}
+共通の稠密な不変定義域の上で $AB\psi=BA\psi$ が成り立っても，$A,B$ が強可換とは限らない．量子力学の正準交換関係の表現の一意性（ch57）で，この区別が本質的になる．
+\end{remark}

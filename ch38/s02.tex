@@ -1,0 +1,45 @@
+\section{Lagrangian 密度と Euler--Lagrange 作用素}\label{sec:38-2}
+
+\begin{definition}[Lagrangian 密度と作用]\label{def:38-lagrangian}
+\textbf{Lagrangian 密度}とは，$J^1E$ 上の $\pi_1$-水平な $n$ 形式 $\mathcal L$，すなわちジェット座標で $\mathcal L=L(x,u,u_\mu)\,\dd^nx$ と書けるものをいう．$M$ の相対コンパクトな開集合 $U$（境界は滑らか）について，作用を
+\[
+S_U[\phi]\defeq\int_U(j^1\phi)^*\mathcal L=\int_UL(x,\phi,\partial\phi)\,\dd^nx
+\]
+と定める．$\phi$ の\textbf{変分}とは，切断の滑らかな族 $\phi_s$（$\phi_0=\phi$）で，$\bar U$ のコンパクト集合 $K\subset U$ の外で $\phi_s=\phi$ となるものをいう．変分場 $\delta\phi\defeq\partial_s\phi_s|_{s=0}$ は $\phi$ に沿った鉛直ベクトル場（$\delta\phi(x)\in V_{\phi(x)}E$）で $K$ の外で $0$ である．
+\end{definition}
+
+\begin{theorem}[第一変分公式と Euler--Lagrange 方程式]\label{thm:38-euler-lagrange}
+\begin{enumerate}
+\item $\phi(U)$ が一つの束座標近傍に含まれるとき
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}S_U[\phi_s]=\int_U\mathcal E_a(\phi)\,\delta\phi^a\,\dd^nx,\qquad\mathcal E_a\defeq\frac{\partial L}{\partial u^a}-D_\mu\frac{\partial L}{\partial u^a_\mu}
+\]
+（右辺は $j^2\phi$ で評価）．
+\item \textbf{Euler--Lagrange 形式} $\mathcal E(\mathcal L)\defeq\mathcal E_a\,\theta^a\wedge\dd^nx$（$J^2E$ 上の形式）は束座標の取り方によらない．
+\item $\phi$ がすべての $U$ と変分について作用の停留点であることと，Euler--Lagrange 方程式 $\mathcal E_a(j^2\phi)=0$ が成り立つことは同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 積分記号下で微分し，$\partial_s\partial_\mu\phi_s^a=\partial_\mu\delta\phi^a$ から
+\[
+\frac{\dd}{\dd s}S_U=\int_U\Bigl(\frac{\partial L}{\partial u^a}\delta\phi^a+\frac{\partial L}{\partial u^a_\mu}\partial_\mu\delta\phi^a\Bigr)\dd^nx .
+\]
+第 2 項は $\partial_\mu\bigl(\frac{\partial L}{\partial u^a_\mu}\delta\phi^a\bigr)-\bigl(D_\mu\frac{\partial L}{\partial u^a_\mu}\bigr)\delta\phi^a$ で，前者の積分は発散定理（ch18 定理~\ref{thm:18-stokes}）と $\delta\phi=0$（$\partial U$ の近傍）から $0$．
+(2) 鉛直ベクトル場 $V=V^a\partial_{u^a}$ を $j^2\phi$ に沿って $\mathcal E(\mathcal L)$ に代入すると $\iota_{\tilde V}\mathcal E(\mathcal L)=\mathcal E_aV^a\dd^nx$（$\tilde V$ は $V$ の任意の持ち上げ；$\theta^a(\tilde V)=V^a$ は持ち上げによらない）．(1) より $\int_U(j^2\phi)^*\iota_{\tilde V}\mathcal E(\mathcal L)$ は作用の微分として座標によらず，$V$（$K$ に台をもつ任意の鉛直場）と $\phi$ は任意なので，変分法の基本補題（ch33 補題~\ref{lem:33-fundamental} の多変数版：隆起関数を用いる同じ証明）により，二つの束座標での $\mathcal E_a\theta^a\wedge\dd^nx$ の $J^2E$ の各点での値は一致する（任意の 2 次ジェットはある切断で実現される）．
+(3) (1)(2) と基本補題．一般の $U$ では 1 の分割で変分を座標近傍に台をもつものの和に分ける．
+\end{proof}
+
+\begin{example}\label{ex:38-el-examples}
+\begin{enumerate}
+\item \emph{スカラー場.} Lorentz 計量 $g$（符号 $(-,+,\dots,+)$）のもとで $L=\bigl(-\frac12g^{\mu\nu}u_\mu u_\nu-V(u)\bigr)\sqrt{|g|}$ の Euler--Lagrange 方程式は $\Box_g\phi-V'(\phi)=0$，$\Box_g\phi\defeq|g|^{-1/2}\partial_\mu(|g|^{1/2}g^{\mu\nu}\partial_\nu\phi)$（非線形 Klein--Gordon 方程式）．
+\item \emph{電磁場.} $L=\bigl(-\frac14F_{\mu\nu}F^{\mu\nu}+A_\mu J^\mu\bigr)\sqrt{|g|}$（$J^\mu$ は外部電流）の Euler--Lagrange 方程式は $\nabla_\mu F^{\mu\nu}=-J^\nu$ すなわち Maxwell 方程式の半分（残りの半分 $\dd F=0$ は $F=\dd A$ から恒等的に成り立つ）．
+\end{enumerate}
+\end{example}
+\begin{proof}
+(1) $\partial L/\partial u_\mu=-g^{\mu\nu}u_\nu\sqrt{|g|}$, $\partial L/\partial u=-V'\sqrt{|g|}$．$\mathcal E=-V'\sqrt{|g|}+\partial_\mu(\sqrt{|g|}g^{\mu\nu}\partial_\nu\phi)$ を $\sqrt{|g|}$ で割る．
+(2) $\partial(-\frac14F_{\alpha\beta}F^{\alpha\beta})/\partial A_{\nu,\mu}=-F^{\mu\nu}$（$F_{\mu\nu}=A_{\nu,\mu}-A_{\mu,\nu}$ の両方の項から $-\frac14\cdot2\cdot2$），$\partial L/\partial A_\nu=J^\nu\sqrt{|g|}$．$\mathcal E^\nu=J^\nu\sqrt{|g|}+\partial_\mu(\sqrt{|g|}F^{\mu\nu})$．反対称テンソルについて $|g|^{-1/2}\partial_\mu(|g|^{1/2}F^{\mu\nu})=\nabla_\mu F^{\mu\nu}$．
+\end{proof}
+
+\begin{remark}[変分双複体]
+$J^\infty E$（すべての次数のジェット）上の微分形式は，水平次数と鉛直（接触）次数による二重次数をもち，外微分は $\dd=\dd_H+\dd_V$ と分解する．これを\textbf{変分双複体}といい，Euler--Lagrange 作用素は $\mathcal L\mapsto\mathcal E(\mathcal L)$ として双複体の中の写像となる．その完全性から，「Euler--Lagrange 式が恒等的に $0$ となる Lagrangian は（局所的に）全発散 $D_\mu K^\mu$ である」こと，Helmholtz 条件などが得られる（\RLabel{引用}\cite{C08}）．
+\end{remark}

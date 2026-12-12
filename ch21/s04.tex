@@ -1,0 +1,94 @@
+\section{層コホモロジー}\label{sec:21-4}
+
+\subsection{脆弱層と Godement 分解}
+
+\begin{definition}
+層 $F$ が\textbf{脆弱}であるとは，すべての開集合 $V\subset U$ について制限写像 $F(U)\to F(V)$ が全射であることをいう（$F(X)\to F(V)$ の全射性と同値）．
+\end{definition}
+
+\begin{lemma}\label{lem:21-flabby}
+(1) $0\to A\to B\to C\to0$ を層の完全列で $A$ が脆弱とすると，すべての開集合 $U$ について $B(U)\to C(U)$ は全射である．
+(2) さらに $B$ が脆弱ならば $C$ も脆弱である．
+(3) 脆弱層の開集合への制限，脆弱層の順像，脆弱層の積は脆弱である．
+\end{lemma}
+\begin{proof}
+(1) $s\in C(U)$ をとる．$V\subset U$ と $t\in B(V)$ で $t\mapsto s|_V$ となる対 $(V,t)$ の全体を，延長による順序で順序づける．鎖の和は (S2) で貼り合わされるので，Zorn の補題により極大な $(V,t)$ がある．$V\ne U$ とし $x\in U\setminus V$ をとる．茎での全射性から，$x$ の近傍 $W\subset U$ と $t'\in B(W)$ で $t'\mapsto s|_W$ となるものがある．$V\cap W$ 上で $t-t'$ は $C$ で $0$ なので $A(V\cap W)$ の元であり，$A$ の脆弱性から $a\in A(W)$ で $a|_{V\cap W}=t-t'$ となるものがある．$t'+a$ と $t$ は $V\cap W$ で一致し，貼り合わせて $V\cup W$ 上の持ち上げを得る．これは極大性に反する．
+(2) $s\in C(V)$ を (1)（$V$ 上の完全列に適用）で $t\in B(V)$ に持ち上げ，$B$ の脆弱性で $\tilde t\in B(X)$ に延長すれば，その像は $s$ の延長である．
+(3) 定義から明らか（$f_*F(V)=F(f^{-1}V)$）．
+\end{proof}
+
+\begin{definition}[Godement 分解]
+層 $F$ について $C^0(F)(U)=\prod_{x\in U}F_x$（制限は射影）とし，$F\to C^0(F)$, $s\mapsto(s_x)_x$ とする．$Z^1(F)=\coker(F\to C^0(F))$, $C^1(F)=C^0(Z^1(F))$ とし，帰納的に $Z^{q+1}(F)=\coker(Z^q(F)\to C^0(Z^q(F)))$, $C^{q+1}(F)=C^0(Z^{q+1}(F))$ と定める．合成 $C^q(F)\to Z^{q+1}(F)\to C^{q+1}(F)$ を微分として完全列
+\[
+0\to F\to C^0(F)\to C^1(F)\to C^2(F)\to\cdots
+\]
+を得る（\textbf{Godement 分解}）．
+\end{definition}
+
+\begin{lemma}\label{lem:21-godement}
+(1) $C^q(F)$ は脆弱であり，$F\mapsto C^q(F)$ は完全関手である．
+(2) 開集合 $U$ について $C^q(F)|_U=C^q(F|_U)$．
+(3) $\mathcal R$ を環の層とし $F$ を $\mathcal R$ 加群の層とすると，$C^q(F)$, $Z^q(F)$ は自然に $\mathcal R$ 加群の層である．
+\end{lemma}
+\begin{proof}
+(1) $C^0(F)$ の制限写像は積の射影なので全射．$F\to C^0(F)$ は芽がすべて $0$ の切断が $0$ であることから単射で，Godement 分解は茎ごとに見て完全（$Z^q\to C^0(Z^q)\to Z^{q+1}\to0$ の構成から）．完全性：$0\to F'\to F\to F''\to0$ が完全ならば茎が完全で，積は完全なので $0\to C^0(F')\to C^0(F)\to C^0(F'')\to0$ は切断ごとに完全．$Z^1$ についての完全性は茎についての 3×3 補題（ch19 の蛇の補題から従う）から，以下帰納的．
+(2) 構成が局所的であることから．(3) $\mathcal R(U)$ は $\prod_{x\in U}F_x$ に $\mathcal R_x$ を通して作用し，余核と層化は加群の構造を保つ．
+\end{proof}
+
+\begin{definition}[層コホモロジー]
+$H^q(X,F)=H^q(\Gamma(X,C^\bullet(F)))$ を $F$ の\textbf{層コホモロジー}という．$H^q(X,F)=0$（$q\ge1$）となる層を\textbf{非輪状}（$\Gamma$-非輪状）という．
+\end{definition}
+
+\begin{theorem}[層コホモロジーの基本性質]\label{thm:21-cohomology}
+(1) $H^0(X,F)=\Gamma(X,F)$．
+(2) 層の短完全列 $0\to F'\to F\to F''\to0$ は自然な長完全系列
+\[
+0\to\Gamma(X,F')\to\Gamma(X,F)\to\Gamma(X,F'')\to H^1(X,F')\to H^1(X,F)\to\cdots
+\]
+を誘導する．
+(3) 脆弱層は非輪状である．
+(4) 入射的な層は脆弱である．したがって任意の入射分解 $F\to I^\bullet$ について $H^q(\Gamma(X,I^\bullet))\cong H^q(X,F)$ であり，$H^q(X,-)$ は $\Gamma(X,-)$ の右導来関手 $R^q\Gamma$ に一致する．
+\end{theorem}
+\begin{proof}
+(1) $\Gamma$ は左完全で，$0\to F\to C^0\to C^1$ は完全（$Z^1\to C^1$ は単射）なので $\ker(\Gamma C^0\to\Gamma C^1)=\Gamma(F)$．
+(2) 補題~\ref{lem:21-godement}(1) により $0\to C^q(F')\to C^q(F)\to C^q(F'')\to0$ は完全で，$C^q(F')$ は脆弱なので補題~\ref{lem:21-flabby}(1) により大域切断も完全．複体の短完全列の長完全系列（ch19 定理~\ref{thm:19-long-exact}）と (1) から．
+(3) $F$ を脆弱とする．$0\to F\to C^0(F)\to Z^1\to0$ で $F$, $C^0(F)$ は脆弱なので $Z^1$ も脆弱（補題~\ref{lem:21-flabby}(2)）で，大域切断は完全．同様に $0\to Z^q\to C^q\to Z^{q+1}\to0$ はすべて脆弱層の完全列で大域切断が完全．これらをつなげると $0\to\Gamma(F)\to\Gamma(C^0)\to\Gamma(C^1)\to\cdots$ は完全．
+(4) 開集合 $U$ について，$\Z_U$ を $U$ 上の定数層 $\Z$ の\textbf{零延長}（$\Z_U(V)$ は $V\cap U$ 上の局所定数関数で台が $V$ で閉なもの）とする．$\Hom(\Z_U,I)\cong I(U)$ である：射 $\varphi$ に $\varphi(1_U)\in I(U)$ を対応させ，逆に $s\in I(U)$ に対し，$f\in\Z_U(V)$ を $V\cap U$ 上では $fs$（$f$ は局所定数なので局所的に整数倍），$V\setminus\supp f$ 上では $0$ として貼り合わせた切断に送る射を対応させる．$U\subset V$ について $\Z_U\to\Z_V$ は単射なので，$I$ が入射的ならば $\Hom(\Z_V,I)\to\Hom(\Z_U,I)$，すなわち $I(V)\to I(U)$ は全射．後半は次の定理~\ref{thm:21-abstract-de-rham} から（入射分解は脆弱，したがって非輪状な分解）．入射分解の存在は定理~\ref{thm:21-enough-injectives}．
+\end{proof}
+
+\begin{theorem}[抽象 de Rham 定理]\label{thm:21-abstract-de-rham}
+$0\to F\to L^0\to L^1\to\cdots$ を層の完全列で，各 $L^q$ が非輪状とすると，$H^q(X,F)\cong H^q(\Gamma(X,L^\bullet))$（自然な同型）．
+\end{theorem}
+\begin{proof}
+$Z^q=\ker(L^q\to L^{q+1})$（$Z^0=F$）とすると，完全列 $0\to Z^q\to L^q\to Z^{q+1}\to0$ がある．定理~\ref{thm:21-cohomology}(2) の長完全系列と $L^q$ の非輪状性から，$k\ge1$ について $H^k(Z^{q+1})\cong H^{k+1}(Z^q)$，また $H^1(Z^q)\cong\coker(\Gamma L^q\to\Gamma Z^{q+1})$．$\Gamma$ の左完全性から $\Gamma Z^{q+1}=\ker(\Gamma L^{q+1}\to\Gamma L^{q+2})$ なので，$H^1(Z^{q})\cong H^{q+1}(\Gamma L^\bullet)$ の形の等式を得る．よって $k\ge1$ について
+\[
+H^k(X,F)=H^k(Z^0)\cong H^{k-1}(Z^1)\cong\cdots\cong H^1(Z^{k-1})\cong\frac{\ker(\Gamma L^k\to\Gamma L^{k+1})}{\operatorname{Im}(\Gamma L^{k-1}\to\Gamma L^k)}.
+\]
+$k=0$ は $\Gamma$ の左完全性から．
+\end{proof}
+
+\subsection{細層}
+
+\begin{definition}
+$X$ を補題~\ref{lem:21-surjective-global} の仮定を満たす空間とする．環の層 $\mathcal R$ が\textbf{細}であるとは，任意の開被覆 $\{U_i\}$ に対し，$\phi_i\in\mathcal R(X)$ で，$\supp\phi_i$（$\phi_i$ の芽が $0$ でない点の集合の閉包）$\subset U_i$，$\{\supp\phi_i\}$ は局所有限で $\sum_i\phi_i=1$ となるものが存在することをいう．細な環の層上の加群の層を\textbf{細層}という．
+\end{definition}
+
+連続関数の層 $\mathcal C_X$（ch05 定理~\ref{thm:05-partition}），可微分多様体上の $\mathcal C^\infty_M$（ch17 定理~\ref{thm:17-partition}）は細であり，$\Omega^k_M$ は細層である．
+
+\begin{theorem}\label{thm:21-fine}
+細層は非輪状である．
+\end{theorem}
+\begin{proof}
+\emph{(i)} $\mathcal R$ 加群の層の完全列 $0\to A\to B\to C\to0$ について $\Gamma(B)\to\Gamma(C)$ は全射である．実際，$s\in\Gamma(C)$ について，開被覆 $\{U_i\}$ と $t_i\in B(U_i)$ で $t_i\mapsto s|_{U_i}$ となるものをとり，従属する $\phi_i$ をとる．$\phi_it_i\in B(U_i)$ は $U_i\setminus\supp\phi_i$ 上で $0$ なので，$X\setminus\supp\phi_i$ 上の $0$ と貼り合わせて $u_i\in\Gamma(B)$ を得る．$\{\supp\phi_i\}$ は局所有限なので和 $t=\sum u_i$ は局所的に有限和として定まり，その像は $\sum\phi_is=s$．
+\emph{(ii)} $F$ を細層とすると，補題~\ref{lem:21-godement}(3) により $0\to Z^q\to C^q(F)\to Z^{q+1}\to0$ は $\mathcal R$ 加群の完全列で，(i) により大域切断は完全．$C^q(F)$ は非輪状なので，長完全系列から $H^1(Z^q)=0$, $H^k(Z^{q+1})\cong H^{k+1}(Z^q)$（$k\ge1$）．よって $H^k(F)\cong H^1(Z^{k-1})=0$（$k\ge1$）．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:21-4} の演習}
+
+\begin{exercise}\label{ex:21-s4-skyscraper}
+点 $x_0\in X$ とアーベル群 $A$ について，摩天楼層 $A_{x_0}(U)=A$（$x_0\in U$），$0$（それ以外）は脆弱であり，したがって $H^q(X,A_{x_0})=0$（$q\ge1$）であることを示せ．
+\end{exercise}
+\begin{solution}
+制限写像は $A\to A$ の恒等か $A\to0$ か $0\to0$ でいずれも全射．脆弱層は非輪状（補題~\ref{lem:21-flabby}）．
+\end{solution}

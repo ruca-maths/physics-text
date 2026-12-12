@@ -1,0 +1,129 @@
+\section{Ehresmann 接続と接続形式}\label{sec:27-1}
+
+以下 $\pi\colon P\to M$ を主 $G$ 束とする．
+
+\subsection{垂直部分空間と基本ベクトル場}
+
+\begin{definition}
+$V_p\defeq\ker(d\pi)_p\subset T_pP$ を\textbf{垂直部分空間}という．$\xi\in\mathfrak g$ について
+\[
+\xi^\#(p)\defeq\frac{\dd}{\dd t}\Big|_{t=0}p\exp(t\xi)
+\]
+で定まるベクトル場 $\xi^\#$ を\textbf{基本ベクトル場}という．
+\end{definition}
+
+\begin{lemma}[基本ベクトル場の性質]\label{lem:27-fundamental}
+\begin{enumerate}
+\item 各 $p$ について $\xi\mapsto\xi^\#(p)$ は線形同型 $\mathfrak g\to V_p$ である．
+\item $[\xi^\#,\eta^\#]=[\xi,\eta]^\#$．
+\item $(dR_g)\xi^\#=(\operatorname{Ad}_{g^{-1}}\xi)^\#$，すなわち $(dR_g)_p\xi^\#(p)=(\operatorname{Ad}_{g^{-1}}\xi)^\#(pg)$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+軌道写像 $\ell_p\colon G\to P$, $\ell_p(h)\defeq ph$ を考える．$\xi^L$ を $\xi$ の定める左不変ベクトル場とすると，$\xi^L(h)=\frac{\dd}{\dd t}h\exp(t\xi)|_{t=0}$（ch22 命題~\ref{prop:22-left-invariant}）なので
+\[
+(d\ell_p)_h\,\xi^L(h)=\frac{\dd}{\dd t}\Big|_{t=0}ph\exp(t\xi)=\xi^\#(ph).
+\]
+(1) $\pi\circ\ell_p$ は定数なので $\xi^\#(p)\in V_p$．局所自明化 $P|_U\cong U\times G$ で $p=(x,h_0)$ とすると $\ell_p(h)=(x,h_0h)$ ははめ込みなので $\xi\mapsto\xi^\#(p)=(d\ell_p)_e\xi$ は単射．$\pi$ は沈め込みなので $\dim V_p=\dim P-\dim M=\dim G$ で，同型である．
+(2) 上式は $\xi^L$ と $\xi^\#$ が $\ell_p$ で関係していること（$\ell_p$-related）を示す．関係するベクトル場の括弧は関係する：$f\in C^\infty(P)$ について $(\xi^\#f)\circ\ell_p=\xi^L(f\circ\ell_p)$ なので $([\xi^\#,\eta^\#]f)\circ\ell_p=\xi^L((\eta^\#f)\circ\ell_p)-\eta^L((\xi^\#f)\circ\ell_p)=[\xi^L,\eta^L](f\circ\ell_p)$．よって$[\xi^\#,\eta^\#](ph)=(d\ell_p)[\xi^L,\eta^L](h)=(d\ell_p)[\xi,\eta]^L(h)=[\xi,\eta]^\#(ph)$．$h=e$ とすればよい．
+(3) $R_g(p\exp(t\xi))=p\exp(t\xi)g=pg\cdot g^{-1}\exp(t\xi)g=pg\exp(t\operatorname{Ad}_{g^{-1}}\xi)$ を $t$ で微分する．
+\end{proof}
+
+\subsection{接続の二つの定義}
+
+\begin{definition}[Ehresmann 接続]\label{def:27-ehresmann}
+$P$ 上の\textbf{接続}とは，滑らかな部分ベクトル束 $H\subset TP$（\textbf{水平分布}）で
+\[
+T_pP=V_p\oplus H_p,\qquad (dR_g)_pH_p=H_{pg}\qquad(\forall p\in P,\ g\in G)
+\]
+を満たすものをいう．$H_p$ の元を\textbf{水平ベクトル}という．
+\end{definition}
+
+\begin{definition}[接続形式]\label{def:27-connection-form}
+$\mathfrak g$ 値 1 形式 $\omega\in\Omega^1(P;\mathfrak g)$ が\textbf{接続形式}であるとは
+\[
+\omega(\xi^\#)=\xi\quad(\forall\xi\in\mathfrak g),\qquad R_g^*\omega=\operatorname{Ad}_{g^{-1}}\circ\,\omega\quad(\forall g\in G)
+\]
+を満たすことをいう．
+\end{definition}
+
+\begin{proposition}[二つの定義の同値性]\label{prop:27-equivalence}
+接続形式 $\omega$ に対し $H\defeq\ker\omega$ は接続であり，逆に接続 $H$ に対し，$\omega_p(v)\defeq\xi$（$v=\xi^\#(p)+h$, $h\in H_p$ と分解したとき）は接続形式である．この対応は互いに逆である．
+\end{proposition}
+\begin{proof}
+$\omega$ が与えられたとき，$\omega_p\colon T_pP\to\mathfrak g$ は $V_p$ 上で補題~\ref{lem:27-fundamental}(1) の同型の逆なので全射で，$\ker\omega_p$ は $V_p$ の補空間である．$\ker\omega$ は階数一定の滑らかな線形写像の核なので部分ベクトル束．$v\in\ker\omega_p$ について $\omega_{pg}(dR_gv)=(R_g^*\omega)_p(v)=\operatorname{Ad}_{g^{-1}}\omega_p(v)=0$ なので $dR_gH_p\subset H_{pg}$，次元が等しいので一致．
+逆に $H$ が与えられたとき，$\omega$ は $V_p$ への射影（$H$ が滑らかなので滑らか）と同型 $V_p\cong\mathfrak g$ の合成で滑らか，$\omega(\xi^\#)=\xi$．$v=\xi^\#(p)+h$ について，補題~\ref{lem:27-fundamental}(3) から $dR_gv=(\operatorname{Ad}_{g^{-1}}\xi)^\#(pg)+dR_gh$ で $dR_gh\in H_{pg}$ なので $\omega(dR_gv)=\operatorname{Ad}_{g^{-1}}\xi$．互いに逆であることは構成から．
+\end{proof}
+
+\subsection{局所表示：ゲージポテンシャル}
+
+\begin{theorem}[接続形式の局所表示]\label{thm:27-local-form}
+$s\colon U\to P$ を局所切断，$A\defeq s^*\omega\in\Omega^1(U;\mathfrak g)$ とし，$\Phi\colon U\times G\to P|_U$, $\Phi(x,g)\defeq s(x)g$ とする．このとき
+\[
+\Phi^*\omega=\operatorname{Ad}_{g^{-1}}\mathrm{pr}_1^*A+\mathrm{pr}_2^*\theta_G
+\qquad(\text{行列群では }g^{-1}Ag+g^{-1}dg).
+\]
+特に，局所切断を $s'=sh$（$h\colon U\to G$）に取り替えると
+\begin{equation}\label{eq:27-gauge-A}
+A'=\operatorname{Ad}_{h^{-1}}A+h^*\theta_G\qquad(\text{行列群では }A'=h^{-1}Ah+h^{-1}dh).
+\end{equation}
+変換関数 $g_{\alpha\beta}$ について $A_\beta=\operatorname{Ad}_{g_{\alpha\beta}^{-1}}A_\alpha+g_{\alpha\beta}^*\theta_G$．逆に，この関係を満たす $\{A_\alpha\in\Omega^1(U_\alpha;\mathfrak g)\}$ は一意な接続形式を定める．
+\end{theorem}
+\begin{proof}
+$(X,v)\in T_xU\times T_gG$, $v=(dL_g)\xi$（$\xi=\theta_G(v)$）とする．$\Phi(x,g)=R_g(s(x))$ と $\Phi(x,g\exp t\xi)=s(x)g\exp(t\xi)$ から
+\[
+d\Phi(X,v)=(dR_g)(ds\,X)+\xi^\#(s(x)g).
+\]
+$\omega$ を作用させ，$R_g^*\omega=\operatorname{Ad}_{g^{-1}}\omega$ と $\omega(\xi^\#)=\xi$ を用いると $\Phi^*\omega(X,v)=\operatorname{Ad}_{g^{-1}}A(X)+\theta_G(v)$．
+$s'=sh$ ならば $s'=\Phi\circ(\mathrm{id},h)$ なので $A'=(\mathrm{id},h)^*\Phi^*\omega=\operatorname{Ad}_{h^{-1}}A+h^*\theta_G$．変換関数の場合は $s_\beta=s_\alpha g_{\alpha\beta}$ を代入する．
+逆に $\{A_\alpha\}$ が与えられたとき，$\pi^{-1}(U_\alpha)$ 上で $\omega_\alpha\defeq(\Phi_\alpha^{-1})^*(\operatorname{Ad}_{g^{-1}}A_\alpha+\theta_G)$ とおく．これは接続形式の二条件を満たす：$\xi^\#$ は $\Phi_\alpha$ で $(0,(dL_g)\xi)$ に対応し，$R_k$ は $(x,g)\mapsto(x,gk)$ に対応し $L_{(gk)^{-1}}\circ R_k=\operatorname{Ad}_{k^{-1}}\circ L_{g^{-1}}$ から $R_k^*\theta_G=\operatorname{Ad}_{k^{-1}}\theta_G$．前半の計算を逆にたどると，変換関係は $U_{\alpha\beta}$ 上で $\omega_\alpha=\omega_\beta$ と同値である（両者は $s_\beta$ への引き戻しが一致し，接続形式は「局所切断への引き戻し」と「垂直方向での値」で決まる：$T_{s(x)g}P=dR_g(ds(T_xU))\oplus V$）．
+\end{proof}
+
+\subsection{接続の存在とアフィン構造}
+
+\begin{definition}[テンソル的形式]\label{def:27-tensorial}
+$\rho\colon G\to\GL(V)$ を表現とする．$V$ 値 $k$ 形式 $\alpha\in\Omega^k(P;V)$ が\textbf{$\rho$ 型のテンソル的形式}であるとは，
+\[
+\iota_{\xi^\#}\alpha=0\ (\text{水平性}),\qquad R_g^*\alpha=\rho(g)^{-1}\alpha\ (\text{同変性})
+\]
+を満たすことをいう．その全体を $\Omega^k_\rho(P;V)$ と書く．
+\end{definition}
+
+\begin{proposition}\label{prop:27-tensorial}
+$E\defeq P\times_\rho V$ とすると，線形同型 $\Omega^k_\rho(P;V)\cong\Omega^k(M;E)$ が
+\[
+\bar\alpha_x(X_1,\dots,X_k)\defeq\bigl[p,\ \alpha_p(\tilde X_1,\dots,\tilde X_k)\bigr]\qquad(\pi(p)=x,\ d\pi\tilde X_i=X_i)
+\]
+で与えられる．$k=0$ は第 26 章定理~\ref{thm:26-sections-equivariant} である．
+\end{proposition}
+\begin{proof}
+右辺は持ち上げ $\tilde X_i$ の選び方によらない（二つの持ち上げの差は垂直で，$\alpha$ は水平）．$p$ を $pg$ に替え，$\tilde X_i$ を $dR_g\tilde X_i$ に替えると $[pg,\alpha_{pg}(dR_g\tilde X)]=[pg,\rho(g)^{-1}\alpha_p(\tilde X)]=[p,\alpha_p(\tilde X)]$．局所切断 $s$ を用いれば $\bar\alpha=[s,s^*\alpha]$ で滑らか．逆に $\beta\in\Omega^k(M;E)$ について，$\beta_x(X)=[p,f]$ となる $f$ を $\alpha_p(\tilde X)$ と定めれば $\rho$ 型テンソル的形式で（$k=0$ と同じ議論），二つの対応は互いに逆．
+\end{proof}
+
+\begin{theorem}[接続の存在とアフィン構造]\label{thm:27-existence}
+任意の主 $G$ 束は接続をもつ．接続形式の全体 $\mathcal A(P)$ は，$\omega_0\in\mathcal A(P)$ を一つ固定すると
+\[
+\mathcal A(P)=\omega_0+\Omega^1_{\operatorname{Ad}}(P;\mathfrak g)\cong\omega_0+\Omega^1(M;\operatorname{Ad}P)
+\]
+と表されるアフィン空間である（$\operatorname{Ad}P=P\times_{\operatorname{Ad}}\mathfrak g$, 例~\ref{ex:26-associated-examples}）．
+\end{theorem}
+\begin{proof}
+\emph{存在.} 局所自明化 $\Phi_\alpha$ について $\omega_\alpha\defeq(\Phi_\alpha^{-1})^*\mathrm{pr}_2^*\theta_G$（定理~\ref{thm:27-local-form} の構成で $A_\alpha=0$）は $\pi^{-1}(U_\alpha)$ 上の接続形式である．$\{U_\alpha\}$ に従属する 1 の分割 $\{\rho_\alpha\}$（ch17 定理~\ref{thm:17-partition}）をとり $\omega\defeq\sum_\alpha(\pi^*\rho_\alpha)\,\omega_\alpha$ とおく．$\omega(\xi^\#)=\sum\rho_\alpha\xi=\xi$，$\pi\circ R_g=\pi$ から $R_g^*\omega=\sum(\pi^*\rho_\alpha)\operatorname{Ad}_{g^{-1}}\omega_\alpha=\operatorname{Ad}_{g^{-1}}\omega$．
+\emph{アフィン構造.} $\omega,\omega'\in\mathcal A(P)$ ならば $\tau=\omega-\omega'$ は $\tau(\xi^\#)=0$, $R_g^*\tau=\operatorname{Ad}_{g^{-1}}\tau$ なので $\operatorname{Ad}$ 型のテンソル的 1 形式．逆に $\omega_0+\tau$ は接続形式の二条件を満たす．後半の同型は命題~\ref{prop:27-tensorial}．
+\end{proof}
+
+\subsection*{\S\ref{sec:27-1} の演習}
+
+\begin{exercise}\label{ex:27-s1-trivial}
+自明束 $M\times G$ の接続形式は，$A\in\Omega^1(M;\mathfrak g)$ によって $\omega=\operatorname{Ad}_{g^{-1}}\mathrm{pr}_1^*A+\mathrm{pr}_2^*\theta_G$ と一意に表されることを示せ．$A=0$ のとき水平分布は $T_xM\times\{0\}$ であることを確かめよ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:27-local-form} で $U=M$, $s(x)=(x,e)$．$A=0$ のとき $\omega(X,v)=\theta_G(v)=0\Leftrightarrow v=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:27-s1-u1}
+$G=\U(1)$ では $\mathfrak g=\ii\R$, $\operatorname{Ad}$ は自明で，\eqref{eq:27-gauge-A} が $h=e^{\ii\lambda}$ について $A'=A+\ii\,d\lambda$ となることを示せ．
+\end{exercise}
+\begin{solution}
+$h^{-1}dh=e^{-\ii\lambda}\ii e^{\ii\lambda}d\lambda=\ii\,d\lambda$．
+\end{solution}

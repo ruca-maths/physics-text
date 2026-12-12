@@ -1,0 +1,92 @@
+\section{$\gamma$ 行列と表現の一意性}\label{sec:24-6}
+
+本節では $V=\R^{3,1}$（Minkowski 空間，$\eta=\mathrm{diag}(-1,1,1,1)$ を基底 $e_0,e_1,e_2,e_3$ について）とし，物理の記法との対応を明示する．
+
+\begin{definition}[$\gamma$ 行列]\label{def:24-gamma}
+複素 $4\times4$ 行列の組 $(\gamma^0,\gamma^1,\gamma^2,\gamma^3)$ で
+\[
+\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}\1\qquad(\mu,\nu=0,1,2,3)
+\]
+を満たすものを \textbf{$\gamma$ 行列}という（$\eta^{\mu\nu}=\eta_{\mu\nu}$）．$\gamma(v)\defeq\sum_\mu v^\mu\gamma_\mu$（$\gamma_\mu=\eta_{\mu\nu}\gamma^\nu$）とおくと $\gamma(v)^2=\eta(v,v)$．
+\end{definition}
+
+\begin{proposition}[Clifford 代数との対応]\label{prop:24-gamma-clifford}
+$\gamma$ 行列の組と，複素代数準同型 $c\colon\mathrm{Cl}^\C(\R^{3,1})\to M_4(\C)$ は
+\[
+c(v)=-\ii\,\gamma(v),\qquad\gamma(v)=\ii\,c(v)\qquad(v\in V)
+\]
+によって一対一に対応し，$c$ は同型である．
+\end{proposition}
+\begin{proof}
+$c(v)^2=-\gamma(v)^2=-\eta(v,v)$ は $\mathrm{Cl}(V,\eta)$ の関係式なので，定理~\ref{thm:24-universal} と複素線形な延長により準同型 $c$ が定まり，逆に準同型 $c$ から $\gamma(v)=\ii c(v)$ は $\gamma$ 行列を与える．$\mathrm{Cl}^\C(\R^{3,1})\cong M_4(\C)$（定理~\ref{thm:24-complex-structure}）は自明でない両側イデアルをもたず，$c(1)=\1\ne0$ なので $c$ は単射，次元 $16$ が一致するので同型．
+\end{proof}
+
+\begin{theorem}[Pauli の定理：$\gamma$ 行列の一意性]\label{thm:24-pauli}
+$(\gamma^\mu)$, $(\gamma'^\mu)$ を二組の $\gamma$ 行列とすると，$S\in\GL(4,\C)$ で
+\[
+\gamma'^\mu=S\gamma^\mu S^{-1}\qquad(\mu=0,1,2,3)
+\]
+となるものが存在し，$S$ は $0$ でないスカラー倍を除いて一意である．
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:24-gamma-clifford} の同型 $c,c'$ により，$\C^4$ は $\mathrm{Cl}^\C\cong M_4(\C)$ の 4 次元加群の構造を二通りにもつ．どちらも単純加群（補題~\ref{lem:24-simple-modules}：単純加群は 4 次元で，4 次元の加群は単純部分加群と一致する）なので同型であり，同型写像 $S\colon(\C^4,c)\to(\C^4,c')$ は $Sc(x)=c'(x)S$ を満たす．$x=v$ として $S\gamma(v)=\gamma'(v)S$．一意性：$S,S'$ が条件を満たせば $S^{-1}S'$ は $c(\mathrm{Cl}^\C)=M_4(\C)$ のすべてと可換なのでスカラー．
+\end{proof}
+
+\begin{example}[カイラル表示]\label{ex:24-chiral}
+$2\times2$ ブロックで
+\[
+\gamma^0=\ii\begin{pmatrix}0&\1\\\1&0\end{pmatrix},\qquad\gamma^k=-\ii\begin{pmatrix}0&\sigma_k\\-\sigma_k&0\end{pmatrix}\quad(k=1,2,3)
+\]
+とおくと $\gamma$ 行列である（演習~\ref{ex:24-s6-check}）．さらに
+\[
+\gamma^5\defeq\ii\gamma^0\gamma^1\gamma^2\gamma^3=\begin{pmatrix}\1&0\\0&-\1\end{pmatrix}
+\]
+であり，$\gamma^5$ はカイラリティ作用素 $\omega_\C$ に一致する：$\omega=e_0e_1e_2e_3$ について $c(\omega)=(-\ii)^4\gamma^0\gamma^1\gamma^2\gamma^3$，命題~\ref{prop:24-center}(2) により $\omega^2=(-1)^{6}(-1)^3=-1$ なので $\omega_\C=\ii\omega$．したがって Weyl スピノル $S^\pm$ は上下の 2 成分である．
+\end{example}
+
+\begin{proposition}[Lorentz 共変性]\label{prop:24-covariance}
+$x\in\Spin^+(\R^{3,1})$ の $\C^4$ 上の作用を $S(x)\defeq c(x)$ とし，$\Lambda=\rho(x)\in\SO^+(1,3)$ とすると
+\[
+S(x)\,\gamma(v)\,S(x)^{-1}=\gamma(\Lambda v)\qquad(v\in V).
+\]
+Lie 代数では $e_\mu e_\nu\in\mathfrak{spin}$ が $c(e_\mu e_\nu)=-\gamma_\mu\gamma_\nu=-\frac12[\gamma_\mu,\gamma_\nu]$（$\mu\ne\nu$）に対応する．
+\end{proposition}
+\begin{proof}
+$x$ は偶なので $\rho(x)v=xvx^{-1}$（定義~\ref{def:24-clifford-group}）．$c$ を施して $\ii$ 倍すれば第 1 式．第 2 式は $c(e_\mu)c(e_\nu)=(-\ii)^2\gamma_\mu\gamma_\nu$ と，$\mu\ne\nu$ のとき $\gamma_\mu\gamma_\nu=-\gamma_\nu\gamma_\mu$ から．
+\end{proof}
+
+\begin{proposition}[Dirac 共役と双線形共変量]\label{prop:24-dirac-adjoint}
+カイラル表示で $\beta\defeq\ii\gamma^0$ とおくと，$\beta$ はエルミートで $\beta^2=\1$，$\beta\gamma^\mu\beta=-\gamma^{\mu\dagger}$ であり，$S=S(x)$（$x\in\Spin^+$）について
+\[
+S^\dagger\beta S=\beta .
+\]
+したがって $\bar\psi\defeq\psi^\dagger\beta$（\textbf{Dirac 共役}）について，$\bar\psi\psi$ は $\Spin^+$ 不変で，$j(v)\defeq\bar\psi\gamma(v)\psi$ は $j(\Lambda v)$ が $\psi\mapsto S\psi$ の下で $j(v)$ に移る，すなわち $\bar\psi\gamma^\mu\psi$ は 4 元ベクトルとして変換する．
+\end{proposition}
+\begin{proof}
+$\gamma^0=\ii X$（$X$ はエルミート）なので $\gamma^{0\dagger}=-\gamma^0$, $\beta^\dagger=\beta$, $\beta^2=-(\gamma^0)^2=\1$．$\gamma^k=-\ii Y_k$, $Y_k=\begin{pmatrix}0&\sigma_k\\-\sigma_k&0\end{pmatrix}$ は反エルミートなので $\gamma^k$ はエルミート．$\gamma^0$ と $\gamma^k$ は反可換なので
+\[
+\beta\gamma^0\beta=-\gamma^0\gamma^0\gamma^0=\gamma^0=-\gamma^{0\dagger},\qquad\beta\gamma^k\beta=-\gamma^0\gamma^k\gamma^0=\gamma^k(\gamma^0)^2=-\gamma^k=-\gamma^{k\dagger}.
+\]
+よって $\mu\ne\nu$ について $\beta\gamma^\mu\gamma^\nu\beta=(\beta\gamma^\mu\beta)(\beta\gamma^\nu\beta)=\gamma^{\mu\dagger}\gamma^{\nu\dagger}=(\gamma^\nu\gamma^\mu)^\dagger=-(\gamma^\mu\gamma^\nu)^\dagger$．したがって $X\in c(\mathfrak{spin})$（$\gamma^\mu\gamma^\nu$ の実一次結合）について $\beta X\beta=-X^\dagger$，$\beta e^X\beta=e^{-X^\dagger}=\bigl((e^X)^\dagger\bigr)^{-1}$．$\Spin^+$ は連結 Lie 群なので $\exp(\mathfrak{spin})$ の有限個の積で書け（単位元の近傍が生成する部分群は開かつ閉），各因子について成り立つ $\beta S\beta=(S^\dagger)^{-1}$ は積で保たれる．これは $S^\dagger\beta S=\beta$ と同値．
+$\overline{S\psi}(S\psi)=\psi^\dagger S^\dagger\beta S\psi=\bar\psi\psi$．また $\overline{S\psi}\,\gamma(\Lambda v)\,S\psi=\psi^\dagger S^\dagger\beta S\gamma(v)S^{-1}S\psi=\bar\psi\gamma(v)\psi$（命題~\ref{prop:24-covariance}）．
+\end{proof}
+
+\begin{remark}[物理の文献との対応]
+多くの場の量子論の教科書は計量 $(+,-,-,-)$ と $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$ を用いる（記法 \S14 の対照表）．その場合 $(\gamma^0)^2=+1$ で $\gamma^0$ 自身がエルミートになり，$\bar\psi=\psi^\dagger\gamma^0$ となる．本書の規約では $\beta=\ii\gamma^0$ がその役割を果たす．いずれの規約でも，Pauli の定理により物理的な予言は表示の選び方によらない．
+\end{remark}
+
+\subsection*{\S\ref{sec:24-6} の演習}
+
+\begin{exercise}\label{ex:24-s6-check}
+例~\ref{ex:24-chiral} の行列が $\gamma$ 行列であること，および $\gamma^5=\mathrm{diag}(\1,-\1)$ を確かめよ．
+\end{exercise}
+\begin{solution}
+$X=\begin{pmatrix}0&\1\\\1&0\end{pmatrix}$, $Y_k=\begin{pmatrix}0&\sigma_k\\-\sigma_k&0\end{pmatrix}$ とすると $X^2=\1$, $Y_k^2=-\1$ なので $(\gamma^0)^2=-\1$, $(\gamma^k)^2=(-\ii)^2(-\1)=\1$．$XY_k=\mathrm{diag}(-\sigma_k,\sigma_k)=-Y_kX$ から $\gamma^0\gamma^k=-\gamma^k\gamma^0$．$Y_jY_k=-\mathrm{diag}(\sigma_j\sigma_k,\sigma_j\sigma_k)$ で $\sigma_j\sigma_k=-\sigma_k\sigma_j$（$j\ne k$）から反可換．$\gamma^0\gamma^1\gamma^2\gamma^3=\ii(-\ii)^3XY_1Y_2Y_3=-XY_1Y_2Y_3$，$Y_1Y_2Y_3=\begin{pmatrix}0&-\ii\1\\\ii\1&0\end{pmatrix}$（$\sigma_1\sigma_2\sigma_3=\ii$），$XY_1Y_2Y_3=\mathrm{diag}(\ii,-\ii)$ なので $\gamma^5=\ii\cdot(-1)\cdot\mathrm{diag}(\ii\1,-\ii\1)=\mathrm{diag}(\1,-\1)$．
+\end{solution}
+
+\begin{exercise}\label{ex:24-s6-trace}
+$\tr(\gamma^\mu\gamma^\nu)=4\eta^{\mu\nu}$, $\tr\gamma^\mu=0$, $\tr(\gamma^5\gamma^\mu)=0$ を，表示によらずに（Pauli の定理を用いずに）関係式のみから示せ．
+\end{exercise}
+\begin{solution}
+$\tr(\gamma^\mu\gamma^\nu)=\frac12\tr\{\gamma^\mu,\gamma^\nu\}=4\eta^{\mu\nu}$（巡回性）．$\nu\ne\mu$ を一つとると $\gamma^\mu=\eta^{\nu\nu}\gamma^\mu\gamma^\nu\gamma^\nu$ で，$\tr(\gamma^\mu\gamma^\nu\gamma^\nu)=-\tr(\gamma^\nu\gamma^\mu\gamma^\nu)=-\tr(\gamma^\mu\gamma^\nu\gamma^\nu)$（反可換性と巡回性）から $0$．$\gamma^5$ は全ての $\gamma^\mu$ と反可換なので同様．
+\end{solution}

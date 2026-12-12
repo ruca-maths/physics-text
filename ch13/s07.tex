@@ -1,0 +1,42 @@
+\section{Sobolev 空間}\label{sec:13-7}
+
+\begin{definition}
+$s\in\R$ について $H^s(\R^n)=\{u\in\Sch'\mid\hat u\in L^2_{\mathrm{loc}},\ \norm u_{H^s}^2\defeq\int(1+|\xi|^2)^s|\hat u(\xi)|^2\dd\xi<\infty\}$．$H^s$ は Hilbert 空間で，$\mathcal F$ により重み付き $L^2$ 空間とユニタリー同値．
+\end{definition}
+
+\begin{proposition}\label{prop:13-sobolev-integer}$k\in\N$ について $H^k(\R^n)=\{u\in L^2\mid\partial^\alpha u\in L^2\ (|\alpha|\le k)\}$（超関数の意味の微分）で，ノルムは $\sum_{|\alpha|\le k}\norm{\partial^\alpha u}_{L^2}^2$ と同値．$C_c^\infty$ は $H^s$ で稠密．$H^{-s}$ は $\pair u v=\int\hat u(\xi)\hat v(-\xi)\dd\xi$ により $H^s$ の双対と同一視される．
+\end{proposition}
+\begin{proof}
+$\widehat{\partial^\alpha u}=(\ii\xi)^\alpha\hat u$ と $c(1+|\xi|^2)^k\le\sum_{|\alpha|\le k}\xi^{2\alpha}\le C(1+|\xi|^2)^k$．稠密性：$\hat u$ を $C_c^\infty$ で重み付き $L^2$ 近似する．双対性：重み $(1+|\xi|^2)^{\pm s}$ の $L^2$ 空間の双対性．
+\end{proof}
+
+\begin{theorem}[Sobolev の埋め込み定理]\label{thm:13-sobolev-embedding}$s>k+\frac n2$ ならば $H^s(\R^n)\subset C^k(\R^n)$ で，$\sup_{|\alpha|\le k}\sup_x|\partial^\alpha u(x)|\le C\norm u_{H^s}$．さらに $\partial^\alpha u(x)\to0$（$|x|\to\infty$）．
+\end{theorem}
+\begin{proof}
+$|\alpha|\le k$ について $\int|\xi^\alpha\hat u|\le\bigl(\int(1+|\xi|^2)^{|\alpha|-s}\bigr)^{1/2}\norm u_{H^s}$（Cauchy--Schwarz）で，$2(s-|\alpha|)>n$ より右辺の積分は有限．$\xi^\alpha\hat u\in L^1$ の逆 Fourier 積分は連続で $0$ に減衰し（優収束定理，および $\Sch$ の稠密性と一様極限），積分記号下の微分で $\partial^\alpha u$ に一致する．
+\end{proof}
+
+\begin{definition}
+開集合 $\Omega\subset\R^n$ について，$C_c^\infty(\Omega)$ の $H^1(\R^n)$ ノルムによる閉包を $H^1_0(\Omega)$ と書く（元は $\Omega$ の外で $0$ の $H^1(\R^n)$ の元とみなす）．
+\end{definition}
+
+\begin{theorem}[Rellich のコンパクト埋め込み定理]\label{thm:13-rellich}
+$\Omega$ が有界開集合ならば，包含 $H^1_0(\Omega)\hookrightarrow L^2(\Omega)$ はコンパクト作用素である．すなわち，$H^1_0(\Omega)$ の有界列は $L^2$ で収束する部分列をもつ．
+\end{theorem}
+\begin{proof}
+$\|u_k\|_{H^1}\le M$, $\Omega\subset B(0,R)$ とする．各 $u_k$ は台が $\bar\Omega$ に含まれる $L^2$ 関数なので $L^1$ に属し，$\hat u_k(\xi)=(2\pi)^{-n/2}\int_\Omega e^{-\ii\xi\cdot x}u_k(x)\dd x$ は連続関数で，Cauchy--Schwarz から $|\hat u_k(\xi)|\le(2\pi)^{-n/2}|\Omega|^{1/2}M$，$|\hat u_k(\xi)-\hat u_k(\xi')|\le(2\pi)^{-n/2}\int|e^{-\ii\xi\cdot x}-e^{-\ii\xi'\cdot x}||u_k|\le(2\pi)^{-n/2}R|\xi-\xi'||\Omega|^{1/2}M$．
+すなわち $(\hat u_k)$ は各閉球 $\bar B(0,j)$ 上で一様有界かつ同程度連続なので，Arzelà--Ascoli の定理（ch05 定理~\ref{thm:05-arzela-ascoli}）と対角線論法により，すべての $j$ について $\bar B(0,j)$ 上一様収束する部分列（同じ記号で書く）がとれる．Plancherel の定理と $H^1$ ノルムの Fourier 表示から，任意の $\rho>0$ について
+\[
+\|u_k-u_l\|_{L^2}^2=\int_{|\xi|\le\rho}|\hat u_k-\hat u_l|^2+\int_{|\xi|>\rho}|\hat u_k-\hat u_l|^2\le|B(0,\rho)|\sup_{|\xi|\le\rho}|\hat u_k-\hat u_l|^2+\frac{4M^2}{1+\rho^2}.
+\]
+$\varepsilon>0$ に対しまず第 2 項 $<\varepsilon/2$ となる $\rho$ をとり，次に $k,l$ を大きくとれば第 1 項 $<\varepsilon/2$．よって $(u_k)$ は $L^2$ の Cauchy 列である．
+\end{proof}
+
+\subsection*{\S\ref{sec:13-7} の演習}
+
+\begin{exercise}\label{ex:13-s7-H1-R2}
+$H^1(\R)\subset C(\R)$ であるが，$H^1(\R^2)\not\subset L^\infty(\R^2)$ であることを，$u(x)=\chi(x)\log\log(1+1/|x|)$ が $H^1(\R^2)$ に属することを用いて示せ．
+\end{exercise}
+\begin{solution}
+$1>\frac12$ なので前半は定理~\ref{thm:13-sobolev-embedding}．後半：原点近くで $|\nabla u|^2\sim\frac1{|x|^2(\log(1/|x|))^2}$ は極座標で $\int_0\frac{\dd r}{r\log^2(1/r)}<\infty$．$u$ は原点で非有界．
+\end{solution}

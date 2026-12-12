@@ -1,0 +1,79 @@
+\section{安定性}\label{sec:11-5}
+
+\begin{definition}
+$F(x_*)=0$ となる $x_*$ を\textbf{平衡点}という．$x_*$ が \textbf{Lyapunov 安定}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ があって $\norm{x-x_*}<\delta$ ならば $t\ge0$ で $\varphi_t(x)$ が定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ となることをいう．さらに $\varphi_t(x)\to x_*$（$t\to\infty$）が近傍の点で成り立つとき\textbf{漸近安定}という．
+\end{definition}
+
+\begin{theorem}[Lyapunov の安定性定理]\label{thm:11-lyapunov}$V$ を $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$ ($x\ne x_*$) とする．
+(1) $\dot V\defeq\nabla V\cdot F\le0$ on $N$ ならば $x_*$ は Lyapunov 安定．
+(2) $\dot V<0$ on $N\setminus\{x_*\}$ ならば漸近安定．
+\end{theorem}
+\begin{proof}
+(1) $\bar B(x_*,\varepsilon)\subset N$ とし，$m=\min_{\norm{x-x_*}=\varepsilon}V>0$．$V$ の連続性から $\norm{x-x_*}<\delta\Rightarrow V(x)<m$．$\frac{\dd}{\dd t}V(\varphi_t(x))=\dot V\le0$ なので軌道は球面 $\norm{\cdot-x_*}=\varepsilon$ に達せず，コンパクト集合 $\bar B(x_*,\varepsilon)$ に留まるので定理~\ref{thm:11-maximal} により $t\ge0$ 全体で定義される．
+(2) $V(\varphi_t(x))$ は単調減少で極限 $c\ge0$ をもつ．$c>0$ なら軌道は $\{V\ge c\}\cap\bar B(x_*,\varepsilon)$（$x_*$ を含まないコンパクト集合）に留まり，そこで $\dot V\le-\eta<0$ なので $V\to-\infty$ となり矛盾．$c=0$ と $V$ の正値性・連続性から $\varphi_t(x)\to x_*$．
+\end{proof}
+
+\begin{theorem}[線形化による安定性]\label{thm:11-linearization}$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ のすべての固有値の実部が負ならば，$x_*$ は漸近安定であり，近傍の解は指数的に $x_*$ に近づく．
+\end{theorem}
+\begin{proof}
+$x_*=0$ とする．命題~\ref{prop:11-exp-bound} により $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\dd s$ は収束し，正定値対称で $A^{\mathsf T}Q+QA=-I$（被積分関数の $s$ 微分を積分）．$V(x)=x\cdot Qx$ とおくと $F(x)=Ax+r(x)$, $\norm{r(x)}=o(\norm x)$ について
+$\dot V=2Qx\cdot(Ax+r(x))=-\norm x^2+2Qx\cdot r(x)\le-\frac12\norm x^2$（$\norm x$ が小さいとき）．$V\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$，$V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$．定理~\ref{thm:11-lyapunov} と合わせる．
+\end{proof}
+
+\begin{theorem}[線形化による不安定性]\label{thm:11-instability}
+$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ が実部正の固有値をもてば，$x_*$ は不安定である：ある $\varepsilon>0$ があって，$x_*$ のどんなに近くにも，そこから出た解が $\bar B(x_*,\varepsilon)$ の外に出る初期値がある．
+\end{theorem}
+\begin{proof}
+$x_*=0$ とする．$\rho>0$ を実部正の固有値の実部の最小値とする．特性多項式を，実部正の根（重複込み）に対応する因子 $p_1$ と残りの因子 $p_2$ に分けると，複素共役な根は組で現れるので $p_1,p_2$ は実係数で，共通の根をもたないので互いに素である．Cayley--Hamilton の定理と核の分解（ch02 定理~\ref{thm:02-cayley-hamilton}, \ref{thm:02-kernel-decomp}）により $\R^n=E_1\oplus E_2$（$E_i=\ker p_i(A)$，$A$ 不変）で，$A_i=A|_{E_i}$ の固有値は $A_1$ では実部 $\ge\rho$，$A_2$ では実部 $\le0$．基底を選んで $\R^n=E_1\times E_2$, $x=(x_1,x_2)$ と同一視する．
+$-(A_1-\frac\rho2)$ と $A_2-\frac\rho4$ の固有値の実部はそれぞれ $\le-\frac\rho2$, $\le-\frac\rho4$ なので，命題~\ref{prop:11-exp-bound} により
+$Q_1=\int_0^\infty e^{-s(A_1-\rho/2)^{\mathsf T}}e^{-s(A_1-\rho/2)}\dd s$, $Q_2=\int_0^\infty e^{s(A_2-\rho/4)^{\mathsf T}}e^{s(A_2-\rho/4)}\dd s$
+は収束する正定値対称行列で，定理~\ref{thm:11-linearization} の証明と同様に
+$A_1^{\mathsf T}Q_1+Q_1A_1=I+\rho Q_1$, $A_2^{\mathsf T}Q_2+Q_2A_2=-I+\frac\rho2Q_2$．
+$V(x)=x_1\cdot Q_1x_1-x_2\cdot Q_2x_2$ とおき，$F(x)=Ax+r(x)$, $\|r(x)\|=o(\|x\|)$ とすると，解に沿って
+\[
+\dot V=\|x_1\|^2+\rho\,x_1\cdot Q_1x_1+\|x_2\|^2-\tfrac\rho2x_2\cdot Q_2x_2+2Q_1x_1\cdot r_1-2Q_2x_2\cdot r_2\ge\tfrac12\|x\|^2+\tfrac\rho2V
+\]
+が，十分小さい $\varepsilon>0$ について $\|x\|\le\varepsilon$ で成り立つ（剰余項は $\le C\|x\|\|r(x)\|\le\frac12\|x\|^2$）．
+$x_0=(y,0)$（$y\in E_1$, $y\ne0$, $\|y\|$ は任意に小さい）とすると $V(x_0)>0$．解が $\bar B(0,\varepsilon)$ にある間 $\dot V\ge\frac\rho2V$ なので $V(\varphi_t(x_0))\ge e^{\rho t/2}V(x_0)$．$V$ は $\bar B(0,\varepsilon)$ 上有界なので，解はいつまでもこの球に留まることはできない（定理~\ref{thm:11-maximal} により，球に留まる限り解は延長される）．
+\end{proof}
+
+\begin{remark}
+実部 $0$ の固有値がある場合は線形化では判定できない（$x'=\pm x^3$）．
+\end{remark}
+
+\subsection{LaSalle の不変原理}
+
+\begin{definition}[不変集合・$\omega$-極限集合]
+集合 $M\subset U$ が\textbf{不変}であるとは，$y\in M$ ならば $\varphi_t(y)$ がすべての $t\in\R$ で定義されて $M$ に属することをいう．$\varphi_t(x)$ が $t\ge0$ で定義されるとき
+\[
+\omega(x)\defeq\{y\st\exists t_k\to\infty\ \ \varphi_{t_k}(x)\to y\}
+\]
+を $x$ の \textbf{$\omega$-極限集合}という．
+\end{definition}
+
+\begin{lemma}\label{lem:11-omega}
+$\varphi_t(x)$（$t\ge0$）がコンパクト集合 $K\subset U$ に含まれるならば，$\omega(x)$ は空でないコンパクトな不変集合で，$\operatorname{dist}(\varphi_t(x),\omega(x))\to0$（$t\to\infty$）．
+\end{lemma}
+\begin{proof}
+$\omega(x)=\bigcap_{T}\overline{\{\varphi_t(x)\st t\ge T\}}$ はコンパクト集合の減少族の共通部分で空でない（有限交叉性）コンパクト集合．$y=\lim\varphi_{t_k}(x)$, $s\in\R$ とする．$\varphi_{t_k+s}(x)\in K$（$k$ 大）の部分列が $z\in K$ に収束するとすると，流れの連続性（定理~\ref{thm:11-flow}）から $\varphi_{-s}(z)=\lim\varphi_{t_k}(x)=y$，すなわち $\varphi_s(y)=z\in\omega(x)$．距離の収束：そうでなければ $\operatorname{dist}(\varphi_{t_k}(x),\omega(x))\ge\varepsilon$ の列があり，その収束部分列の極限は $\omega(x)$ に属して矛盾．
+\end{proof}
+
+\begin{theorem}[LaSalle の不変原理]\label{thm:11-lasalle}
+$K\subset U$ をコンパクトで正の不変（$x\in K\Rightarrow\varphi_t(x)\in K$, $t\ge0$）な集合，$V$ を $K$ の近傍上の $C^1$ 関数で $\dot V=\nabla V\cdot F\le0$ on $K$ とする．$E=\{x\in K\st\dot V(x)=0\}$ に含まれる最大の不変集合を $M$ とすると，$K$ から出発するすべての解は $t\to\infty$ で $M$ に近づく．
+\end{theorem}
+\begin{proof}
+$x\in K$ について $V(\varphi_t(x))$ は単調非増加で下に有界（$K$ コンパクト）なので極限 $c$ をもつ．$V$ の連続性から $\omega(x)$ 上で $V=c$．$\omega(x)$ は不変（補題~\ref{lem:11-omega}）なので，$y\in\omega(x)$ について $V(\varphi_t(y))=c$ が成り立ち，微分して $\dot V(y)=0$．よって $\omega(x)$ は $E$ に含まれる不変集合で $\omega(x)\subset M$（不変集合の和は不変なので最大の $M$ が存在する）．補題~\ref{lem:11-omega} の距離の収束．
+\end{proof}
+
+\begin{example}[減衰振り子の漸近安定性]
+$\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$），$V=\frac12v^2+1-\cos\theta$ について $\dot V=-\gamma v^2$．$K=\{V\le c\}\cap\{|\theta|\le\pi\}$（$c<2$）は正の不変なコンパクト集合で，$E=\{v=0\}\cap K$．不変集合では $v\equiv0$ なので $\dot v=-\sin\theta=0$，$M=\{(0,0)\}$．したがって原点は漸近安定（線形化を用いない証明）．
+\end{example}
+
+\subsection*{\S\ref{sec:11-5} の演習}
+
+\begin{exercise}\label{ex:11-s6-lotka}
+Lotka--Volterra 方程式 $x'=x(a-by)$, $y'=y(-c+dx)$（$a,b,c,d>0$）について $V=dx-c\log x+by-a\log y$ が保存量であることを示し，平衡点 $(c/d,a/b)$ が Lyapunov 安定であることを示せ．
+\end{exercise}
+\begin{solution}
+$\dot V=(d-c/x)x(a-by)+(b-a/y)y(-c+dx)=0$．$V$ は $(c/d,a/b)$ で狭義の極小をとる（各変数について凸）ので $V-V(c/d,a/b)$ に定理~\ref{thm:11-lyapunov}(1)．
+\end{solution}

@@ -1,0 +1,144 @@
+\section{二次空間と Clifford 代数}\label{sec:24-1}
+
+\subsection{定義と普遍性}
+
+\begin{definition}[Clifford 代数]\label{def:24-clifford}
+二次空間 $(V,g)$ について，テンソル代数 $T(V)$（ch07 \S\ref{sec:07-4}）の元
+\[
+v\otimes v+g(v,v)1\qquad(v\in V)
+\]
+の生成する両側イデアルを $I_g$ とし，
+\[
+\mathrm{Cl}(V,g)\defeq T(V)/I_g
+\]
+を $(V,g)$ の \textbf{Clifford 代数}という．$\iota\colon V\to T(V)\to\mathrm{Cl}(V,g)$ を自然な写像とし，積を $x\cdot y$ または $xy$ と書く．$\mathrm{Cl}_{p,q}\defeq\mathrm{Cl}(\R^{p,q})$ と書く．
+\end{definition}
+
+$v\otimes v$ の項に $w$ を足して展開すると（$\iota$ を省略して）
+\begin{equation}\label{eq:24-anticomm}
+vw+wv=-2g(v,w)\qquad(v,w\in V)
+\end{equation}
+を得る．特に正規直交基底について
+\[
+e_i^2=-\epsilon_i,\qquad e_ie_j=-e_je_i\quad(i\ne j)
+\]
+である．$\mathrm{Cl}_{p,q}$ では $p$ 個の生成元の平方が $-1$，$q$ 個の生成元の平方が $+1$ である．
+
+\begin{theorem}[普遍性]\label{thm:24-universal}
+$A$ を単位的な結合的 $\R$-代数とし，線形写像 $f\colon V\to A$ が
+\[
+f(v)^2=-g(v,v)1_A\qquad(\forall v\in V)
+\]
+を満たすとする．このとき代数準同型 $\tilde f\colon\mathrm{Cl}(V,g)\to A$ で $\tilde f\circ\iota=f$ となるものがただ一つ存在する．
+\end{theorem}
+\begin{proof}
+ch07 命題~\ref{prop:07-algebra-universal}(1) により $f$ は代数準同型 $F\colon T(V)\to A$ に一意に延長される．$F(v\otimes v+g(v,v)1)=f(v)^2+g(v,v)1_A=0$ なので $F$ は生成元を，したがって両側イデアル $I_g$ を $0$ に写し，商 $\mathrm{Cl}(V,g)$ からの準同型 $\tilde f$ を誘導する．$\mathrm{Cl}(V,g)$ は $\iota(V)$ と $1$ で代数として生成されるので，$\tilde f$ は $\iota(V)$ 上の値で決まり一意である．
+\end{proof}
+
+\begin{corollary}[関手性]\label{cor:24-functor}
+二次空間の等長写像 $\phi\colon(V,g)\to(W,h)$（$h(\phi v,\phi w)=g(v,w)$）は代数準同型 $\mathrm{Cl}(\phi)\colon\mathrm{Cl}(V,g)\to\mathrm{Cl}(W,h)$ を誘導し，$\mathrm{Cl}(\psi\circ\phi)=\mathrm{Cl}(\psi)\circ\mathrm{Cl}(\phi)$，$\mathrm{Cl}(\mathrm{id})=\mathrm{id}$．特に直交群 $\Or(V,g)$ は $\mathrm{Cl}(V,g)$ に代数自己同型として作用する．
+\end{corollary}
+\begin{proof}
+$f=\iota_W\circ\phi$ について $f(v)^2=-h(\phi v,\phi v)=-g(v,v)$ なので定理~\ref{thm:24-universal} を適用する．合成則は一意性から．
+\end{proof}
+
+\subsection{次元と基底}
+
+\begin{theorem}[次元公式]\label{thm:24-basis}
+$e_1,\dots,e_n$ を $(V,g)$ の正規直交基底とし，$I=\{i_1<\cdots<i_k\}\subset\{1,\dots,n\}$ について $e_I\defeq e_{i_1}e_{i_2}\cdots e_{i_k}$（$e_\emptyset=1$）とおく．このとき $\{e_I\}_{I}$ は $\mathrm{Cl}(V,g)$ の基底であり，
+\[
+\dim\mathrm{Cl}(V,g)=2^n .
+\]
+特に $\iota\colon V\to\mathrm{Cl}(V,g)$ は単射で，以下 $V\subset\mathrm{Cl}(V,g)$ とみなす．
+\end{theorem}
+\begin{proof}
+\emph{張ること.} $\mathrm{Cl}(V,g)$ は $e_{j_1}\cdots e_{j_m}$（$j_a$ は任意）で張られる．関係式 $e_ie_j=-e_je_i$（$i\ne j$）で隣り合う因子を入れ替えて添字を昇順に並べ，$e_i^2=-\epsilon_i$ で等しい添字の対を消すと，各単項式は $\pm e_I$ に等しい．
+\emph{一次独立性.} 外積代数 $\Lambda(V)$（$\dim=2^n$，ch07 定理~\ref{thm:07-exterior}）上の線形写像
+\[
+c(v)\omega\defeq v\wedge\omega-\iota_v\omega\qquad(v\in V,\ \omega\in\Lambda(V))
+\]
+を考える．ここで $\iota_v$ は $g$ による\textbf{縮約}，すなわち
+\[
+\iota_v(v_1\wedge\cdots\wedge v_k)=\sum_{a=1}^k(-1)^{a-1}g(v,v_a)\,v_1\wedge\cdots\wedge\widehat{v_a}\wedge\cdots\wedge v_k
+\]
+で定まる線形写像である（右辺は $(v_1,\dots,v_k)$ について交代多重線形なので，命題~\ref{prop:07-algebra-universal}(3) により well-defined）．$\iota_v$ は反導分 $\iota_v(\alpha\wedge\beta)=\iota_v\alpha\wedge\beta+(-1)^{|\alpha|}\alpha\wedge\iota_v\beta$（$\alpha$ が斉次）を満たし，$\iota_v\iota_v=0$ である（定義式を二度適用すると，$a<b$ の項と $b<a$ の項が符号違いで打ち消し合う）．よって
+\begin{align*}
+c(v)^2\omega&=v\wedge v\wedge\omega-v\wedge\iota_v\omega-\iota_v(v\wedge\omega)+\iota_v\iota_v\omega\\
+&=-v\wedge\iota_v\omega-\bigl(g(v,v)\omega-v\wedge\iota_v\omega\bigr)=-g(v,v)\omega .
+\end{align*}
+定理~\ref{thm:24-universal} により $c$ は代数準同型 $c\colon\mathrm{Cl}(V,g)\to\End(\Lambda(V))$ に延長される．\textbf{表象写像} $\sigma\colon\mathrm{Cl}(V,g)\to\Lambda(V)$, $\sigma(x)\defeq c(x)1$ を考えると，$I=\{i_1<\cdots<i_k\}$ について，$e_{i_a}$ たちは互いに直交するので
+\[
+\sigma(e_I)=c(e_{i_1})\cdots c(e_{i_k})1=e_{i_1}\wedge\cdots\wedge e_{i_k}
+\]
+（右から順に作用させると，各段階で $\iota_{e_{i_a}}$ が $e_{i_{a+1}}\wedge\cdots$ に作用して $0$ になる）．右辺は $\Lambda(V)$ の基底（ch07 定理~\ref{thm:07-exterior}）なので $\{e_I\}$ は一次独立である．
+\end{proof}
+
+\begin{corollary}\label{cor:24-symbol}
+表象写像 $\sigma\colon\mathrm{Cl}(V,g)\to\Lambda(V)$ は線形同型であり（代数同型ではない），$\sigma(v)=v$, $\sigma(vw)=v\wedge w-g(v,w)$ を満たす．
+\end{corollary}
+\begin{proof}
+基底を基底に写すので同型．$\sigma(vw)=c(v)w=v\wedge w-g(v,w)$．
+\end{proof}
+
+\subsection{次数付けと反自己同型}
+
+\begin{definition}[主自己同型・転置・共役]\label{def:24-involutions}
+$-\mathrm{id}_V$ は等長写像なので，系~\ref{cor:24-functor} により代数自己同型 $\alpha\defeq\mathrm{Cl}(-\mathrm{id}_V)$ が定まる（\textbf{主自己同型}，$\alpha(v)=-v$, $\alpha^2=\mathrm{id}$）．
+\[
+\mathrm{Cl}^0(V,g)\defeq\{x\st\alpha(x)=x\},\qquad\mathrm{Cl}^1(V,g)\defeq\{x\st\alpha(x)=-x\}
+\]
+とおくと $\mathrm{Cl}=\mathrm{Cl}^0\oplus\mathrm{Cl}^1$, $\mathrm{Cl}^i\mathrm{Cl}^j\subset\mathrm{Cl}^{i+j\bmod2}$（\textbf{$\Z/2$ 次数付け}）．$\mathrm{Cl}^0$ を\textbf{偶部分代数}という．
+また，反自己同型（$t(xy)=t(y)t(x)$）$t$ で $t(v)=v$ となるものがただ一つ存在する（\textbf{転置}）．$\bar x\defeq\alpha(t(x))=t(\alpha(x))$ を\textbf{共役}という．
+\end{definition}
+\begin{proof}[転置の存在]
+反対代数 $\mathrm{Cl}^{\mathrm{op}}$（積を $x*y=yx$ とした代数）への写像 $v\mapsto v$ は $v*v=v^2=-g(v,v)$ を満たすので，定理~\ref{thm:24-universal} により代数準同型 $t\colon\mathrm{Cl}\to\mathrm{Cl}^{\mathrm{op}}$，すなわち反準同型が一意に定まる．$t^2$ は $V$ 上恒等な準同型なので恒等．$\alpha t$ と $t\alpha$ はともに $v\mapsto-v$ を満たす反準同型なので一致する．
+\end{proof}
+
+基底では $\alpha(e_I)=(-1)^{|I|}e_I$ なので，$\mathrm{Cl}^0$ は $|I|$ が偶数の $e_I$ で張られ，$\dim\mathrm{Cl}^0=\dim\mathrm{Cl}^1=2^{n-1}$（$n\ge1$）．また $t(e_I)=e_{i_k}\cdots e_{i_1}=(-1)^{k(k-1)/2}e_I$．
+
+\begin{proposition}[体積要素と中心]\label{prop:24-center}
+正規直交基底について $\omega\defeq e_1e_2\cdots e_n$ とおく（向きを変えると符号が変わる）．
+\begin{enumerate}
+\item $v\in V$ について $v\omega=(-1)^{n-1}\omega v$．$\omega$ は $\mathrm{Cl}^0$ の元と可換である．
+\item $\omega^2=(-1)^{n(n-1)/2}(-1)^{p}\cdot1$（ただし符号を $(p,q)$ とし $\prod_ie_i^2=(-1)^p$）．
+\item $\mathrm{Cl}(V,g)$ の中心は，$n$ が偶数ならば $\R1$，奇数ならば $\R1\oplus\R\omega$ である．$\mathrm{Cl}^0(V,g)$ の中心（$n\ge1$）は，$n$ が奇数ならば $\R1$，偶数ならば $\R1\oplus\R\omega$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $e_i\omega$ において $e_i$ を右端まで移すと，$e_i$ 自身を除く $n-1$ 個の因子と入れ替わるので $(-1)^{n-1}$ がつく．偶元は偶数個のベクトルの積なので $\omega$ と可換．
+(2) $\omega^2=e_1\cdots e_ne_1\cdots e_n$ で，後ろの $e_1,\dots,e_n$ を順に左へ移して相手と並べると入れ替えの総数は $(n-1)+(n-2)+\cdots+0=n(n-1)/2$ で，残りは $\prod e_i^2=\prod(-\epsilon_i)=(-1)^p$．
+(3) $e_Ie_j=(-1)^{|I|}e_je_I$（$j\notin I$），$e_Ie_j=(-1)^{|I|-1}e_je_I$（$j\in I$）である．$x=\sum_Ix_Ie_I$ が $e_j$ と可換であるための条件は，基底の一次独立性から，$x_I\ne0$ となるすべての $I$ について $e_I$ が $e_j$ と可換となることである．$e_I$ がすべての $e_j$ と可換であるのは，$j\notin I$ が存在すれば $|I|$ 偶数，$j\in I$ について $|I|$ 奇数が必要なので，$I=\emptyset$ か，$I=\{1,\dots,n\}$ かつ $n$ 奇数の場合に限る．中心の元はすべての $e_j$ と可換な元に他ならない（$e_j$ が生成元）．
+$\mathrm{Cl}^0$ については，$\mathrm{Cl}^0$ が $e_ie_j$（$i<j$）で生成されることに注意する．偶の $e_I$ が全ての $e_ie_j$ と可換であるための条件は，$|I\cap\{i,j\}|$ が偶数，すなわち任意の $i\ne j$ について $i,j$ が両方 $I$ に入るか両方入らないことで，$I=\emptyset$ または $I=\{1,\dots,n\}$（$n$ 偶数のとき偶）となる．
+\end{proof}
+
+\begin{proposition}[偶部分代数]\label{prop:24-even}
+$p\ge1$ ならば $\mathrm{Cl}^0_{p,q}\cong\mathrm{Cl}_{p-1,q}$，$q\ge1$ ならば $\mathrm{Cl}^0_{p,q}\cong\mathrm{Cl}_{q-1,p}$．特に $\mathrm{Cl}^0_{p,q}\cong\mathrm{Cl}^0_{q,p}$（$p,q\ge1$）．
+\end{proposition}
+\begin{proof}
+$e\in V$ を $e^2=-1$（$g(e,e)=1$，$p\ge1$ のとき存在）とし，$W=e^\perp$ とする．$f\colon W\to\mathrm{Cl}^0(V)$, $f(w)=ew$ について，$w\perp e$ から $ew=-we$ なので
+\[
+f(w)^2=ewew=-e^2w^2=w^2=-g(w,w).
+\]
+定理~\ref{thm:24-universal} により準同型 $\tilde f\colon\mathrm{Cl}(W,g|_W)\to\mathrm{Cl}^0(V)$ を得る．$e_1=e$ とし $W$ の正規直交基底 $e_2,\dots,e_n$ をとると，$i,j\ge2$ について
+\[
+\tilde f(e_i)\tilde f(e_j)=ee_iee_j=-e^2e_ie_j=e_ie_j,\qquad\tilde f(e_j)=e_1e_j
+\]
+なので，$\tilde f$ の像は全ての $e_ae_b$（$a<b$）を含む．$\mathrm{Cl}^0(V)$ は偶数個の $e_a$ の積，すなわち $e_ae_b$ の積で張られるので $\tilde f$ は全射で，次元はともに $2^{n-1}$ なので同型．$W$ の符号は $(p-1,q)$ である．
+$q\ge1$ の場合は $f^2=+1$ となる $f\in V$ を用いると $(fw)^2=-f^2w^2=-w^2=g(w,w)$ となり，$W=f^\perp$（符号 $(p,q-1)$）の符号を反転した二次空間，すなわち $\R^{q-1,p}$ の Clifford 代数と同型になる．最後の主張は，$\mathrm{Cl}^0_{q,p}\cong\mathrm{Cl}_{q-1,p}\cong\mathrm{Cl}^0_{p,q}$ から．
+\end{proof}
+
+\subsection*{\S\ref{sec:24-1} の演習}
+
+\begin{exercise}\label{ex:24-s1-low}
+$\mathrm{Cl}_{0,0}=\R$, $\mathrm{Cl}_{1,0}\cong\C$, $\mathrm{Cl}_{0,1}\cong\R\oplus\R$ を示せ．
+\end{exercise}
+\begin{solution}
+$\mathrm{Cl}_{1,0}=\spn\{1,e\}$, $e^2=-1$ なので $e\mapsto\ii$ が同型．$\mathrm{Cl}_{0,1}=\spn\{1,f\}$, $f^2=1$ で，$\pi_\pm=\frac12(1\pm f)$ は直交する中心的冪等元（$\pi_\pm^2=\pi_\pm$, $\pi_+\pi_-=0$, $\pi_++\pi_-=1$）なので $x\mapsto(x\pi_+,x\pi_-)$ が $\R\oplus\R$ への同型（$f\pi_\pm=\pm\pi_\pm$）．
+\end{solution}
+
+\begin{exercise}\label{ex:24-s1-exterior}
+$g=0$ を許して同じ定義をすると $\mathrm{Cl}(V,0)=\Lambda(V)$ であることを確かめ，表象写像 $\sigma$ が「Clifford 積を外積で近似する」ことの意味を，$\sigma(vw)=v\wedge w-g(v,w)$ から説明せよ．
+\end{exercise}
+\begin{solution}
+$g=0$ ではイデアルは $v\otimes v$ で生成され，定義はそのまま外積代数．一般の $g$ では $vw$ の表象は外積 $v\wedge w$ に $g$ に比例する低次の項を加えたものであり，$\mathrm{Cl}(V,g)$ は $\Lambda(V)$ の「量子化」（$g$ を変形パラメータとする積の変形）とみなせる．
+\end{solution}

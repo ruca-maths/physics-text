@@ -1,0 +1,44 @@
+\section{Baire の定理の帰結}\label{sec:09-2}
+
+\begin{theorem}[一様有界性原理（Banach--Steinhaus）]\label{thm:09-ubp}$X$ を Banach 空間，$\{T_\alpha\}\subset\Bop(X,Y)$ とする．各 $x$ で $\sup_\alpha\norm{T_\alpha x}<\infty$ ならば $\sup_\alpha\norm{T_\alpha}<\infty$．
+\end{theorem}
+\begin{proof}
+$F_n=\{x\mid\sup_\alpha\norm{T_\alpha x}\le n\}$ は閉集合で $X=\bigcup F_n$．Baire の範疇定理（ch05 定理~\ref{thm:05-baire}）により，ある $F_n$ が球 $\bar B(x_0,r)$ を含む．$\norm x\le r$ ならば $\norm{T_\alpha x}\le\norm{T_\alpha(x_0+x)}+\norm{T_\alpha x_0}\le2n$，よって $\norm{T_\alpha}\le2n/r$．
+\end{proof}
+
+\begin{theorem}[開写像定理]\label{thm:09-open-mapping}Banach 空間の間の全射有界作用素 $T\colon X\to Y$ は開写像である．特に全単射な有界作用素の逆は有界である（\textbf{逆写像定理}）．
+\end{theorem}
+\begin{proof}
+$B_r$ を半径 $r$ の開球とする．$Y=\bigcup_n\overline{T(B_n)}$ に Baire の範疇定理を適用すると，ある $\overline{T(B_n)}$ が内点をもち，対称性と凸性（$\overline{T(B_n)}-\overline{T(B_n)}\subset\overline{T(B_{2n})}$）から，ある $\delta>0$ で $B^Y_\delta\subset\overline{T(B_1)}$，スケールして $B^Y_{\delta2^{-k}}\subset\overline{T(B_{2^{-k}})}$．
+$y\in B^Y_{\delta/2}$ について，$x_1\in B_{1/2}$ を $\norm{y-Tx_1}<\delta/4$ に，$x_2\in B_{1/4}$ を $\norm{y-Tx_1-Tx_2}<\delta/8$ に，と順にとれば，$x=\sum x_k$ は収束して $\norm x<1$, $Tx=y$．よって $B^Y_{\delta/2}\subset T(B_1)$ で，平行移動とスケールにより $T$ は開写像．
+\end{proof}
+
+\begin{theorem}[閉グラフ定理]\label{thm:09-closed-graph}Banach 空間の間の線形写像 $T\colon X\to Y$ のグラフ $\{(x,Tx)\}$ が $X\times Y$ で閉ならば $T$ は有界である．
+\end{theorem}
+\begin{proof}
+グラフ $\Gamma$ は Banach 空間 $X\times Y$（ノルム $\norm x+\norm y$）の閉部分空間で，射影 $\Gamma\to X$ は全単射有界なので逆写像定理により逆 $x\mapsto(x,Tx)$ は有界．
+\end{proof}
+
+\begin{remark}
+閉グラフ定理は，非有界作用素（ch12）が\emph{全空間では定義できない}ことの理由を与える：Hilbert 空間全体で定義された対称作用素はグラフが閉なので有界である（Hellinger--Toeplitz，演習~\ref{ex:09-hellinger}）．量子力学の位置・運動量・Hamiltonian の多くは非有界なので，定義域を指定することが不可欠になる．
+\end{remark}
+
+\begin{corollary}[作用素列の各点極限]\label{cor:09-pointwise-limit}
+Banach 空間 $X$ 上の $T_n\in\Bop(X,Y)$ が各 $x$ で収束するならば，$Tx\defeq\lim T_nx$ は有界作用素で $\norm T\le\liminf\norm{T_n}<\infty$．
+\end{corollary}
+\begin{proof}
+各点で有界なので一様有界性原理により $\sup\norm{T_n}<\infty$．$\norm{Tx}=\lim\norm{T_nx}\le\liminf\norm{T_n}\norm x$．
+\end{proof}
+
+\begin{example}[Fourier 級数の発散]
+連続関数の Fourier 級数の部分和作用素 $S_N\colon C(\mathbb T)\to\C$, $f\mapsto S_Nf(0)$ のノルムは Dirichlet 核の $L^1$ ノルム $\sim\frac4{\pi^2}\log N\to\infty$（ch10）なので，一様有界性原理により，$0$ で Fourier 級数が発散する連続関数が存在する．
+\end{example}
+
+\subsection*{\S\ref{sec:09-2} の演習}
+
+\begin{exercise}\label{ex:09-s2-norm-equiv}
+線形空間 $X$ が二つのノルムについて Banach 空間で $\norm x_1\le C\norm x_2$ ならば，二つのノルムは同値であることを示せ．
+\end{exercise}
+\begin{solution}
+恒等写像 $(X,\norm\cdot_2)\to(X,\norm\cdot_1)$ は有界な全単射．逆写像定理．
+\end{solution}

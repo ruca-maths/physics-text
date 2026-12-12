@@ -1,0 +1,81 @@
+\section{収束：ネットとフィルター}\label{sec:05-2}
+
+\subsection{ネット}
+
+\begin{definition}[有向集合とネット]
+前順序集合 $(D,\le)$ で任意の二元が上界をもつものを\textbf{有向集合}という．写像 $x\colon D\to X$, $d\mapsto x_d$ を\textbf{ネット}という．
+ネットの\textbf{収束}と\textbf{集積点}を次で定める：
+\begin{align*}
+x_d\to x&\defiff\forall U\in\mathcal N_x\ \exists d_0\in D\ \forall d\ge d_0\quad x_d\in U,\\
+x\text{ が }(x_d)\text{ の集積点}&\defiff\forall U\in\mathcal N_x\ \forall d_0\in D\ \exists d\ge d_0\quad x_d\in U.
+\end{align*}
+ネット $(y_e)_{e\in E}$ が $(x_d)$ の\textbf{部分ネット}であるとは，写像 $\varphi\colon E\to D$ で $y_e=x_{\varphi(e)}$ かつ「任意の $d$ に対し $e_0$ が存在し $e\ge e_0\Rightarrow\varphi(e)\ge d$」となるものが存在することをいう．
+\end{definition}
+
+\begin{theorem}[ネットによる特徴づけ]\label{thm:05-nets}位相空間 $X$ について：
+\begin{enumerate}
+\item $x\in\bar A$ $\Leftrightarrow$ $A$ のネットで $x$ に収束するものが存在する．
+\item $f\colon X\to Y$ が $x$ で連続（$f(x)$ の任意の近傍の逆像が $x$ の近傍）$\Leftrightarrow$ $x_d\to x$ となる任意のネットについて $f(x_d)\to f(x)$．
+\item $x$ がネット $(x_d)$ の集積点 $\Leftrightarrow$ $x$ に収束する部分ネットが存在する．
+\item $X$ が Hausdorff（\S\ref{sec:05-3}）$\Leftrightarrow$ すべてのネットの極限は高々一つ．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) ($\Rightarrow$) $x$ の近傍全体 $\mathcal N_x$ を逆包含で有向集合とし，各 $U$ について $x_U\in U\cap A$ を選ぶ（選択公理）．($\Leftarrow$) $x\notin\bar A$ ならば $X\setminus\bar A$ は $A$ と交わらない $x$ の近傍で，$A$ のネットはそこに入らない．
+(2) ($\Rightarrow$) は定義から．($\Leftarrow$) 連続でないとすると，$f(x)$ の近傍 $V$ で，すべての $U\in\mathcal N_x$ について $x_U\in U$, $f(x_U)\notin V$ となるものがあり，$x_U\to x$ だが $f(x_U)\not\to f(x)$．
+(3) ($\Rightarrow$) $E=\{(d,U)\in D\times\mathcal N_x\mid x_d\in U\}$ に $(d,U)\le(d',U')\Leftrightarrow d\le d',\ U\supset U'$ を入れる．$(d_1,U_1),(d_2,U_2)\in E$ に対し $d_3\ge d_1,d_2$ をとり，集積点の定義から $x_d\in U_1\cap U_2$ となる $d\ge d_3$ があるので $E$ は有向である．$\varphi(d,U)=d$ とすれば部分ネットで，$x$ に収束する．($\Leftarrow$) は定義から．
+(4) ($\Rightarrow$) 交わらない近傍に両方の極限で入ることはない．($\Leftarrow$) $x\ne y$ が交わらない近傍をもたないなら，$\mathcal N_x\times\mathcal N_y$ 上で $z_{(U,V)}\in U\cap V$ をとると両方に収束する．
+\end{proof}
+
+\begin{proposition}[点列で十分な場合]\label{prop:05-first-countable}第一可算空間では，定理~\ref{thm:05-nets}(1)(2) のネットを点列に置き換えてよい．
+\end{proposition}
+\begin{proof}
+$x$ の減少する近傍の基本系 $U_1\supset U_2\supset\cdots$ をとり，ネットの代わりに $x_n\in U_n\cap A$ を用いる．
+\end{proof}
+
+\begin{example}
+(1) 点列は $\N$ 上のネットである．(2) Riemann 積分：$[a,b]$ の分割（と代表点）の全体を細分で順序づけた有向集合上のネット「Riemann 和」の極限が積分である．(3) $x$ の近傍系 $\mathcal N_x$ は逆包含 $N\le M\defiff N\supset M$ で有向集合になる．
+\end{example}
+
+\subsection{フィルター}
+
+\begin{definition}[フィルター]
+$X$ の部分集合族 $\mathcal F$ が\textbf{フィルター}であるとは
+\[
+\emptyset\notin\mathcal F,\quad X\in\mathcal F,\quad A,B\in\mathcal F\Rightarrow A\cap B\in\mathcal F,\quad A\in\mathcal F,\ A\subset B\Rightarrow B\in\mathcal F
+\]
+を満たすことをいう．包含について極大なフィルターを\textbf{超フィルター}という．$\mathcal F$ が $x$ に\textbf{収束する}とは，$\mathcal N_x\subset\mathcal F$ となることをいう．写像 $f\colon X\to Y$ による像フィルター $f_*\mathcal F=\{B\subset Y\mid f^{-1}(B)\in\mathcal F\}$．
+\end{definition}
+
+\begin{lemma}\label{lem:05-ultrafilter}(1)（選択公理）任意のフィルターは超フィルターに含まれる．
+(2) フィルター $\mathcal U$ が超フィルター $\Leftrightarrow$ 任意の $A\subset X$ について $A\in\mathcal U$ または $X\setminus A\in\mathcal U$．
+(3) 超フィルターの像は超フィルターである．
+\end{lemma}
+\begin{proof}
+(1) $\mathcal F$ を含むフィルター全体を包含で順序づけると，鎖の和はフィルターなので Zorn の補題（ch00 定理~\ref{thm:00-choice}）．
+(2) ($\Leftarrow$) $\mathcal U\subsetneq\mathcal V$ ならば $A\in\mathcal V\setminus\mathcal U$ について $X\setminus A\in\mathcal U\subset\mathcal V$ で $\emptyset=A\cap(X\setminus A)\in\mathcal V$ となり矛盾．($\Rightarrow$) $A\notin\mathcal U$ かつ $X\setminus A\notin\mathcal U$ とする．すべての $U\in\mathcal U$ が $A$ と交わるなら $\{B\mid B\supset U\cap A,\ U\in\mathcal U\}$ は $\mathcal U$ を真に含むフィルターで矛盾．よってある $U\in\mathcal U$ で $U\subset X\setminus A$ となり，$X\setminus A\in\mathcal U$ で矛盾．
+(3) (2) を $f^{-1}(B)$ と $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ に適用する．
+\end{proof}
+
+\begin{proposition}[ネットとフィルターの対応]\label{prop:05-net-filter}
+ネット $(x_d)_{d\in D}$ に対し $\mathcal F=\{A\subset X\st\exists d_0\ \forall d\ge d_0\ x_d\in A\}$（\textbf{末端フィルター}）はフィルターで，$x_d\to x\Leftrightarrow\mathcal F\to x$．逆にフィルター $\mathcal F$ に対し $D=\{(x,A)\st x\in A\in\mathcal F\}$ に $(x,A)\le(y,B)\defiff A\supset B$ を入れ，$x_{(x,A)}=x$ とおくと，$x_d\to x\Leftrightarrow\mathcal F\to x$．
+\end{proposition}
+\begin{proof}
+前半は定義を比べる．後半：$\mathcal F\to x$ ならば近傍 $N\in\mathcal F$ について $(y,N)$ 以降の項は $N$ に属する．逆に $x_d\to x$ ならば近傍 $N$ について $(y_0,A_0)$ があって $A_0\supset B$ の $(y,B)$ について $y\in N$，すなわち $A_0\subset N$（$y\in A_0$ は任意）で $N\in\mathcal F$．
+\end{proof}
+
+\subsection*{\S\ref{sec:05-2} の演習}
+
+\begin{exercise}\label{ex:05-s3-subnet}
+点列の部分列は部分ネットであるが，点列の部分ネットは部分列とは限らないことを例で示せ．
+\end{exercise}
+\begin{solution}
+$\varphi\colon\R_{>0}\to\N$, $t\mapsto\lceil t\rceil$ は部分ネットの条件を満たし，$(x_{\lceil t\rceil})_{t>0}$ は部分列ではない．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s3-principal}
+$x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}），無限集合上の非単項超フィルターの存在には選択公理（補題~\ref{lem:05-ultrafilter}(1)）が要ることを説明せよ．
+\end{exercise}
+\begin{solution}
+補題~\ref{lem:05-ultrafilter}(2) を確かめる．補有限集合の族は単項超フィルターに含まれないフィルターで，それを含む超フィルターの存在に Zorn の補題を用いる．
+\end{solution}

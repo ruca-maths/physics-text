@@ -1,0 +1,72 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{有限次元の量子系.}
+スピン $1/2$ や量子ビット（ch65）は $\C^2$ 上の量子系であり，観測量は自己共役な $2\times2$ 行列である．スペクトル定理（定理~\ref{thm:02-spectral}）により観測量 $A=\sum_\lambda\lambda P_\lambda$ の測定値は固有値 $\lambda$，状態 $\psi$（$\norm\psi=1$）での確率は $\norm{P_\lambda\psi}^2$ と定められる（ch54 の公理の有限次元版）．時間発展はユニタリ行列 $e^{-\ii tH/\hbar}$（定理~\ref{thm:02-exp}(5)）で与えられ，そのユニタリ性は $H$ の自己共役性から従う．
+
+\textbf{基準振動.}
+$N$ 自由度の連成振動子 $M\ddot x=-Kx$（$M$ は正定値の質量行列，$K$ は対称な剛性行列）について，同時対角化（定理~\ref{thm:02-simultaneous}(2)）により $M$ を単位行列，$K$ を対角行列 $\mathrm{diag}(\omega_1^2,\dots,\omega_N^2)$ にする基底（基準座標）が存在し，運動は独立な調和振動子に分解する．$K$ が正定値ならば $\omega_j^2>0$ で平衡点は安定である．
+
+\textbf{慣性主軸と時空の符号数.}
+剛体の慣性テンソルは正定値対称行列であり，その正規直交固有基底が慣性主軸である（Euler の回転定理，系~\ref{cor:02-euler-rotation} とあわせて剛体の運動学をなす）．Minkowski 時空の計量が「符号数 $(3,1)$ の非退化対称双線形形式」であるという主張は，Sylvester の慣性法則（定理~\ref{thm:02-sylvester}）によって基底によらない意味をもつ．
+
+\textbf{摂動論の安定性と Trotter 分解.}
+Hamiltonian $H$ に小さな自己共役摂動 $V$ を加えたとき，エネルギー準位は Weyl の不等式（系~\ref{cor:02-weyl}）により $\norm V$ 以上は動かない．無限次元では作用素の相対有界性（ch12）が同じ役割を果たす．また $e^{-\ii t(H_0+V)}=\lim_m(e^{-\ii tH_0/m}e^{-\ii tV/m})^m$（定理~\ref{thm:02-trotter}）は，時間発展を運動エネルギー部分とポテンシャル部分に分けて計算する分割法や，経路積分の「時間分割」の有限次元における厳密な原型である．無限次元での対応物（Trotter--Kato の積公式）は ch12 以降で扱う．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[無限次元で何が壊れるか]\label{rem:02-infinite}
+数列空間 $\ell^2$（ch09）上の右シフト $S(x_0,x_1,\dots)=(0,x_0,x_1,\dots)$ は等長だがユニタリでなく，固有値をもたない（$Sx=\lambda x$ を成分で比べると $x=0$）．したがって定理~\ref{thm:02-eigen-exists} と系~\ref{cor:02-inj-surj} は無限次元では成り立たない．位置作用素 $(Qf)(x)=xf(x)$ は $L^2(\R)$ に固有ベクトルをもたず，スペクトル定理の無限次元版（ch12）は固有ベクトルの代わりに射影値測度を用いる．トレースも一般には定義されない（恒等作用素）．
+\end{remark}
+
+\begin{remark}[反例]\label{rem:02-counter}
+\begin{enumerate}
+\item \emph{実作用素は固有値をもつとは限らない.} $\R^2$ の回転 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$．
+\item \emph{対角化可能でも正規とは限らない.} $\begin{pmatrix}1&1\\0&2\end{pmatrix}$ は対角化可能だが，固有ベクトル $(1,0),(1,1)$ は直交しない．
+\item \emph{可換でない行列では $e^{A+B}\ne e^Ae^B$.} 演習~\ref{ex:02-s9-noncommute}．
+\item \emph{合同と相似は異なる.} $I$ と $2I$ は合同（$P=\sqrt2I$）だが相似でない．
+\item \emph{幾何的重複度と代数的重複度は一致しない.} $J_2(0)$ では $1<2$．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:02-commutator}
+$A,B\in M_n(\C)$ について $[A,B]=I$ とはならないことを示せ．また $[A,[A,B]]=0$ ならば $[A,B]$ は冪零であることを示せ（Jacobson の補題の特別な場合）．
+\end{exercise}
+\begin{solution}
+前半はトレース．後半：$C=[A,B]$ とすると $[A,C]=0$ から $\tr(C^k)=\tr(C^{k-1}(AB-BA))=\tr(C^{k-1}AB)-\tr(BC^{k-1}A)=\tr(C^{k-1}AB)-\tr(C^{k-1}AB)=0$（$AC^{k-1}=C^{k-1}A$ と巡回性）．すべての $k\ge1$ で $\tr C^k=\sum\lambda_j^k=0$ ならば Newton の恒等式（または Vandermonde 行列式）によりすべての $\lambda_j=0$ で，演習~\ref{ex:02-s5-nilpotent} から冪零．
+\end{solution}
+
+\begin{exercise}\label{ex:02-rotation-generator}
+$\R^3$ の回転 $R\in\SO(3)$ について $R=e^{\theta\hat n}$（$\hat n x=n\times x$）となる単位ベクトル $n$ と $\theta$ が存在することを示せ．
+\end{exercise}
+\begin{solution}
+Euler の回転定理で $n$ を回転軸にとる．$n,u,n\times u$ を正規直交基底とすると $\hat n$ の表現行列は $0\oplus\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ で，$e^{\theta\hat n}=1\oplus R_\theta$．
+\end{solution}
+
+\begin{exercise}\label{ex:02-unitary-exp}
+任意のユニタリ行列 $U$ はエルミート行列 $H$ により $U=e^{\ii H}$ と書けることを示せ．
+\end{exercise}
+\begin{solution}
+スペクトル定理で $U=\sum\lambda P_\lambda$, $|\lambda|=1$ なので $\lambda=e^{\ii\theta_\lambda}$（補題~\ref{lem:02-roots}）．$H=\sum\theta_\lambda P_\lambda$．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M51}（主）：交換補題と次元，次元定理，商空間と双対，固有値の存在と最小多項式，内積空間と Gram--Schmidt・Riesz，正規作用素・スペクトル定理・正作用素・極分解・特異値分解，一般固有空間と Jordan 標準形・トレース，交代多重線形形式としての行列式．min-max 原理・Weyl の不等式は同書の固有値の議論を内積空間の言葉で整理したもの，Lie--Trotter の積公式・Neumann 級数・一次摂動は本書の証明．
+\item \cite{M52}：行列式の計算規則（余因子展開・Cramer の公式），掃き出し法と簡約階段形，Vandermonde 行列式，Sylvester の判定法，二次形式と Sylvester の慣性法則，主軸変換．
+\item \cite{M20}：日本語の用語，基準振動と慣性主軸の物理的な例．
+\item 代数学の基本定理（定理~\ref{thm:02-fta}）は d'Alembert の最小値の議論による本書の証明であり，ch01 の結果（Bolzano--Weierstrass，三角関数の性質）だけを用いる．ch04 で Liouville の定理による別証明を与える．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 執筆基準（2026-12-11 第 2 版）：すべての定義と主要な定理を量化子を含む数式で述べ，証明はすべて本章内で完結し，【引用】の主張はない．
+\item 依存関係：必須前提は ch00, ch01（代数学の基本定理と行列の指数関数の収束に ch01 を用いる）．複素関数論（ch04）は用いていない．
+\item 循環：固有値の存在（定理~\ref{thm:02-eigen-exists}）は行列式に依存しない．特性多項式・上三角行列の固有値の判定にのみ行列式を用いた．
+\item 内積の線形性：定義~\ref{def:02-inner} で第 2 変数について線形とし，Riesz の表現定理・随伴・分極恒等式をすべてこの規約で書いた（記法 \S3.1）．
+\item 前方参照（ch03, ch04, ch06, ch08, ch09, ch12, ch18, ch47, ch52, ch54, ch61, ch65）は動機付け・物理的解釈・注意のみ．
+\item 他章から参照されるラベル（thm:02-exp, thm:02-spectral, thm:02-det-props, lem:02-roots, thm:02-sylvester, thm:02-jordan など）はすべて維持した．
+\end{itemize}

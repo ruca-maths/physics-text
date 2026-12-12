@@ -1,0 +1,129 @@
+\section{Lebesgue の微分定理と絶対連続関数}\label{sec:08-diff}
+
+$B(x,r)=\{y\st|y-x|<r\}$ とし，$\lambda(B(x,r))=\omega_nr^n$ と書く．
+
+\begin{lemma}[Vitali の被覆補題]\label{lem:08-vitali-cover}
+$\R^n$ の開球の有限族 $B_1,\dots,B_N$ に対し，互いに素な部分族 $B_{i_1},\dots,B_{i_k}$ で
+\[
+\bigcup_{i=1}^NB_i\subset\bigcup_{j=1}^k3B_{i_j}\qquad(3B(x,r)\defeq B(x,3r))
+\]
+となるものが存在する．したがって $\lambda\bigl(\bigcup_iB_i\bigr)\le3^n\sum_j\lambda(B_{i_j})$．
+\end{lemma}
+\begin{proof}
+半径の最大の球を $B_{i_1}$ とし，それと交わらない球のうち半径最大のものを $B_{i_2}$，以下同様に（$B_{i_1},\dots,B_{i_j}$ のどれとも交わらない球がなくなるまで）選ぶ．選ばれなかった球 $B$ は，選ばれた球のうち最初に交わる $B_{i_j}$ をもち，選び方から $B$ の半径は $B_{i_j}$ の半径 $r$ 以下なので $B\subset B(x_{i_j},3r)$．測度の評価は補題~\ref{lem:08-linear}（$\lambda(3B)=3^n\lambda(B)$）．
+\end{proof}
+
+\begin{definition}[Hardy--Littlewood の極大関数]
+$f\in L^1_{\mathrm{loc}}(\R^n)$ について
+\[
+Mf(x)\defeq\sup_{r>0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f(y)|\,\dd y .
+\]
+\end{definition}
+
+\begin{theorem}[極大不等式]\label{thm:08-maximal}
+$f\in L^1(\R^n)$ ならば，任意の $t>0$ について
+\[
+\lambda(\{x\st Mf(x)>t\})\le\frac{3^n}t\norm f_1 .
+\]
+\end{theorem}
+\begin{proof}
+$E_t=\{Mf>t\}$ は開集合である：$Mf(x)>t$ ならば $\int_{B(x,r)}|f|>t\lambda(B(x,r))$ となる $r$ があり，$r'>r$ を十分 $r$ に近くとれば $\int_{B(x,r)}|f|>t\lambda(B(x,r'))$ が成り立ち，$|x'-x|<r'-r$ ならば $B(x',r')\supset B(x,r)$ から $Mf(x')>t$．
+コンパクト集合 $K\subset E_t$ をとる．各 $x\in K$ について $\int_{B_x}|f|>t\lambda(B_x)$ となる球 $B_x=B(x,r_x)$ をとり，有限個で $K$ を覆う．Vitali の被覆補題で互いに素な部分族 $B_{x_j}$ を選ぶと
+\[
+\lambda(K)\le3^n\sum_j\lambda(B_{x_j})<\frac{3^n}t\sum_j\int_{B_{x_j}}|f|\le\frac{3^n}t\norm f_1 .
+\]
+内正則性（定理~\ref{thm:08-lebesgue}）により $K$ について上限をとる．
+\end{proof}
+
+\begin{theorem}[Lebesgue の微分定理]\label{thm:08-lebesgue-diff}
+$f\in L^1_{\mathrm{loc}}(\R^n)$ ならば，a.e. $x$ について
+\[
+\lim_{r\to0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,\dd y=0,
+\]
+特に $\displaystyle\lim_{r\to0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}f(y)\,\dd y=f(x)$ である．このような $x$ を $f$ の \textbf{Lebesgue 点}という．
+\end{theorem}
+\begin{proof}
+主張は局所的なので，$f$ に $\1_{B(0,R)}$ を掛けて $f\in L^1$ としてよい（$|x|<R-1$ の点で結論は変わらない）．
+\[
+\Omega f(x)\defeq\limsup_{r\to0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,\dd y
+\]
+とおく．$g\in C_c(\R^n)$ については連続性から $\Omega g\equiv0$．$f=(f-g)+g$ について
+\[
+\Omega f(x)\le\Omega(f-g)(x)+\Omega g(x)\le M(f-g)(x)+|f(x)-g(x)| .
+\]
+したがって $t>0$ について $\{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$ であり，定理~\ref{thm:08-maximal} と Chebyshev の不等式から，右辺の測度は $\le(3^n+1)\norm{f-g}_1/t$．$g$ を選んでこれをいくらでも小さくできる（系~\ref{cor:08-cc-dense}）ので，$\{\Omega f>2t\}$ は Lebesgue 外測度 $0$ の集合，したがって（完備性により）零集合である．$t=1/k$ についての和をとれば $\{\Omega f>0\}$ は零集合．
+\end{proof}
+
+\begin{corollary}[密度定理]\label{cor:08-density}
+Lebesgue 可測集合 $E$ について，a.e. $x\in E$ で $\lambda(E\cap B(x,r))/\lambda(B(x,r))\to1$，a.e. $x\notin E$ で $\to0$．
+\end{corollary}
+\begin{proof}
+$f=\1_E$ に定理~\ref{thm:08-lebesgue-diff}．
+\end{proof}
+
+\subsection{微積分学の基本定理}
+
+\begin{theorem}[不定積分の微分]\label{thm:08-ftc1}
+$f\in L^1([a,b])$, $F(x)=\int_a^xf(t)\,\dd t$ ならば，$F$ は a.e. $x\in(a,b)$ で微分可能で $F'(x)=f(x)$．
+\end{theorem}
+\begin{proof}
+$f$ を $[a,b]$ の外で $0$ として $\R$ 上の可積分関数とみる．$x$ が Lebesgue 点ならば，$0<|h|$ について
+\[
+\Bigl|\frac{F(x+h)-F(x)}h-f(x)\Bigr|\le\frac1{|h|}\int_{x-|h|}^{x+|h|}|f(t)-f(x)|\,\dd t\to0 .\qedhere
+\]
+\end{proof}
+
+\begin{definition}[絶対連続関数]\label{def:08-ac}
+$F\colon[a,b]\to\R$ が\textbf{絶対連続}であるとは
+\[
+\forall\varepsilon>0\ \exists\delta>0\quad\sum_{i=1}^m(b_i-a_i)<\delta\ \Longrightarrow\ \sum_{i=1}^m|F(b_i)-F(a_i)|<\varepsilon
+\]
+（$(a_i,b_i)\subset[a,b]$ は互いに素な有限個の区間）が成り立つことをいう．
+\end{definition}
+
+\begin{theorem}[絶対連続関数の微積分学の基本定理]\label{thm:08-ftc2}
+$F\colon[a,b]\to\R$ について次は同値である．
+\begin{enumerate}
+\item $F$ は絶対連続．
+\item ある $f\in L^1([a,b])$ について $F(x)=F(a)+\int_a^xf(t)\,\dd t$（$x\in[a,b]$）．
+\end{enumerate}
+このとき $F'=f$ a.e. である．
+\end{theorem}
+\begin{proof}
+(2)$\Rightarrow$(1)：互いに素な区間の和 $E=\bigcup(a_i,b_i)$ について $\sum|F(b_i)-F(a_i)|\le\int_E|f|$ で，積分の絶対連続性（演習~\ref{ex:08-s3-abs-cont}）．$F'=f$ a.e. は定理~\ref{thm:08-ftc1}．
+(1)$\Rightarrow$(2)：
+\emph{(i) 有界変動性.} $\varepsilon=1$ に対する $\delta$ をとり，$[a,b]$ を長さ $<\delta$ の $N$ 個の区間に分けると，各区間上の変動は $\le1$ なので，全変動 $V(x)\defeq\sup\sum_j|F(t_j)-F(t_{j-1})|$（$[a,x]$ の分割について上限）は $V(b)\le N<\infty$．
+\emph{(ii) $V$ と $V-F$ は単調非減少な絶対連続関数.} 単調性は $V(y)-V(x)\ge|F(y)-F(x)|$（$x<y$）から．絶対連続性：互いに素な区間 $(a_i,b_i)$, $\sum(b_i-a_i)<\delta$ について，各 $[a_i,b_i]$ の分割を合わせたものも総長 $<\delta$ なので $\sum(V(b_i)-V(a_i))\le\varepsilon$．
+\emph{(iii) 単調非減少で絶対連続な $G$ について.} $G$ は連続なので，Lebesgue--Stieltjes 測度 $\mu_G$（定理~\ref{thm:08-stieltjes}，$G$ を $[a,b]$ の外で定数に延長）について $\mu_G\ll\lambda$ を示す．$\lambda(E)=0$, $E\subset(a,b)$ とし，$\varepsilon$ に対する $\delta$ をとる．外正則性から開集合 $U\supset E$, $\lambda(U)<\delta$ がとれ，$U$ は互いに素な開区間の可算和 $\bigsqcup(c_i,d_i)$ である．有限部分和について $\sum_{i\le m}(G(d_i)-G(c_i))<\varepsilon$ なので，$G$ の連続性から $\mu_G(U)=\sum_i(G(d_i)-G(c_i))\le\varepsilon$，したがって $\mu_G(E)=0$．Radon--Nikodym の定理（定理~\ref{thm:08-radon-nikodym}）により $g\ge0$, $g\in L^1([a,b])$ で $G(x)-G(a)=\mu_G((a,x])=\int_a^xg$．
+\emph{(iv)} $F=V-(V-F)$ に (iii) を適用して差をとる．
+\end{proof}
+
+\begin{example}[Cantor 関数]
+Cantor 関数 $F$ は連続・単調非減少で $F'=0$ a.e.（Cantor 集合の補集合上で局所定数）だが $F(1)-F(0)=1\ne\int_0^1F'$．定理~\ref{thm:08-ftc2} により $F$ は絶対連続でない．
+\end{example}
+
+\begin{corollary}[部分積分]\label{cor:08-parts}
+$F,G$ が $[a,b]$ 上で絶対連続ならば $FG$ も絶対連続で
+\[
+\int_a^bF'G\,\dd x=F(b)G(b)-F(a)G(a)-\int_a^bFG'\,\dd x .
+\]
+\end{corollary}
+\begin{proof}
+$|F(y)G(y)-F(x)G(x)|\le\sup|G|\,|F(y)-F(x)|+\sup|F|\,|G(y)-G(x)|$ から $FG$ は絶対連続．a.e. で $(FG)'=F'G+FG'$ で，これは可積分（$F,G$ は有界）．定理~\ref{thm:08-ftc2} を $FG$ に適用する．
+\end{proof}
+
+\subsection*{\S\ref{sec:08-diff} の演習}
+
+\begin{exercise}\label{ex:08-s11-lipschitz}
+Lipschitz 連続な $F\colon[a,b]\to\R$ は絶対連続で，$|F'|\le L$ a.e. であることを示せ．
+\end{exercise}
+\begin{solution}
+$\delta=\varepsilon/L$．差分商は $L$ で抑えられ，a.e. 存在する $F'$ も同じ評価をもつ．
+\end{solution}
+
+\begin{exercise}\label{ex:08-s11-maximal-not-L1}
+$f=\1_{[0,1]}$ について $Mf\notin L^1(\R)$ であることを示せ（極大不等式は弱 $(1,1)$ 型であり，$L^1$ 有界ではない）．
+\end{exercise}
+\begin{solution}
+$x>1$ について 半径 $x$ の球 $(0,2x)$ は $[0,1]$ を含むので $Mf(x)\ge\frac1{2x}$．$\int_1^\infty\frac{\dd x}{2x}=\infty$．
+\end{solution}

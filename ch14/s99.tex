@@ -1,0 +1,64 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{方程式の型と物理.}
+楕円型方程式は時間を含まない平衡（静電場，定常状態，束縛状態の固有値問題）を記述し，境界値問題として適切である．放物型方程式（熱・拡散）は不可逆な過程を記述し，時間の向きが本質的で（逆向きは不適切），伝播速度は無限大である．双曲型方程式は波動と因果性を記述し，有限伝播速度をもつ．相対論の基本方程式（Maxwell，Klein--Gordon，Dirac，Einstein）がすべて双曲型であることは，因果律（ch41）の数学的な表現である．熱方程式の無限伝播速度は，それが非相対論的な近似（微視的な衝突の拡散極限，ch53）であることの現れである．
+
+\textbf{Schrödinger 方程式.}
+$\ii\partial_t\psi=-\Delta\psi$ は熱方程式に形が似ているが，生成子 $\ii\Delta$ は反自己共役であり，解はユニタリー群 $e^{\ii t\Delta}$（ch12 定理~\ref{thm:12-stone}）で与えられる．時間反転について対称で（不可逆性はない），平滑化もしないが，伝播速度は無限大である（非相対論的）．
+
+\textbf{弱解の物理的意味.}
+衝撃波（非線形双曲型方程式の不連続解）や，角をもつ導体の静電場のように，物理的に意味のある解は滑らかとは限らない．弱解は「保存則を積分形で満たす」解であり，物理の保存則の本来の形に近い．他方，準線形方程式の弱解は一意とは限らず，エントロピー条件など追加の物理的条件が必要になる．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例と未解決問題]\label{rem:14-counter}
+\begin{enumerate}
+\item \emph{Hadamard の例（楕円型方程式の Cauchy 問題は不適切）}：$u_k(x,y)=k^{-1}e^{-\sqrt k}\cos(kx)\sinh(ky)$ は $\Delta u_k=0$, $u_k(x,0)=0$, $\partial_yu_k(x,0)=e^{-\sqrt k}\cos(kx)$ を満たす．データは $k\to\infty$ ですべての導関数とともに一様に $0$ に収束するが，$y>0$ では $u_k$ は発散する（演習~\ref{ex:14-hadamard}）．
+\item \emph{逆向きの熱方程式}は不適切（\S\ref{sec:14-3} の注意）．
+\item \emph{Navier--Stokes 方程式}：$\R^3$ 上の非圧縮 Navier--Stokes 方程式の滑らかな初期値に対する大域的な滑らかな解の存在は未解決である．\LOpen（局所存在は本章と同種の方法で示される．）
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}[Weyl の補題]\label{ex:14-weyl}
+$u\in L^1_{\mathrm{loc}}(\R^n)$ が超関数の意味で $\Delta u=0$ を満たせば，$u$ は（a.e.\ で等しい）$C^\infty$ 関数であることを示せ．ヒント：$u_\varepsilon=\rho_\varepsilon*u$ は滑らかな調和関数で，球面平均の性質 $u_\varepsilon=u_\varepsilon*\rho_\delta$（$\rho$ は回転対称）をもつ．
+\end{exercise}
+\begin{solution}
+滑らかな調和関数 $v$ について $\frac{\dd}{\dd r}$（$v$ の半径 $r$ の球面平均）$=$（$\Delta v$ の球内の積分）$/|\partial B_r|=0$（ch03 の発散定理，$C^\infty$ の場合）なので球面平均は $v(x)$ に等しく，回転対称な $\rho_\delta$ について $v*\rho_\delta=v$．$v=u_\varepsilon$ として $u_\varepsilon=u_\varepsilon*\rho_\delta=u*\rho_\delta*\rho_\varepsilon$．$\varepsilon\to0$ で左辺 $\to u$，右辺 $\to u*\rho_\delta$（$L^1_{\mathrm{loc}}$）なので $u=u*\rho_\delta\in C^\infty$．
+\end{solution}
+
+\begin{exercise}\label{ex:14-hadamard}
+注意~\ref{rem:14-counter}(1) の Hadamard の例を確かめ，Laplace 方程式の Cauchy 問題が初期データに連続に依存しないことを説明せよ．
+\end{exercise}
+\begin{solution}
+$\partial_x^2+\partial_y^2$ を $\cos(kx)\sinh(ky)$ に作用させると $(-k^2+k^2)=0$．$|\partial_x^m\partial_yu_k(x,0)|\le k^me^{-\sqrt k}\to0$．$y>0$ で $|u_k(0,y)|\ge k^{-1}e^{-\sqrt k}\frac{e^{ky}}4\to\infty$．
+\end{solution}
+
+\begin{exercise}
+$f\in L^1\cap L^2(\R^n)$ について $\norm{e^{t\Delta}f}_\infty\le(4\pi t)^{-n/2}\norm f_1$ を示し，$\int e^{t\Delta}f=\int f$（質量保存）を確かめよ．
+\end{exercise}
+\begin{solution}
+$|p_t*f|\le\sup p_t\norm f_1$，$\int p_t*f=\int p_t\int f$（Fubini）．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M16}（主）：弱解と Lax--Milgram の定理，Dirichlet 問題，差分商による内部正則性，Rellich の定理（系~\ref{cor:14-dirichlet-laplacian} の後半で引用），波動方程式のエネルギー法，半群と Hille--Yosida の定理．
+\item \cite{M32}：熱方程式・波動方程式の古典解と Fourier 法，d'Alembert の公式．
+\item \cite{M15}：Fourier 乗法作用素による波動方程式の解法，Hadamard の例．
+\item \cite{M12}, \cite{Q13}：作用素半群・Hille--Yosida の定理と，Schrödinger 作用素への応用（Kato の仕事の概観）．
+\item \cite{R22}：一階対称双曲型系と波動方程式の位置づけ（Lorentz 多様体上への一般化，ch43 への橋渡し）．
+\item \cite{R12}：対称双曲型系の適切性と Einstein 方程式への応用の概観．\cite{R26}：準線形二階双曲型方程式の局所存在定理（原論文）．
+\item 対称双曲型系の $L^2$ 適切性（定理~\ref{thm:14-friedrichs-hyperbolic}）の証明は，Friedrichs の補題と Lumer--Phillips の定理を組み合わせて本書で整理したものである．設計図で \RLabel{要文献} としていたこの定理は本文で証明された．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 依存関係：ch02（指数関数），ch09（Riesz の表現定理，コンパクト作用素のスペクトル定理），ch11（Banach 空間値の微積分），ch12（Friedrichs 拡張，自己共役作用素，Stone の定理），ch13（Sobolev 空間，軟化子，Fourier 変換，熱核，埋め込み定理）．
+\item 一般の発散定理（ch18）は本文の証明では用いず，有限伝播速度の証明はコンパクト台の関数の部分積分のみで行った（演習の解で滑らかな関数に対して用いるのみ）．
+\item 執筆基準（2026-12-11 第 2 版）：Sobolev 空間・弱解・Lax--Milgram の仮定・半群を数式で定義し，第 2 版で追加した弱最大値原理と Dirichlet 問題の一意性・Duhamel の公式・Neumann 問題の弱解を含め，引用・未解決と明記したもの以外はすべて完全に証明した．
+\item Rellich の定理は ch13 定理~\ref{thm:13-rellich} で証明済み．準線形系と時間依存係数の結果は \RLabel{引用}（参考事項で，証明には用いない），Navier--Stokes の大域正則性は \LOpen．他はすべて本文で完全に証明した．
+\end{itemize}

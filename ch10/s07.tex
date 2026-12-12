@@ -1,0 +1,51 @@
+\section{Brown 運動と Wiener 測度}\label{sec:10-7}
+
+\begin{definition}
+確率過程 $(B_t)_{t\ge0}$ が（標準）\textbf{Brown 運動}であるとは，$B_0=0$，増分 $B_{t_1}-B_{t_0},\dots,B_{t_n}-B_{t_{n-1}}$（$t_0<\cdots<t_n$）が独立で $B_t-B_s\sim N(0,t-s)$，かつ a.s. すべての道 $t\mapsto B_t$ が連続であることをいう．$C([0,\infty))$ 上の $B$ の分布を \textbf{Wiener 測度}という．
+\end{definition}
+
+\begin{theorem}[Brown 運動の存在（Lévy--Ciesielski の構成）]\label{thm:10-bm}
+Brown 運動は存在する．
+\end{theorem}
+\begin{proof}
+\emph{(i) Haar 系.} $h_0=1$ とし，$n\ge0$, $0\le k<2^n$ について $h_{n,k}$ を $[k2^{-n},(k+\frac12)2^{-n})$ 上 $2^{n/2}$，$[(k+\frac12)2^{-n},(k+1)2^{-n})$ 上 $-2^{n/2}$，それ以外で $0$ とする．これは $L^2[0,1]$ の正規直交系であり，完全である：その張る空間は（$n$ の帰納法で）すべての二進区間 $[k2^{-n},(k+1)2^{-n})$ の指示関数を含み，二進区間上の階段関数は連続関数を一様に近似するので $L^2[0,1]$ で稠密（ch08 の $C[0,1]$ の稠密性と ch09 の完全正規直交系の判定）．$S_0(t)=t$, $S_{n,k}(t)=\int_0^th_{n,k}$ とおくと，$S_{n,k}$ は台が $[k2^{-n},(k+1)2^{-n}]$ で高さ $2^{-n/2-1}$ の山形の関数であり，同じ $n$ の $S_{n,k}$ の台は内部で交わらない．
+\emph{(ii) 一様収束.} 独立な標準正規変数 $Z_0,Z_{n,k}$（系~\ref{cor:10-iid}）をとり，$X_N(t)=Z_0t+\sum_{n<N}\sum_kZ_{n,k}S_{n,k}(t)$ とおく．$x\ge1$ で $P(|Z|>x)\le\frac{2}{\sqrt{2\pi}}\int_x^\infty\frac uxe^{-u^2/2}\dd u\le e^{-x^2/2}$ なので，$M_n=\max_k|Z_{n,k}|$ について $P(M_n>2\sqrt n)\le2^ne^{-2n}$ は総和可能で，Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）から a.s. 十分大きい $n$ で $M_n\le2\sqrt n$．台が交わらないので $\sup_t|\sum_kZ_{n,k}S_{n,k}(t)|\le M_n2^{-n/2-1}\le\sqrt n\,2^{-n/2}$ となり，$X_N$ は a.s. $[0,1]$ 上一様収束し，極限 $B_t$ は連続である（零集合上では $B\equiv0$ と定める）．
+\emph{(iii) 分布.} $t$ を固定すると，$X_N(t)$ の各項は直交するので $E(X_N(t)-X_M(t))^2=\sum_{M\le n<N}\sum_kS_{n,k}(t)^2$，ここで $S_{n,k}(t)=\ip{h_{n,k}}{\1_{[0,t]}}$．Parseval の等式から $\sum S(t)^2=\|\1_{[0,t]}\|^2=t<\infty$ なので $X_N(t)$ は $L^2$ でも収束し，極限は a.s. 極限 $B_t$ に等しい．同様に $E[B_sB_t]=\sum\ip h{\1_{[0,s]}}\ip h{\1_{[0,t]}}=\ip{\1_{[0,s]}}{\1_{[0,t]}}=\min(s,t)$．
+$(X_N(t_1),\dots,X_N(t_m))$ は独立な正規変数の一次結合なので Gauss ベクトルで，特性関数 $\exp(-\frac12\theta^{\mathsf T}C_N\theta)$ は $L^2$ 収束により $(B_{t_j})$ の特性関数に収束し，極限は $\exp(-\frac12\theta^{\mathsf T}C\theta)$，$C_{ij}=\min(t_i,t_j)$．よって $(B_{t_1},\dots,B_{t_m})$ は共分散 $C$ の Gauss ベクトルである．$0=t_0<t_1<\dots<t_m$ について増分 $B_{t_j}-B_{t_{j-1}}$ の共分散は $\delta_{ij}(t_j-t_{j-1})$ となるので，特性関数が積に分解して増分は独立で $N(0,t_j-t_{j-1})$ に従う．
+\emph{(iv) $[0,\infty)$ への延長.} 独立な $[0,1]$ 上の Brown 運動 $B^{(0)},B^{(1)},\dots$ をとり，$B_t=\sum_{j<\lfloor t\rfloor}B^{(j)}_1+B^{(\lfloor t\rfloor)}_{t-\lfloor t\rfloor}$ とおけば，連続性と増分の独立性・正規性は各区間での性質と独立性から従う．
+\end{proof}
+
+\begin{proposition}[Paley--Wiener--Zygmund]\label{prop:10-nowhere-diff}
+Brown 運動の道は a.s. いたるところ微分不可能である．正確には，ある $s\in[0,1]$ で微分可能な道の集合は零集合に含まれる．
+\end{proposition}
+\begin{proof}
+道が $s\in[0,1]$ で微分可能ならば，$M$ と $\delta>0$ があって $|t-s|\le\delta$ で $|B_t-B_s|\le M|t-s|$．$n\ge4/\delta$ について $k=\lfloor ns\rfloor$ とおくと，$j=k+1,k+2,k+3$ に対し $j/n$, $(j-1)/n$ は $s$ から $4/n$ 以内にあるので $|B_{j/n}-B_{(j-1)/n}|\le8M/n$．したがって，この道は事象
+$A_{M,n}=\bigcup_{k=0}^{n}\bigcap_{j=k+1}^{k+3}\{|B_{j/n}-B_{(j-1)/n}|\le8M/n\}$
+に，ある $M,n_0\in\N$ とすべての $n\ge n_0$ について属する．増分の独立性と $B_{j/n}-B_{(j-1)/n}\sim N(0,1/n)$ から
+$P(A_{M,n})\le(n+1)\Bigl(P\bigl(|Z|\le8M/\sqrt n\bigr)\Bigr)^3\le(n+1)\Bigl(\frac{16M}{\sqrt{2\pi n}}\Bigr)^3\to0$．
+よって $P(\bigcap_{n\ge n_0}A_{M,n})=0$ で，可算個の $M,n_0$ について和をとっても零集合である．
+\end{proof}
+
+\begin{remark}
+有限次元分布 $N(0,(\min(t_i,t_j))_{ij})$ の整合性から，Kolmogorov の拡張定理で $\R^{[0,\infty)}$ 上の過程は直ちに得られるが，\S\ref{sec:10-2} の注意のとおり道の連続性はそこからは出ない．上の構成は，Haar 系の完全性（Hilbert 空間の構造）と Gauss 変数の裾の評価（確率論）の組み合わせで連続性を得ている．
+\end{remark}
+
+\begin{proposition}[二次変動]\label{prop:10-qv}$[0,t]$ の分割 $\Pi_n$ の幅が $0$ に収束するとき $\sum_{\Pi_n}(B_{t_{k+1}}-B_{t_k})^2\to t$（$L^2$ 収束）．
+\end{proposition}
+\begin{proof}
+$\Delta_k=B_{t_{k+1}}-B_{t_k}$ は独立で $E\Delta_k^2=\delta_k\defeq t_{k+1}-t_k$, $\mathrm{Var}(\Delta_k^2)=2\delta_k^2$．よって $E(\sum\Delta_k^2-t)^2=\sum2\delta_k^2\le2t\max\delta_k\to0$．
+\end{proof}
+
+\begin{physics}
+\textbf{Brown 運動の道は微分できない.}
+命題~\ref{prop:10-qv} は「$\dd B^2=\dd t$」と略記されることがある．道が $C^1$ ならば二次変動は $0$ なので，Brown 運動の道は（ほとんど確実に）区分的 $C^1$ でない．経路積分の「$\exp(-\frac12\int\dot x^2\dd t)\mathcal Dx$」という形式的な表示で，$\dot x$ も $\mathcal Dx$（無限次元の Lebesgue 測度，存在しない：演習~\ref{ex:10-no-lebesgue}）も単独では意味をもたないが，両者の組み合わせが Wiener 測度として意味をもつ．これが Feynman--Kac 公式（ch58）で虚時間の経路積分が厳密に定義される理由であり，実時間の経路積分にはこのような測度が存在しない（ch64）．
+\end{physics}
+
+\subsection*{\S\ref{sec:10-7} の演習}
+
+\begin{exercise}\label{ex:10-s7-inversion}
+Brown 運動について $E[B_sB_t]=\min(s,t)$ を示し，$W_t=tB_{1/t}$ ($t>0$), $W_0=0$ の有限次元分布が Brown 運動と同じであることを示せ．また $cB_{t/c^2}$（$c>0$）も同じ有限次元分布をもつこと（スケール不変性）を示せ．
+\end{exercise}
+\begin{solution}
+$s<t$ なら $E[B_sB_t]=E[B_s^2]+E[B_s(B_t-B_s)]=s$．$E[W_sW_t]=st\min(1/s,1/t)=\min(s,t)$，$E[cB_{s/c^2}cB_{t/c^2}]=\min(s,t)$ で，中心化 Gauss 過程の有限次元分布は共分散で決まる．
+\end{solution}

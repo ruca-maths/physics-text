@@ -1,0 +1,47 @@
+\section{完全系列と分裂・加法圏}\label{sec:07-7}
+
+\begin{definition}
+加群（あるいは群）の準同型の列 $\cdots\to M_{i-1}\xrightarrow{f_{i-1}}M_i\xrightarrow{f_i}M_{i+1}\to\cdots$ が $M_i$ で\textbf{完全}であるとは $\im f_{i-1}=\ker f_i$ となることをいう．$0\to A\xrightarrow fB\xrightarrow gC\to0$ が完全なとき\textbf{短完全系列}という（$f$ 単射，$g$ 全射，$\im f=\ker g$）．
+\end{definition}
+
+\begin{proposition}[分裂補題]\label{prop:07-splitting}$R$ 加群の短完全系列 $0\to A\xrightarrow fB\xrightarrow gC\to0$ について次は同値である：(a) $r\circ f=\mathrm{id}_A$ となる $r\colon B\to A$ がある；(b) $g\circ s=\mathrm{id}_C$ となる $s\colon C\to B$ がある；(c) 同型 $B\cong A\oplus C$ で $f$ が第 1 成分の包含，$g$ が第 2 成分への射影に対応するものがある．
+$R=\K$（線形空間）ならば短完全系列は常に分裂する．
+\end{proposition}
+\begin{proof}
+(a)$\Rightarrow$(c)：$b\mapsto(r(b),g(b))$ が同型（単射：$r(b)=0$, $g(b)=0$ なら $b=f(a)$ で $a=rf(a)=0$．全射：$(a,c)$ に対し $g(b_0)=c$ をとり $b=b_0+f(a-r(b_0))$）．(b)$\Rightarrow$(c)：$(a,c)\mapsto f(a)+s(c)$ が同型（同様）．(c)$\Rightarrow$(a)(b) は明らか．
+線形空間の場合：$C$ の基底 $(c_\alpha)$ をとり（定理~\ref{thm:07-basis}），$g(b_\alpha)=c_\alpha$ となる $b_\alpha$ を選んで $s(c_\alpha)=b_\alpha$ と線形に延長する．
+\end{proof}
+
+\begin{example}
+$\Z$ 加群の短完全系列 $0\to\Z\xrightarrow{2}\Z\to\Z/2\to0$ は分裂しない（$\Z/2\to\Z$ の準同型は $0$ のみ）．分裂しない拡大は，ホモロジー代数（$\mathrm{Ext}$ 関手，ch19）や，射影表現と中心拡大（ch56, ch61 のスピン，ch23）の言葉で分類される．
+\end{example}
+
+\begin{definition}[加法圏]
+圏 $\mathcal A$ が\textbf{加法圏}であるとは，各 $\mathcal A(X,Y)$ が可換群で合成が双線形であり，零対象と任意の有限個の対象の直和（積かつ余積である対象）をもつことをいう．$\cat{Ab}$, $R$ 加群の圏, $\cat{Vect}_\K$, $\cat{Hilb}$（有界線形写像）は加法圏である．核と余核をもち，像と余像が一致するものを\textbf{アーベル圏}という（$\cat{Hilb}$ はアーベル圏ではない：単射で稠密な像をもつ非全射の写像は，圏論的に単射かつ全射だが同型でない）．
+\end{definition}
+
+\subsection*{\S\ref{sec:07-7} の演習}
+
+\begin{exercise}\label{ex:07-s7-split-Z}
+$0\to\Z\xrightarrow{2}\Z\to\Z/2\to0$ が分裂しないことを示せ．
+\end{exercise}
+\begin{solution}
+$\Z/2\to\Z$ の準同型は $0$ のみ（$2x=0\Rightarrow x=0$）なので (b) が成り立たない．
+\end{solution}
+
+
+\begin{lemma}[五項補題]\label{lem:07-five}
+$R$ 加群の可換図式で行が完全なもの
+\[
+\begin{tikzcd}
+A_1\arrow[r]\arrow[d,"f_1"]&A_2\arrow[r]\arrow[d,"f_2"]&A_3\arrow[r]\arrow[d,"f_3"]&A_4\arrow[r]\arrow[d,"f_4"]&A_5\arrow[d,"f_5"]\\
+B_1\arrow[r]&B_2\arrow[r]&B_3\arrow[r]&B_4\arrow[r]&B_5
+\end{tikzcd}
+\]
+において，$f_1,f_2,f_4,f_5$ が同型ならば $f_3$ も同型である．
+\end{lemma}
+\begin{proof}
+上段の写像を $\alpha_i\colon A_i\to A_{i+1}$，下段を $\beta_i$ とする．
+\emph{単射.} $f_3(a_3)=0$ とする．$f_4\alpha_3(a_3)=\beta_3f_3(a_3)=0$ で $f_4$ 単射から $\alpha_3(a_3)=0$，完全性から $a_3=\alpha_2(a_2)$．$\beta_2f_2(a_2)=f_3(a_3)=0$ なので $f_2(a_2)=\beta_1(b_1)$，$f_1$ 全射から $b_1=f_1(a_1)$．$f_2(\alpha_1(a_1))=\beta_1f_1(a_1)=f_2(a_2)$ で $f_2$ 単射から $a_2=\alpha_1(a_1)$，$a_3=\alpha_2\alpha_1(a_1)=0$．
+\emph{全射.} $b_3\in B_3$ について $\beta_3(b_3)=f_4(a_4)$ となる $a_4$ がある．$f_5\alpha_4(a_4)=\beta_4\beta_3(b_3)=0$ で $f_5$ 単射から $\alpha_4(a_4)=0$，$a_4=\alpha_3(a_3)$．$\beta_3(b_3-f_3(a_3))=0$ なので $b_3-f_3(a_3)=\beta_2(b_2)$，$b_2=f_2(a_2)$．$f_3(a_3+\alpha_2(a_2))=f_3(a_3)+\beta_2f_2(a_2)=b_3$．
+\end{proof}

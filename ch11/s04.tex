@@ -1,0 +1,38 @@
+\section{流れと線形系}\label{sec:11-4}
+
+\begin{definition}[流れ]
+開集合 $U\subset\R^n$ 上の局所 Lipschitz なベクトル場 $F$ について，自励系 $x'=F(x)$ の最大解を $t\mapsto\varphi_t(x)$（$\varphi_0(x)=x$）と書き，その定義域を $\mathcal D=\{(t,x)\mid t\in(T_-(x),T_+(x))\}$ とする．$\varphi$ を $F$ の\textbf{流れ}という．$\mathcal D=\R\times U$ のとき $F$ は\textbf{完備}であるという．
+\end{definition}
+
+\begin{theorem}[流れの基本性質]\label{thm:11-flow}$\mathcal D$ は開集合で，$\varphi$ は $\mathcal D$ 上連続（$F\in C^k$ なら $C^k$）．$(s,x)\in\mathcal D$, $(t,\varphi_s(x))\in\mathcal D$ ならば $(t+s,x)\in\mathcal D$ で $\varphi_{t+s}(x)=\varphi_t(\varphi_s(x))$（\textbf{群の性質}）．特に $F$ が完備ならば $t\mapsto\varphi_t$ は $\R$ から $U$ の同相写像（$C^k$ 微分同相）の群への準同型である．$F$ がコンパクト台をもてば完備である．
+\end{theorem}
+\begin{proof}
+開性と滑らかさは定理~\ref{thm:11-smooth-dependence}．群の性質：$t\mapsto\varphi_{t+s}(x)$ と $t\mapsto\varphi_t(\varphi_s(x))$ はともに初期値 $\varphi_s(x)$ の解なので一意性．$\varphi_{-t}$ が逆写像．コンパクト台なら $F$ は有界（線形増大）なので系~\ref{cor:11-global}．
+\end{proof}
+
+\begin{theorem}[線形系]\label{thm:11-linear}(1) $A\in M_n(\K)$ について $x'=Ax$, $x(0)=x_0$ の解は $x(t)=e^{tA}x_0$（ch02 定理~\ref{thm:02-exp}）．
+(2)（Duhamel の公式）$x'=Ax+g(t)$ の解は $x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}g(s)\,\dd s$．
+(3)（Liouville）連続な $A(t)$ について $X'=A(t)X$, $X(t_0)=I$ の解（\textbf{基本行列}）は可逆で，$\det X(t)=\exp\int_{t_0}^t\tr A(s)\,\dd s$．
+\end{theorem}
+\begin{proof}
+(1) ch02 定理~\ref{thm:02-exp}(3) と一意性．(2) 右辺を微分する（積分記号下の微分，ch03 定理~\ref{thm:03-leibniz}）．(3) $X(t+h)=(I+hA(t)+o(h))X(t)$ と $\det(I+hB)=1+h\tr B+O(h^2)$（行列式の多重線形性による展開）から $\frac{\dd}{\dd t}\det X=\tr A(t)\det X$．
+\end{proof}
+
+\begin{proposition}[指数関数の評価]\label{prop:11-exp-bound}$A$ のすべての固有値の実部が $<-\alpha$ ならば，定数 $C$ があって $\norm{e^{tA}}\le Ce^{-\alpha t}$ ($t\ge0$)．
+\end{proposition}
+\begin{proof}
+Jordan 標準形（ch02 定理~\ref{thm:02-jordan}）$A=P(D+N)P^{-1}$ について $e^{tA}=Pe^{tD}e^{tN}P^{-1}$, $e^{tN}$ は $t$ の多項式．$e^{t\lambda}t^k\le C_ke^{-\alpha t}$（$\Re\lambda<-\alpha$）．
+\end{proof}
+
+\begin{proposition}[平面線形系の分類]\label{prop:11-planar}
+$A\in M_2(\R)$, $\det A\ne0$ とし，$x'=Ax$ の原点の振る舞いを考える．
+\begin{enumerate}
+\item $\det A<0$ ならば固有値は異符号の実数で，原点は\textbf{鞍点}（不安定）．
+\item $\det A>0$, $\tr A<0$ ならば固有値の実部は負で，原点は漸近安定（$(\tr A)^2\ge4\det A$ なら\textbf{結節点}，$<$ なら\textbf{渦状点}）．
+\item $\det A>0$, $\tr A>0$ ならば固有値の実部は正で不安定．
+\item $\det A>0$, $\tr A=0$ ならば固有値は $\pm\ii\omega$（$\omega=\sqrt{\det A}$）で，すべての解は周期 $2\pi/\omega$ の周期解（\textbf{渦心点}）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+固有値 $\lambda_{1,2}$ は $\lambda^2-(\tr A)\lambda+\det A=0$ の根で，$\lambda_1\lambda_2=\det A$, $\lambda_1+\lambda_2=\tr A$．(1) 実根で積が負．(2)(3) 実根なら同符号で和の符号，複素根なら実部 $\tr A/2$．命題~\ref{prop:11-exp-bound} と定理~\ref{thm:11-instability}（線形の場合）．(4) $A^2=(\tr A)A-(\det A)I=-\omega^2I$ から $e^{tA}=\cos(\omega t)I+\omega^{-1}\sin(\omega t)A$（演習~\ref{ex:11-rotation} と同じ計算）で周期 $2\pi/\omega$．
+\end{proof}

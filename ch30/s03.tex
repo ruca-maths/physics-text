@@ -1,0 +1,73 @@
+\section{超関数の積：Hörmander の判定条件}\label{sec:30-3}
+
+\begin{definition}
+$u,v\in\mathcal D'(X)$ が\textbf{Hörmander の条件}を満たすとは
+\[
+\operatorname{WF}(u)\oplus\operatorname{WF}(v)\defeq\{(x,\xi+\eta)\st(x,\xi)\in\operatorname{WF}(u),\ (x,\eta)\in\operatorname{WF}(v)\}
+\]
+が零切断 $\{(x,0)\}$ と交わらないこと，すなわち $(x,\xi)\in\operatorname{WF}(u)$ かつ $(x,-\xi)\in\operatorname{WF}(v)$ となる点がないことをいう．
+\end{definition}
+
+\subsection{コンパクト台の場合の積}
+
+\begin{lemma}\label{lem:30-convolution-bound}
+閉錐 $\Gamma_u,\Gamma_v$（$\R^n\setminus0$ の中で閉）が $\Gamma_u\cap(-\Gamma_v)=\emptyset$ を満たし，$U,V\in\mathcal E'(\R^n)$ の Fourier 変換がそれぞれ $\Gamma_u$, $\Gamma_v$ の外で急減少であるとする（\textbf{条件 (H)}）．このとき
+\[
+\widehat W(\xi)\defeq(2\pi)^{-n/2}\int\widehat U(\xi-\eta)\widehat V(\eta)\,\dd\eta
+\]
+は各 $\xi$ で絶対収束し，$|\widehat W(\xi)|\le C\langle\xi\rangle^{M'}$，$\widehat W$ は連続．さらに $\widehat W$ は閉錐 $\Gamma_u\cup\Gamma_v\cup(\Gamma_u+\Gamma_v)$ の外の任意の閉錐で急減少である（$\Gamma_u+\Gamma_v\defeq\{\xi+\eta\st\xi\in\Gamma_u,\ \eta\in\Gamma_v\}$）．
+\end{lemma}
+\begin{proof}
+$|\widehat U|,|\widehat V|\le C\langle\cdot\rangle^M$ とする．$\Gamma_u\cap(-\Gamma_v)=\emptyset$ と単位球面のコンパクト性から，$c>0$ があって $\zeta\in\Gamma_u$, $\eta\in\Gamma_v$ ならば $|\zeta+\eta|\ge c(|\zeta|+|\eta|)$．
+\emph{収束.} $\eta$ の領域を分ける．(a) $\xi-\eta\in\Gamma_u$, $\eta\in\Gamma_v$：$|\xi|\ge c|\eta|$ なので $|\eta|\le|\xi|/c$ の有界領域で，被積分関数は $C\langle\xi\rangle^{2M}$ 以下．(b) $\eta\notin\Gamma_v$：$|\widehat V(\eta)|\le C_N\langle\eta\rangle^{-N}$，$|\widehat U(\xi-\eta)|\le C\langle\xi\rangle^M\langle\eta\rangle^M$（Peetre）．(c) $\xi-\eta\notin\Gamma_u$：(b) と対称．いずれも $C\langle\xi\rangle^{M'}$ で抑えられる．連続性は優収束定理．
+\emph{急減少.} $\Gamma$ を $\Gamma_u\cup\Gamma_v\cup(\Gamma_u+\Gamma_v)$ と交わらない閉錐とすると，$\varepsilon>0$ があって，$\xi\in\Gamma$ に対し $|\zeta|\le\varepsilon|\xi|$ ならば $\xi-\zeta\notin\Gamma_u\cup\Gamma_v$．また (a) の領域は $\xi\in\Gamma_u+\Gamma_v$ を意味するので空．(b) の領域で $|\eta|\ge\varepsilon|\xi|$ ならば $|\widehat V(\eta)|\le C_N\langle\eta\rangle^{-N}\le C_N'\langle\xi\rangle^{-N/2}\langle\eta\rangle^{-N/2}$，$|\eta|<\varepsilon|\xi|$ ならば $\xi-\eta\notin\Gamma_u$ で $|\widehat U(\xi-\eta)|\le C_N\langle\xi-\eta\rangle^{-N}\le C_N'\langle\xi\rangle^{-N}$ かつ $|\widehat V(\eta)|\le C_N\langle\eta\rangle^{-N}$．(c) も対称に扱う．よって $|\widehat W(\xi)|\le C_N\langle\xi\rangle^{-N'}$（$N'$ は任意）．
+\end{proof}
+
+条件 (H) の下で $U\cdot V\defeq\mathcal F^{-1}\widehat W\in\mathcal S'$ と定める．$U,V$ が滑らかならば，これは通常の積に一致する（積の Fourier 変換は $(2\pi)^{-n/2}$ 倍の畳み込み）．
+
+\begin{lemma}\label{lem:30-product-algebra}
+条件 (H) の下で，$a\in C_c^\infty$ について $(aU)\cdot V=a(U\cdot V)=U\cdot(aV)$（$aU,aV$ も（錐をわずかに広げて）条件 (H) を満たす）．特に $\operatorname{supp}(U\cdot V)\subset\operatorname{supp}U\cap\operatorname{supp}V$．
+\end{lemma}
+\begin{proof}
+$aU$ が条件 (H) を満たすことは補題~\ref{lem:30-localization}（$\Gamma_u$ を少し広げた閉錐で）．Fourier 変換で $(aU)\cdot V$ は $(2\pi)^{-n}\int\!\!\int\hat a(\zeta)\widehat U(\xi-\eta-\zeta)\widehat V(\eta)\dd\zeta\dd\eta$，$a(U\cdot V)$ は同じ式で積分の順序を入れ替えたもの．補題~\ref{lem:30-convolution-bound} の評価 $\int|\widehat U(\theta-\eta)||\widehat V(\eta)|\dd\eta\le C\langle\theta\rangle^{M'}$ と $\hat a$ の急減少性から二重積分は絶対収束し，Fubini の定理により一致する．台：$a=1$ が $\operatorname{supp}U$ の近傍で成り立てば $U\cdot V=(aU)\cdot V=a(U\cdot V)$ なので $\operatorname{supp}(U\cdot V)\subset\operatorname{supp}a$．
+\end{proof}
+
+\subsection{積定理}
+
+\begin{theorem}[Hörmander の積定理]\label{thm:30-product}
+$u,v\in\mathcal D'(X)$ が Hörmander の条件を満たすならば，次の性質をもつ $uv\in\mathcal D'(X)$ がただ一つ存在する：各点 $x_0$ の近傍 $W$ と $\varphi\in C_c^\infty(X)$（$W$ 上で $\varphi=1$）で $\varphi u,\varphi v$ が条件 (H) を満たすものについて，$W$ 上で $uv=(\varphi u)\cdot(\varphi v)$．さらに
+\[
+\operatorname{WF}(uv)\subset\operatorname{WF}(u)\cup\operatorname{WF}(v)\cup\bigl(\operatorname{WF}(u)\oplus\operatorname{WF}(v)\bigr),
+\]
+$u,v$ が滑らかならば $uv$ は通常の積である．
+\end{theorem}
+\begin{proof}
+\emph{局所的な存在.} $x_0$ における波面集合のファイバー $\Sigma_u\defeq\{\xi\st(x_0,\xi)\in\operatorname{WF}(u)\}$, $\Sigma_v$ は閉錐で，$\Sigma_u\cap(-\Sigma_v)=\emptyset$．これらの閉錐的近傍 $\Gamma_u,\Gamma_v$ で $\Gamma_u\cap(-\Gamma_v)=\emptyset$ となるものをとる．$\operatorname{WF}(u)$ は閉なので，$x_0$ の十分小さい近傍 $W'$ の上で $\operatorname{WF}(u)$ のファイバーは $\Gamma_u$ の内部に含まれる（そうでなければ $x_k\to x_0$, $\xi_k\in S^{n-1}\setminus\Gamma_u^\circ$ の点列の集積点が矛盾を与える）．$\Gamma_u$ の外の各方向について，補題~\ref{lem:30-localization} と有限被覆（命題~\ref{prop:30-wf-basic}(1) の証明と同様）により，$x_0$ の近傍に台をもつ $\varphi$ で $\widehat{\varphi u}$ が $\Gamma_u$ の外で急減少，$\widehat{\varphi v}$ が $\Gamma_v$ の外で急減少となるものが存在する．$W$ を $\varphi=1$ となる $x_0$ の開近傍とする．
+\emph{整合性.} $\varphi,\varphi'$ が二つのそのような関数で，$\chi\in C_c^\infty$ の台が両者の $W\cap W'$ に含まれるとする．$b\in C_c^\infty$ を $\operatorname{supp}\chi$ の近傍で $1$, 台が $\{\varphi=\varphi'=1\}$ の内部に含まれるようにとる．補題~\ref{lem:30-product-algebra} を繰り返し用いると
+\[
+\chi\bigl((\varphi u)\cdot(\varphi v)\bigr)=(\chi\varphi u)\cdot(b\varphi v)=(\chi u)\cdot(bv)=(\chi\varphi'u)\cdot(b\varphi'v)=\chi\bigl((\varphi'u)\cdot(\varphi'v)\bigr)
+\]
+（$\chi\varphi=\chi=\chi\varphi'$, $b\varphi=b=b\varphi'$；$bv$ などは条件 (H) を満たす）．よって局所的な定義は重なりで一致し，1 の分割で貼り合わせて $uv\in\mathcal D'(X)$ を得る（超関数は層をなす）．一意性は局所的な定義から明らか．
+\emph{波面集合.} 補題~\ref{lem:30-convolution-bound} で $\Gamma_u,\Gamma_v$ を $\Sigma_u,\Sigma_v$ にいくらでも近くとれることから従う．滑らかな場合は Fourier 変換の畳み込み公式．
+\end{proof}
+
+\begin{example}\label{ex:30-product-examples}
+\begin{enumerate}
+\item $\delta(x_1)\delta(x_2)$（$\R^2$）：$\operatorname{WF}(\delta(x_1))=\{(0,x_2;\xi_1,0)\}$, $\operatorname{WF}(\delta(x_2))=\{(x_1,0;0,\xi_2)\}$．原点で $(\xi_1,0)+(0,\xi_2)=0$ となるのは $\xi_1=\xi_2=0$ のみなので条件を満たし，積は $\delta_0$．
+\item $\delta_0^2$（$\R$）：$(0,\xi)$ と $(0,-\xi)$ がともに $\operatorname{WF}(\delta_0)$ に属し，条件を満たさない．
+\item $\bigl(\frac1{x-\ii0}\bigr)^2$：波面集合のファイバーは $\xi<0$ のみで，$\xi+\eta=0$ とならないので積が定義でき，$\frac1{(x-\ii0)^2}\defeq-\frac{\dd}{\dd x}\frac1{x-\ii0}$ に等しい（両者の Fourier 変換はともに $-\sqrt{2\pi}\,|\xi|\theta(-\xi)$：例~\ref{ex:30-wf-examples}(2) の $\hat u=\sqrt{2\pi}\,\ii\,\theta(-\xi)$ から直接計算できる）．一方 $\frac1{x-\ii0}\cdot\frac1{x+\ii0}$ は条件を満たさない．
+\end{enumerate}
+\end{example}
+
+\begin{remark}[物理における意味]
+例 (3) は場の量子論で重要である．Minkowski 空間の自由場の二点関数 $\omega_2(x,y)$ は「正振動数条件」により波面集合が一方の向きの錐に限られ（\textbf{マイクロ局所スペクトル条件}，ch81），そのためその冪 $\omega_2^k$ が定義できる．Wick 積 $:\phi^2:$ の構成はこれに基づく（ch82）．
+\end{remark}
+
+\subsection*{\S\ref{sec:30-3} の演習}
+
+\begin{exercise}\label{ex:30-s3-smooth}
+$v\in C^\infty$ ならば任意の $u$ と Hörmander の条件を満たし，$uv$ は ch13 の滑らかな関数との積に一致することを示せ．
+\end{exercise}
+\begin{solution}
+$\operatorname{WF}(v)=\emptyset$．$\varphi v\in C_c^\infty$ なので，Fourier 側の畳み込みは $\pair{\varphi u}{\varphi v\,e^{-\ii\xi\cdot x}}$ の Fourier 表示で，通常の積 $\varphi^2uv$ に一致する．
+\end{solution}

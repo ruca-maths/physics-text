@@ -1,0 +1,59 @@
+\section{同伴束}\label{sec:26-3}
+
+\begin{definition}[同伴束]\label{def:26-associated}
+主 $G$ 束 $P\to M$ と，$G$ の多様体 $F$ への滑らかな左作用 $(g,f)\mapsto g\cdot f$ について，$P\times F$ 上の同値関係
+\[
+(p,f)\sim(pg,\ g^{-1}\cdot f)\qquad(g\in G)
+\]
+による商を $P\times_GF$ と書き，$[p,f]$ を類とする．$\pi_F[p,f]\defeq\pi(p)$ とおく．$F=V$ が線形空間で作用が表現 $\rho\colon G\to\GL(V)$ のとき $P\times_\rho V$ とも書く．
+\end{definition}
+
+\begin{theorem}[同伴束の構造]\label{thm:26-associated}
+$P\times_GF$ はファイバー $F$ のファイバー束であり，$P$ の局所切断 $s_\alpha$ に対して
+\[
+\psi_\alpha\colon U_\alpha\times F\to\pi_F^{-1}(U_\alpha),\qquad(x,f)\mapsto[s_\alpha(x),f]
+\]
+が局所自明化（の逆）を与え，変換写像は $\tau_{\alpha\beta}(x,f)=g_{\alpha\beta}(x)\cdot f$ である．$F=V$ が表現のとき $P\times_\rho V$ はベクトル束で，変換関数は $\rho(g_{\alpha\beta})$．
+\end{theorem}
+\begin{proof}
+$\psi_\alpha$ は全単射：$[p,f]$（$\pi(p)=x\in U_\alpha$）について $p=s_\alpha(x)g$ と一意に書けるので $[p,f]=[s_\alpha(x),g\cdot f]$．$[s_\alpha(x),f]=[s_\alpha(x),f']$ ならば $s_\alpha(x)g=s_\alpha(x)$，$g^{-1}\cdot f=f'$ で，自由性から $g=e$, $f=f'$．変換写像：$[s_\beta(x),f]=[s_\alpha(x)g_{\alpha\beta}(x),f]=[s_\alpha(x),g_{\alpha\beta}(x)\cdot f]$．これはコサイクル条件 \eqref{eq:26-cocycle-tau} を満たし，定理~\ref{thm:26-gluing} の構成と $P\times_GF$ は $\psi_\alpha$ を通して集合として一致するので，その可微分構造を入れる．この構造は局所切断の選び方によらない（別の局所切断との変換も $f\mapsto h(x)\cdot f$ の形で滑らか）．
+\end{proof}
+
+\begin{example}\label{ex:26-associated-examples}
+(1) 接束：$TM\cong\mathrm{Fr}(M)\times_{\GL(n,\R)}\R^n$，$[(e_1,\dots,e_n),v]\mapsto v^je_j$．変換関数は Jacobi 行列で，ch17 の接束と一致する．同様に $T^*M$, テンソル束は $\GL(n,\R)$ の双対表現・テンソル表現の同伴束．
+(2) \textbf{随伴束}：$\operatorname{Ad}P\defeq P\times_{\operatorname{Ad}}\mathfrak g$（ゲージ場の曲率が値をとる束，ch27）．$\operatorname{Ad}$ による $G$ 自身への共役作用の同伴束 $P\times_{c}G$（$c_g(h)=ghg^{-1}$）は群の束である．
+(3) $\U(1)$ 主束 $P$ と表現 $\rho_q(\lambda)=\lambda^q$（$q\in\Z$）の同伴複素直線束 $L^q\defeq P\times_{\rho_q}\C$ は電荷 $q$ の粒子の波動関数が属する束である．
+\end{example}
+
+\begin{theorem}[切断と同変写像]\label{thm:26-sections-equivariant}
+\[
+C^\infty(P,F)^G\defeq\{\phi\colon P\to F\text{ 滑らか}\st\phi(pg)=g^{-1}\cdot\phi(p)\ (\forall p,g)\}
+\]
+とおくと，$\phi\mapsto s_\phi$, $s_\phi(\pi(p))\defeq[p,\phi(p)]$ は $C^\infty(P,F)^G$ から $P\times_GF$ の滑らかな切断全体 $\Gamma(P\times_GF)$ への全単射である．$F=V$ が表現のとき，これは $C^\infty(M)$-加群の同型である．
+\end{theorem}
+\begin{proof}
+\emph{well-defined.} $[pg,\phi(pg)]=[pg,g^{-1}\cdot\phi(p)]=[p,\phi(p)]$ なので $s_\phi(x)$ は $p\in P_x$ の選び方によらない．局所切断 $s_\alpha$ を用いると $s_\phi(x)=[s_\alpha(x),\phi(s_\alpha(x))]=\psi_\alpha(x,\phi\circ s_\alpha(x))$ で滑らか．
+\emph{単射.} $s_\phi=s_{\phi'}$ ならば $[p,\phi(p)]=[p,\phi'(p)]$ で，定理~\ref{thm:26-associated} の証明の一意性から $\phi(p)=\phi'(p)$．
+\emph{全射.} 切断 $s$ について，$p\in P_x$ を固定すると $s(x)=[p,f]$ となる $f\in F$ がただ一つあるので $\phi(p)\defeq f$ とおく．$s(x)=[pg,g^{-1}\cdot f]$ から $\phi(pg)=g^{-1}\cdot\phi(p)$．滑らかさ：$U_\alpha$ 上で $s(x)=\psi_\alpha(x,\sigma_\alpha(x))$ と書くと $\phi(s_\alpha(x)g)=g^{-1}\cdot\sigma_\alpha(x)$ で，$\varphi_\alpha$ で見て $(x,g)\mapsto g^{-1}\cdot\sigma_\alpha(x)$ は滑らか．
+線形構造は $[p,\phi(p)]+[p,\phi'(p)]=[p,\phi(p)+\phi'(p)]$（同じ $p$ で表したときの和）から．
+\end{proof}
+
+\begin{remark}[物理の場の変換則]
+局所切断（\textbf{ゲージの選択}）$s_\alpha$ を用いると，切断 $\psi$ は局所関数 $\psi_\alpha\defeq\phi\circ s_\alpha\colon U_\alpha\to V$ で表され，$\psi_\beta=\rho(g_{\alpha\beta})^{-1}\psi_\alpha$ と貼り合わされる．ゲージを $s'_\alpha=s_\alpha h_\alpha$ に変えると $\psi'_\alpha=\rho(h_\alpha)^{-1}\psi_\alpha$（\textbf{ゲージ変換}）．物理で「場がゲージ変換の下でこのように変換する」と述べることは，場が同伴束の切断であることの言い換えである．
+\end{remark}
+
+\subsection*{\S\ref{sec:26-3} の演習}
+
+\begin{exercise}\label{ex:26-s3-trivial}
+$P$ が自明ならば任意の同伴束 $P\times_GF$ は $M\times F$ と同型であることを示せ．逆は成り立たないことを，$G=\U(1)$ と自明な表現で確かめよ．
+\end{exercise}
+\begin{solution}
+大域切断 $s$ について $(x,f)\mapsto[s(x),f]$ が同型（定理~\ref{thm:26-associated}）．自明な表現では変換関数が恒等なので，$P$ が非自明（例：Hopf 束）でも $P\times_G\C=M\times\C$．
+\end{solution}
+
+\begin{exercise}\label{ex:26-s3-dual}
+$\rho$ の双対表現 $\rho^*(g)=\rho(g^{-1})^\top$ について $P\times_{\rho^*}V^*\cong(P\times_\rho V)^*$ を示せ．
+\end{exercise}
+\begin{solution}
+$[p,\xi]\in P\times_{\rho^*}V^*$ と $[p,v]$ の対 $\langle[p,\xi],[p,v]\rangle\defeq\xi(v)$ は $p\to pg$ に替えても $(\rho^*(g^{-1})\xi)(\rho(g^{-1})v)=\xi(\rho(g)\rho(g^{-1})v)=\xi(v)$ で不変なので well-defined な非退化対である．
+\end{solution}

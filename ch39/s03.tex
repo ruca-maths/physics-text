@@ -1,0 +1,43 @@
+\section{Lorentz 群と Poincaré 群}\label{sec:39-3}
+
+\begin{definition}
+$\Or(1,3)\defeq\{\Lambda\in\GL(4,\R)\st\Lambda^\top\eta\Lambda=\eta\}$ を \textbf{Lorentz 群}という．$\Lambda^0{}_0\ge1$ となる元を\textbf{順時的}，$\det\Lambda=1$ となる元を\textbf{固有}という．
+\[
+\mathcal L_+^\uparrow\defeq\{\det\Lambda=1,\ \Lambda^0{}_0\ge1\}=\SO^+(1,3),\quad\mathcal L_-^\uparrow,\quad\mathcal L_+^\downarrow,\quad\mathcal L_-^\downarrow
+\]
+を同様に定める．\textbf{Poincaré 群}を $\mathcal P\defeq\R^4\rtimes\Or(1,3)$（$(a,\Lambda)x=\Lambda x+a$），$\mathcal P_+^\uparrow\defeq\R^4\rtimes\mathcal L_+^\uparrow$ とする．
+\end{definition}
+
+\begin{lemma}\label{lem:39-lorentz-basic}
+$\Lambda\in\Or(1,3)$ ならば $\det\Lambda=\pm1$，$|\Lambda^0{}_0|\ge1$．$\Lambda^0{}_0\ge1$ であることと $\Lambda$ が $\mathcal T_+$ を $\mathcal T_+$ に写すことは同値で，順時的な元の全体 $\mathcal L^\uparrow$ は部分群である．
+\end{lemma}
+\begin{proof}
+$\det(\Lambda^\top\eta\Lambda)=\det\eta$ から $(\det\Lambda)^2=1$．$\Lambda^\top\eta\Lambda=\eta$ の $(0,0)$ 成分は $-(\Lambda^0{}_0)^2+\sum_i(\Lambda^i{}_0)^2=-1$ で，$(\Lambda^0{}_0)^2\ge1$．$e_0\in\mathcal T_+$ の像 $\Lambda e_0$ は時間的で，第 0 成分 $\Lambda^0{}_0$ の符号が向きを決める．$\Lambda$ は $\mathcal T$ を $\mathcal T$ に写し，連続なので連結成分を連結成分に写す（補題~\ref{lem:39-cone}）．よって $\Lambda^0{}_0>0\Leftrightarrow\Lambda\mathcal T_+=\mathcal T_+$ で，この性質は合成と逆で保たれる．
+\end{proof}
+
+\begin{theorem}[$\Or(1,3)$ の連結成分]\label{thm:39-components}
+$\Or(1,3)$ はちょうど 4 つの連結成分 $\mathcal L_\pm^\uparrow$, $\mathcal L_\pm^\downarrow$ をもつ．$\mathcal L_+^\uparrow$ は単位元の連結成分であり，他の成分は $P=\operatorname{diag}(1,-1,-1,-1)$, $T=\operatorname{diag}(-1,1,1,1)$, $PT=-1$ による剰余類 $P\mathcal L_+^\uparrow$, $T\mathcal L_+^\uparrow$, $PT\mathcal L_+^\uparrow$ である．
+\end{theorem}
+\begin{proof}
+\emph{少なくとも 4 成分.} $\det\Lambda\in\{\pm1\}$ と $\operatorname{sgn}\Lambda^0{}_0\in\{\pm1\}$ は連続関数で（補題~\ref{lem:39-lorentz-basic} から $\Lambda^0{}_0\ne0$），4 つの組み合わせはそれぞれ $1,P,T,PT$ で実現される．よって 4 つの空でない開かつ閉な集合に分かれる．
+\emph{$\mathcal L_+^\uparrow$ の連結性.} $\Lambda\in\mathcal L_+^\uparrow$ とする．$u\defeq\Lambda e_0\in\mathcal T_+$, $\eta(u,u)=-1$ と書く．$u=(\cosh\chi,\sinh\chi\,\mathbf n)$（$\chi\ge0$, $|\mathbf n|=1$）と表せる．回転 $R_1\in\SO(3)$ で $\mathbf n$ を $\mathbf e_1$ に写し，ブースト $B(\chi)\defeq\begin{psmallmatrix}\cosh\chi&\sinh\chi\\\sinh\chi&\cosh\chi\end{psmallmatrix}\oplus I_2$ を考えると，$\Lambda'\defeq B(\chi)^{-1}R_1\Lambda$ は $e_0$ を固定する（$R_1\Lambda e_0=(\cosh\chi,\sinh\chi\,\mathbf e_1)=B(\chi)e_0$）．$e_0$ を固定する Lorentz 変換は $e_0^\perp=\{(0,\mathbf x)\}$ を保ち，そこで Euclid 内積を保つので $\Lambda'=1\oplus R_2$, $R_2\in\Or(3)$；$\det\Lambda'=1$ から $R_2\in\SO(3)$．よって
+\[
+\Lambda=R_1^{-1}B(\chi)(1\oplus R_2).
+\]
+$\SO(3)$ は連結（ch22 定理~\ref{thm:22-classical-topology}）で，$s\mapsto B(s\chi)$ は $1$ と $B(\chi)$ を結ぶので，$\Lambda$ は単位元と道で結ばれる．
+\emph{他の成分.} $\Lambda\in\mathcal L_-^\uparrow$ ならば $P\Lambda\in\mathcal L_+^\uparrow$ で，$P\mathcal L_+^\uparrow=\mathcal L_-^\uparrow$ は連結．$T$, $PT$ も同様．
+\end{proof}
+
+\begin{proposition}[Lorentz 代数]\label{prop:39-lorentz-algebra}
+$\mathfrak{so}(1,3)=\{X\st X^\top\eta+\eta X=0\}$ は 6 次元で，回転の生成元 $J_i$ とブーストの生成元 $K_i$（$(K_i)^0{}_i=(K_i)^i{}_0=1$，他は $0$）について
+\[
+[J_i,J_j]=\epsilon_{ijk}J_k,\qquad[J_i,K_j]=\epsilon_{ijk}K_k,\qquad[K_i,K_j]=-\epsilon_{ijk}J_k .
+\]
+\end{proposition}
+\begin{proof}
+$X^\top\eta+\eta X=0$ は $\eta X$ が反対称であることと同値で，次元は $\binom42=6$．交換子は行列の計算による．例えば $K_1K_2$ は $e_2\mapsto e_1$，$K_2K_1$ は $e_1\mapsto e_2$ のみを残す（他の基底は $0$ に写る）ので，$[K_1,K_2]$ は $e_1\mapsto-e_2$, $e_2\mapsto e_1$ で，$J_3e_1=e_2$, $J_3e_2=-e_1$（ch32 命題~\ref{prop:32-galilei-algebra} の規約 $(J_i)_{jk}=-\epsilon_{ijk}$）と比べて $[K_1,K_2]=-J_3$．他も同様．ブーストの交換子が回転を生むことは Thomas 歳差の起源である．
+\end{proof}
+
+\begin{remark}[Galilei 代数との比較]
+$c$ を復活させると $[K_i,K_j]=-c^{-2}\epsilon_{ijk}J_k$ で，$c\to\infty$ の極限（\textbf{In\"on\"u--Wigner 縮約}）で Galilei 代数の $[K_i,K_j]=0$（ch32 命題~\ref{prop:32-galilei-algebra}）が得られる．Poincaré 代数の 2 次コホモロジーは $0$ であり（\RLabel{引用}\cite{R07}），Galilei 代数の質量に相当する中心拡大（ch36 定理~\ref{thm:36-galilei-mass}）は現れない．相対論では質量は Casimir 不変量 $-P_\mu P^\mu$ の値として現れる（ch67）．
+\end{remark}

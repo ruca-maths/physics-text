@@ -1,0 +1,99 @@
+\section*{物理的解釈}
+\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{速度と加速度.}
+質点の位置を時刻の関数 $x\colon I\to\R$ とするとき，速度は導関数 $\dot x(t)\defeq x'(t)$，加速度は $\ddot x(t)\defeq x''(t)$ として\emph{定義}される．「時刻 $t$ から $t+\dd t$ の間の変位 $\dd x$」という表現は，平均値の定理（定理~\ref{thm:01-mvt}）の
+\[
+x(t+h)-x(t)=\dot x(\xi)\,h\qquad(\xi\text{ は }t\text{ と }t+h\text{ の間})
+\]
+あるいは Taylor の定理（定理~\ref{thm:01-taylor}）の $x(t+h)=x(t)+\dot x(t)h+\frac12\ddot x(\xi)h^2$ の略記として読めば，剰余項の評価つきの正確な主張になる．例えば一様な重力場での自由落下 $\ddot x=-g$, $x(0)=x_0$, $\dot x(0)=v_0$ の解が $x(t)=x_0+v_0t-\frac12gt^2$ に限ることは，差 $y$ が $y''=0$, $y(0)=y'(0)=0$ を満たし，系~\ref{cor:01-monotone}(3) を二度用いて $y\equiv0$ となることから従う．
+
+\textbf{積分と仕事.}
+力 $F(x)$ がする仕事 $W=\int_a^bF(x)\,\dd x$ は Riemann 和の極限（定理~\ref{thm:01-riemann-sum}）として定義され，「微小仕事 $F\,\dd x$ の和」という読み方は不等式 $L(F,P)\le W\le U(F,P)$ の略記である．$F=-V'$ のとき $W=V(a)-V(b)$ となるのは微積分学の基本定理（定理~\ref{thm:01-ftc}(2)）による．
+
+\textbf{小振動近似.}
+ポテンシャル $V$ が $C^3$ 級で $V'(x_0)=0$, $V''(x_0)>0$ のとき，物理で用いる調和近似 $V(x)\approx V(x_0)+\frac12V''(x_0)(x-x_0)^2$ は，Taylor の定理により
+\[
+\Bigl|V(x)-V(x_0)-\tfrac12V''(x_0)(x-x_0)^2\Bigr|\le\tfrac16\sup|V'''|\,|x-x_0|^3
+\]
+という主張である．近似が\emph{どの程度}よいかは剰余項が与える．$x_0$ が狭義の極小点であることは命題~\ref{prop:01-extremum-test} による．
+
+\textbf{統計力学と Stirling の公式.}
+$N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log N-N$ は，Stirling の公式（定理~\ref{thm:01-stirling}）から
+\[
+\log N!=N\log N-N+\tfrac12\log(2\pi N)+\frac{\theta_N}{12N}\qquad(0<\theta_N<1)
+\]
+という誤差つきの主張として正当化される．相対誤差は $O(\log N/N)$ である．
+
+\textbf{反復法.}
+縮小写像の原理は，Picard の逐次近似による運動方程式の解の存在と一意性（ch11），陰関数定理（ch03），自己無撞着場の方法の収束の判定など，物理で用いる反復法の数学的な裏付けを与える．
+\end{physics}
+
+\section*{注意と反例}
+\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例のまとめ]\label{rem:01-counterexamples}
+\begin{enumerate}
+\item \emph{各点収束は連続性を保たない}：$[0,1]$ 上の $x^n$（例~\ref{ex:01-pointwise-not-uniform}(1)）．
+\item \emph{各点収束は積分と交換しない}：$n^2x(1-x^2)^n$（例~\ref{ex:01-pointwise-not-uniform}(2)）．
+\item \emph{一様収束は微分と交換しない}：$\sin(nx)/\sqrt n$（例~\ref{ex:01-pointwise-not-uniform}(3)）．
+\item \emph{導関数は連続とは限らない}：$x^2\sin(1/x)$（例~\ref{ex:01-x2sin}）．それでも導関数は中間値の性質をもつ（定理~\ref{thm:01-darboux}）．
+\item \emph{有界関数は Riemann 積分可能とは限らない}：Dirichlet 関数（例~\ref{ex:01-integrable-examples}(1)）．
+\item \emph{条件収束級数の和は並べ替えで変わる}（定理~\ref{thm:01-riemann-rearr}）．
+\item \emph{$C^\infty$ 級でも Taylor 級数で表せるとは限らない}：$e^{-1/x^2}$（演習~\ref{ex:01-flat}）．
+\item \emph{至る所連続で至る所微分不可能な関数}が存在する（命題~\ref{prop:01-nowhere}）．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:01-flat}
+$f(x)=e^{-1/x^2}$（$x\ne0$），$f(0)=0$ が $C^\infty$ 級で，すべての $k$ について $f^{(k)}(0)=0$ となることを示せ．したがって $f$ の $0$ での Taylor 級数は恒等的に $0$ で，$x\ne0$ で $f(x)$ に一致しない．
+\end{exercise}
+\begin{solution}
+$x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式）が帰納法で成り立つ．命題~\ref{prop:01-growth} から $y^me^{-y^2}\to0$（$|y|\to\infty$）なので $f^{(k)}(x)\to0$（$x\to0$）．$f^{(k)}(0)=0$ を帰納法で示す：$f^{(k+1)}(0)=\lim_{h\to0}f^{(k)}(h)/h=\lim P_k(1/h)h^{-1}e^{-1/h^2}=0$．$f^{(k)}$ の $0$ での連続性も同じ評価から．
+\end{solution}
+
+\begin{exercise}\label{ex:01-pendulum}
+単振り子の周期 $T(\theta_0)=4\sqrt{\ell/g}\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}$（$k=\sin(\theta_0/2)$）を $k$ の冪級数に展開し，
+\[
+T(\theta_0)=2\pi\sqrt{\ell/g}\Bigl(1+\frac{\theta_0^2}{16}+O(\theta_0^4)\Bigr)
+\]
+を示せ．項別積分が許される理由を述べよ．
+\end{exercise}
+\begin{solution}
+$(1-u)^{-1/2}=\sum_j\binom{2j}j4^{-j}u^j$（$|u|<1$；係数は Taylor の定理から求まり，収束半径は比判定法で $1$）に $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で M 判定法により $[0,\pi/2]$ 上一様収束するので項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T=2\pi\sqrt{\ell/g}\sum_j\bigl(\binom{2j}j4^{-j}\bigr)^2k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+\cdots)$，$k^2=\frac{\theta_0^2}4+O(\theta_0^4)$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-cesaro-converse}
+$x_n\to x$ ならば Cesàro 平均も $x$ に収束する（系~\ref{cor:01-cesaro}）が，逆は成り立たないことを例で示せ．
+\end{exercise}
+\begin{solution}
+$x_k=(-1)^k$ の Cesàro 平均は $0$ に収束するが $x_k$ は収束しない．
+\end{solution}
+
+\begin{exercise}\label{ex:01-uniform-continuity-sum}
+$f,g$ が $\R$ 上一様連続ならば $f+g$ は一様連続だが，$fg$ は一様連続とは限らないことを示せ．
+\end{exercise}
+\begin{solution}
+和は $\varepsilon/2$ 論法．積の反例：$f(x)=g(x)=x$ で $fg=x^2$．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列，距離空間と縮小写像の原理．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．
+\item \cite{M50}：冪級数・指数関数・三角関数の構成，Gamma 関数（Bohr--Mollerup の定理），Wallis の公式と Stirling の公式．本書の $\pi$ の定義（$\cos$ の最小の正の零点の 2 倍）は同書の方針と同じである．
+\item \cite{M20}：日本語の用語（上限・下限，一様連続，広義積分，収束半径など），物理的な例（自由落下，仕事，振り子の周期）．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 執筆基準（2026-12-11 第 2 版）：すべての定義と主要な定理を量化子を含む数式で述べ，一つの定理に一つの主張を置いた．証明はすべて本章内で完結し，【引用】の主張はない．
+\item 循環定義の回避：$\pi$ と三角関数は冪級数で定義し，角度や弧長を定義に用いていない（弧長との一致は事後的に確認）．指数関数の性質は Cauchy 積（定理~\ref{thm:01-cauchy-product}）に依存し，それは \S\ref{sec:01-3} の結果のみに依存する．
+\item 一般の実数冪 $x^\alpha$ は \S\ref{sec:01-8} で定義し，それ以前では有理数冪に限るか，\S\ref{sec:01-8} 以降で適用される主張として明記した．
+\item 完備性の使用箇所：上限公理から単調収束定理，Bolzano--Weierstrass，Cauchy 完備性を導き（定理~\ref{thm:01-completeness}），以後の存在証明はすべてこれらに帰着する．
+\item 「$\dd x$」は積分記号と導関数記号の一部としてのみ用い，独立の対象として扱っていない．
+\item 前方参照（ch03, ch05, ch08, ch09, ch10, ch11, ch18, ch39, ch50）は動機付けと物理的解釈・注意のみ．
+\item 他章から参照されるラベル（thm:01-contraction, thm:01-unif-limit, thm:01-power-series, cor:01-subst, thm:01-wallis, thm:01-trig, thm:01-exp, thm:01-completeness など）はすべて維持した．
+\end{itemize}

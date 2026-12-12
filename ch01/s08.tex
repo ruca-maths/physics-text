@@ -1,0 +1,173 @@
+\section{初等関数の厳密な定義}\label{sec:01-8}
+
+高校の教科書では，指数関数 $a^x$ は「有理数での値を連続につないだもの」，三角関数は「単位円周上の点の座標」，$\pi$ は「円周と直径の比」として導入される．しかし「弧の長さ」は積分によってしか定義できず，その積分の計算には三角関数の微分が必要になるという循環がある．本節では冪級数を用いて初等関数を定義し，すべての性質をそこから導く．
+
+\subsection{指数関数}
+
+\begin{definition}[指数関数]\label{def:01-exp}
+\[
+\exp(x)\defeq\sum_{k=0}^\infty\frac{x^k}{k!}\qquad(x\in\R).
+\]
+比判定法により収束半径は $\infty$ である．
+\end{definition}
+
+\begin{theorem}[指数関数の性質]\label{thm:01-exp}
+\begin{enumerate}
+\item $\exp$ は $\R$ 上 $C^\infty$ 級で $\exp'=\exp$，$\exp(0)=1$．
+\item（指数法則）$\forall x,y\in\R\quad\exp(x+y)=\exp(x)\exp(y)$．
+\item $\forall x\ (\exp(x)>0)$，$\exp(-x)=1/\exp(x)$，$\exp$ は狭義単調増加で，$\exp(\R)=(0,\infty)$．
+\item $\exp(1)=e$（定理~\ref{thm:01-e}）であり，$r\in\Q$ について $\exp(r)=e^r$（定義~\ref{def:01-rational-power}）．
+\item $\exp$ は $f'=f$, $f(0)=1$ を満たす $\R$ 上の微分可能な関数としてただ一つである．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 冪級数の項別微分（定理~\ref{thm:01-power-series}(3)）により $\exp'(x)=\sum_{k\ge1}\frac{kx^{k-1}}{k!}=\exp(x)$．
+(2) 絶対収束級数の Cauchy 積（定理~\ref{thm:01-cauchy-product}）と二項展開により
+\[
+\exp(x)\exp(y)=\sum_{n=0}^\infty\sum_{j=0}^n\frac{x^j}{j!}\frac{y^{n-j}}{(n-j)!}=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}.
+\]
+(3) $\exp(x)\exp(-x)=\exp(0)=1$ から $\exp(x)\ne0$．$x\ge0$ で $\exp(x)\ge1>0$，$x<0$ で $\exp(x)=1/\exp(-x)>0$．$\exp'=\exp>0$ から狭義単調増加（系~\ref{cor:01-monotone}）．$x>0$ で $\exp(x)\ge1+x$ なので上に有界でなく，$\exp(-x)=1/\exp(x)\to0$．中間値の定理により像は $(0,\infty)$．
+(4) $\exp(1)=\sum1/k!=e$．(2) から $\exp(n)=e^n$（$n\in\N$），$\exp(1/q)^q=\exp(1)$ と正の冪根の一意性から $\exp(1/q)=e^{1/q}$，したがって $\exp(p/q)=e^{p/q}$．
+(5) $f'=f$, $f(0)=1$ ならば $(f(x)\exp(-x))'=f\exp(-x)-f\exp(-x)=0$ で，$f(x)\exp(-x)=1$．
+\end{proof}
+
+(4) により $e^x\defeq\exp(x)$（$x\in\R$）と書くことが正当化される．$e^x$ は有理数での値 $e^r$ の連続な延長であり，有理数の稠密性と連続性によってそのような延長はただ一つである．
+
+\subsection{対数関数と一般の冪}
+
+\begin{definition}[対数関数]\label{def:01-log}
+$\exp\colon\R\to(0,\infty)$ は連続な狭義単調増加の全単射なので，その逆関数 $\log\colon(0,\infty)\to\R$ が定まる（命題~\ref{prop:01-inverse-cont}）．これを（自然）\textbf{対数関数}という：
+\[
+y=\log x\quad\Longleftrightarrow\quad x=e^y\qquad(x>0,\ y\in\R).
+\]
+\end{definition}
+
+\begin{proposition}[対数関数の性質]\label{prop:01-log}
+\begin{enumerate}
+\item $\log$ は $(0,\infty)$ 上 $C^\infty$ 級で $\log'(x)=\dfrac1x$，$\log1=0$，$\log e=1$．したがって $\log x=\int_1^x\frac{\dd t}t$．
+\item $\log(xy)=\log x+\log y$，$\log(1/x)=-\log x$（$x,y>0$）．
+\item $\lim_{x\to+\infty}\log x=+\infty$，$\lim_{x\to+0}\log x=-\infty$．
+\item $|x|<1$ ならば $\log(1+x)=\sum_{k=1}^\infty\frac{(-1)^{k-1}}kx^k$，さらに $x=1$ でも成り立ち $\log2=1-\frac12+\frac13-\cdots$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 逆関数の微分（命題~\ref{prop:01-inv-diff}）により $\log'(x)=1/\exp(\log x)=1/x$．基本定理．
+(2) $e^{\log x+\log y}=xy$ と単射性．(3) 単調性と像が $\R$ であること．
+(4) $\frac1{1+t}=\sum_{k\ge0}(-t)^k$（$|t|<1$）を $0$ から $x$ まで項別積分（定理~\ref{thm:01-power-series}(4)）．$x=1$ では，右辺の級数は Leibniz の判定法で収束し，Abel の極限定理と $\log$ の連続性から．
+\end{proof}
+
+\begin{definition}[一般の冪]\label{def:01-power}
+$a>0$, $x\in\R$ について $a^x\defeq e^{x\log a}$ と定める．$x>0$, $\alpha\in\R$ について $x^\alpha\defeq e^{\alpha\log x}$．
+\end{definition}
+
+\begin{proposition}\label{prop:01-power}
+$a,b>0$, $x,y,\alpha\in\R$ について
+\[
+a^{x+y}=a^xa^y,\quad(a^x)^y=a^{xy},\quad(ab)^x=a^xb^x,\quad\frac{\dd}{\dd x}a^x=a^x\log a,\quad\frac{\dd}{\dd x}x^\alpha=\alpha x^{\alpha-1}.
+\]
+$x$ が有理数のとき $a^x$ は定義~\ref{def:01-rational-power} のものと一致する．
+\end{proposition}
+\begin{proof}
+指数法則と $\log$ の加法性から．微分は合成関数の微分．有理数での一致は定理~\ref{thm:01-exp}(4) の証明と同じ（$a^{1/q}$ の $q$ 乗が $a$）．
+\end{proof}
+
+\begin{proposition}[増大度の比較]\label{prop:01-growth}
+$\alpha>0$, $\beta>0$ について
+\[
+\lim_{x\to+\infty}\frac{x^\alpha}{e^{\beta x}}=0,\qquad\lim_{x\to+\infty}\frac{(\log x)^\beta}{x^\alpha}=0,\qquad\lim_{x\to+0}x^\alpha\log x=0.
+\]
+\end{proposition}
+\begin{proof}
+$x>0$ で $e^{\beta x}>\frac{(\beta x)^n}{n!}$ なので，$n>\alpha$ をとれば $\frac{x^\alpha}{e^{\beta x}}<\frac{n!}{\beta^n}x^{\alpha-n}\to0$．第 2 式は $x=e^{t}$ とおいて第 1 式に帰着（$\frac{t^\beta}{e^{\alpha t}}$）．第 3 式は $x=1/y$ とおいて第 2 式．
+\end{proof}
+
+\begin{proposition}[Euler の定数]\label{prop:01-euler-gamma}
+$H_n=\sum_{k=1}^n\frac1k$ について，$\gamma\defeq\lim_{n\to\infty}(H_n-\log n)$ が存在し $0<\gamma<1$．
+\end{proposition}
+\begin{proof}
+$d_n=H_n-\log n$ とすると $d_n-d_{n+1}=\log(n+1)-\log n-\frac1{n+1}=\int_n^{n+1}\bigl(\frac1t-\frac1{n+1}\bigr)\dd t>0$ で，$d_n=\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t+\frac1n>0$．単調減少で下に有界なので収束．$d_1=1$, $d_2=\frac32-\log2<1$ と $d_n\ge\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t\ge\int_1^2(1-\frac1t)\dd t=1-\log2>0$ から $0<\gamma<1$．
+\end{proof}
+
+\subsection{三角関数}
+
+\begin{definition}[正弦関数と余弦関数]\label{def:01-trig}
+\[
+\sin x\defeq\sum_{k=0}^\infty\frac{(-1)^kx^{2k+1}}{(2k+1)!},\qquad\cos x\defeq\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{(2k)!}\qquad(x\in\R).
+\]
+収束半径はともに $\infty$ である．
+\end{definition}
+
+\begin{lemma}[$f''+f=0$ の解の一意性]\label{lem:01-harmonic-unique}
+$f\colon\R\to\R$ が 2 回微分可能で $f''+f=0$, $f(0)=f'(0)=0$ ならば $f\equiv0$．
+\end{lemma}
+\begin{proof}
+$E=f^2+(f')^2$ とおくと $E'=2f'(f+f'')=0$ で $E\equiv E(0)=0$．
+\end{proof}
+
+\begin{theorem}[三角関数の基本性質]\label{thm:01-trig}
+\begin{enumerate}
+\item $\sin'=\cos$，$\cos'=-\sin$，$\sin0=0$，$\cos0=1$；$\sin$ は奇関数，$\cos$ は偶関数．
+\item（加法定理）$\sin(x+y)=\sin x\cos y+\cos x\sin y$，$\cos(x+y)=\cos x\cos y-\sin x\sin y$．
+\item $\sin^2x+\cos^2x=1$．特に $|\sin x|\le1$, $|\cos x|\le1$．
+\item $\cos$ は $[0,2]$ でちょうど一つの零点をもつ．それを $\pi/2$ と書くことで\textbf{円周率} $\pi$ を定義する．$\pi\in(2,4)$ である．
+\item $\sin(x+\tfrac\pi2)=\cos x$，$\cos(x+\tfrac\pi2)=-\sin x$；$\sin,\cos$ は周期 $2\pi$ をもち，$2\pi$ は最小の正の周期である．
+\item $\{x\st\sin x=0\}=\pi\Z$，$\{x\st\cos x=0\}=\frac\pi2+\pi\Z$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 項別微分．奇偶性は級数の形から．
+(2) $y$ を固定し $f(x)=\sin(x+y)-\sin x\cos y-\cos x\sin y$ とおくと，$f''=-f$, $f(0)=0$, $f'(0)=\cos y-\cos y=0$．補題により $f\equiv0$．$\cos$ の公式は $x$ で微分して得る．
+(3) (2) の第 2 式で $y=-x$．
+(4) $\cos2=1-2+\frac{16}{24}-\sum_{k\ge3}\cdots$ で，$k\ge3$ の項の和は交代級数で項の絶対値が単調減少（$\frac{4}{(2k+1)(2k+2)}<1$）なので，Leibniz の判定法の評価から $\cos2<1-2+\frac23<0$．$\cos0=1>0$ なので中間値の定理により零点がある．$0<x\le2$ で $\sin x=x-\frac{x^3}6+\cdots>x(1-\frac{x^2}6)>0$（同様の交代級数評価）なので $\cos'=-\sin<0$ で，$\cos$ は $[0,2]$ で狭義単調減少，零点は一つ．$\cos1=1-\frac12+\frac1{24}-\cdots>\frac12>0$ なので零点は $(1,2)$ にあり，$\pi\in(2,4)$．
+(5) $\sin\frac\pi2>0$ と (3) から $\sin\frac\pi2=1$．加法定理に代入して $\sin(x+\frac\pi2)=\cos x$, $\cos(x+\frac\pi2)=-\sin x$．4 回繰り返して周期 $2\pi$．最小性：$0<p<2\pi$ が周期ならば $\cos p=\cos0=1$ だが，(6) の証明の最後に示すように $\cos$ は $(0,2\pi)$ で $1$ をとらない．
+(6) (5) から $\sin y=\cos(y-\frac\pi2)$，$\cos(x+\pi)=-\cos x$．$\cos$ は偶関数で $[0,\frac\pi2]$ 上 $1$ から $0$ へ狭義減少するので，$(-\frac\pi2,\frac\pi2)$ 上で $\cos>0$．よって $y\in(0,\pi)$ で $\sin y=\cos(y-\frac\pi2)>0$．$x\in(\frac\pi2,\frac{3\pi}2)$ では $\cos x=-\cos(x-\pi)<0$（$x-\pi\in(-\frac\pi2,\frac\pi2)$）．したがって $[0,2\pi)$ における $\cos$ の零点は $\frac\pi2,\frac{3\pi}2$ のみで，周期性から零点集合は $\frac\pi2+\pi\Z$，$\sin$ の零点集合は $\pi\Z$．また $[0,2\pi)$ で $\cos x=1$ となるのは $x=0$ のみである（$[0,\frac\pi2]$ では狭義減少，$(\frac\pi2,\frac{3\pi}2)$ では負，$[\frac{3\pi}2,2\pi)$ では $\cos x=\cos(2\pi-x)$ で $2\pi-x\in(0,\frac\pi2]$）．
+\end{proof}
+
+\begin{remark}[円周率の幾何的意味]
+$\gamma(t)=(\cos t,\sin t)$ は (3) により単位円周上を動き，速さは $|\gamma'(t)|=\sqrt{\sin^2t+\cos^2t}=1$ である．したがって $t\in[0,2\pi]$ での弧長（ch03 で定義する）は $2\pi$ であり，本節で定義した $\pi$ は「円周と直径の比」に一致する．また (5)(6) から $t\mapsto\gamma(t)$ は $[0,2\pi)$ から単位円周への全単射である（演習~\ref{ex:01-arc}）．
+\end{remark}
+
+\begin{definition}[逆三角関数]
+$\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（導関数 $\cos>0$ が内部で成り立つ）で像は $[-1,1]$ なので，逆関数 $\arcsin\colon[-1,1]\to[-\frac\pi2,\frac\pi2]$ が定まる．同様に $\arccos\colon[-1,1]\to[0,\pi]$，$\tan x=\sin x/\cos x$ の $(-\frac\pi2,\frac\pi2)$ での逆関数 $\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ を定める．
+\end{definition}
+
+\begin{proposition}[逆三角関数の微分と級数]\label{prop:01-arctan}
+\begin{enumerate}
+\item $\arcsin'(x)=\dfrac1{\sqrt{1-x^2}}$（$|x|<1$），$\arctan'(x)=\dfrac1{1+x^2}$．
+\item $|x|\le1$ について $\arctan x=\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}x^{2k+1}$．特に
+\[
+\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\qquad(\textbf{Leibniz の公式}).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 逆関数の微分：$\arcsin'(x)=1/\cos(\arcsin x)=1/\sqrt{1-x^2}$（$\cos\ge0$ の範囲）．$\tan'=1/\cos^2=1+\tan^2$ から $\arctan'(x)=1/(1+x^2)$．
+(2) $|x|<1$ で $\frac1{1+t^2}=\sum(-t^2)^k$ を項別積分．$x=1$ では級数は Leibniz の判定法で収束し，Abel の極限定理と $\arctan1=\frac\pi4$（$\sin\frac\pi4=\cos\frac\pi4$ は $\sin(\frac\pi2-x)=\cos x$ と $x=\frac\pi4$ から）による．
+\end{proof}
+
+\begin{definition}[双曲線関数]
+$\sinh x\defeq\frac{e^x-e^{-x}}2$，$\cosh x\defeq\frac{e^x+e^{-x}}2$，$\tanh x\defeq\frac{\sinh x}{\cosh x}$．$\cosh^2x-\sinh^2x=1$, $\sinh'=\cosh$, $\cosh'=\sinh$ が成り立つ．これらは特殊相対論の速度の合成（ラピディティ，ch39）に現れる．
+\end{definition}
+
+\subsection*{\S\ref{sec:01-8} の演習}
+
+\begin{exercise}\label{ex:01-s8-limit-e}
+$\lim_{n\to\infty}\bigl(1+\frac xn\bigr)^n=e^x$（$x\in\R$）を，$\log(1+t)=t+O(t^2)$ を用いて示せ．
+\end{exercise}
+\begin{solution}
+$n\log(1+\frac xn)=x+n\,O(\frac{x^2}{n^2})\to x$（$\log(1+t)-t$ は Taylor の定理で $|t|\le\frac12$ において $\le2t^2$）．$\exp$ の連続性．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s8-sinx-x}
+$\lim_{x\to0}\frac{\sin x}x=1$ と，$0<x<\frac\pi2$ で $\frac2\pi x<\sin x<x$（Jordan の不等式）を示せ．
+\end{exercise}
+\begin{solution}
+前者は $\sin'(0)=\cos0=1$．$\sin$ は $[0,\frac\pi2]$ で凹（$\sin''=-\sin\le0$）なので弦 $\frac2\pi x$ より上，接線 $x$ より下（命題~\ref{prop:01-convex}）．
+\end{solution}
+
+\begin{exercise}\label{ex:01-arc}
+$t\mapsto(\cos t,\sin t)$ が $[0,2\pi)$ から $\{(u,v)\st u^2+v^2=1\}$ への全単射であることを示せ．
+\end{exercise}
+\begin{solution}
+$v\ge0$ ならば $t=\arccos u\in[0,\pi]$ で $\sin t=\sqrt{1-u^2}=v$．$v<0$ ならば $t=2\pi-\arccos u$．単射性は $\cos t=\cos s$, $\sin t=\sin s$ から $\cos(t-s)=1$ で，定理~\ref{thm:01-trig}(5)(6) の証明により $t-s\in2\pi\Z$．
+\end{solution}

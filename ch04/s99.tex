@@ -1,0 +1,70 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{留数計算.}
+物理で多用される実積分の計算（例~\ref{ex:04-integrals}）では，(i) 被積分関数の複素平面への正則な延長と特異点の位置，(ii) 閉曲線の補助的な部分（大円弧）の寄与が $0$ に収束することの評価（Jordan の補題），の二点を確認すれば，留数定理により結果が\emph{定理}として得られる．(ii) を怠ると誤った結果を得る（演習~\ref{ex:04-pitfall}）．
+
+\textbf{因果性と解析性（分散関係の原型）.}
+線形応答 $x(t)=\int G(t-s)F(s)\dd s$ の応答関数が因果的（$t<0$ で $G(t)=0$）で可積分ならば，その Fourier 変換 $\hat G(\omega)\propto\int_0^\infty G(t)e^{\ii\omega t}\dd t$ は上半平面 $\Im\omega>0$ に正則に延長される（積分記号下の微分と Morera の定理）．この解析性と留数定理から，実部と虚部を結ぶ Kramers--Kronig の関係式が導かれる．ただし実軸上の境界値と主値積分を正確に扱うには超関数（ch13）が必要であり，本章では原型を示すにとどめる．
+
+\textbf{$\ii\varepsilon$ 処方.}
+$\frac1{x-\ii\varepsilon}$ の $\varepsilon\downarrow0$ の極限は関数としては存在しないが，試験関数に対する作用の極限として超関数 $\mathrm{P}\frac1x+\ii\pi\delta_0$ になる（Sokhotski--Plemelj，ch13）．Green 関数の極の位置を実軸の上下にずらす物理の処方は，どちらの半平面への解析接続を選ぶかという選択であり，因果的な（遅延）Green 関数は上の解析性の条件で特徴づけられる（ch76）．
+\end{physics}
+
+\begin{physics}
+\textbf{二次元のポテンシャル問題.}
+二次元の静電場や非圧縮・渦なしの完全流体の速度場は，調和関数（ポテンシャル）とその調和共役（流れ関数）の組，すなわち正則関数 $w(z)=\phi+\ii\psi$（\emph{複素ポテンシャル}）で記述される．等角写像は調和性を保つので（$u$ 調和，$f$ 正則ならば $u\circ f$ は調和），複雑な領域の問題を Riemann の写像定理や例~\ref{ex:04-conformal-maps} の写像で円板や半平面の問題に帰着でき，境界値は Poisson 積分（定理~\ref{thm:04-dirichlet-problem}）で解ける．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例と注意]\label{rem:04-counter}
+\begin{enumerate}
+\item \emph{実解析的でも整関数とは限らない.} $1/(1+x^2)$ は $\R$ 上で解析的だが，原点での Taylor 級数の収束半径は $1$．理由は実軸上ではなく複素極 $\pm\ii$ にある（定理~\ref{thm:04-analytic}）．
+\item \emph{滑らかでも解析的とは限らない.} $\phi(x)=e^{-1/x^2}$ ($x\ne0$), $\phi(0)=0$ は $\R$ 上 $C^\infty$ で原点のすべての導関数が $0$ だが，恒等的に $0$ でない．複素変数に延長すると $z=0$ は真性特異点である（$z=\ii y$ で $e^{1/y^2}$）．物理で「すべての摂動の次数で $0$ だが真に $0$ でない」効果（トンネル効果，インスタントン，ch69）はこの型である．
+\item \emph{実微分可能でも複素微分可能とは限らない.} $f(z)=\bar z$ は $\R^2$ の線形写像として微分可能だが，CR 方程式を満たさない．
+\item \emph{一致の定理には連結性が要る.} $U=D(0,1)\cup D(3,1)$ 上で一方の円板で $0$，他方で $1$ の関数は正則で，零点の集積点をもつが恒等的に $0$ でない．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:04-entire-growth}
+整関数 $f$ が $|f(z)|\le e^{\Re z}$ を満たせば $f(z)=ce^z$（$|c|\le1$）であることを示せ．
+\end{exercise}
+\begin{solution}
+$g=fe^{-z}$ は $|g|\le1$ の整関数で，Liouville により定数．
+\end{solution}
+
+\begin{exercise}\label{ex:04-harmonic-not-real-part}
+$u(x,y)=x^2-y^2$ の調和共役を求めよ．$\C\setminus\{0\}$ 上の調和関数 $\log|z|$ は，$\C\setminus\{0\}$ 全体で正則関数の実部にはならないことを示せ．
+\end{exercise}
+\begin{solution}
+$v=2xy$（$f=z^2$）．後半は \S\ref{sec:04-9} の注意．
+\end{solution}
+
+\begin{exercise}\label{ex:04-fresnel}
+$e^{-z^2}$ を扇形 $\{0\le\arg z\le\pi/4,\ |z|\le R\}$ の境界で積分して，Fresnel 積分 $\int_0^\infty\cos x^2\,\dd x=\int_0^\infty\sin x^2\,\dd x=\frac{\sqrt{2\pi}}4$ を示せ．
+\end{exercise}
+\begin{solution}
+Cauchy の定理で $\int_0^Re^{-x^2}\dd x=\int_0^Re^{-\ii t^2}e^{\ii\pi/4}\dd t+\int_{\text{弧}}$．弧上 $|e^{-z^2}|=e^{-R^2\cos2\theta}$ で，$\cos2\theta\ge1-\frac{4\theta}\pi$ から弧の積分は $\le R\int_0^{\pi/4}e^{-R^2(1-4\theta/\pi)}\dd\theta\le\frac\pi{4R}\to0$．$\int_0^\infty e^{-\ii t^2}\dd t=e^{-\ii\pi/4}\frac{\sqrt\pi}2$ の実部・虚部．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M53}（主）：複素数，Riemann 球面，一次分数変換，正則関数と Cauchy--Riemann，冪級数と解析関数，線積分，Goursat 型の Cauchy の定理とその帰結，Laurent 展開・留数・偏角原理・調和関数・Poisson 積分・一価性定理・Montel の定理と Riemann の写像定理の議論．
+\item \cite{M54}：留数定理による実積分の計算例（有理関数，三角関数，Fourier 型，鍵穴型，級数の和）と Jordan の補題の形，演習問題の型．
+\item \cite{M50}：複素冪級数と指数関数．
+\item \cite{M55}：日本語の用語（正則，留数，孤立特異点，有理型，一致の定理，偏角原理）．ただし同資料は工学部向けで証明の厳密性を一部省いていると明記しているため，定理の典拠には用いていない．
+\item ホモトピー形の Cauchy の定理の格子による証明（定理~\ref{thm:04-cauchy-homotopy}）は，ch03 の Lebesgue 数の補題を用いて本書で整理した形である．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 執筆基準（2026-12-11 第 2 版）：すべての定義と主要な定理を量化子を含む数式で述べ，証明はすべて本章内で完結し，【引用】の主張はない．
+\item 依存関係：ch01（級数，三角関数，Gamma 関数），ch02（極形式と冪根，行列式），ch03（コンパクト性，Lebesgue 数，Poincaré の補題，Fubini，Gauss 積分）のみ．位相空間の一般論（ch05）は用いず，$\C=\R^2$ の位相のみを用いた．
+\item 循環：代数学の基本定理は ch02 で証明済みであり，本章の Liouville・Rouché による証明は別証明として示した（本章の他の証明には用いていない）．
+\item 「多価関数」は用いず，対数・冪関数はすべて分枝を固定した一価関数として定義域を明示した．
+\item 物理的解釈の分散関係・$\ii\varepsilon$ 処方は原型の説明であり，主張の正確な形は ch13, ch76 で与える．
+\item 他章から参照されるラベル（thm:04-morera, thm:04-cauchy-convex, thm:04-liouville, thm:04-identity, thm:04-residue, thm:04-laurent, thm:04-CR, prop:04-exp, prop:04-circles, lem:04-winding, ex:04-pitfall）はすべて維持した．
+\end{itemize}

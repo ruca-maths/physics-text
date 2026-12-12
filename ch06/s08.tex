@@ -1,0 +1,61 @@
+\section{モノイダル圏}\label{sec:06-monoidal}
+
+ベクトル空間のテンソル積，量子系の合成，コボルディズムの非交和は，いずれも「対象を掛け合わせる」演算である．位相的場の理論（ch88）はこの構造を保つ関手として定義される．
+
+\begin{definition}[モノイダル圏]\label{def:06-monoidal}
+\textbf{モノイダル圏} $(\mathcal C,\otimes,I,a,l,r)$ は，関手 $\otimes\colon\mathcal C\times\mathcal C\to\mathcal C$，対象 $I$（単位対象），自然同型
+\[
+a_{A,B,C}\colon(A\otimes B)\otimes C\to A\otimes(B\otimes C),\qquad l_A\colon I\otimes A\to A,\qquad r_A\colon A\otimes I\to A
+\]
+からなり，次の\textbf{五角形等式}と\textbf{三角等式}を満たすもの：
+\begin{gather*}
+a_{A,B,C\otimes D}\circ a_{A\otimes B,C,D}=(\mathrm{id}_A\otimes a_{B,C,D})\circ a_{A,B\otimes C,D}\circ(a_{A,B,C}\otimes\mathrm{id}_D),\\
+(\mathrm{id}_A\otimes l_B)\circ a_{A,I,B}=r_A\otimes\mathrm{id}_B .
+\end{gather*}
+さらに自然同型 $\sigma_{A,B}\colon A\otimes B\to B\otimes A$ で，$\sigma_{B,A}\circ\sigma_{A,B}=\mathrm{id}$ と六角形等式
+\[
+a_{B,C,A}\circ\sigma_{A,B\otimes C}\circ a_{A,B,C}=(\mathrm{id}_B\otimes\sigma_{A,C})\circ a_{B,A,C}\circ(\sigma_{A,B}\otimes\mathrm{id}_C)
+\]
+を満たすものが与えられたとき\textbf{対称モノイダル圏}という（$\sigma_{B,A}\sigma_{A,B}=\mathrm{id}$ を課さず六角形等式を二つ課すものを\textbf{組紐モノイダル圏}という）．
+\end{definition}
+
+\begin{example}\label{ex:06-monoidal}
+(1) $(\cat{Vect}_\K,\otimes,\K)$（ch07），$(\cat{Set},\times,\{\ast\})$，$(\cat{Set},\sqcup,\emptyset)$．(2) $(\cat{Hilb},\otimes,\C)$：量子系の合成．(3) 超ベクトル空間の圏では対称性 $\sigma(v\otimes w)=(-1)^{|v||w|}w\otimes v$（フェルミオンの符号，ch72）．(4) $n$ 次元コボルディズム圏 $\cat{Cob}_n$（対象は閉 $(n-1)$ 次元多様体，射はコボルディズムの類，$\otimes$ は非交和；ch88）．
+\end{example}
+
+\begin{theorem}[Mac Lane の一貫性定理]\label{thm:06-coherence}
+モノイダル圏において，$a,l,r$ とその逆および $\otimes$ と恒等射から作られる二つの射が同じ始域と終域をもてば，それらは等しい．
+\end{theorem}
+\noindent\RLabel{引用}\cite{M43}．本書の証明では用いず，モノイダル圏の計算では括弧の付け方を明示する．この定理により，実用上は $(A\otimes B)\otimes C$ と $A\otimes(B\otimes C)$ を同一視してよい．
+
+\begin{definition}[モノイダル関手]
+モノイダル圏の間の関手 $F$ と自然同型 $\phi_{A,B}\colon F(A)\otimes F(B)\to F(A\otimes B)$，同型 $\phi_0\colon I\to F(I)$ で，結合・単位の同型と両立する（対応する図式が可換）ものを\textbf{（強）モノイダル関手}という．対称モノイダル圏の間で $\phi$ が対称性と両立するとき\textbf{対称モノイダル関手}という．
+\end{definition}
+
+\begin{definition}[双対対象]\label{def:06-dual}
+モノイダル圏で，対象 $A$ の\textbf{右双対}とは対象 $A^*$ と射 $\mathrm{ev}\colon A^*\otimes A\to I$, $\mathrm{coev}\colon I\to A\otimes A^*$ で（結合同型を省略して）
+\[
+(\mathrm{id}_A\otimes\mathrm{ev})\circ(\mathrm{coev}\otimes\mathrm{id}_A)=\mathrm{id}_A,\qquad(\mathrm{ev}\otimes\mathrm{id}_{A^*})\circ(\mathrm{id}_{A^*}\otimes\mathrm{coev})=\mathrm{id}_{A^*}
+\]
+（\textbf{ジグザグ等式}）を満たすものをいう．
+\end{definition}
+
+\begin{proposition}[ベクトル空間の双対]\label{prop:06-dual-fd}
+$(\cat{Vect}_\K,\otimes,\K)$ において，$V$ が双対対象をもつ $\Leftrightarrow$ $V$ は有限次元．このとき $V^*$ は双対空間で，$\mathrm{ev}(\varphi\otimes v)=\varphi(v)$，$\mathrm{coev}(1)=\sum_je_j\otimes e^j$（双対基底）．
+\end{proposition}
+\begin{proof}
+有限次元ならば $(\mathrm{id}\otimes\mathrm{ev})(\mathrm{coev}\otimes\mathrm{id})(v)=\sum_je_je^j(v)=v$（ch02 命題~\ref{prop:02-dual}）．もう一方も同様．逆に双対 $(W,\mathrm{ev},\mathrm{coev})$ があれば，$\mathrm{coev}(1)=\sum_{j=1}^Nx_j\otimes w_j$（有限和）で，ジグザグ等式から $v=\sum_jx_j\mathrm{ev}(w_j\otimes v)$ なので $V=\spn(x_1,\dots,x_N)$．
+\end{proof}
+
+\begin{remark}
+ジグザグ等式は「$\mathrm{coev}$ で生成した対の片方を $\mathrm{ev}$ で消す」という，量子テレポーテーションや位相的場の理論の「曲がった線をまっすぐにできる」性質の代数的表現である．双対対象をもつ対象のトレース $\mathrm{ev}\circ\sigma\circ\mathrm{coev}\colon I\to I$ は $\cat{Vect}$ で次元 $\dim V$ を与え，位相的場の理論では $S^1\times\Sigma$ 上の分配関数に対応する（ch88）．
+\end{remark}
+
+\subsection*{\S\ref{sec:06-monoidal} の演習}
+
+\begin{exercise}\label{ex:06-s8-dual-unique}
+双対対象は（存在すれば）一意な同型を除いて一意であることを示せ．
+\end{exercise}
+\begin{solution}
+二つの双対 $(A^*,\mathrm{ev},\mathrm{coev})$, $(A',\mathrm{ev}',\mathrm{coev}')$ について $u=(\mathrm{ev}\otimes\mathrm{id}_{A'})(\mathrm{id}_{A^*}\otimes\mathrm{coev}')\colon A^*\to A'$ と同様の $u'$ を作ると，ジグザグ等式から $u'u=\mathrm{id}$, $uu'=\mathrm{id}$．
+\end{solution}

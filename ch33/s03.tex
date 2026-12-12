@@ -1,0 +1,47 @@
+\section{Legendre 変換と超正則 Lagrangian}\label{sec:33-3}
+
+\begin{definition}[ファイバー微分]\label{def:33-fiber-derivative}
+$L$ の\textbf{ファイバー微分}（Legendre 変換）$\mathbb FL\colon\R\times TQ\to\R\times T^*Q$ を
+\[
+\mathbb FL(t,v)(w)\defeq\frac{\dd}{\dd\varepsilon}\Big|_{\varepsilon=0}L(t,v+\varepsilon w)\qquad(v,w\in T_qQ)
+\]
+で定める．座標では $p_i=\frac{\partial L}{\partial\dot q^i}$（\textbf{正準運動量}）．ファイバー Hessian $\bigl(\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}\bigr)$ が至る所正則なとき $L$ を\textbf{正則}，$\mathbb FL$ が微分同相のとき\textbf{超正則}という．
+\end{definition}
+
+\begin{theorem}[超正則性の判定]\label{thm:33-hyperregular}
+自励的な $L$ について，各 $q\in Q$ で $L_q\defeq L|_{T_qQ}$ のファイバー Hessian が正定値で，ある（したがって任意の）Riemann 計量について $L_q(v)/|v|\to\infty$（$|v|\to\infty$；\textbf{超線形}）ならば，$\mathbb FL\colon TQ\to T^*Q$ は微分同相である．
+\end{theorem}
+\begin{proof}
+\emph{局所微分同相.} 座標で $\mathbb FL(q,\dot q)=(q,\partial_{\dot q}L)$ の Jacobi 行列は $\begin{psmallmatrix}1&0\\\ast&\partial^2_{\dot q\dot q}L\end{psmallmatrix}$ で正則なので，逆関数定理（ch17 定理~\ref{thm:17-inverse}）による．
+\emph{単射.} $q$ を固定する．$v\ne w$ について $\phi(\lambda)\defeq L_q(w+\lambda(v-w))$ は $\phi''>0$ なので $\phi'(1)>\phi'(0)$，すなわち $(\mathbb FL(v)-\mathbb FL(w))(v-w)>0$．
+\emph{全射.} $p\in T_q^*Q$ について $g(v)\defeq p(v)-L_q(v)$ は超線形性から $|v|\to\infty$ で $-\infty$ に発散するので，有限次元空間 $T_qQ$ 上で最大値をとり，最大点で $dg=0$，すなわち $\mathbb FL(v)=p$．
+全単射な局所微分同相は微分同相である．
+\end{proof}
+
+\begin{definition}[エネルギーと Hamiltonian]
+$E(t,v)\defeq\mathbb FL(t,v)(v)-L(t,v)$（座標で $p_i\dot q^i-L$）を\textbf{エネルギー関数}という．$L$ が超正則のとき $H\defeq E\circ\mathbb FL^{-1}\colon\R\times T^*Q\to\R$ を \textbf{Hamiltonian} という．
+\end{definition}
+
+\begin{theorem}[Lagrange 形式と Hamilton 形式の同値性]\label{thm:33-hamilton-equivalence}
+$L$ を超正則とする．$C^2$ 曲線 $q(t)$ が Euler--Lagrange 方程式を満たすことと，$(q(t),p(t))\defeq\mathbb FL(t,q,\dot q)$ が \textbf{Hamilton の正準方程式}
+\[
+\dot q^i=\frac{\partial H}{\partial p_i},\qquad\dot p_i=-\frac{\partial H}{\partial q^i}
+\]
+を満たすことは同値である．また $\frac{\dd}{\dd t}E=-\frac{\partial L}{\partial t}$ が解に沿って成り立ち，特に自励的ならばエネルギーは保存する．
+\end{theorem}
+\begin{proof}
+$H(t,q,p)=p_i\dot q^i-L(t,q,\dot q)$（$\dot q=\dot q(t,q,p)$ は $\mathbb FL$ の逆）を微分すると，$p_i=\partial L/\partial\dot q^i$ により $\dot q$ の微分の項が消え
+\[
+\frac{\partial H}{\partial p_i}=\dot q^i,\qquad\frac{\partial H}{\partial q^i}=-\frac{\partial L}{\partial q^i},\qquad\frac{\partial H}{\partial t}=-\frac{\partial L}{\partial t}.
+\]
+第 1 式は $(q,p)=\mathbb FL(q,\dot q)$ と同値で，第 2 式から $\dot p_i=-\partial H/\partial q^i\Leftrightarrow\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}=\frac{\partial L}{\partial q^i}$．エネルギー：$\frac{\dd}{\dd t}H=\frac{\partial H}{\partial t}+\frac{\partial H}{\partial q}\dot q+\frac{\partial H}{\partial p}\dot p=\frac{\partial H}{\partial t}$．
+\end{proof}
+
+\subsection*{\S\ref{sec:33-3} の演習}
+
+\begin{exercise}\label{ex:33-s3-relativistic}
+$L(\dot{\mathbf q})=-mc^2\sqrt{1-|\dot{\mathbf q}|^2/c^2}$（$|\dot{\mathbf q}|<c$）について $\mathbb FL$ は $\{|\dot{\mathbf q}|<c\}$ から $\R^3$ への微分同相であることを示し，$H=\sqrt{m^2c^4+c^2|\mathbf p|^2}$ を導け．
+\end{exercise}
+\begin{solution}
+$\mathbf p=m\dot{\mathbf q}/\sqrt{1-|\dot{\mathbf q}|^2/c^2}$ は動径方向の単調増加な全単射 $[0,c)\to[0,\infty)$ を引き起こし，Hessian は正定値．$|\mathbf p|^2=\frac{m^2v^2}{1-v^2/c^2}$ を $v$ について解き，$H=\mathbf p\cdot\dot{\mathbf q}-L=\frac{mc^2}{\sqrt{1-v^2/c^2}}$ に代入する．
+\end{solution}

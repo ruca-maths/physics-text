@@ -1,0 +1,139 @@
+% preamble.tex -- common preamble for the Rigorous Physics Textbook.
+% Conventions: 02_Catalog_and_Design/notation_and_conventions.md (cited below as "記法 §N").
+% Engine: LuaLaTeX (luatexja). Fonts: Latin Modern + HaranoAji (luatexja default).
+
+\usepackage{luatexja}
+\ltjsetparameter{jacharrange={+2}} % Greek/Cyrillic in text are typeset with the Japanese font (it has the glyphs)
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{bm}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[backend=biber,style=alphabetic,sorting=none,maxnames=6,giveninits=false,url=true,doi=false,isbn=false]{biblatex}
+\addbibresource{refs.bib}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------- part / chapter numbering (第0部, 第0章 から始める) ----------
+\renewcommand{\thepart}{\arabic{part}}
+\renewcommand{\prepartname}{第}
+\renewcommand{\postpartname}{部}
+
+% ---------- theorem-like environments (記法 §13.1) ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{axiom}[theorem]{公理}
+\newtheorem{postulate}[theorem]{要請}
+\newtheorem{hypothesis}[theorem]{仮説}
+\newtheorem{problem}[theorem]{未解決問題}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{counterexample}[theorem]{反例}
+\newtheorem{exercise}[theorem]{演習}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem*{physicsbody}{物理的解釈}
+\newenvironment{physics}{\begin{physicsbody}}{\end{physicsbody}}
+\renewcommand{\proofname}{証明}
+\newenvironment{solution}{\begin{proof}[略解]}{\end{proof}}
+
+% ---------- rigor labels (記法 §13.2) ----------
+\newcommand{\RLabel}[1]{\textbf{\textsf{【#1】}}\nobreak\hspace{0.25em}}
+\newcommand{\LProved}{\ignorespaces}% 証明済みの主張には表示を付けない（2026-12-11 方針変更）
+\newcommand{\LSketch}{\RLabel{概略}}
+\newcommand{\LCited}[1]{\RLabel{引用}\cite{#1}\nobreak\hspace{0.25em}}
+\newcommand{\LAxiom}{\RLabel{公理}}
+\newcommand{\LHyp}{\RLabel{仮説}}
+\newcommand{\LOpen}{\RLabel{未解決}}
+\newcommand{\LHeur}{\RLabel{発見的}}
+\newcommand{\LNeedRef}{\RLabel{要文献}}
+
+% heuristic arguments are boxed and logically isolated (記法 §13.3)
+\newtcolorbox{heuristic}[1][]{breakable,colback=black!3,colframe=black!45,
+  fonttitle=\bfseries,title={発見的議論\ifx\relax#1\relax\else：#1\fi},
+  before upper={\LHeur}}
+
+% chapter-end blocks
+\newcommand{\RefsUsed}{\section*{本章で用いた文献}\addcontentsline{toc}{section}{本章で用いた文献}}
+\newcommand{\SelfCheck}{\section*{執筆後の自己点検}\addcontentsline{toc}{section}{執筆後の自己点検}}
+\newcommand{\Exercises}{\section{章末演習}}
+
+% ---------- mathematical macros (記法 §2–§12) ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\Bop}{\mathcal{B}}
+\newcommand{\Kop}{\mathcal{K}}
+\newcommand{\Alg}{\mathfrak{A}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\eqdef}{\eqqcolon}
+\newcommand{\defiff}{\mathrel{:\!\Longleftrightarrow}}% 定義による同値
+\newcommand{\st}{\mid}% 集合の内包記法の区切り
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\paren}{(}{)}
+\DeclarePairedDelimiterX{\ip}[2]{\langle}{\rangle}{#1,#2}        % inner product: antilinear in #1 (記法 §3.1)
+\DeclarePairedDelimiterX{\pair}[2]{\langle}{\rangle}{#1,#2}      % bilinear pairings
+\newcommand{\ket}[1]{\lvert #1\rangle}                % Dirac ket (記法 \S6)
+\newcommand{\bra}[1]{\langle #1\rvert}                % Dirac bra
+\DeclarePairedDelimiterX{\set}[2]{\{}{\}}{#1\,\delimsize\vert\,#2}
+\DeclarePairedDelimiterX{\comm}[2]{[}{]}{#1,#2}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Or}{O}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\dvg}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Dom}{D}                     % domain of an operator: \Dom(T)
+\newcommand{\cat}[1]{\mathsf{#1}}        % named categories: \cat{Set}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cinf}{C^{\infty}}
+\newcommand{\Cc}{C^{\infty}_{c}}
+\newcommand{\Sch}{\mathcal{S}}
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+
+\allowdisplaybreaks[2]
+\setlist{nosep,leftmargin=2.2em}

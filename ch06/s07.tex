@@ -1,0 +1,55 @@
+\section{モナドと Kan 拡張}\label{sec:06-6}
+
+\begin{definition}[モナド]
+$\mathcal C$ 上の\textbf{モナド}は自己関手 $T$ と自然変換 $\eta\colon\mathrm{Id}\Rightarrow T$, $\mu\colon T^2\Rightarrow T$ の組で，$\mu\circ T\mu=\mu\circ\mu T$, $\mu\circ T\eta=\mu\circ\eta T=\mathrm{id}_T$ を満たすもの．
+$T$ の \textbf{Eilenberg--Moore 代数}は組 $(X,a\colon TX\to X)$ で $a\circ\eta_X=\mathrm{id}_X$, $a\circ Ta=a\circ\mu_X$ を満たすもの，代数の射 $(X,a)\to(Y,b)$ は $h\circ a=b\circ Th$ を満たす $h\colon X\to Y$ である．その圏を $\mathcal C^T$ と書く．
+\end{definition}
+
+\begin{proposition}[随伴からモナド，モナドから随伴]\label{prop:06-monad}
+(1) 随伴 $F\dashv G$（単位 $\eta$，余単位 $\varepsilon$）について $(GF,\eta,G\varepsilon F)$ は $\mathcal C$ 上のモナドである．
+(2) 任意のモナド $T$ について，$F^T(X)=(TX,\mu_X)$, $G^T(X,a)=X$ は随伴 $F^T\dashv G^T$ を定め，(1) によってこれから得られるモナドは $T$ に等しい．
+\end{proposition}
+\begin{proof}
+(1) $\mu=G\varepsilon F$ とおく．結合律 $G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=G\varepsilon_{FA}\circ G\varepsilon_{FGFA}$ は $\varepsilon$ の自然性（射 $\varepsilon_{FA}$ に適用）を $G$ で写したもの．単位律は三角等式 $G\varepsilon_{FA}\circ\eta_{GFA}=\mathrm{id}$ と，$\varepsilon_{FA}\circ F\eta_A=\mathrm{id}$ を $G$ で写したもの．
+(2) $(TX,\mu_X)$ はモナドの公理により代数であり，$Th$ は代数の射なので $F^T$ は関手．全単射 $\mathcal C^T((TX,\mu_X),(Y,b))\cong\mathcal C(X,Y)$ を $h\mapsto h\circ\eta_X$，逆を $f\mapsto b\circ Tf$ で与える：$b\circ T(h\eta_X)=h\circ\mu_X\circ T\eta_X=h$（$h$ は代数の射），$b\circ Tf\circ\eta_X=b\circ\eta_Y\circ f=f$（$\eta$ の自然性と代数の単位律）．$b\circ Tf$ が代数の射であることは $b\circ Tb=b\circ\mu_Y$ と $\mu$ の自然性から．自然性は明らか．この随伴の単位は $\eta$，$G^TF^T=T$，余単位は $\varepsilon_{(Y,b)}=b$ で $G^T\varepsilon F^T=\mu$．
+\end{proof}
+
+\begin{definition}[Kan 拡張]
+$K\colon\mathcal A\to\mathcal B$, $F\colon\mathcal A\to\mathcal C$ について，関手 $L\colon\mathcal B\to\mathcal C$ と自然変換 $\alpha\colon F\Rightarrow L\circ K$ の組が，任意の組 $(H,\gamma\colon F\Rightarrow HK)$ に対し $\gamma=(\sigma K)\circ\alpha$ となる自然変換 $\sigma\colon L\Rightarrow H$ が一意に存在するとき，\textbf{左 Kan 拡張} $\mathrm{Lan}_KF$ という．
+\end{definition}
+
+\begin{theorem}[左 Kan 拡張の各点公式]\label{thm:06-kan}
+$\mathcal A$ が小さく，$\mathcal B$ が局所的に小さく，$\mathcal C$ が余完備ならば，$b\in\mathcal B$ について，コンマ圏 $(K\downarrow b)$（対象は $(a,f\colon Ka\to b)$）上の図式 $(a,f)\mapsto F(a)$ の余極限
+\[
+L(b)=\colim_{(a,\,f\colon Ka\to b)}F(a)
+\]
+は左 Kan 拡張 $\mathrm{Lan}_KF$ を与える．
+\end{theorem}
+\begin{proof}
+$(K\downarrow b)$ は小さい（$\mathcal A$ が小さく $\mathcal B$ が局所的に小さい）．余極限の入射を $\iota^b_{(a,f)}\colon F(a)\to L(b)$ と書く．$\beta\colon b\to b'$ について，$(\iota^{b'}_{(a,\beta f)})$ は $(K\downarrow b)$ 上の余錐なので，$L(\beta)\iota^b_{(a,f)}=\iota^{b'}_{(a,\beta f)}$ となる $L(\beta)$ が一意に存在し，一意性から $L$ は関手．$\alpha_a\defeq\iota^{Ka}_{(a,\mathrm{id})}$ は自然変換 $F\Rightarrow LK$ であり（$u\colon a\to a'$ について $LK(u)\alpha_a=\iota^{Ka'}_{(a,Ku)}=\alpha_{a'}F(u)$，後者は余錐の条件），一般に $\iota^b_{(a,f)}=L(f)\alpha_a$．
+組 $(H,\gamma)$ について，$(H(f)\gamma_a)_{(a,f)}$ は余錐（$\gamma$ の自然性）なので，$\sigma_b\iota^b_{(a,f)}=H(f)\gamma_a$ となる $\sigma_b$ が一意に存在し，入射の性質から $\sigma$ は自然，$\sigma_{Ka}\alpha_a=\gamma_a$．逆に $(\sigma K)\alpha=\gamma$ を満たす自然な $\sigma$ は $\sigma_b\iota^b_{(a,f)}=\sigma_bL(f)\alpha_a=H(f)\sigma_{Ka}\alpha_a=H(f)\gamma_a$ を満たすので一意である．
+\end{proof}
+
+\begin{corollary}[前層は表現可能関手の余極限]\label{cor:06-density}
+小さい圏 $\mathcal C$ 上の前層 $P\colon\mathcal C^\op\to\cat{Set}$ は，その要素の圏（対象は $(A,x\in P(A))$）上の図式 $(A,x)\mapsto\mathcal C(-,A)$ の余極限である．
+\end{corollary}
+\begin{proof}
+米田の補題により $x\in P(A)$ は自然変換 $\hat x\colon\mathcal C(-,A)\Rightarrow P$ に対応し，$(\hat x)$ は余錐をなす．前層の圏の余極限は各点で計算される（$\cat{Set}$ の余極限を各対象で取り，射は普遍性で誘導する）ので，各 $B$ で $\colim_{(A,x)}\mathcal C(B,A)\to P(B)$ が全単射であることを示せばよい．$\cat{Set}$ での余極限は非交和 $\coprod_{(A,x)}\mathcal C(B,A)$ を，$u\colon(A,x)\to(A',x')$（$P(u)x'=x$）について $g\in\mathcal C(B,A)$ と $ug\in\mathcal C(B,A')$ を同一視する同値関係で割ったもの．写像は $[(A,x,g)]\mapsto P(g)x$．全射：$y\in P(B)$ は $[(B,y,\mathrm{id})]$ の像．単射：$(A,x,g)\sim(B,P(g)x,\mathrm{id})$（$g\colon(B,P(g)x)\to(A,x)$ による同一視）なので，各類は $(B,y,\mathrm{id})$ の形の代表をもち，像 $y$ で決まる．
+\end{proof}
+
+\begin{remark}
+随伴・極限・米田の補題はすべて Kan 拡張の特別な場合として表現できる（「すべての概念は Kan 拡張である」）．本書では Kan 拡張を，局所観測量の代数の「時空の開集合からの延長」（ch79）や，層の押し出し・引き戻しの記述に用いる．
+\end{remark}
+
+\begin{example}[モナドの例]
+(1) 忘却関手と自由ベクトル空間の随伴から得られるモナド $T(S)=\K^{(S)}$（有限台の形式的一次結合）の Eilenberg--Moore 代数は $\K$ 上のベクトル空間にほかならない．(2) 冪集合モナド $\mathcal P$（$\eta(x)=\{x\}$, $\mu=\bigcup$）の代数は完備束（上限を構造写像とする）．(3) 確率分布のモナド（有限台の確率測度）は，確率過程の合成の構造を記述する．
+\end{example}
+
+\subsection*{\S\ref{sec:06-6} の演習}
+
+\begin{exercise}\label{ex:06-s7-adjoint-unique}
+二つの関手 $F,F'\colon\mathcal C\to\mathcal D$ がともに $G$ の左随伴ならば，単位と両立する自然同型 $F\cong F'$ が一意に存在することを示せ．
+\end{exercise}
+\begin{solution}
+命題~\ref{prop:06-adjoint-unique} の同型は $\eta'_A$ の普遍性から $F(\eta)$ に対応する射として一意に定まる（定理~\ref{thm:06-adjoint-defs}(c)）．
+\end{solution}

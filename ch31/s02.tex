@@ -1,0 +1,60 @@
+\section{組紐モノイダル圏と対称モノイダル圏}\label{sec:31-2}
+
+一貫性定理（定理~\ref{thm:31-coherence}）と厳密化（定理~\ref{thm:31-strictification}）により，以下では記述を簡潔にするため結合・単位の同型を省略して書く．
+
+\begin{definition}[組紐]\label{def:31-braiding}
+モノイダル圏 $\mathcal C$ の\textbf{組紐}とは，自然同型 $c_{A,B}\colon A\otimes B\to B\otimes A$ で二つの六角形等式
+\[
+c_{A,B\otimes C}=(\mathrm{id}_B\otimes c_{A,C})\circ(c_{A,B}\otimes\mathrm{id}_C),\qquad c_{A\otimes B,C}=(c_{A,C}\otimes\mathrm{id}_B)\circ(\mathrm{id}_A\otimes c_{B,C})
+\]
+を満たすものをいう．$c_{B,A}\circ c_{A,B}=\mathrm{id}$ が成り立つとき\textbf{対称}という．組紐モノイダル圏の間の\textbf{組紐モノイダル関手}とは，$F(c_{A,B})\circ\phi_{A,B}=\phi_{B,A}\circ c'_{F(A),F(B)}$ を満たすモノイダル関手をいう．
+\end{definition}
+
+\begin{example}\label{ex:31-braided-examples}
+\begin{enumerate}
+\item $\cat{Vect}$, $\cat{Rep}(G)$ は $c(v\otimes w)=w\otimes v$ で対称．
+\item 超ベクトル空間（$\Z/2$ 次数付き）の圏は $c(v\otimes w)=(-1)^{|v||w|}w\otimes v$ で対称（フェルミオンの符号）．
+\item アーベル群 $\Gamma$ と，双指標 $\beta\colon\Gamma\times\Gamma\to\C^\times$（各変数について準同型）について，$\Gamma$ 次数付きベクトル空間の圏に $c(v\otimes w)=\beta(g,h)w\otimes v$（$v\in V_g$, $w\in W_h$）を入れると組紐モノイダル圏で，$\beta(g,h)\beta(h,g)=1$ のとき対称．$\Gamma=\Z$, $\beta(m,n)=e^{\ii\pi\vartheta mn}$ は「統計角 $\pi\vartheta$ の任意粒子」のおもちゃのモデルである．
+\end{enumerate}
+\end{example}
+\begin{proof}
+(3) 六角形等式は $\beta(g,h+k)=\beta(g,h)\beta(g,k)$ と $\beta(g+h,k)=\beta(g,k)\beta(h,k)$ に帰着し，自然性は次数を保つ写像について明らか．(2) は (3) で $\Gamma=\Z/2$, $\beta(g,h)=(-1)^{gh}$．
+\end{proof}
+
+\begin{theorem}[Yang--Baxter 方程式]\label{thm:31-yang-baxter}
+組紐モノイダル圏において，対象 $A,B,C$ について
+\[
+(c_{B,C}\otimes\mathrm{id}_A)\circ(\mathrm{id}_B\otimes c_{A,C})\circ(c_{A,B}\otimes\mathrm{id}_C)=(\mathrm{id}_C\otimes c_{A,B})\circ(c_{A,C}\otimes\mathrm{id}_B)\circ(\mathrm{id}_A\otimes c_{B,C}).
+\]
+\end{theorem}
+\begin{proof}
+第 1 の六角形等式から左辺は $(c_{B,C}\otimes\mathrm{id}_A)\circ c_{A,B\otimes C}$．$c_{A,-}$ の第 2 変数についての自然性を射 $c_{B,C}\colon B\otimes C\to C\otimes B$ に適用すると $(c_{B,C}\otimes\mathrm{id}_A)\circ c_{A,B\otimes C}=c_{A,C\otimes B}\circ(\mathrm{id}_A\otimes c_{B,C})$．再び第 1 の六角形等式で $c_{A,C\otimes B}=(\mathrm{id}_C\otimes c_{A,B})\circ(c_{A,C}\otimes\mathrm{id}_B)$ と展開すれば右辺を得る．
+\end{proof}
+
+\begin{definition}[組紐群]
+$n\ge2$ について，生成元 $\sigma_1,\dots,\sigma_{n-1}$ と関係式
+\[
+\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1},\qquad\sigma_i\sigma_j=\sigma_j\sigma_i\ (|i-j|\ge2)
+\]
+で定まる群を（Artin の）\textbf{組紐群} $B_n$ という．$B_n\to\mathfrak S_n$, $\sigma_i\mapsto(i\ i+1)$ は全射準同型で，その核は\textbf{純組紐群}である．$B_n$ は平面内の $n$ 点の配置空間の基本群に同型である（\RLabel{引用}\cite{M44}）．
+\end{definition}
+
+\begin{corollary}[組紐群の表現]\label{cor:31-braid-representation}
+組紐モノイダル圏の対象 $A$ について，$\sigma_i\mapsto\mathrm{id}_{A^{\otimes(i-1)}}\otimes c_{A,A}\otimes\mathrm{id}_{A^{\otimes(n-i-1)}}$ は準同型 $B_n\to\operatorname{Aut}(A^{\otimes n})$ を定める．圏が対称ならば，これは $\mathfrak S_n$ の表現を経由する．
+\end{corollary}
+\begin{proof}
+第 1 の関係式は定理~\ref{thm:31-yang-baxter}（$A=B=C$）にテンソル積で恒等射を付けたもの，第 2 は $\otimes$ の関手性．対称ならば $c_{A,A}^2=\mathrm{id}$ で，$\mathfrak S_n$ は $B_n$ に関係式 $\sigma_i^2=1$ を加えたものである（$\mathfrak S_n$ の Coxeter 表示）．
+\end{proof}
+
+\begin{remark}[量子統計]
+3 次元以上の空間では同種粒子の交換は $\mathfrak S_n$ で記述され，その 1 次元表現（自明・符号）がボース統計・フェルミ統計を与える（ch57）．2 次元空間では配置空間の基本群が $B_n$ で，$\sigma_i\mapsto e^{\ii\vartheta}$ の 1 次元表現（任意の $\vartheta$）や高次元表現（非可換エニオン）が可能になる．後者はモジュラーテンソル圏で記述される（\S\ref{sec:31-6}）．
+\end{remark}
+
+\subsection*{\S\ref{sec:31-2} の演習}
+
+\begin{exercise}\label{ex:31-s2-inverse-braiding}
+$c'_{A,B}\defeq c_{B,A}^{-1}$ も組紐であることを示せ（\textbf{逆組紐}）．対称であることと $c=c'$ は同値である．
+\end{exercise}
+\begin{solution}
+六角形等式の逆をとると，第 1 と第 2 の等式が入れ替わる：例えば第 2 の等式 $c_{B\otimes C,A}=(c_{B,A}\otimes\mathrm{id})(\mathrm{id}\otimes c_{C,A})$ の逆は $c'_{A,B\otimes C}=(\mathrm{id}\otimes c'_{A,C})(c'_{A,B}\otimes\mathrm{id})$．
+\end{solution}

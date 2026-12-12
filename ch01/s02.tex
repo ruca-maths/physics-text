@@ -1,0 +1,303 @@
+\section{数列の極限}\label{sec:01-2}
+
+\subsection{収束の定義}
+
+\begin{definition}[数列]
+写像 $x\colon\N\to\R$ を\textbf{実数列}（あるいは単に数列）といい，$x_n\defeq x(n)$ と書いて $(x_n)_{n\in\N}$ あるいは $(x_n)$ と表す．$\N_{\ge m}$ から $\R$ への写像も数列と呼ぶ．
+\end{definition}
+
+\begin{definition}[収束・極限]\label{def:01-conv}
+数列 $(x_n)$ と $\alpha\in\R$ について
+\[
+\lim_{n\to\infty}x_n=\alpha\quad\defiff\quad\forall\varepsilon>0\ \ \exists N\in\N\ \ \forall n\in\N\ \ \bigl(n\ge N\ \Rightarrow\ |x_n-\alpha|<\varepsilon\bigr)
+\]
+と定め，このとき $(x_n)$ は $\alpha$ に\textbf{収束する}といい，$\alpha$ を $(x_n)$ の\textbf{極限}（極限値）という．$x_n\to\alpha\ (n\to\infty)$ とも書く．ある $\alpha\in\R$ に収束する数列を\textbf{収束列}，収束しない数列を\textbf{発散する}数列という．
+\end{definition}
+
+この定義は次のように読む：「誤差の許容範囲 $\varepsilon>0$ をどんなに小さく指定しても，番号 $N$ を十分大きくとれば，$N$ 番目以降のすべての項が $\alpha$ から $\varepsilon$ 未満の距離にある」．$N$ は一般に $\varepsilon$ に依存する．「$n$ が無限大になるとき」という表現は，この $\forall\exists\forall$ の形の主張の略記であり，無限大という数を用いているわけではない．
+
+\begin{remark}
+定義の中の $|x_n-\alpha|<\varepsilon$ を $|x_n-\alpha|\le\varepsilon$ に，あるいは $\varepsilon$ を $C\varepsilon$（$C>0$ は定数）に置き換えても同値な定義を得る．実際 $\varepsilon$ は任意なので $\varepsilon/2$ や $\varepsilon/C$ に対して元の定義を用いればよい．以下の証明ではこの自由度を断らずに用いる．
+\end{remark}
+
+\begin{example}\label{ex:01-basic-limits}
+(1) 定数列 $x_n=c$ は $c$ に収束する（任意の $\varepsilon$ に対し $N=0$）．
+(2) $\lim_{n\to\infty}\frac1n=0$（$n\ge1$）．実際，$\varepsilon>0$ に対し Archimedes 性（定理~\ref{thm:01-archimedes-main}）で $N>1/\varepsilon$ をとると，$n\ge N$ ならば $0<\frac1n\le\frac1N<\varepsilon$．
+(3) $\lim_{n\to\infty}\frac{2n+1}{3n-1}=\frac23$．$\bigl|\frac{2n+1}{3n-1}-\frac23\bigr|=\frac{5}{3(3n-1)}\le\frac5{6n}$（$n\ge1$）であるから，$N>\frac5{6\varepsilon}$ をとればよい．
+(4) $x_n=(-1)^n$ は発散する．$\alpha$ に収束すると仮定し $\varepsilon=1$ に対する $N$ をとると，$|1-\alpha|<1$ かつ $|-1-\alpha|<1$ で，$2=|1-(-1)|\le|1-\alpha|+|\alpha+1|<2$ となり矛盾．
+\end{example}
+
+\begin{proposition}[極限の一意性と有界性]\label{prop:01-limits}
+(1) 収束列の極限はただ一つである：$x_n\to\alpha$ かつ $x_n\to\beta$ ならば $\alpha=\beta$．
+(2) 収束列は有界である：$x_n\to\alpha$ ならば $\exists M>0\ \forall n\ (|x_n|\le M)$．
+(3)（順序の保存）$x_n\to\alpha$, $y_n\to\beta$ で，ある $N_0$ 以降 $x_n\le y_n$ ならば $\alpha\le\beta$．
+(4)（はさみうちの原理）$x_n\le z_n\le y_n$（$n\ge N_0$）で $x_n\to\alpha$, $y_n\to\alpha$ ならば $z_n\to\alpha$．
+\end{proposition}
+\begin{proof}
+(1) $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
+(2) $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
+(3) $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
+(4) $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
+\end{proof}
+
+\begin{remark}
+(3) で $x_n<y_n$ と仮定しても結論は $\alpha\le\beta$ までしか言えない：$x_n=0<y_n=1/n$ で極限はともに $0$．
+\end{remark}
+
+\begin{proposition}[極限と四則演算]\label{prop:01-limit-arith}
+$x_n\to\alpha$, $y_n\to\beta$ とする．
+\begin{enumerate}
+\item $x_n+y_n\to\alpha+\beta$，\quad $cx_n\to c\alpha$（$c\in\R$），\quad $x_ny_n\to\alpha\beta$．
+\item $\beta\ne0$ ならば，ある $N_0$ が存在して $n\ge N_0\Rightarrow y_n\ne0$ であり，$\dfrac{x_n}{y_n}\to\dfrac\alpha\beta$（$n\ge N_0$ の数列として）．
+\item $|x_n|\to|\alpha|$．また $x_n\ge0$ ならば $\sqrt[k]{x_n}\to\sqrt[k]\alpha$（$k\ge1$）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $|(x_n+y_n)-(\alpha+\beta)|\le|x_n-\alpha|+|y_n-\beta|$．積については，(2) of 命題~\ref{prop:01-limits} の $M$（$|x_n|\le M$）を用いて
+\[
+|x_ny_n-\alpha\beta|=|x_n(y_n-\beta)+\beta(x_n-\alpha)|\le M|y_n-\beta|+|\beta||x_n-\alpha|.
+\]
+$\varepsilon>0$ に対し，$|y_n-\beta|<\varepsilon/(2M)$, $|x_n-\alpha|<\varepsilon/(2|\beta|+1)$ となる番号以降で右辺 $<\varepsilon$．
+(2) $\varepsilon=|\beta|/2$ に対する $N_0$ をとると，$n\ge N_0$ で $|y_n|\ge|\beta|-|y_n-\beta|>|\beta|/2>0$．このとき
+\[
+\Bigl|\frac1{y_n}-\frac1\beta\Bigr|=\frac{|\beta-y_n|}{|y_n||\beta|}\le\frac{2}{|\beta|^2}|y_n-\beta|
+\]
+から $1/y_n\to1/\beta$ で，(1) の積の場合を適用する．
+(3) $\bigl||x_n|-|\alpha|\bigr|\le|x_n-\alpha|$（命題~\ref{prop:01-abs}(5)）．冪根：$\alpha=0$ ならば $\sqrt[k]{x_n}<\varepsilon\Leftrightarrow x_n<\varepsilon^k$．$\alpha>0$ ならば，$u=\sqrt[k]{x_n}$, $v=\sqrt[k]\alpha$ について $u^k-v^k=(u-v)\sum_{j=0}^{k-1}u^jv^{k-1-j}$ で，和は $v^{k-1}$ 以上なので $|u-v|\le|x_n-\alpha|/\alpha^{(k-1)/k}$．
+\end{proof}
+
+\begin{definition}[無限大への発散]\label{def:01-diverge-infty}
+\[
+\lim_{n\to\infty}x_n=+\infty\quad\defiff\quad\forall M\in\R\ \ \exists N\in\N\ \ \forall n\ge N\ \ (x_n>M),
+\]
+同様に $\lim x_n=-\infty\defiff\forall M\ \exists N\ \forall n\ge N\ (x_n<M)$．このとき $(x_n)$ は $\pm\infty$ に\textbf{発散する}という（収束するとはいわない）．
+\end{definition}
+
+\begin{proposition}\label{prop:01-infty-arith}
+(1) $x_n\to+\infty$ で $(y_n)$ が下に有界ならば $x_n+y_n\to+\infty$．
+(2) $x_n\to+\infty$ で，ある $c>0$ と $N_0$ について $y_n\ge c$（$n\ge N_0$）ならば $x_ny_n\to+\infty$．
+(3) $x_n>0$ について $x_n\to+\infty\Leftrightarrow1/x_n\to0$．
+\end{proposition}
+\begin{proof}
+(1) $y_n\ge-K$ とする．$M$ に対し $x_n>M+K$（$n\ge N$）ならば $x_n+y_n>M$．(2) $M>0$ に対し $x_n>M/c$ ならば $x_ny_n>M$．(3) $x_n>1/\varepsilon\Leftrightarrow0<1/x_n<\varepsilon$．
+\end{proof}
+
+\subsection{重要な極限}
+
+\begin{proposition}[基本的な極限]\label{prop:01-important-limits}
+\begin{enumerate}
+\item $|a|<1\ \Rightarrow\ \lim_{n\to\infty}a^n=0$；\quad $a>1\ \Rightarrow\ \lim a^n=+\infty$．
+\item $a>0\ \Rightarrow\ \lim_{n\to\infty}a^{1/n}=1$．
+\item $\lim_{n\to\infty}n^{1/n}=1$．
+\item $a>1$, $k\in\N$ $\Rightarrow$ $\lim_{n\to\infty}\dfrac{n^k}{a^n}=0$．
+\item $a\in\R\ \Rightarrow\ \lim_{n\to\infty}\dfrac{a^n}{n!}=0$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $a>1$ のとき $a=1+h$, $h>0$ として Bernoulli の不等式（補題~\ref{lem:01-bernoulli}）$a^n\ge1+nh$ と Archimedes 性から $a^n\to+\infty$．$0<|a|<1$ ならば $|a^n|=1/(1/|a|)^n\to0$（命題~\ref{prop:01-infty-arith}(3)）．$a=0$ は明らか．
+(2) $a\ge1$ とし $h_n=a^{1/n}-1\ge0$ とおくと $a=(1+h_n)^n\ge1+nh_n$ から $0\le h_n\le(a-1)/n\to0$．$0<a<1$ ならば $a^{1/n}=1/(1/a)^{1/n}\to1$．
+(3) $h_n=n^{1/n}-1\ge0$ とすると，二項展開（補題~\ref{lem:01-bernoulli}(2)）の第 3 項だけを残して $n=(1+h_n)^n\ge\binom n2h_n^2$（$n\ge2$），よって $0\le h_n\le\sqrt{2/(n-1)}\to0$．
+(4) $a=1+h$ とすると $n>k$ で $a^n\ge\binom n{k+1}h^{k+1}$，かつ $n\ge2(k+1)$ で $\binom n{k+1}\ge\frac{(n/2)^{k+1}}{(k+1)!}$．よって $0<n^k/a^n\le\frac{2^{k+1}(k+1)!}{h^{k+1}}\cdot\frac1n\to0$．
+(5) $K\in\N$ を $K\ge2|a|$ にとると，$n>K$ で $\frac{|a|^n}{n!}=\frac{|a|^K}{K!}\prod_{j=K+1}^n\frac{|a|}j\le\frac{|a|^K}{K!}2^{-(n-K)}\to0$．
+\end{proof}
+
+\subsection{単調収束定理と Napier の数}
+
+\begin{definition}[単調列]
+数列 $(x_n)$ が\textbf{単調非減少}（単調増加）であるとは $\forall n\ (x_n\le x_{n+1})$，\textbf{狭義単調増加}であるとは $\forall n\ (x_n<x_{n+1})$ をいう．単調非増加・狭義単調減少も同様に定める．これらを総称して\textbf{単調列}という．
+\end{definition}
+
+\begin{theorem}[単調収束定理]\label{thm:01-monotone}
+上に有界な単調非減少列は収束し，
+\[
+\lim_{n\to\infty}x_n=\sup_{n\in\N}x_n\defeq\sup\{x_n\st n\in\N\}.
+\]
+下に有界な単調非増加列は $\inf_nx_n$ に収束する．上に有界でない単調非減少列は $+\infty$ に発散する．
+\end{theorem}
+\begin{proof}
+$s=\sup_nx_n$ は上限公理により存在する．$\varepsilon>0$ に対し，補題~\ref{lem:01-sup} により $x_N>s-\varepsilon$ となる $N$ があり，$n\ge N$ で $s-\varepsilon<x_N\le x_n\le s$．非増加列は $(-x_n)$ に適用する．上に有界でなければ，任意の $M$ について $x_N>M$ となる $N$ があり，$n\ge N$ で $x_n\ge x_N>M$．
+\end{proof}
+
+\begin{theorem}[Napier の数 $e$]\label{thm:01-e}
+$a_n=\bigl(1+\frac1n\bigr)^n$, $b_n=\sum_{k=0}^n\frac1{k!}$（$n\ge1$）とおく．
+\begin{enumerate}
+\item $(a_n)$ は単調増加で $a_n<3$；$(b_n)$ は単調増加で $b_n<3$．したがって両者は収束する．
+\item $\displaystyle e\defeq\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^n=\lim_{n\to\infty}\sum_{k=0}^n\frac1{k!}$．
+\item $2<e<3$ であり，$e$ は無理数である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 二項展開により
+\[
+a_n=\sum_{k=0}^n\binom nk\frac1{n^k}=\sum_{k=0}^n\frac1{k!}\prod_{j=1}^{k-1}\Bigl(1-\frac jn\Bigr).
+\]
+各項は $n$ について増加し，$a_{n+1}$ は項が一つ多いので $a_n<a_{n+1}$．また $a_n\le b_n$．$b_n\le1+\sum_{k=1}^n2^{-(k-1)}<3$（$k!\ge2^{k-1}$）．
+(2) $a=\lim a_n$, $b=\lim b_n$ とする．$a_n\le b_n$ から $a\le b$．逆に $m$ を固定し $n\ge m$ とすると $a_n\ge\sum_{k=0}^m\frac1{k!}\prod_{j<k}(1-\frac jn)$ で，$n\to\infty$ として（有限和の極限，命題~\ref{prop:01-limit-arith}）$a\ge b_m$．$m\to\infty$ で $a\ge b$．
+(3) $e\ge b_2=2.5>2$．$e<3$：$e-b_n=\lim_m\sum_{k=n+1}^m\frac1{k!}\le\frac1{(n+1)!}\sum_{j\ge0}(n+2)^{-j}=\frac{n+2}{(n+1)!(n+1)}$ で，$n=2$ として $e\le2.5+\frac4{18}<3$．$e=p/q$（$p,q\in\N_{\ge1}$）と仮定すると，$q!(e-b_q)$ は整数で $0<q!(e-b_q)\le\frac{q+2}{(q+1)^2}<1$ となり矛盾．
+\end{proof}
+
+\subsection{部分列と Bolzano--Weierstrass の定理}
+
+\begin{definition}[部分列]
+狭義単調増加な写像 $k\mapsto n_k$（$\N\to\N$）について，数列 $(x_{n_k})_{k\in\N}$ を $(x_n)$ の\textbf{部分列}という．帰納法により $n_k\ge k$ である．
+\end{definition}
+
+\begin{proposition}\label{prop:01-subseq}
+$x_n\to\alpha$ ならば，任意の部分列について $x_{n_k}\to\alpha$．
+\end{proposition}
+\begin{proof}
+$n\ge N\Rightarrow|x_n-\alpha|<\varepsilon$ ならば，$k\ge N$ で $n_k\ge k\ge N$．
+\end{proof}
+
+\begin{lemma}[単調部分列の存在]\label{lem:01-monotone-subseq}
+任意の数列は単調な部分列をもつ．
+\end{lemma}
+\begin{proof}
+番号 $m$ が\textbf{山}であるとは $\forall n>m\ (x_n<x_m)$ が成り立つことをいう．山が無限個あれば，それらを小さい順に $m_0<m_1<\cdots$ と並べると $x_{m_0}>x_{m_1}>\cdots$ で狭義単調減少な部分列を得る．山が有限個ならば，最後の山より大きい $n_0$ をとる．$n_0$ は山でないので $n_1>n_0$ で $x_{n_1}\ge x_{n_0}$ となるものがあり，$n_1$ も山でないので $n_2>n_1$ で $x_{n_2}\ge x_{n_1}$，以下同様にして（再帰定理，ch00 定理~\ref{thm:00-recursion}）単調非減少な部分列を得る．
+\end{proof}
+
+\begin{theorem}[Bolzano--Weierstrass]\label{thm:01-bw}
+有界な実数列は収束する部分列をもつ．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:01-monotone-subseq} による単調部分列は有界なので，単調収束定理により収束する．
+\end{proof}
+
+\subsection{Cauchy 列と完備性}
+
+\begin{definition}[Cauchy 列]\label{def:01-cauchy}
+\[
+(x_n)\text{ が Cauchy 列}\quad\defiff\quad\forall\varepsilon>0\ \ \exists N\in\N\ \ \forall m,n\ge N\ \ (|x_m-x_n|<\varepsilon).
+\]
+\end{definition}
+
+Cauchy 列の定義には極限値 $\alpha$ が現れない．したがって「数列が収束するか」を極限値を知らずに判定できる．
+
+\begin{theorem}[Cauchy の収束判定法]\label{thm:01-cauchy}
+実数列 $(x_n)$ について
+\[
+(x_n)\text{ が収束する}\quad\Longleftrightarrow\quad(x_n)\text{ は Cauchy 列である}.
+\]
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) $n\ge N\Rightarrow|x_n-\alpha|<\varepsilon/2$ ならば，$m,n\ge N$ で $|x_m-x_n|\le|x_m-\alpha|+|\alpha-x_n|<\varepsilon$．
+($\Leftarrow$) Cauchy 列は有界である：$\varepsilon=1$ に対する $N$ について $|x_n|\le|x_N|+1$（$n\ge N$）．Bolzano--Weierstrass の定理により収束部分列 $x_{n_k}\to\alpha$ がある．$\varepsilon>0$ に対し，$m,n\ge N\Rightarrow|x_m-x_n|<\varepsilon/2$ となる $N$ と，$k\ge K\Rightarrow|x_{n_k}-\alpha|<\varepsilon/2$ となる $K$ をとる．$n\ge N$ について $k\ge\max\{K,N\}$ を一つとれば $n_k\ge k\ge N$ で $|x_n-\alpha|\le|x_n-x_{n_k}|+|x_{n_k}-\alpha|<\varepsilon$．
+\end{proof}
+
+ここまでの議論は，すべて上限公理から出発した．逆に，Archimedes 的な順序体ではこれらの性質のどれもが上限公理と同値である．数列の収束・単調性・Cauchy 列・部分列の定義は，任意の順序体 $F$ において $\R$ を $F$ に置き換えて同じ式で定める．
+
+\begin{theorem}[完備性の同値な言い換え]\label{thm:01-completeness}
+Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$）について，次の (a)--(e) は同値である．
+\begin{enumerate}
+\item[(a)]（上限公理）$\forall S\subset F\ \bigl(S\ne\emptyset\wedge S\text{ は上に有界}\Rightarrow\sup S\text{ が存在}\bigr)$．
+\item[(b)]（単調収束定理）上に有界な単調非減少列は $F$ の元に収束する．
+\item[(c)]（Bolzano--Weierstrass）有界な数列は $F$ の元に収束する部分列をもつ．
+\item[(d)]（Cauchy 完備性）Cauchy 列は $F$ の元に収束する．
+\item[(e)]（区間縮小法）$F$ の閉区間の減少列 $[a_n,b_n]$ で $b_n-a_n\to0$ となるものは共通部分をもつ．
+\end{enumerate}
+特に $\R$ では (a)--(e) がすべて成り立つ．
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(b) は定理~\ref{thm:01-monotone} の証明，(b)$\Rightarrow$(c) は定理~\ref{thm:01-bw} の証明，(c)$\Rightarrow$(d) は定理~\ref{thm:01-cauchy} の証明がそのまま $F$ で通用する（これらの証明では上限公理を単調収束定理を通してしか用いていない）．
+(d)$\Rightarrow$(e)：$m\ge n$ について $|a_m-a_n|\le b_n-a_n$ なので $(a_n)$ は Cauchy 列で，(d) により $a_n\to c$．$a_m\le b_n$（$m\ge n$ では $a_m\le b_m\le b_n$）から $c\le b_n$，$(a_m)$ の単調性から $a_n\le c$．
+(e)$\Rightarrow$(a)：$S$ を空でなく上に有界とし，$a_0\in S$, $b_0$ を上界とする（$a_0=b_0$ ならそれが最大元）．$c=(a_n+b_n)/2$ が上界ならば $[a_{n+1},b_{n+1}]=[a_n,c]$，そうでなければ $[c,b_n]$ とする．各 $b_n$ は上界であり，各 $a_n$ について $x\ge a_n$ となる $x\in S$ が存在する（$a_n$ を更新するのは $c$ が上界でないとき）．$b_n-a_n=2^{-n}(b_0-a_0)\to0$（Archimedes 性と $2^n\ge n$）．(e) により $s\in\bigcap[a_n,b_n]$ がある．$x\in S$ について $x\le b_n$ で $b_n-s\le b_n-a_n\to0$ なので $x\le s$．$\varepsilon>0$ に対し $b_n-a_n<\varepsilon$ となる $n$ をとると，$x\ge a_n\ge s-\varepsilon$ となる $x\in S$ がある（$x>s-\varepsilon$ を得るには $\varepsilon/2$ で行う）．補題~\ref{lem:01-sup} により $s=\sup S$．
+\end{proof}
+
+\begin{remark}
+Archimedes 性の仮定は (b)--(e) から (a) を導くために必要である．実際，有理関数体 $\R(t)$ に「$t$ はすべての実数より大きい」という順序を入れた順序体では，Archimedes 性が成り立たず，$1/t^n$ のような列の扱いが変わる（演習~\ref{ex:01-s2-nonarch}）．
+\end{remark}
+
+\subsection{上極限と下極限}
+
+\begin{definition}[上極限・下極限]\label{def:01-limsup}
+数列 $(x_n)$ に対し
+\[
+\limsup_{n\to\infty}x_n\defeq\inf_{n\in\N}\ \sup_{k\ge n}x_k,\qquad\liminf_{n\to\infty}x_n\defeq\sup_{n\in\N}\ \inf_{k\ge n}x_k
+\]
+と定める（$\overline\R$ における上限・下限，定義~\ref{def:01-extended}）．$s_n=\sup_{k\ge n}x_k$ は単調非増加，$i_n=\inf_{k\ge n}x_k$ は単調非減少なので，$\limsup x_n=\lim s_n$, $\liminf x_n=\lim i_n$（$\overline\R$ における極限）である．
+\end{definition}
+
+\begin{definition}[集積値]
+$\alpha\in\R$ が $(x_n)$ の\textbf{集積値}であるとは，$\alpha$ に収束する部分列が存在することをいう．同値な条件として $\forall\varepsilon>0\ \forall N\ \exists n\ge N\ (|x_n-\alpha|<\varepsilon)$．
+\end{definition}
+
+\begin{proposition}[上極限の性質]\label{prop:01-limsup}
+$(x_n)$ を有界な数列とし，$L=\limsup x_n$, $\ell=\liminf x_n$ とする．
+\begin{enumerate}
+\item $\ell\le L$ であり，$L$ は次で特徴づけられる：
+\[
+\forall\varepsilon>0\quad\Bigl(\exists N\ \forall n\ge N\ (x_n<L+\varepsilon)\Bigr)\ \wedge\ \Bigl(\forall N\ \exists n\ge N\ (x_n>L-\varepsilon)\Bigr).
+\]
+\item $L$ と $\ell$ は集積値であり，任意の集積値 $\alpha$ について $\ell\le\alpha\le L$．すなわち $L$ は集積値の最大値，$\ell$ は最小値である．
+\item $(x_n)$ が収束する $\Leftrightarrow$ $L=\ell$．このとき $\lim x_n=L=\ell$．
+\item $\limsup(x_n+y_n)\le\limsup x_n+\limsup y_n$，$\liminf(-x_n)=-\limsup x_n$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $i_n\le s_n$ と $i_n\le i_m\le s_m\le s_n$（$m\ge n$）から $\ell\le L$．$s_n\downarrow L$ なので，$\varepsilon>0$ に対し $s_N<L+\varepsilon$ となる $N$ があり，$n\ge N$ で $x_n\le s_N<L+\varepsilon$．また任意の $N$ について $s_N\ge L>L-\varepsilon$ なので，上限の性質から $x_n>L-\varepsilon$ となる $n\ge N$ がある．逆に二条件を満たす $L'$ は，第 1 条件から $s_N\le L'+\varepsilon$，第 2 条件から $s_N\ge L'-\varepsilon$（すべての $N$）を満たし，$\lim s_N=L'$．
+(2) (1) の二条件を $\varepsilon=1/k$ で用いて $n_1<n_2<\cdots$ を $|x_{n_k}-L|<1/k$ となるように帰納的に選べる．よって $L$ は集積値．集積値 $\alpha$ に収束する部分列について，(1) の第 1 条件から $\alpha\le L+\varepsilon$（すべての $\varepsilon$）．$\ell$ についても同様．
+(3) 収束すれば集積値は極限ただ一つ（命題~\ref{prop:01-subseq}）なので $L=\ell$．逆に $L=\ell=\alpha$ ならば $i_n\le x_n\le s_n$ と $i_n,s_n\to\alpha$ とはさみうち．
+(4) $\sup_{k\ge n}(x_k+y_k)\le\sup_{k\ge n}x_k+\sup_{k\ge n}y_k$ で $n\to\infty$．後半は定義から．
+\end{proof}
+
+\subsection{Stolz--Cesàro の定理}
+
+\begin{theorem}[Stolz--Cesàro]\label{thm:01-stolz}
+$(b_n)$ が狭義単調増加で $b_n\to+\infty$ とし，
+\[
+\lim_{n\to\infty}\frac{a_{n+1}-a_n}{b_{n+1}-b_n}=L\in\R
+\]
+とすると，$\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}=L$．
+\end{theorem}
+\begin{proof}
+$\varepsilon>0$ に対し $N$ を，$n\ge N$ で $b_n>0$ かつ $L-\varepsilon<\frac{a_{n+1}-a_n}{b_{n+1}-b_n}<L+\varepsilon$ となるようにとる．$b_{n+1}-b_n>0$ を掛けて $n=N,\dots,m-1$ について加えると
+\[
+(L-\varepsilon)(b_m-b_N)<a_m-a_N<(L+\varepsilon)(b_m-b_N).
+\]
+$b_m$ で割ると $\Bigl|\frac{a_m}{b_m}-L\Bigr|<\varepsilon+\frac{|a_N|+|L|b_N+\varepsilon b_N}{b_m}$ で，第 2 項は $m\to\infty$ で $0$ に収束する（$b_m\to+\infty$）．よって十分大きな $m$ で $|a_m/b_m-L|<2\varepsilon$．
+\end{proof}
+
+\begin{corollary}[Cesàro 平均]\label{cor:01-cesaro}
+$x_n\to\alpha$ ならば $\displaystyle\frac1n\sum_{k=1}^nx_k\to\alpha$．また $x_n>0$, $x_n\to\alpha>0$ ならば $\displaystyle\Bigl(\prod_{k=1}^nx_k\Bigr)^{1/n}\to\alpha$．
+\end{corollary}
+\begin{proof}
+前半は $a_n=\sum_{k=1}^nx_k$, $b_n=n$ に Stolz--Cesàro を適用する．後半は相加相乗平均の不等式（演習~\ref{ex:01-s1-am-gm}）と調和平均との比較
+\[
+\frac{n}{\sum_{k=1}^n1/x_k}\le\Bigl(\prod_{k=1}^nx_k\Bigr)^{1/n}\le\frac1n\sum_{k=1}^nx_k
+\]
+（左の不等式は $1/x_k$ に相加相乗平均を適用して逆数をとる）と，前半を $x_k$ と $1/x_k$ に適用したものから，はさみうちによる．
+\end{proof}
+
+\begin{example}
+$\displaystyle\lim_{n\to\infty}\frac{1^k+2^k+\dots+n^k}{n^{k+1}}=\frac1{k+1}$（$k\in\N$）．Stolz--Cesàro により $\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}$ の極限を求めればよく，分母を二項展開すると $(k+1)n^k+(\text{$n$ の $k-1$ 次以下})$ なので極限は $\frac1{k+1}$．また $y_n=\frac{n^n}{n!}$ について $\frac{y_{n+1}}{y_n}=(1+\frac1n)^n\to e$ であるから，系~\ref{cor:01-cesaro} の後半を $x_k=y_{k+1}/y_k$（$k=1,\dots,n$）に適用して $\bigl(y_{n+1}/y_1\bigr)^{1/n}=\frac{(n+1)^{1+1/n}}{\sqrt[n]{(n+1)!}}\to e$ を得る（$(n+1)^{1/n}\to1$ と合わせて $\frac{n+1}{\sqrt[n]{(n+1)!}}\to e$）．
+\end{example}
+
+\subsection*{\S\ref{sec:01-2} の演習}
+
+\begin{exercise}\label{ex:01-s2-def}
+定義に従って次を証明せよ：(a) $\lim\frac{n^2-1}{2n^2+n}=\frac12$；(b) $\lim(\sqrt{n+1}-\sqrt n)=0$；(c) $x_n\to\alpha$ ならば $x_n^2\to\alpha^2$（積の公式を使わずに）．
+\end{exercise}
+\begin{solution}
+(a) 差は $\frac{n+2}{2(2n^2+n)}\le\frac{3n}{4n^2}=\frac3{4n}$（$n\ge2$）．(b) $\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}<\frac1{\sqrt n}$ で，$n>1/\varepsilon^2$ をとる．(c) $|x_n^2-\alpha^2|=|x_n-\alpha||x_n+\alpha|\le|x_n-\alpha|(2|\alpha|+1)$（$|x_n-\alpha|<1$ のとき）．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s2-recursive}
+$x_1=1$, $x_{n+1}=\sqrt{2+x_n}$ で定まる数列は単調増加で $2$ 以下であることを示し，極限を求めよ．
+\end{exercise}
+\begin{solution}
+帰納法で $x_n<x_{n+1}<2$（$x_n<2\Rightarrow x_{n+1}<\sqrt4=2$；$x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0$）．極限 $\alpha$ は $\alpha=\sqrt{2+\alpha}$, $\alpha\ge1$ を満たし $\alpha=2$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s2-nonarch}
+有理関数体 $\R(t)$ において，$f/g$（$g$ の最高次係数を正にとる）の $f$ の最高次係数が正であるとき $f/g>0$ と定めると順序体になることを示し，この順序体が Archimedes 的でないこと，および数列 $1/n$ が $0$ に収束しないことを示せ．
+\end{exercise}
+\begin{solution}
+正の元の和と積が正であることは最高次係数の符号から．$t-n>0$ がすべての $n$ で成り立つので Archimedes 的でない．$\varepsilon=1/t>0$ について $1/n-1/t>0$（$t-n>0$）なので $|1/n-0|<\varepsilon$ はどの $n$ でも成り立たない．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s2-limsup}
+$x_n=(-1)^n\bigl(1+\frac1n\bigr)+\sin\frac{n\pi}2$ の $\limsup$ と $\liminf$ を求めよ（$\sin$ は $n\pi/2$ での値 $0,\pm1$ だけを用いる）．
+\end{exercise}
+\begin{solution}
+$n\equiv0,1,2,3\pmod4$ で $\sin\frac{n\pi}2=0,1,0,-1$．$(-1)^n(1+\frac1n)$ は偶数で $1+\frac1n$，奇数で $-1-\frac1n$．よって部分列の極限は $1,0,1,-2$ で，$\limsup=1$, $\liminf=-2$．
+\end{solution}

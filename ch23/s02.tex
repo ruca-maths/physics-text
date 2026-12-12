@@ -1,0 +1,55 @@
+\section{有限群の指標理論}\label{sec:23-2}
+
+本節では $G$ を有限群とし，$\C$ 上の有限次元表現を考える．$\ip{f_1}{f_2}=\frac1{|G|}\sum_{g}\overline{f_1(g)}f_2(g)$ を $G$ 上の関数の内積とする．
+
+\begin{definition}
+表現 $\pi$ の\textbf{指標}を $\chi_\pi(g)=\tr\pi(g)$ と定める．$\chi_\pi(hgh^{-1})=\chi_\pi(g)$ なので指標は\textbf{類関数}（共役類の上で定数）である．
+\end{definition}
+
+\begin{proposition}\label{prop:23-character-props}
+$\chi_{\pi\oplus\pi'}=\chi_\pi+\chi_{\pi'}$, $\chi_{\pi\otimes\pi'}=\chi_\pi\chi_{\pi'}$, $\chi_{\pi^*}=\overline{\chi_\pi}$, $\chi_\pi(e)=\dim V$，$\chi_\pi(g^{-1})=\overline{\chi_\pi(g)}$．
+\end{proposition}
+\begin{proof}
+はじめの二つはトレースの性質．$\pi$ は不変内積についてユニタリ（定理~\ref{thm:23-complete-reducibility}）なので，$\pi(g)$ の固有値は絶対値 $1$ で $\tr\pi(g^{-1})=\tr\pi(g)^*=\overline{\tr\pi(g)}$．$\tr\pi(g^{-1})^T=\tr\pi(g^{-1})$．
+\end{proof}
+
+\begin{theorem}[Schur の直交関係]\label{thm:23-orthogonality}
+$\pi,\pi'$ を既約なユニタリ表現（次元 $d,d'$）とし，正規直交基底に関する行列成分を $\pi_{ij}(g)$ とする．
+(1) $\pi\not\cong\pi'$ ならば $\ip{\pi_{ij}}{\pi'_{kl}}=0$．
+(2) $\ip{\pi_{ij}}{\pi_{kl}}=\frac1d\delta_{ik}\delta_{jl}$．
+(3) $\ip{\chi_\pi}{\chi_{\pi'}}=1$（$\pi\cong\pi'$）または $0$（$\pi\not\cong\pi'$）．
+\end{theorem}
+\begin{proof}
+任意の線形写像 $A\colon V'\to V$ について $\tilde A=\frac1{|G|}\sum_g\pi(g)A\pi'(g)^{-1}$ は絡作用素である．(1) では Schur の補題から $\tilde A=0$．$A=E_{jl}$（$e'_l\mapsto e_j$）として $(i,k)$ 成分をとると $\frac1{|G|}\sum_g\pi_{ij}(g)\overline{\pi'_{kl}(g)}=0$．(2) では $\tilde A=c(A)\cdot1$ で，トレースをとって $c(A)=\tr A/d$．$A=E_{jl}$ として $\frac1{|G|}\sum\pi_{ij}(g)\overline{\pi_{kl}(g)}=\delta_{ik}\delta_{jl}/d$．(3) $\chi_\pi=\sum_i\pi_{ii}$ について (1)(2) から．
+\end{proof}
+
+\begin{corollary}\label{cor:23-multiplicity}
+有限次元表現 $V$ における既約表現 $M$ の重複度は $\ip{\chi_M}{\chi_V}$ である．表現は指標によって同値を除いて決まり，$V$ が既約 $\Leftrightarrow$ $\ip{\chi_V}{\chi_V}=1$．
+\end{corollary}
+\begin{proof}
+$V\cong\bigoplus_\lambda M_\lambda^{n_\lambda}$ ならば $\chi_V=\sum n_\lambda\chi_{M_\lambda}$ で，直交関係から $n_\lambda=\ip{\chi_{M_\lambda}}{\chi_V}$, $\ip{\chi_V}{\chi_V}=\sum n_\lambda^2$．
+\end{proof}
+
+\begin{theorem}[正則表現と類関数]\label{thm:23-finite-group}
+$\hat G$ を有限群 $G$ の既約表現の同値類の集合とする．
+(1) 正則表現 $\C[G]=\C^G$ において各 $\pi\in\hat G$ は重複度 $d_\pi$ で現れる．特に $\hat G$ は有限集合で $\sum_{\pi\in\hat G}d_\pi^2=|G|$．
+(2) 既約指標 $\{\chi_\pi\}_{\pi\in\hat G}$ は類関数の空間の正規直交基底である．特に $|\hat G|$ は $G$ の共役類の個数に等しい．
+\end{theorem}
+\begin{proof}
+(1) 正則表現の指標は $\chi_{\mathrm{reg}}(g)=|G|\delta_{g,e}$（$g\ne e$ ならば $\lambda(g)$ は基底 $\delta_x$ を固定点なしに置換する）．よって $\ip{\chi_\pi}{\chi_{\mathrm{reg}}}=\overline{\chi_\pi(e)}=d_\pi$．正則表現の次元を比べて $|G|=\sum d_\pi^2$．
+(2) 正規直交性は定理~\ref{thm:23-orthogonality}(3)．完全性：類関数 $f$ がすべての $\chi_\pi$ と直交するとする．$\pi(f)=\sum_gf(g)\pi(g)$ は（$f$ が類関数なので）$\pi(G)$ と可換で，$\pi$ が既約ならばスカラー $c$ で，$cd_\pi=\tr\pi(f)=\sum f(g)\chi_\pi(g)=|G|\ip{\overline{\chi_\pi}}f$．$\overline{\chi_\pi}=\chi_{\pi^*}$ で $\pi^*$ も既約なので $c=0$．正則表現は既約表現の直和なので $\lambda(f)=0$ で，$0=\lambda(f)\delta_e=\sum_gf(g)\delta_g$ から $f=0$．類関数の空間の次元は共役類の個数．
+\end{proof}
+
+\begin{example}[$S_3$ の指標表]\label{ex:23-s3}
+$S_3$ の共役類は $\{e\}$, 互換（3 個），3 巡回置換（2 個）の三つなので，既約表現は 3 個で，$1+1+d^2=6$ から次元は $1,1,2$．自明表現 $\mathbf 1$，符号表現 $\varepsilon$，および $\C^3$ の置換表現から自明表現を除いた 2 次元表現 $\rho$ で，指標は $(e,\text{互換},\text{巡回})$ について $\chi_{\mathbf 1}=(1,1,1)$, $\chi_\varepsilon=(1,-1,1)$, $\chi_\rho=(2,0,-1)$．$\ip{\chi_\rho}{\chi_\rho}=\frac16(4+0+2)=1$ により $\rho$ は既約である．
+\end{example}
+
+
+\subsection*{\S\ref{sec:23-2} の演習}
+
+\begin{exercise}\label{ex:23-s2-regular}
+有限群 $G$ について $\sum_\pi(\dim\pi)^2=|G|$（和は既約表現の同値類にわたる）を，正則表現の指標 $\chi_{\mathrm{reg}}(g)=|G|\delta_{g,e}$ と指標の直交性から導け．
+\end{exercise}
+\begin{solution}
+$\pi$ の正則表現における重複度は $\frac1{|G|}\sum_g\overline{\chi_\pi(g)}\chi_{\mathrm{reg}}(g)=\dim\pi$（系~\ref{cor:23-multiplicity}）．$\chi_{\mathrm{reg}}(e)=|G|=\sum_\pi(\dim\pi)\chi_\pi(e)$．
+\end{solution}

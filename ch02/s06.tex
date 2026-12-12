@@ -1,0 +1,146 @@
+\section{内積空間}\label{sec:02-6}
+
+本節以降 $\K=\R$ または $\C$ とし，$\bar a$ を $a$ の複素共役（$\K=\R$ では $\bar a=a$）とする．
+
+\subsection{内積とノルム}
+
+\begin{definition}[内積]\label{def:02-inner}
+$\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}\colon V\times V\to\K$ で，任意の $u,v,w\in V$, $a,b\in\K$ について
+\begin{align*}
+&\text{(I1)}\ \ip u{av+bw}=a\ip uv+b\ip uw\quad(\text{第 2 変数について線形}),\\
+&\text{(I2)}\ \ip vu=\overline{\ip uv}\quad(\text{エルミート対称性}),\\
+&\text{(I3)}\ \ip vv\ge0,\quad\ip vv=0\Leftrightarrow v=0\quad(\text{正定値性})
+\end{align*}
+を満たすものをいう．(I1)(I2) から第 1 変数について共役線形：$\ip{av+bw}u=\bar a\ip vu+\bar b\ip wu$．内積をもつ線形空間を\textbf{内積空間}（$\K=\R$ のとき計量線形空間，$\K=\C$ のときユニタリ空間）という．
+\[
+\norm v\defeq\sqrt{\ip vv}
+\]
+を $v$ の\textbf{ノルム}という．$\ip uv=0$ のとき $u$ と $v$ は\textbf{直交する}といい $u\perp v$ と書く．
+\end{definition}
+
+\begin{example}\label{ex:02-inner-examples}
+(1)（標準内積）$\K^n$ 上 $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（$x^*=\bar x^{\mathsf T}$）．
+(2) $C([a,b];\K)$ 上 $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$．正定値性は ch01 演習~\ref{ex:01-s6-zero}．
+(3) $M_n(\K)$ 上 $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積）．
+(4) 正定値エルミート行列 $G$（\S\ref{sec:02-8}）について $\ip xy_G=x^*Gy$．
+\end{example}
+
+\begin{theorem}[Cauchy--Schwarz の不等式と三角不等式]\label{thm:02-cs}
+任意の $v,w\in V$ について
+\[
+|\ip vw|\le\norm v\,\norm w\qquad(\text{等号}\ \Leftrightarrow\ v,w\text{ は一次従属}),
+\]
+\[
+\norm{v+w}\le\norm v+\norm w,\qquad\norm{av}=|a|\,\norm v.
+\]
+\end{theorem}
+\begin{proof}
+$w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$ とおくと $\ip wu=0$ で，
+\[
+\norm v^2=\Bigl\|u+\frac{\ip wv}{\norm w^2}w\Bigr\|^2=\norm u^2+\frac{|\ip wv|^2}{\norm w^2}\ge\frac{|\ip wv|^2}{\norm w^2}
+\]
+（展開すると交差項は $\ip wu=0$ により消える）．等号は $u=0$，すなわち $v\in\spn(w)$ のとき．三角不等式は $\norm{v+w}^2=\norm v^2+2\Re\ip vw+\norm w^2\le(\norm v+\norm w)^2$．
+\end{proof}
+
+\begin{proposition}[ノルムの恒等式]\label{prop:02-polarization}
+\begin{enumerate}
+\item（Pythagoras）$v\perp w\Rightarrow\norm{v+w}^2=\norm v^2+\norm w^2$．
+\item（中線定理）$\norm{v+w}^2+\norm{v-w}^2=2\norm v^2+2\norm w^2$．
+\item（分極恒等式）$\K=\R$ では $\ip vw=\frac14(\norm{v+w}^2-\norm{v-w}^2)$，$\K=\C$ では
+\[
+\ip vw=\frac14\bigl(\norm{v+w}^2-\norm{v-w}^2\bigr)-\frac\ii4\bigl(\norm{v+\ii w}^2-\norm{v-\ii w}^2\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)(2) 展開する．(3) $\norm{v+cw}^2=\norm v^2+\norm w^2+2\Re(c\ip vw)$（$|c|=1$）を $c=1,-1,\ii,-\ii$ について組み合わせる：$\norm{v+w}^2-\norm{v-w}^2=4\Re\ip vw$，$\norm{v+\ii w}^2-\norm{v-\ii w}^2=4\Re(\ii\ip vw)=-4\Im\ip vw$．よって $\ip vw=\frac14\bigl(\norm{v+w}^2-\norm{v-w}^2\bigr)-\frac{\ii}4\bigl(\norm{v+\ii w}^2-\norm{v-\ii w}^2\bigr)$．
+\end{proof}
+
+\subsection{正規直交基底}
+
+\begin{definition}[正規直交系]
+$e_1,\dots,e_m\in V$ が\textbf{正規直交系}であるとは $\ip{e_j}{e_k}=\delta_{jk}$ が成り立つことをいう．正規直交系である基底を\textbf{正規直交基底}という．
+\end{definition}
+
+\begin{proposition}[正規直交系の性質]\label{prop:02-orthonormal}
+$e_1,\dots,e_m$ を正規直交系とする．
+\begin{enumerate}
+\item $e_1,\dots,e_m$ は一次独立である．
+\item（Bessel の不等式）$\forall v\in V\quad\sum_{j=1}^m|\ip{e_j}v|^2\le\norm v^2$．
+\item 正規直交基底 $e_1,\dots,e_n$ について，任意の $v,w\in V$ で
+\begin{gather*}
+v=\sum_{j=1}^n\ip{e_j}v\,e_j,\\
+\ip vw=\sum_{j=1}^n\overline{\ip{e_j}v}\ip{e_j}w,\qquad\norm v^2=\sum_j|\ip{e_j}v|^2\quad(\text{Parseval}).
+\end{gather*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\sum a_je_j=0$ と $e_k$ の内積をとって $a_k=0$．(2) $u=v-\sum\ip{e_j}ve_j$ は各 $e_k$ と直交し，Pythagoras から $\norm v^2=\norm u^2+\sum|\ip{e_j}v|^2$．(3) (2) の $u$ は基底のすべてと直交するので $0$．
+\end{proof}
+
+物理の Dirac 記法では (3) の第 1 式を $|v\rangle=\sum_j|e_j\rangle\langle e_j|v\rangle$，すなわち $\sum_j|e_j\rangle\langle e_j|=1$（完全性関係）と書く．
+
+\begin{theorem}[Gram--Schmidt の直交化]\label{thm:02-gram-schmidt}
+一次独立な $v_1,\dots,v_m$ に対し，
+\[
+f_k\defeq v_k-\sum_{j<k}\ip{e_j}{v_k}e_j,\qquad e_k\defeq f_k/\norm{f_k}\qquad(k=1,\dots,m)
+\]
+により正規直交系 $e_1,\dots,e_m$ が定まり，各 $k$ について $\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$．特に有限次元内積空間は正規直交基底をもち，任意の正規直交系は正規直交基底に延長できる．
+\end{theorem}
+\begin{proof}
+$k$ についての帰納法．$e_1,\dots,e_{k-1}$ が $\spn(v_1,\dots,v_{k-1})$ を張る正規直交系とする．$f_k=0$ ならば $v_k\in\spn(v_1,\dots,v_{k-1})$ となり一次独立性に反するので $f_k\ne0$．$i<k$ について $\ip{e_i}{f_k}=\ip{e_i}{v_k}-\ip{e_i}{v_k}=0$．$\spn$ の等式は定義式から．延長：正規直交系を基底に延長し（定理~\ref{thm:02-dimension}），Gram--Schmidt を施す（最初の $m$ 個は変わらない）．
+\end{proof}
+
+\begin{corollary}[QR 分解]\label{cor:02-qr}
+可逆な $A\in M_n(\K)$ は，ユニタリ行列 $Q$（$Q^*Q=I$）と対角成分が正の上三角行列 $R$ の積 $A=QR$ にただ一通りに書ける．
+\end{corollary}
+\begin{proof}
+$A$ の列に Gram--Schmidt を施した $e_k$ を列とする $Q$ について，$v_k=\sum_{j\le k}r_{jk}e_j$, $r_{kk}=\norm{f_k}>0$．一意性：$Q_1R_1=Q_2R_2$ ならば $Q_2^*Q_1=R_2R_1^{-1}$ はユニタリかつ対角成分正の上三角で，そのような行列は $I$（列の正規直交性から帰納的に）．
+\end{proof}
+
+\begin{example}[Legendre 多項式]
+$C([-1,1])$ の内積で $1,x,x^2,\dots$ に Gram--Schmidt を施すと，定数倍を除いて Legendre 多項式 $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1),\dots$ を得る．これは水素原子の角度部分（ch61）や多重極展開に現れる．
+\end{example}
+
+\subsection{直交補空間と直交射影}
+
+\begin{definition}[直交補空間]
+部分集合 $U\subset V$ について $U^\perp\defeq\{v\in V\st\forall u\in U\ \ip uv=0\}$．$U^\perp$ は部分空間である．
+\end{definition}
+
+\begin{theorem}[直交射影と Riesz の表現定理]\label{thm:02-projection}
+$V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
+\begin{enumerate}
+\item $V=U\oplus U^\perp$，$(U^\perp)^\perp=U$．
+\item $v=u+u'$（$u\in U$, $u'\in U^\perp$）と分解し $P_Uv\defeq u$ と定めると（\textbf{直交射影}），$U$ の正規直交基底 $e_1,\dots,e_k$ について $P_Uv=\sum_j\ip{e_j}ve_j$ であり，
+\[
+\norm{v-P_Uv}=\min_{u\in U}\norm{v-u}\qquad(\textbf{最良近似}),
+\]
+最小値をとる $u$ は $P_Uv$ のみである．$P_U^2=P_U=P_U^*$（\S\ref{sec:02-7}）．
+\item（Riesz）任意の $\varphi\in V^*$ に対し，$\varphi(v)=\ip uv$（$\forall v\in V$）となる $u\in V$ がただ一つ存在する．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)(2) $P_Uv\defeq\sum_j\ip{e_j}ve_j$ とおくと $v-P_Uv\perp e_k$ なので $v-P_Uv\in U^\perp$，$U\cap U^\perp=\{0\}$（$\ip uu=0$）．$u\in U$ について Pythagoras から $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$．$(U^\perp)^\perp\supset U$ で次元が等しい（$\dim U^\perp=n-\dim U$）．
+(3) 正規直交基底 $(e_j)$ について $u\defeq\sum_j\overline{\varphi(e_j)}e_j$ とおくと $\ip uv=\sum_j\varphi(e_j)\ip{e_j}v=\varphi(v)$（第 1 変数の共役線形性）．一意性は $\ip{u-u'}v=0$ を $v=u-u'$ で用いる．
+\end{proof}
+
+\begin{remark}
+Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と共役線形に同一視される：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（ch09）．
+\end{remark}
+
+\subsection*{\S\ref{sec:02-6} の演習}
+
+\begin{exercise}\label{ex:02-s6-normal-eq}
+$A\in M_{m,n}(\R)$ の列が一次独立のとき，$\norm{Ax-b}$ を最小にする $x$ は正規方程式 $A^{\mathsf T}Ax=A^{\mathsf T}b$ のただ一つの解であることを示せ（最小二乗法）．
+\end{exercise}
+\begin{solution}
+$Ax$ が $\im A$ への $b$ の直交射影となる条件は $b-Ax\perp\im A$，すなわち $A^{\mathsf T}(b-Ax)=0$．$A^{\mathsf T}A$ は $\ker A^{\mathsf T}A=\ker A=0$ から可逆．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s6-gram}
+$v_1,\dots,v_m$ の Gram 行列 $G=(\ip{v_i}{v_j})$ について $\det G\ge0$ であり，等号 $\Leftrightarrow$ 一次従属，を示せ．
+\end{exercise}
+\begin{solution}
+正規直交基底での座標を列とする行列 $B$ について $G=B^*B$．$x^*Gx=\norm{Bx}^2\ge0$ から $G$ は半正定値で，固有値の積 $\det G\ge0$（\S\ref{sec:02-7}）．$\det G=0\Leftrightarrow Bx=0$ が非自明解をもつ．
+\end{solution}

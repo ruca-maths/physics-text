@@ -1,0 +1,78 @@
+\section{平行移動とホロノミー}\label{sec:27-4}
+
+\begin{definition}[水平持ち上げ]
+区分的に滑らかな曲線 $c\colon[a,b]\to M$ の\textbf{水平持ち上げ}とは，区分的に滑らかな $\tilde c\colon[a,b]\to P$ で $\pi\circ\tilde c=c$ かつ $\dot{\tilde c}(t)\in H_{\tilde c(t)}$（各滑らかな区間で）となるものをいう．
+\end{definition}
+
+\begin{lemma}[右不変な時間依存ベクトル場]\label{lem:27-right-invariant-ode}
+$\xi\colon[a,b]\to\mathfrak g$ を連続（区分的に連続でもよい）とすると，初期値問題
+\[
+\dot g(t)=-(dR_{g(t)})_e\,\xi(t),\qquad g(a)=g_0
+\]
+は $[a,b]$ 全体で一意な解をもつ（行列群では $\dot g=-\xi(t)g$）．
+\end{lemma}
+\begin{proof}
+局所的な存在と一意性は Picard の定理（ch11 定理~\ref{thm:11-picard}）による．$e$ のまわりの座標近傍で考えると，$\xi$ の有界性と $[a,b]$ のコンパクト性から，$\delta>0$ があって任意の $t_0\in[a,b]$ について $g(t_0)=e$ の解が $[t_0,t_0+\delta]\cap[a,b]$ 上に存在する．$g$ が $g(t_0)=e$ の解ならば $g(t)k$ は $g(t_0)=k$ の解である（$dR_{g k}=dR_k\,dR_g$）．よって長さ $\delta$ ごとに解を延長でき，$[a,b]$ 全体で存在する．一意性は局所一意性から．
+\end{proof}
+
+\begin{theorem}[水平持ち上げの存在と一意性]\label{thm:27-horizontal-lift}
+任意の区分的に滑らかな曲線 $c\colon[a,b]\to M$ と $p\in P_{c(a)}$ について，$\tilde c(a)=p$ となる水平持ち上げがただ一つ存在する．さらに $c$ の持ち上げは $R_g$ と可換である：$\widetilde{c}_{pg}=R_g\circ\tilde c_p$．
+\end{theorem}
+\begin{proof}
+各滑らかな区間で示し，つなげばよい．また区間を細分して $c$ がある局所切断 $s$ の定義域 $U$ に含まれるとしてよい（$[a,b]$ のコンパクト性と Lebesgue 数）．$\tilde c(t)=s(c(t))g(t)$ と書くと，定理~\ref{thm:27-local-form} の証明の公式から
+\[
+\omega(\dot{\tilde c})=\operatorname{Ad}_{g^{-1}}A(\dot c)+\theta_G(\dot g),
+\]
+これが $0$ であることは $\dot g=-(dL_g)\operatorname{Ad}_{g^{-1}}A(\dot c)=-(dR_g)A(\dot c)$ と同値である．補題~\ref{lem:27-right-invariant-ode} により $g(a)$ を与えれば一意な解がある．$R_g$ との可換性は，$H$ が $R_g$ 不変なので $R_g\circ\tilde c_p$ が $pg$ から始まる水平持ち上げであることと一意性から．
+\end{proof}
+
+\begin{definition}[平行移動]\label{def:27-parallel-transport}
+$\tau_c\colon P_{c(a)}\to P_{c(b)}$, $\tau_c(p)\defeq\tilde c_p(b)$ を $c$ に沿った\textbf{平行移動}という．定理~\ref{thm:27-horizontal-lift} により $\tau_c(pg)=\tau_c(p)g$ で，$\tau_{c_1*c_2}=\tau_{c_2}\circ\tau_{c_1}$（$c_1$ ののち $c_2$），$\tau_{c^{-1}}=\tau_c^{-1}$．同伴束 $E=P\times_\rho V$ 上には $\tau^E_c[p,v]\defeq[\tau_c(p),v]$ で線形同型 $E_{c(a)}\to E_{c(b)}$ が定まる．
+\end{definition}
+
+\begin{proposition}[同伴束の平行移動と共変微分]\label{prop:27-parallel-associated}
+$\psi$ を $c$ に沿った $E$ の切断とすると，$\psi(t)=\tau^E_{c|[a,t]}\psi(a)$ $\Leftrightarrow$ $\nabla_{\dot c}\psi=0$．局所的には $\dot\psi_s+\rho_*(A(\dot c))\psi_s=0$．
+\end{proposition}
+\begin{proof}
+$\psi(t)=[\tilde c(t),v(t)]$（$\tilde c$ は水平持ち上げ）と書くと，同変写像に対する $d^\omega$ を $\dot{\tilde c}$（水平）に適用して $\nabla_{\dot c}\psi=[\tilde c,\dot v]$．よって $\nabla_{\dot c}\psi=0\Leftrightarrow v$ が定数．局所表示は定理~\ref{thm:27-covariant-derivative}．
+\end{proof}
+
+\begin{definition}[ホロノミー群]\label{def:27-holonomy}
+$p\in P$, $x=\pi(p)$ とする．$x$ を基点とする区分的に滑らかな閉曲線 $c$ について $\tau_c(p)=p\,h_c(p)$ となる $h_c(p)\in G$ が一意に定まる．
+\[
+\operatorname{Hol}_p(\omega)\defeq\{h_c(p)\st c\text{ は }x\text{ を基点とする区分的に滑らかな閉曲線}\}
+\]
+を\textbf{ホロノミー群}，$c$ を零ホモトープなものに限ったものを\textbf{制限ホロノミー群} $\operatorname{Hol}^0_p(\omega)$ という．
+\end{definition}
+
+\begin{proposition}\label{prop:27-holonomy-group}
+\begin{enumerate}
+\item $\operatorname{Hol}_p(\omega)$ は $G$ の部分群で，$\operatorname{Hol}^0_p(\omega)$ はその正規部分群である．
+\item $\operatorname{Hol}_{pg}(\omega)=g^{-1}\operatorname{Hol}_p(\omega)g$．
+\item $M$ が連結ならば，$p,q\in P$ のホロノミー群は $G$ の中で共役である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\tau_{c_1*c_2}(p)=\tau_{c_2}(ph_{c_1})=\tau_{c_2}(p)h_{c_1}=p\,h_{c_2}h_{c_1}$ なので積で閉じる．$\tau_{c^{-1}}(p)=\tau_c^{-1}(p)=ph_c^{-1}$ なので逆元で閉じ，定値曲線で $e$．零ホモトープな閉曲線の全体は合成・逆・共役 $c*d*c^{-1}$ で閉じるので正規性が従う（$h_{c*d*c^{-1}}=h_c^{-1}h_dh_c$）．
+(2) $\tau_c(pg)=\tau_c(p)g=pg\cdot g^{-1}h_c(p)g$．
+(3) $\pi(q)$ と $\pi(p)$ を曲線 $\gamma$ で結ぶと $\tau_\gamma(p)$ のホロノミー群は（閉曲線 $c$ を $\gamma^{-1}*c*\gamma$ と対応させて）$\operatorname{Hol}_p$ に等しく，$q=\tau_\gamma(p)g$ なので (2) から共役．
+\end{proof}
+
+\begin{theorem}[Ambrose--Singer]\label{thm:27-ambrose-singer}
+\RLabel{引用}\cite{M38} $P$ の底空間 $M$ は連結とする．$\operatorname{Hol}^0_p(\omega)$ は $G$ の連結な Lie 部分群であり，その Lie 代数は
+\[
+\operatorname{span}\{\Omega_q(X,Y)\st q\text{ は }p\text{ と水平曲線で結べる点},\ X,Y\in H_q\}
+\]
+に等しい．
+\end{theorem}
+
+本書ではこの定理を証明に用いない．その系として，曲率が消えれば制限ホロノミー群は自明になるが，これは次節で直接証明する（定理~\ref{thm:27-flat-homotopy}）．
+
+\subsection*{\S\ref{sec:27-4} の演習}
+
+\begin{exercise}\label{ex:27-s4-u1-holonomy}
+$\U(1)$ 束の局所切断の定義域に含まれる閉曲線 $c$ について，$h_c=\exp\bigl(-\oint_cA\bigr)$ を示せ．$c=\partial\Sigma$ ならば Stokes の定理により $h_c=\exp(-\int_\Sigma F)$ である．
+\end{exercise}
+\begin{solution}
+$\dot g=-A(\dot c)g$（可換）の解は $g(t)=g(a)\exp(-\int_a^tA(\dot c))$．$\tilde c(b)=s(x)g(b)=\tilde c(a)\exp(-\oint A)$．
+\end{solution}

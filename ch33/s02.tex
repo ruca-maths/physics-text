@@ -1,0 +1,41 @@
+\section{第一変分公式と Euler--Lagrange 方程式}\label{sec:33-2}
+
+\begin{theorem}[第一変分公式]\label{thm:33-first-variation}
+$\gamma\in\mathcal P$ の像が一つの座標近傍に含まれるとき，固有変分 $\Gamma$ について
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}S[\Gamma(s,\cdot)]=\int_a^bE_i(\gamma)(t)\,\delta\gamma^i(t)\,\dd t,\qquad
+E_i(\gamma)\defeq\frac{\partial L}{\partial q^i}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}
+\]
+（右辺の偏微分は $(t,\gamma(t),\dot\gamma(t))$ で評価）．端点を固定しない（$\Gamma(s,\cdot)$ が $C^2$ 曲線の族である）場合は境界項 $\bigl[\frac{\partial L}{\partial\dot q^i}\delta\gamma^i\bigr]_a^b$ が加わる．
+\end{theorem}
+\begin{proof}
+被積分関数は $(s,t)$ について $C^1$ なので積分記号下で微分でき，$\partial_s\partial_t\Gamma=\partial_t\partial_s\Gamma$（$C^2$）から
+\[
+\frac{\dd}{\dd s}S=\int_a^b\Bigl(\frac{\partial L}{\partial q^i}\delta\gamma^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\delta\gamma^i\Bigr)\dd t .
+\]
+第 2 項を部分積分する（$\frac{\partial L}{\partial\dot q^i}(t,\gamma,\dot\gamma)$ は $\gamma\in C^2$ なので $C^1$）．
+\end{proof}
+
+\begin{lemma}[変分法の基本補題]\label{lem:33-fundamental}
+連続関数 $f\colon[a,b]\to\R$ が，$\eta(a)=\eta(b)=0$ を満たすすべての $\eta\in C^\infty([a,b])$ について $\int_a^bf\eta\,\dd t=0$ を満たすならば $f\equiv0$．
+\end{lemma}
+\begin{proof}
+$f(t_0)>0$（$a<t_0<b$）とすると，連続性から $t_0$ の近傍 $I$ で $f>f(t_0)/2$．$I$ に台をもつ非負の隆起関数 $\eta$（ch13 補題~\ref{lem:13-bump}）で $\int f\eta>0$ となり矛盾．端点は連続性から．
+\end{proof}
+
+\begin{theorem}[Euler--Lagrange 方程式]\label{thm:33-euler-lagrange}
+$\gamma\in\mathcal P$ について次は同値である．
+\begin{enumerate}
+\item $\gamma$ は作用の\textbf{停留点}である：すべての固有変分について $\frac{\dd}{\dd s}|_{s=0}S[\Gamma(s,\cdot)]=0$．
+\item $\gamma$ は各座標近傍で Euler--Lagrange 方程式 $E_i(\gamma)=0$ を満たす．
+\end{enumerate}
+さらに，$\gamma$ に沿った余ベクトル場 $\mathcal E(\gamma)(t)\defeq E_i(\gamma)(t)\,\dd q^i$ は座標によらない．
+\end{theorem}
+\begin{proof}
+$[a,b]$ を細分して各小区間の像が座標近傍に含まれるようにし，台が一つの小区間の内部に含まれる変分場を考えれば，定理~\ref{thm:33-first-variation} と補題~\ref{lem:33-variation-exists}, \ref{lem:33-fundamental} から (1)$\Rightarrow$(2)．逆に $E_i=0$ ならば，一般の変分場を 1 の分割で小区間に台をもつものの和に分けて，各々で第一変分は $0$（各小区間の端点での境界項は，隣り合う小区間で $\frac{\partial L}{\partial\dot q^i}\delta\gamma^i$ が連続なので打ち消し合う）．
+座標によらないこと：$\int\mathcal E(\gamma)(\delta\gamma)\dd t=\frac{\dd}{\dd s}S$ は座標によらず，$\delta\gamma$ は任意（補題~\ref{lem:33-variation-exists}）なので，補題~\ref{lem:33-fundamental} により二つの座標での $\mathcal E$ は一致する．
+\end{proof}
+
+\begin{remark}[停留原理]
+\textbf{Hamilton の原理}「現実の運動は作用の停留点である」は，Euler--Lagrange 方程式と同値な言い換えにすぎない．作用が\emph{最小}になるという主張は一般には誤りである（\S\ref{sec:33-8}）．また，Lagrangian に時間の全微分 $\frac{\dd}{\dd t}f(t,q)$ を加えても Euler--Lagrange 方程式は変わらない（作用の変化は端点の値のみで，固有変分で $0$）．
+\end{remark}

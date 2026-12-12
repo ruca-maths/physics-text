@@ -1,0 +1,66 @@
+\section{作用素半群と Hille--Yosida の定理}\label{sec:14-3}
+
+\begin{definition}
+Banach 空間 $X$ 上の有界作用素の族 $\{T(t)\}_{t\ge0}$ が \textbf{$C_0$ 半群}であるとは，$T(0)=I$, $T(t+s)=T(t)T(s)$ で，各 $x$ について $t\mapsto T(t)x$ が連続であることをいう．$\norm{T(t)}\le1$ のとき\textbf{縮小半群}という．\textbf{生成子} $A$ は
+$\Dom(A)=\{x\mid\lim_{t\downarrow0}\frac{T(t)x-x}t\text{ が存在}\}$，$Ax=\lim_{t\downarrow0}\frac{T(t)x-x}t$
+で定める．$T(t)=e^{tA}$ と書く（ユニタリー群 $U(t)=e^{-\ii tH}$ は $A=-\ii H$ にあたる，ch12 定理~\ref{thm:12-stone}）．
+\end{definition}
+
+\begin{lemma}\label{lem:14-generator}$T(t)$ を $C_0$ 縮小半群，$A$ をその生成子とする（Banach 空間値の連続関数の Riemann 積分を用いる）．
+(1) $x\in X$ について $\int_0^tT(s)x\,\dd s\in\Dom(A)$, $A\int_0^tT(s)x\,\dd s=T(t)x-x$．特に $\Dom(A)$ は稠密．
+(2) $x\in\Dom(A)$ ならば $T(t)x\in\Dom(A)$, $\frac{\dd}{\dd t}T(t)x=AT(t)x=T(t)Ax$．
+(3) $A$ は閉．$\lambda>0$ について $\lambda\in\rho(A)$, $(\lambda-A)^{-1}x=\int_0^\infty e^{-\lambda t}T(t)x\,\dd t$, $\norm{(\lambda-A)^{-1}}\le1/\lambda$．
+(4) 同じ生成子をもつ $C_0$ 半群は一致する．さらに $u\in C^1([0,\infty),X)$, $u(t)\in\Dom(A)$, $u'=Au$ ならば $u(t)=T(t)u(0)$．
+\end{lemma}
+\begin{proof}
+(1) $\frac{T(h)-I}h\int_0^tT(s)x\,\dd s=\frac1h\int_t^{t+h}T(s)x\,\dd s-\frac1h\int_0^hT(s)x\,\dd s\to T(t)x-x$．$\frac1t\int_0^tT(s)x\dd s\to x$ なので稠密．
+(2) $\frac{T(h)-I}hT(t)x=T(t)\frac{T(h)-I}hx\to T(t)Ax$ で右微分が存在する．左微分は $\frac{T(t)x-T(t-h)x}h=T(t-h)\frac{T(h)x-x}h$ と $\norm{T(t-h)}\le1$ から同じ極限．
+(3) $R_\lambda x\defeq\int_0^\infty e^{-\lambda t}T(t)x\dd t$（$\norm{R_\lambda}\le1/\lambda$）について，(1) と同様の計算で $\frac{T(h)-I}hR_\lambda x=\frac{e^{\lambda h}-1}hR_\lambda x-\frac{e^{\lambda h}}h\int_0^he^{-\lambda t}T(t)x\dd t\to\lambda R_\lambda x-x$．よって $(\lambda-A)R_\lambda=I$．$x\in\Dom(A)$ について $R_\lambda Ax=AR_\lambda x$（(2) と積分の交換）なので $R_\lambda(\lambda-A)=I|_{\Dom(A)}$．有界な逆をもつので $A$ は閉．
+(4) $u$ が後半の仮定を満たせば $s\mapsto T(t-s)u(s)$（$0\le s\le t$）の導関数は $-T(t-s)Au(s)+T(t-s)u'(s)=0$ なので（(2) と積の微分），$u(t)=T(t)u(0)$．前半は $u(t)=S(t)x$（$x\in\Dom(A)$）に適用し稠密性を使う．
+\end{proof}
+
+\begin{theorem}[Hille--Yosida]\label{thm:14-hille-yosida}Banach 空間 $X$ 上の閉かつ稠密に定義された作用素 $A$ が $C_0$ 縮小半群の生成子であるための必要十分条件は，$(0,\infty)\subset\rho(A)$ かつ $\norm{(\lambda-A)^{-1}}\le1/\lambda$（$\lambda>0$）となることである．
+\end{theorem}
+\begin{proof}
+必要性は補題~\ref{lem:14-generator}(3)．十分性：$R(\lambda)=(\lambda-A)^{-1}$ とし，\textbf{吉田近似} $A_\lambda=\lambda AR(\lambda)=\lambda^2R(\lambda)-\lambda$（有界）を考える．
+\emph{(i)} $\lambda R(\lambda)x\to x$（$\lambda\to\infty$）：$x\in\Dom(A)$ なら $\lambda R(\lambda)x-x=R(\lambda)Ax$ でノルム $\le\norm{Ax}/\lambda$，$\norm{\lambda R(\lambda)}\le1$ と稠密性で全体へ．したがって $x\in\Dom(A)$ について $A_\lambda x=\lambda R(\lambda)Ax\to Ax$．
+\emph{(ii)} $e^{tA_\lambda}$（有界作用素の指数関数，ch02 定理~\ref{thm:02-exp} の証明は Banach 空間上の有界作用素でそのまま通用する）は $e^{tA_\lambda}=e^{-\lambda t}e^{t\lambda^2R(\lambda)}$ で $\norm{e^{tA_\lambda}}\le e^{-\lambda t}e^{t\lambda^2\norm{R(\lambda)}}\le1$．
+\emph{(iii)} $A_\lambda$ と $A_\mu$ は可換（レゾルベント方程式）なので，$x\in\Dom(A)$ について
+$e^{tA_\lambda}x-e^{tA_\mu}x=\int_0^1\frac{\dd}{\dd s}\bigl(e^{tsA_\lambda}e^{t(1-s)A_\mu}x\bigr)\dd s=\int_0^1te^{tsA_\lambda}e^{t(1-s)A_\mu}(A_\lambda x-A_\mu x)\dd s$，
+ノルムは $\le t\norm{A_\lambda x-A_\mu x}\to0$．よって $T(t)x=\lim_{\lambda\to\infty}e^{tA_\lambda}x$ は有界な $t$ について一様に存在し，一様有界性と稠密性からすべての $x$ に延びる．$T(t)$ は縮小で半群性をもち，$t\mapsto T(t)x$ は連続関数の一様極限なので連続．
+\emph{(iv)} 生成子 $B$ が $A$ に一致すること：$x\in\Dom(A)$ について $e^{tA_\lambda}x-x=\int_0^te^{sA_\lambda}A_\lambda x\dd s$ で，$\norm{e^{sA_\lambda}A_\lambda x-T(s)Ax}\le\norm{A_\lambda x-Ax}+\norm{e^{sA_\lambda}Ax-T(s)Ax}\to0$（一様）から $T(t)x-x=\int_0^tT(s)Ax\dd s$．$t$ で割って $t\downarrow0$ とすると $x\in\Dom(B)$, $Bx=Ax$．$A\subset B$ で，$1-A$ は全射，$1-B$ は単射（補題~\ref{lem:14-generator}(3)）なので $A=B$．
+\end{proof}
+
+\begin{corollary}[Lumer--Phillips（Hilbert 空間版）]\label{cor:14-lumer-phillips}Hilbert 空間上の稠密に定義された作用素 $A$ が\textbf{散逸的}（$\Re\ip u{Au}\le0$, $u\in\Dom(A)$）で，ある $\lambda_0>0$ について $\operatorname{Ran}(\lambda_0-A)=\Hil$ ならば，$A$ は $C_0$ 縮小半群を生成する．$\Re\ip u{Au}\le\omega\norm u^2$ のときは $A-\omega$ に適用して $\norm{e^{tA}}\le e^{\omega t}$．
+\end{corollary}
+\begin{proof}
+$\lambda\norm u^2\le\Re\ip u{(\lambda-A)u}\le\norm u\norm{(\lambda-A)u}$ なので $\norm{(\lambda-A)u}\ge\lambda\norm u$．$\lambda_0-A$ は有界な逆をもち $A$ は閉．$\Lambda=\{\lambda>0\mid\operatorname{Ran}(\lambda-A)=\Hil\}$ について，$\lambda_1\in\Lambda$, $|\lambda-\lambda_1|<\lambda_1$ ならば $\lambda-A=[1+(\lambda-\lambda_1)R(\lambda_1)](\lambda_1-A)$ は Neumann 級数で全単射なので $\lambda\in\Lambda$．これより $\Lambda$ は $(0,\infty)$ で開かつ閉（$\lambda_k\to\lambda$, $\lambda_k\in\Lambda$ ならば $|\lambda-\lambda_k|<\lambda_k$ となる $k$ がある）で，$\Lambda=(0,\infty)$．定理~\ref{thm:14-hille-yosida}．
+\end{proof}
+
+\begin{theorem}[Duhamel の公式]\label{thm:14-duhamel}
+$A$ を $C_0$ 縮小半群 $T(t)$ の生成子，$f\in C^1([0,\tau],X)$, $u_0\in\Dom(A)$ とする．
+\[
+u(t)\defeq T(t)u_0+\int_0^tT(t-s)f(s)\,\dd s
+\]
+は $u\in C^1([0,\tau],X)$, $u(t)\in\Dom(A)$, $u'=Au+f$, $u(0)=u_0$ を満たす唯一の関数である．
+\end{theorem}
+\begin{proof}
+第 1 項は補題~\ref{lem:14-generator}(2)．$v(t)=\int_0^tT(t-s)f(s)\dd s=\int_0^tT(r)f(t-r)\dd r$ について，$f\in C^1$ から $v'(t)=T(t)f(0)+\int_0^tT(r)f'(t-r)\dd r$（積分記号下の微分）は連続．一方
+\[
+\frac{T(h)-I}hv(t)=\frac{v(t+h)-v(t)}h-\frac1h\int_t^{t+h}T(t+h-s)f(s)\,\dd s\to v'(t)-f(t)
+\]
+なので $v(t)\in\Dom(A)$, $Av=v'-f$．一意性は差に補題~\ref{lem:14-generator}(4)．
+\end{proof}
+
+\begin{theorem}[熱方程式]\label{thm:14-heat}$\Delta$（$\Dom=H^2(\R^n)$）は $L^2(\R^n)$ 上の自己共役作用素で $\Delta\le0$．$e^{t\Delta}$ は $C_0$ 縮小半群で，$t>0$ について $e^{t\Delta}f=p_t*f$（$p_t$ は ch13 定理~\ref{thm:13-heat} の熱核）．さらに $t>0$ で
+(1)（平滑化）$e^{t\Delta}f\in H^s$（$\forall s$），したがって $C^\infty$；
+(2)（正値性・最大値原理）$f\ge0\Rightarrow e^{t\Delta}f>0$（$f\ne0$），$\norm{e^{t\Delta}f}_\infty\le\norm f_\infty$；
+(3)（無限の伝播速度）$f\ge0$ の台がコンパクトでも $e^{t\Delta}f$ の台は $\R^n$ 全体．
+\end{theorem}
+\begin{proof}
+Fourier 変換（ch13 定理~\ref{thm:13-plancherel}）で $\Delta$ は乗法作用素 $-|\xi|^2$ にユニタリー同値（ch12 例~\ref{ex:12-multiplication}）．$\widehat{p_t}(\xi)=(2\pi)^{-n/2}e^{-t|\xi|^2}$（ch13 定理~\ref{thm:13-fourier-S}(4) と拡大の公式）と畳み込みの公式から $e^{t\Delta}f=p_t*f$．(1) $(1+|\xi|^2)^se^{-2t|\xi|^2}$ は有界．(2) $p_t>0$ と $\int p_t=1$．(3) $p_t>0$ から．
+\end{proof}
+
+\begin{remark}
+有界領域では $\Delta_D$（系~\ref{cor:14-dirichlet-laplacian}）が縮小半群 $e^{t\Delta_D}$ を生成し，固有関数展開 $e^{t\Delta_D}f=\sum_ke^{-\lambda_kt}\ip{\varphi_k}f\varphi_k$ により $\norm{e^{t\Delta_D}f}\le e^{-\lambda_1t}\norm f$（熱平衡への指数的な緩和）．逆向きの熱方程式 $\partial_tu=-\Delta u$ は不適切である：$\hat f$ が $|\xi|\approx k$ に集中する単位ベクトル $f_k$ について $\norm{e^{-t\Delta}f_k}\approx e^{tk^2}$ は $k\to\infty$ で発散し，データへの連続依存性が失われる．
+\end{remark}

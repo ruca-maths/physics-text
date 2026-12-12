@@ -1,0 +1,89 @@
+\section{条件付き期待値とマルチンゲール}\label{sec:10-5}
+
+\begin{theorem}[条件付き期待値]\label{thm:10-cond-exp}$X\in L^1(\Omega,\mathcal F,P)$ と部分 $\sigma$-代数 $\mathcal G\subset\mathcal F$ に対し，$\mathcal G$-可測な可積分関数 $Y$ で，すべての $A\in\mathcal G$ について $E[Y\1_A]=E[X\1_A]$ となるものが a.s. の意味で一意に存在する．これを $E[X\mid\mathcal G]$ と書く．$X\in L^2$ ならば $E[X\mid\mathcal G]$ は閉部分空間 $L^2(\Omega,\mathcal G,P)$ への直交射影である．
+\end{theorem}
+\begin{proof}
+$\nu(A)=E[X\1_A]$ ($A\in\mathcal G$) は $P|_{\mathcal G}$ に絶対連続な有限符号付き測度なので，Jordan 分解の各成分に Radon--Nikodym（ch08 定理~\ref{thm:08-radon-nikodym}）を適用する．一意性：二つの候補の差 $Z$ について $A=\{Z>0\}\in\mathcal G$ で $E[Z\1_A]=0$ から $Z\le0$ a.s.，対称に $Z=0$．$L^2$ の場合，射影 $Y$ は $X-Y\perp\1_A$ ($A\in\mathcal G$) を満たす（ch09 定理~\ref{thm:09-projection}）．
+\end{proof}
+
+\begin{proposition}\label{prop:10-cond-exp-props}(1) 線形・正値・$E[E[X\mid\mathcal G]]=E X$．(2) $Z$ が $\mathcal G$-可測で $ZX$ が可積分なら $E[ZX\mid\mathcal G]=ZE[X\mid\mathcal G]$．(3) $\mathcal H\subset\mathcal G$ ならば $E[E[X\mid\mathcal G]\mid\mathcal H]=E[X\mid\mathcal H]$（塔性）．(4) $X$ が $\mathcal G$ と独立なら $E[X\mid\mathcal G]=EX$．(5) $|E[X\mid\mathcal G]|\le E[|X|\mid\mathcal G]$．
+\end{proposition}
+\begin{proof}
+いずれも定義の等式を確かめ，一意性を用いる．(2) は $Z=\1_B$ ($B\in\mathcal G$) から単関数近似と優収束定理で．
+\end{proof}
+
+\begin{definition}[マルチンゲール]
+$\sigma$-代数の増大列（\textbf{フィルトレーション}）$\mathcal F_0\subset\mathcal F_1\subset\cdots\subset\mathcal F$ に適合した（$X_n$ が $\mathcal F_n$-可測な）可積分確率変数列 $X_n$ が
+\[
+E[X_{n+1}\mid\mathcal F_n]=X_n\quad\text{a.s.}\qquad(\text{劣マルチンゲールでは }\ge X_n)
+\]
+を満たすとき\textbf{マルチンゲール}（\textbf{劣マルチンゲール}）という．$\{\tau=n\}\in\mathcal F_n$（$\forall n$）を満たす $\tau\colon\Omega\to\N\cup\{\infty\}$ を\textbf{停止時刻}という．
+\end{definition}
+
+\begin{theorem}[任意抽出定理と Doob の最大不等式]\label{thm:10-doob}(1) $X_n$ がマルチンゲールで $\tau\le N$ が有界な停止時刻ならば $E X_\tau=E X_0$．
+(2) $X_n$ が非負劣マルチンゲールならば $\lambda P(\max_{k\le n}X_k\ge\lambda)\le E[X_n\1_{\{\max_{k\le n}X_k\ge\lambda\}}]\le EX_n$．
+(3) $X_n$ がマルチンゲールで $\sup_nE X_n^2<\infty$ ならば，$X_n$ は a.s. かつ $L^2$ で収束する．
+\end{theorem}
+\begin{proof}
+(1) $X_\tau=X_0+\sum_{k<N}(X_{k+1}-X_k)\1_{\{\tau>k\}}$ で，$\{\tau>k\}\in\mathcal F_k$ なので各項の期待値は $0$．
+(2) $A_k=\{X_k\ge\lambda,\ X_j<\lambda\ (j<k)\}\in\mathcal F_k$ は互いに素で和が $\{\max\ge\lambda\}$．$\lambda P(A_k)\le E[X_k\1_{A_k}]\le E[X_n\1_{A_k}]$（劣マルチンゲール性）を足す．
+(3) 増分 $D_k=X_k-X_{k-1}$ は $L^2$ で直交する（$E[D_kD_l]=E[D_kE[D_l\mid\mathcal F_{l-1}]]=0$, $k<l$）ので $EX_n^2=EX_0^2+\sum_{k\le n}ED_k^2$ は有界，$X_n$ は $L^2$-Cauchy で極限 $X_\infty$ をもつ．$(X_{m+k}-X_m)^2$ は（$k$ について）非負劣マルチンゲール（Jensen）なので (2) により
+$P(\sup_{k}|X_{m+k}-X_m|\ge\varepsilon)\le\varepsilon^{-2}\sum_{k>m}ED_k^2\to0$（$m\to\infty$）．よって $X_n$ は a.s. Cauchy．
+\end{proof}
+
+\begin{theorem}[上渡回数不等式とマルチンゲール収束定理]\label{thm:10-upcrossing}
+(1)（Doob の上渡回数不等式）$X_n$ を劣マルチンゲール，$a<b$ とし，$U_N$ を $X_0,\dots,X_N$ が区間 $[a,b]$ を下から上へ横切る回数（$X_i\le a$ となった後に $X_j\ge b$ となる，互いに重ならない組 $i<j$ の最大個数）とすると $(b-a)EU_N\le E(X_N-a)^+$．
+(2)（Doob）$\sup_nE|X_n|<\infty$ の劣マルチンゲールは a.s. 有限な極限に収束する．
+\end{theorem}
+\begin{proof}
+(1) $Y_n=(X_n-a)^+$ は劣マルチンゲールである（$x\mapsto(x-a)^+$ は凸で非減少なので，条件付き Jensen の不等式（命題~\ref{prop:10-inequalities} と同じ議論）から $E[Y_{n+1}\mid\mathcal F_n]\ge(E[X_{n+1}\mid\mathcal F_n]-a)^+\ge Y_n$）．$X$ の $[a,b]$ の上渡回数は $Y$ の $[0,b-a]$ の上渡回数に等しい．停止時刻 $\tau_1=\min\{n\mid Y_n=0\}$, $\sigma_1=\min\{n>\tau_1\mid Y_n\ge b-a\}$, $\tau_2=\min\{n>\sigma_1\mid Y_n=0\}$, \dots を定め，$H_k=1$（ある $i$ で $\tau_i<k\le\sigma_i$），$H_k=0$（それ以外）とおく．$\{H_k=1\}$ は $X_0,\dots,X_{k-1}$ で決まるので $\mathcal F_{k-1}$-可測である．
+$\sum_{k=1}^NH_k(Y_k-Y_{k-1})$ は，完了した各上渡りで $Y_{\sigma_i}-Y_{\tau_i}\ge b-a$，未完了の最後の区間で $Y_N-Y_{\tau_i}=Y_N\ge0$ を寄与するので $\ge(b-a)U_N$．一方 $E[(1-H_k)(Y_k-Y_{k-1})]=E[(1-H_k)E[Y_k-Y_{k-1}\mid\mathcal F_{k-1}]]\ge0$ なので
+$(b-a)EU_N\le E\sum_kH_k(Y_k-Y_{k-1})\le E\sum_k(Y_k-Y_{k-1})=E(Y_N-Y_0)\le EY_N$．
+(2) $U_N\uparrow U_\infty$ について単調収束定理と (1) から $EU_\infty\le(\sup_nE|X_n|+|a|)/(b-a)<\infty$，よって $U_\infty<\infty$ a.s．$\{\liminf X_n<a<b<\limsup X_n\}\subset\{U_\infty=\infty\}$ は零集合で，有理数 $a<b$ について和をとると，$X_n$ は a.s. $[-\infty,\infty]$ で収束する．Fatou の補題から $E|\lim X_n|\le\liminf E|X_n|<\infty$ なので極限は a.s. 有限．
+\end{proof}
+
+\subsection{一様可積分性と $L^1$ 収束}
+
+\begin{definition}[一様可積分性]
+確率変数の族 $\{X_\alpha\}$ が\textbf{一様可積分}であるとは
+\[
+\lim_{M\to\infty}\sup_\alpha E\bigl[|X_\alpha|\1_{\{|X_\alpha|>M\}}\bigr]=0
+\]
+が成り立つことをいう．
+\end{definition}
+
+\begin{proposition}\label{prop:10-ui}
+(1)（Vitali）$X_n\to X$（確率収束）で $\{X_n\}$ が一様可積分ならば $X\in L^1$ かつ $E|X_n-X|\to0$．
+(2) $X\in L^1$ ならば $\{E[X\mid\mathcal G]\st\mathcal G\subset\mathcal F\text{ は部分 }\sigma\text{-代数}\}$ は一様可積分である．
+\end{proposition}
+\begin{proof}
+(1) 一様可積分性から $\sup E|X_n|<\infty$ で，a.s. 収束する部分列と Fatou により $X\in L^1$．$\phi_M(x)=\max(-M,\min(M,x))$ とすると $E|X_n-X|\le E|\phi_M(X_n)-\phi_M(X)|+E[|X_n|\1_{\{|X_n|>M\}}]+E[|X|\1_{\{|X|>M\}}]$．第 1 項は有界収束定理（確率収束版：任意の部分列が a.s. 収束する部分列をもつ）で $0$ に，他は $M$ を大きくとれば一様に小さい．
+(2) $Y=E[X\mid\mathcal G]$ について $|Y|\le E[|X|\mid\mathcal G]$ なので $P(|Y|>M)\le E|X|/M$，$\{|Y|>M\}\in\mathcal G$ から $E[|Y|\1_{\{|Y|>M\}}]\le E[|X|\1_{\{|Y|>M\}}]$．積分の絶対連続性（ch08 演習~\ref{ex:08-s3-abs-cont}）により右辺は $M\to\infty$ で一様に $0$ に収束する．
+\end{proof}
+
+\begin{theorem}[Lévy の上向き定理]\label{thm:10-levy-upward}
+$X\in L^1$, $\mathcal F_\infty=\sigma(\bigcup_n\mathcal F_n)$ ならば，$E[X\mid\mathcal F_n]\to E[X\mid\mathcal F_\infty]$（a.s. かつ $L^1$）．
+\end{theorem}
+\begin{proof}
+$X_n=E[X\mid\mathcal F_n]$ は塔性によりマルチンゲールで，$E|X_n|\le E|X|$ なので定理~\ref{thm:10-upcrossing}(2) により a.s. 収束し，命題~\ref{prop:10-ui} により極限 $X_\infty$ に $L^1$ 収束する．$A\in\mathcal F_m$ について $n\ge m$ で $E[X_n\1_A]=E[X\1_A]$，極限で $E[X_\infty\1_A]=E[X\1_A]$．このような $A$ の全体 $\bigcup_m\mathcal F_m$ は $\pi$-系で，等式を満たす $A$ の全体は $\lambda$-系なので Dynkin の定理により $\mathcal F_\infty$ 全体で成り立つ．$X_\infty$ は $\mathcal F_\infty$-可測なので $X_\infty=E[X\mid\mathcal F_\infty]$．
+\end{proof}
+
+\begin{corollary}[0-1 法則の別証明]
+$A\in\mathcal F_\infty$ ならば $P(A\mid\mathcal F_n)\to\1_A$ a.s.
+\end{corollary}
+
+\subsection*{\S\ref{sec:10-5} の演習}
+
+\begin{exercise}\label{ex:10-s5-best}
+$X\in L^2$ について $E[(X-E[X\mid\mathcal G])^2]\le E[(X-Z)^2]$ が任意の $\mathcal G$-可測な $Z\in L^2$ で成り立つことを示せ（最良予測）．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:10-cond-exp} により $E[X\mid\mathcal G]$ は $L^2(\mathcal G)$ への直交射影であり，射影定理（ch09 定理~\ref{thm:09-projection}）の最小性．
+\end{solution}
+
+\begin{exercise}\label{ex:10-s5-gambler}
+対称単純ランダムウォーク $S_n$（$S_0=a$, $0<a<N$）が $0$ または $N$ に到達する時刻 $\tau$ について $P(S_\tau=N)=a/N$ を示せ．
+\end{exercise}
+\begin{solution}
+$\tau<\infty$ a.s.（長さ $N$ の連続した上昇が独立に起こりうる）．$S_{n\wedge\tau}$ は有界マルチンゲールで，定理~\ref{thm:10-doob}(1) を $\tau\wedge n$ に適用し $n\to\infty$（有界収束定理）で $ES_\tau=a$，$NP(S_\tau=N)=a$．
+\end{solution}

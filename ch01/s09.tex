@@ -1,0 +1,136 @@
+\section{Gamma 関数と Stirling の公式}\label{sec:01-gamma}
+
+階乗 $n!$ を実数変数に拡張する Gamma 関数は，統計力学における $N$ 粒子系の状態数（ch50），高次元の球の体積（ch08），場の理論の次元正則化などに現れる．本節ではその基本性質を，前節までの道具だけで証明する．
+
+\subsection{積分の Hölder の不等式}
+
+\begin{lemma}[Hölder の不等式]\label{lem:01-holder-int}
+$p,q>1$, $\frac1p+\frac1q=1$ とし，$f,g\ge0$ を $[a,b]$ 上で Riemann 積分可能とすると
+\[
+\int_a^bfg\le\Bigl(\int_a^bf^p\Bigr)^{1/p}\Bigl(\int_a^bg^q\Bigr)^{1/q}.
+\]
+広義積分についても，右辺が有限ならば同じ不等式が成り立つ．
+\end{lemma}
+\begin{proof}
+$A=(\int f^p)^{1/p}$, $B=(\int g^q)^{1/q}$ とする．$f^p,g^q$ の可積分性は命題~\ref{prop:01-integral-props}(5)．$A=0$ ならば，Young の不等式（演習~\ref{ex:01-s5-convex}）を $tf$ と $g/t$ に適用して，任意の $t>0$ について $fg\le\frac{(tf)^p}p+\frac{(g/t)^q}q$ を積分して $\int fg\le\frac{t^p}pA^p+\frac{B^q}{qt^q}=\frac{B^q}{qt^q}\to0$（$t\to\infty$）．$A,B>0$ ならば Young の不等式（演習~\ref{ex:01-s5-convex}）を $f/A$, $g/B$ に適用して積分すると $\frac{\int fg}{AB}\le\frac1p+\frac1q=1$．広義積分は有限区間の不等式の極限．
+\end{proof}
+
+\subsection{Gamma 関数}
+
+\begin{definition}[Gamma 関数]\label{def:01-gamma}
+\[
+\Gamma(s)\defeq\int_0^\infty x^{s-1}e^{-x}\,\dd x\qquad(s>0).
+\]
+\end{definition}
+
+\begin{proposition}[Gamma 関数の基本性質]\label{prop:01-gamma}
+\begin{enumerate}
+\item $s>0$ について広義積分 $\Gamma(s)$ は収束し，$\Gamma(s)>0$．
+\item（関数等式）$\Gamma(s+1)=s\Gamma(s)$．特に $\Gamma(n+1)=n!$（$n\in\N$）．
+\item（対数凸性）$\log\Gamma$ は $(0,\infty)$ 上の凸関数である：$s,t>0$, $\lambda\in(0,1)$ について
+\[
+\Gamma\bigl(\lambda s+(1-\lambda)t\bigr)\le\Gamma(s)^\lambda\,\Gamma(t)^{1-\lambda}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $(0,1]$ では $0<x^{s-1}e^{-x}\le x^{s-1}$ で $\int_0^1x^{s-1}\dd x=\frac1s<\infty$（例~\ref{ex:01-improper-examples} を一般の実数冪で：原始関数 $x^s/s$）．$[1,\infty)$ では命題~\ref{prop:01-growth} から $x^{s+1}e^{-x}\le C$ となる $C$ があり，被積分関数は $Cx^{-2}$ 以下．比較判定法．
+(2) $0<\varepsilon<R$ で部分積分すると
+\[
+\int_\varepsilon^Rx^se^{-x}\dd x=\bigl[-x^se^{-x}\bigr]_\varepsilon^R+s\int_\varepsilon^Rx^{s-1}e^{-x}\dd x.
+\]
+$\varepsilon\to0$, $R\to\infty$ で境界項は $0$（命題~\ref{prop:01-growth}）．$\Gamma(1)=\int_0^\infty e^{-x}=1$ と帰納法．
+(3) $p=1/\lambda$, $q=1/(1-\lambda)$ として Hölder の不等式を $x^{\lambda s+(1-\lambda)t-1}e^{-x}=(x^{s-1}e^{-x})^\lambda(x^{t-1}e^{-x})^{1-\lambda}$ に適用する．
+\end{proof}
+
+\begin{theorem}[Bohr--Mollerup]\label{thm:01-bohr-mollerup}
+$f\colon(0,\infty)\to(0,\infty)$ が
+\[
+\text{(i)}\ f(1)=1,\qquad\text{(ii)}\ \forall s>0\ \ f(s+1)=sf(s),\qquad\text{(iii)}\ \log f\text{ は凸}
+\]
+を満たすならば $f=\Gamma$ である．さらに次の \textbf{Gauss の公式}が成り立つ：
+\[
+\Gamma(s)=\lim_{n\to\infty}\frac{n!\,n^s}{s(s+1)\cdots(s+n)}\qquad(s>0).
+\]
+\end{theorem}
+\begin{proof}
+$\varphi=\log f$ とおく．(i)(ii) から $\varphi(n+1)=\log n!$．まず $0<s\le1$ とする．凸関数の傾きの単調性（命題~\ref{prop:01-convex}(1)）を $n<n+1<n+1+s\le n+2$ に適用して
+\[
+\log n=\varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+s)-\varphi(n+1)}s\le\varphi(n+2)-\varphi(n+1)=\log(n+1).
+\]
+(ii) を繰り返して $\varphi(n+1+s)=\varphi(s)+\log\bigl(s(s+1)\cdots(s+n)\bigr)$ を代入すると
+\[
+0\le\varphi(s)-\log\frac{n!\,n^s}{s(s+1)\cdots(s+n)}\le s\log\Bigl(1+\frac1n\Bigr)\to0.
+\]
+よって $0<s\le1$ では $f(s)$ は Gauss の公式の右辺に等しい．$s>1$ では (ii) と，右辺の式も $s\mapsto s+1$ で $s$ 倍になること（$\frac{n!n^{s+1}}{(s+1)\cdots(s+n+1)}=s\cdot\frac{n!n^s}{s\cdots(s+n)}\cdot\frac n{s+n+1}$）から成り立つ．命題~\ref{prop:01-gamma} により $\Gamma$ は (i)--(iii) を満たすので $f=\Gamma$．
+\end{proof}
+
+\begin{definition}[Beta 関数]
+$x,y>0$ について $B(x,y)\defeq\int_0^1t^{x-1}(1-t)^{y-1}\,\dd t$．
+\end{definition}
+
+\begin{proposition}[Beta 関数と Gamma 関数]\label{prop:01-beta}
+\[
+B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}\qquad(x,y>0).
+\]
+\end{proposition}
+\begin{proof}
+$y$ を固定し $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ とおき，Bohr--Mollerup の条件を確かめる．(i) $B(1,y)=\frac1y$ で $f(1)=\frac{\Gamma(1+y)}{y\Gamma(y)}=1$．(ii) 部分積分で $B(x+1,y)=\frac xyB(x,y+1)$，また $B(x,y)=B(x+1,y)+B(x,y+1)$（$t^{x-1}(1-t)^{y-1}=t^x(1-t)^{y-1}+t^{x-1}(1-t)^y$）から $B(x+1,y)=\frac x{x+y}B(x,y)$．よって $f(x+1)=\frac{(x+y)\Gamma(x+y)}{\Gamma(y)}\cdot\frac x{x+y}B(x,y)=xf(x)$．(iii) $\log B(\cdot,y)$ は Hölder の不等式で凸，$\log\Gamma(\cdot+y)$ も凸で，凸関数の和は凸．
+\end{proof}
+
+\subsection{Wallis の公式と Stirling の公式}
+
+\begin{theorem}[Wallis の公式と $\Gamma(\frac12)$]\label{thm:01-wallis}
+\[
+\frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)},\qquad\Gamma\Bigl(\frac12\Bigr)=\sqrt\pi.
+\]
+\end{theorem}
+\begin{proof}
+$I_n=\int_0^{\pi/2}\sin^nx\,\dd x$ とすると，部分積分で $I_n=\frac{n-1}nI_{n-2}$（$n\ge2$），$I_0=\frac\pi2$, $I_1=1$．よって
+\[
+I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k},\qquad I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}.
+\]
+$0\le\sin x\le1$ から $I_n$ は単調非増加で，$1\le\frac{I_{2n}}{I_{2n+1}}\le\frac{I_{2n-1}}{I_{2n+1}}=\frac{2n+1}{2n}\to1$．比をとると Wallis の公式．
+Gauss の公式で $s=\frac12$ とすると，$\prod_{k=0}^n(k+\frac12)=\frac{(2n+1)!}{2^{2n+1}n!}$ から $\Gamma(\frac12)=\lim_n\frac{2(2^nn!)^2\sqrt n}{(2n+1)!}$．Wallis の積は $\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$ に等しいので
+\[
+\Gamma\Bigl(\frac12\Bigr)^2=\lim_n\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}\cdot\frac{4n}{2n+1}=\frac\pi2\cdot2=\pi.
+\]
+$\Gamma(\frac12)>0$ から結論．
+\end{proof}
+
+\begin{corollary}[Gauss 積分]\label{cor:01-gauss-1d}
+$\displaystyle\int_{-\infty}^\infty e^{-x^2}\,\dd x=\sqrt\pi$．
+\end{corollary}
+\begin{proof}
+置換 $x=\sqrt t$（$[\varepsilon,R]$ 上で置換積分し極限をとる）により $\int_0^\infty e^{-x^2}\dd x=\frac12\int_0^\infty t^{-1/2}e^{-t}\dd t=\frac12\Gamma(\frac12)$．偶関数なので全体で $\sqrt\pi$．
+\end{proof}
+
+\begin{theorem}[Stirling の公式]\label{thm:01-stirling}
+\[
+\lim_{n\to\infty}\frac{n!}{\sqrt{2\pi n}\,(n/e)^n}=1.
+\]
+より精密に，$n!=\sqrt{2\pi n}\,(n/e)^ne^{\theta_n/(12n)}$, $0<\theta_n<1$．
+\end{theorem}
+\begin{proof}
+$d_n=\log n!-(n+\frac12)\log n+n$ とおくと $d_n-d_{n+1}=(n+\frac12)\log\frac{n+1}n-1$．$t=\frac1{2n+1}$ とすると $\frac{n+1}n=\frac{1+t}{1-t}$ で，命題~\ref{prop:01-log}(4) から $\frac12\log\frac{1+t}{1-t}=\sum_{j\ge0}\frac{t^{2j+1}}{2j+1}$．よって
+\[
+d_n-d_{n+1}=\sum_{j\ge1}\frac{t^{2j}}{2j+1}\in\Bigl(0,\ \frac13\sum_{j\ge1}t^{2j}\Bigr]=\Bigl(0,\ \frac{t^2}{3(1-t^2)}\Bigr]=\Bigl(0,\ \frac1{12n(n+1)}\Bigr].
+\]
+$d_n$ は狭義単調減少，$d_n-\frac1{12n}$ は単調非減少（$\frac1{12n}-\frac1{12(n+1)}=\frac1{12n(n+1)}$）なので，$d_n$ は極限 $C$ をもち $C<d_n\le C+\frac1{12n}$．$n!=e^{d_n}n^{n+1/2}e^{-n}$ を Wallis の積 $\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$ に代入すると $\frac{e^{4d_n-2d_{2n}}\,n}{2(2n+1)}\to\frac{e^{2C}}4$ で，これが $\frac\pi2$ に等しいので $e^C=\sqrt{2\pi}$．
+\end{proof}
+
+\subsection*{\S\ref{sec:01-gamma} の演習}
+
+\begin{exercise}\label{ex:01-holder}
+数列についての Hölder の不等式 $\sum_k|a_kb_k|\le(\sum|a_k|^p)^{1/p}(\sum|b_k|^q)^{1/q}$ と，Minkowski の不等式 $(\sum|a_k+b_k|^p)^{1/p}\le(\sum|a_k|^p)^{1/p}+(\sum|b_k|^p)^{1/p}$ を示せ．
+\end{exercise}
+\begin{solution}
+Hölder は補題~\ref{lem:01-holder-int} の証明と同じ（Young の不等式を和にする）．Minkowski：$\sum|a_k+b_k|^p\le\sum|a_k||a_k+b_k|^{p-1}+\sum|b_k||a_k+b_k|^{p-1}$ の各項に Hölder を適用し，$(p-1)q=p$ を用いる．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s9-sphere}
+$\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$ を示し，$\Gamma(\frac52)$ を求めよ．
+\end{exercise}
+\begin{solution}
+関数等式を繰り返す：$\Gamma(n+\frac12)=\prod_{k=0}^{n-1}(k+\frac12)\Gamma(\frac12)=\frac{(2n-1)!!}{2^n}\sqrt\pi$．$\Gamma(\frac52)=\frac34\sqrt\pi$．
+\end{solution}

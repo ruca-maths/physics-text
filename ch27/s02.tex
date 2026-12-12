@@ -1,0 +1,61 @@
+\section{同伴束上の共変微分}\label{sec:27-2}
+
+$\omega$ を $P$ 上の接続，$\rho\colon G\to\GL(V)$ を表現，$\rho_*\colon\mathfrak g\to\mathfrak{gl}(V)$ をその微分，$E=P\times_\rho V$ とする．$p\in P$ について $h_p\colon T_pP\to H_p$ を水平射影とする．
+
+\begin{lemma}\label{lem:27-vertical-derivative}
+$\alpha\in\Omega^k(P;V)$ が $R_g^*\alpha=\rho(g)^{-1}\alpha$ を満たすならば，$\mathcal L_{\xi^\#}\alpha=-\rho_*(\xi)\alpha$．
+\end{lemma}
+\begin{proof}
+$\xi^\#$ の流れは $R_{\exp t\xi}$ なので（定義），
+\[
+\mathcal L_{\xi^\#}\alpha=\frac{\dd}{\dd t}|_{t=0}R_{\exp t\xi}^*\alpha=\frac{\dd}{\dd t}|_{t=0}\rho(\exp(-t\xi))\alpha=-\rho_*(\xi)\alpha.
+\]
+\end{proof}
+
+\begin{definition}[外共変微分]\label{def:27-exterior-covariant}
+$\alpha\in\Omega^k_\rho(P;V)$ について
+\[
+d^\omega\alpha\defeq d\alpha+\rho_*(\omega)\wedge\alpha
+\]
+とおく．ここで $(\rho_*(\omega)\wedge\alpha)(X_0,\dots,X_k)\defeq\sum_{i}(-1)^i\rho_*(\omega(X_i))\,\alpha(X_0,\dots,\widehat{X_i},\dots,X_k)$．
+\end{definition}
+
+\begin{proposition}\label{prop:27-dw-tensorial}
+$\alpha\in\Omega^k_\rho(P;V)$ ならば $d^\omega\alpha\in\Omega^{k+1}_\rho(P;V)$ で，
+\[
+d^\omega\alpha(X_0,\dots,X_k)=d\alpha(hX_0,\dots,hX_k).
+\]
+したがって $d^\omega$ は線形写像 $d^\nabla\colon\Omega^k(M;E)\to\Omega^{k+1}(M;E)$ を誘導する（命題~\ref{prop:27-tensorial}）．
+\end{proposition}
+\begin{proof}
+\emph{同変性.} $R_g^*d\alpha=dR_g^*\alpha=\rho(g)^{-1}d\alpha$，$R_g^*(\rho_*(\omega)\wedge\alpha)=\rho_*(\operatorname{Ad}_{g^{-1}}\omega)\wedge\rho(g)^{-1}\alpha=\rho(g)^{-1}\rho_*(\omega)\wedge\alpha$（$\rho_*(\operatorname{Ad}_{g^{-1}}\xi)=\rho(g)^{-1}\rho_*(\xi)\rho(g)$）．
+\emph{水平性.} Cartan の公式（ch18）と補題~\ref{lem:27-vertical-derivative} から $\iota_{\xi^\#}d\alpha=\mathcal L_{\xi^\#}\alpha-d\iota_{\xi^\#}\alpha=-\rho_*(\xi)\alpha$．一方 $\iota_{\xi^\#}(\rho_*(\omega)\wedge\alpha)=\rho_*(\xi)\alpha-\rho_*(\omega)\wedge\iota_{\xi^\#}\alpha=\rho_*(\xi)\alpha$．和は $0$．
+\emph{公式.} 両辺は $X_i$ について多重線形で，両辺とも $X_i$ のいずれかが垂直ならば $0$（左辺は水平性から）．すべて水平ならば $\rho_*(\omega)\wedge\alpha$ の項は $0$ で $d^\omega\alpha=d\alpha$．
+\end{proof}
+
+\begin{theorem}[共変微分]\label{thm:27-covariant-derivative}
+$k=0$ の場合 $\nabla\defeq d^\nabla\colon\Gamma(E)\to\Omega^1(M;E)$ は
+\[
+\nabla(f\psi)=df\otimes\psi+f\nabla\psi\qquad(f\in C^\infty(M),\ \psi\in\Gamma(E))
+\]
+を満たし（ベクトル束の接続，ch25 定義~\ref{def:25-connection}），局所切断 $s$ で $\psi=[s,\psi_s]$（$\psi_s\colon U\to V$）と表すと
+\[
+(\nabla\psi)_s=d\psi_s+\rho_*(A)\psi_s,\qquad A=s^*\omega .
+\]
+\end{theorem}
+\begin{proof}
+$\psi$ に対応する同変写像を $\phi$ とすると $f\psi$ には $(\pi^*f)\phi$ が対応し，$d^\omega((\pi^*f)\phi)=\pi^*df\,\phi+(\pi^*f)d^\omega\phi$．局所表示：$\psi_s=\phi\circ s$ で，$s^*(d\phi+\rho_*(\omega)\phi)=d\psi_s+\rho_*(A)\psi_s$．
+\end{proof}
+
+\begin{remark}[物理の共変微分]
+$G=\U(1)$, $\rho(e^{\ii\vartheta})=e^{\ii q\vartheta}$（電荷 $q$），$A=-\ii eA_\mu dx^\mu$ と書くと $\nabla_\mu\psi=\partial_\mu\psi-\ii qeA_\mu\psi$ で，物理の最小結合（ch40, ch68）である．ゲージ変換 \eqref{eq:27-gauge-A} と $\psi_{sh}=\rho(h)^{-1}\psi_s$ の下で $(\nabla\psi)_{sh}=\rho(h)^{-1}(\nabla\psi)_s$ となるのが「共変」の意味である．
+\end{remark}
+
+\subsection*{\S\ref{sec:27-2} の演習}
+
+\begin{exercise}\label{ex:27-s2-covariance}
+$\psi'=\rho(h)^{-1}\psi$, $A'=\operatorname{Ad}_{h^{-1}}A+h^*\theta_G$ のとき $d\psi'+\rho_*(A')\psi'=\rho(h)^{-1}(d\psi+\rho_*(A)\psi)$ を行列群について直接確かめよ．
+\end{exercise}
+\begin{solution}
+$d(h^{-1}\psi)=-h^{-1}dh\,h^{-1}\psi+h^{-1}d\psi$，$(h^{-1}Ah+h^{-1}dh)h^{-1}\psi=h^{-1}A\psi+h^{-1}dh\,h^{-1}\psi$．和は $h^{-1}(d\psi+A\psi)$．
+\end{solution}

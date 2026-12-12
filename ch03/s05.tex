@@ -1,0 +1,143 @@
+\section{パラメータを含む積分・曲線・線積分}\label{sec:03-5}
+
+\subsection{パラメータを含む積分}
+
+\begin{theorem}[積分記号下の微分]\label{thm:03-leibniz}
+$f\colon[a,b]\times[c,d]\to\R$ が連続ならば $F(x)=\int_c^df(x,y)\,\dd y$ は $[a,b]$ 上連続である．さらに $\partial_xf$ が $[a,b]\times[c,d]$ 上で存在して連続ならば，$F$ は $C^1$ 級で
+\[
+F'(x)=\int_c^d\frac{\partial f}{\partial x}(x,y)\,\dd y .
+\]
+\end{theorem}
+\begin{proof}
+連続性：$f$ はコンパクト集合上で一様連続（命題~\ref{prop:03-compact-cont}）なので，$|x-x'|<\delta$ ならば $|F(x)-F(x')|\le\varepsilon(d-c)$．
+微分：平均値定理で $\frac{f(x+h,y)-f(x,y)}h=\partial_xf(x+\theta h,y)$（$0<\theta<1$, $\theta$ は $y$ に依存）．$\partial_xf$ の一様連続性により，差分商は $y$ について一様に $\partial_xf(x,y)$ に収束し，積分と極限を交換できる（ch01 定理~\ref{thm:01-unif-integral}）．$F'$ の連続性は前半を $\partial_xf$ に適用する．
+\end{proof}
+
+\begin{corollary}[積分区間も変数に依存する場合]\label{cor:03-leibniz-limits}
+上の仮定に加え $\alpha,\beta\colon[a,b]\to[c,d]$ が $C^1$ 級ならば $G(x)=\int_{\alpha(x)}^{\beta(x)}f(x,y)\,\dd y$ は $C^1$ 級で
+\[
+G'(x)=f(x,\beta(x))\beta'(x)-f(x,\alpha(x))\alpha'(x)+\int_{\alpha(x)}^{\beta(x)}\partial_xf(x,y)\,\dd y .
+\]
+\end{corollary}
+\begin{proof}
+$H(x,s,t)=\int_s^tf(x,y)\,\dd y$ は $\partial_tH=f(x,t)$, $\partial_sH=-f(x,s)$, $\partial_xH=\int_s^t\partial_xf$（定理）で，これらは連続なので $H\in C^1$（定理~\ref{thm:03-C1-criterion}）．連鎖律．
+\end{proof}
+
+\begin{theorem}[広義積分の場合]\label{thm:03-leibniz-improper}
+$f,\partial_xf$ が $[a,b]\times[c,\infty)$ 上連続で，$g\colon[c,\infty)\to[0,\infty)$ が $\int_c^\infty g<\infty$ かつ $|f(x,y)|,|\partial_xf(x,y)|\le g(y)$ を満たすならば，$F(x)=\int_c^\infty f(x,y)\,\dd y$ は $C^1$ 級で $F'(x)=\int_c^\infty\partial_xf(x,y)\,\dd y$．
+\end{theorem}
+\begin{proof}
+$F_R(x)=\int_c^Rf(x,y)\,\dd y$ は定理により $C^1$ 級で，$|F_R(x)-F(x)|\le\int_R^\infty g\to0$，$|F_R'(x)-\int_c^\infty\partial_xf|\le\int_R^\infty g\to0$ はいずれも $x$ について一様．ch01 定理~\ref{thm:01-diff-limit}．
+\end{proof}
+
+\begin{example}
+$F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，$|\partial_t(\cdot)|\le xe^{-x^2}$ から $F'(t)=-\int_0^\infty xe^{-x^2}\sin(tx)\,\dd x=-\frac t2F(t)$（部分積分）．よって $F(t)=F(0)e^{-t^2/4}$．
+\end{example}
+
+\subsection{曲線と弧長}
+
+\begin{definition}[曲線]
+区間 $I$ 上の連続写像 $\gamma\colon I\to\R^n$ を\textbf{曲線}という．$\gamma$ が $C^1$ 級で $\gamma'(t)\ne0$ のとき\textbf{正則}という．$[a,b]$ 上の曲線が\textbf{区分的 $C^1$} であるとは，分割 $a=t_0<\dots<t_m=b$ があって各 $[t_{i-1},t_i]$ 上で $C^1$ 級（端点では片側微分）であることをいう．$\gamma(a)=\gamma(b)$ のとき\textbf{閉曲線}という．
+\end{definition}
+
+\begin{definition}[弧長]
+曲線 $\gamma\colon[a,b]\to\R^n$ の\textbf{弧長}を
+\[
+L(\gamma)\defeq\sup\Bigl\{\sum_{i=1}^m\norm{\gamma(t_i)-\gamma(t_{i-1})}\st a=t_0<t_1<\dots<t_m=b\Bigr\}\in[0,\infty]
+\]
+と定める（内接折れ線の長さの上限）．$L(\gamma)<\infty$ のとき\textbf{求長可能}という．
+\end{definition}
+
+\begin{theorem}[弧長の積分表示]\label{thm:03-arclength}
+$\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd t$．
+\end{theorem}
+\begin{proof}
+各 $C^1$ 部分で示せば十分（弧長は分割点で加法的）．
+($\le$) $\norm{\gamma(t_i)-\gamma(t_{i-1})}=\norm{\int_{t_{i-1}}^{t_i}\gamma'}\le\int_{t_{i-1}}^{t_i}\norm{\gamma'}$（成分ごとの積分；ノルムの不等式は $u=\int\gamma'$ との内積をとって Cauchy--Schwarz）．
+($\ge$) $\varepsilon>0$ について $\gamma'$ の一様連続性から $\delta$ をとり，幅 $<\delta$ の分割で，$s\in[t_{i-1},t_i]$ について $\norm{\gamma'(s)-\gamma'(t_i)}<\varepsilon$．すると $\norm{\gamma(t_i)-\gamma(t_{i-1})}\ge\norm{\gamma'(t_i)}\Delta t_i-\varepsilon\Delta t_i\ge\int_{t_{i-1}}^{t_i}\norm{\gamma'}-2\varepsilon\Delta t_i$．和をとると $L(\gamma)\ge\int_a^b\norm{\gamma'}-2\varepsilon(b-a)$．
+\end{proof}
+
+\begin{example}
+単位円 $\gamma(t)=(\cos t,\sin t)$, $t\in[0,2\pi]$ の弧長は $\int_0^{2\pi}1\,\dd t=2\pi$．これにより ch01 で冪級数から定義した $\pi$ が円周率（円周と直径の比）と一致することが確かめられる．
+\end{example}
+
+\subsection{線積分}
+
+\begin{definition}[線積分]\label{def:03-line-integral}
+$U\subset\R^n$ を開集合，$F\colon U\to\R^n$ を連続なベクトル場，$\gamma\colon[a,b]\to U$ を区分的 $C^1$ 曲線とする．
+\[
+\int_\gamma F\cdot\dd x\defeq\int_a^bF(\gamma(t))\cdot\gamma'(t)\,\dd t=\sum_{j=1}^n\int_a^bF_j(\gamma(t))\gamma_j'(t)\,\dd t
+\]
+を $F$ の $\gamma$ に沿った\textbf{線積分}という．$\int_\gamma(F_1\dd x_1+\dots+F_n\dd x_n)$ とも書く（ここで $\dd x_j$ は記号であり，ch18 で 1 次微分形式の曲線への引き戻しの積分として再解釈される）．
+\end{definition}
+
+\begin{proposition}[パラメータのとり方によらないこと]\label{prop:03-reparam}
+$\gamma\colon[a,b]\to U$ を $C^1$ 曲線，$\tau\colon[c,d]\to[a,b]$ を $C^1$ 級の全単射とする．$\tau'>0$ ならば $\int_{\gamma\circ\tau}F\cdot\dd x=\int_\gamma F\cdot\dd x$，$\tau'<0$ ならば符号が変わる．
+\end{proposition}
+\begin{proof}
+$(\gamma\circ\tau)'(s)=\gamma'(\tau(s))\tau'(s)$ と 1 変数の置換積分（ch01 系~\ref{cor:01-subst}）．
+\end{proof}
+
+\begin{proposition}[勾配場の線積分]\label{prop:03-gradient-line}
+$\varphi\in C^1(U)$, $F=\nabla\varphi$ ならば，任意の区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ について
+\[
+\int_\gamma\nabla\varphi\cdot\dd x=\varphi(\gamma(b))-\varphi(\gamma(a)).
+\]
+特に閉曲線に沿った積分は $0$ である．
+\end{proposition}
+\begin{proof}
+各 $C^1$ 部分で $(\varphi\circ\gamma)'=\nabla\varphi(\gamma)\cdot\gamma'$（連鎖律）に微積分学の基本定理を適用して和をとる．
+\end{proof}
+
+\begin{theorem}[ポテンシャルの存在]\label{thm:03-potential}
+$U$ を領域，$F\colon U\to\R^n$ を連続とする．次は同値である．
+\begin{enumerate}
+\item[(a)] $F=\nabla\varphi$ となる $\varphi\in C^1(U)$ が存在する．
+\item[(b)] $U$ 内の任意の区分的 $C^1$ 閉曲線 $\gamma$ について $\int_\gamma F\cdot\dd x=0$．
+\item[(c)] 線積分は端点のみによる（経路によらない）．
+\end{enumerate}
+このとき $\varphi$ は定数の差を除いて一意である．
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(b) は命題~\ref{prop:03-gradient-line}．(b)$\Rightarrow$(c)：二つの経路の一方と他方の逆向きをつなげた閉曲線．(c)$\Rightarrow$(a)：点 $x_0\in U$ を固定し，$\varphi(x)\defeq\int_{\gamma_x}F\cdot\dd x$（$\gamma_x$ は $x_0$ から $x$ への区分的 $C^1$ 曲線；命題~\ref{prop:03-connected} の折れ線がとれる）とおく．$B(x,r)\subset U$, $|t|<r$ について，$\gamma_x$ に線分 $s\mapsto x+se_j$（$s\in[0,t]$）をつなげれば
+\[
+\varphi(x+te_j)-\varphi(x)=\int_0^tF_j(x+se_j)\,\dd s,
+\]
+微積分学の基本定理から $\partial_j\varphi(x)=F_j(x)$．偏導関数は連続なので $\varphi\in C^1$．一意性は平均値不等式（定理~\ref{thm:03-mvi}）．
+\end{proof}
+
+\begin{theorem}[星形領域上の Poincaré の補題]\label{thm:03-poincare}
+$U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
+\[
+\forall i,j\quad\partial_iF_j=\partial_jF_i
+\]
+を満たすならば，$F=\nabla\varphi$ となる $\varphi\in C^2(U)$ が存在する．
+\end{theorem}
+\begin{proof}
+$\varphi(x)\defeq\int_0^1F(tx)\cdot x\,\dd t$ とおく．$x$ の近くの閉球の点 $y$ について，$(t,y)\mapsto F(ty)\cdot y$ とその $y_j$ 偏導関数は連続なので定理~\ref{thm:03-leibniz} が使えて
+\begin{align*}
+\partial_j\varphi(x)&=\int_0^1\Bigl(\sum_it\,\partial_jF_i(tx)x_i+F_j(tx)\Bigr)\dd t=\int_0^1\Bigl(t\sum_ix_i\partial_iF_j(tx)+F_j(tx)\Bigr)\dd t\\
+&=\int_0^1\frac{\dd}{\dd t}\bigl(tF_j(tx)\bigr)\dd t=F_j(x).
+\end{align*}
+2 番目の等号で仮定 $\partial_jF_i=\partial_iF_j$ を用いた．
+\end{proof}
+
+\begin{example}[星形でない領域]\label{ex:03-winding}
+$U=\R^2\setminus\{0\}$ 上の $F=\Bigl(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\Bigr)$ は $\partial_xF_2=\partial_yF_1=\dfrac{y^2-x^2}{(x^2+y^2)^2}$ を満たすが，単位円 $\gamma(t)=(\cos t,\sin t)$ に沿って $\int_\gamma F\cdot\dd x=\int_0^{2\pi}1\,\dd t=2\pi\ne0$ なので，定理~\ref{thm:03-potential} により $U$ 上の勾配場でない．局所的には $F=\nabla\theta$（$\theta$ は偏角）だが，$\theta$ は $U$ 全体で一価連続な関数として定義できない．この障害は領域の「穴」によるもので，de Rham コホモロジー（ch18, ch20）として定式化される．
+\end{example}
+
+\subsection*{\S\ref{sec:03-5} の演習}
+
+\begin{exercise}\label{ex:03-s5-frullani}
+$F(t)=\int_0^1\frac{x^t-1}{\log x}\,\dd x$（$t>-1$）について $F'(t)=\frac1{t+1}$ を示し，$F(t)=\log(1+t)$ を導け．
+\end{exercise}
+\begin{solution}
+被積分関数は $x\to0,1$ で連続に拡張でき，$\partial_t\frac{x^t-1}{\log x}=x^t$．$t\ge t_0>-1$ で $|x^t|\le x^{t_0}$（可積分）なので定理~\ref{thm:03-leibniz-improper} の議論（$x\to0$ の広義積分）により $F'(t)=\int_0^1x^t\,\dd x=\frac1{t+1}$．$F(0)=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s5-helix}
+螺旋 $\gamma(t)=(\cos t,\sin t,ct)$, $t\in[0,2\pi]$ の弧長と，$F=(-y,x,1)$ の線積分を求めよ．
+\end{exercise}
+\begin{solution}
+$\norm{\gamma'}=\sqrt{1+c^2}$ で弧長 $2\pi\sqrt{1+c^2}$．$F(\gamma)\cdot\gamma'=\sin^2t+\cos^2t+c$ で積分 $2\pi(1+c)$．
+\end{solution}

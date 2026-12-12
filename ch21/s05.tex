@@ -1,0 +1,45 @@
+\section{Čech コホモロジーと Leray の定理}\label{sec:21-5}
+
+\begin{definition}
+$\mathcal U=\{U_i\}_{i\in I}$ を $X$ の開被覆とし，$U_{i_0\cdots i_p}=U_{i_0}\cap\dots\cap U_{i_p}$ とおく．層 $F$ について
+\[
+\check C^p(\mathcal U,F)=\prod_{(i_0,\dots,i_p)\in I^{p+1}}F(U_{i_0\cdots i_p}),\qquad(\delta c)_{i_0\cdots i_{p+1}}=\sum_{k=0}^{p+1}(-1)^kc_{i_0\cdots\hat{i_k}\cdots i_{p+1}}|_{U_{i_0\cdots i_{p+1}}}
+\]
+とする．$\delta^2=0$ は特異鎖の場合（命題~\ref{prop:20-dd}）と同じ計算による．そのコホモロジーを $\check H^p(\mathcal U,F)$（\textbf{Čech コホモロジー}）という．
+\end{definition}
+
+(S1)(S2) により $\check H^0(\mathcal U,F)=\Gamma(X,F)$ である．$V\mapsto\check C^p(\mathcal U\cap V,F)$（$\mathcal U\cap V=\{U_i\cap V\}$）は層 $\check{\mathcal C}^p(\mathcal U,F)=\prod_{(i_0,\dots,i_p)}(j_{i_0\cdots i_p})_*(F|_{U_{i_0\cdots i_p}})$ である（$j$ は包含）．
+
+\begin{lemma}\label{lem:21-cech-resolution}
+$0\to F\to\check{\mathcal C}^0(\mathcal U,F)\to\check{\mathcal C}^1(\mathcal U,F)\to\cdots$ は層の完全列である．$F$ が脆弱ならば各 $\check{\mathcal C}^p(\mathcal U,F)$ も脆弱で，$\check H^p(\mathcal U,F)=0$（$p\ge1$）．
+\end{lemma}
+\begin{proof}
+完全性は茎で，したがって十分小さな開集合 $V$ 上で示せばよい．$V\subset U_j$ となる $j$ をとり，$(hc)_{i_0\cdots i_{p-1}}=c_{ji_0\cdots i_{p-1}}$ とおくと，$U_{ji_0\cdots i_{p-1}}\cap V=U_{i_0\cdots i_{p-1}}\cap V$ なので $h$ は $\check C^p(\mathcal U\cap V,F)\to\check C^{p-1}(\mathcal U\cap V,F)$ を定め，計算により $\delta h+h\delta=\id$（$p\ge1$），$p=0$ では $\varepsilon h+h\delta=\id$（$\varepsilon$ は $F(V)\to\check C^0$ の増大写像，$h$ は $c\mapsto c_j$）．よって $V$ 上で完全．後半：脆弱性は補題~\ref{lem:21-flabby}(3)．$F$ と各項が脆弱（したがって非輪状）なので，抽象 de Rham 定理により $\check H^p(\mathcal U,F)=H^p(\Gamma\check{\mathcal C}^\bullet)=H^p(X,F)=0$．
+\end{proof}
+
+\begin{lemma}\label{lem:21-double-complex}
+$K^{p,q}$（$p,q\ge0$）を可換な微分 $d_h,d_v$ をもつ二重複体，$\varepsilon\colon A^q\to K^{0,q}$ を複体 $(A^\bullet,d_v)$ からの鎖写像で，各 $q$ について $0\to A^q\xrightarrow\varepsilon K^{0,q}\xrightarrow{d_h}K^{1,q}\to\cdots$ が完全なものとする．このとき $\varepsilon$ は同型 $H^n(A^\bullet)\cong H^n(\operatorname{Tot}K)$ を誘導する．
+\end{lemma}
+\begin{proof}
+$A^q$ を第 $0$ 列，$K^{p,q}$ を第 $p+1$ 列とする二重複体 $K'$ を考えると，その行は完全で，ch19 命題~\ref{prop:19-acyclic-rows} により $\operatorname{Tot}K'$ は完全である．$\operatorname{Tot}K'$ の第 $1$ 列以降の部分は部分複体で $\operatorname{Tot}K$ を 1 だけずらしたもの（微分の符号は変わるが同型）であり，商複体は $A^\bullet$ である．短完全列の長完全系列において $H(\operatorname{Tot}K')=0$ なので，連結準同型 $H^n(A)\to H^n(\operatorname{Tot}K)$ は同型で，定義をたどるとこれは $\varepsilon$ の誘導する写像（の符号倍）である．
+\end{proof}
+
+\begin{theorem}[Leray]\label{thm:21-leray}
+開被覆 $\mathcal U$ のすべての有限共通部分 $U_{i_0\cdots i_p}$ 上で $H^q(U_{i_0\cdots i_p},F)=0$（$q\ge1$）ならば，$\check H^p(\mathcal U,F)\cong H^p(X,F)$．
+\end{theorem}
+\begin{proof}
+二重複体 $K^{p,q}=\check C^p(\mathcal U,C^q(F))$ を考える．
+\emph{行.} $q$ を固定すると，$C^q(F)$ は脆弱なので補題~\ref{lem:21-cech-resolution} により $0\to\Gamma(X,C^q(F))\to K^{0,q}\to K^{1,q}\to\cdots$ は完全．
+\emph{列.} $p$ を固定すると，$K^{p,\bullet}=\prod\Gamma(U_{i_0\cdots i_p},C^\bullet(F|_{U_{i_0\cdots i_p}}))$（補題~\ref{lem:21-godement}(2)）のコホモロジーは $\prod H^q(U_{i_0\cdots i_p},F)$ で，仮定から $q\ge1$ で $0$，$q=0$ で $\check C^p(\mathcal U,F)$．すなわち $0\to\check C^p(\mathcal U,F)\to K^{p,0}\to K^{p,1}\to\cdots$ は完全．
+補題~\ref{lem:21-double-complex} を行と（転置して）列に適用すると，$H^n(\Gamma(X,C^\bullet(F)))\cong H^n(\operatorname{Tot}K)\cong\check H^n(\mathcal U,F)$．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:21-5} の演習}
+
+\begin{exercise}\label{ex:21-s5-circle}
+$S^1$ を二つの開弧 $U_0,U_1$（共通部分は二つの弧）で覆い，$\check H^\bullet(\mathcal U,\underline\R)$ を計算して $\check H^0=\R$, $\check H^1=\R$ を確かめよ．
+\end{exercise}
+\begin{solution}
+交代的な Čech 複体は $\R\oplus\R\xrightarrow{\delta}\R^2$（$U_{01}$ の二成分），$\delta(a_0,a_1)=(a_1-a_0,a_1-a_0)$．核は対角 $\cong\R$，余核は $\R^2/\R(1,1)\cong\R$．各開集合とその共通部分は可縮なので Leray の定理（定理~\ref{thm:21-leray}）により $H^1(S^1,\underline\R)=\R$．
+\end{solution}

@@ -1,0 +1,55 @@
+\section{Radon 測度と Riesz--Markov--角谷の表現定理}\label{sec:08-7}
+
+以下 $X$ を局所コンパクト Hausdorff 空間（ch05 \S\ref{sec:05-4}）とし，$C_c(X)$ をコンパクト台の連続関数の空間とする．$K$ コンパクト，$V$ 開のとき，$f\in C_c(X)$, $0\le f\le1$, $f|_K=1$, $\supp f\subset V$ であることを $K\prec f\prec V$ と書く（$f\prec V$ は $0\le f\le1$, $\supp f\subset V$ のみを表す）．
+
+\begin{lemma}[局所コンパクト空間の Urysohn の補題と 1 の分割]\label{lem:08-urysohn-lch}(1) $K\subset V$ ならば $K\prec f\prec V$ となる $f$ が存在する．
+(2) $K\subset V_1\cup\cdots\cup V_n$ ならば $h_i\prec V_i$ で $\sum h_i=1$ on $K$ となるものが存在する．
+\end{lemma}
+\begin{proof}
+(1) 各点のコンパクト近傍の内部の有限個で $K$ を覆い，閉包がコンパクトな開集合 $U\supset K$ をとる．$V_0=V\cap U$ は一点コンパクト化 $X^+$（ch05 命題~\ref{prop:05-one-point}，コンパクト Hausdorff なので正規：ch05 命題~\ref{prop:05-compact-basic}(5)）の開集合である．ch05 補題~\ref{lem:05-normal} により $K\subset W\subset\bar W\subset V_0$ となる開集合 $W$ をとり，Urysohn の補題（ch05 定理~\ref{thm:05-urysohn}）で $K$ 上 $1$，$X^+\setminus W$ 上 $0$ の連続関数をとる．台は $\bar W\subset\bar U$ に含まれコンパクト．
+(2) 各 $x\in K$ に閉包がコンパクトでどれかの $V_i$ に含まれる開近傍をとり，有限個で $K$ を覆う．$V_i$ に含まれるものの閉包の和を $H_i$ とし，(1) で $H_i\prec g_i\prec V_i$ をとる．$h_1=g_1$, $h_2=(1-g_1)g_2,\dots,h_n=(1-g_1)\cdots(1-g_{n-1})g_n$ とすれば $\sum h_i=1-\prod(1-g_i)$ は $K\subset\bigcup H_i$ 上で $1$．
+\end{proof}
+
+\begin{definition}[Radon 測度]
+$\mathcal B(X)$ を含む $\sigma$-代数上の測度 $\mu$ が \textbf{Radon 測度}であるとは，(i) コンパクト集合上で有限，(ii) すべての可測集合で外正則 $\mu(E)=\inf\{\mu(U)\mid U\supset E\text{ 開}\}$，(iii) 開集合と測度有限の可測集合で内正則 $\mu(E)=\sup\{\mu(K)\mid K\subset E\text{ コンパクト}\}$ であることをいう．
+\end{definition}
+
+\begin{theorem}[Riesz--Markov--角谷]\label{thm:08-riesz-markov}$\Lambda\colon C_c(X)\to\C$ が正値線形汎関数（$f\ge0\Rightarrow\Lambda f\ge0$）ならば，Radon 測度 $\mu$ で $\Lambda f=\int f\,\dd\mu$（$f\in C_c(X)$）となるものがただ一つ存在する．
+\end{theorem}
+\begin{proof}
+\emph{構成.} 開集合 $V$ について $\mu(V)\defeq\sup\{\Lambda f\mid f\prec V\}$，任意の $E$ について $\mu(E)\defeq\inf\{\mu(V)\mid V\supset E\text{ 開}\}$（開集合については両者が一致する：単調性）．
+$\mathcal M_F=\{E\mid\mu(E)<\infty,\ \mu(E)=\sup_{K\subset E}\mu(K)\}$，$\mathcal M=\{E\mid E\cap K\in\mathcal M_F\ \forall K\text{ コンパクト}\}$ とおく．
+
+(a) \emph{可算劣加法性.} $f\prec V_1\cup V_2$ に対し，補題~\ref{lem:08-urysohn-lch}(2) で $\supp f$ 上の 1 の分割 $h_i\prec V_i$ をとると $\Lambda f=\Lambda(h_1f)+\Lambda(h_2f)\le\mu(V_1)+\mu(V_2)$．可算個の開集合について，$f\prec\bigcup V_i$ の台は有限個で覆われるので $\Lambda f\le\sum\mu(V_i)$．一般の $E_i$ は $\mu(V_i)<\mu(E_i)+\varepsilon2^{-i}$ の開集合で覆う．
+
+(b) \emph{コンパクト集合.} $K\prec f$ ならば $\mu(K)=\inf\{\Lambda f\mid K\prec f\}$：$0<\alpha<1$, $V_\alpha=\{f>\alpha\}\supset K$ について $g\prec V_\alpha$ ならば $\alpha g\le f$ なので $\mu(K)\le\mu(V_\alpha)\le\Lambda f/\alpha$．逆に $V\supset K$ について $K\prec f\prec V$ をとれば $\Lambda f\le\mu(V)$．特に $\mu(K)<\infty$, $K\in\mathcal M_F$．
+
+(c) \emph{開集合の内正則性.} $\mu(V)$ の定義の $f\prec V$ について $K=\supp f$ とすれば，$K\subset W$ 開なら $f\prec W$ で $\Lambda f\le\mu(W)$，よって $\Lambda f\le\mu(K)$．
+
+(d) \emph{加法性.} 互いに素なコンパクト $K_1,K_2$ について，それらを分離する開集合（ch05 命題~\ref{prop:05-compact-basic} の議論）と (b) から $\mu(K_1\cup K_2)\ge\mu(K_1)+\mu(K_2)$．これと (a) から，互いに素な $E_i\in\mathcal M_F$ について $\mu(\bigcup E_i)=\sum\mu(E_i)$ で，和の測度が有限ならそれも $\mathcal M_F$ に属する（各 $E_i$ をコンパクト集合で内から近似して有限個をとる）．
+
+(e) \emph{近似.} $E\in\mathcal M_F$ ならば $K\subset E\subset V$ で $\mu(V\setminus K)<\varepsilon$ となるものがある（$V\setminus K$ は開で $\mathcal M_F$ に属し，(d) から $\mu(V)=\mu(K)+\mu(V\setminus K)$）．これより $A,B\in\mathcal M_F$ ならば $A\setminus B$, $A\cup B$, $A\cap B\in\mathcal M_F$．
+
+(f) \emph{$\mathcal M$ は Borel 集合を含む $\sigma$-代数で，$\mu$ は $\mathcal M$ 上の測度.} 補集合：$E\in\mathcal M$ なら $E^c\cap K=K\setminus(E\cap K)\in\mathcal M_F$．可算和：$E_i\in\mathcal M$ について $E\cap K=\bigcup(E_i\cap K)$ を互いに素な $\mathcal M_F$ の元の和に直し (d)．閉集合 $C$ について $C\cap K$ はコンパクトで $\mathcal M_F$ に属するので，閉集合，したがって Borel 集合は $\mathcal M$ に属する．$\mathcal M_F=\{E\in\mathcal M\mid\mu(E)<\infty\}$ も (e) から示され，可算加法性は (d) から従う．外正則性は定義から，内正則性は (c) と $\mathcal M_F$ の定義から．
+
+(g) \emph{表現.} 実数値 $f\in C_c(X)$, $K=\supp f$, $f(K)\subset[a,b]$ とし，$y_0<a<y_1<\cdots<y_n=b$, $y_j-y_{j-1}<\varepsilon$ をとる．$E_j=\{y_{j-1}<f\le y_j\}\cap K$ について開集合 $V_j\supset E_j$ で $\mu(V_j)<\mu(E_j)+\varepsilon/n$, $f<y_j+\varepsilon$ on $V_j$ となるものをとり，1 の分割 $h_j\prec V_j$（$\sum h_j=1$ on $K$）をとる．$f=\sum h_jf\le\sum h_j(y_j+\varepsilon)$ と (b)（$\mu(K)\le\Lambda(\sum h_j)$）から
+$\Lambda f\le\sum(y_j+\varepsilon)\Lambda h_j\le\sum(|a|+y_j+\varepsilon)(\mu(E_j)+\varepsilon/n)-|a|\mu(K)\le\int f\,\dd\mu+\varepsilon(2\mu(K)+|a|+b+\varepsilon)$．
+$f$ を $-f$ に替えて逆の不等式も得る．
+
+\emph{一意性.} Radon 測度 $\mu_1,\mu_2$ がともに $\Lambda$ を表すとき，$K\subset V$ について $K\prec f\prec V$ をとれば $\mu_1(K)\le\Lambda f\le\mu_2(V)$．$\mu_2$ の外正則性から $\mu_1(K)\le\mu_2(K)$，対称に等号．内正則性・外正則性からすべての可測集合で一致する．
+\end{proof}
+
+\begin{corollary}\label{cor:08-cc-dense}$X$ 上の Radon 測度 $\mu$ について，$1\le p<\infty$ ならば $C_c(X)$ は $L^p(\mu)$ で稠密である．特に $C_c(\R^n)$ は $L^p(\R^n)$ で稠密である．
+\end{corollary}
+\begin{proof}
+単関数 $\sum a_j\1_{E_j}$（$\mu(E_j)<\infty$）の全体が稠密（補題~\ref{lem:08-simple-approx} と優収束定理）．$\mu(E)<\infty$ の $E$ について $K\subset E\subset V$, $\mu(V\setminus K)<\varepsilon$ をとり $K\prec f\prec V$ とすれば $\norm{\1_E-f}_p^p\le\mu(V\setminus K)<\varepsilon$．
+\end{proof}
+
+\subsection*{\S\ref{sec:08-7} の演習}
+
+\begin{exercise}\label{ex:08-s7-dirac}
+$\R$ 上の正値線形汎関数 $\Lambda f=f(0)+\int_0^1f(x)\,\dd x$ を表す Radon 測度を求めよ．
+\end{exercise}
+\begin{solution}
+$\mu=\delta_0+\lambda|_{[0,1]}$．一意性から．
+\end{solution}

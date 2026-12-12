@@ -1,0 +1,45 @@
+\section{第二変分と共役点：作用は極小とは限らない}\label{sec:33-8}
+
+本節では $Q=\R^n$（あるいは曲線が一つの座標近傍に含まれる場合）とし，$\gamma$ を自励的な $L$ の Euler--Lagrange 方程式の $C^2$ 解，$[a,b]$ 上で定義されたものとする．$\gamma$ に沿って行列値関数
+\[
+P\defeq\frac{\partial^2L}{\partial\dot q\partial\dot q},\qquad C\defeq\frac{\partial^2L}{\partial\dot q\partial q},\qquad R\defeq\frac{\partial^2L}{\partial q\partial q}
+\]
+（$C_{ij}=\partial^2L/\partial\dot q^i\partial q^j$）を考え，$P$ は正定値と仮定する．
+
+\begin{definition}[第二変分と Jacobi 方程式]\label{def:33-second-variation}
+区分的に $C^1$ で $V(a)=V(b)=0$ を満たす $V\colon[a,b]\to\R^n$ について
+\[
+\mathcal Q(V)\defeq\int_a^b\bigl(\dot V\cdot P\dot V+2\dot V\cdot CV+V\cdot RV\bigr)\dd t
+\]
+を\textbf{第二変分}という（$\frac{\dd^2}{\dd s^2}|_{s=0}S[\gamma+sV]=\mathcal Q(V)$：被積分関数を $s$ で 2 回微分する）．付随する対称双線形形式を $\mathcal B(V,W)$ とする．\textbf{Jacobi 作用素}を
+\[
+\mathcal JV\defeq-\frac{\dd}{\dd t}\bigl(P\dot V+CV\bigr)+C^\top\dot V+RV
+\]
+とし，$\mathcal JV=0$ の解を \textbf{Jacobi 場}という．$t_*\in(a,b]$ が $a$ に\textbf{共役}であるとは，$V(a)=V(t_*)=0$ となる恒等的に $0$ でない Jacobi 場が存在することをいう．
+\end{definition}
+
+\begin{lemma}\label{lem:33-bilinear}
+$V$ が $[a,c]$ 上 $C^2$ ならば，$\int_a^c\bigl(\dot W\cdot P\dot V+\dot W\cdot CV+\dot V\cdot CW+W\cdot RV\bigr)\dd t=\bigl[W\cdot(P\dot V+CV)\bigr]_a^c+\int_a^cW\cdot\mathcal JV\,\dd t$．
+\end{lemma}
+\begin{proof}
+$\dot W$ を含む項を部分積分し，$\dot V\cdot CW=W\cdot C^\top\dot V$ を用いる．
+\end{proof}
+
+\begin{theorem}[Jacobi の判定]\label{thm:33-jacobi}
+$(a,b)$ の中に $a$ に共役な点 $t_*$ があれば，$\gamma$ は作用の極小点ではない：$V(a)=V(b)=0$ を満たす滑らかな $V$ で $\mathcal Q(V)<0$ となるものが存在し，十分小さい $s\ne0$ について $S[\gamma+sV]<S[\gamma]$．
+\end{theorem}
+\begin{proof}
+$J$ を $J(a)=J(t_*)=0$ の非自明な Jacobi 場とする．$\dot J(t_*)\ne0$（そうでなければ，$P$ が正則なので Jacobi 方程式は 2 階の線形常微分方程式で，初期値 $J(t_*)=\dot J(t_*)=0$ から $J\equiv0$）．$V\defeq J$（$[a,t_*]$），$V\defeq0$（$[t_*,b]$）とおく．補題~\ref{lem:33-bilinear} を $[a,t_*]$ に適用すると，任意の滑らかな $W$（$W(a)=W(b)=0$）について
+\[
+\mathcal B(V,W)=W(t_*)\cdot P(t_*)\dot J(t_*),\qquad\mathcal Q(V)=\mathcal B(V,V)=0 .
+\]
+$W(t_*)=P(t_*)\dot J(t_*)\ne0$ となる $W$ をとると，$\mathcal Q(V-\epsilon W)=-2\epsilon|P\dot J(t_*)|^2+\epsilon^2\mathcal Q(W)<0$（$\epsilon>0$ 小）．$\mathcal Q$ は $H^1$ ノルムについて連続なので，$V-\epsilon W$ を端点で $0$ の滑らかな関数で $H^1$ 近似すれば，滑らかな $\tilde V$ で $\mathcal Q(\tilde V)<0$ を得る．$S[\gamma+s\tilde V]=S[\gamma]+\frac{s^2}2\mathcal Q(\tilde V)+O(s^3)$（第一変分は $0$）から結論を得る．
+\end{proof}
+
+\begin{example}[調和振動子]\label{ex:33-oscillator}
+$L=\frac12m\dot q^2-\frac12m\omega^2q^2$（$n=1$）では $P=m$, $C=0$, $R=-m\omega^2$ で，Jacobi 方程式は $\ddot J+\omega^2J=0$，$J(0)=0$ の解は $\sin\omega t$．$t=\pi/\omega$ が共役点である．したがって時間 $T>\pi/\omega$ の区間では，古典解（例えば $q\equiv0$）は作用を極小にしない：実際 $V=\sin(\pi t/T)$ について $\mathcal Q(V)=\frac{mT}{2}\bigl(\frac{\pi^2}{T^2}-\omega^2\bigr)<0$．
+\end{example}
+
+\begin{remark}
+共役点がなければ（さらに強い条件のもとで）$\gamma$ は局所的に極小である（Jacobi の十分条件，\RLabel{引用}\cite{C04}）．Riemann 幾何での対応物は ch25 \S\ref{sec:25-8}（測地線は共役点を越えると最短でない）．量子力学の経路積分の準古典近似では，共役点を越えるごとに位相因子 $e^{-\ii\pi/2}$（Maslov 指数）が現れる（ch58）．
+\end{remark}

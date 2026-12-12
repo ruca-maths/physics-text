@@ -1,0 +1,93 @@
+\section{測地線・指数写像・正規座標}\label{sec:25-3}
+
+\subsection{測地線}
+
+\begin{definition}[測地線]\label{def:25-geodesic}
+滑らかな曲線 $\gamma\colon I\to M$ が\textbf{測地線}であるとは $\frac{D\dot\gamma}{\dd t}=0$，すなわち局所座標で
+\begin{equation}\label{eq:25-geodesic}
+\ddot\gamma^k+\Gamma^k_{ij}(\gamma)\,\dot\gamma^i\dot\gamma^j=0
+\end{equation}
+となることをいう．測地線では $g(\dot\gamma,\dot\gamma)$ は一定である（命題~\ref{prop:25-along-curve}）．Lorentz 多様体では，測地線はその因果的性格（時間的・光的・空間的，記法 \S7.2）を保つ．
+\end{definition}
+
+\begin{theorem}[測地線の存在と一意性]\label{thm:25-geodesic-existence}
+各 $v\in TM$ に対し，$\gamma_v(0)=\pi(v)$, $\dot\gamma_v(0)=v$ を満たす測地線 $\gamma_v\colon I_v\to M$ で，定義域 $I_v\ni0$ が最大の開区間であるものがただ一つ存在する．さらに
+\begin{enumerate}
+\item（斉次性）$c\in\R$ について $\gamma_{cv}(t)=\gamma_v(ct)$（$ct\in I_v$）．
+\item $\mathcal E\defeq\{v\in TM\st1\in I_v\}$ は $TM$ の開集合で零切断を含み，$\exp\colon\mathcal E\to M$, $\exp(v)\defeq\gamma_v(1)$ は滑らかである．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\eqref{eq:25-geodesic} は $TM$ 上のベクトル場（\textbf{測地流}）$G$ の積分曲線の方程式 $\dot x^k=y^k$, $\dot y^k=-\Gamma^k_{ij}(x)y^iy^j$ と同値である（$TM$ の座標 $(x,y)$ で；座標変換で $G$ が well-defined であることは，測地線の定義が座標によらないことから）．ch17 定理~\ref{thm:17-flow}（ch11 の最大解・滑らかな依存性）により最大積分曲線が一意に存在し，流れの定義域は開集合で流れは滑らかである．
+(1) $\sigma(t)=\gamma_v(ct)$ は $\dot\sigma=c\dot\gamma_v(ct)$，$\frac{D\dot\sigma}{\dd t}=c^2\frac{D\dot\gamma_v}{\dd t}=0$ を満たす測地線で，初期値 $cv$ をもつので一意性から $\gamma_{cv}$ の制限である．定義域の最大性も同様．
+(2) $\mathcal E$ は測地流の定義域 $\mathcal D\subset\R\times TM$ と $\{1\}\times TM$ の共通部分と同一視されるので開集合で，$\exp$ は流れ $\Phi_1$ と射影 $TM\to M$ の合成なので滑らか．零切断 $0_p$ では $\gamma\equiv p$ が全 $\R$ で定義される．
+\end{proof}
+
+\begin{definition}[指数写像]
+$\exp_p\defeq\exp|_{T_pM\cap\mathcal E}$ を $p$ における\textbf{指数写像}という．$T_pM\cap\mathcal E$ は $0$ を中心とする星形の開集合である（斉次性）．
+\end{definition}
+
+\begin{proposition}\label{prop:25-dexp}
+$(d\exp_p)_0=\mathrm{id}_{T_pM}$（$T_0(T_pM)=T_pM$ と同一視）．したがって $0$ の近傍 $\tilde U\subset T_pM$ と $p$ の近傍 $U$ で $\exp_p\colon\tilde U\to U$ が微分同相となるものがある．
+\end{proposition}
+\begin{proof}
+$(d\exp_p)_0(v)=\frac{\dd}{\dd t}\big|_0\exp_p(tv)=\frac{\dd}{\dd t}\big|_0\gamma_v(t)=v$（斉次性）．後半は逆関数定理（ch17 定理~\ref{thm:17-inverse}）．
+\end{proof}
+
+\begin{definition}[正規近傍・正規座標]\label{def:25-normal}
+$\tilde U$ が星形で $\exp_p\colon\tilde U\to U$ が微分同相のとき，$U$ を $p$ の\textbf{正規近傍}という．$T_pM$ の正規直交基底 $e_1,\dots,e_n$ をとり，$x\mapsto\exp_p(x^ie_i)$ の逆を $U$ の座標とするものを\textbf{正規座標}という．
+\end{definition}
+
+\begin{proposition}[正規座標の性質]\label{prop:25-normal-coords}
+正規座標で
+\[
+g_{ij}(p)=\epsilon_i\delta_{ij},\qquad\Gamma^k_{ij}(p)=0,\qquad\partial_kg_{ij}(p)=0 .
+\]
+また $p$ を通る測地線は $t\mapsto(tv^1,\dots,tv^n)$ と直線で表される．
+\end{proposition}
+\begin{proof}
+$\exp_p(tv)$ の座標は $tv$ なので，直線 $x(t)=tv$ は測地線であり，\eqref{eq:25-geodesic} から $\Gamma^k_{ij}(tv)v^iv^j=0$．$t=0$ として $\Gamma^k_{ij}(p)v^iv^j=0$（$\forall v$）で，$\Gamma^k_{ij}$ は $i,j$ について対称なので $\Gamma^k_{ij}(p)=0$．$g_{ij}(p)=g(e_i,e_j)$（$\partial_i|_p=(d\exp_p)_0e_i=e_i$）．$\partial_kg_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}$（計量両立性）から $\partial_kg_{ij}(p)=0$．
+\end{proof}
+
+\subsection{2 変数の写像に沿った共変微分と Gauss の補題}
+
+滑らかな写像 $f\colon U\to M$（$U\subset\R^2$ は座標 $(t,s)$ の開集合）に沿ったベクトル場 $V$（$V(t,s)\in T_{f(t,s)}M$）について，$s$ を固定して $t$ の曲線に沿った共変微分を $\frac{DV}{\partial t}$，同様に $\frac{DV}{\partial s}$ を定める．$\partial_tf\defeq df(\partial_t)$, $\partial_sf\defeq df(\partial_s)$ と書く．
+
+\begin{lemma}[対称性補題]\label{lem:25-symmetry}
+$\dfrac{D}{\partial s}\partial_tf=\dfrac{D}{\partial t}\partial_sf$．
+\end{lemma}
+\begin{proof}
+座標で $\frac{D}{\partial s}\partial_tf=\bigl(\partial_s\partial_tf^k+\Gamma^k_{ij}\partial_sf^i\partial_tf^j\bigr)\partial_k$ で，偏微分の可換性と $\Gamma^k_{ij}=\Gamma^k_{ji}$（捩れがない）から $s,t$ について対称．
+\end{proof}
+
+\begin{theorem}[Gauss の補題]\label{thm:25-gauss-lemma}
+$v\in T_pM\cap\mathcal E$, $w\in T_pM$ について
+\[
+g\bigl((d\exp_p)_v(v),(d\exp_p)_v(w)\bigr)=g_p(v,w).
+\]
+すなわち，$\exp_p$ は動径方向のベクトルとそれに直交するベクトルの直交性を保つ．
+\end{theorem}
+\begin{proof}
+$\mathcal E$ は開集合なので，$|s|$ が小さく $t\in[0,1]$ について $f(t,s)\defeq\exp_p\bigl(t(v+sw)\bigr)$ が定義される．$t\mapsto f(t,s)$ は測地線なので $\frac{D}{\partial t}\partial_tf=0$ で，$g(\partial_tf,\partial_tf)=g_p(v+sw,v+sw)$（$t$ によらない）．よって補題~\ref{lem:25-symmetry} から
+\begin{align*}
+\frac{\partial}{\partial t}g(\partial_tf,\partial_sf)&=g\Bigl(\partial_tf,\frac{D}{\partial t}\partial_sf\Bigr)=g\Bigl(\partial_tf,\frac{D}{\partial s}\partial_tf\Bigr)\\
+&=\frac12\frac{\partial}{\partial s}g(\partial_tf,\partial_tf)=g_p(v,w)+s\,g_p(w,w).
+\end{align*}
+$s=0$ とすると $\frac{\partial}{\partial t}g(\partial_tf,\partial_sf)|_{s=0}=g_p(v,w)$ で，$t=0$ では $f(0,s)=p$ より $\partial_sf=0$．したがって $g(\partial_tf,\partial_sf)|_{(1,0)}=g_p(v,w)$．$\partial_tf(1,0)=(d\exp_p)_v(v)$（$\frac{\dd}{\dd t}\exp_p(tv)|_{t=1}=\dot\gamma_v(1)=(d\exp_p)_v(v)$），$\partial_sf(1,0)=(d\exp_p)_v(w)$ なので主張を得る．
+\end{proof}
+
+\subsection*{\S\ref{sec:25-3} の演習}
+
+\begin{exercise}\label{ex:25-s3-sphere-geodesics}
+$S^n\subset\R^{n+1}$ の大円 $\gamma(t)=\cos t\,p+\sin t\,v$（$|p|=|v|=1$, $p\perp v$）が測地線であることを，$\frac{D\dot\gamma}{\dd t}=(\ddot\gamma)^{\top}$（$\R^{n+1}$ での加速度の接成分，\S\ref{sec:25-7}）を認めて示し，$\exp_p$ は $|v|<\pi$ で単射，$|v|=\pi$ の球面全体を $-p$ に写すことを確かめよ．
+\end{exercise}
+\begin{solution}
+$\ddot\gamma=-\gamma$ は法線方向なので接成分は $0$．$\exp_p(v)=\cos|v|\,p+\sin|v|\frac v{|v|}$ で，$|v|<\pi$ では $p$ 方向の成分 $\cos|v|$ から $|v|$ が，$\frac v{|v|}$ が残りの成分から決まる．$|v|=\pi$ では $-p$．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s3-incomplete}
+$M=\R^2\setminus\{0\}$（Euclid 計量）では $\exp_p$ が $T_pM$ 全体で定義されないことを確かめよ．
+\end{exercise}
+\begin{solution}
+$p=(1,0)$, $v=(-1,0)$ の測地線は直線 $(1-t,0)$ で，$t=1$ で原点に達し延長できない．
+\end{solution}

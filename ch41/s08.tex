@@ -1,0 +1,53 @@
+\section{Lorentz 距離と Avez--Seifert の定理}\label{sec:41-8}
+
+\begin{definition}[長さと Lorentz 距離]
+局所 Lipschitz な因果曲線 $\gamma\colon[a,b]\to M$ の（Lorentz）\textbf{長さ}を
+\[
+L(\gamma)\defeq\int_a^b\sqrt{-g(\dot\gamma,\dot\gamma)}\,\dd s
+\]
+（$\dot\gamma$ は a.e.\ に存在する，Rademacher の定理）とし，\textbf{Lorentz 距離}を
+\begin{gather*}
+d(p,q)\defeq\sup\{L(\gamma)\st\gamma\text{ は }p\text{ から }q\text{ への未来向き因果曲線}\}\quad(p\le q),\\
+d(p,q)\defeq0\quad(p\not\le q)
+\end{gather*}
+とする．
+\end{definition}
+
+\begin{proposition}[逆三角不等式]\label{prop:41-reverse-triangle}
+$p\le q\le r$ ならば $d(p,r)\ge d(p,q)+d(q,r)$．$d(p,q)>0$ ならば $p\ll q$．
+\end{proposition}
+\begin{proof}
+$p$ から $q$，$q$ から $r$ への因果曲線をつなぐと $p$ から $r$ への因果曲線で長さは和．上限をとる．後半：$d(p,q)>0$ ならば長さ正の因果曲線があり，それはある部分で時間的な接ベクトルをもつ．時間的な部分の両端を $a\ll b$ とすれば $p\le a\ll b\le q$ で，命題~\ref{prop:41-push-up}(2) から $p\ll q$．
+\end{proof}
+
+\begin{lemma}[長さの上半連続性]\label{lem:41-upper-semicontinuity}
+\RLabel{引用}\cite{R10}．因果曲線 $\gamma_n\colon[a,b]\to M$ が因果曲線 $\gamma$ に一様収束するならば $L(\gamma)\ge\limsup_nL(\gamma_n)$．
+\end{lemma}
+
+\begin{remark}
+Riemann 幾何では長さは\emph{下}半連続である．Lorentz 幾何では，因果曲線の長さは光的な「ジグザグ」で近似すると $0$ に近づけられるので，長さの\emph{下}限は無意味であり，上限（最大の長さ）が意味をもつ．これは双子のパラドックス（ch39 定理~\ref{thm:39-twin}）の一般化である．
+\end{remark}
+
+\begin{theorem}[Avez--Seifert]\label{thm:41-avez-seifert}
+$(M,g)$ を大域的双曲時空，$p\le q$ とする．このとき $p$ から $q$ への因果曲線 $\gamma$ で $L(\gamma)=d(p,q)$ となるものが存在し，$\gamma$ は（適当に径数付けると）因果測地線である．特に $d$ は有限で連続である（連続性は \RLabel{引用}\cite{R10}）．
+\end{theorem}
+\begin{proof}
+\emph{1. 有限性と最大化列.} $p$ から $q$ への因果曲線はすべてコンパクト集合 $K\defeq J^+(p)\cap J^-(q)$ に含まれる．$K$ を覆う有限個の凸正規近傍の上で，$g$ と $h$ を比べて $\sqrt{-g(v,v)}\le C|v|_h$（因果的な $v$）となる定数 $C$ をとり，補題~\ref{lem:41-limit-endpoints}(1)（大域的双曲時空は強因果的）から $K$ 内の因果曲線の $h$-長さが $\le\Lambda$ なので，$L(\gamma)\le C\Lambda<\infty$．$L(\gamma_n)\to d(p,q)$ となる因果曲線の列をとる．
+\emph{2. 極限.} 補題~\ref{lem:41-limit-endpoints}(2) から，部分列は（径数を $[0,1]$ に正規化して）$p$ から $q$ への因果曲線 $\gamma$ に一様収束する．補題~\ref{lem:41-upper-semicontinuity} から $L(\gamma)\ge\limsup L(\gamma_n)=d(p,q)$，定義から $\le$．
+\emph{3. 測地線であること.} $\gamma$ の各点 $\gamma(s_0)$ の凸正規近傍 $U$ をとり，$\gamma$ の $U$ 内の小区間 $[s_1,s_2]$ を考える．$x=\gamma(s_1)$, $y=\gamma(s_2)$ とすると，$U$ 内では $x$ から $y$ への因果曲線のうち長さを最大にするのは $U$ 内の動径測地線 $\exp_x(tv)$（$v=\exp_x^{-1}y$）のみである（補題~\ref{lem:41-local-maximal}）．$\gamma$ が全体で長さ最大なので，部分弧も最大であり（短い部分を取り替えると長さが増える），部分弧は測地線の径数変換である．よって $\gamma$ は局所的に測地線，すなわち因果測地線である．
+\end{proof}
+
+\begin{lemma}[局所的な最大性]\label{lem:41-local-maximal}
+$U$ を凸正規近傍，$x\in U$，$y=\exp_x(v)\in J^+_U(x)$（$v\in\overline{\mathcal T_+(x)}$）とする．$U$ 内の $x$ から $y$ への因果曲線 $\alpha$ について $L(\alpha)\le\sqrt{-g_x(v,v)}$ で，等号は $\alpha$ が $t\mapsto\exp_x(tv)$ の径数変換のときに限る．
+\end{lemma}
+\begin{proof}
+$v$ が時間的な場合を示す（光的な場合は \RLabel{引用}\cite{R10}）．$\alpha$ を $C^1$ で未来時間的とし（一般の因果曲線は近似と補題~\ref{lem:41-upper-semicontinuity}），$\alpha(s)=\exp_x(w(s))$ と書く．補題~\ref{lem:41-local} から $s>0$ で $w(s)$ は未来時間的．$\tau(s)\defeq\sqrt{-g_x(w,w)}$（$x$ からの固有時間）とし，$P$ を位置ベクトル場，$N\defeq P/\tau$（単位の未来時間的ベクトル）とする．Gauss の補題から $\dot\tau=-g(N,\dot\alpha)$ で，$\dot\alpha=aN+e$（$e\perp N$，$e$ は空間的）と分解すると $a=\dot\tau$ で
+\[
+-g(\dot\alpha,\dot\alpha)=\dot\tau^2-g(e,e)\le\dot\tau^2 .
+\]
+よって $L(\alpha)=\int\sqrt{-g(\dot\alpha,\dot\alpha)}\le\int\dot\tau=\tau(y)-\tau(x)=\sqrt{-g_x(v,v)}$．等号は $e\equiv0$，すなわち $\dot\alpha\parallel N$ のときで，そのとき $w(s)$ は方向一定（$\dot w\parallel w$）で $\alpha$ は動径測地線の径数変換．
+\end{proof}
+
+\begin{remark}
+大域的双曲性は Avez--Seifert の定理に本質的である．Minkowski 時空から 1 点を除いた時空では，除いた点をはさむ 2 点の間に長さ最大の曲線が存在しない（演習~\ref{ex:41-end-no-maximizer}）．反 de Sitter 時空（大域的双曲でない）では，時間的に結ばれていても測地線で結べない点の組がある．Avez--Seifert の定理は特異点定理（ch45）の証明の出発点である．
+\end{remark}

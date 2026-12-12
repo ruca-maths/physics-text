@@ -1,0 +1,47 @@
+\section{写像空間とコンパクト開位相}\label{sec:05-mapping}
+
+ホモトピー（ch20）やループ空間，場の配位空間では，連続写像の全体そのものを位相空間として扱う必要がある．
+
+\begin{definition}[コンパクト開位相]\label{def:05-compact-open}
+位相空間 $X,Y$ について，連続写像の全体 $C(X,Y)$ に
+\[
+W(K,U)\defeq\{f\in C(X,Y)\st f(K)\subset U\}\qquad(K\subset X\text{ コンパクト},\ U\subset Y\text{ 開})
+\]
+を準開基とする位相を入れたものを\textbf{コンパクト開位相}という．
+\end{definition}
+
+\begin{proposition}[距離空間への写像]\label{prop:05-compact-open-metric}
+$(Y,d)$ が距離空間ならば，$C(X,Y)$ のコンパクト開位相は\textbf{コンパクト一様収束の位相}（$f$ の近傍基 $\{g\st\sup_K d(f,g)<\varepsilon\}$，$K$ コンパクト，$\varepsilon>0$）に一致する．
+\end{proposition}
+\begin{proof}
+($W(K,U)$ が開) $f\in W(K,U)$ について $f(K)$ はコンパクトで $U$ に含まれるので，$\varepsilon=d(f(K),Y\setminus U)>0$（$Y\setminus U$ が空でなければ；ch03 命題~\ref{prop:03-distance} と同じ議論）で，$\sup_Kd(f,g)<\varepsilon$ ならば $g\in W(K,U)$．
+(一様近傍が開を含む) $f$, $K$, $\varepsilon$ について，各 $x\in K$ に $f$ の連続性から $x$ の近傍で $f$ の振れが $<\varepsilon/3$ となるものをとり，その閉包の中のコンパクトな部分 $K_i=K\cap\bar N_{x_i}$ の有限個で $K$ を覆う（$K$ のコンパクト性；$K_i$ は $K$ の閉部分集合でコンパクト）．$U_i=\{y\st d(y,f(K_i))<\varepsilon/3\}$ とおくと $f\in\bigcap_iW(K_i,U_i)$ で，$g$ がこれに属すれば $x\in K_i$ について $d(g(x),f(x))<\varepsilon/3+\varepsilon/3+\varepsilon/3$．
+\end{proof}
+
+\begin{theorem}[評価写像と指数法則]\label{thm:05-exponential}
+$Y$ を局所コンパクト Hausdorff 空間とする．
+\begin{enumerate}
+\item 評価写像 $\mathrm{ev}\colon C(Y,Z)\times Y\to Z$, $(f,y)\mapsto f(y)$ は連続である．
+\item 写像 $F\colon X\times Y\to Z$ が連続 $\Leftrightarrow$ $\hat F\colon X\to C(Y,Z)$, $\hat F(x)=F(x,\cdot)$ が連続．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $f(y)\in V$（開）とする．$f^{-1}(V)$ は $y$ の開近傍なので，命題~\ref{prop:05-lch-regular} によりコンパクトな近傍 $K$ で $K\subset f^{-1}(V)$ となるものがある．$W(K,V)\times K^\circ$ は $(f,y)$ の近傍で，その像は $V$ に含まれる．
+(2) ($\Leftarrow$) $F=\mathrm{ev}\circ(\hat F\times\id)$ で (1)．($\Rightarrow$) $\hat F(x)\in W(K,U)$ とすると $\{x\}\times K\subset F^{-1}(U)$（開）．管の補題（演習~\ref{ex:05-s5-tube}，$K$ コンパクト）により $x$ の開近傍 $N$ で $N\times K\subset F^{-1}(U)$，すなわち $\hat F(N)\subset W(K,U)$．（この向きには $Y$ の局所コンパクト性は不要．）
+\end{proof}
+
+\begin{corollary}[ホモトピーの二通りの見方]
+$Y$ が局所コンパクト Hausdorff ならば，連続写像 $H\colon Y\times[0,1]\to Z$（ホモトピー）は，$C(Y,Z)$ 内の道 $t\mapsto H(\cdot,t)$ と同じものである．
+\end{corollary}
+\begin{proof}
+定理 (2) を $X=[0,1]$ に適用する（積の順序の入れ替えは同相）．
+\end{proof}
+
+\subsection*{\S\ref{sec:05-mapping} の演習}
+
+\begin{exercise}\label{ex:05-s10-pointwise}
+$C([0,1],\R)$ において，各点収束の位相（積位相 $\R^{[0,1]}$ の部分空間位相）はコンパクト開位相より真に弱いことを示せ．
+\end{exercise}
+\begin{solution}
+各点の準開基 $W(\{x\},U)$ はコンパクト開位相の準開基．$f_n(x)=\max\{0,1-n|x-\frac1n|\}$ は各点で $0$ に収束するが一様収束しない．
+\end{solution}

@@ -1,0 +1,50 @@
+\section{共変相空間}\label{sec:38-4}
+
+時間を選ばずに場の理論の相空間を定める方法として，\textbf{解空間}そのものを相空間とみなす（Crnković--Witten, Zuckerman）．以下 $E$ はベクトル束（あるいは局所的に $M\times\R^m$）とし，$M$ は Lorentz 多様体で，Cauchy 曲面 $\Sigma$（ch41）をもつとする．
+
+\begin{definition}[線形化方程式と解空間の接ベクトル]\label{def:38-linearized}
+Euler--Lagrange 方程式の解 $\phi$ の族 $\phi_s$ について，$V\defeq\partial_s\phi_s|_{s=0}$ は\textbf{線形化方程式}
+\[
+\frac{\partial^2L}{\partial u^a\partial u^b}V^b+\frac{\partial^2L}{\partial u^a\partial u^b_\nu}\partial_\nu V^b-\partial_\mu\Bigl(\frac{\partial^2L}{\partial u^a_\mu\partial u^b}V^b+\frac{\partial^2L}{\partial u^a_\mu\partial u^b_\nu}\partial_\nu V^b\Bigr)=0
+\]
+（係数は $j^1\phi$ で評価）を満たす．線形化方程式の解を\textbf{解空間の接ベクトル}とみなす．
+\end{definition}
+
+\begin{definition}[シンプレクティックカレント]\label{def:38-symplectic-current}
+解 $\phi$ の線形化方程式の解 $V,W$ について，$\delta_Vp^\mu_a\defeq\frac{\dd}{\dd s}p^\mu_a(j^1(\phi+sV))|_{s=0}$ とし，
+\[
+\varpi^\mu(V,W)\defeq\delta_Vp^\mu_a\,W^a-\delta_Wp^\mu_a\,V^a
+\]
+を\textbf{シンプレクティックカレント}という．$n-1$ 形式 $\varpi(V,W)\defeq\varpi^\mu\,\dd^{n-1}x_\mu$ は座標によらない（$\Omega_{\mathcal L}$ を $j^1V,j^1W$ に代入して引き戻したもの）．
+\end{definition}
+
+\begin{theorem}[シンプレクティックカレントの保存]\label{thm:38-symplectic-conservation}
+$V,W$ が線形化方程式の解ならば $\partial_\mu\varpi^\mu(V,W)=0$，すなわち $\dd\varpi(V,W)=0$．したがって $V,W$ の台が空間的にコンパクト（各 Cauchy 曲面とのコンパクトな共通部分をもつ）ならば
+\[
+\Omega_\Sigma(V,W)\defeq\int_\Sigma\varpi(V,W)
+\]
+は Cauchy 曲面 $\Sigma$ の取り方によらない．$\Omega_\Sigma$ は解空間上の交代双線形形式（\textbf{共変相空間の前シンプレクティック形式}）である．
+\end{theorem}
+\begin{proof}
+$j^1V=(V^a,\partial_\mu V^a)$ と書き，$L$ の $(u,u_\mu)$ についての 2 階微分（Hessian）による対称双線形形式を
+\[
+\mathcal H(V,W)\defeq\frac{\partial^2L}{\partial u^a\partial u^b}V^aW^b+\frac{\partial^2L}{\partial u^a\partial u^b_\nu}\bigl(V^a\partial_\nu W^b+W^a\partial_\nu V^b\bigr)+\frac{\partial^2L}{\partial u^a_\mu\partial u^b_\nu}\partial_\mu V^a\partial_\nu W^b
+\]
+とおく．線形化方程式は $\delta_V\frac{\partial L}{\partial u^a}=\partial_\mu\delta_Vp^\mu_a$ と書けるので
+\[
+\partial_\mu(\delta_Vp^\mu_a\,W^a)=\delta_V\frac{\partial L}{\partial u^a}W^a+\delta_Vp^\mu_a\,\partial_\mu W^a=\mathcal H(V,W).
+\]
+$V,W$ を入れ替えて引くと $\partial_\mu\varpi^\mu=\mathcal H(V,W)-\mathcal H(W,V)=0$．$\Sigma,\Sigma'$ を二つの Cauchy 曲面とし，その間の領域 $R$（$\partial R=\Sigma'-\Sigma$）に Stokes の定理を適用する．台の空間的コンパクト性から $R\cap\operatorname{supp}$ はコンパクトで，$\int_{\Sigma'}\varpi-\int_\Sigma\varpi=\int_R\dd\varpi=0$（$\Sigma,\Sigma'$ が交わる場合は第三の Cauchy 曲面を経由する）．
+\end{proof}
+
+\begin{example}[Klein--Gordon 場]\label{ex:38-kg-symplectic}
+$L=\bigl(-\frac12g^{\mu\nu}u_\mu u_\nu-\frac12m^2u^2\bigr)\sqrt{|g|}$ では $p^\mu=-g^{\mu\nu}u_\nu\sqrt{|g|}$ で，解 $V,W$（線形方程式なので解空間の接ベクトルは解そのもの）について
+\[
+\Omega_\Sigma(V,W)=\int_\Sigma\bigl(W\nabla_nV-V\nabla_nW\bigr)\,\dd\mathrm{vol}_\Sigma
+\]
+（$n$ は $\Sigma$ の未来向き単位法線；符号は向きの規約による）．Minkowski 空間の $\Sigma=\{t=0\}$ では $\Omega(V,W)=\int(W\dot V-V\dot W)\dd^{n-1}x$ で，これは初期値 $(V,\dot V)$ の空間の標準シンプレクティック形式 $\int\dd\phi\wedge\dd\pi$（$\pi=\dot\phi$）に一致する．
+\end{example}
+
+\begin{remark}[退化とゲージ]
+$\Omega_\Sigma$ は一般には退化しうる．退化方向は（適当な条件のもとで）ゲージ変換の方向であり，物理的な相空間は解空間をゲージ変換で割った商（簡約，ch36）である（\RLabel{引用}\cite{C08}）．Maxwell 理論では $V=\dd\chi$（$\chi$ はコンパクト台）が退化方向となる（演習~\ref{ex:38-end-maxwell-degenerate}）．
+\end{remark}

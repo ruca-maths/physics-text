@@ -1,0 +1,58 @@
+\section{Sard の定理と Whitney の埋め込み定理}\label{sec:17-6}
+
+\begin{definition}
+$A\subset M$ が\textbf{測度零}とは，各チャート $(U,x)$ について $x(A\cap U)$ が Lebesgue 零集合であることをいう（座標変換は零集合を零集合に移すので，可算個のチャートで確かめればよい；ch08 補題~\ref{lem:08-null-image}）．
+\end{definition}
+
+\begin{theorem}[Sard]\label{thm:17-sard}滑らかな写像 $F\colon M\to N$ の臨界値の全体は $N$ の測度零集合である．
+\end{theorem}
+\begin{proof}
+第二可算性により，$F\colon U\to\R^p$（$U\subset\R^n$ 開）の場合に示せばよい．$n$ についての帰納法（$n=0$ は自明）．$C$ を臨界点の集合，$C_k$ を $F$ の $k$ 階以下の偏導関数がすべて $0$ となる点の集合とする（$C\supset C_1\supset C_2\supset\cdots$，すべて閉集合なので像は $\sigma$-コンパクト，したがって可測）．
+\emph{(i) $F(C\setminus C_1)$ は零集合.} $p=1$ ならば $C=C_1$．$p\ge2$ とし，$\bar x\in C\setminus C_1$ で $\partial_1F_1(\bar x)\ne0$ としてよい．$h(x)=(F_1(x),x_2,\dots,x_n)$ は $\bar x$ の近傍 $V$ で微分同相で，$G=F\circ h^{-1}$ は $G(t,y)=(t,G'(t,y))$ の形．$G$ の臨界点は，各 $t$ について $G'_t=G'(t,\cdot)$ の臨界点である．帰納法の仮定から各超平面 $\{t\}\times\R^{p-1}$ で臨界値の集合は零集合で，Fubini の定理（ch08 定理~\ref{thm:08-fubini}）により $G$ の臨界値の集合は零集合．$C\setminus C_1$ は可算個の $V$ で覆われる．
+\emph{(ii) $F(C_k\setminus C_{k+1})$ は零集合.} $\bar x\in C_k\setminus C_{k+1}$ について，ある $k$ 階偏導関数 $w$ が $C_k$ 上で $0$ で，$\partial_1w(\bar x)\ne0$ としてよい．$h(x)=(w(x),x_2,\dots,x_n)$ は近傍 $V$ 上の微分同相で $h(C_k\cap V)\subset\{0\}\times\R^{n-1}$．$\bar G=F\circ h^{-1}|_{\{0\}\times\R^{n-1}}$ について $h(C_k\cap V)$ の点は $\bar G$ の臨界点（$F$ の一階微分が $0$）なので，帰納法の仮定から $F(C_k\cap V)$ は零集合．
+\emph{(iii) $k>n/p-1$ ならば $F(C_k)$ は零集合.} 辺 $\delta$ の立方体 $Q\subset U$ について，Taylor の定理（ch03 定理~\ref{thm:03-taylor}）から $x\in C_k\cap Q$, $x+h\in Q$ のとき $|F(x+h)-F(x)|\le c|h|^{k+1}$．$Q$ を辺 $\delta/r$ の $r^n$ 個の立方体に分割すると，$C_k$ と交わる小立方体の像は半径 $c(\sqrt n\delta/r)^{k+1}$ の球に含まれ，$F(C_k\cap Q)$ の外測度は $\le r^n\cdot c'r^{-p(k+1)}\to0$（$r\to\infty$）．
+(i)--(iii) から $F(C)=F(C\setminus C_1)\cup\bigcup_{k<K}F(C_k\setminus C_{k+1})\cup F(C_K)$ は零集合．
+\end{proof}
+
+\begin{corollary}\label{cor:17-sard-small}$\dim M<\dim N$ ならば滑らかな写像 $F\colon M\to N$ の像は測度零．
+\end{corollary}
+
+\begin{theorem}[Whitney の埋め込み定理]\label{thm:17-whitney}
+$n$ 次元可微分多様体 $M$ は $\R^{2n+1}$ に閉部分多様体として埋め込める．
+\end{theorem}
+\begin{proof}
+\emph{(i) コンパクト集合の近傍の単射はめ込み.} コンパクト集合 $K\subset M$ について，$K$ を覆う有限個のチャート $(U_i,x_i)$（$i=1,\dots,k$）と，$\overline{V_i}\subset U_i$ で $K\subset\bigcup V_i\eqdef W$ となる開集合，$V_i$ 上で $1$，台が $U_i$ 内の $\chi_i$ をとる（系~\ref{cor:17-bump}）．$F=(\chi_1x_1,\dots,\chi_kx_k,\chi_1,\dots,\chi_k)\colon M\to\R^{k(n+1)}$ は，$V_i$ 上で $d(\chi_ix_i)=dx_i$ が単射なので $W$ 上ではめ込みであり，$p,q\in W$, $F(p)=F(q)$ ならば $\chi_i(p)=\chi_i(q)=1$ となる $i$ で $x_i(p)=x_i(q)$ なので $p=q$．
+\emph{(ii) 次元の削減.} $W$ を $n$ 次元多様体，$F\colon W\to\R^N$ を単射はめ込みで $N>2n+1$ とする．単位ベクトル $a$ に直交する超平面 $a^\perp\cong\R^{N-1}$ への直交射影を $P_a$ とすると，$P_a\circ F$ が単射でない $\Leftrightarrow$ $a$ がある $t(F(p)-F(q))$（$p\ne q$, $t\in\R$）に等しい，$P_a\circ F$ がはめ込みでない $\Leftrightarrow$ $a\in dF_p(T_pW)$ となる $p$ がある．前者は $(W\times W\setminus\Delta)\times\R$（次元 $2n+1<N$）から，後者は $TW$（次元 $2n<N$）からの滑らかな写像の像なので，系~\ref{cor:17-sard-small} により零集合であり，任意の空でない開集合の中にこれらに属さない $a$ がとれる．
+\emph{(iii) コンパクトな場合.} $K=M$ として (i) を適用し，(ii) を $N=2n+1$ まで繰り返す．コンパクト空間から Hausdorff 空間への連続単射は像への同相（ch05 命題~\ref{prop:05-compact-basic}(4)）なので埋め込みである．
+\emph{(iv) 一般の場合.} 系~\ref{cor:17-bump} の固有な滑らかな関数 $f\colon M\to\R$ をとる．各 $j\in\Z$ について，コンパクト集合 $K_j=f^{-1}([j-0.9,j+0.9])$ の近傍 $W_j$ から $\R^{2n+1}$ への単射はめ込み $\phi_j$ を (i)(ii) で作り，$x\mapsto x/(1+|x|^2)^{1/2}$ と合成して像を単位球に入れる．滑らかな $\chi_j\colon M\to[0,1]$ を $f^{-1}([j-0.6,j+0.6])$ 上で $1$，台が $f^{-1}((j-0.9,j+0.9))$ に含まれるようにとる．$j$ が偶数のものどうし，奇数のものどうしの台は交わらないので
+\[
+G=\Bigl(\sum_{j\text{ 偶}}\chi_j\phi_j,\ \sum_{j\text{ 奇}}\chi_j\phi_j,\ \sum_{j\text{ 偶}}\chi_j,\ \sum_{j\text{ 奇}}\chi_j,\ f\Bigr)\colon M\to\R^{2(2n+1)+3}
+\]
+は滑らかである．$p\in M$ について $f(p)\in(j-0.6,j+0.6)$ となる $j$ をとると，$p$ の近傍で $\chi_j=1$ で，同じ偶奇の他の $\chi_{j'}$ は $0$ なので，対応する成分は $\phi_j$ に等しく，$G$ は $p$ ではめ込み．$G(p)=G(q)$ ならば $f(p)=f(q)$ で，同じ $j$ について $\phi_j(p)=\phi_j(q)$ となり $p=q$．
+$G$ は「$G=H+fe$，$H$ は有界，$e$ は単位ベクトル」の形をもつ．単位ベクトル $a$ を (ii) の零集合を避け，かつ $|a\cdot e|<\frac12$ となるようにとる（この条件は空でない開集合を定める）．$P_ae$ の長さは $\ge\sqrt3/2$ なので，$e'=P_ae/|P_ae|$, $f'=|P_ae|f$ とおくと $P_aG=P_aH+f'e'$ は同じ形をもつ単射はめ込みである．これを繰り返して $\R^{2n+1}$ への単射はめ込み $G'=H'+f'e'$（$|H'|\le C$, $|f'|\ge c|f|$, $c>0$）を得る．
+$G'$ は固有である：$|G'(p)|\ge c|f(p)|-C$ なので，有界集合の逆像は $f$ の値が有界な集合に含まれ，$f$ が固有なのでコンパクト．固有な連続写像は閉写像である（$G'(p_k)\to y$ ならば $p_k$ はコンパクト集合 $G'^{-1}(\bar B(y,1))$ に入り，収束部分列をもつ）．閉で単射な連続写像は像への同相写像なので，$G'$ は閉部分多様体への埋め込みである．
+\end{proof}
+
+\begin{remark}
+Whitney の埋め込み定理により，すべての多様体は Euclid 空間の部分多様体とみなせる．しかし物理（特に一般相対論）では，多様体を外の空間に埋め込まずに内在的に扱うことが本質的である：時空の外側にある「より大きな空間」は物理的な意味をもたない．
+\end{remark}
+
+\begin{definition}[横断性]
+滑らかな写像 $F\colon M\to N$ が部分多様体 $S\subset N$ に\textbf{横断的}（$F\pitchfork S$）であるとは，$F(p)\in S$ となる各 $p$ で $dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N$ となることをいう．
+\end{definition}
+
+\begin{proposition}\label{prop:17-transversal}$F\pitchfork S$ ならば $F^{-1}(S)$ は $M$ の部分多様体で，その余次元は $S$ の余次元に等しい．
+\end{proposition}
+\begin{proof}
+$q=F(p)\in S$ の近傍で，スライスチャートにより $S=g^{-1}(0)$（$g$ は余次元 $c$ の座標成分への沈め込み，$\ker dg_q=T_qS$）と書ける．横断性は $d(g\circ F)_p=dg_q\circ dF_p$ が全射であることと同値なので，正則値定理（定理~\ref{thm:17-regular-value}）を $g\circ F$ に適用する．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:17-6} の演習}
+
+\begin{exercise}\label{ex:17-s6-curve}
+滑らかな曲線 $\gamma\colon\R\to\R^2$ の像は $\R^2$ の測度零集合であることを示せ．また，連続曲線（Peano 曲線）では成り立たないことを注意せよ．
+\end{exercise}
+\begin{solution}
+系~\ref{cor:17-sard-small}（$1<2$）．Peano 曲線は $[0,1]$ から $[0,1]^2$ への連続全射で，滑らかさ（局所 Lipschitz 性）が本質的である．
+\end{solution}

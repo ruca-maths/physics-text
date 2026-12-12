@@ -1,0 +1,61 @@
+\section{Galilei 時空}\label{sec:32-1}
+
+\begin{definition}[Galilei 時空]\label{def:32-galilei-spacetime}
+\textbf{Galilei 時空}とは，4 次元実アフィン空間 $\mathsf E$（並進の空間 $V$）と，次の構造の組 $(\mathsf E,\tau,\langle\cdot,\cdot\rangle)$ をいう．
+\begin{enumerate}
+\item \textbf{時間}：全射線形写像 $\tau\colon V\to\R$．二つの事象 $p,q\in\mathsf E$ の時間差は $\tau(q-p)$．
+\item \textbf{空間の計量}：$V_0\defeq\ker\tau$（3 次元）上の Euclid 内積 $\langle\cdot,\cdot\rangle$．
+\end{enumerate}
+$\tau(q-p)=0$ のとき $p,q$ は\textbf{同時刻}であるといい，同時刻の事象の集合（$V_0$ を並進空間とする 3 次元アフィン部分空間）を\textbf{同時刻面}という．同時刻の事象の間の距離は $|q-p|\defeq\langle q-p,q-p\rangle^{1/2}$ で定まる．
+\end{definition}
+
+時間差は任意の二事象について定まるが（\textbf{絶対時間}），距離は同時刻の事象についてのみ定まる：異なる時刻の二事象の「空間的な距離」は Galilei 構造からは定まらない．
+
+\begin{definition}[世界線と慣性運動]\label{def:32-worldline}
+区間 $J\subset\R$ からの $C^2$ 曲線 $\gamma\colon J\to\mathsf E$ で $\tau(\dot\gamma(s))=1$（$s$ は時間で径数付けられている）を満たすものを\textbf{世界線}という．このとき $\ddot\gamma(s)\in V_0$（$\tau(\ddot\gamma)=\frac{\dd}{\dd s}\tau(\dot\gamma)=0$）であり，これを\textbf{加速度}という．$\ddot\gamma\equiv0$，すなわち $\gamma$ がアフィン直線であるとき\textbf{慣性運動}という．
+\end{definition}
+
+加速度は Galilei 構造だけで（座標によらずに）定まることに注意する．速度 $\dot\gamma$ は $V$ の元で $\tau(\dot\gamma)=1$ を満たすが，$V_0$ の元ではないので「速さ」$|\dot\gamma|$ は定義されない：速度は観測者に相対的である．
+
+\begin{definition}[Galilei 座標系]\label{def:32-galilei-coordinates}
+アフィン同型 $\phi\colon\mathsf E\to\R\times\R^3$，$\phi(p)=(t(p),\mathbf x(p))$ で，その線形部分 $L\colon V\to\R\times\R^3$ が
+\[
+t\circ L=\tau,\qquad L(V_0)=\{0\}\times\R^3,\qquad\langle u,w\rangle=\mathbf x(L u)\cdot\mathbf x(Lw)\ (u,w\in V_0)
+\]
+を満たすものを\textbf{Galilei 座標系}（慣性系）という．
+\end{definition}
+
+\begin{proposition}\label{prop:32-coordinates-exist}
+Galilei 座標系は存在する．Galilei 座標系では，世界線は $t\mapsto(t,\mathbf x(t))$ と表され，慣性運動は $\mathbf x(t)=\mathbf x_0+\mathbf vt$ と表される．
+\end{proposition}
+\begin{proof}
+原点 $o\in\mathsf E$，$\tau(u_0)=1$ となる $u_0\in V$，$V_0$ の正規直交基底 $e_1,e_2,e_3$ をとると，$u_0,e_1,e_2,e_3$ は $V$ の基底で，$p=o+tu_0+\sum x^ie_i\mapsto(t,x)$ は条件を満たす．世界線は $\tau(\dot\gamma)=1$ から $t(\gamma(s))=s+$ 定数で，$t$ を径数とすればよい．$\ddot\gamma=0$ は座標で $\ddot{\mathbf x}=0$．
+\end{proof}
+
+\begin{definition}[Galilei 群]\label{def:32-galilei-group}
+$\mathsf E$ のアフィン自己同型で，線形部分 $\Lambda$ が $\tau\circ\Lambda=\tau$ を満たし $V_0$ 上で $\langle\cdot,\cdot\rangle$ を保つものの全体を\textbf{Galilei 群} $\mathrm{Gal}$ という（$\Lambda$ が $V_0$ の向きも保つものを $\mathrm{Gal}_+$ と書く）．
+\end{definition}
+
+\begin{theorem}[Galilei 変換の標準形]\label{thm:32-galilei-transformations}
+Galilei 座標系で，$\mathrm{Gal}$ の元はちょうど
+\[
+(t,\mathbf x)\longmapsto(t+s,\ R\mathbf x+\mathbf vt+\mathbf a)\qquad(s\in\R,\ \mathbf a,\mathbf v\in\R^3,\ R\in\Or(3))
+\]
+の形の写像である．$\mathrm{Gal}$ は 10 次元の Lie 群で，二つの Galilei 座標系はちょうど一つの Galilei 変換で結ばれる．
+\end{theorem}
+\begin{proof}
+座標で線形部分を $\Lambda=\begin{psmallmatrix}\alpha&\beta^\top\\\mathbf v&R\end{psmallmatrix}$（$\alpha\in\R$, $\beta,\mathbf v\in\R^3$, $R\in M_3(\R)$）と書く．$\tau\circ\Lambda=\tau$ は $\Lambda$ の第 1 行が $(1,0,0,0)$，すなわち $\alpha=1$, $\beta=0$ と同値．すると $\Lambda(V_0)=V_0$ で，$V_0=\{0\}\times\R^3$ 上 $\Lambda$ は $R$ として作用するので，内積の保存は $R\in\Or(3)$ と同値．逆にこの形の写像は条件を満たす．アフィン部分を合わせて主張の形を得る．二つの Galilei 座標系 $\phi,\phi'$ について $\phi'\circ\phi^{-1}$ は $\R\times\R^3$ の Galilei 構造を保つので Galilei 変換で，逆も明らか．
+\end{proof}
+
+\begin{remark}[慣性系の循環の解消]
+「慣性系」は Galilei 座標系として Galilei 構造から定義され，第一法則は「外力のない質点の世界線は慣性運動である」という\emph{物理法則}になる．Galilei 構造（特に「どの世界線がまっすぐか」）は経験的に決められるべき時空の性質であり，これが Newton 力学の時空についての仮定である．
+\end{remark}
+
+\subsection*{\S\ref{sec:32-1} の演習}
+
+\begin{exercise}\label{ex:32-s1-no-rest}
+Galilei 構造から「静止」という概念（$V$ の中の特別な方向 $u_0$ で $\tau(u_0)=1$ となるもの）は定まらないことを，Galilei 群が $\{u\in V\st\tau(u)=1\}$ に推移的に作用することから示せ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:32-galilei-transformations} のブースト $(t,\mathbf x)\mapsto(t,\mathbf x+\mathbf vt)$ の線形部分は $(1,\mathbf w)\mapsto(1,\mathbf w+\mathbf v)$ で，$\mathbf v$ を選べば任意の速度を任意の速度に写す．構造を保つ写像で不変な特別な元はない．
+\end{solution}

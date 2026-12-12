@@ -1,0 +1,207 @@
+\section{関数列と関数項級数}\label{sec:01-7}
+
+本節では $D\subset\R$ とし，$f_n,f\colon D\to\R$ とする．
+
+\subsection{各点収束と一様収束}
+
+\begin{definition}[各点収束・一様収束]\label{def:01-uniform}
+\begin{align*}
+f_n\to f\ \text{（各点収束）}&\quad\defiff\quad\forall x\in D\ \ \forall\varepsilon>0\ \ \exists N\ \ \forall n\ge N\ \ |f_n(x)-f(x)|<\varepsilon,\\
+f_n\rightrightarrows f\ \text{（一様収束）}&\quad\defiff\quad\forall\varepsilon>0\ \ \exists N\ \ \forall n\ge N\ \ \forall x\in D\ \ |f_n(x)-f(x)|<\varepsilon.
+\end{align*}
+二つの定義の違いは量化子の順序だけである：各点収束では $N$ が $x$ に依存してよく，一様収束では $N$ は $x$ によらない．\textbf{一様ノルム}（上限ノルム）$\norm g_\infty\defeq\sup_{x\in D}|g(x)|$ を用いると
+\[
+f_n\rightrightarrows f\quad\Longleftrightarrow\quad\lim_{n\to\infty}\norm{f_n-f}_\infty=0.
+\]
+\end{definition}
+
+\begin{example}\label{ex:01-pointwise-not-uniform}
+(1) $f_n(x)=x^n$ は $[0,1]$ 上で $f(x)=0$（$x<1$），$f(1)=1$ に各点収束するが，一様収束しない：$\norm{f_n-f}_\infty=\sup_{x<1}x^n=1$．連続関数の各点収束極限が不連続になる例である．
+(2) $f_n(x)=n^2x(1-x^2)^n$ は $[0,1]$ 上で $0$ に各点収束するが，$\int_0^1f_n=\frac{n^2}{2(n+1)}\to\infty$．極限と積分は一般に交換できない．
+(3) $f_n(x)=\frac{\sin(nx)}{\sqrt n}$ は $\R$ 上で $0$ に一様収束するが，$f_n'(x)=\sqrt n\cos(nx)$ は $0$ に収束しない（$x=0$ で $\sqrt n$）．極限と微分は一般に交換できない．
+\end{example}
+
+\begin{proposition}[一様 Cauchy 条件]\label{prop:01-unif-cauchy}
+\[
+(f_n)\text{ がある }f\text{ に一様収束}\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \exists N\ \forall m,n\ge N\ \ \norm{f_m-f_n}_\infty<\varepsilon.
+\]
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) 三角不等式．($\Leftarrow$) 各 $x$ で $(f_n(x))$ は Cauchy 列なので $f(x)=\lim f_n(x)$ が定まる．$|f_m(x)-f_n(x)|<\varepsilon$（$m,n\ge N$）で $m\to\infty$ とすると $|f(x)-f_n(x)|\le\varepsilon$ がすべての $x$ で成り立つ．
+\end{proof}
+
+\subsection{極限操作の交換}
+
+\begin{theorem}[一様収束と連続性]\label{thm:01-unif-limit}
+$f_n\rightrightarrows f$ で各 $f_n$ が $c\in D$ で連続ならば，$f$ は $c$ で連続である．すなわち $D$ の集積点 $c$ について
+\[
+\lim_{x\to c}\lim_{n\to\infty}f_n(x)=\lim_{n\to\infty}\lim_{x\to c}f_n(x).
+\]
+特に連続関数の一様収束極限は連続である．
+\end{theorem}
+\begin{proof}
+$\varepsilon>0$ に対し $\norm{f_N-f}_\infty<\varepsilon/3$ となる $N$ をとり，$f_N$ の連続性から $|x-c|<\delta\Rightarrow|f_N(x)-f_N(c)|<\varepsilon/3$ となる $\delta$ をとる．このとき
+\[
+|f(x)-f(c)|\le|f(x)-f_N(x)|+|f_N(x)-f_N(c)|+|f_N(c)-f(c)|<\varepsilon.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[一様収束と積分]\label{thm:01-unif-integral}
+$f_n\in\mathcal R([a,b])$, $f_n\rightrightarrows f$ ならば $f\in\mathcal R([a,b])$ で
+\[
+\lim_{n\to\infty}\int_a^bf_n=\int_a^bf.
+\]
+さらに $F_n(x)=\int_a^xf_n$ は $F(x)=\int_a^xf$ に一様収束する．
+\end{theorem}
+\begin{proof}
+$\varepsilon_n=\norm{f_n-f}_\infty$ とすると $f_n-\varepsilon_n\le f\le f_n+\varepsilon_n$ なので，$f$ は有界で，任意の分割について $U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\varepsilon_n(b-a)$．$n$ を固定して $P$ を選べば可積分．$\bigl|\int_a^xf_n-\int_a^xf\bigr|\le\varepsilon_n(b-a)$．
+\end{proof}
+
+\begin{theorem}[Dini の定理]\label{thm:01-dini}
+$f_n,f\in C([a,b])$ で，各 $x$ について $f_n(x)$ が単調非増加に $f(x)$ に収束するならば，$f_n\rightrightarrows f$．
+\end{theorem}
+\begin{proof}
+$g_n=f_n-f\ge0$ は単調非増加に $0$ に各点収束する．一様収束しないとすると，$\varepsilon>0$ と $x_n$ で $g_n(x_n)\ge\varepsilon$ となるものがあり，収束部分列 $x_{n_k}\to c$ をとる．$m$ を固定すると，$n_k\ge m$ で $g_m(x_{n_k})\ge g_{n_k}(x_{n_k})\ge\varepsilon$ で，$k\to\infty$ として $g_m(c)\ge\varepsilon$．これがすべての $m$ で成り立つことは $g_m(c)\to0$ に反する．
+\end{proof}
+
+\begin{theorem}[一様収束と微分]\label{thm:01-diff-limit}
+$f_n\in C^1([a,b])$ とし，ある $x_0\in[a,b]$ で $(f_n(x_0))$ が収束し，$f_n'\rightrightarrows g$ とする．このとき $f_n$ はある $f\in C^1([a,b])$ に一様収束し，$f'=g$，すなわち
+\[
+\Bigl(\lim_{n\to\infty}f_n\Bigr)'=\lim_{n\to\infty}f_n'.
+\]
+\end{theorem}
+\begin{proof}
+微積分学の基本定理により $f_n(x)=f_n(x_0)+\int_{x_0}^xf_n'$．定理~\ref{thm:01-unif-integral} により右辺は $f(x)\defeq\lim f_n(x_0)+\int_{x_0}^xg$ に一様収束する．$g$ は連続（定理~\ref{thm:01-unif-limit}）なので，基本定理 (1) により $f'=g$．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:01-diff-limit} は $f_n$ が各点で微分可能（$C^1$ でなくてよい）という仮定でも成り立つが，証明には平均値の定理を用いた別の議論が必要である（演習~\ref{ex:01-s7-diff}）．
+\end{remark}
+
+\subsection{関数項級数}
+
+\begin{definition}
+関数列 $(u_k)$ について，部分和 $S_n=\sum_{k=0}^nu_k$ が $S$ に各点（一様）収束するとき，関数項級数 $\sum_ku_k$ は $S$ に各点（一様）収束するという．
+\end{definition}
+
+\begin{theorem}[Weierstrass の M 判定法]\label{thm:01-M-test}
+$\norm{u_k}_\infty\le M_k$ かつ $\sum_kM_k<\infty$ ならば，$\sum_ku_k$ は $D$ 上で一様かつ絶対収束する．
+\end{theorem}
+\begin{proof}
+$\bigl\|\sum_{k=m+1}^nu_k\bigr\|_\infty\le\sum_{k=m+1}^nM_k$ と命題~\ref{prop:01-unif-cauchy}．
+\end{proof}
+
+\begin{corollary}[項別積分・項別微分]\label{cor:01-termwise}
+(1) $u_k\in C([a,b])$ で $\sum u_k$ が一様収束すれば，$\int_a^b\sum_ku_k=\sum_k\int_a^bu_k$．
+(2) $u_k\in C^1([a,b])$ で，$\sum u_k(x_0)$ が収束し $\sum u_k'$ が一様収束すれば，$\sum u_k$ は一様収束し $\bigl(\sum u_k\bigr)'=\sum u_k'$．
+\end{corollary}
+\begin{proof}
+部分和に定理~\ref{thm:01-unif-integral}, \ref{thm:01-diff-limit} を適用する．
+\end{proof}
+
+\subsection{冪級数}
+
+\begin{definition}[冪級数と収束半径]
+$a_k\in\R$, $x_0\in\R$ について $\sum_{k=0}^\infty a_k(x-x_0)^k$ を\textbf{冪級数}という．\textbf{収束半径}を
+\[
+R\defeq\frac1{\limsup_{k\to\infty}|a_k|^{1/k}}\in[0,\infty]\qquad(1/0=\infty,\ 1/\infty=0)
+\]
+で定める（\textbf{Cauchy--Hadamard の公式}）．
+\end{definition}
+
+\begin{theorem}[冪級数の基本定理]\label{thm:01-power-series}
+冪級数 $f(x)=\sum_ka_k(x-x_0)^k$ の収束半径を $R$ とする．
+\begin{enumerate}
+\item $|x-x_0|<R$ ならば絶対収束し，$|x-x_0|>R$ ならば発散する．
+\item $0<r<R$ ならば $[x_0-r,x_0+r]$ 上で一様収束する．
+\item 項別微分した冪級数 $\sum_kka_k(x-x_0)^{k-1}$ の収束半径も $R$ であり，$f$ は $(x_0-R,x_0+R)$ 上で $C^\infty$ 級で
+\[
+f^{(n)}(x)=\sum_{k=n}^\infty\frac{k!}{(k-n)!}a_k(x-x_0)^{k-n},\qquad a_n=\frac{f^{(n)}(x_0)}{n!}.
+\]
+\item 項別積分：$|x-x_0|<R$ について $\int_{x_0}^xf=\sum_k\frac{a_k}{k+1}(x-x_0)^{k+1}$．
+\item（一致の定理）$R>0$ で，$x_n\to x_0$（$x_n\ne x_0$）について $f(x_n)=0$ ならば，すべての $a_k=0$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\limsup|a_k(x-x_0)^k|^{1/k}=|x-x_0|/R$ で，根判定法（定理~\ref{thm:01-ratio-root}）．
+(2) $\sum|a_k|r^k<\infty$ と M 判定法．
+(3) $\limsup(k|a_k|)^{1/k}=\limsup|a_k|^{1/k}$（$k^{1/k}\to1$，命題~\ref{prop:01-important-limits}）で，$x^{-1}$ を掛けても収束半径は変わらない．$|x-x_0|<r<R$ で (2) と系~\ref{cor:01-termwise}(2) を繰り返し用いる．$x=x_0$ を代入して $f^{(n)}(x_0)=n!a_n$．
+(4) 系~\ref{cor:01-termwise}(1)．
+(5) $a_m$ を最初の $0$ でない係数とすると $f(x)=(x-x_0)^m g(x)$, $g(x_0)=a_m\ne0$ で $g$ は連続なので，$x_0$ の近くで $f(x)\ne0$（$x\ne x_0$）となり矛盾．
+\end{proof}
+
+\begin{theorem}[Abel の極限定理]\label{thm:01-abel-limit}
+$\sum_ka_k$ が収束すれば，冪級数 $f(x)=\sum_ka_kx^k$ は $[0,1]$ 上で一様収束し，
+\[
+\lim_{x\to1-0}\sum_{k=0}^\infty a_kx^k=\sum_{k=0}^\infty a_k.
+\]
+\end{theorem}
+\begin{proof}
+Abel の判定法（命題~\ref{prop:01-abel}(3)）の証明を一様に行う：$r_n=\sum_{k>n}a_k\to0$ とし，$\sum_{k=m}^na_kx^k$ に Abel の総和公式を $A_k=-r_k$ として適用すると，$b_k=x^k$ が単調で $0\le b_k\le1$ なので $\bigl|\sum_{k=m}^na_kx^k\bigr|\le3\sup_{k\ge m-1}|r_k|$（$x$ によらない）．よって一様 Cauchy 条件が成り立ち，連続性（定理~\ref{thm:01-unif-limit}）から結論．
+\end{proof}
+
+\subsection{Weierstrass の近似定理}
+
+\begin{theorem}[Weierstrass の近似定理]\label{thm:01-weierstrass-approx}
+$f\in C([a,b])$ ならば，多項式の列 $p_n$ で $p_n\rightrightarrows f$ となるものが存在する．具体的に $[a,b]=[0,1]$ のとき，\textbf{Bernstein 多項式}
+\[
+B_n(f)(x)\defeq\sum_{k=0}^nf\Bigl(\frac kn\Bigr)\binom nkx^k(1-x)^{n-k}
+\]
+は $f$ に一様収束する．
+\end{theorem}
+\begin{proof}
+一次変換で $[0,1]$ に帰着する．$b_{k}(x)=\binom nkx^k(1-x)^{n-k}$ とおくと，二項展開により
+\[
+\sum_kb_k=1,\qquad\sum_kkb_k=nx,\qquad\sum_kk(k-1)b_k=n(n-1)x^2
+\]
+（$(x+y)^n$ を $x$ で 1 回，2 回微分して $y=1-x$ を代入）．よって $\sum_k(k-nx)^2b_k=nx(1-x)\le n/4$．$\varepsilon>0$ に対し，一様連続性から $|s-t|<\delta\Rightarrow|f(s)-f(t)|<\varepsilon$，$\norm f_\infty=M$ とする．
+\begin{align*}
+|B_n(f)(x)-f(x)|&\le\sum_{|k/n-x|<\delta}\varepsilon b_k+\sum_{|k/n-x|\ge\delta}2Mb_k\\
+&\le\varepsilon+2M\sum_k\frac{(k-nx)^2}{n^2\delta^2}b_k\le\varepsilon+\frac{M}{2n\delta^2}.
+\end{align*}
+$n>M/(2\varepsilon\delta^2)$ で $\norm{B_n(f)-f}_\infty<2\varepsilon$．
+\end{proof}
+
+\subsection{至る所微分不可能な連続関数}
+
+\begin{proposition}[至る所微分不可能な連続関数]\label{prop:01-nowhere}
+$\phi(x)=\operatorname{dist}(x,\Z)=\min_{m\in\Z}|x-m|$ とし，
+\[
+f(x)\defeq\sum_{k=0}^\infty\Bigl(\frac34\Bigr)^k\phi(4^kx)
+\]
+とおくと，$f$ は $\R$ 上連続で，どの点でも微分可能でない．
+\end{proposition}
+\begin{proof}
+$0\le\phi\le\frac12$, $|\phi(s)-\phi(t)|\le|s-t|$ で，M 判定法により $f$ は連続．$x$ を固定し，$\delta_m=\pm\frac12\cdot4^{-m}$ を，$4^mx$ と $4^m(x+\delta_m)$ の間に整数がないように符号を選ぶ（長さ $\frac12$ の区間の一方には整数がない）．$\gamma_k=\frac{\phi(4^k(x+\delta_m))-\phi(4^kx)}{\delta_m}$ とおく．$k>m$ では $4^k\delta_m=\pm\frac12\cdot4^{k-m}=\pm2\cdot4^{k-m-1}$ は整数であり，$\phi$ は周期 $1$ をもつので $\gamma_k=0$．$k\le m$ では，$4^kx$ と $4^k(x+\delta_m)$ の間に整数がない（$4^m$ 倍で整数がなければ $4^k$ 倍でもない：整数 $j$ があれば $4^{m-k}j$ がある）ので，$\phi$ はその間で傾き $\pm1$ の一次関数で $|\gamma_k|=4^k$．よって
+\[
+\Bigl|\frac{f(x+\delta_m)-f(x)}{\delta_m}\Bigr|=\Bigl|\sum_{k=0}^m\Bigl(\frac34\Bigr)^k\gamma_k\Bigr|\ge3^m-\sum_{k=0}^{m-1}3^k=\frac{3^m+1}2\to\infty.
+\]
+$\delta_m\to0$ なので $f$ は $x$ で微分可能でない．
+\end{proof}
+
+\begin{remark}
+物理で現れる Brown 運動の経路（ch10）は確率 1 でこの型の関数，すなわち至る所微分不可能な連続関数である．経路積分の形式的な議論で「軌道の速度」を用いる際には，この事実に注意が必要である．
+\end{remark}
+
+\subsection*{\S\ref{sec:01-7} の演習}
+
+\begin{exercise}\label{ex:01-s7-uniform}
+$f_n(x)=\frac{x}{1+nx^2}$ が $\R$ 上で $0$ に一様収束することを示し，$f_n'$ の極限と $(\lim f_n)'$ を比較せよ．
+\end{exercise}
+\begin{solution}
+$1+nx^2\ge2\sqrt n|x|$ から $|f_n|\le\frac1{2\sqrt n}$．$f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$ は $x=0$ で $1$，$x\ne0$ で $0$ に収束するので，$x=0$ で $(\lim f_n)'(0)=0\ne1$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s7-diff}
+$f_n$ が $[a,b]$ 上で微分可能，$(f_n(x_0))$ が収束，$f_n'$ が一様収束するならば，$f_n$ は一様収束し極限は微分可能で $f'=\lim f_n'$ であることを，平均値の定理を $f_m-f_n$ に適用して示せ．
+\end{exercise}
+\begin{solution}
+$|(f_m-f_n)(x)-(f_m-f_n)(y)|\le\norm{f_m'-f_n'}_\infty|x-y|$ から一様 Cauchy．$c$ を固定し $\phi_n(x)=\frac{f_n(x)-f_n(c)}{x-c}$ は $x\ne c$ 上で一様 Cauchy で，$\lim_{x\to c}\phi_n=f_n'(c)$．定理~\ref{thm:01-unif-limit} の証明（極限の交換）により $\lim_{x\to c}\frac{f(x)-f(c)}{x-c}=\lim_nf_n'(c)$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s7-radius}
+次の冪級数の収束半径を求めよ：(a) $\sum k^kx^k$；(b) $\sum\frac{x^k}{k^2}$；(c) $\sum2^kx^{2k}$；(d) $\sum\frac{(2k)!}{(k!)^2}x^k$．
+\end{exercise}
+\begin{solution}
+(a) $0$．(b) $1$．(c) $|a_j|^{1/j}$ は $j=2k$ で $\sqrt2$，$\limsup=\sqrt2$ で $R=1/\sqrt2$．(d) 比 $\frac{(2k+2)(2k+1)}{(k+1)^2}\to4$ で $R=\frac14$（比の極限が存在すれば根の $\limsup$ に等しい：系~\ref{cor:01-cesaro} の後半）．
+\end{solution}

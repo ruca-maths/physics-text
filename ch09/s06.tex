@@ -1,0 +1,62 @@
+\section{コンパクト作用素と Fredholm の択一定理}\label{sec:09-6}
+
+\begin{definition}
+$T\in\Bop(X,Y)$ が\textbf{コンパクト}であるとは，単位球の像の閉包がコンパクトであることをいう（同値に，有界列の像が収束部分列をもつ：ch05 定理~\ref{thm:05-metric-compact}）．その全体を $\Kop(X,Y)$ と書く．像が有限次元の有界作用素を\textbf{有限階}という．
+\end{definition}
+
+\begin{proposition}\label{prop:09-compact-ideal}(1) $\Kop(X,Y)$ は $\Bop(X,Y)$ の閉部分空間で，$\Kop(\Hil)$ は $\Bop(\Hil)$ の両側イデアルである．(2) Hilbert 空間では，コンパクト作用素は有限階作用素のノルム極限であり，$T$ がコンパクトなら $T^*$ もコンパクトである．
+\end{proposition}
+\begin{proof}
+(1) 閉性：$\norm{T_n-T}<\varepsilon$ なら $T(\text{単位球})$ は $T_n(\text{単位球})$ の有限 $\varepsilon$-網から $2\varepsilon$-網が得られ全有界．イデアル性は定義から．
+(2) $K=\overline{T(B)}$ はコンパクトなので，有限個の $y_j$ の $\varepsilon$-網をもつ．$P$ を $\spn\{y_j\}$ への直交射影とすれば $\norm{Tx-PTx}\le\norm{Tx-y_j}<\varepsilon$（$y_j$ を最も近い点にとる）なので $\norm{T-PT}\le\varepsilon$．有限階作用素の随伴は有限階で，$\norm{T^*-(PT)^*}=\norm{T-PT}$．
+\end{proof}
+
+\begin{lemma}\label{lem:09-numerical-radius}$T\in\Bop(\Hil)$ が自己共役（$T=T^*$）ならば $\norm T=\sup_{\norm x=1}|\ip x{Tx}|$．
+\end{lemma}
+\begin{proof}
+右辺を $m$ とする．$\norm x=\norm y=1$ について，$\ip{x\pm y}{T(x\pm y)}$ の差をとると $4\Re\ip y{Tx}\le m(\norm{x+y}^2+\norm{x-y}^2)=4m$．$y=Tx/\norm{Tx}$ とおけば $\norm{Tx}\le m$．
+\end{proof}
+
+\begin{theorem}[コンパクト自己共役作用素のスペクトル定理]\label{thm:09-compact-spectral}$T\in\Kop(\Hil)$ が自己共役ならば，実数列 $\lambda_n\to0$（有限列でもよい）と正規直交系 $\{e_n\}$ が存在して
+\[
+Tx=\sum_n\lambda_n\ip{e_n}xe_n\qquad(x\in\Hil)
+\]
+となる．$\Hil=\ker T\oplus\overline{\spn\{e_n\}}$ であり，$0$ でない各固有値の固有空間は有限次元である．
+\end{theorem}
+\begin{proof}
+$T\ne0$ とする．補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm T$ と単位ベクトル列 $x_k$ で $\ip{x_k}{Tx_k}\to\lambda$ となるものがある．
+$\norm{Tx_k-\lambda x_k}^2=\norm{Tx_k}^2-2\lambda\ip{x_k}{Tx_k}+\lambda^2\le2\lambda^2-2\lambda\ip{x_k}{Tx_k}\to0$．コンパクト性により $Tx_{k_j}\to y$，すると $x_{k_j}\to y/\lambda=:e_1$, $\norm{e_1}=1$, $Te_1=\lambda e_1$．
+$\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役なので繰り返す．こうして $|\lambda_1|\ge|\lambda_2|\ge\cdots$ と $e_n$ を得る．無限個なら $\lambda_n\to0$（そうでなければ $Te_n=\lambda_ne_n$ が収束部分列をもたない：$\norm{\lambda_ne_n-\lambda_me_m}^2=\lambda_n^2+\lambda_m^2$）．$M=\overline{\spn\{e_n\}}$ について $T|_{M^\perp}$ のノルムは各段階の $|\lambda_n|$ 以下なので $0$，すなわち $M^\perp\subset\ker T$．
+\end{proof}
+
+\begin{theorem}[Fredholm の択一定理]\label{thm:09-fredholm}$K\in\Kop(\Hil)$, $A=I-K$ とすると：
+(1) $\ker A$ は有限次元，$\operatorname{ran}A$ は閉で $\operatorname{ran}A=(\ker A^*)^\perp$；
+(2) $A$ が単射 $\Leftrightarrow$ $A$ が全射；
+(3) $\dim\ker A=\dim\ker A^*$．
+したがって，方程式 $x-Kx=y$ は，斉次方程式 $x-Kx=0$ が自明な解しかもたなければ任意の $y$ について一意に解ける．
+\end{theorem}
+\begin{proof}
+(1) $\ker A$ の単位球上で $K=I$ なので単位球がコンパクト，定理~\ref{thm:09-unit-ball} により有限次元．値域：$Ax_n\to y$ とし，$x_n\perp\ker A$ としてよい．$\norm{x_n}\to\infty$（の部分列）なら $z_n=x_n/\norm{x_n}$ について $Az_n\to0$，$Kz_{n_j}\to w$ から $z_{n_j}\to w$, $Aw=0$, $w\perp\ker A$, $\norm w=1$ となり矛盾．よって $x_n$ は有界で，$Kx_{n_j}\to v$ から $x_{n_j}\to y+v=:x$, $Ax=y$．閉値域と系~\ref{cor:09-adjoint} から $\operatorname{ran}A=(\ker A^*)^\perp$．
+(2) 単射で $\Hil_1=\operatorname{ran}A\ne\Hil$ とする．$A^k=I-K_k$（$K_k$ コンパクト）なので $\Hil_k=A^k\Hil$ は閉で，単射性から $\Hil_{k+1}\subsetneq\Hil_k$．単位ベクトル $x_k\in\Hil_k\ominus\Hil_{k+1}$ をとると，$k<l$ で $Kx_k-Kx_l=x_k-(Ax_k+x_l-Ax_l)$，括弧内は $\Hil_{k+1}$ に属するので $\norm{Kx_k-Kx_l}\ge1$ となりコンパクト性に反する．逆に全射なら $\ker A^*=(\operatorname{ran}A)^\perp=0$ で，$A^*=I-K^*$ に前半を適用して $A^*$ は全射，$\ker A=(\operatorname{ran}A^*)^\perp=0$．
+(3) $n=\dim\ker A<m=\dim\ker A^*$ と仮定し，単射線形写像 $V\colon\ker A\to\ker A^*$ をとり $K'=K+VP$（$P$ は $\ker A$ への射影，$VP$ は有限階）とする．$(I-K')x=0$ ならば $Ax=VPx\in\operatorname{ran}A\cap\ker A^*=0$ なので $Px=0$, $x\in\ker A$, $x=0$．よって $I-K'$ は単射，(2) により全射．しかし $y\in\ker A^*\ominus\operatorname{ran}V$, $y\ne0$ をとると $\ip y{(I-K')x}=\ip{A^*y}x-\ip y{VPx}=0$ がすべての $x$ で成り立ち矛盾．よって $n\ge m$．$K^*$ について同じ議論で $m\ge n$．
+\end{proof}
+
+\begin{definition}[Fredholm 作用素]
+$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\operatorname{coker}T=\Hil_2/\operatorname{ran}T$ が有限次元であることをいい，$\operatorname{ind}T=\dim\ker T-\dim\operatorname{coker}T$ を\textbf{指数}という．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は ch71 で証明し，Atiyah--Singer の指数定理の出発点とする．
+\end{definition}
+
+\begin{theorem}[Riesz--Schauder]\label{thm:09-riesz-schauder}
+$K\in\Kop(\Hil)$ と $\lambda\ne0$ について，$K-\lambda I$ が単射でなければ $\lambda$ は有限重複度の固有値であり，単射ならば $K-\lambda I$ は有界な逆をもつ．$K$ の $0$ でない固有値は高々可算個で，$0$ 以外に集積点をもたない．
+\end{theorem}
+\begin{proof}
+$K-\lambda I=-\lambda(I-\lambda^{-1}K)$ に Fredholm の択一定理と逆写像定理．集積点について：相異なる固有値 $\lambda_n$（$|\lambda_n|\ge\varepsilon$）と固有ベクトル $x_n$ が無限個あるとし，$M_n=\spn\{x_1,\dots,x_n\}$（固有ベクトルは一次独立）とおく．$y_n\in M_n\ominus M_{n-1}$ の単位ベクトルをとると $(K-\lambda_n)M_n\subset M_{n-1}$ なので，$m<n$ について $Ky_n-Ky_m=\lambda_ny_n+[(K-\lambda_n)y_n-Ky_m]$ で括弧内は $M_{n-1}$ に属し，$\norm{Ky_n-Ky_m}\ge|\lambda_n|\ge\varepsilon$．コンパクト性に反する．
+\end{proof}
+
+\subsection*{\S\ref{sec:09-6} の演習}
+
+\begin{exercise}\label{ex:09-s6-volterra}
+$C([0,1])$ 上の積分作用素 $(Kf)(x)=\int_0^xf(t)\,\dd t$ はコンパクトであることを Arzelà--Ascoli の定理（ch05 定理~\ref{thm:05-arzela-ascoli}）で示し，$I-K$ が可逆であることを Volterra 型の級数で直接示せ．
+\end{exercise}
+\begin{solution}
+$\norm f\le1$ ならば $|Kf(x)-Kf(y)|\le|x-y|$，$|Kf|\le1$ で同程度連続・一様有界．$|K^nf(x)|\le\frac{x^n}{n!}\norm f$ が帰納法で示され，$\sum K^n$ がノルム収束して $(I-K)^{-1}$ を与える．
+\end{solution}

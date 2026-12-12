@@ -1,0 +1,131 @@
+\section{位相空間と連続写像}\label{sec:05-1}
+
+\subsection{位相の定義}
+
+\begin{definition}[位相空間]\label{def:05-topology}
+集合 $X$ の部分集合族 $\mathcal O\subset\mathcal P(X)$ が
+\begin{align*}
+&\text{(O1)}\quad\emptyset\in\mathcal O,\ X\in\mathcal O,\\
+&\text{(O2)}\quad(U_\lambda)_{\lambda\in\Lambda}\subset\mathcal O\ \Rightarrow\ \bigcup_{\lambda\in\Lambda}U_\lambda\in\mathcal O\quad(\text{任意個の和}),\\
+&\text{(O3)}\quad U_1,U_2\in\mathcal O\ \Rightarrow\ U_1\cap U_2\in\mathcal O\quad(\text{有限個の共通部分})
+\end{align*}
+を満たすとき，$\mathcal O$ を $X$ の\textbf{位相}，$(X,\mathcal O)$ を\textbf{位相空間}，$\mathcal O$ の元を\textbf{開集合}，開集合の補集合を\textbf{閉集合}という．
+\end{definition}
+
+\begin{example}\label{ex:05-topologies}
+\begin{enumerate}
+\item \textbf{離散位相} $\mathcal O=\mathcal P(X)$，\textbf{密着位相} $\mathcal O=\{\emptyset,X\}$．
+\item \textbf{距離位相}：距離空間 $(X,d)$（ch01 定義~\ref{def:01-metric}）で，$U$ が開 $\defiff\forall x\in U\ \exists r>0\ B(x,r)\subset U$．$\R^n$ の通常の位相（ch03 \S\ref{sec:03-1}）はこの例．
+\item \textbf{補有限位相}：$\mathcal O=\{\emptyset\}\cup\{U\st X\setminus U\text{ は有限}\}$．
+\item \textbf{順序位相}：全順序集合 $(X,<)$ で，開区間 $(a,b)$, $(a,\infty)$, $(-\infty,b)$ の和集合全体．
+\item \textbf{Sorgenfrey 直線}：$\R$ で半開区間 $[a,b)$ の和集合全体．
+\end{enumerate}
+\end{example}
+
+\begin{definition}[近傍・内部・閉包・境界・稠密]\label{def:05-closure}
+$(X,\mathcal O)$ を位相空間，$A\subset X$, $x\in X$ とする．
+\begin{align*}
+N\text{ が }x\text{ の\textbf{近傍}}&\defiff\exists U\in\mathcal O\ \ x\in U\subset N,\\
+A^\circ&\defeq\{x\st A\text{ は }x\text{ の近傍}\}\quad(\textbf{内部}),\\
+\bar A&\defeq\{x\st x\text{ の任意の近傍 }N\text{ について }N\cap A\ne\emptyset\}\quad(\textbf{閉包}),\\
+\partial A&\defeq\bar A\setminus A^\circ\quad(\textbf{境界}).
+\end{align*}
+$x$ の近傍の全体を $\mathcal N_x$ と書く．$\bar A=X$ のとき $A$ は\textbf{稠密}であるという．可算な稠密部分集合をもつ空間を\textbf{可分}という．
+\end{definition}
+
+\begin{proposition}[内部と閉包]\label{prop:05-closure}
+\begin{enumerate}
+\item $A^\circ$ は $A$ に含まれる最大の開集合，$\bar A$ は $A$ を含む最小の閉集合．$X\setminus\bar A=(X\setminus A)^\circ$．
+\item $A$ が開 $\Leftrightarrow A=A^\circ$，$A$ が閉 $\Leftrightarrow A=\bar A$．
+\item（Kuratowski の閉包公理）$\bar\emptyset=\emptyset$，$A\subset\bar A$，$\bar{\bar A}=\bar A$，$\overline{A\cup B}=\bar A\cup\bar B$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x\in A^\circ$ ならば $x\in U\subset A$ の開集合 $U$ の各点も $A^\circ$ に属するので $A^\circ=\bigcup\{U\in\mathcal O\st U\subset A\}$（O2 で開）．閉包は $x\notin\bar A\Leftrightarrow$ $X\setminus A$ が $x$ の近傍，から．
+(2) (1) から．
+(3) $\bar A\cup\bar B$ は $A\cup B$ を含む閉集合（O3 の補集合）なので $\overline{A\cup B}\subset\bar A\cup\bar B$．逆は単調性．他は (1) から．
+\end{proof}
+
+\begin{proposition}[近傍系の性質]\label{prop:05-neighborhood}
+各 $x$ の近傍系 $\mathcal N_x$ は次を満たす：(N1) $X\in\mathcal N_x$，$N\in\mathcal N_x\Rightarrow x\in N$；(N2) $N\in\mathcal N_x$, $N\subset M\Rightarrow M\in\mathcal N_x$；(N3) $N,M\in\mathcal N_x\Rightarrow N\cap M\in\mathcal N_x$；(N4) $N\in\mathcal N_x\Rightarrow\exists M\in\mathcal N_x\ \forall y\in M\ N\in\mathcal N_y$．逆に，各点に (N1)--(N4) を満たす族 $\mathcal N_x$ を与えると，$\mathcal O=\{U\st\forall x\in U\ U\in\mathcal N_x\}$ はそれを近傍系とする唯一の位相である．
+\end{proposition}
+\begin{proof}
+前半は定義から（(N4) は $M=$ 開集合 $U\subset N$）．後半：$\mathcal O$ が位相であることは (N2)(N3) から．$N\in\mathcal N_x$ について $U=\{y\st N\in\mathcal N_y\}$ は (N4) により $\mathcal O$ に属し，$x\in U\subset N$（(N1)）．よって $N$ は $\mathcal O$ に関する近傍．逆も定義から．
+\end{proof}
+
+\subsection{開基と可算公理}
+
+\begin{definition}[開基・準開基・近傍基]\label{def:05-base}
+$\mathcal B\subset\mathcal O$ が\textbf{開基}であるとは
+\[
+\forall U\in\mathcal O\ \ \forall x\in U\ \ \exists B\in\mathcal B\quad x\in B\subset U
+\]
+が成り立つこと（すべての開集合が $\mathcal B$ の元の和であること）をいう．$\mathcal S\subset\mathcal O$ が\textbf{準開基}であるとは，$\mathcal S$ の元の有限個の共通部分の全体が開基になることをいう．$\mathcal B_x\subset\mathcal N_x$ が $x$ の\textbf{近傍基}であるとは，任意の $N\in\mathcal N_x$ が $\mathcal B_x$ のある元を含むことをいう．各点が可算な近傍基をもつとき\textbf{第一可算}，可算な開基をもつとき\textbf{第二可算}という．
+\end{definition}
+
+\begin{proposition}[開基の判定と生成される位相]\label{prop:05-base}
+\begin{enumerate}
+\item 集合 $X$ の部分集合族 $\mathcal B$ がある位相の開基であるための必要十分条件は，$\bigcup\mathcal B=X$ かつ $\forall B_1,B_2\in\mathcal B\ \forall x\in B_1\cap B_2\ \exists B_3\in\mathcal B\ x\in B_3\subset B_1\cap B_2$．
+\item 任意の部分集合族 $\mathcal S$ に対し，$\mathcal S$ を含む最小の位相 $\mathcal O(\mathcal S)$ が存在し，$\mathcal S$ はその準開基である（$\mathcal S$ が\textbf{生成する位相}）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 必要性は $B_1\cap B_2$ が開であることから．十分性：$\mathcal B$ の元の和の全体が (O1)(O2) を満たすことは明らか，(O3) は条件から．
+(2) $\mathcal S$ の有限個の共通部分（空な共通部分は $X$）の全体 $\mathcal B$ は (1) の条件を満たす．その生成する位相は $\mathcal S$ を含み，$\mathcal S$ を含む任意の位相は $\mathcal B$ の元の和を含む．
+\end{proof}
+
+\begin{example}
+距離空間は第一可算（$B(x,1/n)$）．$\R^n$ は第二可算（有理中心・有理半径の球）．可分な距離空間は第二可算（可算稠密集合 $D$ について $\{B(q,1/n)\st q\in D\}$）．Sorgenfrey 直線は第一可算かつ可分だが第二可算でない（$x\mapsto$「$x=\min B$ となる開基の元 $B\subset[x,x+1)$」が単射）．
+\end{example}
+
+\subsection{連続写像}
+
+\begin{definition}[連続写像・同相]\label{def:05-continuous}
+位相空間の間の写像 $f\colon X\to Y$ が $x\in X$ で\textbf{連続}であるとは
+\[
+\forall N\in\mathcal N_{f(x)}\quad f^{-1}(N)\in\mathcal N_x
+\]
+が成り立つことをいい，すべての点で連続なとき\textbf{連続}という．連続な全単射で逆写像も連続なものを\textbf{同相写像}といい，同相写像が存在するとき $X\cong Y$（\textbf{同相}）と書く．$f$ が開集合を開集合に写すとき\textbf{開写像}，閉集合を閉集合に写すとき\textbf{閉写像}という．
+\end{definition}
+
+\begin{proposition}[連続性の同値条件]\label{prop:05-continuity}
+$f\colon X\to Y$ について次は同値である．
+\begin{enumerate}
+\item[(a)] $f$ は連続．
+\item[(b)] 任意の開集合 $V\subset Y$ について $f^{-1}(V)$ は開．
+\item[(c)] 任意の閉集合 $F\subset Y$ について $f^{-1}(F)$ は閉．
+\item[(d)] 任意の $A\subset X$ について $f(\bar A)\subset\overline{f(A)}$．
+\item[(e)] $Y$ の準開基 $\mathcal S$ の任意の元 $S$ について $f^{-1}(S)$ は開．
+\end{enumerate}
+連続写像の合成は連続である．
+\end{proposition}
+\begin{proof}
+(a)$\Rightarrow$(b)：$x\in f^{-1}(V)$ ならば $V\in\mathcal N_{f(x)}$ なので $f^{-1}(V)\in\mathcal N_x$；$f^{-1}(V)$ はその各点の近傍で開．(b)$\Leftrightarrow$(c)：$f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$．(c)$\Rightarrow$(d)：$f^{-1}(\overline{f(A)})$ は $A$ を含む閉集合．(d)$\Rightarrow$(c)：$A=f^{-1}(F)$ について $f(\bar A)\subset\bar F=F$ なので $\bar A\subset A$．(b)$\Leftrightarrow$(e)：$f^{-1}$ は和と共通部分を保つ．(b)$\Rightarrow$(a)：$N\in\mathcal N_{f(x)}$ は開集合 $V\ni f(x)$ を含み，$x\in f^{-1}(V)\subset f^{-1}(N)$．
+\end{proof}
+
+\begin{example}
+(1) 距離空間の間では，連続性は $\varepsilon$-$\delta$ による定義と一致する．(2) 離散空間からの写像，密着空間への写像はすべて連続．(3) 恒等写像 $(X,\mathcal O_1)\to(X,\mathcal O_2)$ が連続 $\Leftrightarrow$ $\mathcal O_2\subset\mathcal O_1$（$\mathcal O_1$ は $\mathcal O_2$ より\textbf{強い}，細かい）．(4) $[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は連続な全単射だが同相でない（$[0,\pi)$ の像は $S^1$ で開でない）．
+\end{example}
+
+\subsection*{\S\ref{sec:05-1} の演習}
+
+\begin{exercise}\label{ex:05-s1-cofinite}
+無限集合上の補有限位相では，任意の二つの空でない開集合は交わることを示し，単射な点列はすべての点に収束することを示せ．
+\end{exercise}
+\begin{solution}
+$U,V$ の補集合が有限なので $U\cap V$ の補集合も有限で，$X$ は無限なので空でない．点 $x$ の近傍 $U$ の補集合は有限で，単射な点列は有限個の項しかそこに入らない．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s1-boundary}
+$\partial A=\bar A\cap\overline{X\setminus A}$ を示し，$\R$ で $\partial\mathbb Q=\R$ を確かめよ．
+\end{exercise}
+\begin{solution}
+$X\setminus A^\circ=\overline{X\setminus A}$．$\mathbb Q$ と $\R\setminus\mathbb Q$ はともに稠密（ch01 命題~\ref{prop:01-archimedes}）．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s1-open-map}
+射影 $p\colon\R^2\to\R$, $(x,y)\mapsto x$ は開写像だが閉写像でないことを示せ．
+\end{exercise}
+\begin{solution}
+開球の像は開区間．閉集合 $\{xy=1\}$ の像 $\R\setminus\{0\}$ は閉でない．
+\end{solution}

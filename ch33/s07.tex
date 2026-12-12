@@ -1,0 +1,45 @@
+\section{Noether の第二定理}\label{sec:33-7}
+
+Noether の 1918 年の論文 \cite{C05}（英訳 \cite{C06}）は二つの定理からなる．第一定理は有限次元の Lie 群の対称性と保存則の対応であり，第二定理は\emph{任意関数に依存する}無限次元の対称性が Euler--Lagrange 方程式の間の\emph{恒等式}を導くことを述べる．後者は一般相対論のエネルギー保存の問題（Hilbert と Klein の問い）への解答として書かれたもので，ゲージ理論の原型である（\cite{C16}）．ここでは有限次元の場合を扱う（場の理論は ch38）．
+
+\begin{definition}[局所対称性]\label{def:33-local-symmetry}
+座標近傍上の滑らかな関数 $a^i(t,q,\dot q)$, $b^i(t,q,\dot q)$ について，任意の滑らかな関数 $\varepsilon(t)$ に対して
+\[
+\delta_\varepsilon q^i\defeq\varepsilon(t)a^i+\dot\varepsilon(t)b^i
+\]
+とおく．すべての $\varepsilon$ と，すべての $C^3$ 曲線 $q(t)$（解とは限らない）について
+\[
+\frac{\partial L}{\partial q^i}\delta_\varepsilon q^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\delta_\varepsilon q^i=\frac{\dd}{\dd t}K_\varepsilon
+\]
+となる $K_\varepsilon$（$\varepsilon,\dot\varepsilon$ について線形で，$t,q,\dot q,\ddot q$ の関数）が存在するとき，$\delta_\varepsilon$ を\textbf{局所（ゲージ）対称性}という．
+\end{definition}
+
+\begin{theorem}[Noether の第二定理（有限次元）]\label{thm:33-noether2}
+局所対称性 $\delta_\varepsilon$ が存在すれば，Euler--Lagrange 式 $E_i$ は\emph{任意の}曲線について恒等式
+\[
+E_ia^i-\frac{\dd}{\dd t}\bigl(E_ib^i\bigr)=0
+\]
+を満たす．特に $b\ne0$ ならば Euler--Lagrange 方程式は独立でなく，$L$ は正則でない．
+\end{theorem}
+\begin{proof}
+第一変分公式の被積分関数の恒等式（部分積分の前）
+\[
+\frac{\partial L}{\partial q^i}\delta q^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\delta q^i=E_i\delta q^i+\frac{\dd}{\dd t}\Bigl(\frac{\partial L}{\partial\dot q^i}\delta q^i\Bigr)
+\]
+と仮定から，$E_i\delta_\varepsilon q^i=\frac{\dd}{\dd t}\bigl(K_\varepsilon-\frac{\partial L}{\partial\dot q^i}\delta_\varepsilon q^i\bigr)$．$\varepsilon$ を台が $(a,b)$ に含まれるものに限って積分すると右辺は $0$ で，
+\[
+0=\int_a^b\bigl(\varepsilon E_ia^i+\dot\varepsilon E_ib^i\bigr)\dd t=\int_a^b\varepsilon\Bigl(E_ia^i-\frac{\dd}{\dd t}(E_ib^i)\Bigr)\dd t .
+\]
+補題~\ref{lem:33-fundamental} から恒等式を得る．正則ならば $E_i$ は $\ddot q^i$ について $E_i=-g_{ij}\ddot q^j+\cdots$（$g$ は正則なファイバー Hessian）で，$\frac{\dd}{\dd t}(E_ib^i)$ は $\dddot q$ を $-g_{ij}b^i\dddot q^j$ の形で含む．恒等式の左辺の $\dddot q$ の係数は $g_{ij}b^i$ でなければならず $0$ なので $b=0$．
+\end{proof}
+
+\begin{example}[径数付けの不変性]\label{ex:33-reparametrization}
+$L(q,\dot q)$ が $\dot q$ について正の 1 次斉次（$L(q,\lambda\dot q)=\lambda L(q,\dot q)$, $\lambda>0$；例：曲線の長さ $\sqrt{g(\dot q,\dot q)}$，相対論的粒子の作用 $-mc\sqrt{-\eta(\dot x,\dot x)}$）ならば，作用は曲線の径数の取り替えで不変で，$\delta_\varepsilon q^i=\varepsilon\dot q^i$ は局所対称性である（$a^i=\dot q^i$, $b^i=0$, $K_\varepsilon=\varepsilon L$）．恒等式は $E_i\dot q^i\equiv0$ で，さらに Euler の斉次関数定理 $\frac{\partial L}{\partial\dot q^i}\dot q^i=L$ から，エネルギー関数は恒等的に $0$ である．ファイバー Hessian は $\dot q$ 方向に退化し（$\frac{\partial^2L}{\partial\dot q^i\partial\dot q^j}\dot q^j=0$），$L$ は正則でない．
+\end{example}
+\begin{proof}
+$\varepsilon\dot q$ による変化は $\frac{\partial L}{\partial q^i}\varepsilon\dot q^i+\frac{\partial L}{\partial\dot q^i}(\dot\varepsilon\dot q^i+\varepsilon\ddot q^i)=\varepsilon\frac{\dd L}{\dd t}+\dot\varepsilon L=\frac{\dd}{\dd t}(\varepsilon L)$（Euler の定理）．この場合 $b=0$ だが，$a$ が $\dot q$ を含むため恒等式 $E_i\dot q^i=0$ は非自明．Hessian の退化は Euler の定理 $\frac{\partial L}{\partial\dot q^i}(\lambda\dot q)=\frac{\partial L}{\partial\dot q^i}(\dot q)$ を $\lambda$ で微分して得る．
+\end{proof}
+
+\begin{remark}[ゲージ対称性と拘束]
+局所対称性をもつ Lagrangian は正則でなく，Legendre 変換の像は $T^*Q$ の部分多様体（\textbf{一次拘束}）になる．このような系の Hamilton 形式は Dirac--Bergmann の拘束系の理論（ch35）で扱われ，電磁気学（$\phi$ に対応する運動量 $\pi_\phi=0$）や一般相対論の正準形式の基礎となる（ch38, ch42）．Noether の第二定理の場の理論版から，Maxwell 方程式の恒等式 $\partial_\mu\partial_\nu F^{\mu\nu}=0$（電荷保存の整合性）や縮約 Bianchi 恒等式（ch25 系~\ref{cor:25-contracted-bianchi}）が「ゲージ対称性の帰結」として得られる．
+\end{remark}

@@ -1,0 +1,73 @@
+\section{Killing ベクトル場と等長変換}\label{sec:25-6}
+
+\begin{definition}[等長写像・Killing 場]\label{def:25-killing}
+微分同相 $F\colon(M,g)\to(N,h)$ が $F^*h=g$ を満たすとき\textbf{等長写像}という．ベクトル場 $X$ が $\mathcal L_Xg=0$ を満たすとき \textbf{Killing ベクトル場}という．
+\end{definition}
+
+\begin{proposition}[Killing 方程式]\label{prop:25-killing-eq}
+\[
+(\mathcal L_Xg)(Y,Z)=g(\nabla_YX,Z)+g(Y,\nabla_ZX),
+\]
+したがって $X$ が Killing $\Leftrightarrow$ $\nabla_iX_j+\nabla_jX_i=0$ $\Leftrightarrow$ 各点で $\nabla X$ が $g$ について反対称．また $X$ が Killing $\Leftrightarrow$ その（局所）流れ $\varphi_t$ が等長写像である．
+\end{proposition}
+\begin{proof}
+Lie 微分の Leibniz 則 $X(g(Y,Z))=(\mathcal L_Xg)(Y,Z)+g([X,Y],Z)+g(Y,[X,Z])$ と計量両立性 $X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ)$ を比べ，$[X,Y]=\nabla_XY-\nabla_YX$ を代入する．流れについて：$\frac{\dd}{\dd t}\varphi_t^*g=\varphi_t^*\mathcal L_Xg$（群法則 $\varphi_{t+h}=\varphi_h\circ\varphi_t$ と Lie 微分の定義）なので，$\mathcal L_Xg=0\Leftrightarrow\varphi_t^*g=g$．
+\end{proof}
+
+\begin{proposition}[等長写像の不変性]\label{prop:25-isometry-invariance}
+等長写像 $F\colon(M,g)\to(N,h)$ は Levi-Civita 接続を保ち（$F_*(\nabla^g_XY)=\nabla^h_{F_*X}F_*Y$），測地線を測地線に，曲率を曲率に写す．
+\end{proposition}
+\begin{proof}
+$(X,Y)\mapsto F^{-1}_*\nabla^h_{F_*X}F_*Y$ は $g$ について捩れがなく計量と両立する接続なので，定理~\ref{thm:25-levi-civita} の一意性により $\nabla^g$ に等しい．測地線と曲率は接続から定まる．
+\end{proof}
+
+\begin{proposition}[保存量]\label{prop:25-conserved}
+$X$ が Killing 場，$\gamma$ が測地線ならば $g(X,\dot\gamma)$ は $\gamma$ に沿って一定である．
+\end{proposition}
+\begin{proof}
+$\frac{\dd}{\dd t}g(X\circ\gamma,\dot\gamma)=g(\nabla_{\dot\gamma}X,\dot\gamma)+g(X,\frac{D\dot\gamma}{\dd t})=0$（反対称性と測地線方程式）．
+\end{proof}
+
+\begin{theorem}[Killing 場は Jacobi 方程式を満たす]\label{thm:25-killing-jacobi}
+$X$ が Killing 場，$\gamma$ が測地線ならば，$J(t)\defeq X(\gamma(t))$ は
+\[
+\frac{D^2J}{\dd t^2}+R(J,\dot\gamma)\dot\gamma=0
+\]
+を満たす（\textbf{Jacobi 方程式}，\S\ref{sec:25-8}）．
+\end{theorem}
+\begin{proof}
+$\gamma$ の定義域の任意のコンパクト部分区間で，十分小さい $|s|$ について $f(t,s)\defeq\varphi_s(\gamma(t))$ が定義され，$\varphi_s$ は等長なので $t\mapsto f(t,s)$ は測地線（命題~\ref{prop:25-isometry-invariance}）．$\frac{D}{\partial t}\partial_tf=0$ に $\frac{D}{\partial s}$ を施し，補題~\ref{lem:25-curvature-commutator} と補題~\ref{lem:25-symmetry} を用いると
+\[
+0=\frac{D}{\partial s}\frac{D}{\partial t}\partial_tf=\frac{D}{\partial t}\frac{D}{\partial s}\partial_tf+R(\partial_sf,\partial_tf)\partial_tf=\frac{D}{\partial t}\frac{D}{\partial t}\partial_sf+R(\partial_sf,\partial_tf)\partial_tf .
+\]
+$s=0$ で $\partial_sf=X\circ\gamma=J$．
+\end{proof}
+
+\begin{theorem}[Killing 場の剛性と次元]\label{thm:25-killing-dimension}
+$M$ を連結とする．Killing 場 $X$ が一点 $p$ で $X_p=0$, $(\nabla X)_p=0$ を満たせば $X=0$．したがって Killing 場の全体 $\mathfrak{isom}(M,g)$ は次元 $\le\frac{n(n+1)}2$ の Lie 代数である．
+\end{theorem}
+\begin{proof}
+$Z\defeq\{q\in M\st X_q=0,\ (\nabla X)_q=0\}$ は閉集合で $p\in Z$．$q\in Z$ とし，$q$ の正規近傍 $U=\exp_q(\tilde U)$ をとる．$x=\exp_q(v)\in U$ について測地線 $\gamma(t)=\exp_q(tv)$（$0\le t\le1$）に沿って $J=X\circ\gamma$ は Jacobi 方程式を満たし（定理~\ref{thm:25-killing-jacobi}），$J(0)=X_q=0$, $\frac{DJ}{\dd t}(0)=(\nabla_vX)_q=0$．Jacobi 方程式は平行な枠で書けば係数が滑らかな 2 階線形常微分方程式なので（ch11 定理~\ref{thm:11-linear-space}）$J\equiv0$，特に $X_x=0$．よって $U$ 上 $X=0$，したがって $\nabla X=0$ で $U\subset Z$．$Z$ は開かつ閉で，$M$ の連結性から $Z=M$．
+次元：$X\mapsto(X_p,(\nabla X)_p)$ は線形単射で，$(\nabla X)_p$ は $g_p$ について反対称（命題~\ref{prop:25-killing-eq}），すなわち $\mathfrak{so}(T_pM,g_p)$（次元 $\frac{n(n-1)}2$）に属する．$n+\frac{n(n-1)}2=\frac{n(n+1)}2$．Lie 代数であること：$\mathcal L_{[X,Y]}=[\mathcal L_X,\mathcal L_Y]$ がテンソル場上で成り立つ（関数とベクトル場上では定義と Jacobi 恒等式から成り立ち，両辺はテンソル積について導分で縮約と可換）ので，$\mathcal L_{[X,Y]}g=0$．
+\end{proof}
+
+\begin{example}[最大対称な空間]\label{ex:25-maximal-symmetry}
+(1) Minkowski 空間 $\R^{1,n-1}$：$P_\mu=\partial_\mu$ と $M_{\mu\nu}=x_\mu\partial_\nu-x_\nu\partial_\mu$（$x_\mu=\eta_{\mu\nu}x^\nu$）は Killing 場で，一次独立な $n+\frac{n(n-1)}2$ 個がある．定理~\ref{thm:25-killing-dimension} により Killing 場はこれらの一次結合に限り，その Lie 代数は Poincaré 代数である（ch56）．
+(2) 球面 $S^n\subset\R^{n+1}$：$\mathfrak{so}(n+1)$ の元 $A$ から定まる $X_x=Ax$ は Killing 場で（$e^{tA}$ が等長），次元 $\frac{n(n+1)}2$ で最大．
+\end{example}
+
+\subsection*{\S\ref{sec:25-6} の演習}
+
+\begin{exercise}\label{ex:25-s6-energy}
+静的な計量 $g=-V(x)^2dt^2+h_{ij}(x)dx^idx^j$ で $\partial_t$ が Killing 場であることを確かめ，時間的測地線に沿った保存量 $E=-g(\partial_t,\dot\gamma)=V^2\dot t$ が Newton 極限でエネルギーに対応することを説明せよ．
+\end{exercise}
+\begin{solution}
+成分が $t$ に依存しないので $\mathcal L_{\partial_t}g=0$．命題~\ref{prop:25-conserved}．$V^2\approx1+2\Phi$（$\Phi$ は Newton ポテンシャル），固有時のパラメータで $\dot t\approx1+\frac12|\mathbf v|^2$ とすると $E\approx1+\Phi+\frac12|\mathbf v|^2$（静止エネルギー $+$ 力学的エネルギー）．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s6-hyperbolic}
+上半平面 $\{y>0\}$, $g=\frac{dx^2+dy^2}{y^2}$ の Killing 場が $\partial_x$, $x\partial_x+y\partial_y$, $(x^2-y^2)\partial_x+2xy\partial_y$ の一次結合であることを示せ（$\mathfrak{sl}(2,\R)$ と同型）．
+\end{exercise}
+\begin{solution}
+各々の流れ（平行移動，拡大 $z\mapsto e^tz$，$z\mapsto z/(1-tz)$）は一次分数変換で $g$ を保つので Killing 場．一次独立な 3 個は最大次元 $\frac{2\cdot3}2=3$ に達する（定理~\ref{thm:25-killing-dimension}）．
+\end{solution}

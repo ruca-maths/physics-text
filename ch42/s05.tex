@@ -1,0 +1,47 @@
+\section{Newton 極限}\label{sec:42-5}
+
+Newton の重力理論では，質量密度 $\rho$ が重力ポテンシャル $\Phi$ を Poisson 方程式 $\Delta\Phi=4\pi G\rho$ で定め，質点は $\ddot{\mathbf x}=-\nabla\Phi$ に従う．これが一般相対論の弱い場・遅い運動の極限であることを示す．
+
+\begin{theorem}[Newton 極限]\label{thm:42-newton-limit}
+$\Phi\in C^\infty(\R^3)$ とし，小さな径数 $\epsilon>0$ について $\R\times\R^3$ 上の計量
+\[
+g_\epsilon=-(1+2\epsilon\Phi)\,\dd t^2+(1-2\epsilon\Phi)\,\delta_{ij}\dd x^i\dd x^j
+\]
+を考える（静的な弱い場）．
+\begin{enumerate}
+\item $g_\epsilon$ の時間的測地線で，速度 $v^i=\dd x^i/\dd t$ が $|v|^2\le C\epsilon$ を満たすものは
+\[
+\frac{\dd^2x^i}{\dd t^2}=-\epsilon\,\partial_i\Phi+O(\epsilon^2)
+\]
+を満たす（$O$ の定数は $C$ と $\Phi$ の有界な範囲の $C^1$ ノルムによる）．
+\item $g_\epsilon$ の Ricci テンソルは $R_{00}=\epsilon\Delta\Phi+O(\epsilon^2)$, $R_{0i}=0$, $R_{ij}=\epsilon\Delta\Phi\,\delta_{ij}+O(\epsilon^2)$．
+\item 塵 $T=\epsilon\rho\,\dd t^2+O(\epsilon^2)$（$\rho\in C^\infty(\R^3)$）について，Einstein 方程式（$\Lambda=0$）が $O(\epsilon)$ まで成り立つことは，Poisson 方程式 $\Delta\Phi=4\pi G\rho$ と同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$h_{00}=-2\epsilon\Phi$, $h_{ij}=-2\epsilon\Phi\delta_{ij}$, $h_{0i}=0$ とおく（$g=\eta+h$）．Christoffel 記号は $\Gamma^\rho_{\mu\nu}=\frac12\eta^{\rho\sigma}(\partial_\mu h_{\nu\sigma}+\partial_\nu h_{\mu\sigma}-\partial_\sigma h_{\mu\nu})+O(\epsilon^2)$ で，$\partial_t h=0$ から
+\begin{gather*}
+\Gamma^i_{00}=\epsilon\partial_i\Phi,\quad\Gamma^0_{0i}=\epsilon\partial_i\Phi,\quad\Gamma^0_{00}=\Gamma^i_{0j}=\Gamma^0_{ij}=0,\\
+\Gamma^k_{ij}=-\epsilon(\partial_i\Phi\delta_{jk}+\partial_j\Phi\delta_{ik}-\partial_k\Phi\delta_{ij})
+\end{gather*}
+（$O(\epsilon^2)$ を除く）．
+(1) 測地線を $t$ で径数付けると，$\ddot x^\mu+\Gamma^\mu_{\alpha\beta}\dot x^\alpha\dot x^\beta=\lambda\dot x^\mu$ の $\mu=0$ 成分（$\dot x^0=1$）から $\lambda=\Gamma^0_{\alpha\beta}\dot x^\alpha\dot x^\beta$ で，
+\[
+\frac{\dd^2x^i}{\dd t^2}=-\Gamma^i_{00}-2\Gamma^i_{0j}v^j-\Gamma^i_{jk}v^jv^k+\bigl(\Gamma^0_{00}+2\Gamma^0_{0j}v^j+\Gamma^0_{jk}v^jv^k\bigr)v^i .
+\]
+右辺は $-\epsilon\partial_i\Phi+O(\epsilon|v|^2)+O(\epsilon|v|)\cdot|v|+O(\epsilon^2)=-\epsilon\partial_i\Phi+O(\epsilon^2)$．
+(2) $R_{\mu\nu}=\partial_\rho\Gamma^\rho_{\mu\nu}-\partial_\nu\Gamma^\rho_{\rho\mu}+O(\epsilon^2)$．$\Gamma^\rho_{\rho\mu}=\partial_\mu\log\sqrt{-\det g}$ で $\sqrt{-\det g}=1-2\epsilon\Phi+O(\epsilon^2)$ なので $\Gamma^\rho_{\rho 0}=0$, $\Gamma^\rho_{\rho i}=-2\epsilon\partial_i\Phi+O(\epsilon^2)$．よって $R_{00}=\partial_i\Gamma^i_{00}=\epsilon\Delta\Phi$，$R_{0i}=\partial_\rho\Gamma^\rho_{0i}-\partial_i\Gamma^\rho_{\rho0}=\partial_0\Gamma^0_{0i}=0$，
+\[
+R_{ij}=\partial_k\Gamma^k_{ij}-\partial_j\Gamma^\rho_{\rho i}=-\epsilon(2\partial_i\partial_j\Phi-\Delta\Phi\delta_{ij})+2\epsilon\partial_i\partial_j\Phi=\epsilon\Delta\Phi\,\delta_{ij}
+\]
+（いずれも $O(\epsilon^2)$ を除く）．
+(3) $T=-\epsilon\rho+O(\epsilon^2)$ なので，トレースを反転した形（命題~\ref{prop:42-trace-reversed}）の右辺は $8\pi G(T_{\mu\nu}-\frac12Tg_{\mu\nu})$：$00$ 成分 $8\pi G(\epsilon\rho-\frac12\epsilon\rho)=4\pi G\epsilon\rho$，$ij$ 成分 $8\pi G\cdot\frac12\epsilon\rho\delta_{ij}=4\pi G\epsilon\rho\delta_{ij}$，$0i$ 成分 $0$（いずれも $O(\epsilon^2)$ を除く）．(2) と比較すると，すべての成分が $\Delta\Phi=4\pi G\rho$ と同値である．
+\end{proof}
+
+\begin{remark}[Newton--Cartan 理論との比較]
+ch32 \S\ref{sec:32-7} の Newton--Cartan 時空は，Galilei 構造をもつ 4 次元多様体上の捩れのない接続 $\nabla$ で，Newton の重力を接続の曲率として表す（$R_{00}=4\pi G\rho$ に相当する方程式）．Newton--Cartan 理論は一般相対論の $c\to\infty$ 極限として，光円錐が空間的超平面に退化する極限で得られる（Ehlers の極限，\RLabel{引用}\cite{R08}）．定理~\ref{thm:42-newton-limit} はその最も簡単な形である．
+\end{remark}
+
+\begin{remark}[重力赤方偏移]
+静的な計量で，静止した観測者（$x^i$ 一定）の固有時間は $\dd\tau=\sqrt{1+2\epsilon\Phi}\,\dd t$．$\partial_t$ は Killing ベクトル場なので，光の振動数の比は $\frac{\nu_2}{\nu_1}=\sqrt{\frac{1+2\epsilon\Phi(x_1)}{1+2\epsilon\Phi(x_2)}}\approx1+\epsilon(\Phi(x_1)-\Phi(x_2))$：ポテンシャルの低い所から出た光は高い所で赤方偏移する（Pound--Rebka の実験，GPS の補正）．
+\end{remark}

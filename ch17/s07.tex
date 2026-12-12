@@ -1,0 +1,45 @@
+\section{ベクトル場・流れ・Lie 微分・Lie 括弧}\label{sec:17-7}
+
+\begin{theorem}[流れ]\label{thm:17-flow}$X\in\mathfrak X(M)$ に対し，開集合 $\mathcal D\subset\R\times M$（$\{0\}\times M\subset\mathcal D$）と滑らかな写像 $\varphi\colon\mathcal D\to M$ で，各 $p$ について $t\mapsto\varphi_t(p)$ が $X$ の\textbf{最大積分曲線}（$\frac{\dd}{\dd t}\varphi_t(p)=X_{\varphi_t(p)}$, $\varphi_0(p)=p$，定義域 $\{t\mid(t,p)\in\mathcal D\}$ は最大）となり，$\varphi_t\circ\varphi_s=\varphi_{t+s}$（定義される範囲で）を満たすものがただ一つ存在する．$X$ の台がコンパクト（特に $M$ がコンパクト）ならば $\mathcal D=\R\times M$（\textbf{完備}）で，$\{\varphi_t\}$ は微分同相の一径数群である．
+\end{theorem}
+\begin{proof}
+チャートの中では，積分曲線は常微分方程式 $\dot x=X(x)$ の解なので，ch11 の定理~\ref{thm:11-maximal}, \ref{thm:11-smooth-dependence}, \ref{thm:11-flow} により局所的な存在・一意性・滑らかな依存性・群法則が従う．二つの積分曲線が一致する時刻の集合は，局所一意性により開，Hausdorff 性により閉なので，区間全体で一致する．これより最大積分曲線が一意に定まり，$\mathcal D$ の開性と $\varphi$ の滑らかさは局所的な性質から従う．
+完備性：$X$ の台 $K$ の外では積分曲線は定数．コンパクト性により $\varepsilon>0$ で $(-\varepsilon,\varepsilon)\times M\subset\mathcal D$ となるものがある（$K$ を有限個の $(-\varepsilon_i,\varepsilon_i)\times W_i\subset\mathcal D$ で覆う）．最大積分曲線の定義域の上端 $T_+$ が有限ならば，$s=T_+-\varepsilon/2$ での点から時間 $\varepsilon$ だけ延長でき，最大性に反する．
+\end{proof}
+
+\begin{definition}
+$X,Y\in\mathfrak X(M)$ の \textbf{Lie 括弧}を $[X,Y]f=X(Yf)-Y(Xf)$ で定める．これは導分なので（Leibniz 則の二次の項が打ち消し合う）ベクトル場であり，座標では $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$（Einstein の規約）．$[\cdot,\cdot]$ は双線形・反対称で Jacobi 恒等式を満たし（$\mathfrak X(M)$ は Lie 環，ch22），微分同相 $F$ について $F_*[X,Y]=[F_*X,F_*Y]$（$(F_*X)_{F(p)}=dF_p(X_p)$）．
+$X$ の流れを $\varphi_t$ とし，$Y$ の \textbf{Lie 微分}を $(\mathcal L_XY)_p=\frac{\dd}{\dd t}\big|_{t=0}d(\varphi_{-t})_{\varphi_t(p)}Y_{\varphi_t(p)}$ で定める．
+\end{definition}
+
+\begin{theorem}\label{thm:17-lie-derivative}(1) $\mathcal L_XY=[X,Y]$．
+(2) $\frac{\dd}{\dd t}\bigl((\varphi_{-t})_*Y\bigr)=(\varphi_{-t})_*[X,Y]$．
+(3) $X,Y$ が完備ならば，$[X,Y]=0$ $\Leftrightarrow$ $(\varphi_t)_*Y=Y$（$\forall t$）$\Leftrightarrow$ $X,Y$ の流れ $\varphi_t,\psi_s$ が可換：$\varphi_t\circ\psi_s=\psi_s\circ\varphi_t$．
+\end{theorem}
+\begin{proof}
+(1) $f(\varphi_t(p))-f(p)=t\,g(t,p)$, $g(t,p)=\int_0^1(Xf)(\varphi_{st}(p))\dd s$（滑らか，$g(0,\cdot)=Xf$）．$\bigl(d\varphi_{-t}Y_{\varphi_t(p)}\bigr)f=Y_{\varphi_t(p)}(f\circ\varphi_{-t})=(Yf)(\varphi_t(p))-t\,(Yg_{-t})(\varphi_t(p))$ なので，$t$ で微分して $t=0$ とすると $X(Yf)(p)-(Yg_0)(p)=[X,Y]f(p)$．
+(2) 群法則から $d\varphi_{-t-s}Y_{\varphi_{t+s}(p)}=d\varphi_{-t}\bigl(d\varphi_{-s}Y_{\varphi_s(\varphi_t(p))}\bigr)$ で，$s$ について微分し (1) を使う．
+(3) (2) から $[X,Y]=0\Rightarrow(\varphi_t)_*Y=Y$．このとき $s\mapsto\varphi_t(\psi_s(q))$ は $(\varphi_t)_*Y=Y$ の積分曲線なので，一意性から $\varphi_t\circ\psi_s=\psi_s\circ\varphi_t$．逆に流れが可換ならば $(\varphi_t)_*Y=Y$（$s$ で微分）で，(1) から $[X,Y]=0$．
+\end{proof}
+
+
+\begin{proposition}[Lie 括弧の代数的性質]\label{prop:17-bracket-props}
+$X,Y,Z\in\mathfrak X(M)$, $f,g\in C^\infty(M)$ について
+\begin{gather*}
+[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0,\\
+[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X,\\
+F_*[X,Y]=[F_*X,F_*Y]\quad(F\text{ は微分同相}).
+\end{gather*}
+\end{proposition}
+\begin{proof}
+関数 $h$ に作用させて展開する．Jacobi 恒等式は $[X,[Y,Z]]h=XYZh-XZYh-YZXh+ZYXh$ の巡回和で $12$ 項が打ち消し合う．第 2 式は $fX(gYh)-gY(fXh)=fg(XY-YX)h+f(Xg)Yh-g(Yf)Xh$．第 3 式は $(F_*X)h=X(h\circ F)\circ F^{-1}$ を二度用いる．
+\end{proof}
+
+\subsection*{\S\ref{sec:17-7} の演習}
+
+\begin{exercise}\label{ex:17-s7-rotation}
+$\R^3$ の回転のベクトル場 $L_1=x^2\partial_3-x^3\partial_2$ と巡回置換で定まる $L_2,L_3$ について $[L_1,L_2]=-L_3$ を示し，それらの流れを求めよ．
+\end{exercise}
+\begin{solution}
+座標の公式 $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$ で計算すると $[L_1,L_2]=x^2\partial_1-x^1\partial_2=-L_3$．$L_1$ の流れは $x^1$ 軸のまわりの角度 $t$ の回転（$\dot x^2=-x^3$, $\dot x^3=x^2$）．
+\end{solution}

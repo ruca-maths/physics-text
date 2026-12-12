@@ -1,0 +1,40 @@
+\section{関手と自然変換}\label{sec:06-1}
+
+\begin{definition}[関手・自然変換]
+\textbf{関手} $F\colon\mathcal C\to\mathcal D$ は対象と射の対応で $F(g\circ f)=F(g)\circ F(f)$, $F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たすもの（\textbf{共変}）．$\mathcal C^\op\to\mathcal D$ の関手を $\mathcal C$ から $\mathcal D$ への\textbf{反変関手}という．
+関手 $F,G\colon\mathcal C\to\mathcal D$ の間の\textbf{自然変換} $\alpha\colon F\Rightarrow G$ は射の族 $\alpha_A\colon F(A)\to G(A)$ で，任意の $f\colon A\to B$ について $G(f)\circ\alpha_A=\alpha_B\circ F(f)$（\textbf{自然性}）を満たすもの．
+\[
+\begin{tikzcd}
+F(A)\arrow[r,"\alpha_A"]\arrow[d,"F(f)"'] & G(A)\arrow[d,"G(f)"]\\
+F(B)\arrow[r,"\alpha_B"'] & G(B)
+\end{tikzcd}
+\]
+各成分が同型な自然変換を\textbf{自然同型}という．$\mathcal C$ が小さいとき，関手 $\mathcal C\to\mathcal D$ と自然変換は\textbf{関手圏} $[\mathcal C,\mathcal D]$ をなす．
+\end{definition}
+
+\begin{definition}[忠実・充満・圏同値]
+$F$ が\textbf{忠実}（\textbf{充満}）であるとは，各 $\mathcal C(A,B)\to\mathcal D(FA,FB)$ が単射（全射）であることをいう．\textbf{本質的全射}とは，任意の $D$ に対し $FA\cong D$ となる $A$ が存在することをいう．
+$F\colon\mathcal C\to\mathcal D$ が\textbf{圏同値}であるとは，$G\colon\mathcal D\to\mathcal C$ と自然同型 $GF\cong\mathrm{Id}_{\mathcal C}$, $FG\cong\mathrm{Id}_{\mathcal D}$ が存在することをいう．
+\end{definition}
+
+\begin{example}[二重双対]\label{ex:06-double-dual}
+有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ において，$\mathrm{ev}_V\colon V\to V^{**}$, $v\mapsto(\varphi\mapsto\varphi(v))$ は恒等関手から二重双対関手への自然同型である（ch02 \S\ref{sec:02-2}）．一方，$V\cong V^*$ は基底の選択に依存し，自然変換にはならない（$V\mapsto V^*$ は反変なので，そもそも同じ型の関手でない）．「自然な」という日常語の数学的意味がここにある．
+\end{example}
+
+\begin{theorem}[圏同値の判定]\label{thm:06-equivalence}関手 $F\colon\mathcal C\to\mathcal D$ が圏同値であるための必要十分条件は，$F$ が充満・忠実・本質的全射であることである（十分性の証明に選択公理を用いる）．
+\end{theorem}
+\begin{proof}
+（必要性）$GF\cong\mathrm{Id}$ による $\eta_A\colon A\to GFA$ を用いると，$f\mapsto F(f)$ の左逆が $g\mapsto\eta_B^{-1}\circ G(g)\circ\eta_A$ で与えられ，$F$ は忠実．対称に $G$ も忠実．$g\colon FA\to FB$ に対し $f\defeq\eta_B^{-1}G(g)\eta_A$ とおくと，自然性から $GF(f)=\eta_Bf\eta_A^{-1}=G(g)$，$G$ の忠実性から $F(f)=g$ で充満．本質的全射は $FGD\cong D$ から．
+（十分性）各 $D$ について $\varepsilon_D\colon FA_D\xrightarrow{\cong}D$ となる $A_D$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ はクラスでありうるが，規約により宇宙 $\mathcal U'\ni\mathcal U$ の中の集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)$ を，$F(G(g))=\varepsilon_{D'}^{-1}g\varepsilon_D$ となる唯一の射（充満忠実性）と定める．一意性から $G$ は関手，$\varepsilon\colon FG\Rightarrow\mathrm{Id}$ は自然同型．$\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めれば，充満忠実関手は同型を反映するので $\eta_A$ は同型で，自然性も $F$ の忠実性から従う．
+\end{proof}
+
+\begin{example}[関手の例]\label{ex:06-functors}
+(1) 忘却関手 $\cat{Grp}\to\cat{Set}$．(2) 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}^\op\to\cat{Vect}$．(3) 基本群 $\pi_1$（ch20）．(4) $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$．(5) 群 $G$（一対象の圏）から $\cat{Vect}$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（ch23）である．
+\end{example}
+
+\begin{proposition}[自然変換の合成]\label{prop:06-whisker}
+自然変換 $\alpha\colon F\Rightarrow G$, $\beta\colon G\Rightarrow H$（$\mathcal C\to\mathcal D$）の\textbf{垂直合成} $(\beta\cdot\alpha)_A=\beta_A\circ\alpha_A$ は自然変換である．関手 $K\colon\mathcal D\to\mathcal E$, $L\colon\mathcal B\to\mathcal C$ について $(K\alpha)_A=K(\alpha_A)$, $(\alpha L)_B=\alpha_{LB}$ も自然変換である．
+\end{proposition}
+\begin{proof}
+$H(f)\beta_A\alpha_A=\beta_BG(f)\alpha_A=\beta_B\alpha_BF(f)$．他も自然性の四角形に $K$ を施すか，$L(f)$ に適用する．
+\end{proof}

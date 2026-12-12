@@ -1,0 +1,125 @@
+\section{Riemann 計量の場合：距離と Hopf--Rinow の定理}\label{sec:25-9}
+
+本節では $(M,g)$ は\emph{連結な Riemann 多様体}とし，$|v|\defeq\sqrt{g(v,v)}$ と書く．
+
+\subsection{距離関数}
+
+\begin{definition}[長さと距離]
+区分的に滑らかな曲線 $c\colon[a,b]\to M$ の長さを $L(c)\defeq\int_a^b|\dot c|\,\dd t$ とし，
+\[
+d(p,q)\defeq\inf\{L(c)\st c\text{ は }p\text{ から }q\text{ への区分的に滑らかな曲線}\}
+\]
+とする（$M$ は連結なので，そのような曲線は存在する：同じ点と区分的に滑らかな曲線で結べる点の集合は開かつ閉）．
+\end{definition}
+
+$\varepsilon>0$ について $B_\varepsilon(0)\subset T_pM$ が $\mathcal E$ に含まれ $\exp_p\colon B_\varepsilon(0)\to\exp_p(B_\varepsilon(0))$ が微分同相のとき，$\exp_p(B_\varepsilon(0))$ を\textbf{正規球}という（命題~\ref{prop:25-dexp} により十分小さい $\varepsilon$ について存在する）．
+
+\begin{theorem}[測地線の局所最短性]\label{thm:25-local-minimizing}
+$B=\exp_p(B_\varepsilon(0))$ を正規球，$v\in B_\varepsilon(0)$, $q=\exp_p(v)$ とする．$p$ から $q$ への任意の区分的に滑らかな曲線 $c$ について $L(c)\ge|v|$ であり，等号は $c$ が動径測地線 $t\mapsto\exp_p(tv)$ の単調な再パラメータ付けのときに限る．特に $d(p,q)=|v|$．
+\end{theorem}
+\begin{proof}
+$B\setminus\{p\}$ 上で $r(x)\defeq|\exp_p^{-1}(x)|$ は滑らかである．$x=\exp_p(u)$, $u\ne0$ とし，$\partial_r|_x\defeq(d\exp_p)_u(u/|u|)$ とおく．$T_xM=\R\partial_r\oplus(d\exp_p)_u(u^\perp)$（$(d\exp_p)_u$ は同型）で，Gauss の補題（定理~\ref{thm:25-gauss-lemma}）により $|\partial_r|=1$, $\partial_r\perp(d\exp_p)_u(u^\perp)$．また $r$ は $(d\exp_p)_u(u^\perp)$ 方向に定数（球面 $|u|=$ 一定の像に接する）で $dr(\partial_r)=1$．よって $w\in T_xM$ を $w=a\partial_r+w^\perp$ と分解すると
+\[
+|w|^2=a^2+|w^\perp|^2\ge a^2=\bigl(dr(w)\bigr)^2 .
+\]
+$c\colon[0,1]\to M$ が $B$ に含まれるとき，$t_0$ を $c(t)=p$ となる最後の時刻とすると
+\[
+L(c)\ge\int_{t_0}^1|\dot c|\,\dd t\ge\int_{t_0}^1\frac{\dd}{\dd t}r(c(t))\,\dd t=r(q)-0=|v|
+\]
+（$r(c(t))\to0$ ($t\downarrow t_0$)）．$c$ が $B$ から出るならば，$|v|<\delta<\varepsilon$ となる $\delta$ について $c$ は $r=\delta$ の球面に達するので，同じ評価で $L(c)\ge\delta>|v|$．
+等号のときは $[0,t_0]$ で $c\equiv p$，$(t_0,1]$ で $\dot c^\perp=0$ かつ $\frac{\dd}{\dd t}r(c(t))=|\dot c|\ge0$，すなわち $\dot c$ は $\partial_r$ の非負倍で，$c$ は $\exp_p^{-1}$ で見て一つの動径上を単調に進む．
+\end{proof}
+
+\begin{corollary}\label{cor:25-metric}
+$d$ は $M$ 上の距離関数であり，$M$ の多様体としての位相を誘導する．十分小さい $\delta$ について距離球 $B_d(p,\delta)$ は正規球 $\exp_p(B_\delta(0))$ に等しい．
+\end{corollary}
+\begin{proof}
+対称性と三角不等式は定義から（曲線を逆にたどる・つなぐ）．$p\ne q$ ならば $q\notin\exp_p(\bar B_\delta(0))$ となる $\delta<\varepsilon$ をとると定理~\ref{thm:25-local-minimizing} の証明から $d(p,q)\ge\delta>0$．距離球と正規球の一致も同定理から．正規球は $p$ の開近傍の基本系をなすので，二つの位相は一致する．
+\end{proof}
+
+\begin{definition}
+曲線 $c$ が $L(c)=d(c(a),c(b))$ を満たすとき\textbf{最短}という．
+\end{definition}
+
+\begin{lemma}[最短曲線は測地線]\label{lem:25-minimizing-geodesic}
+弧長に比例するパラメータをもつ区分的に滑らかな最短曲線は（滑らかな）測地線である．
+\end{lemma}
+\begin{proof}
+最短曲線の部分弧も最短である（そうでなければ部分弧を短い曲線に替えて全体を短くできる）．各 $t_1$ について，$c(t_1)$ を中心とする正規球（半径 $\varepsilon$）をとり，$c([t_1,t_2])$ がその中にある $t_2>t_1$ をとると，$c|_{[t_1,t_2]}$ は最短なので定理~\ref{thm:25-local-minimizing} により動径測地線の単調な再パラメータ付けで，弧長に比例するパラメータなので測地線そのものである．$t_1<t_1'$ を分点の少し手前にとれば分点の両側を含む区間でも測地線であり，$c$ は全体で滑らかな測地線である．
+\end{proof}
+
+\subsection{Hopf--Rinow の定理}
+
+\begin{lemma}[一様な正規球]\label{lem:25-uniform}
+各 $p\in M$ に近傍 $W$ と $\delta>0$ があって，すべての $x\in W$ について $\{v\in T_xM\st|v|<\delta\}\subset\mathcal E$．
+\end{lemma}
+\begin{proof}
+$\mathcal E$ は零切断を含む開集合（定理~\ref{thm:25-geodesic-existence}）で，$(x,v)\mapsto|v|$ は連続なので，$0_p$ の近傍として $\{(x,v)\st x\in W,\ |v|<\delta\}\subset\mathcal E$ がとれる（局所自明化で積近傍をとる）．
+\end{proof}
+
+\begin{lemma}\label{lem:25-hr-key}
+ある $p$ について $\exp_p$ が $T_pM$ 全体で定義されるならば，任意の $q\in M$ に対し，$p$ から $q$ への最短測地線が存在する．
+\end{lemma}
+\begin{proof}
+$r\defeq d(p,q)>0$ とし，正規球 $\exp_p(B_\varepsilon(0))$ と $0<\delta<\min(\varepsilon,r)$ をとる．球面 $S_\delta=\exp_p(\{|u|=\delta\})$ はコンパクトなので $d(\cdot,q)$ の最小点 $x_0=\exp_p(\delta u_0)$（$|u_0|=1$）がある．$p$ から $q$ への任意の曲線は $S_\delta$ を通るので（$d(p,\cdot)$ の連続性と中間値の定理），定理~\ref{thm:25-local-minimizing} から
+\[
+r=\delta+d(x_0,q).
+\]
+$\gamma(t)\defeq\exp_p(tu_0)$（全 $t\ge0$ で定義される）について $A\defeq\{t\in[0,r]\st d(\gamma(t),q)=r-t\}$ を考える．$\delta\in A$ で，$A$ は閉集合（連続性）．$t_0\defeq\max A$ とし，$t_0<r$ と仮定する．$\gamma(t_0)$ を中心とする正規球と半径 $\delta'<r-t_0$ をとり，上と同様に $S'_{\delta'}$ 上の $d(\cdot,q)$ の最小点 $x_1$ について $r-t_0=d(\gamma(t_0),q)=\delta'+d(x_1,q)$．すると
+\[
+d(p,x_1)\ge d(p,q)-d(x_1,q)=t_0+\delta' ,
+\]
+一方 $\gamma|_{[0,t_0]}$（長さ $t_0$）と $\gamma(t_0)$ から $x_1$ への動径測地線（長さ $\delta'$）をつないだ曲線の長さは $t_0+\delta'$ なので，この曲線は最短である．補題~\ref{lem:25-minimizing-geodesic} によりこれは滑らかな測地線で，$\gamma$ と $t_0$ で速度が一致するので $\gamma$ の延長，すなわち $x_1=\gamma(t_0+\delta')$．よって $d(\gamma(t_0+\delta'),q)=r-t_0-\delta'$ で $t_0+\delta'\in A$，$t_0$ の最大性に反する．したがって $r\in A$，$\gamma(r)=q$ で，$\gamma|_{[0,r]}$ は長さ $r$ の最短測地線．
+\end{proof}
+
+\begin{theorem}[Hopf--Rinow]\label{thm:25-hopf-rinow}
+連結な Riemann 多様体 $(M,g)$ について次は同値である．
+\begin{enumerate}
+\item $(M,d)$ は完備な距離空間である．
+\item $M$ の有界閉集合はコンパクトである．
+\item $M$ は\textbf{測地的に完備}である：$\mathcal E=TM$．
+\item ある $p\in M$ について $\exp_p$ は $T_pM$ 全体で定義される．
+\end{enumerate}
+これらが成り立てば，任意の 2 点は最短測地線で結ばれる．
+\end{theorem}
+\begin{proof}
+(3)$\Rightarrow$(4) は自明．
+(4)$\Rightarrow$(2)：補題~\ref{lem:25-hr-key} により，$q$ は $p$ からの長さ $d(p,q)$ の測地線で到達されるので $\bar B_d(p,R)=\exp_p(\{|v|\le R\})$．右辺はコンパクト集合の連続像でコンパクト．有界閉集合はある $\bar B_d(p,R)$ の閉部分集合なのでコンパクト．
+(2)$\Rightarrow$(1)：Cauchy 列は有界なので，コンパクトな閉球に含まれ，収束する部分列をもち，Cauchy 列なので全体が収束する．
+(1)$\Rightarrow$(3)：$\gamma$ を単位速さの測地線，その最大定義域を $(\alpha,\beta)$ とし，$\beta<\infty$ と仮定する．$t_k\uparrow\beta$ について $d(\gamma(t_k),\gamma(t_l))\le|t_k-t_l|$ なので $\gamma(t_k)$ は Cauchy 列で，ある $q$ に収束する．$q$ について補題~\ref{lem:25-uniform} の $W,\delta$ をとり，$\gamma(t_k)\in W$ かつ $\beta-t_k<\delta$ となる $k$ を選ぶ．$\gamma(t_k)$ から速度 $\dot\gamma(t_k)$ で出る測地線は時間 $\delta$ まで定義されるので，一意性により $\gamma$ は $t_k+\delta>\beta$ まで延長され，最大性に反する．$\alpha$ についても同様．
+最後の主張は (4) と補題~\ref{lem:25-hr-key}．
+\end{proof}
+
+\begin{corollary}\label{cor:25-compact-complete}
+コンパクトな Riemann 多様体は完備で，任意の 2 点は最短測地線で結ばれる．
+\end{corollary}
+
+\begin{theorem}[Bonnet--Myers]\label{thm:25-bonnet-myers}
+$(M,g)$ を完備な連結 Riemann 多様体（$n\ge2$）とし，ある $k>0$ について $\operatorname{Ric}(v,v)\ge(n-1)k|v|^2$（$\forall v$）とする．このとき $M$ の直径は $\pi/\sqrt k$ 以下であり，$M$ はコンパクトである．
+\end{theorem}
+\begin{proof}
+$p,q\in M$ を最短な単位速さの測地線 $\gamma\colon[0,L]\to M$（$L=d(p,q)$）で結ぶ（定理~\ref{thm:25-hopf-rinow}）．$L>\pi/\sqrt k$ と仮定する．
+\emph{$\gamma$ はエネルギーも最小化する.} 区間 $[0,L]$ 上の区分的に滑らかな曲線 $c$ で $p$ から $q$ へのものについて，Cauchy--Schwarz により $L(c)^2\le L\int_0^L|\dot c|^2=2LE(c)$ なので $E(c)\ge\frac{L(c)^2}{2L}\ge\frac{L^2}{2L}=E(\gamma)$．よって任意の固有変分について $\frac{\dd^2}{\dd s^2}E\ge0$．
+$\dot\gamma(0)$ に直交する正規直交ベクトル $e_1,\dots,e_{n-1}$ を平行移動して $E_i(t)$ とし，$V_i(t)\defeq\sin(\pi t/L)E_i(t)$ とおく．$V_i$ は端点で $0$ なので固有変分 $\exp_{\gamma(t)}(sV_i(t))$ の変分場であり，第二変分公式（定理~\ref{thm:25-second-variation}）から
+\begin{align*}
+\sum_{i=1}^{n-1}\frac{\dd^2E}{\dd s^2}&=\int_0^L\Bigl((n-1)\frac{\pi^2}{L^2}\cos^2\frac{\pi t}L-\sin^2\frac{\pi t}L\operatorname{Ric}(\dot\gamma,\dot\gamma)\Bigr)\dd t\\
+&\le(n-1)\int_0^L\Bigl(\frac{\pi^2}{L^2}\cos^2\frac{\pi t}L-k\sin^2\frac{\pi t}L\Bigr)\dd t
+\end{align*}
+（$\sum_iR(E_i,\dot\gamma,\dot\gamma,E_i)=\operatorname{Ric}(\dot\gamma,\dot\gamma)$，$\dot\gamma$ 自身の項は $0$）．右辺は $(n-1)\frac L2\bigl(\frac{\pi^2}{L^2}-k\bigr)<0$ で，いずれかの $i$ で $\frac{\dd^2E}{\dd s^2}<0$ となり矛盾．よって $d(p,q)\le\pi/\sqrt k$．$M$ は有界閉集合なので Hopf--Rinow の定理によりコンパクト．
+\end{proof}
+
+\subsection*{\S\ref{sec:25-9} の演習}
+
+\begin{exercise}\label{ex:25-s9-incomplete}
+$M=\R^2\setminus\{0\}$（Euclid 計量）は Hopf--Rinow の定理の (1)--(4) のいずれも満たさないことを確かめ，$(1,0)$ と $(-1,0)$ を結ぶ最短曲線が存在しないことを示せ．
+\end{exercise}
+\begin{solution}
+$(1/k,0)$ は収束しない Cauchy 列．$d((1,0),(-1,0))=2$ だが，長さ $2$ の曲線は線分（Euclid 平面の定理~\ref{thm:25-local-minimizing}）で原点を通る．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s9-sphere-diameter}
+単位球面 $S^n$ で Bonnet--Myers の評価が等号で成り立つことを確かめよ．
+\end{exercise}
+\begin{solution}
+$\operatorname{Ric}=(n-1)g$（例~\ref{ex:25-space-forms}, 命題~\ref{prop:25-constant-curvature}）で $k=1$，直径は対蹠点間の距離 $\pi$．
+\end{solution}

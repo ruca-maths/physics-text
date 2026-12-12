@@ -1,0 +1,58 @@
+\section{射影分解・入射分解と導来関手}\label{sec:19-4}
+
+\begin{definition}
+加群 $P$ が\textbf{射影的}とは $\operatorname{Hom}(P,-)$ が完全であること（全射 $M\to N$ に沿って $P\to N$ が持ち上がること），$I$ が\textbf{入射的}とは $\operatorname{Hom}(-,I)$ が完全であることをいう．完全列 $\cdots\to P_1\to P_0\to M\to0$（$P_i$ 射影的）を $M$ の\textbf{射影分解}，$0\to M\to I^0\to I^1\to\cdots$（$I^i$ 入射的）を\textbf{入射分解}という．
+\end{definition}
+
+\begin{proposition}\label{prop:19-enough}(1) 自由加群は射影的であり，任意の加群は射影分解をもつ．
+(2) 任意の $R$-加群は入射分解をもつ．
+\end{proposition}
+\begin{proof}
+(1) 基底の像を選べば持ち上がる．$M$ の生成系で張られる自由加群 $F_0\to M$ をとり，核について繰り返す．
+(2) \emph{Baer の判定法}：$I$ が入射的 $\Leftrightarrow$ 左イデアル $J\subset R$ からの任意の射 $J\to I$ が $R\to I$ に延びる．（$N\subset M$ と $\phi\colon N\to I$ について，延長の極大なもの $(N',\phi')$ を Zorn の補題でとり，$m\notin N'$ ならば $J=\{r\mid rm\in N'\}$ 上の $r\mapsto\phi'(rm)$ を $R$ に延ばして $N'+Rm$ に延長でき，矛盾．）$\Z$-加群では，$\Q/\Z$ や $\Q$ のように可除（$nI=I$, $n\ne0$）なものは Baer の判定法により入射的．任意のアーベル群 $A$ は可除群に埋め込める（$\bigoplus\Z\twoheadrightarrow A$ の核を $K$ として $A\cong\bigoplus\Z/K\subset\bigoplus\Q/K$）．$R$-加群 $M$ について，$M\subset I$（$I$ は可除なアーベル群）をとると，$\operatorname{Hom}_\Z(R,I)$（$(r\phi)(s)=\phi(sr)$）は随伴 $\operatorname{Hom}_R(N,\operatorname{Hom}_\Z(R,I))\cong\operatorname{Hom}_\Z(N,I)$ により入射的 $R$-加群で，$m\mapsto(r\mapsto rm)$ は単射 $M\to\operatorname{Hom}_\Z(R,I)$．余核について繰り返す．
+\end{proof}
+
+\begin{theorem}[比較定理]\label{thm:19-comparison}$P_\bullet\to M$ を射影分解（の拡大複体），$Q_\bullet\to N$ を完全な複体（$Q_i$ は任意）とする．任意の $f\colon M\to N$ は鎖写像 $f_\bullet\colon P_\bullet\to Q_\bullet$ に持ち上がり，持ち上げはホモトピーを除いて一意である．
+\end{theorem}
+\begin{proof}
+$P_0\to M\to N$ を全射 $Q_0\to N$ に沿って持ち上げて $f_0$ を得る．$f_{n-1},f_n$ まで構成されたとき，$f_nd$ の像は $\ker(Q_n\to Q_{n-1})=\operatorname{Im}(Q_{n+1}\to Q_n)$ に入るので，$P_{n+1}$ の射影性から $f_{n+1}$ を得る．一意性：二つの持ち上げの差 $g$ は $M$ 上 $0$ に持ち上がるので，同じ帰納法で $g=dh+hd$ となる $h$ を構成できる（$g_0$ の像は $\ker(Q_0\to N)=\operatorname{Im}d$，$P_0$ の射影性で $h_0$，以下同様）．
+\end{proof}
+
+\begin{definition}[導来関手]
+右完全な加法関手 $F$，左完全な加法関手 $G$ について
+\[
+L_nF(M)\defeq H_n\bigl(F(P_\bullet)\bigr),\qquad R^nG(M)\defeq H^n\bigl(G(I^\bullet)\bigr)
+\]
+（$P_\bullet\to M$ は射影分解，$M\to I^\bullet$ は入射分解）と定める．特に $\operatorname{Tor}_n^R(M,N)=L_n(-\otimes_RN)(M)$, $\operatorname{Ext}^n_R(M,N)=R^n\operatorname{Hom}_R(M,-)(N)$．
+\end{definition}
+
+\begin{theorem}[導来関手の基本性質]\label{thm:19-derived}(1) $L_nF(M)$ は分解の選び方によらず（標準的な同型を除いて）定まり，$M$ について関手的である．$L_0F=F$．
+(2) 短完全列 $0\to M'\to M\to M''\to0$ は長完全列 $\cdots\to L_nF(M')\to L_nF(M)\to L_nF(M'')\to L_{n-1}F(M')\to\cdots\to F(M'')\to0$ を誘導する．
+(3) $M$ が射影的ならば $L_nF(M)=0$（$n\ge1$）．
+入射分解による右導来関手についても双対的に同じことが成り立つ．
+\end{theorem}
+\begin{proof}
+(1) 二つの射影分解の間には比較定理により互いに逆なホモトピー同値があり，$F$（加法関手）はホモトピーを保つので，命題~\ref{prop:19-homotopy} により $F(P_\bullet)$ と $F(P'_\bullet)$ のホモロジーは標準的に同型．$L_0F(M)=\operatorname{Coker}(F(P_1)\to F(P_0))=F(M)$（右完全性）．
+(2)（\emph{馬蹄形補題}）$M',M''$ の射影分解 $P',P''$ から，$P_n=P'_n\oplus P''_n$ に微分を（$P''_n$ の射影性で持ち上げを順に選んで）入れた $M$ の射影分解で，$0\to P'\to P\to P''\to0$ が各次数で分裂する完全列となるものが作れる．分裂するので $F$ を施しても短完全列で，定理~\ref{thm:19-long-exact} を適用する．
+(3) $0\to M\to M\to0$ を分解にとる．
+\end{proof}
+
+\begin{example}\label{ex:19-tor-ext}
+$\Z$-加群について，$0\to\Z\xrightarrow{n}\Z\to\Z/n\to0$ を分解にとると
+$\operatorname{Tor}_1^\Z(\Z/n,A)=\{a\in A\mid na=0\}$, $\operatorname{Ext}^1_\Z(\Z/n,A)=A/nA$，$n\ge2$ 次はすべて $0$．$\operatorname{Ext}^1$ は拡大 $0\to A\to E\to\Z/n\to0$ の同値類を分類する（演習）．これらは位相空間のホモロジーとコホモロジーの普遍係数定理（ch20）に現れる．\end{example}
+
+\begin{theorem}[Koszul 複体]\label{thm:19-koszul}可換環 $R$ の元 $f_1,\dots,f_n$ が\textbf{正則列}（各 $f_k$ が $R/(f_1,\dots,f_{k-1})$ の零因子でない）ならば，\textbf{Koszul 複体} $K_\bullet=\Lambda^\bullet R^n$, $d(e_{i_1}\wedge\cdots\wedge e_{i_k})=\sum_j(-1)^{j-1}f_{i_j}e_{i_1}\wedge\cdots\widehat{e_{i_j}}\cdots\wedge e_{i_k}$ は $R/(f_1,\dots,f_n)$ の自由分解である：$H_0(K)=R/(f)$, $H_k(K)=0$（$k\ge1$）．
+\end{theorem}
+\begin{proof}
+$d^2=0$ は直接計算．$n$ についての帰納法．$K(f_1,\dots,f_n)$ は $K'=K(f_1,\dots,f_{n-1})$ の二つのコピーからなり，短完全列 $0\to K'\to K\to K'[-1]\to0$（$e_n$ を含まない項と含む項）がある．長完全列の連結準同型は $f_n$ 倍で，帰納法の仮定（$H_k(K')=0$, $k\ge1$）から $H_k(K)=0$（$k\ge2$），$H_1(K)=\ker(f_n\colon R/(f')\to R/(f'))=0$（正則性），$H_0(K)=\operatorname{Coker}(f_n)=R/(f)$．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:19-4} の演習}
+
+\begin{exercise}\label{ex:19-s4-ext-Zm}
+$\operatorname{Ext}^1_\Z(\Z/m,\Z)\cong\Z/m$, $\operatorname{Tor}_1^\Z(\Z/m,\Z/n)\cong\Z/\gcd(m,n)$ を射影分解 $0\to\Z\xrightarrow m\Z\to\Z/m\to0$ から計算せよ．
+\end{exercise}
+\begin{solution}
+$\operatorname{Hom}(-,\Z)$ を施すと $0\to\Z\xrightarrow m\Z\to0$ で $\operatorname{Ext}^1=\Z/m$．$\otimes\Z/n$ を施すと $\Z/n\xrightarrow m\Z/n$ で $\ker=\{x\st mx\in n\Z\}\cong\Z/\gcd(m,n)$．
+\end{solution}

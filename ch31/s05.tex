@@ -1,0 +1,57 @@
+\section{Frobenius 代数}\label{sec:31-5}
+
+以下，結合同型を省略する（定理~\ref{thm:31-coherence}）．
+
+\begin{definition}[Frobenius 代数]\label{def:31-frobenius}
+モノイダル圏の対象 $A$ に，モノイド構造（乗法 $m\colon A\otimes A\to A$, 単位 $\eta\colon I\to A$）とコモノイド構造（余乗法 $\Delta\colon A\to A\otimes A$, 余単位 $\varepsilon\colon A\to I$）が与えられ，\textbf{Frobenius 則}
+\[
+(m\otimes\mathrm{id})\circ(\mathrm{id}\otimes\Delta)=\Delta\circ m=(\mathrm{id}\otimes m)\circ(\Delta\otimes\mathrm{id})
+\]
+を満たすとき \textbf{Frobenius 代数}という．$m\circ\Delta=\mathrm{id}$ のとき\textbf{特殊}，$m\circ c=m$ のとき\textbf{可換}，$\dagger$ 圏で $\Delta=m^\dagger$, $\varepsilon=\eta^\dagger$ のとき \textbf{$\dagger$ Frobenius 代数}という．
+\end{definition}
+
+\begin{proposition}[自己双対性]\label{prop:31-frobenius-selfdual}
+Frobenius 代数 $A$ は $\mathrm{ev}\defeq\varepsilon\circ m\colon A\otimes A\to I$, $\mathrm{coev}\defeq\Delta\circ\eta\colon I\to A\otimes A$ によって自分自身の双対である．
+\end{proposition}
+\begin{proof}
+Frobenius 則と単位律・余単位律から
+\[
+(\mathrm{id}\otimes\varepsilon m)(\Delta\eta\otimes\mathrm{id})=(\mathrm{id}\otimes\varepsilon)(\mathrm{id}\otimes m)(\Delta\otimes\mathrm{id})(\eta\otimes\mathrm{id})=(\mathrm{id}\otimes\varepsilon)\Delta m(\eta\otimes\mathrm{id})=\mathrm{id}.
+\]
+もう一方も対称に示される．
+\end{proof}
+
+\begin{theorem}[$\cat{FdVect}$ における特徴づけ]\label{thm:31-frobenius-form}
+有限次元の結合的単位的代数 $(A,m,\eta)$ について，$A$ を Frobenius 代数にする $(\Delta,\varepsilon)$ と，双線形形式 $(a,b)\mapsto\varepsilon(ab)$ が非退化となる線形形式 $\varepsilon\colon A\to\K$ とは一対一に対応する．
+\end{theorem}
+\begin{proof}
+Frobenius 代数ならば，命題~\ref{prop:31-frobenius-selfdual} により $\varepsilon\circ m$ は双対の評価写像で，非退化（ch06 命題~\ref{prop:06-dual-fd} の議論）．逆に $\varepsilon$ が与えられたとき，基底 $\{x_i\}$ とその双対基底 $\{y_i\}$（$\varepsilon(x_iy_j)=\delta_{ij}$）をとり $\Delta(a)\defeq\sum_iax_i\otimes y_i$ とおく．$\sum_ix_i\otimes y_i$ は基底によらない元 $\Omega$ で，すべての $a$ について $\sum_iax_i\otimes y_i=\sum_ix_i\otimes y_ia$ を満たす．実際，$w=\sum_jw_jy_j$ と展開すれば $\varepsilon(wx_i)=w_i$ なので任意の $w$ について $\sum_i\varepsilon(wx_i)y_i=w$ であり，両辺に $\varepsilon(b\,\cdot)\otimes\mathrm{id}$ を施すと左辺は $\sum_i\varepsilon(bax_i)y_i=ba$，右辺は $\sum_i\varepsilon(bx_i)y_ia=ba$ で一致し，$\varepsilon(b\,\cdot)$ は（$b$ を動かすと）$A^*$ 全体をわたるので両辺は等しい．すると $\Delta(ab)=\sum abx_i\otimes y_i=a\Delta(b)=\Delta(a)b$ で，これが Frobenius 則である．余結合律は $\Delta$ の定義と $\Omega$ の性質から，余単位律は $(\varepsilon\otimes\mathrm{id})\Delta(a)=\sum\varepsilon(ax_i)y_i=a$ から．
+\end{proof}
+
+\begin{example}\label{ex:31-frobenius-examples}
+\begin{enumerate}
+\item 行列代数 $M_n(\K)$ と $\varepsilon=\operatorname{tr}$（$\operatorname{tr}(ab)$ は非退化）．
+\item 有限群 $G$ の群代数 $\K[G]$ と $\varepsilon(\sum a_gg)=a_e$．
+\item 関数の代数 $\K^n$（各点積）と $\varepsilon(x)=\sum_ix_i$．このとき $\Delta(e_i)=e_i\otimes e_i$（\textbf{複製写像}）で，特殊かつ可換．
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[正規直交基底と Frobenius 代数]\label{thm:31-onb}
+$\cat{FdHilb}$ において，正規直交基底 $\{e_i\}$ に対し $\Delta(e_i)\defeq e_i\otimes e_i$, $\varepsilon(e_i)\defeq1$ とおくと，$(\mathcal H,\Delta^\dagger,\varepsilon^\dagger,\Delta,\varepsilon)$ は特殊可換 $\dagger$ Frobenius 代数である．逆に，特殊可換 $\dagger$ Frobenius 代数はすべてこの形で，正規直交基底は $\{\psi\st\Delta\psi=\psi\otimes\psi,\ \psi\ne0\}$ として一意に定まる（Coecke--Pavlović--Vicary，\RLabel{引用}\cite{Q11}）．
+\end{theorem}
+\begin{proof}
+前半のみ示す．$m\defeq\Delta^\dagger$ は $m(e_i\otimes e_j)=\delta_{ij}e_i$（$\langle e_k,\Delta^\dagger(e_i\otimes e_j)\rangle=\langle e_k\otimes e_k,e_i\otimes e_j\rangle$），$\eta\defeq\varepsilon^\dagger$ は $\eta(1)=\sum_ie_i$．これは例~\ref{ex:31-frobenius-examples}(3) の $\K^n$ の構造を基底 $e_i$ で移したもので，Frobenius 則・可換性・$m\Delta=\mathrm{id}$ は基底ベクトル上で直ちに確かめられる．
+\end{proof}
+
+\begin{remark}
+この定理により，「古典的な情報（基底の選択，複製できる状態）」が $\dagger$ コンパクト圏の中の特殊可換 $\dagger$ Frobenius 代数として内在的に定義される．量子状態が一般に複製できないこと（no-cloning）は，$\Delta$ が基底ベクトル以外の状態を $\psi\otimes\psi$ に写さないことに対応する．また 2 次元の位相的場の量子論は可換 Frobenius 代数と同値である（\RLabel{引用}\cite{M47}，ch88）．
+\end{remark}
+
+\subsection*{\S\ref{sec:31-5} の演習}
+
+\begin{exercise}\label{ex:31-s5-matrix}
+$M_2(\C)$ と $\varepsilon=\operatorname{tr}$ の Frobenius 代数について，$\Delta(1)=\sum_{i,j}E_{ij}\otimes E_{ji}$ を示し，$m\circ\Delta=2\cdot\mathrm{id}$（特殊でない）ことを確かめよ．
+\end{exercise}
+\begin{solution}
+基底 $E_{ij}$ の双対基底は $\operatorname{tr}(E_{ij}E_{kl})=\delta_{jk}\delta_{il}$ から $E_{ji}$．$m\Delta(1)=\sum_{i,j}E_{ij}E_{ji}=\sum_{i,j}E_{ii}=2\cdot1$．
+\end{solution}

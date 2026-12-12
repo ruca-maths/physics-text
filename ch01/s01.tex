@@ -1,0 +1,340 @@
+\section{実数の基本的性質}\label{sec:01-1}
+
+本節では，ch00 で存在と一意性を証明した完備順序体 $\R$ の公理を確認し，その公理から解析学で繰り返し用いる性質——不等式の扱い，絶対値，上限と下限，Archimedes 性，有理数の稠密性，冪根の存在，区間縮小法，$b$ 進展開，非可算性——を導く．
+
+\subsection{順序体の公理}
+
+\begin{definition}[順序体]\label{def:01-ordered-field}
+体 $(F,+,\cdot,0,1)$ と $F$ 上の全順序 $\le$ の組が\textbf{順序体}であるとは，次の二条件を満たすことをいう：
+\begin{align*}
+&\text{(O1)}\quad\forall x,y,z\in F\quad\bigl(x\le y\ \Rightarrow\ x+z\le y+z\bigr),\\
+&\text{(O2)}\quad\forall x,y\in F\quad\bigl(0\le x\ \wedge\ 0\le y\ \Rightarrow\ 0\le xy\bigr).
+\end{align*}
+$x<y\defiff(x\le y\ \wedge\ x\ne y)$ と定め，$x\ge y\defiff y\le x$，$x>y\defiff y<x$ とする．$x>0$ となる $x$ を\textbf{正}，$x<0$ となる $x$ を\textbf{負}という．
+\end{definition}
+
+全順序であるから，任意の $x,y\in F$ について $x<y$, $x=y$, $x>y$ のちょうど一つが成り立つ（\textbf{三分律}）．
+
+\begin{proposition}[順序体の基本性質]\label{prop:01-order-basic}
+$F$ を順序体とし，$x,y,z,w\in F$ とする．
+\begin{enumerate}
+\item $x\le y\ \Leftrightarrow\ -y\le-x$．特に $x>0\Leftrightarrow-x<0$．
+\item $x\le y\ \wedge\ z\le w\ \Rightarrow\ x+z\le y+w$．
+\item $x\le y\ \wedge\ z\ge0\ \Rightarrow\ xz\le yz$；\quad $x\le y\ \wedge\ z\le0\ \Rightarrow\ xz\ge yz$．
+\item $x^2\ge0$ であり，$x^2=0\Leftrightarrow x=0$．特に $1=1^2>0$．
+\item $x>0\ \Rightarrow\ x^{-1}>0$；\quad $0<x<y\ \Rightarrow\ 0<y^{-1}<x^{-1}$．
+\item $0\le x<y\ \Rightarrow\ x^2<y^2$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) (O1) で $z=-x-y$ とすると $x\le y\Rightarrow-y\le-x$．逆も同様．
+(2) (O1) により $x+z\le y+z\le y+w$．
+(3) $z\ge0$ のとき $y-x\ge0$（(O1) で $-x$ を加える）と (O2) から $(y-x)z\ge0$，すなわち $xz\le yz$．$z\le0$ のときは $-z\ge0$ に前半を適用する．
+(4) $x\ge0$ ならば (O2) で $x^2\ge0$．$x\le0$ ならば $-x\ge0$ で $x^2=(-x)^2\ge0$．$x\ne0$ ならば $x^2=0$ と仮定すると $x=x^{-1}x^2=0$ となり矛盾．$1\ne0$（体の公理）なので $1=1^2>0$．
+(5) $x>0$ で $x^{-1}\le0$ とすると，(3) により $1=x\cdot x^{-1}\le x\cdot0=0$ となり (4) に反する．$0<x<y$ ならば $x^{-1}y^{-1}>0$ で，$x<y$ に (3) で $x^{-1}y^{-1}$ を掛けて $y^{-1}<x^{-1}$（等号は $x=y$ を意味するので除かれる）．
+(6) $y^2-x^2=(y-x)(y+x)$ で，$y-x>0$, $y+x>0$ なので積は正（(O2) と，正の元の積が $0$ でないこと）．
+\end{proof}
+
+\begin{definition}[上界・上限]\label{def:01-sup}
+$F$ を順序体，$S\subset F$ とする．
+\begin{enumerate}
+\item $b\in F$ が $S$ の\textbf{上界}であるとは $\forall x\in S\ (x\le b)$ が成り立つことをいう．上界が存在するとき $S$ は\textbf{上に有界}であるという．下界・下に有界も同様に定める．上にも下にも有界な集合を\textbf{有界}という．
+\item $s\in F$ が $S$ の\textbf{上限}（最小上界）であるとは，
+\[
+\text{(i)}\ \forall x\in S\ (x\le s)\qquad\text{かつ}\qquad\text{(ii)}\ \forall b\in F\ \bigl((\forall x\in S\ (x\le b))\Rightarrow s\le b\bigr)
+\]
+が成り立つことをいう．上限は存在すれば一意であり（二つの上限 $s,s'$ について $s\le s'$ かつ $s'\le s$），$\sup S$ と書く．下限 $\inf S$（最大下界）も同様に定める．
+\item $S$ の\textbf{最大元} $\max S$ とは $S$ に属する上界をいう．最大元は上限である．最小元 $\min S$ も同様．
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[完備順序体と実数]\label{def:01-real}
+順序体 $F$ が\textbf{完備}（\textbf{上限公理}を満たす）であるとは
+\[
+\forall S\subset F\quad\Bigl(S\ne\emptyset\ \wedge\ S\text{ は上に有界}\ \Longrightarrow\ \sup S\text{ が }F\text{ に存在する}\Bigr)
+\]
+が成り立つことをいう．完備順序体は順序を保つ体同型を除いてただ一つ存在する（ch00 定理~\ref{thm:00-existR}, \ref{thm:00-uniqueR}）．これを\textbf{実数体} $\R$ と呼び，その元を\textbf{実数}という．
+\end{definition}
+
+$\R$ は標数 $0$ の体であるから，$n\mapsto n\cdot1$ によって $\N\subset\Z\subset\Q\subset\R$ と見なす．以下本章では $\R$ だけを扱う．
+
+\begin{proposition}[下限の存在]\label{prop:01-inf}
+$S\subset\R$ が空でなく下に有界ならば $\inf S$ が存在し，
+\[
+\inf S=-\sup(-S),\qquad -S\defeq\{-x\st x\in S\}.
+\]
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:01-order-basic}(1) により，$b$ が $S$ の下界であることと $-b$ が $-S$ の上界であることは同値である．$-S$ は空でなく上に有界なので $s=\sup(-S)$ が存在する．$-s$ は $S$ の下界で，$S$ の任意の下界 $b$ について $-b$ は $-S$ の上界なので $s\le-b$，すなわち $b\le-s$．よって $-s$ は最大下界である．
+\end{proof}
+
+\subsection{絶対値}
+
+\begin{definition}[絶対値]
+$x\in\R$ の\textbf{絶対値}を
+\[
+|x|\defeq\max\{x,-x\}=\begin{cases}x&(x\ge0),\\-x&(x<0)\end{cases}
+\]
+と定める．$|x-y|$ を $x$ と $y$ の\textbf{距離}という．
+\end{definition}
+
+\begin{proposition}[絶対値の性質]\label{prop:01-abs}
+任意の $x,y\in\R$ と $r\ge0$ について次が成り立つ．
+\begin{enumerate}
+\item $|x|\ge0$，\quad $|x|=0\Leftrightarrow x=0$，\quad $|-x|=|x|$，\quad $-|x|\le x\le|x|$．
+\item $|x|\le r\ \Leftrightarrow\ -r\le x\le r$；\quad $|x|<r\ \Leftrightarrow\ -r<x<r$．
+\item $|xy|=|x|\,|y|$．
+\item $|x+y|\le|x|+|y|$\quad（\textbf{三角不等式}）．
+\item $\bigl||x|-|y|\bigr|\le|x-y|$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x\ge0$ ならば $|x|=x\ge0$，$x<0$ ならば $|x|=-x>0$．他は定義から．
+(2) $|x|\le r\Leftrightarrow(x\le r\wedge-x\le r)\Leftrightarrow-r\le x\le r$．狭義の場合も同じ．
+(3) $x,y$ の符号による 4 通りの場合分けで $|xy|$ と $|x||y|$ はともに $\pm xy$ の非負の方に等しい．
+(4) (1) から $-|x|\le x\le|x|$，$-|y|\le y\le|y|$ で，命題~\ref{prop:01-order-basic}(2) により $-(|x|+|y|)\le x+y\le|x|+|y|$．(2) を $r=|x|+|y|$ で用いる．
+(5) $|x|=|(x-y)+y|\le|x-y|+|y|$ から $|x|-|y|\le|x-y|$．$x,y$ を入れ替えて $|y|-|x|\le|x-y|$．(2) による．
+\end{proof}
+
+\begin{corollary}\label{cor:01-triangle-n}
+$x_1,\dots,x_n\in\R$ について $\bigl|\sum_{k=1}^nx_k\bigr|\le\sum_{k=1}^n|x_k|$．また任意の $x,y,z$ について $|x-z|\le|x-y|+|y-z|$．
+\end{corollary}
+\begin{proof}
+前半は $n$ についての帰納法と三角不等式．後半は $x-z=(x-y)+(y-z)$ に三角不等式を適用する．
+\end{proof}
+
+\subsection{上限の特徴づけと演算}
+
+\begin{lemma}[上限の $\varepsilon$ による特徴づけ]\label{lem:01-sup}
+$S\subset\R$ を空でない集合，$s\in\R$ とする．このとき
+\[
+s=\sup S\quad\Longleftrightarrow\quad\text{(i)}\ \forall x\in S\ (x\le s)\quad\wedge\quad\text{(ii)}\ \forall\varepsilon>0\ \exists x\in S\ (x>s-\varepsilon).
+\]
+同様に $t=\inf S\Leftrightarrow\bigl(\forall x\in S\ (x\ge t)\bigr)\wedge\bigl(\forall\varepsilon>0\ \exists x\in S\ (x<t+\varepsilon)\bigr)$．
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) (i) は $s$ が上界であることそのものである．(ii) が成り立たないとすると，ある $\varepsilon>0$ について $\forall x\in S\ (x\le s-\varepsilon)$ となり，$s-\varepsilon$ は $s$ より小さい上界である．これは $s$ の最小性に反する．
+($\Leftarrow$) (i) により $s$ は上界である．$b$ を任意の上界とし，$b<s$ と仮定すると，$\varepsilon=s-b>0$ に対する (ii) から $x>s-\varepsilon=b$ となる $x\in S$ が存在し，$b$ が上界であることに反する．よって $s\le b$．下限についても同様（あるいは命題~\ref{prop:01-inf} を用いる）．
+\end{proof}
+
+\begin{example}\label{ex:01-sup-examples}
+(1) $S=\{1-\frac1n\st n\in\N_{\ge1}\}$ について $\sup S=1$, $\max S$ は存在せず，$\min S=\inf S=0$．実際 $1-\frac1n<1$ で，$\varepsilon>0$ に対し $n>1/\varepsilon$（Archimedes 性，定理~\ref{thm:01-archimedes-main}）をとれば $1-\frac1n>1-\varepsilon$．
+(2) $S=\{x\in\Q\st x^2<2\}$ は $\R$ において上限 $\sqrt2$ をもつ（定理~\ref{thm:01-roots}）が，$\Q$ の中には上限をもたない．すなわち $\Q$ は完備でない順序体である（演習~\ref{ex:01-s1-sqrt2-Q}）．
+\end{example}
+
+\begin{proposition}[上限の演算]\label{prop:01-sup-ops}
+$A,B\subset\R$ を空でなく上に有界な集合とし，
+\[
+A+B\defeq\{a+b\st a\in A,\ b\in B\},\qquad cA\defeq\{ca\st a\in A\}\quad(c\in\R)
+\]
+とおく．このとき次が成り立つ．
+\begin{enumerate}
+\item $\sup(A+B)=\sup A+\sup B$．
+\item $c>0\ \Rightarrow\ \sup(cA)=c\sup A$；\quad $c<0$ かつ $A$ が下に有界 $\Rightarrow\ \sup(cA)=c\inf A$．
+\item $A,B\subset[0,\infty)$ ならば $\sup\{ab\st a\in A,\ b\in B\}=\sup A\cdot\sup B$．
+\item $A\subset B\ \Rightarrow\ \sup A\le\sup B$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $a\le\sup A$, $b\le\sup B$ から $a+b\le\sup A+\sup B$ なので，$\sup A+\sup B$ は $A+B$ の上界である．$\varepsilon>0$ に対し，補題~\ref{lem:01-sup} により $a>\sup A-\varepsilon/2$, $b>\sup B-\varepsilon/2$ となる $a\in A$, $b\in B$ がとれ，$a+b>\sup A+\sup B-\varepsilon$．補題~\ref{lem:01-sup} により主張が従う．
+(2) $c>0$ のとき $x\le y\Leftrightarrow cx\le cy$（命題~\ref{prop:01-order-basic}(3)）なので，$b$ が $A$ の上界 $\Leftrightarrow$ $cb$ が $cA$ の上界．よって最小上界どうしが対応する．$c<0$ のときは $x\le y\Leftrightarrow cx\ge cy$ なので，$A$ の下界と $cA$ の上界が対応する．
+(3) $\alpha=\sup A$, $\beta=\sup B$ とおく．$0\le a\le\alpha$, $0\le b\le\beta$ から $ab\le\alpha\beta$．$\alpha=0$ または $\beta=0$ ならば $AB\subset\{0\}$ で両辺は $0$．$\alpha,\beta>0$ とし，$0<\varepsilon<\min\{\alpha,\beta\}$ について $a>\alpha-\varepsilon$, $b>\beta-\varepsilon$ をとると
+\[
+ab>(\alpha-\varepsilon)(\beta-\varepsilon)=\alpha\beta-\varepsilon(\alpha+\beta-\varepsilon)>\alpha\beta-\varepsilon(\alpha+\beta).
+\]
+$\varepsilon(\alpha+\beta)$ は任意に小さくとれるので，補題~\ref{lem:01-sup} により上限は $\alpha\beta$．
+(4) $\sup B$ は $A$ の上界である．
+\end{proof}
+
+\subsection{Archimedes 性と稠密性}
+
+\begin{theorem}[Archimedes 性]\label{thm:01-archimedes-main}
+\[
+\forall x\in\R\ \ \exists n\in\N\ \ (n>x).
+\]
+同値な言い換えとして，$\forall\varepsilon>0\ \exists n\in\N_{\ge1}\ (1/n<\varepsilon)$，および $\forall a>0\ \forall b\in\R\ \exists n\in\N\ (na>b)$．
+\end{theorem}
+\begin{proof}
+$\N$ が上に有界であると仮定すると，上限公理により $s=\sup\N$ が存在する．補題~\ref{lem:01-sup}(ii) を $\varepsilon=1$ で用いると $n>s-1$ となる $n\in\N$ があり，$n+1\in\N$ かつ $n+1>s$ となって $s$ が上界であることに反する．よって $\N$ は上に有界でない．これが主張である．言い換え：$x=1/\varepsilon$ とすれば $n>1/\varepsilon$ から $1/n<\varepsilon$（命題~\ref{prop:01-order-basic}(5)），$x=b/a$ とすれば $na>b$．
+\end{proof}
+
+\begin{proposition}[整数部分]\label{prop:01-floor}
+任意の $x\in\R$ に対し，$m\le x<m+1$ を満たす $m\in\Z$ がただ一つ存在する．これを $\lfloor x\rfloor$ と書き，$x$ の\textbf{整数部分}（床関数の値）という．
+\end{proposition}
+\begin{proof}
+\emph{存在.} Archimedes 性により $n>-x$ となる $n\in\N$ があり，$x+n>0$．$T=\{k\in\N\st k>x+n\}$ は Archimedes 性により空でないので，$\N$ の整列性により最小元 $k_0$ をもつ．$x+n>0$ から $k_0\ge1$ で，$k_0-1\notin T$ すなわち $k_0-1\le x+n<k_0$．$m=k_0-1-n$ とおけばよい．
+\emph{一意性.} $m\le x<m+1$, $m'\le x<m'+1$ ならば $m-m'<1$ かつ $m'-m<1$ で，$m-m'\in\Z$ なので $m=m'$．
+\end{proof}
+
+\begin{proposition}[有理数と無理数の稠密性]\label{prop:01-archimedes}
+\begin{align*}
+&\forall x,y\in\R\ \bigl(x<y\ \Rightarrow\ \exists r\in\Q\ (x<r<y)\bigr),\\
+&\forall x,y\in\R\ \bigl(x<y\ \Rightarrow\ \exists z\in\R\setminus\Q\ (x<z<y)\bigr).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Archimedes 性により $n(y-x)>1$ となる $n\in\N_{\ge1}$ をとり，$m=\lfloor nx\rfloor+1$ とおくと $nx<m\le nx+1<ny$．よって $r=m/n$ は $x<r<y$ を満たす．
+無理数について：$\sqrt2$ が存在し（定理~\ref{thm:01-roots}）無理数である（$p^2=2q^2$ を満たす既約分数 $p/q$ は存在しない；ch00 演習~\ref{ex:00-2}）．前半により $x/\sqrt2<r<y/\sqrt2$ となる有理数 $r\ne0$ をとる（$0$ を避けるには，区間が $0$ を含むとき $(x/\sqrt2,0)$ または $(0,y/\sqrt2)$ の一方で前半を用いればよい）．$r\sqrt2$ は無理数（有理数なら $\sqrt2=(r\sqrt2)/r\in\Q$）で $x<r\sqrt2<y$．
+\end{proof}
+
+\subsection{冪根の存在}
+
+\begin{lemma}[Bernoulli の不等式と二項展開]\label{lem:01-bernoulli}
+(1) $x\ge-1$, $n\in\N$ ならば $(1+x)^n\ge1+nx$．
+(2) $a,b\in\R$, $n\in\N$ について $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$．
+(3) $0\le a<b$, $n\ge1$ ならば $b^n-a^n\le nb^{n-1}(b-a)$，かつ $a^n<b^n$．
+\end{lemma}
+\begin{proof}
+(1) $n$ についての帰納法：$(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$（$1+x\ge0$ を用いた）．
+(2) $n$ についての帰納法と $\binom nk+\binom n{k-1}=\binom{n+1}k$．
+(3) $b^n-a^n=(b-a)\sum_{k=0}^{n-1}a^kb^{n-1-k}$ で，各項 $a^kb^{n-1-k}\le b^{n-1}$．後半は各項が非負で $k=0$ の項 $b^{n-1}>0$ だから和が正．
+\end{proof}
+
+\begin{theorem}[冪根の存在]\label{thm:01-roots}
+\[
+\forall a\ge0\ \ \forall n\in\N_{\ge1}\ \ \exists!\,x\ge0\ \ (x^n=a).
+\]
+この $x$ を $a^{1/n}$ または $\sqrt[n]a$ と書く（$n=2$ のとき $\sqrt a$）．
+\end{theorem}
+\begin{proof}
+\emph{一意性.} $0\le x<y$ ならば $x^n<y^n$（補題~\ref{lem:01-bernoulli}(3)）なので，$x^n=a$ となる $x\ge0$ は高々一つ．
+\emph{存在.} $a=0$ なら $x=0$．$a>0$ とし，$S=\{t\ge0\st t^n\le a\}$ とおく．$0\in S$ で，$t>1+a$ ならば $t^n\ge t>a$（$t>1$）なので $1+a$ は $S$ の上界である．$x=\sup S$ とおく．$x\ge\min\{1,a\}>0$（$\min\{1,a\}^n\le\min\{1,a\}\le a$ より $\min\{1,a\}\in S$）．
+\emph{$x^n<a$ でないこと.} $x^n<a$ と仮定する．$0<h\le1$ について，補題~\ref{lem:01-bernoulli}(3) を $x<x+h$ に適用すると
+\[
+(x+h)^n-x^n\le n(x+h)^{n-1}h\le n(x+1)^{n-1}h.
+\]
+$h=\min\bigl\{1,\ \frac{a-x^n}{n(x+1)^{n-1}}\cdot\frac12\bigr\}>0$ とすると $(x+h)^n\le x^n+\frac12(a-x^n)<a$ で $x+h\in S$ となり，$x$ が上界であることに反する．
+\emph{$x^n>a$ でないこと.} $x^n>a$ と仮定する．$0<h<x$ について $x^n-(x-h)^n\le nx^{n-1}h$．$h=\min\bigl\{\frac x2,\ \frac{x^n-a}{2nx^{n-1}}\bigr\}$ とすると $(x-h)^n\ge x^n-\frac12(x^n-a)>a$．このとき $t\in S$ ならば $t^n\le a<(x-h)^n$ から $t<x-h$（補題~\ref{lem:01-bernoulli}(3) の対偶）であり，$x-h$ は $x$ より小さい上界となって矛盾．
+三分律により $x^n=a$．
+\end{proof}
+
+\begin{definition}[有理数乗]\label{def:01-rational-power}
+$a>0$, $r=p/q$（$p\in\Z$, $q\in\N_{\ge1}$）について $a^r\defeq(a^{1/q})^p$ と定める．
+\end{definition}
+
+\begin{proposition}\label{prop:01-rational-power}
+定義~\ref{def:01-rational-power} は $r$ の表し方によらず，$a,b>0$, $r,s\in\Q$ について
+\[
+a^{r+s}=a^ra^s,\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad\bigl(a>1,\ r<s\ \Rightarrow\ a^r<a^s\bigr).
+\]
+\end{proposition}
+\begin{proof}
+$p/q=p'/q'$ ならば $pq'=p'q$．$u=(a^{1/q})^p$, $u'=(a^{1/q'})^{p'}$ について $u^{qq'}=(a^{1/q})^{pqq'}=a^{pq'}$，同様に $u'^{qq'}=a^{p'q}=a^{pq'}$．正の数の $qq'$ 乗根の一意性（定理~\ref{thm:01-roots}）から $u=u'$．指数法則は，両辺を十分大きな共通分母 $N$ について $N$ 乗した整数乗の指数法則と，正の $N$ 乗根の一意性から従う．単調性：$a>1$, $s-r=m/N>0$ ならば $a^{1/N}>1$（$a^{1/N}\le1$ なら $a\le1$）なので $a^{s-r}=(a^{1/N})^m>1$ で，$a^s=a^ra^{s-r}>a^r$．
+\end{proof}
+
+実数乗 $a^x$（$x\in\R$）は \S\ref{sec:01-8} で指数関数によって定義する．
+
+\subsection{区間と区間縮小法}
+
+\begin{definition}[区間]
+$a\le b$ について
+\begin{align*}
+[a,b]&\defeq\{x\in\R\st a\le x\le b\},&(a,b)&\defeq\{x\in\R\st a<x<b\},\\
+[a,b)&\defeq\{x\in\R\st a\le x<b\},&(a,b]&\defeq\{x\in\R\st a<x\le b\},
+\end{align*}
+および $[a,\infty)=\{x\st x\ge a\}$, $(a,\infty)$, $(-\infty,b]$, $(-\infty,b)$, $(-\infty,\infty)=\R$ を\textbf{区間}という．$[a,b]$ を\textbf{有界閉区間}，$(a,b)$ を\textbf{開区間}という．$\pm\infty$ は記号であって $\R$ の元ではない．
+\end{definition}
+
+\begin{proposition}[区間の特徴づけ]\label{prop:01-interval}
+$I\subset\R$ が区間であるための必要十分条件は
+\[
+\forall x,y\in I\ \ \forall z\in\R\ \ \bigl(x<z<y\ \Rightarrow\ z\in I\bigr)
+\]
+が成り立つことである．
+\end{proposition}
+\begin{proof}
+区間がこの性質をもつことは定義から明らか．逆に $I\ne\emptyset$ がこの性質をもつとし，$a=\inf I$（下に有界でなければ $a=-\infty$），$b=\sup I$（上に有界でなければ $b=+\infty$）とおく．$a<z<b$ ならば，補題~\ref{lem:01-sup} により $x<z<y$ となる $x,y\in I$ が存在し $z\in I$．よって $(a,b)\subset I\subset[a,b]$（無限の端点は除く）であり，$I$ は端点を含むか否かに応じて上の区間のいずれかに等しい．
+\end{proof}
+
+\begin{theorem}[区間縮小法]\label{thm:01-nested}
+有界閉区間の列 $I_n=[a_n,b_n]$（$n\in\N$）が $I_0\supset I_1\supset I_2\supset\cdots$ を満たすならば
+\[
+\bigcap_{n\in\N}I_n\ne\emptyset.
+\]
+さらに $\inf_{n}(b_n-a_n)=0$ ならば，$\bigcap_nI_n$ はただ一点からなる．
+\end{theorem}
+\begin{proof}
+$I_{n+1}\subset I_n$ から $a_n\le a_{n+1}\le b_{n+1}\le b_n$．帰納法により，任意の $m,n$ について $a_n\le b_m$（$n\le m$ ならば $a_n\le a_m\le b_m$，$n>m$ ならば $a_n\le b_n\le b_m$）．よって $A=\{a_n\}$ は空でなく，各 $b_m$ を上界にもつ．$c=\sup A$ とおくと，$a_n\le c$ と $c\le b_m$（$b_m$ は上界で $c$ は最小上界）がすべての $n,m$ で成り立つ．したがって $c\in\bigcap_nI_n$．
+$c<c'$ がともに共通部分に属すれば，すべての $n$ で $b_n-a_n\ge c'-c>0$ となり $\inf(b_n-a_n)=0$ に反する．
+\end{proof}
+
+\begin{remark}
+仮定の「有界閉区間」は外せない：$I_n=(0,1/n)$ や $I_n=[n,\infty)$ は単調減少だが共通部分は空である．また $\Q$ において有理数を端点とする区間で同じ主張は成り立たない（$\sqrt2$ の小数近似の区間）．区間縮小法は上限公理の一つの言い換えである（定理~\ref{thm:01-completeness}）．
+\end{remark}
+
+\subsection{\texorpdfstring{$b$}{b} 進展開}
+
+\begin{theorem}[$b$ 進展開]\label{thm:01-expansion}
+整数 $b\ge2$ を固定する．任意の $x\in[0,1)$ に対し，数字の列 $(d_k)_{k\ge1}$，$d_k\in\{0,1,\dots,b-1\}$ で
+\[
+x=\sup_{n\ge1}\sum_{k=1}^nd_kb^{-k}\qquad\text{かつ}\qquad\forall N\ \exists k\ge N\ (d_k\ne b-1)
+\]
+を満たすものがただ一つ存在する（\S\ref{sec:01-3} の記号では $x=\sum_{k=1}^\infty d_kb^{-k}$）．
+\end{theorem}
+\begin{proof}
+\emph{存在.} $d_k=\lfloor b^kx\rfloor-b\lfloor b^{k-1}x\rfloor$ とおく．$m=\lfloor b^{k-1}x\rfloor$ について $m\le b^{k-1}x<m+1$ から $bm\le b^kx<bm+b$ で，$bm\le\lfloor b^kx\rfloor\le bm+b-1$．よって $0\le d_k\le b-1$．望遠鏡和により $s_n\defeq\sum_{k=1}^nd_kb^{-k}=b^{-n}\lfloor b^nx\rfloor$ であるから
+\[
+s_n\le x<s_n+b^{-n}.
+\]
+$b^n\ge1+n(b-1)\ge n+1$（補題~\ref{lem:01-bernoulli}(1)）と Archimedes 性から，任意の $\varepsilon>0$ に対し $b^{-n}<\varepsilon$ となる $n$ がある．したがって $x$ は $\{s_n\}$ の上界で，$x-\varepsilon<s_n$ となる $n$ が存在するから，補題~\ref{lem:01-sup} により $x=\sup s_n$．
+ある $N$ 以降すべて $d_k=b-1$ と仮定すると，$n>N$ について $s_n=s_N+(b-1)\sum_{k=N+1}^nb^{-k}=s_N+b^{-N}-b^{-n}$ であり，$x=\sup s_n=s_N+b^{-N}$ となる．これは $x<s_N+b^{-N}$ に反する．
+\emph{一意性.} 二つの列 $(d_k)$, $(d'_k)$ が条件を満たし，最初に異なる番号を $n$，$d_n<d'_n$ とする．$(d_k)$ について，$k>n$ で $d_k\le b-1$ かつ無限に多くの $k$ で $d_k\le b-2$ なので，ある $K>n$ について
+\[
+\sup_m\sum_{k=n+1}^md_kb^{-k}\le\sum_{k=n+1}^\infty(b-1)b^{-k}-b^{-K}=b^{-n}-b^{-K}<b^{-n}.
+\]
+よって $x<s_{n-1}+d_nb^{-n}+b^{-n}\le s_{n-1}+d'_nb^{-n}\le x$ となり矛盾．
+\end{proof}
+
+\subsection{可算性}
+
+\begin{definition}
+集合 $A$ が\textbf{可算}であるとは，全単射 $\N\to A$ が存在することをいう．有限または可算である集合を\textbf{高々可算}という．無限集合で可算でないものを\textbf{非可算}という．
+\end{definition}
+
+\begin{theorem}\label{thm:01-countable}
+(1) $\Z$ と $\Q$ は可算である．
+(2)（Cantor）$\R$ は非可算である．より強く，任意の有界閉区間 $[a,b]$（$a<b$）は非可算である．
+\end{theorem}
+\begin{proof}
+(1) $\Z$：$0,1,-1,2,-2,\dots$ と並べる．$\Q$：写像 $\Q\to\Z\times\N_{\ge1}$, $p/q\mapsto(p,q)$（既約分数表示，$q\ge1$）は単射で，$\Z\times\N_{\ge1}$ は可算（$\N\times\N\to\N$, $(m,n)\mapsto2^m(2n+1)-1$ は全単射）．無限集合の可算集合への単射があれば可算である（可算集合の無限部分集合は，$\N$ の無限部分集合を小さい順に並べることで可算）．
+(2) $f\colon\N\to[a,b]$ を任意の写像とし，$f$ が全射でないことを示す．$I_0=[a,b]$ とし，$I_n=[a_n,b_n]$ が定まったとき，$I_n$ を三等分した閉区間 $[a_n,a_n+\ell]$, $[b_n-\ell,b_n]$（$\ell=(b_n-a_n)/3$）のうち $f(n)$ を含まない方（両方含まないなら左）を $I_{n+1}$ とする（$f(n)$ は両方に同時には属さない）．区間縮小法により $c\in\bigcap_nI_n$ が存在し，各 $n$ について $c\in I_{n+1}\not\ni f(n)$ なので $c\ne f(n)$．よって $c\notin f(\N)$．
+\end{proof}
+
+\begin{definition}[拡張実数]\label{def:01-extended}
+$\overline\R\defeq\R\cup\{-\infty,+\infty\}$ に，$\R$ の順序を $-\infty<x<+\infty$（$x\in\R$）で延長した全順序を入れたものを\textbf{拡張実数}という．空でない $S\subset\R$ が上に有界でないとき $\sup S\defeq+\infty$，下に有界でないとき $\inf S\defeq-\infty$ と定める．$\sup\emptyset\defeq-\infty$, $\inf\emptyset\defeq+\infty$ とする．
+\end{definition}
+
+この規約の下で，$\overline\R$ の任意の部分集合は $\overline\R$ において上限と下限をもつ．$\overline\R$ は体ではなく，$\infty-\infty$ などは定義しない．
+
+\subsection*{\S\ref{sec:01-1} の演習}
+
+\begin{exercise}\label{ex:01-s1-sqrt2-Q}
+$S=\{x\in\Q\st x>0,\ x^2<2\}$ が $\Q$ の中に上限をもたないことを示せ．
+\end{exercise}
+\begin{solution}
+$s\in\Q$ が上限とすると，$\R$ における上限 $\sqrt2$ について，$s<\sqrt2$ なら稠密性で $s<r<\sqrt2$ となる $r\in\Q$ が $S$ に属し矛盾，$s>\sqrt2$ なら $\sqrt2<r<s$ となる $r\in\Q$ が $S$ のより小さい上界となり矛盾．$s=\sqrt2$ は無理数．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s1-sup-inf}
+次の集合の上限・下限・最大元・最小元（存在すれば）を求め，補題~\ref{lem:01-sup} を用いて証明せよ．
+\[
+\text{(a)}\ \Bigl\{\frac{n}{n+1}\st n\in\N\Bigr\},\qquad\text{(b)}\ \Bigl\{(-1)^n+\frac1n\st n\in\N_{\ge1}\Bigr\},\qquad\text{(c)}\ \{x\in\Q\st x^3<5\}.
+\]
+\end{exercise}
+\begin{solution}
+(a) $\inf=\min=0$，$\sup=1$，最大元なし（$1-\frac n{n+1}=\frac1{n+1}<\varepsilon$ となる $n$ が存在）．(b) $n=2$ で $\frac32$ が最大元；$\inf=-1$ で最小元なし（奇数 $n$ で $-1+\frac1n\to-1$）．(c) 上限 $5^{1/3}$（無理数なので最大元なし），下に有界でないので $\inf=-\infty$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-roots}
+$a,b>0$, $n\ge1$ について $(ab)^{1/n}=a^{1/n}b^{1/n}$，および $a<b\Leftrightarrow a^{1/n}<b^{1/n}$ を示せ．また $\sqrt{2}+\sqrt3$ が無理数であることを示せ．
+\end{exercise}
+\begin{solution}
+$(a^{1/n}b^{1/n})^n=ab$ と冪根の一意性．単調性は補題~\ref{lem:01-bernoulli}(3)．$\sqrt2+\sqrt3=r\in\Q$ ならば $r^2=5+2\sqrt6$ で $\sqrt6\in\Q$；$6=p^2/q^2$（既約）から $p$ は偶数，$q$ も偶数となり矛盾．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s1-am-gm}
+（相加相乗平均）$x_1,\dots,x_n\ge0$ について $(x_1\cdots x_n)^{1/n}\le\frac1n(x_1+\dots+x_n)$ を，$n=2^m$ の場合から始めて示せ．
+\end{exercise}
+\begin{solution}
+$n=2$：$(\sqrt{x_1}-\sqrt{x_2})^2\ge0$．$n=2^m$ は帰納法（前半・後半に分けて $n=2$ の場合を適用）．一般の $n$ は，$2^m\ge n$ をとり $x_{n+1}=\dots=x_{2^m}=A\defeq\frac1n\sum x_i$ と補えば $(x_1\cdots x_nA^{2^m-n})^{1/2^m}\le A$，すなわち $x_1\cdots x_n\le A^n$．
+\end{solution}

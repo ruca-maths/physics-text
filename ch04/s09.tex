@@ -1,0 +1,96 @@
+\section{調和関数}\label{sec:04-9}
+
+\begin{definition}[調和関数]
+開集合 $U\subset\R^2$ 上の $C^2$ 関数 $u$ が
+\[
+\Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0
+\]
+を満たすとき\textbf{調和関数}という（記法 \S4.2 の符号）．$u+\ii v$ が正則となる実数値関数 $v$ を $u$ の\textbf{調和共役}という．
+\end{definition}
+
+\begin{proposition}[調和関数と正則関数]\label{prop:04-harmonic}
+\begin{enumerate}
+\item 正則関数の実部・虚部は調和関数である．
+\item 星形領域（特に円板）上の調和関数 $u$ は，ある正則関数の実部である（調和共役の存在）．調和共役は定数の差を除いて一意．
+\item 調和関数は $C^\infty$ 級で，平均値の性質
+\[
+u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,\dd t\qquad(\bar D(a,r)\subset U)
+\]
+と最大値原理（領域上で内点で最大値をとれば定数）をもつ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 正則関数は $C^\infty$（系~\ref{cor:04-real-imag-smooth}）で，CR 方程式を微分して $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$（Schwarz）．
+(2) ベクトル場 $(-u_y,u_x)$ は $\partial_y(-u_y)=\partial_x(u_x)$（$\Delta u=0$）を満たすので，ch03 定理~\ref{thm:03-poincare} により $v_x=-u_y$, $v_y=u_x$ となる $v\in C^2$ が存在し，$u+\ii v$ は CR 方程式を満たす（系~\ref{cor:04-CR-C1}）．一意性：二つの差 $w$ は $w_x=w_y=0$．
+(3) 円板上で (2) の正則関数に平均値の性質（命題~\ref{prop:04-mean-value}）を適用し実部をとる．$C^\infty$ 性は局所的に正則関数の実部であることから．最大値原理は平均値の性質から，定理~\ref{thm:04-maximum} の証明と同様に「最大値をとる点の集合」が開かつ閉であることによる．
+\end{proof}
+
+\begin{remark}
+$\C\setminus\{0\}$ 上の調和関数 $\log|z|$ は，$\C\setminus\{0\}$ 全体で正則関数の実部にはならない：$\log|z|=\Re F$ ならば $F'=u_x-\ii u_y=\bar z/|z|^2=1/z$ で，$\int_{C_1(0)}F'=0$ と $\int_{C_1(0)}\dd z/z=2\pi\ii$ が矛盾する．(2) の星形の仮定は本質的である．
+\end{remark}
+
+\begin{theorem}[円板上の Poisson 積分]\label{thm:04-poisson}
+$u$ が閉単位円板の近傍で調和ならば，$|z|<1$ で
+\[
+u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)\,u(e^{\ii t})\,\dd t,\qquad P(z,t)\defeq\frac{1-|z|^2}{|e^{\ii t}-z|^2}\quad(\textbf{Poisson 核}).
+\]
+\end{theorem}
+\begin{proof}
+$u$ は円板 $D(0,R)$（$R>1$）上で調和としてよく，命題~\ref{prop:04-harmonic}(2) により $u=\Re f$（$f\in\mathcal O(D(0,R))$）．$|z|<1$ を固定する．Cauchy の積分公式で $w=e^{\ii t}$, $\dd w=\ii w\,\dd t$ とおくと $f(z)=\frac1{2\pi}\int_0^{2\pi}f(w)\frac w{w-z}\dd t$．一方 $w\mapsto f(w)\bar z/(1-\bar zw)$ は円板 $D(0,\min\{R,1/|z|\})$（$z=0$ なら $D(0,R)$）上正則で，この円板は閉単位円板を含むので，Cauchy の定理から $0=\frac1{2\pi}\int_0^{2\pi}f(w)\frac{\bar zw}{1-\bar zw}\dd t$．$|w|=1$ では $\bar w=1/w$ なので $\frac{\bar zw}{1-\bar zw}=\frac{\bar z}{\bar w-\bar z}$ であり，
+\[
+\frac w{w-z}+\frac{\bar z}{\bar w-\bar z}=\frac{w(\bar w-\bar z)+\bar z(w-z)}{|w-z|^2}=\frac{1-|z|^2}{|w-z|^2}.
+\]
+二式を加えると $f(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)f(e^{\ii t})\dd t$ で，核が実数なので実部をとれば結論を得る．
+\end{proof}
+
+\begin{proposition}[Poisson 核の性質]\label{prop:04-poisson-kernel}
+$|z|<1$ について
+\begin{enumerate}
+\item $P(z,t)>0$，$\frac1{2\pi}\int_0^{2\pi}P(z,t)\,\dd t=1$．
+\item $z=re^{\ii\theta}$ とすると
+\[
+P(z,t)=\frac{1-r^2}{1-2r\cos(\theta-t)+r^2}=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}=\sum_{n\in\Z}r^{|n|}e^{\ii n(\theta-t)}.
+\]特に $P(\cdot,t)$ は調和．
+\item $\delta>0$ について，$|t-\theta_0|\ge\delta$（$\bmod2\pi$）の範囲で $P(z,t)\to0$ が $z\to e^{\ii\theta_0}$ のとき一様に成り立つ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 第 2 式は定理を $u\equiv1$ に適用．(2) 展開して計算．$\frac{w+z}{w-z}$ は $z$ について正則なので実部は調和．(3) $|e^{\ii t}-z|\ge|e^{\ii t}-e^{\ii\theta_0}|-|z-e^{\ii\theta_0}|\ge c_\delta/2$（$z$ が $e^{\ii\theta_0}$ に十分近いとき）で，分子 $1-|z|^2\to0$．
+\end{proof}
+
+\begin{theorem}[円板の Dirichlet 問題]\label{thm:04-dirichlet-problem}
+$\varphi$ を単位円周上の連続関数とし，
+\[
+u(z)\defeq\frac1{2\pi}\int_0^{2\pi}P(z,t)\varphi(e^{\ii t})\,\dd t\ \ (|z|<1),\qquad u(e^{\ii\theta})\defeq\varphi(e^{\ii\theta})
+\]
+と定めると，$u$ は $\mathbb D$ で調和，閉円板 $\bar{\mathbb D}$ 上で連続である．このような $u$ は一意である．
+\end{theorem}
+\begin{proof}
+調和性：$P(z,t)=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}$ なので $u=\Re F$，$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{e^{\ii t}+z}{e^{\ii t}-z}\varphi(e^{\ii t})\dd t$ は（積分記号下の微分，あるいは Morera の定理により）$\mathbb D$ 上正則．
+境界での連続性：$\varepsilon>0$ について $\varphi$ の一様連続性から $\delta$ を $|t-\theta_0|<\delta\Rightarrow|\varphi(e^{\ii t})-\varphi(e^{\ii\theta_0})|<\varepsilon$ となるようにとる．Poisson 核の性質 (1) から
+\[
+|u(z)-\varphi(e^{\ii\theta_0})|\le\frac1{2\pi}\int_{|t-\theta_0|<\delta}P\,\varepsilon\,\dd t+\frac1{2\pi}\int_{|t-\theta_0|\ge\delta}P\cdot2\max|\varphi|\,\dd t,
+\]
+第 1 項 $\le\varepsilon$，第 2 項は (3) により $z\to e^{\ii\theta_0}$ で $0$．境界上の点 $z\to e^{\ii\theta_0}$ については $\varphi$ の連続性．
+一意性：二つの解の差は $\bar{\mathbb D}$ 上連続，$\mathbb D$ で調和，境界で $0$．最大値原理（$\pm$ について）により $0$．
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:04-dirichlet-problem} は，二次元の静電場（境界の電位を与えたときの内部の電位）や定常熱伝導の問題の解を与える．一般の領域の Dirichlet 問題は，Riemann の写像定理と組み合わせるか，Hilbert 空間の方法（ch15）で扱う．
+\end{remark}
+
+\subsection*{\S\ref{sec:04-9} の演習}
+
+\begin{exercise}\label{ex:04-s9-conjugate}
+$u(x,y)=x^3-3xy^2$ の調和共役を求めよ．
+\end{exercise}
+\begin{solution}
+$v=3x^2y-y^3$（$f=z^3$）．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s9-harnack}
+$u\ge0$ が $\bar{\mathbb D}$ の近傍で調和ならば，$|z|=r<1$ で $\frac{1-r}{1+r}u(0)\le u(z)\le\frac{1+r}{1-r}u(0)$ を示せ（Harnack の不等式）．
+\end{exercise}
+\begin{solution}
+$\frac{1-r}{1+r}\le P(z,t)\le\frac{1+r}{1-r}$ と平均値の性質．
+\end{solution}

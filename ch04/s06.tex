@@ -1,0 +1,126 @@
+\section{Laurent 展開と留数定理}\label{sec:04-6}
+
+\subsection{Laurent 展開}
+
+\begin{theorem}[Laurent 展開]\label{thm:04-laurent}
+$0\le r_1<r_2\le\infty$ とし，$f$ が円環 $A=\{z\st r_1<|z-a|<r_2\}$ 上正則ならば
+\[
+f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n,\qquad c_n=\frac1{2\pi\ii}\int_{C_\rho(a)}\frac{f(w)}{(w-a)^{n+1}}\,\dd w\quad(r_1<\rho<r_2\text{ は任意})
+\]
+が $A$ 上で広義一様に絶対収束する（$\sum_{n\ge0}$ と $\sum_{n<0}$ がそれぞれ収束する）．この展開は一意である．
+\end{theorem}
+\begin{proof}
+$a=0$ とし，$z\in A$，$r_1<\rho_1<|z|<\rho_2<r_2$ をとる．
+\[
+g(w)=\frac{f(w)-f(z)}{w-z}\ (w\ne z),\qquad g(z)=f'(z)
+\]
+は $A$ 上連続で $z$ 以外で正則なので，Goursat の定理（例外点の場合）と Morera の定理により $A$ 上正則．二つの円 $C_{\rho_1}$, $C_{\rho_2}$ は $A$ 内で $H(s,t)=((1-t)\rho_1+t\rho_2)e^{2\pi\ii s}$ によりホモトープなので，$\int_{C_{\rho_2}}g=\int_{C_{\rho_1}}g$（定理~\ref{thm:04-cauchy-homotopy}）．補題~\ref{lem:04-winding}(3) より $\int_{C_{\rho_2}}\frac{\dd w}{w-z}=2\pi\ii$，$\int_{C_{\rho_1}}\frac{\dd w}{w-z}=0$ なので
+\[
+2\pi\ii f(z)=\int_{C_{\rho_2}}\frac{f(w)}{w-z}\,\dd w-\int_{C_{\rho_1}}\frac{f(w)}{w-z}\,\dd w .
+\]
+第 1 項で $\frac1{w-z}=\sum_{n\ge0}\frac{z^n}{w^{n+1}}$（$|z|<|w|=\rho_2$），第 2 項で $-\frac1{w-z}=\sum_{n\ge1}\frac{w^{n-1}}{z^n}$（$|w|=\rho_1<|z|$）と展開して項別積分する（一様収束）．係数の積分が $\rho$ によらないことはホモトピー不変性から．広義一様収束は係数の評価 $|c_n|\le M_\rho\rho^{-n}$ と M 判定法から．
+一意性：$f=\sum d_n(z-a)^n$ が $C_\rho(a)$ 上一様収束するならば，$(z-a)^{-m-1}$ を掛けて項別積分すると例~\ref{ex:04-circle} から $d_m=c_m$．
+\end{proof}
+
+\begin{example}
+$f(z)=\dfrac1{z(z-1)}$ は $0<|z|<1$ で $-\frac1z\cdot\frac1{1-z}=-\sum_{n\ge-1}z^n$，$|z|>1$ で $\frac1{z^2}\cdot\frac1{1-1/z}=\sum_{n\ge2}z^{-n}$．同じ関数でも円環ごとに展開が異なる．
+\end{example}
+
+\subsection{孤立特異点の分類}
+
+\begin{definition}[孤立特異点・主要部・留数]\label{def:04-singularity}
+$f$ が $0<|z-a|<r$ で正則なとき，$a$ を $f$ の\textbf{孤立特異点}という．Laurent 展開 $f=\sum c_n(z-a)^n$ の負冪の部分 $\sum_{n<0}c_n(z-a)^n$ を\textbf{主要部}という．
+\begin{itemize}
+\item 主要部が $0$ のとき\textbf{除去可能特異点}，
+\item 主要部が有限個の項からなり $c_{-m}\ne0$, $c_n=0\ (n<-m)$ のとき \textbf{$m$ 位の極}，
+\item 主要部が無限個の $0$ でない項をもつとき\textbf{真性特異点}
+\end{itemize}
+という．$c_{-1}$ を $a$ における\textbf{留数}といい $\Res(f,a)$ と書く．開集合 $U$ 上で，離散集合（$U$ 内に集積点をもたない集合）を除いて正則で，その各点が極であるような関数を\textbf{有理型関数}という．
+\end{definition}
+
+\begin{proposition}[特異点の特徴付け]\label{prop:04-singularities}
+$a$ を $f$ の孤立特異点とする．
+\begin{enumerate}
+\item（Riemann の除去可能特異点定理）$f$ が $a$ の近傍で有界ならば $a$ は除去可能である．
+\item $a$ が $m$ 位の極 $\Leftrightarrow$ $f(z)=(z-a)^{-m}g(z)$（$g$ は $a$ の近傍で正則，$g(a)\ne0$）$\Leftrightarrow$ $|f(z)|\to\infty$（$z\to a$）で $1/f$ が $a$ で $m$ 位の零点をもつ．
+\item（Casorati--Weierstrass）$a$ が真性特異点ならば，任意の $r>0$ について $f(\{0<|z-a|<r\})$ は $\C$ で稠密である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $|f|\le M$ ならば Laurent 係数の評価で $|c_n|\le M\rho^{-n}$，$\rho\to0$ とすれば $n<0$ について $c_n=0$．
+(2) 第 1 の同値は Laurent 展開の定義から．$|f|\to\infty$ ならば $1/f$ は $a$ の近くで有界で，(1) により除去可能，$a$ で値 $0$（$f$ は恒等的に $\infty$ でないので $1/f\not\equiv0$）．$1/f=(z-a)^mh$, $h(a)\ne0$ ならば $f=(z-a)^{-m}/h$．
+(3) 否定すると $w\in\C$, $\varepsilon,r>0$ で $|f(z)-w|\ge\varepsilon$（$0<|z-a|<r$）．$g=1/(f-w)$ は有界で (1) により除去可能．$g(a)\ne0$ なら $f=w+1/g$ は $a$ で除去可能，$g(a)=0$ なら (2) により $f$ は極をもつ．いずれも真性特異点であることに反する．
+\end{proof}
+
+\begin{example}
+$\frac{\sin z}z$ は $0$ で除去可能，$\frac1{\sin z}$ は $\pi\Z$ の各点で 1 位の極，$e^{1/z}$ は $0$ で真性特異点（$z=1/(x+2\pi\ii k)$ で $e^x$ をとる）．
+\end{example}
+
+\begin{definition}[無限遠点における挙動]
+$f$ が $|z|>R$ で正則なとき，$g(w)=f(1/w)$ の $w=0$ での特異点の種類を $f$ の $\infty$ での特異点の種類とする．$\Res(f,\infty)\defeq-\frac1{2\pi\ii}\int_{C_\rho(0)}f\,\dd z$（$\rho>R$）$=-c_{-1}$ と定める．
+\end{definition}
+
+\begin{proposition}\label{prop:04-rational}
+$\hat\C$ 上で極以外の特異点をもたない（$\infty$ を含めて）有理型関数は有理関数である．
+\end{proposition}
+\begin{proof}
+極は $\hat\C$ のコンパクト性から有限個 $a_1,\dots,a_k$（と $\infty$）．各極での主要部 $P_j$（$\infty$ では $z$ の多項式）を引いた $f-\sum P_j$ は有界な整関数となり，Liouville により定数．
+\end{proof}
+
+\subsection{留数定理}
+
+\begin{theorem}[留数定理]\label{thm:04-residue}
+$U$ を開集合，$a_1,\dots,a_m\in U$ を相異なる点，$f$ を $U\setminus\{a_1,\dots,a_m\}$ 上正則とする．区分的 $C^1$ 閉曲線 $\gamma$ が $U\setminus\{a_j\}$ 内にあり，$U$ 内で零ホモトープならば
+\[
+\int_\gamma f\,\dd z=2\pi\ii\sum_{j=1}^mn(\gamma,a_j)\Res(f,a_j).
+\]
+\end{theorem}
+\begin{proof}
+$a_j$ での主要部 $P_j(z)=\sum_{n<0}c^{(j)}_n(z-a_j)^n$ は $\C\setminus\{a_j\}$ で広義一様収束し正則（Laurent 展開の負冪の部分は $w=1/(z-a_j)$ の整関数）．$g=f-\sum_jP_j$ は各 $a_j$ で除去可能なので $U$ 上正則に拡張され，定理~\ref{thm:04-cauchy-homotopy} により $\int_\gamma g=0$．$P_j$ の $(z-a_j)^n$（$n\le-2$）の項は原始関数をもつので積分 $0$，$n=-1$ の項が $2\pi\ii\,n(\gamma,a_j)\Res(f,a_j)$ を与える（広義一様収束による項別積分）．
+\end{proof}
+
+\begin{corollary}
+$f$ が $\C$ 上で有限個の点を除いて正則ならば，$\sum_j\Res(f,a_j)+\Res(f,\infty)=0$．
+\end{corollary}
+\begin{proof}
+すべての $a_j$ を含む大円 $C_\rho(0)$ に留数定理を適用する（$\C$ は凸なので零ホモトープ）．
+\end{proof}
+
+\subsection{留数の計算}
+
+\begin{proposition}[留数の計算法]\label{prop:04-residue-calc}
+\begin{enumerate}
+\item $a$ が $f$ の高々 $m$ 位の極ならば
+\[
+\Res(f,a)=\frac1{(m-1)!}\lim_{z\to a}\frac{\dd^{m-1}}{\dd z^{m-1}}\bigl((z-a)^mf(z)\bigr).
+\]
+特に 1 位の極では $\Res(f,a)=\lim_{z\to a}(z-a)f(z)$．
+\item $g,h$ が $a$ で正則で $h(a)=0\ne h'(a)$ ならば $\Res(g/h,a)=g(a)/h'(a)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $f=\sum_{n\ge-m}c_n(z-a)^n$ ならば $(z-a)^mf=\sum_{k\ge0}c_{k-m}(z-a)^k$ は $a$ で除去可能で，その $(z-a)^{m-1}$ の係数 $c_{-1}$ は $\frac1{(m-1)!}\frac{\dd^{m-1}}{\dd z^{m-1}}((z-a)^mf)$ の $a$ での値（極限）に等しい．
+(2) $h(z)=(z-a)h_1(z)$, $h_1(a)=h'(a)\ne0$ なので $g/h$ は高々 1 位の極をもち，留数は $\lim(z-a)g/h=g(a)/h'(a)$．
+\end{proof}
+
+\begin{example}
+(1) $\Res\bigl(\frac{e^z}{z^3},0\bigr)=\frac12$（Laurent 展開の $z^{-1}$ の係数）．
+(2) $\Res\bigl(\frac1{z^4+1},e^{\ii\pi/4}\bigr)=\frac1{4e^{3\ii\pi/4}}=-\frac{e^{\ii\pi/4}}4$．
+(3) $\Res(\pi\cot\pi z,n)=\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$（$n\in\Z$）．
+\end{example}
+
+\subsection*{\S\ref{sec:04-6} の演習}
+
+\begin{exercise}\label{ex:04-s6-laurent}
+$\dfrac1{(z-1)(z-2)}$ の $1<|z|<2$ における Laurent 展開を求めよ．
+\end{exercise}
+\begin{solution}
+$\frac1{z-2}-\frac1{z-1}=-\frac12\sum_{n\ge0}(z/2)^n-\sum_{n\ge1}z^{-n}$．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s6-essential}
+$\Res(e^{1/z},0)$ と $\Res(z^2\sin(1/z),0)$ を求めよ．
+\end{exercise}
+\begin{solution}
+$e^{1/z}=\sum z^{-n}/n!$ で $1$．$z^2\sin(1/z)=z-\frac1{6z}+\cdots$ で $-\frac16$．
+\end{solution}

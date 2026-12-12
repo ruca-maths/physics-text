@@ -1,0 +1,70 @@
+\section{モノイダル圏と Mac Lane の一貫性定理}\label{sec:31-1}
+
+\subsection{モノイダル関手}
+
+\begin{definition}[モノイダル関手とモノイダル自然変換]\label{def:31-monoidal-functor}
+モノイダル圏 $(\mathcal C,\otimes,I,a,l,r)$, $(\mathcal D,\otimes,J,a',l',r')$ の間の\textbf{（強）モノイダル関手}とは，関手 $F\colon\mathcal C\to\mathcal D$，自然同型 $\phi_{A,B}\colon F(A)\otimes F(B)\to F(A\otimes B)$，同型 $\phi_0\colon J\to F(I)$ の組で，次の図式を可換にするものをいう：
+\begin{gather*}
+F(a_{A,B,C})\circ\phi_{A\otimes B,C}\circ(\phi_{A,B}\otimes\mathrm{id})=\phi_{A,B\otimes C}\circ(\mathrm{id}\otimes\phi_{B,C})\circ a'_{F(A),F(B),F(C)},\\
+F(l_A)\circ\phi_{I,A}\circ(\phi_0\otimes\mathrm{id})=l'_{F(A)},\qquad F(r_A)\circ\phi_{A,I}\circ(\mathrm{id}\otimes\phi_0)=r'_{F(A)} .
+\end{gather*}
+モノイダル関手 $(F,\phi),(G,\psi)$ の間の\textbf{モノイダル自然変換}とは，自然変換 $\theta\colon F\Rightarrow G$ で $\theta_{A\otimes B}\circ\phi_{A,B}=\psi_{A,B}\circ(\theta_A\otimes\theta_B)$, $\theta_I\circ\phi_0=\psi_0$ を満たすものをいう．モノイダル関手 $F$ が圏同値であるとき\textbf{モノイダル圏同値}という．
+\end{definition}
+
+\begin{example}\label{ex:31-monoidal-functors}
+(1) 群 $G$ の表現の圏 $\cat{Rep}(G)$ から $\cat{Vect}$ への忘却関手（$\phi=\mathrm{id}$）．(2) $\cat{Set}\to\cat{Vect}$, $X\mapsto\K^{(X)}$（$X$ を基底とする空間）は $(\times)\to(\otimes)$ のモノイダル関手（$\K^{(X)}\otimes\K^{(Y)}\cong\K^{(X\times Y)}$）．(3) 位相的場の量子論はコボルディズム圏から $\cat{Vect}$ への対称モノイダル関手である（ch88）．
+\end{example}
+
+\subsection{厳密化定理}
+
+\begin{theorem}[厳密化]\label{thm:31-strictification}
+任意のモノイダル圏 $\mathcal C$ は，ある厳密なモノイダル圏 $\mathcal E'$ とモノイダル圏同値である．
+\end{theorem}
+\begin{proof}
+\emph{$\mathcal E$ の構成.} 対象を，関手 $F\colon\mathcal C\to\mathcal C$ と自然同型 $\gamma_{A,B}\colon F(A)\otimes B\to F(A\otimes B)$ の組 $(F,\gamma)$ で
+\begin{equation}\label{eq:31-module-functor}
+\gamma_{A,B\otimes C}\circ a_{F(A),B,C}=F(a_{A,B,C})\circ\gamma_{A\otimes B,C}\circ(\gamma_{A,B}\otimes\mathrm{id}_C)
+\end{equation}
+を満たすものとし，射 $(F,\gamma)\to(F',\gamma')$ を自然変換 $\theta\colon F\Rightarrow F'$ で $\theta_{A\otimes B}\circ\gamma_{A,B}=\gamma'_{A,B}\circ(\theta_A\otimes\mathrm{id}_B)$ を満たすものとする．積を合成
+\[
+(F,\gamma)\circ(G,\delta)\defeq\bigl(FG,\ F(\delta_{A,B})\circ\gamma_{G(A),B}\bigr)
+\]
+で，単位を $(\mathrm{id},\mathrm{id})$ で定めると，関手の合成は厳密に結合的・単位的なので，$\mathcal E$ は厳密なモノイダル圏である（合成が \eqref{eq:31-module-functor} を満たすことと，射の積 $\theta\circ\theta'$（水平合成）が射であることは，$\gamma,\delta$ の自然性と \eqref{eq:31-module-functor} から直接確かめられる）．
+\emph{関手 $L$.} $L(A)\defeq(A\otimes-,\ a_{A,-,-})$，$L(f)\defeq f\otimes\mathrm{id}_-$ とおく．\eqref{eq:31-module-functor} は五角形等式そのものであり，$L(f)$ が射であることは $a$ の自然性．
+\emph{$L$ は充満忠実.} $\theta\colon L(A)\to L(B)$ に対し $f\defeq r_B\circ\theta_I\circ r_A^{-1}\colon A\to B$ とおく．$\theta$ の $X$ についての自然性を $l_X$ に適用し，射の条件と三角等式 $(\mathrm{id}\otimes l_X)\circ a_{A,I,X}=r_A\otimes\mathrm{id}_X$ を用いると
+\begin{align*}
+\theta_X\circ(r_A\otimes\mathrm{id}_X)&=\theta_X\circ(\mathrm{id}\otimes l_X)\circ a_{A,I,X}=(\mathrm{id}\otimes l_X)\circ\theta_{I\otimes X}\circ a_{A,I,X}\\
+&=(\mathrm{id}\otimes l_X)\circ a_{B,I,X}\circ(\theta_I\otimes\mathrm{id}_X)=(r_B\otimes\mathrm{id}_X)\circ(\theta_I\otimes\mathrm{id}_X),
+\end{align*}
+よって $\theta_X=f\otimes\mathrm{id}_X$，すなわち $\theta=L(f)$（充満）．$L(f)=L(g)$ ならば $f\otimes\mathrm{id}_I=g\otimes\mathrm{id}_I$ で，$r$ の自然性から $f=g$（忠実）．
+\emph{$L$ はモノイダル.} $\phi_{A,B}\colon L(A)\circ L(B)\to L(A\otimes B)$ を成分 $a_{A,B,X}^{-1}\colon A\otimes(B\otimes X)\to(A\otimes B)\otimes X$ で，$\phi_0\colon(\mathrm{id},\mathrm{id})\to L(I)$ を成分 $l_X^{-1}$ で定める．これらが $\mathcal E$ の射であることと，定義~\ref{def:31-monoidal-functor} の三つの等式は，それぞれ五角形等式，Kelly の補題 $l_{A\otimes X}\circ a_{I,A,X}=l_A\otimes\mathrm{id}_X$（五角形等式と三角等式から従う，\RLabel{引用}\cite{M46}），三角等式の書き換えである（例えば右単位の等式の $X$ 成分は $(r_A\otimes\mathrm{id}_X)\circ a_{A,I,X}^{-1}\circ(\mathrm{id}_A\otimes l_X^{-1})=\mathrm{id}$ で，三角等式そのもの）．
+\emph{同値.} $\mathcal E'$ を $\mathcal E$ の充満部分圏で，ある $L(A)$ と同型な対象からなるものとする．$L(A)\circ L(B)\cong L(A\otimes B)$, $(\mathrm{id},\mathrm{id})\cong L(I)$ なので $\mathcal E'$ は積と単位で閉じ，厳密なモノイダル圏である．$L\colon\mathcal C\to\mathcal E'$ は充満忠実かつ本質的全射なので圏同値（ch06 定理~\ref{thm:06-equivalence}）．
+\end{proof}
+
+\subsection{一貫性定理}
+
+\begin{definition}[構造射]
+対象 $A_1,\dots,A_n$ から $\otimes$, $I$ と括弧で作られる表示を\textbf{語}という（例：$(A_1\otimes I)\otimes(A_2\otimes A_3)$）．語 $w$ の $\mathcal C$ における値を $w_{\mathcal C}$ と書く．$a,l,r$ とその逆，恒等射から $\otimes$ と合成で作られる射を\textbf{構造射}という．
+\end{definition}
+
+\begin{theorem}[Mac Lane の一貫性定理]\label{thm:31-coherence}
+同じ対象の列 $A_1,\dots,A_n$（この順）から作られる二つの語 $w,w'$ の間の構造射 $f,g\colon w_{\mathcal C}\to w'_{\mathcal C}$ は等しい．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:31-strictification} の $(L,\phi,\phi_0)$ を用いる．$\mathcal E'$ は厳密なので，語 $w$ の $\mathcal E'$ における値は $L(A_1)\circ\cdots\circ L(A_n)\eqdef\Pi$ である（$I$ は単位に写る）．各語 $w$ に対し，$\phi$, $\phi_0$ とその $\circ$ による積から，同型 $\phi_w\colon\Pi\to L(w_{\mathcal C})$ を語の構成についての帰納法で定める：$\phi_{A_i}=\mathrm{id}$, $\phi_I=\phi_0$, $\phi_{u\otimes v}\defeq\phi_{u_{\mathcal C},v_{\mathcal C}}\circ(\phi_u\circ\phi_v)$．
+\emph{主張：任意の構造射 $s\colon w_{\mathcal C}\to w'_{\mathcal C}$ について $L(s)\circ\phi_w=\phi_{w'}$．} $s=a,l,r$ のときは定義~\ref{def:31-monoidal-functor} の三つの等式（の両辺に $\phi_u\circ\phi_v\circ\phi_t$ を合成したもの）である．逆射については両辺の逆をとる．$s=s_1\otimes s_2$ のときは，$\phi$ の自然性 $L(s_1\otimes s_2)\circ\phi_{u,v}=\phi_{u',v'}\circ(L(s_1)\circ L(s_2))$ と帰納法の仮定から．合成については明らか．
+したがって $L(f)=\phi_{w'}\circ\phi_w^{-1}=L(g)$ で，$L$ は忠実なので $f=g$．
+\end{proof}
+
+\begin{remark}
+一貫性定理により，モノイダル圏の計算では括弧と単位対象を省略してよい（構造射は一意に定まる）．ただし「同じ対象を並べ替える」射（例：$A\otimes A\to A\otimes A$ の恒等射以外の構造的な射）はここでは扱っていないことに注意する．$A\otimes B$ と $B\otimes A$ の同一視は対称性・組紐という追加の構造であり，その一貫性は別の定理である（\S\ref{sec:31-2}）．
+\end{remark}
+
+\subsection*{\S\ref{sec:31-1} の演習}
+
+\begin{exercise}\label{ex:31-s1-lr}
+三角等式と五角形等式から $l_I=r_I$ が従うことを，一貫性定理（定理~\ref{thm:31-coherence}）を用いて示せ．
+\end{exercise}
+\begin{solution}
+$l_I,r_I\colon I\otimes I\to I$ はともに語 $I\otimes I$ から語 $I$ への構造射なので，定理~\ref{thm:31-coherence} により等しい（$n=0$ の場合）．
+\end{solution}

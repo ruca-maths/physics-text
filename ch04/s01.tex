@@ -1,0 +1,157 @@
+\section{複素数と複素平面}\label{sec:04-1}
+
+\subsection{複素数の代数と極形式}
+
+$\C$ の構成（$\R^2$ に積 $(a,b)(c,d)=(ac-bd,ad+bc)$ を入れた体）と $|z|$，複素共役 $\bar z$ は ch00 \S\ref{sec:00-5} による．$z=x+\ii y$（$x,y\in\R$）について $\Re z=x$, $\Im z=y$．
+
+\begin{proposition}[絶対値と共役]\label{prop:04-abs}
+任意の $z,w\in\C$ について
+\begin{gather*}
+\overline{z+w}=\bar z+\bar w,\quad\overline{zw}=\bar z\bar w,\quad|z|^2=z\bar z,\quad|zw|=|z||w|,\\
+|z+w|\le|z|+|w|,\quad\bigl||z|-|w|\bigr|\le|z-w|,
+\end{gather*}
+$|\Re z|,|\Im z|\le|z|\le|\Re z|+|\Im z|$．$z\ne0$ ならば $z^{-1}=\bar z/|z|^2$．$|z-w|$ は $\R^2$ の Euclid 距離に一致する．
+\end{proposition}
+\begin{proof}
+定義から計算する．三角不等式：$|z+w|^2=|z|^2+2\Re(z\bar w)+|w|^2\le(|z|+|w|)^2$．
+\end{proof}
+
+\begin{definition}[偏角と極形式]
+ch02 補題~\ref{lem:02-roots} により，$z\ne0$ は
+\[
+z=|z|(\cos\theta+\ii\sin\theta)\qquad(\theta\in\R)
+\]
+と書ける．このような $\theta$ を $z$ の\textbf{偏角}といい，$\arg z$ と書く．偏角は $2\pi$ の整数倍を除いて一意に定まる（$\cos\theta=\cos\theta'$, $\sin\theta=\sin\theta'\Leftrightarrow\theta-\theta'\in2\pi\Z$；ch01 定理~\ref{thm:01-trig}）．$(-\pi,\pi]$ に属する偏角を\textbf{主値}といい $\operatorname{Arg}z$ と書く．
+\end{definition}
+
+\begin{proposition}[de Moivre の公式と冪根]\label{prop:04-roots}
+\begin{enumerate}
+\item $(\cos\alpha+\ii\sin\alpha)(\cos\beta+\ii\sin\beta)=\cos(\alpha+\beta)+\ii\sin(\alpha+\beta)$．したがって $\arg(zw)\equiv\arg z+\arg w\pmod{2\pi}$，$(\cos\theta+\ii\sin\theta)^n=\cos n\theta+\ii\sin n\theta$．
+\item $w\ne0$, $n\ge1$ について，$z^n=w$ の解はちょうど $n$ 個あり，$w=r(\cos\theta+\ii\sin\theta)$ のとき
+\[
+z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qquad(k=0,1,\dots,n-1).
+\]
+特に 1 の $n$ 乗根は $\zeta^k$（$\zeta=\cos\frac{2\pi}n+\ii\sin\frac{2\pi}n$, $k=0,\dots,n-1$）で，$\sum_{k=0}^{n-1}\zeta^{km}=n$（$n\mid m$），$0$（$n\nmid m$）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 加法定理（ch01 定理~\ref{thm:01-trig}）．(2) $z_k^n=w$ は (1) から．$z_k$ は相異なり（偏角が $[0,2\pi)$ の範囲で異なる），$z^n-w$ の根は高々 $n$ 個（ch02 補題~\ref{lem:02-roots}）．最後の和は等比級数．
+\end{proof}
+
+\subsection{複素数列と級数}
+
+\begin{proposition}[複素数列の収束]\label{prop:04-complex-seq}
+複素数列 $z_n$ について
+\begin{enumerate}
+\item $z_n\to z$ $\Leftrightarrow$ $\Re z_n\to\Re z$ かつ $\Im z_n\to\Im z$．
+\item（完備性）$z_n$ が Cauchy 列ならば収束する．
+\item（Bolzano--Weierstrass）有界な複素数列は収束部分列をもつ．
+\item $\sum|z_n|<\infty$（絶対収束）ならば $\sum z_n$ は収束し，任意の並べ替えで同じ和をもつ．絶対収束級数の Cauchy 積は絶対収束し，和は積に等しい．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)(2)(3) 実部・虚部に分けて ch01 の結果（定理~\ref{thm:01-completeness}）を適用する．(4) ch01 定理~\ref{thm:01-abs-rearr}, \ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．
+\end{proof}
+
+\begin{definition}[複素関数の極限と連続性]
+$A\subset\C$ 上の $f\colon A\to\C$ について，極限 $\lim_{z\to a}f(z)$ と連続性は ch03 定義~\ref{def:03-continuity} と同じく定める．関数列 $f_n\colon A\to\C$ が $f$ に\textbf{一様収束}するとは $\sup_A|f_n-f|\to0$，\textbf{広義一様収束}するとは $A$ の各コンパクト部分集合上で一様収束することをいう．一様収束極限は連続であり，Weierstrass の M 判定法が成り立つ（ch01 定理~\ref{thm:01-unif-limit}, \ref{thm:01-M-test} と同じ証明）．
+\end{definition}
+
+\begin{proposition}[開集合の連結性]\label{prop:04-connected}
+開集合 $U\subset\C$ について，$U$ が連結 $\Leftrightarrow$ $U$ が弧状連結．さらにこのとき，$U$ の任意の 2 点は $U$ 内の折れ線（有限個の線分をつないだ曲線）で結べる．
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) $U=V_1\sqcup V_2$（空でない開集合）とし $p\in V_1$, $q\in V_2$ を道 $\gamma$ で結ぶ．$t_0=\sup\{t\st\gamma([0,t])\subset V_1\}$ とすると，$\gamma(t_0)$ が $V_1$ に属しても $V_2$ に属しても開性と連続性に矛盾．
+($\Rightarrow$) $p\in U$ と折れ線で結べる点の集合を $W$ とすると，$W$ と $U\setminus W$ はともに開（円板内の点は中心と線分で結べる）．$p\in W$ なので連結性から $W=U$．
+\end{proof}
+
+\subsection{Riemann 球面}
+
+\begin{definition}[Riemann 球面]
+$\hat\C\defeq\C\cup\{\infty\}$ を，立体射影
+\[
+\sigma\colon S^2\setminus\{N\}\to\C,\qquad\sigma(x_1,x_2,x_3)=\frac{x_1+\ii x_2}{1-x_3}\qquad(N=(0,0,1))
+\]
+によって単位球面 $S^2\subset\R^3$ と同一視し（$N\leftrightarrow\infty$），$S^2$ の距離で位相を入れたものを \textbf{Riemann 球面}という．
+\end{definition}
+
+\begin{proposition}[立体射影]\label{prop:04-stereographic}
+$\sigma$ は全単射で，逆写像は
+\[
+\sigma^{-1}(z)=\Bigl(\frac{2\Re z}{|z|^2+1},\frac{2\Im z}{|z|^2+1},\frac{|z|^2-1}{|z|^2+1}\Bigr).
+\]
+$\hat\C$ の点列 $z_n\in\C$ について $z_n\to\infty$ $\Leftrightarrow$ $|z_n|\to\infty$．球面上の弦の距離は $\chi(z,w)=\dfrac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$，$\chi(z,\infty)=\dfrac2{\sqrt{1+|z|^2}}$．$\hat\C$ はコンパクトである．
+\end{proposition}
+\begin{proof}
+$x=\sigma^{-1}(z)$ が $S^2$ 上にあり $\sigma(x)=z$ となることを直接確かめる．$\sigma(x)$ から $x$ を求めると，$|\sigma(x)|^2=\frac{1+x_3}{1-x_3}$ から $x_3$ が定まり，単射性を得る．弦の距離は展開して計算する．コンパクト性は $S^2$ が $\R^3$ の有界閉集合であること（ch03 定理~\ref{thm:03-heine-borel}）．
+\end{proof}
+
+\subsection{一次分数変換}
+
+\begin{definition}[一次分数変換]
+$ad-bc\ne0$ の複素数 $a,b,c,d$ に対し
+\[
+T(z)=\frac{az+b}{cz+d}
+\]
+を $\hat\C$ の写像として（$c\ne0$ のとき $T(-d/c)=\infty$, $T(\infty)=a/c$；$c=0$ のとき $T(\infty)=\infty$ と約束して）定め，\textbf{一次分数変換}（Möbius 変換）という．
+\end{definition}
+
+\begin{proposition}[一次分数変換の群]\label{prop:04-mobius-group}
+行列 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\GL(2,\C)$ の定める一次分数変換を $T_A$ と書くと
+\[
+T_A\circ T_B=T_{AB},\qquad T_A=\id\ \Leftrightarrow\ A\in\C^\times I .
+\]
+したがって一次分数変換は $\hat\C$ の全単射で，合成について群 $\GL(2,\C)/\C^\times\cong\SL(2,\C)/\{\pm I\}$ をなす．
+\end{proposition}
+\begin{proof}
+$T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ ならば $cz^2+(d-a)z-b=0$ が全 $z$ で成り立ち $b=c=0$, $a=d$．
+\end{proof}
+
+\begin{proposition}[円円対応]\label{prop:04-circles}
+一次分数変換は，$\hat\C$ の「一般化された円」（円，または $\infty$ を加えた直線）を一般化された円に写す．
+\end{proposition}
+\begin{proof}
+一般化された円は
+\[
+\alpha|z|^2+\beta z+\bar\beta\bar z+\gamma=0\qquad(\alpha,\gamma\in\R,\ |\beta|^2>\alpha\gamma)
+\]
+の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c\ne0$ のとき $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動・回転拡大 $z\mapsto\lambda z$・反転 $z\mapsto1/z$ の合成である．前二者が方程式の形を保つことは明らか．$w=1/z$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．
+\end{proof}
+
+\begin{proposition}[3 点の像と複比]\label{prop:04-cross-ratio}
+相異なる $z_1,z_2,z_3\in\hat\C$ と相異なる $w_1,w_2,w_3\in\hat\C$ に対し，$T(z_j)=w_j$（$j=1,2,3$）を満たす一次分数変換 $T$ がただ一つ存在する．\textbf{複比}
+\[
+(z,z_1,z_2,z_3)\defeq\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}
+\]
+（$\infty$ を含むときは極限で定める）は一次分数変換で不変である．
+\end{proposition}
+\begin{proof}
+$S(z)=(z,z_1,z_2,z_3)$ は $z_1,z_2,z_3$ を $0,1,\infty$ に写す一次分数変換．$0,1,\infty$ を固定する一次分数変換は恒等写像（$T(\infty)=\infty$ から $c=0$，$T(0)=0$ から $b=0$，$T(1)=1$ から $a=d$）．よって存在と一意性は $T=S_w^{-1}\circ S_z$ から．不変性：$S\circ T^{-1}$ は $T(z_j)$ を $0,1,\infty$ に写す．
+\end{proof}
+
+\begin{example}[Cayley 変換]
+$C(z)=\dfrac{z-\ii}{z+\ii}$ は上半平面 $\mathbb H=\{\Im z>0\}$ を単位円板 $\mathbb D$ に全単射に写す（$|z-\ii|<|z+\ii|\Leftrightarrow\Im z>0$）．実軸は単位円周（から $1$ を除いたもの）に写る．
+\end{example}
+
+\subsection*{\S\ref{sec:04-1} の演習}
+
+\begin{exercise}\label{ex:04-s1-parallelogram}
+$|z+w|^2+|z-w|^2=2(|z|^2+|w|^2)$ を示し，幾何学的意味を述べよ．
+\end{exercise}
+\begin{solution}
+展開すると交差項 $\pm2\Re(z\bar w)$ が打ち消す．平行四辺形の対角線の長さの二乗和は四辺の二乗和に等しい（中線定理）．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s1-roots}
+$z^4=-16$ の解をすべて求めよ．
+\end{exercise}
+\begin{solution}
+$-16=16(\cos\pi+\ii\sin\pi)$ なので $z=2(\cos\frac{\pi+2\pi k}4+\ii\sin\frac{\pi+2\pi k}4)$，すなわち $\pm\sqrt2\pm\ii\sqrt2$．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s1-mobius}
+$0,1,\infty$ をそれぞれ $\ii,0,-\ii$ に写す一次分数変換を求めよ．
+\end{exercise}
+\begin{solution}
+$T(z)=\frac{az+b}{cz+d}$ で $T(\infty)=a/c=-\ii$, $T(0)=b/d=\ii$, $T(1)=0$ から $a=-b$．$c=\ii a$, $d=-\ii b=\ii a$．$T(z)=\frac{z-1}{\ii z+\ii}=-\ii\frac{z-1}{z+1}$．
+\end{solution}

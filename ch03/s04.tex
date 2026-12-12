@@ -1,0 +1,157 @@
+\section{逆関数定理と陰関数定理}\label{sec:03-4}
+
+\subsection{逆関数定理}
+
+\begin{definition}[微分同相]
+開集合 $U,V\subset\R^n$ の間の全単射 $\Phi\colon U\to V$ で，$\Phi$ と $\Phi^{-1}$ がともに $C^k$ 級（$k\ge1$）であるものを \textbf{$C^k$ 微分同相}という．
+\end{definition}
+
+$C^1$ 微分同相 $\Phi$ について，$\Phi^{-1}\circ\Phi=\id$ に連鎖律を適用すると $D\Phi^{-1}(\Phi(x))D\Phi(x)=I$ なので，$D\Phi(x)$ は可逆でなければならない．逆関数定理はこの必要条件が\emph{局所的には}十分であることを主張する．
+
+\begin{theorem}[逆関数定理]\label{thm:03-inverse}
+$U\subset\R^n$ を開集合，$f\colon U\to\R^n$ を $C^1$ 級，$a\in U$ で $Df(a)$ が可逆とする．このとき $a$ の開近傍 $W\subset U$ と $f(a)$ の開近傍 $V$ が存在して
+\begin{enumerate}
+\item $f|_W\colon W\to V$ は全単射，
+\item 逆写像 $g=(f|_W)^{-1}\colon V\to W$ は $C^1$ 級で，$\forall y\in V\ \ Dg(y)=Df(g(y))^{-1}$．
+\end{enumerate}
+さらに $f$ が $C^k$ 級（$1\le k\le\infty$）ならば $g$ も $C^k$ 級である．
+\end{theorem}
+\begin{proof}
+$A\defeq Df(a)$, $\lambda\defeq1/(2\norm{A^{-1}})$ とおき，$Df$ の連続性により開球 $W=B(a,\rho)\subset U$ を
+\[
+\forall x\in W\quad\norm{Df(x)-A}<\lambda
+\]
+となるようにとる．各 $y\in\R^n$ に対し $\varphi_y(x)\defeq x+A^{-1}(y-f(x))$ とおくと $D\varphi_y(x)=A^{-1}(A-Df(x))$, $\norm{D\varphi_y(x)}<\frac12$ なので，平均値不等式（定理~\ref{thm:03-mvi}；$W$ は凸）により
+\begin{equation}\label{eq:03-contr}
+\norm{\varphi_y(x_1)-\varphi_y(x_2)}\le\tfrac12\norm{x_1-x_2}\qquad(x_1,x_2\in W).
+\end{equation}
+$f(x)=y\Leftrightarrow\varphi_y(x)=x$ であり，\eqref{eq:03-contr} により不動点は高々一つなので $f$ は $W$ 上で単射．$V\defeq f(W)$ とおく．
+
+\emph{$V$ は開集合.} $y_0=f(x_0)$, $x_0\in W$ とし，$\bar B(x_0,r)\subset W$ をとる．$\norm{y-y_0}<\lambda r$ ならば，$x\in\bar B(x_0,r)$ について
+\[
+\norm{\varphi_y(x)-x_0}\le\norm{\varphi_y(x)-\varphi_y(x_0)}+\norm{\varphi_y(x_0)-x_0}\le\tfrac r2+\norm{A^{-1}}\lambda r=r.
+\]
+よって $\varphi_y$ は完備距離空間 $\bar B(x_0,r)$（$\R^n$ の閉集合）の縮小写像で，縮小写像の原理（ch01 定理~\ref{thm:01-contraction}）により不動点 $x$ をもち $f(x)=y$．ゆえに $B(y_0,\lambda r)\subset V$．
+
+\emph{$Df(x)$ の可逆性.} $x\in W$ について $\norm{A^{-1}(Df(x)-A)}<\frac12$ なので，Neumann 級数（ch02 命題~\ref{prop:02-neumann}）により $A^{-1}Df(x)=I-A^{-1}(A-Df(x))$ は可逆で，$Df(x)$ も可逆．
+
+\emph{$g$ の微分可能性.} $y,y+k\in V$, $x=g(y)$, $h=g(y+k)-x$ とおく．$\varphi_y(x+h)-\varphi_y(x)=h-A^{-1}k$ と \eqref{eq:03-contr} から $\norm h-\norm{A^{-1}k}\le\frac12\norm h$，すなわち
+\[
+\norm h\le2\norm{A^{-1}}\norm k=\norm k/\lambda .
+\]
+特に $g$ は連続．$T=Df(x)^{-1}$ とおくと $g(y+k)-g(y)-Tk=h-Tk=-T\bigl(f(x+h)-f(x)-Df(x)h\bigr)$ なので（$k\ne0$ ならば $h\ne0$）
+\[
+\frac{\norm{g(y+k)-g(y)-Tk}}{\norm k}\le\frac{\norm T}{\lambda}\cdot\frac{\norm{f(x+h)-f(x)-Df(x)h}}{\norm h}\longrightarrow0\quad(k\to0).
+\]
+よって $Dg(y)=Df(g(y))^{-1}$．
+
+\emph{正則性.} $Dg=\mathrm{inv}\circ Df\circ g$ で，$\mathrm{inv}\colon\GL(n)\to\GL(n)$, $X\mapsto X^{-1}$ は Cramer の公式（ch02 命題~\ref{prop:02-adjugate}）により成分の有理関数なので $C^\infty$ 級．$g$ が連続，$Df$ が連続なので $Dg$ は連続で $g\in C^1$．$f\in C^k$ ならば，$g\in C^j$（$j<k$）から $Dg=\mathrm{inv}\circ Df\circ g\in C^j$，すなわち $g\in C^{j+1}$．帰納法で $g\in C^k$．
+\end{proof}
+
+\begin{corollary}[開写像性]\label{cor:03-open-map}
+$f\colon U\to\R^n$ が $C^1$ 級で，すべての $x\in U$ で $Df(x)$ が可逆ならば，$f$ は開写像（開集合を開集合に写す）である．さらに $f$ が単射ならば $f\colon U\to f(U)$ は $C^1$ 微分同相である．
+\end{corollary}
+\begin{proof}
+各点で逆関数定理を適用する．単射ならば逆写像は局所的に定理の $g$ と一致する．
+\end{proof}
+
+\begin{example}[極座標]
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $\det D\Phi=r$ なので，$r>0$ の各点の近くで局所的な $C^\infty$ 微分同相であり，$(0,\infty)\times(\theta_0,\theta_0+2\pi)$ 上では単射なので微分同相である．しかし $(0,\infty)\times\R$ 上では単射でない．逆関数定理は局所的な主張である．
+\end{example}
+
+\subsection{陰関数定理}
+
+$\R^n\times\R^m$ の点を $(x,y)$ と書き，$F\colon U\to\R^m$（$U\subset\R^{n+m}$）について，$D_xF$（$m\times n$）と $D_yF$（$m\times m$）を $x$ と $y$ についての偏微分の Jacobi 行列とする．$DF=(D_xF\ \ D_yF)$．
+
+\begin{theorem}[陰関数定理]\label{thm:03-implicit}
+$U\subset\R^n\times\R^m$ を開集合，$F\colon U\to\R^m$ を $C^k$ 級（$k\ge1$），$(a,b)\in U$ で
+\[
+F(a,b)=0,\qquad\det D_yF(a,b)\ne0
+\]
+とする．このとき $a$ の開近傍 $V\subset\R^n$，$(a,b)$ の開近傍 $W\subset U$，$C^k$ 写像 $\phi\colon V\to\R^m$ が存在して
+\[
+\{(x,y)\in W\st F(x,y)=0\}=\{(x,\phi(x))\st x\in V\},
+\]
+\[
+D\phi(x)=-D_yF(x,\phi(x))^{-1}\,D_xF(x,\phi(x))\qquad(x\in V).
+\]
+\end{theorem}
+\begin{proof}
+$\Phi(x,y)\defeq(x,F(x,y))$ は $C^k$ 級で
+\[
+D\Phi(a,b)=\begin{pmatrix}I_n&0\\D_xF(a,b)&D_yF(a,b)\end{pmatrix},\qquad\det D\Phi(a,b)=\det D_yF(a,b)\ne0
+\]
+（ch02 命題~\ref{prop:02-det-examples}(1)）．逆関数定理により $(a,b)$ の開近傍 $W$ について $\Phi\colon W\to\Phi(W)$ は $C^k$ 微分同相．逆写像 $\Psi$ は第 1 成分を保つので $\Psi(x,z)=(x,\psi(x,z))$ の形である．$V\defeq\{x\in\R^n\st(x,0)\in\Phi(W)\}$ は開集合（$x\mapsto(x,0)$ の連続性），$\phi(x)\defeq\psi(x,0)$ は $C^k$ 級．$(x,y)\in W$ について
+\[
+F(x,y)=0\iff\Phi(x,y)=(x,0)\iff(x,y)=\Psi(x,0)=(x,\phi(x)).
+\]
+導関数の式は $F(x,\phi(x))=0$ に連鎖律を適用して $D_xF+D_yF\,D\phi=0$ から得る（$D_yF(x,\phi(x))$ は $W$ 上で可逆：$D\Phi$ が可逆だから）．
+\end{proof}
+
+\begin{example}
+$F(x,y)=x^2+y^2-1$ は $(a,b)$, $b\ne0$ の近くで $y=\phi(x)=\operatorname{sgn}(b)\sqrt{1-x^2}$ と解け，$\phi'(x)=-F_x/F_y=-x/y$．$b=0$ の点 $(\pm1,0)$ では $y$ について解けない（が $x$ について解ける）．
+\end{example}
+
+\subsection{部分多様体と接空間}
+
+\begin{definition}[$\R^n$ の部分多様体]\label{def:03-submanifold}
+$M\subset\R^n$ が \textbf{$d$ 次元の $C^k$ 部分多様体}であるとは，各 $p\in M$ に対し，開近傍 $W\ni p$ と $C^k$ 写像 $g\colon W\to\R^{n-d}$ で
+\[
+M\cap W=\{x\in W\st g(x)=0\},\qquad\rank Dg(x)=n-d\quad(x\in W)
+\]
+を満たすものが存在することをいう．このとき $T_pM\defeq\ker Dg(p)$ を $p$ における\textbf{接空間}という．
+\end{definition}
+
+\begin{proposition}[部分多様体の局所表示]\label{prop:03-submanifold}
+$M$ を $d$ 次元 $C^k$ 部分多様体，$p\in M$ とする．
+\begin{enumerate}
+\item（グラフ表示）座標を並べ替えると，$p$ の近くで $M$ は $C^k$ 関数 $\phi\colon V\to\R^{n-d}$（$V\subset\R^d$ 開）のグラフ $\{(u,\phi(u))\}$ である．
+\item $T_pM=\{\gamma'(0)\st\gamma\colon(-\varepsilon,\varepsilon)\to M\text{ は }C^1\text{ 曲線},\ \gamma(0)=p\}$．特に $T_pM$ は $g$ の選び方によらない $d$ 次元部分空間である．
+\item $g=(g_1,\dots,g_{n-d})$ について $\nabla g_1(p),\dots,\nabla g_{n-d}(p)$ は $T_pM$ の直交補空間 $(T_pM)^\perp$ の基底である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $Dg(p)$ は階数 $n-d$ なので，一次独立な $n-d$ 列を後ろに並べ替えると $D_yg(p)$ が可逆（$x=(u,y)\in\R^d\times\R^{n-d}$）．陰関数定理．
+(2) $\gamma$ が $M$ 上の曲線ならば $g(\gamma(t))=0$ を微分して $Dg(p)\gamma'(0)=0$．逆に $v\in\ker Dg(p)$ について，(1) の表示で $v=(v_u,v_y)$ とすると $\gamma(t)=(u_0+tv_u,\phi(u_0+tv_u))$ は $M$ 上の曲線で，$\gamma'(0)=(v_u,D\phi(u_0)v_u)$．陰関数定理の式から $D\phi(u_0)v_u=-(D_yg)^{-1}D_ug\,v_u=v_y$（$Dg(p)v=0$ より）．次元は次元定理で $n-(n-d)=d$．
+(3) $\nabla g_i(p)\cdot v=Dg_i(p)v=0$（$v\in T_pM$）で，$Dg(p)$ の行は一次独立．次元を比べる．
+\end{proof}
+
+\subsection{Lagrange の未定乗数法}
+
+\begin{theorem}[Lagrange の未定乗数法]\label{thm:03-lagrange}
+$U\subset\R^n$ を開集合，$f\colon U\to\R$, $g\colon U\to\R^k$（$k<n$）を $C^1$ 級，$M=g^{-1}(0)$ とする．$a\in M$ で $\rank Dg(a)=k$ であり，$f|_M$ が $a$ で極値をとるならば
+\[
+\exists\lambda=(\lambda_1,\dots,\lambda_k)\in\R^k\quad\nabla f(a)=\sum_{i=1}^k\lambda_i\nabla g_i(a).
+\]
+すなわち $L(x,\lambda)=f(x)-\lambda\cdot g(x)$ は $(a,\lambda)$ で $\nabla_{x,\lambda}L=0$ を満たす．
+\end{theorem}
+\begin{proof}
+$a$ の近傍 $W$ で $\rank Dg=k$（行列式が $0$ でない $k$ 次小行列式の連続性）なので，$M\cap W$ は $n-k$ 次元部分多様体．$v\in T_aM$ について $M$ 上の曲線 $\gamma$，$\gamma(0)=a$, $\gamma'(0)=v$ をとると（命題~\ref{prop:03-submanifold}(2)），$t\mapsto f(\gamma(t))$ は $t=0$ で極値をとるので $\nabla f(a)\cdot v=0$．よって $\nabla f(a)\in(T_aM)^\perp=\spn(\nabla g_i(a))$（命題~\ref{prop:03-submanifold}(3)）．
+\end{proof}
+
+\begin{example}[等周問題の有限次元版]
+$f(x)=x^{\mathsf T}Ax$（$A$ 対称）を単位球面 $g(x)=\norm x^2-1=0$ 上で最大化すると，Lagrange の条件は $2Ax=\lambda\cdot2x$，すなわち $x$ は $A$ の固有ベクトルで，$f(x)=\lambda$．球面はコンパクトなので最大値は存在し，それは最大固有値である（ch02 命題~\ref{prop:02-rayleigh} の別証明）．
+\end{example}
+
+\subsection*{\S\ref{sec:03-4} の演習}
+
+\begin{exercise}\label{ex:03-s4-lagrange}
+$f(x,y)=x^2+y^2$ を制約 $x^4+y^4=1$ の下で最大化・最小化せよ．
+\end{exercise}
+\begin{solution}
+$\nabla g=(4x^3,4y^3)\ne0$ on $M$．$(2x,2y)=\lambda(4x^3,4y^3)$ から $x=0$ または $y=0$ または $x^2=y^2$．$x=0$ で $f=1$，$x^2=y^2$ で $2x^4=1$, $f=\sqrt2$．$M$ はコンパクトなので最大値 $\sqrt2$，最小値 $1$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s4-son}
+$\Or(n)=\{X\in M_n(\R)\st X^{\mathsf T}X=I\}$ が $M_n(\R)\cong\R^{n^2}$ の $n(n-1)/2$ 次元部分多様体であり，$T_I\Or(n)=\{H\st H^{\mathsf T}=-H\}$ であることを示せ．
+\end{exercise}
+\begin{solution}
+$g(X)=X^{\mathsf T}X-I$ を対称行列の空間（$n(n+1)/2$ 次元）への写像とみる．$Dg(X)H=X^{\mathsf T}H+H^{\mathsf T}X$ は $X\in\Or(n)$ で全射（対称 $S$ について $H=\frac12XS$）．$\ker Dg(I)$ は歪対称行列．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s4-inverse-global}
+$f(x,y)=(e^x\cos y,e^x\sin y)$ は各点で $Df$ が可逆だが単射でないことを示せ．
+\end{exercise}
+\begin{solution}
+$\det Df=e^{2x}>0$．$f(x,y+2\pi)=f(x,y)$．
+\end{solution}

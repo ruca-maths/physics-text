@@ -1,0 +1,44 @@
+\section{線形空間と双対空間（無限次元を含む）}\label{sec:07-3}
+
+$V$ を $\K$ 上の線形空間とする（次元の有限性を仮定しない）．部分集合 $S$ が\textbf{一次独立}とは，その有限部分集合がすべて一次独立であることをいい，一次独立で $V$ を（有限一次結合で）張るものを\textbf{基底}（Hamel 基底）という．
+
+\begin{theorem}[基底の存在]\label{thm:07-basis}任意の線形空間 $V$ において，任意の一次独立な集合 $S_0$ は基底に延長できる．特に $V$ は基底をもつ．
+\end{theorem}
+\begin{proof}
+$S_0$ を含む一次独立な集合の全体を包含で順序づける．鎖 $\{S_\alpha\}$ の和 $\bigcup S_\alpha$ の有限部分集合は一つの $S_\alpha$ に含まれるので一次独立であり，上界である．Zorn の補題（ch00 定理~\ref{thm:00-choice}）により極大元 $S$ がある．$v\notin\spn S$ ならば $S\cup\{v\}$ は一次独立で極大性に反するので，$S$ は $V$ を張る．
+\end{proof}
+
+\begin{theorem}[次元の一意性]\label{thm:07-dimension}
+線形空間 $V$ の任意の二つの基底 $B$, $C$ は同じ濃度をもつ．この濃度を $\dim V$ と書く．
+\end{theorem}
+\begin{proof}
+一方が有限ならば ch02 定理~\ref{thm:02-dimension} の議論（交換補題）により他方も有限で個数が等しい．$B,C$ がともに無限とする．各 $c\in C$ について，$c$ を $B$ の元の一次結合で表すときに係数が $0$ でない元の有限集合 $B_c\subset B$ をとる（基底による表示の一意性からただ一つに定まる）．$B'=\bigcup_{c\in C}B_c$ とおくと $B'=B$ である：$b\in B\setminus B'$ があれば $C\subset\spn(B\setminus\{b\})$，したがって $V=\spn C\subset\spn(B\setminus\{b\})$ となり，$b$ が $B\setminus\{b\}$ の一次結合で書けて一次独立性に反する．ch00 系~\ref{cor:00-countable-union} により $|B|=|\bigcup_cB_c|\le|C|$（各 $B_c$ は有限，$C$ は無限）．対称性から $|C|\le|B|$ で，Schröder--Bernstein の定理（ch00 定理~\ref{thm:00-schroeder-bernstein}）により $|B|=|C|$．
+\end{proof}
+
+\begin{remark}
+物理で現れる無限次元空間（Hilbert 空間，関数空間）では，Hamel 基底ではなく，位相を用いた「完全正規直交系」や「Schauder 基底」が用いられる（ch09, ch13）．例えば $\ell^2$ の Hamel 基底は非可算であり（Baire の範疇定理による，ch09），構成的に書くことはできない．
+\end{remark}
+
+\begin{proposition}[無限次元の双対空間]\label{prop:07-dual-infinite}(1) $\iota\colon V\to V^{**}$, $\iota(v)(\varphi)=\varphi(v)$ は常に単射である．
+(2) $V$ が有限次元であるための必要十分条件は，$\iota$ が全射であることである．
+\end{proposition}
+\begin{proof}
+(1) $v\ne0$ を基底 $B$ に延長し（定理~\ref{thm:07-basis}），$\varphi(v)=1$，$B\setminus\{v\}$ 上で $0$ となる線形汎関数をとれば $\iota(v)(\varphi)\ne0$．
+(2) 有限次元なら ch02 命題~\ref{prop:02-dual}．無限次元とし，基底 $B$ をとる．$e_b^*\in V^*$（$b$ で $1$，他の基底ベクトルで $0$）の張る部分空間 $F\subset V^*$ は $V^*$ と異なる（$B$ の全元で $1$ となる汎関数は $B$ が無限なので $F$ に属さない）．$F$ の基底 $\{e_b^*\}$ を $V^*$ の基底に延長し，$F$ 上で $0$，追加した基底ベクトルの一つで $1$ となる $\Phi\in V^{**}$ をとる．$\Phi=\iota(v)$ とすると，$e_b^*(v)=0$ がすべての $b$ で成り立つので $v=0$，$\Phi=0$ となり矛盾．
+\end{proof}
+
+\begin{proposition}[商空間と次元]\label{prop:07-quotient-dim}
+部分空間 $W\subset V$ について $\dim V=\dim W+\dim V/W$（濃度の和）．
+\end{proposition}
+\begin{proof}
+$W$ の基底 $B_W$ を $V$ の基底 $B$ に延長すると（定理~\ref{thm:07-basis}），$\{b+W\st b\in B\setminus B_W\}$ は $V/W$ の基底．
+\end{proof}
+
+\subsection*{\S\ref{sec:07-3} の演習}
+
+\begin{exercise}\label{ex:07-s3-RQ}
+$\R$ を $\mathbb Q$ 上の線形空間とみるとき，その次元は連続体濃度であることを示せ．
+\end{exercise}
+\begin{solution}
+基底 $B$ について，$\R$ の元は $B$ の有限部分集合と有理係数で決まるので $|\R|\le|B|\cdot\aleph_0$（$B$ 無限）．$\R$ は可算でないので $B$ は無限かつ $|B|=|\R|$．
+\end{solution}

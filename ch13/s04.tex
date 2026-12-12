@@ -1,0 +1,122 @@
+\section{Fourier 変換と緩増加超関数}\label{sec:13-4}
+
+\subsection{$L^1$ 上の Fourier 変換}
+
+\begin{definition}[Fourier 変換]\label{def:13-fourier-L1}
+$f\in L^1(\R^n)$ について
+\[
+\hat f(\xi)=(\mathcal Ff)(\xi)\defeq(2\pi)^{-n/2}\int_{\R^n}e^{-\ii\xi\cdot x}f(x)\,\dd x\qquad(\xi\in\R^n).
+\]
+\end{definition}
+
+\begin{proposition}[Riemann--Lebesgue の補題]\label{prop:13-riemann-lebesgue}
+$f\in L^1(\R^n)$ ならば $\hat f$ は一様連続で $\norm{\hat f}_\infty\le(2\pi)^{-n/2}\norm f_1$，かつ $\hat f(\xi)\to0$（$|\xi|\to\infty$）．
+\end{proposition}
+\begin{proof}
+一様連続性は $|\hat f(\xi+h)-\hat f(\xi)|\le(2\pi)^{-n/2}\int|e^{-\ii h\cdot x}-1||f|$ と優収束定理．$\xi\ne0$ について $e^{-\ii\xi\cdot x}=-e^{-\ii\xi\cdot(x+\pi\xi/|\xi|^2)}$ なので $\hat f(\xi)=\frac12(2\pi)^{-n/2}\int e^{-\ii\xi\cdot x}\bigl(f(x)-f(x-\pi\xi/|\xi|^2)\bigr)\dd x$，$|\hat f(\xi)|\le\frac12(2\pi)^{-n/2}\norm{f-\tau_{\pi\xi/|\xi|^2}f}_1\to0$（ch08 命題~\ref{prop:08-translation}）．
+\end{proof}
+
+\subsection{Schwartz 空間と $L^2$ 上の Fourier 変換}
+
+\begin{theorem}[Schwartz 空間上の Fourier 変換]\label{thm:13-fourier-S}$\mathcal F\colon\Sch(\R^n)\to\Sch(\R^n)$ は連続線形な全単射で，逆は $\mathcal F^{-1}g(x)=(2\pi)^{-n/2}\int e^{\ii\xi\cdot x}g(\xi)\dd\xi$．さらに
+(1) $\widehat{\partial_j\varphi}=\ii\xi_j\hat\varphi$, $\widehat{x_j\varphi}=\ii\partial_{\xi_j}\hat\varphi$；
+(2) $\int\hat\varphi\psi=\int\varphi\hat\psi$；$\ip{\hat\varphi}{\hat\psi}=\ip\varphi\psi$（Parseval）；
+(3) $\widehat{\varphi*\psi}=(2\pi)^{n/2}\hat\varphi\hat\psi$；
+(4) $\widehat{e^{-|x|^2/2}}=e^{-|\xi|^2/2}$．
+\end{theorem}
+\begin{proof}
+(1) 積分記号下の微分と部分積分（ch08 系~\ref{cor:08-parameter}）．これより $\xi^\beta\partial^\alpha\hat\varphi=\ii^{\ldots}\mathcal F(\partial^\beta(x^\alpha\varphi))$ で，$|\xi^\beta\partial^\alpha\hat\varphi|\le C\norm{\partial^\beta(x^\alpha\varphi)}_{L^1}\le C'\sum p_{\alpha',\beta'}(\varphi)$（$(1+|x|)^{-n-1}$ の可積分性），すなわち $\mathcal F$ は $\Sch$ を連続に $\Sch$ に写す．(4) は ch10 補題~\ref{lem:10-gauss-ft}．(2) 第 1 式は Fubini．(3) Fubini．
+反転公式：$\varphi\in\Sch$, $\varepsilon>0$ について (2) を $\psi(\xi)=e^{\ii x\cdot\xi-\varepsilon^2|\xi|^2/2}$ に適用すると，(4) と平行移動・拡大の公式から
+$(2\pi)^{-n/2}\int e^{\ii x\cdot\xi}e^{-\varepsilon^2|\xi|^2/2}\hat\varphi(\xi)\dd\xi=\int\varphi(y)\,\gamma_\varepsilon(x-y)\dd y$（$\gamma_\varepsilon$ は分散 $\varepsilon^2$ の正規密度）．$\varepsilon\to0$ で左辺は $\mathcal F^{-1}\hat\varphi(x)$，右辺は $\varphi(x)$ に収束する（優収束定理，近似単位元）．Parseval は (2) で $\psi=\overline{\hat\varphi'}$ ととる．
+\end{proof}
+
+\begin{theorem}[Plancherel]\label{thm:13-plancherel}$\mathcal F$ は $L^2(\R^n)$ のユニタリー作用素に一意に延長される．
+\end{theorem}
+\begin{proof}
+$\Sch$ は $L^2$ で稠密（$C_c^\infty\subset\Sch$ と補題~\ref{lem:13-bump}(2)）で，$\mathcal F$ はその上で等長かつ全射（$\Sch\to\Sch$）．
+\end{proof}
+
+\begin{definition}[緩増加超関数]
+連続線形汎関数 $u\colon\Sch(\R^n)\to\C$ を\textbf{緩増加超関数}といい，その全体を $\Sch'(\R^n)$ と書く．$\pair{\hat u}\varphi\defeq\pair u{\hat\varphi}$, $\pair{\partial^\alpha u}\varphi=(-1)^{|\alpha|}\pair u{\partial^\alpha\varphi}$ と定める．多項式増大の可測関数，有限測度，$\mathcal E'$ の元は $\Sch'$ に属する．
+\end{definition}
+
+\begin{corollary}\label{cor:13-fourier-S'}$\mathcal F$ は $\Sch'(\R^n)$ 上の（弱 * 位相について連続な）線形同型で，$\Sch$ と $L^2$ 上の $\mathcal F$ を延長する．$\hat\delta_0=(2\pi)^{-n/2}$, $\hat1=(2\pi)^{n/2}\delta_0$．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:13-fourier-S}(2) により $\Sch$ 上で定義が一致し，$\mathcal F^{-1}$ の転置が逆を与える．$\pair{\hat\delta_0}\varphi=\hat\varphi(0)=(2\pi)^{-n/2}\int\varphi$．$\pair{\hat1}\varphi=\int\hat\varphi=(2\pi)^{n/2}\mathcal F^{-1}\hat\varphi(0)$．
+\end{proof}
+
+\begin{theorem}[不確定性原理]\label{thm:13-uncertainty}
+$\psi\in\Sch(\R)$ について
+\[
+\norm\psi_{L^2}^2\le2\,\norm{x\psi}_{L^2}\,\norm{\xi\hat\psi}_{L^2},
+\]
+等号は $\psi(x)=ce^{-ax^2}$（$a>0$）のときに成り立つ．したがって $\norm\psi=1$ のとき，位置と運動量の分散について $\Delta x\,\Delta\xi\ge\frac12$（中心を $0$ に平行移動した後）．
+\end{theorem}
+\begin{proof}
+部分積分で $\norm\psi^2=\int|\psi|^2\dd x=-\int x\frac{\dd}{\dd x}|\psi|^2\dd x=-2\Re\int x\bar\psi\psi'\dd x\le2\norm{x\psi}\norm{\psi'}$（Cauchy--Schwarz），Plancherel と定理~\ref{thm:13-fourier-S}(1) で $\norm{\psi'}=\norm{\xi\hat\psi}$．等号は $\psi'=-2ax\psi$（$x\psi$ と $\psi'$ が実数倍で比例）のとき．平行移動 $\psi(x+x_0)e^{-\ii\xi_0x}$ でノルムは変わらない．
+\end{proof}
+
+\subsection{Fourier 級数}
+
+\begin{theorem}[Fourier 級数]\label{thm:13-fourier-series}$\{e^{\ii k\theta}/\sqrt{2\pi}\}_{k\in\Z}$ は $L^2([0,2\pi])$ の正規直交基底である．$f\in C^1$ が $2\pi$-周期的ならば Fourier 級数（記法 \S5.3）は一様に $f$ に収束する．
+\end{theorem}
+\begin{proof}
+連続な周期関数 $f$ について，Cesàro 平均 $\sigma_Nf=\frac1N\sum_{m<N}\sum_{|k|\le m}\hat f(k)e^{\ii k\theta}=K_N*f$ の核（Fejér 核）$K_N(\theta)=\frac1{2\pi N}\bigl(\frac{\sin(N\theta/2)}{\sin(\theta/2)}\bigr)^2$ は非負，積分 $1$，$\delta\le|\theta|\le\pi$ 上で一様に $0$ に収束する近似単位元なので，$\sigma_Nf\to f$ 一様．よって三角多項式は連続周期関数の中で一様稠密，したがって $L^2$ で稠密（ch08 系~\ref{cor:08-cc-dense}）．$C^1$ の場合 $|\hat f(k)|=|\widehat{f'}(k)|/|k|$ と Cauchy--Schwarz・Parseval から $\sum|\hat f(k)|<\infty$．
+\end{proof}
+
+\begin{theorem}[Dirichlet の定理：各点収束]\label{thm:13-dirichlet-pointwise}
+$f$ を $2\pi$-周期で $[0,2\pi]$ 上可積分な関数とし，点 $\theta_0$ で左右の極限 $f(\theta_0\pm0)$ が存在して
+\[
+\int_0^\delta\frac{|f(\theta_0+t)-f(\theta_0+0)|+|f(\theta_0-t)-f(\theta_0-0)|}t\,\dd t<\infty
+\]
+（\textbf{Dini の条件}；例えば $f$ が区分的 $C^1$）を満たすならば，Fourier 級数の部分和 $S_Nf(\theta_0)=\sum_{|k|\le N}\hat f(k)e^{\ii k\theta_0}$ は $\frac12(f(\theta_0+0)+f(\theta_0-0))$ に収束する．
+\end{theorem}
+\begin{proof}
+$\hat f(k)=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-\ii k\theta}\dd\theta$（記法 \S5.3）とすると，$S_Nf(\theta_0)=\int_{-\pi}^{\pi}f(\theta_0+t)D_N(t)\dd t$，\textbf{Dirichlet 核} $D_N(t)=\frac1{2\pi}\sum_{|k|\le N}e^{\ii kt}=\frac{\sin((N+\frac12)t)}{2\pi\sin(t/2)}$ は偶関数で $\int_0^\pi D_N=\frac12$．よって
+\begin{gather*}
+S_Nf(\theta_0)-\tfrac12(f(\theta_0+0)+f(\theta_0-0))=\int_0^\pi g(t)\sin((N+\tfrac12)t)\,\dd t,\\
+g(t)=\frac{f(\theta_0+t)-f(\theta_0+0)+f(\theta_0-t)-f(\theta_0-0)}{2\pi\sin(t/2)}.
+\end{gather*}
+$\sin(t/2)\ge t/\pi$（$0\le t\le\pi$）と Dini の条件から $g\in L^1([0,\pi])$．Riemann--Lebesgue の補題（命題~\ref{prop:13-riemann-lebesgue}，$g\1_{[0,\pi]}$ に適用）により右辺は $0$ に収束する．
+\end{proof}
+
+\begin{example}[Gibbs 現象と Basel 問題]
+$f(\theta)=\theta$（$-\pi<\theta<\pi$，周期的に延長）の Fourier 級数は $2\sum_{k\ge1}\frac{(-1)^{k+1}}k\sin k\theta$ で，$|\theta|<\pi$ では $f$ に，$\theta=\pi$ では $0=\frac12(\pi+(-\pi))$ に収束する．Parseval の等式 $\frac1{2\pi}\int_{-\pi}^\pi\theta^2\dd\theta=\sum_k|\hat f(k)|^2$ から $\frac{\pi^2}3=2\sum_{k\ge1}\frac1{k^2}$，すなわち $\sum1/k^2=\pi^2/6$（ch04 例~\ref{ex:04-basel} の別証明）．
+\end{example}
+
+\subsection{Hermite 関数}
+
+\begin{definition}[Hermite 関数]
+$a=\frac1{\sqrt2}(x+\frac{\dd}{\dd x})$, $a^\dagger=\frac1{\sqrt2}(x-\frac{\dd}{\dd x})$（$\Sch(\R)$ 上）とし，$h_0(x)=\pi^{-1/4}e^{-x^2/2}$, $h_k=(k!)^{-1/2}(a^\dagger)^kh_0$ とおく．多次元では $h_k=h_{k_1}\otimes\cdots\otimes h_{k_n}$（$k\in\N^n$）．
+\end{definition}
+
+\begin{theorem}[Hermite 展開]\label{thm:13-hermite}(1) $\{h_k\}_{k\in\N^n}$ は $L^2(\R^n)$ の正規直交基底で，$(-\Delta+|x|^2)h_k=(2|k|+n)h_k$．
+(2) $\varphi\mapsto(\ip{h_k}\varphi)_{k}$ は $\Sch(\R^n)$ から急減少多重数列の空間 $\mathfrak s(\N^n)=\{c\mid\sup_k(1+|k|)^m|c_k|<\infty\ \forall m\}$ への位相同型であり，$\Sch'(\R^n)$ は多項式増大の数列の空間と $\pair u\varphi=\sum_ku_kc_k$（$u_k=\pair u{h_k}$）で同一視される．$\N^n$ を $|k|$ の順に番号づけると，$\mathfrak s(\N^n)$ は ch10 の $\mathfrak s$ と同型である．
+\end{theorem}
+\begin{proof}
+(1) $n=1$．$\Sch$ 上で $[a,a^\dagger]=1$, $a^\dagger$ は $a$ の形式随伴，$ah_0=0$．帰納法で $ah_k=\sqrt kh_{k-1}$, $a^\dagger h_k=\sqrt{k+1}h_{k+1}$, $a^\dagger ah_k=kh_k$ と正規直交性が従い，$-\frac{\dd^2}{\dd x^2}+x^2=2a^\dagger a+1$．完全性：$f\in L^2$ がすべての $h_k$ と直交すれば，$h_k$ は $x^je^{-x^2/2}$（$j\le k$）を張るので $\int f(x)x^je^{-x^2/2}\dd x=0$ ($\forall j$)．$g(\xi)=\int f(x)e^{-x^2/2}e^{-\ii\xi x}\dd x=\sum_j\frac{(-\ii\xi)^j}{j!}\int fx^je^{-x^2/2}=0$（$\sum|\xi x|^j/j!=e^{|\xi x|}$ と $fe^{-x^2/2}e^{|\xi x|}\in L^1$ による項別積分）．$fe^{-x^2/2}\in L^1\cap L^2$ の Fourier 変換が $0$ なので（Plancherel）$f=0$．多次元はテンソル積（ch09 定理~\ref{thm:09-tensor}）．
+(2) $H=-\Delta+|x|^2$ は $\Sch$ 上対称なので $c_k=\ip{h_k}\varphi$ は $(2|k|+n)^mc_k=\ip{h_k}{H^m\varphi}$，$|c_k|\le(2|k|+n)^{-m}\norm{H^m\varphi}_{L^2}$ で，右辺は $\Sch$ のセミノルムで押さえられる．逆に $x_j=\frac1{\sqrt2}(a_j+a_j^\dagger)$, $\partial_j=\frac1{\sqrt2}(a_j-a_j^\dagger)$ と昇降の公式から $\norm{x^\beta\partial^\alpha h_k}_{L^2}\le C(1+|k|)^{(|\alpha|+|\beta|)/2}$，さらに $\sup|g|\le C\sum_{|\gamma|\le n}\norm{\partial^\gamma g}_{L^2}$（1 次元では $|g(x)|^2\le2\norm g\norm{g'}$ を各変数に）により $\sup|x^\beta\partial^\alpha h_k|\le C(1+|k|)^{M}$．したがって $c\in\mathfrak s(\N^n)$ ならば $\sum c_kh_k$ は $\Sch$ で収束する．$\Sch'$ の同一視は $\Sch$ の同型の双対．番号づけ $j(k)$ について $|k|\le j(k)\le C(1+|k|)^n$ なので重みは同値．
+\end{proof}
+
+\begin{corollary}[$\Sch'$ 上の Gauss 測度]\label{cor:13-minlos}$\Sch(\R^n)$ 上の連続な半正定値対称双線形形式 $B$ に対し，$\Sch'(\R^n)$ 上の中心化 Gauss 測度 $\mu_B$（$\pair\omega f\sim N(0,B(f,f))$）が一意に存在する．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:13-hermite}(2) の同型で ch10 系~\ref{cor:10-gaussian-minlos} を移す．
+\end{proof}
+
+\subsection*{\S\ref{sec:13-4} の演習}
+
+\begin{exercise}\label{ex:13-s4-poisson}
+$\mathcal D'(\R)$ で $\sum_{k\in\Z}\delta_{2\pi k}=\frac1{2\pi}\sum_{k\in\Z}e^{\ii kx}$（Poisson の和公式）を示せ（右辺の級数の部分和の $\mathcal D'$ 収束として）．
+\end{exercise}
+\begin{solution}
+$\varphi\in C_c^\infty$ について $\Phi(\theta)=\sum_k\varphi(\theta+2\pi k)$ は滑らかな $2\pi$-周期関数．$\frac1{2\pi}\sum_{|k|\le N}\int e^{\ii kx}\varphi(x)\dd x=\sum_{|k|\le N}\hat\Phi(-k)$ は定理~\ref{thm:13-fourier-series} の一様収束により $\Phi(0)=\sum_k\varphi(2\pi k)$ に収束．
+\end{solution}
+
+\begin{exercise}\label{ex:13-s4-pv}
+$\mathcal F(\mathrm P\frac1x)=-\ii\sqrt{\frac\pi2}\,\mathrm{sgn}\,\xi$ を示せ．
+\end{exercise}
+\begin{solution}
+$x\cdot\mathrm P\frac1x=1$ を Fourier 変換して $\ii\partial_\xi\hat u=\sqrt{2\pi}\delta_0$，$\hat u=-\ii\sqrt{2\pi}(\theta(\xi)+c)$．$\mathrm P\frac1x$ は奇なので $\hat u$ も奇で $c=-\frac12$．
+\end{solution}

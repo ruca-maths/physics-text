@@ -1,0 +1,166 @@
+\section{ベクトル解析}\label{sec:03-8}
+
+\subsection{勾配・発散・回転}
+
+\begin{definition}[勾配・発散・回転]\label{def:03-grad-div-rot}
+$U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクトル場 $F=(F_1,F_2,F_3)\colon U\to\R^3$ について
+\begin{align*}
+\grad\varphi&=\nabla\varphi\defeq(\partial_1\varphi,\partial_2\varphi,\partial_3\varphi),\qquad\dvg F=\nabla\cdot F\defeq\partial_1F_1+\partial_2F_2+\partial_3F_3,\\
+\rot F&=\nabla\times F\defeq(\partial_2F_3-\partial_3F_2,\ \partial_3F_1-\partial_1F_3,\ \partial_1F_2-\partial_2F_1)
+\end{align*}
+と定める．$\Delta\varphi=\dvg\grad\varphi$．$\R^n$ でも勾配と発散は同様に定める．
+\end{definition}
+
+\begin{proposition}[ベクトル解析の恒等式]\label{prop:03-vector-identities}
+$\varphi,\psi\in C^2$, $F,G\in C^2$（ベクトル場）について
+\begin{enumerate}
+\item $\rot\grad\varphi=0$, $\dvg\rot F=0$．
+\item $\grad(\varphi\psi)=\varphi\grad\psi+\psi\grad\varphi$, $\dvg(\varphi F)=\grad\varphi\cdot F+\varphi\dvg F$, $\rot(\varphi F)=\grad\varphi\times F+\varphi\rot F$．
+\item $\dvg(F\times G)=G\cdot\rot F-F\cdot\rot G$．
+\item $\rot\rot F=\grad\dvg F-\Delta F$（$\Delta F$ は成分ごとの Laplacian）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Schwarz の定理（定理~\ref{thm:03-schwarz}）で $\partial_i\partial_j=\partial_j\partial_i$．例えば $(\rot\grad\varphi)_1=\partial_2\partial_3\varphi-\partial_3\partial_2\varphi=0$．(2)(3)(4) 成分で計算する．(4) の第 1 成分：$\partial_2(\partial_1F_2-\partial_2F_1)-\partial_3(\partial_3F_1-\partial_1F_3)=\partial_1(\partial_1F_1+\partial_2F_2+\partial_3F_3)-\Delta F_1$．
+\end{proof}
+
+\begin{remark}
+(1) の逆，すなわち「$\rot F=0$ ならば $F=\grad\varphi$」「$\dvg G=0$ ならば $G=\rot F$」は星形領域では成り立つ（前者は定理~\ref{thm:03-poincare}，後者は演習~\ref{ex:03-s8-vector-potential}）が，一般の領域では成り立たない（例~\ref{ex:03-winding}）．これは ch18 の Poincaré の補題と de Rham コホモロジーの特別な場合である．
+\end{remark}
+
+\subsection{Green の定理}
+
+\begin{definition}[縦線型・横線型領域]
+$D\subset\R^2$ が\textbf{縦線型}であるとは，$C^1$ 関数 $\phi_1\le\phi_2$ によって $D=\{(x,y)\st a\le x\le b,\ \phi_1(x)\le y\le\phi_2(x)\}$ と書けることをいい，\textbf{横線型}も $x,y$ の役割を入れ替えて同様に定める．$\partial D$ を\textbf{正の向き}（反時計回り；$D$ を左手に見る向き）に一周する区分的 $C^1$ 閉曲線を同じ記号 $\partial D$ で表す．
+\end{definition}
+
+\begin{theorem}[Green の定理]\label{thm:03-green}
+$D\subset\R^2$ が縦線型かつ横線型で，$P,Q$ が $D$ の近傍で $C^1$ 級ならば
+\[
+\int_{\partial D}(P\,\dd x+Q\,\dd y)=\int_D\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\,\dd y .
+\]
+\end{theorem}
+\begin{proof}
+縦線型の表示で累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理を用いると
+\[
+-\int_D\partial_yP=-\int_a^b\bigl(P(x,\phi_2(x))-P(x,\phi_1(x))\bigr)\dd x .
+\]
+一方，$\int_{\partial D}P\,\dd x$ は，下側の曲線 $x\mapsto(x,\phi_1(x))$（$x$ 増加）の寄与が $\int_a^bP(x,\phi_1(x))\dd x$，上側の曲線（$x$ 減少）が $-\int_a^bP(x,\phi_2(x))\dd x$，縦の辺（$x$ 一定）は $\dd x$ の寄与が $0$ なので，両者は一致する．横線型の表示で同様に $\int_D\partial_xQ=\int_{\partial D}Q\,\dd y$．
+\end{proof}
+
+\begin{corollary}[面積公式]
+上の $D$ について $|D|=\frac12\int_{\partial D}(x\,\dd y-y\,\dd x)$．
+\end{corollary}
+
+\begin{example}
+楕円 $x^2/a^2+y^2/b^2\le1$ の面積は，$\partial D$ を $(a\cos t,b\sin t)$ として $\frac12\int_0^{2\pi}ab\,\dd t=\pi ab$．
+\end{example}
+
+\subsection{曲面と面積分}
+
+\begin{definition}[パラメータ付き曲面・面積・流束]\label{def:03-surface}
+$D\subset\R^2$ を Jordan 可測なコンパクト集合，$r\colon D\to\R^3$ を $D$ の近傍で定義された $C^1$ 写像で，$D^\circ$ 上単射かつ $N\defeq\partial_ur\times\partial_vr\ne0$ とする．$S=r(D)$ を\textbf{パラメータ付き曲面}，$N$ を\textbf{法線ベクトル}，$\nu=N/\norm N$ を\textbf{単位法線}という．連続関数 $g$ とベクトル場 $F$ について
+\begin{align*}
+\int_Sg\,\dd S&\defeq\int_Dg(r(u,v))\,\norm{N(u,v)}\,\dd u\,\dd v,\\
+\int_SF\cdot\nu\,\dd S&\defeq\int_DF(r(u,v))\cdot N(u,v)\,\dd u\,\dd v
+\end{align*}
+をそれぞれ\textbf{面積分}，$F$ の\textbf{流束}という．$|S|\defeq\int_S1\,\dd S$ を\textbf{曲面積}という．
+\end{definition}
+
+\begin{proposition}[パラメータのとり方によらないこと]\label{prop:03-surface-reparam}
+$\tau\colon D'\to D$ が $D'^\circ$ から $D^\circ$ への $C^1$ 微分同相で，$D',D$ の境界が測度零ならば，$\tilde r=r\circ\tau$ について面積分は同じ値をとり，流束は $\det D\tau>0$ ならば同じ値，$<0$ ならば符号が逆になる．
+\end{proposition}
+\begin{proof}
+連鎖律から $\partial_s\tilde r\times\partial_t\tilde r=(\det D\tau)\,(\partial_ur\times\partial_vr)\circ\tau$（外積の双線形性と交代性）．変数変換公式（定理~\ref{thm:03-cov-jordan}；内部の Jordan 可測なコンパクト集合で近似し極限をとる）．
+\end{proof}
+
+\begin{example}[球面]
+$r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]\times[0,2\pi]$ について $N=R^2\sin\theta\,(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$（外向き），$\norm N=R^2\sin\theta$．球面の面積は $\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,\dd\phi\,\dd\theta=4\pi R^2$．
+\end{example}
+
+\subsection{Gauss の発散定理}
+
+\begin{definition}[基本領域]
+$D\subset\R^2$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$ を $D$ の近傍で $C^1$ 級とするとき，
+\[
+\Omega=\{(x,y,z)\st(x,y)\in D,\ \phi_1(x,y)\le z\le\phi_2(x,y)\}
+\]
+を \textbf{$z$ 方向の基本領域}という．$x$ 方向，$y$ 方向も同様に定める．三方向すべての基本領域であるものを単に\textbf{基本領域}という（球，直方体，四面体など）．
+\end{definition}
+
+\begin{theorem}[Gauss の発散定理（基本領域）]\label{thm:03-gauss}
+$\Omega$ を $z$ 方向の基本領域，$g$ を $\Omega$ の近傍で $C^1$ 級とすると
+\[
+\int_\Omega\partial_zg=\int_D\bigl(g(x,y,\phi_2(x,y))-g(x,y,\phi_1(x,y))\bigr)\,\dd x\,\dd y .
+\]
+右辺は，上面 $S_2$（$r_2(x,y)=(x,y,\phi_2)$，法線 $N_2=(-\partial_x\phi_2,-\partial_y\phi_2,1)$ は上向き）と下面 $S_1$（法線を下向きにとる）における $g\,e_3$ の外向き流束の和である（側面 $\partial D\times\R$ 上では外向き法線が水平なので $e_3$ 方向の流束は $0$）．したがって $\Omega$ が基本領域で，$\partial\Omega$ の外向き流束を各方向の上面・下面の流束の和として定めると，$C^1$ ベクトル場 $F$ について
+\[
+\int_\Omega\dvg F\,\dd V=\int_{\partial\Omega}F\cdot\nu\,\dd S .
+\]
+\end{theorem}
+\begin{proof}
+$\Omega$ は Jordan 可測（命題~\ref{prop:03-jordan}(4)）．累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理から
+\[
+\int_\Omega\partial_zg=\int_D\Bigl(\int_{\phi_1}^{\phi_2}\partial_zg(x,y,z)\,\dd z\Bigr)\dd x\,\dd y=\int_D\bigl(g(x,y,\phi_2)-g(x,y,\phi_1)\bigr)\dd x\,\dd y .
+\]
+$ge_3\cdot N_2=g$ なので第 1 項は上面での流束，第 2 項は下向き法線 $-N_1$ による下面での流束．$F=F_1e_1+F_2e_2+F_3e_3$ の各項に，それぞれの方向の基本領域としての表示で適用して加える．
+\end{proof}
+
+\begin{example}
+$\Omega=\bar B(0,R)$, $F(x)=x$ について $\dvg F=3$ で左辺 $=3\cdot\frac43\pi R^3$．右辺は球面上で $F\cdot\nu=R$ なので $R\cdot4\pi R^2$．両辺は $4\pi R^3$ で一致する．
+\end{example}
+
+\subsection{Stokes の定理}
+
+\begin{theorem}[Stokes の定理（グラフ曲面）]\label{thm:03-stokes}
+$D$ を定理~\ref{thm:03-green} の仮定を満たす領域，$c\colon[0,1]\to\R^2$ をその境界を正の向きに一周する区分的 $C^1$ 閉曲線，$\phi$ を $D$ の近傍で $C^2$ 級，$S$ をそのグラフ（$r(x,y)=(x,y,\phi(x,y))$，上向き法線 $N=(-\phi_x,-\phi_y,1)$），$\gamma=(c,\phi\circ c)$ とする．$F$ が $S$ の近傍で $C^1$ 級ならば
+\[
+\int_S\rot F\cdot\nu\,\dd S=\int_\gamma F\cdot\dd x .
+\]
+\end{theorem}
+\begin{proof}
+$\gamma'=(c_1',c_2',\phi_xc_1'+\phi_yc_2')$ なので，
+\[
+P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
+\]
+とおくと $\int_\gamma F\cdot\dd x=\int_{\partial D}(P\,\dd x+Q\,\dd y)$．$P,Q$ は $C^1$ 級なので Green の定理から $=\int_D(\partial_xQ-\partial_yP)$．連鎖律で計算すると
+\begin{align*}
+\partial_xQ&=\partial_1F_2+\partial_3F_2\,\phi_x+(\partial_1F_3+\partial_3F_3\,\phi_x)\phi_y+F_3\phi_{yx},\\
+\partial_yP&=\partial_2F_1+\partial_3F_1\,\phi_y+(\partial_2F_3+\partial_3F_3\,\phi_y)\phi_x+F_3\phi_{xy}
+\end{align*}
+（$F$ の偏導関数は $r(x,y)$ で評価）．Schwarz の定理で $\phi_{xy}=\phi_{yx}$ なので
+\[
+\partial_xQ-\partial_yP=(\partial_1F_2-\partial_2F_1)-\phi_x(\partial_2F_3-\partial_3F_2)-\phi_y(\partial_3F_1-\partial_1F_3)=\rot F(r)\cdot N.\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+境界が一般の滑らかな閉曲面である領域や一般の向き付けられた曲面への Gauss・Stokes の定理の拡張は，1 の分割による局所化と上の基本的な場合の組み合わせで得られる．本書ではこれを境界付き多様体上の一般の Stokes の定理（ch18）
+\[
+\int_M\dd\omega=\int_{\partial M}\omega
+\]
+の特別な場合として扱う．Green・Gauss・Stokes の定理と微積分学の基本定理は，すべてこの一つの定理の現れである．
+\end{remark}
+
+\subsection*{\S\ref{sec:03-8} の演習}
+
+\begin{exercise}\label{ex:03-s8-vector-potential}
+$\R^3$ 上の $C^1$ ベクトル場 $G$ が $\dvg G=0$ を満たすならば，$F(x)\defeq\int_0^1tG(tx)\times x\,\dd t$ が $\rot F=G$ を満たすことを示せ（ベクトルポテンシャルの存在）．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を公式 $\rot(A\times B)=A\dvg B-B\dvg A+(B\cdot\nabla)A-(A\cdot\nabla)B$（成分で確かめられる）で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s8-flux}
+$F(x)=x/\norm x^3$ の，原点を中心とする半径 $R$ の球面を通る外向き流束が $4\pi$ であることを示し，$\R^3\setminus\{0\}$ 上で $\dvg F=0$ であることと比べよ．
+\end{exercise}
+\begin{solution}
+球面上 $F\cdot\nu=R^{-2}$ で流束 $4\pi$．$\dvg F=0$（演習~\ref{ex:03-s3-harmonic} と $F=-\nabla(1/\norm x)$）．原点を含む球には発散定理を適用できない（$F$ は原点で定義されない）．これが点電荷の Gauss の法則であり，分布の意味では $\dvg F=4\pi\delta_0$（ch10）．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s8-stokes}
+上半球面 $x^2+y^2+z^2=1$, $z\ge0$ と $F=(-y,x,0)$ について Stokes の定理の両辺を計算せよ．
+\end{exercise}
+\begin{solution}
+$\rot F=(0,0,2)$．グラフ $z=\sqrt{1-x^2-y^2}$ は境界で $C^2$ でないので，$x^2+y^2\le\rho^2<1$ 上のグラフに適用して $\rho\to1$：左辺 $\int2\,\dd x\,\dd y=2\pi\rho^2$，右辺は半径 $\rho$ の円周に沿って $2\pi\rho^2$．$\rho\to1$ で $2\pi$．
+\end{solution}

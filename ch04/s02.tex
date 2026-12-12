@@ -1,0 +1,127 @@
+\section{複素微分可能性と正則関数}\label{sec:04-2}
+
+\subsection{複素微分}
+
+\begin{definition}[複素微分可能性・正則関数]\label{def:04-holomorphic}
+開集合 $U\subset\C$ 上の $f\colon U\to\C$ が $z\in U$ で\textbf{複素微分可能}であるとは，
+\[
+f'(z)\defeq\lim_{\substack{h\to0\\h\in\C\setminus\{0\}}}\frac{f(z+h)-f(z)}h
+\]
+が存在することをいう．$U$ の各点で複素微分可能なとき $f$ を $U$ 上\textbf{正則}（holomorphic）といい，$U$ 上の正則関数の全体を $\mathcal O(U)$ と書く．$\C$ 全体で正則な関数を\textbf{整関数}という．
+\end{definition}
+
+\begin{proposition}[微分法の規則]\label{prop:04-diff-rules}
+$f,g$ が $z$ で複素微分可能ならば，$f\pm g$, $fg$, $f/g$（$g(z)\ne0$）も複素微分可能で，実関数と同じ公式が成り立つ．$g$ が $z$ で，$f$ が $g(z)$ で複素微分可能ならば $(f\circ g)'(z)=f'(g(z))g'(z)$．
+\end{proposition}
+\begin{proof}
+ch01 命題~\ref{prop:01-rules} と同じ証明（Carathéodory の特徴付け ch01 補題~\ref{lem:01-caratheodory} は複素数でもそのまま成り立つ）．
+\end{proof}
+
+\begin{example}
+多項式は整関数で，$(z^n)'=nz^{n-1}$．有理関数は分母の零点を除いて正則．一方 $f(z)=\bar z$ は，$h\in\R$ で $\frac{\overline{h}}h=1$，$h\in\ii\R$ で $-1$ なので，どの点でも複素微分可能でない．$|z|^2$ は $z=0$ でのみ複素微分可能．
+\end{example}
+
+\subsection{Cauchy--Riemann 方程式}
+
+\begin{theorem}[Cauchy--Riemann 方程式]\label{thm:04-CR}
+$f=u+\ii v$ を $\R^2$ の開集合 $U$ 上の写像として $z=x+\ii y$ で（実）微分可能とする．$f$ が $z$ で複素微分可能であるための必要十分条件は
+\[
+\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}\qquad(z\text{ において})
+\]
+が成り立つことである．このとき $f'(z)=u_x+\ii v_x=v_y-\ii u_y$．
+\end{theorem}
+\begin{proof}
+複素微分可能であることは，実線形写像 $Df(z)\colon\R^2\to\R^2$ が複素数 $f'(z)=a+\ii b$ の掛け算 $h\mapsto(a+\ii b)h$ に等しいことと同値である（定義の極限式は $|f(z+h)-f(z)-f'(z)h|=o(|h|)$ と同じ）．掛け算の表現行列は $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ であり，$Df(z)=\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}$ がこの形であることが Cauchy--Riemann 方程式である．
+\end{proof}
+
+\begin{corollary}\label{cor:04-CR-C1}
+$u,v\in C^1(U)$ が Cauchy--Riemann 方程式を満たせば $f=u+\ii v$ は $U$ 上正則である．
+\end{corollary}
+\begin{proof}
+$C^1$ ならば実微分可能（ch03 定理~\ref{thm:03-C1-criterion}）．
+\end{proof}
+
+\begin{remark}[Wirtinger 微分]
+$\partial_z\defeq\frac12(\partial_x-\ii\partial_y)$, $\partial_{\bar z}\defeq\frac12(\partial_x+\ii\partial_y)$ とおくと，Cauchy--Riemann 方程式は $\partial_{\bar z}f=0$ と同値であり，このとき $f'=\partial_zf$．
+\end{remark}
+
+\begin{proposition}[正則関数の基本性質]\label{prop:04-holo-basic}
+$U$ を領域，$f\in\mathcal O(U)$ とする．
+\begin{enumerate}
+\item $f'\equiv0$ ならば $f$ は定数．
+\item $\Re f$, $\Im f$, $|f|$ のいずれかが定数ならば $f$ は定数．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $u_x=u_y=v_x=v_y=0$ なので ch03 定理~\ref{thm:03-mvi}．(2) $\Re f$ が定数ならば CR から $v_x=v_y=0$．$|f|^2=u^2+v^2=c$ ならば $uu_x+vv_x=0$, $uu_y+vv_y=0$ に CR を代入して $uu_x-vu_y=0$, $uu_y+vu_x=0$；これを $(u_x,u_y)$ の連立方程式とみると係数行列式は $u^2+v^2=c$．$c=0$ なら $f=0$，$c\ne0$ なら $u_x=u_y=0$，同様に $v$ も．
+\end{proof}
+
+\subsection{等角性}
+
+\begin{proposition}[正則関数の等角性]\label{prop:04-conformal}
+$f$ が $z_0$ で正則で $f'(z_0)\ne0$ とする．$z_0$ を通る二つの $C^1$ 曲線 $\gamma_1,\gamma_2$（$\gamma_j(0)=z_0$, $\gamma_j'(0)\ne0$）について，像曲線 $f\circ\gamma_j$ の $f(z_0)$ における接ベクトルのなす角は，$\gamma_1,\gamma_2$ の接ベクトルのなす角に（向きも含めて）等しい．
+\end{proposition}
+\begin{proof}
+$(f\circ\gamma_j)'(0)=f'(z_0)\gamma_j'(0)$．$f'(z_0)$ を掛けることは $|f'(z_0)|$ 倍の拡大と $\arg f'(z_0)$ の回転なので，二つの接ベクトルの偏角の差を変えない．
+\end{proof}
+
+\subsection{冪級数}
+
+\begin{theorem}[冪級数は正則]\label{thm:04-power-series}
+冪級数 $\sum_{k\ge0}c_k(z-a)^k$ の\textbf{収束半径}を
+\[
+R\defeq\frac1{\limsup_{k\to\infty}|c_k|^{1/k}}\in[0,\infty]
+\]
+とすると（Cauchy--Hadamard の公式），
+\begin{enumerate}
+\item $|z-a|<R$ で絶対収束し，$|z-a|\le r<R$ で一様収束する．$|z-a|>R$ では発散する．
+\item 和 $f$ は $D(a,R)$ 上正則で $f'(z)=\sum_{k\ge1}kc_k(z-a)^{k-1}$（収束半径は同じ $R$）．
+\item したがって $f$ は無限回複素微分可能で $c_k=f^{(k)}(a)/k!$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 根判定法（ch01 定理~\ref{thm:01-ratio-root}）と M 判定法．$|z-a|>R$ では $|c_k(z-a)^k|\ge1$ が無限個の $k$ で成り立つ．
+(2) $a=0$ とする．$\limsup(k|c_k|)^{1/k}=\limsup|c_k|^{1/k}$（$k^{1/k}\to1$）なので項別微分した級数の収束半径も $R$．$|z|,|w|\le r<R$ とすると，
+\[
+\frac{w^k-z^k}{w-z}-kz^{k-1}=\sum_{j=0}^{k-1}(w^j-z^j)z^{k-1-j},\qquad|w^j-z^j|\le jr^{j-1}|w-z|
+\]
+より，この量の絶対値は $\le k^2r^{k-2}|w-z|$．$\sum_kk^2|c_k|r^{k-2}<\infty$ なので
+\[
+\Bigl|\frac{f(w)-f(z)}{w-z}-\sum_kkc_kz^{k-1}\Bigr|\le C|w-z|\to0.
+\]
+(3) (2) を繰り返し，$z=a$ とおく．
+\end{proof}
+
+\begin{definition}[解析的関数]
+$f\colon U\to\C$ が各点 $a\in U$ の近傍で $a$ を中心とする収束冪級数で表されるとき，$f$ を\textbf{解析的}という．定理~\ref{thm:04-power-series} により解析的関数は正則である．逆も成り立つ（定理~\ref{thm:04-analytic}）．
+\end{definition}
+
+\begin{proposition}[冪級数の中心の変更]\label{prop:04-recenter}
+$f(z)=\sum c_k(z-a)^k$ の収束半径を $R>0$ とし，$|b-a|<R$ とすると，$f$ は $|z-b|<R-|b-a|$ で $b$ を中心とする冪級数に展開され，その係数は $f^{(n)}(b)/n!$．
+\end{proposition}
+\begin{proof}
+$(z-a)^k=((z-b)+(b-a))^k$ を二項展開すると，$\sum_k\sum_{n\le k}|c_k|\binom kn|z-b|^n|b-a|^{k-n}=\sum_k|c_k|(|z-b|+|b-a|)^k<\infty$ なので，二重級数の和の順序を交換できる（ch01 定理~\ref{thm:01-double-series}）．係数は定理~\ref{thm:04-power-series}(3)．
+\end{proof}
+
+\subsection*{\S\ref{sec:04-2} の演習}
+
+\begin{exercise}\label{ex:04-s2-CR-polar}
+極座標 $z=re^{\ii\theta}$ で Cauchy--Riemann 方程式が $u_r=\frac1rv_\theta$, $v_r=-\frac1ru_\theta$ となることを示せ．
+\end{exercise}
+\begin{solution}
+連鎖律 $u_r=\cos\theta u_x+\sin\theta u_y$, $u_\theta=-r\sin\theta u_x+r\cos\theta u_y$ などに CR を代入する．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s2-radius}
+$\sum_{k\ge1}z^{k!}$，$\sum k^kz^k$，$\sum z^k/k^2$ の収束半径を求めよ．
+\end{exercise}
+\begin{solution}
+$1$，$0$，$1$．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s2-zbar}
+$f(z)=|z|^2$ は原点でのみ複素微分可能であり，どの開集合上でも正則でないことを示せ．
+\end{exercise}
+\begin{solution}
+$u=x^2+y^2$, $v=0$ で CR は $2x=0$, $2y=0$．
+\end{solution}

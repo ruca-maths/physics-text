@@ -1,0 +1,185 @@
+\section{\texorpdfstring{$\R^n$}{Rn} の Riemann 積分と Fubini の定理}\label{sec:03-6}
+
+\subsection{矩形上の Riemann 積分}
+
+\begin{definition}[矩形と分割]
+$a_j<b_j$ について $R=\prod_{j=1}^n[a_j,b_j]$ を\textbf{閉矩形}，$\prod_j(a_j,b_j)$ を\textbf{開矩形}といい，体積を $|R|\defeq\prod_j(b_j-a_j)$ と定める．各辺 $[a_j,b_j]$ の分割 $P_j$ の直積 $P=P_1\times\dots\times P_n$ を $R$ の\textbf{分割}といい，それが定める小閉矩形の全体を $\mathcal Q(P)$ と書く．各辺の分割を細かくしたものを $P$ の\textbf{細分}という．$\mathrm{mesh}(P)\defeq\max_{Q\in\mathcal Q(P)}\operatorname{diam}Q$．
+\end{definition}
+
+\begin{lemma}[体積の加法性]\label{lem:03-volume-additive}
+$\sum_{Q\in\mathcal Q(P)}|Q|=|R|$．
+\end{lemma}
+\begin{proof}
+$\prod_j(b_j-a_j)=\prod_j\sum_{I\in P_j}|I|$ を展開する．
+\end{proof}
+
+\begin{definition}[上積分・下積分・Riemann 積分]\label{def:03-riemann}
+有界関数 $f\colon R\to\R$ と分割 $P$ について
+\[
+L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal Q(P)}M_Q|Q|\qquad(m_Q=\inf_Qf,\ M_Q=\sup_Qf)
+\]
+を\textbf{下 Darboux 和}・\textbf{上 Darboux 和}という．
+\[
+\underline{\int_R}f\defeq\sup_PL(P,f),\qquad\overline{\int_R}f\defeq\inf_PU(P,f)
+\]
+が一致するとき $f$ は \textbf{Riemann 可積分}であるといい，その値を $\int_Rf=\int_Rf(x)\,\dd x$ と書く．
+\end{definition}
+
+\begin{proposition}[基本性質]\label{prop:03-riemann-basic}
+\begin{enumerate}
+\item $P'$ が $P$ の細分ならば $L(P,f)\le L(P',f)\le U(P',f)\le U(P,f)$．任意の $P_1,P_2$ について $L(P_1,f)\le U(P_2,f)$．したがって $\underline\int f\le\overline\int f$．
+\item（Riemann の判定条件）$f$ が可積分 $\Leftrightarrow$ $\forall\varepsilon>0\ \exists P\ \ U(P,f)-L(P,f)<\varepsilon$．
+\item 可積分関数の全体は線形空間で，$\int$ は線形，単調（$f\le g\Rightarrow\int f\le\int g$），$|\int f|\le\int|f|$．可積分関数の積・最大・最小は可積分．
+\item 連続関数は可積分である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 一つの小矩形を分けると，それぞれの $\inf$ は元の $\inf$ 以上である（体積は加法的，補題~\ref{lem:03-volume-additive}）．$P_1,P_2$ の共通細分 $P'$ について $L(P_1)\le L(P')\le U(P')\le U(P_2)$．
+(2)(3) ch01 命題~\ref{prop:01-riemann-crit}, \ref{prop:01-integral-props} と同じ証明（小区間を小矩形に置き換える）．
+(4) $f$ は一様連続（命題~\ref{prop:03-compact-cont}）なので，$\varepsilon>0$ について $\mathrm{mesh}(P)<\delta$ ならば各 $Q$ で $M_Q-m_Q<\varepsilon$，$U-L<\varepsilon|R|$．
+\end{proof}
+
+\begin{proposition}[Riemann 和]\label{prop:03-riemann-sum}
+$f$ が可積分ならば，任意の $\varepsilon>0$ について $\delta>0$ があり，$\mathrm{mesh}(P)<\delta$ と代表点 $\xi_Q\in Q$ の任意の選び方について $\bigl|\sum_Qf(\xi_Q)|Q|-\int_Rf\bigr|<\varepsilon$．
+\end{proposition}
+\begin{proof}
+$U(P_0,f)-L(P_0,f)<\varepsilon/2$ となる $P_0$ をとる．$P_0$ の分点を含む超平面（各辺 $|P_{0,j}|$ 個）を考える．$\mathrm{mesh}(P)<\delta$ の $P$ の小矩形のうち，$P_0$ の分点の超平面と内部で交わるものの体積の和は $\le C\delta$（$C$ は $P_0$ と $R$ のみによる）．それ以外の小矩形は $P_0$ のある小矩形に含まれる．$P$ と $P_0$ の共通細分を経由して比べると，$U(P,f)\le U(P_0,f)+2\sup|f|\,C\delta$，$L(P,f)\ge L(P_0,f)-2\sup|f|\,C\delta$ で，$\delta$ を小さくとれば $U(P,f)-L(P,f)<\varepsilon$．Riemann 和は $L(P,f)$ と $U(P,f)$ の間にあり，積分もそうである．
+\end{proof}
+
+\subsection{測度零集合と Lebesgue の判定法}
+
+\begin{definition}[測度零]\label{def:03-null}
+$S\subset\R^n$ が\textbf{測度零}であるとは
+\[
+\forall\varepsilon>0\ \ \exists\text{ 開矩形の列 }(R_k)_{k\ge1}\quad S\subset\bigcup_kR_k,\ \ \sum_k|R_k|<\varepsilon
+\]
+が成り立つことをいう．（閉矩形で定義しても同じ：閉矩形を体積が少し大きい開矩形で覆う．）
+\end{definition}
+
+\begin{proposition}[測度零集合の例]\label{prop:03-null-examples}
+\begin{enumerate}
+\item 測度零集合の部分集合と可算和は測度零．特に可算集合は測度零．
+\item $\R^n$ の超平面 $\{x_j=c\}$ の有界部分集合，矩形の境界は測度零．
+\item $K\subset\R^{n-1}$ がコンパクトで $\phi\colon K\to\R$ が連続ならば，グラフ $\{(x,\phi(x))\st x\in K\}\subset\R^n$ は測度零．
+\item 測度零のコンパクト集合は，有限個の開矩形で総体積を任意に小さく覆える．
+\item 開集合 $U\ne\emptyset$ や体積正の矩形は測度零でない．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $S_k$ を総体積 $<\varepsilon2^{-k}$ の開矩形で覆う．(2) 厚さ $\varepsilon$ の矩形で覆う．(3) $K$ を含む矩形 $A$ をとり，$\phi$ の一様連続性から，$\mathrm{mesh}$ が十分小さい分割の各小矩形 $Q$ 上で $\phi$ の振れ幅が $<\varepsilon$．グラフは $Q\times[\min_{Q\cap K}\phi,\min_{Q\cap K}\phi+\varepsilon]$ の和に含まれ，総体積 $\le|A|\varepsilon$．(4) コンパクト性で有限部分被覆．(5) 有限個の開矩形で閉矩形 $R$ を覆えば総体積 $\ge|R|$（分割の小矩形の体積の和で比べる）なので，(4) と合わせて矛盾．
+\end{proof}
+
+\begin{definition}[振動]
+有界関数 $f\colon R\to\R$ の $x\in R$ における\textbf{振動}を
+\[
+o(f,x)\defeq\lim_{\delta\to0}\Bigl(\sup_{B(x,\delta)\cap R}f-\inf_{B(x,\delta)\cap R}f\Bigr)
+\]
+と定める（$\delta$ について単調なので極限が存在する）．$f$ が $x$ で連続 $\Leftrightarrow$ $o(f,x)=0$．
+\end{definition}
+
+\begin{theorem}[Lebesgue の可積分判定]\label{thm:03-lebesgue-criterion}
+閉矩形 $R$ 上の有界関数 $f$ について
+\[
+f\text{ が Riemann 可積分}\quad\Longleftrightarrow\quad D(f)\defeq\{x\in R\st f\text{ は }x\text{ で不連続}\}\text{ は測度零}.
+\]
+\end{theorem}
+\begin{proof}
+$|f|\le B$ とし，$D_k\defeq\{x\st o(f,x)\ge1/k\}$ とおくと $D(f)=\bigcup_kD_k$．$D_k$ は閉集合（$o(f,x)<1/k$ ならば，$\delta$ を十分小さくとって $B(x,\delta)$ 上の振れ幅が $<1/k$ で，$B(x,\delta)$ の各点 $y$ でも $o(f,y)<1/k$）なので，コンパクトである．
+
+($\Leftarrow$) $\varepsilon>0$ とし，$1/k<\varepsilon$ となる $k$ をとる．$D_k$ は測度零のコンパクト集合なので，総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_N$ で覆える．$x\in R\setminus\bigcup R_i$ は $o(f,x)<1/k$ なので，開矩形 $S_x\ni x$ で $\sup_{S_x\cap R}f-\inf_{S_x\cap R}f<1/k$ となるものがある．$\{R_i\}\cup\{S_x\}$ はコンパクト集合 $R$ の開被覆なので，Lebesgue 数 $\delta$（補題~\ref{lem:03-lebesgue-number}）をとり，$\mathrm{mesh}(P)<\delta$ の分割をとる．各 $Q\in\mathcal Q(P)$ はある $R_i$ またはある $S_x$ に含まれる．前者の $Q$ の体積の和は，$Q$ たちが内部で交わらないので $\sum_i|R_i\cap R|$ 以下，すなわち $<\varepsilon$（体積の比較は共通細分で行う）．後者では $M_Q-m_Q<1/k$．よって
+\[
+U(P,f)-L(P,f)\le2B\varepsilon+\tfrac1k|R|<(2B+|R|)\varepsilon .
+\]
+
+($\Rightarrow$) $D_k$ が測度零であることを示せば十分（可算和）．$\varepsilon>0$ をとり，$U(P,f)-L(P,f)<\varepsilon/k$ となる分割 $P$ をとる．$D_k$ の点のうち，ある $Q\in\mathcal Q(P)$ の内部にあるものについて，その $Q$ は $M_Q-m_Q\ge1/k$ を満たす．そのような $Q$ の体積の和を $s$ とすると $s/k\le U-L<\varepsilon/k$，すなわち $s<\varepsilon$．残りの $D_k$ の点は小矩形の境界（有限個の超平面の有界部分）に含まれ，測度零．よって $D_k$ は総体積 $<2\varepsilon$ の開矩形の可算族で覆える（内部の $Q$ たちを少し膨らませた開矩形と，境界の被覆）．
+\end{proof}
+
+\subsection{Jordan 可測集合上の積分}
+
+\begin{definition}[Jordan 可測集合]\label{def:03-jordan}
+有界集合 $E\subset\R^n$ が \textbf{Jordan 可測}であるとは，境界 $\partial E$ が測度零であることをいう．このとき $E$ を含む閉矩形 $R$ 上で $\1_E$ は可積分（不連続点は $\partial E$）であり，$|E|\defeq\int_R\1_E$ を $E$ の\textbf{体積}（Jordan 測度）という．有界関数 $f\colon E\to\R$ で $f\1_E$（$E$ の外で $0$ と拡張）が $R$ 上可積分なものについて $\int_Ef\defeq\int_Rf\1_E$ と定める（$R$ によらない）．
+\end{definition}
+
+\begin{proposition}[Jordan 可測集合の性質]\label{prop:03-jordan}
+\begin{enumerate}
+\item Jordan 可測集合の有限和・共通部分・差は Jordan 可測．
+\item $E$ が Jordan 可測で $f\colon\bar E\to\R$ が有界かつ連続ならば $\int_Ef$ が存在する．
+\item $|E|=0$ $\Leftrightarrow$ $\bar E$ は測度零．$E_1,E_2$ が Jordan 可測で $|E_1\cap E_2|=0$ ならば $\int_{E_1\cup E_2}f=\int_{E_1}f+\int_{E_2}f$．
+\item $K\subset\R^{n-1}$ が Jordan 可測なコンパクト集合で，$\phi_1\le\phi_2$ が $K$ 上連続ならば，縦線集合 $\{(x,t)\st x\in K,\ \phi_1(x)\le t\le\phi_2(x)\}$ は Jordan 可測．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\partial(E_1\cup E_2),\partial(E_1\cap E_2),\partial(E_1\setminus E_2)\subset\partial E_1\cup\partial E_2$．(2) $f\1_E$ の不連続点は $\partial E$ に含まれる．(3) 前半：$\int\1_E=0$ ならば任意の $\varepsilon$ について $U(P,\1_E)<\varepsilon$ となる $P$ があり，$\bar E$ は $E$ と交わる小矩形の和に含まれる．逆も同様．後半は $\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ と，体積 $0$ の集合上の積分が $0$ であること．(4) 境界は二つのグラフ（命題~\ref{prop:03-null-examples}(3)）と $\partial K\times[\min\phi_1,\max\phi_2]$ に含まれ，後者も測度零（$\partial K$ を総体積 $<\varepsilon$ で覆い高さを掛ける）．
+\end{proof}
+
+\subsection{Fubini の定理}
+
+\begin{theorem}[Fubini（Riemann 積分版）]\label{thm:03-fubini}
+$A\subset\R^n$, $B\subset\R^m$ を閉矩形，$f$ を $A\times B$ 上 Riemann 可積分とする．
+\[
+g(x)\defeq\underline{\int_B}f(x,y)\,\dd y,\qquad h(x)\defeq\overline{\int_B}f(x,y)\,\dd y
+\]
+とおくと，$g,h$ は $A$ 上可積分で
+\[
+\int_{A\times B}f=\int_Ag=\int_Ah.
+\]
+特に $f$ が連続ならば
+\[
+\int_{A\times B}f=\int_A\Bigl(\int_Bf(x,y)\,\dd y\Bigr)\dd x=\int_B\Bigl(\int_Af(x,y)\,\dd x\Bigr)\dd y.
+\]
+\end{theorem}
+\begin{proof}
+直積分割 $P=P_A\times P_B$ の小矩形 $Q_A\times Q_B$ について，$x\in Q_A$ ならば
+\[
+L(P_B,f(x,\cdot))=\sum_{Q_B}\inf_{Q_B}f(x,\cdot)\,|Q_B|\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|,
+\]
+よって $\inf_{Q_A}g\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|$．$|Q_A|$ を掛けて和をとると $L(P_A,g)\ge L(P,f)$．同様に $U(P_A,h)\le U(P,f)$．$g\le h$ だから
+\begin{gather*}
+L(P,f)\le L(P_A,g)\le U(P_A,g)\le U(P_A,h)\le U(P,f),\\
+L(P,f)\le L(P_A,g)\le L(P_A,h)\le U(P_A,h)\le U(P,f).
+\end{gather*}
+$A\times B$ の分割は直積分割の形であり，$U(P,f)-L(P,f)\to0$ となる分割の列をとれば $g,h$ の可積分性と等式が従う．$f$ が連続ならば $f(x,\cdot)$ は可積分で $g=h$．順序の交換は $A,B$ の役割を入れ替える．
+\end{proof}
+
+\begin{corollary}[縦線集合上の累次積分]\label{cor:03-iterated}
+$K\subset\R^{n-1}$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$ を $K$ 上連続，$E=\{(x,t)\st x\in K,\phi_1(x)\le t\le\phi_2(x)\}$，$f$ を $E$ 上連続とすると
+\[
+\int_Ef=\int_K\Bigl(\int_{\phi_1(x)}^{\phi_2(x)}f(x,t)\,\dd t\Bigr)\dd x .
+\]
+特に $|E|=\int_K(\phi_2-\phi_1)$．
+\end{corollary}
+\begin{proof}
+$E$ を含む矩形 $A\times[c,d]$ 上で $f\1_E$ に Fubini の定理を適用する．$f\1_E$ は可積分（命題~\ref{prop:03-jordan}(2)(4)）．$x\in K$ について $t\mapsto f(x,t)\1_E(x,t)$ は $[\phi_1(x),\phi_2(x)]$ 上で連続，外で $0$ なので可積分で積分は内側の積分．$x\notin K$ では $0$．
+\end{proof}
+
+\begin{example}
+(1) 単位円板 $D=\{x^2+y^2\le1\}$ の面積は $\int_{-1}^12\sqrt{1-x^2}\,\dd x=\pi$．
+(2) 単位球 $B^3$ の体積は $\int_D2\sqrt{1-x^2-y^2}\,\dd x\,\dd y=\int_{-1}^1\pi(1-z^2)\,\dd z=\frac43\pi$（$z$ 断面の円板の面積を積分）．
+\end{example}
+
+\begin{remark}
+Riemann 積分の範囲では，$f$ が $A\times B$ 上可積分でも $f(x,\cdot)$ が可積分とは限らない（$g\ne h$ となる $x$ が測度零集合で存在しうる）．逆に累次積分が存在しても $f$ が可積分とは限らない．Lebesgue 積分の Fubini--Tonelli の定理（ch08）はこれらの問題を整理する．
+\end{remark}
+
+\subsection*{\S\ref{sec:03-6} の演習}
+
+\begin{exercise}\label{ex:03-s6-order}
+$\int_0^1\int_y^1e^{-x^2}\,\dd x\,\dd y$ を積分の順序を交換して計算せよ．
+\end{exercise}
+\begin{solution}
+領域 $\{0\le y\le x\le1\}$ で，$\int_0^1xe^{-x^2}\,\dd x=\frac12(1-e^{-1})$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s6-cantor}
+Cantor 集合は非可算だが測度零であることを示せ．
+\end{exercise}
+\begin{solution}
+第 $k$ 段階で総長 $(2/3)^k$ の $2^k$ 個の閉区間で覆われる．非可算性は 3 進展開（ch01 定理~\ref{thm:01-expansion}）で $\{0,2\}^{\N}$ と対応し，ch01 定理~\ref{thm:01-countable} の対角線論法．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s6-ball-volume}
+$\R^n$ の単位球の体積 $\omega_n$ について，Fubini の定理から $\omega_n=\omega_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}\dd t$ を導き，$\omega_n=\dfrac{\pi^{n/2}}{\Gamma(n/2+1)}$ を示せ．
+\end{exercise}
+\begin{solution}
+断面 $\{x_n=t\}$ は半径 $\sqrt{1-t^2}$ の $(n-1)$ 次元球で，体積は相似（定理~\ref{thm:03-linear-cov}）から $\omega_{n-1}(1-t^2)^{(n-1)/2}$．$\int_{-1}^1(1-t^2)^{(n-1)/2}\dd t=B(\frac12,\frac{n+1}2)=\frac{\Gamma(1/2)\Gamma((n+1)/2)}{\Gamma(n/2+1)}$（ch01 命題~\ref{prop:01-beta}）と $\Gamma(1/2)=\sqrt\pi$ から帰納法．
+\end{solution}

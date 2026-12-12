@@ -1,0 +1,41 @@
+\section{加法圏とアーベル圏}\label{sec:19-1}
+
+\begin{definition}
+圏 $\mathcal A$ が\textbf{加法圏}であるとは，各射集合 $\operatorname{Hom}(X,Y)$ がアーベル群で合成が双線形であり，零対象と有限直和（積と余積が一致するもの）をもつことをいう．加法圏 $\mathcal A$ が\textbf{アーベル圏}であるとは，さらに (i) すべての射が核と余核をもち，(ii) すべての射 $f$ について，標準的な射 $\operatorname{Coim}f=\operatorname{Coker}(\ker f)\to\operatorname{Im}f=\ker(\operatorname{coker}f)$ が同型であることをいう．
+アーベル圏の列 $X\xrightarrow fY\xrightarrow gZ$ が $Y$ で\textbf{完全}とは $\operatorname{Im}f=\ker g$ となることをいう．加法関手 $F$ が\textbf{完全}とは短完全列を短完全列に写すこと，\textbf{左完全}とは $0\to X\to Y\to Z$ の完全性を保つことをいう．
+\end{definition}
+
+\begin{example}\label{ex:19-abelian}
+(1) $R\text{-}\cat{Mod}$，特にアーベル群の圏 $\cat{Ab}$ とベクトル空間の圏はアーベル圏．
+(2) 位相空間上のアーベル群の層の圏はアーベル圏（ch21）．
+(3) \emph{アーベル圏でない例}：多様体上のベクトル束の圏は加法圏だが，束準同型の核は一般に束にならない（階数が点ごとに変わる）．Banach 空間と有界線形写像の圏では，稠密な値域をもつ単射 $\ell^1\hookrightarrow\ell^2$ は単射かつ（圏論的な）全射だが同型でなく，(ii) が成り立たない．
+\end{example}
+
+\begin{remark}[Freyd--Mitchell の埋め込み定理]\label{thm:19-freyd-mitchell}
+小さなアーベル圏は，ある環 $R$ について $R\text{-}\cat{Mod}$ の充満部分圏に完全な充満忠実関手で埋め込まれる（\RLabel{引用}\cite{M25}）．この定理によれば，有限個の対象と射を含む図式についての完全性の主張は，加群の圏で元を用いて証明すれば任意のアーベル圏で成り立つ．
+本書ではこの定理を証明に用いない．以下の定理はすべて $R\text{-}\cat{Mod}$ において元を用いて証明し，$R\text{-}\cat{Mod}$ について主張する．層の圏（ch21）など他のアーベル圏で同じ主張が必要になるときは，その章で直接証明する．
+\end{remark}
+
+
+\begin{proposition}[$\operatorname{Hom}$ の左完全性と $\otimes$ の右完全性]\label{prop:19-hom-left-exact}
+$R$ を環，$0\to A\xrightarrow fB\xrightarrow gC\to0$ を $R$-加群の完全列とする．任意の $R$-加群 $M$ について
+\begin{gather*}
+0\to\operatorname{Hom}_R(M,A)\xrightarrow{f_*}\operatorname{Hom}_R(M,B)\xrightarrow{g_*}\operatorname{Hom}_R(M,C),\\
+0\to\operatorname{Hom}_R(C,M)\xrightarrow{g^*}\operatorname{Hom}_R(B,M)\xrightarrow{f^*}\operatorname{Hom}_R(A,M)
+\end{gather*}
+は完全である．$R$ が可換のとき $A\otimes M\to B\otimes M\to C\otimes M\to0$ も完全である．
+\end{proposition}
+\begin{proof}
+\emph{第 1 列.} $f$ が単射なので $f_*$ は単射．$g\circ f=0$ から $g_*f_*=0$．$g\circ\varphi=0$ ならば $\varphi(M)\subset\ker g=f(A)$ で，$\psi=f^{-1}\circ\varphi$ は準同型，$\varphi=f_*\psi$．
+\emph{第 2 列.} $g$ が全射なので $g^*$ は単射．$f^*g^*=0$．$\varphi\circ f=0$ ならば $\varphi$ は $B/f(A)\cong C$ を経由し，$\varphi=\psi\circ g$．
+\emph{テンソル積.} 第 2 列を $M$ の代わりに任意の $N$ と $\operatorname{Hom}(M,N)$ について適用し，随伴 $\operatorname{Hom}(X\otimes M,N)\cong\operatorname{Hom}(X,\operatorname{Hom}(M,N))$（ch07）を用いると，$0\to\operatorname{Hom}(C\otimes M,N)\to\operatorname{Hom}(B\otimes M,N)\to\operatorname{Hom}(A\otimes M,N)$ が任意の $N$ について完全．$N=\operatorname{Coker}(B\otimes M\to C\otimes M)$ と $N=\operatorname{Coker}(A\otimes M\to B\otimes M)$ 等をとれば（米田の論法）所期の完全性を得る：前者で射影 $C\otimes M\to N$ は $B\otimes M$ への引き戻しが $0$ なので $0$，すなわち全射性；後者で $B\otimes M\to N$ は $A\otimes M$ への引き戻しが $0$ なので $C\otimes M$ を経由し，$\ker(B\otimes M\to C\otimes M)\subset\operatorname{Im}(A\otimes M)$．
+\end{proof}
+
+\subsection*{\S\ref{sec:19-1} の演習}
+
+\begin{exercise}\label{ex:19-s1-not-exact}
+$0\to\Z\xrightarrow{2}\Z\to\Z/2\to0$ に $\operatorname{Hom}(\Z/2,-)$ と $-\otimes\Z/2$ を施し，右端（左端）の完全性が失われることを確かめよ．
+\end{exercise}
+\begin{solution}
+$\operatorname{Hom}(\Z/2,\Z)=0$, $\operatorname{Hom}(\Z/2,\Z/2)=\Z/2$ なので $0\to0\to0\to\Z/2$ で最後の写像は全射でない．$\otimes\Z/2$：$\Z/2\xrightarrow{0}\Z/2\to\Z/2\to0$ で最初の写像は単射でない．
+\end{solution}

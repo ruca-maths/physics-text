@@ -1,0 +1,72 @@
+\section{ノルム空間・Banach 空間・有界作用素}\label{sec:09-1}
+
+\begin{definition}[ノルム空間・有界作用素]\label{def:09-normed}
+$\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{ノルム}であるとは
+\[
+\norm x=0\Leftrightarrow x=0,\qquad\norm{ax}=|a|\norm x,\qquad\norm{x+y}\le\norm x+\norm y
+\]
+が成り立つことをいう．ノルムをもつ線形空間を\textbf{ノルム空間}，$d(x,y)=\norm{x-y}$ について完備なものを \textbf{Banach 空間}という．線形写像 $T\colon X\to Y$ が\textbf{有界}であるとは
+\[
+\norm T\defeq\sup_{\norm x\le1}\norm{Tx}<\infty
+\]
+となることをいう．有界作用素の全体を $\Bop(X,Y)$，$\Bop(X)=\Bop(X,X)$，$X^*=\Bop(X,\K)$（\textbf{双対空間}）と書く．
+\end{definition}
+\begin{proposition}\label{prop:09-bounded}(1) 線形写像について，有界 $\Leftrightarrow$ 連続 $\Leftrightarrow$ $0$ で連続．
+(2) $Y$ が Banach 空間ならば $\Bop(X,Y)$ は作用素ノルムについて Banach 空間である．特に $X^*$ は常に Banach 空間．
+(3) $\norm{ST}\le\norm S\norm T$．
+\end{proposition}
+\begin{proof}
+(1) $\norm{Tx-Ty}\le\norm T\norm{x-y}$．$0$ で連続なら $\norm x\le\delta\Rightarrow\norm{Tx}\le1$ となる $\delta$ があり $\norm T\le1/\delta$．
+(2) Cauchy 列 $T_n$ について $T_nx$ は Cauchy で極限 $Tx$ が存在し，$\norm{T_nx-T_mx}\le\varepsilon\norm x$ ($n,m\ge N$) で $m\to\infty$ として $\norm{T_n-T}\le\varepsilon$．(3) 定義から．
+\end{proof}
+
+\begin{example}\label{ex:09-spaces}
+$\ell^p$（$1\le p\le\infty$，数え上げ測度の $L^p$），$L^p(X,\mu)$（ch08 定理~\ref{thm:08-lp-complete}），コンパクト Hausdorff 空間 $K$ 上の連続関数の空間 $C(K)$（上限ノルム），$c_0$（$0$ に収束する数列）は Banach 空間である．有限台の数列の空間は $\ell^p$ のノルムで完備でない．\end{example}
+
+\begin{lemma}[Riesz の補題]\label{lem:09-riesz-lemma}$M\subsetneq X$ が閉部分空間ならば，任意の $0<\theta<1$ について $\norm x=1$, $\mathrm{dist}(x,M)\ge\theta$ となる $x$ が存在する．
+\end{lemma}
+\begin{proof}
+$x_0\notin M$, $d=\mathrm{dist}(x_0,M)>0$（$M$ 閉）．$m_0\in M$ を $\norm{x_0-m_0}\le d/\theta$ にとり $x=(x_0-m_0)/\norm{x_0-m_0}$．$m\in M$ について $\norm{x-m}=\norm{x_0-(m_0+\norm{x_0-m_0}m)}/\norm{x_0-m_0}\ge d\theta/d$．
+\end{proof}
+
+\begin{theorem}\label{thm:09-unit-ball}ノルム空間 $X$ の閉単位球がコンパクトであるための必要十分条件は $\dim X<\infty$ である．また有限次元部分空間は閉である．
+\end{theorem}
+\begin{proof}
+有限次元ならノルムの同値性（ch03 定理~\ref{thm:03-norm-equiv}）と Heine--Borel．有限次元部分空間は同じ理由で完備，したがって閉．無限次元なら，Riesz の補題を有限次元（閉）部分空間 $\spn\{x_1,\dots,x_n\}$ に繰り返し適用して，$\norm{x_n-x_m}\ge\frac12$ の単位ベクトル列を得る．
+\end{proof}
+
+\begin{proposition}[商空間]\label{prop:09-quotient}$M\subset X$ が閉部分空間ならば $\norm{x+M}\defeq\mathrm{dist}(x,M)$ は $X/M$ のノルムであり，$X$ が Banach ならば $X/M$ も Banach である．
+\end{proposition}
+\begin{proof}
+$\mathrm{dist}(x,M)=0\Rightarrow x\in\bar M=M$．完備性：$\sum\norm{x_k+M}<\infty$ ならば代表元を $\norm{x_k}<\norm{x_k+M}+2^{-k}$ にとれば $\sum x_k$ が $X$ で収束し，その類が $\sum(x_k+M)$ の極限（ch08 定理~\ref{thm:08-lp-complete} の証明の判定法）．
+\end{proof}
+
+\begin{theorem}[BLT 定理：有界線形変換の延長]\label{thm:09-blt}
+$D\subset X$ を稠密な部分空間，$Y$ を Banach 空間，$T\colon D\to Y$ を $\norm{Tx}\le C\norm x$ を満たす線形写像とすると，$T$ は $\norm{\bar T}\le C$ を満たす $\bar T\in\Bop(X,Y)$ に一意に延長される．
+\end{theorem}
+\begin{proof}
+$x\in X$ に $D$ の点列 $x_n\to x$ をとると $\norm{Tx_n-Tx_m}\le C\norm{x_n-x_m}$ で $Tx_n$ は Cauchy，極限 $\bar Tx$ は点列のとり方によらない（二つの点列を交互に並べる）．線形性・評価は極限から，一意性は連続性と稠密性から．
+\end{proof}
+
+\begin{proposition}[完備化]\label{prop:09-completion}
+任意のノルム空間 $X$ に対し，Banach 空間 $\hat X$ と等長線形写像 $\iota\colon X\to\hat X$ で $\iota(X)$ が稠密となるものが，等長同型を除いて一意に存在する．
+\end{proposition}
+\begin{proof}
+存在：距離空間としての完備化（ch05 定理~\ref{thm:05-completion}）$\hat X$ において，和とスカラー倍は一様連続なので（ch05 の議論で）一意に延長され，ノルムも延長される．一意性：二つの完備化の間の等長写像を BLT 定理で延長する．
+\end{proof}
+
+\begin{proposition}[Neumann 級数]\label{prop:09-neumann}
+$X$ を Banach 空間，$T\in\Bop(X)$, $\norm T<1$ ならば $I-T$ は可逆で $(I-T)^{-1}=\sum_{n=0}^\infty T^n$, $\norm{(I-T)^{-1}}\le(1-\norm T)^{-1}$．したがって可逆な作用素の全体は $\Bop(X)$ の開集合で，$A\mapsto A^{-1}$ は連続である．
+\end{proposition}
+\begin{proof}
+$\sum\norm{T^n}\le\sum\norm T^n<\infty$ なので級数は収束し（命題~\ref{prop:09-bounded}(2)），$(I-T)\sum_{n\le N}T^n=I-T^{N+1}\to I$．$A$ 可逆，$\norm{B-A}<\norm{A^{-1}}^{-1}$ ならば $B=A(I-A^{-1}(A-B))$ は可逆で，$B^{-1}-A^{-1}=\sum_{n\ge1}(A^{-1}(A-B))^nA^{-1}$ のノルムは $\norm{B-A}\to0$ で $0$ に収束する．
+\end{proof}
+
+\subsection*{\S\ref{sec:09-1} の演習}
+
+\begin{exercise}\label{ex:09-s1-c0}
+$c_0$ の双対空間は $\ell^1$ に等長同型であることを示せ．
+\end{exercise}
+\begin{solution}
+$a\in\ell^1$ に $x\mapsto\sum a_nx_n$ を対応させると $\le\norm a_1$．逆に $f\in c_0^*$ について $a_n=f(e_n)$ とし，$x=\sum_{n\le N}\overline{\mathrm{sgn}\,a_n}e_n$ を試すと $\sum_{n\le N}|a_n|\le\norm f$．有限台の列は $c_0$ で稠密．
+\end{solution}

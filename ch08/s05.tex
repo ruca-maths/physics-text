@@ -1,0 +1,32 @@
+\section{符号付き測度・Radon--Nikodym の定理・Lebesgue 分解}\label{sec:08-5}
+
+\begin{definition}
+$\nu\colon\mathcal M\to\R$ が $\nu(\emptyset)=0$ と可算加法性（右辺の級数は絶対収束する）を満たすとき\textbf{有限符号付き測度}という（本書で必要なのはこの場合である）．$P$ が\textbf{正集合}であるとは，$P$ の可測部分集合 $E$ についてつねに $\nu(E)\ge0$ となることをいう（負集合も同様）．
+測度 $\nu$ が $\mu$ に関して\textbf{絶対連続}（$\nu\ll\mu$）とは $\mu(E)=0\Rightarrow\nu(E)=0$ となること，$\nu$ と $\mu$ が\textbf{互いに特異}（$\nu\perp\mu$）とは $X=A\sqcup B$ で $\nu(A)=0=\mu(B)$ となる分割があることをいう．
+\end{definition}
+
+\begin{theorem}[Hahn 分解]\label{thm:08-hahn}有限符号付き測度 $\nu$ に対し，正集合 $P$ と負集合 $N=X\setminus P$ が存在する．したがって $\nu^+(E)=\nu(E\cap P)$, $\nu^-(E)=-\nu(E\cap N)$ により $\nu=\nu^+-\nu^-$, $\nu^+\perp\nu^-$（\textbf{Jordan 分解}）．$|\nu|=\nu^++\nu^-$ を\textbf{全変動}という．
+\end{theorem}
+\begin{proof}
+\emph{(i) $\nu(E)>0$ ならば，$E$ は $\nu(P)>0$ となる正集合 $P$ を含む.} $E$ が正集合でなければ，$\nu(E_1)<-1/n_1$ となる $E_1\subset E$ を最小の $n_1\in\N_{\ge1}$ でとる．$E\setminus E_1$ について繰り返す．$P=E\setminus\bigcup E_k$ とおくと，$\nu(E)=\nu(P)+\sum\nu(E_k)$ であり，$\nu$ は実数値なので $\sum1/n_k<\sum|\nu(E_k)|<\infty$．よって $n_k\to\infty$ であり，$P$ の部分集合 $F$ で $\nu(F)<0$ のものがあれば，十分大きな $k$ で $\nu(F)<-1/(n_k-1)$ となり $n_k$ の最小性に反する．$\nu(P)\ge\nu(E)>0$．
+\emph{(ii)} $m=\sup\{\nu(P)\mid P\text{ 正集合}\}$ とし，$\nu(P_k)\to m$ となる正集合の和 $P$（正集合の可算和は正集合）をとると $\nu(P_k)\le\nu(P)\le m$ なので $\nu(P)=m$（特に $m<\infty$）．$N=X\setminus P$ が負集合でないなら，$\nu(E)>0$ となる $E\subset N$ に (i) を適用して $P$ より大きい正集合を得て矛盾．
+\end{proof}
+
+\begin{theorem}[Lebesgue--Radon--Nikodym]\label{thm:08-radon-nikodym}$\mu,\nu$ を $\sigma$-有限な測度とする．$\nu=\nu_a+\nu_s$, $\nu_a\ll\mu$, $\nu_s\perp\mu$ と一意に分解され（\textbf{Lebesgue 分解}），可測な $f\ge0$ で $\nu_a(E)=\int_Ef\,\dd\mu$ となるものが a.e. の意味で一意に存在する．特に $\nu\ll\mu$ ならば $\nu=f\mu$ であり，$f=\frac{\dd\nu}{\dd\mu}$ を \textbf{Radon--Nikodym 導関数}という．
+\end{theorem}
+\begin{proof}
+$\mu,\nu$ が有限の場合を示す（$\sigma$-有限の場合は有限測度の部分に分けて和をとる）．
+$\mathcal F=\{f\ge0\text{ 可測}\mid\int_Ef\,\dd\mu\le\nu(E)\ \forall E\}$ は $\max$ で閉じる（$E$ を $\{f\ge g\}$ とその補集合に分ける）．$a=\sup_{f\in\mathcal F}\int f\,\dd\mu\le\nu(X)$ とし，$\int f_k\to a$ となる $f_k$ を $\max(f_1,\dots,f_k)$ に取り替えて増大とし，極限 $f$ をとると単調収束定理により $f\in\mathcal F$, $\int f=a$．$\nu_s\defeq\nu-f\mu\ge0$．
+$\nu_s\perp\mu$ を示す．各 $n$ について符号付き測度 $\nu_s-\frac1n\mu$ の Hahn 分解 $P_n\sqcup N_n$ をとる．$P=\bigcup P_n$, $N=\bigcap N_n$ とおくと $\nu_s(N)\le\frac1n\mu(N)$ がすべての $n$ で成り立ち $\nu_s(N)=0$．もし $\mu(P_n)>0$ なら $f+\frac1n\1_{P_n}\in\mathcal F$（$\int_E(f+\frac1n\1_{P_n})\dd\mu\le\int_Ef\,\dd\mu+\nu_s(E\cap P_n)\le\nu(E)$）で $\int>a$ となり矛盾．よって $\mu(P)=0$．
+一意性：$\nu=\nu_s+f\mu=\nu'_s+f'\mu$ ならば $\nu_s-\nu_s'=(f'-f)\mu$ は $\mu$ と特異かつ $\mu$ に絶対連続なので $0$．$\int_E(f-f')\dd\mu=0$ がすべての $E$ で成り立つので $f=f'$ a.e.
+$\nu\ll\mu$ ならば $\nu_s(B)=\nu(B)=0$（$\mu(B)=0$ の集合 $B$ に集中）で $\nu_s=0$．
+\end{proof}
+
+\subsection*{\S\ref{sec:08-5} の演習}
+
+\begin{exercise}\label{ex:08-s5-chain}
+$\sigma$-有限な測度 $\nu\ll\mu\ll\rho$ について $\dfrac{\dd\nu}{\dd\rho}=\dfrac{\dd\nu}{\dd\mu}\dfrac{\dd\mu}{\dd\rho}$ a.e. を示せ．
+\end{exercise}
+\begin{solution}
+$\int g\,\dd\mu=\int g\frac{\dd\mu}{\dd\rho}\dd\rho$ が $g=\1_E$，単関数，単調収束で可測な $g\ge0$ に成り立つ．$g=\1_E\frac{\dd\nu}{\dd\mu}$ に適用し，Radon--Nikodym 導関数の一意性．
+\end{solution}

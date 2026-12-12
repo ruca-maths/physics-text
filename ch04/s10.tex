@@ -1,0 +1,136 @@
+\section{解析接続と等角写像}\label{sec:04-10}
+
+\subsection{解析接続}
+
+\begin{definition}[解析接続]
+領域 $U\subset V$ 上の正則関数 $f$ に対し，$V$ 上の正則関数 $F$ で $F|_U=f$ となるものを $f$ の $V$ への\textbf{解析接続}という．一致の定理（定理~\ref{thm:04-identity}）により，解析接続は存在すれば一意である．
+開円板 $D$ とその上の正則関数 $f$ の組 $(f,D)$ を\textbf{関数要素}という．連続曲線 $\gamma\colon[0,1]\to\C$ に沿った\textbf{解析接続}とは，関数要素の族 $(f_t,D_t)_{t\in[0,1]}$ で，$\gamma(t)\in D_t$ であり，各 $t$ に $\delta_t>0$ があって $|s-t|<\delta_t$ ならば $\gamma(s)\in D_t$ かつ $D_s\cap D_t$ 上で $f_s=f_t$ となるものをいう．二つの関数が点 $p$ の近傍で一致するとき，$p$ で\textbf{同じ芽}をもつという．
+\end{definition}
+
+\begin{lemma}[曲線に沿った接続の一意性]\label{lem:04-continuation-unique}
+$(f_t,D_t)$, $(g_t,E_t)$ が同じ曲線 $\gamma$ に沿った解析接続で，$f_0$ と $g_0$ が $\gamma(0)$ で同じ芽をもつならば，すべての $t$ で $f_t$ と $g_t$ は $\gamma(t)$ で同じ芽をもつ．
+\end{lemma}
+\begin{proof}
+$T=\{t\mid f_t,g_t\text{ は }\gamma(t)\text{ で同じ芽をもつ}\}$ とおく．$0\in T$．二つの円板の共通部分は凸なので連結であり，一致の定理により「$f_t$ と $g_t$ が $\gamma(t)$ で同じ芽をもつ」ことは「$D_t\cap E_t$ 上で $f_t=g_t$」と同値である．
+\emph{$T$ は開.} $t\in T$, $|s-t|<\min(\delta_t,\delta'_t)$ ならば，$D_s\cap D_t\cap E_s\cap E_t$（凸で $\gamma(s)$ を含む）上で $f_s=f_t=g_t=g_s$．
+\emph{$T$ は閉.} $t$ を $T$ の閉包の点とし，$|s-t|<\min(\delta_t,\delta'_t)$ となる $s\in T$ をとる．同じ凸集合の上で $f_t=f_s=g_s=g_t$ なので，$D_t\cap E_t$ 上で $f_t=g_t$．
+$[0,1]$ は連結なので $T=[0,1]$．
+\end{proof}
+
+\begin{theorem}[一価性定理]\label{thm:04-monodromy}
+$H\colon[0,1]\times[0,1]\to\C$ を連続写像で $H(0,u)=z_0$, $H(1,u)=z_1$（端点を固定したホモトピー），$\gamma_u=H(\cdot,u)$ とする．関数要素 $(f,D)$（$z_0\in D$）が，すべての $\gamma_u$ に沿って解析接続できるならば，$\gamma_0$ と $\gamma_1$ に沿った接続の終点での芽は一致する．
+\end{theorem}
+\begin{proof}
+$\gamma_u$ に沿った接続の終点 $z_1$ での芽を $\tau(u)$ とする（補題~\ref{lem:04-continuation-unique} により接続の選び方によらない）．$\tau$ が局所的に定数であることを示せば，$[0,1]$ の連結性から $\tau(0)=\tau(1)$．
+$u$ を固定し，$\gamma=\gamma_u$ に沿った接続 $(f_t,D_t)$ をとる．各 $t$ について $\bar B(\gamma(t),3r_t)\subset D_t$ となる $r_t>0$ をとり，$\delta_t$ を，接続の定義の条件を満たし，かつ $|s-t|<\delta_t\Rightarrow|\gamma(s)-\gamma(t)|<r_t$ となるように小さくとる．開区間 $(t-\delta_t/2,t+\delta_t/2)$ の有限個 $t_1,\dots,t_N$ で $[0,1]$ を覆い，$\varepsilon=\min_jr_{t_j}$ とする．
+(i) $|s-t_j|<\delta_{t_j}$, $|s-t_k|<\delta_{t_k}$ ならば $D_{t_j}\cap D_{t_k}$ 上で $f_{t_j}=f_{t_k}$：凸集合 $D_s\cap D_{t_j}\cap D_{t_k}\ni\gamma(s)$ 上で両者は $f_s$ に等しく，一致の定理を連結な $D_{t_j}\cap D_{t_k}$ に適用する．
+(ii) $\sup_t|\sigma(t)-\gamma(t)|<\varepsilon$ を満たす連続曲線 $\sigma$（端点は $z_0,z_1$）について，各 $s$ に $|s-t_{j(s)}|<\delta_{t_{j(s)}}/2$ となる添字 $j(s)$ を選び $(h_s,B_s)=(f_{t_{j(s)}},D_{t_{j(s)}})$ とおく．$|\sigma(s')-\gamma(t_j)|<\varepsilon+r_{t_j}\le2r_{t_j}$（$|s'-t_j|<\delta_{t_j}$ のとき）なので，$|s'-s|<\delta_{t_{j(s)}}/2$ ならば $\sigma(s')\in B_s$ で，(i) により $B_{s'}\cap B_s$ 上で $h_{s'}=h_s$．よって $(h_s,B_s)$ は $\sigma$ に沿った解析接続である．$j=j(0)$ について $|0-t_j|<\delta_{t_j}$ なので，接続の定義から $D_0\cap D_{t_j}$ 上で $f_0=f_{t_j}=h_0$，すなわち $h_0$ と $f_0$ は $z_0$ で同じ芽をもつ．$s=1$ でも同様に $h_1$ と $f_1$ は $z_1$ で同じ芽をもつ．補題~\ref{lem:04-continuation-unique} により，$\sigma$ に沿った任意の接続の終点の芽は $\tau(u)$ に等しい．
+$H$ は一様連続なので，$|u'-u|$ が小さければ $\sup_t|\gamma_{u'}(t)-\gamma_u(t)|<\varepsilon$ で，(ii) から $\tau(u')=\tau(u)$．
+\end{proof}
+
+\begin{corollary}\label{cor:04-monodromy-convex}
+凸領域 $U$ 内の点 $z_0$ での関数要素が，$z_0$ を始点とする $U$ 内のすべての曲線に沿って解析接続できるならば，$U$ 上の正則関数 $F$ で，各曲線に沿った接続の終点の芽が $F$ の芽に等しいものが存在する．
+\end{corollary}
+\begin{proof}
+$z\in U$ について，$z_0$ から $z$ への二曲線 $\gamma_0,\gamma_1$ は $H(s,u)=(1-u)\gamma_0(s)+u\gamma_1(s)$（凸性により $U$ 内）で端点を固定してホモトープなので，一価性定理により終点での芽は曲線によらない．$F(z)$ をその芽の $z$ での値とすれば，$F$ は各点の近くで接続の関数要素に一致するので正則である．
+\end{proof}
+
+\begin{remark}
+一価性定理の帰結は，端点を固定した任意の二曲線がホモトープな領域（単連結領域．基本群による特徴づけは ch20）で同様に成り立つ．
+\end{remark}
+
+
+\subsection{Schwarz の補題と単位円板の自己同型}
+
+\begin{lemma}[単位円板の自己同型]\label{lem:04-disc-aut}
+$|b|<1$ について $\psi_b(w)=\frac{w-b}{1-\bar bw}$ は単位円板 $\mathbb D=D(0,1)$ からそれ自身への正則な全単射で，逆写像は $\psi_{-b}$，$\psi_b'(w)=\frac{1-|b|^2}{(1-\bar bw)^2}$．
+\end{lemma}
+\begin{proof}
+$|1-\bar bw|^2-|w-b|^2=(1-|w|^2)(1-|b|^2)$ を展開して確かめると，$|w|<1\Leftrightarrow|\psi_b(w)|<1$．$\psi_{-b}\circ\psi_b=\id$ は直接計算．導関数は商の微分．
+\end{proof}
+
+\begin{theorem}[Schwarz の補題]\label{thm:04-schwarz}
+$f\colon\mathbb D\to\mathbb D$ が正則で $f(0)=0$ ならば，$|f(z)|\le|z|$ かつ $|f'(0)|\le1$．どちらかで等号が（$z\ne0$ で）成り立てば，$f(z)=e^{\ii\theta}z$．
+\end{theorem}
+\begin{proof}
+$g(z)=f(z)/z$（$g(0)=f'(0)$）は除去可能特異点定理により $\mathbb D$ 上正則．$0<r<1$ について $|z|=r$ で $|g|\le1/r$ なので，最大値原理から $|z|\le r$ で $|g|\le1/r$．$r\to1$ として $|g|\le1$．等号が内点で成り立てば最大値原理から $g$ は絶対値 $1$ の定数．
+\end{proof}
+
+\begin{corollary}[単位円板の自己同型群]\label{cor:04-aut-disc}
+$\mathbb D$ からそれ自身への正則な全単射は $e^{\ii\theta}\psi_b$（$\theta\in\R$, $b\in\mathbb D$）の形のものに限る．
+\end{corollary}
+\begin{proof}
+$\phi$ を自己同型，$b=\phi^{-1}(0)$ とし $h=\phi\circ\psi_{-b}$ とおく．$h(0)=0$ で，$h$ と $h^{-1}$（逆写像の正則性は系~\ref{cor:04-inverse}）に Schwarz の補題を適用すると $|h(z)|\le|z|$ と $|z|\le|h(z)|$ から等号，$h(z)=e^{\ii\theta}z$．$\phi=h\circ\psi_b$．
+\end{proof}
+
+\subsection{Montel の定理と Riemann の写像定理}
+
+\begin{theorem}[Montel]\label{thm:04-montel}
+領域 $U$ 上の正則関数の列 $(f_n)$ が各コンパクト集合上で一様有界ならば，広義一様収束する部分列をもつ．
+\end{theorem}
+\begin{proof}
+\emph{(i) 同程度連続性.} コンパクト $K\subset U$ について $K_\rho=\{z\mid\operatorname{dist}(z,K)\le\rho\}$ とし，$K_{3r}\subset U$ となる $r>0$ をとる（$K$ と $\C\setminus U$ の距離は正）．$M=\sup_n\sup_{K_{3r}}|f_n|$ とすると，$\zeta\in K_{r}$ で $\bar D(\zeta,r)\subset K_{2r}$ なので Cauchy の評価から $|f_n'(\zeta)|\le M/r$．$z,w\in K_r$, $|z-w|<r$ ならば線分 $[z,w]\subset K_{2r}$ の各点 $\zeta$ で $\bar D(\zeta,r)\subset K_{3r}$ なので，$|f_n(z)-f_n(w)|=\bigl|\int_{[z,w]}f_n'\bigr|\le\frac Mr|z-w|$．
+\emph{(ii) 対角線論法.} 実部・虚部が有理数である $U$ の点を $q_1,q_2,\dots$ と並べる．$(f_n(q_1))$ は有界なので収束部分列をもつ（ch03 定理~\ref{thm:03-heine-borel}）．その部分列から $q_2$ で収束する部分列をとり，と繰り返して，$k$ 番目の部分列の $k$ 番目の項を並べた列 $(g_m)$ はすべての $q_k$ で収束する．
+\emph{(iii) 広義一様収束.} $K$, $r$, $M$ を (i) のとおりとし，$\varepsilon>0$ について $\delta=\min\{r,\varepsilon r/(3M)\}$ とおく．$K$ はコンパクトで，有理点は稠密なので，$K$ の各点から距離 $<\delta$ にある有理点 $q\in K_r$ の有限集合 $Q$ が存在する．$m,l$ が大きければ $q\in Q$ について $|g_m(q)-g_l(q)|<\varepsilon/3$ で，$z\in K$ に対し $|z-q|<\delta$ の $q\in Q$ をとると
+$|g_m(z)-g_l(z)|\le|g_m(z)-g_m(q)|+|g_m(q)-g_l(q)|+|g_l(q)-g_l(z)|<\varepsilon$．
+よって $(g_m)$ は $K$ 上一様 Cauchy 列であり一様収束する．
+\end{proof}
+
+\begin{theorem}[Riemann の写像定理]\label{thm:04-riemann-mapping}
+$U\ne\C$ を単連結な領域とする．このとき正則な全単射 $f\colon U\to\mathbb D$ が存在し，その逆写像も正則である．
+\end{theorem}
+\begin{proof}
+\emph{(i) 平方根の存在.} $U$ 上で $0$ にならない正則関数 $g$ は，$h^2=g$ となる正則関数 $h$ をもつ：$g'/g$ は $U$ 上正則なので，定理~\ref{thm:04-cauchy-homotopy} により原始関数 $L$ をもち，$(ge^{-L})'=0$ から $g=ce^L$（$c\ne0$）．$e^{c_0}=c$ となる $c_0$ をとり（命題~\ref{prop:04-exp}），$h=e^{(L+c_0)/2}$．
+\emph{(ii) $\Sigma\ne\emptyset$.} $z_0\in U$ を固定し，$\Sigma$ を $\phi(z_0)=0$ を満たす単射な正則関数 $\phi\colon U\to\mathbb D$ の全体とする．$a\notin U$ をとり，(i) で $h^2=z-a$ とする．$h$ は単射で，$h(z_1)=-h(z_2)$ ならば平方して $z_1=z_2$, $h(z_1)=0$ となり矛盾するので，$h(U)\cap(-h(U))=\emptyset$．開写像定理により $h(U)$ は円板 $D(w_0,\rho)$ を含むので，$h(U)$ は $D(-w_0,\rho)$ と交わらず，$\phi_0=\rho/(h+w_0)$ は $U$ から $\mathbb D$ への単射な正則関数である．$\psi_{\phi_0(z_0)}\circ\phi_0\in\Sigma$（補題~\ref{lem:04-disc-aut}）．
+\emph{(iii) 極値問題.} $\bar D(z_0,r)\subset U$ とすると，Cauchy の評価から $\phi\in\Sigma$ について $|\phi'(z_0)|\le1/r$．$s=\sup_{\phi\in\Sigma}|\phi'(z_0)|$ とおくと，$\Sigma\ne\emptyset$ と系~\ref{cor:04-inverse}（単射な正則関数の導関数は $0$ にならない）により $0<s<\infty$．$|\phi_n'(z_0)|\to s$ となる $\phi_n\in\Sigma$ をとると，Montel の定理により広義一様収束する部分列があり，極限 $\phi$ は正則で（定理~\ref{thm:04-morera}(2)），$|\phi|\le1$, $\phi(z_0)=0$, $|\phi'(z_0)|=s>0$．$\phi$ は定数でないので最大値原理から $|\phi|<1$，Hurwitz の補題（補題~\ref{lem:04-hurwitz}(2)）から単射．よって $\phi\in\Sigma$．
+\emph{(iv) $\phi$ は全射.} $b\in\mathbb D\setminus\phi(U)$ があったとする．$b\ne0$．$\psi_b\circ\phi$ は $U$ 上で $0$ にならないので，(i) により $g^2=\psi_b\circ\phi$ となる $g$ があり，$g$ は単射で $|g|<1$．$c=g(z_0)$ とおくと $c^2=\psi_b(0)=-b$．$G=\psi_c\circ g\in\Sigma$ で，
+\[
+|G'(z_0)|=\frac{|g'(z_0)|}{1-|c|^2}=\frac{|\psi_b'(0)||\phi'(z_0)|}{2|c|(1-|c|^2)}=\frac{(1-|b|^2)\,s}{2\sqrt{|b|}(1-|b|)}=\frac{1+|b|}{2\sqrt{|b|}}\,s>s
+\]
+（$g'=(\psi_b\circ\phi)'/(2g)$，$0<|b|<1$ では $1+|b|>2\sqrt{|b|}$）．$s$ の定義に反する．
+\emph{(v)} $\phi\colon U\to\mathbb D$ は正則な全単射で，逆写像は系~\ref{cor:04-inverse} により正則である．
+\end{proof}
+
+\subsection{鏡像の原理}
+
+\begin{theorem}[Schwarz の鏡像の原理]\label{thm:04-reflection}
+$U$ を実軸に関して対称な領域，$U^\pm=U\cap\{\pm\Im z>0\}$, $I=U\cap\R$ とする．$f$ が $U^+\cup I$ 上連続，$U^+$ 上正則で，$I$ 上で実数値ならば，$F(z)=f(z)$（$z\in U^+\cup I$），$F(z)=\overline{f(\bar z)}$（$z\in U^-$）は $U$ 上正則である．
+\end{theorem}
+\begin{proof}
+$F$ は $U$ 上連続（$I$ 上で $f$ は実数なので両側の定義がつながる）．$U^-$ 上の正則性は，$\overline{f(\bar z)}$ の差分商が $f$ の差分商の共役になることから．Morera の定理（定理~\ref{thm:04-morera}(1)）により，$U$ 内の閉三角形 $\Delta$ について $\int_{\partial\Delta}F=0$ を示せばよい．$\Delta$ が実軸と交わらなければ Goursat の定理．交わる場合は，$\Delta$ を実軸で切って得られる（高々二つの）凸多角形 $\Delta^\pm$ の境界の積分の和に分ける（共通の辺は打ち消す）．$\Delta^+$ について，$\Delta^+_\varepsilon=\Delta^+\cap\{\Im z\ge\varepsilon\}$ は $U^+$ 内の凸多角形なので，その境界の積分は $0$（凸領域の Cauchy の定理を $\Delta^+_\varepsilon$ の近傍の凸領域に適用）．$\varepsilon\to0$ のとき，$F$ の $\Delta^+$ 上での一様連続性により $\int_{\partial\Delta^+_\varepsilon}F\to\int_{\partial\Delta^+}F$．よって $\int_{\partial\Delta^+}F=0$，$\Delta^-$ も同様．
+\end{proof}
+
+\subsection{等角写像の例}
+
+\begin{example}\label{ex:04-conformal-maps}
+次の写像はいずれも正則な全単射で，逆写像も正則である（系~\ref{cor:04-inverse}）．
+\begin{enumerate}
+\item Cayley 変換 $z\mapsto\frac{z-\ii}{z+\ii}$：上半平面 $\mathbb H\to\mathbb D$．
+\item $z\mapsto e^z$：帯 $\{0<\Im z<\pi\}\to\mathbb H$（$e^{x+\ii y}=e^xe^{\ii y}$ で $y\in(0,\pi)$ が偏角）．
+\item $z\mapsto z^2$：第 1 象限 $\to\mathbb H$．主値の $\sqrt z$：$\C\setminus(-\infty,0]\to\{\Re w>0\}$．
+\item Joukowski 変換 $z\mapsto\frac12(z+z^{-1})$：$\mathbb D\setminus\{0\}$ から $\C\setminus[-1,1]$ へ（単射性は $\frac12(z+z^{-1})=\frac12(w+w^{-1})\Leftrightarrow(z-w)(1-1/(zw))=0$ から）．翼の周りの流れの計算に用いられる．
+\end{enumerate}
+\end{example}
+
+\subsection*{\S\ref{sec:04-10} の演習}
+
+\begin{exercise}\label{ex:04-s10-schwarz-pick}
+$f\colon\mathbb D\to\mathbb D$ が正則ならば $\dfrac{|f'(z)|}{1-|f(z)|^2}\le\dfrac1{1-|z|^2}$ を示せ（Schwarz--Pick の補題）．
+\end{exercise}
+\begin{solution}
+$g=\psi_{f(z)}\circ f\circ\psi_{-z}$ は $g(0)=0$ を満たし，Schwarz の補題から $|g'(0)|\le1$．連鎖律と $\psi_b'(b)=\frac1{1-|b|^2}$, $\psi_{-z}'(0)=1-|z|^2$ から結論．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s10-no-map}
+$\C$ から $\mathbb D$ への正則な全単射は存在しないことを示せ（Riemann の写像定理で $U\ne\C$ が必要な理由）．
+\end{exercise}
+\begin{solution}
+存在すれば有界な整関数で，Liouville により定数．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s10-log-continuation}
+$z_0=1$ での $\operatorname{Log}$ の芽を，単位円 $C_1(0)$ に沿って解析接続すると，終点での芽は $\operatorname{Log}+2\pi\ii$ となることを示せ．一価性定理と矛盾しない理由を述べよ．
+\end{exercise}
+\begin{solution}
+$f_t(z)=\operatorname{Log}(ze^{-2\pi\ii t})+2\pi\ii t$（$z$ が $e^{2\pi\ii t}$ の近くの円板）が接続を与え，$t=1$ で $\operatorname{Log}z+2\pi\ii$．$C_1(0)$ は $\C\setminus\{0\}$（$\operatorname{Log}$ の芽が接続できる領域）で端点を固定して定値曲線にホモトープでない．
+\end{solution}

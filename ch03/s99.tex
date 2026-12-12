@@ -1,0 +1,75 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{保存力とポテンシャル.}
+力の場 $F$ が\emph{保存力}であるとは，任意の閉曲線に沿った仕事 $\int_\gamma F\cdot\dd x$ が $0$ であることをいい，定理~\ref{thm:03-potential} によりこれは $F=-\nabla V$ と同値である．星形領域では「$\rot F=0$」が保存力であるための十分条件になる（定理~\ref{thm:03-poincare}）．しかし例~\ref{ex:03-winding} のように，穴のある領域では局所的な条件 $\rot F=0$ から大域的なポテンシャルは得られない．この障害は de Rham コホモロジー（ch18, ch20）として定式化され，Aharonov--Bohm 効果（ch61）はその量子力学的な現れである．
+
+\textbf{拘束系と Lagrange 乗数.}
+滑らかな拘束 $g(x)=0$ の下での平衡点では，ポテンシャルの勾配が拘束の勾配の一次結合になる（定理~\ref{thm:03-lagrange}）．乗数 $\lambda$ は\emph{拘束力}の大きさとして解釈される（ch33 のホロノミック拘束系）．拘束面は部分多様体（定義~\ref{def:03-submanifold}）であり，許される速度は接空間に属する．
+
+\textbf{熱力学の偏微分.}
+状態方程式 $F(p,V,T)=0$ で偏導関数が $0$ でない点の近くでは，陰関数定理により各変数を他の二変数の $C^1$ 関数として解ける．物理の文献の記法 $(\partial p/\partial V)_T$ は「$T$ を固定して $V$ の関数とみた $p$ の導関数」の意味であり，陰関数定理がその存在を保証する（演習~\ref{ex:03-thermo}，ch46）．
+
+\textbf{Gauss の法則と保存則.}
+電荷密度 $\rho$ が作る電場 $E$ は $\dvg E=\rho/\varepsilon_0$ を満たし，発散定理により閉曲面を通る電場の流束は内部の全電荷に比例する（演習~\ref{ex:03-s8-flux}）．連続の方程式 $\partial_t\rho+\dvg j=0$ を領域 $\Omega$ で積分すると，$\frac{\dd}{\dd t}\int_\Omega\rho=-\int_{\partial\Omega}j\cdot\nu\,\dd S$（積分記号下の微分と発散定理）となり，電荷の局所的な保存を表す．Stokes の定理は Faraday の電磁誘導の法則の積分形と微分形を結ぶ（ch38）．
+
+\textbf{Gauss 積分と統計力学.}
+正定値行列 $A$ についての $\int e^{-x^{\mathsf T}Ax}\dd x=\pi^{n/2}(\det A)^{-1/2}$（演習~\ref{ex:03-s7-gaussian-matrix}）は，調和振動子系の古典分配関数や，Gauss 型確率分布の正規化定数の計算の基礎である（ch42, ch44）．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例]\label{rem:03-counter}
+\begin{enumerate}
+\item \emph{偏微分可能でも連続とは限らない.} 例~\ref{ex:03-partial-not-diff}．
+\item \emph{2 階偏導関数の順序.} 例~\ref{ex:03-schwarz-counter}．
+\item \emph{逆関数定理は局所的.} 演習~\ref{ex:03-s4-inverse-global}：各点で $Df$ が可逆でも大域的に単射とは限らない．
+\item \emph{Hesse 行列が退化すると判定できない.} $x^2+y^4$, $x^2-y^4$．
+\item \emph{累次積分の順序を交換できない例.} $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ について $\int_0^1\int_0^1f\,\dd y\,\dd x=\frac\pi4$, $\int_0^1\int_0^1f\,\dd x\,\dd y=-\frac\pi4$（$f$ は原点の近くで有界でなく，Riemann 可積分でない）．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:03-thermo}
+$F(p,V,T)=0$ で $\partial_pF,\partial_VF,\partial_TF$ がすべて $0$ でない点の近くで，陰関数定理により $p=p(V,T)$, $V=V(T,p)$, $T=T(p,V)$ と書けるとき
+\[
+\Bigl(\frac{\partial p}{\partial V}\Bigr)_T\Bigl(\frac{\partial V}{\partial T}\Bigr)_p\Bigl(\frac{\partial T}{\partial p}\Bigr)_V=-1
+\]
+を示せ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:03-implicit} の導関数の式から $(\partial p/\partial V)_T=-\partial_VF/\partial_pF$ など．三つの積は $(-1)^3\frac{\partial_VF}{\partial_pF}\frac{\partial_TF}{\partial_VF}\frac{\partial_pF}{\partial_TF}=-1$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-counter-iterated}
+注意~\ref{rem:03-counter}(5) の二つの累次積分を計算せよ．
+\end{exercise}
+\begin{solution}
+$\partial_y\frac y{x^2+y^2}=\frac{x^2-y^2}{(x^2+y^2)^2}$ から $\int_0^1f\,\dd y=\frac1{1+x^2}$，$x$ で積分して $\frac\pi4$．$f(x,y)=-f(y,x)$ から他方は $-\frac\pi4$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-moment-inertia}
+密度一様（全質量 $M$）の半径 $R$ の球の，中心を通る軸のまわりの慣性モーメントが $\frac25MR^2$ であることを球座標で示せ．
+\end{exercise}
+\begin{solution}
+$\rho=M/(\frac43\pi R^3)$，$I=\rho\int_{B_R}(x^2+y^2)=\rho\int_0^R\int_0^\pi\int_0^{2\pi}r^2\sin^2\theta\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r=\rho\cdot\frac{R^5}5\cdot\frac43\cdot2\pi=\frac25MR^2$．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M50}（主）：$\R^n$ の線形写像とノルム，全微分・連鎖律・$C^1$ 判定，逆関数定理・陰関数定理，高階導関数，積分記号下の微分，線積分と経路独立性，矩形上の Riemann 積分・測度零集合と Lebesgue の判定・Jordan 可測集合・Fubini の定理・Green の定理・変数変換の章の議論に従った．逆関数定理の証明は縮小写像の原理による形に整理した．
+\item \cite{M49}：距離空間の章（コンパクト性，Lebesgue 数，縮小写像の原理）．
+\item \cite{M20}：ベクトル解析の用語と物理的な例（保存力，Gauss の法則，慣性モーメント）．
+\item \cite{M08}：Jordan 測度と Lebesgue 測度の関係（ch08 への橋渡し）．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 執筆基準（2026-12-11 第 2 版）：すべての定義と主要な定理を量化子を含む数式で述べ，証明はすべて本章内で完結し，【引用】の主張はない．
+\item 依存関係：ch01（完備性，平均値定理，Taylor，縮小写像の原理，一様収束，置換積分，Gamma 関数）と ch02（作用素ノルム，Neumann 級数，行列式，基本行列，スペクトル定理，正定値行列）のみを用いた．
+\item 変数変換公式（定理~\ref{thm:03-cov}, \ref{thm:03-cov-jordan}）は連続関数について，逆関数定理・Fubini の定理・1 変数の置換積分から次元の帰納法で完全に証明した．Gauss・Stokes の定理は基本領域・グラフ曲面の場合に完全に証明し，一般の場合は ch18 に委ねることを注意で明記した（本章の証明には用いない）．
+\item 「$\dd x$」「$\dd S$」は積分の記号，または線積分・面積分の定義式中の記号としてのみ用いた．
+\item 前方参照（ch08, ch10, ch18, ch20, ch33, ch38, ch42, ch44, ch46, ch61）は動機付け・物理的解釈・注意・演習のみ．
+\item 他章から参照されるラベル（thm:03-heine-borel, lem:03-lebesgue-number, thm:03-mvi, thm:03-inverse, thm:03-implicit, ex:03-polar, thm:03-fubini, thm:03-stokes など）はすべて維持した．
+\end{itemize}

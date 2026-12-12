@@ -1,0 +1,113 @@
+\section{スピノル表現：Dirac・Weyl・Majorana}\label{sec:24-4}
+
+\subsection{複素 Clifford 代数}
+
+\begin{definition}
+$\mathrm{Cl}^\C(V,g)\defeq\mathrm{Cl}(V,g)\otimes_\R\C$ を\textbf{複素 Clifford 代数}という．$\mathrm{Cl}^\C_n\defeq\mathrm{Cl}_{n,0}\otimes\C$ と書く．
+\end{definition}
+
+\begin{proposition}\label{prop:24-complexification}
+符号 $(p,q)$, $n=p+q$ の二次空間について $\mathrm{Cl}^\C(V,g)\cong\mathrm{Cl}^\C_n$（複素代数として）．
+\end{proposition}
+\begin{proof}
+正規直交基底 $e_1,\dots,e_n$ について，$\mathrm{Cl}^\C_n$ の生成元 $u_1,\dots,u_n$（$u_k^2=-1$，互いに反可換）を用いて
+\[
+f(e_k)\defeq\begin{cases}u_k&(\epsilon_k=+1)\\\ii u_k&(\epsilon_k=-1)\end{cases}
+\]
+とおくと $f(e_k)^2=-\epsilon_k=e_k^2$ で互いに反可換なので，$f(v)^2=-g(v,v)$ が成り立ち，定理~\ref{thm:24-universal} により実代数準同型 $\mathrm{Cl}(V,g)\to\mathrm{Cl}^\C_n$ を得る．これを複素線形に $\mathrm{Cl}^\C(V,g)$ に延長すると，像は $u_k$ を含み全射，複素次元はともに $2^n$ なので同型．
+\end{proof}
+
+\begin{theorem}[複素 Clifford 代数の構造]\label{thm:24-complex-structure}
+$m\ge0$ について
+\[
+\mathrm{Cl}^\C_{2m}\cong M_{2^m}(\C),\qquad\mathrm{Cl}^\C_{2m+1}\cong M_{2^m}(\C)\oplus M_{2^m}(\C).
+\]
+\end{theorem}
+\begin{proof}
+$\mathrm{Cl}^\C_0=\C$, $\mathrm{Cl}^\C_1=\C\otimes\C\cong\C\oplus\C$（補題~\ref{lem:24-division-tensor}）．定理~\ref{thm:24-recursion} の第 1 式と命題~\ref{prop:24-complexification} から
+\[
+\mathrm{Cl}^\C_{n+2}\cong\mathrm{Cl}_{n+1,1}\otimes\C\cong M_2(\mathrm{Cl}_{n,0})\otimes\C\cong M_2(\mathrm{Cl}^\C_n),
+\]
+これを $n$ について繰り返し，$M_2(M_k(\C))=M_{2k}(\C)$ を用いる．
+\end{proof}
+
+\begin{lemma}[行列環の単純加群]\label{lem:24-simple-modules}
+$K$ を斜体（$\R,\C,\mathbb H$），$N\ge1$ とする．
+\begin{enumerate}
+\item $M_N(K)$ の単純加群（$0$ でなく，自明でない部分加群をもたない左加群）は $K^N$（列ベクトル）に同型なものに限る．
+\item $M_N(K)\oplus M_N(K)$ の単純加群は，第 1 成分または第 2 成分を通して作用する $K^N$ の 2 つで，互いに同型でない．
+\item 有限次元の $0$ でない加群は単純部分加群を含む．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $K^N$ は単純：$0\ne x\in K^N$ と任意の $y$ について $Ax=y$ となる $A\in M_N(K)$ がある（$x$ の $0$ でない成分 $x_j$ をとり，$A$ の第 $j$ 列を $(y_ix_j^{-1})_i$，他の列を $0$ とすると $(Ax)_i=y_ix_j^{-1}x_j=y_i$）．$W$ を単純加群とし，$0\ne w\in W$ をとる．$M_N(K)=\bigoplus_{j}C_j$（$C_j$ は $j$ 列目以外が $0$ の行列の全体で，$C_j\cong K^N$ は左イデアル）で，$M_N(K)w=W$（単純性）なので，ある $j$ について $C_jw\ne0$．$C_j\to W$, $A\mapsto Aw$ は加群の準同型で，$C_j$ と $W$ がともに単純なので，核と像を考えると同型（Schur の補題と同じ議論，ch07 定理~\ref{thm:07-schur}）．
+(2) 中心的冪等元 $(1,0)$, $(0,1)$ は単純加群上で $1$ か $0$ として作用し（$W=(1,0)W\oplus(0,1)W$ は部分加群の直和），一方の成分のみが作用する．どちらの成分が作用するかは同型で不変なので互いに同型でない．
+(3) 次元が最小の $0$ でない部分加群をとればよい．
+\end{proof}
+
+\subsection{Dirac スピノルと Weyl スピノル}
+
+\begin{definition}[スピノル加群とスピノル表現]\label{def:24-spinor-module}
+$n=2m$ のとき，$\mathrm{Cl}^\C(V,g)\cong M_{2^m}(\C)$ の単純加群 $S$（$\dim_\C S=2^m$，同型を除いて一意）を \textbf{Dirac スピノル加群}という．$\Spin(V,g)\subset\mathrm{Cl}^0(V,g)\subset\mathrm{Cl}^\C(V,g)$ を $S$ に制限して作用させた表現
+\[
+\Delta\colon\Spin(V,g)\to\GL(S)
+\]
+を \textbf{Dirac スピノル表現}，$S$ の元を \textbf{Dirac スピノル}という．
+\end{definition}
+
+$n$ 偶数のとき体積要素 $\omega$（命題~\ref{prop:24-center}）は $\omega^2=\pm1$ を満たすので
+\[
+\omega_\C\defeq\begin{cases}\omega&(\omega^2=1)\\\ii\,\omega&(\omega^2=-1)\end{cases}
+\]
+とおくと $\omega_\C^2=1$ で，$\omega_\C$ は $V$ の元と反可換，$\mathrm{Cl}^0$ の元と可換である（命題~\ref{prop:24-center}(1)）．$\omega_\C$ を\textbf{カイラリティ作用素}という．
+
+\begin{theorem}[Weyl スピノル]\label{thm:24-weyl}
+$n=2m\ge2$ とし，$S^\pm\defeq\{s\in S\st\omega_\C s=\pm s\}$ とおく．
+\begin{enumerate}
+\item $S=S^+\oplus S^-$，$\dim S^\pm=2^{m-1}$．$\mathrm{Cl}^0$ は $S^\pm$ を保ち，非等方的な $v\in V$ は $S^\pm$ を $S^\mp$ に同型に写す．
+\item $S^+$, $S^-$ は $\Spin(V,g)$ の既約表現 $\Delta^\pm$ であり（\textbf{Weyl スピノル表現}），互いに同値でない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\omega_\C^2=1$ なので $S=S^+\oplus S^-$（$s=\frac12(1+\omega_\C)s+\frac12(1-\omega_\C)s$）．$x\in\mathrm{Cl}^0$ は $\omega_\C$ と可換なので固有空間を保つ．$v$ は反可換なので $vS^\pm\subset S^\mp$ で，$v^2=-g(v,v)\ne0$ から $v$ は $S$ 上可逆，したがって $S^+\cong S^-$，次元はともに $2^{m-1}$．
+(2) $\mathrm{Cl}^0(V,g)$ は偶数個の $e_i$ の積 $e_I$ で張られ，各 $e_I$ は単位ベクトルの偶数個の積なので $\Spin$ に属する．よって $\Spin$ の張る実線形空間は $\mathrm{Cl}^0$ で，$S^\pm$ の $\Spin$ 不変部分空間と $\mathrm{Cl}^0\otimes\C$ 部分加群は一致する．命題~\ref{prop:24-even}, \ref{prop:24-complexification} と定理~\ref{thm:24-complex-structure} により $\mathrm{Cl}^0\otimes\C\cong\mathrm{Cl}^\C_{2m-1}\cong M_{2^{m-1}}(\C)^{\oplus2}$ で，その単純加群の次元は $2^{m-1}$（補題~\ref{lem:24-simple-modules}）．$S^\pm$ は次元 $2^{m-1}$ の加群なので，単純部分加群（補題~\ref{lem:24-simple-modules}(3)）と一致し，単純．非同値性：$\omega=e_1\cdots e_n$ は単位ベクトルの偶数個の積なので $\Spin$ に属し，$\omega_\C$ は $S^\pm$ 上 $\pm1$ で作用する．絡作用素 $T\colon S^+\to S^-$ は $T\omega_\C=\omega_\C T$ から $T=-T$，$T=0$．
+\end{proof}
+
+\begin{remark}[奇数次元]
+$n=2m+1$ のとき $\mathrm{Cl}^\C\cong M_{2^m}(\C)^{\oplus2}$ は同値でない 2 つの単純加群 $S_\pm$ をもつが，$\mathrm{Cl}^0\otimes\C\cong\mathrm{Cl}^\C_{2m}$ は単純なので，$\Spin(V,g)$ への制限は同値であり，スピノル表現は一つ（$\dim2^m$）である．
+\end{remark}
+
+\subsection{Majorana スピノル}
+
+物理では Clifford 関係式を $\gamma(v)^2=+g(v,v)$ の形で用いる（\S\ref{sec:24-6}）．これは $(V,-g)$ の Clifford 代数の関係式であり，$\gamma(v)=\ii\,c(v)$ によって $\mathrm{Cl}^\C(V,-g)\cong\mathrm{Cl}^\C(V,g)$ が対応する（$(\ii c(v))^2=-c(v)^2=g(v,v)$）．
+
+\begin{definition}[Majorana 構造]\label{def:24-majorana}
+$n$ が偶数で $\mathrm{Cl}(V,-g)\cong M_{2^m}(\R)$ となるとき，その実単純加群 $S_\R=\R^{2^m}$ の複素化 $S=S_\R\otimes\C$ は Dirac スピノル加群であり，複素共役 $\kappa(s\otimes z)=s\otimes\bar z$ は
+\[
+\kappa^2=1,\qquad\kappa\,\gamma(v)=\gamma(v)\,\kappa\qquad(v\in V)
+\]
+を満たす反線形写像である．$\kappa$ の固定点 $S_\R$ の元を \textbf{Majorana スピノル}という．
+\end{definition}
+
+\begin{proposition}[Majorana スピノルの $\Spin$ 不変性]\label{prop:24-majorana}
+定義~\ref{def:24-majorana} の状況で，$\Spin(V,g)$ は $S_\R$ を保ち，$\Delta$ は実表現 $\Spin(V,g)\to\GL(S_\R)$ を与える．特に Minkowski 空間 $\R^{3,1}$ では $\mathrm{Cl}(\R^{1,3})\cong M_4(\R)$（例~\ref{ex:24-minkowski}）なので Majorana スピノルが存在する．
+\end{proposition}
+\begin{proof}
+$\mathrm{Cl}^\C(V,-g)$ は単純代数 $M_{2^m}(\C)$ で，$S_\R\otimes\C$ は次元 $2^m$ の加群なので単純（補題~\ref{lem:24-simple-modules}），すなわち Dirac スピノル加群である．$\Spin(V,g)$ の元は偶数個の単位ベクトルの積で，$c(v)c(w)=(-\ii\gamma(v))(-\ii\gamma(w))=-\gamma(v)\gamma(w)$ は $S_\R$ 上の実線形写像なので $S_\R$ を保つ．
+\end{proof}
+
+\subsection*{\S\ref{sec:24-4} の演習}
+
+\begin{exercise}\label{ex:24-s4-euclid4}
+4 次元 Euclid 空間 $\R^{4,0}$ について $\mathrm{Cl}(\R^{4,0})$ と $\mathrm{Cl}(V,-g)=\mathrm{Cl}_{0,4}$ がともに $M_2(\mathbb H)$ であることを確かめ，定義~\ref{def:24-majorana} の意味での Majorana 構造が存在しないことを説明せよ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:24-table} により $\mathrm{Cl}_{4,0}\cong\mathrm{Cl}_{0,4}\cong M_2(\mathbb H)$．$M_2(\mathbb H)$ の実単純加群は $\mathbb H^2\cong\R^8$ で，その複素化は 16 次元となり Dirac スピノル加群（4 次元）にならない．代わりに $\mathbb H^2$ 自身が右 $\mathbb H$ 作用で複素 4 次元とみなせ，$\mathrm j$ の右作用が $\kappa^2=-1$ の反線形写像（四元数構造，「シンプレクティック Majorana」）を与える．
+\end{solution}
+
+\begin{exercise}\label{ex:24-s4-dim2}
+$\R^{2,0}$ について $S=\C^2$, $\Spin(2)=\{\cos t+\sin t\,e_1e_2\}$ とし，$S^\pm$ 上の作用が $e^{\pm\ii t}$（あるいは $e^{\mp\ii t}$）であることを確かめよ．$\rho(\cos t+\sin te_1e_2)$ が角度 $2t$ の回転であることと合わせ，Weyl スピノルが「スピン $\pm\frac12$」を担うことを説明せよ．
+\end{exercise}
+\begin{solution}
+$\omega=e_1e_2$, $\omega^2=-1$ なので $\omega_\C=\ii e_1e_2$．$S^\pm$ 上 $e_1e_2=\mp\ii$ なので $\cos t+\sin te_1e_2=e^{\mp\ii t}$．ベクトルの回転角 $\theta=2t$ に対して $e^{\mp\ii\theta/2}$，すなわち角運動量 $\pm\frac12$ の表現である．
+\end{solution}

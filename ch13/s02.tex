@@ -1,0 +1,65 @@
+\section{超関数}\label{sec:13-2}
+
+\begin{definition}[超関数]
+線形汎関数 $u\colon C_c^\infty(U)\to\C$ が\textbf{超関数}であるとは，各コンパクト集合 $K\subset U$ に対し $C_K$, $N_K$ があって，$\supp\varphi\subset K$ となるすべての $\varphi$ について
+$|u(\varphi)|\le C_K\,p_{K,N_K}(\varphi)$
+となることをいう（同値に，$\mathcal D(U)$ の収束列 $\varphi_k\to\varphi$ について $u(\varphi_k)\to u(\varphi)$）．その全体を $\mathcal D'(U)$ と書き，$u(\varphi)$ を $\pair u\varphi$ とも書く（双線形，記法 \S4.1）．$N_K$ を $K$ によらずとれるとき $u$ は\textbf{有限階}であるという．
+$\mathcal D'(U)$ には $u_k\to u\Leftrightarrow\pair{u_k}\varphi\to\pair u\varphi\ \forall\varphi$（弱 * 収束）を入れる．
+\end{definition}
+
+\begin{example}\label{ex:13-distributions}
+(1) $f\in L^1_{\mathrm{loc}}(U)$ は $\pair{T_f}\varphi=\int f\varphi$ により超関数を定め，$T_f=T_g\Rightarrow f=g$ a.e.（ch08 系~\ref{cor:08-cc-dense} と軟化子）．以後 $f$ と $T_f$ を同一視する．
+(2) Radon 測度 $\mu$ は $\pair\mu\varphi=\int\varphi\,\dd\mu$ で $0$ 階の超関数．特に $\pair{\delta_a}\varphi=\varphi(a)$．
+(3) \textbf{主値} $\pair{\mathrm P\frac1x}\varphi=\lim_{\varepsilon\downarrow0}\int_{|x|>\varepsilon}\frac{\varphi(x)}x\dd x=\int_0^\infty\frac{\varphi(x)-\varphi(-x)}x\dd x$ は 1 階の超関数（$|\varphi(x)-\varphi(-x)|\le2|x|\sup|\varphi'|$）．
+\end{example}
+
+\begin{definition}[微分・乗法・台]
+$\pair{\partial^\alpha u}\varphi\defeq(-1)^{|\alpha|}\pair u{\partial^\alpha\varphi}$，$a\in C^\infty(U)$ について $\pair{au}\varphi\defeq\pair u{a\varphi}$．これらは超関数であり，$u\in C^{|\alpha|}$ のときは部分積分により通常の微分と一致する．
+$u$ の\textbf{台} $\supp u$ は，$u$ が $0$ になる最大の開集合（$\pair u\varphi=0$, $\supp\varphi\subset V$）の補集合，\textbf{特異台} $\operatorname{sing\,supp}u$ は $u$ が $C^\infty$ 関数に一致する最大の開集合の補集合である（最大の開集合の存在は 1 の分割による）．コンパクト台の超関数の全体を $\mathcal E'(U)$ と書く．\end{definition}
+
+\begin{example}\label{ex:13-derivatives}
+(1) Heaviside 関数 $\theta=\1_{[0,\infty)}$ について $\theta'=\delta_0$：$\pair{\theta'}\varphi=-\int_0^\infty\varphi'=\varphi(0)$．
+(2) $\frac{\dd}{\dd x}\log|x|=\mathrm P\frac1x$．
+(3)（Sokhotski--Plemelj）$\lim_{\varepsilon\downarrow0}\frac1{x\mp\ii\varepsilon}=\mathrm P\frac1x\pm\ii\pi\delta_0$（$\mathcal D'(\R)$ で）．
+\end{example}
+\begin{proof}
+(2) $\pair{(\log|x|)'}\varphi=-\int\log|x|\varphi'(x)\dd x=-\lim_{\varepsilon\downarrow0}\int_{|x|>\varepsilon}\log|x|\varphi'$ を部分積分すると境界項 $\log\varepsilon(\varphi(\varepsilon)-\varphi(-\varepsilon))\to0$．
+(3) $\frac1{x\mp\ii\varepsilon}=\frac{x}{x^2+\varepsilon^2}\pm\ii\frac{\varepsilon}{x^2+\varepsilon^2}$．第 2 項は $\pi$ 倍の Poisson 核で $\pi\delta_0$ に収束（ch12 補題~\ref{lem:12-herglotz} の証明 (iv)）．第 1 項は $\int_0^\infty\frac{x^2}{x^2+\varepsilon^2}\frac{\varphi(x)-\varphi(-x)}x\dd x\to\pair{\mathrm P\frac1x}\varphi$（優収束定理）．
+\end{proof}
+
+\begin{proposition}\label{prop:13-derivative-zero}区間 $I$ 上の超関数 $u$ が $u'=0$ を満たせば $u$ は定数関数である．
+\end{proposition}
+\begin{proof}
+$\varphi_0\in C_c^\infty(I)$, $\int\varphi_0=1$ を固定．$\varphi\in C_c^\infty(I)$ について $\varphi-(\int\varphi)\varphi_0=\psi'$ となる $\psi\in C_c^\infty(I)$ がある（$\psi(x)=\int_{-\infty}^x(\varphi-(\int\varphi)\varphi_0)$）．よって $\pair u\varphi=(\int\varphi)\pair u{\varphi_0}-\pair{u'}\psi=c\int\varphi$．
+\end{proof}
+
+\begin{theorem}[一点に台をもつ超関数]\label{thm:13-point-support}
+$u\in\mathcal D'(\R^n)$ が $\supp u\subset\{0\}$ を満たすならば，$N$ と定数 $c_\alpha$ があって
+\[
+u=\sum_{|\alpha|\le N}c_\alpha\,\partial^\alpha\delta_0 .
+\]
+\end{theorem}
+\begin{proof}
+$K=\bar B(0,1)$ に対する定義の評価 $|\pair u\varphi|\le C\,p_{K,N}(\varphi)$ をとる．$\chi\in C_c^\infty(B(0,1))$ を $0$ の近傍で $1$ とし，$\chi_\varepsilon(x)=\chi(x/\varepsilon)$ とおく．
+\emph{(i) $\partial^\alpha\varphi(0)=0$（$|\alpha|\le N$）ならば $\pair u\varphi=0$.} $\supp u\subset\{0\}$ から $\pair u\varphi=\pair u{\chi_\varepsilon\varphi}$．Taylor の定理により $|x|\le\varepsilon$ で $|\partial^\beta\varphi(x)|\le C\varepsilon^{N+1-|\beta|}$（$|\beta|\le N$），また $|\partial^\gamma\chi_\varepsilon|\le C\varepsilon^{-|\gamma|}$．Leibniz の公式から $p_{K,N}(\chi_\varepsilon\varphi)\le C'\varepsilon$ で，$\varepsilon\to0$ として $\pair u\varphi=0$．
+\emph{(ii)} 一般の $\varphi$ について $\psi=\varphi-\chi\sum_{|\alpha|\le N}\frac{\partial^\alpha\varphi(0)}{\alpha!}x^\alpha$ は (i) の条件を満たすので
+\[
+\pair u\varphi=\sum_{|\alpha|\le N}\frac{\partial^\alpha\varphi(0)}{\alpha!}\pair u{\chi x^\alpha}=\sum_{|\alpha|\le N}c_\alpha\pair{\partial^\alpha\delta_0}\varphi,\qquad c_\alpha=\frac{(-1)^{|\alpha|}}{\alpha!}\pair u{\chi x^\alpha}.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}
+$x\cdot u=0$ を満たす $u\in\mathcal D'(\R)$ は $c\delta_0$ の形である．
+\end{corollary}
+\begin{proof}
+$\varphi$ が $0$ の近傍で $0$ ならば $\varphi=x\cdot(\varphi/x)$ で $\pair u\varphi=\pair{xu}{\varphi/x}=0$，よって $\supp u\subset\{0\}$．$u=\sum c_k\delta^{(k)}$ について $x\delta^{(k)}=-k\delta^{(k-1)}$ なので $xu=0$ は $c_k=0$（$k\ge1$）を意味する．
+\end{proof}
+
+\subsection*{\S\ref{sec:13-2} の演習}
+
+\begin{exercise}\label{ex:13-s2-xPv}
+$x\,\mathrm P\frac1x=1$ と $x\delta_0=0$ を確かめ，$xu=1$ の $\mathcal D'(\R)$ における一般解が $\mathrm P\frac1x+c\delta_0$ であることを示せ．
+\end{exercise}
+\begin{solution}
+$\pair{x\mathrm P\frac1x}\varphi=\pair{\mathrm P\frac1x}{x\varphi}=\int\varphi$．$x(u-\mathrm P\frac1x)=0$ と前の系．
+\end{solution}

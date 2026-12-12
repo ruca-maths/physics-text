@@ -1,0 +1,106 @@
+\section{体積形式・Hodge 作用素・余微分}\label{sec:25-5}
+
+以下 $(M,g)$ は向き付けられた擬 Riemann 多様体で，符号は $(r,s)$, $n=r+s$ とする．
+
+\subsection{体積形式}
+
+\begin{proposition}[Riemann 体積形式]\label{prop:25-volume}
+正の向きの局所座標で
+\[
+\mathrm{vol}_g\defeq\sqrt{|\det(g_{ij})|}\,dx^1\wedge\cdots\wedge dx^n
+\]
+と定めると，$\mathrm{vol}_g$ は座標によらない $n$ 形式であり，正の向きの正規直交枠 $E_1,\dots,E_n$ について $\mathrm{vol}_g(E_1,\dots,E_n)=1$ である．
+\end{proposition}
+\begin{proof}
+座標変換 $y=y(x)$ の Jacobi 行列を $J=(\partial y^a/\partial x^i)$ とすると $g^{(x)}=J^\top g^{(y)}J$ なので $\sqrt{|\det g^{(x)}|}=|\det J|\sqrt{|\det g^{(y)}|}$，また $dy^1\wedge\cdots\wedge dy^n=\det J\,dx^1\wedge\cdots\wedge dx^n$（ch07 定理~\ref{thm:07-exterior} の行列式の特徴づけ）．両方の座標が正の向きならば $\det J>0$ で一致する．正規直交枠を $E_a=A^i{}_a\partial_i$ と書くと $A^\top(g_{ij})A=\mathrm{diag}(\epsilon_a)$ から $|\det A|^2|\det g|=1$ で，$\mathrm{vol}_g(E_1,\dots,E_n)=\sqrt{|\det g|}\det A=1$（正の向きなので $\det A>0$）．
+\end{proof}
+
+\subsection{Hodge 作用素}
+
+$k$ 形式の内積を $g(\alpha,\beta)\defeq\frac1{k!}\alpha_{i_1\cdots i_k}\beta^{i_1\cdots i_k}$（記法 \S9.3）とする．正規直交枠 $E_a$ の双対余枠 $\theta^a$ と $I=\{a_1<\cdots<a_k\}$ について $\theta^I\defeq\theta^{a_1}\wedge\cdots\wedge\theta^{a_k}$，$\epsilon_I\defeq\prod_{a\in I}\epsilon_a$ とおくと，成分の計算から
+\[
+g(\theta^I,\theta^J)=\epsilon_I\,\delta_{IJ}.
+\]
+
+\begin{theorem}[Hodge 作用素]\label{thm:25-hodge}
+各 $k$ について，線形写像 $\star\colon\Omega^k(M)\to\Omega^{n-k}(M)$ で
+\[
+\alpha\wedge\star\beta=g(\alpha,\beta)\,\mathrm{vol}_g\qquad(\forall\alpha,\beta\in\Omega^k(M))
+\]
+を満たすものがただ一つ存在する．正の向きの正規直交余枠で，$I^c$ を補集合（昇順），$\sigma(I)\in\{\pm1\}$ を $\theta^I\wedge\theta^{I^c}=\sigma(I)\,\theta^1\wedge\cdots\wedge\theta^n$ で定めると
+\[
+\star\theta^I=\epsilon_I\,\sigma(I)\,\theta^{I^c},
+\]
+また $k$ 形式上で
+\[
+\star\star=(-1)^{k(n-k)}(-1)^r .
+\]
+\end{theorem}
+\begin{proof}
+\emph{一意性.} 各点で，双線形写像 $\Lambda^k\times\Lambda^{n-k}\to\Lambda^n\cong\R$, $(\alpha,\gamma)\mapsto\alpha\wedge\gamma$ は非退化である：基底で $\theta^J\wedge\theta^{K}\ne0$ となるのは $K=J^c$ のときに限る．よって $\alpha\wedge\gamma=\alpha\wedge\gamma'$（$\forall\alpha$）ならば $\gamma=\gamma'$．
+\emph{存在.} 上の式で定めると，$\theta^J\wedge\star\theta^I=\epsilon_I\sigma(I)\theta^J\wedge\theta^{I^c}$ は $J=I$ のとき $\epsilon_I\sigma(I)^2\mathrm{vol}_g=g(\theta^I,\theta^I)\mathrm{vol}_g$，$J\ne I$ のとき $0=g(\theta^J,\theta^I)\mathrm{vol}_g$（$\theta^1\wedge\cdots\wedge\theta^n=\mathrm{vol}_g$，命題~\ref{prop:25-volume}）．線形に延長すればよく，一意性により局所的な定義は貼り合う．
+\emph{$\star\star$.} $\star\star\theta^I=\epsilon_I\sigma(I)\epsilon_{I^c}\sigma(I^c)\theta^I$．$\epsilon_I\epsilon_{I^c}=\prod_a\epsilon_a=(-1)^r$，$\theta^{I^c}\wedge\theta^I=(-1)^{k(n-k)}\theta^I\wedge\theta^{I^c}$ から $\sigma(I^c)=(-1)^{k(n-k)}\sigma(I)$．
+\end{proof}
+
+\begin{example}\label{ex:25-hodge-minkowski}
+Minkowski 空間 $\R^{1,3}$（$r=1$, 向き $dt\wedge dx\wedge dy\wedge dz$）では $\star dt=-dx\wedge dy\wedge dz$，$\star(dx\wedge dy)=dt\wedge dz$ 型の関係が成り立ち，2 形式上で $\star\star=(-1)^{4}(-1)=-1$．したがって 2 形式上の $\star$ の固有値は $\pm\ii$ で，自己双対な実 2 形式は存在しない（Riemann 計量の 4 次元では $\star\star=+1$ で自己双対・反自己双対形式に分解する）．
+\end{example}
+
+\subsection{余微分と発散}
+
+\begin{definition}[余微分]\label{def:25-codifferential}
+$k$ 形式上で
+\[
+\delta\defeq(-1)^{n(k+1)+1+r}\star d\star\colon\Omega^k(M)\to\Omega^{k-1}(M)
+\]
+と定める（記法 \S9.3 の符号をこれで確定する）．
+\end{definition}
+
+\begin{theorem}[$\delta$ は $d$ の形式随伴]\label{thm:25-codifferential}
+$\alpha\in\Omega^{k-1}(M)$, $\beta\in\Omega^k(M)$ の少なくとも一方の台がコンパクトならば
+\[
+\int_Mg(d\alpha,\beta)\,\mathrm{vol}_g=\int_Mg(\alpha,\delta\beta)\,\mathrm{vol}_g .
+\]
+\end{theorem}
+\begin{proof}
+$d(\alpha\wedge\star\beta)=d\alpha\wedge\star\beta+(-1)^{k-1}\alpha\wedge d\star\beta$ で，第 1 項は $g(d\alpha,\beta)\mathrm{vol}_g$．$\gamma\defeq(-1)^{(k-1)(n-k+1)+r}\star d\star\beta\in\Omega^{k-1}$ とおくと，定理~\ref{thm:25-hodge} の $\star\star$ により $\star\gamma=d\star\beta$ なので，第 2 項は $(-1)^{k-1}g(\alpha,\gamma)\mathrm{vol}_g$．$\alpha\wedge\star\beta$ の台はコンパクトで $M$ は境界をもたないので，Stokes の定理（ch18 定理~\ref{thm:18-stokes}）から
+\[
+0=\int_Mg(d\alpha,\beta)\mathrm{vol}_g-\int_Mg\bigl(\alpha,(-1)^k\gamma\bigr)\mathrm{vol}_g .
+\]
+指数を 2 を法として計算すると $k+(k-1)(n-k+1)+r\equiv k+(k-1)n-(k-1)+r\equiv n(k+1)+1+r$（$(k-1)^2\equiv k-1$）なので $(-1)^k\gamma=\delta\beta$．
+\end{proof}
+
+\begin{proposition}[発散]\label{prop:25-divergence}
+ベクトル場 $X$ の\textbf{発散}を $\operatorname{div}X\defeq\tr(\nabla X)=\nabla_iX^i$ とすると
+\[
+\operatorname{div}X=\frac1{\sqrt{|\det g|}}\partial_i\bigl(\sqrt{|\det g|}\,X^i\bigr),\qquad\mathcal L_X\mathrm{vol}_g=d(\iota_X\mathrm{vol}_g)=(\operatorname{div}X)\,\mathrm{vol}_g .
+\]
+特に $X$ の台がコンパクトならば $\int_M\operatorname{div}X\,\mathrm{vol}_g=0$（\textbf{発散定理}）で，1 形式について $\delta\alpha=-\operatorname{div}(\alpha^\sharp)$．
+\end{proposition}
+\begin{proof}
+行列式の微分の公式 $\partial_j\det g=\det g\cdot g^{il}\partial_jg_{il}$（$\det(A+tB)=\det A\,(1+t\tr(A^{-1}B)+O(t^2))$）と \eqref{eq:25-christoffel} から $\Gamma^i_{ij}=\frac12g^{il}\partial_jg_{il}=\partial_j\log\sqrt{|\det g|}$．よって $\nabla_iX^i=\partial_iX^i+\Gamma^i_{ij}X^j$ は第 1 式に等しい．$\iota_X\mathrm{vol}_g=\sqrt{|\det g|}\sum_i(-1)^{i-1}X^idx^1\wedge\cdots\widehat{dx^i}\cdots\wedge dx^n$ の外微分は $\partial_i(\sqrt{|\det g|}X^i)dx^1\wedge\cdots\wedge dx^n$ で第 2 式（$\mathcal L_X=d\iota_X+\iota_Xd$，ch18 定理~\ref{thm:18-cartan}）．発散定理は Stokes の定理．最後に，台がコンパクトな $f$ について $\operatorname{div}(f\alpha^\sharp)=\alpha^\sharp f+f\operatorname{div}\alpha^\sharp$ を積分すると $\int g(df,\alpha)\mathrm{vol}_g=-\int f\operatorname{div}\alpha^\sharp\,\mathrm{vol}_g$ で，定理~\ref{thm:25-codifferential} と比較して $\int f(\delta\alpha+\operatorname{div}\alpha^\sharp)\mathrm{vol}_g=0$（$\forall f$）から．
+\end{proof}
+
+\begin{definition}[Laplace--Beltrami 作用素]\label{def:25-laplacian}
+
+\[
+\Delta_gf\defeq\operatorname{div}\operatorname{grad}f=-\delta df=\frac1{\sqrt{|\det g|}}\partial_i\bigl(\sqrt{|\det g|}\,g^{ij}\partial_jf\bigr).
+\]
+Minkowski 空間では $\Delta_\eta=-\partial_t^2+\sum\partial_i^2=\Box$（波動作用素），Riemann 多様体では $\int f\Delta_gf\,\mathrm{vol}_g=-\int|df|^2\mathrm{vol}_g\le0$（$f$ の台がコンパクト）．
+\end{definition}
+
+\subsection*{\S\ref{sec:25-5} の演習}
+
+\begin{exercise}\label{ex:25-s5-sphere-volume}
+$S^2$（$g=d\theta^2+\sin^2\theta d\varphi^2$）で $\mathrm{vol}_g=\sin\theta\,d\theta\wedge d\varphi$，$\Delta_g=\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac1{\sin^2\theta}\partial_\varphi^2$ を確かめよ．
+\end{exercise}
+\begin{solution}
+$\det g=\sin^2\theta$．定義~\ref{def:25-laplacian} の座標の式に代入する．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s5-maxwell}
+Minkowski 空間で電磁場の 2 形式 $F$ について，$dF=0$ と $\delta F=J^\flat$（$J$ は 4 元電流）が Maxwell 方程式を与えること，および $\delta\delta=0$ から電荷の保存 $\operatorname{div}J=0$ が従うことを示せ．
+\end{exercise}
+\begin{solution}
+$\delta\delta=\pm\star d\star\star d\star=\pm\star dd\star=0$ なので $0=\delta J^\flat=-\operatorname{div}J$（命題~\ref{prop:25-divergence}）．成分の対応は ch40 で詳述する．
+\end{solution}

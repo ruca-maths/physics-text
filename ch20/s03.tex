@@ -1,0 +1,164 @@
+\section{特異ホモロジー}\label{sec:20-3}
+
+\subsection{特異鎖複体}
+
+\begin{definition}
+$\R^{n+1}$ の標準基底 $e_0,\dots,e_n$ の凸包を\textbf{標準 $n$ 単体} $\Delta^n$ とする．$\R^N$ の点 $w_0,\dots,w_n$ について，$\sum t_ie_i\mapsto\sum t_iw_i$ で定まる写像 $\Delta^n\to\R^N$ を $[w_0,\dots,w_n]$ と書く（\textbf{線形単体}）．空間 $X$ への写像 $\sigma\colon\Delta^n\to X$ を\textbf{特異 $n$ 単体}といい，特異 $n$ 単体の全体を基底とする自由アーベル群を $C_n(X)$（\textbf{特異 $n$ 鎖}の群；$n<0$ では $0$）とする．\textbf{境界作用素}を
+\[
+\partial\sigma=\sum_{i=0}^n(-1)^i\sigma\circ[e_0,\dots,\hat e_i,\dots,e_n]
+\]
+で定める（$\hat{\ }$ はその項を除くことを表す）．
+\end{definition}
+
+\begin{proposition}\label{prop:20-dd}
+$\partial\circ\partial=0$．写像 $f\colon X\to Y$ は $f_\#\sigma=f\circ\sigma$ により鎖写像 $f_\#\colon C_\bullet(X)\to C_\bullet(Y)$ を誘導し，$(gf)_\#=g_\#f_\#$．
+\end{proposition}
+\begin{proof}
+$\partial\partial\sigma=\sum_{j<i}(-1)^i(-1)^j\sigma|[\dots\hat e_j\dots\hat e_i\dots]+\sum_{j>i}(-1)^i(-1)^{j-1}\sigma|[\dots\hat e_i\dots\hat e_j\dots]$ で，$i,j$ を入れ替えると二つの和は打ち消し合う．$f_\#$ は面への制限と可換．
+\end{proof}
+
+鎖複体 $(C_\bullet(X),\partial)$ は $C^{-n}=C_n$ とおけば ch19 のコチェイン複体であり，そのホモロジー $H_n(X)=\ker\partial_n/\operatorname{Im}\partial_{n+1}$ を $X$ の\textbf{特異ホモロジー群}という．$H_n$ は空間の圏からアーベル群の圏への関手である．係数のアーベル群 $G$ について $C_n(X;G)=C_n(X)\otimes G$ のホモロジーを $H_n(X;G)$ と書く．
+
+\begin{proposition}\label{prop:20-H0}
+(1) $X$ の弧状連結成分を $X_\alpha$ とすると $H_n(X)\cong\bigoplus_\alpha H_n(X_\alpha)$．
+(2) $X$ が空でなく弧状連結ならば $H_0(X)\cong\Z$（同型は $\sum n_i\sigma_i\mapsto\sum n_i$）．
+(3) 一点 $X$ について $H_0=\Z$, $H_n=0$（$n\ne0$）．
+\end{proposition}
+\begin{proof}
+(1) $\Delta^n$ は弧状連結なので特異単体は一つの成分に入り，$C_\bullet(X)=\bigoplus C_\bullet(X_\alpha)$（$\partial$ はこの分解を保つ）．
+(2) $\varepsilon(\sum n_i\sigma_i)=\sum n_i$ は全射で $\varepsilon\partial=0$（1 単体 $\sigma$ について $\partial\sigma=\sigma(e_1)-\sigma(e_0)$）．$\varepsilon(\sum n_ix_i)=0$ ならば，基点 $x_0$ から $x_i$ への道 $\gamma_i$（1 単体）について $\partial\sum n_i\gamma_i=\sum n_ix_i-(\sum n_i)x_0=\sum n_ix_i$．
+(3) 各次元に特異単体はただ一つ $\sigma_n$ で，$\partial\sigma_n=\sum_i(-1)^i\sigma_{n-1}$ は $n$ が偶数で $n>0$ なら $\sigma_{n-1}$，奇数なら $0$．よって $C_n\to C_{n-1}$ は $n$ 偶数（$>0$）で同型，奇数で $0$ で，$n>0$ のホモロジーは $0$．
+\end{proof}
+
+\textbf{被約ホモロジー} $\tilde H_n(X)$ は，鎖複体を $\cdots\to C_1\to C_0\xrightarrow{\varepsilon}\Z\to0$ と拡大したもののホモロジーである．$X\ne\emptyset$ ならば $H_0(X)\cong\tilde H_0(X)\oplus\Z$, $\tilde H_n=H_n$（$n>0$）．
+
+\subsection{ホモトピー不変性}
+
+\begin{theorem}[ホモトピー不変性]\label{thm:20-homotopy-invariance}
+$f\simeq g\colon X\to Y$ ならば $f_\#$ と $g_\#$ は鎖ホモトピックで，$f_*=g_*\colon H_n(X)\to H_n(Y)$．特にホモトピー同値はホモロジーの同型を誘導し，可縮な空間の被約ホモロジーは $0$ である．
+\end{theorem}
+\begin{proof}
+$F\colon X\times I\to Y$ をホモトピーとする．$\Delta^n\times I$ の点 $v_i=(e_i,0)$, $w_i=(e_i,1)$ を用い，\textbf{角柱作用素} $P\colon C_n(X)\to C_{n+1}(Y)$ を
+\[
+P(\sigma)=\sum_{i=0}^n(-1)^iF\circ(\sigma\times\id_I)\circ[v_0,\dots,v_i,w_i,\dots,w_n]
+\]
+で定める（$[v_0,\dots,v_i,w_i,\dots,w_n]$ は $\R^{n+1}\times\R$ の線形単体で $\Delta^n\times I$ に値をとる）．$\partial P+P\partial=g_\#-f_\#$ を示す．$\partial P(\sigma)$ を展開すると，$j\le i$ の面 $[\dots\hat v_j\dots w_i\dots]$ と $j\ge i$ の面 $[\dots v_i\dots\hat w_j\dots]$ の項が現れる．$i=j$ の項のうち $[\dots v_{i-1},\hat v_i,w_i\dots]$ と $[\dots v_{i-1},\hat w_{i-1},w_i\dots]$ は（同じ線形単体で符号が逆なので）打ち消し合い，残るのは $[\hat v_0,w_0,\dots,w_n]$ に対応する $g\circ\sigma$ と，$[v_0,\dots,v_n,\hat w_n]$ に対応する $-f\circ\sigma$ である．$i\ne j$ の項は
+\begin{multline*}
+\sum_{i<j}(-1)^i(-1)^jF(\sigma\times\id)|[v_0,\dots,v_i,w_i,\dots,\hat w_j,\dots,w_n]\\+\sum_{i>j}(-1)^{i-1}(-1)^jF(\sigma\times\id)|[v_0,\dots,\hat v_j,\dots,v_i,w_i,\dots,w_n]
+\end{multline*}
+であり，これはちょうど $-P(\partial\sigma)$ である（$\partial\sigma$ の第 $j$ 面に $P$ を施した項）．よって $\partial P(\sigma)=g_\#\sigma-f_\#\sigma-P\partial\sigma$．
+鎖ホモトピックな鎖写像はホモロジーに同じ写像を誘導する（ch19 命題~\ref{prop:19-homotopy}）．可縮な空間は一点とホモトピー同値で，命題~\ref{prop:20-H0}(3) を用いる．
+\end{proof}
+
+\subsection{相対ホモロジーと長完全系列}
+
+部分空間 $A\subset X$ について $C_n(X,A)=C_n(X)/C_n(A)$ とし，そのホモロジーを\textbf{相対ホモロジー} $H_n(X,A)$ という．鎖複体の短完全列 $0\to C_\bullet(A)\to C_\bullet(X)\to C_\bullet(X,A)\to0$ に ch19 定理~\ref{thm:19-long-exact} を適用して：
+
+\begin{theorem}[対の長完全系列]\label{thm:20-les-pair}
+自然な長完全系列
+\[
+\cdots\to H_n(A)\to H_n(X)\to H_n(X,A)\xrightarrow{\partial}H_{n-1}(A)\to\cdots\to H_0(X,A)\to0
+\]
+が存在する．$\partial$ は，相対サイクル $\alpha$ の代表 $\alpha\in C_n(X)$ の境界 $\partial\alpha\in C_{n-1}(A)$ の類を与える．$A\ne\emptyset$ ならば被約ホモロジーについても同様の系列が成り立つ．
+\end{theorem}
+
+写像の対 $f\colon(X,A)\to(Y,B)$（$f(A)\subset B$）は $H_n(X,A)\to H_n(Y,B)$ を誘導し，対のホモトピー（各時刻で $A$ を $B$ に移すもの）で不変である（角柱作用素は $C_n(A)$ を $C_{n+1}(B)$ に移す）．
+
+\subsection{切除定理}
+
+\begin{lemma}[重心細分]\label{lem:20-subdivision}
+$\mathcal U=\{U_j\}$ を，内部が $X$ を覆う部分集合の族とし，$C^{\mathcal U}_n(X)$ をある $U_j$ に像が含まれる特異単体で生成される部分群とする．このとき包含 $\iota\colon C^{\mathcal U}_\bullet(X)\to C_\bullet(X)$ は鎖ホモトピー同値である：鎖写像 $\rho\colon C_\bullet(X)\to C^{\mathcal U}_\bullet(X)$ と $D\colon C_n(X)\to C_{n+1}(X)$ で $\rho\iota=\id$, $\partial D+D\partial=\id-\iota\rho$ となるものがある．さらに $\rho$, $D$ は任意の部分空間 $A$ について $C_\bullet(A)$ を $C_\bullet(A)$ に移す．
+\end{lemma}
+\begin{proof}
+\emph{(i) 線形鎖.} 凸集合 $Y\subset\R^N$ への線形単体で生成される鎖の群を $LC_n(Y)$ とし，$LC_{-1}(Y)=\Z$（空の単体 $[\varnothing]$ で生成，$\partial[w_0]=[\varnothing]$）とする．$b\in Y$ について錐作用素 $b[w_0,\dots,w_n]=[b,w_0,\dots,w_n]$ は $\partial b+b\partial=\id$ を満たす（$b[\varnothing]=[b]$）．単体 $\lambda=[w_0,\dots,w_n]$ の重心を $b_\lambda=\frac1{n+1}\sum w_i$ とし，細分作用素 $S\colon LC_n\to LC_n$ を $n$ についての帰納法で $S=\id$（$n=-1$），$S\lambda=b_\lambda(S\partial\lambda)$ と定める．帰納法により $\partial S=S\partial$：$\partial S\lambda=S\partial\lambda-b_\lambda\partial S\partial\lambda=S\partial\lambda-b_\lambda S\partial\partial\lambda=S\partial\lambda$．$T\colon LC_n\to LC_{n+1}$ を $T=0$（$n=-1$），$T\lambda=b_\lambda(\lambda-T\partial\lambda)$ と定めると，帰納法の仮定 $\partial T\partial\lambda=\partial\lambda-S\partial\lambda-T\partial\partial\lambda$ から
+\[
+\partial T\lambda=\lambda-T\partial\lambda-b_\lambda\partial(\lambda-T\partial\lambda)=\lambda-T\partial\lambda-b_\lambda S\partial\lambda=\lambda-T\partial\lambda-S\lambda.
+\]
+すなわち $\partial T+T\partial=\id-S$．
+\emph{(ii) 直径の評価.} $S\lambda$ に現れる各単体の直径は $\frac n{n+1}\diam\lambda$ 以下である．線形単体の直径は頂点間の距離の最大値である（凸包上の距離関数の最大は頂点でとる）．$S\lambda$ の単体は $[b_\lambda,u_0,\dots,u_{n-1}]$（$[u_0,\dots,u_{n-1}]$ は $\lambda$ のある面 $\mu$ の細分の単体）の形である．$u_i$ の間の距離は帰納法により $\frac{n-1}n\diam\mu\le\frac n{n+1}\diam\lambda$．$b_\lambda$ と $u_i$（$\lambda$ に属する点）の距離は $b_\lambda$ と頂点 $w_j$ の距離の最大以下で，$|b_\lambda-w_j|=|\frac1{n+1}\sum_k(w_k-w_j)|\le\frac n{n+1}\diam\lambda$．
+\emph{(iii) 特異鎖.} 特異単体 $\sigma$ について $S\sigma=\sigma_\#S\Delta^n$, $T\sigma=\sigma_\#T\Delta^n$（$\Delta^n=[e_0,\dots,e_n]\in LC_n(\Delta^n)$）とおく．線形写像は重心を保つので $S,T$ は線形写像と可換であり，(i) の等式から $\partial S=S\partial$, $\partial T+T\partial=\id-S$ が $C_\bullet(X)$ 上で成り立つ．$D_m=\sum_{0\le i<m}TS^i$ とおくと $\partial D_m+D_m\partial=\id-S^m$．
+\emph{(iv) $\rho$ と $D$.} 特異単体 $\sigma\colon\Delta^n\to X$ について，$\{\sigma^{-1}(\interior U_j)\}$ はコンパクト距離空間 $\Delta^n$ の開被覆なので，Lebesgue 数と (ii) により，$S^m\Delta^n$ のすべての単体がある $\sigma^{-1}(\interior U_j)$ に含まれる $m$ がある．その最小値を $m(\sigma)$ とし，$D\sigma=D_{m(\sigma)}\sigma$ とおく．$\rho=\id-\partial D-D\partial$ とおけば $\rho$ は鎖写像で，
+\[
+\rho\sigma=S^{m(\sigma)}\sigma+\bigl(D_{m(\sigma)}\partial\sigma-D\partial\sigma\bigr).
+\]
+第 1 項は $C^{\mathcal U}$ に属する．第 2 項は，$\partial\sigma$ の各項 $\tau$（$m(\tau)\le m(\sigma)$）について $D_{m(\sigma)}\tau-D_{m(\tau)}\tau=\sum_{m(\tau)\le i<m(\sigma)}TS^i\tau$ で，$S^i\tau\in C^{\mathcal U}$（$i\ge m(\tau)$）と，$T$ が $C^{\mathcal U}$ を保つこと（$T\sigma$ の単体の像は $\sigma$ の像に含まれる）から $C^{\mathcal U}$ に属する．$\sigma\in C^{\mathcal U}$ ならば $m(\sigma)=0$, $D\sigma=0$ で，$\partial\sigma$ の項も $C^{\mathcal U}$ に属するので $D\partial\sigma=0$，$\rho\sigma=\sigma$．$S,T,D,\rho$ の像の単体はもとの単体の像に含まれるので，$C_\bullet(A)$ を保つ．
+\end{proof}
+
+\begin{theorem}[切除定理]\label{thm:20-excision}
+$Z\subset A\subset X$ で $Z$ の閉包が $A$ の内部に含まれるならば，包含 $(X\setminus Z,A\setminus Z)\to(X,A)$ はすべての $n$ で同型 $H_n(X\setminus Z,A\setminus Z)\to H_n(X,A)$ を誘導する．同値に，$A,B\subset X$ の内部が $X$ を覆うならば $(B,A\cap B)\to(X,A)$ は同型を誘導する．
+\end{theorem}
+\begin{proof}
+$B=X\setminus Z$ とおくと $\interior A\cup\interior B\supset\interior A\cup(X\setminus\bar Z)=X$．$\mathcal U=\{A,B\}$ について $C^{\mathcal U}_n(X)=C_n(A)+C_n(B)$ であり，補題~\ref{lem:20-subdivision} の $\rho,D$ は $C_\bullet(A)$ を保つので，$C^{\mathcal U}_\bullet(X)/C_\bullet(A)\to C_\bullet(X)/C_\bullet(A)$ は鎖ホモトピー同値で，ホモロジーの同型を誘導する．一方 $C_\bullet(B)/C_\bullet(A\cap B)\to(C_\bullet(A)+C_\bullet(B))/C_\bullet(A)$ は（第二同型定理により）鎖複体の同型である．
+\end{proof}
+
+\begin{theorem}[Mayer--Vietoris 完全系列]\label{thm:20-mayer-vietoris}
+$A,B\subset X$ の内部が $X$ を覆うならば，自然な長完全系列
+\[
+\cdots\to H_n(A\cap B)\xrightarrow{(i_*,-j_*)}H_n(A)\oplus H_n(B)\xrightarrow{k_*+l_*}H_n(X)\xrightarrow{\partial}H_{n-1}(A\cap B)\to\cdots
+\]
+が存在する．$A\cap B\ne\emptyset$ ならば被約ホモロジーについても成り立つ．
+\end{theorem}
+\begin{proof}
+短完全列 $0\to C_\bullet(A\cap B)\xrightarrow{(\sigma,-\sigma)}C_\bullet(A)\oplus C_\bullet(B)\xrightarrow{+}C^{\{A,B\}}_\bullet(X)\to0$ の長完全系列と，補題~\ref{lem:20-subdivision} による $H_n(C^{\{A,B\}}_\bullet(X))\cong H_n(X)$．被約の場合は次数 $-1$ に $0\to\Z\to\Z\oplus\Z\to\Z\to0$ を付け加える．
+\end{proof}
+
+\begin{theorem}[球面のホモロジー]\label{thm:20-spheres}
+$\tilde H_k(S^n)\cong\Z$（$k=n$），$0$（$k\ne n$）．また $H_k(D^n,S^{n-1})\cong\tilde H_{k-1}(S^{n-1})$．
+\end{theorem}
+\begin{proof}
+$n=0$：$S^0$ は二点で $\tilde H_0(S^0)\cong\Z$（命題~\ref{prop:20-H0}），他は $0$．$n\ge1$：$A=\{x_n>-\frac12\}$, $B=\{x_n<\frac12\}$（$S^n$ 内）は可縮（立体射影により $\R^n$ の円板と同相）で，$A\cap B$ は赤道 $S^{n-1}$ に変位レトラクトする（$x\mapsto(x',0)/|x'|$ への直線ホモトピーの正規化，$x=(x',x_n)$）．被約 Mayer--Vietoris により $\partial\colon\tilde H_k(S^n)\cong\tilde H_{k-1}(S^{n-1})$．後半は対 $(D^n,S^{n-1})$ の被約長完全系列と $\tilde H_\bullet(D^n)=0$ から．
+\end{proof}
+
+\begin{corollary}\label{cor:20-brouwer}
+(1)（Brouwer の不動点定理）写像 $f\colon D^n\to D^n$ は不動点をもつ．
+(2)（次元の不変性）$\R^m$ と $\R^n$ が同相ならば $m=n$．
+\end{corollary}
+\begin{proof}
+(1) 系~\ref{cor:20-brouwer2} と同じ議論で，レトラクション $r\colon D^n\to S^{n-1}$ があれば $\tilde H_{n-1}(S^{n-1})=\Z\to\tilde H_{n-1}(D^n)=0\to\Z$ の合成が恒等写像となり矛盾．
+(2) $x\in\R^n$ について，切除と長完全系列および $\R^n\setminus\{x\}\simeq S^{n-1}$ から $H_k(\R^n,\R^n\setminus\{x\})\cong\tilde H_{k-1}(S^{n-1})$ で，これは $k=n$ でのみ $0$ でない．同相写像 $h\colon\R^m\to\R^n$ は同型 $H_k(\R^m,\R^m\setminus\{x\})\cong H_k(\R^n,\R^n\setminus\{h(x)\})$ を誘導する．
+\end{proof}
+
+\subsection{写像度}
+
+\begin{definition}
+写像 $f\colon S^n\to S^n$（$n\ge1$）について，$f_*\colon\tilde H_n(S^n)\cong\Z\to\Z$ は整数倍 $d$ であり，$d=\deg f$ を $f$ の\textbf{写像度}という．
+\end{definition}
+
+\begin{proposition}\label{prop:20-degree}
+(1) $\deg\id=1$，$f\simeq g$ ならば $\deg f=\deg g$，$\deg(fg)=\deg f\deg g$．
+(2) 一つの座標の符号を変える鏡映 $r$ について $\deg r=-1$．対蹠写像 $a(x)=-x$ について $\deg a=(-1)^{n+1}$．
+(3) $f$ が不動点をもたなければ $\deg f=(-1)^{n+1}$．
+(4)（毛玉の定理）$S^n$ 上の至る所 $0$ でない連続なベクトル場（$v(x)\perp x$）が存在する $\Leftrightarrow$ $n$ は奇数．
+\end{proposition}
+\begin{proof}
+(1) 関手性とホモトピー不変性．
+(2) 座標の置換は直交変換 $h$ で，$h r h^{-1}$ は別の座標の鏡映であり $\deg(hrh^{-1})=\deg r$ なので，第 0 座標の鏡映 $r_n(x_0,\dots,x_n)=(-x_0,x_1,\dots,x_n)$ を考えればよい．$n=0$ のとき $S^0=\{\pm1\}$ で $\tilde H_0$ は $p-q$ で生成され，$r_0$ はこれを $q-p$ に移す．$n\ge1$ のとき，定理~\ref{thm:20-spheres} の証明の $A,B$ は $r_n$ で保たれ，赤道への変位レトラクションは $r_n$ と可換で，赤道上で $r_n$ は $r_{n-1}$ に一致する．Mayer--Vietoris の境界写像の自然性から $\deg r_n=\deg r_{n-1}=-1$．$a$ は $n+1$ 個の鏡映の合成．
+(3) $f(x)\ne x$ ならば $H(x,t)=\frac{(1-t)f(x)-tx}{|(1-t)f(x)-tx|}$ について，分母が $0$ となるのは $(1-t)f(x)=tx$ のときで，ノルムを比べて $t=\frac12$, $f(x)=x$ となり仮定に反する．よって $H$ は $f\simeq a$ を与える．
+(4) $v$ があれば $H(x,t)=\cos(\pi t)x+\sin(\pi t)v(x)/|v(x)|$ は $\id\simeq a$ を与え，$(-1)^{n+1}=1$．逆に $n=2k-1$ ならば $v(x_1,\dots,x_{2k})=(-x_2,x_1,\dots,-x_{2k},x_{2k-1})$．
+\end{proof}
+
+\begin{remark}[Eilenberg--Steenrod の公理]
+対 $(X,A)$ に次数付きアーベル群 $h_n(X,A)$ を，写像の対に準同型を，自然な境界写像 $\partial\colon h_n(X,A)\to h_{n-1}(A)$ を対応させる関手で，(i) ホモトピー不変性，(ii) 対の長完全系列，(iii) 切除，(iv) 次元公理（$h_n(\mathrm{pt})=0$, $n\ne0$），(v) 加法性（非交和について直和）を満たすものを\textbf{ホモロジー理論}という．特異ホモロジーはこれらを満たす（定理~\ref{thm:20-homotopy-invariance}, \ref{thm:20-les-pair}, \ref{thm:20-excision}，命題~\ref{prop:20-H0}）．次節の胞体ホモロジーの構成は，特異ホモロジーのこれらの性質のみを用いる．
+\end{remark}
+
+\subsection{1 次ホモロジーと基本群}
+
+\begin{theorem}[1 次元の Hurewicz の定理]\label{thm:20-hurewicz1}
+弧状連結な空間 $X$ について，閉道 $\gamma$（$\Delta^1=I$ からの特異 1 単体とみなす）をその類に送る写像 $h\colon\pi_1(X,x_0)\to H_1(X)$ は well-defined な全射準同型で，その核は交換子群 $[\pi_1,\pi_1]$ である．したがって $H_1(X)\cong\pi_1(X,x_0)^{\mathrm{ab}}$．
+\end{theorem}
+\begin{proof}
+道 $\gamma$ を特異 1 単体とみなす．次の事実を用いる：(a) 定値道 $c$ は境界（定値 2 単体 $\tau$ について $\partial\tau=c-c+c=c$）．(b) $\gamma\sim\gamma'$ ならば $\gamma-\gamma'$ は境界（端点を止めたホモトピー $F\colon I\times I\to X$ を，正方形を対角線で二つの 2 単体に分けて $F$ と合成したものの境界は $\gamma-\gamma'$ と二つの定値道の和）．(c) $\gamma\cdot\delta-\gamma-\delta$ は境界（2 単体 $\sigma\colon\Delta^2\to X$ を，辺 $[e_0,e_1]$ で $\gamma$，$[e_1,e_2]$ で $\delta$，$[e_0,e_2]$ で $\gamma\cdot\delta$ となるように，$\Delta^2$ を辺 $[e_0,e_2]$ へ射影して定める．$\partial\sigma=\delta-\gamma\cdot\delta+\gamma$）．(d) $\bar\gamma+\gamma$ は境界（(c) と (a), (b) から）．
+(b)(c) により $h$ は well-defined な準同型．値域は可換群なので $[\pi_1,\pi_1]\subset\ker h$．
+\emph{全射.} 1 サイクル $\sum n_i\sigma_i$ をとる．符号を (d) で調整し，同じ単体を繰り返して並べれば $\sum\sigma_i$（重複を許す）としてよい．各点 $x$ について基点からの道 $\eta_x$ をとり，$\hat\sigma_i=\eta_{\sigma_i(0)}\cdot\sigma_i\cdot\bar\eta_{\sigma_i(1)}$ とおく．$\sum\sigma_i$ はサイクルなので，各点が始点として現れる回数と終点として現れる回数は等しく，(c)(d) により $\sum\hat\sigma_i-\sum\sigma_i$ は境界．よって $[\sum\sigma_i]=h(\prod[\hat\sigma_i])$．
+\emph{核.} $h[\gamma]=0$ とすると $\gamma=\partial(\sum n_j\tau_j)$（$\tau_j$ は 2 単体）．同様に符号を調整して $\gamma=\partial\sum\tau_j$ としてよい．$\tau_j$ の各辺 $\tau_{jk}$ について，端点への道 $\eta$ で閉道 $\hat\tau_{jk}$ を作ると，$\tau_j$ の辺の閉道の積 $\hat\tau_{j0}\cdot\overline{\hat\tau_{j1}}\cdot\hat\tau_{j2}$ は $\tau_j$ を経由して $\pi_1$ で自明である（$\Delta^2$ は可縮）．$\pi_1^{\mathrm{ab}}$ において，$\partial\sum\tau_j=\gamma$ を形式的に計算すると，$\gamma$ 以外の辺は正負で打ち消し合うので，$[\gamma]=\prod_j[\hat\tau_{j0}][\hat\tau_{j1}]^{-1}[\hat\tau_{j2}]=1$（可換化した群で）．すなわち $[\gamma]\in[\pi_1,\pi_1]$．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:20-3} の演習}
+
+\begin{exercise}\label{ex:20-s3-wedge}
+$S^1\vee S^1$ の整係数ホモロジーは $H_0=\Z$, $H_1=\Z^2$, $H_k=0$（$k\ge2$）であることを Mayer--Vietoris 完全列から求めよ．
+\end{exercise}
+\begin{solution}
+各円に一点の近傍を付け足した開集合 $U,V$（$\simeq S^1$）で $U\cap V$ は可縮．$k\ge1$ で $0\to H_k(U)\oplus H_k(V)\to H_k(X)\to\tilde H_{k-1}(U\cap V)=0$（被約版）なので $H_1=\Z^2$, $H_k=0$（$k\ge2$）．
+\end{solution}

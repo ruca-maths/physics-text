@@ -1,0 +1,151 @@
+\section{複素線積分と Cauchy の定理}\label{sec:04-4}
+
+\subsection{複素線積分}
+
+\begin{definition}[複素線積分]\label{def:04-contour}
+区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\C$ と，$\gamma$ の像（これも $\gamma$ と書く）上の連続関数 $f$ について
+\[
+\int_\gamma f(z)\,\dd z\defeq\int_a^bf(\gamma(t))\,\gamma'(t)\,\dd t
+\]
+（実部と虚部ごとの Riemann 積分）と定める．$\gamma$ の長さを $\ell(\gamma)=\int_a^b|\gamma'(t)|\,\dd t$，逆向きの曲線を $-\gamma(t)\defeq\gamma(a+b-t)$ と書く．中心 $a$ 半径 $r$ の円を反時計回りに一周する曲線 $t\mapsto a+re^{\ii t}$（$t\in[0,2\pi]$）を $C_r(a)$ と書く．
+\end{definition}
+
+\begin{proposition}[線積分の基本性質]\label{prop:04-contour-basic}
+\begin{enumerate}
+\item $\int_\gamma(\alpha f+\beta g)=\alpha\int_\gamma f+\beta\int_\gamma g$，$\int_{-\gamma}f=-\int_\gamma f$，曲線をつないだものの積分は和．
+\item 向きを保つ $C^1$ のパラメータ変換で値は変わらない．
+\item（ML 不等式）$\displaystyle\Bigl|\int_\gamma f\,\dd z\Bigr|\le\ell(\gamma)\max_\gamma|f|$．
+\item $f_n\to f$ が $\gamma$ 上一様収束ならば $\int_\gamma f_n\to\int_\gamma f$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)(2) 定義と置換積分．(3) $I=\int_\gamma f$ について $|I|^2=\Re(\bar I\int_a^bf(\gamma)\gamma')=\int_a^b\Re(\bar If(\gamma)\gamma')\le|I|\int_a^b|f(\gamma)||\gamma'|$．(4) (3) を $f_n-f$ に適用．
+\end{proof}
+
+\begin{proposition}[原始関数]\label{prop:04-primitive}
+$F$ が開集合 $U$ 上正則で $F'=f$（連続）ならば，$U$ 内の区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ について
+\[
+\int_\gamma f\,\dd z=F(\gamma(b))-F(\gamma(a)).
+\]
+特に閉曲線に沿った積分は $0$ である．
+\end{proposition}
+\begin{proof}
+$(F\circ\gamma)'(t)=F'(\gamma(t))\gamma'(t)$（連鎖律；$t$ は実変数）の実部・虚部に微積分学の基本定理を適用する．
+\end{proof}
+
+\begin{example}\label{ex:04-circle}
+$n\in\Z$ について
+\[
+\int_{C_r(a)}(z-a)^n\,\dd z=\begin{cases}2\pi\ii&(n=-1),\\0&(n\ne-1).\end{cases}
+\]
+$n\ne-1$ では原始関数 $(z-a)^{n+1}/(n+1)$ がある．$n=-1$ は直接計算 $\int_0^{2\pi}\frac{\ii re^{\ii t}}{re^{\ii t}}\dd t=2\pi\ii$．
+\end{example}
+
+\subsection{Goursat の定理}
+
+\begin{theorem}[Goursat]\label{thm:04-goursat}
+$f$ が開集合 $U$ 上正則で，閉三角形 $\Delta$（内部を含む）が $U$ に含まれるならば
+\[
+\int_{\partial\Delta}f\,\dd z=0.
+\]
+さらに，$f$ が $U$ 上連続で一点 $p$ を除いて正則な場合も同じ結論が成り立つ．
+\end{theorem}
+\begin{proof}
+$I=\bigl|\int_{\partial\Delta}f\bigr|$ とする．辺の中点を結んで $\Delta$ を 4 つの合同な三角形に分けると，内部の辺の積分は逆向きに二度現れて打ち消し合うので，そのうち一つ $\Delta_1$ について $\bigl|\int_{\partial\Delta_1}f\bigr|\ge I/4$．繰り返して $\Delta\supset\Delta_1\supset\cdots$ で $\bigl|\int_{\partial\Delta_k}f\bigr|\ge4^{-k}I$ を満たすものを得る（周長 $\ell_k=2^{-k}\ell$，直径 $d_k=2^{-k}d$）．コンパクト集合の縮小列なので $\bigcap\Delta_k=\{z_0\}$（各 $\Delta_k$ の点を選ぶと Cauchy 列）．$f$ は $z_0$ で複素微分可能なので
+\[
+f(z)=f(z_0)+f'(z_0)(z-z_0)+\eta(z)(z-z_0),\qquad\eta(z)\to0\ (z\to z_0)
+\]
+と書け，一次式は原始関数をもつので（命題~\ref{prop:04-primitive}）
+\[
+4^{-k}I\le\Bigl|\int_{\partial\Delta_k}\eta(z)(z-z_0)\,\dd z\Bigr|\le\ell_kd_k\sup_{\Delta_k}|\eta|=4^{-k}\ell d\sup_{\Delta_k}|\eta|.
+\]
+よって $I\le\ell d\sup_{\Delta_k}|\eta|\to0$．
+例外点 $p$ がある場合：$p$ が頂点のときは，$p$ を頂点とする小三角形 $\Delta'$（辺の長さ $\varepsilon$）を切り出し，残りを $p$ を含まない三角形（高々 2 個）に分割すれば，積分は $\int_{\partial\Delta'}f$ に等しく，その絶対値は $3\varepsilon\max_\Delta|f|\to0$．$p$ が辺上または内部にあるときは，$\Delta$ を $p$ を頂点とする三角形に分割すればよい．
+\end{proof}
+
+\subsection{凸領域の Cauchy の定理}
+
+\begin{theorem}[凸領域の Cauchy の定理]\label{thm:04-cauchy-convex}
+$U$ が凸な開集合で，$f$ が $U$ 上連続かつ高々一点を除いて正則ならば，$f$ は $U$ 上に原始関数 $F$（$F'=f$）をもち，$U$ 内の任意の区分的 $C^1$ 閉曲線 $\gamma$ について
+\[
+\int_\gamma f\,\dd z=0.
+\]
+\end{theorem}
+\begin{proof}
+$z_0\in U$ を固定し $F(z)=\int_{[z_0,z]}f$（線分上の積分）とおく．$z,z+h\in U$ について三角形 $z_0,z,z+h$ は $U$ に含まれる（凸性）ので，Goursat の定理により $F(z+h)-F(z)=\int_{[z,z+h]}f$．よって
+\[
+\Bigl|\frac{F(z+h)-F(z)}h-f(z)\Bigr|=\Bigl|\frac1h\int_{[z,z+h]}(f(w)-f(z))\,\dd w\Bigr|\le\max_{w\in[z,z+h]}|f(w)-f(z)|\to0.
+\]
+$F'=f$．後半は命題~\ref{prop:04-primitive}．
+\end{proof}
+
+\subsection{ホモトピー形の Cauchy の定理}
+
+\begin{definition}[ホモトピー・単連結]
+開集合 $U$ 内の二つの閉曲線 $\gamma_0,\gamma_1\colon[0,1]\to U$ が\textbf{閉曲線としてホモトープ}であるとは，連続写像 $H\colon[0,1]\times[0,1]\to U$ で
+\[
+H(s,0)=\gamma_0(s),\quad H(s,1)=\gamma_1(s),\quad H(0,t)=H(1,t)\qquad(s,t\in[0,1])
+\]
+となるものが存在することをいう．定値曲線にホモトープな閉曲線を\textbf{零ホモトープ}といい，$U$ 内のすべての閉曲線が零ホモトープな領域を\textbf{単連結}という．
+\end{definition}
+
+\begin{example}
+凸領域や星形領域は単連結である（$H(s,t)=(1-t)\gamma(s)+tp$）．$\C\setminus\{0\}$ は単連結でない（例~\ref{ex:04-circle} と次の定理による）．
+\end{example}
+
+\begin{theorem}[Cauchy の定理（ホモトピー形）]\label{thm:04-cauchy-homotopy}
+$f$ が開集合 $U$ 上正則で，区分的 $C^1$ な閉曲線 $\gamma_0,\gamma_1$ が $U$ 内で閉曲線としてホモトープならば
+\[
+\int_{\gamma_0}f\,\dd z=\int_{\gamma_1}f\,\dd z.
+\]
+特に，零ホモトープな閉曲線に沿った積分は $0$ であり，単連結領域上の正則関数は原始関数をもつ．
+\end{theorem}
+\begin{proof}
+$K=H([0,1]^2)$ はコンパクト．$K$ の各点を中心とし $U$ に含まれる開円板による $K$ の被覆の Lebesgue 数 $\delta$（ch03 補題~\ref{lem:03-lebesgue-number}）をとり，$H$ の一様連続性（ch03 命題~\ref{prop:03-compact-cont}）により $n$ を十分大きくとって，各小正方形 $Q_{jk}=[\frac jn,\frac{j+1}n]\times[\frac kn,\frac{k+1}n]$ の像が直径 $<\delta$，したがって $U$ に含まれるある開円板 $D_{jk}$ に含まれるようにする．$z_{jk}=H(\frac jn,\frac kn)$ とおく．$D_{jk}$ は凸なので $f$ は $D_{jk}$ 上で原始関数をもつ（定理~\ref{thm:04-cauchy-convex}）．
+(i) 四辺形の折れ線 $z_{jk}\to z_{j+1,k}\to z_{j+1,k+1}\to z_{j,k+1}\to z_{jk}$ は $D_{jk}$ に含まれるので，その積分は $0$．これらを $j,k$ について足すと，内部の辺は打ち消し合い，左右の辺は $H(0,t)=H(1,t)$ により打ち消し合う．よって，折れ線 $\pi_k\colon z_{0k}\to z_{1k}\to\cdots\to z_{nk}$ について $\int_{\pi_0}f=\int_{\pi_n}f$．
+(ii) $\gamma_0|_{[j/n,(j+1)/n]}$ と線分 $[z_{j0},z_{j+1,0}]$ はともに $D_{j0}$ に含まれ端点が同じなので，命題~\ref{prop:04-primitive} により積分が等しい．よって $\int_{\gamma_0}f=\int_{\pi_0}f$．同様に $\int_{\gamma_1}f=\int_{\pi_n}f$．
+単連結の場合の原始関数：$z_0\in U$ を固定し，$F(z)=\int_{\gamma_z}f$（$\gamma_z$ は $z_0$ から $z$ への区分的 $C^1$ 曲線；命題~\ref{prop:04-connected}）とおくと，二つの曲線をつないだ閉曲線の積分が $0$ なので曲線の選び方によらない．$z$ の近くの円板内では $\gamma_z$ を線分で延長して定理~\ref{thm:04-cauchy-convex} の証明と同様に $F'=f$．
+\end{proof}
+
+\subsection{回転数}
+
+\begin{definition}[回転数]
+区分的 $C^1$ 閉曲線 $\gamma$ と $a\notin\gamma$ について
+\[
+n(\gamma,a)\defeq\frac1{2\pi\ii}\int_\gamma\frac{\dd z}{z-a}
+\]
+を $\gamma$ の $a$ のまわりの\textbf{回転数}（巻き数）という．
+\end{definition}
+
+\begin{lemma}[回転数の性質]\label{lem:04-winding}
+\begin{enumerate}
+\item $n(\gamma,a)\in\Z$．
+\item $n(\gamma,\cdot)$ は $\C\setminus\gamma$ の各連結成分上で定数で，非有界な成分上で $0$．
+\item $n(C_r(a),z)=1$（$|z-a|<r$），$0$（$|z-a|>r$）．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\gamma\colon[0,1]\to\C$ について
+\[
+\phi(t)=\exp\Bigl(-\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}\,\dd s\Bigr)(\gamma(t)-a)
+\]
+は（区分的に）微分すると $0$ なので定数．$\phi(1)=\phi(0)$ と $\gamma(1)=\gamma(0)\ne a$ から $\exp(-2\pi\ii\,n(\gamma,a))=1$，命題~\ref{prop:04-exp}(3) から整数．
+(2) $a\mapsto n(\gamma,a)$ は連続（被積分関数が $a$ について一様連続）で整数値なので，連結成分上で定数（命題~\ref{prop:04-connected} と中間値の定理）．$|a|\to\infty$ で ML 不等式から $n\to0$．
+(3) $z=a$ では例~\ref{ex:04-circle}，円板内は (2)．$|z-a|>r$ では $w\mapsto1/(w-z)$ が円板 $D(a,|z-a|)$ 上正則なので定理~\ref{thm:04-cauchy-convex}．
+\end{proof}
+
+\subsection*{\S\ref{sec:04-4} の演習}
+
+\begin{exercise}\label{ex:04-s4-zbar}
+$\int_{C_r(0)}\bar z\,\dd z=2\pi\ii r^2$ を示し，Cauchy の定理が成り立たない理由を述べよ．
+\end{exercise}
+\begin{solution}
+$\bar z=r^2/z$ on $C_r(0)$．$\bar z$ は正則でない．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s4-ellipse}
+楕円 $\gamma(t)=a\cos t+\ii b\sin t$ について $\int_\gamma\frac{\dd z}z=2\pi\ii$ を用いて $\int_0^{2\pi}\frac{\dd t}{a^2\cos^2t+b^2\sin^2t}=\frac{2\pi}{ab}$（$a,b>0$）を示せ．
+\end{exercise}
+\begin{solution}
+楕円は $\C\setminus\{0\}$ 内で単位円とホモトープ（$H=((1-s)a+s)\cos t+\ii((1-s)b+s)\sin t$）．$\frac{\gamma'}\gamma=\frac{(-a\sin t+\ii b\cos t)(a\cos t-\ii b\sin t)}{a^2\cos^2t+b^2\sin^2t}$ の虚部は $\frac{ab}{a^2\cos^2t+b^2\sin^2t}$．
+\end{solution}

@@ -1,0 +1,64 @@
+\section{局所コンパクト群上の Haar 測度}\label{sec:08-8}
+
+$G$ を局所コンパクト Hausdorff な位相群（ch05 \S\ref{sec:05-8}）とする．$G$ 上の Radon 測度 $\mu\ne0$ で，すべての Borel 集合 $E$ と $g\in G$ について $\mu(gE)=\mu(E)$ となるものを\textbf{左 Haar 測度}という．$C_c^+=\{f\in C_c(G)\mid f\ge0,\ f\ne0\}$，$(L_gf)(x)\defeq f(g^{-1}x)$ とおく．
+
+\begin{lemma}[一様連続性]\label{lem:08-group-unif}$f\in C_c(G)$ と $\varepsilon>0$ に対し，単位元の近傍 $V$ で，$x^{-1}y\in V$ ならば $|f(x)-f(y)|<\varepsilon$ となるものが存在する．
+\end{lemma}
+\begin{proof}
+$K=\supp f$．各 $x\in K$ について，連続性から単位元の近傍 $U_x$ で $|f(xu)-f(x)|<\varepsilon/2$ ($u\in U_x$) となるものをとり，$W_x^{-1}=W_x$, $W_xW_x\subset U_x$ となる近傍 $W_x$ をとる（積と逆元の連続性）．有限個の $xW_x$ ($x=x_1,\dots,x_n$) で $K$ を覆い，$V=\bigcap_iW_{x_i}$ とする．$x^{-1}y\in V$ で $x\in K$ ならば $x\in x_iW_{x_i}$ となる $i$ があり，$x=x_iw$, $y=x_iwv$（$w\in W_{x_i}$, $v\in V$）で $wv\in U_{x_i}$ なので $|f(y)-f(x_i)|<\varepsilon/2$, $|f(x)-f(x_i)|<\varepsilon/2$．$y\in K$ の場合は $y^{-1}x\in V^{-1}=V$ で同様．どちらも $K$ に属さなければ $f(x)=f(y)=0$．
+\end{proof}
+
+\begin{theorem}[Haar 測度の存在]\label{thm:08-haar-existence}局所コンパクト Hausdorff 群は左 Haar 測度をもつ．Haar 測度は空でない開集合上で正である．
+\end{theorem}
+\begin{proof}
+$f,\varphi\in C_c^+$ について，$f\le\sum_{j=1}^mc_jL_{g_j}\varphi$（$c_j\ge0$, $g_j\in G$）となる $\sum c_j$ の下限を $(f:\varphi)$ とする（$\varphi>\frac12\max\varphi$ となる開集合の有限個の平行移動で $\supp f$ を覆えるので有限）．次は定義から直ちに従う：
+$(L_gf:\varphi)=(f:\varphi)$，$(f_1+f_2:\varphi)\le(f_1:\varphi)+(f_2:\varphi)$，$(cf:\varphi)=c(f:\varphi)$，$f_1\le f_2\Rightarrow(f_1:\varphi)\le(f_2:\varphi)$，$(f:\psi)\le(f:\varphi)(\varphi:\psi)$，$(f:\varphi)\ge\max f/\max\varphi$．
+$f_0\in C_c^+$ を固定し $I_\varphi(f)\defeq(f:\varphi)/(f_0:\varphi)$ とおくと，$\frac1{(f_0:f)}\le I_\varphi(f)\le(f:f_0)$．
+
+\emph{(i) 近似的加法性.} $f_1,f_2\in C_c^+$, $\varepsilon>0$ に対し，単位元の近傍 $V$ で，$\supp\varphi\subset V$ ならば $I_\varphi(f_1)+I_\varphi(f_2)\le I_\varphi(f_1+f_2)+\varepsilon$ となるものがある．
+実際，$\supp(f_1+f_2)$ 上で $1$ となる $g\in C_c^+$（補題~\ref{lem:08-urysohn-lch}）と $\delta>0$ をとり，$h=f_1+f_2+\delta g$, $h_i=f_i/h$（$h=0$ では $0$）とおく．$h_i\in C_c(G)$ で，補題~\ref{lem:08-group-unif} により，$x^{-1}y\in V$ ならば $|h_i(x)-h_i(y)|<\delta$ となる $V$ をとる．$\supp\varphi\subset V$ で $h\le\sum c_jL_{g_j}\varphi$ ならば，$\varphi(g_j^{-1}x)\ne0$ のとき $g_j^{-1}x\in V$ なので
+$f_i(x)=h(x)h_i(x)\le\sum_jc_j\varphi(g_j^{-1}x)\bigl(h_i(g_j)+\delta\bigr)$．
+よって $(f_i:\varphi)\le\sum_jc_j(h_i(g_j)+\delta)$ で，$h_1+h_2\le1$ から $(f_1:\varphi)+(f_2:\varphi)\le(1+2\delta)\sum c_j$．下限をとって $(f_1:\varphi)+(f_2:\varphi)\le(1+2\delta)\bigl((f_1+f_2:\varphi)+\delta(g:\varphi)\bigr)$．$(f_0:\varphi)$ で割ると
+$I_\varphi(f_1)+I_\varphi(f_2)\le I_\varphi(f_1+f_2)+2\delta(f_1+f_2:f_0)+\delta(1+2\delta)(g:f_0)$ で，$\delta$ を小さくとればよい．
+
+\emph{(ii) 極限.} $I_\varphi$ を積空間 $Z=\prod_{f\in C_c^+}\bigl[\frac1{(f_0:f)},(f:f_0)\bigr]$ の点とみる．$Z$ は Tychonoff の定理（ch05 定理~\ref{thm:05-tychonoff}）によりコンパクト．単位元の近傍 $V$ について $\Phi_V=\overline{\{I_\varphi\mid\supp\varphi\subset V\}}\subset Z$ とおくと，$\Phi_{V_1}\cap\cdots\cap\Phi_{V_n}\supset\Phi_{V_1\cap\cdots\cap V_n}\ne\emptyset$ なので有限交叉性をもち，共通点 $I$ が存在する（ch05 定理~\ref{thm:05-compact-char}）．
+$I$ の任意の近傍は各 $V$ について $\supp\varphi\subset V$ となる $I_\varphi$ を含むので，有限個の $f$ での値について $I$ は $I_\varphi$ で任意に近似できる．よって $I$ は $C_c^+$ 上で左不変・正斉次・単調で，(i) と劣加法性から加法的である．$I(f)\ge1/(f_0:f)>0$．
+$I$ は $C_c(G)$ 上の正値線形汎関数に一意に拡張される（実数値 $f=f^+-f^-$，複素数値は実部と虚部）．Riesz--Markov--角谷の定理（定理~\ref{thm:08-riesz-markov}）による Radon 測度 $\mu$ は，$\int L_gf\,\dd\mu=\int f\,\dd\mu$ と表現の一意性から左不変（$E\mapsto\mu(gE)$ も同じ汎関数を表す Radon 測度）．
+空でない開集合 $U$ について $\mu(U)=0$ とすると，任意のコンパクト集合は $U$ の有限個の左平行移動で覆われるので測度 $0$，内正則性から $\mu=0$ となり矛盾．
+\end{proof}
+
+\begin{theorem}[Haar 測度の一意性]\label{thm:08-haar-uniqueness}$G$ が第二可算ならば，左 Haar 測度は正の定数倍を除いて一意である．
+\end{theorem}
+\begin{proof}
+$\mu,\nu$ を左 Haar 測度とする．$G$ は第二可算かつ局所コンパクトなので $\sigma$-コンパクトで $\mu,\nu$ は $\sigma$-有限，また $\mathcal B(G\times G)=\mathcal B(G)\otimes\mathcal B(G)$（積空間の可算開基は可測矩形）なので Fubini--Tonelli（定理~\ref{thm:08-fubini}）が $G\times G$ 上の連続関数に適用できる．
+$f,g\in C_c(G)$ について，$\nu$ の左不変性と Fubini を用いると
+\begin{align*}
+\int f\,\dd\mu\int g\,\dd\nu&=\iint f(x)g(x^{-1}y)\,\dd\nu(y)\,\dd\mu(x)\\
+&=\int\Bigl(\int f(x)g(x^{-1}y)\,\dd\mu(x)\Bigr)\dd\nu(y)=\int(f*g)(y)\,\dd\nu(y),
+\end{align*}
+ここで $(f*g)(y)\defeq\int f(yx)g(x^{-1})\,\dd\mu(x)$（$\mu$ の左不変性で $x\mapsto yx$ と置換した）．
+単位元の対称な（$V=V^{-1}$）コンパクト近傍 $V$ をとり，$\varepsilon>0$ に対し補題~\ref{lem:08-group-unif} の近傍 $W\subset V$（$x\in W\Rightarrow|f(yx)-f(y)|<\varepsilon$ がすべての $y$ で成り立つ）をとって，$g\ge0$, $g\ne0$, $\supp g\subset W^{-1}$ を $\int g(x^{-1})\dd\mu(x)=1$ と正規化する（左辺は正：定理~\ref{thm:08-haar-existence}）．すると
+$|(f*g)(y)-f(y)|=\bigl|\int(f(yx)-f(y))g(x^{-1})\dd\mu(x)\bigr|\le\varepsilon$
+で，$f*g$ と $f$ の台はコンパクト集合 $\supp f\cdot V$ に含まれる．よって
+\begin{equation}\label{eq:08-haar-unique}
+\Bigl|\int f\,\dd\nu-\int f\,\dd\mu\int g\,\dd\nu\Bigr|\le\varepsilon\,\nu(\supp f\cdot V).
+\end{equation}
+$\int f_0\,\dd\mu\ne0$ となる $f_0\in C_c(G)$ を一つ固定し，任意の $f\in C_c(G)$ について，$f_0$ と $f$ の両方に対して補題~\ref{lem:08-group-unif} が成り立つ共通の $W$ をとって上の $g$ を選ぶ．$\varepsilon\to0$ とすると，\eqref{eq:08-haar-unique} を $f_0$ に適用して $\int g\,\dd\nu\to c\defeq\int f_0\,\dd\nu/\int f_0\,\dd\mu$ となり，$f$ に適用して $\int f\,\dd\nu=c\int f\,\dd\mu$．$c$ は $f_0$ だけで決まるので，これがすべての $f\in C_c(G)$ で成り立ち，Riesz--Markov--角谷の一意性から $\nu=c\mu$．
+\end{proof}
+
+\begin{remark}
+右 Haar 測度も同様に存在する．$\mu(Eg)=\Delta(g)\mu(E)$ で定まる準同型 $\Delta\colon G\to(0,\infty)$ を\textbf{モジュラー関数}といい，$\Delta\equiv1$ のとき $G$ を\textbf{ユニモジュラー}という．コンパクト群・可換群・半単純 Lie 群（Lorentz 群を含む）はユニモジュラーである．Lie 群の Haar 測度は不変体積形式として ch22 で具体的に構成する．第二可算性の仮定は一意性の証明を短くするためのもので，一般の局所コンパクト群でも一意性は成り立つ．
+\end{remark}
+
+\begin{example}[Haar 測度の例]\label{ex:08-haar-examples}
+(1) $(\R^n,+)$：Lebesgue 測度．(2) $(\R_{>0},\cdot)$：$\dd x/x$（$x\mapsto ax$ で不変：$\int f(ax)\frac{\dd x}x=\int f(y)\frac{\dd y}y$）．(3) $\GL(n,\R)$：$|\det X|^{-n}\dd X$（$\dd X$ は $\R^{n^2}$ の Lebesgue 測度；$X\mapsto AX$ の Jacobi 行列式は $(\det A)^n$，補題~\ref{lem:08-linear}）．
+\end{example}
+
+\subsection*{\S\ref{sec:08-8} の演習}
+
+\begin{exercise}\label{ex:08-s8-affine}
+アフィン群 $\{x\mapsto ax+b\st a>0\}$ を $(a,b)$ で表すと，左 Haar 測度は $\dd a\,\dd b/a^2$，右 Haar 測度は $\dd a\,\dd b/a$ であり，ユニモジュラーでないことを示せ．
+\end{exercise}
+\begin{solution}
+$(a',b')(a,b)=(a'a,a'b+b')$．左移動 $(a,b)\mapsto(a'a,a'b+b')$ の Jacobi 行列式は $a'^2$，$\dd a\,\dd b/a^2$ は不変．右移動 $(a,b)\mapsto(aa',ab'+b)$ の Jacobi 行列式は $a'$．
+\end{solution}

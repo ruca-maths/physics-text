@@ -1,0 +1,89 @@
+\section{擬 Riemann 計量}\label{sec:25-1}
+
+\subsection{定義と基本操作}
+
+\begin{definition}[擬 Riemann 計量]\label{def:25-metric}
+多様体 $M$（$\dim M=n$）上の\textbf{擬 Riemann 計量}とは，対称な $(0,2)$ 型テンソル場 $g\in\Gamma(T^*M\otimes T^*M)$ で，各点 $p$ で $g_p\colon T_pM\times T_pM\to\R$ が非退化，すなわち
+\[
+g_p(v,w)=0\ (\forall w\in T_pM)\ \Longrightarrow\ v=0
+\]
+となり，その符号（Sylvester の慣性法則，ch02 定理~\ref{thm:02-sylvester}）$(r,s)$ が $p$ によらないものをいう（$M$ が連結ならば符号は自動的に一定：下の演習~\ref{ex:25-s1-constant}）．$r=0$ のとき \textbf{Riemann 計量}，$r=1$, $n\ge2$ のとき \textbf{Lorentz 計量}という．$(M,g)$ を擬 Riemann 多様体という．局所座標では
+\[
+g=g_{ij}\,dx^i\otimes dx^j,\qquad g_{ij}=g(\partial_i,\partial_j)=g_{ji},\qquad\det(g_{ij})\ne0
+\]
+で，逆行列を $(g^{ij})$ と書く（$g^{ij}g_{jk}=\delta^i_k$）．
+\end{definition}
+
+\begin{definition}[音楽同型]\label{def:25-musical}
+非退化性により $\flat\colon T_pM\to T_p^*M$, $v^\flat\defeq g(v,\cdot)$ は線形同型で，その逆を $\sharp$ と書く．成分では
+\[
+(v^\flat)_i=g_{ij}v^j,\qquad(\alpha^\sharp)^i=g^{ij}\alpha_j
+\]
+（\textbf{添字の上げ下げ}）．関数 $f$ の\textbf{勾配}を $\operatorname{grad}f\defeq(df)^\sharp$ とする．$g$ は $T^*M$ 上に $g(\alpha,\beta)\defeq g(\alpha^\sharp,\beta^\sharp)=g^{ij}\alpha_i\beta_j$ を，テンソル積上に積の形の内積を誘導する．
+\end{definition}
+
+\begin{lemma}[局所正規直交枠]\label{lem:25-orthonormal-frame}
+$(M,g)$ の各点 $p$ の近傍 $U$ 上に滑らかなベクトル場 $E_1,\dots,E_n$ で
+\[
+g(E_i,E_j)=\epsilon_i\delta_{ij},\qquad\epsilon_i=\begin{cases}-1&(i\le r)\\+1&(i>r)\end{cases}
+\]
+となるもの（\textbf{局所正規直交枠}）が存在する．
+\end{lemma}
+\begin{proof}
+$T_pM$ の正規直交基底 $v_1,\dots,v_n$（Sylvester の慣性法則）をとり，座標近傍で定数係数のベクトル場 $V_i$（$V_i(p)=v_i$）に延長する．Gram--Schmidt の手続き
+\[
+E_1=\frac{V_1}{\sqrt{|g(V_1,V_1)|}},\qquad\tilde E_k=V_k-\sum_{j<k}\epsilon_jg(V_k,E_j)E_j,\quad E_k=\frac{\tilde E_k}{\sqrt{|g(\tilde E_k,\tilde E_k)|}}
+\]
+を行う．$p$ では $\tilde E_k=v_k$, $g(\tilde E_k,\tilde E_k)=\epsilon_k\ne0$ なので，連続性により $p$ の近傍で各段階の $g(\tilde E_k,\tilde E_k)$ は $0$ でなく符号 $\epsilon_k$ をもち，$E_k$ は滑らかである．$g(\tilde E_k,E_j)=g(V_k,E_j)-\epsilon_jg(V_k,E_j)\epsilon_j=0$（$j<k$，帰納的に $E_j$ たちは正規直交）．
+\end{proof}
+
+\subsection{計量の存在}
+
+\begin{theorem}[Riemann 計量の存在]\label{thm:25-riemann-existence}
+任意の多様体は Riemann 計量をもつ．
+\end{theorem}
+\begin{proof}
+座標近傍の被覆 $\{(U_\alpha,x_\alpha)\}$ に従属する 1 の分割 $\{\chi_\alpha\}$（ch17 定理~\ref{thm:17-partition}）をとり，$g\defeq\sum_\alpha\chi_\alpha\sum_i dx_\alpha^i\otimes dx_\alpha^i$ とする．局所有限な和なので滑らかで対称，各点で $\sum_\alpha\chi_\alpha=1$ なので少なくとも一つの $\chi_\alpha(p)>0$ があり，$g_p(v,v)\ge\chi_\alpha(p)\sum_i(dx_\alpha^iv)^2>0$（$v\ne0$）．
+\end{proof}
+
+\begin{theorem}[Lorentz 計量の存在条件]\label{thm:25-lorentz-existence}
+$n\ge2$ とする．$M$ が Lorentz 計量をもつための必要十分条件は，$M$ 上に\textbf{線場}（階数 $1$ の分布，ch17 \S\ref{sec:17-8}）が存在することである．特に至る所 $0$ でないベクトル場があれば Lorentz 計量が存在する．
+\end{theorem}
+\begin{proof}
+\emph{十分性.} Riemann 計量 $h$（定理~\ref{thm:25-riemann-existence}）と線場 $L$ をとる．局所的に $L$ を張る $h$-単位ベクトル場 $X$ を選ぶと，$X$ は符号を除いて一意なので
+\[
+g\defeq h-2\,X^{\flat_h}\otimes X^{\flat_h}\qquad(X^{\flat_h}=h(X,\cdot))
+\]
+は $X\mapsto-X$ で不変であり，$M$ 全体で well-defined な滑らかな対称テンソルである．$h$-正規直交基底 $X,v_2,\dots,v_n$ で $g=\mathrm{diag}(-1,1,\dots,1)$ となるので，$g$ は Lorentz 計量．
+\emph{必要性.} Lorentz 計量 $g$ と Riemann 計量 $h$ について，$g(u,v)=h(A_pu,v)$ で定まる $h$-自己随伴な $A_p\in\End(T_pM)$ を考える．$A_p$ は $h$-正規直交基底で対角化され（ch02），Sylvester の慣性法則により負の固有値がちょうど一つ $\lambda_-(p)$ で，他は正である．$A$ は可逆で滑らかなので，$p_0$ の近傍 $U$ で $\norm{A_p}\le R$，$\norm{A_p^{-1}}\le\delta^{-1}$（$h$ に関する作用素ノルム）とでき，$A_p$ の固有値はすべて $\delta\le|\lambda|\le R$ を満たす．長方形 $Q=[-R-1,-\delta/2]\times[-1,1]\subset\C$ の境界 $\partial Q$ に沿って
+\[
+P_p\defeq\frac1{2\pi\ii}\oint_{\partial Q}(z-A_p)^{-1}\,\dd z
+\]
+とおく．$A_p=\sum_i\lambda_iP_i$（スペクトル分解）から $(z-A_p)^{-1}=\sum_i(z-\lambda_i)^{-1}P_i$ で，Cauchy の積分公式（ch04 定理~\ref{thm:04-cauchy-formula}）により $P_p$ は $Q$ の内部にある固有値，すなわち $\lambda_-(p)$ の固有空間への射影である．被積分関数は $(p,z)$ について滑らかなので $P_p$ は $p$ について滑らかで，$\operatorname{rank}P_p=1$．よって $L_p=\operatorname{Im}P_p$ は滑らかな線場（$U$ 上で $P(Y)$ が局所的にこれを張る）であり，この定義は $U$ の選び方によらない．
+\end{proof}
+
+\begin{remark}\label{rem:25-euler}
+閉多様体（コンパクトで境界なし）$M$ については，線場が存在する $\Leftrightarrow$ $\chi(M)=0$ であることが知られている（Poincaré--Hopf の定理と Hopf の定理，\RLabel{引用}\cite{M06}）．したがって $S^2$ は Lorentz 計量をもたず，トーラス $T^2$ はもつ．非コンパクトな連結多様体は常に至る所 $0$ でないベクトル場をもち，Lorentz 計量をもつ（\RLabel{引用}\cite{M06}）．本書ではこれらを証明に用いない．
+\end{remark}
+
+\begin{example}\label{ex:25-metrics}
+(1) $\R^{n}$ 上の $\eta=-dx^0\otimes dx^0+\sum_{i\ge1}dx^i\otimes dx^i$（Minkowski 計量）．
+(2) 部分多様体への引き戻し：$\R^{n+1}$ の Euclid 計量の $S^n$ への引き戻し（丸い計量）．$\R^{1,n}$ の Minkowski 計量の双曲面 $H^n=\{x\st\eta(x,x)=-1,\ x^0>0\}$ への引き戻しは Riemann 計量（双曲空間），$\{\eta(x,x)=1\}$ への引き戻しは Lorentz 計量（de Sitter 空間）である（\S\ref{sec:25-7}）．
+(3) 積計量・ワープ積：$(B,g_B)$, $(F,g_F)$ と $f>0$ について $g=g_B+f^2g_F$（Robertson--Walker 時空 $-dt^2+a(t)^2g_F$ など）．
+\end{example}
+
+\subsection*{\S\ref{sec:25-1} の演習}
+
+\begin{exercise}\label{ex:25-s1-constant}
+連結多様体上の非退化な対称テンソル場の符号は一定であることを示せ．
+\end{exercise}
+\begin{solution}
+補題~\ref{lem:25-orthonormal-frame} の証明と同様に，$p$ の近傍で $g(\tilde E_k,\tilde E_k)$ の符号は一定なので，符号 $(r,s)$ は局所定数．連結性により一定．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s1-S2}
+$S^1\times\R$ と $T^2$ が Lorentz 計量をもつことを，具体的な計量を書いて示せ．
+\end{exercise}
+\begin{solution}
+$S^1\times\R$ 上 $-d\theta^2+dt^2$，$T^2=\R^2/\Z^2$ 上 $-dx^2+dy^2$（平行移動不変なので商に降りる）．
+\end{solution}

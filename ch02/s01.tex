@@ -1,0 +1,179 @@
+\section{線形空間・基底・次元}\label{sec:02-1}
+
+\subsection{体と線形空間}
+
+\begin{definition}[体]\label{def:02-field}
+集合 $\K$ と二つの演算 $+,\cdot\colon\K\times\K\to\K$ および元 $0\ne1$ の組が\textbf{体}であるとは，任意の $a,b,c\in\K$ について
+\begin{align*}
+&(a+b)+c=a+(b+c),\quad a+b=b+a,\quad a+0=a,\quad\exists(-a)\ (a+(-a)=0),\\
+&(ab)c=a(bc),\quad ab=ba,\quad a1=a,\quad a\ne0\Rightarrow\exists a^{-1}\ (aa^{-1}=1),\quad a(b+c)=ab+ac
+\end{align*}
+が成り立つことをいう．$\Q,\R,\C$ や，素数 $p$ について $\mathbb F_p=\Z/p\Z$ は体である．
+\end{definition}
+
+\begin{definition}[線形空間]\label{def:02-vector-space}
+体 $\K$ 上の\textbf{線形空間}（ベクトル空間）とは，集合 $V$ と写像 $+\colon V\times V\to V$（加法），$\cdot\colon\K\times V\to V$（スカラー倍）および元 $0\in V$ の組で，任意の $u,v,w\in V$, $a,b\in\K$ について次を満たすものをいう：
+\begin{align*}
+&\text{(V1)}\ (u+v)+w=u+(v+w),&&\text{(V2)}\ u+v=v+u,\\
+&\text{(V3)}\ v+0=v,&&\text{(V4)}\ \exists(-v)\in V\ \ v+(-v)=0,\\
+&\text{(V5)}\ a(u+v)=au+av,&&\text{(V6)}\ (a+b)v=av+bv,\\
+&\text{(V7)}\ (ab)v=a(bv),&&\text{(V8)}\ 1v=v.
+\end{align*}
+$V$ の元を\textbf{ベクトル}，$\K$ の元を\textbf{スカラー}という．
+\end{definition}
+
+\begin{proposition}[線形空間の基本性質]\label{prop:02-vs-basic}
+線形空間 $V$ において，$v\in V$, $a\in\K$ について
+\[
+0v=0,\qquad a0=0,\qquad(-1)v=-v,\qquad av=0\ \Rightarrow\ (a=0\ \vee\ v=0).
+\]
+また零元と逆元 $-v$ はただ一つである．
+\end{proposition}
+\begin{proof}
+$0v=(0+0)v=0v+0v$ の両辺に $-(0v)$ を加えて $0v=0$．$a0=a(0+0)=a0+a0$ から同様．$v+(-1)v=(1+(-1))v=0v=0$．$av=0$, $a\ne0$ ならば $v=a^{-1}(av)=a^{-1}0=0$．一意性：$0'=0'+0=0$；$w,w'$ がともに $v$ の逆元ならば $w=w+(v+w')=(w+v)+w'=w'$．
+\end{proof}
+
+\begin{example}\label{ex:02-spaces}
+(1) $\K^n$（成分ごとの演算），$M_{m,n}(\K)$．
+(2) 集合 $S$ 上の $\K$ 値関数の全体 $\K^S$（各点ごとの演算）．
+(3) 多項式の全体 $\K[x]$，次数 $n$ 以下の多項式の全体 $\K[x]_{\le n}$．
+(4) 区間 $I$ 上の連続関数の全体 $C(I)$，$C^k(I)$．
+(5) 斉次線形微分方程式 $y''+y=0$ の $C^2(\R)$ における解の全体（ch01 補題~\ref{lem:01-harmonic-unique} により $\{a\cos x+b\sin x\}$）．
+(6) $\C$ は $\R$ 上の線形空間でもあり，$\R$ は $\Q$ 上の線形空間である．
+\end{example}
+
+\subsection{部分空間と直和}
+
+\begin{definition}[部分空間]
+$U\subset V$ が\textbf{部分空間}であるとは
+\[
+0\in U,\qquad\forall u,w\in U\ (u+w\in U),\qquad\forall a\in\K\ \forall u\in U\ (au\in U)
+\]
+が成り立つことをいう．部分空間は $V$ の演算の制限によって線形空間である．
+\end{definition}
+
+\begin{definition}[一次結合と生成]
+$v_1,\dots,v_m\in V$ と $a_1,\dots,a_m\in\K$ について $\sum_{j=1}^ma_jv_j$ を\textbf{一次結合}という．
+\[
+\spn(v_1,\dots,v_m)\defeq\Bigl\{\sum_{j=1}^ma_jv_j\st a_j\in\K\Bigr\}
+\]
+（$m=0$ のとき $\{0\}$）を $v_1,\dots,v_m$ の\textbf{張る}（生成する）部分空間という．$\spn(v_1,\dots,v_m)=V$ のとき $v_1,\dots,v_m$ は $V$ を\textbf{張る}という．有限個のベクトルで張られる線形空間を\textbf{有限次元}という．
+\end{definition}
+
+\begin{proposition}\label{prop:02-span-smallest}
+$\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空間である．部分空間の任意の族の共通部分は部分空間である．
+\end{proposition}
+\begin{proof}
+一次結合の和とスカラー倍は一次結合なので部分空間で，$v_j$ を含む部分空間は一次結合を含む．共通部分については定義から．
+\end{proof}
+
+\begin{definition}[和と直和]\label{def:02-direct-sum}
+部分空間 $U_1,\dots,U_m$ の\textbf{和}を $U_1+\dots+U_m\defeq\{u_1+\dots+u_m\st u_j\in U_j\}$ と定める．和が\textbf{直和}であるとは
+\[
+\forall v\in U_1+\dots+U_m\ \ \exists!\,(u_1,\dots,u_m)\in U_1\times\dots\times U_m\quad v=u_1+\dots+u_m
+\]
+が成り立つことをいい，$U_1\oplus\dots\oplus U_m$ と書く．
+\end{definition}
+
+\begin{proposition}[直和の判定]\label{prop:02-direct-sum}
+(1) $U_1+\dots+U_m$ が直和 $\Leftrightarrow$ $\bigl(u_1+\dots+u_m=0,\ u_j\in U_j\Rightarrow u_1=\dots=u_m=0\bigr)$．
+(2) $U+W$ が直和 $\Leftrightarrow$ $U\cap W=\{0\}$．
+\end{proposition}
+\begin{proof}
+(1) $\Rightarrow$：$0=0+\dots+0$ との一意性．$\Leftarrow$：二通りの表示の差をとる．(2) $v\in U\cap W$ ならば $v+(-v)=0$．逆は (1)．
+\end{proof}
+
+\begin{remark}
+三つ以上の部分空間では，対ごとに $U_i\cap U_j=\{0\}$ であっても直和とは限らない：$\K^2$ の三本の直線 $\spn(e_1)$, $\spn(e_2)$, $\spn(e_1+e_2)$．
+\end{remark}
+
+\subsection{一次独立と基底}
+
+\begin{definition}[一次独立]
+$v_1,\dots,v_m\in V$ が\textbf{一次独立}であるとは
+\[
+\forall a_1,\dots,a_m\in\K\quad\Bigl(\sum_{j=1}^ma_jv_j=0\ \Rightarrow\ a_1=\dots=a_m=0\Bigr)
+\]
+が成り立つことをいう．一次独立でないとき\textbf{一次従属}という（空の列は一次独立とする）．
+\end{definition}
+
+\begin{lemma}[一次従属性の補題]\label{lem:02-dependence}
+$v_1,\dots,v_m$ が一次従属ならば，ある $j$ について $v_j\in\spn(v_1,\dots,v_{j-1})$ であり，そのような $j$ について $v_j$ を除いても張る空間は変わらない．
+\end{lemma}
+\begin{proof}
+$\sum a_kv_k=0$ で $a_k$ の一つは $0$ でない．そのような最大の $j$ をとると $v_j=-a_j^{-1}\sum_{k<j}a_kv_k$．$\spn$ の任意の元の表示に現れる $v_j$ をこの式で置き換えればよい．
+\end{proof}
+
+\begin{lemma}[交換補題（Steinitz）]\label{lem:02-exchange}
+$V$ が $w_1,\dots,w_n$ で張られ，$u_1,\dots,u_m\in V$ が一次独立ならば $m\le n$．
+\end{lemma}
+\begin{proof}
+$u_1,w_1,\dots,w_n$ は $V$ を張り一次従属である（$u_1$ は $w$ の一次結合）．補題~\ref{lem:02-dependence} により，ある $v_j\in\spn(\text{それより前})$ があり，$u_1\ne0$ なのでそれはある $w$ である．これを除いて $u_1$ と $n-1$ 個の $w$ からなる張る列を得る．第 $k$ 段で，$u_1,\dots,u_{k-1}$ と $n-k+1$ 個の $w$ からなる張る列の先頭に $u_k$ を加えると一次従属で，補題により除かれるベクトルは（$u$ たちが一次独立なので）ある $w$ である．もし $m>n$ ならば第 $n+1$ 段で $w$ が残っていないのに除くべき $w$ が必要となり矛盾．
+\end{proof}
+
+\begin{definition}[基底と次元]
+$V$ の一次独立で $V$ を張るベクトルの列を\textbf{基底}という．
+\end{definition}
+
+\begin{theorem}[基底の存在と次元の一意性]\label{thm:02-dimension}
+有限次元線形空間 $V$ について次が成り立つ．
+\begin{enumerate}
+\item $V$ を張る任意の列から基底を取り出せる．特に $V$ は基底をもつ．
+\item 任意の一次独立な列は基底に延長できる．
+\item すべての基底は同じ個数の元からなる．この個数を $V$ の\textbf{次元}といい $\dim V$ と書く（$\dim\{0\}=0$）．
+\item $v_1,\dots,v_n$（$n=\dim V$）について，一次独立 $\Leftrightarrow$ 基底 $\Leftrightarrow$ $V$ を張る．
+\item $v_1,\dots,v_n$ が基底であることと，$\forall v\in V\ \exists!\,(a_1,\dots,a_n)\in\K^n\ \ v=\sum_ja_jv_j$ は同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 張る列から，前のベクトルの張る空間に属するものを順に除く．補題~\ref{lem:02-dependence} により残った列は一次独立で，張る空間は変わらない．
+(2) $V=\spn(w_1,\dots,w_n)$ とし，一次独立な $u_1,\dots,u_m$ に $w_1,\dots,w_n$ を後ろに付け加えた張る列に (1) の手続きを適用する．$u$ たちは一次独立なので除かれない．
+(3) 二つの基底に交換補題を両方向に適用する．
+(4) 一次独立な $n$ 個の列は (2) で基底に延長され，(3) により延長は不要．張る $n$ 個の列は (1) で基底を含み，(3) により全体が基底．
+(5) 存在は張ること，一意性は一次独立性（差をとる）．
+\end{proof}
+
+(5) の $(a_1,\dots,a_n)$ を基底 $\mathcal B=(v_1,\dots,v_n)$ に関する $v$ の\textbf{座標}といい，$[v]_{\mathcal B}\in\K^n$ と書く．
+
+\begin{example}
+$\dim\K^n=n$（標準基底），$\dim M_{m,n}(\K)=mn$，$\dim\K[x]_{\le n}=n+1$（基底 $1,x,\dots,x^n$；一次独立性は多項式が恒等的に $0$ なら係数が $0$ であることから，ここで多項式は係数の列として定義する）．$\K[x]$ は有限次元でない．$\dim_\R\C=2$，$\dim_\C\C=1$．
+\end{example}
+
+\begin{proposition}[部分空間の次元]\label{prop:02-subspace-dim}
+$V$ を有限次元とし，$U,W\subset V$ を部分空間とする．
+\begin{enumerate}
+\item $U$ は有限次元で $\dim U\le\dim V$；等号 $\Leftrightarrow$ $U=V$．
+\item $U$ には\textbf{補空間} $W'$（$V=U\oplus W'$）が存在する．
+\item（次元公式）$\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$．
+\item $V=U_1\oplus\dots\oplus U_m$ ならば $\dim V=\sum_j\dim U_j$ で，各 $U_j$ の基底を並べたものは $V$ の基底である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $U$ の一次独立な列は交換補題により高々 $\dim V$ 個なので，一次独立な列を順に延長する手続きは止まり，その時点で $U$ を張る．等号のとき基底は $V$ の $\dim V$ 個の一次独立な列で，定理~\ref{thm:02-dimension}(4) により $V$ を張る．
+(2) $U$ の基底 $u_1,\dots,u_k$ を $V$ の基底 $u_1,\dots,u_k,w_1,\dots,w_l$ に延長し $W'=\spn(w_j)$ とする．
+(3) $U\cap W$ の基底 $x_1,\dots,x_r$ を $U$ の基底 $x,u_1,\dots,u_s$ と $W$ の基底 $x,w_1,\dots,w_t$ に延長する．$x,u,w$ が $U+W$ の基底であることを示せばよい．張ることは明らか．$\sum a_ix_i+\sum b_ju_j+\sum c_kw_k=0$ ならば $\sum c_kw_k\in U\cap W$ で $\sum c_kw_k=\sum d_ix_i$；$x,w$ の一次独立性から $c=0$，次に $x,u$ の一次独立性から $a=b=0$．
+(4) 直和の定義と定理~\ref{thm:02-dimension}(5)．
+\end{proof}
+
+\subsection*{\S\ref{sec:02-1} の演習}
+
+\begin{exercise}\label{ex:02-s1-indep}
+$\R^3$ のベクトル $(1,1,0)^T$, $(1,0,1)^T$, $(0,1,1)^T$ は一次独立であることを示せ．$\mathbb F_2^3$ ではどうか．
+\end{exercise}
+\begin{solution}
+$a+b=0$, $a+c=0$, $b+c=0$ から $2a=0$．$\R$ では $a=b=c=0$．$\mathbb F_2$ では $2=0$ で $a=b=c=1$ が非自明解：和が $0$ で一次従属．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s1-functions}
+$C(\R)$ において $e^{\lambda_1x},\dots,e^{\lambda_mx}$（$\lambda_j$ は相異なる実数）は一次独立であることを示せ．
+\end{exercise}
+\begin{solution}
+$m$ についての帰納法．$\sum a_je^{\lambda_jx}=0$ を微分したものと $\lambda_m$ 倍したものの差をとると $\sum_{j<m}a_j(\lambda_j-\lambda_m)e^{\lambda_jx}=0$ で，帰納法の仮定から $a_j=0$（$j<m$），残りから $a_m=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s1-intersection}
+$\dim V=n$ で $U,W$ が $\dim U+\dim W>n$ を満たすならば $U\cap W\ne\{0\}$ であることを示せ．
+\end{exercise}
+\begin{solution}
+次元公式から $\dim(U\cap W)=\dim U+\dim W-\dim(U+W)\ge\dim U+\dim W-n>0$．
+\end{solution}

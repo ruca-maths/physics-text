@@ -1,0 +1,43 @@
+\section{確率空間・確率変数・独立性}\label{sec:10-1}
+
+\begin{definition}[Kolmogorov の公理系・独立性]\label{def:10-probability}
+\textbf{確率空間}とは $P(\Omega)=1$ を満たす測度空間 $(\Omega,\mathcal F,P)$ である．可測写像 $X\colon\Omega\to\R^d$ を\textbf{確率変数}といい，
+\[
+\mu_X(B)\defeq P(X\in B),\qquad E[X]\defeq\int_\Omega X\,\dd P,\qquad\mathrm{Var}(X)\defeq E[(X-E X)^2]
+\]
+をそれぞれ $X$ の\textbf{分布}，\textbf{期待値}，\textbf{分散}という．$\sigma$-代数の族 $\{\mathcal F_i\}_{i\in I}$ が\textbf{独立}であるとは
+\[
+P(A_1\cap\cdots\cap A_n)=\prod_{k=1}^nP(A_k)\qquad(i_1,\dots,i_n\text{ は相異なる},\ A_k\in\mathcal F_{i_k})
+\]
+が成り立つことをいう．確率変数の独立性はそれらの生成する $\sigma$-代数 $\sigma(X_i)=\{X_i^{-1}(B)\}$ の独立性で定める．
+\end{definition}
+
+\begin{proposition}\label{prop:10-independence}(1) $\pi$-系 $\mathcal P_i$ の族が独立（上の等式を満たす）ならば，生成される $\sigma$-代数の族も独立である．
+(2) $X,Y$ が独立で可積分ならば $XY$ も可積分で $E[XY]=E[X]E[Y]$．独立な確率変数の和の分散は分散の和である．
+(3) 独立な $X,Y$ の分布は積測度 $\mu_X\otimes\mu_Y$ である．
+\end{proposition}
+\begin{proof}
+(1) $A_2,\dots,A_n$ を固定すると，等式を満たす $A_1$ の全体は $\lambda$-系なので Dynkin の定理（ch08 補題~\ref{lem:08-dynkin}）．各変数について順に行う．(3) 矩形上で一致し Dynkin．(2) (3) と Fubini（ch08 定理~\ref{thm:08-fubini}）．
+\end{proof}
+
+\begin{lemma}[Borel--Cantelli]\label{lem:10-borel-cantelli}(1) $\sum P(A_n)<\infty$ ならば $P(A_n\text{ が無限回起こる})=P(\limsup A_n)=0$．
+(2) $A_n$ が独立で $\sum P(A_n)=\infty$ ならば $P(\limsup A_n)=1$．
+\end{lemma}
+\begin{proof}
+(1) $P(\bigcup_{n\ge N}A_n)\le\sum_{n\ge N}P(A_n)\to0$．(2) $P(\bigcap_{n=N}^MA_n^c)=\prod(1-P(A_n))\le\exp(-\sum_{n=N}^MP(A_n))\to0$．
+\end{proof}
+
+\begin{proposition}[Chebyshev・Jensen]\label{prop:10-inequalities}$P(|X|\ge a)\le E[|X|^p]/a^p$．$\varphi$ が凸で $X$, $\varphi(X)$ が可積分ならば $\varphi(E X)\le E\varphi(X)$．
+\end{proposition}
+\begin{proof}
+前者は $a^p\1_{\{|X|\ge a\}}\le|X|^p$．後者は $\varphi$ の $E X$ における支持直線 $\varphi(x)\ge\varphi(EX)+c(x-EX)$ の期待値をとる．
+\end{proof}
+
+\subsection*{\S\ref{sec:10-1} の演習}
+
+\begin{exercise}\label{ex:10-s1-pairwise}
+公平な硬貨を 2 回投げ $X_1,X_2\in\{\pm1\}$，$X_3=X_1X_2$ とすると，三つは対ごとに独立だが独立でないことを示せ．
+\end{exercise}
+\begin{solution}
+各対の同時分布は一様分布で積に分解する．しかし $P(X_1=X_2=X_3=-1)=0\ne\frac18$．
+\end{solution}

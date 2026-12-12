@@ -1,0 +1,103 @@
+\section{Jacobi 場と変分公式}\label{sec:25-8}
+
+以下 $\gamma\colon[a,b]\to M$ は測地線，$\gamma$ に沿ったベクトル場 $V$ の共変微分を $V'=\frac{DV}{\dd t}$ と書く．
+
+\subsection{Jacobi 場と共役点}
+
+\begin{definition}[Jacobi 場]\label{def:25-jacobi}
+$\gamma$ に沿ったベクトル場 $J$ が
+\[
+J''+R(J,\dot\gamma)\dot\gamma=0
+\]
+を満たすとき \textbf{Jacobi 場}という．
+\end{definition}
+
+\begin{proposition}\label{prop:25-jacobi-space}
+\begin{enumerate}
+\item 任意の $t_0\in[a,b]$ と $v,w\in T_{\gamma(t_0)}M$ に対し，$J(t_0)=v$, $J'(t_0)=w$ を満たす Jacobi 場がただ一つ存在する．Jacobi 場の全体は $2n$ 次元の線形空間である．
+\item $(\alpha+\beta t)\dot\gamma$ は Jacobi 場（\textbf{接 Jacobi 場}）である．
+\item 測地線の 1 径数族（$t\mapsto f(t,s)$ がすべて測地線となる滑らかな $f$）の変分場 $J=\partial_sf|_{s=0}$ は Jacobi 場である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 平行な正規直交枠 $E_i(t)$（定理~\ref{thm:25-parallel}）で $J=J^iE_i$ と書くと，$E_i'=0$ から $\ddot J^i+a^i{}_j(t)J^j=0$，$a^i{}_j=\theta^i(R(E_j,\dot\gamma)\dot\gamma)$ は滑らかな係数の線形方程式で，ch11 定理~\ref{thm:11-linear-space} を 1 階の系 $(J,\dot J)$ に適用する．
+(2) $((\alpha+\beta t)\dot\gamma)''=0$ で $R(\dot\gamma,\dot\gamma)=0$．
+(3) 定理~\ref{thm:25-killing-jacobi} の証明と同じ計算．
+\end{proof}
+
+\begin{proposition}[指数写像の微分]\label{prop:25-dexp-jacobi}
+$v,w\in T_pM$，$\gamma(t)=\exp_p(tv)$ とし，$J$ を $J(0)=0$, $J'(0)=w$ を満たす Jacobi 場とすると，$tv\in\mathcal E$ となる $t$ について
+\[
+J(t)=(d\exp_p)_{tv}(tw).
+\]
+\end{proposition}
+\begin{proof}
+$f(t,s)=\exp_p(t(v+sw))$ は測地線の族で，変分場 $\tilde J(t)=\partial_sf(t,0)=(d\exp_p)_{tv}(tw)$ は Jacobi 場（命題~\ref{prop:25-jacobi-space}(3)）．$\tilde J(0)=0$ で，$\tilde J'(0)=\frac{D}{\partial t}\partial_sf|_{(0,0)}=\frac{D}{\partial s}\partial_tf|_{(0,0)}$（補題~\ref{lem:25-symmetry}）．$\partial_tf(0,s)=v+sw\in T_pM$ は一点 $p$ 上の曲線なので，その共変微分は通常の微分 $w$．一意性により $\tilde J=J$．
+\end{proof}
+
+\begin{definition}[共役点]
+$\gamma(t_0)$（$t_0\ne0$）が $\gamma(0)$ に $\gamma$ に沿って\textbf{共役}であるとは，$J(0)=0$, $J(t_0)=0$ となる恒等的に $0$ でない Jacobi 場が存在することをいう．命題~\ref{prop:25-dexp-jacobi} により，これは $t_0v$ が $\exp_p$ の臨界点であることと同値である．
+\end{definition}
+
+\begin{example}[定曲率空間の Jacobi 場]\label{ex:25-jacobi-constant}
+断面曲率が定数 $k$ の Riemann 多様体で $|\dot\gamma|=1$ とする．$E$ を $\dot\gamma$ に直交する平行な単位ベクトル場とすると，命題~\ref{prop:25-constant-curvature} から $R(E,\dot\gamma)\dot\gamma=kE$ で，$J=u(t)E$ は $u''+ku=0$ のとき Jacobi 場．$J(0)=0$ のものは $u=\sin(\sqrt kt)$（$k>0$），$t$（$k=0$），$\sinh(\sqrt{-k}t)$（$k<0$）の定数倍で，$k>0$ のとき $t=\pi/\sqrt k$ で共役点が現れる（単位球面では対蹠点）．
+\end{example}
+
+\subsection{第一変分公式と第二変分公式}
+
+区分的に滑らかな曲線 $c\colon[a,b]\to M$（分点 $a=t_0<\cdots<t_m=b$）の\textbf{エネルギー}を $E(c)\defeq\frac12\int_a^bg(\dot c,\dot c)\,\dd t$ とする．$c$ の\textbf{変分}とは連続写像 $f\colon(-\varepsilon,\varepsilon)\times[a,b]\to M$ で $f(0,\cdot)=c$，各 $[t_{i-1},t_i]$ 上で滑らかなものをいい，$V=\partial_sf|_{s=0}$ を\textbf{変分場}という．端点を止める（$f(s,a)=c(a)$, $f(s,b)=c(b)$）とき\textbf{固有変分}という．
+
+\begin{theorem}[第一変分公式]\label{thm:25-first-variation}
+$\Delta\dot c(t_i)\defeq\dot c(t_i+)-\dot c(t_i-)$（$0<i<m$）とすると
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}E(f(s,\cdot))=-\int_a^bg\Bigl(V,\frac{D\dot c}{\dd t}\Bigr)\dd t-\sum_{i=1}^{m-1}g\bigl(V(t_i),\Delta\dot c(t_i)\bigr)+g(V,\dot c)\Big|_a^b .
+\]
+\end{theorem}
+\begin{proof}
+各区間で，補題~\ref{lem:25-symmetry} から
+\[
+\frac{\partial}{\partial s}\frac12g(\partial_tf,\partial_tf)=g\Bigl(\frac{D}{\partial s}\partial_tf,\partial_tf\Bigr)=g\Bigl(\frac{D}{\partial t}\partial_sf,\partial_tf\Bigr)=\frac{\partial}{\partial t}g(\partial_sf,\partial_tf)-g\Bigl(\partial_sf,\frac{D}{\partial t}\partial_tf\Bigr).
+\]
+積分と微分の交換（被積分関数は各区間で滑らか）ののち $s=0$ とし，各区間で第 1 項を積分すると境界項 $g(V,\dot c)|_{t_{i-1}+}^{t_i-}$ を得る．これらを加えると中間の分点からの寄与が $-g(V(t_i),\Delta\dot c(t_i))$ になる．
+\end{proof}
+
+\begin{corollary}[測地線の変分的特徴づけ]\label{cor:25-geodesic-critical}
+区分的に滑らかな曲線 $c$ がすべての固有変分について $\frac{\dd}{\dd s}E=0$ を満たす $\Leftrightarrow$ $c$ は（滑らかな）測地線である．
+\end{corollary}
+\begin{proof}
+$\Leftarrow$ は第一変分公式．$\Rightarrow$：分点で $0$ となる関数 $\phi\ge0$（区間の内部で正）を用いて $V=\phi\frac{D\dot c}{\dd t}$ とし，固有変分 $f(s,t)=\exp_{c(t)}(sV(t))$（$[a,b]$ のコンパクト性と $\mathcal E$ の開性から小さい $|s|$ で定義される）に適用すると，$0=-\int\phi\,g(\frac{D\dot c}{\dd t},\frac{D\dot c}{\dd t})\dd t$．これは Riemann 計量なら直ちに $\frac{D\dot c}{\dd t}=0$ を与える．一般の符号では $V=\phi\,\Theta(\frac{D\dot c}{\dd t})$（$\Theta$ は平行な正規直交枠で成分の符号 $\epsilon_i$ を掛ける線形写像）を用いると，$g(\Theta A,A)=\sum_i(A^i)^2$ なので同じ結論を得る．次に $V(t_i)=\Theta(\Delta\dot c(t_i))$ となる $V$ を用いると $\Delta\dot c(t_i)=0$，各区間の測地線が $C^1$ につながるので，測地線の一意性により $c$ は滑らかな測地線．
+\end{proof}
+
+\begin{theorem}[第二変分公式]\label{thm:25-second-variation}
+$\gamma$ を測地線，$f$ を $\gamma$ の滑らかな固有変分，$V$ をその変分場とすると
+\[
+\frac{\dd^2}{\dd s^2}\Big|_{s=0}E(f(s,\cdot))=\int_a^b\Bigl(g(V',V')-R(V,\dot\gamma,\dot\gamma,V)\Bigr)\dd t .
+\]
+\end{theorem}
+\begin{proof}
+第一変分公式の証明の途中の式から $\frac{\dd}{\dd s}E=\int g(\frac{D}{\partial t}\partial_sf,\partial_tf)\dd t$．もう一度 $s$ で微分すると
+\[
+\frac{\dd^2E}{\dd s^2}=\int_a^b\Bigl[g\Bigl(\frac{D}{\partial s}\frac{D}{\partial t}\partial_sf,\partial_tf\Bigr)+g\Bigl(\frac{D}{\partial t}\partial_sf,\frac{D}{\partial s}\partial_tf\Bigr)\Bigr]\dd t .
+\]
+補題~\ref{lem:25-curvature-commutator} により $\frac{D}{\partial s}\frac{D}{\partial t}\partial_sf=\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf+R(\partial_sf,\partial_tf)\partial_sf$．$s=0$ で $\partial_tf=\dot\gamma$ は平行なので $g(\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf,\dot\gamma)=\frac{\partial}{\partial t}g(\frac{D}{\partial s}\partial_sf,\dot\gamma)$ で，固有変分では端点で $\partial_sf\equiv0$（$s$ によらない点）なので $\frac{D}{\partial s}\partial_sf=0$，積分は $0$．残りは $g(R(V,\dot\gamma)V,\dot\gamma)=R(V,\dot\gamma,V,\dot\gamma)=-R(V,\dot\gamma,\dot\gamma,V)$ と $g(V',V')$（補題~\ref{lem:25-symmetry}）．
+\end{proof}
+
+\begin{remark}[Lorentz 幾何での意味]
+Lorentz 多様体の時間的曲線の固有時 $\tau(c)=\int\sqrt{-g(\dot c,\dot c)}\dd t$ については，時間的測地線は（共役点に達するまでは）近傍の時間的曲線の中で固有時を\emph{最大}にする（双子のパラドックス；ch07 定理~\ref{thm:07-reverse-triangle} の逆三角不等式の曲がった時空版）．これは第二変分公式で $V$ を $\dot\gamma$ に直交する（空間的な）場に制限すると被積分関数の符号が Riemann の場合と逆になることによる．詳しくは ch41 で扱う．
+\end{remark}
+
+\subsection*{\S\ref{sec:25-8} の演習}
+
+\begin{exercise}\label{ex:25-s8-geodesic-deviation}
+測地線の族の変分場 $J$ について，$J\perp\dot\gamma$ かつ平行な正規直交枠での成分を $J^i$ とすると $\ddot J^i=-R^i{}_{0j0}J^j$（$e_0=\dot\gamma$）となることを示し，これが潮汐力（\textbf{測地線偏差方程式}）を表すことを説明せよ．
+\end{exercise}
+\begin{solution}
+Jacobi 方程式を平行な正規直交枠 $E_0=\dot\gamma,E_1,\dots$ の成分で書く．規約 $R(\partial_k,\partial_l)\partial_j=R^i{}_{jkl}\partial_i$ から $R(E_j,E_0)E_0=R^i{}_{0j0}E_i$ なので $R(J,\dot\gamma)\dot\gamma=R^i{}_{0j0}J^jE_i$，よって $\ddot J^i=-R^i{}_{0j0}J^j$．自由落下する近接粒子間の相対加速度が曲率で決まり，Newton 極限で $R^i{}_{0j0}\approx\partial_i\partial_j\Phi$（ch42）．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s8-conjugate-sphere}
+単位球面 $S^2$ の北極から出る測地線の族 $f(t,s)=\exp_N(t(\cos s\,e_1+\sin s\,e_2))$ の変分場が $\sin t\,E(t)$ の形であることを確かめ，$t=\pi$（南極）が共役点であることを確認せよ．
+\end{exercise}
+\begin{solution}
+例~\ref{ex:25-jacobi-constant} で $k=1$．全ての経線が南極に集まるので $J(\pi)=0$．
+\end{solution}

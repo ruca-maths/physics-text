@@ -1,0 +1,101 @@
+\section{ホモトピーと基本群}\label{sec:20-1}
+
+\subsection{ホモトピー}
+
+\begin{definition}
+写像 $f,g\colon X\to Y$ が\textbf{ホモトピック}（$f\simeq g$）であるとは，写像 $H\colon X\times I\to Y$ で $H(x,0)=f(x)$, $H(x,1)=g(x)$ となるもの（\textbf{ホモトピー}）が存在することをいう．$A\subset X$ 上で $H(a,t)$ が $t$ によらないとき\textbf{$A$ を止めたホモトピー}（$f\simeq g\ \mathrm{rel}\ A$）という．写像 $f\colon X\to Y$ が\textbf{ホモトピー同値}であるとは，$g\colon Y\to X$ で $gf\simeq\id_X$, $fg\simeq\id_Y$ となるものが存在することをいい，このとき $X,Y$ は\textbf{ホモトピー同値}（$X\simeq Y$）であるという．一点とホモトピー同値な空間を\textbf{可縮}という．
+部分空間 $A\subset X$ が $X$ の\textbf{変位レトラクト}であるとは，ホモトピー $H\colon X\times I\to X$ で $H_0=\id_X$, $H_1(X)\subset A$, すべての $t$ で $H_t|_A=\id_A$ となるものが存在することをいう．
+\end{definition}
+
+\begin{proposition}\label{prop:20-homotopy-equiv}
+(1) $\simeq$（および $\mathrm{rel}\ A$ 版）は写像の集合 $C(X,Y)$ 上の同値関係で，合成と両立する：$f\simeq f'$, $g\simeq g'$ ならば $gf\simeq g'f'$．
+(2) ホモトピー同値は空間の同値関係である．変位レトラクトの包含写像はホモトピー同値であり，$\R^n$ の凸集合は可縮である．
+\end{proposition}
+\begin{proof}
+(1) 反射律は定ホモトピー，対称律は $H(x,1-t)$，推移律は $H$ と $K$ の連結 $L(x,t)=H(x,2t)$（$t\le\frac12$），$K(x,2t-1)$（$t\ge\frac12$）による．$L$ は閉集合 $X\times[0,\frac12]$ と $X\times[\frac12,1]$ 上で連続で，共通部分で一致するので連続（貼り合わせの補題：有限個の閉被覆の各閉集合上で連続な写像は連続．閉集合の逆像が有限個の閉集合の和となることから）．$f\simeq f'$ を $H$，$g\simeq g'$ を $K$ とすれば $K(H(x,t),t)$ が $gf\simeq g'f'$ を与える．
+(2) 推移律は (1) から：$f\colon X\to Y$, $f'\colon Y\to Z$ のホモトピー逆を $g,g'$ とすると $(gg')(f'f)=g(g'f')f\simeq g\,\id_Y\,f=gf\simeq\id_X$．変位レトラクト $A$ について $r=H_1\colon X\to A$ とすると $ri=\id_A$, $ir=H_1\simeq H_0=\id_X$．凸集合 $C$ と $c\in C$ について $H(x,t)=(1-t)x+tc$ は $\{c\}$ への変位レトラクションである．
+\end{proof}
+
+\subsection{基本群}
+
+\begin{definition}
+$X$ の\textbf{道}とは写像 $\gamma\colon I\to X$ をいう．道 $\gamma,\gamma'$ が端点を止めてホモトピック（$\gamma\simeq\gamma'\ \mathrm{rel}\ \{0,1\}$）であることを $\gamma\sim\gamma'$ と書き，その同値類を $[\gamma]$ と書く．$\gamma(1)=\delta(0)$ のとき\textbf{積} $\gamma\cdot\delta$ を $\gamma(2s)$（$s\le\frac12$），$\delta(2s-1)$（$s\ge\frac12$）で，\textbf{逆} $\bar\gamma(s)=\gamma(1-s)$ で定める．$c_x$ は $x$ での定値道．$x_0\in X$ について，$x_0$ を始点かつ終点とする道（\textbf{閉道}）の同値類の集合を $\pi_1(X,x_0)$ と書く．
+\end{definition}
+
+\begin{theorem}[基本群]\label{thm:20-pi1}
+積 $[\gamma][\delta]=[\gamma\cdot\delta]$ は well-defined であり，$\pi_1(X,x_0)$ は単位元 $[c_{x_0}]$，逆元 $[\gamma]^{-1}=[\bar\gamma]$ の群（\textbf{基本群}）である．より一般に，点を対象，端点を止めたホモトピー類を射とする圏は亜群（すべての射が同型）である（\textbf{基本亜群}）．
+\end{theorem}
+\begin{proof}
+\emph{well-defined.} $\gamma\sim\gamma'$ を $F$，$\delta\sim\delta'$ を $G$ とすれば，$F$ と $G$ を $s$ 方向に連結した写像が $\gamma\cdot\delta\sim\gamma'\cdot\delta'$ を与える（貼り合わせの補題）．
+\emph{再径数化.} $\varphi\colon I\to I$ が $\varphi(0)=0$, $\varphi(1)=1$ を満たせば $\gamma\circ\varphi\sim\gamma$：$H(s,t)=\gamma((1-t)\varphi(s)+ts)$．
+\emph{結合律.} $(\gamma\cdot\delta)\cdot\epsilon=(\gamma\cdot(\delta\cdot\epsilon))\circ\varphi$ となる区分的線形な $\varphi$（$[0,\frac14],[\frac14,\frac12],[\frac12,1]$ をそれぞれ $[0,\frac12],[\frac12,\frac34],[\frac34,1]$ に移す）があるので，再径数化から従う．
+\emph{単位元.} $c\cdot\gamma=\gamma\circ\varphi$（$\varphi=0$ on $[0,\frac12]$, $2s-1$ on $[\frac12,1]$）なので $c\cdot\gamma\sim\gamma$．$\gamma\cdot c$ も同様．
+\emph{逆元.} $H(s,t)=\gamma(2s(1-t))$（$s\le\frac12$），$\gamma(2(1-s)(1-t))$（$s\ge\frac12$）は $\gamma\cdot\bar\gamma\sim c_{\gamma(0)}$ を与える．
+\end{proof}
+
+\begin{proposition}\label{prop:20-pi1-functor}
+(1) 写像 $f\colon(X,x_0)\to(Y,y_0)$ は準同型 $f_*[\gamma]=[f\circ\gamma]$ を誘導し，$(gf)_*=g_*f_*$, $\id_*=\id$．すなわち $\pi_1$ は基点付き空間の圏から群の圏への関手である．
+(2)（基点の変更）道 $h$ が $x_0$ から $x_1$ に至るとき，$\beta_h[\gamma]=[\bar h\cdot\gamma\cdot h]$ は同型 $\pi_1(X,x_0)\to\pi_1(X,x_1)$ である．
+(3) ホモトピー $H\colon f\simeq g\colon X\to Y$ について，$h(t)=H(x_0,t)$ とおくと $g_*=\beta_h\circ f_*$．特にホモトピー同値 $f$ は同型 $f_*\colon\pi_1(X,x_0)\to\pi_1(Y,f(x_0))$ を誘導する．
+\end{proposition}
+\begin{proof}
+(1) $f\circ(\gamma\cdot\delta)=(f\circ\gamma)\cdot(f\circ\delta)$ とホモトピーの合成から．
+(2) $\beta_h$ は準同型（$h\cdot\bar h\sim c$）で，逆は $\beta_{\bar h}$．
+(3) $\gamma$ を $x_0$ での閉道とし，$F(s,t)=H(\gamma(s),t)$ とおく．正方形 $I^2$ の境界を下辺 $f\gamma$，右辺 $h$，上辺 $g\gamma$，左辺 $h$ と読むと，$I^2$ は凸なので，下辺→右辺の道と左辺→上辺の道は端点を止めてホモトピック（直線ホモトピー）である．$F$ で移して $(f\gamma)\cdot h\sim h\cdot(g\gamma)$，すなわち $g_*[\gamma]=[\bar h\cdot f\gamma\cdot h]=\beta_hf_*[\gamma]$．
+ホモトピー同値 $f$ とそのホモトピー逆 $g$ について，$gf\simeq\id_X$ から $g_*f_*=\beta_h$（$\pi_1(X,x_0)\to\pi_1(X,gf(x_0))$）は同型なので，$g_*\colon\pi_1(Y,f(x_0))\to\pi_1(X,gf(x_0))$ は全射．$fg\simeq\id_Y$ から $f_*g_*\colon\pi_1(Y,f(x_0))\to\pi_1(Y,fgf(x_0))$ も同型なので，同じ $g_*$ は単射．よって $g_*$ は同型で，$f_*=g_*^{-1}\beta_h$ も同型である．
+\end{proof}
+
+道で結べる点は同値関係を定め，その同値類を\textbf{弧状連結成分}という．弧状連結な空間の基本群は（(2) により同型を除いて）基点によらないので $\pi_1(X)$ と書く．$\pi_1(X)=1$ となる弧状連結空間を\textbf{単連結}という．凸集合は単連結である（命題~\ref{prop:20-homotopy-equiv}(2) と (3)）．
+
+\subsection{自由積と Seifert--van Kampen の定理}
+
+\begin{definition}[自由積]
+群の族 $(G_\alpha)_{\alpha\in A}$（添字の異なる群は共通部分をもたないとみなす）について，\textbf{語}とは有限列 $(g_1,\dots,g_m)$（$g_i\in\bigsqcup_\alpha G_\alpha$）をいい，各 $g_i$ が単位元でなく，隣り合う $g_i,g_{i+1}$ が異なる群に属するとき\textbf{既約}という（空の語も既約）．既約な語の集合を $W$ とする．
+\end{definition}
+
+\begin{theorem}[自由積の存在]\label{thm:20-free-product}
+$W$ には，語の連接と簡約で定まる群構造が存在する．この群 $*_\alpha G_\alpha$（\textbf{自由積}）と包含 $\iota_\alpha\colon G_\alpha\to*_\alpha G_\alpha$ は群の圏における余積である：準同型の族 $\varphi_\alpha\colon G_\alpha\to H$ に対し，$\varphi\circ\iota_\alpha=\varphi_\alpha$ となる準同型 $\varphi$ がただ一つ存在する．
+\end{theorem}
+\begin{proof}
+（van der Waerden の方法）$g\in G_\alpha$ に対し，置換 $L_g\colon W\to W$ を次で定める：$g=e$ ならば $L_e=\id$．$g\ne e$ のとき，$w=(g_1,\dots,g_m)$ について，$g_1\notin G_\alpha$（または $w$ が空）ならば $L_gw=(g,g_1,\dots,g_m)$；$g_1\in G_\alpha$ かつ $gg_1\ne e$ ならば $L_gw=(gg_1,g_2,\dots,g_m)$；$gg_1=e$ ならば $L_gw=(g_2,\dots,g_m)$．いずれも既約である．場合分けにより $L_gL_h=L_{gh}$（$g,h\in G_\alpha$）が確かめられる（$w$ の先頭が $G_\alpha$ に属するか否かで分け，$G_\alpha$ の結合律を用いる）．特に $L_gL_{g^{-1}}=\id$ で $L_g$ は全単射，$g\mapsto L_g$ は準同型 $G_\alpha\to\mathrm{Sym}(W)$ である．
+$L_g$（$g\in\bigsqcup G_\alpha$）の生成する $\mathrm{Sym}(W)$ の部分群を $P$ とし，$\Phi\colon W\to P$, $(g_1,\dots,g_m)\mapsto L_{g_1}\cdots L_{g_m}$ とおく．$\Phi(w)$ を空の語に施すと $w$ が得られる（右から順に施せば，既約性から毎回先頭に付け加わる）ので $\Phi$ は単射．$P$ の元は $L_{h_1}\cdots L_{h_k}$ と書け，$L_gL_h=L_{gh}$（同じ群）と $L_e=\id$ を用いて隣り合う同じ群の因子をまとめれば既約な語の像になるので $\Phi$ は全射．$\Phi$ で群構造を $W$ に移したものが自由積であり，積は連接して簡約したものである．
+余積の性質：$\varphi(g_1,\dots,g_m)=\varphi_{\alpha_1}(g_1)\cdots\varphi_{\alpha_m}(g_m)$ と定めると，$\Phi$ を通して $L_{g}\mapsto\varphi_\alpha(g)$ が $P$ 上で well-defined であることを示せばよいが，$W$ 上の積が連接と簡約で与えられ，簡約の各段階（同じ群の隣接元の積，単位元の除去）が $\varphi$ の値を変えないので，$\varphi$ は準同型．$*G_\alpha$ は $\iota_\alpha(G_\alpha)$ で生成されるので一意．
+\end{proof}
+
+群 $G$ の部分集合 $R$ について，$R$ を含む最小の正規部分群を $R$ の\textbf{正規閉包}という．自由積 $\Z*\cdots*\Z$（$n$ 個）を\textbf{階数 $n$ の自由群} $F_n$ と書く．
+
+\begin{theorem}[Seifert--van Kampen]\label{thm:20-van-kampen}
+$X=\bigcup_\alpha A_\alpha$ を開集合 $A_\alpha$ の和とし，各 $A_\alpha$ は弧状連結で基点 $x_0$ を含むとする．包含 $A_\alpha\to X$ の誘導する準同型を $j_\alpha$，$A_\alpha\cap A_\beta\to A_\alpha$ の誘導するものを $i_{\alpha\beta}\colon\pi_1(A_\alpha\cap A_\beta)\to\pi_1(A_\alpha)$ とし，$\Phi\colon*_\alpha\pi_1(A_\alpha)\to\pi_1(X)$ を $j_\alpha$ から定まる準同型とする．
+(1) 各 $A_\alpha\cap A_\beta$ が弧状連結ならば $\Phi$ は全射である．
+(2) さらに各 $A_\alpha\cap A_\beta\cap A_\gamma$ が弧状連結ならば，$\ker\Phi$ は $i_{\alpha\beta}(\omega)i_{\beta\alpha}(\omega)^{-1}$（$\omega\in\pi_1(A_\alpha\cap A_\beta)$）の形の元の正規閉包 $N$ に等しい．したがって $\pi_1(X)\cong*_\alpha\pi_1(A_\alpha)/N$．
+\end{theorem}
+\begin{proof}
+(1) $f$ を $x_0$ での閉道とする．$\{f^{-1}(A_\alpha)\}$ はコンパクト距離空間 $I$ の開被覆なので，Lebesgue 数（ch03 補題~\ref{lem:03-lebesgue-number}）により分点 $0=s_0<s_1<\dots<s_m=1$ で各 $f([s_{i-1},s_i])$ がある $A_{\alpha_i}$ に含まれるものがとれる．$f(s_i)\in A_{\alpha_i}\cap A_{\alpha_{i+1}}$ であり，この共通部分は弧状連結なので，その中で $x_0$ から $f(s_i)$ への道 $g_i$ をとる（$g_0,g_m$ は定値道）．$f_i=f|_{[s_{i-1},s_i]}$（$I$ に再径数化）とすると
+\[
+[f]=[(g_0f_1\bar g_1)(g_1f_2\bar g_2)\cdots(g_{m-1}f_m\bar g_m)]
+\]
+で，各因子は $A_{\alpha_i}$ 内の閉道なので $[f]\in\operatorname{Im}\Phi$．
+(2) $N\subset\ker\Phi$ は明らか（$A_\alpha\cap A_\beta$ の閉道 $\omega$ は $X$ で同じ元を表す）．逆を示す．$x_0$ での閉道 $f_i$ が $A_{\alpha_i}$ に含まれ $f\sim f_1\cdots f_k$ となるとき，形式的な積 $[f_1]_{\alpha_1}\cdots[f_k]_{\alpha_k}$（$[f_i]_{\alpha_i}\in\pi_1(A_{\alpha_i})$）を $[f]$ の\textbf{分解}といい，その $Q\defeq*_\alpha\pi_1(A_\alpha)/N$ での像を分解の\textbf{値}という．次の二つの操作は値を変えない：(a) 隣り合う二項 $[f_i]_\alpha[f_{i+1}]_\alpha$ を $[f_i\cdot f_{i+1}]_\alpha$ にまとめる（またはその逆），(b) $f_i$ が $A_\alpha\cap A_\beta$ に含まれるとき $[f_i]_\alpha$ を $[f_i]_\beta$ に替える（$N$ の定義）．$\ker\Phi$ の元は定値道とホモトピックな閉道の分解なので，\emph{同じ $[f]$ の二つの分解は同じ値をもつ}ことを示せば，その値は自明な分解（空の積）の値 $1$ に等しく，$\ker\Phi\subset N$ となる．
+$f_1\cdots f_k$ と $f'_1\cdots f'_l$ を $[f]$ の二つの分解とし，$F\colon I\times I\to X$ を $f_1\cdots f_k\sim f'_1\cdots f'_l$ のホモトピーとする（下辺が前者，上辺が後者，左右の辺は $x_0$ に移る）．Lebesgue 数により $I\times I$ を，各小矩形 $R$ がある $F^{-1}(A_\alpha)$ に含まれる矩形に分割する．下辺の分割は $f_i$ の分点を，上辺の分割は $f'_j$ の分点を含むようにし，さらに隣り合う行の縦の分点をわずかにずらして，各頂点が高々三つの矩形に属するようにする（各矩形は，わずかに大きな矩形がある $F^{-1}(A_\alpha)$ に含まれるようにとっておけば，ずらしても条件は保たれる）．各矩形 $R$ に，$F(R)\subset A_{\alpha_R}$ となる添字 $\alpha_R$ を一つ選ぶ．
+各頂点 $v$ について，$x_0$ から $F(v)$ への道 $g_v$ を，次の開集合たちの共通部分の中にとる：$v$ を含む矩形 $R$ に対応する $A_{\alpha_R}$；$v$ が下辺の $f_i$ の部分（端点を除く）にあればさらに $A_{\alpha_i}$，上辺の $f'_j$ の部分にあれば $A_{\alpha'_j}$．どの場合も高々三つの開集合の共通部分なので弧状連結であり，$x_0$ と $F(v)$ を含む．$F(v)=x_0$ のとき（左右の辺の頂点と，分解の分点）は $g_v$ を定値道とする．
+$I\times I$ の左下の角から右上の角に至る，矩形の辺からなる単調な折れ線 $\gamma$ に対し，各辺 $e$（頂点 $u$ から $v$）に閉道 $\ell_e=g_u\cdot F|_e\cdot\bar g_v$ を対応させる．$\ell_e$ は $e$ を辺にもつどの矩形 $R$ の $A_{\alpha_R}$ にも含まれ，(b) によりどれを選んでも値は同じである．こうして $F\circ\gamma$ の分解 $\prod_e[\ell_e]$ が得られ，その値を $v(\gamma)$ とする．$\gamma$ を一つの矩形 $R$ の左辺と上辺を通る部分から下辺と右辺を通る部分へ（またはその逆へ）押すと，対応する二辺ずつの閉道の積は $A_{\alpha_R}$ の中で端点を止めてホモトピック（矩形 $R$ は凸で，$F(R)\subset A_{\alpha_R}$）なので，(a) により $v(\gamma)$ は変わらない．左辺と上辺からなる折れ線から始めて矩形を一つずつ越えれば，下辺と右辺からなる折れ線に至る．
+左右の辺の $\ell_e$ は定値道である．下辺のうち $f_i$ の部分の辺 $e$ については $\ell_e\subset A_{\alpha_i}$ なので (b) で $[\ell_e]_{\alpha_i}$ とみなし，(a) でまとめると，両端の $g$ が定値道であることから $[f_i]_{\alpha_i}$ を得る．よって下辺と右辺の折れ線の値は与えられた分解 $f_1\cdots f_k$ の値に，同様に左辺と上辺の折れ線の値は $f'_1\cdots f'_l$ の値に等しい．
+\end{proof}
+
+\begin{corollary}\label{cor:20-vk-simple}
+(1) $X=A\cup B$（$A,B$ 開，弧状連結，$A\cap B$ 弧状連結で単連結）ならば $\pi_1(X)\cong\pi_1(A)*\pi_1(B)$．
+(2) $A,B$ が単連結で $A\cap B$ が弧状連結ならば $X$ は単連結．特に $n\ge2$ のとき $S^n$ は単連結である．
+\end{corollary}
+\begin{proof}
+(1) $N$ は自明．(2) $S^n$ は北極・南極を除いた二つの開集合の和で，各々 $\R^n$ と同相（立体射影）で単連結，共通部分 $S^n\setminus\{\pm e\}\cong\R^n\setminus\{0\}$ は $n\ge2$ で弧状連結．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:20-1} の演習}
+
+\begin{exercise}\label{ex:20-s1-sn}
+$n\ge2$ について $\pi_1(S^n)=1$ を van Kampen の定理から導け．
+\end{exercise}
+\begin{solution}
+$U=S^n\setminus\{N\}$, $V=S^n\setminus\{S\}$ はともに $\R^n$ と同相で単連結，$U\cap V\cong\R^n\setminus\{0\}\simeq S^{n-1}$ は $n\ge2$ で弧状連結．系~\ref{cor:20-vk-simple} により $\pi_1(S^n)$ は $\pi_1(U)*\pi_1(V)=1$ の商．
+\end{solution}

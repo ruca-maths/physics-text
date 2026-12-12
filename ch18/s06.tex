@@ -1,0 +1,56 @@
+\section{de Rham コホモロジー}\label{sec:18-6}
+
+\begin{definition}
+$d\omega=0$ となる $\omega$ を\textbf{閉形式}，$\omega=d\eta$ となる $\omega$ を\textbf{完全形式}という．
+\[
+H^k_{\mathrm{dR}}(M)\defeq\frac{Z^k(M)}{B^k(M)},\qquad Z^k=\{\omega\in\Omega^k(M)\st d\omega=0\},\quad B^k=\{d\eta\st\eta\in\Omega^{k-1}(M)\}
+\]
+を \textbf{de Rham コホモロジー}という（$d^2=0$ により $B^k\subset Z^k$）．滑らかな写像 $F$ は $F^*\colon H^k(N)\to H^k(M)$ を誘導し（$F^*d=dF^*$），$H^\bullet$ は反変関手をなす．楔積は $H^\bullet(M)$ に次数付き可換環の構造を与える．
+\end{definition}
+
+\begin{theorem}[ホモトピー不変性]\label{thm:18-homotopy}滑らかな写像 $H\colon M\times\R\to N$ について $F_t=H(\cdot,t)$ とおくと，$F_1^*=F_0^*\colon H^k(N)\to H^k(M)$．
+\end{theorem}
+\begin{proof}
+$i_t\colon M\to M\times\R$, $i_t(x)=(x,t)$ とし，$K\omega=\int_0^1i_t^*(\iota_{\partial_t}\omega)\dd t$ とおく．$i_t=\phi_t\circ i_0$（$\phi_t$ は $\partial_t$ の流れ）なので $\frac{\dd}{\dd t}i_t^*\omega=i_t^*\mathcal L_{\partial_t}\omega=i_t^*(d\iota_{\partial_t}\omega+\iota_{\partial_t}d\omega)$（Cartan の公式）．$t$ について $0$ から $1$ まで積分し，$d$ と $i_t^*$ と積分が可換であることを用いると $i_1^*\omega-i_0^*\omega=dK\omega+Kd\omega$．$\omega=H^*\theta$（$d\theta=0$）に適用すれば $F_1^*\theta-F_0^*\theta=d(KH^*\theta)$．
+\end{proof}
+
+\begin{corollary}[Poincaré の補題]\label{cor:18-poincare}$U\subset\R^n$ が星形ならば $H^k_{\mathrm{dR}}(U)=0$（$k\ge1$），$H^0_{\mathrm{dR}}(U)=\R$．すなわち星形領域上の閉形式は完全である．
+\end{corollary}
+\begin{proof}
+$H(x,t)=tx$（中心を原点とする）は恒等写像と定値写像を結ぶ．定値写像の引き戻しは $k\ge1$ の形式を $0$ にする．$H^0$ は局所定数関数の空間．
+\end{proof}
+
+\begin{lemma}[コホモロジー長完全系列]\label{lem:18-long-exact}コチェイン複体（$d^2=0$ を満たす次数付きベクトル空間）とコチェイン写像の短完全列 $0\to A^\bullet\xrightarrow{i}B^\bullet\xrightarrow{j}C^\bullet\to0$ は，長完全列
+$\cdots\to H^k(A)\xrightarrow{i_*}H^k(B)\xrightarrow{j_*}H^k(C)\xrightarrow{\delta}H^{k+1}(A)\to\cdots$
+を誘導する．ここで $\delta[c]=[a]$，$c=j(b)$, $db=i(a)$．
+\end{lemma}
+\begin{proof}
+$\delta$ の well-definedness：$c$ が閉で $c=j(b)$ ならば $j(db)=dc=0$ なので $db=i(a)$ となる $a$ が一意にあり，$i(da)=ddb=0$ から $da=0$．$b$ の取り替え $b+i(a')$ は $a$ を $a+da'$ に変え，$c$ を $c+dc'$ に替えると $b$ は $b+db'$ に（$c'=j(b')$）取り替わり $a$ は変わらない．
+$H^k(C)$ での完全性：$\delta[c]=0$ ならば $a=da'$，$b-i(a')$ は閉で $j(b-i(a'))=c$．逆に $c=j(b)$, $db=0$ ならば $a=0$．
+$H^{k+1}(A)$ での完全性：$i_*\delta[c]=[db]=0$．逆に $i(a)=db$ ならば $c=j(b)$ は閉で $\delta[c]=[a]$．
+$H^k(B)$ での完全性：$j_*i_*=0$．$j(b)=dc'$, $db=0$ ならば $c'=j(b')$ として $j(b-db')=0$, $b-db'=i(a)$ で $a$ は閉（$i$ 単射）．
+\end{proof}
+
+\begin{theorem}[Mayer--Vietoris]\label{thm:18-mayer-vietoris}$M=U\cup V$（開集合）について長完全列
+$\cdots\to H^k(M)\to H^k(U)\oplus H^k(V)\to H^k(U\cap V)\xrightarrow{\delta}H^{k+1}(M)\to\cdots$
+が存在する．写像は $\omega\mapsto(\omega|_U,\omega|_V)$, $(\alpha,\beta)\mapsto\beta|_{U\cap V}-\alpha|_{U\cap V}$．
+\end{theorem}
+\begin{proof}
+$0\to\Omega^\bullet(M)\to\Omega^\bullet(U)\oplus\Omega^\bullet(V)\to\Omega^\bullet(U\cap V)\to0$ が完全であることを示せば補題~\ref{lem:18-long-exact} から従う．左と中央の完全性は，$U,V$ 上の形式が共通部分で一致すれば $M$ 上の形式に貼り合わさることから．右の全射性：$\{U,V\}$ に従属する 1 の分割 $\psi_U,\psi_V$ について，$\gamma\in\Omega(U\cap V)$ に対し $(-\psi_V\gamma,\psi_U\gamma)$（$\psi_V\gamma$ は $U$ 上の形式として $0$ で延長できる：その台は $U\cap V$ の中で $U$ において閉）が $\gamma$ に写る．
+\end{proof}
+
+\begin{example}\label{ex:18-spheres}
+$H^k_{\mathrm{dR}}(S^n)=\R$（$k=0,n$），$0$（それ以外），$n\ge1$．$H^1_{\mathrm{dR}}(\R^2\setminus\{0\})\cong\R$ は閉形式 $d\theta=\frac{x\,dy-y\,dx}{x^2+y^2}$ で生成され，$\int_{S^1}d\theta=2\pi\ne0$ なので $d\theta$ は完全でない（「角度関数 $\theta$」は大域的に存在しない）．\end{example}
+\begin{proof}
+$U=S^n\setminus\{\text{北極}\}$, $V=S^n\setminus\{\text{南極}\}$ はともに $\R^n$ と微分同相（Poincaré の補題），$U\cap V\cong S^{n-1}\times\R$ は $S^{n-1}$ へのホモトピー同値（定理~\ref{thm:18-homotopy}）．$n=1$ では $U\cap V$ は 2 点のホモトピー型で，Mayer--Vietoris から $H^1(S^1)\cong\R^2/\R=\R$．$n\ge2$ では $H^{k+1}(S^n)\cong H^k(S^{n-1})$（$k\ge1$）と $H^1(S^n)=0$ から帰納法．$\int_{S^n}$ が $H^n(S^n)$ 上の非零の汎関数を与える（Stokes の定理により完全形式の積分は $0$）．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:18-6} の演習}
+
+\begin{exercise}\label{ex:18-s6-S1}
+$S^1$ 上の $1$ 形式 $\omega$ が完全 $\Leftrightarrow$ $\int_{S^1}\omega=0$ を示し，$H^1_{\mathrm{dR}}(S^1)\cong\R$ を直接確かめよ．
+\end{exercise}
+\begin{solution}
+$\omega=f(\theta)d\theta$（$f$ は $2\pi$ 周期）．$\int f=0$ ならば $F(\theta)=\int_0^\theta f$ は周期的で $dF=\omega$．逆は Stokes（$\partial S^1=\emptyset$）．よって $\omega\mapsto\int\omega$ は $H^1\to\R$ の同型．
+\end{solution}

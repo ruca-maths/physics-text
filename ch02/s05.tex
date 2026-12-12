@@ -1,0 +1,106 @@
+\section{一般固有空間と Jordan 標準形}\label{sec:02-5}
+
+対角化できない作用素（例~\ref{ex:02-eigen-examples}(2)）にも，「できるだけ対角に近い」標準的な表現行列がある．本節では $\K=\C$ とする．
+
+\begin{definition}[一般固有空間・冪零作用素]
+$\lambda\in\C$ について
+\[
+G(\lambda,T)\defeq\ker(T-\lambda)^{\dim V}=\{v\in V\st\exists k\in\N\ (T-\lambda)^kv=0\}
+\]
+を\textbf{一般固有空間}という（等号は次の補題による）．$N\in\End(V)$ が\textbf{冪零}であるとは $\exists k\ (N^k=0)$ が成り立つことをいう．
+\end{definition}
+
+\begin{lemma}[核の増大列]\label{lem:02-kernel-chain}
+$N\in\End(V)$, $n=\dim V$ とする．
+\begin{enumerate}
+\item $\{0\}=\ker N^0\subset\ker N^1\subset\ker N^2\subset\cdots$ であり，ある $k$ で $\ker N^k=\ker N^{k+1}$ となれば以後一定である．
+\item $\ker N^n=\ker N^{n+j}$（$j\ge0$）．
+\item $V=\ker N^n\oplus\im N^n$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\ker N^k=\ker N^{k+1}$ とし $N^{k+2}v=0$ ならば $Nv\in\ker N^{k+1}=\ker N^k$ で $N^{k+1}v=0$．帰納法．
+(2) 真の増加ごとに次元が $1$ 以上増えるので，真の増加は高々 $n$ 回．
+(3) $v\in\ker N^n\cap\im N^n$, $v=N^nu$ ならば $N^{2n}u=0$ で $u\in\ker N^{2n}=\ker N^n$，$v=0$．次元定理で和は $V$．
+\end{proof}
+
+\begin{theorem}[一般固有空間分解]\label{thm:02-gen-eigen}
+$\lambda_1,\dots,\lambda_m$ を $T\in\End(V)$ の相異なる固有値とすると
+\[
+V=G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T)
+\]
+であり，各 $G(\lambda_j,T)$ は $T$ 不変，$(T-\lambda_j)|_{G(\lambda_j,T)}$ は冪零，$\dim G(\lambda_j,T)$ は $\lambda_j$ の代数的重複度に等しい．
+\end{theorem}
+\begin{proof}
+Cayley--Hamilton の定理と $\chi_T=\prod_j(z-\lambda_j)^{d_j}$ に核の分解定理（定理~\ref{thm:02-kernel-decomp}）を適用すると $V=\bigoplus_j\ker(T-\lambda_j)^{d_j}$．$\ker(T-\lambda_j)^{d_j}\subset G(\lambda_j,T)$ であり，逆に $v\in G(\lambda_j,T)$ を分解 $v=\sum_kv_k$ すると，$k\ne j$ について $\ker(T-\lambda_k)^{d_k}$ 上で $T-\lambda_j$ は可逆（そこでの固有値は $\lambda_k$ のみ）なので，$(T-\lambda_j)^nv=0$ から $v_k=0$．よって等号．次元：各 $G(\lambda_j,T)$ の上三角基底をつなげると $V$ の上三角基底になり，$G(\lambda_j,T)$ 上の対角成分はすべて $\lambda_j$（$T|_{G}$ の固有値は $\lambda_j$ のみ）なので，その個数が代数的重複度である．
+\end{proof}
+
+\begin{definition}[Jordan ブロック]
+$k\ge1$, $\lambda\in\C$ について
+\[
+J_k(\lambda)\defeq\begin{pmatrix}\lambda&1&&\\&\lambda&\ddots&\\&&\ddots&1\\&&&\lambda\end{pmatrix}\in M_k(\C)\qquad\bigl(J_k(\lambda)e_1=\lambda e_1,\ J_k(\lambda)e_j=\lambda e_j+e_{j-1}\bigr)
+\]
+を \textbf{Jordan ブロック}という．Jordan ブロックの直和（ブロック対角行列）を \textbf{Jordan 行列}という．
+\end{definition}
+
+\begin{theorem}[Jordan 標準形]\label{thm:02-jordan}
+任意の $T\in\End(V)$（$\K=\C$）について，表現行列が Jordan 行列
+\[
+J=J_{k_1}(\mu_1)\oplus\cdots\oplus J_{k_r}(\mu_r)
+\]
+となる基底（\textbf{Jordan 基底}）が存在する．各 $\lambda\in\sigma(T)$ と $k\ge1$ について
+\[
+\#\{i\st\mu_i=\lambda,\ k_i\ge k\}=\dim\ker(T-\lambda)^k-\dim\ker(T-\lambda)^{k-1}
+\]
+であり，したがって $J$ はブロックの並べ替えを除いて $T$ から一意に定まる．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:02-gen-eigen} により各 $G(\lambda,T)$ 上で考えればよく，冪零作用素 $N$ について「表現行列が $J_k(0)$ の直和になる基底」の存在を示せば十分である．$N$ についての主張を $\dim V$ の帰納法で示す．$\dim V=0$ は自明．
+$N$ は冪零なので単射でなく $\dim\im N<\dim V$．$\im N$ は $N$ 不変なので，帰納法の仮定により $\im N$ の基底で，各鎖が
+\[
+N^{m_j}u_j,\ \dots,\ Nu_j,\ u_j\qquad(N^{m_j+1}u_j=0,\ j=1,\dots,r)
+\]
+の形のものがある．$u_j\in\im N$ なので $u_j=Nw_j$ となる $w_j$ をとる．$\ker N\cap\im N$ は $N^{m_1}u_1,\dots,N^{m_r}u_r$ で張られる（$\im N$ の鎖の基底に $N$ を作用させると各鎖の末尾 $N^{m_j}u_j$ だけが消え，残りは一次独立）ので，$\ker N$ の基底をこれらに $z_1,\dots,z_s$ を加えて延長する．
+\emph{主張：$\{N^iw_j\st0\le i\le m_j+1\}\cup\{z_l\}$ は $V$ の基底である.} 個数は $\dim\im N+r+s=\dim\im N+\dim\ker N=\dim V$（$\dim(\ker N\cap\im N)=r$ と次元定理）．一次独立性：一次結合 $=0$ に $N$ を作用させると $\{N^iu_j\}$ の一次結合 $=0$（$z_l$ と $N^{m_j+1}w_j$ は消える）となり，$\im N$ の基底の一次独立性から $N^{m_j+1}w_j$ と $z_l$ 以外の係数が $0$．残る $\sum a_jN^{m_j}u_j+\sum b_lz_l=0$ は $\ker N$ の基底の一次結合なので全係数 $0$．
+この基底について $N$ はサイズ $m_j+2$ の鎖 $r$ 個とサイズ $1$ の鎖 $s$ 個の Jordan ブロック $J(0)$ の直和で表される（各鎖 $N^{m_j+1}w_j,\dots,w_j$ をこの順に並べる）．
+\emph{ブロック数の公式.} $(J_k(\lambda)-\lambda)^i=J_k(0)^i$ の核の次元は $\min\{i,k\}$ であり，$\lambda'\ne\lambda$ のブロックでは $(J_k(\lambda')-\lambda)^i$ は可逆．よって $\dim\ker(T-\lambda)^k=\sum_{i:\mu_i=\lambda}\min\{k,k_i\}$ で，差をとると主張を得る．右辺は $T$ だけで決まるので一意性が従う．
+\end{proof}
+
+\begin{corollary}[相似の判定]\label{cor:02-similar}
+$A,B\in M_n(\C)$ が相似 $\Leftrightarrow$ Jordan 標準形が（ブロックの並べ替えを除いて）一致する $\Leftrightarrow$ すべての $\lambda\in\C$, $k\ge1$ について $\rank(A-\lambda)^k=\rank(B-\lambda)^k$．
+\end{corollary}
+\begin{proof}
+相似ならば $(A-\lambda)^k$ と $(B-\lambda)^k$ も相似で階数が等しい．階数が等しければ定理の公式により Jordan 標準形が一致し，両者は同じ Jordan 行列に相似．
+\end{proof}
+
+\begin{corollary}[Jordan 分解]\label{cor:02-jordan-chevalley}
+$T\in\End(V)$ は，対角化可能な $S$ と冪零な $N$ で $SN=NS$ を満たすものの和 $T=S+N$ にただ一通りに書ける．さらに $S,N$ は $T$ の多項式である．
+\end{corollary}
+\begin{proof}
+\emph{存在.} $S$ を各 $G(\lambda,T)$ 上で $\lambda$ 倍とし，$N=T-S$ とする．$G(\lambda,T)$ 上で $N=T-\lambda$ は冪零で $S$ と可換．$\chi_T=\prod(z-\lambda_j)^{d_j}$ について，中国剰余定理（命題~\ref{prop:02-polynomial}(3) を繰り返し用いる）により $p\equiv\lambda_j\pmod{(z-\lambda_j)^{d_j}}$ となる多項式 $p$ があり，$p(T)=S$．
+\emph{一意性.} $T=S'+N'$ も条件を満たすとする．$S',N'$ は $T$ と可換なので $S,N$（$T$ の多項式）とも可換．$S-S'=N'-N$ の左辺は可換な対角化可能作用素の差で対角化可能（定理~\ref{thm:02-commuting}(3)），右辺は可換な冪零作用素の差で冪零（二項展開）．対角化可能かつ冪零な作用素は $0$．
+\end{proof}
+
+\begin{example}
+$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$ は $\chi_A=(z-2)^3$ で，$A-2=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ は階数 $1$，$(A-2)^2=0$．よってサイズ $\ge1$ のブロックは $3-1=2$ 個，サイズ $\ge2$ のブロックは $1$ 個で，Jordan 標準形は $J_2(2)\oplus J_1(2)$．
+\end{example}
+
+\begin{remark}[Jordan 標準形の不安定性]
+Jordan 標準形は行列の成分に対して連続でない：$\begin{pmatrix}0&1\\\varepsilon&0\end{pmatrix}$ は $\varepsilon\ne0$ で固有値 $\pm\sqrt\varepsilon$ をもち対角化可能だが，$\varepsilon=0$ で $J_2(0)$ になる．固有値の摂動は $\varepsilon$ ではなく $\sqrt\varepsilon$ の大きさをもつ．数値計算や物理の摂動論（縮退した準位）ではこの現象に注意が必要である．
+\end{remark}
+
+\subsection*{\S\ref{sec:02-5} の演習}
+
+\begin{exercise}\label{ex:02-s5-jordan-power}
+$J_k(\lambda)^m=\sum_{j=0}^{k-1}\binom mj\lambda^{m-j}J_k(0)^j$ を示し，$|\lambda|<1$ ならば $J_k(\lambda)^m\to0$（成分ごと）であることを示せ．
+\end{exercise}
+\begin{solution}
+$\lambda I$ と $J_k(0)$ は可換で $J_k(0)^k=0$ なので二項展開．$\binom mj|\lambda|^{m-j}\le m^j|\lambda|^{m-j}\to0$（ch01 命題~\ref{prop:01-important-limits}(4)）．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s5-nilpotent}
+$N\in M_n(\C)$ が冪零 $\Leftrightarrow$ $\sigma(N)=\{0\}$ $\Leftrightarrow$ $N^n=0$ を示せ．
+\end{exercise}
+\begin{solution}
+冪零で $Nv=\lambda v$ ならば $\lambda^kv=0$ で $\lambda=0$．$\sigma(N)=\{0\}$ ならば $\chi_N=z^n$ で Cayley--Hamilton．
+\end{solution}

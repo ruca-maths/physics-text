@@ -1,0 +1,127 @@
+\section{曲率テンソルと Bianchi 恒等式}\label{sec:25-4}
+
+\subsection{Riemann 曲率テンソル}
+
+\begin{definition}[曲率]\label{def:25-curvature}
+\[
+R(X,Y)Z\defeq\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z
+\]
+を \textbf{Riemann 曲率テンソル}という．$R(X,Y,Z,W)\defeq g(R(X,Y)Z,W)$ とも書く．成分は $R(\partial_k,\partial_l)\partial_j=R^i{}_{jkl}\partial_i$，$R_{ijkl}=g_{im}R^m{}_{jkl}$（$=R(\partial_k,\partial_l,\partial_j,\partial_i)$）．
+\end{definition}
+
+\begin{proposition}\label{prop:25-curvature-tensor}
+$R$ は $X,Y,Z$ について $C^\infty$-線形，したがって $(1,3)$ 型テンソル場であり，座標で
+\[
+R^i{}_{jkl}=\partial_k\Gamma^i_{lj}-\partial_l\Gamma^i_{kj}+\Gamma^i_{km}\Gamma^m_{lj}-\Gamma^i_{lm}\Gamma^m_{kj}.
+\]
+\end{proposition}
+\begin{proof}
+$R(fX,Y)Z=f\nabla_X\nabla_YZ-\nabla_Y(f\nabla_XZ)-\nabla_{f[X,Y]-(Yf)X}Z=fR(X,Y)Z-(Yf)\nabla_XZ+(Yf)\nabla_XZ$．反対称性から $Y$ についても．$R(X,Y)(fZ)$ を展開すると，$f$ の微分を含む項は $(XYf-YXf-[X,Y]f)Z+[(Yf)\nabla_XZ+(Xf)\nabla_YZ-(Xf)\nabla_YZ-(Yf)\nabla_XZ]=0$．成分は $\nabla_{\partial_k}\nabla_{\partial_l}\partial_j=\nabla_{\partial_k}(\Gamma^m_{lj}\partial_m)$ を展開して得る．
+\end{proof}
+
+\begin{theorem}[曲率の対称性]\label{thm:25-curvature-symmetries}
+\begin{enumerate}
+\item $R(X,Y)Z=-R(Y,X)Z$．
+\item $R(X,Y,Z,W)=-R(X,Y,W,Z)$．
+\item（第一 Bianchi 恒等式）$R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$．
+\item $R(X,Y,Z,W)=R(Z,W,X,Y)$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+テンソルの等式なので，括弧が $0$ のベクトル場（座標ベクトル場）について示せばよい．
+(1) 定義から．
+(2) 計量両立性から $XYg(Z,Z)=2Xg(\nabla_YZ,Z)=2g(\nabla_X\nabla_YZ,Z)+2g(\nabla_YZ,\nabla_XZ)$．$X,Y$ を入れ替えて引くと，$[X,Y]=0$ のとき左辺は $0$ で $g(R(X,Y)Z,Z)=0$．$Z$ を $Z+W$ にして極化．
+(3) $[X,Y]=0$ 等のとき，捩れがないので $\nabla_YZ=\nabla_ZY$ 等であり，
+$R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=\nabla_X(\nabla_YZ-\nabla_ZY)+\nabla_Y(\nabla_ZX-\nabla_XZ)+\nabla_Z(\nabla_XY-\nabla_YX)=0$．
+(4) (1)(2)(3) から代数的に従う．$B(X,Y,Z;W)\defeq R(X,Y,Z,W)+R(Y,Z,X,W)+R(Z,X,Y,W)=0$ を，$B(X,Y,Z;W)$, $B(Y,Z,W;X)$, $B(Z,W,X;Y)$, $B(W,X,Y;Z)$ の 4 通りについて書いて加える．(1)(2) を用いると，12 項のうち $R(X,Y,Z,W)$ と $R(X,Y,W,Z)$，$R(Y,Z,X,W)$ と $R(Y,Z,W,X)$，$R(Z,W,Y,X)$ と $R(Z,W,X,Y)$，$R(W,X,Z,Y)$ と $R(W,X,Y,Z)$ がそれぞれ打ち消し合い，$R(Z,X,Y,W)=R(X,Z,W,Y)$ と $R(W,Y,Z,X)=R(Y,W,X,Z)$ がそれぞれ 2 回現れるので
+\[
+2R(Z,X,Y,W)+2R(W,Y,Z,X)=0,\quad\text{すなわち}\quad R(Z,X,Y,W)=R(Y,W,Z,X).
+\]
+文字を付け替えれば (4) を得る．
+\end{proof}
+
+\begin{definition}[Ricci 曲率・スカラー曲率・断面曲率]\label{def:25-ricci}
+\[
+\operatorname{Ric}(Y,Z)\defeq\tr\bigl(X\mapsto R(X,Y)Z\bigr),\qquad R_{jl}=R^i{}_{jil},\qquad\mathrm{Scal}\defeq g^{jl}R_{jl}.
+\]
+Ricci テンソルは対称である（定理~\ref{thm:25-curvature-symmetries}(4) から $R_{jl}=g^{ik}R_{kjil}=g^{ik}R_{iljk}=R_{lj}$）．非退化な 2 次元部分空間 $\Pi=\spn\{X,Y\}\subset T_pM$（$Q(X,Y)\defeq g(X,X)g(Y,Y)-g(X,Y)^2\ne0$）について
+\[
+K(\Pi)\defeq\frac{R(X,Y,Y,X)}{Q(X,Y)}
+\]
+を\textbf{断面曲率}という（基底の取り方によらない）．
+\end{definition}
+
+\begin{proposition}[定曲率]\label{prop:25-constant-curvature}
+すべての非退化な平面で $K(\Pi)=k$（定数）であることと
+\[
+R(X,Y)Z=k\bigl(g(Y,Z)X-g(X,Z)Y\bigr)
+\]
+は同値である．このとき $\operatorname{Ric}=(n-1)k\,g$, $\mathrm{Scal}=n(n-1)k$．
+\end{proposition}
+\begin{proof}
+$R_k(X,Y,Z,W)\defeq k(g(Y,Z)g(X,W)-g(X,Z)g(Y,W))$ は定理~\ref{thm:25-curvature-symmetries} の対称性をもち，$R_k(X,Y,Y,X)=kQ(X,Y)$．$D=R-R_k$ は同じ対称性をもち，仮定から非退化な $\{X,Y\}$ について $D(X,Y,Y,X)=0$；非退化な組は稠密（$Q\ne0$ は開稠密）なので連続性により全ての $X,Y$ で $D(X,Y,Y,X)=0$．このような曲率型テンソルは $0$ である：$D(X+Z,Y,Y,X+Z)=0$ を展開して $D(X,Y,Y,Z)=0$（(4) で 2 つの交差項が等しい），次に $Y\to Y+W$ として $D(X,Y,W,Z)+D(X,W,Y,Z)=0$，すなわち $D(X,Y,W,Z)$ は $Y,W$ について反対称．$X,Y$ についても反対称なので，第一 Bianchi 恒等式 $D(X,Y,W,Z)+D(Y,W,X,Z)+D(W,X,Y,Z)=0$ の第 2・3 項は第 1 項に等しく，$3D(X,Y,W,Z)=0$．縮約は直接計算．
+\end{proof}
+
+\subsection{2 変数の写像に沿った曲率と第二 Bianchi 恒等式}
+
+\begin{lemma}\label{lem:25-curvature-commutator}
+滑らかな $f\colon U\to M$（$U\subset\R^2$）に沿ったベクトル場 $V$ について
+\[
+\frac{D}{\partial s}\frac{D}{\partial t}V-\frac{D}{\partial t}\frac{D}{\partial s}V=R(\partial_sf,\partial_tf)V .
+\]
+\end{lemma}
+\begin{proof}
+座標で $V=V^j\partial_j$（$\partial_j$ は $f$ に沿った座標ベクトル場）と書くと，$\frac{D}{\partial t}V=(\partial_tV^j)\partial_j+V^j\nabla_{\partial_tf}\partial_j$ で，さらに $\frac{D}{\partial s}$ を施し $s,t$ を入れ替えて引くと，$V^j$ の 2 階微分は打ち消し，1 階微分の項も対称に打ち消し，残るのは $V^j\bigl(\frac{D}{\partial s}\nabla_{\partial_tf}\partial_j-\frac{D}{\partial t}\nabla_{\partial_sf}\partial_j\bigr)$．$\partial_tf=(\partial_tf^k)\partial_k$, $\partial_sf=(\partial_sf^l)\partial_l$ と書いて展開すると，$\partial_s\partial_tf^k$ の項は打ち消し，$(\partial_sf^l)(\partial_tf^k)\bigl(\nabla_{\partial_l}\nabla_{\partial_k}\partial_j-\nabla_{\partial_k}\nabla_{\partial_l}\partial_j\bigr)=R(\partial_sf,\partial_tf)\partial_j$ となる．
+\end{proof}
+
+\begin{theorem}[第二 Bianchi 恒等式]\label{thm:25-bianchi2}
+\[
+(\nabla_XR)(Y,Z)+(\nabla_YR)(Z,X)+(\nabla_ZR)(X,Y)=0,
+\]
+成分で $\nabla_mR^i{}_{jkl}+\nabla_kR^i{}_{jlm}+\nabla_lR^i{}_{jmk}=0$．
+\end{theorem}
+\begin{proof}
+点 $p$ を固定し，正規座標（命題~\ref{prop:25-normal-coords}）で計算する．$p$ で $\Gamma=0$ なので $p$ での共変微分は偏微分に等しく，命題~\ref{prop:25-curvature-tensor} の式で $\Gamma\Gamma$ の項は 1 階微分すると $p$ で $0$ になるので，$p$ で
+\[
+\nabla_mR^i{}_{jkl}=\partial_m\partial_k\Gamma^i_{lj}-\partial_m\partial_l\Gamma^i_{kj}.
+\]
+$(m,k,l)$ について巡回和をとると，偏微分の可換性により 6 項が打ち消し合う．$p$ は任意．
+\end{proof}
+
+\begin{corollary}[縮約 Bianchi 恒等式]\label{cor:25-contracted-bianchi}
+対称 $(0,2)$ テンソル $h$ の発散を $(\operatorname{div}h)_l\defeq\nabla^jh_{jl}$（$\nabla^j=g^{jk}\nabla_k$）とすると
+\[
+\nabla^jR_{jl}=\frac12\partial_l\mathrm{Scal},\qquad\text{すなわち}\qquad\operatorname{div}\Bigl(\operatorname{Ric}-\frac12\mathrm{Scal}\,g\Bigr)=0 .
+\]
+\end{corollary}
+\begin{proof}
+添字をすべて下げた $R_{ijkl}$ は，定理~\ref{thm:25-curvature-symmetries} により $R_{ijkl}=-R_{ijlk}=-R_{jikl}=R_{klij}$ を満たし，$R_{jl}=g^{ik}R_{ijkl}$ である．定理~\ref{thm:25-bianchi2} の添字を下げた式
+\[
+\nabla_mR_{ijkl}+\nabla_kR_{ijlm}+\nabla_lR_{ijmk}=0
+\]
+を $g^{ik}$ で縮約する（$\nabla g=0$ なので $\nabla$ と縮約は可換）．第 1 項は $\nabla_mR_{jl}$，第 3 項は $g^{ik}R_{ijmk}=-g^{ik}R_{ijkm}=-R_{jm}$ から $-\nabla_lR_{jm}$ で
+\[
+\nabla_mR_{jl}+\nabla^iR_{ijlm}-\nabla_lR_{jm}=0 .
+\]
+さらに $g^{jm}$ で縮約する．$R_{ijlm}=R_{jiml}$ なので $g^{jm}R_{ijlm}=g^{jm}R_{jiml}=R_{il}$．よって $\nabla^jR_{jl}+\nabla^iR_{il}-\partial_l\mathrm{Scal}=0$．
+\end{proof}
+
+\begin{remark}
+$G\defeq\operatorname{Ric}-\frac12\mathrm{Scal}\,g$ は \textbf{Einstein テンソル}である．Einstein 方程式 $G+\Lambda g=8\pi T$（ch42）において，縮約 Bianchi 恒等式はエネルギー運動量テンソルの保存 $\operatorname{div}T=0$ を\emph{幾何学的恒等式}として含意する．
+\end{remark}
+
+\subsection*{\S\ref{sec:25-4} の演習}
+
+\begin{exercise}\label{ex:25-s4-flat}
+$\R^n$ 上の定数係数の計量（Euclid, Minkowski）では $R=0$ であることを確かめよ．また 2 次元では $R(X,Y)Z=K\bigl(g(Y,Z)X-g(X,Z)Y\bigr)$（$K$ は Gauss 曲率，点に依存してよい）であり，$\mathrm{Scal}=2K$ であることを示せ．
+\end{exercise}
+\begin{solution}
+$\Gamma=0$ なので命題~\ref{prop:25-curvature-tensor} から $R=0$．2 次元では非退化な平面は $T_pM$ のみなので断面曲率は一つの値 $K(p)$ で，命題~\ref{prop:25-constant-curvature} の証明は各点ごとの代数的な議論なので点ごとに適用できる．$\mathrm{Scal}=n(n-1)K=2K$．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s4-ricci-flat-2d}
+2 次元・3 次元では $\operatorname{Ric}=0$ ならば $R=0$ であることを示せ（4 次元以上では Ricci 平坦でも曲がった時空——真空の重力場——がある）．
+\end{exercise}
+\begin{solution}
+2 次元は前問から．3 次元では正規直交基底 $e_1,e_2,e_3$ をとり，$K_{ab}$ を $\spn\{e_a,e_b\}$ の断面曲率とする．$\operatorname{Ric}(Y,Z)=\sum_a\epsilon_aR(e_a,Y,Z,e_a)$ と $R(e_a,e_i,e_i,e_a)=\epsilon_a\epsilon_iK_{ai}$ から $\operatorname{Ric}(e_i,e_i)=\epsilon_i\sum_{a\ne i}K_{ai}$．よって $K_{12}+K_{13}=K_{12}+K_{23}=K_{13}+K_{23}=0$ で全ての $K_{ab}=0$．また相異なる $i,j,k$ について $\operatorname{Ric}(e_i,e_k)=\epsilon_jR(e_j,e_i,e_k,e_j)$．3 次元では二つの対 $\{a,b\}$, $\{c,d\}$ は必ず添字を共有するので，$R(e_a,e_b,e_c,e_d)$ の成分は（対称性を除いて）$K_{ab}$ 型か $R(e_j,e_i,e_k,e_j)$ 型に限られ，すべて $0$．
+\end{solution}

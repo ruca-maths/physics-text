@@ -1,0 +1,167 @@
+\section{\texorpdfstring{$\R^n$}{Rn} のノルムと位相}\label{sec:03-1}
+
+\subsection{ノルムと距離}
+
+\begin{definition}[ノルム]\label{def:03-norm}
+実線形空間 $E$ 上の関数 $N\colon E\to[0,\infty)$ が，任意の $x,y\in E$, $a\in\R$ について
+\[
+N(x)=0\Leftrightarrow x=0,\qquad N(ax)=|a|N(x),\qquad N(x+y)\le N(x)+N(y)
+\]
+を満たすとき\textbf{ノルム}という．$d(x,y)\defeq N(x-y)$ は $E$ 上の距離（ch01 定義~\ref{def:01-metric}）である．二つのノルム $N_1,N_2$ が\textbf{同値}であるとは
+\[
+\exists c,C>0\ \ \forall x\in E\quad cN_1(x)\le N_2(x)\le CN_1(x)
+\]
+が成り立つことをいう．
+\end{definition}
+
+\begin{example}\label{ex:03-norms}
+$\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$，$\norm x_\infty=\max_j|x_j|$ はノルムであり（$\norm\cdot_2$ の三角不等式は Cauchy--Schwarz，ch02 定理~\ref{thm:02-cs}），
+\[
+\norm x_\infty\le\norm x_2\le\norm x_1\le n\norm x_\infty .
+\]
+\end{example}
+
+\begin{theorem}[ノルムの同値性]\label{thm:03-norm-equiv}
+有限次元実線形空間上の任意の二つのノルムは同値である．
+\end{theorem}
+\begin{proof}
+基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
+\emph{上からの評価.} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
+\emph{連続性.} $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．
+\emph{下からの評価.} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（ch01 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}\to x$ を得る．$\norm\cdot_\infty$ の連続性から $\norm x_\infty=1$，$N$ の連続性から $N(x)=m$．$x\ne0$ なので $c\defeq m>0$ で，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+\end{proof}
+
+したがって $\R^n$ の開集合・収束・連続性・有界性などは，どのノルムを用いても同じである．以下では主に Euclid ノルム $\norm\cdot$ を用いる．
+
+\subsection{開集合と閉集合}
+
+\begin{definition}[開集合・閉集合・内部・閉包・境界]\label{def:03-open}
+$A\subset\R^n$ とする．
+\begin{align*}
+A\text{ が\textbf{開集合}}&\defiff\forall x\in A\ \exists r>0\ \ B(x,r)\subset A,\\
+A\text{ が\textbf{閉集合}}&\defiff\R^n\setminus A\text{ が開集合}.
+\end{align*}
+$A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A\defeq\{x\st\forall r>0\ B(x,r)\cap A\ne\emptyset\}$ を\textbf{閉包}，$\partial A\defeq\bar A\setminus A^\circ$ を\textbf{境界}という．$x\in\R^n$ を含む開集合を $x$ の\textbf{開近傍}という．
+\end{definition}
+
+\begin{proposition}[開集合・閉集合の基本性質]\label{prop:03-open-basic}
+\begin{enumerate}
+\item 開球 $B(x,r)$ は開集合，閉球 $\bar B(x,r)$ は閉集合．
+\item 開集合の任意個の和集合と有限個の共通部分は開集合．閉集合の任意個の共通部分と有限個の和集合は閉集合．
+\item $A^\circ$ は $A$ に含まれる最大の開集合，$\bar A$ は $A$ を含む最小の閉集合．
+\item（閉集合の点列による特徴付け）$A$ が閉集合 $\Leftrightarrow$ $A$ の点列 $x_k$ が $x\in\R^n$ に収束するならば $x\in A$．また $x\in\bar A\Leftrightarrow A$ の点列で $x$ に収束するものがある．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $y\in B(x,r)$ について $B(y,r-\norm{y-x})\subset B(x,r)$（三角不等式）．$y\notin\bar B(x,r)$ について $B(y,\norm{y-x}-r)\cap\bar B(x,r)=\emptyset$．
+(2) 和集合は定義から．$U_1,\dots,U_m$ の共通部分の点 $x$ について $B(x,r_i)\subset U_i$ ならば $B(x,\min r_i)$ は共通部分に含まれる．閉集合は補集合をとる（de Morgan）．
+(3) $A^\circ$ が開集合であることは (1) の議論から．開集合 $U\subset A$ の点は $A^\circ$ に属する．$\R^n\setminus\bar A=(\R^n\setminus A)^\circ$ から閉包の主張が従う．
+(4) $x\in\bar A$ ならば $x_k\in B(x,1/k)\cap A$ をとる．逆に $A$ の点列が $x$ に収束すれば各 $B(x,r)$ は点列の後半を含む．よって「$A$ が閉 $\Leftrightarrow\bar A=A$」と合わせて第一の主張を得る．
+\end{proof}
+
+\begin{definition}[点列の収束と連続写像]\label{def:03-continuity}
+$\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$ であること（各座標の収束と同値）をいう．$A\subset\R^n$ 上の写像 $f\colon A\to\R^m$ が $a\in A$ で\textbf{連続}であるとは
+\[
+\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A\quad\bigl(\norm{x-a}<\delta\Rightarrow\norm{f(x)-f(a)}<\varepsilon\bigr)
+\]
+が成り立つことをいう．これは「$A$ の点列 $x_k\to a$ ならば $f(x_k)\to f(a)$」と同値であり（ch01 命題~\ref{prop:01-seq-cont} と同じ証明），$f$ が連続 $\Leftrightarrow$ 各成分 $f_i$ が連続．
+\end{definition}
+
+\begin{proposition}[連続写像と開集合]\label{prop:03-cont-open}
+$U\subset\R^n$ を開集合とする．$f\colon U\to\R^m$ が連続 $\Leftrightarrow$ 任意の開集合 $V\subset\R^m$ について $f^{-1}(V)$ は開集合．
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) $a\in f^{-1}(V)$，$B(f(a),\varepsilon)\subset V$ について連続性の $\delta$ を $B(a,\delta)\subset U$ となるようにとれば $B(a,\delta)\subset f^{-1}(V)$．($\Leftarrow$) $V=B(f(a),\varepsilon)$ に適用する．
+\end{proof}
+
+\begin{example}
+多項式関数，有理関数（分母が $0$ でない点で），$\exp$, $\sin$ との合成などは連続である．したがって $\{x\st g(x)>0\}$ は開集合，$\{x\st g(x)=0\}$ や $\{x\st g(x)\ge0\}$ は閉集合（$g$ 連続）．$\GL(n,\R)=\{A\st\det A\ne0\}$ は $M_n(\R)$ の開集合．
+\end{example}
+
+\subsection{コンパクト集合}
+
+\begin{definition}[コンパクト性]\label{def:03-compact}
+$K\subset\R^n$ が\textbf{コンパクト}であるとは，$K$ の任意の開被覆（$K\subset\bigcup_\alpha U_\alpha$，$U_\alpha$ は開集合）が有限部分被覆をもつことをいう．$K$ の任意の点列が $K$ の点に収束する部分列をもつとき，$K$ は\textbf{点列コンパクト}であるという．
+\end{definition}
+
+\begin{theorem}[Heine--Borel]\label{thm:03-heine-borel}
+$K\subset\R^n$ について次は同値である．
+\begin{enumerate}
+\item[(a)] $K$ は有界閉集合．
+\item[(b)] $K$ は点列コンパクト．
+\item[(c)] $K$ はコンパクト．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(b)：有界な点列は座標ごとの Bolzano--Weierstrass で収束部分列をもち，閉性から極限は $K$ に属する（命題~\ref{prop:03-open-basic}(4)）．
+(b)$\Rightarrow$(a)：有界でなければ $\norm{x_k}\ge k$ の点列 $x_k\in K$ は収束部分列をもたない．閉でなければ $K$ の点列で極限 $x\notin K$ をもつものがあり，その部分列の極限も $x\notin K$．
+(a)$\Rightarrow$(c)：$K$ を含む閉立方体 $C_0$ をとり，有限部分被覆がないと仮定する．$C_0$ を各辺の二等分で $2^n$ 個の閉立方体に分けると，そのうち少なくとも一つ $C_1$ について $C_1\cap K$ は有限部分被覆をもたない．繰り返して $C_0\supset C_1\supset\cdots$（辺の長さ $2^{-k}\ell$）を得る．区間縮小法（ch01 定理~\ref{thm:01-nested}）を座標ごとに適用して $p\in\bigcap_kC_k$ をとる．各 $C_k\cap K\ne\emptyset$ なので $p$ に収束する $K$ の点列があり，$p\in K$．$p\in U_\alpha$, $B(p,r)\subset U_\alpha$ とすると，$\sqrt n2^{-k}\ell<r$ となる $k$ で $C_k\subset U_\alpha$ となり矛盾．
+(c)$\Rightarrow$(a)：開被覆 $\{B(0,k)\}_{k\ge1}$ の有限部分被覆から有界．$x\notin K$ について開被覆 $\{\R^n\setminus\bar B(x,1/k)\}_k$ の有限部分被覆から，ある $k$ で $K\subset\R^n\setminus\bar B(x,1/k)$，すなわち $B(x,1/k)\cap K=\emptyset$．よって $\R^n\setminus K$ は開．
+\end{proof}
+
+\begin{proposition}[コンパクト集合上の連続関数]\label{prop:03-compact-cont}
+$K\subset\R^n$ をコンパクト，$f\colon K\to\R^m$ を連続とする．
+\begin{enumerate}
+\item $f(K)$ はコンパクト．特に $m=1$ ならば $f$ は最大値と最小値をとる．
+\item $f$ は一様連続：$\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in K\ (\norm{x-y}<\delta\Rightarrow\norm{f(x)-f(y)}<\varepsilon)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $f(K)$ の点列 $f(x_k)$ について，$x_k$ の収束部分列 $x_{k_l}\to x\in K$ をとると $f(x_{k_l})\to f(x)$．よって点列コンパクト．$m=1$ のとき $\sup f(K)$ は $f(K)$ の点列の極限で，閉性から $f(K)$ に属する．
+(2) 否定すると $\varepsilon>0$ と $\norm{x_k-y_k}<1/k$，$\norm{f(x_k)-f(y_k)}\ge\varepsilon$ となる点列がある．部分列で $x_{k_l}\to x$ とすると $y_{k_l}\to x$ で，連続性から $f(x_{k_l})-f(y_{k_l})\to0$ となり矛盾．
+\end{proof}
+
+\begin{lemma}[Lebesgue 数]\label{lem:03-lebesgue-number}
+コンパクト集合 $K\subset\R^n$ の開被覆 $\{U_\alpha\}$ に対し，
+\[
+\exists\delta>0\ \ \forall S\subset K\quad\bigl(\operatorname{diam}S<\delta\ \Rightarrow\ \exists\alpha\ \ S\subset U_\alpha\bigr).
+\]
+ここで $\operatorname{diam}S=\sup\{\norm{x-y}\st x,y\in S\}$．この $\delta$ を被覆の \textbf{Lebesgue 数}という．
+\end{lemma}
+\begin{proof}
+否定すると，各 $k$ について直径 $<1/k$ の $S_k\subset K$ でどの $U_\alpha$ にも含まれないものがある．$x_k\in S_k$ をとり，部分列が $x\in K$ に収束するとする．$x\in U_\alpha$, $B(x,2r)\subset U_\alpha$ をとると，$\norm{x_k-x}<r$ かつ $1/k<r$ となる $k$ で $S_k\subset B(x,2r)\subset U_\alpha$ となり矛盾．
+\end{proof}
+
+\begin{proposition}[点と集合の距離]\label{prop:03-distance}
+$A\subset\R^n$（$A\ne\emptyset$）について $d(x,A)\defeq\inf_{a\in A}\norm{x-a}$ は $|d(x,A)-d(y,A)|\le\norm{x-y}$ を満たす．$K$ がコンパクトで $F$ が閉集合，$K\cap F=\emptyset$ ならば $\inf\{\norm{x-y}\st x\in K,y\in F\}>0$．
+\end{proposition}
+\begin{proof}
+三角不等式から前半．$x\mapsto d(x,F)$ は $K$ 上で連続かつ正（$F$ が閉なので $d(x,F)=0\Leftrightarrow x\in F$）なので，最小値は正．
+\end{proof}
+
+\subsection{連結性}
+
+\begin{definition}[弧状連結・領域]
+$A\subset\R^n$ が\textbf{弧状連結}であるとは，任意の $x,y\in A$ に対し連続写像 $\gamma\colon[0,1]\to A$ で $\gamma(0)=x$, $\gamma(1)=y$ となるもの（\textbf{道}）が存在することをいう．弧状連結な開集合を\textbf{領域}という．$A$ が\textbf{凸}であるとは $x,y\in A$, $t\in[0,1]$ ならば $(1-t)x+ty\in A$ であることをいい，\textbf{星形}（点 $p$ に関して）であるとは $x\in A$, $t\in[0,1]$ ならば $p+t(x-p)\in A$ であることをいう．
+\end{definition}
+
+\begin{proposition}[領域上の中間値の定理]\label{prop:03-connected}
+$A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間である．また $U$ が領域ならば，$U$ の任意の 2 点は，座標軸に平行な線分をつないだ折れ線で $U$ 内で結べる．
+\end{proposition}
+\begin{proof}
+前半：$f(x)<c<f(y)$ について $f\circ\gamma$ に 1 変数の中間値の定理（ch01 定理~\ref{thm:01-ivt}）．
+後半：$x\in U$ を固定し，$x$ と折れ線で結べる点の集合を $W$ とする．$W$ は開（球 $B(y,r)\subset U$ の点は $y$ と座標軸に平行な高々 $n$ 本の線分で結べる）．$U\setminus W$ も同じ理由で開．$x$ から $y\in U$ への道 $\gamma$ について $\{t\st\gamma(t)\in W\}$ は $[0,1]$ の開かつ閉な（相対位相で）部分集合で $0$ を含むので，$\sup$ の議論（ch01 の連続性）で $[0,1]$ 全体．よって $W=U$．
+\end{proof}
+
+\subsection*{\S\ref{sec:03-1} の演習}
+
+\begin{exercise}\label{ex:03-s1-closure}
+$A=\{(x,\sin(1/x))\st0<x\le1\}\subset\R^2$ の閉包を求め，$\bar A$ が弧状連結でないことを示せ（位相幾何学者の正弦曲線）．
+\end{exercise}
+\begin{solution}
+$\bar A=A\cup(\{0\}\times[-1,1])$．$(0,0)$ から $(1,\sin1)$ への道 $\gamma=(\gamma_1,\gamma_2)$ があるとすると，$t_0=\sup\{t\st\gamma_1(t)=0\}$ で $\gamma_1(t_0)=0$，$t>t_0$ で $\gamma_1>0$．$t\downarrow t_0$ で $\gamma_1(t)\to0$ なので，各区間 $(t_0,t_0+\delta)$ 上で $\gamma_2=\sin(1/\gamma_1)$ は（中間値の定理により $1/\gamma_1$ が任意に大きな区間を動くので）$\pm1$ をとり，$\gamma_2$ は $t_0$ で連続でない．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s1-normequiv}
+$M_n(\R)$ 上の作用素ノルムと $\norm A_{\mathrm{HS}}=(\sum a_{ij}^2)^{1/2}$ について，$\norm A\le\norm A_{\mathrm{HS}}\le\sqrt n\norm A$ を示せ．
+\end{exercise}
+\begin{solution}
+ch02 演習~\ref{ex:02-s9-trace-ip}．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s1-compact-union}
+コンパクト集合の有限和と，コンパクト集合と閉集合の共通部分はコンパクトであることを示せ．また連続写像 $f\colon\R^n\to\R^m$ について，コンパクト集合の逆像はコンパクトとは限らないことを例で示せ．
+\end{exercise}
+\begin{solution}
+有界閉集合の特徴付けから．$f=0$ のとき $f^{-1}(\{0\})=\R^n$．
+\end{solution}

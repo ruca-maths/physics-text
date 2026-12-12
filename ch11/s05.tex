@@ -1,0 +1,93 @@
+\section{線形微分方程式の一般論}\label{sec:11-linear}
+
+$I\subset\R$ を開区間，$A\colon I\to M_n(\K)$, $b\colon I\to\K^n$ を連続とし，\textbf{線形方程式}
+\begin{equation}\label{eq:11-linear}
+x'=A(t)x+b(t)
+\end{equation}
+を考える．$b=0$ のとき\textbf{斉次}という．
+
+\begin{theorem}[大域存在と解空間]\label{thm:11-linear-space}
+(1) 任意の $t_0\in I$, $x_0\in\K^n$ について，\eqref{eq:11-linear} の解で $x(t_0)=x_0$ を満たすものが $I$ 全体で一意に存在する．
+(2) 斉次方程式の解の全体 $\mathcal S$ は $n$ 次元の線形空間で，$\mathcal S\to\K^n$, $x\mapsto x(t_0)$ は同型である．
+(3) 斉次方程式の解 $x_1,\dots,x_n$ について，\textbf{Wronski 行列式} $W(t)=\det(x_1(t),\dots,x_n(t))$ は
+\[
+W(t)=W(t_0)\exp\int_{t_0}^t\tr A(s)\,\dd s
+\]
+を満たし，恒等的に $0$ であるか，どの点でも $0$ でない．後者は $x_1,\dots,x_n$ が $\mathcal S$ の基底であること（\textbf{基本解系}）と同値である．
+(4)（定数変化法）基本行列 $\Phi(t)=(x_1(t),\dots,x_n(t))$ について，\eqref{eq:11-linear} の解は
+\[
+x(t)=\Phi(t)\Phi(t_0)^{-1}x_0+\Phi(t)\int_{t_0}^t\Phi(s)^{-1}b(s)\,\dd s .
+\]
+\end{theorem}
+\begin{proof}
+(1) $U=I\times\K^n$ 上で右辺は局所 Lipschitz（$\norm{A(t)}$ は局所有界）．$[t_0,T]\subset I$ 上で $\norm{x(t)}\le\norm{x_0}+\int_{t_0}^t(\norm{b}+\norm A\norm x)$ に Gronwall の補題を適用すると $x$ は有界で，定理~\ref{thm:11-maximal} により $T_+\ge\sup I$．$t<t_0$ も同様．
+(2) 線形性は明らか．$x\mapsto x(t_0)$ は (1) により全単射．
+(3) 前半は定理~\ref{thm:11-linear}(3) の証明と同じ計算（$\frac{\dd}{\dd t}\det\Phi=\tr A\det\Phi$）．$W(t_0)\ne0$ $\Leftrightarrow$ $x_i(t_0)$ が一次独立 $\Leftrightarrow$（(2) により）$x_i$ が $\mathcal S$ の基底．
+(4) 右辺を微分すると $\Phi'=A\Phi$ により $Ax+b$ となり，$t_0$ での値は $x_0$．一意性．
+\end{proof}
+
+\subsection{高階線形方程式}
+
+$n$ 階の線形方程式 $y^{(n)}+a_{n-1}(t)y^{(n-1)}+\dots+a_0(t)y=g(t)$（$a_j,g$ 連続）は，$x=(y,y',\dots,y^{(n-1)})$ とおけば \eqref{eq:11-linear} の形になる．したがって斉次方程式の解空間は $n$ 次元で，解 $y_1,\dots,y_n$ の Wronski 行列式 $W=\det(y_j^{(i-1)})_{i,j}$ は $W'=-a_{n-1}W$ を満たす．
+
+\begin{lemma}[指数多項式の一次独立性]\label{lem:11-exp-poly}
+相異なる $\lambda_1,\dots,\lambda_r\in\C$ と多項式 $q_1,\dots,q_r$ について，$\sum_jq_j(t)e^{\lambda_jt}=0$（$t\in\R$）ならばすべての $q_j=0$．
+\end{lemma}
+\begin{proof}
+$r$ についての帰納法．$r=1$ は明らか．$e^{-\lambda_1t}$ を掛けて $q_1(t)+\sum_{j\ge2}q_j(t)e^{(\lambda_j-\lambda_1)t}=0$ とし，$\deg q_1+1$ 回微分する．$\mu\ne0$ について $(qe^{\mu t})'=(q'+\mu q)e^{\mu t}$ で $q'+\mu q$ は $q$ と同じ次数をもつので，$\sum_{j\ge2}\tilde q_j(t)e^{(\lambda_j-\lambda_1)t}=0$（$\deg\tilde q_j=\deg q_j$，$q_j\ne0\Rightarrow\tilde q_j\ne0$）を得る．帰納法の仮定から $\tilde q_j=0$，よって $q_j=0$（$j\ge2$），そして $q_1=0$．
+\end{proof}
+
+\begin{theorem}[定数係数の線形方程式]\label{thm:11-const-coeff}
+$p(\lambda)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0=\prod_{j=1}^r(\lambda-\lambda_j)^{m_j}$（$a_k\in\C$，$\lambda_j$ 相異なる）とする．$p(D)y=0$（$D=\dd/\dd t$）の解空間の基底は
+\[
+\{t^ke^{\lambda_jt}\st1\le j\le r,\ 0\le k<m_j\}
+\]
+である．$a_k$ が実数ならば，$\lambda=\alpha\pm\ii\beta$ の組を $t^ke^{\alpha t}\cos\beta t$, $t^ke^{\alpha t}\sin\beta t$ に置き換えた実数値関数の族も基底である．
+\end{theorem}
+\begin{proof}
+$(D-\lambda)(t^ke^{\lambda t})=kt^{k-1}e^{\lambda t}$ なので $(D-\lambda)^m(t^ke^{\lambda t})=0$（$k<m$）．$p(D)=\prod_i(D-\lambda_i)^{m_i}$ の因子は可換なので $p(D)(t^ke^{\lambda_jt})=0$．これら $n$ 個の関数は補題~\ref{lem:11-exp-poly} により一次独立で，解空間は $n$ 次元（定理~\ref{thm:11-linear-space}）なので基底．実数版は $\cos,\sin$ が $e^{\pm\ii\beta t}$ の可逆な一次結合であることから．
+\end{proof}
+
+\begin{example}[減衰振動子]
+$y''+2\gamma y'+\omega_0^2y=0$（$\gamma,\omega_0>0$）の特性根は $-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$．$\gamma<\omega_0$ で $e^{-\gamma t}\cos\omega t$, $e^{-\gamma t}\sin\omega t$（$\omega=\sqrt{\omega_0^2-\gamma^2}$；\textbf{減衰振動}），$\gamma=\omega_0$ で $e^{-\gamma t}$, $te^{-\gamma t}$（\textbf{臨界減衰}），$\gamma>\omega_0$ で二つの減衰指数関数（\textbf{過減衰}）．
+\end{example}
+
+\subsection{Sturm の比較定理}
+
+\begin{theorem}[Sturm の比較定理]\label{thm:11-sturm}
+$q_1\le q_2$ を区間 $J$ 上の連続関数とし，$y$, $z$ をそれぞれ $y''+q_1y=0$, $z''+q_2z=0$ の自明でない実数値解とする．$a<b$ が $y$ の相続く零点で，$q_1(t_1)<q_2(t_1)$ となる $t_1\in(a,b)$ があれば，$z$ は $(a,b)$ に零点をもつ．
+\end{theorem}
+\begin{proof}
+$y>0$ on $(a,b)$ としてよい．自明でない解は $y(a)=y'(a)=0$ を満たさない（一意性）ので $y'(a)>0$, $y'(b)<0$．$z$ が $(a,b)$ に零点をもたないと仮定し，$z>0$ on $(a,b)$ とする（必要なら $-z$）．$W=yz'-y'z$ とおくと $W'=yz''-y''z=(q_1-q_2)yz$ なので
+\[
+W(b)-W(a)=\int_a^b(q_1-q_2)yz\,\dd t<0
+\]
+（被積分関数は $\le0$ で，$t_1$ の近くで $<0$）．一方 $W(a)=-y'(a)z(a)\le0$, $W(b)=-y'(b)z(b)\ge0$ なので $W(b)-W(a)\ge0$．矛盾．
+\end{proof}
+
+\begin{corollary}[Sturm の分離定理]\label{cor:11-sturm-separation}
+$y''+q(t)y=0$ の一次独立な実数値解 $y,z$ の零点は互いに分離する：$y$ の相続く零点の間に $z$ の零点がちょうど一つある．
+\end{corollary}
+\begin{proof}
+$W=yz'-y'z$ は定数（$W'=0$）で，一次独立性から $W\ne0$（定理~\ref{thm:11-linear-space}(3)）．$z$ が $(a,b)$ に零点をもたなければ，上の証明と同様に $W(a)=-y'(a)z(a)$, $W(b)=-y'(b)z(b)$ は（$z(a),z(b)\ne0$ のとき；$z(a)=0$ なら $W(a)=0$ となり矛盾）異符号で，$W$ が定数であることに反する．二つあれば，その間に $y$ の零点があることになり（役割を交換）$a,b$ が相続くことに反する．
+\end{proof}
+
+\begin{example}[振動の評価]
+$q(t)\ge\omega^2>0$ ならば，$y''+qy=0$ の任意の解は長さ $\pi/\omega$ の任意の区間に零点をもつ（$\sin(\omega(t-a))$ と比較；$q\equiv\omega^2$ の場合は直接）．量子力学の 1 次元 Schrödinger 方程式 $-\psi''+V\psi=E\psi$ では，$E-V$ が大きい領域ほど波動関数がよく振動し，$n$ 番目の束縛状態がちょうど $n-1$ 個の節をもつこと（ch57）の出発点となる．
+\end{example}
+
+\subsection*{\S\ref{sec:11-linear} の演習}
+
+\begin{exercise}\label{ex:11-s5-euler}
+Euler の方程式 $t^2y''+aty'+by=0$（$t>0$）は $t=e^s$ により定数係数の方程式に帰着することを示し，$t^2y''-ty'+y=0$ の一般解を求めよ．
+\end{exercise}
+\begin{solution}
+$u(s)=y(e^s)$ とおくと $ty'=u'$, $t^2y''=u''-u'$ で $u''+(a-1)u'+bu=0$．例では $u''-2u'+u=0$, $u=(c_1+c_2s)e^s$，$y=(c_1+c_2\log t)t$．
+\end{solution}
+
+\begin{exercise}\label{ex:11-s5-resonance}
+$y''+\omega^2y=\cos\omega t$ の特殊解 $\frac t{2\omega}\sin\omega t$ を定数変化法で求め，共鳴（振幅の線形増大）を確かめよ．
+\end{exercise}
+\begin{solution}
+基本解 $\cos\omega t$, $\sin\omega t$（$W=\omega$）で $y_p=-\cos\omega t\int\frac{\sin\omega s\cos\omega s}\omega\dd s+\sin\omega t\int\frac{\cos^2\omega s}\omega\dd s$ を計算すると，$\frac t{2\omega}\sin\omega t$ に斉次解を加えたものになる．
+\end{solution}

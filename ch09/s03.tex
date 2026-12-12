@@ -1,0 +1,88 @@
+\section{Hahn--Banach の定理と双対空間}\label{sec:09-3}
+
+\begin{theorem}[Hahn--Banach]\label{thm:09-hahn-banach}(1)（実）$X$ を実線形空間，$p\colon X\to\R$ を劣線形（$p(x+y)\le p(x)+p(y)$, $p(tx)=tp(x)$, $t\ge0$），$M\subset X$ を部分空間，$f\colon M\to\R$ を $f\le p$ を満たす線形汎関数とする．このとき $F|_M=f$, $F\le p$ を満たす線形汎関数 $F\colon X\to\R$ が存在する．
+(2)（複素）$X$ を複素線形空間，$p$ をセミノルム，$f\colon M\to\C$ を $|f|\le p$ を満たす線形汎関数とすると，$|F|\le p$ を満たす線形拡張 $F$ が存在する．
+\end{theorem}
+\begin{proof}
+(1) \emph{一歩の拡張.} $x_0\notin M$ について，$m,m'\in M$ で $f(m)+f(m')\le p(m-x_0)+p(m'+x_0)$ なので
+$\sup_m(f(m)-p(m-x_0))\le\inf_{m'}(p(m'+x_0)-f(m'))$．この間の数 $c$ をとり $F(m+tx_0)=f(m)+tc$ と定めれば，$t>0$, $t<0$ に分けて $F\le p$ が確かめられる．
+\emph{Zorn の補題.} $f$ の拡張で $p$ に押さえられるもの $(N,g)$ の全体を拡張関係で順序づけると，鎖の和は上界なので極大元がある（ch00 定理~\ref{thm:00-choice}）．極大元の定義域が $X$ でなければ一歩の拡張に反する．
+(2) $u=\Re f$ は実線形で $u\le p$．(1) で拡張 $U$ をとり $F(x)=U(x)-\ii U(\ii x)$ とおくと複素線形で $\Re F=U$．$F(x)=|F(x)|e^{\ii\theta}$ なら $|F(x)|=F(e^{-\ii\theta}x)=U(e^{-\ii\theta}x)\le p(x)$．
+\end{proof}
+
+\begin{corollary}\label{cor:09-hb}ノルム空間 $X$ について：(1) $x\ne0$ ならば $\norm f=1$, $f(x)=\norm x$ となる $f\in X^*$ がある．したがって $\norm x=\sup_{\norm f\le1}|f(x)|$ で，$X\to X^{**}$ は等長な埋め込みである．(2) 閉部分空間 $M$ と $x_0\notin M$ に対し，$f|_M=0$, $f(x_0)\ne0$ となる $f\in X^*$ がある．特に，部分空間 $M$ が稠密 $\Leftrightarrow$ $M$ 上で $0$ となる $f\in X^*$ は $0$ のみ．
+\end{corollary}
+\begin{proof}
+(1) $M=\K x$ 上 $f(tx)=t\norm x$ を $p=\norm\cdot$ で拡張する．(2) $X/M$ で (1) を適用し，商写像と合成する．
+\end{proof}
+
+\begin{theorem}[$L^p$ の双対]\label{thm:09-lp-dual}$\mu$ を $\sigma$-有限，$1\le p<\infty$，$q$ を共役指数とする．$g\in L^q$ に $\Lambda_g(f)=\int fg\,\dd\mu$ を対応させる写像は $L^q\to(L^p)^*$ の等長同型である．
+\end{theorem}
+\begin{proof}
+等長性：Hölder（ch08 定理~\ref{thm:08-holder}）で $\norm{\Lambda_g}\le\norm g_q$．逆向きは $q<\infty$ なら $f=|g|^{q-1}\overline{\mathrm{sgn}\,g}$，$q=\infty$ なら $\{|g|>\norm g_\infty-\varepsilon\}$ の有限測度の部分集合上の $\overline{\mathrm{sgn}\,g}$ を試す．
+全射性：まず $\mu(X)<\infty$ とする．$\Lambda\in(L^p)^*$ について $\nu(E)\defeq\Lambda(\1_E)$ は，$p<\infty$ により $\norm{\1_{\bigcup E_k}-\1_{\bigcup_{k\le n}E_k}}_p\to0$ なので可算加法的な複素数値関数であり，実部・虚部はそれぞれ有限符号付き測度で，$\mu(E)=0\Rightarrow\nu(E)=0$．Jordan 分解（ch08 定理~\ref{thm:08-hahn}）の各成分に Radon--Nikodym（ch08 定理~\ref{thm:08-radon-nikodym}）を適用して，可積分な $g$ で $\Lambda(\1_E)=\int_Eg\,\dd\mu$ となるものを得る．線形性により単関数 $f$ について $\Lambda f=\int fg$．
+$g\in L^q$ の証明：$q<\infty$ のとき $E_n=\{|g|\le n\}$，$f_n=\1_{E_n}|g|^{q-1}\overline{\mathrm{sgn}\,g}$（有界可測，単関数で一様近似できるので $\Lambda f_n=\int f_ng$）について $\int_{E_n}|g|^q=\Lambda f_n\le\norm\Lambda\bigl(\int_{E_n}|g|^q\bigr)^{1/p}$，よって $\norm{\1_{E_n}g}_q\le\norm\Lambda$，単調収束定理．$q=\infty$ のとき $E=\{|g|>\norm\Lambda+\varepsilon\}$ について $f=\1_E\overline{\mathrm{sgn}\,g}$ を試せば $\mu(E)=0$．
+単関数は $L^p$ で稠密（$p<\infty$）なので $\Lambda=\Lambda_g$．$\sigma$-有限の場合は $X=\bigsqcup X_k$（$\mu(X_k)<\infty$）に分けて得られる $g_k$ を貼り合わせ，$\norm{g\1_{\bigcup_{k\le n}X_k}}_q\le\norm\Lambda$ から $g\in L^q$．
+\end{proof}
+
+\begin{definition}[弱位相・弱 * 位相]
+$X$ 上の\textbf{弱位相}は，すべての $f\in X^*$ を連続にする最小の位相（始位相，ch05 \S\ref{sec:05-6}），$X^*$ 上の\textbf{弱 * 位相}は，すべての評価写像 $f\mapsto f(x)$（$x\in X$）を連続にする最小の位相である．ネット $f_\alpha\to f$（弱 *）$\Leftrightarrow$ 各 $x$ で $f_\alpha(x)\to f(x)$．
+\end{definition}
+
+\begin{theorem}[Banach--Alaoglu]\label{thm:09-banach-alaoglu}ノルム空間 $X$ の双対空間の閉単位球 $B^*=\{f\in X^*\mid\norm f\le1\}$ は弱 * 位相でコンパクトである．
+\end{theorem}
+\begin{proof}
+$D_x=\{z\in\K\mid|z|\le\norm x\}$ とし，$\iota\colon B^*\to P=\prod_{x\in X}D_x$, $f\mapsto(f(x))_x$ とする．$P$ は Tychonoff の定理（ch05 定理~\ref{thm:05-tychonoff}）によりコンパクトで，$\iota$ は弱 * 位相から積位相への同相写像（どちらも評価写像による始位相）である．像は $\{(z_x)\mid z_{ax+by}=az_x+bz_y\}$ という条件で書け，各条件は連続関数の等式なので閉集合．コンパクト空間の閉集合はコンパクト．
+\end{proof}
+
+\begin{remark}
+弱 * 位相は（$X$ が無限次元なら）距離づけ可能でなく，Banach--Alaoglu の定理のコンパクト性は一般にはネットで表現される（ch05 \S\ref{sec:05-2}）．$X$ が可分ならば $B^*$ 上の弱 * 位相は距離づけ可能で，点列コンパクトになる．
+\end{remark}
+
+\subsection{分離定理}
+
+\begin{theorem}[Hahn--Banach の分離定理]\label{thm:09-separation}
+$X$ を実ノルム空間，$A,B\subset X$ を交わらない空でない凸集合とする．
+\begin{enumerate}
+\item $A$ が開ならば，$f\in X^*$ と $c\in\R$ で $f(a)<c\le f(b)$（$a\in A$, $b\in B$）となるものが存在する．
+\item $A$ がコンパクト，$B$ が閉ならば，$f\in X^*$ と $c_1<c_2$ で $f(a)\le c_1<c_2\le f(b)$ となるものが存在する．
+\end{enumerate}
+複素ノルム空間では $\Re f$ について同じ結論が成り立つ．
+\end{theorem}
+\begin{proof}
+(1) $a_0\in A$, $b_0\in B$ をとり，$x_0=b_0-a_0$, $C=A-B+x_0$ とおくと $C$ は $0$ を含む開凸集合で $x_0\notin C$．\textbf{Minkowski 汎関数} $p(x)=\inf\{t>0\st x\in tC\}$ は劣線形（凸性から $p(x+y)\le p(x)+p(y)$），$B(0,r)\subset C$ ならば $p(x)\le\norm x/r$，$C=\{p<1\}$（$C$ 開），$p(x_0)\ge1$．$\R x_0$ 上の $g(tx_0)=t$ は $g\le p$（$t>0$ で $p(tx_0)\ge t$）なので，Hahn--Banach（定理~\ref{thm:09-hahn-banach}）で $f\le p$ を満たす線形拡張をとる．$|f(x)|\le\norm x/r$ なので $f\in X^*$．$a\in A$, $b\in B$ について $f(a-b+x_0)\le p(a-b+x_0)<1=f(x_0)$，すなわち $f(a)<f(b)$．$f(A)$ は開集合（$f\ne0$ の線形汎関数は開写像）なので $c=\sup f(A)$ は $f(A)$ に属さず $f(a)<c\le f(b)$．
+(2) $\delta=\operatorname{dist}(A,B)>0$（$A$ コンパクト，$B$ 閉）．$A_\delta=A+B(0,\delta/2)$ は開凸で $B$ と交わらない．(1) から $f(a+u)<c\le f(b)$（$\norm u<\delta/2$）で，$u$ について上限をとると $f(a)+\frac\delta2\norm f\le c$．
+複素の場合は実ノルム空間とみて実線形汎関数 $u$ をとり，$f(x)=u(x)-\ii u(\ii x)$．
+\end{proof}
+
+\subsection{反射性と弱収束}
+
+\begin{definition}[反射的空間・弱収束]
+標準埋め込み $J\colon X\to X^{**}$（系~\ref{cor:09-hb}(1)）が全射のとき $X$ を\textbf{反射的}という．点列 $x_n$ が $x$ に\textbf{弱収束}する（$x_n\rightharpoonup x$）とは
+\[
+\forall f\in X^*\qquad f(x_n)\to f(x)
+\]
+が成り立つことをいう．
+\end{definition}
+
+\begin{proposition}[弱収束の性質]\label{prop:09-weak-conv}
+(1) 弱収束する点列は有界で，$\norm x\le\liminf\norm{x_n}$．
+(2) 弱極限は一意である．
+(3) 閉凸集合は弱点列閉である：$C$ 閉凸，$x_n\in C$, $x_n\rightharpoonup x$ ならば $x\in C$．
+\end{proposition}
+\begin{proof}
+(1) $J(x_n)\in X^{**}=\Bop(X^*,\K)$ は各点で有界なので一様有界性原理（$X^*$ は Banach）により $\sup\norm{x_n}<\infty$．$f(x)=\norm x$, $\norm f=1$ をとると $\norm x=\lim|f(x_n)|\le\liminf\norm{x_n}$．(2) 系~\ref{cor:09-hb}(1)．(3) $x\notin C$ ならば分離定理 (2)（$A=\{x\}$）により $\Re f(x)<c_1<c_2\le\Re f(y)$（$y\in C$）となり，$\Re f(x_n)\to\Re f(x)$ に矛盾．
+\end{proof}
+
+\begin{example}
+$L^p$（$1<p<\infty$）は反射的である（定理~\ref{thm:09-lp-dual} を $p$ と $q$ に適用し，$J$ が全射であることを確かめる）．Hilbert 空間は反射的である（Riesz の表現定理）．$c_0$, $\ell^1$, $L^1$, $L^\infty$, $C([0,1])$ は反射的でない（例えば $c_0^{**}=\ell^\infty\ne c_0$：演習~\ref{ex:09-s1-c0}）．
+\end{example}
+
+\subsection*{\S\ref{sec:09-3} の演習}
+
+\begin{exercise}\label{ex:09-s3-weak-lp}
+$L^2([0,2\pi])$ で $e^{\ii nx}\rightharpoonup0$ であるが，ノルム収束しないことを示せ（Riemann--Lebesgue の補題の $L^2$ 版）．
+\end{exercise}
+\begin{solution}
+Bessel の不等式（定理~\ref{thm:09-onb}）から $\ip{e^{\ii nx}}g\to0$．$\norm{e^{\ii nx}}=\sqrt{2\pi}$．
+\end{solution}

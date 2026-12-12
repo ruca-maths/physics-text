@@ -1,0 +1,93 @@
+\section{偏角原理・Rouché の定理・開写像定理}\label{sec:04-8}
+
+\subsection{偏角原理}
+
+\begin{theorem}[偏角原理]\label{thm:04-argument}
+$f$ が開集合 $U$ 上有理型で，閉円板 $\bar D=\bar D(a,r)\subset U$ の境界の円 $C=C_r(a)$ 上に零点も極もないとする．$D$ 内の零点の個数を $N$，極の個数を $P$（いずれも重複度込み）とすると
+\[
+\frac1{2\pi\ii}\int_C\frac{f'(z)}{f(z)}\,\dd z=N-P .
+\]
+より一般に，$g$ が $\bar D$ の近傍で正則ならば
+\[
+\frac1{2\pi\ii}\int_Cg(z)\frac{f'(z)}{f(z)}\,\dd z=\sum_{\text{零点 }b}g(b)-\sum_{\text{極 }c}g(c)
+\]
+（重複度込み）．
+\end{theorem}
+\begin{proof}
+$\bar D$ の近傍の円板 $D'=D(a,r')$（$r'>r$）で，$\bar D'\subset U$ かつ $D'\setminus D$ に零点・極がないものをとる（$\bar D$ はコンパクトで，零点・極は $U$ 内で集積しない：零点は一致の定理（$f\not\equiv0$ の連結成分上），極は有理型の定義による．$C$ 上に零点・極がなく，コンパクト性から近傍にもない）．$D$ 内の零点・極は有限個．$b$ が $m$ 位の零点ならば $f=(z-b)^mh$, $h(b)\ne0$ で
+\[
+\frac{f'}f=\frac m{z-b}+\frac{h'}h,
+\]
+$h'/h$ は $b$ の近傍で正則なので $\Res(gf'/f,b)=mg(b)$．$m$ 位の極では同様に $-mg(c)$．凸な $D'$ で留数定理（$n(C,\cdot)=1$ on $D$）．
+\end{proof}
+
+\begin{remark}[名前の由来]
+$\frac1{2\pi\ii}\int_C\frac{f'}f\dd z=\frac1{2\pi\ii}\int_{f\circ C}\frac{\dd w}w=n(f\circ C,0)$ は，像曲線 $f\circ C$ が原点のまわりを回る回数，すなわち $C$ を一周する間の $\arg f$ の増分の $2\pi$ 分の 1 である．
+\end{remark}
+
+\subsection{Rouché の定理}
+
+\begin{theorem}[Rouché]\label{thm:04-rouche}
+$f,g$ が閉円板 $\bar D$ の近傍で正則で，境界の円 $C$ 上で
+\[
+|f(z)-g(z)|<|f(z)|\qquad(z\in C)
+\]
+ならば，$f$ と $g$ は $D$ 内に同じ個数の零点（重複度込み）をもつ．
+\end{theorem}
+\begin{proof}
+$h_t=f+t(g-f)$（$t\in[0,1]$）は $C$ 上で $|h_t|\ge|f|-|f-g|>0$．$N(t)=\frac1{2\pi\ii}\int_C\frac{h_t'}{h_t}\dd z$ は偏角原理により整数値で，$t$ について連続（被積分関数は $(t,z)\in[0,1]\times C$ 上連続でコンパクト上一様連続）なので定数．$N(0)=N(1)$．
+\end{proof}
+
+\begin{example}
+$p(z)=z^5+3z+1$ について，$|z|=2$ で $|3z+1|\le7<32=|z^5|$ なので $|z|<2$ に $z^5$ と同じく 5 個の零点をもつ．$|z|=1$ で $|z^5+1|\le2<3=|3z|$ なので $|z|<1$ にちょうど 1 個．
+\end{example}
+
+\subsection{開写像定理と局所的な挙動}
+
+\begin{theorem}[局所写像定理]\label{thm:04-local-mapping}
+$f$ が $z_0$ の近傍で正則で定数でなく，$f-f(z_0)$ が $z_0$ で $m$ 位の零点をもつとする．このとき $\varepsilon,\delta>0$ が存在して，任意の $w$（$0<|w-f(z_0)|<\delta$）について $f(z)=w$ は $D(z_0,\varepsilon)$ 内にちょうど $m$ 個の相異なる解をもつ．
+\end{theorem}
+\begin{proof}
+一致の定理により，$\varepsilon$ を小さくとって $\bar D(z_0,\varepsilon)\setminus\{z_0\}$ で $f\ne f(z_0)$ かつ $f'\ne0$（$f'$ の零点も孤立）とできる．$C=C_\varepsilon(z_0)$ 上で $|f-f(z_0)|\ge\delta>0$．$|w-f(z_0)|<\delta$ ならば $C$ 上で $|(f-w)-(f-f(z_0))|<|f-f(z_0)|$ なので，Rouché の定理により $f-w$ は $D(z_0,\varepsilon)$ 内に $m$ 個の零点（重複度込み）をもつ．$w\ne f(z_0)$ ならば零点は $z_0$ でなく，そこで $f'\ne0$ なので単純で，相異なる．
+\end{proof}
+
+\begin{theorem}[開写像定理]\label{thm:04-open-mapping}
+領域上の定数でない正則関数は開写像である．
+\end{theorem}
+\begin{proof}
+局所写像定理により各 $w_0=f(z_0)$ の近傍 $D(w_0,\delta)$ は $f(D(z_0,\varepsilon))$ に含まれる．
+\end{proof}
+
+\begin{corollary}[正則な逆関数]\label{cor:04-inverse}
+$f$ が開集合 $U$ 上正則で単射ならば，$f'\ne0$ が $U$ 上で成り立ち，$f(U)$ は開集合で，逆写像 $f^{-1}\colon f(U)\to U$ は正則で $(f^{-1})'(w)=1/f'(f^{-1}(w))$．
+\end{corollary}
+\begin{proof}
+$f'(z_0)=0$ ならば局所写像定理で $m\ge2$ となり単射性に反する．開写像定理より $f^{-1}$ は連続で，$w\to w_0$ のとき $z=f^{-1}(w)\to z_0$，$\frac{f^{-1}(w)-f^{-1}(w_0)}{w-w_0}=\frac{z-z_0}{f(z)-f(z_0)}\to\frac1{f'(z_0)}$．
+\end{proof}
+
+\begin{lemma}[Hurwitz]\label{lem:04-hurwitz}
+\begin{enumerate}
+\item 領域 $U$ 上の正則関数列 $f_n$ が $f\not\equiv0$ に広義一様収束し，$\bar D(a,r)\subset U$ の境界 $C$ 上で $f\ne0$ ならば，十分大きな $n$ で $f_n$ と $f$ は $D(a,r)$ 内に同じ個数の零点をもつ．特に，零点をもたない正則関数の広義一様極限は，零点をもたないか恒等的に $0$ である．
+\item 領域 $U$ 上の単射な正則関数の列が $f$ に広義一様収束すれば，$f$ は単射または定数である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $C$ 上 $|f|\ge\eta>0$ で，$n$ が大きければ $C$ 上 $|f_n-f|<\eta$．Rouché の定理．
+(2) $f$ が定数でなく $f(z_1)=f(z_2)=w$, $z_1\ne z_2$ とする．互いに交わらない閉円板 $\bar D_1\ni z_1$, $\bar D_2\ni z_2$ を，境界上で $f\ne w$ となるようにとる（一致の定理）．(1) を $f_n-w\to f-w$ に適用すると，$n$ が大きければ $f_n-w$ は $D_1$, $D_2$ のそれぞれに零点をもち，$f_n$ の単射性に反する．
+\end{proof}
+
+\subsection*{\S\ref{sec:04-8} の演習}
+
+\begin{exercise}\label{ex:04-s8-rouche}
+$\lambda>1$ について $z e^{\lambda-z}=1$ は $\mathbb D$ 内にちょうど一つの解をもち，それは実数であることを示せ．
+\end{exercise}
+\begin{solution}
+$|z|=1$ で $|ze^{\lambda-z}|=e^{\lambda-\Re z}\ge e^{\lambda-1}>1$．$f=ze^{\lambda-z}$, $g=ze^{\lambda-z}-1$ に Rouché：$f$ は 1 個の零点．実数解は $x\mapsto xe^{\lambda-x}$ が $[0,1]$ で $0$ から $e^{\lambda-1}>1$ まで動くことから存在．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s8-fta}
+Rouché の定理から代数学の基本定理（$n$ 次多項式は重複度込みで $n$ 個の根をもつ）を導け．
+\end{exercise}
+\begin{solution}
+$p=z^n+\dots$ について大きな $R$ で $|z|=R$ 上 $|p-z^n|<|z^n|$．
+\end{solution}

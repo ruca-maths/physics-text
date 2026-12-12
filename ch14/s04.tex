@@ -1,0 +1,39 @@
+\section{波動方程式：エネルギー評価と有限伝播速度}\label{sec:14-4}
+
+\begin{theorem}[$\R^n$ 上の波動方程式の適切性]\label{thm:14-wave}$s\in\R$ とする．$(f,g)\in H^{s+1}(\R^n)\times H^s(\R^n)$ に対し，Fourier 乗法作用素で
+\begin{gather*}
+u(t)=\cos(t|D|)f+\frac{\sin(t|D|)}{|D|}g,\\
+\widehat{\cos(t|D|)f}(\xi)=\cos(t|\xi|)\hat f(\xi),\ \ \widehat{\tfrac{\sin(t|D|)}{|D|}g}(\xi)=\tfrac{\sin(t|\xi|)}{|\xi|}\hat g(\xi)
+\end{gather*}
+と定めると，$u\in C(\R,H^{s+1})\cap C^1(\R,H^s)\cap C^2(\R,H^{s-1})$ は $\partial_t^2u=\Delta u$, $u(0)=f$, $\partial_tu(0)=g$ を満たす．このクラスの解は一意であり，データに連続に依存する：$\norm{u(t)}_{H^{s+1}}+\norm{\partial_tu(t)}_{H^s}\le C(1+|t|)(\norm f_{H^{s+1}}+\norm g_{H^s})$．$s=0$ のとき\textbf{エネルギー} $E(t)=\frac12(\norm{\partial_tu}^2+\norm{\nabla u}^2)$ は保存される．
+\end{theorem}
+\begin{proof}
+$\bigl|\frac{\sin(tr)}r\bigr|\le\min(|t|,\frac1r)$ なので $(1+r^2)^{1/2}|\frac{\sin tr}r|\le C(1+|t|)$．これから評価が従い，連続性・微分可能性は重み付き $L^2$ 空間における優収束定理による．エネルギー保存は $|\xi|^2|\hat u|^2+|\partial_t\hat u|^2=|\xi|^2|\hat f|^2+|\hat g|^2$（各 $\xi$ で）と Plancherel．
+一意性：$u$ をこのクラスの解でデータが $0$ のものとし，$w(t)=\hat u(t,\cdot)$ とする．有界な Borel 集合 $K\subset\R^n$ 上では重み $(1+|\xi|^2)^\sigma$ は上下から押さえられるので $w|_K\in C^2(\R,L^2(K))$, $w''=-|\xi|^2w$．$Q(t)=\int_K(|w'|^2+|\xi|^2|w|^2)\dd\xi$ について $Q'=2\Re\int_K(\overline{w'}w''+|\xi|^2\overline ww')=0$ なので $Q\equiv Q(0)=0$．$|\xi|>0$ a.e.\ なので $w=0$ a.e.\ on $K$．
+\end{proof}
+
+\begin{theorem}[有限伝播速度]\label{thm:14-finite-speed}$u\in C^2(\R^{1+n})$ が $\Box u=0$ を満たし，$u(0,\cdot)$ と $\partial_tu(0,\cdot)$ が球 $B(x_0,R)$ 上で $0$ ならば，円錐 $\{(t,x)\mid0\le t<R,\ |x-x_0|<R-t\}$ 上で $u=0$．
+\end{theorem}
+\begin{proof}
+$0<\delta<R$ を固定し，$\eta\in C^\infty(\R)$ を非増加で $s\le-\delta$ で $1$，$s\ge0$ で $0$ となるものとする．$0\le t<R-\delta$ について $\chi(t,x)=\eta(|x-x_0|+t-R)$ とおく（$x_0$ の近くでは $\chi=1$ なので $\chi$ は滑らか，$\chi(t,\cdot)$ の台はコンパクト）．$e=\frac12(|\partial_tu|^2+|\nabla u|^2)$, $E_\chi(t)=\int\chi e\,\dd x$ とすると，積分記号下の微分と $\partial_t^2u=\Delta u$ から
+\[
+E_\chi'(t)=\int\partial_t\chi\,e\,\dd x+\Re\int\chi\,\nabla\cdot(\overline{\partial_tu}\,\nabla u)\,\dd x=\int\eta'\cdot\bigl(e-\Re\,\overline{\partial_tu}\,\nu\cdot\nabla u\bigr)\dd x,
+\]
+ここで $\nu=(x-x_0)/|x-x_0|$，二つ目の等号は台がコンパクトな関数の部分積分（Fubini と 1 変数の部分積分）と $\partial_t\chi=\eta'$, $\nabla\chi=\eta'\nu$ による．$|\overline{\partial_tu}\,\nu\cdot\nabla u|\le|\partial_tu||\nabla u|\le e$ と $\eta'\le0$ から $E_\chi'\le0$．$E_\chi(0)=0$（$\chi(0,\cdot)$ の台は $B(x_0,R)$ 内）なので $E_\chi\equiv0$，すなわち $|x-x_0|\le R-t-\delta$ 上で $\partial_tu=0$．$u(0,\cdot)=0$ と合わせて $u=0$．$\delta\downarrow0$．
+\end{proof}
+
+\begin{corollary}[依存領域と一意性]\label{cor:14-domain-dependence}$\Box u=\Box v$ の $C^2$ 解で，$t=0$ のデータが $B(x_0,R)$ 上で一致するものは，円錐 $\{|x-x_0|<R-t,\ 0\le t<R\}$ 上で一致する．特に $\R^{1+n}$ 上の $\Box u=F$ の $C^2$ 解は Cauchy データで一意に定まる（$t<0$ も時間反転で同様）．
+\end{corollary}
+
+\begin{remark}
+定理~\ref{thm:14-finite-speed} は「信号は光速（ここでは $1$）を超えて伝わらない」ことの数学的表現であり，熱方程式（定理~\ref{thm:14-heat}(3)）と鋭い対照をなす．同じエネルギー法は Lorentz 多様体上の波動方程式に一般化され（ch43），因果構造（ch41）と結びつく．
+\end{remark}
+
+\subsection*{\S\ref{sec:14-4} の演習}
+
+\begin{exercise}\label{ex:14-s4-dalembert}
+1 次元の波動方程式の解は $u(t,x)=\frac12(f(x+t)+f(x-t))+\frac12\int_{x-t}^{x+t}g$（d'Alembert の公式）であることを定理~\ref{thm:14-wave} の Fourier 表示から導き，定理~\ref{thm:14-finite-speed} を直接確かめよ．
+\end{exercise}
+\begin{solution}
+$\cos(t\xi)\hat f=\frac12(e^{\ii t\xi}+e^{-\ii t\xi})\hat f$ は平行移動の Fourier 変換．$\frac{\sin t\xi}\xi=\frac1{2}\int_{-t}^te^{\ii s\xi}\dd s$ から積分項．$u(t,x)$ は $[x-t,x+t]$ 上のデータのみに依存する．
+\end{solution}

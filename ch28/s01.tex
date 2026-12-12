@@ -1,0 +1,80 @@
+\section{不変多項式と Chern--Weil 準同型}\label{sec:28-1}
+
+\begin{definition}[不変多項式]\label{def:28-invariant-polynomial}
+$\K=\R$ または $\C$ とする．対称な $k$ 重線形写像 $f\colon\mathfrak g\times\dots\times\mathfrak g\to\K$ で
+\[
+f(\operatorname{Ad}_gX_1,\dots,\operatorname{Ad}_gX_k)=f(X_1,\dots,X_k)\qquad(\forall g\in G)
+\]
+を満たすものを $k$ 次の\textbf{不変多項式}といい，その全体を $I^k(G)$ と書く．$f(X)\defeq f(X,\dots,X)$ と書き，対称化
+\[
+(fg)(X_1,\dots,X_{k+l})\defeq\frac1{(k+l)!}\sum_\sigma f(X_{\sigma(1)},\dots,X_{\sigma(k)})\,g(X_{\sigma(k+1)},\dots,X_{\sigma(k+l)})
+\]
+で $I(G)=\bigoplus_kI^k(G)$ は可換環をなす（$(fg)(X)=f(X)g(X)$）．
+\end{definition}
+
+\begin{example}\label{ex:28-invariant-polynomials}
+$G=\GL(n,\C)$ または $\U(n)$ について，$X\mapsto\operatorname{tr}(X^k)$ と，展開
+\[
+\det\Bigl(1+\frac{\ii}{2\pi}X\Bigr)=\sum_{k=0}^nc_k(X)
+\]
+の $k$ 次斉次部分 $c_k(X)$ は不変多項式（の対角値）である（$\operatorname{tr}((gXg^{-1})^k)=\operatorname{tr}(X^k)$，$\det(g(\cdot)g^{-1})=\det$）．斉次多項式 $P(X)$ はその偏極 $f(X_1,\dots,X_k)\defeq\frac1{k!}\partial_{t_1}\cdots\partial_{t_k}P(t_1X_1+\dots+t_kX_k)$ により対称多重線形写像と一対一に対応する．
+\end{example}
+
+\begin{lemma}[無限小不変性]\label{lem:28-infinitesimal}
+$f\in I^k(G)$ ならば，任意の $\xi,X_i\in\mathfrak g$ について $\sum_{i=1}^kf(X_1,\dots,[\xi,X_i],\dots,X_k)=0$．
+\end{lemma}
+\begin{proof}
+$f(\operatorname{Ad}_{\exp t\xi}X_1,\dots)=f(X_1,\dots)$ を $t=0$ で微分し，$\frac{\dd}{\dd t}\operatorname{Ad}_{\exp t\xi}X|_{t=0}=[\xi,X]$（ch22 命題~\ref{prop:22-ad}）を用いる．
+\end{proof}
+
+$\mathfrak g$ 値の形式 $\alpha_i$（次数 $d_i$）について，$f(\alpha_1,\dots,\alpha_k)$ を $\mathfrak g$ の基底での展開 $\alpha_i=\alpha_i^ae_a$ により $f(e_{a_1},\dots,e_{a_k})\,\alpha_1^{a_1}\wedge\dots\wedge\alpha_k^{a_k}$ と定める．
+
+\begin{lemma}\label{lem:28-df}
+$\omega$ を接続形式，$\alpha_i\in\Omega^{d_i}_{\operatorname{Ad}}(P;\mathfrak g)$ とすると，$f(\alpha_1,\dots,\alpha_k)$ は $P$ 上のテンソル的（水平かつ $G$ 不変）な形式で，
+\[
+d f(\alpha_1,\dots,\alpha_k)=\sum_{i=1}^k(-1)^{d_1+\dots+d_{i-1}}f(\alpha_1,\dots,d^\omega\alpha_i,\dots,\alpha_k).
+\]
+\end{lemma}
+\begin{proof}
+水平性は各 $\alpha_i$ の水平性から，$G$ 不変性は $\operatorname{Ad}$ 不変性から．$d$ の Leibniz 則から左辺は $\sum_i(-1)^{d_1+\dots+d_{i-1}}f(\dots,d\alpha_i,\dots)$．$d^\omega\alpha_i=d\alpha_i+[\omega\wedge\alpha_i]$ なので，差
+\[
+\sum_i(-1)^{d_1+\dots+d_{i-1}}f(\alpha_1,\dots,[\omega\wedge\alpha_i],\dots,\alpha_k)
+\]
+が $0$ であることを示せばよい．$[\omega\wedge\alpha_i]=\omega^a\wedge[e_a,\alpha_i]$（$[e_a,\alpha_i]\defeq\alpha_i^b[e_a,e_b]$）で，$\omega^a$ を先頭に移す符号が $(-1)^{d_1+\dots+d_{i-1}}$ なので，差は $\omega^a\wedge\sum_if(\alpha_1,\dots,[e_a,\alpha_i],\dots,\alpha_k)$．補題~\ref{lem:28-infinitesimal} をスカラー形式の係数ごとに適用すると $0$．
+\end{proof}
+
+\begin{lemma}[基本形式]\label{lem:28-basic}
+$\pi^*\colon\Omega^*(M)\to\Omega^*(P)$ は単射で，その像は水平かつ $G$ 不変な形式（\textbf{基本形式}）の全体である．
+\end{lemma}
+\begin{proof}
+命題~\ref{prop:27-tensorial} の自明な表現 $\rho=1$ の場合．
+\end{proof}
+
+\begin{theorem}[Chern--Weil]\label{thm:28-chern-weil}
+$f\in I^k(G)$，$\omega$ を主 $G$ 束 $P\to M$ の接続形式，$\Omega$ をその曲率とする．
+\begin{enumerate}
+\item $f(\Omega)$ はある $f(\omega)_M\in\Omega^{2k}(M)$ の引き戻しであり，閉形式である．
+\item そのコホモロジー類 $[f(\omega)_M]\in H^{2k}_{\mathrm{dR}}(M)$（$\K=\C$ なら複素係数）は $\omega$ によらない．
+\item $w\colon I(G)\to H^{\mathrm{even}}_{\mathrm{dR}}(M)$, $f\mapsto[f(\Omega)]$ は環準同型である（\textbf{Chern--Weil 準同型}）．
+\item 滑らかな写像 $h\colon N\to M$ について $w_{h^*P}=h^*\circ w_P$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Omega$ は $\operatorname{Ad}$ 型テンソル的（定理~\ref{thm:27-structure}）なので，補題~\ref{lem:28-df} により $f(\Omega)$ は基本形式で，補題~\ref{lem:28-basic} から $M$ 上の形式を定める．補題~\ref{lem:28-df} と Bianchi 恒等式（定理~\ref{thm:27-bianchi}）$d^\omega\Omega=0$ から $df(\Omega)=0$，$\pi^*$ が単射で $d$ と可換なので $M$ 上でも閉．
+(2) は \S\ref{sec:28-4} の定理~\ref{thm:28-transgression}（補題~\ref{lem:28-df} のみを用いて証明する）で $f(\Omega_1)-f(\Omega_0)=d(\text{基本形式})$ を示すことから従う．
+(3) $(fg)(\Omega)=f(\Omega)\wedge g(\Omega)$（$\Omega$ は偶数次なので積の順序によらない）．
+(4) $h^*P$ 上の引き戻し接続 $\tilde h^*\omega$（$\tilde h\colon h^*P\to P$ は束写像）の曲率は $\tilde h^*\Omega$ で，$f(\tilde h^*\Omega)=\tilde h^*f(\Omega)$．
+\end{proof}
+
+\begin{remark}[ベクトル束の場合]
+複素ベクトル束 $E$（階数 $n$）に接続 $\nabla$ が与えられれば，局所枠でその曲率行列 $R^\nabla$ は $\mathfrak{gl}(n,\C)$ 値 2 形式で，枠を変えると $g^{-1}R^\nabla g$ と変換する．したがって $\GL(n,\C)$ の不変多項式 $f$ について $f(R^\nabla)$ は大域的な閉形式で（枠束 $\mathrm{Fr}(E)$ 上の接続に対する定理~\ref{thm:28-chern-weil} の適用），そのコホモロジー類は $\nabla$ によらない．以下ではこの形で用いる．
+\end{remark}
+
+\subsection*{\S\ref{sec:28-1} の演習}
+
+\begin{exercise}\label{ex:28-s1-abelian}
+$G$ が可換ならば，$\mathfrak g^*$ の任意の対称積は不変多項式であることを示し，$\U(1)$ では $I(\U(1))=\R[x]$（$x(\ii t)=t$）であることを確かめよ．
+\end{exercise}
+\begin{solution}
+可換群では $\operatorname{Ad}$ は自明．$\mathfrak u(1)=\ii\R$ は 1 次元なので，$k$ 次の対称多重線形写像は $x^k$ の定数倍．
+\end{solution}

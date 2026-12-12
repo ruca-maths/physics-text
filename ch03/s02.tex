@@ -1,0 +1,161 @@
+\section{全微分と偏微分}\label{sec:03-2}
+
+本節では $U\subset\R^n$ を開集合とする．
+
+\subsection{全微分}
+
+\begin{definition}[全微分]\label{def:03-differential}
+$f\colon U\to\R^m$, $a\in U$ とする．線形写像 $A\in\Hom(\R^n,\R^m)$ で
+\[
+\lim_{h\to0}\frac{\norm{f(a+h)-f(a)-Ah}}{\norm h}=0
+\]
+を満たすものが存在するとき，$f$ は $a$ で\textbf{（全）微分可能}であるといい，$A$ を $f$ の $a$ における\textbf{微分}（全微分）と呼んで $Df(a)$ と書く．$U$ の各点で微分可能なとき $f$ は $U$ 上微分可能であるという．
+\end{definition}
+
+同値な言い換え：$f(a+h)=f(a)+Ah+r(h)$, $\norm{r(h)}/\norm h\to0$．すなわち $f$ は $a$ の近くで\emph{アフィン写像} $h\mapsto f(a)+Ah$ で一次の精度で近似される．
+
+\begin{proposition}[微分の一意性と連続性]\label{prop:03-diff-unique}
+(1) $Df(a)$ は存在すれば一意である．(2) $f$ が $a$ で微分可能ならば $a$ で連続である．
+\end{proposition}
+\begin{proof}
+(1) $A,B$ がともに条件を満たせば $\norm{(A-B)h}/\norm h\to0$．単位ベクトル $e$ について $h=te$（$t\to0$）とすれば $\norm{(A-B)e}=0$．
+(2) $\norm{f(a+h)-f(a)}\le\norm A\norm h+\norm{r(h)}\to0$．
+\end{proof}
+
+\begin{definition}[方向微分・偏微分・Jacobi 行列]\label{def:03-partial}
+$v\in\R^n$ について
+\[
+\partial_vf(a)\defeq\lim_{t\to0}\frac{f(a+tv)-f(a)}t
+\]
+が存在するとき，これを $v$ 方向の\textbf{方向微分}という．$v=e_j$ のとき $\partial_jf(a)=\dfrac{\partial f}{\partial x_j}(a)$ と書き\textbf{偏微分}という．$f=(f_1,\dots,f_m)$ のすべての偏微分が存在するとき，$m\times n$ 行列
+\[
+J_f(a)\defeq\Bigl(\frac{\partial f_i}{\partial x_j}(a)\Bigr)_{i,j}
+\]
+を\textbf{Jacobi 行列}という．$m=n$ のとき $\det J_f(a)$ を \textbf{Jacobian} という．$m=1$ のとき $\nabla f(a)\defeq(\partial_1f(a),\dots,\partial_nf(a))^{\mathsf T}$ を\textbf{勾配}という．
+\end{definition}
+
+\begin{proposition}[微分と偏微分]\label{prop:03-diff-partial}
+$f$ が $a$ で微分可能ならば，すべての方向微分が存在して $\partial_vf(a)=Df(a)v$．特に $Df(a)$ の表現行列は Jacobi 行列 $J_f(a)$ であり，$m=1$ のとき
+\[
+Df(a)h=\nabla f(a)\cdot h=\sum_{j=1}^n\frac{\partial f}{\partial x_j}(a)h_j .
+\]
+\end{proposition}
+\begin{proof}
+$\norm{\frac{f(a+tv)-f(a)}t-Df(a)v}=\frac{\norm{r(tv)}}{|t|}\to0$．
+\end{proof}
+
+\begin{remark}[勾配の幾何学的意味]
+$m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\partial_vf(a)=\nabla f(a)\cdot v\le\norm{\nabla f(a)}$（Cauchy--Schwarz）で，等号は $v=\nabla f(a)/\norm{\nabla f(a)}$．すなわち勾配は $f$ が最も急に増加する方向を向き，その大きさは最大増加率である．また $\nabla f(a)$ は等位集合 $\{f=f(a)\}$ に直交する（\S\ref{sec:03-4}）．
+\end{remark}
+
+\begin{example}\label{ex:03-diff-examples}
+(1) 線形写像 $f(x)=Ax$ は $Df(a)=A$（剰余は $0$）．アフィン写像も同様．
+(2) $f(x)=x^{\mathsf T}Bx$（$B$ 対称）は $f(a+h)=f(a)+2a^{\mathsf T}Bh+h^{\mathsf T}Bh$ で $|h^{\mathsf T}Bh|\le\norm B\norm h^2$ なので $Df(a)h=2a^{\mathsf T}Bh$，$\nabla f(a)=2Ba$．
+(3) $f(x)=\norm x$ は $x\ne0$ で $\nabla f(x)=x/\norm x$，$x=0$ で微分可能でない（$\partial_{e_1}$ が存在しない）．
+(4) $\det\colon M_n(\R)\to\R$ は $I$ で $D\det(I)H=\tr H$（成分の公式で $\det(I+H)=1+\tr H+O(\norm H^2)$）．
+(5) $\GL(n,\R)\ni X\mapsto X^{-1}$ は $D(X^{-1})H=-X^{-1}HX^{-1}$（Neumann 級数 ch02 命題~\ref{prop:02-neumann} から $(X+H)^{-1}=X^{-1}-X^{-1}HX^{-1}+O(\norm H^2)$）．
+\end{example}
+
+\begin{example}[偏微分可能だが微分可能でない関数]\label{ex:03-partial-not-diff}
+$f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．$g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0)=0$ はすべての方向微分 $\partial_vg(0)=v_1^2v_2/\norm v^2$ をもつが，これは $v$ について線形でないので微分可能でない．
+\end{example}
+
+\subsection{微分の計算規則}
+
+\begin{proposition}[線形性と積の微分]\label{prop:03-diff-rules}
+$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a$ で微分可能ならば，$af+bg$, $\varphi f$, $f\cdot g$ も微分可能で
+\[
+D(af+bg)=aDf+bDg,\quad D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h,
+\]
+\[
+D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h).
+\]
+\end{proposition}
+\begin{proof}
+積については $\varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))$ を展開し，剰余項が $o(\norm h)$ であることを $f$ の連続性から確かめる．
+\end{proof}
+
+\begin{theorem}[連鎖律]\label{thm:03-chain}
+$U\subset\R^n$, $V\subset\R^m$ を開集合，$g\colon U\to V$ が $a$ で，$f\colon V\to\R^p$ が $g(a)$ で微分可能ならば，$f\circ g$ は $a$ で微分可能で
+\[
+D(f\circ g)(a)=Df(g(a))\,Dg(a)\qquad\Bigl(\text{成分で }\frac{\partial(f\circ g)_i}{\partial x_j}=\sum_{k=1}^m\frac{\partial f_i}{\partial y_k}\frac{\partial g_k}{\partial x_j}\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+$A=Dg(a)$, $B=Df(g(a))$, $k(h)\defeq g(a+h)-g(a)=Ah+r_g(h)$ とする．$h$ が小さいとき $\norm{r_g(h)}\le\norm h$ なので $\norm{k(h)}\le(\norm A+1)\norm h$．
+\[
+f(g(a+h))-f(g(a))-BAh=\bigl[f(g(a)+k)-f(g(a))-Bk\bigr]+B\,r_g(h).
+\]
+第 1 項は $r_f(k)$ で，$\norm{r_f(k)}/\norm k\to0$（$k\to0$）と $\norm k\le(\norm A+1)\norm h$ から $o(\norm h)$（$k=0$ の場合は第 1 項は $0$）．第 2 項は $\norm B\norm{r_g(h)}=o(\norm h)$．
+\end{proof}
+
+\begin{example}[極座標での偏微分]
+$f(x,y)$ と $F(r,\theta)=f(r\cos\theta,r\sin\theta)$ について，連鎖律より
+\[
+\partial_rF=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf,\qquad\partial_\theta F=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf .
+\]
+\end{example}
+
+\subsection{\texorpdfstring{$C^1$}{C1} 級写像}
+
+\begin{definition}[$C^1$ 級]
+$f\colon U\to\R^m$ が $U$ 上微分可能で，$Df\colon U\to\Hom(\R^n,\R^m)$ が連続であるとき，$f$ は \textbf{$C^1$ 級}であるという．その全体を $C^1(U;\R^m)$ と書く．
+\end{definition}
+
+\begin{theorem}[$C^1$ 級の判定]\label{thm:03-C1-criterion}
+$f\colon U\to\R^m$ のすべての偏導関数 $\partial_jf_i$ が $U$ 上で存在して連続ならば，$f$ は $C^1$ 級である．逆に $C^1$ 級ならば偏導関数はすべて連続である．
+\end{theorem}
+\begin{proof}
+成分ごとに考え $m=1$ とする．$a\in U$, $B(a,r)\subset U$，$\norm h<r$ とし，$y_0=a$, $y_j=a+\sum_{l\le j}h_le_l$ とおく（$y_j\in B(a,r)$）．$t\mapsto f(y_{j-1}+te_j)$ に 1 変数の平均値定理（ch01 定理~\ref{thm:01-mvt}）を適用すると，$y_{j-1}$ と $y_j$ を結ぶ線分上の点 $\xi_j$ で
+\[
+f(a+h)-f(a)=\sum_{j=1}^n\bigl(f(y_j)-f(y_{j-1})\bigr)=\sum_{j=1}^nh_j\,\partial_jf(\xi_j).
+\]
+よって
+\[
+\Bigl|f(a+h)-f(a)-\sum_j\partial_jf(a)h_j\Bigr|\le\norm h\sum_j|\partial_jf(\xi_j)-\partial_jf(a)|,
+\]
+$\norm{\xi_j-a}\le\norm h$ と偏導関数の連続性から右辺は $o(\norm h)$．$Df$ の連続性は Jacobi 行列の成分の連続性と同値（作用素ノルムと成分の最大値ノルムの同値性，定理~\ref{thm:03-norm-equiv}）．
+\end{proof}
+
+\begin{theorem}[平均値不等式]\label{thm:03-mvi}
+$f\colon U\to\R^m$ が微分可能で，線分 $[x,y]=\{x+t(y-x)\st t\in[0,1]\}\subset U$ ならば
+\[
+\norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{Df(z)}\cdot\norm{y-x}.
+\]
+特に $U$ が凸で $\norm{Df}\le M$ ならば $f$ は $U$ 上 $M$-Lipschitz である．$U$ が領域で $Df\equiv0$ ならば $f$ は定数である．
+\end{theorem}
+\begin{proof}
+$u=f(y)-f(x)$ とし $\varphi(t)=u\cdot f(x+t(y-x))$ とおく．連鎖律により $\varphi$ は $[0,1]$ で微分可能で，1 変数の平均値定理により $\tau\in(0,1)$ があって
+\[
+\norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)}\,\norm{y-x},
+\]
+ここで $z=x+\tau(y-x)$．
+最後の主張：$f(x)=c$ となる点の集合は閉（連続性），かつ開（各点の球の上で定数）であり，領域の弧状連結性から $U$ 全体（命題~\ref{prop:03-connected} の議論）．
+\end{proof}
+
+\begin{remark}
+$m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」という等式型の平均値定理は成り立たない：$f(t)=(\cos t,\sin t)$ は $f(2\pi)-f(0)=0$ だが $f'(t)\ne0$．
+\end{remark}
+
+\subsection*{\S\ref{sec:03-2} の演習}
+
+\begin{exercise}\label{ex:03-s2-det}
+$\det\colon M_n(\R)\to\R$ の $X\in\GL(n,\R)$ における微分が $D\det(X)H=\det X\cdot\tr(X^{-1}H)$ であることを示せ（Jacobi の公式）．
+\end{exercise}
+\begin{solution}
+$\det(X+H)=\det X\det(I+X^{-1}H)$ と例~\ref{ex:03-diff-examples}(4)．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s2-euler}
+$f\colon\R^n\setminus\{0\}\to\R$ が $C^1$ 級で $\alpha$ 次の正斉次（$f(tx)=t^\alpha f(x)$, $t>0$）ならば $x\cdot\nabla f(x)=\alpha f(x)$ を示せ（Euler の関係式）．
+\end{exercise}
+\begin{solution}
+$t$ で微分して $t=1$ とおく（連鎖律）．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s2-radial}
+$f(x)=g(\norm x)$（$g\in C^1(0,\infty)$）について $\nabla f(x)=g'(\norm x)\,x/\norm x$ を示し，Newton ポテンシャル $V(x)=-GMm/\norm x$ の力 $-\nabla V$ を求めよ．
+\end{exercise}
+\begin{solution}
+連鎖律と例~\ref{ex:03-diff-examples}(3)．$-\nabla V=-GMm\,x/\norm x^3$（中心に向かう逆二乗の引力）．
+\end{solution}

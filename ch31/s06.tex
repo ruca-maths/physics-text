@@ -1,0 +1,68 @@
+\section{リボン圏・融合圏・モジュラーテンソル圏}\label{sec:31-6}
+
+以下，結合同型を省略し，$\K=\C$ とする．
+
+\begin{definition}[リボン圏]\label{def:31-ribbon}
+剛性な組紐モノイダル圏 $\mathcal C$ の\textbf{ツイスト}とは自然同型 $\theta_A\colon A\to A$ で
+\[
+\theta_{A\otimes B}=c_{B,A}\circ c_{A,B}\circ(\theta_A\otimes\theta_B),\qquad\theta_I=\mathrm{id},\qquad(\theta_A)^*=\theta_{A^*}
+\]
+を満たすものをいう．ツイストをもつ剛性組紐モノイダル圏を\textbf{リボン圏}という．リボン圏では，定義~\ref{def:31-trace} の対称性 $c_{A,A^*}$ を $c_{A,A^*}\circ(\theta_A\otimes\mathrm{id})$ に置き換えて（\textbf{量子）トレース} $\operatorname{tr}_q$ と\textbf{量子次元} $d_A\defeq\operatorname{tr}_q(\mathrm{id}_A)$ を定める．
+\end{definition}
+
+対称モノイダル圏は $\theta=\mathrm{id}$ でリボン圏であり，量子トレースは \S\ref{sec:31-3} のトレースに一致する．量子トレースは巡回性 $\operatorname{tr}_q(gf)=\operatorname{tr}_q(fg)$，乗法性 $\operatorname{tr}_q(f\otimes g)=\operatorname{tr}_q(f)\operatorname{tr}_q(g)$ をもつ（\RLabel{引用}\cite{M46}；対称な場合の巡回性は命題~\ref{prop:31-trace}）．
+
+\begin{definition}[融合圏]\label{def:31-fusion}
+$\C$ 線形（$\Hom$ が有限次元複素線形空間で合成・$\otimes$ が双線形）な剛性モノイダル圏 $\mathcal C$ が\textbf{融合圏}であるとは，半単純（任意の対象は単純対象の有限直和）で，単純対象の同型類は有限個 $\{X_0=I,X_1,\dots,X_r\}$，$\operatorname{End}(I)=\C$ であることをいう．\textbf{融合則} $N_{ij}^k\in\N$ を
+\[
+X_i\otimes X_j\cong\bigoplus_kN_{ij}^kX_k
+\]
+で定める（Schur の補題により $\operatorname{End}(X_i)=\C$ で，$N_{ij}^k=\dim\Hom(X_k,X_i\otimes X_j)$）．
+\end{definition}
+
+\begin{proposition}[量子次元の性質]\label{prop:31-quantum-dimension}
+リボン融合圏で，量子次元は $d_{A\oplus B}=d_A+d_B$, $d_{A\otimes B}=d_Ad_B$ を満たす．したがって $d_id_j=\sum_kN_{ij}^kd_k$，すなわち $(d_0,\dots,d_r)$ は各行列 $N_i\defeq(N_{ij}^k)_{j,k}$ の固有値 $d_i$ の固有ベクトルである．
+\end{proposition}
+\begin{proof}
+加法性は直和の射影と包含 $p_\alpha,\iota_\alpha$（$\sum\iota_\alpha p_\alpha=\mathrm{id}$, $p_\alpha\iota_\beta=\delta_{\alpha\beta}$）について巡回性から $\operatorname{tr}_q(\mathrm{id})=\sum_\alpha\operatorname{tr}_q(\iota_\alpha p_\alpha)=\sum_\alpha\operatorname{tr}_q(p_\alpha\iota_\alpha)$．乗法性は量子トレースの乗法性．最後の主張は $X_i\otimes X_j$ の分解に両者を適用する．
+\end{proof}
+
+\begin{example}[Fibonacci 圏]\label{ex:31-fibonacci}
+単純対象 $1,\tau$，融合則 $\tau\otimes\tau\cong1\oplus\tau$ をもつユニタリ（$d_i>0$）融合圏では，$d_\tau^2=1+d_\tau$ から $d_\tau=\frac{1+\sqrt5}2$（黄金比）．これは $N_\tau=\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix}$ の Perron--Frobenius 固有値である．このような圏が存在すること（$SU(2)_3$ あるいは $(G_2)_1$ の Chern--Simons 理論から得られる）は \RLabel{引用}\cite{M48}．Fibonacci 任意粒子 $n$ 個の融合空間の次元は Fibonacci 数で増え，組紐群の表現の像は稠密で，普遍的な位相的量子計算が可能である（\RLabel{引用}\cite{Q11}）．
+\end{example}
+
+\begin{definition}[モジュラーテンソル圏]\label{def:31-mtc}
+リボン融合圏で，行列
+\[
+S_{ij}\defeq\operatorname{tr}_q\bigl(c_{X_j,X_i^*}\circ c_{X_i^*,X_j}\bigr)\qquad(0\le i,j\le r)
+\]
+が可逆であるものを\textbf{モジュラーテンソル圏}という．$T_{ij}\defeq\delta_{ij}\theta_i$（$\theta_{X_i}=\theta_i\mathrm{id}$）とする．
+\end{definition}
+
+\begin{proposition}\label{prop:31-symmetric-not-modular}
+対称融合圏（$\theta=\mathrm{id}$）では $S_{ij}=d_{i}d_j$（$d_{i^*}=d_i$）で，$S$ の階数は $1$．したがって単純対象が二つ以上ある対称融合圏はモジュラーでない．
+\end{proposition}
+\begin{proof}
+対称ならば $c_{X_j,X_i^*}c_{X_i^*,X_j}=\mathrm{id}$ で，$S_{ij}=\operatorname{tr}(\mathrm{id}_{X_i^*\otimes X_j})=d_{i^*}d_j$．$d_{i^*}=d_i$ は双対の量子次元の性質（$\operatorname{tr}(f^*)=\operatorname{tr}(f)$）．$S$ は $(d_i)$ の外積で階数 1．
+\end{proof}
+
+\begin{theorem}[モジュラー群の表現と Verlinde の公式]\label{thm:31-verlinde}
+\RLabel{引用}\cite{M48}, \cite{F09} 付録 A．モジュラーテンソル圏では，適当な正規化のもとで $S,T$ は $\SL(2,\Z)$ の射影表現を与え，融合則は
+\[
+N_{ij}^k=\sum_m\frac{S_{im}S_{jm}\overline{S_{km}}}{S_{0m}}
+\]
+（\textbf{Verlinde の公式}）で $S$ から決まる．
+\end{theorem}
+
+\begin{remark}
+モジュラーテンソル圏は (2+1) 次元の位相的場の量子論（Reshetikhin--Turaev，ch88），2 次元の有理共形場理論の表現の圏（ch87），トポロジカル秩序をもつ物質の任意粒子の代数的理論を統一的に記述する．物理では $S$ 行列はトーラス上の基底状態の変換や任意粒子の相互統計を，$T$ 行列は位相的スピン $e^{2\pi\ii h_i}=\theta_i$ を表す．
+\end{remark}
+
+\subsection*{\S\ref{sec:31-6} の演習}
+
+\begin{exercise}\label{ex:31-s6-pointed}
+$\Gamma=\Z/2$ と組紐 $\beta(g,h)=\ii^{gh}$ による $\Gamma$ 次数付き空間の圏（例~\ref{ex:31-braided-examples}(3)；結合同型も適切にとる）は「半フェルミオン（semion）」の圏である．$S$ 行列が $\frac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ に比例することを，$S_{ij}=\beta(i,j)\beta(j,i)\,d_id_j$（$d_i=1$）として確かめよ．
+\end{exercise}
+\begin{solution}
+$S_{00}=S_{01}=S_{10}=1$, $S_{11}=\beta(1,1)^2=\ii^2=-1$．$\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ は可逆で，正規化 $\frac1{\sqrt2}$ でユニタリ．
+\end{solution}

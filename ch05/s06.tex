@@ -1,0 +1,60 @@
+\section{連結性}\label{sec:05-5}
+
+\begin{definition}[連結性]\label{def:05-connected}
+位相空間 $X$ について
+\begin{align*}
+X\text{ が\textbf{連結}}&\defiff\nexists U,V\in\mathcal O\setminus\{\emptyset\}\ \ (X=U\cup V,\ U\cap V=\emptyset)\\
+&\iff X\text{ の開かつ閉な部分集合は }\emptyset,X\text{ のみ},\\
+X\text{ が\textbf{弧状連結}}&\defiff\forall x,y\in X\ \exists\gamma\colon[0,1]\to X\text{ 連続}\ \ (\gamma(0)=x,\ \gamma(1)=y).
+\end{align*}
+各点の任意の近傍が連結な（弧状連結な）近傍を含むとき\textbf{局所連結}（\textbf{局所弧状連結}）という．$x$ を含む連結部分集合全体の和を $x$ の\textbf{連結成分}という．
+\end{definition}
+
+\begin{proposition}[連結性の基本性質]\label{prop:05-connected}
+\begin{enumerate}
+\item $\R$ の部分集合が連結 $\Leftrightarrow$ 区間．
+\item 連結集合の連続像は連結．
+\item 弧状連結ならば連結．
+\item 共通点をもつ連結集合の族の和は連結．$A$ が連結で $A\subset B\subset\bar A$ ならば $B$ は連結．
+\item 連結成分は連結な閉集合で，$X$ は連結成分の直和に分割される．
+\item 連結かつ局所弧状連結ならば弧状連結．特に連結な開集合 $U\subset\R^n$ は弧状連結．
+\item 連結空間の積は連結．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 区間でない $A$ は $a<c<b$, $a,b\in A$, $c\notin A$ をもち，$A\cap(-\infty,c)$, $A\cap(c,\infty)$ で分割される．逆に区間 $I$ と，$I$ の開かつ閉な部分集合 $A\ni a$ について，$b\in I$, $b>a$ とし $s=\sup\{t\in[a,b]\st[a,t]\subset A\}$ とおく．$A$ は閉なので $s\in A$，$s<b$ ならば $A$ が開であることから $[s,s+\delta)\subset A$ となり $s$ の定義に反する．よって $[a,b]\subset A$．$b<a$ も同様で $A=I$．
+(2) 像の開かつ閉な部分集合の逆像は開かつ閉．
+(3) 開かつ閉な集合 $A\ni x$ と $y\in X$ を結ぶ道 $\gamma$ について，$\gamma^{-1}(A)$ は $[0,1]$ の開かつ閉な集合で $0$ を含むので全体，$y\in A$．
+(4) 和 $\bigcup A_\lambda$ の開かつ閉な部分集合 $W$ について，$W\cap A_\lambda$ は $A_\lambda$ で開かつ閉なので $\emptyset$ か $A_\lambda$；共通点 $p$ が $W$ に属するかで全体が決まる．後半：$B$ の開かつ閉な $W$ について $W\cap A$ は $\emptyset$ か $A$；$W\cap A=\emptyset$ ならば $B\setminus W$ は $A$ を含む $B$ の閉集合で，$B\subset\bar A$ から $B\setminus W=B$．
+(5) (4) から連結成分は連結で，その閉包も連結なので閉．同値関係の同値類．
+(6) $x$ と道で結べる点の集合は開（局所弧状連結）かつ閉（補集合も開）．
+(7) $(x_1,y_1),(x_2,y_2)\in X\times Y$ について，$X\times\{y_1\}\cong X$ と $\{x_2\}\times Y\cong Y$ は連結で共通点 $(x_2,y_1)$ をもつので和は連結．任意の 2 点が一つの連結集合に含まれるので $X\times Y$ は連結（(4) を固定点を含む集合の族に適用）．
+\end{proof}
+
+\begin{example}[連結だが弧状連結でない空間]\label{ex:05-sine-curve}
+$S=\{(x,\sin(1/x))\st0<x\le1\}$ の閉包 $\bar S=S\cup(\{0\}\times[-1,1])$（位相幾何学者の正弦曲線）は，$S$ が連結（$(0,1]$ の連続像）なので (4) により連結だが，弧状連結でない（ch03 演習~\ref{ex:03-s1-closure}）．
+\end{example}
+
+\begin{corollary}[中間値の定理]
+連結空間 $X$ 上の連続関数 $f\colon X\to\R$ について $f(X)$ は区間である．
+\end{corollary}
+
+\begin{example}[位相不変量としての連結性]
+$\R$ と $\R^2$ は同相でない：$\R\setminus\{0\}$ は連結でないが，$\R^2\setminus\{p\}$ は弧状連結．同様に $[0,1]$ と $S^1$ は同相でない（$S^1$ から 1 点を除いても連結）．
+\end{example}
+
+\subsection*{\S\ref{sec:05-5} の演習}
+
+\begin{exercise}\label{ex:05-s6-GL}
+$\GL(n,\R)$ は連結でないこと，$\GL(n,\C)$ は弧状連結であることを示せ．
+\end{exercise}
+\begin{solution}
+$\det$ は $\GL(n,\R)$ から $\R\setminus\{0\}$ への連続な全射．$\GL(n,\C)$：$A,B$ について $z\mapsto\det((1-z)A+zB)$ は多項式で零点は有限個なので，$0$ から $1$ への $\C$ 内の道で零点を避けるものがあり，$(1-z)A+zB$ が $A$ と $B$ を結ぶ．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s6-components}
+$\mathbb Q$（部分空間位相）の連結成分は一点集合であることを示せ（\textbf{完全不連結}）．
+\end{exercise}
+\begin{solution}
+2 点 $p<q$ を含む部分集合は，間の無理数 $c$ で分割される．
+\end{solution}

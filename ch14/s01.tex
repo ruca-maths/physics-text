@@ -1,0 +1,58 @@
+\section{弱解と Lax--Milgram の定理}\label{sec:14-1}
+
+\begin{definition}[Sobolev 空間 $H^1(\Omega)$]
+\begin{gather*}
+H^1(\Omega)\defeq\{u\in L^2(\Omega)\st\partial_ju\in L^2(\Omega)\ (1\le j\le n)\},\\
+\ip uv_{H^1}\defeq\ip uv+\sum_{j=1}^n\ip{\partial_ju}{\partial_jv}
+\end{gather*}
+（微分は超関数の意味，ch13）．$C_c^\infty(\Omega)$ の $H^1(\Omega)$ における閉包を $H^1_0(\Omega)$ と書く（「境界で $0$」の弱い定式化）．
+\end{definition}
+
+\begin{proposition}\label{prop:14-H1}$H^1(\Omega)$ は Hilbert 空間で，$H^1_0(\Omega)$ はその閉部分空間である．$\Omega=\R^n$ のとき $H^1_0(\R^n)=H^1(\R^n)$ は ch13 の $H^1$ と一致する．
+\end{proposition}
+\begin{proof}
+$u_k$ が $H^1$-Cauchy ならば $u_k\to u$, $\partial_ju_k\to v_j$（$L^2$）．$\varphi\in C_c^\infty$ について $\pair{\partial_ju}\varphi=-\int u\partial_j\varphi=-\lim\int u_k\partial_j\varphi=\lim\int\partial_ju_k\,\varphi=\int v_j\varphi$ なので $\partial_ju=v_j$．後半は ch13 命題~\ref{prop:13-sobolev-integer}．
+\end{proof}
+
+\begin{lemma}[Poincaré の不等式]\label{lem:14-poincare}$\Omega\subset\{x\mid|x_1|<R\}$ ならば $u\in H^1_0(\Omega)$ について $\norm u_{L^2}\le2R\norm{\partial_1u}_{L^2}$．
+\end{lemma}
+\begin{proof}
+$\varphi\in C_c^\infty(\Omega)$ を $0$ で延長すると $\varphi(x)=\int_{-R}^{x_1}\partial_1\varphi(s,x')\dd s$，Cauchy--Schwarz で $|\varphi(x)|^2\le2R\int_{-R}^R|\partial_1\varphi(s,x')|^2\dd s$．$x_1\in(-R,R)$ と $x'$ について積分すると（Fubini）$\norm\varphi^2\le4R^2\norm{\partial_1\varphi}^2$．両辺は $H^1$ ノルムについて連続なので閉包に延びる．
+\end{proof}
+
+\begin{theorem}[Lax--Milgram]\label{thm:14-lax-milgram}$V$ を Hilbert 空間，$a\colon V\times V\to\C$ を第 1 変数について共役線形・第 2 変数について線形な形式で
+\[
+|a(v,u)|\le M\norm v\norm u\quad(\text{有界性}),\qquad\Re a(u,u)\ge\alpha\norm u^2\quad(\text{強圧性},\ \alpha>0)
+\]
+を満たすものとする．このとき任意の $f\in V$ に対し，$a(v,u)=\ip vf$（$\forall v\in V$）を満たす $u\in V$ がただ一つ存在し，$\norm u\le\alpha^{-1}\norm f$．
+（$V$ 上の任意の有界な共役線形汎関数は Riesz の表現定理により $\ip\cdot f$ と書けるので，右辺は任意の有界共役線形汎関数でよい．）
+\end{theorem}
+\begin{proof}
+$u$ を固定すると $v\mapsto\overline{a(v,u)}$ は有界線形汎関数なので，Riesz の表現定理（ch09 定理~\ref{thm:09-riesz}）により $a(v,u)=\ip v{Au}$ となる $Au\in V$ が一意に定まる．$A$ は線形で $\norm A\le M$．強圧性から $\alpha\norm u^2\le\Re\ip u{Au}\le\norm u\norm{Au}$，すなわち $\norm{Au}\ge\alpha\norm u$ で，$A$ は単射かつ値域は閉．$w\perp\operatorname{Ran}A$ ならば $0=\Re\ip w{Aw}\ge\alpha\norm w^2$ なので値域は稠密．よって $A$ は全単射で $u=A^{-1}f$．
+\end{proof}
+
+\begin{theorem}[Dirichlet 問題の弱解]\label{thm:14-dirichlet}$\Omega$ を有界開集合，$a^{ij}\in L^\infty(\Omega)$（実数値）が一様楕円性 $\sum_{i,j}a^{ij}(x)\xi_i\xi_j\ge\theta|\xi|^2$（$\xi\in\R^n$, a.e.\ $x$, $\theta>0$）を満たし，$c\in L^\infty(\Omega)$, $c\ge0$ とする．$f\in L^2(\Omega)$ に対し
+\[
+\sum_{i,j}\int_\Omega a^{ij}\,\overline{\partial_iv}\,\partial_ju\,\dd x+\int_\Omega c\,\bar vu\,\dd x=\int_\Omega\bar vf\,\dd x\qquad(\forall v\in H^1_0(\Omega))
+\]
+を満たす $u\in H^1_0(\Omega)$（$-\sum\partial_i(a^{ij}\partial_ju)+cu=f$, $u|_{\partial\Omega}=0$ の\textbf{弱解}）がただ一つ存在し，$\norm u_{H^1}\le C\norm f_{L^2}$．
+\end{theorem}
+\begin{proof}
+左辺を $a(v,u)$ とおくと有界性は Cauchy--Schwarz から明らか．$\xi=\eta+\ii\zeta$（$\eta,\zeta\in\R^n$）について，$a^{ij}$ が実数値なので $\Re\sum a^{ij}\bar\xi_i\xi_j=\sum a^{ij}(\eta_i\eta_j+\zeta_i\zeta_j)\ge\theta|\xi|^2$（虚部に入る項 $\ii\sum a^{ij}(\eta_i\zeta_j-\zeta_i\eta_j)$ は純虚数）．よって $\Re a(u,u)\ge\theta\norm{\nabla u}^2\ge\frac{\theta}{1+4R^2}\norm u_{H^1}^2$（補題~\ref{lem:14-poincare}，$\Omega$ は有界なのである幅 $2R$ の帯に含まれる）．右辺 $v\mapsto\ip vf_{L^2}$ は $H^1_0$ 上の有界共役線形汎関数．定理~\ref{thm:14-lax-milgram}．
+\end{proof}
+
+\begin{corollary}[有界領域の Dirichlet Laplacian]\label{cor:14-dirichlet-laplacian}
+$\Omega$ を有界開集合とする．$C_c^\infty(\Omega)$ 上の $-\Delta$ の Friedrichs 拡張（ch12 定理~\ref{thm:12-friedrichs}）$-\Delta_D$ は，形式定義域 $H^1_0(\Omega)$ をもつ自己共役作用素で，$-\Delta_D\ge(4R^2)^{-1}$．さらに $-\Delta_D$ のレゾルベントはコンパクトであり，固有値 $0<\lambda_1\le\lambda_2\le\cdots\to\infty$（多重度込み）と，固有関数からなる $L^2(\Omega)$ の正規直交基底をもつ．
+\end{corollary}
+\begin{proof}
+$\ip\varphi{-\Delta\varphi}+\norm\varphi^2=\norm\varphi^2_{H^1}$ なので形式ノルムによる完備化は $H^1_0$．下界は補題~\ref{lem:14-poincare}．$(-\Delta_D)^{-1}$ は定理~\ref{thm:12-friedrichs} の証明の $B$ にあたり，$L^2\to H^1_0$ の有界作用素である．Rellich の定理（ch13 定理~\ref{thm:13-rellich}）によりこれは $L^2$ 上のコンパクトな自己共役作用素で，ch09 定理~\ref{thm:09-compact-spectral} を適用する．
+\end{proof}
+
+\subsection*{\S\ref{sec:14-1} の演習}
+
+\begin{exercise}\label{ex:14-s1-neumann}
+$\Omega$ を有界開集合とすると，$f\in L^2(\Omega)$ に対し $\int_\Omega(\overline{\nabla v}\cdot\nabla u+\bar vu)=\int_\Omega\bar vf$（$\forall v\in H^1(\Omega)$）を満たす $u\in H^1(\Omega)$ がただ一つ存在することを示せ（$-\Delta u+u=f$ の Neumann 問題の弱解）．
+\end{exercise}
+\begin{solution}
+左辺は $H^1(\Omega)$ の内積そのもの．Riesz の表現定理（あるいは Lax--Milgram，$\alpha=M=1$）．
+\end{solution}

@@ -1,0 +1,37 @@
+\section{Minkowski 時空上の Cauchy 問題}\label{sec:40-6}
+
+本節では真空（$J=0$）の Maxwell 方程式を Minkowski 時空 $\R\times\R^3$ で考える．Sobolev 空間 $H^s=H^s(\R^3;\R^3)$（ch14）を用いる．
+
+\begin{theorem}[Cauchy 問題の適切性と拘束の保存]\label{thm:40-cauchy}
+$s\ge1$ とし，$\mathbf E_0,\mathbf B_0\in H^s$ が\textbf{拘束方程式} $\operatorname{div}\mathbf E_0=0$, $\operatorname{div}\mathbf B_0=0$ を満たすとする．このとき
+\[
+\mathbf E,\mathbf B\in C(\R,H^s)\cap C^1(\R,H^{s-1})
+\]
+で，発展方程式 $\partial_t\mathbf E=\operatorname{curl}\mathbf B$, $\partial_t\mathbf B=-\operatorname{curl}\mathbf E$ と初期条件 $\mathbf E(0)=\mathbf E_0$, $\mathbf B(0)=\mathbf B_0$ を満たすものがただ一つ存在する．この解はすべての時刻で拘束方程式を満たし，データに連続に依存する：
+\[
+\|\mathbf E(t)\|_{H^s}+\|\mathbf B(t)\|_{H^s}\le C(1+|t|)\bigl(\|\mathbf E_0\|_{H^s}+\|\mathbf B_0\|_{H^s}\bigr).
+\]
+さらにエネルギー $\mathcal E(t)\defeq\frac12\int(|\mathbf E|^2+|\mathbf B|^2)\dd^3x$ は保存する．
+\end{theorem}
+\begin{proof}
+\emph{1. 波動方程式への帰着（一意性）.} 解 $(\mathbf E,\mathbf B)$ が上のクラスにあれば，超関数の意味で $\partial_t^2\mathbf E=\operatorname{curl}\partial_t\mathbf B=-\operatorname{curl}\operatorname{curl}\mathbf E=\Delta\mathbf E-\nabla\operatorname{div}\mathbf E$．後で示すように拘束は保存するので（3. の議論は解の一意性の証明にも使える：$\partial_t\operatorname{div}\mathbf E=\operatorname{div}\operatorname{curl}\mathbf B=0$ から $\operatorname{div}\mathbf E(t)=\operatorname{div}\mathbf E_0=0$），$\partial_t^2\mathbf E=\Delta\mathbf E$．各成分は初期値 $(\mathbf E_0,\operatorname{curl}\mathbf B_0)\in H^s\times H^{s-1}$ の波動方程式の解で，ch14 定理~\ref{thm:14-wave}（$s-1$ に対して）の一意性から $\mathbf E$ は一意．$\mathbf B$ も同様．
+\emph{2. 存在.} $\mathbf E$ を初期値 $(\mathbf E_0,\operatorname{curl}\mathbf B_0)$，$\mathbf B$ を初期値 $(\mathbf B_0,-\operatorname{curl}\mathbf E_0)$ の波動方程式の解とする（ch14 定理~\ref{thm:14-wave}）．$\mathbf E,\mathbf B\in C(\R,H^s)\cap C^1(\R,H^{s-1})\cap C^2(\R,H^{s-2})$．
+\emph{3. Maxwell 方程式と拘束.} $\mathbf X\defeq\partial_t\mathbf E-\operatorname{curl}\mathbf B$, $\mathbf Y\defeq\partial_t\mathbf B+\operatorname{curl}\mathbf E$, $a\defeq\operatorname{div}\mathbf E$, $b\defeq\operatorname{div}\mathbf B$ は（Fourier 乗法作用素は可換なので）波動方程式を満たし，初期値は
+\begin{gather*}
+\mathbf X(0)=\operatorname{curl}\mathbf B_0-\operatorname{curl}\mathbf B_0=0,\qquad\partial_t\mathbf X(0)=\Delta\mathbf E_0+\operatorname{curl}\operatorname{curl}\mathbf E_0=\nabla\operatorname{div}\mathbf E_0=0,\\
+a(0)=0,\qquad\partial_ta(0)=\operatorname{div}\operatorname{curl}\mathbf B_0=0
+\end{gather*}
+（$\mathbf Y$, $b$ も同様）．波動方程式の一意性から $\mathbf X=\mathbf Y=0$, $a=b=0$．
+\emph{4. 評価とエネルギー.} 評価は ch14 定理~\ref{thm:14-wave} の評価から．エネルギー：Fourier 変換で $\partial_t\hat{\mathbf E}=\ii\xi\times\hat{\mathbf B}$, $\partial_t\hat{\mathbf B}=-\ii\xi\times\hat{\mathbf E}$ なので $\partial_t(|\hat{\mathbf E}|^2+|\hat{\mathbf B}|^2)=2\Re\bigl(\overline{\hat{\mathbf E}}\cdot\ii\xi\times\hat{\mathbf B}-\overline{\hat{\mathbf B}}\cdot\ii\xi\times\hat{\mathbf E}\bigr)=0$（スカラー三重積の巡回性と $\Re(\ii z)=-\Re(\ii\bar z)$），Plancherel の定理．
+\end{proof}
+
+\begin{remark}[拘束と発展]
+Maxwell 方程式の 8 本のうち，$\operatorname{div}\mathbf E=\rho$, $\operatorname{div}\mathbf B=0$ は時間微分を含まない\textbf{拘束方程式}で，残りの 6 本が\textbf{発展方程式}である．定理~\ref{thm:40-cauchy} は，拘束が初期面で満たされれば発展方程式によって保存されることを示す．これはゲージ対称性に対する Noether の第二定理（ch38 系~\ref{cor:38-maxwell-identity}）の帰結であり，Einstein 方程式の初期値問題（ch44）で同じ構造が現れる．
+\end{remark}
+
+\begin{corollary}[有限伝播速度]\label{cor:40-finite-speed}
+$\mathbf E_0,\mathbf B_0$ が球 $B_R(\mathbf x_0)$ の外で $0$ ならば，$\mathbf E(t),\mathbf B(t)$ は $B_{R+|t|}(\mathbf x_0)$ の外で $0$ である．
+\end{corollary}
+\begin{proof}
+各成分は波動方程式の解で，初期値の台が $B_R$ に含まれる．波動方程式の有限伝播速度（ch14 \S\ref{sec:14-4}）による．
+\end{proof}

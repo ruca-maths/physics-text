@@ -1,0 +1,74 @@
+\section{曲率と構造方程式}\label{sec:27-3}
+
+\begin{lemma}[$\mathfrak g$ 値形式の括弧]\label{lem:27-bracket}
+$\alpha\in\Omega^k(P;\mathfrak g)$, $\beta\in\Omega^l$, $\gamma\in\Omega^m$ について
+\begin{enumerate}
+\item $[\alpha\wedge\beta]=(-1)^{kl+1}[\beta\wedge\alpha]$．
+\item $d[\alpha\wedge\beta]=[d\alpha\wedge\beta]+(-1)^k[\alpha\wedge d\beta]$．
+\item $1$ 形式 $\omega$ について $[[\omega\wedge\omega]\wedge\omega]=0$．
+\item 行列 Lie 代数では $[\alpha\wedge\beta]=\alpha\wedge\beta-(-1)^{kl}\beta\wedge\alpha$（右辺は行列の積と外積），特に $\frac12[\omega\wedge\omega]=\omega\wedge\omega$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\alpha^a\wedge\beta^b=(-1)^{kl}\beta^b\wedge\alpha^a$ と $[e_a,e_b]=-[e_b,e_a]$．(2) 係数が定数の $[e_a,e_b]$ なので通常の Leibniz 則．(3) $[[\omega\wedge\omega]\wedge\omega]=\omega^a\wedge\omega^b\wedge\omega^c\,[[e_a,e_b],e_c]$ で，$\omega^a\wedge\omega^b\wedge\omega^c$ は $(a,b,c)$ について交代的なので，巡回置換で平均すると $\frac13\omega^a\wedge\omega^b\wedge\omega^c([[e_a,e_b],e_c]+[[e_b,e_c],e_a]+[[e_c,e_a],e_b])=0$（Jacobi 恒等式）．(4) $[e_a,e_b]=e_ae_b-e_be_a$ を代入する．
+\end{proof}
+
+\begin{definition}[曲率]\label{def:27-curvature}
+接続 $\omega$ の\textbf{曲率形式}を $\Omega\defeq d^\omega\omega$，すなわち $\Omega(X,Y)\defeq d\omega(hX,hY)$ で定める．
+\end{definition}
+
+\begin{theorem}[構造方程式]\label{thm:27-structure}
+\[
+\Omega=d\omega+\tfrac12[\omega\wedge\omega],\qquad\text{すなわち}\quad\Omega(X,Y)=d\omega(X,Y)+[\omega(X),\omega(Y)] .
+\]
+$\Omega$ は $\operatorname{Ad}$ 型のテンソル的 2 形式であり，$F\in\Omega^2(M;\operatorname{Ad}P)$ を定める．局所切断 $s$ について $F_s\defeq s^*\Omega$ は
+\[
+F_s=dA+\tfrac12[A\wedge A]\quad(\text{行列群では }dA+A\wedge A),\qquad F_{sh}=\operatorname{Ad}_{h^{-1}}F_s .
+\]
+\end{theorem}
+\begin{proof}
+両辺は $X,Y$ について双線形かつ各点で値が決まるので，$X,Y$ が水平または基本ベクトル場の場合に確かめればよい．
+\emph{$X,Y$ が水平}：$\omega(X)=\omega(Y)=0$ で両辺は $d\omega(X,Y)$．
+\emph{$X=\xi^\#$, $Y$ が水平}：$Y$ を $M$ 上のベクトル場の水平持ち上げ（$d\pi Y=Y_M$, $Y\in\Gamma(H)$；$H$ は $R_g$ 不変なので $dR_gY=Y$）に拡張してよい．$[\xi^\#,Y]=\mathcal L_{\xi^\#}Y=\frac{\dd}{\dd t}dR_{\exp(-t\xi)}Y=0$．よって $d\omega(\xi^\#,Y)=\xi^\#(\omega(Y))-Y(\omega(\xi^\#))-\omega([\xi^\#,Y])=0-Y(\xi)-0=0$（$\omega(\xi^\#)=\xi$ は定数）．右辺の括弧も $0$，左辺も $0$．
+\emph{$X=\xi^\#$, $Y=\eta^\#$}：補題~\ref{lem:27-fundamental}(2) から $d\omega(\xi^\#,\eta^\#)=-\omega([\xi,\eta]^\#)=-[\xi,\eta]$ で，右辺は $-[\xi,\eta]+[\xi,\eta]=0$．左辺も $0$．
+\emph{テンソル性.} 水平性は定義から．$V$ と $H$ はともに $dR_g$ で保たれるので $h\circ dR_g=dR_g\circ h$ であり，$R_g^*\Omega(X,Y)=d\omega(dR_ghX,dR_ghY)=(R_g^*d\omega)(hX,hY)=\operatorname{Ad}_{g^{-1}}\Omega(X,Y)$．局所表示は $s^*$ が $d$ と括弧と可換であることから．また定理~\ref{thm:27-local-form} の証明と同様に $d(sh)X=dR_h(ds\,X)+(\text{垂直})$ なので，水平性と同変性から $F_{sh}(X,Y)=\Omega(dR_h\,ds X,dR_h\,dsY)=\operatorname{Ad}_{h^{-1}}F_s(X,Y)$．
+\end{proof}
+
+\begin{theorem}[Bianchi 恒等式]\label{thm:27-bianchi}
+\begin{gather*}
+d^\omega\Omega=d\Omega+[\omega\wedge\Omega]=0,\\
+\text{局所的に}\quad dF+[A\wedge F]=0\quad(\text{行列群では }dF+A\wedge F-F\wedge A=0).
+\end{gather*}
+\end{theorem}
+\begin{proof}
+構造方程式と補題~\ref{lem:27-bracket} から $d\Omega=\frac12d[\omega\wedge\omega]=\frac12([d\omega\wedge\omega]-[\omega\wedge d\omega])=[d\omega\wedge\omega]$（(1) から $[\omega\wedge d\omega]=-[d\omega\wedge\omega]$）．$d\omega=\Omega-\frac12[\omega\wedge\omega]$ を代入し (3) を用いると $d\Omega=[\Omega\wedge\omega]=-[\omega\wedge\Omega]$．
+$\Omega$ は $\operatorname{Ad}$ 型のテンソル的形式で，$\operatorname{ad}=\operatorname{Ad}_*$ について $\operatorname{ad}(\omega)\wedge\Omega=[\omega\wedge\Omega]$ なので左辺は $d^\omega\Omega$ に等しい．
+\end{proof}
+
+\begin{theorem}[同伴束の曲率]\label{thm:27-associated-curvature}
+$\phi\in\Omega^k_\rho(P;V)$ について
+\[
+d^\omega d^\omega\phi=\rho_*(\Omega)\wedge\phi .
+\]
+特に，$E=P\times_\rho V$ 上の共変微分 $\nabla$ の曲率 $R^\nabla(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$（ch25 \S\ref{sec:25-4} と同じ定義）は $\rho_*(F)\in\Omega^2(M;\End E)$ に等しい．
+\end{theorem}
+\begin{proof}
+$d^\omega d^\omega\phi=d(d\phi+\rho_*(\omega)\wedge\phi)+\rho_*(\omega)\wedge(d\phi+\rho_*(\omega)\wedge\phi)=\rho_*(d\omega)\wedge\phi-\rho_*(\omega)\wedge d\phi+\rho_*(\omega)\wedge d\phi+\rho_*(\omega)\wedge\rho_*(\omega)\wedge\phi$．$\rho_*$ は Lie 代数の準同型なので $\rho_*(\omega)\wedge\rho_*(\omega)=\frac12\rho_*([\omega\wedge\omega])$（補題~\ref{lem:27-bracket}(4)）で，和は $\rho_*(\Omega)\wedge\phi$．
+$k=0$ のとき，$M$ 上で $d^\nabla d^\nabla\psi(X,Y)=\nabla_X(\nabla_Y\psi)-\nabla_Y(\nabla_X\psi)-\nabla_{[X,Y]}\psi$（外微分の不変な公式，ch18 命題~\ref{prop:18-d-invariant}，の $E$ 値版で，局所表示 $d+\rho_*(A)$ から直ちに確かめられる）なので $R^\nabla=\rho_*(F)$．
+\end{proof}
+
+\subsection*{\S\ref{sec:27-3} の演習}
+
+\begin{exercise}\label{ex:27-s3-u1}
+$G=\U(1)$ では $F=dA$ で，$F$ はゲージ不変かつ閉形式（$dF=0$：Maxwell 方程式の前半）であることを示せ．
+\end{exercise}
+\begin{solution}
+$\mathfrak u(1)$ は可換で $[A\wedge A]=0$，$\operatorname{Ad}$ は自明．$dF=ddA=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:27-s3-su2-components}
+$\mathfrak{su}(2)$ の基底 $e_a=-\frac{\ii}2\sigma_a$（$[e_a,e_b]=\epsilon_{abc}e_c$）で $A=A^a_\mu e_a\,dx^\mu$ と書くとき，$F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+\epsilon_{abc}A^b_\mu A^c_\nu$ を示せ．
+\end{exercise}
+\begin{solution}
+$\frac12[A\wedge A](\partial_\mu,\partial_\nu)=[A_\mu,A_\nu]=A^b_\mu A^c_\nu\epsilon_{bca}e_a$，$\epsilon_{bca}=\epsilon_{abc}$．
+\end{solution}

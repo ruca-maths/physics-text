@@ -1,0 +1,123 @@
+\section{Chern 類・Pontryagin 類・Euler 類}\label{sec:28-2}
+
+\subsection{Chern 類}
+
+\begin{definition}[Chern 形式と Chern 類]\label{def:28-chern}
+階数 $n$ の複素ベクトル束 $E\to M$ と接続 $\nabla$ について
+\[
+c(\nabla)\defeq\det\Bigl(1+\frac{\ii}{2\pi}R^\nabla\Bigr)=1+c_1(\nabla)+\dots+c_n(\nabla),\qquad c_k(\nabla)\in\Omega^{2k}(M;\C)
+\]
+を \textbf{Chern 形式}，$c_k(E)\defeq[c_k(\nabla)]\in H^{2k}_{\mathrm{dR}}(M;\C)$ を第 $k$ \textbf{Chern 類}，$c(E)=1+c_1(E)+\dots$ を\textbf{全 Chern 類}という（定理~\ref{thm:28-chern-weil} により $\nabla$ によらない）．
+\end{definition}
+
+\begin{proposition}[実数性]\label{prop:28-chern-real}
+$E$ に Hermite 計量 $h$ と $h$ と両立する接続（$d\,h(s,t)=h(\nabla s,t)+h(s,\nabla t)$）をとると $c_k(\nabla)$ は実形式であり，$c_k(E)\in H^{2k}_{\mathrm{dR}}(M;\R)$．Hermite 計量と両立する接続は存在する．
+\end{proposition}
+\begin{proof}
+存在：Hermite 計量は 1 の分割で局所的な標準内積を貼り合わせれば得られる（正定値 Hermite 形式の凸結合は正定値）．局所ユニタリ枠をとり，局所的に $\nabla=d$ とした接続を 1 の分割で貼り合わせる：$\nabla=\sum\rho_\alpha\nabla_\alpha$ は接続で（Leibniz 則は $\sum\rho_\alpha=1$ から），各 $\nabla_\alpha$ が両立するので両立する．
+実数性：ユニタリ枠で接続行列 $A$ は $\overline{A_{ij}}=-A_{ji}$（両立性）を満たす．行列値形式 $X$ について $(X^*)_{ij}\defeq\overline{X_{ji}}$ とおくと $(dA)^*=-dA$ で，
+\[
+(A\wedge A)^*_{ij}=\sum_k\overline{A_{jk}}\wedge\overline{A_{ki}}=\sum_kA_{kj}\wedge A_{ik}=-\sum_kA_{ik}\wedge A_{kj}=-(A\wedge A)_{ij}
+\]
+（1 形式の反可換性）なので $R^*=-R$，$H\defeq\frac{\ii}{2\pi}R$ は $H^*=H$ を満たす．$H$ の成分は互いに可換な偶数次形式なので行列式は通常の公式で計算でき，$\overline{\det(1+H)}=\det\bigl((1+H^*)^\top\bigr)=\det\bigl((1+H)^\top\bigr)=\det(1+H)$．よって $c(\nabla)$ は実形式．
+\end{proof}
+
+\begin{proposition}[Chern 類の基本性質]\label{prop:28-chern-properties}
+\begin{enumerate}
+\item（自然性）$c(h^*E)=h^*c(E)$．
+\item（Whitney 和公式）$c(E\oplus E')=c(E)\wedge c(E')$．
+\item 自明束について $c(M\times\C^n)=1$．$k>n$ ならば $c_k(E)=0$．
+\item 直線束 $L$ について $c_1(L)=\bigl[\frac{\ii}{2\pi}R^\nabla\bigr]$，$c_1(L\otimes L')=c_1(L)+c_1(L')$，$c_1(L^*)=-c_1(L)$．
+\item $c_k(E^*)=(-1)^kc_k(E)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 定理~\ref{thm:28-chern-weil}(4)．
+(2) $E\oplus E'$ に接続 $\nabla\oplus\nabla'$ をとると曲率はブロック対角 $\operatorname{diag}(R,R')$ で，行列式はブロックの行列式の積．
+(3) 自明束に $\nabla=d$ をとれば $R=0$．$c_k$ は $k$ 次の多項式で，$n\times n$ 行列の行列式の $k>n$ 次部分は $0$．
+(4) $1\times1$ なので $\det(1+\frac{\ii}{2\pi}R)=1+\frac{\ii}{2\pi}R$．$L\otimes L'$ の接続 $\nabla\otimes1+1\otimes\nabla'$ の曲率は $R+R'$（Leibniz 則から $R^{\nabla\otimes1+1\otimes\nabla'}=R\otimes1+1\otimes R'$）．$L^*$ の双対接続（$d\langle\xi,s\rangle=\langle\nabla^*\xi,s\rangle+\langle\xi,\nabla s\rangle$）の曲率は $-R^\top$．
+(5) $E^*$ の双対接続の曲率は $-R^\top$ で，$\det(1-\frac{\ii}{2\pi}R^\top)=\det(1-\frac{\ii}{2\pi}R)$ の $k$ 次部分は $(-1)^kc_k(\nabla)$．
+\end{proof}
+
+\subsection{Pontryagin 類}
+
+\begin{definition}[Pontryagin 類]\label{def:28-pontryagin}
+実ベクトル束 $E$（階数 $n$）について $p_k(E)\defeq(-1)^kc_{2k}(E\otimes\C)\in H^{4k}_{\mathrm{dR}}(M)$ を第 $k$ \textbf{Pontryagin 類}という．
+\end{definition}
+
+\begin{proposition}\label{prop:28-pontryagin-form}
+$E$ の計量と両立する接続 $\nabla$（曲率は直交枠で交代行列値）について
+\[
+p(\nabla)\defeq\det\Bigl(1+\frac{1}{2\pi}R^\nabla\Bigr)=1+p_1(\nabla)+p_2(\nabla)+\cdots,\qquad p_k(E)=[p_k(\nabla)]
+\]
+で，$c_{\text{奇数}}(E\otimes\C)=0$（実係数で）．特に $p_1(\nabla)=-\frac1{8\pi^2}\operatorname{tr}(R\wedge R)$．
+\end{proposition}
+\begin{proof}
+$E\otimes\C$ に $\nabla\otimes\C$ をとると曲率は同じ $R$．$R^\top=-R$ と，成分の 2 形式どうしの可換性から $\det(1+\frac{\ii}{2\pi}R)=\det(1+\frac{\ii}{2\pi}R^\top)=\det(1-\frac{\ii}{2\pi}R)$ なので，$\det(1+tR)$ の $t$ についての奇数次部分は $0$．$k$ 次部分を $\sigma_k(R)$（$\det(1+tR)=\sum t^k\sigma_k(R)$）と書くと $c_{2k}=\bigl(\frac{\ii}{2\pi}\bigr)^{2k}\sigma_{2k}(R)=(-1)^k\sigma_{2k}(\frac{R}{2\pi})$，よって $p_k=\sigma_{2k}(\frac R{2\pi})$．$\sigma_2(X)=\frac12((\operatorname{tr}X)^2-\operatorname{tr}X^2)$ で $\operatorname{tr}R=0$ なので $p_1=-\frac{1}{8\pi^2}\operatorname{tr}(R\wedge R)$．
+\end{proof}
+
+\subsection{Euler 類}
+
+\begin{definition}[Pfaffian]\label{def:28-pfaffian}
+$2m$ 次実交代行列 $X$ について，$\R^{2m}$ の標準基底で $\varpi_X\defeq\sum_{i<j}X_{ij}e_i\wedge e_j\in\Lambda^2\R^{2m}$ とおき
+\[
+\frac{1}{m!}\varpi_X^{\wedge m}=\operatorname{Pf}(X)\,e_1\wedge\dots\wedge e_{2m}
+\]
+で \textbf{Pfaffian} を定める．成分では $\operatorname{Pf}(X)=\frac1{2^mm!}\sum_{\sigma\in\mathfrak S_{2m}}\operatorname{sgn}(\sigma)\prod_{i=1}^mX_{\sigma(2i-1)\sigma(2i)}$．
+\end{definition}
+
+\begin{lemma}\label{lem:28-pfaffian}
+\begin{enumerate}
+\item $B\in\GL(2m,\R)$ について $\operatorname{Pf}(BXB^\top)=\det B\operatorname{Pf}(X)$．特に $\operatorname{Pf}$ は $\SO(2m)$ 不変（$\Or(2m)$ では符号が変わる）．
+\item $\operatorname{Pf}(X)^2=\det X$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\varpi_{BXB^\top}=\sum_{i<j}(BXB^\top)_{ij}e_i\wedge e_j=\frac12\sum_{k,l}X_{kl}(Be_k)\wedge(Be_l)=\Lambda^2B(\varpi_X)$ なので $\varpi_{BXB^\top}^{\wedge m}=\Lambda^{2m}B(\varpi_X^{\wedge m})=\det B\,\varpi_X^{\wedge m}$．
+(2) 実交代行列 $X$ は正規行列で，固有値は純虚数 $\pm\ii a_k$ の対である．固有値 $\ii a$（$a>0$）の単位固有ベクトル $u+\ii v$ について $Xu=-av$, $Xv=au$ で，$u\perp v$, $|u|=|v|$（$\overline{u+\ii v}$ は固有値 $-\ii a$ の固有ベクトルで $u+\ii v$ と直交）．これと核の正規直交基底を合わせると，直交行列 $B$ で $B^\top XB=\operatorname{diag}(a_1J,\dots,a_mJ)$（$J=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$，$a_k=0$ も許す）．$\det B=\pm1$ なので (1) から $\operatorname{Pf}(X)^2=\operatorname{Pf}(B^\top XB)^2$．ブロック対角の場合 $\varpi=\sum_ka_ke_{2k-1}\wedge e_{2k}$, $\frac1{m!}\varpi^{\wedge m}=a_1\cdots a_m\,e_1\wedge\dots\wedge e_{2m}$ で，$\operatorname{Pf}^2=\prod a_k^2=\det$．
+\end{proof}
+
+\begin{definition}[Euler 類]\label{def:28-euler}
+向き付けられた階数 $2m$ の実ベクトル束 $E$ に計量と両立する接続 $\nabla$ をとり，正の向きの正規直交枠で
+\[
+e(\nabla)\defeq\operatorname{Pf}\Bigl(\frac{1}{2\pi}R^\nabla\Bigr)\in\Omega^{2m}(M)
+\]
+とおく（補題~\ref{lem:28-pfaffian}(1) により枠によらない）．$e(E)\defeq[e(\nabla)]$ を \textbf{Euler 類}という．計量と両立する接続の間では，$\operatorname{Pf}$ が $\SO(2m)$ 不変多項式なので定理~\ref{thm:28-chern-weil} により類は接続によらない．また計量の取り方にもよらない（二つの計量は線分で結べ，$M\times[0,1]$ 上の束にホモトピー不変性（定理~\ref{thm:28-chern-weil}(4) と ch18 定理~\ref{thm:18-homotopy}）を適用する）．
+\end{definition}
+
+\begin{proposition}\label{prop:28-euler-properties}
+\begin{enumerate}
+\item $e(E)^2=p_m(E)$．
+\item $e(E\oplus E')=e(E)\wedge e(E')$．
+\item $E$ が至る所 $0$ でない切断をもてば $e(E)=0$．
+\item 向きを逆にすると $e$ は符号を変える．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 補題~\ref{lem:28-pfaffian}(2) と命題~\ref{prop:28-pontryagin-form}（$\sigma_{2m}(X)=\det X$；成分の 2 形式は可換なので行列の恒等式がそのまま使える）．
+(2) 直和接続の曲率はブロック対角で，$\varpi$ が和になり $\operatorname{Pf}$ は積になる．
+(3) 切断 $s$ を正規化し $L=\R s$, $E=L\oplus L^\perp$ と分解する．$L$ に $\nabla s=0$ となる平坦な接続，$L^\perp$ に計量と両立する接続をとると，直和接続の曲率は第 1 行が $0$ で，$\operatorname{Pf}$ の各項は第 1 行の成分を含むので $0$．
+(4) 向きを逆にする枠の取り替えは $\det B=-1$．
+\end{proof}
+
+\subsection{公理的特徴づけ}
+
+\begin{remark}
+全 Chern 類は (i) 自然性，(ii) Whitney 和公式，(iii) $\C P^1$ 上の tautological 直線束 $\gamma$ について $\int_{\C P^1}c_1(\gamma)=-1$ によって（整数係数のコホモロジーの中で）一意に特徴づけられる（\RLabel{引用}\cite{M02}）．本書の規約 $c=\det(1+\frac{\ii}{2\pi}R)$ はこの正規化と整合する（演習~\ref{ex:28-s2-tautological}）．
+\end{remark}
+
+\subsection*{\S\ref{sec:28-2} の演習}
+
+\begin{exercise}\label{ex:28-s2-tautological}
+$\C P^1$ の tautological 直線束 $\gamma=\{([z],v)\st v\in\C z\}$ に，$\C^2$ の標準 Hermite 計量からの射影で接続 $\nabla s=\mathrm{pr}_\gamma(ds)$ を入れる．アフィン座標 $w$（$[1:w]$）での切断 $s=(1,w)$ について接続形式は $A=\frac{\bar w\,dw}{1+|w|^2}$ であることを示し，$\int_{\C P^1}c_1=-1$ を確かめよ．
+\end{exercise}
+\begin{solution}
+$\mathrm{pr}_\gamma(v)=\frac{\langle s,v\rangle}{|s|^2}s$（$\langle\cdot,\cdot\rangle$ は第 1 成分について反線形）で $ds=(0,dw)$ なので $A=\frac{\bar w\,dw}{1+|w|^2}$．$R=dA=\frac{d\bar w\wedge dw}{(1+|w|^2)^2}$．$w=x+\ii y$ で $d\bar w\wedge dw=2\ii\,dx\wedge dy$，$\frac{\ii}{2\pi}R=-\frac{1}{\pi}\frac{dx\wedge dy}{(1+r^2)^2}$．$\int_{\R^2}\frac{dx\,dy}{(1+r^2)^2}=\pi$ なので $\int c_1=-1$（無限遠点は測度 $0$）．
+\end{solution}
+
+\begin{exercise}\label{ex:28-s2-real-c1}
+実ベクトル束の複素化 $E\otimes\C$ について $c_1(E\otimes\C)=0$（実係数）を示せ．
+\end{exercise}
+\begin{solution}
+$E\otimes\C\cong\overline{E\otimes\C}\cong(E\otimes\C)^*$（計量で）なので $c_1=-c_1$．あるいは命題~\ref{prop:28-pontryagin-form} の証明で奇数次部分が $0$．
+\end{solution}

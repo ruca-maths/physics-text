@@ -1,0 +1,156 @@
+\section{高階微分・Taylor の定理・極値}\label{sec:03-3}
+
+\subsection{高階偏導関数}
+
+\begin{definition}[$C^k$ 級・多重指数]
+$f\colon U\to\R$ の偏導関数を繰り返しとった $\partial_{j_1}\partial_{j_2}\cdots\partial_{j_k}f$ を $k$ 階偏導関数という．$k$ 階までのすべての偏導関数が存在して連続なとき $f$ は \textbf{$C^k$ 級}であるといい，すべての $k$ で $C^k$ 級のとき \textbf{$C^\infty$ 級}という．全体を $C^k(U)$, $C^\infty(U)$ と書く．
+多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\N^n$ について
+\[
+|\alpha|=\sum_j\alpha_j,\quad\alpha!=\prod_j\alpha_j!,\quad h^\alpha=\prod_jh_j^{\alpha_j},\quad\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}
+\]
+と書く（記法 \S4.2）．
+\end{definition}
+
+\begin{theorem}[Schwarz]\label{thm:03-schwarz}
+$f\colon U\to\R$ について，$\partial_i\partial_jf$ と $\partial_j\partial_if$ が $U$ 上で存在して連続ならば
+\[
+\forall x\in U\quad\partial_i\partial_jf(x)=\partial_j\partial_if(x).
+\]
+特に $C^k$ 級関数の $k$ 階以下の偏導関数は微分の順序によらない．
+\end{theorem}
+\begin{proof}
+$i=1$, $j=2$ とし，他の変数を固定して $f=f(x,y)$ とみる．点 $(x,y)$ と小さな $h,k\ne0$ について
+\[
+\Delta(h,k)\defeq f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)
+\]
+とおく．$u(s)\defeq f(s,y+k)-f(s,y)$ について平均値定理を 2 回用いると
+\[
+\Delta=u(x+h)-u(x)=h\,u'(\xi)=h\bigl(\partial_1f(\xi,y+k)-\partial_1f(\xi,y)\bigr)=hk\,\partial_2\partial_1f(\xi,\eta)
+\]
+（$\xi$ は $x$ と $x+h$ の間，$\eta$ は $y$ と $y+k$ の間）．同様に $v(t)\defeq f(x+h,t)-f(x,t)$ を用いて $\Delta=hk\,\partial_1\partial_2f(\xi',\eta')$．$hk$ で割って $h,k\to0$ とすれば，連続性により $\partial_2\partial_1f(x,y)=\partial_1\partial_2f(x,y)$．
+\end{proof}
+
+\begin{example}[順序を交換できない例]\label{ex:03-schwarz-counter}
+$f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$ は $C^1$ 級で，$\partial_1f(0,y)=-y$，$\partial_2f(x,0)=x$ から
+\[
+\partial_2\partial_1f(0,0)=-1\ne1=\partial_1\partial_2f(0,0).
+\]
+2 階偏導関数は原点で連続でない．
+\end{example}
+
+\begin{definition}[Hesse 行列]
+$f\in C^2(U)$ について $H_f(x)\defeq(\partial_i\partial_jf(x))_{i,j}$ を \textbf{Hesse 行列}という．Schwarz の定理により $H_f(x)$ は対称行列である．$\Delta f\defeq\tr H_f=\sum_j\partial_j^2f$ を \textbf{Laplacian} という．
+\end{definition}
+
+\subsection{Taylor の定理}
+
+\begin{lemma}[直線への制限]\label{lem:03-line-derivative}
+$f\in C^k(U)$, 線分 $[x,x+h]\subset U$ とし，$g(t)=f(x+th)$ とおくと $g\in C^k$ で
+\[
+g^{(l)}(t)=\sum_{|\alpha|=l}\frac{l!}{\alpha!}\partial^\alpha f(x+th)\,h^\alpha=\sum_{j_1,\dots,j_l=1}^n\partial_{j_1}\cdots\partial_{j_l}f(x+th)\,h_{j_1}\cdots h_{j_l}\qquad(l\le k).
+\]
+\end{lemma}
+\begin{proof}
+連鎖律により $g'(t)=\sum_jh_j\partial_jf(x+th)$．繰り返すと第 2 の式を得る．Schwarz の定理により，$(j_1,\dots,j_l)$ のうち $j$ が $\alpha_j$ 回現れるものはすべて $\partial^\alpha f$ に等しく，その個数は多項係数 $l!/\alpha!$ である．
+\end{proof}
+
+\begin{theorem}[多変数の Taylor の定理]\label{thm:03-taylor}
+$f\in C^{k+1}(U)$，線分 $[x,x+h]\subset U$ ならば
+\[
+f(x+h)=\sum_{|\alpha|\le k}\frac{\partial^\alpha f(x)}{\alpha!}h^\alpha+R_{k+1}(x,h)
+\]
+で，剰余項は次の二通りに表される：
+\begin{align*}
+R_{k+1}&=\sum_{|\alpha|=k+1}\frac{\partial^\alpha f(\xi)}{\alpha!}h^\alpha\quad(\xi\text{ は線分 }(x,x+h)\text{ 上の点；Lagrange 型}),\\
+R_{k+1}&=(k+1)\sum_{|\alpha|=k+1}\frac{h^\alpha}{\alpha!}\int_0^1(1-t)^k\partial^\alpha f(x+th)\,\dd t\quad(\text{積分型}).
+\end{align*}
+特に $R_{k+1}=o(\norm h^k)$（$h\to0$；Peano 型）．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:03-line-derivative} の $g$ に 1 変数の Taylor の定理（ch01 定理~\ref{thm:01-taylor}，系~\ref{cor:01-taylor-integral}）を $[0,1]$ で適用し，$g^{(l)}(0)/l!=\sum_{|\alpha|=l}\partial^\alpha f(x)h^\alpha/\alpha!$ を代入する．Peano 型：積分型の剰余で $\partial^\alpha f$ を $\partial^\alpha f(x)$ に置き換えた誤差は，$\partial^\alpha f$ の連続性から $o(1)\cdot\norm h^{k+1}$ で，残りは $|\alpha|=k+1$ の項で $O(\norm h^{k+1})$．これは $f\in C^{k+1}$ について $o(\norm h^{k})$ の主張より強い．
+\end{proof}
+
+2 次までを行列で書くと
+\[
+f(x+h)=f(x)+\nabla f(x)\cdot h+\tfrac12h^{\mathsf T}H_f(x)h+o(\norm h^2)\qquad(f\in C^2).
+\]
+（$C^2$ 級については $k=1$ の積分型剰余から $o(\norm h^2)$ を得る．）
+
+\subsection{極値}
+
+\begin{definition}[極値・臨界点]
+$f\colon U\to\R$ が $a\in U$ で\textbf{極小}（\textbf{狭義の極小}）であるとは，$\exists r>0\ \forall x\in B(a,r)\setminus\{a\}\ f(x)\ge f(a)$（$>f(a)$）が成り立つことをいう．極大も同様．$Df(a)=0$ となる点 $a$ を\textbf{臨界点}（停留点）という．
+\end{definition}
+
+\begin{proposition}[極値の必要条件]\label{prop:03-critical}
+$f$ が $a$ で微分可能で極値をとれば $\nabla f(a)=0$．$f\in C^2$ で $a$ が極小ならば $H_f(a)$ は半正定値．
+\end{proposition}
+\begin{proof}
+各 $v$ について $t\mapsto f(a+tv)$ は $t=0$ で極値をとるので，1 変数の結果（ch01 命題~\ref{prop:01-extremum}）から $\nabla f(a)\cdot v=0$．後半：$\nabla f(a)=0$ と Taylor の定理から $0\le f(a+tv)-f(a)=\frac{t^2}2v^{\mathsf T}H_f(a)v+o(t^2)$．
+\end{proof}
+
+\begin{proposition}[極値の十分条件]\label{prop:03-extremum}
+$f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が正定値ならば $f$ は $a$ で狭義の極小をとる．
+\end{proposition}
+\begin{proof}
+$H=H_f(a)$ の最小固有値を $\mu>0$ とすると $h^{\mathsf T}Hh\ge\mu\norm h^2$（ch02 命題~\ref{prop:02-rayleigh}）．2 階偏導関数の連続性により $r>0$ を $\norm{y-a}<r$ で $\norm{H_f(y)-H}<\mu/2$ となるようにとる．$0<\norm h<r$ について Lagrange 型の Taylor の定理（$k=1$）で
+\[
+f(a+h)-f(a)=\tfrac12h^{\mathsf T}H_f(\xi)h\ge\tfrac12\bigl(h^{\mathsf T}Hh-\norm{H_f(\xi)-H}\norm h^2\bigr)\ge\tfrac\mu4\norm h^2>0.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[鞍点]\label{prop:03-saddle}
+$f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が負定値ならば $f$ は $a$ で狭義の極大をとる．$H_f(a)$ が正の固有値と負の固有値をともにもつ（不定値）ならば，$f$ は $a$ で極値をとらない（$a$ は\textbf{鞍点}）．
+\end{proposition}
+\begin{proof}
+前半は $-f$ に命題~\ref{prop:03-extremum} を適用する．後半：$H_f(a)e=\mu e$（$\mu>0$, $\norm e=1$）について Taylor の定理から $f(a+te)-f(a)=\frac{t^2}2e^{\mathsf T}H_f(\xi_t)e$ で，$H_f(\xi_t)\to H_f(a)$（$t\to0$）なので十分小さい $t\ne0$ で $>0$．負の固有値の固有ベクトル方向では $<0$．
+\end{proof}
+
+\begin{example}
+$n=2$ では Sylvester の判定法（ch02 定理~\ref{thm:02-sylvester-criterion}）により，臨界点で $f_{xx}>0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極小，$f_{xx}<0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極大，$f_{xx}f_{yy}-f_{xy}^2<0$ ならば鞍点．$=0$ の場合は判定できない：$x^2+y^4$（極小），$x^2-y^4$（鞍点），$x^2$（非狭義の極小）はいずれも原点で Hesse 行列 $\mathrm{diag}(2,0)$．
+\end{example}
+
+\subsection{凸関数}
+
+\begin{definition}[凸関数]
+凸集合 $C\subset\R^n$ 上の $f\colon C\to\R$ が\textbf{凸}であるとは
+\[
+\forall x,y\in C\ \forall t\in[0,1]\quad f((1-t)x+ty)\le(1-t)f(x)+tf(y)
+\]
+が成り立つことをいう．
+\end{definition}
+
+\begin{proposition}[微分可能な凸関数]\label{prop:03-convex}
+$U$ を凸開集合とする．
+\begin{enumerate}
+\item $f\in C^1(U)$ が凸 $\Leftrightarrow$ $\forall x,y\in U\ f(y)\ge f(x)+\nabla f(x)\cdot(y-x)$．
+\item $f\in C^2(U)$ が凸 $\Leftrightarrow$ $\forall x\in U\ H_f(x)$ は半正定値．
+\item 凸関数の臨界点は最小点である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+直線への制限 $g(t)=f(x+t(y-x))$ は，$f$ が凸 $\Leftrightarrow$ すべての $x,y$ について $g$ が $[0,1]$ で凸，である．(1) 1 変数の凸関数の接線の性質（ch01 命題~\ref{prop:01-convex}）を $g$ に適用すると $g(1)\ge g(0)+g'(0)$．逆に，この不等式が成り立てば $z=(1-t)x+ty$ について $f(x)\ge f(z)+\nabla f(z)\cdot(x-z)$, $f(y)\ge f(z)+\nabla f(z)\cdot(y-z)$ を $(1-t)$, $t$ 倍して加える．(2) $g''(t)=(y-x)^{\mathsf T}H_f(\cdot)(y-x)$ と 1 変数の判定法．(3) (1) で $\nabla f(x)=0$．
+\end{proof}
+
+\subsection*{\S\ref{sec:03-3} の演習}
+
+\begin{exercise}\label{ex:03-s3-extrema}
+$f(x,y)=x^3+y^3-3xy$ の臨界点を求め，それぞれ極大・極小・鞍点のいずれかを判定せよ．
+\end{exercise}
+\begin{solution}
+$\nabla f=(3x^2-3y,3y^2-3x)=0$ から $(0,0)$, $(1,1)$．$H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$：原点で $\det=-9<0$ で鞍点，$(1,1)$ で $f_{xx}=6>0$, $\det=27>0$ で極小（値 $-1$）．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s3-harmonic}
+$n\ge3$ について $u(x)=\norm x^{2-n}$ が $\R^n\setminus\{0\}$ で $\Delta u=0$ を満たすことを示せ．$n=2$ では $\log\norm x$ について同じことを示せ．
+\end{exercise}
+\begin{solution}
+$f(x)=g(r)$（$r=\norm x$）について $\Delta f=g''(r)+\frac{n-1}rg'(r)$（演習~\ref{ex:03-s2-radial} を 2 回用いる）．$g=r^{2-n}$ で $(2-n)(1-n)r^{-n}+(n-1)(2-n)r^{-n}=0$．$g=\log r$, $n=2$ で $-r^{-2}+r^{-2}=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s3-taylor}
+$f(x,y)=e^x\cos y$ の原点における 2 次までの Taylor 展開を求めよ．
+\end{exercise}
+\begin{solution}
+$1+x+\frac12(x^2-y^2)+o(x^2+y^2)$．
+\end{solution}

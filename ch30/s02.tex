@@ -1,0 +1,95 @@
+\section{波面集合}\label{sec:30-2}
+
+\subsection{定義と局所化}
+
+\begin{definition}[波面集合]\label{def:30-wavefront}
+$u\in\mathcal D'(X)$ とする．$(x_0,\xi_0)\in X\times(\R^n\setminus\{0\})$ が $u$ の\textbf{波面集合} $\operatorname{WF}(u)$ に\emph{属さない}とは，$\varphi\in C_c^\infty(X)$（$\varphi(x_0)\ne0$）と $\xi_0$ を含む開錐 $\Gamma$ があって，すべての $N$ について
+\[
+|\widehat{\varphi u}(\xi)|\le C_N\langle\xi\rangle^{-N}\qquad(\xi\in\Gamma)
+\]
+が成り立つことをいう（\textbf{$\Gamma$ で急減少}という）．
+\end{definition}
+
+定義から $\operatorname{WF}(u)$ は $X\times(\R^n\setminus\{0\})$ の閉集合で，各ファイバーは錐である．
+
+\begin{lemma}[局所化]\label{lem:30-localization}
+$v\in\mathcal E'(\R^n)$ の $\hat v$ が開錐 $\Gamma$ で急減少ならば，任意の $\psi\in C_c^\infty(\R^n)$ と $\Gamma'\Subset\Gamma$ について $\widehat{\psi v}$ は $\Gamma'$ で急減少である．
+\end{lemma}
+\begin{proof}
+$\widehat{\psi v}(\xi)=(2\pi)^{-n/2}\int\hat\psi(\eta)\hat v(\xi-\eta)\dd\eta$（ch13）．Paley--Wiener--Schwartz（ch13 定理~\ref{thm:13-pws}）により $|\hat v(\zeta)|\le C\langle\zeta\rangle^M$．$\Gamma'\Subset\Gamma$ なので $c>0$ があって，$\xi\in\Gamma'$, $|\eta|\le c|\xi|$ ならば $\xi-\eta\in\Gamma$ かつ $|\xi-\eta|\ge\frac12|\xi|$．この領域では $|\hat v(\xi-\eta)|\le C_N\langle\xi\rangle^{-N}$（$\langle\xi-\eta\rangle\ge\frac12\langle\xi\rangle$）で，$\hat\psi$ は可積分．$|\eta|>c|\xi|$ の領域では $|\hat\psi(\eta)|\le C_N\langle\eta\rangle^{-N-M-n-1}$，$\langle\xi-\eta\rangle^M\le2^{M/2}\langle\xi\rangle^M\langle\eta\rangle^M$（Peetre）と $\langle\xi\rangle\le C\langle\eta\rangle$ から被積分関数は $C\langle\xi\rangle^{-N}\langle\eta\rangle^{-n-1}$ 以下．
+\end{proof}
+
+\begin{proposition}\label{prop:30-wf-basic}
+$u\in\mathcal D'(X)$ について
+\begin{enumerate}
+\item $\pi(\operatorname{WF}(u))=\operatorname{sing\,supp}u$（$\pi$ は $x$ 成分への射影）．特に $u\in C^\infty\Leftrightarrow\operatorname{WF}(u)=\emptyset$．
+\item $a\in C^\infty(X)$ について $\operatorname{WF}(au)\subset\operatorname{WF}(u)$，$\operatorname{WF}(\partial_ju)\subset\operatorname{WF}(u)$．したがって微分作用素 $P$ について $\operatorname{WF}(Pu)\subset\operatorname{WF}(u)$．
+\item $\operatorname{WF}(u+v)\subset\operatorname{WF}(u)\cup\operatorname{WF}(v)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x_0\notin\operatorname{sing\,supp}u$ ならば $x_0$ の近くで台をもつ $\varphi$ について $\varphi u\in C_c^\infty$ で，$\widehat{\varphi u}$ はすべての方向で急減少．逆に $(x_0,\xi)\notin\operatorname{WF}(u)$（$\forall\xi$）とする．単位球面のコンパクト性から有限個の $\varphi_i$, $\Gamma_i$ で $\bigcup\Gamma_i\supset\R^n\setminus\{0\}$ となるものがとれ，さらに $\Gamma_i'\Subset\Gamma_i$ で $\bigcup\Gamma'_i=\R^n\setminus\{0\}$ とできる．$\chi\in C_c^\infty$ を $\chi(x_0)\ne0$ かつ台がすべての $\varphi_i$ が $0$ にならない集合に含まれるようにとると，$\chi u=(\chi/\varphi_i)\varphi_iu$ なので補題~\ref{lem:30-localization} により $\widehat{\chi u}$ は各 $\Gamma'_i$ で急減少，すなわち至る所急減少で，$\chi u\in C^\infty$（逆 Fourier 積分は項別に微分できる）．$\chi(x_0)\ne0$ なので $x_0\notin\operatorname{sing\,supp}u$．
+(2) $(x_0,\xi_0)\notin\operatorname{WF}(u)$ とし，$\varphi,\Gamma$ を定義のとおりとる．$\chi$ を $x_0$ の近傍で $1$，台が $\{\varphi\ne0\}$ に含まれるようにとり，$\psi\defeq\chi a/\varphi$ とすると $\chi au=\psi\varphi u$ で，補題~\ref{lem:30-localization} から $\Gamma'\Subset\Gamma$ で急減少．微分については $\widehat{\chi\partial_ju}(\xi)=\ii\xi_j\widehat{\chi u}(\xi)-\widehat{(\partial_j\chi)u}(\xi)$ で，両項とも $\Gamma'$ で急減少．
+(3) 二つの局所化関数の積と二つの錐の共通部分をとり，補題~\ref{lem:30-localization} を用いる．
+\end{proof}
+
+\begin{example}\label{ex:30-wf-examples}
+\begin{enumerate}
+\item $\operatorname{WF}(\delta_0)=\{0\}\times(\R^n\setminus\{0\})$：$\widehat{\varphi\delta_0}=(2\pi)^{-n/2}\varphi(0)$ はどの方向にも減少しない．
+\item $u(x)=\frac1{x-\ii0}\defeq\lim_{\varepsilon\downarrow0}\frac1{x-\ii\varepsilon}$（$\R$ 上）について $\operatorname{WF}(u)=\{(0,\xi)\st\xi<0\}$．
+\item 超平面 $\{x_n=0\}$ 上の測度 $\delta(x_n)$ について $\operatorname{WF}=\{(x',0;0,\xi_n)\st\xi_n\ne0\}$（法余ベクトル束）．
+\end{enumerate}
+\end{example}
+\begin{proof}
+(2) $\varepsilon>0$ について留数計算により $\int e^{-\ii x\xi}\frac{\dd x}{x-\ii\varepsilon}=2\pi\ii\,e^{\varepsilon\xi}\theta(-\xi)$（$\xi<0$ なら上半平面で閉じ，$\xi>0$ なら下半平面で閉じる）で，$\varepsilon\to0$ の極限として $\hat u=\sqrt{2\pi}\,\ii\,\theta(-\xi)$．$\widehat{\varphi u}=(2\pi)^{-1/2}\hat\varphi*\hat u$ は，$\hat u$ の台が $(-\infty,0]$ で $\hat\varphi$ が急減少なので $\xi>0$ で急減少．$0\in\operatorname{sing\,supp}u$ なので (1) から $(0,\xi)$（$\xi<0$）が属する．
+(3) $\varphi=\varphi_1(x')\varphi_2(x_n)$ とすると $\widehat{\varphi\delta(x_n)}(\xi)=(2\pi)^{-1/2}\hat\varphi_1(\xi')\varphi_2(0)$ で，$\xi'\ne0$ の方向を含む錐では急減少，$\xi'=0$ 方向では減少しない．
+\end{proof}
+
+\subsection{座標変換による不変性}
+
+\begin{lemma}[非停留位相]\label{lem:30-nonstationary}
+$K\subset\R^n$ をコンパクト，$\psi\in C_c^\infty$（$\operatorname{supp}\psi\subset K$），$\Phi$ を $K$ の近傍上の実数値滑らかな関数とし，ある $\lambda\ge1$ について
+\[
+|\nabla\Phi(x)|\ge c\lambda,\qquad|\partial^\alpha\Phi(x)|\le C_\alpha\lambda\quad(|\alpha|\ge1,\ x\in K)
+\]
+とする．このとき $\bigl|\int e^{\ii\Phi}\psi\,\dd x\bigr|\le C_N\lambda^{-N}$（$C_N$ は $c,C_\alpha$ と $\psi$ のみによる）．
+\end{lemma}
+\begin{proof}
+$L\defeq\frac{1}{\ii|\nabla\Phi|^2}\nabla\Phi\cdot\nabla$ とおくと $Le^{\ii\Phi}=e^{\ii\Phi}$．転置 $L^tf=-\nabla\cdot\bigl(\frac{\nabla\Phi}{\ii|\nabla\Phi|^2}f\bigr)$ について $\int e^{\ii\Phi}\psi=\int e^{\ii\Phi}(L^t)^N\psi$．$\frac{\partial_j\Phi}{|\nabla\Phi|^2}$ とその微分は仮定から $O(\lambda^{-1})$（$|\nabla\Phi|^{-2}$ の微分は $|\nabla\Phi|^{-2}$ に $O(1)$ を掛けたもの）なので，帰納法により $|(L^t)^N\psi|\le C_N\lambda^{-N}$．
+\end{proof}
+
+\begin{theorem}[波面集合の不変性]\label{thm:30-invariance}
+$\kappa\colon X\to Y$ を微分同相，$u\in\mathcal D'(Y)$ とすると
+\[
+\operatorname{WF}(\kappa^*u)=\kappa^*\operatorname{WF}(u)\defeq\{(x,{}^tD\kappa(x)\eta)\st(\kappa(x),\eta)\in\operatorname{WF}(u)\}.
+\]
+したがって $u\in\mathcal D'(M)$ の波面集合は $T^*M\setminus0$ の閉錐的部分集合として座標によらず定まる．
+\end{theorem}
+\begin{proof}
+$\kappa^{-1}$ についても同じ主張を適用すれば逆の包含が得られるので，$(y_0,\eta_0)\notin\operatorname{WF}(u)$, $y_0=\kappa(x_0)$ ならば $(x_0,\xi_0)\notin\operatorname{WF}(\kappa^*u)$（$\xi_0={}^tD\kappa(x_0)\eta_0$）を示せばよい．$\phi\in C_c^\infty(Y)$, 開錐 $\Gamma\ni\eta_0$ を，$v\defeq\phi u$ の $\hat v$ が $\Gamma$ で急減少となるようにとり，$\phi=1$ が $y_0$ の近傍 $V$ で成り立つとしてよい（補題~\ref{lem:30-localization}）．$\Gamma_1\Subset\Gamma$ を $\eta_0$ を含む開錐とする．
+
+$\psi\in C_c^\infty(\kappa^{-1}(V))$ を $\psi(x_0)\ne0$ とすると $\psi\kappa^*u=\psi\kappa^*v$．$f_\xi\defeq\bigl((\psi e^{-\ii\xi\cdot x})\circ\kappa^{-1}\bigr)|\det D\kappa^{-1}|\in C_c^\infty(Y)$ とおくと，定義と Parseval の公式 $\pair vf=\int\hat v(\eta)\hat f(-\eta)\dd\eta$（$v\in\mathcal E'$, $f\in\mathcal S$）および変数変換から
+\begin{gather*}
+\widehat{\psi\kappa^*v}(\xi)=(2\pi)^{-n/2}\pair v{f_\xi}=(2\pi)^{-n}\int\hat v(\eta)\,I(\xi,\eta)\,\dd\eta,\\
+I(\xi,\eta)\defeq\int e^{\ii(\kappa(x)\cdot\eta-x\cdot\xi)}\psi(x)\,\dd x .
+\end{gather*}
+位相 $\Phi=\kappa(x)\cdot\eta-x\cdot\xi$ について $\nabla_x\Phi={}^tD\kappa(x)\eta-\xi$．${}^tD\kappa(x_0)^{-1}\xi_0=\eta_0\in\Gamma_1$ なので，$\operatorname{supp}\psi$ を $x_0$ の十分小さい近傍に，$\xi_0$ を含む開錐 $\Gamma'$ を十分細くとると，コンパクト性と斉次性から定数 $c>0$ があって
+\[
+|{}^tD\kappa(x)\eta-\xi|\ge c(|\xi|+|\eta|)\qquad(x\in\operatorname{supp}\psi,\ \xi\in\Gamma',\ \eta\notin\Gamma_1)
+\]
+（単位球面上の $(\xi,\eta)$ で左辺が $0$ になるのは ${}^tD\kappa(x)^{-1}\xi=\eta$ のときだけで，それは $\Gamma_1$ に属する）．また $|\eta|\le\varepsilon|\xi|$（$\varepsilon$ 小）ならば $|\nabla\Phi|\ge|\xi|-C|\eta|\ge\frac12|\xi|$．
+$\xi\in\Gamma'$ を固定して $\eta$ の積分を三つの領域に分ける．
+(i) $\eta\notin\Gamma_1$：補題~\ref{lem:30-nonstationary}（$\lambda=|\xi|+|\eta|$）から $|I|\le C_N(|\xi|+|\eta|)^{-N}$，$|\hat v(\eta)|\le C\langle\eta\rangle^M$ なので寄与は $C_N\langle\xi\rangle^{-N+M+n+1}$ 以下．
+(ii) $\eta\in\Gamma_1$, $|\eta|\le\varepsilon|\xi|$：同様に $|I|\le C_N\langle\xi\rangle^{-N}$ で，積分領域の体積は $O(\langle\xi\rangle^n)$．
+(iii) $\eta\in\Gamma_1$, $|\eta|>\varepsilon|\xi|$：$|I|\le\int|\psi|$, $|\hat v(\eta)|\le C_N\langle\eta\rangle^{-N-n-1}\le C'_N\langle\xi\rangle^{-N}\langle\eta\rangle^{-n-1}$．
+いずれも $\langle\xi\rangle^{-N}$ の任意の冪で抑えられるので，$\widehat{\psi\kappa^*u}$ は $\Gamma'$ で急減少である．
+\end{proof}
+
+\subsection*{\S\ref{sec:30-2} の演習}
+
+\begin{exercise}\label{ex:30-s2-heaviside}
+Heaviside 関数 $\theta(x)$（$\R$ 上）の波面集合が $\{(0,\xi)\st\xi\ne0\}$ であることを示せ．
+\end{exercise}
+\begin{solution}
+$\operatorname{sing\,supp}\theta=\{0\}$ で，$\theta'=\delta_0$ なので命題~\ref{prop:30-wf-basic}(2) から $\operatorname{WF}(\theta)\supset\operatorname{WF}(\delta_0)=\{0\}\times(\R\setminus0)$．
+\end{solution}

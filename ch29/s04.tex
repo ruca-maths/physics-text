@@ -1,0 +1,63 @@
+\section{Hodge の分解定理}\label{sec:29-4}
+
+本節では $(M,g)$ を向き付けられた閉 Riemann 多様体とし，$\Omega^k=\Omega^k(M)$ に $L^2$ 内積 $(\alpha,\beta)=\int_M\langle\alpha,\beta\rangle\,\mathrm{vol}_g$ を入れる．ch25 定理~\ref{thm:25-codifferential} により $\delta$ は $d$ の形式的随伴である．
+
+\begin{definition}
+$\Delta\defeq d\delta+\delta d\colon\Omega^k\to\Omega^k$ を \textbf{Hodge Laplacian}，$\mathcal H^k\defeq\ker\Delta\cap\Omega^k$ の元を\textbf{調和形式}という．
+\end{definition}
+
+\begin{lemma}\label{lem:29-harmonic}
+$(\Delta\omega,\omega)=\|d\omega\|^2+\|\delta\omega\|^2$．したがって $\omega\in\mathcal H^k\Leftrightarrow d\omega=0$ かつ $\delta\omega=0$．
+\end{lemma}
+\begin{proof}
+$(d\delta\omega,\omega)=(\delta\omega,\delta\omega)$, $(\delta d\omega,\omega)=(d\omega,d\omega)$．
+\end{proof}
+
+\begin{theorem}[Hodge の分解定理]\label{thm:29-hodge}
+$\mathcal H^k$ は有限次元であり，$L^2$ 直交直和分解
+\[
+\Omega^k=\mathcal H^k\oplus d\Omega^{k-1}\oplus\delta\Omega^{k+1}
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+$\Delta$ は楕円型で形式的に自己共役（例~\ref{ex:29-symbols}）．定理~\ref{thm:29-fredholm}(3) により $L^2=\Delta(H^2)\oplus\mathcal H^k$ で，$\mathcal H^k$ は有限次元．$\omega\in\Omega^k$ について $\omega-\Pi\omega=\Delta u$（$u\in H^2$）で，右辺は滑らかなので $u$ は滑らか（定理~\ref{thm:29-regularity}）．よって $\omega=\Pi\omega+d(\delta u)+\delta(du)$．直交性：$(d\alpha,\delta\beta)=(dd\alpha,\beta)=0$，$(h,d\alpha)=(\delta h,\alpha)=0$，$(h,\delta\beta)=(dh,\beta)=0$（$h\in\mathcal H$，補題~\ref{lem:29-harmonic}）．
+\end{proof}
+
+\begin{corollary}[Hodge の定理]\label{cor:29-hodge-de-rham}
+各 de Rham コホモロジー類は調和形式をただ一つ含む：$H^k_{\mathrm{dR}}(M)\cong\mathcal H^k$．特に閉多様体の Betti 数 $b_k=\dim H^k_{\mathrm{dR}}(M)$ は有限である．調和代表元は類の中で $L^2$ ノルムを最小にする．
+\end{corollary}
+\begin{proof}
+$d\omega=0$ とし $\omega=h+d\alpha+\delta\beta$ と分解する．$0=(d\omega,\beta)=(\omega,\delta\beta)=\|\delta\beta\|^2$ なので $\omega=h+d\alpha$．一意性：調和形式 $h=d\alpha$ ならば $\|h\|^2=(h,d\alpha)=(\delta h,\alpha)=0$．最小性：$\|h+d\alpha\|^2=\|h\|^2+\|d\alpha\|^2$．
+\end{proof}
+
+\begin{corollary}[Poincaré 双対性]\label{cor:29-poincare-duality}
+$\star\colon\mathcal H^k\to\mathcal H^{n-k}$ は同型であり，$b_k=b_{n-k}$．双線形形式 $H^k_{\mathrm{dR}}\times H^{n-k}_{\mathrm{dR}}\to\R$, $([\alpha],[\beta])\mapsto\int_M\alpha\wedge\beta$ は非退化である．
+\end{corollary}
+\begin{proof}
+ch25 定理~\ref{thm:25-hodge}, \ref{thm:25-codifferential}（Riemann 計量では $r=0$）から $\delta=\pm\star d\star$, $\star\star=\pm1$ なので，$d\omega=\delta\omega=0$ ならば $d\star\omega=\pm\star\delta\omega=0$, $\delta\star\omega=\pm\star d\omega=0$．$\star$ は可逆．非退化性：$0\ne h\in\mathcal H^k$ について $\int h\wedge\star h=\|h\|^2>0$ で，$\star h$ は閉．
+\end{proof}
+
+\begin{example}
+平坦トーラス $T^n$ では，$\Delta$ は成分ごとの $-\sum\partial_j^2$ で，調和形式は定数係数の形式 $\sum c_Idx^I$ である（演習~\ref{ex:29-s3-torus-laplacian}）．よって $b_k(T^n)=\binom nk$．
+\end{example}
+
+\begin{remark}[調和形式と電磁場]
+閉多様体上の真空 Maxwell 方程式（Riemann 計量の空間で静的な場）$dF=0$, $\delta F=0$ の解は調和 2 形式であり，$b_2$ 次元の空間をなす．これは「位相的に捕らえられた磁束」に対応する（ch40）．
+\end{remark}
+
+\subsection*{\S\ref{sec:29-4} の演習}
+
+\begin{exercise}\label{ex:29-s4-b0}
+連結な閉 Riemann 多様体について $\mathcal H^0$ は定数関数であり $b_0=1$ を示せ．
+\end{exercise}
+\begin{solution}
+$\Delta f=0\Rightarrow df=0$（補題~\ref{lem:29-harmonic}）$\Rightarrow f$ は定数．
+\end{solution}
+
+\begin{exercise}\label{ex:29-s4-euler}
+$\chi(M)=\sum(-1)^kb_k$ が，$d+\delta\colon\Omega^{\mathrm{even}}\to\Omega^{\mathrm{odd}}$ の指数に等しいことを示せ．
+\end{exercise}
+\begin{solution}
+$(d+\delta)^*(d+\delta)=\Delta$ なので $\ker(d+\delta)|_{\mathrm{even}}=\bigoplus\mathcal H^{2j}$，余核は $\ker(d+\delta)|_{\mathrm{odd}}=\bigoplus\mathcal H^{2j+1}$．
+\end{solution}

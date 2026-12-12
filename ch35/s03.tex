@@ -1,0 +1,47 @@
+\section{Liouville の定理と Poincaré の回帰定理}\label{sec:35-3}
+
+$(M,\omega)$ を $2n$ 次元とし，\textbf{Liouville 形式} $\Lambda\defeq\omega^{\wedge n}/n!$ とそれが定める測度 $\mu_\Lambda$（\textbf{Liouville 測度}）を考える．Darboux 座標で $\Lambda=\pm\dd q^1\wedge\cdots\wedge\dd q^n\wedge\dd p_1\wedge\cdots\wedge\dd p_n$ で，$\mu_\Lambda$ は Lebesgue 測度 $\dd^nq\,\dd^np$ である．
+
+\begin{theorem}[Liouville]\label{thm:35-liouville}
+Hamilton 流は Liouville 測度を保存する：可測集合 $A$ について，$\varphi_t^H$ が $A$ 上で定義されていれば $\mu_\Lambda(\varphi^H_t(A))=\mu_\Lambda(A)$．さらに $E$ が $H$ の正則値で $\Sigma_E=H^{-1}(E)$ のとき，$\Sigma_E$ 上の $(2n-1)$ 形式 $\lambda_E$ で
+\[
+\Lambda=\dd H\wedge\tilde\lambda\ \ (\Sigma_E\text{ の近傍で}),\qquad\lambda_E\defeq\tilde\lambda|_{\Sigma_E}
+\]
+となるものが一意に定まり（$\tilde\lambda$ の選び方によらない），$\varphi^H_t$ は $\Sigma_E$ 上の測度 $\mu_E$（$\lambda_E$ の定める測度，\textbf{小正準測度}）を保存する．
+\end{theorem}
+\begin{proof}
+$\varphi_t^*\omega=\omega$（定理~\ref{thm:35-flow}）から $\varphi_t^*\Lambda=\Lambda$．変数変換公式（ch18 定理~\ref{thm:18-integral}）により $\mu_\Lambda(\varphi_t(A))=\int_{\varphi_t(A)}|\Lambda|=\int_A|\varphi_t^*\Lambda|=\mu_\Lambda(A)$．
+\emph{小正準測度.} $\Sigma_E$ の近傍で $\dd H\ne0$ なので，Riemann 計量を入れ $Y\defeq\nabla H/|\nabla H|^2$ とおくと $\dd H(Y)=1$．$\tilde\lambda\defeq\iota_Y\Lambda$ とすると $\dd H\wedge\iota_Y\Lambda=\dd H(Y)\Lambda-\iota_Y(\dd H\wedge\Lambda)=\Lambda$（$\dd H\wedge\Lambda$ は $(2n+1)$ 形式で $0$）．一意性：$\dd H\wedge(\tilde\lambda-\tilde\lambda')=0$ ならば，$\Sigma_E$ の点で $\dd H$ を余接空間の基底の一つに含めて書くと $\tilde\lambda-\tilde\lambda'=\dd H\wedge\beta$ となり，$T\Sigma_E=\ker\dd H$ への制限は $0$．
+\emph{不変性.} $\varphi_t$ は $\Sigma_E$ を保ち $\varphi_t^*H=H$ なので，$\Lambda=\varphi_t^*\Lambda=\dd H\wedge\varphi_t^*\tilde\lambda$．一意性から $\varphi_t^*\tilde\lambda|_{\Sigma_E}=\lambda_E$．
+\end{proof}
+
+\begin{remark}
+座標では $\mu_E=\frac{\dd\sigma}{|\nabla H|}$（$\dd\sigma$ は Euclid 計量の面積要素）であり，統計力学の小正準集団（ch48）の測度である．$\mu_E(\Sigma_E)=\frac{\dd}{\dd E}\mu_\Lambda(\{H\le E\})$（余面積公式）．
+\end{remark}
+
+\begin{theorem}[Poincaré の回帰定理]\label{thm:35-recurrence}
+$(X,\mathcal F,\mu)$ を有限測度空間，$T\colon X\to X$ を可測で測度を保存する写像（$\mu(T^{-1}A)=\mu(A)$）とする．このとき任意の $A\in\mathcal F$ について，ほとんどすべての $x\in A$ は無限回 $A$ に戻る：$\mu$ についてほとんどすべての $x\in A$ について $T^kx\in A$ となる $k\ge1$ が無限個ある．
+\end{theorem}
+\begin{proof}
+$B\defeq\{x\in A\st T^kx\notin A\ (k\ge1)\}=A\setminus\bigcup_{k\ge1}T^{-k}A$ は可測．$T^{-m}B$（$m\ge0$）は互いに交わらない：$x\in T^{-m}B\cap T^{-m'}B$（$m<m'$）ならば $y=T^mx\in B\subset A$ で $T^{m'-m}y\in B\subset A$ となり $y\in B$ に矛盾．$\mu(T^{-m}B)=\mu(B)$ で $\sum_m\mu(T^{-m}B)\le\mu(X)<\infty$ なので $\mu(B)=0$．$T^j$ についても同様なので，$B_j\defeq\{x\in A\st T^{kj}x\notin A\ (k\ge1)\}$ も零集合．$x\in A$ が有限回しか戻らないとき，最後に戻る時刻を $m$ とすると $T^mx\in B$．よってそのような $x$ の集合は $\bigcup_mT^{-m}B\cap A$ に含まれ，零集合．
+\end{proof}
+
+\begin{corollary}[エネルギー面上の回帰]\label{cor:35-recurrence-energy}
+Hamilton 系で，正則値 $E$ の等位面 $\Sigma_E$ がコンパクト（より一般に $\mu_E(\Sigma_E)<\infty$ で流れが $\Sigma_E$ 上完備）ならば，$\Sigma_E$ の任意の開集合 $U$ について，$\mu_E$ についてほとんどすべての $x\in U$ は $U$ に無限回戻る．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:35-flow}(3) と定理~\ref{thm:35-liouville} から $T\defeq\varphi^H_1$ は $(\Sigma_E,\mu_E)$ の測度保存写像．定理~\ref{thm:35-recurrence} を適用する．
+\end{proof}
+
+\begin{remark}[回帰と熱力学第二法則]
+有界な容器内の気体（エネルギー面はコンパクト）では，ほとんどすべての初期状態がいずれ初期状態の近くに戻る．これは不可逆性と矛盾するように見える（Zermelo の異議）が，回帰時間は粒子数とともに指数的に長くなり，マクロな観測時間をはるかに超える．統計力学における不可逆性の説明は ch48, ch49 で扱う．
+\end{remark}
+
+\subsection*{\S\ref{sec:35-3} の演習}
+
+\begin{exercise}\label{ex:35-s3-oscillator-measure}
+1 次元調和振動子 $H=\frac12(p^2+q^2)$ で，$\mu_E(\Sigma_E)=2\pi$（$E>0$ によらない）を示し，$\frac{\dd}{\dd E}\mu_\Lambda(\{H\le E\})$ と一致することを確かめよ．
+\end{exercise}
+\begin{solution}
+$\{H\le E\}$ は半径 $\sqrt{2E}$ の円板で面積 $2\pi E$，その $E$ 微分は $2\pi$．直接には $|\nabla H|=\sqrt{2E}$，円周 $2\pi\sqrt{2E}$ で $\mu_E=2\pi\sqrt{2E}/\sqrt{2E}=2\pi$．
+\end{solution}

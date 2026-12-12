@@ -1,0 +1,47 @@
+\section{指数写像と一径数部分群}\label{sec:22-2}
+
+\begin{definition}
+Lie 群の準同型 $\gamma\colon\R\to G$ を\textbf{一径数部分群}という．$X\in\mathfrak g$ について，左不変場 $X$ の $e$ を通る積分曲線を $\gamma_X$ とし，$\exp X=\gamma_X(1)$ と定める（\textbf{指数写像}）．
+\end{definition}
+
+\begin{theorem}\label{thm:22-exp}
+(1) $\gamma_X$ は一径数部分群で，$\gamma_X(t)=\exp(tX)$．逆に一径数部分群 $\gamma$ は $\gamma=\gamma_X$（$X=\gamma'(0)$）である．
+(2) $\exp\colon\mathfrak g\to G$ は滑らかで，$d\exp_0=\id$．したがって $0$ の近傍から $e$ の近傍への微分同相である．
+(3) Lie 群の準同型 $\varphi$ について $\varphi(\exp X)=\exp(\varphi_*X)$．
+(4) $G=\GL(n,\K)$ では $\exp X=e^X=\sum_kX^k/k!$．
+(5) $G$ が連結ならば，$G$ は $\exp(\mathfrak g)$ で（実際 $e$ の任意の近傍で）生成される．
+\end{theorem}
+\begin{proof}
+(1) $s$ を固定すると $t\mapsto\gamma_X(s)\gamma_X(t)$ と $t\mapsto\gamma_X(s+t)$ はともに $\gamma_X(s)$ を通る $X$ の積分曲線なので一致する．$t\mapsto\gamma_X(ct)$ は $cX$ の積分曲線なので $\gamma_{cX}(t)=\gamma_X(ct)$，$t=1$ として $\exp(tX)=\gamma_X(t)$．逆に一径数部分群 $\gamma$ について $\gamma'(t)=\frac d{ds}\gamma(t)\gamma(s)|_0=dL_{\gamma(t)}X_e$ なので $\gamma$ は積分曲線．
+(2) $G\times\mathfrak g$ 上のベクトル場 $V_{(g,X)}=(X_g,0)$ は滑らかで，その流れは $(g\exp(tX),X)$．流れは滑らか（ch17 定理~\ref{thm:17-flow}）なので $\exp$ は滑らか．$d\exp_0(X)=\frac d{dt}\exp(tX)|_0=X$．逆関数定理．
+(3) $t\mapsto\varphi(\exp tX)$ は一径数部分群で，$t=0$ での速度は $\varphi_*X$．
+(4) $t\mapsto e^{tX}$ は一径数部分群（$e^{(s+t)X}=e^{sX}e^{tX}$）で速度は $X$．
+(5) $e$ の近傍 $V=V^{-1}$ の生成する部分群 $H=\bigcup_nV^n$ は開集合で，その補集合は剰余類の和なので開集合．$G$ は連結なので $H=G$．
+\end{proof}
+
+\begin{proposition}\label{prop:22-product-formula}
+$X,Y\in\mathfrak g$ について，$t\to0$ で $\exp(tX)\exp(tY)=\exp\bigl(t(X+Y)+O(t^2)\bigr)$，$\exp(tX)\exp(tY)\exp(-tX)\exp(-tY)=\exp\bigl(t^2[X,Y]+O(t^3)\bigr)$．したがって
+\[
+\exp(X+Y)=\lim_{n\to\infty}\bigl(\exp(X/n)\exp(Y/n)\bigr)^n.
+\]
+\end{proposition}
+\begin{proof}
+$e$ の近傍で $\log=\exp^{-1}$ を座標として使い，$\mu(X,Y)=\log(\exp X\exp Y)$（$X,Y$ は $0$ の近傍）とおく．$\mu$ は滑らかで $\mu(X,0)=X$, $\mu(0,Y)=Y$ なので，2 次の Taylor 展開は $\mu(X,Y)=X+Y+B(X,Y)+O(|X|^3+|Y|^3)$（$B$ は双線形）の形をもつ．$\mu(sX,tX)=(s+t)X$（一径数部分群）から $B(X,X)=0$．
+$c(t)=\exp(tX)\exp(tY)\exp(-tX)\exp(-tY)=\exp(A)\exp(C)$，$A=\mu(tX,tY)=t(X+Y)+t^2B(X,Y)+O(t^3)$, $C=\mu(-tX,-tY)=-t(X+Y)+t^2B(X,Y)+O(t^3)$ とすると
+\begin{align*}
+\log c(t)&=A+C+B(A,C)+O(t^3)=t^2\bigl(2B(X,Y)-B(X+Y,X+Y)\bigr)+O(t^3)\\
+&=t^2\bigl(B(X,Y)-B(Y,X)\bigr)+O(t^3).
+\end{align*}
+$B(X,Y)-B(Y,X)=[X,Y]$ を示す．線形汎関数 $\lambda$ について $f=\lambda\circ\log$ とおくと，左不変場について $\frac{\partial}{\partial t}f(g\exp tY)|_{t=0}=(Yf)(g)$ なので $\frac{\partial^2}{\partial s\partial t}f(\exp(sX)\exp(tY))|_0=(XYf)(e)$．左辺は $\lambda(B(X,Y))$ に等しい．同様に $\lambda(B(Y,X))=(YXf)(e)$ で，差は $([X,Y]f)(e)=\lambda(d\log_e[X,Y])=\lambda([X,Y])$．
+最後の式：$\exp(X/n)\exp(Y/n)=\exp((X+Y)/n+O(n^{-2}))$ の $n$ 乗は $\exp(X+Y+O(n^{-1}))$ で，$\exp$ の連続性から．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:22-2} の演習}
+
+\begin{exercise}\label{ex:22-s2-not-surjective}
+$\exp\colon\mathfrak{sl}(2,\R)\to\SL(2,\R)$ は全射でないことを，$A=\mathrm{diag}(-2,-\frac12)$ が $\exp$ の像に入らないことで示せ．
+\end{exercise}
+\begin{solution}
+$X\in\mathfrak{sl}(2,\R)$ の固有値は $\pm\lambda$（$\lambda\in\R$ または $\ii\R$）．$\lambda\in\R\setminus\{0\}$ ならば $e^X$ の固有値 $e^{\pm\lambda}>0$．$\lambda\in\ii\R$ ならば $e^X$ の固有値は絶対値 $1$．$\lambda=0$ ならば $X$ は冪零で $e^X$ の固有値は $1$．いずれも $-2,-\frac12$ を固有値にもたない．
+\end{solution}

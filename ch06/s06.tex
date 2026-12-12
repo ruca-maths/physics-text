@@ -1,0 +1,50 @@
+\section{随伴と極限}\label{sec:06-5}
+
+\begin{theorem}[右随伴は極限を保存する]\label{thm:06-RAPL}$F\dashv G$ ならば，$G$ は $\mathcal D$ に存在するすべての極限を保存し，$F$ は $\mathcal C$ に存在するすべての余極限を保存する．
+\end{theorem}
+\begin{proof}
+$D\colon J\to\mathcal D$ の極限 $(L,\lambda)$ について，$(GL,G\lambda)$ が $GD$ の極限であることを示す．$\mathcal C$ の錐 $(M,\mu_j\colon M\to GD(j))$ は $\varphi^{-1}$ により $(FM,\varphi^{-1}(\mu_j))$ という $D$ 上の錐に一対一に対応し（$\varphi$ の自然性で錐の条件が保たれる），これは $FM\to L$ の射に一意に対応し，それは $\varphi$ により $M\to GL$ の射に一意に対応する．$F$ については双対．
+\end{proof}
+
+\begin{example}
+忘却関手 $\cat{Grp}\to\cat{Set}$ は左随伴（自由群）をもつので積を保存する（群の直積の台集合は直積）が，余積を保存しない（自由積の台集合は非交和ではない）ので右随伴をもたない．
+\end{example}
+
+\begin{definition}[コンマ圏]
+関手 $G\colon\mathcal D\to\mathcal C$ と $A\in\mathcal C$ について，\textbf{コンマ圏} $(A\downarrow G)$ の対象は組 $(B,f\colon A\to GB)$，$(B,f)$ から $(B',f')$ への射は $G(g)\circ f=f'$ を満たす $g\colon B\to B'$ である．$\eta_A\colon A\to GB$ が $A$ から $G$ への普遍射であることは，$(B,\eta_A)$ が $(A\downarrow G)$ の始対象であることと同じである．
+\end{definition}
+
+\begin{lemma}[普遍射から随伴へ]\label{lem:06-universal-to-adjoint}
+各 $A\in\mathcal C$ に $A$ から $G$ への普遍射 $\eta_A\colon A\to GF_0(A)$ が与えられれば，$F(A)=F_0(A)$ は一意に関手 $F$ に拡張されて $\eta$ が自然変換となり，$F\dashv G$．
+\end{lemma}
+\begin{proof}
+$h\colon A\to A'$ に対し，$\eta_{A'}\circ h\colon A\to GFA'$ を普遍性で分解して $Fh\colon FA\to FA'$（$G(Fh)\eta_A=\eta_{A'}h$ を満たす唯一の射）と定める．$F(\mathrm{id})=\mathrm{id}$，$F(h'h)=F(h')F(h)$ は，両辺がともに同じ条件を満たすことと一意性から従う．$\eta$ の自然性は定義そのもの．定理~\ref{thm:06-adjoint-defs}(c) により $F\dashv G$．
+\end{proof}
+
+\begin{lemma}[始対象の存在]\label{lem:06-initial}
+完備で局所的に小さい圏 $\mathcal A$ が\textbf{弱始集合}（小さい集合 $\{x_i\}$ で，任意の対象 $y$ に対しある $x_i$ から $y$ への射が存在するもの）をもてば，$\mathcal A$ は始対象をもつ．
+\end{lemma}
+\begin{proof}
+$W=\prod_ix_i$ は弱始対象である（射影と $x_i\to y$ の合成）．$\mathcal A(W,W)$ は集合なので，そのすべての元からなる図式（対象 $W$ のみ）の極限，すなわち $W$ のすべての自己射の同時等化子 $e\colon V\to W$ が存在する：$h\circ e=e$（すべての $h\in\mathcal A(W,W)$）．$V$ も弱始対象である．
+$f,g\colon V\to y$ とし，その等化子 $k\colon U\to V$ をとる．$W$ は弱始なので $s\colon W\to U$ がある．$eks\in\mathcal A(W,W)$ なので $(eks)e=e=e\circ\mathrm{id}_V$．等化子は単射（モノ射）なので $kse=\mathrm{id}_V$．よって $f=f(kse)=(fk)se=(gk)se=g$．$V$ は始対象である．
+\end{proof}
+
+\begin{theorem}[一般随伴関手定理（Freyd）]\label{thm:06-GAFT}
+$\mathcal D$ が局所的に小さく完備で，$G\colon\mathcal D\to\mathcal C$ が極限を保存するとき，$G$ が左随伴をもつための必要十分条件は，各 $A\in\mathcal C$ について\textbf{解集合条件}（小さい集合 $\{B_i\}$ と射 $f_i\colon A\to GB_i$ で，任意の $f\colon A\to GB$ がある $f_i$ と $g\colon B_i\to B$ により $f=G(g)f_i$ と分解されるもの）が成り立つことである．
+\end{theorem}
+\begin{proof}
+必要性：$F\dashv G$ ならば一つの射 $\eta_A\colon A\to GFA$ が解集合をなす．
+十分性：補題~\ref{lem:06-universal-to-adjoint} により，各 $(A\downarrow G)$ が始対象をもつことを示せばよい．$(A\downarrow G)$ は局所的に小さい（射集合は $\mathcal D(B,B')$ の部分集合）．
+\emph{完備性.} 小さい図式 $j\mapsto(B_j,f_j)$ について，$\mathcal D$ での極限 $(L,\lambda_j)$ をとる．$G$ は極限を保存するので $(GL,G\lambda_j)$ は $GB_j$ の極限で，$(A,f_j)$ は（図式の射が $(A\downarrow G)$ の射であることから）錐なので，$G\lambda_j\circ f=f_j$ となる $f\colon A\to GL$ が一意に存在する．$(L,f)$ が $(A\downarrow G)$ での極限であること：錐 $((M,m),g_j)$ について，$\mathcal D$ で $\lambda_jg=g_j$ となる $g\colon M\to L$ が一意にあり，$G\lambda_j\circ(G(g)m)=G(g_j)m=f_j=G\lambda_j\circ f$ なので，極限への射の一意性から $G(g)m=f$，すなわち $g$ は $(A\downarrow G)$ の射である．
+\emph{弱始集合.} 解集合条件はちょうど $\{(B_i,f_i)\}$ が $(A\downarrow G)$ の弱始集合であることを意味する．
+補題~\ref{lem:06-initial} により始対象が存在する．
+\end{proof}
+
+\subsection*{\S\ref{sec:06-5} の演習}
+
+\begin{exercise}\label{ex:06-s6-forget-top}
+忘却関手 $U\colon\cat{Top}\to\cat{Set}$ が極限と余極限の両方を保存することを，随伴の存在から導け．
+\end{exercise}
+\begin{solution}
+$U$ は離散位相関手の右随伴かつ密着位相関手の左随伴（例~\ref{ex:06-adjunctions}(3)）．定理~\ref{thm:06-RAPL}．
+\end{solution}

@@ -1,0 +1,80 @@
+\section{摂動論：Kato--Rellich の定理と Weyl の定理}\label{sec:12-perturb}
+
+\subsection{相対有界な摂動}
+
+\begin{definition}[相対有界性]
+$A$ を作用素とする．作用素 $B$ が \textbf{$A$-有界}であるとは，$\Dom(A)\subset\Dom(B)$ かつ
+\[
+\exists a,b\ge0\ \ \forall\psi\in\Dom(A)\qquad\norm{B\psi}\le a\norm{A\psi}+b\norm\psi
+\]
+が成り立つことをいう．このような $a$ の下限を \textbf{$A$-限界}という．
+\end{definition}
+
+\begin{lemma}\label{lem:12-criterion-mu}
+対称作用素 $A$ と $\mu>0$ について，$\operatorname{Ran}(A+\ii\mu)=\operatorname{Ran}(A-\ii\mu)=\Hil$ ならば $A$ は自己共役である．
+\end{lemma}
+\begin{proof}
+$\mu^{-1}A$ に定理~\ref{thm:12-basic-criterion}((c)$\Rightarrow$(a)) を適用する．
+\end{proof}
+
+\begin{theorem}[Kato--Rellich]\label{thm:12-kato-rellich}
+$A$ を自己共役，$B$ を対称で $A$-限界 $<1$ の作用素とすると，$A+B$（定義域 $\Dom(A)$）は自己共役である．$A$ の芯は $A+B$ の芯でもある．$A$ が下に有界ならば $A+B$ も下に有界である．
+\end{theorem}
+\begin{proof}
+$\norm{B\psi}\le a\norm{A\psi}+b\norm\psi$, $a<1$ とする．$A+B$ は $\Dom(A)$ 上で対称．$\mu>0$ について，$\norm{(A\pm\ii\mu)\psi}^2=\norm{A\psi}^2+\mu^2\norm\psi^2$ から $\norm{A(A\pm\ii\mu)^{-1}}\le1$, $\norm{(A\pm\ii\mu)^{-1}}\le\mu^{-1}$ なので
+\[
+\norm{B(A\pm\ii\mu)^{-1}}\le a+\frac b\mu<1\qquad(\mu>b/(1-a)).
+\]
+Neumann 級数（ch09 命題~\ref{prop:09-neumann}）により $I+B(A\pm\ii\mu)^{-1}$ は可逆で，
+\[
+A+B\pm\ii\mu=\bigl(I+B(A\pm\ii\mu)^{-1}\bigr)(A\pm\ii\mu)
+\]
+は $\Dom(A)$ から $\Hil$ への全射．補題~\ref{lem:12-criterion-mu} により $A+B$ は自己共役．
+芯：$D$ が $A$ の芯ならば，$\psi\in\Dom(A)$ に $\psi_n\in D$ で $\psi_n\to\psi$, $A\psi_n\to A\psi$ となるものがあり，$\norm{B(\psi_n-\psi)}\le a\norm{A(\psi_n-\psi)}+b\norm{\psi_n-\psi}\to0$．
+下界：$A\ge c$ とする．$\lambda<c$ を十分小さくとると，関数計算（定理~\ref{thm:12-functional-calculus}）で $\norm{B(A-\lambda)^{-1}}\le a\sup_{t\ge c}\frac{|t|}{t-\lambda}+\frac b{c-\lambda}<1$ となり（$\lambda\to-\infty$ で右辺 $\to a$），$A+B-\lambda=(I+B(A-\lambda)^{-1})(A-\lambda)$ は有界な逆をもつ．したがって $(-\infty,\lambda_0)\subset\rho(A+B)$ となる $\lambda_0$ があり，$\sigma(A+B)\subset[\lambda_0,\infty)$，関数計算により $A+B\ge\lambda_0$．
+\end{proof}
+
+\begin{example}[水素原子の Hamiltonian]
+$L^2(\R^3)$ で $H_0=-\Delta$（Fourier 変換で $|\xi|^2$ を掛ける自己共役作用素，ch13）と $V(x)=-1/|x|$ について，$V$ は $H_0$-限界 $0$ である（ch13, ch57 で証明する Hardy 型の評価）．Kato--Rellich の定理により $H=-\Delta-1/|x|$ は $\Dom(H_0)=H^2(\R^3)$ 上で自己共役かつ下に有界であり，量子力学的な水素原子の時間発展 $e^{-\ii tH}$ が定まる（ch57）．古典力学の Kepler 問題では衝突特異点で決定論が破れうるのと対照的である．
+\end{example}
+
+\subsection{本質的スペクトルの安定性}
+
+\begin{proposition}[本質的スペクトルの特徴付け]\label{prop:12-ess}
+自己共役作用素 $A$ と $\lambda\in\R$ について次は同値である．
+\begin{enumerate}
+\item $\lambda\in\sigma_{\mathrm{ess}}(A)$．
+\item 任意の $\varepsilon>0$ について $\dim\operatorname{Ran}P_A((\lambda-\varepsilon,\lambda+\varepsilon))=\infty$．
+\item \textbf{特異 Weyl 列}が存在する：正規直交列 $\psi_n\in\Dom(A)$ で $\norm{(A-\lambda)\psi_n}\to0$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1)$\Rightarrow$(2)：ある $\varepsilon$ で $\dim\operatorname{Ran}P_A((\lambda-\varepsilon,\lambda+\varepsilon))<\infty$ ならば，$A$ のこの部分空間への制限は有限次元の自己共役作用素で，$\sigma(A)\cap(\lambda-\varepsilon,\lambda+\varepsilon)$ はその固有値（有限個，有限重複度）である（定理~\ref{thm:12-functional-calculus}(4)）．$\lambda\in\sigma(A)$ ならば孤立した有限重複度の固有値で $\lambda\in\sigma_d$．
+(2)$\Rightarrow$(3)：$\varepsilon_n=1/n$ について，次元の無限性から，$\psi_n\in\operatorname{Ran}P_A((\lambda-\frac1n,\lambda+\frac1n))$ を $\psi_1,\dots,\psi_{n-1}$ と直交する単位ベクトルにとれる．$\norm{(A-\lambda)\psi_n}\le1/n$．
+(3)$\Rightarrow$(1)：Weyl の判定法（定理~\ref{thm:12-functional-calculus}(5)）で $\lambda\in\sigma(A)$．$\lambda\in\sigma_d$ ならば $P=P_A(\{\lambda\})$ は有限階で，$\lambda$ は孤立しているので $\delta>0$ があって $\norm{(A-\lambda)(I-P)\psi}\ge\delta\norm{(I-P)\psi}$．$\psi_n\rightharpoonup0$（正規直交列，Bessel の不等式）なので $P\psi_n\to0$（有限階），よって $\norm{(I-P)\psi_n}\to1$ で $\norm{(A-\lambda)\psi_n}\ge\delta\norm{(I-P)\psi_n}-0\not\to0$．矛盾．
+\end{proof}
+
+\begin{theorem}[Weyl]\label{thm:12-weyl}
+$A$ を自己共役，$K$ を有界な自己共役コンパクト作用素とすると $\sigma_{\mathrm{ess}}(A+K)=\sigma_{\mathrm{ess}}(A)$．
+\end{theorem}
+\begin{proof}
+$A+K$ は $\Dom(A)$ 上で自己共役（Kato--Rellich，$a=0$）．$\lambda\in\sigma_{\mathrm{ess}}(A)$ とし，特異 Weyl 列 $\psi_n$ をとる．$\psi_n\rightharpoonup0$ なので $K\psi_n\to0$：そうでなければ $\norm{K\psi_{n_k}}\ge\varepsilon$ の部分列でコンパクト性から $K\psi_{n_{k_j}}\to y\ne0$ となるが，$\ip\varphi{K\psi_n}=\ip{K\varphi}{\psi_n}\to0$ から $y=0$．よって $\norm{(A+K-\lambda)\psi_n}\to0$ で $\lambda\in\sigma_{\mathrm{ess}}(A+K)$．逆は $A=(A+K)+(-K)$．
+\end{proof}
+
+\begin{physics}
+\textbf{連続スペクトルの安定性.}
+Weyl の定理（とその相対コンパクト摂動への拡張，ch57, ch60）は，十分速く減衰するポテンシャル $V$ について $\sigma_{\mathrm{ess}}(-\Delta+V)=\sigma_{\mathrm{ess}}(-\Delta)=[0,\infty)$ を導く．すなわち，局所的な相互作用は「散乱状態の連続スペクトル」を変えず，その下に離散的な束縛状態のエネルギー準位を付け加えるだけである．
+\end{physics}
+
+\subsection*{\S\ref{sec:12-perturb} の演習}
+
+\begin{exercise}\label{ex:12-s10-bounded}
+$A$ が自己共役，$B$ が有界な自己共役作用素ならば，$A+B$ は $\Dom(A)$ 上で自己共役で $\sigma(A+B)\subset\{\lambda\st\operatorname{dist}(\lambda,\sigma(A))\le\norm B\}$ であることを示せ．
+\end{exercise}
+\begin{solution}
+Kato--Rellich（$a=0$）．$d=\operatorname{dist}(\lambda,\sigma(A))>\norm B$ ならば，関数計算により
+\[
+\norm{BR_A(\lambda)}\le\norm B/d<1,
+\]
+したがって $A+B-\lambda=(I+BR_A(\lambda))(A-\lambda)$ は可逆．
+\end{solution}

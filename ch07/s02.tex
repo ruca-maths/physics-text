@@ -1,0 +1,93 @@
+\section{環・体・加群・代数とその表現}\label{sec:07-2}
+
+\subsection{環とイデアル}
+
+\begin{definition}[環・イデアル]\label{def:07-ring}
+\textbf{環} $R$ は加法について可換群で，結合的な乗法と乗法単位元 $1$ をもち分配法則 $a(b+c)=ab+ac$, $(a+b)c=ac+bc$ を満たすもの．可換環で $0$ 以外の元が乗法逆元をもつものが\textbf{体}．加法部分群 $I\subset R$ が
+\[
+a\in R,\ x\in I\ \Longrightarrow\ ax\in I,\ xa\in I
+\]
+を満たすとき\textbf{（両側）イデアル}といい，このとき $R/I$ は $(a+I)(b+I)=ab+I$ で環になる（\textbf{剰余環}）．
+\end{definition}
+
+\begin{proposition}[体上の多項式環]\label{prop:07-pid}
+体 $\K$ 上の多項式環 $\K[x]$ の任意のイデアル $I\ne0$ は，ただ一つのモニック多項式 $m$ により $I=m\K[x]$ と書ける（\textbf{単項イデアル整域}）．$m$ が既約ならば $\K[x]/(m)$ は体である．
+\end{proposition}
+\begin{proof}
+$I$ の $0$ でない元で次数最小のモニックなものを $m$ とする．$f\in I$ を $f=qm+r$, $\deg r<\deg m$ と割る（ch02 \S\ref{sec:02-4}）と $r=f-qm\in I$ なので $r=0$．一意性は二つの $m$ が互いに割り切ることから．$m$ 既約で $f\notin(m)$ ならば $(f,m)=(d)$ で $d\mid m$, $d\notin(m)$ から $d$ は定数，$1=af+bm$ となり $a$ が $f$ の逆元．
+\end{proof}
+
+\begin{example}
+$\R[x]/(x^2+1)\cong\C$（$x\mapsto\ii$）．行列 $A$ の最小多項式は $\{f\st f(A)=0\}$ というイデアルの生成元である（ch02 \S\ref{sec:02-5}）．
+\end{example}
+
+\subsection{加群と代数}
+
+\begin{definition}[加群・代数・表現]
+\textbf{左 $R$ 加群}は可換群 $M$ と作用 $R\times M\to M$ の組で
+\[
+a(m+m')=am+am',\quad(a+b)m=am+bm,\quad(ab)m=a(bm),\quad1m=m
+\]
+を満たすもの．体上の加群は線形空間である．
+\textbf{（結合的）$\K$-代数}は $\K$-線形空間 $A$ で，双線形で結合的な積と単位元をもつもの．代数の\textbf{表現}とは代数準同型 $\rho\colon A\to\End(V)$ をいい，群の表現とは群準同型 $\rho\colon G\to\GL(V)$ をいう．$\rho$ で不変な部分空間を\textbf{部分表現}といい，$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を\textbf{既約}という．表現の間の\textbf{絡作用素}（intertwiner）とは
+\[
+T\rho_1(a)=\rho_2(a)T\qquad(\forall a)
+\]
+を満たす線形写像 $T$ をいう．
+\end{definition}
+
+\begin{example}
+(1) $\End(V)$, $M_n(\K)$．(2) 群代数 $\K[G]$（$G$ の元を基底とし積を $G$ の積で延長）：$G$ の表現と $\K[G]$ の表現は一対一に対応する．(3) 四元数体 $\mathbb H=\{a+b\mathrm i+c\mathrm j+d\mathrm k\}$（$\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1$）は非可換な $\R$-代数で，$\mathbb H$ の単位元のなす群は $\SU(2)$ に同型である（ch22）．
+\end{example}
+
+\begin{theorem}[Schur の補題]\label{thm:07-schur}(1) 既約表現の間の絡作用素は $0$ または同型である．
+(2) $\K=\C$ で $V$ が有限次元の既約表現ならば，$V$ からそれ自身への絡作用素はスカラー倍 $\lambda\,\mathrm{id}$ に限る．
+\end{theorem}
+\begin{proof}
+(1) $\ker T$ と $\im T$ は部分表現なので，$0$ か全体．
+(2) $T$ は固有値 $\lambda$ をもち（ch02 定理~\ref{thm:02-eigen-exists}），$T-\lambda\,\mathrm{id}$ は絡作用素で単射でないので (1) により $0$．
+\end{proof}
+
+\begin{remark}
+Schur の補題は，量子力学で「対称性と可換な観測量は既約な部分空間上でスカラー」（縮退の分類，ch56），および代数的場の量子論で「既約表現の可換子環は自明」（ch63）として繰り返し用いられる．無限次元への拡張にはスペクトル定理が必要になる（ch12）．
+\end{remark}
+
+\subsection{有限群の表現の完全可約性}
+
+\begin{theorem}[Maschke]\label{thm:07-maschke}
+有限群 $G$ の有限次元複素表現 $(\rho,V)$ について，任意の部分表現 $W$ は補部分表現 $W'$（$V=W\oplus W'$）をもつ．したがって $V$ は既約表現の直和に分解する．
+\end{theorem}
+\begin{proof}
+$V$ の任意の内積 $\ip{\cdot}{\cdot}_0$ をとり
+\[
+\ip uv\defeq\frac1{|G|}\sum_{g\in G}\ip{\rho(g)u}{\rho(g)v}_0
+\]
+とおくと内積で，$\ip{\rho(h)u}{\rho(h)v}=\ip uv$（和の添字の置き換え $g\mapsto gh$）．$W'=W^\perp$ とすると $w'\in W^\perp$, $w\in W$ について $\ip w{\rho(h)w'}=\ip{\rho(h^{-1})w}{w'}=0$ なので $W^\perp$ も不変．分解は次元についての帰納法．
+\end{proof}
+
+\begin{corollary}[可換群の既約表現]\label{cor:07-abelian-irrep}
+可換群 $G$ の有限次元複素既約表現は 1 次元である．
+\end{corollary}
+\begin{proof}
+各 $\rho(g)$ は絡作用素なので Schur の補題（定理~\ref{thm:07-schur}(2)）によりスカラー．すべての部分空間が不変になり，既約性から $\dim V=1$．
+\end{proof}
+
+\begin{example}
+$\Z/n$ の既約表現は $k\mapsto e^{2\pi\ii km/n}$（$m=0,\dots,n-1$）．$\U(1)$ の連続な既約表現は $e^{\ii\theta}\mapsto e^{\ii m\theta}$（$m\in\Z$）であり，量子力学の角運動量 $L_z$ の整数固有値（ch57）の起源である．
+\end{example}
+
+\subsection*{\S\ref{sec:07-2} の演習}
+
+\begin{exercise}\label{ex:07-s2-unitary}
+有限群の有限次元複素表現は，適当な内積についてユニタリー表現であることを示せ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:07-maschke} の証明の平均化した内積．
+\end{solution}
+
+\begin{exercise}\label{ex:07-s2-quaternion}
+$\mathbb H$ において $q=a+b\mathrm i+c\mathrm j+d\mathrm k$ の共役 $\bar q=a-b\mathrm i-c\mathrm j-d\mathrm k$ について $q\bar q=a^2+b^2+c^2+d^2$ を示し，$\mathbb H$ が斜体（$0$ 以外が逆元をもつ）であることを導け．
+\end{exercise}
+\begin{solution}
+展開して交差項が打ち消し合う．$q^{-1}=\bar q/|q|^2$．
+\end{solution}

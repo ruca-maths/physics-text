@@ -1,0 +1,40 @@
+\section{接空間と接束}\label{sec:17-4}
+
+\begin{definition}
+$p\in M$ における\textbf{導分}とは，線形写像 $v\colon C^\infty(M)\to\R$ で $v(fg)=f(p)v(g)+g(p)v(f)$ を満たすものをいい，その全体を\textbf{接空間} $T_pM$ という．滑らかな写像 $F\colon M\to N$ の\textbf{微分} $dF_p\colon T_pM\to T_{F(p)}N$ を $dF_p(v)(g)=v(g\circ F)$ で定める（連鎖律 $d(G\circ F)_p=dG_{F(p)}\circ dF_p$ は定義から）．
+\end{definition}
+
+\begin{theorem}[接空間の次元と座標表示]\label{thm:17-tangent}(1) $v\in T_pM$ は局所的：$f=g$ が $p$ の近傍で成り立てば $v(f)=v(g)$．定数関数について $v(c)=0$．
+(2) チャート $(U,x)$ について $\bigl(\frac{\partial}{\partial x^i}\bigr)_pf\defeq\partial_i(f\circ x^{-1})(x(p))$ は $T_pM$ の基底をなし，$v=\sum_iv(x^i)\bigl(\frac{\partial}{\partial x^i}\bigr)_p$．特に $\dim T_pM=n$．
+(3)（曲線による記述）滑らかな曲線 $\gamma\colon(-\varepsilon,\varepsilon)\to M$, $\gamma(0)=p$ に $\dot\gamma(0)f=\frac{\dd}{\dd t}f(\gamma(t))|_{t=0}$ を対応させると，$T_pM$ は「$p$ を通る曲線の，座標での速度ベクトルが等しいという同値関係による同値類」の集合と一対一に対応する．
+\end{theorem}
+\begin{proof}
+(1) $v(1)=v(1\cdot1)=2v(1)$．$f-g$ が $p$ の近傍 $W$ で $0$ のとき，系~\ref{cor:17-bump} の $\chi$（$p$ の近傍で $1$，台は $W$ 内）について $\chi(f-g)=0$，$0=v(\chi(f-g))=\chi(p)v(f-g)+0$．
+(2) (1) により $p$ の座標近傍で考えてよく，$x(p)=0$, $x(U)$ を凸としてよい．\textbf{Hadamard の補題}：$h(x)=h(0)+\sum_ix^ih_i(x)$, $h_i(x)=\int_0^1\partial_ih(tx)\dd t$（滑らか，$h_i(0)=\partial_ih(0)$）を $h=f\circ x^{-1}$ に適用し $v$ を作用させると，$v(f)=\sum_iv(x^i)h_i(0)+\sum_ix^i(p)v(h_i)=\sum_iv(x^i)\partial_i(f\circ x^{-1})(0)$．一次独立性は $\frac{\partial}{\partial x^i}x^j=\delta_i^j$．
+(3) $\dot\gamma(0)=\sum_i(x^i\circ\gamma)'(0)\frac{\partial}{\partial x^i}$ は導分で，(2) から $\dot\gamma(0)=\dot\sigma(0)$ $\Leftrightarrow$ 座標での速度が等しい（この条件はチャートによらない）．全射性は直線 $\gamma(t)=x^{-1}(tc)$ から．
+\end{proof}
+
+\begin{definition}[接束]
+$TM=\bigsqcup_pT_pM$ に，チャート $(U,x)$ から $(p,\sum v^i\partial_i|_p)\mapsto(x(p),v)\in\R^{2n}$ を局所座標とする可微分構造を入れたものを\textbf{接束}という（座標変換は $(x,v)\mapsto(y(x),\frac{\partial y}{\partial x}v)$ で滑らか）．$\pi\colon TM\to M$ の滑らかな切断 $X$（$\pi\circ X=\mathrm{id}$）を\textbf{ベクトル場}といい，その全体を $\mathfrak X(M)$ と書く．ベクトル場は $C^\infty(M)$ の導分 $f\mapsto Xf$ と同一視される．
+\end{definition}
+
+
+\begin{proposition}[微分の座標表示]\label{prop:17-jacobian}
+滑らかな $F\colon M\to N$ と，チャート $(U,x)$ ($p\in U$)，$(V,y)$ ($F(p)\in V$) について
+\[
+dF_p\Bigl(\frac{\partial}{\partial x^i}\Big|_p\Bigr)=\sum_{j}\frac{\partial(y^j\circ F\circ x^{-1})}{\partial x^i}\bigl(x(p)\bigr)\,\frac{\partial}{\partial y^j}\Big|_{F(p)} .
+\]
+すなわち $dF_p$ の表現行列は座標表示の Jacobi 行列である．
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:17-tangent}(2) により $dF_p(\partial_i)=\sum_jdF_p(\partial_i)(y^j)\,\partial/\partial y^j$ で，$dF_p(\partial_i)(y^j)=\partial_i(y^j\circ F\circ x^{-1})(x(p))$．
+\end{proof}
+
+\subsection*{\S\ref{sec:17-4} の演習}
+
+\begin{exercise}\label{ex:17-s4-change}
+二つのチャート $x,\tilde x$ について $\frac{\partial}{\partial x^i}=\sum_j\frac{\partial\tilde x^j}{\partial x^i}\frac{\partial}{\partial\tilde x^j}$ を示し，接ベクトルの成分の変換則 $\tilde v^j=\sum_i\frac{\partial\tilde x^j}{\partial x^i}v^i$ を導け．
+\end{exercise}
+\begin{solution}
+命題~\ref{prop:17-jacobian} を $F=\mathrm{id}$ に適用．$v=\sum v^i\partial_i=\sum_{i,j}v^i\frac{\partial\tilde x^j}{\partial x^i}\tilde\partial_j$．
+\end{solution}

@@ -1,0 +1,74 @@
+\section{Chern--Simons 形式}\label{sec:28-4}
+
+\begin{theorem}[transgression]\label{thm:28-transgression}
+$\omega_0,\omega_1$ を主 $G$ 束 $P$ の接続形式，$\tau\defeq\omega_1-\omega_0$，$\omega_t\defeq\omega_0+t\tau$，$\Omega_t$ をその曲率とする．$f\in I^k(G)$ について
+\[
+Tf(\omega_1,\omega_0)\defeq k\int_0^1f(\tau,\Omega_t,\dots,\Omega_t)\,\dd t
+\]
+とおくと，これは基本形式（$M$ 上の $(2k-1)$ 形式）であり
+\[
+f(\Omega_1)-f(\Omega_0)=d\,Tf(\omega_1,\omega_0).
+\]
+\end{theorem}
+\begin{proof}
+$\tau$ は $\operatorname{Ad}$ 型テンソル的 1 形式（定理~\ref{thm:27-existence}）なので $f(\tau,\Omega_t,\dots)$ は基本形式で，$t$ について積分しても基本形式．命題~\ref{prop:27-curvature-variation} から $\Omega_t=\Omega_0+t\,d^{\omega_0}\tau+\frac{t^2}2[\tau\wedge\tau]$ で，$d^{\omega_t}\tau=d^{\omega_0}\tau+t[\tau\wedge\tau]$ なので $\frac{\dd}{\dd t}\Omega_t=d^{\omega_t}\tau$．$f$ の対称性から
+\[
+\frac{\dd}{\dd t}f(\Omega_t)=k\,f(d^{\omega_t}\tau,\Omega_t,\dots,\Omega_t).
+\]
+補題~\ref{lem:28-df} を $\omega_t$ について適用し，$d^{\omega_t}\Omega_t=0$（Bianchi）を用いると
+\[
+d\,f(\tau,\Omega_t,\dots,\Omega_t)=f(d^{\omega_t}\tau,\Omega_t,\dots,\Omega_t)
+\]
+（$\tau$ 以外の因子は偶数次で $d^{\omega_t}$ が $0$）．よって $\frac{\dd}{\dd t}f(\Omega_t)=d\bigl(kf(\tau,\Omega_t,\dots,\Omega_t)\bigr)$ で，$t$ について $0$ から $1$ まで積分する（積分と $d$ の交換は係数の滑らかさから）．
+\end{proof}
+
+\begin{definition}[Chern--Simons 形式]\label{def:28-chern-simons}
+自明束 $M\times G$（$G$ は行列群）の接続 $A\in\Omega^1(M;\mathfrak g)$ と $f(X,Y)=\operatorname{tr}(XY)$ について，自明な接続 $\omega_0$（$A=0$）との transgression を
+\[
+\operatorname{CS}(A)\defeq Tf(A,0)=\operatorname{tr}\Bigl(A\wedge dA+\frac23A\wedge A\wedge A\Bigr)
+\]
+と書き，\textbf{Chern--Simons 形式}という．
+\end{definition}
+
+\begin{proposition}\label{prop:28-cs}
+\begin{enumerate}
+\item $d\operatorname{CS}(A)=\operatorname{tr}(F\wedge F)$，$F=dA+A\wedge A$．
+\item 定義の右辺の等式が成り立つ．
+\item ゲージ変換 $A^g=g^{-1}Ag+g^{-1}dg$（$g\colon M\to G$）について
+\[
+\operatorname{CS}(A^g)=\operatorname{CS}(A)-d\operatorname{tr}(dg\,g^{-1}\wedge A)-\frac13\operatorname{tr}\bigl((g^{-1}dg)^{\wedge3}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(2) $\omega_t=tA$, $F_t=t\,dA+t^2A\wedge A$ で，$2\int_0^1\operatorname{tr}(A\wedge F_t)\dd t=\operatorname{tr}(A\wedge dA)+\frac23\operatorname{tr}(A\wedge A\wedge A)$．
+(1) は定理~\ref{thm:28-transgression}（$f(\Omega_0)=0$）．直接にも，$\operatorname{tr}(\alpha\wedge\beta)=(-1)^{|\alpha||\beta|}\operatorname{tr}(\beta\wedge\alpha)$ と $\operatorname{tr}(A^{\wedge4})=0$ から確かめられる．
+(3) 以下 $\wedge$ を省略し，行列値 1 形式の $\operatorname{tr}$ の巡回性 $\operatorname{tr}(\alpha\beta)=(-1)^{|\alpha||\beta|}\operatorname{tr}(\beta\alpha)$ を用いる（1 形式 3 個の積は巡回置換で不変）．$\eta\defeq dg\,g^{-1}$, $B\defeq A+\eta$ とおくと $A^g=g^{-1}Bg$, $d\eta=\eta\eta$．
+\[
+dA^g=g^{-1}(dB-\eta B-B\eta)g
+\]
+なので $\operatorname{tr}(A^gdA^g)=\operatorname{tr}(BdB)-\operatorname{tr}(B\eta B)-\operatorname{tr}(BB\eta)=\operatorname{tr}(BdB)-2\operatorname{tr}(\eta B^2)$，$\operatorname{tr}((A^g)^3)=\operatorname{tr}(B^3)$．$B=A+\eta$ を展開すると
+\begin{align*}
+\operatorname{tr}(BdB)&=\operatorname{tr}(AdA)+\operatorname{tr}(A\eta^2)+\operatorname{tr}(\eta dA)+\operatorname{tr}(\eta^3),\\
+\operatorname{tr}(\eta B^2)&=\operatorname{tr}(\eta A^2)+2\operatorname{tr}(A\eta^2)+\operatorname{tr}(\eta^3),\\
+\operatorname{tr}(B^3)&=\operatorname{tr}(A^3)+3\operatorname{tr}(A^2\eta)+3\operatorname{tr}(A\eta^2)+\operatorname{tr}(\eta^3).
+\end{align*}
+$\operatorname{tr}(\eta A^2)=\operatorname{tr}(A^2\eta)$ に注意して集めると
+\[
+\operatorname{CS}(A^g)=\operatorname{CS}(A)+\operatorname{tr}(\eta\,dA)-\operatorname{tr}(A\eta^2)-\frac13\operatorname{tr}(\eta^3).
+\]
+$d\operatorname{tr}(\eta A)=\operatorname{tr}(\eta^2A)-\operatorname{tr}(\eta\,dA)=\operatorname{tr}(A\eta^2)-\operatorname{tr}(\eta\,dA)$ と $\operatorname{tr}(\eta^3)=\operatorname{tr}((g^{-1}dg)^3)$（共役）から結論を得る．
+\end{proof}
+
+\begin{remark}[Chern--Simons 理論]
+閉 3 次元多様体 $Y$ 上で，(3) から $\int_Y\operatorname{CS}(A^g)-\int_Y\operatorname{CS}(A)=-\frac13\int_Y\operatorname{tr}((g^{-1}dg)^3)$ で，$G=\SU(2)$ ではこれは $8\pi^2$ の整数倍（$g\colon Y\to\SU(2)\cong S^3$ の写像度の定数倍，\RLabel{引用}\cite{N17}）である．したがって $\exp\bigl(\frac{\ii k}{4\pi}\int_Y\operatorname{CS}(A)\bigr)$ は $k\in\Z$ のときのみゲージ不変（\textbf{レベルの量子化}，ch70）．
+\end{remark}
+
+\subsection*{\S\ref{sec:28-4} の演習}
+
+\begin{exercise}\label{ex:28-s4-u1-cs}
+$\U(1)$ の場合 $\operatorname{CS}(A)=A\wedge dA$ で，ゲージ変換 $A\mapsto A+\ii d\lambda$ により $d(\ii\lambda\,dA)$ だけ変わることを確かめよ．
+\end{exercise}
+\begin{solution}
+可換なので $A\wedge A=0$．$(A+\ii d\lambda)\wedge dA=A\wedge dA+\ii\,d\lambda\wedge dA=A\wedge dA+d(\ii\lambda\,dA)$．
+\end{solution}

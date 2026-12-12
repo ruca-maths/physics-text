@@ -1,0 +1,251 @@
+\section{微分}\label{sec:01-5}
+
+本節では $I$ を（一点でない）区間，$f\colon I\to\R$ とする．
+
+\subsection{微分係数と導関数}
+
+\begin{definition}[微分可能性]\label{def:01-derivative}
+$c\in I$ について，
+\[
+f'(c)\defeq\lim_{h\to0}\frac{f(c+h)-f(c)}{h}\qquad\bigl(c+h\in I,\ h\ne0\bigr)
+\]
+が（$\R$ の値として）存在するとき，$f$ は $c$ で\textbf{微分可能}であるといい，$f'(c)$ を $f$ の $c$ における\textbf{微分係数}という．$\varepsilon$-$\delta$ で書けば
+\[
+\forall\varepsilon>0\ \exists\delta>0\ \forall h\ \Bigl(0<|h|<\delta,\ c+h\in I\ \Rightarrow\ \Bigl|\frac{f(c+h)-f(c)}h-f'(c)\Bigr|<\varepsilon\Bigr).
+\]
+$I$ のすべての点で微分可能なとき $f$ は $I$ 上で微分可能であるといい，$f'\colon I\to\R$ を\textbf{導関数}という．$\frac{\dd f}{\dd x}$, $Df$ とも書く．$I$ の端点では片側極限で定める．
+\end{definition}
+
+ここで $\frac{\dd f}{\dd x}$ は一つの記号であって，「$\dd f$ を $\dd x$ で割ったもの」ではない（読み替え規則 (i)）．
+
+\begin{lemma}[Carathéodory の特徴づけ]\label{lem:01-caratheodory}
+$f$ が $c$ で微分可能であるための必要十分条件は，$c$ で連続な関数 $\varphi\colon I\to\R$ で
+\[
+\forall x\in I\quad f(x)-f(c)=\varphi(x)(x-c)
+\]
+を満たすものが存在することである．このとき $\varphi(c)=f'(c)$．
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) $\varphi(x)=\frac{f(x)-f(c)}{x-c}$（$x\ne c$），$\varphi(c)=f'(c)$ とおく．($\Leftarrow$) $x\ne c$ で $\frac{f(x)-f(c)}{x-c}=\varphi(x)\to\varphi(c)$．
+\end{proof}
+
+\begin{corollary}
+$c$ で微分可能な関数は $c$ で連続である．逆は成り立たない（$|x|$ は $0$ で連続だが微分可能でない：右微分係数 $1$，左微分係数 $-1$）．
+\end{corollary}
+\begin{proof}
+$f(x)=f(c)+\varphi(x)(x-c)\to f(c)$．
+\end{proof}
+
+\begin{proposition}[微分法の公式]\label{prop:01-rules}
+$f,g$ が $c$ で微分可能ならば次が成り立つ．
+\begin{enumerate}
+\item $(\lambda f+\mu g)'(c)=\lambda f'(c)+\mu g'(c)$．
+\item（積の微分）$(fg)'(c)=f'(c)g(c)+f(c)g'(c)$．
+\item（商の微分）$g(c)\ne0$ ならば $\Bigl(\dfrac fg\Bigr)'(c)=\dfrac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}$．
+\item（合成関数の微分）$f\colon I\to J$ が $c$ で，$g\colon J\to\R$ が $f(c)$ で微分可能ならば $(g\circ f)'(c)=g'(f(c))f'(c)$．
+\item $n\in\Z$ について $(x^n)'=nx^{n-1}$（$n<0$ では $x\ne0$）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+補題~\ref{lem:01-caratheodory} の $\varphi_f,\varphi_g$ を用いる．
+(1) $\lambda\varphi_f+\mu\varphi_g$ が条件を満たす．
+(2) $f(x)g(x)-f(c)g(c)=\bigl(\varphi_f(x)g(x)+f(c)\varphi_g(x)\bigr)(x-c)$ で，括弧内は $c$ で連続（$g$ は $c$ で連続）．
+(3) $g(c)\ne0$ と連続性から $c$ の近くで $g\ne0$．$\frac1{g(x)}-\frac1{g(c)}=-\frac{\varphi_g(x)}{g(x)g(c)}(x-c)$ から $(1/g)'(c)=-g'(c)/g(c)^2$ で，(2) と合わせる．
+(4) $g(y)-g(f(c))=\psi(y)(y-f(c))$（$\psi$ は $f(c)$ で連続）に $y=f(x)$ を代入すると $g(f(x))-g(f(c))=\psi(f(x))\varphi_f(x)(x-c)$ で，$\psi\circ f\cdot\varphi_f$ は $c$ で連続．
+(5) $n\ge1$ は (2) と帰納法，$n<0$ は (3)．
+\end{proof}
+
+\begin{proposition}[逆関数の微分]\label{prop:01-inv-diff}
+$f\colon I\to\R$ を連続かつ狭義単調とし，$J=f(I)$，$g=f^{-1}\colon J\to I$ とする．$f$ が $c\in I$ で微分可能で $f'(c)\ne0$ ならば，$g$ は $d=f(c)$ で微分可能で
+\[
+g'(d)=\frac1{f'(c)}=\frac1{f'(g(d))}.
+\]
+$f'(c)=0$ ならば $g$ は $d$ で微分可能でない．
+\end{proposition}
+\begin{proof}
+$f(x)-f(c)=\varphi(x)(x-c)$ とする．$\varphi(x)\ne0$（$x\ne c$ では狭義単調性から，$x=c$ では仮定から）．$x=g(y)$ を代入すると $y-d=\varphi(g(y))(g(y)-c)$，すなわち $g(y)-g(d)=\frac1{\varphi(g(y))}(y-d)$．$g$ は $d$ で連続（命題~\ref{prop:01-inverse-cont}）なので $1/\varphi\circ g$ は $d$ で連続で，その値は $1/f'(c)$．後半：$g$ が微分可能ならば $g\circ f=\id$ に合成関数の微分を適用して $g'(d)f'(c)=1$ となり矛盾．
+\end{proof}
+
+\begin{example}
+$x\mapsto x^{1/n}$（$x>0$）は $x\mapsto x^n$ の逆関数なので $(x^{1/n})'=\frac1{n(x^{1/n})^{n-1}}=\frac1nx^{1/n-1}$．合成関数の微分と合わせて，有理数 $r$ について $(x^r)'=rx^{r-1}$（$x>0$）．
+\end{example}
+
+\begin{definition}[高階導関数]
+$f'$ が微分可能なとき $f''=(f')'$ とし，帰納的に $f^{(n)}=(f^{(n-1)})'$ と定める．$f^{(n)}$ が存在して連続なとき $f$ は $C^n$ 級であるといい，その全体を $C^n(I)$ と書く．すべての $n$ で $C^n$ 級のとき $C^\infty$ 級という．
+\end{definition}
+
+\begin{proposition}[Leibniz の公式]\label{prop:01-leibniz-rule}
+$f,g$ が $n$ 回微分可能ならば
+\[
+(fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}.
+\]
+\end{proposition}
+\begin{proof}
+$n$ についての帰納法と積の微分，$\binom nk+\binom n{k-1}=\binom{n+1}k$．
+\end{proof}
+
+\subsection{平均値の定理}
+
+\begin{definition}[極値]
+$c\in I$ が $f$ の\textbf{極大点}であるとは $\exists\delta>0\ \forall x\in I\ \bigl(|x-c|<\delta\Rightarrow f(x)\le f(c)\bigr)$ をいう．極小点も同様．
+\end{definition}
+
+\begin{proposition}[Fermat]\label{prop:01-extremum}
+$c$ が $I$ の内点で $f$ の極大点または極小点であり，$f$ が $c$ で微分可能ならば $f'(c)=0$．
+\end{proposition}
+\begin{proof}
+極大点とする．$0<h<\delta$ で $\frac{f(c+h)-f(c)}h\le0$，$-\delta<h<0$ で $\ge0$．極限をとって $f'(c)\le0$ かつ $f'(c)\ge0$．
+\end{proof}
+
+\begin{theorem}[Rolle の定理]\label{thm:01-rolle}
+$f\in C([a,b])$ が $(a,b)$ で微分可能で $f(a)=f(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=0)$．
+\end{theorem}
+\begin{proof}
+最大値・最小値の定理により $f$ は $[a,b]$ で最大値と最小値をとる．両方が端点でとられるならば $f$ は定数で，任意の $c$ で $f'(c)=0$．そうでなければ内点 $c$ で最大または最小となり，Fermat の定理による．
+\end{proof}
+
+\begin{theorem}[平均値の定理]\label{thm:01-mvt}
+(1)（Lagrange）$f\in C([a,b])$ が $(a,b)$ で微分可能ならば
+\[
+\exists c\in(a,b)\quad\frac{f(b)-f(a)}{b-a}=f'(c).
+\]
+(2)（Cauchy）$f,g\in C([a,b])$ が $(a,b)$ で微分可能ならば
+\[
+\exists c\in(a,b)\quad\bigl(f(b)-f(a)\bigr)g'(c)=\bigl(g(b)-g(a)\bigr)f'(c).
+\]
+\end{theorem}
+\begin{proof}
+(2) $h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ とおくと $h(a)=f(b)g(a)-g(b)f(a)=h(b)$．Rolle の定理による．(1) は (2) で $g(x)=x$．
+\end{proof}
+
+\begin{corollary}[導関数の符号と単調性]\label{cor:01-monotone}
+$f\in C(I)$ が $I$ の内部で微分可能とする．
+\begin{enumerate}
+\item $\forall x\ (f'(x)\ge0)\ \Leftrightarrow$ $f$ は単調非減少．
+\item $\forall x\ (f'(x)>0)\ \Rightarrow$ $f$ は狭義単調増加（逆は成り立たない：$x^3$）．
+\item $\forall x\ (f'(x)=0)\ \Leftrightarrow$ $f$ は定数．
+\item $|f'|\le L$ ならば $f$ は定数 $L$ で Lipschitz 連続．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$x<y$ について平均値の定理から $f(y)-f(x)=f'(c)(y-x)$．(1) の $\Leftarrow$ は差分商の符号から．
+\end{proof}
+
+\begin{theorem}[Darboux の定理]\label{thm:01-darboux}
+$f$ が $[a,b]$ で微分可能（端点では片側）で $f'(a)<\gamma<f'(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=\gamma)$．すなわち導関数は（連続でなくても）中間値の性質をもつ．
+\end{theorem}
+\begin{proof}
+$g(x)=f(x)-\gamma x$ とすると $g'(a)<0<g'(b)$．$g$ は $[a,b]$ で最小値をとる．$g'(a)<0$ から $a$ の右側に $g(a)$ より小さい値があり，$g'(b)>0$ から $b$ の左側に $g(b)$ より小さい値があるので，最小点 $c$ は内点で，$g'(c)=0$．
+\end{proof}
+
+\begin{example}\label{ex:01-x2sin}
+$f(x)=x^2\sin(1/x)$（$x\ne0$），$f(0)=0$ は $\R$ 上で微分可能で $f'(0)=\lim_{h\to0}h\sin(1/h)=0$ だが，$x\ne0$ で $f'(x)=2x\sin(1/x)-\cos(1/x)$ は $x\to0$ で極限をもたない．すなわち微分可能だが $C^1$ 級でない関数である（三角関数の性質は \S\ref{sec:01-8}）．
+\end{example}
+
+\subsection{L'Hôpital の定理}
+
+\begin{theorem}[L'Hôpital の定理]\label{thm:01-lhopital}
+$-\infty\le a<b\le\infty$ とし，$f,g$ は $(a,b)$ で微分可能で $g'(x)\ne0$ とする．$\displaystyle\lim_{x\to a+0}\frac{f'(x)}{g'(x)}=L\in\overline\R$ と仮定し，さらに
+\[
+\text{(i)}\ \lim_{x\to a+0}f(x)=\lim_{x\to a+0}g(x)=0\qquad\text{または}\qquad\text{(ii)}\ \lim_{x\to a+0}|g(x)|=+\infty
+\]
+のいずれかが成り立つならば，$\displaystyle\lim_{x\to a+0}\frac{f(x)}{g(x)}=L$．
+\end{theorem}
+\begin{proof}
+Darboux の定理により $g'$ は定符号で，$g$ は狭義単調．したがって $a$ の近くで $g(x)\ne g(y)$（$x\ne y$）．$L<\infty$ の場合に「$L<r$ ならば $a$ の近くで $f/g<r$」を示す（$L>-\infty$ の場合の下からの評価は $-f$ に適用する）．$L<q<r$ をとり，$a<x<y<c$ で $f'/g'<q$ となる $c$ をとる．Cauchy の平均値の定理により
+\[
+\frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(t)}{g'(t)}<q\qquad(x<t<y).
+\]
+(i) の場合：$x\to a+0$ として $\frac{f(y)}{g(y)}\le q<r$（$a<y<c$）．
+(ii) の場合：$y$ を固定し，$x\to a+0$ で $|g(x)|\to\infty$ なので $a$ に近い $x$ で $g(x)\ne0$，$\frac{g(x)-g(y)}{g(x)}>0$．上の式に $\frac{g(x)-g(y)}{g(x)}$ を掛けて
+\[
+\frac{f(x)}{g(x)}<q-q\frac{g(y)}{g(x)}+\frac{f(y)}{g(x)}.
+\]
+右辺は $x\to a+0$ で $q$ に収束するので，$a$ に十分近い $x$ で $f(x)/g(x)<r$．
+\end{proof}
+
+\subsection{Taylor の定理}
+
+\begin{theorem}[Taylor の定理]\label{thm:01-taylor}
+$f$ が $I$ 上で $n+1$ 回微分可能とし，$a\in I$ とする．\textbf{Taylor 多項式}を
+\[
+T_n(x)\defeq\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
+\]
+とおく．任意の $x\in I$, $x\ne a$ について，$a$ と $x$ の間の点 $\xi$ が存在して
+\[
+f(x)=T_n(x)+R_{n+1}(x),\qquad R_{n+1}(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\quad(\textbf{Lagrange の剰余項}).
+\]
+\end{theorem}
+\begin{proof}
+$x$ を固定し，$M$ を $f(x)=T_n(x)+M(x-a)^{n+1}$ となるように定める．$g(t)=f(t)-T_n(t)-M(t-a)^{n+1}$ とおくと，$g^{(k)}(a)=0$（$k=0,\dots,n$）かつ $g(x)=0$．Rolle の定理を繰り返すと，$a$ と $x$ の間に $\xi_1$ で $g'(\xi_1)=0$，$a$ と $\xi_1$ の間に $\xi_2$ で $g''(\xi_2)=0$，…，$\xi_{n+1}$ で $g^{(n+1)}(\xi_{n+1})=0$．$g^{(n+1)}(t)=f^{(n+1)}(t)-(n+1)!M$ なので $M=f^{(n+1)}(\xi)/(n+1)!$（$\xi=\xi_{n+1}$）．
+\end{proof}
+
+\begin{corollary}[Peano の剰余項]\label{cor:01-peano}
+$f$ が $a$ で $n$ 回微分可能（$a$ の近傍で $n-1$ 回微分可能）ならば
+\[
+\lim_{x\to a}\frac{f(x)-T_n(x)}{(x-a)^n}=0,\qquad\text{すなわち}\quad f(x)=T_n(x)+o\bigl((x-a)^n\bigr).
+\]
+\end{corollary}
+\begin{proof}
+$R=f-T_n$ は $R^{(k)}(a)=0$（$k\le n$）を満たす．L'Hôpital の定理を $n-1$ 回適用して $\lim R(x)/(x-a)^n=\lim\frac{R^{(n-1)}(x)}{n!(x-a)}=\frac1{n!}R^{(n)}(a)=0$（最後は微分係数の定義）．
+\end{proof}
+
+\begin{proposition}[極値の判定]\label{prop:01-extremum-test}
+$f$ が $c$ の近傍で $C^n$ 級（$n\ge2$）で $f'(c)=\dots=f^{(n-1)}(c)=0$, $f^{(n)}(c)\ne0$ とする．$n$ が偶数ならば，$f^{(n)}(c)>0$ のとき $c$ は狭義の極小点，$<0$ のとき狭義の極大点である．$n$ が奇数ならば $c$ は極値点でない．
+\end{proposition}
+\begin{proof}
+Taylor の定理により $f(x)-f(c)=\frac{f^{(n)}(\xi)}{n!}(x-c)^n$ で，$f^{(n)}$ の連続性から $c$ の近くで $f^{(n)}(\xi)$ は $f^{(n)}(c)$ と同符号．
+\end{proof}
+
+\subsection{凸関数}
+
+\begin{definition}[凸関数]
+$f\colon I\to\R$ が\textbf{凸}であるとは
+\[
+\forall x,y\in I\ \ \forall t\in[0,1]\quad f\bigl((1-t)x+ty\bigr)\le(1-t)f(x)+tf(y)
+\]
+が成り立つことをいう．$x\ne y$, $0<t<1$ で狭義の不等号が成り立つとき\textbf{狭義凸}，$-f$ が凸のとき\textbf{凹}という．
+\end{definition}
+
+\begin{proposition}[凸関数の特徴づけ]\label{prop:01-convex}
+\begin{enumerate}
+\item（\textbf{傾きの単調性}）$f$ が凸 $\Leftrightarrow$ $x<y<z$（$\in I$）について
+\[
+\dfrac{f(y)-f(x)}{y-x}\le\dfrac{f(z)-f(x)}{z-x}\le\dfrac{f(z)-f(y)}{z-y}.
+\]
+\item 開区間上の凸関数は連続で，各点で左右の微分係数をもつ．
+\item $f$ が $I$ 上で微分可能ならば，$f$ が凸 $\Leftrightarrow$ $f'$ が単調非減少 $\Leftrightarrow$ $\forall x,y\ \bigl(f(y)\ge f(x)+f'(x)(y-x)\bigr)$．
+\item $f$ が 2 回微分可能ならば，$f$ が凸 $\Leftrightarrow$ $f''\ge0$．
+\item（Jensen の不等式）$f$ が凸，$x_i\in I$, $t_i\ge0$, $\sum_{i=1}^nt_i=1$ ならば $f\bigl(\sum t_ix_i\bigr)\le\sum t_if(x_i)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $y=(1-t)x+tz$，$t=\frac{y-x}{z-x}$ とおくと凸性の不等式は $f(y)\le\frac{z-y}{z-x}f(x)+\frac{y-x}{z-x}f(z)$ で，これを変形すると二つの不等式のそれぞれと同値になる．
+(2) $c\in I$ と $c$ の両側の点 $u<c<v$ をとると，(1) により $x\mapsto\frac{f(x)-f(c)}{x-c}$ は $x>c$ で単調非減少かつ $\frac{f(c)-f(u)}{c-u}$ 以上なので，$x\to c+0$ の極限（右微分係数）が存在する（命題~\ref{prop:01-monotone-limit}）．左も同様．片側微分可能ならば片側連続．
+(3) 凸 $\Rightarrow$ $f'$ 単調：(1) で $y\to x$, $y\to z$ とすれば $f'(x)\le\frac{f(z)-f(x)}{z-x}\le f'(z)$．$f'$ 単調 $\Rightarrow$ 接線不等式：平均値の定理 $f(y)-f(x)=f'(\xi)(y-x)$ で，$y>x$ なら $f'(\xi)\ge f'(x)$，$y<x$ なら $f'(\xi)\le f'(x)$．接線不等式 $\Rightarrow$ 凸：$z=(1-t)x+ty$ における接線不等式を $x$ と $y$ に適用し，$(1-t)$ 倍と $t$ 倍を加える．
+(4) 系~\ref{cor:01-monotone} と (3)．
+(5) $n$ についての帰納法：$t_n<1$ のとき $\sum t_ix_i=(1-t_n)\sum_{i<n}\frac{t_i}{1-t_n}x_i+t_nx_n$．
+\end{proof}
+
+\subsection*{\S\ref{sec:01-5} の演習}
+
+\begin{exercise}\label{ex:01-s5-deriv}
+(a) $f(x)=|x|^3$ は $C^2$ 級だが 3 回微分可能でないことを示せ．(b) $f(x)=x^2$（$x\in\Q$），$0$（$x\notin\Q$）は $0$ でのみ微分可能であることを示せ．
+\end{exercise}
+\begin{solution}
+(a) $f'(x)=3x|x|$, $f''(x)=6|x|$ で，$f''$ は $0$ で微分可能でない．(b) $|f(h)/h|\le|h|\to0$．$c\ne0$ では $f$ は不連続．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s5-lhopital}
+$\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}=\frac16$ を示せ（$\sin'=\cos$, $\cos'=-\sin$ は \S\ref{sec:01-8} で証明する）．また $f(x)=x+\sin x\cos x$, $g(x)=e^{\sin x}f(x)$ について，$f'/g'$ の $x\to\infty$ での極限が存在しても $f/g$ の極限が存在しない例（Stolz の例）を調べよ．L'Hôpital の定理の仮定 $g'\ne0$ はどこで破れているか．
+\end{exercise}
+\begin{solution}
+L'Hôpital を 3 回適用して $\frac{\cos x}{6}\to\frac16$．Stolz の例では $g'(x)=e^{\sin x}\cos x\,(2\cos x+f(x))$ は $\cos x=0$ となる点で $0$ になり，仮定が破れる．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s5-convex}
+$p>1$, $x\ge0$ について $x^p$ が凸であること（有理数 $p$）を用いて，$a,b\ge0$, $\frac1p+\frac1q=1$ に対する Young の不等式 $ab\le\frac{a^p}p+\frac{b^q}q$ を示せ（一般の実数 $p$ は \S\ref{sec:01-8} の後で同じ証明が通る）．
+\end{exercise}
+\begin{solution}
+$ab=0$ なら明らか．$\log$ を用いない証明：$f(t)=\frac{t^p}p-t+\frac1q$（$t\ge0$）は $f'(t)=t^{p-1}-1$ から $t=1$ で最小値 $0$．$t=ab^{-q/p}$ を代入し $b^q$ を掛けると $\frac{a^p}p-ab+\frac{b^q}q\ge0$（$b^{q}\cdot b^{-q/p}=b^{q(1-1/p)}=b$）．
+\end{solution}

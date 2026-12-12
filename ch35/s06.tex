@@ -1,0 +1,55 @@
+\section{Hamilton--Jacobi 理論の幾何学的定式化}\label{sec:35-6}
+
+$H\colon T^*Q\to\R$ を Hamiltonian，$\pi\colon T^*Q\to Q$ を射影とする．$W\in C^\infty(Q)$ について，$\dd W$ のグラフ $L_W\defeq\dd W(Q)$ は Lagrange 部分多様体である（ch34 命題~\ref{prop:34-closed-graph}）．$Q$ 上のベクトル場
+\[
+X^W\defeq\dd\pi\circ X_H\circ\dd W
+\]
+（$X^W(q)=\dd\pi_{\dd W(q)}(X_H(\dd W(q)))$）を考える．
+
+\begin{lemma}\label{lem:35-tangent-lagrangian}
+$L$ を $(M,\omega)$ の Lagrange 部分多様体とすると，$X_H$ が $L$ に接することと $H$ が $L$ 上局所定数であることは同値である．
+\end{lemma}
+\begin{proof}
+$x\in L$, $v\in T_xL$ について $\omega(X_H,v)=\dd H(v)$．$X_H(x)\in T_xL=(T_xL)^\omega$ は「すべての $v\in T_xL$ について $\omega(X_H,v)=0$」と同値で，これは $\dd H|_{TL}=0$ と同値．
+\end{proof}
+
+\begin{theorem}[幾何学的 Hamilton--Jacobi 定理]\label{thm:35-hamilton-jacobi}
+$Q$ を連結とする．次は同値である．
+\begin{enumerate}
+\item $X^W$ の任意の積分曲線 $c(t)$ について，$t\mapsto\dd W(c(t))$ は $X_H$ の積分曲線である．
+\item $W$ は \textbf{Hamilton--Jacobi 方程式} $H\circ\dd W=E$（定数）を満たす．座標では $H\bigl(q,\frac{\partial W}{\partial q}\bigr)=E$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(2)$\Rightarrow$(1)：補題~\ref{lem:35-tangent-lagrangian} から $X_H$ は $L_W$ に接する．$\pi|_{L_W}\colon L_W\to Q$ は微分同相（逆は $\dd W$）で，$X_H|_{L_W}$ をこれで写したベクトル場が $X^W$ である．ベクトル場の積分曲線は微分同相で対応するので，$X^W$ の積分曲線 $c$ について $\dd W\circ c$ は $X_H|_{L_W}$ の積分曲線．
+(1)$\Rightarrow$(2)：任意の $q\in Q$ について，$q$ を通る $X^W$ の積分曲線 $c$ をとると $\frac{\dd}{\dd t}\dd W(c(t))|_{t=0}=X_H(\dd W(q))$ は $T L_W$ に属する．よって $X_H$ は $L_W$ に接し，補題~\ref{lem:35-tangent-lagrangian} と $L_W\cong Q$ の連結性から $H$ は $L_W$ 上で定数．
+\end{proof}
+
+\begin{theorem}[時間依存の Hamilton--Jacobi 方程式]\label{thm:35-hamilton-jacobi-time}
+$S(t,q)$ が
+\[
+\frac{\partial S}{\partial t}+H\Bigl(q,\frac{\partial S}{\partial q}\Bigr)=0
+\]
+を満たすとし，$L_t\defeq\dd S_t(Q)$（$S_t=S(t,\cdot)$）とする．$q(t)$ を $Q$ 上の時間依存ベクトル場 $Y_t(q)\defeq\dd\pi\bigl(X_H(\dd S_t(q))\bigr)$ の積分曲線とすると，$\gamma(t)\defeq\dd S_t(q(t))$ は $X_H$ の積分曲線である．特に，流れが定義される範囲で $\varphi^H_t(L_0)\subset L_t$．
+\end{theorem}
+\begin{proof}
+点 $x=\dd S_t(q)\in L_t$ で，ファイバー方向の（鉛直）ベクトル $V\defeq\frac{\partial}{\partial t}\dd S_t(q)$ を考える（$T^*_qQ$ の元 $\dd(\partial_tS_t)(q)$ を $T_x(T^*Q)$ の鉛直部分空間の元とみなしたもの）．$Z\defeq X_H(x)-V$ が $T_xL_t$ に属することを示す．$v\in T_xL_t$, $u\defeq\dd\pi(v)$ とすると $v=\dd(\dd S_t)(u)$．鉛直ベクトル $(0,\eta)$ と $(u,\xi)$ について $\omega((0,\eta),(u,\xi))=-\eta(u)$（$\omega=\dd q\wedge\dd p$）なので
+\[
+\omega(Z,v)=\dd H(v)+\dd(\partial_tS_t)(u)=\dd(H\circ\dd S_t)(u)+\dd(\partial_tS_t)(u)=\dd\bigl(H\circ\dd S_t+\partial_tS_t\bigr)(u)=0 .
+\]
+$v\in T_xL_t$ は任意なので $Z\in(T_xL_t)^\omega=T_xL_t$．
+$\gamma(t)=\dd S_t(q(t))$ を微分すると $\dot\gamma=\dd(\dd S_t)(\dot q)+V$．ここで $\dd(\dd S_t)(\dot q)$ は射影が $\dot q=\dd\pi(X_H)$ となる $T L_t$ の唯一の元であり，$Z\in TL_t$ も射影 $\dd\pi(Z)=\dd\pi(X_H)$（$\dd\pi(V)=0$）をもつので，両者は等しい．よって $\dot\gamma=Z+V=X_H(\gamma)$．
+\end{proof}
+
+\begin{remark}[完全解と可積分性]
+$n$ 個のパラメータ $P=(P_1,\dots,P_n)$ をもつ解 $S(t,q,P)$ で $\det(\partial^2S/\partial q\partial P)\ne0$ のもの（\textbf{完全解}）があれば，$S$ を第 2 種生成関数とする正準変換で新しい Hamiltonian は $K=0$ となり（定理~\ref{thm:35-time-generating}），$(Q,P)$ は定数，運動は陰関数として求まる．Hamilton--Jacobi 方程式は 1 階非線形偏微分方程式で，解は一般に有限時間で焦点（$L_t$ の $\pi$ への射影が特異になる点）をもち，大域的な滑らかな解は存在しない．その後の解としては粘性解（Crandall--Lions）や Lagrange 部分多様体そのもの（多価の生成関数）を考える（\RLabel{引用}\cite{C10}）．量子力学との対応は ch58 で扱う．
+\end{remark}
+
+\subsection*{\S\ref{sec:35-6} の演習}
+
+\begin{exercise}\label{ex:35-s6-free}
+自由粒子 $H=\frac{|p|^2}{2m}$ について，$S(t,q)=\frac{m|q-q_0|^2}{2t}$（$t>0$）が時間依存 Hamilton--Jacobi 方程式を満たすことを確かめ，$L_t$ が $t\to0$ で点 $q_0$ のファイバー $T^*_{q_0}Q$ に近づくことを説明せよ．
+\end{exercise}
+\begin{solution}
+$\partial_tS=-\frac{m|q-q_0|^2}{2t^2}$, $\partial_qS=\frac{m(q-q_0)}t$, $H(q,\partial_qS)=\frac{m|q-q_0|^2}{2t^2}$．$L_t=\{(q,m(q-q_0)/t)\}$，すなわち $q=q_0+\frac{t}{m}p$ で，これは $q_0$ から運動量 $p$ で出発した粒子の時刻 $t$ の位置．$t\to0$ で $q\to q_0$（$p$ は任意）．
+\end{solution}

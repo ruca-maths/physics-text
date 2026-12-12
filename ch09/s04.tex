@@ -1,0 +1,65 @@
+\section{Hilbert 空間}\label{sec:09-4}
+
+\begin{definition}
+内積空間（ch02 定義~\ref{def:02-inner}，次元は任意）で，ノルム $\norm x=\ip xx^{1/2}$ について完備なものを \textbf{Hilbert 空間}という．Cauchy--Schwarz の不等式と三角不等式は ch02 定理~\ref{thm:02-cs} と同じ証明で成り立ち，\textbf{中線定理} $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$ と\textbf{分極恒等式} $\ip xy=\frac14\sum_{k=0}^3\ii^{k}\norm{\ii^kx+y}^2$（$\K=\C$, 記法 \S3.1 の規約）が成り立つ．\end{definition}
+
+\begin{theorem}[射影定理]\label{thm:09-projection}$C\subset\Hil$ を空でない閉凸集合とすると，各 $x$ に対し $\norm{x-c}$ を最小にする $c\in C$ がただ一つ存在する．$C=M$ が閉部分空間のとき，最小点 $Px$ は $x-Px\perp M$ で特徴づけられ，$\Hil=M\oplus M^\perp$，$P$ は $P^2=P=P^*$, $\norm P\le1$ を満たす（\textbf{直交射影}）．また $M^{\perp\perp}=M$．
+\end{theorem}
+\begin{proof}
+$d=\inf_{c\in C}\norm{x-c}$，$\norm{x-c_n}\to d$ とする．中線定理を $x-c_n$, $x-c_m$ に適用すると
+$\norm{c_n-c_m}^2=2\norm{x-c_n}^2+2\norm{x-c_m}^2-4\norm{x-\frac{c_n+c_m}2}^2\le2\norm{x-c_n}^2+2\norm{x-c_m}^2-4d^2\to0$（凸性で $\frac{c_n+c_m}2\in C$）．Cauchy 列の極限 $c\in C$ が最小点．一意性も同じ不等式から．
+$C=M$ のとき，$m\in M$, $t\in\K$ について $\norm{x-Px-tm}^2\ge\norm{x-Px}^2$ を展開すれば $\ip m{x-Px}=0$（逆も Pythagoras）．$P$ の性質と $M^{\perp\perp}=M$ は分解の一意性から．
+\end{proof}
+
+\begin{theorem}[Riesz の表現定理]\label{thm:09-riesz}$f\in\Hil^*$ に対し，$f(x)=\ip yx$（すべての $x$）となる $y\in\Hil$ がただ一つ存在し，$\norm f=\norm y$．対応 $\Hil^*\to\Hil$, $f\mapsto y$ は共役線形な等長全単射である．
+\end{theorem}
+\begin{proof}
+$f\ne0$ とし $M=\ker f$（閉，$\ne\Hil$）．$z\in M^\perp$, $\norm z=1$ をとる．$f(x)z-f(z)x\in M$ なので $z$ との内積をとって $f(x)=\ip{\overline{f(z)}z}x$．一意性と等長性は Cauchy--Schwarz と $x=y$ から．
+\end{proof}
+
+\begin{corollary}[随伴作用素]\label{cor:09-adjoint}$T\in\Bop(\Hil_1,\Hil_2)$ に対し $\ip y{Tx}=\ip{T^*y}x$ を満たす $T^*\in\Bop(\Hil_2,\Hil_1)$ が一意に存在し，$T^{**}=T$, $\norm{T^*}=\norm T$, $\norm{T^*T}=\norm T^2$（\textbf{C* 等式}）, $\ker T^*=(\operatorname{ran}T)^\perp$．
+\end{corollary}
+\begin{proof}
+$x\mapsto\ip y{Tx}$ に Riesz の定理．$\norm T^2=\sup\norm{Tx}^2=\sup\ip x{T^*Tx}\le\norm{T^*T}\le\norm{T^*}\norm T$ から $\norm T\le\norm{T^*}$，対称に等号，さらに C* 等式．
+\end{proof}
+
+\begin{definition}[正規直交基底]
+正規直交系 $\{e_\alpha\}$ で，その張る部分空間が稠密なものを\textbf{正規直交基底}（完全正規直交系）という．
+\end{definition}
+
+\begin{theorem}[正規直交基底]\label{thm:09-onb}(1) 任意の Hilbert 空間は正規直交基底をもつ（Zorn の補題）．
+(2) 正規直交系 $\{e_\alpha\}$ について Bessel の不等式 $\sum_\alpha|\ip{e_\alpha}x|^2\le\norm x^2$ が成り立ち，次は同値：(a) 基底である；(b) $\ip{e_\alpha}x=0\ \forall\alpha\Rightarrow x=0$；(c) $x=\sum_\alpha\ip{e_\alpha}xe_\alpha$（可算個の項を除いて $0$，ノルム収束）；(d) Parseval の等式 $\norm x^2=\sum_\alpha|\ip{e_\alpha}x|^2$．
+(3) $\Hil$ が可分（可算稠密集合をもつ）$\Leftrightarrow$ 可算な正規直交基底をもつ．可分な無限次元 Hilbert 空間はすべて $\ell^2(\N)$ とユニタリー同値である．
+\end{theorem}
+\begin{proof}
+(1) 正規直交系の全体を包含で順序づけ Zorn．極大系 $E$ について $\spn E$ が稠密でなければ $\overline{\spn E}^\perp\ne0$（射影定理）の単位ベクトルを加えられる．
+(2) Bessel：有限部分和について Pythagoras．(a)$\Rightarrow$(b)：$x\perp\spn E$ なら $x\perp\overline{\spn E}=\Hil$．(b)$\Rightarrow$(c)：Bessel により $\sum\ip{e_\alpha}xe_\alpha$ は収束し（部分和が Cauchy），$x$ との差はすべての $e_\alpha$ と直交．(c)$\Rightarrow$(d)$\Rightarrow$(a) は明らか．
+(3) 可分なら稠密列に Gram--Schmidt を施す．逆は有理係数の有限一次結合．$x\mapsto(\ip{e_n}x)_n$ が $\ell^2$ へのユニタリー（Parseval と，$\ell^2$ の元に対し $\sum c_ne_n$ が収束すること）．
+\end{proof}
+
+\begin{example}
+$\{e^{\ii nx}/\sqrt{2\pi}\}_{n\in\Z}$ は $L^2([0,2\pi])$ の正規直交基底である（完全性は ch13 で証明する）．$L^2(\R^n)$ は可分である（有理端点の矩形の指示関数の有理係数一次結合が稠密：ch08 系~\ref{cor:08-cc-dense} の証明）．（可分性について）
+\end{example}
+
+\begin{theorem}[有界点列の弱収束部分列]\label{thm:09-weak-compact}
+Hilbert 空間 $\Hil$ の有界点列は弱収束する部分列をもつ．
+\end{theorem}
+\begin{proof}
+$\norm{x_n}\le C$ とする．$\Hil_0=\overline{\spn\{x_n\}}$ は可分なので可算な稠密集合 $\{y_k\}$ をもつ．各 $k$ について $\ip{y_k}{x_n}$ は有界数列なので，対角線論法で部分列 $x_{n_j}$ を選び，すべての $k$ について $\ip{y_k}{x_{n_j}}$ が収束するようにする．$\norm{x_n}\le C$ と稠密性から，すべての $y\in\Hil_0$ について $\ip y{x_{n_j}}$ は Cauchy，$y\in\Hil_0^\perp$ では $0$．$\phi(y)=\lim\ip y{x_{n_j}}$ は共役線形で $|\phi(y)|\le C\norm y$ なので，Riesz の表現定理により $\phi(y)=\ip yx$ となる $x$ がある．
+\end{proof}
+
+\begin{proposition}[弱収束とノルム収束]\label{prop:09-radon-riesz}
+Hilbert 空間で $x_n\rightharpoonup x$ かつ $\norm{x_n}\to\norm x$ ならば $x_n\to x$．
+\end{proposition}
+\begin{proof}
+$\norm{x_n-x}^2=\norm{x_n}^2-2\Re\ip x{x_n}+\norm x^2\to\norm x^2-2\norm x^2+\norm x^2=0$．
+\end{proof}
+
+\subsection*{\S\ref{sec:09-4} の演習}
+
+\begin{exercise}\label{ex:09-s4-min}
+$C$ を Hilbert 空間の空でない閉凸集合とすると，$C$ はノルム最小の元をただ一つもつことを示し，$L^2([0,1])$ の $\{f\st\int_0^1f=1\}$ の最小ノルム元を求めよ．
+\end{exercise}
+\begin{solution}
+射影定理（$x=0$）．最小元は定数 $1$：$\int f=1$ ならば $\norm f_2\ge\int|f|\ge1$（Cauchy--Schwarz），等号は $f\equiv1$．
+\end{solution}

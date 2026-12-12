@@ -1,0 +1,125 @@
+\section{位相の構成と普遍性}\label{sec:05-6}
+
+\subsection{始位相と終位相}
+
+\begin{definition}[始位相・終位相]\label{def:05-initial-final}
+\begin{enumerate}
+\item 集合 $X$ と位相空間 $Y_i$ への写像族 $f_i\colon X\to Y_i$（$i\in I$）について，すべての $f_i$ を連続にする最小の位相，すなわち
+\[
+\mathcal S=\{f_i^{-1}(V)\st i\in I,\ V\subset Y_i\text{ は開}\}
+\]
+の生成する位相を\textbf{始位相}という．
+\item 位相空間 $Y_i$ から集合 $X$ への写像族 $g_i\colon Y_i\to X$ について，すべての $g_i$ を連続にする最大の位相
+\[
+\mathcal O=\{U\subset X\st\forall i\ \ g_i^{-1}(U)\text{ は }Y_i\text{ で開}\}
+\]
+を\textbf{終位相}という．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[普遍性]\label{prop:05-universal}
+\begin{enumerate}
+\item 始位相について，任意の位相空間 $Z$ と写像 $h\colon Z\to X$ に対し
+\[
+h\text{ が連続}\iff\forall i\quad f_i\circ h\text{ が連続}.
+\]
+\item 終位相について，任意の位相空間 $Z$ と写像 $h\colon X\to Z$ に対し
+\[
+h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $h^{-1}(f_i^{-1}(V))=(f_i\circ h)^{-1}(V)$ で，$f_i^{-1}(V)$ は準開基（命題~\ref{prop:05-continuity}(e)）．(2) $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ と終位相の定義．
+\end{proof}
+
+\subsection{部分空間と積空間}
+
+\begin{definition}[部分空間・積空間]
+\begin{enumerate}
+\item $A\subset X$ について，包含写像 $\iota\colon A\to X$ による始位相 $\mathcal O_A=\{U\cap A\st U\in\mathcal O\}$ を\textbf{部分空間位相}（相対位相）という．
+\item 位相空間の族 $(X_i)_{i\in I}$ の直積 $\prod_iX_i$ に射影 $p_i$ による始位相を入れたものを\textbf{積空間}といい，その位相を\textbf{積位相}という．開基は
+\[
+\Bigl\{\prod_iU_i\st U_i\subset X_i\text{ は開},\ \text{有限個の }i\text{ を除いて }U_i=X_i\Bigr\}.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[積空間の性質]\label{prop:05-product}
+\begin{enumerate}
+\item 写像 $h=(h_i)\colon Z\to\prod X_i$ が連続 $\Leftrightarrow$ 各成分 $h_i$ が連続．
+\item 積空間のネット $(x_d)$ について $x_d\to x\Leftrightarrow\forall i\ \ p_i(x_d)\to p_i(x)$（各座標の収束；\S\ref{sec:05-2}）．
+\item $\R^n=\R\times\dots\times\R$ の積位相は Euclid 位相に一致する．
+\item 射影 $p_i$ は開写像である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 命題~\ref{prop:05-universal}(1)．(2) 開基の元は有限個の座標の条件で定まる．(3) 開立方体は開球に含まれ，逆も成り立つ（ch03 定理~\ref{thm:03-norm-equiv}）．(4) 開基の元の像は開．
+\end{proof}
+
+\begin{remark}
+箱位相（すべての $\prod U_i$ を開基とする位相）は無限積では積位相より真に強く，(1) が成り立たない：$\R^\N$ に箱位相を入れると $t\mapsto(t,t,\dots)$ は各成分が連続だが連続でない（$\prod(-1/n,1/n)$ の逆像は $\{0\}$）．
+\end{remark}
+
+\subsection{商空間}
+
+\begin{definition}[商空間・直和]
+\begin{enumerate}
+\item 位相空間 $Y$ 上の同値関係 $\sim$ について，射影 $q\colon Y\to Y/{\sim}$ による終位相
+\[
+U\subset Y/{\sim}\text{ が開}\iff q^{-1}(U)\text{ が }Y\text{ で開}
+\]
+を入れたものを\textbf{商空間}という．一般に，全射 $q\colon Y\to X$ で $X$ の位相が終位相であるものを\textbf{商写像}という．
+\item 位相空間の族の直和 $\bigsqcup Y_i$ に包含写像による終位相を入れたものを\textbf{直和空間}という．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[商空間の普遍性]\label{prop:05-quotient}
+$q\colon Y\to Y/{\sim}$ を商写像，$f\colon Y\to Z$ を連続写像で $y\sim y'\Rightarrow f(y)=f(y')$ を満たすものとすると，連続写像 $\bar f\colon Y/{\sim}\to Z$ で $f=\bar f\circ q$ を満たすものがただ一つ存在する．
+\end{proposition}
+\begin{proof}
+$\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-universal}(2)．
+\end{proof}
+
+\begin{example}\label{ex:05-quotients}
+\begin{enumerate}
+\item $[0,1]/(0\sim1)\cong S^1$：$t\mapsto e^{2\pi\ii t}$ が誘導する連続全単射はコンパクト空間から Hausdorff 空間への写像なので同相（命題~\ref{prop:05-compact-basic}(4)）．
+\item トーラス $T^2=\R^2/\Z^2\cong S^1\times S^1$．
+\item 実射影空間 $\R P^n=(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\ne0)\cong S^n/(x\sim-x)$．
+\item 部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$：$D^n/\partial D^n\cong S^n$．
+\end{enumerate}
+\end{example}
+
+\begin{remark}[商空間は Hausdorff とは限らない]\label{rem:05-two-origins}
+$Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ は交わらない近傍をもたない．点列 $(1/n,0)$ の像は両方に収束する．
+\end{remark}
+
+\begin{proposition}[商写像の判定]\label{prop:05-quotient-criterion}
+連続な全射 $q\colon Y\to X$ が開写像または閉写像ならば商写像である．
+\end{proposition}
+\begin{proof}
+$q^{-1}(U)$ が開ならば $U=q(q^{-1}(U))$ は開（開写像の場合）．閉写像の場合は補集合で同様．
+\end{proof}
+
+\subsection*{\S\ref{sec:05-6} の演習}
+
+\begin{exercise}\label{ex:05-s2-subspace-closed}
+$A\subset X$ の部分空間の閉集合は $F\cap A$（$F$ は $X$ の閉集合）の形の集合であり，$B\subset A$ の $A$ における閉包は $\bar B\cap A$ であることを示せ．
+\end{exercise}
+\begin{solution}
+補集合をとる．$A$ における閉包は $A$ の閉集合 $F\cap A\supset B$ の共通部分で，$F$ として $\bar B$ をとれば最小．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s2-graph}
+$f\colon X\to Y$ が連続ならば，グラフ $\Gamma_f=\{(x,f(x))\}$ は $X$ と同相であることを示せ．
+\end{exercise}
+\begin{solution}
+$x\mapsto(x,f(x))$ は連続（成分が連続）で，逆は射影 $p_1|_{\Gamma_f}$．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s2-RP1}
+$\R P^1\cong S^1$ を示せ．
+\end{exercise}
+\begin{solution}
+$S^1/(z\sim-z)\to S^1$, $[z]\mapsto z^2$ は連続全単射でコンパクトから Hausdorff への写像．
+\end{solution}

@@ -1,0 +1,45 @@
+\section{双線形形式と半双線形形式}\label{sec:07-5}
+
+\begin{definition}
+$\K$ 上の双線形形式 $b\colon V\times V\to\K$ について，$b^\flat\colon V\to V^*$, $v\mapsto b(v,\cdot)$．$b^\flat$ が単射のとき\textbf{非退化}という（有限次元なら同型と同値）．$b(v,w)=b(w,v)$ のとき\textbf{対称}，$b(v,v)=0$ が任意の $v$ で成り立つとき\textbf{交代}（このとき $b(v,w)=-b(w,v)$）という．非退化な交代形式を\textbf{シンプレクティック形式}という．
+$\K=\C$ のとき，$h\colon V\times V\to\C$ が\textbf{半双線形}であるとは，\emph{第 1 変数について共役線形，第 2 変数について線形}であることをいう（記法 \S3.1 の規約）．$h(v,w)=\overline{h(w,v)}$ のとき \textbf{Hermite 形式}という．
+\end{definition}
+
+\begin{remark}[線形性の約束]
+数学の文献の多くは内積を第 1 変数について線形とする．本書は物理の慣習に従い第 2 変数について線形とする（ch02 \S\ref{sec:02-6}，記法 \S3.1）．この違いは，例えば Riesz の表現 $\varphi(w)=\ip v w$ の $v$ が $\varphi$ について共役線形に依存すること，射影 $|v\rangle\langle v|$ の作用 $w\mapsto\ip vwv$ の書き方に現れる．文献を参照する際には必ずどちらの約束かを確認する．
+\end{remark}
+
+\begin{theorem}[シンプレクティック基底]\label{thm:07-symplectic}有限次元の線形空間 $V$ 上のシンプレクティック形式 $\omega$ に対し，基底 $(e_1,\dots,e_n,f_1,\dots,f_n)$ で
+$\omega(e_i,e_j)=\omega(f_i,f_j)=0$, $\omega(e_i,f_j)=\delta_{ij}$ となるものが存在する．特に $\dim V=2n$ は偶数である．
+\end{theorem}
+\begin{proof}
+$\dim V$ についての帰納法．$V\ne0$ なら $e_1\ne0$ をとり，非退化性から $\omega(e_1,f_1)=1$ となる $f_1$ をとる（$\omega(e_1,e_1)=0$ なので $f_1\notin\K e_1$）．$P=\spn\{e_1,f_1\}$ とし，$P^\omega=\{v\mid\omega(v,P)=0\}$ とおく．$v\in V$ について $v-\omega(v,f_1)e_1+\omega(v,e_1)f_1\in P^\omega$ であり，$P\cap P^\omega=0$（$ae_1+bf_1\in P^\omega$ なら $\omega(ae_1+bf_1,f_1)=a=0$，同様に $b=0$）なので $V=P\oplus P^\omega$．$\omega|_{P^\omega}$ は非退化（$P^\omega$ の元で $P^\omega$ 全体と直交するものは $V$ 全体と直交する）なので，帰納法の仮定を適用する．
+\end{proof}
+
+\begin{remark}
+この定理は古典力学の相空間の線形代数的な核心であり，多様体版が Darboux の定理（ch34）である．
+\end{remark}
+
+\begin{definition}[シンプレクティック群・Lagrange 部分空間]
+$(V,\omega)$ をシンプレクティック空間とする．$\mathrm{Sp}(V,\omega)=\{A\in\GL(V)\st\omega(Av,Aw)=\omega(v,w)\}$ を\textbf{シンプレクティック群}という．部分空間 $W$ の\textbf{シンプレクティック直交補空間}を $W^\omega=\{v\st\omega(v,W)=0\}$ とし，$W=W^\omega$ のとき \textbf{Lagrange 部分空間}という．
+\end{definition}
+
+\begin{proposition}\label{prop:07-lagrangian}
+$\dim V=2n$ について (1) $\dim W+\dim W^\omega=2n$，$(W^\omega)^\omega=W$．(2) Lagrange 部分空間の次元は $n$ である．(3) 行列で書くと $A\in\mathrm{Sp}(2n,\R)\Leftrightarrow A^{\mathsf T}JA=J$（$J=\begin{psmallmatrix}0&I\\-I&0\end{psmallmatrix}$）であり，$\det A=1$ ではないとしても $\det A=\pm1$．
+\end{proposition}
+\begin{proof}
+(1) $W^\omega$ は $\omega^\flat\colon V\cong V^*$ による $W$ の零化空間 $W^0$ の逆像で $\dim W^0=2n-\dim W$（ch02 命題~\ref{prop:02-dual}）．$W\subset(W^\omega)^\omega$ で次元が等しい．(2) (1) から．(3) 基底 (定理~\ref{thm:07-symplectic}) で $\omega(v,w)=v^{\mathsf T}Jw$．$\det(A)^2\det J=\det J\ne0$．
+\end{proof}
+
+\begin{remark}
+実際には $\det A=1$ が成り立つ（Pfaffian $\mathrm{Pf}(A^{\mathsf T}JA)=\det A\,\mathrm{Pf}(J)$ による）．これは Liouville の定理（相空間の体積保存，ch34）の線形版である．
+\end{remark}
+
+\subsection*{\S\ref{sec:07-5} の演習}
+
+\begin{exercise}\label{ex:07-s5-odd}
+奇数次元の実線形空間上にシンプレクティック形式は存在しないことを，行列式を用いて直接示せ．
+\end{exercise}
+\begin{solution}
+交代形式の行列 $A$ は $A^{\mathsf T}=-A$ を満たし，$\det A=\det A^{\mathsf T}=(-1)^n\det A$．$n$ 奇数なら $\det A=0$ で非退化でない．
+\end{solution}

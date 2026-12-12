@@ -1,0 +1,46 @@
+\section{層の圏}\label{sec:21-2}
+
+\begin{proposition}[層の圏はアーベル圏]\label{prop:21-abelian}
+(1) 層の射 $\varphi\colon F\to G$ について，$U\mapsto\ker\varphi_U$ は層（\textbf{核}）であり，前層 $U\mapsto\coker\varphi_U$ の層化は $\cat{Sh}(X)$ における余核である．茎については $(\ker\varphi)_x=\ker\varphi_x$, $(\coker\varphi)_x=\coker\varphi_x$．
+(2) $\cat{Sh}(X)$ はアーベル圏である．
+(3) 層の列 $F\to G\to H$ が完全 $\Leftrightarrow$ すべての茎で $F_x\to G_x\to H_x$ が完全．特に $\varphi$ が単射（モノ射）$\Leftrightarrow$ すべての $\varphi_x$ が単射，全射（エピ射）$\Leftrightarrow$ すべての $\varphi_x$ が全射．
+(4) $\Gamma(U,-)$ は左完全であるが，一般に右完全でない．
+\end{proposition}
+\begin{proof}
+(1) 核が (S1)(S2) を満たすことは $F$ の性質と $\varphi$ の自然性から．余核の普遍性は層化の普遍性（定理~\ref{thm:21-sheafification}）と前層の余核の普遍性から．茎は順極限で，順極限は有限の極限（核）と余核と可換である（順序集合上の順極限はアーベル群の完全関手：$\colim$ の元は代表元で表され，関係は有限段階で成り立つ）．
+(2) $\Hom(F,G)$ はアーベル群で合成は双線形，零層と直和（切断ごとの直和）がある．(1) により核と余核がある．標準射 $\operatorname{Coim}\varphi=\coker(\ker\varphi\to F)\to\operatorname{Im}\varphi=\ker(G\to\coker\varphi)$ は，茎ごとにはアーベル群の標準同型であり，補題~\ref{lem:21-stalk}(2) により同型．
+(3) 完全性は $\operatorname{Im}\to\ker$ の標準射が同型であることで，(1)(2) と補題~\ref{lem:21-stalk}(2) により茎で判定できる．
+(4) 左完全性は核が切断ごとに計算されることから．反例：$X=\C\setminus\{0\}$ 上の正則関数の層の完全列 $0\to2\pi\ii\Z_X\to\mathcal O_X\xrightarrow{\exp}\mathcal O_X^\times\to1$（茎の完全性は局所的な対数の存在）において，$z\in\mathcal O^\times(X)$ は $\exp$ の像にない（対数の大域的な分枝は存在しない；ch04）．
+\end{proof}
+
+\begin{definition}[順像・逆像]
+写像 $f\colon X\to Y$ と $X$ 上の層 $F$ について $f_*F(V)=F(f^{-1}V)$（\textbf{順像}）．$Y$ 上の層 $G$ について，前層 $U\mapsto\colim_{V\supset f(U)}G(V)$ の層化を $f^{-1}G$（\textbf{逆像}）とする．$U\subset X$ が開集合で $j\colon U\to X$ が包含のとき，$j^{-1}F=F|_U$（制限）である．
+\end{definition}
+
+\begin{proposition}\label{prop:21-adjunction}
+(1) $f^{-1}$ は $f_*$ の左随伴である：$\Hom_{\cat{Sh}(X)}(f^{-1}G,F)\cong\Hom_{\cat{Sh}(Y)}(G,f_*F)$（自然同型）．
+(2) $(f^{-1}G)_x\cong G_{f(x)}$．したがって $f^{-1}$ は完全関手である．
+(3) 摩天楼層について $\Hom(F,(i_x)_*A)\cong\Hom_{\cat{Ab}}(F_x,A)$．
+\end{proposition}
+\begin{proof}
+(1) $p$ を層化前の前層とする．$\varphi\colon G\to f_*F$ に対し，$f(U)\subset V$ ならば $U\subset f^{-1}V$ なので $G(V)\to F(f^{-1}V)\to F(U)$ が定まり，$V$ について両立するので $p(U)\to F(U)$ を得る．逆に $\psi\colon p\to F$ に対し $G(V)\to p(f^{-1}V)\xrightarrow{\psi}F(f^{-1}V)$（$f(f^{-1}V)\subset V$）．両者は互いに逆で自然である．層化の普遍性と合わせて主張を得る．
+(2) $x$ の近傍 $U$ と $f(U)$ の近傍 $V$ の組についての順極限は，$f(x)$ の近傍 $V$ についての順極限と一致する（$U=f^{-1}V$ が共終）．完全性は命題~\ref{prop:21-abelian}(3) から．
+(3) $\varphi\colon F\to(i_x)_*A$ は，$x\in U$ となる $U$ について $F(U)\to A$ の両立する族であり，$F_x\to A$ と同じものである．
+\end{proof}
+
+\begin{theorem}[十分多くの入射対象]\label{thm:21-enough-injectives}
+$\cat{Sh}(X)$ の任意の対象は入射対象への単射をもつ．
+\end{theorem}
+\begin{proof}
+ch19 命題~\ref{prop:19-enough}(2) により，各 $x$ について入射アーベル群への単射 $F_x\hookrightarrow I_x$ がある．$I=\prod_x(i_x)_*I_x$ とおく（層の積は切断ごとの積で，層である）．命題~\ref{prop:21-adjunction}(3) により $\Hom(G,I)\cong\prod_x\Hom(G_x,I_x)$ で，$G\mapsto G_x$ は完全，$I_x$ は入射的なので $\Hom(-,I)$ は完全，すなわち $I$ は入射的である．$F\to I$（$s\mapsto(s_x)_x$ の像）は，芽がすべて $0$ の切断は $0$ なので単射．
+\end{proof}
+
+
+\subsection*{\S\ref{sec:21-2} の演習}
+
+\begin{exercise}\label{ex:21-s2-exp}
+$X=\C\setminus\{0\}$ 上の正則関数の層 $\mathcal O$ と非零正則関数の層 $\mathcal O^\times$ について，$\exp\colon\mathcal O\to\mathcal O^\times$, $f\mapsto e^{2\pi\ii f}$ は層の射として全射（茎で全射）だが，$\Gamma(X,\mathcal O)\to\Gamma(X,\mathcal O^\times)$ は全射でないことを示せ．
+\end{exercise}
+\begin{solution}
+各点の円板上で非零正則関数は対数をもつ（ch04）ので茎で全射．$z\in\Gamma(X,\mathcal O^\times)$ が $e^{2\pi\ii f}$ と書けると $f'=\frac{1}{2\pi\ii z}$ で，単位円上の積分 $\oint f'\dd z=1\ne0$ が $f$ の一価性に反する．
+\end{solution}

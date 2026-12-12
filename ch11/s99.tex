@@ -1,0 +1,63 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{決定論の数学的内容.}
+Newton の運動方程式 $m\ddot q=-\nabla V(q)$ は $x=(q,v)$ についての一階の系 $\dot q=v$, $\dot v=-\nabla V(q)/m$ であり，$V\in C^2$ ならば右辺は局所 Lipschitz で，初期値 $(q_0,v_0)$ から運動は一意に決まる（定理~\ref{thm:11-picard}）．さらに $V$ が下に有界ならば，エネルギー保存 $\frac m2|v|^2+V(q)=E$ から $|v|$ は有界，$|q|$ は高々線形に増大するので，解は全時間で存在する（定理~\ref{thm:11-maximal}）．
+\textbf{Norton のドーム}：高さ $h(r)=-\frac23r^{3/2}$ の形をした面の頂上に置かれた質点の運動方程式は（適当な単位で）$\ddot r=r^{1/2}$ となり，$r\equiv0$ のほかに，任意の時刻 $T$ に動き出す解 $r(t)=\frac1{144}(t-T)^4$ ($t\ge T$) をもつ（演習~\ref{ex:11-norton}）．力が Lipschitz でないため Newton 力学の決定論が破れる例であり，「決定論」が物理法則そのものではなく，力の滑らかさの仮定に依存することを示す．
+多体問題（ch32）では，衝突やそれ以外の原因（非衝突特異点）で有限時間に解が延長できなくなることがあり，定理~\ref{thm:11-maximal} の意味での最大解の延長可能性は自明でない．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例]\label{rem:11-counter}
+\begin{enumerate}
+\item \emph{一意性の破れ}：例~\ref{ex:11-nonunique}．\emph{有限時間爆発}：例~\ref{ex:11-blowup}．
+\item \emph{連続でも Peano の定理は無限次元で破れる.} 無限次元 Banach 空間では，連続な $f$ に対して解が存在しない例がある（Dieudonné）．定理~\ref{thm:11-peano} は $\R^n$ の閉球のコンパクト性（Arzelà--Ascoli）に本質的に依存する．
+\item \emph{線形化は中立の場合に判定できない}：$x'=-x^3$（漸近安定）と $x'=x^3$（不安定）はともに線形化が $0$．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:11-norton}
+$\ddot r=\sqrt r$ ($r\ge0$), $r(0)=\dot r(0)=0$ が，任意の $T\ge0$ について $r_T(t)=\frac1{144}(t-T)^4$ ($t\ge T$), $0$ ($t<T$) を解にもつことを確かめよ．一階の系に直したとき，右辺が原点で Lipschitz でないことを確認せよ．
+\end{exercise}
+\begin{solution}
+$t>T$ で $\ddot r_T=\frac{12}{144}(t-T)^2=\frac1{12}(t-T)^2=\sqrt{r_T}$．$t=T$ で $r_T,\dot r_T,\ddot r_T$ はすべて $0$ で $C^2$ につながる．右辺 $(v,\sqrt r)$ は $r=0$ で $\sqrt r$ が Lipschitz でない．
+\end{solution}
+
+\begin{exercise}
+振り子 $\ddot\theta=-\sin\theta$ の解は全時間で存在することを示せ．減衰付き振り子 $\ddot\theta=-\sin\theta-\gamma\dot\theta$（$\gamma>0$）について，$V=\frac12\dot\theta^2+1-\cos\theta$ を用いて原点が Lyapunov 安定であることを示し，線形化で漸近安定性を示せ．
+\end{exercise}
+\begin{solution}
+右辺 $(\dot\theta,-\sin\theta)$ は有界な導関数をもつので線形増大，系~\ref{cor:11-global}．$\dot V=-\gamma\dot\theta^2\le0$ で定理~\ref{thm:11-lyapunov}(1)．線形化 $\begin{psmallmatrix}0&1\\-1&-\gamma\end{psmallmatrix}$ の固有値 $\frac{-\gamma\pm\sqrt{\gamma^2-4}}2$ の実部は負で定理~\ref{thm:11-linearization}．
+\end{solution}
+
+\begin{exercise}\label{ex:11-rotation}
+$A=\begin{psmallmatrix}0&-\omega\\\omega&0\end{psmallmatrix}$ について $e^{tA}$ を求め，流れが回転であることを確かめよ．Liouville の公式から面積が保存されることを確かめよ．
+\end{exercise}
+\begin{solution}
+$A^2=-\omega^2I$ より $e^{tA}=\cos(\omega t)I+\frac{\sin\omega t}\omega A=\begin{psmallmatrix}\cos\omega t&-\sin\omega t\\\sin\omega t&\cos\omega t\end{psmallmatrix}$．$\tr A=0$ なので $\det e^{tA}=1$．
+\end{solution}
+
+\begin{exercise}
+$x'=f(x)$（$x\in\R$, $f$ 局所 Lipschitz）の解は単調であることを示せ（したがって 1 次元自励系は周期解をもたない）．
+\end{exercise}
+\begin{solution}
+$x'(t_1)=0$ となる $t_1$ があれば $f(x(t_1))=0$ で，定数関数 $x(t_1)$ も解なので一意性から $x$ は定数．そうでなければ $x'$ は符号を変えない（中間値の定理）．
+\end{solution}
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M10}（主）：第 2 章（初期値問題：Picard--Lindelöf，Peano，Gronwall，初期値への依存性，最大解と延長），第 3 章（線形方程式，行列の指数関数，Liouville の公式），第 6 章（力学系，流れ，Lyapunov 関数と安定性，線形化），第 7 章（平面力学系と Poincaré--Bendixson），Poincaré 写像．
+\item \cite{M36}：多様体上の流れの準備（流れの群の性質，完備性）．
+\item \cite{M20}：日本語の用語．
+\item Norton のドームは，決定論についての哲学的議論でよく知られた例であり，本書ではその微分方程式の部分のみを扱った．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 依存関係：ch01（縮小写像の原理），ch02（行列の指数関数，Jordan 標準形），ch03（平均値不等式，陰関数定理，積分記号下の微分），ch05（Arzelà--Ascoli），ch09（Banach 空間）．
+\item 線形化による不安定性，行列の対数，Floquet の定理を含めて本文で完全に証明した．第 2 版で追加した線形方程式の一般論（Wronski 行列式・定数変化法・定数係数方程式の基本解）・Sturm の比較定理と分離定理・LaSalle の不変原理・平面線形系の分類も完全に証明した．Poincaré--Bendixson の定理のみ \RLabel{引用}（本書の論理の外にある参考事項で，証明には用いない）．
+\item 無限小は用いず，すべての微分は ch03 の全微分の意味で用いた．
+\end{itemize}

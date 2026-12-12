@@ -1,0 +1,57 @@
+\section{極限と余極限}\label{sec:06-3}
+
+\begin{definition}[錐と極限]
+小さい圏 $J$ と関手（\textbf{図式}）$D\colon J\to\mathcal C$ について，$D$ 上の\textbf{錐}とは，対象 $L$ と射の族 $\lambda_j\colon L\to D(j)$ で，任意の $u\colon j\to k$ について $D(u)\circ\lambda_j=\lambda_k$ となるものをいう．錐 $(L,\lambda)$ が\textbf{極限} $\lim D$ であるとは，任意の錐 $(M,\mu)$ に対し $\mu_j=\lambda_j\circ m$ となる射 $m\colon M\to L$ が一意に存在することをいう．双対的に\textbf{余錐}・\textbf{余極限} $\colim D$ を定める．
+\end{definition}
+
+\begin{example}\label{ex:06-limits}
+\begin{enumerate}
+\item $J$ が離散（恒等射のみ）なら極限は\textbf{積} $\prod D(j)$，余極限は\textbf{余積} $\coprod D(j)$．$\cat{Set}$ では直積と非交和，$\cat{Vect}$ では直積と直和，$\cat{Top}$ では積位相（ch05 命題~\ref{prop:05-universal}）と非交和位相．
+\item $J=\{\bullet\rightrightarrows\bullet\}$ の極限は\textbf{等化子}，余極限は\textbf{余等化子}．$\cat{Set}$ で $f,g\colon A\to B$ の等化子は $\{a\mid f(a)=g(a)\}$，余等化子は $B$ を $f(a)\sim g(a)$ で生成される同値関係で割った商．$\cat{Top}$ の商空間は余等化子である．
+\item $J=\{\bullet\to\bullet\leftarrow\bullet\}$ の極限は\textbf{引き戻し}（ファイバー積）$A\times_CB$，双対は\textbf{押し出し}．
+\item 有向集合 $J$ 上の余極限は\textbf{フィルター余極限}（帰納極限）．例えば $\bigcup_n\R^n$（有限台の数列）は包含 $\R^n\to\R^{n+1}$ の $\cat{Vect}$ での余極限である．
+\item 空図式の極限は\textbf{終対象}（$\cat{Set}$ の一点集合），余極限は\textbf{始対象}（空集合）．
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{prop:06-limit-unique}極限は（存在すれば）一意な同型を除いて一意である．
+\end{proposition}
+\begin{proof}
+極限 $L,L'$ について，普遍性による $m\colon L\to L'$, $m'\colon L'\to L$ の合成 $m'm$ は $L$ 上の錐の射で，$\mathrm{id}_L$ もそうなので一意性から $m'm=\mathrm{id}$．同様に $mm'=\mathrm{id}$．
+\end{proof}
+
+\begin{theorem}[積と等化子からの極限の構成]\label{thm:06-limits-from-products}$\mathcal C$ が小さい積と等化子をもてば，すべての小さい極限をもつ（\textbf{完備}）．$\cat{Set}$, $\cat{Grp}$, $\cat{Vect}_\K$, $\cat{Top}$ は完備かつ余完備である．
+\end{theorem}
+\begin{proof}
+$D\colon J\to\mathcal C$ について，$P=\prod_{j}D(j)$, $Q=\prod_{u\colon j\to k}D(k)$ とし，二つの射 $s,t\colon P\to Q$ を，$u$ 成分がそれぞれ $\mathrm{pr}_k$ と $D(u)\circ\mathrm{pr}_j$ になるように定める．$s,t$ の等化子 $e\colon L\to P$ について，$(L,\mathrm{pr}_j\circ e)$ が $D$ の極限であることは，錐の条件が $s\circ\mu=t\circ\mu$ と同値であることから直接確かめられる．具体的な圏についての主張は例~\ref{ex:06-limits} の構成による（$\cat{Grp}$ の余極限は自由積の商として構成する）．
+\end{proof}
+
+\begin{proposition}[関手圏の極限は各点で計算される]\label{prop:06-pointwise-limit}
+$\mathcal D$ が $J$ 型の極限をもてば，関手圏 $[\mathcal C,\mathcal D]$ も $J$ 型の極限をもち，$(\lim_jF_j)(A)=\lim_jF_j(A)$ である．余極限も同様．
+\end{proposition}
+\begin{proof}
+各 $A$ で極限 $L(A)=\lim_jF_j(A)$ をとり，$f\colon A\to B$ について $(F_j(f)\circ\lambda^A_j)_j$ は $L(A)$ からの錐なので $L(f)\colon L(A)\to L(B)$ が一意に定まる．一意性から $L$ は関手で $\lambda_j$ は自然．錐 $(M,\mu_j)$ への射は各点で一意に定まり，自然性は一意性から従う．
+\end{proof}
+
+\begin{proposition}[モノ射と引き戻し]\label{prop:06-mono-pullback}
+$f\colon A\to B$ がモノ射 $\Leftrightarrow$ 図式 $A\xrightarrow{f}B\xleftarrow{f}A$ の引き戻しとして $(A,\mathrm{id},\mathrm{id})$ がとれる．したがって極限を保存する関手はモノ射を保存する．
+\end{proposition}
+\begin{proof}
+錐 $(X,g_1,g_2)$（$fg_1=fg_2$）からの射 $m$ で $\mathrm{id}\,m=g_1$, $\mathrm{id}\,m=g_2$ となるものが存在する $\Leftrightarrow$ $g_1=g_2$．
+\end{proof}
+
+\subsection*{\S\ref{sec:06-3} の演習}
+
+\begin{exercise}\label{ex:06-s4-pushout}
+$\cat{Top}$ において，$\R$ を $\{0\}$ で割った（一点に潰した）空間は押し出し $\R\leftarrow\{0\}\to\{\ast\}$ と同相であることを確かめ，$\R$ を $\Q$ で潰した商空間 $\R/\Q$ は Hausdorff でないことを示せ．
+\end{exercise}
+\begin{solution}
+押し出しは $\R\sqcup\{\ast\}$ を $0\sim\ast$ で割った商で，$\R$ 自身と同相．$\R/\Q$ では $[\Q]$ の任意の開近傍の逆像は $\Q$ を含む開集合で，無理数の像の任意の開近傍の逆像（空でない開集合）と交わる．
+\end{solution}
+
+\begin{exercise}\label{ex:06-s4-terminal}
+$\cat{Set}$ の積 $A\times B$ が，射影とともに積の普遍性を満たすことを確かめよ．
+\end{exercise}
+\begin{solution}
+$f\colon X\to A$, $g\colon X\to B$ に対し $\langle f,g\rangle(x)=(f(x),g(x))$ が唯一の分解．
+\end{solution}

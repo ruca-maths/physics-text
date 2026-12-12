@@ -1,0 +1,219 @@
+\section{線形写像・行列・連立一次方程式}\label{sec:02-2}
+
+\subsection{線形写像}
+
+\begin{definition}[線形写像]\label{def:02-linear-map}
+$\K$ 上の線形空間 $V,W$ の間の写像 $T\colon V\to W$ が\textbf{線形写像}であるとは
+\[
+\forall u,v\in V\ \ \forall a,b\in\K\quad T(au+bv)=aT(u)+bT(v)
+\]
+が成り立つことをいう．$Tv$ とも書く．線形写像の全体を $\Hom(V,W)$，$V=W$ のとき $\End(V)$ と書き，$\End(V)$ の元を $V$ 上の\textbf{作用素}（線形変換）という．全単射な線形写像を\textbf{同型写像}といい，同型写像が存在するとき $V\cong W$ と書く．
+\end{definition}
+
+\begin{example}\label{ex:02-linear-maps}
+(1) $A\in M_{m,n}(\K)$ について $x\mapsto Ax$ は $\K^n\to\K^m$ の線形写像．
+(2) 微分 $D\colon\K[x]\to\K[x]$, $p\mapsto p'$；積分 $C([a,b])\to\R$, $f\mapsto\int_a^bf$．
+(3) 評価写像 $C(I)\to\R$, $f\mapsto f(c)$．
+(4) 座標写像 $V\to\K^n$, $v\mapsto[v]_{\mathcal B}$ は同型写像（定理~\ref{thm:02-dimension}(5)）．
+\end{example}
+
+\begin{proposition}\label{prop:02-hom}
+(1) $\Hom(V,W)$ は $(S+T)v=Sv+Tv$, $(aT)v=a(Tv)$ により線形空間である．
+(2) 線形写像の合成は線形で，同型写像の逆写像は線形である．
+(3)（基底による決定）$v_1,\dots,v_n$ を $V$ の基底とすると，任意の $w_1,\dots,w_n\in W$ に対し $Tv_j=w_j$ を満たす $T\in\Hom(V,W)$ がただ一つ存在する．
+\end{proposition}
+\begin{proof}
+(1)(2) 定義から確かめる．逆写像：$T^{-1}(aw+bw')$ と $aT^{-1}w+bT^{-1}w'$ はともに $T$ で $aw+bw'$ に写るので単射性から一致．
+(3) $T(\sum a_jv_j)\defeq\sum a_jw_j$ は座標の一意性から well-defined で線形．一意性は線形性から．
+\end{proof}
+
+\subsection{線形写像の行列表示}
+
+\begin{definition}[表現行列]\label{def:02-matrix}
+$\mathcal B=(v_1,\dots,v_n)$ を $V$ の基底，$\mathcal C=(w_1,\dots,w_m)$ を $W$ の基底とする．$T\in\Hom(V,W)$ の（$\mathcal B,\mathcal C$ に関する）\textbf{表現行列} $[T]_{\mathcal C\mathcal B}=(a_{ij})\in M_{m,n}(\K)$ を
+\[
+Tv_j=\sum_{i=1}^ma_{ij}w_i\qquad(j=1,\dots,n)
+\]
+で定める．すなわち第 $j$ 列は $[Tv_j]_{\mathcal C}$ である．
+\end{definition}
+
+\begin{theorem}[表現行列の性質]\label{thm:02-matrix-props}
+\begin{enumerate}
+\item $[Tv]_{\mathcal C}=[T]_{\mathcal C\mathcal B}[v]_{\mathcal B}$．
+\item $T\mapsto[T]_{\mathcal C\mathcal B}$ は線形同型 $\Hom(V,W)\cong M_{m,n}(\K)$ であり，$\dim\Hom(V,W)=\dim V\cdot\dim W$．
+\item $S\in\Hom(W,X)$，$\mathcal D$ を $X$ の基底とすると $[ST]_{\mathcal D\mathcal B}=[S]_{\mathcal D\mathcal C}[T]_{\mathcal C\mathcal B}$．ここで行列の積は $(AB)_{ik}=\sum_jA_{ij}B_{jk}$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $v=\sum_jx_jv_j$ ならば $Tv=\sum_jx_j\sum_ia_{ij}w_i=\sum_i(\sum_ja_{ij}x_j)w_i$．
+(2) 線形性は定義から，全単射性は命題~\ref{prop:02-hom}(3)．
+(3) $[S]=(b_{ki})$ とすると $STv_j=\sum_ia_{ij}Sw_i=\sum_k(\sum_ib_{ki}a_{ij})x_k$．
+\end{proof}
+
+行列の積の結合律 $(AB)C=A(BC)$ は写像の合成の結合律から従う．
+
+\begin{proposition}[基底の変換]\label{prop:02-change-basis}
+$\mathcal B,\mathcal B'$ を $V$ の基底とし，\textbf{基底変換行列} $P=[\id]_{\mathcal B\mathcal B'}$（第 $j$ 列は $[v'_j]_{\mathcal B}$）とすると，$P$ は可逆で $[v]_{\mathcal B}=P[v]_{\mathcal B'}$．$T\in\End(V)$ について
+\[
+[T]_{\mathcal B'\mathcal B'}=P^{-1}[T]_{\mathcal B\mathcal B}P.
+\]
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:02-matrix-props}(3) を $T=\id\circ T\circ\id$ に適用し，$[\id]_{\mathcal B'\mathcal B}[\id]_{\mathcal B\mathcal B'}=[\id]_{\mathcal B'\mathcal B'}=I$．
+\end{proof}
+
+正方行列 $A,B$ について，可逆な $P$ で $B=P^{-1}AP$ となるとき $A$ と $B$ は\textbf{相似}であるという．同じ作用素の異なる基底に関する表現行列は相似である．
+
+\subsection{核・像・次元定理}
+
+\begin{definition}[核と像]
+$T\in\Hom(V,W)$ の\textbf{核}と\textbf{像}を
+\[
+\ker T\defeq\{v\in V\st Tv=0\},\qquad\im T\defeq\{Tv\st v\in V\}
+\]
+と定める．これらはそれぞれ $V$, $W$ の部分空間である．$\rank T\defeq\dim\im T$ を\textbf{階数}という．
+\end{definition}
+
+\begin{proposition}\label{prop:02-injective}
+$T$ が単射 $\Leftrightarrow$ $\ker T=\{0\}$．
+\end{proposition}
+\begin{proof}
+$Tu=Tv\Leftrightarrow T(u-v)=0$．
+\end{proof}
+
+\begin{theorem}[次元定理]\label{thm:02-rank-nullity}
+$V$ が有限次元ならば，$T\in\Hom(V,W)$ について
+\[
+\dim V=\dim\ker T+\dim\im T.
+\]
+\end{theorem}
+\begin{proof}
+$\ker T$ の基底 $u_1,\dots,u_k$ を $V$ の基底 $u_1,\dots,u_k,v_1,\dots,v_r$ に延長する（定理~\ref{thm:02-dimension}(2)）．$Tv_1,\dots,Tv_r$ は $\im T$ を張る（$Tu_i=0$）．$\sum b_jTv_j=0$ ならば $\sum b_jv_j\in\ker T$ で $\sum b_jv_j=\sum a_iu_i$ と書け，基底の一次独立性からすべての係数が $0$．よって $\dim\im T=r$．
+\end{proof}
+
+\begin{corollary}\label{cor:02-inj-surj}
+$\dim V=\dim W<\infty$ ならば，$T\in\Hom(V,W)$ について
+\[
+T\text{ が単射}\ \Longleftrightarrow\ T\text{ が全射}\ \Longleftrightarrow\ T\text{ が全単射}.
+\]
+特に正方行列 $A$ について，$AB=I$ となる $B$ があれば $BA=I$ である．
+\end{corollary}
+\begin{proof}
+次元定理により $\dim\ker T=0\Leftrightarrow\dim\im T=\dim W$．後半：$AB=I$ から $x\mapsto Bx$ は単射で全単射，$A=B^{-1}$．
+\end{proof}
+
+\begin{corollary}\label{cor:02-iso-dim}
+有限次元線形空間 $V,W$ について $V\cong W\Leftrightarrow\dim V=\dim W$．特に $\dim V=n$ ならば $V\cong\K^n$．
+\end{corollary}
+\begin{proof}
+同型ならば次元定理で $\dim V=\dim W$．逆は基底を基底に写す線形写像（命題~\ref{prop:02-hom}(3)）．
+\end{proof}
+
+\begin{remark}
+無限次元では系~\ref{cor:02-inj-surj} は成り立たない：$\K[x]$ 上の $p\mapsto xp$ は単射だが全射でなく，微分 $p\mapsto p'$ は全射だが単射でない．これが無限次元の作用素論（ch09, ch12）で「固有値」に代えて「スペクトル」を考える理由である．
+\end{remark}
+
+\subsection{商空間と準同型定理}
+
+\begin{definition}[商空間]\label{def:02-quotient}
+$U\subset V$ を部分空間とし，$v\sim v'\defiff v-v'\in U$ とすると同値関係である．$v$ の同値類 $v+U=\{v+u\st u\in U\}$ の全体を $V/U$ と書き，
+\[
+(v+U)+(w+U)\defeq(v+w)+U,\qquad a(v+U)\defeq av+U
+\]
+と定めると，これらは代表の取り方によらず，$V/U$ は線形空間になる．これを\textbf{商空間}という．射影 $\pi\colon V\to V/U$, $v\mapsto v+U$ は線形全射で $\ker\pi=U$，したがって $\dim V/U=\dim V-\dim U$．
+\end{definition}
+
+\begin{theorem}[準同型定理]\label{thm:02-iso}
+$T\in\Hom(V,W)$ について
+\[
+\tilde T\colon V/\ker T\to\im T,\qquad\tilde T(v+\ker T)\defeq Tv
+\]
+は well-defined な線形同型写像である．
+\end{theorem}
+\begin{proof}
+$v-v'\in\ker T$ ならば $Tv=Tv'$ なので well-defined．線形性は明らか．$\tilde T(v+\ker T)=0\Leftrightarrow v\in\ker T$ で単射，全射は定義から．
+\end{proof}
+
+\subsection{行列の階数と連立一次方程式}
+
+\begin{definition}[基本変形と簡約階段形]
+次の操作を\textbf{行基本変形}という：(i) 二つの行の入れ替え，(ii) ある行に $0$ でないスカラーを掛ける，(iii) ある行に他の行のスカラー倍を加える．それぞれは単位行列 $I$ に同じ操作を施した\textbf{基本行列} $E$ を左から掛けることに等しく，基本行列は可逆である（逆操作も行基本変形）．
+行列 $R$ が\textbf{簡約階段形}であるとは，(a) 零でない行が零行より上にあり，(b) 各零でない行の最初の零でない成分（\textbf{主成分}）が $1$ で，(c) 主成分の列番号は下の行ほど真に大きく，(d) 主成分を含む列の他の成分はすべて $0$ であることをいう．
+\end{definition}
+
+\begin{theorem}[Gauss--Jordan の掃き出し法]\label{thm:02-rref}
+任意の $A\in M_{m,n}(\K)$ は行基本変形の繰り返しにより簡約階段形 $R$ に変形できる：$R=EA$（$E$ は基本行列の積で可逆）．$R$ は $A$ によってただ一つに定まり，$\rank A$（$x\mapsto Ax$ の階数）は $R$ の零でない行の個数に等しい．
+\end{theorem}
+\begin{proof}
+\emph{存在.} 列数 $n$ の帰納法．第 1 列が $0$ ならば，残りの $m\times(n-1)$ 行列に帰納法の仮定を適用する．第 1 列に $0$ でない成分があれば，その行を第 1 行と入れ替え，第 1 行をその成分で割り，第 1 行の倍数を他の行から引いて第 1 列を $e_1$ にする．次に第 2 行以下・第 2 列以降の部分行列に帰納法の仮定を適用する（第 2 行以下の行基本変形は第 1 列を変えない）．最後に，第 2 行以下の各主成分の列について，第 1 行のその列の成分を，その主成分の行の倍数を引いて $0$ にする．結果は簡約階段形である．
+\emph{一意性.} 可逆な $E$ について，列ベクトルの間の一次関係 $\sum_kc_ka_k=0$ と $\sum_kc_kEa_k=0$ は同値である．簡約階段形では，第 $j$ 列が主成分の列であることは「第 $j$ 列がそれより前の列の一次結合でない」ことと同値であり，主成分を含まない列は，それより前の主成分の列（$e_1,e_2,\dots$）の一次結合として一意的に書け，その係数が列の成分である．これらは列の間の一次関係だけで決まるので，$R$ は $A$ から一意に定まる．
+\emph{階数.} $E$ は可逆なので $\rank A=\rank R$ で，$R$ の列空間は $e_1,\dots,e_r$（$r$ は零でない行の個数）で張られる．
+\end{proof}
+
+\begin{corollary}[行階数と列階数]\label{cor:02-row-rank}
+$\rank A=\rank A^{\mathsf T}$．すなわち $A$ の一次独立な列の最大個数と一次独立な行の最大個数は等しい．
+\end{corollary}
+\begin{proof}
+行基本変形は行空間を変えない（可逆な操作）．$R$ の零でない行は（主成分の位置から）一次独立なので，行空間の次元は $r=\rank A$．
+\end{proof}
+
+\begin{corollary}[連立一次方程式の解の構造]\label{cor:02-linear-systems}
+$A\in M_{m,n}(\K)$, $b\in\K^m$ とする．
+\begin{enumerate}
+\item $Ax=b$ が解をもつ $\Leftrightarrow$ $\rank A=\rank(A\mid b)$．
+\item 解 $x_0$ が一つあれば，解の全体は $x_0+\ker A=\{x_0+y\st Ay=0\}$ であり，$\dim\ker A=n-\rank A$．
+\item 正方行列 $A$ が可逆 $\Leftrightarrow$ $A$ の簡約階段形が $I$ $\Leftrightarrow$ $A$ は基本行列の積．このとき $(A\mid I)$ を掃き出すと $(I\mid A^{-1})$ を得る．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 解をもつ $\Leftrightarrow$ $b$ が $A$ の列の一次結合 $\Leftrightarrow$ 列空間が変わらない．(2) $A(x-x_0)=0$ と次元定理．(3) 可逆ならば階数 $n$ で，$n$ 個の主成分をもつ $n$ 次正方の簡約階段形は $I$．$EA=I$ ならば $A=E^{-1}$ は基本行列の積で，$E(A\mid I)=(I\mid E)$, $E=A^{-1}$．
+\end{proof}
+
+\begin{example}
+$\begin{cases}x+2y+z=4\\2x+4y+3z=9\\x+2y+2z=5\end{cases}$ の拡大係数行列を掃き出すと $\begin{pmatrix}1&2&0&3\\0&0&1&1\\0&0&0&0\end{pmatrix}$ で，解は $(x,y,z)=(3,0,1)+t(-2,1,0)$（$t\in\K$）．$\rank A=2$, $\dim\ker A=1$．
+\end{example}
+
+\subsection{双対空間}
+
+\begin{definition}[双対空間・双対基底・転置]
+$V^*\defeq\Hom(V,\K)$ を\textbf{双対空間}，その元を\textbf{線形形式}という．$V$ の基底 $(v_1,\dots,v_n)$ に対し
+\[
+\varphi_j(v_k)=\delta_{jk}\qquad(j,k=1,\dots,n)
+\]
+で定まる $(\varphi_1,\dots,\varphi_n)$ を\textbf{双対基底}という．$T\in\Hom(V,W)$ の\textbf{転置} $T^{\mathsf T}\in\Hom(W^*,V^*)$ を $T^{\mathsf T}\psi\defeq\psi\circ T$ で定める．部分空間 $U\subset V$ の\textbf{零化空間}を $U^0\defeq\{\varphi\in V^*\st\varphi|_U=0\}$ と定める．
+\end{definition}
+
+\begin{proposition}[双対空間の基本性質]\label{prop:02-dual}
+\begin{enumerate}
+\item 双対基底は $V^*$ の基底であり，$\dim V^*=\dim V$．$\varphi\in V^*$ は $\varphi=\sum_j\varphi(v_j)\varphi_j$ と展開される．
+\item $\iota\colon V\to V^{**}$, $\iota(v)(\varphi)\defeq\varphi(v)$ は基底によらない同型写像である．
+\item $T$ の表現行列が $A$ ならば，双対基底に関する $T^{\mathsf T}$ の表現行列は転置行列 $A^{\mathsf T}$ である．
+\item $\dim U^0=\dim V-\dim U$，$\ker T^{\mathsf T}=(\im T)^0$，$\rank T^{\mathsf T}=\rank T$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\sum_j\varphi(v_j)\varphi_j$ と $\varphi$ は各 $v_k$ で一致する．一次独立性は $\sum a_j\varphi_j=0$ を $v_k$ で評価して $a_k=0$．
+(2) $\iota(v)=0$ ならば $v=\sum a_kv_k$ について $a_k=\varphi_k(v)=0$．単射で次元が等しいので同型．
+(3) $(T^{\mathsf T}\psi_i)(v_j)=\psi_i(Tv_j)=a_{ij}$ から $T^{\mathsf T}\psi_i=\sum_ja_{ij}\varphi_j$．
+(4) $U$ の基底を $V$ の基底 $v_1,\dots,v_n$ に延長すると，$U^0$ は $\varphi_{k+1},\dots,\varphi_n$ で張られる．$T^{\mathsf T}\psi=0\Leftrightarrow\psi\circ T=0\Leftrightarrow\psi|_{\im T}=0$．よって $\rank T^{\mathsf T}=\dim W-\dim(\im T)^0=\rank T$．
+\end{proof}
+
+\begin{remark}
+同型 $V\cong V^*$ は基底の選択に依存するが，$V\cong V^{**}$ は依存しない（\emph{自然な}同型；ch06 の自然変換の例）．無限次元では $\iota$ は単射だが全射とは限らない（ch09 の反射性）．
+\end{remark}
+
+\subsection*{\S\ref{sec:02-2} の演習}
+
+\begin{exercise}\label{ex:02-s2-rank}
+$\rank(AB)\le\min\{\rank A,\rank B\}$ と，$\rank A+\rank B-n\le\rank(AB)$（$A\in M_{m,n}$, $B\in M_{n,p}$；Sylvester の階数不等式）を示せ．
+\end{exercise}
+\begin{solution}
+$\im AB\subset\im A$ と $\dim A(\im B)\le\dim\im B$．後者：$A|_{\im B}$ に次元定理を適用し $\dim\ker(A|_{\im B})\le\dim\ker A=n-\rank A$．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s2-lagrange}
+相異なる $c_0,\dots,c_n\in\K$ について $\K[x]_{\le n}\to\K^{n+1}$, $p\mapsto(p(c_0),\dots,p(c_n))$ が同型であることを示し，Lagrange の補間多項式を構成せよ．
+\end{exercise}
+\begin{solution}
+核の元は $n+1$ 個の根をもつ $n$ 次以下の多項式で $0$（補題~\ref{lem:02-roots}）．次元が等しいので同型．$\ell_j(x)=\prod_{k\ne j}\frac{x-c_k}{c_j-c_k}$ が $e_j$ の逆像．
+\end{solution}

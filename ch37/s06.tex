@@ -1,0 +1,45 @@
+\section{断熱不変量}\label{sec:37-6}
+
+外部パラメータ $\lambda$ がゆっくり変化する 1 自由度の系 $H(q,p,\lambda)$，$\lambda=\lambda(\varepsilon t)$ を考える．凍結した各 $\lambda$ について作用角変数 $(\theta,I)$ が存在するとき，作用変数 $I$ は長い時間 $t\sim1/\varepsilon$ にわたってほとんど変化しない（\textbf{断熱不変量}）．
+
+\begin{lemma}[作用角変数での方程式]\label{lem:37-adiabatic-form}
+凍結した $\lambda$ ごとの作用角変数への変換が，第 2 種の生成関数 $S(q,I,\lambda)$（$p=\partial_qS$, $\theta=\partial_IS$）で与えられ，$\lambda$ について滑らかとする．$\tau\defeq\varepsilon t$ とすると，運動方程式は
+\[
+\dot\theta=\nu(I,\lambda)+\varepsilon\lambda'(\tau)a(\theta,I,\lambda),\qquad\dot I=\varepsilon\lambda'(\tau)b(\theta,I,\lambda),\qquad[b]=0
+\]
+の形になる．ここで $\nu=\partial_Ih$，$h(I,\lambda)$ は凍結した Hamiltonian，$a=\partial_IW$, $b=-\partial_\theta W$，$W\defeq\partial_\lambda S$（$(\theta,I)$ の関数とみなす）．
+\end{lemma}
+\begin{proof}
+時間に依存する生成関数による変換の公式（ch35 定理~\ref{thm:35-time-generating}）から，新しい Hamiltonian は $K=h(I,\lambda)+\partial_tS=h(I,\lambda)+\varepsilon\lambda'(\tau)W$．$S$ は多価で，$q$ が 1 周すると $2\pi I$ だけ増えるが，この増分は $\lambda$ によらないので $W=\partial_\lambda S$ は一価で，$\theta$ について $2\pi$ 周期的である．$b=-\partial_\theta W$ は周期関数の微分なので $[b]=0$．
+\end{proof}
+
+\begin{theorem}[作用の断熱不変性]\label{thm:37-adiabatic}
+$\nu,a,b,\lambda'$ とその 1 階導関数が，$I$ のコンパクト区間 $\mathcal I$ の近傍と $\tau\in[0,1]$ で有界で，$\nu\ge\nu_0>0$ とする．$I(0)$ が $\mathcal I$ の内部にあれば，$\varepsilon$ が十分小さいとき，$0\le t\le1/\varepsilon$ で
+\[
+|I(t)-I(0)|\le C\varepsilon
+\]
+（$C$ は $\varepsilon$ によらない）．
+\end{theorem}
+\begin{proof}
+$u(\theta,I,\lambda)\defeq\nu(I,\lambda)^{-1}\int_0^\theta b(\phi,I,\lambda)\,\dd\phi$ とおくと，$[b]=0$ から $u$ は $\theta$ について周期的で，$\nu\partial_\theta u=b$，$u$ とその導関数は有界．$J\defeq I-\varepsilon\lambda'(\tau)u(\theta,I,\lambda)$ とおくと
+\[
+\dot J=\varepsilon\lambda'b-\varepsilon\lambda'\partial_\theta u\,\dot\theta-\varepsilon\frac{\dd}{\dd t}\bigl(\lambda'\bigr)u-\varepsilon\lambda'\bigl(\partial_Iu\,\dot I+\partial_\lambda u\,\dot\lambda\bigr).
+\]
+$\partial_\theta u\,\dot\theta=\partial_\theta u(\nu+O(\varepsilon))=b+O(\varepsilon)$ で，$\frac{\dd}{\dd t}\lambda'=\varepsilon\lambda''$（$\lambda\in C^2$ と仮定する），$\dot I=O(\varepsilon)$, $\dot\lambda=\varepsilon\lambda'$ なので，$\dot J=O(\varepsilon^2)$ が，解が仮定の領域にとどまる限り一様に成り立つ．よって $|J(t)-J(0)|\le C\varepsilon^2t\le C\varepsilon$（$t\le1/\varepsilon$），$|I-J|\le C\varepsilon$ から $|I(t)-I(0)|\le C\varepsilon$．$\varepsilon$ が小さければ $I(t)$ は $\mathcal I$ の近傍にとどまるので，議論は $[0,1/\varepsilon]$ 全体で正当化される（連続性による議論）．
+\end{proof}
+
+\begin{example}
+調和振動子 $H=\frac{p^2}{2m}+\frac12m\nu(\varepsilon t)^2q^2$ では $I=E/\nu$ が断熱不変量である：振動数をゆっくり 2 倍にするとエネルギーも（$O(\varepsilon)$ の誤差で）2 倍になる．これは Planck の量子仮説 $E=n\hbar\nu$ が断熱変化で整合的であるという Ehrenfest の断熱原理の古典的な根拠であり，量子力学の断熱定理（ch56）の古典的類似である．
+\end{example}
+
+\begin{theorem}[Nekhoroshev]\label{thm:37-nekhoroshev}
+\RLabel{引用}\cite{C07}．$h$ が実解析的で\textbf{急峻}（例えば凸）ならば，$H=h(I)+\varepsilon f(\theta,I)$ のすべての解について
+\[
+|I(t)-I(0)|\le C\varepsilon^b\qquad(|t|\le C^{-1}\exp(C^{-1}\varepsilon^{-a}))
+\]
+が成り立つ（$a,b>0$ は $n$ に依存）．
+\end{theorem}
+
+\begin{remark}[Arnold 拡散]
+$n=2$ では，エネルギー面（3 次元）の中で 2 次元の KAM トーラスが壁となり，作用変数は永久に $O(\sqrt\varepsilon)$ の範囲にとどまる．$n\ge3$ ではトーラスはエネルギー面を分けず，Arnold（1964）は特別な例で作用変数が $O(1)$ 変化する軌道（\textbf{Arnold 拡散}）を構成した．\textbf{【未解決】}一般の（generic な）近可積分系で Arnold 拡散が起こるかは，部分的な結果（Mather の予告，Cheng--Kaloshin--Zhang らの $n=3$ の結果など）を除いて未解決である．Nekhoroshev の定理は，拡散が起こるとしても指数的に遅いことを保証する．
+\end{remark}

@@ -1,0 +1,168 @@
+\section{行列式}\label{sec:02-3}
+
+行列式は，$n$ 個のベクトルの張る平行体の「符号付き体積」を代数的に定式化したものである．本節では，行列式を\emph{正規化された交代 $n$ 重線形形式}として定義し，成分による公式・乗法性・余因子展開をそこから導く．
+
+\subsection{置換と符号}
+
+\begin{definition}[置換群]
+$\{1,\dots,n\}$ から自身への全単射を $n$ 次の\textbf{置換}といい，その全体を $S_n$ と書く．$S_n$ は合成について群をなす（\textbf{対称群}，$|S_n|=n!$）．相異なる $k,l$ を入れ替え他を固定する置換を\textbf{互換}といい $(k\ l)$ と書く．
+\end{definition}
+
+\begin{definition}[符号]
+$\sigma\in S_n$ について
+\[
+\sgn\sigma\defeq\prod_{1\le i<j\le n}\frac{\sigma(j)-\sigma(i)}{j-i}
+\]
+と定める．分子は分母の因子 $j-i$（$i<j$）を符号を除いて並べ替えたものなので $\sgn\sigma\in\{+1,-1\}$ である．$\sgn\sigma=1$ のとき\textbf{偶置換}，$-1$ のとき\textbf{奇置換}という．
+\end{definition}
+
+\begin{lemma}[符号の性質]\label{lem:02-sign}
+(1) $\forall\sigma,\tau\in S_n\quad\sgn(\sigma\tau)=\sgn\sigma\cdot\sgn\tau$．
+(2) 互換の符号は $-1$．
+(3) 任意の置換は互換の積であり，$\sigma=\tau_1\cdots\tau_r$（$\tau_i$ は互換）ならば $\sgn\sigma=(-1)^r$．
+\end{lemma}
+\begin{proof}
+(1) $\sgn(\sigma\tau)=\prod_{i<j}\frac{\sigma\tau(j)-\sigma\tau(i)}{\tau(j)-\tau(i)}\cdot\prod_{i<j}\frac{\tau(j)-\tau(i)}{j-i}$．第 1 因子は，$\{i,j\}\mapsto\{\tau(i),\tau(j)\}$ が非順序対の全単射で，各因子 $\frac{\sigma(b)-\sigma(a)}{b-a}$ が $a,b$ の入れ替えで不変なので $\sgn\sigma$ に等しい．
+(2) $(k\ l)$（$k<l$）について，符号が変わる因子は $(k,l)$ と，$k<m<l$ に対する $(k,m),(m,l)$ の組で，後者は偶数個なので積は $-1$．
+(3) $n$ についての帰納法：$\sigma(n)\ne n$ ならば $(\sigma(n)\ n)\sigma$ は $n$ を固定し，$S_{n-1}$ の元として互換の積．(1)(2) から符号の公式．
+\end{proof}
+
+\subsection{交代多重線形形式}
+
+\begin{definition}[交代多重線形形式]\label{def:02-alternating}
+$\dim V=n$ とする．写像 $\omega\colon V^n\to\K$ が
+\begin{align*}
+&\text{(多重線形性：各変数について)}\\
+&\qquad\omega(\dots,au+bv,\dots)=a\,\omega(\dots,u,\dots)+b\,\omega(\dots,v,\dots),\\
+&\text{(交代性)}\quad v_k=v_l\ (k\ne l)\ \Rightarrow\ \omega(v_1,\dots,v_n)=0
+\end{align*}
+を満たすとき，\textbf{交代 $n$ 重線形形式}という．その全体を $\Lambda^n(V^*)$ と書く．
+\end{definition}
+
+\begin{lemma}\label{lem:02-alternating-basic}
+$\omega\in\Lambda^n(V^*)$ について
+\begin{enumerate}
+\item 二つの変数を入れ替えると符号が変わる：
+\[
+\omega(\dots,v,\dots,w,\dots)=-\omega(\dots,w,\dots,v,\dots).
+\]
+\item $\omega(v_{\sigma(1)},\dots,v_{\sigma(n)})=\sgn\sigma\cdot\omega(v_1,\dots,v_n)$．
+\item $v_1,\dots,v_n$ が一次従属ならば $\omega(v_1,\dots,v_n)=0$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $0=\omega(\dots,v+w,\dots,v+w,\dots)$ を展開すると，交代性から
+\[
+\omega(\dots,v,\dots,w,\dots)+\omega(\dots,w,\dots,v,\dots)=0.
+\]
+(2) 補題~\ref{lem:02-sign}(3) で $\sigma$ を互換の積に分け (1) を繰り返す．
+(3) 補題~\ref{lem:02-dependence} により $v_j=\sum_{k<j}c_kv_k$ で，代入して展開すると各項は二つの等しい変数をもつ．
+\end{proof}
+
+\begin{theorem}[行列式の存在と一意性]\label{thm:02-det}
+$\dim V=n$, $(e_1,\dots,e_n)$ を $V$ の基底とする．
+\[
+\exists!\,\omega\in\Lambda^n(V^*)\quad\omega(e_1,\dots,e_n)=1,
+\]
+であり，$v_j=\sum_ia_{ij}e_i$（$j=1,\dots,n$）について
+\[
+\omega(v_1,\dots,v_n)=\sum_{\sigma\in S_n}\sgn\sigma\ a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}.
+\]
+特に $\dim\Lambda^n(V^*)=1$．
+\end{theorem}
+\begin{proof}
+\emph{一意性と公式.} 多重線形性で展開すると
+\[
+\omega(v_1,\dots,v_n)=\sum_{i_1,\dots,i_n}a_{i_11}\cdots a_{i_nn}\,\omega(e_{i_1},\dots,e_{i_n}).
+\]
+添字に重複があれば交代性で $0$．重複がなければ $i_k=\sigma(k)$ となる $\sigma\in S_n$ があり，補題~\ref{lem:02-alternating-basic}(2) から $\omega(e_{\sigma(1)},\dots,e_{\sigma(n)})=\sgn\sigma$．
+\emph{存在.} 右辺の式で $\omega$ を定義する．多重線形性は明らか．$\omega(e_1,\dots,e_n)$ は $\sigma=\id$ の項のみで $1$．交代性：$v_k=v_l$（$k<l$）とし $\tau=(k\ l)$ とする．$\sigma\mapsto\sigma\tau$ は $S_n$ の全単射で $\sgn(\sigma\tau)=-\sgn\sigma$ であり，$a_{ik}=a_{il}$ から $\prod_ja_{\sigma\tau(j)j}=\prod_ja_{\sigma(j)j}$．よって偶置換の集合 $A_n$ 上の和と $A_n\tau$ 上の和が打ち消し合う．
+$\dim\Lambda^n(V^*)=1$：任意の $\omega'$ は一意性の議論により $\omega'=\omega'(e_1,\dots,e_n)\,\omega$．
+\end{proof}
+
+\begin{definition}[行列式]\label{def:02-det}
+$T\in\End(V)$ について，$0\ne\omega\in\Lambda^n(V^*)$ を一つとり
+\[
+\omega(Tv_1,\dots,Tv_n)=(\det T)\,\omega(v_1,\dots,v_n)\qquad(\forall v_1,\dots,v_n\in V)
+\]
+によって $\det T\in\K$ を定める．$(v_j)\mapsto\omega(Tv_1,\dots,Tv_n)$ も交代 $n$ 重線形なので $\omega$ の定数倍であり（$\dim\Lambda^n=1$），定数は $\omega$ によらない（$\omega$ をスカラー倍しても両辺が同じ倍になる）．正方行列 $A\in M_n(\K)$ の行列式 $\det A$ は $\K^n$ 上の作用素 $x\mapsto Ax$ の行列式であり，定理~\ref{thm:02-det} により
+\[
+\det A=\sum_{\sigma\in S_n}\sgn\sigma\prod_{j=1}^na_{\sigma(j)j}.
+\]
+$T$ の任意の基底に関する表現行列 $A$ について $\det T=\det A$ である（座標写像で移す）．
+\end{definition}
+
+\begin{example}
+$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$．$3$ 次では Sarrus の公式 $\det(a_{ij})=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}$．上三角行列の行列式は対角成分の積である（$a_{\sigma(j)j}\ne0$ がすべての $j$ で成り立つには $\sigma(j)\le j$，したがって $\sigma=\id$）．
+\end{example}
+
+\subsection{行列式の性質}
+
+\begin{theorem}[行列式の基本性質]\label{thm:02-det-props}
+$S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
+\begin{enumerate}
+\item（乗法性）$\det(ST)=\det S\cdot\det T$，$\det\id=1$．
+\item $T$ が可逆 $\Leftrightarrow$ $\det T\ne0$．このとき $\det T^{-1}=(\det T)^{-1}$．
+\item $\det A^{\mathsf T}=\det A$．したがって $\det$ は行についても交代多重線形である．
+\item（余因子展開）$A$ の第 $i$ 行・第 $j$ 列を除いた $(n-1)$ 次正方行列を $A_{ij}$ とすると，各 $j$ について
+\[
+\det A=\sum_{i=1}^n(-1)^{i+j}a_{ij}\det A_{ij}\qquad(\text{第 }j\text{ 列に関する展開}),
+\]
+各 $i$ について $\det A=\sum_j(-1)^{i+j}a_{ij}\det A_{ij}$（第 $i$ 行に関する展開）．
+\item（Cramer の公式）$A$ が可逆ならば $Ax=b$ の解は $x_j=\dfrac{\det A^{(j)}}{\det A}$（$A^{(j)}$ は $A$ の第 $j$ 列を $b$ で置き換えた行列）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\omega(STv_1,\dots)=\det S\,\omega(Tv_1,\dots)=\det S\det T\,\omega(v_1,\dots)$．
+(2) 可逆ならば (1) から $\det T\det T^{-1}=1$．可逆でなければ $\ker T\ne0$ の元 $v_1\ne0$ を基底 $(v_j)$ に延長すると $\omega(Tv_1,\dots)=0$ で，$\omega(v_1,\dots)\ne0$（補題~\ref{lem:02-alternating-basic} の逆：基底での値が $0$ ならば $\omega=0$）なので $\det T=0$．
+(3) 公式で $\sigma\mapsto\sigma^{-1}$ と置き換えると $\prod_ja_{\sigma(j)j}=\prod_ia_{i\sigma^{-1}(i)}$，$\sgn\sigma^{-1}=\sgn\sigma$．
+(4) 第 $j$ 列 $\sum_ia_{ij}e_i$ について線形性で展開すると $\det A=\sum_ia_{ij}\det B_i$（$B_i$ は第 $j$ 列を $e_i$ で置き換えた行列）．$B_i$ の第 $j$ 列を隣接列との入れ替え $j-1$ 回で第 1 列に，第 $i$ 行を隣接行との入れ替え $i-1$ 回で第 1 行に移すと（(3) により行の入れ替えでも符号が変わる），第 1 列が $e_1$ で右下が $A_{ij}$ の行列 $C$ を得て，$\det B_i=(-1)^{i+j}\det C$．$C$ の公式で $c_{\sigma(1)1}\ne0$ となるのは $\sigma(1)=1$ のときのみで，その和は $\det A_{ij}$．行に関する展開は (3) による．
+(5) $b=\sum_kx_ka_k$（$a_k$ は $A$ の列）を第 $j$ 列に代入すると，交代性により $k\ne j$ の項は消え $\det A^{(j)}=x_j\det A$．
+\end{proof}
+
+\begin{corollary}[行基本変形と行列式]\label{cor:02-det-row-ops}
+行の入れ替えで行列式は $-1$ 倍，行の $c$ 倍で $c$ 倍，ある行に他の行の倍数を加えても変わらない．したがって掃き出し法で上三角行列に変形すれば，行列式は対角成分の積に変形で生じた因子を掛けたものとして計算できる（計算量 $O(n^3)$；成分の公式は $n!$ 項の和である）．
+\end{corollary}
+\begin{proof}
+(3) による行についての交代多重線形性から．
+\end{proof}
+
+\begin{proposition}[余因子行列]\label{prop:02-adjugate}
+$\tilde a_{ji}\defeq(-1)^{i+j}\det A_{ij}$ を $(j,i)$ 成分とする行列 $\operatorname{adj}A$（\textbf{余因子行列}）について
+\[
+(\operatorname{adj}A)\,A=A\,(\operatorname{adj}A)=(\det A)\,I.
+\]
+特に $A$ が可逆ならば $A^{-1}=(\det A)^{-1}\operatorname{adj}A$．
+\end{proposition}
+\begin{proof}
+$((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ の第 $j$ 列を第 $k$ 列で置き換えた行列の第 $j$ 列に関する余因子展開なので，$k=j$ ならば $\det A$，$k\ne j$ ならば同じ列を二つもつので $0$．$A(\operatorname{adj}A)=(\det A)I$ は行に関する展開で同様．
+\end{proof}
+
+\begin{proposition}[ブロック三角行列と Vandermonde 行列式]\label{prop:02-det-examples}
+(1) $A\in M_k(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
+(2) $\displaystyle\det\bigl(x_i^{j-1}\bigr)_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)$．
+\end{proposition}
+\begin{proof}
+(1) 第 $j$ 列（$j\le k$）の第 $k+1$ 行以下は $0$ なので，公式で $0$ でない項は $\sigma(\{1,\dots,k\})=\{1,\dots,k\}$ を満たす $\sigma$ に限る．そのような $\sigma$ は $\{1,\dots,k\}$ と $\{k+1,\dots,n\}$ の置換の組 $(\sigma_1,\sigma_2)$ と対応し，$\sgn\sigma=\sgn\sigma_1\sgn\sigma_2$．和は $\det A\det D$ に分解する．
+(2) $n$ の帰納法．$j=n,\dots,2$ の順に「第 $j$ 列から第 $j-1$ 列の $x_1$ 倍を引く」と行列式は変わらず，第 1 行は $(1,0,\dots,0)$，第 $i$ 行（$i\ge2$）は $(1,\,x_i-x_1,\,(x_i-x_1)x_i,\dots,(x_i-x_1)x_i^{n-2})$ となる．第 1 行で展開し，各行から $x_i-x_1$ をくくり出すと，$\prod_{i\ge2}(x_i-x_1)$ と $x_2,\dots,x_n$ の Vandermonde 行列式の積になる．
+\end{proof}
+
+\begin{remark}[行列式の幾何的意味]
+$\R^n$ の $n$ 個のベクトル $a_1,\dots,a_n$ の張る平行体 $\{\sum t_ja_j\st0\le t_j\le1\}$ の体積は $|\det(a_1,\dots,a_n)|$ である．これは Lebesgue 測度の線形変換による変換則（ch08）として証明され，多変数の置換積分（ch03）の Jacobian の意味を与える．符号は向き（基底の順序の向き付け）を表す（ch18）．
+\end{remark}
+
+\subsection*{\S\ref{sec:02-3} の演習}
+
+\begin{exercise}\label{ex:02-s3-compute}
+$\det\begin{pmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{pmatrix}$ を求め，一般に $n$ 次の三重対角行列（対角 $2$，隣接 $1$）の行列式 $D_n$ が $D_n=2D_{n-1}-D_{n-2}$ を満たし $D_n=n+1$ となることを示せ．
+\end{exercise}
+\begin{solution}
+第 1 列で展開すると $D_n=2D_{n-1}-D_{n-2}$（第 2 項は第 1 行で再展開）．$D_1=2$, $D_2=3$ から $D_n=n+1$．$D_4=5$．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s3-rank-minor}
+$A\in M_{m,n}(\K)$ の階数は，$0$ でない小行列式（$k$ 行 $k$ 列を選んだ部分行列の行列式）の最大次数 $k$ に等しいことを示せ．
+\end{exercise}
+\begin{solution}
+$k$ 次の小行列式が $0$ でなければ対応する $k$ 列は一次独立で $\rank\ge k$．逆に $\rank=r$ ならば一次独立な $r$ 列を選び，その $m\times r$ 部分行列の行階数も $r$（系~\ref{cor:02-row-rank}）なので $r$ 行を選べて，得られる $r$ 次正方行列は可逆．
+\end{solution}

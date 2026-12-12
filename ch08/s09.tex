@@ -1,0 +1,48 @@
+\section{\texorpdfstring{$\R^n$}{Rn} の Lebesgue 積分の変数変換公式}\label{sec:08-9}
+
+\begin{lemma}[線形変換]\label{lem:08-linear}$T\in\GL(n,\R)$ と Lebesgue 可測集合 $E$ について $\lambda(T(E))=|\det T|\,\lambda(E)$．
+\end{lemma}
+\begin{proof}
+$m(E)\defeq\lambda(T(E))$ は平行移動不変な Borel 測度（$T(E+a)=T(E)+Ta$）なので定理~\ref{thm:08-lebesgue} により $m=c\lambda$．$c=\lambda(T([0,1]^n))$ で，$T([0,1]^n)$ は Jordan 可測なので命題~\ref{prop:08-riemann-lebesgue} と ch03 定理~\ref{thm:03-linear-cov} により $c=|\det T|$．Lebesgue 可測集合は Borel 集合と零集合の差なので，零集合が零集合に移ることと合わせて従う．
+\end{proof}
+
+\begin{lemma}\label{lem:08-null-image}$U\subset\R^n$ 開，$\Phi\colon U\to\R^n$ が $C^1$ 級ならば，$\Phi$ は零集合を零集合に移す．
+\end{lemma}
+\begin{proof}
+$U$ を可算個の閉立方体に分け，各立方体 $Q$ 上で $\norm{D\Phi}\le L$ とする．平均値不等式（ch03 定理~\ref{thm:03-mvi}）により，辺 $r$ の立方体 $Q'\subset Q$ の像は辺 $2L\sqrt nr$ の立方体に含まれる．$N\cap Q$ を総体積 $<\varepsilon$ の立方体で覆えば像は総体積 $<(2L\sqrt n)^n\varepsilon$ の立方体で覆われる．
+\end{proof}
+
+\begin{theorem}[$C^1$ 微分同相による変数変換]\label{thm:08-cov}$U,V\subset\R^n$ を開集合，$\Phi\colon U\to V$ を $C^1$ 微分同相とする．可測な $f\colon V\to[0,\infty]$ について
+\[
+\int_Vf(y)\,\dd y=\int_Uf(\Phi(x))\,|\det D\Phi(x)|\,\dd x,
+\]
+$f$ が可積分なとき（両辺の一方が絶対収束すれば他方も）同じ等式が成り立つ．
+\end{theorem}
+\begin{proof}
+$J(x)=|\det D\Phi(x)|$ とおく．
+\emph{(i) 閉立方体 $Q\subset U$ について $\lambda(\Phi(Q))\le\int_QJ\,\dd\lambda$.}
+$Q$ 上で $\norm{D\Phi(x)^{-1}}\le M$ とし，$\varepsilon>0$ に対し，$D\Phi$ の一様連続性により，$Q$ を辺 $\delta$ の小立方体 $Q_i$（中心 $x_i$）に分割して，$x\in Q_i$ で $\norm{D\Phi(x_i)^{-1}D\Phi(x)-I}\le M\norm{D\Phi(x)-D\Phi(x_i)}\le\varepsilon$ となるようにする．$\psi=D\Phi(x_i)^{-1}\circ\Phi$ について $x\mapsto\psi(x)-x$ の微分のノルムは $Q_i$ 上 $\le\varepsilon$ なので，平均値不等式により $x\in Q_i$ で
+$\norm{\psi(x)-\psi(x_i)}_\infty\le\norm{x-x_i}_\infty+\varepsilon\norm{x-x_i}_2\le\frac\delta2(1+\sqrt n\varepsilon)$．
+よって $\psi(Q_i)$ は辺 $\delta(1+\sqrt n\varepsilon)$ の立方体に含まれ，補題~\ref{lem:08-linear} により
+$\lambda(\Phi(Q_i))=J(x_i)\lambda(\psi(Q_i))\le(1+\sqrt n\varepsilon)^nJ(x_i)\lambda(Q_i)$．
+$i$ について和をとり（$\Phi(Q)\subset\bigcup\Phi(Q_i)$），$\delta\to0$ とすれば Riemann 和は $\int_QJ$ に収束する（$J$ は連続，命題~\ref{prop:08-riemann-lebesgue}）．最後に $\varepsilon\to0$．
+\emph{(ii) 可測集合 $E\subset U$ について $\lambda(\Phi(E))\le\int_EJ\,\dd\lambda$.}
+開集合 $W\subset U$ は境界のみを共有する可算個の閉二進立方体の和であり，境界の像は零集合（補題~\ref{lem:08-null-image}）なので，(i) から $\lambda(\Phi(W))\le\int_WJ$．$E$ が有界で $\bar E\subset U$ の場合，外正則性により $E\subset W_k$, $W_k$ 開, $\bar W_k$ コンパクト $\subset U$, $\lambda(W_k\setminus E)\to0$ ととれば，$J$ は $W_1$ 上有界なので $\int_{W_k}J\to\int_EJ$．一般の $E$ は可算個のこのような集合の互いに素な和．（$\Phi(E)$ の可測性：$\Phi$ は同相写像なので Borel 集合を Borel 集合に，補題~\ref{lem:08-null-image} により零集合を零集合に移す．）
+\emph{(iii)} (ii) は $f=\1_{\Phi(E)}$ についての $\int_Vf\le\int_U(f\circ\Phi)J$ であり，単関数近似と単調収束定理により可測な $f\ge0$ で成り立つ．これを $\Phi^{-1}$ と関数 $(f\circ\Phi)J$ に適用すると，連鎖律により $J(\Phi^{-1}(y))\,|\det D\Phi^{-1}(y)|=1$ なので
+$\int_U(f\circ\Phi)J\le\int_V f$．よって等号．可積分な場合は正部分・負部分（実部・虚部）に分ける．
+\end{proof}
+
+\begin{corollary}[Gauss 積分]\label{cor:08-gauss}$\int_\R e^{-x^2}\dd x=\sqrt\pi$．より一般に，正定値実対称行列 $A$ について $\int_{\R^n}e^{-\frac12x\cdot Ax}\dd x=(2\pi)^{n/2}(\det A)^{-1/2}$．
+\end{corollary}
+\begin{proof}
+Tonelli（定理~\ref{thm:08-fubini}）により $\bigl(\int e^{-x^2}\bigr)^2=\int_{\R^2}e^{-|x|^2}$．極座標 $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2$ の零集合の補集合への $C^1$ 微分同相（ch03 例~\ref{ex:03-polar}）なので，定理~\ref{thm:08-cov} と Tonelli で $\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta=\pi$．一般の場合は $A=O^{\mathsf T}DO$（ch02 定理~\ref{thm:02-spectral}）と線形変数変換 $x=O^{\mathsf T}D^{-1/2}y$ で 1 次元の積の場合に帰着する．
+\end{proof}
+
+\subsection*{\S\ref{sec:08-9} の演習}
+
+\begin{exercise}\label{ex:08-s9-ball}
+$\R^n$ の単位球の体積 $\omega_n$ が $\omega_n=\pi^{n/2}/\Gamma(\frac n2+1)$ であることを，$\int_{\R^n}e^{-|x|^2}\dd x=\pi^{n/2}$ と，$\lambda(\{|x|<r\})=\omega_nr^n$（補題~\ref{lem:08-linear}）を用いて示せ．ここで $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\dd t$．
+\end{exercise}
+\begin{solution}
+Tonelli で $\int e^{-|x|^2}\dd x=\int_{\R^n}\int_0^\infty\1_{\{t>|x|^2\}}e^{-t}\dd t\,\dd x=\int_0^\infty e^{-t}\omega_nt^{n/2}\dd t=\omega_n\Gamma(\frac n2+1)$．系~\ref{cor:08-gauss} と比べる．
+\end{solution}

@@ -1,0 +1,50 @@
+\section{運動量写像の同変性と Lie 代数コホモロジー}\label{sec:36-2}
+
+\begin{definition}[Lie 代数の 2-コサイクル]
+交代双線形形式 $\sigma\colon\mathfrak g\times\mathfrak g\to\R$ が \textbf{2-コサイクル}であるとは
+\[
+\sigma([\xi,\eta],\zeta)+\sigma([\eta,\zeta],\xi)+\sigma([\zeta,\xi],\eta)=0
+\]
+を満たすことをいう．$\mu_0\in\mathfrak g^*$ により $\sigma(\xi,\eta)=\langle\mu_0,[\xi,\eta]\rangle$ と書けるものを \textbf{2-コバウンダリー}といい，商空間を $H^2(\mathfrak g;\R)$ と書く．
+\end{definition}
+
+\begin{theorem}[同変性の障害]\label{thm:36-cocycle}
+$M$ を連結とし，$J$ を運動量写像とする．
+\begin{enumerate}
+\item $\sigma(\xi,\eta)\defeq\{J^\xi,J^\eta\}-J^{[\xi,\eta]}$ は $M$ 上定数で，2-コサイクルである（\textbf{Souriau のコサイクル}）．
+\item $J$ を $J+\mu_0$（$\mu_0\in\mathfrak g^*$ 定数）に取り替えると $\sigma$ はコバウンダリー $-\langle\mu_0,[\xi,\eta]\rangle$ だけ変わる．したがって類 $[\sigma]\in H^2(\mathfrak g;\R)$ は作用のみで定まる．
+\item $J$ が同変ならば $\sigma=0$，すなわち $\{J^\xi,J^\eta\}=J^{[\xi,\eta]}$（\textbf{無限小同変性}）．$G$ が連結ならば逆も成り立つ．
+\item $[\sigma]=0$ であることと，同変な運動量写像（$G$ 連結のとき）が選べることは同値である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $X_{\{J^\xi,J^\eta\}}=-[X_{J^\xi},X_{J^\eta}]=-[\xi_M,\eta_M]=[\xi,\eta]_M=X_{J^{[\xi,\eta]}}$（ch35 定理~\ref{thm:35-poisson-lie}，補題~\ref{lem:36-generators}(1)）．よって $\dd\sigma(\xi,\eta)=0$ で，$M$ は連結なので定数．コサイクル条件：$\{J^{[\xi,\eta]},J^\zeta\}=\{\{J^\xi,J^\eta\}-\sigma(\xi,\eta),J^\zeta\}=\{\{J^\xi,J^\eta\},J^\zeta\}$（定数との括弧は $0$）なので
+\[
+\sigma([\xi,\eta],\zeta)=\{\{J^\xi,J^\eta\},J^\zeta\}-J^{[[\xi,\eta],\zeta]}.
+\]
+巡回和をとると，Poisson 括弧の Jacobi 恒等式と $\mathfrak g$ の Jacobi 恒等式により $0$．
+(2) $\{J^\xi+\langle\mu_0,\xi\rangle,J^\eta+\langle\mu_0,\eta\rangle\}=\{J^\xi,J^\eta\}$ と $J^{[\xi,\eta]}$ の変化 $\langle\mu_0,[\xi,\eta]\rangle$ から．
+(3) 同変ならば $J^\xi(\exp(t\eta)\cdot x)=\langle\operatorname{Ad}^*_{\exp t\eta}J(x),\xi\rangle=\langle J(x),\operatorname{Ad}_{\exp(-t\eta)}\xi\rangle$ を $t=0$ で微分して $\eta_M(J^\xi)=-\langle J,[\eta,\xi]\rangle=J^{[\xi,\eta]}$．左辺は $X_{J^\eta}(J^\xi)=\{J^\xi,J^\eta\}$．逆に無限小同変とし，$x$ を固定して $F(g)\defeq\operatorname{Ad}^*_{g^{-1}}J(g\cdot x)$ とおく．$y\defeq g\cdot x$, $\zeta\defeq\operatorname{Ad}_g\eta$ とすると $g\exp(t\eta)=\exp(t\zeta)g$ から $F(g\exp t\eta)=\operatorname{Ad}^*_{g^{-1}}K(t)$，$K(t)\defeq\operatorname{Ad}^*_{\exp(-t\zeta)}J(\exp(t\zeta)\cdot y)$．
+\begin{align*}
+\frac{\dd}{\dd t}\Big|_{t=0}\langle K(t),\xi\rangle&=\frac{\dd}{\dd t}\Big|_{t=0}\bigl\langle J(\exp(t\zeta)\cdot y),\operatorname{Ad}_{\exp t\zeta}\xi\bigr\rangle\\
+&=\zeta_M(J^\xi)(y)+J^{[\zeta,\xi]}(y)=\{J^\xi,J^\zeta\}(y)-J^{[\xi,\zeta]}(y)=0 .
+\end{align*}
+よって $F$ の微分は至る所 $0$ で，$G$ は連結なので $F(g)=F(e)=J(x)$．
+(4) $\sigma=-\langle\mu_0,[\cdot,\cdot]\rangle$ ならば，(2) で $J+\mu_0$ に取り替えると $\sigma=0$ になり，(3) から同変．逆は (3)．
+\end{proof}
+
+\begin{theorem}[コンパクト群と同変化]\label{thm:36-compact-equivariant}
+$G$ がコンパクトならば，任意の運動量写像 $J$ から同変な運動量写像
+\[
+\tilde J(x)\defeq\int_G\operatorname{Ad}^*_{g^{-1}}J(g\cdot x)\,\dd g
+\]
+（$\dd g$ は正規化された Haar 測度，ch22 定理~\ref{thm:22-haar}）が得られる．
+\end{theorem}
+\begin{proof}
+\emph{運動量写像であること.} $J_g(x)\defeq\operatorname{Ad}^*_{g^{-1}}J(g\cdot x)$ について $J_g^\xi=J^{\operatorname{Ad}_g\xi}\circ\Phi_g$ で，$\dd J_g^\xi=\Phi_g^*\iota_{(\operatorname{Ad}_g\xi)_M}\omega=\iota_{\xi_M}\Phi_g^*\omega=\iota_{\xi_M}\omega$（補題~\ref{lem:36-generators}(2)：$(\operatorname{Ad}_g\xi)_M=(\Phi_g)_*\xi_M$）．積分は $g$ について滑らかな族の平均なので $\dd\tilde J^\xi=\iota_{\xi_M}\omega$．
+\emph{同変性.} $\tilde J(h\cdot x)=\int\operatorname{Ad}^*_{g^{-1}}J(gh\cdot x)\dd g=\operatorname{Ad}^*_h\int\operatorname{Ad}^*_{(gh)^{-1}}J(gh\cdot x)\dd g=\operatorname{Ad}^*_h\tilde J(x)$（Haar 測度の右不変性）．
+\end{proof}
+
+\begin{remark}
+$\mathfrak g$ が半単純ならば Whitehead の補題により $H^1(\mathfrak g;\R)=H^2(\mathfrak g;\R)=0$（\RLabel{引用}\cite{C03}）であり，運動量写像は一意に存在して同変である．$\mathfrak g$ が可換ならば任意の交代形式がコサイクルで，コバウンダリーは $0$ のみなので $H^2(\mathfrak g)=\Lambda^2\mathfrak g^*$．
+\end{remark}

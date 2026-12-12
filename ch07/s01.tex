@@ -1,0 +1,146 @@
+\section{群・群作用・商群}\label{sec:07-1}
+
+\subsection{群と部分群}
+
+\begin{definition}[群]\label{def:07-group}
+集合 $G$ と演算 $G\times G\to G$, $(g,h)\mapsto gh$ の組が\textbf{群}であるとは
+\[
+(gh)k=g(hk),\qquad\exists e\ \forall g\ \ eg=ge=g,\qquad\forall g\ \exists g^{-1}\ \ gg^{-1}=g^{-1}g=e
+\]
+が成り立つことをいう．$gh=hg$ が常に成り立つとき\textbf{可換群}（アーベル群）という．写像 $\phi\colon G\to H$ が $\phi(gh)=\phi(g)\phi(h)$ を満たすとき\textbf{準同型}といい，$\ker\phi=\phi^{-1}(e)$ を\textbf{核}という．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}という．
+\end{definition}
+
+\begin{example}\label{ex:07-groups}
+$\GL(n,\K)$，$\SL(n,\K)=\ker\det$（正規），$\Or(n)=\{A\mid A^{\mathsf T}A=I\}$，$\SO(n)$，$\U(n)$，$\SU(n)$．Lorentz 群 $\Or(1,n-1)=\{\Lambda\mid\Lambda^{\mathsf T}\eta\Lambda=\eta\}$（$\eta=\mathrm{diag}(-1,1,\dots,1)$，記法 \S7.1）．対称群 $\mathfrak S_n$（$\{1,\dots,n\}$ の置換全体），巡回群 $\Z/n\Z$．$\U(1)=\{e^{\ii\theta}\}$ の $\C^n$ への作用 $z\mapsto e^{\ii\theta}z$ は単位球面 $S^{2n-1}$ 上で自由であり，軌道空間は複素射影空間 $\C P^{n-1}$ である（量子力学の純粋状態の空間，ch54）．
+\end{example}
+
+\begin{theorem}[Lagrange]\label{thm:07-lagrange}
+$H$ を有限群 $G$ の部分群とすると，左剰余類 $gH$ は $G$ を分割し，各剰余類は $|H|$ 個の元をもつ．したがって
+\[
+|G|=[G:H]\,|H|\qquad([G:H]\defeq|G/H|),
+\]
+特に $|H|$ は $|G|$ を割り切り，元 $g$ の位数（$g^k=e$ となる最小の $k\ge1$）も $|G|$ を割り切る．
+\end{theorem}
+\begin{proof}
+$g\sim g'\defiff g^{-1}g'\in H$ は同値関係（部分群の公理）で，同値類が $gH$．$h\mapsto gh$ は $H\to gH$ の全単射．元の位数は $\{e,g,\dots,g^{k-1}\}$ という部分群の位数．
+\end{proof}
+
+\subsection{群作用}
+
+\begin{definition}[群作用]\label{def:07-action}
+$G$ の集合 $X$ への（左）\textbf{作用}とは写像 $G\times X\to X$, $(g,x)\mapsto g\cdot x$ で
+\[
+e\cdot x=x,\qquad g\cdot(h\cdot x)=(gh)\cdot x
+\]
+を満たすものをいう（同値に，準同型 $G\to\mathrm{Bij}(X)$）．$x$ の\textbf{軌道} $G\cdot x=\{g\cdot x\st g\in G\}$，\textbf{固定部分群} $G_x=\{g\st g\cdot x=x\}$．作用が\textbf{推移的}とは軌道が一つであること，\textbf{自由}とはすべての $G_x$ が自明であることをいう．
+\end{definition}
+
+\begin{proposition}[軌道・固定部分群]\label{prop:07-orbit-stabilizer}(1) 軌道は $X$ を分割する．(2) $gG_x\mapsto g\cdot x$ は剰余類の集合 $G/G_x$ から軌道 $G\cdot x$ への全単射である．特に $G$ が有限ならば $|G|=|G\cdot x|\,|G_x|$．(3) $G_{g\cdot x}=gG_xg^{-1}$．
+\end{proposition}
+\begin{proof}
+(1) $x\sim y\Leftrightarrow\exists g$, $y=g\cdot x$ は同値関係（単位元・逆元・積による）．(2) $g\cdot x=h\cdot x\Leftrightarrow h^{-1}g\in G_x\Leftrightarrow gG_x=hG_x$．定理~\ref{thm:07-lagrange}．(3) $k\cdot(g\cdot x)=g\cdot x\Leftrightarrow g^{-1}kg\in G_x$．
+\end{proof}
+
+\begin{corollary}[類等式・Burnside の補題]\label{cor:07-class-equation}
+有限群 $G$ が有限集合 $X$ に作用するとき，軌道の代表 $x_1,\dots,x_r$ について
+\[
+|X|=\sum_{i=1}^r[G:G_{x_i}],\qquad r=\frac1{|G|}\sum_{g\in G}|X^g|\quad(X^g=\{x\st g\cdot x=x\}).
+\]
+特に共役作用 $g\cdot x=gxg^{-1}$ について $|G|=|Z(G)|+\sum_{i}[G:C(x_i)]$（$Z(G)$ は中心，和は 2 元以上の共役類の代表）．
+\end{corollary}
+\begin{proof}
+第 1 式は (1)(2)．第 2 式：$\sum_g|X^g|=|\{(g,x)\st g\cdot x=x\}|=\sum_x|G_x|=\sum_x|G|/|G\cdot x|=|G|\,r$（各軌道 $O$ について $\sum_{x\in O}1/|O|=1$）．共役作用で固定部分群は中心化群 $C(x)$，一点軌道は中心の元．
+\end{proof}
+
+\begin{corollary}\label{cor:07-p-group}
+$|G|=p^n$（$p$ 素数，$n\ge1$）ならば $Z(G)\ne\{e\}$．
+\end{corollary}
+\begin{proof}
+類等式で $[G:C(x_i)]>1$ は $p$ の倍数なので $|Z(G)|$ も $p$ の倍数で，$e\in Z(G)$ から $|Z(G)|\ge p$．
+\end{proof}
+
+\subsection{正規部分群と準同型定理}
+
+\begin{definition}[正規部分群と商群]
+部分群 $N\subset G$ が\textbf{正規}であるとは，すべての $g$ で $gNg^{-1}=N$ となることをいう．このとき剰余類の集合 $G/N$ は $(gN)(hN)=ghN$ で群になる（\textbf{商群}；well-defined 性は $g'=gn$, $h'=hm$ について $g'h'=gh(h^{-1}nh)m$ から）．
+\end{definition}
+
+\begin{theorem}[準同型定理]\label{thm:07-iso}準同型 $\phi\colon G\to H$ について，$\ker\phi$ は正規部分群で，$G/\ker\phi\to\phi(G)$, $g\ker\phi\mapsto\phi(g)$ は群の同型である．さらに，$N\subset\ker\phi$ を満たす正規部分群 $N$ について，$\phi$ は $\bar\phi\circ\pi$（$\pi\colon G\to G/N$）と一意に分解する（商群の普遍性）．
+\end{theorem}
+\begin{proof}
+$\phi(gkg^{-1})=\phi(g)\phi(g)^{-1}=e$ ($k\in\ker\phi$)．写像の well-defined 性と単射性は $\phi(g)=\phi(h)\Leftrightarrow g^{-1}h\in\ker\phi$ から．普遍性は $\bar\phi(gN)\defeq\phi(g)$ が $N\subset\ker\phi$ により well-defined であることから．
+\end{proof}
+
+\begin{theorem}[第 2・第 3 同型定理]\label{thm:07-iso23}
+(1) $H$ が部分群，$N$ が正規部分群ならば $HN$ は部分群，$H\cap N$ は $H$ の正規部分群で $H/(H\cap N)\cong HN/N$．
+(2) $N\subset M$ がともに $G$ の正規部分群ならば $M/N$ は $G/N$ の正規部分群で $(G/N)/(M/N)\cong G/M$．
+\end{theorem}
+\begin{proof}
+(1) $hnh'n'=hh'(h'^{-1}nh')n'$ から $HN$ は積で閉じ，逆元も同様．$H\to HN/N$, $h\mapsto hN$ は全射（$hnN=hN$）で核は $H\cap N$．定理~\ref{thm:07-iso}．
+(2) $G/N\to G/M$, $gN\mapsto gM$ は well-defined な全射準同型で核は $M/N$．定理~\ref{thm:07-iso}．
+\end{proof}
+
+\subsection{対称群と置換の符号}
+
+\begin{proposition}[置換の符号]\label{prop:07-sign}
+$\mathfrak S_n$ の任意の元は互換の積であり，準同型 $\operatorname{sgn}\colon\mathfrak S_n\to\{\pm1\}$ で互換を $-1$ に移すものがただ一つ存在する．その核 $\mathfrak A_n$（\textbf{交代群}）は指数 $2$ の正規部分群である（$n\ge2$）．
+\end{proposition}
+\begin{proof}
+ch02 \S\ref{sec:02-3} の符号（差積 $\prod_{i<j}(x_{\sigma(j)}-x_{\sigma(i)})/(x_j-x_i)$）がこの準同型を与え，互換の積の表示（巡回置換 $(a_1\cdots a_k)=(a_1a_k)\cdots(a_1a_2)$ と巡回置換分解）から一意性が従う．核は準同型の核なので正規で，全射なので指数 $2$．
+\end{proof}
+
+\begin{theorem}[Cayley]\label{thm:07-cayley}
+任意の群 $G$ は $\mathrm{Bij}(G)$ の部分群に同型である．特に位数 $n$ の群は $\mathfrak S_n$ の部分群に同型である．
+\end{theorem}
+\begin{proof}
+左移動 $\lambda\colon G\to\mathrm{Bij}(G)$, $\lambda_g(x)=gx$ は準同型で，$\lambda_g=\mathrm{id}\Rightarrow g=\lambda_g(e)=e$ なので単射．定理~\ref{thm:07-iso}．
+\end{proof}
+
+\subsection{直積と半直積}
+
+\begin{definition}[半直積]\label{def:07-semidirect}
+群 $N,H$ と準同型 $\alpha\colon H\to\mathrm{Aut}(N)$ について，$N\times H$ に積
+\[
+(n,h)(n',h')\defeq(n\,\alpha_h(n'),\ hh')
+\]
+を入れた群を\textbf{半直積} $N\rtimes_\alpha H$ という．$\alpha$ が自明なら直積 $N\times H$．
+\end{definition}
+
+\begin{example}\label{ex:07-semidirect}
+(1) Euclid 群 $\mathrm E(n)=\R^n\rtimes\Or(n)$：$(a,A)$ は $x\mapsto Ax+a$ を表し，$(a,A)(b,B)=(a+Ab,AB)$．(2) Poincaré 群 $\R^{1,3}\rtimes\Or(1,3)$（ch39, ch61）．(3) Galilei 群（ch33）．いずれも「並進」が正規部分群をなす．
+\end{example}
+
+\begin{proposition}
+$N\rtimes_\alpha H$ は群で，$N\times\{e\}$ は正規部分群，$\{e\}\times H$ は部分群，$(N\rtimes H)/N\cong H$ である．
+\end{proposition}
+\begin{proof}
+結合律：
+\begin{align*}
+((n,h)(n',h'))(n'',h'')&=(n\alpha_h(n')\alpha_{hh'}(n''),\ hh'h''),\\
+(n,h)((n',h')(n'',h''))&=(n\alpha_h(n'\alpha_{h'}(n'')),\ hh'h'')
+\end{align*}
+は $\alpha_h$ が準同型で $\alpha_{hh'}=\alpha_h\alpha_{h'}$ なので一致．単位元 $(e,e)$，逆元 $(\alpha_{h^{-1}}(n^{-1}),h^{-1})$．$(n,h)\mapsto h$ は全射準同型で核が $N\times\{e\}$．
+\end{proof}
+
+\subsection*{\S\ref{sec:07-1} の演習}
+
+\begin{exercise}\label{ex:07-s1-tetra}
+正四面体の回転対称群の位数が $12$ であることを，頂点への作用に命題~\ref{prop:07-orbit-stabilizer} を適用して示せ．
+\end{exercise}
+\begin{solution}
+作用は 4 頂点に推移的で，一つの頂点の固定部分群はその頂点と対面の中心を通る軸の回りの $0,2\pi/3,4\pi/3$ 回転で位数 $3$．よって $4\times3=12$．
+\end{solution}
+
+\begin{exercise}\label{ex:07-s1-necklace}
+3 色のビーズ 4 個からなる首飾り（回転で重なるものを同一視）の個数を Burnside の補題で求めよ．
+\end{exercise}
+\begin{solution}
+$\Z/4$ の作用で $|X^g|=81,3,9,3$．$(81+3+9+3)/4=24$．
+\end{solution}
+
+\begin{exercise}\label{ex:07-s1-p2}
+位数 $p^2$ の群は可換であることを示せ．
+\end{exercise}
+\begin{solution}
+系~\ref{cor:07-p-group} より $|Z|\in\{p,p^2\}$．$|Z|=p$ ならば $G/Z$ は位数 $p$ で巡回群，$gZ$ が生成するとき $G$ の元は $g^kz$ の形でこれらは可換，$G=Z$ となり矛盾．
+\end{solution}

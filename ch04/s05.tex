@@ -1,0 +1,169 @@
+\section{Cauchy の積分公式とその帰結}\label{sec:04-5}
+
+\subsection{Cauchy の積分公式}
+
+\begin{theorem}[Cauchy の積分公式]\label{thm:04-cauchy-formula}
+$f$ が開集合 $U$ 上正則で，閉円板 $\bar D(a,r)\subset U$ ならば
+\[
+\forall z\in D(a,r)\quad f(z)=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{w-z}\,\dd w .
+\]
+\end{theorem}
+\begin{proof}
+$\bar D(a,r)\subset D(a,r')\subset U$ となる $r'>r$ をとる（$\bar D(a,r)$ と $\C\setminus U$ の距離は正，ch03 命題~\ref{prop:03-distance}）．
+\[
+g(w)=\begin{cases}\dfrac{f(w)-f(z)}{w-z}&(w\ne z),\\f'(z)&(w=z)\end{cases}
+\]
+は $D(a,r')$ 上連続で $z$ 以外で正則なので，定理~\ref{thm:04-cauchy-convex} により $\int_{C_r(a)}g=0$．したがって $\int_{C_r(a)}\frac{f(w)}{w-z}\dd w=f(z)\int_{C_r(a)}\frac{\dd w}{w-z}=2\pi\ii f(z)$（補題~\ref{lem:04-winding}(3)）．
+\end{proof}
+
+\begin{theorem}[正則関数の解析性]\label{thm:04-analytic}
+$f$ が開集合 $U$ 上正則で $\bar D(a,r)\subset U$ ならば，
+\[
+f(z)=\sum_{n=0}^\infty c_n(z-a)^n\quad(|z-a|<r),\qquad c_n=\frac{f^{(n)}(a)}{n!}=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-a)^{n+1}}\,\dd w .
+\]
+したがって
+\begin{enumerate}
+\item 正則関数は解析的で，無限回複素微分可能であり，導関数もすべて正則である．
+\item $a$ での Taylor 級数の収束半径は $\operatorname{dist}(a,\C\setminus U)$ 以上である．
+\item（Cauchy の評価）$|f|\le M$ が $C_r(a)$ 上で成り立てば $|f^{(n)}(a)|\le\dfrac{n!\,M}{r^n}$．
+\item（導関数の積分公式）$|z-a|<r$ について $f^{(n)}(z)=\dfrac{n!}{2\pi\ii}\displaystyle\int_{C_r(a)}\frac{f(w)}{(w-z)^{n+1}}\,\dd w$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$|z-a|<r=|w-a|$ では
+\[
+\frac1{w-z}=\frac1{(w-a)-(z-a)}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}},
+\]
+右辺は $w\in C_r(a)$ について一様収束する（M 判定法，比 $|z-a|/r<1$）．Cauchy の積分公式に代入し項別に積分する（命題~\ref{prop:04-contour-basic}(4)）．$c_n=f^{(n)}(a)/n!$ は定理~\ref{thm:04-power-series}(3)．(2) は $r<\operatorname{dist}(a,\C\setminus U)$ が任意だから．(3) ML 不等式で $|c_n|\le\frac1{2\pi}2\pi r\cdot M/r^{n+1}$．(4) 積分公式を $z$ について微分し，定理~\ref{thm:04-power-series} の項別微分（あるいは差分商の一様収束）を用いる．
+\end{proof}
+
+\begin{corollary}\label{cor:04-real-imag-smooth}
+正則関数の実部と虚部は $C^\infty$ 級である．
+\end{corollary}
+
+\subsection{Liouville の定理と代数学の基本定理}
+
+\begin{theorem}[Liouville]\label{thm:04-liouville}
+有界な整関数は定数である．
+\end{theorem}
+\begin{proof}
+$|f|\le M$ ならば Cauchy の評価で $|f'(a)|\le M/r$．$r\to\infty$ として $f'\equiv0$，命題~\ref{prop:04-holo-basic}(1) により定数．
+\end{proof}
+
+\begin{corollary}[代数学の基本定理（第二証明）]\label{cor:04-fta}
+定数でない複素多項式は根をもつ．
+\end{corollary}
+\begin{proof}
+根がなければ $1/p$ は整関数で，$|p(z)|\to\infty$（$|z|\to\infty$；ch02 定理~\ref{thm:02-fta} の証明 (i)）より有界．Liouville により定数となり矛盾．
+\end{proof}
+
+\begin{corollary}\label{cor:04-poly-growth}
+整関数 $f$ が $|f(z)|\le C(1+|z|)^n$ を満たせば，$f$ は次数 $\le n$ の多項式である．
+\end{corollary}
+\begin{proof}
+Cauchy の評価で $k>n$ について $|f^{(k)}(0)|\le k!C(1+r)^n/r^k\to0$（$r\to\infty$）．冪級数は $n$ 次で終わる．
+\end{proof}
+
+\subsection{一致の定理}
+
+\begin{definition}[零点の位数]
+$f$ が $a$ の近傍で正則で $f(a)=0$，$f\not\equiv0$（$a$ の近傍で）のとき，$f^{(m)}(a)\ne0$ となる最小の $m\ge1$ を零点 $a$ の\textbf{位数}という．このとき $f(z)=(z-a)^mg(z)$, $g$ は $a$ の近傍で正則で $g(a)\ne0$．
+\end{definition}
+
+\begin{theorem}[一致の定理]\label{thm:04-identity}
+$U$ を領域，$f\in\mathcal O(U)$ とする．次は同値である．
+\begin{enumerate}
+\item[(a)] $f\equiv0$．
+\item[(b)] ある $a\in U$ で $f^{(n)}(a)=0$（すべての $n\ge0$）．
+\item[(c)] $f$ の零点の集合 $Z(f)$ が $U$ 内に集積点をもつ．
+\end{enumerate}
+特に，二つの正則関数が $U$ の空でない開集合上（あるいは $U$ 内に集積点をもつ集合上）で一致すれば，$U$ 全体で一致する．また $f\not\equiv0$ ならば零点は孤立し，各コンパクト集合内に有限個しかない．
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(c) は自明．
+(c)$\Rightarrow$(b)：$Z(f)$ の集積点 $a\in U$ をとる．連続性から $f(a)=0$．$a$ で (b) が成り立たないとすると，$a$ は有限位数 $m$ の零点で $f=(z-a)^mg$, $g(a)\ne0$．$g$ の連続性から $a$ の近傍で $a$ 以外に零点がなく，集積点であることに反する．
+(b)$\Rightarrow$(a)：$A=\{a\in U\st\forall n\ f^{(n)}(a)=0\}$ とおく．$A$ は閉集合（各 $f^{(n)}$ の零点集合の共通部分）であり，開集合でもある（$a\in A$ ならば冪級数展開（定理~\ref{thm:04-analytic}）により $a$ の近傍で $f\equiv0$）．$A\ne\emptyset$ で $U$ は連結なので $A=U$．
+最後の主張：零点が非孤立ならば (c)．コンパクト集合内に無限個あれば集積点をもつ（Bolzano--Weierstrass）．
+\end{proof}
+
+\begin{example}
+$\sin^2z+\cos^2z=1$ は $\R$ 上で成り立つので，一致の定理により $\C$ 上で成り立つ．一般に実解析的な恒等式は複素領域に延長される（\emph{恒等式の延長の原理}）．
+\end{example}
+
+\subsection{最大値原理}
+
+\begin{proposition}[平均値の性質]\label{prop:04-mean-value}
+$f$ が $\bar D(a,r)$ の近傍で正則ならば $f(a)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(a+re^{\ii t})\,\dd t$．
+\end{proposition}
+\begin{proof}
+Cauchy の積分公式で $z=a$，$w=a+re^{\ii t}$, $\dd w=\ii re^{\ii t}\dd t$．
+\end{proof}
+
+\begin{theorem}[最大値原理]\label{thm:04-maximum}
+$U$ を領域，$f\in\mathcal O(U)$ とする．
+\begin{enumerate}
+\item $|f|$ が $U$ の点で最大値をとれば $f$ は定数である．
+\item $U$ が有界で $f$ が $\bar U$ 上連続ならば $\max_{\bar U}|f|=\max_{\partial U}|f|$．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $|f(a)|=M=\sup_U|f|$ とし，$\bar D(a,r)\subset U$ とする．平均値の性質から
+\[
+M=|f(a)|\le\frac1{2\pi}\int_0^{2\pi}|f(a+re^{\ii t})|\,\dd t\le M
+\]
+で，連続関数 $M-|f(a+re^{\ii t})|\ge0$ の積分が $0$ なので，円周上で $|f|=M$（ch01 演習~\ref{ex:01-s6-zero}）．$r$ は任意なので $a$ の近傍で $|f|=M$，命題~\ref{prop:04-holo-basic}(2) により $a$ の近傍で定数，一致の定理で $U$ 全体で定数．
+(2) $\bar U$ はコンパクトなので $|f|$ は最大値をとる．それが内点ならば (1) により $f$ は（$\bar U$ のその連結成分で）定数で，境界でも同じ値．
+\end{proof}
+
+\begin{corollary}[最小値原理]
+領域 $U$ 上の正則関数 $f$ が零点をもたず，$|f|$ が $U$ の点で最小値をとれば $f$ は定数である．
+\end{corollary}
+\begin{proof}
+$1/f$ に最大値原理を適用する．
+\end{proof}
+
+\subsection{Morera の定理と正則関数列}
+
+\begin{theorem}[Morera・Weierstrass]\label{thm:04-morera}
+\begin{enumerate}
+\item（Morera）開集合 $U$ 上連続な $f$ が，$U$ に含まれる任意の閉三角形 $\Delta$ について $\int_{\partial\Delta}f\,\dd z=0$ を満たすならば，$f$ は正則である．
+\item（Weierstrass）$U$ 上の正則関数列 $f_n$ が $f$ に広義一様収束すれば，$f$ は正則で，各 $k$ について $f_n^{(k)}\to f^{(k)}$ も広義一様に成り立つ．
+\item 正則関数の級数 $\sum f_n$ が広義一様収束すれば，和は正則で項別微分できる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 各円板 $D\subset U$ 上で定理~\ref{thm:04-cauchy-convex} の証明の $F(z)=\int_{[z_0,z]}f$ が原始関数になる（仮定は Goursat の定理の結論そのもの）．$F$ は正則なので $F'=f$ も正則（定理~\ref{thm:04-analytic}(1)）．
+(2) 三角形上の積分は一様収束により極限と交換し $0$．(1) で $f$ は正則．導関数：$\bar D(a,2r)\subset U$ とすると，$|z-a|\le r$ について導関数の積分公式から
+\[
+|f_n^{(k)}(z)-f^{(k)}(z)|\le\frac{k!}{2\pi}\cdot2\pi(2r)\cdot\frac{\max_{C_{2r}(a)}|f_n-f|}{r^{k+1}}\to0
+\]
+で，$\bar D(a,r)$ 上一様．コンパクト集合はこのような円板の有限個で覆える．
+(3) 部分和に (2) を適用する．
+\end{proof}
+
+\begin{example}[Riemann のゼータ関数]
+$\zeta(s)=\sum_{n\ge1}n^{-s}$（$n^{-s}=e^{-s\log n}$）は $\Re s\ge\sigma_0>1$ で $|n^{-s}|=n^{-\Re s}\le n^{-\sigma_0}$ なので M 判定法で一様収束し，$\Re s>1$ で正則である．
+\end{example}
+
+\subsection*{\S\ref{sec:04-5} の演習}
+
+\begin{exercise}\label{ex:04-s5-integral}
+$\displaystyle\int_{C_2(0)}\frac{e^z}{(z-1)^3}\,\dd z$ を求めよ．
+\end{exercise}
+\begin{solution}
+導関数の積分公式で $n=2$：$\frac{2\pi\ii}{2!}(e^z)''|_{z=1}=\pi\ii e$．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s5-real-part}
+整関数 $f$ について $\Re f\le C$ ならば $f$ は定数であることを示せ．
+\end{exercise}
+\begin{solution}
+$g=e^f$ は $|g|=e^{\Re f}\le e^C$ で有界，Liouville で定数，$g'=f'g=0$ と $g\ne0$ から $f'=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:04-s5-zeros}
+$\mathbb D$ 上の正則関数 $f$ で $f(1/n)=\frac1{n+1}$（$n\ge2$）を満たすものをすべて求めよ．$f(1/n)=(-1)^n/n$ を満たすものは存在するか．
+\end{exercise}
+\begin{solution}
+$g(z)=\frac z{1+z}$ は $g(1/n)=\frac1{n+1}$ を満たすので，一致の定理により $f=g$．後者：$f(z)=z$ と $f(z)=-z$ の両方と $1/n$ の偶数・奇数の部分列上で一致することになり，$f(z)=z=-z$ で矛盾．存在しない．
+\end{solution}

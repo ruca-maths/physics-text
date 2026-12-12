@@ -1,0 +1,120 @@
+\section{アフィン接続と Levi-Civita 接続}\label{sec:25-2}
+
+\subsection{接続}
+
+\begin{definition}[ベクトル束の接続]\label{def:25-connection}
+ベクトル束 $E\to M$ の\textbf{接続}（共変微分）とは，$\R$-双線形写像
+\[
+\nabla\colon\mathfrak X(M)\times\Gamma(E)\to\Gamma(E),\qquad(X,s)\mapsto\nabla_Xs
+\]
+で，$f\in C^\infty(M)$ について
+\[
+\nabla_{fX}s=f\nabla_Xs,\qquad\nabla_X(fs)=(Xf)s+f\nabla_Xs
+\]
+を満たすものをいう．$E=TM$ の接続を\textbf{アフィン接続}という．
+\end{definition}
+
+\begin{lemma}[局所性]\label{lem:25-local}
+$(\nabla_Xs)(p)$ は $X_p$ と，$p$ の近傍での $s$ の値のみで決まる．したがって $\nabla$ は開集合への制限をもち，局所枠 $e_a$ について $\nabla_{\partial_i}e_b=\Gamma^a_{ib}e_a$ と書くと
+\[
+\nabla_Xs=X^i\bigl(\partial_is^a+\Gamma^a_{ib}s^b\bigr)e_a\qquad(s=s^ae_a).
+\]
+アフィン接続の場合 $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ の $\Gamma^k_{ij}$ を \textbf{Christoffel 記号}という．
+\end{lemma}
+\begin{proof}
+$s$ が $p$ の近傍 $W$ で $0$ ならば，$p$ の近傍で $1$，台が $W$ 内の $\chi$（ch17 系~\ref{cor:17-bump}）について $\chi s=0$ で，$0=\nabla_X(\chi s)(p)=(X\chi)(p)s(p)+\chi(p)\nabla_Xs(p)=\nabla_Xs(p)$．$X$ について $C^\infty$-線形なので $X_p$ のみに依存する（ch18 補題~\ref{lem:18-tensoriality} の議論）．局所表示は Leibniz 則から．
+\end{proof}
+
+\begin{definition}[捩率と誘導接続]\label{def:25-torsion}
+アフィン接続の\textbf{捩率}を
+\[
+T(X,Y)\defeq\nabla_XY-\nabla_YX-[X,Y]
+\]
+で定める．$T$ は $C^\infty$-双線形なので $(1,2)$ 型テンソル場で，$T^k{}_{ij}=\Gamma^k_{ij}-\Gamma^k_{ji}$．$T=0$ のとき\textbf{捩れがない}（対称）という．
+アフィン接続は $T^*M$ とテンソル束に一意に延長される：関数については $\nabla_Xf=Xf$，Leibniz 則 $\nabla_X(A\otimes B)=\nabla_XA\otimes B+A\otimes\nabla_XB$ と縮約との可換性を課すと，1 形式について $(\nabla_X\alpha)(Y)=X(\alpha(Y))-\alpha(\nabla_XY)$，$(0,2)$ テンソルについて
+\[
+(\nabla_Xh)(Y,Z)=X\bigl(h(Y,Z)\bigr)-h(\nabla_XY,Z)-h(Y,\nabla_XZ).
+\]
+$\nabla h(X;Y,Z)\defeq(\nabla_Xh)(Y,Z)$ は $X$ についても $C^\infty$-線形なのでテンソル場である（\textbf{共変微分}）．
+\end{definition}
+
+\subsection{Levi-Civita 接続}
+
+\begin{definition}
+擬 Riemann 多様体 $(M,g)$ のアフィン接続が\textbf{計量と両立する}とは $\nabla g=0$，すなわち
+\[
+X\bigl(g(Y,Z)\bigr)=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\qquad(\forall X,Y,Z)
+\]
+となることをいう．
+\end{definition}
+
+\begin{theorem}[擬 Riemann 幾何の基本定理]\label{thm:25-levi-civita}
+擬 Riemann 多様体 $(M,g)$ 上には，捩れがなく計量と両立するアフィン接続 $\nabla$（\textbf{Levi-Civita 接続}）がただ一つ存在する．それは \textbf{Koszul の公式}
+\begin{equation}\label{eq:25-koszul}
+\begin{aligned}
+2g(\nabla_XY,Z)={}&X\bigl(g(Y,Z)\bigr)+Y\bigl(g(Z,X)\bigr)-Z\bigl(g(X,Y)\bigr)\\
+&+g([X,Y],Z)-g([Y,Z],X)+g([Z,X],Y)
+\end{aligned}
+\end{equation}
+で特徴づけられ，Christoffel 記号は
+\begin{equation}\label{eq:25-christoffel}
+\Gamma^k_{ij}=\frac12g^{kl}\bigl(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\bigr)
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+\emph{一意性.} $\nabla$ が条件を満たすとする．両立性の式を $(X,Y,Z)$, $(Y,Z,X)$, $(Z,X,Y)$ について書き，第 1 式 $+$ 第 2 式 $-$ 第 3 式をつくると
+\begin{align*}
+Xg(Y,Z)+Yg(Z,X)-Zg(X,Y)&=g(\nabla_XY+\nabla_YX,Z)\\
+&\quad+g(\nabla_XZ-\nabla_ZX,Y)+g(\nabla_YZ-\nabla_ZY,X).
+\end{align*}
+捩れがないことから $\nabla_YX=\nabla_XY-[X,Y]$, $\nabla_XZ-\nabla_ZX=[X,Z]$, $\nabla_YZ-\nabla_ZY=[Y,Z]$ を代入すると \eqref{eq:25-koszul} を得る．$g$ の非退化性により $\nabla_XY$ は \eqref{eq:25-koszul} で決まる．
+\emph{存在.} \eqref{eq:25-koszul} の右辺を $K(X,Y,Z)$ とおく．$K$ は $Z$ について $C^\infty$-線形である：$K(X,Y,fZ)-fK(X,Y,Z)$ を計算すると，$X(fg(Y,Z))$ から $(Xf)g(Y,Z)$，$Y(g(fZ,X))$ から $(Yf)g(Z,X)$，$[X,Y]$ の項からは $0$，$-g([Y,fZ],X)$ から $-(Yf)g(Z,X)$，$g([fZ,X],Y)$ から $-(Xf)g(Z,Y)$ が出て，和は $0$．よって $Z\mapsto\frac12K(X,Y,Z)$ は 1 形式で，$\nabla_XY\defeq\bigl(\tfrac12K(X,Y,\cdot)\bigr)^\sharp$ と定める．同様の計算で $K(fX,Y,Z)=fK(X,Y,Z)$，$K(X,fY,Z)=fK(X,Y,Z)+2(Xf)g(Y,Z)$ が確かめられ，$\nabla$ はアフィン接続である．$K(X,Y,Z)-K(Y,X,Z)=2g([X,Y],Z)$ から捩れがなく，$K(X,Y,Z)+K(X,Z,Y)=2Xg(Y,Z)$ から計量と両立する．
+\emph{Christoffel 記号.} \eqref{eq:25-koszul} で $X=\partial_i$, $Y=\partial_j$, $Z=\partial_l$ とすると括弧は $0$ で，$2\Gamma^k_{ij}g_{kl}=\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}$．
+\end{proof}
+
+以下，擬 Riemann 多様体上の $\nabla$ は常に Levi-Civita 接続とする．
+
+\begin{example}\label{ex:25-polar}
+$\R^2$ の極座標 $g=dr^2+r^2d\theta^2$ について，\eqref{eq:25-christoffel} から $\Gamma^r_{\theta\theta}=-r$, $\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=1/r$，他は $0$．
+\end{example}
+
+\subsection{曲線に沿った共変微分と平行移動}
+
+\begin{proposition}[曲線に沿った共変微分]\label{prop:25-along-curve}
+滑らかな曲線 $c\colon I\to M$ に沿ったベクトル場（$V(t)\in T_{c(t)}M$ となる滑らかな写像）の全体を $\mathfrak X(c)$ とする．$\R$-線形写像 $\frac{D}{\dd t}\colon\mathfrak X(c)\to\mathfrak X(c)$ で
+\[
+\frac{D}{\dd t}(fV)=f'V+f\frac{DV}{\dd t},\qquad\frac{D}{\dd t}(Y\circ c)=\nabla_{\dot c}Y\quad(Y\in\mathfrak X(M))
+\]
+を満たすものがただ一つ存在し，局所座標では
+\[
+\frac{DV}{\dd t}=\Bigl(\dot V^k+\Gamma^k_{ij}(c(t))\,\dot c^i\,V^j\Bigr)\partial_k .
+\]
+さらに $\frac{\dd}{\dd t}g(V,W)=g(\frac{DV}{\dd t},W)+g(V,\frac{DW}{\dd t})$．
+\end{proposition}
+\begin{proof}
+座標近傍内では $V=V^j(t)\partial_j|_{c(t)}$ と書け，二つの条件から $\frac{DV}{\dd t}=\dot V^j\partial_j+V^j\nabla_{\dot c}\partial_j$ が従うので一意で，右辺を定義とすれば条件を満たす．座標変換で両立するのは一意性から．最後の式は座標表示と \eqref{eq:25-christoffel} の帰結 $\partial_ig_{jk}=\Gamma^l_{ij}g_{lk}+\Gamma^l_{ik}g_{jl}$（計量両立性の座標表示）から．
+\end{proof}
+
+\begin{theorem}[平行移動]\label{thm:25-parallel}
+$c\colon[a,b]\to M$ を滑らかな曲線（区分的に滑らかでもよい），$v\in T_{c(a)}M$ とすると，$\frac{DV}{\dd t}=0$, $V(a)=v$ を満たす $V\in\mathfrak X(c)$ がただ一つ存在する．$P_c\colon v\mapsto V(b)$（\textbf{平行移動}）は線形な等長写像 $T_{c(a)}M\to T_{c(b)}M$ である．
+\end{theorem}
+\begin{proof}
+座標近傍内では $\dot V^k=-\Gamma^k_{ij}(c(t))\dot c^iV^j$ は係数が連続な線形常微分方程式で，ch11 定理~\ref{thm:11-linear-space} により区間全体で一意な解をもつ．$[a,b]$ を有限個の座標近傍に入る小区間に分けて順につなげばよい（区分的に滑らかな場合も各区間で同様）．線形性は方程式の線形性から．$V,W$ が平行ならば $\frac{\dd}{\dd t}g(V,W)=0$（命題~\ref{prop:25-along-curve}）なので等長．
+\end{proof}
+
+\subsection*{\S\ref{sec:25-2} の演習}
+
+\begin{exercise}\label{ex:25-s2-difference}
+二つのアフィン接続の差 $A(X,Y)=\nabla'_XY-\nabla_XY$ は $(1,2)$ 型テンソル場であることを示し，$\nabla$ と同じ測地線をもち捩れのない接続は $\nabla$ に限ることを説明せよ（測地線は \S\ref{sec:25-3}）．
+\end{exercise}
+\begin{solution}
+$A(X,fY)=fA(X,Y)$（$(Xf)Y$ の項が打ち消す）．同じ測地線をもつことは $A(v,v)=0$（$\forall v$）と同値で，$A$ の対称部分が $0$．両方捩れがなければ $A$ は対称なので $A=0$．
+\end{solution}
+
+\begin{exercise}\label{ex:25-s2-sphere-parallel}
+単位球面 $S^2$ の緯度 $\theta=\theta_0$ の円に沿って接ベクトルを一周平行移動すると，角度 $2\pi\cos\theta_0$ だけ回転することを示せ（$g=d\theta^2+\sin^2\theta\,d\varphi^2$）．
+\end{exercise}
+\begin{solution}
+\eqref{eq:25-christoffel} から $\Gamma^\theta_{\varphi\varphi}=-\sin\theta\cos\theta$, $\Gamma^\varphi_{\theta\varphi}=\cot\theta$．$c(t)=(\theta_0,t)$ に沿って $\dot V^\theta=\sin\theta_0\cos\theta_0V^\varphi$, $\dot V^\varphi=-\cot\theta_0V^\theta$．正規直交成分 $a=V^\theta$, $b=\sin\theta_0V^\varphi$ について $\dot a=\cos\theta_0\,b$, $\dot b=-\cos\theta_0\,a$ で，角速度 $\cos\theta_0$ の回転．$t=2\pi$ で角度 $2\pi\cos\theta_0$．$2\pi$ を法として，これは囲まれる球冠の面積 $2\pi(1-\cos\theta_0)$ の符号を変えたものに等しい（Gauss--Bonnet の定理の前兆）．
+\end{solution}

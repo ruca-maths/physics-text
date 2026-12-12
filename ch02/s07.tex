@@ -1,0 +1,159 @@
+\section{内積空間上の作用素とスペクトル定理}\label{sec:02-7}
+
+本節では $V,W$ を有限次元内積空間とする．
+
+\subsection{随伴作用素}
+
+\begin{definition}[随伴作用素]\label{def:02-adjoint}
+$T\in\Hom(V,W)$ の\textbf{随伴} $T^*\in\Hom(W,V)$ を
+\[
+\forall v\in V\ \ \forall w\in W\quad\ip w{Tv}_W=\ip{T^*w}v_V
+\]
+で定める（各 $w$ について $v\mapsto\ip w{Tv}$ は $V$ 上の線形形式なので，Riesz の表現定理（定理~\ref{thm:02-projection}(3)）により $T^*w$ がただ一つ定まり，$w\mapsto T^*w$ は線形である）．
+\end{definition}
+
+\begin{proposition}[随伴の性質]\label{prop:02-adjoint}
+\begin{enumerate}
+\item $(S+T)^*=S^*+T^*$，$(aT)^*=\bar aT^*$，$(T^*)^*=T$，$(ST)^*=T^*S^*$，$\id^*=\id$．
+\item 正規直交基底に関する $T^*$ の表現行列は，$T$ の表現行列 $A$ の\textbf{随伴行列} $A^*\defeq\bar A^{\mathsf T}$ である．
+\item $\ker T^*=(\im T)^\perp$，$\im T^*=(\ker T)^\perp$．
+\item $\lambda\in\sigma(T)\Leftrightarrow\bar\lambda\in\sigma(T^*)$（$V=W$ のとき）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 定義式を確かめる．例えば $\ip w{STv}=\ip{S^*w}{Tv}=\ip{T^*S^*w}v$．
+(2) $T^*$ の表現行列の $(j,i)$ 成分は $\ip{e_j}{T^*f_i}=\overline{\ip{T^*f_i}{e_j}}=\overline{\ip{f_i}{Te_j}}=\overline{a_{ij}}$．
+(3) $w\in\ker T^*\Leftrightarrow\forall v\ \ip{T^*w}v=0\Leftrightarrow\forall v\ \ip w{Tv}=0$．後半は $T^*$ に適用して直交補空間をとる．
+(4) (3) から $\ker(T^*-\bar\lambda)=(\im(T-\lambda))^\perp$ で，次元定理．
+\end{proof}
+
+\begin{definition}[作用素の種類]\label{def:02-operator-types}
+$T\in\End(V)$ について
+\begin{align*}
+T\text{ が\textbf{自己共役}（エルミート）}&\defiff T^*=T,\\
+T\text{ が\textbf{正規}}&\defiff T^*T=TT^*,\\
+T\text{ が\textbf{ユニタリ}（$\K=\R$ では直交）}&\defiff T^*T=TT^*=\id,\\
+T\text{ が\textbf{正}}\ (T\ge0)&\defiff T^*=T\ \wedge\ \forall v\ \ip v{Tv}\ge0,\\
+P\text{ が\textbf{直交射影}}&\defiff P^2=P=P^*
+\end{align*}
+と定める．行列についても同様に定め，ユニタリ行列の全体を $\U(n)$，実直交行列の全体を $\Or(n)$ と書く．
+\end{definition}
+
+\begin{proposition}[基本的性質]\label{prop:02-selfadjoint-real}
+\begin{enumerate}
+\item 自己共役作用素の固有値は実数で，相異なる固有値の固有ベクトルは直交する．
+\item $\K=\C$ ならば，$\forall v\ \ip v{Tv}=0$ $\Rightarrow$ $T=0$．$\K=\R$ でも $T$ が自己共役ならば同じ結論が成り立つ．
+\item $\K=\C$ ならば，$T$ が自己共役 $\Leftrightarrow$ $\forall v\ \ip v{Tv}\in\R$．
+\item $T$ が正規 $\Leftrightarrow$ $\forall v\ \norm{Tv}=\norm{T^*v}$．このとき $E(\lambda,T)=E(\bar\lambda,T^*)$ で，相異なる固有値の固有空間は直交する．
+\item $U$ がユニタリ $\Leftrightarrow$ $\forall v,w\ \ip{Uv}{Uw}=\ip vw$ $\Leftrightarrow$ $\forall v\ \norm{Uv}=\norm v$ $\Leftrightarrow$ $U$ は正規直交基底を正規直交基底に写す．ユニタリ作用素の固有値は絶対値 $1$ である．
+\item $P$ が直交射影 $\Leftrightarrow$ $P=P_U$（$U=\im P$；定理~\ref{thm:02-projection}）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $Tv=\lambda v$, $\norm v=1$ ならば $\lambda=\ip v{Tv}=\ip{Tv}v=\bar\lambda$．$Tv=\lambda v$, $Tw=\mu w$ ならば $\mu\ip vw=\ip v{Tw}=\ip{Tv}w=\lambda\ip vw$ で，$\lambda\ne\mu$ ならば $\ip vw=0$．
+(2) $\K=\C$：分極恒等式と同様に $\ip u{Tw}=\frac14\sum_{k=0}^3\ii^k\ip{\ii^ku+w}{T(\ii^ku+w)}$（展開して確かめる）．自己共役の場合：$\ip u{Tw}+\ip w{Tu}=\frac12(\ip{u+w}{T(u+w)}-\ip{u-w}{T(u-w)})=0$ で，$\ip w{Tu}=\ip{Tw}u=\overline{\ip u{Tw}}$ から $\Re\ip u{Tw}=0$；$u$ を $\ii u$ に（$\K=\R$ では不要）．$\K=\R$ では $\ip u{Tw}=\ip w{Tu}$ なので $\ip u{Tw}=0$．
+(3) $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{(T-T^*)v}$ と (2)．
+(4) $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ と (2)（$T^*T-TT^*$ は自己共役）．$T-\lambda$ も正規なので $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$．直交性は (1) と同様．
+(5) $\ip{Uv}{Uw}=\ip v{U^*Uw}$．ノルムの保存から内積の保存は分極恒等式．正規直交基底を正規直交基底に写せば $U^*U=\id$ で，系~\ref{cor:02-inj-surj} から $UU^*=\id$．$Uv=\lambda v$ ならば $\norm v=|\lambda|\norm v$．
+(6) $P^2=P$ ならば $V=\ker P\oplus\im P$（$v=(v-Pv)+Pv$）で，$P^*=P$ ならば $\ker P=(\im P)^\perp$（命題~\ref{prop:02-adjoint}(3)）．逆は定理~\ref{thm:02-projection} の式から．
+\end{proof}
+
+\subsection{スペクトル定理}
+
+\begin{theorem}[Schur の三角化]\label{thm:02-schur}
+$\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三角になる\emph{正規直交}基底が存在する．行列で言えば，任意の $A\in M_n(\C)$ について $U^*AU$ が上三角となるユニタリ行列 $U$ が存在する．
+\end{theorem}
+\begin{proof}
+上三角基底（定理~\ref{thm:02-upper-tri}）$v_1,\dots,v_n$ に Gram--Schmidt を施すと，$\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$ は $T$ 不変なので，新しい基底でも上三角である．
+\end{proof}
+
+\begin{theorem}[有限次元スペクトル定理]\label{thm:02-spectral}
+\begin{enumerate}
+\item（複素の場合）$\K=\C$ のとき，$T\in\End(V)$ について
+\[
+T\text{ は正規直交固有基底をもつ}\quad\Longleftrightarrow\quad T^*T=TT^*.
+\]
+\item（実の場合）$\K=\R$ のとき，$T\in\End(V)$ について
+\[
+T\text{ は正規直交固有基底をもつ}\quad\Longleftrightarrow\quad T^*=T.
+\]
+\item（スペクトル分解）上の条件の下で，$P_\lambda$ を固有空間 $E(\lambda,T)$ への直交射影とすると
+\[
+T=\sum_{\lambda\in\sigma(T)}\lambda P_\lambda,\qquad P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda,\qquad\sum_{\lambda\in\sigma(T)}P_\lambda=\id.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) ($\Rightarrow$) 正規直交固有基底では $T$ と $T^*$ の表現行列は対角で可換．($\Leftarrow$) Schur 基底で $T$ の行列 $A$ は上三角．$\norm{Te_1}^2=|a_{11}|^2$，$\norm{T^*e_1}^2=\sum_j|a_{1j}|^2$ で，命題~\ref{prop:02-selfadjoint-real}(4) から $a_{1j}=0$（$j>1$）．次に $\norm{Te_2}^2=|a_{22}|^2$（$a_{12}=0$），$\norm{T^*e_2}^2=\sum_{j\ge2}|a_{2j}|^2$ から $a_{2j}=0$（$j>2$）．以下同様にして $A$ は対角．
+(2) ($\Rightarrow$) 実対角行列は自己共役．($\Leftarrow$) 正規直交基底に関する実対称行列 $A$ を $\C^n$ 上の作用素とみると自己共役なので，固有値をもち（定理~\ref{thm:02-eigen-exists}）それは実数 $\lambda$（命題~\ref{prop:02-selfadjoint-real}(1)）．$\det(A-\lambda)=0$ なので $A-\lambda$ は実行列として単射でなく，実固有ベクトル $e_1$（$\norm{e_1}=1$）がある．$U=e_1^\perp$ は $T$ 不変（$\ip{e_1}{Tu}=\ip{Te_1}u=\lambda\ip{e_1}u=0$）で $T|_U$ は自己共役なので，次元の帰納法．
+(3) 固有基底を固有値ごとにまとめると $V=\bigoplus_\lambda E(\lambda,T)$（直交和，命題~\ref{prop:02-selfadjoint-real}(4)）で，$v=\sum_\lambda P_\lambda v$，$Tv=\sum\lambda P_\lambda v$．
+\end{proof}
+
+\begin{corollary}[関数計算]\label{cor:02-functional-calculus}
+正規作用素 $T=\sum_\lambda\lambda P_\lambda$ と関数 $f\colon\sigma(T)\to\C$ について $f(T)\defeq\sum_\lambda f(\lambda)P_\lambda$ と定めると，
+\[
+(fg)(T)=f(T)g(T),\qquad(\bar f)(T)=f(T)^*,\qquad\norm{f(T)}=\max_{\sigma(T)}|f|,
+\]
+であり，$f$ が多項式ならば $f(T)$ は代入による定義と一致する．
+ここで $\norm S\defeq\max_{\norm v=1}\norm{Sv}$（作用素ノルム）．
+\end{corollary}
+\begin{proof}
+$P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$, $P_\lambda^*=P_\lambda$ から最初の二つ．多項式は $T^k=\sum\lambda^kP_\lambda$ から．ノルム：$\norm{f(T)v}^2=\sum|f(\lambda)|^2\norm{P_\lambda v}^2\le\max|f|^2\norm v^2$ で，最大値を与える $\lambda$ の固有ベクトルで等号．
+\end{proof}
+
+\begin{theorem}[正作用素の平方根・特異値分解・極分解]\label{thm:02-svd}
+\begin{enumerate}
+\item $T\ge0$ ならば $R\ge0$, $R^2=T$ を満たす $R$（$\sqrt T$ と書く）がただ一つ存在する．$T\ge0\Leftrightarrow T=S^*S$ となる $S$ が存在する．
+\item（特異値分解）$T\in\Hom(V,W)$ について，正規直交系 $e_1,\dots,e_r\in V$, $f_1,\dots,f_r\in W$ と $s_1\ge\dots\ge s_r>0$ が存在して
+\[
+Tv=\sum_{j=1}^rs_j\ip{e_j}v\,f_j\qquad(v\in V).
+\]
+$s_j$（\textbf{特異値}）は $T^*T$ の正の固有値の平方根で，$r=\rank T$．
+\item（極分解）任意の $T\in\End(V)$ について，ユニタリ作用素 $S$ で $T=S\sqrt{T^*T}$ となるものが存在する．$T$ が可逆ならば $S$ は一意．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) スペクトル分解 $T=\sum\lambda P_\lambda$，$\lambda\ge0$（$\lambda=\ip v{Tv}$, $v$ は単位固有ベクトル）について $R=\sum\sqrt\lambda P_\lambda$．一意性：$R\ge0$, $R^2=T$ ならば $R$ の固有空間 $E(\mu,R)\subset E(\mu^2,T)$ で，$R$ は対角化可能なので $V=\bigoplus_\mu E(\mu,R)$，よって $E(\lambda,T)=E(\sqrt\lambda,R)$ で $R$ は決まる．後半：$\ip v{S^*Sv}=\norm{Sv}^2\ge0$；逆は $S=\sqrt T$．
+(2) $T^*T\ge0$ の正規直交固有基底 $(e_j)$，固有値 $s_j^2$（$s_j>0$ となるものを $j\le r$）について $f_j\defeq Te_j/s_j$ とすると $\ip{f_j}{f_k}=\ip{e_j}{T^*Te_k}/(s_js_k)=\delta_{jk}$，$j>r$ では $\norm{Te_j}^2=\ip{e_j}{T^*Te_j}=0$．$v=\sum\ip{e_j}ve_j$ に $T$ を作用させればよい．
+(3) (2) の記号で $e_1,\dots,e_n$ を $T^*T$ の正規直交固有基底とし，$f_1,\dots,f_r$ を正規直交基底 $f_1,\dots,f_n$ に延長して $Se_j\defeq f_j$ でユニタリ $S$ を定める．$\sqrt{T^*T}e_j=s_je_j$（$j\le r$），$0$（$j>r$）で $Te_j=s_jf_j$（$j\le r$），$0$（$j>r$）なので $S\sqrt{T^*T}=T$．可逆ならば $S=T(\sqrt{T^*T})^{-1}$．
+\end{proof}
+
+\begin{corollary}[可換な正規作用素の同時対角化]\label{cor:02-commuting-normal}
+$\K=\C$ とし，$\mathcal F$ を互いに可換な正規作用素の族とすると，$\mathcal F$ のすべての元を同時に対角化する正規直交基底が存在する．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:02-commuting}(2) の基底に Gram--Schmidt を施すと，同時に上三角化する正規直交基底を得る．定理~\ref{thm:02-spectral}(1) の証明により正規な上三角行列は対角である．
+\end{proof}
+
+\subsection{実正規作用素と回転}
+
+\begin{theorem}[実正規作用素の標準形]\label{thm:02-real-normal}
+$\K=\R$，$T$ を正規作用素とする．正規直交基底で，$T$ の表現行列が $1\times1$ ブロック $(\lambda)$ と $2\times2$ ブロック $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$（$b>0$）の直和となるものが存在する．特に $T$ が直交変換ならば $\lambda=\pm1$，$a^2+b^2=1$ で，$2\times2$ ブロックは回転行列 $R_\theta$ である．
+\end{theorem}
+\begin{proof}
+$A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$ とおくと $A^*=A$, $B^*=-B$，正規性から $AB=BA$．実スペクトル定理により $V=\bigoplus_aE(a,A)$（直交和）で，各 $E(a,A)$ は $B$ 不変．$E=E(a,A)$ 上で $T=a+B$．$B^2$ は $E$ 上の自己共役作用素で $\ip v{B^2v}=-\norm{Bv}^2\le0$ なので，$E$ は $B^2$ の固有空間 $F=E(-b^2,B^2|_E)$（$b\ge0$）の直交和に分かれ，各 $F$ は $B$ 不変．
+$b=0$ ならば $F$ 上 $B=0$ で $T=a$．$b>0$ ならば単位ベクトル $v\in F$ と $w=Bv/b$ について $\norm w^2=-\ip v{B^2v}/b^2=1$，$\ip vw=\ip v{Bv}/b=0$（$\ip v{Bv}=-\ip{Bv}v=-\ip v{Bv}$），$Bw=-bv$．$\spn(v,w)$ とその $F$ 内の直交補空間は $B$ 不変で，基底 $(v,w)$ について $Tv=av+bw$, $Tw=-bv+aw$．$F$ の次元の帰納法．直交変換では各ブロックが直交行列なので $\lambda^2=1$, $a^2+b^2=1$．
+\end{proof}
+
+\begin{corollary}[Euler の回転定理]\label{cor:02-euler-rotation}
+$R\in\SO(3)$（$R^{\mathsf T}R=I$, $\det R=1$）について，単位ベクトル $n$ と $\theta\in[0,\pi]$ が存在して，$R$ は $n$ を固定し $n^\perp$ 上で角 $\theta$ の回転として作用する．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:02-real-normal} の標準形は，$1\times1$ ブロック三つ（$\pm1$ で積が $1$ なので少なくとも一つは $+1$；残り二つは $(1,1)$ か $(-1,-1)$ で角 $0$ か $\pi$ の回転）か，回転ブロック一つと $1\times1$ ブロック一つ（行列式から $+1$）である．
+\end{proof}
+
+\subsection*{\S\ref{sec:02-7} の演習}
+
+\begin{exercise}\label{ex:02-s7-pauli}
+Pauli 行列 $\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_2=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$, $\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ はエルミートかつユニタリであり，$n\in\R^3$, $|n|=1$ について $n\cdot\sigma=\sum n_j\sigma_j$ の固有値は $\pm1$ であることを示し，スペクトル分解を求めよ．
+\end{exercise}
+\begin{solution}
+$\sigma_j^2=I$ と反交換関係から $(n\cdot\sigma)^2=|n|^2I=I$．エルミートで固有値 $\pm1$，$\tr(n\cdot\sigma)=0$ から両方が現れる．$P_\pm=\frac12(I\pm n\cdot\sigma)$．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s7-normal-not}
+$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ が正規でないことを確かめ，その特異値と極分解を求めよ．
+\end{exercise}
+\begin{solution}
+$A^*A=\begin{pmatrix}1&1\\1&2\end{pmatrix}\ne AA^*=\begin{pmatrix}2&1\\1&1\end{pmatrix}$．$A^*A$ の固有値 $\frac{3\pm\sqrt5}2$ から特異値 $\frac{\sqrt5\pm1}2$．$\sqrt{A^*A}=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&3\end{pmatrix}$，$S=A\sqrt{A^*A}^{-1}=\frac1{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix}$．
+\end{solution}

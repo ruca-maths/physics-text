@@ -1,0 +1,89 @@
+\section{コンパクト性}\label{sec:05-4}
+
+\subsection{コンパクト性の特徴付け}
+
+\begin{definition}[コンパクト性]\label{def:05-compact}
+位相空間 $X$ が\textbf{コンパクト}であるとは
+\[
+X=\bigcup_{\lambda\in\Lambda}U_\lambda\ (U_\lambda\text{ 開})\ \Longrightarrow\ \exists\lambda_1,\dots,\lambda_n\quad X=U_{\lambda_1}\cup\dots\cup U_{\lambda_n}
+\]
+が成り立つことをいう（Hausdorff 性は仮定しない）．部分集合のコンパクト性は部分空間位相で考える．閉集合族 $\mathcal C$ が\textbf{有限交叉性}をもつとは，$\mathcal C$ の有限個の元の共通部分がつねに空でないことをいう．
+\end{definition}
+
+\begin{theorem}[コンパクト性の特徴づけ]\label{thm:05-compact-char}次は同値である：(a) $X$ はコンパクト；(b) 有限交叉性をもつ閉集合族の共通部分は空でない；(c) すべてのネットは集積点をもつ（したがって収束部分ネットをもつ）；(d) すべての超フィルターは収束する．
+\end{theorem}
+\begin{proof}
+(a)$\Leftrightarrow$(b) は補集合をとれば同じ主張．
+(a)$\Rightarrow$(c)：集積点がないとすると，各 $x$ に開近傍 $U_x$ と $d_x$ があって $d\ge d_x\Rightarrow x_d\notin U_x$．有限部分被覆 $U_{x_1},\ldots,U_{x_n}$ をとり $d\ge d_{x_1},\ldots,d_{x_n}$ とすると $x_d$ はどこにも属さない．
+(c)$\Rightarrow$(b)：有限交叉性をもつ閉集合族 $\mathcal C$ の有限部分族 $\Phi$ の全体を包含で有向集合とし，$x_\Phi\in\bigcap\Phi$ を選ぶ．集積点 $x$ について，各 $F\in\mathcal C$ で $\Phi\supset\{F\}$ ならば $x_\Phi\in F$ なので，$x\in\bar F=F$（$x\notin F$ なら開近傍 $X\setminus F$ にネットが後半で入らない）．
+(b)$\Rightarrow$(d)：超フィルター $\mathcal U$ について $\{\bar A\mid A\in\mathcal U\}$ は有限交叉性をもつので共通点 $x$ がある．$x$ の開近傍 $N$ について $N\notin\mathcal U$ ならば $X\setminus N\in\mathcal U$（補題~\ref{lem:05-ultrafilter}(2)）で，$x\in\overline{X\setminus N}=X\setminus N$ となり矛盾．よって $\mathcal U\to x$．
+(d)$\Rightarrow$(b)：有限交叉性をもつ閉集合族の生成するフィルターを超フィルター $\mathcal U$ に拡張し（補題~\ref{lem:05-ultrafilter}(1)），$\mathcal U\to x$ とする．各 $F$ について $x\notin F$ ならば $X\setminus F\in\mathcal N_x\subset\mathcal U$ で $F\in\mathcal U$ と矛盾．
+\end{proof}
+
+\begin{proposition}[コンパクト集合の基本性質]\label{prop:05-compact-basic}(1) コンパクト空間の閉部分集合はコンパクト．(2) Hausdorff 空間のコンパクト部分集合は閉．(3) 連続写像によるコンパクト集合の像はコンパクト．(4) コンパクト空間から Hausdorff 空間への連続全単射は同相写像．(5) コンパクト Hausdorff 空間は正規．
+\end{proposition}
+\begin{proof}
+(1)(3) 被覆の定義から．(2) $x\notin K$ について各 $y\in K$ と交わらない近傍 $U_y\ni y$, $V_y\ni x$ をとり，有限個の $U_{y_i}$ で $K$ を覆えば $\bigcap V_{y_i}$ は $K$ と交わらない．(4) 閉集合の像は (1)(3)(2) で閉．(5) 正則性：閉集合 $A$（コンパクト）と $x\notin A$ について，(2) の証明により交わらない開集合 $U\supset A$, $V\ni x$ がある．正規性：交わらない閉集合 $A,B$ について，各 $b\in B$ に正則性から交わらない開集合 $U_b\supset A$, $V_b\ni b$ をとり，$B$ を覆う有限個 $V_{b_1},\dots,V_{b_m}$ をとれば $\bigcap U_{b_i}$ と $\bigcup V_{b_i}$ が $A$ と $B$ を分離する．
+\end{proof}
+
+\begin{example}
+(1) $\R^n$ の部分集合のコンパクト性は有界閉であること（ch03 定理~\ref{thm:03-heine-borel}）．(2) 無限集合上の補有限位相はコンパクト．(3) 離散空間がコンパクト $\Leftrightarrow$ 有限．
+\end{example}
+
+\subsection{Tychonoff の定理}
+
+\begin{definition}[積位相]
+位相空間の族 $(X_i)_{i\in I}$ の積 $\prod X_i$ に，射影 $p_i$ がすべて連続となる最小の位相（準開基 $p_i^{-1}(V)$）を入れたものを\textbf{積空間}という．
+\end{definition}
+
+\begin{theorem}[Tychonoff]\label{thm:05-tychonoff}コンパクト空間の任意の族の積はコンパクトである（選択公理を用いる）．
+\end{theorem}
+\begin{proof}
+$X=\prod X_i$ 上の超フィルター $\mathcal U$ について，$(p_i)_*\mathcal U$ は $X_i$ 上の超フィルター（補題~\ref{lem:05-ultrafilter}(3)）なので収束し，極限 $x_i$ を各 $i$ について一つずつ選ぶ（選択公理）．$x=(x_i)$ とする．準開基の近傍 $p_i^{-1}(V)$（$V\ni x_i$ 開）について $V\in(p_i)_*\mathcal U$，すなわち $p_i^{-1}(V)\in\mathcal U$．$x$ の近傍は準開基の近傍の有限個の共通部分を含むので $\mathcal U$ に属し，$\mathcal U\to x$．定理~\ref{thm:05-compact-char}(d) により $X$ はコンパクト．
+\end{proof}
+
+\begin{remark}
+Tychonoff の定理は選択公理と同値であることが知られている（Kelley）．本書では Tychonoff の定理を Banach--Alaoglu の定理（ch09）と状態空間のコンパクト性（ch15）で用いる．有限個の積については選択公理なしに管の補題で示せる（演習~\ref{ex:05-s5-tube}）．
+\end{remark}
+
+\subsection{局所コンパクト空間}
+
+\begin{definition}[局所コンパクト性・一点コンパクト化]
+各点がコンパクトな近傍をもつ Hausdorff 空間を\textbf{局所コンパクト}という．$X^+=X\cup\{\infty\}$ に，$X$ の開集合と「$X^+\setminus K$（$K\subset X$ コンパクト）」を開集合とする位相を入れたものを\textbf{一点コンパクト化}という．
+\end{definition}
+
+\begin{proposition}\label{prop:05-one-point}$X^+$ はコンパクトであり，$X$ が局所コンパクト Hausdorff ならば $X^+$ は Hausdorff である．例えば $\R^n{}^+\cong S^n$（立体射影），$\C^+=\hat\C$（ch04）．
+\end{proposition}
+\begin{proof}
+$X^+$ の開被覆の中で $\infty$ を含む $X^+\setminus K$ をとれば，残りは $K$ を覆う開集合族で有限部分被覆をもつ．Hausdorff 性：$x\in X$ と $\infty$ は，$x$ のコンパクト近傍 $K$ の内部と $X^+\setminus K$ で分離される．
+\end{proof}
+
+\begin{proposition}[局所コンパクト Hausdorff 空間の正則性]\label{prop:05-lch-regular}
+局所コンパクト Hausdorff 空間 $X$ において，コンパクト集合 $K$ と開集合 $U\supset K$ に対し，閉包がコンパクトな開集合 $V$ で $K\subset V\subset\bar V\subset U$ となるものが存在する．
+\end{proposition}
+\begin{proof}
+各 $x\in K$ についてコンパクトな近傍の内部 $W_x$ をとり，有限個で $K$ を覆って $W=\bigcup W_{x_i}$（$\bar W$ はコンパクト）．$X^+$ はコンパクト Hausdorff なので正規（命題~\ref{prop:05-compact-basic}(5)）で，閉集合 $K$ と開集合 $U\cap W$ に補題~\ref{lem:05-normal} を適用して $K\subset V\subset\bar V^{X^+}\subset U\cap W$．$\bar V\subset\bar W$ はコンパクト．
+\end{proof}
+
+\subsection*{\S\ref{sec:05-4} の演習}
+
+\begin{exercise}\label{ex:05-s5-tube}
+（管の補題）$Y$ がコンパクトならば，$X\times Y$ の開集合 $W\supset\{x\}\times Y$ に対し $x$ の開近傍 $U$ で $U\times Y\subset W$ となるものが存在することを示し，二つのコンパクト空間の積がコンパクトであることを選択公理なしに導け．
+\end{exercise}
+\begin{solution}
+各 $y$ に積近傍 $U_y\times V_y\subset W$ をとり，$V_{y_1},\dots,V_{y_n}$ で $Y$ を覆って $U=\bigcap U_{y_i}$．積の開被覆について，各 $x$ の $\{x\}\times Y$ を覆う有限個の和に管の補題を適用し，$X$ の被覆の有限部分被覆をとる．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s5-not-seq}
+$[0,1]^{[0,1]}$（$[0,1]$ から $[0,1]$ への写像全体に積位相）はコンパクトだが点列コンパクトでないことを示せ．
+\end{exercise}
+\begin{solution}
+コンパクト性は Tychonoff．$f_n(x)=$（$x$ の二進展開の第 $n$ 桁）は，どの部分列 $f_{n_k}$ についても，第 $n_k$ 桁が $k$ の偶奇で交互に $0,1$ となる $x$ をとれば $f_{n_k}(x)$ が収束しないので，収束部分列をもたない（積位相の収束は各点収束）．
+\end{solution}
+
+\begin{exercise}\label{ex:05-s5-lindelof}
+第二可算空間の任意の開被覆は可算部分被覆をもつこと（\textbf{Lindelöf 性}）を示せ．
+\end{exercise}
+\begin{solution}
+可算開基 $\mathcal B$ のうち被覆のある元に含まれるものを集め，それぞれについて被覆の元を一つ選ぶ．
+\end{solution}

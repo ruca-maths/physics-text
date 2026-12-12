@@ -1,0 +1,71 @@
+\section*{物理的解釈}\addcontentsline{toc}{section}{物理的解釈}
+
+\begin{physics}
+\textbf{「デルタ関数」は測度である.}
+物理の文献の「$\int\delta(x-a)f(x)\,\dd x=f(a)$ を満たす関数 $\delta$」は存在しない：そのような可積分関数 $\delta$ があれば，$\{a\}$ の外で $\delta=0$ a.e.（$a$ を含まない区間上の連続関数 $f$ に対して積分が $0$）となり，$\int\delta f=0$ がすべての $f$ で成り立ってしまう．正しい対象は Dirac 測度 $\delta_a$（例~\ref{ex:08-dirac}）であり，$\int f\,\dd\delta_a=f(a)$ は\emph{定理}である．Riesz--Markov--角谷の定理の言葉では，$\delta_a$ は正値線形汎関数 $f\mapsto f(a)$ を表す Radon 測度である．$\delta$ の導関数 $\delta'$ のように測度でない対象は超関数（ch13）として定式化する．
+
+\textbf{確率解釈と測度.}
+量子力学の Born 則は，状態と観測量から実数直線上の確率測度（スペクトル測度による分布，ch12, ch54）を対応させる規則である．測定値が連続的なときも離散的なときも，さらにその混合（Cantor 型の特異連続部分を含む）も，測度の言葉では一つの枠組みで扱える．Lebesgue 分解（定理~\ref{thm:08-radon-nikodym}）は，スペクトルの「束縛状態（純点）」と「散乱状態（絶対連続）」への分解（ch60）の原型である．
+
+\textbf{積分と極限の交換.}
+物理の計算で頻繁に行われる「極限と積分の交換」「積分の順序の交換」「積分記号下の微分」は，それぞれ優収束定理・Fubini--Tonelli の定理・系~\ref{cor:08-parameter} の仮定（可積分な優関数の存在，絶対可積分性）を確かめれば正当化される．仮定を満たさない典型例が注意~\ref{rem:08-fubini-counter} と演習~\ref{ex:08-mass-escape} である．
+\end{physics}
+
+\section*{注意と反例}\addcontentsline{toc}{section}{注意と反例}
+
+\begin{remark}[反例]\label{rem:08-counter}
+\begin{enumerate}
+\item \emph{Riemann 積分では単調極限が閉じない}（導入の例）．Lebesgue 積分では $\1_{\Q\cap[0,1]}$ は可測で積分 $0$．
+\item \emph{各点収束だけでは積分は収束しない.} $f_n=n\1_{(0,1/n)}\to0$ 各点だが $\int f_n=1$（演習~\ref{ex:08-mass-escape}）．
+\item \emph{$L^p$ の包含関係は測度空間による.} 有限測度空間では $p<q\Rightarrow L^q\subset L^p$，数え上げ測度（$\ell^p$）では逆に $\ell^p\subset\ell^q$．$\R^n$ ではどちらの包含も成り立たない．
+\end{enumerate}
+\end{remark}
+
+\Exercises
+
+\begin{exercise}\label{ex:08-mass-escape}
+$f_n=n\1_{(0,1/n)}$ と $g_n=\1_{(n,n+1)}$ について，各点収束の極限と積分の極限が一致しないことを確かめ，優収束定理のどの仮定が破れているかを答えよ．
+\end{exercise}
+\begin{solution}
+いずれも各点で $0$ に収束するが積分は $1$．$\sup_nf_n(x)\ge\frac1{2x}$（$x<1/2$），$\sup_ng_n=\1_{(1,\infty)}$ はどちらも可積分でないので，可積分な優関数が存在しない．質量がそれぞれ一点に「集中」，無限遠に「逃げる」例である．
+\end{solution}
+
+\begin{exercise}
+$\int_0^\infty\frac{\sin x}x\,\dd x$ は Lebesgue 積分として存在しない（$\int_0^\infty|\sin x/x|\dd x=\infty$）が，$\lim_{R\to\infty}\int_0^R$ は存在することを示せ（値 $\pi/2$ は ch04 演習~\ref{ex:04-pitfall}）．
+\end{exercise}
+\begin{solution}
+$\int_{k\pi}^{(k+1)\pi}|\sin x|/x\ge\frac2{(k+1)\pi}$ で調和級数が発散．$\int_0^R$ の存在は区間 $[k\pi,(k+1)\pi]$ の積分が符号を交代しながら単調に $0$ に減少することによる（交代級数の判定法，ch01）．
+\end{solution}
+
+\begin{exercise}
+$\mu$ が $\R$ 上の確率測度で $\int|x|\dd\mu<\infty$ のとき，$\varphi(t)=\int e^{\ii tx}\dd\mu(x)$ は $C^1$ 級で $\varphi'(0)=\ii\int x\,\dd\mu$ であることを示せ（特性関数，ch10）．
+\end{exercise}
+\begin{solution}
+$|\partial_te^{\ii tx}|=|x|$ は可積分なので系~\ref{cor:08-parameter}(2)．$\varphi'$ の連続性は (1) から．
+\end{solution}
+
+\begin{exercise}
+$\SO(2)\cong\U(1)=\{e^{\ii\theta}\}$ の Haar 測度は $\frac{\dd\theta}{2\pi}$（正規化して確率測度）であることを，平行移動不変性と定理~\ref{thm:08-haar-uniqueness} から示せ．
+\end{exercise}
+\begin{solution}
+$\theta\mapsto e^{\ii\theta}$ による $[0,2\pi)$ 上の $\frac{\dd\theta}{2\pi}$ の像は Radon 測度で，回転 $e^{\ii\alpha}$ は $\theta\mapsto\theta+\alpha\pmod{2\pi}$ に対応し，Lebesgue 測度の平行移動不変性（$[0,2\pi)$ を二つに分けて平行移動する）により不変．一意性定理から正規化された Haar 測度はこれに限る．
+\end{solution}
+
+
+\RefsUsed
+\begin{itemize}
+\item \cite{M08}（主）：\S1.2（Lebesgue 外測度と可測性，Vitali の集合と Solovay の定理への言及），\S1.3（Lebesgue 積分，単調収束定理・Fatou・優収束定理），\S1.4（抽象測度空間），\S1.7（外測度，前測度と Carathéodory 拡張，積測度と Fubini--Tonelli）．Jordan 測度と Riemann 積分との関係（\S1.1）． \S1.6（Lebesgue の微分定理，Vitali 被覆，極大関数，絶対連続関数）．
+\item \cite{Q01} 付録 A：Lebesgue--Stieltjes 測度，Hahn 分解・Radon--Nikodym・Lebesgue 分解，Riesz--Markov の表現定理の位置づけ，スペクトル測度への応用の観点．
+\item \cite{M09}：$\pi$-$\lambda$ 定理（Dynkin）と測度の一意性，積測度の構成．
+\item \cite{M20}：日本語の用語．
+\item Riesz--Markov--角谷の定理の証明（\S\ref{sec:08-7}），Haar 測度の存在（Weil の方法）と一意性の証明（\S\ref{sec:08-8}），$C^1$ 変数変換公式の証明（\S\ref{sec:08-9}）は，標準的な議論を本書の記法で再構成したものであり，各ステップは本文で完結している．
+\end{itemize}
+
+\SelfCheck
+\begin{itemize}
+\item 依存関係：ch01（級数・$\log$ の凹性），ch03（Riemann 積分・Jordan 可測性・平均値不等式・線形変数変換・極座標），ch05（Tychonoff・Urysohn・一点コンパクト化・正規性），ch02（スペクトル定理）．ch03 の変数変換公式（連続関数・コンパクト台）は，本章の定理~\ref{thm:08-cov} で Lebesgue 可積分関数に拡張され，ch03 例~\ref{ex:03-polar} で保留した Gauss 積分も系~\ref{cor:08-gauss} で証明した．
+\item 選択公理：Vitali の集合（明示），Tychonoff の定理（Haar 測度の存在）．
+\item ラベル：Solovay の定理のみ \RLabel{引用}\cite{M08}．設計図で \RLabel{引用}\RLabel{要文献} としていた Haar 測度は，存在（一般）と一意性（第二可算の場合）を本章で証明した．
+\item 「デルタ関数」は関数として用いず，Dirac 測度として扱った（近似単位元は \S\ref{sec:08-conv}）．
+\item 執筆基準（2026-12-11 第 2 版）：$\sigma$-代数・測度・外測度・可測関数・積分・測度収束・絶対連続性を数式で定義し，第 2 版で追加した Chebyshev・Jensen・Egorov・収束の関係・Young・近似単位元・軟化子・$C_c^\infty$ の稠密性・Vitali 被覆・極大不等式・Lebesgue の微分定理・絶対連続関数の基本定理を含め，すべて完全に証明した．
+\end{itemize}

@@ -1,0 +1,76 @@
+\section{圏}\label{sec:06-cat}
+
+\subsection{圏の定義と例}
+
+\begin{definition}[圏]\label{def:06-category}
+\textbf{圏} $\mathcal C$ は次のデータからなる．
+\begin{itemize}
+\item 対象の集まり $\Ob\mathcal C$，
+\item 各 $A,B\in\Ob\mathcal C$ に対する射の集合 $\mathcal C(A,B)$（$f\in\mathcal C(A,B)$ を $f\colon A\to B$ と書く），
+\item 合成 $\circ\colon\mathcal C(B,C)\times\mathcal C(A,B)\to\mathcal C(A,C)$, $(g,f)\mapsto g\circ f$，
+\item 恒等射 $\mathrm{id}_A\in\mathcal C(A,A)$．
+\end{itemize}
+これらは次を満たす：
+\[
+h\circ(g\circ f)=(h\circ g)\circ f,\qquad f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f\qquad(f\colon A\to B,\ g\colon B\to C,\ h\colon C\to D).
+\]
+射の向きを逆にした圏 $\mathcal C^\op$（$\mathcal C^\op(A,B)=\mathcal C(B,A)$，$f\circ^\op g=g\circ f$）を\textbf{反対圏}という．
+\end{definition}
+
+\begin{example}\label{ex:06-categories}
+$\cat{Set}$（写像），$\cat{Grp}$（準同型），$\cat{Ab}$，$\cat{Ring}$，$\cat{Vect}_\K$（$\K$-線形写像），$\cat{Top}$（連続写像），$\cat{Met}$（距離空間と 1-Lipschitz 写像），$\cat{Hilb}$（Hilbert 空間と有界線形写像，ch09）．
+前順序集合 $(P,\le)$ は，$x\le y$ のとき $P(x,y)$ が一点，そうでなければ空とする圏である．群 $G$ は一対象の圏（射が $G$ の元）であり，すべての射が同型である圏を\textbf{亜群}（groupoid）という．位相空間 $X$ の点を対象，道のホモトピー類を射とする\textbf{基本亜群} $\Pi_1(X)$ もその例である（ch20）．
+\end{example}
+
+\begin{definition}[部分圏・積圏]
+$\mathcal C$ の対象と射の部分的な集まりで，合成と恒等射で閉じたものを\textbf{部分圏}という．$\mathcal D(A,B)=\mathcal C(A,B)$（$A,B\in\mathcal D$）を満たす部分圏を\textbf{充満部分圏}という．$\mathcal C\times\mathcal D$ は対象 $(A,B)$，射 $(f,g)$ からなる\textbf{積圏}である．
+\end{definition}
+
+\subsection{特別な射}
+
+\begin{definition}[同型・単射・全射]\label{def:06-mono-epi}
+$f\colon A\to B$ について
+\begin{align*}
+f\text{ が\textbf{同型}}&\defiff\exists g\colon B\to A\ \ (g\circ f=\mathrm{id}_A,\ f\circ g=\mathrm{id}_B),\\
+f\text{ が\textbf{モノ射}}&\defiff\forall g_1,g_2\colon X\to A\ \ (f\circ g_1=f\circ g_2\Rightarrow g_1=g_2),\\
+f\text{ が\textbf{エピ射}}&\defiff\forall h_1,h_2\colon B\to Y\ \ (h_1\circ f=h_2\circ f\Rightarrow h_1=h_2).
+\end{align*}
+$f\circ s=\mathrm{id}_B$ となる $s$ があるとき $f$ を\textbf{分裂エピ}，$r\circ f=\mathrm{id}_A$ となる $r$ があるとき\textbf{分裂モノ}という．
+\end{definition}
+
+\begin{proposition}\label{prop:06-mono-epi}
+\begin{enumerate}
+\item 同型の逆射は一意である．分裂モノはモノ，分裂エピはエピ．モノかつ分裂エピならば同型．
+\item $\cat{Set}$, $\cat{Vect}_\K$ ではモノ射 $=$ 単射，エピ射 $=$ 全射．$\cat{Grp}$ ではモノ射 $=$ 単射．
+\item 環の圏 $\cat{Ring}$ では包含 $\Z\to\mathbb Q$ はモノかつエピだが同型でない．Hausdorff 空間の圏で稠密な像をもつ連続写像はエピ射である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $g=g\circ(f\circ g')=(g\circ f)\circ g'=g'$．$rf=\mathrm{id}$ で $fg_1=fg_2$ ならば $g_1=rfg_1=rfg_2=g_2$．$fs=\mathrm{id}$ でモノならば $f(sf)=f=f\,\mathrm{id}$ から $sf=\mathrm{id}$．
+(2) 単射ならモノは明らか．$\cat{Set}$ でモノならば一点集合からの射 $g_1,g_2$ で単射性を得る．$\cat{Grp}$ では $X=\Z$，$\cat{Vect}$ では $X=\K$ を用いる．全射ならエピは明らか．$\cat{Set}$ でエピならば $Y=\{0,1\}$ への特性関数で全射性．$\cat{Vect}$ では商 $B\to B/\im f$ と零写像．（$\cat{Grp}$ でもエピ射 $=$ 全射が成り立つ：\RLabel{引用}\cite{M42}；本書では用いない．）
+(3) 環準同型 $h_1,h_2\colon\mathbb Q\to R$ が $\Z$ 上で一致すれば $h_i(1/n)=h_i(n)^{-1}$ から一致．Hausdorff 空間では稠密集合上で一致する連続写像は一致する（ch05 演習~\ref{ex:05-s4-equalizer}）．
+\end{proof}
+
+\begin{definition}[始対象・終対象]
+$I$ が\textbf{始対象} $\defiff\forall A\ \ |\mathcal C(I,A)|=1$，$T$ が\textbf{終対象} $\defiff\forall A\ \ |\mathcal C(A,T)|=1$．始かつ終な対象を\textbf{零対象}という．
+\end{definition}
+
+\begin{example}
+$\cat{Set}$：始対象 $\emptyset$，終対象 $\{\ast\}$．$\cat{Grp}$, $\cat{Vect}$：自明な群・零空間が零対象．$\cat{Ring}$：始対象 $\Z$，終対象 $0$．始対象は（存在すれば）一意な同型を除いて一意である（二つの始対象の間の射の合成は恒等射しかありえない）．
+\end{example}
+
+\subsection*{\S\ref{sec:06-cat} の演習}
+
+\begin{exercise}\label{ex:06-s1-iso}
+関手は同型を同型に移すことを示せ．充満忠実関手は同型を反映する（$F(f)$ が同型ならば $f$ が同型）ことを示せ．
+\end{exercise}
+\begin{solution}
+前半：$F(g)F(f)=F(gf)=F(\mathrm{id})=\mathrm{id}$．後半：$F(f)^{-1}=F(g)$ となる $g$ が充満性で存在し，$F(gf)=\mathrm{id}=F(\mathrm{id})$ と忠実性から $gf=\mathrm{id}$，同様に $fg=\mathrm{id}$．
+\end{solution}
+
+\begin{exercise}\label{ex:06-s1-preorder}
+前順序集合の圏で，モノ射・エピ射はすべての射であり，同型 $x\to y$ が存在する $\Leftrightarrow$ $x\le y\le x$ であることを示せ．
+\end{exercise}
+\begin{solution}
+射集合が高々一点なので二つの射は等しい．
+\end{solution}

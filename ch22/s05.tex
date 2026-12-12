@@ -1,0 +1,47 @@
+\section{Baker--Campbell--Hausdorff の公式}\label{sec:22-5}
+
+本節では $G$ を線形 Lie 群（$\GL(n,\C)$ の閉部分群）とし，$\mathfrak g\subset\mathfrak{gl}(n,\C)$ に作用素ノルムを入れる．物理に現れる Lie 群（\S\ref{sec:22-9}）はすべて線形 Lie 群である．
+
+\begin{lemma}[指数写像の微分]\label{lem:22-dexp}
+$Z(t)$ を $\mathfrak{gl}(n,\C)$ に値をとる $C^1$ 曲線とすると
+\[
+e^{-Z(t)}\frac{d}{dt}e^{Z(t)}=\frac{1-e^{-\operatorname{ad}Z}}{\operatorname{ad}Z}\bigl(Z'(t)\bigr)\defeq\sum_{k\ge0}\frac{(-1)^k}{(k+1)!}(\operatorname{ad}Z)^k\bigl(Z'(t)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+$F(s,t)=e^{-sZ(t)}\partial_te^{sZ(t)}$ とおくと $F(0,t)=0$ で，
+\[
+\partial_sF=-Ze^{-sZ}\partial_te^{sZ}+e^{-sZ}\partial_t(Ze^{sZ})=e^{-sZ}Z'e^{sZ}=e^{-s\operatorname{ad}Z}(Z').
+\]
+（$\partial_t(Ze^{sZ})=Z'e^{sZ}+Z\partial_te^{sZ}$ と，$Z$ と $e^{-sZ}$ の可換性を用いた．$e^{-sZ}Xe^{sZ}=e^{-s\operatorname{ad}Z}X$ は両辺が同じ微分方程式を満たすことから．）$s$ について $0$ から $1$ まで積分すると $F(1,t)=\int_0^1e^{-s\operatorname{ad}Z}ds\,(Z')$ で，項別積分により主張の級数を得る．
+\end{proof}
+
+\begin{theorem}[Baker--Campbell--Hausdorff]\label{thm:22-bch}
+$\norm X+\norm Y<\frac12\log2$ ならば $e^Xe^Y=e^{Z}$ となる $Z=\mathrm{BCH}(X,Y)$ が
+\[
+Z=X+\int_0^1\psi\bigl(e^{\operatorname{ad}X}e^{t\operatorname{ad}Y}\bigr)(Y)\,dt,\qquad\psi(w)=\frac{w\log w}{w-1}=1+\sum_{m\ge1}\frac{(-1)^{m+1}}{m(m+1)}(w-1)^m
+\]
+で与えられ，この級数は絶対収束する．特に $Z$ は $X,Y$ の反復交換子の収束級数であり，
+\[
+Z=X+Y+\tfrac12[X,Y]+\tfrac1{12}\bigl([X,[X,Y]]+[Y,[Y,X]]\bigr)+\cdots
+\]
+となる．$X,Y\in\mathfrak g$ ならば $Z\in\mathfrak g$ である．
+\end{theorem}
+\begin{proof}
+$\norm{e^Xe^{tY}-1}\le e^{\norm X+\norm Y}-1<1$ なので，対数級数 $\log w=\sum_{m\ge1}\frac{(-1)^{m+1}}m(w-1)^m$ により $Z(t)=\log(e^Xe^{tY})$ が定まり，$e^{Z(t)}=e^Xe^{tY}$（形式的べき級数の等式 $\exp\log w=w$ を収束域で用いる）．$\operatorname{ad}$ のノルムは $\norm{\operatorname{ad}A}\le2\norm A$ なので，$\norm{e^{\operatorname{ad}X}e^{t\operatorname{ad}Y}-1}\le e^{2(\norm X+\norm Y)}-1<1$ であり，$\psi(e^{\operatorname{ad}X}e^{t\operatorname{ad}Y})$ は絶対収束する．
+補題~\ref{lem:22-dexp} により $\frac{1-e^{-\operatorname{ad}Z}}{\operatorname{ad}Z}(Z')=e^{-Z}\frac d{dt}(e^Xe^{tY})=Y$．一方 $e^{\operatorname{ad}Z(t)}=\operatorname{Ad}(e^{Z(t)})=\operatorname{Ad}(e^X)\operatorname{Ad}(e^{tY})=e^{\operatorname{ad}X}e^{t\operatorname{ad}Y}\eqdef w(t)$．べき級数の恒等式 $\psi(e^u)\cdot\frac{1-e^{-u}}{u}=1$（$\psi(e^u)=\frac{ue^u}{e^u-1}$）を作用素 $u=\operatorname{ad}Z$（$\norm{e^{u}-1}<1$ の範囲）に適用して $Z'=\psi(w(t))(Y)$．$Z(0)=X$ から積分して主張の公式を得る．展開の低次項は $\psi(w)=1+\frac12(w-1)-\frac16(w-1)^2+\cdots$ に $w-1=\operatorname{ad}X+t\operatorname{ad}Y+\frac12(\operatorname{ad}X)^2+t\operatorname{ad}X\operatorname{ad}Y+\frac{t^2}2(\operatorname{ad}Y)^2+\cdots$ を代入して $t$ で積分すれば得られる．$\mathfrak g$ は閉部分空間で $\operatorname{ad}$ で保たれるので $Z\in\mathfrak g$．
+\end{proof}
+
+\begin{remark}
+一般の Lie 群でも，$0$ の近傍で $\exp X\exp Y=\exp\mathrm{BCH}(X,Y)$ が同じ級数で成り立つ．証明は補題~\ref{lem:22-dexp} を左移動で書き直したものと同じである（\RLabel{引用}\cite{M22}；本書では線形 Lie 群の場合のみを用いる）．BCH の公式は，群の積が単位元の近くで Lie 括弧だけから決まることを示す．
+\end{remark}
+
+
+\subsection*{\S\ref{sec:22-5} の演習}
+
+\begin{exercise}\label{ex:22-s5-heisenberg}
+Heisenberg 代数（$[X,Y]=Z$, $Z$ は中心的）では BCH 級数が $\log(e^Xe^Y)=X+Y+\frac12[X,Y]$ で切れることを，$3\times3$ の上三角冪零行列で確かめよ．
+\end{exercise}
+\begin{solution}
+$X=E_{12}$, $Y=E_{23}$, $Z=E_{13}$．$e^X=1+X$, $e^Y=1+Y$, $e^Xe^Y=1+X+Y+Z$．一方 $W=X+Y+\frac12Z$ について $W^2=Z$, $W^3=0$ なので $e^W=1+X+Y+\frac12Z+\frac12Z=1+X+Y+Z$．
+\end{solution}

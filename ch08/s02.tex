@@ -1,0 +1,52 @@
+\section{Lebesgue 測度と Lebesgue--Stieltjes 測度}\label{sec:08-2}
+
+$\R^n$ の\textbf{半開矩形} $R=\prod_{j}(a_j,b_j]$ の体積を $|R|=\prod(b_j-a_j)$ とする．半開矩形の有限個の互いに素な和の全体 $\mathcal E$ は代数をなし（共通部分と差が再び有限個の互いに素な半開矩形の和になる），$\mathcal E$ 上の体積 $|\cdot|$ は ch03 の Riemann 積分 $|E|=\int\1_E$ により矛盾なく定まり，有限加法的である．
+
+\begin{theorem}[Lebesgue 測度]\label{thm:08-lebesgue}$|\cdot|$ は $\mathcal E$ 上の前測度である．その拡張として，$\mathcal B(\R^n)$ 上の測度 $\lambda$ で，すべての半開矩形 $R$ について $\lambda(R)=|R|$ となるものがただ一つ存在する（\textbf{Lebesgue 測度}）．Carathéodory の可測集合の全体 $\mathcal L$（\textbf{Lebesgue 可測集合}）は $\mathcal B(\R^n)$ の完備化である．$\lambda$ は平行移動で不変であり，
+\[
+\lambda(E)=\inf\{\lambda(U)\mid U\supset E\text{ 開}\}=\sup\{\lambda(K)\mid K\subset E\text{ コンパクト}\}\qquad(E\in\mathcal L)
+\]
+（\textbf{正則性}）．さらに，平行移動で不変で単位立方体 $(0,1]^n$ の測度 $c<\infty$ をもつ $\mathcal B(\R^n)$ 上の測度は $c\lambda$ に限る．
+\end{theorem}
+\begin{proof}
+\emph{前測度であること.} 互いに素な半開矩形の和 $R=\bigcup_kR_k$（$R$ も半開矩形としてよい）について，$\sum_{k\le N}|R_k|\le|R|$ は有限加法性と単調性から．逆向き：$\varepsilon>0$ について，$R$ の閉包の内側にわずかに縮めた閉矩形 $K\subset R$ で $|K|\ge|R|-\varepsilon$ となるもの，各 $R_k$ を含む開矩形 $U_k$ で $|U_k|\le|R_k|+\varepsilon2^{-k}$ となるものをとる．$K$ はコンパクトなので有限個の $U_k$ で覆われ，Riemann 積分の単調性・線形性（$\1_K\le\sum_{k\le N}\1_{U_k}$）から $|R|-\varepsilon\le\sum_k|R_k|+\varepsilon$．
+\emph{拡張と一意性.} 定理~\ref{thm:08-extension}．半開矩形は $\pi$-系で，$\sigma$(半開矩形) $=\mathcal B(\R^n)$（開集合は有理端点の半開矩形の可算和）．
+\emph{完備化.} $E\in\mathcal L$, $\lambda(E)<\infty$ なら，$\mu^*$ の定義から $E\subset G$, $G$ は矩形の可算和の可算共通部分（$G_\delta$ 型の Borel 集合）で $\lambda(G\setminus E)=0$ となるものがとれる．
+\emph{正則性.} 外正則性は $\mu^*$ の定義で半開矩形をわずかに大きい開矩形に取り替えればよい．内正則性：有界な $E$ について，$E$ を含む閉矩形 $R$ の中で $R\setminus E$ を外から開集合 $U$ で近似すると $K=R\setminus U$ はコンパクトで $\lambda(E\setminus K)\le\lambda(U\setminus(R\setminus E))$ は小さい．一般の $E$ は $E\cap[-k,k]^n$ の増大列．
+\emph{平行移動不変性と一意性.} $E\mapsto\lambda(E+a)$ は半開矩形上で $\lambda$ と一致するので補題~\ref{lem:08-dynkin} により等しい．後半：不変測度 $m$ について，$(0,1]^n$ は辺 $2^{-k}$ の $2^{nk}$ 個の合同な二進半開立方体の互いに素な和なので，それぞれの $m$ は $c2^{-nk}$．二進半開立方体と $\emptyset$ のなす $\pi$-系の上で $m=c\lambda$ となり，$\sigma$-代数として $\mathcal B(\R^n)$ を生成するので補題~\ref{lem:08-dynkin}．
+\end{proof}
+
+\begin{proposition}[Riemann 積分との関係]\label{prop:08-riemann-lebesgue}Jordan 可測集合 $E$（ch03 \S\ref{sec:03-6}）について $\lambda(E)$ は Jordan 体積に等しい．矩形上の Riemann 可積分関数は Lebesgue 可測で（\S\ref{sec:08-3}），二つの積分は一致する．
+\end{proposition}
+\begin{proof}
+分割 $P$ の小矩形のうち $E$ に含まれるものの和 $A_P$ と，$E$ と交わるものの和 $B_P$ について $A_P\subset E\subset B_P$．小矩形は境界（零集合）を除いて互いに素なので $\lambda(A_P)=L(P,\1_E)$, $\lambda(B_P)=U(P,\1_E)$ となり，$\lambda(E)$ は下積分と上積分の間にある．関数についても同様に，階段関数 $\sum m_Q\1_Q\le f\le\sum M_Q\1_Q$ で挟み，それらの a.e. 極限として $f$ の可測性（Lebesgue 測度の完備性を用いる）と積分の一致が従う．
+\end{proof}
+
+\begin{theorem}[Lebesgue--Stieltjes 測度]\label{thm:08-stieltjes}$F\colon\R\to\R$ が単調非減少かつ右連続ならば，$\mathcal B(\R)$ 上の測度 $\mu_F$ で $\mu_F((a,b])=F(b)-F(a)$ となるものがただ一つ存在する．逆に，有界集合上で有限な $\mathcal B(\R)$ 上の測度はすべてこの形である（$F(x)=\mu((0,x])$, $x\ge0$; $-\mu((x,0])$, $x<0$）．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:08-lebesgue} の前測度の証明で，右連続性を用いて $(a,b]$ を $[a',b]$（$F(a')<F(a)+\varepsilon$）に縮め，$(a_k,b_k]$ を $(a_k,b'_k)$（$F(b'_k)<F(b_k)+\varepsilon2^{-k}$）に広げれば，同じコンパクト性の議論が成り立つ．逆は測度の連続性（命題~\ref{prop:08-continuity}）から $F$ の右連続性が従い，一意性から．
+\end{proof}
+
+\begin{example}
+$F=\1_{[0,\infty)}$ ならば $\mu_F=\delta_0$．$F$ が $C^1$ なら $\mu_F(E)=\int_EF'\,\dd\lambda$（\S\ref{sec:08-3}）．Cantor 関数 $F$ は連続で $F'=0$ a.e. だが $\mu_F\ne0$：$\mu_F$ は Cantor 集合（Lebesgue 測度 $0$）に集中する（\S\ref{sec:08-5} の特異連続測度）．量子力学のスペクトル測度（ch12）では，この三種類（純点・絶対連続・特異連続）がすべて現れうる．
+\end{example}
+
+\begin{proposition}[Vitali の非可測集合]\label{prop:08-vitali}（選択公理を仮定すると）Lebesgue 可測でない $V\subset[0,1]$ が存在する．
+\end{proposition}
+\begin{proof}
+$[0,1]$ 上の同値関係 $x\sim y\Leftrightarrow x-y\in\Q$ の各同値類から一点ずつ選んだ集合を $V$ とする（選択公理）．$q\in\Q\cap[-1,1]$ について $V+q$ は互いに素で，$[0,1]\subset\bigcup_q(V+q)\subset[-1,2]$．$V$ が可測なら平行移動不変性と可算加法性から $1\le\sum_q\lambda(V)\le3$ となるが，和は $0$ か $\infty$ で矛盾．
+\end{proof}
+
+\begin{remark}
+Solovay の定理によれば，（到達不能基数の存在と無矛盾な）ZF + 従属選択公理のモデルで $\R$ のすべての部分集合が Lebesgue 可測となるものがある．したがって非可測集合の存在は選択公理の（ある程度強い形の）帰結であって，ZF だけからは証明できない（\RLabel{引用}\cite{M08} の注意による．本書の証明には用いない）．物理の議論で非可測集合が現れることはない．
+\end{remark}
+
+\subsection*{\S\ref{sec:08-2} の演習}
+
+\begin{exercise}\label{ex:08-s2-cantor}
+Cantor 集合 $C$ は非可算で Lebesgue 測度 $0$ であることを示せ．
+\end{exercise}
+\begin{solution}
+第 $k$ 段階で残る集合の測度は $(2/3)^k\to0$．非可算性は三進展開で $0,2$ のみを用いる数の全体と $\{0,1\}^\N$ の全単射（ch05 演習~\ref{ex:05-cantor-product}）．
+\end{solution}
