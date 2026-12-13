@@ -2,11 +2,13 @@
 
 \subsection{Herglotz 関数}
 
+$\R$ 上の\textbf{複素測度}\index{ふくそそくど@複素測度}とは，有限符号付き Borel 測度 $\nu_1,\nu_2$（ch08 \S\ref{sec:08-5}）により $\nu=\nu_1+\ii\nu_2$ と表される $\C$ 値の可算加法的集合関数をいう（積分は $\int f\,\dd\nu\defeq\int f\,\dd\nu_1+\ii\int f\,\dd\nu_2$）．
+
 \begin{lemma}[Herglotz 表現]\label{lem:12-herglotz}$F$ が上半平面 $\C_+=\{\Im z>0\}$ 上で正則で，$\Im F\ge0$, $|F(z)|\le M/\Im z$ を満たすならば，$\R$ 上の有限 Borel 測度 $\mu$（$\mu(\R)\le M$）で
 \[
 F(z)=\int_\R\frac{\dd\mu(\lambda)}{\lambda-z}\qquad(z\in\C_+)
 \]
-となるものがただ一つ存在する．さらに $\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda\to\mu$（$\varepsilon\downarrow0$，$C_c(\R)$ の関数に対して）（\textbf{Stieltjes の反転公式}）．複素測度 $\nu$ について $G(z)=\int\frac{\dd\nu}{\lambda-z}$ が $\C\setminus\R$ で恒等的に $0$ ならば $\nu=0$．
+となるものがただ一つ存在する．さらに $\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda\to\mu$（$\varepsilon\downarrow0$，$C_c(\R)$ の関数に対して）（\textbf{Stieltjes の反転公式}）．複素測度 $\nu$ についてその\textbf{Stieltjes 変換}\index{すてぃるちぇすへんかん@Stieltjes 変換} $G(z)=\int\frac{\dd\nu}{\lambda-z}$ が $\C\setminus\R$ で恒等的に $0$ ならば $\nu=0$．
 \end{lemma}
 \begin{proof}
 \emph{(i)} $\varepsilon>0$ を固定し $F_\varepsilon(z)=F(z+\ii\varepsilon)$ とおく（$\Im z>-\varepsilon$ で正則で，$|F_\varepsilon(z)|\le M/(\Im z+\varepsilon)$ なので閉上半平面 $\Im z\ge0$ 上で $|F_\varepsilon|\le M/\varepsilon$）．$z\in\C_+$ について，上半円板 $\{|w|<R,\ \Im w>0\}$（凸）の境界に沿って Cauchy の積分公式（ch04 定理~\ref{thm:04-cauchy-convex} を $(F_\varepsilon(w)-F_\varepsilon(z))/(w-z)$ に適用し，回転数が $1$ であること（ch04 補題~\ref{lem:04-winding}）を用いる）を $F_\varepsilon(w)/(w-z)$ に，Cauchy の定理を $F_\varepsilon(w)/(w-\bar z)$ に適用して差をとると，$\frac1{w-z}-\frac1{w-\bar z}=\frac{2\ii\Im z}{(w-z)(w-\bar z)}$ は円弧上で $O(R^{-2})$ なので $R\to\infty$ で円弧の寄与は消え，
@@ -22,13 +24,18 @@ $A$ を自己共役作用素とする．$\psi\in\Hil$ について $F_\psi(z)\de
 $\Im F_\psi(z)=\Im z\,\norm{R(z)\psi}^2\ge0$, $|F_\psi(z)|\le\norm\psi^2/\Im z$．
 Herglotz 表現による測度を $\psi$ の\textbf{スペクトル測度} $\mu_\psi$ という（$\mu_\psi(\R)\le\norm\psi^2$）．
 
-\begin{theorem}[スペクトル定理（乗法作用素型）]\label{thm:12-spectral}自己共役作用素 $A$ に対し，測度空間 $(X,\mu)$，実数値可測関数 $a$ とユニタリー $U\colon\Hil\to L^2(X,\mu)$ が存在して $UAU^{-1}=M_a$（例~\ref{ex:12-multiplication}）となる．$\Hil$ が可分ならば $\mu$ は $\sigma$-有限にとれる．
+\begin{definition}[簡約部分空間と巡回部分空間]
+\index{かんやく@簡約する（部分空間が作用素を）}\index{じゅんかいぶぶんくうかん@巡回部分空間}%
+自己共役作用素 $A$ と閉部分空間 $\mathcal M\subset\Hil$（直交射影を $P_{\mathcal M}$ とする）について，$P_{\mathcal M}\Dom(A)\subset\Dom(A)$ かつ $A(\Dom(A)\cap\mathcal M)\subset\mathcal M$（同値に，すべての $z\in\C\setminus\R$ で $P_{\mathcal M}R_A(z)=R_A(z)P_{\mathcal M}$）が成り立つとき，$\mathcal M$ は $A$ を\textbf{簡約する}という（このとき $A|_{\mathcal M}$ は $\Dom(A)\cap\mathcal M$ 上で $\mathcal M$ の自己共役作用素になる）．また，$\psi\in\Hil$ に対し $\Hil_\psi\defeq\overline{\spn}\{R_A(z)\psi\mid z\in\C\setminus\R\}$ を $A$（のレゾルベント）に関する\textbf{巡回部分空間}という．
+\end{definition}
+
+\begin{theorem}[スペクトル定理（乗法作用素型）]\label{thm:12-spectral}自己共役作用素 $A$ に対し，測度空間 $(X,\mu)$，実数値可測関数 $a$ とユニタリ $U\colon\Hil\to L^2(X,\mu)$ が存在して $UAU^{-1}=M_a$（例~\ref{ex:12-multiplication}）となる．$\Hil$ が可分ならば $\mu$ は $\sigma$-有限にとれる．
 \end{theorem}
 \begin{proof}
 \emph{(i) 巡回部分空間.} $\psi\ne0$ を固定し，$\Hil_\psi=\overline{\spn}\{R(z)\psi\mid z\in\C\setminus\R\}$ とおく．レゾルベント方程式から
 $\ip{R(z)\psi}{R(w)\psi}=\ip\psi{R(\bar z)R(w)\psi}=\frac{F_\psi(\bar z)-F_\psi(w)}{\bar z-w}=\int\frac{\dd\mu_\psi(\lambda)}{(\lambda-\bar z)(\lambda-w)}\qquad(\bar z\ne w)$
 （$F_\psi(\bar z)=\overline{F_\psi(z)}$ により $\C_-$ にも Herglotz 表現が延びる）．よって $U_\psi R(z)\psi\defeq(\lambda-z)^{-1}$ は等長写像 $\Hil_\psi\to L^2(\R,\mu_\psi)$ に延長される．像は稠密：$g\in L^2(\mu_\psi)$ がすべての $(\lambda-z)^{-1}$ と直交すれば，複素測度 $\bar g\,\dd\mu_\psi$ の Stieltjes 変換が $0$ で，補題~\ref{lem:12-herglotz} により $g=0$ a.e.
 （$w=\bar z$ の場合は，両辺が $w$ について連続（左辺は $R(w)$ のノルム連続性，右辺は優収束定理）なので極限で成り立つ．）
-\emph{(ii) $A$ は乗法作用素になる.} レゾルベント方程式から $U_\psi R(z)R(w)\psi=(\lambda-z)^{-1}(\lambda-w)^{-1}$（$z\ne w$；$z=w$ は連続性で），連続性で $U_\psi R(z)\varphi=(\lambda-z)^{-1}U_\psi\varphi$（$\varphi\in\Hil_\psi$）．$\Hil_\psi$ はすべての $R(z)$ で不変なので $A$ を簡約し（$A$ の $\Hil_\psi$ への制限は $\Hil_\psi$ 上の自己共役作用素 $A_\psi$，$\Dom(A_\psi)=R(z)\Hil_\psi$），$U_\psi R_{A_\psi}(z)U_\psi^{-1}=R_{M_\lambda}(z)$．$A_\psi=z+R_{A_\psi}(z)^{-1}$ なので $U_\psi A_\psi U_\psi^{-1}=M_\lambda$．
-\emph{(iii) 直和分解.} Zorn の補題により，互いに直交する巡回部分空間の極大族 $\{\Hil_{\psi_j}\}$ をとる．$\Hil'=(\bigoplus\Hil_{\psi_j})^\perp\ne0$ ならば，$\Hil'$ は $R(z)$ で不変（$R(z)^*=R(\bar z)$ が直和を不変にするので）であり，$\psi\in\Hil'$ の巡回部分空間を加えて極大性に反する．$X=\bigsqcup_j\R$（第 $j$ 成分を $\R_j$ と書く），$\mu(E)=\sum_j\mu_{\psi_j}(E\cap\R_j)$, $a(\lambda,j)=\lambda$, $U=\bigoplus U_{\psi_j}$ とおくと，各 $\Hil_{\psi_j}$ 上で $UR_A(z)U^{-1}=R_{M_a}(z)$ なので全空間で成り立ち，(ii) と同様に $UAU^{-1}=M_a$．可分なら族は可算．
+\emph{(ii) $A$ は乗法作用素になる.} レゾルベント方程式から $U_\psi R(z)R(w)\psi=(\lambda-z)^{-1}(\lambda-w)^{-1}$（$z\ne w$；$z=w$ は連続性で），連続性で $U_\psi R(z)\varphi=(\lambda-z)^{-1}U_\psi\varphi$（$\varphi\in\Hil_\psi$）．$\Hil_\psi$ はすべての $R(z)$ で不変であり，$R(z)^*=R(\bar z)$ により $\Hil_\psi^\perp$ もすべての $R(z)$ で不変なので $P_{\Hil_\psi}R(z)=R(z)P_{\Hil_\psi}$．よって $\Hil_\psi$ は $A$ を簡約し（$A$ の $\Hil_\psi$ への制限は $\Hil_\psi$ 上の自己共役作用素 $A_\psi$，$\Dom(A_\psi)=R(z)\Hil_\psi$），$U_\psi R_{A_\psi}(z)U_\psi^{-1}=R_{M_\lambda}(z)$．$A_\psi=z+R_{A_\psi}(z)^{-1}$ なので $U_\psi A_\psi U_\psi^{-1}=M_\lambda$．
+\emph{(iii) 直和分解.} Zorn の補題により，互いに直交する巡回部分空間の極大族 $\{\Hil_{\psi_j}\}$ をとる．$\Hil'=(\bigoplus\Hil_{\psi_j})^\perp\ne0$（直和は ch09 \S\ref{sec:09-5}）ならば，$\Hil'$ は $R(z)$ で不変（$R(z)^*=R(\bar z)$ が直和を不変にするので）であり，$\psi\in\Hil'$ の巡回部分空間を加えて極大性に反する．$X=\bigsqcup_j\R$（第 $j$ 成分を $\R_j$ と書き，$E\subset X$ が可測とは各 $\R_j$ との交わり $E\cap\R_j$ が Borel 集合であることをいう），$\mu(E)=\sum_j\mu_{\psi_j}(E\cap\R_j)$（ch09 \S\ref{sec:09-4} の非可算和），$a(\lambda,j)=\lambda$, $U=\bigoplus U_{\psi_j}$ とおくと，各 $\Hil_{\psi_j}$ 上で $UR_A(z)U^{-1}=R_{M_a}(z)$ なので全空間で成り立ち，(ii) と同様に $UAU^{-1}=M_a$．可分なら族は可算．
 \end{proof}
