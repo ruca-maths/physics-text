@@ -30,7 +30,7 @@ F(l_A)\circ\phi_{I,A}\circ(\phi_0\otimes\mathrm{id})=l'_{F(A)},\qquad F(r_A)\cir
 \[
 (F,\gamma)\circ(G,\delta)\defeq\bigl(FG,\ F(\delta_{A,B})\circ\gamma_{G(A),B}\bigr)
 \]
-で，単位を $(\mathrm{id},\mathrm{id})$ で定めると，関手の合成は厳密に結合的・単位的なので，$\mathcal E$ は厳密なモノイダル圏である（合成が \eqref{eq:31-module-functor} を満たすことと，射の積 $\theta\circ\theta'$（水平合成）が射であることは，$\gamma,\delta$ の自然性と \eqref{eq:31-module-functor} から直接確かめられる）．
+で，単位を $(\mathrm{id},\mathrm{id})$ で定めると，関手の合成は厳密に結合的・単位的なので，$\mathcal E$ は厳密なモノイダル圏である（合成が \eqref{eq:31-module-functor} を満たすことと，射の積 $\theta\ast\theta'$（水平合成；自然変換の縦合成 $\circ$ と区別する）が射であることは，$\gamma,\delta$ の自然性と \eqref{eq:31-module-functor} から直接確かめられる）．
 \emph{関手 $L$.} $L(A)\defeq(A\otimes-,\ a_{A,-,-})$，$L(f)\defeq f\otimes\mathrm{id}_-$ とおく．\eqref{eq:31-module-functor} は五角形等式そのものであり，$L(f)$ が射であることは $a$ の自然性．
 \emph{$L$ は充満忠実.} $\theta\colon L(A)\to L(B)$ に対し $f\defeq r_B\circ\theta_I\circ r_A^{-1}\colon A\to B$ とおく．$\theta$ の $X$ についての自然性を $l_X$ に適用し，射の条件と三角等式 $(\mathrm{id}\otimes l_X)\circ a_{A,I,X}=r_A\otimes\mathrm{id}_X$ を用いると
 \begin{align*}
@@ -39,23 +39,27 @@ F(l_A)\circ\phi_{I,A}\circ(\phi_0\otimes\mathrm{id})=l'_{F(A)},\qquad F(r_A)\cir
 \end{align*}
 よって $\theta_X=f\otimes\mathrm{id}_X$，すなわち $\theta=L(f)$（充満）．$L(f)=L(g)$ ならば $f\otimes\mathrm{id}_I=g\otimes\mathrm{id}_I$ で，$r$ の自然性から $f=g$（忠実）．
 \emph{$L$ はモノイダル.} $\phi_{A,B}\colon L(A)\circ L(B)\to L(A\otimes B)$ を成分 $a_{A,B,X}^{-1}\colon A\otimes(B\otimes X)\to(A\otimes B)\otimes X$ で，$\phi_0\colon(\mathrm{id},\mathrm{id})\to L(I)$ を成分 $l_X^{-1}$ で定める．これらが $\mathcal E$ の射であることと，定義~\ref{def:31-monoidal-functor} の三つの等式は，それぞれ五角形等式，Kelly の補題 $l_{A\otimes X}\circ a_{I,A,X}=l_A\otimes\mathrm{id}_X$（五角形等式と三角等式から従う，\RLabel{引用}\cite{M46}），三角等式の書き換えである（例えば右単位の等式の $X$ 成分は $(r_A\otimes\mathrm{id}_X)\circ a_{A,I,X}^{-1}\circ(\mathrm{id}_A\otimes l_X^{-1})=\mathrm{id}$ で，三角等式そのもの）．
-\emph{同値.} $\mathcal E'$ を $\mathcal E$ の充満部分圏で，ある $L(A)$ と同型な対象からなるものとする．$L(A)\circ L(B)\cong L(A\otimes B)$, $(\mathrm{id},\mathrm{id})\cong L(I)$ なので $\mathcal E'$ は積と単位で閉じ，厳密なモノイダル圏である．$L\colon\mathcal C\to\mathcal E'$ は充満忠実かつ本質的全射なので圏同値（ch06 定理~\ref{thm:06-equivalence}）．
+\emph{同値.} $\mathcal E'$ を $\mathcal E$ の充満部分圏で，ある $L(A)$ と同型な対象からなるものとする．$L(A)\circ L(B)\cong L(A\otimes B)$, $(\mathrm{id},\mathrm{id})\cong L(I)$ なので $\mathcal E'$ は積と単位で閉じ，厳密なモノイダル圏である（$\mathcal C$ が局所的に小さいだけで小さくない場合も，より大きな宇宙 $\mathcal U'\ni\mathcal U$ で $\mathcal E$ を構成すればよく，充満部分圏 $\mathcal E'$ は $L$ の充満忠実性から各射集合が $\mathcal C(A,B)$ と全単射になり局所的に小さい：ch06 導入「大きさの約束」・系~\ref{cor:06-yoneda-embedding}）．$L\colon\mathcal C\to\mathcal E'$ は充満忠実かつ本質的全射なので圏同値（ch06 定理~\ref{thm:06-equivalence}）．
 \end{proof}
 
 \subsection{一貫性定理}
 
-\begin{definition}[構造射]
-\index{ご@語}\index{こうぞうしゃ@構造射}%
-対象 $A_1,\dots,A_n$ から $\otimes$, $I$ と括弧で作られる表示を\textbf{語}という（例：$(A_1\otimes I)\otimes(A_2\otimes A_3)$）．語 $w$ の $\mathcal C$ における値を $w_{\mathcal C}$ と書く．$a,l,r$ とその逆，恒等射から $\otimes$ と合成で作られる射を\textbf{構造射}という．
+\begin{definition}[形式的構造射]
+\index{ご@語}\index{けいしきてきこうぞうしゃ@形式的構造射}\index{こうぞうしゃ@構造射}%
+形式変数 $x_1,\dots,x_n$（$n\ge0$）と単位記号 $I$ から $\otimes$ と括弧で作られる表示を\textbf{語}（構文木）という（例：$((x_1\otimes I)\otimes x_2)$）．基本書き換え $a_{u,v,t}\colon(u\otimes v)\otimes t\to u\otimes(v\otimes t)$, $l_u\colon I\otimes u\to u$, $r_u\colon u\otimes I\to u$ とその逆，および各語 $w$ 上の恒等射 $\mathrm{id}_w\colon w\to w$ から，$\otimes$ と（始域・終域の語が一致する）合成のみによって作られる形式的な射 $s\colon w\to w'$ を\textbf{形式的構造射}（略して\textbf{構造射}）という．対象 $A_1,\dots,A_n\in\mathcal C$ を与えると，語 $w$ の $\mathcal C$ における評価 $w_{\mathcal C}\in\mathcal C$ と形式的構造射 $s\colon w\to w'$ の評価 $s_{\mathcal C}\colon w_{\mathcal C}\to w'_{\mathcal C}$ が定まる．
 \end{definition}
 
 \begin{theorem}[Mac Lane の一貫性定理]\label{thm:31-coherence}
-同じ対象の列 $A_1,\dots,A_n$（この順）から作られる二つの語 $w,w'$ の間の構造射 $f,g\colon w_{\mathcal C}\to w'_{\mathcal C}$ は等しい．
+同じ変数列 $x_1,\dots,x_n$ から作られる二つの語 $w,w'$ について，任意の二つの形式的構造射 $s,t\colon w\to w'$ の $\mathcal C$ における評価は等しい：$s_{\mathcal C}=t_{\mathcal C}\colon w_{\mathcal C}\to w'_{\mathcal C}$．
 \end{theorem}
 \begin{proof}
-定理~\ref{thm:31-strictification} の $(L,\phi,\phi_0)$ を用いる．$\mathcal E'$ は厳密なので，語 $w$ の $\mathcal E'$ における値は $L(A_1)\circ\cdots\circ L(A_n)\eqdef\Pi$ である（$I$ は単位に写る）．各語 $w$ に対し，$\phi$, $\phi_0$ とその $\circ$ による積から，同型 $\phi_w\colon\Pi\to L(w_{\mathcal C})$ を語の構成についての帰納法で定める：$\phi_{A_i}=\mathrm{id}$, $\phi_I=\phi_0$, $\phi_{u\otimes v}\defeq\phi_{u_{\mathcal C},v_{\mathcal C}}\circ(\phi_u\circ\phi_v)$．
-\emph{主張：任意の構造射 $s\colon w_{\mathcal C}\to w'_{\mathcal C}$ について $L(s)\circ\phi_w=\phi_{w'}$．} $s=a,l,r$ のときは定義~\ref{def:31-monoidal-functor} の三つの等式（の両辺に $\phi_u\circ\phi_v\circ\phi_t$ を合成したもの）である．逆射については両辺の逆をとる．$s=s_1\otimes s_2$ のときは，$\phi$ の自然性 $L(s_1\otimes s_2)\circ\phi_{u,v}=\phi_{u',v'}\circ(L(s_1)\circ L(s_2))$ と帰納法の仮定から．合成については明らか．
-したがって $L(f)=\phi_{w'}\circ\phi_w^{-1}=L(g)$ で，$L$ は忠実なので $f=g$．
+定理~\ref{thm:31-strictification} の $(L,\phi,\phi_0)$ を用いる．語 $w$ で各 $x_i$ を $L(A_i)$ に，$I$ を $\mathcal E'$ の単位 $(\mathrm{id},\mathrm{id})$ に置き換えて $\mathcal E'$ 内で評価した対象は，$\mathcal E'$ が厳密（結合律・単位律が厳密）なので，語 $w$ の括弧と $I$ の配置によらず $L(A_1)\circ\cdots\circ L(A_n)\eqdef\Pi$ に一致する（$n=0$ なら $\Pi=(\mathrm{id},\mathrm{id})$）．各語 $w$ に対し，$\phi$, $\phi_0$ とその水平合成 $\ast$（$\mathcal E'$ のモノイダル積）および縦合成 $\circ$ から，同型 $\phi_w\colon\Pi\to L(w_{\mathcal C})$ を語の構成についての帰納法で定める：$\phi_{x_i}=\mathrm{id}_{L(A_i)}$，$\phi_I=\phi_0$，$\phi_{u\otimes v}\defeq\phi_{u_{\mathcal C},v_{\mathcal C}}\circ(\phi_u\ast\phi_v)$．
+\emph{主張：任意の形式的構造射 $s\colon w\to w'$ について $L(s_{\mathcal C})\circ\phi_w=\phi_{w'}$．} $s=a_{u,v,t},l_u,r_u$ のときは定義~\ref{def:31-monoidal-functor} の三つの等式（の両辺に $\phi_u\ast\phi_v\ast\phi_t$ などを右から合成したもの）である．逆射については両辺に $L(s_{\mathcal C}^{-1})$ を合成すれば従う．$s=\mathrm{id}_w$ ならば明らか．$s=s_1\otimes s_2\colon u\otimes v\to u'\otimes v'$ のときは，$\phi$ の自然性と $\circ$, $\ast$ の交換法則から
+\[
+L((s_1)_{\mathcal C}\otimes(s_2)_{\mathcal C})\circ\phi_{u_{\mathcal C},v_{\mathcal C}}\circ(\phi_u\ast\phi_v)=\phi_{u'_{\mathcal C},v'_{\mathcal C}}\circ\bigl((L((s_1)_{\mathcal C})\circ\phi_u)\ast(L((s_2)_{\mathcal C})\circ\phi_v)\bigr)=\phi_{u'_{\mathcal C},v'_{\mathcal C}}\circ(\phi_{u'}\ast\phi_{v'})=\phi_{u'\otimes v'}.
+\]
+合成 $s=s_2\circ s_1$（$w\xrightarrow{s_1}w''\xrightarrow{s_2}w'$）については $L((s_2\circ s_1)_{\mathcal C})\circ\phi_w=L((s_2)_{\mathcal C})\circ L((s_1)_{\mathcal C})\circ\phi_w=L((s_2)_{\mathcal C})\circ\phi_{w''}=\phi_{w'}$．
+したがって任意の $s,t\colon w\to w'$ について $L(s_{\mathcal C})=\phi_{w'}\circ\phi_w^{-1}=L(t_{\mathcal C})$ で，$L$ は忠実なので $s_{\mathcal C}=t_{\mathcal C}$．
 \end{proof}
 
 \begin{remark}
@@ -68,5 +72,5 @@ F(l_A)\circ\phi_{I,A}\circ(\phi_0\otimes\mathrm{id})=l'_{F(A)},\qquad F(r_A)\cir
 三角等式と五角形等式から $l_I=r_I$ が従うことを，一貫性定理（定理~\ref{thm:31-coherence}）を用いて示せ．
 \end{exercise}
 \begin{solution}
-$l_I,r_I\colon I\otimes I\to I$ はともに語 $I\otimes I$ から語 $I$ への構造射なので，定理~\ref{thm:31-coherence} により等しい（$n=0$ の場合）．
+$l_I,r_I\colon I\otimes I\to I$ はともに語 $I\otimes I$ から語 $I$ への形式的構造射の評価なので，定理~\ref{thm:31-coherence} により等しい（$n=0$ の場合）．
 \end{solution}
