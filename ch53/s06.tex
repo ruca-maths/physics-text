@@ -50,3 +50,54 @@ $\mathbb E_{\pi_h}[B]=\frac{\sum\pi Be^{\beta hA}}{\sum\pi e^{\beta hA}}$ を $h
 \begin{remark}
 定理~\ref{thm:53-fdt} は，外場に対する応答（散逸）が平衡状態のゆらぎ（相関関数）で決まるという\textbf{揺動散逸関係}であり，Einstein の関係（拡散係数と移動度），Nyquist の定理（熱雑音と電気抵抗），久保公式（輸送係数の Green--久保公式）の原型である．連続状態空間 $\R^d$ では，Brown 運動の生成作用素 $\frac12\Delta$（ch10 \S\ref{sec:10-7}）に外力・ポテンシャル勾配を加えた過減衰 Langevin 方程式および対応する Fokker--Planck 方程式がこの役割を担い，Gibbs 測度 $\propto e^{-\beta V(x)}$ の定常性から Einstein の関係式 $D=\mu\beta^{-1}$（$D$ は拡散係数，$\mu$ は移動度）が得られる（これについては後の \S\ref{sec:53-8} で偏微分方程式として厳密に証明する）．また，補題~\ref{lem:53-dirichlet} により $L$ は $\ell^2(\pi)$ 上で自己共役なので $C_{AB}(t)=\langle A,e^{tL}B\rangle_\pi=\langle B,e^{tL}A\rangle_\pi=C_{BA}(t)$ が成り立ち，応答関数の対称性 $R_{BA}(t)=R_{AB}(t)$（平衡近傍の線形散逸における Onsager の相反関係の有限状態 Markov 版）が従う．巨視的・現象論的な熱力学では，平衡状態の多様体（Legendre 部分多様体；ch47 定理~\ref{thm:47-equilibrium-legendre}）への緩和や散逸を接触 Hamilton 力学でモデル化する試みがある（ch47 \S\ref{sec:47-5}，【仮説】）が，その背後にある線形応答とエントロピー生成（\S\ref{sec:53-5}）を微視的・確率的に与えるのが本節と前節である．一方，Hamilton 力学系や量子系での久保公式の導出では，摂動の 1 次の項が熱力学的極限で一様に正当化されるかという問題（van Kampen の批判）が残り，一般には未解決である（\RLabel{引用}\cite{T15}）．
 \end{remark}
+
+\subsection{Onsager--Casimir の相反定理と Green--久保公式}
+
+上の注意で述べた $\tau=\id$ の場合の自己共役性に代わり，粒子の運動量反転や磁場反転を含む一般の微視的時間反転対称性のもとで，輸送係数行列の普遍的対称性（\textbf{Onsager--Casimir の相反定理}）が成立する．
+
+\begin{theorem}[Onsager--Casimir の相反定理と Green--久保公式]\label{thm:53-onsager-casimir}
+\index{Onsagerのそうはんていり@Onsager の相反定理}\index{Green--Kuboこうしき@Green--久保公式}%
+外部パラメータ（例えば一様磁場）$\mathbf B\in\R^3$ に依存する有限状態上の既約な連続時間 Markov 連鎖族（生成作用素 $L_{\mathbf B}$，遷移率 $w_{\mathbf B}(x,y)$，一意定常分布 $\pi_{\mathbf B}(x)>0$）と状態空間の対合写像（時間反転）$\tau\colon X\to X$（$\tau^2=\id_X$）を考え，ユニタリ対合を $(Tf)(x)\defeq f(\tau x)$ とおく．任意の $x,y\in X$（$x\ne y$）について時間反転を伴う\textbf{一般化詳細つり合い条件}
+\[
+\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x),\qquad \pi_{\mathbf B}(x)\,w_{\mathbf B}(x,y)=\pi_{-\mathbf B}(\tau y)\,w_{-\mathbf B}(\tau y,\tau x)
+\]
+が成り立つとする．時間反転パリティ $\varepsilon_i\in\{\pm 1\}$（$T A_i=\varepsilon_i A_i$）をもつ実観測量の組 $\{A_i\}$ に対し，揺らぎ $\tilde A_i\defeq A_i-\mathbb E_{\pi_{\mathbf B}}[A_i]$ の時間相関 $C_{ij}(t;\mathbf B)\defeq\ip{\tilde A_i}{\ee^{tL_{\mathbf B}}\tilde A_j}_{\pi_{\mathbf B}}$（$t\ge 0$）と \textbf{Green--久保輸送係数行列}
+\[
+L_{ij}(\mathbf B)\defeq\int_0^\infty C_{ij}(t;\mathbf B)\,\dd t
+\]
+について次が成り立つ：
+\begin{enumerate}
+\item \emph{時間反転随伴関係}：$\ell^2(\pi_{\mathbf B})$ と $\ell^2(\pi_{-\mathbf B})$ の内積に関して $(L_{\mathbf B})^*_{\pi_{\mathbf B}}=T L_{-\mathbf B} T$ かつ $(\ee^{t L_{\mathbf B}})^*_{\pi_{\mathbf B}}=T\ee^{t L_{-\mathbf B}}T$ である．
+\item \emph{Onsager--Casimir の相反関係}：
+\[
+C_{ij}(t;\mathbf B)=\varepsilon_i\varepsilon_j\,C_{ji}(t;-\mathbf B),\qquad L_{ij}(\mathbf B)=\varepsilon_i\varepsilon_j\,L_{ji}(-\mathbf B).
+\]
+とくに $\mathbf B=\mathbf 0$ かつ共通パリティ $\varepsilon_i=\varepsilon_j$ のとき輸送係数行列は対称（$L_{ij}(\mathbf 0)=L_{ji}(\mathbf 0)$，\textbf{Onsager の相反定理}）であり，さらに任意の $c\in\R^m$ に対し $\sum_{i,j}c_i c_j L_{ij}(\mathbf 0)\ge 0$（熱力学第 2 法則のエントロピー生成非負性）を満たす．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 任意の $f,g\in\R^X$ に対し，$\pi_{-\mathbf B}$ が $w_{-\mathbf B}$ の定常分布であることから各 $x'\in X$ で $\sum_{y'\ne x'}\pi_{-\mathbf B}(y')w_{-\mathbf B}(y',x')=\pi_{-\mathbf B}(x')\sum_{y'\ne x'}w_{-\mathbf B}(x',y')$ である．一般化詳細つり合い条件を用いて変数置換 $x'=\tau y, y'=\tau x$ を行うと，
+\begin{align*}
+\ip{f}{L_{\mathbf B}g}_{\pi_{\mathbf B}}&=\sum_{x\ne y}\pi_{\mathbf B}(x)w_{\mathbf B}(x,y)f(x)g(y)-\sum_x\pi_{\mathbf B}(x)\Bigl(\sum_{y\ne x}w_{\mathbf B}(x,y)\Bigr)f(x)g(x)\\
+&=\sum_{x'\ne y'}\pi_{-\mathbf B}(x')w_{-\mathbf B}(x',y')(Tg)(x')(Tf)(y')-\sum_{x'}\Bigl(\sum_{y'\ne x'}\pi_{-\mathbf B}(y')w_{-\mathbf B}(y',x')\Bigr)(Tg)(x')(Tf)(x')\\
+&=\ip{Tg}{L_{-\mathbf B}(Tf)}_{\pi_{-\mathbf B}}=\ip{L_{-\mathbf B}(Tf)}{Tg}_{\pi_{-\mathbf B}}=\ip{T L_{-\mathbf B}T f}{g}_{\pi_{\mathbf B}}
+\end{align*}
+を得る（最後の等号は $\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x)$ と実内積の対称性による）．よって $\ell^2(\pi_{\mathbf B})$ から見た随伴は $T L_{-\mathbf B}T$ であり，$T^2=\id$ より指数関数 $\ee^{tL_{\mathbf B}}$ についても $(\ee^{t L_{\mathbf B}})^*_{\pi_{\mathbf B}}=T\ee^{t L_{-\mathbf B}}T$ が成り立つ（$\mathbf B$ を $-\mathbf B$ に替えた共役関係は $\ip{f}{\ee^{t L_{\mathbf B}} g}_{\pi_{\mathbf B}}=\ip{T\ee^{t L_{-\mathbf B}}Tf}{g}_{\pi_{\mathbf B}}=\ip{\ee^{t L_{-\mathbf B}}Tf}{Tg}_{\pi_{-\mathbf B}}$ である）．
+
+(2) $\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x)$ と $T A_i=\varepsilon_i A_i$ から $\mathbb E_{\pi_{\mathbf B}}[A_i]=\varepsilon_i\mathbb E_{\pi_{-\mathbf B}}[A_i]$ ゆえ $T\tilde A_i=\varepsilon_i\tilde A_i$ である（$|\varepsilon_i|=1$）．上の関係式を $f=\tilde A_i$, $g=\tilde A_j$ に適用すると，既約 Markov 連鎖のスペクトルギャップにより $t\to\infty$ で $C_{ij}(t;\mathbf B)$ は指数減衰して $\int_0^\infty$ が収束し，
+\[
+C_{ij}(t;\mathbf B)=\ip{\tilde A_i}{\ee^{tL_{\mathbf B}}\tilde A_j}_{\pi_{\mathbf B}}=\ip{\ee^{t L_{-\mathbf B}}(T\tilde A_i)}{T\tilde A_j}_{\pi_{-\mathbf B}}=\varepsilon_i\varepsilon_j\ip{\tilde A_j}{\ee^{t L_{-\mathbf B}}\tilde A_i}_{\pi_{-\mathbf B}}=\varepsilon_i\varepsilon_j\,C_{ji}(t;-\mathbf B)
+\]
+が得られる．$t\in[0,\infty)$ で積分すれば $L_{ij}(\mathbf B)=\varepsilon_i\varepsilon_j L_{ji}(-\mathbf B)$ が従う（定理~\ref{thm:53-fdt} により応答関数についても $R_{ji}(t;\mathbf B)=\varepsilon_i\varepsilon_j R_{ij}(t;-\mathbf B)$）．最後に $\mathbf B=\mathbf 0$, $\varepsilon_i=\varepsilon_j\eqdef\varepsilon$ とおき $F(t)\defeq\sum_i c_i\tilde A_i(X_t)$ と定めると定常過程の相関 $C_{FF}(t)=C_{FF}(-t)$（実際 $C_{ij}(0)=C_{ji}(0)$ と反復対称性）により，任意の $T_0>0$ で
+\[
+0\le\frac{1}{2T_0}\mathbb E_{\pi_{\mathbf 0}}\biggl[\Bigl(\int_0^{T_0} F(t)\,\dd t\Bigr)^2\biggr]=\sum_{i,j}c_i c_j\int_0^{T_0}\Bigl(1-\frac{t}{T_0}\Bigr)C_{ij}(t;\mathbf 0)\,\dd t\xrightarrow{T_0\to\infty}\sum_{i,j}c_i c_j L_{ij}(\mathbf 0)
+\]
+となる（優収束定理による極限）．よって $L(\mathbf 0)$ は半正定値である．
+\end{proof}
+
+\begin{example}[熱電効果と磁場中 Hall 伝導度の相反性]\label{ex:53-onsager-thermoelectric}
+\begin{enumerate}
+\item \emph{熱電効果の Thomson 関係.} 電流密度 $J_e$（$\varepsilon_e=-1$）と熱流束 $J_q$（$\varepsilon_q=-1$）はともに時間反転奇であり $\mathbf B=\mathbf 0$ ゆえ定理~\ref{thm:53-onsager-casimir}(2) から $L_{eq}=L_{qe}$ が成り立つ．これから電気伝導・Seebeck 係数 $S$・Peltier 係数 $\Pi$ を結びつける第 $2$ Thomson 関係 $\Pi=TS$ が現象論的仮定なしに導かれる．
+\item \emph{磁場中の伝導度テンソル.} 外部磁場 $\mathbf B$ のもとでの電気伝導度テンソル $\sigma_{\alpha\beta}(\mathbf B)$ は電流成分の同じパリティにより $\sigma_{\alpha\beta}(\mathbf B)=\sigma_{\beta\alpha}(-\mathbf B)$ を満たし，Hall 成分 $(\sigma_{xy}-\sigma_{yx})/2$ は $\mathbf B$ の奇関数として現れる．
+\end{enumerate}
+\end{example}

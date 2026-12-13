@@ -72,3 +72,36 @@ $\psi\defeq\log f$ は連続で $\psi(v)+\psi(v_*)=\psi(v')+\psi(v'_*)$ を満�
 \begin{remark}[H 定理の意味と限界]
 $-H$ は Boltzmann のエントロピー（の $k$ 倍を除いたもの；$k$ は Boltzmann 定数）であり，H 定理は Boltzmann 方程式が不可逆であることを示す．しかしこれは Boltzmann 方程式という近似方程式についての定理であり，可逆な Hamilton 力学についての定理ではない．Liouville 方程式の解 $f_N$ については Gibbs のエントロピー $-\int f_N\log f_N$ は時間によらない（$\Phi_t$ が測度を保つので）．不可逆性は分子的混沌の仮定（\S\ref{sec:53-1}）を通して入る．
 \end{remark}
+
+\subsection{局所平衡・Euler 方程式と Chapman--Enskog 展開の骨格}
+
+系~\ref{cor:53-conservation} の衝突不変量は，空間非一様な分布 $f_\varepsilon(t,x,v)$ が平均自由行程と巨視的スケールの比（Knudsen 数）$\varepsilon>0$ が小さい極限で，巨視的な流体力学方程式（\textbf{Euler 方程式}および粘性・熱伝導を含む \textbf{Navier--Stokes--Fourier 方程式}）に閉じることを導く．
+
+\begin{proposition}[巨視的保存則・Euler 方程式と Chapman--Enskog 展開]\label{prop:53-euler-ce}
+\index{Eulerほうていしき@Euler 方程式}\index{Chapman--Enskogてんかい@Chapman--Enskog 展開}\index{Navier--Stokesほうていしき@Navier--Stokes 方程式}%
+スケール変換された Boltzmann 方程式 $\partial_t f_\varepsilon+v\cdot\nabla_x f_\varepsilon=\frac{1}{\varepsilon}Q(f_\varepsilon,f_\varepsilon)$ の滑らかで速度につき急減少する解 $f$ に対し，巨視的質量密度 $\rho\defeq\int_{\R^3}f\,\dd v$，平均流速 $u\defeq\rho^{-1}\int_{\R^3}v f\,\dd v$，内部温度 $\theta\defeq\frac{1}{3\rho}\int_{\R^3}|v-u|^2 f\,\dd v$，応力テンソル $P_{ij}\defeq\int_{\R^3}(v_i-u_i)(v_j-u_j)f\,\dd v$，全エネルギー密度 $E\defeq\frac{1}{2}\rho|u|^2+\frac{3}{2}\rho\theta$，および熱流束 $\mathbf q\defeq\int_{\R^3}\frac{1}{2}|v-u|^2(v-u)f\,\dd v$ を定義する．
+\begin{enumerate}
+\item \emph{厳密な巨視的保存則}：衝突不変量 $\varphi\in\{1,v_i,\frac{1}{2}|v|^2\}$ により衝突項の積分が消えるため（系~\ref{cor:53-conservation}），任意の $\varepsilon>0$ で
+\[
+\partial_t\rho+\nabla_x\cdot(\rho u)=0,\qquad \partial_t(\rho u_i)+\sum_{j=1}^3\partial_j(\rho u_i u_j+P_{ij})=0,\qquad \partial_t E+\nabla_x\cdot(E u+P u+\mathbf q)=0
+\]
+が厳密に成り立つ．
+\item \emph{0 次近似：圧縮性 Euler 方程式}：$\varepsilon\downarrow 0$ で $f_\varepsilon$ が $Q(f^{(0)},f^{(0)})=0$ を満たす局所平衡 Maxwell 分布（命題~\ref{prop:53-maxwellian}）
+\[
+M_{\rho,u,\theta}(t,x,v)\defeq\frac{\rho(t,x)}{(2\pi\theta(t,x))^{3/2}}\exp\Bigl(-\frac{|v-u(t,x)|^2}{2\theta(t,x)}\Bigr)
+\]
+へ収束するとき，等方圧力 $p\defeq\rho\theta$ を用いて $P_{ij}^{(0)}=p\delta_{ij}$，$\mathbf q^{(0)}=\mathbf 0$ となり，上式は \textbf{圧縮性 Euler 方程式}に閉じる．
+\item \emph{1 次近似（Chapman--Enskog 展開）：Navier--Stokes 構造と輸送係数の正値性}：形式展開 $f_\varepsilon=M(1+\varepsilon\phi^{(1)}+O(\varepsilon^2))$（$M=M_{\rho,u,\theta}$）を代入すると，$O(1)$ で線形化衝突作用素 $\mathcal L\psi(v)\defeq\int_{\R^3}\int_{S^2}M_*\bigl(\psi'+\psi'_*-\psi-\psi_*\bigr)b\,\dd\omega\,\dd v_*$ に関する方程式
+\[
+\mathcal L\phi^{(1)}=\frac{(\partial_t+v\cdot\nabla_x)M}{M}=\frac{1}{2\theta}\sum_{i,j=1}^3 A_{ij}(c)\sigma_{ij}(u)+\sum_{j=1}^3 B_j(c)\frac{\partial_j\theta}{\theta}\qquad(c\defeq v-u)
+\]
+を得る（ここに $\partial_t M$ の項は Euler 方程式を用いて消去し，$A_{ij}(c)=c_i c_j-\frac{1}{3}|c|^2\delta_{ij}$，$\sigma_{ij}(u)=\partial_i u_j+\partial_j u_i-\frac{2}{3}\delta_{ij}\operatorname{div}u$，$B_j(c)=(\frac{|c|^2}{2\theta}-\frac{5}{2})c_j$ である）．重み付き空間 $L^2(\R^3,M\,\dd v)$ において $\mathcal L$ は対称非正（$\ip{\psi}{\mathcal L\psi}_M=-\frac{1}{4}\iiint M M_*(\psi'+\psi'_*-\psi-\psi_*)^2 b\le 0$），$\ker\mathcal L=\spn\{1,v,|v|^2\}$ であり，右辺は $(\ker\mathcal L)^\perp$ に属する（\RLabel{引用}\cite{T08}）．したがって一意解 $\phi^{(1)}\in(\ker\mathcal L)^\perp$ から求まる $1$ 次粘性応力・熱流束は正の輸送係数（粘性率 $\eta=-\frac{\theta}{10}\ip{A_{ij}}{\mathcal L^{-1}A_{ij}}_M>0$，熱伝導率 $\kappa=-\frac{1}{3\theta^2}\ip{B_j}{\mathcal L^{-1}B_j}_M>0$，回転対称性による）をもち，
+\[
+P_{ij}=p\delta_{ij}-\varepsilon\eta\,\sigma_{ij}(u),\qquad \mathbf q=-\varepsilon\kappa\,\nabla_x\theta
+\]
+（Newton の粘性法則と Fourier の熱伝導法則）となって\textbf{圧縮性 Navier--Stokes--Fourier 方程式}が現れる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $c\defeq v-u$ とおくと定義により $\int c_i f\,\dd v=0$ であるから，$\int v_i v_j f\,\dd v=\int(u_i+c_i)(u_j+c_j)f\,\dd v=\rho u_i u_j+P_{ij}$，また $\int\frac{1}{2}|v|^2 v_j f\,\dd v=\int\frac{1}{2}(|u|^2+2u\cdot c+|c|^2)(u_j+c_j)f\,\dd v=\bigl(\frac{1}{2}\rho|u|^2+\frac{3}{2}\rho\theta\bigr)u_j+\sum_i P_{ij}u_i+q_j$ が得られる（$c_j$ に関する 1 次項が $\int c_j f=0$ で消える）．これらを $\partial_t f+v\cdot\nabla_x f=\varepsilon^{-1}Q(f,f)$ に $1,v_i,\frac{1}{2}|v|^2$ を掛けて速度積分した式に代入すれば，$\int Q\varphi\,\dd v=0$ より 3 本の保存則が厳密に従う．(2) $M_{\rho,u,\theta}$ は $c$ について等方ガウス分布なので，$\int c_i c_j M\,\dd v=\delta_{ij}\rho\theta$，奇関数積分により $\int |c|^2 c_j M\,\dd v=0$ となり $P^{(0)}=p\delta_{ij}$，$\mathbf q^{(0)}=\mathbf 0$．(3) $\mathcal L$ の対称非正性は補題~\ref{lem:53-weak} を $\psi=\phi$, $\varphi=\psi$（あるいは $f=M(1+\delta\psi)$ の H 関数の $2$ 階変分）に適用して得られ，非退化直交補空間での逆写像 $-\mathcal L^{-1}>0$ と回転群 $\SO(3)$ 表現の Schur の補題（トレースレス $2$ 階対称テンソル $A_{ij}$ とベクトル $B_j$ の直交性）から $\eta>0$, $\kappa>0$ の輸送法則が導かれる．
+\end{proof}
