@@ -70,6 +70,18 @@ $\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$
 が成り立つことをいう．これは「$A$ の点列 $x_k\to a$ ならば $f(x_k)\to f(a)$」と同値であり（ch01 命題~\ref{prop:01-seq-cont} と同じ証明），$f$ が連続 $\Leftrightarrow$ 各成分 $f_i$ が連続．
 \end{definition}
 
+\begin{definition}[多変数関数の極限]\label{def:03-limit}
+$A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対し $(B(a,\delta)\setminus\{a\})\cap A\ne\emptyset$ となる点；\S\ref{sec:03-1} の定義~\ref{def:03-open} による近傍に同じ）において，$f\colon A\to\R^m$ が $x\to a$ で $L\in\R^m$ に収束する（$\lim_{x\to a}f(x)=L$）とは，
+\[
+\forall\varepsilon>0\ \exists\delta>0\ \forall x\in A\quad\bigl(0<\norm{x-a}<\delta\Rightarrow\norm{f(x)-L}<\varepsilon\bigr)
+\]
+が成り立つことをいう．ch01 命題~\ref{prop:01-seq-limit}，\ref{prop:01-func-limit-props} と同様に，これは「$x_k\in A\setminus\{a\},\ x_k\to a\Rightarrow f(x_k)\to L$」および「すべての成分で $\lim_{x\to a}f_i(x)=L_i$」と同値であり，和・スカラー倍・内積（および $m=1$ の積・商）の極限法則がそのまま成り立つ．
+\end{definition}
+
+\begin{example}[経路依存により極限が存在しない例]\label{ex:03-limit-path}
+2 変数関数 $f\colon\R^2\setminus\{(0,0)\}\to\R$ を $f(x,y)\defeq\frac{x^2 y}{x^4+y^2}$ で定める．原点を通る任意の直線 $y=mx$（$m\in\R$）に沿うと $f(x,mx)=\frac{m x^3}{x^4+m^2 x^2}=\frac{mx}{x^2+m^2}\to0$（$x\to0$，$m=0$ なら恒等的に $0$），直線 $x=0$ 上でも $f(0,y)=0$ である．しかし放物線 $y=x^2$（$x\ne0$）に沿って $(x,x^2)\to(0,0)$ とすると $f(x,x^2)=\frac{x^4}{2x^4}=\frac12\ne0$ となる．したがって $\lim_{(x,y)\to(0,0)}f(x,y)$ は存在しない．
+\end{example}
+
 \begin{proposition}[連続写像と開集合]\label{prop:03-cont-open}
 $U\subset\R^n$ を開集合とする．$f\colon U\to\R^m$ が連続 $\Leftrightarrow$ 任意の開集合 $V\subset\R^m$ について $f^{-1}(V)$ は開集合．
 \end{proposition}
@@ -101,6 +113,14 @@ $K\subset\R^n$ について次は同値である．
 (b)$\Rightarrow$(a)：有界でなければ $\norm{x_k}\ge k$ の点列 $x_k\in K$ は収束部分列をもたない．閉でなければ $K$ の点列で極限 $x\notin K$ をもつものがあり，その部分列の極限も $x\notin K$．
 (a)$\Rightarrow$(c)：$K$ を含む閉立方体 $C_0$ をとり，有限部分被覆がないと仮定する．$C_0$ を各辺の二等分で $2^n$ 個の閉立方体に分けると，そのうち少なくとも一つ $C_1$ について $C_1\cap K$ は有限部分被覆をもたない．繰り返して $C_0\supset C_1\supset\cdots$（辺の長さ $2^{-k}\ell$）を得る．区間縮小法（ch01 定理~\ref{thm:01-nested}）を座標ごとに適用して $p\in\bigcap_kC_k$ をとる．各 $C_k\cap K\ne\emptyset$ なので $p$ に収束する $K$ の点列があり，$p\in K$．$p\in U_\alpha$, $B(p,r)\subset U_\alpha$ とすると，$\sqrt n2^{-k}\ell<r$ となる $k$ で $C_k\subset U_\alpha$ となり矛盾．
 (c)$\Rightarrow$(a)：開被覆 $\{B(0,k)\}_{k\ge1}$ の有限部分被覆から有界．$x\notin K$ について開被覆 $\{\R^n\setminus\bar B(x,1/k)\}_k$ の有限部分被覆から，ある $k$ で $K\subset\R^n\setminus\bar B(x,1/k)$，すなわち $B(x,1/k)\cap K=\emptyset$．よって $\R^n\setminus K$ は開．
+\end{proof}
+
+\begin{corollary}[Cantor の共通部分定理（$\R^n$ 版）]\label{cor:03-cantor-intersection}
+\index{Cantorのきょうつうぶぶんていり@Cantor の共通部分定理}%
+$\R^n$ の空でないコンパクト集合の減少列 $K_1\supset K_2\supset K_3\supset\cdots$ に対して $\bigcap_{m=1}^\infty K_m\ne\emptyset$ が成り立つ．
+\end{corollary}
+\begin{proof}
+各 $m\ge1$ について $x_m\in K_m$ を選ぶと，すべての $m$ で $x_m\in K_1$ である．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）より $K_1$ は点列コンパクトゆえ，収束部分列 $x_{m_k}\to x_*\in K_1$ が存在する．任意の $m\ge1$ に対し $m_k\ge m$ で $x_{m_k}\in K_m$ であり，$K_m$ は閉集合ゆえ $x_*\in K_m$ となる．したがって $x_*\in\bigcap_{m=1}^\infty K_m$．
 \end{proof}
 
 \begin{proposition}[コンパクト集合上の連続関数]\label{prop:03-compact-cont}
@@ -147,6 +167,24 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 前半：$f(x)<c<f(y)$ について $f\circ\gamma$ に 1 変数の中間値の定理（ch01 定理~\ref{thm:01-ivt}）．
 後半：$x\in U$ を固定し，$x$ と折れ線で結べる点の集合を $W$ とする．$W$ は開（球 $B(y,r)\subset U$ の点は $y$ と座標軸に平行な高々 $n$ 本の線分で結べる）．$U\setminus W$ も同じ理由で開．$x$ から $y\in U$ への道 $\gamma$ について $\{t\st\gamma(t)\in W\}$ は $[0,1]$ の開かつ閉な（相対位相で）部分集合で $0$ を含むので，$\sup$ の議論（ch01 の連続性）で $[0,1]$ 全体．よって $W=U$．
 \end{proof}
+
+\begin{definition}[連結性]\label{def:03-connected-def}
+\index{れんけつ@連結}%
+部分集合 $A\subset\R^n$ が\textbf{連結}であるとは，$U\cap A\ne\emptyset$，$V\cap A\ne\emptyset$，$U\cap V\cap A=\emptyset$，$A\subset U\cup V$ を満たす開集合 $U,V\subset\R^n$ が存在しないことをいう．
+\end{definition}
+
+\begin{proposition}[連結性と開集合での弧状連結との同値性]\label{prop:03-conn-path}
+\begin{enumerate}
+\item $A\subset\R^n$ が弧状連結ならば $A$ は連結である．また連結な集合 $A$ の閉包 $\bar A$ も連結である．
+\item 開集合 $U\subset\R^n$ については，「$U$ が連結」「$U$ が弧状連結」「$U$ の任意の 2 点が座標軸に平行な折れ線で $U$ 内で結べる」の三つは互いに同値である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A$ が弧状連結であり，開集合 $U,V$ が $U\cap A\ne\emptyset$, $V\cap A\ne\emptyset$, $U\cap V\cap A=\emptyset$, $A\subset U\cup V$ を満たすと仮定する．$x\in U\cap A$，$y\in V\cap A$ を結ぶ道 $\gamma\colon[0,1]\to A$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in U\}$ の上限 $t_*\defeq\sup S\in[0,1]$ を考える．$\gamma(t_*)\in A\subset U\cup V$ であるが，$\gamma(t_*)\in U$ なら連続性より $t_*$ の近傍で $\gamma(t)\in U$ となるため $t_*=1$ かつ $y=\gamma(1)\in U\cap V\cap A=\emptyset$ となり矛盾する．また $\gamma(t_*)\in V$ なら $t_*$ の近傍で $\gamma(t)\in V\cap A$（したがって $\gamma(t)\notin U$）となり，$t_*=\sup S$ に矛盾する．よって $A$ は連結である．閉包について，開集合 $U,V$ が $\bar A$ を分離すれば $U\cap\bar A\ne\emptyset\Rightarrow U\cap A\ne\emptyset$，$V\cap\bar A\ne\emptyset\Rightarrow V\cap A\ne\emptyset$ より $A$ も分離されるため，$\bar A$ は連結である．
+(2) 折れ線連結 $\Rightarrow$ 弧状連結 $\Rightarrow$ 連結は自明および (1) から．逆に $U$ を連結な開集合とし，空なら自明ゆえ $x\in U$ を固定して命題~\ref{prop:03-connected} と同様に折れ線で結べる集合 $W\subset U$ と補集合 $V\defeq U\setminus W$ をとると，$W$ と $V$ はともに開集合で $U=W\cup V$, $W\cap V=\emptyset$, $x\in W$ である．連結性から $V=\emptyset$ すなわち $W=U$ を得る．
+\end{proof}
+
+一般の閉集合では連結であっても弧状連結とは限らない：演習~\ref{ex:03-s1-closure} の位相幾何学者の正弦曲線 $\bar A$ は，弧状連結な集合 $A$ の閉包ゆえ (1) により連結であるが，弧状連結ではない代表的反例である．
 
 \subsection*{\S\ref{sec:03-1} の演習}
 

@@ -117,6 +117,34 @@ U(P,f)-L(P,f)\le2B\varepsilon+\tfrac1k|R|<(2B+|R|)\varepsilon .
 (1) $\partial(E_1\cup E_2),\partial(E_1\cap E_2),\partial(E_1\setminus E_2)\subset\partial E_1\cup\partial E_2$．(2) $f\1_E$ の不連続点は $\partial E$ に含まれる．(3) 前半：$\int\1_E=0$ ならば任意の $\varepsilon$ について $U(P,\1_E)<\varepsilon$ となる $P$ があり，$\bar E$ は $E$ と交わる小矩形の和に含まれる．逆も同様．後半：$f\1_{E_i}=(f\1_{E_1\cup E_2})\1_{E_i}$ の不連続点は $f\1_{E_1\cup E_2}$ の不連続点と $\partial E_i$ の和に含まれるので，$f$ は $E_i$ 上積分可能．$\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ と，体積 $0$ の集合上の有界関数の積分が $0$ であることから結論．(4) 境界は二つのグラフ（命題~\ref{prop:03-null-examples}(3)）と $\partial K\times[\min\phi_1,\max\phi_2]$ に含まれ，後者も測度零（$\partial K$ を総体積 $<\varepsilon$ で覆い高さを掛ける）．
 \end{proof}
 
+\begin{example}[Jordan 非可測集合の反例]\label{ex:03-non-jordan}
+$E\defeq[0,1]^n\cap\Q^n$ は可算集合であるから測度零である（命題~\ref{prop:03-null-examples}(1)）．しかし有理数の稠密性より $\bar E=[0,1]^n$ かつ $E^\circ=\emptyset$ であるため，境界 $\partial E=\bar E\setminus E^\circ=[0,1]^n$ は体積 $1$ の閉矩形であり測度零ではない（命題~\ref{prop:03-null-examples}(5)）．したがって $E$ は Jordan 可測ではない（「測度零」と「閉包が測度零」すなわち $|E|=0$ の違いに注意）．
+\end{example}
+
+\begin{proposition}[多変数の広義 Riemann 積分と増大列の独立性]\label{prop:03-improper-rn}
+\index{きんじぞうだいれつ@近似増大列}%
+開集合 $U\subset\R^n$ に対し，コンパクトな Jordan 可測集合の列 $K_1\subset K_2\subset\cdots\subset U$ であって「任意のコンパクト集合 $K\subset U$ に対しある $m\ge1$ で $K\subset K_m$」を満たすものを $U$ の\textbf{近似増大列}という（たとえば $U\cap[-m,m]^n$ の内側に含まれる一辺 $2^{-m}$ の格子閉立方体の和をとれば常に存在する）．
+\begin{enumerate}
+\item $U$ 上の非負連続関数 $f\ge0$ に対して，極限 $\int_U f\defeq\lim_{m\to\infty}\int_{K_m}f\in[0,\infty]$ は近似増大列 $(K_m)$ の選び方によらない．
+\item 一般の連続関数 $f\colon U\to\R$ について $f^\pm\defeq\max\{\pm f,0\}$ とおくとき，$\int_U|f|<\infty$ ならば $\int_U f\defeq\int_U f^+-\int_U f^-$ は任意の近似増大列に対して $\lim_{m\to\infty}\int_{K_m}f=\int_U f$ を満たし（\textbf{絶対可積分}），線形性と単調性をもつ．さらに \S\ref{sec:03-7} の $C^1$ 微分同相 $\Phi\colon U\to V$ の下で $\int_V f=\int_U(f\circ\Phi)|\det D\Phi|$ がそのまま成り立つ（$f\ge0$ または絶対可積分の場合）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $(K_m)$ と $(L_j)$ を $U$ の二つの近似増大列とする．$m$ を固定すると $K_m$ はコンパクトゆえある $j_0$ ですべての $j\ge j_0$ に対し $K_m\subset L_j$ となり，$f\ge0$ より $f\1_{K_m}\le f\1_{L_j}$ ゆえ $\int_{K_m}f\le\int_{L_j}f$．$j\to\infty$ 次いで $m\to\infty$ とすれば $\lim_m\int_{K_m}f\le\lim_j\int_{L_j}f$ であり，対称性から等号が成り立つ．
+(2) $0\le f^\pm\le|f|$ より $\int_U|f|<\infty$ ならば $\int_U f^\pm<\infty$ であり，$\int_{K_m}f=\int_{K_m}f^+-\int_{K_m}f^-\to\int_U f^+-\int_U f^-$ は $(K_m)$ によらない．線形性・単調性は各 $K_m$ での性質から極限により従う．最後に $\Phi\colon U\to V$ が $C^1$ 微分同相ならば，定理~\ref{thm:03-cov-jordan} より $(\Phi(K_m))$ はコンパクト Jordan 可測集合からなる $V$ の近似増大列となり，極限をとって変数変換公式を得る．
+\end{proof}
+
+\begin{proposition}[多変数積分の平均値の定理]\label{prop:03-int-mvt-rn}
+$E\subset\R^n$ を弧状連結なコンパクト Jordan 可測集合とし，$f\colon E\to\R$ を連続，$g\colon E\to\R$ を非負かつ Jordan 可積分とする．このときある点 $c\in E$ が存在して
+\[
+\int_E f(x)g(x)\,\dd x=f(c)\int_E g(x)\,\dd x
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$\int_E g=0$ ならば $\bigl|\int_E fg\bigr|\le\norm f_\infty\int_E g=0$ より任意の $c\in E$ で等式が成り立つ．$\int_E g>0$ のときは $m\defeq\min_E f$, $M\defeq\max_E f$（命題~\ref{prop:03-compact-cont}(1)）とおくと $m\int_E g\le\int_E fg\le M\int_E g$ ゆえ $\mu\defeq\int_E fg/\int_E g\in[m,M]$ であり，領域上の中間値の定理（命題~\ref{prop:03-connected}）により $f(c)=\mu$ となる $c\in E$ が存在する．
+\end{proof}
+
 \subsection{Fubini の定理}
 
 \begin{theorem}[Fubini（Riemann 積分版）]\label{thm:03-fubini}

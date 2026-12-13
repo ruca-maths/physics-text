@@ -70,6 +70,24 @@ $\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd 
 単位円 $\gamma(t)=(\cos t,\sin t)$, $t\in[0,2\pi]$ の弧長は $\int_0^{2\pi}1\,\dd t=2\pi$．これにより ch01 で冪級数から定義した $\pi$ が円周率（円周と直径の比）と一致することが確かめられる．
 \end{example}
 
+\begin{proposition}[弧長パラメータ表示と Frenet--Serret の公式]\label{prop:03-frenet}
+\index{こちょうぱらめーたひょうじ@弧長パラメータ表示}\index{きょくりつ@曲率（空間曲線の）}\index{れいりつ@捩率}\index{Frenet-Serretのこうしき@Frenet--Serret の公式}%
+\begin{enumerate}
+\item 正則な $C^1$ 曲線 $\gamma\colon[a,b]\to\R^n$（すべての $t\in[a,b]$ で $\gamma'(t)\ne0$）に対し，弧長関数 $s(t)\defeq\int_a^t\norm{\gamma'(u)}\,\dd u$ は $[a,b]$ から $[0,L]$（$L\defeq L(\gamma)$）への狭義単調増加な $C^1$ 微分同相である．逆写像を $t(s)\defeq s^{-1}(s)$ とおけば，再パラメータ化 $\tilde\gamma(s)\defeq\gamma(t(s))$ はすべての $s\in[0,L]$ で単位速さ $\norm{\tilde\gamma'(s)}=1$ を満たす（\textbf{弧長パラメータ表示}）．
+\item $\R^3$ の $C^3$ 級単位速さ曲線 $\tilde\gamma\colon[0,L]\to\R^3$ について，単位接ベクトル $T\defeq\tilde\gamma'$ と\textbf{曲率} $\kappa\defeq\norm{T'}$ が $\kappa(s)>0$ を満たす範囲で，主法線ベクトル $N\defeq T'/\kappa$，従法線ベクトル $B\defeq T\times N$，および\textbf{捩率} $\tau\defeq -B'\cdot N$ を定める．このとき $(T,N,B)$ は右手系正規直交基底をなし，\textbf{Frenet--Serret の公式}
+\[
+T'=\kappa N,\qquad
+N'=-\kappa T+\tau B,\qquad
+B'=-\tau N
+\]
+が成り立つ．さらに一般の正則 $C^3$ 曲線 $\gamma(t)=\tilde\gamma(s(t))$（$\kappa>0$）の加速度は $\gamma''(t)=\ddot s\,T+\kappa\dot s^2\,N$（接線加速度と向心加速度）と分解される．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $s'(t)=\norm{\gamma'(t)}>0$ かつ連続であるから $s$ は狭義単調増加な $C^1$ 全単射であり，逆関数の微分（ch01 命題~\ref{prop:01-inv-diff}）より $t(s)$ も $C^1$ 級で $t'(s)=1/\norm{\gamma'(t(s))}$．連鎖律より $\tilde\gamma'(s)=\gamma'(t(s))/\norm{\gamma'(t(s))}$ ゆえ $\norm{\tilde\gamma'(s)}=1$．
+(2) $T\cdot T=1$ を微分すると $T\cdot T'=0$ すなわち $T\perp N$（$\norm N=1$）であり，ch02 命題~\ref{prop:02-cross-product} より $B=T\times N$ は $T,N$ に直交する単位ベクトルで $N\times B=T$，$B\times T=N$ を満たす．$T'=\kappa N$ は定義そのものである．次に $B=T\times N$ を微分すると $B'=T'\times N+T\times N'=T\times N'$（$T'\parallel N$ ゆえ $T'\times N=0$）から $B'\perp T$ であり，$B\cdot B=1$ の微分から $B'\perp B$ となる．正規直交基底 $(T,N,B)$ で展開すれば $B'=(B'\cdot N)N=-\tau N$．さらに $N=B\times T$ を微分すると $N'=B'\times T+B\times T'=(-\tau N)\times T+B\times(\kappa N)=-\kappa T+\tau B$ を得る．最後に $\gamma'(t)=\dot s\,T(s(t))$ を $t$ で微分すれば $\gamma''(t)=\ddot s\,T+\dot s^2 T'=\ddot s\,T+\kappa\dot s^2 N$ となる．
+\end{proof}
+
 \subsection{線積分}
 
 開集合 $U\subset\R^n$ 上の各点にベクトルを対応させる写像 $F\colon U\to\R^n$ を $U$ 上の\textbf{ベクトル場}\index{べくとるば@ベクトル場}という（一般の多様体上の定義は ch17 で行う）．
@@ -88,6 +106,16 @@ $\gamma\colon[a,b]\to U$ を $C^1$ 曲線，$\tau\colon[c,d]\to[a,b]$ を $C^1$ 
 \end{proposition}
 \begin{proof}
 $(\gamma\circ\tau)'(s)=\gamma'(\tau(s))\tau'(s)$ と 1 変数の置換積分（ch01 系~\ref{cor:01-subst}）．
+\end{proof}
+
+\begin{proposition}[スカラー場の線積分と線積分の基本評価]\label{prop:03-scalar-line}
+連続関数 $f\colon U\to\R$ と区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ に対し，スカラー線積分を $\int_\gamma f\,\dd s\defeq\int_a^b f(\gamma(t))\norm{\gamma'(t)}\,\dd t$ と定める．これは向きを逆にする変換（$\tau'<0$）を含め $C^1$ パラメータ変換によらず一定であり，任意の連続ベクトル場 $F\colon U\to\R^n$ に対して次の評価が成り立つ：
+\[
+\Bigl|\int_\gamma F\cdot\dd x\Bigr|\le\int_\gamma\norm F\,\dd s\le\Bigl(\sup_{t\in[a,b]}\norm{F(\gamma(t))}\Bigr)\,L(\gamma).
+\]
+\end{proposition}
+\begin{proof}
+$C^1$ 全単射 $\tau\colon[c,d]\to[a,b]$ について，$\tau'>0$ なら $\int_c^d f(\gamma(\tau(u)))\norm{\gamma'(\tau(u))}\tau'(u)\,\dd u=\int_a^b f(\gamma(t))\norm{\gamma'(t)}\,\dd t$，$\tau'<0$ なら $\norm{(\gamma\circ\tau)'(u)}=-\norm{\gamma'(\tau(u))}\tau'(u)$ と積分端の逆転 $-\int_b^a=\int_a^b$ によりやはり同じ値を得る．また Cauchy--Schwarz の不等式より $|F(\gamma(t))\cdot\gamma'(t)|\le\norm{F(\gamma(t))}\norm{\gamma'(t)}$ であり，$[a,b]$ 上で積分すれば第 1 不等式，さらに $\norm{F(\gamma(t))}\le\sup_\gamma\norm F$ と定理~\ref{thm:03-arclength} から第 2 不等式を得る．
 \end{proof}
 
 \begin{proposition}[勾配場の線積分]\label{prop:03-gradient-line}
@@ -132,6 +160,19 @@ $\varphi(x)\defeq\int_0^1F(tx)\cdot x\,\dd t$ とおく．$x$ の近くの閉球
 &=\int_0^1\frac{\dd}{\dd t}\bigl(tF_j(tx)\bigr)\dd t=F_j(x).
 \end{align*}
 2 番目の等号で仮定 $\partial_jF_i=\partial_iF_j$ を用いた．
+\end{proof}
+
+\begin{proposition}[局所保存場の曲線変形不変性]\label{prop:03-homotopy-line}
+開集合 $U\subset\R^n$ 上の $C^1$ 級ベクトル場 $F\colon U\to\R^n$ が $\partial_i F_j=\partial_j F_i$（$1\le i,j\le n$）を満たすとする．端点固定の $C^2$ 級曲線族 $H\colon[0,1]\times[a,b]\to U$（$\forall s\in[0,1],\ H(s,a)=p,\ H(s,b)=q$）に対し，$I(s)\defeq\int_a^b F(H(s,t))\cdot\partial_t H(s,t)\,\dd t$ は定数である（$\frac{\dd I}{\dd s}(s)=0$）．
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:03-leibniz}，連鎖律，仮定 $\partial_j F_i=\partial_i F_j$，および Schwarz の定理（$\partial_s\partial_t H_i=\partial_t\partial_s H_i$）を用いると
+\begin{align*}
+I'(s)&=\int_a^b\sum_{i=1}^n\Bigl(\sum_{j=1}^n\partial_j F_i\bigl(H(s,t)\bigr)\partial_s H_j\,\partial_t H_i+F_i\bigl(H(s,t)\bigr)\partial_s\partial_t H_i\Bigr)\dd t\\
+&=\int_a^b\sum_{i=1}^n\Bigl(\sum_{j=1}^n\partial_i F_j\bigl(H(s,t)\bigr)\partial_t H_i\,\partial_s H_j+F_j\bigl(H(s,t)\bigr)\partial_t\partial_s H_j\Bigr)\dd t\\
+&=\int_a^b\frac{\partial}{\partial t}\Bigl(F\bigl(H(s,t)\bigr)\cdot\partial_s H(s,t)\Bigr)\dd t=\Bigl[F\bigl(H(s,t)\bigr)\cdot\partial_s H(s,t)\Bigr]_{t=a}^{t=b}=0
+\end{align*}
+となる（$\partial_s H(s,a)=\partial_s p=0$ かつ $\partial_s H(s,b)=\partial_s q=0$）．
 \end{proof}
 
 \begin{example}[星形でない領域]\label{ex:03-winding}

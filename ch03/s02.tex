@@ -77,6 +77,17 @@ D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h).
 積については $\varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))$ を展開し，剰余項が $o(\norm h)$ であることを $f$ の連続性から確かめる．
 \end{proof}
 
+\begin{proposition}[双線形写像の微分]\label{prop:03-bilinear-diff}
+双線形写像 $B\colon\R^n\times\R^m\to\R^p$ は任意の点 $(a,b)\in\R^n\times\R^m$ で全微分可能であり，
+\[
+DB(a,b)(h,k)=B(h,b)+B(a,k)\qquad\bigl((h,k)\in\R^n\times\R^m\bigr)
+\]
+が成り立つ．たとえば内積 $B(x,y)=x\cdot y$，外積 $B(x,y)=x\times y$（\S\ref{sec:03-8}，ch02），行列積 $B(X,Y)=XY$（とくに $f(X)=X^2$ に対し $Df(X)H=XH+HX$）はいずれも全微分可能である．
+\end{proposition}
+\begin{proof}
+標準基底 $(e_i)_{i=1}^n$，$(f_j)_{j=1}^m$ に対し $C\defeq\bigl(\sum_{i,j}\norm{B(e_i,f_j)}^2\bigr)^{1/2}$ とおくと，Cauchy--Schwarz の不等式より $\norm{B(h,k)}\le\sum_{i,j}|h_i||k_j|\norm{B(e_i,f_j)}\le C\norm h\norm k\le\frac{C}{2}\norm{(h,k)}^2$ が成り立つ．よって $B(a+h,b+k)-B(a,b)-\bigl(B(h,b)+B(a,k)\bigr)=B(h,k)=o(\norm{(h,k)})$ となり，線形写像 $(h,k)\mapsto B(h,b)+B(a,k)$ が全微分を与える．
+\end{proof}
+
 \begin{theorem}[連鎖律]\label{thm:03-chain}
 $U\subset\R^n$, $V\subset\R^m$ を開集合，$g\colon U\to V$ が $a$ で，$f\colon V\to\R^p$ が $g(a)$ で微分可能ならば，$f\circ g$ は $a$ で微分可能で
 \[
@@ -118,6 +129,21 @@ f(a+h)-f(a)=\sum_{j=1}^n\bigl(f(y_j)-f(y_{j-1})\bigr)=\sum_{j=1}^nh_j\,\partial_
 \Bigl|f(a+h)-f(a)-\sum_j\partial_jf(a)h_j\Bigr|\le\norm h\sum_j|\partial_jf(\xi_j)-\partial_jf(a)|,
 \]
 $\norm{\xi_j-a}\le\norm h$ と偏導関数の連続性から右辺は $o(\norm h)$．$Df$ の連続性は Jacobi 行列の成分の連続性と同値（作用素ノルムと成分の最大値ノルムの同値性，定理~\ref{thm:03-norm-equiv}）．
+\end{proof}
+
+\begin{remark}[1 点での全微分可能性の十分条件]\label{rem:03-diff-at-point}
+定理~\ref{thm:03-C1-criterion} の証明において，最初の項 $f(y_1)-f(y_0)=f(a+h_1 e_1)-f(a)$ には平均値定理を用いる必要がなく，$\partial_1 f(a)$ が点 $a$ だけで存在すれば $f(a+h_1 e_1)-f(a)-\partial_1 f(a)h_1=o(|h_1|)$ が従う．したがって $m=1$ の関数 $f\colon U\to\R$ については，$a$ の近傍で $n-1$ 個の偏導関数が存在して $a$ で連続であり，残り 1 個の偏導関数が $a$ で存在するだけで，$f$ は $a$ において全微分可能である．
+\end{remark}
+
+\begin{proposition}[実数値関数の等式型平均値の定理]\label{prop:03-mvt-scalar}
+$f\colon U\to\R$ が線分 $[x,y]\subset U$ 上の各点で微分可能ならば，ある $\theta\in(0,1)$ が存在して
+\[
+f(y)-f(x)=\nabla f\bigl(x+\theta(y-x)\bigr)\cdot(y-x)
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+1 変数関数 $\varphi(t)\defeq f(x+t(y-x))$（$t\in[0,1]$）は $[0,1]$ 上で微分可能かつ $\varphi'(t)=\nabla f(x+t(y-x))\cdot(y-x)$（連鎖律）であるから，1 変数の平均値の定理（ch01 定理~\ref{thm:01-mvt}）を適用して $\varphi(1)-\varphi(0)=\varphi'(\theta)$ となる $\theta\in(0,1)$ をとればよい．
 \end{proof}
 
 \begin{theorem}[平均値不等式]\label{thm:03-mvi}

@@ -79,6 +79,13 @@ $U\subset\R^n$ を開集合，$\Phi\colon U\to\R^n$ を $C^1$ 級，$S\subset U$
 非空集合 $A\subset\R^n$ と $\delta>0$ に対し，\textbf{$\delta$-近傍}\index{δきんぼう@$\delta$-近傍}を $\{x\in\R^n\st d(x,A)<\delta\}$，\textbf{閉 $\delta$-近傍}を $\{x\in\R^n\st d(x,A)\le\delta\}$ と書く（$d(x,A)$ は命題~\ref{prop:03-distance}）．命題~\ref{prop:03-distance} により $\delta>0$ を十分小さくとれば $S$ の閉 $\delta$-近傍 $K\defeq\{x\in\R^n\st d(x,S)\le\delta\}$ は $K\subset U$ かつ $S\subset K^\circ$ を満たすコンパクト集合であり，$M=\max_K\norm{D\Phi}$ が定まる．$S$ を $K^\circ$ に含まれる総体積 $<\varepsilon$ の有限個の立方体（すべての辺の長さが等しい開矩形；開矩形を細かく分けて立方体の和にし少し膨らませる）$C_i$ で覆う．辺 $\ell$ の立方体は直径 $\sqrt n\ell$ で，平均値不等式からその像は直径 $\le M\sqrt n\ell$，したがって辺 $2M\sqrt n\ell$ の立方体に含まれる．像の総体積 $\le(2M\sqrt n)^n\varepsilon$．
 \end{proof}
 
+\begin{corollary}[低次元からの $C^1$ 像の測度零性]\label{cor:03-lowdim-null}
+$k<n$ とし，開集合 $U\subset\R^k$ 上の $C^1$ 写像 $f\colon U\to\R^n$ をとると，像 $f(U)$ は $\R^n$ で測度零である（とくに曲線・曲面・低次元部分多様体の $\R^n$ における体積は $0$ である）．
+\end{corollary}
+\begin{proof}
+各点 $x\in U$ には有理中心・有理半径の閉立方体 $K\subset U$ で $x\in K^\circ$ となるものがとれるから，$U$ は可算個のコンパクト集合 $\{K_j\}_{j\ge1}$ の和で書ける．開集合 $U\times\R^{n-k}\subset\R^n$ 上に $\tilde f(x,y)\defeq f(x)$（$(x,y)\in U\times\R^{n-k}$）と定めると $\tilde f$ は $C^1$ 級であり，各 $K_j\times\{0\}$ は $\R^n$ の超平面 $\{y_1=0\}$ に含まれるコンパクト集合ゆえ測度零である（命題~\ref{prop:03-null-examples}(2)）．補題~\ref{lem:03-null-image} より $f(K_j)=\tilde f(K_j\times\{0\})$ は $\R^n$ で測度零，したがって可算和 $f(U)=\bigcup_{j=1}^\infty f(K_j)$ も測度零である（命題~\ref{prop:03-null-examples}(1)）．
+\end{proof}
+
 \begin{theorem}[Jordan 可測集合上の変数変換]\label{thm:03-cov-jordan}
 $\Phi\colon U\to V$ を $C^1$ 微分同相，$E\subset U$ を Jordan 可測で $\bar E\subset U$ とし，$f$ を $V$ 上連続とする．このとき $\Phi(E)$ は Jordan 可測で
 \[
@@ -114,6 +121,15 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から
 \]
 \end{example}
 
+\begin{example}[円柱座標]\label{ex:03-cylindrical}
+\index{えんちゅうざひょう@円柱座標}%
+$\Phi(r,\theta,z)=(r\cos\theta,r\sin\theta,z)$ は $(0,\infty)\times(0,2\pi)\times\R$ から $\R^3\setminus\{(x,0,z)\st x\ge0\}$ への $C^\infty$ 微分同相で $\det D\Phi=r$ である．円柱領域 $C_{R,h}\defeq\{(x,y,z)\st x^2+y^2\le R^2,\ a\le z\le b\}$ 上の連続関数 $f$ について同様に
+\[
+\int_{C_{R,h}}f=\int_a^b\int_0^R\int_0^{2\pi}f(r\cos\theta,r\sin\theta,z)\,r\,\dd\theta\,\dd r\,\dd z
+\]
+が成り立つ．
+\end{example}
+
 \begin{theorem}[Gauss 積分]\label{thm:03-gauss-integral}
 \[
 \int_{-\infty}^\infty e^{-x^2}\,\dd x=\sqrt\pi,\qquad\int_{\R^n}e^{-\norm x^2}\,\dd x\defeq\lim_{R\to\infty}\int_{[-R,R]^n}e^{-\norm x^2}\,\dd x=\pi^{n/2}.
@@ -134,6 +150,38 @@ $\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ 
 \]
 特に $|B_R|=\frac43\pi R^3$．
 \end{example}
+
+\begin{proposition}[$n$ 次元動径積分公式と $\norm x^{-\alpha}$ の可積分性]\label{prop:03-radial-int}
+$\omega_n\defeq|\bar B(0,1)|$（$\R^n$ の単位球の体積）とおく．
+\begin{enumerate}
+\item $0\le a<b$ と連続関数 $g\colon[a,b]\to\R$ に対し，球殻 $A_{a,b}\defeq\{x\in\R^n\st a\le\norm x\le b\}$ 上で
+\[
+\int_{A_{a,b}}g(\norm x)\,\dd x=n\omega_n\int_a^b g(r)r^{n-1}\,\dd r,\qquad
+n\omega_n=\frac{2\pi^{n/2}}{\Gamma(n/2)}
+\]
+が成り立つ（ch01 定義~\ref{def:01-gamma} の Gamma 関数を用いる）．
+\item 広義 Riemann 積分（命題~\ref{prop:03-improper-rn}）の意味で，任意の実数 $\alpha\in\R$ と $R>0$ に対し
+\[
+\int_{B(0,R)\setminus\{0\}}\norm x^{-\alpha}\,\dd x<\infty\ \Longleftrightarrow\ \alpha<n,\qquad
+\int_{\R^n\setminus\bar B(0,R)}\norm x^{-\alpha}\,\dd x<\infty\ \Longleftrightarrow\ \alpha>n.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x\mapsto r x$ と系~\ref{cor:03-linear-jordan} より $|\bar B(0,r)|=\omega_n r^n$（とくに $\partial B(0,r)$ は測度零：$(1+\varepsilon)^n-(1-\varepsilon)^n\to0$ による）から，球殻の体積は $|A_{r_1,r_2}|=\omega_n(r_2^n-r_1^n)=n\omega_n\int_{r_1}^{r_2}r^{n-1}\,\dd r$ である．分割 $a=r_0<r_1<\dots<r_N=b$ に対し $m_j\defeq\min_{[r_{j-1},r_j]}g$，$M_j\defeq\max_{[r_{j-1},r_j]}g$ とおけば，$\sum_j m_j|A_{r_{j-1},r_j}|\le\int_{A_{a,b}}g(\norm x)\,\dd x\le\sum_j M_j|A_{r_{j-1},r_j}|$ と $n\omega_n\sum_j m_j\int_{r_{j-1}}^{r_j}r^{n-1}\,\dd r\le n\omega_n\int_a^b g(r)r^{n-1}\,\dd r\le n\omega_n\sum_j M_j\int_{r_{j-1}}^{r_j}r^{n-1}\,\dd r$ が同じ上和・下和で挟まれる．$g$ の一様連続性より分割を細かくして等式を得る（$a=0$ でも極限 $a\to+0$ で同様に成立）．さらに定理~\ref{thm:03-gauss-integral} に $g(r)=e^{-r^2}$ を適用し $t=r^2$ と置換すれば $\pi^{n/2}=\lim_{R\to\infty}n\omega_n\int_0^R e^{-r^2}r^{n-1}\,\dd r=\frac{n\omega_n}{2}\Gamma(n/2)$ より $n\omega_n=\frac{2\pi^{n/2}}{\Gamma(n/2)}$ を得る．
+(2) 近似増大列 $K_m=\{1/m\le\norm x\le R-1/m\}$ および $\{R+1/m\le\norm x\le m\}$ に (1) の動径積分公式を適用すると，ch01 例~\ref{ex:01-improper-examples}(1) と同じく $r^{n-1-\alpha}$ の広義可積分条件 $n-1-\alpha>-1\iff\alpha<n$（原点）および $n-1-\alpha<-1\iff\alpha>n$（無限遠）に一致する．
+\end{proof}
+
+\begin{corollary}[1 次項付き一般化 Gauss 積分]\label{cor:03-gauss-linear}
+正定値実対称行列 $A\in M_n(\R)$ と任意の $b\in\R^n$ に対して
+\[
+\int_{\R^n}e^{-\frac12 x^{\mathsf T}Ax+b\cdot x}\,\dd x=(2\pi)^{n/2}(\det A)^{-1/2}\,e^{\frac12 b^{\mathsf T}A^{-1}b}
+\]
+が成り立つ．
+\end{corollary}
+\begin{proof}
+$x_0\defeq A^{-1}b$ とおいて平方完成すると $-\frac12 x^{\mathsf T}Ax+b\cdot x=-\frac12(x-x_0)^{\mathsf T}A(x-x_0)+\frac12 b^{\mathsf T}A^{-1}b$ である．Cholesky 分解 $A=C^{\mathsf T}C$（ch02 定理~\ref{thm:02-posdef}，$C\in\GL(n,\R)$，$\det A=(\det C)^2$）を用いて変数変換 $x=x_0+\sqrt2\,C^{-1}y$ を命題~\ref{prop:03-improper-rn}(2) に適用すると，$|\det D\Phi|=2^{n/2}|\det C|^{-1}=2^{n/2}(\det A)^{-1/2}$ であり $\frac12(x-x_0)^{\mathsf T}A(x-x_0)=\norm y^2$ となるから，定理~\ref{thm:03-gauss-integral} より $(2\pi)^{n/2}(\det A)^{-1/2}e^{\frac12 b^{\mathsf T}A^{-1}b}$ を得る．
+\end{proof}
 
 \subsection*{\S\ref{sec:03-7} の演習}
 

@@ -39,6 +39,22 @@ $f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$ は $C^1$ 級で，$\partial_1
 2 階偏導関数は原点で連続でない．
 \end{example}
 
+\begin{proposition}[多重指数の Leibniz の公式]\label{prop:03-multi-leibniz}
+\index{たじゅうしすうのLeibnizこうしき@多重指数の Leibniz 公式}%
+多重指数 $\alpha,\beta\in\N^n$ について $\beta\le\alpha\defiff\forall j\in\{1,\dots,n\}\ (\beta_j\le\alpha_j)$ と定め，$\binom{\alpha}{\beta}\defeq\frac{\alpha!}{\beta!(\alpha-\beta)!}=\prod_{j=1}^n\binom{\alpha_j}{\beta_j}$ とおく．開集合 $U\subset\R^n$ 上の $f,g\in C^k(U)$ と $|\alpha|\le k$ に対し
+\[
+\partial^\alpha(fg)=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}(\partial^\beta f)(\partial^{\alpha-\beta}g)
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$|\alpha|$ に関する帰納法による．$|\alpha|=0$ は自明．$|\alpha|\le k-1$ で成り立つとし，$i\in\{1,\dots,n\}$ について $\alpha+e_i$（$e_i$ は第 $i$ 標準基底）を考える．Schwarz の定理（定理~\ref{thm:03-schwarz}）と積の微分法則より
+\[
+\partial^{\alpha+e_i}(fg)=\partial_i\partial^\alpha(fg)=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}\bigl((\partial^{\beta+e_i}f)(\partial^{\alpha-\beta}g)+(\partial^\beta f)(\partial^{\alpha+e_i-\beta}g)\bigr)
+\]
+を得る．第 1 の和で $\gamma\defeq\beta+e_i$ とおき直して $\gamma\le\alpha+e_i$ ごとに係数をまとめると，$\gamma_i=0$ の項は $\binom{\alpha}{\gamma}=\binom{\alpha+e_i}{\gamma}$，$\gamma_i=\alpha_i+1$ の項は $\binom{\alpha}{\gamma-e_i}=\binom{\alpha+e_i}{\gamma}$，$1\le\gamma_i\le\alpha_i$ の項は Pascal の恒等式より $\binom{\alpha}{\gamma-e_i}+\binom{\alpha}{\gamma}=\binom{\alpha+e_i}{\gamma}$ となるため，主張が従う．
+\end{proof}
+
 \begin{definition}[Hesse 行列]
 \index{Hesseぎょうれつ@Hesse 行列}\index{Laplacian@Laplacian}%
 $f\in C^2(U)$ について $H_f(x)\defeq(\partial_i\partial_jf(x))_{i,j}$ を \textbf{Hesse 行列}という．Schwarz の定理により $H_f(x)$ は対称行列である．$\Delta f\defeq\tr H_f=\sum_j\partial_j^2f$ を \textbf{Laplacian} という．
@@ -134,6 +150,26 @@ $U$ を凸開集合とする．
 \end{proposition}
 \begin{proof}
 直線への制限 $g(t)=f(x+t(y-x))$ は，$f$ が凸 $\Leftrightarrow$ すべての $x,y$ について $g$ が $[0,1]$ で凸，である．(1) 1 変数の凸関数の接線の性質（ch01 命題~\ref{prop:01-convex}）を $g$ に適用すると $g(1)\ge g(0)+g'(0)$．逆に，この不等式が成り立てば $z=(1-t)x+ty$ について $f(x)\ge f(z)+\nabla f(z)\cdot(x-z)$, $f(y)\ge f(z)+\nabla f(z)\cdot(y-z)$ を $(1-t)$, $t$ 倍して加える．(2) $g''(t)=(y-x)^{\mathsf T}H_f(\cdot)(y-x)$ と 1 変数の判定法．(3) (1) で $\nabla f(x)=0$．
+\end{proof}
+
+\subsection{\texorpdfstring{$\R^n$}{Rn} 上の \texorpdfstring{$C^\infty$}{C∞} 級カットオフ関数と滑らかな 1 の分割}
+
+\begin{proposition}[$C^\infty$ 級カットオフ関数とコンパクト集合上の 1 の分割]\label{prop:03-smooth-pou}
+\begin{enumerate}
+\item ch01 命題~\ref{prop:01-bump} の $\eta\in C^\infty(\R)$（$\eta(t)\defeq e^{-1/t}\ (t>0)$，$\eta(t)\defeq0\ (t\le0)$）を用い，任意の $a\in\R^n$ と $0<r_1<r_2$ に対して
+\[
+\chi(x)\defeq\frac{\eta(r_2^2-\norm{x-a}^2)}{\eta(r_2^2-\norm{x-a}^2)+\eta(\norm{x-a}^2-r_1^2)}\qquad(x\in\R^n)
+\]
+とおくと，$\chi\in C^\infty(\R^n)$ であり，値域は $[0,1]$，$\bar B(a,r_1)$ 上で $\chi\equiv1$，$\R^n\setminus B(a,r_2)$ 上で $\chi\equiv0$ を満たす（滑らかな\textbf{カットオフ関数}；とくに球対称な $C^\infty$ 級バンプ関数）．
+\item コンパクト集合 $K\subset\R^n$ とその任意の開被覆 $\{W_\alpha\}_{\alpha\in\Lambda}$ に対して，有限個の関数 $\psi_1,\dots,\psi_N\in C^\infty(\R^n)$ で次を満たすものが存在する（\S\ref{sec:03-7} 補題~\ref{lem:03-partition} の $C^\infty$ 級版）：
+(a) $0\le\psi_k\le1$ かつ $\sum_{k=1}^N\psi_k\le1$（$\R^n$ 全体）；
+(b) 各 $k=1,\dots,N$ に対し $\operatorname{supp}\psi_k\defeq\overline{\{x\st\psi_k(x)\ne0\}}$ はコンパクトで，ある $W_{\alpha_k}$ に含まれる；
+(c) すべての $x\in K$ で $\sum_{k=1}^N\psi_k(x)=1$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x\mapsto r_2^2-\norm{x-a}^2$ および $x\mapsto\norm{x-a}^2-r_1^2$ は $\R^n$ 上の多項式ゆえ $C^\infty$ 級である．$r_1<r_2$ より任意の $x\in\R^n$ で少なくとも一方の引数は正になるため分母は常に正であり，$\chi\in C^\infty(\R^n)$ かつ $0\le\chi\le1$ である．$\norm{x-a}\le r_1$ なら $\eta(\norm{x-a}^2-r_1^2)=0$ ゆえ $\chi(x)=1$，$\norm{x-a}\ge r_2$ なら $\eta(r_2^2-\norm{x-a}^2)=0$ ゆえ $\chi(x)=0$ となる．
+(2) 各 $x\in K$ に対し $x\in W_{\alpha_x}$ となる $\alpha_x$ と $\bar B(x,2r_x)\subset W_{\alpha_x}$ を満たす $r_x>0$ を選ぶ．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）により有限個の開球 $B(x_1,r_{x_1}),\dots,B(x_N,r_{x_N})$ が $K$ を覆う．各 $k=1,\dots,N$ に対し，中心 $x_k$，半径 $r_1=r_{x_k}$，$r_2=2r_{x_k}$ として (1) で構成した関数を $\chi_k\in C^\infty(\R^n)$ とおき，$\psi_1\defeq\chi_1$，$\psi_k\defeq\chi_k\prod_{j=1}^{k-1}(1-\chi_j)$（$k\ge2$）と定める．$\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，帰納法により $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^m(1-\chi_j)\ge0$ が成り立つため $\sum_{k=1}^N\psi_k\le1$ である．さらに任意の $x\in K$ はある $B(x_j,r_{x_j})$ に属し $\chi_j(x)=1$ となるため $\prod_{j=1}^N(1-\chi_j(x))=0$ すなわち $\sum_{k=1}^N\psi_k(x)=1$ となり，$\operatorname{supp}\psi_k\subset\operatorname{supp}\chi_k\subset\bar B(x_k,2r_{x_k})\subset W_{\alpha_{x_k}}$ はコンパクトである．
 \end{proof}
 
 \subsection*{\S\ref{sec:03-3} の演習}
