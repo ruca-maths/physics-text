@@ -16,7 +16,7 @@ $\Lambda_n(\lambda)\defeq\log\mathbb E\,e^{n\langle\lambda,Z_n\rangle}$ とお�
 \limsup\frac1n\log\mu_n(B(x,\delta_x))\le-\min(\Lambda^*(x),\epsilon^{-1})+2\epsilon .
 \end{gather*}
 $K$ を有限個の球で覆い，$\limsup\frac1n\log\sum_j a_n^{(j)}=\max_j\limsup\frac1n\log a_n^{(j)}$ を用いると $\limsup\frac1n\log\mu_n(K)\le-\min(\inf_K\Lambda^*,\epsilon^{-1})+2\epsilon$．$\epsilon\to0$．1 と命題~\ref{prop:49-weak-to-full} の証明から，閉集合についての上からの評価が従う．
-\emph{3. 露出点での下からの評価.} $y=\nabla\Lambda(\eta)$ とする．\textbf{傾けた測度} $\tilde\mu_n(\dd z)\defeq e^{n\langle\eta,z\rangle-\Lambda_n(\eta)}\mu_n(\dd z)$ は確率測度で，その対数モーメント母関数の極限は
+\emph{3. 露出点での下からの評価.} $y=\nabla\Lambda(\eta)$ とする．$\lim_{n\to\infty}\frac1n\Lambda_n(\eta)=\Lambda(\eta)<\infty$ より十分大きな $n$ について $\Lambda_n(\eta)<\infty$ なので，\textbf{傾けた測度} $\tilde\mu_n(\dd z)\defeq e^{n\langle\eta,z\rangle-\Lambda_n(\eta)}\mu_n(\dd z)$ は確率測度で，その対数モーメント母関数の極限は
 \[
 \tilde\Lambda(\lambda)=\lim\frac1n\bigl(\Lambda_n(\lambda+\eta)-\Lambda_n(\eta)\bigr)=\Lambda(\lambda+\eta)-\Lambda(\eta)
 \]
@@ -25,9 +25,21 @@ $K$ を有限個の球で覆い，$\limsup\frac1n\log\sum_j a_n^{(j)}=\max_j\lim
 \mu_n(B(y,\delta))=\int_{B(y,\delta)}e^{-n\langle\eta,z\rangle+\Lambda_n(\eta)}\tilde\mu_n(\dd z)\ge e^{-n\langle\eta,y\rangle-n\delta|\eta|+\Lambda_n(\eta)}\tilde\mu_n(B(y,\delta))
 \]
 から $\liminf\frac1n\log\mu_n(B(y,\delta))\ge-\langle\eta,y\rangle+\Lambda(\eta)-\delta|\eta|=-\Lambda^*(y)-\delta|\eta|$（補題~\ref{lem:49-fenchel}(2)）．$y$ を含む開集合 $G$ について，$\delta$ を小さくとれば $\liminf\frac1n\log\mu_n(G)\ge-\Lambda^*(y)$．
-\emph{4. 一般の点での下からの評価.} 凸解析の結果（\RLabel{引用}\cite{T03}；Rockafellar の系 26.4.1）：至る所有限で微分可能な凸関数 $\Lambda$ について，$\nabla\Lambda(\R^d)$ は $\Lambda^*$ の有効定義域 $\{\Lambda^*<\infty\}$ の相対的内部を含む．$G$ を開集合，$x\in G$, $\Lambda^*(x)<\infty$ とし，$x_0$ を有効定義域の相対的内部の点とする．$x_t\defeq(1-t)x+tx_0$（$0<t\le1$）は相対的内部にあり（凸集合の基本性質），$\Lambda^*$ の凸性から $\Lambda^*(x_t)\le(1-t)\Lambda^*(x)+t\Lambda^*(x_0)$．小さい $t$ で $x_t\in G$ なので，3 から $\liminf\frac1n\log\mu_n(G)\ge-\Lambda^*(x_t)\ge-(1-t)\Lambda^*(x)-t\Lambda^*(x_0)$．$t\to0$ として $\ge-\Lambda^*(x)$．$x\in G$ について上限をとる．
+\emph{4. 一般の点での下からの評価.} $G$ を開集合とし，$x\in G$, $\Lambda^*(x)<\infty$ とする．$B(x,\delta)\subset G$ をとる．各 $\varepsilon>0$ について，$Z_n$ と独立な正規分布 $W_n\sim N(0,\frac{\varepsilon}{n}I_d)$（例えば標準正規分布 $\xi\sim N(0,I_d)$ を用いて $W_n=\sqrt{\frac{\varepsilon}{n}}\xi$）をとり，$\tilde Z_n\defeq Z_n+W_n$ とおく．標準正規分布の積率母関数 $\mathbb E\,e^{\langle u,\xi\rangle}=e^{|u|^2/2}$（平方完成による）と独立性から $\mathbb E\,e^{n\langle\lambda,\tilde Z_n\rangle}=\mathbb E\,e^{n\langle\lambda,Z_n\rangle}\,e^{\frac{n\varepsilon}{2}|\lambda|^2}$ なので，
+\[
+\Lambda_\varepsilon(\lambda)\defeq\lim_{n\to\infty}\frac1n\log\mathbb E\,e^{n\langle\lambda,\tilde Z_n\rangle}=\Lambda(\lambda)+\frac{\varepsilon}{2}|\lambda|^2
+\]
+は $\R^d$ 上で有限かつ微分可能（よって連続）な凸関数である．さらに $\Lambda$ の凸性と微分可能性（ch01 命題~\ref{prop:01-convex}(3) を各直線 $t\mapsto\Lambda(t\lambda)$ に適用）から $\Lambda(\lambda)\ge\langle\nabla\Lambda(0),\lambda\rangle$ なので，任意の $\lambda\in\R^d$ について $\Lambda_\varepsilon(\lambda)-\langle\lambda,x\rangle\ge\frac{\varepsilon}{2}|\lambda|^2-|\lambda|\,|x-\nabla\Lambda(0)|\to\infty$（$|\lambda|\to\infty$）．よって連続関数 $\lambda\mapsto\Lambda_\varepsilon(\lambda)-\langle\lambda,x\rangle$ はある $\eta\in\R^d$ で最小値をとり，$\nabla\Lambda_\varepsilon(\eta)=x$ が成り立つ．したがって 3 を $\tilde Z_n$ と開球 $B(x,\delta/2)$ に適用し，$\Lambda_\varepsilon\ge\Lambda$ より $\Lambda_\varepsilon^*\le\Lambda^*$ であることから
+\[
+\liminf_{n\to\infty}\frac1n\log\mathbb P\bigl(\tilde Z_n\in B(x,\delta/2)\bigr)\ge-\Lambda_\varepsilon^*(x)\ge-\Lambda^*(x).
+\]
+一方，三角不等式から $\mathbb P(\tilde Z_n\in B(x,\delta/2))\le\mu_n(B(x,\delta))+\mathbb P(|W_n|\ge\delta/2)$．また $|W_n|\ge\delta/2$ ならばある成分で $|W_n^i|\ge\frac{\delta}{2\sqrt d}$ であり，$W_n^i\sim N(0,\varepsilon/n)$ と Chebyshev の不等式（$t=\frac{\delta}{2\varepsilon\sqrt d}$）から
+\[
+\mathbb P(|W_n|\ge\delta/2)\le 2d\,\mathbb P\Bigl(W_n^1\ge\frac{\delta}{2\sqrt d}\Bigr)\le 2d\,\exp\Bigl(-n\frac{\delta^2}{8d\varepsilon}\Bigr).
+\]
+$\Lambda^*(x)<\infty$ ゆえ $\frac{\delta^2}{8d\varepsilon}>\Lambda^*(x)$ となるように $\varepsilon>0$ を選び，さらに $\gamma>0$ を $\Lambda^*(x)+\gamma<\frac{\delta^2}{8d\varepsilon}$ となるようにとれば，十分大きな $n$ について $\mathbb P(\tilde Z_n\in B(x,\delta/2))\ge e^{-n(\Lambda^*(x)+\gamma)}$ かつ $\mathbb P(|W_n|\ge\delta/2)\le\frac12 e^{-n(\Lambda^*(x)+\gamma)}$ であるから，$\mu_n(B(x,\delta))\ge\frac12 e^{-n(\Lambda^*(x)+\gamma)}$．よって $\liminf\frac1n\log\mu_n(G)\ge\liminf\frac1n\log\mu_n(B(x,\delta))\ge-\Lambda^*(x)-\gamma$．$\gamma\to0$ として $\ge-\Lambda^*(x)$ を得，最後に $x\in G$ について上限をとる．
 \end{proof}
 
 \begin{remark}
-$\Lambda$ が微分可能でない点があると，下からの評価は一般に $\Lambda^*$ では成り立たない（レート関数が凸でない場合，$\Lambda^*$ はその凸包を与えるだけである）．これが統計力学におけるアンサンブルの非同等性（\S\ref{sec:49-6}）の数学的な起源である．
+$\Lambda$ が微分可能でない点があると，下からの評価は一般に $\Lambda^*$ では成り立たない（レート関数 $I$ が凸でない場合，$\Lambda^*$ はその閉凸包絡関数 $I^{**}$ を与えるだけである）．これが統計力学におけるアンサンブルの非同等性（\S\ref{sec:49-6}）の数学的な起源である．
 \end{remark}

@@ -2,17 +2,17 @@
 
 \begin{definition}[相対エントロピー]\label{def:49-relative-entropy}
 \index{そうたいえんとろぴー@相対エントロピー}%
-確率測度 $\nu,\rho$ について
+同一の可測空間上の確率測度 $\nu,\rho$ について
 \[
 H(\nu\mid\rho)\defeq\begin{cases}\displaystyle\int\log\frac{\dd\nu}{\dd\rho}\,\dd\nu&\nu\ll\rho,\\\infty&\text{それ以外}\end{cases}
 \]
-を\textbf{相対エントロピー}（Kullback--Leibler 情報量）という．Jensen の不等式から $H(\nu\mid\rho)\ge0$ で，等号は $\nu=\rho$ のときに限る．
+を\textbf{相対エントロピー}（Kullback--Leibler 情報量）という．$\nu\ll\rho$ のとき $f\defeq\frac{\dd\nu}{\dd\rho}$ とおくと $t\log t\ge-e^{-1}$（$t\ge0$，$0\log0\defeq0$）より $f\log f$ は下に有界なので $\int\log f\,\dd\nu=\int f\log f\,\dd\rho$ は well-defined である．狭義凸関数 $t\mapsto t\log t$ に対する Jensen の不等式から $H(\nu\mid\rho)\ge0$ で，等号は $\nu=\rho$ のときに限る．
 \end{definition}
 
 \begin{lemma}[変分公式（有限集合）]\label{lem:49-variational-finite}
-$A=\{a_1,\dots,a_k\}$ 上の確率ベクトル $\rho$（すべての $\rho_a>0$）と $\nu\in\R^k$ について
+有限集合 $A$ 上の確率ベクトル $\rho$（すべての $a\in A$ で $\rho_a>0$）と $\nu\in\R^A$ について
 \[
-\sup_{\lambda\in\R^k}\Bigl(\sum_a\nu_a\lambda_a-\log\sum_a\rho_ae^{\lambda_a}\Bigr)=\begin{cases}H(\nu\mid\rho)&\nu\text{ が確率ベクトル},\\\infty&\text{それ以外}.\end{cases}
+\sup_{\lambda\in\R^A}\Bigl(\sum_{a\in A}\nu_a\lambda_a-\log\sum_{a\in A}\rho_ae^{\lambda_a}\Bigr)=\begin{cases}H(\nu\mid\rho)&\nu\text{ が確率ベクトル},\\\infty&\text{それ以外}.\end{cases}
 \]
 \end{lemma}
 \begin{proof}
@@ -20,11 +20,11 @@ $\nu$ が確率ベクトルのとき，Jensen の不等式（$\log$ の凹性）
 \[
 \log\sum_a\rho_ae^{\lambda_a}\ge\log\sum_{\nu_a>0}\nu_a\frac{\rho_ae^{\lambda_a}}{\nu_a}\ge\sum_{\nu_a>0}\nu_a\Bigl(\lambda_a+\log\frac{\rho_a}{\nu_a}\Bigr)=\sum_a\nu_a\lambda_a-H(\nu\mid\rho),
 \]
-よって左辺 $\le H(\nu\mid\rho)$．$\lambda_a=\log\frac{\nu_a}{\rho_a}$（$\nu_a>0$），$\lambda_a=-M$（$\nu_a=0$）とおき $M\to\infty$ とすると等号に近づく．$\nu$ が確率ベクトルでないとき：ある $\nu_a<0$ ならば $\lambda_a\to-\infty$，$\sum\nu_a\ne1$ ならば $\lambda=t(1,\dots,1)$ で $t(\sum\nu_a-1)\to\infty$．
+よって左辺 $\le H(\nu\mid\rho)$．$\lambda_a=\log\frac{\nu_a}{\rho_a}$（$\nu_a>0$），$\lambda_a=-M$（$\nu_a=0$）とおき $M\to\infty$ とすると等号に近づく．$\nu$ が確率ベクトルでないとき：ある $a$ で $\nu_a<0$ ならば他の成分を $0$ に固定して $\lambda_a\to-\infty$ とすれば上式 $\to\infty$，$\sum\nu_a\ne1$ ならば $\lambda=(t)_{a\in A}$ とおくと上式は $t(\sum\nu_a-1)$ となり $\sum\nu_a-1$ の符号に応じて $t\to\pm\infty$ とすれば $\to\infty$．
 \end{proof}
 
 \begin{theorem}[Sanov の定理（有限集合）]\label{thm:49-sanov-finite}
-$X_1,X_2,\dots$ を有限集合 $A$ に値をとる独立同分布な確率変数（分布 $\rho$，$\rho_a>0$）とする．\textbf{経験測度} $L_n\defeq\frac1n\sum_{i=1}^n\delta_{X_i}$（$\R^A$ の確率ベクトルとみなす）は，良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
+$X_1,X_2,\dots$ を有限集合 $A$ に値をとる独立同分布な確率変数（分布 $\rho$，すべての $a\in A$ で $\rho_a>0$）とする．\textbf{経験測度} $L_n\defeq\frac1n\sum_{i=1}^n\delta_{X_i}$（単体 $\mathcal P(A)\subset\R^A$ に値をとる確率変数とみなす；$\R^A$ 上の LDP としては $\mathcal P(A)$ の外でレート関数を $\infty$ と延長したもの）は，良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
 \end{theorem}
 \begin{proof}
 $Y_i\defeq(\mathbf 1_{X_i=a})_{a\in A}\in\R^A$ は独立同分布で有界，$L_n=\frac1n\sum Y_i$．$\Lambda(\lambda)=\log\mathbb E\,e^{\langle\lambda,Y_1\rangle}=\log\sum_a\rho_ae^{\lambda_a}$ は至る所有限．Cramér の定理（定理~\ref{thm:49-cramer}）と補題~\ref{lem:49-variational-finite} による．
@@ -35,10 +35,14 @@ $Y_i\defeq(\mathbf 1_{X_i=a})_{a\in A}\in\R^A$ は独立同分布で有界，$L_
 \end{theorem}
 
 \begin{corollary}[条件付き極限定理（Gibbs の条件付け）]\label{cor:49-gibbs-conditioning}
-有限集合の場合，$f\colon A\to\R$ と $c\in(\min f,\max f)$ について，条件 $\frac1n\sum f(X_i)\ge c$ のもとでの $X_1$ の分布は，$c>\mathbb E_\rho f$ のとき $n\to\infty$ で傾けた分布 $\rho^\beta_a\defeq\rho_ae^{\beta f(a)}/\sum_b\rho_be^{\beta f(b)}$（$\beta>0$ は $\mathbb E_{\rho^\beta}f=c$ で定まる）に収束する．
+有限集合 $A$ 上の確率分布 $\rho$ がすべての $a\in A$ で $\rho_a>0$ を満たすとする．$f\colon A\to\R$ と $c\in(\min f,\max f)$ について，条件 $\frac1n\sum_{i=1}^n f(X_i)\ge c$ のもとでの $X_1$ の分布は，$c>\mathbb E_\rho f$ のとき $n\to\infty$ で傾けた分布 $\rho^\beta_a\defeq\rho_ae^{\beta f(a)}/\sum_b\rho_be^{\beta f(b)}$（$\beta>0$ は $\mathbb E_{\rho^\beta}f=c$ で定まる）に収束する．
 \end{corollary}
 \begin{proof}
-\RLabel{引用}\cite{T03}（縮約原理と Sanov の定理から，条件付き経験測度は凸閉集合 $\{\nu\st\int f\dd\nu\ge c\}$ 上の $H(\cdot\mid\rho)$ の唯一の最小点 $\rho^\beta$ に集中し，交換可能性により $X_1$ の分布は条件付き経験測度の期待値に等しい）．最小点が $\rho^\beta$ であることは Lagrange の未定乗数法と $H$ の狭義凸性から．
+$g(\beta)\defeq\mathbb E_{\rho^\beta}f$ は $g'(\beta)=\operatorname{Var}_{\rho^\beta}(f)>0$（$f$ は定数でなく $\rho^\beta_a>0$），$g(0)=\mathbb E_\rho f<c$，$\lim_{\beta\to\infty}g(\beta)=\max f>c$ なので，$\mathbb E_{\rho^\beta}f=c$ を満たす $\beta>0$ が一意に存在する．$C\defeq\{\nu\in\mathcal P(A)\st\sum_a\nu_af(a)\ge c\}$ とおくと，$\beta>0$ より任意の $\nu\in C$ について
+\[
+H(\nu\mid\rho)=H(\nu\mid\rho^\beta)+\beta\sum_a\nu_af(a)-\log\sum_b\rho_be^{\beta f(b)}\ge H(\nu\mid\rho^\beta)+\beta c-\log\sum_b\rho_be^{\beta f(b)}=H(\nu\mid\rho^\beta)+H(\rho^\beta\mid\rho).
+\]
+よって $\rho^\beta$ は $C$ 上の $H(\cdot\mid\rho)$ の唯一の最小点である．また $a^*\in A$ を $f(a^*)=\max f>c$ となるようにとれば，$\nu_t\defeq(1-t)\rho^\beta+t\delta_{a^*}$（$0<t\le1$）は $\mathcal P(A)$ における $C$ の内部 $C^\circ\defeq\{\nu\in\mathcal P(A)\st\sum_a\nu_af(a)>c\}$ に属し，$H(\cdot\mid\rho)$ は $\mathcal P(A)$ 上で連続ゆえ $t\to0$ で $H(\nu_t\mid\rho)\to H(\rho^\beta\mid\rho)$．したがって $\inf_{C^\circ}H(\cdot\mid\rho)=H(\rho^\beta\mid\rho)$ であり，定理~\ref{thm:49-sanov-finite} から $\liminf\frac1n\log\mathbb P(L_n\in C)\ge\liminf\frac1n\log\mathbb P(L_n\in C^\circ)\ge-H(\rho^\beta\mid\rho)>-\infty$（特に十分大きな $n$ で $\mathbb P(L_n\in C)>0$）．任意の $\delta>0$ に対しコンパクト集合 $F_\delta\defeq C\setminus B(\rho^\beta,\delta)$ 上で $H(\cdot\mid\rho)$ の連続性から $\alpha_\delta\defeq\inf_{F_\delta}H(\cdot\mid\rho)>H(\rho^\beta\mid\rho)$（$F_\delta=\emptyset$ なら $\mathbb P(L_n\in F_\delta)=0$）なので，定理~\ref{thm:49-sanov-finite} より $\limsup\frac1n\log\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\le-\alpha_\delta+H(\rho^\beta\mid\rho)<0$，すなわち $\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\to0$．交換可能性から $\mathbb P(X_1=a\mid L_n\in C)=\mathbb E[L_n(\{a\})\mid L_n\in C]$ であり，$|L_n(\{a\})-\rho^\beta_a|\le\delta+\1_{\{L_n\notin B(\rho^\beta,\delta)\}}$ より $\lim_{n\to\infty}\mathbb P(X_1=a\mid L_n\in C)=\rho^\beta_a$ を得る．
 \end{proof}
 
 \begin{remark}

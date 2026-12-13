@@ -5,7 +5,7 @@
 各 $n$ について確率空間 $(\Omega_n,P_n)$（\textbf{事前測度}，例えば $n$ 個のスピンの一様分布）と，有界な可測関数 $h_n\colon\Omega_n\to[-M,M]$（\textbf{1 粒子あたりのエネルギー}）が与えられ，$h_n$ の分布が良いレート関数 $I$ の LDP を満たすとする．
 \begin{enumerate}
 \item \textbf{微小正準エントロピー}を $s(u)\defeq-I(u)$ とする（事前測度の全質量を $1$ に正規化した規約で，Boltzmann のエントロピー $\frac1n\log\#\{h_n\approx u\}$ から定数を引いたもの）．
-\item \textbf{正準集団}を $P_{n,\beta}(\dd\omega)\defeq e^{-n\beta h_n(\omega)}P_n(\dd\omega)/Z_n(\beta)$，\textbf{自由エネルギー}を $\varphi(\beta)\defeq\lim_n\frac1n\log Z_n(\beta)$ とする（$\beta\in\R$ は逆温度）．
+\item \textbf{正準集団}を $P_{n,\beta}(\dd\omega)\defeq e^{-n\beta h_n(\omega)}P_n(\dd\omega)/Z_n(\beta)$（$Z_n(\beta)\defeq\int_{\Omega_n}e^{-n\beta h_n(\omega)}\,P_n(\dd\omega)$），\textbf{自由エネルギー}を $\varphi(\beta)\defeq\lim_n\frac1n\log Z_n(\beta)$ とする（$\beta\in\R$ は逆温度；ここでの $\varphi(\beta)$ は ch50 の圧力や Massieu 関数 $-\beta f(\beta)$ に相当し，$\beta>0$ のときの Helmholtz の自由エネルギー密度 $f(\beta)=-\beta^{-1}\varphi(\beta)$（ch47，ch50）とは符号・係数が異なる）．
 \end{enumerate}
 \end{definition}
 
@@ -28,7 +28,7 @@ $h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上�
 \begin{theorem}[アンサンブルの同等性と非同等性]\label{thm:49-equivalence}
 \begin{enumerate}
 \item $u$ が\textbf{ある} $\beta$ の正準集団の $I_\beta$ の零点ならば，$s(u)=s^{**}(u)$（$s^{**}$ は $s$ の凹包，$-s^{**}=(-s)^{**}$）である．したがって $s(u)<s^{**}(u)$ となる $u$（エントロピーが凹でない点）は，どの正準集団とも同等でない（\textbf{アンサンブルの非同等性}）．
-\item $s$ が $u$ で微分可能で，$\beta\defeq s'(u)$ について $s(v)<s(u)+\beta(v-u)$（すべての $v\ne u$）が成り立つならば（例えば $s$ が全体で狭義凹で $u$ が定義域の内点ならば），$u$ は逆温度 $\beta$ の正準集団と同等である．このとき $s(u)=\inf_\beta(\beta u+\varphi(\beta))$（エントロピーは自由エネルギーの Legendre 変換）．
+\item ある $\beta\in\R$ について $s(v)<s(u)+\beta(v-u)$（すべての $v\ne u$）が成り立つならば（例えば $s$ が有効定義域 $\{s>-\infty\}$ 上で狭義凹で $u$ がその内点ならば，支持直線を与える任意の傾き $\beta$—特に $s$ が $u$ で微分可能ならば $\beta=s'(u)$—がこれを満たす），$u$ は逆温度 $\beta$ の正準集団と同等である．このとき $s(u)=\inf_{\beta'\in\R}(\beta'u+\varphi(\beta'))$（エントロピーは自由エネルギーの Legendre 変換）．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -41,8 +41,8 @@ $h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上�
 \end{remark}
 
 \begin{example}[独立なスピン]\label{ex:49-spins}
-$\Omega_n=\{-1,1\}^n$（一様分布），$h_n=-\frac1n\sum_i\sigma_i$（外場中のスピンのエネルギー）とすると，Cramér の定理から $s(u)=-\frac{1+u}2\log(1+u)-\frac{1-u}2\log(1-u)$（$|u|\le1$）で，$\varphi(\beta)=\log\cosh\beta$．$s$ は狭義凹で，アンサンブルは同等である．
+$\Omega_n=\{-1,1\}^n$（一様分布），$h_n=-\frac1n\sum_i\sigma_i$（外場中のスピンのエネルギー）とすると，Cramér の定理から $s(u)=-\frac{1+u}2\log(1+u)-\frac{1-u}2\log(1-u)$（$|u|\le1$；$|u|>1$ では $-\infty$）で，$\varphi(\beta)=\log\cosh\beta$．$s$ は $[-1,1]$ 上で狭義凹であり，任意の内点 $u\in(-1,1)$ についてアンサンブルは同等である（端点 $u=\pm1$ は $\beta\to\mp\infty$ の極限に対応する）．
 \end{example}
 \begin{proof}
-$X_i=-\sigma_i$ は $\pm1$ を確率 $\frac12$ でとり，$\Lambda(\lambda)=\log\cosh\lambda$．例~\ref{ex:49-cramer-examples}(1) を $x=\frac{1+u}2$ で変数変換すると $\Lambda^*(u)=\frac{1+u}2\log(1+u)+\frac{1-u}2\log(1-u)$，$s=-\Lambda^*$．$\varphi(\beta)=\lim\frac1n\log\mathbb E\,e^{-n\beta h_n}=\Lambda(\beta)=\log\cosh\beta$．
+$X_i=-\sigma_i$ は $\pm1$ を確率 $\frac12$ でとり，$\Lambda(\lambda)=\log\cosh\lambda$．例~\ref{ex:49-cramer-examples}(1) を $x=\frac{1+u}2$ で変数変換すると $\Lambda^*(u)=\frac{1+u}2\log(1+u)+\frac{1-u}2\log(1-u)$，$s=-\Lambda^*$．$\varphi(\beta)=\lim\frac1n\log\mathbb E\,e^{-n\beta h_n}=\Lambda(-\beta)=\Lambda(\beta)=\log\cosh\beta$．
 \end{proof}
