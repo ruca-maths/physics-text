@@ -1,4 +1,6 @@
-\section{作用素半群と Hille--Yosida の定理}\label{sec:14-3}
+\section{作用素半群と Hille--Yosida の定理（放物型発展方程式）}\label{sec:14-3}
+
+本節では，ch12 \S\ref{sec:12-8} の Stone の定理（可逆なユニタリ時間発展群）を散逸系・Banach 空間へ拡張した $C_0$ 半群の理論を与え，\S\ref{sec:14-1}--\S\ref{sec:14-2}（楕円型）および \S\ref{sec:14-4}--\S\ref{sec:14-6}（双曲型）と並んで偏微分方程式の三本柱をなす\textbf{放物型方程式}\index{ほうぶつがたほうていしき@放物型方程式}（熱方程式）の適切性と平滑化・最大値原理・エネルギー減衰を証明する．
 
 \begin{definition}
 \index{しーぜろはんぐん@$C_0$ 半群}\index{しゅくしょうはんぐん@縮小半群}\index{せいせいし@生成子}\index{しーぜろぐん@$C_0$ 群}\index{れぞるべんとしゅうごう@レゾルベント集合}%
@@ -62,6 +64,20 @@ u(t)\defeq T(t)u_0+\int_0^tT(t-s)f(s)\,\dd s
 \end{theorem}
 \begin{proof}
 Fourier 変換（ch13 定理~\ref{thm:13-plancherel}）で $\Delta$ は乗法作用素 $-|\xi|^2$ にユニタリー同値（ch12 例~\ref{ex:12-multiplication}）．$\widehat{p_t}(\xi)=(2\pi)^{-n/2}e^{-t|\xi|^2}$（ch13 定理~\ref{thm:13-fourier-S}(4) と拡大の公式）と畳み込みの公式から $e^{t\Delta}f=p_t*f$．(1) $(1+|\xi|^2)^se^{-2t|\xi|^2}$ は有界．(2) $p_t>0$ と $\int p_t=1$．(3) $p_t>0$ から．
+\end{proof}
+
+\begin{proposition}[熱方程式のエネルギー減衰]\label{prop:14-heat-energy}
+任意の $f\in L^2(\R^n)$ に対し，$u(t)\defeq e^{t\Delta}f$ は $t>0$ で $C^1((0,\infty),L^2(\R^n))$ に属し，$u'(t)=\Delta u(t)$ およびエネルギー散逸恒等式
+\[
+\frac{\dd}{\dd t}\Bigl(\frac12\norm{u(t)}_{L^2}^2\Bigr)=-\norm{\nabla u(t)}_{L^2}^2\le0\qquad(t>0)
+\]
+を満たす．特に $t\mapsto\norm{u(t)}_{L^2}$ は単調非増加である．
+\end{proposition}
+\begin{proof}
+任意の $t_0>0$ に対し，定理~\ref{thm:14-heat}(1) より $u(t_0)\in H^2(\R^n)=\Dom(\Delta)$ である．半群性より $t\ge t_0$ で $u(t)=e^{(t-t_0)\Delta}u(t_0)$ なので，補題~\ref{lem:14-generator}(2) により $u$ は $[t_0,\infty)$ 上で $C^1$ 級かつ $u'(t)=\Delta u(t)$ を満たす．$t_0>0$ は任意ゆえ $u\in C^1((0,\infty),L^2(\R^n))$ である．さらに，$L^2$ 内積の微分と $\Delta$ の自己共役性（あるいは Fourier 変換と ch13 命題~\ref{prop:13-sobolev-integer}）により
+\[
+\frac{\dd}{\dd t}\Bigl(\frac12\norm{u(t)}_{L^2}^2\Bigr)=\Re\ip{u(t)}{\Delta u(t)}_{L^2}=-\sum_{j=1}^n\norm{\partial_j u(t)}_{L^2}^2=-\norm{\nabla u(t)}_{L^2}^2\le0.\qedhere
+\]
 \end{proof}
 
 \begin{remark}
