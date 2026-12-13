@@ -1,0 +1,73 @@
+\section{量子相転移とエンタングルメントエントロピーの面積則}\label{sec:52-9}
+
+ch51 の古典相転移は温度 $T>0$ の熱ゆらぎとエネルギーの競合によって駆動される．これに対し絶対零度 $T=0$ では熱ゆらぎが消える（命題~\ref{prop:52-third-law}）一方で，Hamiltonian 内の非可換な項どうしの量子ゆらぎ（無次元結合定数 $g$）を変化させると，基底状態の量子構造が不連続あるいは非解析的に変化する\textbf{量子相転移}\index{りょうしそうてんい@量子相転移}が生じる．本節では量子スピン鎖の最も基本的な厳密可解模型である $1$ 次元横磁場 Ising 鎖を解き，さらに量子多体系の基底状態を熱状態から区別する決定的な特徴である \textbf{エンタングルメントエントロピーの面積則}と臨界対数則を整理する．
+
+\subsection{1 次元横磁場 Ising 鎖と絶対零度の量子相転移}
+
+偶数長 $N\in 2\N$ の周期 $1$ 次元格子 $\Z/N\Z$（$\sigma_{N+1}\equiv\sigma_1$）の各サイト $j\in\{1,\dots,N\}$ に Pauli 行列 $\sigma_j^x,\sigma_j^y,\sigma_j^z$（$\sigma^x$-対角基底で $\sigma^x=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$，$\sigma^z=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$，$\sigma^y=\begin{psmallmatrix}0&\ii\\-\ii&0\end{psmallmatrix}$ であり $[\sigma^x,\sigma^y]=2\ii\sigma^z$ 巡回）を配置した \textbf{横磁場 Ising 鎖}\index{よこじばIsingさ@横磁場 Ising 鎖}
+\[
+H_N(g)\defeq -J\sum_{j=1}^N\bigl(\sigma_j^z\sigma_{j+1}^z+g\,\sigma_j^x\bigr)\qquad(J>0,\ g\ge 0)
+\]
+を考える．第 $1$ 項（縦結合）と第 $2$ 項（横磁場）は非可換であり，$H_N(g)$ は大域 $\Z_2$ スピン反転対称性 $P\defeq\prod_{j=1}^N \sigma_j^x$（$P^2=1$，$[P,H_N(g)]=0$，$P\sigma_j^z P=-\sigma_j^z$）をもつ．
+
+\begin{theorem}[横磁場 Ising 鎖の厳密解と量子臨界点 $g_c=1$]\label{thm:52-tfim}
+\index{Jordan--Wignerへんかん@Jordan--Wigner 変換}\index{Bogoliubovへんかん@Bogoliubov 変換}%
+偶パリティ部分空間 $\Hil_+=\{v\in(\C^2)^{\otimes N}\st Pv=+v\}$ への制限 $H_N^{(+)}(g)$ は，\textbf{Jordan--Wigner 変換}および \textbf{Bogoliubov 変換}により自由フェルミオンの対角形
+\[
+H_N^{(+)}(g)=\sum_{k\in\mathcal K_{\mathrm{AP}}}\varepsilon_k(g)\Bigl(\gamma_k^\dagger\gamma_k-\frac{1}{2}\Bigr),\qquad \varepsilon_k(g)\defeq 2J\sqrt{1-2g\cos k+g^2}
+\]
+へユニタリ変換される（ここで $\mathcal K_{\mathrm{AP}}\defeq\{\pm\frac{\pi}{N},\pm\frac{3\pi}{N},\dots,\pm\frac{(N-1)\pi}{N}\}$ は反周期運動量集合，各 $\gamma_k$ は $\{\gamma_k,\gamma_{k'}^\dagger\}=\delta_{kk'}$ を満たす生成・消滅演算子である）．この厳密解から次が従う：
+\begin{enumerate}
+\item \emph{エネルギーギャップと量子臨界点．} 熱力学的極限 $N\to\infty$ の励起エネルギーギャップは $\Delta(g)\defeq\inf_k \varepsilon_k(g)=2J|1-g|$ であり，$g_c\defeq 1$ でギャップが閉じて無質量線形分散 $\varepsilon_k(1)=4J|\sin(k/2)|\simeq 2J|k|$（動的臨界指数 $z=1$）を示す．
+\item \emph{量子相転移．} 単位サイトあたりの基底状態エネルギー密度 $e_0(g)\defeq\lim_{N\to\infty}\frac{E_0(g)}{N}=-\frac{J}{\pi}\int_0^\pi\sqrt{1-2g\cos k+g^2}\,\dd k$ は $g\ne 1$ で実解析的であるが，$g=1$ で $2$ 階微分が対数発散 $-e_0''(g)\sim\frac{2J}{\pi}\log\frac{1}{|g-1|}$ を起こす（$T=0$ の $2$ 次量子相転移：$0\le g<1$ が自発的 $\Z_2$ 対称性破れを伴う強磁性相，$g>1$ が常磁性相である）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{第 1 段階（Jordan--Wigner 変換）.}
+各サイトで昇降演算子 $\sigma_j^\pm\defeq\frac{1}{2}(\sigma_j^z\pm\ii\sigma_j^y)$ と文字列演算子 $K_j\defeq\prod_{l=1}^{j-1}\sigma_l^x$（$K_1\defeq\mathbf 1$）を定義し，$c_j\defeq K_j\sigma_j^-$，$c_j^\dagger\defeq K_j\sigma_j^+$ とおく．$\sigma_l^x\sigma_l^\pm=-\sigma_l^\pm\sigma_l^x$ と $\sigma_l^x=1-2\sigma_l^+\sigma_l^-$ から正準反交換関係 $\{c_i,c_j^\dagger\}=\delta_{ij}$，$\{c_i,c_j\}=0$，および $\sigma_j^x=1-2c_j^\dagger c_j$ が従う．したがって $P=\prod_{l=1}^N(1-2c_l^\dagger c_l)$ は全フェルミオン数の偶奇であり，偶セクター $\Hil_+$ 上では $P=+1$ となる．$1\le j\le N-1$ では $K_j K_{j+1}=\sigma_j^x=1-2c_j^\dagger c_j$ および $(c_j^\dagger+c_j)(1-2c_j^\dagger c_j)=c_j^\dagger-c_j$ から $\sigma_j^z\sigma_{j+1}^z=(c_j^\dagger-c_j)(c_{j+1}^\dagger+c_{j+1})$ となり，一方境界項は $K_N=P\sigma_N^x$ と $(1-2c_N^\dagger c_N)(c_N^\dagger+c_N)=-(c_N^\dagger-c_N)$ から $\Hil_+$ 上で $\sigma_N^z\sigma_1^z=-(c_N^\dagger-c_N)(c_1^\dagger+c_1)$ となる．そこで反周期境界条件 $c_{N+1}\defeq -c_1$ を約束すれば，
+\[
+H_N^{(+)}(g)=-J\sum_{j=1}^N\bigl(c_j^\dagger c_{j+1}+c_{j+1}^\dagger c_j+c_j^\dagger c_{j+1}^\dagger+c_{j+1}c_j\bigr)-Jg\sum_{j=1}^N(1-2c_j^\dagger c_j)
+\]
+と全格子点で一様に書ける．
+
+\emph{第 2 段階（Fourier 変換と Bogoliubov 変換）.}
+$c_j=\frac{1}{\sqrt N}\sum_{k\in\mathcal K_{\mathrm{AP}}}\ee^{\ii k j}c_k$ と変換すると（$\ee^{\ii k N}=-1$ より反周期条件を自動的に満たす），
+\[
+H_N^{(+)}(g)=\sum_{k\in\mathcal K_{\mathrm{AP}}^+}\begin{pmatrix} c_k^\dagger & c_{-k} \end{pmatrix} h_k \begin{pmatrix} c_k \\ c_{-k}^\dagger \end{pmatrix},\qquad h_k\defeq 2J\begin{pmatrix} g-\cos k & \ii\sin k \\ -\ii\sin k & -(g-\cos k) \end{pmatrix}
+\]
+（$\mathcal K_{\mathrm{AP}}^+=\{k\in\mathcal K_{\mathrm{AP}}\st k>0\}$）となる（対角和 $-2J\sum_{k>0}(g-\cos k)=-JgN$ の一致による）．$2\times 2$ エルミート行列 $h_k$ は $h_k^2=4J^2\bigl((g-\cos k)^2+\sin^2 k\bigr)I_2=\varepsilon_k(g)^2 I_2$ を満たすので，固有値は $\pm\varepsilon_k(g)$ である．ユニタリな Bogoliubov 変換 $\gamma_k\defeq\cos\theta_k\,c_k+\ii\sin\theta_k\,c_{-k}^\dagger$，$\gamma_{-k}^\dagger\defeq\ii\sin\theta_k\,c_k+\cos\theta_k\,c_{-k}^\dagger$（ただし $\cos(2\theta_k)=\frac{2J(g-\cos k)}{\varepsilon_k}$，$\sin(2\theta_k)=\frac{2J\sin k}{\varepsilon_k}$；$k\leftrightarrow -k$ に対し $\theta_{-k}=-\theta_k$ と選べば $\{\gamma_k,\gamma_{k'}^\dagger\}=\delta_{kk'}$）を行えば $h_k$ が対角化され，$H_N^{(+)}(g)=\sum_{k\in\mathcal K_{\mathrm{AP}}^+}\varepsilon_k\bigl(\gamma_k^\dagger\gamma_k-\gamma_{-k}\gamma_{-k}^\dagger\bigr)=\sum_{k\in\mathcal K_{\mathrm{AP}}}\varepsilon_k\bigl(\gamma_k^\dagger\gamma_k-\frac{1}{2}\bigr)$ を得る（$P=+1$ 条件より励起は偶数個のみ許され，基底状態はすべての $\gamma_k$ の真空で $P=+1$ をもつ）．
+
+(1)(2) $\min_k(1-2g\cos k+g^2)=(1-g)^2$（$k=0$ で達成）ゆえギャップは $\Delta(g)=2J|1-g|$ である．基底エネルギー密度の Riemann 和極限から $e_0(g)=-\frac{J}{\pi}\int_0^\pi\sqrt{(1-g)^2+4g\sin^2(k/2)}\,\dd k$ であり，$g=1$ 近傍で $e_0''(g)=-\frac{J}{\pi}\int_0^\pi\frac{\sin^2 k}{\bigl((1-g)^2+4g\sin^2(k/2)\bigr)^{3/2}}\dd k$ の被積分関数は $k\to 0$ で $\frac{k^2}{((1-g)^2+g k^2)^{3/2}}$ と振る舞うため，$g\to 1$ で $\frac{2J}{\pi}\log\frac{1}{|g-1|}$ の対数特異性をもつ．
+\end{proof}
+
+\subsection{エンタングルメントエントロピーの面積則と臨界対数則}
+
+部分系 $A$ の換算密度行列 $\rho_A=\Tr_B\ket{\Psi}\bra{\Psi}$ の von Neumann エントロピー $S(\rho_A)$（ch65 定義~\ref{def:65-ee}）は，熱状態では部分系の体積 $|A|$ に比例するのに対し，局所相互作用をもつ量子多体系の基底状態は一般に遥かに低いエンタングルメントしかもたない．
+
+\begin{theorem}[1 次元ギャップ系のエンタングルメント面積則（Hastings）]\label{thm:52-area-law}
+\index{えんたんぐるめんとめんせきそく@エンタングルメント面積則}%
+\RLabel{引用}Hastings (2007)．有限次元ヒルベルト空間 $\C^d$ を各サイトにもつ $1$ 次元格子上の有限到達距離・一様有界相互作用の局所 Hamiltonian $H=\sum_j h_j$ が一意な基底状態 $\ket{\Psi_0}$ と正のエネルギーギャップ $\Delta>0$ をもつとき，任意の連続区間 $A$（長さ $L$）に対する基底状態のエンタングルメントエントロピーは $L$ に依らない定数で上から抑えられる：
+\[
+S(\rho_A)\le C(d,\Delta,\|h_j\|)=O\bigl(|\partial A|\bigr)\qquad(\text{$1$ 次元では }|\partial A|=2).
+\]
+\end{theorem}
+
+\begin{remark}[量子臨界点での対数則・CFT とブラックホール面積則への架橋]\label{rem:52-cft-bh-bridge}
+\begin{enumerate}
+\item \emph{量子臨界点における対数破綻.} 定理~\ref{thm:52-tfim} の横磁場 Ising 鎖において，ギャップのある領域 $g\ne 1$ では定理~\ref{thm:52-area-law} により $S(\rho_A)=O(1)$ と飽和する（$g=0$ の偶基底状態は積状態の対称和 $(\ket{\uparrow\cdots\uparrow}+\ket{\downarrow\cdots\downarrow})/\sqrt 2$ ゆえ $\log 2$，また $g>1$ で単一積状態 $\to 0$）．これに対しギャップが閉じる臨界点 $g=1$ では，相関長の発散により長距離の量子もつれが生じ，低エネルギー極限を記述する $1+1$ 次元共形場理論（中心電荷 $c$；横磁場 Ising では実 Majorana フェルミオンに対応し $c=\frac{1}{2}$）の一般的帰結として，区間長 $L$（格子間隔 $a$）に対し面積則を破る\textbf{臨界対数則}
+\[
+S(\rho_A)=\frac{c}{3}\log\frac{L}{a}+O(1)
+\]
+に従う（\RLabel{引用}Calabrese--Cardy 2004；第 6 部の $2$ 次元共形場理論と直接結ばれる）．
+\item \emph{ブラックホール面積則との構造的類比.} 基底状態が空間分割の境界面 $\partial A$ の近くでのみ短距離的に相関を共有する（$S(\rho_A)\propto |\partial A|$）という機構は，曲がった時空上の自由量子場の真空エンタングルメントやブラックホール地平面の面積則 $S_{\mathrm{BH}}=\frac{k_{\mathrm B}c^3}{4\hbar G}A$（ch45 注意~\ref{rem:45-thermo-bridge}），さらには現代のホログラフィックエンタングルメントエントロピーの原型でもある．
+\end{enumerate}
+\end{remark}
+
+\subsection*{\S\ref{sec:52-9} の演習}
+
+\begin{exercise}\label{ex:52-s9-tfim-gap}
+定理~\ref{thm:52-tfim} の分散関係 $\varepsilon_k(g)=2J\sqrt{1-2g\cos k+g^2}$ および $H_N^{(+)}(g)$ の厳密対角化を用いて，極限 $g=0$ と強磁場極限 $g\gg 1$ における基底状態エネルギーおよび励起ギャップが，元のスピン Hamiltonian $H_N(g)$ の直接計算と一致することを確かめよ．
+\end{exercise}
+\begin{solution}
+$g=0$ では $\varepsilon_k(0)=2J$（定数）であり，$H_N^{(+)}(0)=\sum_{k\in\mathcal K_{\mathrm{AP}}}2J(\gamma_k^\dagger\gamma_k-\frac{1}{2})$ の基底状態エネルギーは $-NJ$ となる（元の $\sigma^z$ 基底で全スピンが上向きまたは下向きの $2$ 状態と一致し，奇パリティ状態の基底も $-NJ$ で $2$ 重縮退している；単一スピン反転は $2$ 本の結合を切るため励起エネルギー $4J=2\varepsilon_k(0)$ で $2$ 準粒子励起に対応する）．一方 $g\gg 1$ では $\varepsilon_k(g)\approx 2Jg$ であり，基底エネルギーは $-\frac{1}{2}\sum_k 2Jg=-NJg$（全スピンが $\sigma_j^x=+1$ を向く一意基底状態，単一スピン反転ギャップ $2Jg=\varepsilon_k(g)$ は $P$ を反転する 1 粒子励起ではなく偶数パリティ領域では 2 粒子励起 $4Jg$ に一致する）．
+\end{solution}

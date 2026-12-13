@@ -22,6 +22,18 @@ $\rho$ の固有値を $p_1,\dots,p_n$（$n=\dim\mathcal H$）とすると $S(\r
 $\rho=\sum_ip_iP_i$（スペクトル分解）とすると $\rho\log\rho=\sum_ip_i\log p_iP_i$．$-p\log p\ge0$（$0\le p\le1$）で等号は $p\in\{0,1\}$．上界は $\log$ の凹性（Jensen の不等式）：$\sum_{p_i>0}p_i\log\frac1{p_i}\le\log\sum_{p_i>0}1\le\log n$，等号は $p_i$ がすべて等しく正のとき．ユニタリ不変性は固有値が変わらないことによる．
 \end{proof}
 
+\begin{proposition}[有限量子系の低温極限と熱力学第三法則]\label{prop:52-third-law}
+\index{ねつりきがくだいさんほうそく@熱力学第三法則}%
+有限次元空間 $\Hil$ 上の Hamiltonian $H=H^*$ の最小固有値（基底エネルギー）を $E_0$，対応する固有射影（基底状態空間）を $P_0$，基底状態縮退度を $g_0\defeq\Tr P_0\ge 1$ とする．$\beta\to+\infty$（絶対零度極限 $T=(k_{\mathrm B}\beta)^{-1}\downarrow 0$）において Gibbs 状態 $\rho_\beta$ は最大混合基底状態 $\rho_\infty\defeq\frac{1}{g_0}P_0$ へ指数的に収束し，エントロピーと比熱は次を満たす：
+\[
+\lim_{\beta\to+\infty} S(\rho_\beta)=\log g_0\ge 0,\qquad \lim_{\beta\to+\infty} C_V(\beta)=\lim_{\beta\to+\infty}k_{\mathrm B}\beta^2\bigl(\Tr(\rho_\beta H^2)-(\Tr(\rho_\beta H))^2\bigr)=0.
+\]
+とくに基底状態が非縮退（$g_0=1$）のとき $S(\rho_\beta)\to 0$ となり，古典理想気体の $S\to-\infty$ 破綻とは対照的に，ch46 公理~\ref{ax:46-third-law} の\textbf{熱力学第三法則}（Nernst--Planck の定理）が量子論の離散スペクトルから微視的に基礎付けられる．
+\end{proposition}
+\begin{proof}
+$H=\sum_{m=0}^r E_m P_m$（$E_0<E_1<\dots<E_r$，$g_m\defeq\Tr P_m$，$\Delta_m\defeq E_m-E_0>0$）とスペクトル分解すると，$\ee^{-\beta H}=\ee^{-\beta E_0}\bigl(P_0+\sum_{m=1}^r\ee^{-\beta\Delta_m}P_m\bigr)$ であり，$Z(\beta)=\ee^{-\beta E_0}\bigl(g_0+\sum_{m=1}^r g_m\ee^{-\beta\Delta_m}\bigr)$ となる．ゆえに各固有空間の確率重みは $\beta\to\infty$ で $p_0(\beta)=Z(\beta)^{-1}\ee^{-\beta E_0}=g_0^{-1}+O(\ee^{-\beta\Delta_1})$ および $p_m(\beta)=O(\ee^{-\beta\Delta_m})$（$m\ge 1$）を満たし，$\rho_\beta\to g_0^{-1}P_0$ が従う．したがって $S(\rho_\beta)=-\sum_{m=0}^r g_m p_m(\beta)\log p_m(\beta)\to -g_0\frac{1}{g_0}\log\frac{1}{g_0}=\log g_0$（物理単位では $k_{\mathrm B}\log g_0$）．さらに $(H-E_0)$ について期待値をとると $\Tr(\rho_\beta(H-E_0)^k)=\sum_{m=1}^r g_m \Delta_m^k p_m(\beta)=O(\ee^{-\beta\Delta_1})$（$k=1,2$）となるため，$\Tr(\rho_\beta H^2)-(\Tr\rho_\beta H)^2=\Tr(\rho_\beta(H-E_0)^2)-(\Tr\rho_\beta(H-E_0))^2=O(\ee^{-\beta\Delta_1})$ に $\beta^2$ を掛けても $0$ に収束する．
+\end{proof}
+
 \begin{lemma}[Klein の不等式]\label{lem:52-klein}
 $f\colon(0,\infty)\to\R$ が凸で微分可能ならば，正の可逆作用素 $A,B$ について
 \[
