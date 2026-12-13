@@ -35,3 +35,57 @@ $G(n,X)=\operatorname{Ric}(n,X)=\sum_iR(e_i,n,X,e_i)=\sum_iR(X,e_i,e_i,n)$（$R(
 \index{しょきでーた@初期データ}\index{はってん@発展}%
 真空の\textbf{初期データ}とは，3 次元多様体 $\Sigma$ 上の Riemann 計量 $h$ と対称 2 テンソル $K$ の組で，真空の拘束方程式を満たすものである．その\textbf{発展}とは，真空 Einstein 方程式の解 $(M,g)$ と埋め込み $\iota\colon\Sigma\to M$ で，$\iota(\Sigma)$ が Cauchy 超曲面であり，$\iota^*g=h$，$\iota(\Sigma)$ の第二基本形式が $K$ となるものをいう．
 \end{definition}
+
+\begin{proposition}[ADM 発展方程式]\label{prop:44-adm-evolution}
+\index{えーでぃーえむはってんほうていしき@ADM 発展方程式}%
+座標 $(t,x^i)$ で $g=-N^2\dd t^2+h_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t)$ と表された時空が真空 Einstein 方程式 $\operatorname{Ric}(g)=0$ を満たすとき，$\Sigma_t$ 上の誘導計量 $h_{ij}$ と第二基本形式 $K_{ij}$ は次の \textbf{ADM 発展方程式}を満たす：
+\begin{align*}
+\partial_t h_{ij}&=2NK_{ij}+(\mathcal L_\beta h)_{ij},\\
+\partial_t K_{ij}&=(\mathcal L_\beta K)_{ij}+D_iD_jN-N\bigl(R^\Sigma_{ij}+(\operatorname{tr}K)K_{ij}-2K_{ik}K^k{}_j\bigr)
+\end{align*}
+（ここで $R^\Sigma_{ij}$ は $(\Sigma_t,h)$ の Ricci テンソル，$(\mathcal L_\beta h)_{ij}=D_i\beta_j+D_j\beta_i$，$(\mathcal L_\beta K)_{ij}=\beta^kD_kK_{ij}+K_{kj}D_i\beta^k+K_{ik}D_j\beta^k$，$K^k{}_j\defeq h^{kl}K_{lj}$）．
+\end{proposition}
+\begin{proof}
+第 1 式は命題~\ref{prop:44-K-lapse-shift} の書き換えである．第 2 式を示すため，$T\Sigma_t$ の $h$-正規直交枠 $e_1,e_2,e_3$ をとると，定理~\ref{thm:44-constraints} の証明と同様に
+\[
+\operatorname{Ric}(\partial_i,\partial_j)=\sum_{a=1}^3R(e_a,\partial_i,\partial_j,e_a)-R(n,\partial_i,\partial_j,n).
+\]
+第 1 項には Gauss 方程式（定理~\ref{thm:44-gauss-codazzi}）と $\sum_{a=1}^3e_a^ke_a^l=h^{kl}$ を用いて
+\[
+\sum_{a=1}^3R(e_a,\partial_i,\partial_j,e_a)=R^\Sigma_{ij}+(\operatorname{tr}K)K_{ij}-K_{ik}K^k{}_j
+\]
+を得る．第 2 項 $-R(n,\partial_i,\partial_j,n)=g(R(n,\partial_i)n,\partial_j)$ については
+\[
+g(R(n,\partial_i)n,\partial_j)=g(\nabla_n\nabla_{\partial_i}n,\partial_j)-g(\nabla_{\partial_i}\nabla_nn,\partial_j)-g(\nabla_{[n,\partial_i]}n,\partial_j)
+\]
+を計算する．$n=N^{-1}(\partial_t-\beta)$ と $[\partial_t,\partial_i]=0$，および $[\beta,\partial_i]=-(\partial_i\beta^k)\partial_k$ から
+\[
+[n,\partial_i]=-(\partial_i N^{-1})(\partial_t-\beta)-N^{-1}[\beta,\partial_i]=(\partial_i\log N)\,n+N^{-1}(\partial_i\beta^k)\partial_k.
+\]
+$\nabla_Xn$ は $n$ に直交し $\nabla$ は捩れなしなので，$g(\nabla_nn,\partial_i)=-g(n,\nabla_n\partial_i)=-g(n,\nabla_{\partial_i}n+[n,\partial_i])=-g(n,[n,\partial_i])=\partial_i\log N$，また $g(\nabla_nn,n)=0$ より $\nabla_nn=\operatorname{grad}_h(\log N)\in T\Sigma_t$ である．したがって補題~\ref{lem:44-gauss-weingarten} から
+\[
+g(\nabla_{\partial_i}\nabla_nn,\partial_j)=D_iD_j(\log N)=\frac1N D_iD_jN-(\partial_i\log N)(\partial_j\log N),
+\]
+一方 $[n,\partial_i]$ の表示を代入すると
+\[
+g(\nabla_{[n,\partial_i]}n,\partial_j)=(\partial_i\log N)(\partial_j\log N)+N^{-1}(\partial_i\beta^k)K_{kj}.
+\]
+さらに $K_{ij}=g(\nabla_{\partial_i}n,\partial_j)$ を $n$ で微分すると，$\nabla_n\partial_j=\nabla_{\partial_j}n+[n,\partial_j]$ と $\nabla_{\partial_i}n=S(\partial_i)\perp n$ より
+\begin{align*}
+\frac1N(\partial_tK_{ij}-\beta^k\partial_kK_{ij})
+&=g(\nabla_n\nabla_{\partial_i}n,\partial_j)+g\bigl(S(\partial_i),S(\partial_j)+N^{-1}(\partial_j\beta^k)\partial_k\bigr)\\
+&=g(\nabla_n\nabla_{\partial_i}n,\partial_j)+K_{ik}K^k{}_j+N^{-1}K_{ik}\partial_j\beta^k.
+\end{align*}
+$D$ が捩れなしであるため $(\mathcal L_\beta K)_{ij}=\beta^k\partial_kK_{ij}+K_{kj}\partial_i\beta^k+K_{ik}\partial_j\beta^k$ が成り立つことに注意して 3 項をまとめると
+\[
+-R(n,\partial_i,\partial_j,n)=\frac1N\bigl(\partial_tK_{ij}-(\mathcal L_\beta K)_{ij}-D_iD_jN\bigr)-K_{ik}K^k{}_j.
+\]
+以上を足し合わせて $\operatorname{Ric}(\partial_i,\partial_j)=0$ とおき，$N$ を掛ければ $\partial_tK_{ij}$ の式を得る．
+\end{proof}
+
+\begin{remark}[ADM 形式の双曲型性と ADM 質量への接続]
+\begin{enumerate}
+\item \emph{波動ゲージへ移行する理由．} 命題~\ref{prop:44-adm-evolution} の ADM 発展方程式では，ラプス $N$ とシフト $\beta$ がゲージ自由度として任意に残る．$N>0$ と $\beta$ を座標の関数として固定しても，$R^\Sigma_{ij}$ の局所座標表示には $-\frac12 h^{kl}\partial_k\partial_l h_{ij}$ に加えて空間微分同相不変性に由来する混合 2 階微分項 $\frac12\bigl(\partial_i(h^{kl}\Gamma^\Sigma_{jkl})+\partial_j(h^{kl}\Gamma^\Sigma_{ikl})\bigr)$ が現れる．このため $(h_{ij},\partial_kh_{ij},K_{ij})$ に関する 1 階系は，主表象がすべての方向で実固有値に対角化可能という意味での\textbf{強双曲型}\index{きょうそうきょくがた@強双曲型}（あるいは ch14 \S\ref{sec:14-5} の対称双曲型系）にはならず，弱双曲型にとどまる（\RLabel{引用}\cite{R05}）．局所適切性を直接得るには，運動量拘束を用いて発展系を組み替えるか，あるいは次節（\S\ref{sec:44-3}）の波動ゲージを選んで $\operatorname{Ric}(g)=0$ を対角な主部をもつ準線形波動方程式系へ帰着させる必要がある．
+\item \emph{ADM Hamiltonian と ADM 質量．} ch42 \S\ref{sec:42-3}（定義~\ref{def:42-ghy} 後の注意）で触れたように，Gibbons--Hawking--York 境界項を伴う Einstein--Hilbert 作用を 3+1 分解すると正準形式の ADM Hamiltonian が得られる（\RLabel{引用}\cite{R05}）．その空間体積積分部分はラプス $N$ とシフト $\beta^i$ を Lagrange 乗数として Hamilton 拘束と運動量拘束（定理~\ref{thm:44-constraints}）に比例し，漸近的に平坦な空間上で変分原理を整合させるために空間無限遠の境界項が必要となる．拘束方程式を満たす初期データ上では体積積分が消え，この境界項の値が次の ch45 \S\ref{sec:45-7} で定義される ADM 質量（ch45 定義~\ref{def:45-adm}）として現れる．
+\end{enumerate}
+\end{remark}
