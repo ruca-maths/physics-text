@@ -83,8 +83,40 @@ $T\in\End(V)$ は，対角化可能な $S$ と冪零な $N$ で $SN=NS$ を満�
 \emph{一意性.} $T=S'+N'$ も条件を満たすとする．$S',N'$ は $T$ と可換なので $S,N$（$T$ の多項式）とも可換．$S-S'=N'-N$ の左辺は可換な対角化可能作用素の差で対角化可能（定理~\ref{thm:02-commuting}(3)），右辺は可換な冪零作用素の差で冪零（二項展開）．対角化可能かつ冪零な作用素は $0$．
 \end{proof}
 
+\begin{corollary}[最小多項式と転置行列との相似]\label{cor:02-jordan-minpoly-transpose}
+\begin{enumerate}
+\item $T\in\End(V)$（$\K=\C$）の最小多項式は $m_T(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{r_\lambda}$ で与えられ，各指数 $r_\lambda$ は固有値 $\lambda$ に属する Jordan ブロックの最大サイズに一致する．
+\item 任意の $A\in M_n(\C)$ はその転置行列 $A^{\mathsf T}$ と相似である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 各一般固有空間 $G(\lambda,T)$ 上では $T-\lambda\,\id$ の表現行列はサイズ $k_i$ の $J_{k_i}(0)$ の直和であり，他の $\mu\ne\lambda$ に対し $T-\mu\,\id$ は $G(\lambda,T)$ 上可逆（$J_{k_i}(\lambda-\mu)$ の対角成分が非零）である．したがって多項式 $p(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{m_\lambda}$ が $p(T)=0$ となることは，すべての $\lambda\in\sigma(T)$ について $(T-\lambda\,\id)^{m_\lambda}|_{G(\lambda,T)}=0$ となること，すなわち $m_\lambda\ge r_\lambda$（$r_\lambda$ は $\lambda$ に関するブロックの最大サイズ）と同値である．最小多項式はモニックな最小次数の消去多項式であるから $m_T(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{r_\lambda}$ を得る．
+(2) サイズ $k$ の反転行列 $R\defeq(e_k,e_{k-1},\dots,e_1)\in M_k(\C)$ は $R^2=I_k$ かつ $R J_k(\lambda) R=J_k(\lambda)^{\mathsf T}$ を満たす．したがって任意の Jordan 行列 $J$ は $J^{\mathsf T}$ と相似である．$A=PJP^{-1}$ とすれば $A^{\mathsf T}=(P^{-1})^{\mathsf T}J^{\mathsf T}P^{\mathsf T}$ は $J^{\mathsf T}$ に相似，ゆえに $J$ および $A$ に相似である．
+\end{proof}
+
+\begin{proposition}[実 Jordan 標準形]\label{prop:02-real-jordan}
+\index{じつJordanひょうじゅんけい@実 Jordan 標準形}%
+任意の実正方行列 $A\in M_n(\R)$ は実行列による相似変換によって，次の 2 種類の\textbf{実 Jordan ブロック}の直和に相似である：
+\begin{enumerate}
+\item 実固有値 $\lambda\in\R$ に対応する通常の Jordan ブロック $J_k(\lambda)$，
+\item 共役な非実固有値対 $a\pm\ii b$（$a,b\in\R$，$b>0$）に対応するサイズ $2k$ の実ブロック
+\[
+J_{k}^{\R}(a,b)\defeq\begin{pmatrix}
+C & I_2 & & 0 \\
+  & C & \ddots & \\
+  & & \ddots & I_2 \\
+0 & & & C
+\end{pmatrix},\qquad
+C\defeq\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$A$ を $\C^n$ 上の線形作用素とみなすとき，成分が実数ゆえ $\overline{Az}=A\bar z$ である．したがって $\mu=a+\ii b$（$b>0$）の Jordan 鎖 $w_1,\dots,w_k\in\C^n$（$(A-\mu I)w_1=0$, $(A-\mu I)w_j=w_{j-1}$）があれば複素共役 $\bar w_1,\dots,\bar w_k$ は $\bar\mu=a-\ii b$ の同じサイズ $k$ の Jordan 鎖をなし，定理~\ref{thm:02-jordan} のブロック数の一意性から $\mu$ と $\bar\mu$ には各サイズ $k$ のブロックが同数ずつ対応する（共役対の鎖を選んで対応づけられる）．また実固有値 $\lambda\in\R$ に対しては $(A-\lambda I)^j$ が実行列であるから，$\ker(A-\lambda I)^j$ の増大列から $\R^n$ 内に実数の Jordan 鎖の基底を選ぶことができる．次に $\mu=a+\ii b$（$b>0$）の一つの Jordan 鎖 $w_j=u_j+\ii v_j$（$u_j,v_j\in\R^n$）に対し，$Aw_1=(a+\ii b)(u_1+\ii v_1)$ の虚部・実部を比較すると $Av_1=a v_1+b u_1$，$Au_1=-b v_1+a u_1$ であり，$j\ge 2$ では $Aw_j=\mu w_j+w_{j-1}$ から $Av_j=v_{j-1}+a v_j+b u_j$，$Au_j=u_{j-1}-b v_j+a u_j$ を得る．したがって実ベクトル列 $(v_1,u_1,v_2,u_2,\dots,v_k,u_k)$ 上で $A$ はブロック $J_k^{\R}(a,b)$ を表す．最後に，実固有値の実 Jordan 鎖とすべての $b>0$ の鎖から得られる実ベクトル組全体（計 $n$ 個）は，$\spn_\C\{v_j,u_j\}=\spn_\C\{w_j,\bar w_j\}$ より $\C^n$ を $\C$ 上で張るので，$\R^n$ の基底をなす．
+\end{proof}
+
 \begin{example}
-$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$ は $\chi_A=(z-2)^3$ で，$A-2=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ は階数 $1$，$(A-2)^2=0$．よってサイズ $\ge1$ のブロックは $3-1=2$ 個，サイズ $\ge2$ のブロックは $1$ 個で，Jordan 標準形は $J_2(2)\oplus J_1(2)$．
+$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$ は $\chi_A=(z-2)^3$ で，$A-2=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ は階数 $1$，$(A-2)^2=0$．よってサイズ $\ge1$ のブロックは $3-1=2$ 個，サイズ $\ge2$ のブロックは $1$ 個で，Jordan 標準形は $J_2(2)\oplus J_1(2)$．さらに $(A-2)v_2=v_1\ne0$ となるように $v_2=(1,0,0)^{\mathsf T}$ をとれば $v_1=(A-2)v_2=(1,-1,0)^{\mathsf T}$ であり，$\ker(A-2)$ を補う $v_3=(0,0,1)^{\mathsf T}$ と合わせて $P\defeq(v_1,v_2,v_3)=\begin{pmatrix}1&1&0\\-1&0&0\\0&0&1\end{pmatrix}$ を作れば，$P^{-1}AP=J_2(2)\oplus J_1(2)$ が具体的に実現される．
 \end{example}
 
 \begin{remark}[Jordan 標準形の不安定性]

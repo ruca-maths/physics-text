@@ -133,6 +133,20 @@ $\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三
 $\dim V$ の帰納法．固有値 $\lambda$ と固有ベクトル $v_1$ をとり，$U=\spn(v_1)$ とし，$V/U$ 上の誘導作用素 $\tilde T$ に帰納法の仮定を適用して上三角基底 $(v_2+U,\dots,v_n+U)$ を得る．$Tv_k\in\spn(v_1,\dots,v_k)$ となり，$(v_1,\dots,v_n)$ は基底（$V/U$ の基底の代表と $v_1$）．上三角行列 $A$ について $\det(A-\mu)=\prod(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\mu$ はある $a_{jj}$．
 \end{proof}
 
+\begin{proposition}[実作用素の不変部分空間と実ブロック上三角化]\label{prop:02-real-upper-tri}
+$\K=\R$ とする．
+\begin{enumerate}
+\item 任意の定数でない実係数モニック多項式 $p\in\R[z]$ は，実 1 次因子 $(z-\lambda)$（$\lambda\in\R$）および判別式 $b^2-4c<0$ を満たす実 2 次因子 $(z^2+bz+c)$ の積に分解される．
+\item 有限次元実線形空間 $V\ne\{0\}$ 上の任意の線形作用素 $T\in\End(V)$ は，1 次元または 2 次元の $T$-不変部分空間をもつ．
+\item 任意の $T\in\End(V)$ に対し，表現行列が対角ブロック $1\times1$ および $2\times2$ からなる\textbf{実ブロック上三角行列}となる $V$ の基底が存在する．とくに $\dim V$ が奇数のとき，$T$ は必ず実固有値をもつ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 次数の帰納法による．代数学の基本定理（定理~\ref{thm:02-fta}）より $p$ は $\C$ に根 $\mu$ をもつ．$\mu\in\R$ ならば因数定理より $\R[z]$ で $p(z)=(z-\mu)q(z)$（$q\in\R[z]$）と分解される．$\mu=\alpha+\ii\beta\notin\R$（$\beta\ne0$）ならば $p(\bar\mu)=\overline{p(\mu)}=0$ かつ $\mu\ne\bar\mu$ ゆえ，$\C[z]$ において $r(z)\defeq(z-\mu)(z-\bar\mu)=z^2-2\alpha z+(\alpha^2+\beta^2)\in\R[z]$（判別式 $-4\beta^2<0$）が $p(z)$ を割り切る．$\R[z]$ における除法 $p(z)=r(z)q(z)+s(z)$（$\deg s<2$）は $\C[z]$ での一意性から $s=0$ となるので，$q\in\R[z]$ に帰納法を適用できる．
+(2) 最小多項式 $m_T\in\R[z]$ に (1) を適用して 1 次または 2 次の実因子 $q(z)$ をとり $m_T(z)=q(z)h(z)$ と書くと，$\deg h<\deg m_T$ ゆえ $h(T)v\ne0$ なる $v\in V$ が存在する．$w\defeq h(T)v\ne0$ に対し $q(T)w=m_T(T)v=0$ であるから，$q(z)=z-\lambda$ なら $\spn(w)$ が 1 次元，$q(z)=z^2+bz+c$ なら $T^2w=-bTw-cw$ より $\spn(w,Tw)$ が 1 次元または 2 次元の $T$-不変部分空間となる．
+(3) $\dim V$ に関する帰納法による．(2) の 1 次元または 2 次元の $T$-不変部分空間 $U$ の基底をとり，商空間 $V/U$ 上の誘導作用素 $\tilde T(v+U)\defeq Tv+U$ に帰納法の仮定を適用して代表元を付け加えれば，ブロック上三角な表現行列を得る．とくに $\dim V$ が奇数のときは対角ブロックに必ず少なくとも一つの $1\times1$ ブロック $(\lambda)$ が現れ，命題~\ref{prop:02-det-examples}(1) より $\det(T-\lambda\,\id)=0$ となるため $\lambda$ は実固有値である．
+\end{proof}
+
 \begin{definition}[特性多項式]\label{def:02-charpoly}
 \index{とくせいたこうしき@特性多項式}\index{だいすうてきじゅうふくど@代数的重複度}%
 $\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について $zI-A$ の成分を多項式環 $\K[z]$ の元とみなし，行列式の成分の公式（定義~\ref{def:02-det}）を $\K[z]$ の中で計算したものである（成分の公式は和と積しか用いないので可換環 $\K[z]$ 上でも意味をもち，基底変換で変わらないことも同じ計算で示される）．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
@@ -177,6 +191,22 @@ $\K=\C$ とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
 (1) $\dim V$ の帰納法．$\mathcal F$ のすべての元がスカラー倍ならば任意の $v\ne0$ でよい．そうでなければスカラー倍でない $S\in\mathcal F$ と固有値 $\lambda$ をとると，$E=E(\lambda,S)$ は $0$ でも $V$ でもなく，$T\in\mathcal F$, $v\in E$ について $S(Tv)=TSv=\lambda Tv$ から $E$ は $T$ 不変．$\{T|_E\}$ に帰納法の仮定を適用する．
 (2) (1) の共通固有ベクトル $v_1$ について，$V/\spn(v_1)$ 上の誘導作用素は互いに可換で，定理~\ref{thm:02-upper-tri} の証明と同様に帰納法．
 (3) $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので $V=\bigoplus_\lambda E(\lambda,S)$ で，$S$ がスカラー倍でないことから各成分の次元は $\dim V$ より真に小さい．各成分は $\mathcal F$ 不変で（(1) の証明と同じ計算），対角化可能な作用素の不変部分空間への制限は対角化可能（最小多項式が $m_T$ を割り切り重根をもたない）．各成分に帰納法の仮定を適用し，得られた基底を合わせればよい．
+\end{proof}
+
+\begin{theorem}[Gershgorin の円板定理]\label{thm:02-gershgorin}
+\index{Gershgorinのえんばんていり@Gershgorin の円板定理}\index{きょうぎゆうたいかくぎょうれつ@狭義優対角行列}%
+任意の $A=(a_{ij})\in M_n(\C)$ のすべての固有値は，各行に対応する閉円板
+\[
+D_i\defeq\Bigl\{z\in\C\st|z-a_{ii}|\le\sum_{j\ne i}|a_{ij}|\Bigr\}\qquad(i=1,\dots,n)
+\]
+の和集合 $\bigcup_{i=1}^n D_i$ に含まれる．とくに，すべての $i=1,\dots,n$ について $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ を満たす行列（\textbf{狭義優対角行列}）は可逆である．
+\end{theorem}
+\begin{proof}
+$\lambda\in\sigma(A)$ に対する固有ベクトル $x=(x_1,\dots,x_n)^{\mathsf T}\ne0$ をとり，$|x_i|=\max_{1\le j\le n}|x_j|>0$ となる添字 $i$ を選ぶ．$Ax=\lambda x$ の第 $i$ 成分 $(\lambda-a_{ii})x_i=\sum_{j\ne i}a_{ij}x_j$ に三角不等式を適用すれば
+\[
+|\lambda-a_{ii}||x_i|\le\sum_{j\ne i}|a_{ij}||x_j|\le|x_i|\sum_{j\ne i}|a_{ij}|
+\]
+となり，両辺を $|x_i|>0$ で割れば $\lambda\in D_i$ を得る．狭義優対角行列ではすべての $i$ で $0\notin D_i$ ゆえ $0\notin\sigma(A)$ となり可逆である（$A^{\mathsf T}$ に適用すれば列和による円板でも同様に成り立つ）．
 \end{proof}
 
 \subsection*{\S\ref{sec:02-4} の演習}

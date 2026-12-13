@@ -60,6 +60,18 @@ $\K^n$ に標準内積のノルム $\norm x=(\sum|x_j|^2)^{1/2}$ を入れる．
 (4) $A=0$ ならば特異値の集合は空で $\norm{A^*}=\norm A=\norm{A^*A}=0=\max(\{0\}\cup\{s_j\})$．$A\ne0$ のとき，$\norm{Ax}^2=\ip x{A^*Ax}$ で，$A^*A\ge0$ は非零なので最大固有値 $s_1^2>0$（$s_1>0$ は最大特異値）をもち，スペクトル分解から $\ip x{A^*Ax}\le s_1^2\norm x^2$（等号は単位固有ベクトル）となる．よって $\norm A=s_1=\max(\{0\}\cup\{s_j\})$．$A^*$ の特異値は $A$ と同じ（$AA^*$ と $A^*A$ の正の固有値 $\mu>0$ は一致：$A^*Av=\mu v$（$v\ne0$）$\Rightarrow$ $\norm{Av}^2=\mu\norm v^2>0$ より $Av\ne0$ で $AA^*(Av)=\mu Av$）なので $\norm{A^*}=\norm A$．また $A^*A$ は自己共役で固有値はすべて非負なので $\norm{A^*A}=s_1^2=\norm A^2$．$\K=\C$ で $A$ が正規（または $\K=\R$ で $A$ が対称）ならば，系~\ref{cor:02-functional-calculus} で $f(z)=z$ とおいて $\norm A=\max\{|\lambda|\st\lambda\in\sigma(A)\}$ を得る．
 \end{proof}
 
+\begin{theorem}[有限次元空間におけるノルムの同値性]\label{thm:02-norm-equiv}
+\index{のるむのどうちせい@ノルムの同値性}%
+$\K=\R$ または $\C$ 上の有限次元線形空間 $V$ 上の関数 $N\colon V\to\R$ が (i) $N(x)\ge0$（$N(x)=0\Leftrightarrow x=0$），(ii) $N(ax)=|a|N(x)$（$a\in\K$），(iii) $N(x+y)\le N(x)+N(y)$ を満たすとき $V$ 上の\textbf{ノルム}という．任意の二つのノルム $\norm\cdot_a,\norm\cdot_b$ に対し正定数 $c,C>0$ が存在して
+\[
+\forall x\in V\qquad c\,\norm x_a\le\norm x_b\le C\,\norm x_a
+\]
+が成り立つ．とくに $M_n(\K)$ における点列の収束は，作用素ノルム・Hilbert--Schmidt ノルム・成分の最大値ノルム $\max_{i,j}|a_{ij}|$ のいずれで測っても同値である．
+\end{theorem}
+\begin{proof}
+$V$ の基底 $(e_1,\dots,e_n)$ を固定し $\norm x_2\defeq(\sum_{j=1}^n|x_j|^2)^{1/2}$（$x=\sum_j x_j e_j$）とおく．任意のノルム $N$ に対し三角不等式と Cauchy--Schwarz の不等式から $|N(x)-N(y)|\le N(x-y)\le\sum_{j=1}^n|x_j-y_j|N(e_j)\le\bigl(\sum_{j=1}^n N(e_j)^2\bigr)^{1/2}\norm{x-y}_2$ が成り立つため，$N$ は $\norm\cdot_2$ に関して連続である．単位球面 $S\defeq\{x\in V\st\norm x_2=1\}$ は有界閉集合であるから，任意の点列が成分ごとの Bolzano--Weierstrass の定理により収束部分列をもち（極限も $S$ に属する），$N$ は $S$ 上で最大値 $M_N$ と最小値 $m_N>0$（$0\notin S$）をとる（ch01 定理~\ref{thm:01-evt} と同様）．斉次性よりすべての $x\in V$ で $m_N\norm x_2\le N(x)\le M_N\norm x_2$ となるから，二つのノルム $\norm\cdot_a,\norm\cdot_b$ を $\norm\cdot_2$ を介して比べれば $c\defeq m_b/M_a$，$C\defeq M_b/m_a$ が求める定数を与える．
+\end{proof}
+
 \begin{definition}[行列の列の収束]
 \index{しゅうそくする@収束する}%
 $M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．(3) により，これは各成分の収束と同値である．距離 $d(A,B)\defeq\norm{A-B}$ により $M_n$ は完備距離空間（ch01 定義~\ref{def:01-metric}, \ref{def:01-metric-conv}）をなす（$\K^{n^2}$ と同じ完備性をもつ）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
@@ -77,6 +89,18 @@ $\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-
 \[
 \norm{(A+H)^{-1}-A^{-1}}\le\norm{A^{-1}}\sum_{k\ge1}\norm{A^{-1}H}^k\le\frac{\norm{A^{-1}}^2\norm H}{1-\norm{A^{-1}}\norm H}\to0\quad(H\to0).
 \]
+\end{proof}
+
+\begin{theorem}[スペクトル半径公式（Gelfand の公式・有限次元版）]\label{thm:02-gelfand}
+\index{すぺくとるはんけい@スペクトル半径}\index{Gelfandのこうしき@Gelfand の公式}%
+$A\in M_n(\C)$ の\textbf{スペクトル半径}を $r(A)\defeq\max\{|\lambda|\st\lambda\in\sigma(A)\}$ とおく．劣乗法性 $\norm{XY}_*\le\norm X_*\norm Y_*$ を満たす $M_n(\C)$ 上の任意のノルム $\norm\cdot_*$（たとえば作用素ノルム $\norm\cdot$）に対して
+\[
+r(A)\le\norm A_*,\qquad\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)
+\]
+が成り立つ．したがって「$\lim_{k\to\infty}A^k=0\iff r(A)<1$」であり，$r(A)<1$ ならば Neumann 級数 $\sum_{k=0}^\infty A^k=(I-A)^{-1}$ が収束する．
+\end{theorem}
+\begin{proof}
+任意の固有値 $\lambda\in\sigma(A)$ に対し固有ベクトル $v\ne0$ をとり第 1 列が $v$ で他が $0$ の行列 $V\ne0$ を作ると，$AV=\lambda V$ より $|\lambda|\norm V_*=\norm{AV}_*\le\norm A_*\norm V_*$ ゆえ $|\lambda|\le\norm A_*$，すなわち $r(A)\le\norm A_*$．これを $A^k$（固有値 $\lambda^k$）に適用すると $r(A)\le\norm{A^k}_*^{1/k}$ を得る．一方任意の $\varepsilon>0$ に対し $B\defeq\frac{1}{r(A)+\varepsilon}A$ とおくと，$B$ の固有値 $\mu$ はすべて $|\mu|\le\frac{r(A)}{r(A)+\varepsilon}<1$ を満たす．$B=PJP^{-1}$ を Jordan 標準形（定理~\ref{thm:02-jordan}）とすれば演習~\ref{ex:02-s5-jordan-power} より $J^k\to0$（成分ごと）であり，定理~\ref{thm:02-norm-equiv} により $\norm{B^k}_*=\norm{PJ^kP^{-1}}_*\to0$ となるから，定数 $M>0$ があってすべての $k\ge1$ で $\norm{B^k}_*\le M$ すなわち $\norm{A^k}_*\le M(r(A)+\varepsilon)^k$ が成り立つ．ゆえに $\limsup_{k\to\infty}\norm{A^k}_*^{1/k}\le r(A)+\varepsilon$（$\varepsilon\to+0$ として $\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)$）．後半：$r(A)<1$ なら $\theta\in(r(A),1)$ をとれば十分大きな $k$ で $\norm{A^k}\le\theta^k$ となるため $A^k\to0$ かつ $\sum_{k=0}^\infty\norm{A^k}<\infty$ となり Neumann 級数が収束する（逆は $r(A)^k\le\norm{A^k}\to0$ による）．
 \end{proof}
 
 \subsection{行列の指数関数}
@@ -115,6 +139,23 @@ x'(t)=Ax(t),\qquad x(0)=x_0
 存在は定理 (3)．一意性：解 $x$ について $y(t)=e^{-tA}x(t)$ は $y'=-Ae^{-tA}x+e^{-tA}Ax=0$（積の微分は成分ごと）なので定数 $y(0)=x_0$．
 \end{proof}
 
+\begin{proposition}[非斉次線形常微分方程式と Duhamel の公式]\label{prop:02-duhamel}
+\index{Duhamelのこうしき@Duhamel の公式}%
+$A,B\in M_n$，$x_0\in\K^n$，および $f\colon\R\to\K^n$ を各成分が連続な関数とする．
+\begin{enumerate}
+\item 初期値問題 $x'(t)=Ax(t)+f(t)$，$x(0)=x_0$ の $\R$ 上の解はただ一つ存在し，\textbf{Duhamel の公式}（定数変化法）
+\[
+x(t)=e^{tA}x_0+\int_0^t e^{(t-s)A}f(s)\,\dd s
+\]
+で与えられる（積分は各成分ごとの定積分）．
+\item 任意の $t\in\R$ に対し，行列指数の摂動積分公式 $e^{t(A+B)}-e^{tA}=\int_0^t e^{(t-s)A}Be^{s(A+B)}\,\dd s$ が成り立つ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x(t)$ が解であれば $y(t)\defeq e^{-tA}x(t)$ について $y'(t)=-e^{-tA}Ax(t)+e^{-tA}\bigl(Ax(t)+f(t)\bigr)=e^{-tA}f(t)$ が成り立つから，各成分に微積分学の基本定理（ch01 定理~\ref{thm:01-ftc}）を適用して $e^{-tA}x(t)-x_0=\int_0^t e^{-sA}f(s)\,\dd s$，両辺に左から $e^{tA}$ を掛ければ表示と一意性を得る．逆にこの式で定めた $x(t)=e^{tA}\bigl(x_0+\int_0^t e^{-sA}f(s)\,\dd s\bigr)$ が解であることも積の微分法と基本定理から直ちに従う．
+(2) $Y(t)\defeq e^{t(A+B)}-e^{tA}$ は $Y'(t)=(A+B)e^{t(A+B)}-Ae^{tA}=A Y(t)+Be^{t(A+B)}$ かつ $Y(0)=0$ を満たすので，(1) を $M_n\cong\K^{n^2}$ の左乗算作用素に対して成分ごとに適用すればよい．
+\end{proof}
+
 \begin{example}
 (1) $A=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$ について $A^2=-\theta^2I$ から，$\theta\ne0$ のとき $e^A=\cos\theta\,I+\frac{\sin\theta}\theta A=R_\theta$（$\theta=0$ でも $e^0=I=R_0$）（回転行列）．
 (2) $e^{tJ_k(\lambda)}=e^{\lambda t}\sum_{j<k}\frac{t^j}{j!}J_k(0)^j$．したがって Jordan 標準形により $e^{tA}$ の成分は $t^je^{\lambda t}$ の一次結合であり，すべての固有値の実部が負ならば $e^{tA}\to0$（$t\to\infty$）．
@@ -136,6 +177,33 @@ X_m-Y_m=R(B/m)+\frac{AB}{m^2}+\frac AmR(B/m)+R(A/m)e^{B/m}-R\bigl((A+B)/m\bigr)
 \norm{X_m^m-Y_m^m}\le m\,e^{\norm A+\norm B}\,C/m^2\to0,
 \]
 $Y_m^m=e^{A+B}$（定理 (2)）．
+\end{proof}
+
+\begin{proposition}[Hadamard の補題と交換子 2 次展開]\label{prop:02-hadamard-bch}
+\index{Hadamardのほだい@Hadamard の補題}%
+$A,B\in M_n(\K)$ とし，$M_n(\K)$ 上の線形作用素 $\operatorname{ad}_A(X)\defeq[A,X]=AX-XA$ を定める．
+\begin{enumerate}
+\item （\textbf{Hadamard の補題}）すべての $t\in\R$ に対して級数は収束し，
+\[
+e^{tA}Be^{-tA}=e^{t\operatorname{ad}_A}(B)=\sum_{k=0}^\infty\frac{t^k}{k!}(\operatorname{ad}_A)^k(B)=B+t[A,B]+\frac{t^2}{2!}\bigl[A,[A,B]\bigr]+\cdots
+\]
+が成り立つ．
+\item （交換子の 2 次展開）$t\to0$ において次が成り立つ：
+\[
+e^{tA}e^{tB}e^{-tA}e^{-tB}=I+t^2[A,B]+O(t^3),\qquad
+e^{tA}e^{tB}=\exp\Bigl(t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)\Bigr).
+\]
+（ここで $X(t)=O(t^3)$ は $\norm{X(t)}\le C|t|^3$ が $t=0$ の近傍で成り立つことを意味する．）
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $F(t)\defeq e^{tA}Be^{-tA}$ とおくと $F'(t)=Ae^{tA}Be^{-tA}-e^{tA}Be^{-tA}A=[A,F(t)]=\operatorname{ad}_A(F(t))$ かつ $F(0)=B$ を満たす．線形空間 $M_n(\K)\cong\K^{n^2}$ 上の線形作用素 $\operatorname{ad}_A\in\End(M_n(\K))$ に対して系~\ref{cor:02-linear-ode} を適用すれば一意解 $F(t)=e^{t\operatorname{ad}_A}(B)=\sum_{k=0}^\infty\frac{t^k}{k!}(\operatorname{ad}_A)^k(B)$ を得る．
+(2) $e^{tX}=I+tX+\frac{t^2}{2}X^2+R_3(tX)$（$\norm{R_3(tX)}\le\sum_{k\ge3}\frac{|t|^k}{k!}\norm X^k=O(t^3)$）を $e^{tA},e^{tB},e^{-tA},e^{-tB}$ に代入して積を展開すると，
+\[
+e^{tA}e^{tB}=I+t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3),\qquad
+e^{-tA}e^{-tB}=I-t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)
+\]
+である（逆符号では $(-A)(-B)=AB$ ゆえ $t^2$ の項の符号は変わらない）．両者を乗じると $t$ の 1 次の項は消え，$t^2$ の項は $(A^2+2AB+B^2)-(A+B)^2=AB-BA=[A,B]$ となるため第 1 式を得る．第 2 式は，十分小さい $|t|$ で $\norm{e^{tA}e^{tB}-I}<1$ ゆえ $W(t)\defeq e^{tA}e^{tB}-I=t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)$ に命題~\ref{prop:02-log} を適用すると $\log(e^{tA}e^{tB})=W(t)-\frac12 W(t)^2+O(t^3)=t(A+B)+\frac{t^2}{2}\bigl((A^2+2AB+B^2)-(A+B)^2\bigr)+O(t^3)=t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)$ となり $e^{\log(e^{tA}e^{tB})}=e^{tA}e^{tB}$ から従う．
 \end{proof}
 
 \begin{proposition}[行列の対数]\label{prop:02-log}

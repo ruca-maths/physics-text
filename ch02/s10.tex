@@ -44,6 +44,17 @@ $U_k=\spn(e_1,\dots,e_k)$ 上の単位ベクトルについて $\ip v{Tv}\ge\lam
 単位ベクトル $v$ について $\ip v{Sv}\le\ip v{Tv}+\norm{S-T}$（Cauchy--Schwarz）．この不等式は min-max の各段階（$\min$ と $\max$）で保たれるので $\lambda_k(S)\le\lambda_k(T)+\norm{S-T}$．$S,T$ を入れ替える．単調性も同様．
 \end{proof}
 
+\begin{proposition}[一般形 Weyl の不等式]\label{prop:02-weyl-general}
+$V$ を $n$ 次元内積空間，$S,T\in\End(V)$ を自己共役とする．$i,j\ge1$ が $i+j-1\le n$ を満たすとき，
+\[
+\lambda_{i+j-1}(S+T)\le\lambda_i(S)+\lambda_j(T)
+\]
+が成り立つ（とくに $j=1$ と $(S,T)\mapsto(T,S-T)$ の適用から系~\ref{cor:02-weyl} が従う）．
+\end{proposition}
+\begin{proof}
+$S,T$ の正規直交固有基底において大きい方から $i-1$ 個および $j-1$ 個の固有ベクトルが張る部分空間の直交補空間をそれぞれ $U_1,U_2$ とすると，$\dim U_1=n-i+1$，$\dim U_2=n-j+1$ であり，任意の単位ベクトル $v\in U_1$ で $\ip v{Sv}\le\lambda_i(S)$，任意の単位ベクトル $v\in U_2$ で $\ip v{Tv}\le\lambda_j(T)$ が成り立つ．$k\defeq i+j-1\le n$ とおけば $\dim(U_1\cap U_2)\ge(n-i+1)+(n-j+1)-n=n-k+1$ ゆえ，$\dim U=n-k+1$ なる部分空間 $U\subset U_1\cap U_2$ をとれる．この $U$ 上の任意の単位ベクトル $v$ について $\ip v{(S+T)v}=\ip v{Sv}+\ip v{Tv}\le\lambda_i(S)+\lambda_j(T)$ となるから，Courant--Fischer の min-max 原理（定理~\ref{thm:02-minmax}）の最小値側により $\lambda_{i+j-1}(S+T)\le\max_{v\in U,\norm v=1}\ip v{(S+T)v}\le\lambda_i(S)+\lambda_j(T)$ を得る．
+\end{proof}
+
 \begin{corollary}[Cauchy の交錯定理]\label{cor:02-interlacing}
 $A$ を $n$ 次エルミート行列，$B$ をその左上 $(n-1)$ 次部分とすると
 \[
@@ -70,6 +81,38 @@ $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1�
 \end{theorem}
 \begin{proof}
 空間の次元 $n$ が $1$ ならば $H_0+\varepsilon V=\lambda+\varepsilon\ip\psi{V\psi}$ で主張は明らかなので，$n\ge2$ とする．$H_0$ が $\lambda$ 以外の固有値をもたなければ $H_0=\lambda I$ と $\lambda$ の単純性から $n=1$ となるので，$\lambda$ 以外の固有値があり，$\delta>0$ を $\lambda$ と他の固有値の距離とする．Weyl の不等式から $|\varepsilon|\norm V<\delta/2$ ならば $H_\varepsilon=H_0+\varepsilon V$ の固有値で $(\lambda-\delta/2,\lambda+\delta/2)$ にあるものは $\lambda_k(H_\varepsilon)$（$\lambda=\lambda_k(H_0)$ と同じ番号）ただ一つ．これを $\lambda(\varepsilon)$，単位固有ベクトルを $\psi_\varepsilon$ とする．$Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\lambda(\varepsilon)$ は可逆で逆の作用素ノルムは $2/\delta$ 以下（$\psi^\perp$ 上の固有値は $\lambda(\varepsilon)$ から $\delta/2$ 以上離れる）．$(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ に $Q$ を作用させると $\norm{Q\psi_\varepsilon}\le2|\varepsilon|\norm V/\delta$．位相を選んで $\ip\psi{\psi_\varepsilon}\ge0$ とすると $\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$．$\ip\psi{\cdot}$ をとると $(\lambda-\lambda(\varepsilon))\ip\psi{\psi_\varepsilon}=-\varepsilon\ip\psi{V\psi_\varepsilon}$ で，$\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$, $\ip\psi{V\psi_\varepsilon}=\ip\psi{V\psi}+O(\varepsilon)$ から結論．
+\end{proof}
+
+\begin{proposition}[単純固有値の二次摂動公式]\label{prop:02-perturbation-2nd}
+定理~\ref{thm:02-perturbation} の設定において，$H_0$ の正規直交固有基底 $H_0\psi_j=\lambda_j\psi_j$（$j=1,\dots,n$，$\lambda=\lambda_k$，$\psi=\psi_k$）をとると，$\varepsilon\to0$ において固有値と固有ベクトルの 2 次展開
+\[
+\psi_\varepsilon=\psi-\varepsilon\sum_{j\ne k}\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}\psi_j+O(\varepsilon^2),\qquad
+\lambda(\varepsilon)=\lambda+\varepsilon\ip\psi{V\psi}+\varepsilon^2\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^3)
+\]
+が成り立つ．とくに最小固有値（基底状態 $k=n$）に対する 2 次の補正は常に $\le0$ であり，最大固有値（$k=1$）に対する 2 次の補正は常に $\ge0$ である．
+\end{proposition}
+\begin{proof}
+$n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ かつ $\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，$\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}+O(\varepsilon^2)$ を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ より $Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ および $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$ の展開が従う．さらに $\bigl(\lambda(\varepsilon)-\lambda\bigr)c(\varepsilon)=\varepsilon\ip\psi{V\psi_\varepsilon}=\varepsilon c(\varepsilon)\ip\psi{V\psi}+\varepsilon\ip\psi{V Q\psi_\varepsilon}$ に上を代入し，$V^*=V$ より $\ip\psi{V\psi_j}=\overline{\ip{\psi_j}{V\psi}}$ に注意すると
+\[
+\ip\psi{V Q\psi_\varepsilon}=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\ip\psi{V\psi_j}=-\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda_j-\lambda}+O(\varepsilon^2)=\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^2)
+\]
+となり，両辺を $c(\varepsilon)=1+O(\varepsilon^2)$ で割れば $\lambda(\varepsilon)$ の 2 次展開が得られる．符号は $\lambda_n-\lambda_j<0$，$\lambda_1-\lambda_j>0$ による．
+\end{proof}
+
+\begin{proposition}[Hellmann--Feynman の定理（有限次元版）]\label{prop:02-hellmann-feynman}
+\index{Hellmann-Feynmanのていり@Hellmann--Feynman の定理}%
+開区間 $I\subset\R$ 上の自己共役作用素族 $H(t)\in\End(V)$（表現行列の成分が $t$ について微分可能）について，固有値 $\lambda(t)\in\R$ と単位固有ベクトル $\psi(t)\in V$（$H(t)\psi(t)=\lambda(t)\psi(t)$，$\norm{\psi(t)}=1$）が点 $t\in I$ で微分可能ならば，
+\[
+\lambda'(t)=\ip{\psi(t)}{H'(t)\psi(t)}
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$\lambda(t)=\ip{\psi(t)}{H(t)\psi(t)}$ を $t$ で微分すると（正規直交基底で成分ごとに積の微分法を用いる），$H(t)^*=H(t)$ により
+\[
+\lambda'(t)=\ip{\psi'(t)}{H(t)\psi(t)}+\ip{\psi(t)}{H'(t)\psi(t)}+\ip{\psi(t)}{H(t)\psi'(t)}=\lambda(t)\bigl(\ip{\psi'(t)}{\psi(t)}+\ip{\psi(t)}{\psi'(t)}\bigr)+\ip{\psi(t)}{H'(t)\psi(t)}
+\]
+となる．$\ip{\psi(t)}{\psi(t)}=1$ を微分すれば $\ip{\psi'(t)}{\psi(t)}+\ip{\psi(t)}{\psi'(t)}=0$ であるから $\lambda'(t)=\ip{\psi(t)}{H'(t)\psi(t)}$．
 \end{proof}
 
 \begin{remark}

@@ -100,6 +100,18 @@ $k$ についての帰納法．$e_1,\dots,e_{k-1}$ が $\spn(v_1,\dots,v_{k-1})$
 $A$ の列に Gram--Schmidt を施した $e_k$ を列とする $Q$ について，$v_k=\sum_{j\le k}r_{jk}e_j$, $r_{kk}=\norm{f_k}>0$．一意性：$Q_1R_1=Q_2R_2$ ならば $Q_2^*Q_1=R_2R_1^{-1}$ はユニタリかつ対角成分正の上三角で，そのような行列は $I$（列の正規直交性から帰納的に）．
 \end{proof}
 
+\begin{corollary}[Hadamard の不等式]\label{cor:02-hadamard}
+\index{Hadamardのふとうしき@Hadamard の不等式}%
+任意の $A=(v_1,\dots,v_n)\in M_n(\K)$ に対し
+\[
+|\det A|\le\prod_{j=1}^n\norm{v_j}
+\]
+が成り立つ．等号が成立するのは，列ベクトル $v_1,\dots,v_n$ が互いに直交するか，または少なくとも一つの列が $0$ である場合に限る．
+\end{corollary}
+\begin{proof}
+$A$ の列が一次従属（とくに零列を含む場合）なら $\det A=0\le\prod_{j=1}^n\norm{v_j}$ であり，等号は少なくとも一つの $v_j$ が $0$ のときに限る．$A$ が可逆なら系~\ref{cor:02-qr} の分解 $A=QR$（$Q$ の列を $e_1,\dots,e_n$ とおく）により $v_j=\sum_{i=1}^j r_{ij}e_i$，よって $\norm{v_j}^2=\sum_{i=1}^j|r_{ij}|^2\ge r_{jj}^2$（$r_{jj}>0$）であり，$|\det Q|=1$（$\det Q^*\det Q=|\det Q|^2=1$）ゆえ $|\det A|=\det R=\prod_{j=1}^n r_{jj}\le\prod_{j=1}^n\norm{v_j}$ となる．等号が成り立つのはすべての $i<j$ で $r_{ij}=0$（すなわち列 $v_1,\dots,v_n$ が互いに直交する）のときに限る．
+\end{proof}
+
 \begin{example}[Legendre 多項式]
 $C([-1,1])$ の内積で $1,x,x^2,\dots$ に Gram--Schmidt を施すと，定数倍を除いて Legendre 多項式 $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1),\dots$ を得る．これは水素原子の角度部分（ch61）や多重極展開に現れる．
 \end{example}
@@ -131,6 +143,34 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \begin{remark}
 Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と\textbf{共役線形}\index{きょうやくせんけい@共役線形}に同一視される（すなわち写像 $\Phi\colon V\to V^*$, $\Phi(u)=\ip u\cdot$ が $\Phi(au+bv)=\bar a\Phi(u)+\bar b\Phi(v)$ を満たす全単射である）：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（ch09）．
 \end{remark}
+
+\begin{proposition}[$\R^3$ の外積と基本恒等式]\label{prop:02-cross-product}
+\index{がいせき@外積}\index{Lagrangeのこうとうしき@Lagrange の恒等式}%
+標準内積をもつ $\R^3$ において，固定した $u,v\in\R^3$ に対する線形形式 $w\mapsto\det(u,v,w)$ に Riesz の表現定理（定理~\ref{thm:02-projection}(3)）を適用することで，すべての $w\in\R^3$ に対して $\ip{u\times v}{w}=\det(u,v,w)$ を満たす唯一のベクトル $u\times v\in\R^3$（$u$ と $v$ の\textbf{外積}）が定まる．このとき任意の $u,v,w\in\R^3$ について次が成り立つ．
+\begin{enumerate}
+\item $u\times v$ は $u,v$ について双線形で交代的（$v\times u=-u\times v$）であり，$u\times v\perp u$ かつ $u\times v\perp v$ を満たす．
+\item 標準基底 $(e_1,e_2,e_3)$ の成分は Levi-Civita 記号 $\varepsilon_{ijk}$（$(i,j,k)$ が $(1,2,3)$ の偶置換なら $+1$，奇置換なら $-1$，添字に重複があれば $0$）を用いて $(u\times v)_i=\sum_{j,k=1}^3\varepsilon_{ijk}u_j v_k$ と表される．とくに $n\in\R^3$ に対し線形写像 $\hat n x\defeq n\times x$ の標準基底での表現行列は歪対称行列 $\hat n=\begin{pmatrix}0&-n_3&n_2\\n_3&0&-n_1\\-n_2&n_1&0\end{pmatrix}$ である．
+\item （ベクトル三重積と \textbf{Lagrange の恒等式}）
+\[
+u\times(v\times w)=\ip uw v-\ip uv w,\qquad
+\norm{u\times v}^2=\norm u^2\norm v^2-\ip uv^2.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\det(u,v,w)$ は $u,v$ について双線形交代なので，$u\times v$ も双線形交代であり，$\ip{u\times v}{u}=\det(u,v,u)=0$，$\ip{u\times v}{v}=\det(u,v,v)=0$．
+(2) $(u\times v)_i=\ip{u\times v}{e_i}=\det(u,v,e_i)$ に定義~\ref{def:02-det} を適用し，第 3 列で展開すれば $\sum_{j,k=1}^3\varepsilon_{ijk}u_j v_k$（たとえば $i=1$ で $u_2 v_3-u_3 v_2$）を得る．$x\mapsto n\times x$ の各列は $n\times e_k$ の成分である．
+(3) 縮約恒等式 $\sum_{k=1}^3\varepsilon_{kij}\varepsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$ により
+\[
+\bigl(u\times(v\times w)\bigr)_i=\sum_{j,k,l,m=1}^3\varepsilon_{kij}\varepsilon_{klm}u_j v_l w_m=\sum_{j=1}^3(u_j v_i w_j-u_j v_j w_i)=\ip uw v_i-\ip uv w_i.
+\]
+さらに $\norm{u\times v}^2=\det(u,v,u\times v)=\det(v,u\times v,u)=\ip{v\times(u\times v)}{u}=\ip{\norm v^2 u-\ip vu v}{u}=\norm u^2\norm v^2-\ip uv^2$．
+\end{proof}
+
+\begin{example}[Householder 鏡映]\label{ex:02-householder}
+\index{Householderきょうえい@Householder 鏡映}%
+内積空間 $V$ の単位ベクトル $u\in V$（$\norm u=1$）に対し，線形作用素 $H_u v\defeq v-2\ip uv u$ を \textbf{Householder 鏡映}という．任意の $v,w\in V$ に対し $\ip{H_u v}{w}=\ip vw-2\overline{\ip uv}\ip uw=\ip vw-2\ip vu\ip uw=\ip{v}{H_u w}$ ゆえ $H_u^*=H_u$ であり，$H_u^2 v=v-2\ip uv u-2\ip{u}{v-2\ip uv u}u=v$ より $H_u^{-1}=H_u=H_u^*$（自己共役かつユニタリ／直交）となる．$u$ を含む正規直交基底では行列表示が $\mathrm{diag}(-1,1,\dots,1)$ となるため $\det H_u=-1$ である．また $\K=\R$ で異なるベクトル $x\ne y$ が $\norm x=\norm y$ を満たせば，$u\defeq(x-y)/\norm{x-y}$ とおくことで $2\ip{x-y}{x}=\norm x^2-\norm y^2+\norm{x-y}^2=\norm{x-y}^2$ から $H_u x=x-(x-y)=y$ となる．
+\end{example}
 
 \subsection*{\S\ref{sec:02-6} の演習}
 

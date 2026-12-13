@@ -103,6 +103,31 @@ $\K=\C$，$V\ne\{0\}$ とする．正規作用素 $T=\sum_{\lambda\in\sigma(T)}\
 $P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$, $P_\lambda^*=P_\lambda$ から最初の二つ．多項式は $T^k=\sum\lambda^kP_\lambda$ から．ノルム：$\norm{f(T)v}^2=\sum|f(\lambda)|^2\norm{P_\lambda v}^2\le\max|f|^2\norm v^2$ で，最大値を与える $\lambda$ の固有ベクトルで等号．
 \end{proof}
 
+\begin{proposition}[Cayley 変換]\label{prop:02-cayley-transform}
+\index{Cayleyへんかん@Cayley 変換}%
+$\K=\C$，$V$ を有限次元内積空間とする．
+\begin{enumerate}
+\item $A\in\End(V)$ が自己共役ならば，$A\pm\ii\,\id$ は可逆であり，$U\defeq(A-\ii\,\id)(A+\ii\,\id)^{-1}$ は $1\notin\sigma(U)$ を満たすユニタリ作用素（$A$ の \textbf{Cayley 変換}）である．
+\item 逆に，$1\notin\sigma(U)$ を満たす任意のユニタリ作用素 $U\in\End(V)$ に対し，$A\defeq\ii(\id+U)(\id-U)^{-1}$ は自己共役作用素であり，両操作は互いに逆写像を与える．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A^*=A$ より $\ip{Av}{v}\in\R$ であるから $\norm{(A\pm\ii\,\id)v}^2=\norm{Av}^2+\norm v^2\ge\norm v^2$（$\forall v\in V$），ゆえに $A\pm\ii\,\id$ は単射すなわち可逆である（系~\ref{cor:02-inj-surj}）．任意の $v\in V$ に対し $w\defeq(A+\ii\,\id)^{-1}v$ とおくと $\norm{Uv}^2=\norm{(A-\ii\,\id)w}^2=\norm{Aw}^2+\norm w^2=\norm{(A+\ii\,\id)w}^2=\norm v^2$ となり $U$ はユニタリ（分極恒等式，命題~\ref{prop:02-polarization}）である．また $(\id-U)(A+\ii\,\id)=(A+\ii\,\id)-(A-\ii\,\id)=2\ii\,\id$ より $\id-U$ は可逆で $(\id-U)^{-1}=\frac{1}{2\ii}(A+\ii\,\id)$，ゆえに $1\notin\sigma(U)$．さらに $\ii(\id+U)(\id-U)^{-1}=\ii\cdot 2A(A+\ii\,\id)^{-1}\cdot\frac{1}{2\ii}(A+\ii\,\id)=A$．
+(2) $U^*=U^{-1}$ かつ $1\notin\sigma(U)$ ならば $A^*=-\ii(\id-U^*)^{-1}(\id+U^*)=-\ii(\id-U^{-1})^{-1}(\id+U^{-1})=\ii(U-\id)^{-1}(-U)(U^{-1}(\id+U))=\ii(\id+U)(\id-U)^{-1}=A$ であり（$\id+U$ と $(\id-U)^{-1}$ の可換性），$A+\ii\,\id=2\ii(\id-U)^{-1}$，$A-\ii\,\id=2\ii U(\id-U)^{-1}$ から $(A-\ii\,\id)(A+\ii\,\id)^{-1}=U$ を得る．
+\end{proof}
+
+\begin{proposition}[有限次元 Robertson--Schrödinger 不確定性不等式]\label{prop:02-robertson-uncertainty}
+\index{Robertson-Schrodingerのふかくていせいふとうしき@Robertson--Schrödinger の不確定性不等式}%
+複素有限次元内積空間 $V$ の自己共役作用素 $A,B\in\End(V)$ と単位ベクトル $\psi\in V$（$\norm\psi=1$）に対し，$\mu_A\defeq\ip\psi{A\psi}\in\R$，$\tilde A\defeq A-\mu_A\id$，$\Delta_\psi A\defeq\norm{\tilde A\psi}$（$B$ も同様）とおく．このとき交換子 $[A,B]\defeq AB-BA$ と反交換子 $\{\tilde A,\tilde B\}\defeq\tilde A\tilde B+\tilde B\tilde A$ について
+\[
+(\Delta_\psi A)^2(\Delta_\psi B)^2\ge\frac14\bigl|\ip\psi{[A,B]\psi}\bigr|^2+\frac14\bigl|\ip\psi{\{\tilde A,\tilde B\}\psi}\bigr|^2
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$u\defeq\tilde A\psi$，$v\defeq\tilde B\psi$ とおくと Cauchy--Schwarz の不等式（定理~\ref{thm:02-cs}）より $(\Delta_\psi A)^2(\Delta_\psi B)^2=\norm u^2\norm v^2\ge|\ip uv|^2=(\Re\ip uv)^2+(\Im\ip uv)^2=\frac14|\ip uv+\ip vu|^2+\frac14|\ip uv-\ip vu|^2$ である．$\tilde A,\tilde B$ は自己共役で $[\tilde A,\tilde B]=[A,B]$ ゆえ，$\ip uv+\ip vu=\ip{\psi}{(\tilde A\tilde B+\tilde B\tilde A)\psi}=\ip\psi{\{\tilde A,\tilde B\}\psi}$ かつ $\ip uv-\ip vu=\ip\psi{[A,B]\psi}$ となり主張を得る．
+\end{proof}
+
 \begin{theorem}[正作用素の平方根・特異値分解・極分解]\label{thm:02-svd}
 \begin{enumerate}
 \item $T\ge0$ ならば $R\ge0$, $R^2=T$ を満たす $R$（$\sqrt T$ と書く）がただ一つ存在する．$T\ge0\Leftrightarrow T=S^*S$ となる $S$ が存在する．
@@ -118,6 +143,34 @@ $s_j$（\textbf{特異値}）は $T^*T$ の正の固有値の平方根で，$r=\
 (1) スペクトル分解 $T=\sum\lambda P_\lambda$，$\lambda\ge0$（$\lambda=\ip v{Tv}$, $v$ は単位固有ベクトル）について $R=\sum\sqrt\lambda P_\lambda$．一意性：$R\ge0$, $R^2=T$ ならば $R$ の固有空間 $E(\mu,R)\subset E(\mu^2,T)$ で，$R$ は対角化可能なので $V=\bigoplus_\mu E(\mu,R)$，よって $E(\lambda,T)=E(\sqrt\lambda,R)$ で $R$ は決まる．後半：$\ip v{S^*Sv}=\norm{Sv}^2\ge0$；逆は $S=\sqrt T$．
 (2) $T^*T\ge0$ の正規直交固有基底 $(e_j)$，固有値 $s_j^2$（$s_j>0$ となるものを $j\le r$）について $f_j\defeq Te_j/s_j$ とすると $\ip{f_j}{f_k}=\ip{e_j}{T^*Te_k}/(s_js_k)=\delta_{jk}$，$j>r$ では $\norm{Te_j}^2=\ip{e_j}{T^*Te_j}=0$．$v=\sum\ip{e_j}ve_j$ に $T$ を作用させればよい．
 (3) (2) の記号で $e_1,\dots,e_n$ を $T^*T$ の正規直交固有基底とし，$f_1,\dots,f_r$ を正規直交基底 $f_1,\dots,f_n$ に延長して $Se_j\defeq f_j$ でユニタリ $S$ を定める．$\sqrt{T^*T}e_j=s_je_j$（$j\le r$），$0$（$j>r$）で $Te_j=s_jf_j$（$j\le r$），$0$（$j>r$）なので $S\sqrt{T^*T}=T$．可逆ならば $S=T(\sqrt{T^*T})^{-1}$．
+\end{proof}
+
+\begin{corollary}[SVD の行列形式・Moore--Penrose 擬似逆行列・Eckart--Young--Mirsky 定理]\label{cor:02-svd-apps}
+\index{Moore-Penroseぎじぎゃくぎょうれつ@Moore--Penrose 擬似逆行列}\index{Eckart-Young-Mirskyのていり@Eckart--Young--Mirsky の定理}%
+$A\in M_{m,n}(\K)$（$\rank A=r$）に対し，$T\colon\K^n\to\K^m$（$v\mapsto Av$）の特異値分解（定理~\ref{thm:02-svd}(2)）の正規直交系 $(e_1,\dots,e_r)$ と $(f_1,\dots,f_r)$ をそれぞれ $\K^n,\K^m$ の正規直交基底 $(e_1,\dots,e_n)$，$(f_1,\dots,f_m)$ に延長し，$U\defeq(f_1,\dots,f_m)\in M_m(\K)$，$V\defeq(e_1,\dots,e_n)\in M_n(\K)$ とおく．
+\begin{enumerate}
+\item （行列形式）対角成分に $s_1\ge\dots\ge s_r>0$ を並べその他が $0$ である $m\times n$ 行列 $\Sigma=(\Sigma_{ij})$ により $A=U\Sigma V^*$ と分解される．
+\item （\textbf{Moore--Penrose 擬似逆行列}）$\Sigma^+\in M_{n,m}(\K)$ を $\Sigma$ の対角成分 $s_1,\dots,s_r$ を逆数 $s_1^{-1},\dots,s_r^{-1}$ に替えて転置した行列とし，$A^+\defeq V\Sigma^+U^*\in M_{n,m}(\K)$ と定める．すると $A^+$ は 4 条件
+\[
+AA^+A=A,\qquad A^+AA^+=A^+,\qquad (AA^+)^*=AA^+,\qquad (A^+A)^*=A^+A
+\]
+を満たす唯一の行列であり，$b\in\K^m$ に対し $x_*\defeq A^+b$ は「$\norm{Ax-b}$ を最小にする解 $x\in\K^n$ のうち $\norm x$ が最小のもの」をただ一つ与える．
+\item （\textbf{Eckart--Young--Mirsky の定理}）$1\le k<r$ に対し $A_k\defeq\sum_{j=1}^k s_j f_j e_j^*$（作用素としては $v\mapsto\sum_{j=1}^k s_j\ip{e_j}{v}f_j$）とおく．$\rank B\le k$ を満たすすべての行列 $B\in M_{m,n}(\K)$ に対して
+\[
+\norm{A-B}\ge s_{k+1}=\norm{A-A_k},\qquad
+\norm{A-B}_{\mathrm{HS}}^2\ge\sum_{j=k+1}^r s_j^2=\norm{A-A_k}_{\mathrm{HS}}^2
+\]
+が成り立つ（ここで $\norm M\defeq\sup_{\norm x=1}\norm{Mx}$，$\norm M_{\mathrm{HS}}\defeq\bigl(\sum_{i,j}|m_{ij}|^2\bigr)^{1/2}$）．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) $U^*AV$ の $(i,j)$ 成分は $\ip{f_i}{Ae_j}=s_j\delta_{ij}$（$j\le r$），$0$（$j>r$）なので $U^*AV=\Sigma$ すなわち $A=U\Sigma V^*$．
+(2) $U,V$ がユニタリゆえ $\Sigma\Sigma^+=\mathrm{diag}(I_r,0_{m-r})$，$\Sigma^+\Sigma=\mathrm{diag}(I_r,0_{n-r})$ から 4 条件は直ちに確かめられる．一意性：$X,Y\in M_{n,m}(\K)$ がともに 4 条件を満たすとすると，$AX=A(YA)X=(AY)(AX)$ より $AX=((AY)(AX))^*=(AX)^*(AY)^*=(AX)(AY)=AY$ であり，同様に $XA=X(AY)A=(XA)(YA)=((XA)(YA))^*=(YA)(XA)=YA$ となるから $X=XAX=XAY=YAY=Y$．最小性：$U^*b=\sum_{i=1}^m c_i\tilde e_i$（$\tilde e_i$ は標準基底）とおき $y\defeq V^*x=(y_1,\dots,y_n)^{\mathsf T}$ とおくと，$\norm{Ax-b}^2=\norm{\Sigma y-U^*b}^2=\sum_{j=1}^r|s_j y_j-c_j|^2+\sum_{i=r+1}^m|c_i|^2$ である．よって $\norm{Ax-b}$ が最小となるのは $y_j=c_j/s_j$（$1\le j\le r$）のときに限り，そのうち $\norm x^2=\norm y^2=\sum_{j=1}^r|c_j/s_j|^2+\sum_{j=r+1}^n|y_j|^2$ を最小にするのは $y_j=0$（$j>r$），すなわち $x=V\Sigma^+U^*b=A^+b$ のみである．
+(3) $A-A_k=\sum_{j=k+1}^r s_j f_j e_j^*$ であり，直交系 $(e_j),(f_j)$ から任意の $x\in\K^n$ で $\norm{(A-A_k)x}^2=\sum_{j=k+1}^r s_j^2|\ip{e_j}{x}|^2\le s_{k+1}^2\norm x^2$（$x=e_{k+1}$ で等号），およびユニタリ変換の不変性より $\norm{A-A_k}_{\mathrm{HS}}^2=\norm{\Sigma-\Sigma_k}_{\mathrm{HS}}^2=\sum_{j=k+1}^r s_j^2$ である．$\rank B\le k$ に対し $M\defeq A-B$ とおき，$M^*M\ge0$ の正規直交固有基底 $(v_1,\dots,v_n)$ と対応する固有値 $t_1^2\ge t_2^2\ge\dots\ge t_n^2\ge0$（$\norm M=t_1$，$\norm M_{\mathrm{HS}}^2=\tr(M^*M)=\sum_{l=1}^n t_l^2$）をとる（トレースの詳細は \S\ref{sec:02-9} 定義~\ref{def:02-trace}；ここでは固有値の和 $\sum_{l=1}^n t_l^2$ がユニタリ基底の取り方に依らず $\sum_{l=1}^n\norm{Mv_l}^2=\sum_{i,j}|m_{ij}|^2$ に等しいことによる）．任意の $l\in\{1,\dots,r-k\}$ に対し $E_{l+k}\defeq\spn(e_1,\dots,e_{l+k})$（次元 $l+k$），$W_l\defeq\spn(v_1,\dots,v_{l-1})^\perp$（次元 $n-l+1$），および $\dim\ker B=n-\rank B\ge n-k$ を比べると，次元公式（命題~\ref{prop:02-subspace-dim}）の反復適用から $\dim(E_{l+k}\cap\ker B\cap W_l)\ge(l+k)+(n-k)+(n-l+1)-2n=1$ となる．よって単位ベクトル $u\in E_{l+k}\cap\ker B\cap W_l$ がとれ，$Bu=0$ より
+\[
+t_l^2\ge\sum_{j=l}^n t_j^2|\ip{v_j}{u}|^2=\ip{u}{M^*Mu}=\norm{Mu}^2=\norm{Au}^2=\sum_{j=1}^{l+k}s_j^2|\ip{e_j}{u}|^2\ge s_{l+k}^2.
+\]
+とくに $l=1$ から $\norm{A-B}=t_1\ge s_{k+1}$ であり，$l=1,\dots,r-k$ にわたる和をとれば $\norm{A-B}_{\mathrm{HS}}^2=\sum_{l=1}^n t_l^2\ge\sum_{l=1}^{r-k}t_l^2\ge\sum_{j=k+1}^r s_j^2$ を得る．
 \end{proof}
 
 \begin{corollary}[可換な正規作用素の同時対角化]\label{cor:02-commuting-normal}

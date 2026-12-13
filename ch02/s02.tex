@@ -112,6 +112,26 @@ T\text{ が単射}\ \Longleftrightarrow\ T\text{ が全射}\ \Longleftrightarrow
 同型ならば次元定理で $\dim V=\dim W$．逆は基底を基底に写す線形写像（命題~\ref{prop:02-hom}(3)）．
 \end{proof}
 
+\begin{proposition}[射影作用素と直和分解の対応]\label{prop:02-projection-decomp}
+\index{しゃえいさようそ@射影作用素}\index{べきとうさようそ@冪等作用素}%
+$P\in\End(V)$ が $P^2=P$（\textbf{冪等作用素}または\textbf{射影作用素}）を満たすとき，$V=\im P\oplus\ker P$ であり，$\im P=\ker(\id-P)$ が成り立つ．逆に，$V$ の任意の直和分解 $V=U\oplus W$ に対して $\im P=U$ かつ $\ker P=W$ を満たす冪等作用素 $P\in\End(V)$ がただ一つ存在する．
+\end{proposition}
+\begin{proof}
+$P^2=P$ とする．任意の $v\in V$ は $v=Pv+(v-Pv)$ と書け，$Pv\in\im P$ かつ $P(v-Pv)=Pv-P^2v=0$ より $v-Pv\in\ker P$．また $u\in\im P\cap\ker P$ なら $u=Px$ かつ $0=Pu=P^2x=Px=u$ であるから $V=\im P\oplus\ker P$．$u=Px\in\im P\Rightarrow(\id-P)u=Px-P^2x=0$，逆に $u\in\ker(\id-P)\Rightarrow u=Pu\in\im P$ ゆえ $\im P=\ker(\id-P)$．逆に $V=U\oplus W$ に対し各 $v=u+w$（$u\in U,w\in W$ 一意）に $Pv\defeq u$ を対応させると $P$ は線形かつ $P^2v=Pu=u=Pv$，$\im P=U$，$\ker P=W$ を満たす．一意性は条件から $v=u+w\Rightarrow Pv=Pu+Pw=u$ が強制されることによる（内積空間での直交射影 $P^*=P$ については \S\ref{sec:02-6} 定理~\ref{thm:02-projection} 参照）．
+\end{proof}
+
+\begin{corollary}[線形写像・行列の階数標準形]\label{cor:02-rank-normal-form}
+\index{かいすうひょうじゅんけい@階数標準形}%
+有限次元線形空間 $V,W$（$\dim V=n,\dim W=m$）間の線形写像 $T\in\Hom(V,W)$ の階数が $r=\rank T$ であるとき，表現行列が $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる $V,W$ の基底が存在する．行列の言葉では，任意の $A\in M_{m,n}(\K)$（$\rank A=r$）に対し可逆行列 $P\in M_m(\K),Q\in M_n(\K)$ が存在して
+\[
+PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}
+\]
+となる（これを $A$ の\textbf{階数標準形}という）．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:02-rank-nullity} の証明と同じく，$\ker T$ の基底 $u_{r+1},\dots,u_n$ を $V$ の基底 $(v_1,\dots,v_r,u_{r+1},\dots,u_n)$ に延長すると $(Tv_1,\dots,Tv_r)$ は $\im T$ の基底であるから，これを $W$ の基底 $(w_1,\dots,w_r,w_{r+1},\dots,w_m)$（$w_j=Tv_j$ for $1\le j\le r$）に延長すれば $T$ の表現行列は $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる．基底変換の公式（命題~\ref{prop:02-change-basis}）より可逆行列 $P,Q$ が得られる．
+\end{proof}
+
 \begin{remark}
 無限次元では系~\ref{cor:02-inj-surj} は成り立たない：$\K[x]$ 上の $p\mapsto xp$ は単射だが全射でなく，微分 $p\mapsto p'$ は全射だが単射でない．これが無限次元の作用素論（ch09, ch12）で「固有値」に代えて「スペクトル」を考える理由である．
 \end{remark}
@@ -204,6 +224,25 @@ $V^*\defeq\Hom(V,\K)$ を\textbf{双対空間}，その元を\textbf{線形形�
 (2) $\iota(v)=0$ ならば $v=\sum a_kv_k$ について $a_k=\varphi_k(v)=0$．単射で次元が等しいので同型．
 (3) $(T^{\mathsf T}\psi_i)(v_j)=\psi_i(Tv_j)=a_{ij}$ から $T^{\mathsf T}\psi_i=\sum_ja_{ij}\varphi_j$．
 (4) $U$ の基底を $V$ の基底 $v_1,\dots,v_n$ に延長すると，$U^0$ は $\varphi_{k+1},\dots,\varphi_n$ で張られる．$T^{\mathsf T}\psi=0\Leftrightarrow\psi\circ T=0\Leftrightarrow\psi|_{\im T}=0$．よって $\rank T^{\mathsf T}=\dim W-\dim(\im T)^0=\rank T$．
+\end{proof}
+
+\begin{proposition}[二重零化空間・商空間の双対・$\im T^{\mathsf T}$・双対基底の変換則]\label{prop:02-dual-ext}
+$V,W$ を有限次元線形空間とする．
+\begin{enumerate}
+\item 部分空間 $U\subset V$ に対し標準同型 $\iota\colon V\to V^{**}$ の下で $(U^0)^0=\iota(U)$ が成り立つ．さらに商写像 $\pi\colon V\to V/U$ による写像 $(V/U)^*\to U^0$，$\bar\varphi\mapsto\bar\varphi\circ\pi$ と制限写像 $\varphi\mapsto\varphi|_U$ から誘導される写像 $V^*/U^0\to U^*$ はいずれも線形同型である（$(V/U)^*\cong U^0$，$U^*\cong V^*/U^0$）．
+\item $T\in\Hom(V,W)$ について $\im T^{\mathsf T}=(\ker T)^0$ が成り立つ．とくに行列 $A\in M_{m,n}(\K)$ と $b\in\K^m$ について，$Ax=b$ が解をもつことは「$A^{\mathsf T}y=0$ を満たす任意の $y\in\K^m$ に対して $y^{\mathsf T}b=0$」であることと同値である（有限次元における Fredholm の択一）．
+\item $V$ の二つの基底 $\mathcal B=(v_1,\dots,v_n)$ と $\mathcal B'=(v'_1,\dots,v'_n)$ の基底変換行列を $P=(p_{ij})$（$v'_j=\sum_{i=1}^n p_{ij}v_i$，すなわち $[v]_{\mathcal B}=P[v]_{\mathcal B'}$）とするとき，双対基底 $\mathcal B^*=(\varphi_1,\dots,\varphi_n)$，${\mathcal B'}^*=(\varphi'_1,\dots,\varphi'_n)$ に関して $\varphi\in V^*$ の座標は
+\[
+[\varphi]_{{\mathcal B'}^*}=P^{\mathsf T}[\varphi]_{\mathcal B^*},\qquad
+\varphi'_j=\sum_{i=1}^n \bigl((P^{-1})^{\mathsf T}\bigr)_{ij}\varphi_i
+\]
+に従って変換される．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $u\in U$, $\varphi\in U^0$ なら $\iota(u)(\varphi)=\varphi(u)=0$ ゆえ $\iota(U)\subset(U^0)^0$．命題~\ref{prop:02-dual}(4) より $\dim(U^0)^0=\dim V^*-\dim U^0=\dim U=\dim\iota(U)$ なので等号が成り立つ．また $\bar\varphi\mapsto\bar\varphi\circ\pi$ は $\ker\pi=U$ より値が $U^0$ に入り単射であり（$\bar\varphi\circ\pi=0\Rightarrow\bar\varphi=0$），$\dim(V/U)^*=\dim(V/U)=\dim V-\dim U=\dim U^0$ ゆえ同型である．制限写像 $R\colon V^*\to U^*$，$\varphi\mapsto\varphi|_U$ は基底延長により全射であり $\ker R=U^0$ ゆえ準同型定理（定理~\ref{thm:02-iso}）から $V^*/U^0\cong U^*$．
+(2) $\varphi=T^{\mathsf T}\psi=\psi\circ T\in\im T^{\mathsf T}$ と $u\in\ker T$ に対し $\varphi(u)=\psi(Tu)=0$ ゆえ $\im T^{\mathsf T}\subset(\ker T)^0$．命題~\ref{prop:02-dual}(4) と次元定理より $\dim\im T^{\mathsf T}=\rank T=\dim V-\dim\ker T=\dim(\ker T)^0$ であるから $\im T^{\mathsf T}=(\ker T)^0$．これを行列 $T=A^{\mathsf T}\colon\K^m\to\K^n$（標準基底の双対を標準基底と同一視し $(T^{\mathsf T})=(A^{\mathsf T})^{\mathsf T}=A$，零化空間が直交補空間に対応する形）に適用すると $\im A=(\ker A^{\mathsf T})^0$ すなわち $b\in\im A\iff\forall y\in\ker A^{\mathsf T},\ y^{\mathsf T}b=0$ を得る．
+(3) $\varphi=\sum_j\varphi(v'_j)\varphi'_j$ であるから，$[\varphi]_{{\mathcal B'}^*}$ の第 $j$ 成分は $\varphi(v'_j)=\varphi(\sum_i p_{ij}v_i)=\sum_i p_{ij}\varphi(v_i)=(P^{\mathsf T}[\varphi]_{\mathcal B^*})_j$ である．また $v_i=\sum_k(P^{-1})_{ki}v'_k$ を $\varphi'_j=\sum_i\varphi'_j(v_i)\varphi_i$ に代入すると $\varphi'_j(v_i)=\sum_k(P^{-1})_{ki}\varphi'_j(v'_k)=(P^{-1})_{ji}=((P^{-1})^{\mathsf T})_{ij}$ を得る．
 \end{proof}
 
 \begin{remark}

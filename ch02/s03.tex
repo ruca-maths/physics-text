@@ -153,6 +153,27 @@ $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ �
 (2) $n$ の帰納法．$j=n,\dots,2$ の順に「第 $j$ 列から第 $j-1$ 列の $x_1$ 倍を引く」と行列式は変わらず，第 1 行は $(1,0,\dots,0)$，第 $i$ 行（$i\ge2$）は $(1,\,x_i-x_1,\,(x_i-x_1)x_i,\dots,(x_i-x_1)x_i^{n-2})$ となる．第 1 行で展開し，各行から $x_i-x_1$ をくくり出すと，$\prod_{i\ge2}(x_i-x_1)$ と $x_2,\dots,x_n$ の Vandermonde 行列式の積になる．
 \end{proof}
 
+\begin{proposition}[Schur 補行列の行列式公式と Sylvester の行列式恒等式]\label{prop:02-schur-sylvester}
+\index{Schurほぎょうれつ@Schur 補行列}\index{Sylvesterのぎょうれつしきこうとうしき@Sylvester の行列式恒等式}%
+ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$（$A\in M_k(\K)$，$D\in M_{n-k}(\K)$）を考える．
+\begin{enumerate}
+\item （\textbf{Schur 補行列}の行列式公式）$A$ が可逆ならば $\det M=\det(A)\det(D-CA^{-1}B)$ である（$D-CA^{-1}B$ を $A$ に関する Schur 補行列という）．同様に $D$ が可逆ならば $\det M=\det(D)\det(A-BD^{-1}C)$ である．
+\item （\textbf{Sylvester の行列式恒等式}）任意の $A\in M_{m,n}(\K)$ と $B\in M_{n,m}(\K)$ に対して
+\[
+\det(I_m+AB)=\det(I_n+BA)
+\]
+が成り立つ．とくに $u,v\in\K^n$ に対し $\det(I_n+uv^{\mathsf T})=1+v^{\mathsf T}u$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A$ が可逆のとき，ブロック積
+\[
+\begin{pmatrix}I_k&0\\-CA^{-1}&I_{n-k}\end{pmatrix}\begin{pmatrix}A&B\\C&D\end{pmatrix}=\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}
+\]
+の両辺の行列式をとると，左側の下三角行列（基本行列の積に分解でき，命題~\ref{prop:02-det-examples}(1) を転置に適用して行列式 $1$）と右辺のブロック上三角行列（命題~\ref{prop:02-det-examples}(1)）から $\det M=\det(A)\det(D-CA^{-1}B)$ を得る．$D$ が可逆のときは $\begin{pmatrix}I_k&-BD^{-1}\\0&I_{n-k}\end{pmatrix}M=\begin{pmatrix}A-BD^{-1}C&0\\C&D\end{pmatrix}$ の転置に同様の議論を適用する．
+(2) $(m+n)$ 次ブロック行列 $\begin{pmatrix}I_m&-A\\B&I_n\end{pmatrix}$ に (1) の二つの公式を適用すると $\det(I_n+BA)=\det(I_m+AB)$ を得る．$A=u\in M_{n,1}(\K)$，$B=v^{\mathsf T}\in M_{1,n}(\K)$ とおけば $BA=v^{\mathsf T}u$（$1\times1$ 行列）より後半が従う．
+\end{proof}
+
 \begin{remark}[行列式の幾何的意味]
 $\R^n$ の $n$ 個のベクトル $a_1,\dots,a_n$ の張る平行体 $\{\sum t_ja_j\st0\le t_j\le1\}$ の体積は $|\det(a_1,\dots,a_n)|$ である．これは Lebesgue 測度の線形変換による変換則（ch08）として証明され，多変数の置換積分（ch03）の Jacobian の意味を与える．符号は向き（基底の順序の向き付け）を表す（ch18）．
 \end{remark}

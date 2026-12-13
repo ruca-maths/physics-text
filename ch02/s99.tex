@@ -53,6 +53,84 @@ Euler の回転定理（系~\ref{cor:02-euler-rotation}）で $n$ を回転軸�
 スペクトル定理で $U=\sum\lambda P_\lambda$, $|\lambda|=1$ なので補題~\ref{lem:02-roots} により $\lambda=\cos\theta_\lambda+\ii\sin\theta_\lambda$ となる $\theta_\lambda\in\R$ がある．一方，$1\times1$ 行列 $\ii\theta$ の指数関数（定理~\ref{thm:02-exp}）は，級数を偶数次と奇数次の項に分けて ch01 定義~\ref{def:01-trig} と比べると $e^{\ii\theta}=\sum_k\frac{(\ii\theta)^k}{k!}=\cos\theta+\ii\sin\theta$ である（\textbf{Euler の公式}）．よって $\lambda=e^{\ii\theta_\lambda}$ で，$H=\sum\theta_\lambda P_\lambda$ とおけば $e^{\ii H}=\sum e^{\ii\theta_\lambda}P_\lambda=U$．
 \end{solution}
 
+\begin{exercise}\label{ex:02-s99-symplectic-basis}
+$\R^4$ 上の非退化交代双線形形式の表現行列
+\[
+A=\begin{pmatrix}0&1&2&0\\-1&0&1&1\\-2&-1&0&3\\0&-1&-3&0\end{pmatrix}
+\]
+に対し，定理~\ref{thm:02-alternating-normal} の構成法に従って $P^{\mathsf T}AP=\begin{pmatrix}0&I_2\\-I_2&0\end{pmatrix}$ を満たす可逆行列 $P\in M_4(\R)$ を一つ構成せよ．
+\end{exercise}
+\begin{solution}
+$\omega(x,y)\defeq x^{\mathsf T}Ay$ とおく．$u_1\defeq e_1=(1,0,0,0)^{\mathsf T}$ に対し $\omega(u_1,e_2)=1$ ゆえ $v_1\defeq e_2=(0,1,0,0)^{\mathsf T}$ を選ぶ．次に $H_1\defeq\spn(u_1,v_1)$ の $\omega$-直交補空間 $H_1^\perp=\{w\in\R^4\st \omega(u_1,w)=\omega(v_1,w)=0\}$ を求めると，$w_2+2w_3=0$ かつ $-w_1+w_3+w_4=0$ すなわち $w_1=w_3+w_4$，$w_2=-2w_3$ である．よって $u_2\defeq(1,-2,1,0)^{\mathsf T}$，$v_2\defeq(1,0,0,1)^{\mathsf T}$ は $H_1^\perp$ の基底をなし，$Av_2=(0,0,1,0)^{\mathsf T}$ より $\omega(u_2,v_2)=u_2^{\mathsf T}Av_2=1$ となる．列を $(u_1,u_2,v_1,v_2)$ の順に並べた
+\[
+P=\begin{pmatrix}1&1&0&1\\0&-2&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}
+\]
+について直接計算すると，$AP=\begin{pmatrix}0&0&1&0\\-1&0&0&0\\-2&0&-1&1\\0&-1&-1&0\end{pmatrix}$，ゆえに $P^{\mathsf T}AP=\begin{pmatrix}0&0&1&0\\0&0&0&1\\-1&0&0&0\\0&-1&0&0\end{pmatrix}=\begin{pmatrix}0&I_2\\-I_2&0\end{pmatrix}$ が成り立つ．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s99-gershgorin-posdef}
+対角成分がすべて正（$a_{ii}>0$）かつ狭義優対角（$\forall i,\ a_{ii}>\sum_{j\ne i}|a_{ij}|$）である実対称行列 $A\in M_n(\R)$ は正定値であることを，Gershgorin の円板定理（定理~\ref{thm:02-gershgorin}）を用いて示せ．
+\end{exercise}
+\begin{solution}
+$A$ は実対称ゆえすべての固有値 $\lambda$ は実数である．定理~\ref{thm:02-gershgorin} により $\lambda\in D_i$（すなわち $|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|$）となる $i$ が存在するから，$\lambda\ge a_{ii}-\sum_{j\ne i}|a_{ij}|>0$ である．すべての固有値が正であるため定理~\ref{thm:02-posdef} により $A$ は正定値である．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s99-spin-hadamard}
+Pauli 行列 $\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，$\sigma_2=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$，$\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ に対して，Hadamard の補題（命題~\ref{prop:02-hadamard-bch}）を用いて
+\[
+e^{-\ii\theta\sigma_3/2}\sigma_1 e^{\ii\theta\sigma_3/2}=\sigma_1\cos\theta+\sigma_2\sin\theta\qquad(\theta\in\R)
+\]
+を直接導け．
+\end{exercise}
+\begin{solution}
+$[\sigma_3,\sigma_1]=2\ii\sigma_2$，$[\sigma_3,\sigma_2]=-2\ii\sigma_1$ ゆえ，$A\defeq-\frac{\ii}{2}\sigma_3$ とおくと $\operatorname{ad}_A(\sigma_1)=-\frac{\ii}{2}(2\ii\sigma_2)=\sigma_2$，$\operatorname{ad}_A(\sigma_2)=-\frac{\ii}{2}(-2\ii\sigma_1)=-\sigma_1$ である．したがって帰納法により $(\operatorname{ad}_A)^{2k}(\sigma_1)=(-1)^k\sigma_1$，$(\operatorname{ad}_A)^{2k+1}(\sigma_1)=(-1)^k\sigma_2$（$k\in\N$）となる．命題~\ref{prop:02-hadamard-bch}(1)（$t=\theta$）に代入すれば
+\[
+e^{-\ii\theta\sigma_3/2}\sigma_1 e^{\ii\theta\sigma_3/2}=\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k}}{(2k)!}\sigma_1+\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}\sigma_2=\sigma_1\cos\theta+\sigma_2\sin\theta
+\]
+を得る．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s99-level-repulsion}
+$H(\varepsilon)=\begin{pmatrix}E_1&\varepsilon v\\\varepsilon v&E_2\end{pmatrix}$（$E_1\le E_2$，$v\in\R\setminus\{0\}$，$\varepsilon\in\R$）の固有値を厳密に求めよ．さらに $E_1<E_2$ のときは $\varepsilon\to0$ での展開が命題~\ref{prop:02-perturbation-2nd} の一次・二次摂動公式と一致することを確かめ，$E_1=E_2$ の場合（縮退）と比較せよ．
+\end{exercise}
+\begin{solution}
+特性方程式 $(z-E_1)(z-E_2)-\varepsilon^2 v^2=0$ を解くと，固有値は
+\[
+\lambda_\pm(\varepsilon)=\frac{E_1+E_2}{2}\pm\sqrt{\Bigl(\frac{E_2-E_1}{2}\Bigr)^2+\varepsilon^2 v^2}
+\]
+である．$E_1<E_2$ のとき $\Delta\defeq\frac{E_2-E_1}{2}>0$ とおけば，一般二項級数（ch01 定理~\ref{thm:01-binomial-series}）より $\sqrt{\Delta^2+\varepsilon^2 v^2}=\Delta\sqrt{1+\varepsilon^2 v^2/\Delta^2}=\Delta+\frac{\varepsilon^2 v^2}{2\Delta}+O(\varepsilon^4)$ であるから，$\lambda_+(\varepsilon)=E_2+\frac{\varepsilon^2 v^2}{E_2-E_1}+O(\varepsilon^4)$，$\lambda_-(\varepsilon)=E_1-\frac{\varepsilon^2 v^2}{E_2-E_1}+O(\varepsilon^4)$ となる．これは $H_0=\mathrm{diag}(E_1,E_2)$，$V=\begin{pmatrix}0&v\\v&0\end{pmatrix}$（対角成分 $0$，非対角成分 $v$）に対する命題~\ref{prop:02-perturbation-2nd} と完全に一致し，2 準位が摂動により互いに反発して開くこと（準位反発）を示す．これに対し $E_1=E_2=E_0$ では $\lambda_\pm(\varepsilon)=E_0\pm|\varepsilon v|$ となり，$\varepsilon=0$ で微分可能でなく 1 次の分裂が生じる．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s99-pauli-uncertainty}
+任意の単位ベクトル $\psi\in\C^2$ に対し，Pauli 行列 $\sigma_1,\sigma_2,\sigma_3$ について不確定性不等式 $(\Delta_\psi\sigma_1)^2(\Delta_\psi\sigma_2)^2\ge|\ip\psi{\sigma_3\psi}|^2$ が成り立つことを示し，等号成立条件を求めよ．
+\end{exercise}
+\begin{solution}
+$\mu_j\defeq\ip\psi{\sigma_j\psi}\in\R$（$j=1,2,3$）とおく．$\sigma_1^2=\sigma_2^2=I$ より $(\Delta_\psi\sigma_1)^2=1-\mu_1^2$，$(\Delta_\psi\sigma_2)^2=1-\mu_2^2$ である．$\psi=(a,b)^{\mathsf T}$（$|a|^2+|b|^2=1$）と書くと $\mu_1=2\Re(\bar a b)$，$\mu_2=2\Im(\bar a b)$，$\mu_3=|a|^2-|b|^2$ より $\mu_1^2+\mu_2^2+\mu_3^2=(|a|^2+|b|^2)^2=1$ が成り立つ（あるいは $[\sigma_1,\sigma_2]=2\ii\sigma_3$，$\{\sigma_1,\sigma_2\}=0$ を用いて直接命題~\ref{prop:02-robertson-uncertainty} を適用しても $(\Delta_\psi\sigma_1)^2(\Delta_\psi\sigma_2)^2\ge\mu_3^2+\mu_1^2\mu_2^2$ を得る）．これらより
+\[
+(\Delta_\psi\sigma_1)^2(\Delta_\psi\sigma_2)^2=(1-\mu_1^2)(1-\mu_2^2)=(\mu_2^2+\mu_3^2)(\mu_1^2+\mu_3^2)=\mu_3^2+\mu_1^2\mu_2^2\ge|\ip\psi{\sigma_3\psi}|^2
+\]
+である．等号は $\mu_1\mu_2=0$ すなわち $\ip\psi{\sigma_1\psi}=0$ または $\ip\psi{\sigma_2\psi}=0$ のときに成り立つ（とくに $\sigma_3$ の固有状態では $\mu_1=\mu_2=0$ となり等号が成立する）．
+\end{solution}
+
+\begin{exercise}\label{ex:02-s99-schur-inv}
+ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ において，$A$ とその Schur 補行列 $S\defeq D-CA^{-1}B$ がともに可逆ならば $M$ は可逆であり，
+\[
+M^{-1}=\begin{pmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\-S^{-1}CA^{-1}&S^{-1}\end{pmatrix}
+\]
+となることを示せ．
+\end{exercise}
+\begin{solution}
+ブロック行列の乗法により分解
+\[
+M=\begin{pmatrix}I&0\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&0\\0&S\end{pmatrix}\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}
+\]
+が成り立つ．右辺の 3 つの因子はそれぞれ可逆で逆行列が $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，$\begin{pmatrix}A^{-1}&0\\0&S^{-1}\end{pmatrix}$，$\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}$ であるから，逆順に掛ければ
+\[
+M^{-1}=\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}\begin{pmatrix}A^{-1}&0\\0&S^{-1}\end{pmatrix}\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}=\begin{pmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\-S^{-1}CA^{-1}&S^{-1}\end{pmatrix}
+\]
+を得る（$MM^{-1}=I$ もブロック乗法で直接確かめられる）．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{M51}（主）：交換補題と次元，次元定理，商空間と双対，固有値の存在と最小多項式，内積空間と Gram--Schmidt・Riesz，正規作用素・スペクトル定理・正作用素・極分解・特異値分解，一般固有空間と Jordan 標準形・トレース，交代多重線形形式としての行列式．min-max 原理・Weyl の不等式は同書の固有値の議論を内積空間の言葉で整理したもの，Lie--Trotter の積公式・Neumann 級数・一次摂動は本書の証明．
