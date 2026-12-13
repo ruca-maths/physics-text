@@ -1,0 +1,57 @@
+\section{環境誘起デコヒーレンスと量子測定問題の構造}\label{sec:65-9}
+
+前節では量子力学半群と GKSL 方程式によって位相緩和（例~\ref{ex:65-decoherence}）を記述した．本節では，このコヒーレンス消失が系・測定装置・環境の間のエンタングルメントからいかにして生じるか（\textbf{環境誘起デコヒーレンス}）を定式化し，古典世界の創発と量子測定問題の核心を切り分ける．
+
+\begin{proposition}[von Neumann 測定鎖と環境部分トレースによるデコヒーレンス]\label{prop:65-von-neumann-decoherence}
+\index{でこひーれんす@デコヒーレンス}%
+測定対象系 $\Hil_S$（正規直交基底 $\{\ket{i}_S\}$），測定装置 $\Hil_A$（初期状態 $\ket{a_0}_A$，互いに直交する指示状態 $\{\ket{a_i}_A\}$），および環境 $\Hil_E$（初期状態 $\ket{e_0}_E$）からなる合成系 $\Hil_S\otimes\Hil_A\otimes\Hil_E$ を考える．
+\begin{enumerate}
+\item （前測定）初期状態 $\sum_i c_i\ket{i}_S\otimes\ket{a_0}_A$ に対し，装置の制御シフト型のユニタリ相互作用 $U_{SA}(\ket{i}_S\otimes\ket{a_0}_A)=\ket{i}_S\otimes\ket{a_i}_A$ を施すと，純粋エンタングル状態 $\ket{\Phi_{SA}}=\sum_i c_i\ket{i,a_i}$ が生成される．
+\item （環境監視と部分トレース）続けて装置と環境が $H_{\mathrm{int}}=\sum_i\ket{a_i}\bra{a_i}_A\otimes B_i$（各 $B_i$ は $\Hil_E$ 上の自己共役作用素）で時間 $t$ だけ相互作用すると，全系状態は $\ket{\Psi(t)}=\sum_i c_i\ket{i,a_i}\otimes\ket{e_i(t)}$（$\ket{e_i(t)}\defeq e^{-\ii tB_i}\ket{e_0}_E$）となり，環境を部分トレースした縮約密度行列は
+\[
+\rho_{SA}(t)\defeq\Tr_E\bigl(\ket{\Psi(t)}\bra{\Psi(t)}\bigr)=\sum_{i,j}c_i\bar c_j\,\langle e_j(t)|e_i(t)\rangle\,\ket{i,a_i}\bra{j,a_j}
+\]
+となる．
+\item （多数自由度による指数減衰）環境が多体系 $\Hil_E=\bigotimes_{k=1}^N\Hil_{E_k}$，$\ket{e_0}=\bigotimes_{k=1}^N\ket{e_{0,k}}$，$B_i=\sum_{k=1}^N B_i^{(k)}$ の形で結合し，$i\neq j$ に対して環境各部の重なりが $\abs{\langle e_{j,k}(t)|e_{i,k}(t)\rangle}\le r_{ij}<1$ を満たすならば，非対角（干渉）成分は自由度数 $N$ に関して指数関数的に抑圧される：
+\[
+\abs{\langle e_j(t)|e_i(t)\rangle}=\prod_{k=1}^N\abs{\langle e_{j,k}(t)|e_{i,k}(t)\rangle}\le r_{ij}^N\xrightarrow[N\to\infty]{}0.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 直交基底 $\{\ket{i}_S\otimes\ket{a_0}_A\}$ を互いに直交する像 $\{\ket{i}_S\otimes\ket{a_i}_A\}$ へ写す等長写像を補空間へ延長すればユニタリ $U_{SA}$ が得られる．
+(2) 射影 $\Pi_i\defeq\ket{a_i}\bra{a_i}_A$ が互いに直交するため $e^{-\ii tH_{\mathrm{int}}}=\sum_i \mathbf 1_S\otimes\Pi_i\otimes e^{-\ii tB_i}$ が成り立ち，$\ket{\Psi(t)}=\sum_i c_i\ket{i,a_i}\otimes e^{-\ii tB_i}\ket{e_0}$ を得る．正規直交基底 $\{\ket{\alpha}_E\}$ で部分トレースを計算すると
+\[
+\Tr_E\bigl(\ket{i,a_i}\bra{j,a_j}\otimes\ket{e_i(t)}\bra{e_j(t)}\bigr)
+=\sum_\alpha\langle\alpha|e_i(t)\rangle\langle e_j(t)|\alpha\rangle\,\ket{i,a_i}\bra{j,a_j}
+=\langle e_j(t)|e_i(t)\rangle\,\ket{i,a_i}\bra{j,a_j}
+\]
+となる．
+(3) $\bigotimes_{k=1}^N$ の各因子に作用する $B_i^{(k)}$ どうしが可換であるから $e^{-\ii tB_i}=\bigotimes_{k=1}^N e^{-\ii tB_i^{(k)}}$ となり，テンソル積の内積の乗法性から積因子表示 $\prod_{k=1}^N\langle e_{j,k}(t)|e_{i,k}(t)\rangle$ が直ちに従う．弱結合・マルコフ極限では，この減衰因子は例~\ref{ex:65-decoherence}(1) の位相緩和チャネル $\langle e_j(t)|e_i(t)\rangle\sim e^{-\gamma_{ij}t}$ として現れる．
+\end{proof}
+
+なぜ巨視的な測定装置では任意の重ね合わせ状態ではなく特定の基底（位置固有状態の波束や指示針の向き）だけが安定に観測されるのかは，環境との相互作用との可換性によって決まる．
+
+\begin{proposition}[ポインター状態と環境誘起超選択]\label{prop:65-pointer-basis}
+\index{ぽいんたーじょうたい@ポインター状態}%
+命題~\ref{prop:65-von-neumann-decoherence} の設定において（$\Hil_A$ 上の自己エネルギーは無視または $H_{\mathrm{int}}$ と可換とする），指示基底射影 $P_i\defeq\ket{a_i}\bra{a_i}_A$ は環境相互作用と可換 $[P_i,H_{\mathrm{int}}]=0$ である．このとき：
+\begin{enumerate}
+\item 任意の指示固有状態（\textbf{ポインター状態}）$\ket{a_i}_A$ に環境 $\ket{e_0}_E$ を結合させた状態は，任意時刻で積状態 $\ket{a_i}_A\otimes\ket{e_i(t)}_E$ を保ち，縮約状態 $\rho_A(t)=\ket{a_i}\bra{a_i}_A$ の純粋度は $\Tr(\rho_A(t)^2)=1$（エントロピー $S(\rho_A(t))=0$）に保たれる．
+\item これに対し異なる $2$ つ以上のポインター状態の非自明な重ね合わせ $\ket{\psi_A}=\sum_i\alpha_i\ket{a_i}_A$ では，$\abs{\langle e_j(t)|e_i(t)\rangle}<1$ となるや否や
+\[
+\Tr\bigl(\rho_A(t)^2\bigr)=\sum_i\abs{\alpha_i}^4+\sum_{i\neq j}\abs{\alpha_i}^2\abs{\alpha_j}^2\abs{\langle e_j(t)|e_i(t)\rangle}^2 < 1
+\]
+となり，環境とのエンタングルメントによって $S(\rho_A(t))>0$ へ混合化する（\textbf{環境誘起超選択}；\RLabel{引用}Zurek 1981, \cite{B39} 関連）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $[P_i,H_{\mathrm{int}}]=0$ より $e^{-\ii tH_{\mathrm{int}}}(\ket{a_i}\otimes\ket{e_0})=\ket{a_i}\otimes\ket{e_i(t)}$ であり，環境をトレースしても純粋状態 $\ket{a_i}\bra{a_i}$ が不変に保たれる．
+(2) $\rho_A(t)=\sum_{i,j}\alpha_i\bar\alpha_j\langle e_j(t)|e_i(t)\rangle\ket{a_i}\bra{a_j}$ の 2 乗のトレースを計算すると $\sum_{i,j}\abs{\alpha_i}^2\abs{\alpha_j}^2\abs{\langle e_j(t)|e_i(t)\rangle}^2$ を得る．$\sum_i\abs{\alpha_i}^2=1$ より $(\sum_i\abs{\alpha_i}^2)^2=\sum_i\abs{\alpha_i}^4+\sum_{i\neq j}\abs{\alpha_i}^2\abs{\alpha_j}^2=1$ であるため，非対角項に $\abs{\langle e_j(t)|e_i(t)\rangle}<1$ かつ $\alpha_i\alpha_j\neq 0$ なる組 $(i,j)$ が存在すれば $\Tr(\rho_A(t)^2)<1$（よって $S(\rho_A(t))>0$）が直ちに成り立つ．
+\end{proof}
+
+\begin{remark}[代数的超選択則との異同および量子測定問題の残る核心]
+\begin{enumerate}
+\item \emph{代数的超選択則との区別}：ch63 \S\ref{sec:63-4}（定理~\ref{thm:63-superselection}）の代数的超選択則は，観測量環の中心 $Z(\mathfrak A)\neq\C\mathbf 1$ によって原理的・運動学的に異なるセクター間の干渉が\emph{厳密に零}になる現象（電荷・質量・フェルミオンパリティなど）である．これに対し環境誘起デコヒーレンスは，全系 $\Hil_S\otimes\Hil_A\otimes\Hil_E$ のユニタリ発展のもとで局所部分系 $S+A$ の観測に制限した結果として干渉項が\emph{動的かつ実効的に} $O(e^{-t/\tau_{\mathrm d}})$（あるいは $O(r^N)$）へ減衰する現象であり，原理的には環境自由度まで含めた大域観測量によってコヒーレンスを検出し得る点で数学的性格が異なる（極限 $N\to\infty$ で表現が互いに素となる構造は ch63 \S\ref{sec:63-2} 定理~\ref{thm:63-coherence} に連なる）．
+\item \emph{デコヒーレンスが解決することと解決しないこと}：デコヒーレンスは (a) なぜ巨視的重ね合わせの干渉縞が事実上観測不可能か，(b) なぜ測定結果が特定のポインター基底に沿って表現されるか，を量子力学自体のユニタリ時間発展のみから説明する．他方，非対角項が消えた後に残る対角的な混合状態 $\rho_{SA}(t)\approx\sum_i\abs{c_i}^2\ket{i,a_i}\bra{i,a_i}$ は「各結果 $i$ が確率 $\abs{c_i}^2$ で割り当てられた統計的アンサンブル」を記述するにとどまり，個別の 1 回の実験で\emph{なぜただ 1 つの結果 $i_0$ のみが実現して体験されるのか}（「単一結果の問題」・射影公理の由来）そのものは導かない．この最後の点が量子力学の解釈（コペンハーゲン解釈・多世界解釈・隠れた変数理論・自発的収縮模型；ch54・ch55 参照）の分岐点である．
+\end{enumerate}
+\end{remark}

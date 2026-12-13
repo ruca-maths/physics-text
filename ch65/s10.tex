@@ -1,0 +1,117 @@
+\section{量子計算と量子誤り訂正符号}\label{sec:65-10}
+
+本章のこれまでの節では量子通信・量子推定（Cram\'er--Rao 不等式）・開放系の理論を扱った．最終節では，量子力学の線形性と重ね合わせ・エンタングルメントを能動的に用いて計算と誤り耐性を実現する\textbf{量子計算}と\textbf{量子誤り訂正符号}の数学的骨格を定式化する．
+
+\subsection{量子回路・普遍ゲート集合と量子アルゴリズム}
+
+$n$ 個の量子ビットからなる空間 $\Hil=(\C^2)^{\otimes n}$ に対し，有限個の局所ユニタリ演算子（基本量子ゲート）の合成により任意の $U\in\mathrm U(2^n)$ を任意の精度で近似する計算モデルを\textbf{量子回路}\index{りょうしかいろ@量子回路}という．基本 $1,2$ 量子ビットゲートとして Hadamard ゲート $H$，$\pi/8$（または $T$）ゲート，および制御否定ゲート $\mathrm{CNOT}$ を次で定める：
+\[
+H\defeq\frac{1}{\sqrt 2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+T\defeq\begin{pmatrix}1&0\\0&e^{\ii\pi/4}\end{pmatrix},\qquad
+\mathrm{CNOT}\defeq\ket0\bra0\otimes\mathbf 1+\ket1\bra1\otimes X\quad\left(X\defeq\begin{pmatrix}0&1\\1&0\end{pmatrix}\right).
+\]
+（$Z\defeq\mathrm{diag}(1,-1)$ とおくと $T=e^{\ii\pi/8}R_z(\pi/4)$，ただし $R_{\hat n}(\phi)\defeq e^{-\ii(\phi/2)\hat n\cdot\boldsymbol\sigma}\in\SU(2)$．）
+
+\begin{theorem}[ゲート集合 $\{H,T,\mathrm{CNOT}\}$ の普遍性と Solovay--Kitaev の定理]\label{thm:65-universal-gates}
+\index{ふへんげーとしゅうごう@普遍ゲート集合}\index{Solovay-Kitaevのていり@Solovay--Kitaev の定理}%
+\begin{enumerate}
+\item $\{H,T\}$ が生成する群は位相を除き $\SU(2)$ において稠密である．
+\item したがって $\{H,T,\mathrm{CNOT}\}$ は任意の $n\ge 1$ に対して $\mathrm U(2^n)$ 上の\textbf{普遍ゲート集合}をなす：任意の $U\in\mathrm U(2^n)$ と精度 $\varepsilon>0$ に対し，作用素ノルムで $\norm{U-U_{\mathrm{circ}}}\le\varepsilon$（グローバル位相を除いて）を満たす有限長ゲート列 $U_{\mathrm{circ}}$ が存在する．
+\item （Solovay--Kitaev の定理；\RLabel{引用}\cite{Q18}）$\SU(2)$ の任意の逆閉な稠密有限生成集合（特に $\{H,T,T^*\}$）により，$1$ 量子ビットゲート $U\in\SU(2)$ を精度 $\varepsilon$ で近似するには長さ $O(\log^c(1/\varepsilon))$（定数 $c<4$）のゲート列で十分である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $HZH=X$ より位相因子を除いて $HTH=e^{\ii\pi/8}R_x(\pi/4)$ であり，$U_1\defeq R_z(\pi/4)R_x(\pi/4)\in\SU(2)$ は $\langle H,T\rangle$ に（グローバル位相を除き）含まれる．$R_z(\pi/4)=\cos\frac{\pi}{8}\mathbf 1-\ii\sin\frac{\pi}{8}Z$ と $R_x(\pi/4)=\cos\frac{\pi}{8}\mathbf 1-\ii\sin\frac{\pi}{8}X$ を乗じ，$ZX=\ii Y$ を用いると
+\[
+U_1=\cos^2\frac{\pi}{8}\,\mathbf 1-\ii\sin\frac{\pi}{8}\left(\cos\frac{\pi}{8}X+\sin\frac{\pi}{8}Y+\cos\frac{\pi}{8}Z\right)=e^{-\ii(\theta/2)\hat n\cdot\boldsymbol\sigma}
+\]
+を得る．ここで回転角 $\theta$ は $\cos\frac{\theta}{2}=\cos^2\frac{\pi}{8}=\frac{2+\sqrt2}{4}$ を満たす．$\alpha\defeq 2\cos\frac{\theta}{2}=1+\frac{\sqrt2}{2}$ の $\Q$ 上のモニック最小多項式は $(\alpha-1)^2=\frac12$ すなわち $x^2-2x+\frac12=0$ である（$\Q(\sqrt2)$ 上 2 次で定数項 $\frac12\notin\Z$）．もし $\theta/\pi\in\Q$ ならば $e^{\ii\theta/2}$ は $1$ のべき根ゆえ代数的整数となり，$\alpha=e^{\ii\theta/2}+e^{-\ii\theta/2}$ も代数的整数でなければならないから最小多項式の係数が $\Z$ に属することに矛盾する．よって $\theta/\pi\notin\Q$ である．
+
+円周上の無理数回転の稠密性により，$\langle U_1\rangle$ の閉包は $\hat n$ 軸回りの連続 1 パラメータ部分群 $\{R_{\hat n}(\phi)\}_{\phi\in\R}$ 全体を含む．さらに $U_2\defeq H U_1 H=e^{-\ii(\theta/2)\hat n'\cdot\boldsymbol\sigma}$ は同じ無理数角 $\theta$ で軸 $\hat n'\propto(\cos\frac{\pi}{8},-\sin\frac{\pi}{8},\cos\frac{\pi}{8})$ 回りに回転するため，閉包は $\hat n'$ 軸回りの 1 パラメータ部分群 $\{R_{\hat n'}(\phi)\}_{\phi\in\R}$ も含む．$\hat n$ と $\hat n'$ は $Y$ 成分の符号反転により一次独立であるから，Euler 角型の合成 $R_{\hat n}(\alpha)R_{\hat n'}(\beta)R_{\hat n}(\gamma)$ によって $\SU(2)$ 全体が生成され（あるいは閉部分群の Lie 代数が $\hat n\cdot\boldsymbol\sigma$ と $\hat n'\cdot\boldsymbol\sigma$ の交換子を含み $\mathfrak{su}(2)$ 全体に一致する），$\langle H,T\rangle$ の像は $\SU(2)$ で稠密である．
+
+(2) 任意の $U\in\mathrm U(2^n)$ は高々 2 個の計算基底間のみに非自明に作用する 2 準位ユニタリ行列の積に分解でき（標準的な Givens 回転による列消去），さらに Gray 符号により任意の 2 準位ユニタリは制御 $1$ 量子ビット回転（すなわち CNOT と $1$ 量子ビットユニタリの積）に帰着するため（\RLabel{引用}\cite{Q18}），(1) より $\{H,T,\mathrm{CNOT}\}$ の普遍性が従う．
+\end{proof}
+
+\begin{proposition}[量子 Fourier 変換・位相推定と Grover 探索]\label{prop:65-qft-grover}
+\index{りょうしFourierへんかん@量子 Fourier 変換}\index{りょうしいそうすいてい@量子位相推定}\index{Groverのたんさくあるごりずむ@Grover の探索アルゴリズム}%
+\begin{enumerate}
+\item （量子 Fourier 変換と位相推定）$N=2^n$ とし，計算基底 $\ket{x}$（$x\in\{0,\dots,2^n-1\}$，2 進表示 $x=\sum_{j=1}^n x_j 2^{n-j}$）に対する\textbf{量子 Fourier 変換} $F_{2^n}\ket{x}\defeq 2^{-n/2}\sum_{y=0}^{2^n-1}e^{2\pi\ii xy/2^n}\ket{y}$ はユニタリであり，積表示
+\[
+F_{2^n}\ket{x}=\bigotimes_{k=1}^n\frac{\ket0+e^{2\pi\ii\,0.x_{n-k+1}\dots x_n}\ket1}{\sqrt 2}
+\qquad\left(0.x_{n-k+1}\dots x_n\defeq\sum_{j=n-k+1}^n x_j 2^{n-k-j}\right)
+\]
+をもつ（$O(n^2)$ 個の Hadamard・制御位相回転ゲートで実装可能）．さらにユニタリ作用素 $U$ の固有状態 $U\ket u=e^{2\pi\ii\varphi}\ket u$（$\varphi\in[0,1)$）に対し，補助レジスタ $t$ 量子ビットに $H^{\otimes t}$，制御 $U^{2^{t-k}}$（$k=1,\dots,t$）および逆変換 $F_{2^t}^{-1}$ を順次適用する\textbf{量子位相推定}は，$\varphi=m/2^t$ のとき確率 $1$ で $\ket m$ を出力する（一般の $\varphi$ でも $t$ 桁精度の近似値への測度集中を与える；Shor の位数発見・素因数分解アルゴリズムの核心）．
+\item （Grover 探索の 2 次加速）$N$ 個の要素からなる空間で唯一の解 $\ket w$ を位相反転オラクル $O_w\defeq\mathbf 1-2\ket w\bra w$ によって探索する問題において，一様重ね合わせ $\ket s\defeq N^{-1/2}\sum_{x=0}^{N-1}\ket x$ と拡散演算子 $D_s\defeq 2\ket s\bra s-\mathbf 1$ の積（Grover 反復 $G\defeq D_s O_w$）は，2 次元不変部分空間 $\spn\{\ket{s_\perp},\ket w\}$（$\ket{s_\perp}\defeq(N-1)^{-1/2}\sum_{x\neq w}\ket x$）上で角度 $2\theta$（$\sin\theta\defeq N^{-1/2}$）の回転として作用し，
+\[
+G^k\ket s=\cos\bigl((2k+1)\theta\bigr)\ket{s_\perp}+\sin\bigl((2k+1)\theta\bigr)\ket w
+\]
+となる．したがって $k=\lfloor\frac{\pi}{4\theta}\rfloor=O(\sqrt N)$ 回のオラクル呼び出しで高確率に $\ket w$ を同定できる（古典的 $O(N)$ 探索に対する 2 次加速）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\langle F_{2^n}\ket x,F_{2^n}\ket{x'}\rangle=2^{-n}\sum_{y=0}^{2^n-1}e^{2\pi\ii(x'-x)y/2^n}=\delta_{xx'}$ より $F_{2^n}$ はユニタリである．$y=\sum_{k=1}^n y_k 2^{n-k}$（$y_k\in\{0,1\}$）と展開して和と積を入れ替えると
+\[
+F_{2^n}\ket{x}=2^{-n/2}\sum_{y_1,\dots,y_n\in\{0,1\}}\prod_{k=1}^n e^{2\pi\ii x y_k 2^{-k}}\ket{y_k}
+=\bigotimes_{k=1}^n\frac{\ket0+e^{2\pi\ii x 2^{-k}}\ket1}{\sqrt 2}
+\]
+となり，$x2^{-k}\equiv 0.x_{n-k+1}\dots x_n\pmod 1$ から積表示を得る．制御 $U^{2^{t-k}}$（$k=1,\dots,t$）を $\bigl(H^{\otimes t}\ket{0}^{\otimes t}\bigr)\otimes\ket u$ に施すと $2^{-t/2}\sum_{y=0}^{2^t-1}e^{2\pi\ii\varphi y}\ket y\otimes\ket u$ が得られるため，$\varphi=m/2^t$ ならば定義よりちょうど $F_{2^t}\ket m\otimes\ket u$ に一致し，$F_{2^t}^{-1}$ が確定的に $\ket m$ を返す．
+
+(2) $\ket s=\cos\theta\ket{s_\perp}+\sin\theta\ket w$ に対し $O_w\ket s=\cos\theta\ket{s_\perp}-\sin\theta\ket w$ であり，$\langle s|O_w s\rangle=\cos^2\theta-\sin^2\theta=\cos(2\theta)$ となる．よって $D_s O_w\ket s=2\cos(2\theta)\ket s-O_w\ket s=\bigl(2\cos(2\theta)\cos\theta-\cos\theta\bigr)\ket{s_\perp}+\bigl(2\cos(2\theta)\sin\theta+\sin\theta\bigr)\ket w=\cos(3\theta)\ket{s_\perp}+\sin(3\theta)\ket w$ であり，$k$ に関する帰納法により任意の $k\in\N$ で $G^k\ket s=\cos((2k+1)\theta)\ket{s_\perp}+\sin((2k+1)\theta)\ket w$ が従う．
+\end{proof}
+
+\subsection{量子誤り訂正・スタビライザー符号と Kitaev トーリック符号}
+
+量子状態は連続的なユニタリ回転や環境デコヒーレンスに晒され，さらに複製不可能定理（定理~\ref{thm:65-no-cloning}）により単純な多数決コピー符号は禁じられる．それにもかかわらず，誤差演算子を量子シンドローム測定によって離散化し訂正できることが\textbf{量子誤り訂正符号}\index{りょうしあやまりていせいふごう@量子誤り訂正符号}の基本原理である．
+
+\begin{example}[3 量子ビット反転符号と連続誤りの離散化]\label{ex:65-3qubit-code}
+$1$ 論理量子ビットを $3$ 物理量子ビットの符号部分空間 $\mathcal C_3\defeq\spn\{\ket{0_L}\defeq\ket{000},\,\ket{1_L}\defeq\ket{111}\}$ に符号化する．任意の符号化状態 $\ket\psi=\alpha\ket{000}+\beta\ket{111}$ に対し，重み $1$ 以下の誤り集合 $\{\mathbf 1,X_1,X_2,X_3\}$ のいずれが作用しても，シンドローム測定 $Z_1Z_2$ および $Z_2Z_3$ の結果組 $(\pm1,\pm1)$ は誤り箇所（無誤り：$(+1,+1)$，第 1, 2, 3 ビット反転：それぞれ $(-1,+1),(-1,-1),(+1,-1)$）を一意に識別し，しかも $\alpha,\beta$ の値に関する情報を一切漏らさない．これにより対応する $X_j$ を施して元の $\ket\psi$ を完全回復できる．一般の連続的な単一ビット誤り $\mathbf 1+\varepsilon X_j$（あるいは任意の Kraus 展開の線形結合）に対しても，シンドローム射影測定により波動関数が離散的な単一誤り状態 $X_j\ket\psi$ のいずれかに射影されるため，同じ離散回復操作で厳密に訂正される．
+\end{example}
+
+\begin{theorem}[Knill--Laflamme の量子誤り訂正条件]\label{thm:65-knill-laflamme}
+\index{Knill-Laflammeのじょうけん@Knill--Laflamme の条件}%
+$\mathcal C\subset\Hil$ を符号部分空間，直交射影を $P\colon\Hil\to\mathcal C$ とし，$\mathcal E(\rho)=\sum_{a=1}^r E_a\rho E_a^*$ をノイズ量子チャネル（CPTP）とする．符号状態 $\mathcal D(\mathcal C)$ を完全に復元する回復量子チャネル（CPTP）$\mathcal R\colon\End(\Hil)\to\End(\Hil)$（すなわち $(\mathcal R\circ\mathcal E)(\rho)=\rho$ for $\forall\rho=P\rho P\in\mathcal D(\mathcal C)$）が存在するための必要十分条件は，ある正半定値（特に Hermite）行列 $\alpha=(\alpha_{ab})_{a,b=1}^r$ が存在して
+\[
+PE_a^*E_bP=\alpha_{ab}P\qquad(\forall a,b\in\{1,\dots,r\})
+\]
+が成り立つことである．
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) $\mathcal R(\sigma)=\sum_m R_m\sigma R_m^*$（$\sum_m R_m^*R_m=\mathbf 1$）が存在し，$P\mathcal D(\mathcal C)P$ 上で $\sum_{m,a}(R_m E_a P)\rho(R_m E_a P)^*=P\rho P$ を満たすとする．$\mathcal C$ 上の恒等写像 $\mathrm{id}_{\mathcal C}$ の 2 通りの Kraus 表現 $\{R_m E_a P|_{\mathcal C}\}_{m,a}$ と $\{\mathbf 1_{\mathcal C},0,\dots\}$ に命題~\ref{prop:65-kraus-unique}（Kraus 表現の一意性）を適用すると，複素定数 $\mu_{m,a}\in\C$ が存在して $R_m E_a P=\mu_{m,a}P$ となる．よって $\sum_m R_m^*R_m=\mathbf 1$ より
+\[
+PE_a^*E_bP=PE_a^*\Bigl(\sum_m R_m^*R_m\Bigr)E_bP=\sum_m(R_m E_a P)^*(R_m E_b P)=\Bigl(\sum_m\overline{\mu_{m,a}}\mu_{m,b}\Bigr)P\eqdef\alpha_{ab}P
+\]
+を得る．
+
+($\Leftarrow$) $PE_a^*E_bP=\alpha_{ab}P$ が成り立つとすると，任意の $\ket\psi\in\mathcal C$（$\norm\psi=1$）と $v\in\C^r$ について $\sum_{a,b}\bar v_a v_b\alpha_{ab}=\norm{\sum_a v_a E_a\ket\psi}^2\ge 0$ ゆえ $\alpha\ge 0$ である．ユニタリ行列 $U=(U_{ak})$ で $\alpha$ を対角化し $U^*\alpha U=\mathrm{diag}(d_1,\dots,d_r)$（$d_k\ge 0$）とし，$F_k\defeq\sum_a U_{ak}E_a$ とおくと，$F_k$ も $\mathcal E$ の Kraus 作用素を与え，$PF_k^*F_lP=\delta_{kl}d_kP$ を満たす．$d_k>0$ なる $k$ に対して $F_kP$ の極分解 $F_kP=V_k\sqrt{PF_k^*F_kP}=\sqrt{d_k}\,V_k P$（ここで $V_k=V_k P$ は始空間 $\mathcal C$ から $\mathcal C_k\defeq\im(F_kP)$ への部分等長作用素）をとる．このとき $k\neq l$ に対して $V_k^*V_l=PV_k^*V_lP=(d_kd_l)^{-1/2}PF_k^*F_lP=0$ となるので，射影 $P_k\defeq V_kV_k^*$（$P_k\Hil=\mathcal C_k$）は互いに直交する（$P_kP_l=\delta_{kl}P_k$）．そこで $P_\perp\defeq\mathbf 1-\sum_{d_k>0}P_k\ge 0$ とおき，Kraus 作用素 $R_k\defeq V_k^*$（$d_k>0$）および $R_0\defeq P_\perp$ で $\mathcal R(\sigma)\defeq\sum_{d_k>0}R_k\sigma R_k^*+R_0\sigma R_0^*$ を定めると，$\sum R_k^*R_k+R_0^*R_0=\sum P_k+P_\perp=\mathbf 1$ より $\mathcal R$ は CPTP（量子チャネル）である．$d_k=0$ なら $F_kP=0$ であり，$d_k>0$ なら $R_l F_k P=\sqrt{d_k}\,\delta_{lk}P$ かつ $R_0 F_k P=0$ であるから，任意の $\rho=P\rho P$ に対し $(\mathcal R\circ\mathcal E)(\rho)=\bigl(\sum_{d_k>0}d_k\bigr)\rho$ となる．最後に $\sum_k F_k^*F_k=\mathbf 1$ の両辺に $P$ を掛けて $\bigl(\sum_k d_k\bigr)P=P$ すなわち $\sum_k d_k=1$ を得るため，$(\mathcal R\circ\mathcal E)(\rho)=\rho$ が成り立つ．
+\end{proof}
+
+\begin{proposition}[スタビライザー符号]\label{prop:65-stabilizer-code}
+\index{すたびらいざーふごう@スタビライザー符号}%
+$n$ 量子ビット Pauli 群 $\mathcal G_n\defeq\{\pm 1,\pm\ii\}\times\{I,X,Y,Z\}^{\otimes n}$ の可換部分群 $\mathcal S=\langle g_1,\dots,g_{n-k}\rangle$（独立生成元数 $n-k$）が $-\mathbf 1\notin\mathcal S$ を満たすとき，共通 $+1$ 固有空間 $\mathcal C(\mathcal S)\defeq\{\ket\psi\in(\C^2)^{\otimes n}\st g\ket\psi=\ket\psi\ (\forall g\in\mathcal S)\}$ を\textbf{スタビライザー符号}という（$N(\mathcal S)\defeq\{E\in\mathcal G_n\st E\mathcal S E^*=\mathcal S\}$ を正規化部分群とする）．
+\begin{enumerate}
+\item $\mathcal S$ の各元は自己共役で固有値 $\pm 1$ をもち，直交射影 $P_{\mathcal S}\defeq\frac{1}{\abs{\mathcal S}}\sum_{g\in\mathcal S}g=\prod_{j=1}^{n-k}\frac{\mathbf 1+g_j}{2}$ により符号空間次元は $\dim\mathcal C(\mathcal S)=\Tr P_{\mathcal S}=2^k$（$k$ 論理量子ビットを符号化）である．
+\item ノイズ集合 $\{E_a\}\subset\mathcal G_n$（重み付けあり，ただし $\sum_a E_a^*E_a=\mathbf 1$）がすべての $a,b$ について $E_a^*E_b\notin N(\mathcal S)\setminus\mathcal S$（スカラー因子 $\pm 1,\pm\ii$ を除いて）を満たすならば，定理~\ref{thm:65-knill-laflamme} の条件が満たされ訂正可能である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $-\mathbf 1\notin\mathcal S$ より $g\in\mathcal S$ の係数は実でなければならず（もし $\pm\ii P$ の形なら $g^2=-\mathbf 1\in\mathcal S$ となり矛盾），$g^*=g$，固有値は $\pm 1$ である．生成元の独立性から $\abs{\mathcal S}=2^{n-k}$．$X,Y,Z$ のトレースが $0$ であることから $\Tr g=2^n\delta_{g,\mathbf 1}$ であり，$\dim\mathcal C(\mathcal S)=\Tr P_{\mathcal S}=\frac{1}{2^{n-k}}\Tr(\mathbf 1)=2^k$ を得る．
+
+(2) $E_a^*E_b$ を考える．もし $E_a^*E_b=c\,g$（$c\in\{\pm 1,\pm\ii\}$, $g\in\mathcal S$）であれば $P_{\mathcal S}E_a^*E_bP_{\mathcal S}=c\,P_{\mathcal S}gP_{\mathcal S}=c\,P_{\mathcal S}$．そうでなく仮定より $E_a^*E_b\notin N(\mathcal S)$ であれば，$\mathcal G_n$ の元の間の可換・反可換二者択一から，ある $g\in\mathcal S$ が存在して $g(E_a^*E_b)=-(E_a^*E_b)g$ となる．$P_{\mathcal S}g=gP_{\mathcal S}=P_{\mathcal S}$ を用いると
+\[
+P_{\mathcal S}E_a^*E_bP_{\mathcal S}=P_{\mathcal S}g(E_a^*E_b)P_{\mathcal S}=-P_{\mathcal S}(E_a^*E_b)gP_{\mathcal S}=-P_{\mathcal S}E_a^*E_bP_{\mathcal S}
+\]
+より $P_{\mathcal S}E_a^*E_bP_{\mathcal S}=0$ が従う．いずれの場合も $P_{\mathcal S}E_a^*E_bP_{\mathcal S}=\alpha_{ab}P_{\mathcal S}$ が成り立ち，定理~\ref{thm:65-knill-laflamme} により訂正可能である．
+\end{proof}
+
+\begin{example}[Kitaev のトーリック符号とトポロジカル秩序]\label{ex:65-toric-code}
+\index{Kitaevとーりっくふごう@Kitaev トーリック符号}%
+2 次元トーラス $T^2$ の $L\times L$ 周期正方格子（頂点数 $L^2$，辺数 $n=2L^2$，面数 $L^2$）の各辺 $e$ に 1 個の量子ビットを配置し，頂点 $v$ ごとの星演算子および面（プラケット）$p$ ごとの面演算子を
+\[
+A_v\defeq\prod_{e\ni v}X_e,\qquad B_p\defeq\prod_{e\in\partial p}Z_e
+\]
+で定め，スタビライザー群 $\mathcal S\defeq\langle A_v,B_p\rangle$ および表面符号 Hamiltonian $H_{\mathrm{toric}}\defeq-\sum_v A_v-\sum_p B_p$ を考える．任意の $A_v$ と $B_p$ の台は $0$ 個または $2$ 個の辺で交わるため $[A_v,B_p]=0$（$[A_v,A_{v'}]=[B_p,B_{p'}]=0$）であり，すべての辺がちょうど 2 つの頂点と 2 つの面に属することから連結なトーラス上の全大域拘束は $\prod_v A_v=\mathbf 1$ と $\prod_p B_p=\mathbf 1$ の 2 本のみである．よって独立生成元数は $(L^2-1)+(L^2-1)=2L^2-2$ となり，命題~\ref{prop:65-stabilizer-code}(1) より論理量子ビット数は
+\[
+k=n-(2L^2-2)=2=\dim_{\Z_2}H_1(T^2;\Z_2),\qquad \dim\mathcal C(\mathcal S)=2^2=4
+\]
+とトーラスの 1 次胞体ホモロジー群（ch20 \S\ref{sec:20-4}）の階数に正確に一致する．論理演算子 $\bar Z_1,\bar Z_2$ は $T^2$ の 2 つの非自明閉路に沿う $\prod_{e\in\gamma_\alpha}Z_e$，$\bar X_1,\bar X_2$ は双対格子の非自明閉路を横切る $\prod_{e\in\tilde\gamma_\alpha}X_e$ によって与えられ，その最小非自明長さから符号距離 $d=L$ が得られる（$L\to\infty$ で局所誤りに対する指数的保護を実現）．さらに $A_v=-1$ の励起（電子的準粒子 $e$）と $B_p=-1$ の励起（磁束的準粒子 $m$），およびその複合体 $em$ は，$T^2$ 上の非自明な組み紐統計に従うエニオン（ch61 \S\ref{sec:61-6}・ch31・ch70 のトポロジカル場の理論）を実現する（\RLabel{引用}Kitaev 2003, \cite{Q18}）．
+\end{example}
