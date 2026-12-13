@@ -1,6 +1,47 @@
 \section{導来圏と三角圏}\label{sec:19-6}
 
-アーベル圏 $\mathcal A$ の複体の圏から，擬同型を同型とみなすよう\emph{局所化}（対象は複体のままで「擬同型の逆」を形式的に加えて新たな射の圏を構成すること）して得られる圏を\textbf{導来圏} $D(\mathcal A)$ という．導来圏はアーベル圏ではないが，\textbf{三角圏}——完全系列の代わりに完全三角形（distinguished triangle）$X\to Y\to Z\to X[1]$ をもつ加法圏——の構造をもつ．導来関手は下に有界な複体（ある $n_0$ 未満の次数 $n<n_0$ で $X^n=0$ となる複体）からなる導来圏の間の関手 $RF\colon D^+(\mathcal A)\to D^+(\mathcal B)$ などとして，分解の選び方によらない形で定義される．以上の構成（局所化が集合論的に well-defined であることと三角圏・完全三角形の公理の検証）は \RLabel{引用}\cite{M25} に譲り，本書では証明に用いない．本書で用いる導来関手は，すべて \S\ref{sec:19-4} の射影分解・入射分解による定義である．
+本節では，\S\ref{sec:19-4} で射影・入射分解を用いて個別に定義した導来関手を，複体の圏の\textbf{局所化}として統一的に捉える\textbf{導来圏}と\textbf{三角圏}の枠組みを整理する．なお，本節の局所化が集合論的な困難を避けて構成できることおよび三角圏の公理の完全な検証は \RLabel{引用}\cite{M25} に譲り，本書の本論で用いる導来関手はすべて \S\ref{sec:19-4} の分解による構成で完結する．
+
+\begin{definition}[擬同型・ホモトピー圏・写像錐]
+\index{ぎどうけい@擬同型}\index{ほもとぴーけん@ホモトピー圏}\index{しゃぞうすい@写像錐}%
+アーベル圏 $\mathcal A$ の鎖複体の圏 $\cat{Ch}(\mathcal A)$ において，次の概念を定める（ここでは余鎖複体 $(X^\bullet,d)$，すなわち $d^n\colon X^n\to X^{n+1}$ の記法を用いる）：
+\begin{enumerate}
+\item 余鎖写像 $f\colon X^\bullet\to Y^\bullet$ がすべての $n\in\Z$ でコホモロジーの同型 $H^n(f)\colon H^n(X^\bullet)\xrightarrow{\sim}H^n(Y^\bullet)$ を誘導するとき，$f$ を\textbf{擬同型}（quasi-isomorphism）という．
+\item 対象は $\cat{Ch}(\mathcal A)$ と同じであり，射を余鎖写像の鎖ホモトピー類（\S\ref{sec:19-3}）の集合 $\Hom_{K(\mathcal A)}(X^\bullet,Y^\bullet)\defeq\Hom_{\cat{Ch}(\mathcal A)}(X^\bullet,Y^\bullet)/\!\sim$ と定めた加法圏 $K(\mathcal A)$ を\textbf{ホモトピー圏}という．
+\item 余鎖写像 $f\colon X^\bullet\to Y^\bullet$ に対し，次数 $n$ の対象を $C(f)^n\defeq X^{n+1}\oplus Y^n$，微分を
+\[
+d_{C(f)}^n(x,y)\defeq\bigl(-d_X^{n+1}x,\,f^{n+1}(x)+d_Y^n y\bigr)
+\]
+で定めた複体 $C(f)^\bullet$ を $f$ の\textbf{写像錐}（mapping cone）という．また $X^\bullet$ の\textbf{次数シフト} $X[1]^\bullet$ を $(X[1])^n\defeq X^{n+1}$，$d_{X[1]}^n\defeq -d_X^{n+1}$ で定める．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[写像錐の完全列と擬同型の判定]\label{prop:19-mapping-cone}
+余鎖写像 $f\colon X^\bullet\to Y^\bullet$ について次が成り立つ：
+\begin{enumerate}
+\item $d_{C(f)}^{n+1}\circ d_{C(f)}^n=0$ であり，$C(f)^\bullet$ は余鎖複体をなす．
+\item 射 $\iota\colon Y^\bullet\to C(f)^\bullet$（$\iota(y)=(0,y)$）および $\pi\colon C(f)^\bullet\to X[1]^\bullet$（$\pi(x,y)=x$）は余鎖写像であり，複体の短完全列 $0\to Y^\bullet\xrightarrow{\iota}C(f)^\bullet\xrightarrow{\pi}X[1]^\bullet\to0$ をなす．この短完全列に誘導される長完全列（定理~\ref{thm:19-long-exact}）の連結準同型 $\delta\colon H^n(X[1]^\bullet)=H^{n+1}(X^\bullet)\to H^{n+1}(Y^\bullet)$ は $H^{n+1}(f)$ に一致する（符号の規約による負号を除く）．
+\item $f\colon X^\bullet\to Y^\bullet$ が擬同型であるための必要十分条件は，$C(f)^\bullet$ が完全（すなわち任意の $n\in\Z$ で $H^n(C(f)^\bullet)=0$）となることである．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $d_{C(f)}^{n+1}(d_{C(f)}^n(x,y))=\bigl(d_X^{n+2}d_X^{n+1}x,\,-f^{n+2}(d_X^{n+1}x)+d_Y^{n+1}(f^{n+1}(x)+d_Y^n y)\bigr)=(0,0)$（$f$ が余鎖写像ゆえ $d_Y^{n+1}f^{n+1}=f^{n+2}d_X^{n+1}$）．
+(2) $\iota(d_Y^n y)=(0,d_Y^n y)=d_{C(f)}^n(0,y)$，$\pi(d_{C(f)}^n(x,y))=-d_X^{n+1}x=d_{X[1]}^n(\pi(x,y))$ より $\iota,\pi$ は余鎖写像で，各次数で直和の標準的短完全列をなす．蛇の補題（補題~\ref{lem:19-snake}）の構成から，閉余鎖 $x\in\ker d_X^{n+1}=Z^n(X[1]^\bullet)$ の持ち上げ $(x,0)\in C(f)^n$ に $d_{C(f)}^n$ を施すと $(0,f^{n+1}(x))=\iota(f^{n+1}(x))$ となるので，連結準同型は $[x]\mapsto[f^{n+1}(x)]$（すなわち $H^{n+1}(f)$）である．
+(3) (2) の長完全列 $\cdots\to H^n(Y)\xrightarrow{H^n(\iota)}H^n(C(f))\xrightarrow{H^n(\pi)}H^{n+1}(X)\xrightarrow{H^{n+1}(f)}H^{n+1}(Y)\to\cdots$ において，$H^{n+1}(f)$ がすべての $n$ で同型であることと $H^n(C(f))=0$（$\forall n$）は完全性により同値である．
+\end{proof}
+
+\begin{definition}[導来圏と三角圏]\label{def:19-derived-category}
+\index{どうらいけん@導来圏}\index{さんかくけん@三角圏}\index{かんぜんさんかっけい@完全三角形}%
+ホモトピー圏 $K(\mathcal A)$ において，すべての擬同型を可逆にするように射を局所化して得られる加法圏を $\mathcal A$ の\textbf{導来圏} $D(\mathcal A)$ という（下に有界な複体 $K^+(\mathcal A)$ の局所化を $D^+(\mathcal A)$，上に有界なものを $D^-(\mathcal A)$ と書く）．$K(\mathcal A)$ および $D(\mathcal A)$ は，自己同値（シフト関手）$[1]$ と，写像錐三角形 $X\xrightarrow{f}Y\xrightarrow{\iota}C(f)\xrightarrow{\pi}X[1]$ に同型な三角形の族（\textbf{完全三角形}，distinguished triangle）を備えた\textbf{三角圏}（triangulated category）の構造をもつ．
+\end{definition}
+
+\begin{remark}[導来関手の統一的記述と物理への展望]
+\RLabel{引用}\cite{M25} により，$\mathcal A$ が十分な入射対象をもつとき，次数 $0$ に集中した対象 $A,B\in\mathcal A$ に対し
+\[
+\operatorname{Ext}^n_{\mathcal A}(A,B)\cong\Hom_{D^+(\mathcal A)}(A,B[n])
+\]
+が成り立ち，\S\ref{sec:19-4} の右導来関手 $R^nF(B)$ は $B$ を入射分解 $I^\bullet$（これは $B$ へ擬同型）で置き換えて関手 $F$ を施す全導来関手 $RF\colon D^+(\mathcal A)\to D^+(\mathcal B)$（$RF(B)\defeq F(I^\bullet)$）のコホモロジー $H^n(RF(B))$ として統一的に理解される．同様に左導来関手は射影分解により $LF\colon D^-(\mathcal A)\to D^-(\mathcal B)$ として定式化される．この「擬同型による同一視のもとでの複体の圏の計算」は，後の ch84 における Batalin--Vilkovisky（BV）量子化の複体や，ch88--ch90 の位相的・関手的・高次代数的場の量子論における導来構造の基礎をなす．
+\end{remark}
 
 
 \subsection*{\S\ref{sec:19-6} の演習}
