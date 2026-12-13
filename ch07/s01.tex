@@ -3,24 +3,26 @@
 \subsection{群と部分群}
 
 \begin{definition}[群]\label{def:07-group}
-\index{ぐん@群}\index{かかんぐん@可換群}\index{じゅんどうけい@準同型}\index{かく@核}\index{ぶぶんぐん@部分群}%
+\index{ぐん@群}\index{かかんぐん@可換群}\index{じゅんどうけい@準同型}\index{かく@核}\index{ぶぶんぐん@部分群}\index{ぐんのどうけい@群の同型}\index{じこどうけいぐん@自己同型群}\index{じめいなぐん@自明な群}\index{げんのべき@元の冪}\index{じゅんかいぐん@巡回群}%
 集合 $G$ と演算 $G\times G\to G$, $(g,h)\mapsto gh$ の組が\textbf{群}であるとは
 \[
 (gh)k=g(hk),\qquad\exists e\ \forall g\ \ eg=ge=g,\qquad\forall g\ \exists g^{-1}\ \ gg^{-1}=g^{-1}g=e
 \]
-が成り立つことをいう．$gh=hg$ が常に成り立つとき\textbf{可換群}（アーベル群）という．写像 $\phi\colon G\to H$ が $\phi(gh)=\phi(g)\phi(h)$ を満たすとき\textbf{準同型}といい，$\ker\phi=\phi^{-1}(e)$ を\textbf{核}という．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}という．
+が成り立つことをいう．$gh=hg$ が常に成り立つとき\textbf{可換群}（アーベル群）という．単位元のみからなる群 $\{e\}$ を\textbf{自明な群}という（部分群についても同様に自明という）．写像 $\phi\colon G\to H$ が $\phi(gh)=\phi(g)\phi(h)$ を満たすとき\textbf{準同型}といい，$\ker\phi=\phi^{-1}(e)$ を\textbf{核}という．全単射な準同型（このとき逆写像も準同型）を群の\textbf{同型}といい，同型が存在するとき $G\cong H$ と書く．$G$ から自身への同型全体のなす群を\textbf{自己同型群} $\Aut(G)$ という．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}という．$g\in G$ の\textbf{冪}を $g^0\defeq e$，$k\ge1$ について $g^k\defeq g\cdots g$（$k$ 個），$g^{-k}\defeq(g^{-1})^k$ と定め，一つの元 $g$ の冪全体 $\{g^k\st k\in\Z\}$ に等しい群を\textbf{巡回群}という．
 \end{definition}
 
 \begin{example}\label{ex:07-groups}
-$\GL(n,\K)$，$\SL(n,\K)=\ker\det$（正規），$\Or(n)=\{A\mid A^{\mathsf T}A=I\}$，$\SO(n)$，$\U(n)$，$\SU(n)$．Lorentz 群 $\Or(1,n-1)=\{\Lambda\mid\Lambda^{\mathsf T}\eta\Lambda=\eta\}$（$\eta=\mathrm{diag}(-1,1,\dots,1)$）．対称群 $\mathfrak S_n$（$\{1,\dots,n\}$ の置換全体），巡回群 $\Z/n\Z$．$\U(1)=\{e^{\ii\theta}\}$ の $\C^n$ への作用 $z\mapsto e^{\ii\theta}z$ は単位球面 $S^{2n-1}$ 上で自由であり，軌道空間は複素射影空間 $\C P^{n-1}$ である（量子力学の純粋状態の空間，ch54）．
+$\GL(n,\K)$（ch02 \S\ref{sec:02-9}），$\SL(n,\K)=\ker\det$（正規部分群；正規性は本節後半の定義および ch05 定義~\ref{def:05-group-prelim} 参照），$\Or(n)=\{A\mid A^{\mathsf T}A=I\}$，$\SO(n)=\{A\in\Or(n)\st\det A=1\}$，$\U(n)$（ch02 定義~\ref{def:02-operator-types}），\textbf{特殊ユニタリ群}\index{とくしゅゆにたりぐん@特殊ユニタリ群} $\SU(n)\defeq\{U\in\U(n)\st\det U=1\}$．Lorentz 群 $\Or(1,n-1)=\{\Lambda\mid\Lambda^{\mathsf T}\eta\Lambda=\eta\}$（$\eta=\mathrm{diag}(-1,1,\dots,1)$）．対称群 $\mathfrak S_n$（$\{1,\dots,n\}$ の置換全体；ch02 \S\ref{sec:02-3} の $S_n$ に同じ），巡回群 $\Z/n\Z$（$\Z$ に法 $n$ の加法を入れた群で，略して $\Z/n$ とも書く）．$\U(1)=\{e^{\ii\theta}\st\theta\in\R\}$ の $\C^n$ への作用 $z\mapsto e^{\ii\theta}z$ は単位球面 $S^{2n-1}$ 上で自由であり（作用・軌道空間は ch05 定義~\ref{def:05-group-prelim}，自由性は次の定義~\ref{def:07-action} 参照），軌道空間は\textbf{複素射影空間}\index{ふくそしゃえいくうかん@複素射影空間} $\C P^{n-1}\defeq S^{2n-1}/\U(1)$ である（量子力学の純粋状態の空間，後の ch54）．
 \end{example}
 
+部分群 $H\subset G$ に対し，各 $g\in G$ による集合 $gH\defeq\{gh\st h\in H\}$ を（左）\textbf{剰余類}\index{ひだりじょうよるい@左剰余類}といい，その全体の集合を $G/H$ と書く（ch05 定義~\ref{def:05-group-prelim}）．有限群 $G$ において，元 $g$ の\textbf{位数}\index{げんのいすう@元の位数}とは $g^k=e$ となる最小の整数 $k\ge1$ をいう．
+
 \begin{theorem}[Lagrange]\label{thm:07-lagrange}
-$H$ を有限群 $G$ の部分群とすると，左剰余類 $gH$ は $G$ を分割し，各剰余類は $|H|$ 個の元をもつ．したがって
+$H$ を有限群 $G$ の部分群とすると，左剰余類 $gH$ は $G$ を分割し，各剰余類は $|H|$ 個の元をもつ．したがって（$[G:H]\defeq|G/H|$ を $H$ の $G$ における\textbf{指数}\index{しすう@指数}という）
 \[
-|G|=[G:H]\,|H|\qquad([G:H]\defeq|G/H|),
+|G|=[G:H]\,|H|,
 \]
-特に $|H|$ は $|G|$ を割り切り，元 $g$ の位数（$g^k=e$ となる最小の $k\ge1$）も $|G|$ を割り切る．
+特に $|H|$ は $|G|$ を割り切り，元 $g$ の位数も $|G|$ を割り切る．
 \end{theorem}
 \begin{proof}
 $g\sim g'\defiff g^{-1}g'\in H$ は同値関係（部分群の公理）で，同値類が $gH$．$h\mapsto gh$ は $H\to gH$ の全単射．元の位数は $\{e,g,\dots,g^{k-1}\}$ という部分群の位数．
@@ -34,7 +36,7 @@ $G$ の集合 $X$ への（左）\textbf{作用}とは写像 $G\times X\to X$, $
 \[
 e\cdot x=x,\qquad g\cdot(h\cdot x)=(gh)\cdot x
 \]
-を満たすものをいう（同値に，準同型 $G\to\mathrm{Bij}(X)$）．$x$ の\textbf{軌道} $G\cdot x=\{g\cdot x\st g\in G\}$，\textbf{固定部分群} $G_x=\{g\st g\cdot x=x\}$．作用が\textbf{推移的}とは軌道が一つであること，\textbf{自由}とはすべての $G_x$ が自明であることをいう．
+を満たすものをいう（同値に，準同型 $G\to\mathrm{Bij}(X)$；ここで $\mathrm{Bij}(X)$ は $X$ から自身への全単射全体のなす群）．$x$ の\textbf{軌道} $G\cdot x=\{g\cdot x\st g\in G\}$，\textbf{固定部分群} $G_x=\{g\st g\cdot x=x\}$．作用が\textbf{推移的}とは軌道が一つであること，\textbf{自由}とはすべての $G_x$ が自明（すなわち $G_x=\{e\}$）であることをいう．
 \end{definition}
 
 \begin{proposition}[軌道・固定部分群]\label{prop:07-orbit-stabilizer}(1) 軌道は $X$ を分割する．(2) $gG_x\mapsto g\cdot x$ は剰余類の集合 $G/G_x$ から軌道 $G\cdot x$ への全単射である．特に $G$ が有限ならば $|G|=|G\cdot x|\,|G_x|$．(3) $G_{g\cdot x}=gG_xg^{-1}$．
@@ -43,12 +45,17 @@ e\cdot x=x,\qquad g\cdot(h\cdot x)=(gh)\cdot x
 (1) $x\sim y\Leftrightarrow\exists g$, $y=g\cdot x$ は同値関係（単位元・逆元・積による）．(2) $g\cdot x=h\cdot x\Leftrightarrow h^{-1}g\in G_x\Leftrightarrow gG_x=hG_x$．定理~\ref{thm:07-lagrange}．(3) $k\cdot(g\cdot x)=g\cdot x\Leftrightarrow g^{-1}kg\in G_x$．
 \end{proof}
 
+\begin{definition}[共役作用・中心化群・中心]
+\index{きょうやくさよう@共役作用}\index{きょうやくるい@共役類}\index{ちゅうしんかぐん@中心化群}\index{ちゅうしん@中心}%
+群 $G$ の自身への作用 $g\cdot x\defeq gxg^{-1}$ を\textbf{共役作用}といい，その軌道 $\{gxg^{-1}\st g\in G\}$ を $x$ の\textbf{共役類}という．$x\in G$ の固定部分群 $C(x)\defeq\{g\in G\st gxg^{-1}=x\}=\{g\in G\st gx=xg\}$ を $x$ の\textbf{中心化群}といい，すべての $g\in G$ と可換な元全体 $Z(G)\defeq\{z\in G\st\forall g\in G\ gz=zg\}$ を $G$ の\textbf{中心}という（共役類が一点 $\{z\}$ となる元の全体）．
+\end{definition}
+
 \begin{corollary}[類等式・Burnside の補題]\label{cor:07-class-equation}
 有限群 $G$ が有限集合 $X$ に作用するとき，軌道の代表 $x_1,\dots,x_r$ について
 \[
 |X|=\sum_{i=1}^r[G:G_{x_i}],\qquad r=\frac1{|G|}\sum_{g\in G}|X^g|\quad(X^g=\{x\st g\cdot x=x\}).
 \]
-特に共役作用 $g\cdot x=gxg^{-1}$ について $|G|=|Z(G)|+\sum_{i}[G:C(x_i)]$（$Z(G)$ は中心，和は 2 元以上の共役類の代表）．
+特に共役作用について $|G|=|Z(G)|+\sum_{i}[G:C(x_i)]$（和は 2 元以上の共役類の代表を 1 つずつとる）．
 \end{corollary}
 \begin{proof}
 第 1 式は (1)(2)．第 2 式：$\sum_g|X^g|=|\{(g,x)\st g\cdot x=x\}|=\sum_x|G_x|=\sum_x|G|/|G\cdot x|=|G|\,r$（各軌道 $O$ について $\sum_{x\in O}1/|O|=1$）．共役作用で固定部分群は中心化群 $C(x)$，一点軌道は中心の元．
@@ -74,6 +81,8 @@ $|G|=p^n$（$p$ 素数，$n\ge1$）ならば $Z(G)\ne\{e\}$．
 $\phi(gkg^{-1})=\phi(g)\phi(g)^{-1}=e$ ($k\in\ker\phi$)．写像の well-defined 性と単射性は $\phi(g)=\phi(h)\Leftrightarrow g^{-1}h\in\ker\phi$ から．普遍性は $\bar\phi(gN)\defeq\phi(g)$ が $N\subset\ker\phi$ により well-defined であることから．
 \end{proof}
 
+部分集合 $A,B\subset G$ の積を $AB\defeq\{ab\st a\in A,\ b\in B\}$ と定める．
+
 \begin{theorem}[第 2・第 3 同型定理]\label{thm:07-iso23}
 (1) $H$ が部分群，$N$ が正規部分群ならば $HN$ は部分群，$H\cap N$ は $H$ の正規部分群で $H/(H\cap N)\cong HN/N$．
 (2) $N\subset M$ がともに $G$ の正規部分群ならば $M/N$ は $G/N$ の正規部分群で $(G/N)/(M/N)\cong G/M$．
@@ -89,7 +98,7 @@ $\phi(gkg^{-1})=\phi(g)\phi(g)^{-1}=e$ ($k\in\ker\phi$)．写像の well-defined
 $\mathfrak S_n$ の任意の元は互換の積であり，準同型 $\operatorname{sgn}\colon\mathfrak S_n\to\{\pm1\}$ で互換を $-1$ に移すものがただ一つ存在する．その核 $\mathfrak A_n$（\textbf{交代群}）は指数 $2$ の正規部分群である（$n\ge2$）．
 \end{proposition}
 \begin{proof}
-ch02 \S\ref{sec:02-3} の符号（差積 $\prod_{i<j}(x_{\sigma(j)}-x_{\sigma(i)})/(x_j-x_i)$）がこの準同型を与え，互換の積の表示（巡回置換 $(a_1\cdots a_k)=(a_1a_k)\cdots(a_1a_2)$ と巡回置換分解）から一意性が従う．核は準同型の核なので正規で，全射なので指数 $2$．
+ch02 補題~\ref{lem:02-sign} により，$\sgn\colon\mathfrak S_n\to\{\pm1\}$ は互換を $-1$ に移す準同型であり，任意の置換 $\sigma\in\mathfrak S_n$ は互換の積 $\sigma=\tau_1\cdots\tau_r$ に表される．したがって互換を $-1$ に移す任意の準同型 $\phi\colon\mathfrak S_n\to\{\pm1\}$ について $\phi(\sigma)=\phi(\tau_1)\cdots\phi(\tau_r)=(-1)^r=\sgn\sigma$ となり，一意性が従う．核は準同型の核なので正規であり，$n\ge2$ では互換が存在するので $\sgn$ は全射で，定理~\ref{thm:07-iso} より $\mathfrak S_n/\mathfrak A_n\cong\{\pm1\}$ となって指数は $2$ である．
 \end{proof}
 
 \begin{theorem}[Cayley]\label{thm:07-cayley}
@@ -129,7 +138,7 @@ $N\rtimes_\alpha H$ は群で，$N\times\{e\}$ は正規部分群，$\{e\}\times
 \subsection*{\S\ref{sec:07-1} の演習}
 
 \begin{exercise}\label{ex:07-s1-tetra}
-正四面体の回転対称群の位数が $12$ であることを，頂点への作用に命題~\ref{prop:07-orbit-stabilizer} を適用して示せ．
+正四面体の回転対称群（$\R^3$ 内の正四面体をそれ自身に写す $\SO(3)$ の元のなす部分群）の位数が $12$ であることを，頂点への作用に命題~\ref{prop:07-orbit-stabilizer} を適用して示せ．
 \end{exercise}
 \begin{solution}
 作用は 4 頂点に推移的で，一つの頂点の固定部分群はその頂点と対面の中心を通る軸の回りの $0,2\pi/3,4\pi/3$ 回転で位数 $3$．よって $4\times3=12$．
@@ -139,7 +148,7 @@ $N\rtimes_\alpha H$ は群で，$N\times\{e\}$ は正規部分群，$\{e\}\times
 3 色のビーズ 4 個からなる首飾り（回転で重なるものを同一視）の個数を Burnside の補題で求めよ．
 \end{exercise}
 \begin{solution}
-$\Z/4$ の作用で $|X^g|=81,3,9,3$．$(81+3+9+3)/4=24$．
+$\Z/4\Z$ の作用で $|X^g|=81,3,9,3$．$(81+3+9+3)/4=24$．
 \end{solution}
 
 \begin{exercise}\label{ex:07-s1-p2}

@@ -1,11 +1,20 @@
 \section{線形空間と双対空間（無限次元を含む）}\label{sec:07-3}
 
-$V$ を $\K$ 上の線形空間とする（次元の有限性を仮定しない）．部分集合 $S$ が\textbf{一次独立}とは，その有限部分集合がすべて一次独立であることをいい，一次独立で $V$ を（有限一次結合で）張るものを\textbf{基底}（Hamel 基底）という．
+$V$ を $\K$ 上の線形空間とする（次元の有限性を仮定しない）．任意の部分集合 $S\subset V$ に対し，$S$ の元の有限一次結合全体のなす部分空間を $\spn S\defeq\{\sum_{j=1}^m a_j v_j\st m\in\N,\ a_j\in\K,\ v_j\in S\}$（$\spn\emptyset=\{0\}$）と定める．部分集合 $S$ が\textbf{一次独立}とは，その有限部分集合がすべて一次独立であることをいい，一次独立で $\spn S=V$ となるものを\textbf{基底}（Hamel 基底）という．
 
 \begin{theorem}[基底の存在]\label{thm:07-basis}任意の線形空間 $V$ において，任意の一次独立な集合 $S_0$ は基底に延長できる．特に $V$ は基底をもつ．
 \end{theorem}
 \begin{proof}
 $S_0$ を含む一次独立な集合の全体を包含で順序づける．鎖 $\{S_\alpha\}$ の和 $\bigcup S_\alpha$ の有限部分集合は一つの $S_\alpha$ に含まれるので一次独立であり，上界である．Zorn の補題（ch00 定理~\ref{thm:00-choice}）により極大元 $S$ がある．$v\notin\spn S$ ならば $S\cup\{v\}$ は一次独立で極大性に反するので，$S$ は $V$ を張る．
+\end{proof}
+
+\begin{proposition}[基底による表示と線形写像の延長]\label{prop:07-basis-extension}
+$B$ を $V$ の基底，$W$ を線形空間とする．
+(1) 任意の $v\in V$ は有限個の $b\in B$ を除き $c_b=0$ となる係数 $(c_b)_{b\in B}$ により $v=\sum_{b\in B}c_bb$ と一意に表される．
+(2) 任意の写像 $f\colon B\to W$ は線形写像 $T\colon V\to W$ にただ一通りに延長される．
+\end{proposition}
+\begin{proof}
+(1) $\spn B=V$ より表示が存在し，二つの表示の差を有限個の $b$ 上の和として書けば一次独立性から係数が一致する．(2) (1) を用いて $T(v)\defeq\sum_{b\in B}c_bf(b)$ と定めれば well-defined な線形写像となり，一意性は $\spn B=V$ による．
 \end{proof}
 
 \begin{theorem}[次元の一意性]\label{thm:07-dimension}
@@ -23,21 +32,21 @@ $S_0$ を含む一次独立な集合の全体を包含で順序づける．鎖 $
 (2) $V$ が有限次元であるための必要十分条件は，$\iota$ が全射であることである．
 \end{proposition}
 \begin{proof}
-(1) $v\ne0$ を基底 $B$ に延長し（定理~\ref{thm:07-basis}），$\varphi(v)=1$，$B\setminus\{v\}$ 上で $0$ となる線形汎関数をとれば $\iota(v)(\varphi)\ne0$．
-(2) 有限次元なら ch02 命題~\ref{prop:02-dual}．無限次元とし，基底 $B$ をとる．$e_b^*\in V^*$（$b$ で $1$，他の基底ベクトルで $0$）の張る部分空間 $F\subset V^*$ は $V^*$ と異なる（$B$ の全元で $1$ となる汎関数は $B$ が無限なので $F$ に属さない）．$F$ の基底 $\{e_b^*\}$ を $V^*$ の基底に延長し，$F$ 上で $0$，追加した基底ベクトルの一つで $1$ となる $\Phi\in V^{**}$ をとる．$\Phi=\iota(v)$ とすると，$e_b^*(v)=0$ がすべての $b$ で成り立つので $v=0$，$\Phi=0$ となり矛盾．
+(1) $v\ne0$ を基底 $B$ に延長し（定理~\ref{thm:07-basis}），命題~\ref{prop:07-basis-extension}(2) により $\varphi(v)=1$，$B\setminus\{v\}$ 上で $0$ となる線形汎関数 $\varphi\in V^*$ をとれば $\iota(v)(\varphi)\ne0$．
+(2) 有限次元なら ch02 命題~\ref{prop:02-dual}．無限次元とし，基底 $B$ をとる．各 $b\in B$ に対し命題~\ref{prop:07-basis-extension}(2) で定まる $e_b^*\in V^*$（$b$ で $1$，他の基底ベクトルで $0$）の張る部分空間 $F\subset V^*$ は $V^*$ と異なる（$B$ の全元で $1$ となる汎関数は $B$ が無限なので $F$ に属さない）．定理~\ref{thm:07-basis} により $F$ の基底 $\{e_b^*\}$ を $V^*$ の基底に延長し，命題~\ref{prop:07-basis-extension}(2) により $F$ 上で $0$，追加した基底ベクトルの一つで $1$ となる $\Phi\in V^{**}$ をとる．$\Phi=\iota(v)$ とすると，$e_b^*(v)=0$ がすべての $b$ で成り立つので $v=0$，$\Phi=0$ となり矛盾．
 \end{proof}
 
 \begin{proposition}[商空間と次元]\label{prop:07-quotient-dim}
-部分空間 $W\subset V$ について $\dim V=\dim W+\dim V/W$（濃度の和）．
+部分空間 $W\subset V$ について $\dim V=\dim W+\dim V/W$（濃度の和；商空間 $V/W$ の定義は ch02 定義~\ref{def:02-quotient} が無限次元でもそのまま成り立つ）．
 \end{proposition}
 \begin{proof}
-$W$ の基底 $B_W$ を $V$ の基底 $B$ に延長すると（定理~\ref{thm:07-basis}），$\{b+W\st b\in B\setminus B_W\}$ は $V/W$ の基底．
+$W$ の基底 $B_W$ を $V$ の基底 $B$ に延長すると（定理~\ref{thm:07-basis}），$\{b+W\st b\in B\setminus B_W\}$ は $V/W$ の基底であり，$b\mapsto b+W$ は $B\setminus B_W$ からこの基底への全単射である（$b-b'\in W=\spn B_W$ ならば $B$ の一次独立性から $b=b'$）．
 \end{proof}
 
 \subsection*{\S\ref{sec:07-3} の演習}
 
 \begin{exercise}\label{ex:07-s3-RQ}
-$\R$ を $\mathbb Q$ 上の線形空間とみるとき，その次元は連続体濃度であることを示せ．
+$\R$ を $\mathbb Q$ 上の線形空間とみるとき，その次元は\textbf{連続体濃度}\index{れんぞくたいのうど@連続体濃度} $|\R|=2^{\aleph_0}$（ch00 定理~\ref{thm:00-cardinality-R}）であることを示せ．
 \end{exercise}
 \begin{solution}
 基底 $B$ について，$\R$ の元は $B$ の有限部分集合と有理係数で決まるので $|\R|\le|B|\cdot\aleph_0$（$B$ 無限）．$\R$ は可算でないので $B$ は無限かつ $|B|=|\R|$．

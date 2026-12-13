@@ -3,19 +3,24 @@
 \subsection{環とイデアル}
 
 \begin{definition}[環・イデアル]\label{def:07-ring}
-\index{かん@環}\index{たい@体}\index{いである@（両側）イデアル}\index{じょうよかん@剰余環}%
-\textbf{環} $R$ は加法について可換群で，結合的な乗法と乗法単位元 $1$ をもち分配法則 $a(b+c)=ab+ac$, $(a+b)c=ac+bc$ を満たすもの．可換環で $1\ne0$ であり，$0$ 以外の元が乗法逆元をもつものが\textbf{体}．加法部分群 $I\subset R$ が
+\index{かん@環}\index{かかんかん@可換環}\index{たい@体}\index{いである@（両側）イデアル}\index{じょうよかん@剰余環}%
+\textbf{環} $R$ は加法について可換群で，結合的な乗法と乗法単位元 $1$ をもち分配法則 $a(b+c)=ab+ac$, $(a+b)c=ac+bc$ を満たすもの．乗法が可換（$ab=ba$）な環を\textbf{可換環}といい（ch00 定義~\ref{def:00-ring-field}），可換環で $1\ne0$ であり，$0$ 以外の元が乗法逆元をもつものが\textbf{体}．加法群 $(R,+)$ の部分群 $I\subset R$ が
 \[
 a\in R,\ x\in I\ \Longrightarrow\ ax\in I,\ xa\in I
 \]
 を満たすとき\textbf{（両側）イデアル}といい，このとき $R/I$ は $(a+I)(b+I)=ab+I$ で環になる（\textbf{剰余環}）．
 \end{definition}
 
+\begin{definition}[整域・単項イデアル・既約多項式]
+\index{せいいき@整域}\index{たんこういである@単項イデアル}\index{たんこういであるせいいき@単項イデアル整域}\index{きやくたこうしき@既約多項式}%
+$1\ne0$ かつ零因子をもたない（$ab=0\Rightarrow a=0$ または $b=0$）可換環を\textbf{整域}という．可換環 $R$ の元 $a_1,\dots,a_k$ が生成する（それらを含む最小の）イデアル $a_1R+\dots+a_kR$ を $(a_1,\dots,a_k)$ と書き，とくに $1$ 元で生成されるイデアル $(a)=aR$ を\textbf{単項イデアル}という．すべてのイデアルが単項イデアルである整域を\textbf{単項イデアル整域}という．また，体 $\K$ 上の多項式 $m\in\K[x]$（$\deg m\ge1$）が $m=gh$（$g,h\in\K[x]$）と分解されるならば必ず $\deg g=0$ または $\deg h=0$（定数）となるとき，$m$ を\textbf{既約}（\textbf{既約多項式}）という．
+\end{definition}
+
 \begin{proposition}[体上の多項式環]\label{prop:07-pid}
-体 $\K$ 上の多項式環 $\K[x]$ の任意のイデアル $I\ne0$ は，ただ一つのモニック多項式 $m$ により $I=m\K[x]$ と書ける（\textbf{単項イデアル整域}）．$m$ が既約ならば $\K[x]/(m)$ は体である．
+体 $\K$ 上の多項式環 $\K[x]$ の任意のイデアル $I\ne0$ は，ただ一つのモニック多項式 $m$ により $I=m\K[x]$ と書ける（単項イデアル整域）．$m$ が既約ならば $\K[x]/(m)$ は体である．
 \end{proposition}
 \begin{proof}
-$I$ の $0$ でない元で次数最小のモニックなものを $m$ とする．$f\in I$ を $f=qm+r$, $\deg r<\deg m$ と割る（ch02 \S\ref{sec:02-4}）と $r=f-qm\in I$ なので $r=0$．一意性は二つの $m$ が互いに割り切ることから．$m$ 既約で $f\notin(m)$ ならば $(f,m)=(d)$ で $d\mid m$, $d\notin(m)$ から $d$ は定数，$1=af+bm$ となり $a$ が $f$ の逆元．
+$\K[x]$ は最高次係数の積が $0$ でないことから整域である．$I$ の $0$ でない元で次数最小のモニックなものを $m$ とする．$f\in I$ を $f=qm+r$, $\deg r<\deg m$ と割る（ch02 命題~\ref{prop:02-polynomial}(1)）と $r=f-qm\in I$ なので $r=0$．一意性は二つの $m$ が互いに割り切ることから．$m$ が既約（$\deg m\ge1$ なので $1\notin(m)$，よって $\K[x]/(m)$ において $1\ne0$）で $f\notin(m)$ ならば $(f,m)=(d)$ で $d\mid m$, $d\notin(m)$ から $d$ は定数，$1=af+bm$ となり $a+(m)$ が $f+(m)$ の逆元．
 \end{proof}
 
 \begin{example}
@@ -25,21 +30,22 @@ $\R[x]/(x^2+1)\cong\C$（$x\mapsto\ii$）．行列 $A$ の最小多項式は $\{
 \subsection{加群と代数}
 
 \begin{definition}[加群・代数・表現]
-\index{ひだりあーるかぐん@左 $R$ 加群}\index{けーだいすう@（結合的）$\K$-代数}\index{ひょうげん@表現}\index{ぶぶんひょうげん@部分表現}\index{きやく@既約}\index{らくさようそ@絡作用素}%
+\index{ひだりあーるかぐん@左 $R$ 加群}\index{けーだいすう@（結合的）$\K$-代数}\index{だいすうじゅんどうけい@代数準同型}\index{ひょうげん@表現}\index{ぶぶんひょうげん@部分表現}\index{きやく@既約}\index{らくさようそ@絡作用素}\index{ひょうげんのどうけい@表現の同型}\index{ゆにたりーひょうげん@ユニタリー表現}\index{じめいひょうげん@自明表現}%
 \textbf{左 $R$ 加群}は可換群 $M$ と作用 $R\times M\to M$ の組で
 \[
 a(m+m')=am+am',\quad(a+b)m=am+bm,\quad(ab)m=a(bm),\quad1m=m
 \]
 を満たすもの．体上の加群は線形空間である．
-\textbf{（結合的）$\K$-代数}は $\K$-線形空間 $A$ で，双線形で結合的な積と単位元をもつもの．代数の\textbf{表現}とは代数準同型 $\rho\colon A\to\End(V)$ をいい，群の表現とは群準同型 $\rho\colon G\to\GL(V)$ をいう．$\rho$ で不変な部分空間を\textbf{部分表現}といい，$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を\textbf{既約}という．表現の間の\textbf{絡作用素}（intertwiner）とは
+\textbf{（結合的）$\K$-代数}は $\K$-線形空間 $A$ で，双線形写像（各変数について線形な写像）$A\times A\to A$ による結合的な積と単位元 $1_A$ をもつもの．二つの $\K$-代数 $A,B$ の間の線形写像 $\phi\colon A\to B$ で $\phi(ab)=\phi(a)\phi(b)$ かつ $\phi(1_A)=1_B$ を満たすものを\textbf{代数準同型}という．代数の\textbf{表現}とは代数準同型 $\rho\colon A\to\End(V)$ をいい，群の表現とは群準同型 $\rho\colon G\to\GL(V)$ をいう（ここで $\GL(V)$ は $V$ 上の可逆な線形作用素全体のなす群）．$\rho$ で不変な部分空間を\textbf{部分表現}といい，$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を\textbf{既約}という．表現の間の\textbf{絡作用素}（intertwiner）とは
 \[
 T\rho_1(a)=\rho_2(a)T\qquad(\forall a)
 \]
-を満たす線形写像 $T$ をいう．
+を満たす線形写像 $T$ をいい（群表現でも同様に $T\rho_1(g)=\rho_2(g)T$），全単射な絡作用素を\textbf{表現の同型}という．内積空間 $V$ 上の群表現 $\rho$ で，各 $\rho(g)$ がユニタリ作用素（ch02 定義~\ref{def:02-operator-types}）であるものを\textbf{ユニタリー表現}という．また，すべての $g\in G$ に $\id_V$ を対応させる表現（特に $V=\C$ の 1 次元表現）を\textbf{自明表現}という．
 \end{definition}
 
 \begin{example}
-(1) $\End(V)$, $M_n(\K)$．(2) 群代数 $\K[G]$（$G$ の元を基底とし積を $G$ の積で延長）：$G$ の表現と $\K[G]$ の表現は一対一に対応する．(3) 四元数斜体 $\mathbb H=\{a+b\mathrm i+c\mathrm j+d\mathrm k\}$（$\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1$）は非可換な $\R$-代数で，ノルム $1$ の元（単位四元数）$\{q\in\mathbb H\st q\bar q=1\}$ のなす乗法群は $\SU(2)$ に同型である（ch22）．
+\index{ぐんだいすう@群代数}\index{しげんすうしゃたい@四元数斜体}%
+(1) $\End(V)$, $M_n(\K)$．(2) \textbf{群代数} $\K[G]$（$G$ の元の形式的な有限一次結合 $\sum_{g\in G}c_g g$ の空間に積 $(\sum a_g g)(\sum b_h h)=\sum_{g,h}a_g b_h(gh)$ を入れた $\K$-代数）：$G$ の表現と $\K[G]$ の表現は一対一に対応する．(3) \textbf{四元数斜体} $\mathbb H=\{a+b\mathrm i+c\mathrm j+d\mathrm k\st a,b,c,d\in\R\}$（$\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1$，したがって $\mathrm{ij}=-\mathrm{ji}=\mathrm k$ 等）は非可換な $\R$-代数である．共役 $\bar q\defeq a-b\mathrm i-c\mathrm j-d\mathrm k$ と\textbf{ノルム} $|q|\defeq\sqrt{a^2+b^2+c^2+d^2}$ について $q\bar q=|q|^2$ であり（演習~\ref{ex:07-s2-quaternion}），ノルム $1$ の元（単位四元数）$\{q\in\mathbb H\st q\bar q=1\}$ のなす乗法群は $\SU(2)$ に同型である（後の ch22）．
 \end{example}
 
 \begin{theorem}[Schur の補題]\label{thm:07-schur}(1) 既約表現の間の絡作用素は $0$ または同型である．
