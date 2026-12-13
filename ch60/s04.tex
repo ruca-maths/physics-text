@@ -19,15 +19,108 @@ $(\mathcal T\phi)(E,\omega)\defeq2^{-1/2}E^{1/4}\hat\phi(\sqrt E\,\omega)$（$E>
 \index{さんらんしんぷく@散乱振幅}\index{びぶんだんめんせき@微分断面積}%
 $S(E)-\mathbf 1$ が積分核をもち
 \[
-\bigl((S(E)-\mathbf 1)u\bigr)(\omega)=\frac{\ii\sqrt E}{2\pi}\int_{S^2}f(E;\omega,\omega')u(\omega')\dd\omega'
+\bigl((S(E)-\mathbf 1)u\bigr)(\omega)=\frac{\ii\sqrt E}{2\pi}\int_{S^2}f(E;\omega,\omega')u(\omega')\,\dd\omega'
 \]
-と書けるとき，$f(E;\omega,\omega')$ を\textbf{散乱振幅}，$\frac{\dd\sigma}{\dd\Omega}(E;\omega\leftarrow\omega')\defeq|f(E;\omega,\omega')|^2$ を\textbf{微分断面積}という．
+と書けるとき，$f(E;\omega,\omega')$ を\textbf{散乱振幅}，$\frac{\dd\sigma}{\dd\Omega}(E;\omega\leftarrow\omega')\defeq\abs{f(E;\omega,\omega')}^2$ を\textbf{微分断面積}，および $\sigma_{\mathrm{tot}}(E;\omega')\defeq\int_{S^2}\frac{\dd\sigma}{\dd\Omega}(E;\omega\leftarrow\omega')\,\dd\omega$ を\textbf{全断面積}という（単位 $\hbar=1$，$2m=1$，$k\defeq\sqrt E$；規格化定数 $\frac{\ii\sqrt E}{2\pi}$ は入射平面波 $e^{\ii\sqrt E\omega'\cdot x}$ に対する定常散乱解 $\psi(x)\sim e^{\ii\sqrt E\omega'\cdot x}+f(E;\hat x,\omega')\frac{e^{\ii\sqrt E|x|}}{|x|}$ と一致するよう選んである）．
 \end{definition}
 
-\begin{remark}[【発見的】Born 近似と光学定理]
-定義~\ref{def:60-cross-section} の規格化は，入射平面波 $e^{\ii\sqrt E\omega'\cdot x}$ に対する定常解の遠方での振る舞い
+\begin{proposition}[光学定理]\label{prop:60-optical-theorem}
+\index{こうがくていり@光学定理}%
+エネルギー $E>0$ で S 行列 $S(E)$ がユニタリ（系は漸近完全）であり，散乱振幅 $f(E;\omega,\omega')$ が $S^2\times S^2$ 上連続な積分核を定めるとき，任意の入射方向 $\omega'\in S^2$ に対して（$k=\sqrt E$）
 \[
-\psi(x)\sim e^{\ii\sqrt E\omega'\cdot x}+f(E;\hat x,\omega')\frac{e^{\ii\sqrt E|x|}}{|x|}\qquad(|x|\to\infty)
+\sigma_{\mathrm{tot}}(E;\omega')=\frac{4\pi}{k}\operatorname{Im}f(E;\omega',\omega')
 \]
-と一致するように選んだものである．$V$ について 1 次の近似（\textbf{Born 近似}）では $f(E;\omega,\omega')\approx-\frac1{4\pi}\int e^{-\ii\sqrt E(\omega-\omega')\cdot x}V(x)\dd x$（$\hbar=1$, $2m=1$）．$S(E)$ のユニタリ性から，前方散乱振幅の虚部と全断面積の関係 $\operatorname{Im}f(E;\omega,\omega)=\frac{\sqrt E}{4\pi}\sigma_{\mathrm{tot}}(E)$（\textbf{光学定理}）が従う．これらの関係の厳密な導出には，定常散乱理論（レゾルベントの境界値，極限吸収原理）が必要である（\RLabel{引用}\cite{Q01}）．
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$T_{\mathrm{on}}(E)\defeq S(E)-\mathbf 1$ とおくと，随伴作用素 $T_{\mathrm{on}}(E)^*$ の積分核は $-\frac{\ii k}{2\pi}\overline{f(E;\omega',\omega)}$ である．ユニタリ性 $S(E)^*S(E)=\mathbf 1$ を展開すれば
+\[
+T_{\mathrm{on}}(E)+T_{\mathrm{on}}(E)^*+T_{\mathrm{on}}(E)^*T_{\mathrm{on}}(E)=0
+\]
+となる．連続核の等式として $(\omega,\omega')$ 成分をとると
+\[
+\frac{\ii k}{2\pi}\Bigl(f(E;\omega,\omega')-\overline{f(E;\omega',\omega)}\Bigr)+\frac{k^2}{4\pi^2}\int_{S^2}\overline{f(E;\omega'',\omega)}f(E;\omega'',\omega')\,\dd\omega''=0
+\]
+を得る．特に前方散乱 $\omega=\omega'$ とおけば $\frac{\ii k}{2\pi}\cdot 2\ii\operatorname{Im}f(E;\omega',\omega')+\frac{k^2}{4\pi^2}\int_{S^2}\abs{f(E;\omega'',\omega')}^2\,\dd\omega''=0$ となり，$\sigma_{\mathrm{tot}}(E;\omega')=\frac{4\pi}{k}\operatorname{Im}f(E;\omega',\omega')$ が従う．
+\end{proof}
+
+\begin{proposition}[第 1 Born 近似と Yukawa・Rutherford 散乱公式]\label{prop:60-born-rutherford}
+\index{Bornきんじ@Born 近似}\index{Yukawaぽてんしゃる@Yukawa ポテンシャル}\index{Rutherfordさんらん@Rutherford 散乱}%
+$V\in L^1(\R^3)\cap L^2(\R^3)$ が実数値短距離ポテンシャルであるとし，結合定数 $\lambda\in\R$ をもつ Hamiltonian $H_\lambda=-\Delta+\lambda V$ の散乱作用素を $S(\lambda)$ とする（$\hbar=1$，$2m=1$）．
+\begin{enumerate}
+\item $1$ 次の摂動（\textbf{第 1 Born 近似}）におけるオンシェル散乱振幅 $f_{\mathrm B}(E;\omega,\omega')$ は運動量移行 $q\defeq\sqrt E(\omega-\omega')$ の Fourier 変換で与えられる：
+\[
+f_{\mathrm B}(E;\omega,\omega')=-\frac{\lambda}{4\pi}\int_{\R^3}e^{-\ii q\cdot x}V(x)\,\dd x.
+\]
+\item 特に Yukawa ポテンシャル $\lambda V_\mu(x)=\frac{g e^{-\mu\abs{x}}}{\abs{x}}$（$\mu>0$）に対して $\cos\theta\defeq\omega\cdot\omega'$ とおくと，$\abs{q}=2\sqrt E\sin(\theta/2)$ より
+\[
+f_{\mathrm B}(E;\theta)=-\frac{g}{4E\sin^2(\theta/2)+\mu^2},\qquad \frac{\dd\sigma}{\dd\Omega}_{\mathrm B}=\frac{g^2}{\bigl(4E\sin^2(\theta/2)+\mu^2\bigr)^2}.
+\]
+物理単位（$g=\frac{2mZ_1Z_2e^2}{4\pi\varepsilon_0\hbar^2}$，$E\mapsto\frac{2mE_{\mathrm{kin}}}{\hbar^2}$）に戻して遮蔽極限 $\mu\to 0^+$ をとると，\textbf{Rutherford の散乱公式}
+\[
+\frac{\dd\sigma}{\dd\Omega}_{\mathrm R}=\left(\frac{Z_1Z_2e^2}{16\pi\varepsilon_0 E_{\mathrm{kin}}}\right)^2\frac{1}{\sin^4(\theta/2)}
+\]
+が得られる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Cook の恒等式 $\Omega_+(\lambda)-\Omega_-(\lambda)=\ii\lambda\int_{-\infty}^\infty e^{\ii tH_\lambda}Ve^{-\ii tH_0}\dd t$ と等長性 $\Omega_+(\lambda)^*\Omega_+(\lambda)=\mathbf 1$，絡み合い関係 $\Omega_+(\lambda)^*e^{\ii tH_\lambda}=e^{\ii tH_0}\Omega_+(\lambda)^*$ より
+\[
+S(\lambda)-\mathbf 1=\Omega_+(\lambda)^*\bigl(\Omega_-(\lambda)-\Omega_+(\lambda)\bigr)=-\ii\lambda\int_{-\infty}^\infty e^{\ii tH_0}\Omega_+(\lambda)^*V e^{-\ii tH_0}\,\dd t.
+\]
+$\hat\phi,\hat\psi\in C_c^\infty(\R^3\setminus\{0\})$ をとると，自由伝播の分散評価 $\norm{e^{-\ii tH_0}\phi}_{L^\infty}=O(\abs{t}^{-3/2})$（ch58 定理~\ref{thm:58-free-kernel}）と $V\in L^1(\R^3)$ から $\abs{\langle e^{-\ii tH_0}\psi,Ve^{-\ii tH_0}\phi\rangle}=O(\abs{t}^{-3})\in L^1(\R)$ であり，弱極限 $\lambda\to 0$（Lippmann--Schwinger 型の Born 展開の 1 次項；\RLabel{引用}\cite{Q01}）において
+\[
+\left.\frac{\dd}{\dd\lambda}\right|_{\lambda=0}\langle\psi,S(\lambda)\phi\rangle
+=-\ii\int_{-\infty}^\infty \langle e^{-\ii tH_0}\psi,Ve^{-\ii tH_0}\phi\rangle\,\dd t
+\]
+が絶対収束する．ch13 のユニタリ Fourier 変換の規約 $\hat\phi(\eta)=(2\pi)^{-3/2}\int e^{-\ii\eta\cdot x}\phi(x)\dd x$ および $H_0=|\xi|^2$ によるスペクトル表示 $\mathcal T$（命題~\ref{prop:60-spectral-rep}）を用いると，$\xi=\sqrt E\,\omega$，$\eta=\sqrt{E'}\,\omega'$（$\dd\xi=\frac12 E^{1/2}\dd E\,\dd\omega$）に対して
+\[
+\langle e^{-\ii tH_0}\psi,Ve^{-\ii tH_0}\phi\rangle
+=\int_0^\infty\!\!\int_0^\infty\!\!\iint_{S^2\times S^2}e^{\ii t(E-E')}\overline{(\mathcal T\psi)(E,\omega)}\,\frac{(EE')^{1/4}}{2(2\pi)^3}\left(\int_{\R^3}e^{-\ii(\sqrt E\omega-\sqrt{E'}\omega')\cdot x}V(x)\,\dd x\right)(\mathcal T\phi)(E',\omega')\,\dd\omega\,\dd\omega'\,\dd E\,\dd E'.
+\]
+$t$ についての積分は $E'$ に関する Fourier 逆変換として $2\pi\delta(E-E')$ を与えるため，
+\[
+\left.\frac{\dd}{\dd\lambda}\right|_{\lambda=0}\langle\psi,S(\lambda)\phi\rangle
+=\int_0^\infty\!\!\iint_{S^2\times S^2}\overline{(\mathcal T\psi)(E,\omega)}\left(-\frac{\ii\sqrt E}{8\pi^2}\int_{\R^3}e^{-\ii\sqrt E(\omega-\omega')\cdot x}V(x)\,\dd x\right)(\mathcal T\phi)(E,\omega')\,\dd\omega\,\dd\omega'\,\dd E
+\]
+となる．定義~\ref{def:60-cross-section} の積分核 $\frac{\ii\sqrt E}{2\pi}f(E;\omega,\omega')$ と比較すれば $f_{\mathrm B}(E;\omega,\omega')=-\frac{\lambda}{4\pi}\int_{\R^3}e^{-\ii q\cdot x}V(x)\dd x$ を得る．
+
+(2) 球座標で $q$ を極軸にとれば
+\[
+\int_{\R^3}\frac{e^{-\mu r}}{r}e^{-\ii q\cdot x}\,\dd^3 x
+=2\pi\int_0^\infty\dd r\,r e^{-\mu r}\int_{-1}^1 e^{-\ii\abs{q}ru}\,\dd u
+=\frac{4\pi}{\abs{q}}\int_0^\infty e^{-\mu r}\sin(\abs{q}r)\,\dd r
+=\frac{4\pi}{\abs{q}^2+\mu^2}.
+\]
+$\abs{q}^2=E\abs{\omega-\omega'}^2=2E(1-\cos\theta)=4E\sin^2(\theta/2)$ を代入して (2) が従う．
+\end{proof}
+
+\begin{theorem}[球対称ポテンシャルの部分波展開]\label{thm:60-partial-wave}
+\index{ぶぶんはてんかい@部分波展開}\index{いそうのずれ@位相のずれ}%
+短距離ポテンシャル $V$ が回転対称（$V(x)=V(|x|)$）で $S(E)$ が $L^2(S^2)$ 上ユニタリなとき，次が成り立つ（$k=\sqrt E>0$）：
+\begin{enumerate}
+\item $L^2(S^2)=\widehat{\bigoplus}_{l=0}^\infty\mathcal Y_l$（ch61 定理~\ref{thm:61-spherical}）の各 $l$ 次の球面調和関数空間 $\mathcal Y_l$ 上で $S(E)$ はスカラー作用素として働く．すなわち一意な実位相 $\delta_l(k)\in[0,\pi)$（\textbf{位相のずれ}）が存在して
+\[
+S(E)\big|_{\mathcal Y_l}=e^{2\ii\delta_l(k)}\mathbf 1_{\mathcal Y_l}\qquad(l=0,1,2,\dots).
+\]
+\item $\sum_{l=0}^\infty(2l+1)\sin^2\delta_l(k)<\infty$（たとえば $S(E)-\mathbf 1$ が Hilbert--Schmidt 類）であれば，$L^2$ の意味で（一様収束するときは各点ごとに）部分波展開
+\[
+f(E;\theta)=\frac{1}{k}\sum_{l=0}^\infty(2l+1)e^{\ii\delta_l(k)}\sin\delta_l(k)\,P_l(\cos\theta),\qquad
+\sigma_{\mathrm{tot}}(E)=\frac{4\pi}{k^2}\sum_{l=0}^\infty(2l+1)\sin^2\delta_l(k)
+\]
+が成り立つ（$P_l$ は $l$ 次 Legendre 多項式，$\cos\theta=\omega\cdot\omega'$）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $V$ の回転対称性より $H,H_0$ したがって波動作用素 $\Omega_\pm$ および散乱作用素 $S=\Omega_+^*\Omega_-$ は空間回転群 $\mathrm{SO}(3)$ のユニタリ表現と可換である．スペクトル表示 $\mathcal T$（$|\xi|$ にのみ依存）も回転と可換であるため，$S(E)$ はほとんどすべての $E>0$ で $L^2(S^2)$ 上の $\mathrm{SO}(3)$ 作用と可換である．ch61 定理~\ref{thm:61-spherical} により各 $\mathcal Y_l$ は $\mathrm{SO}(3)$ の互いに非同値な既約表現 $D^l$ を担うため，Schur の補題（ch23 定理~\ref{thm:23-schur}）から $S(E)$ は各 $\mathcal Y_l$ を不変にし，かつその上でスカラー倍 $\lambda_l(E)\mathbf 1_{\mathcal Y_l}$ として作用する．ユニタリ性より $\abs{\lambda_l(E)}=1$ なので $\lambda_l(E)=e^{2\ii\delta_l(k)}$ と書ける．
+
+(2) $\mathcal Y_l$ への直交射影作用素 $\Pi_l$ の積分核を $\{Y_{lm}\}_{m=-l}^l$ を用いて $K_l(\omega,\omega')\defeq\sum_{m=-l}^l Y_{lm}(\omega)\overline{Y_{lm}(\omega')}$ と書く．$\mathcal Y_l$ の回転不変性より $K_l(R\omega,R\omega')=K_l(\omega,\omega')$（$\forall R\in\mathrm{SO}(3)$）であるため，$K_l(\omega,\omega')$ は内積 $\omega\cdot\omega'=\cos\theta$ のみに依存し，$e_3$ を回転軸に固定した帯球面調和関数（$m=0$ 成分）に一致することから $K_l(\omega,\omega')=c_l P_l(\omega\cdot\omega')$ となる．対角成分の積分 $\int_{S^2}K_l(\omega,\omega)\dd\omega=\dim\mathcal Y_l=2l+1$ と $P_l(1)=1$ より $c_l=\frac{2l+1}{4\pi}$ である（加法定理）．よって
+\[
+S(E)-\mathbf 1=\sum_{l=0}^\infty\bigl(e^{2\ii\delta_l(k)}-1\bigr)\Pi_l=\sum_{l=0}^\infty 2\ii e^{\ii\delta_l(k)}\sin\delta_l(k)\,\Pi_l
+\]
+の積分核は $\frac{\ii k}{2\pi}\cdot\frac{1}{k}\sum_{l=0}^\infty(2l+1)e^{\ii\delta_l(k)}\sin\delta_l(k)P_l(\cos\theta)$ となり，定義~\ref{def:60-cross-section} と比較して $f(E;\theta)$ の展開を得る．また $\int_{S^2}\abs{f(E;\theta)}^2\dd\omega$ において直交射影性 $\Pi_l^*\Pi_{l'}=\delta_{ll'}\Pi_l$（すなわち $\sum_l\abs{e^{2\ii\delta_l}-1}^2(2l+1)=\frac{k^2}{4\pi^2}\sigma_{\mathrm{tot}}(E)$）を用いれば $\sigma_{\mathrm{tot}}(E)$ の公式が直ちに従う．前方散乱 $P_l(1)=1$ を用いると命題~\ref{prop:60-optical-theorem}（光学定理）との一致も直接確かめられる．
+\end{proof}
+
+\begin{remark}[Levinson の定理・Breit--Wigner 共鳴と定常散乱理論]
+短距離球対称ポテンシャルについて，低エネルギー極限と高エネルギー極限の位相のずれの差は $l$ 次部分波の束縛状態数 $n_l$ を数える（\textbf{Levinson の定理}\index{Levinsonのていり@Levinson の定理}：$\delta_l(0)-\delta_l(\infty)=\pi n_l$，ただし閾値共鳴がない場合；\RLabel{引用}\cite{Q01}）．また $S_l(E)=e^{2\ii\delta_l}$ が複素エネルギー面の非物理葉上で実軸近傍に極 $E_0-\ii\Gamma/2$（$\Gamma>0$）をもつとき，位相のずれは $\delta_l(E)\approx\delta_{\mathrm{bg}}+\arctan\frac{\Gamma/2}{E_0-E}$ と急変し，部分的断面積は $\frac{4\pi}{k^2}(2l+1)\frac{\Gamma^2/4}{(E-E_0)^2+\Gamma^2/4}$ の鋭い極大（\textbf{Breit--Wigner 共鳴}\index{Breit-Wignerきょうめい@Breit--Wigner 共鳴}）を示す．以上のオンシェル $S(E)$ と定常散乱解の厳密な関係は，レゾルベント $(H-E\mp\ii 0)^{-1}$ の境界値と極限吸収原理を通じて定式化される（\RLabel{引用}\cite{Q01}）．
 \end{remark}
