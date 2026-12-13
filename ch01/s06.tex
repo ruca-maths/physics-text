@@ -198,6 +198,37 @@ $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\math
 (2) $\int_0^\infty\frac{\sin x}x\dd x$ は収束するが絶対収束しない（\S\ref{sec:01-8} の後で，部分積分 $\int_1^c\frac{\sin x}x=\bigl[-\frac{\cos x}x\bigr]_1^c-\int_1^c\frac{\cos x}{x^2}$ による）．
 \end{example}
 
+\begin{proposition}[広義積分の Dirichlet・Abel 判定法]\label{prop:01-improper-dirichlet}
+$f\in C([a,\infty))$，$g\in C^1([a,\infty))$ とする．
+\begin{enumerate}
+\item （\textbf{Dirichlet 判定法}）$F(x)\defeq\int_a^x f(t)\,\dd t$ が $[a,\infty)$ 上で有界であり，$g$ が単調かつ $\lim_{x\to\infty}g(x)=0$ ならば，$\int_a^\infty f(x)g(x)\,\dd x$ は収束する．
+\item （\textbf{Abel 判定法}）$\int_a^\infty f(x)\,\dd x$ が収束し，$g$ が単調かつ有界ならば，$\int_a^\infty f(x)g(x)\,\dd x$ は収束する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $|F(x)|\le M$（$x\ge a$）とする．任意の $a\le c<c'$ に対し部分積分（系~\ref{cor:01-subst}）を用いれば
+\[
+\int_c^{c'}f(x)g(x)\,\dd x=\bigl[F(x)g(x)\bigr]_c^{c'}-\int_c^{c'}F(x)g'(x)\,\dd x
+\]
+である．$g$ は単調かつ $C^1$ 級であるから $g'$ は符号を変えず，$\bigl|\int_c^{c'}F(x)g'(x)\,\dd x\bigr|\le M\int_c^{c'}|g'(x)|\,\dd x=M|g(c')-g(c)|$ となる．よって
+\[
+\Bigl|\int_c^{c'}f(x)g(x)\,\dd x\Bigr|\le M\bigl(|g(c')|+|g(c)|+|g(c')-g(c)|\bigr)\le 2M\bigl(|g(c')|+|g(c)|\bigr).
+\]
+$g(x)\to0$ より $c,c'\to\infty$ で右辺は $0$ に収束するため，Cauchy の判定法（命題~\ref{prop:01-improper}(1)）により $\int_a^\infty fg$ が収束する．
+(2) 単調有界関数 $g$ には極限 $L\defeq\lim_{x\to\infty}g(x)$ が存在し，$F(x)$ は収束することから有界である．よって $g(x)-L$ は単調かつ $0$ へ収束するので (1) により $\int_a^\infty f(g-L)$ が収束し，$\int_a^\infty fg=\int_a^\infty f(g-L)+L\int_a^\infty f$ も収束する．
+\end{proof}
+
+Dirichlet 判定法を用いれば，三角関数の導入（\S\ref{sec:01-8}）の後で $\int_1^\infty\frac{\sin x}{x}\,\dd x$ や Fresnel 積分 $\int_0^\infty\sin(x^2)\,\dd x$（置換 $u=x^2$；演習~\ref{ex:01-s99-fresnel}）の収束性が部分積分の符号評価だけで直ちに従う．
+
+\begin{remark}[Cauchy の主値積分]\label{rem:01-cauchy-pv}
+\index{しゅち@主値}%
+関数 $f$ が区間 $(a,b)$ の内点 $c$ の近くで特異（非有界）であるとき，両側の極限を対称な幅 $\varepsilon>0$ でとった
+\[
+\mathrm{P.V.}\int_a^b f(x)\,\dd x\defeq\lim_{\varepsilon\to+0}\left(\int_a^{c-\varepsilon}f(x)\,\dd x+\int_{c+\varepsilon}^b f(x)\,\dd x\right)
+\]
+が存在すればこれを \textbf{Cauchy の主値}とよぶ（両端が $\pm\infty$ の場合も $\mathrm{P.V.}\int_{-\infty}^\infty f\defeq\lim_{R\to+\infty}\int_{-R}^R f$ と定める）．たとえば $f(x)=1/x$ は $[-1,1]$ 上で通常の広義積分としては $\int_0^1\frac{\dd x}{x}=+\infty$ のため発散するが，奇関数性より $\mathrm{P.V.}\int_{-1}^1\frac{\dd x}{x}=0$ は収束する．ただし主値は対称極限に依存し，非対称な切り方 $\int_{-1}^{-\varepsilon}\frac{\dd x}{x}+\int_{2\varepsilon}^1\frac{\dd x}{x}=-\log 2\ne0$ では値が異なることに注意を要する（ch04 の複素積分，ch13 の超関数 $\mathrm{P.V.}\frac1x$，ch40・ch60 の Green 関数と分散関係で用いる）．
+\end{remark}
+
 \subsection*{\S\ref{sec:01-6} の演習}
 
 \begin{exercise}\label{ex:01-s6-x2}

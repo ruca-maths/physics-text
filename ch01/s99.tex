@@ -80,6 +80,68 @@ $f,g$ が $\R$ 上一様連続ならば $f+g$ は一様連続だが，$fg$ は�
 和は $\varepsilon/2$ 論法．積の反例：$f(x)=g(x)=x$ で $fg=x^2$．
 \end{solution}
 
+\begin{exercise}\label{ex:01-s99-bose-zeta}
+$s>1$ のとき，$\frac{1}{e^x-1}=\sum_{n=1}^N e^{-nx}+\frac{e^{-Nx}}{e^x-1}$（$x>0$）と不等式 $e^x-1\ge x$ を用いて，Bose--Einstein 積分と Riemann の $\zeta$ 関数の関係式
+\[
+\int_0^\infty\frac{x^{s-1}}{e^x-1}\,\dd x=\Gamma(s)\sum_{n=1}^\infty\frac{1}{n^s}
+\]
+を広義 Riemann 積分の範囲で厳密に示せ．
+\end{exercise}
+\begin{solution}
+まず $(0,1]$ では $0<\frac{x^{s-1}}{e^x-1}\le x^{s-2}$（$e^x\ge 1+x$ による），$[1,\infty)$ では $e^x-1\ge\frac12 e^x$ より左辺の広義積分は収束する（$s>1$ なので $\int_0^1 x^{s-2}\dd x=\frac{1}{s-1}<\infty$）．各 $n\ge1$ について $t=nx$ と置換すると $\int_0^\infty x^{s-1}e^{-nx}\,\dd x=n^{-s}\Gamma(s)$ である．ゆえに任意の $N\ge1$ で
+\[
+\int_0^\infty\frac{x^{s-1}}{e^x-1}\,\dd x-\Gamma(s)\sum_{n=1}^N n^{-s}=\int_0^\infty\frac{x^{s-1}e^{-Nx}}{e^x-1}\,\dd x
+\]
+が成り立つ．$e^x-1\ge x$ を用いると右辺は $0$ 以上 $\int_0^\infty x^{s-2}e^{-Nx}\,\dd x=N^{1-s}\Gamma(s-1)$ 以下である（$s>1$ ゆえ $\Gamma(s-1)<\infty$）．$s>1$ より $N\to\infty$ で $N^{1-s}\Gamma(s-1)\to0$ となるため，極限をとって主張の等式を得る．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s99-rel-ke}
+質量 $m>0$，光速 $c>0$，速さ $|v|<c$ の相対論的粒子の運動エネルギー $K(v)\defeq mc^2\bigl((1-v^2/c^2)^{-1/2}-1\bigr)$ に対し，一般二項級数（定理~\ref{thm:01-binomial-series}）および Taylor の定理を用いて $v/c\to0$ における展開
+\[
+K(v)=\frac12 mv^2+\frac38 m\frac{v^4}{c^2}+O\Bigl(\Bigl(\frac{v}{c}\Bigr)^6\Bigr)
+\]
+を剰余項の明示的評価とともに示せ．
+\end{exercise}
+\begin{solution}
+$u\defeq v^2/c^2\in[0,1)$ とおき，$f(u)\defeq(1-u)^{-1/2}$ に $\alpha=-1/2$ の定理~\ref{thm:01-binomial-series} を適用すると $f(u)=1+\frac12 u+\frac38 u^2+\cdots$ が得られる．誤差評価には 3 次の Taylor の定理（定理~\ref{thm:01-taylor}）を $f(u)$ に適用する：$f^{(3)}(u)=\frac{15}{8}(1-u)^{-7/2}$ ゆえ，$0\le u\le\frac12$ のときある $\xi\in(0,u)$ が存在して
+\[
+\Bigl|f(u)-\Bigl(1+\frac12 u+\frac38 u^2\Bigr)\Bigr|=\frac{|f^{(3)}(\xi)|}{6}u^3\le\frac{5}{16}\cdot 2^{7/2}u^3.
+\]
+したがって $|v|\le c/\sqrt2$ において $|K(v)-\frac12 mv^2-\frac38 m\frac{v^4}{c^2}|\le\frac{5\sqrt2}{2}mc^2\bigl(\frac{v}{c}\bigr)^6$ が成り立ち，$O\bigl((v/c)^6\bigr)$ の評価が確立される．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s99-damped-osc}
+減衰振動子の方程式 $x''(t)+2\gamma x'(t)+\omega_0^2 x(t)=0$（$\gamma\ge0$，$\omega_0>0$，$t\in\R$）について，(1) $E(t)\defeq\frac12 x'(t)^2+\frac12\omega_0^2 x(t)^2$ が単調非増加であることを用いて $t\ge0$ 上での初期値問題（$x(0)=x_0,x'(0)=v_0$）の解の一意性を示し，(2) $y(t)\defeq e^{\gamma t}x(t)$ とおくことにより $\gamma<\omega_0$，$\gamma=\omega_0$，$\gamma>\omega_0$ の各場合の $\R$ 全体での一般解とその一意性を導け．
+\end{exercise}
+\begin{solution}
+(1) 線形性より二つの解の差 $u$ も同じ方程式を満たし $u(0)=u'(0)=0$．$E(t)=\frac12 u'(t)^2+\frac12\omega_0^2 u(t)^2$ を微分すると $E'(t)=u'(u''+\omega_0^2 u)=-2\gamma(u')^2\le0$ であるから，任意の $t\ge0$ で $0\le E(t)\le E(0)=0$ となり $u(t)=0$（$t\ge0$）．
+(2) $x(t)=e^{-\gamma t}y(t)$ を代入すると $y''(t)+(\omega_0^2-\gamma^2)y(t)=0$ となる．
+(i) $\gamma<\omega_0$ のとき $\omega\defeq\sqrt{\omega_0^2-\gamma^2}>0$ とおけば $z(s)\defeq y(s/\omega)$ は $z''+z=0$ を満たす．一般解 $y(t)=A\cos\omega t+B\sin\omega t$ が解であることは明らかであり，同じ初期条件を満たす二つの解の差に補題~\ref{lem:01-harmonic-unique} を適用すれば $\R$ 全体で一意（$x(t)=e^{-\gamma t}(A\cos\omega t+B\sin\omega t)$）．
+(ii) $\gamma=\omega_0$ のとき $y''=0$ より $y(t)=A+Bt$，すなわち $x(t)=e^{-\gamma t}(A+Bt)$ が唯一の解．
+(iii) $\gamma>\omega_0$ のとき $\alpha\defeq\sqrt{\gamma^2-\omega_0^2}>0$ とおくと $y''-\alpha^2 y=0$ であり，一意性は $(y'-\alpha y)'+\alpha(y'-\alpha y)=0\Rightarrow(e^{\alpha t}(y'-\alpha y))'=0$ から $y(0)=y'(0)=0\Rightarrow y'-\alpha y\equiv0\Rightarrow(e^{-\alpha t}y)'\equiv0\Rightarrow y\equiv0$ で示され，一般解は $x(t)=e^{-\gamma t}(Ae^{\alpha t}+Be^{-\alpha t})$ である．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s99-fresnel}
+Fresnel 積分 $\int_0^\infty\sin(x^2)\,\dd x$ が収束するが絶対収束しない（条件収束する）ことを示せ．
+\end{exercise}
+\begin{solution}
+$\int_0^1\sin(x^2)\,\dd x$ は通常の定積分である．$[1,\infty)$ については $u=x^2$（$x=\sqrt u$，$\dd x=\frac{\dd u}{2\sqrt u}$）と置換すると $\int_1^R\sin(x^2)\,\dd x=\frac12\int_1^{R^2}\frac{\sin u}{\sqrt u}\,\dd u$ となる．$\bigl|\int_1^c\sin u\,\dd u\bigr|=|\cos 1-\cos c|\le2$ かつ $u^{-1/2}\downarrow 0$（$u\to\infty$）なので，広義積分の Dirichlet 判定法（命題~\ref{prop:01-improper-dirichlet}(1)）により $R\to\infty$ で収束する．一方，各 $k\in\N$ に対し $[\sqrt{k\pi},\sqrt{(k+1)\pi}]$ 上で
+\[
+\int_{\sqrt{k\pi}}^{\sqrt{(k+1)\pi}}|\sin(x^2)|\,\dd x=\frac12\int_{k\pi}^{(k+1)\pi}\frac{|\sin u|}{\sqrt u}\,\dd u\ge\frac{1}{2\sqrt{(k+1)\pi}}\int_{k\pi}^{(k+1)\pi}|\sin u|\,\dd u=\frac{1}{\sqrt{(k+1)\pi}}
+\]
+であり，$\sum_{k=0}^\infty\frac{1}{\sqrt{(k+1)\pi}}=\infty$ ゆえ $\int_0^\infty|\sin(x^2)|\,\dd x=\infty$ である．
+\end{solution}
+
+\begin{exercise}\label{ex:01-s99-pi-irrational}
+（Niven による $\pi$ の無理性の証明）$\pi=a/b$（$a,b\in\Z_{>0}$）と仮定し，各 $n\in\N$ に対し $f_n(x)\defeq\frac{x^n(a-bx)^n}{n!}$ および $F_n(x)\defeq\sum_{k=0}^n(-1)^k f_n^{(2k)}(x)$ とおく．
+(1) $F_n''+F_n=f_n$ および $\int_0^\pi f_n(x)\sin x\,\dd x=F_n(\pi)+F_n(0)$ を示せ．
+(2) すべての $n\in\N$ で $F_n(0),F_n(\pi)\in\Z$ であることを示し，一方 $n\to\infty$ で $\int_0^\pi f_n(x)\sin x\,\dd x\to0$ となることから矛盾を導き，$\pi\notin\Q$ を証明せよ．
+\end{exercise}
+\begin{solution}
+(1) $f_n$ は高々 $2n$ 次の多項式なので $f_n^{(2n+2)}\equiv0$．よって $F_n''+F_n=\sum_{k=0}^n(-1)^k f_n^{(2k+2)}+\sum_{k=0}^n(-1)^k f_n^{(2k)}=f_n(x)+(-1)^n f_n^{(2n+2)}(x)=f_n(x)$．すると $(F_n'\sin x-F_n\cos x)'=(F_n''+F_n)\sin x=f_n(x)\sin x$ となるから，微積分学の基本定理により $\int_0^\pi f_n(x)\sin x\,\dd x=\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi=F_n(\pi)+F_n(0)$（$\sin\pi=\sin0=0$，$\cos\pi=-1$，$\cos0=1$）．
+(2) $x^n(a-bx)^n$ を展開すると $n$ 次以上 $2n$ 次以下の整数係数多項式 $\sum_{m=n}^{2n}c_m x^m$（$c_m\in\Z$）となる．$j<n$ で $f_n^{(j)}(0)=0$，$n\le j\le 2n$ で $f_n^{(j)}(0)=\frac{j!}{n!}c_j\in\Z$（$j\ge n$ より $j!/n!\in\Z$），$j>2n$ で $f_n^{(j)}(0)=0$ ゆえ，すべての $j\in\N$ で $f_n^{(j)}(0)\in\Z$．さらに $a-bx=b(\pi-x)$ より $f_n(\pi-x)=f_n(x)$ が成り立つから，連鎖律により $f_n^{(j)}(\pi-x)=(-1)^j f_n^{(j)}(x)$，よって $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ である．したがって $F_n(0),F_n(\pi)\in\Z$ となり，整数 $F_n(\pi)+F_n(0)=\int_0^\pi f_n(x)\sin x\,\dd x$ を得る．しかし $0<x<\pi$ で $\sin x>0$，$0<x<\pi=a/b$ より $0<f_n(x)\sin x<\frac{(\pi a)^n}{n!}$ であるから，任意の $n$ で $0<\int_0^\pi f_n(x)\sin x\,\dd x<\pi\frac{(\pi a)^n}{n!}$ となる．$\lim_{n\to\infty}\frac{(\pi a)^n}{n!}=0$ より十分大きな $n$ でこの積分は $(0,1)$ に入り，整数であることに矛盾する．ゆえに $\pi\notin\Q$ である．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列，距離空間と縮小写像の原理．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．

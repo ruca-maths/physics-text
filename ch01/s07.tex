@@ -16,6 +16,11 @@ f_n\rightrightarrows f\quad\Longleftrightarrow\quad\lim_{n\to\infty}\norm{f_n-f}
 \]
 \end{definition}
 
+\begin{definition}[広義一様収束]\label{def:01-compact-uniform}
+\index{こうぎいちようしゅうそく@広義一様収束}%
+開区間（より一般に任意の区間）$I\subset\R$ 上の関数列 $(f_n)$ が，任意の有界閉区間 $[a,b]\subset I$ 上で $f$ に一様収束するとき，$f_n$ は $I$ 上で $f$ に\textbf{広義一様収束}する（コンパクト一様収束する）という．関数項級数についても部分和の広義一様収束として同様に定める．
+\end{definition}
+
 \begin{example}\label{ex:01-pointwise-not-uniform}
 (1) $f_n(x)=x^n$ は $[0,1]$ 上で $f(x)=0$（$x<1$），$f(1)=1$ に各点収束するが，一様収束しない：$\norm{f_n-f}_\infty=\sup_{x<1}x^n=1$．連続関数の各点収束極限が不連続になる例である．
 (2) $f_n(x)=n^2x(1-x^2)^n$ は $[0,1]$ 上で $0$ に各点収束するが，$\int_0^1f_n=\frac{n^2}{2(n+1)}\to\infty$．極限と積分は一般に交換できない．
@@ -79,6 +84,50 @@ $f_n\in C^1([a,b])$ とし，ある $x_0\in[a,b]$ で $(f_n(x_0))$ が収束し�
 定理~\ref{thm:01-diff-limit} は $f_n$ が各点で微分可能（$C^1$ でなくてよい）という仮定でも成り立つが，証明には平均値の定理を用いた別の議論が必要である（演習~\ref{ex:01-s7-diff}）．
 \end{remark}
 
+\begin{theorem}[パラメータを含む定積分の連続性と微分（Leibniz 則）]\label{thm:01-leibniz-integral}
+\index{Leibnizのせきぶんきごうかのびぶんそく@Leibniz の積分記号下の微分則}%
+$f\colon[a,b]\times[c,d]\to\R$ について，次が成り立つ．
+\begin{enumerate}
+\item $f$ が $[a,b]\times[c,d]$ 上で連続（すなわち $(x,t)\to(x_0,t_0)$ で $f(x,t)\to f(x_0,t_0)$）ならば，$f$ は $[a,b]\times[c,d]$ 上で一様連続であり（とくに $t\to t_0$ のとき $f(\cdot,t)\rightrightarrows f(\cdot,t_0)$ on $[a,b]$），関数 $F(t)\defeq\int_a^b f(x,t)\,\dd x$ は $[c,d]$ 上連続である．
+\item 各 $t\in[c,d]$ で $f(\cdot,t)\in\mathcal R([a,b])$ であり，偏導関数 $\partial_t f(x,t)\defeq\frac{\partial}{\partial t}f(x,t)$ が $[a,b]\times[c,d]$ 上存在して連続（または各 $t_0\in[c,d]$ で $t\to t_0\Rightarrow\partial_t f(\cdot,t)\rightrightarrows\partial_t f(\cdot,t_0)$）ならば，$F\in C^1([c,d])$ であり
+\[
+F'(t)=\int_a^b\partial_t f(x,t)\,\dd x\qquad(t\in[c,d]).
+\]
+\item さらに $f\colon[A,B]\times[c,d]\to\R$ が (1),(2) の連続性条件を満たし，$a,b\in C^1([c,d])$ が $[A,B]$ に値をとるとき，$\Phi(t)\defeq\int_{a(t)}^{b(t)}f(x,t)\,\dd x$ は $C^1([c,d])$ に属し
+\[
+\Phi'(t)=f\bigl(b(t),t\bigr)b'(t)-f\bigl(a(t),t\bigr)a'(t)+\int_{a(t)}^{b(t)}\partial_t f(x,t)\,\dd x.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $f$ が一様連続でなければ，$\varepsilon_0>0$ と点列 $(x_n,t_n),(y_n,s_n)\in[a,b]\times[c,d]$ で $|x_n-y_n|+|t_n-s_n|<1/n$ かつ $|f(x_n,t_n)-f(y_n,s_n)|\ge\varepsilon_0$ となるものが存在する．Bolzano--Weierstrass の定理を $x_n$，次いで対応する部分列の $t$ 成分に適用すれば部分列 $(x_{n_k},t_{n_k})\to(x_0,t_0)$（と $(y_{n_k},s_{n_k})\to(x_0,t_0)$）を得るが，$(x_0,t_0)$ での連続性に矛盾する．よって一様連続であり，$\sup_{x\in[a,b]}|f(x,t)-f(x,t_0)|\to0$（$t\to t_0$），$|F(t)-F(t_0)|\le(b-a)\sup_x|f(x,t)-f(x,t_0)|\to0$ より $F$ は連続である．
+
+(2) $t_0\in[c,d]$ と $h\ne0$（$t_0+h\in[c,d]$）に対し，平均値の定理（定理~\ref{thm:01-mvt}）から各 $x\in[a,b]$ で $\frac{f(x,t_0+h)-f(x,t_0)}{h}=\partial_t f(x,\xi(x,h))$ となる $\xi(x,h)$ が $t_0$ と $t_0+h$ の間に存在する．(1) より任意の $\varepsilon>0$ に対し $\delta>0$ があって $|s-t_0|<\delta\Rightarrow\sup_{x\in[a,b]}|\partial_t f(x,s)-\partial_t f(x,t_0)|<\varepsilon$ となるため，$0<|h|<\delta$ のとき
+\[
+\Bigl|\frac{F(t_0+h)-F(t_0)}{h}-\int_a^b\partial_t f(x,t_0)\,\dd x\Bigr|\le\int_a^b|\partial_t f(x,\xi(x,h))-\partial_t f(x,t_0)|\,\dd x\le(b-a)\varepsilon.
+\]
+よって $F'(t_0)=\int_a^b\partial_t f(x,t_0)\,\dd x$ であり，$F'$ の連続性は (1) を $\partial_t f$ に適用して従う．
+
+(3) $t,t+h\in[c,d]$（$h\ne0$）に対し差商を
+\[
+\frac{\Phi(t+h)-\Phi(t)}{h}=\frac1h\int_{b(t)}^{b(t+h)}f(x,t+h)\,\dd x-\frac1h\int_{a(t)}^{a(t+h)}f(x,t+h)\,\dd x+\int_{a(t)}^{b(t)}\frac{f(x,t+h)-f(x,t)}{h}\,\dd x
+\]
+と分解する．積分の平均値の定理（定理~\ref{thm:01-int-mvt}）より第 1 項は $f(c_h,t+h)\frac{b(t+h)-b(t)}{h}$（$c_h$ は $b(t)$ と $b(t+h)$ の間）と書け，$h\to0$ で $c_h\to b(t)$ と $f$ の連続性から $f(b(t),t)b'(t)$ に収束する．第 2 項も同様に $-f(a(t),t)a'(t)$，第 3 項は (2) の証明と同じ評価（領域は $[A,B]$）から $\int_{a(t)}^{b(t)}\partial_t f(x,t)\,\dd x$ に収束する．
+\end{proof}
+
+\begin{theorem}[広義積分の一様収束と Weierstrass の M 判定法（積分版）]\label{thm:01-improper-unif}
+区間 $I\subset\R$ と $f\colon[a,\infty)\times I\to\R$ について，各 $(R,t)\in(a,\infty)\times I$ で $f(\cdot,t)\in\mathcal R([a,R])$ とし，$F_R(t)\defeq\int_a^R f(x,t)\,\dd x$ とおく．
+\begin{enumerate}
+\item （積分版 Weierstrass の M 判定法）非負関数 $g\colon[a,\infty)\to[0,\infty)$ が存在して $\sup_{t\in I}|f(x,t)|\le g(x)$（$\forall x\ge a$）かつ $\int_a^\infty g(x)\,\dd x<\infty$ ならば，$F(t)\defeq\int_a^\infty f(x,t)\,\dd x$ はすべての $t\in I$ で収束し，$R\to\infty$ で $F_R\rightrightarrows F$（$I$ 上の一様収束：$\sup_{t\in I}|F(t)-F_R(t)|\to0$）が成り立つ．とくに $f$ が $[a,\infty)\times I$ 上で連続ならば，$F$ も $I$ 上で連続である．
+\item $f$ および $\partial_t f$ が $[a,\infty)\times I$ 上で連続で，$F(t)=\int_a^\infty f(x,t)\,\dd x$ が各点収束し，さらに $|\partial_t f(x,t)|\le h(x)$（$\forall (x,t)\in[a,\infty)\times I$）かつ $\int_a^\infty h(x)\,\dd x<\infty$ ならば，$F\in C^1(I)$ であり $F'(t)=\int_a^\infty\partial_t f(x,t)\,\dd x$ が成り立つ．
+\end{enumerate}
+（左端が特異な広義積分 $\int_a^b f(x,t)\,\dd x$ についても $\int_{a+\varepsilon}^b$ をとることで全く同様の結果が成り立つ．）
+\end{theorem}
+\begin{proof}
+(1) 任意の $a<R<R'$ に対し $|F_{R'}(t)-F_R(t)|\le\int_R^{R'}g(x)\,\dd x$ ゆえ Cauchy の判定法により各 $t\in I$ で極限 $F(t)$ が存在し，$|F(t)-F_R(t)|\le\int_R^\infty g(x)\,\dd x\to0$（$R\to\infty$，$t$ に一様）を得る．$f$ が連続ならば任意の有界閉区間 $J\subset I$ 上で定理~\ref{thm:01-leibniz-integral}(1) より $F_n\in C(J)$（$n\in\N, n>a$）であり，一様収束極限（定理~\ref{thm:01-unif-limit}）により $F$ は $J$ 上連続，したがって $I$ 上連続である．
+(2) 任意の有界閉区間 $[c,d]\subset I$ 上で $F_n'(t)=\int_a^n\partial_t f(x,t)\,\dd x$（定理~\ref{thm:01-leibniz-integral}(2)）であり，(1) を $\partial_t f$ に適用すると $F_n'$ は $\int_a^\infty\partial_t f(x,t)\,\dd x$ に一様収束する．各点収束 $F_n(t)\to F(t)$ と定理~\ref{thm:01-diff-limit} により $F\in C^1([c,d])$ かつ $F'(t)=\int_a^\infty\partial_t f(x,t)\,\dd x$ を得る．
+\end{proof}
+
 \subsection{関数項級数}
 
 \begin{definition}
@@ -133,6 +182,13 @@ f^{(n)}(x)=\sum_{k=n}^\infty\frac{k!}{(k-n)!}a_k(x-x_0)^{k-n},\qquad a_n=\frac{f
 \end{proof}
 
 $f$ が $x_0$ の近傍で $C^\infty$ 級のとき，$\sum_{k=0}^\infty\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ を $f$ の $x_0$ における\textbf{Taylor 級数}\index{Taylorきゅうすう@Taylor 級数}という（この級数が $f(x)$ に収束するとは限らない：演習~\ref{ex:01-flat}）．
+
+\begin{definition}[実解析関数（$C^\omega$ 級）]\label{def:01-real-analytic}
+\index{じつかいせきてき@実解析的}%
+開区間 $I\subset\R$ 上の関数 $f\colon I\to\R$ が任意の点 $x_0\in I$ の近傍 $(x_0-\delta,x_0+\delta)\subset I$ において収束する冪級数 $f(x)=\sum_{k=0}^\infty a_k(x-x_0)^k$ で表されるとき，$f$ は $I$ 上で\textbf{実解析的}（または $C^\omega$ 級）であるといい，その全体を $C^\omega(I)$ と書く．
+\end{definition}
+
+定理~\ref{thm:01-power-series}(2)(3) によれば，収束半径 $R>0$ をもつ冪級数は開区間 $(x_0-R,x_0+R)$ 上で\emph{広義一様収束}して $C^\infty$ 級関数を定め，さらに $(x_0-R,x_0+R)$ の各点 $x_1$ の近傍でも再展開できるため $C^\omega$ 級に属する．しかし逆に，演習~\ref{ex:01-flat} の $e^{-1/x^2}$ が示すとおり，$C^\omega(I)\subsetneq C^\infty(I)$ である．
 
 \begin{theorem}[Abel の極限定理]\label{thm:01-abel-limit}
 $\sum_ka_k$ が収束すれば，冪級数 $f(x)=\sum_ka_kx^k$ は $[0,1]$ 上で一様収束し，

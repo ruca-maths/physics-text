@@ -44,6 +44,10 @@ $F\subset X$ が閉集合 $\Leftrightarrow$ $F$ の点列が $X$ の点 $x$ に�
 (6) 任意の集合に $d(x,y)=1$（$x\ne y$），$0$（$x=y$）は完備な距離（\textbf{離散距離}）である．
 \end{example}
 
+\begin{example}[無限次元での有界閉集合の非コンパクト性]\label{ex:01-inf-dim-ball}
+完備距離空間 $\bigl(C([0,1]),\norm{\cdot}_\infty\bigr)$ の閉単位球 $B=\{f\in C([0,1])\st\norm{f}_\infty\le1\}$ は有界閉集合であるが，Bolzano--Weierstrass の定理（定理~\ref{thm:01-bw}）と異なり，収束部分列をもたない点列を含む．たとえば $f_n(x)\defeq x^n$ は各点収束先が不連続であるため（定理~\ref{thm:01-unif-limit} により）どの部分列も一様収束しない．また区間 $[2^{-n-1},2^{-n}]$ 上に高さ $1$ の三角山をもつ連続関数 $g_n$（区間外で $0$）は互いに台が重ならないため $m\ne n\Rightarrow\norm{g_m-g_n}_\infty=1$ となり，Cauchy 部分列すらもたない（ch05, ch09 参照）．
+\end{example}
+
 \begin{definition}[連続写像]
 \index{れんぞく@連続}\index{Lipschitzれんぞく@Lipschitz 連続}%
 距離空間の間の写像 $f\colon(X,d)\to(Y,\rho)$ が $x\in X$ で\textbf{連続}であるとは
@@ -54,6 +58,14 @@ $F\subset X$ が閉集合 $\Leftrightarrow$ $F$ の点列が $X$ の点 $x$ に�
 \end{definition}
 
 命題~\ref{prop:01-seq-cont}(1) と同じ証明により，$f$ が $x$ で連続 $\Leftrightarrow$ $x_n\to x$ ならば $f(x_n)\to f(x)$．
+
+\begin{theorem}[距離空間の完備化]\label{thm:01-completion}
+\index{かんびか@完備化}%
+任意の距離空間 $(X,d)$ に対し，完備距離空間 $(\widehat X,\hat d)$ と等長写像 $\iota\colon X\to\widehat X$（$\hat d(\iota(x),\iota(y))=d(x,y)$）であって，$\iota(X)$ が $\widehat X$ で稠密（任意の $\xi\in\widehat X$ に $\iota(x_n)\to\xi$ となる点列 $x_n\in X$ が存在）となるもの（\textbf{完備化}）が存在する．また完備化は等長全単射を除いて一意である．
+\end{theorem}
+\begin{proof}
+$X=\emptyset$ なら $\widehat X=\emptyset$ とする．$X\ne\emptyset$ とし，$X$ の Cauchy 列全体の集合 $\mathcal C$ 上に $(x_n)\sim(y_n)\defiff\lim_{n\to\infty}d(x_n,y_n)=0$ と定める．不等式 $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ から実数列 $(d(x_n,y_n))$ は常に Cauchy 列で収束し，$\sim$ は同値関係であり，商集合 $\widehat X\defeq\mathcal C/{\sim}$ 上に $\hat d([(x_n)],[(y_n)])\defeq\lim_{n\to\infty}d(x_n,y_n)$ が well-defined に定まって距離空間となる．$\iota(x)\defeq[(x,x,\dots)]$ は等長単射であり，任意の $\xi=[(x_n)]\in\widehat X$ と $\varepsilon>0$ に対し $m,n\ge N\Rightarrow d(x_m,x_n)<\varepsilon$ をとれば $\hat d(\iota(x_N),\xi)=\lim_{m\to\infty}d(x_N,x_m)\le\varepsilon$ ゆえ $\iota(x_n)\to\xi$（$\iota(X)$ の稠密性）．$(\widehat X,\hat d)$ の完備性：$(\xi_k)$ を $\widehat X$ の Cauchy 列とし，稠密性により各 $k\ge1$ で $\hat d(\iota(y_k),\xi_k)<1/k$ となる $y_k\in X$ をとれば，$d(y_j,y_k)=\hat d(\iota(y_j),\iota(y_k))\le 1/j+\hat d(\xi_j,\xi_k)+1/k\to0$ より $(y_k)\in\mathcal C$ であり，$\eta\defeq[(y_k)]\in\widehat X$ について $\hat d(\xi_k,\eta)\le\hat d(\xi_k,\iota(y_k))+\hat d(\iota(y_k),\eta)\to0$ となる．一意性：別な完備化 $(\widehat X',\hat d')$ と $\iota'$ があれば，$\Phi([(x_n)])\defeq\lim_{n\to\infty}\iota'(x_n)$ が well-defined な全単射等長写像 $\widehat X\to\widehat X'$（$\Phi\circ\iota=\iota'$）を与える．
+\end{proof}
 
 \subsection{縮小写像の原理}
 
@@ -84,6 +96,22 @@ $q^n\to0$ なので $(x_n)$ は Cauchy 列で，完備性により $x_n\to x^*$�
 仮定は外せない：(i) $q<1$ の一様性：$T(x)=x+1/x$ は $[1,\infty)$ 上で $|Tx-Ty|<|x-y|$ を満たすが不動点をもたない；(ii) 完備性：$T(x)=x/2$ は $(0,1]$ 上の縮小写像だが不動点をもたない．
 \end{remark}
 
+\begin{corollary}[反復縮小写像とパラメータ連続依存性]\label{cor:01-contraction-ext}
+$(X,d)$ を空でない完備距離空間とする．
+\begin{enumerate}
+\item （反復縮小版）写像 $T\colon X\to X$ に対し，ある整数 $m\ge1$ が存在して反復 $T^m$ が縮小写像ならば，$T$ 自身にただ一つの不動点 $x^*$ が存在し，任意の $x_0\in X$ について $T^n x_0\to x^*$（$n\to\infty$）が成り立つ．
+\item （パラメータ連続依存性）距離空間 $(\Lambda,\rho)$ で添字づけられた写像族 $T_\lambda\colon X\to X$（$\lambda\in\Lambda$）が一様な縮小定数 $q\in[0,1)$ をもち（$\forall\lambda\in\Lambda\,\forall x,y\in X,\ d(T_\lambda x,T_\lambda y)\le q\,d(x,y)$），各 $x\in X$ に対し $\lambda\mapsto T_\lambda x$ が連続（resp.\ 定数 $M$ で Lipschitz 連続）ならば，各 $T_\lambda$ の唯一の不動点 $x^*(\lambda)$ について $\lambda\mapsto x^*(\lambda)$ も連続（resp.\ 定数 $M/(1-q)$ で Lipschitz 連続）である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) $T^m$ に定理~\ref{thm:01-contraction} を適用すると $T^m$ の唯一の不動点 $x^*$ が存在する．$T^m(Tx^*)=T(T^m x^*)=Tx^*$ であるから一意性より $Tx^*=x^*$ となる．逆に $Ty^*=y^*$ なら $T^m y^*=y^*$ ゆえ $y^*=x^*$（一意性）．また $n=km+r$（$k\in\N$, $r\in\{0,\dots,m-1\}$）と書けば，各固定した $r$ に対し $(T^m)^k(T^r x_0)\to x^*$（$k\to\infty$）が成り立つ（有限個の $r$ について一斉に近づく）ので $\lim_{n\to\infty}T^n x_0=x^*$．
+(2) 任意の $\lambda,\mu\in\Lambda$ に対し三角不等式から
+\[
+d\bigl(x^*(\lambda),x^*(\mu)\bigr)=d\bigl(T_\lambda x^*(\lambda),T_\mu x^*(\mu)\bigr)\le q\,d\bigl(x^*(\lambda),x^*(\mu)\bigr)+d\bigl(T_\lambda x^*(\mu),T_\mu x^*(\mu)\bigr),
+\]
+したがって $d\bigl(x^*(\lambda),x^*(\mu)\bigr)\le\frac{1}{1-q}d\bigl(T_\lambda x^*(\mu),T_\mu x^*(\mu)\bigr)$ が成り立つ．$\mu$ を固定して $\lambda\to\mu$ とすれば $T_\lambda x^*(\mu)\to T_\mu x^*(\mu)$ より $x^*(\lambda)\to x^*(\mu)$ であり，Lipschitz の場合は右辺が $\frac{M}{1-q}\rho(\lambda,\mu)$ で押さえられる．
+\end{proof}
+
 \begin{corollary}[Newton 法の局所収束]\label{cor:01-newton}
 $f$ が $x^*$ の近傍で $C^2$ 級で，$f(x^*)=0$, $f'(x^*)\ne0$ とする．このとき $r>0$ が存在して，$J=[x^*-r,x^*+r]$ 上で $N(x)\defeq x-\frac{f(x)}{f'(x)}$ は $J$ から $J$ への縮小写像であり，任意の $x_0\in J$ について $x_{n+1}=N(x_n)$ は $x^*$ に収束する．
 \end{corollary}
@@ -92,7 +120,7 @@ $x^*$ の近傍で $f'\ne0$ で $N'(x)=\frac{f(x)f''(x)}{f'(x)^2}$ は連続，$
 \end{proof}
 
 \begin{example}[積分方程式]\label{ex:01-integral-equation}
-$T\colon C([0,1])\to C([0,1])$, $(Tf)(x)=1+\frac12\int_0^xf(t)\,\dd t$ は $\norm{Tf-Tg}_\infty\le\frac12\norm{f-g}_\infty$ を満たす縮小写像であり，ただ一つの不動点をもつ．不動点 $f$ は基本定理により $f'=\frac12f$, $f(0)=1$ を満たし，$(fe^{-x/2})'=0$ から $f(x)=e^{x/2}$．$f_0=1$ から始めた反復 $T^nf_0$ は $e^{x/2}$ の Taylor 多項式 $\sum_{k\le n}\frac{(x/2)^k}{k!}$ である．この方法を一般化したものが常微分方程式の解の存在定理（Picard--Lindelöf，ch11）である．
+$T\colon C([0,1])\to C([0,1])$, $(Tf)(x)=1+\frac12\int_0^xf(t)\,\dd t$ は $\norm{Tf-Tg}_\infty\le\frac12\norm{f-g}_\infty$ を満たす縮小写像であり，ただ一つの不動点をもつ．不動点 $f$ は基本定理により $f'=\frac12f$, $f(0)=1$ を満たし，$(fe^{-x/2})'=0$ から $f(x)=e^{x/2}$．$f_0=1$ から始めた反復 $T^nf_0$ は $e^{x/2}$ の Taylor 多項式 $\sum_{k\le n}\frac{(x/2)^k}{k!}$ である．より一般に任意の定数 $L>0$ をもつ $(T_L f)(x)=1+L\int_0^x f(t)\,\dd t$ に対しては帰納法により $\bigl|(T_L^m f)(x)-(T_L^m g)(x)\bigr|\le\frac{(Lx)^m}{m!}\norm{f-g}_\infty$（$x\in[0,1]$）が成り立つため，$L^m/m!<1$ となる $m$ をとれば系~\ref{cor:01-contraction-ext}(1) により一意解 $e^{Lx}$ が得られる．この方法を一般化したものが常微分方程式の解の存在とパラメータ依存性の定理（Picard--Lindelöf，ch11）である．
 \end{example}
 
 \subsection*{\S\ref{sec:01-9} の演習}

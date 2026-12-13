@@ -31,14 +31,31 @@ $c$ を $D$ の集積点，$L\in\R$ とする．
 \end{definition}
 
 \begin{definition}[Landau の記号]\label{def:01-landau}
-\index{Landauのきごう@Landau の記号}%
+\index{Landauのきごう@Landau の記号}\index{ぜんきんどうち@漸近同値}%
 $c$ を $D$ の集積点とし，$f,g\colon D\to\R$ とする．
 \begin{align*}
 f(x)=o\bigl(g(x)\bigr)\ (x\to c)\quad&\defiff\quad\forall\varepsilon>0\ \exists\delta>0\ \forall x\in D\ \bigl(0<|x-c|<\delta\Rightarrow|f(x)|\le\varepsilon|g(x)|\bigr),\\
 f(x)=O\bigl(g(x)\bigr)\ (x\to c)\quad&\defiff\quad\exists C\ge0\ \exists\delta>0\ \forall x\in D\ \bigl(0<|x-c|<\delta\Rightarrow|f(x)|\le C|g(x)|\bigr).
 \end{align*}
-$x\to+\infty$ の場合と数列（$n\to\infty$）の場合は，「$0<|x-c|<\delta$」を「$x>M$」「$n\ge N$」に替えて同様に定める．$f=h+o(g)$ は $f-h=o(g)$ を意味する（$O$ も同様）．とくに $f=o(1)$ は $f\to0$ と同値である．これらの「$=$」は対称でない略記である．
+さらに $c$ のある穴あき近傍 $\{x\in D\mid 0<|x-c|<\delta_0\}$ 上で $g(x)\ne0$ であり $\lim_{x\to c}\frac{f(x)}{g(x)}=1$ が成り立つとき，$f$ と $g$ は $x\to c$ で\textbf{漸近同値}であるといい，$f(x)\sim g(x)\ (x\to c)$ と書く．$x\to\pm\infty$ の場合と数列（$n\to\infty$）の場合は，「$0<|x-c|<\delta$」をそれぞれ「$x>M$（または $x<-M$）」「$n\ge N$」に替えて同様に定める．$f=h+o(g)$ は $f-h=o(g)$ を意味する（$O$ も同様）．とくに $f=o(1)$ は $f\to0$ と同値であり，$f=O(1)$ は $c$ の十分小さい穴あき近傍で $f$ が有界であることと同値である．これらの「$=$」は対称律を満たさない片方向の略記である．
 \end{definition}
+
+\begin{proposition}[Landau 記法と漸近同値の基本演算則]\label{prop:01-landau-ops}
+集積点 $c$（または $\pm\infty$，あるいは数列の $n\to\infty$）における極限に関して次が成り立つ．
+\begin{enumerate}
+\item $f_1,f_2=O(g)\Rightarrow f_1+f_2=O(g)$，$f_1,f_2=o(g)\Rightarrow f_1+f_2=o(g)$，$a\in\R,\ f=O(g)\Rightarrow af=O(g)$（$o$ も同様），および $f=o(g)\Rightarrow f=O(g)$（これらを略して $O(g)+O(g)=O(g)$，$o(g)+o(g)=o(g)$ 等と書く）．
+\item $f_1=O(g),\ f_2=O(h)\Rightarrow f_1 f_2=O(gh)$，および $f_1=o(g),\ f_2=O(h)\Rightarrow f_1 f_2=o(gh)$．
+\item $c$ の穴あき近傍で $g\ne0$ のとき，$f\sim g\iff f=g\bigl(1+o(1)\bigr)\iff f=g+o(g)$．
+\item （合成）$u(x)\to d$（$x\to c$）であり，十分 $c$ に近い $x\ne c$ で $u(x)\ne d$（$d=\pm\infty$ のときは $u(x)\to\pm\infty$）とするとき，$f(y)=O(g(y))\ (y\to d)\Rightarrow f(u(x))=O(g(u(x)))\ (x\to c)$ が成り立つ（$o$ および $\sim$ も同様）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $0<|x-c|<\delta_k$ で $|f_k(x)|\le C_k|g(x)|$（$k=1,2$）ならば $\delta=\min\{\delta_1,\delta_2\}$ で $|f_1(x)+f_2(x)|\le(C_1+C_2)|g(x)|$．$o(g)$ や定数倍，$o\Rightarrow O$（$\varepsilon=1$ をとる）も同様．
+(2) $f_1=o(g),f_2=O(h)$ のとき $|f_2|\le C|h|$（$C>0$ としてよい）なら，任意の $\varepsilon>0$ に $\varepsilon/C$ をとって $|f_1|\le(\varepsilon/C)|g|$ となる近傍で $|f_1 f_2|\le\varepsilon|gh|$．$O\cdot O$ も同様．
+(3) 穴あき近傍で $g(x)\ne0$ のもとで $\bigl|\frac{f(x)}{g(x)}-1\bigr|\le\varepsilon\iff|f(x)-g(x)|\le\varepsilon|g(x)|$ であるから三者は同値．
+(4) $0<|y-d|<\eta\Rightarrow|f(y)|\le C|g(y)|$ となる $\eta,C$ をとれば，$u(x)\to d$ かつ $u(x)\ne d$ より $0<|x-c|<\delta\Rightarrow 0<|u(x)-d|<\eta$ となる $\delta>0$ があり，$|f(u(x))|\le C|g(u(x))|$ を得る（$o$，$\sim$ も同様）．
+（注意：たとえば $x\to0$ で $x^2=O(x)$ かつ $x=O(x)$ であるが $O(x)=x^2$ とは書けないように，「$=$」はクラスへの帰属を表す非対称な記号である．）
+\end{proof}
 
 条件 $0<|x-c|$ により，$f(c)$ の値（$c\in D$ であっても）は極限に関係しない．また，点 $c\in\R$ の\textbf{近傍}\index{きんぼう@近傍}とは，ある $\delta>0$ について開区間 $(c-\delta,c+\delta)$ を含む $\R$ の部分集合をいう（一般の位相空間における近傍は後の ch05 定義~\ref{def:05-closure} で定義する）．
 
@@ -154,6 +171,32 @@ $f\colon[a,b]\to\R$ が連続ならば，$f$ は有界であり，最大値と�
 \begin{remark}
 定義域が有界閉区間であることは本質的である：$f(x)=1/x$ は $(0,1]$ 上で連続だが有界でなく，$f(x)=x$ は $[0,1)$ 上で最大値をとらない．$[a,b]$ のこの性質は\emph{コンパクト性}として ch05 で一般化される．
 \end{remark}
+
+\begin{theorem}[有界閉区間の Heine--Borel 被覆定理]\label{thm:01-heine-borel}
+\index{Heine-Borelのひふくていり@Heine--Borel の被覆定理}%
+有界閉区間 $[a,b]$（$a\le b$）が開区間の族 $\{I_\alpha\}_{\alpha\in\Lambda}$ で覆われている（$[a,b]\subset\bigcup_{\alpha\in\Lambda}I_\alpha$）ならば，有限個の添字 $\alpha_1,\dots,\alpha_m\in\Lambda$ が存在して $[a,b]\subset\bigcup_{j=1}^m I_{\alpha_j}$ が成り立つ．
+\end{theorem}
+\begin{proof}
+$S\defeq\bigl\{x\in[a,b]\st [a,x]\text{ は }\{I_\alpha\}\text{ の有限個で覆われる}\bigr\}$ とおく．$a\in I_{\alpha_0}$ となる $\alpha_0$ が存在するので $a\in S$，よって $S$ は空でなく $b$ で上に有界である．$c\defeq\sup S\in[a,b]$ とおくと，$c\in I_{\alpha_*}=(u,v)$ となる $\alpha_*\in\Lambda$ がとれる．$u<c$ なので上限の性質（補題~\ref{lem:01-sup}）より $u<x\le c$ となる $x\in S$ が存在する（$c=a$ のときは $x=a$ が $S$ に入り $u<a<v$）．$[a,x]$ を覆う有限個の開区間 $I_{\alpha_1},\dots,I_{\alpha_k}$ に $I_{\alpha_*}$ を付け加えれば，任意の $\delta\in(0,v-c)$ に対し $[a,\min\{c+\delta,b\}]$ が有限個で覆われる．もし $c<b$ ならば $\min\{c+\delta,b\}>c$ が $S$ に属し $c=\sup S$ に反するから $c=b$ である．$a=b$ のときは $a\in S$ より明らか，$a<b$ のときは $u<b$ ゆえ $u<x\le b$ なる $x\in S$ が存在し $I_{\alpha_*}$ を加えることで $b\in S$ を得る．
+\end{proof}
+
+開区間や非有界な閉区間では定理~\ref{thm:01-heine-borel} は成り立たない（反例：$(0,1)\subset\bigcup_{n=2}^\infty(1/n,1)$ および $[0,\infty)\subset\bigcup_{n=1}^\infty(-1,n)$ は有限部分被覆をもたない）．
+
+\begin{definition}[半連続関数]\label{def:01-semicont}
+\index{かはんれんぞく@下半連続}\index{じょうはんれんぞく@上半連続}%
+関数 $f\colon D\to\R$ が点 $c\in D$ で\textbf{下半連続}であるとは，
+\[
+\forall\varepsilon>0\ \ \exists\delta>0\ \ \forall x\in D\ \ \bigl(|x-c|<\delta\ \Rightarrow\ f(x)>f(c)-\varepsilon\bigr)
+\]
+が成り立つことをいう（点列では $x_n\to c\ (x_n\in D)\Rightarrow\liminf_{n\to\infty}f(x_n)\ge f(c)$ と同値）．$D$ の各点で下半連続のとき $f$ は下半連続であるといい（任意の実数 $\alpha$ について $\{x\in D\mid f(x)>\alpha\}$ が $D$ で相対開集合であることと同値），$-f$ が下半連続のとき\textbf{上半連続}であるという．
+\end{definition}
+
+\begin{proposition}[下半連続関数の最小値定理]\label{prop:01-lsc-min}
+有界閉区間 $[a,b]$ 上の下半連続関数 $f\colon[a,b]\to\R$ は下に有界であり，最小値をとる（すなわち $\exists x_*\in[a,b]\,\forall x\in[a,b]\,(f(x_*)\le f(x))$）．
+\end{proposition}
+\begin{proof}
+下に有界でないとすると各 $n\ge 1$ について $f(x_n)<-n$ となる $x_n\in[a,b]$ が存在し，Bolzano--Weierstrass の定理（定理~\ref{thm:01-bw}）により収束部分列 $x_{n_k}\to c\in[a,b]$ がとれる．$c$ における下半連続性を $\varepsilon=1$ に適用すると，十分大きな $k$ で $f(x_{n_k})>f(c)-1$ となるが，これは $f(x_{n_k})<-n_k\to-\infty$ に反する．ゆえに $m\defeq\inf_{x\in[a,b]}f(x)\in\R$ が存在し，各 $n\ge 1$ について $f(y_n)<m+1/n$ なる $y_n\in[a,b]$ をとって収束部分列 $y_{n_k}\to x_*\in[a,b]$ を選べば，任意の $\varepsilon>0$ に対し十分大きな $k$ で $f(x_*)-\varepsilon<f(y_{n_k})<m+1/n_k$ が成り立つ．よって $f(x_*)\le m+\varepsilon$ であり，$\varepsilon>0$ の任意性から $f(x_*)=m$ である．（上半連続関数は同様に最大値をとる；ch33 の変分法の直接法や ch46 の熱力学ポテンシャル最小化で重要となる．）
+\end{proof}
 
 \subsection{一様連続性}
 

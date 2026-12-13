@@ -34,6 +34,22 @@
 
 (4) により $e^x\defeq\exp(x)$（$x\in\R$）と書くことが正当化される．$e^x$ は有理数での値 $e^r$ の連続な延長であり，有理数の稠密性と連続性によってそのような延長はただ一つである．
 
+\begin{proposition}[$C^\infty$ 級バンプ関数と滑らかなカットオフ関数の構成]\label{prop:01-bump}
+\index{ばんぷかんすう@バンプ関数}\index{かっとおふかんすう@カットオフ関数}%
+\begin{enumerate}
+\item $\eta(x)\defeq e^{-1/x}$（$x>0$），$\eta(x)\defeq 0$（$x\le0$）とおくと，$\eta\in C^\infty(\R)$ であり，すべての $k\in\N$ で $\eta^{(k)}(0)=0$ である．
+\item $\psi(x)\defeq\eta(1-x^2)$ は $C^\infty(\R)$ に属し，$\psi(x)>0\iff |x|<1$ を満たす（有界閉区間 $[-1,1]$ に台をもつ非負の\textbf{バンプ関数}）．
+\item 任意の実数 $a<b$ に対し，$\chi(x)\defeq\dfrac{\eta(x-a)}{\eta(x-a)+\eta(b-x)}$ は $C^\infty(\R)$ に属し，$x\le a$ で $\chi(x)=0$，$x\ge b$ で $\chi(x)=1$，$a<x<b$ で $0<\chi(x)<1$ かつ $\chi'(x)>0$ を満たす（滑らかな\textbf{カットオフ関数}）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $x>0$ で $e^{1/x}>\frac{(1/x)^{m+1}}{(m+1)!}$（定義~\ref{def:01-exp}，すべての $m\in\N$）より $0<x^{-m}e^{-1/x}<(m+1)!\,x\to0$（$x\to+0$）である．$x>0$ では帰納法により $\eta^{(k)}(x)=P_k(1/x)e^{-1/x}$（$P_k$ は多項式）と書けるため $\lim_{x\to+0}\eta^{(k)}(x)=0$ であり，$x<0$ では恒等的に $0$ である．$\eta^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から，ある $k$ で $\eta^{(k)}(0)=0$ ならば $\lim_{h\to+0}\frac{\eta^{(k)}(h)-\eta^{(k)}(0)}{h}=\lim_{h\to+0}h^{-1}P_k(1/h)e^{-1/h}=0$ かつ左極限も $0$ ゆえ $\eta^{(k+1)}(0)=0$．よって $\eta\in C^\infty(\R)$．
+(2) $1-x^2$ と $\eta$ の合成ゆえ $\psi\in C^\infty(\R)$ であり，$1-x^2>0\iff|x|<1$ から直ちに従う．
+(3) $a<b$ より任意の $x\in\R$ で $x-a>0$ または $b-x>0$ の少なくとも一方が成り立つため分母 $\eta(x-a)+\eta(b-x)>0$ は常に正であり，$\chi\in C^\infty(\R)$．$x\le a$ で $\eta(x-a)=0$，$x\ge b$ で $\eta(b-x)=0$ となり，$a<x<b$ では両項とも正かつ導関数 $\chi'=\frac{\eta'(x-a)\eta(b-x)+\eta(x-a)\eta'(b-x)}{(\eta(x-a)+\eta(b-x))^2}>0$ である．
+\end{proof}
+
+（注意：命題~\ref{prop:01-bump} のバンプ関数・カットオフ関数は，超関数の試験関数空間 $\mathcal D(\R)$（ch13），多様体上の $1$ の分割（ch18），双曲型偏微分方程式の局所化（ch43）において基礎的な役割を果たす．）
+
 \subsection{対数関数と一般の冪}
 
 \begin{definition}[対数関数]\label{def:01-log}
@@ -89,6 +105,22 @@ $H_n=\sum_{k=1}^n\frac1k$ について，$\gamma\defeq\lim_{n\to\infty}(H_n-\log
 \end{proposition}
 \begin{proof}
 $d_n=H_n-\log n$ とすると $d_n-d_{n+1}=\log(n+1)-\log n-\frac1{n+1}=\int_n^{n+1}\bigl(\frac1t-\frac1{n+1}\bigr)\dd t>0$ で，$d_n=\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t+\frac1n>0$．単調減少で下に有界なので収束．$d_1=1$, $d_2=\frac32-\log2<1$ と $d_n\ge\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t\ge\int_1^2(1-\frac1t)\dd t=1-\log2>0$ から $0<\gamma<1$．
+\end{proof}
+
+\begin{theorem}[一般二項級数（Newton の二項定理）]\label{thm:01-binomial-series}
+\index{いっぱんにこうきゅうすう@一般二項級数}%
+任意の実数 $\alpha\in\R$ と $|x|<1$ に対して
+\[
+(1+x)^\alpha=\sum_{k=0}^\infty\binom{\alpha}{k}x^k,\qquad\binom{\alpha}{k}\defeq\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}\quad\Bigl(\binom{\alpha}{0}\defeq1\Bigr)
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+$c_k\defeq\binom{\alpha}{k}$ とおき，右辺の冪級数を $g(x)\defeq\sum_{k=0}^\infty c_k x^k$ とおく．$\alpha\in\N$ のときは $k>\alpha$ で $c_k=0$ となり有限和の通常の二項定理に一致する．$\alpha\notin\N$ のときはすべての $k\in\N$ で $c_k\ne0$ であり，$x\ne0$ に対し $|c_{k+1}x^{k+1}/(c_k x^k)|=\frac{|k-\alpha|}{k+1}|x|\to|x|$ となるから，比判定法（定理~\ref{thm:01-ratio-root}）より収束半径は $R=1$ である．$|x|<1$ において項別微分（定理~\ref{thm:01-power-series}(3)）により $g$ は $C^\infty$ 級で，$(k+1)c_{k+1}+k c_k=(\alpha-k)c_k+kc_k=\alpha c_k$ を用いると
+\[
+(1+x)g'(x)=\sum_{k=0}^\infty(k+1)c_{k+1}x^k+\sum_{k=1}^\infty k c_k x^k=\sum_{k=0}^\infty\alpha c_k x^k=\alpha g(x).
+\]
+よって $h(x)\defeq(1+x)^{-\alpha}g(x)$ を微分すると $h'(x)=(1+x)^{-\alpha-1}\bigl((1+x)g'(x)-\alpha g(x)\bigr)=0$（$|x|<1$），かつ $h(0)=1$ であるから $h\equiv1$ すなわち $g(x)=(1+x)^\alpha$ を得る（この展開は相対論的運動エネルギーの低速展開や単振り子の周期展開，演習~\ref{ex:01-pendulum}・演習~\ref{ex:01-s99-rel-ke} の根拠である）．
 \end{proof}
 
 \subsection{三角関数}
@@ -156,6 +188,33 @@ $\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（導関数 $\cos>0$ �
 \index{そうきょくせんかんすう@双曲線関数}%
 $\sinh x\defeq\frac{e^x-e^{-x}}2$，$\cosh x\defeq\frac{e^x+e^{-x}}2$，$\tanh x\defeq\frac{\sinh x}{\cosh x}$．$\cosh^2x-\sinh^2x=1$, $\sinh'=\cosh$, $\cosh'=\sinh$ が成り立つ．これらは特殊相対論の速度の合成（ラピディティ，ch39）に現れる．
 \end{definition}
+
+\subsection{複素指数関数と Euler の公式}
+
+ch00 で構成した複素数体 $\C$ 上の複素数列 $z_n=x_n+\ii y_n$（$x_n,y_n\in\R$）に対しても，実部と虚部がそれぞれ $x,y$ に収束することと $|z_n-(x+\ii y)|\to0$ は同値であり（$|x_n-x|,|y_n-y|\le|z_n-z|\le|x_n-x|+|y_n-y|$），絶対収束級数（$\sum_{k=0}^\infty|z_k|<\infty$）の収束および絶対収束級数どうしの Cauchy 積（定理~\ref{thm:01-cauchy-product}）は実部・虚部に分けることで実数の場合と全く同様に成り立つ．
+
+\begin{theorem}[複素指数関数と Euler の公式]\label{thm:01-euler-formula}
+\index{ふくそしすうかんすう@複素指数関数}\index{Eulerのこうしき@Euler の公式}\index{きょくけいしき@極形式}%
+任意の $z\in\C$ に対し，\textbf{複素指数関数}を $\exp(z)\defeq e^z\defeq\sum_{k=0}^\infty\frac{z^k}{k!}$ で定める（$|z|^k/k!$ に対する比判定法によりすべての $z\in\C$ で絶対収束する）．このとき次が成り立つ．
+\begin{enumerate}
+\item （指数法則）任意の $z,w\in\C$ に対し $\exp(z+w)=\exp(z)\exp(w)$．とくに $e^{a+\ii x}=e^a e^{\ii x}$（$a,x\in\R$）．
+\item （\textbf{Euler の公式}）任意の実数 $x\in\R$ に対し
+\[
+e^{\ii x}=\cos x+\ii\sin x,\qquad |e^{\ii x}|=1,\qquad e^{\ii\pi}+1=0.
+\]
+また $\omega\in\R$ に対し $\frac{\dd}{\dd x}e^{\ii\omega x}\defeq(\cos\omega x)'+\ii(\sin\omega x)'=\ii\omega e^{\ii\omega x}$ が成り立つ．
+\item （\textbf{極形式}）任意の $z\in\C\setminus\{0\}$ は $z=|z|e^{\ii\theta}$（$\theta\in[0,2\pi)$）とただ一通りに表される．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 定理~\ref{thm:01-exp}(2) と同じく，絶対収束級数の Cauchy 積と二項展開を $\C$ で計算すれば $\exp(z)\exp(w)=\exp(z+w)$ が直ちに得られる．
+(2) 級数 $\sum_{k=0}^\infty\frac{(\ii x)^k}{k!}$ は絶対収束するため，偶数項と奇数項に並べ替えてよい（定理~\ref{thm:01-abs-rearr} を実部・虚部に適用）．$\ii^{2m}=(-1)^m$，$\ii^{2m+1}=(-1)^m\ii$ を代入すれば
+\[
+e^{\ii x}=\sum_{m=0}^\infty\frac{(-1)^m x^{2m}}{(2m)!}+\ii\sum_{m=0}^\infty\frac{(-1)^m x^{2m+1}}{(2m+1)!}=\cos x+\ii\sin x
+\]
+を得る．$|e^{\ii x}|^2=\cos^2 x+\sin^2 x=1$（定理~\ref{thm:01-trig}(3)），$\cos\pi=-1$・$\sin\pi=0$ より $e^{\ii\pi}=-1$ であり，成分ごとの微分から $(\cos\omega x)'+\ii(\sin\omega x)'=-\omega\sin\omega x+\ii\omega\cos\omega x=\ii\omega(\cos\omega x+\ii\sin\omega x)=\ii\omega e^{\ii\omega x}$ を得る．
+(3) $z=a+b\ii\ne0$（$a,b\in\R$）とおくと $(a/|z|)^2+(b/|z|)^2=1$ であるから，演習~\ref{ex:01-arc}（定理~\ref{thm:01-trig}(5)(6)）により $\cos\theta=a/|z|$ かつ $\sin\theta=b/|z|$ を満たす $\theta\in[0,2\pi)$ がただ一つ存在する．(2) により $z=|z|(\cos\theta+\ii\sin\theta)=|z|e^{\ii\theta}$ である．
+\end{proof}
 
 \subsection*{\S\ref{sec:01-8} の演習}
 
