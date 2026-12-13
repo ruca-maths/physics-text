@@ -32,14 +32,19 @@ z=|z|(\cos\theta+\ii\sin\theta)\qquad(\theta\in\R)
 \[
 z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qquad(k=0,1,\dots,n-1).
 \]
-特に 1 の $n$ 乗根は $\zeta^k$（$\zeta=\cos\frac{2\pi}n+\ii\sin\frac{2\pi}n$, $k=0,\dots,n-1$）で，$m\in\Z$ について $\sum_{k=0}^{n-1}\zeta^{km}=n$（$n\mid m$），$0$（$n\nmid m$）．
+特に 1 の $n$ 乗根は $\zeta^k$（$\zeta=\cos\frac{2\pi}n+\ii\sin\frac{2\pi}n$, $k=0,\dots,n-1$）で，$m\in\Z$ について $\sum_{k=0}^{n-1}\zeta^{km}=n$（$n\mid m$），$0$（$n\nmid m$）である（ここで整数 $n,m$ について $n\mid m$ は $m$ が $n$ で割り切れること，$n\nmid m$ は割り切れないことを表す）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) 加法定理（ch01 定理~\ref{thm:01-trig}）．(2) $z_k^n=w$ は (1) から．$z_k$ は相異なる（偏角 $\frac{\theta+2\pi k}n$ は長さ $2\pi$ の半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属し，差が $2\pi\Z$ に属さない）．$z^n-w$ の根は高々 $n$ 個（ch02 補題~\ref{lem:02-roots}）．最後の和は等比級数．
+(1) 加法定理（ch01 定理~\ref{thm:01-trig}）．(2) $z_k^n=w$ は (1) から．$z_k$ は相異なる（偏角 $\frac{\theta+2\pi k}n$ は長さ $2\pi$ の半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属し，差が $2\pi\Z$ に属さない）．$z^n-w$ の根は高々 $n$ 個（ch02 補題~\ref{lem:02-roots}）．最後の和は $n\mid m$ のとき $\zeta^m=1$ より $n$，$n\nmid m$ のとき $\zeta^m\ne1$ より有限等比和 $\frac{1-\zeta^{mn}}{1-\zeta^m}=0$．
 \end{proof}
 
 \subsection{複素数列と級数}
+
+\begin{definition}[複素数列と複素級数]
+\index{ふくそすうれつ@複素数列}\index{ふくそきゅうすう@複素級数}\index{ぜったいしゅうそく@絶対収束}\index{こーしーせき@Cauchy 積}%
+複素数列 $(z_n)$ に対する極限 $z_n\to z$（$|z_n-z|\to0$）と Cauchy 列は $\C=\R^2$ の距離空間としての定義（ch01 定義~\ref{def:01-metric-conv}，ch03 定義~\ref{def:03-continuity}）による．複素級数 $\sum_{k=0}^\infty z_k$ の部分和 $s_n=\sum_{k=0}^n z_k$ が $s\in\C$ に収束するとき $\sum_{k=0}^\infty z_k=s$ と書き，級数は\textbf{収束する}という．$\sum_{k=0}^\infty|z_k|<\infty$ のとき級数は\textbf{絶対収束する}という．二つの複素級数 $\sum_{j=0}^\infty z_j$, $\sum_{k=0}^\infty w_k$ に対し，$c_n\defeq\sum_{j=0}^n z_jw_{n-j}$ による級数 $\sum_{n=0}^\infty c_n$ をその \textbf{Cauchy 積}という（実数級数については ch01 \S\ref{sec:01-3} 参照）．
+\end{definition}
 
 \begin{proposition}[複素数列の収束]\label{prop:04-complex-seq}
 複素数列 $z_n$ について
@@ -51,7 +56,7 @@ z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qq
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)(2)(3) 実部・虚部に分けて ch01 の結果（定理~\ref{thm:01-completeness}）を適用する．(4) ch01 定理~\ref{thm:01-abs-rearr}, \ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．
+(1)(2)(3) 実部・虚部に分けて ch01 の結果（定理~\ref{thm:01-completeness}）を適用する．(4) ch01 定理~\ref{thm:01-abs-rearr}, \ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．また比判定法・根判定法（ch01 定理~\ref{thm:01-ratio-root}）も絶対値 $|z_n|$ に対して適用でき（$\limsup|z_n|^{1/n}>1$ 等では $z_n\not\to0$ ゆえ発散），複素二重級数の和の順序交換（ch01 定理~\ref{thm:01-double-series}）も実部・虚部に分けて同様に成り立つ．
 \end{proof}
 
 \begin{definition}[複素関数の極限と連続性]
@@ -100,15 +105,17 @@ T(z)=\frac{az+b}{cz+d}
 を $\hat\C$ の写像として（$c\ne0$ のとき $T(-d/c)=\infty$, $T(\infty)=a/c$；$c=0$ のとき $T(\infty)=\infty$ と約束して）定め，\textbf{一次分数変換}（Möbius 変換）という．
 \end{definition}
 
+可逆な複素数の乗法群を $\C^\times\defeq\C\setminus\{0\}$，行列式 $1$ の $2\times2$ 複素行列の全体を $\SL(2,\C)\defeq\{A\in\GL(2,\C)\st\det A=1\}$ と書く（$\GL(2,\C)$ は ch02 命題~\ref{prop:02-neumann}；一般の群・正規部分群・商群・同型 $\cong$ の定義は後の ch07 \S\ref{sec:07-1} 参照）．
+
 \begin{proposition}[一次分数変換の群]\label{prop:04-mobius-group}
 行列 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\GL(2,\C)$ の定める一次分数変換を $T_A$ と書くと
 \[
 T_A\circ T_B=T_{AB},\qquad T_A=\id\ \Leftrightarrow\ A\in\C^\times I .
 \]
-したがって一次分数変換は $\hat\C$ の全単射で，合成について群 $\GL(2,\C)/\C^\times\cong\SL(2,\C)/\{\pm I\}$ をなす．
+したがって一次分数変換は $\hat\C$ の全単射（逆写像は $T_{A^{-1}}$）であり，合成について群 $\GL(2,\C)/\C^\times\cong\SL(2,\C)/\{\pm I\}$ をなす（$\C^\times$ はスカラー行列 $\C^\times I$ と同一視する；$T_A=T_B\Leftrightarrow B^{-1}A\in\C^\times I$ であり，スカラー倍して行列式 $1$ の代表元をとると $\pm I$ 倍を除いて一意に定まる）．
 \end{proposition}
 \begin{proof}
-$T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ ならば $cz^2+(d-a)z-b=0$ が全 $z$ で成り立ち $b=c=0$, $a=d$．
+$T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ ならば $cz^2+(d-a)z-b=0$ が全 $z$ で成り立ち $b=c=0$, $a=d$．また任意の $A\in\GL(2,\C)$ に対し $\lambda^2=\det A$ となる $\lambda\in\C^\times$ をとれば（ch02 補題~\ref{lem:02-roots}）$\lambda^{-1}A\in\SL(2,\C)$ かつ $T_{\lambda^{-1}A}=T_A$ であり，$\pm I$ 以外のスカラー倍は行列式を変える．
 \end{proof}
 
 \begin{proposition}[円円対応]\label{prop:04-circles}
@@ -119,7 +126,7 @@ $T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ な�
 \[
 \alpha|z|^2+\beta z+\bar\beta\bar z+\gamma=0\qquad(\alpha,\gamma\in\R,\ |\beta|^2>\alpha\gamma)
 \]
-の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c\ne0$ のとき $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動・回転拡大 $z\mapsto\lambda z$・反転 $z\mapsto1/z$ の合成である．前二者が方程式の形を保つことは明らか．$w=1/z$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．
+の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c=0$ のときは $T(z)=\frac adz+\frac bd$，$c\ne0$ のときは $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動 $z\mapsto z+b_0$（$b_0\in\C$）・回転拡大 $z\mapsto\lambda z$（$\lambda\in\C^\times$）・反転 $z\mapsto1/z$ の合成である．前二者が方程式の形を保つことは明らか．$w=1/z$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．
 \end{proof}
 
 \begin{proposition}[3 点の像と複比]\label{prop:04-cross-ratio}
