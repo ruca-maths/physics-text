@@ -5,12 +5,12 @@
 \subsection{Darboux 和と Riemann 積分の定義}
 
 \begin{definition}[分割と Darboux 和]\label{def:01-riemann}
-\index{ぶんかつ@分割}\index{はば@幅}\index{かだるぶーわ@下 Darboux 和}\index{じょうだるぶーわ@上 Darboux 和}\index{かせきぶん@下積分}\index{じょうせきぶん@上積分}\index{りーまんせきぶんかのう@Riemann 積分可能}%
-有限集合 $P=\{x_0,x_1,\dots,x_n\}$ で $a=x_0<x_1<\dots<x_n=b$ を満たすものを $[a,b]$ の\textbf{分割}といい，$\Delta x_i=x_i-x_{i-1}$，$|P|=\max_i\Delta x_i$（分割の\textbf{幅}）とする．
+\index{ぶんかつ@分割}\index{ないぶぶんてん@内部分点}\index{はば@幅}\index{しんぷく@振幅}\index{かだるぶーわ@下 Darboux 和}\index{じょうだるぶーわ@上 Darboux 和}\index{かせきぶん@下積分}\index{じょうせきぶん@上積分}\index{りーまんせきぶんかのう@Riemann 積分可能}%
+有限集合 $P=\{x_0,x_1,\dots,x_n\}$ で $a=x_0<x_1<\dots<x_n=b$ を満たすものを $[a,b]$ の\textbf{分割}といい，$\Delta x_i=x_i-x_{i-1}$，$|P|=\max_i\Delta x_i$（分割の\textbf{幅}）とする．$x_0,\dots,x_n$ を分割の\textbf{分点}，端点 $a,b$ 以外の $x_1,\dots,x_{n-1}$ を\textbf{内部分点}という．
 \[
 m_i\defeq\inf_{[x_{i-1},x_i]}f,\qquad M_i\defeq\sup_{[x_{i-1},x_i]}f
 \]
-とおき，\textbf{下 Darboux 和}と\textbf{上 Darboux 和}を
+とおき（$M_i-m_i$ を $[x_{i-1},x_i]$ 上の $f$ の\textbf{振幅}という），\textbf{下 Darboux 和}と\textbf{上 Darboux 和}を
 \[
 L(f,P)\defeq\sum_{i=1}^nm_i\Delta x_i,\qquad U(f,P)\defeq\sum_{i=1}^nM_i\Delta x_i
 \]
@@ -113,7 +113,7 @@ $a>b$ のとき $\int_a^bf\defeq-\int_b^af$，$\int_a^af\defeq0$ と定めると
 (3) $P$ に $c$ を加えた細分を考えると $U-L$ は二つの区間の和に分かれる．
 (4) $\sup_J|f|-\inf_J|f|\le\sup_Jf-\inf_Jf$（$\bigl||x|-|y|\bigr|\le|x-y|$）で可積分．$-|f|\le f\le|f|$ と (2)．
 (5) 後半：$\phi$ が連続である閉区間 $J\supset f([a,b])$ と $[\inf f,\sup f]$ の共通部分 $[c,d]$ は $f([a,b])$ を含む有界閉区間で，$\phi$ は $[c,d]$ 上で一様連続かつ有界（$|\phi|\le K$）である．$\varepsilon>0$ に対し $|s-t|<\delta\Rightarrow|\phi(s)-\phi(t)|<\varepsilon$（$\delta<\varepsilon$）．$U(f,P)-L(f,P)<\delta^2$ となる $P$ をとる．$M_i-m_i<\delta$ の小区間では $\phi\circ f$ の振幅 $\le\varepsilon$，そうでない小区間の長さの和は $\sum\Delta x_i\le\delta^2/\delta=\delta$．よって $U(\phi\circ f,P)-L(\phi\circ f,P)\le\varepsilon(b-a)+2K\delta$．前半は $fg=\frac14((f+g)^2-(f-g)^2)$ と $\phi(t)=t^2$．
-(6) 任意の $t\in\R$ について $0\le\int(f+tg)^2=\int f^2+2t\int fg+t^2\int g^2$．判別式．
+(6) 任意の $t\in\R$ について $0\le\int(f+tg)^2=\int f^2+2t\int fg+t^2\int g^2$．2 次式の判別式による．
 \end{proof}
 
 \begin{theorem}[積分の平均値の定理]\label{thm:01-int-mvt}
@@ -173,12 +173,12 @@ $n=0$ は基本定理．$n-1$ の場合の剰余項 $\frac1{(n-1)!}\int_a^x(x-t)
 \subsection{広義積分}
 
 \begin{definition}[広義積分]\label{def:01-improper}
-\index{こうぎせきぶんがしゅうそくする@広義積分が収束する}\index{ぜったいしゅうそくする@絶対収束する}%
+\index{こうぎせきぶんがしゅうそくする@広義積分が収束する}\index{とくい@特異（広義積分の）}\index{ぜったいしゅうそくする@絶対収束する}%
 $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\mathcal R([a,c])$ を満たすとき，
 \[
 \int_a^bf\defeq\lim_{c\to b-0}\int_a^cf
 \]
-が存在すれば\textbf{広義積分が収束する}という．左端が特異な場合，両端が特異な場合（途中の点で分けて両方が収束するとき）も同様に定める．$\int_a^b|f|$ が収束するとき\textbf{絶対収束する}という．
+が存在すれば\textbf{広義積分が収束する}という．左端 $a\ge-\infty$ で $f$ が定義されないか非有界な場合（左端が\textbf{特異}な場合），両端が特異な場合（途中の点で分けて両方が収束するとき）も同様に定める．$\int_a^b|f|$ が収束するとき\textbf{絶対収束する}という．
 \end{definition}
 
 \begin{proposition}[広義積分の判定法]\label{prop:01-improper}
@@ -215,7 +215,7 @@ $f(c)>0$ ならば連続性から $c$ を含む長さ $\ell>0$ の区間で $f>f
 \end{solution}
 
 \begin{exercise}\label{ex:01-s6-riemann-lemma}
-$f\in C^1([a,b])$ について $\lim_{\lambda\to\infty}\int_a^bf(x)\sin(\lambda x)\,\dd x=0$ を部分積分で示せ（Riemann--Lebesgue の補題の特別な場合）．
+$f\in C^1([a,b])$ について $\lim_{\lambda\to\infty}\int_a^bf(x)\sin(\lambda x)\,\dd x=0$ を部分積分で示せ（Riemann--Lebesgue の補題の特別な場合；三角関数の性質は後の \S\ref{sec:01-8} による）．
 \end{exercise}
 \begin{solution}
 $\int f\sin\lambda x=\bigl[-f\frac{\cos\lambda x}\lambda\bigr]_a^b+\frac1\lambda\int f'\cos\lambda x$ で，各項は $O(1/\lambda)$．

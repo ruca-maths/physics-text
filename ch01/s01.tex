@@ -56,16 +56,21 @@ $t\in F$ が $S$ の\textbf{下限}（最大下界）であるとは，
 \end{enumerate}
 \end{definition}
 
-\begin{definition}[完備順序体と実数]\label{def:01-real}
-\index{かんび@完備}\index{じょうげんこうり@上限公理}\index{じっすうたい@実数体}\index{じっすう@実数}%
+\begin{definition}[上限公理と実数]\label{def:01-real}
+\index{かんび@完備}\index{じょうげんこうり@上限公理}\index{じっすう@実数}%
 順序体 $F$ が\textbf{完備}（\textbf{上限公理}を満たす）であるとは
 \[
 \forall S\subset F\quad\Bigl(S\ne\emptyset\ \wedge\ S\text{ は上に有界}\ \Longrightarrow\ \sup S\text{ が }F\text{ に存在する}\Bigr)
 \]
-が成り立つことをいう．完備順序体は順序を保つ体同型を除いてただ一つ存在する（ch00 定理~\ref{thm:00-existR}, \ref{thm:00-uniqueR}）．これを\textbf{実数体} $\R$ と呼び，その元を\textbf{実数}という．
+が成り立つことをいう（ch00 定義~\ref{def:00-complete-ordered-field}）．本節以降では，ch00（\S\ref{sec:00-5}，定理~\ref{thm:00-existR}, \ref{thm:00-uniqueR}）で存在と一意性を示した実数体 $\R$ を固定し，その元を\textbf{実数}という．
 \end{definition}
 
 $\R$ は標数 $0$ の体（ch00 定義~\ref{def:00-ring-field}；ch00 命題~\ref{prop:00-Q} の証明で見たとおり，順序体の標数は $0$ である）であるから，$n\mapsto n\cdot1$ によって $\N\subset\Z\subset\Q\subset\R$ と見なす．以下本章では $\R$ だけを扱う．
+
+\begin{definition}[整数乗・総積・階乗・二項係数]
+\index{しぜんすうじょう@自然数乗}\index{せいすうじょう@整数乗}\index{かいじょう@階乗}\index{にこうけいすう@二項係数}%
+$x\in\R$ の\textbf{自然数乗}を $x^0\defeq1$，$x^{n+1}\defeq x^nx$（$n\in\N$）と帰納的に定め（ch00 定理~\ref{thm:00-recursion}），$x\ne0$, $p\in\Z_{<0}$ について\textbf{整数乗}を $x^p\defeq(x^{-1})^{-p}$ と定める．数列 $(a_k)$ に対し $\sum_{k=m}^na_k$，$\prod_{k=m}^na_k$ はそれぞれ和と積を表し，$m>n$ のときは空和 $0$，空積 $1$ と約束する．$n\in\N$ の\textbf{階乗}を $n!\defeq\prod_{k=1}^nk$（特に $0!\defeq1$），$0\le k\le n$ に対する\textbf{二項係数}を $\binom nk\defeq\frac{n!}{k!(n-k)!}$ と定める．
+\end{definition}
 
 \begin{proposition}[下限の存在]\label{prop:01-inf}
 $S\subset\R$ が空でなく下に有界ならば $\inf S$ が存在し，
@@ -128,7 +133,7 @@ s=\sup S\quad\Longleftrightarrow\quad\text{(i)}\ \forall x\in S\ (x\le s)\quad\w
 \end{proof}
 
 \begin{example}\label{ex:01-sup-examples}
-(1) $S=\{1-\frac1n\st n\in\N_{\ge1}\}$ について $\sup S=1$, $\max S$ は存在せず，$\min S=\inf S=0$．実際 $1-\frac1n<1$ で，$\varepsilon>0$ に対し $n>1/\varepsilon$（Archimedes 性，定理~\ref{thm:01-archimedes-main}）をとれば $1-\frac1n>1-\varepsilon$．
+(1) $S=\{1-\frac1n\st n\in\N_{\ge1}\}$ について $\sup S=1$, $\max S$ は存在せず，$\min S=\inf S=0$．実際 $1-\frac1n<1$ で，$\varepsilon>0$ に対し $n>1/\varepsilon$（Archimedes 性，ch00 補題~\ref{lem:00-archimedes}；本章では後の定理~\ref{thm:01-archimedes-main} で改めて証明する）をとれば $1-\frac1n>1-\varepsilon$．
 (2) $S=\{x\in\Q\st x^2<2\}$ は $\R$ において上限 $\sqrt2$ をもつ（ch00 補題~\ref{lem:00-sqrt}）が，$\Q$ の中には上限をもたない．すなわち $\Q$ は完備でない順序体である（演習~\ref{ex:01-s1-sqrt2-Q}）．
 \end{example}
 
@@ -141,7 +146,7 @@ A+B\defeq\{a+b\st a\in A,\ b\in B\},\qquad cA\defeq\{ca\st a\in A\}\quad(c\in\R)
 \begin{enumerate}
 \item $\sup(A+B)=\sup A+\sup B$．
 \item $c>0\ \Rightarrow\ \sup(cA)=c\sup A$；\quad $c<0$ かつ $A$ が下に有界 $\Rightarrow\ \sup(cA)=c\inf A$．
-\item $A,B\subset[0,\infty)$ ならば $\sup\{ab\st a\in A,\ b\in B\}=\sup A\cdot\sup B$．
+\item $A,B\subset\R_{\ge0}\defeq\{x\in\R\st x\ge0\}$（\S1.1.6 の記号では $[0,\infty)$）ならば $\sup\{ab\st a\in A,\ b\in B\}=\sup A\cdot\sup B$．
 \item $A\subset B\ \Rightarrow\ \sup A\le\sup B$．
 \end{enumerate}
 \end{proposition}
@@ -230,7 +235,7 @@ a^{r+s}=a^ra^s,\qquad(a^r)^s=a^{rs},\qquad(ab)^r=a^rb^r,\qquad\bigl(a>1,\ r<s\ \
 \]
 \end{proposition}
 \begin{proof}
-$p/q=p'/q'$ ならば $pq'=p'q$．$u=(a^{1/q})^p$, $u'=(a^{1/q'})^{p'}$ について $u^{qq'}=(a^{1/q})^{pqq'}=a^{pq'}$，同様に $u'^{qq'}=a^{p'q}=a^{pq'}$．正の数の $qq'$ 乗根の一意性（定理~\ref{thm:01-roots}）から $u=u'$．指数法則は，両辺を十分大きな共通分母 $N$ について $N$ 乗した整数乗の指数法則と，正の $N$ 乗根の一意性から従う．単調性：$a>1$, $s-r=m/N>0$ ならば $a^{1/N}>1$（$a^{1/N}\le1$ なら $a\le1$）なので $a^{s-r}=(a^{1/N})^m>1$ で，$a^s=a^ra^{s-r}>a^r$．
+$p/q=p'/q'$ ならば $pq'=p'q$．$u=(a^{1/q})^p$, $u'=(a^{1/q'})^{p'}$ について $u^{qq'}=(a^{1/q})^{pqq'}=a^{pq'}$，同様に $u'^{qq'}=a^{p'q}=a^{pq'}$．正の数の $qq'$ 乗根の一意性（定理~\ref{thm:01-roots}）から $u=u'$．指数法則は，両辺を分母の公倍数である共通分母 $N$（たとえば $r=p/q$, $s=p'/q'$ に対し $N=qq'$）について $N$ 乗した整数乗の指数法則と，正の $N$ 乗根の一意性から従う．単調性：$a>1$, $s-r=m/N>0$ ならば $a^{1/N}>1$（$a^{1/N}\le1$ なら $a\le1$）なので $a^{s-r}=(a^{1/N})^m>1$ で，$a^s=a^ra^{s-r}>a^r$．
 \end{proof}
 
 実数乗 $a^x$（$x\in\R$）は \S\ref{sec:01-8} で指数関数によって定義する．
@@ -244,7 +249,7 @@ $a\le b$ について
 [a,b]&\defeq\{x\in\R\st a\le x\le b\},&(a,b)&\defeq\{x\in\R\st a<x<b\},\\
 [a,b)&\defeq\{x\in\R\st a\le x<b\},&(a,b]&\defeq\{x\in\R\st a<x\le b\},
 \end{align*}
-および $[a,\infty)=\{x\st x\ge a\}$, $(a,\infty)$, $(-\infty,b]$, $(-\infty,b)$, $(-\infty,\infty)=\R$ を\textbf{区間}という．$[a,b]$ を\textbf{有界閉区間}，$(a,b)$ を\textbf{開区間}という．$\pm\infty$ は記号であって $\R$ の元ではない．
+および $[a,\infty)=\{x\st x\ge a\}$, $(a,\infty)$, $(-\infty,b]$, $(-\infty,b)$, $(-\infty,\infty)=\R$ を\textbf{区間}という．$[a,b]$ を\textbf{有界閉区間}，$(a,b)$ を\textbf{開区間}という．$\pm\infty$ は記号であって $\R$ の元ではない．上の記法に現れる実数の端 $a,b\in\R$ を区間の\textbf{端点}\index{たんてん@端点}といい，ある $\delta>0$ について $(c-\delta,c+\delta)\subset I$ を満たす点 $c\in I$ を $I$ の\textbf{内点}\index{ないてん@内点}，内点全体のなす集合を $I$ の\textbf{内部}\index{ないぶ@内部} $I^\circ$ という（一般の位相空間における内部は後の ch05 定義~\ref{def:05-closure} で定義する）．
 \end{definition}
 
 \begin{proposition}[区間の特徴づけ]\label{prop:01-interval}
@@ -301,16 +306,16 @@ $x=\sup_ms_m\le s_{n-1}+d_nb^{-n}+b^{-n}-b^{-K}<s_{n-1}+(d_n+1)b^{-n}\le s_{n-1}
 \subsection{可算性}
 
 \begin{definition}
-\index{かさん@可算}\index{たかだかかさん@高々可算}\index{ひかさん@非可算}%
-集合 $A$ が\textbf{可算}であるとは，全単射 $\N\to A$ が存在することをいう．有限または可算である集合を\textbf{高々可算}という．無限集合で可算でないものを\textbf{非可算}という．
+\index{かさんむげん@可算無限}\index{かさん@可算}\index{たかだかかさん@高々可算}\index{ひかさん@非可算}%
+ch00（\S\ref{sec:00-card}）に従い，全単射 $\N\to A$ が存在する集合 $A$ を\textbf{可算無限}といい，有限または可算無限である集合を\textbf{可算}（強調するときは\textbf{高々可算}ともいう）という．可算でない集合を\textbf{非可算}という．
 \end{definition}
 
 \begin{theorem}\label{thm:01-countable}
-(1) $\Z$ と $\Q$ は可算である．
+(1) $\Z$ と $\Q$ は可算無限である．
 (2)（Cantor）$\R$ は非可算である．より強く，任意の有界閉区間 $[a,b]$（$a<b$）は非可算である．
 \end{theorem}
 \begin{proof}
-(1) $\Z$：$0,1,-1,2,-2,\dots$ と並べる．$\Q$：写像 $\Q\to\Z\times\N_{\ge1}$, $p/q\mapsto(p,q)$（既約分数表示，$q\ge1$）は単射で，$\Z\times\N_{\ge1}$ は可算（$\N\times\N\to\N$, $(m,n)\mapsto2^m(2n+1)-1$ は全単射）．無限集合の可算集合への単射があれば可算である（可算集合の無限部分集合は，$\N$ の無限部分集合を小さい順に並べることで可算）．
+(1) $\Z$：$0,1,-1,2,-2,\dots$ と並べる．$\Q$：写像 $\Q\to\Z\times\N_{\ge1}$, $p/q\mapsto(p,q)$（既約分数表示，$q\ge1$）は単射で，$\Z\times\N_{\ge1}$ は可算無限（$\N\times\N\to\N$, $(m,n)\mapsto2^m(2n+1)-1$ は全単射）．無限集合から可算無限集合への単射があれば可算無限である（可算無限集合の無限部分集合は，$\N$ の無限部分集合を小さい順に並べることで可算無限）．
 (2) $f\colon\N\to[a,b]$ を任意の写像とし，$f$ が全射でないことを示す．$I_0=[a,b]$ とし，$I_n=[a_n,b_n]$ が定まったとき，$I_n$ を三等分した閉区間 $[a_n,a_n+\ell]$, $[b_n-\ell,b_n]$（$\ell=(b_n-a_n)/3$）のうち $f(n)$ を含まない方（両方含まないなら左）を $I_{n+1}$ とする（$f(n)$ は両方に同時には属さない）．区間縮小法により $c\in\bigcap_nI_n$ が存在し，各 $n$ について $c\in I_{n+1}\not\ni f(n)$ なので $c\ne f(n)$．よって $c\notin f(\N)$．
 \end{proof}
 
@@ -337,7 +342,7 @@ $s\in\Q$ が上限とすると，$\R$ における上限 $\sqrt2$ について�
 \]
 \end{exercise}
 \begin{solution}
-(a) $\inf=\min=0$，$\sup=1$，最大元なし（$1-\frac n{n+1}=\frac1{n+1}<\varepsilon$ となる $n$ が存在）．(b) $n=2$ で $\frac32$ が最大元；$\inf=-1$ で最小元なし（奇数 $n$ で $-1+\frac1n\to-1$）．(c) 上限 $5^{1/3}$（無理数なので最大元なし），下に有界でないので $\inf=-\infty$．
+(a) $\inf=\min=0$，$\sup=1$，最大元なし（$1-\frac n{n+1}=\frac1{n+1}<\varepsilon$ となる $n$ が存在）．(b) $n=2$ で $\frac32$ が最大元；$\inf=-1$ で最小元なし（奇数 $n$ で $-1+\frac1n$ は $-1$ に任意に近づく；後の \S\ref{sec:01-2} の収束記号では $-1+\frac1n\to-1$）．(c) 上限 $5^{1/3}$（無理数なので最大元なし），下に有界でないので $\inf=-\infty$．
 \end{solution}
 
 \begin{exercise}\label{ex:01-roots}
