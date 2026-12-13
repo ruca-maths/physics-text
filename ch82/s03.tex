@@ -1,6 +1,6 @@
 \section{変形量子化：Wick 積}\label{sec:82-3}
 
-Hadamard 状態（ch81 定理~\ref{thm:81-radzikowski}）の 2 点関数を $\Delta_+$ と書く．$\Delta_+(x,y)=\frac\ii2\Delta(x,y)+H(x,y)$ と分解すると，$H$ は実対称である．$\Delta_+$ はマイクロ局所スペクトル条件を満たす．
+Hadamard 状態 $\omega$（ch81 定理~\ref{thm:81-radzikowski}）の 2 点関数を $\Delta_+=\omega_2$ と書く．$\Delta_+(x,y)=\frac\ii2\Delta(x,y)+H_\omega(x,y)$ と分解すると，$H_\omega$ は実対称である（以下，基準状態の対称部分を単に $H$ とも書き，ch81 の局所 Hadamard パラメトリクス $H_{\mathrm{param}}$ とは区別する）．$\Delta_+$ はマイクロ局所スペクトル条件を満たす．
 
 \begin{definition}[双微分作用素]\label{def:82-bidifferential}
 \index{そうびぶんさようそ@双微分作用素}%
@@ -17,7 +17,7 @@ $F,G\in\mathcal F_{\mu c}[[\hbar]]$ について
 \[
 F\star_HG\defeq m\circ e^{\hbar D_{\Delta_+}}(F\otimes G)=\sum_{n=0}^\infty\frac{\hbar^n}{n!}\bigl\langle F^{(n)},\Delta_+^{\otimes n}G^{(n)}\bigr\rangle
 \]
-と定める（$\hbar$ の形式べき級数）．各項の超関数の対は，微局所性と Hadamard 条件により Hörmander の条件を満たし定義される（\RLabel{引用}\cite{F22} §5）．
+と定める（$\hbar$ の形式べき級数）．各項の超関数の対は，微局所性と Hadamard 条件により Hörmander の条件を満たし定義される（\RLabel{引用}\cite{F22} §5）．また，$F\in\mathcal F_{\mu c}$ に対して対合を $F^*(\varphi)\defeq\overline{F(\varphi)}$ で定め，$\hbar^*=\hbar$（$\lambda$ を含む場合は $\lambda^*=\lambda$）として $\mathcal F_{\mu c}[[\hbar]]$（および $\mathcal F_{\mu c}[[\hbar,\lambda]]$，$\mathcal F_{\mu c}((\hbar))[[\lambda]]$）上に共役線形な対合を延長する（$\operatorname{WF}(\overline u)=-\operatorname{WF}(u)$ と $\overline V_\pm$ の符号反転不変性により $\mathcal F_{\mu c}$ は $*$ で閉じる）．
 \end{definition}
 
 \begin{lemma}[作用素の交換と Leibniz 則]\label{lem:82-leibniz}
@@ -36,6 +36,7 @@ $\star_H$ は結合的である：$(F\star_HG)\star_HK=F\star_H(G\star_HK)$．�
 \[
 F\star_HG=FG+\hbar\langle F^{(1)},\Delta_+G^{(1)}\rangle+O(\hbar^2),\qquad F\star_HG-G\star_HF=\ii\hbar\{F,G\}+O(\hbar^2)
 \]
+また，$(F\star_HG)^*=G^*\star_HF^*$ であり，$(\mathcal F_{\mu c}[[\hbar]],\star_H)$ は $*$ 代数となる．
 \end{theorem}
 \begin{proof}
 補題~\ref{lem:82-leibniz} を繰り返し用いると，$e^{\hbar D^{(12)3}}\circ(m\otimes\mathrm{id})=(m\otimes\mathrm{id})\circ e^{\hbar(D^{13}+D^{23})}$ が得られる（$D^{13}$ と $D^{23}$ は可換）．よって
@@ -47,7 +48,11 @@ F\star_HG=FG+\hbar\langle F^{(1)},\Delta_+G^{(1)}\rangle+O(\hbar^2),\qquad F\sta
 \[
 \langle F',\Delta_+G'\rangle-\langle G',\Delta_+F'\rangle=\iint F'(x)\bigl(\Delta_+(x,y)-\Delta_+(y,x)\bigr)G'(y)=\ii\langle F',\Delta G'\rangle
 \]
-である（$H$ は対称で相殺し，$\frac\ii2\Delta$ は反対称なので 2 倍になる）．
+である（$H$ は対称で相殺し，$\frac\ii2\Delta$ は反対称なので 2 倍になる）．対合については，$(F^*)^{(n)}=\overline{F^{(n)}}$ および $\overline{\Delta_+(x,y)}=-\frac\ii2\Delta(x,y)+H(x,y)=\frac\ii2\Delta(y,x)+H(y,x)=\Delta_+(y,x)$（$H$ は実対称，$\Delta$ は実反対称）により，
+\[
+(F\star_HG)^*=\sum_{n=0}^\infty\frac{\hbar^n}{n!}\bigl\langle(F^*)^{(n)},(\Delta_+^{\mathsf T})^{\otimes n}(G^*)^{(n)}\bigr\rangle=\sum_{n=0}^\infty\frac{\hbar^n}{n!}\bigl\langle(G^*)^{(n)},\Delta_+^{\otimes n}(F^*)^{(n)}\bigr\rangle=G^*\star_HF^*
+\]
+が成り立つ．
 \end{proof}
 
 \begin{theorem}[Hadamard 関数の選び方によらないこと]\label{thm:82-independence}
@@ -74,5 +79,5 @@ $\alpha_d$ の逆は $\alpha_{-d}$ である（$\mathcal D_d$ と $\mathcal D_{-
 \end{proof}
 
 \begin{remark}[Wick 積と正規順序化]
-線形汎関数 $\Phi(f)=\int f\varphi$ について，$\Phi(f)\star\Phi(h)=\Phi(f)\Phi(h)+\hbar\Delta_+(f,h)$ である．これは GNS 表現で $\phi(f)\phi(h)={:}\phi(f)\phi(h){:}+\Delta_+(f,h)$ に対応する．汎関数の各点ごとの積が正規順序積（Wick 積）の役割を果たす．局所汎関数 $\int f\varphi^2$ は Wick 2 乗 ${:}\phi^2{:}_H(f)$（ch81 定義~\ref{def:81-wick-square}）に対応する．$\alpha_d$ は，Hadamard 関数の取り替えに伴う Wick 積の再定義である．
+線形汎関数 $\Phi(f)=\int f\varphi$ について，$\Phi(f)\star_H\Phi(h)=\Phi(f)\Phi(h)+\hbar\Delta_+(f,h)$ である．これは GNS 表現で $\phi(f)\phi(h)={:}\phi(f)\phi(h){:}_\omega+\Delta_+(f,h)$ に対応し，$\varphi=0$ での評価が状態 $\omega$ の期待値を与えるため，汎関数の各点ごとの積は状態 $\omega$ に依存する正規順序積（Wick 積）の役割を果たす．したがって局所汎関数 $\int f\varphi^2$ は状態 $\omega$ に関する正規順序積 ${:}\phi^2{:}_\omega(f)$（期待値が 0）に対応し，ch81 定義~\ref{def:81-wick-square} の局所共変な Wick 2 乗 ${:}\phi^2{:}_{H_{\mathrm{param}}}(f)$ とは異なる．各凸正規近傍において $\Delta_+(x,y)=H_{\mathrm{param}}(x,y)+w(x,y)$（$w$ は滑らかな実対称関数）とおくと，$(\mathcal F_{\mu c}[[\hbar]],\star_H)$ 内で ${:}\phi^2{:}_{H_{\mathrm{param}}}(f)$ に対応するのは $\int f(x)\bigl(\varphi(x)^2+\hbar w(x,x)\bigr)\dd\mathrm{vol}(x)$（すなわち局所共変な表示からの同型 $\alpha_w$ による像）である（\RLabel{引用}\cite{F22} §5）．$\alpha_d$ は，Hadamard 状態（対称部分 $H$）の取り替えに伴う正規順序積の再定義である．
 \end{remark}
