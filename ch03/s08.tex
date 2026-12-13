@@ -2,6 +2,15 @@
 
 \subsection{勾配・発散・回転}
 
+\begin{definition}[$\R^3$ の外積]\label{def:03-cross-product}
+\index{がいせき@外積}%
+二つのベクトル $a=(a_1,a_2,a_3)$, $b=(b_1,b_2,b_3)\in\R^3$ の\textbf{外積}（ベクトル積）を
+\[
+a\times b\defeq(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)
+\]
+と定める．任意の $a,b,c\in\R^3$ について $c\cdot(a\times b)=\det(c,a,b)$ が成り立つことから，$\times$ は各変数について線形（双線形）かつ交代的（$b\times a=-a\times b$, $a\times a=0$）であり，$(a\times b)\cdot a=(a\times b)\cdot b=0$ を満たす．
+\end{definition}
+
 \begin{definition}[勾配・発散・回転]\label{def:03-grad-div-rot}
 \index{はっさん@発散}\index{かいてん@回転}%
 $U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクトル場 $F=(F_1,F_2,F_3)\colon U\to\R^3$ について
@@ -9,7 +18,7 @@ $U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクト�
 \grad\varphi&=\nabla\varphi\defeq(\partial_1\varphi,\partial_2\varphi,\partial_3\varphi),\qquad\dvg F=\nabla\cdot F\defeq\partial_1F_1+\partial_2F_2+\partial_3F_3,\\
 \rot F&=\nabla\times F\defeq(\partial_2F_3-\partial_3F_2,\ \partial_3F_1-\partial_1F_3,\ \partial_1F_2-\partial_2F_1)
 \end{align*}
-と定める．$\Delta\varphi=\dvg\grad\varphi$．$\R^n$ でも勾配と発散は同様に定める．
+と定める．さらに $\varphi\in C^2(U)$ に対して $\Delta\varphi\defeq\dvg\grad\varphi$（\S\ref{sec:03-3} の Laplacian と一致する）．$\R^n$ でも勾配と発散は同様に定める．
 \end{definition}
 
 \begin{proposition}[ベクトル解析の恒等式]\label{prop:03-vector-identities}
@@ -78,7 +87,7 @@ $\tau\colon D'\to D$ が $D'$ の近傍で定義された $C^1$ 写像で，$D'^
 \end{proof}
 
 \begin{example}[球面]
-$r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]\times[0,2\pi]$ について $N=R^2\sin\theta\,(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$（外向き），$\norm N=R^2\sin\theta$．球面の面積は $\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,\dd\phi\,\dd\theta=4\pi R^2$．
+$r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]\times[0,2\pi]$ について $N=R^2\sin\theta\,(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$（球の外部へ向かうので外向き），$\norm N=R^2\sin\theta$．球面の面積は $\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,\dd\phi\,\dd\theta=4\pi R^2$．
 \end{example}
 
 \subsection{Gauss の発散定理}
@@ -89,7 +98,7 @@ $D\subset\R^2$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$ を
 \[
 \Omega=\{(x,y,z)\st(x,y)\in D,\ \phi_1(x,y)\le z\le\phi_2(x,y)\}
 \]
-を \textbf{$z$ 方向の基本領域}という．$x$ 方向，$y$ 方向も同様に定める．三方向すべての基本領域であるものを単に\textbf{基本領域}という（直方体など）．球や四面体は，上面・下面を表す関数が $D$ の境界（球）や稜線（四面体）で微分可能でないので，この定義には当てはまらない．
+を \textbf{$z$ 方向の基本領域}という．$x$ 方向，$y$ 方向も同様に定める．三方向すべての基本領域であるものを単に\textbf{基本領域}という（閉矩形としての直方体など）．球や四面体（例えば $\{x,y,z\ge0,\ x+y+z\le1\}$）は，上面・下面を表す関数が $D$ の境界（球）や稜線（四面体）で微分可能でないので，この定義には当てはまらない．
 \end{definition}
 
 \begin{theorem}[Gauss の発散定理（基本領域）]\label{thm:03-gauss}
@@ -97,7 +106,7 @@ $\Omega$ を $z$ 方向の基本領域，$g$ を $\Omega$ の近傍で $C^1$ 級
 \[
 \int_\Omega\partial_zg=\int_D\bigl(g(x,y,\phi_2(x,y))-g(x,y,\phi_1(x,y))\bigr)\,\dd x\,\dd y .
 \]
-右辺は，上面 $S_2$（$r_2(x,y)=(x,y,\phi_2)$，法線 $N_2=(-\partial_x\phi_2,-\partial_y\phi_2,1)$ は上向き）と下面 $S_1$（法線を下向きにとる）における $g\,e_3$ の外向き流束の和である（側面 $\partial D\times\R$ 上では外向き法線が水平なので $e_3$ 方向の流束は $0$）．したがって $\Omega$ が基本領域で，$\partial\Omega$ の外向き流束を各方向の上面・下面の流束の和として定めると，$C^1$ ベクトル場 $F$ について
+右辺は，上面 $S_2$（$r_2(x,y)=(x,y,\phi_2)$，法線 $N_2=(-\partial_x\phi_2,-\partial_y\phi_2,1)$ は $z$ 成分が正で上向き）と下面 $S_1$（$r_1(x,y)=(x,y,\phi_1)$ について $z$ 成分が負の下向き法線 $-N_1$ をとる）における $g\,e_3$ の外向き（$\Omega$ の外側へ向かう）流束の和である（側面 $\partial D\times\R$ 上では水平な外向き法線が $e_3$ と直交するので $e_3$ 方向の流束は $0$）．したがって $\Omega$ が基本領域で，$\partial\Omega$ の外向き流束を各方向の上面・下面の流束の和として定めると，$C^1$ ベクトル場 $F$ について（ここで $\dd V\defeq\dd x\,\dd y\,\dd z$ は体積要素\index{たいせきようそ@体積要素}を表す）
 \[
 \int_\Omega\dvg F\,\dd V=\int_{\partial\Omega}F\cdot\nu\,\dd S .
 \]
@@ -152,14 +161,14 @@ P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 $\R^3$ 上の $C^1$ ベクトル場 $G$ が $\dvg G=0$ を満たすならば，$F(x)\defeq\int_0^1tG(tx)\times x\,\dd t$ が $\rot F=G$ を満たすことを示せ（ベクトルポテンシャルの存在）．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を公式 $\rot(A\times B)=A\dvg B-B\dvg A+(B\cdot\nabla)A-(A\cdot\nabla)B$（成分で確かめられる）で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
+定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を公式 $\rot(A\times B)=A\dvg B-B\dvg A+(B\cdot\nabla)A-(A\cdot\nabla)B$（ここで $(B\cdot\nabla)A$ は第 $i$ 成分が $\sum_{j=1}^3B_j\partial_jA_i$ であるベクトル場を表し，公式は成分で確かめられる）で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s8-flux}
 $F(x)=x/\norm x^3$ の，原点を中心とする半径 $R$ の球面を通る外向き流束が $4\pi$ であることを示し，$\R^3\setminus\{0\}$ 上で $\dvg F=0$ であることと比べよ．
 \end{exercise}
 \begin{solution}
-球面上 $F\cdot\nu=R^{-2}$ で流束 $4\pi$．$\dvg F=0$（演習~\ref{ex:03-s3-harmonic} と $F=-\nabla(1/\norm x)$）．原点を含む球には発散定理を適用できない（$F$ は原点で定義されない）．これが点電荷の Gauss の法則であり，超関数の意味では $\dvg F=4\pi\delta_0$（ch13）．
+球面上 $F\cdot\nu=R^{-2}$ で流束 $4\pi$．$\dvg F=0$（演習~\ref{ex:03-s3-harmonic} と $F=-\nabla(1/\norm x)$）．原点を含む球には発散定理を適用できない（$F$ は原点で定義されない）．これが点電荷の Gauss の法則であり，後の ch13 で定義する超関数の意味では $\dvg F=4\pi\delta_0$ となる．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s8-stokes}
