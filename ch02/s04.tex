@@ -37,15 +37,15 @@ $T\in\End(V)$, $\lambda\in\K$ について
 \subsection{多項式環}
 
 \begin{definition}[多項式と作用素への代入]
-\index{じすう@次数}\index{もにっく@モニック}%
-$\K[z]$ を $\K$ 係数の多項式の全体とする（多項式は係数の有限列として定義する）．$p(z)=\sum_{k=0}^dc_kz^k$, $c_d\ne0$ のとき $\deg p=d$ を\textbf{次数}，$c_d$ を最高次係数といい，$c_d=1$ のとき\textbf{モニック}という．$T\in\End(V)$ について $p(T)\defeq\sum_kc_kT^k$（$T^0=\id$）と定める．$p\mapsto p(T)$ は環準同型であり，特に $p(T)q(T)=(pq)(T)=q(T)p(T)$．
+\index{じすう@次数}\index{もにっく@モニック}\index{わりきる@割り切る}\index{やくすう@約数}%
+$\K[z]$ を $\K$ 係数の多項式の全体とする（多項式は有限個を除き $0$ である係数の列 $(c_0,c_1,\dots)$ として定義し，$p(z)=\sum_{k=0}^dc_kz^k$ と書く；和は成分ごと，積は $(pq)(z)=\sum_m(\sum_{j+k=m}a_jb_k)z^m$ により可換環をなす）．$c_d\ne0$ のとき $\deg p\defeq d$ を\textbf{次数}，$c_d$ を最高次係数といい，$c_d=1$ のとき\textbf{モニック}という．零多項式 $0$ については $\deg 0\defeq-\infty$ と約束する（すべての $d\ge0$ に対し $-\infty<d$）．$g\in\K[z]$ が $f\in\K[z]$ を\textbf{割り切る}（$g$ は $f$ の\textbf{約数}といい $g\mid f$ と書く）とは $f=hg$ となる $h\in\K[z]$ が存在することをいう．$T\in\End(V)$ について $p(T)\defeq\sum_kc_kT^k$（$T^0=\id$）と定めると，$(p+q)(T)=p(T)+q(T)$, $(pq)(T)=p(T)q(T)$, $1(T)=\id$（すなわち非可換を含む環準同型；一般の環は後の ch07 \S\ref{sec:07-2} 参照）であり，特に $p(T)q(T)=(pq)(T)=q(T)p(T)$．
 \end{definition}
 
 \begin{proposition}[除法・イデアル・Bézout の等式]\label{prop:02-polynomial}
 \begin{enumerate}
 \item（除法の原理）$q\ne0$ ならば $p=sq+r$, $\deg r<\deg q$（$r=0$ を含む）となる $s,r\in\K[z]$ がただ一つ存在する．
 \item $\K[z]$ の $0$ でないイデアル（和と $\K[z]$ 倍で閉じた部分集合）$I$ は，あるモニック $g$ により $I=g\K[z]$ と書ける．
-\item $p_1,p_2$ が\textbf{互いに素}（共通の約数が定数のみ）ならば $\exists a_1,a_2\in\K[z]\ (a_1p_1+a_2p_2=1)$．さらに $p_1$ が $p_2,\dots,p_m$ のそれぞれと互いに素ならば，$p_1$ と $p_2\cdots p_m$ も互いに素である．
+\item $p_1,p_2$ が\textbf{互いに素}（共通の約数が $0$ でない定数のみ）ならば $\exists a_1,a_2\in\K[z]\ (a_1p_1+a_2p_2=1)$．さらに $p_1$ が $p_2,\dots,p_m$ のそれぞれと互いに素ならば，$p_1$ と $p_2\cdots p_m$ も互いに素である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -127,7 +127,7 @@ $\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三
 \[
 \forall k\quad T\bigl(\spn(v_1,\dots,v_k)\bigr)\subset\spn(v_1,\dots,v_k)
 \]
-を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい（さらに各固有値が対角成分に現れる回数は，定義~\ref{def:02-charpoly} の代数的重複度に等しい）．
+を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい（さらに各固有値が対角成分に現れる回数は，次の定義~\ref{def:02-charpoly} で定める代数的重複度に等しい）．
 \end{theorem}
 \begin{proof}
 $\dim V$ の帰納法．固有値 $\lambda$ と固有ベクトル $v_1$ をとり，$U=\spn(v_1)$ とし，$V/U$ 上の誘導作用素 $\tilde T$ に帰納法の仮定を適用して上三角基底 $(v_2+U,\dots,v_n+U)$ を得る．$Tv_k\in\spn(v_1,\dots,v_k)$ となり，$(v_1,\dots,v_n)$ は基底（$V/U$ の基底の代表と $v_1$）．上三角行列 $A$ について $\det(A-\mu)=\prod(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\mu$ はある $a_{jj}$．
@@ -139,7 +139,7 @@ $\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．�
 \[
 \chi_T(z)=z^n-(\tr T)z^{n-1}+\dots+(-1)^n\det T
 \]
-（$\tr T$ は表現行列の対角成分の和；\S\ref{sec:02-9}）．$\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，$\lambda$ の根としての重複度を\textbf{代数的重複度}という．
+（$\tr T$ は表現行列の対角成分の和；後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．$\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，$\lambda$ の根としての重複度を\textbf{代数的重複度}という．
 \end{definition}
 
 \begin{theorem}[Cayley--Hamilton]\label{thm:02-cayley-hamilton}

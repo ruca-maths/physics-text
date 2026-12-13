@@ -1,6 +1,6 @@
 \section{内積空間}\label{sec:02-6}
 
-本節以降 $\K=\R$ または $\C$ とし，$\bar a$ を $a$ の複素共役（$\K=\R$ では $\bar a=a$）とする．
+本節以降 $\K=\R$ または $\C$ とし，$z=x+\ii y$（$x,y\in\R$）の複素共役を $\bar z=x-\ii y$（$\K=\R$ では $\bar a=a$），実部を $\Re z=x$（ch00 \S\ref{sec:00-5}），\textbf{虚部}\index{きょぶ@虚部}を $\Im z\defeq y$ と書く．
 
 \subsection{内積とノルム}
 
@@ -20,10 +20,10 @@ $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}
 \end{definition}
 
 \begin{example}\label{ex:02-inner-examples}
-(1)（標準内積）$\K^n$ 上 $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（$x^*=\bar x^{\mathsf T}$）．
-(2) $C([a,b];\K)$ 上 $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$．正定値性は ch01 演習~\ref{ex:01-s6-zero}．
-(3) $M_n(\K)$ 上 $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積）．
-(4) 正定値エルミート行列 $G$（\S\ref{sec:02-8}）について $\ip xy_G=x^*Gy$．
+(1)（標準内積）$\K^n$ 上 $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（ここで $A=(a_{ij})\in M_{m,n}(\K)$ に対し共役転置 $A^*\defeq\bar A^{\mathsf T}=(\bar a_{ji})\in M_{n,m}(\K)$ とおき，後の \S\ref{sec:02-7} で随伴行列として扱う；特に $x\in\K^n=M_{n,1}(\K)$ に対し $x^*=\bar x^{\mathsf T}$）．
+(2) 区間 $[a,b]$ 上の $\K$ 値連続関数の空間 $C([a,b];\K)$（$\K=\C$ では実部・虚部がともに $C([a,b])$ に属する関数 $f=\Re f+\ii\Im f$ の全体とし，$\int_a^b f(x)\,\dd x\defeq\int_a^b\Re f(x)\,\dd x+\ii\int_a^b\Im f(x)\,\dd x$ と定める）上の $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$．正定値性は実数値非負連続関数 $|f|^2=(\Re f)^2+(\Im f)^2$ に ch01 演習~\ref{ex:01-s6-zero} を適用して従う．
+(3) $M_n(\K)$ 上 $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積；$\tr C\defeq\sum_{i=1}^n c_{ii}$ は対角成分の和で，詳しくは後の \S\ref{sec:02-9} 定義~\ref{def:02-trace} で扱う）．
+(4) 正定値エルミート行列 $G$（すなわち $G^*=G$ かつ $\forall x\ne0\ x^*Gx>0$；後の \S\ref{sec:02-8} 参照）について $\ip xy_G=x^*Gy$．
 \end{example}
 
 \begin{theorem}[Cauchy--Schwarz の不等式と三角不等式]\label{thm:02-cs}
@@ -94,7 +94,7 @@ $k$ についての帰納法．$e_1,\dots,e_{k-1}$ が $\spn(v_1,\dots,v_{k-1})$
 \end{proof}
 
 \begin{corollary}[QR 分解]\label{cor:02-qr}
-可逆な $A\in M_n(\K)$ は，ユニタリ行列 $Q$（$Q^*Q=I$）と対角成分が正の上三角行列 $R$ の積 $A=QR$ にただ一通りに書ける．
+可逆な $A\in M_n(\K)$ は，ユニタリ行列 $Q$（$Q^*Q=I$；$\K=\R$ のときは直交行列 $Q^{\mathsf T}Q=I$，詳しくは後の \S\ref{sec:02-7} 定義~\ref{def:02-operator-types}）と対角成分が正の上三角行列 $R$ の積 $A=QR$ にただ一通りに書ける．
 \end{corollary}
 \begin{proof}
 $A$ の列に Gram--Schmidt を施した $e_k$ を列とする $Q$ について，$v_k=\sum_{j\le k}r_{jk}e_j$, $r_{kk}=\norm{f_k}>0$．一意性：$Q_1R_1=Q_2R_2$ ならば $Q_2^*Q_1=R_2R_1^{-1}$ はユニタリかつ対角成分正の上三角で，そのような行列は $I$（列の正規直交性から帰納的に）．
@@ -119,7 +119,7 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \[
 \norm{v-P_Uv}=\min_{u\in U}\norm{v-u}\qquad(\textbf{最良近似}),
 \]
-最小値をとる $u$ は $P_Uv$ のみである．$P_U^2=P_U=P_U^*$（\S\ref{sec:02-7}）．
+最小値をとる $u$ は $P_Uv$ のみである．$P_U^2=P_U=P_U^*$（後の \S\ref{sec:02-7}）．
 \item（Riesz）任意の $\varphi\in V^*$ に対し，$\varphi(v)=\ip uv$（$\forall v\in V$）となる $u\in V$ がただ一つ存在する．
 \end{enumerate}
 \end{theorem}
@@ -129,7 +129,7 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \end{proof}
 
 \begin{remark}
-Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と共役線形に同一視される：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（ch09）．
+Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と\textbf{共役線形}\index{きょうやくせんけい@共役線形}に同一視される（すなわち写像 $\Phi\colon V\to V^*$, $\Phi(u)=\ip u\cdot$ が $\Phi(au+bv)=\bar a\Phi(u)+\bar b\Phi(v)$ を満たす全単射である）：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（ch09）．
 \end{remark}
 
 \subsection*{\S\ref{sec:02-6} の演習}
@@ -145,5 +145,5 @@ $Ax$ が $\im A$ への $b$ の直交射影となる条件は $b-Ax\perp\im A$�
 $v_1,\dots,v_m$ の Gram 行列 $G=(\ip{v_i}{v_j})$ について $\det G\ge0$ であり，等号 $\Leftrightarrow$ 一次従属，を示せ．
 \end{exercise}
 \begin{solution}
-正規直交基底での座標を列とする行列 $B$ について $G=B^*B$．$x^*Gx=\norm{Bx}^2\ge0$ から $G$ は半正定値で，固有値の積 $\det G\ge0$（\S\ref{sec:02-7}）．$\det G=0\Leftrightarrow Bx=0$ が非自明解をもつ．
+正規直交基底での座標を列とする行列 $B$ について $G=B^*B$．$G^*=G$ かつ任意の $x$ で $x^*Gx=\norm{Bx}^2\ge0$ である（この性質を後の \S\ref{sec:02-8} で半正定値という）．後の \S\ref{sec:02-7} 定理~\ref{thm:02-spectral} により $G$ の固有値はすべて非負実数であり，$\det G$ は固有値の積（後の \S\ref{sec:02-9} 命題~\ref{prop:02-trace}(3)）なので $\det G\ge0$．$\det G=0\Leftrightarrow Bx=0$ が非自明解をもつ．
 \end{solution}

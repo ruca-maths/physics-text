@@ -28,7 +28,7 @@ $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ 
 線形写像 $\varphi\colon M_n\to\K$ が $\forall A,B\ \varphi(AB)=\varphi(BA)$ を満たすならば $\varphi=\varphi(I)/n\cdot\tr$．
 \end{proposition}
 \begin{proof}
-行列単位 $E_{ij}$ について $E_{ij}E_{jk}=E_{ik}$．$i\ne k$ ならば $E_{ik}=E_{ij}E_{jk}$, $E_{jk}E_{ij}=0$（$i\ne k$）から $\varphi(E_{ik})=0$．$\varphi(E_{ii})=\varphi(E_{ij}E_{ji})=\varphi(E_{ji}E_{ij})=\varphi(E_{jj})$ なので全対角で等しく，$\varphi(I)/n$．
+$(i,j)$ 成分のみが $1$ で他が $0$ の行列 $E_{ij}$（\textbf{行列単位}\index{ぎょうれつたんい@行列単位}）について $E_{ij}E_{kl}=\delta_{jk}E_{il}$ である．$i\ne k$ ならば $E_{ik}=E_{ij}E_{jk}$ かつ $E_{jk}E_{ij}=0$ から $\varphi(E_{ik})=0$．また $\varphi(E_{ii})=\varphi(E_{ij}E_{ji})=\varphi(E_{ji}E_{ij})=\varphi(E_{jj})$ なので $\varphi(E_{ii})$ は $i$ によらず等しく，$\sum_{i=1}^n E_{ii}=I$ と線形性からその共通の値は $\varphi(I)/n$．任意の $A=\sum_{i,j}a_{ij}E_{ij}$ に対し $\varphi(A)=\frac{\varphi(I)}{n}\tr A$．
 \end{proof}
 
 \begin{remark}
@@ -62,7 +62,7 @@ $\K^n$ に標準内積のノルム $\norm x=(\sum|x_j|^2)^{1/2}$ を入れる．
 
 \begin{definition}[行列の列の収束]
 \index{しゅうそくする@収束する}%
-$M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．(3) により，これは各成分の収束と同値である．$M_n$ は $\K^{n^2}$ と同じ完備性をもつ（Cauchy 列は収束する）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
+$M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．(3) により，これは各成分の収束と同値である．距離 $d(A,B)\defeq\norm{A-B}$ により $M_n$ は完備距離空間（ch01 定義~\ref{def:01-metric}, \ref{def:01-metric-conv}）をなす（$\K^{n^2}$ と同じ完備性をもつ）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
 \end{definition}
 
 \begin{proposition}[Neumann 級数]\label{prop:02-neumann}
@@ -70,7 +70,7 @@ $\norm A<1$ ならば $I-A$ は可逆で
 \[
 (I-A)^{-1}=\sum_{k=0}^\infty A^k,\qquad\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.
 \]
-したがって可逆行列の全体 $\GL(n,\K)$ は $M_n$ の開集合で，$A\mapsto A^{-1}$ は連続である．
+したがって可逆行列の全体 $\GL(n,\K)$（一般線形群；後の ch07 \S\ref{sec:07-1} 参照）は距離空間 $M_n$ の開集合（ch01 \S\ref{sec:01-9}）で，$A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
 $\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-A^{N+1}\to I$．同様に右からも．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
@@ -80,6 +80,8 @@ $\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-
 \end{proof}
 
 \subsection{行列の指数関数}
+
+実区間 $I\subset\R$ 上の $\C$ 値関数 $f=u+\ii v$（$u,v\colon I\to\R$）の微分を成分ごとに $f'(t)\defeq u'(t)+\ii v'(t)$ と定め，同様に $M_n(\K)$ 値関数 $A(t)=(a_{ij}(t))$ や $\K^m$ 値関数 $x(t)=(x_i(t))$ の微分可能性および導関数 $A'(t)=(a'_{ij}(t))$, $x'(t)=(x'_i(t))$ も成分ごとに定める（$M_n(\K)$ のノルムは成分の最大値と同値なので $\lim_{h\to0}\frac{A(t+h)-A(t)}{h}=A'(t)$ と同値である）．このとき線形性，積の微分法則 $(AB)'=A'B+AB'$，および複素係数冪級数の項別微分（実部と虚部に ch01 定理~\ref{thm:01-power-series} を適用）がそのまま成り立つ．
 
 \begin{theorem}[行列の指数関数]\label{thm:02-exp}
 $A,B\in M_n$ とする．
@@ -98,7 +100,7 @@ $A,B\in M_n$ とする．
 e^Ae^B=\sum_{j,k}\frac{A^jB^k}{j!k!}=\sum_m\sum_{j+k=m}\frac{A^jB^k}{j!k!}=\sum_m\frac{(A+B)^m}{m!}.
 \]
 (3) 各成分は $t$ の冪級数（収束半径 $\infty$）なので項別微分（ch01 定理~\ref{thm:01-power-series}）：$\frac{\dd}{\dd t}\sum t^kA^k/k!=\sum_{k\ge1}t^{k-1}A^k/(k-1)!=Ae^{tA}$．
-(4) $\K=\C$ で考えてよい．Schur 分解 $A=UTU^*$（$T$ 上三角，$U$ ユニタリ）について $A^k=UT^kU^*$ から $e^A=Ue^TU^*$．上三角行列の積は上三角で対角成分は積になるので，$e^T$ は対角成分 $e^{\lambda_j}$ の上三角行列．$\det e^A=\prod e^{\lambda_j}=e^{\tr A}$．
+(4) $\K=\C$ で考えてよい．Schur 分解 $A=UTU^*$（$T$ 上三角，$U$ ユニタリ）について $A^k=UT^kU^*$ から $e^A=Ue^TU^*$．上三角行列の積は上三角で対角成分は積になるので，$e^T$ は対角成分 $e^{\lambda_j}$ の上三角行列．$\det e^A=\prod e^{\lambda_j}=e^{\tr A}$（ここで複素数 $\lambda\in\C$ に対する $e^\lambda\defeq\sum_{k=0}^\infty\lambda^k/k!$ は $n=1$ の場合であり，$\lambda=a+\ii b$（$a,b\in\R$）のとき (2) と ch01 定義~\ref{def:01-trig} により $e^\lambda=e^a(\cos b+\ii\sin b)$，したがって $|e^\lambda|=e^{\Re\lambda}$ が成り立つ；複素指数関数の一般論は後の ch04 \S\ref{sec:04-3} 参照）．
 (5) $(P^{-1}AP)^k=P^{-1}A^kP$，$(A^k)^*=(A^*)^k$．歪エルミートならば $(e^A)^*e^A=e^{-A}e^A=I$．エルミートならばスペクトル分解で $e^A=\sum e^\lambda P_\lambda$．
 \end{proof}
 
@@ -144,7 +146,7 @@ $X=A-I$ とおく．$X=0$（すなわち $A=I$）のときは $\log I=0$ で $e^
 \[
 L(t)\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k\,t^kX^k
 \]
-とおくと，各成分は $t$ の冪級数で収束半径は $1/\norm X>1$ 以上なので，項別微分により $L'(t)=\sum_{k\ge1}(-1)^{k+1}t^{k-1}X^k=X\sum_{j\ge0}(-tX)^j=X(I+tX)^{-1}$（$\norm{tX}<1$ なので Neumann 級数が収束する）．$X$ の冪級数どうしは可換なので，$L(t)$, $L'(t)$, $(I+tX)^{-1}$ は互いに可換である．
+とおくと，各成分は $|(X^k)_{ij}|\le\norm X^k$（命題~\ref{prop:02-opnorm}(2)(3)）より $t$ の冪級数として収束半径は $1/\norm X>1$ 以上なので，項別微分により $L'(t)=\sum_{k\ge1}(-1)^{k+1}t^{k-1}X^k=X\sum_{j\ge0}(-tX)^j=X(I+tX)^{-1}$（$\norm{tX}<1$ なので Neumann 級数が収束する）．$X$ の冪級数どうしは可換なので，$L(t)$, $L'(t)$, $(I+tX)^{-1}$ は互いに可換である．
 まず $\frac{\dd}{\dd t}e^{L(t)}=L'(t)e^{L(t)}$ を示す．$\Delta=L(t+h)-L(t)$ は $L(t)$ と可換なので定理~\ref{thm:02-exp}(2) により $e^{L(t+h)}=e^{L(t)}e^\Delta$ で，$\norm{e^\Delta-I-\Delta}\le\sum_{k\ge2}\norm\Delta^k/k!\le\norm\Delta^2e^{\norm\Delta}$，$\Delta/h\to L'(t)$ から $(e^{L(t+h)}-e^{L(t)})/h\to e^{L(t)}L'(t)$．
 次に $F(t)\defeq(I+tX)^{-1}e^{L(t)}$ とおく．$\frac{\dd}{\dd t}(I+tX)^{-1}=-(I+tX)^{-1}X(I+tX)^{-1}$（$(I+tX)(I+tX)^{-1}=I$ を微分する）なので，可換性から
 \[
