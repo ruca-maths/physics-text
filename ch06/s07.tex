@@ -2,7 +2,7 @@
 
 \begin{definition}[モナド]
 \index{もなど@モナド}\index{あいれんばーぐむーあだいすう@Eilenberg--Moore 代数}%
-$\mathcal C$ 上の\textbf{モナド}は自己関手 $T$ と自然変換 $\eta\colon\mathrm{Id}\Rightarrow T$, $\mu\colon T^2\Rightarrow T$ の組で，$\mu\circ T\mu=\mu\circ\mu T$, $\mu\circ T\eta=\mu\circ\eta T=\mathrm{id}_T$ を満たすもの．
+$\mathcal C$ 上の\textbf{モナド}は\textbf{自己関手} $T\colon\mathcal C\to\mathcal C$ と自然変換 $\eta\colon\mathrm{Id}\Rightarrow T$, $\mu\colon T^2\Rightarrow T$ の組で，$\mu\circ T\mu=\mu\circ\mu T$, $\mu\circ T\eta=\mu\circ\eta T=\mathrm{id}_T$ を満たすもの．
 $T$ の \textbf{Eilenberg--Moore 代数}は組 $(X,a\colon TX\to X)$ で $a\circ\eta_X=\mathrm{id}_X$, $a\circ Ta=a\circ\mu_X$ を満たすもの，代数の射 $(X,a)\to(Y,b)$ は $h\circ a=b\circ Th$ を満たす $h\colon X\to Y$ である．その圏を $\mathcal C^T$ と書く．
 \end{definition}
 
@@ -21,7 +21,7 @@ $K\colon\mathcal A\to\mathcal B$, $F\colon\mathcal A\to\mathcal C$ について�
 \end{definition}
 
 \begin{theorem}[左 Kan 拡張の各点公式]\label{thm:06-kan}
-$\mathcal A$ が小さく，$\mathcal B$ が局所的に小さく，$\mathcal C$ が余完備ならば，$b\in\mathcal B$ について，コンマ圏 $(K\downarrow b)$（対象は $(a,f\colon Ka\to b)$，$(a,f)$ から $(a',f')$ への射は $f'\circ Ku=f$ を満たす $u\colon a\to a'$）上の図式 $(a,f)\mapsto F(a)$ の余極限
+$\mathcal A$ が小さく，$\mathcal B$ が局所的に小さく，$\mathcal C$ が余完備ならば，$b\in\mathcal B$ について，コンマ圏 $(K\downarrow b)$（対象は $(a,f\colon Ka\to b)$，$(a,f)$ から $(a',f')$ への射は $f'\circ Ku=f$ を満たす $u\colon a\to a'$ であり，合成と恒等射は $\mathcal A$ のそれで与えられる）上の図式 $(a,f)\mapsto F(a)$（射 $u$ を $F(u)$ に送る）の余極限
 \[
 L(b)=\colim_{(a,\,f\colon Ka\to b)}F(a)
 \]
@@ -33,18 +33,19 @@ $(K\downarrow b)$ は小さい（$\mathcal A$ が小さく $\mathcal B$ が局�
 \end{proof}
 
 \begin{proposition}[前層は表現可能関手の余極限]\label{cor:06-density}
-小さい圏 $\mathcal C$ 上の前層 $P\colon\mathcal C^\op\to\cat{Set}$ は，その\textbf{要素の圏}（対象は $(A,x\in P(A))$，$(A,x)$ から $(A',x')$ への射は $P(u)x'=x$ を満たす $u\colon A\to A'$）上の図式 $(A,x)\mapsto\mathcal C(-,A)$ の余極限である．
+\index{ようそのけん@要素の圏}%
+小さい圏 $\mathcal C$ 上の前層 $P\colon\mathcal C^\op\to\cat{Set}$ は，その\textbf{要素の圏}（対象は $(A,x\in P(A))$，$(A,x)$ から $(A',x')$ への射は $P(u)x'=x$ を満たす $u\colon A\to A'$ であり，合成と恒等射は $\mathcal C$ のそれで与えられる）上の図式 $(A,x)\mapsto\mathcal C(-,A)$（射 $u$ を $u\circ-\colon\mathcal C(-,A)\Rightarrow\mathcal C(-,A')$ に送る）の余極限である．
 \end{proposition}
 \begin{proof}
-米田の補題により $x\in P(A)$ は自然変換 $\hat x\colon\mathcal C(-,A)\Rightarrow P$ に対応し，$(\hat x)$ は余錐をなす．前層の圏の余極限は各点で計算される（$\cat{Set}$ の余極限を各対象で取り，射は普遍性で誘導する）ので，各 $B$ で $\colim_{(A,x)}\mathcal C(B,A)\to P(B)$ が全単射であることを示せばよい．$\cat{Set}$ での余極限は非交和 $\coprod_{(A,x)}\mathcal C(B,A)$ を，$u\colon(A,x)\to(A',x')$（$P(u)x'=x$）について $g\in\mathcal C(B,A)$ と $ug\in\mathcal C(B,A')$ を同一視する同値関係で割ったもの．写像は $[(A,x,g)]\mapsto P(g)x$．全射：$y\in P(B)$ は $[(B,y,\mathrm{id})]$ の像．単射：$(A,x,g)\sim(B,P(g)x,\mathrm{id})$（$g\colon(B,P(g)x)\to(A,x)$ による同一視）なので，各類は $(B,y,\mathrm{id})$ の形の代表をもち，像 $y$ で決まる．
+米田の補題により $x\in P(A)$ は自然変換 $\hat x\colon\mathcal C(-,A)\Rightarrow P$ に対応し，$(\hat x)$ は余錐をなす．前層の圏の余極限は各点で計算される（命題~\ref{prop:06-pointwise-limit}）ので，各 $B$ で $\colim_{(A,x)}\mathcal C(B,A)\to P(B)$ が全単射であることを示せばよい．例~\ref{ex:06-limits}(1)(2) と定理~\ref{thm:06-limits-from-products} の双対により，$\cat{Set}$ での余極限は非交和 $\coprod_{(A,x)}\mathcal C(B,A)$ を，$u\colon(A,x)\to(A',x')$（$P(u)x'=x$）について $g\in\mathcal C(B,A)$ と $ug\in\mathcal C(B,A')$ を同一視することで生成される同値関係で割ったもの．写像は $[(A,x,g)]\mapsto P(g)x$．全射：$y\in P(B)$ は $[(B,y,\mathrm{id})]$ の像．単射：$(A,x,g)\sim(B,P(g)x,\mathrm{id})$（$g\colon(B,P(g)x)\to(A,x)$ による同一視）なので，各類は $(B,y,\mathrm{id})$ の形の代表をもち，像 $y$ で決まる．
 \end{proof}
 
 \begin{remark}
-随伴・極限・米田の補題はすべて Kan 拡張の特別な場合として表現できる（「すべての概念は Kan 拡張である」）．本書では Kan 拡張を，局所観測量の代数の「時空の開集合からの延長」（ch79）や，層の押し出し・引き戻しの記述に用いる．
+随伴・極限・米田の補題はすべて Kan 拡張の特別な場合として表現できる（「すべての概念は Kan 拡張である」）．本書では Kan 拡張を，局所観測量の代数の「時空の開集合からの延長」（後の ch79）や，オペラッド上の代数による構成（後の ch90 \S\ref{sec:90-2}），層の押し出し・引き戻しの記述に用いる．
 \end{remark}
 
 \begin{example}[モナドの例]
-(1) 忘却関手と自由ベクトル空間の随伴から得られるモナド $T(S)=\K^{(S)}$（有限台の形式的一次結合）の Eilenberg--Moore 代数は $\K$ 上のベクトル空間にほかならない．(2) 冪集合モナド $\mathcal P$（$\eta(x)=\{x\}$, $\mu=\bigcup$）の代数は完備束（上限を構造写像とする）．(3) 確率分布のモナド（有限台の確率測度）は，確率過程の合成の構造を記述する．
+(1) 忘却関手と自由ベクトル空間の随伴から得られるモナド $T(S)=\K^{(S)}$（有限台の形式的一次結合）の Eilenberg--Moore 代数は $\K$ 上のベクトル空間にほかならない．(2) 冪集合モナド $\mathcal P$（$\eta(x)=\{x\}$, $\mu=\bigcup$）の代数は完備束（任意の部分集合が上限をもつ半順序集合；上限を構造写像とする）．(3) 確率分布のモナド（有限台の確率測度，すなわち和が $1$ で有限個の点でのみ非零な非負実数値関数）は，後の ch10 で扱う確率過程の合成の構造を記述する．
 \end{example}
 
 \subsection*{\S\ref{sec:06-6} の演習}
