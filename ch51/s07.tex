@@ -1,7 +1,88 @@
 \section{Landau 理論と繰り込み群との対照}\label{sec:51-7}
 
+有限次元格子上の Ising 模型の臨界現象では揺らぎが本質的な役割を果たすが，全スピン対が等しく相互作用する完全グラフ上の模型（平均場模型）では揺らぎが大偏差原理によって完全に制御され，ch49 の定理のみから Landau 型の自由エネルギーと平均場臨界指数を厳密に導出できる．
+
+\begin{definition}[Curie--Weiss 模型]\label{def:51-curie-weiss}
+\index{きゅりーわいすもけい@Curie--Weiss 模型}\index{へいきんばもけい@平均場模型}\index{へいきんじか@平均磁化}%
+$N\in\N$（$N\ge1$），$\Omega_N\defeq\{-1,1\}^N$ とし，一様事前測度 $P_N(\{\sigma\})\defeq2^{-N}$ と\textbf{平均磁化} $m_N(\sigma)\defeq\frac1N\sum_{i=1}^N\sigma_i\in[-1,1]$ を定める．結合定数 $J>0$，一様外場 $h\in\R$，逆温度 $\beta>0$ に対し，Hamiltonian
+\[
+H_N(\sigma)\defeq-\frac{J}{2N}\sum_{i,j=1}^N\sigma_i\sigma_j-h\sum_{i=1}^N\sigma_i=-N\Bigl(\frac J2 m_N(\sigma)^2+h\,m_N(\sigma)\Bigr)
+\]
+から定まる $\Omega_N$ 上の確率測度
+\[
+\mu_{N,\beta,h}(\{\sigma\})\defeq\frac{1}{Z_N(\beta,h)}e^{-\beta H_N(\sigma)}P_N(\{\sigma\}),\qquad Z_N(\beta,h)\defeq\int_{\Omega_N}e^{-\beta H_N(\sigma)}\,\dd P_N(\sigma)
+\]
+を \textbf{Curie--Weiss 模型}（\textbf{平均場模型}）という．
+\end{definition}
+
+\begin{theorem}[Curie--Weiss 模型の厳密解と平均場臨界指数]\label{thm:51-curie-weiss}
+\index{らんだうがたじゆうえねるぎー@Landau 型自由エネルギー}%
+$I(m)\defeq\frac{1+m}2\log(1+m)+\frac{1-m}2\log(1-m)$（$|m|\le1$；$0\log0\defeq0$，$|m|>1$ では $+\infty$）とし，$m\in[-1,1]$ に対し\textbf{Landau 型自由エネルギー}を
+\[
+f_{\beta,h}(m)\defeq-\frac J2 m^2-hm+\beta^{-1}I(m)
+\]
+で定める．このとき次が成り立つ．
+\begin{enumerate}
+\item \emph{自由エネルギー密度と LDP．} 極限が存在して
+\[
+-\beta^{-1}\lim_{N\to\infty}\frac1N\log Z_N(\beta,h)=\inf_{m\in[-1,1]}f_{\beta,h}(m)
+\]
+が成り立ち，$\mu_{N,\beta,h}$ のもとで $m_N$ の分布は良いレート関数
+\[
+I_{\beta,h}(m)\defeq\beta\Bigl(f_{\beta,h}(m)-\inf_{u\in[-1,1]}f_{\beta,h}(u)\Bigr)\quad(|m|\le1),\qquad I_{\beta,h}(m)\defeq+\infty\quad(|m|>1)
+\]
+をもつ大偏差原理（LDP）を満たす．特に $\mathcal M(\beta,h)\defeq\{m\in[-1,1]\st f_{\beta,h}(m)=\min_{u\in[-1,1]}f_{\beta,h}(u)\}$ の任意の開近傍 $U$ に対し，$\mu_{N,\beta,h}(m_N\notin U)$ は $N\to\infty$ で指数的に $0$ に収束する．
+\item \emph{自発磁化方程式と相転移．} $\beta_c\defeq J^{-1}$ とおく．$f_{\beta,h}$ の大域的最小点はすべて $(-1,1)$ に属し，自己無撞着方程式
+\[
+m=\tanh\bigl(\beta(Jm+h)\bigr)
+\]
+を満たす．さらに：
+\begin{itemize}
+\item $h=0$ かつ $\beta\le\beta_c$ ならば $\mathcal M(\beta,0)=\{0\}$ であり，$m_N\to0$（$\mu_{N,\beta,0}$ について指数的確率収束）．
+\item $h=0$ かつ $\beta>\beta_c$ ならば $\mathcal M(\beta,0)=\{\pm m^*(\beta)\}$ である．ここで $m^*(\beta)\in(0,1)$ は $m=\tanh(\beta Jm)$ の唯一の正の解であり，$\beta$ について狭義単調増加である．
+\item $h>0$（任意）および任意の $\beta>0$ ならば，$\mathcal M(\beta,h)=\{m(\beta,h)\}$ は一点集合で $m(\beta,h)\in(0,1)$ であり，$\lim_{N\to\infty}\mathbb E_{\mu_{N,\beta,h}}[m_N]=m(\beta,h)$（$h<0$ では $m(\beta,h)=-m(\beta,-h)$）．特に $\lim_{h\downarrow0}m(\beta,h)=m^*(\beta)$（$\beta>\beta_c$），$0$（$\beta\le\beta_c$）．
+\end{itemize}
+\item \emph{Landau 展開と平均場臨界指数．} $T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}=J$ とおくと，$m\to0$ で
+\[
+f_{\beta,0}(m)=\frac12(T-T_c)m^2+\frac T{12}m^4+O(m^6)
+\]
+と展開され，平均場臨界指数は $\hat\beta=\frac12$，$\gamma=1$，$\delta=3$ となる：
+\[
+m^*(\beta)=\sqrt{3J}(\beta-\beta_c)^{1/2}\bigl(1+o(1)\bigr)\quad(\beta\downarrow\beta_c),\qquad
+\chi_{\mathrm{CW}}(\beta)\defeq\left.\frac{\partial m(\beta,h)}{\partial h}\right|_{h=0}=\frac{\beta}{1-\beta J}\sim\beta_c^2(\beta_c-\beta)^{-1}\quad(\beta\uparrow\beta_c),
+\]
+および臨界等温線 $\beta=\beta_c$ 上で
+\[
+m(\beta_c,h)=\Bigl(\frac{3h}{J}\Bigr)^{1/3}\bigl(1+o(1)\bigr)\quad(h\downarrow0).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $P_N$ のもとで $\sigma_1,\dots,\sigma_N$ は確率 $\frac12$ ずつで $\pm1$ をとる独立同分布確率変数であり，対数モーメント母関数は $\Lambda(\lambda)=\log\cosh\lambda<\infty$（$\lambda\in\R$）である．したがって Cramér の定理（ch49 定理~\ref{thm:49-cramer}；ch49 例~\ref{ex:49-spins} も参照）により，$m_N$ の $P_N$ のもとでの分布 $\nu_N\defeq P_N\circ m_N^{-1}$ は良いレート関数 $I$ をもつ LDP を満たす．$\varphi\colon\R\to\R$ を $[-1,1]$ 上で $\varphi(m)=\beta(\frac J2 m^2+hm)$ に一致する有界連続関数（例えば $\varphi(m)\defeq\beta\bigl(\frac J2\min(m^2,1)+h\max(-1,\min(m,1))\bigr)$）とすれば，$\supp(\nu_N)\subset[-1,1]$ かつ $|m|>1$ で $I(m)=+\infty$ なので，
+\[
+Z_N(\beta,h)=\int_\R e^{N\varphi(m)}\,\dd\nu_N(m),\qquad
+\sup_{m\in\R}\bigl(\varphi(m)-I(m)\bigr)=\sup_{m\in[-1,1]}\Bigl(\beta\Bigl(\frac J2 m^2+hm\Bigr)-I(m)\Bigr)=-\beta\inf_{m\in[-1,1]}f_{\beta,h}(m).
+\]
+よって Varadhan の補題（ch49 定理~\ref{thm:49-varadhan}）から自由エネルギー密度の変分公式が得られ，傾けた測度の LDP（ch49 系~\ref{cor:49-tilted-ldp}）から $\mu_{N,\beta,h}\circ m_N^{-1}$ のレート関数 $I_{\beta,h}$ が得られる．$\mathcal M(\beta,h)=\{m\in[-1,1]\st I_{\beta,h}(m)=0\}$ であり，$F\defeq[-1,1]\setminus U$ はコンパクトで $F$ 上 $I_{\beta,h}>0$ なので，$I_{\beta,h}$ の連続性から $\inf_F I_{\beta,h}>0$．LDP の上界より $\limsup_{N\to\infty}\frac1N\log\mu_{N,\beta,h}(m_N\notin U)\le-\inf_F I_{\beta,h}<0$．
+
+(2) $(-1,1)$ 上で $I'(m)=\frac12\log\frac{1+m}{1-m}=\operatorname{artanh}m$，$I''(m)=\frac1{1-m^2}\ge1$ であり，$m\to\pm1$ で $I'(m)\to\pm\infty$ なので，$f_{\beta,h}$ は端点 $\pm1$ で最小値をとれず，最小点は $(-1,1)$ に含まれて $f_{\beta,h}'(m)=0$ を満たす．すなわち $\operatorname{artanh}m=\beta(Jm+h)$，同値に $m=\tanh(\beta(Jm+h))$．
+\begin{itemize}
+\item $h=0$ かつ $\beta\le J^{-1}$ のとき：$m\in(-1,1)\setminus\{0\}$ で $f_{\beta,0}''(m)=-J+\frac1{\beta(1-m^2)}>-J+\beta^{-1}\ge0$ なので $f_{\beta,0}$ は $[-1,1]$ 上狭義凸であり，$f_{\beta,0}'(0)=0$ より $\mathcal M(\beta,0)=\{0\}$．
+\item $h=0$ かつ $\beta>J^{-1}$ のとき：$f_{\beta,0}$ は偶関数で $f_{\beta,0}''(0)=\beta^{-1}-J<0$．$\psi(m)\defeq\operatorname{artanh}m-\beta Jm$（$m\in[0,1)$）は $\psi(0)=0$，$\psi'(m)=\frac1{1-m^2}-\beta J$ を満たす．$m_0\defeq\sqrt{1-(\beta J)^{-1}}\in(0,1)$ とおけば，$\psi$ は $[0,m_0]$ で狭義単調減少，$[m_0,1)$ で狭義単調増加して $\lim_{m\uparrow1}\psi(m)=+\infty$ となる．よって $\psi(m)=0$ は $(0,1)$ に唯一の解 $m^*(\beta)$ をもち，$f_{\beta,0}$ は $(0,m^*(\beta))$ で狭義単調減少，$(m^*(\beta),1)$ で狭義単調増加となる．偶性から $\mathcal M(\beta,0)=\{\pm m^*(\beta)\}$．また $\beta_c<\beta_1<\beta_2$ のとき $\operatorname{artanh}m^*(\beta_1)-\beta_2Jm^*(\beta_1)=-(\beta_2-\beta_1)Jm^*(\beta_1)<0$ となるので，$\psi$ の符号から $m^*(\beta_1)<m^*(\beta_2)$（狭義単調増加）である．
+\item $h>0$ のとき：$m\in(0,1]$ について $f_{\beta,h}(-m)=f_{\beta,0}(m)+hm>f_{\beta,0}(m)-hm=f_{\beta,h}(m)$ であり，また $f_{\beta,h}'(0)=-h<0$ なので最小点は $(0,1)$ にのみ現れる．$[0,1)$ 上で $\psi_h(m)\defeq\psi(m)-\beta h$ は $\psi_h(0)=-\beta h<0$，$\lim_{m\uparrow1}\psi_h(m)=+\infty$ であり，$\psi_h'(m)=\psi'(m)$ は高々 1 回しか符号を変えない（$-$ から $+$ へ）ため，$\psi_h(m)=0$ は $(0,1)$ に唯一の解 $m(\beta,h)$ をもち，$\mathcal M(\beta,h)=\{m(\beta,h)\}$．$|m_N|\le1$ と (1) の集中評価から，$\forall\epsilon>0$ に対し $|\mathbb E_{\mu_{N,\beta,h}}[m_N]-m(\beta,h)|\le\epsilon+2\mu_{N,\beta,h}(|m_N-m(\beta,h)|\ge\epsilon)\to\epsilon$ なので期待値も $m(\beta,h)$ に収束する．$h<0$ の場合は対称性 $\sigma\mapsto-\sigma$ による．$h\downarrow0$ で $m(\beta,h)$ は単調減少して下界 $0$ をもち，極限 $m_+\ge0$ は $\psi(m_+)=0$（$\beta>\beta_c$ のときは $m(\beta,h)>m^*(\beta)$ より $m_+\ge m^*(\beta)>0$）を満たすので，$\beta>\beta_c$ で $m^*(\beta)$，$\beta\le\beta_c$ で $0$ に収束する．
+\end{itemize}
+
+(3) $\operatorname{artanh}m=\sum_{k=0}^\infty\frac{m^{2k+1}}{2k+1}=m+\frac{m^3}3+O(m^5)$（$m\to0$）を項別積分して $I(m)=\frac{m^2}2+\frac{m^4}{12}+O(m^6)$ を得る．これを $f_{\beta,0}(m)$ に代入し $\beta=T^{-1}$，$J=T_c$ を用いれば Landau 展開を得る．
+\begin{itemize}
+\item $\hat\beta=\frac12$：$\beta\downarrow\beta_c$ で $m^*(\beta)\downarrow m_+>0$ と仮定すると $\operatorname{artanh}m_+\le\beta_c Jm_+=m_+$ となり矛盾する（$m>0$ で $\operatorname{artanh}m>m$）から $m^*(\beta)\to0$．よって $\operatorname{artanh}m^*(\beta)=\beta J m^*(\beta)$ を展開すると $1+\frac{m^*(\beta)^2}3+O(m^*(\beta)^4)=\beta J=1+J(\beta-\beta_c)$ となり，$m^*(\beta)=\sqrt{3J}(\beta-\beta_c)^{1/2}(1+o(1))$．
+\item $\gamma=1$：$\beta<\beta_c$ のとき $F(\beta,h,m)\defeq m-\tanh(\beta(Jm+h))$ は $C^\infty$ であり，$F(\beta,0,0)=0$ かつ $\partial_m F(\beta,0,0)=1-\beta J>0$．陰関数定理より $h\mapsto m(\beta,h)$（$h\to0$ で $m(\beta,h)\to0$ かつ各 $h$ で解は一意なので陰関数の枝と一致する）は $h=0$ の近傍で $C^1$ であり，$\partial_h m(\beta,0)=-\partial_h F/\partial_m F\big|_{h=m=0}=\frac{\beta}{1-\beta J}=\frac{\beta\beta_c}{\beta_c-\beta}$．
+\item $\delta=3$：$\beta=\beta_c=J^{-1}$ のとき $m(\beta_c,h)\to0$（$h\downarrow0$）かつ $\operatorname{artanh}m(\beta_c,h)=m(\beta_c,h)+\frac{h}{J}$．展開して $\frac13 m(\beta_c,h)^3\bigl(1+O(m(\beta_c,h)^2)\bigr)=\frac{h}{J}$ を得るので，$m(\beta_c,h)=(3h/J)^{1/3}(1+o(1))$．\qedhere
+\end{itemize}
+\end{proof}
+
 \begin{remark}[【発見的】Landau 理論]
-Landau 理論では，自由エネルギーを秩序変数 $m$ の関数 $f(m)=a(T-T_c)m^2+bm^4$（$a,b>0$）として展開し，$T<T_c$ における正の最小点として $m^*\propto(T_c-T)^{1/2}$ を得る（$\hat\beta=\frac12$）．これは自由エネルギーが $m$ について解析的であるという仮定に基づき，揺らぎを無視している．$d\ge4$ では揺らぎが重要でなく Landau 理論（平均場理論）の指数が正しい（定理~\ref{thm:51-known-exponents}(2)）が，$d=2,3$ では正しくない（$d=2$ で $\hat\beta=\frac18$）．Landau 理論が成り立つ次元の下限 $d=4$ を\textbf{上部臨界次元}という（Ginzburg の判定条件）．
+\index{じょうぶりんかいじげん@上部臨界次元}%
+定理~\ref{thm:51-curie-weiss} の Curie--Weiss 模型では，すべてのスピン対が $1/N$ の重みで結合しているため空間構造がなく，平均磁化 $m_N$ の揺らぎが抑えられて Landau 型自由エネルギーが厳密に導かれた．これに対し，有限次元格子 $\Z^d$ 上の短距離相互作用模型について，自由エネルギーを秩序変数 $m$ の関数 $f(m)=a(T-T_c)m^2+bm^4$（$a,b>0$，$T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}$）として展開し，$T<T_c$ における正の最小点として $m^*\propto(T_c-T)^{1/2}$ を得る（$\hat\beta=\frac12$）のが現象論的な \textbf{Landau 理論}である．これは自由エネルギーが $m$ について解析的であるという仮定に基づき，空間的揺らぎを無視している．$d\ge4$ では揺らぎが重要でなく Landau 理論（平均場理論）の指数が正しい（定理~\ref{thm:51-known-exponents}(2)）が，$d=2,3$ では正しくない（$d=2$ で $\hat\beta=\frac18$）．Landau 理論が成り立つ次元の下限 $d=4$ を\textbf{上部臨界次元}という（Ginzburg の判定条件）．
 \end{remark}
 
 \begin{remark}[【発見的】繰り込み群と $\epsilon$ 展開]
