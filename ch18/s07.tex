@@ -1,18 +1,48 @@
 \section{ベクトル束に値をもつ微分形式}\label{sec:18-7}
 
 \begin{definition}
-ベクトル束 $E$ に値をもつ $k$ 形式の空間を $\Omega^k(M;E)=\Gamma(\Lambda^kT^*M\otimes E)$ とする．楔積 $\Omega^k(M;\operatorname{End}E)\times\Omega^l(M;E)\to\Omega^{k+l}(M;E)$ が $(\alpha\otimes A)\wedge(\beta\otimes s)\defeq(\alpha\wedge\beta)\otimes A(s)$ の双線形拡張で定まり，また Lie 環 $\mathfrak g$ に値をもつ形式の空間を自明束を用いて $\Omega^k(M;\mathfrak g)\defeq\Omega^k(M;M\times\mathfrak g)$ とおくと，1 形式 $\alpha,\beta\in\Omega^1(M;\mathfrak g)$ の括弧 $[\alpha\wedge\beta]\in\Omega^2(M;\mathfrak g)$ が $[\alpha\wedge\beta](X,Y)=[\alpha(X),\beta(Y)]-[\alpha(Y),\beta(X)]$ により定まる．
+\index{りーかん@Lie 環}%
+体 $\K$（$\R$ または $\C$）上の有限次元ベクトル空間 $\mathfrak g$ に，双線形・反対称（$[X,Y]=-[Y,X]$）かつ Jacobi 恒等式 $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ を満たす括弧積 $[\cdot,\cdot]\colon\mathfrak g\times\mathfrak g\to\mathfrak g$ を備えたものを\textbf{Lie 環}（Lie 代数）という（一般論は後の ch22 \S\ref{sec:22-1} で扱う；例として $\mathfrak{gl}(n,\K)=M_n(\K)$ に $[A,B]=AB-BA$ を入れたものがある）．
+
+ベクトル束 $E$ に値をもつ $k$ 形式の空間を $\Omega^k(M;E)=\Gamma(\Lambda^kT^*M\otimes E)$ とする．楔積 $\Omega^k(M;\operatorname{End}E)\times\Omega^l(M;E)\to\Omega^{k+l}(M;E)$ が $(\alpha\otimes A)\wedge(\beta\otimes s)\defeq(\alpha\wedge\beta)\otimes A(s)$ の双線形拡張で定まり，また Lie 環 $\mathfrak g$ に値をもつ形式の空間を自明束を用いて $\Omega^k(M;\mathfrak g)\defeq\Omega^k(M;M\times\mathfrak g)$ とおくと，一般の $\alpha\in\Omega^k(M;\mathfrak g)$, $\beta\in\Omega^l(M;\mathfrak g)$ の括弧積 $[\alpha\wedge\beta]\in\Omega^{k+l}(M;\mathfrak g)$ が
+\[
+[\alpha\wedge\beta](v_1,\dots,v_{k+l})\defeq\frac{1}{k!l!}\sum_{\sigma\in\mathfrak S_{k+l}}\operatorname{sgn}(\sigma)\,\bigl[\alpha\bigl(v_{\sigma(1)},\dots,v_{\sigma(k)}\bigr),\,\beta\bigl(v_{\sigma(k+1)},\dots,v_{\sigma(k+l)}\bigr)\bigr]
+\]
+により定まる．$\mathfrak g$ の基底 $\{e_a\}$ をとって $\alpha=\sum_a\alpha^a\otimes e_a$, $\beta=\sum_b\beta^b\otimes e_b$ と表すと $[\alpha\wedge\beta]=\sum_{a,b}(\alpha^a\wedge\beta^b)\otimes[e_a,e_b]$ となり，特に $k=l=1$ では $[\alpha\wedge\beta](X,Y)=[\alpha(X),\beta(Y)]-[\alpha(Y),\beta(X)]$ である．また自明束 $M\times\mathfrak g$ 上では成分ごとの外微分 $d(\sum_a\alpha^a\otimes e_a)\defeq\sum_a d\alpha^a\otimes e_a$ が基底によらず定まる．
 \end{definition}
 
+\begin{proposition}[$\mathfrak g$ 値形式の括弧積の性質]\label{prop:18-lie-bracket}
+$\alpha\in\Omega^k(M;\mathfrak g)$, $\beta\in\Omega^l(M;\mathfrak g)$, $\gamma\in\Omega^m(M;\mathfrak g)$ について次が成り立つ．
+\begin{enumerate}
+\item（次数付き反対称性）$[\beta\wedge\alpha]=-(-1)^{kl}[\alpha\wedge\beta]$，すなわち $[\alpha\wedge\beta]=(-1)^{kl+1}[\beta\wedge\alpha]$．
+\item（次数付き Jacobi 恒等式）
+\[
+(-1)^{km}[[\alpha\wedge\beta]\wedge\gamma]+(-1)^{lk}[[\beta\wedge\gamma]\wedge\alpha]+(-1)^{ml}[[\gamma\wedge\alpha]\wedge\beta]=0
+\]
+（同値に $[\alpha\wedge[\beta\wedge\gamma]]=[[\alpha\wedge\beta]\wedge\gamma]+(-1)^{kl}[\beta\wedge[\alpha\wedge\gamma]]$）．特に 1 形式 $\omega\in\Omega^1(M;\mathfrak g)$ について $[[\omega\wedge\omega]\wedge\omega]=0$．
+\item（外微分との両立性）$d[\alpha\wedge\beta]=[d\alpha\wedge\beta]+(-1)^k[\alpha\wedge d\beta]$．
+\item（行列 Lie 環の場合）$\mathfrak g\subset\mathfrak{gl}(n,\K)=M_n(\K)$（$[A,B]=AB-BA$）では，行列の積と外積による $(\alpha\wedge\beta)_{ij}\defeq\sum_r\alpha_{ir}\wedge\beta_{rj}$ を用いて $[\alpha\wedge\beta]=\alpha\wedge\beta-(-1)^{kl}\beta\wedge\alpha$ となる．特に 1 形式 $\omega$ について $\frac12[\omega\wedge\omega]=\omega\wedge\omega$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\mathfrak g$ の基底 $\{e_a\}$ で $\alpha=\sum_a\alpha^a\otimes e_a$, $\beta=\sum_b\beta^b\otimes e_b$, $\gamma=\sum_c\gamma^c\otimes e_c$ と展開する．
+(1) $\beta^b\wedge\alpha^a=(-1)^{kl}\alpha^a\wedge\beta^b$ と $[e_b,e_a]=-[e_a,e_b]$ から直ちに従う．
+(2) $[[\alpha\wedge\beta]\wedge\gamma]=\sum_{a,b,c}(\alpha^a\wedge\beta^b\wedge\gamma^c)\otimes[[e_a,e_b],e_c]$．巡回置換について $\beta^b\wedge\gamma^c\wedge\alpha^a=(-1)^{k(l+m)}\alpha^a\wedge\beta^b\wedge\gamma^c$ および $\gamma^c\wedge\alpha^a\wedge\beta^b=(-1)^{m(k+l)}\alpha^a\wedge\beta^b\wedge\gamma^c$ を用いれば，左辺は $(-1)^{km}\sum_{a,b,c}(\alpha^a\wedge\beta^b\wedge\gamma^c)\otimes([[e_a,e_b],e_c]+[[e_b,e_c],e_a]+[[e_c,e_a],e_b])=0$（$\mathfrak g$ の Jacobi 恒等式）．同様に $[e_a,[e_b,e_c]]=[[e_a,e_b],e_c]+[e_b,[e_a,e_c]]$ から $[\alpha\wedge[\beta\wedge\gamma]]=[[\alpha\wedge\beta]\wedge\gamma]+(-1)^{kl}[\beta\wedge[\alpha\wedge\gamma]]$ も従い，$k=l=m=1$ で $\alpha=\beta=\gamma=\omega$ とおけば $-3[[\omega\wedge\omega]\wedge\omega]=0$．
+(3) $e_a$ は定数なので $d[\alpha\wedge\beta]=\sum_{a,b}d(\alpha^a\wedge\beta^b)\otimes[e_a,e_b]=\sum_{a,b}(d\alpha^a\wedge\beta^b+(-1)^k\alpha^a\wedge d\beta^b)\otimes[e_a,e_b]=[d\alpha\wedge\beta]+(-1)^k[\alpha\wedge d\beta]$．
+(4) $[e_a,e_b]=e_ae_b-e_be_a$ を代入し，$\sum_{a,b}(\alpha^a\wedge\beta^b)e_be_a=(-1)^{kl}\sum_{a,b}(\beta^b\wedge\alpha^a)e_be_a=(-1)^{kl}\beta\wedge\alpha$ を用いる．
+\end{proof}
+
 \begin{remark}
-$E$ 値の形式には，外微分 $d$ の\emph{自然な}拡張が存在しない．局所枠 $e$ で $s=\sum s^ae_a$ と書いて $ds=\sum ds^a\otimes e_a$ と定めると，別の局所枠 $e'=eg$（$g$ は $\GL(r,\K)$ 値関数）では成分列ベクトル $\mathbf s=(s^a)$ が $\mathbf s'=g^{-1}\mathbf s$ と変換され，$d\mathbf s'=g^{-1}d\mathbf s+d(g^{-1})\mathbf s\ne g^{-1}d\mathbf s$（$dg$ の項が現れる）．この「余分な項」を打ち消すために導入されるのが接続（共変微分）であり（ch27），物理ではゲージ場である（ch68）．\end{remark}
+一般のベクトル束 $E$ 値の形式には，外微分 $d$ の\emph{自然な}拡張が存在しない．局所枠 $e$ で $s=\sum s^ae_a$ と書いて $ds=\sum ds^a\otimes e_a$ と定めると，別の局所枠 $e'=eg$（$g$ は $\GL(r,\K)$ 値関数）では成分列ベクトル $\mathbf s=(s^a)$ が $\mathbf s'=g^{-1}\mathbf s$ と変換され，$d\mathbf s'=g^{-1}d\mathbf s+d(g^{-1})\mathbf s\ne g^{-1}d\mathbf s$（$dg$ の項が現れる）．この「余分な項」を打ち消すために導入されるのが接続（共変微分）であり（後の ch27 で定義する），物理ではゲージ場である（後の ch68 参照）．
+\end{remark}
 
 
 \subsection*{\S\ref{sec:18-7} の演習}
 
 \begin{exercise}\label{ex:18-s7-MC}
-行列 Lie 群 $G\subset \GL(n,\K)$ 上の Maurer--Cartan 形式 $\theta=g^{-1}dg\in\Omega^1(G;\mathfrak g)$ が $d\theta+\frac12[\theta\wedge\theta]=0$ を満たすことを示せ．
+\index{ぎょうれつりーぐん@行列 Lie 群}\index{まうらーかるたんけいしき@Maurer--Cartan 形式}%
+$\GL(n,\K)$ の部分多様体で積と逆行列について閉じたもの $G\subset \GL(n,\K)$（\textbf{行列 Lie 群}；一般の Lie 群は後の ch22 で定義する）に対し，$\mathfrak g\defeq T_IG\subset M_n(\K)$ は Lie 環をなす．包含写像 $g\colon G\hookrightarrow M_n(\K)$ に対して $\theta\defeq g^{-1}dg\in\Omega^1(G;\mathfrak g)$（すなわち $\theta_g(v)=g^{-1}v\in T_IG$）を \textbf{Maurer--Cartan 形式}という．$\theta$ が Maurer--Cartan 方程式 $d\theta+\frac12[\theta\wedge\theta]=0$ を満たすことを示せ．
 \end{exercise}
 \begin{solution}
-$d(g^{-1})=-g^{-1}dg\,g^{-1}$ から $d\theta=-g^{-1}dg\wedge g^{-1}dg=-\theta\wedge\theta$（行列の楔積）．行列値 1 形式について $\theta\wedge\theta(X,Y)=\theta(X)\theta(Y)-\theta(Y)\theta(X)=[\theta(X),\theta(Y)]=\frac12[\theta\wedge\theta](X,Y)$．
+$d(g^{-1})=-g^{-1}dg\,g^{-1}$ から $d\theta=-g^{-1}dg\wedge g^{-1}dg=-\theta\wedge\theta$（行列の積と外積）．命題~\ref{prop:18-lie-bracket}(4) より $\frac12[\theta\wedge\theta]=\theta\wedge\theta$ なので $d\theta+\frac12[\theta\wedge\theta]=0$．
 \end{solution}
