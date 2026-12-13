@@ -1,10 +1,10 @@
 \section{量子推定理論}\label{sec:65-7}
 
-$\theta\in\Theta\subset\R$（開区間）について，$\theta\mapsto\rho_\theta\in\mathcal D(\C^d)$ を $C^1$ 級の族とし，すべての $\theta$ で $\rho_\theta>0$（可逆）とする．
+$\theta\in\Theta\subset\R$（開区間）について，$\theta\mapsto\rho_\theta\in\mathcal D(\C^d)$ を $C^1$ 級の族とする．
 
 \begin{definition}[SLD と量子 Fisher 情報量]\label{def:65-sld}
 \index{たいしょうたいすうびぶん@対称対数微分}\index{えすえるでぃーふぃっしゃーじょうほうりょう@SLD Fisher 情報量}%
-$\partial_\theta\rho_\theta=\frac12(\rho_\theta L_\theta+L_\theta\rho_\theta)$ を満たす自己共役行列 $L_\theta$ を\textbf{対称対数微分}（SLD）といい，$J_\theta\defeq\Tr(\rho_\theta L_\theta^2)$ を \textbf{SLD Fisher 情報量}という．$\rho>0$ のとき，$X\mapsto\frac12(\rho X+X\rho)$ は自己共役行列の空間上の可逆写像（$\rho$ の固有基底で $(p_i+p_j)/2$ 倍）なので，$L_\theta$ は一意に存在する．
+$\partial_\theta\rho_\theta=\frac12(\rho_\theta L_\theta+L_\theta\rho_\theta)$ を満たす自己共役行列 $L_\theta$ を\textbf{対称対数微分}（SLD）といい，$J_\theta\defeq\Tr(\rho_\theta L_\theta^2)$ を \textbf{SLD Fisher 情報量}という．$\rho_\theta>0$ のとき，$X\mapsto\frac12(\rho_\theta X+X\rho_\theta)$ は自己共役行列の空間上の可逆写像（$\rho_\theta$ の固有基底で $(p_i+p_j)/2$ 倍）なので $L_\theta$ は一意に存在する．一般の $C^1$ 級族（$\rho_\theta$ が可逆でない場合を含む）でも，$v\in\ker\rho_\theta$ に対し $s\mapsto\ip{v}{\rho_s v}\ge0$ が $s=\theta$ で最小値 $0$ をとることから $\ip{v}{(\partial_\theta\rho_\theta)v}=0$ となり，$\partial_\theta\rho_\theta$ の $\ker\rho_\theta$ 上のブロックは $0$ なので $L_\theta$ が存在する．解が複数あっても差 $\Delta$ は $\rho_\theta\Delta+\Delta\rho_\theta=0$ より $\rho_\theta\Delta=0$ を満たすため，$J_\theta=\Tr(\rho_\theta L_\theta^2)$ は $L_\theta$ の選び方によらない（特に純粋状態 $\rho_\theta^2=\rho_\theta$ では両辺を微分して $L_\theta=2\partial_\theta\rho_\theta$ が SLD 方程式を満たす）．
 \end{definition}
 
 \begin{lemma}[古典 Fisher 情報量の上界（Braunstein--Caves）]\label{lem:65-braunstein-caves}
@@ -19,20 +19,21 @@ $p(x)$ で割って $x$ について和をとると $F\le\sum_x\Tr(\rho LE_xL)=\
 \end{proof}
 
 \begin{theorem}[量子 Cramér--Rao 不等式]\label{thm:65-qcr}
-POVM $\{E_x\}$ と推定量 $\hat\theta\colon X\to\R$ が不偏（$\sum_x\hat\theta(x)p_\theta(x)=\theta$，すべての $\theta$）ならば
+\index{きょくしょふへん@局所不偏}%
+POVM $\{E_x\}$ と推定量 $\hat\theta\colon X\to\R$ について $m(\theta)\defeq\sum_x\hat\theta(x)p_\theta(x)$ とおく．ある点 $\theta_0\in\Theta$ で\textbf{局所不偏}，すなわち $m(\theta_0)=\theta_0$ かつ $\partial_\theta m(\theta_0)=1$ ならば，$J_{\theta_0}>0$ であり
 \[
-\operatorname{Var}_\theta(\hat\theta)\defeq\sum_x(\hat\theta(x)-\theta)^2p_\theta(x)\ge\frac1{J_\theta}.
+\operatorname{Var}_{\theta_0}(\hat\theta)\defeq\sum_x(\hat\theta(x)-\theta_0)^2p_{\theta_0}(x)\ge\frac1{J_{\theta_0}}.
 \]
-$n$ 個の独立なコピー $\rho_\theta^{\otimes n}$ に対する（任意の，合成系の）測定と不偏推定量については $\operatorname{Var}\ge\frac1{nJ_\theta}$．
+特に，すべての $\theta\in\Theta$ で不偏（$m(\theta)=\theta$）ならば各 $\theta$ でこの下界が成り立つ．$n$ 個の独立なコピー $\rho_\theta^{\otimes n}$ に対する（任意の，合成系の）測定と点 $\theta_0$ で局所不偏な推定量については $\operatorname{Var}_{\theta_0}(\hat\theta)\ge\frac1{nJ_{\theta_0}}$．
 \end{theorem}
 \begin{proof}
-不偏性を $\theta$ で微分すると $\sum_x\hat\theta(x)\partial p(x)=1$，また $\sum_x\partial p(x)=0$ なので $\sum_x(\hat\theta(x)-\theta)\partial p(x)=1$．Cauchy--Schwarz の不等式から
+$\theta=\theta_0$ で評価する．$\sum_x\hat\theta(x)\partial_\theta p_{\theta_0}(x)=\partial_\theta m(\theta_0)=1$ であり，また $\sum_x p_\theta(x)=1$ を微分して $\sum_x\partial_\theta p_{\theta_0}(x)=0$ を得るので，$\sum_x(\hat\theta(x)-\theta_0)\partial_\theta p_{\theta_0}(x)=1$．$p_{\theta_0}(x)=0$ の点では $p_\theta(x)\ge0$ が $\theta_0$ で最小値をとるため $\partial_\theta p_{\theta_0}(x)=0$ であるから，和は $p_{\theta_0}(x)>0$ に限ってよい．Cauchy--Schwarz の不等式と補題~\ref{lem:65-braunstein-caves} から
 \[
-1\le\sum_x(\hat\theta(x)-\theta)^2p(x)\cdot\sum_x\frac{(\partial p(x))^2}{p(x)}=\operatorname{Var}(\hat\theta)F_\theta(E)\le\operatorname{Var}(\hat\theta)J_\theta
+1\le\sum_{x:\,p_{\theta_0}(x)>0}(\hat\theta(x)-\theta_0)^2p_{\theta_0}(x)\cdot\sum_{x:\,p_{\theta_0}(x)>0}\frac{(\partial_\theta p_{\theta_0}(x))^2}{p_{\theta_0}(x)}=\operatorname{Var}_{\theta_0}(\hat\theta)F_{\theta_0}(E)\le\operatorname{Var}_{\theta_0}(\hat\theta)J_{\theta_0}
 \]
-（補題~\ref{lem:65-braunstein-caves}；$p(x)=0$ の点では $\partial p(x)=0$：$p\ge0$ が最小値をとるので）．$n$ コピーについて，$\rho_\theta^{\otimes n}$ の SLD は $L^{(n)}=\sum_iL_{(i)}$（第 $i$ 成分に $L$）で，$\Tr(\rho^{\otimes n}L_{(i)}L_{(j)})=\Tr(\rho L)^2=0$（$i\ne j$；$\Tr(\rho L)=\Tr\partial\rho=0$）から $J^{(n)}=nJ$．
+より $J_{\theta_0}>0$ と求める不等式を得る．$n$ コピーについて，$\rho_\theta^{\otimes n}$ の SLD の一つとして $L^{(n)}=\sum_iL_{(i)}$（第 $i$ 成分に $L$）がとれ，$\Tr(\rho^{\otimes n}L_{(i)}L_{(j)})=\Tr(\rho L)^2=0$（$i\ne j$；$\Tr(\rho L)=\Tr\partial\rho=0$）から $J^{(n)}=nJ$．
 \end{proof}
 
 \begin{example}[時間とエネルギーの不確定性関係]
-$\rho_t=e^{-\ii tH}\rho e^{\ii tH}$ について，$\rho$ が純粋状態 $\ket\psi$ ならば $J_t=4(\Delta_\psi H)^2$（$L_t=2(\ket{\partial\psi}\bra\psi+\ket\psi\bra{\partial\psi})$ の計算；純粋状態では $\rho>0$ の仮定を外して極限で定義する）．よって時刻 $t$ の不偏推定量について $\Delta t\cdot\Delta H\ge\frac12$（Mandelstam--Tamm 型の不等式）．時間は作用素でないが（Pauli の定理：下に有界な Hamiltonian と正準共役な自己共役作用素は存在しない），推定理論の枠組みでは不確定性関係が意味をもつ（\RLabel{引用}\cite{Q19}）．
+$\rho_t=e^{-\ii tH}\rho e^{\ii tH}$ について，$\rho$ が純粋状態 $\ket\psi$ ならば $\rho_t^2=\rho_t$ より $L_t=2\dot\rho_t=2(\ket{\partial\psi_t}\bra{\psi_t}+\ket{\psi_t}\bra{\partial\psi_t})$（$\ket{\psi_t}\defeq e^{-\ii tH}\ket\psi$）が SLD 方程式を満たし，$L_t\ket{\psi_t}=-2\ii(H-\ip\psi{H\psi})\ket{\psi_t}$ から $J_t=4(\Delta_\psi H)^2$．なお有限次元かつ有限個の測定結果では，$T\defeq\sum_x\hat t(x)E_x$ とおくと $m(t)=\Tr(\rho_t T)$ はエネルギー差を周波数とする有限個の指数関数の和（実解析的）かつ有界（$|m(t)|\le\norm{T}$）なので，開区間全体で $m(t)=t$ となる測定・推定量は存在しない．しかし定理~\ref{thm:65-qcr} は評価点 $t_0$ での局所不偏性のみから成立し，補題~\ref{lem:65-braunstein-caves} の証明には $\rho_t$ の可逆性も極限も不要なので，点 $t_0$ で局所不偏な時刻推定量の標準偏差 $\Delta t\defeq\sqrt{\operatorname{Var}_{t_0}(\hat t)}$ について $\Delta t\cdot\Delta H\ge\frac12$（Mandelstam--Tamm 型の不等式）が成り立つ（$\Delta_\psi H>0$ ならば $t_0\mathbf 1+J_{t_0}^{-1}L_{t_0}$ のスペクトル分解がそのような測定を与える）．時間は作用素でないが（Pauli の定理：下に有界な Hamiltonian と正準共役な自己共役作用素は存在しない），推定理論の枠組みでは不確定性関係が意味をもつ（\RLabel{引用}\cite{Q19}）．
 \end{example}
