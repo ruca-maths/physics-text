@@ -45,3 +45,44 @@ $\{-1,1\}^\Lambda$ 上の $\mu(\sigma)\propto\exp\bigl(\sum_BJ_B\sigma_B\bigr)$�
 (I) $e^{J_B\sigma_B}=\sum_n\frac{J_B^n}{n!}\sigma_B^n$ と展開すると，$Z\langle\sigma_A\rangle$ は非負係数の $\sum_\sigma\prod_x\sigma_x^{m_x}$ の和で，各項は $2^{|\Lambda|}$（すべての $m_x$ が偶数）か $0$．
 (II) 独立な複製 $\sigma,\sigma'$ を考えると $\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle=\frac12\langle(\sigma_A-\sigma'_A)(\sigma_B-\sigma'_B)\rangle_{\mu\otimes\mu}$．$\sigma'_x=\sigma_xt_x$（$t_x\in\{\pm1\}$）と変数変換すると，重みは $\exp\bigl(\sum_CJ_C\sigma_C(1+t_C)\bigr)$，被積分関数は $\sigma_A\sigma_B(1-t_A)(1-t_B)$．各 $t$ を固定して $\sigma$ について和をとると，(I) と同じ展開（係数 $J_C(1+t_C)\ge0$）により非負で，$(1-t_A)(1-t_B)\ge0$．$t$ について和をとって非負．最後の主張は $\partial_{J_B}\log Z=\langle\sigma_B\rangle$ から．
 \end{proof}
+
+\subsection{転送行列法と 1 次元 Ising 模型の厳密解}
+
+次節 \S\ref{sec:51-2} で $d\ge 2$ 次元の Ising 模型が相転移を起こすことを証明する前に，$d=1$ 次元でなぜ相転移が起きないかを \textbf{転送行列法}によって厳密に解き明かそう．
+
+\begin{definition}[転送行列]\label{def:51-transfer-matrix}
+\index{てんそうぎょうれつ@転送行列}%
+周期境界条件 $\sigma_{N+1}\equiv\sigma_1$ をもつ $1$ 次元最近接強磁性 Ising 鎖（結合定数 $J>0$，一様外場 $h\in\R$，$H_N(\sigma)=-J\sum_{i=1}^N\sigma_i\sigma_{i+1}-h\sum_{i=1}^N\sigma_i$）に対し，隣接する $2$ サイトの状態の対 $(s,s')\in\{+1,-1\}^2$ にボルツマン重みを割り当てる $2\times 2$ 実対称正値行列
+\[
+T_{s,s'}\defeq\exp\Bigl(\beta J s s'+\frac{\beta h}{2}(s+s')\Bigr),\qquad\text{すなわち}\qquad T=\begin{pmatrix} \ee^{\beta(J+h)} & \ee^{-\beta J} \\ \ee^{-\beta J} & \ee^{\beta(J-h)} \end{pmatrix}
+\]
+を\textbf{転送行列}という．このとき分配関数は行列積のトレース $Z_N(\beta,h)=\sum_{\sigma_1,\dots,\sigma_N}\prod_{i=1}^N T_{\sigma_i,\sigma_{i+1}}=\Tr(T^N)$ と書ける．
+\end{definition}
+
+\begin{theorem}[1 次元 Ising 模型の厳密解]\label{thm:51-1d-ising}
+定義~\ref{def:51-transfer-matrix} の $1$ 次元 Ising 鎖（$\beta>0$，$J>0$）について次が成り立つ：
+\begin{enumerate}
+\item $T$ の $2$ つの固有値は
+\[
+\lambda_\pm(\beta,h)=\ee^{\beta J}\cosh(\beta h)\pm\sqrt{\ee^{2\beta J}\sinh^2(\beta h)+\ee^{-2\beta J}}
+\]
+であり，任意の $(\beta,h)\in(0,\infty)\times\R$ で $\lambda_+>\lambda_->0$ が厳密に成り立つ．したがって熱力学的極限の自由エネルギー密度 $f(\beta,h)\defeq-\lim_{N\to\infty}(\beta N)^{-1}\log Z_N(\beta,h)=-\beta^{-1}\log\lambda_+(\beta,h)$ は $(\beta,h)$ に関し実解析的であり，正温度 $T>0$ で相転移は存在しない（自発磁化は $m^*(\beta)=\lim_{h\downarrow 0}\partial_h(-f)(\beta,h)=0$）．
+\item ゼロ磁場 $h=0$ において $\lambda_+=2\cosh(\beta J)$，$\lambda_-=2\sinh(\beta J)$ であり，$N\to\infty$ の極限における $2$ 点相関関数は距離 $r\ge 0$ に対し指数減衰する：
+\[
+\langle\sigma_0\sigma_r\rangle\defeq\lim_{N\to\infty}\langle\sigma_1\sigma_{r+1}\rangle_N=(\tanh\beta J)^r=\ee^{-r/\xi(\beta)},\qquad \xi(\beta)^{-1}=\log\frac{\lambda_+}{\lambda_-}=-\log\tanh(\beta J)>0.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\tr T=\ee^{\beta J}(\ee^{\beta h}+\ee^{-\beta h})=2\ee^{\beta J}\cosh(\beta h)$，$\det T=\ee^{2\beta J}-\ee^{-2\beta J}>0$ より特性方程式 $\lambda^2-(\tr T)\lambda+\det T=0$ の解が $\lambda_\pm$ である．根号内 $\ee^{2\beta J}\sinh^2(\beta h)+\ee^{-2\beta J}\ge\ee^{-2\beta J}>0$ なので $\lambda_+>\lambda_-$ であり，$\lambda_+\lambda_-=\det T>0$ かつ $\lambda_+>0$ から $\lambda_->0$ も従う．よって $Z_N=\lambda_+^N+\lambda_-^N=\lambda_+^N\bigl(1+(\lambda_-/\lambda_+)^N\bigr)$ となり，$0<\lambda_-/\lambda_+<1$ から $N\to\infty$ で $\frac{1}{N}\log Z_N\to\log\lambda_+(\beta,h)$ である．根号内の式が恒等的に正ゆえ $\lambda_+(\beta,h)$ は $(\beta,h)\in(0,\infty)\times\R$ 上で実解析的であり，$\partial_h\lambda_+(\beta,0)=0$ より $m^*(\beta)=0$ となる．
+
+(2) $h=0$ では $\tr T=2\cosh(\beta J)$，平方根は $\ee^{-\beta J}$ と直ちに求まり $\lambda_\pm=\ee^{\beta J}\pm\ee^{-\beta J}$．正規直交固有ベクトルは $v_+=\frac{1}{\sqrt 2}\binom{1}{1}$，$v_-=\frac{1}{\sqrt 2}\binom{1}{-1}$ であり，スピン演算子 $S\defeq\mathrm{diag}(1,-1)$ は $Sv_+=v_-$, $Sv_-=v_+$ と両者を入れ替える．よって $Z_N\langle\sigma_1\sigma_{r+1}\rangle_N=\Tr(S T^r S T^{N-r})=\ip{v_+}{S T^r S T^{N-r}v_+}+\ip{v_-}{S T^r S T^{N-r}v_-}=\lambda_-^r\lambda_+^{N-r}+\lambda_+^r\lambda_-^{N-r}$ となり，$Z_N=\lambda_+^N+\lambda_-^N$ で割って $N\to\infty$ の極限をとれば $(\lambda_-/\lambda_+)^r=(\tanh\beta J)^r$ を得る．
+\end{proof}
+
+\begin{corollary}[1 次元有限レンジ相互作用での相転移不在]\label{cor:51-perron-frobenius}
+$1$ 次元格子 $\Z$ 上の有限状態スピン $\{1,\dots,q\}$（各サイト）をもつ任意の有限到達距離（range $R<\infty$）並進不変模型の周期分配関数は，隣接する $R$ サイトブロックの状態を添字とする $q^R\times q^R$ 正値転送行列 $T>0$ のトレース $Z_N=\Tr(T^{N/R})$ で与えられる．正値行列に対する \textbf{Perron--Frobenius の定理}\index{Perron--Frobeniusのていり@Perron--Frobenius の定理}（\RLabel{引用}\cite{T06}）により最大固有値 $\lambda_+$ は単純（非縮退）かつ結合定数・温度に実解析的に依存し，かつ連結 $2$ 点相関は比率 $\le(\lambda_2/\lambda_+)^{r/R}$ で指数減衰するため，有限温度 $T>0$ で相転移は起こらない（次節 \S\ref{sec:51-2} で示す $d\ge 2$ の強磁性相転移との決定的な対比）．
+\end{corollary}
+
+\begin{remark}[量子・古典対応：$d$ 次元量子スピン系と $(d+1)$ 次元古典転送行列]
+正値対称転送行列 $T$ は $T=\ee^{-a H_{\mathrm{eff}}}$ の形に書け，$1$ 次元（一般に $d$ 次元）空間方向への転送ステップ数を虚時間 $\beta=N a$ とみなすことで，$d$ 次元量子系の虚時間発展 $\ee^{-\beta H}$（後の ch52 \S\ref{sec:52-9}・ch58 \S\ref{sec:58-7}）が $(d+1)$ 次元古典格子模型の転送行列の連続時間極限（$a\to 0$）と対応する．たとえば $2$ 次元古典 Ising 模型の転送行列の異方極限から $1$ 次元量子横磁場 Ising 鎖（ch52 定理~\ref{thm:52-tfim}）が得られ，この量子・古典対応は第 6 部の格子ゲージ理論の基盤でもある．
+\end{remark}

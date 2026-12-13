@@ -22,3 +22,45 @@
 \end{remark}
 
 \textbf{【未解決】}3 次元 Ising 模型の臨界指数の厳密な決定（共形ブートストラップの数値によれば $\eta\approx0.0363$，$\nu\approx0.6300$）と，臨界点での連続極限の存在とその共形不変性は証明されていない．
+
+\subsection{2 点相関関数・静的揺動応答関係と Ornstein--Zernike 理論}
+
+定義~\ref{def:51-exponents} で導入した磁化率 $\chi(\beta)$ と相関長 $\xi(\beta)$ は，散乱実験で観測される構造因子を通じて場の理論（質量ギャップ）と直接結ばれる．
+
+\begin{proposition}[連結 2 点相関と静的揺動応答関係]\label{prop:51-susceptibility-sum}
+\index{れんけつ2てんそうかん@連結 2 点相関}\index{せいてきこうぞういんし@静的構造因子}%
+有限格子 $\Lambda\subset\Z^d$ 上の強磁性 Ising 模型 $H_\Lambda(\sigma)=-\sum_{\{x,y\}\subset\Lambda}J_{xy}\sigma_x\sigma_y-h\sum_{x\in\Lambda}\sigma_x$ の自由エネルギー密度を $f_\Lambda(\beta,h)\defeq-\frac{1}{\beta|\Lambda|}\log Z_\Lambda(\beta,h)$，平均磁化を $m_\Lambda(\beta,h)\defeq-\partial_h f_\Lambda=\frac{1}{|\Lambda|}\sum_{x\in\Lambda}\langle\sigma_x\rangle_\Lambda$，連結 $2$ 点相関関数を $G_\Lambda(x,y)\defeq\langle\sigma_x\sigma_y\rangle_\Lambda-\langle\sigma_x\rangle_\Lambda\langle\sigma_y\rangle_\Lambda$ とおく．このとき次の\textbf{静的揺動応答関係}が成り立つ：
+\[
+\chi_\Lambda(\beta,h)\defeq\frac{\partial m_\Lambda(\beta,h)}{\partial h}=\frac{\beta}{|\Lambda|}\sum_{x,y\in\Lambda}G_\Lambda(x,y)\ge 0.
+\]
+とくに並進不変な無限体積極限で $G(0,x)\defeq\langle\sigma_0\sigma_x\rangle-\langle\sigma_0\rangle^2$ が絶対総和可能 $\sum_{x\in\Z^d}|G(0,x)|<\infty$ である相（例えば高温相 $\beta<\beta_c$ で $G(0,x)$ が相関長 $\xi$ で指数減衰する場合）では，\textbf{静的構造因子} $S(k)\defeq\sum_{x\in\Z^d}\ee^{-\ii k\cdot x}G(0,x)$（$k\in[-\pi,\pi]^d$）を用いて $\chi(\beta)=\beta\sum_{x\in\Z^d}G(0,x)=\beta\,S(0)$ が成立し，$\beta\uparrow\beta_c$ で磁化率 $\chi(\beta)$ が発散することは相関長 $\xi(\beta)$ の発散（揺らぎの空間的長距離化）の帰結に他ならない．
+\end{proposition}
+\begin{proof}
+$Z_\Lambda(\beta,h)=\sum_\sigma\exp(\beta\sum J_{xy}\sigma_x\sigma_y+\beta h\sum_x\sigma_x)$ に対して $\partial_h\log Z_\Lambda=\beta\sum_{x\in\Lambda}\langle\sigma_x\rangle_\Lambda$ であり，再び $h$ で微分すれば
+\[
+\frac{\partial^2\log Z_\Lambda}{\partial h^2}=\beta^2\Bigl(\Bigl\langle\Bigl(\sum_{x\in\Lambda}\sigma_x\Bigr)^2\Bigr\rangle_\Lambda-\Bigl\langle\sum_{x\in\Lambda}\sigma_x\Bigr\rangle_\Lambda^2\Bigr)=\beta^2\sum_{x,y\in\Lambda}G_\Lambda(x,y)\ge 0
+\]
+を得る（分散の非負性，および定理~\ref{thm:51-griffiths} の GKS II 不等式により各項 $G_\Lambda(x,y)\ge 0$）．両辺を $\beta|\Lambda|$ で割れば $\chi_\Lambda=\partial_h m_\Lambda=\frac{\beta}{|\Lambda|}\sum_{x,y}G_\Lambda(x,y)$ となる．$\Lambda\uparrow\Z^d$ において $G_\Lambda(x,y)\to G(0,y-x)$ が一様総和可能優界のもとで収束すれば（$0\le G_\Lambda(x,y)\le 1$ かつたとえば Lebowitz 不等式や高温展開による指数減衰），磁化率極限が $\beta\sum_{x\in\Z^d}G(0,x)=\beta S(0)$ と一致する．
+\end{proof}
+
+\begin{proposition}[Ornstein--Zernike 理論と Yukawa 型減衰]\label{prop:51-ornstein-zernike}
+\index{Ornstein--Zernikeりろん@Ornstein--Zernike 理論}%
+高温相（$\beta<\beta_c$，$h=0$）における粗視化秩序変数場 $\phi\colon\R^d\to\R$ の $2$ 次 Landau--Ginzburg 自由エネルギー汎関数 $F[\phi]\defeq\int_{\R^d}\bigl(\frac{c}{2}|\nabla\phi(x)|^2+\frac{r}{2}\phi(x)^2-h(x)\phi(x)\bigr)\dd^d x$（$c>0$, $r=a(T-T_c)>0$）において，Gauss 分布 $\propto\ee^{-\beta F[\phi]}$ の $2$ 点相関関数 $G(x-y)\defeq\langle\phi(x)\phi(y)\rangle=\beta^{-1}(-c\Delta+r)^{-1}(x-y)$ は次を満たす：
+\begin{enumerate}
+\item 相関長を $\xi\defeq\sqrt{c/r}\propto(T-T_c)^{-1/2}$（臨界指数 $\nu=\frac{1}{2}$）とおくと，静的構造因子（Fourier 変換 $S(k)=\int_{\R^d}\ee^{-\ii k\cdot x}G(x)\,\dd^d x$）は Lorentz 型
+\[
+S(k)=\frac{k_{\mathrm B}T}{c\,(k^2+\xi^{-2})}
+\]
+となり（小波数 X 線・中性子散乱における Ornstein--Zernike 散乱則），とくに磁化率は $\chi=\beta S(0)=\frac{1}{r}\propto(T-T_c)^{-1}$（$\gamma=1$）となる．
+\item 実空間 $d=3$ 次元では $(-c\Delta+r)G(x)=k_{\mathrm B}T\,\delta_0(x)$ の基本解（ch13 \S\ref{sec:13-8} の Klein--Gordon 演算子の Euclid 版）として \textbf{Yukawa 型減衰}
+\[
+G(x)=\frac{k_{\mathrm B}T}{4\pi c}\frac{\ee^{-|x|/\xi}}{|x|}
+\]
+を与え，臨界点 $\xi\to\infty$ でべき減衰 $G(x)\propto|x|^{-1}=|x|^{-(d-2+\eta)}$（$\eta=0$）へ移行する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $2$ 次汎関数 $\beta F[\phi]$ の生成汎関数 $\log Z[h]=\frac{\beta}{2}\ip{h}{(-c\Delta+r)^{-1}h}_{L^2}+\text{定数}$（ch13 定理~\ref{thm:13-hermite}・系~\ref{cor:13-minlos} の Gauss 測度）の $2$ 階汎関数微分により，$-c\Delta G(x)+rG(x)=\beta^{-1}\delta_0(x)=k_{\mathrm B}T\,\delta_0(x)$ を得る．ch13 \S\ref{sec:13-4} の Fourier 変換を施せば $(c|k|^2+r)S(k)=k_{\mathrm B}T$ となり，$\xi=\sqrt{c/r}$ を代入して $S(k)=\frac{k_{\mathrm B}T}{c(k^2+\xi^{-2})}$ が従う．
+
+(2) $d=3$ で $u(x)\defeq\frac{\ee^{-|x|/\xi}}{4\pi|x|}$ とおくと，$|x|>0$ で $\Delta u=\partial_r^2 u+\frac{2}{r}\partial_r u=\xi^{-2}u$ であり，任意の $\varphi\in C_c^\infty(\R^3)$ に対し $|x|>\varepsilon$ 上の Green の第 2 恒等式と ch13 定理~\ref{thm:13-laplace} と同様の $\varepsilon\downarrow 0$ 境界 flux 評価（$-\int_{|x|=\varepsilon}\partial_r u\,\dd S\to 1$）から $(-\Delta+\xi^{-2})u=\delta_0$ が成り立つ．よって $G(x)=\frac{k_{\mathrm B}T}{c}u(x)$ である（第 5--6 部の Euclid 場の量子論における自由粒子伝播子 $(-\Delta+m^2)^{-1}$ と質量ギャップ $m=\xi^{-1}$ に数学的に一致する；一般次元の非ガウス臨界点では揺らぎの補正により $S(k)\sim k^{-(2-\eta)}$ の異常次元 $\eta$ が生じる）．
+\end{proof}
