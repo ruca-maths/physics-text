@@ -2,23 +2,37 @@
 
 \begin{definition}[非可換確率空間]\label{def:55-ncps}
 \index{ひかかんかくりつくうかん@非可換確率空間}\index{かくりつへんすう@確率変数}%
-単位的 C$^*$ 環 $\mathfrak A$ とその上の状態 $\omega$ の組 $(\mathfrak A,\omega)$ を\textbf{非可換確率空間}という．自己共役な $a\in\mathfrak A$ を\textbf{確率変数}，$\omega(a)$ をその期待値とよぶ．$\mathfrak A$ が von Neumann 環で $\omega$ が正規のときは，W$^*$ 確率空間という．
+Hilbert 空間 $\Hil$ 上の単位的 $*$-部分代数 $\mathcal A\subset\Bop(\Hil)$（たとえば $\mathcal A=\Bop(\Hil)$）と，その上の状態 $\omega$（$\omega(A^*A)\ge0$ かつ $\omega(\mathbf 1)=1$ を満たす線形汎関数；密度作用素 $\rho$ による $\omega_\rho(A)=\Tr(\rho A)$ など，ch54 命題~\ref{prop:54-normal-states}）の組 $(\mathcal A,\omega)$ を（具体的な）\textbf{非可換確率空間}という．自己共役な $A\in\mathcal A$ を\textbf{確率変数}，$\omega(A)$ をその期待値とよぶ．一般の単位的 C$^*$ 環上の状態としての抽象的な非可換確率空間と Gelfand 双対性による構造論は，代数的量子論を扱う ch63（\S\ref{sec:63-1}，\S\ref{sec:63-3}）で展開する．
 \end{definition}
 
 \begin{proposition}[確率変数の分布]\label{prop:55-distribution}
-$(\mathfrak A,\omega)$ の確率変数 $a$ について，$\sigma(a)\subset\R$ 上の Borel 確率測度 $\mu_a$ がただ一つ存在して，すべての $f\in C(\sigma(a))$ で $\omega(f(a))=\int f\,\dd\mu_a$ となる．
+$(\Bop(\Hil),\omega_\rho)$（$\rho$ は密度作用素）の確率変数 $A$ について，$\sigma(A)\subset\R$ 上の Borel 確率測度 $\mu_A$ がただ一つ存在して，すべての有界 Borel 関数 $f\colon\sigma(A)\to\R$（とくに $f\in C(\sigma(A))$）に対して $\omega_\rho(f(A))=\int_{\sigma(A)} f\,\dd\mu_A$ となる．
 \end{proposition}
 \begin{proof}
-連続関数計算（ch15 定理~\ref{thm:15-functional-calculus}）$f\mapsto f(a)$ は $C(\sigma(a))$ から $\mathfrak A$ への単位的 $*$ 準同型で，$f\ge0$ ならば $f(a)\ge0$．よって $f\mapsto\omega(f(a))$ はコンパクト空間 $\sigma(a)$ 上の正値線形汎関数で値 $1$ を $1$ に写す．Riesz--Markov--角谷の定理（ch08 定理~\ref{thm:08-riesz-markov}）から主張が従う．
+$A$ のスペクトル測度 $P^A$（ch12 \S\ref{sec:12-7}）と Born 則（ch54 命題~\ref{prop:54-born}）により，$\mu_A(\Delta)\defeq\Tr(\rho P^A(\Delta))$ は $\sigma(A)$ に台をもつ Borel 確率測度を定める．単関数 $f=\sum_{j=1}^m c_j\mathbf 1_{\Delta_j}$ について $f(A)=\sum_{j=1}^m c_j P^A(\Delta_j)$ より $\omega_\rho(f(A))=\int f\,\dd\mu_A$ であり，任意の有界 Borel 関数を単関数で一様近似すれば $\norm{f(A)-f_n(A)}\le\norm{f-f_n}_\infty\to0$ と $|\omega_\rho(B)|\le\norm{B}$ から同じ等式が従う．一意性は，すべての $f\in C(\sigma(A))$ に対する積分が一致すれば $\sigma(A)$ 上の Borel 確率測度が一致することによる（開集合の指示関数を連続関数で下から単調近似するか，単調クラス定理による）．
 \end{proof}
 
-\begin{proposition}[可換な場合は古典確率論]\label{prop:55-commutative}
-$\mathfrak A$ が可換ならば，コンパクト Hausdorff 空間 $X$ があって $\mathfrak A\cong C(X)$（Gelfand 双対性，ch15 定理~\ref{thm:15-gelfand-duality}）であり，状態 $\omega$ は $X$ 上の Borel 確率測度 $\mu$ による積分 $\omega(f)=\int f\,\dd\mu$ と 1 対 1 に対応する．このとき，有限個の確率変数 $a_1,\dots,a_n$ の同時分布が存在する．
+\begin{proposition}[可換な観測量族上での古典確率論]\label{prop:55-commutative}
+$A_1,\dots,A_n\in\Bop(\Hil)$ が互いに可換な確率変数（したがってそのスペクトル射影は $L(\Hil)$ の Boole 部分束を生成する；定理~\ref{thm:55-orthomodular}(3)）であるとき，密度作用素 $\rho$ に対して $\R^n$ 上の Borel 確率測度 $\mu$ がただ一つ存在し，その第 $i$ 周辺分布が $\mu_{A_i}$ に等しく，任意の有界 Borel 関数 $f\colon\R^n\to\R$ について
+\[
+\omega_\rho\bigl(f(A_1,\dots,A_n)\bigr)=\int_{\R^n} f(x_1,\dots,x_n)\,\dd\mu(x_1,\dots,x_n)
+\]
+が成り立つ．すなわち，互いに可換な観測量族に制限すれば，量子確率は古典の Kolmogorov 確率空間 $(\R^n,\mathcal B(\R^n),\mu)$（ch10）に帰着する．
 \end{proposition}
 \begin{proof}
-前半は Gelfand 双対性と Riesz--Markov--角谷の定理．同時分布は，$a_i$ に対応する連続関数 $\hat a_i\colon X\to\R$ による $\mu$ の像 $(\hat a_1,\dots,\hat a_n)_*\mu$ である．
+有界自己共役作用素は可換ならば強可換（スペクトル射影が互いに可換；ch12 \S\ref{sec:12-7}）なので，ch54 定理~\ref{thm:54-compatible} により $P(\Delta_1\times\cdots\times\Delta_n)=P^{A_1}(\Delta_1)\cdots P^{A_n}(\Delta_n)$ を満たす $\R^n$ 上の同時射影値測度 $P$ がただ一つ存在する．$\mu(\cdot)\defeq\Tr(\rho P(\cdot))$ は ch54 命題~\ref{prop:54-born} と同じ議論で $\R^n$ 上の Borel 確率測度となり，その第 $i$ 周辺分布は $\mu_{A_i}$ である．矩形の単関数から有界 Borel 関数への一様近似により期待値の積分表示も従う．
+\end{proof}
+
+\begin{proposition}[非可換観測量と同時分布の非存在]\label{prop:55-no-joint}
+\begin{enumerate}
+\item 可換でない確率変数 $A,B\in\Bop(\Hil)$（$AB\ne BA$）には同時射影値測度は存在しない．
+\item \S\ref{sec:55-7} の設定において $\sigma(A_x),\sigma(B_y)\subset\{\pm1\}$（$x,y\in\{0,1\}$）とし，量子相関が CHSH 不等式を破る（$|S_Q|>2$；たとえば定理~\ref{thm:55-tsirelson} の $S_Q=2\sqrt2$）とする．このとき，両立する各対 $(A_x\otimes\mathbf 1,\mathbf 1\otimes B_y)$ の同時分布 $\mu_{x,y}$ をすべて周辺分布として同時に再現するような，$\{\pm1\}^4$ 上（あるいは任意の確率空間 $\Lambda$ 上）の古典的同時確率分布は存在しない．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) は ch54 定理~\ref{thm:54-compatible} の直接の帰結である．(2) もし $\{\pm1\}^4$ 上にそのような古典的同時確率分布 $\mu$ が存在すれば，$\Lambda\defeq\{\pm1\}^4$ 上の座標写像 $a_x,b_y\colon\Lambda\to\{\pm1\}$ と測度 $\mu$ は定義~\ref{def:55-lhv} の局所的な隠れた変数模型をなし，相関 $E_Q(x,y)=\int_\Lambda a_x b_y\,\dd\mu$ を与える．よって CHSH 不等式（定理~\ref{thm:55-chsh}）により $|S_Q|\le2$ となり，$|S_Q|>2$ に反する．
 \end{proof}
 
 \begin{remark}
-命題~\ref{prop:55-commutative} により，量子確率論は古典確率論（Kolmogorov の公理系，ch10）を可換な場合として含む．非可換な場合には，可換でない確率変数の同時分布は一般に存在しない（定理~\ref{thm:54-compatible}）．非可換確率論では，独立性の概念が複数存在し（テンソル独立性，自由独立性），自由確率論（Voiculescu）では自由中心極限定理の極限分布が半円分布になる（\RLabel{引用}\cite{Q14}）．Kochen--Specker の定理と CHSH 不等式の破れは，量子確率が古典確率（隠れた変数上の測度）に埋め込めないことの二つの表現である．
+命題~\ref{prop:55-commutative} と命題~\ref{prop:55-no-joint} は，局所的・可換な観測量族（Boole 部分束）の上では古典確率論が成り立つ一方で，非可換な観測量族全体を一つの古典確率空間上の確率変数として実現できないことを示す．とくに 2 観測者 2 設定 2 値（$\pm1$）の状況では，4 組の同時分布を再現する単一の同時確率分布の存在が 8 通りの CHSH 型不等式の成立と同値であることが知られている（Fine の定理，1982）．非可換確率論では，独立性の概念も複数存在し（テンソル独立性，自由独立性），自由確率論（Voiculescu）では自由中心極限定理の極限分布が半円分布になる（\RLabel{引用}\cite{Q14}）．Kochen--Specker の定理（\S\ref{sec:55-6}）と CHSH 不等式の破れ（\S\ref{sec:55-7}）は，量子確率が古典確率（隠れた変数上の測度）に埋め込めないことの二つの相補的な表現（文脈的障害と同時分布の非存在）である．可換な単位的 C$^*$ 環の Gelfand 双対性（$\mathfrak A\cong C(X)$）と Riesz--Markov 表現定理による古典系の一般的な復元は，ch63 定理~\ref{thm:63-classical-states}・系~\ref{cor:63-phase-space} にまとめる．
 \end{remark}
