@@ -6,7 +6,7 @@
 \end{definition}
 
 \begin{example}[非鋭い測定]
-$\C^2$ 上で $E_\pm\defeq\frac12(\mathbf 1\pm\eta\sigma_3)$（$0<\eta<1$）は射影でない POVM で，検出効率 $\eta$ の不完全なスピン測定を表す．また，Bloch 球上の 4 つの正四面体の頂点 $n_j$ について $E_j\defeq\frac14(\mathbf 1+n_j\cdot\sigma)$ は POVM で，1 回の測定から状態 $\rho$ を復元できる情報完全な測定（SIC-POVM）である（$\sum_jn_j=0$ から $\sum E_j=\mathbf 1$）．
+$\C^2$ 上で $E_\pm\defeq\frac12(\mathbf 1\pm\eta\sigma_3)$（$0<\eta<1$）は射影でない POVM で，検出効率 $\eta$ の不完全なスピン測定を表す．また，Bloch 球上の 4 つの正四面体の頂点 $n_j$ について $E_j\defeq\frac14(\mathbf 1+n_j\cdot\sigma)$ は POVM で，この 1 種類の測定の確率分布 $\{\Tr(\rho E_j)\}_{j=1}^4$（同一に準備された多数のコピーに対する統計）から状態 $\rho$ を一意に復元できる情報完全な測定（SIC-POVM）である（$\sum_jn_j=0$ から $\sum E_j=\mathbf 1$ であり，$n_j$ が $\R^3$ を張ることから確率 $\frac14(1+n_j\cdot r)$ が Bloch ベクトル $r$ を決める）．
 \end{example}
 
 \begin{theorem}[Naimark の拡大定理（有限個の結果）]\label{thm:54-naimark}
@@ -22,22 +22,30 @@ Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）
 
 \begin{definition}[量子機器と Lüders 則]\label{def:54-instrument}
 \index{りょうしきき@量子機器}\index{りゅーだーすそく@Lüders 則}%
-結果 $i=1,\dots,m$ をもつ\textbf{量子機器}とは，トレースクラス作用素上の完全正値写像 $\mathcal I_i$ の族で $\sum_i\Tr\mathcal I_i(\rho)=\Tr\rho$ を満たすものであり（完全正値性は ch65），結果 $i$ を得る確率は $\Tr\mathcal I_i(\rho)$，そのときの測定後の状態は $\mathcal I_i(\rho)/\Tr\mathcal I_i(\rho)$ である．離散スペクトルの観測量 $A=\sum_ia_iP_i$ について
+有限または可算個の結果 $i\in I$ をもつ\textbf{量子機器}とは，トレースクラス作用素上の線形かつ完全正値な写像 $\mathcal I_i\colon\mathcal L^1(\Hil)\to\mathcal L^1(\Hil)$ の族で，すべての $\rho\in\mathcal L^1(\Hil)$ について $\sum_{i\in I}\Tr\mathcal I_i(\rho)=\Tr\rho$（絶対収束）を満たすものであり（完全正値性は ch65），状態 $\rho\in\mathcal S(\Hil)$ で結果 $i$ を得る確率は $\Tr\mathcal I_i(\rho)$，そのときの測定後の状態は（$\Tr\mathcal I_i(\rho)>0$ のとき）$\mathcal I_i(\rho)/\Tr\mathcal I_i(\rho)$ である．離散スペクトルの観測量 $A=\sum_{i\in I}a_iP_i$（$\{P_i\}_{i\in I}$ は互いに直交する射影で $\sum_{i\in I}P_i=\mathbf 1$（強収束））について
 \[
-\mathcal I_i(\rho)\defeq P_i\rho P_i
+\mathcal I_i(\rho)\defeq P_i\rho P_i\qquad(\rho\in\mathcal L^1(\Hil))
 \]
 を \textbf{Lüders 則}（射影仮説）という．
 \end{definition}
 
 \begin{proposition}[Lüders 則の再現性]\label{prop:54-repeatable}
-Lüders 則による測定で結果 $i$ を得た直後に同じ観測量を測定すると，確率 $1$ で同じ結果 $i$ を得る．また，Lüders 則の機器 $\{\mathcal I_i\}$ は量子機器の公理を満たす．
+状態 $\rho\in\mathcal S(\Hil)$ に対する Lüders 則による測定で確率 $\Tr(\rho P_i)>0$ となる結果 $i$ を得た直後に同じ観測量を測定すると，確率 $1$ で同じ結果 $i$ を得る．また，Lüders 則の機器 $\{\mathcal I_i\}_{i\in I}$ は量子機器の公理を満たす．
 \end{proposition}
 \begin{proof}
-測定後の状態 $\rho_i\defeq P_i\rho P_i/\Tr(P_i\rho P_i)$ について，$P_jP_i=\delta_{ij}P_i$ から
+$\Tr(P_i\rho P_i)=\Tr(\rho P_i)>0$（ch09 定理~\ref{thm:09-trace}(3) と $P_i^2=P_i$）なので測定後の状態 $\rho_i\defeq P_i\rho P_i/\Tr(P_i\rho P_i)\in\mathcal S(\Hil)$ は定義され，$P_jP_i=\delta_{ij}P_i$ から
 \[
 \Tr(\rho_iP_j)=\frac{\Tr(P_jP_i\rho P_i)}{\Tr(P_i\rho P_i)}=\delta_{ij}.
 \]
-$\sum_i\Tr(P_i\rho P_i)=\sum_i\Tr(\rho P_i)=\Tr\rho$．$P_i\rho P_i\ge0$ であり，$\rho\mapsto P_i\rho P_i$ は Kraus 形（ch65）なので完全正値．
+次に任意の $\rho\in\mathcal L^1(\Hil)$ について，$\mathcal I_i(\rho)=P_i\rho P_i\in\mathcal L^1(\Hil)$ は線形であり，$\Tr\mathcal I_i(\rho)=\Tr(\rho P_i)$．Schmidt 分解 $\rho=\sum_n s_n\ket{\phi_n}\bra{\psi_n}$（$s_n>0$，$\sum_ns_n=\norm\rho_1<\infty$，$\{\phi_n\},\{\psi_n\}$ は正規直交系；ch09 命題~\ref{prop:09-schmidt}）をとると，$\Tr(\rho P_i)=\sum_n s_n\ip{\psi_n}{P_i\phi_n}$ である．$P_i$ の直交性と $\sum_{i\in I}P_i=\mathbf 1$（強収束）から
+\[
+\sum_{i\in I}\bigl|\ip{\psi_n}{P_i\phi_n}\bigr|\le\sum_{i\in I}\norm{P_i\psi_n}\norm{P_i\phi_n}\le\Bigl(\sum_{i\in I}\norm{P_i\psi_n}^2\Bigr)^{1/2}\Bigl(\sum_{i\in I}\norm{P_i\phi_n}^2\Bigr)^{1/2}=\norm{\psi_n}\norm{\phi_n}=1
+\]
+なので，二重級数 $\sum_{i,n}s_n|\ip{\psi_n}{P_i\phi_n}|\le\norm\rho_1<\infty$ は絶対収束し，和の順序交換により
+\[
+\sum_{i\in I}\Tr\mathcal I_i(\rho)=\sum_n s_n\sum_{i\in I}\ip{\psi_n}{P_i\phi_n}=\sum_n s_n\ip{\psi_n}{\phi_n}=\Tr\rho.
+\]
+最後に，$\rho\ge0$ ならば $P_i\rho P_i\ge0$ であり，$\rho\mapsto P_i\rho P_i$ は Kraus 形（ch65）なので完全正値である．
 \end{proof}
 
 \begin{remark}[測定問題]
