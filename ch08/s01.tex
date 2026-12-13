@@ -1,7 +1,7 @@
 \section{\texorpdfstring{$\sigma$}{σ}-代数・測度・外測度・Carathéodory の拡張定理}\label{sec:08-1}
 
 \begin{definition}[$\sigma$-代数と測度]
-\index{しぐまだいすう@$\sigma$-代数}\index{かそくくうかん@可測空間}\index{ぼれるしぐまだいすう@Borel $\sigma$-代数}\index{かさんかほうせい@可算加法性}\index{そくど@測度}\index{そくどくうかん@測度空間}\index{しぐまゆうげん@$\sigma$-有限}\index{かくりつそくど@確率測度}\index{かんび@完備}\index{ほとんどいたるところ@ほとんどいたるところ}%
+\index{しぐまだいすう@$\sigma$-代数}\index{かそくくうかん@可測空間}\index{ぼれるしぐまだいすう@Borel $\sigma$-代数}\index{かさんかほうせい@可算加法性}\index{そくど@測度}\index{そくどくうかん@測度空間}\index{しぐまゆうげん@$\sigma$-有限}\index{かくりつそくど@確率測度}\index{れいしゅうごう@零集合}\index{かんび@完備}\index{かんびか@完備化}\index{ほとんどいたるところ@ほとんどいたるところ}%
 集合 $X$ の部分集合族 $\mathcal M$ が
 \[
 \emptyset\in\mathcal M,\qquad A\in\mathcal M\Rightarrow X\setminus A\in\mathcal M,\qquad A_1,A_2,\dots\in\mathcal M\Rightarrow\bigcup_{k=1}^\infty A_k\in\mathcal M
@@ -11,11 +11,11 @@ $\mu\colon\mathcal M\to[0,\infty]$ が
 \[
 \mu(\emptyset)=0,\qquad\mu\Bigl(\bigsqcup_{i=1}^\infty E_i\Bigr)=\sum_{i=1}^\infty\mu(E_i)\quad(E_i\in\mathcal M\text{ は互いに素})
 \]
-（\textbf{可算加法性}）を満たすとき\textbf{測度}，$(X,\mathcal M,\mu)$ を\textbf{測度空間}という．$X=\bigcup_{k=1}^\infty X_k$（$X_k\in\mathcal M$, $\mu(X_k)<\infty$）と書けるとき \textbf{$\sigma$-有限}，$\mu(X)=1$ のとき\textbf{確率測度}という．$\mu$-零集合の部分集合がすべて可測であるとき\textbf{完備}という．性質がある零集合の外で成り立つとき「\textbf{ほとんどいたるところ}（a.e.）成り立つ」という．
+（\textbf{可算加法性}）を満たすとき\textbf{測度}，$(X,\mathcal M,\mu)$ を\textbf{測度空間}という．$X=\bigcup_{k=1}^\infty X_k$（$X_k\in\mathcal M$, $\mu(X_k)<\infty$）と書けるとき \textbf{$\sigma$-有限}，$\mu(X)=1$ のとき\textbf{確率測度}という．$\mu(N)=0$ を満たす可測集合 $N\in\mathcal M$ を\textbf{$\mu$-零集合}（文脈が明らかなときは単に\textbf{零集合}）といい，$\mu$-零集合の部分集合がすべて可測であるとき\textbf{完備}という．性質がある零集合の外で成り立つとき「\textbf{ほとんどいたるところ}（a.e.）成り立つ」という．さらに，零集合の部分集合 $S$ をすべて加えた $\overline{\mathcal M}\defeq\{A\cup S\st A\in\mathcal M,\ \exists N\in\mathcal M\,(S\subset N,\ \mu(N)=0)\}$ は $\mathcal M$ を含む最小の完備な $\sigma$-代数であり，$\overline{\mu}(A\cup S)\defeq\mu(A)$ と拡張した $(X,\overline{\mathcal M},\overline{\mu})$ を $(X,\mathcal M,\mu)$ の\textbf{完備化}という（$A\cup S=A'\cup S'$ のとき $A\triangle A'$ が零集合に含まれることから $\overline{\mu}$ は well-defined で測度をなす）．
 \end{definition}
 
 \begin{example}[Dirac 測度]\label{ex:08-dirac}
-$a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)$ 上の確率測度である．数え上げ測度 $\#(E)=|E|$ も測度である．
+$a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)$ 上の確率測度である（ここで $2^X\defeq\mathcal P(X)$ は $X$ の冪集合を表す；ch00 命題~\ref{prop:00-basic-sets}）．数え上げ測度 $\#(E)=|E|$ も測度である．
 \end{example}
 
 \begin{proposition}[測度の連続性]\label{prop:08-continuity}(1) $E_1\subset E_2\subset\cdots$ ならば $\mu(\bigcup E_k)=\lim\mu(E_k)$．
@@ -28,7 +28,7 @@ $a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)
 
 \begin{definition}[外測度と可測性]
 \index{がいそくど@外測度}\index{みゅーすたーかそく@$\mu^*$-可測}%
-$\mu^*\colon2^X\to[0,\infty]$ が $\mu^*(\emptyset)=0$，単調，可算劣加法的であるとき\textbf{外測度}という．$A\subset X$ が \textbf{$\mu^*$-可測}（Carathéodory の意味で）であるとは
+$\mu^*\colon2^X\to[0,\infty]$ が $\mu^*(\emptyset)=0$，\textbf{単調}（$A\subset B\Rightarrow\mu^*(A)\le\mu^*(B)$），\textbf{可算劣加法的}（$\mu^*(\bigcup_{k=1}^\infty E_k)\le\sum_{k=1}^\infty\mu^*(E_k)$）であるとき\textbf{外測度}という．$A\subset X$ が \textbf{$\mu^*$-可測}（Carathéodory の意味で）であるとは
 \[
 \forall E\subset X\qquad\mu^*(E)=\mu^*(E\cap A)+\mu^*(E\setminus A)
 \]
