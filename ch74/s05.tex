@@ -1,8 +1,12 @@
 \section{Elitzur の定理}\label{sec:74-5}
 
-$\Lambda\subset\Z^d$ を有限格子，$G$ をコンパクト群，$\dd g$ を正規化された Haar 測度（ch23 補題~\ref{lem:23-compact-haar}）とする．格子ゲージ理論（Wilson 1974；後の ch86 \S\ref{sec:86-1}）の配位は，各辺 $\langle xy\rangle$ に $U_{xy}\in G$（$U_{yx}=U_{xy}^{-1}$），各点 $x$ に物質場 $\phi_x\in V$（$G$ の表現空間）を与えたものである．局所ゲージ変換 $\{g_x\}_{x\in\Lambda}$ は $U_{xy}\mapsto g_xU_{xy}g_y^{-1}$，$\phi_x\mapsto g_x\phi_x$ と作用する．作用 $S$（Wilson 作用と物質のホッピング項 $\sum\operatorname{Re}\langle\phi_x,U_{xy}\phi_y\rangle$ など）はゲージ不変とし，期待値を
+$\Lambda\subset\Z^d$ を有限格子，$G$ をコンパクト群（$\U(1)$ や $\SU(N)$），$\dd g$ を正規化された Haar 測度（ch23 補題~\ref{lem:23-compact-haar}）とする．格子ゲージ理論（Wilson 1974；連続極限や反射正値性などの詳細展開は ch86 \S\ref{sec:86-1}--\S\ref{sec:86-3} 参照）の配位は，各向き付き辺（リンク）$\langle xy\rangle$ に $U_{xy}\in G$（$U_{yx}=U_{xy}^{-1}$），各サイト $x$ に物質場 $\phi_x\in V$（$G$ のユニタリ表現 $\rho$ 空間）を与えたものである．局所ゲージ変換 $\{g_x\}_{x\in\Lambda}$ は $U_{xy}\mapsto g_xU_{xy}g_y^{-1}$，$\phi_x\mapsto\rho(g_x)\phi_x$ と作用する．各単位正方形（プラケット）$p$ の周りのホロノミーを $U_p\defeq U_{x,x+\hat\mu}U_{x+\hat\mu,x+\hat\mu+\hat\nu}U_{x+\hat\nu,x+\hat\mu+\hat\nu}^{-1}U_{x,x+\hat\nu}^{-1}$ とおき（$U_p\mapsto g_x U_p g_x^{-1}$），$G$ の次元 $N$ の忠実ユニタリ表現の指標 $\chi$ による \textbf{Wilson 作用}\index{Wilsonさよう@Wilson 作用}と物質のホッピング・自己相互作用項から全作用を
 \[
-\langle F\rangle_\Lambda\defeq\frac1Z\int F\,e^{-S}\prod_{\langle xy\rangle}\dd U_{xy}\prod_x\dd\mu(\phi_x)
+S(U,\phi)\defeq\beta\sum_p\Bigl(1-\frac{1}{N}\operatorname{Re}\chi(U_p)\Bigr)-\kappa\sum_{\langle xy\rangle}\operatorname{Re}\langle\phi_x,U_{xy}\phi_y\rangle+\sum_x V(\abs{\phi_x}^2)\qquad(\beta>0,\,\kappa\ge 0)
+\]
+と定義する（ここで $\rho(U_{xy})$ を略記し，$a\to 0$ の素朴連続極限で ch68 の Yang--Mills 作用を再現する；ch86 定義~\ref{def:86-lattice}，命題~\ref{prop:86-naive-continuum}）．期待値は
+\[
+\langle F\rangle_\Lambda\defeq\frac1Z\int F\,e^{-S(U,\phi)}\prod_{\langle xy\rangle}\dd U_{xy}\prod_x\dd\mu(\phi_x)
 \]
 で定める（$\dd\mu$ は $G$ 不変な測度）．
 
@@ -27,4 +31,12 @@ Haar 測度と $\dd\mu$ の不変性，および $S$ のゲージ不変性から
 
 \begin{remark}
 大域的対称性と局所的対称性の違いは次の点にある．大域的対称性では，無限個の自由度を一斉に回転する必要があり，そのエネルギーの障壁が体積とともに大きくなる．一方，局所ゲージ変換は有限個の変数のみを動かし，そのエネルギーの障壁は有限である（作用は不変なので，実際には障壁は $0$ である）．そのため外場の効果は $h\to0$ で消える．Elitzur の定理は，ゲージ不変でない量（$\phi$ の期待値）を秩序変数として用いることができないことを示す．したがって，Higgs 機構をゲージ不変に定式化するには，次節（\S\ref{sec:74-6}）で見るようにゲージ不変な複合演算子の相関関数と質量スペクトルを用いる必要がある．
+\end{remark}
+
+\begin{remark}[格子 Wilson ループの面積則と周長則・閉じ込め相と Higgs 相]
+定理~\ref{thm:74-elitzur} の一方で，閉じた道 $C_{R\times T}$ に沿う格子 Wilson ループ $W(C_{R\times T})\defeq\frac1N\chi(\prod_{\langle xy\rangle\in C_{R\times T}}U_{xy})$（ch68 定義~\ref{def:68-wilson-loop}）は厳密にゲージ不変であり，その期待値の減衰則が相を区別する：
+\begin{enumerate}
+\item \emph{純粋ゲージ強結合極限（$\kappa=0,\,\beta\ll 1$）の面積則}：$e^{\beta\operatorname{Re}\chi(U_p)/N}=1+\frac{\beta}{2N}(\chi(U_p)+\overline{\chi(U_p)})+O(\beta^2)$ の展開において，$\int_G U_{xy}\,\dd U_{xy}=0$（基本表現の Haar 平均消滅）から各リンク $U_{xy}$ を少なくとも対で打ち消す必要があるため，ループ $C_{R\times T}$ を張る最小面積の格子面（$R\times T$ 個のプラケット）をすべて被覆した項が主要寄与を与え，$\langle W(C_{R\times T})\rangle\sim(\frac{\beta}{2N})^{RT}=e^{-\sigma RT}$（面積則；完全なクラスター展開証明は ch86 定理~\ref{thm:86-strong-coupling}）が成り立つ．
+\item \emph{基本表現物質場（$\kappa>0$）による弦の切断と周長則}：基本表現の物質場 $\phi$（$\kappa>0$）が存在すると，ループ $C$ を包囲する $2(R+T)$ 本のホッピング因子 $\kappa\langle\phi_x,U_{xy}\phi_y\rangle$ によって外周に沿ってのみリンクを飽和させる経路が存在し（動的対生成による「弦の切断」），$\langle W(C_{R\times T})\rangle\sim e^{-\mu(2R+2T)}$（周長則）へと移行する．このことが次節の定理~\ref{thm:74-complementarity}（基本表現 Higgs 相と閉じ込め相の相補性・解析的連続性）の物理的背景となっている．
+\end{enumerate}
 \end{remark}
