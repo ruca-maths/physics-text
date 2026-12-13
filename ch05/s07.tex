@@ -2,7 +2,18 @@
 
 \subsection{距離空間のコンパクト性}
 
-\begin{theorem}[距離空間のコンパクト性]\label{thm:05-metric-compact}距離空間 $X$ について次は同値：(a) コンパクト；(b) 点列コンパクト；(c) 完備かつ全有界（任意の $\varepsilon>0$ について有限個の $\varepsilon$-球で覆える）．
+\begin{definition}[閉球・$\varepsilon$-網・全有界・等長写像・一様連続]\label{def:05-metric-terms}
+\index{へいきゅう@閉球}\index{いぷしろんもう@$\varepsilon$-網}\index{ぜんゆうかい@全有界}\index{とうちょうしゃぞう@等長写像}\index{とうちょうどうけい@等長同型}\index{いちようれんぞく@一様連続}%
+距離空間 $(X,d)$ において，開球 $B(x,\varepsilon)=\{y\in X\st d(x,y)<\varepsilon\}$（ch01 \S\ref{sec:01-9}）を\textbf{$\varepsilon$-球}ともいい，$\bar B(x,r)\defeq\{y\in X\st d(x,y)\le r\}$ を\textbf{閉球}という（$y\mapsto d(x,y)$ の連続性により閉集合である）．$X$ の部分集合 $S$ が\textbf{$\varepsilon$-網}であるとは，任意の $x\in X$ に対し $d(x,s)<\varepsilon$ となる $s\in S$ が存在すること（すなわち $X=\bigcup_{s\in S}B(s,\varepsilon)$）をいう．任意の $\varepsilon>0$ に対し有限集合である $\varepsilon$-網（同値に有限個の $\varepsilon$-球による被覆）をもつとき，$X$ は\textbf{全有界}であるという．
+
+また距離空間の間の写像 $f\colon(X,d_X)\to(Y,d_Y)$ が $d_Y(f(x),f(y))=d_X(x,y)$（$\forall x,y\in X$）を満たすとき\textbf{等長写像}といい，全射な等長写像（逆写像も等長）を\textbf{等長同型}という．さらに
+\[
+\forall\varepsilon>0\ \ \exists\delta>0\ \ \forall x,y\in X\quad\bigl(d_X(x,y)<\delta\ \Rightarrow\ d_Y(f(x),f(y))<\varepsilon\bigr)
+\]
+が成り立つとき，$f$ は\textbf{一様連続}であるという．
+\end{definition}
+
+\begin{theorem}[距離空間のコンパクト性]\label{thm:05-metric-compact}距離空間 $X$ について次は同値：(a) コンパクト；(b) 点列コンパクト；(c) 完備かつ全有界．
 \end{theorem}
 \begin{proof}
 (a)$\Rightarrow$(b)：収束部分列をもたない点列について，各点の球で有限個の項しか含まないものがとれ，有限部分被覆と矛盾．
@@ -16,8 +27,8 @@
 \begin{theorem}[完備化]\label{thm:05-completion}任意の距離空間 $(X,d)$ について，完備距離空間 $\hat X$ と等長写像 $\iota\colon X\to\hat X$ で $\iota(X)$ が稠密なものが存在し，等長同型を除いて一意である．
 \end{theorem}
 \begin{proof}
-$X=\emptyset$ ならば自明なので，$X\ne\emptyset$ とし $x_0\in X$ を固定する．$X$ 上の有界連続関数の空間 $C_b(X)$ は上限ノルムについて完備である（ch01 例~\ref{ex:01-metrics}(3) と同じ証明）．$\iota(x)\defeq d(x,\cdot)-d(x_0,\cdot)$ は（三角不等式により）有界連続で，$\|\iota(x)-\iota(y)\|_\infty=\sup_z|d(x,z)-d(y,z)|=d(x,y)$（$z=y$ で上限が達成される）．$\hat X\defeq\overline{\iota(X)}$ は完備空間の閉集合なので完備．
-一意性：$\iota\colon X\to\hat X$, $\iota'\colon X\to\hat X'$ について，$\iota'\circ\iota^{-1}$ は稠密集合上の等長写像なので一様連続であり，Cauchy 列の極限を対応させることで $\hat X$ 全体に等長に拡張され，逆も同様．
+$X=\emptyset$ ならば自明なので，$X\ne\emptyset$ とし $x_0\in X$ を固定する．$X$ 上の有界連続関数（$\norm g_\infty\defeq\sup_{x\in X}|g(x)|<\infty$）の全体 $C_b(X)$ は上限ノルムによる距離 $d_\infty(g,h)\defeq\norm{g-h}_\infty$ について完備である（ch01 例~\ref{ex:01-metrics}(3) と同様に，一様 Cauchy 列は一様収束し，極限の連続性は定理~\ref{thm:05-tietze} の証明と同じ論法による）．$\iota(x)\defeq d(x,\cdot)-d(x_0,\cdot)$ は（三角不等式により）有界連続で，$\|\iota(x)-\iota(y)\|_\infty=\sup_z|d(x,z)-d(y,z)|=d(x,y)$（$z=y$ で上限が達成される）．$\hat X\defeq\overline{\iota(X)}$ は完備空間の閉集合なので完備（ch01 命題~\ref{prop:01-closed-seq}）．
+一意性：$\iota\colon X\to\hat X$, $\iota'\colon X\to\hat X'$ について，$\iota'\circ\iota^{-1}$ は稠密集合上の等長写像なので一様連続であり，Cauchy 列の極限を対応させることで $\hat X$ 全体に等長に拡張され，逆も同様（したがって等長同型 $\hat X\to\hat X'$ を与える）．
 \end{proof}
 
 \subsection{Baire の範疇定理}
@@ -34,9 +45,9 @@ $U_n$ を稠密開集合，$W$ を空でない開集合とする．$U_1\cap W\ne
 
 \subsection{Arzelà--Ascoli の定理}
 
-\begin{definition}[同程度連続]
-\index{どうていどれんぞく@同程度連続}%
-コンパクト距離空間 $K$ 上の連続関数の族 $\mathcal F\subset C(K)$（実または複素数値）が\textbf{同程度連続}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在して，すべての $f\in\mathcal F$ と $d(x,y)<\delta$ について $|f(x)-f(y)|<\varepsilon$ となることをいう．
+\begin{definition}[同程度連続・一様有界]
+\index{どうていどれんぞく@同程度連続}\index{いちようゆうかい@一様有界}%
+コンパクト距離空間 $K$ 上の連続関数の全体 $C(K)=C(K;\K)$（$\K=\R$ または $\C$）に上限ノルム $\norm f_\infty\defeq\max_{x\in K}|f(x)|$ を入れる．部分集合 $\mathcal F\subset C(K)$ が\textbf{一様有界}であるとは $\exists M\ge0\ \forall f\in\mathcal F\ \forall x\in K\ |f(x)|\le M$ が成り立つことをいい，\textbf{同程度連続}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在して，すべての $f\in\mathcal F$ と $d(x,y)<\delta$ について $|f(x)-f(y)|<\varepsilon$ となることをいう．
 \end{definition}
 
 \begin{theorem}[Arzelà--Ascoli]\label{thm:05-arzela-ascoli}コンパクト距離空間 $K$ について，$\mathcal F\subset C(K)$（上限ノルム）の閉包がコンパクトであるための必要十分条件は，$\mathcal F$ が一様有界かつ同程度連続であることである．
@@ -44,14 +55,14 @@ $U_n$ を稠密開集合，$W$ を空でない開集合とする．$U_1\cap W\ne
 \begin{proof}
 ($\Leftarrow$) $K=\emptyset$ ならば $C(K)$ は一点なので自明．$K\ne\emptyset$ とする．$\mathcal F$ が $|f|\le M$ で一様有界，かつ同程度連続（$\varepsilon$ に対する $\delta$）ならば，一様収束の極限をとって $\bar{\mathcal F}$ も $|f|\le M$ で一様有界，かつ同じ $\delta$ で $|f(x)-f(y)|\le\varepsilon$ となる．$C(K)$ は完備で $\bar{\mathcal F}$ は閉なので，定理~\ref{thm:05-metric-compact} により $\bar{\mathcal F}$ の任意の点列が一様収束部分列をもつことを示せばよい．$K$ は全有界なので可算稠密集合 $\{q_m\}$ をもつ（各 $1/k$-網の和）．$f_n\in\bar{\mathcal F}$ の点列について，一様有界性と Bolzano--Weierstrass により $f_n(q_1)$ が収束する部分列，さらにその中で $f_n(q_2)$ が収束する部分列…をとり，対角線部分列 $g_k$ を得ると，各 $q_m$ で $g_k(q_m)$ が収束する．
 $\varepsilon>0$ に対し同程度連続性の $\delta$ をとり，有限個の $q_{m_1},\dots,q_{m_N}$ で $K$ を $\delta$-球で覆う．$k,l$ が大きければ各 $q_{m_j}$ で $|g_k-g_l|<\varepsilon$ となり，任意の $x$ について近くの $q_{m_j}$ を経由して $|g_k(x)-g_l(x)|<3\varepsilon$．よって一様 Cauchy で，極限は $C(K)$ に属する．
-($\Rightarrow$) $\bar{\mathcal F}$ は全有界なので有限個の $\varepsilon$-網 $f_1,\dots,f_n$ をもつ．各 $f_j$ の一様連続性の $\delta_j$ の最小値 $\delta$ をとれば，$f\in\mathcal F$ について $|f(x)-f(y)|\le2\varepsilon+|f_j(x)-f_j(y)|<3\varepsilon$．一様有界性も網から従う．
+($\Rightarrow$) $\bar{\mathcal F}$ は全有界なので有限個の $\varepsilon$-網 $f_1,\dots,f_n$ をもつ．コンパクト距離空間上の連続関数 $f_j$ は一様連続である（任意の $x\in K$ に $B(x,2r_x)$ 上で $|f_j(y)-f_j(x)|<\varepsilon/2$ となる $r_x>0$ をとり，有限個 $B(x_i,r_{x_i})$ で $K$ を覆って $\delta_j=\min_i r_{x_i}$ とおけばよい；ch03 命題~\ref{prop:03-compact-cont}(2) と同様）．各 $f_j$ の一様連続性の $\delta_j$ の最小値 $\delta$ をとれば，$f\in\mathcal F$ について $|f(x)-f(y)|\le2\varepsilon+|f_j(x)-f_j(y)|<3\varepsilon$．一様有界性も網から従う．
 \end{proof}
 
 \subsection{Stone--Weierstrass の定理}
 
 \begin{definition}[関数環]
 \index{ぶぶんかん@部分環}\index{てんをぶんりする@点を分離する}%
-コンパクト Hausdorff 空間 $K$ 上の実数値連続関数の空間 $C(K;\R)$ に上限ノルム $\norm f_\infty=\max_K|f|$ を入れる．部分空間 $\mathcal A$ が\textbf{部分環}であるとは積で閉じることをいい，\textbf{点を分離する}とは $\forall x\ne y\ \exists f\in\mathcal A\ f(x)\ne f(y)$ が成り立つことをいう．
+$\K=\R$ または $\C$ とし，コンパクト Hausdorff 空間 $K$ 上の $\K$ 値連続関数の全体 $C(K;\K)$（各点ごとの和とスカラー倍により一般には無限次元の $\K$ 線形空間をなす；ch02 定義~\ref{def:02-vector-space}）に上限ノルム $\norm f_\infty=\max_K|f|$ を入れる（複素線形空間上のノルムも ch03 定義~\ref{def:03-norm} の $a\in\R$ を $a\in\C$ に代えて同様に定められ，$d(f,g)=\norm{f-g}_\infty$ は距離をなす）．線形部分空間 $\mathcal A\subset C(K;\K)$ が\textbf{部分環}であるとは積で閉じること（$f,g\in\mathcal A\Rightarrow fg\in\mathcal A$）をいい，\textbf{点を分離する}とは $\forall x\ne y\ \exists f\in\mathcal A\ f(x)\ne f(y)$ が成り立つことをいう．
 \end{definition}
 
 \begin{theorem}[Stone--Weierstrass]\label{thm:05-stone-weierstrass}
@@ -71,7 +82,7 @@ $\bar{\mathcal A}$（閉包）も同じ性質をもつ部分環なので，$\mat
 \end{proof}
 
 \begin{example}
-(1) $[a,b]$ 上の多項式．(2) $S^1$ 上の三角多項式 $\sum_{|n|\le N}c_ne^{\ii n\theta}$（$e^{\ii\theta}$ は点を分離し，共役は $e^{-\ii\theta}$）．これは Fourier 級数の理論（ch13）の出発点である．(3) $\{z\mapsto p(z)\}$（複素多項式）は $\bar{\mathbb D}$ 上で共役で閉じておらず，一様閉包は正則関数に限られる（ch04 定理~\ref{thm:04-morera}(2)）．
+(1) $[a,b]$ 上の多項式．(2) $S^1$ 上の\textbf{三角多項式}\index{さんかくたこうしき@三角多項式}（$e^{\ii\theta}\in S^1$ に対し $\sum_{|n|\le N}c_ne^{\ii n\theta}$, $c_n\in\C$ の形の関数）の全体（$e^{\ii\theta}$ は点を分離し，共役は $e^{-\ii\theta}$）．これは Fourier 級数の理論（ch13）の出発点である．(3) $\{z\mapsto p(z)\}$（複素多項式）は $\bar{\mathbb D}$ 上で共役で閉じておらず，一様閉包は正則関数に限られる（ch04 定理~\ref{thm:04-morera}(2)）．
 \end{example}
 
 \subsection*{\S\ref{sec:05-7} の演習}

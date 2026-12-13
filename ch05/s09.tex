@@ -1,12 +1,22 @@
 \section{位相群と等質空間}\label{sec:05-8}
 
+群論の系統的な展開は後の ch07 \S\ref{sec:07-1} で行うが，本節で用いる基本概念をまず準備しておく．
+
+\begin{definition}[群・部分群・剰余類・作用（準備）]\label{def:05-group-prelim}
+\index{ぐん@群}\index{たんいげん@単位元}\index{ぎゃくげん@逆元}\index{ぶぶんぐん@部分群}\index{せいきぶぶんぐん@正規部分群}\index{せいせいするぶぶんぐん@生成する部分群}\index{じょうよるい@剰余類}\index{きどう@軌道}\index{すいいてき@推移的}\index{こていぶぶんぐん@固定部分群}%
+集合 $G$ と二項演算 $G\times G\to G$, $(g,h)\mapsto gh$ の組が\textbf{群}であるとは，結合律 $(gh)k=g(hk)$，すべての $g\in G$ に対し $eg=ge=g$ となる\textbf{単位元} $e\in G$ の存在，および各 $g\in G$ に対し $gg^{-1}=g^{-1}g=e$ となる\textbf{逆元} $g^{-1}\in G$ の存在が成り立つことをいう．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}といい，さらにすべての $g\in G$ について $gHg^{-1}=H$（すなわち $gH=Hg$）を満たすとき\textbf{正規部分群}という．部分集合 $S\subset G$ に対し，$S$ を含む最小の部分群（$S\cup S^{-1}$ の元の有限積の全体；$S=\emptyset$ のときは $\{e\}$）を $S$ が\textbf{生成する部分群}という．
+部分群 $H\subset G$ について同値関係 $g\sim g'\defiff g^{-1}g'\in H$ の同値類 $gH\defeq\{gh\st h\in H\}$ を（左）\textbf{剰余類}といい，その全体（商集合）を $G/H$ と書く．
+
+群 $G$ の集合 $X$ への（左）\textbf{作用}とは写像 $G\times X\to X$, $(g,x)\mapsto gx$ で $ex=x$, $g(hx)=(gh)x$ を満たすものをいい，$Gx\defeq\{gx\st g\in G\}$ を $x$ の\textbf{軌道}（同値関係 $x\sim y\defiff\exists g\in G\ y=gx$ による商集合 $X/G$ を軌道空間），$G_x\defeq\{g\in G\st gx=x\}$ を $x$ の\textbf{固定部分群}という．任意の $x,y\in X$ に対し $gx=y$ となる $g\in G$ が存在するとき，作用は\textbf{推移的}であるという．
+\end{definition}
+
 \begin{definition}[位相群・作用]\label{def:05-topgroup}
 \index{いそうぐん@位相群}\index{さよう@作用}%
 群 $G$ が位相をもち，積 $G\times G\to G$, $(g,h)\mapsto gh$ と逆元 $G\to G$, $g\mapsto g^{-1}$ が連続なとき\textbf{位相群}という．位相群 $G$ の位相空間 $X$ への\textbf{作用}とは，連続写像 $G\times X\to X$, $(g,x)\mapsto gx$ で $ex=x$, $g(hx)=(gh)x$ を満たすものをいう．軌道空間 $X/G$ には商位相を入れる．部分群 $H$ による剰余類空間 $G/H$ も同様．
 \end{definition}
 
 \begin{example}
-$(\R^n,+)$，$(S^1,\cdot)$，$\GL(n,\R)\subset\R^{n^2}$，$\Or(n)$, $\U(n)$, $\SL(2,\C)$（行列の積と逆行列は成分の有理関数で連続；ch02 命題~\ref{prop:02-adjugate}）．任意の群に離散位相を入れたもの．
+$(\R^n,+)$，$(S^1,\cdot)$，$\GL(n,\R)\subset\R^{n^2}$（ch02 \S\ref{sec:02-9}），$\Or(n)$, $\U(n)$（ch02 定義~\ref{def:02-operator-types}），$\SL(2,\C)$（ch04 \S\ref{sec:04-1}；行列の積と逆行列は成分の有理関数で連続；ch02 命題~\ref{prop:02-adjugate}）．任意の群に離散位相を入れたもの．
 \end{example}
 
 \begin{proposition}[位相群の基本性質]\label{prop:05-topgroup-basic}
@@ -42,7 +52,9 @@ $H$ 閉 $\Rightarrow$ Hausdorff：$R=\{(x,y)\in G\times G\mid x^{-1}y\in H\}$ �
 \end{proof}
 
 \begin{example}[等質空間の例]\label{ex:05-homogeneous}
-(1) $n\ge2$ のとき，$\SO(n)$ は $S^{n-1}$ に推移的に作用し，北極の固定部分群は $\SO(n-1)$ なので $\SO(n)/\SO(n-1)\cong S^{n-1}$．
+\index{とうしつくうかん@等質空間}\index{ぐらすまんたようたい@Grassmann 多様体}%
+（$\Or(n),\SO(n),\U(n)$ は ch02 定義~\ref{def:02-operator-types} で定めた行列群であり，それぞれ $\R^{n^2}$ または $\C^{n^2}$ の有界閉集合ゆえコンパクトである．）
+(1) $n\ge2$ のとき，$\SO(n)$ は $S^{n-1}$ に推移的に作用し，北極 $(0,\dots,0,1)$ の固定部分群は $\SO(n-1)$ なので $\SO(n)/\SO(n-1)\cong S^{n-1}$．
 (2) $\U(n)/\U(n-1)\cong S^{2n-1}\subset\C^n$．
 (3) $\Or(n)$ は $\R^n$ の $k$ 次元部分空間の全体 $\mathrm{Gr}_k(\R^n)$ に推移的に作用し，$\spn(e_1,\dots,e_k)$ の固定部分群は $\Or(k)\times\Or(n-k)$ である．$\mathrm{Gr}_k(\R^n)$ には全単射 $\Or(n)/(\Or(k)\times\Or(n-k))\to\mathrm{Gr}_k(\R^n)$ によって商位相を移した位相を入れ，これを \textbf{Grassmann 多様体}という．
 \end{example}
@@ -60,5 +72,5 @@ $\SO(3)$ は $S^2$ に推移的に作用し，北極の固定部分群は $\SO(2
 $\SO(n)$ が連結であることを，$n$ についての帰納法と例~\ref{ex:05-homogeneous}(1) から示せ．
 \end{exercise}
 \begin{solution}
-$\pi\colon\SO(n)\to S^{n-1}$ は開写像で，$S^{n-1}$ は連結（$n\ge2$），ファイバー $g\SO(n-1)$ は帰納法の仮定で連結．$\SO(n)=U\sqcup V$（開かつ閉）とすると各ファイバーはどちらかに含まれ，$\pi(U)$, $\pi(V)$ は交わらない開集合で $S^{n-1}$ を覆うので一方が空．$\SO(1)=\{1\}$．
+$\pi\colon\SO(n)\to S^{n-1}$ は開写像で，$S^{n-1}$ は連結（$n\ge2$），各点 $\pi(g)$ の\textbf{ファイバー}\index{ふぁいばー@ファイバー}（逆像）$\pi^{-1}(\pi(g))=g\SO(n-1)$ は帰納法の仮定で連結．$\SO(n)=U\sqcup V$（開かつ閉）とすると各ファイバーはどちらかに含まれ，$\pi(U)$, $\pi(V)$ は交わらない開集合で $S^{n-1}$ を覆うので一方が空．$\SO(1)=\{1\}$．
 \end{solution}

@@ -37,26 +37,26 @@ h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
 \subsection{部分空間と積空間}
 
 \begin{definition}[部分空間・積空間]
-\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}%
+\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}\index{せききんぼう@積近傍}%
 \begin{enumerate}
 \item $A\subset X$ について，包含写像 $\iota\colon A\to X$ による始位相 $\mathcal O_A=\{U\cap A\st U\in\mathcal O\}$ を\textbf{部分空間位相}（相対位相）という．
 \item 位相空間の族 $(X_i)_{i\in I}$ の直積 $\prod_iX_i$ に射影 $p_i$ による始位相を入れたものを\textbf{積空間}といい，その位相を\textbf{積位相}という．開基は
 \[
 \Bigl\{\prod_iU_i\st U_i\subset X_i\text{ は開},\ \text{有限個の }i\text{ を除いて }U_i=X_i\Bigr\}.
 \]
+二つの空間の積 $X\times Y$ の点 $(x,y)$ について，$U\in\mathcal N_x$ と $V\in\mathcal N_y$ の直積 $U\times V$ を\textbf{積近傍}という．
 \end{enumerate}
 \end{definition}
 
 \begin{proposition}[積空間の性質]\label{prop:05-product}
 \begin{enumerate}
 \item 写像 $h=(h_i)\colon Z\to\prod X_i$ が連続 $\Leftrightarrow$ 各成分 $h_i$ が連続．
-\item 積空間のネット $(x_d)$ について $x_d\to x\Leftrightarrow\forall i\ \ p_i(x_d)\to p_i(x)$（各座標の収束；\S\ref{sec:05-2}）．
 \item $\R^n=\R\times\dots\times\R$ の積位相は Euclid 位相に一致する．
 \item 射影 $p_i$ は開写像である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) 命題~\ref{prop:05-universal}(1)．(2) 開基の元は有限個の座標の条件で定まる．(3) 開立方体は開球に含まれ，逆も成り立つ（ch03 定理~\ref{thm:03-norm-equiv}）．(4) 開基の元の像は開．
+(1) 命題~\ref{prop:05-universal}(1)．(2) 開立方体 $\prod_{j=1}^n(x_j-r,x_j+r)=\{y\in\R^n\st\norm{y-x}_\infty<r\}$（積位相の開基の元）は Euclid 開球に含まれ，逆も成り立つ（ch03 定理~\ref{thm:03-norm-equiv}）．(3) 開基の元の像は開．
 \end{proof}
 
 \begin{remark}
@@ -85,16 +85,18 @@ $\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-
 \end{proof}
 
 \begin{example}\label{ex:05-quotients}
+\index{とーらす@トーラス}\index{じつしゃえいくうかん@実射影空間}\index{たんいきゅうめん@単位球面}\index{へいたんいきゅう@閉単位球}%
+以下では $n\ge1$ に対し $S^n\defeq\{x\in\R^{n+1}\st\norm x=1\}$ を\textbf{$n$ 次元単位球面}，$D^n\defeq\{x\in\R^n\st\norm x\le1\}$ を\textbf{$n$ 次元閉単位球}，その境界を $\partial D^n\defeq S^{n-1}$（$S^0=\{\pm1\}$）とする．
 \begin{enumerate}
-\item $[0,1]/(0\sim1)\cong S^1$：$t\mapsto e^{2\pi\ii t}$ が誘導する連続全単射はコンパクト空間から Hausdorff 空間への写像なので同相（命題~\ref{prop:05-compact-basic}(4)）．
-\item トーラス $T^2=\R^2/\Z^2\cong S^1\times S^1$．
-\item 実射影空間 $\R P^n=(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\ne0)\cong S^n/(x\sim-x)$．
-\item 部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$：$D^n/\partial D^n\cong S^n$．
+\item $[0,1]/(0\sim1)\cong S^1$：$g\colon[0,1]\to S^1$, $g(t)=e^{2\pi\ii t}$ は連続全射であり，任意の閉集合 $F\subset[0,1]$ は $\R$ の有界閉集合ゆえコンパクト（ch03 定理~\ref{thm:03-heine-borel}），よって像 $g(F)$ も $\R^2$ でコンパクト（ch03 命題~\ref{prop:03-compact-cont}(1)）すなわち閉である．したがって誘導される連続全単射 $\bar g\colon[0,1]/(0\sim1)\to S^1$（命題~\ref{prop:05-quotient}）は閉写像（$F$ が閉ならば $q^{-1}(F)$ が閉で $\bar g(F)=g(q^{-1}(F))$ が閉）ゆえ同相写像である（後の \S\ref{sec:05-4} 命題~\ref{prop:05-compact-basic}(4) からも直ちに従う）．
+\item \textbf{トーラス} $T^2\defeq\R^2/\Z^2$（同値関係 $(x,y)\sim(x',y')\defiff(x-x',y-y')\in\Z^2$）は $S^1\times S^1$ に同相である（$p\colon\R^2\to S^1\times S^1$, $(x,y)\mapsto(e^{2\pi\ii x},e^{2\pi\ii y})$ は開写像かつ連続全射で商写像（後の命題~\ref{prop:05-quotient-criterion}）であり，同じ同値関係を誘導する）．
+\item \textbf{実射影空間} $\R P^n\defeq(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\in\R\setminus\{0\})\cong S^n/(x\sim-x)$．
+\item 空でない部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$（同値関係 $y\sim y'\defiff y=y'$ または $y,y'\in A$）：$D^n/\partial D^n\cong S^n$（$x\in D^n$ を $(2\sqrt{1-\norm x^2}\,x,\,2\norm x^2-1)\in S^n$ に写す連続全射は (1) と同様の閉写像論法により $D^n/\partial D^n\to S^n$ の同相写像を誘導する）．
 \end{enumerate}
 \end{example}
 
 \begin{remark}[商空間は Hausdorff とは限らない]\label{rem:05-two-origins}
-$Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ は交わらない近傍をもたない．点列 $(1/n,0)$ の像は両方に収束する．
+$Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}\index{げんてんをにじゅうかしたちょくせん@原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ は交わらない近傍をもたない（すなわち後の \S\ref{sec:05-3} の意味で Hausdorff でない）．点列 $((1/n,0))_{n\ge1}$ の像は両方に収束する．
 \end{remark}
 
 \begin{proposition}[商写像の判定]\label{prop:05-quotient-criterion}
@@ -124,5 +126,5 @@ $x\mapsto(x,f(x))$ は連続（成分が連続）で，逆は射影 $p_1|_{\Gamm
 $\R P^1\cong S^1$ を示せ．
 \end{exercise}
 \begin{solution}
-$S^1/(z\sim-z)\to S^1$, $[z]\mapsto z^2$ は連続全単射でコンパクトから Hausdorff への写像．
+例~\ref{ex:05-quotients}(3) より $\R P^1\cong S^1/(z\sim-z)$（ここで $S^1\subset\C\cong\R^2$）．連続写像 $g\colon S^1\to S^1$, $z\mapsto z^2$ は $z\sim-z$ と両立するので連続全単射 $\bar g\colon S^1/(z\sim-z)\to S^1$ を誘導する（命題~\ref{prop:05-quotient}）．$S^1$ は $\R^2$ の有界閉集合なので任意の閉部分集合 $F\subset S^1$ はコンパクト（ch03 定理~\ref{thm:03-heine-borel}），よって像 $g(F)$ もコンパクトゆえ閉である（ch03 命題~\ref{prop:03-compact-cont}(1)）．したがって $\bar g$ は閉写像であり同相写像となる（後の \S\ref{sec:05-4} 命題~\ref{prop:05-compact-basic}(4) からも従う）．
 \end{solution}

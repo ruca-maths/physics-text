@@ -3,8 +3,8 @@
 \subsection{ネット}
 
 \begin{definition}[有向集合とネット]
-\index{ゆうこうしゅうごう@有向集合}\index{ねっと@ネット}\index{しゅうそく@収束}\index{しゅうせきてん@集積点}\index{ぶぶんねっと@部分ネット}%
-空でない前順序集合 $(D,\le)$ で任意の二元が上界をもつものを\textbf{有向集合}という．写像 $x\colon D\to X$, $d\mapsto x_d$ を\textbf{ネット}という．
+\index{ぜんじゅんじょ@前順序}\index{ゆうこうしゅうごう@有向集合}\index{ねっと@ネット}\index{しゅうそく@収束}\index{しゅうせきてん@集積点}\index{ぶぶんねっと@部分ネット}%
+集合 $D$ 上の反射的かつ推移的な関係 $\le$ を\textbf{前順序}という（反対称性は仮定しない）．空でない前順序集合 $(D,\le)$ で任意の二元 $d_1,d_2\in D$ が上界（$d_1\le d_3$ かつ $d_2\le d_3$ となる $d_3\in D$）をもつものを\textbf{有向集合}という．写像 $x\colon D\to X$, $d\mapsto x_d$ を\textbf{ネット}という．
 ネットの\textbf{収束}と\textbf{集積点}を次で定める：
 \begin{align*}
 x_d\to x&\defiff\forall U\in\mathcal N_x\ \exists d_0\in D\ \forall d\ge d_0\quad x_d\in U,\\
@@ -18,20 +18,25 @@ x\text{ が }(x_d)\text{ の集積点}&\defiff\forall U\in\mathcal N_x\ \forall 
 \item $x\in\bar A$ $\Leftrightarrow$ $A$ のネットで $x$ に収束するものが存在する．
 \item $f\colon X\to Y$ が $x$ で連続（$f(x)$ の任意の近傍の逆像が $x$ の近傍）$\Leftrightarrow$ $x_d\to x$ となる任意のネットについて $f(x_d)\to f(x)$．
 \item $x$ がネット $(x_d)$ の集積点 $\Leftrightarrow$ $x$ に収束する部分ネットが存在する．
-\item $X$ が Hausdorff（\S\ref{sec:05-3}）$\Leftrightarrow$ すべてのネットの極限は高々一つ．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 (1) ($\Rightarrow$) $x$ の近傍全体 $\mathcal N_x$ を逆包含で有向集合とし，各 $U$ について $x_U\in U\cap A$ を選ぶ（選択公理）．($\Leftarrow$) $x\notin\bar A$ ならば $X\setminus\bar A$ は $A$ と交わらない $x$ の近傍で，$A$ のネットはそこに入らない．
 (2) ($\Rightarrow$) は定義から．($\Leftarrow$) 連続でないとすると，$f(x)$ の近傍 $V$ で，すべての $U\in\mathcal N_x$ について $x_U\in U$, $f(x_U)\notin V$ となるものがあり，$x_U\to x$ だが $f(x_U)\not\to f(x)$．
 (3) ($\Rightarrow$) $E=\{(d,U)\in D\times\mathcal N_x\mid x_d\in U\}$ に $(d,U)\le(d',U')\Leftrightarrow d\le d',\ U\supset U'$ を入れる．$(d_1,U_1),(d_2,U_2)\in E$ に対し $d_3\ge d_1,d_2$ をとり，集積点の定義から $x_d\in U_1\cap U_2$ となる $d\ge d_3$ があるので $E$ は有向である．$\varphi(d,U)=d$ とすれば部分ネットで，$x$ に収束する．($\Leftarrow$) は定義から．
-(4) ($\Rightarrow$) 交わらない近傍に両方の極限で入ることはない．($\Leftarrow$) $x\ne y$ が交わらない近傍をもたないなら，$\mathcal N_x\times\mathcal N_y$ 上で $z_{(U,V)}\in U\cap V$ をとると両方に収束する．
+\end{proof}
+
+\begin{proposition}[積空間におけるネットの収束]\label{prop:05-product-net}
+積空間 $\prod_iX_i$ のネット $(x_d)$ について，$x_d\to x\Leftrightarrow\forall i\ \ p_i(x_d)\to p_i(x)$（各座標の収束）．
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) 各射影 $p_i$ は連続（\S\ref{sec:05-6}）なので定理~\ref{thm:05-nets}(2) による．($\Leftarrow$) $x$ の積位相の開基の元は有限個の座標 $i_1,\dots,i_m$ の開近傍 $U_{i_k}\ni p_{i_k}(x)$（他の座標は $X_i$ 全体）の積で与えられる．各 $k$ に対し $d\ge d_k\Rightarrow p_{i_k}(x_d)\in U_{i_k}$ となる $d_k$ をとり，有向性から $d_0\ge d_1,\dots,d_m$ をとれば，$d\ge d_0$ で $x_d$ はその開基の元に入る．
 \end{proof}
 
 \begin{proposition}[点列で十分な場合]\label{prop:05-first-countable}第一可算空間では，定理~\ref{thm:05-nets}(1)(2) のネットを点列に置き換えてよい．
 \end{proposition}
 \begin{proof}
-$x$ の減少する近傍の基本系 $U_1\supset U_2\supset\cdots$ をとり，ネットの代わりに $x_n\in U_n\cap A$ を用いる．
+$x$ の可算な近傍基 $\{B_n\}_{n\ge1}$ から $U_n\defeq B_1\cap\dots\cap B_n$ とおくと，$U_1\supset U_2\supset\cdots$ も $x$ の近傍基である．ネットの代わりに $x_n\in U_n\cap A$（(2) では $x_n\in U_n$ で $f(x_n)\notin V$）を用いる．
 \end{proof}
 
 \begin{example}
@@ -72,12 +77,12 @@ $X$ の部分集合族 $\mathcal F$ が\textbf{フィルター}であるとは
 点列の部分列は部分ネットであるが，点列の部分ネットは部分列とは限らないことを例で示せ．
 \end{exercise}
 \begin{solution}
-$\varphi\colon\R_{>0}\to\N$, $t\mapsto\lceil t\rceil$ は部分ネットの条件を満たし，$(x_{\lceil t\rceil})_{t>0}$ は部分列ではない．
+\textbf{天井関数}\index{てんじょうかんすう@天井関数} $\lceil t\rceil\defeq\min\{n\in\Z\st n\ge t\}$ を用いて $\varphi\colon(\R_{>0},\le)\to\N$, $t\mapsto\lceil t\rceil$ を定めると，これは部分ネットの条件を満たし，$(x_{\lceil t\rceil})_{t>0}$ は部分列ではない．
 \end{solution}
 
 \begin{exercise}\label{ex:05-s3-principal}
 $x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}），無限集合上の非単項超フィルターの存在には選択公理（補題~\ref{lem:05-ultrafilter}(1)）が要ることを説明せよ．
 \end{exercise}
 \begin{solution}
-補題~\ref{lem:05-ultrafilter}(2) を確かめる．補有限集合の族は単項超フィルターに含まれないフィルターで，それを含む超フィルターの存在に Zorn の補題を用いる．
+補題~\ref{lem:05-ultrafilter}(2) を確かめる．\textbf{補有限集合}\index{ほゆうげんしゅうごう@補有限集合}（補集合 $X\setminus A$ が有限である部分集合 $A\subset X$）の全体 $\{A\subset X\st X\setminus A\text{ は有限}\}$ は，無限集合 $X$ 上で単項超フィルターに含まれないフィルターであり，それを含む超フィルターの存在に Zorn の補題（補題~\ref{lem:05-ultrafilter}(1)）を用いる．
 \end{solution}
