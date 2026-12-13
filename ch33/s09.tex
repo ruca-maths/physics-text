@@ -1,0 +1,63 @@
+\section{微小振動・基準振動モードと連続体極限}\label{sec:33-9}
+
+有限自由度の粒子力学から無限自由度の古典場の理論（ch38）へ移行する最も基本的な架橋は，安定平衡点近傍の微小振動の同時対角化（基準振動モード）と，結合調和振動子鎖の連続体極限である．
+
+\subsection{微小振動と基準振動モード}
+
+自然型の自励的 Lagrangian $L(q,\dot q)=\frac12 g_{ij}(q)\dot q^i\dot q^j-U(q)$（$g_{ij}(q)$ は正定値対称）を考える．点 $q_0\in Q$ が $U$ の臨界点（$\nabla U(q_0)=0$）であれば定数曲線 $q(t)\equiv q_0$ は運動方程式の解（\textbf{平衡点}）である．局所座標で $q_0=0$，変位を $x=(x^1,\dots,x^n)^\top\in\R^n$ とし，$L$ を平衡点近傍で 2 次まで展開すると
+\begin{equation}\label{eq:33-small-osc}
+L_{\mathrm{quad}}(x,\dot x)=\frac12\dot x^\top M\dot x-\frac12 x^\top K x
+\end{equation}
+を得る．ここで $M_{ij}\defeq g_{ij}(0)$（\textbf{質量行列}，正定値対称），$K_{ij}\defeq\frac{\partial^2 U}{\partial q^i\partial q^j}(0)$（\textbf{剛性行列}，対称）である．
+
+\begin{theorem}[基準振動モードへの分解]\label{thm:33-normal-modes}
+$M\in M_n(\R)$ を正定値対称行列，$K\in M_n(\R)$ を対称行列とする．
+\begin{enumerate}
+\item 正則行列 $P\in\GL(n,\R)$ が存在して $P^\top MP=I$ および $P^\top KP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$（$\lambda_k\in\R$）を満たす．特に $K$ が正定値ならばすべての $\lambda_k=\omega_k^2>0$ である．
+\item 座標変換 $x=P\eta$（$\eta=(\eta^1,\dots,\eta^n)^\top$ を\textbf{基準座標}という）により，\eqref{eq:33-small-osc} は $n$ 個の独立な 1 次元調和振動子
+\[
+L_{\mathrm{quad}}=\sum_{k=1}^n\frac12\bigl((\dot\eta^k)^2-\omega_k^2(\eta^k)^2\bigr)
+\]
+に分解され，一般解は固有振動数 $\omega_k$ の\textbf{基準振動モード}の線形重ね合わせ $\eta^k(t)=A_k\cos(\omega_k t+\phi_k)$ で与えられる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) は二つの対称双線形形式（一方が正定値）の同時対角化（ch02 定理~\ref{thm:02-simultaneous}(2)）そのものである．(2) $x=P\eta$ を \eqref{eq:33-small-osc} に代入すると $\frac12\dot\eta^\top(P^\top MP)\dot\eta-\frac12\eta^\top(P^\top KP)\eta=\frac12\sum_{k=1}^n((\dot\eta^k)^2-\lambda_k(\eta^k)^2)$ となり，Euler--Lagrange 方程式は $\ddot\eta^k+\lambda_k\eta^k=0$ に分離する．$K>0$ ならば $\lambda_k=\omega_k^2>0$ なので解は単振動である．
+\end{proof}
+
+\subsection{結合調和振動子鎖と連続体極限}
+
+\begin{example}[1 次元結合振動子鎖の分散関係と連続体極限]\label{ex:33-harmonic-chain}
+間隔 $a>0$ で 1 次元格子上に並ぶ質量 $m>0$ の $N$ 個の質点（変位 $u_j(t)$，周期境界条件 $u_{j+N}=u_j$）が，最近接バネ定数 $\kappa>0$ および各点の復元バネ定数 $m\omega_0^2\ge 0$ で結合した系を考える．Lagrangian は
+\[
+L_N=\sum_{j=1}^N\left[\frac12 m\dot u_j^2-\frac12\kappa(u_{j+1}-u_j)^2-\frac12 m\omega_0^2 u_j^2\right]
+\]
+である．離散 Fourier 変換 $u_j(t)=\frac{1}{\sqrt N}\sum_{r} \tilde u_r(t)\ee^{\ii k_r j a}$（波数 $k_r=\frac{2\pi r}{Na}\in(-\frac\pi a,\frac\pi a]$）により系は基準モードへ分解され，運動方程式 $m\ddot u_j=\kappa(u_{j+1}-2u_j+u_{j-1})-m\omega_0^2 u_j$ は各モードについて $\ddot{\tilde u}_r+\omega(k_r)^2\tilde u_r=0$ となり，\textbf{分散関係}
+\[
+\omega(k)^2=\omega_0^2+\frac{4\kappa}{m}\sin^2\frac{ka}{2}
+\]
+を得る．
+
+ここで全長 $L_{\mathrm{tot}}=Na$ を固定し，線密度 $\rho\defeq m/a$ および張力 $\tau_0\defeq\kappa a$（伝播速度 $v_s\defeq\sqrt{\tau_0/\rho}=a\sqrt{\kappa/m}$）を一定に保って連続体極限 $a\to 0$（$N\to\infty$）をとる．滑らかな場 $\phi(t,x)$ に対し $u_j(t)=\phi(t,ja)$ とおけば，$\frac{u_{j+1}-u_j}{a}\to\partial_x\phi$ より離散和は Riemann 積分へ収束し，
+\[
+L_N=\sum_{j=1}^N a\left[\frac12\rho\,\dot u_j^2-\frac12\tau_0\left(\frac{u_{j+1}-u_j}{a}\right)^2-\frac12\rho\omega_0^2 u_j^2\right]\xrightarrow{\ a\to 0\ }\int_0^{L_{\mathrm{tot}}}\left[\frac12\rho(\partial_t\phi)^2-\frac12\tau_0(\partial_x\phi)^2-\frac12\rho\omega_0^2\phi^2\right]\dd x
+\]
+を得る．この連続体 Lagrangian 密度の Euler--Lagrange 方程式は
+\[
+\partial_t^2\phi-v_s^2\partial_x^2\phi+\omega_0^2\phi=0
+\]
+であり，$\omega_0=0$ では 1 次元波動方程式（弦の振動），$\omega_0>0$（および $v_s=c$）では 1+1 次元 \textbf{Klein--Gordon 方程式}である．分散関係も $a\to 0$ で $\omega(k)^2\to\omega_0^2+v_s^2 k^2$ に収束する．
+\end{example}
+
+\begin{remark}[場の理論および量子化への架橋]
+例~\ref{ex:33-harmonic-chain} が示すように，古典場の理論（ch38）の Lagrangian 密度 $\mathcal L(\phi,\partial_\mu\phi)$ は，無限自由度（連続体）極限における Lagrange 力学の自然な延長である．さらに第 4 部 ch62（Fock 空間と正準交換関係）では，独立な基準振動モードの無限個の調和振動子を量子化することで，結晶のフォノンや自由ボース場の粒子像が立ち上がる．
+\end{remark}
+
+\subsection*{\S\ref{sec:33-9} の演習}
+
+\begin{exercise}\label{ex:33-s9-coupled}
+同じ質量 $m>0$ をもつ 2 個の質点が，両端を壁に固定された 3 本のバネ（すべてバネ定数 $\kappa>0$）で一直線上に結ばれているとする（$L=\frac12 m(\dot x_1^2+\dot x_2^2)-\frac12\kappa\bigl(x_1^2+(x_2-x_1)^2+x_2^2\bigr)$）．定理~\ref{thm:33-normal-modes} により固有振動数 $\omega_1,\omega_2$ と基準座標を求めよ．
+\end{exercise}
+\begin{solution}
+$M=mI$, $K=\kappa\begin{psmallmatrix}2&-1\\-1&2\end{psmallmatrix}$ である．$M^{-1}K$ の固有値は $\omega_1^2=\frac{\kappa}{m}$（固有ベクトル $\frac{1}{\sqrt2}(1,1)^\top$：同位相振動）と $\omega_2^2=\frac{3\kappa}{m}$（固有ベクトル $\frac{1}{\sqrt2}(1,-1)^\top$：逆位相振動）であり，基準座標は $\eta^1=\sqrt{\frac m2}(x_1+x_2)$, $\eta^2=\sqrt{\frac m2}(x_1-x_2)$ である．
+\end{solution}

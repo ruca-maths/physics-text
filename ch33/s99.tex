@@ -1,17 +1,17 @@
 \section*{物理的解釈・注意と反例}\addcontentsline{toc}{section}{物理的解釈・注意と反例}
 
 \begin{physics}
-\textbf{仮想変位の意味.}
-「仮想変位 $\delta q$」は，現実の運動とは無関係な，曲線の族の径数についての微分（変分場）である．「$\delta S=0$」は「すべての変分場について作用の微分が $0$」という有限次元の微分計算に帰着する．
+\textbf{仮想変位の意味と変分原理の射程.}
+「仮想変位 $\delta q$」は，現実の運動とは無関係な，曲線の 1 径数族の径数についての微分（変分場）である．「$\delta S=0$」は「すべての変分場について作用の微分が $0$」という有限次元の微分計算に帰着する．一方，非ホロノミック拘束系（例~\ref{ex:33-skate}）は，現実の物理が常に作用の変分原理ではなく d'Alembert の原理に従うことを示す．
 
-\textbf{対称性と保存則.}
-Noether の第一定理により，空間並進・回転・時間並進の不変性から運動量・角運動量・エネルギーの保存則が導かれる．第二定理により，ゲージ対称性は保存則ではなく方程式の間の恒等式（拘束）を与える．この区別は，一般相対論のエネルギー保存が局所的な保存則として定式化できない理由の一つである（ch42）．
+\textbf{対称性・保存則・ゲージ冗長性.}
+Noether の第一定理により，大域的な空間並進・回転・時間並進の不変性から運動量・角運動量・エネルギーの保存則が導かれる．これに対し第二定理では，任意関数を含む局所（ゲージ）対称性は新たな保存量ではなく運動方程式間の恒等式（拘束と記述の冗長性）を与える．この区別は，電磁気学・一般相対論（ch40, ch42）や量子ゲージ理論（ch68, ch84）の構造を理解する鍵である．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:33-counter}
 \begin{enumerate}
-\item \emph{作用原理は最小原理ではない.} 例~\ref{ex:33-oscillator}．
-\item \emph{すべての運動方程式が Lagrangian をもつわけではない.} 1 次元の減衰振動 $\ddot q+\gamma\dot q+q=0$ は $L$ を時間に依存させれば得られる（$L=e^{\gamma t}(\frac12\dot q^2-\frac12q^2)$）が，一般の 2 階方程式系が変分的であるための条件（Helmholtz 条件）は非自明である（\RLabel{引用}J.~Douglas, \emph{Trans.\ Amer.\ Math.\ Soc.} 50 (1941)）．
+\item \emph{作用原理は最小原理ではない.} 例~\ref{ex:33-oscillator}（共役点 $t_*=\pi/\omega$ を越えると極小でない）．
+\item \emph{すべての運動方程式が Lagrangian をもつわけではない.} 1 次元の減衰振動 $\ddot q+\gamma\dot q+q=0$ は $L$ を時間に依存させれば得られる（$L=\ee^{\gamma t}(\frac12\dot q^2-\frac12 q^2)$）が，一般の 2 階常微分方程式系 $F_i(t,q,\dot q,\ddot q)=0$ が何らかの Lagrangian の Euler--Lagrange 方程式 $E_i=0$ と一致するための必要十分条件（\textbf{Helmholtz 条件}：線形化作用素の形式的自己随伴性）は非自明である（\RLabel{引用}J.~Douglas, \emph{Trans.\ Amer.\ Math.\ Soc.} 50 (1941)）．
 \item \emph{同じ方程式を与える Lagrangian は一意でない.} 全微分の付加，$0$ でない定数倍のほか，本質的に異なる Lagrangian が同じ Euler--Lagrange 方程式を与えることがある（自由粒子の $L=\dot q^4$ 型など，演習~\ref{ex:33-end-nonunique}）．
 \end{enumerate}
 \end{remark}
@@ -22,23 +22,30 @@ Noether の第一定理により，空間並進・回転・時間並進の不変
 1 次元で $L_1=\frac12\dot q^2$ と $L_2=\frac1{12}\dot q^4$ がともに Euler--Lagrange 方程式として（$\dot q\ne0$ の範囲で）$\ddot q=0$ を与えることを示せ．
 \end{exercise}
 \begin{solution}
-$L_2$：$\frac{\dd}{\dd t}\frac13\dot q^3=\dot q^2\ddot q=0$．$\dot q\ne0$ ならば $\ddot q=0$．
+$L_2$：$\frac{\dd}{\dd t}\bigl(\frac13\dot q^3\bigr)=\dot q^2\ddot q=0$．$\dot q\ne0$ ならば $\ddot q=0$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:33-end-pendulum}
-球面振り子（\S\ref{sec:33-5} の例）で，$p_\varphi$ とエネルギーの保存を用いて $\vartheta$ の運動が有効ポテンシャル
+球面振り子（例~\ref{ex:33-spherical-pendulum}）で，$p_\varphi$ とエネルギーの保存を用いて $\vartheta$ の運動が有効ポテンシャル
 \[
-U_{\mathrm{eff}}(\vartheta)=\frac{p_\varphi^2}{2m\ell^2\sin^2\vartheta}-mg\ell\cos\vartheta
+U_{\mathrm{eff}}(\vartheta)=\frac{p_\varphi^2}{2m\ell^2\sin^2\vartheta}-mg_{\mathrm{grav}}\ell\cos\vartheta
 \]
-の 1 次元運動 $\frac12m\ell^2\dot\vartheta^2+U_{\mathrm{eff}}(\vartheta)=E$ に帰着することを（$\sin\vartheta\ne0$ の範囲で）示せ．
+の 1 次元運動 $\frac12 m\ell^2\dot\vartheta^2+U_{\mathrm{eff}}(\vartheta)=E$ に帰着することを（$\sin\vartheta\ne0$ の範囲で）示せ．
 \end{exercise}
 \begin{solution}
-$E=\frac12m\ell^2(\dot\vartheta^2+\sin^2\vartheta\,\dot\varphi^2)-mg\ell\cos\vartheta$ に $\dot\varphi=p_\varphi/(m\ell^2\sin^2\vartheta)$ を代入する．
+$E=\frac12 m\ell^2(\dot\vartheta^2+\sin^2\vartheta\,\dot\varphi^2)-mg_{\mathrm{grav}}\ell\cos\vartheta$ に $\dot\varphi=p_\varphi/(m\ell^2\sin^2\vartheta)$ を代入する．
+\end{solution}
+
+\begin{exercise}\label{ex:33-end-singular}
+$Q=\R^2$ 上の Lagrangian $L(q^1,q^2,\dot q^1,\dot q^2)=\frac12(\dot q^1-\dot q^2)^2-V(q^1-q^2)$ について，局所対称性 $\delta_\varepsilon q^1=\delta_\varepsilon q^2=\varepsilon(t)$ が存在することを確かめ，Noether の第二定理の恒等式およびファイバー Hessian の退化を確認せよ．
+\end{exercise}
+\begin{solution}
+$\delta_\varepsilon(\dot q^1-\dot q^2)=\dot\varepsilon-\dot\varepsilon=0$ および $\delta_\varepsilon(q^1-q^2)=0$ なので $\delta_\varepsilon L\equiv 0$（$a^1=a^2=1, b=0, K_\varepsilon=0$）．恒等式は $E_1+E_2\equiv 0$ であり，ファイバー Hessian $\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$ は階数 $1$ で退化する（正準運動量は一次拘束 $p_1+p_2=0$ を満たす）．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{C04}（主）：変分原理，Legendre 変換，Noether の定理，Jacobi の十分条件（\RLabel{引用}）．
+\item \cite{C04}（主）：変分原理，Legendre 変換，Noether の定理，微小振動，Jacobi の十分条件（\RLabel{引用}）．
 \item \cite{C01}：Lagrange 力学の物理的な標準講義．\cite{C03}：幾何学的な Lagrange 力学と非ホロノミック力学（\RLabel{引用}）．
 \item \cite{C05}, \cite{C06}：Noether の原論文とその英訳．\cite{C16}：Noether の定理の歴史．
 \item \cite{M36}：多様体と接束の基礎（微分幾何の講義ノート）．
