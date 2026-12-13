@@ -23,6 +23,58 @@ I_d(m)=\int_0^\infty t\,e^{-tm^2}\int_{\R^d}\frac{e^{-tk^2}\dd^dk}{(2\pi)^d}\dd 
 である（$d<4$ で収束）．$\Gamma$ 関数は $0,-1,-2,\dots$ にのみ極をもつ $\C$ 上の有理型関数なので，延長の主張が従う．展開は $\Gamma(\epsilon)=\frac1\epsilon-\gamma+O(\epsilon)$ と，$(4\pi)^{-2+\epsilon}=\frac1{16\pi^2}(1+\epsilon\log4\pi+\cdots)$，$m^{-2\epsilon}=1-\epsilon\log m^2+\cdots$ による．
 \end{proof}
 
+\subsection{1 ループ $\varphi^4_4$ バブル図の 3 方式比較}\label{subsec:83-three-ways}
+
+本章で展開した相異なる繰り込み手法が同一の物理的尺度依存性を導くことを，例~\ref{ex:83-phi4-second} の $4$ 次元 Euclid $\varphi^4$ 理論における 1 ループバブル図（位置空間での伝播子積 $G(x)^2=\frac{1}{16\pi^4\abs{x}^4}$，運動量空間での積分 $\int\frac{\dd^4k}{(2\pi)^4}\frac{1}{(k^2+m^2)((k+p)^2+m^2)}$）を共通ベンチマークとして直接確認しよう．
+
+\begin{proposition}[Epstein--Glaser・BPHZ・次元正則化の一致]\label{prop:83-bubble-comparison}
+\index{ばぶるず@バブル図（$\varphi^4$ の 1 ループ）}%
+4 次元 Euclid 空間の無質量極限 $m\to 0$（外運動量 $p\in\R^4\setminus\{0\}$，繰り込み尺度 $\mu>0$）における 1 ループバブル振幅 $B^{\mathrm{ren}}(p;\mu)$ を次の 3 通りで構成する：
+\begin{enumerate}
+\item （Epstein--Glaser：位置空間超関数拡張，\S\ref{sec:83-2}・演習~\ref{ex:83-end-sd}）半径 $R\defeq\mu^{-1}$ での拡張 $\pair{\widetilde{G^2}_R}{f}\defeq\frac{1}{16\pi^4}\Bigl(\int_{\abs{x}<R}\frac{f(x)-f(0)}{\abs{x}^4}\dd^4x+\int_{\abs{x}\ge R}\frac{f(x)}{\abs{x}^4}\dd^4x\Bigr)$ の非ユニタリ Fourier 変換 $\widehat{\widetilde{G^2}_{\mu^{-1}}}(p)$．
+\item （BPHZ：運動量空間引き算，命題~\ref{prop:83-one-loop}）基準点 $p_0^2=\mu^2$ での引き算 $B^{\mathrm{BPHZ}}(p;\mu)\defeq\lim_{m\downarrow 0}\int_{\R^4}\frac{\dd^4k}{(2\pi)^4}\bigl(f(k,p)-f(k,p_0)\bigr)$．
+\item （次元正則化：命題~\ref{prop:83-dimreg}）$d=4-2\epsilon$ で計算した $\mu^{2\epsilon}B_{4-2\epsilon}(p)$ から極項 $\frac{1}{16\pi^2\epsilon}$ を差し引いた最小引き算（MS）有限部 $B^{\mathrm{MS}}(p;\mu)$．
+\end{enumerate}
+このとき 3 者とも有限な局所定数差（繰り込み条件の規約差）を除いて一致し，共通の対数依存性と尺度微分
+\[
+B^{\mathrm{ren}}(p;\mu)=-\frac{1}{16\pi^2}\log\frac{p^2}{\mu^2}+\text{定数},\qquad
+\mu\frac{\partial}{\partial\mu}B^{\mathrm{ren}}(p;\mu)=\frac{1}{8\pi^2}
+\]
+を与える．
+\end{proposition}
+\begin{proof}
+(1) $|S^3|=2\pi^2$ より，$\widetilde{G^2}_{R'}-\widetilde{G^2}_R=-\frac{2\pi^2}{16\pi^4}\log(R'/R)\delta_0=\frac{1}{8\pi^2}\log(\mu'/\mu)\delta_0$（$\mu=R^{-1}$）である（演習~\ref{ex:83-end-sd}）．$\widehat{\delta_0}(p)=1$ ゆえ尺度微分は $\mu\partial_\mu\widehat{\widetilde{G^2}_{\mu^{-1}}}(p)=\frac{1}{8\pi^2}$ となる．また正のスケーリング $p\mapsto\lambda p$（$\lambda>0$）に対し，$\frac{\dd^4x}{\abs{x}^4}$ のスケール不変性からカットオフ半径のみが $\lambda$ 倍されて $\widehat{\widetilde{G^2}_{\mu^{-1}}}(\lambda p)=\widehat{\widetilde{G^2}_{\lambda\mu^{-1}}}(p)=\widehat{\widetilde{G^2}_{\mu^{-1}}}(p)-\frac{1}{8\pi^2}\log\lambda$ が成り立つため，$\lambda=\abs{p}/\mu$ をとれば $\widehat{\widetilde{G^2}_{\mu^{-1}}}(p)=-\frac{1}{16\pi^2}\log\frac{p^2}{\mu^2}+\text{定数}$ を得る．
+
+(2) Schwinger パラメータ $t_1=tx$，$t_2=t(1-x)$（$t>0,x\in[0,1]$）を導入して運動量に関する Gauss 積分を実行すると，
+\[
+\int_{\R^4}\frac{\dd^4k}{(2\pi)^4}\bigl(f(k,p)-f(k,p_0)\bigr)
+=\frac{1}{16\pi^2}\int_0^1\dd x\int_0^\infty\frac{\dd t}{t}\Bigl(e^{-t(m^2+x(1-x)p^2)}-e^{-t(m^2+x(1-x)p_0^2)}\Bigr)
+=-\frac{1}{16\pi^2}\int_0^1\log\frac{m^2+x(1-x)p^2}{m^2+x(1-x)\mu^2}\,\dd x
+\]
+（Frullani 積分 $\int_0^\infty\frac{e^{-at}-e^{-bt}}{t}\dd t=\log\frac{b}{a}$）となる．$m\downarrow 0$ の極限をとれば $x(1-x)$ が約分されて $B^{\mathrm{BPHZ}}(p;\mu)=-\frac{1}{16\pi^2}\log\frac{p^2}{\mu^2}$ を得る．
+
+(3) $d=4-2\epsilon$ で同様のパラメータ積分と命題~\ref{prop:83-dimreg} を用いると
+\[
+\mu^{2\epsilon}B_{4-2\epsilon}(p)=\mu^{2\epsilon}\int_0^1 I_{4-2\epsilon}\Bigl(\sqrt{m^2+x(1-x)p^2}\Bigr)\dd x
+=\frac{1}{16\pi^2}\left(\frac{1}{\epsilon}-\gamma+\log 4\pi-\int_0^1\log\frac{m^2+x(1-x)p^2}{\mu^2}\,\dd x\right)+O(\epsilon)
+\]
+を得る．$\frac{1}{16\pi^2\epsilon}$ を差し引いて $\epsilon\to 0$ とし，$m\downarrow 0$ に対して $\int_0^1\log(x(1-x))\dd x=-2$ を用いれば $B^{\mathrm{MS}}(p;\mu)=-\frac{1}{16\pi^2}\log\frac{p^2}{\mu^2}+\frac{2-\gamma+\log 4\pi}{16\pi^2}$ となり，すべての手法が同一の対数項および尺度係数 $\frac{1}{8\pi^2}$ に到達する．
+\end{proof}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lllll}
+\hline
+手法 & 作業空間 & 発散の処方 & 尺度 $\mu$ の起源 & $\mu\partial_\mu B^{\mathrm{ren}}(p;\mu)$ \\
+\hline
+Epstein--Glaser & 位置空間超関数 & $\R^4\setminus\{0\}$ からの延長 & 試験関数引き算球半径 $R=\mu^{-1}$ & $+\frac{1}{8\pi^2}$ \\
+BPHZ & 運動量空間（4 次元） & 引き算点 $p_0$ の Taylor 差 & 減算点 $p_0^2=\mu^2$ & $+\frac{1}{8\pi^2}$ \\
+次元正則化（MS） & $d=4-2\epsilon$ 解析接続 & $\frac{1}{\epsilon}$ 極の最小引き算 & 結合定数無次元化尺度 $\mu^{2\epsilon}$ & $+\frac{1}{8\pi^2}$ \\
+\hline
+\end{tabular}
+\end{center}
+
 \begin{heuristic}[最小引き算と $\beta$ 関数]
 物理の標準的な計算では（\cite{F38}），次のように進める．
 \begin{itemize}
