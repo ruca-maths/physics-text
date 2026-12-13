@@ -42,3 +42,83 @@ $A_t\psi\in\Dom(H)$ のときは $H$ の自己共役性より $\ip{H\phi}{A_t\ps
 \begin{proof}
 強可換性から $P^A(\Delta)$ は $H$ のスペクトル射影と可換で，したがって $U(t)=e^{-\ii tH/\hbar}$（$H$ の関数計算の強極限）とも可換．$P^{A_t}(\Delta)=U(t)^*P^A(\Delta)U(t)=P^A(\Delta)$．
 \end{proof}
+
+\subsection{2 準位系の時間発展：Larmor 歳差・Rabi 振動・Landau--Zener 遷移}\label{subsec:54-two-level}
+
+$\Hil=\C^2$ 上の 2 準位系（量子ビット，\S\ref{sec:54-1}）は，状態密度行列が Bloch ベクトル $\boldsymbol r\in\R^3$（$\abs{\boldsymbol r}\le 1$）を用いて $\rho=\frac12(I+\boldsymbol r\cdot\boldsymbol\sigma)$ と表され，時間依存する外場のもとで NMR・原子時計・量子ゲート操作の基本ダイナミクスを与える．
+
+\begin{proposition}[Larmor 歳差と Rabi 振動]\label{prop:54-larmor-rabi}
+\index{Larmorさいさ@Larmor 歳差}\index{Rabiしんどう@Rabi 振動}\index{Blochべくとる@Bloch ベクトル}%
+正規直交基底を $|e\rangle=\begin{psmallmatrix}1\\0\end{psmallmatrix}$，$|g\rangle=\begin{psmallmatrix}0\\1\end{psmallmatrix}$ とし，$\sigma_\pm\defeq\frac12(\sigma_1\pm\ii\sigma_2)$ とおく．
+\begin{enumerate}
+\item （Larmor 歳差）静 Hamiltonian $H_0=\frac{\hbar\omega_0}{2}\sigma_3$ のもとでの時間発展 $\rho_t=e^{-\ii t H_0/\hbar}\rho e^{\ii t H_0/\hbar}=\frac12(I+\boldsymbol r(t)\cdot\boldsymbol\sigma)$ は，Bloch ベクトルの回転方程式
+\[
+\frac{\dd\boldsymbol r}{\dd t}=\boldsymbol\Omega\times\boldsymbol r,\qquad \boldsymbol\Omega=(0,0,\omega_0)
+\]
+を満たす（$\omega_0$ を Larmor 角振動数という）．
+\item （Rabi 振動）回転波型（共回転円偏光）外場を加えた時間依存 Hamiltonian
+\[
+H(t)=\frac{\hbar\omega_0}{2}\sigma_3+\frac{\hbar\Omega_{\mathrm R}}{2}\bigl(\cos(\omega t)\sigma_1+\sin(\omega t)\sigma_2\bigr)
+=\frac{\hbar\omega_0}{2}\sigma_3+\frac{\hbar\Omega_{\mathrm R}}{2}\bigl(e^{-\ii\omega t}\sigma_++e^{\ii\omega t}\sigma_-\bigr)
+\]
+（$\Omega_{\mathrm R}>0$ を Rabi 周波数，離調を $\delta\defeq\omega-\omega_0$ とおく）について，初期状態 $\psi(0)=|g\rangle$ からの遷移確率は
+\[
+P_{g\to e}(t)=\abs{\langle e|\psi(t)\rangle}^2=\frac{\Omega_{\mathrm R}^2}{\Omega_{\mathrm R}^2+\delta^2}\sin^2\!\left(\frac{\sqrt{\Omega_{\mathrm R}^2+\delta^2}}{2}\,t\right)
+\]
+で与えられる．特に共鳴条件 $\delta=0$ では $P_{g\to e}(t)=\sin^2(\Omega_{\mathrm R}t/2)$ となり，$t=\pi/\Omega_{\mathrm R}$（$\pi$ パルス）で完全反転，$t=\pi/(2\Omega_{\mathrm R})$（$\pi/2$ パルス）で等重み重ね合わせ $\frac{1}{\sqrt2}(|g\rangle-\ii|e\rangle)$ が生成される．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Ehrenfest の関係式 $\frac{\dd}{\dd t}\tr(\rho_t\sigma_j)=\frac{\ii}{\hbar}\tr(\rho_t[H_0,\sigma_j])$ と Pauli 行列の交換関係 $[\sigma_3,\sigma_1]=2\ii\sigma_2$，$[\sigma_3,\sigma_2]=-2\ii\sigma_1$，$[\sigma_3,\sigma_3]=0$ より，$\dot r_1=-\omega_0 r_2$，$\dot r_2=\omega_0 r_1$，$\dot r_3=0$ を得る．これは $\dot{\boldsymbol r}=\boldsymbol\Omega\times\boldsymbol r$ にほかならない．
+
+(2) ユニタリ変換 $\tilde\psi(t)\defeq e^{\ii(\omega t/2)\sigma_3}\psi(t)$ により回転座標系へ移る．$\sigma_3\sigma_\pm=\pm\sigma_\pm$ より $e^{\ii(\omega t/2)\sigma_3}\sigma_\pm e^{-\ii(\omega t/2)\sigma_3}=e^{\pm\ii\omega t}\sigma_\pm$ であるから，Schr\"odinger 方程式 $\ii\hbar\dot\psi=H(t)\psi$ は時間非依存な有効 Hamiltonian をもつ方程式
+\[
+\ii\hbar\frac{\dd}{\dd t}\tilde\psi(t)=\tilde H\tilde\psi(t),\qquad \tilde H=\frac{\hbar}{2}\bigl(-\delta\,\sigma_3+\Omega_{\mathrm R}\sigma_1\bigr)
+\]
+に帰着する．$\tilde\Omega\defeq\sqrt{\Omega_{\mathrm R}^2+\delta^2}$ および $\hat n\defeq(\Omega_{\mathrm R},0,-\delta)/\tilde\Omega$（$\abs{\hat n}=1$）とおけば $(\hat n\cdot\boldsymbol\sigma)^2=I$ より
+\[
+\tilde\psi(t)=e^{-\ii\tilde H t/\hbar}|g\rangle=\left(\cos\frac{\tilde\Omega t}{2}\,I-\ii\sin\frac{\tilde\Omega t}{2}\,(\hat n\cdot\boldsymbol\sigma)\right)|g\rangle.
+\]
+$\langle e|I|g\rangle=\langle e|\sigma_3|g\rangle=0$ かつ $\langle e|\sigma_1|g\rangle=1$ を用いて $\langle e|\psi(t)\rangle=e^{-\ii\omega t/2}\langle e|\tilde\psi(t)\rangle=-\ii e^{-\ii\omega t/2}\frac{\Omega_{\mathrm R}}{\tilde\Omega}\sin\frac{\tilde\Omega t}{2}$ が得られ，2 乗により主張の式が従う．
+\end{proof}
+
+\begin{remark}[回転波近似と単一量子ビットゲート]
+直線偏光外場 $H_{\mathrm{lin}}(t)=\frac{\hbar\omega_0}{2}\sigma_3+\hbar\Omega_{\mathrm R}\cos(\omega t)\sigma_1$ では，回転座標系において $\tilde H_{\mathrm{lin}}(t)=\frac{\hbar}{2}(-\delta\sigma_3+\Omega_{\mathrm R}\sigma_1)+\frac{\hbar\Omega_{\mathrm R}}{2}(e^{2\ii\omega t}\sigma_++e^{-2\ii\omega t}\sigma_-)$ が現れる．近共鳴かつ弱結合領域 $\abs{\delta},\Omega_{\mathrm R}\ll\omega+\omega_0$ では，高速振動する逆回転項 $e^{\pm 2\ii\omega t}$ の時間積分寄与は $O(\Omega_{\mathrm R}/\omega)$ となり無視できる（\textbf{回転波近似}\index{かいてんはきんじ@回転波近似}）．これにより命題~\ref{prop:54-larmor-rabi} の解が任意の単一量子ビット $\mathrm{SU}(2)$ 回転（X ゲートや Hadamard 型重ね合わせ生成）を与える．
+\end{remark}
+
+\begin{theorem}[Landau--Zener 非断熱遷移公式]\label{thm:54-landau-zener}
+\index{Landau-Zenerてんい@Landau--Zener 遷移}%
+準位差が速度 $v>0$ で線形掃引され，一定の結合 $\Delta>0$ をもつ 2 準位 Hamiltonian
+\[
+H_{\mathrm{LZ}}(t)=\frac12\begin{pmatrix}vt & \Delta\\\Delta & -vt\end{pmatrix}
+\]
+を考える．断熱固有値は $\lambda_\pm(t)=\pm\frac12\sqrt{(vt)^2+\Delta^2}$ であり，$t=0$ で最小間隙 $\Delta$（擬交差）をもつ．時刻 $t\to-\infty$ で下側断熱固有状態（すなわち透熱状態 $|1\rangle$，$|c_1(-\infty)|=1$，$c_2(-\infty)=0$）から出発したとき，$t\to+\infty$ において上側断熱固有状態 $|1\rangle$ へ非断熱遷移する確率は
+\[
+P_{\mathrm{LZ}}\defeq\lim_{t\to+\infty}\abs{c_1(t)}^2=\exp\!\left(-\frac{\pi\Delta^2}{2\hbar v}\right)
+\]
+であり，下側断熱固有状態 $|2\rangle$ を保って断熱通過する確率は $1-P_{\mathrm{LZ}}$ である．
+\end{theorem}
+\begin{proof}
+Schr\"odinger 方程式 $\ii\hbar\dot c_1=\frac{vt}{2}c_1+\frac{\Delta}{2}c_2$，$\ii\hbar\dot c_2=\frac{\Delta}{2}c_1-\frac{vt}{2}c_2$ の第 1 式を微分し，$c_2$ と $\dot c_2$ を消去すると
+\[
+\ddot c_1+\left(\frac{\Delta^2}{4\hbar^2}+\frac{v^2t^2}{4\hbar^2}+\frac{\ii v}{2\hbar}\right)c_1=0
+\]
+を得る．複素変数 $z\defeq\sqrt{\frac{v}{\hbar}}\,e^{-\ii\pi/4}t$ を導入すると $\frac{\dd^2}{\dd t^2}=-\ii\frac{v}{\hbar}\frac{\dd^2}{\dd z^2}$ および $z^2=-\ii\frac{v}{\hbar}t^2$ なので，
+\[
+\frac{\dd^2 c_1}{\dd z^2}+\left(\ii\gamma-\frac12-\frac{z^2}{4}\right)c_1=0,\qquad \gamma\defeq\frac{\Delta^2}{4\hbar v}>0
+\]
+となる．さらに $\zeta\defeq\ii(-z)=\sqrt{\frac{v}{\hbar}}\,e^{\ii\pi/4}(-t)$ とおくと $\frac{\dd^2 c_1}{\dd\zeta^2}+\bigl(-\ii\gamma+\frac12-\frac{\zeta^2}{4}\bigr)c_1=0$ となり，これは放物柱関数 $D_\mu(\zeta)$ の微分方程式（$\mu=-\ii\gamma$）である．$t\to-\infty$ において $\arg\zeta=+\pi/4\in(-3\pi/4,3\pi/4)$ であり，漸近展開 $D_\mu(\zeta)\sim\zeta^\mu e^{-\zeta^2/4}=\zeta^{-\ii\gamma}e^{-\ii v t^2/(4\hbar)}$ は $\ii\hbar\dot c_1\sim\frac{vt}{2}c_1$（すなわち $c_2(-\infty)=0$）に一致する．$\abs{\zeta^{-\ii\gamma}}=e^{\pi\gamma/4}$ より，初期条件 $\abs{c_1(-\infty)}=1$ を満たす厳密解は
+\[
+c_1(t)=e^{-\pi\gamma/4}D_{-\ii\gamma}(\zeta)
+\]
+である．$t\to+\infty$ では $w\defeq-\zeta=\sqrt{\frac{v}{\hbar}}\,e^{\ii\pi/4}t$（$\arg w=+\pi/4$）に対して $\zeta=e^{-\ii\pi}w$ と書け，整関数 $D_\mu$ の標準接続公式（\RLabel{引用}Landau 1932, Zener 1932）
+\[
+D_\mu(e^{-\ii\pi}w)=e^{-\ii\pi\mu}D_\mu(w)+\frac{\sqrt{2\pi}}{\Gamma(-\mu)}e^{-\ii\pi(\mu+1)/2}D_{-\mu-1}(-\ii w)
+\]
+を用いる．$\arg w=+\pi/4$ かつ $\arg(-\ii w)=-\pi/4$ より第 2 項 $D_{\ii\gamma-1}(-\ii w)\sim(-\ii w)^{\ii\gamma-1}e^{\ii vt^2/(4\hbar)}=O(t^{-1})$ は $t\to+\infty$ で $0$ に減衰し（その寄与は $c_2=\frac{2}{\Delta}(\ii\hbar\dot c_1-\frac{vt}{2}c_1)$ へ移る），第 1 項が $\lim_{t\to+\infty}\abs{c_1(t)}$ を与える．よって
+\[
+\lim_{t\to+\infty}\abs{c_1(t)}=e^{-\pi\gamma/4}\cdot\abs{e^{-\pi\gamma}}\cdot\lim_{t\to+\infty}\abs{w^{-\ii\gamma}}=e^{-\pi\gamma/4}e^{-\pi\gamma}e^{\pi\gamma/4}=e^{-\pi\gamma}
+\]
+となり，$P_{\mathrm{LZ}}=e^{-2\pi\gamma}=\exp\bigl(-\frac{\pi\Delta^2}{2\hbar v}\bigr)$ を得る．時間発展のユニタリ性より断熱通過確率は $\lim_{t\to+\infty}\abs{c_2(t)}^2=1-P_{\mathrm{LZ}}$ である（実際，$\abs{\Gamma(\ii\gamma)}^2=\frac{\pi}{\gamma\sinh(\pi\gamma)}$ と $D_{\ii\gamma-1}$ の係数から直接 $\abs{c_2(+\infty)}^2=2\sinh(\pi\gamma)e^{-\pi\gamma}=1-e^{-2\pi\gamma}$ も確かめられる）．
+\end{proof}
+
