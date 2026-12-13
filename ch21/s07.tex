@@ -11,10 +11,26 @@
 \begin{proof}
 (i) 有限の極限は切断ごとに計算され，層の条件（等化子）は極限と可換なので層である．
 (ii) $\mathcal{H}\mathit{om}(A,B)(U)=\Hom(A|_U,B|_U)$ は層で（射は局所的に定まり貼り合わされる），$\Hom(C\times A,B)\cong\Hom(C,\mathcal{H}\mathit{om}(A,B))$（$\varphi\colon C\times A\to B$ に，$c\in C(U)$ を射 $a\mapsto\varphi(c|_V,a)$（$a\in A(V)$, $V\subset U$）に送る射を対応させる）．
-(iii) $\Omega$ が層であること：開集合の族 $V_i\subset U_i$ が $V_i\cap U_j=V_j\cap U_i$ を満たせば $V=\bigcup V_i$ は $V\cap U_i=V_i$ を満たす唯一の開集合．部分層 $S\subset A$ に対し，$a\in A(U)$ について $\chi_S(a)=\bigcup\{W\subset U\mid W\text{ は開集合},\ a|_W\in S(W)\}$ とおく（$S$ が層なので $a|_{\chi_S(a)}\in S(\chi_S(a))$ で，これは $a|_W\in S(W)$ となる最大の開集合）．$\chi_S$ は自然で，$a\in S(U)$ $\Leftrightarrow$ $\chi_S(a)=U=\top_U$，すなわち $S$ は $\top$ の引き戻し．逆に $\chi\colon A\to\Omega$ で $S$ を引き戻しとするものは，$a|_W\in S(W)\Leftrightarrow\chi(a)\cap W=W$ を満たし，$\chi(a)=\chi_S(a)$ に限る．
+(iii) $\Omega$ が層であること：開集合の族 $V_i\subset U_i$ が $V_i\cap U_j=V_j\cap U_i$ を満たせば $V=\bigcup V_i$ は $V\cap U_i=V_i$ を満たす唯一の開集合．\textbf{部分層}\index{ぶぶんそう@部分層} $S\subset A$（すなわち $S$ は層であって各開集合 $U$ について $S(U)\subset A(U)$ が制限写像と両立するもの；モノ射 $S\hookrightarrow A$ は茎での単射性より同型を除いてこの形に限る）に対し，$a\in A(U)$ について $\chi_S(a)=\bigcup\{W\subset U\mid W\text{ は開集合},\ a|_W\in S(W)\}$ とおく（$S$ が層なので $a|_{\chi_S(a)}\in S(\chi_S(a))$ で，これは $a|_W\in S(W)$ となる最大の開集合）．$\chi_S$ は自然で，$a\in S(U)$ $\Leftrightarrow$ $\chi_S(a)=U=\top_U$，すなわち $S$ は $\top$ の引き戻し．逆に $\chi\colon A\to\Omega$ で $S$ を引き戻しとするものは，$a|_W\in S(W)\Leftrightarrow\chi(a)\cap W=W$ を満たし，$\chi(a)=\chi_S(a)$ に限る．
 \end{proof}
 
-$\Omega(X)$ は開集合の束であり，Heyting 代数をなすが一般に Boole 代数ではない：$V$ の「否定」は $\neg V=\interior(X\setminus V)$ で，一般に $V\cup\neg V\ne X$．すなわちトポスの内部論理は直観主義論理であり，排中律が成り立たない．これは ch00 の古典論理との違いであり，量子論をトポスの中で再定式化する試み（Döring--Isham，Bohr トポス；ch66）の出発点となる．
+位相空間上の層だけでなく，小圏上の前層の圏もトポスをなす．圏 $\mathcal C$ の対象 $c$ 上の\textbf{篩}\index{ふるい@篩}とは，$c$ を終域とする射の集合 $S$ であって，前合成で閉じたもの（$(f\colon d\to c)\in S$ かつ $g\colon e\to d$ ならば $f\circ g\in S$）をいう（すなわち表現可能関手 $\mathcal C(-,c)$ の部分関手である）．
+
+\begin{proposition}[前層トポス]\label{prop:21-presheaf-topos}
+\index{ぜんそうとぽす@前層トポス}%
+小圏 $\mathcal C$ 上の集合値前層の圏 $\cat{PSh}(\mathcal C)\defeq[\mathcal C^\op,\cat{Set}]$（$\cat{Set}^{\mathcal C^\op}$ とも書く）はトポスである．部分対象分類子は
+\[
+\Omega(c)=\{S\mid S\text{ は }c\text{ 上の篩}\},\qquad \Omega(u)(S)=u^*S\defeq\{g\colon d\to c'\mid u\circ g\in S\}\quad(u\colon c'\to c),
+\]
+および各 $c$ における最大篩 $\top_c(*)=M_c\defeq\{f\colon d\to c\}$ で与えられる．特に $\mathcal C=(P,\le)$ が半順序集合（ch06 例~\ref{ex:06-categories}）のとき，$p\in P$ 上の篩は $\{q\in P\mid q\le p\}$ の\textbf{下方閉集合}\index{かほうへいしゅうごう@下方閉集合}（$r\le q\in U\Rightarrow r\in U$ となる部分集合 $U$）と一対一に対応する．
+\end{proposition}
+\begin{proof}
+(i) $\cat{Set}$ は完備（ch06 定理~\ref{thm:06-limits-from-products}）なので，$\cat{PSh}(\mathcal C)$ は有限の極限をもち，各対象 $c$ ごとに計算される（ch06 命題~\ref{prop:06-pointwise-limit}）．
+(ii) $A,B\in\cat{PSh}(\mathcal C)$ に対し $B^A(c)\defeq\mathrm{Nat}(\mathcal C(-,c)\times A,B)$（制限は $u\colon c'\to c$ に対し $(B^A(u)(\alpha))_d(f,a)=\alpha_d(u\circ f,a)$）とおく．$\Phi\colon\mathrm{Nat}(C\times A,B)\to\mathrm{Nat}(C,B^A)$ を $\Phi(\varphi)_c(x)_d(f,a)\defeq\varphi_d(C(f)(x),a)$（$x\in C(c)$, $f\colon d\to c$, $a\in A(d)$），$\Psi\colon\mathrm{Nat}(C,B^A)\to\mathrm{Nat}(C\times A,B)$ を $\Psi(\psi)_c(x,a)\defeq\psi_c(x)_c(\id_c,a)$ と定めると，$\Phi$ と $\Psi$ は自然で互いに逆である（$\Psi(\Phi(\varphi))_c(x,a)=\varphi_c(x,a)$，また $\Phi(\Psi(\psi))_c(x)_d(f,a)=\psi_d(C(f)(x))_d(\id_d,a)=(B^A(f)(\psi_c(x)))_d(\id_d,a)=\psi_c(x)_d(f,a)$）．よって $\cat{PSh}(\mathcal C)$ はデカルト閉である．
+(iii) $u^*S$ が篩であり $(u\circ v)^*S=v^*(u^*S)$, $\id_c^*S=S$, $u^*M_c=M_{c'}$ となることは定義から直ちに従う．引き戻しは各点ごとに計算されるためモノ射 $S\hookrightarrow A$ は（ch06 命題~\ref{prop:06-mono-pullback} より）同型を除いて各 $c$ で $S(c)\subset A(c)$ が制限と両立する部分関手に限る．これに対し $\chi_{S,c}(a)\defeq\{u\colon d\to c\mid A(u)(a)\in S(d)\}$（$a\in A(c)$）とおくと，$\chi_{S,c}(a)$ は $c$ 上の篩で $w\colon c'\to c$ につき $w^*(\chi_{S,c}(a))=\chi_{S,c'}(A(w)(a))$ を満たし，$a\in S(c)\iff\id_c\in\chi_{S,c}(a)\iff\chi_{S,c}(a)=M_c=\top_c(*)$ より $S$ は $\top$ の引き戻しである．逆に $\chi\colon A\to\Omega$ が $S$ を引き戻しとすれば，$u\in\chi_c(a)\iff u^*(\chi_c(a))=M_d\iff\chi_d(A(u)(a))=M_d\iff A(u)(a)\in S(d)\iff u\in\chi_{S,c}(a)$ より $\chi=\chi_S$ に限る．半順序集合の場合は $q\le p$ に対し射 $q\to p$ がただ一つあるので主張が従う．
+\end{proof}
+
+$\Omega(X)$（また前層トポスの任意の対象の部分対象の全体）は包含で順序づけたときに $\cup$ と $\cap$ を上限・下限とする\textbf{束}\index{そく@束}（任意の二元に上限と下限が存在する半順序集合；完備束は ch06 \S\ref{sec:06-6} 参照）をなし，さらに含意 $U\Rightarrow V\defeq\interior((X\setminus U)\cup V)$ をもつ \textbf{Heyting 代数}\index{へいてぃんぐだいすう@Heyting 代数}となるが，一般に \textbf{Boole 代数}\index{ぶーるだいすう@Boole 代数}ではない：$V$ の「否定」は $\neg V=\interior(X\setminus V)$ で，一般に $V\cup\neg V=X$（\textbf{排中律}\index{はいちゅうりつ@排中律}）は成り立たない．このように排中律を仮定しないトポス固有の論理体系（\textbf{直観主義論理}\index{ちょっかんしゅぎろんり@直観主義論理}）をトポスの\textbf{内部論理}\index{ないぶろんり@内部論理}という（\RLabel{引用}\cite{M44}）．これは ch00 の古典論理との違いであり，量子系の可換部分代数の半順序集合 $\mathcal V(\Hil)$ 上のスペクトル前層を前層トポス $[\mathcal V(\Hil)^\op,\cat{Set}]$ で扱い（その部分対象は下方閉集合で分類される），量子論をトポスの内部論理の中で再定式化する試み（Döring--Isham による Bohr 化トポス；後の ch66 \S\ref{sec:66-5}, \S\ref{sec:66-6} で定義する）の直接の出発点となる．
 
 
 \subsection*{\S\ref{sec:21-7} の演習}

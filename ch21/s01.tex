@@ -13,15 +13,17 @@
 \end{definition}
 
 \begin{example}\label{ex:21-sheaves}
-(1) 位相空間 $Y$ について $U\mapsto C(U,Y)$ は（集合に値をとる）層である：連続写像は局所的に定まり，開被覆上で一致する連続写像は貼り合わされる（貼り合わせた写像は各 $U_i$ 上で連続なので連続）．特に連続関数の層 $\mathcal C_X$，可微分多様体上の滑らかな関数の層 $\mathcal C^\infty_M$，微分 $k$ 形式の層 $\Omega^k_M$，複素多様体上の正則関数の層は層である．
-(2) \textbf{定数前層}（空でない開集合 $U$ に $A$，$U=\emptyset$ に $0$ を対応させ，空でない開集合間の制限を恒等写像とする前層；$A$ はアーベル群）は一般に層でない：交わらない二つの開集合上の異なる値は貼り合わされない．その層化（後述）$A_X$ は局所定数関数 $U\to A$ の層である（\textbf{定数層}）．
-(3) 点 $x\in X$ とアーベル群 $A$ について，$U\ni x$ ならば $A$，そうでなければ $0$ とする層 $(i_x)_*A$ を\textbf{摩天楼層}という．
+(1) 位相空間 $Y$ について $U\mapsto C(U,Y)$ は（集合に値をとる）層である：連続写像は局所的に定まり，開被覆上で一致する連続写像は貼り合わされる（貼り合わせた写像は各 $U_i$ 上で連続なので連続）．特に連続関数の層 $\mathcal C_X$，可微分多様体上の滑らかな関数の層 $\mathcal C^\infty_M$，微分 $k$ 形式の層 $\Omega^k_M$，\textbf{複素多様体}\index{ふくそたようたい@複素多様体}（局所座標変換が正則写像である多様体；特に $\C$ の開集合）上の正則関数の層（ch04）は層である．
+(2) \textbf{定数前層}\index{ていすうぜんそう@定数前層}（空でない開集合 $U$ に $A$，$U=\emptyset$ に $0$ を対応させ，空でない開集合間の制限を恒等写像とする前層；$A$ はアーベル群）は一般に層でない：交わらない二つの開集合上の異なる値は貼り合わされない．前層をそれに最も近い層へ移す操作を\textbf{層化}（後の定理~\ref{thm:21-sheafification} で定義する）といい，定数前層の層化 $A_X$ は各点の近傍で定値となる局所定数関数 $U\to A$（ch08 \S\ref{sec:08-diff}）の層である（\textbf{定数層}\index{ていすうそう@定数層}）．
+(3) 点 $x\in X$（一点の包含写像を $i_x\colon\{x\}\hookrightarrow X$ と書く）とアーベル群 $A$ について，$U\ni x$ ならば $A$，そうでなければ $0$ とする層（後の \S\ref{sec:21-2} の順像の記法で $(i_x)_*A$ と書く）を\textbf{摩天楼層}\index{まてんろうそう@摩天楼層}という．
 \end{example}
 
-\begin{definition}
-\index{くき@茎}\index{め@芽}%
-前層 $F$ の点 $x$ における\textbf{茎}を $F_x=\colim_{U\ni x}F(U)$（$x$ の開近傍についての順極限）とし，$s\in F(U)$ の $F_x$ における像を $s$ の\textbf{芽} $s_x$ という．すなわち $F_x$ は $x$ の開近傍 $U$ と $s\in F(U)$ の対 $(U,s)$ の，「$x$ のある開近傍で制限が一致する」という同値関係による類の集合である．
+\begin{definition}[茎と芽]
+\index{くき@茎}\index{め@芽}\index{じゅんきょくげん@順極限}%
+前層 $F$ の点 $x$ における\textbf{茎}を $F_x=\colim_{U\ni x}F(U)$（$x$ の開近傍の逆包含関係による有向集合上の有向余極限，すなわち\textbf{順極限}；ch06 例~\ref{ex:06-limits}(4)）とし，$s\in F(U)$ の $F_x$ における像を $s$ の\textbf{芽} $s_x$ という．すなわち $F_x$ は $x$ の開近傍 $U$ と $s\in F(U)$ の対 $(U,s)$ の，「$x$ のある開近傍で制限が一致する」という同値関係による類の集合である．
 \end{definition}
+
+各開集合 $U$ に単位的環 $\mathcal R(U)$ を対応させ，制限写像が単位的環準同型である層 $\mathcal R$ を\textbf{環の層}\index{かんのそう@環の層}といい，環の層 $\mathcal R$ に対して各 $F(U)$ が $\mathcal R(U)$-加群で制限写像が $(r|_V)(s|_V)=(rs)|_V$（$V\subset U$, $r\in\mathcal R(U)$, $s\in F(U)$）を満たす層 $F$ を \textbf{$\mathcal R$ 加群の層}\index{あーるかぐんのそう@$\mathcal R$ 加群の層}という．
 
 \begin{lemma}\label{lem:21-stalk}
 $F$ を層とする．
@@ -36,11 +38,12 @@ $F$ を層とする．
 \end{proof}
 
 \begin{theorem}[層化]\label{thm:21-sheafification}
+\index{そうか@層化}%
 前層 $F$ に対し，
 \[
 F^+(U)=\Bigl\{s\colon U\to\bigsqcup_{x\in U}F_x\ \Bigm|\ \begin{array}{l}s(x)\in F_x\text{ で，各 }x\in U\text{ が開近傍 }V\subset U\text{ と}\\ t\in F(V)\text{ をもち }s(y)=t_y\ (y\in V)\end{array}\Bigr\}
 \]
-は層であり，$\theta\colon F\to F^+$, $\theta(t)=(x\mapsto t_x)$ は次の普遍性をもつ：層 $G$ への任意の前層の射 $\varphi\colon F\to G$ は $\varphi=\tilde\varphi\circ\theta$ となる層の射 $\tilde\varphi\colon F^+\to G$ に一意に分解する．すなわち層化 $F\mapsto F^+$ は包含関手 $\cat{Sh}(X)\to\cat{PSh}(X)$ の左随伴である．さらに $\theta_x\colon F_x\to(F^+)_x$ は同型である．
+は層であり，$\theta\colon F\to F^+$, $\theta(t)=(x\mapsto t_x)$ は次の普遍性をもつ：層 $G$ への任意の前層の射 $\varphi\colon F\to G$ は $\varphi=\tilde\varphi\circ\theta$ となる層の射 $\tilde\varphi\colon F^+\to G$ に一意に分解する．すなわち\textbf{層化} $F\mapsto F^+$ は包含関手 $\cat{Sh}(X)\to\cat{PSh}(X)$ の左随伴である．さらに $\theta_x\colon F_x\to(F^+)_x$ は同型である．
 \end{theorem}
 \begin{proof}
 $F^+$ が層であることは，条件が各点の近傍についての局所的な条件であることから明らか（関数の貼り合わせ）．
