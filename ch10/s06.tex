@@ -1,20 +1,20 @@
 \section{Markov 連鎖}\label{sec:10-6}
 
 \begin{definition}
-\index{すいいぎょうれつ@推移行列}\index{まるこふれんさ@Markov 連鎖}\index{ていじょうぶんぷ@定常分布}%
-空でない有限集合 $S$ 上の\textbf{推移行列} $P=(P(x,y))$（$P(x,y)\ge0$, $\sum_yP(x,y)=1$）と初期分布 $\mu$ に対し，確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の過程で $\mathbb P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)$ を満たす確率過程を \textbf{Markov 連鎖}という（存在は Kolmogorov の拡張定理による）．$\pi P=\pi$ を満たす確率ベクトル $\pi$ を\textbf{定常分布}という．
+\index{すいいぎょうれつ@推移行列}\index{まるこふれんさ@Markov 連鎖}\index{かくりつべくとる@確率ベクトル}\index{ていじょうぶんぷ@定常分布}%
+空でない有限集合 $S$ 上の\textbf{推移行列} $P=(P(x,y))$（$P(x,y)\ge0$, $\sum_yP(x,y)=1$）と初期分布 $\mu$ に対し，確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の過程で $\mathbb P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)$ を満たす確率過程を \textbf{Markov 連鎖}という（存在は Kolmogorov の拡張定理による）．$v(x)\ge0$, $\sum_{x\in S}v(x)=1$ を満たす $v\in\R^S$ を\textbf{確率ベクトル}といい，$\pi P=\pi$ を満たす確率ベクトル $\pi$ を\textbf{定常分布}という．
 \end{definition}
 
 \begin{theorem}[Markov 連鎖の収束定理]\label{thm:10-markov}ある $m\ge1$ について $P^m$ のすべての成分が正ならば，定常分布 $\pi$ はただ一つ存在し，任意の初期分布 $\mu$ について
 $\sum_y|(\mu P^n)(y)-\pi(y)|\le2(1-c)^{\lfloor n/m\rfloor}$，$c=\sum_y\min_xP^m(x,y)>0$．
 \end{theorem}
 \begin{proof}
-$\nu(y)=\min_xP^m(x,y)/c$ とおくと $P^m(x,y)=c\,\nu(y)+(1-c)R(x,y)$ で $R$ は推移行列（$c<1$ のとき；$c=1$ なら自明）．全質量 $0$ の符号付きベクトル $\eta$ について $\eta P^m=(1-c)\eta R$ で $\norm{\eta R}_1\le\norm\eta_1$ なので，確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小写像である．縮小写像の原理（ch01 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つあり，$\pi P$ も $P^m$ の不動点なので $\pi P=\pi$．評価は縮小の反復と $\norm{\mu P^r-\pi}_1\le2$ から．
+$\nu(y)=\min_xP^m(x,y)/c$ とおくと $P^m(x,y)=c\,\nu(y)+(1-c)R(x,y)$ で $R$ は推移行列（$c<1$ のとき；$c=1$ なら自明）．成分の和 $\sum_{x\in S}\eta(x)=0$ を満たすベクトル $\eta\in\R^S$ について $\eta P^m=(1-c)\eta R$ で $\norm{\eta R}_1\le\norm\eta_1$ なので，確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小写像である．縮小写像の原理（ch01 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つあり，$\pi P$ も $P^m$ の不動点なので $\pi P=\pi$．評価は縮小の反復と $\norm{\mu P^r-\pi}_1\le2$ から．
 \end{proof}
 
 \begin{definition}[既約性と周期]
-\index{きやく@既約}\index{しゅうき@周期}\index{ひしゅうきてき@非周期的}%
-推移行列 $P$ が\textbf{既約}であるとは，任意の $x,y$ について $P^n(x,y)>0$ となる $n\ge1$ が存在することをいう．$x$ の\textbf{周期}を $\gcd\{n\ge1\mid P^n(x,x)>0\}$ とし（この集合は既約なら空でない），すべての $x$ の周期が $1$ のとき\textbf{非周期的}という．
+\index{きやく@既約}\index{しゅうき@周期}\index{ひしゅうきてき@非周期的}\index{さいだいこうやくすう@最大公約数}%
+推移行列 $P$ が\textbf{既約}であるとは，任意の $x,y$ について $P^n(x,y)>0$ となる $n\ge1$ が存在することをいう．空でない正整数の集合 $A$ について，$A$ のすべての元を割り切る最大の正整数を\textbf{最大公約数} $\gcd A$ と書く．$x$ の\textbf{周期}を $\gcd\{n\ge1\mid P^n(x,x)>0\}$ とし（この集合は既約なら空でない），すべての $x$ の周期が $1$ のとき\textbf{非周期的}という．
 \end{definition}
 
 \begin{lemma}\label{lem:10-numerical-semigroup}
@@ -32,7 +32,7 @@ $T_x=\{n\ge1\mid P^n(x,x)>0\}$ は $P^{n+n'}(x,x)\ge P^n(x,x)P^{n'}(x,x)$ によ
 \end{proof}
 
 \begin{remark}
-統計力学の Monte Carlo 法（Metropolis 法）は，Gibbs 分布を定常分布とする既約かつ非周期的な Markov 連鎖を作り，定理~\ref{thm:10-markov} と命題~\ref{prop:10-primitive} に頼って Gibbs 分布からの標本を得る方法である．
+統計力学の Monte Carlo 法（Metropolis 法）は，Gibbs 分布（後の ch50）を定常分布とする既約かつ非周期的な Markov 連鎖を作り，定理~\ref{thm:10-markov} と命題~\ref{prop:10-primitive} に頼って Gibbs 分布からの標本を得る方法である．
 \end{remark}
 
 \subsection*{\S\ref{sec:10-6} の演習}

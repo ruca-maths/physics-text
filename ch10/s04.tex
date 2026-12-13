@@ -1,25 +1,27 @@
 \section{特性関数と中心極限定理}\label{sec:10-4}
 
 \begin{definition}
-\index{とくせいかんすう@特性関数}%
-$\R^d$ 上の確率測度 $\mu$ の\textbf{特性関数} $\varphi_\mu(t)=\int e^{\ii t\cdot x}\dd\mu(x)$．$\varphi$ は一様連続で $|\varphi|\le1$, $\varphi(0)=1$（優収束定理）．$\mu_n\Rightarrow\mu$ で弱収束（$\int g\,\dd\mu_n\to\int g\,\dd\mu$, $g$ 有界連続）を表す．
+\index{とくせいかんすう@特性関数}\index{じゃくしゅうそく@弱収束}%
+$\R^d$ 上の確率測度 $\mu$ の\textbf{特性関数} $\varphi_\mu(t)=\int e^{\ii t\cdot x}\dd\mu(x)$．$\varphi_\mu$ は一様連続で $|\varphi_\mu|\le1$, $\varphi_\mu(0)=1$（優収束定理）．$\mu_n\Rightarrow\mu$ で\textbf{弱収束}（$\int g\,\dd\mu_n\to\int g\,\dd\mu$, $g\in C_b(\R^d)$）を表す．
 \end{definition}
 
-\begin{lemma}[Gauss 関数の Fourier 変換]\label{lem:10-gauss-ft}$\int_{\R^d}e^{\ii t\cdot x}e^{-|x|^2/2}\dd x=(2\pi)^{d/2}e^{-|t|^2/2}$．すなわち標準正規分布 $\gamma_d$ の特性関数は $e^{-|t|^2/2}$．
+\begin{lemma}[Gauss 関数の Fourier 変換]\label{lem:10-gauss-ft}$\int_{\R^d}e^{\ii t\cdot x}e^{-|x|^2/2}\dd x=(2\pi)^{d/2}e^{-|t|^2/2}$．すなわち標準正規分布 $\gamma_d$ の特性関数は $e^{-|t|^2/2}$ である（Fourier 変換の一般論は後の ch13 \S\ref{sec:13-4} で扱う）．
 \end{lemma}
 \begin{proof}
 $d=1$ で示せば Fubini で一般化される．$g(t)=\int e^{\ii tx}e^{-x^2/2}\dd x$ は積分記号下の微分（ch08 系~\ref{cor:08-parameter}）と部分積分で $g'(t)=\int\ii xe^{\ii tx}e^{-x^2/2}\dd x=-tg(t)$，$g(0)=\sqrt{2\pi}$（ch08 系~\ref{cor:08-gauss}）．
 \end{proof}
 
-\begin{theorem}[一意性と平滑化公式]\label{thm:10-uniqueness}$\mu$ を $\R^d$ 上の確率測度，$\sigma>0$ とし，$N(0,\sigma^2I)$ を平均 $0$・共分散行列 $\sigma^2I$ の正規分布とする．測度の畳み込み $(\mu*N(0,\sigma^2I))(B)\defeq\iint\1_B(x+y)\,\dd\mu(x)\,\dd N(0,\sigma^2I)(y)$ は密度
+\begin{theorem}[一意性と平滑化公式]\label{thm:10-uniqueness}\index{そくどのたたみこみ@測度の畳み込み}%
+$\mu$ を $\R^d$ 上の確率測度，$\sigma>0$ とし，$N(0,\sigma^2I)$ を平均 $0$・共分散行列 $\sigma^2I$ の正規分布とする．\textbf{測度の畳み込み} $(\mu*N(0,\sigma^2I))(B)\defeq\iint\1_B(x+y)\,\dd\mu(x)\,\dd N(0,\sigma^2I)(y)$ は密度
 $f_\sigma(x)=(2\pi)^{-d}\int\varphi_\mu(t)e^{-\ii t\cdot x}e^{-\sigma^2|t|^2/2}\dd t$
 をもつ．特に特性関数は分布を一意に決める．
 \end{theorem}
 \begin{proof}
-$\mu*N(0,\sigma^2I)$ の密度は（Fubini により）$\int(2\pi\sigma^2)^{-d/2}e^{-|x-y|^2/(2\sigma^2)}\dd\mu(y)$ であり，補題~\ref{lem:10-gauss-ft} で Gauss 関数を Fourier 積分で書き，Fubini で積分順序を交換すれば $f_\sigma$ の式になる．$\sigma\to0$ で $\int g\,\dd(\mu*N(0,\sigma^2I))=\iint g(y+\sigma z)\dd\gamma_d(z)\dd\mu(y)\to\int g\,\dd\mu$（$g$ 有界連続，優収束定理）．$\R^d$ 上の確率測度は Radon 測度なので（補題~\ref{lem:10-regular}），$\int g\,\dd\mu$（$g\in C_c$）は Riesz--Markov--角谷の一意性（ch08 定理~\ref{thm:08-riesz-markov}）により $\mu$ を決める．
+$\mu*N(0,\sigma^2I)$ の密度は（Fubini により）$\int(2\pi\sigma^2)^{-d/2}e^{-|x-y|^2/(2\sigma^2)}\dd\mu(y)$ であり，補題~\ref{lem:10-gauss-ft} の積分表示を用いて Gauss 関数を書き，Fubini で積分順序を交換すれば $f_\sigma$ の式になる．$\sigma\to0$ で $\int g\,\dd(\mu*N(0,\sigma^2I))=\iint g(y+\sigma z)\dd\gamma_d(z)\dd\mu(y)\to\int g\,\dd\mu$（$g$ 有界連続，優収束定理）．$\R^d$ 上の確率測度は Radon 測度なので（補題~\ref{lem:10-regular}），$\int g\,\dd\mu$（$g\in C_c$）は Riesz--Markov--角谷の一意性（ch08 定理~\ref{thm:08-riesz-markov}）により $\mu$ を決める．
 \end{proof}
 
-\begin{theorem}[Lévy の連続性定理]\label{thm:10-levy}$\R^d$ 上の確率測度 $\mu_n$ について，$\varphi_{\mu_n}(t)\to\varphi(t)$ がすべての $t$ で成り立ち，$\varphi$ が $0$ で連続ならば，$\varphi=\varphi_\mu$ となる確率測度 $\mu$ があって $\mu_n\Rightarrow\mu$．逆に $\mu_n\Rightarrow\mu$ ならば特性関数は各点収束する．
+\begin{theorem}[Lévy の連続性定理]\label{thm:10-levy}\index{きんみつ@緊密}%
+$\R^d$ 上の確率測度 $\mu_n$ について，$\varphi_{\mu_n}(t)\to\varphi(t)$ がすべての $t$ で成り立ち，$\varphi$ が $0$ で連続ならば，$\varphi=\varphi_\mu$ となる確率測度 $\mu$ があって $\mu_n\Rightarrow\mu$．逆に $\mu_n\Rightarrow\mu$ ならば特性関数は各点収束する．
 \end{theorem}
 \begin{proof}
 \emph{(i) 緊密性.} $d=1$ では Fubini により
@@ -28,39 +30,39 @@ $\frac1u\int_{-u}^u(1-\varphi_{\mu_n}(t))\dd t=2\int\Bigl(1-\frac{\sin ux}{ux}\B
 \emph{(iii)} 特性関数の収束から $\varphi_\mu=\varphi$．どの部分列もさらに $\mu$ に弱収束する部分列をもち（極限は一意性定理で $\mu$ に決まる），全体が $\mu$ に弱収束する．逆は $e^{\ii t\cdot x}$ が有界連続であることから．
 \end{proof}
 
-\begin{theorem}[中心極限定理（Lindeberg--Lévy）]\label{thm:10-clt}$X_1,X_2,\dots$ を独立同分布，$E X_1=0$, $E X_1^2=\sigma^2<\infty$ とすると，$S_n=X_1+\cdots+X_n$ について $S_n/\sqrt n$ の分布は正規分布 $N(0,\sigma^2)$ に弱収束する（$\sigma=0$ のとき $N(0,0)=\delta_0$ と解釈する）．
+\begin{theorem}[中心極限定理（Lindeberg--Lévy）]\label{thm:10-clt}$X_1,X_2,\dots$ を独立同分布，$\mathbb E[X_1]=0$, $\mathbb E[X_1^2]=\sigma^2<\infty$ とすると，$S_n=X_1+\cdots+X_n$ について $S_n/\sqrt n$ の分布は正規分布 $N(0,\sigma^2)$ に弱収束する（$\sigma=0$ のとき $N(0,0)=\delta_0$ と解釈する）．
 \end{theorem}
 \begin{proof}
-$\varphi(t)=E e^{\ii tX_1}$ は 2 回微分可能で（ch08 系~\ref{cor:08-parameter}，$|x|,|x|^2$ が優関数）$\varphi(t)=1-\frac{\sigma^2t^2}2+o(t^2)$．独立性から $E e^{\ii tS_n/\sqrt n}=\varphi(t/\sqrt n)^n$．$|a_k|,|b_k|\le1$ について $|\prod a_k-\prod b_k|\le\sum|a_k-b_k|$ を，$a_k=\varphi(t/\sqrt n)$（$|a_k|\le1$），$b_k=1-\frac{\sigma^2t^2}{2n}$（$n\ge\sigma^2t^2/2$ ならば $|b_k|\le1$）に用いると
+$\varphi(t)=\mathbb E[e^{\ii tX_1}]$ は 2 回微分可能で（ch08 系~\ref{cor:08-parameter}，$|x|,|x|^2$ が優関数）$\varphi(t)=1-\frac{\sigma^2t^2}2+o(t^2)$．独立性から $\mathbb E[e^{\ii tS_n/\sqrt n}]=\varphi(t/\sqrt n)^n$．$|a_k|,|b_k|\le1$ について $|\prod a_k-\prod b_k|\le\sum|a_k-b_k|$ を，$a_k=\varphi(t/\sqrt n)$（$|a_k|\le1$），$b_k=1-\frac{\sigma^2t^2}{2n}$（$n\ge\sigma^2t^2/2$ ならば $|b_k|\le1$）に用いると
 $\bigl|\varphi(t/\sqrt n)^n-(1-\frac{\sigma^2t^2}{2n})^n\bigr|\le n\cdot o(1/n)\to0$，そして $(1-\frac{\sigma^2t^2}{2n})^n\to e^{-\sigma^2t^2/2}$．Lévy の連続性定理と補題~\ref{lem:10-gauss-ft}．
 \end{proof}
 
 \begin{theorem}[Lindeberg の中心極限定理]\label{thm:10-lindeberg}
-各 $n$ について独立な確率変数 $X_{n,1},\dots,X_{n,k_n}$ が $E X_{n,j}=0$, $\sum_jE X_{n,j}^2=1$ を満たし，\textbf{Lindeberg 条件}
+各 $n$ について独立な確率変数 $X_{n,1},\dots,X_{n,k_n}$ が $\mathbb E[X_{n,j}]=0$, $\sum_j\mathbb E[X_{n,j}^2]=1$ を満たし，\textbf{Lindeberg 条件}
 \[
-\forall\varepsilon>0\qquad\lim_{n\to\infty}\sum_{j=1}^{k_n}E\bigl[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}\bigr]=0
+\forall\varepsilon>0\qquad\lim_{n\to\infty}\sum_{j=1}^{k_n}\mathbb E\bigl[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}\bigr]=0
 \]
 が成り立てば，$S_n=\sum_jX_{n,j}$ の分布は $N(0,1)$ に弱収束する．
 \end{theorem}
 \begin{proof}
-$\sigma_{n,j}^2=E X_{n,j}^2$ とする．$\sigma_{n,j}^2\le\varepsilon^2+E[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}]$ から $\max_j\sigma_{n,j}^2\to0$．$t$ を固定し $\varphi_{n,j}(t)=Ee^{\ii tX_{n,j}}$ とする．Taylor の定理から $|e^{\ii x}-1-\ii x+\frac{x^2}2|\le\min(\frac{|x|^3}6,x^2)$ なので
+$\sigma_{n,j}^2=\mathbb E[X_{n,j}^2]$ とする．$\sigma_{n,j}^2\le\varepsilon^2+\mathbb E[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}]$ から $\max_j\sigma_{n,j}^2\to0$．$t$ を固定し $\varphi_{n,j}(t)=\mathbb E[e^{\ii tX_{n,j}}]$ とする．Taylor の定理から $|e^{\ii x}-1-\ii x+\frac{x^2}2|\le\min(\frac{|x|^3}6,x^2)$ なので
 \[
 \begin{aligned}
-\Bigl|\varphi_{n,j}(t)-1+\frac{t^2\sigma_{n,j}^2}2\Bigr|&\le E\Bigl[\min\Bigl(\frac{|t|^3|X_{n,j}|^3}6,t^2X_{n,j}^2\Bigr)\Bigr]\\
-&\le\frac{|t|^3\varepsilon}6\sigma_{n,j}^2+t^2E\bigl[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}\bigr]
+\Bigl|\varphi_{n,j}(t)-1+\frac{t^2\sigma_{n,j}^2}2\Bigr|&\le\mathbb E\Bigl[\min\Bigl(\frac{|t|^3|X_{n,j}|^3}6,t^2X_{n,j}^2\Bigr)\Bigr]\\
+&\le\frac{|t|^3\varepsilon}6\sigma_{n,j}^2+t^2\mathbb E\bigl[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}\bigr]
 \end{aligned}
 \]
-で，$j$ について和をとると $\le\frac{|t|^3\varepsilon}6+o(1)$．絶対値 $\le1$ の複素数について $|\prod a_j-\prod b_j|\le\sum|a_j-b_j|$（$n$ が大きく $|1-t^2\sigma_{n,j}^2/2|\le1$）なので $|\prod_j\varphi_{n,j}(t)-\prod_j(1-\frac{t^2\sigma_{n,j}^2}2)|\to0$．さらに $|e^{-a}-(1-a)|\le a^2$（$0\le a\le1$）から $|\prod_je^{-t^2\sigma_{n,j}^2/2}-\prod_j(1-\frac{t^2\sigma_{n,j}^2}2)|\le\frac{t^4}4\sum_j\sigma_{n,j}^4\le\frac{t^4}4\max_j\sigma_{n,j}^2\to0$．よって $Ee^{\ii tS_n}\to e^{-t^2/2}$ で，Lévy の連続性定理．
+で，$j$ について和をとると $\le\frac{|t|^3\varepsilon}6+o(1)$．絶対値 $\le1$ の複素数について $|\prod a_j-\prod b_j|\le\sum|a_j-b_j|$（$n$ が大きく $|1-t^2\sigma_{n,j}^2/2|\le1$）なので $|\prod_j\varphi_{n,j}(t)-\prod_j(1-\frac{t^2\sigma_{n,j}^2}2)|\to0$．さらに $|e^{-a}-(1-a)|\le a^2$（$0\le a\le1$）から $|\prod_je^{-t^2\sigma_{n,j}^2/2}-\prod_j(1-\frac{t^2\sigma_{n,j}^2}2)|\le\frac{t^4}4\sum_j\sigma_{n,j}^4\le\frac{t^4}4\max_j\sigma_{n,j}^2\to0$．よって $\mathbb E[e^{\ii tS_n}]\to e^{-t^2/2}$ で，Lévy の連続性定理．
 \end{proof}
 
 \begin{example}
-独立同分布で $\sigma>0$ の場合（$X_{n,j}=X_j/(\sigma\sqrt n)$）は Lindeberg 条件が優収束定理で成り立ち，定理~\ref{thm:10-clt} を含む（$\sigma=0$ なら $S_n=0$ a.s. で自明）．一様有界な独立列 $X_j$ で $s_n^2=\sum_{j\le n}\mathrm{Var}X_j\to\infty$ ならば，正規化した $X_{n,j}=(X_j-EX_j)/s_n$ は Lindeberg 条件を満たす（$|X_{n,j}|\le2\sup|X_j|/s_n\to0$ なので，十分大きい $n$ で $\1_{\{|X_{n,j}|>\varepsilon\}}=0$）．
+独立同分布で $\sigma>0$ の場合（$X_{n,j}=X_j/(\sigma\sqrt n)$）は Lindeberg 条件が優収束定理で成り立ち，定理~\ref{thm:10-clt} を含む（$\sigma=0$ なら $S_n=0$ a.s. で自明）．一様有界な独立列 $X_j$ で $s_n^2=\sum_{j\le n}\mathrm{Var}(X_j)\to\infty$ ならば，正規化した $X_{n,j}=(X_j-\mathbb E[X_j])/s_n$ は Lindeberg 条件を満たす（$|X_{n,j}|\le2\sup|X_j|/s_n\to0$ なので，十分大きい $n$ で $\1_{\{|X_{n,j}|>\varepsilon\}}=0$）．
 \end{example}
 
 \subsection*{\S\ref{sec:10-4} の演習}
 
 \begin{exercise}\label{ex:10-s4-coin-clt}
-$X_n$ が独立同分布で $P(X_n=1)=P(X_n=-1)=\frac12$ のとき，$\frac{S_n}{\sqrt n}$ の特性関数が $\cos(t/\sqrt n)^n$ であることを確かめ，これが $e^{-t^2/2}$ に収束することを直接示せ．
+$X_n$ が独立同分布で $\mathbb P(X_n=1)=\mathbb P(X_n=-1)=\frac12$ のとき，$\frac{S_n}{\sqrt n}$ の特性関数が $\cos(t/\sqrt n)^n$ であることを確かめ，これが $e^{-t^2/2}$ に収束することを直接示せ．
 \end{exercise}
 \begin{solution}
 $\log\cos(t/\sqrt n)=-\frac{t^2}{2n}+O(n^{-2})$（Taylor）．$n$ 倍して $-\frac{t^2}2$ に収束．

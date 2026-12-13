@@ -1,50 +1,52 @@
 \section{収束の諸概念と大数の法則}\label{sec:10-3}
 
 \begin{definition}[収束の諸概念]
+\index{がいしゅうそく@概収束}\index{かくりつしゅうそく@確率収束}\index{ぶんぷしゅうそく@分布収束}%
 確率変数列 $X_n$ と $X$ について
 \begin{align*}
-X_n\to X\ \text{（概収束，a.s.）}&\defiff P(\{\omega\st X_n(\omega)\to X(\omega)\})=1,\\
-X_n\to X\ \text{（確率収束）}&\defiff\forall\varepsilon>0\quad P(|X_n-X|>\varepsilon)\to0,\\
-X_n\to X\ \text{（$L^p$ 収束，$p\ge1$）}&\defiff E|X_n-X|^p\to0,\\
-X_n\Rightarrow X\ \text{（分布収束）}&\defiff\forall g\in C_b(\R^d)\quad E g(X_n)\to E g(X).
+X_n\to X\ \text{（\textbf{概収束}，a.s.）}&\defiff\mathbb P(\{\omega\st X_n(\omega)\to X(\omega)\})=1,\\
+X_n\to X\ \text{（\textbf{確率収束}）}&\defiff\forall\varepsilon>0\quad\mathbb P(|X_n-X|>\varepsilon)\to0,\\
+X_n\to X\ \text{（$L^p$ 収束，$p\ge1$）}&\defiff\mathbb E[|X_n-X|^p]\to0,\\
+X_n\Rightarrow X\ \text{（\textbf{分布収束}）}&\defiff\forall g\in C_b(\R^d)\quad\mathbb E[g(X_n)]\to\mathbb E[g(X)].
 \end{align*}
-概収束 $\Rightarrow$ 確率収束 $\Rightarrow$ 分布収束，$L^p$ 収束 $\Rightarrow$ 確率収束（ch08 命題~\ref{prop:08-convergence-modes}．分布収束については，$g\in C_b(\R^d)$ と $\varepsilon>0$ に対し $P(|X|>R)<\varepsilon$ となる $R$ をとり，$g$ が閉球 $\bar B(0,R+1)$ 上で一様連続であることから $|x|,|y|\le R+1$, $|x-y|<\delta$ ($\delta<1$) $\Rightarrow|g(x)-g(y)|<\varepsilon$ となる $\delta$ をとると，$|Eg(X_n)-Eg(X)|\le\varepsilon+2\norm g_\infty\bigl(P(|X_n-X|\ge\delta)+P(|X|>R)\bigr)$ なので $\limsup|Eg(X_n)-Eg(X)|\le\varepsilon(1+2\norm g_\infty)$）．
+概収束 $\Rightarrow$ 確率収束 $\Rightarrow$ 分布収束，$L^p$ 収束 $\Rightarrow$ 確率収束（ch08 命題~\ref{prop:08-convergence-modes}．分布収束については，$g\in C_b(\R^d)$ と $\varepsilon>0$ に対し $\mathbb P(|X|>R)<\varepsilon$ となる $R$ をとり，$g$ が閉球 $\bar B(0,R+1)$ 上で一様連続であることから $|x|,|y|\le R+1$, $|x-y|<\delta$ ($\delta<1$) $\Rightarrow|g(x)-g(y)|<\varepsilon$ となる $\delta$ をとると，$|\mathbb E[g(X_n)]-\mathbb E[g(X)]|\le\varepsilon+2\norm g_\infty\bigl(\mathbb P(|X_n-X|\ge\delta)+\mathbb P(|X|>R)\bigr)$ なので $\limsup|\mathbb E[g(X_n)]-\mathbb E[g(X)]|\le\varepsilon(1+2\norm g_\infty)$）．
 \end{definition}
 
 \begin{theorem}[Kolmogorov の 0-1 法則]\label{thm:10-zero-one}
-$X_1,X_2,\dots$ が独立ならば，\textbf{末尾 $\sigma$-代数} $\mathcal T=\bigcap_n\sigma(X_n,X_{n+1},\dots)$ の任意の元 $A$ について $P(A)\in\{0,1\}$．
+\index{まつびしぐまだいすう@末尾 $\sigma$-代数}\index{まつびじしょう@末尾事象}%
+$X_1,X_2,\dots$ が独立ならば，\textbf{末尾 $\sigma$-代数} $\mathcal T=\bigcap_n\sigma(X_n,X_{n+1},\dots)$ の任意の元 $A$（\textbf{末尾事象}）について $\mathbb P(A)\in\{0,1\}$．
 \end{theorem}
 \begin{proof}
-$\sigma(X_1,\dots,X_n)$ と $\sigma(X_{n+1},\dots)$ は独立（命題~\ref{prop:10-independence}(1)：筒集合の $\pi$-系）で，$A\in\sigma(X_{n+1},\dots)$ なので $A$ は $\bigcup_n\sigma(X_1,\dots,X_n)$（$\pi$-系）と独立，したがって $\sigma(X_1,X_2,\dots)\ni A$ と独立．$P(A)=P(A\cap A)=P(A)^2$．
+$\sigma(X_1,\dots,X_n)$ と $\sigma(X_{n+1},\dots)$ は独立（命題~\ref{prop:10-independence}(1)：筒集合の $\pi$-系）で，$A\in\sigma(X_{n+1},\dots)$ なので $A$ は $\bigcup_n\sigma(X_1,\dots,X_n)$（$\pi$-系）と独立，したがって $\sigma(X_1,X_2,\dots)\ni A$ と独立．$\mathbb P(A)=\mathbb P(A\cap A)=\mathbb P(A)^2$．
 \end{proof}
 
 \begin{theorem}[大数の弱法則]\label{thm:10-wlln}
-実数値の $X_n\in L^2$ が対ごとに無相関（$j\ne k$ について $E[X_jX_k]=E X_jE X_k$）で $E X_n=\mu$, $\mathrm{Var}X_n\le C$ ならば，$S_n=X_1+\cdots+X_n$ について $S_n/n\to\mu$（$L^2$ かつ確率収束）．
+実数値の $X_n\in L^2$ が対ごとに無相関（$j\ne k$ について $\mathbb E[X_jX_k]=\mathbb E[X_j]\mathbb E[X_k]$）で $\mathbb E[X_n]=\mu$, $\mathrm{Var}(X_n)\le C$ ならば，$S_n=X_1+\cdots+X_n$ について $S_n/n\to\mu$（$L^2$ かつ確率収束）．
 \end{theorem}
 \begin{proof}
-$E(S_n/n-\mu)^2=n^{-2}\sum\mathrm{Var}X_k\le C/n$．Chebyshev．
+$\mathbb E[(S_n/n-\mu)^2]=n^{-2}\sum\mathrm{Var}(X_k)\le C/n$．Chebyshev．
 \end{proof}
 
-\begin{theorem}[大数の強法則（Etemadi）]\label{thm:10-slln}$X_1,X_2,\dots$ が同分布で，どの二つも独立（対ごとに独立），$E|X_1|<\infty$ ならば $S_n/n\to E X_1$（a.s.）．ここで $S_n=X_1+\cdots+X_n$．
+\begin{theorem}[大数の強法則（Etemadi）]\label{thm:10-slln}$X_1,X_2,\dots$ が同分布で，どの二つも独立（対ごとに独立），$\mathbb E[|X_1|]<\infty$ ならば $S_n/n\to\mathbb E[X_1]$（a.s.）．ここで $S_n=X_1+\cdots+X_n$．
 \end{theorem}
 \begin{proof}
-$X_n=X_n^+-X_n^-$ に分けて $X_n\ge0$ としてよい．$\mu=EX_1$．
-\emph{(i) 切断.} $Y_k=X_k\1_{\{X_k\le k\}}$, $T_n=Y_1+\cdots+Y_n$．$\sum_kP(X_k>k)\le\int_0^\infty P(X_1>t)\dd t=E X_1<\infty$ なので Borel--Cantelli により a.s. 有限個の $k$ を除いて $X_k=Y_k$．よって $T_n/n\to\mu$ を示せばよい．$E Y_k\to\mu$（単調収束定理）なので $ET_n/n\to\mu$．
-\emph{(ii) 分散の評価.} $\sum_k\mathrm{Var}(Y_k)/k^2\le\sum_kE[X_1^2\1_{\{X_1\le k\}}]/k^2=E\bigl[X_1^2\sum_{k\ge\max(X_1,1)}k^{-2}\bigr]\le E[X_1^2\cdot2/\max(X_1,1)]\le2E X_1+2$（$\sum_{k\ge m}k^{-2}\le2/m$）．
-\emph{(iii) 部分列.} $\alpha>1$, $k(n)=\lfloor\alpha^n\rfloor$ とする．Chebyshev と対ごとの独立性（$\mathrm{Var}T_m=\sum\mathrm{Var}Y_k$）から
-$\sum_nP(|T_{k(n)}-ET_{k(n)}|>\varepsilon k(n))\le\varepsilon^{-2}\sum_n\sum_{m\le k(n)}\frac{\mathrm{Var}Y_m}{k(n)^2}=\varepsilon^{-2}\sum_m\mathrm{Var}Y_m\sum_{n:k(n)\ge m}k(n)^{-2}\le C_\alpha\varepsilon^{-2}\sum_m\frac{\mathrm{Var}Y_m}{m^2}<\infty$
+$X_n=X_n^+-X_n^-$ に分けて $X_n\ge0$ としてよい．$\mu=\mathbb E[X_1]$．
+\emph{(i) 切断.} $Y_k=X_k\1_{\{X_k\le k\}}$, $T_n=Y_1+\cdots+Y_n$．$\sum_k\mathbb P(X_k>k)\le\int_0^\infty\mathbb P(X_1>t)\dd t=\mathbb E[X_1]<\infty$ なので Borel--Cantelli により a.s. 有限個の $k$ を除いて $X_k=Y_k$．よって $T_n/n\to\mu$ を示せばよい．$\mathbb E[Y_k]\to\mu$（単調収束定理）なので $\mathbb E[T_n]/n\to\mu$．
+\emph{(ii) 分散の評価.} $\sum_k\mathrm{Var}(Y_k)/k^2\le\sum_k\mathbb E[X_1^2\1_{\{X_1\le k\}}]/k^2=\mathbb E\bigl[X_1^2\sum_{k\ge\max(X_1,1)}k^{-2}\bigr]\le\mathbb E[X_1^2\cdot2/\max(X_1,1)]\le2\mathbb E[X_1]+2$（$\sum_{k\ge m}k^{-2}\le2/m$）．
+\emph{(iii) 部分列.} $\alpha>1$, $k(n)=\lfloor\alpha^n\rfloor$ とする．Chebyshev と対ごとの独立性（$\mathrm{Var}(T_m)=\sum\mathrm{Var}(Y_k)$）から
+$\sum_n\mathbb P(|T_{k(n)}-\mathbb E[T_{k(n)}]|>\varepsilon k(n))\le\varepsilon^{-2}\sum_n\sum_{m\le k(n)}\frac{\mathrm{Var}(Y_m)}{k(n)^2}=\varepsilon^{-2}\sum_m\mathrm{Var}(Y_m)\sum_{n:k(n)\ge m}k(n)^{-2}\le C_\alpha\varepsilon^{-2}\sum_m\frac{\mathrm{Var}(Y_m)}{m^2}<\infty$
 （$\lfloor\alpha^n\rfloor\ge\alpha^n/2$ による等比級数の評価）．Borel--Cantelli により $T_{k(n)}/k(n)\to\mu$ a.s.
 \emph{(iv) 補間.} $Y_k\ge0$ なので $k(n)\le m\le k(n+1)$ について $\frac{T_{k(n)}}{k(n+1)}\le\frac{T_m}m\le\frac{T_{k(n+1)}}{k(n)}$，$k(n+1)/k(n)\to\alpha$ なので $\mu/\alpha\le\liminf T_m/m\le\limsup T_m/m\le\alpha\mu$．$\alpha\downarrow1$（有理数の列）．
 \end{proof}
 
 \begin{remark}
-大数の法則は，確率の頻度解釈（「多数回の独立な試行の相対頻度は確率に近づく」）を Kolmogorov の公理系の中の\emph{定理}にする．量子力学の Born 則の実験的検証（ch54）も，測定の独立な繰り返しに対する大数の法則として理解される．ただしこれは，確率の公理系の解釈の問題（なぜ測度が確率を表すか）を解決するものではない．
+大数の法則は，確率の頻度解釈（「多数回の独立な試行の相対頻度は確率に近づく」）を Kolmogorov の公理系の中の\emph{定理}にする．量子力学の Born 則の実験的検証（後の ch54）も，測定の独立な繰り返しに対する大数の法則として理解される．ただしこれは，確率の公理系の解釈の問題（なぜ測度が確率を表すか）を解決するものではない．
 \end{remark}
 
 \subsection*{\S\ref{sec:10-3} の演習}
 
 \begin{exercise}\label{ex:10-s3-tail}
-独立な $X_n$ について $\{\sum X_n\text{ が収束}\}$ と $\{\limsup S_n/n\le c\}$ は末尾事象であることを確かめよ．
+独立な $X_n$ について $\{\sum X_n\text{ が収束}\}$ と $\{\limsup S_n/n\le c\}$（$S_n=X_1+\cdots+X_n$）は末尾事象であることを確かめよ．
 \end{exercise}
 \begin{solution}
 有限個の項を変えても収束性・$S_n/n$ の極限は変わらない．
