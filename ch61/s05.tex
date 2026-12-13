@@ -38,3 +38,43 @@ $\mathfrak h^{\otimes N}$ 上の有界作用素 $A$ がすべての $U_\sigma$ �
 \begin{remark}
 同種粒子の観測量は置換対称でなければならない（粒子に名前をつけて区別する観測は存在しない）．命題~\ref{prop:61-superselection} により，そのような観測量のもとでは $S_N$ の異なる同型成分の重ね合わせは観測できない．公理~\ref{ax:61-symmetrization} は，そのうち 1 次元の表現（自明表現と符号表現）だけが実現されることを要請する．高次元の表現に対応する\textbf{パラ統計}は原理的には矛盾しないが，自然界では観測されていない．スピンと統計の関係は非相対論的量子力学では独立の公理であり，相対論的場の量子論では定理となる（ch77）．
 \end{remark}
+
+\subsection{Slater 行列式に対する変分原理と Hartree--Fock 方程式}\label{subsec:61-hartree-fock}
+
+定理~\ref{thm:61-slater} の Slater 行列式全体にわたってエネルギー期待値を最小化することは，多電子原子・分子の構造を記述する最も基本的な変分近似である．
+
+\begin{proposition}[Slater--Condon 則と Hartree--Fock 変分方程式]\label{prop:61-hartree-fock}
+\index{Hartree-Fockほうていしき@Hartree--Fock 方程式}\index{こうかんそうごさよう@交換相互作用}%
+1 粒子ヒルベルト空間 $\Hil_1\defeq L^2(\R^3;\C^2)$ 上の自己共役 1 体演算子 $h=-\frac{\hbar^2}{2m}\Delta+V_{\mathrm{ext}}(x)$ および実対称 2 体相互作用 $w(x,y)=w(y,x)$（例：$w(x,y)=\frac{e^2}{4\pi\varepsilon_0\abs{x-y}}$）をもつ $N$ フェルミオン Hamiltonian $H=\sum_{i=1}^N h_i+\sum_{1\le i<j\le N}w(x_i,x_j)$ を考える．正規直交系 $\{\varphi_1,\dots,\varphi_N\}\subset\Dom(h)\cap\Hil_1$ から作った Slater 行列式 $\Phi\defeq\varphi_1\wedge\cdots\wedge\varphi_N$（定理~\ref{thm:61-slater}）に対して次が成り立つ：
+\begin{enumerate}
+\item （エネルギー汎関数）$H$ の期待値は直接（Hartree）項と符号の反転した交換（Fock）項の差として表される：
+\[
+\mathcal E_{\mathrm{HF}}[\varphi_1,\dots,\varphi_N]\defeq\langle\Phi,H\Phi\rangle
+=\sum_{a=1}^N\langle\varphi_a,h\varphi_a\rangle+\frac{1}{2}\sum_{a,b=1}^N\Bigl(\langle\varphi_a\otimes\varphi_b,\,w(\varphi_a\otimes\varphi_b)\rangle-\langle\varphi_a\otimes\varphi_b,\,w(\varphi_b\otimes\varphi_a)\rangle\Bigr).
+\]
+\item （Hartree--Fock 方程式）直交規格化拘束 $\langle\varphi_a,\varphi_b\rangle=\delta_{ab}$ のもとで $\mathcal E_{\mathrm{HF}}$ の停留条件をとると，占有軌道の空間 $\spn\{\varphi_1,\dots,\varphi_N\}$ 内でのユニタリ回転により正準 Hartree--Fock 方程式
+\[
+\bigl(h+J[\rho]-K[\gamma]\bigr)\varphi_a=\varepsilon_a\varphi_a\qquad(a=1,\dots,N)
+\]
+に帰着する．ここで 1 粒子密度 $\rho(y)\defeq\sum_{b=1}^N\sum_{s}\abs{\varphi_b(y,s)}^2$ および 1 粒子密度行列核 $\gamma(x,s;y,s')\defeq\sum_{b=1}^N\varphi_b(x,s)\overline{\varphi_b(y,s')}$ に対し，直接項（Hartree 作用素）と交換項（Fock 作用素）は
+\[
+(J[\rho]\psi)(x,s)\defeq\left(\int_{\R^3}w(x,y)\rho(y)\,\dd y\right)\psi(x,s),\qquad
+(K[\gamma]\psi)(x,s)\defeq\sum_{s'}\int_{\R^3}w(x,y)\gamma(x,s;y,s')\psi(y,s')\,\dd y
+\]
+で定義される．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\Phi=\frac{1}{\sqrt{N!}}\sum_{\sigma\in S_N}\operatorname{sgn}(\sigma)\varphi_{\sigma(1)}\otimes\cdots\otimes\varphi_{\sigma(N)}$ を展開する．対称性より $1$ 体項は $N\langle\Phi,h_1\Phi\rangle$ である．$i\ge 2$ の座標に関する直交性 $\langle\varphi_{\sigma(i)},\varphi_{\tau(i)}\rangle=\delta_{\sigma(i),\tau(i)}$ から $\tau=\sigma$ のみが残り，$N\cdot\frac{1}{N!}\sum_{\sigma\in S_N}\langle\varphi_{\sigma(1)},h\varphi_{\sigma(1)}\rangle=\sum_{a=1}^N\langle\varphi_a,h\varphi_a\rangle$ を得る．同様に $2$ 体項は $\binom{N}{2}\langle\Phi,w(x_1,x_2)\Phi\rangle$ であり，$i\ge 3$ の直交性から $\tau=\sigma$ または $\tau=(1\,2)\sigma$ のみが寄与する．$\{\sigma(1),\sigma(2)\}$ の各順序対 $(a,b)$（$a\neq b$）を固定する残余の置換が $(N-2)!$ 個あること，$\tau=(1\,2)\sigma$ では符号 $\operatorname{sgn}(\tau)=-\operatorname{sgn}(\sigma)$ が反転すること，さらに $a=b$ の項は直接項と交換項が相殺して $0$ であることから，係数 $\binom{N}{2}\frac{(N-2)!}{N!}=\frac12$ をもつ (1) の公式が従う．
+
+(2) Lagrange 未定乗数行列 $\Lambda=(\Lambda_{ab})_{a,b=1}^N$（$\Lambda^*=\Lambda$）を導入して $\mathcal L\defeq\mathcal E_{\mathrm{HF}}-\sum_{a,b}\Lambda_{ba}(\langle\varphi_a,\varphi_b\rangle-\delta_{ab})$ を $\overline{\varphi_a}$ について第 1 変分する．$w(x,y)=w(y,x)$ より $2$ 体項の変分には因子 $2$ が現れて係数 $\frac12$ を打ち消し，
+\[
+\bigl(h+J[\rho]-K[\gamma]\bigr)\varphi_a=\sum_{b=1}^N\Lambda_{ba}\varphi_b
+\]
+を得る．Fock 演算子 $F\defeq h+J[\rho]-K[\gamma]$ は自己共役であり，Slater 行列式 $\Phi$（および密度 $\rho$，核 $\gamma$）は $\{\varphi_a\}$ の $U(N)$ 変換のもとで定数位相しか変わらない（定理~\ref{thm:61-slater}）．よって Hermitian 行列 $\Lambda$ を対角化するユニタリ基底を選べば $F\varphi_a=\varepsilon_a\varphi_a$ となる．
+\end{proof}
+
+\begin{remark}[Rayleigh--Ritz 上界・Thomas--Fermi 下界との対比]
+$\mathcal E_{\mathrm{HF}}[\varphi_1,\dots,\varphi_N]$ は完全な反対称空間 $\bigwedge^N\Hil_1$ 内の真部分集合（単一 Slater 行列式）での変分最小値であるため，min--max 原理（ch59 定理~\ref{thm:59-minmax}）により厳密基底エネルギー $E_0$ の上界 $E_0\le E_{\mathrm{HF}}$ を与える（差 $E_0-E_{\mathrm{HF}}\le 0$ を\textbf{相関エネルギー}という）．これに対し Thomas--Fermi--Lieb--Thirring 理論（ch59 \S\ref{subsec:59-thomas-fermi}）は運動エネルギーの局所密度下界を通じて物質の安定性（下界）を保証する相補的位置づけにある（\RLabel{引用}\cite{B23}）．
+\end{remark}
+

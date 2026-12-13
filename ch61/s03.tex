@@ -38,10 +38,83 @@ $D^{1/2}\otimes D^{1/2}\cong D^0\oplus D^1$．$\uparrow\defeq\ket{\frac12,\frac1
 （$\ket{0,0}$ は $\ket{1,0}$ に直交する重み $0$ のベクトル）．三重項は交換について対称，一重項は反対称である．$\boldsymbol S^{(1)}\cdot\boldsymbol S^{(2)}=\frac12(\boldsymbol J^2-\frac32)$ は三重項上で $\frac14$，一重項上で $-\frac34$ である．これは化学結合（Heitler--London）や磁性の交換相互作用の起源である．
 \end{example}
 
+\begin{definition}[既約球面テンソル演算子]\label{def:61-spherical-tensor}
+\index{きやくきゅうめんてんそるえんざんし@既約球面テンソル演算子}%
+$\SU(2)$ のユニタリ表現 $U$（生成子 $J_1,J_2,J_3$，$J_\pm\defeq J_1\pm\ii J_2$）を担う Hilbert 空間 $\Hil$ 上で，階数 $k\in\frac12\N$ の\textbf{既約球面テンソル演算子}とは，$2k+1$ 個の線形作用素の族 $\{T^{(k)}_q\}_{q=-k}^k$ であって，共通不変稠密定義域上で回転共変性
+\[
+U(g)T^{(k)}_q U(g)^{-1}=\sum_{q'=-k}^k D^{(k)}_{q'q}(g)\,T^{(k)}_{q'}\qquad(\forall g\in\SU(2))
+\]
+（微分形 $[J_3,T^{(k)}_q]=qT^{(k)}_q$，$[J_\pm,T^{(k)}_q]=\sqrt{(k\mp q)(k\pm q+1)}\,T^{(k)}_{q\pm 1}$）を満たすものをいう．
+\end{definition}
+
+\begin{example}[球面テンソル演算子の基本例]
+\begin{enumerate}
+\item 階数 $k=0$（スカラー）：回転不変な作用素 $S$（$[J_a,S]=0$）は $T^{(0)}_0=S$．
+\item 階数 $k=1$（ベクトル演算子）：$[J_a,V_b]=\ii\epsilon_{abc}V_c$ を満たす $\boldsymbol V=(V_1,V_2,V_3)$ に対し，球面成分
+\[
+V^{(1)}_{\pm 1}\defeq\mp\frac{1}{\sqrt 2}(V_1\pm\ii V_2),\qquad V^{(1)}_0\defeq V_3
+\]
+は $[J_3,V^{(1)}_q]=qV^{(1)}_q$ かつ $[J_+,V^{(1)}_{-1}]=\sqrt2\,V^{(1)}_0$，$[J_+,V^{(1)}_0]=\sqrt2\,V^{(1)}_{+1}$ を満たす（位置 $\boldsymbol Q$，運動量 $\boldsymbol P$，角運動量 $\boldsymbol J$ など）．
+\item 階数 $k=2$（電気四重極テンソル）：球面調和関数を用いて $Q^{(2)}_q\defeq r^2\sqrt{\frac{4\pi}{5}}\,Y_{2q}(\omega)$ とおくと，$Q^{(2)}$ は階数 $2$ の既約球面テンソル演算子である．
+\end{enumerate}
+\end{example}
+
 \begin{theorem}[Wigner--Eckart の定理]\label{thm:61-wigner-eckart}
-\RLabel{引用}\cite{M23}, \cite{Q03}．階数 $k$ の既約テンソル作用素 $T^{(k)}_q$（$[J_3,T_q]=qT_q$，$[J_\pm,T_q]=\sqrt{(k\mp q)(k\pm q+1)}T_{q\pm1}$）の行列要素は
+\index{Wigner-Eckartのていり@Wigner--Eckart の定理}\index{せんたくそく@選択則}%
+$\SU(2)$ のユニタリ表現 $\Hil$ の既約分解において，$j,j'$ 型の既約部分空間の正規直交基底を $\{|\alpha,j,m\rangle\}_{m=-j}^j$，$\{|\alpha',j',m'\rangle\}_{m'=-j'}^{j'}$ とする（$\alpha,\alpha'$ は多重度を区別する量子数）．階数 $k$ の既約球面テンソル演算子 $T^{(k)}_q$ の行列要素は
 \[
 \langle\alpha',j',m'|T^{(k)}_q|\alpha,j,m\rangle=\langle j,m;k,q|j',m'\rangle\,\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle
 \]
-と，Clebsch--Gordan 係数と $m,m',q$ によらない換算行列要素の積に分解される．特に $|j-k|\le j'\le j+k$，$m'=m+q$ でなければ $0$ である（\textbf{選択則}）．
+と，Clebsch--Gordan 係数と $m,m',q$ によらない換算行列要素 $\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\in\C$ の積に分解される．特に $|j-k|\le j'\le j+k$ かつ $m'=m+q$ でなければ行列要素は $0$ である（\textbf{選択則}）．
 \end{theorem}
+\begin{proof}
+$V_{\alpha,j}\defeq\spn\{|\alpha,j,m\rangle\st\abs{m}\le j\}\cong D^j$ とし，抽象表現 $D^k$ の標準基底を $\{|k,q\rangle\}_{q=-k}^k$ とおく．線形写像 $\Phi\colon V_{\alpha,j}\otimes D^k\to\Hil$ を
+\[
+\Phi\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)\defeq T^{(k)}_q|\alpha,j,m\rangle
+\]
+で定める．$T^{(k)}$ の共変性より，任意の $a\in\{1,2,3\}$ に対して
+\[
+J_a\Phi\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)=[J_a,T^{(k)}_q]|\alpha,j,m\rangle+T^{(k)}_q(J_a|\alpha,j,m\rangle)
+=\Phi\Bigl(\bigl(J_a^{(j)}\otimes I+I\otimes J_a^{(k)}\bigr)\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)\Bigr)
+\]
+が成り立つため，$\Phi$ は $\SU(2)$ 絡み合い写像である．$V_{\alpha',j'}\defeq\spn\{|\alpha',j',m'\rangle\}$ への直交射影 $\Pi_{\alpha',j'}\colon\Hil\to V_{\alpha',j'}$ も $\SU(2)$ と可換であるから，合成 $\Psi\defeq\Pi_{\alpha',j'}\circ\Phi\colon V_{\alpha,j}\otimes D^k\to V_{\alpha',j'}$ は $\SU(2)$ 絡み合い写像となる．
+
+定理~\ref{thm:61-clebsch-gordan}（Clebsch--Gordan 分解）により $V_{\alpha,j}\otimes D^k=\bigoplus_{J=\abs{j-k}}^{j+k}W_J$（$W_J\cong D^J$）と直交直和分解され，各 $W_J$ の標準基底は $|J,M\rangle_{\mathrm{CG}}=\sum_{m,q}\langle j,m;k,q|J,M\rangle\,|\alpha,j,m\rangle\otimes|k,q\rangle$ で与えられる（定義~\ref{def:61-cg-coeff}）．Schur の補題（ch23 定理~\ref{thm:23-schur}）を制限 $\Psi|_{W_J}\colon W_J\to V_{\alpha',j'}$ に適用すると：
+\begin{enumerate}
+\item $J\neq j'$ のときは $D^J\not\cong D^{j'}$ より $\Psi|_{W_J}=0$．
+\item $J=j'$（$\abs{j-k}\le j'\le j+k$ のときに限り現れる）では，$W_{j'}$ と $V_{\alpha',j'}$ が同じ既約表現 $D^{j'}$ を担うため，$\Psi\bigl(|j',M\rangle_{\mathrm{CG}}\bigr)=c\,|\alpha',j',M\rangle$ を満たす定数 $c=\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\in\C$（$M$ に無関係）が一意に存在する．
+\end{enumerate}
+逆変換 $|\alpha,j,m\rangle\otimes|k,q\rangle=\sum_{J=\abs{j-k}}^{j+k}\sum_{M=-J}^J\overline{\langle j,m;k,q|J,M\rangle}\,|J,M\rangle_{\mathrm{CG}}$ に $\Psi$ を施し，$\langle\alpha',j',m'|$ と内積をとると（標準の Condon--Shortley 位相規約のもとで Clebsch--Gordan 係数は実数であるから），
+\[
+\langle\alpha',j',m'|T^{(k)}_q|\alpha,j,m\rangle
+=\bigl\langle\alpha',j',m'\,\big|\,\Psi(|\alpha,j,m\rangle\otimes|k,q\rangle)\bigr\rangle
+=\langle j,m;k,q|j',m'\rangle\,\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle
+\]
+を得る．選択則 $\abs{j-k}\le j'\le j+k$ と $m'=m+q$ は Clebsch--Gordan 係数の非零条件（定義~\ref{def:61-cg-coeff}）そのものである（\RLabel{引用}\cite{M23}, \cite{Q03}）．
+\end{proof}
+
+\begin{corollary}[射影定理とスピン $1/2$ 粒子の電気四重極モーメント消滅]\label{cor:61-projection-theorem}
+\index{しゃえいていり@射影定理}%
+定理~\ref{thm:61-wigner-eckart} の設定のもとで次が成り立つ：
+\begin{enumerate}
+\item （射影定理）$j>0$ とし，$\boldsymbol V$ を任意のベクトル演算子（$k=1$）とする．同一の既約多重項 $V_{\alpha,j}$ 内での行列要素は角運動量 $\boldsymbol J$ に比例する：
+\[
+\langle\alpha,j,m'|\boldsymbol V|\alpha,j,m\rangle=\frac{\langle\alpha,j,m|\boldsymbol J\cdot\boldsymbol V|\alpha,j,m\rangle}{\hbar^2 j(j+1)}\,\langle\alpha,j,m'|\boldsymbol J|\alpha,j,m\rangle.
+\]
+（$\hbar=1$ のときは分母の $\hbar^2$ を省く．）
+\item $j=0$ または $j=1/2$ の状態では，任意の階数 $2$ の球面テンソル演算子 $T^{(2)}_q$ の対角行列要素 $\langle\alpha,j,m'|T^{(2)}_q|\alpha,j,m\rangle$ は恒等的に $0$ である．特に核スピン $1/2$ の粒子（陽子・中性子・電子）は静的電気四重極モーメントをもち得ない．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) $\boldsymbol V$ と $\boldsymbol J$ はともに階数 $1$ の球面テンソル演算子であるから，定理~\ref{thm:61-wigner-eckart} により両者の $V_{\alpha,j}$ 内行列要素の Clebsch--Gordan 係数部分は共通であり，$\langle\alpha,j,m'|V^{(1)}_q|\alpha,j,m\rangle=c\,\langle\alpha,j,m'|J^{(1)}_q|\alpha,j,m\rangle$ を満たす $m,m',q$ に独立な定数 $c\in\C$ が存在する（ただし $j>0$ より $\boldsymbol J$ の換算行列要素は非零）．任意の成分方向 $a\in\{1,2,3\}$ で線形結合に戻すと $\langle\alpha,j,m'|V_a|\alpha,j,m\rangle=c\,\langle\alpha,j,m'|J_a|\alpha,j,m\rangle$ である．一方，$V_{\alpha,j}$ は $\boldsymbol J$ の作用で閉じているため，$\Pi_{\alpha,j}$ で射影した計算から
+\[
+\langle\alpha,j,m|\boldsymbol J\cdot\boldsymbol V|\alpha,j,m\rangle
+=\sum_{a=1}^3\sum_{m''=-j}^j\langle\alpha,j,m|J_a|\alpha,j,m''\rangle\langle\alpha,j,m''|V_a|\alpha,j,m\rangle
+=c\langle\alpha,j,m|\boldsymbol J^2|\alpha,j,m\rangle
+=c\,\hbar^2 j(j+1)
+\]
+となり，$c$ が求まる（$\boldsymbol J\cdot\boldsymbol V$ はスカラーなので $m$ にも依存しない）．
+
+(2) 選択則より $j'=j$ かつ $k=2$ が非零となるには $\abs{j-2}\le j\le j+2$ すなわち $j\ge 1$ が必要であり，$j\in\{0,1/2\}$ では必ず $0$ となる．
+\end{proof}
+
