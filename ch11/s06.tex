@@ -1,8 +1,8 @@
 \section{安定性}\label{sec:11-5}
 
 \begin{definition}
-\index{へいこうてん@平衡点}\index{りゃぷのふあんてい@Lyapunov 安定}\index{ぜんきんあんてい@漸近安定}%
-$F(x_*)=0$ となる $x_*$ を\textbf{平衡点}という．$x_*$ が \textbf{Lyapunov 安定}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ があって $\norm{x-x_*}<\delta$ ならば $t\ge0$ で $\varphi_t(x)$ が定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ となることをいう．さらに $\varphi_t(x)\to x_*$（$t\to\infty$）が近傍の点で成り立つとき\textbf{漸近安定}という．
+\index{へいこうてん@平衡点}\index{りゃぷのふあんてい@Lyapunov 安定}\index{ぜんきんあんてい@漸近安定}\index{ふあんてい@不安定}%
+$F(x_*)=0$ となる $x_*$ を\textbf{平衡点}という．$x_*$ が \textbf{Lyapunov 安定}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ があって $\norm{x-x_*}<\delta$ ならば $t\ge0$ で $\varphi_t(x)$ が定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ となることをいう．さらに $\varphi_t(x)\to x_*$（$t\to\infty$）が近傍の点で成り立つとき\textbf{漸近安定}という．Lyapunov 安定でないとき $x_*$ は\textbf{不安定}であるという（すなわち，ある $\varepsilon>0$ に対し任意の $\delta>0$ で $\norm{x-x_*}<\delta$ かつ，ある $t\ge0$ で $\varphi_t(x)$ が未定義となるか $\norm{\varphi_t(x)-x_*}\ge\varepsilon$ となる点 $x$ が存在する）．
 \end{definition}
 
 \begin{theorem}[Lyapunov の安定性定理]\label{thm:11-lyapunov}$x_*$ を平衡点（$F(x_*)=0$）とし，$V$ を $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$ ($x\ne x_*$) とする．
@@ -14,10 +14,12 @@ $F(x_*)=0$ となる $x_*$ を\textbf{平衡点}という．$x_*$ が \textbf{Ly
 (2) $V(\varphi_t(x))$ は単調減少で極限 $c\ge0$ をもつ．$c>0$ なら軌道は $\{V\ge c\}\cap\bar B(x_*,\varepsilon)$（$x_*$ を含まないコンパクト集合）に留まり，そこで $\dot V\le-\eta<0$ なので $V\to-\infty$ となり矛盾．$c=0$ のとき，$\varphi_t(x)\not\to x_*$ ならば $\norm{\varphi_{t_k}(x)-x_*}\ge\eta>0$, $t_k\to\infty$ となる列があり，コンパクト集合 $\bar B(x_*,\varepsilon)$ の中で収束部分列の極限 $y\ne x_*$ をもつが，連続性から $V(y)=c=0$ となって $V$ の正値性に反する．よって $\varphi_t(x)\to x_*$．
 \end{proof}
 
+特に $\dot V=\nabla V\cdot F\equiv0$（すなわち，すべての解に沿って $V(\varphi_t(x))$ が一定）を満たす $C^1$ 関数 $V$ を流れの\textbf{保存量}\index{ほぞんりょう@保存量}（\textbf{第一積分}\index{だいいちせきぶん@第一積分}）といい，極小点で定理~\ref{thm:11-lyapunov}(1) を適用できる．
+
 \begin{theorem}[線形化による安定性]\label{thm:11-linearization}$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ のすべての固有値の実部が負ならば，$x_*$ は漸近安定であり，近傍の解は指数的に $x_*$ に近づく．
 \end{theorem}
 \begin{proof}
-$x_*=0$ とする．命題~\ref{prop:11-exp-bound} により $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\dd s$ は収束し，正定値対称で $A^{\mathsf T}Q+QA=-I$（被積分関数の $s$ 微分を積分）．$V(x)=x\cdot Qx$ とおくと $F(x)=Ax+r(x)$, $\norm{r(x)}=o(\norm x)$ について
+$x_*=0$ とする．命題~\ref{prop:11-exp-bound} により $\norm{e^{sA^{\mathsf T}}e^{sA}}\le C^2e^{-2\alpha s}$ は可積分なので $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\dd s$ は収束し（導入参照），正定値対称で $A^{\mathsf T}Q+QA=-I$（被積分関数の $s$ 微分を積分）．$V(x)=x\cdot Qx$ とおくと $F(x)=Ax+r(x)$, $\norm{r(x)}=o(\norm x)$ について
 $\dot V=2Qx\cdot(Ax+r(x))=-\norm x^2+2Qx\cdot r(x)\le-\frac12\norm x^2$（$\norm x$ が小さいとき）．$V\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$，$V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$．$Q$ は正定値なので最小固有値 $q>0$ について $q\norm x^2\le V(x)$ であり，$\norm{\varphi_t(x)}\le(V(x)/q)^{1/2}e^{-t/(4\norm Q)}$ と指数的に減衰する．定理~\ref{thm:11-lyapunov} と合わせる．
 \end{proof}
 
@@ -45,8 +47,8 @@ $x_0=(y,0)$（$y\in E_1$, $y\ne0$, $\|y\|$ は任意に小さい）とすると 
 \subsection{LaSalle の不変原理}
 
 \begin{definition}[不変集合・$\omega$-極限集合]
-\index{ふへん@不変}\index{おめがきょくげんしゅうごう@$\omega$-極限集合}%
-集合 $M\subset U$ が\textbf{不変}であるとは，$y\in M$ ならば $\varphi_t(y)$ がすべての $t\in\R$ で定義されて $M$ に属することをいう．$\varphi_t(x)$ が $t\ge0$ で定義されるとき
+\index{ふへん@不変}\index{せいのふへん@正の不変}\index{おめがきょくげんしゅうごう@$\omega$-極限集合}%
+集合 $M\subset U$ が\textbf{不変}であるとは，$y\in M$ ならば $\varphi_t(y)$ がすべての $t\in\R$ で定義されて $M$ に属することをいい，すべての $t\ge0$ で定義されて $M$ に属するとき\textbf{正の不変}という．$\varphi_t(x)$ が $t\ge0$ で定義されるとき
 \[
 \omega(x)\defeq\{y\st\exists t_k\to\infty\ \ \varphi_{t_k}(x)\to y\}
 \]
@@ -68,7 +70,7 @@ $x\in K$ について $V(\varphi_t(x))$ は単調非増加で下に有界（$K$ 
 \end{proof}
 
 \begin{example}[減衰振り子の漸近安定性]
-$\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$），$V=\frac12v^2+1-\cos\theta$ について $\dot V=-\gamma v^2$．$K=\{V\le c\}\cap\{|\theta|\le\pi\}$（$0<c<2$）は正の不変なコンパクト集合で，$E=\{v=0\}\cap K$．不変集合では $v\equiv0$ なので $\dot v=-\sin\theta=0$，$M=\{(0,0)\}$．よって $K$ の点から出る軌道は原点に収束し，定理~\ref{thm:11-lyapunov}(1)（$V$ は原点の近傍で原点以外正）による Lyapunov 安定性と合わせて，原点は漸近安定である（線形化を用いない証明）．
+$\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$；単振り子に減衰を加えたモデルで，物理的定式化は後の ch32--ch33 参照），$V=\frac12v^2+1-\cos\theta$ について $\dot V=-\gamma v^2$．$K=\{V\le c\}\cap\{|\theta|\le\pi\}$（$0<c<2$）は正の不変なコンパクト集合で，$E=\{v=0\}\cap K$．不変集合では $v\equiv0$ なので $\dot v=-\sin\theta=0$，$M=\{(0,0)\}$．よって $K$ の点から出る軌道は原点に収束し，定理~\ref{thm:11-lyapunov}(1)（$V$ は原点の近傍で原点以外正）による Lyapunov 安定性と合わせて，原点は漸近安定である（線形化を用いない証明）．
 \end{example}
 
 \subsection*{\S\ref{sec:11-5} の演習}
