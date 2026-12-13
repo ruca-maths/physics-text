@@ -10,3 +10,70 @@ $\psi\in\mathcal S(\R)$，$\norm\psi=1$ について $\Delta_\psi Q\cdot\Delta_\
 \begin{example}[定義域の条件を外した反例]
 $L^2(0,2\pi)$ 上の周期境界条件の運動量 $P_{\mathrm{per}}=-\ii\frac{\dd}{\dd x}$（$\Dom=\{\psi\in H^1\st\psi(0)=\psi(2\pi)\}$，自己共役）と $Q=x$ について，$\psi=(2\pi)^{-1/2}$ は $P_{\mathrm{per}}\psi=0$ で $\Delta P=0$，$\Delta Q=\pi/\sqrt3$ で $\Delta Q\Delta P=0<\frac12$．$Q\psi\notin\Dom(P_{\mathrm{per}})$（$x\psi$ は周期的でない）ので $\psi\notin\Dom(P_{\mathrm{per}}Q)$ であり，定理の仮定を満たさない．この $P_{\mathrm{per}}$ と $Q$ は Weyl の関係式を満たさず（$e^{\ii aP_{\mathrm{per}}}$ は円周上の回転），Stone--von Neumann の定理の外にある．
 \end{example}
+
+\subsection{時間・エネルギー不確定性関係と Pauli の定理}\label{subsec:57-time-energy}
+
+位置 $Q$ と運動量 $P$ の対称性にもかかわらず，量子力学には $[H,T]=\ii\hbar I$ を満たす自己共役な「時間演算子」$T$ は一般には存在しない．その本質的障害が Stone--von Neumann の定理（定理~\ref{thm:57-stone-von-neumann}）と同源の\textbf{Pauli の定理}である．
+
+\begin{theorem}[Pauli の定理：自己共役時間演算子の非存在]\label{thm:57-pauli-time}
+\index{Pauliのていり@Pauli の定理}%
+$\Hil\neq\{0\}$ 上の自己共役作用素 $H$， $T$ が Weyl 型正準交換関係
+\[
+e^{\ii t H/\hbar}e^{\ii E T/\hbar}e^{-\ii t H/\hbar}=e^{-\ii E t/\hbar}e^{\ii E T/\hbar}\qquad(\forall t,E\in\R)
+\]
+を満たすならば，$\sigma(H)=\R$（特に $H$ は下にも上にも有界でなく，離散固有値をもたない）が成り立つ．特に，安定な系すなわち下に有界な Hamiltonian $H$（$\inf\sigma(H)>-\infty$）に対しては，Weyl の意味での正準共役な自己共役時間演算子 $T$ は存在しない．
+\end{theorem}
+\begin{proof}
+Weyl 関係式において $E$ を $-E$ に置き換えて移項すると，すべての $t,E\in\R$ に対して
+\[
+e^{\ii E T/\hbar}e^{\ii t H/\hbar}e^{-\ii E T/\hbar}=e^{\ii t(H+EI)/\hbar}
+\]
+が成り立つ．$t=0$ における強微分（Stone の定理）により，$e^{\ii ET/\hbar}\Dom(H)=\Dom(H)$ かつ
+\[
+e^{\ii E T/\hbar} H e^{-\ii E T/\hbar} = H + EI\qquad(\forall E\in\R)
+\]
+を得る．スペクトルのユニタリ不変性から，任意の $E\in\R$ について $\sigma(H)=\sigma(H+EI)=\sigma(H)+E$ となる．$\Hil\neq\{0\}$ の自己共役作用素は $\sigma(H)\neq\emptyset$ を満たすので，$\lambda_0\in\sigma(H)$ を 1 つとれば任意の $\lambda\in\R$ が $\lambda_0+(\lambda-\lambda_0)\in\sigma(H)$ となり，$\sigma(H)=\R$ が従う（さらに $\Hil$ が可分ならば定理~\ref{thm:57-stone-von-neumann} により $(H,T)$ は Schr\"odinger 表現の直和にユニタリ同値であり，絶対連続スペクトル $\R$ のみをもつ）．
+\end{proof}
+
+\begin{remark}[時間観測と POVM]
+定理~\ref{thm:57-pauli-time} は「到達時刻」などの時間測定が射影値測度（PVM）としての自己共役作用素ではなく，一般化された測定すなわち POVM（ch54 \S\ref{sec:54-7} 定義~\ref{def:54-povm}）として記述されるべきことを意味する．また形式的な微分関係 $[H,T]=\ii\hbar I$ であっても Weyl 関係式を満たさない限り反例を構成し得るが，真の物理的エネルギーの下限 $\inf\sigma(H)>-\infty$ と時間並進共変性 $e^{\ii tH/\hbar}T e^{-\ii tH/\hbar}=T+tI$ は本質的に両立しない．
+\end{remark}
+
+時間演算子 $T$ が存在しなくとも，状態の時間変化の速さとエネルギー分散の間には厳密な不確定性関係が成り立つ．
+
+\begin{theorem}[Mandelstam--Tamm 不等式と量子速度限界]\label{thm:57-mandelstam-tamm}
+\index{Mandelstam-Tammふとうしき@Mandelstam--Tamm 不等式}\index{りょうしそくどげんかい@量子速度限界}%
+$H$ を自己共役作用素とし，$\psi\in\Dom(H)$，$\norm{\psi}=1$，$\psi(t)\defeq e^{-\ii tH/\hbar}\psi$ とおく．エネルギー分散を $\Delta H_\psi\defeq\norm{(H-\langle H\rangle_\psi)\psi}$ とする．
+\begin{enumerate}
+\item 自己共役観測量 $A$ が各時刻 $t$ で $\psi(t)\in\Dom(HA)\cap\Dom(AH)$ を満たすとき，期待値 $\langle A\rangle_{\psi(t)}$ と分散 $\Delta A_{\psi(t)}\defeq\norm{(A-\langle A\rangle_{\psi(t)})\psi(t)}$ について
+\[
+\left|\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}\right| \le \frac{2}{\hbar}\,\Delta H_\psi\,\Delta A_{\psi(t)}
+\]
+が成り立つ．したがって変化の特性時間 $\tau_A\defeq\Delta A_{\psi(t)}/\abs{\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}}$（分母が非零のとき）に対して $\Delta H_\psi\cdot\tau_A\ge\frac{\hbar}{2}$ が成立する．
+\item （量子速度限界）時刻 $t\ge 0$ において遷移振幅は $\abs{\langle\psi|\psi(t)\rangle}\ge\cos\!\left(\min\!\left\{\frac{\Delta H_\psi}{\hbar}t,\frac{\pi}{2}\right\}\right)$ を満たし，直交状態へ到達する最小時間 $t_\perp$（$\langle\psi|\psi(t_\perp)\rangle=0$）は
+\[
+t_\perp \ge \frac{\pi\hbar}{2\,\Delta H_\psi}
+\]
+で下から抑えられる．さらに $H\ge E_0 I$ と下に有界ならば \textbf{Margolus--Levitin の下界} $t_\perp\ge\frac{\pi\hbar}{2(\langle H\rangle_\psi-E_0)}$ も成り立つ．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\psi(t)=e^{-\ii tH/\hbar}\psi$ より $\frac{\dd}{\dd t}\psi(t)=-\frac{\ii}{\hbar}H\psi(t)$ であるから，
+\[
+\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}
+=\left\langle -\frac{\ii}{\hbar}H\psi(t)\,\middle|\,A\psi(t)\right\rangle + \left\langle \psi(t)\,\middle|\,-\frac{\ii}{\hbar}AH\psi(t)\right\rangle
+=\frac{\ii}{\hbar}\bigl(\langle\tilde H\psi(t)|\tilde A\psi(t)\rangle-\langle\tilde A\psi(t)|\tilde H\psi(t)\rangle\bigr)
+=-\frac{2}{\hbar}\operatorname{Im}\langle\tilde H\psi(t)|\tilde A\psi(t)\rangle
+\]
+を得る（ここで $\tilde H\defeq H-\langle H\rangle_\psi I$，$\tilde A\defeq A-\langle A\rangle_{\psi(t)}I$ とおき，エネルギー期待値の時間不変性 $\langle H\rangle_{\psi(t)}=\langle H\rangle_\psi$ と $U(t)$ が $\tilde H$ と可換であることから $\norm{\tilde H\psi(t)}=\Delta H_\psi$ を用いた）．Cauchy--Schwarz の不等式より $\abs{\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}}\le\frac{2}{\hbar}\Delta H_\psi\,\Delta A_{\psi(t)}$ が従う．
+
+(2) 有界射影作用素 $A=P_\psi\defeq\ket{\psi}\bra{\psi}$ をとると，$\psi\in\Dom(H)$ かつ $P_\psi\Hil=\C\psi\subset\Dom(H)$ ゆえ $P_\psi\psi(t)\in\Dom(H)$ および $\psi(t)\in\Dom(HP_\psi)\cap\Dom(P_\psi H)$ が成り立つ．$p(t)\defeq\langle P_\psi\rangle_{\psi(t)}=\abs{\langle\psi|\psi(t)\rangle}^2$ とおけば $\Delta(P_\psi)_{\psi(t)}=\sqrt{p(t)(1-p(t))}$ なので，(1) より $\abs{\dot p(t)}\le\frac{2}{\hbar}\Delta H_\psi\sqrt{p(t)(1-p(t))}$．角度 $\theta(t)\defeq\arccos\sqrt{p(t)}\in[0,\pi/2]$ を導入すると $\dot p(t)=-2\sqrt{p(1-p)}\,\dot\theta(t)$ となるため，$p(t)\in(0,1)$ なる区間では $\abs{\dot\theta(t)}\le\frac{\Delta H_\psi}{\hbar}$ が成り立つ．$\theta(0)=0$ から積分して $\theta(t)\le\frac{\Delta H_\psi}{\hbar}t$（ただし右辺 $\le\pi/2$），すなわち $\sqrt{p(t)}=\cos\theta(t)\ge\cos(\Delta H_\psi\,t/\hbar)$ を得る．特に $\langle\psi|\psi(t_\perp)\rangle=0$ すなわち $\theta(t_\perp)=\pi/2$ には $t_\perp\ge\frac{\pi\hbar}{2\,\Delta H_\psi}$ が必要である．
+
+また $H\ge E_0I$ のとき，$H$ のスペクトル測度を $\mu_\psi$ として，すべての $x\ge 0$ で成り立つ初等的不等式 $1-\cos x\le\frac{2}{\pi}(x+\sin x)$（実際 $f(x)=\frac{2}{\pi}(x+\sin x)-(1-\cos x)$ は $x\in(0,2\pi)$ で唯一の極大値を経て $x=\pi$ で最小値 $f(\pi)=0$ に接し，$x\ge 2\pi$ では $f(x)\ge\frac{2}{\pi}(2\pi-1)-2>0$）を $x=(E-E_0)t_\perp/\hbar\ge 0$ に適用して積分する．$\langle\psi|\psi(t_\perp)\rangle=0$ より $\operatorname{Re}(e^{\ii E_0 t_\perp/\hbar}\langle\psi|\psi(t_\perp)\rangle)=\operatorname{Im}(e^{\ii E_0 t_\perp/\hbar}\langle\psi|\psi(t_\perp)\rangle)=0$ なので
+\[
+0=\int_{[E_0,\infty)}\cos\frac{(E-E_0)t_\perp}{\hbar}\,\dd\mu_\psi(E)
+\ge 1-\frac{2}{\pi\hbar}(\langle H\rangle_\psi-E_0)t_\perp
+\]
+となり，Margolus--Levitin の下界が従う（\RLabel{引用}Mandelstam--Tamm 1945, Margolus--Levitin 1998；量子推定論における定式化は ch65 参照）．
+\end{proof}
+
