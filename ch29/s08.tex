@@ -1,0 +1,196 @@
+\section{複素多様体・Riemann 面・Dolbeault コホモロジーと Kähler 幾何}\label{sec:29-8}
+
+ch34 \S\ref{sec:34-7} で概複素構造を通じて顔を出した Kähler 多様体，および後の第 5 部 ch70 \S\ref{sec:70-4}・ch71 \S\ref{sec:71-5}・第 6 部の弦理論・共形場理論の基盤となる \textbf{複素多様体}・\textbf{Riemann 面}・\textbf{Dolbeault コホモロジー}と \textbf{Kähler 恒等式}を，本章の楕円型理論・Hodge 分解の直接的展開として整備する．
+
+\subsection{複素多様体・概複素構造と Riemann 面}
+
+\begin{definition}[複素多様体・概複素構造・$(p,q)$-形式]\label{def:29-complex-manifold}
+\index{ふくそたようたい@複素多様体}\index{pqけいしき@$(p,q)$-形式}\index{Dolbeaultびぶん@Dolbeault 微分}%
+実 $2n$ 次元の滑らかな多様体 $M$ が\textbf{複素多様体}（複素次元 $\dim_\C M=n$）であるとは，$\C^n$ の開集合への極大アトラスであって座標変換写像 $w\circ z^{-1}$ がすべて多変数正則写像（各変数につき Cauchy--Riemann 方程式 $\partial_{\bar z^j}(w^k)=0$ を満たす）であるものが与えられていることをいう．実接束 $TM$ 上で各点 $\ii$ 倍に対応する線形写像 $J\colon TM\to TM$（$J^2=-\id$）が定まる．より一般に，$J^2=-\id$ を満たす任意のベクトル束自己同型を\textbf{概複素構造}という（ch34 定義~\ref{def:34-compatible}）．
+
+複素化接束 $T_\C M\defeq TM\otimes_\R\C$ および余接束 $T^*_\C M\defeq T^*M\otimes_\R\C$ は $J$ の固有値 $+\ii,-\ii$ の固有空間へ
+\[
+T_\C M=T^{1,0}M\oplus T^{0,1}M,\qquad T^*_\C M=(T^{1,0}M)^*\oplus(T^{0,1}M)^*
+\]
+と直和分解する．複素外積束 $\Lambda^k T^*_\C M=\bigoplus_{p+q=k}\Lambda^{p,q}T^*M$（$\Lambda^{p,q}T^*M\defeq\Lambda^p(T^{1,0}M)^*\otimes\Lambda^q(T^{0,1}M)^*$）の滑らかな切断空間を $\Omega^{p,q}(M)\defeq\Gamma(\Lambda^{p,q}T^*M)$ と書き，その元を \textbf{$(p,q)$-形式}という．
+\end{definition}
+
+複素多様体 $M$ の局所正則座標 $z^j=x^j+\ii y^j$（$1\le j\le n$）では，$T^{1,0}M$ は $\partial_{z^j}\defeq\frac{1}{2}(\partial_{x^j}-\ii\partial_{y^j})$，$T^{0,1}M$ は $\partial_{\bar z^j}\defeq\frac{1}{2}(\partial_{x^j}+\ii\partial_{y^j})$ で張られ，$\Omega^{p,q}(M)$ の元は $\sum_{|I|=p,|K|=q}f_{I\bar K}\,\dd z^I\wedge\dd\bar z^K$ の形に書ける．ここで $(1,0)$-形式 $\dd z^j=\dd x^j+\ii\dd y^j$ と $(0,1)$-形式 $\dd\bar z^j=\dd x^j-\ii\dd y^j$ はそれぞれ $\partial_{z^k},\partial_{\bar z^k}$ の双対基底である．
+
+\begin{proposition}[$\dd=\partial+\bar\partial$ の分解と Newlander--Nirenberg の定理]\label{prop:29-dbar-squared}
+\begin{enumerate}
+\item 複素多様体 $M$ において，外微分 $\dd\colon\Omega^k(M;\C)\to\Omega^{k+1}(M;\C)$ は $\Omega^{p,q}(M)$ 上で $\dd=\partial+\bar\partial$（$\partial\colon\Omega^{p,q}\to\Omega^{p+1,q}$，$\bar\partial\colon\Omega^{p,q}\to\Omega^{p,q+1}$）と一意に分解され，次を満たす：
+\[
+\partial^2=0,\qquad \bar\partial^2=0,\qquad \partial\bar\partial+\bar\partial\partial=0.
+\]
+局所正則座標では $\partial(f\,\dd z^I\wedge\dd\bar z^K)=\sum_j\frac{\partial f}{\partial z^j}\dd z^j\wedge\dd z^I\wedge\dd\bar z^K$，$\bar\partial(f\,\dd z^I\wedge\dd\bar z^K)=\sum_j\frac{\partial f}{\partial\bar z^j}\dd\bar z^j\wedge\dd z^I\wedge\dd\bar z^K$ で与えられる．
+\item （\textbf{Newlander--Nirenberg の定理}，\RLabel{引用}\cite{C02}）逆に，多様体 $M$ 上の概複素構造 $J$ が複素多様体構造から誘導される（可積分である）ための必要十分条件は，Nijenhuis テンソル $N_J(X,Y)\defeq [JX,JY]-J[JX,Y]-J[X,JY]-[X,Y]$ が恒等的に $0$ であることである．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 正則座標変換 $w=w(z)$ では $\partial w^a/\partial\bar z^j=0$ かつ $\partial\bar w^a/\partial z^j=0$ なので，$(p,q)$ 分解は座標によらず大域的に定まり，$\dd(f\,\dd z^I\wedge\dd\bar z^K)$ は $(p+1,q)$ 型と $(p,q+1)$ 型のみを含む（よって $\dd\Omega^{p,q}\subset\Omega^{p+1,q}\oplus\Omega^{p,q+1}$）．$\partial$ と $\bar\partial$ をそれぞれ $(p+1,q)$ 成分・$(p,q+1)$ 成分の射影として定義すれば一意性は明らかであり，$\dd^2=(\partial+\bar\partial)^2=\partial^2+(\partial\bar\partial+\bar\partial\partial)+\bar\partial^2=0$ の各 $(p+2,q),(p+1,q+1),(p,q+2)$ 成分を比較することで $\partial^2=\bar\partial^2=\partial\bar\partial+\bar\partial\partial=0$ を得る．
+\end{proof}
+
+\begin{definition}[Riemann 面]\label{def:29-riemann-surface}
+\index{Riemannめん@Riemann 面}%
+複素次元 $1$ の連結な複素多様体 $\Sigma$ を \textbf{Riemann 面}という．とくに閉 Riemann 面 $\Sigma_g$ は位相的に種数 $g\in\N$ の向き付けられた閉曲面（Euler 標数 $\chi(\Sigma_g)=2-2g$）に同相である．
+\end{definition}
+
+\begin{proposition}[向き付けられた 2 次元 Riemann 多様体と複素構造]\label{prop:29-2d-conformal}
+向き付けられた $2$ 次元の Riemann 多様体 $(\Sigma,g)$ において，各接平面での正の向きの $90^\circ$ 回転として定まる線形写像 $J$（$g(Ju,Jv)=g(u,v)$，$J^2=-\id$）の Nijenhuis テンソルは自動的に $N_J\equiv 0$ となる（向きを保ち計量と等角同値な局所等温座標の存在による複素構造と一致する；\RLabel{引用}\cite{M35}）．
+\end{proposition}
+\begin{proof}
+任意の $p\in\Sigma$ の近くで正の向きの正規直交枠 $(e_1,e_2)$ をとると $Je_1=e_2$, $Je_2=-e_1$ である．$N_J$ は交代的 $C^\infty$ 双線形テンソル場なので，$N_J(e_1,e_2)$ を計算すれば十分である．$Je_1=e_2$, $Je_2=-e_1$ を直接代入すると
+\[
+N_J(e_1,e_2)=[e_2,-e_1]-J[e_2,e_2]-J[e_1,-e_1]-[e_1,e_2]=[e_1,e_2]-[e_1,e_2]=0
+\]
+を得る．よって $N_J\equiv 0$ である．
+\end{proof}
+
+\begin{example}[基本的な複素多様体と Riemann 面]\label{ex:29-riemann-surfaces}
+\begin{enumerate}
+\item $\C$，$\C P^1\cong S^2$（種数 $g=0$ の Riemann 球面），および格子 $\Lambda=\Z\omega_1\oplus\Z\omega_2$（$\Im(\omega_2/\omega_1)>0$）による複素トーラス $\C/\Lambda$（種数 $g=1$ の楕円曲線）．
+\item 高次元では $\C^n$，複素射影空間 $\C P^n$（ch34 例~\ref{ex:34-kahler}），および $\C^n/\Lambda$（$n$ 次元複素トーラス）．
+\end{enumerate}
+\end{example}
+
+\subsection{正則ベクトル束と Dolbeault コホモロジー}
+
+\begin{definition}[正則ベクトル束と Dolbeault コホモロジー]\label{def:29-holomorphic-bundle}
+\index{せいそくべくとるそく@正則ベクトル束}\index{Dolbeaultこほもろじー@Dolbeault コホモロジー}%
+複素多様体 $M$ 上の複素ベクトル束 $E\to M$（階数 $r$）が\textbf{正則ベクトル束}であるとは，局所自明化の間の変換関数 $g_{\beta\alpha}\colon U_\alpha\cap U_\beta\to\GL(r,\C)$ がすべて正則写像（$\bar\partial g_{\beta\alpha}=0$）となるアトラスをもつことをいう．このとき局所正則枠で $\bar\partial_E\bigl(\sum_a s^a\otimes\alpha_a\bigr)\defeq\sum_a s^a\otimes(\bar\partial\alpha_a)$ と定めると $\bar\partial_E\colon\Omega^{p,q}(M,E)\to\Omega^{p,q+1}(M,E)$ は大域的に well-defined で $\bar\partial_E^2=0$ を満たす．そのコホモロジー空間
+\[
+H^{p,q}_{\bar\partial}(M,E)\defeq\frac{\ker\bigl(\bar\partial_E\colon\Omega^{p,q}(M,E)\to\Omega^{p,q+1}(M,E)\bigr)}{\im\bigl(\bar\partial_E\colon\Omega^{p,q-1}(M,E)\to\Omega^{p,q}(M,E)\bigr)}
+\]
+を（$E$ に係数をもつ）\textbf{Dolbeault コホモロジー}という（自明直線束 $E=\underline{\C}$ のときは $H^{p,q}_{\bar\partial}(M)$ と略記し，$H^{0,q}_{\bar\partial}(M,E)$ は正則切断の層係数コホモロジー $H^q(M,\mathcal O(E))$ と同一視される；とくに $H^{0,0}_{\bar\partial}(M,E)=H^0(M,\mathcal O(E))$ は大域正則切断の空間である）．
+\end{definition}
+
+$M$ が $J$ 不変な Riemann 計量 $g$（すなわち $g(Ju,Jv)=g(u,v)$）と正則ベクトル束 $E$ 上の Hermite 計量をもつとき，$L^2$ 内積が定まり $\bar\partial_E$ の形式的随伴 $\bar\partial_E^*\colon\Omega^{p,q}(M,E)\to\Omega^{p,q-1}(M,E)$（命題~\ref{prop:29-adjoint}）および \textbf{$\bar\partial$-Laplacian} $\Delta_{\bar\partial}\defeq\bar\partial_E\bar\partial_E^*+\bar\partial_E^*\bar\partial_E$ が定義される．\index{dbar-Laplacian@$\bar\partial$-Laplacian}
+
+\begin{theorem}[$\bar\partial$-Laplacian の楕円性と Dolbeault--Hodge 分解]\label{thm:29-dolbeault-hodge}
+$(M,g,J)$ を閉 Hermite 多様体（$\dim_\C M=n$），$E\to M$ を Hermite 正則ベクトル束とする．
+\begin{enumerate}
+\item $\Delta_{\bar\partial}$ は各 $\Lambda^{p,q}T^*M\otimes E$ 上の $2$ 階楕円型・形式的自己共役な微分作用素であり，主表象は
+\[
+\sigma_2(\Delta_{\bar\partial})(x,\xi)=\frac{1}{2}|\xi|^2\,\id
+\]
+（$\xi\in T^*_x M$，$|\xi|^2$ は $g$ による双対ノルムの $2$ 乗）で与えられる．
+\item 調和空間 $\mathcal H^{p,q}(M,E)\defeq\ker(\Delta_{\bar\partial}|_{\Omega^{p,q}(M,E)})=\ker\bar\partial_E\cap\ker\bar\partial_E^*$ は有限次元であり，$L^2$ 直交分解
+\[
+\Omega^{p,q}(M,E)=\mathcal H^{p,q}(M,E)\oplus\bar\partial_E\Omega^{p,q-1}(M,E)\oplus\bar\partial_E^*\Omega^{p,q+1}(M,E)
+\]
+が成り立つ．とくに $H^{p,q}_{\bar\partial}(M,E)\cong\mathcal H^{p,q}(M,E)$ であり，$\dim_\C H^{p,q}_{\bar\partial}(M,E)<\infty$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 点 $x\in M$ を固定し，$J_x$ に適合する実正規直交余枠 $e^1,Je^1,\dots,e^n,Je^n$（$z^j$ に対し $\frac{1}{\sqrt 2}\dd z^j=e^j+\ii Je^j$ に対応するのではなく，実内積の正規直交基底 $\dd x^j,\dd y^j$ をとると $\varepsilon^j\defeq\frac{1}{\sqrt 2}(\dd x^j+\ii\dd y^j)$, $\bar\varepsilon^j\defeq\frac{1}{\sqrt 2}(\dd x^j-\ii\dd y^j)$ は $T^*_\C M$ の拡張 Hermite 内積に関して正規直交基底をなす；ただし $\ip{\dd z^j}{\dd z^j}=2$ に注意）をとる．実余ベクトル $\xi=\xi^{1,0}+\xi^{0,1}$（$\xi^{1,0}\in(T^{1,0}M)^*$, $\xi^{0,1}=\overline{\xi^{1,0}}\in(T^{0,1}M)^*$）に対し $|\xi|^2=|\xi^{1,0}|^2+|\xi^{0,1}|^2=2|\xi^{0,1}|^2$ である（$|\xi^{1,0}|=|\xi^{0,1}|$）．$\bar\partial_E$ の最高階は自明化のもとで外微分 $\bar\partial$ と同じゆえ，例~\ref{ex:29-symbols}(1) と同様に $\sigma_1(\bar\partial_E)(x,\xi)=\ii\,\xi^{0,1}\wedge$ であり，命題~\ref{prop:29-adjoint} から $\sigma_1(\bar\partial_E^*)(x,\xi)=-\ii\,\iota_{(\xi^{0,1})^\sharp}$ を得る．外積と内積の反交換関係から
+\[
+\sigma_2(\Delta_{\bar\partial})(x,\xi)=\bigl(\ii\xi^{0,1}\wedge\bigr)\bigl(-\ii\iota_{(\xi^{0,1})^\sharp}\bigr)+\bigl(-\ii\iota_{(\xi^{0,1})^\sharp}\bigr)\bigl(\ii\xi^{0,1}\wedge\bigr)=|\xi^{0,1}|^2\,\id=\frac{1}{2}|\xi|^2\,\id
+\]
+となり，$\xi\ne 0$ で可逆ゆえ $\Delta_{\bar\partial}$ は楕円型である（同じ計算により Dolbeault 複体 $(\Omega^{p,\bullet}(M,E),\bar\partial_E)$ は後の ch71 定義~\ref{def:71-elliptic-complex} の意味で楕円型複体であり，ch71 定理~\ref{thm:71-riemann-roch} の Riemann--Roch 定理の解析的土台を与える）．
+
+(2) $\Delta_{\bar\partial}$ は楕円型かつ形式的自己共役であるから，\S\ref{sec:29-3} の Fredholm 定理・楕円型正則性（定理~\ref{thm:29-fredholm}, 定理~\ref{thm:29-regularity}）を \S\ref{sec:29-4} 定理~\ref{thm:29-hodge} の証明とまったく同様に適用すれば，$\ker\Delta_{\bar\partial}$ は有限次元で $\Omega^{p,q}(M,E)=\mathcal H^{p,q}(M,E)\oplus\Delta_{\bar\partial}\Omega^{p,q}(M,E)$ を得る．$(\Delta_{\bar\partial}\alpha,\alpha)=\norm{\bar\partial_E\alpha}^2+\norm{\bar\partial_E^*\alpha}^2$ より $\mathcal H^{p,q}=\ker\bar\partial_E\cap\ker\bar\partial_E^*$ であり，3 つの直和因子は互いに $L^2$ 直交する．最後に各 $\bar\partial_E$ 閉形式が調和代表元を一意にもつことは系~\ref{cor:29-hodge-de-rham} と同様に従う．
+\end{proof}
+
+\subsection{Kähler 恒等式と Hodge 分解}
+
+さらに Hermite 計量が積分可能かつ閉な Kähler 形式を定めるとき，$\Delta_{\dd}$ と $\Delta_{\bar\partial}$ が定数因子を除いて一致し，位相的コホモロジーに $(p,q)$ 分解が入る．
+
+\begin{definition}[基本 $(1,1)$-形式と Kähler 多様体（復習）]\label{def:29-kahler}
+\index{Kahlerたようたい@Kähler 多様体}\index{Lefschetzさようそ@Lefschetz 作用素}%
+複素多様体 $(M,J)$ 上の $J$ 不変な Riemann 計量 $g$ に対し，実 $(1,1)$-形式 $\omega(u,v)\defeq g(Ju,v)$ を\textbf{基本 $(1,1)$-形式}（または Kähler 形式）という（ch34 定義~\ref{def:34-compatible} と同一の符号規約；局所正則座標で $g$ の Hermite 成分 $g_{j\bar k}\defeq g(\partial_{z^j},\partial_{\bar z^k})$ を用いると $\omega=\ii\sum_{j,k}g_{j\bar k}\dd z^j\wedge\dd\bar z^k$，あるいは正規直交座標で $\omega=\frac{\ii}{2}\sum_{j=1}^n\dd z^j\wedge\dd\bar z^j$；ここに実係数 $\frac{1}{2}$ は $\ip{\dd z^j}{\dd z^j}=2$ に対応する）．$\dd\omega=0$ のとき $(M,g,J)$ を \textbf{Kähler 多様体}という．また Lefschetz 作用素 $L\colon\Omega^{p,q}(M)\to\Omega^{p+1,q+1}(M)$ を $L\alpha\defeq\omega\wedge\alpha$ で定め，その各点（および $L^2$）随伴を $\Lambda\defeq L^*\colon\Omega^{p,q}(M)\to\Omega^{p-1,q-1}(M)$ と書く．
+\end{definition}
+
+\begin{lemma}[Kähler 正規座標の存在]\label{lem:29-kahler-normal}
+Kähler 多様体 $(M,g,J)$ の任意の点 $p\in M$ の近傍には，$p$ を中心とする局所正則座標 $(w^1,\dots,w^n)$（$w(p)=0$）であって
+\[
+\omega=\frac{\ii}{2}\sum_{a,b=1}^n h_{a\bar b}(w)\,\dd w^a\wedge\dd\bar w^b,\qquad h_{a\bar b}(w)=\delta_{ab}+O(|w|^2)
+\]
+を満たすもの（\textbf{Kähler 正規座標}\index{Kahlerせいきざひょう@Kähler 正規座標}）が存在する．すなわち $p$ において計量成分のみならずその $1$ 階偏微分もすべて消える．
+\end{lemma}
+\begin{proof}
+任意の正則座標の定数 $\C$-線形変換により，$z(p)=0$ かつ $h_{j\bar k}(0)=\delta_{jk}$（ここで $\omega=\frac{\ii}{2}\sum h_{j\bar k}\dd z^j\wedge\dd\bar z^k$）となる座標 $(z^1,\dots,z^n)$ をとる．Kähler 条件 $\dd\omega=0$ の $(2,1)$ 成分は $\sum_{i,j,k}\frac{\partial h_{j\bar k}}{\partial z^i}\dd z^i\wedge\dd z^j\wedge\dd\bar z^k=0$ なので，対称性
+\[
+c_{ijk}\defeq\frac{\partial h_{j\bar k}}{\partial z^i}(0)=\frac{\partial h_{i\bar k}}{\partial z^j}(0)
+\]
+がすべての $i,j,k$ について成り立つ．そこで $p$ の近傍で新しい正則座標 $(w^1,\dots,w^n)$ を逆関数定理により $z^k=w^k-\frac{1}{2}\sum_{i,j=1}^n c_{ijk}w^i w^j$ と定める．座標変換の 1 階微分は $\frac{\partial z^k}{\partial w^a}(0)=\delta^k_a$ なので新座標での係数 $\tilde h_{a\bar b}(w)=\sum_{k,l}h_{k\bar l}(z(w))\frac{\partial z^k}{\partial w^a}\frac{\partial\bar z^l}{\partial\bar w^b}$ は $\tilde h_{a\bar b}(0)=\delta_{ab}$ を満たし，さらに $c_{mab}=c_{amb}$ を用いて $w^m$ で微分すると
+\[
+\frac{\partial\tilde h_{a\bar b}}{\partial w^m}(0)=\frac{\partial h_{a\bar b}}{\partial z^m}(0)+\sum_{k=1}^n\delta_{kb}\frac{\partial^2 z^k}{\partial w^m\partial w^a}(0)=c_{mab}-c_{mab}=0
+\]
+を得る．$h$ の Hermite 性 $\tilde h_{a\bar b}=\overline{\tilde h_{b\bar a}}$ から $\frac{\partial\tilde h_{a\bar b}}{\partial\bar w^m}(0)=\overline{\frac{\partial\tilde h_{b\bar a}}{\partial w^m}(0)}=0$ も従う．
+\end{proof}
+
+\begin{proposition}[Kähler 恒等式]\label{prop:29-kahler-identities}
+\index{Kahlerこうとうしき@Kähler 恒等式}%
+Kähler 多様体 $(M,g,J)$ 上の微分形式 $\Omega^\bullet(M;\C)$ において，次の作用素恒等式（\textbf{Kähler 恒等式}）が成り立つ：
+\[
+[\Lambda,\bar\partial]=-\ii\partial^*,\qquad [\Lambda,\partial]=\ii\bar\partial^*,\qquad [\partial^*,L]=-\ii\bar\partial,\qquad [\bar\partial^*,L]=\ii\partial.
+\]
+\end{proposition}
+\begin{proof}
+$\Lambda$ と $L$ は $0$ 階（各点線形）作用素であり，$\partial,\bar\partial,\partial^*,\bar\partial^*$ は $1$ 階の微分作用素であって，それらの係数は計量成分とその $1$ 階偏微分のみを含む．補題~\ref{lem:29-kahler-normal} により任意の点 $p\in M$ の周りには $1$ 階微分まで平坦な $\C^n$ の標準計量と一致する正則座標がとれるため，平坦な $\C^n$（$\omega=\frac{\ii}{2}\sum_{j=1}^n\dd z^j\wedge\dd\bar z^j$）上で恒等式を示せば一般の Kähler 多様体上の任意の点 $p$ で直ちに従う．
+
+$\C^n$ 上で，単位的正規直交余枠 $e_j\defeq\frac{1}{\sqrt 2}\dd z^j\wedge$，$\bar e_j\defeq\frac{1}{\sqrt 2}\dd\bar z^j\wedge$（点ごとの実 Hermite 拡張内積で $|e_j|=|\bar e_j|=1$），およびそれらの各点随伴である内積縮小 $\iota_j\defeq e_j^*$, $\bar\iota_j\defeq\bar e_j^*$ をとる．これらは反交換関係 $\{e_j,\iota_k\}=\delta_{jk}$, $\{\bar e_j,\bar\iota_k\}=\delta_{jk}$（他の組は反可換）を満たす．このとき $\omega=\ii\sum_{k=1}^n e_k\wedge\bar e_k$ ゆえ
+\[
+L=\ii\sum_{k=1}^n e_k\bar e_k,\qquad \Lambda=L^*=-\ii\sum_{k=1}^n \bar\iota_k\iota_k=\ii\sum_{k=1}^n \iota_k\bar\iota_k
+\]
+であり，$\bar\partial=\sqrt 2\sum_{j=1}^n\partial_{\bar z^j}\bar e_j$，$\partial=\sqrt 2\sum_{j=1}^n\partial_{z^j}e_j$ に対し部分積分から $\partial^*=-\sqrt 2\sum_{j=1}^n\partial_{\bar z^j}\iota_j$，$\bar\partial^*=-\sqrt 2\sum_{j=1}^n\partial_{z^j}\bar\iota_j$ が得られる（$\overline{\partial_{z^j}u}=\partial_{\bar z^j}\bar u$ と $\overline{e_j^*}=\iota_j$ による）．$\partial_{\bar z^j}$ は線形基底作用素と可換であり，$[\iota_k\bar\iota_k,\bar e_j]=\iota_k(\delta_{jk}-\bar e_j\bar\iota_k)+\iota_k\bar e_j\bar\iota_k=\delta_{jk}\iota_k$ となるので，
+\[
+[\Lambda,\bar\partial]=\ii\sqrt 2\sum_{j,k=1}^n\partial_{\bar z^j}[\iota_k\bar\iota_k,\bar e_j]=\ii\sqrt 2\sum_{j=1}^n\partial_{\bar z^j}\iota_j=-\ii\partial^*
+\]
+が成り立つ．第 1 式の両辺の複素共役をとれば $[\Lambda,\partial]=\ii\bar\partial^*$（$L,\Lambda$ が実作用素であることと $\overline{\partial^*}=\bar\partial^*$ を用いる）が得られ，さらに第 1・第 2 式の $L^2$ 随伴をとれば $[\bar\partial^*,L]=\ii\partial$ および $[\partial^*,L]=-\ii\bar\partial$ が従う．
+\end{proof}
+
+\begin{theorem}[$\Delta_{\dd}=2\Delta_\partial=2\Delta_{\bar\partial}$ と Hodge 分解]\label{thm:29-hodge-decomposition}
+\index{Hodgeぶんかい@Hodge 分解}%
+$(M,g,J)$ を閉 Kähler 多様体とし，$\Delta_{\dd}\defeq\dd\delta+\delta\dd$，$\Delta_\partial\defeq\partial\partial^*+\partial^*\partial$，$\Delta_{\bar\partial}\defeq\bar\partial\bar\partial^*+\bar\partial^*\bar\partial$ とおく．
+\begin{enumerate}
+\item $\partial\bar\partial^*+\bar\partial^*\partial=0$，$\bar\partial\partial^*+\partial^*\bar\partial=0$ であり，
+\[
+\Delta_{\dd}=2\Delta_\partial=2\Delta_{\bar\partial}
+\]
+が成り立つ．とくに $\Delta_{\dd}$ は $(p,q)$-次数を保つ．
+\item （\textbf{Hodge 分解}）複素 de Rham コホモロジーは $(p,q)$ 型の Dolbeault コホモロジーへ正準直和分解する：
+\[
+H^k_{\mathrm{dR}}(M;\C)\cong\bigoplus_{p+q=k}H^{p,q}_{\bar\partial}(M),\qquad H^{q,p}_{\bar\partial}(M)=\overline{H^{p,q}_{\bar\partial}(M)}.
+\]
+\item （\textbf{トポロジーへの帰結}）Hodge 数 $h^{p,q}\defeq\dim_\C H^{p,q}_{\bar\partial}(M)$ について $h^{p,q}=h^{q,p}$，Betti 数は $b_k=\sum_{p+q=k}h^{p,q}$ を満たし，とくに奇数次の Betti 数 $b_{2m+1}(M)$ はすべて偶数である．また種数 $g$ の閉 Riemann 面 $\Sigma_g$ では $b_1=2g$ より $\dim_\C H^{1,0}_{\bar\partial}(\Sigma_g)=g$（正則 $1$-形式はちょうど $g$ 次元）である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 命題~\ref{prop:29-dbar-squared}(1) と命題~\ref{prop:29-kahler-identities} から，
+\[
+\partial\bar\partial^*+\bar\partial^*\partial=-\ii\bigl(\partial[\Lambda,\partial]+[\Lambda,\partial]\partial\bigr)=-\ii\bigl(\partial\Lambda\partial-\partial^2\Lambda+\Lambda\partial^2-\partial\Lambda\partial\bigr)=0
+\]
+を得る．その複素共役が $\bar\partial\partial^*+\partial^*\bar\partial=0$ である．次に $\Delta_{\bar\partial}$ と $\Delta_\partial$ に Kähler 恒等式を代入すると，$\partial\bar\partial=-\bar\partial\partial$ を用いて
+\begin{align*}
+\Delta_{\bar\partial}&=-\ii\bigl(\bar\partial[\Lambda,\partial]+[\Lambda,\partial]\bar\partial\bigr)=-\ii\bigl(\bar\partial\Lambda\partial-\bar\partial\partial\Lambda+\Lambda\partial\bar\partial-\partial\Lambda\bar\partial\bigr),\\
+\Delta_\partial&=\ii\bigl(\partial[\Lambda,\bar\partial]+[\Lambda,\bar\partial]\partial\bigr)=\ii\bigl(\partial\Lambda\bar\partial-\partial\bar\partial\Lambda+\Lambda\bar\partial\partial-\bar\partial\Lambda\partial\bigr)=\Delta_{\bar\partial}
+\end{align*}
+が成り立つ．さらに $\dd=\partial+\bar\partial$，よって $\delta=\dd^*=\partial^*+\bar\partial^*$ であるから，交差項がすべて消えて
+\[
+\Delta_{\dd}=\Delta_\partial+\Delta_{\bar\partial}+(\partial\bar\partial^*+\bar\partial^*\partial)+(\bar\partial\partial^*+\partial^*\bar\partial)=2\Delta_\partial=2\Delta_{\bar\partial}
+\]
+となる．$\Delta_{\bar\partial}$ は $(p,q)$-次数を保存するため，$\Delta_{\dd}$ も $(p,q)$-次数を保つ．
+
+(2) 定理~\ref{thm:29-hodge}・系~\ref{cor:29-hodge-de-rham} の複素化版により $H^k_{\mathrm{dR}}(M;\C)\cong\mathcal H^k_\C\defeq\ker(\Delta_{\dd}|_{\Omega^k(M;\C)})$ であり，$\Delta_{\dd}=2\Delta_{\bar\partial}$ が直和分解 $\Omega^k(M;\C)=\bigoplus_{p+q=k}\Omega^{p,q}(M)$ の各直和因子を保つので，核も直和に分解する：
+\[
+\mathcal H^k_\C=\bigoplus_{p+q=k}\ker\bigl(\Delta_{\bar\partial}|_{\Omega^{p,q}(M)}\bigr)=\bigoplus_{p+q=k}\mathcal H^{p,q}(M).
+\]
+定理~\ref{thm:29-dolbeault-hodge}(2) により $\mathcal H^{p,q}(M)\cong H^{p,q}_{\bar\partial}(M)$ である．また $\Delta_{\dd}$ は実微分形式を保つ実作用素なので $\alpha\in\mathcal H^{p,q}(M)\iff \bar\alpha\in\mathcal H^{q,p}(M)$ であり，$\mathcal H^{q,p}(M)=\overline{\mathcal H^{p,q}(M)}$ すなわち $h^{p,q}=h^{q,p}$ が従う．
+
+(3) $b_k=\dim_\C H^k_{\mathrm{dR}}(M;\C)=\sum_{p+q=k}h^{p,q}$ であり，$k=2m+1$ が奇数のとき $p\ne q$ ゆえ $p<q$ の組ごとに $h^{p,q}+h^{q,p}=2h^{p,q}$ と対になるため $b_{2m+1}=2\sum_{p<q,p+q=2m+1}h^{p,q}$ は偶数である．閉 Riemann 面 $\Sigma_g$ では $b_0=b_2=1$, $\chi(\Sigma_g)=2-2g=b_0-b_1+b_2$ から $b_1=2g$ であり，$b_1=h^{1,0}+h^{0,1}=2h^{1,0}$ なので $\dim_\C H^{1,0}_{\bar\partial}(\Sigma_g)=h^{1,0}=g$ である（ここに $\Omega^{1,0}(\Sigma_g)\cap\ker\bar\partial$ は正則 $1$-形式の空間 $H^0(\Sigma_g,\Omega^1)$ である）．
+\end{proof}
+
+\begin{remark}[ch34・ch70・ch71・第 6 部への接続]
+本節で整備した正則ベクトル束・Dolbeault コホモロジー・Kähler 幾何は，ch34 \S\ref{sec:34-7}（Fubini--Study 形式をもつ $\C P^n$ や射影 Hilbert 空間），後の ch70 \S\ref{sec:70-4}（閉 Riemann 面 $\Sigma_g$ 上の平坦接続モジュライ空間の Kähler 幾何学的量子化），ch71 \S\ref{sec:71-5} 定理~\ref{thm:71-riemann-roch}（曲線の Riemann--Roch の定理），および第 6 部の $2$ 次元共形場理論・弦理論（複素構造のモジュライ空間）において直接用いられる．
+\end{remark}
+
+\subsection*{\S\ref{sec:29-8} の演習}
+
+\begin{exercise}\label{ex:29-s8-hopf}
+\textbf{Hopf 多様体}\index{Hopfたようたい@Hopf 多様体} $M=(\C^2\setminus\{0\})/\Z$（生成元 $z\mapsto 2z$ の作用による商）は，微分同相写像として $S^1\times S^3$ と同型なコンパクト複素多様体であることを確かめ，定理~\ref{thm:29-hodge-decomposition}(3) を用いて $M$ がいかなる Kähler 計量ももちえないことを証明せよ．
+\end{exercise}
+\begin{solution}
+$z\mapsto 2z$ は正則な固有不連続自由作用なので $M$ は複素 $2$ 次元の複素多様体である．極座標写像 $(r,\omega)\in\R_{>0}\times S^3\mapsto r\omega\in\C^2\setminus\{0\}$ のもとで作用は $(r,\omega)\mapsto (2r,\omega)$ ゆえ，$M\cong (\R_{>0}/2^\Z)\times S^3\cong S^1\times S^3$（コンパクト）．Künneth の定理（あるいは $H^1_{\mathrm{dR}}(S^1\times S^3)\cong H^1_{\mathrm{dR}}(S^1)\oplus H^1_{\mathrm{dR}}(S^3)\cong\R$）から第 $1$ Betti 数は $b_1(M)=1$（奇数）である．もし $M$ が Kähler 計量をもてば定理~\ref{thm:29-hodge-decomposition}(3) により $b_1(M)$ は偶数でなければならないため矛盾する．
+\end{solution}
