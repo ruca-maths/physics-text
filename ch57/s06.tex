@@ -33,3 +33,27 @@ H\psi=\sum_{n=0}^\infty\Bigl(n+\frac12\Bigr)\ip{h_n}\psi h_n,\qquad\Dom(H)=\Bigl
 \begin{proof}
 右辺で定義される $H$ は，正規直交基底 $\{h_n\}$（命題~\ref{prop:57-hermite-complete}）に関する実数列 $n+\frac12$ の対角作用素なので自己共役で，スペクトルはその数列の閉包 $\{n+\frac12\}$，各固有空間は $\C h_n$ である．$H_0\subset H$：$\psi\in\mathcal S$ について $\ip{h_n}{H_0\psi}=\ip{H_0h_n}\psi=(n+\frac12)\ip{h_n}\psi$（$H_0$ は $\mathcal S$ 上で対称，$h_n\in\mathcal S$，補題~\ref{lem:57-ladder}）．$H_0$ の閉包が $H$：$\spn\{h_n\}\subset\mathcal S$ 上で $H_0=H$ で，$\spn\{h_n\}$ は対角作用素 $H$ の芯（$\psi\in\Dom(H)$ の展開の部分和 $\psi_N$ について $\psi_N\to\psi$, $H\psi_N\to H\psi$）なので，$\overline{H_0}\supset\overline{H|_{\spn\{h_n\}}}=H$．また $H_0\subset H$ と $H$ が閉なので $\overline{H_0}\subset H$．よって $\overline{H_0}=H$ は自己共役で，$H_0$ は本質的に自己共役．単位の変換は $x\mapsto\sqrt{m\omega/\hbar}\,x$ のユニタリなスケール変換による．
 \end{proof}
+
+\begin{proposition}[von Neumann の射影と調和振動子の基底状態]\label{prop:57-projection-vacuum}
+Schrödinger 表現 $W_S$ に対する補題~\ref{lem:57-projection} の von Neumann の射影 $P_0^S$ は，調和振動子の基底状態 $h_0(x)=\pi^{-1/4}e^{-x^2/2}$ への直交射影に等しい：
+\[
+P_0^S=\ket{h_0}\bra{h_0}\qquad\text{すなわち}\quad P_0^S\psi=\ip{h_0}{\psi}h_0\quad(\psi\in L^2(\R)).
+\]
+また，すべての $z\in\R^2$ について $\ip{h_0}{W_S(z)h_0}=e^{-|z|^2/4}$ が成り立つ．
+\end{proposition}
+\begin{proof}
+$z=(a,b)\in\R^2$ に対し $(W_S(z)h_0)(x)=e^{-\ii ab/2}e^{\ii b(x+a)}h_0(x+a)=e^{\ii b(x+a/2)}\pi^{-1/4}e^{-(x+a)^2/2}$ であるから，
+\[
+\ip{h_0}{W_S(z)h_0}=\pi^{-1/2}\int_\R e^{-x^2/2-(x+a)^2/2+\ii b(x+a/2)}\,\dd x
+=\pi^{-1/2}e^{-a^2/4}\int_\R e^{-(x+a/2)^2+\ii b(x+a/2)}\,\dd x.
+\]
+$y=x+a/2$ と置換し Gauss 積分 $\int_\R e^{-y^2+\ii by}\,\dd y=\sqrt\pi\,e^{-b^2/4}$ を用いれば $\ip{h_0}{W_S(z)h_0}=e^{-(a^2+b^2)/4}=e^{-|z|^2/4}$ を得る．これを $\frac1{2\pi}e^{-|z|^2/4}\,\dd^2z$ で積分すると，弱積分の定義（補題~\ref{lem:57-projection}）より
+\[
+\ip{h_0}{P_0^Sh_0}=\frac1{2\pi}\int_{\R^2}e^{-|z|^2/2}\,\dd^2z=1=\norm{h_0}^2.
+\]
+$P_0^S$ は直交射影なので $\norm{P_0^Sh_0}^2=\ip{h_0}{P_0^Sh_0}=\norm{h_0}^2$，よって $\norm{(\mathbf 1-P_0^S)h_0}^2=0$ から $P_0^Sh_0=h_0$，すなわち $h_0\in\operatorname{Ran}P_0^S$ である．Schrödinger 表現は既約（命題~\ref{prop:57-irreducible}）なので定理~\ref{thm:57-stone-von-neumann} の証明 (i) より $\dim\operatorname{Ran}P_0^S=1$ であり，$\operatorname{Ran}P_0^S=\C h_0$ となる．したがって $P_0^S$ は $\C h_0$ への直交射影 $\ket{h_0}\bra{h_0}$ である．
+\end{proof}
+
+\begin{remark}[Stone--von Neumann の定理と真空の正体]\label{rem:57-vacuum-identity}
+これにより \S\ref{sec:57-3} の定理~\ref{thm:57-stone-von-neumann} の証明で抽象的に選ばれた単位ベクトル $\Omega_S\in\operatorname{Ran}P_0^S$ の正体は（位相因子を除いて）調和振動子の基底状態（真空）$h_0$ であることがわかる．さらに，その表現を張り直すベクトル族 $W_S(z)h_0$ は次節で扱うコヒーレント状態（命題~\ref{prop:57-coherent-dynamics}）にほかならない．
+\end{remark}
