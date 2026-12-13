@@ -1,42 +1,95 @@
 \section{Peierls 括弧と遅延・先進 Green 作用素}\label{sec:38-5}
 
-本節では，大域的双曲な Lorentz 多様体 $(M,g)$ 上の Klein--Gordon 作用素 $P\defeq-\Box_g+m^2$ を考え，次の性質をもつ\textbf{遅延・先進 Green 作用素} $G^\pm\colon C^\infty_c(M)\to C^\infty(M)$ の存在を仮定する（大域的双曲時空での存在と一意性は ch43 で証明する）：
+本節では，Minkowski 時空 $(\R^n,\eta)$ 上の Klein--Gordon 作用素
 \[
-PG^\pm f=f,\qquad G^\pm Pf=f,\qquad\operatorname{supp}G^\pm f\subset J^\pm(\operatorname{supp}f)\qquad(f\in C^\infty_c(M)),
+P\defeq-\Box_\eta+m^2=\partial_t^2-\Delta_{\mathbf x}+m^2\qquad(m\ge 0)
 \]
-ここで $J^+(K)$（$J^-(K)$）は $K$ の因果的未来（過去）である（ch41）．$G\defeq G^+-G^-$ を\textbf{因果伝播関数}（Pauli--Jordan 作用素）という．
+に対して，遅延・先進 Green 作用素を自己完結に構成し，共変相空間の前シンプレクティック形式と Peierls 括弧の一致を証明する（一般の曲がった大域的双曲時空上の構成は ch41・ch43 で扱う）．
+
+Minkowski 時空 $\R^n$ の部分集合 $K\subset\R^n$ に対し，$K$ の\textbf{因果的未来}・\textbf{因果的過去}をそれぞれ
+\[
+J^\pm(K)\defeq\bigl\{(t,\mathbf x)\in\R^n:\exists (s,\mathbf y)\in K,\ \pm(t-s)\ge|\mathbf x-\mathbf y|\bigr\}
+\]
+と定める．$K_1,K_2\subset\R^n$ がコンパクトならば，$K_1,K_2\subset[-T,T]\times B_R(0)$ となる $T,R>0$ がとれ，$(t,\mathbf x)\in J^+(K_1)\cap J^-(K_2)$ は $-T\le t\le T$ かつ $|\mathbf x|\le R+2T$ を満たす閉集合に属するので，$J^+(K_1)\cap J^-(K_2)$ はコンパクトである．また $K$ がコンパクトならば，$J^+(K)\cup J^-(K)$ に台をもつ任意の関数は空間的にコンパクトな台をもつ．
+
+\begin{proposition}[Minkowski 時空上の遅延・先進 Green 作用素]\label{prop:38-mink-green}
+$P=\partial_t^2-\Delta_{\mathbf x}+m^2$ に対し，次の性質を満たす線形写像 $G^\pm\colon C^\infty_c(\R^n)\to C^\infty(\R^n)$（\textbf{遅延・先進 Green 作用素}）が一意に存在する：
+\[
+PG^\pm f=f,\qquad G^\pm Pf=f,\qquad\supp(G^\pm f)\subset J^\pm(\supp f)\qquad(f\in C^\infty_c(\R^n)).
+\]
+\end{proposition}
+\begin{proof}
+空間変数 $\mathbf x\in\R^{n-1}$ に関する Fourier 変換（ch13）$\hat f(t,\mathbf k)\defeq\int_{\R^{n-1}}f(t,\mathbf x)\,\ee^{-\ii\mathbf k\cdot\mathbf x}\,\dd^{n-1}x$ をとり，$\omega(\mathbf k)\defeq\sqrt{|\mathbf k|^2+m^2}$ とおく（$m=0,\mathbf k=0$ では $\frac{\sin(\omega\tau)}{\omega}\defeq\tau$ と連続に拡張する）．Duhamel の公式により
+\[
+\widehat{(G^+f)}(t,\mathbf k)\defeq\int_{-\infty}^t\frac{\sin(\omega(\mathbf k)(t-s))}{\omega(\mathbf k)}\,\hat f(s,\mathbf k)\,\dd s,\qquad
+\widehat{(G^-f)}(t,\mathbf k)\defeq\int_t^{\infty}\frac{\sin(\omega(\mathbf k)(s-t))}{\omega(\mathbf k)}\,\hat f(s,\mathbf k)\,\dd s
+\]
+と定め，空間逆 Fourier 変換で $G^\pm f$ を定義する．$f\in C^\infty_c(\R^n)$ より $\hat f(s,\mathbf k)$ は $s$ についてコンパクト台をもち，$\mathbf k$ について $s$ に一様に急減少（Schwartz クラス $\mathcal S(\R^{n-1})$）である．$|\sin(\omega\tau)/\omega|\le|\tau|$ と $|\cos(\omega\tau)|\le 1$ により $\widehat{G^\pm f}(t,\mathbf k)$ およびその任意階 $t$-微分も $\mathbf k$ について急減少なので $G^\pm f\in C^\infty(\R^n)$ である．積分記号下で微分すると $\partial_t\widehat{G^+f}=\int_{-\infty}^t\cos(\omega(t-s))\hat f(s,\mathbf k)\,\dd s$，さらに微分して
+\[
+\bigl(\partial_t^2+\omega(\mathbf k)^2\bigr)\widehat{G^+f}(t,\mathbf k)=\hat f(t,\mathbf k),
+\]
+すなわち $PG^+f=f$ を得る．同様に $PG^-f=f$ である．また $s$ について 2 回部分積分する（$|s|\gg 1$ で $\hat f=0$）と $G^\pm Pf=f$ が従う．
+
+次に台の条件（有限伝播速度）を示す．$u\in C^\infty(\R^n)$ が閉円錐台 $C\defeq\{(t,\mathbf x):t_0\le t\le t_1,\ |\mathbf x-\mathbf x_0|\le R-(t-t_0)\}$（$R>t_1-t_0\ge 0$）上で $Pu=0$ かつ $t=t_0$ で $u=\partial_t u=0$ を満たすとする．各時刻の球 $B(t)\defeq\{\mathbf x:|\mathbf x-\mathbf x_0|\le R-(t-t_0)\}$ 上の局所エネルギー $E(t)\defeq\frac12\int_{B(t)}((\partial_t u)^2+|\nabla u|^2+m^2u^2)\,\dd^{n-1}x$ を微分すると，半径の減少速度 $-1$ と発散定理（ch18）から
+\[
+\frac{\dd E}{\dd t}=\int_{B(t)}\partial_t u\,(Pu)\,\dd^{n-1}x+\int_{\partial B(t)}\Bigl(\partial_t u\,\frac{\partial u}{\partial r}-\frac12\bigl((\partial_t u)^2+|\nabla u|^2+m^2u^2\bigr)\Bigr)\dd S\le 0
+\]
+（$|\partial_t u\,\partial_r u|\le\frac12((\partial_t u)^2+|\nabla u|^2)$ と $Pu=0$）．よって $0\le E(t)\le E(t_0)=0$ となり，$C$ 上で $u\equiv 0$ である．いま $(t_1,\mathbf x_0)\notin J^+(\supp f)$ とすると，$\supp f$ のコンパクト性より $\delta>0$ を十分小さくとれば，十分小さい $t_0<\min\{s:(s,\mathbf y)\in\supp f\}$ に対して $C$（$R=t_1-t_0+\delta$）は $\supp f$ と交わらない．$u=G^+f$ は $C$ 上で $Pu=f=0$ であり，定義より $t\le t_0$ で $u=\partial_t u=0$ なので，上のエネルギー不等式から $G^+f(t_1,\mathbf x_0)=0$．ゆえに $\supp(G^+f)\subset J^+(\supp f)$．時間反転 $t\mapsto -t$ により $\supp(G^-f)\subset J^-(\supp f)$ も従う．
+
+一意性：同じ性質をもつ $\tilde G^+$ があれば $v\defeq G^+f-\tilde G^+f$ は $Pv=0$ かつ $\supp v\subset J^+(\supp f)$ なので，$t\le t_0$ で $v=\partial_t v=0$．任意の $(t_1,\mathbf x_0)$ に対し十分大きい $R$ でエネルギー不等式を適用すれば $v\equiv 0$．$G^-$ も同様である．
+\end{proof}
+
+$G\defeq G^+-G^-\colon C^\infty_c(\R^n)\to C^\infty(\R^n)$ を\textbf{因果伝播関数}（causal propagator，Pauli--Jordan 作用素）という．
+
+\begin{example}[$1+1$ 次元波動方程式の明示公式]\label{ex:38-1d-green}
+$n=2$，$m=0$（$P=\partial_t^2-\partial_x^2$）のとき，遅延・先進 Green 作用素は d'Alembert の公式により
+\[
+(G^+f)(t,x)=\frac12\int_{-\infty}^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\,\dd y\,\dd s,\qquad
+(G^-f)(t,x)=\frac12\int_t^{\infty}\int_{x-(s-t)}^{x+(s-t)}f(s,y)\,\dd y\,\dd s
+\]
+と明示的に与えられる．直接微分すれば $(\partial_t^2-\partial_x^2)(G^\pm f)=f$ および $\supp(G^\pm f)\subset J^\pm(\supp f)$ が直ちに確かめられる．
+\end{example}
 
 \begin{lemma}\label{lem:38-green-adjoint}
-$\int(G^\pm f)h\,\dd\mathrm{vol}=\int f(G^\mp h)\,\dd\mathrm{vol}$（$f,h\in C^\infty_c$）．したがって $G$ は反対称：$\int(Gf)h=-\int f(Gh)$．
+任意の $f,h\in C^\infty_c(\R^n)$ について $\int_{\R^n}(G^\pm f)h\,\dd^nx=\int_{\R^n}f(G^\mp h)\,\dd^nx$ が成り立つ．したがって因果伝播関数 $G=G^+-G^-$ は反対称：$\int_{\R^n}(Gf)h\,\dd^nx=-\int_{\R^n}f(Gh)\,\dd^nx$．
 \end{lemma}
 \begin{proof}
-$P$ は形式的に自己共役（$\int(Pu)v=\int u(Pv)$，$\operatorname{supp}u\cap\operatorname{supp}v$ がコンパクト）．$\operatorname{supp}G^+f\cap\operatorname{supp}G^-h\subset J^+(\operatorname{supp}f)\cap J^-(\operatorname{supp}h)$ はコンパクト（大域的双曲性）なので，部分積分が正当化され
+$P=\partial_t^2-\Delta_{\mathbf x}+m^2$ は形式的に自己共役である（$\supp u\cap\supp v$ がコンパクトなら部分積分により $\int(Pu)v\,\dd^nx=\int u(Pv)\,\dd^nx$）．命題~\ref{prop:38-mink-green} より $\supp(G^+f)\cap\supp(G^-h)\subset J^+(\supp f)\cap J^-(\supp h)$ はコンパクトなので部分積分が正当化され，
 \[
-\int(G^+f)h=\int(G^+f)(PG^-h)=\int(PG^+f)(G^-h)=\int f(G^-h).\qedhere
+\int_{\R^n}(G^+f)h\,\dd^nx=\int_{\R^n}(G^+f)(PG^-h)\,\dd^nx=\int_{\R^n}(PG^+f)(G^-h)\,\dd^nx=\int_{\R^n}f(G^-h)\,\dd^nx.\qedhere
 \]
 \end{proof}
 
 \begin{theorem}[Peierls 括弧と共変相空間]\label{thm:38-peierls}
-$f\in C^\infty_c(M)$ について $Gf$ は $PGf=0$ を満たす空間的コンパクトな台の解であり，解空間上の線形汎関数 $F_f(\phi)\defeq\int f\phi\,\dd\mathrm{vol}$ について
+Minkowski 時空 $(\R^n,\eta)$ 上の Klein--Gordon 場について，$f\in C^\infty_c(\R^n)$ に対し $Gf$ は $PGf=0$ を満たす空間的コンパクトな台の解であり，解空間上の線形汎関数 $F_f(\phi)\defeq\int_{\R^n}f\phi\,\dd^nx$ について
 \[
-\Omega_\Sigma(Gf,\phi)=F_f(\phi)\qquad(\phi\text{ は空間的コンパクトな台の解})
+\Omega_{\Sigma_t}(Gf,\phi)=F_f(\phi)\qquad(\phi\text{ は空間的コンパクトな台の解})
 \]
-が成り立つ（$\Omega_\Sigma$ の符号を例~\ref{ex:38-kg-symplectic} の規約にとる）．特に $Gf$ は $F_f$ の「Hamilton ベクトル場」であり，\textbf{Peierls 括弧}
+がすべての $t\in\R$ で成り立つ（$\Omega_{\Sigma_t}$ は例~\ref{ex:38-kg-symplectic} の規約）．特に $Gf$ は $F_f$ の「Hamilton ベクトル場」であり，\textbf{Peierls 括弧}
 \[
-\{F_f,F_h\}\defeq\Omega_\Sigma(Gf,Gh)=\int f\,(Gh)\,\dd\mathrm{vol}
+\{F_f,F_h\}\defeq\Omega_{\Sigma_t}(Gf,Gh)=\int_{\R^n}f\,(Gh)\,\dd^nx
 \]
-は $\Sigma$ によらない．
+は時刻 $t$（超平面 $\Sigma_t$）の取り方によらない．
 \end{theorem}
 \begin{proof}
-$PGf=f-f=0$．台は $J^+(\operatorname{supp}f)\cup J^-(\operatorname{supp}f)$ に含まれ，Cauchy 曲面との共通部分はコンパクト（ch41）．
-$\Sigma$ を $\operatorname{supp}f$ の未来に（$\operatorname{supp}f\subset I^-(\Sigma)$ となるように）とる（Cauchy 曲面の独立性，定理~\ref{thm:38-symplectic-conservation}）．$\Sigma$ の上では $G^-f=0$ なので $Gf=G^+f$．$\Sigma$ と，$\operatorname{supp}f$ の過去にある Cauchy 曲面 $\Sigma_-$ の間の領域 $R$ に，$u\defeq G^+f$ と $\phi$ について Green の公式
+$PGf=PG^+f-PG^-f=f-f=0$．$\supp(Gf)\subset J^+(\supp f)\cup J^-(\supp f)$ は空間的にコンパクトである．
+$\supp f$ はコンパクトなので，$t_->\max\emptyset$ とならないように $t_-<\min\{s:(s,\mathbf y)\in\supp f\}$ および $t_+>\max\{s:(s,\mathbf y)\in\supp f\}$ をとる．定理~\ref{thm:38-symplectic-conservation}(2) により $\Omega_{\Sigma_t}(Gf,\phi)$ は $t$ によらないので $t=t_+$ で評価すればよい．$t\ge t_+$ の領域では $G^-f=0$ なので，$\Sigma_{t_+}$ 上で $Gf=G^+f$ および $\partial_t(Gf)=\partial_t(G^+f)$ である．
+
+スラブ領域 $R\defeq[t_-,t_+]\times\R^{n-1}$ 上で $u\defeq G^+f$ と $\phi$ に Green の恒等式
 \[
-\int_R\bigl((Pu)\phi-u(P\phi)\bigr)\dd\mathrm{vol}=\int_{\partial R}(\text{境界項})
+(Pu)\phi-u(P\phi)=\partial_t(\phi\dot u-u\dot\phi)-\dvg_{\mathbf x}(\phi\nabla u-u\nabla\phi)
 \]
-を適用する．$\Sigma_-$ 上では $u=G^+f=0$（台の条件），$(Pu)\phi-u(P\phi)=-\operatorname{div}(\phi\nabla u-u\nabla\phi)$ と，未来向き単位法線 $n$（$g(n,n)=-1$）についての規約 $\iota_X\dd\mathrm{vol}|_\Sigma=-g(n,X)\dd\mathrm{vol}_\Sigma$ から，$\Sigma$ 上での境界項は $+\int_\Sigma(\phi\nabla_nu-u\nabla_n\phi)\dd\mathrm{vol}_\Sigma$ で，これは $\varpi(u,\phi)$ の積分 $\Omega_\Sigma(u,\phi)$ に等しい．左辺は $Pu=f$, $P\phi=0$ から $\int f\phi$．
-Peierls 括弧の公式は $\phi=Gh$ とおけばよい．$\Sigma$ によらないことは定理~\ref{thm:38-symplectic-conservation}．
+を積分する．$u$ と $\phi$ の台は $R$ 内でコンパクトなので空間発散の積分は $0$ であり，また $t\le t_-$ で $u=\dot u=0$ なので $\Sigma_{t_-}$ 上の境界項も $0$ である．左辺は $Pu=f$, $P\phi=0$ より $\int_R f\phi\,\dd^nx=\int_{\R^n}f\phi\,\dd^nx=F_f(\phi)$ に等しく，右辺は $\int_{\Sigma_{t_+}}(\phi\dot u-u\dot\phi)\,\dd^{n-1}x=\Omega_{\Sigma_{t_+}}(G^+f,\phi)=\Omega_{\Sigma_{t_+}}(Gf,\phi)$ である．これで $\Omega_{\Sigma_t}(Gf,\phi)=F_f(\phi)$ が示された．Peierls 括弧の公式は $\phi=Gh$ を代入すれば得られる．
 \end{proof}
 
-\begin{remark}[Peierls の方法]
-Peierls（1952）は，作用 $S$ に $\epsilon F$ を加えたときの解の遅延・先進の変化 $D^\pm_FH$ の差として，観測量 $F,H$ の括弧 $\{F,H\}=D^+_FH-D^-_FH$ を定義した．これは時間の選び方によらない共変な括弧で，正準な場合は Poisson 括弧と一致する．非線形の場合や Green 作用素の解析的な正当化（波面集合による）は ch43, ch82 で扱う．定理~\ref{thm:38-peierls} はその線形の場合である．
+\begin{remark}[大域的双曲時空への拡張と Peierls の方法]
+Peierls（1952）は，作用 $S$ に $\varepsilon F$ を加えたときの解の遅延・先進の変化 $D^\pm_FH$ の差として，観測量 $F,H$ の括弧 $\{F,H\}=D^+_FH-D^-_FH$ を定義した．これは時間の選び方によらない共変な括弧で，正準な場合は Poisson 括弧と一致する．定理~\ref{thm:38-peierls} の構成は，一般の曲がった大域的双曲 Lorentz 多様体 $(M,g)$（Cauchy 超曲面 $\Sigma$，因果的未来・過去 $J^\pm$，時間的過去 $I^-(\Sigma)$：ch41）上の正規双曲型作用素へそのまま拡張される（遅延・先進 Green 作用素の存在・一意性と共変相空間は ch43 \S\ref{sec:43-7} で証明し，非線形相互作用と波面集合による解析的正当化は摂動論的代数的場の量子論 ch82 で扱う）．
+\end{remark}
+
+\begin{remark}[正準量子化と Weyl CCR 代数への橋渡し]
+因果伝播関数 $G=G^+-G^-$ は商空間 $\mathcal V\defeq C^\infty_c(\R^n)/PC^\infty_c(\R^n)$（空間的にコンパクトな解空間と $G$ を通じて同型）上に非退化なシンプレクティック形式
+\[
+\sigma([f],[h])\defeq\int_{\R^n}f\,(Gh)\,\dd^nx=\{F_f,F_h\}
+\]
+を誘導する．場の正準量子化では，この Peierls 括弧が共変な正準交換関係（CCR）$[\hat\phi(f),\hat\phi(h)]=\ii\hbar\,\sigma([f],[h])$ へと昇華される．すなわち，シンプレクティック空間 $(\mathcal V,\sigma)$ こそが第 4 部以降（ch57, ch62 および ch76, ch81）で自由ボース場の Weyl CCR 代数を構成する際の直接の入力データになる．
 \end{remark}

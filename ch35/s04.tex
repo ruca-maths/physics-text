@@ -1,32 +1,72 @@
-\section{Lagrange 形式との同値性}\label{sec:35-4}
+\section{Lagrange 形式との幾何学的同値性と特異 Lagrangian の拘束理論}\label{sec:35-4}
+
+第 33 章 \S\ref{sec:33-3}（定理~\ref{thm:33-hamilton-equivalence}）では，超正則な Lagrangian について Euler--Lagrange 方程式と Hamilton の正準方程式の同値性を局所座標で証明した．本節ではまず，余接束の標準シンプレクティック形式の引き戻しを用いてこの同値性を座標によらない大域的・幾何学的な形に定式化し，次いで Noether の第二定理（ch33 \S\ref{sec:33-7}）が必然的に生み出す\emph{特異（縮退）Lagrangian} に対する Dirac--Bergmann の拘束理論を導入する．
+
+\subsection{超正則 Lagrangian の幾何学的同値性}
 
 $L\colon TQ\to\R$ を自励的な Lagrangian とし，$\mathbb FL\colon TQ\to T^*Q$ をファイバー微分（ch33 定義~\ref{def:33-fiber-derivative}）とする．
 
 \begin{definition}[Lagrange 形式]
 \index{らぐらんじゅいちけいしき@Lagrange 1 形式}\index{らぐらんじゅにけいしき@Lagrange 2 形式}%
-$\theta_L\defeq\mathbb FL^*\alpha$, $\omega_L\defeq-\dd\theta_L=\mathbb FL^*\omega$ を \textbf{Lagrange 1 形式}，\textbf{Lagrange 2 形式}という．座標で $\theta_L=\frac{\partial L}{\partial\dot q^i}\dd q^i$．エネルギーを $E_L(v)\defeq\mathbb FL(v)(v)-L(v)$ とする．
+$\theta_L\defeq\mathbb FL^*\alpha$, $\omega_L\defeq-\dd\theta_L=\mathbb FL^*\omega$ を \textbf{Lagrange 1 形式}，\textbf{Lagrange 2 形式}という．局所座標で $\theta_L=\sum_{i=1}^n\frac{\partial L}{\partial\dot q^i}\dd q^i$ である．エネルギー関数を $E_L(v)\defeq\mathbb FL(v)(v)-L(v)$ とする．
 \end{definition}
 
 \begin{lemma}\label{lem:35-omega-L}
 $\omega_L$ が非退化であることと $L$ が正則（ファイバー Hessian が正則）であることは同値である．
 \end{lemma}
 \begin{proof}
-座標で $\omega_L=\dd q^i\wedge\dd\bigl(\frac{\partial L}{\partial\dot q^i}\bigr)=\frac{\partial^2L}{\partial q^j\partial\dot q^i}\dd q^i\wedge\dd q^j+\frac{\partial^2L}{\partial\dot q^j\partial\dot q^i}\dd q^i\wedge\dd\dot q^j$．基底 $(\dd q,\dd\dot q)$ についての行列は $\begin{psmallmatrix}A&W\\-W&0\end{psmallmatrix}$（$W=\partial^2L/\partial\dot q\partial\dot q$）の形で，行列式は $(\det W)^2$．
+局所座標で
+\[
+\omega_L=\sum_{i=1}^n\dd q^i\wedge\dd\Bigl(\frac{\partial L}{\partial\dot q^i}\Bigr)=\sum_{i,j=1}^n\frac{\partial^2 L}{\partial q^j\partial\dot q^i}\dd q^i\wedge\dd q^j+\sum_{i,j=1}^n\frac{\partial^2 L}{\partial\dot q^j\partial\dot q^i}\dd q^i\wedge\dd\dot q^j .
+\]
+接空間の基底 $(\partial_{q^1},\dots,\partial_{q^n},\partial_{\dot q^1},\dots,\partial_{\dot q^n})$ に関する 2 形式 $\omega_L$ の表現行列は $\begin{psmallmatrix}A&W\\-W&0\end{psmallmatrix}$（$W_{ij}=\partial^2 L/\partial\dot q^i\partial\dot q^j$ は対称，$A$ は反対称）の形であり，行列式は $(\det W)^2$ である．よって非退化性は $\det W\ne 0$ と同値である．
 \end{proof}
 
 \begin{theorem}[Lagrange 形式と Hamilton 形式の同値性]\label{thm:35-lagrange-hamilton}
 $L$ を超正則とし，$H\defeq E_L\circ\mathbb FL^{-1}$ とする．
 \begin{enumerate}
 \item $\mathbb FL\colon(TQ,\omega_L)\to(T^*Q,\omega)$ はシンプレクティック同相であり，$\iota_{X_E}\omega_L=\dd E_L$ で定まるベクトル場 $X_E$ は $\mathbb FL_*X_E=X_H$ を満たす．
-\item $X_E$ は\textbf{2 階のベクトル場}である：$\dd\tau(X_E(v))=v$（$\tau\colon TQ\to Q$）．したがって $X_E$ の積分曲線は $t\mapsto(\gamma(t),\dot\gamma(t))$ の形である．
+\item $X_E$ は\textbf{2 階のベクトル場}である：$\dd\tau(X_E(v))=v$（$\tau\colon TQ\to Q$ は射影）．したがって $X_E$ の積分曲線は $t\mapsto(\gamma(t),\dot\gamma(t))$ の形である．
 \item $\gamma$ が Euler--Lagrange 方程式の解であることと，$(\gamma,\dot\gamma)$ が $X_E$ の積分曲線であること，$\mathbb FL(\gamma,\dot\gamma)$ が $X_H$ の積分曲線であることは同値である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) $\omega_L=\mathbb FL^*\omega$ で $\mathbb FL$ は微分同相．$E_L=H\circ\mathbb FL$ なので命題~\ref{prop:35-symplecto-bracket} の後半の議論から $\mathbb FL_*X_E=X_H$．
-(2), (3) $\mathbb FL$ による座標 $(q,p)$ で $X_H$ の積分曲線は正準方程式を満たし，その第 1 式 $\dot q=\partial H/\partial p$ は $\mathbb FL^{-1}(q,p)=(q,\dot q)$ を意味する（ch33 定理~\ref{thm:33-hamilton-equivalence} の証明）．すなわち $X_E$ の積分曲線 $(q(t),v(t))$ について $v=\dot q$（2 階性）．正準方程式と Euler--Lagrange 方程式の同値性は ch33 定理~\ref{thm:33-hamilton-equivalence}．
+(1) $\omega_L=\mathbb FL^*\omega$ で $\mathbb FL$ は微分同相である．$E_L=H\circ\mathbb FL$ なので命題~\ref{prop:35-symplecto-bracket} の後半の議論から $\mathbb FL_*X_E=X_H$ を得る．
+(2), (3) $\mathbb FL$ による座標 $(q,p)$ で $X_H$ の積分曲線は正準方程式を満たし，その第 1 式 $\dot q^i=\partial H/\partial p_i$ は $\mathbb FL^{-1}(q,p)=(q,\dot q)$ を意味する（ch33 定理~\ref{thm:33-hamilton-equivalence} の証明）．すなわち $X_E$ の積分曲線 $(q(t),v(t))$ について $v=\dot q$（2 階性）が成り立つ．正準方程式と Euler--Lagrange 方程式の同値性は ch33 定理~\ref{thm:33-hamilton-equivalence} による．
 \end{proof}
 
-\begin{remark}[退化した Lagrangian と拘束系]
-$L$ が正則でないとき，$\mathbb FL$ の像 $P\defeq\mathbb FL(TQ)$ は一般に $T^*Q$ の部分多様体（\textbf{一次拘束面}）となり，Hamilton 形式は $P$ 上の前シンプレクティック形式 $\omega|_P$ を用いて定式化される．$\iota_X\omega|_P=\dd H|_P$ が解をもつための整合性の条件から二次拘束が生じる（\textbf{Dirac--Bergmann の拘束アルゴリズム}，Gotay--Nester--Hinds による幾何学的定式化，\RLabel{引用}\cite{C03}）．ゲージ理論の正準形式（ch38）や相対論的粒子（ch33 例~\ref{ex:33-reparametrization}）がその例である．
-\end{remark}
+\subsection{特異 Lagrangian と Dirac--Bergmann の拘束理論}\label{sec:35-4-dirac}
+
+局所ゲージ対称性をもつ系（ch33 \S\ref{sec:33-7}）ではファイバー Hessian が退化するため，$L$ は正則でなく，$\omega_L$ は退化を許す閉 2 形式（\textbf{前シンプレクティック形式}）となる．このとき $\mathbb FL(TQ)$ は一般に $T^*Q$ の真の部分多様体 $M_1\subset T^*Q$（\textbf{1 次拘束曲面}）をなす．
+
+\begin{definition}[1 次・2 次拘束と第 1 種・第 2 種拘束]\label{def:35-dirac-constraints}
+\index{ぜんしんぷれくてぃっくけいしき@前シンプレクティック形式}\index{いちじこうそく@1 次拘束}\index{だいいっしゅこうそく@第 1 種拘束}\index{だいにしゅこうそく@第 2 種拘束}\index{でぃらっくかっこ@Dirac 括弧}%
+$(T^*Q,\omega)$ 内の部分多様体 $M_1=\mathbb FL(TQ)$ が独立な滑らかな関数 $\phi_1,\dots,\phi_m\in C^\infty(T^*Q)$ の共通零点集合 $\{\phi_a=0\}$（\textbf{1 次拘束}）として局所的に表されるとする．$M_1$ 上で定義される正準 Hamiltonian $H_c$ を $T^*Q$ へ滑らかに延長し，未定乗数 $u^a$ を用いて\textbf{全 Hamiltonian} $H_T\defeq H_c+\sum_{a=1}^m u^a\phi_a$ を定める．拘束曲面上で成り立つ等式を\textbf{弱等号} $\approx$ と書く．
+\begin{enumerate}
+\item 運動が $M_1$ にとどまるための整合性条件 $\{\phi_a,H_T\}\approx 0$ から新たに現れる独立な関係式（存在すれば）を\textbf{2 次拘束}といい，すべての拘束の整合性条件が満たされるまで反復して得られる最終拘束曲面 $M_{\mathrm{fin}}=\{\psi_1=\dots=\psi_K=0\}$ を得る手続きを \textbf{Dirac--Bergmann の拘束アルゴリズム}という（幾何学的には前シンプレクティック多様体 $(M_1,\omega|_{M_1})$ 上での $\iota_X\omega|_{M_1}=\dd H_c|_{M_1}$ の可解性反復である，\RLabel{引用}\cite{C03}）．
+\item 最終拘束 $\{\psi_I\}_{I=1}^K$ のうち，すべての拘束と弱く可換な関数 $\gamma$（$\{\gamma,\psi_I\}\approx 0$，$\forall I$）を\textbf{第 1 種拘束}という．第 1 種拘束でない独立な拘束の極大族 $\{\chi_\alpha\}_{\alpha=1}^{2r}$ を\textbf{第 2 種拘束}という．このとき反対称行列 $C_{\alpha\beta}\defeq\{\chi_\alpha,\chi_\beta\}$ は $M_{\mathrm{fin}}$ 上で正則である（したがって第 2 種拘束の個数は常に偶数 $2r$ である）．
+\item 第 2 種拘束 $\{\chi_\alpha\}_{\alpha=1}^{2r}$ に対し，$(C^{-1})^{\alpha\beta}$ を $C_{\alpha\beta}$ の逆行列として，\textbf{Dirac 括弧}を
+\[
+\{f,g\}_D\defeq\{f,g\}-\sum_{\alpha,\beta=1}^{2r}\{f,\chi_\alpha\}(C^{-1})^{\alpha\beta}\{\chi_\beta,g\}\qquad(f,g\in C^\infty(T^*Q))
+\]
+で定める．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Dirac 括弧の性質と第 1 種拘束の幾何学的意味]\label{prop:35-dirac-bracket}
+\begin{enumerate}
+\item 第 2 種拘束のみからなる拘束曲面 $S\defeq\{\chi_1=\dots=\chi_{2r}=0\}\subset T^*Q$ は $(T^*Q,\omega)$ のシンプレクティック部分多様体であり，Dirac 括弧 $\{\cdot,\cdot\}_D$ の $S$ への制限は誘導シンプレクティック形式 $\omega|_S$ の Poisson 括弧に一致する．特に $\{\cdot,\cdot\}_D$ は $S$ 上で Jacobi 恒等式と Leibniz 則を満たし，すべての $f$ について $\{f,\chi_\alpha\}_D=0$ である．
+\item 第 1 種拘束 $\{\gamma_a\}$ が張る空間の Hamilton ベクトル場 $X_{\gamma_a}$ は拘束曲面 $M_{\mathrm{fin}}$ に接し，かつ前シンプレクティック形式 $\omega|_{M_{\mathrm{fin}}}$ の核（退化方向）をなす．すなわち，第 1 種拘束はゲージ変換（物理的状態を変えない記述の冗長性）の無限小生成元であり，その軌道で割る操作が ch36 のシンプレクティック簡約（余等方的簡約）に対応する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 各点 $x\in S$ で $W\defeq\spn\{X_{\chi_1}(x),\dots,X_{\chi_{2r}}(x)\}$ とおくと，$\omega_x(X_{\chi_\alpha},X_{\chi_\beta})=C_{\alpha\beta}$ が正則なので $W$ はシンプレクティック部分空間であり，$T_x S=\bigcap_\alpha\ker\dd\chi_\alpha=W^\omega$ である（ch34 補題~\ref{lem:34-dimension} より $T_x(T^*Q)=T_x S\oplus W$ かつ $\omega|_{T_x S}$ は非退化）．任意の $f\in C^\infty(T^*Q)$ に対し $X_f$ を $T_x S\oplus W$ へ分解した $T_x S$ 成分は $X_f^{\parallel}=X_f-\sum_{\alpha,\beta}(C^{-1})^{\alpha\beta}\{f,\chi_\alpha\}X_{\chi_\beta}$ である（実際 $\dd\chi_\gamma(X_f^{\parallel})=\{\chi_\gamma,f\}-\sum_{\alpha,\beta}(C^{-1})^{\alpha\beta}\{f,\chi_\alpha\}C_{\beta\gamma}=-\{f,\chi_\gamma\}+\{f,\chi_\gamma\}=0$）．よって $\omega|_S(X_f^\parallel,X_g^\parallel)=\omega(X_f^\parallel,X_g)=\dd f(X_g^\parallel)=\{f,g\}_D$ となり，$\omega|_S$ の Poisson 括弧に一致する．したがって Jacobi 恒等式・Leibniz 則は定理~\ref{thm:35-poisson-lie} から直ちに従い，$\{f,\chi_\alpha\}_D=\{f,\chi_\alpha\}-\sum_\beta\{f,\chi_\beta\}\delta^\beta_\alpha=0$ である．
+(2) 任意の拘束 $\psi_I$ に対し $\dd\psi_I(X_{\gamma_a})=\{\psi_I,\gamma_a\}\approx 0$ なので $X_{\gamma_a}$ は $M_{\mathrm{fin}}$ に接する．また任意の $v\in T_x M_{\mathrm{fin}}$ に対し $\omega(X_{\gamma_a},v)=\dd\gamma_a(v)=0$（$\gamma_a|_{M_{\mathrm{fin}}}=0$）なので $X_{\gamma_a}\in\ker(\omega|_{M_{\mathrm{fin}}})$ である．
+\end{proof}
+
+\begin{example}[特異 Lagrangian の 2 つの典型例]\label{ex:35-dirac-examples}
+\begin{enumerate}
+\item \emph{第 1 種拘束（相対論的粒子，ch33 例~\ref{ex:33-reparametrization}）}：$L=-mc\sqrt{-\eta_{\mu\nu}\dot x^\mu\dot x^\nu}$ では正準運動量 $p_\mu=\frac{mc\,\eta_{\mu\nu}\dot x^\nu}{\sqrt{-\eta(\dot x,\dot x)}}$ が 1 次拘束 $\phi\defeq\eta^{\mu\nu}p_\mu p_\nu+m^2c^2=0$（質量殻条件）を満たし，$H_c\equiv 0$ である．拘束は 1 個なので $\{\phi,\phi\}=0$ であり第 1 種拘束，対応するゲージ変換は世界線の径数付け替えである．
+\item \emph{第 2 種拘束}：$Q=\R^2$ 上で $L(q^1,q^2,\dot q^1,\dot q^2)=\frac12(\dot q^1)^2-q^2\dot q^1-V(q^1,q^2)$ とすると $p_1=\dot q^1-q^2$, $p_2=0$ より 1 次拘束 $\chi_1\defeq p_2=0$，正準 Hamiltonian $H_c=\frac12(p_1+q^2)^2+V(q^1,q^2)$ である．整合性条件 $\{\chi_1,H_c\}=-\partial_{q^2}H_c=-(p_1+q^2)-\partial_{q^2}V\approx 0$ が 2 次拘束 $\chi_2=0$ を与える．$1+\partial_{q^2}^2 V\ne 0$ の領域では $\{\chi_1,\chi_2\}=1+\partial_{q^2}^2 V\ne 0$ なので $(\chi_1,\chi_2)$ は第 2 種拘束をなし，変数 $(q^2,p_2)$ が完全に消去される．
+\end{enumerate}
+\end{example}

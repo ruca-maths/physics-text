@@ -2,25 +2,29 @@
 
 \begin{definition}[Lagrangian と作用]\label{def:33-action}
 \index{らぐらんじあん@Lagrangian}\index{じれいてき@自励的}\index{さようはんかんすう@作用汎関数}%
-\textbf{Lagrangian} とは滑らかな関数 $L\colon\R\times TQ\to\R$ をいう（$t$ によらないとき\textbf{自励的}）．$a<b$, $q_a,q_b\in Q$ について
+\textbf{Lagrangian} とは滑らかな関数 $L\colon\R\times TQ\to\R$ をいう（$t$ によらないとき\textbf{自励的}といい，$L\colon TQ\to\R$ と書く）．速度に定義域制限がある系（相対論的粒子 $\{|\dot{\mathbf q}|<c\}$ や曲線の長さ $\{\dot q\ne 0\}$ など）では，$\R\times TQ$ の開部分集合 $U\subset\R\times TQ$ 上で定義された滑らかな関数 $L\colon U\to\R$ も同様に Lagrangian と呼ぶ．$a<b$, $q_a,q_b\in Q$ について
 \[
 \mathcal P\defeq\{\gamma\in C^2([a,b];Q)\st\gamma(a)=q_a,\ \gamma(b)=q_b\}
 \]
-とし，\textbf{作用汎関数}を $S[\gamma]\defeq\int_a^bL(t,\gamma(t),\dot\gamma(t))\,\dd t$ と定める．
+（開領域 $U$ 上の $L$ では $(t,\gamma(t),\dot\gamma(t))\in U$ を満たす $\gamma$ に制限する）とし，\textbf{作用汎関数}を
+\[
+S[\gamma]\defeq\int_a^b L\bigl(t,\dot\gamma(t)\bigr)\,\dd t
+\]
+と定める（ここで $\dot\gamma(t)\in T_{\gamma(t)}Q\subset TQ$ であり，局所座標では $L(t,\gamma(t),\dot\gamma(t))$ と書く）．
 \end{definition}
 
 \begin{definition}[変分と変分場]\label{def:33-variation}
 \index{へんぶん@（固有）変分}\index{へんぶんば@変分場}%
-$\gamma\in\mathcal P$ の\textbf{（固有）変分}とは，$C^2$ 写像 $\Gamma\colon(-\varepsilon,\varepsilon)\times[a,b]\to Q$ で $\Gamma(0,\cdot)=\gamma$，各 $s$ について $\Gamma(s,\cdot)\in\mathcal P$ となるものをいう．
+$\gamma\in\mathcal P$ の\textbf{（固有）変分}とは，ある $\varepsilon>0$ に対する $C^2$ 写像 $\Gamma\colon(-\varepsilon,\varepsilon)\times[a,b]\to Q$ で $\Gamma(0,\cdot)=\gamma$，各 $s\in(-\varepsilon,\varepsilon)$ について $\Gamma(s,\cdot)\in\mathcal P$ となるものをいう．
 \[
 \delta\gamma(t)\defeq\frac{\partial\Gamma}{\partial s}(0,t)\in T_{\gamma(t)}Q
 \]
-を\textbf{変分場}（物理の「仮想変位」$\delta q$）という．$\delta\gamma(a)=\delta\gamma(b)=0$ である．
+を\textbf{変分場}（物理の「仮想変位」$\delta q$）という．端点固定の条件から $\delta\gamma(a)=0$, $\delta\gamma(b)=0$ である．
 \end{definition}
 
 \begin{lemma}\label{lem:33-variation-exists}
-$\gamma\in\mathcal P$ に沿った $C^2$ ベクトル場 $V$ で $V(a)=V(b)=0$ となるものは，ある固有変分の変分場である．
+$\gamma\in\mathcal P$ に沿った $C^2$ ベクトル場 $V$ で $V(a)=0$, $V(b)=0$ となるものは，ある固有変分の変分場である．
 \end{lemma}
 \begin{proof}
-$Q$ に Riemann 計量を入れ（ch25 定理~\ref{thm:25-riemann-existence}），$\Gamma(s,t)\defeq\exp_{\gamma(t)}(sV(t))$ とおく．$\gamma([a,b])$ のコンパクト性と指数写像の定義域 $\mathcal E$ の開性（ch25 定理~\ref{thm:25-geodesic-existence}）から小さい $|s|$ で定義され，$\partial_s\Gamma(0,t)=V(t)$，端点では $V=0$ なので $\Gamma(s,a)=q_a$．
+$Q$ に Riemann 計量を入れ（ch25 定理~\ref{thm:25-riemann-existence}），$\Gamma(s,t)\defeq\exp_{\gamma(t)}(sV(t))$ とおく．$\gamma([a,b])$ のコンパクト性と指数写像の定義域 $\mathcal E$ の開性（ch25 定理~\ref{thm:25-geodesic-existence}）から十分小さい $\varepsilon>0$ について $(-\varepsilon,\varepsilon)\times[a,b]$ 上で定義され，$\partial_s\Gamma(0,t)=V(t)$ である．端点では $V(a)=0$, $V(b)=0$ なので $\Gamma(s,a)=q_a$ および $\Gamma(s,b)=q_b$ を満たす（$L$ の定義域が開集合 $U$ の場合も，$U$ の開性により $\varepsilon>0$ をさらに小さく選べば $(t,\partial_t\Gamma(s,t))\in U$ となる）．
 \end{proof}

@@ -1,40 +1,84 @@
-\section{ホロノミック拘束と d'Alembert の原理}\label{sec:33-5}
+\section{ホロノミック拘束・非ホロノミック拘束と d'Alembert の原理}\label{sec:33-5}
 
-$N$ 個の質点の配置空間 $\R^{3N}$ に，質量で重み付けた内積 $\langle\mathbf u,\mathbf w\rangle_m\defeq\sum_am_a\mathbf u_a\cdot\mathbf w_a$ を入れる．
+$N$ 個の質点の配置空間 $\R^{3N}$ に，質量で重み付けた内積（\textbf{質量計量}）
+\[
+\langle\mathbf u,\mathbf w\rangle_m\defeq\sum_{a=1}^N m_a\mathbf u_a\cdot\mathbf w_a\qquad(\mathbf u,\mathbf w\in\R^{3N})
+\]
+を入れる．このとき運動エネルギーは $T(\dot{\mathbf X})=\frac12\langle\dot{\mathbf X},\dot{\mathbf X}\rangle_m$ であり，部分多様体 $Q\subset\R^{3N}$ 上には $\langle\cdot,\cdot\rangle_m$ の制限によって自然な Riemann 計量 $g_m$ が誘導される．
+
+\begin{axiom}[d'Alembert の原理（理想拘束の公理）]\label{ax:33-dalembert}
+\LAxiom
+配置空間 $Q$（または $\R^{3N}$）上の運動において，速度に許される方向の線形部分空間 $\mathcal D_q\subset T_qQ$（拘束分布）を維持するために働く\textbf{理想拘束力} $\mathbf R(t)$ は，拘束と両立する任意の仮想変位 $w\in\mathcal D_{q(t)}$ に対して仕事をしない：$\langle\mathbf R(t),w\rangle=0$．
+\end{axiom}
+
+\subsection{ホロノミック拘束}
 
 \begin{definition}[理想的なホロノミック拘束]\label{def:33-constraint}
-\index{こうそくりょく@拘束力}\index{だらんべーるのげんり@d'Alembert の原理}%
-質量を $m_a>0$，$U$ を滑らかな関数とし，$Q\subset\R^{3N}$ を部分多様体とする．$Q$ 上の運動 $\mathbf X(t)\in Q$ が，ポテンシャル $U$ の力と\textbf{拘束力} $\mathbf R(t)$ のもとで
+\index{こうそくりょく@拘束力}\index{だらんべーるのげんり@d'Alembert の原理}\index{ほろのみっくこうそく@ホロノミック拘束}%
+質量を $m_a>0$，$U\colon\R^{3N}\to\R$ を滑らかな関数とし，$Q\subset\R^{3N}$ を部分多様体（配置のみへの拘束：\textbf{ホロノミック拘束}）とする．$Q$ 上の運動 $\mathbf X(t)\in Q$ が，ポテンシャル $U$ の力と\textbf{拘束力} $\mathbf R(t)$ のもとで
 \[
-m_a\ddot{\mathbf x}_a=-\nabla_aU+\mathbf R_a
+m_a\ddot{\mathbf x}_a=-\nabla_{\mathbf x_a}U+\mathbf R_a\qquad(a=1,\dots,N)
 \]
-を満たし，拘束力が仮想変位に対して仕事をしない：
+を満たし，公理~\ref{ax:33-dalembert}（d'Alembert の原理）
 \[
-\sum_a\mathbf R_a\cdot\mathbf w_a=0\qquad(\mathbf w\in T_{\mathbf X(t)}Q)
+\sum_{a=1}^N\mathbf R_a\cdot\mathbf w_a=0\qquad(\forall\mathbf w\in T_{\mathbf X(t)}Q)
 \]
-（\textbf{d'Alembert の原理}）とき，理想的な拘束のもとの運動という．
+を満たすとき，理想的なホロノミック拘束のもとの運動という．
 \end{definition}
 
 \begin{theorem}[拘束系の Lagrange 方程式]\label{thm:33-constraint}
-$Q$ 上の $C^2$ 曲線 $\mathbf X(t)$ について，次は同値である．
+$Q\subset\R^{3N}$ 上の $C^2$ 曲線 $\mathbf X(t)$ について，次は同値である．
 \begin{enumerate}
-\item ある拘束力 $\mathbf R$ について理想的な拘束のもとの運動である．
-\item $L|_{TQ}$（$L=\sum\frac12m_a|\dot{\mathbf x}_a|^2-U$ の制限）の Euler--Lagrange 方程式を満たす．
+\item ある拘束力 $\mathbf R$ について理想的なホロノミック拘束のもとの運動である．
+\item $L|_{TQ}$（$L(\mathbf X,\dot{\mathbf X})=\frac12\langle\dot{\mathbf X},\dot{\mathbf X}\rangle_m-U(\mathbf X)$ の制限）の Euler--Lagrange 方程式を満たす．
 \end{enumerate}
-このとき拘束力は $\mathbf R_a=m_a\ddot{\mathbf x}_a+\nabla_aU$（$a=1,\dots,N$）として一意に定まり，各時刻で $T_{\mathbf X}Q$ に（Euclid 内積で）直交する．
+このとき拘束力は $\mathbf R_a=m_a\ddot{\mathbf x}_a+\nabla_{\mathbf x_a}U$（$a=1,\dots,N$）として一意に定まり，各時刻で $T_{\mathbf X(t)}Q$ に（Euclid 内積で）直交する．特に外力がない場合（$U\equiv 0$），理想拘束下の運動は誘導 Riemann 計量 $g_m$ に関する $Q$ の測地線（命題~\ref{prop:33-geodesic}）である．
 \end{theorem}
 \begin{proof}
 $Q$ 内の固有変分 $\Gamma$ について，$\R^{3N}$ での第一変分公式（定理~\ref{thm:33-first-variation}）から
 \[
-\frac{\dd}{\dd s}\Big|_{s=0}S[\Gamma(s,\cdot)]=-\int_a^b\sum_a\bigl(m_a\ddot{\mathbf x}_a+\nabla_aU\bigr)\cdot\delta\mathbf x_a\,\dd t,
+\frac{\dd}{\dd s}\Big|_{s=0}S[\Gamma(s,\cdot)]=-\int_a^b\sum_{a=1}^N\bigl(m_a\ddot{\mathbf x}_a+\nabla_{\mathbf x_a}U\bigr)\cdot\delta\mathbf x_a\,\dd t,
 \]
-ここで $\delta\mathbf X(t)\in T_{\mathbf X(t)}Q$ は端点で $0$ の任意の場（補題~\ref{lem:33-variation-exists} を $Q$ に適用）．(2) は左辺が常に $0$ であることと同値で（定理~\ref{thm:33-euler-lagrange}），補題~\ref{lem:33-fundamental} を $T_{\mathbf X(t)}Q$ の局所的な基底の成分ごとに適用すると，これは $(m_a\ddot{\mathbf x}_a+\nabla_aU)_a$ が各時刻で $T_{\mathbf X}Q$ に直交すること，すなわち $\mathbf R_a\defeq m_a\ddot{\mathbf x}_a+\nabla_aU$ が d'Alembert の原理を満たすことと同値である．
+ここで $\delta\mathbf X(t)\in T_{\mathbf X(t)}Q$ は端点で $0$ の任意の場（補題~\ref{lem:33-variation-exists} を $Q$ に適用）である．(2) は左辺が常に $0$ であることと同値であり（定理~\ref{thm:33-euler-lagrange}），補題~\ref{lem:33-fundamental} を $T_{\mathbf X(t)}Q$ の局所的な基底の成分ごとに適用すると，これは $(m_a\ddot{\mathbf x}_a+\nabla_{\mathbf x_a}U)_{a=1}^N$ が各時刻で $T_{\mathbf X}Q$ に直交すること，すなわち $\mathbf R_a\defeq m_a\ddot{\mathbf x}_a+\nabla_{\mathbf x_a}U$ が d'Alembert の原理を満たすことと同値である．$U\equiv 0$ では $L|_{TQ}(v)=\frac12 g_m(v,v)$ なので，命題~\ref{prop:33-geodesic} より測地線である．
 \end{proof}
 
-\begin{example}[球面振り子]
-$Q=\{|\mathbf x|=\ell\}\subset\R^3$, $U=mgx^3$ で，極座標 $(\vartheta,\varphi)$ により $L=\frac12m\ell^2(\dot\vartheta^2+\sin^2\vartheta\,\dot\varphi^2)+mg\ell\cos\vartheta$（$x^3=-\ell\cos\vartheta$）．$\varphi$ が循環座標なので $p_\varphi=m\ell^2\sin^2\vartheta\,\dot\varphi$ が保存する（\S\ref{sec:33-6}）．拘束力は張力 $\mathbf R=-\lambda\mathbf x$ で，定理~\ref{thm:33-constraint} から $\lambda$ が運動から定まる．
+\begin{example}[球面振り子]\label{ex:33-spherical-pendulum}
+$Q=\{\mathbf x\in\R^3\st |\mathbf x|=\ell\}$，重力ポテンシャル $U(\mathbf x)=mg_{\mathrm{grav}}x^3$（$g_{\mathrm{grav}}>0$ は重力加速度）に対し，球面座標 $(\vartheta,\varphi)$（$x^3=-\ell\cos\vartheta$）を用いると $L=\frac12 m\ell^2(\dot\vartheta^2+\sin^2\vartheta\,\dot\varphi^2)+mg_{\mathrm{grav}}\ell\cos\vartheta$ となる．$L$ は角度 $\varphi$ を陽に含まない（このような座標を\textbf{循環座標}という；\S\ref{sec:33-6} 例~\ref{ex:33-noether-examples}(1)）ため，$\partial L/\partial\dot\varphi=p_\varphi=m\ell^2\sin^2\vartheta\,\dot\varphi$ が直ちに保存する．拘束力は張力 $\mathbf R=-\lambda\mathbf x$ であり，定理~\ref{thm:33-constraint} から $\lambda$ が運動より一意に定まる．
 \end{example}
 
-\begin{remark}[非ホロノミック拘束]
-速度に対する拘束 $\omega(\dot q)=0$（$\omega$ は積分可能でない 1 形式；例：転がる円板）では，d'Alembert の原理による運動方程式は，拘束を課した曲線の空間での作用の停留条件と一致しない（\textbf{非ホロノミック力学}と\textbf{vakonomic 力学}の違い，\RLabel{引用}\cite{C03}）．
+\subsection{非ホロノミック拘束と Frobenius の定理}\label{sec:33-5-nonholonomic}
+
+速度に線形な拘束（転がる円板・氷上のスケートなど）は，配位空間 $Q$ 上の一定階数の滑らかな分布（ch17 \S\ref{sec:17-8}）$\mathcal D\subset TQ$ によって $\dot q(t)\in\mathcal D_{q(t)}$ と表される．局所的には独立な 1 形式 $\omega^1,\dots,\omega^r\in\Omega^1(Q)$ により $\mathcal D=\bigcap_{\alpha=1}^r\ker\omega^\alpha$（すなわち $\omega^\alpha_i(q)\dot q^i=0$）と書ける．
+
+\begin{definition}[ホロノミック／非ホロノミック拘束と Lagrange--d'Alembert 方程式]\label{def:33-nonholonomic}
+\index{ひほろのみっくこうそく@非ホロノミック拘束}\index{ゔぁこのみっくりきがく@vakonomic 力学}%
+配位空間 $Q$ 上の一定階数分布 $\mathcal D=\bigcap_{\alpha=1}^r\ker\omega^\alpha\subset TQ$ に対し：
+\begin{enumerate}
+\item $\mathcal D$ が可積分であるとき（ch17 定理~\ref{thm:17-frobenius} の Frobenius の定理により，包合的 $[\mathcal D,\mathcal D]\subset\mathcal D$ であることと同値），拘束は各積分多様体（葉）$S\subset Q$ への配置の制限に帰着するため\textbf{ホロノミック}といい，包合的でないとき\textbf{非ホロノミック}という．
+\item 公理~\ref{ax:33-dalembert}（d'Alembert の原理）により，拘束力 $\mathcal E(\gamma)$ が $\mathcal D$ の零化空間 $\mathcal D^\circ=\spn\{\omega^1,\dots,\omega^r\}$ に属することを課した方程式
+\begin{equation}\label{eq:33-lagrange-dalembert}
+\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}=\sum_{\alpha=1}^r\lambda_\alpha(t)\,\omega^\alpha_i(q),\qquad\omega^\alpha_i(q)\dot q^i=0
+\end{equation}
+を \textbf{Lagrange--d'Alembert 方程式}という．
+\item これに対し，拘束条件 $\omega^\alpha(\dot\gamma)=0$ を満たす曲線の空間の上で作用 $S[\gamma]=\int_a^b L\,\dd t$ の停留条件を求める（すなわち拡大 Lagrangian $\tilde L=L+\sum_\alpha\mu_\alpha\omega^\alpha_i\dot q^i$ の Euler--Lagrange 方程式を解く）定式化を \textbf{vakonomic 力学}（変分非ホロノミック力学）という．
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[エネルギー保存と d'Alembert 原理 vs 変分原理の乖離]\label{prop:33-nonholonomic-energy}
+自励的な $L$ に対する Lagrange--d'Alembert 方程式 \eqref{eq:33-lagrange-dalembert} の解に沿ってエネルギー $E=\frac{\partial L}{\partial\dot q^i}\dot q^i-L$ は常に保存する．一方，$\mathcal D$ が非ホロノミック（包合的でない）とき，Lagrange--d'Alembert 方程式と vakonomic 方程式は一般に異なる解を与える．
+\end{proposition}
+\begin{proof}
+解に沿って $\dot E=\bigl(\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}\bigr)\dot q^i=\sum_\alpha\lambda_\alpha\omega^\alpha_i(q)\dot q^i=0$（拘束条件より）．後半の乖離は例~\ref{ex:33-skate} に具体的な反例を与える．
+\end{proof}
+
+\begin{example}[氷上のスケート：非ホロノミック力学と vakonomic 力学の比較]\label{ex:33-skate}
+平面上のスケート刃の位置と向きを $q=(x,y,\theta)\in\R^2\times S^1$ とし，横滑りを禁じる速度拘束 $\omega=\sin\theta\,\dd x-\cos\theta\,\dd y=0$（すなわち $\dot x\sin\theta-\dot y\cos\theta=0$）を課す．分布 $\mathcal D=\ker\omega$ は $X_1=\cos\theta\,\partial_x+\sin\theta\,\partial_y$ と $X_2=\partial_\theta$ で張られ，$[X_1,X_2]=\sin\theta\,\partial_x-\cos\theta\,\partial_y\notin\mathcal D$ なので Frobenius の定理（ch17 定理~\ref{thm:17-frobenius}）より\emph{非ホロノミック}である．自由運動 $L=\frac12 m(\dot x^2+\dot y^2)+\frac12 I\dot\theta^2$（$m,I>0$）を考える．
+\begin{itemize}
+\item \textbf{Lagrange--d'Alembert 方程式} \eqref{eq:33-lagrange-dalembert}：$m\ddot x=\lambda\sin\theta$, $m\ddot y=-\lambda\cos\theta$, $I\ddot\theta=0$．ゆえに $\dot\theta=\Omega$（一定）であり，$v\defeq\dot x\cos\theta+\dot y\sin\theta$ は $\dot v=0$（一定）を満たす．したがってスケートは一定の速さと角速度で円弧（$\Omega=0$ なら直線）を描く．
+\item \textbf{vakonomic 方程式}：$\tilde L=L+\mu(\dot x\sin\theta-\dot y\cos\theta)$ の $\theta$ についての Euler--Lagrange 方程式は $I\ddot\theta=\mu(\dot x\cos\theta+\dot y\sin\theta)=\mu v$ となり，$\mu\ne 0$ のとき角速度 $\dot\theta$ が一定にならず，現実のスケートの運動と一致しない．
+\end{itemize}
+\end{example}
+
+\begin{remark}
+例~\ref{ex:33-skate} が示すように，現実の非ホロノミック力学を記述するのは作用の変分（vakonomic 力学）ではなく d'Alembert の原理 \eqref{eq:33-lagrange-dalembert} である．さらに非ホロノミック系では一般に相空間の Liouville 体積保存や対称性からの標準的 Noether 保存則も破れうる（\RLabel{引用}\cite{C03}）．これは「すべての物理法則は停留作用原理から従う」という素朴な見方への重要な反例である．
 \end{remark}

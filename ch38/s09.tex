@@ -1,0 +1,92 @@
+\section{連続体力学と幾何学的流体力学}\label{sec:38-9}
+
+ここまでは相対論的古典場（スカラー場・電磁場・重力場）を中心に論じたが，質点系・剛体力学（ch32--ch37）から無限自由度系へのもう一つの古典的架橋が\textbf{連続体力学・流体力学}である．本節では，非圧縮完全流体の運動が体積保存微分同相群上の測地線方程式であり，ch35 \S\ref{sec:35-8} の剛体の Euler 方程式の無限次元版であることを示す（Arnold 1966；\cite{C03}）．
+
+$(M,g)$ をコンパクト向き付けられた $n$ 次元 Riemann 多様体（境界 $\partial M$ があってもよい；$n=2,3$ が物理の基本例）とし，Riemann 体積形式を $\vol$ と書く．非圧縮流体の時刻 $t$ における配置は，各流体粒子の初期位置 $x\in M$ を時刻 $t$ の位置 $\eta_t(x)\in M$ へ写す\textbf{体積保存微分同相写像} $\eta_t\in\mathcal D_{\vol}(M)\defeq\{\eta\in\mathrm{Diff}(M):\eta^*\vol=\vol\}$ で与えられる．対応する Euler 速度場（空間座標での流速場）は
+\[
+u_t\defeq\dot\eta_t\circ\eta_t^{-1}\in\mathfrak X_{\vol}(M)\defeq\{u\in\mathfrak X(M):\dvg u=0,\ g(u,\nu)|_{\partial M}=0\}
+\]
+（$\nu$ は $\partial M$ の外向き単位法線；境界がなければ $\dvg u=0$ のみ）である．流体の運動エネルギーは $L^2$ 内積 $\langle u,v\rangle_{L^2}\defeq\int_M g(u,v)\,\dd\vol$ により $T=\frac12\|u_t\|_{L^2}^2$ と表される．これは $\mathcal D_{\vol}(M)$ 上の右不変 Riemann 計量（右並進 $\eta\mapsto\eta\circ\psi$ で $u_t=\dot\eta_t\circ\eta_t^{-1}$ が不変）を定める．
+
+\begin{theorem}[Arnold の変分原理と完全流体の Euler 方程式]\label{thm:38-arnold-euler}
+滑らかな体積保存微分同相の曲線 $\eta\colon[t_0,t_1]\to\mathcal D_{\vol}(M)$ とその Euler 速度場 $u_t=\dot\eta_t\circ\eta_t^{-1}\in\mathfrak X_{\vol}(M)$ について，次は同値である．
+\begin{enumerate}
+\item 端点を固定する任意の滑らかな変分 $\eta_{t,s}\in\mathcal D_{\vol}(M)$（$s\in(-\varepsilon,\varepsilon)$，$\eta_{t,0}=\eta_t$，$\eta_{t_0,s}=\eta_{t_0}$，$\eta_{t_1,s}=\eta_{t_1}$）に対して，作用（運動エネルギー積分）$E[\eta]\defeq\frac12\int_{t_0}^{t_1}\int_M g(u_t,u_t)\,\dd\vol\,\dd t$ が停留する．
+\item 各時刻 $t\in[t_0,t_1]$ に滑らかな圧力関数 $p_t\in C^\infty(M)$ が存在し，\textbf{非圧縮 Euler 方程式}
+\[
+\partial_t u + \nabla_u u = -\grad p,\qquad \dvg u = 0
+\]
+が成り立つ（$\nabla$ は $g$ の Levi-Civita 接続，ch25；$\R^3$ では $\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u=-\nabla p$）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+変分 $\eta_{t,s}$ に対し $u_{t,s}\defeq(\partial_t\eta_{t,s})\circ\eta_{t,s}^{-1}\in\mathfrak X_{\vol}(M)$，$w_{t,s}\defeq(\partial_s\eta_{t,s})\circ\eta_{t,s}^{-1}\in\mathfrak X_{\vol}(M)$ とおく（端点固定より $w_{t_0,s}=w_{t_1,s}=0$）．任意の $f\in C^\infty(M)$ に対し $\partial_s\partial_t(f\circ\eta)=\partial_t\partial_s(f\circ\eta)$ を連鎖律で展開すると
+\[
+(\partial_s u)(f)+w(u(f))=(\partial_t w)(f)+u(w(f)),\qquad\text{すなわち}\qquad\partial_s u=\partial_t w+[u,w]
+\]
+（$[u,w]$ はベクトル場の Lie 括弧）が成り立つ．これを $s=0$ での変分に代入して $t$ について部分積分すると，
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}E[\eta_{\cdot,s}]=\int_{t_0}^{t_1}\int_M g\bigl(u,\partial_t w+[u,w]\bigr)\dd\vol\,\dd t=\int_{t_0}^{t_1}\int_M\bigl(-g(\partial_t u,w)+g(u,[u,w])\bigr)\dd\vol\,\dd t.
+\]
+Levi-Civita 接続の無捩率性 $[u,w]=\nabla_u w-\nabla_w u$ と計量両立性から
+\[
+g(u,[u,w])=g(u,\nabla_u w)-g(u,\nabla_w u)=u\bigl(g(u,w)\bigr)-g(\nabla_u u,w)-\frac12 w\bigl(g(u,u)\bigr).
+\]
+$\dvg u=\dvg w=0$ かつ $u,w$ は $\partial M$ に接するので，発散定理により $\int_M u(g(u,w))\,\dd\vol=\int_M\dvg(g(u,w)u)\,\dd\vol=0$ および $\int_M w(|u|^2)\,\dd\vol=0$ である．したがって
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}E[\eta_{\cdot,s}]=-\int_{t_0}^{t_1}\int_M g(\partial_t u+\nabla_u u,w)\,\dd\vol\,\dd t.
+\]
+(2)$\Rightarrow$(1)：$\partial_t u+\nabla_u u=-\grad p$ ならば $\int_M g(\grad p,w)\,\dd\vol=\int_M\dvg(pw)\,\dd\vol=0$ なので右辺は $0$．
+(1)$\Rightarrow$(2)：任意の $w_t\in\mathfrak X_{\vol}(M)$（$w_{t_0}=w_{t_1}=0$）はその流れを用いて $\mathcal D_{\vol}(M)$ 内の変分で実現されるから，各時刻 $t$ で $\partial_t u+\nabla_u u$ は $\mathfrak X_{\vol}(M)$ と $L^2$ 直交する．Hodge--Helmholtz 分解（ch20）により，$\mathfrak X_{\vol}(M)$ の $L^2$ 直交補空間は勾配ベクトル場の空間 $\{\grad p:p\in C^\infty(M)\}$ に一致するので，ある $p_t\in C^\infty(M)$ に対して $\partial_t u+\nabla_u u=-\grad p$ が成り立つ．
+\end{proof}
+
+\begin{theorem}[渦度輸送方程式と Kelvin の循環定理]\label{thm:38-kelvin}
+$u_t$ を非圧縮 Euler 方程式（定理~\ref{thm:38-arnold-euler}）の滑らかな解とし，$u_t^\flat\defeq g(u_t,\cdot)\in\Omega^1(M)$，\textbf{渦度 2 形式}（vorticity 2-form）を $\omega_t\defeq\dd u_t^\flat\in\Omega^2(M)$ と定める（3 次元 Euclid 空間では $\omega_t$ は渦度ベクトル $\boldsymbol\omega=\rot\mathbf u$ に対応する）．このとき次が成り立つ．
+\begin{enumerate}
+\item $\partial_t u_t^\flat+\mathcal L_{u_t}u_t^\flat=-\dd\bigl(p_t-\frac12|u_t|^2\bigr)$．
+\item \emph{渦度の輸送（Helmholtz の定理）}：$\partial_t\omega_t+\mathcal L_{u_t}\omega_t=0$，すなわち流れ $\eta_t$ による引き戻しは保存する：$\eta_t^*\omega_t=\omega_0$．
+\item \emph{Kelvin の循環定理}：任意の滑らかな閉曲線 $\gamma\colon S^1\to M$ に対し，流体とともに運ばれる閉曲線 $\eta_t\circ\gamma$ に沿う循環は時間によらず保存する：
+\[
+\frac{\dd}{\dd t}\oint_{\eta_t\circ\gamma}u_t^\flat=0.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 任意のベクトル場 $X$ に対し，Lie 微分の定義と Levi-Civita 接続の性質から
+\[
+(\mathcal L_u u^\flat)(X)=u(g(u,X))-g(u,[u,X])=g(\nabla_u u,X)+g(u,\nabla_X u)=g(\nabla_u u,X)+\frac12 X(|u|^2).
+\]
+すなわち $(\nabla_u u)^\flat=\mathcal L_u u^\flat-\frac12\dd(|u|^2)$ である．これを Euler 方程式の 1 形式版 $\partial_t u^\flat+(\nabla_u u)^\flat=-\dd p$ に代入すれば (1) を得る．
+
+(2) (1) の両辺に外微分 $\dd$ を作用させ，$\dd$ と $\partial_t, \mathcal L_u$ の可換性および $\dd^2=0$ を用いれば $\partial_t\omega_t+\mathcal L_{u_t}\omega_t=0$ を得る．したがって $\frac{\dd}{\dd t}(\eta_t^*\omega_t)=\eta_t^*(\partial_t\omega_t+\mathcal L_{u_t}\omega_t)=0$ より $\eta_t^*\omega_t=\omega_0$．
+
+(3) 変数変換と (1) により
+\[
+\frac{\dd}{\dd t}\oint_{\eta_t\circ\gamma}u_t^\flat=\frac{\dd}{\dd t}\oint_\gamma\eta_t^*u_t^\flat=\oint_\gamma\eta_t^*(\partial_t u_t^\flat+\mathcal L_{u_t}u_t^\flat)=-\oint_\gamma\dd\Bigl(\eta_t^*\bigl(p_t-\tfrac12|u_t|^2\bigr)\Bigr)=0.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[剛体との双対性：$\SO(3)$ と $\mathcal D_{\vol}(M)$ の Lie--Poisson 構造]
+定理~\ref{thm:38-arnold-euler} と定理~\ref{thm:38-kelvin} は，ch35 \S\ref{sec:35-8} の剛体力学の精密な無限次元対応物である（\LCited{C03}）：
+\begin{center}
+\begin{tabular}{lll}
+\hline
+幾何学的対象 & 剛体（ch35 \S\ref{sec:35-8}） & 非圧縮完全流体（本節） \\
+\hline
+配位 Lie 群 $G$ & $\SO(3)$（左不変計量） & $\mathcal D_{\vol}(M)$（右不変 $L^2$ 計量） \\
+Lie 代数 $\Lie g$ & $\Lie{so}(3)\cong\R^3$（角速度 $\boldsymbol\Omega$） & $\mathfrak X_{\vol}(M)$（速度場 $u$） \\
+双対空間 $\Lie g^*$ & $\Lie{so}(3)^*$（角運動量 $\boldsymbol\Pi=\mathbb I\boldsymbol\Omega$） & $\Omega^1(M)/\dd\Omega^0(M)$（渦度 $\omega=\dd u^\flat$） \\
+Euler--Arnold 方程式 & $\dot{\boldsymbol\Pi}=\boldsymbol\Pi\times\boldsymbol\Omega$ & $\partial_t\omega+\mathcal L_u\omega=0$ \\
+Casimir 不変量 & $\|\boldsymbol\Pi\|^2$ & 2 次元エンストロフィー $\int F(\zeta)\,\dd\vol$，3 次元ヘリシティ $\int u^\flat\wedge\dd u^\flat$ \\
+\hline
+\end{tabular}
+\end{center}
+粘性を加えた Navier--Stokes 方程式 $\partial_t u+\nabla_u u=-\grad p+\nu\Delta u$ はこの無限次元 Hamilton 構造に散逸項を加えたものであり，3 次元における滑らかな大域解の存在と一意性は現代偏微分方程式論の未解決問題（Millennium 問題）である．
+\end{remark}
+
+\begin{exercise}\label{ex:38-s9-enstrophy}
+2 次元平坦トーラス $M=\T^2$ 上の非圧縮 Euler 流 $\mathbf u=(u_1,u_2)$ に対し，スカラー渦度 $\zeta\defeq\partial_1 u_2-\partial_2 u_1$（すなわち $\omega=\zeta\,\dd x^1\wedge\dd x^2$）が移流方程式 $\partial_t\zeta+\mathbf u\cdot\nabla\zeta=0$ を満たすことを定理~\ref{thm:38-kelvin}(2) から導き，任意の滑らかな関数 $F\colon\R\to\R$ に対する Casimir 汎関数 $C_F[\mathbf u]\defeq\int_{\T^2}F(\zeta)\,\dd x^1\,\dd x^2$（特にエンストロフィー $\frac12\int_{\T^2}\zeta^2\,\dd x^1\,\dd x^2$）が保存することを示せ．
+\end{exercise}
+\begin{solution}
+$\mathcal L_u(\zeta\,\dd x^1\wedge\dd x^2)=(u(\zeta)+\zeta\,\dvg u)\,\dd x^1\wedge\dd x^2=(\mathbf u\cdot\nabla\zeta)\,\dd x^1\wedge\dd x^2$（$\dvg u=0$）なので，定理~\ref{thm:38-kelvin}(2) より $\partial_t\zeta+\mathbf u\cdot\nabla\zeta=0$．ゆえに $\partial_t(F(\zeta))+\dvg(F(\zeta)\mathbf u)=F'(\zeta)(\partial_t\zeta+\mathbf u\cdot\nabla\zeta)=0$ となり，$\T^2$ 上で積分すると $\frac{\dd}{\dd t}C_F[\mathbf u]=0$ を得る．
+\end{solution}
