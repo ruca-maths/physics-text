@@ -844,6 +844,72 @@ $\C$ は体で，$\ii^2=-1$．共役は体の自己同型で，$|zw|=|z||w|$，$
 \item 場の量子論の現状，すなわちどのアプローチで何が厳密に確立しているかの概観には \cite{F01}, \cite{F35} を，数学的に未解決な問題の公式な定式化の例として \cite{G02}（4 次元量子 Yang--Mills 理論の存在と質量ギャップ）を参照する．これらは最終章 ch91 で再び整理する．
 \end{itemize}
 
+\section{物理量の次元・自然単位系と Buckingham の $\pi$ 定理}\label{sec:00-7}
+
+物理法則は人間が選ぶ単位の尺度に依存してはならない（単位共変性）．さらに自然法則がどの適用限界でどの有効理論に移行するかを定量的に見通すため，本書全体を通じた次元解析・自然単位系・無次元パラメータの扱いをここに整理する．
+
+\begin{theorem}[Buckingham の $\pi$ 定理]\label{thm:00-buckingham}
+\index{Buckinghamのぱいていり@Buckingham の $\pi$ 定理}\index{じげんかいせき@次元解析}%
+$k$ 個の独立基本単位 $U_1,\dots,U_k$ に対し，$n$ 個の正の物理量 $q_1,\dots,q_n>0$ が次元指数行列 $A=(A_{ij})\in M_{k\times n}(\Q)$（すなわち $[q_j]=\prod_{i=1}^k U_i^{A_{ij}}$，$r\defeq\rank A\le\min(k,n)$）をもつとする．関係式 $F(q_1,\dots,q_n)=0$ が基本単位の任意の正の尺度変更 $U_i\mapsto\lambda_i^{-1}U_i$（$\lambda_i>0$）に伴う数値変換
+\[
+q_j\longmapsto\tilde q_j(\lambda)\defeq\left(\prod_{i=1}^k\lambda_i^{A_{ij}}\right)q_j\qquad(j=1,\dots,n)
+\]
+のもとで不変（すなわち $F(q)=0\iff F(\tilde q(\lambda))=0$ for $\forall\lambda\in\R_{>0}^k$）であるとする．このとき：
+\begin{enumerate}
+\item 線形写像 $A\colon\Q^n\to\Q^k$ の核 $\ker A$ の次元は（ch02 定理~\ref{thm:02-rank-nullity} の次元定理より）$n-r$ であり，その基底 $\{v^{(1)},\dots,v^{(n-r)}\}\subset\Q^n$ に対応する $n-r$ 個の独立な無次元積
+\[
+\pi_a\defeq\prod_{j=1}^n q_j^{v^{(a)}_j}\qquad(a=1,\dots,n-r)
+\]
+が構成される．
+\item ある関数 $\Phi\colon\R_{>0}^{n-r}\to\R$ が存在して，$F(q_1,\dots,q_n)=0$ は無次元量のみの関係式 $\Phi(\pi_1,\dots,\pi_{n-r})=0$ と同値である（$n=r$ のとき非自明な法則は存在しないか定数のみとなる）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 次元積 $\prod_j q_j^{w_j}$ の変換則は尺度因子 $\prod_i\lambda_i^{(Aw)_i}$ をもつので，すべての $\lambda\in\R_{>0}^k$ で不変（無次元）であることは $Aw=0$ すなわち $w\in\ker A$ と同値である．$\dim_{\Q}\ker A=n-\rank A=n-r$ である．
+
+(2) 変数の番号を並べ替えて $A$ の最初の $r$ 列が一次独立であるとし，さらに行を並べ替えて最初の $r$ 行 $r$ 列がなす小行列 $B\defeq(A_{ij})_{1\le i,j\le r}\in M_r(\Q)$ が正則（$\det B\neq 0$）となるように選ぶ．任意の $a\in\{1,\dots,n-r\}$ に対し第 $r+a$ 列は最初の $r$ 列の線形結合 $A_{\cdot,r+a}=\sum_{m=1}^r c_{ma}A_{\cdot,m}$（$c_{ma}\in\Q$）で一意に表されるから，$v^{(a)}$ を第 $m$ 成分（$1\le m\le r$）が $-c_{ma}$，第 $r+a$ 成分が $1$，その他が $0$ のベクトルとすれば $\{v^{(1)},\dots,v^{(n-r)}\}$ は $\ker A$ の基底となり，$\pi_a=q_{r+a}\prod_{m=1}^r q_m^{-c_{ma}}$ を与える．
+
+さて正の量 $q_1,\dots,q_n$ を任意にとり，$\lambda_{r+1}=\cdots=\lambda_k=1$ に固定して，最初の $r$ 個の尺度因子 $(\lambda_1,\dots,\lambda_r)\in\R_{>0}^r$ を対数線形方程式
+\[
+\sum_{i=1}^r A_{ij}\ln\lambda_i=-\ln q_j\qquad(j=1,\dots,r),
+\]
+すなわち $B^{\mathsf T}(\ln\lambda_1,\dots,\ln\lambda_r)^{\mathsf T}=-(\ln q_1,\dots,\ln q_r)^{\mathsf T}$ により一意に定める（$B$ は正則）．この $\lambda$ に対し，$1\le m\le r$ では $\tilde q_m(\lambda)=1$ である．また $j=r+a$（$1\le a\le n-r$）では，列従属関係 $A_{i,r+a}=\sum_{m=1}^r c_{ma}A_{im}$ より
+\[
+\ln\tilde q_{r+a}(\lambda)=\ln q_{r+a}+\sum_{i=1}^r A_{i,r+a}\ln\lambda_i=\ln q_{r+a}+\sum_{m=1}^r c_{ma}\sum_{i=1}^r A_{im}\ln\lambda_i=\ln q_{r+a}-\sum_{m=1}^r c_{ma}\ln q_m=\ln\pi_a
+\]
+すなわち $\tilde q_{r+a}(\lambda)=\pi_a$ が成り立つ．単位不変性から $F(q_1,\dots,q_n)=0\iff F(1,\dots,1,\pi_1,\dots,\pi_{n-r})=0$ となるため，$\Phi(\pi_1,\dots,\pi_{n-r})\defeq F(1,\dots,1,\pi_1,\dots,\pi_{n-r})$ とおけばよい（\RLabel{引用}Buckingham 1914）．
+\end{proof}
+
+\begin{example}[次元解析の典型例：Kepler 第 3 法則・Bohr 半径・Planck スケール]\label{ex:00-buckingham-physics}
+基本単位 $M$（質量），$L$（長さ），$T$（時間）のもとで定理~\ref{thm:00-buckingham} を適用する．
+\begin{enumerate}
+\item \emph{Kepler の第 3 法則}（ch32）：軌道周期 $T_{\mathrm{orb}}$（$[T]$），軌道長半径 $a$（$[L]$），中心天体の重力定数積 $\mu\defeq GM$（$[L^3T^{-2}]$）では $n=3$，$r=2$ より無次元量は 1 個 $\pi_1=\mu T_{\mathrm{orb}}^2/a^3$ に限られ，法則は $GMT_{\mathrm{orb}}^2/a^3=\text{定数}$（円・楕円軌道では $4\pi^2$）の形をとる．
+\item \emph{Bohr 半径}（ch59, ch61）：$(\hbar,m_e,\kappa)$（ただし $\kappa\defeq\frac{e^2}{4\pi\varepsilon_0}$，指数行列の基底は $[\hbar]=ML^2T^{-1}$, $[m_e]=M$, $[\kappa]=ML^3T^{-2}$ であり行列式 $1\neq 0$）から組み立てられる唯一の長さスケールは $a_0=\frac{\hbar^2}{m_e\kappa}=\frac{\hbar}{m_ec\alpha}\approx 5.29\times 10^{-11}\,\mathrm m$ であり（$\alpha\defeq\frac{e^2}{4\pi\varepsilon_0\hbar c}\approx 1/137.036$ は微細構造定数），束縛エネルギー規模も $\frac{m_e\kappa^2}{\hbar^2}=m_ec^2\alpha^2=2\,\mathrm{Ry}$ と一意に定まる．
+\item \emph{Planck スケール}（ch42, ch73）：$(\hbar,c,G)$（$[c]=LT^{-1}$, $[G]=M^{-1}L^3T^{-2}$ で行列式 $2\neq 0$）から定まる量子重力の特徴的スケールは Planck 長 $l_{\mathrm{Pl}}\defeq\sqrt{\hbar G/c^3}\approx 1.62\times 10^{-35}\,\mathrm m$，Planck 質量 $m_{\mathrm{Pl}}\defeq\sqrt{\hbar c/G}\approx 2.18\times 10^{-8}\,\mathrm{kg}$（エネルギー $m_{\mathrm{Pl}}c^2\approx 1.22\times 10^{19}\,\mathrm{GeV}$），Planck 時間 $t_{\mathrm{Pl}}\defeq\sqrt{\hbar G/c^5}\approx 5.39\times 10^{-44}\,\mathrm s$ である．
+\end{enumerate}
+\end{example}
+
+\begin{remark}[自然単位系と本書を支配する無次元パラメータ]\label{rem:00-natural-units}
+\index{しぜんたんいけい@自然単位系}%
+第 5 部・第 6 部の相対論的場の理論では\textbf{自然単位系}（$\hbar=c=k_{\mathrm B}=1$，電磁気は Heaviside--Lorentz 規約 $\varepsilon_0=\mu_0=1$ により無次元結合定数 $\alpha=\frac{e^2}{4\pi}$）を用いることが多い．定理~\ref{thm:00-buckingham} で $(\hbar,c,k_{\mathrm B})$ を 1 に固定すると独立基本次元は質量（エネルギー）$E$ の $1$ 次元のみとなり，$[E]=[M]=[L]^{-1}=[T]^{-1}$ かつ温度 $[T_{\mathrm{temp}}]=[E]$，作用 $[S]=[\hbar]=1$ となる（SI への復元には $\hbar c\approx 197.3\,\mathrm{MeV\cdot fm}$ を用いる）．また本書の諸理論の適用限界は，次の無次元制御パラメータの極限として統一的に把握できる：
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llll}
+\hline
+無次元パラメータ & 物理的意味 & 適用限界（$\ll 1$） & 本書の主たる章 \\
+\hline
+$\beta=v/c$ & 特性速度と光速の比 & 非相対論的極限（Newton・Schr\"odinger） & ch32, ch39, ch58, ch67 \\
+$\hbar/S$ & 作用量子と古典作用の比 & 半古典・幾何光学極限（WKB・変分） & ch33, ch40, ch57, ch66 \\
+$\Phi_G=GM/(rc^2)$ & 重力ポテンシャル強度 & 弱重力場・Newton 極限 & ch41, ch42, ch43 \\
+$N^{-1/2},\,a/L$ & 粒子数・相関長比 & 熱力学的極限・連続体流体極限 & ch46, ch50, ch51, ch53 \\
+$\alpha=\frac{e^2}{4\pi\varepsilon_0\hbar c}$ & 電磁微細構造定数 & 摂動論的展開（$g-2$・微細構造） & ch61, ch73, ch83 \\
+$E/\Lambda$ & 観測エネルギーと紫外遮断 & 低エネルギー有効場の理論（EFT） & ch73, ch83, ch84 \\
+\hline
+\end{tabular}
+\end{center}
+\end{remark}
+
 \Exercises
 
 \begin{exercise}\label{ex:00-1}
