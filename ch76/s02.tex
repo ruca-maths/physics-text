@@ -1,5 +1,10 @@
 \section{作用素値超関数としての場}\label{sec:76-2}
 
+\begin{definition}[作用素値超関数]\label{def:76-op-dist}
+\index{さようそちちょうかんすう@作用素値超関数}%
+$\Hil$ を Hilbert 空間，$\mathcal D\subset\Hil$ を稠密な部分空間とする．各試験関数 $f\in\mathcal S(\R^4)$ に対し $\mathcal D$ を不変に保つ線形作用素 $\phi(f)\colon\mathcal D\to\mathcal D$ を対応させる線形写像 $f\mapsto\phi(f)$ が，任意の $\Psi,\Psi'\in\mathcal D$ について $f\mapsto\ip\Psi{\phi(f)\Psi'}$ が緩増加超関数（$\mathcal S'(\R^4)$ の元；ch13 \S\ref{sec:13-4}）となるという性質（温和性）を満たすとき，$\phi$ を（緩増加な）\textbf{作用素値超関数}という．
+\end{definition}
+
 \begin{theorem}[自由場の基本性質]\label{thm:76-basic}
 \begin{enumerate}
 \item 実数値の $f\in\mathcal S_\R(\R^4)$ について，$\phi(f)$ は $\mathcal F_{\mathrm{fin}}$ 上で本質的自己共役である．一般の $f$ について $\phi(f)^*\supset\phi(\bar f)$．
@@ -22,3 +27,24 @@ E(f,g)\defeq-\ii\bigl(\ip{E\bar f}{Eg}-\ip{E\bar g}{Ef}\bigr)=\int\!\!\int f(x)\
 (5) CCR（ch62 定理~\ref{thm:62-ccr-car}）から $[\phi(f),\phi(g)]=[a(E\bar f),a^*(Eg)]+[a^*(Ef),a(E\bar g)]=\bigl(\ip{E\bar f}{Eg}-\ip{E\bar g}{Ef}\bigr)\mathbf 1$．ここで $\ip{E\bar f}{Eg}=\int\overline{\widehat{\bar f}(p)}\hat g(p)\dd\tilde\mu_m=\iint f(x)g(y)\Delta_+(x-y)\dd^4x\,\dd^4y$，$\Delta_+(z)\defeq\int e^{-\ii p\cdot z}\dd\tilde\mu_m(p)$ であるから，$\ip{E\bar f}{Eg}-\ip{E\bar g}{Ef}=\iint f(x)g(y)\bigl(\Delta_+(x-y)-\Delta_+(y-x)\bigr)\dd^4x\,\dd^4y=\ii\iint f(x)\Delta(x-y)g(y)\dd^4x\,\dd^4y$（$\Delta_+(z)-\Delta_+(-z)=-2\ii\int\sin(p\cdot z)\dd\tilde\mu_m=\ii\Delta(z)$）．特に $f,g$ が実数値なら $\ip{E\bar g}{Ef}=\ip{Eg}{Ef}=\overline{\ip{Ef}{Eg}}$ なので $E(f,g)=2\operatorname{Im}\ip{Ef}{Eg}$．
 (6) $\phi(f_1)\cdots\phi(f_n)\Omega$ の $n$ 粒子成分は $\sqrt{n!}P_+(Ef_1\otimes\cdots\otimes Ef_n)$ で，低い粒子数の成分は帰納的に引き算できる．$E(\mathcal S_\R)$ が稠密（補題~\ref{lem:76-E} (4)）なので，対称テンソル積の稠密な部分空間が張られる．
 \end{proof}
+
+\begin{remark}[物理の自由場記法と厳密な定義の対照表]\label{rem:76-notation-table}
+定理~\ref{thm:76-basic}（および \S\ref{sec:76-3} 命題~\ref{prop:76-equal-time}）に基づき，物理の場の量子論の教科書で用いられる点ごとの記法と本書の厳密な定義（cf.\ ch54 \S\ref{sec:54-8}）を対照すると次のようになる．ここで $\Delta_+(z)\defeq\int_{H_m^+} e^{-\ii p\cdot z}\dd\tilde\mu_m(p)$ は自由場の 2 点関数である．
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.42\textwidth}p{0.5\textwidth}}
+\hline
+物理の自由場記法 & 厳密な意味 \\
+\hline
+場の作用素 $\phi(x)$ & 作用素値超関数 $\phi(f)=a(E\bar f)+a^*(Ef)$（$f\in\mathcal S(\R^4)$；定義~\ref{def:76-free-field}, \ref{def:76-op-dist}） \\
+運動量モード $a(\boldsymbol p),\,a^\dagger(\boldsymbol p)$ & $a(h),\,a^*(h)$（$h\in\mathfrak h=L^2(H_m^+,\tilde\mu_m)$；定義~\ref{def:76-one-particle}） \\
+$[a(\boldsymbol p),a^\dagger(\boldsymbol q)]=(2\pi)^32\omega_{\boldsymbol p}\delta^3(\boldsymbol p-\boldsymbol q)$ & $\mathcal F_{\mathrm{fin}}$ 上の CCR $[a(h_1),a^*(h_2)]=\ip{h_1}{h_2}_{\mathfrak h}\mathbf 1$（ch62 定理~\ref{thm:62-ccr-car}） \\
+$\bra0\phi(x)\phi(y)\ket0=\Delta_+(x-y)$ & $\ip\Omega{\phi(f)\phi(g)\Omega}=\ip{E\bar f}{Eg}=\iint f(x)\Delta_+(x-y)g(y)\,\dd^4x\,\dd^4y$（演習~\ref{ex:76-end-two-point}） \\
+$[\phi(x),\phi(y)]=\ii\Delta(x-y)$ & $[\phi(f),\phi(g)]=\ii E(f,g)\mathbf 1$（$E(f,g)=\iint f(x)\Delta(x-y)g(y)\,\dd^4x\,\dd^4y$；定理~\ref{thm:76-basic}(5)） \\
+$[\phi(0,\boldsymbol x),\pi(0,\boldsymbol y)]=\ii\delta^3(\boldsymbol x-\boldsymbol y)$ & 時刻 $0$ 制限 $\phi_0(\boldsymbol f),\,\pi_0(\boldsymbol g)$ の交換関係 $[\phi_0(\boldsymbol f),\pi_0(\boldsymbol g)]=\ii\paren[\big]{\int\boldsymbol f\boldsymbol g\,\dd^3\boldsymbol x}\mathbf 1$（命題~\ref{prop:76-equal-time}） \\
+正規順序積 $:\!\phi(x)^2\!:$ & $\mathcal F_{\mathrm{fin}}$ 上での有限モード正規順序，一般の作用素値超関数としての構成は Wick 積（後の ch82 \S\ref{sec:82-3}） \\
+\hline
+\end{tabular}
+\end{center}
+なお，Feynman 伝播子 $\bra0 T\phi(x)\phi(y)\ket0=\theta(x^0-y^0)\Delta_+(x-y)+\theta(y^0-x^0)\Delta_+(y-x)$ は超関数 $\Delta_F$（時間順序積は後の ch82 で扱う）として定義され，Fock 真空 $\Omega$ 上では粒子数演算子 $N$（ch62 演習~\ref{ex:62-end-number}）の零点エネルギーは自動的に $0$（$N\Omega=0$）である．
+\end{remark}
