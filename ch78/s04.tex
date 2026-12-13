@@ -1,5 +1,12 @@
 \section{Gauss 自由場}\label{sec:78-4}
 
+本節では（ch00 \S\ref{sec:00-6}，ch76 注意~\ref{rem:76-conventions} の第 6 部規約に従い）Euclid 内積による非ユニタリ Fourier 変換
+\[
+\hat f(k)\defeq\int_{\R^d}e^{-\ii k\cdot x}f(x)\,\dd^d x,\qquad
+\tilde f(t,\boldsymbol k)\defeq\int_{\R^{d-1}}e^{-\ii\boldsymbol k\cdot\boldsymbol x}f(t,\boldsymbol x)\,\dd^{d-1}\boldsymbol x
+\]
+を用いる．ch13 定理~\ref{thm:13-fourier-S} のユニタリ規約 $\hat f_{\mathrm{unit}}$ とは $\hat f(k)=(2\pi)^{d/2}\hat f_{\mathrm{unit}}(k)$（空間変数では $\tilde f(t,\boldsymbol k)=(2\pi)^{(d-1)/2}\widehat{f(t,\cdot)}_{\mathrm{unit}}(\boldsymbol k)$）で結ばれ，この規約での Plancherel の公式は $\int_{\R^d}\overline{\hat f(k)}\hat g(k)\frac{\dd^d k}{(2\pi)^d}=\ip fg_{L^2}$ となる．
+
 $m>0$ とし，$\mathcal S(\R^d)$（実数値）上の双線形形式を
 \[
 C(f,g)\defeq\int_{\R^d}\frac{\overline{\hat f(k)}\hat g(k)}{|k|^2+m^2}\frac{\dd^dk}{(2\pi)^d}=\ip f{(-\Delta+m^2)^{-1}g}_{L^2}
@@ -11,7 +18,7 @@ $\mathcal S'(\R^d)$ 上の確率測度 $\mu_C$ で
 \[
 \int_{\mathcal S'}e^{\ii\langle\phi,f\rangle}\dd\mu_C(\phi)=e^{-\frac12C(f,f)}\qquad(f\in\mathcal S(\R^d)\text{ 実数値})
 \]
-を満たすものが一意に存在する（\textbf{Euclid 自由場}）．その Schwinger 関数は $S_2(x,y)=G(x-y)$（$G$ は $-\Delta+m^2$ の Green 関数），$S_{2k+1}=0$，$S_{2k}$ は $S_2$ の積の対への分割についての和（Wick の定理）である．
+を満たすものが一意に存在する（\textbf{Euclid 自由場}\index{ゆーくりっどじゆうば@Euclid 自由場}）．その Schwinger 関数は $S_2(x,y)=G(x-y)$（$G$ は $-\Delta+m^2$ の Green 関数），$S_{2k+1}=0$，$S_{2k}$ は $S_2$ の積の対への分割についての和（Wick の定理）である．
 \end{theorem}
 \begin{proof}
 $C$ は対称で，$C(f,f)=\int|\hat f|^2(|k|^2+m^2)^{-1}\ge0$ である．さらに $|C(f,f)|\le m^{-2}\norm f_{L^2}^2$ から $\mathcal S$ 上で連続である．$\mathcal S(\R^d)$ は Hermite 関数による展開で急減少数列の空間 $\mathfrak s$ と線形位相同型である（\RLabel{引用}\cite{N22}）．よって ch10 系~\ref{cor:10-gaussian-minlos}（Minlos の定理）により $\mu_C$ が一意に存在する．$\langle\phi,f\rangle$ は分散 $C(f,f)$ の中心化 Gauss 確率変数で，$(\langle\phi,f_1\rangle,\dots,\langle\phi,f_n\rangle)$ は共分散 $C(f_i,f_j)$ の Gauss ベクトルである．その積率は Wick の公式（Isserlis の定理；ch10）で与えられる．
@@ -39,8 +46,37 @@ B(f,g)=\int\frac{\dd^{d-1}\boldsymbol k}{(2\pi)^{d-1}2\omega}\overline{\Bigl(\in
 \end{proof}
 
 \begin{remark}[再構成される理論]
-定理~\ref{thm:78-hilbert} と定理~\ref{thm:78-hamiltonian} を Gauss 自由場に適用すると，$\Hil$ は ch76 の 1 粒子空間 $L^2(H_m^+,\tilde\mu_m)$ の Fock 空間と同型になる．$H$ は第二量子化 $\dd\Gamma(\omega)$ になる（1 段階目の公式で，$f\in C_c^\infty(\R^d_+)$ に対する写像 $f\mapsto\int_0^\infty e^{-\omega t}\tilde f(t,\cdot)\dd t$ が 1 粒子空間への埋め込みを与える）．Schwinger 関数 $S_2$ を時間について解析接続すると，Wightman 関数 $\Delta_+$ が得られる．
+定理~\ref{thm:78-hilbert} と定理~\ref{thm:78-hamiltonian} を Gauss 自由場に適用すると，$\Hil$ は 1 粒子空間 $L^2(\R^{d-1},\frac{\dd^{d-1}\boldsymbol k}{(2\pi)^{d-1}2\omega})$（$d=4$ では ch76 定義~\ref{def:76-one-particle} の $L^2(H_m^+,\tilde\mu_m)$）のボソン Fock 空間と同型になる．$H$ は第二量子化 $\dd\Gamma(\omega)$ になる（1 段階目の公式で，$f\in C_c^\infty(\R^d_+)$ に対する写像 $f\mapsto\int_0^\infty e^{-\omega t}\tilde f(t,\cdot)\dd t$ が 1 粒子空間への埋め込みを与える）．Schwinger 関数 $S_2$ を時間について解析接続すると，Wightman 関数 $\Delta_+$ が得られる．
 \end{remark}
+
+\begin{example}[1 次元モデル：調和振動子と Ornstein--Uhlenbeck 過程]\label{ex:78-ou}
+$d=1$（空間次元 $d-1=0$）の場合を直接計算すると，OS 再構成の仕組みが具体的に見える．
+$m>0$ に対し $(-\partial_t^2+m^2)\frac{e^{-m|t|}}{2m}=\delta(t)$（$\hat G(k)=(k^2+m^2)^{-1}$ の逆変換）より，共分散は
+\[
+C(f,g)=\int_{\R}\frac{\overline{\hat f(k)}\hat g(k)}{k^2+m^2}\frac{\dd k}{2\pi}=\iint_{\R^2}f(t)\frac{e^{-m|t-s|}}{2m}g(s)\,\dd t\,\dd s\qquad(f,g\in\mathcal S(\R;\R))
+\]
+となり，Gauss 測度 $\mu_C$ は定常な \textbf{Ornstein--Uhlenbeck 過程}\index{おるんしゅたいんうーれんべっくかてい@Ornstein--Uhlenbeck 過程}（周辺分布 $\mathcal N(0,\frac{1}{2m})$ と共分散核 $\frac{1}{2m}e^{-m|t-s|}$ をもつ定常 Gauss 過程）を定める．
+
+$f,g\in C_c^\infty((0,\infty);\R)$ に対し，$\operatorname{supp}(\theta f)\subset(-\infty,0)$ と $\operatorname{supp}g\subset(0,\infty)$ 上では $|t-s|=-t+s$ であるから，
+\[
+B(f,g)\defeq C(\theta f,g)=\frac{1}{2m}\Bigl(\int_0^\infty e^{-mt}f(t)\,\dd t\Bigr)\Bigl(\int_0^\infty e^{-ms}g(s)\,\dd s\Bigr)=u(f)u(g),
+\]
+ただし $u(f)\defeq\frac{1}{\sqrt{2m}}\int_0^\infty e^{-mt}f(t)\,\dd t\in\R$ とおいた．各 $f\in C_c^\infty((0,\infty);\R)$ について $F_f\defeq e^{\frac12 C(f,f)}e^{\ii\langle\phi,f\rangle}\in\mathcal E_+$ をとると，定理~\ref{thm:78-gaussian} および $C(\theta f,\theta f)=C(f,f)$ から
+\[
+\langle F_f,F_g\rangle_{\mathrm{OS}}=e^{\frac12 C(f,f)+\frac12 C(g,g)}\int_{\mathcal S'(\R)}e^{\ii\langle\phi,g-\theta f\rangle}\,\dd\mu_C(\phi)=e^{B(f,g)}=e^{u(f)u(g)}
+\]
+となる．一方，1 次元 1 粒子空間 $\C$ 上のボソン Fock 空間 $\mathcal F_+(\C)=\widehat{\bigoplus}_{n=0}^\infty\C\ket{n}$（$\ket{n}\defeq 1^{\otimes n}$）において，指数ベクトル $\varepsilon(\eta)\defeq\sum_{n=0}^\infty\frac{\eta^n}{\sqrt{n!}}\ket{n}$（$\eta\in\C$；ch62 定義~\ref{def:62-coherent}）は $\ip{\varepsilon(\eta_1)}{\varepsilon(\eta_2)}=e^{\bar\eta_1\eta_2}$ を満たす．したがって任意の有限線形結合 $F=\sum_j c_j F_{f_j}$ に対し
+\[
+\langle F,F\rangle_{\mathrm{OS}}=\sum_{i,j}\bar c_i c_j e^{u(f_i)u(f_j)}=\Bigl\lVert\sum_j c_j\varepsilon(u(f_j))\Bigr\rVert_{\mathcal F_+(\C)}^2\ge0
+\]
+が成り立ち，反射正値性が直接確かめられると同時に，線形写像 $U_0\bigl(\sum_j c_j\widehat{F_{f_j}}\bigr)\defeq\sum_j c_j\varepsilon(u(f_j))$ は $\mathcal E_+/\mathcal N$ の稠密部分空間上で well-defined な等長写像を定める．さらに $f$ が $C_c^\infty((0,\infty);\R)$ を動くとき $u(f)$ は $\R$ 全体を動き，$\Psi=(\psi_n)_{n\ge0}\in\mathcal F_+(\C)$ がすべての $r\in\R$ で $\ip{\Psi}{\varepsilon(r)}=\sum_{n=0}^\infty\frac{r^n}{\sqrt{n!}}\bar\psi_n=0$ を満たせば整級数の一意性より $\Psi=0$ となるため，$\operatorname{span}\{\varepsilon(u(f))\}$ は $\mathcal F_+(\C)$ で稠密である．よって $U_0$ はユニタリ同型 $U\colon\Hil\xrightarrow{\sim}\mathcal F_+(\C)$ に一意に延長され，$U\Omega=U(\widehat{F_0})=\varepsilon(0)=\ket{0}$ となる．
+
+時間の平行移動 $(\tau_t F)(\phi)\defeq F(\phi\circ\tau_{-t})$，$(\tau_t f)(s)\defeq f(s-t)$（$t\ge0$）について，$C(\tau_t f,\tau_t f)=C(f,f)$ より $\tau_t F_f=F_{\tau_t f}$ であり，変数変換 $s'=s-t$ により $u(\tau_t f)=e^{-mt}u(f)$ を得る．したがって
+\[
+UP(t)\widehat{F_f}=U\widehat{F_{\tau_t f}}=\varepsilon\bigl(e^{-mt}u(f)\bigr)=\sum_{n=0}^\infty\frac{(e^{-mt}u(f))^n}{\sqrt{n!}}\ket{n}=e^{-tmN}\varepsilon(u(f))=e^{-tmN}U\widehat{F_f}
+\]
+（$N$ は数演算子 $N\ket{n}=n\ket{n}$；ch62 演習~\ref{ex:62-end-number}）となり，$UHU^{-1}=mN$ が従う．その固有値は $0,m,2m,\dots$ であり，零点エネルギー $\frac12 m$ を差し引いた量子力学の調和振動子（ch57 定理~\ref{thm:57-oscillator}；$\hbar=1$，振動数 $m$ の場合）の Hamiltonian が OS 再構成によって厳密に復元される．
+\end{example}
 
 \begin{proposition}[Markov 性]\label{prop:78-markov}
 \RLabel{引用}\cite{F46}（Nelson 1973）．$\Lambda\subset\R^d$ を開集合，$\Sigma_\Lambda$ を $\operatorname{supp}f\subset\Lambda$ の $\langle\phi,f\rangle$ が生成する $\sigma$ 代数とする．Gauss 自由場について，$\Lambda^c$ の内部と $\Lambda$ を分ける境界 $\partial\Lambda$ に対して，$\Sigma_\Lambda$ と $\Sigma_{\overline{\Lambda}^c}$ は $\Sigma_{\partial\Lambda}$（境界の任意に小さい近傍の $\sigma$ 代数の共通部分）を与えたとき条件付き独立である．これは $(-\Delta+m^2)$ が局所的な作用素であることの帰結である．
