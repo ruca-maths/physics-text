@@ -1,0 +1,139 @@
+\section{無限次元可積分系とソリトン：sine-Gordon と KdV 方程式}\label{sec:37-7}
+
+本章ではここまで有限自由度の完全可積分系（Liouville--Arnold の定理）を論じてきた．一方，連続体や古典場（無限次元 Hamilton 系）の偏微分方程式の中にも，非線形性と分散・ポテンシャルが釣り合うことで形を崩さず安定に伝播する局在波動解\textbf{ソリトン}\index{そりとん@ソリトン}と無限個の保存量をもつ完全可積分なものが存在する．本節では，第 5 部 ch68--ch69（ゲージ場の単極子・インスタントン）の $1$ 次元原型である \textbf{sine-Gordon 方程式}と，ch59--ch60（$1$ 次元 Schrödinger 散乱）と深く結ばれる \textbf{KdV 方程式}の Lax 対を最小限自己完結に扱う．
+
+\subsection{sine-Gordon 方程式と位相的ソリトン（Bogomolny 下界）}
+
+$1+1$ 次元 Minkowski 時空上の実スカラー場 $\phi(t,x)$（値域を $\R$ とみなし，ポテンシャル $V(\phi)=1-\cos\phi$ により $\phi\in 2\pi\Z$ が真空をなす）の作用と運動方程式を考える．
+
+\begin{definition}[sine-Gordon 方程式と位相的電荷]\label{def:37-sine-gordon}
+\index{sine-Gordonほうていしき@sine-Gordon 方程式}\index{いそうてきでんか@位相的電荷}%
+Lagrangian 密度 $\mathcal L=\frac{1}{2}(\partial_t\phi)^2-\frac{1}{2}(\partial_x\phi)^2-(1-\cos\phi)$ に対する Euler--Lagrange 方程式
+\[
+\partial_t^2\phi-\partial_x^2\phi+\sin\phi=0
+\]
+を \textbf{sine-Gordon 方程式}という．エネルギー汎関数は
+\[
+E[\phi]\defeq\int_{-\infty}^\infty\Bigl(\frac{1}{2}(\partial_t\phi)^2+\frac{1}{2}(\partial_x\phi)^2+1-\cos\phi\Bigr)\dd x
+\]
+である．有限エネルギー配位では $\lim_{x\to\pm\infty}\phi(t,x)=\phi_\pm\in 2\pi\Z$ が存在し，整数の\textbf{位相的電荷}（巻き付き数）
+\[
+Q\defeq\frac{1}{2\pi}\int_{-\infty}^\infty\partial_x\phi\,\dd x=\frac{\phi_+-\phi_-}{2\pi}\in\Z
+\]
+が連続変形（時間発展を含む）のもとで保存される．
+\end{definition}
+
+静的配位（$\partial_t\phi=0$）の最小エネルギー問題は，平方完成（Bogomolny の方法）によって $2$ 階常微分方程式を $1$ 階方程式へ落とすことで厳密に解ける．
+
+\begin{proposition}[Bogomolny 下界とキンク解]\label{prop:37-sg-bogomolny}
+\index{きんくかい@キンク解}\index{Bogomolnyかかい@Bogomolny 下界}%
+定義~\ref{def:37-sine-gordon} の有限エネルギー配位 $\phi$ について次が成り立つ：
+\begin{enumerate}
+\item \textbf{Bogomolny 下界}：$E[\phi]\ge 8|Q|$．
+\item 等号は静的（$\partial_t\phi\equiv 0$）かつ $1$ 階常微分方程式
+\[
+\partial_x\phi=\pm 2\sin\frac{\phi}{2}
+\]
+が成り立つときに限って達成される（符号は $Q\ge 0$ で $+$，$Q\le 0$ で $-$）．とくに $Q=+1$（$\phi_-=0,\phi_+=2\pi$）および $Q=-1$（$\phi_-=2\pi,\phi_+=0$）の最小エネルギー解（\textbf{キンク}・\textbf{反キンク}）は
+\[
+\phi_\pm(x)=4\arctan\bigl(\ee^{\pm(x-x_0)}\bigr)\qquad(x_0\in\R)
+\]
+で与えられ，静止エネルギー $E[\phi_\pm]=8$ をもつ．速度 $|v|<1$ で進行するソリトン解は Lorentz ブースト $\phi_\pm\bigl(\gamma(x-vt-x_0)\bigr)$（$\gamma=(1-v^2)^{-1/2}$）で得られる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $1-\cos\phi=2\sin^2\frac{\phi}{2}$ を用いて静的エネルギー密度を平方完成すると，任意の配位に対し
+\begin{align*}
+E[\phi]&\ge\int_{-\infty}^\infty\Bigl(\frac{1}{2}(\partial_x\phi)^2+2\sin^2\frac{\phi}{2}\Bigr)\dd x\\
+&=\int_{-\infty}^\infty\frac{1}{2}\Bigl(\partial_x\phi\mp 2\sin\frac{\phi}{2}\Bigr)^2\dd x\pm 2\int_{-\infty}^\infty(\partial_x\phi)\sin\frac{\phi}{2}\,\dd x
+\end{align*}
+が成り立つ．第 $2$ 項は原始関数 $-4\cos\frac{\phi}{2}$ の全微分なので，$\phi_\pm\in 2\pi\Z$ のとき $\phi$ が $0$ から $2\pi Q$ へ変化する間に $Q$ 個の区間 $[2\pi k,2\pi(k+1)]$ 上で $\bigl[-4\cos\frac{\phi}{2}\bigr]_{2\pi k}^{2\pi(k+1)}=+8$（各 $k$ での寄与が同符号）または逆向きに $-8$ を与えるから，全体として
+\[
+\pm 2\int_{-\infty}^\infty(\partial_x\phi)\sin\frac{\phi}{2}\,\dd x=\pm 4\bigl(\cos\tfrac{\phi_-}{2}-\cos\tfrac{\phi_+}{2}\bigr)
+\]
+を $|Q|=1$ のセクター（あるいは単調列の分解）で評価すれば，より精密には任意の $C^1$ 関数 $\phi$ について $\frac{1}{2}(\partial_x\phi)^2+2\sin^2\frac{\phi}{2}\ge 2|\partial_x\phi|\bigl|\sin\frac{\phi}{2}\bigr|\ge 2\bigl(\pm\partial_x\phi\bigr)\bigl|\sin\frac{\phi}{2}\bigr|$ となるので，置換 $\dd\bigl(-4\int_0^{\phi/2}|\sin\theta|\dd\theta\bigr)$ により $\int_{-\infty}^\infty 2|\sin\frac{\phi}{2}|\,|\partial_x\phi|\,\dd x\ge 4\bigl|\int_{\phi_-/2}^{\phi_+/2}|\sin\theta|\,\dd\theta\bigr|=4|Q|\int_0^\pi\sin\theta\,\dd\theta=8|Q|$ を得る（なぜなら $2\int_0^\pi\sin\theta\,\dd\theta$ ではなく $4\int_0^\pi\sin\theta\,\dd\theta=8$ だからである）．
+
+(2) $|Q|=1$ で等号が成り立つには $\partial_t\phi\equiv 0$ かつ $\partial_x\phi=\pm 2\sin\frac{\phi}{2}$（符号が一定）が必要十分である（この $1$ 階式を微分すると $\partial_x^2\phi=\pm\cos\frac{\phi}{2}\cdot\partial_x\phi=2\sin\frac{\phi}{2}\cos\frac{\phi}{2}=\sin\phi$ となり自動的に静的 sine-Gordon 方程式を満たす）．$\phi\in(0,2\pi)$ で変数分離すると $\frac{\dd\phi}{2\sin(\phi/2)}=\frac{\dd(\phi/2)}{\sin(\phi/2)}=\dd(\log\tan\frac{\phi}{4})=\pm\dd x$ ゆえ，$\tan\frac{\phi}{4}=\ee^{\pm(x-x_0)}$ すなわち $\phi_\pm(x)=4\arctan(\ee^{\pm(x-x_0)})$ が得られる．sine-Gordon 方程式は $1+1$ 次元 Lorentz 不変ゆえ，$\tilde x=\gamma(x-vt)$（$\gamma=(1-v^2)^{-1/2}$）への代入も厳密解となる．
+\end{proof}
+
+\begin{remark}[高次元ゲージ場のソリトンへの原型]
+$E[\phi]\ge 8|Q|$ の導出で用いた「$2$ 次エネルギー汎関数の平方完成＋全微分（位相不変量）」の構造は，後の第 5 部 ch68 \S\ref{sec:68-7} の Bogomolny 単極子方程式および ch69 \S\ref{sec:69-2} の $4$ 次元自己双対 Yang--Mills インスタントンにおける作用の下界 $S_{\mathrm{YM}}\ge 8\pi^2|k|$ の最も見通しのよい $1$ 次元原型である．
+\end{remark}
+
+\subsection{KdV 方程式・Lax 対とスペクトル不変性}
+
+次に，浅水波・プラズマ波動の弱非線形分散モデルとして現れる \textbf{KdV（Korteweg--de Vries）方程式}\index{KdVほうていしき@KdV 方程式}
+\begin{equation}\label{eq:37-kdv}
+u_t-6uu_x+u_{xxx}=0\qquad(t\in\R,\ x\in\R)
+\end{equation}
+を考える（時刻 $t$ ごとに $x\to\pm\infty$ で急速に減衰する滑らかな実数値解 $u(t,\cdot)\in\Sch(\R)$ を扱う）．
+
+\begin{example}[KdV 1-ソリトン解]\label{ex:37-kdv-soliton}
+任意のパラメータ $\kappa>0$, $x_0\in\R$ に対し
+\[
+u(t,x)\defeq -2\kappa^2\operatorname{sech}^2\bigl(\kappa(x-4\kappa^2 t-x_0)\bigr)
+\]
+は \eqref{eq:37-kdv} の厳密解である（速度 $4\kappa^2$ が振幅 $2\kappa^2$ に比例する）．実際，$\xi\defeq\kappa(x-4\kappa^2 t-x_0)$，$s\defeq\operatorname{sech}\xi$ とおくと $(s^2)_\xi=-2s^2\tanh\xi$，$(s^2)_{\xi\xi\xi}=-8s^2\tanh\xi+24s^4\tanh\xi$ なので，$u_t=-16\kappa^5 s^2\tanh\xi$，$-6uu_x=48\kappa^5 s^4\tanh\xi$，$u_{xxx}=16\kappa^5 s^2\tanh\xi-48\kappa^5 s^4\tanh\xi$ となり和が恒等的に $0$ になる．
+\end{example}
+
+\begin{definition}[Lax 対]\label{def:37-lax-pair}
+\index{Laxつい@Lax 対}%
+時刻 $t$ に依存する空間上の微分作用素の組 $(L(t),B(t))$ が発展方程式の \textbf{Lax 対}であるとは，$L_t=[B,L]\defeq BL-LB$（ただし $L_t$ は時間 $t$ に関する係数微分）がその発展方程式と同値になることをいう．KdV 方程式 \eqref{eq:37-kdv} に対しては，$1$ 次元 Schrödinger 作用素と $3$ 階歪対称作用素
+\[
+L(t)\defeq -\partial_x^2+u(t,x),\qquad B(t)\defeq -4\partial_x^3+6u(t,x)\partial_x+3u_x(t,x)
+\]
+をとる（$L(t)$ は $\Dom(L)=H^2(\R)\subset L^2(\R)$ で自己共役，$B(t)$ は $\Sch(\R)$ 上で形式的に歪対称 $B^*=-B$ である）．
+\end{definition}
+
+\begin{theorem}[KdV 方程式の Lax 表示・等スペクトル性と無限個の保存則]\label{thm:37-kdv-lax}
+$u(t,\cdot)\in\Sch(\R)$ が滑らかに $t$ に依存するとし，定義~\ref{def:37-lax-pair} の $(L(t),B(t))$ を考える．
+\begin{enumerate}
+\item 交換子 $[B,L]$ は（微分作用素として $\partial_x^3,\partial_x^2,\partial_x$ の項がすべて相殺して）単なる乗法作用素
+\[
+[B,L]=6uu_x-u_{xxx}
+\]
+に等しい．したがって $L_t=[B,L]$ は KdV 方程式 $u_t-6uu_x+u_{xxx}=0$ と同値である．
+\item （\textbf{等スペクトル変形}\index{とうすぺくとるへんけい@等スペクトル変形}）$u$ が \eqref{eq:37-kdv} を満たすとき，$L(t)$ の離散固有値 $\lambda(t)$（固有関数 $\psi(t,\cdot)\in H^2(\R)$, $\norm{\psi(t)}_{L^2}=1$ が $t$ につき微分可能と仮定する）は時間によらない：$\frac{\dd\lambda}{\dd t}=0$．
+\item \eqref{eq:37-kdv} の解は次の最初の $3$ 個を含む無限系列の保存量（\RLabel{引用}Gardner--Greene--Kruskal--Miura 1967, Lax 1968；\cite{C04} 関連）を保存する：
+\[
+I_1[u]\defeq\int_{-\infty}^\infty u\,\dd x,\qquad I_2[u]\defeq\int_{-\infty}^\infty u^2\,\dd x,\qquad I_3[u]\defeq\int_{-\infty}^\infty\bigl(u_x^2+2u^3\bigr)\dd x.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 任意の $\psi\in C^\infty(\R)$ に対し Leibniz 則で直接展開すると，
+\begin{align*}
+B(L\psi)&=-4(-\psi''+u\psi)'''+6u(-\psi''+u\psi)'+3u_x(-\psi''+u\psi)\\
+&=4\psi^{(5)}-10u\psi'''-15u_x\psi''+(6u^2-12u_{xx})\psi'+(9uu_x-4u_{xxx})\psi,\\
+L(B\psi)&=-(-4\psi'''+6u\psi'+3u_x\psi)''+u(-4\psi'''+6u\psi'+3u_x\psi)\\
+&=4\psi^{(5)}-10u\psi'''-15u_x\psi''+(6u^2-12u_{xx})\psi'+(3uu_x-3u_{xxx})\psi
+\end{align*}
+となる（$\psi^{(5)},\psi''',\psi'',\psi'$ の係数はすべて一致する）．差をとれば $[B,L]\psi=(6uu_x-u_{xxx})\psi$ であり，$L_t\psi=u_t\psi$ と合わせて $L_t=[B,L]\iff u_t=6uu_x-u_{xxx}$ を得る．
+
+(2) $L(t)\psi(t)=\lambda(t)\psi(t)$ と $\ip{\psi}{\psi}=1$ から $\lambda(t)=\ip{\psi}{L\psi}$ である．$t$ で微分し $L$ の対称性および $\frac{\dd}{\dd t}\ip{\psi}{\psi}=0$ を用いると，
+\[
+\dot\lambda=\ip{\dot\psi}{L\psi}+\ip{\psi}{\dot L\psi}+\ip{\psi}{L\dot\psi}=\lambda\bigl(\ip{\dot\psi}{\psi}+\ip{\psi}{\dot\psi}\bigr)+\ip{\psi}{[B,L]\psi}=\ip{\psi}{(BL-LB)\psi}
+\]
+となる．$\ip{\psi}{BL\psi}=\lambda\ip{\psi}{B\psi}$ かつ $\ip{\psi}{LB\psi}=\ip{L\psi}{B\psi}=\lambda\ip{\psi}{B\psi}$ なので右辺は相殺して $\dot\lambda=0$ である（実際には $U_t=BU, U(0)=I$ がユニタリ発展を定め $U(t)^*L(t)U(t)=L(0)$ となり，スペクトル全体が保存される）．
+
+(3) $x\to\pm\infty$ で $u$ とその空間微分が急減少することから境界項が消え，
+\begin{align*}
+\frac{\dd}{\dd t}I_1[u]&=\int_{-\infty}^\infty(3u^2-u_{xx})_x\,\dd x=0,\\
+\frac{\dd}{\dd t}I_2[u]&=\int_{-\infty}^\infty 2u(6uu_x-u_{xxx})\,\dd x=\int_{-\infty}^\infty\bigl(4u^3+u_x^2\bigr)_x\,\dd x=0,\\
+\frac{\dd}{\dd t}I_3[u]&=\int_{-\infty}^\infty\bigl(2u_x u_{xt}+6u^2 u_t\bigr)\dd x=2\int_{-\infty}^\infty(3u^2-u_{xx})u_t\,\dd x=\int_{-\infty}^\infty\bigl((3u^2-u_{xx})^2\bigr)_x\,\dd x=0
+\end{align*}
+を得る（第 3 式最後の等号では $u_t=(3u^2-u_{xx})_x$ を用いた）．
+\end{proof}
+
+\begin{remark}[逆散乱法と量子散乱（ch59--ch60）との結合]
+定理~\ref{thm:37-kdv-lax}(2) が示すように，KdV 方程式のもとで時間発展するポテンシャル $u(t,x)$ をもつ Schrödinger 作用素 $L(t)=-\partial_x^2+u(t,x)$ の束縛状態エネルギー $\lambda_k=-\kappa_k^2$ は不変であり，さらに連続スペクトルにおける反射係数 $R(t,k)$（後の ch60）も線形方程式 $\dot R=8\ii k^3 R$ に従って単純に時間発展する（\textbf{逆散乱法}\index{ぎゃくさんらんほう@逆散乱法}）．例~\ref{ex:37-kdv-soliton} の $1$-ソリトン解は反射係数が恒等的に $0$（無反射ポテンシャル）で束縛状態がちょうど $1$ 個の $L(t)$ に対応し，$N$-ソリトン衝突後に各ソリトンが波形・速度を保ったまま（位相シフトのみ受けて）すり抜ける理由も，散乱データの線形時間発展と Gel'fand--Levitan--Marchenko 積分方程式によるポテンシャル再構成に帰着される．
+\end{remark}
+
+\subsection*{\S\ref{sec:37-7} の演習}
+
+\begin{exercise}\label{ex:37-s7-kdv-conserved}
+例~\ref{ex:37-kdv-soliton} の時刻 $t=0$，$x_0=0$ の $1$-ソリトンポテンシャル $u_0(x)=-2\kappa^2\operatorname{sech}^2(\kappa x)$ に対し，$\psi_0(x)=\operatorname{sech}(\kappa x)$ が $L=-\partial_x^2+u_0(x)$ の固有値 $-\kappa^2$ の束縛状態であることを直接微分で確かめ，また保存量 $I_1[u_0],I_2[u_0]$ を計算せよ．
+\end{exercise}
+\begin{solution}
+$s=\operatorname{sech}(\kappa x)$ に対し $s''=\kappa^2(s-2s^3)$ ゆえ，$-s''-2\kappa^2 s^3=-\kappa^2 s$ となり固有値 $-\kappa^2$ を得る（$s\in H^2(\R)$）．さらに $\int_{-\infty}^\infty \operatorname{sech}^2(\kappa x)\,\dd x=\frac{2}{\kappa}$，$\int_{-\infty}^\infty \operatorname{sech}^4(\kappa x)\,\dd x=\frac{4}{3\kappa}$ から $I_1[u_0]=-4\kappa$，$I_2[u_0]=\frac{16}{3}\kappa^3$ であり，どちらも時刻 $t$ に依らない．
+\end{solution}
