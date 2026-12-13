@@ -1,6 +1,6 @@
 \section{CCR 量子化関手}\label{sec:81-2}
 
-各 $\boldsymbol M\in\mathbf{Loc}$ 上で，Klein--Gordon 作用素 $P_M\defeq\Box_g-m^2-\xi R_g$（$m\ge0$，$\xi\in\R$，$R_g$ はスカラー曲率）を考える．これは正規双曲型であり，遅延・先進 Green 作用素 $G_{M,\pm}$ と因果伝播子 $G_M\defeq G_{M,+}-G_{M,-}$ をもつ（ch43 定理~\ref{thm:43-green}）．
+各 $\boldsymbol M\in\mathbf{Loc}$ 上で，Klein--Gordon 作用素 $P_M\defeq\Box_g-m^2-\xi R_g$（$m\ge0$，$\xi\in\R$，$R_g$ はスカラー曲率）を考える．これは正規双曲型であり，遅延・先進 Green 作用素 $G_{M,\pm}$ と因果伝播子 $G_M\defeq G_{M,+}-G_{M,-}$ をもつ（ch43 定理~\ref{thm:43-green}；以下本節の構成は \cite{R19} 第 4 章に沿う）．
 
 \begin{definition}[シンプレクティック空間]\label{def:81-symplectic-space}
 \index{しんぷれくてぃっくくうかん@シンプレクティック空間}%
@@ -71,3 +71,32 @@ f-f'=P_Nu_+-P_N\bigl(\chi u_+-\chi u_-\bigr)=P_N\bigl((1-\chi)u_++\chi u_-\bigr)
 \end{itemize}
 共変性は関手性に置き換わる．Minkowski 時空の Poincaré 変換は $\mathbf{Loc}$ の自己同型射であり，関手性により代数の自己同型を与える．
 \end{remark}
+
+\begin{example}[1+1 次元膨張宇宙における粒子生成と Bogoliubov 係数]\label{ex:81-particle-creation}
+\index{りゅうしせいせい@粒子生成}%
+$M\defeq\R\times S^1$（$S^1\defeq\R/L\Z$，空間周長 $L>0$）上の 1+1 次元平坦 FLRW 計量 $g=-\dd t^2+a(t)^2\dd x^2$（計量符号 $(-,+)$）を考える．共形時間 $\dd\eta\defeq\dd t/a(t)$ をとれば $g=a(\eta)^2(-\dd\eta^2+\dd x^2)$ となり，$S^1$ はコンパクトな Cauchy 超曲面を与えるので $\boldsymbol M=(M,g,\mathfrak o,\mathfrak t)\in\mathbf{Loc}$ である．スケール因子を $a(\eta)^2\defeq A+B\tanh(\rho\eta)$（$A>B>0$，$\rho>0$）と選ぶと，$\eta\to-\infty$ で $a(\eta)\to a_{\mathrm{in}}\defeq\sqrt{A-B}$，$\eta\to+\infty$ で $a(\eta)\to a_{\mathrm{out}}\defeq\sqrt{A+B}$ に漸近し，過去および未来の漸近領域は静的である．
+
+2 次元では $\sqrt{-g}=a(\eta)^2$，$g^{\eta\eta}=-a(\eta)^{-2}$，$g^{xx}=a(\eta)^{-2}$ より $\Box_g\phi=a(\eta)^{-2}(-\partial_\eta^2+\partial_x^2)\phi$ となるので，質量 $m>0$（$\xi=0$）の Klein--Gordon 方程式 $(\Box_g-m^2)\phi=0$ は
+\[
+(\partial_\eta^2-\partial_x^2+m^2a(\eta)^2)\phi=0
+\]
+に帰着する．空間の Fourier 展開 $\phi(\eta,x)=\sum_{k\in\frac{2\pi}{L}\Z}L^{-1/2}u_k(\eta)e^{\ii kx}$ の各モード方程式は $u_k''(\eta)+(k^2+m^2(A+B\tanh(\rho\eta)))u_k(\eta)=0$ である．$\omega_{\mathrm{in}}(k)\defeq\sqrt{k^2+m^2a_{\mathrm{in}}^2}$，$\omega_{\mathrm{out}}(k)\defeq\sqrt{k^2+m^2a_{\mathrm{out}}^2}$，$\omega_\pm\defeq\frac12(\omega_{\mathrm{out}}\pm\omega_{\mathrm{in}})$ とおき，変数変換 $z\defeq\frac12(1+\tanh(\rho\eta))=(1+e^{-2\rho\eta})^{-1}\in(0,1)$ を行うと，$\eta\to-\infty$（$z\to0$）で正振動数 $u_k^{\mathrm{in}}(\eta)\sim(2\omega_{\mathrm{in}})^{-1/2}e^{-\ii\omega_{\mathrm{in}}\eta}$ に漸近する解は Gauss 超幾何関数を用いて
+\[
+u_k^{\mathrm{in}}(\eta)=\frac{1}{\sqrt{2\omega_{\mathrm{in}}}}z^{-\frac{\ii\omega_{\mathrm{in}}}{2\rho}}(1-z)^{\frac{\ii\omega_{\mathrm{out}}}{2\rho}}\,{}_2F_1\!\left(\frac{\ii\omega_-}{\rho},\,1+\frac{\ii\omega_-}{\rho};\,1-\frac{\ii\omega_{\mathrm{in}}}{\rho};\,z\right)
+\]
+と解け，同様に $\eta\to+\infty$（$1-z\sim e^{-2\rho\eta}\to0$）で $u_k^{\mathrm{out}}(\eta)\sim(2\omega_{\mathrm{out}})^{-1/2}e^{-\ii\omega_{\mathrm{out}}\eta}$ に漸近する解 $u_k^{\mathrm{out}}$ を得る．
+
+Cauchy 面 $\Sigma_\eta=\{\eta\}\times S^1$ の未来向き単位法線は $n=a(\eta)^{-1}\partial_\eta$，誘導体積要素は $a(\eta)\dd x$ なので，ch43 定理~\ref{thm:43-symplectic} のシンプレクティック形式は $\sigma_M(u,v)=\int_{S^1}(u\,\partial_\eta v-(\partial_\eta u)\,v)\dd x$ となる．保存内積 $(\psi_1,\psi_2)_{\mathrm{KG}}\defeq\ii\sigma_M(\bar\psi_1,\psi_2)$ に関して $\psi_k^{\mathrm{in/out}}(\eta,x)\defeq L^{-1/2}u_k^{\mathrm{in/out}}(\eta)e^{\ii kx}$ は正規直交性 $(\psi_k,\psi_{k'})_{\mathrm{KG}}=\delta_{k,k'}$，$(\psi_k,\bar\psi_{k'})_{\mathrm{KG}}=0$ を満たす．超幾何関数の接続公式（$z\to1$）から $u_k^{\mathrm{in}}(\eta)=\alpha_k u_k^{\mathrm{out}}(\eta)+\beta_k\overline{u_k^{\mathrm{out}}(\eta)}$ と展開され，Wronskian 保存より $|\alpha_k|^2-|\beta_k|^2=1$ かつ
+\[
+|\beta_k|^2=\frac{\sinh^2(\pi\omega_-/\rho)}{\sinh(\pi\omega_{\mathrm{in}}/\rho)\sinh(\pi\omega_{\mathrm{out}}/\rho)}>0\qquad(m>0,\ B\ne0)
+\]
+を得る（$|\Gamma(\ii y)|^2=\frac{\pi}{y\sinh(\pi y)}$，$|\Gamma(1+\ii y)|^2=\frac{\pi y}{\sinh(\pi y)}$ による）．したがって，場の展開 $\phi=\sum_k\bigl(a_k^{\mathrm{in}}\psi_k^{\mathrm{in}}+(a_k^{\mathrm{in}})^*\overline{\psi_k^{\mathrm{in}}}\bigr)=\sum_k\bigl(a_k^{\mathrm{out}}\psi_k^{\mathrm{out}}+(a_k^{\mathrm{out}})^*\overline{\psi_k^{\mathrm{out}}}\bigr)$ の生成・消滅作用素は Bogoliubov 変換 $a_k^{\mathrm{out}}=\alpha_k a_k^{\mathrm{in}}+\bar\beta_k(a_{-k}^{\mathrm{in}})^*$（$\beta_{-k}=\beta_k$）で結ばれ，過去漸近真空 $\Omega_{\mathrm{in}}$（$a_k^{\mathrm{in}}\Omega_{\mathrm{in}}=0$）における未来粒子数作用素 $N_{\mathrm{out}}\defeq\sum_k(a_k^{\mathrm{out}})^*a_k^{\mathrm{out}}$ の期待値は
+\[
+\ip{\Omega_{\mathrm{in}}}{N_{\mathrm{out}}\Omega_{\mathrm{in}}}=\sum_{k\in\frac{2\pi}{L}\Z}|\beta_k|^2>0
+\]
+となる．$|k|\to\infty$ で $\omega_-\sim\frac{m^2(a_{\mathrm{out}}^2-a_{\mathrm{in}}^2)}{4|k|}$ より $|\beta_k|^2=O(|k|^{-2}e^{-2\pi|k|/\rho})$ と指数減衰するので，ch62 命題~\ref{prop:62-bogoliubov} の反線形部分の Hilbert--Schmidt ノルム平方 $\norm{v}_{\mathrm{HS}}^2=\sum_k|\beta_k|^2$ は有限であり，Shale の定理（ch62 定理~\ref{thm:62-shale}）によって $\mathrm{in}$ 表現と $\mathrm{out}$ 表現はユニタリ同値となる（空間が非コンパクトな $\R$ の場合には単位体積あたり一様に粒子が生成されるため総数は発散し，両真空は非同値となる）．さらに急膨張極限 $\omega_{\mathrm{out}}\gg\max(\omega_{\mathrm{in}},\rho)$ では
+\[
+|\beta_k|^2\sim\frac{e^{\pi(\omega_{\mathrm{out}}-\omega_{\mathrm{in}})/\rho}/4}{\sinh(\pi\omega_{\mathrm{in}}/\rho)\cdot e^{\pi\omega_{\mathrm{out}}/\rho}/2}=\frac{1}{e^{2\pi\omega_{\mathrm{in}}/\rho}-1}
+\]
+となり，温度 $\rho/(2\pi)$ の Planck 分布型のスペクトルが現れる．このように同一の局所共変代数 $\mathfrak A(\boldsymbol M)$ 上でも漸近真空は一意でなく，一般の曲がった時空には優先される真空が存在しない（次節 \S\ref{sec:81-3}）．
+\end{example}
