@@ -38,12 +38,40 @@ $t>0$ とし，$[0,t]$ の（確率変数によらない）分割 $\Pi_n$ の幅
 $\Delta_k=B_{t_{k+1}}-B_{t_k}$ は独立で $\mathbb E[\Delta_k^2]=\delta_k\defeq t_{k+1}-t_k$, $\mathrm{Var}(\Delta_k^2)=\mathbb E[\Delta_k^4]-\delta_k^2=3\delta_k^2-\delta_k^2=2\delta_k^2$（標準正規変数 $Z$ について $\mathbb E[Z^4]=3$：$\int z^3\cdot ze^{-z^2/2}\dd z$ を部分積分して $3\int z^2e^{-z^2/2}\dd z$）．よって $\mathbb E[(\sum\Delta_k^2-t)^2]=\sum2\delta_k^2\le2t\max\delta_k\to0$．
 \end{proof}
 
-\begin{remark}[連続時間の遷移半群と生成作用素]
-\S\ref{sec:10-6} の離散時間 Markov 連鎖における推移行列の冪 $P^n$ の連続時間版として，Brown 運動は有界可測関数 $f$ に対し
+\begin{proposition}[Brown 運動の遷移半群と生成作用素]\label{prop:10-bm-semigroup}
+\index{せんいはんぐん@遷移半群}\index{せいせいさようそ@生成作用素}%
+$d$ 個の独立な標準 Brown 運動 $B_t^{(1)},\dots,B_t^{(d)}$ からなる $\R^d$ 値の標準 Brown 運動 $B_t\defeq(B_t^{(1)},\dots,B_t^{(d)})$（$t\ge0$）について，有界可測関数 $f\colon\R^d\to\R$ に対し
 \[
-(P_tf)(x)\defeq\mathbb E[f(x+B_t)]=\int_\R p_t(x,y)f(y)\,\dd y,\qquad p_t(x,y)\defeq\frac{1}{\sqrt{2\pi t}}e^{-(x-y)^2/(2t)}\quad(t>0)
+(P_t f)(x)\defeq\mathbb E[f(x+B_t)]=\int_{\R^d} p_t(x,y)f(y)\,\dd y,\qquad p_t(x,y)\defeq(2\pi t)^{-d/2}e^{-|x-y|^2/(2t)}\quad(t>0)
 \]
-で与えられる遷移核（熱核）と半群 $P_{t+s}=P_tP_s$ を定める（増分の独立性と正規性による）．$f\in C_c^2(\R)$ に対しては $B_t=\sqrt t\,Z$（$Z\sim N(0,1)$）を用いて Taylor 展開 $f(x+\sqrt t Z)-f(x)=f'(x)\sqrt t Z+\frac12 f''(x)tZ^2+tZ^2R(x,\sqrt t Z)$（$|R|\le\norm{f''}_\infty$，$R(x,y)\to0$ ($y\to0$)）をとり期待値をとれば，優収束定理により $\frac{(P_tf)(x)-f(x)}{t}\to\frac12f''(x)$（一様収束）が従う．一般の作用素半群（$C_0$ 半群）と生成作用素および熱核 $e^{t\Delta}$ の理論は後の ch14 \S\ref{sec:14-3}（定理~\ref{thm:14-heat}），連続時間 Markov 過程の非平衡模型は後の ch53 \S\ref{sec:53-4}，さらに $\R^n$ 上の Brown 運動に対する $e^{-t(-\frac12\Delta+V)}$ の表現は後の ch58 \S\ref{sec:58-7}（Feynman--Kac の公式，定理~\ref{thm:58-feynman-kac}）で扱う．
+（$P_0 f\defeq f$）とおく．このとき次が成り立つ：
+\begin{enumerate}
+\item（半群性）任意の $s,t\ge0$ と有界可測関数 $f$ に対し $P_{t+s}f=P_t(P_s f)$．
+\item（生成作用素）任意の $f\in C_c^2(\R^d)$ に対し，$\lim_{t\downarrow0}\sup_{x\in\R^d}\bigl|\frac{(P_t f)(x)-f(x)}{t}-\frac12\Delta f(x)\bigr|=0$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $s=0$ または $t=0$ のときは明らか．$s,t>0$ とする．独立増分性より $B_{t+s}=B_t+(B_{t+s}-B_t)$ であり，$B_{t+s}-B_t$ は $B_t$ と独立で $B_s$ と同分布（平均 $0$，共分散行列 $sI_d$ の正規分布）である．したがって Fubini の定理により
+\[
+(P_{t+s}f)(x)=\mathbb E\bigl[f\bigl(x+B_t+(B_{t+s}-B_t)\bigr)\bigr]=\int_{\R^d}\mathbb E\bigl[f(x+y+B_s)\bigr]p_t(0,y)\,\dd y=\int_{\R^d}p_t(x,z)(P_s f)(z)\,\dd z=(P_t(P_s f))(x).
+\]
+(2) $f\in C_c^2(\R^d)$ より $\Delta f$ や 2 階偏導関数 $\partial_j\partial_k f$ は有界かつ一様連続である．$B_t=\sqrt t\,Z$（$Z=(Z_1,\dots,Z_d)\sim N(0,I_d)$）と書くと，Taylor の定理（ch03）により各 $x\in\R^d$ で
+\[
+f(x+\sqrt t\,Z)-f(x)=\sqrt t\sum_{j=1}^d\partial_j f(x)Z_j+\frac{t}{2}\sum_{j,k=1}^d\partial_j\partial_k f(x)Z_j Z_k+t\sum_{j,k=1}^d R_{jk}(x,\sqrt t\,Z)Z_j Z_k
+\]
+と展開でき，ここで $|R_{jk}(x,h)|\le\sup_{\theta\in[0,1]}|\partial_j\partial_k f(x+\theta h)-\partial_j\partial_k f(x)|$ である．$\mathbb E[Z_j]=0$ および $\mathbb E[Z_j Z_k]=\delta_{jk}$ より期待値をとると
+\[
+\frac{(P_t f)(x)-f(x)}{t}-\frac12\Delta f(x)=\sum_{j,k=1}^d\mathbb E\bigl[R_{jk}(x,\sqrt t\,Z)Z_j Z_k\bigr].
+\]
+任意の $\varepsilon>0$ に対し，2 階導関数の一様連続性より $|h|\le\delta$ ならばすべての $x,j,k$ で $|R_{jk}(x,h)|<\varepsilon$ となる $\delta>0$ がとれる．また常に $|R_{jk}|\le 2\max_{l,m}\norm{\partial_l\partial_m f}_\infty\eqdef M$ であるから，Cauchy--Schwarz の不等式と Chebyshev の不等式により
+\[
+\bigl|\mathbb E[R_{jk}(x,\sqrt t\,Z)Z_j Z_k]\bigr|\le\varepsilon\,\mathbb E[|Z_j Z_k|]+M\,\mathbb E\bigl[|Z_j Z_k|\1_{\{\sqrt t|Z|>\delta\}}\bigr]\le\varepsilon+M(\mathbb E[Z_j^2Z_k^2])^{1/2}\mathbb P(\sqrt t|Z|>\delta)^{1/2}
+\]
+を得る（$\mathbb E[|Z_j Z_k|]\le(\mathbb E[Z_j^2]\mathbb E[Z_k^2])^{1/2}=1$）．$\mathbb P(\sqrt t|Z|>\delta)\le\frac{t\mathbb E[|Z|^2]}{\delta^2}=\frac{dt}{\delta^2}\to0$（$t\downarrow0$）は $x$ によらないので，一様収束が示された．
+\end{proof}
+
+\begin{remark}[連続時間の遷移半群と生成作用素]
+命題~\ref{prop:10-bm-semigroup} は \S\ref{sec:10-6} の離散時間 Markov 連鎖における推移行列の冪 $P^n$ の連続時間版（Feller 半群）であり，Brown 運動の生成作用素は $\frac12\Delta$ で与えられる．一般の作用素半群（$C_0$ 半群）と生成作用素および熱核 $e^{t\Delta}$ の理論は後の ch14 \S\ref{sec:14-3}（定理~\ref{thm:14-heat}），連続時間 Markov 過程の非平衡模型（過減衰 Langevin 方程式・Fokker--Planck 方程式を含む）は後の ch53 \S\ref{sec:53-4}・\S\ref{sec:53-7}，さらに $\R^d$ 上の Brown 運動に対する $e^{-t(-\frac12\Delta+V)}$ の表現は後の ch58 \S\ref{sec:58-7}（Feynman--Kac の公式，定理~\ref{thm:58-feynman-kac}）で扱う．
 \end{remark}
 
 \begin{physics}
