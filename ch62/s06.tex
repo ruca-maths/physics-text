@@ -74,3 +74,74 @@ $\mathfrak h=\ell^2(\N)$ の各モードを同じ $r>0$ でスクイーズする
 \begin{proof}
 $\norm v_{\mathrm{HS}}^2=\sum_k\sinh^2r=\infty$ で，Shale の定理による．直接には：1 モードのスクイーズ真空 $\Omega_r$（$b\Omega_r=0$）と Fock 真空の重なりは $|\ip\Omega{\Omega_r}|=(\cosh r)^{-1/2}$（演習）で，実装するユニタリが存在すれば $n$ モード分の重なりは $(\cosh r)^{-n/2}\to0$ となり，新しい真空が Fock 空間に存在しない．
 \end{proof}
+
+\subsection{物理的応用：Bogoliubov 超流動と BCS 超伝導}\label{subsec:62-superfluid-bcs}
+
+前小節まででは無限自由度の極限における一般的障害（Shale の定理）を述べたが，有限体積あるいは有限個の各運動量モード対 $k,-k$ 上での 2 モード Bogoliubov 変換は，凝縮系物理学の二大巨視的量子現象——ボソン気体の超流動とフェルミオン系の BCS 超伝導——を厳密に対角化する中心道具である．
+
+\begin{proposition}[弱相互作用ボソン気体の Bogoliubov 対角化と超流動]\label{prop:62-bogoliubov-superfluid}
+\index{Bogoliubovちょうりゅうどう@Bogoliubov 超流動}\index{Landauりんかいそくど@Landau 臨界速度}%
+体積 $V=L^3$ の周期箱 $[0,L]^3$ 上の $N$ 個のスピン $0$ ボソン（$\hbar=1$，$\epsilon_k\defeq\frac{\abs{k}^2}{2m}$，$k\in\frac{2\pi}{L}\Z^3$）が接触斥力 $g>0$ で相互作用するとき，凝縮状態 $k=0$ の占有数 $N_0\gg 1$（凝縮体密度 $n_0\defeq N_0/V$）に対する 2 次揺らぎ近似（Bogoliubov 切断）は有効 Hamiltonian
+\[
+H_{\mathrm{Bog}}=\frac{gN^2}{2V}+\frac12\sum_{k\neq 0}\Bigl[(\epsilon_k+gn_0)(a_k^*a_k+a_{-k}^*a_{-k})+gn_0(a_k^*a_{-k}^*+a_ka_{-k})\Bigr]
+\]
+を与える．命題~\ref{prop:62-bogoliubov} の 2 モードボソン Bogoliubov 変換
+\[
+b_k\defeq u_k a_k+v_k a_{-k}^*,\qquad u_k\defeq\cosh r_k,\quad v_k\defeq\sinh r_k,\quad \tanh(2r_k)=\frac{gn_0}{\epsilon_k+gn_0}
+\]
+を施すと，$b_k$ は正準交換関係 $[b_k,b_{k'}^*]=\delta_{kk'}$ を満たし，$H_{\mathrm{Bog}}$ は準粒子表示に対角化される：
+\[
+H_{\mathrm{Bog}}=E_0+\sum_{k\neq 0}\omega_k b_k^*b_k,\qquad
+\omega_k\defeq\sqrt{\epsilon_k^2+2gn_0\epsilon_k},\qquad
+E_0\defeq\frac{gN^2}{2V}+\frac12\sum_{k\neq 0}(\omega_k-\epsilon_k-gn_0).
+\]
+特に長波長極限では線形フォノン分散 $\omega_k\sim c_s\abs{k}$（音速 $c_s\defeq\sqrt{gn_0/m}$）となり，Landau 臨界速度 $v_c\defeq\inf_{k\neq 0}\frac{\omega_k}{\abs{k}}=c_s>0$ により $v<v_c$ の流速で素励起生成が禁止され，無散逸な超流動が実現する．
+\end{proposition}
+\begin{proof}
+$u_k^2-v_k^2=1$（$u_k,v_k\in\R$）より $[b_k,b_{k'}^*]=(u_k^2-v_k^2)\delta_{kk'}=\delta_{kk'}$，かつ $a_k=u_k b_k-v_k b_{-k}^*$（$r_{-k}=r_k$）である．$k\neq 0$ に対し
+\begin{align*}
+a_k^*a_k+a_{-k}^*a_{-k}&=\cosh(2r_k)(b_k^*b_k+b_{-k}^*b_{-k})+2v_k^2-\sinh(2r_k)(b_k^*b_{-k}^*+b_kb_{-k}),\\
+a_k^*a_{-k}^*+a_ka_{-k}&=-\sinh(2r_k)(b_k^*b_k+b_{-k}^*b_{-k}+1)+\cosh(2r_k)(b_k^*b_{-k}^*+b_kb_{-k})
+\end{align*}
+が成り立つ．したがって非対角項 $(b_k^*b_{-k}^*+b_kb_{-k})$ の係数は $-(\epsilon_k+gn_0)\sinh(2r_k)+gn_0\cosh(2r_k)$ であり，$\tanh(2r_k)=\frac{gn_0}{\epsilon_k+gn_0}\in(0,1)$ により恒等的に $0$ となる．このとき $\omega_k=\sqrt{(\epsilon_k+gn_0)^2-(gn_0)^2}$ に対して $\cosh(2r_k)=\frac{\epsilon_k+gn_0}{\omega_k}$，$\sinh(2r_k)=\frac{gn_0}{\omega_k}$ となるため，対角係数および定数項は
+\[
+(\epsilon_k+gn_0)\cosh(2r_k)-gn_0\sinh(2r_k)=\omega_k,\qquad
+\frac12\bigl((\epsilon_k+gn_0)(\cosh(2r_k)-1)-gn_0\sinh(2r_k)\bigr)=\frac12(\omega_k-\epsilon_k-gn_0)
+\]
+と求まる（和 $\frac12\sum_{k\neq 0}$ は各対 $\{k,-k\}$ の 2 重和の $1/2$ により $\sum_{k\neq 0}\omega_k b_k^*b_k$ を与える）．また $\frac{\omega_k}{\abs{k}}=\sqrt{\frac{\abs{k}^2}{4m^2}+\frac{gn_0}{m}}$ は $\abs{k}\to 0$ で下限 $c_s=\sqrt{gn_0/m}$ に達する．壁に対して速度 $\boldsymbol v$ で流れる流体では Galilei 変換により励起エネルギーが $\omega_k+\boldsymbol v\cdot\boldsymbol k\ge(\frac{\omega_k}{\abs{k}}-\abs{\boldsymbol v})\abs{k}$ に移るため，$\abs{\boldsymbol v}<c_s$ では励起の自発的放出がエネルギー保存則から不可能になる．
+\end{proof}
+
+\begin{proposition}[BCS 有効 Hamiltonian の対角化と超伝導ギャップ]\label{prop:62-bcs}
+\index{BCSりろん@BCS 理論}\index{Cooperつい@Cooper 対}%
+引力的電子間相互作用（結合定数 $V_0>0$，Debye 振動数 $\omega_{\mathrm D}$ による遮断エネルギー幅 $\hbar\omega_{\mathrm D}$）を平均場近似（対ポテンシャル $\Delta\defeq V_0\sum_{k}\langle c_{-k\downarrow}c_{k\uparrow}\rangle=\abs{\Delta}e^{\ii\theta}$）で表した BCS 有効 Hamiltonian
+\[
+H_{\mathrm{BCS}}\defeq\sum_k\Bigl[\xi_k(c_{k\uparrow}^*c_{k\uparrow}+c_{-k\downarrow}^*c_{-k\downarrow})-\Delta c_{k\uparrow}^*c_{-k\downarrow}^*-\bar\Delta c_{-k\downarrow}c_{k\uparrow}\Bigr]+\frac{\abs{\Delta}^2}{V_0}
+\]
+（$\xi_k\defeq\epsilon_k-\mu$）を考える．$E_k\defeq\sqrt{\xi_k^2+\abs{\Delta}^2}$ とし，$\cos(2\phi_k)=\xi_k/E_k$，$\sin(2\phi_k)=\abs{\Delta}/E_k$ により $u_k\defeq\cos\phi_k\in\R$，$v_k\defeq e^{\ii\theta}\sin\phi_k$ を定め，命題~\ref{prop:62-fermi-bogoliubov} の Bogoliubov 準粒子生成消滅演算子
+\[
+\gamma_{k0}\defeq u_k c_{k\uparrow}-v_k c_{-k\downarrow}^*,\qquad \gamma_{k1}\defeq u_k c_{-k\downarrow}+v_k c_{k\uparrow}^*
+\]
+を定義する．すると次が成り立つ：
+\begin{enumerate}
+\item $\{\gamma_{k\sigma},\gamma_{k'\sigma'}^*\}=\delta_{kk'}\delta_{\sigma\sigma'}$，$\{\gamma_{k\sigma},\gamma_{k'\sigma'}\}=0$（CAR）を満たし，
+\[
+H_{\mathrm{BCS}}=\sum_k E_k(\gamma_{k0}^*\gamma_{k0}+\gamma_{k1}^*\gamma_{k1})+\sum_k(\xi_k-E_k)+\frac{\abs{\Delta}^2}{V_0}
+\]
+と対角化される（超伝導エネルギーギャップ $\inf_k E_k=\abs{\Delta}$）．
+\item \textbf{BCS 基底状態} $\ket{\Psi_{\mathrm{BCS}}}\defeq\prod_k(u_k+v_k c_{k\uparrow}^*c_{-k\downarrow}^*)\ket0$ はすべての $\gamma_{k0},\gamma_{k1}$ で消滅し（$\gamma_{k\sigma}\ket{\Psi_{\mathrm{BCS}}}=0$），定まった相対位相 $\theta$ の選択により粒子数の大域 $\U(1)$ 対称性を自発的に破る．
+\item 自己無撞着条件 $\Delta=V_0\sum_k\langle\Psi_{\mathrm{BCS}}|c_{-k\downarrow}c_{k\uparrow}|\Psi_{\mathrm{BCS}}\rangle$ はギャップ方程式 $1=V_0\sum_k\frac{1}{2E_k}$ を与え，Fermi 準位状態密度 $N(0)$ の弱結合領域 $N(0)V_0\ll 1$ では摂動論では到達不可能な非解析解 $\abs{\Delta}\approx 2\hbar\omega_{\mathrm D}\,e^{-1/(N(0)V_0)}$ を生む．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $u_k^2+\abs{v_k}^2=1$ より CAR が直接従い，逆変換は $c_{k\uparrow}=u_k\gamma_{k0}+v_k\gamma_{k1}^*$，$c_{-k\downarrow}=u_k\gamma_{k1}-v_k\gamma_{k0}^*$ となる．これを $H_{\mathrm{BCS}}$ に代入すると $\gamma\gamma^*$ の反交換関係より
+\begin{align*}
+c_{k\uparrow}^*c_{k\uparrow}+c_{-k\downarrow}^*c_{-k\downarrow}&=\cos(2\phi_k)(\gamma_{k0}^*\gamma_{k0}+\gamma_{k1}^*\gamma_{k1})+2\sin^2\phi_k+2u_k v_k\gamma_{k0}^*\gamma_{k1}^*+2u_k\bar v_k\gamma_{k1}\gamma_{k0},\\
+-\Delta c_{k\uparrow}^*c_{-k\downarrow}^*-\bar\Delta c_{-k\downarrow}c_{k\uparrow}&=\abs{\Delta}\sin(2\phi_k)(\gamma_{k0}^*\gamma_{k0}+\gamma_{k1}^*\gamma_{k1}-1)-\abs{\Delta}\cos(2\phi_k)\bigl(e^{\ii\theta}\gamma_{k0}^*\gamma_{k1}^*+e^{-\ii\theta}\gamma_{k1}\gamma_{k0}\bigr)
+\end{align*}
+を得る．$\xi_k\cdot 2u_kv_k-\abs{\Delta}e^{\ii\theta}\cos(2\phi_k)=e^{\ii\theta}(\xi_k\sin(2\phi_k)-\abs{\Delta}\cos(2\phi_k))=0$ により非対角対項は相殺し，対角係数は $\xi_k\cos(2\phi_k)+\abs{\Delta}\sin(2\phi_k)=E_k$，定数項は $2\xi_k\sin^2\phi_k-\abs{\Delta}\sin(2\phi_k)=\xi_k(1-\cos(2\phi_k))-\abs{\Delta}\sin(2\phi_k)=\xi_k-E_k$ となる．
+
+(2) 各モード対 $k$ に対し $(u_k+v_kc_{k\uparrow}^*c_{-k\downarrow}^*)\ket0$ のノルムは $u_k^2+\abs{v_k}^2=1$ であり，$\gamma_{k0}(u_k+v_kc_{k\uparrow}^*c_{-k\downarrow}^*)\ket0=(u_kv_k-v_ku_k)c_{-k\downarrow}^*\ket0=0$，かつ $c_{-k\downarrow}c_{k\uparrow}^*c_{-k\downarrow}^*\ket0=-c_{k\uparrow}^*\ket0$ より $\gamma_{k1}(u_k+v_kc_{k\uparrow}^*c_{-k\downarrow}^*)\ket0=(-u_kv_k+v_ku_k)c_{k\uparrow}^*\ket0=0$ となる（積の $k$ が異なる因子間では偶数個フェルミオン演算子ゆえ可換である）．したがって $\ket{\Psi_{\mathrm{BCS}}}$ は $E_k>0$ に対する $H_{\mathrm{BCS}}$ の一意な基底状態であり，異なる Cooper 対数の重ね合わせからなる．
+
+(3) $\langle\Psi_{\mathrm{BCS}}|c_{-k\downarrow}c_{k\uparrow}|\Psi_{\mathrm{BCS}}\rangle=\langle\Psi_{\mathrm{BCS}}|(u_k\gamma_{k1}-v_k\gamma_{k0}^*)(u_k\gamma_{k0}+v_k\gamma_{k1}^*)|\Psi_{\mathrm{BCS}}\rangle=u_kv_k=\frac{\Delta}{2E_k}$ である（これは自由パラメータ $\Delta$ に関する基底エネルギーの停留条件 $\frac{\partial E_{\mathrm{GS}}}{\partial\bar\Delta}=0$ と同値である）．よって $\Delta\neq 0$ で $1=V_0\sum_k\frac{1}{2E_k}$ を得，連続極限で $1=N(0)V_0\int_{-\hbar\omega_{\mathrm D}}^{\hbar\omega_{\mathrm D}}\frac{\dd\xi}{2\sqrt{\xi^2+\abs{\Delta}^2}}=N(0)V_0\operatorname{arsinh}\bigl(\frac{\hbar\omega_{\mathrm D}}{\abs{\Delta}}\bigr)$ より $\abs{\Delta}=\frac{\hbar\omega_{\mathrm D}}{\sinh(1/(N(0)V_0))}\approx 2\hbar\omega_{\mathrm D}e^{-1/(N(0)V_0)}$ が従う（\RLabel{引用}\cite{T06} 関連）．なお超伝導の電磁気学的帰結（Meissner 効果）と素粒子 Higgs 機構との構造的同型性は ch74 \S\ref{subsec:74-meissner} を参照せよ．
+\end{proof}
+
