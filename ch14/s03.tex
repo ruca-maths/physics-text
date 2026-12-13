@@ -1,13 +1,15 @@
 \section{作用素半群と Hille--Yosida の定理}\label{sec:14-3}
 
 \begin{definition}
-\index{しーぜろはんぐん@$C_0$ 半群}\index{しゅくしょうはんぐん@縮小半群}\index{せいせいし@生成子}%
-Banach 空間 $X$ 上の有界作用素の族 $\{T(t)\}_{t\ge0}$ が \textbf{$C_0$ 半群}であるとは，$T(0)=I$, $T(t+s)=T(t)T(s)$ で，各 $x$ について $t\mapsto T(t)x$ が連続であることをいう．$\norm{T(t)}\le1$ のとき\textbf{縮小半群}という．\textbf{生成子} $A$ は
+\index{しーぜろはんぐん@$C_0$ 半群}\index{しゅくしょうはんぐん@縮小半群}\index{せいせいし@生成子}\index{しーぜろぐん@$C_0$ 群}\index{れぞるべんとしゅうごう@レゾルベント集合}%
+Banach 空間 $X$ 上の有界作用素の族 $\{T(t)\}_{t\ge0}$ が \textbf{$C_0$ 半群}であるとは，$T(0)=I$, $T(t+s)=T(t)T(s)$（$t,s\ge0$）で，各 $x\in X$ について $t\mapsto T(t)x$ が連続であることをいう．$\norm{T(t)}\le1$ のとき\textbf{縮小半群}という．\textbf{生成子} $A$ は
 $\Dom(A)=\{x\mid\lim_{t\downarrow0}\frac{T(t)x-x}t\text{ が存在}\}$，$Ax=\lim_{t\downarrow0}\frac{T(t)x-x}t$
-で定める．$T(t)=e^{tA}$ と書く（ユニタリー群 $U(t)=e^{-\ii tH}$ は $A=-\ii H$ にあたる，ch12 定理~\ref{thm:12-stone}）．
+で定める．$T(t)=e^{tA}$ と書く．同様に，全実数 $t\in\R$ に対する有界作用素の族 $\{T(t)\}_{t\in\R}$ が $T(0)=I$，$T(t+s)=T(t)T(s)$（$t,s\in\R$）および各 $x\in X$ についての連続性 $t\mapsto T(t)x$ を満たすとき \textbf{$C_0$ 群}といい，$t\to0$ の極限で生成子 $A$ を定める（ユニタリー群 $U(t)=e^{-\ii tH}$ は $A=-\ii H$ を生成子とする $C_0$ 群にあたる，ch12 定理~\ref{thm:12-stone}）．
+
+また Banach 空間 $X$ 上の線形作用素 $A\colon\Dom(A)\subset X\to X$ についても，Hilbert 空間の場合（ch12 \S\ref{sec:12-1}, \S\ref{sec:12-5}）と同様に，グラフが $X\times X$ で閉のとき\textbf{閉}，\textbf{レゾルベント集合}を $\rho(A)\defeq\{\lambda\in\C\mid\lambda-A\colon\Dom(A)\to X\text{ は全単射}\}$ と定める（閉グラフ定理 ch09 定理~\ref{thm:09-closed-graph} により $R(\lambda)\defeq(\lambda-A)^{-1}\in\Bop(X)$；ch12 では $R_A(z)=(A-z)^{-1}$ と符号が逆であるが，$(\lambda-A)^{-1}=-R_A(\lambda)$ により第 1 レゾルベント方程式 $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$ が成り立つ）．
 \end{definition}
 
-\begin{lemma}\label{lem:14-generator}$T(t)$ を $C_0$ 縮小半群，$A$ をその生成子とする（Banach 空間値の連続関数の Riemann 積分を用いる）．
+\begin{lemma}\label{lem:14-generator}$T(t)$ を $C_0$ 縮小半群，$A$ をその生成子とする（Banach 空間値の連続関数の Riemann 積分を用いる；ch11 冒頭参照）．
 (1) $x\in X$ について $\int_0^tT(s)x\,\dd s\in\Dom(A)$, $A\int_0^tT(s)x\,\dd s=T(t)x-x$．特に $\Dom(A)$ は稠密．
 (2) $x\in\Dom(A)$ ならば $T(t)x\in\Dom(A)$, $\frac{\dd}{\dd t}T(t)x=AT(t)x=T(t)Ax$．
 (3) $A$ は閉．$\lambda>0$ について $\lambda\in\rho(A)$, $(\lambda-A)^{-1}x=\int_0^\infty e^{-\lambda t}T(t)x\,\dd t$, $\norm{(\lambda-A)^{-1}}\le1/\lambda$．
@@ -25,7 +27,7 @@ $\Dom(A)=\{x\mid\lim_{t\downarrow0}\frac{T(t)x-x}t\text{ が存在}\}$，$Ax=\li
 \begin{proof}
 必要性は補題~\ref{lem:14-generator}(3)．十分性：$R(\lambda)=(\lambda-A)^{-1}$ とし，\textbf{吉田近似} $A_\lambda=\lambda AR(\lambda)=\lambda^2R(\lambda)-\lambda$（有界）を考える．
 \emph{(i)} $\lambda R(\lambda)x\to x$（$\lambda\to\infty$）：$x\in\Dom(A)$ なら $\lambda R(\lambda)x-x=R(\lambda)Ax$ でノルム $\le\norm{Ax}/\lambda$，$\norm{\lambda R(\lambda)}\le1$ と稠密性で全体へ．したがって $x\in\Dom(A)$ について $A_\lambda x=\lambda R(\lambda)Ax\to Ax$．
-\emph{(ii)} $e^{tA_\lambda}$（有界作用素の指数関数，ch02 定理~\ref{thm:02-exp} の証明は Banach 空間上の有界作用素でそのまま通用する）は $e^{tA_\lambda}=e^{-\lambda t}e^{t\lambda^2R(\lambda)}$ で $\norm{e^{tA_\lambda}}\le e^{-\lambda t}e^{t\lambda^2\norm{R(\lambda)}}\le1$．
+\emph{(ii)} $e^{tA_\lambda}\defeq\sum_{k=0}^\infty\frac{t^kA_\lambda^k}{k!}$（有界作用素の指数関数；級数の収束と指数法則・微分公式は $M_n$ の場合 ch02 定理~\ref{thm:02-exp} の証明が Banach 空間上の有界作用素環 $\Bop(X)$ でそのまま通用する）は $e^{tA_\lambda}=e^{-\lambda t}e^{t\lambda^2R(\lambda)}$ で $\norm{e^{tA_\lambda}}\le e^{-\lambda t}e^{t\lambda^2\norm{R(\lambda)}}\le1$．
 \emph{(iii)} $A_\lambda$ と $A_\mu$ は可換（レゾルベント方程式）なので，$x\in\Dom(A)$ について
 $e^{tA_\lambda}x-e^{tA_\mu}x=\int_0^1\frac{\dd}{\dd s}\bigl(e^{tsA_\lambda}e^{t(1-s)A_\mu}x\bigr)\dd s=\int_0^1te^{tsA_\lambda}e^{t(1-s)A_\mu}(A_\lambda x-A_\mu x)\dd s$，
 ノルムは $\le t\norm{A_\lambda x-A_\mu x}\to0$．よって $T(t)x=\lim_{\lambda\to\infty}e^{tA_\lambda}x$ は有界な $t$ について一様に存在し，一様有界性と稠密性からすべての $x$ に延びる．$T(t)$ は縮小で半群性をもち，$t\mapsto T(t)x$ は連続関数の一様極限なので連続．
@@ -63,5 +65,7 @@ Fourier 変換（ch13 定理~\ref{thm:13-plancherel}）で $\Delta$ は乗法作
 \end{proof}
 
 \begin{remark}
-有界領域では $\Delta_D$（系~\ref{cor:14-dirichlet-laplacian}）が縮小半群 $e^{t\Delta_D}$ を生成し，固有関数展開 $e^{t\Delta_D}f=\sum_ke^{-\lambda_kt}\ip{\varphi_k}f\varphi_k$ により $\norm{e^{t\Delta_D}f}\le e^{-\lambda_1t}\norm f$（熱平衡への指数的な緩和）．逆向きの熱方程式 $\partial_tu=-\Delta u$ は不適切である：$\hat f$ が $|\xi|\approx k$ に集中する単位ベクトル $f_k$ について $\norm{e^{-t\Delta}f_k}\approx e^{tk^2}$ は $k\to\infty$ で発散し，データへの連続依存性が失われる．
+有界領域では $\Delta_D$（系~\ref{cor:14-dirichlet-laplacian}）が縮小半群 $e^{t\Delta_D}$ を生成し，固有関数展開 $e^{t\Delta_D}f=\sum_ke^{-\lambda_kt}\ip{\varphi_k}f\varphi_k$ により $\norm{e^{t\Delta_D}f}\le e^{-\lambda_1t}\norm f$（熱平衡への指数的な緩和；非平衡統計力学の関連する話題は後の ch53 参照）．逆向きの熱方程式 $\partial_tu=-\Delta u$ は不適切である：$\hat f$ が $|\xi|\approx k$ に集中する単位ベクトル $f_k$ について $\norm{e^{-t\Delta}f_k}\approx e^{tk^2}$ は $k\to\infty$ で発散し，データへの連続依存性が失われる．
+
+本節の半群理論は，可逆な量子時間発展を扱う Stone の定理（ch12 \S\ref{sec:12-8}，定理~\ref{thm:12-stone}）を散逸系・Banach 空間へ一般化したものであり，上の熱方程式（古典的な最大値原理は \S\ref{sec:14-max} 演習~\ref{ex:14-s3-heat-max}）のような放物型発展方程式を統一的に解くだけでなく，\S\ref{sec:14-5} では系~\ref{cor:14-lumer-phillips} を $L$ と $-L$ に適用して対称双曲型系の $C_0$ 群を構成する（定理~\ref{thm:14-friedrichs-hyperbolic}）際にも用いられる．
 \end{remark}
