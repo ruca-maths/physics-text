@@ -30,6 +30,81 @@ $\Box u=\Box v$ の $C^2$ 解で，$t=0$ のデータが $B(x_0,R)$（$R>0$）�
 定理~\ref{thm:14-finite-speed} は「信号は光速（ここでは $1$）を超えて伝わらない」ことの数学的表現であり，熱方程式（定理~\ref{thm:14-heat}(3)）と鋭い対照をなす．同じエネルギー法は Lorentz 多様体上の波動方程式に一般化され（後の ch43），因果構造（後の ch41）と結びつく．
 \end{remark}
 
+\subsection{球面平均法と強 Huygens の原理（空間次元依存性）}
+
+有限伝播速度（定理~\ref{thm:14-finite-speed}）は，$(t,x)$ における解の値が底面球 $B(x,|t|)$ 内のデータのみに依存することを述べる．しかし「信号の波面が通過した後に残響が消えるか（台が境界 $\partial B(x,|t|)$ に集中するか）」という幾何学的性質は空間次元 $n$ に劇的に依存する．
+
+\begin{lemma}[球面平均と Darboux の方程式]\label{lem:14-darboux}
+$n\ge 2$ とし，$h\in C^2(\R^n)$ の点 $x\in\R^n$ を中心とする半径 $r>0$ の\textbf{球面平均}\index{きゅうめんへいきん@球面平均}を
+\[
+M_h(x,r)\defeq\frac{1}{\omega_{n-1}}\int_{S^{n-1}}h(x+r\omega)\,\dd\sigma(\omega)
+\]
+とおく（$\omega_{n-1}\defeq|S^{n-1}|$ は単位球面の面積；$r\in\R$ には $M_h(x,-r)\defeq M_h(x,r)$ により偶関数として $C^2$ に延長でき，$M_h(x,0)=h(x)$ である）．$u\in C^2(\R^{1+n})$ が波動方程式 $\partial_t^2 u=\Delta u$ を満たせば，$M_u(t,x,r)\defeq M_{u(t,\cdot)}(x,r)$ は $r>0$ で \textbf{Darboux の方程式}
+\[
+\partial_t^2 M_u=\partial_r^2 M_u+\frac{n-1}{r}\partial_r M_u
+\]
+を満たす．
+\end{lemma}
+\begin{proof}
+$r>0$ に対し $\partial_r M_u(t,x,r)=\frac{1}{\omega_{n-1}}\int_{S^{n-1}}\nabla u(t,x+r\omega)\cdot\omega\,\dd\sigma(\omega)$ である．球 $B(x,r)$ 上で発散定理（ch18）を用いると
+\[
+\int_{S^{n-1}}\nabla u(t,x+r\omega)\cdot\omega\,\dd\sigma(\omega)=\frac{1}{r^{n-1}}\int_{|y-x|<r}\Delta u(t,y)\,\dd y=\frac{1}{r^{n-1}}\int_0^r \rho^{n-1}\Bigl(\int_{S^{n-1}}\Delta u(t,x+\rho\omega)\,\dd\sigma(\omega)\Bigr)\dd\rho
+\]
+となる．両辺に $r^{n-1}$ を掛けて $r$ で微分すると，$\partial_r\bigl(r^{n-1}\partial_r M_u\bigr)=r^{n-1}M_{\Delta u}=r^{n-1}M_{\partial_t^2 u}=r^{n-1}\partial_t^2 M_u$ を得る．$r^{n-1}$ で割れば主張の方程式が従う．
+\end{proof}
+
+\begin{theorem}[3 次元 Kirchhoff の公式]\label{thm:14-kirchhoff}
+\index{Kirchhoffのこうしき@Kirchhoff の公式}%
+$n=3$ とし，$u\in C^2(\R^{1+3})$ を初期値 $u(0,\cdot)=f$，$\partial_t u(0,\cdot)=g$ をもつ $\Box u=0$ の解とする（逆に $f\in C^3(\R^3), g\in C^2(\R^3)$ ならば下の表示式が $C^2$ 解を与える）．このとき任意の $(t,x)\in\R^{1+3}$ で
+\[
+u(t,x)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)=\frac{1}{4\pi t^2}\int_{|y-x|=t}\bigl(f(y)+\nabla f(y)\cdot(y-x)+t\,g(y)\bigr)\dd S(y)
+\]
+が成り立つ（右辺の面積分は $t\ne 0$ で，$y-x=t\omega$ の表式を $t<0$ でもそのまま用いる）．
+\end{theorem}
+\begin{proof}
+$n=3$ のとき $U(t,r)\defeq r\,M_u(t,x,r)$ とおくと，$\partial_r^2 U=r(\partial_r^2 M_u+\frac{2}{r}\partial_r M_u)=r\partial_t^2 M_u=\partial_t^2 U$（補題~\ref{lem:14-darboux}）が $r>0$ で成り立ち，$M_u$ が $r$ に関し偶かつ $C^2$ であることから $U$ は $(t,r)\in\R^2$ 上の奇関数として $C^2$ であり 1 次元波動方程式 $\partial_t^2 U=\partial_r^2 U$ を満たす．初期条件は $U(0,r)=r\,M_f(x,r)$，$\partial_t U(0,r)=r\,M_g(x,r)$ ゆえ，1 次元 d'Alembert 公式（演習~\ref{ex:14-s4-dalembert}）により $\phi(s)\defeq s\,M_f(x,s)$ とおけば
+\[
+U(t,r)=\frac{1}{2}\bigl(\phi(r+t)+\phi(r-t)\bigr)+\frac{1}{2}\int_{r-t}^{r+t}s\,M_g(x,s)\,\dd s
+\]
+となる．$\phi(-t)=-\phi(t)$（したがって $\phi'(-t)=\phi'(t)$）かつ $sM_g(x,s)$ も奇関数であるから，$r\downarrow 0$ での比の極限は $r=0$ での微分に等しく，
+\[
+u(t,x)=M_u(t,x,0)=\lim_{r\downarrow 0}\frac{U(t,r)}{r}=\partial_r U(t,0)=\frac{1}{2}\bigl(\phi'(t)+\phi'(-t)\bigr)+\frac{1}{2}\bigl(t M_g(x,t)-(-t)M_g(x,-t)\bigr)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)
+\]
+を得る．$M_f(x,t)=\frac{1}{4\pi}\int_{S^2}f(x+t\omega)\dd\sigma$ を $t$ で微分すれば面積分表示が従う．$f\in C^3, g\in C^2$ のときこの式が $\Box u=0$ の $C^2$ 解となることも ch13 定理~\ref{thm:13-wave}（または直接計算）により確かめられる．
+\end{proof}
+
+\begin{theorem}[降下法による 2 次元 Poisson の公式]\label{thm:14-poisson-2d}
+\index{Poissonのこうしき@Poisson の公式}\index{こうかほう@降下法}%
+$n=2$ とし，$u\in C^2(\R^{1+2})$ を初期値 $u(0,\cdot)=f$，$\partial_t u(0,\cdot)=g$ をもつ $\Box u=0$ の解とする．このとき $t>0$，$x\in\R^2$ に対して
+\[
+u(t,x)=\partial_t\biggl(\frac{1}{2\pi}\int_{|y-x|<t}\frac{f(y)}{\sqrt{t^2-|y-x|^2}}\,\dd^2 y\biggr)+\frac{1}{2\pi}\int_{|y-x|<t}\frac{g(y)}{\sqrt{t^2-|y-x|^2}}\,\dd^2 y
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+$3$ 次元空間上の関数 $\tilde u(t,x_1,x_2,x_3)\defeq u(t,x_1,x_2)$ を考えると，$\tilde u$ は $\R^{1+3}$ 上で波動方程式 $\partial_t^2\tilde u=(\partial_1^2+\partial_2^2+\partial_3^2)\tilde u$ と初期条件 $\tilde f(x_1,x_2,x_3)=f(x_1,x_2)$，$\tilde g(x_1,x_2,x_3)=g(x_1,x_2)$ を満たす．$\tilde x=(x_1,x_2,0)$ として定理~\ref{thm:14-kirchhoff} を適用する．球面 $S_t=\{y\in\R^3\st|y-\tilde x|=t\}$ は上半球 $y_3=+\sqrt{t^2-|y'-x|^2}$ と下半球 $y_3=-\sqrt{t^2-|y'-x|^2}$（$y'=(y_1,y_2)\in B(x,t)\subset\R^2$）からなり，各半球の面積要素は $\dd S(y)=\sqrt{1+|\nabla_{y'} y_3|^2}\,\dd^2 y'=\frac{t}{\sqrt{t^2-|y'-x|^2}}\,\dd^2 y'$ である．$\tilde g$ は $y_3$ に依存しないので上下両半球から等しい寄与が出て
+\[
+t\,M_{\tilde g}(\tilde x,t)=\frac{t}{4\pi t^2}\int_{S_t}\tilde g(y)\,\dd S(y)=\frac{2}{4\pi t}\int_{|y'-x|<t}\frac{t\,g(y')}{\sqrt{t^2-|y'-x|^2}}\,\dd^2 y'=\frac{1}{2\pi}\int_{|y-x|<t}\frac{g(y)}{\sqrt{t^2-|y-x|^2}}\,\dd^2 y
+\]
+を得る．$M_{\tilde f}(\tilde x,t)$ についてもまったく同様であり，主張の公式が従う．
+\end{proof}
+
+\begin{corollary}[強 Huygens の原理と空間次元依存性]\label{cor:14-huygens}
+\index{きょうHuygensのげんり@強 Huygens の原理}%
+コンパクト台をもつ初期データ $(f,g)\in C_c^3(\R^n)\times C_c^2(\R^n)$（$\supp f\cup\supp g\subset B(0,R)$）に対する $\Box u=0$ の解について次が成り立つ：
+\begin{enumerate}
+\item \emph{$n=3$（強 Huygens の原理の成立）.} 任意の観測点 $x\in\R^3$ において $|t|>|x|+R$ のとき $u(t,x)\equiv 0$ である．すなわち波は光円錐の境界 $\partial J^+$ 上に集中して伝播し，波面が通り過ぎた後にはまったく残響が残らない（同じことは Hadamard の降下法・球面平均の再帰関係により $3$ 以上のすべての奇数空間次元 $n=3,5,7,\dots$ で成立する；\RLabel{引用}\cite{M10}）．
+\item \emph{$n=2$（および偶数次元・質量項・曲率での破れ）.} $n=2$ で $f\equiv 0$，$g\ge 0$ かつ $\int_{\R^2}g(y)\,\dd^2y=M>0$ のとき，任意の $x\in\R^2$ と十分大きい $t>|x|+R$ に対し
+\[
+u(t,x)=\frac{1}{2\pi}\int_{B(0,R)}\frac{g(y)}{\sqrt{t^2-|y-x|^2}}\,\dd^2 y=\frac{M}{2\pi t}+O(t^{-2})>0
+\]
+となり，波は $t\to\infty$ まで光円錐内部に正の\textbf{尾}（tail）を引きずる（$n=1$ でも d'Alembert 公式より $t>|x|+R$ で定数 $\frac{1}{2}\int_\R g\,\dd y$ が残る）．同様に，質量 $m>0$ の Klein--Gordon 方程式（ch13 命題~\ref{prop:13-kg}）および曲がった時空の波動方程式（ch43 \S\ref{sec:43-3}）では $3+1$ 次元であっても強 Huygens の原理は一般に破れる．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) $|t|>|x|+R$ とすると，球面 $|y-x|=|t|$ 上のすべての点 $y$ は三角不等式から $|y|\ge||t|-|x||>R$ を満たすため $(f,g)$ の台の外にあり，定理~\ref{thm:14-kirchhoff} の積分値が恒等的に $0$ となる．(2) 定理~\ref{thm:14-poisson-2d} において $t>|x|+R$ なら $\supp g\subset B(0,R)\subset B(x,t)$ であり，$B(0,R)$ 上で $|y-x|\le|x|+R<t$ ゆえ $\bigl(t^2-|y-x|^2\bigr)^{-1/2}=t^{-1}+O(t^{-2})$ が一様に成り立ち，主張の漸近式を得る．
+\end{proof}
+
 \subsection*{\S\ref{sec:14-4} の演習}
 
 \begin{exercise}\label{ex:14-s4-dalembert}
