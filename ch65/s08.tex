@@ -1,0 +1,74 @@
+\section{量子力学半群と GKSL 方程式}\label{sec:65-8}
+
+閉じた量子系の連続時間発展はユニタリ群 $t\mapsto U_t\rho U_t^*$ で与えられるのに対し，環境と相互作用する開放系のマルコフ的な時間発展は，各時刻 $t\ge0$ で量子チャネルを与える 1 パラメータ半群として定式化される．
+
+\begin{definition}[量子力学半群と GKSL 方程式]\label{def:65-qds}
+\index{りょうしりきがくはんぐん@量子力学半群}\index{じーけーえすえるほうていしき@GKSL 方程式}\index{りんどぶらっどほうていしき@Lindblad 方程式}%
+連続な 1 パラメータ半群 $\{\Phi_t\colon M_n\to M_n\}_{t\ge0}$（$\Phi_0=\mathrm{id}$，$\Phi_{t+s}=\Phi_t\circ\Phi_s$）であって各 $\Phi_t$ が量子チャネル（CPTP）であるものを\textbf{量子力学半群}（あるいは \textbf{CPTP 半群}）という．有限次元では $I_\delta\defeq\frac1\delta\int_0^\delta\Phi_s\,\dd s$ が十分小さい $\delta>0$ で可逆となり $\Phi_t I_\delta=\frac1\delta\int_t^{t+\delta}\Phi_s\,\dd s$ が $C^1$ 級ゆえ $\Phi_t$ は $C^1$ 級であり，生成子 $\mathcal L\defeq\left.\frac{\dd}{\dd t}\right|_{t=0^+}\Phi_t\in\End(M_n)$ により $\Phi_t=e^{t\mathcal L}$ と表される．このとき $\rho_t\defeq\Phi_t(\rho_0)$ が満たす常微分方程式 $\frac{\dd\rho_t}{\dd t}=\mathcal L(\rho_t)$ を（$\mathcal L$ が次の定理~\ref{thm:65-gksl} の形をもつとき）\textbf{GKSL 方程式}（あるいは \textbf{Lindblad 方程式}）という．
+\end{definition}
+
+\begin{theorem}[GKSL（Gorini--Kossakowski--Sudarshan--Lindblad）の定理]\label{thm:65-gksl}
+\index{ちょうやくさようそ@跳躍作用素}%
+線形写像 $\mathcal L\colon M_n\to M_n$ について，次の 2 条件は同値である．
+\begin{enumerate}
+\item すべての $t\ge0$ について $\Phi_t\defeq e^{t\mathcal L}$ は量子チャネル（CPTP）である．
+\item ある自己共役行列 $H=H^*\in M_n$ と $0\le r\le n^2-1$ 個の行列 $L_1,\dots,L_r\in M_n$（\textbf{跳躍作用素}あるいは Lindblad 作用素）が存在して，
+\[
+\mathcal L(\rho)=-\ii[H,\rho]+\sum_{k=1}^r\Bigl(L_k\rho L_k^*-\frac12\{L_k^*L_k,\rho\}\Bigr)\qquad(\rho\in M_n)
+\]
+が成り立つ（ここで $\{A,B\}\defeq AB+BA$ は反交換子，$r=0$ のとき和は $0$ とする）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)$\Rightarrow$(2)：各 $\Phi_t$ は TP かつ CP なので，$\Tr\Phi_t(\rho)=\Tr\rho$ と $\Phi_t(A^*)=\Phi_t(A)^*$ が成り立つ．$t=0^+$ で微分すると $\Tr\mathcal L(\rho)=0$（すなわち Heisenberg 描像で $\mathcal L^*(\mathbf 1)=0$）および $\mathcal L(A^*)=\mathcal L(A)^*$ を得る．後者から Choi 行列 $C_{\mathcal L}\defeq(\mathrm{id}_n\otimes\mathcal L)(\ket\Omega\bra\Omega)=\sum_{i,j}E_{ij}\otimes\mathcal L(E_{ij})$ は自己共役である（$C_{\mathcal L}^*=\sum_{i,j}E_{ji}\otimes\mathcal L(E_{ij})^*=\sum_{i,j}E_{ji}\otimes\mathcal L(E_{ji})=C_{\mathcal L}$）．
+
+Choi の定理（定理~\ref{thm:65-choi}）より $C_{\Phi_t}\ge0$（$t\ge0$）であり，$t=0$ では $C_{\Phi_0}=\ket\Omega\bra\Omega$ である．$P\defeq\frac1n\ket\Omega\bra\Omega$ を $\C\ket\Omega$ への直交射影，$P_\perp\defeq\mathbf 1_{n^2}-P$ とおくと，任意の $v\in\im P_\perp$ に対し $\ip{v}{C_{\Phi_0}v}=0$ かつ $\ip{v}{C_{\Phi_t}v}\ge0$（$t\ge0$）だから
+\[
+\ip{v}{C_{\mathcal L}v}=\left.\frac{\dd}{\dd t}\right|_{t=0^+}\ip{v}{C_{\Phi_t}v}\ge0.
+\]
+ゆえに $P_\perp C_{\mathcal L}P_\perp\ge0$ であり，$\rank(P_\perp C_{\mathcal L}P_\perp)\le\rank P_\perp=n^2-1$ である．再び Choi の定理により，ある CP 写像 $\Psi\colon M_n\to M_n$ が存在して $C_\Psi=P_\perp C_{\mathcal L}P_\perp$ となり，$C_\Psi$ のスペクトル分解から $r=\rank C_\Psi\le n^2-1$ 個の Kraus 作用素 $L_k\in M_n$ により $\Psi(\rho)=\sum_{k=1}^r L_k\rho L_k^*$ と書ける．
+
+$\mathbf 1_{n^2}=P+P_\perp$ と $C_{\mathcal L}^*=C_{\mathcal L}$ を用いて $\ket w\defeq\frac1n\bigl(\frac12P+P_\perp\bigr)C_{\mathcal L}\ket\Omega\in\C^n\otimes\C^n$ とおくと，
+\[
+\ket\Omega\bra w+\ket w\bra\Omega=\Bigl(\frac12PC_{\mathcal L}P+PC_{\mathcal L}P_\perp\Bigr)+\Bigl(\frac12PC_{\mathcal L}P+P_\perp C_{\mathcal L}P\Bigr)=C_{\mathcal L}-C_\Psi
+\]
+が成り立つ．$\ket w=\sum_i\ket i\otimes w_i$ に対し $K\ket i\defeq w_i$ で $K\in M_n$ を定めれば $\ket w=(\mathbf 1\otimes K)\ket\Omega$ となるから，$\ket\Omega\bra w+\ket w\bra\Omega$ は写像 $\rho\mapsto K\rho+\rho K^*$ の Choi 行列に等しい．Choi--Jamio\l kowski 同型（定義~\ref{def:65-choi}）の単射性から
+\[
+\mathcal L(\rho)=K\rho+\rho K^*+\Psi(\rho).
+\]
+ここで $G\defeq\frac12(K+K^*)$，$H\defeq\frac{\ii}2(K-K^*)$ とおけば $G=G^*$，$H=H^*$，$K=G-\ii H$ より $K\rho+\rho K^*=-\ii[H,\rho]+\{G,\rho\}$ である．Heisenberg 随伴をとると $\mathcal L^*(X)=\ii[H,X]+\{G,X\}+\Psi^*(X)$ であり，$\mathcal L^*(\mathbf 1)=0$ から $2G+\Psi^*(\mathbf 1)=0$，すなわち $G=-\frac12\Psi^*(\mathbf 1)=-\frac12\sum_{k=1}^r L_k^*L_k$ を得る．これを代入すれば主張の式になる．
+
+(2)$\Rightarrow$(1)：$\Psi(\rho)\defeq\sum_{k=1}^r L_k\rho L_k^*$（CP 写像），$K\defeq-\ii H-\frac12\sum_{k=1}^r L_k^*L_k$ とおくと $\mathcal L(\rho)=K\rho+\rho K^*+\Psi(\rho)$ となる．まずトレースの巡回性から $\Tr\mathcal L(\rho)=0$（$\forall\rho\in M_n$）が従うため，$\frac{\dd}{\dd t}\Tr(e^{t\mathcal L}(\rho))=\Tr\mathcal L(e^{t\mathcal L}(\rho))=0$ より $\Tr\Phi_t(\rho)=\Tr\rho$（TP）である．次に $t\ge0$ を固定し，各 $N\ge1$ に対して
+\[
+\mathcal E_N(\rho)\defeq\Bigl(\mathbf 1+\frac tNK\Bigr)\rho\Bigl(\mathbf 1+\frac tNK^*\Bigr)+\frac tN\Psi(\rho)
+\]
+とおくと，$\frac tN\ge0$ と $\Psi$ の CP 性より $\mathcal E_N$ は 2 つの CP 写像の和として CP であり，その合成 $\mathcal E_N^N$ も CP である．展開すれば $\mathcal E_N=\mathrm{id}+\frac tN\mathcal L+\frac{t^2}{N^2}\mathcal R$（$\mathcal R(\rho)\defeq K\rho K^*$）となる．$\End(M_n)$ の作用素ノルムについて $M_N\defeq1+\frac{\norm{t\mathcal L}}N+\frac{t^2\norm{\mathcal R}}{N^2}$ とおくと，$A^N-B^N=\sum_{j=0}^{N-1}A^j(A-B)B^{N-1-j}$ から
+\[
+\norm{\mathcal E_N^N-\Bigl(\mathrm{id}+\frac tN\mathcal L\Bigr)^N}\le N M_N^{N-1}\frac{t^2\norm{\mathcal R}}{N^2}\le\frac{t^2\norm{\mathcal R}}N e^{\norm{t\mathcal L}+t^2\norm{\mathcal R}}\xrightarrow[N\to\infty]{}0
+\]
+であるから，$\Phi_t=e^{t\mathcal L}=\lim_{N\to\infty}(\mathrm{id}+\frac tN\mathcal L)^N=\lim_{N\to\infty}\mathcal E_N^N$ となる．$\Phi\mapsto C_\Phi$ の連続性と正半定値行列の錐 $\{C\in M_n\otimes M_n\st C\ge0\}$ の閉性から $C_{\mathcal E_N^N}\ge0\Rightarrow C_{\Phi_t}\ge0$ となり，Choi の定理により $\Phi_t$ は CP である．
+\end{proof}
+
+\begin{remark}[GKSL 表示の不定性]
+定理~\ref{thm:65-gksl} の $(H,\{L_k\})$ の組は一意ではない．たとえば $L'_a=\sum_k u_{ak}L_k$（ユニタリ変換）や $L_k\mapsto L_k+c_k\mathbf 1$（$c_k\in\C$）かつ $H\mapsto H+\frac1{2\ii}\sum_k(c_k^*L_k-c_kL_k^*)$ なる変換で $\mathcal L$ は不変である（これを用いてすべての $L_k$ をトレース 0 に選ぶこともできる）．なお，物理的には系と環境の弱結合・Born--Markov 近似のもとで有効ダイナミクスが GKSL 方程式で記述される（\cite{B39} 参照）．
+\end{remark}
+
+\begin{example}[量子ビットのデコヒーレンス模型]\label{ex:65-decoherence}
+$n=2$，$\rho=\begin{pmatrix}\rho_{00}&\rho_{01}\\\rho_{10}&\rho_{11}\end{pmatrix}$ とする．
+\begin{enumerate}
+\item \emph{位相緩和（dephasing）}：$H=0$，$L_1=\sqrt{\gamma/2}\,\sigma_3$（$\gamma>0$）とおくと，
+\[
+\mathcal L(\rho)=\frac\gamma2(\sigma_3\rho\sigma_3-\rho)=\begin{pmatrix}0&-\gamma\rho_{01}\\-\gamma\rho_{10}&0\end{pmatrix}
+\]
+となる．$\dot\rho_t=\mathcal L(\rho_t)$ を解くと，対角成分は不変で非対角成分が指数減衰し，
+\[
+\Phi_t(\rho_0)=\begin{pmatrix}\rho_{00}(0)&e^{-\gamma t}\rho_{01}(0)\\e^{-\gamma t}\rho_{10}(0)&\rho_{11}(0)\end{pmatrix}=\frac{1+e^{-\gamma t}}2\rho_0+\frac{1-e^{-\gamma t}}2\sigma_3\rho_0\sigma_3
+\]
+を得る（位相コヒーレンスが緩和時間 $1/\gamma$ で失われる）．
+\item \emph{振幅減衰（amplitude damping）}：$H=0$，$L_1=\sqrt\gamma\,\ket0\bra1$（$\gamma>0$）とおくと，$L_1^*L_1=\gamma\ket1\bra1$ より
+\[
+\mathcal L(\rho)=\begin{pmatrix}\gamma\rho_{11}&-\frac\gamma2\rho_{01}\\-\frac\gamma2\rho_{10}&-\gamma\rho_{11}\end{pmatrix}
+\]
+となる．これを積分すると $\rho_{11}(t)=e^{-\gamma t}\rho_{11}(0)$，$\rho_{00}(t)=\rho_{00}(0)+(1-e^{-\gamma t})\rho_{11}(0)$，$\rho_{01}(t)=e^{-\gamma t/2}\rho_{01}(0)$ を得る．対応する Kraus 作用素は $K_0(t)=\begin{pmatrix}1&0\\0&e^{-\gamma t/2}\end{pmatrix}$，$K_1(t)=\begin{pmatrix}0&\sqrt{1-e^{-\gamma t}}\\0&0\end{pmatrix}$ であり，縦緩和時間 $T_1=1/\gamma$ と横緩和時間 $T_2=2/\gamma=2T_1$ で基底状態 $\ket0\bra0$ へ緩和する．
+\end{enumerate}
+\end{example}
