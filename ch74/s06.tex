@@ -3,7 +3,7 @@
 \subsection{ゲージ固定した摂動論的な計算}
 
 \begin{physics}
-\RLabel{発見的}\cite{G08}．ch73 の $\SU(2)\times\U(1)$ 理論で，ユニタリゲージ $H(x)=(0,(v+h(x))/\sqrt2)$（$h$ は実場）をとる．すると
+\RLabel{発見的}\cite{G08}．ch73（\S\ref{sec:73-4}）の $\SU(2)\times\U(1)_Y$ 理論で，ユニタリゲージ $H(x)=(0,(v+h(x))/\sqrt2)^{\mathsf T}$（$h$ は実場）をとる．すると
 \[
 |D_\mu H|^2=\frac12(\partial h)^2+\frac{(v+h)^2}8\Bigl(g_2^2(W^1_\mu W^{1\mu}+W^2_\mu W^{2\mu})+(g_2W^3_\mu-g_1B_\mu)^2\Bigr)
 \]
@@ -19,13 +19,61 @@ $(W^3,B)$ の部分の行列は $\begin{pmatrix}g_2^2&-g_1g_2\\-g_1g_2&g_1^2\end
 
 \subsection{ゲージ不変な定式化}
 
+\begin{definition}[Higgs 行列場とゲージ不変な複合演算子]\label{def:74-fms-operators}
+\index{かすとでぃあるたいしょうせい@カストディアル対称性}%
+Pauli 行列を $\tau^a$（$a=1,2,3$）とし，基本表現の複素二重項 Higgs 場 $H=(H_1,H_2)^{\mathsf T}$ に対し，共役二重項 $\tilde H\defeq\ii\tau^2 H^*=(H_2^*,-H_1^*)^{\mathsf T}$ と $2\times 2$ 行列場 $\Phi\defeq(\tilde H,H)$ を定める．$\SU(2)\times\U(1)_Y$ ゲージ場の共変微分は $D_\mu H=\bigl(\partial_\mu-\ii\frac{g_2}2\tau^a W_\mu^a-\ii\frac{g_1}2 B_\mu\bigr)H$，および $\Phi$ 上では $D_\mu\Phi=\partial_\mu\Phi-\ii\frac{g_2}2\tau^b W_\mu^b\Phi+\ii\frac{g_1}2 B_\mu\Phi\tau^3$ である（純粋 $\SU(2)$ Higgs 模型では $g_1=0$ とおく）．このとき，次の複合演算子を定める：
+\begin{align*}
+O_H(x)&\defeq H^\dagger(x)H(x)=\frac12\Tr\bigl(\Phi^\dagger(x)\Phi(x)\bigr),\\
+O_\mu^a(x)&\defeq\Tr\bigl(\tau^a\Phi^\dagger(x)\,\ii D_\mu\Phi(x)\bigr)\qquad(a=1,2,3) .
+\end{align*}
+純粋 $\SU(2)$ Higgs 模型（$g_1=0$）では，ゲージ変換 $H\mapsto g(x)H$ とは別に右乗法による大域的変換 $\Phi(x)\mapsto\Phi(x)V_C^\dagger$（$V_C\in\SU(2)$）が運動項 $|D_\mu H|^2=\frac12\Tr\bigl((D_\mu\Phi)^\dagger D^\mu\Phi\bigr)$ および $H^\dagger H=\frac12\Tr(\Phi^\dagger\Phi)$ を不変にする．この大域的 $\SU(2)$ 対称性を\textbf{カストディアル対称性}という．
+\end{definition}
+
+\begin{proposition}[複合演算子の対称性と FMS 展開]\label{prop:74-fms-expansion}
+定義~\ref{def:74-fms-operators} の演算子について次が成り立つ．
+\begin{enumerate}
+\item $O_H$ と $O_\mu^a$（$a=1,2,3$）はすべて $\SU(2)$ ゲージ不変かつ Hermite であり，$O_\mu^3=-\ii\bigl(H^\dagger D_\mu H-(D_\mu H)^\dagger H\bigr)$，$O_\mu^1-\ii O_\mu^2=2\tilde H^\dagger\ii D_\mu H$ と表される．特に $\SU(2)\times\U(1)_Y$ 理論では $O_H$ と $O_\mu^3$ は $\SU(2)\times\U(1)_Y$ ゲージ不変であり，$O_\mu^\pm\defeq(O_\mu^1\mp\ii O_\mu^2)/\sqrt2$ は超電荷（かつ電荷）$\pm1$ をもつ．また $g_1=0$ のとき，カストディアル変換 $\Phi\mapsto\Phi V_C^\dagger$（$V_C\in\SU(2)$）のもとで $O_H$ は一重項（不変），$(O_\mu^1,O_\mu^2,O_\mu^3)$ は三重項（随伴表現）として変換する．
+\item ユニタリゲージ $H(x)=(0,(v+h(x))/\sqrt2)^{\mathsf T}$ を代入すると，
+\begin{align*}
+O_H(x)&=\frac{v^2}2+vh(x)+\frac{h(x)^2}2,\\
+O_\mu^a(x)&=\frac{(v+h(x))^2}2\bigl(g_2 W_\mu^a(x)-g_1 B_\mu(x)\delta^{a3}\bigr)\qquad(a=1,2,3)
+\end{align*}
+が成り立つ．特に $g_1=0$ では $O_\mu^a=\frac{g_2v^2}2 W_\mu^a+g_2 v h W_\mu^a+\frac{g_2}2 h^2 W_\mu^a$，また $g_1\ne0$ では $O_\mu^\pm=\frac{g_2(v+h)^2}2 W_\mu^\pm$，$O_\mu^3=\frac{\sqrt{g_1^2+g_2^2}\,(v+h)^2}2 Z_\mu$ となる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\Phi=\begin{pmatrix}H_2^*&H_1\\-H_1^*&H_2\end{pmatrix}$ より $\Phi^\dagger\Phi=(|H_1|^2+|H_2|^2)\mathbf 1_2=(H^\dagger H)\mathbf 1_2$ なので $O_H=\frac12\Tr(\Phi^\dagger\Phi)$ である．また任意の $U=\begin{pmatrix}\alpha&\beta\\-\beta^*&\alpha^*\end{pmatrix}\in\SU(2)$ について $\ii\tau^2 U^*=\begin{pmatrix}-\beta&\alpha\\-\alpha^*&-\beta^*\end{pmatrix}=U(\ii\tau^2)$ であり，$\tau^2(\tau^b)^*\tau^2=-\tau^b$ から $D_\mu\tilde H=\ii\tau^2(D_\mu H)^*$ が成り立つ（$\U(1)_Y$ 部分の符号も $H$ の $Y=\frac12$ と $\tilde H$ の $Y=-\frac12$ に対応して反転する）．したがって $\SU(2)$ ゲージ変換 $H\mapsto gH$ のもとで $\Phi\mapsto g\Phi$，$D_\mu\Phi\mapsto g D_\mu\Phi$ となり，$\Phi^\dagger\ii D_\mu\Phi$ したがって $O_H,O_\mu^a$ はすべて $\SU(2)$ ゲージ不変である．さらに $\Phi^\dagger\Phi=(H^\dagger H)\mathbf 1_2$ は $\tau^3$ と可換なので，$(D_\mu\Phi)^\dagger\Phi+\Phi^\dagger D_\mu\Phi=\partial_\mu(\Phi^\dagger\Phi)-\ii\frac{g_1}2 B_\mu[\tau^3,\Phi^\dagger\Phi]=\partial_\mu(H^\dagger H)\mathbf 1_2$ が成り立つ．$\Tr\tau^a=0$ より
+\[
+(O_\mu^a)^*=\Tr\bigl(-\ii(D_\mu\Phi)^\dagger\Phi\tau^a\bigr)=\Tr\bigl(\ii\Phi^\dagger D_\mu\Phi\,\tau^a-\ii\partial_\mu(H^\dagger H)\tau^a\bigr)=O_\mu^a
+\]
+となり，各 $O_\mu^a$ は Hermite である．行列 $\Phi^\dagger\ii D_\mu\Phi=\begin{pmatrix}\tilde H^\dagger\ii D_\mu\tilde H&\tilde H^\dagger\ii D_\mu H\\H^\dagger\ii D_\mu\tilde H&H^\dagger\ii D_\mu H\end{pmatrix}$ と $\tau^1-\ii\tau^2=\begin{pmatrix}0&0\\2&0\end{pmatrix}$ から $O_\mu^1-\ii O_\mu^2=2\tilde H^\dagger\ii D_\mu H$ を得る．同様に $\tilde H^\dagger\ii D_\mu\tilde H=\ii H^{\mathsf T}(-\ii\tau^2)(\ii\tau^2)(D_\mu H)^*=\ii(D_\mu H)^\dagger H$ より $O_\mu^3=\tilde H^\dagger\ii D_\mu\tilde H-H^\dagger\ii D_\mu H=-\ii\bigl(H^\dagger D_\mu H-(D_\mu H)^\dagger H\bigr)$ である．$\U(1)_Y$ 変換 $H\mapsto e^{\ii\alpha/2}H$（$\tilde H\mapsto e^{-\ii\alpha/2}\tilde H$）のもとで $\Phi\mapsto\Phi e^{-\ii\alpha\tau^3/2}$ なので，$O_H$ と $O_\mu^3$ は不変，$O_\mu^\pm=\sqrt2\tilde H^\dagger\ii D_\mu H$（およびその Hermite 共役）は $e^{\pm\ii\alpha}$ 倍に変換する．$g_1=0$ のとき $D_\mu\Phi$ は右乗法 $\Phi\mapsto\Phi V_C^\dagger$ と可換なので $\Phi^\dagger\ii D_\mu\Phi\mapsto V_C(\Phi^\dagger\ii D_\mu\Phi)V_C^\dagger$ となり，$O_H$ は不変，$O_\mu^a\mapsto\Tr\bigl((V_C^\dagger\tau^a V_C)\Phi^\dagger\ii D_\mu\Phi\bigr)=R_{ab}(V_C)O_\mu^b$（$V_C^\dagger\tau^a V_C=R_{ab}(V_C)\tau^b$，$R(V_C)\in\SO(3)$）と変換する．
+
+(2) $H=(0,(v+h)/\sqrt2)^{\mathsf T}$ を代入すると $\tilde H=((v+h)/\sqrt2,0)^{\mathsf T}$ ゆえ $\Phi=\frac{v+h}{\sqrt2}\mathbf 1_2$ となる．よって $O_H=\frac{(v+h)^2}2=\frac{v^2}2+vh+\frac{h^2}2$．また
+\[
+\Phi^\dagger\ii D_\mu\Phi=\frac{v+h}{\sqrt2}\Bigl(\frac{\ii\partial_\mu h}{\sqrt2}\mathbf 1_2+\frac{g_2}2\tau^b W_\mu^b\frac{v+h}{\sqrt2}-\frac{g_1}2 B_\mu\tau^3\frac{v+h}{\sqrt2}\Bigr)
+\]
+に $\tau^a$ を掛けて跡をとれば，$\Tr(\tau^a)=0$ と $\Tr(\tau^a\tau^b)=2\delta^{ab}$ から $O_\mu^a=\frac{(v+h)^2}2(g_2 W_\mu^a-g_1 B_\mu\delta^{a3})$ を得る．$g_1=0$ の式と，$W_\mu^\pm=(W_\mu^1\mp\ii W_\mu^2)/\sqrt2$，および $g_2 W_\mu^3-g_1 B_\mu=\sqrt{g_1^2+g_2^2}\,Z_\mu$ を用いた $O_\mu^\pm,O_\mu^3$ の式が直ちに従う．
+\end{proof}
+
 \begin{remark}[Fröhlich--Morchio--Strocchi の定式化]
-Elitzur の定理により $\langle H\rangle$ は（ゲージ固定なしでは）$0$ であり，「対称性の破れ」の描像は文字通りには成り立たない．ゲージ不変な定式化（\RLabel{引用}\cite{G11}；Fröhlich--Morchio--Strocchi 1981）では，物理的な粒子をゲージ不変な複合演算子で記述する．
+\RLabel{発見的}\cite{G11}．Elitzur の定理により $\langle H\rangle$ は（ゲージ固定なしでは）$0$ であり，「対称性の破れ」の描像は文字通りには成り立たない．これに対し，Fröhlich--Morchio--Strocchi（1981）のゲージ不変な定式化では，物理的な粒子をゲージ不変な複合演算子 $O_H,O_\mu^a$ で記述する．ユニタリゲージで命題~\ref{prop:74-fms-expansion} (2) を 2 点相関関数に適用すると（FMS 展開）：
 \begin{itemize}
-\item Higgs 粒子：$H^\dagger H(x)$．
-\item $W,Z$ 粒子：$\ii\tilde H^\dagger D_\mu H$（およびその Hermite 共役），$\ii\bigl(H^\dagger D_\mu H-(D_\mu H)^\dagger H\bigr)$ などの $\SU(2)$ ゲージ不変なベクトル演算子（$\Phi\defeq(\tilde H,H)$ を用いれば Hermite な三重項 $\operatorname{Tr}(\tau^a\Phi^\dagger\ii D_\mu\Phi)$，$a=1,2,3$ にまとまる）．これらは大域的な「カストディアル」$\SU(2)$ の三重項をなす．
+\item \emph{Higgs 粒子}：$O_H(x)=\frac{v^2}2+vh(x)+\frac{h(x)^2}2$ の定数項 $\frac{v^2}2$ は連結 2 点関数 $\langle O_H(x)O_H(y)\rangle_{\mathrm{conn}}\defeq\langle O_H(x)O_H(y)\rangle-\langle O_H\rangle^2$ で相殺され（なお $O_H$ はゲージ不変なので $\langle O_H\rangle\ne0$ は Elitzur の定理に反しない），主要部分は
+\[
+\langle O_H(x)O_H(y)\rangle_{\mathrm{conn}}=v^2\langle h(x)h(y)\rangle_{\mathrm{conn}}+\cdots
+\]
+となって基本場 $h$ の 1 粒子極 $m_H$ を再現する（$h^2$ の寄与は 2 粒子連続状態 $p^2\ge(2m_H)^2$ から始まる）．
+\item \emph{ゲージ粒子}：純粋 $\SU(2)$ 模型（$g_1=0$）では Lorentz 不変性から $\langle O_\mu^a\rangle=0$ であり，
+\[
+\langle O_\mu^a(x)O_\nu^b(y)\rangle=\frac{g_2^2 v^4}4\langle W_\mu^a(x)W_\nu^b(y)\rangle+\cdots
+\]
+の主要項がカストディアル三重項の質量極 $m_W=\frac{g_2 v}2$ を再現する（$hW_\mu^a$ などの項は閾値 $m_W+m_H$ 以上の多粒子連続状態を与える）．同様に $\SU(2)\times\U(1)_Y$ 理論では，$\SU(2)\times\U(1)_Y$ ゲージ不変な演算子 $O_\mu^3$ の 2 点関数
+\[
+\langle O_\mu^3(x)O_\nu^3(y)\rangle=\frac{(g_1^2+g_2^2)v^4}4\langle Z_\mu(x)Z_\nu(y)\rangle+\cdots
+\]
+が $Z$ ボソンの質量極 $m_Z=\frac{\sqrt{g_1^2+g_2^2}\,v}2$ を再現する（荷電粒子 $W^\pm$ に対応する $O_\mu^\pm$ は $\SU(2)$ ゲージ不変であり，電磁荷 $\pm1$ を担う部分は長距離の Coulomb 場で衣を着せることで完全なゲージ不変状態として扱われる）．
 \end{itemize}
-ゲージを固定した摂動論で $H=(0,(v+h)/\sqrt2)$ と展開すると，例えば $H^\dagger H=\frac{v^2}2+vh+\frac{h^2}2$ となる．その 2 点関数の主要部分は $v^2\langle hh\rangle$ で，$h$ の極を再現する．こうして，ゲージ不変な演算子の質量スペクトルが摂動論の結果と一致することが説明される．
+こうして，Elitzur の定理と矛盾することなく，ゲージ不変な演算子の質量スペクトルがゲージ固定した摂動論の結果と一致することが説明される．
 \end{remark}
 
 \begin{theorem}[Higgs 相と閉じ込め相の相補性]\label{thm:74-complementarity}
