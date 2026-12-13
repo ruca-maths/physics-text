@@ -1,5 +1,7 @@
 \section{テンソル積と生成元・関係式による C* 環}\label{sec:15-8}
 
+二つの単位的 C* 環 $\mathfrak A,\mathfrak B$ の（ch07 \S\ref{sec:07-4} の意味での）代数的テンソル積を $\mathfrak A\odot\mathfrak B$ と書き，$(a\otimes b)(c\otimes d)\defeq ac\otimes bd$ と $(a\otimes b)^*\defeq a^*\otimes b^*$ の線形・共役線形拡張により単位的 $*$-代数とする．$*$-代数上のノルム $\norm\cdot$ で $\norm{xy}\le\norm x\norm y$ かつ $\norm{x^*x}=\norm x^2$ を満たすものを\textbf{C* ノルム}\index{しーすたーのるむ@C* ノルム}という．
+
 \begin{definition}[空間的（最小）テンソル積]
 \index{くうかんてきてんそるせき@空間的（最小）テンソル積}%
 $\mathfrak A\subset\Bop(\Hil_1)$, $\mathfrak B\subset\Bop(\Hil_2)$ を（Gelfand--Naimark により）忠実に表現された C* 環とする．代数的テンソル積 $\mathfrak A\odot\mathfrak B$ を $\Bop(\Hil_1\otimes\Hil_2)$（ch09 定理~\ref{thm:09-tensor}）の中で $a\otimes b$ として実現し，そのノルム閉包を $\mathfrak A\otimes_{\min}\mathfrak B$ と書く．このノルムは C* ノルムで，$\norm{a\otimes b}=\norm a\norm b$．\end{definition}
@@ -22,21 +24,34 @@ $\ip\zeta{(\pi_\varphi\otimes\rho)(x^*x)\zeta}=\sum_{j,k,l}\varphi(a_k^*c_ja_l)\
 これを第 1 成分（$\rho=\pi_\psi$）と第 2 成分（対称な議論）に順に適用すると $\|(\pi_\varphi\otimes\pi_\psi)(x)\|\le\|(\pi_1\otimes\pi_\psi)(x)\|\le\|(\pi_1\otimes\pi_2)(x)\|$．
 \end{proof}
 
+\begin{remark}[最大テンソル積と核的 C* 環]\label{rem:15-max-tensor}
+\index{さいだいしーすたーのるむ@最大 C* ノルム}\index{さいだいてんそるせき@最大テンソル積}\index{かくてき@核的}%
+一般の C* 環では，$\mathfrak A\odot\mathfrak B$ 上の C* ノルムは一意とは限らない．$\mathfrak A\odot\mathfrak B$ 上の\textbf{最大 C* ノルム}を
+\[
+\norm x_{\max}\defeq\sup\bigl\{\norm{\pi(x)}\ \bigm|\ \pi\colon\mathfrak A\odot\mathfrak B\to\Bop(\Hil)\text{ は単位元を保つ }*\text{-準同型}\bigr\}
+\]
+と定める．任意の表現 $\pi$ に対し $a\mapsto\pi(a\otimes1)$ と $b\mapsto\pi(1\otimes b)$ は補題~\ref{lem:15-cstar-basic}(4) よりノルム減少なので，$x=\sum_{k=1}^m a_k\otimes b_k$ について $\norm{\pi(x)}\le\sum_{k=1}^m\norm{a_k}\norm{b_k}<\infty$ であり，$\pi_\varphi\otimes\pi_\psi$ を含むから $\norm\cdot_{\min}\le\norm\cdot_{\max}$ となって $\norm\cdot_{\max}$ は実際に C* ノルムを定める．その完備化 $\mathfrak A\otimes_{\max}\mathfrak B$ を\textbf{最大テンソル積}という．$\mathfrak A\odot\mathfrak B$ 上の任意の C* ノルム $\norm\cdot$ について，Gelfand--Naimark の定理（定理~\ref{thm:15-gelfand-naimark}）をその完備化に適用すれば $\norm\cdot\le\norm\cdot_{\max}$ が直ちに従い，逆に Takesaki の定理（\RLabel{引用}\cite{B04}）により $\norm\cdot_{\min}\le\norm\cdot$ が成り立つため，
+\[
+\norm x_{\min}\le\norm x\le\norm x_{\max}\qquad(x\in\mathfrak A\odot\mathfrak B)
+\]
+となる（これが $\norm\cdot_{\min}$ を「最小」と呼ぶ理由である）．任意の C* 環 $\mathfrak B$ に対して $\mathfrak A\odot\mathfrak B$ 上の C* ノルムが一意であるとき（すなわち $\mathfrak A\otimes_{\min}\mathfrak B=\mathfrak A\otimes_{\max}\mathfrak B$），$\mathfrak A$ は\textbf{核的}（nuclear）であるという．
+\end{remark}
+
 \begin{example}
-$M_n(\C)\otimes_{\min}\mathfrak A\cong M_n(\mathfrak A)$，$C(X)\otimes_{\min}C(Y)\cong C(X\times Y)$（定理~\ref{thm:15-stone-weierstrass} による稠密性）．量子力学の合成系の観測量の代数はテンソル積で与えられる（ch07 演習~\ref{ex:07-entangled}，ch65）．\end{example}
+$M_n(\C)\otimes_{\min}\mathfrak A\cong M_n(\mathfrak A)$，$C(X)\otimes_{\min}C(Y)\cong C(X\times Y)$（定理~\ref{thm:15-stone-weierstrass} による稠密性）．実際，$M_n(\C)$ や可換 C* 環 $C(X)$ は核的である（$M_n(\C)\odot\mathfrak B\cong M_n(\mathfrak B)$ は $\norm\cdot_{\min}$ で既に完備な C* 環なので定理~\ref{thm:15-injective-isometric} より他の C* ノルムもこれに一致し，$C(X)$ の核性は \RLabel{引用}\cite{B04} による）．したがって有限次元の量子力学における合成系の観測量の代数ではテンソル積の曖昧さは生じない（ch07 演習~\ref{ex:07-entangled}，後の ch65）．一方，無限自由度の非核的 C* 環（例えば自由群の普遍 C* 環など）では $\otimes_{\min}\ne\otimes_{\max}$ が起こり，テンソル積 Hilbert 空間上の観測量（$\otimes_{\min}$）と共通の Hilbert 空間上で互いに可換な観測量対（$\otimes_{\max}$）との非同値性が現れる（量子相関における Tsirelson 問題とも関係し，代数的場の量子論での分離性とも結びつく；後の ch63，ch79 \S\ref{sec:79-5} 参照）．\end{example}
 
 \begin{theorem}[生成元と関係式による普遍 C* 環]\label{thm:15-universal}集合 $G$ と，$G\cup G^*$ の非可換多項式についての関係式の族 $R$ が与えられ，$R$ を満たす $G$ の零でない作用素表現が少なくとも一つ存在し，任意の作用素表現について $\norm{\pi(g)}\le c_g$（$c_g$ は表現によらない定数）が成り立つとする．このとき単位的 C* 環 $C^*(G\mid R)$ と写像 $\iota\colon G\to C^*(G\mid R)$ で，$\iota(G)$ が $R$ を満たし，$R$ を満たす任意の単位的 C* 環 $\mathfrak B$ への写像 $j\colon G\to\mathfrak B$ に対して $j=\pi\circ\iota$ となる単位元を保つ $*$-準同型 $\pi$ がただ一つ存在するものがある（普遍性）．
 \end{theorem}
 \begin{proof}
-$G$ 上の単位的自由 $*$-代数 $\mathcal F$ 上のセミノルム $p(x)=\sup_\pi\norm{\pi(x)}$（$\pi$ は $R$ を満たす $\mathcal F$ の非零な単位的 $*$-表現全体．仮定から有限かつ $p(1)=1$）について，$\mathcal F/\ker p$ の完備化を $C^*(G\mid R)$ とする．$p$ は C* 等式を満たすので C* 環になる．普遍性は，$\mathfrak B$ を Gelfand--Naimark により $\Bop(\Hil)$ に表現すれば $p$ の定義から．表現の全体は集合でないが，巡回表現（Hilbert 空間の次元が $\mathcal F$ の濃度以下）に限ってよい．
+$G$ 上の単位的\textbf{自由 $*$-代数}\index{じゆうすたーだいすう@自由 $*$-代数} $\mathcal F$（すなわち $G\cup G^*$ の元の有限列からなる語を基底とし，語の連接を積，空語を単位元 $1$，$(c\,x_1\cdots x_k)^*=\bar c\,x_k^*\cdots x_1^*$（$(g^*)^*=g$）を対合とする $\C$-代数；その元を $G\cup G^*$ の非可換多項式という）上のセミノルム $p(x)=\sup_\pi\norm{\pi(x)}$（$\pi$ は $R$ を満たす $\mathcal F$ の非零な単位的 $*$-表現全体．仮定から有限かつ $p(1)=1$）について，$\mathcal F/\ker p$ の完備化を $C^*(G\mid R)$ とする．$p$ は C* 等式を満たすので C* 環になる．普遍性は，$\mathfrak B$ を Gelfand--Naimark により $\Bop(\Hil)$ に表現すれば $p$ の定義から．表現の全体は集合でないが，巡回表現（Hilbert 空間の次元が $\mathcal F$ の濃度以下）に限ってよい．
 \end{proof}
 
 \begin{example}\label{ex:15-universal}
 (1) ユニタリー一つ：$C^*(u\mid u^*u=uu^*=1)\cong C(\mathbb T)$（定理~\ref{thm:15-gelfand-duality}）．
 (2)（無理数回転環）$\theta\in\R\setminus\Q$ に対し $C^*(u,v\mid u,v\text{ ユニタリー},\ vu=e^{2\pi\ii\theta}uv)$（一般の $\theta\in\R$ に対するものは回転環または非可換トーラスとよばれ，非可換幾何学（ch75）の基本例である）．
-(3)（CAR 環，ch62）$a(f)$（$f\in\Hil$）が $f$ について共役線形で $\{a(f),a(g)^*\}=\ip fg$, $\{a(f),a(g)\}=0$ を満たすとき，$a(f)^*a(f)\le\norm f^2$ が従い（演習~\ref{ex:15-car-norm}）有界性の仮定が満たされる．
-(4)（Weyl の CCR 環，ch57, ch62）実シンプレクティック空間 $(V,\sigma)$（$\sigma$ はシンプレクティック形式で，スペクトル記号とは別）について，ユニタリー $W(f)$（$f\in V$）で $W(f)W(g)=e^{-\ii\sigma(f,g)/2}W(f+g)$（$\forall f,g\in V$）．
-(5) 反例：$[a,a^*]=1$ を満たす元は C* 環の中に存在しない（ノルムが有界な作用素について $[a,a^*]=1$ は不可能，Wielandt--Wintner の定理，ch57）．このため正準交換関係は有界作用素の Weyl 形式で扱う．
+(3)（CAR 環，後の ch62）$a(f)$（$f\in\Hil$）が $f$ について共役線形で\textbf{反交換子}\index{はんこうかんし@反交換子} $\{A,B\}\defeq AB+BA$ について $\{a(f),a(g)^*\}=\ip fg$, $\{a(f),a(g)\}=0$ を満たすとき，$a(f)^*a(f)\le\norm f^2$ が従い（演習~\ref{ex:15-car-norm}）有界性の仮定が満たされる．
+(4)（Weyl の CCR 環，後の ch57, ch62）実シンプレクティック空間 $(V,\sigma)$（$\sigma$ は ch07 \S\ref{sec:07-5} と同様の非退化交代双線形形式で，無限次元も許し，スペクトル記号とは別）について，ユニタリー $W(f)$（$f\in V$）で $W(f)W(g)=e^{-\ii\sigma(f,g)/2}W(f+g)$（$\forall f,g\in V$）．
+(5) 反例：$[a,a^*]=1$ を満たす元は C* 環の中に存在しない（ノルムが有界な作用素について $[a,a^*]=1$ は不可能，Wielandt--Wintner の定理，演習~\ref{ex:15-xy-yx} および後の ch57）．このため正準交換関係は有界作用素の Weyl 形式で扱う．
 \end{example}
 
 
