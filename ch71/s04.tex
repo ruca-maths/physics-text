@@ -54,3 +54,80 @@ K_t(x,x)\sim(4\pi t)^{-n/2}\sum_{j\ge0}t^ja_j(x)
 \]
 に収束する．ここで $R_{ij}$ は曲率を外積代数に値をとるとみなしたものである．この調和振動子の熱核は Mehler の公式で陽に与えられ，その中に $\frac{R/2}{\sinh(R/2)}$ が現れる．超跡は Clifford 代数の最高次の成分を取り出す操作であり，これが $\hat A$ を生む．
 \end{remark}
+
+\subsection{超対称量子力学・Witten 指数と Morse 理論}\label{subsec:71-susy-morse}
+
+前小節の McKean--Singer 公式（定理~\ref{thm:71-mckean-singer}）は，解析的指数理論を超対称量子力学（SUSY QM）の枠組みとして再解釈できる．
+
+\begin{definition}[超対称量子力学と Witten 指数]\label{def:71-susy-qm}
+\index{ちょうたいしょうりょうしりきがく@超対称量子力学}\index{Wittenしすう@Witten 指数}%
+$\Z_2$ 次数付き Hilbert 空間 $\Hil=\Hil_+\oplus\Hil_-$（ボソン部分空間 $\Hil_+$，フェルミオン部分空間 $\Hil_-$）とパリティ演算子 $(-1)^F\defeq\begin{pmatrix}\mathbf 1&0\\0&-\mathbf 1\end{pmatrix}$ を考える．閉稠密定義作用素 $Q\colon\Hil_+\to\Hil_-$（$\Hil$ 上へは $\tilde Q\defeq\begin{pmatrix}0&0\\Q&0\end{pmatrix}$ として延長）に対し，自己共役な奇演算子 $Q_{\mathrm s}\defeq\tilde Q+\tilde Q^*=\begin{pmatrix}0&Q^*\\Q&0\end{pmatrix}$（$\{(-1)^F,Q_{\mathrm s}\}=0$，$\tilde Q^2=0$）および非負自己共役 Hamiltonian
+\[
+H\defeq\{\tilde Q,\tilde Q^*\}=Q_{\mathrm s}^2=\begin{pmatrix}Q^*Q&0\\0&QQ^*\end{pmatrix}\ge 0
+\]
+の組 $(\Hil,(-1)^F,Q_{\mathrm s},H)$ を\textbf{超対称量子力学}という．すべての $\beta>0$ で $e^{-\beta H}$ がトレース類であるとき，超跡 $\operatorname{Ind}_{\mathrm W}\defeq\operatorname{Str}(e^{-\beta H})=\Tr\bigl((-1)^F e^{-\beta H}\bigr)$ を \textbf{Witten 指数}という．
+\end{definition}
+
+\begin{proposition}[Witten 指数の $\beta$ 非依存性と超対称性の破れの障害]\label{prop:71-witten-index}
+定義~\ref{def:71-susy-qm} の設定で $e^{-\beta H}$ がトレース類（したがって $H$ は純離散スペクトル）のとき，次が成り立つ：
+\begin{enumerate}
+\item 各正エネルギー固有値 $E>0$ に対し，$Q$ はボソン固有空間 $\Hil_+^{(E)}\defeq\ker(Q^*Q-E)$ からフェルミオン固有空間 $\Hil_-^{(E)}\defeq\ker(QQ^*-E)$ への同型写像を誘導し，$\dim\Hil_+^{(E)}=\dim\Hil_-^{(E)}$ が成り立つ（ボソン・フェルミオン対形成）．
+\item したがって Witten 指数は逆温度 $\beta>0$ によらず零エネルギー基底状態の差に一致する：
+\[
+\operatorname{Ind}_{\mathrm W}=\dim\ker Q-\dim\ker Q^*=\operatorname{ind}(Q).
+\]
+特に $\operatorname{Ind}_{\mathrm W}\neq 0$ ならば $0\in\sigma(H)$（超対称基底状態の存在）が保証され，摂動や連続変形のもとで超対称性が自発的に破れることはない．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 定理~\ref{thm:71-mckean-singer} の証明と同様に，$\psi\in\Hil_+^{(E)}$ に対して $(QQ^*)(Q\psi)=Q(Q^*Q\psi)=EQ\psi$ より $Q\psi\in\Hil_-^{(E)}$ であり，逆写像 $E^{-1}Q^*\colon\Hil_-^{(E)}\to\Hil_+^{(E)}$ が存在するため線型同型（さらに $E^{-1/2}Q$ はユニタリ同値）が成り立つ．
+
+(2) $H=\bigoplus_{E\ge 0}E\,\Pi_E$ に分解して $\Tr((-1)^Fe^{-\beta H})=\sum_{E\ge 0}e^{-\beta E}(\dim\Hil_+^{(E)}-\dim\Hil_-^{(E)})$ をとると，$E>0$ の項がすべて相殺して $\dim\ker(Q^*Q)-\dim\ker(QQ^*)=\dim\ker Q-\dim\ker Q^*$ だけが残る．$H\ge 0$ ゆえ基底エネルギーが $0$ でない（すなわち超対称性が自発的に破れる）ためには $\ker Q=\ker Q^*=\{0\}$ したがって $\operatorname{Ind}_{\mathrm W}=0$ が必要となる．
+\end{proof}
+
+この枠組みを閉多様体上の外微分複体 $(\Omega^\bullet(M),\dd)$ に適用し，Morse 関数による重み付き変形を導入すると，Witten の手法によって解析・幾何（調和形式と de Rham コホモロジー）・位相（Morse 不等式と Euler 標数）が超対称量子力学の一点で統合される．
+
+\begin{theorem}[Witten 変形と Morse 不等式・Euler 標数]\label{thm:71-witten-morse}
+\index{Wittenへんけい@Witten 変形}\index{Morseふとうしき@Morse 不等式}%
+$M$ を閉向き付け可能 $n$ 次元 Riemann 多様体，$f\in C^\infty(M,\R)$ を非退化臨界点のみをもつ Morse 関数とし，パラメータ $t\ge 0$ に対して変形された外微分および共役作用素を
+\[
+\dd_t\defeq e^{-tf}\dd e^{tf}=\dd+t\,\dd f\wedge,\qquad
+\dd_t^*\defeq e^{tf}\dd^* e^{-tf}=\dd^*+t\,\iota_{\nabla f},\qquad
+\Delta_t\defeq\dd_t\dd_t^*+\dd_t^*\dd_t
+\]
+とおく（次数 $\Gamma=(-1)^p$ on $\Omega^p(M)$ に対し $Q_{\mathrm s}=\dd_t+\dd_t^*$，$H=\Delta_t$ が定義~\ref{def:71-susy-qm} の超対称量子力学を与える）．
+\begin{enumerate}
+\item （Bochner--Witten 恒等式）任意の $p$ 次形式に対し，$\Delta=\dd\dd^*+\dd^*\dd$ を通常の Hodge Laplacian，正規直交枠 $\{e_i\}$ と双対余枠 $\{e^i\}$ に対する数演算子を $N_i\defeq e^i\wedge\iota_{e_i}$ として
+\[
+\Delta_t=\Delta+t^2\abs{\nabla f}^2+t\sum_{i,j=1}^n(\nabla_{e_i}\nabla_{e_j}f)\,[e^i\wedge,\iota_{e_j}]
+\]
+が成り立つ．
+\item （半古典極限 $t\to\infty$ の局在化）$f$ の臨界点 $p\in\operatorname{Crit}(f)$ の Morse 指数を $\mu(p)$（Hessian $\nabla^2 f(p)$ の負固有値の個数）とし，$p$ 次の臨界点個数を $m_p\defeq\#\{p\in\operatorname{Crit}(f)\st\mu(p)=p\}$，$p$ 次 Betti 数を $b_p(M)\defeq\dim H_{\mathrm{dR}}^p(M)$ とおく．$t\to\infty$ で $\Delta_t$ の $O(1)$（実質的には $o(t)$）の低固有空間 $F_t^p\subset\Omega^p(M)$ は各臨界点近傍の調和振動子基底状態 $\exp\bigl(-\frac{t}{2}\sum_{i=1}^n\abs{\lambda_i}x_i^2\bigr)\dd x^1\wedge\cdots\wedge\dd x^{\mu(p)}$ に局在し，十分大きい $t$ で $\dim F_t^p=m_p$ となる（\RLabel{引用}Witten 1982，\cite{G15} 関連）．
+\item （Morse 不等式と Poincaré--Hopf 公式）強 Morse 不等式 $\sum_{k=0}^p(-1)^{p-k}b_k(M)\le\sum_{k=0}^p(-1)^{p-k}m_k$（$0\le p\le n$），弱 Morse 不等式 $b_p(M)\le m_p$，および Euler 標数公式 $\chi(M)=\sum_{p=0}^n(-1)^p m_p$（ch28 定理~\ref{thm:28-poincare-hopf}）が従う．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\Delta_t=\Delta+t^2(\dd f\wedge\iota_{\nabla f}+\iota_{\nabla f}\dd f\wedge)+t\bigl(\dd\iota_{\nabla f}+\iota_{\nabla f}\dd+\dd f\wedge\dd^*+\dd^*(\dd f\wedge)\bigr)$ と展開される．反微分公式 $\iota_{\nabla f}(\dd f\wedge\omega)=\abs{\nabla f}^2\omega-\dd f\wedge\iota_{\nabla f}\omega$ より $t^2$ の項は $t^2\abs{\nabla f}^2$ である．点 $x\in M$ を固定して $x$ まわりの Riemann 正規座標に基づく正規直交枠 $\{e_i\}$ をとると，点 $x$ において $\nabla_{e_i}e_j=0$ かつ $\dd=\sum_i e^i\wedge\nabla_{e_i}$，$\dd^*=-\sum_j\iota_{e_j}\nabla_{e_j}$ が成り立つ．これらを用いて点 $x$ で $t$ の項を計算すると，
+\begin{align*}
+(\dd\iota_{\nabla f}+\iota_{\nabla f}\dd)\omega&=\sum_{i,j}(\nabla_{e_i}\nabla_{e_j}f)\,e^i\wedge\iota_{e_j}\omega+\sum_{i,j}(\nabla_{e_j}f)\bigl(e^i\wedge\iota_{e_j}+\iota_{e_j}e^i\wedge\bigr)\nabla_{e_i}\omega,\\
+(\dd f\wedge\dd^*+\dd^*\dd f\wedge)\omega&=-\sum_{i,j}(\nabla_{e_j}\nabla_{e_i}f)\,\iota_{e_j}(e^i\wedge\omega)-\sum_{i,j}(\nabla_{e_i}f)\bigl(e^i\wedge\iota_{e_j}+\iota_{e_j}e^i\wedge\bigr)\nabla_{e_j}\omega
+\end{align*}
+となる．関係式 $e^i\wedge\iota_{e_j}+\iota_{e_j}e^i\wedge=\delta_{ij}\mathbf 1$ により第 2 項どうし $\pm\nabla_{\nabla f}\omega$ は互いに打ち消し合い，Hessian の対称性 $\nabla_{e_i}\nabla_{e_j}f=\nabla_{e_j}\nabla_{e_i}f$ から (1) の恒等式が得られる．
+
+(2) 臨界点から十分離れた点では $\abs{\nabla f}\ge c>0$ より $\Delta_t\ge t^2 c^2-C t$ が成り立ち，固有値は $O(t^2)$ で発散する．一方，臨界点 $p$（Morse 指数 $\mu=\mu(p)$）近傍で Hessian を対角化する座標 $f(x)=f(p)+\frac12\sum_{i=1}^n\lambda_i x_i^2+O(\abs{x}^3)$（$\lambda_1,\dots,\lambda_\mu<0<\lambda_{\mu+1},\dots,\lambda_n$）をとると，$[e^i\wedge,\iota_{e_i}]=2N_i-1$ より接空間モデルの作用素は
+\[
+H_{\mathrm{osc}}^{(t)}=\sum_{i=1}^n\Bigl(-\partial_i^2+t^2\lambda_i^2x_i^2+t\lambda_i(2N_i-1)\Bigr)
+\]
+である．各 1 次元調和振動子 $-\partial_i^2+t^2\lambda_i^2x_i^2$ の基底エネルギーは $t\abs{\lambda_i}$ なので，第 $i$ 成分の最低エネルギー $t\abs{\lambda_i}+t\lambda_i(2N_i-1)$ が $0$ になるのは，$\lambda_i>0$ ならば $N_i=0$，$\lambda_i<0$ ならば $N_i=1$ のときに限られ，他の占有数配置では少なくとも $2t\abs{\lambda_i}$ のギャップをもつ．ゆえに各臨界点 $p$ に対してちょうど $1$ 個の次数 $\mu(p)$ の零エネルギー状態が現れ，Witten 不等式評価・遮断関数構成（\RLabel{引用}\cite{G15}）により十分大きい $t$ について小固有値空間 $F_t^p$ の次元が $\dim F_t^p=m_p$ に一致する．
+
+(3) $e^{-tf}\colon(\Omega^\bullet(M),\dd)\xrightarrow{\sim}(\Omega^\bullet(M),\dd_t)$ は鎖同型写像であるため $\dim\ker(\Delta_t|_{\Omega^p})=\dim H^p(\Omega^\bullet(M),\dd_t)=b_p(M)$ である．また $\dd_t\Delta_t=\Delta_t\dd_t$ より $\dd_t$ は有限次元複体 $0\to F_t^0\xrightarrow{\dd_t}F_t^1\to\cdots\xrightarrow{\dd_t}F_t^n\to 0$ を保ち，その外側の固有値は正なので $H^p(F_t^\bullet,\dd_t)\cong\ker(\Delta_t|_{\Omega^p})$（次元 $b_p(M)$）が成り立つ．階数 $r_k\defeq\rank(\dd_t|_{F_t^k})\ge 0$（$r_{-1}=r_n=0$）と階数・退化次数の定理から $b_k=m_k-r_k-r_{k-1}$ となり，交代和をとると望遠鏡和として
+\[
+\sum_{k=0}^p(-1)^{p-k}(m_k-b_k)=\sum_{k=0}^p(-1)^{p-k}(r_k+r_{k-1})=r_p\ge 0
+\]
+（強 Morse 不等式）を得る．連続する 2 つの $p$ に対する式を足せば弱 Morse 不等式 $b_p\le m_p$ が得られ，$p=n$ では $r_n=0$ より等号 $\chi(M)=\sum_{k=0}^n(-1)^k b_k=\sum_{k=0}^n(-1)^k m_k$ が成り立つ．なお後者の等式は Witten 指数の $t$ 非依存性 $\operatorname{Ind}_{\mathrm W}(\Delta_t)=\operatorname{Str}(e^{-\beta\Delta_0})=\chi(M)$ の $t\to\infty$ 極限としても直接読み取れる．
+\end{proof}
+
+\begin{remark}[インスタントンと Morse 複体]
+定理~\ref{thm:71-witten-morse} の複体 $(F_t^\bullet,\dd_t)$ における境界準同型 $\dd_t\colon F_t^p\to F_t^{p+1}$ の行列要素 $\langle\omega_q^{(t)},\dd_t\omega_p^{(t)}\rangle$（$\mu(q)=\mu(p)+1$）は，$t\to\infty$ の半古典極限において，2 つの臨界点 $q,p$ を結ぶ勾配流線に沿う非摂動的トンネル効果（\textbf{インスタントン}）の和 $O(e^{-t(f(q)-f(p))})$ として評価され，トポロジーの Morse--Smale--Witten 複体を量子力学の言葉で構成する．
+\end{remark}
+
