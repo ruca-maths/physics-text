@@ -11,6 +11,46 @@ $\{W(Sf)\}$ は Weyl の関係式を満たす 0 でないユニタリ族なの�
 $S$ を複素線形部分 $u$ と反線形部分 $v$ に分けて $Sf=uf+v\bar f$（$\mathfrak h$ に複素共役を固定）と書くと，$\alpha_S$ は形式的に $a(f)\mapsto a(uf)+a^*(v\bar f)$（および $a^*(f)\mapsto a^*(uf)+a(v\bar f)$）の形の変換を与える．$\sigma$ の保存は $u^*u-v^{\mathrm T}\bar v=\mathbf 1$（同値に $u^*u-\overline{v^*v}=\mathbf 1$），$u^*v=v^{\mathrm T}\bar u$ と同値である（$S$ が全単射であることから $uu^*-vv^*=\mathbf 1$，$uv^{\mathrm T}=vu^{\mathrm T}$ も従う）．$\mathfrak h=\C$（1 モード）で $u=\cosh r$, $v=\sinh r$ のとき，$b\defeq\cosh r\,a+\sinh r\,a^*$ は $[b,b^*]=1$ を満たす（\textbf{スクイーズ変換}）．
 \end{remark}
 
+\begin{proposition}[CAR の Bogoliubov 変換]\label{prop:62-fermi-bogoliubov}
+\index{ぼごりゅーぼふへんかん@Bogoliubov 変換}%
+複素 Hilbert 空間 $\mathfrak h$（複素共役 $f\mapsto\bar f$ を固定）上の有界線形作用素 $u,v\in\Bop(\mathfrak h)$ がブロック行列 $\begin{pmatrix}u&v\\\bar v&\bar u\end{pmatrix}$ として $\mathfrak h\oplus\mathfrak h$ 上ユニタリ，すなわち
+\[
+u^*u+v^{\mathrm T}\bar v=\mathbf 1,\quad u^*v+v^{\mathrm T}\bar u=0,\quad uu^*+vv^*=\mathbf 1,\quad uv^{\mathrm T}+vu^{\mathrm T}=0
+\]
+を満たすとき，$b(f)\defeq a(uf)+a^*(v\bar f)$ は CAR を満たし，$a(f)\mapsto b(f)$ は $\operatorname{CAR}(\mathfrak h)$ の $*$ 自己同型に一意に延長される．
+\end{proposition}
+\begin{proof}
+$f\mapsto b(f)$ は反線形で，
+\[
+\{b(f),b^*(g)\}=\ip{uf}{ug}+\ip{v\bar g}{v\bar f}=\ip f{(u^*u+v^{\mathrm T}\bar v)g}=\ip fg\mathbf 1,\quad \{b(f),b(g)\}=\ip f{(u^*v+v^{\mathrm T}\bar u)\bar g}=0 .
+\]
+さらに $b(u^*f)+b^*(v^{\mathrm T}\bar f)=a((uu^*+vv^*)f)+a^*((uv^{\mathrm T}+vu^{\mathrm T})\bar f)=a(f)$ なので $\{b(f)\}$ は $\operatorname{CAR}(\mathfrak h)$ 全体を生成する．$\operatorname{CAR}(\mathfrak h)$ の単純性と一意性（定理~\ref{thm:62-car-finite}，定理~\ref{thm:62-car-structure}）から $*$ 自己同型が一意に定まる．
+\end{proof}
+
+\begin{example}[Jordan--Wigner 変換と 1 次元 XY 模型の厳密対角化]\label{ex:62-xy-model}
+周期境界条件（$\sigma_\alpha^{(n+1)}\defeq\sigma_\alpha^{(1)}$，$n\ge2$ を偶数とする）をもつ 1 次元 XY スピン鎖の Hamiltonian（異方性 $\gamma\in\R$，横磁場 $h\in\R$）
+\[
+H\defeq-\sum_{k=1}^n\Bigl(\frac{1+\gamma}{2}\sigma_1^{(k)}\sigma_1^{(k+1)}+\frac{1-\gamma}{2}\sigma_2^{(k)}\sigma_2^{(k+1)}\Bigr)-h\sum_{k=1}^n\sigma_3^{(k)}
+\]
+を $(\C^2)^{\otimes n}$ 上で対角化しよう．例~\ref{ex:62-jordan-wigner} の Jordan--Wigner 変換 $a_k$ とフェルミオン数パリティ $P\defeq\prod_{j=1}^n\sigma_3^{(j)}=(-1)^{\sum_j a_j^*a_j}$ を考えると，$P^2=\mathbf 1$ であり，$H$ の各項はフェルミオン作用素の偶数次式なので $[H,P]=0$ である．境界項 $k=n$ は $\sigma_-^{(n)}\sigma_+^{(1)}=-Pa_n^*a_1$，$\sigma_-^{(n)}\sigma_-^{(1)}=-Pa_n^*a_1^*$（およびそれらの随伴）となるため，各固有空間 $P=\eta\in\{\pm1\}$ 上では記号的に $a_{n+1}\defeq-\eta a_1$ とおくことで全サイト一様に
+\[
+H|_{P=\pm1}=-nh\mathbf 1-\sum_{k=1}^n\bigl(a_k^*a_{k+1}+a_{k+1}^*a_k+\gamma(a_k^*a_{k+1}^*+a_{k+1}a_k)-2h\,a_k^*a_k\bigr)
+\]
+と書ける．$K_+\defeq\{\frac{2\pi}{n}(m+\frac12)\st m=0,\dots,n-1\}$，$K_-\defeq\{\frac{2\pi m}{n}\st m=0,\dots,n-1\}$（$\bmod\,2\pi$ で考え $-q$ と対にする）として離散 Fourier 変換 $c_q\defeq\frac{1}{\sqrt n}\sum_{k=1}^n e^{-\ii qk}a_k$（$q\in K_P$）を行えば，$a_k=\frac{1}{\sqrt n}\sum_{q\in K_P}e^{\ii qk}c_q$ は境界条件 $a_{n+1}=-Pa_1$ と CAR を満たし，
+\[
+H|_{P=\pm1}=-nh\mathbf 1+\sum_{q\in K_P}\bigl(2(h-\cos q)c_q^*c_q-\ii\gamma\sin q\,(c_q^*c_{-q}^*+c_qc_{-q})\bigr)
+\]
+となる．$\sin q\ne0$ となる対 $\{q,-q\}$（$0<q<\pi$）の寄与 $H_q\defeq A_q(c_q^*c_q+c_{-q}^*c_{-q})-\ii B_q(c_q^*c_{-q}^*+c_qc_{-q})$（$A_q\defeq2(h-\cos q)$，$B_q\defeq2\gamma\sin q$）に対し，命題~\ref{prop:62-fermi-bogoliubov} の 2 モード Bogoliubov 変換
+\[
+b_q\defeq\cos\theta_q\,c_q-\ii\sin\theta_q\,c_{-q}^*,\qquad b_{-q}\defeq\cos\theta_q\,c_{-q}+\ii\sin\theta_q\,c_q^*
+\]
+（$\varepsilon_q\defeq\sqrt{A_q^2+B_q^2}=2\sqrt{(h-\cos q)^2+\gamma^2\sin^2q}$ として，$\varepsilon_q>0$ なら $\cos(2\theta_q)=A_q/\varepsilon_q$, $\sin(2\theta_q)=B_q/\varepsilon_q$，$\varepsilon_q=0$ なら $\theta_q=0$）を施すと，非対角項 $\ii(A_q\sin(2\theta_q)-B_q\cos(2\theta_q))(b_q^*b_{-q}^*+b_qb_{-q})$ が消えて $H_q=\varepsilon_q(b_q^*b_q+b_{-q}^*b_{-q}-1)+A_q$ と対角化される．$P=-1$ セクターの残りのモード $q\in\{0,\pi\}$（$\sin q=0$）は $b_q\defeq c_q$（$h-\cos q\ge0$）または $b_q\defeq c_q^*$（$h-\cos q<0$）と粒子・空孔反転すれば $\sum_{q\in K_P}\cos q=0$ より定数項が打ち消し合い，両セクターで
+\[
+H|_{P=\pm1}=\sum_{q\in K_P}\varepsilon_q\Bigl(b_q^*b_q-\frac12\Bigr)
+\]
+を得る（ただし $P=+1$ では $b$ 準粒子数 $\sum_{q\in K_+}b_q^*b_q$ が偶数，$P=-1$ では $h\ne\pm1$ のとき $(-1)^{\sum_{q\in K_-}b_q^*b_q}=-\operatorname{sgn}(h^2-1)$ を満たす状態に限る）．
+\end{example}
+
 \begin{definition}[準自由状態]\label{def:62-quasi-free}
 \index{じゅんじゆうじょうたい@準自由状態}%
 $\operatorname{CCR}(\mathfrak h,\sigma)$ の状態 $\omega$ が，$\mathfrak h$ 上の実内積 $s$ で $\sigma(f,g)^2\le s(f,f)s(g,g)$ を満たすものによって
