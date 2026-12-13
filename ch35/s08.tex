@@ -1,72 +1,87 @@
 \section{Lie--Poisson 構造と剛体}\label{sec:35-8}
 
+本節では Poisson 多様体の最も重要な具体例として Lie 代数の双対空間上の Lie--Poisson 構造を導入し，剛体の Euler 方程式の導出と安定性解析を行う．これらの余随伴軌道上のシンプレクティック形式（KKS 形式）および余接束 $T^*\SO(3)$ からの 2 段階の対称性簡約による導出は，次章 ch36 \S\ref{sec:36-4}・\S\ref{sec:36-6} で回収する．
+
 \begin{theorem}[Lie--Poisson 構造]\label{thm:35-lie-poisson}
-$\mathfrak g$ を有限次元実 Lie 代数とし，$f\in C^\infty(\mathfrak g^*)$ の $\mu$ での微分 $\dd f_\mu\in(\mathfrak g^*)^*=\mathfrak g$ を $\frac{\delta f}{\delta\mu}$ と書く．
+$\Lie g$ を有限次元実 Lie 代数とし，$f\in C^\infty(\Lie g^*)$ の $\mu\in\Lie g^*$ での微分 $\dd f_\mu\in(\Lie g^*)^*\cong\Lie g$ を $\frac{\delta f}{\delta\mu}$ と書く．
 \[
 \{f,g\}_\pm(\mu)\defeq\pm\Bigl\langle\mu,\Bigl[\frac{\delta f}{\delta\mu},\frac{\delta g}{\delta\mu}\Bigr]\Bigr\rangle
 \]
-はいずれも $\mathfrak g^*$ 上の Poisson 構造である（\textbf{Lie--Poisson 構造}）．基底 $e_a$ と構造定数 $[e_a,e_b]=c^c_{ab}e_c$，双対座標 $\mu_a$ について $\{\mu_a,\mu_b\}_\pm=\pm c^c_{ab}\mu_c$．
+はいずれも $\Lie g^*$ 上の Poisson 構造である（\textbf{Lie--Poisson 構造}）．基底 $e_a$ と構造定数 $[e_a,e_b]=\sum_c c^c_{ab}e_c$，双対座標 $\mu_a$ について $\{\mu_a,\mu_b\}_\pm=\pm\sum_c c^c_{ab}\mu_c$ である．
 \end{theorem}
 \begin{proof}
-双線形性・交代性・Leibniz 則は明らか（$\frac{\delta(gh)}{\delta\mu}=g\frac{\delta h}{\delta\mu}+h\frac{\delta g}{\delta\mu}$）．Jacobi 恒等式は命題~\ref{prop:35-poisson-tensor} により座標関数について確かめればよい（$\Pi^{ab}=\pm c^c_{ab}\mu_c$ は 1 次関数）：$\{\mu_a,\{\mu_b,\mu_c\}\}=c^d_{bc}\{\mu_a,\mu_d\}=c^d_{bc}c^e_{ad}\mu_e$（符号 $\pm$ は 2 回現れて $+$）で，巡回和は $\mathfrak g$ の Jacobi 恒等式 $\sum_{\mathrm{cyc}}[e_a,[e_b,e_c]]=0$ の $e_e$ 成分に等しく $0$．
+双線形性・交代性・Leibniz 則は明らかである（$\frac{\delta(gh)}{\delta\mu}=g\frac{\delta h}{\delta\mu}+h\frac{\delta g}{\delta\mu}$）．Jacobi 恒等式は命題~\ref{prop:35-poisson-tensor} により座標関数について確かめればよい（$\Pi^{ab}=\pm\sum_c c^c_{ab}\mu_c$ は 1 次関数）：
+\[
+\{\mu_a,\{\mu_b,\mu_c\}_\pm\}_\pm=\sum_d (\pm c^d_{bc})\{\mu_a,\mu_d\}_\pm=\sum_{d,e} c^d_{bc}c^e_{ad}\mu_e
+\]
+（符号 $\pm$ は 2 回現れて $+$ になる）であり，$(a,b,c)$ の巡回和は $\Lie g$ の Jacobi 恒等式 $\sum_{\mathrm{cyc}}[e_a,[e_b,e_c]]=0$ の $e_e$ 成分に等しく $0$ である．
 \end{proof}
 
-\begin{proposition}[Casimir と余随伴軌道]\label{prop:35-casimir}
-$C\in C^\infty(\mathfrak g^*)$ が Casimir であることと，$\operatorname{ad}^*_{\delta C/\delta\mu}\mu=0$（すべての $\mu$）であることは同値．$G$ を Lie 代数 $\mathfrak g$ の Lie 群とすると，$\operatorname{Ad}^*$ 不変な関数は Casimir である．特性分布は余随伴軌道の接空間 $\{\operatorname{ad}^*_\xi\mu\st\xi\in\mathfrak g\}$ に一致する．
+\begin{definition}[余随伴表現と余随伴軌道]\label{def:35-coadjoint}
+\index{よずいはんひょうげん@余随伴表現}\index{よずいはんきどう@余随伴軌道}%
+Lie 群 $G$（Lie 代数 $\Lie g$）の随伴表現 $\Ad_g\colon\Lie g\to\Lie g$ に対し，その双対作用（\textbf{余随伴表現}）$\Ad^*_g\colon\Lie g^*\to\Lie g^*$ および無限小余随伴表現 $\ad^*_\xi\colon\Lie g^*\to\Lie g^*$（$\xi\in\Lie g$）を
+\[
+\pair{\Ad^*_g\mu}{\eta}\defeq\pair{\mu}{\Ad_{g^{-1}}\eta},\qquad\pair{\ad^*_\xi\mu}{\eta}\defeq-\pair{\mu}{[\xi,\eta]}\qquad(\mu\in\Lie g^*,\ \eta\in\Lie g)
+\]
+で定める．各 $\mu\in\Lie g^*$ を通る $G$ の軌道 $\mathcal O_\mu\defeq\{\Ad^*_g\mu\st g\in G\}\subset\Lie g^*$ を\textbf{余随伴軌道}という．
+\end{definition}
+
+\begin{proposition}[Casimir 関数と余随伴軌道]\label{prop:35-casimir}
+$C\in C^\infty(\Lie g^*)$ が Casimir 関数であることと，すべての $\mu\in\Lie g^*$ で $\ad^*_{\delta C/\delta\mu}\mu=0$ であることは同値である．特に $\Ad^*$ 不変な関数は Casimir 関数である．また Lie--Poisson 構造の特性分布は余随伴軌道の接空間 $\{\ad^*_\xi\mu\st\xi\in\Lie g\}$ に一致する．
 \end{proposition}
 \begin{proof}
-$\langle\operatorname{ad}^*_\xi\mu,\eta\rangle\defeq-\langle\mu,[\xi,\eta]\rangle$ とすると $\{f,C\}_\pm(\mu)=\pm\langle\mu,[\delta f,\delta C]\rangle=\pm\langle\operatorname{ad}^*_{\delta C}\mu,\delta f\rangle$（$[\delta f,\delta C]=-[\delta C,\delta f]$）．$\delta f$ は任意の元をとりうるので前半．$\langle\operatorname{Ad}^*_g\mu,\eta\rangle\defeq\langle\mu,\operatorname{Ad}_{g^{-1}}\eta\rangle$ を $g=\exp t\xi$ で微分すると $\operatorname{ad}^*_\xi\mu$ を得るので，$\operatorname{Ad}^*$ 不変な $C$ について
+$\{f,C\}_\pm(\mu)=\pm\pair{\mu}{[\delta f,\delta C]}=\pm\pair{\ad^*_{\delta C}\mu}{\delta f}$（$[\delta f,\delta C]=-[\delta C,\delta f]$）である．$\delta f\in\Lie g$ は任意の元をとりうるので前半を得る．$\Ad^*_{\exp(t\xi)}\mu$ を $t=0$ で微分すると $\ad^*_\xi\mu$ を得るので，$\Ad^*$ 不変な $C$ について
 \[
-0=\dd C_\mu(\operatorname{ad}^*_\xi\mu)=\langle\operatorname{ad}^*_\xi\mu,\delta C\rangle=-\langle\mu,[\xi,\delta C]\rangle=\langle\mu,[\delta C,\xi]\rangle=-\langle\operatorname{ad}^*_{\delta C}\mu,\xi\rangle
+0=\dd C_\mu(\ad^*_\xi\mu)=\pair{\ad^*_\xi\mu}{\delta C}=-\pair{\mu}{[\xi,\delta C]}=\pair{\mu}{[\delta C,\xi]}=-\pair{\ad^*_{\delta C}\mu}{\xi}
 \]
-がすべての $\xi$ について成り立ち，$\operatorname{ad}^*_{\delta C}\mu=0$．特性分布：$X_H(\mu)=\Pi^\sharp(\dd H)$ は，$\dd f(X_H)=\{f,H\}_\pm=\pm\langle\operatorname{ad}^*_{\delta H}\mu,\delta f\rangle$ から $X_H(\mu)=\pm\operatorname{ad}^*_{\delta H/\delta\mu}\mu$．
+がすべての $\xi\in\Lie g$ について成り立ち，$\ad^*_{\delta C}\mu=0$ となる．特性分布については，$\dd f(X_H)=\{f,H\}_\pm=\pm\pair{\ad^*_{\delta H}\mu}{\delta f}$ から $X_H(\mu)=\pm\ad^*_{\delta H/\delta\mu}\mu$ である．
 \end{proof}
 
 \subsection{自由な剛体}
 
-固定点のまわりを自由に回転する剛体の配位空間は $\SO(3)$ である．物体に固定した座標系での角運動量 $\mathbf m\in\R^3\cong\mathfrak{so}(3)^*$（$\mathfrak{so}(3)\cong(\R^3,\times)$ の同一視による）と主慣性モーメント $I_1,I_2,I_3>0$ を用いて，運動エネルギーは $H(\mathbf m)=\frac12\sum_i\frac{m_i^2}{I_i}$ である．Lagrangian $\frac12\langle\boldsymbol\Omega,\mathbb I\boldsymbol\Omega\rangle$ が左不変であることから，$T^*\SO(3)$ 上の Hamilton 系は $\mathfrak{so}(3)^*$ 上の Lie--Poisson 系に簡約される（Lie--Poisson 簡約，ch36）．ここでは結果の系を直接扱う．
+固定点のまわりを自由に回転する剛体の配位空間は $\SO(3)$ である．物体に固定した座標系での角速度ベクトル $\boldsymbol\Omega\in\R^3\cong\Lie{so}(3)$ に対して，剛体の質量分布から定まる正定値対称線形写像 $\mathbb I\colon\R^3\to\R^3$ を\textbf{慣性テンソル}といい，その固有値 $I_1,I_2,I_3>0$ を\textbf{主慣性モーメント}という．慣性主軸の正規直交基底をとれば $\mathbb I=\mathrm{diag}(I_1,I_2,I_3)$ であり，物体固定座標系での角運動量 $\mathbf m\defeq\mathbb I\boldsymbol\Omega\in\R^3\cong\Lie{so}(3)^*$ を用いて運動エネルギーは $H(\mathbf m)=\frac12\pair{\boldsymbol\Omega}{\mathbb I\boldsymbol\Omega}=\frac12\sum_{i=1}^3\frac{m_i^2}{I_i}$ と書ける．Lagrangian が左不変であることから，$T^*\SO(3)$ 上の Hamilton 系は $\Lie{so}(3)^*$ 上の Lie--Poisson 系に簡約される（ch36 \S\ref{sec:36-6}）．ここでは簡約後の Lie--Poisson 系を直接扱う．
 
 \begin{definition}[剛体の Lie--Poisson 系]
-\index{じゆうごうたい@自由剛体}%
-$\R^3$ 上の Poisson 括弧
+\index{じゆうごうたい@自由剛体}\index{かんせいてんそる@慣性テンソル}\index{しゅかんせいもーめんと@主慣性モーメント}%
+$\R^3\cong\Lie{so}(3)^*$ 上の Poisson 括弧
 \[
 \{f,g\}(\mathbf m)\defeq-\mathbf m\cdot(\nabla f\times\nabla g)
 \]
-（$\{\cdot,\cdot\}_-$ に対応）と $H(\mathbf m)=\frac12\sum m_i^2/I_i$ の組を\textbf{自由剛体}の Lie--Poisson 系という．
+（$\{\cdot,\cdot\}_-$ に対応）と $H(\mathbf m)=\frac12\sum_{i=1}^3 m_i^2/I_i$ の組を\textbf{自由剛体}の Lie--Poisson 系という．
 \end{definition}
 
 \begin{proposition}[Euler の方程式]\label{prop:35-euler}
-運動方程式は $\dot{\mathbf m}=\mathbf m\times\boldsymbol\Omega$, $\Omega_i\defeq m_i/I_i$（物体の角速度）である．$|\mathbf m|^2$ は Casimir 関数で，シンプレクティック葉は原点と球面 $\{|\mathbf m|=c\}$（$c>0$）である．
+運動方程式は $\dot{\mathbf m}=\mathbf m\times\boldsymbol\Omega$, $\boldsymbol\Omega\defeq\mathbb I^{-1}\mathbf m$（$\Omega_i=m_i/I_i$；物体の角速度）である．$|\mathbf m|^2$ は Casimir 関数であり，シンプレクティック葉は原点と球面 $S_c\defeq\{|\mathbf m|=c\}$（$c>0$）である．
 \end{proposition}
 \begin{proof}
-$\dot m_i=\{m_i,H\}=-\mathbf m\cdot(\mathbf e_i\times\boldsymbol\Omega)=-\mathbf e_i\cdot(\boldsymbol\Omega\times\mathbf m)=(\mathbf m\times\boldsymbol\Omega)_i$．$\{f,|\mathbf m|^2\}=-\mathbf m\cdot(\nabla f\times2\mathbf m)=0$．特性分布は $X_H(\mathbf m)=\mathbf m\times\nabla H$ の全体で，$\mathbf m\ne0$ では $\mathbf m^\perp$（球面の接空間），$\mathbf m=0$ では $0$．
+$\dot m_i=\{m_i,H\}=-\mathbf m\cdot(\mathbf e_i\times\boldsymbol\Omega)=-\mathbf e_i\cdot(\boldsymbol\Omega\times\mathbf m)=(\mathbf m\times\boldsymbol\Omega)_i$．$\{f,|\mathbf m|^2\}=-\mathbf m\cdot(\nabla f\times 2\mathbf m)=0$．特性分布は $X_H(\mathbf m)=\mathbf m\times\nabla H$ の全体で，$\mathbf m\ne\mathbf 0$ では $\mathbf m^\perp$（球面の接空間），$\mathbf m=\mathbf 0$ では $\{0\}$ である．
 \end{proof}
 
 \begin{theorem}[慣性主軸まわりの回転の安定性]\label{thm:35-rigid-stability}
-$I_1>I_2>I_3$ とし，$c>0$ とする．球面 $S_c=\{|\mathbf m|=c\}$ 上の平衡点は $\pm c\,\mathbf e_i$（$i=1,2,3$）である．
+$I_1>I_2>I_3>0$ とし，$c>0$ とする．球面 $S_c=\{|\mathbf m|=c\}$ 上の平衡点は $\pm c\,\mathbf e_i$（$i=1,2,3$）である．
 \begin{enumerate}
 \item $\pm c\,\mathbf e_1$（最大慣性モーメントの軸）と $\pm c\,\mathbf e_3$（最小の軸）は Lyapunov 安定である．
 \item $\pm c\,\mathbf e_2$（中間の軸）は不安定である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\emph{平衡点.} $\mathbf m\times\boldsymbol\Omega=0$ は $\mathbf m\parallel\boldsymbol\Omega=\mathbb I^{-1}\mathbf m$，すなわち $\mathbf m$ が $\mathbb I^{-1}$ の固有ベクトルであることで，$I_i$ が相異なるので主軸方向に限る．
-(1) $\mathbf m_0=c\,\mathbf e_1$ とし，$F\defeq H-\frac{|\mathbf m|^2}{2I_1}=\frac12\bigl(\frac1{I_2}-\frac1{I_1}\bigr)m_2^2+\frac12\bigl(\frac1{I_3}-\frac1{I_1}\bigr)m_3^2$ とおく．$F$ は保存量（$H$ と Casimir の組み合わせ）で，係数はともに正で，$a\defeq\frac12\bigl(\frac1{I_2}-\frac1{I_1}\bigr)>0$ とおくと（$\frac1{I_3}>\frac1{I_2}$ なので）$a(m_2^2+m_3^2)\le F$．初期値が $\mathbf m_0$ に近ければ $F(0)$ は小さく，$m_2(t)^2+m_3(t)^2\le F(0)/a$ が常に小さい．$|\mathbf m(t)|=|\mathbf m(0)|$ も保存するので $m_1(t)^2=|\mathbf m(0)|^2-m_2^2-m_3^2$ は $c^2$ に近く，$m_1$ は連続で符号を変えない（$m_1=0$ にはなれない）ので $m_1(t)$ は $c$ に近い．よって Lyapunov 安定．$\mathbf e_3$ は $F'\defeq\frac{|\mathbf m|^2}{2I_3}-H$ で同様．
+\emph{平衡点.} $\mathbf m\times\boldsymbol\Omega=\mathbf 0$ は $\mathbf m\parallel\boldsymbol\Omega=\mathbb I^{-1}\mathbf m$，すなわち $\mathbf m$ が $\mathbb I^{-1}$ の固有ベクトルであることであり，$I_i$ が相異なるので主軸方向に限る．
+(1) $\mathbf m_0=c\,\mathbf e_1$ とし，$F\defeq H-\frac{|\mathbf m|^2}{2I_1}=\frac12\bigl(\frac1{I_2}-\frac1{I_1}\bigr)m_2^2+\frac12\bigl(\frac1{I_3}-\frac1{I_1}\bigr)m_3^2$ とおく．$F$ は保存量（$H$ と Casimir の組み合わせ）で，係数はともに正で，$a\defeq\frac12\bigl(\frac1{I_2}-\frac1{I_1}\bigr)>0$ とおくと（$\frac1{I_3}>\frac1{I_2}$ なので）$a(m_2^2+m_3^2)\le F$．初期値が $\mathbf m_0$ に近ければ $F(0)$ は小さく，$m_2(t)^2+m_3(t)^2\le F(0)/a$ が常に小さい．$|\mathbf m(t)|=|\mathbf m(0)|$ も保存するので $m_1(t)^2=|\mathbf m(0)|^2-m_2^2-m_3^2$ は $c^2$ に近く，$m_1$ は連続で符号を変えない（$m_1=0$ にはなれない）ので $m_1(t)$ は $c$ に近い．よって Lyapunov 安定である．$\mathbf e_3$ は $F'\defeq\frac{|\mathbf m|^2}{2I_3}-H$ で同様．
 (2) 球面 $S_c=\{|\mathbf m|=c\}$ 上で考える（Casimir の保存から運動は $S_c$ にとどまる）．$h_k\defeq\frac{c^2}{2I_k}$ とおくと $h_1<h_2<h_3$ で，$H(\pm c\mathbf e_k)=h_k$．$h_2<h<h_3$ とし，$\Sigma_h\defeq\{H=h\}\cap S_c$ を調べる．
-\emph{(i) $m_3\ne0$.} $m_2^2=c^2-m_1^2-m_3^2$ を $2h=\sum m_i^2/I_i$ に代入すると
+\emph{(i) $m_3\ne 0$.} $m_2^2=c^2-m_1^2-m_3^2$ を $2h=\sum_{i=1}^3 m_i^2/I_i$ に代入すると
 \[
 \Bigl(\frac1{I_3}-\frac1{I_2}\Bigr)m_3^2=2h-\frac{c^2}{I_2}+\Bigl(\frac1{I_2}-\frac1{I_1}\Bigr)m_1^2\ \ge\ 2h-\frac{c^2}{I_2}>0 ,
 \]
-よって $\Sigma_h$ 上で $m_3\ne0$ で，$\Sigma_h=\Gamma_+\sqcup\Gamma_-$（$\Gamma_\pm\defeq\Sigma_h\cap\{\pm m_3>0\}$）．
+よって $\Sigma_h$ 上で $m_3\ne 0$ で，$\Sigma_h=\Gamma_+\sqcup\Gamma_-$（$\Gamma_\pm\defeq\Sigma_h\cap\{\pm m_3>0\}$）である．
 \emph{(ii) $\Gamma_+$ は閉曲線.} $m_3^2=c^2-m_1^2-m_2^2$ を代入すると $\Gamma_+$ は $(m_1,m_2)$ 平面の楕円
 \[
 \Bigl(\frac1{I_3}-\frac1{I_1}\Bigr)m_1^2+\Bigl(\frac1{I_3}-\frac1{I_2}\Bigr)m_2^2=\frac{c^2}{I_3}-2h\ (>0)
 \]
-上のグラフ $m_3=\sqrt{c^2-m_1^2-m_2^2}$ であり（楕円上で $m_1^2+m_2^2<c^2$ は (i) から），円周と同相．
-\emph{(iii)} $\Gamma_+$ は平衡点を含まない（$m_3>0$ の平衡点は $c\mathbf e_3$ のみで $H=h_3\ne h$）．$\Gamma_+$ は不変なコンパクト 1 次元多様体で $X_H$ は $\Gamma_+$ 上で零点をもたないので，$\Gamma_+$ の点を通る軌道は $\Gamma_+$ の開かつ閉な部分集合，すなわち $\Gamma_+$ 全体である．$\Gamma_+$ は楕円が $m_1$ 軸と交わる点の上の点 $(m_1,0,m_3)$ を含み，その点と $c\mathbf e_2$ の距離は $\sqrt{m_1^2+c^2+m_3^2}=\sqrt2c$．
-\emph{(iv)} $c\mathbf e_2$ の任意の近傍は $h_2<H<h_3$ の点を含む（$\mathbf m=(0,\sqrt{c^2-s^2},s)$ で $H=h_2+\frac{s^2}2(\frac1{I_3}-\frac1{I_2})$）．そのような点から出る軌道は (iii) により $c\mathbf e_2$ から距離 $\sqrt2c$ の点に達する．よって $c\mathbf e_2$ は不安定．$-c\mathbf e_2$ も同様．
+上のグラフ $m_3=\sqrt{c^2-m_1^2-m_2^2}$ であり（楕円上で $m_1^2+m_2^2<c^2$ は (i) から），円周と同相である．
+\emph{(iii)} $\Gamma_+$ は平衡点を含まない（$m_3>0$ の平衡点は $c\mathbf e_3$ のみで $H=h_3\ne h$）．$\Gamma_+$ は不変なコンパクト 1 次元多様体で $X_H$ は $\Gamma_+$ 上で零点をもたないので，$\Gamma_+$ の点を通る軌道は $\Gamma_+$ の開かつ閉な部分集合，すなわち $\Gamma_+$ 全体である．$\Gamma_+$ は楕円が $m_1$ 軸と交わる点の上の点 $(m_1,0,m_3)$ を含み，その点と $c\mathbf e_2$ の距離は $\sqrt{m_1^2+c^2+m_3^2}=\sqrt 2\,c$ である．
+\emph{(iv)} $c\mathbf e_2$ の任意の近傍は $h_2<H<h_3$ の点を含む（$\mathbf m=(0,\sqrt{c^2-s^2},s)$ で $H=h_2+\frac{s^2}2(\frac1{I_3}-\frac1{I_2})$）．そのような点から出る軌道は (iii) により $c\mathbf e_2$ から距離 $\sqrt 2\,c$ の点に達する．よって $c\mathbf e_2$ は不安定である．$-c\mathbf e_2$ も同様である．
 \end{proof}
 
 \begin{remark}
-定理~\ref{thm:35-rigid-stability}(2) は\textbf{テニスラケットの定理}（中間軸の定理，Dzhanibekov 効果）として知られる．宇宙ステーションでの実験で劇的に観察される．
+定理~\ref{thm:35-rigid-stability}(2) は\textbf{テニスラケットの定理}（中間軸の定理，Dzhanibekov 効果）として知られ，微小重力環境（宇宙ステーション等）での剛体回転実験で劇的に観察される．また，本節の剛体の Lie--Poisson 構造の無限次元版として，体積保存微分同相群 $\mathrm{Diff}_{\mathrm{vol}}(M)$ 上の Euler 流体方程式（Arnold の幾何学的流体力学）を ch38 \S\ref{sec:38-9} で扱う．
 \end{remark}
