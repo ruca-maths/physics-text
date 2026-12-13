@@ -1,0 +1,99 @@
+\section{過減衰 Langevin 方程式と Fokker--Planck 方程式}\label{sec:53-8}
+
+\S\ref{sec:53-4} と \S\ref{sec:53-6} では有限状態空間上の連続時間 Markov 連鎖を用いたが，連続状態空間 $\R^d$ における拡散・緩和の標準模型が\textbf{過減衰 Langevin 方程式}\index{かげんすいらんじゅゔぁんほうていしき@過減衰 Langevin 方程式}とそれに対応する \textbf{Fokker--Planck 方程式}である．本節では ch10 \S\ref{sec:10-7} の Brown 運動の遷移半群・生成作用素 $\frac12\Delta$（命題~\ref{prop:10-bm-semigroup}）および ch14 \S\ref{sec:14-3} の熱方程式（定理~\ref{thm:14-heat}）をポテンシャル外力のある場合へ拡張し，連続空間での詳細つり合い，Einstein の関係式，および相対エントロピーの単調減少を導く．
+
+\begin{heuristic}[過減衰 Langevin 方程式からの動機付け]
+質量 $m$ の粒子が摩擦係数 $\gamma>0$ の媒質中でポテンシャル $V\in C^2(\R^d)$ からの力 $-\nabla V(x)$ と熱雑音を受ける運動は，慣性項 $m\ddot x$ を摩擦項 $\gamma\dot x$ に比べて無視できる過減衰極限において，形式的に確率微分方程式
+\[
+\dd X_t=-\mu\nabla V(X_t)\,\dd t+\sqrt{2D}\,\dd B_t
+\]
+（$\mu\defeq\gamma^{-1}>0$ は\textbf{移動度}，$D>0$ は\textbf{拡散係数}，$B_t$ は $\R^d$ 上の標準 Brown 運動）で表される．$V=0$ のとき $X_t=\sqrt{2D}\,B_t$ であり，ch10 命題~\ref{prop:10-bm-semigroup} の生成作用素は $D\Delta$ となる．$f\in C_c^\infty(\R^d)$ の時間変化率 $\frac{\dd}{\dd t}\mathbb E[f(X_t)]=\mathbb E[(Lf)(X_t)]$ に $L=-\mu\nabla V\cdot\nabla+D\Delta$ が現れ，その $L^2(\R^d)$ 形式随伴 $L^\dagger p=\nabla\cdot(\mu p\nabla V+D\nabla p)$ が位置の確率密度 $p_t(x)$ の時間発展（Fokker--Planck 方程式）を支配する（一般の確率微分方程式の構成は ch10 の範囲を超えるため，以下では偏微分方程式として厳密に定式化する）．
+\end{heuristic}
+
+\begin{definition}[Fokker--Planck 方程式と確率流]\label{def:53-fokker-planck}
+\index{Fokker-Planckほうていしき@Fokker--Planck 方程式}\index{かくりつりゅう@確率流}%
+滑らかなポテンシャル $V\in C^2(\R^d)$，移動度 $\mu>0$，拡散係数 $D>0$ に対し，\textbf{確率流}（probability current）および \textbf{Fokker--Planck 方程式}（Smoluchowski 方程式）をそれぞれ
+\[
+J_t(x)\defeq-\mu\bigl(\nabla V(x)\bigr)p_t(x)-D\nabla p_t(x),\qquad\partial_t p_t=L^\dagger p_t\defeq-\nabla\cdot J_t=\nabla\cdot\bigl(\mu p_t\nabla V+D\nabla p_t\bigr)
+\]
+と定める．また $f\in C^2(\R^d)$ に作用する\textbf{後ろ向き生成作用素}を $Lf\defeq-\mu\nabla V\cdot\nabla f+D\Delta f$ で定める．
+\end{definition}
+
+\begin{proposition}[連続空間の詳細つり合いと Einstein の関係式]\label{prop:53-einstein-relation}
+\index{Einsteinのかんけいしき@Einstein の関係式}%
+$\beta>0$ とし，$Z\defeq\int_{\R^d}e^{-\beta V(x)}\,\dd x<\infty$ を満たすポテンシャル $V\in C^2(\R^d)$ の Gibbs 確率密度を $\pi_\beta(x)\defeq Z^{-1}e^{-\beta V(x)}$ とおく．$V$ が定数でない（すなわちある点で $\nabla V(x)\ne0$ である）とき，$\pi_\beta$ に対する確率流 $J[\pi_\beta]\defeq-\mu(\nabla V)\pi_\beta-D\nabla\pi_\beta$ が恒等的に $0$ となるための必要十分条件は，\textbf{Einstein の関係式}
+\[
+D=\mu\beta^{-1}
+\]
+が成り立つことである．このとき特に $L^\dagger\pi_\beta=-\nabla\cdot J[\pi_\beta]=0$ であり，$\pi_\beta$ は Fokker--Planck 方程式の定常分布である．
+\end{proposition}
+\begin{proof}
+$\nabla\pi_\beta=-\beta(\nabla V)\pi_\beta$ を代入すると，すべての $x\in\R^d$ で
+\[
+J[\pi_\beta](x)=-\mu(\nabla V(x))\pi_\beta(x)+D\beta(\nabla V(x))\pi_\beta(x)=(D\beta-\mu)(\nabla V(x))\pi_\beta(x)
+\]
+となる．$\pi_\beta(x)>0$ かつある点で $\nabla V(x)\ne0$ なので，$J[\pi_\beta]\equiv0$ は $D\beta-\mu=0$，すなわち $D=\mu\beta^{-1}$ と同値である．
+\end{proof}
+
+\begin{theorem}[Fokker--Planck 方程式の相対エントロピー減衰]\label{thm:53-fp-entropy}
+Einstein の関係式 $D=\mu\beta^{-1}$ のもとで，$p_t(x)>0$（$(t,x)\in[0,T]\times\R^d$）が Fokker--Planck 方程式 $\partial_t p_t=L^\dagger p_t$ の滑らかな解であり，$\int_{\R^d}p_t(x)\,\dd x=1$，かつ積分記号下の時間微分および半径 $R\to\infty$ での境界項 $\int_{|x|=R}\log(p_t/\pi_\beta)\,J_t\cdot\nu\,\dd S\to0$ を正当化する十分な減衰条件を満たすとする．このとき相対エントロピー $D(p_t\,\|\,\pi_\beta)\defeq\int_{\R^d}p_t(x)\log\frac{p_t(x)}{\pi_\beta(x)}\,\dd x$（連続測度に対する KL 情報量；ch49 定義~\ref{def:49-relative-entropy} の積分版）について，
+\[
+\frac{\dd}{\dd t}D(p_t\,\|\,\pi_\beta)=-D\int_{\R^d}p_t(x)\,\Bigl|\nabla\log\frac{p_t(x)}{\pi_\beta(x)}\Bigr|^2\,\dd x\le0
+\]
+が成り立つ．等号は $p_t\equiv\pi_\beta$ のときに限る．
+\end{theorem}
+\begin{proof}
+$D=\mu\beta^{-1}$ と $\nabla\log\pi_\beta=-\beta\nabla V$ を用いると，確率流は
+\[
+J_t=-D\pi_\beta\Bigl(\frac{p_t}{\pi_\beta}\beta\nabla V+\frac{\nabla p_t}{\pi_\beta}\Bigr)=-D p_t\nabla\log\frac{p_t}{\pi_\beta}
+\]
+と表される．$\partial_t p_t=-\nabla\cdot J_t$ および $\int_{\R^d}\partial_t p_t\,\dd x=\frac{\dd}{\dd t}\int_{\R^d}p_t\,\dd x=0$ より，
+\[
+\frac{\dd}{\dd t}D(p_t\,\|\,\pi_\beta)=\int_{\R^d}\Bigl(\log\frac{p_t}{\pi_\beta}+1\Bigr)\partial_t p_t\,\dd x=-\int_{\R^d}\Bigl(\log\frac{p_t}{\pi_\beta}\Bigr)\nabla\cdot J_t\,\dd x.
+\]
+発散定理（ch18）により球 $B_R(0)$ 上で部分積分して $R\to\infty$ とすれば，境界項は仮定より消えて
+\[
+\frac{\dd}{\dd t}D(p_t\,\|\,\pi_\beta)=\int_{\R^d}\nabla\Bigl(\log\frac{p_t}{\pi_\beta}\Bigr)\cdot J_t\,\dd x=-D\int_{\R^d}p_t\,\Bigl|\nabla\log\frac{p_t}{\pi_\beta}\Bigr|^2\,\dd x\le0
+\]
+を得る．$D>0$ かつ $p_t>0$ ゆえ右辺が $0$ となるのは $\nabla\log(p_t/\pi_\beta)\equiv0$ のとき，すなわち $p_t/\pi_\beta$ が定数のときに限られ，正規化条件 $\int_{\R^d}p_t\,\dd x=\int_{\R^d}\pi_\beta\,\dd x=1$ から $p_t\equiv\pi_\beta$ となる．
+\end{proof}
+
+\begin{proposition}[後ろ向き生成作用素の対称性と Dirichlet 形式]\label{prop:53-fp-dirichlet}
+Einstein の関係式 $D=\mu\beta^{-1}$ のもとで，$\pi_\beta(x)=Z^{-1}e^{-\beta V(x)}$ を重みとする Hilbert 空間 $L^2(\R^d,\pi_\beta)$ の内積 $\ip{f}{g}_{\pi_\beta}\defeq\int_{\R^d}\overline{f(x)}g(x)\pi_\beta(x)\,\dd x$ に関して，任意の $f,g\in C_c^\infty(\R^d)$ に対し
+\[
+\ip{f}{Lg}_{\pi_\beta}=-D\int_{\R^d}\overline{\nabla f(x)}\cdot\nabla g(x)\,\pi_\beta(x)\,\dd x=\ip{Lf}{g}_{\pi_\beta}
+\]
+が成り立つ．特に $L$ は $C_c^\infty(\R^d)$ 上で対称かつ非正（$\ip{f}{Lf}_{\pi_\beta}\le0$）である．
+\end{proposition}
+\begin{proof}
+$D=\mu\beta^{-1}$ かつ $\nabla\pi_\beta=-\beta(\nabla V)\pi_\beta$ より，
+\[
+\nabla\cdot(\pi_\beta\nabla g)=\pi_\beta\Delta g+\nabla\pi_\beta\cdot\nabla g=\pi_\beta(\Delta g-\beta\nabla V\cdot\nabla g)=D^{-1}\pi_\beta Lg
+\]
+が成り立つ．$f,g\in C_c^\infty(\R^d)$ なので境界項のない部分積分（ch18）により
+\[
+\ip{f}{Lg}_{\pi_\beta}=D\int_{\R^d}\overline{f}\,\nabla\cdot(\pi_\beta\nabla g)\,\dd x=-D\int_{\R^d}\overline{\nabla f}\cdot\nabla g\,\pi_\beta\,\dd x
+\]
+となり，右辺の対称性から $\ip{f}{Lg}_{\pi_\beta}=\ip{Lf}{g}_{\pi_\beta}$ と非正性が従う．
+\end{proof}
+
+\begin{remark}[自由エネルギー汎関数と有限状態模型との対応]
+定理~\ref{thm:53-fp-entropy} の相対エントロピーは，自由エネルギー汎関数 $F[p]\defeq\int_{\R^d}pV\,\dd x+\beta^{-1}\int_{\R^d}p\log p\,\dd x$ を用いて $D(p_t\,\|\,\pi_\beta)=\beta(F[p_t]-F[\pi_\beta])$ と書けるため，Fokker--Planck 方程式は自由エネルギーが時間とともに単調減少する緩和過程を記述する．また命題~\ref{prop:53-fp-dirichlet} は有限状態における Dirichlet 形式（補題~\ref{lem:53-dirichlet}）の連続空間版であり，これと同様の自己共役性から平衡相関関数の対称性 $C_{AB}(t)=C_{BA}(t)$ および応答関数の対称性 $R_{BA}(t)=R_{AB}(t)$ が導かれる．
+\end{remark}
+
+\subsection*{\S\ref{sec:53-8} の演習}
+
+\begin{exercise}\label{ex:53-s8-ornstein-uhlenbeck}
+1 次元調和ポテンシャル $V(x)=\frac12\kappa x^2$（$\kappa>0$），$D=\mu\beta^{-1}$ に対する Fokker--Planck 方程式（Ornstein--Uhlenbeck 過程）の定常分布 $\pi_\beta$ を求め，初期分布が平均 $m_0$・分散 $\sigma_0^2$ の正規分布 $N(m_0,\sigma_0^2)$ であるとき，$p_t$ が平均 $m(t)=m_0e^{-\mu\kappa t}$，分散 $\sigma(t)^2=\sigma_0^2e^{-2\mu\kappa t}+\frac{1}{\beta\kappa}(1-e^{-2\mu\kappa t})$ の正規分布 $N(m(t),\sigma(t)^2)$ として解けることを直接代入で確かめよ．
+\end{exercise}
+\begin{solution}
+定常分布は $\pi_\beta(x)=\sqrt{\frac{\beta\kappa}{2\pi}}\exp(-\frac{\beta\kappa}{2}x^2)$（$N(0,(\beta\kappa)^{-1})$）である．$p_t(x)=\frac{1}{\sqrt{2\pi\sigma(t)^2}}\exp\bigl(-\frac{(x-m(t))^2}{2\sigma(t)^2}\bigr)$ とおき，$u\defeq x-m(t)$ とすると，
+\[
+\partial_t\log p_t=-\frac{\dot\sigma}{\sigma}+\frac{\dot m\,u}{\sigma^2}+\frac{\dot\sigma\,u^2}{\sigma^3},\qquad J_t=-p_t\Bigl(\mu\kappa x-D\frac{u}{\sigma^2}\Bigr)=-p_t\Bigl(\mu\kappa m+\Bigl(\mu\kappa-\frac{D}{\sigma^2}\Bigr)u\Bigr).
+\]
+$\dot m=-\mu\kappa m$ と $\sigma\dot\sigma=-\mu\kappa\sigma^2+D$（$D=\mu/\beta$）を用いて $-\nabla\cdot J_t/p_t$ を計算すると，
+\[
+\mu\kappa-\frac{D}{\sigma^2}-\frac{u}{\sigma^2}\Bigl(\mu\kappa m+\Bigl(\mu\kappa-\frac{D}{\sigma^2}\Bigr)u\Bigr)=-\frac{\dot\sigma}{\sigma}+\frac{\dot m\,u}{\sigma^2}+\frac{\dot\sigma\,u^2}{\sigma^3}=\partial_t\log p_t
+\]
+が恒等的に成り立つ．$t=0$ で $m(0)=m_0$, $\sigma(0)^2=\sigma_0^2$ であり，$t\to\infty$ で $N(0,(\beta\kappa)^{-1})=\pi_\beta$ に収束する．
+\end{solution}
