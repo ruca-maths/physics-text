@@ -40,6 +40,26 @@ K_a(x,y)=(2\pi\hbar)^{-n}\int a\Bigl(\frac{x+y}2,\xi\Bigr)e^{\ii(x-y)\cdot\xi/\h
 (3) 補題~\ref{lem:64-weyl-product} から $U_wU_zU_w^*=e^{-\ii\hbar\sigma(w,z)}U_z$ で，$e^{-\ii\hbar\sigma(w,z)}e_z=e_z\circ T_w$ を確かめる．
 \end{proof}
 
+\begin{example}[Wigner 関数と Weyl 量子化の非正値性]\label{ex:64-wigner-negativity}
+$\psi\in\mathcal S(\R^n)$ と $a\in\mathcal S(\R^{2n})$ について，命題~\ref{prop:64-weyl-properties}(2) の積分核表示で $x=q-\frac v2$，$y=q+\frac v2$（Jacobian $1$）と変数変換すると
+\[
+\ip{\psi}{W_\hbar(a)\psi}=\int_{\R^{2n}}a(q,p)\,W_\psi(q,p)\,\dd q\,\dd p
+\]
+が成り立つ．ここで
+\[
+W_\psi(q,p)\defeq(2\pi\hbar)^{-n}\int_{\R^n}\overline{\psi\Bigl(q-\frac v2\Bigr)}\psi\Bigl(q+\frac v2\Bigr)e^{-\ii v\cdot p/\hbar}\,\dd v
+\]
+を $\psi$ の \textbf{Wigner 関数}\index{うぃぐなーかんすう@Wigner 関数}という．$v\mapsto -v$ の変換で複素共役に一致するので $W_\psi$ は実数値であり，$\psi\in\mathcal S(\R^n)$ から $W_\psi\in\mathcal S(\R^{2n})$ である．とくに $n=1$ で $\psi=h_1$（ch57 \S\ref{sec:57-6} 定義~\ref{def:57-hermite} の第 1 励起エルミート関数 $h_1(x)=\sqrt2\pi^{-1/4}xe^{-x^2/2}$）をとると，$h_1(-x)=-h_1(x)$ かつ $\norm{h_1}_{L^2}=1$ なので，原点 $(q,p)=(0,0)$ において
+\[
+W_{h_1}(0,0)=\frac1{2\pi\hbar}\int_{\R}h_1\Bigl(-\frac v2\Bigr)h_1\Bigl(\frac v2\Bigr)\dd v=-\frac1{2\pi\hbar}\int_{\R}|h_1(v/2)|^2\,\dd v=-\frac1{\pi\hbar}<0
+\]
+となる．$W_{h_1}$ の連続性から原点の近傍 $U$ 上で $W_{h_1}<0$ であり，$U$ に台をもつ $0$ でない非負滑らかな関数 $a\in C_c^\infty(U)\subset\mathcal S(\R^2)$（$a\ge0$，ch13 補題~\ref{lem:13-bump}）を選べば
+\[
+\ip{h_1}{W_\hbar(a)h_1}=\int_{\R^2}a(q,p)\,W_{h_1}(q,p)\,\dd q\,\dd p<0
+\]
+である．したがって $a\ge0$ であっても $W_\hbar(a)\ge0$ とは限らず，Weyl 量子化は正値性を保たない（後の \S\ref{sec:64-4} 命題~\ref{prop:64-toeplitz-antiwick} の Berezin--Toeplitz 量子化が $f\ge0\Rightarrow T_\hbar(f)\ge0$ を満たすのと対照的である）．
+\end{example}
+
 \begin{remark}[緩増加超関数・多項式への Weyl 量子化の拡張]\label{rem:64-weyl-tempered}
 $\phi,\psi\in\mathcal S(\R^n)$ について，$z=(\alpha,\beta)\mapsto\ip{\phi}{U_z\psi}=\int_{\R^n}e^{\ii\alpha\cdot u}\overline{\phi(u-\frac{\hbar\beta}2)}\psi(u+\frac{\hbar\beta}2)\dd u$ は $(u,\beta)\mapsto\overline{\phi(u-\frac{\hbar\beta}2)}\psi(u+\frac{\hbar\beta}2)\in\mathcal S(\R^{2n})$ の部分 Fourier 変換（符号を除く）であるため $\mathcal S(\R^{2n})$ に属し，$\phi,\psi$ に連続に依存する．したがって任意の緩増加超関数 $a\in\mathcal S'(\R^{2n})$ について，$\hat a\in\mathcal S'(\R^{2n})$ を $\pair{\hat a}{\chi}\defeq(2\pi)^{-2n}\pair{a}{\tilde\chi}$（$\tilde\chi(q,p)\defeq\int\chi(z)e^{-\ii(\alpha\cdot q+\beta\cdot p)}\dd z$）と定めれば，
 \[
