@@ -26,8 +26,41 @@ a(0)=0,\qquad\partial_ta(0)=\operatorname{div}\operatorname{curl}\mathbf B_0=0
 \end{proof}
 
 \begin{remark}[拘束と発展]
-Maxwell 方程式の 8 本のうち，$\operatorname{div}\mathbf E=\rho$, $\operatorname{div}\mathbf B=0$ は時間微分を含まない\textbf{拘束方程式}で，残りの 6 本が\textbf{発展方程式}である．定理~\ref{thm:40-cauchy} は，拘束が初期面で満たされれば発展方程式によって保存されることを示す．これはゲージ対称性に対する Noether の第二定理（ch38 系~\ref{cor:38-maxwell-identity}）の帰結であり，Einstein 方程式の初期値問題（ch44）で同じ構造が現れる．
+Maxwell 方程式の 8 本のうち，$\operatorname{div}\mathbf E=\rho$, $\operatorname{div}\mathbf B=0$ は時間微分を含まない\textbf{拘束方程式}で，残りの 6 本が\textbf{発展方程式}である．定理~\ref{thm:40-cauchy}（および次の非斉次の場合の命題~\ref{prop:40-cauchy-inhom}）は，拘束が初期面で満たされれば発展方程式（と電荷保存）によって保存されることを示す．これはゲージ対称性に対する Noether の第二定理（ch38 系~\ref{cor:38-maxwell-identity}）の帰結であり，Einstein 方程式の初期値問題（ch44）で同じ構造が現れる．
 \end{remark}
+
+\begin{proposition}[非斉次 Maxwell 方程式の Cauchy 問題と拘束の保存]\label{prop:40-cauchy-inhom}
+$s\ge1$ とする．電荷・電流密度 $\rho\in C(\R,H^s(\R^3))\cap C^1(\R,H^{s-1}(\R^3))$, $\mathbf j\in C(\R,H^s(\R^3;\R^3))$ が連続の方程式 $\partial_t\rho+\operatorname{div}\mathbf j=0$ を満たし，初期データ $\mathbf E_0,\mathbf B_0\in H^s(\R^3;\R^3)$ が初期拘束条件 $\operatorname{div}\mathbf E_0=\rho(0)$, $\operatorname{div}\mathbf B_0=0$ を満たすとする．このとき
+\[
+\mathbf E,\mathbf B\in C(\R,H^s)\cap C^1(\R,H^{s-1})
+\]
+で，非斉次の発展方程式 $\partial_t\mathbf E=\operatorname{curl}\mathbf B-\mathbf j$, $\partial_t\mathbf B=-\operatorname{curl}\mathbf E$ と初期条件 $\mathbf E(0)=\mathbf E_0$, $\mathbf B(0)=\mathbf B_0$ を満たすものがただ一つ存在する．この解はすべての時刻 $t\in\R$ で拘束方程式 $\operatorname{div}\mathbf E(t)=\rho(t)$, $\operatorname{div}\mathbf B(t)=0$ を満たし，次が成り立つ：
+\[
+\|\mathbf E(t)\|_{H^s}+\|\mathbf B(t)\|_{H^s}\le C\Bigl(\|\mathbf E_0\|_{H^s}+\|\mathbf B_0\|_{H^s}+\Bigl|\int_0^t\bigl(\|\rho(\tau)\|_{H^s}+\|\mathbf j(\tau)\|_{H^s}\bigr)\dd\tau\Bigr|\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+\emph{1. 一意性と拘束の保存.} 同じデータと電流 $(\rho,\mathbf j)$ に対する $C(\R,H^s)\cap C^1(\R,H^{s-1})$ 内の 2 つの解の差は真空（$J=0$）の Maxwell 方程式と零初期値を満たすため，定理~\ref{thm:40-cauchy} の一意性より $0$ である．また発展方程式の任意の解 $(\mathbf E,\mathbf B)\in C(\R,H^s)\cap C^1(\R,H^{s-1})$ について，$\operatorname{div}\mathbf E-\rho,\operatorname{div}\mathbf B\in C^1(\R,H^{s-2})$ は
+\[
+\partial_t(\operatorname{div}\mathbf E-\rho)=\operatorname{div}(\operatorname{curl}\mathbf B-\mathbf j)-\partial_t\rho=-(\partial_t\rho+\operatorname{div}\mathbf j)=0,\qquad\partial_t\operatorname{div}\mathbf B=-\operatorname{div}\operatorname{curl}\mathbf E=0
+\]
+を満たすから，初期拘束条件によりすべての $t\in\R$ で $\operatorname{div}\mathbf E(t)=\rho(t)$, $\operatorname{div}\mathbf B(t)=0$ が保たれる．
+\emph{2. 存在と評価.} 空間変数の Fourier 変換により，Duhamel の公式を用いて
+\begin{align*}
+\hat{\mathbf E}(t,\xi)&\defeq\cos(t|\xi|)\hat{\mathbf E}_0(\xi)+\frac{\sin(t|\xi|)}{|\xi|}\bigl(\ii\xi\times\hat{\mathbf B}_0(\xi)\bigr)\\
+&\qquad-\int_0^t\Bigl(\cos((t-\tau)|\xi|)\hat{\mathbf j}(\tau,\xi)+\frac{\sin((t-\tau)|\xi|)}{|\xi|}\ii\xi\,\hat\rho(\tau,\xi)\Bigr)\dd\tau,\\
+\hat{\mathbf B}(t,\xi)&\defeq\cos(t|\xi|)\hat{\mathbf B}_0(\xi)-\frac{\sin(t|\xi|)}{|\xi|}\bigl(\ii\xi\times\hat{\mathbf E}_0(\xi)\bigr)+\int_0^t\frac{\sin((t-\tau)|\xi|)}{|\xi|}\bigl(\ii\xi\times\hat{\mathbf j}(\tau,\xi)\bigr)\dd\tau
+\end{align*}
+と定める（$\xi=0$ では $\frac{\sin(r|\xi|)}{|\xi|}=r$, $\frac{\sin(r|\xi|)}{|\xi|}\xi=0$ と読む）．$|\cos(r|\xi|)|\le1$, $\bigl|\frac{\sin(r|\xi|)}{|\xi|}\xi\bigr|\le1$, $|\xi\times\mathbf w|\le|\xi||\mathbf w|$ なので，重み付き $L^2$ 空間での優収束定理から $\mathbf E,\mathbf B\in C(\R,H^s)$ および連続依存性評価が従う．さらに被積分関数を $t$ で微分すると（$H^{s-1}$ 値関数として）
+\[
+\partial_t\hat{\mathbf E}(t,\xi)=-|\xi|\sin(t|\xi|)\hat{\mathbf E}_0+\cos(t|\xi|)(\ii\xi\times\hat{\mathbf B}_0)-\hat{\mathbf j}(t)+\int_0^t\Bigl(|\xi|\sin((t-\tau)|\xi|)\hat{\mathbf j}(\tau)-\cos((t-\tau)|\xi|)\ii\xi\,\hat\rho(\tau)\Bigr)\dd\tau
+\]
+である．他方，恒等式 $\ii\xi\times(\ii\xi\times\mathbf w)=\ii\xi(\ii\xi\cdot\mathbf w)+|\xi|^2\mathbf w$ と $\ii\xi\cdot\hat{\mathbf E}_0=\hat\rho(0)$，$\ii\xi\cdot\hat{\mathbf j}(\tau)=-\partial_\tau\hat\rho(\tau)$（$H^{s-1}$ 値連続関数として）および部分積分 $\int_0^t\frac{\sin((t-\tau)|\xi|)}{|\xi|}(-\partial_\tau\hat\rho(\tau))\,\dd\tau=\frac{\sin(t|\xi|)}{|\xi|}\hat\rho(0)-\int_0^t\cos((t-\tau)|\xi|)\hat\rho(\tau)\,\dd\tau$ を用いると，
+\[
+\ii\xi\times\hat{\mathbf B}(t,\xi)-\hat{\mathbf j}(t)=\partial_t\hat{\mathbf E}(t,\xi)
+\]
+が $C(\R,H^{s-1})$ で成り立つ．同様に $\ii\xi\cdot\hat{\mathbf B}_0=0$ と $\xi\times\xi=0$ から $\partial_t\hat{\mathbf B}(t,\xi)=-\ii\xi\times\hat{\mathbf E}(t,\xi)$ が $C(\R,H^{s-1})$ で成り立ち，初期条件 $\mathbf E(0)=\mathbf E_0$, $\mathbf B(0)=\mathbf B_0$ も直ちに従う．
+\end{proof}
 
 \begin{corollary}[有限伝播速度]\label{cor:40-finite-speed}
 $\mathbf E_0,\mathbf B_0$ が球 $B_R(\mathbf x_0)$ の外で $0$ ならば，$\mathbf E(t),\mathbf B(t)$ は $B_{R+|t|}(\mathbf x_0)$ の外で a.e.\ $0$ である（台は $\overline{B_{R+|t|}(\mathbf x_0)}$ に含まれる）．
