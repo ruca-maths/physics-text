@@ -1,11 +1,15 @@
-\section{理想 Bose 気体と Bose--Einstein 凝縮}\label{sec:52-8}
+\section{理想量子気体：Bose 凝縮と Fermi 縮退}\label{sec:52-8}
 
-$\hbar=1$ とし，逆温度 $\beta>0$，質量 $m>0$ の自由粒子を一辺 $L$ の周期的な箱（体積 $V=L^3$）に置く．1 粒子の固有状態は $k\in\Gamma_L\defeq\frac{2\pi}L\Z^3$ の平面波で，エネルギーは $\varepsilon_k\defeq\frac{|k|^2}{2m}$．Bose 粒子の大正準集団（Fock 空間上の $e^{-\beta(H-\mu N)}/\Xi$，ch62）では，各モードの占有数は独立な幾何分布に従い，活量 $z\defeq e^{\beta\mu}\in(0,1)$ について
+$\hbar=1$ とし，逆温度 $\beta>0$，質量 $m>0$ のスピンのない自由粒子を一辺 $L$ の周期的な箱（体積 $V=L^3$，1 粒子 Hilbert 空間 $\mathfrak h_L=L^2((\R/L\Z)^3)$）に置く．1 粒子の固有状態は $k\in\Gamma_L\defeq\frac{2\pi}L\Z^3$ の平面波 $e_k$ で，1 粒子 Hamiltonian $h_L=-\frac{1}{2m}\Delta$ の固有値は $\varepsilon_k\defeq\frac{|k|^2}{2m}$ である．Bose・Fermi の各場合につき，Fock 空間 $\mathcal F_\pm(\mathfrak h_L)$（ch62 定義~\ref{def:62-fock}）上の自由第二量子化 Hamiltonian $H_L=\dd\Gamma(h_L)=\sum_{k\in\Gamma_L}\varepsilon_k n_k$ と数作用素 $N_L=\dd\Gamma(\mathbf 1)=\sum_{k\in\Gamma_L}n_k$（ch62 定理~\ref{thm:62-gamma}，$n_k\defeq a^*(e_k)a(e_k)$）を考え，活量 $z\defeq e^{\beta\mu}>0$（化学ポテンシャル $\mu\in\R$）に対する大正準 Gibbs 状態 $\omega_{\beta,\mu}(A)\defeq\Tr(e^{-\beta(H_L-\mu N_L)}A)/\Xi$（$\Xi\defeq\Tr e^{-\beta(H_L-\mu N_L)}$）をとる．これは修正時間発展 $\tilde\alpha_t(A)\defeq e^{\ii t(H_L-\mu N_L)}Ae^{-\ii t(H_L-\mu N_L)}$ に関する $(\tilde\alpha,\beta)$-KMS 状態であり，CCR/CAR 代数上の\textbf{準自由状態}（ch62 \S\ref{sec:62-4}--\S\ref{sec:62-6}，特に定義~\ref{def:62-car-algebra}・定義~\ref{def:62-quasi-free}）の典型例である．
+
+\subsection{理想 Bose 気体と Bose--Einstein 凝縮}
+
+Bose 粒子（CCR）では各モードの占有数 $n_k$ が $0,1,2,\dots$ をとり独立な幾何分布に従うので，分配関数 $\Xi_+=\prod_{k\in\Gamma_L}(1-z e^{-\beta\varepsilon_k})^{-1}$ が収束するために $z\in(0,1)$ が必要となり（$\varepsilon_0=0$），
 \begin{gather*}
 \langle n_k\rangle=\frac1{z^{-1}e^{\beta\varepsilon_k}-1},\qquad\rho_L(z)\defeq\frac1V\sum_{k\in\Gamma_L}\langle n_k\rangle=\frac1V\frac z{1-z}+E_L(z),\\
 E_L(z)\defeq\frac1V\sum_{k\ne0}\frac1{z^{-1}e^{\beta\varepsilon_k}-1}
 \end{gather*}
-である（$\varepsilon_0=0$ なので $z<1$ が必要）．熱的波長を $\lambda\defeq\sqrt{2\pi\beta/m}$，$g_{3/2}(z)\defeq\sum_{j\ge1}z^j/j^{3/2}$（$0\le z\le1$）とする．
+である．熱的波長を $\lambda\defeq\sqrt{2\pi\beta/m}$，$g_{3/2}(z)\defeq\sum_{j\ge1}z^j/j^{3/2}$（$0\le z\le1$）とする．
 
 \begin{lemma}[熱力学的極限での励起状態の密度]\label{lem:52-riemann}
 $0<z\le1$ について $\lim_{L\to\infty}E_L(z)=\lambda^{-3}g_{3/2}(z)$．特に臨界密度 $\rho_c\defeq\lambda^{-3}\zeta(3/2)=\lambda^{-3}g_{3/2}(1)$ は有限である．
@@ -35,4 +39,67 @@ $E_L$ は $z$ について単調増加．
 
 \begin{remark}
 凝縮は 3 次元以上で起こり，2 次元では $\int_{\R^2}f_1=\infty$（$\rho_c=\infty$）なので起こらない．相互作用のある Bose 気体での凝縮の証明は，希薄極限・Gross--Pitaevskii 極限（Lieb--Seiringer--Yngvason）などの特別な場合を除いて\textbf{【未解決】}である．
+\end{remark}
+
+\subsection{理想 Fermi 気体と縮退圧}
+
+Fermi 粒子（CAR）では Pauli の排他原理 $a(e_k)^2=0$（ch62 \S\ref{sec:62-5}）により各モードの占有数 $n_k$ は $\{0,1\}$ のみを取りうる．したがって大正準分配関数は $\Xi_-=\prod_{k\in\Gamma_L}\bigl(1+ze^{-\beta\varepsilon_k}\bigr)$ となり，すべての $\mu\in\R$（$z=e^{\beta\mu}>0$）で収束し，平均占有数は \textbf{Fermi--Dirac 分布}\index{ふぇるみでぃらっくぶんぷ@Fermi--Dirac 分布}
+\[
+\langle n_k\rangle_-=\frac1{z^{-1}e^{\beta\varepsilon_k}+1}=\frac1{e^{\beta(\varepsilon_k-\mu)}+1}\in(0,1)
+\]
+で与えられる．$\frac1V\langle n_0\rangle_-\le\frac1V\to0$ であるから，理想 Fermi 気体では Bose--Einstein 凝縮は起こらず，代わりに低温で運動量空間の基底球が満たされる．
+
+\begin{proposition}[理想 Fermi 気体の熱力学的極限と縮退圧]\label{prop:52-fermi-degeneracy}
+\index{ふぇるみはすう@Fermi 波数}\index{ふぇるみえねるぎー@Fermi エネルギー}\index{ふぇるみきゅう@Fermi 球}\index{しゅくたいあつ@縮退圧}%
+任意の $\beta>0$ と $\mu\in\R$ について，密度 $\rho_L^-(\beta,\mu)\defeq\frac1V\sum_{k\in\Gamma_L}\langle n_k\rangle_-$，エネルギー密度 $u_L^-(\beta,\mu)\defeq\frac1V\sum_{k\in\Gamma_L}\varepsilon_k\langle n_k\rangle_-$，圧力 $P_L^-(\beta,\mu)\defeq\frac1{\beta V}\log\Xi_-$ は $L\to\infty$ でそれぞれ
+\begin{gather*}
+\rho^-(\beta,\mu)=\frac1{(2\pi)^3}\int_{\R^3}\frac{\dd k}{e^{\beta(\varepsilon_k-\mu)}+1},\qquad u^-(\beta,\mu)=\frac1{(2\pi)^3}\int_{\R^3}\frac{\varepsilon_k\,\dd k}{e^{\beta(\varepsilon_k-\mu)}+1},\\
+P^-(\beta,\mu)=\frac1{\beta(2\pi)^3}\int_{\R^3}\log\bigl(1+e^{-\beta(\varepsilon_k-\mu)}\bigr)\,\dd k=\frac23\,u^-(\beta,\mu)
+\end{gather*}
+に収束する．さらに密度 $\rho>0$ を固定すると，各 $\beta>0$ で $\rho^-(\beta,\mu(\beta))=\rho$ を満たす化学ポテンシャル $\mu(\beta)$ がただ一つ存在し，\textbf{Fermi 波数} $k_{\mathrm F}\defeq(6\pi^2\rho)^{1/3}$ および \textbf{Fermi エネルギー} $\varepsilon_{\mathrm F}\defeq\frac{k_{\mathrm F}^2}{2m}$ を用いて，零温度極限 $\beta\to\infty$ で次が成り立つ：
+\[
+\mu(\beta)\to\varepsilon_{\mathrm F},\qquad u^-\bigl(\beta,\mu(\beta)\bigr)\to u_0\defeq\frac35\rho\,\varepsilon_{\mathrm F},\qquad P^-\bigl(\beta,\mu(\beta)\bigr)\to P_0\defeq\frac25\rho\,\varepsilon_{\mathrm F}=\frac{(6\pi^2)^{2/3}}{5m}\rho^{5/3}>0.
+\]
+\end{proposition}
+\begin{proof}
+被積分関数 $h(k)\defeq(e^{\beta(\varepsilon_k-\mu)}+1)^{-1}$，$\varepsilon_k h(k)$，および $\log(1+e^{-\beta(\varepsilon_k-\mu)})$ はいずれも滑らかで，$|k|\to\infty$ で $e^{-\beta|k|^2/(2m)}$ と同程度に指数的に減衰する．よって補題~\ref{lem:52-riemann} の $|k|\ge\delta$ の議論と同様に，立方体分割上の階段関数を優関数 $C e^{-\beta|k|^2/(4m)}$ で押さえて優収束定理を適用すれば $L\to\infty$ の極限が得られる（Bose 気体と異なり $k=0$ に特異性はない）．球座標 $r=|k|$ で部分積分すると
+\[
+P^-(\beta,\mu)=\frac{4\pi}{\beta(2\pi)^3}\int_0^\infty r^2\log\bigl(1+e^{-\beta(r^2/2m-\mu)}\bigr)\,\dd r=\frac{4\pi}{\beta(2\pi)^3}\int_0^\infty\frac{r^3}3\cdot\frac{\beta(r/m)}{e^{\beta(r^2/2m-\mu)}+1}\,\dd r=\frac23 u^-(\beta,\mu)
+\]
+（境界項は $r=0$ で $0$，$r\to\infty$ で $r^3 e^{-\beta r^2/(2m)}\to0$）．
+
+$\mu\mapsto\rho^-(\beta,\mu)$ は $\R$ 上で連続かつ狭義単調増加で，$\mu\to-\infty$ で $0$，$\mu\to+\infty$ で $+\infty$ となる（優収束定理と単調収束定理）ので，$\mu(\beta)$ が一意に定まる．任意の $0<\epsilon<\varepsilon_{\mathrm F}$ に対し，$\beta\ge1$ とすると $(e^{\beta(\varepsilon_k-(\varepsilon_{\mathrm F}\pm\epsilon))}+1)^{-1}$ は $|k|^2/(2m)\le\varepsilon_{\mathrm F}+\epsilon$ 上で $1$ 以下，その外側で $e^{-(|k|^2/(2m)-\varepsilon_{\mathrm F}-\epsilon)}$ 以下に抑えられるので，優収束定理から $\beta\to\infty$ で
+\[
+\rho^-(\beta,\varepsilon_{\mathrm F}\pm\epsilon)\longrightarrow\frac1{(2\pi)^3}\operatorname{vol}\bigl(\{k\in\R^3\st \varepsilon_k<\varepsilon_{\mathrm F}\pm\epsilon\}\bigr)
+\]
+に収束する．$\frac1{(2\pi)^3}\operatorname{vol}(B_{k_{\mathrm F}})=\frac{k_{\mathrm F}^3}{6\pi^2}=\rho$ なので，十分大きい $\beta$ で $\rho^-(\beta,\varepsilon_{\mathrm F}-\epsilon)<\rho<\rho^-(\beta,\varepsilon_{\mathrm F}+\epsilon)$，ゆえに $\varepsilon_{\mathrm F}-\epsilon<\mu(\beta)<\varepsilon_{\mathrm F}+\epsilon$ となり $\mu(\beta)\to\varepsilon_{\mathrm F}$．したがって $|k|\ne k_{\mathrm F}$ で $(e^{\beta(\varepsilon_k-\mu(\beta))}+1)^{-1}\to\mathbf 1_{\{|k|<k_{\mathrm F}\}}$（\textbf{Fermi 球}の定義関数）となり，大 $\beta$ で $\mu(\beta)\le\varepsilon_{\mathrm F}+1$ ゆえ同じ可積分優関数に $\varepsilon_k$ を掛けたもので抑えられて，優収束定理より
+\[
+u^-\bigl(\beta,\mu(\beta)\bigr)\longrightarrow\frac1{(2\pi)^3}\int_{|k|<k_{\mathrm F}}\frac{|k|^2}{2m}\,\dd k=\frac{4\pi}{(2\pi)^3\cdot 2m}\int_0^{k_{\mathrm F}}r^4\,\dd r=\frac{k_{\mathrm F}^5}{20\pi^2 m}=\frac35\rho\,\varepsilon_{\mathrm F}=u_0,
+\]
+および $P^-\bigl(\beta,\mu(\beta)\bigr)=\frac23 u^-\bigl(\beta,\mu(\beta)\bigr)\to\frac25\rho\,\varepsilon_{\mathrm F}=P_0$ が従う．
+\end{proof}
+
+零温度でも正の圧力 $P_0>0$ が残ることを\textbf{縮退圧}といい，Pauli の排他原理により粒子が同じ低運動量状態に落ち込めないことの直接の帰結である（白色矮星や中性子星を支える圧力の基礎）．低温（$\beta\varepsilon_{\mathrm F}\gg1$）での補正は次の漸近展開で与えられる．
+
+\begin{proposition}[Sommerfeld 展開]\label{prop:52-sommerfeld}
+\index{ぞんまーふぇるとてんかい@Sommerfeld 展開}%
+$g\colon[0,\infty)\to\R$ は $[0,\infty)$ 上局所可積分で $\varepsilon\to\infty$ で多項式有界とし，ある $\varepsilon_0>0$ の開近傍 $(\varepsilon_0-\delta,\varepsilon_0+\delta)\subset(0,\infty)$ 上で $C^3$ 級であるとする．$\beta\to\infty$ で $\mu=\mu(\beta)\to\varepsilon_0$ ならば，
+\[
+\int_0^\infty\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1}\,\dd\varepsilon=\int_0^\mu g(\varepsilon)\,\dd\varepsilon+\frac{\pi^2}{6\beta^2}g'(\mu)+O(\beta^{-4})\qquad(\beta\to\infty).
+\]
+\end{proposition}
+\begin{proof}
+$G(\varepsilon)\defeq\int_0^\varepsilon g(t)\,\dd t$，$\phi(\varepsilon)\defeq(e^{\beta(\varepsilon-\mu)}+1)^{-1}$ とおく．$G(0)=0$ と多項式有界性・指数減衰から部分積分により $\int_0^\infty g(\varepsilon)\phi(\varepsilon)\,\dd\varepsilon=\int_0^\infty G(\varepsilon)(-\phi'(\varepsilon))\,\dd\varepsilon$ が成り立つ．十分大きい $\beta$ で $|\mu-\varepsilon_0|<\delta/2$ なので $I_2\defeq(\mu-\delta/2,\mu+\delta/2)\subset(\varepsilon_0-\delta,\varepsilon_0+\delta)$ である．$[0,\mu-\delta/2]$ と $[\mu+\delta/2,\infty)$ 上では $0<-\phi'(\varepsilon)\le\beta e^{-\beta|\varepsilon-\mu|}$ なので，その上の積分は $O(e^{-\beta\delta/2})=O(\beta^{-4})$．$I_2$ 上で $x=\beta(\varepsilon-\mu)$ と変数変換し，$G$ が $C^4$ 級であることから Taylor の定理により
+\[
+G(\mu+x/\beta)=G(\mu)+g(\mu)\frac x\beta+\frac12 g'(\mu)\frac{x^2}{\beta^2}+\frac16 g''(\mu)\frac{x^3}{\beta^3}+R_4(x,\beta),\qquad |R_4(x,\beta)|\le C\frac{x^4}{\beta^4}
+\]
+と展開する．重み $w(x)\defeq\frac{e^x}{(e^x+1)^2}$ は偶関数で $w(x)\le e^{-|x|}$ を満たすため，対称区間 $(-\beta\delta/2,\beta\delta/2)$ 上で $x,x^3$ の積分は $0$，$\int_{-\beta\delta/2}^{\beta\delta/2}w(x)\,\dd x=1+O(e^{-\beta\delta/2})$，$\int_{-\beta\delta/2}^{\beta\delta/2}x^2 w(x)\,\dd x=\int_{-\infty}^\infty x^2w(x)\,\dd x+O(e^{-\beta\delta/3})$，剰余項は $O(\beta^{-4})$ となる．最後に
+\[
+\int_{-\infty}^\infty x^2w(x)\,\dd x=2\int_0^\infty x^2\sum_{n=1}^\infty(-1)^{n-1}ne^{-nx}\,\dd x=4\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}3
+\]
+を代入すれば主張を得る（$\sum_{n\ge1}(-1)^{n-1}n^{-2}=\frac12\zeta(2)=\frac{\pi^2}{12}$）．
+\end{proof}
+
+\begin{remark}[低温の比熱と金属電子論]
+状態密度 $D(\varepsilon)\defeq\frac{m^{3/2}}{\sqrt2\,\pi^2}\varepsilon^{1/2}$ を用いて $\rho=\int_0^\infty\frac{D(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1}\,\dd\varepsilon$，$u^-=\int_0^\infty\frac{\varepsilon D(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1}\,\dd\varepsilon$ に命題~\ref{prop:52-sommerfeld} を適用すると（$\rho=\frac23\frac{m^{3/2}}{\sqrt2\,\pi^2}\varepsilon_{\mathrm F}^{3/2}$ ゆえ $D(\varepsilon_{\mathrm F})=\frac{3\rho}{2\varepsilon_{\mathrm F}}$，$D'(\varepsilon_{\mathrm F})=\frac{1}{2\varepsilon_{\mathrm F}}D(\varepsilon_{\mathrm F})$），$\mu(\beta)=\varepsilon_{\mathrm F}\bigl(1-\frac{\pi^2}{12}(\beta\varepsilon_{\mathrm F})^{-2}+O(\beta^{-4})\bigr)$ かつ $u^-(\beta,\mu(\beta))=u_0+\frac{\pi^2}{6}D(\varepsilon_{\mathrm F})\beta^{-2}+O(\beta^{-4})=u_0+\frac{\pi^2}{4}\frac{\rho}{\varepsilon_{\mathrm F}}\beta^{-2}+O(\beta^{-4})$ を得る．よって低温（$T=\beta^{-1}\ll\varepsilon_{\mathrm F}$）での定積比熱密度は $c_V=\frac{\partial u^-}{\partial T}=\frac{\pi^2}{3}D(\varepsilon_{\mathrm F})T+O(T^3)=\frac{\pi^2}{2}\frac{\rho}{\varepsilon_{\mathrm F}}T+O(T^3)$ と $T$ に比例する（スピン自由度 $g_s=2$ を入れれば状態密度と $\rho$ がともに 2 倍になり，金属中の自由電子模型の線形比熱を与える；\RLabel{引用}\cite{T13}）．
 \end{remark}
