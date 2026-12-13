@@ -1,5 +1,7 @@
 \section{Einstein--Hilbert 作用とその変分}\label{sec:42-3}
 
+\subsection{コンパクト台の変分による Einstein 方程式}
+
 \begin{definition}
 \index{あいんしゅたいんひるべるとさよう@Einstein--Hilbert 作用}%
 \textbf{Einstein--Hilbert 作用}を，コンパクト集合 $K\subset M$ について
@@ -40,4 +42,72 @@ Palatini の恒等式から $g^{\mu\nu}\delta R_{\mu\nu}=\nabla_\rho V^\rho$，$
 
 \begin{remark}
 Einstein--Hilbert 作用は $g$ の 2 階微分を含むが，Euler--Lagrange 方程式は 2 階にとどまる．4 次元では，計量とその 2 階までの微分のみから自然に作られ，発散が恒等的に $0$ である対称 $(0,2)$ テンソルは（2 階微分についての線形性を仮定せずとも）$aG_{\mu\nu}+bg_{\mu\nu}$ に限る（\textbf{Lovelock の定理}，\RLabel{引用}\cite{R21}）．この意味で Einstein 方程式は自然な選択である．
+\end{remark}
+
+\subsection{境界のある領域と Gibbons--Hawking--York 境界項}
+
+コンパクト台をもつ変分では発散項 $\nabla_\rho V^\rho$ が積分において消えたが，境界 $\partial D$ 上で誘導計量を固定する変分問題を定式化するには，計量の法線微分を含む境界寄与を打ち消す境界項を加える必要がある．
+
+\begin{definition}[Gibbons--Hawking--York 境界項]\label{def:42-ghy}
+\index{ひこうてきちょうきょくめん@非光的超曲面}\index{へいきんきょくりつ@平均曲率}\index{ぎぼんずほーきんぐよーくきょうかいこう@Gibbons--Hawking--York 境界項}%
+$D\subset M$ をコンパクトな向き付けられた 4 次元境界付き部分多様体（ch18 \S\ref{sec:18-5}）とし，その境界 $\partial D$ が滑らかな\textbf{非光的超曲面}であるとする（すなわち外向き単位法線ベクトル場 $n$ が $\varepsilon\defeq g(n,n)\in\{-1,+1\}$ を満たし，$\varepsilon$ は $\partial D$ の各連結成分上で一定である；空間的境界では $\varepsilon=-1$，時間的境界では $\varepsilon=+1$）．境界の誘導計量を $\gamma\defeq g|_{T\partial D}$，$\gamma$ と外向き法線先頭則による誘導向きから定まる体積形式を $\mathrm{vol}_\gamma$ とし，外向き単位法線 $n$ に関する $\partial D$ の第二基本形式（ch25 定理~\ref{thm:25-second-fundamental}）を
+\[
+K_{\mathrm{II}}(X,Y)\defeq g(\nabla_Xn,Y)\qquad(X,Y\in\mathfrak X(\partial D))
+\]
+で定め，そのトレース $K\defeq\operatorname{tr}_\gamma K_{\mathrm{II}}$ を\textbf{平均曲率}という．このとき，境界項（\textbf{Gibbons--Hawking--York（GHY）境界項}）を補った作用を
+\[
+S_{\mathrm{EH+GHY}}^D[g]\defeq\frac1{16\pi G}\int_D(R-2\Lambda)\,\mathrm{vol}_g+\frac1{8\pi G}\int_{\partial D}\varepsilon\,K\,\mathrm{vol}_\gamma
+\]
+と定める．
+\end{definition}
+
+\begin{theorem}[境界付き領域の変分と GHY 境界項の役割]\label{thm:42-ghy-variation}
+定義~\ref{def:42-ghy} の $(D,\partial D)$ において，境界 $\partial D$ 上で誘導計量を固定する任意の滑らかな対称変分 $g_\epsilon=g+\epsilon h$（すなわち $h|_{T\partial D}=0$）に対し，
+\[
+\delta S_{\mathrm{EH+GHY}}^D=-\frac1{16\pi G}\int_D\bigl(G^{\mu\nu}+\Lambda g^{\mu\nu}\bigr)h_{\mu\nu}\,\mathrm{vol}_g
+\]
+が成り立つ．したがって物質の作用 $S_m^D$ が境界上で計量の法線微分に依存せず誘導計量のみを固定して変分されるとき，$S_{\mathrm{EH+GHY}}^D+S_m^D$ の停留条件は Einstein 方程式と同値である．
+\end{theorem}
+\begin{proof}
+まず境界付き発散定理を確かめる．$\partial D$ の向きは外向き法線先頭則で定められるため（ch18 \S\ref{sec:18-5}），$\partial D$ の各点 $p$ で正の向きの $g$-正規直交基底 $\{e_1,e_2,e_3\}\subset T_p\partial D$（$g(e_a,e_a)=\sigma_a\in\{-1,+1\}$）をとれば，$(n,e_1,e_2,e_3)$ は $T_pM$ の正の向きの $g$-正規直交基底となり，$\mathrm{vol}_g(n,e_1,e_2,e_3)=\mathrm{vol}_\gamma(e_1,e_2,e_3)=1$．したがって任意のベクトル場 $V$ を $V=\varepsilon\,g(V,n)n+\sum_{a=1}^3\sigma_ag(V,e_a)e_a$ と分解すると $\iota^*(\iota_V\mathrm{vol}_g)=\varepsilon\,g(V,n)\,\mathrm{vol}_\gamma$（$\iota\colon\partial D\hookrightarrow D$ は包含写像）を得る．ch25 命題~\ref{prop:25-divergence} の $\dd(\iota_V\mathrm{vol}_g)=(\nabla_\rho V^\rho)\,\mathrm{vol}_g$ と Stokes の定理（ch18 定理~\ref{thm:18-stokes}）より
+\[
+\int_D(\nabla_\rho V^\rho)\,\mathrm{vol}_g=\int_{\partial D}\varepsilon\,n_\rho V^\rho\,\mathrm{vol}_\gamma
+\]
+が成り立つ．
+
+定理~\ref{thm:42-einstein-hilbert} の証明と同じ計算から，GHY 境界項を除いた体積部分の変分は
+\[
+\delta S_{\mathrm{EH}}^D=-\frac1{16\pi G}\int_D\bigl(G^{\mu\nu}+\Lambda g^{\mu\nu}\bigr)h_{\mu\nu}\,\mathrm{vol}_g+\frac1{16\pi G}\int_{\partial D}\varepsilon\,n_\rho V^\rho\,\mathrm{vol}_\gamma
+\]
+となる（$V^\rho\defeq g^{\mu\nu}C^\rho{}_{\mu\nu}-g^{\rho\mu}C^\sigma{}_{\sigma\mu}=\nabla_\mu h^{\rho\mu}-\nabla^\rho(\operatorname{tr}_gh)$）．接空間への直交射影を $P^{\mu\nu}\defeq g^{\mu\nu}-\varepsilon n^\mu n^\nu=\sum_{a=1}^3\sigma_ae_a^\mu e_a^\nu$ とおくと，$g^{\mu\nu}=P^{\mu\nu}+\varepsilon n^\mu n^\nu$ であり，$n^\rho n^\mu n^\nu(\nabla_\mu h_{\rho\nu}-\nabla_\rho h_{\mu\nu})=0$ より
+\[
+n_\rho V^\rho=P^{\mu\nu}n^\rho\nabla_\mu h_{\rho\nu}-P^{\mu\nu}n^\rho\nabla_\rho h_{\mu\nu} .
+\]
+ここで $\partial D$ に接するベクトル場 $w$ を $\gamma(w,X)\defeq h(n,X)$（$X\in T\partial D$）で定め，$(\partial D,\gamma)$ の Levi-Civita 接続を $D$ とする．$\nabla_{e_a}n$ は $g(\nabla_{e_a}n,n)=0$ より $T\partial D$ に接するので，仮定 $h|_{T\partial D}=0$ から $h(\nabla_{e_a}n,e_a)=0$．また $\nabla_{e_a}e_a=D_{e_a}e_a+\varepsilon\,g(\nabla_{e_a}e_a,n)n=D_{e_a}e_a-\varepsilon\,g(\nabla_{e_a}n,e_a)n$．よって
+\begin{align*}
+\operatorname{div}_\gamma w&=\sum_{a=1}^3\sigma_a\bigl(e_a(h(n,e_a))-h(n,D_{e_a}e_a)\bigr)\\
+&=\sum_{a=1}^3\sigma_a\bigl((\nabla_{e_a}h)(n,e_a)-\varepsilon\,g(\nabla_{e_a}n,e_a)h(n,n)\bigr)=P^{\mu\nu}n^\rho\nabla_\mu h_{\rho\nu}-\varepsilon\,h(n,n)\,K
+\end{align*}
+となり，したがって
+\[
+n_\rho V^\rho=\operatorname{div}_\gamma w+\varepsilon\,h(n,n)\,K-P^{\mu\nu}n^\rho\nabla_\rho h_{\mu\nu} .
+\]
+
+次に境界項の変分を求める．計量 $g_\epsilon=g+\epsilon h$ に対する外向き単位法線を $n_\epsilon$ とする．1 形式 $(n_\epsilon)^\flat=g_\epsilon(n_\epsilon,\cdot)$ は $T\partial D$ 上で消える外向き余法線であるから，固定した余法線 $\nu\defeq g(n,\cdot)$ の正の倍 $(n_\epsilon)^\flat=\alpha_\epsilon\nu$（$\alpha_0=1$）である．正規化条件 $\alpha_\epsilon^2 g_\epsilon^{\mu\nu}\nu_\mu\nu_\nu=\varepsilon$ を $\epsilon=0$ で微分すると（補題~\ref{lem:42-variations}(1)），$2\varepsilon\,\delta\alpha-h^{\mu\nu}n_\mu n_\nu=0$ すなわち $\delta\alpha=\frac12\varepsilon\,h(n,n)$ を得る．よって $\delta n_\nu=\frac12\varepsilon\,h(n,n)\,n_\nu$．さらに $\partial D$ 上で $\delta\gamma=h|_{T\partial D}=0$ なので，$\delta\mathrm{vol}_\gamma=0$ かつ逆誘導計量 $P^{\mu\nu}$ の変分も $\delta P^{\mu\nu}=-P^{\mu\alpha}P^{\nu\beta}h_{\alpha\beta}=0$ である（実際 $\delta n^\mu=-h^{\mu\alpha}n_\alpha+\frac12\varepsilon\,h(n,n)n^\mu$ を用いて直接 $\delta(g^{\mu\nu}-\varepsilon n^\mu n^\nu)=-P^{\mu\alpha}P^{\nu\beta}h_{\alpha\beta}$ が確かめられる）．したがって $K_\epsilon=P_\epsilon^{\mu\nu}\nabla^{(\epsilon)}_\mu(n_\epsilon)_\nu$ の変分は
+\[
+\delta K=P^{\mu\nu}\bigl(\nabla_\mu\delta n_\nu-C^\rho{}_{\mu\nu}n_\rho\bigr) .
+\]
+第 1 項は $P^{\mu\nu}n_\nu=0$ により $\frac12\varepsilon\,h(n,n)\,P^{\mu\nu}\nabla_\mu n_\nu=\frac12\varepsilon\,h(n,n)\,K$ となる．第 2 項は補題~\ref{lem:42-variations}(2) と $P^{\mu\nu}$ の対称性から
+\[
+-P^{\mu\nu}n_\rho C^\rho{}_{\mu\nu}=-P^{\mu\nu}n^\rho\nabla_\mu h_{\rho\nu}+\frac12 P^{\mu\nu}n^\rho\nabla_\rho h_{\mu\nu}=-\operatorname{div}_\gamma w-\varepsilon\,h(n,n)\,K+\frac12 P^{\mu\nu}n^\rho\nabla_\rho h_{\mu\nu} .
+\]
+両者を足し合わせると
+\[
+\delta K=-\operatorname{div}_\gamma w-\frac12\varepsilon\,h(n,n)\,K+\frac12 P^{\mu\nu}n^\rho\nabla_\rho h_{\mu\nu}
+\]
+を得る．これを上の $n_\rho V^\rho$ と比べれば $n_\rho V^\rho+2\,\delta K=-\operatorname{div}_\gamma w$ が各点で成り立つ．$\partial D$ は境界をもたない閉 3 次元多様体であり，その各連結成分上で $\varepsilon$ は定数であるから，発散定理（ch25 命題~\ref{prop:25-divergence}）により $\int_{\partial D}\varepsilon\,(\operatorname{div}_\gamma w)\,\mathrm{vol}_\gamma=0$ となる．ゆえに $\frac1{16\pi G}\int_{\partial D}\varepsilon\,(n_\rho V^\rho+2\,\delta K)\,\mathrm{vol}_\gamma=0$ であり，主張が従う．
+\end{proof}
+
+\begin{remark}[ADM 形式への接続]
+時間発展を扱う ADM（Arnowitt--Deser--Misner）の正準形式（ch44 \S\ref{sec:44-1}，\RLabel{引用}\cite{R05}, \cite{R01}, \cite{R02}）では，空間的超曲面 $\Sigma_{t_1}$, $\Sigma_{t_2}$ に挟まれた領域（および空間無限遠の境界）に対して $S_{\mathrm{EH+GHY}}^D$ を 3+1 分解する．GHY 境界項は $R$ に含まれる $\partial_t K$ などの 2 階時間微分からの境界寄与を打ち消し，作用を誘導計量 $h_{ij}$ とその 1 階時間微分（すなわち第二基本形式 $K_{ij}$）のみで表される形に帰着させる．なお境界が角をもつ区分的に滑らかな場合には，GHY 項に加えて角に沿う余次元 2 の境界項が現れる．
 \end{remark}
