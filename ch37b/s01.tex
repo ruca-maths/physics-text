@@ -62,6 +62,34 @@ Cauchy 応力テンソル $\sigma$ に具体的な物質の\textbf{構成則}を
 \item \emph{等方線形弾性体（Navier--Cauchy 方程式）}：微小変位場 $w$ に対するひずみテンソル $\varepsilon\defeq\operatorname{Def}w$ と Lamé 定数 $\lambda,\mu$（$\mu>0$）を用いて $\sigma=\lambda(\dvg w)g^{-1}+2\mu\varepsilon^{\sharp\sharp}$ とおくと，$\R^3$ では線形波動系 $\rho\partial_t^2 w=(\lambda+\mu)\grad(\dvg w)+\mu\Delta w+\rho b$ を得て，縦波（P 波）と横波（S 波）の 2 種の弾性波が現れる．
 \end{enumerate}
 
+\begin{example}[Poiseuille--Couette 層流の渦度と非粘性極限の特異性]\label{ex:37b-poiseuille-couette}
+$\R^3$ において平行平板 $y=\pm h$（$h>0$）に挟まれた領域 $\Omega=\R_x\times(-h,h)_y\times\R_z$ を満たす一定密度 $\rho>0$・動粘性係数 $\nu>0$ の非圧縮粘性流体（体積力 $b=0$）の定常平行流 $\mathbf u=(U(y),0,0)$ を考える．このとき $\dvg\mathbf u=U'(y)\cdot 0=0$ かつ $(\mathbf u\cdot\nabla)\mathbf u=0$ であるため，Navier--Stokes 方程式は $\partial_y p=\partial_z p=0$ および
+\[
+\nu U''(y)=\frac{1}{\rho}\partial_x p
+\]
+に帰着する．左辺は $y$ のみ，右辺は $x$ のみに依存するため，圧力勾配は定数 $\partial_x p=-G$ でなければならない．
+\begin{enumerate}
+\item \emph{Poiseuille 流（両平板静止 $U(\pm h)=0$）}：$\nu U''(y)=-G/\rho$ を境界条件 $U(\pm h)=0$ のもとで積分すると放物型速度分布
+\[
+U_{\mathrm P}(y)=\frac{G}{2\rho\nu}\bigl(h^2-y^2\bigr)
+\]
+を得る．渦度ベクトルは $\boldsymbol\omega=\rot\mathbf u=(0,0,-U_{\mathrm P}'(y))=\bigl(0,0,\frac{G}{\rho\nu}y\bigr)$ であり，壁面 $y=\pm h$ に接するせん断応力は $\sigma_{xy}=\rho\nu U_{\mathrm P}'(\pm h)=\mp Gh$ となって圧力勾配と釣り合う．一定圧力勾配 $G\neq 0$ を保ったまま非粘性極限 $\nu\downarrow 0$ をとると流速 $U_{\mathrm P}$ は発散し（他方 $G\propto\nu$ とすれば任意の非粘性平行流の境界条件と一致しない），粘着境界条件 $u|_{\partial\Omega}=0$ は Euler 方程式の滑り条件 $g(u,\nu)|_{\partial\Omega}=0$（\S\ref{sec:38-9}）と本質的に異なる．
+\item \emph{Couette 流（圧力勾配 $G=0$，平板が逆速度 $U(\pm h)=\pm U_0$ で運動）}：$\nu U''(y)=0$ より線形分布 $U_{\mathrm C}(y)=U_0\frac{y}{h}$ を得る．流速は $\nu$ に依存せず一様な渦度 $\omega_z=-U_0/h$ をもつが，静止壁 $U(-h)=0$, $U(h)=U_0$ との比較でも，$\nu\downarrow 0$ の極限における粘性境界層の剥離（Prandtl 境界層理論の必要性）が生じる．
+\end{enumerate}
+\end{example}
+
+\begin{example}[圧縮性順圧流と 1 次元浅水波の保存則]\label{ex:37b-compressible-conservation}
+補題~\ref{lem:37b-reynolds}(2) と定理~\ref{thm:37b-cauchy-eom} において非圧縮条件 $\dvg u=0$ を外し，構成則 $\sigma=-p(\rho)g^{-1}$（圧力が密度のみの関数 $p=p(\rho)$ である\textbf{順圧流体}）および $b=0$ を $\R^n$ 上で課すと，質量保存則と Cauchy の運動方程式は連続体力学の保存則型偏微分方程式系
+\[
+\partial_t\rho+\partial_j(\rho u^j)=0,\qquad \partial_t(\rho u^i)+\partial_j\bigl(\rho u^i u^j+p(\rho)\delta^{ij}\bigr)=0
+\]
+（$\partial_t(\rho u^i)=\rho\partial_t u^i+u^i\partial_t\rho$ と $\partial_j(\rho u^i u^j)=\rho u^j\partial_j u^i+u^i\partial_j(\rho u^j)$ から従う）を与える．とくに $n=1$ で重力加速度 $g_{\mathrm{grav}}>0$ のもとでの浅水波（水深 $h(t,x)>0$，水平速度 $v(t,x)$）は，密度の代わりに水深 $h$，圧力項の代わりに静水圧積分 $p(h)=\frac12 g_{\mathrm{grav}}h^2$ をとった保存則系
+\[
+\partial_t h+\partial_x(hv)=0,\qquad \partial_t(hv)+\partial_x\Bigl(hv^2+\frac12 g_{\mathrm{grav}}h^2\Bigr)=0
+\]
+（\textbf{1 次元浅水波方程式}）に従う．滑らかな解（$h>0$）に対しては Riemann 不変量 $R_\pm\defeq v\pm 2\sqrt{g_{\mathrm{grav}}h}$ を用いると $\partial_t R_\pm+\lambda_\pm\partial_x R_\pm=0$（特性速度 $\lambda_\pm=v\pm\sqrt{g_{\mathrm{grav}}h}$）と対角化されるが，特性曲線の交差により一般には有限時間で勾配が発散し跳水（衝撃波，注意~\ref{rem:37b-counter}(1)）を形成する．
+\end{example}
+
 \begin{exercise}\label{ex:37b-s1-bernoulli}
 $\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，ベクトル恒等式 $(\mathbf u\cdot\nabla)\mathbf u=\frac12\nabla|\mathbf u|^2-\mathbf u\times(\rot\mathbf u)$ を用いて，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}）を示せ．
 \end{exercise}

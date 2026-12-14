@@ -21,6 +21,91 @@
 $c\defeq v-u$ とおいて 3 次元正規分布 $(2\pi\theta)^{-3/2}e^{-|c|^2/(2\theta)}$ の積率（\chref{ch:10}）を評価すれば，$\int c_i M\,\dd c=0$，$\int c_i^2 M\,\dd c=\rho\theta$（$i=1,2,3$），したがって $\int M\,\dd v=\rho$，$\int v M\,\dd v=\rho u$，$\int\frac12|v-u|^2 M\,\dd v=\frac{3}{2}\rho\theta$，および $p=\frac{1}{3}\cdot 3\rho\theta=\rho\theta$ を得る．また剛体球の弾性衝突 $v'+v'_*=v+v_*$, $|v'|^2+|v'_*|^2=|v|^2+|v_*|^2$ より $\log\bigl(M(v')M(v'_*)\bigr)-\log\bigl(M(v)M(v_*)\bigr)=-\frac{1}{2\theta}\bigl(|v'-u|^2+|v'_*-u|^2-|v-u|^2-|v_*-u|^2\bigr)=0$ であるから，$M'M'_*-MM_*=0$ となり $Q(M,M)=0$ が従う．
 \end{solution}
 
+\begin{exercise}\label{ex:53-end-collision-frequency}
+剛体球 Boltzmann 方程式の衝突作用素（定義~\ref{def:53-boltzmann}）について，一様平衡 Maxwell 分布 $M_{\rho,0,\theta}(v)=\frac{\rho}{(2\pi\theta)^{3/2}}\exp\bigl(-\frac{|v|^2}{2\theta}\bigr)$（$\rho>0$, $\theta>0$）を考える．
+\begin{enumerate}
+\item 任意の $u\in\R^3$ に対し，単位球面 $S^2$ 上の積分 $\int_{S^2}(u\cdot\omega)_+\,\dd\omega=\pi|u|$ を示せ．
+\item 速度 $v=0$ の粒子が背景分布 $M_{\rho,0,\theta}$ と衝突する頻度 $\nu(0)\defeq\int_{\R^3}\int_{S^2}M_{\rho,0,\theta}(v_*)\bigl((-v_*)\cdot\omega\bigr)_+\,\dd\omega\,\dd v_*$，および平衡状態の単位体積・単位時間あたり衝突回数 $\Gamma_{\mathrm{coll}}\defeq\frac12\int_{\R^3}\int_{\R^3}\int_{S^2}M_{\rho,0,\theta}(v)M_{\rho,0,\theta}(v_*)\bigl((v-v_*)\cdot\omega\bigr)_+\,\dd\omega\,\dd v_*\,\dd v$ を計算し，$\nu(0)=\rho\sqrt{8\pi\theta}$，$\Gamma_{\mathrm{coll}}=2\sqrt\pi\,\rho^2\sqrt{\theta}$ となることを示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $u=0$ ならば両辺 $0$ で自明．$u\ne0$ のとき，$u/|u|$ を極軸とする球面座標 $\omega\in S^2$（極角 $\alpha\in[0,\pi]$，方位角 $\phi\in[0,2\pi)$）をとると $(u\cdot\omega)_+=|u|\cos\alpha\cdot\1_{[0,\pi/2]}(\alpha)$ なので
+\[
+\int_{S^2}(u\cdot\omega)_+\,\dd\omega=\int_0^{2\pi}\dd\phi\int_0^{\pi/2}|u|\cos\alpha\sin\alpha\,\dd\alpha=2\pi|u|\Bigl[\frac{\sin^2\alpha}{2}\Bigr]_0^{\pi/2}=\pi|u|.
+\]
+\item (1) を用いると $\nu(0)=\pi\int_{\R^3}|v_*|M_{\rho,0,\theta}(v_*)\,\dd v_*$ である．極座標 $r=|v_*|$ により
+\[
+\nu(0)=\frac{\pi\rho}{(2\pi\theta)^{3/2}}\int_0^\infty 4\pi r^3 e^{-r^2/(2\theta)}\,\dd r=\frac{4\pi^2\rho}{(2\pi\theta)^{3/2}}\cdot 2\theta^2=\rho\sqrt{8\pi\theta}
+\]
+を得る（置換 $u=r^2/(2\theta)$ で $\int_0^\infty r^3 e^{-r^2/(2\theta)}\,\dd r=2\theta^2\int_0^\infty u e^{-u}\,\dd u=2\theta^2$）．同様に $\Gamma_{\mathrm{coll}}=\frac{\pi}{2}\iint_{\R^3\times\R^3}|v-v_*|M_{\rho,0,\theta}(v)M_{\rho,0,\theta}(v_*)\,\dd v\,\dd v_*$ に対し，重心速度 $V\defeq\frac{v+v_*}{2}$ と相対速度 $w\defeq v-v_*$ へ変数変換（Jacobian $1$，$|v|^2+|v_*|^2=2|V|^2+\frac12|w|^2$）すると
+\begin{align*}
+\Gamma_{\mathrm{coll}}&=\frac{\pi}{2}\frac{\rho^2}{(2\pi\theta)^3}\Bigl(\int_{\R^3}e^{-|V|^2/\theta}\,\dd V\Bigr)\Bigl(\int_{\R^3}|w|e^{-|w|^2/(4\theta)}\,\dd w\Bigr)\\
+&=\frac{\pi}{2}\frac{\rho^2}{8\pi^3\theta^3}(\pi\theta)^{3/2}\cdot 4\pi\int_0^\infty r^3 e^{-r^2/(4\theta)}\,\dd r=\frac{\rho^2}{4\sqrt\pi\,\theta^{3/2}}\cdot 2(2\theta)^2=2\sqrt\pi\,\rho^2\sqrt{\theta}.
+\end{align*}
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:53-end-counter-bbgky-typicality}
+以下の 2 つの反例により，定理~\ref{thm:53-bbgky}（BBGKY 階層）および命題~\ref{prop:53-typicality}（空間的一様性）の仮定が不可欠であることを確認せよ．
+\begin{enumerate}
+\item \emph{粒子入替対称性の仮定を落とす反例.} $N=3$, $s=1$ とし，結合確率密度 $f_3(z_1,z_2,z_3)=\rho_1(z_1)\rho_2(z_2)\rho_3(z_3)$（$\rho_i\in C_c^1(\R^6)$ は確率密度）を考える．$\supp(\rho_1)$ と $\supp(\rho_2)$ がともに原点近傍にあり，$\supp(\rho_3)$ が十分遠方にあって相互作用ポテンシャル $V\in C_c^\infty(\R^3)$ について $\nabla V(x_1-x_3)=0$（$\forall z_1\in\supp(\rho_1),\,\forall z_3\in\supp(\rho_3)$）が成り立つとき，Liouville 方程式（命題~\ref{prop:53-liouville}）を $z_2,z_3$ で積分した右辺の $1$ 粒子方程式は $\int_{\R^6}\nabla V(x_1-x_2)\cdot\nabla_{v_1}f_3^{(2)}(z_1,z_2)\,\dd z_2$ であり，対称性を仮定した定理~\ref{thm:53-bbgky} の係数 $(N-1)=2$ 倍とは一致しないことを確かめよ．
+\item \emph{独立性の仮定を落とす反例.} 箱 $[0,1]^3$ 内の $N$ 個の点 $X_1,\dots,X_N$ が各々一様分布に従うが互いに独立でなく，すべて同一の確率変数 $X_1=\dots=X_N\sim\mathrm{Unif}([0,1]^3)$ であるとき，$N_L=\#\{i\st X_{i,1}<\frac12\}$ について $\mathbb P\bigl(\bigl|\frac{N_L}{N}-\frac12\bigr|\ge\varepsilon\bigr)=1$（$0<\varepsilon\le\frac12$）となり，命題~\ref{prop:53-typicality} の指数集中 $2e^{-2N\varepsilon^2}$ が破れることを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $f_3^{(1)}(z_1)=\rho_1(z_1)$，$f_3^{(2)}(z_1,z_2)=\rho_1(z_1)\rho_2(z_2)$，$f_3^{(1,3)}(z_1,z_3)\defeq\int_{\R^6}f_3\,\dd z_2=\rho_1(z_1)\rho_3(z_3)$ である．Liouville 方程式（命題~\ref{prop:53-liouville}）の $i=1$ 以外の項の積分はコンパクト台により発散積分で消えるため，$z_2,z_3$ について積分すると
+\[
+\partial_t f_3^{(1)}+v_1\cdot\nabla_{x_1}f_3^{(1)}=\int_{\R^6}\nabla V(x_1-x_2)\cdot\nabla_{v_1}f_3^{(2)}(z_1,z_2)\,\dd z_2+\int_{\R^6}\nabla V(x_1-x_3)\cdot\nabla_{v_1}f_3^{(1,3)}(z_1,z_3)\,\dd z_3
+\]
+となる．仮定より第 2 項の被積分関数は恒等的に $0$ であり，右辺は $1\cdot\int_{\R^6}\nabla V(x_1-x_2)\cdot\nabla_{v_1}f_3^{(2)}\,\dd z_2$ に等しい．一方，粒子入替対称性を仮定して導かれた定理~\ref{thm:53-bbgky} の右辺は $2\int_{\R^6}\nabla V(x_1-x_2)\cdot\nabla_{v_1}f_3^{(2)}\,\dd z_2$ であり（$\int\nabla V(x_1-x_2)\cdot\nabla_{v_1}f_3^{(2)}\,\dd z_2\ne0$ となるように $\rho_1,\rho_2,V$ を選べば）因子 $2$ だけ異なる．
+\item 各 $X_i$ の周辺分布は $[0,1]^3$ 上の一様分布であるが，$X_1=\dots=X_N$ のため $X_{1,1}<\frac12$ ならば $N_L=N$，$X_{1,1}\ge\frac12$ ならば $N_L=0$ となる．したがって確率 $1$ で $\frac{N_L}{N}\in\{0,1\}$ であり，任意の $0<\varepsilon\le\frac12$ とすべての $N\ge1$ について $\bigl|\frac{N_L}{N}-\frac12\bigr|=\frac12\ge\varepsilon$ が確率 $1$ で成り立つ．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:53-end-gibbs-entropy-coarse}
+注意~\ref{rem:53-counter}(1) で述べた Liouville 方程式と粗視化エントロピーの関係を厳密に証明せよ．$f_N^0\in C_c^1(\R^{6N})$ を対称な確率密度（各時刻で $f_N(t)\defeq f_N^0\circ\Phi_{-t}$，命題~\ref{prop:53-liouville}）とし，$N$ 粒子 Gibbs エントロピーを $S_G(f_N(t))\defeq-\int_{\R^{6N}}f_N(t,Z)\log f_N(t,Z)\,\dd Z$（$0\log 0\defeq0$），$1$ 粒子周辺分布を $f_N^{(1)}(t,z)$ とおく．
+\begin{enumerate}
+\item Hamilton 流 $\Phi_t$ の測度保存性（\chref{ch:35} 定理~\ref{thm:35-liouville}）から，すべての $t\in\R$ で $S_G(f_N(t))=S_G(f_N^0)$（一定）であることを示せ．
+\item 相対エントロピーの非負性（\chref{ch:49} 定義~\ref{def:49-relative-entropy}）を $f_N(t)$ と直積測度 $(f_N^{(1)}(t))^{\otimes N}$ に適用して劣加法性 $S_G(f_N(t))\le N\,S_G(f_N^{(1)}(t))$（等号は $f_N(t)=(f_N^{(1)}(t))^{\otimes N}$ のときに限る）を導き，とくに初期分布が独立直積 $f_N^0=(f^0)^{\otimes N}$ ならば任意の時刻 $t\in\R$ で $1$ 粒子エントロピーが $S_G(f_N^{(1)}(t))\ge S_G(f^0)$ となることを示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $f_N(t,Z)=f_N^0(\Phi_{-t}Z)$ であり，$\Phi_t$ は可逆かつ $\R^{6N}$ の Lebesgue 測度を保つため，変数変換 $W=\Phi_{-t}Z$（$\dd Z=\dd W$）により
+\[
+S_G(f_N(t))=-\int_{\R^{6N}}f_N^0(\Phi_{-t}Z)\log f_N^0(\Phi_{-t}Z)\,\dd Z=-\int_{\R^{6N}}f_N^0(W)\log f_N^0(W)\,\dd W=S_G(f_N^0)
+\]
+がすべての $t\in\R$ で成り立つ（$f_N^0$ は連続でコンパクト台をもつため被積分関数は有界かつコンパクト台をもち積分は有限である）．
+\item $f_N(t)$ はコンパクト台をもつ有界な確率密度なので $f_N^{(1)}(t)$ もコンパクト台をもつ有界な確率密度であり，$S_G(f_N^{(1)}(t))$ も有限である．$f_N(t,z_1,\dots,z_N)>0$ なる点では各 $i=1,\dots,N$ について周辺密度 $f_N^{(1)}(t,z_i)>0$ となる（対称性と連続性より）ため，$f_N(t)\ll(f_N^{(1)}(t))^{\otimes N}$ である．\chref{ch:49} 定義~\ref{def:49-relative-entropy} の相対エントロピーの非負性から
+\begin{align*}
+0\le H\bigl(f_N(t)\,\big|\,(f_N^{(1)}(t))^{\otimes N}\bigr)&=\int_{\R^{6N}}f_N(t,Z)\log\frac{f_N(t,Z)}{\prod_{i=1}^N f_N^{(1)}(t,z_i)}\,\dd Z\\
+&=-S_G(f_N(t))-\sum_{i=1}^N\int_{\R^6}f_N^{(1)}(t,z_i)\log f_N^{(1)}(t,z_i)\,\dd z_i\\
+&=-S_G(f_N(t))+N\,S_G(f_N^{(1)}(t))
+\end{align*}
+（周辺化の定義と対称性を用いた）．等号は $f_N(t)=(f_N^{(1)}(t))^{\otimes N}$ a.e.\ のときに限る．よって $S_G(f_N(t))\le N\,S_G(f_N^{(1)}(t))$．とくに $f_N^0=(f^0)^{\otimes N}$ ならば $S_G(f_N^0)=N\,S_G(f^0)$ であるから，(1) より $S_G(f_N^{(1)}(t))\ge\frac1N S_G(f_N(t))=\frac1N S_G(f_N^0)=S_G(f^0)$ がすべての $t\in\R$ で成り立つ．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:53-end-vlasov-conservation}
+例~\ref{ex:53-free-and-vlasov}(2) の Vlasov 方程式 $\partial_t f + v\cdot\nabla_x f + F[f]\cdot\nabla_v f=0$（$F[f](t,x)\defeq -(\nabla V*\rho_f)(t,x)$，$V\in C_c^\infty(\R^3)$ は偶関数）の滑らかで急減少する非負解 $f\ge 0$ について，次を示せ．
+\begin{enumerate}
+\item 任意の $C^1$ 関数 $\Phi\colon[0,\infty)\to\R$（$\Phi(0)=0$）に対して $\iint_{\R^6}\Phi(f(t,x,v))\,\dd x\,\dd v$（Casimir 不変量）は $t$ によらず一定であり，とくに $L^p$ ノルムおよび相対エントロピー $-\iint f\log f\,\dd x\,\dd v$ が保存される（衝突項がないため H 定理のような不可逆なエントロピー増大は起きない）．
+\item 全エネルギー $E[f]\defeq\frac12\iint_{\R^6}|v|^2 f\,\dd x\,\dd v+\frac12\iint_{\R^6}V(x-y)\rho_f(t,x)\rho_f(t,y)\,\dd x\,\dd y$ は $t$ によらず保存される．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $u(x,v)\defeq(v,F[f](t,x))$ は $\nabla_x\cdot v+\nabla_v\cdot F[f]=0$ と非圧縮であるから，$\partial_t\Phi(f)+\nabla_x\cdot(v\Phi(f))+\nabla_v\cdot(F[f]\Phi(f))=0$ が成り立つ．$f$ の急減少性から $\R^6$ 上で積分すると発散項は消え，$\frac{\dd}{\dd t}\iint_{\R^6}\Phi(f)\,\dd x\,\dd v=0$ を得る．
+\item Vlasov 方程式に $\frac12|v|^2$ を掛けて積分し，$v$ について部分積分すると，運動エネルギーの時間微分は
+\[
+\frac{\dd}{\dd t}\frac12\iint|v|^2 f\,\dd x\,\dd v=\iint v\cdot F[f]\,f\,\dd x\,\dd v=-\iint \nabla V(x-y)\cdot v\,f(t,x,v)\rho_f(t,y)\,\dd x\,\dd v\,\dd y
+\]
+となる．一方，位置空間の連続の方程式 $\partial_t\rho_f+\nabla_x\cdot j_f=0$（$j_f(t,x)\defeq\int_{\R^3}v f(t,x,v)\,\dd v$）と $V(x-y)=V(y-x)$ より，位置エネルギーの時間微分は $\iint V(x-y)\partial_t\rho_f(t,x)\rho_f(t,y)\,\dd x\,\dd y=\iint\nabla V(x-y)\cdot j_f(t,x)\rho_f(t,y)\,\dd x\,\dd y$ となるため，両者の和 $\frac{\dd}{\dd t}E[f]=0$ が従う．
+\end{enumerate}
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T08}（主）：Boltzmann 方程式，衝突不変量の特徴づけ，剛体球の力学の大域的存在，Lanford の定理（\RLabel{引用}）．

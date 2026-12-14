@@ -86,3 +86,31 @@ $1$ 次元格子 $\Z$ 上の有限状態スピン $\{1,\dots,q\}$（各サイト
 \begin{remark}[量子・古典対応：$d$ 次元量子スピン系と $(d+1)$ 次元古典転送行列]
 正値対称転送行列 $T$ は $T=\ee^{-a H_{\mathrm{eff}}}$ の形に書け，$1$ 次元（一般に $d$ 次元）空間方向への転送ステップ数を虚時間 $\beta=N a$ とみなすことで，$d$ 次元量子系の虚時間発展 $\ee^{-\beta H}$（後の \chref{ch:52} \S\ref{sec:52-9}・\chref{ch:58} \S\ref{sec:58-7}）が $(d+1)$ 次元古典格子模型の転送行列の連続時間極限（$a\to 0$）と対応する．たとえば $2$ 次元古典 Ising 模型の転送行列の異方極限から $1$ 次元量子横磁場 Ising 鎖（\chref{ch:52} 定理~\ref{thm:52-tfim}）が得られ，この量子・古典対応は第 6 部の格子ゲージ理論の基盤でもある．
 \end{remark}
+
+\begin{example}[1 次元 Ising 模型の転送行列と相転移非存在の具体計算]\label{ex:51-1d-ising-explicit}
+定義~\ref{def:51-transfer-matrix} および定理~\ref{thm:51-1d-ising} で $J=1$ とおいた $1$ 次元最近接 Ising 鎖を考える．ゼロ外場 $h=0$ では転送行列は $T=\begin{pmatrix}\ee^\beta&\ee^{-\beta}\\\ee^{-\beta}&\ee^\beta\end{pmatrix}$ であり，固有値は $\lambda_+=2\cosh\beta$, $\lambda_-=2\sinh\beta$ となる．したがって $1$ サイトあたりの自由エネルギー $f(\beta,0)=-\beta^{-1}\log(2\cosh\beta)$，内部エネルギー $u(\beta)=\partial_\beta(\beta f)=-\tanh\beta$，比熱 $c(\beta)=\beta^2\partial_\beta^2(-\beta f)=\beta^2\operatorname{sech}^2\beta$ が得られ，いずれも任意の $\beta\in(0,\infty)$ で実解析的である（比熱は有限温度に Schottky 型の滑らかな極大をもつだけで発散しない）．さらに一般の外場 $h\in\R$ に対する最大固有値 $\lambda_+(\beta,h)=\ee^\beta\bigl(\cosh(\beta h)+\sqrt{\sinh^2(\beta h)+\ee^{-4\beta}}\bigr)$ から磁化 $m(\beta,h)\defeq-\partial_h f(\beta,h)$ を微分で直接計算すると
+\[
+m(\beta,h)=\frac{1}{\beta\lambda_+}\frac{\partial\lambda_+}{\partial h}=\frac{\sinh(\beta h)}{\sqrt{\sinh^2(\beta h)+\ee^{-4\beta}}}
+\]
+となる．任意の固定された正温度 $T=\beta^{-1}>0$（$\beta<\infty$）では $\ee^{-4\beta}>0$ であるため，$\lim_{h\downarrow 0}m(\beta,h)=0$（自発磁化の消滅）かつゼロ外場磁化率 $\chi(\beta)=\partial_h m(\beta,0)=\beta\ee^{2\beta}<\infty$ となり，相関長 $\xi(\beta)=(-\log\tanh\beta)^{-1}\sim\frac12\ee^{2\beta}$（$\beta\to\infty$）も有限にとどまる（なお $\chi(\beta)=\beta\sum_{r\in\Z}(\tanh\beta)^{|r|}=\beta\frac{1+\tanh\beta}{1-\tanh\beta}=\beta\ee^{2\beta}$ であり，命題~\ref{prop:51-susceptibility-sum} の揺動応答関係と完全に一致する）．相転移の兆候である $\chi(\beta),\xi(\beta)\to\infty$ は絶対零度 $T\downarrow 0$（$\beta\to\infty$）の極限でのみ現れ，正温度での相転移は存在しない．
+\end{example}
+
+\begin{example}[平均場 Curie--Weiss 模型と臨界指数 $\hat\beta=1/2$, $\gamma=1$ の具体計算]\label{ex:51-curie-weiss-explicit}
+$d\to\infty$ の極限あるいは全スピン対が等しく相互作用する完全グラフ模型の代表例として，\S\ref{sec:51-7} で大偏差原理により厳密に解析する Curie--Weiss 模型（定義~\ref{def:51-curie-weiss}，$J=1$ すなわち $\beta_c=1$ とおく）を Hubbard--Stratonovich 変換で具体的に計算する．一様事前測度 $P_N(\{\sigma\})=2^{-N}$ のもとで $H_N(\sigma)=-N\bigl(\frac12 m_N(\sigma)^2+h m_N(\sigma)\bigr)$（$m_N(\sigma)\defeq\frac1N\sum_{i=1}^N\sigma_i$）の分配関数は，Gauss 恒等式 $\ee^{\frac{\beta N}{2}m_N^2}=\sqrt{\frac{\beta N}{2\pi}}\int_\R\ee^{-\frac{\beta N}{2}x^2+\beta N x m_N}\,\dd x$ を代入して $\sigma\in\{\pm1\}^N$ の和を先にとることで
+\[
+Z_N(\beta,h)=\sqrt{\frac{\beta N}{2\pi}}\int_\R \exp\bigl(-N\phi_{\beta,h}(x)\bigr)\,\dd x,\qquad\phi_{\beta,h}(x)\defeq\frac{\beta}{2}x^2-\log\cosh\bigl(\beta(x+h)\bigr)
+\]
+と $1$ 次元積分に帰着される（例えば $N=2$ では直接 $Z_2(\beta,h)=\frac12\ee^\beta\cosh(2\beta h)+\frac12\ee^{-\beta}$ であり有限 $N$ では常に解析的である）．$N\to\infty$ の鞍点条件 $\phi_{\beta,h}'(x)=0$ は自己無撞着方程式 $x=\tanh\bigl(\beta(x+h)\bigr)$ を与える（これは後の定理~\ref{thm:51-curie-weiss} で厳密化する平均磁化の変分方程式 $m=\tanh(\beta(m+h))$ に一致する）．$\tanh u=u-\frac{u^3}{3}+O(u^5)$ を用いて臨界点 $\beta_c=1$ 近傍の臨界指数（定義~\ref{def:51-exponents} の記法に従い自発磁化の指数を $\hat\beta$ と記す）を求めると：
+\begin{enumerate}
+\item $h=0$ かつ $\beta>\beta_c=1$（$0<\beta-1\ll 1$）のとき，正の解 $m^*(\beta)>0$ について $m^*=\beta m^*-\frac13\beta^3(m^*)^3+O((m^*)^5)$ より $(\beta-1)=\frac13\beta^3(m^*)^2+O((m^*)^4)$ となるため，
+\[
+m^*(\beta)=\sqrt{3}(\beta-1)^{1/2}\bigl(1+o(1)\bigr)\quad(\beta\downarrow 1),\qquad\text{すなわち}\quad\hat\beta=\frac12
+\]
+を得る（例えば $\beta=1.1$ では漸近式が $\sqrt{0.3}\approx 0.548$，厳密解 $m^*=\tanh(1.1\,m^*)$ は $m^*\approx 0.510$ である）．
+\item $\beta<\beta_c=1$ で $|h|\ll 1$ のとき，$m(\beta,h)=\beta(m(\beta,h)+h)+O(|h|^3)$ から $(1-\beta)m(\beta,h)=\beta h+O(|h|^3)$ が従い，ゼロ外場磁化率は
+\[
+\chi_{\mathrm{CW}}(\beta)\defeq\left.\frac{\partial m(\beta,h)}{\partial h}\right|_{h=0}=\frac{\beta}{1-\beta}\sim(1-\beta)^{-1}\quad(\beta\uparrow 1),\qquad\text{すなわち}\quad\gamma=1
+\]
+となる（例えば $\beta=0.9$ で $\chi_{\mathrm{CW}}=9$，$\beta=0.99$ で $\chi_{\mathrm{CW}}=99$ となり，高温相から臨界点へ向かって $(1-\beta)^{-1}$ で発散する）．
+\end{enumerate}
+\end{example}

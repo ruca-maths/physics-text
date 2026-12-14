@@ -21,6 +21,43 @@
 定理~\ref{thm:38-kelvin}(1) に回転 $\rot$ を作用させると $\partial_t\boldsymbol\omega+\rot(\boldsymbol\omega\times\mathbf u)=0$（$\rot(\mathbf u\times\boldsymbol\omega)=\dots$ に注意：$(\mathbf u\cdot\nabla)\mathbf u-\frac12\nabla|\mathbf u|^2=\boldsymbol\omega\times\mathbf u$ ゆえ $\partial_t\mathbf u+\boldsymbol\omega\times\mathbf u=-\nabla(p/\rho+\frac12|\mathbf u|^2)$ の回転から $\partial_t\boldsymbol\omega+\rot(\boldsymbol\omega\times\mathbf u)=0$）．$\dvg\mathbf u=\dvg\boldsymbol\omega=0$ により $\rot(\boldsymbol\omega\times\mathbf u)=(\mathbf u\cdot\nabla)\boldsymbol\omega-(\boldsymbol\omega\cdot\nabla)\mathbf u$ となるから $\partial_t\boldsymbol\omega+(\mathbf u\cdot\nabla)\boldsymbol\omega=(\boldsymbol\omega\cdot\nabla)\mathbf u$．2 次元平面流では $\mathbf u=(u_1(x_1,x_2),u_2(x_1,x_2),0)$ かつ $\boldsymbol\omega=(0,0,\zeta)$（第 3 成分のみ）であるから，$\boldsymbol\omega\cdot\nabla=\zeta\partial_3$ は $\mathbf u$ に作用して $0$ となる．
 \end{solution}
 
+\begin{exercise}\label{ex:37b-end-helicity}
+境界のない閉じた向き付けられた 3 次元 Riemann 多様体 $(M,g)$ 上の非圧縮 Euler 方程式の滑らかな解 $u_t$ に対し，\textbf{ヘリシティ}（helicity）を $\mathcal H[u_t]\defeq\int_M u_t^\flat\wedge\dd u_t^\flat$（3 次元 Euclid 空間では $\int\mathbf u\cdot\boldsymbol\omega\,\dd^3x$）と定義する．定理~\ref{thm:38-kelvin}(1),(2) を用いて $\frac{\dd}{\dd t}\mathcal H[u_t]=0$ を示せ．
+\end{exercise}
+\begin{solution}
+$\omega_t=\dd u_t^\flat$ とおき，定理~\ref{thm:38-kelvin}(1) の右辺の関数を $B_t\defeq p_t-\frac12|u_t|^2$ と書く．$\partial_t u_t^\flat=-\mathcal L_{u_t}u_t^\flat-\dd B_t$ および定理~\ref{thm:38-kelvin}(2) の $\partial_t\omega_t=-\mathcal L_{u_t}\omega_t$ を用いると，
+\[
+\partial_t(u_t^\flat\wedge\omega_t)=\bigl(-\mathcal L_{u_t}u_t^\flat-\dd B_t\bigr)\wedge\omega_t+u_t^\flat\wedge(-\mathcal L_{u_t}\omega_t)=-\mathcal L_{u_t}(u_t^\flat\wedge\omega_t)-(\dd B_t)\wedge\omega_t
+\]
+となる．$\dd\omega_t=\dd^2 u_t^\flat=0$ より $(\dd B_t)\wedge\omega_t=\dd(B_t\omega_t)$ であり，また Cartan の公式と 3 次元上での 4 形式の消滅 $\dd(u_t^\flat\wedge\omega_t)=0$ により $\mathcal L_{u_t}(u_t^\flat\wedge\omega_t)=\dd\bigl(\iota_{u_t}(u_t^\flat\wedge\omega_t)\bigr)$ となる．したがって $\partial_t(u_t^\flat\wedge\omega_t)=-\dd\bigl(B_t\omega_t+\iota_{u_t}(u_t^\flat\wedge\omega_t)\bigr)$ は完全 3 形式であり，$\partial M=\emptyset$ と Stokes の定理により $\frac{\dd}{\dd t}\mathcal H[u_t]=0$ を得る．
+\end{solution}
+
+\begin{exercise}\label{ex:37b-end-baroclinic-counter}
+定理~\ref{thm:38-kelvin} の条件のうち「非圧縮（あるいは順圧 $p=p(\rho)$）」を外した一般の圧縮性完全流体（定理~\ref{thm:37b-cauchy-eom} で $\sigma=-p\,g^{-1}$，$b=0$）では，1 形式方程式が $\partial_t u_t^\flat+\mathcal L_{u_t}u_t^\flat-\frac12\dd(|u_t|^2)=-\frac{1}{\rho_t}\dd p_t$ となることを確かめ，Kelvin の循環定理（定理~\ref{thm:38-kelvin}(3)）が一般には破れて
+\[
+\frac{\dd}{\dd t}\oint_{\eta_t\circ\gamma}u_t^\flat=\int_{\eta_t(S)}\frac{1}{\rho_t^2}\,\dd\rho_t\wedge\dd p_t
+\]
+（傾圧トルク，$\partial S=\gamma$）となることを示せ．さらに $\R^3$ 上で $\nabla\rho\times\nabla p\neq\mathbf 0$ となる滑らかな初期分布の例を一つ挙げ，初期渦度 $\boldsymbol\omega|_{t=0}=\mathbf 0$ であっても $\partial_t\boldsymbol\omega|_{t=0}\neq\mathbf 0$ となることを確かめよ．
+\end{exercise}
+\begin{solution}
+定理~\ref{thm:38-kelvin}(1) の証明中の恒等式 $(\nabla_{u_t}u_t)^\flat=\mathcal L_{u_t}u_t^\flat-\frac12\dd(|u_t|^2)$ は非圧縮性に依存しないため，Cauchy の運動方程式 $\partial_t u_t+\nabla_{u_t}u_t=-\frac{1}{\rho_t}\grad p_t$ の $\flat$ 像をとれば $\partial_t u_t^\flat+\mathcal L_{u_t}u_t^\flat-\frac12\dd(|u_t|^2)=-\frac{1}{\rho_t}\dd p_t$ を得る．定理~\ref{thm:38-kelvin}(3) と同様に $\eta_t$ で引き戻して微分し，$\partial S=\gamma$ 上で Stokes の定理を適用すると
+\[
+\frac{\dd}{\dd t}\oint_{\eta_t\circ\gamma}u_t^\flat=-\oint_{\eta_t\circ\gamma}\frac{1}{\rho_t}\dd p_t=-\int_{\eta_t(S)}\dd\Bigl(\frac{1}{\rho_t}\dd p_t\Bigr)=\int_{\eta_t(S)}\frac{1}{\rho_t^2}\,\dd\rho_t\wedge\dd p_t
+\]
+となる（順圧流 $p=p(\rho)$ では $\dd\rho\wedge\dd p=0$ ゆえ保存する）．反例として $\R^3$ で時刻 $t=0$ に $\mathbf u_0=\mathbf 0$（したがって $\boldsymbol\omega_0=\mathbf 0$），$\rho_0(x,y,z)=1+\frac12\tanh x$，$p_0(x,y,z)=1+\frac12\tanh y$ を与えると，$\partial_t\mathbf u|_{t=0}=-\frac{1}{\rho_0}\nabla p_0$ に回転をとって $\partial_t\boldsymbol\omega|_{t=0}=\frac{1}{\rho_0^2}\nabla\rho_0\times\nabla p_0=\frac{\operatorname{sech}^2 x\,\operatorname{sech}^2 y}{4\rho_0^2}\mathbf e_3\neq\mathbf 0$ となり，直ちに非零の渦度が生成される．
+\end{solution}
+
+\begin{exercise}\label{ex:37b-end-viscous-enstrophy}
+2 次元平坦トーラス $\T^2$ 上の非圧縮 Navier--Stokes 方程式 $\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p+\nu\Delta\mathbf u$（$\dvg\mathbf u=0$，密度 $\rho>0$ および動粘性係数 $\nu>0$ は定数）について，スカラー渦度 $\zeta\defeq\partial_1 u_2-\partial_2 u_1$ が移流拡散方程式 $\partial_t\zeta+\mathbf u\cdot\nabla\zeta=\nu\Delta\zeta$ を満たすことを示し，演習~\ref{ex:38-s9-enstrophy} の非粘性保存則と対比して，エネルギーおよびエンストロフィーの散逸恒等式
+\[
+\frac{\dd}{\dd t}\Bigl(\frac12\int_{\T^2}|\mathbf u|^2\,\dd^2 x\Bigr)=-\nu\int_{\T^2}\zeta^2\,\dd^2 x,\qquad \frac{\dd}{\dd t}\Bigl(\frac12\int_{\T^2}\zeta^2\,\dd^2 x\Bigr)=-\nu\int_{\T^2}|\nabla\zeta|^2\,\dd^2 x
+\]
+を証明せよ（注意~\ref{rem:37b-counter}(2) も参照）．
+\end{exercise}
+\begin{solution}
+運動方程式の第 2 成分の $\partial_1$ 微分から第 1 成分の $\partial_2$ 微分を引くと，圧力項 $\partial_1\partial_2(p/\rho)-\partial_2\partial_1(p/\rho)$ は消滅し，$\dvg\mathbf u=\partial_1 u_1+\partial_2 u_2=0$ を用いて非線形項が $\mathbf u\cdot\nabla\zeta$ となる一方，粘性項は $\nu\Delta\zeta$ を与えるため $\partial_t\zeta+\mathbf u\cdot\nabla\zeta=\nu\Delta\zeta$ を得る．次に運動方程式と $\mathbf u$ の $L^2$ 内積をとり，$\T^2$ 上の部分積分と $\dvg\mathbf u=0$ を用いると，$\int_{\T^2}\mathbf u\cdot\nabla(p/\rho)\,\dd^2x=-\int_{\T^2}(p/\rho)\dvg\mathbf u\,\dd^2x=0$ および $\int_{\T^2}\mathbf u\cdot(\mathbf u\cdot\nabla)\mathbf u\,\dd^2x=\frac12\int_{\T^2}\dvg(|\mathbf u|^2\mathbf u)\,\dd^2x=0$ が消える．さらに $\T^2$ 上で $\Delta\mathbf u$ と $\mathbf u$ の内積を積分すると $-\int_{\T^2}\sum_{i,j}(\partial_j u_i)^2\,\dd^2x$ となり，$\partial_1 u_1+\partial_2 u_2=0$ と部分積分 $\int_{\T^2}(\partial_1 u_2\partial_2 u_1-\partial_1 u_1\partial_2 u_2)\,\dd^2x=0$ を用いて $\int_{\T^2}\zeta^2\,\dd^2x=\int_{\T^2}|\nabla\mathbf u|^2\,\dd^2x$ が成り立つので第 1 式を得る．同様に渦度方程式に $\zeta$ を掛けて $\T^2$ 上で積分すると，$\int_{\T^2}\zeta(\mathbf u\cdot\nabla\zeta)\,\dd^2x=\frac12\int_{\T^2}\dvg(\zeta^2\mathbf u)\,\dd^2x=0$ および $\int_{\T^2}\zeta\Delta\zeta\,\dd^2x=-\int_{\T^2}|\nabla\zeta|^2\,\dd^2x$ から第 2 式が従う．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{C03}（主）：Arnold の幾何学的流体力学と $\mathcal D_{\vol}(M)$ 上の Lie--Poisson 構造（\S\ref{sec:38-9}）．

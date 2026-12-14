@@ -29,6 +29,58 @@ Gibbs の自由エネルギー $G(T,P)$ について Maxwell の関係式（命�
 定理~\ref{thm:47-potentials} から $S=-\partial_TG$, $V=\partial_PG$．$\partial_PS=-\partial_P\partial_TG=-\partial_T\partial_PG=-\partial_TV$（$G$ の 2 階微分の対称性）．
 \end{solution}
 
+\begin{exercise}\label{ex:47-end-legendre-explicit}
+$1$ モルの単原子理想気体の Helmholtz 自由エネルギー $F(T,V)=\frac32RT-RT\log\bigl(T^{3/2}V\bigr)+cT$（例~\ref{ex:47-ideal-gas-F}，$T>0$, $V>0$）について：
+\begin{enumerate}
+\item Legendre 変換 $G(T,P)=\inf_{V>0}\bigl(F(T,V)+PV\bigr)$（$P>0$）およびエンタルピー $H(S,P)=U+PV$ を明示的に計算せよ．
+\item 定理~\ref{thm:47-potentials} の関係式 $\partial_T G=-S$, $\partial_P G=V$, $\partial_S H=T$, $\partial_P H=V$ と，命題~\ref{prop:47-maxwell-stability}(2) の安定性指標 $C_V=\frac32R>0$, $\kappa_T=\frac1P>0$，および $\partial_T^2 G=-\frac{C_P}{T}<0$（$C_P\defeq T(\partial_T S)_P=\frac52R$）を直接計算で確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item 固定した $T,P>0$ に対し $g(V)\defeq F(T,V)+PV$ とおくと，$g'(V)=-\frac{RT}{V}+P$，$g''(V)=\frac{RT}{V^2}>0$ であるから，$g$ は $V=\frac{RT}{P}$ で唯一の大域的最小値をとる．代入して
+\[
+G(T,P)=\frac52RT-\frac52RT\log T+RT\log P+(c-R\log R)T
+\]
+を得る．また $S=-\partial_T F=R\bigl(\frac32\log T+\log V\bigr)-c$ に $V=\frac{RT}{P}$ を代入すると $S=\frac52R\log T-R\log P+R\log R-c$ となるので，$T=\bigl(\frac{P}{R}\bigr)^{2/5}\exp\bigl(\frac{2(S+c)}{5R}\bigr)$ であり，$U=\frac32RT$, $PV=RT$ から
+\[
+H(S,P)=U+PV=\frac52RT=\frac52R\Bigl(\frac{P}{R}\Bigr)^{2/5}\exp\Bigl(\frac{2(S+c)}{5R}\Bigr).
+\]
+\item $G$ を微分すると $\partial_P G=\frac{RT}{P}=V$ かつ $-\partial_T G=\frac52R\log T-R\log P+R\log R-c=S$ が成り立つ．同様に $H$ について $\partial_S H=\frac52R\cdot\frac{2}{5R}T=T$，$\partial_P H=\frac52R\cdot\frac{2}{5P}T=\frac{RT}{P}=V$．さらに $U(S,V)=\frac32R\exp\bigl(\frac{2(S-R\log V+c)}{3R}\bigr)$（$s_0'=-c$）から $\partial_S U=T$, $\partial_S^2 U=\frac{2T}{3R}>0$ なので $C_V=\frac{T}{\partial_S^2 U}=\frac32R>0$．また $\partial_V U=-\frac{RT}{V}=-P$, $\partial_S\partial_V U=-\frac{2T}{3V}$, $\partial_V^2 U=\frac{5RT}{3V^2}$ より $\det\mathrm{Hess}\,U=\frac{10T^2}{9V^2}-\frac{4T^2}{9V^2}=\frac{2T^2}{3V^2}>0$ となり，$\kappa_T=\frac{\partial_S^2 U}{V\det\mathrm{Hess}\,U}=\frac{V}{RT}=\frac{1}{P}>0$．最後に $\partial_T^2 G=-\frac{5R}{2T}=-\frac{C_P}{T}<0$（$C_P=T(\partial_T S)_P=\frac52R$）．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:47-end-counter-noncontact}
+定義~\ref{def:47-contact} の接触条件 $\alpha\wedge(\dd\alpha)^n\ne0$（補題~\ref{lem:47-contact-equivalent}）を落としたとき，命題~\ref{prop:47-reeb} および命題~\ref{prop:47-integral-dimension} が破れる反例を構成せよ：$\R^3$（$n=1$）上の至る所零でない $1$ 形式 $\beta\defeq\dd z-x\,\dd x-y\,\dd y$ について，$\beta\wedge\dd\beta=0$ であり，Reeb ベクトル場の一意存在と積分部分多様体の最大次元の制限（$\le n=1$）がいずれも成り立たないことを示せ．
+\end{exercise}
+\begin{solution}
+$\beta=\dd\bigl(z-\frac12(x^2+y^2)\bigr)$ は完全 $1$ 形式なので $\dd\beta=0$，したがって至る所 $\beta\ne0$ であるが $\beta\wedge\dd\beta=0$ となる．条件 $\iota_R\dd\beta=0$ は任意のベクトル場 $R$ で自明に満たされ，$\beta(R)=1$ を満たすベクトル場は $R=\partial_z+a\partial_x+b\partial_y$（ただし $ax+by=0$，例えば $a=-y,b=x$ の任意定数倍）と無限に存在するため，命題~\ref{prop:47-reeb} の一意性が成り立たない．また $\ker\beta$ は $2$ 次元放物面 $z-\frac12(x^2+y^2)=\text{定数}$ の接平面束に一致するため，各点を通る $2$ 次元（$>n=1$）の積分部分多様体が存在し，命題~\ref{prop:47-integral-dimension} に反する．
+\end{solution}
+
+\begin{exercise}\label{ex:47-end-contact-liouville}
+$(2n+1)$ 次元接触多様体 $(M,\alpha)$ 上の接触 Hamiltonian $H\in C^\infty(M)$ とその接触 Hamilton ベクトル場 $X_H$（定義~\ref{def:47-contact-hamiltonian}），および体積形式 $\Omega_\alpha\defeq\alpha\wedge(\dd\alpha)^n$ を考える．
+\begin{enumerate}
+\item $\mathcal L_{X_H}\Omega_\alpha=-(n+1)(RH)\,\Omega_\alpha$ が成り立ち，$X_H$ の流れ $\phi_t$ について $\phi_t^*\Omega_\alpha=\exp\bigl(-(n+1)\int_0^t(RH)\circ\phi_s\,\dd s\bigr)\Omega_\alpha$ となることを示せ（接触 Liouville の定理）．
+\item 減衰振動子（例~\ref{ex:47-damped}，$n=1$，$H=\frac{p^2}{2m}+\frac k2q^2+\gamma z$，$\alpha_0=\dd z-p\,\dd q$）について $\Omega_{\alpha_0}=\dd z\wedge\dd q\wedge\dd p$ と $\phi_t^*\Omega_{\alpha_0}=e^{-2\gamma t}\Omega_{\alpha_0}$ を確かめ，$\gamma>0$ により相空間体積が指数的に収縮することを確認せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item 命題~\ref{prop:47-contact-hamiltonian} より $\mathcal L_{X_H}\alpha=-(RH)\alpha$ である．Lie 微分と外微分は可換なので
+\[
+\mathcal L_{X_H}(\dd\alpha)=\dd(\mathcal L_{X_H}\alpha)=-\dd(RH)\wedge\alpha-(RH)\,\dd\alpha.
+\]
+$\mathcal L_{X_H}$ の楔積に対する Leibniz 則と $\alpha\wedge\alpha=0$ を用いると，
+\begin{align*}
+\mathcal L_{X_H}\Omega_\alpha&=(\mathcal L_{X_H}\alpha)\wedge(\dd\alpha)^n+n\,\alpha\wedge(\mathcal L_{X_H}\dd\alpha)\wedge(\dd\alpha)^{n-1}\\
+&=-(RH)\alpha\wedge(\dd\alpha)^n+n\,\alpha\wedge\bigl(-\dd(RH)\wedge\alpha-(RH)\,\dd\alpha\bigr)\wedge(\dd\alpha)^{n-1}\\
+&=-(n+1)(RH)\,\Omega_\alpha.
+\end{align*}
+したがって $\frac{\dd}{\dd t}(\phi_t^*\Omega_\alpha)=\phi_t^*(\mathcal L_{X_H}\Omega_\alpha)=-(n+1)\bigl((RH)\circ\phi_t\bigr)\phi_t^*\Omega_\alpha$ であり，$\phi_0^*\Omega_\alpha=\Omega_\alpha$ から $\phi_t^*\Omega_\alpha=\exp\bigl(-(n+1)\int_0^t(RH)\circ\phi_s\,\dd s\bigr)\Omega_\alpha$ が従う．
+\item $\alpha_0=\dd z-p\,\dd q$ より $\dd\alpha_0=\dd q\wedge\dd p$ であり，$\Omega_{\alpha_0}=\alpha_0\wedge\dd\alpha_0=\dd z\wedge\dd q\wedge\dd p$．Reeb ベクトル場は $R=\partial_z$ なので $RH=\gamma$（定数）となり，(1)（$n=1$）から $\mathcal L_{X_H}\Omega_{\alpha_0}=-2\gamma\,\Omega_{\alpha_0}$，$\phi_t^*\Omega_{\alpha_0}=e^{-2\gamma t}\Omega_{\alpha_0}$ を得る（例~\ref{ex:47-damped} の運動方程式で発散 $\partial_q\dot q+\partial_p\dot p+\partial_z\dot z=0-\gamma-\gamma=-2\gamma$ を直接計算しても一致する）．
+\end{enumerate}
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T11}（主），\cite{T10}：接触幾何学の基礎（接触構造，Reeb ベクトル場，Darboux の定理，Gray の安定性定理，Legendre 部分多様体，シンプレクティック化）．

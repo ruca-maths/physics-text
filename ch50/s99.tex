@@ -33,6 +33,59 @@ p(\beta)=\log\Bigl(e^{\beta J}\cosh\beta h+\sqrt{e^{2\beta J}\sinh^2\beta h+e^{-
 $\gamma_\Lambda(\cdot)(\tau)$ は $\tau$ によらず，$\Lambda$ 上の直積分布 $\bigotimes_{x\in\Lambda}q$（$q(s)\propto e^{-\beta\Phi_{\{0\}}(s)}$）である．Gibbs 測度 $\mu$ について $\mu(f)=\mu(\gamma_\Lambda f)=\bigotimes q(f)$（$f$ が $\mathcal F_\Lambda$-可測）なので，$\mu$ の有限次元分布は直積分布で，$\mu=q^{\otimes\Z^d}$．
 \end{solution}
 
+\begin{exercise}\label{ex:50-end-dobrushin-ising}
+$d$ 次元整数格子 $\Z^d$ 上の最近接強磁性 Ising 模型（$\Omega_0=\{\pm1\}$，$\Phi_{\{x\}}=-h\sigma_x$，$\Phi_{\{x,y\}}=-J\sigma_x\sigma_y$（$|x-y|_1=1$, $J>0$），その他 $\Phi_A=0$）に Dobrushin の一意性条件（定理~\ref{thm:50-dobrushin}）を直接適用せよ．
+\begin{enumerate}
+\item $1$ 点指定 $\gamma_{\{x\}}(\sigma_x=+1)(\tau)$ を境界配置 $\tau$ の近傍スピン和で表し，全変動距離の係数 $C_{xy}$ が $|x-y|_1>1$ で $0$，$|x-y|_1=1$ で $C_{xy}\le\tanh(\beta J)$ となることを示せ．したがって任意の外場 $h\in\R$ に対し $2d\tanh(\beta J)<1$ ならば $|\mathcal G(\beta\Phi)|=1$ である．
+\item とくにゼロ外場 $h=0$ では，$x$ の残りの $2d-1$ 個の隣接スピンの和の偶奇により $C_{xy}=\frac12\tanh(2\beta J)$（$|x-y|_1=1$）となることを確かめ，$d=1$ では任意の $\beta>0$ で $d\tanh(2\beta J)<1$（一意性），$d=2$ では $\beta J<\frac14\log 3$ で一意性が保証されることを導け．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item 境界配置 $\tau$ のもとでの $1$ サイト Hamiltonian は $H_{\{x\}}^\tau(\sigma_x)=-B(\tau)\sigma_x$（$B(\tau)\defeq J\sum_{z:|z-x|_1=1}\tau_z+h$）なので，$\gamma_{\{x\}}(\sigma_x=+1)(\tau)=\frac{e^{\beta B(\tau)}}{e^{\beta B(\tau)}+e^{-\beta B(\tau)}}=\frac12\bigl(1+\tanh(\beta B(\tau))\bigr)$ となる．$\Omega_0=\{\pm1\}$ 上の 2 確率分布 $p,p'$ について $\|p-p'\|_{\mathrm{TV}}=\frac12(|p(+1)-p'(+1)|+|p(-1)-p'(-1)|)=|p(+1)-p'(+1)|$．$|x-y|_1\ne1$ で $y$ の値を変えても $B(\tau)$ は不変なので $C_{xy}=0$．$|x-y|_1=1$ かつ $\tau,\tau'$ が $y$ のみで異なるとき，$b\defeq J\sum_{z\ne y:|z-x|_1=1}\tau_z+h$ とおくと $\{B(\tau),B(\tau')\}=\{b+J,b-J\}$ であり，
+\[
+\bigl\|\gamma_{\{x\}}(\cdot)(\tau)-\gamma_{\{x\}}(\cdot)(\tau')\bigr\|_{\mathrm{TV}}=\frac12\bigl|\tanh(\beta(b+J))-\tanh(\beta(b-J))\bigr|.
+\]
+$g(b)\defeq\frac12\bigl(\tanh(\beta(b+J))-\tanh(\beta(b-J))\bigr)>0$ について $g'(b)=\frac\beta2\bigl(\operatorname{sech}^2(\beta(b+J))-\operatorname{sech}^2(\beta(b-J))\bigr)$ であり，$\operatorname{sech}^2$ が偶かつ $[0,\infty)$ 上で狭義単調減少であることから，$g(b)$ は $b=0$ で唯一の大域的最大値 $g(0)=\tanh(\beta J)$ をとる．よって $C_{xy}\le\tanh(\beta J)$ であり，$x$ の隣接点は $2d$ 個あるので $\sum_{y\ne x}C_{xy}\le 2d\tanh(\beta J)$．定理~\ref{thm:50-dobrushin} より $2d\tanh(\beta J)<1$ ならば $|\mathcal G(\beta\Phi)|=1$．
+\item $h=0$ のとき，$b=J\sum_{z\ne y:|z-x|_1=1}\tau_z$ において和は $2d-1$ 個（奇数個）の $\pm1$ の和ゆえ $|b|/J\in\{1,3,\dots,2d-1\}$ となる．$g(b)$ は $|b|$ に関して狭義単調減少なので，最大値は $|b|=J$ で達成され，$C_{xy}=g(J)=\frac12\tanh(2\beta J)$（$|x-y|_1=1$）となる．ゆえに $\sum_{y\ne x}C_{xy}=d\tanh(2\beta J)$．$d=1$ では $\tanh(2\beta J)<1$ がすべての $\beta>0$ で成り立つため，1 次元ゼロ外場 Ising 模型の Gibbs 測度は全温度で一意である．$d=2$ では $2\tanh(2\beta J)<1\iff\tanh(2\beta J)<\frac12\iff 2\beta J<\operatorname{artanh}\frac12=\frac12\log\frac{1+1/2}{1-1/2}=\frac12\log 3$，すなわち $\beta J<\frac14\log 3$ で一意性が従う．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:50-end-counter-stability}
+連続古典気体において Ruelle の安定性条件 $U_N\ge-BN$（定義~\ref{def:50-ruelle-stability}(1)）を落とすと熱力学的極限が $-\infty$ に発散すること（注意~\ref{rem:50-counter}(1)）を，次の滑らかで有界な引力的対ポテンシャルで確かめよ．$\R^3$ 上の $N$ 粒子系の相互作用を $U_N(q_1,\dots,q_N)\defeq\sum_{1\le i<j\le N}\Phi(q_i-q_j)$ とし，対ポテンシャル $\Phi(r)\defeq-\varepsilon e^{-|r|^2/a^2}$（$\varepsilon,a>0$）をとる（これは緩やかな減衰条件も満たす）．
+\begin{enumerate}
+\item $r_0>0$ を任意にとり $c\defeq\varepsilon e^{-r_0^2/a^2}>0$ とおくと，すべての粒子が半径 $r_0/2$ の球 $B(q_0,r_0/2)\subset\Lambda$ 内に置かれた配置では $U_N(q)\le-\frac{c}{2}N(N-1)$ となり，安定性条件が破れることを示せ．
+\item 体積 $V=|\Lambda|\ge V_0\defeq|B(0,r_0/2)|>0$ に対し，正準分配関数 $Z_N(\beta,V)$（定義~\ref{def:50-ensembles}(2)）を $B(q_0,r_0/2)^N$ 上の積分で下から評価し，固定密度 $\rho=N/V>0$ の極限 $N\to\infty$ で $\frac1N\log Z_N(\beta,V)\to+\infty$（すなわち Helmholtz 自由エネルギー密度が $-\infty$），および任意の $\beta>0$, $\mu\in\R$ に対し大分配関数 $\Xi(\beta,\mu,V)=\sum_{N=0}^\infty e^{\beta\mu N}Z_N(\beta,V)$ が発散することを示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $q_1,\dots,q_N\in B(q_0,r_0/2)$ ならば任意の $i<j$ で $|q_i-q_j|\le r_0$ なので $\Phi(q_i-q_j)\le-\varepsilon e^{-r_0^2/a^2}=-c$．対の数は $\binom{N}{2}=\frac{N(N-1)}{2}$ であるため $U_N(q)\le-\frac{c}{2}N(N-1)$．これは任意の $B\ge0$ に対し十分大きい $N$ で $-BN$ より真に小さく，安定性条件を満たさない．
+\item $\Lambda$ が $B(q_0,r_0/2)$ を含むとき（$V=N/\rho$ で十分大きい $N$ では成り立つ），運動量積分 $(2\pi m/(\beta h^2))^{3N/2}$ と位置積分の $B(q_0,r_0/2)^N$ への制限から
+\[
+Z_N(\beta,V)\ge\frac{V_0^N}{N!}\Bigl(\frac{2\pi m}{\beta h^2}\Bigr)^{3N/2}\exp\Bigl(\frac{\beta c}{2}N(N-1)\Bigr)
+\]
+を得る．$N!\le N^N$ を用いると
+\[
+\frac1N\log Z_N(\beta,V)\ge\log V_0-\log N+\frac32\log\frac{2\pi m}{\beta h^2}+\frac{\beta c}{2}(N-1)\xrightarrow{N\to\infty}+\infty
+\]
+となり，Helmholtz 自由エネルギー密度 $-\frac{1}{\beta N}\log Z_N\to-\infty$ となる．さらに $\Lambda\supset B(q_0,r_0/2)$ なる任意の固定領域でも $e^{\beta\mu N}Z_N(\beta,V)\to+\infty$（$N\to\infty$）なので $\Xi(\beta,\mu,V)=+\infty$ である．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:50-end-extremal-singularity}
+定理~\ref{thm:50-extremal} の証明法を拡張し，定理~\ref{thm:50-decomposition} で引用した事実「異なる二つの極値 Gibbs 測度 $\mu_1\ne\mu_2\in\mathrm{ex}\,\mathcal G(\beta\Phi)$ は互いに特異である（$\mu_1\perp\mu_2$）」を直接証明せよ．
+\end{exercise}
+\begin{solution}
+$\nu\defeq\frac12(\mu_1+\mu_2)$ とおくと，命題~\ref{prop:50-convex}（凸性）より $\nu\in\mathcal G(\beta\Phi)$ である．$\mu_1\le 2\nu$ なので $\mu_1\ll\nu$ であり，Radon--Nikodym の定理（\chref{ch:08} 定理~\ref{thm:08-radon-nikodym}）から非負の密度 $h\defeq\frac{\dd\mu_1}{\dd\nu}\in L^1(\nu)$ が存在する．有限集合 $\Lambda\Subset\Z^d$ ごとに $h_\Lambda\defeq\mathbb E_\nu[h\mid\mathcal F_{\Lambda^c}]$ とおくと，任意の $B\in\mathcal F$ と $C\in\mathcal F_{\Lambda^c}$ に対し，$\mu_1$ と $\nu$ がともに DLR 条件を満たすことから
+\[
+\mu_1(B\cap C)=\int_C\gamma_\Lambda\1_B\,\dd\mu_1=\int\1_C(\gamma_\Lambda\1_B)h\,\dd\nu=\int\1_C(\gamma_\Lambda\1_B)h_\Lambda\,\dd\nu=\int\1_C\1_B h_\Lambda\,\dd\nu
+\]
+（$\gamma_\Lambda\1_B=\mathbb E_\nu[\1_B\mid\mathcal F_{\Lambda^c}]$ $\nu$-a.e.\ を用いた）．$C=\Omega$ とおけば $\mu_1=h_\Lambda\nu$ ゆえ $h=h_\Lambda$ $\nu$-a.e.\ である．立方体列 $C_n\uparrow\Z^d$ に対して $\tilde h\defeq\limsup_{n\to\infty}h_{C_n}$ とおくと，$\tilde h$ は尾部 $\sigma$ 代数 $\mathcal T=\bigcap_{\Lambda\Subset\Z^d}\mathcal F_{\Lambda^c}$ に関し可測であり，$\tilde h=h$ が $\nu$-a.e．（したがって $\mu_1$-a.e.\ かつ $\mu_2$-a.e.）で成り立つ．
+
+いま $\mu_1,\mu_2$ は極値 Gibbs 測度なので，定理~\ref{thm:50-extremal} よりともに尾部自明であり，定数 $c_1,c_2\ge0$ が存在して $\tilde h=c_1$（$\mu_1$-a.e.）かつ $\tilde h=c_2$（$\mu_2$-a.e.）となる．もし $c_1=c_2$ ならば $\tilde h=c_1$ $\nu$-a.e.\ となって $\mu_1=c_1\nu$ となり，$1=\mu_1(\Omega)=c_1\nu(\Omega)=c_1$ から $\mu_1=\nu=\frac12(\mu_1+\mu_2)$ すなわち $\mu_1=\mu_2$ となって仮定に反する．よって $c_1\ne c_2$ であり，尾部事象 $E\defeq\{\tilde h=c_1\}\in\mathcal T$ をとると $\mu_1(E)=1$ かつ $\mu_2(E)=0$（実際 $1=\int\tilde h\,\dd\nu=\frac12(c_1+c_2)$ と $1=\mu_1(E)=\int_E\tilde h\,\dd\nu=\frac12c_1$ から $c_1=2, c_2=0$）となり，$\mu_1\perp\mu_2$ が従う．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T06}（主）：Gibbs 測度の理論，van Hove 極限，極値分解，Dobrushin の一意性定理，界面状態，変分原理（\RLabel{引用}）．

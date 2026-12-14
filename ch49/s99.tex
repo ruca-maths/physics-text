@@ -29,6 +29,72 @@ Sanov の定理（有限集合）と縮約原理から，$f\colon A\to\R$ につ
 $\nu\mapsto\sum\nu_af(a)$ は連続で，縮約原理（定理~\ref{thm:49-contraction}）から $J$ が得られる．レート関数の一意性（命題~\ref{prop:49-rate-unique}）と Cramér の定理から，$J$ は $\Lambda_f^*$（$\Lambda_f(\lambda)=\log\sum\rho_ae^{\lambda f(a)}$）に等しい．直接には（すべての $\rho_a>0$ とし，$f$ が定数なら $J(f)=\Lambda_f^*(f)=0$ で明らか），$f$ が定数でなく $y\in(\min f,\max f)$ の内点ならば Lagrange の未定乗数法で最小点は $\nu_a\propto\rho_ae^{\lambda f(a)}$ となり，値は $\lambda y-\Lambda_f(\lambda)$（$\Lambda_f'(\lambda)=y$）で $\Lambda_f^*(y)$ に一致する（端点 $y=\min f,\max f$ では境界 $\supp\nu\subset\{f=y\}$ 上で最小値 $-\log\rho(\{f=y\})=\lim_{\lambda\to\mp\infty}(\lambda y-\Lambda_f(\lambda))$ をとり，$y\notin[\min f,\max f]$ では両者とも $\infty$ である）．
 \end{solution}
 
+\begin{exercise}\label{ex:49-end-exponential-cramer}
+パラメータ $\mu>0$ の指数分布（確率密度 $\mu e^{-\mu x}\mathbf 1_{\{x>0\}}$）に従う独立同分布確率変数 $X_1,X_2,\dots$ について：
+\begin{enumerate}
+\item 対数モーメント母関数 $\Lambda(\lambda)\defeq\log\mathbb E[e^{\lambda X_1}]$ およびその Legendre--Fenchel 変換 $\Lambda^*(x)$（定義~\ref{def:49-legendre-fenchel}）をすべての $\lambda,x\in\R$ に対して明示的に求めよ．
+\item $\Lambda(\lambda)=\infty$（$\lambda\ge\mu$）となるため定理~\ref{thm:49-cramer} の仮定（至る所有限）は満たされないが，Markov の不等式により任意の $x>1/\mu$ に対し $\mathbb P(\bar X_n\ge x)\le e^{-n\Lambda^*(x)}$ がすべての $n\ge1$ で成り立つことを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $\lambda<\mu$ では $\mathbb E[e^{\lambda X_1}]=\int_0^\infty\mu e^{(\lambda-\mu)x}\,\dd x=\frac{\mu}{\mu-\lambda}$ より $\Lambda(\lambda)=\log\frac{\mu}{\mu-\lambda}$ であり，$\lambda\ge\mu$ では積分が発散するので $\Lambda(\lambda)=\infty$．ゆえに $\Lambda^*(x)=\sup_{\lambda<\mu}\bigl(\lambda x-\log\frac{\mu}{\mu-\lambda}\bigr)$ である．$x>0$ のとき $g(\lambda)\defeq\lambda x-\log\mu+\log(\mu-\lambda)$（$\lambda<\mu$）について $g'(\lambda)=x-\frac{1}{\mu-\lambda}=0$ より $\lambda=\mu-\frac1x<\mu$ で唯一の大域的最大値をとり，$\Lambda^*(x)=\mu x-1-\log(\mu x)\ge0$（等号は $x=1/\mu$）．$x=0$ では $g(\lambda)=\log(1-\lambda/\mu)\to\infty$（$\lambda\to-\infty$），$x<0$ でも $\lambda\to-\infty$ で $\lambda x\to\infty$ かつ $-\Lambda(\lambda)\to\infty$ となるため，$\Lambda^*(x)=\infty$（$x\le0$）である．
+\item $x>1/\mu$ のとき $\lambda_*\defeq\mu-\frac1x\in(0,\mu)$ とおくと，$\lambda_*>0$ かつ $\Lambda(\lambda_*)<\infty$ なので Markov の不等式と独立性から
+\[
+\mathbb P(\bar X_n\ge x)=\mathbb P\bigl(e^{n\lambda_*\bar X_n}\ge e^{n\lambda_* x}\bigr)\le e^{-n\lambda_* x}\bigl(\mathbb E[e^{\lambda_* X_1}]\bigr)^n=\exp\bigl(-n(\lambda_* x-\Lambda(\lambda_*))\bigr)=e^{-n\Lambda^*(x)}.
+\]
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:49-end-counter-contraction}
+良いレート関数でない LDP に対しては縮約原理（定理~\ref{thm:49-contraction}）が成り立たないこと（注意~\ref{rem:49-counter}(3)）を次の反例で示せ．離散位相をもつ自然数空間 $\mathcal X=\N=\{1,2,\dots\}$ 上の確率測度列 $\mu_n$ を
+\[
+\mu_n(\{1\})\defeq 1-e^{-n},\qquad\mu_n(\{k\})\defeq 2^{-(k-1)}e^{-n}\quad(k\ge2)
+\]
+と定め，連続写像 $f\colon\N\to\R$ を $f(1)\defeq1$, $f(k)\defeq1/k$（$k\ge2$）とおく．
+\begin{enumerate}
+\item $\mu_n$ はレート関数 $I(1)\defeq0$, $I(k)\defeq1$（$k\ge2$）の LDP（定義~\ref{def:49-ldp}）を $\N$ 上で満たすが，$I$ は良いレート関数ではないことを示せ．
+\item 像関数 $J(y)\defeq\inf\{I(k)\st f(k)=y\}$ が $\R$ 上で下半連続ではなく，したがってレート関数にすらならない（$\mu_n\circ f^{-1}$ の LDP に対する定理~\ref{thm:49-contraction} の結論が破れる）ことを示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $\sum_{k\ge2}2^{-(k-1)}=1$ より $\mu_n(\N)=1$．$\N$ は離散空間ゆえ $I$ は連続（したがって下半連続）で $I\ge0$ なのでレート関数である．しかし $\{I\le1\}=\N$ は離散空間においてコンパクトでないため，良いレート関数ではない．$\N$ の任意の部分集合 $A\subset\N$（離散位相では閉かつ開）について：
+\begin{itemize}
+\item $1\in A$ ならば $1-e^{-n}\le\mu_n(A)\le1$ より $\lim_{n\to\infty}\frac1n\log\mu_n(A)=0=-\inf_A I$．
+\item $1\notin A$ かつ $A\ne\emptyset$ ならば $c_A\defeq\sum_{k\in A}2^{-(k-1)}\in(0,1]$ について $\mu_n(A)=c_A e^{-n}$ なので $\lim_{n\to\infty}\frac1n\log\mu_n(A)=-1=-\inf_A I$．
+\item $A=\emptyset$ ならば $\mu_n(\emptyset)=0$ かつ $-\inf_\emptyset I=-\infty$．
+\end{itemize}
+よって $\mu_n$ はレート関数 $I$ の完全な LDP を満たす．
+\item $f$ は離散空間からの写像なので連続である．$J(y)$ は $y=1$ で $0$，$y=1/k$（$k\ge2$）で $1$，それ以外の $y\in\R$ で $\infty$ である．とくに $y_k\defeq 1/k\to0$（$k\to\infty$）のとき $\liminf_{k\to\infty}J(y_k)=1<\infty=J(0)$ となり，$J$ は $0$ で下半連続ではない（$\{J\le1\}=\{1\}\cup\{1/k\st k\ge2\}$ は $\R$ で閉でない）．ゆえに $J$ は定義~\ref{def:49-ldp} の意味のレート関数にならない．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:49-end-nonconcave-ensemble}
+定理~\ref{thm:49-equivalence} のアンサンブルの同等性・非同等性を一般化し，具体的な非凹エントロピーで計算せよ．有界な $1$ 粒子エネルギー $h_n\colon\Omega_n\to[-1,1]$ の微小正準エントロピー $s(u)\defeq-I(u)$（定義~\ref{def:49-ensemble-setting}；$s$ は上半連続，$-I$ の有効定義域は $[-1,1]$ に含まれる）が与えられたとする．
+\begin{enumerate}
+\item 自由エネルギー $\varphi(\beta)=\sup_{u\in[-1,1]}(s(u)-\beta u)$（命題~\ref{prop:49-free-energy}）について，$s$ の凹包 $s^{**}$ が $\beta\in\R$ に関する Legendre--Fenchel 双対公式 $s^{**}(u)=\inf_{\beta\in\R}\bigl(\beta u+\varphi(\beta)\bigr)$ で与えられることを示せ（\chref{ch:09} 定理~\ref{thm:09-fenchel-moreau}）．
+\item 具体例 $s(u)\defeq\max\bigl(-(u-\frac12)^2,-(u+\frac12)^2\bigr)$（$|u|\le1$，$|u|>1$ では $-\infty$）について，凹包 $s^{**}(u)$，自由エネルギー $\varphi(\beta)$，および正準レート関数 $I_\beta(u)=\beta u-s(u)+\varphi(\beta)$ の零点集合を求め，すべての $u\in(-\frac12,\frac12)$ がどの逆温度 $\beta\in\R$ の正準集団とも同等でないこと（非同等性），および $\varphi(\beta)$ が $\beta=0$ で微分不可能となることを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $I=-s\colon\R\to(-\infty,\infty]$ は下に有界かつ下半連続である（$I\ge0$）．$I^*(\lambda)\defeq\sup_{u\in\R}(\lambda u-I(u))$ とおくと $\varphi(\beta)=\sup_{u\in\R}(s(u)-\beta u)=I^*(-\beta)$ である．Fenchel--Moreau の双対定理（\chref{ch:09} 定理~\ref{thm:09-fenchel-moreau} の $\R$ 上の固有下半連続関数の凸包絡版；定義~\ref{def:49-legendre-fenchel} により $(I^*)^*$ は $I$ 以下の最大の閉凸関数すなわち閉凸包絡 $I^{**}$ に一致する）より，$I^{**}(u)=\sup_{\lambda\in\R}(\lambda u-I^*(\lambda))=\sup_{\beta\in\R}(-\beta u-\varphi(\beta))$．$s^{**}=-I^{**}$ をとれば $s^{**}(u)=\inf_{\beta\in\R}(\beta u+\varphi(\beta))$ を得る．
+\item $s$ は偶関数で，$u\in[0,1]$ では $s(u)=-(u-\frac12)^2$，$u\in[-1,0]$ では $s(u)=-(u+\frac12)^2$，$s(\pm\frac12)=0$, $s(0)=-\frac14$ である．したがって凹包 $s^{**}(u)$ は $|u|\le\frac12$ で $0$，$\frac12<|u|\le1$ で $s(u)=-(|u|-\frac12)^2$，$|u|>1$ で $-\infty$ となり，$(-\frac12,\frac12)$ 上で $s(u)<0=s^{**}(u)$ である．
+
+$s$ の偶性より $\varphi(\beta)=\varphi(-\beta)$ であり，$\beta\ge0$ では：
+\begin{itemize}
+\item $u\in[0,1]$ 上の最大値は $-(u-\frac12)^2-\beta u\le0$（$u=\frac12$ のとき $-\frac\beta2\le0$），
+\item $u\in[-1,0]$ 上では $-(u+\frac12)^2-\beta u=-\bigl(u+\frac{1+\beta}{2}\bigr)^2+\frac{\beta}{2}+\frac{\beta^2}{4}$ なので，$0\le\beta\le1$ のとき $u=-\frac{1+\beta}{2}\in[-1,-\frac12]$ で最大値 $\frac{\beta}{2}+\frac{\beta^2}{4}$，$\beta>1$ のとき端点 $u=-1$ で最大値 $\beta-\frac14$ をとる．
+\end{itemize}
+以上と偶性から
+\[
+\varphi(\beta)=\begin{cases}\dfrac{|\beta|}{2}+\dfrac{\beta^2}{4}&(|\beta|\le1),\\[6pt]|\beta|-\dfrac14&(|\beta|>1).\end{cases}
+\]
+$\varphi'(0^+)=\frac12\ne-\frac12=\varphi'(0^-)$ より $\varphi$ は $\beta=0$ で微分不可能である．$I_\beta(u)=0$ の零点は：$\beta=0$ で $\{\pm\frac12\}$（2 点，同等性不成立），$0<\beta\le1$ で $\{-\frac{1+\beta}{2}\}$，$1<\beta$ で $\{-1\}$，$-1\le\beta<0$ で $\{\frac{1-\beta}{2}\}$，$-\beta>1$ で $\{1\}$ となる．したがって $(-\frac12,\frac12)$ の点はどの $\beta\in\R$ についても $I_\beta$ の零点にならず（定理~\ref{thm:49-equivalence}(1)），正準集団と非同等である．
+\end{enumerate}
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T03}（主）：統計力学への大偏差アプローチ（大偏差原理の概観，Sanov の定理，アンサンブルの非同等性；\RLabel{引用}）．

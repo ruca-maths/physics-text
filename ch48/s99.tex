@@ -32,6 +32,50 @@ Birkhoff の定理は，時間平均が\emph{存在する}ことを一般に保�
 $A_n\defeq\{x\in A\st n_A(x)=n\}$（$n\ge1$）とすると，集合 $T^kA_n$（$n\ge1$, $0\le k<n$）は互いに交わらない（同じ点が二通りに表されると，回帰時刻の最小性に反する）．$B\defeq\bigcup_{k\ge0}T^kA$ とおくと，$B$ の任意の元 $y$ に対して $r\defeq\min\{j\ge0\st T^{-j}y\in A\}$ とおけば $x\defeq T^{-r}y\in A$ であり，回帰時刻 $n_A(x)$ が有限ならば $r<n_A(x)$ となるから $y\in T^rA_{n_A(x)}$ である．Poincaré の回帰定理（定理~\ref{thm:48-poincare}）より $n_A(x)<\infty$ が $\mu$-a.e.\ $x\in A$ で成り立つため，$\bigcup_{n\ge1,\,0\le k<n}T^kA_n$ は $B$ と零集合を除いて一致する．また $T^{-1}B=T^{-1}A\cup B\supset B$ かつ $\mu(T^{-1}B)=\mu(B)$ より $\mu(T^{-1}B\triangle B)=0$（したがって命題~\ref{prop:48-ergodic-char} の証明と同様に不変集合 $\bigcup_{k\in\Z}T^kA$ と零集合を除いて一致する）なので，エルゴード性と $\mu(A)>0$ から $\mu(B)=1$．よって $1=\sum_{n\ge1}\sum_{k=0}^{n-1}\mu(T^kA_n)=\sum_{n\ge1}n\mu(A_n)=\int_An_A\,\dd\mu$．
 \end{solution}
 
+\begin{exercise}\label{ex:48-end-arnold-cat}
+$2$ 次元トーラス $\mathbb T^2\defeq\R^2/\Z^2$（Lebesgue 確率測度 $\mu$）上の Arnold の猫写像 $Tx\defeq Ax\bmod 1$，$A\defeq\begin{pmatrix}2&1\\1&1\end{pmatrix}$ を考える．
+\begin{enumerate}
+\item $T$ は可逆な測度保存変換であることを確認し，Fourier 基底 $e_k(x)\defeq e^{2\pi\ii k\cdot x}$（$k\in\Z^2$）に対する Koopman 作用素の作用 $U_T e_k=e_{A^\top k}$ を計算せよ．
+\item $A$ の固有値 $\lambda_\pm=\frac{3\pm\sqrt 5}{2}$ が無理数であることを用いて，任意の $k\in\Z^2\setminus\{0\}$ に対し $\|A^n k\|\to\infty$（$n\to\infty$）となることを示し，定理~\ref{thm:48-rotation-doubling} と同様に $T$ が混合的（定義~\ref{def:48-mixing}），したがってエルゴード的であることを証明せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $\det A=1$ かつ $A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\in\mathrm{SL}(2,\Z)$ なので，$T$ は $\mathbb T^2$ 上の両可測な全単射であり，変数変換の Jacobian が $|\det A|=1$ であることから Lebesgue 測度 $\mu$ を保つ．任意の $k\in\Z^2$ に対し $(U_T e_k)(x)=e^{2\pi\ii k\cdot(Ax)}=e^{2\pi\ii (A^\top k)\cdot x}=e_{A^\top k}(x)=e_{Ak}(x)$（$A^\top=A$）である．
+\item $A$ の固有多項式は $\lambda^2-3\lambda+1=0$ で，固有値 $\lambda_\pm=\frac{3\pm\sqrt 5}{2}$ は無理数かつ $\lambda_+>1>\lambda_->0$ を満たす．$A$ は実対称行列ゆえ直交対角化され，$k\in\Z^2\setminus\{0\}$ を対応する単位固有ベクトル $v_\pm$ で $k=c_+v_++c_-v_-$ と展開できる．もし $c_+=0$ ならば $Ak=\lambda_- k$ となるが，左辺は整数ベクトルである一方，$k\ne0$ かつ $\lambda_-\notin\mathbb Q$ より右辺の少なくとも一成分は無理数となって矛盾する．よって $c_+\ne0$ であり，$\|A^n k\|^2=c_+^2\lambda_+^{2n}+c_-^2\lambda_-^{2n}\to\infty$（$n\to\infty$）である．したがって任意の $k\in\Z^2\setminus\{0\}$ と $\ell\in\Z^2$ に対し，$\langle U_T^n e_k,e_\ell\rangle=\delta_{A^n k,\ell}$ は十分大きいすべての $n$ で $0$ となる（$k=0$ では $\delta_{0,\ell}=\langle e_0,1\rangle\langle 1,e_\ell\rangle$）．$L^2(\mathbb T^2,\mu)$ における三角多項式の稠密性と $\|U_T^n\|=1$ から，すべての $f,g\in L^2(\mu)$ で $\langle U_T^n f,g\rangle\to\langle f,1\rangle\langle 1,g\rangle$ となり，$T$ は混合的（よってエルゴード的）である．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:48-end-counter-infinite-ergodic}
+以下の 2 つの反例により，定理~\ref{thm:48-birkhoff} および演習~\ref{ex:48-end-kac} の仮定が本質的であることを示せ．
+\begin{enumerate}
+\item \emph{有限測度の仮定を落とす反例.} 無限測度空間 $(\R,\mathrm{Leb})$ 上の平行移動 $Tx=x+1$ と可積分関数 $f=\mathbf 1_{[0,1]}\in L^1(\R)$ について，時間平均 $A_n f(x)=\frac1n\sum_{k=0}^{n-1}f(T^k x)$ はすべての $x\in\R$ で $0$ に各点収束するが，$L^1(\R)$ では $0$ に収束せず $\int_\R\bar f\,\dd x\ne\int_\R f\,\dd x$ となる（注意~\ref{rem:48-counter}(1) と並び，Birkhoff の定理における $L^1$ 収束・積分保存も $\mu(X)<\infty$ に依存する）．
+\item \emph{エルゴード性の仮定を落とす反例.} 確率空間 $([0,1),\mathrm{Leb})$ 上の回転 $Tx=x+\frac12\pmod 1$ と $A=[0,\frac14)$ について，最初の回帰時刻の積分 $\int_A n_A\,\dd\mu$ を計算し，演習~\ref{ex:48-end-kac}（Kac の補題）の $\int_A n_A\,\dd\mu=1$ が成り立たない理由を不変集合 $\bigcup_{k\ge0}T^k A$ の測度から説明せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item 任意の $x\in\R$ に対し，$x+k\in[0,1]$ を満たす整数 $k\ge0$ は高々 $2$ 個しか存在しないため，$0\le A_n f(x)\le\frac2n\to0$（$n\to\infty$）がすべての $x\in\R$ で成り立つ．ゆえに各点極限は $\bar f\equiv0$ である．一方，$A_n f\ge0$ と平行移動不変性から $\|A_n f-0\|_{L^1(\R)}=\frac1n\sum_{k=0}^{n-1}\int_\R\mathbf 1_{[0,1]}(x+k)\,\dd x=1\not\to0$ であり，$\int_\R\bar f\,\dd x=0\ne1=\int_\R f\,\dd x$ となる．
+\item すべての $x\in A=[0,\frac14)$ で $Tx=x+\frac12\notin A$ かつ $T^2x=x\in A$ なので $n_A(x)=2$．よって $\int_A n_A\,\dd\mu=2\cdot\frac14=\frac12<1$ である．演習~\ref{ex:48-end-kac} の証明をたどると $\int_A n_A\,\dd\mu=\mu\bigl(\bigcup_{k\ge0}T^k A\bigr)$ が成り立つが，ここでは $T$ がエルゴード的でない（定理~\ref{thm:48-rotation-doubling}(1)）ため $B=\bigcup_{k\ge0}T^k A=[0,\frac14)\cup[\frac12,\frac34)$ が $\mu(B)=\frac12<1$ の非自明な不変集合となり，Kac の補題の等式が $\frac12$ にとどまる．
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:48-end-ergodic-spectrum}
+エルゴード的な確率測度保存系 $(X,\mathcal F,\mu,T)$ とその Koopman 作用素 $U_T$（定義~\ref{def:48-koopman}）について，命題~\ref{prop:48-ergodic-char} を拡張して次を示せ．
+\begin{enumerate}
+\item $U_T$ の任意の固有値 $\lambda\in\C$ は $|\lambda|=1$ を満たし，対応する固有関数 $f\in L^2(\mu)\setminus\{0\}$ は $\mu$-a.e.\ で $|f|=c$（定数 $c>0$）を満たす．さらに各固有空間 $\ker(U_T-\lambda I)$ は $1$ 次元である．
+\item $U_T$ の固有値全体の集合は単位円周 $S^1=\{z\in\C\st |z|=1\}$ の部分群をなす．
+\item $T$ が混合的（定義~\ref{def:48-mixing}）ならば，$U_T$ は $1$ 以外の固有値をもたない．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+\item $U_T f=\lambda f$（$f\ne0$）とすると，$U_T$ の等長性より $\|f\|_2=\|U_T f\|_2=|\lambda|\|f\|_2$ ゆえ $|\lambda|=1$ である．したがって $|f|\circ T=|U_T f|=|f|$ が $\mu$-a.e.\ で成り立ち，$|f|\in L^2(\mu)$ とエルゴード性（命題~\ref{prop:48-ergodic-char}(2)）からある定数 $c\ge0$ について $|f|=c$ a.e.\ である．$f\ne0$ より $c>0$．同じ固有値 $\lambda$ の別の固有関数 $g\in L^2(\mu)$ をとると，$|f|=c>0$ a.e.\ より $g/f\in L^2(\mu)$ であり，$(g/f)\circ T=(\lambda g)/(\lambda f)=g/f$ a.e.\ となるので，再び命題~\ref{prop:48-ergodic-char}(2) から $g/f=\alpha$ a.e.（$\alpha\in\C$ 定数），すなわち $g=\alpha f$ である．よって $\dim\ker(U_T-\lambda I)=1$．
+\item $1$ は定数関数に対する固有値である．$\lambda,\nu$ が固有値で対応する非零固有関数を $f,g$ とすると，(1) より $f,g\in L^\infty(\mu)$ かつ $|f|=c_1>0$, $|g|=c_2>0$ a.e.\ なので $f\bar g\in L^2(\mu)$ は零でなく，$U_T(f\bar g)=(f\circ T)\overline{(g\circ T)}=\lambda\bar\nu\,f\bar g=\lambda\nu^{-1}(f\bar g)$（$|\nu|=1$ より $\bar\nu=\nu^{-1}$）．よって $\lambda\nu^{-1}$ も固有値であり，固有値全体は $S^1$ の部分群をなす．
+\item $T$ が混合的かつ $U_T f=\lambda f$（$f\ne0$）とすると，定義~\ref{def:48-mixing} から $\langle U_T^n f,f\rangle\to\langle f,1\rangle\langle 1,f\rangle$（$n\to\infty$）と収束する．一方 $\langle U_T^n f,f\rangle$ は内積の線型・反線型性の規約に応じ $\lambda^n\|f\|_2^2$ または $\bar\lambda^n\|f\|_2^2$ に等しく，$\|f\|_2^2>0$ かつ $|\lambda|=1$ のもとで $n\to\infty$ で収束するのは $\lambda=1$ のときに限る．
+\end{enumerate}
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T14}（主）：測度保存系，エルゴード定理，混合，弱混合のスペクトル的特徴づけ，Kolmogorov--Sinai の生成定理，Ornstein の定理，Markus--Meyer，Sinai・Simányi の結果（\RLabel{引用}）．
