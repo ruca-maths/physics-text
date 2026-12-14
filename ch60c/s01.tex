@@ -1,0 +1,67 @@
+\section{周期ポテンシャルと Bloch--Floquet 理論}\label{sec:60c-1}
+
+本節では単位系として $\hbar=1$, $2m=1$（あるいは運動エネルギー作用素 $-\Delta$）を採用し，結晶格子のもつ離散並進対称性を直積分分解として定式化する（\RLabel{引用}\cite{B01} 第 IV 巻 \S XIII.16, \cite{Q01}）．
+
+\begin{definition}[Bravais 格子と Brillouin ゾーン]\label{def:60c-lattice-bz}
+\index{Bravaisこうし@Bravais 格子}\index{Brillouinぞーん@Brillouin ゾーン}%
+$\boldsymbol a_1,\dots,\boldsymbol a_d\in\R^d$ を $\R^d$ の基底とするとき，$\Gamma\defeq\bigoplus_{j=1}^d\Z\boldsymbol a_j$ を \textbf{Bravais 格子}，商トーラス $\Omega\defeq\R^d/\Gamma$（および基本領域 $W\defeq\{\sum_{j=1}^d t_j\boldsymbol a_j\st t_j\in[0,1)\}$，体積 $\abs{\Omega}=\abs{\det(\boldsymbol a_1,\dots,\boldsymbol a_d)}$）を\textbf{基本胞}という．双対格子
+\[
+\Gamma^*\defeq\{\boldsymbol G\in\R^d\st \boldsymbol G\cdot\boldsymbol\gamma\in2\pi\Z\ (\forall\boldsymbol\gamma\in\Gamma)\}=\bigoplus_{j=1}^d\Z\boldsymbol b_j\qquad(\boldsymbol a_i\cdot\boldsymbol b_j=2\pi\delta_{ij})
+\]
+による商トーラス $\mathbb T^d_*\defeq\R^d/\Gamma^*$（体積 $\abs{\mathbb T^d_*}=(2\pi)^d/\abs{\Omega}$）を \textbf{Brillouin ゾーン}という．
+\end{definition}
+
+\begin{theorem}[Bloch--Floquet 変換のユニタリ性と直積分分解]\label{thm:60c-bloch-floquet}
+\index{Bloch-Floquetへんかん@Bloch--Floquet 変換}%
+$\mathbb T^d_*$ に正規化測度 $\dd\nu(k)\defeq\frac{\dd k}{\abs{\mathbb T^d_*}}$ を入れ，直積分空間 $\Hil_{\mathrm{BF}}\defeq L^2\bigl(\mathbb T^d_*,\dd\nu;L^2(\Omega)\bigr)$ を考える．Schwartz 空間 $\Sch(\R^d)$ 上で
+\[
+(U_{\mathrm{BF}}\psi)(k,x)\defeq\sum_{\boldsymbol\gamma\in\Gamma}e^{-\ii k\cdot(x+\boldsymbol\gamma)}\psi(x+\boldsymbol\gamma)\qquad(k\in\mathbb T^d_*,\ x\in\Omega)
+\]
+と定めると（右辺は $\Gamma$-周期関数として $L^2(\Omega)$ の元を定める），次が成り立つ：
+\begin{enumerate}
+\item $U_{\mathrm{BF}}$ は $L^2(\R^d)$ から $\Hil_{\mathrm{BF}}$ へのユニタリ同型に一意に延長され，逆写像は $(U_{\mathrm{BF}}^{-1}f)(x)=\int_{\mathbb T^d_*}e^{\ii k\cdot x}f(k,x)\,\dd\nu(k)$ で与えられる．
+\item 実数値有界周期ポテンシャル $V\in L^\infty(\R^d)$（$V(x+\boldsymbol\gamma)=V(x)$ a.e.，$\forall\boldsymbol\gamma\in\Gamma$）をもつ自己共役 Schr\"odinger 作用素 $H=-\Delta+V$（$\Dom(H)=H^2(\R^d)$）に対し，各 $k\in\mathbb T^d_*$ 上の自己共役作用素 $H(k)\defeq(-\ii\nabla_x+k)^2+V(x)$（$L^2(\Omega)$ 上，$\Dom(H(k))=H^2(\Omega)$ 周期境界条件）を用いると，直積分分解
+\[
+U_{\mathrm{BF}}H U_{\mathrm{BF}}^*=\int_{\mathbb T^d_*}^\oplus H(k)\,\dd\nu(k)
+\]
+すなわち $\psi\in H^2(\R^d)\iff U_{\mathrm{BF}}\psi(k,\cdot)\in H^2(\Omega)$ a.e. $k$ かつ $\int_{\mathbb T^d_*}\norm{H(k)(U_{\mathrm{BF}}\psi)(k)}^2_{L^2(\Omega)}\dd\nu(k)<\infty$ で $(U_{\mathrm{BF}}H\psi)(k,\cdot)=H(k)(U_{\mathrm{BF}}\psi)(k,\cdot)$ が成り立つ．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $\psi\in\Sch(\R^d)$ に対し和は絶対一様収束し，$(U_{\mathrm{BF}}\psi)(k,x+\boldsymbol\gamma')=\sum_{\boldsymbol\gamma}e^{-\ii k\cdot(x+\boldsymbol\gamma'+\boldsymbol\gamma)}\psi(x+\boldsymbol\gamma'+\boldsymbol\gamma)=(U_{\mathrm{BF}}\psi)(k,x)$ ゆえ $x\in\Omega$ で周期的である．逆変換候補 $\tilde Uf(x)\defeq\int_{\mathbb T^d_*}e^{\ii k\cdot x}f(k,x)\,\dd\nu(k)$ に $f=U_{\mathrm{BF}}\psi$ を代入すると，
+\[
+\int_{\mathbb T^d_*}e^{\ii k\cdot x}\sum_{\boldsymbol\gamma\in\Gamma}e^{-\ii k\cdot(x+\boldsymbol\gamma)}\psi(x+\boldsymbol\gamma)\,\dd\nu(k)
+=\sum_{\boldsymbol\gamma\in\Gamma}\psi(x+\boldsymbol\gamma)\int_{\mathbb T^d_*}e^{-\ii k\cdot\boldsymbol\gamma}\,\dd\nu(k)=\psi(x)
+\]
+となる（指標の直交関係 $\int_{\mathbb T^d_*}e^{-\ii k\cdot\boldsymbol\gamma}\dd\nu(k)=\delta_{\boldsymbol\gamma,0}$ による；$\boldsymbol\gamma=\sum n_j\boldsymbol a_j$, $k=\sum \frac{\theta_j}{2\pi}\boldsymbol b_j$, $\theta_j\in[0,2\pi)$ と変数変換すれば明らか）．同様に $L^2(\R^d)$ 内積を基本胞に畳み込むと，
+\begin{align*}
+\int_{\mathbb T^d_*}\norm{(U_{\mathrm{BF}}\psi)(k)}_{L^2(\Omega)}^2\,\dd\nu(k)
+&=\int_\Omega\dd x\sum_{\boldsymbol\gamma,\boldsymbol\gamma'\in\Gamma}\overline{\psi(x+\boldsymbol\gamma)}\psi(x+\boldsymbol\gamma')\int_{\mathbb T^d_*}e^{\ii k\cdot(\boldsymbol\gamma-\boldsymbol\gamma')}\,\dd\nu(k)\\
+&=\int_\Omega\sum_{\boldsymbol\gamma\in\Gamma}\abs{\psi(x+\boldsymbol\gamma)}^2\,\dd x=\norm{\psi}_{L^2(\R^d)}^2
+\end{align*}
+を得るため $U_{\mathrm{BF}}$ は等長である．さらに $e^{\ii(\boldsymbol G-k)\cdot x}$（$\boldsymbol G\in\Gamma^*$）に滑らかな周期関数を掛けた関数族の積分像を調べれば $\tilde U U_{\mathrm{BF}}=\mathbf 1$ かつ $U_{\mathrm{BF}}\tilde U=\mathbf 1$（Fourier 展開 $\int_\Omega e^{-\ii\boldsymbol G\cdot x}e^{\ii k\cdot x}\cdots$ と Parseval 等式；\chref{ch:13} 定理~\ref{thm:13-fourier-series}）となるため $U_{\mathrm{BF}}$ は全射ユニタリである．
+
+(2) $\psi\in\Sch(\R^d)$ に対し，$e^{-\ii k\cdot x}(-\Delta_x)\bigl(e^{\ii k\cdot x}u(x)\bigr)=(-\ii\nabla_x+k)^2 u(x)$ と項別微分および $V(x+\boldsymbol\gamma)=V(x)$ より $(U_{\mathrm{BF}}H\psi)(k,x)=H(k)(U_{\mathrm{BF}}\psi)(k,x)$ を得る．さらにユニタリ変換後の作用素ノルム評価 $\int_{\mathbb T^d_*}\norm{(-\ii\nabla+k)^2(U_{\mathrm{BF}}\psi)(k)}_{L^2(\Omega)}^2\dd\nu(k)=\norm{-\Delta\psi}_{L^2(\R^d)}^2$ と $\Sch(\R^d)$ の $H^2(\R^d)$ における稠密性・各 $H(k)$ の Kato--Rellich による閉性（$V\in L^\infty$ は有界摂動）から，$\Dom(H)$ 全体で直積分分解が従う．
+\end{proof}
+
+\begin{theorem}[バンド構造とスペクトルギャップ]\label{thm:60c-band-spectrum}
+\index{えねるぎーばんど@エネルギーバンド}%
+定理~\ref{thm:60c-bloch-floquet}(2) の設定のもとで次が成り立つ：
+\begin{enumerate}
+\item すべての $k\in\mathbb T^d_*$ について $H(k)$ はコンパクトレゾルベントをもち，重複度を込めて非減少に並べた固有値列 $E_1(k)\le E_2(k)\le\cdots\to+\infty$ が存在する．
+\item 各バンド関数 $k\mapsto E_n(k)$ は $\mathbb T^d_*$ 上連続であり（交差のない点では実解析的），全作用素 $H$ のスペクトルは連結な閉区間（\textbf{エネルギーバンド}）$B_n\defeq E_n(\mathbb T^d_*)$ の和集合で与えられる：
+\[
+\sigma(H)=\bigcup_{n=1}^\infty E_n(\mathbb T^d_*).
+\]
+したがって $\sigma(H)$ は一般にバンド間に禁止帯（\textbf{スペクトルギャップ}）を許す純粋な帯構造をもつ（特に $d=1$ ではギャップの形成が摂動で容易に起こる）．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 各 $k\in\R^d$ について $H_0(k)\defeq(-\ii\nabla+k)^2+\mathbf 1$ の定義域は $H^2(\Omega)\subset H^1(\Omega)$ であり，$(H_0(k))^{-1}\colon L^2(\Omega)\to H^2(\Omega)\hookrightarrow H^1(\Omega)\hookrightarrow L^2(\Omega)$ はコンパクトトーラス $\Omega$ 上の Rellich のコンパクト埋め込み定理（\chref{ch:14} 定理~\ref{thm:13-rellich} の領域 $\Omega$ 版，または $k$ を固定した Fourier 級数基底 $\{(2\pi|\Omega|)^{-1/2}e^{\ii\boldsymbol G\cdot x}\}_{\boldsymbol G\in\Gamma^*}$ での固有値 $(|\boldsymbol G+k|^2+1)^{-1}\to0$ as $|\boldsymbol G|\to\infty$ による直接的コンパクト性）からコンパクトである．$V\in L^\infty(\Omega)$ は有界ゆえ第 2 レゾルベント方程式から $(H(k)-z)^{-1}$ もコンパクト（$z\in\rho(H(k))$），したがってスペクトルは無限大のみを集積点とする離散固有値からなる．
+
+(2) $k\mapsto H(k)-H(k_0)=2(k-k_0)\cdot(-\ii\nabla+k_0)+|k-k_0|^2$ は $H(k_0)$-相対有界であり（$(\mathbf 1+|\nabla|^2)$ の不等式から係数 $O(|k-k_0|)$），\chref{ch:60b} 定理~\ref{thm:60b-kato-rellich-analytic} と同様のレゾルベント連続性および min--max 原理（\chref{ch:59} 定理~\ref{thm:59-minmax}）により，$\abs{E_n(k)-E_n(k')}\le C_n\abs{k-k'}$ が成り立ち各 $E_n$ は連続（非縮退点では解析的）である．$\mathbb T^d_*$ はコンパクト連結なので $B_n=E_n(\mathbb T^d_*)$ は有界閉区間である．直積分の一般的スペクトル性質「$\lambda\in\sigma(\int^\oplus H(k)\dd\nu(k))\iff \forall\varepsilon>0,\ \nu(\{k\st\sigma(H(k))\cap(\lambda-\varepsilon,\lambda+\varepsilon)\ne\emptyset\})>0$」と $E_n(k)$ の連続性から（$E_n(k_0)=\lambda$ なら近傍で $(\lambda-\varepsilon,\lambda+\varepsilon)$ に入る），$\sigma(H)=\bigcup_{n=1}^\infty E_n(\mathbb T^d_*)$ が直ちに従う（\RLabel{引用}\cite{B01} 第 IV 巻 \S XIII.16）．
+\end{proof}
+
+\begin{example}[弱周期ポテンシャルと Brillouin ゾーン境界のギャップ形成]\label{ex:60c-nearly-free}
+$d=1$，$\Gamma=a\Z$（$\Omega=\R/a\Z$，双対格子 $\Gamma^*=\frac{2\pi}{a}\Z$，$\mathbb T^1_*=[-\frac{\pi}{a},\frac{\pi}{a})$）において $H_\lambda=-\frac{\dd^2}{\dd x^2}+2\lambda\cos\bigl(\frac{2\pi x}{a}\bigr)$（$\lambda\in\R\setminus\{0\}$）を考える．無摂動 $\lambda=0$ の領域境界 $k=\frac{\pi}{a}$ では，平面波 $\phi_+(x)=\frac{1}{\sqrt a}$ と $\phi_-(x)=\frac{1}{\sqrt a}e^{-\ii\frac{2\pi}{a}x}$ がともに固有値 $E^{(0)}=(\frac{\pi}{a})^2$ をもつ 2 重縮退固有空間を張る．$\lambda\ne 0$ に対し $V(x)=\lambda(e^{\ii\frac{2\pi}{a}x}+e^{-\ii\frac{2\pi}{a}x})$ は対角成分 $0$，非対角成分 $\braket{\phi_+}{V\phi_-}=\lambda$ となるため，縮退摂動論（\chref{ch:60b} 命題~\ref{prop:60b-rs-series}(3)）により 1 次で固有値が $E_\pm(\frac{\pi}{a};\lambda)=(\frac{\pi}{a})^2\pm\abs{\lambda}+O(\lambda^2)$ に分裂し，大きさ $\Delta E=2\abs{\lambda}+O(\lambda^2)$ のスペクトルギャップが開く．このとき占有バンド数が 1（基本胞あたり電子 1 個など）か 2 かによって，理論はギャップレスな\textbf{金属}またはギャップをもつ\textbf{バンド絶縁体}を記述する．
+\end{example}

@@ -1,0 +1,75 @@
+\section{時間依存摂動論と Fermi の黄金律}\label{sec:60b-2}
+
+時間依存する外場のもとではエネルギー固有状態間の遷移が生じる．ここでは無摂動系（固有状態 $\ket{\phi_i}$ から連続スペクトル $\sigma_{\mathrm{ac}}(H_0)$ への結合）における時間依存摂動論を Dyson 級数として厳密化し，Fermi の黄金律を導く（\RLabel{引用}\cite{Q01}, \cite{Q23}）．
+
+\begin{proposition}[相互作用描像と Dyson 級数]\label{prop:60b-dyson}
+\index{Dysonきゅうすう@Dyson 級数}\index{そうごさようびょうぞう@相互作用描像}%
+$H_0$ を $\Hil$ 上の自己共役作用素，$V(t)$（$t\in\R$）を有界自己共役作用素の強連続族（$t\mapsto V(t)\psi$ が各 $\psi\in\Hil$ で連続，局所一様に $\sup_{t\in[a,b]}\norm{V(t)}<\infty$）とする．$H(t)\defeq H_0+\lambda V(t)$（$\lambda\in\R$）による時間発展 $U(t,t_0)$（$\ii\hbar\partial_t U(t,t_0)\psi=H(t)U(t,t_0)\psi$，$\psi\in\Dom(H_0)$，$U(t_0,t_0)=\mathbf 1$）について，相互作用描像\index{そうごさようびょうぞう@相互作用描像}の作用素
+\[
+U_I(t,t_0)\defeq e^{\ii H_0 t/\hbar}U(t,t_0)e^{-\ii H_0 t_0/\hbar},\qquad V_I(s)\defeq e^{\ii H_0 s/\hbar}V(s)e^{-\ii H_0 s/\hbar}
+\]
+を考える．このとき次が成り立つ：
+\begin{enumerate}
+\item $U_I(t,t_0)$ は強連続かつユニタリな 2 径数発展族であり，強い意味の Volterra 積分方程式
+\[
+U_I(t,t_0)=\mathbf 1-\frac{\ii\lambda}{\hbar}\int_{t_0}^t V_I(s)U_I(s,t_0)\,\dd s
+\]
+の唯一解である．
+\item 逐次代入により得られる \textbf{Dyson 級数}
+\[
+U_I(t,t_0)=\mathbf 1+\sum_{n=1}^\infty\Bigl(-\frac{\ii\lambda}{\hbar}\Bigr)^n\int_{t_0}^t\dd s_1\int_{t_0}^{s_1}\dd s_2\cdots\int_{t_0}^{s_{n-1}}\dd s_n\,V_I(s_1)V_I(s_2)\cdots V_I(s_n)
+\]
+は各有限区間 $t,t_0\in[a,b]$ 上で作用素ノルム収束し，時間発展 $U(t,t_0)$ の存在と一意性を与える．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$s\mapsto V_I(s)\psi$ の強連続性は，$e^{\pm\ii H_0 s/\hbar}$ の強連続性（Stone の定理，\chref{ch:12} 定理~\ref{thm:12-stone}）と $V(s)$ の一様有界性および強連続性から直ちに従う（各成分を $\norm{e^{\ii H_0 s/\hbar}\varphi-\varphi}$ と $\norm{V(s)\varphi-V(s_0)\varphi}$ に分ける）．したがって有界区間 $[a,b]$ 上で $M\defeq\sup_{s\in[a,b]}\norm{V(s)}<\infty$ に対し，$n$ 次反復積分作用素 $W_n(t,t_0)$ は
+\[
+\norm{W_n(t,t_0)}\le\frac{1}{n!}\left(\frac{\abs{\lambda}M\abs{t-t_0}}{\hbar}\right)^n
+\]
+を満たし，Dyson 級数は作用素ノルムで絶対一様収束する．級数解 $U_I$ は強連続で Volterra 積分方程式を満たし，2 つの解の差 $D(t)=U_I^{(1)}(t,t_0)-U_I^{(2)}(t,t_0)$ は $\norm{D(t)}\le\frac{\abs{\lambda}M}{\hbar}\abs{\int_{t_0}^t\norm{D(s)}\,\dd s}$ ゆえ Gr\"onwall の不等式（または反復適用）から $D(t)\equiv 0$（一意性）．最後に $s\mapsto U_I(s,t_0)^*U_I(s,t_0)$ を強い意味で微分すると，$V_I(s)^*=V_I(s)$ より $\frac{\dd}{\dd s}\braket{U_I\psi}{U_I\varphi}=\frac{\ii\lambda}{\hbar}\braket{V_I U_I\psi}{U_I\varphi}-\frac{\ii\lambda}{\hbar}\braket{U_I\psi}{V_I U_I\varphi}=0$ となるため $U_I(t,t_0)$ は等長，さらに $U_I(t,t_0)U_I(t_0,t)=\mathbf 1$（微分方程式の初期値の一意性）より全射すなわちユニタリである．さらに $\psi\in\Dom(H_0)$ について $U(t,t_0)\psi=e^{-\ii H_0 t/\hbar}U_I(t,t_0)e^{\ii H_0 t_0/\hbar}\psi$ が元の時間依存 Schr\"odinger 方程式を満たすことも強微分により直ちに確かめられる（\RLabel{引用}\cite{B01} 第 II 巻 \S X.12）．
+\end{proof}
+
+\begin{theorem}[Fermi の黄金律]\label{thm:60b-fermi-golden-rule}
+\index{Fermiのおうごんりつ@Fermi の黄金律}%
+無摂動自己共役作用素 $H_0$ が孤立固有値 $E_i$ の固有状態 $\phi_i$（$\norm{\phi_i}=1$，$H_0\phi_i=E_i\phi_i$）および連続スペクトル $\sigma_{\mathrm{ac}}(H_0)$（スペクトル測度 $E_{H_0}$）をもつとし，単色調和摂動
+\[
+V(t)=W e^{-\ii\omega t}+W^* e^{\ii\omega t}\qquad(\omega>0,\ W\in\Bop(\Hil))
+\]
+を時刻 $t_0=0$ から印加する．有界閉区間 $I=[E_{\mathrm{min}},E_{\mathrm{max}}]\subset\R$ について，次を仮定する：
+\begin{enumerate}
+\item 共鳴エネルギー $E_*\defeq E_i+\hbar\omega$ は $I$ の内点であり，初期準位と放出側準位 $\{E_i,\ E_i-\hbar\omega\}$ は $I$ から距離 $\Delta_0>0$ だけ離れている．
+\item $W\phi_i$ に対応する $H_0$ のスペクトル測度 $\mu_{W\phi_i}(B)\defeq\norm{E_{H_0}(B)W\phi_i}^2$（\chref{ch:12} \S\ref{sec:12-6}--\ref{sec:12-7}）は $I$ の近傍で絶対連続であり，連続な状態密度関数 $\rho_i(E)\defeq\frac{\dd\mu_{W\phi_i}}{\dd E}(E)$ をもつ（たとえば有限階数近似ではなく連続体上のエネルギーごとの状態密度 $|\braket{E,\alpha}{W\phi_i}|^2\nu_\alpha(E)$ の和）．
+\end{enumerate}
+このとき，Dyson 級数の 1 次摂動状態 $\psi^{(1)}(t)\defeq -\frac{\ii\lambda}{\hbar}\int_0^t V_I(s)\phi_i\,\dd s$ がエネルギー区間 $I$ へ遷移する 1 次確率 $P_{i\to I}^{(1)}(t)\defeq\norm{E_{H_0}(I)\psi^{(1)}(t)}^2$ について，遷移確率率（単位時間あたりの遷移確率）は次で与えられる：
+\[
+\Gamma_{i\to I}\defeq\lim_{t\to\infty}\frac{P_{i\to I}^{(1)}(t)}{t}=\frac{2\pi\lambda^2}{\hbar}\rho_i(E_i+\hbar\omega).
+\]
+物理の慣用記法では終状態 $|f\rangle$ の連続状態密度を $\rho(E_f)$ と書いて $\Gamma_{i\to f}=\frac{2\pi}{\hbar}\abs{\braket{f}{\lambda W|i}}^2\rho(E_i+\hbar\omega)$（吸収過程；$\omega\mapsto-\omega$ と $W\leftrightarrow W^*$ で誘導放出過程）と表される．
+\end{theorem}
+\begin{proof}
+$H_0\phi_i=E_i\phi_i$ より $e^{-\ii H_0 s/\hbar}\phi_i=e^{-\ii E_i s/\hbar}\phi_i$ であり，スペクトル定理（\chref{ch:12} 定理~\ref{thm:12-spectral}, \ref{thm:12-functional-calculus}）により
+\[
+E_{H_0}(I)\psi^{(1)}(t)=-\frac{\ii\lambda}{\hbar}\int_I\biggl[\Bigl(\int_0^t e^{\ii(E-E_i-\hbar\omega)s/\hbar}\,\dd s\Bigr)\dd E_{H_0}(E)W\phi_i+\Bigl(\int_0^t e^{\ii(E-E_i+\hbar\omega)s/\hbar}\,\dd s\Bigr)\dd E_{H_0}(E)W^*\phi_i\biggr]
+\]
+と表される．各時間積分を実行すると $K_\mp(E,t)\defeq\int_0^t e^{\ii(E-E_i\mp\hbar\omega)s/\hbar}\,\dd s$ に対して
+\[
+\abs{K_-(E,t)}=\abs{\frac{e^{\ii(E-E_* )t/\hbar}-1}{\ii(E-E_*)/\hbar}}=\frac{2\hbar\abs{\sin\bigl((E-E_*)t/(2\hbar)\bigr)}}{\abs{E-E_*}},
+\]
+一方 $E\in I$ では仮定 (1) より $\abs{E-(E_i-\hbar\omega)}\ge\Delta_0>0$ なので $\abs{K_+(E,t)}\le\frac{2\hbar}{\Delta_0}$ が $t$ に関わらず一様に成り立つ．よって $g_+(t)\defeq-\frac{\ii\lambda}{\hbar}\int_I K_+(E,t)\,\dd E_{H_0}(E)W^*\phi_i$ とおくと $\norm{g_+(t)}\le\frac{2\abs{\lambda}}{\Delta_0}\norm{W^*\phi_i}$ と有界であり，三角不等式から $\frac{1}{t}\norm{E_{H_0}(I)\psi^{(1)}(t)}^2=\frac{1}{t}\norm{g_-(t)}^2+O(t^{-1/2})$（ただし $g_-(t)$ のノルム二乗が $O(t)$ であることは以下から従うので交差項は $O(t^{1/2}/t)=O(t^{-1/2})$）となる．
+
+主要項 $\frac{1}{t}\norm{g_-(t)}^2$ はスペクトル測度 $\mu_{W\phi_i}$ による積分で厳密に
+\[
+\frac{1}{t}\norm{g_-(t)}^2=\frac{\lambda^2}{\hbar^2}\int_I\frac{\abs{K_-(E,t)}^2}{t}\,\rho_i(E)\,\dd E
+=\lambda^2\int_I F_t(E-E_*)\,\rho_i(E)\,\dd E
+\]
+と書ける．ここで核 $F_t(x)\defeq\frac{4\sin^2\bigl(xt/(2\hbar)\bigr)}{t x^2}$（$x\ne 0$），$F_t(0)=t/\hbar^2$ は非負であり，$y\defeq xt/(2\hbar)$ と変数変換すると
+\[
+\int_{-\infty}^\infty F_t(x)\,\dd x=\int_{-\infty}^\infty\frac{4\sin^2 y}{t\cdot(4\hbar^2 y^2/t^2)}\cdot\frac{2\hbar}{t}\,\dd y=\frac{2}{\hbar}\int_{-\infty}^\infty\frac{\sin^2 y}{y^2}\,\dd y=\frac{2\pi}{\hbar}
+\]
+を満たす．任意の $\eta>0$ に対し $\abs{x}\ge\eta$ 上で $\int_{|x|\ge\eta}F_t(x)\,\dd x\le\frac{4}{t}\int_{|x|\ge\eta}\frac{\dd x}{x^2}=\frac{8}{t\eta}\to 0$（$t\to\infty$）となるため，$\{F_t\}$ は原点 $x=0$ に集中する近似単位元（Fej\'er 核の $\frac{2\pi}{\hbar}$ 倍）である．仮定 (1), (2) より $E_*$ は $I$ の内点かつ $\rho_i$ は $E_*$ で連続なので，任意の $\varepsilon>0$ に対し $\eta>0$ をとって $[E_*-\eta,E_*+\eta]\subset I$ かつ $\abs{\rho_i(E)-\rho_i(E_*)}<\varepsilon$（$|E-E_*|\le\eta$）とでき，上の評価から $t\to\infty$ で $\frac{1}{t}\norm{g_-(t)}^2\to\frac{2\pi\lambda^2}{\hbar}\rho_i(E_*)$ を得る．ゆえに $\Gamma_{i\to I}=\frac{2\pi\lambda^2}{\hbar}\rho_i(E_i+\hbar\omega)$ である．
+\end{proof}
+
+\begin{remark}[適用時間窓と共鳴崩壊]
+定理~\ref{thm:60b-fermi-golden-rule} の極限 $t\to\infty$ は 1 次摂動確率 $\Gamma_{i\to I}t$ が $1$ より十分小さいという摂動論的領域との両立のもとで，$\hbar/\Delta E_{\mathrm{band}}\ll t\ll \Gamma_{i\to I}^{-1}$ という中間時間領域における一定の遷移率を記述する．$\lambda$ を固定した真の長時間極限 $t\to\infty$ では初期状態 $\phi_i$ の振幅が指数減衰 $e^{-\Gamma t}$ し，連続スペクトルに埋め込まれた固有値 $E_i$ が複素エネルギー面の第 2 葉の共鳴極へ移動する（Fermi 黄金律は厳密な指数減衰の漸近領域 $\lambda^2 t=\text{一定}$ における減衰率を与える；\RLabel{引用}\cite{Q01}）．
+\end{remark}

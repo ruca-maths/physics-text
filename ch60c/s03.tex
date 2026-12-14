@@ -1,0 +1,76 @@
+\section{量子 Hall 効果・TKNN 公式とバルク・エッジ対応}\label{sec:60c-3}
+
+一様磁場（あるいは周期ポテンシャルと格子磁束）をもつ 2 次元バンド絶縁体では，Brillouin ゾーン $\mathbb T^2_*$ 上の占有固有状態が張る複素ベクトル束が非自明なトポロジカル不変量（第 1 Chern 数，\chref{ch:28}）をもち，これが Hall 伝導度の精密な量子化（Thouless--Kohmoto--Nightingale--den Nijs 1982；\textbf{TKNN 公式}\index{TKNNこうしき@TKNN 公式}）と試料境界に現れる一方向伝導状態（\textbf{バルク・エッジ対応}）を支配する．
+
+\begin{theorem}[TKNN 定理：Chern 絶縁体の Hall 伝導度量子化]\label{thm:60c-tknn}
+\index{りょうしHallこうか@量子 Hall 効果}\index{TKNNこうしき@TKNN 公式}\index{だいいちちゃーんすう@第 1 Chern 数}%
+2 次元の Bravais 格子（有理磁束の磁気格子を含む）に対する 2 次元磁気 Brillouin ゾーン $\mathbb T^2_*$ 上の Bloch Hamiltonian 族 $k=(k_x,k_y)\mapsto H(k)$ が滑らかに変化し（固有値 $E_1(k)\le E_2(k)\le\cdots$），あるバンド番号 $N\ge 1$ に対して一様なバンドギャップ条件
+\[
+\inf_{k\in\mathbb T^2_*}\bigl(E_{N+1}(k)-E_N(k)\bigr)\ge g>0
+\]
+が成り立つとする（Fermi エネルギー $E_F$ がこのギャップ内にあり，占有バンド $1,\dots,N$ へのスペクトル射影を $P(k)\defeq\sum_{n=1}^N\ket{u_n(k)}\bra{u_n(k)}$ とおく；$P(k)$ は $\mathbb T^2_*$ 上の階数 $N$ の滑らかな複素ベクトル束 $\mathcal E_{\mathrm{occ}}\to\mathbb T^2_*$ を定める）．このとき，微弱な定常一様電場 $\boldsymbol{\mathcal E}=\mathcal E_x\boldsymbol e_x$ に対する線形応答電流密度 $J_y=\sigma_{xy}\mathcal E_x$（電荷 $q=-e$）を与える Hall 伝導度は
+\[
+\sigma_{xy}=\frac{e^2}{\hbar}\int_{\mathbb T^2_*}\frac{\dd^2 k}{(2\pi)^2}\,\ii\Tr\bigl(P(k)[\partial_{k_x}P(k),\partial_{k_y}P(k)]\bigr)=\frac{e^2}{h}\,c_1(\mathcal E_{\mathrm{occ}})\in\frac{e^2}{h}\Z
+\]
+と表される（ここで $c_1(\mathcal E_{\mathrm{occ}})\defeq\int_{\mathbb T^2_*}c_1(\nabla)\in\Z$ は \chref{ch:28} 定理~\ref{thm:28-c1-de-rham}・系~\ref{cor:28-integrality} による整数値の第 1 Chern 数である）．特にギャップを閉じない任意の連続変形に対し $\sigma_{xy}$ は $\frac{e^2}{h}$ の整数倍のまま厳密に不変である．
+\end{theorem}
+\begin{proof}
+\emph{段階 1：断熱摂動による線形応答電流の導出.} 一様電場 $\boldsymbol{\mathcal E}=\mathcal E_x\boldsymbol e_x$ を時間依存ベクトルポテンシャル $\boldsymbol A_{\mathrm{ext}}(t)=-\mathcal E_x t\,\boldsymbol e_x$ で導入すると，最小結合により各結晶波数 $k$ は時間 $t$ とともに $k(t)=k_0-\frac{e\mathcal E_x}{\hbar}t\,\boldsymbol e_x$（すなわち $\dot k_x=-\frac{e\mathcal E_x}{\hbar}$）と断熱的に掃引される．電荷 $q=-e$ の粒子の速度演算子は $v_\mu(k)=\frac{1}{\hbar}\partial_{k_\mu}H(k)$ ゆえ電流密度演算子は $j_y(k)=-\frac{e}{\hbar}\partial_{k_y}H(k)$ である（実際 $H(k)=e^{-\ii k\cdot x}H e^{\ii k\cdot x}$ より $\frac{\partial H(k)}{\partial k_y}=-\ii e^{-\ii k\cdot x}[x_y,H]e^{\ii k\cdot x}=\hbar v_y(k)$）．
+
+各占有バンド状態 $\ket{u_n(k(t))}$（簡潔のため一旦非縮退と仮定するが，最終表式が $P(k)$ のみに依存するため縮退点を含む一般的占有束射影 $P(k)$ にもそのまま成り立つ）が満たす時間依存 Schr\"odinger 方程式 $\ii\hbar\partial_t\ket{\Psi_n(t)}=H(k(t))\ket{\Psi_n(t)}$ に対し，断熱極限（\chref{ch:60b} 定理~\ref{thm:60b-adiabatic}(2) の 1 次補正 $S(k)\dot P(k)P(k)$ 評価，ここで $\frac{1}{T}\partial_s\mapsto\partial_t=\dot k_x\partial_{k_x}$）を展開すると，$O(\dot k_x)$ までで
+\[
+\ket{\Psi_n(t)}=e^{\ii\theta_n(t)}\biggl(\ket{u_n(k(t))}+\ii\hbar\dot k_x\sum_{m\ne n}\frac{\braket{u_m(k)}{\partial_{k_x}u_n(k)}}{E_m(k)-E_n(k)}\ket{u_m(k(t))}\biggr)+O(\dot k_x^2)
+\]
+を得る（$\theta_n(t)$ は力学的および Berry 位相因子；直接 $\ii\hbar\partial_t\ket{\Psi_n}=H\ket{\Psi_n}$ に代入し $\braket{u_m}{\cdot}$ をとっても $(E_n-E_m)c_m+\ii\hbar\braket{u_m}{\dot u_n}=0$ として直ちに一致する）．一方 $H(k)\ket{u_n(k)}=E_n(k)\ket{u_n(k)}$ を $k_y$ で微分し $\braket{u_m}{\cdot}$ をとれば $\braket{u_m}{(\partial_{k_y}H)\ket{u_n}}=-(E_m-E_n)\braket{u_m}{\partial_{k_y}u_n}$（$m\ne n$）となる．これを $\braket{\Psi_n}{j_y\Psi_n}$ に代入し，$\mathbb T^2_*$ 上で周期的な 0 次項 $\partial_{k_y}E_n$ の積分が $0$ であることに注意すると，1 次応答は
+\begin{align*}
+\braket{\Psi_n}{j_y\Psi_n}^{(1)}
+&=-\frac{e}{\hbar}\cdot 2\operatorname{Re}\sum_{m\ne n}\biggl(\frac{\ii\hbar\dot k_x\braket{u_m}{\partial_{k_x}u_n}}{E_m-E_n}\biggr)\bigl(-(E_m-E_n)\braket{\partial_{k_y}u_n}{u_m}\bigr)\\
+&=2e\dot k_x\operatorname{Re}\Bigl(\ii\sum_{m\ne n}\braket{\partial_{k_y}u_n}{u_m}\braket{u_m}{\partial_{k_x}u_n}\Bigr)
+=2e\dot k_x\operatorname{Re}\bigl(\ii\braket{\partial_{k_y}u_n}{\partial_{k_x}u_n}\bigr)
+\end{align*}
+となる（$m=n$ 項は $\braket{\partial_{k_y}u_n}{u_n}\in\ii\R$ と $\braket{u_n}{\partial_{k_x}u_n}\in\ii\R$ の積が実数なため $\ii$ を掛けて実部が $0$ となるので完全系 $\sum_m\ket{u_m}\bra{u_m}=\mathbf 1$ に含められる）．さらに $\dot k_x=-\frac{e\mathcal E_x}{\hbar}$ と $2\operatorname{Re}(\ii z)=\ii(z-\bar z)$ を用いると
+\[
+\braket{\Psi_n}{j_y\Psi_n}^{(1)}=\frac{e^2\mathcal E_x}{\hbar}\,\ii\bigl(\braket{\partial_{k_x}u_n}{\partial_{k_y}u_n}-\braket{\partial_{k_y}u_n}{\partial_{k_x}u_n}\bigr)=\frac{e^2\mathcal E_x}{\hbar}\mathcal F_{xy}^{(n)}(k)
+\]
+を得る（ここで $\mathcal F^{(n)}$ は \chref{ch:60b} 定義~\ref{def:60b-berry-connection} の第 $n$ バンド Berry 曲率である）．
+
+\emph{段階 2：非可換 Berry 曲率・射影表示と第 1 Chern 数の整数性.} 全占有状態 $n=1,\dots,N$ について和をとり $\mathbb T^2_*$ 上で積分すると $\sigma_{xy}=\frac{e^2}{\hbar}\int_{\mathbb T^2_*}\frac{\dd^2 k}{(2\pi)^2}\sum_{n=1}^N\mathcal F_{xy}^{(n)}(k)$ となる．ここで占有バンド空間内で交差・縮退があっても大域的に滑らかな直交射影 $P(k)$ と直交補射影 $Q(k)\defeq\mathbf 1-P(k)$ について，$P\,\dd P\,P=0$（\chref{ch:60b} 補題~\ref{lem:60b-kato-intertwining}(1)）および $P$-ブロック内の対称性（局所ユニタリ枠 $\{\ket{u_n}\}_{n=1}^N$ に対し $\sum_{n,m=1}^N\braket{\partial_{k_x}u_n}{u_m}\braket{u_m}{\partial_{k_y}u_n}$ が $\braket{\partial_{k_x}u_n}{u_m}=-\braket{u_n}{\partial_{k_x}u_m}$ により $x\leftrightarrow y$ 対称となるため反対称化で相殺する）から，
+\[
+\sum_{n=1}^N\mathcal F_{xy}^{(n)}(k)
+=\ii\sum_{n=1}^N\bigl(\braket{\partial_{k_x}u_n}{Q(k)\partial_{k_y}u_n}-\braket{\partial_{k_y}u_n}{Q(k)\partial_{k_x}u_n}\bigr)
+=\ii\Tr\bigl(P(k)[\partial_{k_x}P(k),\partial_{k_y}P(k)]\bigr)
+\]
+が局所枠に依らず大域的に成立する（右辺の 2 形式表現は $\ii\Tr(P\,\dd P\wedge\dd P)$ である）．一方 $\mathcal E_{\mathrm{occ}}\to\mathbb T^2_*$ 上の直交射影接続 $\nabla s\defeq P\,\dd s$ について $\nabla^2 s=P\,\dd(P\,\dd s)=P\,\dd P\wedge\dd s=P\,\dd P\wedge\dd P\,s$（$s=Ps$ ゆえ $P\dd P\wedge P\dd s=0$）となるため曲率形式は $R^\nabla=P\,\dd P\wedge\dd P$ であり，\chref{ch:28} 定義~\ref{def:28-chern} の第 1 Chern 形式は $c_1(\nabla)=\frac{\ii}{2\pi}\Tr(R^\nabla)=\frac{\ii}{2\pi}\Tr(P\,\dd P\wedge\dd P)$ である．$\frac{e^2}{\hbar}\cdot\frac{1}{(2\pi)^2}=\frac{e^2}{h}\cdot\frac{1}{2\pi}$ を代入すれば
+\[
+\sigma_{xy}=\frac{e^2}{h}\int_{\mathbb T^2_*}\frac{\ii}{2\pi}\Tr(P\,\dd P\wedge\dd P)=\frac{e^2}{h}\int_{\mathbb T^2_*}c_1(\nabla)=\frac{e^2}{h}\,c_1(\mathcal E_{\mathrm{occ}})
+\]
+を得る．\chref{ch:28} 定理~\ref{thm:28-c1-de-rham} および系~\ref{cor:28-integrality} により向きづけ閉曲面 $\mathbb T^2_*$ 上の積分 $c_1(\mathcal E_{\mathrm{occ}})$ は必ず整数 $\Z$ をとり，$P(k)$（ギャップが閉じない限り滑らか）の連続変形に対してコホモロジー類 $[c_1(\nabla)]\in H^2(\mathbb T^2_*;\Z)$ は不変である．
+\end{proof}
+
+異なるトポロジカル不変量（Chern 数）をもつ 2 つのバルク相の境界では，ギャップを閉じることなく連続変形できないため，境界に局在したギャップレス状態が必然的に出現する．この\textbf{バルク・エッジ対応}\index{ばるくえっじたいおう@バルク・エッジ対応}の最も透明な解析的模型が質量反転 Dirac 境界模型（Jackiw--Rebbi 機構）である．
+
+\begin{proposition}[質量反転 2 次元 Dirac 模型のカイラルエッジ状態]\label{prop:60c-jackiw-rebbi}
+\index{かいるえっじじょうたい@カイラルエッジ状態}%
+$y$ 方向に並進不変（運動量波数 $k_y\in\R$ 固定），$x\in\R$ 方向に質量ドメイン壁 $m\in C^\infty(\R;\R)$ をもつ 2 次元有効 Dirac Hamiltonian
+\[
+H(k_y)\defeq -\ii v\,\sigma_x\partial_x+vk_y\sigma_y+m(x)\sigma_z\qquad\text{（$L^2(\R;\C^2)$ 上，$v>0$）}
+\]
+を考える．ここで質量関数は $x\to\pm\infty$ で反対符号の定数 $\lim_{x\to\pm\infty}m(x)=\pm m_0$（$m_0>0$）に漸近するとする（両側のバルクギャップは $(-m_0,m_0)$ である）．このとき任意の $k_y\in\R$ に対し，ドメイン壁 $x=0$ 付近に指数関数的に局在した厳密固有状態 $\psi_{k_y}\in L^2(\R;\C^2)\cap H^1(\R;\C^2)$ がただ一つ（定数倍を除き）存在し，
+\[
+\psi_{k_y}(x)=\frac{C}{\sqrt2}\exp\Bigl(-\frac{1}{v}\int_0^x m(s)\,\dd s\Bigr)\begin{pmatrix}1\\\ii\end{pmatrix},\qquad H(k_y)\psi_{k_y}=(+v k_y)\psi_{k_y}
+\]
+を満たす．すなわちバルクギャップ $(-m_0,m_0)$ を横切る一方向伝播のギャップレス分散 $E(k_y)=+vk_y$（速度 $+v>0$ のみ；逆向き状態は存在せず弾性後方散乱が禁止される）が現れる．
+\end{proposition}
+\begin{proof}
+Pauli 行列 $\sigma_y$ の固有ベクトル $\chi_\pm\defeq\frac{1}{\sqrt2}\binom{1}{\pm\ii}$ は $\sigma_y\chi_\pm=\pm\chi_\pm$ を満たし，さらに直接計算により $\sigma_x\chi_+=\frac{1}{\sqrt2}\binom{\ii}{1}=\ii\chi_-$，$\sigma_z\chi_+=\frac{1}{\sqrt2}\binom{1}{-\ii}=\chi_-$ ゆえ $(\ii\sigma_x+\sigma_z)\chi_+=0$ である（同様に $(\ii\sigma_x-\sigma_z)\chi_-=0$）．任意の $u(x)=f_+(x)\chi_+ + f_-(x)\chi_-$ に $-\ii v\sigma_x\partial_x+m(x)\sigma_z$ を施すと，$-\ii v\sigma_x\chi_\pm=\pm v\chi_\mp$，および $\sigma_z\chi_\pm=\chi_\mp$ から
+\[
+(-\ii v\sigma_x\partial_x+m(x)\sigma_z)\bigl(f_+(x)\chi_+ + f_-(x)\chi_-\bigr)
+=\bigl(vf_+'(x)+m(x)f_+(x)\bigr)\chi_-+\bigl(-vf_-'(x)+m(x)f_-(x)\bigr)\chi_+
+\]
+となる．よって $(-\ii v\sigma_x\partial_x+m(x)\sigma_z)u=0$ かつ $u\in L^2(\R;\C^2)$ となるためには，$vf_+'+mf_+=0$ かつ $-vf_-'+mf_-=0$ が必要十分である．積分すると
+\[
+f_+(x)=C_+\exp\Bigl(-\frac{1}{v}\int_0^x m(s)\,\dd s\Bigr),\qquad
+f_-(x)=C_-\exp\Bigl(+\frac{1}{v}\int_0^x m(s)\,\dd s\Bigr).
+\]
+仮定 $m(x)\to\pm m_0$（$x\to\pm\infty$，$m_0>0$）により $x\to\pm\infty$ で $\int_0^x m(s)\,\dd s\sim m_0\abs{x}\to+\infty$ となるため，$f_+\in L^2(\R)$ である一方，$f_-$ が $L^2(\R)$ に属するためには $C_-=0$ でなければならない（逆符号の質量プロファイル $m(x)\to\mp m_0$ のときは $f_-$ のみが残り固有値は $-v k_y$ となる）．よって $u=\psi_{k_y}=f_+\chi_+$ が一意に残り，$vk_y\sigma_y\chi_+=+vk_y\chi_+$ より $H(k_y)\psi_{k_y}=(+vk_y)\psi_{k_y}$ を得る．また $H(k_y)^2$ を計算すれば対角形 $-v^2\partial_x^2+v^2 k_y^2+m(x)^2\pm v m'(x)\sigma_y$（十分遠方で $\ge v^2k_y^2+m_0^2$）となり，$k_y=0$ の零モードは $\ker(H(0))$ に対応し，より一般的な格子系・多バンド系での境界カイラルモード数差 $N_{\mathrm{R}}-N_{\mathrm{L}}=\Delta c_1$（バルク Chern 数の差）の原型を与える（\RLabel{引用}\cite{F27}）．
+\end{proof}
