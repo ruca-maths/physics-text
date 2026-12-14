@@ -1,6 +1,6 @@
 \section{距離空間の初歩と縮小写像の原理}\label{sec:01-9}
 
-数列の収束・Cauchy 列・連続性の定義に現れたのは，二点間の距離 $|x-y|$ と三角不等式だけであった．この構造を抽象化したものが距離空間である．本節の内容は \chref{ch:05}（位相空間），\chref{ch:09}（Banach 空間），\chref{ch:11}（常微分方程式）の準備である．
+数列の収束・Cauchy 列・連続性の定義（\chref{ch:01}）に現れたのは，二点間の距離 $|x-y|$ と三角不等式だけであった．この構造を抽象化したものが距離空間である．本節は一般位相空間論の導入部として完備性と縮小写像の原理を整え，\chref{ch:09}（Banach 空間），\chref{ch:11}（常微分方程式）の準備を与える．
 
 \subsection{距離空間}
 
@@ -36,16 +36,16 @@ $F\subset X$ が閉集合 $\Leftrightarrow$ $F$ の点列が $X$ の点 $x$ に�
 \end{proof}
 
 \begin{example}\label{ex:01-metrics}
-(1) $\R$ に $d(x,y)=|x-y|$ は完備距離空間である（定理~\ref{thm:01-cauchy}）．
-(2) $n$ 個の直積 $\R^n\defeq\{(x_1,\dots,x_n)\st x_i\in\R\}$（線形空間としての構造は \chref{ch:02} で扱う）に Euclid 距離 $d(x,y)=\bigl(\sum_i(x_i-y_i)^2\bigr)^{1/2}$ は完備距離空間である．三角不等式は Minkowski の不等式（演習~\ref{ex:01-holder}，$p=2$）．完備性：Cauchy 列の各成分は Cauchy 列で，$|x_i-y_i|\le d(x,y)\le\sum_i|x_i-y_i|$．
-(3) $[a,b]$ 上の連続関数の空間 $C([a,b])$ に $d(f,g)=\norm{f-g}_\infty$ は完備距離空間である：Cauchy 列は命題~\ref{prop:01-unif-cauchy} によりある $f$ に一様収束し，$f$ は連続（定理~\ref{thm:01-unif-limit}）．
+(1) $\R$ に $d(x,y)=|x-y|$ は完備距離空間である（\chref{ch:01} 定理~\ref{thm:01-cauchy}）．
+(2) $n$ 個の直積 $\R^n\defeq\{(x_1,\dots,x_n)\st x_i\in\R\}$（線形空間としての構造は \chref{ch:02} で扱う）に Euclid 距離 $d(x,y)=\bigl(\sum_i(x_i-y_i)^2\bigr)^{1/2}$ は完備距離空間である．三角不等式は Minkowski の不等式（\chref{ch:01} 演習~\ref{ex:01-holder}，$p=2$）．完備性：Cauchy 列の各成分は Cauchy 列で，$|x_i-y_i|\le d(x,y)\le\sum_i|x_i-y_i|$．
+(3) $[a,b]$ 上の連続関数の空間 $C([a,b])$ に $d(f,g)=\norm{f-g}_\infty$ は完備距離空間である：Cauchy 列は \chref{ch:01} 命題~\ref{prop:01-unif-cauchy} によりある $f$ に一様収束し，$f$ は連続（\chref{ch:01} 定理~\ref{thm:01-unif-limit}）．
 (4) $\Q$ に $|x-y|$ は完備でない：$\sqrt2$ に収束する有理数列は $\Q$ の中に極限をもたない Cauchy 列である．
 (5) $C([0,1])$ に $d_1(f,g)=\int_0^1|f-g|$ は距離であるが完備でない：$f_n(x)=\min\{1,\max\{0,n(x-\frac12)\}\}$ は $d_1$ について Cauchy 列だが，その「極限」は不連続な関数 $f(x)=0\ (x<\frac12),\ 1\ (x\ge\frac12)$（階段関数；一般の単関数・階段関数は \chref{ch:08} で扱う）である．
 (6) 任意の集合に $d(x,y)=1$（$x\ne y$），$0$（$x=y$）は完備な距離（\textbf{離散距離}）である．
 \end{example}
 
 \begin{example}[無限次元での有界閉集合の非コンパクト性]\label{ex:01-inf-dim-ball}
-完備距離空間 $\bigl(C([0,1]),\norm{\cdot}_\infty\bigr)$ の閉単位球 $B=\{f\in C([0,1])\st\norm{f}_\infty\le1\}$ は有界閉集合であるが，Bolzano--Weierstrass の定理（定理~\ref{thm:01-bw}）と異なり，収束部分列をもたない点列を含む．たとえば $f_n(x)\defeq x^n$ は各点収束先が不連続であるため（定理~\ref{thm:01-unif-limit} により）どの部分列も一様収束しない．また区間 $[2^{-n-1},2^{-n}]$ 上に高さ $1$ の三角山をもつ連続関数 $g_n$（区間外で $0$）は互いに台が重ならないため $m\ne n\Rightarrow\norm{g_m-g_n}_\infty=1$ となり，Cauchy 部分列すらもたない（\chref{ch:05}, \chref{ch:09} 参照）．
+完備距離空間 $\bigl(C([0,1]),\norm{\cdot}_\infty\bigr)$ の閉単位球 $B=\{f\in C([0,1])\st\norm{f}_\infty\le1\}$ は有界閉集合であるが，Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）と異なり，収束部分列をもたない点列を含む．たとえば $f_n(x)\defeq x^n$ は各点収束先が不連続であるため（\chref{ch:01} 定理~\ref{thm:01-unif-limit} により）どの部分列も一様収束しない．また区間 $[2^{-n-1},2^{-n}]$ 上に高さ $1$ の三角山をもつ連続関数 $g_n$（区間外で $0$）は互いに台が重ならないため $m\ne n\Rightarrow\norm{g_m-g_n}_\infty=1$ となり，Cauchy 部分列すらもたない（\S\ref{sec:05-7}, \chref{ch:09} 参照）．
 \end{example}
 
 \begin{definition}[連続写像]
@@ -57,7 +57,7 @@ $F\subset X$ が閉集合 $\Leftrightarrow$ $F$ の点列が $X$ の点 $x$ に�
 をいう．定数 $L$ について $\rho(f(x),f(y))\le L\,d(x,y)$ がすべての $x,y$ で成り立つとき \textbf{Lipschitz 連続}という．
 \end{definition}
 
-命題~\ref{prop:01-seq-cont}(1) と同じ証明により，$f$ が $x$ で連続 $\Leftrightarrow$ $x_n\to x$ ならば $f(x_n)\to f(x)$．
+\chref{ch:01} 命題~\ref{prop:01-seq-cont}(1) と同じ証明により，$f$ が $x$ で連続 $\Leftrightarrow$ $x_n\to x$ ならば $f(x_n)\to f(x)$．
 
 \begin{theorem}[距離空間の完備化]\label{thm:01-completion}
 \index{かんびか@完備化}%

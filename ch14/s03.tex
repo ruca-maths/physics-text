@@ -1,6 +1,6 @@
-\section{作用素半群と Hille--Yosida の定理（放物型発展方程式）}\label{sec:14-3}
+\section{作用素半群と Hille--Yosida の定理}\label{sec:14-3}
 
-本節では，\chref{ch:12} \S\ref{sec:12-8} の Stone の定理（可逆なユニタリ時間発展群）を散逸系・Banach 空間へ拡張した $C_0$ 半群の理論を与え，\S\ref{sec:14-1}--\S\ref{sec:14-2}（楕円型）および \S\ref{sec:14-4}--\S\ref{sec:14-6}（双曲型）と並んで偏微分方程式の三本柱をなす\textbf{放物型方程式}\index{ほうぶつがたほうていしき@放物型方程式}（熱方程式）の適切性と平滑化・最大値原理・エネルギー減衰を証明する．
+本節では，\chref{ch:12} \S\ref{sec:12-8} の Stone の定理（可逆なユニタリ時間発展群）を散逸系・Banach 空間へ拡張した $C_0$ 半群の理論（Hille--Yosida の定理・Lumer--Phillips の定理・Duhamel の公式）を与える．この理論の熱方程式・放物型方程式への適用は直後の \S\ref{sec:14-parabolic} で展開する．
 
 \begin{definition}
 \index{C0はんぐん@$C_0$ 半群}\index{しゅくしょうはんぐん@縮小半群}\index{せいせいし@生成子}\index{C0ぐん@$C_0$ 群}\index{れぞるべんとしゅうごう@レゾルベント集合}%
@@ -56,32 +56,3 @@ u(t)\defeq T(t)u_0+\int_0^tT(t-s)f(s)\,\dd s
 \]
 なので $v(t)\in\Dom(A)$, $Av=v'-f$．一意性は差に補題~\ref{lem:14-generator}(4)．
 \end{proof}
-
-\begin{theorem}[熱方程式]\label{thm:14-heat}$\Delta$（$\Dom=H^2(\R^n)$）は $L^2(\R^n)$ 上の自己共役作用素で $\Delta\le0$．$e^{t\Delta}$ は $C_0$ 縮小半群で，$t>0$ について $e^{t\Delta}f=p_t*f$（$p_t$ は \chref{ch:13} 定理~\ref{thm:13-heat} の熱核）．さらに $t>0$ で
-(1)（平滑化）$e^{t\Delta}f\in H^s$（$\forall s$），したがって $C^\infty$；
-(2)（正値性・最大値原理）$f\ge0\Rightarrow e^{t\Delta}f>0$（$f\ne0$），$\norm{e^{t\Delta}f}_\infty\le\norm f_\infty$；
-(3)（無限の伝播速度）$f\ge0$, $f\ne0$ の台がコンパクトでも $e^{t\Delta}f$ の台は $\R^n$ 全体．
-\end{theorem}
-\begin{proof}
-Fourier 変換（\chref{ch:13} 定理~\ref{thm:13-plancherel}）で $\Delta$ は乗法作用素 $-|\xi|^2$ にユニタリ同値（\chref{ch:12} 例~\ref{ex:12-multiplication}）．$\widehat{p_t}(\xi)=(2\pi)^{-n/2}e^{-t|\xi|^2}$（\chref{ch:13} 定理~\ref{thm:13-fourier-S}(4) と拡大の公式）と畳み込みの公式から $e^{t\Delta}f=p_t*f$．(1) $(1+|\xi|^2)^se^{-2t|\xi|^2}$ は有界．(2) $p_t>0$ と $\int p_t=1$．(3) $p_t>0$ から．
-\end{proof}
-
-\begin{proposition}[熱方程式のエネルギー減衰]\label{prop:14-heat-energy}
-任意の $f\in L^2(\R^n)$ に対し，$u(t)\defeq e^{t\Delta}f$ は $t>0$ で $C^1((0,\infty),L^2(\R^n))$ に属し，$u'(t)=\Delta u(t)$ およびエネルギー散逸恒等式
-\[
-\frac{\dd}{\dd t}\Bigl(\frac12\norm{u(t)}_{L^2}^2\Bigr)=-\norm{\nabla u(t)}_{L^2}^2\le0\qquad(t>0)
-\]
-を満たす．特に $t\mapsto\norm{u(t)}_{L^2}$ は単調非増加である．
-\end{proposition}
-\begin{proof}
-任意の $t_0>0$ に対し，定理~\ref{thm:14-heat}(1) より $u(t_0)\in H^2(\R^n)=\Dom(\Delta)$ である．半群性より $t\ge t_0$ で $u(t)=e^{(t-t_0)\Delta}u(t_0)$ なので，補題~\ref{lem:14-generator}(2) により $u$ は $[t_0,\infty)$ 上で $C^1$ 級かつ $u'(t)=\Delta u(t)$ を満たす．$t_0>0$ は任意ゆえ $u\in C^1((0,\infty),L^2(\R^n))$ である．さらに，$L^2$ 内積の微分と $\Delta$ の自己共役性（あるいは Fourier 変換と \chref{ch:13} 命題~\ref{prop:13-sobolev-integer}）により
-\[
-\frac{\dd}{\dd t}\Bigl(\frac12\norm{u(t)}_{L^2}^2\Bigr)=\Re\ip{u(t)}{\Delta u(t)}_{L^2}=-\sum_{j=1}^n\norm{\partial_j u(t)}_{L^2}^2=-\norm{\nabla u(t)}_{L^2}^2\le0.\qedhere
-\]
-\end{proof}
-
-\begin{remark}
-有界領域では $\Delta_D$（系~\ref{cor:14-dirichlet-laplacian}）が縮小半群 $e^{t\Delta_D}$ を生成し，固有関数展開 $e^{t\Delta_D}f=\sum_ke^{-\lambda_kt}\ip{\varphi_k}f\varphi_k$ により $\norm{e^{t\Delta_D}f}\le e^{-\lambda_1t}\norm f$（熱平衡への指数的な緩和；非平衡統計力学の関連する話題は後の \chref{ch:53} 参照）．逆向きの熱方程式 $\partial_tu=-\Delta u$ は不適切である：$\hat f$ が $|\xi|\approx k$ に集中する単位ベクトル $f_k$ について $\norm{e^{-t\Delta}f_k}\approx e^{tk^2}$ は $k\to\infty$ で発散し，データへの連続依存性が失われる．
-
-本節の半群理論は，可逆な量子時間発展を扱う Stone の定理（\chref{ch:12} \S\ref{sec:12-8}，定理~\ref{thm:12-stone}）を散逸系・Banach 空間へ一般化したものであり，上の熱方程式（古典的な最大値原理は \S\ref{sec:14-max} 演習~\ref{ex:14-s3-heat-max}）のような放物型発展方程式を統一的に解くだけでなく，\S\ref{sec:14-5} では系~\ref{cor:14-lumer-phillips} を $L$ と $-L$ に適用して対称双曲型系の $C_0$ 群を構成する（定理~\ref{thm:14-friedrichs-hyperbolic}）際にも用いられる．
-\end{remark}
