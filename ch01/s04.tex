@@ -1,6 +1,6 @@
 \section{関数の極限と連続性}\label{sec:01-4}
 
-本節では $D\subset\R$ とし，$f\colon D\to\R$ を実数値関数とする．
+本節では，$D\subset\R$ 上の実数値関数 $f\colon D\to\R$ について $\varepsilon$-$\delta$ 論法で極限・Landau 記法・連続性を定め，中間値の定理，最大値・最小値の定理，Heine--Borel の被覆定理，半連続性，一様連続性（Heine--Cantor の定理），および単調関数と逆関数の性質を証明する．
 
 \subsection{関数の極限}
 
@@ -30,6 +30,14 @@ $c$ を $D$ の集積点，$L\in\R$ とする．
 また $\lim_{x\to c}f(x)=+\infty\defiff\forall M\ \exists\delta>0\ \forall x\in D\ (0<|x-c|<\delta\Rightarrow f(x)>M)$ などと定める．
 \end{definition}
 
+条件 $0<|x-c|$ により，$f(c)$ の値（$c\in D$ であっても）は極限に関係しない．定義~\ref{def:01-func-limit} は「出力の許容誤差 $\varepsilon>0$ に対し，入力のずれの上限 $\delta>0$ を適切に選べば，$c$ 自身を除く周囲で $|f(x)-L|<\varepsilon$ となる」ことを意味する．また，点 $c\in\R$ の\textbf{近傍}\index{きんぼう@近傍}とは，ある $\delta>0$ について開区間 $(c-\delta,c+\delta)$ を含む $\R$ の部分集合をいう（$c$ を除いた $(c-\delta,c+\delta)\setminus\{c\}$ などを\textbf{穴あき近傍}という；一般の位相空間における近傍は後の \chref{ch:05} 定義~\ref{def:05-closure} で定義する）．
+
+なお，$c$ が $D$ の集積点であるという仮定は極限の一意性のために不可欠である．もし $c$ が集積点でなければ，十分小さい $\delta>0$ に対して $0<|x-c|<\delta$ を満たす $x\in D$ が存在せず，任意の実数 $L$ について含意が空虚に真となって極限値が一意に定まらなくなる．
+
+\begin{example}[$\varepsilon$-$\delta$ 論法による計算例]\label{ex:01-eps-delta-basic}
+$f(x)=x^2$ に対し $\lim_{x\to 2}x^2=4$ を定義に従って確かめる．$|x^2-4|=|x+2|\,|x-2|$ の因子 $|x+2|$ を上から押さえるため，あらかじめ $|x-2|<1$ と制限すると $1<x<3$ より $|x+2|<5$ が成り立つ．そこで任意の $\varepsilon>0$ に対し $\delta\defeq\min\{1,\varepsilon/5\}>0$ ととれば，$0<|x-2|<\delta$ のとき $|x^2-4|<5\cdot(\varepsilon/5)=\varepsilon$ を得る．
+\end{example}
+
 \begin{definition}[Landau の記号]\label{def:01-landau}
 \index{Landauのきごう@Landau の記号}\index{ぜんきんどうち@漸近同値}%
 $c$ を $D$ の集積点とし，$f,g\colon D\to\R$ とする．
@@ -37,8 +45,17 @@ $c$ を $D$ の集積点とし，$f,g\colon D\to\R$ とする．
 f(x)=o\bigl(g(x)\bigr)\ (x\to c)\quad&\defiff\quad\forall\varepsilon>0\ \exists\delta>0\ \forall x\in D\ \bigl(0<|x-c|<\delta\Rightarrow|f(x)|\le\varepsilon|g(x)|\bigr),\\
 f(x)=O\bigl(g(x)\bigr)\ (x\to c)\quad&\defiff\quad\exists C\ge0\ \exists\delta>0\ \forall x\in D\ \bigl(0<|x-c|<\delta\Rightarrow|f(x)|\le C|g(x)|\bigr).
 \end{align*}
-さらに $c$ のある穴あき近傍 $\{x\in D\mid 0<|x-c|<\delta_0\}$ 上で $g(x)\ne0$ であり $\lim_{x\to c}\frac{f(x)}{g(x)}=1$ が成り立つとき，$f$ と $g$ は $x\to c$ で\textbf{漸近同値}であるといい，$f(x)\sim g(x)\ (x\to c)$ と書く．$x\to\pm\infty$ の場合と数列（$n\to\infty$）の場合は，「$0<|x-c|<\delta$」をそれぞれ「$x>M$（または $x<-M$）」「$n\ge N$」に替えて同様に定める．$f=h+o(g)$ は $f-h=o(g)$ を意味する（$O$ も同様）．とくに $f=o(1)$ は $f\to0$ と同値であり，$f=O(1)$ は $c$ の十分小さい穴あき近傍で $f$ が有界であることと同値である．これらの「$=$」は対称律を満たさない片方向の略記である．
+さらに $c$ のある穴あき近傍 $\{x\in D\mid 0<|x-c|<\delta_0\}$ 上で $g(x)\ne0$ かつ $\lim_{x\to c}\frac{f(x)}{g(x)}=1$ が成り立つとき，$f$ と $g$ は $x\to c$ で\textbf{漸近同値}であるといい，$f(x)\sim g(x)\ (x\to c)$ と書く．
+\begin{itemize}
+\item $x\to\pm\infty$ および数列（$n\to\infty$）の場合は，「$0<|x-c|<\delta$」をそれぞれ「$x>M$（または $x<-M$）」「$n\ge N$」に替えて同様に定める．
+\item $f=h+o(g)$ は $f-h=o(g)$ を意味する（$O$ も同様）．とくに $f=o(1)$ は $f\to0$ と同値であり，$f=O(1)$ は $c$ の十分小さい穴あき近傍で $f$ が有界であることと同値である．
+\item これらの「$=$」は対称律を満たさない片方向の略記である．
+\end{itemize}
 \end{definition}
+
+\begin{example}[Landau 記法と極限方向の役割]\label{ex:01-landau-examples}
+$x\to 0$ では $\frac{x^2}{x}=x\to 0$ より $x^2=o(x)$ であり，$x^2+2x\sim 2x$（低次の項が支配的）となる．一方，$x\to+\infty$ では $\frac{x}{x^2}=\frac1x\to 0$ より逆に $x=o(x^2)$ であり，$x^2+2x\sim x^2$（高次の項が支配的）となる．このように，どの極限をとるかによって $o,O$ の大小関係は逆転するため，Landau 記法を用いる際は極限の指定を省略してはならない．
+\end{example}
 
 \begin{proposition}[Landau 記法と漸近同値の基本演算則]\label{prop:01-landau-ops}
 集積点 $c$（または $\pm\infty$，あるいは数列の $n\to\infty$）における極限に関して次が成り立つ．
@@ -58,8 +75,6 @@ f(x)=O\bigl(g(x)\bigr)\ (x\to c)\quad&\defiff\quad\exists C\ge0\ \exists\delta>0
 （注意：たとえば $x\to0$ で $x^2=O(x)$ かつ $x=O(x)$ であるが $O(x)=x^2$ とは書けないように，「$=$」はクラスへの帰属を表す非対称な記号である．）
 \end{enumerate}
 \end{proof}
-
-条件 $0<|x-c|$ により，$f(c)$ の値（$c\in D$ であっても）は極限に関係しない．また，点 $c\in\R$ の\textbf{近傍}\index{きんぼう@近傍}とは，ある $\delta>0$ について開区間 $(c-\delta,c+\delta)$ を含む $\R$ の部分集合をいう（一般の位相空間における近傍は後の \chref{ch:05} 定義~\ref{def:05-closure} で定義する）．
 
 \begin{proposition}[数列による特徴づけ]\label{prop:01-seq-limit}
 $c$ を $D$ の集積点とする．次は同値である．
@@ -87,7 +102,8 @@ $c$ を $D$ の集積点とし，$\lim_{x\to c}f(x)=L$, $\lim_{x\to c}g(x)=M$ �
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)--(3) は命題~\ref{prop:01-seq-limit} と数列の場合（命題~\ref{prop:01-limits}, \ref{prop:01-limit-arith}）．
+(1)--(3) は命題~\ref{prop:01-seq-limit} と数列の場合（命題~\ref{prop:01-limits}，\ref{prop:01-limit-arith}）．
+
 (4) $\Rightarrow$ は三角不等式．$\Leftarrow$：$x_n\to c$（$x_n\ne c$）について $(f(x_n))$ は Cauchy 列なので収束する．二つの数列 $(x_n),(y_n)$ について極限が一致することは，交互に並べた列 $x_0,y_0,x_1,y_1,\dots$ に同じ議論を適用すれば分かる．命題~\ref{prop:01-seq-limit} による．
 \end{proof}
 
@@ -132,9 +148,11 @@ $c$ が $D$ の集積点ならば，$f$ が $c$ で連続であることは $\li
 \end{proof}
 
 \begin{example}\label{ex:01-continuity-examples}
-(1)（Dirichlet 関数；部分集合 $A\subset\R$ の\textbf{指示関数}\index{しじかんすう@指示関数}を $\chi_A(x)=1\ (x\in A)$，$0\ (x\notin A)$ と定めるとき）$\chi_\Q$ は至る所不連続である：任意の $c$ に対し，有理数列と無理数列で $c$ に収束するもの（稠密性，命題~\ref{prop:01-archimedes}）をとれば，$\chi_\Q$ の値の極限は $1$ と $0$．
-(2)（Thomae 関数）$f(p/q)=1/q$（既約分数，$q\ge1$），$f(x)=0$（$x\notin\Q$）は，無理数で連続，有理数で不連続である．無理数 $c$ と $\varepsilon>0$ に対し，$1/q\ge\varepsilon$ となる分母 $q$ をもつ $[c-1,c+1]$ 内の有理数は有限個なので，$c$ からそれらまでの最小距離を $\delta$ とすればよい．
-(3) $f(x)=x\sin(1/x)$（$x\ne0$），$f(0)=0$ は $0$ で連続（$|f(x)|\le|x|$；$|\sin|\le1$ をはじめ三角関数の定義と性質は後の \S\ref{sec:01-8} で与える）．
+\begin{enumerate}
+\item （Dirichlet 関数）部分集合 $A\subset\R$ の\textbf{指示関数}\index{しじかんすう@指示関数}を $\chi_A(x)\defeq 1\ (x\in A)$，$0\ (x\notin A)$ と定める．このとき $\chi_\Q$ は至る所不連続である：任意の $c$ に対し，有理数列と無理数列で $c$ に収束するもの（稠密性，命題~\ref{prop:01-archimedes}）をとれば，$\chi_\Q$ の値の極限は $1$ と $0$ となる．
+\item （Thomae 関数）$f(p/q)=1/q$（既約分数，$q\ge1$），$f(x)=0$（$x\notin\Q$）は，無理数で連続，有理数で不連続である．無理数 $c$ と $\varepsilon>0$ に対し，$1/q\ge\varepsilon$ となる分母 $q$ をもつ $[c-1,c+1]$ 内の有理数は有限個なので，$c$ からそれらまでの最小距離を $\delta$ とすればよい．
+\item $f(x)=x\sin(1/x)$（$x\ne0$），$f(0)=0$ は $0$ で連続である（$|f(x)|\le|x|$；$|\sin|\le1$ をはじめ三角関数の定義と性質は後の \S\ref{sec:01-8} で与える）．
+\end{enumerate}
 \end{example}
 
 \subsection{中間値の定理}
@@ -170,8 +188,9 @@ $f\colon[a,b]\to\R$ が連続ならば，$f$ は有界であり，最大値と�
 \]
 \end{theorem}
 \begin{proof}
-\emph{有界性.} 有界でないとすると，各 $n$ について $|f(x_n)|>n$ となる $x_n\in[a,b]$ がある．Bolzano--Weierstrass の定理により収束部分列 $x_{n_k}\to c$ があり，$a\le x_{n_k}\le b$ から $c\in[a,b]$（命題~\ref{prop:01-limits}(3)）．連続性から $f(x_{n_k})\to f(c)$ で，収束列は有界なので $|f(x_{n_k})|>n_k\ge k$ と矛盾．
-\emph{最大値.} $M=\sup f([a,b])$ とおく．各 $n\ge1$ について $f(x_n)>M-1/n$ となる $x_n$ をとり，収束部分列 $x_{n_k}\to x^*\in[a,b]$ をとれば，$M-1/n_k<f(x_{n_k})\le M$ から $f(x^*)=\lim f(x_{n_k})=M$．最小値は $-f$ に適用する．
+\emph{有界性．} 有界でないとすると，各 $n$ について $|f(x_n)|>n$ となる $x_n\in[a,b]$ がある．Bolzano--Weierstrass の定理により収束部分列 $x_{n_k}\to c$ があり，$a\le x_{n_k}\le b$ から $c\in[a,b]$（命題~\ref{prop:01-limits}(3)）．連続性から $f(x_{n_k})\to f(c)$ で，収束列は有界なので $|f(x_{n_k})|>n_k\ge k$ と矛盾する．
+
+\emph{最大値と最小値．} $M=\sup f([a,b])$ とおく．各 $n\ge1$ について $f(x_n)>M-1/n$ となる $x_n$ をとり，収束部分列 $x_{n_k}\to x^*\in[a,b]$ をとれば，$M-1/n_k<f(x_{n_k})\le M$ から $f(x^*)=\lim f(x_{n_k})=M$．最小値は $-f$ に適用する．
 \end{proof}
 
 \begin{remark}
@@ -194,15 +213,24 @@ $S\defeq\bigl\{x\in[a,b]\st [a,x]\text{ は }\{I_\alpha\}\text{ の有限個で�
 \[
 \forall\varepsilon>0\ \ \exists\delta>0\ \ \forall x\in D\ \ \bigl(|x-c|<\delta\ \Rightarrow\ f(x)>f(c)-\varepsilon\bigr)
 \]
-が成り立つことをいう（点列では $x_n\to c\ (x_n\in D)\Rightarrow\liminf_{n\to\infty}f(x_n)\ge f(c)$ と同値）．$D$ の各点で下半連続のとき $f$ は下半連続であるといい（任意の実数 $\alpha$ について $\{x\in D\mid f(x)>\alpha\}$ が $D$ で相対開集合であることと同値），$-f$ が下半連続のとき\textbf{上半連続}であるという．
+が成り立つことをいう（点列では $x_n\to c\ (x_n\in D)\Rightarrow\liminf_{n\to\infty}f(x_n)\ge f(c)$ と同値）．$D$ の各点で下半連続のとき $f$ は下半連続であるといい（任意の実数 $\alpha$ について，集合 $\{x\in D\mid f(x)>\alpha\}$ の各点 $c$ に対しある $\delta>0$ があって $D\cap(c-\delta,c+\delta)$ 上で $f>\alpha$ となることと同値；\chref{ch:05} の言葉では $D$ の相対開集合），$-f$ が下半連続のとき\textbf{上半連続}であるという．
 \end{definition}
 
 \begin{proposition}[下半連続関数の最小値定理]\label{prop:01-lsc-min}
 有界閉区間 $[a,b]$ 上の下半連続関数 $f\colon[a,b]\to\R$ は下に有界であり，最小値をとる（すなわち $\exists x_*\in[a,b]\,\forall x\in[a,b]\,(f(x_*)\le f(x))$）．
 \end{proposition}
 \begin{proof}
-下に有界でないとすると各 $n\ge 1$ について $f(x_n)<-n$ となる $x_n\in[a,b]$ が存在し，Bolzano--Weierstrass の定理（定理~\ref{thm:01-bw}）により収束部分列 $x_{n_k}\to c\in[a,b]$ がとれる．$c$ における下半連続性を $\varepsilon=1$ に適用すると，十分大きな $k$ で $f(x_{n_k})>f(c)-1$ となるが，これは $f(x_{n_k})<-n_k\to-\infty$ に反する．ゆえに $m\defeq\inf_{x\in[a,b]}f(x)\in\R$ が存在し，各 $n\ge 1$ について $f(y_n)<m+1/n$ なる $y_n\in[a,b]$ をとって収束部分列 $y_{n_k}\to x_*\in[a,b]$ を選べば，任意の $\varepsilon>0$ に対し十分大きな $k$ で $f(x_*)-\varepsilon<f(y_{n_k})<m+1/n_k$ が成り立つ．よって $f(x_*)\le m+\varepsilon$ であり，$\varepsilon>0$ の任意性から $f(x_*)=m$ である．（上半連続関数は同様に最大値をとる；\chref{ch:33} の変分法の直接法や \chref{ch:46} の熱力学ポテンシャル最小化で重要となる．）
+\emph{下に有界であること．} 下に有界でないとすると各 $n\ge 1$ について $f(x_n)<-n$ となる $x_n\in[a,b]$ が存在し，Bolzano--Weierstrass の定理（定理~\ref{thm:01-bw}）により収束部分列 $x_{n_k}\to c\in[a,b]$ がとれる．$c$ における下半連続性を $\varepsilon=1$ に適用すると，十分大きな $k$ で $f(x_{n_k})>f(c)-1$ となるが，これは $f(x_{n_k})<-n_k\to-\infty$ に反する．
+
+\emph{最小値の達成．} ゆえに $m\defeq\inf_{x\in[a,b]}f(x)\in\R$ が存在し，各 $n\ge 1$ について $f(y_n)<m+1/n$ なる $y_n\in[a,b]$ をとって収束部分列 $y_{n_k}\to x_*\in[a,b]$ を選べば，任意の $\varepsilon>0$ に対し十分大きな $k$ で $f(x_*)-\varepsilon<f(y_{n_k})<m+1/n_k$ が成り立つ．よって $f(x_*)\le m+\varepsilon$ であり，$\varepsilon>0$ の任意性から $f(x_*)=m$ である．（上半連続関数は同様に最大値をとる；\chref{ch:33} の変分法の直接法や \chref{ch:46} の熱力学ポテンシャル最小化で重要となる．）
 \end{proof}
+
+\begin{example}[半連続関数の具体例と最小値定理の反例]\label{ex:01-semicont-examples}
+\begin{enumerate}
+\item \textbf{下半連続な例}：$f\colon[-1,1]\to\R$ を $f(x)\defeq|x|$（$x\ne0$），$f(0)\defeq-1$ とおくと，$x=0$ で値が下に落ちているため下半連続であり，実際に $x=0$ で最小値 $-1$ をとる（$f(x)=0\ (x\ne0)$，$f(0)=-1$ でも同様に下半連続で最小値 $-1$ をとる）．
+\item \textbf{下半連続でない反例}：$g\colon[-1,1]\to\R$ を $g(x)\defeq|x|$（$x\ne0$），$g(0)\defeq1$ とおくと，$x=0$ で値が上に跳んでいるため上半連続だが下半連続ではなく，$\inf_{[-1,1]}g=0$ であるにもかかわらず最小値をとらない．
+\end{enumerate}
+\end{example}
 
 \subsection{一様連続性}
 
@@ -244,7 +272,9 @@ $J$ が区間であることは系~\ref{cor:01-ivt}．$f^{-1}$ の狭義単調�
 区間 $I$ 上の単調関数の不連続点は可算個（高々可算個）である．$I$ の内点での不連続点はすべて跳躍型（左右の極限が存在して異なる）であり，$I$ に属する端点での不連続点では，その側の片側極限と関数値が異なる．また，区間上の単調関数 $f$ について，$f(I)$ が区間ならば $f$ は連続である．
 \end{proposition}
 \begin{proof}
-$f$ を単調非減少とする．命題~\ref{prop:01-monotone-limit} により内点 $c$ で $f(c-0)\le f(c)\le f(c+0)$ で，$f$ が $c$ で不連続 $\Leftrightarrow$ $f(c-0)<f(c+0)$．不連続点 $c$ に有理数 $r(c)\in(f(c-0),f(c+0))$ を対応させると，$c<c'$ ならば $f(c+0)\le f(c'-0)$ なので開区間は互いに交わらず，$r$ は単射．$\Q$ は可算無限である．$I$ の端点は高々二つなので，端点での不連続点を加えても可算個である．端点については，左端点 $a\in I$ では $f(a)\le f(a+0)$ で，不連続 $\Leftrightarrow f(a)<f(a+0)$（右端点 $b\in I$ では $f(b-0)<f(b)$）．後半：内点 $c$ で不連続ならば $(f(c-0),f(c+0))\setminus\{f(c)\}$ の点は $f(I)$ に属さないが，その両側に $f(I)$ の点があるので $f(I)$ は区間でない．左端点 $a\in I$ で不連続ならば，開区間 $(f(a),f(a+0))$ は $f(I)$ と交わらないが，$f(a)$ と $a$ より右の点の値（$\ge f(a+0)$）は $f(I)$ に属するので，$f(I)$ は区間でない．右端点も同様に $(f(b-0),f(b))$ を考える．
+\emph{不連続点の可算性．} $f$ を単調非減少とする．命題~\ref{prop:01-monotone-limit} により内点 $c$ で $f(c-0)\le f(c)\le f(c+0)$ で，$f$ が $c$ で不連続 $\Leftrightarrow$ $f(c-0)<f(c+0)$．不連続点 $c$ に有理数 $r(c)\in(f(c-0),f(c+0))$ を対応させると，$c<c'$ ならば $f(c+0)\le f(c'-0)$ なので開区間は互いに交わらず，$r$ は単射．$\Q$ は可算無限である．$I$ の端点は高々二つなので，端点での不連続点を加えても可算個である．端点については，左端点 $a\in I$ では $f(a)\le f(a+0)$ で，不連続 $\Leftrightarrow f(a)<f(a+0)$（右端点 $b\in I$ では $f(b-0)<f(b)$）．
+
+\emph{像が区間ならば連続であること．} 内点 $c$ で不連続ならば $(f(c-0),f(c+0))\setminus\{f(c)\}$ の点は $f(I)$ に属さないが，その両側に $f(I)$ の点があるので $f(I)$ は区間でない．左端点 $a\in I$ で不連続ならば，開区間 $(f(a),f(a+0))$ は $f(I)$ と交わらないが，$f(a)$ と $a$ より右の点の値（$\ge f(a+0)$）は $f(I)$ に属するので，$f(I)$ は区間でない．右端点も同様に $(f(b-0),f(b))$ を考える．
 \end{proof}
 
 \subsection*{\S\ref{sec:01-4} の演習}

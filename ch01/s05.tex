@@ -1,6 +1,6 @@
 \section{微分}\label{sec:01-5}
 
-本節では $I$ を（一点でない）区間，$f\colon I\to\R$ とする．
+本節では（一点でない）区間 $I\subset\R$ 上の関数 $f\colon I\to\R$ について微分係数と導関数を定義し，Carathéodory の特徴づけに基づく微分法の公式，平均値の定理，L'Hôpital の定理，Taylor の定理，さらに凸関数と Legendre--Fenchel 変換の基本性質を確立する．
 
 \subsection{微分係数と導関数}
 
@@ -18,6 +18,8 @@ $I$ のすべての点で微分可能なとき $f$ は $I$ 上で微分可能で
 \end{definition}
 
 ここで $\frac{\dd f}{\dd x}$ は一つの記号であって，「$\dd f$ を $\dd x$ で割ったもの」ではない（読み替え規則 (i)）．
+
+合成関数の微分（命題~\ref{prop:01-rules}(4)）を素朴な差分商 $\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}$ で証明しようとすると，$c$ のいくら近くでも $f(x)=f(c)$ となる点が存在する場合（例：定数関数や振動関数）に $0$ 除算が生じてしまう．次の特徴づけは割り算を回避し，微分法の公式を場合分けなく厳密に証明するための道具である．
 
 \begin{lemma}[Carathéodory の特徴づけ]\label{lem:01-caratheodory}
 $f$ が $c$ で微分可能であるための必要十分条件は，$c$ で連続な関数 $\varphi\colon I\to\R$ で
@@ -162,12 +164,22 @@ Darboux の定理により $g'$ は定符号（すべての点で $g'>0$ また�
 \frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(t)}{g'(t)}<q\qquad(x<t<y).
 \]
 (i) の場合：$x\to a+0$ として $\frac{f(y)}{g(y)}\le q<r$（$a<y<c$）．
+
 (ii) の場合：$y$ を固定し，$x\to a+0$ で $|g(x)|\to\infty$ なので $a$ に近い $x$ で $g(x)\ne0$，$\frac{g(x)-g(y)}{g(x)}>0$．上の式に $\frac{g(x)-g(y)}{g(x)}$ を掛けて
 \[
 \frac{f(x)}{g(x)}<q-q\frac{g(y)}{g(x)}+\frac{f(y)}{g(x)}.
 \]
 右辺は $x\to a+0$ で $q$ に収束するので，$a$ に十分近い $x$ で $f(x)/g(x)<r$．
 \end{proof}
+
+\begin{remark}[L'Hôpital の定理の適用上の注意]\label{rem:01-lhopital-caution}
+L'Hôpital の定理は誤用が多いため，次の三点に注意を要する．
+\begin{itemize}
+\item \textbf{不定形であることの確認}：条件 (i) または (ii) を満たさない比に適用してはならない（例：$x\to 0$ で $\frac{x+1}{x+2}\to\frac12$ であるが，分子分母を微分した比 $\frac11=1$ とは一致しない）．
+\item \textbf{十分条件であること}：$f/g$ の極限が存在しても $f'/g'$ の極限が存在するとは限らず，$g'\ne 0$ の仮定も外せない（演習~\ref{ex:01-s5-lhopital}）．
+\item \textbf{循環論法の回避}：微分係数の定義そのものに相当する極限（例：$f(a)=0$，$g(x)=x-a$ のときの $\frac{f(x)}{x-a}$）に $f'(a)$ を用いて L'Hôpital の定理を適用すると循環論法になる．
+\end{itemize}
+\end{remark}
 
 \subsection{Taylor の定理}
 
@@ -194,6 +206,14 @@ $n\ge1$ とし，$f$ が $a$ で $n$ 回微分可能（ある $\delta>0$ につ�
 \begin{proof}
 $R=f-T_n$ は $R^{(k)}(a)=0$（$k\le n$）を満たす．$n=1$ ならば主張は微分係数の定義そのものである．$n\ge2$ ならば L'Hôpital の定理を $n-1$ 回適用して $\lim R(x)/(x-a)^n=\lim\frac{R^{(n-1)}(x)}{n!(x-a)}=\frac1{n!}R^{(n)}(a)=0$（最後は微分係数の定義）．
 \end{proof}
+
+\begin{remark}[Lagrange 剰余項と Peano 剰余項の使い分け]\label{rem:01-taylor-compare}
+Lagrange の剰余項（定理~\ref{thm:01-taylor}）は $n+1$ 回微分可能性を要する代わりに，有限の $x$ における誤差の具体的な数値上界を与える（大域的・定量的評価）．一方，Peano の剰余項（系~\ref{cor:01-peano}）は点 $a$ での $n$ 回微分可能性という弱い仮定だけで $x\to a$ の局所的な極限計算に使える．たとえば $f(x)=\sqrt{1+x}$（$x\ge 0$）の $a=0$ での $2$ 次 Taylor 多項式は $T_2(x)=1+\frac12 x-\frac18 x^2$ であり，$f'''(\xi)=\frac38(1+\xi)^{-5/2}\le\frac38$（$\xi>0$）から Lagrange 剰余項により
+\[
+\Bigl|\sqrt{1+x}-\Bigl(1+\frac12 x-\frac18 x^2\Bigr)\Bigr|\le\frac{1}{16}x^3\qquad(x\ge 0)
+\]
+という明示的な誤差評価が得られる．
+\end{remark}
 
 \begin{proposition}[極値の判定]\label{prop:01-extremum-test}
 $f$ が $c$ の近傍で $C^n$ 級（$n\ge2$）で $f'(c)=\dots=f^{(n-1)}(c)=0$, $f^{(n)}(c)\ne0$ とする．$n$ が偶数ならば，$f^{(n)}(c)>0$ のとき $c$ は狭義の極小点，$<0$ のとき狭義の極大点である．$n$ が奇数ならば $c$ は極値点でない．
@@ -229,11 +249,17 @@ $f\colon I\to\R$ が\textbf{凸}であるとは
 \begin{enumerate}
 \item $y=(1-t)x+tz$，$t=\frac{y-x}{z-x}$ とおくと凸性の不等式は $f(y)\le\frac{z-y}{z-x}f(x)+\frac{y-x}{z-x}f(z)$ で，これを変形すると二つの不等式のそれぞれと同値になる．
 \item $c\in I$ と $c$ の両側の点 $u<c<v$ をとると，(1) により $x\mapsto\frac{f(x)-f(c)}{x-c}$ は $x>c$ で単調非減少かつ $\frac{f(c)-f(u)}{c-u}$ 以上なので，$x\to c+0$ の極限（右微分係数）が存在する（命題~\ref{prop:01-monotone-limit}）．左も同様．片側微分可能ならば片側連続．
-\item 凸 $\Rightarrow$ $f'$ 単調：(1) で $y\to x$, $y\to z$ とすれば $f'(x)\le\frac{f(z)-f(x)}{z-x}\le f'(z)$．$f'$ 単調 $\Rightarrow$ 接線不等式：平均値の定理 $f(y)-f(x)=f'(\xi)(y-x)$ で，$y>x$ なら $f'(\xi)\ge f'(x)$，$y<x$ なら $f'(\xi)\le f'(x)$．接線不等式 $\Rightarrow$ 凸：$z=(1-t)x+ty$ における接線不等式を $x$ と $y$ に適用し，$(1-t)$ 倍と $t$ 倍を加える．
+\item \emph{凸 $\Rightarrow$ $f'$ 単調：} (1) で $y\to x$, $y\to z$ とすれば $f'(x)\le\frac{f(z)-f(x)}{z-x}\le f'(z)$．
+
+\emph{$f'$ 単調 $\Rightarrow$ 接線不等式：} 平均値の定理 $f(y)-f(x)=f'(\xi)(y-x)$ で，$y>x$ なら $f'(\xi)\ge f'(x)$，$y<x$ なら $f'(\xi)\le f'(x)$．
+
+\emph{接線不等式 $\Rightarrow$ 凸：} $z=(1-t)x+ty$ における接線不等式を $x$ と $y$ に適用し，$(1-t)$ 倍と $t$ 倍を加える．
 \item 系~\ref{cor:01-monotone} と (3)．
 \item $n$ についての帰納法：$t_n<1$ のとき $\sum t_ix_i=(1-t_n)\sum_{i<n}\frac{t_i}{1-t_n}x_i+t_nx_n$．
 \end{enumerate}
 \end{proof}
+
+凸関数 $f$ のグラフ $y=f(x)$ を，点 $(x,f(x))$ の集まりとしてではなく「グラフを下から支える傾き $p$ の直線 $y=px-c$ の族」によって記述し直すことを考える．直線がすべての $x$ で $px-c\le f(x)$ を満たす条件は $c\ge px-f(x)$（$\forall x$）と同値であり，接する限界の切片 $c$ の最小値こそが次の $f^*(p)=\sup_x(px-f(x))$ である．
 
 \begin{definition}[1 変数凸関数の Legendre--Fenchel 変換]\label{def:01-legendre}
 \index{Legendre-Fenchelへんかん@Legendre--Fenchel 変換}\index{とつきょうやく@凸共役}%
@@ -262,8 +288,12 @@ f(x)+f^*(p)\ge px\qquad\text{（\textbf{Fenchel--Young の不等式}）}
 \[
 \bigl((1-t)p_1+tp_2\bigr)x-f(x)=(1-t)\bigl(p_1 x-f(x)\bigr)+t\bigl(p_2 x-f(x)\bigr)\le(1-t)f^*(p_1)+tf^*(p_2)
 \]
-が成り立つから，$x$ について上限をとれば $f^*\bigl((1-t)p_1+tp_2\bigr)\le(1-t)f^*(p_1)+tf^*(p_2)$ となり $f^*$ は凸である．Fenchel--Young の不等式は $f^*(p)\ge px-f(x)$ の書き換えにすぎない．$f$ が $x$ で微分可能とするとき，$f(x)+f^*(p)=px$ ならば $y\mapsto py-f(y)$ は $y=x$ で最大値をとるため命題~\ref{prop:01-extremum} より $p-f'(x)=0$ である．逆に $p=f'(x)$ ならば，命題~\ref{prop:01-convex}(1)（傾きの単調性）より $y>x$ で $\frac{f(y)-f(x)}{y-x}\ge\lim_{t\to x+0}\frac{f(t)-f(x)}{t-x}=f'(x)$，$y<x$ で $\frac{f(x)-f(y)}{x-y}\le\lim_{t\to x-0}\frac{f(x)-f(t)}{x-t}=f'(x)$ となるから接線不等式 $f(y)\ge f(x)+f'(x)(y-x)$（$\forall y\in\R$）が成り立ち，よって $py-f(y)\le px-f(x)$（$\forall y\in\R$），すなわち $f^*(p)=px-f(x)$ となる．
-\item $f''>0$ より $f'$ は狭義単調増加で連続である．$x>0$ に対し平均値の定理から $\frac{f(x)-f(0)}{x}=f'(\xi)<f'(x)$（$0<\xi<x$），$x<0$ に対し $-\frac{f(x)-f(0)}{|x|}=f'(\eta)>f'(x)$（$x<\eta<0$）が成り立つため，$\lim_{x\to\pm\infty}f'(x)=\pm\infty$ である．中間値の定理と狭義単調性より $f'\colon\R\to\R$ は全単射であり，逆写像 $x(p)\defeq(f')^{-1}(p)$ は $f''>0$ と逆関数の微分（命題~\ref{prop:01-inv-diff}）により $C^1$ 級で $x'(p)=1/f''(x(p))>0$ を満たす．(1) より各 $p\in\R$ で上限は $x=x(p)$ で達成されて $f^*(p)=p\,x(p)-f(x(p))$ となり，微分すると
+が成り立つから，$x$ について上限をとれば $f^*\bigl((1-t)p_1+tp_2\bigr)\le(1-t)f^*(p_1)+tf^*(p_2)$ となり $f^*$ は凸である．Fenchel--Young の不等式は $f^*(p)\ge px-f(x)$ の書き換えにすぎない．
+
+$f$ が $x$ で微分可能とするとき，$f(x)+f^*(p)=px$ ならば $y\mapsto py-f(y)$ は $y=x$ で最大値をとるため命題~\ref{prop:01-extremum} より $p-f'(x)=0$ である．逆に $p=f'(x)$ ならば，命題~\ref{prop:01-convex}(1)（傾きの単調性）より $y>x$ で $\frac{f(y)-f(x)}{y-x}\ge\lim_{t\to x+0}\frac{f(t)-f(x)}{t-x}=f'(x)$，$y<x$ で $\frac{f(x)-f(y)}{x-y}\le\lim_{t\to x-0}\frac{f(x)-f(t)}{x-t}=f'(x)$ となるから接線不等式 $f(y)\ge f(x)+f'(x)(y-x)$（$\forall y\in\R$）が成り立ち，よって $py-f(y)\le px-f(x)$（$\forall y\in\R$），すなわち $f^*(p)=px-f(x)$ となる．
+\item \emph{$f'$ の全単射性と $x(p)$ の $C^1$ 級性．} $f''>0$ より $f'$ は狭義単調増加で連続である．$x>0$ に対し平均値の定理から $\frac{f(x)-f(0)}{x}=f'(\xi)<f'(x)$（$0<\xi<x$），$x<0$ に対し $-\frac{f(x)-f(0)}{|x|}=f'(\eta)>f'(x)$（$x<\eta<0$）が成り立つため，$\lim_{x\to\pm\infty}f'(x)=\pm\infty$ である．中間値の定理と狭義単調性より $f'\colon\R\to\R$ は全単射であり，逆写像 $x(p)\defeq(f')^{-1}(p)$ は $f''>0$ と逆関数の微分（命題~\ref{prop:01-inv-diff}）により $C^1$ 級で $x'(p)=1/f''(x(p))>0$ を満たす．
+
+\emph{$f^*$ の導関数と対合性．} (1) より各 $p\in\R$ で上限は $x=x(p)$ で達成されて $f^*(p)=p\,x(p)-f(x(p))$ となり，微分すると
 \[
 (f^*)'(p)=x(p)+p\,x'(p)-f'(x(p))x'(p)=x(p)=(f')^{-1}(p)
 \]
@@ -272,8 +302,10 @@ f(x)+f^*(p)\ge px\qquad\text{（\textbf{Fenchel--Young の不等式}）}
 \end{proof}
 
 \begin{example}[Legendre 変換の具体例]\label{ex:01-legendre}
-(1) $m>0$ に対し $f(x)=\frac12 m x^2$ とおくと，$f'(x)=mx$ より $x(p)=p/m$ であり，$f^*(p)=\frac{p^2}{2m}$ となる（1 粒子 Lagrange 力学から Hamilton 力学への移行，\chref{ch:33}, \chref{ch:35}）．
-(2) $r>1$ と $\frac1r+\frac1s=1$ を満たす $s>1$ に対し $f(x)=\frac{|x|^r}{r}$ をとると，$f\in C^1(\R)$ かつ $f'(x)=\operatorname{sgn}(x)|x|^{r-1}$（単調増加な連続全単射）である．(1) の接線不等式により $p=f'(x)$ すなわち $|x|=|p|^{s-1}$（$x,p$ 同符号）で上限が達成され $f^*(p)=\frac{|p|^s}{s}$ を得る．これより Fenchel--Young の不等式は Young の不等式 $xp\le\frac{|x|^r}{r}+\frac{|p|^s}{s}$ に一致する（多変数版や熱力学ポテンシャル間の変換は \chref{ch:46} で扱う）．
+\begin{enumerate}
+\item $m>0$ に対し $f(x)=\frac12 m x^2$ とおくと，$f'(x)=mx$ より $x(p)=p/m$ であり，$f^*(p)=\frac{p^2}{2m}$ となる（1 粒子 Lagrange 力学から Hamilton 力学への移行，\chref{ch:33}，\chref{ch:35}）．
+\item $r>1$ と $\frac1r+\frac1s=1$ を満たす $s>1$ に対し $f(x)=\frac{|x|^r}{r}$ をとると，$f\in C^1(\R)$ かつ $f'(x)=\operatorname{sgn}(x)|x|^{r-1}$（単調増加な連続全単射）である．命題~\ref{prop:01-legendre}(1) の等号成立条件により $p=f'(x)$ すなわち $|x|=|p|^{s-1}$（$x,p$ 同符号）で上限が達成され，$f^*(p)=\frac{|p|^s}{s}$ を得る．これより Fenchel--Young の不等式は Young の不等式 $xp\le\frac{|x|^r}{r}+\frac{|p|^s}{s}$ に一致する（多変数版や熱力学ポテンシャル間の変換は \chref{ch:46} で扱う）．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:01-5} の演習}

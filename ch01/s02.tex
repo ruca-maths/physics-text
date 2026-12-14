@@ -1,5 +1,7 @@
 \section{数列の極限}\label{sec:01-2}
 
+本節では，$\varepsilon$-$N$ 論法によって数列の収束と発散を定式化し，単調収束定理，Bolzano--Weierstrass の定理，Cauchy の収束判定法，および完備性の同値な言い換えを確立する．あわせて上極限・下極限と Stolz--Cesàro の定理を扱う．
+
 \subsection{収束の定義}
 
 \begin{definition}[数列]
@@ -23,23 +25,30 @@
 \end{remark}
 
 \begin{example}\label{ex:01-basic-limits}
-(1) 定数列 $x_n=c$ は $c$ に収束する（任意の $\varepsilon$ に対し $N=0$）．
-(2) $\lim_{n\to\infty}\frac1n=0$（$n\ge1$）．実際，$\varepsilon>0$ に対し Archimedes 性（定理~\ref{thm:01-archimedes-main}）で $N>1/\varepsilon$ をとると，$n\ge N$ ならば $0<\frac1n\le\frac1N<\varepsilon$．
-(3) $\lim_{n\to\infty}\frac{2n+1}{3n-1}=\frac23$．$\bigl|\frac{2n+1}{3n-1}-\frac23\bigr|=\frac{5}{3(3n-1)}\le\frac5{6n}$（$n\ge1$）であるから，$N>\frac5{6\varepsilon}$ をとればよい．
-(4) $x_n=(-1)^n$ は発散する．$\alpha$ に収束すると仮定し $\varepsilon=1$ に対する $N$ をとると，$|1-\alpha|<1$ かつ $|-1-\alpha|<1$ で，$2=|1-(-1)|\le|1-\alpha|+|\alpha+1|<2$ となり矛盾．
+\begin{enumerate}
+\item 定数列 $x_n=c$ は $c$ に収束する（任意の $\varepsilon$ に対し $N=0$）．
+\item $\lim_{n\to\infty}\frac1n=0$（$n\ge1$）．実際，$\varepsilon>0$ に対し Archimedes 性（定理~\ref{thm:01-archimedes-main}）で $N>1/\varepsilon$ をとると，$n\ge N$ ならば $0<\frac1n\le\frac1N<\varepsilon$．
+\item $\lim_{n\to\infty}\frac{2n+1}{3n-1}=\frac23$．$\bigl|\frac{2n+1}{3n-1}-\frac23\bigr|=\frac{5}{3(3n-1)}\le\frac5{6n}$（$n\ge1$）であるから，$N>\frac5{6\varepsilon}$ をとればよい．
+\item $x_n=(-1)^n$ は発散する．$\alpha$ に収束すると仮定し $\varepsilon=1$ に対する $N$ をとると，$|1-\alpha|<1$ かつ $|-1-\alpha|<1$ で，$2=|1-(-1)|\le|1-\alpha|+|\alpha+1|<2$ となり矛盾．
+\end{enumerate}
 \end{example}
 
 \begin{proposition}[極限の一意性と有界性]\label{prop:01-limits}
-(1) 収束列の極限はただ一つである：$x_n\to\alpha$ かつ $x_n\to\beta$ ならば $\alpha=\beta$．
-(2) 収束列は有界である：$x_n\to\alpha$ ならば $\exists M>0\ \forall n\ (|x_n|\le M)$．
-(3)（順序の保存）$x_n\to\alpha$, $y_n\to\beta$ で，ある $N_0$ 以降 $x_n\le y_n$ ならば $\alpha\le\beta$．
-(4)（はさみうちの原理）$x_n\le z_n\le y_n$（$n\ge N_0$）で $x_n\to\alpha$, $y_n\to\alpha$ ならば $z_n\to\alpha$．
+次が成り立つ．
+\begin{enumerate}
+\item 収束列の極限はただ一つである：$x_n\to\alpha$ かつ $x_n\to\beta$ ならば $\alpha=\beta$．
+\item 収束列は有界である：$x_n\to\alpha$ ならば $\exists M>0\ \forall n\ (|x_n|\le M)$．
+\item （順序の保存）$x_n\to\alpha$, $y_n\to\beta$ で，ある $N_0$ 以降 $x_n\le y_n$ ならば $\alpha\le\beta$．
+\item （はさみうちの原理）$x_n\le z_n\le y_n$（$n\ge N_0$）で $x_n\to\alpha$, $y_n\to\alpha$ ならば $z_n\to\alpha$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
-(2) $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
-(3) $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
-(4) $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
+\begin{enumerate}
+\item $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
+\item $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
+\item $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
+\item $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
+\end{enumerate}
 \end{proof}
 
 \begin{remark}
@@ -185,6 +194,10 @@ $n\ge N\Rightarrow|x_n-\alpha|<\varepsilon$ ならば，$k\ge N$ で $n_k\ge k\g
 
 Cauchy 列の定義には極限値 $\alpha$ が現れない．したがって「数列が収束するか」を極限値を知らずに判定できる．
 
+\begin{remark}[隣り合う項の差が $0$ に収束するだけでは Cauchy 列にならない]\label{rem:01-non-cauchy}
+Cauchy 列の定義では，隣り合う項だけでなく $m,n\ge N$ を満たす\emph{任意の二項}の差が小さくなる必要がある．実際，$x_n\defeq\sqrt n$ は $|x_{n+1}-x_n|=\frac{1}{\sqrt{n+1}+\sqrt n}<\frac{1}{2\sqrt n}\to 0$ を満たすが，任意の $n\ge 1$ で $x_{4n}-x_n=\sqrt n\ge 1$ となるため Cauchy 列ではない．
+\end{remark}
+
 \begin{theorem}[Cauchy の収束判定法]\label{thm:01-cauchy}
 実数列 $(x_n)$ について
 \[
@@ -193,6 +206,7 @@ Cauchy 列の定義には極限値 $\alpha$ が現れない．したがって「
 \end{theorem}
 \begin{proof}
 ($\Rightarrow$) $n\ge N\Rightarrow|x_n-\alpha|<\varepsilon/2$ ならば，$m,n\ge N$ で $|x_m-x_n|\le|x_m-\alpha|+|\alpha-x_n|<\varepsilon$．
+
 ($\Leftarrow$) Cauchy 列は有界である：$\varepsilon=1$ に対する $N$ について $|x_n|\le|x_N|+1$（$n\ge N$）．Bolzano--Weierstrass の定理により収束部分列 $x_{n_k}\to\alpha$ がある．$\varepsilon>0$ に対し，$m,n\ge N\Rightarrow|x_m-x_n|<\varepsilon/2$ となる $N$ と，$k\ge K\Rightarrow|x_{n_k}-\alpha|<\varepsilon/2$ となる $K$ をとる．$n\ge N$ について $k\ge\max\{K,N\}$ を一つとれば $n_k\ge k\ge N$ で $|x_n-\alpha|\le|x_n-x_{n_k}|+|x_{n_k}-\alpha|<\varepsilon$．
 \end{proof}
 
@@ -231,6 +245,10 @@ Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$�
 \]
 と定める（$\overline\R$ における上限・下限，定義~\ref{def:01-extended}）．$s_n=\sup_{k\ge n}x_k$ は単調非増加，$i_n=\inf_{k\ge n}x_k$ は単調非減少なので，$\limsup x_n=\lim s_n$, $\liminf x_n=\lim i_n$（$\overline\R$ における極限）である．
 \end{definition}
+
+\begin{example}[上極限・下極限の具体計算]\label{ex:01-limsup-basic}
+$x_n\defeq(-1)^n\bigl(1+\frac1n\bigr)$（$n\ge1$）を考える．$n$ 番目以降の上限 $s_n=\sup_{k\ge n}x_k$ は偶数の $n$ で $1+\frac1n$，奇数の $n$ で $1+\frac1{n+1}$ となり単調に $1$ へ下がる．同様に $i_n=\inf_{k\ge n}x_k$ は単調に $-1$ へ上がる．したがって $\sup_{n\ge1}x_n=\frac32$ だが $\limsup_{n\to\infty}x_n=1$，$\inf_{n\ge1}x_n=-2$ だが $\liminf_{n\to\infty}x_n=-1$ であり，上極限・下極限は最初の有限個の項には影響されない．
+\end{example}
 
 \begin{definition}[集積値]
 \index{しゅうせきち@集積値}%
@@ -287,7 +305,18 @@ $x_n\to\alpha$ ならば $\displaystyle\frac1n\sum_{k=1}^nx_k\to\alpha$．また
 \end{proof}
 
 \begin{example}
-$\displaystyle\lim_{n\to\infty}\frac{1^k+2^k+\dots+n^k}{n^{k+1}}=\frac1{k+1}$（$k\in\N$）．Stolz--Cesàro により $\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}$ の極限を求めればよく，分母を二項展開すると $(k+1)n^k+(\text{$n$ の $k-1$ 次以下})$ なので極限は $\frac1{k+1}$．また $y_n=\frac{n^n}{n!}$ について $\frac{y_{n+1}}{y_n}=(1+\frac1n)^n\to e$ であるから，系~\ref{cor:01-cesaro} の後半を $x_k=y_{k+1}/y_k$（$k=1,\dots,n$）に適用して $\bigl(y_{n+1}/y_1\bigr)^{1/n}=\frac{(n+1)^{1+1/n}}{\sqrt[n]{(n+1)!}}\to e$ を得る（$(n+1)^{1/n}\to1$ と合わせて $\frac{n+1}{\sqrt[n]{(n+1)!}}\to e$）．
+\begin{enumerate}
+\item 任意の $k\in\N$ に対し
+\[
+\lim_{n\to\infty}\frac{1^k+2^k+\dots+n^k}{n^{k+1}}=\frac1{k+1}.
+\]
+実際，Stolz--Cesàro の定理により $\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}$ の極限を求めればよく，分母を二項展開すると $(k+1)n^k+(\text{$n$ の $k-1$ 次以下})$ なので極限は $\frac1{k+1}$ である．
+\item $y_n\defeq\frac{n^n}{n!}$ とおくと $\frac{y_{n+1}}{y_n}=\bigl(1+\frac1n\bigr)^n\to e$ である．系~\ref{cor:01-cesaro} の後半を $x_k\defeq y_{k+1}/y_k$（$k=1,\dots,n$）に適用すると
+\[
+\bigl(y_{n+1}/y_1\bigr)^{1/n}=\frac{(n+1)^{1+1/n}}{\sqrt[n]{(n+1)!}}\longrightarrow e
+\]
+を得る．$(n+1)^{1/n}\to1$ と合わせて $\displaystyle\lim_{n\to\infty}\frac{n+1}{\sqrt[n]{(n+1)!}}=e$ が従う．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:01-2} の演習}
