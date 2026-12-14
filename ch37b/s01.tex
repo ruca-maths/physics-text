@@ -1,0 +1,70 @@
+\section{連続体の運動学と Cauchy の運動方程式}\label{sec:37b-1}
+
+$(M,g)$ を向き付けられた $n$ 次元 Riemann 多様体とし，連続体（流体または弾性体）が時刻 $t\in I\subset\R$ に占める運動を，初期配置から時刻 $t$ の位置への滑らかな微分同相の族 $\eta_t\colon M\to M$（$\eta_{t_0}=\id_M$）で表す．このとき空間座標上の\textbf{Euler 速度場}\index{Eulerそくどば@Euler 速度場}は
+\[
+u_t(x)\defeq\bigl(\partial_t\eta_t\bigr)\bigl(\eta_t^{-1}(x)\bigr)\in\mathfrak X(M)
+\]
+と定義され，各点 $x\in M$ の空間的勾配と時間微分を結ぶ演算子として\textbf{物質微分}\index{ぶっしつびぶん@物質微分} $D_t\defeq\partial_t+\nabla_{u_t}$（スカラー場 $f$ に対しては $D_t f=\partial_t f+u_t(f)$，ベクトル場 $v$ に対しては $D_t v=\partial_t v+\nabla_{u_t}v$）が定まる．流体粒子の運動追跡（\textbf{Lagrange 記述}）から空間固定観測（\textbf{Euler 記述}）への換算を与えるのが次の補題である．
+
+\begin{lemma}[Reynolds の輸送定理と連続の方程式]\label{lem:37b-reynolds}
+\index{Reynoldsのゆそうていり@Reynolds の輸送定理}\index{れんぞくのほうていしき@連続の方程式}%
+$\eta_t$ を時間依存ベクトル場 $u_t$ の流れとし，$\rho_t\in C^\infty(M)$ を時刻 $t$ の質量密度，$f_t\in C^\infty(M)$ を任意の滑らかな場とする．$\Omega_0\subset M$ を滑らかな境界をもつ任意のコンパクト領域，$\Omega_t\defeq\eta_t(\Omega_0)$ とおくとき次が成り立つ．
+\begin{enumerate}
+\item \emph{Reynolds の輸送定理}：
+\[
+\frac{\dd}{\dd t}\int_{\Omega_t}f_t\,\dd\vol=\int_{\Omega_t}\Bigl(\partial_t f_t+\dvg(f_t u_t)\Bigr)\dd\vol=\int_{\Omega_t}\Bigl(D_t f_t+f_t\,\dvg u_t\Bigr)\dd\vol.
+\]
+\item 任意の $\Omega_0$ に対して質量 $\int_{\Omega_t}\rho_t\,\dd\vol$ が時刻 $t$ によらず保存することと，\textbf{連続の方程式}
+\[
+\partial_t\rho_t+\dvg(\rho_t u_t)=0\qquad(\text{すなわち }D_t\rho_t+\rho_t\,\dvg u_t=0)
+\]
+が成り立つことは同値である．さらにこれが成り立つとき，任意の滑らかなスカラー場 $f_t$ について $\frac{\dd}{\dd t}\int_{\Omega_t}\rho_t f_t\,\dd\vol=\int_{\Omega_t}\rho_t(D_t f_t)\,\dd\vol$ が成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) 積分変数を $\Omega_0$ 上に引き戻すと $\int_{\Omega_t}f_t\,\dd\vol=\int_{\Omega_0}\eta_t^*(f_t\,\dd\vol)$ である．流れ $\eta_t$ の時間微分に関する Cartan の公式（\chref{ch:18} \S\ref{sec:18-3}）と発散の定義 $\mathcal L_{u_t}\vol=(\dvg u_t)\vol$（\chref{ch:25} 命題~\ref{prop:25-divergence}）により
+\[
+\frac{\dd}{\dd t}\bigl(\eta_t^*(f_t\,\dd\vol)\bigr)=\eta_t^*\Bigl((\partial_t f_t)\vol+\mathcal L_{u_t}(f_t\vol)\Bigr)=\eta_t^*\Bigl(\bigl(\partial_t f_t+u_t(f_t)+f_t\dvg u_t\bigr)\vol\Bigr)
+\]
+となる．$\dvg(f_t u_t)=u_t(f_t)+f_t\dvg u_t$ ゆえ，変数変換を戻せば第 1 式および第 2 式を得る．
+(2) $f_t=\rho_t$ として (1) を用いると $\frac{\dd}{\dd t}\int_{\Omega_t}\rho_t\,\dd\vol=\int_{\Omega_t}(\partial_t\rho_t+\dvg(\rho_t u_t))\,\dd\vol$ であり，連続関数が任意の領域 $\Omega_t$ 上の積分で $0$ になることは被積分関数が恒等的に $0$ であることと同値である．最後の等式は (1) を $f_t$ の代わりに $\rho_t f_t$ に適用し，$D_t(\rho_t f_t)+\rho_t f_t\dvg u_t=(D_t\rho_t+\rho_t\dvg u_t)f_t+\rho_t D_t f_t=\rho_t D_t f_t$ と整理すれば従う．
+\end{proof}
+
+連続体の部分領域 $\Omega_t$ に働く力は，体積力（密度 $b_t\in\mathfrak X(M)$）と境界 $\partial\Omega_t$ の面要素（外向き単位法線 $\nu$）を通して隣接部分から受ける表面力からなる．Cauchy の原理により表面力ベクトルが法線 $\nu$ に線形に依存すること（$t_\nu=\sigma(\nu^\flat,\cdot)$，ここで $\sigma$ は $(2,0)$ 型テンソル場）と，任意の領域での角運動量保存（Riemann 計量の平行性から局所直交座標・平坦空間 $\R^n$ で成分ごとに評価できる）を要請すると，$\sigma$ は対称テンソル $\sigma^{ij}=\sigma^{ji}$ となる（\textbf{Cauchy 応力テンソル}\index{Cauchyおうりょくてんそる@Cauchy 応力テンソル}）．
+
+\begin{theorem}[Cauchy の運動方程式]\label{thm:37b-cauchy-eom}
+\index{Cauchyのうんどうほうていしき@Cauchy の運動方程式}%
+$\R^n$ 上の領域（または一般の向き付けられた Riemann 多様体 $(M,g)$）において，質量保存則 $\partial_t\rho+\dvg(\rho u)=0$ が成り立つとする．任意の物質領域 $\Omega_t=\eta_t(\Omega_0)$ と任意の平行（$\R^n$ の定値ベクトル）な試験場または共変定数場 $c$ に対して運動量平衡則
+\[
+\frac{\dd}{\dd t}\int_{\Omega_t}\rho\,g(u_t,c)\,\dd\vol=\int_{\Omega_t}\rho\,g(b_t,c)\,\dd\vol+\int_{\partial\Omega_t}\sigma(c^\flat,\nu^\flat)\,\dd S
+\]
+が成り立つならば，連続体は次の\textbf{Cauchy の運動方程式}を満たす（ここで $\dd S=\iota_\nu\vol$ は境界の体積形式，$(\dvg\sigma)^i\defeq\nabla_j\sigma^{ji}$）：
+\[
+\rho\bigl(\partial_t u_t+\nabla_{u_t}u_t\bigr)=\dvg\sigma+\rho b_t.
+\]
+\end{theorem}
+\begin{proof}
+まず左辺に補題~\ref{lem:37b-reynolds}(2) を $f_t=g(u_t,c)$ として適用し，$\nabla c=0$（$\R^n$ の定数ベクトル場の拡張）および計量両立性（$\nabla g=0$）を用いると，
+\[
+\frac{\dd}{\dd t}\int_{\Omega_t}\rho\,g(u_t,c)\,\dd\vol=\int_{\Omega_t}\rho\,D_t\bigl(g(u_t,c)\bigr)\,\dd\vol=\int_{\Omega_t}\rho\,g(\partial_t u_t+\nabla_{u_t}u_t,c)\,\dd\vol
+\]
+となる．次に右辺第 2 項の表面積分に Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}・\chref{ch:25} 命題~\ref{prop:25-divergence} の発散定理）を適用するため，ベクトル場 $W$ を $g(W,v)\defeq\sigma(c^\flat,v^\flat)$ で定義すると，$\nabla c=0$ かつ $\nabla g=0$ より $\dvg W=\nabla_j(\sigma^{ij}c_i)=(\nabla_j\sigma^{ij})c_i=g(\dvg\sigma,c)$ である（$\sigma$ の対称性より $\nabla_j\sigma^{ij}=\nabla_j\sigma^{ji}$）．したがって $\int_{\partial\Omega_t}\sigma(c^\flat,\nu^\flat)\,\dd S=\int_{\partial\Omega_t}g(W,\nu)\,\dd S=\int_{\Omega_t}g(\dvg\sigma,c)\,\dd\vol$ となる．以上より任意の $\Omega_t$ について $\int_{\Omega_t}g\bigl(\rho(\partial_t u_t+\nabla_{u_t}u_t)-\dvg\sigma-\rho b_t,c\bigr)\,\dd\vol=0$ が成り立つので，$\Omega_t$ の任意性と各点で基底をなす定数ベクトル $c$ の任意性から Cauchy の運動方程式が従う．
+\end{proof}
+
+Cauchy 応力テンソル $\sigma$ に具体的な物質の\textbf{構成則}を与えると，物理学の標準的な偏微分方程式が導かれる：
+\begin{enumerate}
+\item \emph{非圧縮完全流体（Euler 方程式）}：$\sigma=-p\,g^{-1}$（$p$ は圧力関数）とおくと $(\dvg\sigma)^i=-g^{ij}\partial_j p=-(\grad p)^i$ となり，密度一定のとき（単位 $\rho=1$ で）次節の非圧縮 Euler 方程式 $\partial_t u+\nabla_u u=-\grad p$ を得る．
+\item \emph{非圧縮粘性流体（Navier--Stokes 方程式）}：速度場の対称化勾配（変形速度テンソル）$(\operatorname{Def}u)_{ij}\defeq\frac12(\nabla_i u_j+\nabla_j u_i)$ に対し，$\sigma=-p\,g^{-1}+2\nu(\operatorname{Def}u)^{\sharp\sharp}$（動粘性係数 $\nu>0$）とおくと，
+\[
+\rho(\partial_t u+\nabla_u u)=-\grad p+2\nu\dvg(\operatorname{Def}u)+\rho b
+\]
+（$\R^n$ の非圧縮流 $\dvg u=0$ では $2\dvg(\operatorname{Def}u)=\Delta u$）が得られる（\textbf{Navier--Stokes 方程式}\index{Navier--Stokesほうていしき@Navier--Stokes 方程式}）．
+\item \emph{等方線形弾性体（Navier--Cauchy 方程式）}：微小変位場 $w$ に対するひずみテンソル $\varepsilon\defeq\operatorname{Def}w$ と Lamé 定数 $\lambda,\mu$（$\mu>0$）を用いて $\sigma=\lambda(\dvg w)g^{-1}+2\mu\varepsilon^{\sharp\sharp}$ とおくと，$\R^3$ では線形波動系 $\rho\partial_t^2 w=(\lambda+\mu)\grad(\dvg w)+\mu\Delta w+\rho b$ を得て，縦波（P 波）と横波（S 波）の 2 種の弾性波が現れる．
+\end{enumerate}
+
+\begin{exercise}\label{ex:37b-s1-bernoulli}
+$\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，ベクトル恒等式 $(\mathbf u\cdot\nabla)\mathbf u=\frac12\nabla|\mathbf u|^2-\mathbf u\times(\rot\mathbf u)$ を用いて，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}）を示せ．
+\end{exercise}
+\begin{solution}
+Euler 方程式に上記のベクトル恒等式を代入すると $-\mathbf u\times(\rot\mathbf u)=-\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)$ となる．右辺の勾配ベクトルに速度 $\mathbf u$ との内積をとると左辺は $\mathbf u\cdot(\mathbf u\times\rot\mathbf u)=0$ ゆえ $\mathbf u\cdot\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)=0$ である．流線 $\dot\gamma(t)=\mathbf u(\gamma(t))$ に沿った微分 $\frac{\dd}{\dd t}\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)(\gamma(t))$ が $0$ となるため，Bernoulli 量は各流線に沿って保存する．
+\end{solution}

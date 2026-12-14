@@ -2,37 +2,28 @@
 
 \begin{physics}
 \textbf{可逆な力学と不可逆な現象.}
-本章の結果は，不可逆性が「力学法則」ではなく「確率的な典型性と初期条件」から生じることを示す．H 定理（定理~\ref{thm:53-h-theorem}）は Boltzmann 方程式という極限方程式についての定理であり，ゆらぎの定理（定理~\ref{thm:53-fluctuation}）は，エントロピー生成が負になる事象も起こるが指数的に稀であることを定量的に述べる．小さな系（生体分子モーター，コロイド粒子）では，このゆらぎが実験で観測されている．
+本章の結果は，不可逆性が「力学法則」ではなく「確率的な典型性と初期条件」から生じることを示す．H 定理（定理~\ref{thm:53-h-theorem}）は Boltzmann 方程式という極限方程式についての定理であり，一方，有限系や熱浴と結合した確率過程におけるエントロピー生成の負の揺らぎと線形応答理論は次章 \chref{ch:53b}（特に定理~\ref{thm:53-fluctuation} のゆらぎの定理）で厳密に定式化する．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:53-counter}
 \begin{enumerate}
 \item \emph{Gibbs エントロピーは Hamilton 力学で一定.} Liouville 方程式の解について $-\int f_N\log f_N$ は保存される（\S\ref{sec:53-2} の注意）．エントロピー増大には粗視化（周辺化，巨視状態への射影）が必要である．
 \item \emph{H 定理は Boltzmann 方程式の解について成り立つが，すべての時間で Lanford の定理が成り立つわけではない.} Lanford の定理の時間 $T$ を超えて，Boltzmann 方程式が剛体球系を近似するかは（\cite{T08} の時点で）未解決である．
-\item \emph{詳細つり合いのない定常状態では $S_n$ は平均的に増大し続ける}：$\mathbb E[S_n]/n\to\sigma>0$（エントロピー生成率）．
 \end{enumerate}
 \end{remark}
 
 \Exercises
 
-\begin{exercise}\label{ex:53-end-two-state}
-2 状態 $\{0,1\}$ の Markov 連鎖で $w(0,1)=a$, $w(1,0)=b$（$a,b>0$）とする．定常分布を求め，$p_t(1)$ の時間発展を解き，指数的に $\pi$ に収束することを確かめよ．
+\begin{exercise}\label{ex:53-end-local-maxwellian}
+局所平衡 Maxwell 分布 $M_{\rho,u,\theta}(v)=\frac{\rho}{(2\pi\theta)^{3/2}}\exp\bigl(-\frac{|v-u|^2}{2\theta}\bigr)$（命題~\ref{prop:53-euler-ce}(2)）について，速度積分 $\int_{\R^3} M_{\rho,u,\theta}(v)\,\dd v=\rho$，$\int_{\R^3}v M_{\rho,u,\theta}(v)\,\dd v=\rho u$，$\int_{\R^3}\frac{1}{2}|v-u|^2 M_{\rho,u,\theta}(v)\,\dd v=\frac{3}{2}\rho\theta$，および状態方程式 $p\defeq\frac{1}{3}\int_{\R^3}|v-u|^2 M_{\rho,u,\theta}\,\dd v=\rho\theta$ を Gauss 積分から直接確かめ，さらに衝突積分の弱形式（補題~\ref{lem:53-weak}）により $Q(M_{\rho,u,\theta},M_{\rho,u,\theta})=0$ となることを示せ．
 \end{exercise}
 \begin{solution}
-$\pi=(\frac b{a+b},\frac a{a+b})$（詳細つり合い $\pi(0)a=\pi(1)b$ も満たす）．$\frac{\dd}{\dd t}p_t(1)=ap_t(0)-bp_t(1)=a-(a+b)p_t(1)$ から $p_t(1)=\frac a{a+b}+\bigl(p_0(1)-\frac a{a+b}\bigr)e^{-(a+b)t}$．
-\end{solution}
-
-\begin{exercise}\label{ex:53-end-ring}
-状態 $\Z/3\Z$ 上で $w(x,x+1)=p$, $w(x,x-1)=q$（$p,q>0$, $p\ne q$）とする．定常分布が一様分布であることを示し，詳細つり合いが成り立たないこと，および対応する離散時間の跳躍連鎖（$P(x,x+1)=\frac{p}{p+q}$, $P(x,x-1)=\frac{q}{p+q}$）で経路 $0\to1\to2\to0$ のエントロピー生成が $3\log(p/q)$ であることを確かめよ．
-\end{exercise}
-\begin{solution}
-一様分布 $\pi=\frac13$ について $\sum_{x\ne y}\pi(x)w(x,y)=\frac13(p+q)=\pi(y)\lambda(y)$ なので定常．$\pi(x)w(x,x+1)=\frac p3\ne\frac q3=\pi(x+1)w(x+1,x)$．跳躍連鎖では $\frac{P(x,x+1)}{P(x+1,x)}=\frac{p}{q}$ なので，経路 $0\to1\to2\to0$ のエントロピー生成は $\sum\log\frac{P(x,x+1)}{P(x+1,x)}=3\log\frac pq$ で，境界項 $\log\frac{\pi(0)}{\pi(0)}=0$．1 段あたり $\log\frac pq$ である．
+$c\defeq v-u$ とおいて 3 次元正規分布 $(2\pi\theta)^{-3/2}e^{-|c|^2/(2\theta)}$ の積率（\chref{ch:10}）を評価すれば，$\int c_i M\,\dd c=0$，$\int c_i^2 M\,\dd c=\rho\theta$（$i=1,2,3$），したがって $\int M\,\dd v=\rho$，$\int v M\,\dd v=\rho u$，$\int\frac12|v-u|^2 M\,\dd v=\frac{3}{2}\rho\theta$，および $p=\frac{1}{3}\cdot 3\rho\theta=\rho\theta$ を得る．また剛体球の弾性衝突 $v'+v'_*=v+v_*$, $|v'|^2+|v'_*|^2=|v|^2+|v_*|^2$ より $\log\bigl(M(v')M(v'_*)\bigr)-\log\bigl(M(v)M(v_*)\bigr)=-\frac{1}{2\theta}\bigl(|v'-u|^2+|v'_*-u|^2-|v-u|^2-|v_*-u|^2\bigr)=0$ であるから，$M'M'_*-MM_*=0$ となり $Q(M,M)=0$ が従う．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
 \item \cite{T08}（主）：Boltzmann 方程式，衝突不変量の特徴づけ，剛体球の力学の大域的存在，Lanford の定理（\RLabel{引用}）．
-\item \cite{T15}（主）：Markov 過程の非平衡統計力学，平衡への収束，Gallavotti--Cohen，線形応答（\RLabel{引用}）．
 \item \cite{T09}：典型性と過去仮説．\cite{T07}, \cite{T13}：補足．
 \item 併読を勧める標準的な教科書：\cite{B20}, \cite{B63}, \cite{B83}．
 \end{itemize}
