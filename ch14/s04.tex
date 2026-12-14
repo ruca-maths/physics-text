@@ -46,7 +46,11 @@ M_h(x,r)\defeq\frac{1}{\omega_{n-1}}\int_{S^{n-1}}h(x+r\omega)\,\dd\sigma(\omega
 を満たす．
 \end{lemma}
 \begin{proof}
-$r>0$ に対し $\partial_r M_u(t,x,r)=\frac{1}{\omega_{n-1}}\int_{S^{n-1}}\nabla u(t,x+r\omega)\cdot\omega\,\dd\sigma(\omega)$ である．球 $B(x,r)$ 上で発散定理（\chref{ch:18}）を用いると
+$r>0$ に対し $\partial_r M_u(t,x,r)=\frac{1}{\omega_{n-1}}\int_{S^{n-1}}\nabla u(t,x+r\omega)\cdot\omega\,\dd\sigma(\omega)$ である．$0<\varepsilon<r$ に対し，定理~\ref{thm:14-finite-speed} の証明と同様に非増加な $\eta_\varepsilon\in C^\infty(\R)$（$s\le r-\varepsilon$ で $1$，$s\ge r$ で $0$）をとり $\chi_\varepsilon(y)\defeq\eta_\varepsilon(|y-x|)\in C_c^\infty(\R^n)$ とおくと，$u\in C^2$ より Fubini の定理（\chref{ch:08} 定理~\ref{thm:08-fubini}）と 1 変数の部分積分および極座標変換から
+\[
+\int_{\R^n}\chi_\varepsilon(y)\,\Delta u(t,y)\,\dd y=-\int_{\R^n}\eta_\varepsilon'(|y-x|)\,\nabla u(t,y)\cdot\frac{y-x}{|y-x|}\,\dd y=-\int_0^\infty\eta_\varepsilon'(\rho)\,\rho^{n-1}\Bigl(\int_{S^{n-1}}\nabla u(t,x+\rho\omega)\cdot\omega\,\dd\sigma(\omega)\Bigr)\dd\rho
+\]
+を得る．$\int_{r-\varepsilon}^r(-\eta_\varepsilon'(\rho))\,\dd\rho=1$，$-\eta_\varepsilon'\ge0$ と被積分関数の連続性，および左辺での優収束定理（$\chi_\varepsilon\to\1_{B(x,r)}$）により $\varepsilon\downarrow 0$ の極限をとって極座標で表すと
 \[
 \int_{S^{n-1}}\nabla u(t,x+r\omega)\cdot\omega\,\dd\sigma(\omega)=\frac{1}{r^{n-1}}\int_{|y-x|<r}\Delta u(t,y)\,\dd y=\frac{1}{r^{n-1}}\int_0^r \rho^{n-1}\Bigl(\int_{S^{n-1}}\Delta u(t,x+\rho\omega)\,\dd\sigma(\omega)\Bigr)\dd\rho
 \]
@@ -57,9 +61,9 @@ $r>0$ に対し $\partial_r M_u(t,x,r)=\frac{1}{\omega_{n-1}}\int_{S^{n-1}}\nabl
 \index{Kirchhoffのこうしき@Kirchhoff の公式}%
 $n=3$ とし，$u\in C^2(\R^{1+3})$ を初期値 $u(0,\cdot)=f$，$\partial_t u(0,\cdot)=g$ をもつ $\Box u=0$ の解とする（逆に $f\in C^3(\R^3), g\in C^2(\R^3)$ ならば下の表示式が $C^2$ 解を与える）．このとき任意の $(t,x)\in\R^{1+3}$ で
 \[
-u(t,x)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)=\frac{1}{4\pi t^2}\int_{|y-x|=t}\bigl(f(y)+\nabla f(y)\cdot(y-x)+t\,g(y)\bigr)\dd S(y)
+u(t,x)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)=\frac{1}{4\pi t^2}\int_{|y-x|=|t|}\bigl(f(y)+\nabla f(y)\cdot(y-x)+t\,g(y)\bigr)\dd S(y)
 \]
-が成り立つ（右辺の面積分は $t\ne 0$ で，$y-x=t\omega$ の表式を $t<0$ でもそのまま用いる）．
+が成り立つ（右辺の面積分は $t\ne 0$ で定義され，$t<0$ でも球面 $|y-x|=|t|$ 上の面積分としてそのまま成立する；$y-x=t\omega$ と変数変換すれば $S^2$ の反転対称性 $\omega\mapsto-\omega$ から導かれる）．
 \end{theorem}
 \begin{proof}
 $n=3$ のとき $U(t,r)\defeq r\,M_u(t,x,r)$ とおくと，$\partial_r^2 U=r(\partial_r^2 M_u+\frac{2}{r}\partial_r M_u)=r\partial_t^2 M_u=\partial_t^2 U$（補題~\ref{lem:14-darboux}）が $r>0$ で成り立ち，$M_u$ が $r$ に関し偶かつ $C^2$ であることから $U$ は $(t,r)\in\R^2$ 上の奇関数として $C^2$ であり 1 次元波動方程式 $\partial_t^2 U=\partial_r^2 U$ を満たす．初期条件は $U(0,r)=r\,M_f(x,r)$，$\partial_t U(0,r)=r\,M_g(x,r)$ ゆえ，1 次元 d'Alembert 公式（演習~\ref{ex:14-s4-dalembert}）により $\phi(s)\defeq s\,M_f(x,s)$ とおけば
