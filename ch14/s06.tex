@@ -6,3 +6,31 @@
 $A_j,F$ が滑らかで $F(0)=0$ かつ $s>\frac n2+1$ とする．$u_0\in H^s(\R^n;\C^N)$ に対し $T>0$ と一意な解 $u\in C([0,T),H^s)\cap C^1([0,T),H^{s-1})$ が存在し，$T$ は $\norm{u_0}_{H^s}$ の上界にのみ依存する．最大存在時間 $T^*<\infty$ ならば $\sup_{t\in[0,T^*)}\norm{u(t)}_{L^\infty}=\infty$ または $\int_0^{T^*}\norm{\nabla u(t)}_{L^\infty}\dd t=\infty$．
 \end{theorem}
 この定理は本書の論理の外にある参考事項であり，本書のどの証明にも用いない．証明は，線形化した問題の反復，Sobolev 空間での積と合成の評価（いわゆる Moser 型評価）および交換子評価（微分と係数掛け算の交換子の $L^2$ 評価，補題~\ref{lem:14-friedrichs} の高階版）を要し，\cite{R26}（二階の準線形双曲型方程式と Einstein 方程式），\cite{R12}（現代的な概観）にある．Einstein 方程式の初期値問題（後の ch44）では，必要な形の局所存在定理をその章で改めて定式化する．
+
+\begin{proposition}[Sobolev 空間の Banach 代数性]\label{prop:14-sobolev-algebra}
+\index{Sobolevくうかんのだいすうせい@Sobolev 空間の代数性}%
+$s>n/2$ とする．任意の $u,v\in H^s(\R^n)$ に対し積 $uv$ は $H^s(\R^n)$ に属し，$n,s$ のみによる定数 $C_s>0$ が存在して
+\[
+\norm{uv}_{H^s}\le C_s\norm{u}_{H^s}\norm{v}_{H^s}
+\]
+が成り立つ（ここで $\norm{u}_{H^s}^2\defeq\int_{\R^n}(1+|\xi|^2)^s|\hat u(\xi)|^2\dd\xi$ とする）．
+\end{proposition}
+\begin{proof}
+$s>n/2$ より $M_s^2\defeq\int_{\R^n}(1+|\xi|^2)^{-s}\dd\xi<\infty$ である．まず $u,v\in\Sch(\R^n)$ とし，$U(\xi)\defeq(1+|\xi|^2)^{s/2}|\hat u(\xi)|$，$V(\xi)\defeq(1+|\xi|^2)^{s/2}|\hat v(\xi)|$ とおく．Cauchy--Schwarz の不等式から $\norm{\hat u}_{L^1}=\int_{\R^n}(1+|\xi|^2)^{-s/2}U(\xi)\dd\xi\le M_s\norm{u}_{H^s}$，同様に $\norm{\hat v}_{L^1}\le M_s\norm{v}_{H^s}$ を得る．また任意の $\xi,\eta\in\R^n$ に対し三角不等式から $|\xi|\le|\xi-\eta|+|\eta|$ ゆえ
+\[
+1+|\xi|^2\le 1+2|\xi-\eta|^2+2|\eta|^2\le 4\max\bigl(1+|\xi-\eta|^2,\,1+|\eta|^2\bigr)
+\]
+であり，$s>0$ より $(1+|\xi|^2)^{s/2}\le 2^s\bigl((1+|\xi-\eta|^2)^{s/2}+(1+|\eta|^2)^{s/2}\bigr)$ が成り立つ．ch13 のユニタリ Fourier 変換のもとで $\widehat{uv}(\xi)=(2\pi)^{-n/2}(\hat u*\hat v)(\xi)$ であるから，
+\[
+(1+|\xi|^2)^{s/2}|\widehat{uv}(\xi)|\le (2\pi)^{-n/2}2^s\Bigl((U*|\hat v|)(\xi)+(|\hat u|*V)(\xi)\Bigr).
+\]
+Young の畳み込み不等式（$\norm{f*g}_{L^2}\le\norm{f}_{L^1}\norm{g}_{L^2}$）を適用すれば
+\[
+\norm{uv}_{H^s}\le (2\pi)^{-n/2}2^s\bigl(\norm{U}_{L^2}\norm{\hat v}_{L^1}+\norm{\hat u}_{L^1}\norm{V}_{L^2}\bigr)\le 2^{s+1}(2\pi)^{-n/2}M_s\norm{u}_{H^s}\norm{v}_{H^s}
+\]
+を得る．一般の $u,v\in H^s(\R^n)$ については $\Sch(\R^n)$ の稠密性から $u_k\to u$，$v_k\to v$（$H^s$）をとると，Sobolev の埋め込み定理（ch13 定理~\ref{thm:13-sobolev-embedding}）により $u_k\to u$，$v_k\to v$ は $L^\infty$（したがって一様）収束し，$u_kv_k\to uv$ は $\Sch'$ で収束する．一方上の評価より $\{u_kv_k\}$ は $H^s$ の Cauchy 列となるため $uv\in H^s(\R^n)$ かつ同じ評価が成立する．
+\end{proof}
+
+\begin{remark}[準線形定理~\ref{thm:14-quasilinear} で $s>\frac n2+1$ を仮定する理由]
+$s>\frac n2+1$ ならば $s-1>\frac n2$ となるため，命題~\ref{prop:14-sobolev-algebra} と Sobolev の埋め込み定理により係数 $A_j(u)$ の微分 $\nabla A_j(u)$ や積 $A_j(u)\partial_ju$ が $H^{s-1}$ 内で安定して制御され，これが非線形反復列の収束を支える．
+\end{remark}
