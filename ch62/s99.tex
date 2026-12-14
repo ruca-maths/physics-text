@@ -29,6 +29,63 @@ $\Psi\in\mathcal F^{(n)}_\pm$ について $a^*(e_k)a(e_k)\Psi=n\,P_\pm(e_k\otim
 $b\Omega_r=0$ から漸化式 $\cosh r\sqrt{n+1}c_{n+1}+\sinh r\sqrt nc_{n-1}=0$．奇数項は $0$，$c_{2m}=(-\tanh r)^m\frac{\sqrt{(2m)!}}{2^mm!}c_0$．$\sum_m\frac{(2m)!}{4^m(m!)^2}\tanh^{2m}r=(1-\tanh^2r)^{-1/2}=\cosh r$ から $|c_0|^2=(\cosh r)^{-1}$．よって $|\ip\Omega{\Omega_r}|=|c_0|=(\cosh r)^{-1/2}$．
 \end{solution}
 
+\begin{exercise}\label{ex:62-end-coherent}
+定義~\ref{def:62-coherent} の指数ベクトル $\varepsilon(\eta)=\sum_{n=0}^\infty\frac{\eta^{\otimes n}}{\sqrt{n!}}$（$\eta\in\mathfrak h$）およびコヒーレント状態 $\ket{\eta}\defeq e^{-\norm\eta^2/2}\varepsilon(\eta)$ について次を示せ：
+\begin{enumerate}
+\item $\ip{\varepsilon(\eta_1)}{\varepsilon(\eta_2)}=e^{\ip{\eta_1}{\eta_2}}$，および $\abs{\ip{\eta_1}{\eta_2}}^2=e^{-\norm{\eta_1-\eta_2}^2}$．
+\item 定理~\ref{thm:62-weyl} の Weyl 作用素を真空 $\Omega$ に作用させた状態 $W(f)\Omega$ は $\eta=\frac{\ii}{\sqrt2}f$ のコヒーレント状態 $\ket{\frac{\ii}{\sqrt2}f}$ に一致する．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\eta^{\otimes n}\in\mathcal F_+^{(n)}$ かつ異なる粒子数部分空間は直交するので，$\ip{\eta_1^{\otimes n}}{\eta_2^{\otimes m}}=\delta_{nm}\ip{\eta_1}{\eta_2}^n$ である．よって $\ip{\varepsilon(\eta_1)}{\varepsilon(\eta_2)}=\sum_{n=0}^\infty\frac{\ip{\eta_1}{\eta_2}^n}{n!}=e^{\ip{\eta_1}{\eta_2}}$．正規化因子を掛けると $\abs{\ip{\eta_1}{\eta_2}}^2=\exp\bigl(-\norm{\eta_1}^2-\norm{\eta_2}^2+2\operatorname{Re}\ip{\eta_1}{\eta_2}\bigr)=e^{-\norm{\eta_1-\eta_2}^2}$ を得る．
+(2) 定理~\ref{thm:62-weyl} の証明の展開 $W(f)\Omega=e^{-\norm f^2/4}\exp\bigl(\frac{\ii}{\sqrt2}a^*(f)\bigr)\Omega$ に，$a^*(f)^n\Omega=\sqrt{n!}\,f^{\otimes n}$ を代入すると，
+\[
+W(f)\Omega=e^{-\norm f^2/4}\sum_{n=0}^\infty\frac{1}{n!}\left(\frac{\ii}{\sqrt2}\right)^n\sqrt{n!}\,f^{\otimes n}
+=e^{-\norm{\eta}^2/2}\sum_{n=0}^\infty\frac{\eta^{\otimes n}}{\sqrt{n!}}=\ket{\eta}\qquad\left(\eta\defeq\frac{\ii}{\sqrt2}f\right)
+\]
+が直ちに従う（また一般の $\eta\in\mathfrak h$ についても，同じ計算法で $W(-\ii\sqrt2\eta)\Omega=\ket\eta$ となる）．
+\end{solution}
+
+\begin{exercise}\label{ex:62-end-nonregular}
+定義~\ref{def:62-regular} の「正則性」の仮定が落とされたときの反例を構成せよ．1 自由度 $\mathfrak h=\C$（$\sigma(z,w)=\operatorname{Im}(\bar zw)$）の Weyl 代数 $\operatorname{CCR}(\C,\sigma)$ に対し，Hilbert 空間 $\Hil=\ell^2(\R^2)$（標準正規直交基底 $\{e_{(q,p)}\}_{(q,p)\in\R^2}$）上で
+\[
+\pi(W(x+\ii y))e_{(q,p)}\defeq e^{\frac\ii2(yq-xp)}e_{(q+x,p+y)}\qquad(x,y\in\R)
+\]
+と定める．これが $\operatorname{CCR}(\C,\sigma)$ のユニタリ表現を定める一方，任意の $f\ne 0$ に対し $t\mapsto\pi(W(tf))$ が $t=0$ で強連続でなく，場の作用素 $\Phi_\pi(f)$ が存在しないことを示せ．
+\end{exercise}
+\begin{solution}
+各 $\pi(W(f))$ は正規直交基底を絶対値 $1$ の位相を付けて全単射に移すのでユニタリ作用素である．$f_1=x_1+\ii y_1$，$f_2=x_2+\ii y_2$ に対し $\sigma(f_1,f_2)=\operatorname{Im}((x_1-\ii y_1)(x_2+\ii y_2))=x_1y_2-y_1x_2$ であり，
+\begin{align*}
+\pi(W(f_1))\pi(W(f_2))e_{(q,p)}
+&=e^{\frac\ii2(y_2q-x_2p)}e^{\frac\ii2(y_1(q+x_2)-x_1(p+y_2))}e_{(q+x_1+x_2,p+y_1+y_2)}\\
+&=e^{-\frac\ii2(x_1y_2-y_1x_2)}e^{\frac\ii2((y_1+y_2)q-(x_1+x_2)p)}e_{(q+x_1+x_2,p+y_1+y_2)}
+=e^{-\frac\ii2\sigma(f_1,f_2)}\pi(W(f_1+f_2))e_{(q,p)}
+\end{align*}
+が成り立つ．また $W(f)^*=W(-f)$ も内積から直ちに確認でき，定理~\ref{thm:62-weyl-algebra} により $\operatorname{CCR}(\C,\sigma)$ の表現が得られる．しかし $f=x+\ii y\ne 0$ ならば $t\ne 0$ で $e_{(tx,ty)}\perp e_{(0,0)}$ ゆえ $\ip{e_{(0,0)}}{\pi(W(tf))e_{(0,0)}}=\mathbf 1_{\{t=0\}}$ となり，$t=0$ で不連続（$\norm{\pi(W(tf))e_{(0,0)}-e_{(0,0)}}=\sqrt2$ for $t\ne 0$）であるため正則表現でなく Stone の定理による生成子は存在しない．
+\end{solution}
+
+\begin{exercise}\label{ex:62-end-van-hove-dressing}
+定理~\ref{thm:62-van-hove} の van Hove Hamiltonian $H=\dd\Gamma(\omega)+a(g)+a^*(g)$（$\omega(k)=\abs k$）において，赤外条件 $\xi\defeq\omega^{-1}g\in\mathfrak h$ が成り立つと仮定する．Weyl 作用素 $U\defeq W(\ii\sqrt2\,\xi)$（すなわち $U\Omega=\Psi_0=e^{-\norm\xi^2/2}\varepsilon(-\xi)$）を用いると，
+\[
+U^* a(h)U=a(h)-\ip h\xi\mathbf 1\quad(h\in\mathfrak h),\qquad U^* H U=\dd\Gamma(\omega)-\norm{\omega^{-1/2}g}^2\mathbf 1
+\]
+が $\mathcal F_{\mathrm{fin}}\cap\Dom(\dd\Gamma(\omega))$（および二次形式の意味）で成り立つことを示せ．これを用いて，$\omega^{-1}g\in\mathfrak h$ のとき $H$ が Fock 空間内に基底状態 $\Psi_0$ をもつのに対し，$\omega^{-1}g\notin\mathfrak h$（定理~\ref{thm:62-inequivalent}）ではこの着衣ユニタリ $U$ が存在しなくなる仕組みを説明せよ．
+\end{exercise}
+\begin{solution}
+$f\defeq\ii\sqrt2\,\xi$ とおき，$t\in\R$ に対する 1 パラメータ族 $a_t(h)\defeq W(tf)^*a(h)W(tf)$ を指数ベクトル $\varepsilon(\eta)$（または $\mathcal F_{\mathrm{fin}}$）上で微分する．$[\Phi(f),a(h)]=\frac{1}{\sqrt2}[a^*(f),a(h)]=-\frac{1}{\sqrt2}\ip hf\mathbf 1$ より $\frac{\dd}{\dd t}a_t(h)=-\ii W(tf)^*[\Phi(f),a(h)]W(tf)=\frac{\ii}{\sqrt2}\ip hf\mathbf 1=-\ip h\xi\mathbf 1$ となるため，$t=1$ で $U^*a(h)U=a(h)-\ip h\xi\mathbf 1$（および随伴 $U^*a^*(h)U=a^*(h)-\ip\xi h\mathbf 1$）を得る．同様に $[\Phi(f),\dd\Gamma(\omega)]=\frac{1}{\sqrt2}(a(\omega f)-a^*(\omega f))$（$a$ の反線形性により $a(\omega f)=a(\ii\sqrt2 g)=-\ii\sqrt2 a(g)$，$a^*(\omega f)=\ii\sqrt2 a^*(g)$）から $-\ii[\Phi(f),\dd\Gamma(\omega)]=-(a(g)+a^*(g))$ であり，2 階微分は $-\ii[\Phi(f),-(a(g)+a^*(g))]=\frac{\ii}{\sqrt2}(\ip fg-\ip gf)=2\ip\xi g=2\norm{\omega^{-1/2}g}^2$（定数）となる．よって $t=1$ まで Taylor 展開が厳密に閉じて
+\[
+U^*\dd\Gamma(\omega)U=\dd\Gamma(\omega)-(a(g)+a^*(g))+\norm{\omega^{-1/2}g}^2\mathbf 1
+\]
+が成り立つ．これに $U^*(a(g)+a^*(g))U=a(g)+a^*(g)-2\norm{\omega^{-1/2}g}^2\mathbf 1$ を加えると非対角項が相殺して $U^*HU=\dd\Gamma(\omega)-\norm{\omega^{-1/2}g}^2\mathbf 1$ が得られる．したがって $\xi\in\mathfrak h$ のときは $U\Omega=\Psi_0$ が固有値 $E_0=-\norm{\omega^{-1/2}g}^2$ の基底状態となるが，$\xi\notin\mathfrak h$ では $W(\ii\sqrt2\xi)$ 自体が $\mathcal F_+(\mathfrak h)$ 上のユニタリ作用素として構成できず（着衣した演算子 $a(h)-\ip h\xi$ が Fock 表現と非同値な表現へ移る），基底状態が Fock 空間から消失する．
+\end{solution}
+
+\begin{exercise}\label{ex:62-end-xy-gap}
+例~\ref{ex:62-xy-model} の 1 次元 XY 模型（特に $\gamma=1$ の横磁場 Ising 模型）の準粒子分散 $\varepsilon_q=2\sqrt{(h-\cos q)^2+\gamma^2\sin^2 q}$ について，熱力学的極限 $n\to\infty$（$q\in[-\pi,\pi]$ が連続になる）におけるエネルギーギャップ $\Delta(h)\defeq\min_{q\in[-\pi,\pi]}\varepsilon_q$ を求め，$\gamma\ne 0$ ならば $h=\pm 1$ でギャップが閉じて $\Delta(h)=2\abs{\abs h-1}$（$\abs h\le 1$ 付近）となり量子相転移点が現れる一方，$\gamma=0$（等方 XY 模型）では $\abs h<1$ の全体でギャップが閉じることを確かめよ．
+\end{exercise}
+\begin{solution}
+$f(q)\defeq(h-\cos q)^2+\gamma^2\sin^2 q=(1-\gamma^2)\cos^2 q-2h\cos q+h^2+\gamma^2$（$u\defeq\cos q\in[-1,1]$）とおく．$\gamma\ne 0$ のとき $\sin^2 q=0$ すなわち $u=\pm 1$ のみが第 2 項を零にできる．$\abs h\ge 1$ では $u=\operatorname{sgn}(h)$ で $f$ の最小値 $(\abs h-1)^2$ が達成され $\Delta(h)=2(\abs h-1)$．一方 $\abs h<1$ で $\gamma=1$ なら $f(q)=1+h^2-2h\cos q$ の最小値は $u=\operatorname{sgn}(h)$ における $(1-\abs h)^2$ ゆえ $\Delta(h)=2(1-\abs h)$ となる（一般の $\gamma\ne 0$ でも $h=\pm 1$ に限り $u=\pm 1$ で $\Delta(\pm 1)=0$ となり，強磁性相と常磁性相の間の臨界点を与える；\chref{ch:52} 定理~\ref{thm:52-tfim} と比較せよ）．これに対し $\gamma=0$ では $\varepsilon_q=2\abs{h-\cos q}$ ゆえ，$\abs h\le 1$ ならば $\cos q_F=h$ で零となり臨界相（ギャップレス）となる．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{F03} 付録 C，\cite{R19} 第 4 章（主）：Fock 空間，CCR/CAR，Weyl 代数（\RLabel{引用}），CAR 代数，Shale の定理（\RLabel{引用}），van Hove 模型．

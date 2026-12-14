@@ -29,6 +29,78 @@ $H=\mathrm{diag}(0,1,2)$ について，$\rho=\mathrm{diag}(\frac12,\frac12,0)$ 
 $Z=1+e^{-\beta\varepsilon}$，$p\defeq e^{-\beta\varepsilon}/Z$ として $S=-p\log p-(1-p)\log(1-p)$．$\frac{\dd^2}{\dd\beta^2}\log Z=\varepsilon^2p(1-p)$ なので $C=x^2\frac{e^x}{(1+e^x)^2}$（$x=\beta\varepsilon$）．$\frac{\dd}{\dd x}\log C=\frac2x-\tanh\frac x2=0$ の解は $x\approx2.40$．低温では励起されず，高温では両準位が等確率で飽和するので，その中間で比熱が最大になる．
 \end{solution}
 
+\begin{exercise}\label{ex:52-end-pb-equality}
+定理~\ref{thm:52-variational}（Gibbs の変分原理）および系~\ref{cor:52-pb}（Peierls--Bogoliubov の不等式）について次を示せ：
+\begin{enumerate}
+\item Hermite 作用素 $A,B$ に対し，Peierls--Bogoliubov の不等式 $\log\Tr e^{A+B}\ge\log\Tr e^A+\frac{\Tr(Be^A)}{\Tr e^A}$ において等号が成立するための必要十分条件は，$B=c\mathbf 1$（$c\in\R$）であることを定理~\ref{thm:52-variational} の等号条件から導け．
+\item Duhamel の公式 $\frac{\dd}{\dd t}e^{A+tB}=\int_0^1 e^{(1-s)(A+tB)}B\,e^{s(A+tB)}\,\dd s$ を用いて $f(t)\defeq\log\Tr e^{A+tB}$ の 2 階微分を計算し，$f''(t)\ge 0$（凸性）を直接確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\rho_A\defeq e^A/\Tr e^A$ とおくと，$S(\rho_A)=-\Tr(\rho_A A)+\log\Tr e^A$ であり，系~\ref{cor:52-pb} の証明の通り $\log\Tr e^{A+B}-\log\Tr e^A-\Tr(\rho_A B)=S(\rho_A\|\rho_{A+B})$（ただし $\rho_{A+B}\defeq e^{A+B}/\Tr e^{A+B}$）と書き直せる．定理~\ref{thm:52-relative-entropy}（または定理~\ref{thm:52-variational} の一意性）より，等号は $\rho_A=\rho_{A+B}$ のときに限る．これは $e^{A+B}=e^c e^A$（$e^c\defeq\Tr e^{A+B}/\Tr e^A>0$），両辺の対数をとって $A+B=A+c\mathbf 1$ すなわち $B=c\mathbf 1$ と同値である．
+(2) $X\defeq A+tB$，$\rho_X\defeq e^X/\Tr e^X$，$\tilde B\defeq B-\Tr(\rho_X B)\mathbf 1$ とおく．Duhamel の公式とトレースの巡回性から $\frac{\dd}{\dd t}\Tr e^X=\int_0^1\Tr(e^{(1-s)X}Be^{sX})\dd s=\Tr(Be^X)$ ゆえ $f'(t)=\Tr(\rho_X B)$ である．もう一度 $t$ で微分すると
+\[
+f''(t)=\int_0^1\frac{\Tr(Be^{(1-s)X}Be^{sX})}{\Tr e^X}\,\dd s-\bigl(\Tr(\rho_X B)\bigr)^2
+=\int_0^1\Tr\bigl(\rho_X^{1-s}\tilde B\rho_X^s\tilde B\bigr)\,\dd s
+=\int_0^1\Tr\bigl(K_s^*K_s\bigr)\,\dd s\ge 0
+\]
+（ここで $K_s\defeq\rho_X^{(1-s)/2}\tilde B\rho_X^{s/2}$，$K_s^*=\rho_X^{s/2}\tilde B\rho_X^{(1-s)/2}$）となり，非可換な場合にも $f$ の凸性が従う（$f''(t)=0$ となるのも $\tilde B=0$ すなわち $B=c\mathbf 1$ のときに限る）．
+\end{solution}
+
+\begin{exercise}\label{ex:52-end-kms-counter}
+定義~\ref{def:52-kms} の KMS 条件における $\beta=0$ と $\beta<0$ の振る舞いを反例で確かめよ（注意~\ref{rem:52-counter}(3) 参照）：
+\begin{enumerate}
+\item 可換 C$^*$ 環 $\mathfrak A=C(S^1)$ に回転力学系 $\alpha_t f(z)\defeq f(e^{\ii t}z)$ と状態 $\omega(f)\defeq f(1)$ を入れると，$\omega$ はトレース条件 $\omega(fg)=\omega(gf)$ を満たすが $\beta=0$ の KMS 状態ではないことを示せ．
+\item 無限次元 Hilbert 空間 $\Hil=\ell^2(\Z_{\ge0})$ 上の調和振動子 $H\defeq\sum_{n=0}^\infty n\ket n\bra n$ と $\alpha_t(A)\defeq e^{\ii tH}Ae^{-\ii tH}$ を考える．任意の $\beta<0$ に対し，$\Bop(\Hil)$（あるいはコンパクト作用素環を単位化した C$^*$ 環 $\widetilde{\Kop(\Hil)}$）上で $\beta$ の $(\alpha,\beta)$-KMS 状態であってコンパクト作用素環上で消えないもの（特に正規状態）は存在しないことを，行列単位 $E_{mn}\defeq\ket m\bra n$ に KMS 条件を適用して証明せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\mathfrak A=C(S^1)$ は可換なので任意の状態で $\omega(fg)=\omega(gf)$ が成り立つ．しかし $f_1(z)\defeq z$ に対して $\omega(\alpha_t(f_1))=e^{\ii t}\ne 1=\omega(f_1)$（$t\notin 2\pi\Z$）となり $\alpha$ 不変性が破れるため，定義~\ref{def:52-kms} の $\beta=0$ KMS 状態ではない（さらに三角多項式は解析的元であり，$\alpha_{\ii\beta}(z)=e^{-\beta}z$ ゆえ $\beta\ne 0$ に対しても $\omega(\mathbf 1\,\alpha_{\ii\beta}(z))=e^{-\beta}\ne 1=\omega(z\mathbf 1)$ で KMS 条件は成り立たない）．
+(2) $E_{mn}$ は $\alpha_z(E_{mn})=e^{\ii z(m-n)}E_{mn}$ と整関数に延長される解析的元である．もし状態 $\omega$ が $(\alpha,\beta)$-KMS 条件を満たすならば，$A=E_{0n}$，$B=E_{n0}$ に対して $\alpha_{\ii\beta}(E_{n0})=e^{-\beta n}E_{n0}$ より
+\[
+\omega(E_{nn})=\omega(E_{n0}E_{0n})=\omega\bigl(E_{0n}\alpha_{\ii\beta}(E_{n0})\bigr)=e^{-\beta n}\omega(E_{00})\qquad(n\ge 0)
+\]
+が成り立つ．同様の計算で任意の $m,n\ge 0$ に対し $\omega(E_{nn})=e^{-\beta(n-m)}\omega(E_{mm})$ となる．各 $N\ge 0$ について $\sum_{n=0}^N E_{nn}\le\mathbf 1$ ゆえ $\omega(E_{00})\sum_{n=0}^N e^{-\beta n}\le\omega(\mathbf 1)=1$ であるが，$\beta\le 0$ のとき $e^{-\beta n}\ge 1$ であるため $N\to\infty$ で和が発散し $\omega(E_{00})=0$（よってすべての $n$ で $\omega(E_{nn})=0$）が強制される．正規状態では $\sum_{n=0}^\infty\omega(E_{nn})=\omega(\mathbf 1)=1$ でなければならないため矛盾し，上に非有界な $H$ には $\beta\le 0$ の正規 KMS 状態が存在しない．
+\end{solution}
+
+\begin{exercise}\label{ex:52-end-jarzynski-2level}
+定理~\ref{thm:52-jarzynski} の Jarzynski 等式を 2 準位系で具体的に検証せよ．時刻 $0$ と $\tau$ の Hamiltonian を $H_0=\mathrm{diag}(0,\varepsilon_0)$，$H_1=\mathrm{diag}(0,\varepsilon_1)$（$\varepsilon_0,\varepsilon_1>0$），時間発展ユニタリを $U=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$（$\theta\in[0,\frac\pi2]$）とする．
+\begin{enumerate}
+\item 4 通りの遷移確率 $p(n,m)$（$n,m\in\{0,1\}$）および仕事 $W(n,m)=E_m^1-E_n^0$ を求め，$\langle e^{-\beta W}\rangle=\frac{Z_1}{Z_0}=\frac{1+e^{-\beta\varepsilon_1}}{1+e^{-\beta\varepsilon_0}}$ が $\theta$ に依らず成立することを直接計算で示せ．
+\item $\theta=0$ の場合と $\theta=\frac\pi2$ の場合について平均仕事 $\langle W\rangle$ を求め，前者で $\langle W\rangle-\Delta F=\beta^{-1}S(\rho_{\beta,0}\|\rho_{\beta,1})\ge 0$（等号は $\varepsilon_1=\varepsilon_0$ のときのみ）となることを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $Z_0=1+e^{-\beta\varepsilon_0}$，$Z_1=1+e^{-\beta\varepsilon_1}$ である．各 $(n,m)$ に対する $(p(n,m),W(n,m))$ は $(0,0)\colon(\frac{\cos^2\theta}{Z_0},0)$，$(0,1)\colon(\frac{\sin^2\theta}{Z_0},\varepsilon_1)$，$(1,0)\colon(\frac{e^{-\beta\varepsilon_0}\sin^2\theta}{Z_0},-\varepsilon_0)$，$(1,1)\colon(\frac{e^{-\beta\varepsilon_0}\cos^2\theta}{Z_0},\varepsilon_1-\varepsilon_0)$ となる．よって
+\[
+\langle e^{-\beta W}\rangle
+=\frac{1}{Z_0}\Bigl(\cos^2\theta+\sin^2\theta\,e^{-\beta\varepsilon_1}+e^{-\beta\varepsilon_0}\sin^2\theta\,e^{\beta\varepsilon_0}+e^{-\beta\varepsilon_0}\cos^2\theta\,e^{-\beta(\varepsilon_1-\varepsilon_0)}\Bigr)
+=\frac{1+e^{-\beta\varepsilon_1}}{Z_0}=\frac{Z_1}{Z_0}
+\]
+となり，$\theta$ に依らず Jarzynski 等式が成り立つ．
+(2) $\theta=0$ では $\langle W\rangle_{\theta=0}=\frac{e^{-\beta\varepsilon_0}}{Z_0}(\varepsilon_1-\varepsilon_0)=\Tr(\rho_{\beta,0}H_1)-\Tr(\rho_{\beta,0}H_0)$ であり，$\Delta F=F_1(\rho_{\beta,1})-F_0(\rho_{\beta,0})$ と比べると
+\[
+\langle W\rangle_{\theta=0}-\Delta F=\bigl(\Tr(\rho_{\beta,0}H_1)-\beta^{-1}S(\rho_{\beta,0})\bigr)-\bigl(\Tr(\rho_{\beta,1}H_1)-\beta^{-1}S(\rho_{\beta,1})\bigr)=\beta^{-1}S(\rho_{\beta,0}\,\|\,\rho_{\beta,1})\ge 0
+\]
+となる（定理~\ref{thm:52-relative-entropy} より等号は $\rho_{\beta,0}=\rho_{\beta,1}$ すなわち $\varepsilon_1=\varepsilon_0$ のときに限る；固有値は変わっても状態が瞬時に追従しないため余分な散逸仕事が生じる）．$\theta=\frac\pi2$ では $\langle W\rangle_{\theta=\pi/2}=\frac{\varepsilon_1-\varepsilon_0 e^{-\beta\varepsilon_0}}{1+e^{-\beta\varepsilon_0}}$ となり，同様に Jensen の不等式から $\langle W\rangle_{\theta=\pi/2}\ge\Delta F$ を満たす．
+\end{solution}
+
+\begin{exercise}\label{ex:52-end-bec-dimension}
+補題~\ref{lem:52-riemann} および定理~\ref{thm:52-bec} 後の注意（空間次元 $d$ による Bose--Einstein 凝縮の臨界条件）を確かめよ．$d$ 次元周期箱 $[0,L]^d$ 上のスピンなし自由 Bose 気体（$\varepsilon_k=\frac{\abs k^2}{2m}$，$\hbar=1$）における励起状態の最大密度 $\rho_c^{(d)}\defeq\frac{1}{(2\pi)^d}\int_{\R^d}\frac{\dd^d k}{e^{\beta\abs k^2/(2m)}-1}$ について，
+\begin{enumerate}
+\item $d=1,2$ では $k\to 0$ の発散により $\rho_c^{(d)}=\infty$ となり，任意の密度 $\rho>0$ および逆温度 $\beta>0$ で凝縮が起こらないことを示せ．
+\item $d\ge 3$ では熱的波長 $\lambda\defeq\sqrt{2\pi\beta/m}$ に対して $\rho_c^{(d)}=\lambda^{-d}\zeta(d/2)<\infty$（$\zeta(s)\defeq\sum_{j=1}^\infty j^{-s}$）となることを Gauss 積分展開で示し，特に $d=3$ の臨界温度 $T_c$（$k_{\mathrm B}=1$）を密度 $\rho$ の関数として求めよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\abs k\le\sqrt{2m/\beta}$ の領域で $e^{\beta\abs k^2/(2m)}-1\le(e-1)\frac{\beta\abs k^2}{2m}$ が成り立つため，極座標で積分すると $\int_{\abs k\le r_0}\frac{\dd^d k}{e^{\beta\abs k^2/(2m)}-1}\ge C\int_0^{r_0}r^{d-3}\,\dd r$ を得る．$d=1,2$ では $d-3\le -1$ ゆえ $r\to 0$ で積分が発散し $\rho_c^{(d)}=\infty$ となる．したがって任意の $\rho>0$ に対し $\rho<\rho_c^{(d)}$ となり，$\lambda^{-d}g_{d/2}(z_\infty)=\rho$ の解 $z_\infty\in(0,1)$ が常に存在して凝縮は起きない．
+(2) $d\ge 3$ では $(e^{\beta\abs k^2/(2m)}-1)^{-1}=\sum_{j=1}^\infty e^{-j\beta\abs k^2/(2m)}$ に対し単調収束定理と $d$ 次元 Gauss 積分 $\int_{\R^d}e^{-j\beta\abs k^2/(2m)}\dd^d k=(2\pi m/(j\beta))^{d/2}$ を適用すると，
+\[
+\rho_c^{(d)}=\frac{1}{(2\pi)^d}\sum_{j=1}^\infty\left(\frac{2\pi m}{j\beta}\right)^{d/2}=\left(\frac{m}{2\pi\beta}\right)^{d/2}\sum_{j=1}^\infty j^{-d/2}=\lambda^{-d}\zeta(d/2)<\infty
+\]
+が得られる（$d\ge 3$ で $d/2>1$ ゆえ $\zeta(d/2)<\infty$）．$d=3$ で $\rho=\rho_c^{(3)}=(m T_c/(2\pi))^{3/2}\zeta(3/2)$ を解けば，臨界温度 $T_c=\frac{2\pi}{m}\bigl(\frac{\rho}{\zeta(3/2)}\bigr)^{2/3}$ が得られる．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{T07}（主）：C$^*$ 力学系，KMS 状態，解析的元，KMS 状態の不変性，準局所環，Lieb--Robinson 評価，Pusz--Woronowicz の定理，ゆらぎの定理（\RLabel{引用}）．

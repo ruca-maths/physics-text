@@ -47,6 +47,58 @@ $\cat{Rel}$（対象は集合，射は関係 $R\subset A\times B$，$\otimes=\ti
 $\delta(\psi)=\sum_i c_i\ket{i}\otimes\ket{i}$ と $\psi\otimes\psi=\sum_{i,j}c_i c_j\ket{i}\otimes\ket{j}$ を比較すると，$i\ne j$ の係数から $c_i c_j=0$ が得られるため非零成分は高々 1 個 $i_0$ に限られる．さらに対角成分から $c_{i_0}=c_{i_0}^2$ かつ $\|\psi\|=1$ より $c_{i_0}=1$（正規直交基底の位相を除き $\psi$ は古典基底状態 $\ket{i_0}$ に限る）．
 \end{solution}
 
+\begin{exercise}\label{ex:66-end-cpm-bitflip}
+$\cat{FdHilb}$ 上のビット反転チャネル $\Phi(\rho)\defeq(1-p)\rho+p\,X\rho X$（$\Hil=\C^2$，$0\le p\le 1$，$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$）について，定義~\ref{def:66-cpm} の $\cat{CPM}$ 構成における写像 $f\colon\C^2\to\C^2\otimes\C^2$ を明示的に構成し，定理~\ref{thm:66-cpm} の $\Phi_f(\rho)=\Tr_{\mathcal E}(f\rho f^\dagger)$ およびトレース保存性 $\Tr\circ\Phi_f=\Tr$ を確かめよ．さらに同じ量子チャネルを与える環境側の不定性 $f'=(\mathbf 1\otimes U)f$（$U\in\U(\mathcal E)$）が定理~\ref{thm:66-cpm} の位相不変性の一般化であることを説明せよ．
+\end{exercise}
+\begin{solution}
+環境空間 $\mathcal E\defeq\C^2$（正規直交基底 $\{\ket 0,\ket 1\}$）をとり，$f\psi\defeq\sqrt{1-p}\,\psi\otimes\ket 0+\sqrt p\,(X\psi)\otimes\ket 1$ と定める．このとき $f\rho f^\dagger=(1-p)\rho\otimes\ket 0\bra 0+\sqrt{p(1-p)}(\rho X\otimes\ket 0\bra 1+X\rho\otimes\ket 1\bra 0)+p\,X\rho X\otimes\ket 1\bra 1$ であり，$\mathcal E$ について部分トレースをとると非対角項が消えて $\Phi_f(\rho)=(1-p)\rho+p\,X\rho X=\Phi(\rho)$ を得る．また $f^\dagger f=(1-p)\mathbf 1+p\,X^2=\mathbf 1$ ゆえ $\Tr\Phi_f(\rho)=\Tr(\rho f^\dagger f)=\Tr\rho$ となる．さらに環境上の任意のユニタリ $U\in\U(\mathcal E)$ について $f'\defeq(\mathbf 1\otimes U)f$ を考えると，$\Tr_{\mathcal E}(f'\rho(f')^\dagger)=\Tr_{\mathcal E}\bigl((\mathbf 1\otimes U)f\rho f^\dagger(\mathbf 1\otimes U^\dagger)\bigr)=\Tr_{\mathcal E}(f\rho f^\dagger)=\Phi_f(\rho)$ と部分トレースの巡回性から不変であり，$\mathcal E=\C$ の場合に定理~\ref{thm:66-cpm} の位相同一視 $\Phi_{e^{\ii\theta}f}=\Phi_f$ に帰着する（\chref{ch:65} 命題~\ref{prop:65-kraus-unique} の Kraus 表現のユニタリ自由度に相当する）．
+\end{solution}
+
+\begin{exercise}\label{ex:66-end-complementary-hopf}
+\S\ref{sec:66-3} の古典的構造において，$\Hil=\C^2$ 上の計算基底 $\{\ket0,\ket1\}$ に対応する特殊可換 $\dagger$-Frobenius 代数 $(\Delta_Z,\varepsilon_Z)$（$\Delta_Z\ket j=\ket j\otimes\ket j$，$\varepsilon_Z\ket j=1$）と，Hadamard 基底 $\{\ket{\pm}\defeq\frac{1}{\sqrt2}(\ket0\pm\ket1)\}$ に対応する $(\Delta_X,\varepsilon_X)$（$\Delta_X\ket{\pm}=\ket{\pm}\otimes\ket{\pm}$，$\varepsilon_X\ket{\pm}=1$）を考える．$m_Z\defeq\Delta_Z^\dagger$，$m_X\defeq\Delta_X^\dagger$，$\eta_X\defeq\varepsilon_X^\dagger$ とおくとき，
+\begin{enumerate}
+\item 特殊性 $m_Z\circ\Delta_Z=\mathrm{id}_{\C^2}$（図~\ref{fig:66-frobenius-spider} 中央）を確かめよ．
+\item 相補的 Hopf 則 $m_X\circ\Delta_Z=\frac12\,\eta_X\circ\varepsilon_Z$（図~\ref{fig:66-frobenius-spider} 右；ここでは対蹠射が $s=\mathrm{id}$）が成り立つことを計算で示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $m_Z(\ket i\otimes\ket j)=\delta_{ij}\ket i$ であるから，$m_Z(\Delta_Z\ket j)=m_Z(\ket j\otimes\ket j)=\ket j$（$j=0,1$）となり $m_Z\circ\Delta_Z=\mathrm{id}_{\C^2}$ が成り立つ．
+(2) $\ket0=\frac{1}{\sqrt2}(\ket++\ket-)$，$\ket1=\frac{1}{\sqrt2}(\ket+-\ket-)$ であり，$m_X(\ket{\pm}\otimes\ket{\pm})=\ket{\pm}$，$m_X(\ket{+}\otimes\ket{-})=m_X(\ket{-}\otimes\ket{+})=0$ ゆえ，
+\[
+m_X(\Delta_Z\ket 0)=m_X(\ket0\otimes\ket0)=\frac12(\ket++\ket-)=\frac{1}{\sqrt2}\ket0,\qquad
+m_X(\Delta_Z\ket 1)=m_X(\ket1\otimes\ket1)=\frac12(\ket++\ket-)=\frac{1}{\sqrt2}\ket0
+\]
+を得る．一方，$\eta_X\colon\C\to\C^2$ は $\ip{\eta_X(1)}{\ket\pm}=\varepsilon_X(\ket\pm)=1$ より $\eta_X(1)=\ket++\ket-=\sqrt2\ket0$ であるから，$\frac12(\eta_X\circ\varepsilon_Z)\ket j=\frac12\eta_X(1)=\frac{1}{\sqrt2}\ket0$（$j=0,1$）となり，$m_X\circ\Delta_Z=\frac12\,\eta_X\circ\varepsilon_Z$ が厳密に成り立つ．
+\end{solution}
+
+\begin{exercise}\label{ex:66-end-infinite-no-cup}
+定理~\ref{thm:66-no-dual}（無限次元 Hilbert 空間にはコンパクト閉双対がない）を $\Hil=\ell^2(\N)$（正規直交基底 $\{e_n\}_{n\ge1}$）上で具体的に検証せよ：
+\begin{enumerate}
+\item 形式的カップ $\sum_{n=1}^\infty e_n\otimes e_n$ が Hilbert テンソル積 $\Hil\otimes\Hil$ に属さないことを示せ．
+\item 収束する任意の重み付きベクトル $\eta_w\defeq\sum_{n=1}^\infty w_n\,e_n\otimes e_n\in\Hil\otimes\Hil$（$\sum_{n=1}^\infty\abs{w_n}^2<\infty$）を用いて $\cat{FdHilb}$ と同様にジグザグ写像 $T_w\psi\defeq(\eta_w^\dagger\otimes\mathrm{id})(\psi\otimes\eta_w)$ を定義しても，$T_w e_k=\abs{w_k}^2 e_k$ となるコンパクト（トレースクラス）作用素しか得られず，恒等射 $\mathrm{id}_\Hil$（あるいはその非零スカラー倍）を再現できないことを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) 部分和 $s_N\defeq\sum_{n=1}^N e_n\otimes e_n$ は互いに直交する単位ベクトルの和なので $\norm{s_N}_{\Hil\otimes\Hil}^2=N\to\infty$（$N\to\infty$）となり，$\Hil\otimes\Hil$ において収束しない．
+(2) $\eta_w\in\Hil\otimes\Hil$ に対する随伴射 $\eta_w^\dagger\colon\Hil\otimes\Hil\to\C$ は $\eta_w^\dagger(x\otimes y)=\ip{\eta_w}{x\otimes y}=\sum_{n=1}^\infty\overline{w_n}\ip{e_n}{x}\ip{e_n}{y}$ で与えられる．したがって各基底ベクトル $e_k$ について $\eta_w^\dagger(e_k\otimes e_n)=\overline{w_k}\delta_{kn}$ であり，
+\[
+T_w e_k=(\eta_w^\dagger\otimes\mathrm{id})(e_k\otimes\eta_w)=\sum_{n=1}^\infty w_n\,\eta_w^\dagger(e_k\otimes e_n)\,e_n=\abs{w_k}^2 e_k
+\]
+となる．$\sum_{k=1}^\infty\abs{w_k}^2<\infty$ より $\lim_{k\to\infty}\abs{w_k}^2=0$ ゆえ $T_w$ は有限階数作用素のノルム極限（コンパクト作用素かつトレースクラス）であり，どのような重み $w$ を選んでも $T_w=c\,\mathrm{id}_{\ell^2}$（$c\ne 0$）にはなりえない．
+\end{solution}
+
+\begin{exercise}\label{ex:66-end-topos-compare}
+本章の過程の合成アプローチ（\S\ref{sec:66-1}--\S\ref{sec:66-4}）と，\chref{ch:55} で展開したトポス・Bohr 化アプローチ（\chref{ch:55} \S\ref{sec:66-5}--\S\ref{sec:66-6}）を次の 2 点で対比せよ：
+\begin{enumerate}
+\item 可換な有限次元 C$^*$ 環 $\mathfrak A=\C^d$ に対して \chref{ch:55} 定義~\ref{def:66-spectral-presheaf} の文脈圏 $\mathcal V$（可換 $*$ 部分代数の網 $\mathcal C(\C^d)$）を考えるとき，最大文脈 $C_{\max}=\C^d$ が存在するためスペクトル前層 $\underline\Sigma$ の大域切断の集合がちょうど $\underline\Sigma(\C^d)\cong\{1,\dots,d\}$ と古典相空間の点を復元することを示せ．
+\item 一方 $\dim\Hil\ge3$ の量子系 $\Bop(\Hil)$ では \chref{ch:55} 定理~\ref{thm:66-ks-presheaf} により $\underline\Sigma$ の大域切断が消滅し（非文脈的な点の不在），さらに合成系 $\Hil\otimes\Hil$ の量子テレポーテーション（定理~\ref{thm:66-teleportation}）を特徴づけるカップ $\eta$ はどの単一の古典文脈（可換部分代数 $V_A\otimes V_B$）にも閉じない非局所的構造であることを説明せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\mathfrak A=\C^d$ 自身が可換な単位的 $*$ 部分代数であるため，包含関係による半順序集合 $\mathcal C(\C^d)$ は最大元 $C_{\max}=\C^d$ をもつ．任意の大域切断 $(\lambda_C)_{C\in\mathcal C(\C^d)}$ は両立性条件 $\lambda_C=\lambda_{C_{\max}}|_C$ によって $C_{\max}$ 上の指標 $\lambda_{C_{\max}}\in\underline\Sigma(\C^d)$ のみで一意に決定され，逆に任意の $\lambda\in\underline\Sigma(\C^d)$ の各 $C\subset\C^d$ への制限は大域切断を定める．$\C^d$ の指標は $d$ 個の座標射影（点 $\{1,\dots,d\}$）であるため，大域切断の全体は古典相空間 $\{1,\dots,d\}$ に一致する．
+(2) $\dim\Hil\ge3$ の $\Bop(\Hil)$ では非可換性のため最大文脈が存在せず，異なる極大可換部分代数が複雑に交差して大域切断が一切存在しない（\chref{ch:55} 定理~\ref{thm:66-ks-presheaf}，内部ロケール $\underline\Sigma_{\mathfrak A}$ の点の不在；\chref{ch:55} 定理~\ref{thm:66-internal-gelfand}）．これに対し本章の $\cat{FdHilb}$ では，結合（$\otimes$）とカップ $\eta=\sum_i e_i\otimes e_i$ が基本構造として直接与えられており，どの局所的な可換文脈の積状態にも還元されない量子もつれと過程の合成則（定理~\ref{thm:66-teleportation}）を 1 本の図式として表現できる点で両アプローチは相補的である．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{Q11}（主）：$\dagger$ コンパクト閉圏，テレポーテーション，Frobenius 代数，ZX 計算（\RLabel{引用}）．

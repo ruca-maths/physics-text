@@ -36,6 +36,62 @@ $\C P^1$ 上の直線束 $\mathcal O(d)$（$d\ge0$）について，Riemann--Roc
 $g=0$ なので $\dim H^0-\dim H^1=d+1$．$H^0$ は次数 $d$ の斉次多項式の空間で次元 $d+1$．よって $\dim H^1=0$．
 \end{solution}
 
+\begin{exercise}\label{ex:71-end-toeplitz}
+円周 $S^1=\R/2\pi\Z$ 上の Hardy 空間 $H^2(S^1)\defeq\overline{\operatorname{span}}\{e_n\st n\ge0\}\subset L^2(S^1)$（$e_n(\theta)\defeq e^{\ii n\theta}$）と直交射影 $P\colon L^2(S^1)\to H^2(S^1)$ に対し，連続関数 $f\in C(S^1)$ の定める Toeplitz 作用素を $T_f\defeq P M_f|_{H^2(S^1)}$（$M_f$ は $f$ の乗法作用素）と定義する．
+\begin{enumerate}
+\item 任意の $f,g\in C(S^1)$ に対して $T_{fg}-T_fT_g$ がコンパクト作用素であることを示せ．
+\item ゼロ点をもたない連続関数 $f\in C(S^1,\C^\times)$ に対して $T_f$ は Fredholm 作用素であり，その指数は $\operatorname{ind}T_f=-\operatorname{wind}(f)$（$f$ の原点の周りの回転数；すなわち $f$ とホモトープな $e^{\ii m\theta}$ に対して $-m$）に等しいことを，定理~\ref{thm:71-atkinson}，定理~\ref{thm:71-stability}，および演習~\ref{ex:71-end-shift} を用いて証明せよ（Gohberg--Krein の Toeplitz 指数定理）．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $T_{fg}-T_fT_g=PM_f(\mathbf 1-P)M_gP|_{H^2}$ である．$f,g$ が三角多項式 $e_k,e_l$ の線形結合のとき，$(\mathbf 1-P)M_{e_l}e_n=e_{n+l}$ は $0\le n<-l$ の有限個の $n$ に対してのみ非零となるため，$PM_{e_k}(\mathbf 1-P)M_{e_l}P$ は有限階作用素である．一般の $f,g\in C(S^1)$ は一様ノルムで三角多項式 $f_j,g_j$ により近似でき，$\norm{T_h}\le\norm{h}_\infty$ から $T_{f_j g_j}-T_{f_j}T_{g_j}\to T_{fg}-T_fT_g$ が作用素ノルムで収束する．有限階作用素のノルム極限はコンパクトなので，$T_{fg}-T_fT_g$ はコンパクトである．
+
+(2) $f\in C(S^1,\C^\times)$ ならば $f^{-1}\in C(S^1,\C^\times)$ であり，(1) より $T_fT_{f^{-1}}-\mathbf 1=T_fT_{f^{-1}}-T_{ff^{-1}}$ および $T_{f^{-1}}T_f-\mathbf 1$ はともにコンパクト作用素となる．よって Atkinson の定理（定理~\ref{thm:71-atkinson}）により $T_f$ は Fredholm 作用素である．さらに $f$ の回転数を $m\defeq\operatorname{wind}(f)\in\Z$ とすると，$C(S^1,\C^\times)$ 内で $f$ を $e_m(\theta)=e^{\ii m\theta}$ へ結ぶ連続なホモトピー $f_t\in C(S^1,\C^\times)$（$t\in[0,1]$）が存在し，$t\mapsto T_{f_t}$ は Fredholm 作用素からなるノルム連続な道（$\norm{T_{f_t}-T_{f_s}}\le\norm{f_t-f_s}_\infty$）を定める．定理~\ref{thm:71-stability}（ホモトピー不変性）より $\operatorname{ind}T_f=\operatorname{ind}T_{e_m}$ である．最後に正規直交基底 $\{e_n\}_{n\ge0}$ を $\ell^2(\N)$ と同一視すると，$T_{e_1}$ は片側シフト $S$（演習~\ref{ex:71-end-shift}）に一致し，$m\ge0$ では $T_{e_m}=S^m$（指数 $-m$），$m<0$ では $T_{e_m}=(S^*)^{-m}$（指数 $-m$）となるから，すべての $f\in C(S^1,\C^\times)$ について $\operatorname{ind}T_f=-m=-\operatorname{wind}(f)$ を得る．
+\end{solution}
+
+\begin{exercise}\label{ex:71-end-noncompact-counter}
+定理~\ref{thm:71-compact}（コンパクト摂動の指数不変性）および定理~\ref{thm:71-elliptic-index}（閉多様体上の楕円型作用素の Fredholm 性）において仮定を落としたときの挙動を調べよ．
+\begin{enumerate}
+\item 定理~\ref{thm:71-compact} で摂動 $K$ が「コンパクト」ではなく単なる有界作用素である場合，指数が保存されない（あるいは Fredholm 性自体が失われる）例を $\ell^2(\N)$ 上の片側シフト $S$（演習~\ref{ex:71-end-shift}）を用いて構成せよ．
+\item 多様体 $M$ が「閉（コンパクト）」であるという仮定を落として $M=\R$ をとるとき，$P_0=-\ii\frac{\dd}{\dd x}\colon H^1(\R)\to L^2(\R)$ は楕円型だが Fredholm でない（注意~\ref{rem:71-counter} (2)）．一方，無限遠で可逆となるポテンシャルを加えた作用素 $P\defeq\frac{\dd}{\dd x}+\tanh x\colon H^1(\R)\to L^2(\R)$ を考えると，$PP^*=-\frac{\dd^2}{\dd x^2}+1$ となることから $P$ が Fredholm となり，$\operatorname{ind}P=1$ を得ることを示せ（1 次元 Callias 指数定理の原型）．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $K_1\defeq -S$ は有界（$\norm{K_1}=1$）だが有限次元でなく単位球の像が閉でないためコンパクトでない．このとき $S+K_1=0$ となり，核・余核ともに無限次元で Fredholm 性を失う．また $K_2\defeq S^*-S$ をとると，$K_2$ は有界だが非コンパクトであり，$S+K_2=S^*$ は再び Fredholm 作用素になるものの，指数は $\operatorname{ind}S=-1$ から $\operatorname{ind}(S+K_2)=\operatorname{ind}S^*=+1$ へと変化してしまう．
+
+(2) $P=\frac{\dd}{\dd x}+\tanh x$ の形式的随伴は $P^*=-\frac{\dd}{\dd x}+\tanh x$ である．$\frac{\dd}{\dd x}\tanh x=\operatorname{sech}^2x=1-\tanh^2 x$ に注意して積を計算すると，
+\[
+PP^*=\Bigl(\frac{\dd}{\dd x}+\tanh x\Bigr)\Bigl(-\frac{\dd}{\dd x}+\tanh x\Bigr)=-\frac{\dd^2}{\dd x^2}+\tanh^2 x+\operatorname{sech}^2 x=-\frac{\dd^2}{\dd x^2}+1
+\]
+（定義域上で計算し閉包をとる）となり，$-\frac{\dd^2}{\dd x^2}+1\ge1$ は $H^2(\R)\to L^2(\R)$ の有界可逆作用素である（$P^*P=-\frac{\dd^2}{\dd x^2}+1-2\operatorname{sech}^2 x$）．したがって $R\defeq P^*(-\frac{\dd^2}{\dd x^2}+1)^{-1}\colon L^2(\R)\to H^1(\R)$ は有界で $PR=\mathbf 1_{L^2}$ を満たすため，$\im P=L^2(\R)$（閉かつ $\coker P=0$）かつ $\ker P^*=\{0\}$ となる．一方 $Pu=0$ すなわち $(\cosh x\cdot u)'=0$ の $H^1(\R)$ 解は $u(x)=c\,\operatorname{sech}x$（$c\in\C$）の 1 次元空間 $\C\operatorname{sech}x$ である．よって $P$ は Fredholm 作用素であり，$\operatorname{ind}P=1-0=1$ を得る．
+\end{solution}
+
+\begin{exercise}\label{ex:71-end-k3-dirac}
+定理~\ref{thm:71-spin-4} の 4 次元スピン多様体の指数公式を随伴表現束へ拡張せよ．$M$ を閉スピン 4 次元多様体，$P\to M$ を主 $\SU(2)$ 束（第 2 Chern 数 $k(P)=\int_M c_2(E)$，$E=P\times_{\SU(2)}\C^2$），$\operatorname{Ad}P\otimes\C$ を複素化した随伴ベクトル束（ランク 3，$c_1=0$）とする．
+\begin{enumerate}
+\item 分裂原理（定義~\ref{def:71-ahat}）を用いて $\operatorname{ch}(\operatorname{Ad}P\otimes\C)=3-4c_2(E)+(\text{6 次以上の項})$ を示し，定理~\ref{thm:71-atiyah-singer} から $\operatorname{ind}D_{\operatorname{Ad}P}^+=-\frac38\sigma(M)-4k(P)$ を導け．
+\item K3 曲面（$\sigma(\mathrm{K3})=-16$；\S\ref{sec:71-5} の例）上の $k(P)=2$ の主 $\SU(2)$ 束について，基本表現でねじった指数 $\operatorname{ind}D_E^+$ と随伴表現でねじった指数 $\operatorname{ind}D_{\operatorname{Ad}P}^+$ を求めよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) 分裂原理により形式的に $E=L\oplus L^{-1}$（$c_1(L)=x$，$c_1(L^{-1})=-x$）とおくと $c_1(E)=0$，$c_2(E)=-x^2$ である．随伴表現の複素化は $\mathfrak{sl}(E)=\operatorname{End}_0(E)\cong L^2\oplus\underline\C\oplus L^{-2}$ と分解されるため，
+\[
+\operatorname{ch}(\operatorname{Ad}P\otimes\C)=e^{2x}+1+e^{-2x}=3+4x^2+\cdots=3-4c_2(E)+\cdots
+\]
+を得る（次数 4 成分が $-4c_2(E)$）．定理~\ref{thm:71-atiyah-singer}，補題~\ref{lem:71-coefficients}，および系~\ref{cor:71-signature-4} を用いて 4 次成分を積分すると，
+\[
+\operatorname{ind}D_{\operatorname{Ad}P}^+=\int_M\Bigl(1-\frac{p_1(TM)}{24}\Bigr)\bigl(3-4c_2(E)\bigr)=3\Bigl(-\frac{\sigma(M)}{8}\Bigr)-4\int_M c_2(E)=-\frac38\sigma(M)-4k(P)
+\]
+が成り立つ（特に $M=S^4$，$\sigma=0$ では $-4k(P)$ となり，\S\ref{sec:71-5} の注意と一致する）．
+
+(2) $\sigma(\mathrm{K3})=-16$，$k(P)=2$ を定理~\ref{thm:71-spin-4} および (1) に代入すると，
+\[
+\operatorname{ind}D_E^+=-\frac{-16}{4}-2=2,\qquad
+\operatorname{ind}D_{\operatorname{Ad}P}^+=-\frac{3}{8}(-16)-4(2)=6-8=-2
+\]
+となる．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{G15}（主）：Fredholm 作用素，楕円型複体，Atiyah--Singer の指数定理と熱核による証明（\RLabel{引用}），族の指数，APS 定理．

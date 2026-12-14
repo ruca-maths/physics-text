@@ -29,6 +29,77 @@ $\rho_\theta=\frac12(\mathbf 1+r(\cos\theta\,\sigma_1+\sin\theta\,\sigma_2))$（
 $\partial\rho=\frac r2(-\sin\theta\sigma_1+\cos\theta\sigma_2)\eqdef\frac r2\sigma_\perp$．$L=r\sigma_\perp$ とおくと $\frac12(\rho L+L\rho)=\frac r2\sigma_\perp+\frac{r^2}4\{\sigma_n,\sigma_\perp\}=\frac r2\sigma_\perp$（$\sigma_n\perp\sigma_\perp$ は反可換）．$J=\Tr(\rho r^2\sigma_\perp^2)=r^2$．
 \end{solution}
 
+\begin{exercise}\label{ex:65-end-choi-ampdamp}
+例~\ref{ex:65-decoherence}(2) の振幅減衰チャネル $\Phi_t(\rho)=K_0(t)\rho K_0(t)^*+K_1(t)\rho K_1(t)^*$（$\gamma_t\defeq 1-e^{-\gamma t}\in[0,1)$，$K_0(t)=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma_t}\end{pmatrix}$，$K_1(t)=\begin{pmatrix}0&\sqrt{\gamma_t}\\0&0\end{pmatrix}$）について次を示せ：
+\begin{enumerate}
+\item 定義~\ref{def:65-choi} の Choi 行列 $C_{\Phi_t}\in M_2\otimes M_2$ を計算基底 $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$ に関して書き下し，その固有値が $\{0,0,\gamma_t,2-\gamma_t\}$（すべて非負で $\gamma_t\in(0,1)$ なら階数 $2$）であることを確かめよ．
+\item 定義~\ref{def:65-heisenberg} の Heisenberg 描像チャネル $\Phi_t^*$ について $\Phi_t^*(\mathbf 1)=\mathbf 1$（トレース保存性）および $\Phi_t^*(Z)=\gamma_t\mathbf 1+(1-\gamma_t)Z$ を確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $\Phi_t(E_{00})=E_{00}$，$\Phi_t(E_{01})=\sqrt{1-\gamma_t}E_{01}$，$\Phi_t(E_{10})=\sqrt{1-\gamma_t}E_{10}$，$\Phi_t(E_{11})=\gamma_t E_{00}+(1-\gamma_t)E_{11}$ より，
+\[
+C_{\Phi_t}=\sum_{i,j=0}^1 E_{ij}\otimes\Phi_t(E_{ij})
+=\begin{pmatrix}
+1&0&0&\sqrt{1-\gamma_t}\\
+0&0&0&0\\
+0&0&\gamma_t&0\\
+\sqrt{1-\gamma_t}&0&0&1-\gamma_t
+\end{pmatrix}
+\]
+となる．$\ket{01}$ 方向は固有値 $0$，$\ket{10}$ 方向は固有値 $\gamma_t$ であり，$\spn\{\ket{00},\ket{11}\}$ 上の $2\times 2$ ブロック $\begin{pmatrix}1&\sqrt{1-\gamma_t}\\\sqrt{1-\gamma_t}&1-\gamma_t\end{pmatrix}$ は行列式 $0$・トレース $2-\gamma_t$ ゆえ固有値 $0$ と $2-\gamma_t$ をもつ．よって固有値は $\{0,0,\gamma_t,2-\gamma_t\}$ で定理~\ref{thm:65-choi} の $C_{\Phi_t}\ge 0$ と最小 Kraus 表現数 $r=\rank C_{\Phi_t}=2$（$\gamma_t\in(0,1)$）が確認される．
+(2) $\Phi_t^*(B)=K_0(t)^*BK_0(t)+K_1(t)^*BK_1(t)$ に $B=\mathbf 1$ を代入すると $\mathrm{diag}(1,1-\gamma_t)+\mathrm{diag}(0,\gamma_t)=\mathbf 1$．$B=Z=\mathrm{diag}(1,-1)$ を代入すると $\mathrm{diag}(1,-(1-\gamma_t))+\mathrm{diag}(0,\gamma_t)=\mathrm{diag}(1,2\gamma_t-1)=\gamma_t\mathbf 1+(1-\gamma_t)Z$ となる．
+\end{solution}
+
+\begin{exercise}\label{ex:65-end-k-positivity}
+定理~\ref{thm:65-choi} における「$n$-正値 $\Rightarrow$ 完全正値」という条件の鋭さを確かめるため，$(n-1)$-正値では不十分である反例を構成せよ．$M_n(\C)$（$n\ge 2$）上の線形写像 $\Lambda_c(A)\defeq(\Tr A)\mathbf 1_n-c\,A$（$c>0$）を考える．
+\begin{enumerate}
+\item 任意の $k\in\{1,\dots,n\}$ について，$\Lambda_c$ が $k$-正値であるための必要十分条件が $c\le\frac{1}{k}$ であることを証明せよ．
+\item 特に $n=3$, $c=\frac12$ のとき，$\Lambda_{1/2}$ は $2$-正値であるが $3$-正値（したがって完全正値）でないことを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) ($\Rightarrow$) $\Lambda_c$ が $k$-正値ならば，正規化しない部分最大エンタングル状態 $\ket{\Omega_k}\defeq\sum_{i=1}^k\ket i\otimes\ket i\in\C^k\otimes\C^n$ に対し $(\mathrm{id}_k\otimes\Lambda_c)(\ket{\Omega_k}\bra{\Omega_k})=\mathbf 1_k\otimes\mathbf 1_n-c\ket{\Omega_k}\bra{\Omega_k}\ge 0$ でなければならない．これを $\ket{\Omega_k}$ で評価すると $\ip{\Omega_k}{(\mathbf 1-c\ket{\Omega_k}\bra{\Omega_k})\Omega_k}=k(1-ck)\ge 0$ より $c\le\frac1k$ が必要である．
+($\Leftarrow$) 任意の正半定値行列 $X\in M_k\otimes M_n$ は階数 $1$ 正行列の和で書けるため，純粋ベクトル $\ket{\psi}\in\C^k\otimes\C^n$（$\norm\psi=1$）に対する $X=\ket\psi\bra\psi$ のみ確かめればよい．Schmidt 分解 $\ket\psi=\sum_{i=1}^r\lambda_i\ket{u_i}\otimes\ket{v_i}$（$\lambda_i>0$，$r\le k$）をとり $\rho_A\defeq\Tr_2(\ket\psi\bra\psi)=\sum_{i=1}^r\lambda_i^2\ket{u_i}\bra{u_i}$ とおくと，$(\mathrm{id}_k\otimes\Lambda_c)(\ket\psi\bra\psi)=\rho_A\otimes\mathbf 1_n-c\ket\psi\bra\psi$ である．任意の $\ket\phi\in\C^k\otimes\C^n$ に対し Cauchy--Schwarz の不等式と $\ket{v_i}\bra{v_i}\le\mathbf 1_n$ を用いると
+\[
+\abs{\ip\psi\phi}^2=\Bigl|\sum_{i=1}^r\lambda_i\ip{u_i\otimes v_i}\phi\Bigr|^2
+\le r\sum_{i=1}^r\lambda_i^2\abs{\ip{u_i\otimes v_i}\phi}^2
+\le r\sum_{i=1}^r\lambda_i^2\ip{\phi}{(\ket{u_i}\bra{u_i}\otimes\mathbf 1_n)\phi}
+=r\ip\phi{(\rho_A\otimes\mathbf 1_n)\phi}
+\]
+となる．したがって $c\le\frac1k\le\frac1r$ ならば $\rho_A\otimes\mathbf 1_n-c\ket\psi\bra\psi\ge 0$ であり，$\Lambda_c$ は $k$-正値である．
+(2) $n=3,c=\frac12$ では $c=\frac12\le\frac12$ より $2$-正値だが，$c=\frac12>\frac13$ より $3$-正値（すなわち完全正値）でない．実際，Choi 行列 $C_{\Lambda_{1/2}}=\mathbf 1_3\otimes\mathbf 1_3-\frac12\ket\Omega\bra\Omega$ は $\ket\Omega$ 上で固有値 $1-\frac32=-\frac12<0$ をもつ．
+\end{solution}
+
+\begin{exercise}\label{ex:65-end-ssa-consequences}
+定理~\ref{thm:65-ssa} の強劣加法性およびデータ処理不等式から，量子情報理論の次の基本的不等式を導け：
+\begin{enumerate}
+\item 量子相互情報量 $I(A:B)_\rho\defeq S(A)+S(B)-S(AB)$ は相対エントロピーで $I(A:B)_\rho=S(\rho_{AB}\|\rho_A\otimes\rho_B)$ と表されることを確かめ，任意の量子チャネル $\Phi\colon\End(\Hil_B)\to\End(\Hil_{B'})$ について局所処理 $\sigma_{AB'}\defeq(\mathrm{id}_A\otimes\Phi)(\rho_{AB})$ が相互情報量を増やさないこと（$I(A:B')_\sigma\le I(A:B)_\rho$）を示せ．
+\item （弱単調性）注意~\ref{rem:65-counter}(3) の通り条件付きエントロピー $S(A|B)=S(AB)-S(B)$ は負になりうるが，任意の 3 者状態 $\rho_{ABC}$ について和は常に非負すなわち $S(A|B)+S(A|C)\ge 0$（$S(AB)+S(AC)\ge S(B)+S(C)$）が成り立つことを，純粋化 $\ket{\Psi}_{ABCD}$ と強劣加法性から証明せよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) 定理~\ref{thm:65-subadditivity} の証明より $I(A:B)_\rho=S(\rho_{AB}\|\rho_A\otimes\rho_B)$ である．$(\mathrm{id}_A\otimes\Phi)(\rho_A\otimes\rho_B)=\rho_A\otimes\Phi(\rho_B)=\sigma_A\otimes\sigma_{B'}$ であるため，チャネル $\mathrm{id}_A\otimes\Phi$ に対しデータ処理不等式（定理~\ref{thm:65-ssa}(2)）を適用すると
+\[
+I(A:B')_\sigma=S(\sigma_{AB'}\|\sigma_A\otimes\sigma_{B'})=S\bigl((\mathrm{id}_A\otimes\Phi)(\rho_{AB})\big\|(\mathrm{id}_A\otimes\Phi)(\rho_A\otimes\rho_B)\bigr)\le S(\rho_{AB}\|\rho_A\otimes\rho_B)=I(A:B)_\rho
+\]
+が得られる．
+(2) $\rho_{ABC}$ の補助系 $D$ を用いた純粋化 $\ket{\Psi}_{ABCD}$ をとる．命題~\ref{prop:65-entropy-basic}(4) より $S(ABD)=S(C)$ および $S(BD)=S(AC)$ である．$3$ 者系 $(A,B,D)$（または部分系 $A,B,D$ の組）に強劣加法性 $S(ABD)+S(B)\le S(AB)+S(BD)$（定理~\ref{thm:65-ssa}(1)）を適用すると $S(C)+S(B)\le S(AB)+S(AC)$ となり，両辺から $S(B)+S(C)$ を引いて $S(A|B)+S(A|C)\ge 0$ を得る．これは「$A$ が $B$ と最大にエンタングルしていれば（$S(A|B)<0$），同時に $C$ ともエンタングルすること（$S(A|C)<0$）はできない」というエンタングルメントの一夫一婦制の表現である．
+\end{solution}
+
+\begin{exercise}\label{ex:65-end-stabilizer-5qubit}
+命題~\ref{prop:65-stabilizer-code} のスタビライザー符号について，例~\ref{ex:65-3qubit-code} の 3 量子ビット符号と標準的な $5$ 量子ビット符号を比較せよ：
+\begin{enumerate}
+\item 3 量子ビット符号 $\mathcal S_3=\langle Z_1Z_2,Z_2Z_3\rangle$ では $Z_1\in N(\mathcal S_3)\setminus\mathcal S_3$ となり単一ビットの位相誤り $Z_1$ が訂正不能であることを確かめよ．
+\item 5 量子ビット符号 $\mathcal S_5\defeq\langle g_1,g_2,g_3,g_4\rangle$（$g_1\defeq XZZXI$，$g_2\defeq IXZZX$，$g_3\defeq XIXZZ$，$g_4\defeq ZXIXZ$；巡回シフト $g_5\defeq g_1g_2g_3g_4=ZZXIX$）について，(a) 生成元が互いに可換で独立かつ $-\mathbf 1\notin\mathcal S_5$（論理量子ビット数 $k=1$）であること，(b) 重み $1$ または $2$ の任意の非自明 Pauli 演算子 $P$ は $g_1,\dots,g_5$ の少なくとも 1 つと反可換となるため $N(\mathcal S_5)\setminus\mathcal S_5$ に含まれず（符号距離 $d=3$），よって任意の単一量子ビット誤り集合 $\{I,X_j,Y_j,Z_j\}_{j=1}^5$ が命題~\ref{prop:65-stabilizer-code}(2) により訂正可能であることを示せ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+(1) $Z_1$ は $Z_1Z_2,Z_2Z_3$ と可換ゆえ $Z_1\in N(\mathcal S_3)$ であるが，$Z_1\notin\{\mathbf 1,Z_1Z_2,Z_2Z_3,Z_1Z_3\}=\mathcal S_3$（実際 $Z_1\ket{0_L}=\ket{0_L}$，$Z_1\ket{1_L}=-\ket{1_L}$ と符号語に非自明に作用する論理 $Z$ 演算子）であり，誤り集合 $\{I,Z_1\}$ は命題~\ref{prop:65-stabilizer-code}(2) の条件を満たさず訂正できない．
+(2) (a) $g_1$ と $g_2$ は第 2 位置 $(Z,X)$ と第 4 位置 $(X,Z)$ の 2 箇所（偶数箇所）で反可換ゆえ可換であり，$g_1$ と $g_3$，$g_1$ と $g_4$ も同様に偶数箇所で反可換となるため，巡回対称性により全生成元が可換である．また $g_1^{a_1}g_2^{a_2}g_3^{a_3}g_4^{a_4}=c\,\mathbf 1$（$a_i\in\{0,1\}$）とすると，第 1 成分 $X^{a_1+a_3}Z^{a_4}=I$ より $a_4=0, a_1=a_3$，第 5 成分 $X^{a_2}Z^{a_3+a_4}=I$ より $a_2=0, a_3=0$ ゆえ $a_1=a_2=a_3=a_4=0$（線形独立，かつスカラー元は $\mathbf 1$ のみで $-\mathbf 1\notin\mathcal S_5$）．よって $\dim\mathcal C(\mathcal S_5)=2^{5-4}=2^1$（$k=1$）である．
+(b) 巡回対称性により，重み $1$ または $2$ の Pauli 演算子 $P\in N(\mathcal S_5)$ の台は $\{1\}$，$\{1,2\}$，または $\{1,3\}$ として一般性を失わない．台 $\{1\}$ のとき第 1 位置で $g_1$ は $X$，$g_4$ は $Z$ をもつため，$X_1,Y_1,Z_1$ のいずれも $g_1$ または $g_4$ と反可換である．台 $\{1,2\}$ のとき，$g_2=(I,X,\dots)$（第 1 成分が $I$）との可換性から $P_2=X$，$g_3=(X,I,\dots)$ との可換性から $P_1=X$ に絞られ $P=X_1X_2$ となるが，これは $g_4=(Z,X,\dots)$ と第 1 位置のみで反可換となり矛盾．台 $\{1,3\}$ のとき，$g_2=(I,X,Z,\dots)$ との可換性から $P_3=Z$，$g_4=(Z,X,I,\dots)$ との可換性から $P_1=Z$ に絞られ $P=Z_1Z_3$ となるが，これは $g_1=(X,Z,Z,\dots)$ と第 1 位置のみで反可換となり矛盾．ゆえに重み $1,2$ の $P$ で $N(\mathcal S_5)$ に属するものはなく（非自明な論理演算子の最小重みは $d=3$），重み $1$ の任意の誤り $E_a,E_b$ について $E_a^*E_b$ の重みは高々 $2$ ゆえ $E_a^*E_b\notin N(\mathcal S_5)\setminus\mathcal S_5$ が成り立ち，命題~\ref{prop:65-stabilizer-code}(2) から完全訂正可能である．
+\end{solution}
+
 \RefsUsed
 \begin{itemize}
 \item \cite{Q18}（主）：量子チャネル，Choi・Kraus・Stinespring，エントロピー，強劣加法性（\RLabel{引用}），PPT，Peres--Horodecki（\RLabel{引用}），複製不可能定理，テレポーテーション．
