@@ -14,6 +14,7 @@ $F(x)=e^{\ii\xi\cdot x}$ のとき，左辺は $\frac{\dd}{\dd t}e^{-\frac12\xi\
 \end{proof}
 
 \begin{proposition}[Polchinski の方程式]\label{prop:83-polchinski}
+\index{Polchinskiのながれのほうていしき@Polchinski の流れの方程式}%
 $C_\Lambda$ を紫外切断 $\Lambda$ をもつ共分散の族（例えば $\hat C_\Lambda(p)=\frac{K(p^2/\Lambda^2)}{p^2+m^2}$，$K$ は滑らかな切断関数）とし，有限次元に離散化した設定で考える．$\Lambda_0>\Lambda$ について，有効相互作用 $L_\Lambda$ を
 \[
 e^{-L_\Lambda(\phi)}\defeq\int e^{-L_{\Lambda_0}(\phi+\chi)}\dd\mu_{C_{\Lambda_0}-C_\Lambda}(\chi)
@@ -35,3 +36,68 @@ $Z_\Lambda(\phi)\defeq e^{-L_\Lambda(\phi)}=\int F_\phi\,\dd\mu_{D(\Lambda)}$ �
 \begin{theorem}[$\varphi^4_4$ の摂動論的繰り込み可能性]\label{thm:83-polchinski-renormalizable}
 \RLabel{引用}\cite{F48}（Polchinski 1984，Keller--Kopper--Salmhofer 1992）．$\R^4$ 上の $\varphi^4$ 理論で，紫外切断 $\Lambda_0$ での初期条件として，裸の相互作用 $L_{\Lambda_0}=\int\bigl(\frac{\lambda_0}{4!}\varphi^4+\frac{\delta m^2}2\varphi^2+\frac{\delta z}2(\partial\varphi)^2\bigr)$ を考える．繰り込み条件（$\Lambda=0$ での 2 点・4 点関数の低運動量での値）を固定し，$\Lambda_0$ に依存する $\lambda_0,\delta m^2,\delta z$ を適切に選ぶ．このとき，$L_\Lambda$ の $\lambda$ についての各次数の Taylor 係数（$n$ 点関数）は，$\Lambda_0\to\infty$ で収束する．その収束は，帰納法で得られる評価 $|\partial^w\mathcal L^{(r)}_{\Lambda,n}|\le\Lambda^{4-n-|w|}\mathcal P(\log\frac{\Lambda_0}\Lambda)$ による．
 \end{theorem}
+
+\subsection{1PI 有効作用・Callan--Symanzik 方程式と標準模型への接続}\label{subsec:83-effective-action-cs}
+
+Wilson--Polchinski の流れの方程式と相補的な視点として，量子補正を取り込んだ後の古典場 $\phi$ の変分原理を支配する\textbf{1PI 有効作用}（1 粒子既約有効作用）および，繰り込みスケール $\mu$ の変化に対する結合定数・Green 関数の応答を記述する \textbf{Callan--Symanzik 方程式}が，第 6 部の摂動・公理的枠組みと第 5 部の標準模型（ch73）・Higgs 機構（ch74）・質量ギャップ問題（ch86）を結ぶ要となる．
+
+\begin{proposition}[1PI 有効作用と Legendre 双対・1 ループ有効ポテンシャル]\label{prop:83-1pi-legendre}
+\index{ゆうこうさよう@有効作用（1PI）}\index{Coleman-Weinbergぽてんしゃる@Coleman--Weinberg ポテンシャル}%
+有限次元格子正則化のもとで（$\varphi\in\R^N$），滑らかな作用 $S\colon\R^N\to\R$ が任意の $J\in\R^N$ に対して $e^{-(S(\varphi)-\langle J,\varphi\rangle)/\hbar}$ の全モーメント可積分性と厳密凸性 $S''(\varphi)>0$（または鞍点の強非退化性）を満たすとし，外場 $J$ に対する分配関数と連結生成母関数を
+\[
+Z[J]\defeq\int_{\R^N}e^{-\frac{1}{\hbar}\bigl(S(\varphi)-\langle J,\varphi\rangle\bigr)}\,\dd\varphi,\qquad
+W[J]\defeq\hbar\log Z[J]
+\]
+と定義する．Legendre 変換により $\Gamma[\phi]\defeq\sup_{J\in\R^N}\bigl(\langle J,\phi\rangle-W[J]\bigr)$（\textbf{1PI 有効作用}）を定めると，次が成り立つ：
+\begin{enumerate}
+\item （極値条件と逆伝播関数恒等式）$W$ は $J$ に関して厳密凸であり，対応する古典期待値 $\phi(J)\defeq\nabla_J W[J]=\langle\varphi\rangle_J$ は可逆であって，
+\[
+\nabla_\phi\Gamma[\phi]=J,\qquad
+\bigl(\nabla_\phi^2\Gamma[\phi]\bigr)\bigl(\nabla_J^2 W[J]\bigr)=\mathbf 1_N
+\]
+が成り立つ．
+\item （1 ループ有効作用と Coleman--Weinberg 補正）$\varphi=\phi+\sqrt\hbar\,\eta$ と展開して $\hbar\to 0$ の鞍点法（Laplace の方法）を適用すると，$\phi$ に依らない正規化定数を除き
+\[
+\Gamma[\phi]=S[\phi]+\frac{\hbar}{2}\operatorname{Tr}\log S''[\phi]+O(\hbar^2)
+\]
+を得る（一定背景場 $\phi=\mathrm{const}$ での単位体積あたりの値 $V_{\mathrm{eff}}(\phi)=\Gamma[\phi]/\mathrm{Vol}$ が \textbf{Coleman--Weinberg 有効ポテンシャル}である）．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $J_0,J_1\in\R^N$，$t\in(0,1)$ とし $J_t\defeq(1-t)J_0+tJ_1$ とおく．Hölder の不等式（$p=1/(1-t), q=1/t$）を $Z[J_t]$ に適用すると
+\[
+Z[J_t]=\int_{\R^N}\Bigl(e^{-\frac{1}{\hbar}(S(\varphi)-\langle J_0,\varphi\rangle)}\Bigr)^{1-t}\Bigl(e^{-\frac{1}{\hbar}(S(\varphi)-\langle J_1,\varphi\rangle)}\Bigr)^t\dd\varphi\le Z[J_0]^{1-t}Z[J_1]^t
+\]
+であり，$J_0\ne J_1$ のとき被積分関数は非定数比をもつため等号は成立しない．対数をとれば $W[J]$ の厳密凸性が従う（実際 $\nabla_J^2 W[J]=\hbar^{-1}\mathrm{Cov}_J(\varphi)>0$）．微分すると $\nabla_J W[J]=\frac{\int\varphi e^{-(S-\langle J,\varphi\rangle)/\hbar}\dd\varphi}{Z[J]}=\langle\varphi\rangle_J$．Legendre 変換の標準性質（ch03 定理~\ref{thm:03-legendre-multivar}）により最大値を与える $J=J(\phi)$ で $\nabla_J W[J]=\phi$ かつ $\nabla_\phi\Gamma[\phi]=J$ が成り立つ．この恒等式 $J(\nabla_J W[J])=J$ を $J$ で微分して連鎖律を適用すれば $(\nabla_\phi^2\Gamma[\phi])(\nabla_J^2 W[J])=\mathbf 1_N$ を得る．
+
+(2) $\phi$ を与えて $\nabla_\phi\Gamma[\phi]=J$ とし，$\varphi=\phi+\sqrt\hbar\,\eta$ とおくと，$S(\varphi)-\langle J,\varphi\rangle = \bigl(S(\phi)-\langle J,\phi\rangle\bigr)+\sqrt\hbar\,\langle\nabla S(\phi)-J,\eta\rangle+\frac{\hbar}{2}\langle\eta,S''(\phi)\eta\rangle+O(\hbar^{3/2})$ である．一方，古典極値条件 $\nabla S(\phi_0)=J$ の解 $\phi_0$ と平均場 $\phi=\phi_0+O(\hbar)$ との差は $O(\hbar)$ であるため，一次項 $\langle\nabla S(\phi)-J,\eta\rangle=O(\hbar)$ は指数内で $O(\hbar^{1/2})$ に抑えられ，Laplace の漸近公式（$S''(\phi)>0$ より Gauss 積分 $\int_{\R^N}e^{-\frac{1}{2}\langle\eta,S''(\phi)\eta\rangle}\dd\eta=(2\pi)^{N/2}\det(S''(\phi))^{-1/2}$）から
+\[
+W[J]=\langle J,\phi\rangle-S[\phi]-\frac{\hbar}{2}\log\det S''(\phi)+\text{定数}+O(\hbar^2)
+\]
+を得る（$\log\det A=\operatorname{Tr}\log A$）．これを $\Gamma[\phi]=\langle J,\phi\rangle-W[J]$ に代入すれば主張の 1 ループ展開が従う．
+\end{proof}
+
+\begin{proposition}[Callan--Symanzik 方程式と $\beta$ 関数]\label{prop:83-callan-symanzik}
+\index{Callan-Symanzikほうていしき@Callan--Symanzik 方程式}\index{べーたかんすう@$\beta$ 関数}%
+紫外切断 $\Lambda_0$ を固定した裸の理論（裸の結合定数 $\lambda_0$，裸の $n$ 点 Green 関数 $G^{(n)}_0$）と，任意の繰り込みスケール $\mu>0$ で定義された有限な繰り込み $n$ 点関数 $G^{(n)}_{\mathrm{ren}}(\mu,\lambda(\mu))$ が場の繰り込み定数 $Z_\phi(\mu,\lambda_0,\Lambda_0)$ によって
+\[
+G^{(n)}_0(p_1,\dots,p_n;\lambda_0,\Lambda_0)=Z_\phi(\mu)^{n/2}\,G^{(n)}_{\mathrm{ren}}\bigl(p_1,\dots,p_n;\mu,\lambda(\mu)\bigr)
+\]
+と結ばれているとする（質量項をゼロまたは無次元比 $m/\mu$ に含める無質量・運動量引き算処方）．裸の量 $\Lambda_0,\lambda_0$ を固定して $\mu\frac{\dd}{\dd\mu}G^{(n)}_0=0$ を用いると，$\beta(\lambda)\defeq\mu\frac{\dd\lambda}{\dd\mu}$（\textbf{$\beta$ 関数}）および $\gamma(\lambda)\defeq\frac12\mu\frac{\dd\log Z_\phi}{\dd\mu}$（異常次元）について \textbf{Callan--Symanzik 方程式}
+\[
+\left(\mu\frac{\partial}{\partial\mu}+\beta(\lambda)\frac{\partial}{\partial\lambda}+n\,\gamma(\lambda)\right)G^{(n)}_{\mathrm{ren}}(p_1,\dots,p_n;\mu,\lambda)=0
+\]
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$G^{(n)}_0$ は繰り込み点 $\mu$ の選び方に依存しないので $\mu\frac{\dd}{\dd\mu}G^{(n)}_0=0$ である．関係式 $G^{(n)}_0=Z_\phi^{n/2}G^{(n)}_{\mathrm{ren}}$ に積の微分法則と連鎖律を適用すると
+\[
+0=\mu\frac{\dd}{\dd\mu}\bigl(Z_\phi^{n/2}G^{(n)}_{\mathrm{ren}}\bigr)
+=Z_\phi^{n/2}\left[\frac{n}{2}\left(\mu\frac{\dd\log Z_\phi}{\dd\mu}\right)G^{(n)}_{\mathrm{ren}}+\mu\frac{\partial G^{(n)}_{\mathrm{ren}}}{\partial\mu}+\left(\mu\frac{\dd\lambda}{\dd\mu}\right)\frac{\partial G^{(n)}_{\mathrm{ren}}}{\partial\lambda}\right]
+\]
+となる．$Z_\phi>0$ で割り，$\beta(\lambda)$ と $\gamma(\lambda)$ の定義を代入すれば主張の方程式を得る．
+\end{proof}
+
+\begin{remark}[第 6 部における標準 QFT の柱の統合]\label{rem:83-qft-pillars}
+これにより第 6 部の主要構造が一貫して接続される：(1) Haag--Ruelle 散乱理論と LSZ 簡約公式（ch77 \S\ref{sec:77-7} 定理~\ref{thm:77-haag-ruelle}）および pAQFT の Bogoliubov 形式的 $S$ 行列（ch82 \S\ref{sec:82-5} 定義~\ref{def:82-S-matrix}）が漸近粒子散乱振幅を与え，(2) 上の 1PI 有効作用・Coleman--Weinberg 機構が量子補正による対称性の破れ（ch74 \S\ref{sec:74-6}）を支え，(3) Wilson--Polchinski 方程式（\S\ref{sec:83-7}）と Callan--Symanzik 方程式の $\beta$ 関数が ch51（統計力学の繰り込み群 \S\ref{sec:51-7}），ch73（標準模型の結合定数走行），および ch86 \S\ref{sec:86-7}（QCD の漸近的自由性 $\beta(g)<0$，命題~\ref{prop:86-dimensional-transmutation}）を一本の繰り込み群の物語として結びつける．
+\end{remark}
