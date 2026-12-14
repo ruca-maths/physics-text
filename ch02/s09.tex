@@ -76,7 +76,7 @@ $\K=\R$ または $\C$ 上の有限次元線形空間 $V$ 上の関数 $N\colon 
 が成り立つ．とくに $M_n(\K)$ における点列の収束は，作用素ノルム・Hilbert--Schmidt ノルム・成分の最大値ノルム $\max_{i,j}|a_{ij}|$ のいずれで測っても同値である．
 \end{theorem}
 \begin{proof}
-$V$ の基底 $(e_1,\dots,e_n)$ を固定し $\norm x_2\defeq(\sum_{j=1}^n|x_j|^2)^{1/2}$（$x=\sum_j x_j e_j$）とおく．任意のノルム $N$ に対し三角不等式と Cauchy--Schwarz の不等式から $|N(x)-N(y)|\le N(x-y)\le\sum_{j=1}^n|x_j-y_j|N(e_j)\le\bigl(\sum_{j=1}^n N(e_j)^2\bigr)^{1/2}\norm{x-y}_2$ が成り立つため，$N$ は $\norm\cdot_2$ に関して連続である．単位球面 $S\defeq\{x\in V\st\norm x_2=1\}$ は有界閉集合であるから，任意の点列が成分ごとの Bolzano--Weierstrass の定理により収束部分列をもち（極限も $S$ に属する），$N$ は $S$ 上で最大値 $M_N$ と最小値 $m_N>0$（$0\notin S$）をとる（\chref{ch:01} 定理~\ref{thm:01-evt} と同様）．斉次性よりすべての $x\in V$ で $m_N\norm x_2\le N(x)\le M_N\norm x_2$ となるから，二つのノルム $\norm\cdot_a,\norm\cdot_b$ を $\norm\cdot_2$ を介して比べれば $c\defeq m_b/M_a$，$C\defeq M_b/m_a$ が求める定数を与える．
+$V=\{0\}$ のときは $c=C=1$ で自明なので，以下 $n\defeq\dim V\ge1$ とする．$V$ の基底 $(e_1,\dots,e_n)$ を固定し $\norm x_2\defeq(\sum_{j=1}^n|x_j|^2)^{1/2}$（$x=\sum_j x_j e_j$）とおく．任意のノルム $N$ に対し三角不等式と Cauchy--Schwarz の不等式から $|N(x)-N(y)|\le N(x-y)\le\sum_{j=1}^n|x_j-y_j|N(e_j)\le\bigl(\sum_{j=1}^n N(e_j)^2\bigr)^{1/2}\norm{x-y}_2$ が成り立つため，$N$ は $\norm\cdot_2$ に関して連続である．単位球面 $S\defeq\{x\in V\st\norm x_2=1\}$ は有界閉集合であるから，任意の点列が成分ごとの Bolzano--Weierstrass の定理により収束部分列をもち（極限も $S$ に属する），$N$ は $S$ 上で最大値 $M_N$ と最小値 $m_N>0$（$0\notin S$）をとる（\chref{ch:01} 定理~\ref{thm:01-evt} と同様）．斉次性よりすべての $x\in V$ で $m_N\norm x_2\le N(x)\le M_N\norm x_2$ となるから，二つのノルム $\norm\cdot_a,\norm\cdot_b$ を $\norm\cdot_2$ を介して比べれば $c\defeq m_b/M_a$，$C\defeq M_b/m_a$ が求める定数を与える．
 \end{proof}
 
 \begin{definition}[行列の列の収束]
@@ -190,6 +190,23 @@ X_m-Y_m=R(B/m)+\frac{AB}{m^2}+\frac AmR(B/m)+R(A/m)e^{B/m}-R\bigl((A+B)/m\bigr)
 $Y_m^m=e^{A+B}$（定理 (2)）．
 \end{proof}
 
+\begin{proposition}[行列の対数]\label{prop:02-log}
+$\norm{A-I}<1$ ならば $\log A\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k(A-I)^k$ は収束し $e^{\log A}=A$．
+\end{proposition}
+\begin{proof}
+$X=A-I$ とおく．$X=0$（すなわち $A=I$）のときは $\log I=0$ で $e^0=I$ より明らかであるから，以下 $0<\norm X<1$ とする．$\norm X^k/k$ の和は収束するので級数は収束する．$t\in[0,1]$ について
+\[
+L(t)\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k\,t^kX^k
+\]
+とおくと，各成分は $|(X^k)_{ij}|\le\norm X^k$（命題~\ref{prop:02-opnorm}(2)(3)）より $t$ の冪級数として収束半径は $1/\norm X>1$ 以上なので，項別微分により $L'(t)=\sum_{k\ge1}(-1)^{k+1}t^{k-1}X^k=X\sum_{j\ge0}(-tX)^j=X(I+tX)^{-1}$（$\norm{tX}<1$ なので Neumann 級数が収束する）．$X$ の冪級数どうしは可換なので，$L(t)$, $L'(t)$, $(I+tX)^{-1}$ は互いに可換である．
+まず $\frac{\dd}{\dd t}e^{L(t)}=L'(t)e^{L(t)}$ を示す．$\Delta=L(t+h)-L(t)$ は $L(t)$ と可換なので定理~\ref{thm:02-exp}(2) により $e^{L(t+h)}=e^{L(t)}e^\Delta$ で，$\norm{e^\Delta-I-\Delta}\le\sum_{k\ge2}\norm\Delta^k/k!\le\norm\Delta^2e^{\norm\Delta}$，$\Delta/h\to L'(t)$ から $(e^{L(t+h)}-e^{L(t)})/h\to e^{L(t)}L'(t)$．
+次に $F(t)\defeq(I+tX)^{-1}e^{L(t)}$ とおく．$\frac{\dd}{\dd t}(I+tX)^{-1}=-(I+tX)^{-1}X(I+tX)^{-1}$（$(I+tX)(I+tX)^{-1}=I$ を微分する）なので，可換性から
+\[
+F'(t)=-(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}+(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}=0.
+\]
+よって $F$ の各成分は定数で，$F(1)=F(0)=I$，すなわち $e^{\log A}=e^{L(1)}=I+X=A$．
+\end{proof}
+
 \begin{proposition}[Hadamard の補題と交換子 2 次展開]\label{prop:02-hadamard-bch}
 \index{Hadamardのほだい@Hadamard の補題}%
 $A,B\in M_n(\K)$ とし，$M_n(\K)$ 上の線形作用素 $\operatorname{ad}_A(X)\defeq[A,X]=AX-XA$ を定める．
@@ -217,23 +234,6 @@ e^{-tA}e^{-tB}=I-t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)
 \]
 である（逆符号では $(-A)(-B)=AB$ ゆえ $t^2$ の項の符号は変わらない）．両者を乗じると $t$ の 1 次の項は消え，$t^2$ の項は $(A^2+2AB+B^2)-(A+B)^2=AB-BA=[A,B]$ となるため第 1 式を得る．第 2 式は，十分小さい $|t|$ で $\norm{e^{tA}e^{tB}-I}<1$ ゆえ $W(t)\defeq e^{tA}e^{tB}-I=t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)$ に命題~\ref{prop:02-log} を適用すると $\log(e^{tA}e^{tB})=W(t)-\frac12 W(t)^2+O(t^3)=t(A+B)+\frac{t^2}{2}\bigl((A^2+2AB+B^2)-(A+B)^2\bigr)+O(t^3)=t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)$ となり $e^{\log(e^{tA}e^{tB})}=e^{tA}e^{tB}$ から従う．
 \end{enumerate}
-\end{proof}
-
-\begin{proposition}[行列の対数]\label{prop:02-log}
-$\norm{A-I}<1$ ならば $\log A\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k(A-I)^k$ は収束し $e^{\log A}=A$．
-\end{proposition}
-\begin{proof}
-$X=A-I$ とおく．$X=0$（すなわち $A=I$）のときは $\log I=0$ で $e^0=I$ より明らかであるから，以下 $0<\norm X<1$ とする．$\norm X^k/k$ の和は収束するので級数は収束する．$t\in[0,1]$ について
-\[
-L(t)\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k\,t^kX^k
-\]
-とおくと，各成分は $|(X^k)_{ij}|\le\norm X^k$（命題~\ref{prop:02-opnorm}(2)(3)）より $t$ の冪級数として収束半径は $1/\norm X>1$ 以上なので，項別微分により $L'(t)=\sum_{k\ge1}(-1)^{k+1}t^{k-1}X^k=X\sum_{j\ge0}(-tX)^j=X(I+tX)^{-1}$（$\norm{tX}<1$ なので Neumann 級数が収束する）．$X$ の冪級数どうしは可換なので，$L(t)$, $L'(t)$, $(I+tX)^{-1}$ は互いに可換である．
-まず $\frac{\dd}{\dd t}e^{L(t)}=L'(t)e^{L(t)}$ を示す．$\Delta=L(t+h)-L(t)$ は $L(t)$ と可換なので定理~\ref{thm:02-exp}(2) により $e^{L(t+h)}=e^{L(t)}e^\Delta$ で，$\norm{e^\Delta-I-\Delta}\le\sum_{k\ge2}\norm\Delta^k/k!\le\norm\Delta^2e^{\norm\Delta}$，$\Delta/h\to L'(t)$ から $(e^{L(t+h)}-e^{L(t)})/h\to e^{L(t)}L'(t)$．
-次に $F(t)\defeq(I+tX)^{-1}e^{L(t)}$ とおく．$\frac{\dd}{\dd t}(I+tX)^{-1}=-(I+tX)^{-1}X(I+tX)^{-1}$（$(I+tX)(I+tX)^{-1}=I$ を微分する）なので，可換性から
-\[
-F'(t)=-(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}+(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}=0.
-\]
-よって $F$ の各成分は定数で，$F(1)=F(0)=I$，すなわち $e^{\log A}=e^{L(1)}=I+X=A$．
 \end{proof}
 
 \subsection*{\S\ref{sec:02-9} の演習}
