@@ -69,8 +69,10 @@
 第 2 部（電磁気・相対論） & Minkowski／大域双曲 Lorentz 多様体 & 時空上の計量・場・因果的断面 & テンソル場・微分形式・Peierls 代数 & Isometry・共形対称性・双曲 Cauchy 発展 \\
 第 3 部（熱・古典統計） & 接触多様体／無限格子・Gibbs 配置空間 & 平衡多様体・Gibbs 測度・Boltzmann 分布 & 局所可換代数／BBGKY 階層・Markov 半群 & 準静的プロセス・典型性・線形応答 \\
 第 4 部（量子力学・量子統計） & 固定された時間実軸 $\R$ と配置空間 & 射線・密度作用素・KMS 状態 & 非可換自己共役作用素／$\Bop(\Hil)$・準局所 C$^*$ 環 & ユニタリ 1 径数群・KMS 時間自己同型 $\sigma_t$ \\
-第 5 部（ゲージ・素粒子） & 4 次元時空・主 $G$ 束・スペクトル三重 & 真空軌道・古典/量子束断面 & 同変微分形式・BRST コホモロジー・非可換代数 & 局所ゲージ変換群・Poincar\'e 表現 \\
-第 6 部（場の量子論） & Minkowski・曲がった時空・コボルディズム圏 & 真空状態・Wightman 汎関数・DHR セクター & 局所代数ネット $\mathcal O\mapsto\Alg(\mathcal O)$ & 局所共変関手・繰り込み群・圏論的射 \\
+第 5 部（ゲージ幾何） & 4 次元時空・主 $G$ 束 & 古典束断面・インスタントン軌道 & 同変微分形式・Chern--Simons 作用 & 局所ゲージ変換群・指数定理 \\
+第 6 部（場の量子論 I） & Minkowski・曲がった時空 & 真空状態・Wightman 汎関数・DHR セクター & 局所代数ネット $\mathcal O\mapsto\Alg(\mathcal O)$ & Poincar\'e 表現・局所共変関手 \\
+第 7 部（場の量子論 II） & 摂動・格子・スペクトル三重 & 真空軌道・BRST/BV 物理状態・KMS/Higgs 真空 & BRST/BV 代数・繰り込み代数・非可換代数 & 摂動 QFT・RG 流・自発的対称性の破れ \\
+第 8 部（共形・位相・高次圏 QFT） & 境界 CFT・コボルディズム圏 & 境界状態・TQFT ベクトル空間 & 局所共形ネット・高次代数・オペラッド & Virasoro 対称性・モノイダル関手・分解ホモロジー \\
 \hline
 \end{tabular}
 \end{center}
@@ -201,3 +203,12 @@ Atiyah--Singer 指数定理（\chref{ch:71}） & 第 5 部（ゲージ幾何） 
 \hline
 \end{tabular}
 \end{center}
+
+\section*{単一ソースによる全巻統合版と 4 巻分冊・略解切り替えビルド構成}
+
+本書はすべての章ファイルを単一の真実源（Single Source of Truth）として共有しつつ，読者の用途（通読・携帯・演習演習・横断参照）に応じて同一の章番号を保ったまま次のビルド形態を生成できるマルチビルド構成を採用している：
+\begin{itemize}
+\item \textbf{全巻統合リファレンス版}（\texttt{main.tex} $\to$ \texttt{physics-text.pdf}）：\chref{ch:00}--\chref{ch:91} および \appref{app:A} の全単位を一冊に組版する標準版であり，紙幅の配分上も基礎ライブラリ（\partref{part:0A}--\partref{part:0C}）と物理核心編（第 1--8 部・終章）が相互参照を保ったまま共存する．
+\item \textbf{4 巻分冊版}：第 I 巻 \texttt{vol1\_math\_foundations.tex}（\partref{part:0A}--\partref{part:0C}・\appref{app:A}），第 II 巻 \texttt{vol2\_classical\_spacetime\_statmech.tex}（第 1--3 部），第 III 巻 \texttt{vol3\_quantum\_gauge.tex}（第 4--5 部），第 IV 巻 \texttt{vol4\_qft.tex}（第 6--8 部・終章）．各巻は前巻の \texttt{.aux} を \texttt{xr-hyper}（\texttt{\string\externaldocument}）で取り込み，統合版と同一の章番号・定理番号を保って独立にコンパイルできる．
+\item \textbf{略解の表示切り替え}：\texttt{preamble.tex} の条件スイッチ \texttt{\string\ifinlineSolutions} により，通常ビルドでは各演習直後に略解を出力し，解答を伏せた問題演習用 PDF が必要な場合は \texttt{\string\noInlineSolutions} を定義して組版することで \texttt{solution} 環境を一括非表示にできる．
+\end{itemize}

@@ -4,8 +4,41 @@ $\Lambda_n\defeq\{-n,\dots,n\}^d$ とし，最近接相互作用 $J>0$，外場 
 
 \begin{definition}[輪郭]\label{def:51-contour}
 \index{りんかく@輪郭}%
-$d=2$ とする．配置 $\sigma$（$\Lambda_n$ の外で $+1$）について，異なるスピンをもつ最近接対 $\{x,y\}$ ごとに，その辺に直交する双対格子 $(\Z+\frac12)^2$ の単位辺を描く．各双対頂点に接続するこれらの辺の数は偶数（$0,2,4$）であり，描いた辺の集合は閉曲線の和に分解される（次数 $4$ の頂点では一定の規則で分ける）．その連結成分を $\sigma$ の\textbf{輪郭}といい，長さ $|\gamma|$ は辺の数である．
+$d=2$ とする．配置 $\sigma$（$\Lambda_n$ の外で $+1$）について，異なるスピンをもつ最近接対 $\{x,y\}$ ごとに，その辺に直交する双対格子 $(\Z+\frac12)^2$ の単位辺を描く．各双対頂点に接続するこれらの辺の数は偶数（$0,2,4$）であり，描いた辺の集合は閉曲線の和に分解される（次数 $4$ の頂点では一定の規則で分ける）．その連結成分を $\sigma$ の\textbf{輪郭}といい，長さ $|\gamma|$ は辺の数である（図~\ref{fig:51-peierls}）．
 \end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  % Grid of sites (-2..2)x(-2..2)
+  \draw[gray!35] (-2,-2) grid (2,2);
+  % Plus boundary / outer spins
+  \foreach \x in {-2,-1,0,1,2} {
+    \foreach \y in {-2,-1,0,1,2} {
+      \ifnum\x>-2 \ifnum\x<2 \ifnum\y>-2 \ifnum\y<2
+      \else \node[blue!70!black] at (\x,\y) {$+$}; \fi
+      \else \node[blue!70!black] at (\x,\y) {$+$}; \fi
+      \else \node[blue!70!black] at (\x,\y) {$+$}; \fi
+      \else \node[blue!70!black] at (\x,\y) {$+$}; \fi
+    }
+  }
+  % Inner cluster of - spins and one + at (1,1)
+  \node[red!75!black] at (-1,-1) {$-$};
+  \node[red!75!black] at (0,-1) {$-$};
+  \node[red!75!black] at (1,-1) {$-$};
+  \node[red!75!black] at (-1,0) {$-$};
+  \node[red!75!black] at (0,0) {$-$};
+  \node[red!75!black] at (1,0) {$-$};
+  \node[red!75!black] at (-1,1) {$-$};
+  \node[red!75!black] at (0,1) {$-$};
+  \node[blue!70!black] at (1,1) {$+$};
+  % Dual Peierls contour enclosing the - island
+  \draw[very thick,red!75!black]
+    (-1.5,-1.5) -- (1.5,-1.5) -- (1.5,0.5) -- (0.5,0.5) -- (0.5,1.5) -- (-1.5,1.5) -- cycle;
+  \node[red!75!black,right] at (1.7,0.4) {Peierls 輪郭 $\gamma$};
+\end{tikzpicture}
+\caption{正方格子 Ising 模型（$+$ 境界条件）において $-$ スピン領域を囲む双対格子の Peierls 輪郭 $\gamma$．}\label{fig:51-peierls}
+\end{figure}
 
 \begin{lemma}[輪郭の確率]\label{lem:51-contour-probability}
 双対格子の閉曲線 $\gamma$ について $\mu_n^+(\gamma\text{ は }\sigma\text{ の輪郭})\le e^{-2\beta J|\gamma|}$．

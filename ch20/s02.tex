@@ -6,10 +6,35 @@
 \end{definition}
 
 \begin{example}\label{ex:20-coverings}
-(1) $p\colon\R\to S^1$, $p(s)=(\cos2\pi s,\sin2\pi s)$ は被覆写像である（$S^1\setminus\{x\}$ 上で逆像は長さ $1$ の開区間の和）．
+(1) $p\colon\R\to S^1$, $p(s)=(\cos2\pi s,\sin2\pi s)$ は被覆写像である（$S^1\setminus\{x\}$ 上で逆像は長さ $1$ の開区間の和；図~\ref{fig:20-covering}）．
 (2) $p_n\colon S^1\to S^1$, $z\mapsto z^n$（$S^1\subset\C$, $n\ge1$）は $n$ 重の被覆．
 (3) $S^n\to\R P^n=S^n/\{\pm1\}$ は 2 重の被覆（$x$ の近傍として半球の一部をとる）．
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Base circle S^1
+  \draw[thick] (0,0) ellipse (1.6 and 0.45);
+  \fill (1.6,0) circle (1.8pt) node[right] {$x_0$};
+  \draw[blue!75!black,very thick,->] (1.6,0) arc (0:65:1.6 and 0.45);
+  \node[blue!75!black,right] at (1.3,0.45) {$\gamma$};
+  \node[below] at (0,-0.55) {$S^1$};
+  % Helix R -> S^1
+  \draw[thick,domain=-0.2:2.2,samples=90,smooth,variable=\t]
+    plot ({1.6*cos(360*\t)},{1.35 + 0.55*\t + 0.35*sin(360*\t)});
+  \draw[red!75!black,very thick,->,domain=0:0.18,samples=25,smooth,variable=\t]
+    plot ({1.6*cos(360*\t)},{1.35 + 0.55*\t + 0.35*sin(360*\t)});
+  \fill (1.6,1.35) circle (1.8pt) node[right] {$\tilde x_0$};
+  \fill (1.6,1.90) circle (1.8pt) node[right] {$\tilde x_0+1$};
+  \fill (1.6,2.45) circle (1.8pt) node[right] {$\tilde x_0+2$};
+  \node[red!75!black,left] at (1.1,1.65) {$\tilde\gamma$};
+  \node[left] at (-1.8,2.1) {$\R$};
+  % Projection arrow
+  \draw[->] (-2.4,1.75) -- (-2.4,0.35) node[midway,left] {$p$};
+\end{tikzpicture}
+\caption{普遍被覆 $p\colon\R\to S^1$ と道 $\gamma$ の持ち上げ $\tilde\gamma$（ファイバー $p^{-1}(x_0)\cong\Z$）．}\label{fig:20-covering}
+\end{figure}
 
 \begin{theorem}[ホモトピー持ち上げ性質]\label{thm:20-homotopy-lifting}
 $p\colon\tilde X\to X$ を被覆写像，$F\colon Y\times I\to X$ を写像，$\tilde F_0\colon Y\to\tilde X$ を $F|_{Y\times\{0\}}$ の持ち上げとする．このとき $F$ の持ち上げ $\tilde F\colon Y\times I\to\tilde X$ で $\tilde F|_{Y\times\{0\}}=\tilde F_0$ となるものがただ一つ存在する．
