@@ -1,5 +1,7 @@
 \section{\texorpdfstring{$\R^n$}{Rn} の Lebesgue 積分の変数変換公式}\label{sec:08-9}
 
+本節では線形変換に対する体積のスケーリングと $C^1$ 写像による零集合の保存を経て，$\R^n$ の Lebesgue 積分における $C^1$ 微分同相の変数変換公式と Gauss 積分を確立する．
+
 \begin{lemma}[線形変換]\label{lem:08-linear}$T\in\GL(n,\R)$ と Lebesgue 可測集合 $E$ について $\lambda(T(E))=|\det T|\,\lambda(E)$．
 \end{lemma}
 \begin{proof}
@@ -14,25 +16,35 @@ $U$ を可算個の閉立方体に分け，各立方体 $Q$ 上で $\norm{D\Phi}
 
 \begin{theorem}[$C^1$ 微分同相による変数変換]\label{thm:08-cov}$U,V\subset\R^n$ を開集合，$\Phi\colon U\to V$ を $C^1$ 微分同相とする．可測な $f\colon V\to[0,\infty]$ について
 \[
-\int_Vf(y)\,\dd y=\int_Uf(\Phi(x))\,|\det D\Phi(x)|\,\dd x,
+\int_V f(y)\,\dd y=\int_U f(\Phi(x))\,|\det D\Phi(x)|\,\dd x.
 \]
-$f$ が可積分なとき（両辺の一方が絶対収束すれば他方も）同じ等式が成り立つ．
+また，$f$ が可積分なとき（両辺の一方が絶対収束すれば他方も可積分であり）同じ等式が成り立つ．
 \end{theorem}
 \begin{proof}
-$J(x)=|\det D\Phi(x)|$ とおく．
-\emph{(i) 閉立方体 $Q\subset U$ について $\lambda(\Phi(Q))\le\int_QJ\,\dd\lambda$.}
-$Q$ 上で $\norm{D\Phi(x)^{-1}}\le M$ とし，$\varepsilon>0$ に対し，$D\Phi$ の一様連続性により，$Q$ を辺 $\delta$ の小立方体 $Q_i$（中心 $x_i$）に分割して，$x\in Q_i$ で $\norm{D\Phi(x_i)^{-1}D\Phi(x)-I}\le M\norm{D\Phi(x)-D\Phi(x_i)}\le\varepsilon$ となるようにする．$\psi=D\Phi(x_i)^{-1}\circ\Phi$ について $x\mapsto\psi(x)-x$ の微分のノルムは $Q_i$ 上 $\le\varepsilon$ なので，平均値不等式により $x\in Q_i$ で
-$\norm{\psi(x)-\psi(x_i)}_\infty\le\norm{x-x_i}_\infty+\varepsilon\norm{x-x_i}_2\le\frac\delta2(1+\sqrt n\varepsilon)$．
+$J(x)\defeq|\det D\Phi(x)|$ とおく．
+
+\emph{(i) 閉立方体 $Q\subset U$ について $\lambda(\Phi(Q))\le\int_Q J\,\dd\lambda$.}
+小立方体 $Q_i$ 上で $\Phi$ は線形写像 $D\Phi(x_i)$ に近いので，逆線形写像を合成した $\psi=D\Phi(x_i)^{-1}\circ\Phi$ を考えれば，$\psi$ の微分は単位行列 $I$ に近くなり体積の伸び率を $(1+\sqrt n\varepsilon)^n$ で抑えられる．実際，$Q$ 上で $\norm{D\Phi(x)^{-1}}\le M$ とし，$\varepsilon>0$ に対し $D\Phi$ の一様連続性を用いて $Q$ を辺 $\delta$ の小立方体 $Q_i$（中心 $x_i$）に分割し，$x\in Q_i$ で $\norm{D\Phi(x_i)^{-1}D\Phi(x)-I}\le M\norm{D\Phi(x)-D\Phi(x_i)}\le\varepsilon$ となるようにする．$\psi=D\Phi(x_i)^{-1}\circ\Phi$ について $x\mapsto\psi(x)-x$ の微分のノルムは $Q_i$ 上で $\le\varepsilon$ なので，$\psi(x)-\psi(x_i)=(x-x_i)+\bigl((\psi(x)-x)-(\psi(x_i)-x_i)\bigr)$ に平均値不等式および $\norm{\cdot}_\infty\le\norm{\cdot}_2\le\sqrt n\norm{\cdot}_\infty$ を用いると，$x\in Q_i$ で
+\[
+\norm{\psi(x)-\psi(x_i)}_\infty\le\norm{x-x_i}_\infty+\varepsilon\norm{x-x_i}_2\le\frac\delta2(1+\sqrt n\varepsilon).
+\]
 よって $\psi(Q_i)$ は辺 $\delta(1+\sqrt n\varepsilon)$ の立方体に含まれ，補題~\ref{lem:08-linear} により
-$\lambda(\Phi(Q_i))=J(x_i)\lambda(\psi(Q_i))\le(1+\sqrt n\varepsilon)^nJ(x_i)\lambda(Q_i)$．
-$i$ について和をとり（$\Phi(Q)\subset\bigcup\Phi(Q_i)$），$\delta\to0$ とすれば Riemann 和は $\int_QJ$ に収束する（$J$ は連続，命題~\ref{prop:08-riemann-lebesgue}）．最後に $\varepsilon\to0$．
-\emph{(ii) 可測集合 $E\subset U$ について $\lambda(\Phi(E))\le\int_EJ\,\dd\lambda$.}
-開集合 $W\subset U$ は境界のみを共有する可算個の閉二進立方体（$\prod_{j=1}^n[m_j2^{-k},(m_j+1)2^{-k}]$，$k\in\Z$, $m_j\in\Z$；$W$ に含まれる極大なものをとれば互いに内点を共有しない）の和であり，境界の像は零集合（補題~\ref{lem:08-null-image}）なので，(i) から $\lambda(\Phi(W))\le\int_WJ$．$E$ が有界で $\bar E\subset U$ の場合，$\bar E\subset W_0$, $\bar W_0$ コンパクト $\subset U$ となる開集合 $W_0$ を固定し，外正則性により $E\subset W_k\subset W_0$, $W_k$ 開, $\lambda(W_k\setminus E)\to0$ ととれば（開集合を $W_0$ との共通部分に取り替える），$J$ は $\bar W_0$ 上有界なので $\int_{W_k}J\to\int_EJ$．一般の $E$ は可算個のこのような集合の互いに素な和．（$\Phi(E)$ の可測性：$\Phi$ は同相写像なので Borel 集合を Borel 集合に，補題~\ref{lem:08-null-image} により零集合を零集合に移す．）
-\emph{(iii)} (ii) は $f=\1_{\Phi(E)}$ についての $\int_Vf\le\int_U(f\circ\Phi)J$ であり，単関数近似と単調収束定理により可測な $f\ge0$ で成り立つ．これを $\Phi^{-1}$ と関数 $(f\circ\Phi)J$ に適用すると，連鎖律により $J(\Phi^{-1}(y))\,|\det D\Phi^{-1}(y)|=1$ なので
-$\int_U(f\circ\Phi)J\le\int_V f$．よって等号．可積分な場合は正部分・負部分（実部・虚部）に分ける．
+\[
+\lambda(\Phi(Q_i))=J(x_i)\lambda(\psi(Q_i))\le(1+\sqrt n\varepsilon)^n J(x_i)\lambda(Q_i).
+\]
+$i$ について和をとり（$\Phi(Q)\subset\bigcup\Phi(Q_i)$），$\delta\to0$ とすれば Riemann 和は $\int_Q J\,\dd\lambda$ に収束する（$J$ は連続，命題~\ref{prop:08-riemann-lebesgue}）．最後に $\varepsilon\to0$ とする．
+
+\emph{(ii) 可測集合 $E\subset U$ について $\lambda(\Phi(E))\le\int_E J\,\dd\lambda$.}
+開集合 $W\subset U$ は境界のみを共有する可算個の閉二進立方体（$\prod_{j=1}^n[m_j 2^{-k},(m_j+1)2^{-k}]$，$k\in\Z$, $m_j\in\Z$；$W$ に含まれる極大なものをとれば互いに内点を共有しない）の和である．境界の像は零集合（補題~\ref{lem:08-null-image}）なので，(i) から $\lambda(\Phi(W))\le\int_W J\,\dd\lambda$ を得る．次に $E$ が有界で $\bar E\subset U$ の場合，$\bar E\subset W_0$ かつ $\bar W_0\subset U$ がコンパクトとなる開集合 $W_0$ を固定する．外正則性により $E\subset W_k\subset W_0$ を満たす開集合 $W_k$ を $\lambda(W_k\setminus E)\to0$ となるようにとれば（必要に応じて $W_0$ との共通部分に取り替える），$J$ は $\bar W_0$ 上有界なので $\int_{W_k} J\,\dd\lambda\to\int_E J\,\dd\lambda$ となる．一般の $E$ はこのような集合の可算個の互いに素な和として得る（$\Phi(E)$ の可測性は，$\Phi$ が同相写像ゆえ Borel 集合を Borel 集合に，補題~\ref{lem:08-null-image} により零集合を零集合に移すことから従う）．
+
+\emph{(iii) 一般の関数への拡張と等号の導出.} (ii) は $f=\1_{\Phi(E)}$ についての不等式 $\int_V f\le\int_U(f\circ\Phi)J$ であり，単関数近似と単調収束定理により可測な $f\ge0$ で成り立つ．これを $\Phi^{-1}$ と関数 $(f\circ\Phi)J$ に適用すると，$\Phi\circ\Phi^{-1}=\id$ の微分 $D\Phi(\Phi^{-1}(y))D\Phi^{-1}(y)=I$ の行列式をとって $J(\Phi^{-1}(y))\,|\det D\Phi^{-1}(y)|=1$ を得るから，$\int_U(f\circ\Phi)J\le\int_V f$ となる．よって等号が成り立つ．可積分な場合は正部分・負部分（複素数値なら実部・虚部）に分けて従う．
 \end{proof}
 
-\begin{corollary}[Gauss 積分]\label{cor:08-gauss}$\int_\R e^{-x^2}\dd x=\sqrt\pi$．より一般に，正定値実対称行列 $A$ について $\int_{\R^n}e^{-\frac12x\cdot Ax}\dd x=(2\pi)^{n/2}(\det A)^{-1/2}$．
+\begin{remark}[零集合の除外による適用]
+物理や解析の応用で極座標・球座標などを用いる際，極座標で除く非負の $x$ 軸 $N=\{(x,0)\st x\ge0\}$ のように特異点や境界の集合 $N$ が測度 $0$ であれば，零集合を除いた開集合 $U'\subset U$，$V'=V\setminus N\subset V$ の間で $C^1$ 微分同相が成り立つだけで $\int_V f=\int_{V'} f$ として定理~\ref{thm:08-cov} を厳密に適用できる．
+\end{remark}
+
+\begin{corollary}[Gauss 積分]\label{cor:08-gauss}$\int_\R e^{-x^2}\,\dd x=\sqrt\pi$．より一般に，正定値実対称行列 $A$ について $\int_{\R^n}e^{-\frac12x\cdot Ax}\,\dd x=(2\pi)^{n/2}(\det A)^{-1/2}$．
 \end{corollary}
 \begin{proof}
 Tonelli（定理~\ref{thm:08-fubini}）により $\bigl(\int e^{-x^2}\bigr)^2=\int_{\R^2}e^{-|x|^2}$．極座標 $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2$ の零集合の補集合への $C^1$ 微分同相（\chref{ch:03} 例~\ref{ex:03-polar}）なので，定理~\ref{thm:08-cov} と Tonelli で $\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta=\pi$．一般の場合は $A=O^{\mathsf T}DO$（\chref{ch:02} 定理~\ref{thm:02-spectral}）と線形変数変換 $x=O^{\mathsf T}D^{-1/2}y$ で 1 次元の積の場合に帰着する．
@@ -41,8 +53,8 @@ Tonelli（定理~\ref{thm:08-fubini}）により $\bigl(\int e^{-x^2}\bigr)^2=\i
 \subsection*{\S\ref{sec:08-9} の演習}
 
 \begin{exercise}\label{ex:08-s9-ball}
-$\R^n$ の単位球の体積 $\omega_n$ が $\omega_n=\pi^{n/2}/\Gamma(\frac n2+1)$ であることを，$\int_{\R^n}e^{-|x|^2}\dd x=\pi^{n/2}$ と，$\lambda(\{|x|<r\})=\omega_nr^n$（補題~\ref{lem:08-linear}）を用いて示せ．ここで $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\dd t$．
+$\R^n$ の単位球の体積 $\omega_n$ が $\omega_n=\pi^{n/2}/\Gamma(\frac n2+1)$ であることを，$\int_{\R^n}e^{-|x|^2}\,\dd x=\pi^{n/2}$ と，$\lambda(\{|x|<r\})=\omega_nr^n$（補題~\ref{lem:08-linear}）を用いて示せ．ここで $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,\dd t$．
 \end{exercise}
 \begin{solution}
-Tonelli で $\int e^{-|x|^2}\dd x=\int_{\R^n}\int_0^\infty\1_{\{t>|x|^2\}}e^{-t}\dd t\,\dd x=\int_0^\infty e^{-t}\omega_nt^{n/2}\dd t=\omega_n\Gamma(\frac n2+1)$．系~\ref{cor:08-gauss} と比べる．
+Tonelli で $\int e^{-|x|^2}\,\dd x=\int_{\R^n}\int_0^\infty\1_{\{t>|x|^2\}}e^{-t}\,\dd t\,\dd x=\int_0^\infty e^{-t}\omega_nt^{n/2}\,\dd t=\omega_n\Gamma(\frac n2+1)$．系~\ref{cor:08-gauss} と比べる．
 \end{solution}
