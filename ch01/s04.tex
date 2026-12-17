@@ -247,6 +247,57 @@ $f\colon D\to\R$ が\textbf{一様連続}であるとは
 $f(x)=x^2$ は $\R$ 上で連続だが一様連続でない：$\varepsilon=1$ に対しどんな $\delta>0$ をとっても，$x=1/\delta$, $y=x+\delta/2$ で $|f(x)-f(y)|=\delta x+\delta^2/4>1$．一方 $[0,R]$ 上では $|x^2-y^2|\le2R|x-y|$ なので一様連続．$\sqrt x$ は $[0,\infty)$ 上一様連続（$|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$）．
 \end{example}
 
+各点連続性と一様連続性の幾何学的な違いを図\ref{fig:01-unif-cont}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries] at (2.4,4.25) {(左) $f(x)=x^2$（$[0,\infty)$ 上で非一様連続）};
+    \fill[blue!12] (1.012,0.081) rectangle (2.063,0.729);
+    \draw[blue!75!black,thin] (1.012,0.081) rectangle (2.063,0.729);
+    \fill[red!12] (3.551,2.140) rectangle (4.034,2.788);
+    \draw[red!75!black,thin] (3.551,2.140) rectangle (4.034,2.788);
+    \draw[->] (-0.2,0) -- (5.1,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.95) node[above] {$y$};
+    \draw[very thick,black] plot[smooth] coordinates {(0.000,0.000) (0.102,0.002) (0.205,0.007) (0.307,0.016) (0.410,0.029) (0.512,0.045) (0.615,0.065) (0.718,0.088) (0.820,0.115) (0.922,0.146) (1.025,0.180) (1.127,0.218) (1.230,0.259) (1.333,0.304) (1.435,0.353) (1.537,0.405) (1.640,0.461) (1.742,0.520) (1.845,0.583) (1.948,0.650) (2.050,0.720) (2.152,0.794) (2.255,0.871) (2.357,0.952) (2.460,1.037) (2.562,1.125) (2.665,1.217) (2.768,1.312) (2.870,1.411) (2.973,1.514) (3.075,1.620) (3.177,1.730) (3.280,1.843) (3.382,1.960) (3.485,2.081) (3.587,2.205) (3.690,2.333) (3.792,2.464) (3.895,2.599) (3.998,2.738) (4.100,2.880) (4.203,3.026) (4.305,3.175) (4.407,3.328) (4.510,3.485) (4.612,3.645) (4.715,3.809)};
+    \fill[blue!75!black] (1.537,0.405) circle (1.8pt);
+    \draw[dotted,blue!75!black] (1.537,0) -- (1.537,0.405);
+    \node[below,font=\scriptsize] at (1.537,0) {$x_1$};
+    \fill[red!75!black] (3.792,2.464) circle (1.8pt);
+    \draw[dotted,red!75!black] (3.792,0) -- (3.792,2.464);
+    \node[below,font=\scriptsize] at (3.792,0) {$x_2$};
+    \draw[<->,blue!75!black] (1.012,0.909) -- (2.063,0.909) node[midway,above,font=\scriptsize] {$2\delta_1$};
+    \draw[<->,red!75!black] (3.551,2.968) -- (4.034,2.968) node[midway,above,font=\scriptsize] {$2\delta_2$};
+    \draw[<->,black!75] (2.203,0.081) -- (2.203,0.729) node[midway,right,font=\scriptsize] {$2\varepsilon$};
+    \draw[<->,black!75] (4.174,2.140) -- (4.174,2.788) node[midway,right,font=\scriptsize] {$2\varepsilon$};
+    \node[font=\scriptsize,align=left] at (1.45,2.75) {同じ $\varepsilon$ でも\\$x$ が大きいほど\\$\delta$ が縮小（$\delta_2\ll\delta_1$）};
+  \end{scope}
+  \begin{scope}[xshift=6.5cm]
+    \node[font=\small\bfseries] at (2.4,4.25) {(右) $[0,R]$ 上では一様連続（合同窓）};
+    \fill[blue!12] (0.840,-0.260) rectangle (1.440,0.687);
+    \draw[blue!75!black,thin] (0.840,-0.260) rectangle (1.440,0.687);
+    \fill[blue!75!black] (1.140,0.214) circle (1.7pt);
+    \fill[blue!12] (2.340,0.673) rectangle (2.940,1.620);
+    \draw[blue!75!black,thin] (2.340,0.673) rectangle (2.940,1.620);
+    \fill[blue!75!black] (2.640,1.146) circle (1.7pt);
+    \fill[blue!12] (3.660,2.105) rectangle (4.260,3.052);
+    \draw[blue!75!black,thin] (3.660,2.105) rectangle (4.260,3.052);
+    \fill[blue!75!black] (3.960,2.579) circle (1.7pt);
+    \draw[->] (-0.2,0) -- (5.05,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.95) node[above] {$y$};
+    \draw[dashed,black!60] (4.500,0) -- (4.500,3.330);
+    \node[below,font=\scriptsize] at (4.500,0) {$R$};
+    \node[below left,font=\scriptsize] at (0,0) {$0$};
+    \draw[very thick,black] plot[smooth] coordinates {(0.000,0.000) (0.090,0.001) (0.180,0.005) (0.270,0.012) (0.360,0.021) (0.450,0.033) (0.540,0.048) (0.630,0.065) (0.720,0.085) (0.810,0.108) (0.900,0.133) (0.990,0.161) (1.080,0.192) (1.170,0.225) (1.260,0.261) (1.350,0.300) (1.440,0.341) (1.530,0.385) (1.620,0.432) (1.710,0.481) (1.800,0.533) (1.890,0.587) (1.980,0.645) (2.070,0.705) (2.160,0.767) (2.250,0.833) (2.340,0.900) (2.430,0.971) (2.520,1.044) (2.610,1.120) (2.700,1.199) (2.790,1.280) (2.880,1.364) (2.970,1.451) (3.060,1.540) (3.150,1.632) (3.240,1.726) (3.330,1.824) (3.420,1.923) (3.510,2.026) (3.600,2.131) (3.690,2.239) (3.780,2.350) (3.870,2.463) (3.960,2.579) (4.050,2.697) (4.140,2.819) (4.230,2.942) (4.320,3.069) (4.410,3.198) (4.500,3.330)};
+    \draw[<->,black!75] (2.340,1.770) -- (2.940,1.770) node[midway,above,font=\scriptsize] {$2\delta$};
+    \draw[<->,black!75] (3.080,0.673) -- (3.080,1.620) node[midway,right,font=\scriptsize] {$2\varepsilon$};
+    \node[font=\scriptsize,align=left] at (1.55,2.85) {共通の $(2\delta\times 2\varepsilon)$ 窓で\\どの点でもグラフが\\上下辺を突き抜けない};
+  \end{scope}
+\end{tikzpicture}
+\caption{連続性と一様連続性の幾何学的対比．(左) $f(x)=x^2$ は同じ $\varepsilon$ に対し $x$ の増大とともに必要な $\delta$ が縮小するため $\R$ 上で一様連続でない．(右) 有界閉区間 $[0,R]$ 上では点によらない共通の $(2\delta\times 2\varepsilon)$ 矩形にグラフが収まる（定理~\ref{thm:01-unif-cont}）．}\label{fig:01-unif-cont}
+\end{figure}
+
 \begin{definition}[Lipschitz 連続]
 \index{Lipschitzれんぞく@Lipschitz 連続}%
 $\exists L\ge0\ \forall x,y\in D\ \bigl(|f(x)-f(y)|\le L|x-y|\bigr)$ が成り立つとき，$f$ は（定数 $L$ で）\textbf{Lipschitz 連続}であるという．Lipschitz 連続ならば一様連続である（$\delta=\varepsilon/(L+1)$）．

@@ -54,6 +54,54 @@ $F\subset X$ が閉集合 $\Leftrightarrow$ $F$ の点列が $X$ の点 $x$ に�
 完備距離空間 $\bigl(C([0,1]),\norm{\cdot}_\infty\bigr)$ の閉単位球 $B=\{f\in C([0,1])\st\norm{f}_\infty\le1\}$ は有界閉集合であるが，Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）と異なり，収束部分列をもたない点列を含む．たとえば $f_n(x)\defeq x^n$ は各点収束先が不連続であるため（\chref{ch:01} 定理~\ref{thm:01-unif-limit} により）どの部分列も一様収束しない．また区間 $[2^{-n-1},2^{-n}]$ 上に高さ $1$ の三角山をもつ連続関数 $g_n$（区間外で $0$）は互いに台が重ならないため $m\ne n\Rightarrow\norm{g_m-g_n}_\infty=1$ となり，Cauchy 部分列すらもたない（\S\ref{sec:05-7}，\chref{ch:09} 参照）．
 \end{example}
 
+$C([0,1])$ の非完備性（$d_1$）と閉単位球の非コンパクト性の反例を図\ref{fig:01-c01-counterexamples}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries] at (2.25,3.08) {(左) $(C([0,1]),d_1)$ の非完備性};
+    \fill[red!12] (2.250,0) -- (2.250,2.450) -- (3.150,2.450) -- cycle;
+    \draw[->] (-0.2,0) -- (4.95,0) node[right,font=\scriptsize] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.78) node[above,font=\scriptsize] {$y$};
+    \draw[red!75!black,densely dashed,thick] (0,0) -- (2.250,0) (2.250,2.450) -- (4.500,2.450);
+    \draw[fill=white,draw=red!75!black,thick] (2.250,0) circle (1.8pt);
+    \fill[red!75!black] (2.250,2.450) circle (1.8pt);
+    \draw[black!55,thick] (0,0) -- (2.250,0) -- (4.500,2.450);
+    \draw[blue!75!black,thick] (0,0) -- (2.250,0) -- (3.150,2.450) -- (4.500,2.450);
+    \draw[blue!95!black,very thick] (0,0) -- (2.250,0) -- (2.475,2.450) -- (4.500,2.450);
+    \node[below,font=\scriptsize] at (0,0) {$0$};
+    \node[below,font=\scriptsize] at (2.250,0) {$\tfrac12$};
+    \node[below,font=\scriptsize] at (4.500,0) {$1$};
+    \node[left,font=\scriptsize] at (0,2.450) {$1$};
+    \node[font=\scriptsize,black!65] at (3.75,1.22) {$n=2$};
+    \node[font=\scriptsize,blue!75!black] at (3.18,1.74) {$n=5$};
+    \node[font=\scriptsize,blue!95!black,left] at (2.20,1.90) {$n=20$};
+    \node[font=\scriptsize,red!75!black,align=left] at (1.08,1.12) {$d_1(f_n,f)=\frac{1}{2n}\to0$\\だが極限 $f\notin C([0,1])$};
+  \end{scope}
+  \begin{scope}[xshift=6.35cm]
+    \node[font=\small\bfseries] at (2.35,3.08) {(右) 閉単位球の非コンパクト性};
+    \draw[->] (-0.2,0) -- (4.95,0) node[right,font=\scriptsize] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.78) node[above,font=\scriptsize] {$y$};
+    \draw[dotted,gray] (0,2.450) -- (4.500,2.450);
+    \draw[very thick,blue!75!black] (1.125,0) -- (1.688,2.450) -- (2.250,0);
+    \draw[very thick,red!75!black] (0.562,0) -- (0.844,2.450) -- (1.125,0);
+    \draw[thick,green!50!black] (0.281,0) -- (0.422,2.450) -- (0.562,0);
+    \draw[thick,orange!80!black] (0.141,0) -- (0.211,2.450) -- (0.281,0);
+    \node[below,font=\scriptsize] at (0,0) {$0$};
+    \node[below,font=\scriptsize] at (1.125,0) {$\tfrac14$};
+    \node[below,font=\scriptsize] at (2.250,0) {$\tfrac12$};
+    \node[below,font=\scriptsize] at (4.500,0) {$1$};
+    \node[left,font=\scriptsize] at (0,2.450) {$1$};
+    \node[above,font=\scriptsize,blue!75!black] at (1.688,2.450) {$g_1$};
+    \node[above,font=\scriptsize,red!75!black] at (0.844,2.450) {$g_2$};
+    \node[above,font=\scriptsize,green!50!black] at (0.422,2.450) {$g_3$};
+    \node[font=\scriptsize,align=left] at (3.35,1.52) {台 $[2^{-n-1},2^{-n}]$ が\\互いに交わらず\\$m\ne n\Rightarrow\norm{g_m-g_n}_\infty=1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{関数空間 $C([0,1])$ における二つの重要な反例．(左) 距離 $d_1$ で Cauchy 列だが不連続関数へ収束するランプ関数列 $f_n$（例~\ref{ex:01-metrics}(5)）．(右) 閉単位球 $\norm{g}_\infty\le 1$ 内で互いに距離 $1$ を保つ三角山関数列 $g_n$（例~\ref{ex:01-inf-dim-ball}）．}\label{fig:01-c01-counterexamples}
+\end{figure}
+
 \begin{definition}[連続写像]
 \index{れんぞく@連続}\index{Lipschitzれんぞく@Lipschitz 連続}%
 距離空間の間の写像 $f\colon(X,d)\to(Y,\rho)$ が $x\in X$ で\textbf{連続}であるとは
@@ -136,6 +184,52 @@ $f$ が $x^*$ の近傍で $C^2$ 級で，$f(x^*)=0$, $f'(x^*)\ne0$ とする．
 \begin{proof}
 $x^*$ の近傍で $f'\ne0$ で $N'(x)=\frac{f(x)f''(x)}{f'(x)^2}$ は連続，$N'(x^*)=0$．$|N'|\le\frac12$ となる $J$ をとると，平均値の定理から $|N(x)-N(y)|\le\frac12|x-y|$ で，$|N(x)-x^*|=|N(x)-N(x^*)|\le\frac r2$ なので $N(J)\subset J$．$J$ は $\R$ の閉集合で完備（命題~\ref{prop:01-closed-seq}）．定理~\ref{thm:01-contraction} による．
 \end{proof}
+
+縮小写像の不動点収束と Newton 法の接線反復を図\ref{fig:01-contraction-newton}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries] at (1.95,4.25) {(左) 縮小写像 $T(x)=\cos x$ の反復};
+    \draw[->] (-0.2,0) -- (4.25,0) node[right,font=\scriptsize] {$x$};
+    \draw[->] (0,-0.2) -- (0,4.05) node[above,font=\scriptsize] {$y$};
+    \draw[dashed,black!65] (0,0) -- (3.85,3.85) node[above right,font=\scriptsize] {$y=x$};
+    \draw[very thick,blue!75!black] plot[smooth] coordinates {(0.000,3.700) (0.093,3.699) (0.185,3.695) (0.278,3.690) (0.370,3.682) (0.463,3.671) (0.555,3.658) (0.647,3.643) (0.740,3.626) (0.833,3.607) (0.925,3.585) (1.018,3.561) (1.110,3.535) (1.203,3.506) (1.295,3.476) (1.388,3.443) (1.480,3.408) (1.573,3.371) (1.665,3.332) (1.758,3.290) (1.850,3.247) (1.943,3.202) (2.035,3.154) (2.127,3.105) (2.220,3.054) (2.312,3.001) (2.405,2.946) (2.498,2.889) (2.590,2.830) (2.683,2.769) (2.775,2.707) (2.868,2.643) (2.960,2.578) (3.052,2.511) (3.145,2.442) (3.238,2.372) (3.330,2.300) (3.423,2.227) (3.515,2.152) (3.607,2.076) (3.700,1.999)};
+    \node[font=\scriptsize,blue!75!black,right] at (3.7,1.999) {$y=T(x)$};
+    \draw[thick,red!75!black] plot coordinates {(0.444,0.000) (0.444,3.673) (3.673,3.673) (3.673,2.021) (2.021,2.021) (2.021,3.161) (3.161,3.161) (3.161,2.430) (2.430,2.430) (2.430,2.931) (2.931,2.931)};
+    \draw[->,red!75!black] (0.444,0.000) -- (0.444,2.020);
+    \draw[->,red!75!black] (0.444,3.673) -- (2.265,3.673);
+    \fill[black] (2.735,2.735) circle (2.1pt);
+    \draw[dotted,gray] (2.735,0) -- (2.735,2.735);
+    \node[below,font=\scriptsize] at (0.444,0) {$x_0$};
+    \node[below,font=\scriptsize] at (3.673,0) {$x_1$};
+    \node[below,font=\scriptsize] at (2.735,0) {$x^*$};
+    \node[left,font=\scriptsize] at (0,3.7) {$1$};
+    \node[below,font=\scriptsize] at (3.7,0) {$1$};
+  \end{scope}
+  \begin{scope}[xshift=6.05cm]
+    \node[font=\small\bfseries] at (2.35,4.25) {(右) Newton 法の接線による収束};
+    \fill[blue!10] (0.726,0.960) rectangle (3.082,1.200);
+    \draw[->] (0,1.080) -- (4.9,1.080) node[right,font=\scriptsize] {$x$};
+    \draw[->] (0.2,0) -- (0.2,3.95) node[above,font=\scriptsize] {$y$};
+    \draw[very thick,blue!75!black] plot[smooth] coordinates {(0.310,0.009) (0.401,0.057) (0.492,0.107) (0.583,0.159) (0.674,0.211) (0.765,0.266) (0.856,0.322) (0.947,0.380) (1.037,0.439) (1.128,0.499) (1.219,0.562) (1.310,0.625) (1.401,0.691) (1.492,0.758) (1.583,0.826) (1.674,0.896) (1.765,0.968) (1.856,1.041) (1.947,1.115) (2.038,1.191) (2.129,1.269) (2.220,1.348) (2.311,1.429) (2.401,1.512) (2.492,1.596) (2.583,1.681) (2.674,1.768) (2.765,1.857) (2.856,1.947) (2.947,2.038) (3.038,2.132) (3.129,2.226) (3.220,2.323) (3.311,2.420) (3.402,2.520) (3.493,2.621) (3.584,2.723) (3.675,2.827) (3.765,2.933) (3.856,3.040) (3.947,3.149) (4.038,3.259) (4.129,3.371) (4.220,3.484) (4.311,3.599) (4.402,3.716)};
+    \node[font=\scriptsize,blue!75!black,left] at (4.278,3.557) {$y=f(x)$};
+    \draw[dotted,black!65] (4.185,1.080) -- (4.185,3.440);
+    \draw[thick,red!75!black,->] (4.185,3.440) -- (2.294,1.080);
+    \draw[dotted,black!65] (2.294,1.080) -- (2.294,1.415);
+    \draw[thick,red!75!black,->] (2.294,1.415) -- (1.920,1.080);
+    \fill[red!75!black] (4.185,3.440) circle (1.8pt)
+                        (2.294,1.415) circle (1.8pt);
+    \fill[black] (1.904,1.080) circle (2.1pt);
+    \node[below,font=\scriptsize] at (4.185,1.080) {$x_0$};
+    \node[below,font=\scriptsize] at (2.414,1.080) {$x_1$};
+    \node[below left,font=\scriptsize] at (1.904,1.080) {$x^*$};
+    \node[above,font=\scriptsize,blue!75!black] at (1.129,1.220) {$J$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(左) 縮小写像 $T$ の反復列 $x_{n+1}=Tx_n$ が不動点 $x^*$ へ収束する様子（定理~\ref{thm:01-contraction}；$T(x)=\cos x$ の例），(右) Newton 法 $x_{n+1}=x_n-f(x_n)/f'(x_n)$ の接線による局所収束（系~\ref{cor:01-newton}）．}\label{fig:01-contraction-newton}
+\end{figure}
 
 \begin{example}[積分方程式]\label{ex:01-integral-equation}
 $T\colon C([0,1])\to C([0,1])$, $(Tf)(x)=1+\frac12\int_0^xf(t)\,\dd t$ は $\norm{Tf-Tg}_\infty\le\frac12\norm{f-g}_\infty$ を満たす縮小写像であり，ただ一つの不動点をもつ．不動点 $f$ は基本定理により $f'=\frac12f$, $f(0)=1$ を満たし，$(fe^{-x/2})'=0$ から $f(x)=e^{x/2}$．$f_0=1$ から始めた反復 $T^nf_0$ は $e^{x/2}$ の Taylor 多項式 $\sum_{k\le n}\frac{(x/2)^k}{k!}$ である．より一般に任意の定数 $L>0$ をもつ $(T_L f)(x)=1+L\int_0^x f(t)\,\dd t$ に対しては帰納法により $\bigl|(T_L^m f)(x)-(T_L^m g)(x)\bigr|\le\frac{(Lx)^m}{m!}\norm{f-g}_\infty$（$x\in[0,1]$）が成り立つため，$L^m/m!<1$ となる $m$ をとれば系~\ref{cor:01-contraction-ext}(1) により一意解 $e^{Lx}$ が得られる．この方法を一般化したものが常微分方程式の解の存在とパラメータ依存性の定理（Picard--Lindelöf，\chref{ch:11}）である．

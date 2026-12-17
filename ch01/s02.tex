@@ -235,6 +235,35 @@ Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$�
 (b) と (c) はそれぞれ単独で Archimedes 性を導く：順序体 $F$ が Archimedes 的でなければ $\N\cdot1$ は上に有界で，$x_n=n\cdot1$ は上に有界な単調増加列かつ有界な数列であるが，$m\ne n$ で $|x_m-x_n|\ge1$ なので収束する部分列をもたない．したがって定理の証明で Archimedes 性の仮定を本質的に用いるのは (d), (e) から (a) を導く部分である．Archimedes 的でない順序体の基本例は，有理関数体 $\R(t)$（実係数多項式の商の体；多項式環と商体の構成は後の \chref{ch:07} \S\ref{sec:07-2} で定式化する）に「$t$ はすべての実数より大きい」という順序を入れたものである（演習~\ref{ex:01-s2-nonarch}）．
 \end{remark}
 
+五つの同値命題の論理循環と Archimedes 性の役割を図\ref{fig:01-completeness-cycle}にまとめる．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92,
+  box/.style={draw,rounded corners=3pt,fill=blue!5,minimum width=3.0cm,minimum height=0.80cm,align=center,font=\small},
+  arch/.style={draw=red!70!black,thick,rounded corners=3pt,fill=red!6,minimum width=2.7cm,minimum height=0.70cm,align=center,font=\small\bfseries}]
+  \node[box] (a) at (0, 3.0) {(a) 上限公理};
+  \node[box] (b) at (4.3, 1.35) {(b) 単調収束定理};
+  \node[box] (c) at (2.9, -1.65) {(c) Bolzano--Weierstrass};
+  \node[box] (d) at (-2.9, -1.65) {(d) Cauchy 完備性};
+  \node[box] (e) at (-4.3, 1.35) {(e) 区間縮小法};
+  \node[arch] (arch) at (0, 0.25) {Archimedes 性};
+
+  \draw[->,thick] (a.east) to[bend left=12] node[above right,font=\scriptsize,align=left] {定理~\ref{thm:01-monotone}} (b.north);
+  \draw[->,thick] (b.south) to[bend left=10] node[right,font=\scriptsize,align=left] {単調部分列\\（補題~\ref{lem:01-monotone-subseq}）} (c.east);
+  \draw[->,thick] (c.west) -- node[below,font=\scriptsize] {有界性＋収束部分列（定理~\ref{thm:01-cauchy}）} (d.east);
+  \draw[->,thick] (d.west) to[bend left=10] node[left,font=\scriptsize,align=right] {左端点列 $(a_n)$\\の Cauchy 性} (e.south);
+  \draw[->,very thick,red!75!black] (e.north) to[bend left=12]
+    node[pos=0.48,above left,font=\scriptsize,align=right,text=red!75!black] {\textbf{二分法}\\（Archimedes 性を使用）}
+    coordinate[pos=0.48] (ea) (a.west);
+
+  \draw[->,dashed,blue!75!black,thick] (b.west) to[bend right=8] node[above,font=\scriptsize,sloped] {単独で含意} (arch.east);
+  \draw[->,dashed,blue!75!black,thick] (c.north west) to[bend left=8] node[below,font=\scriptsize,sloped] {単独で含意} (arch.south east);
+  \draw[->,dotted,red!75!black,very thick] (arch.north west) to[bend left=12] node[below left,font=\scriptsize,text=red!75!black] {仮定として合流} (ea);
+\end{tikzpicture}
+\caption{順序体 $F$ における完備性の 5 つの同値な特徴づけ（定理~\ref{thm:01-completeness}）の証明構造と Archimedes 性の役割．}\label{fig:01-completeness-cycle}
+\end{figure}
+
 \subsection{上極限と下極限}
 
 \begin{definition}[上極限・下極限]\label{def:01-limsup}
@@ -275,6 +304,39 @@ $(x_n)$ を有界な数列とし，$L=\limsup x_n$, $\ell=\liminf x_n$ とする
 \item $\sup_{k\ge n}(x_k+y_k)\le\sup_{k\ge n}x_k+\sup_{k\ge n}y_k$ で $n\to\infty$．後半は定義から．
 \end{enumerate}
 \end{proof}
+
+包絡列と上極限・下極限の挙動を図\ref{fig:01-limsup}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \fill[blue!10] (2.520,0.897) rectangle (9.450,1.403);
+  \draw[->] (0,0) -- (10.0,0) node[right] {$n$};
+  \draw[->] (0,-2.65) -- (0,2.25) node[above] {$x_n$};
+  \foreach \yv/\yl in {-2/$-2$,-1/$-1$,1/$1$,1.5/$\tfrac32$}{
+    \draw (-0.08,\yv*1.15) -- (0.08,\yv*1.15);
+    \node[left,font=\scriptsize] at (-0.1,\yv*1.15) {\yl};
+  }
+  \foreach \nv in {2,6,10,14,18,22}{
+    \draw (\nv*0.42,-0.07) -- (\nv*0.42,0.07);
+    \node[below,font=\scriptsize] at (\nv*0.42,-0.08) {$\nv$};
+  }
+  \draw[dashed,blue!75!black] (0,1.150) -- (9.65,1.150) node[right,font=\scriptsize] {$L=\limsup x_n=1$};
+  \draw[dashed,red!75!black] (0,-1.150) -- (9.65,-1.150) node[right,font=\scriptsize] {$\ell=\liminf x_n=-1$};
+  \draw[dotted,blue!60!black] (2.520,1.403) -- (9.65,1.403) node[right,font=\scriptsize] {$L+\varepsilon$};
+  \draw[dotted,blue!60!black] (2.520,0.897) -- (9.65,0.897) node[right,font=\scriptsize] {$L-\varepsilon$};
+  \draw[dashed,black!60] (2.520,-2.55) -- (2.520,2.05) node[above,font=\scriptsize] {$n=N$};
+  \draw[thick,blue!75!black] plot coordinates {(0.420,1.725) (0.840,1.725) (0.840,1.725) (1.260,1.725) (1.260,1.438) (1.680,1.438) (1.680,1.438) (2.100,1.438) (2.100,1.342) (2.520,1.342) (2.520,1.342) (2.940,1.342) (2.940,1.294) (3.360,1.294) (3.360,1.294) (3.780,1.294) (3.780,1.265) (4.200,1.265) (4.200,1.265) (4.620,1.265) (4.620,1.246) (5.040,1.246) (5.040,1.246) (5.460,1.246) (5.460,1.232) (5.880,1.232) (5.880,1.232) (6.300,1.232) (6.300,1.222) (6.720,1.222) (6.720,1.222) (7.140,1.222) (7.140,1.214) (7.560,1.214) (7.560,1.214) (7.980,1.214) (7.980,1.208) (8.400,1.208) (8.400,1.208) (8.820,1.208) (8.820,1.202) (9.240,1.202) (9.240,1.202)};
+  \draw[thick,red!75!black,densely dashed] plot coordinates {(0.420,-2.300) (0.840,-2.300) (0.840,-1.533) (1.260,-1.533) (1.260,-1.533) (1.680,-1.533) (1.680,-1.380) (2.100,-1.380) (2.100,-1.380) (2.520,-1.380) (2.520,-1.314) (2.940,-1.314) (2.940,-1.314) (3.360,-1.314) (3.360,-1.278) (3.780,-1.278) (3.780,-1.278) (4.200,-1.278) (4.200,-1.255) (4.620,-1.255) (4.620,-1.255) (5.040,-1.255) (5.040,-1.238) (5.460,-1.238) (5.460,-1.238) (5.880,-1.238) (5.880,-1.227) (6.300,-1.227) (6.300,-1.227) (6.720,-1.227) (6.720,-1.218) (7.140,-1.218) (7.140,-1.218) (7.560,-1.218) (7.560,-1.211) (7.980,-1.211) (7.980,-1.211) (8.400,-1.211) (8.400,-1.205) (8.820,-1.205) (8.820,-1.205) (9.240,-1.205) (9.240,-1.200)};
+  \foreach \px/\py in {0.420/-2.300,0.840/1.725,1.260/-1.533,1.680/1.438,2.100/-1.380,2.520/1.342,2.940/-1.314,3.360/1.294,3.780/-1.278,4.200/1.265,4.620/-1.255,5.040/1.246,5.460/-1.238,5.880/1.232,6.300/-1.227,6.720/1.222,7.140/-1.218,7.560/1.214,7.980/-1.211,8.400/1.208,8.820/-1.205,9.240/1.202}{
+    \fill[black] (\px,\py) circle (1.5pt);
+  }
+  \node[blue!75!black,font=\scriptsize,above] at (5.2,1.62) {$s_n=\sup_{k\ge n}x_k\downarrow L$};
+  \node[red!75!black,font=\scriptsize,below] at (5.2,-1.65) {$i_n=\inf_{k\ge n}x_k\uparrow\ell$};
+  \node[anchor=west,font=\scriptsize] at (2.8,2.05) {$n\ge N$ で常に $x_n<L+\varepsilon$，無限回 $x_n>L-\varepsilon$};
+\end{tikzpicture}
+\caption{有界数列 $x_n=(-1)^n(1+\frac1n)$（$n\ge1$）に対する上側包絡列 $s_n=\sup_{k\ge n}x_k\downarrow L$，下側包絡列 $i_n=\inf_{k\ge n}x_k\uparrow\ell$，および命題~\ref{prop:01-limsup}(1) の $\varepsilon$-帯による特徴づけ．}\label{fig:01-limsup}
+\end{figure}
 
 \subsection{Stolz--Cesàro の定理}
 
