@@ -1,5 +1,7 @@
 \section{線形空間・基底・次元}\label{sec:02-1}
 
+本節では，体 $\K$ 上の線形空間と部分空間・直和を定義し，一次独立性と交換補題から有限次元空間における基底の存在および次元の一意性・次元公式を確立する．
+
 \subsection{体と線形空間}
 
 \begin{definition}[体]\label{def:02-field}
@@ -36,12 +38,14 @@ $0v=(0+0)v=0v+0v$ の両辺に $-(0v)$ を加えて $0v=0$．$a0=a(0+0)=a0+a0$ �
 \end{proof}
 
 \begin{example}\label{ex:02-spaces}
-(1) $\K^n$（成分ごとの演算），$M_{m,n}(\K)$．
-(2) 集合 $S$ 上の $\K$ 値関数の全体 $\K^S$（各点ごとの演算）．
-(3) $\K$ 係数の多項式（不定元 $x$ に関する有限和 $\sum_{k=0}^dc_kx^k$, $c_k\in\K$；厳密な構成と次数は後の \S\ref{sec:02-4} で定義する）の全体 $\K[x]$，次数 $n$ 以下の多項式の全体 $\K[x]_{\le n}$．
-(4) 区間 $I$ 上の連続関数の全体 $C(I)$，$C^k(I)$．
-(5) 定数係数の斉次線形微分方程式（右辺が $0$ の線形常微分方程式；一般論は後の \chref{ch:11} で扱う）$y''+y=0$ の $C^2(\R)$ における解の全体（\chref{ch:01} 補題~\ref{lem:01-harmonic-unique} により $\{a\cos x+b\sin x\st a,b\in\R\}$）．
-(6) $\C$ は $\R$ 上の線形空間でもあり，$\R$ は $\Q$ 上の線形空間である．
+\begin{enumerate}
+\item $\K^n$（成分ごとの演算），$M_{m,n}(\K)$．
+\item 集合 $S$ 上の $\K$ 値関数の全体 $\K^S$（各点ごとの演算）．
+\item $\K$ 係数の多項式（不定元 $x$ に関する有限和 $\sum_{k=0}^dc_kx^k$, $c_k\in\K$；厳密な構成と次数は後の \S\ref{sec:02-4} で定義する）の全体 $\K[x]$，次数 $n$ 以下の多項式の全体 $\K[x]_{\le n}$．
+\item 区間 $I$ 上の連続関数の全体 $C(I)$，$C^k(I)$．
+\item 定数係数の斉次線形微分方程式（右辺が $0$ の線形常微分方程式；一般論は後の \chref{ch:11} で扱う）$y''+y=0$ の $C^2(\R)$ における解の全体（\chref{ch:01} 補題~\ref{lem:01-harmonic-unique} により $\{a\cos x+b\sin x\st a,b\in\R\}$）．
+\item $\C$ は $\R$ 上の線形空間でもあり，$\R$ は $\Q$ 上の線形空間である．
+\end{enumerate}
 \end{example}
 
 \subsection{部分空間と直和}
@@ -81,8 +85,10 @@ $\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空�
 \end{definition}
 
 \begin{proposition}[直和の判定]\label{prop:02-direct-sum}
-(1) $U_1+\dots+U_m$ が直和 $\Leftrightarrow$ $\bigl(u_1+\dots+u_m=0,\ u_j\in U_j\Rightarrow u_1=\dots=u_m=0\bigr)$．
-(2) $U+W$ が直和 $\Leftrightarrow$ $U\cap W=\{0\}$．
+\begin{enumerate}
+\item $U_1+\dots+U_m$ が直和 $\Leftrightarrow$ $\bigl(u_1+\dots+u_m=0,\ u_j\in U_j\Rightarrow u_1=\dots=u_m=0\bigr)$．
+\item $U+W$ が直和 $\Leftrightarrow$ $U\cap W=\{0\}$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 (1) $\Rightarrow$：$0=0+\dots+0$ との一意性．$\Leftarrow$：二通りの表示の差をとる．(2) $v\in U\cap W$ ならば $v+(-v)=0$．逆は (1)．
@@ -98,7 +104,7 @@ $\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空�
 \end{definition}
 
 \begin{counterexample}[部分空間の和集合の反例]\label{rem:02-union-subspace}
-$V$ の二つの部分空間 $U,W$ の共通部分 $U\cap W$ は常に部分空間であるが，和集合 $U\cup W$ が部分空間となるのは $U\subset W$ または $W\subset U$ のときに限られる．実際，$u\in U\setminus W$ と $w\in W\setminus U$ が存在すると $u+w\notin U$（$u+w\in U\Rightarrow w\in U$ で矛盾）かつ $u+w\notin W$（$u+w\in W\Rightarrow u\in W$ で矛盾）となる．
+$V$ の二つの部分空間 $U,W$ の共通部分 $U\cap W$ は常に部分空間であるが，和集合 $U\cup W$ が部分空間となるのは $U\subset W$ または $W\subset U$ のときに限られる．実際，$u\in U\setminus W$ と $w\in W\setminus U$ が存在すると $u+w\notin U$（$u+w\in U\Rightarrow w\in U$ で矛盾）かつ $u+w\notin W$（$u+w\in W\Rightarrow u\in W$ で矛盾）となる（具体例として $\R^2$ の $x$ 軸 $\spn(e_1)$ と $y$ 軸 $\spn(e_2)$ に対し $e_1+e_2\notin\spn(e_1)\cup\spn(e_2)$）．また原点を通らない直線 $\{(x,1)^{\mathsf T}\st x\in\R\}$ も $0$ を含まないため部分空間ではない．
 \end{counterexample}
 
 \subsection{一次独立と基底}
@@ -109,7 +115,7 @@ $v_1,\dots,v_m\in V$ が\textbf{一次独立}であるとは
 \[
 \forall a_1,\dots,a_m\in\K\quad\Bigl(\sum_{j=1}^ma_jv_j=0\ \Rightarrow\ a_1=\dots=a_m=0\Bigr)
 \]
-が成り立つことをいう．一次独立でないとき\textbf{一次従属}という（空の列は一次独立とする）．
+が成り立つことをいう．一次独立でないとき\textbf{一次従属}という（空の列は一次独立と約束する；これにより零空間 $\{0\}$ の基底を空の列と定められ，後の定理~\ref{thm:02-dimension}(3) の $\dim\{0\}=0$ と例外なく整合する）．
 \end{definition}
 
 \begin{lemma}[一次従属性の補題]\label{lem:02-dependence}
@@ -123,6 +129,8 @@ $\sum a_kv_k=0$ で $a_k$ の一つは $0$ でない．そのような最大の 
 $V$ が $w_1,\dots,w_n$ で張られ，$u_1,\dots,u_m\in V$ が一次独立ならば $m\le n$．
 \end{lemma}
 \begin{proof}
+$u_1,\dots,u_m$ を 1 本ずつ張る列へ加えるたびに $w_1,\dots,w_n$ の中から 1 本を追い出せることを示し，$w$ の本数が尽きないことから $m\le n$ を導く．
+
 $u_1,w_1,\dots,w_n$ は $V$ を張り一次従属である（$u_1$ は $w$ の一次結合）．補題~\ref{lem:02-dependence} により，ある $v_j\in\spn(\text{それより前})$ があり，$u_1\ne0$ なのでそれはある $w$ である．これを除いて $u_1$ と $n-1$ 個の $w$ からなる張る列を得る．第 $k$ 段で，$u_1,\dots,u_{k-1}$ と $n-k+1$ 個の $w$ からなる張る列の先頭に $u_k$ を加えると一次従属で，補題により除かれるベクトルは（$u$ たちが一次独立なので）ある $w$ である．もし $m>n$ ならば第 $n+1$ 段で $w$ が残っていないのに除くべき $w$ が必要となり矛盾．
 \end{proof}
 
@@ -174,6 +182,10 @@ $V$ を有限次元とし，$U,W\subset V$ を部分空間とする．
 \item 直和の定義と定理~\ref{thm:02-dimension}(5)．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[補空間の非一意性]
+命題~\ref{prop:02-subspace-dim}(2) の補空間 $W'$ は一意ではない．たとえば $\R^2$ の部分空間 $U=\spn(e_1)$ に対し，$\spn(e_2)$ も $\spn(e_1+e_2)$ も $U$ の補空間である（内積を入れた後に定まる直交補空間 $U^\perp$ の一意性と対比せよ；\S\ref{sec:02-6} 定理~\ref{thm:02-projection}）．
+\end{remark}
 
 \subsection*{\S\ref{sec:02-1} の演習}
 

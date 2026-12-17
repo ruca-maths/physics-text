@@ -15,13 +15,15 @@ $\sigma\in S_n$ について
 \[
 \sgn\sigma\defeq\prod_{1\le i<j\le n}\frac{\sigma(j)-\sigma(i)}{j-i}
 \]
-と定める．分子は分母の因子 $j-i$（$i<j$）を符号を除いて並べ替えたものなので $\sgn\sigma\in\{+1,-1\}$ である．$\sgn\sigma=1$ のとき\textbf{偶置換}，$-1$ のとき\textbf{奇置換}という．
+と定める．分子は分母の因子 $j-i$（$i<j$）を符号を除いて並べ替えたものなので $\sgn\sigma\in\{+1,-1\}$ である．$\sgn\sigma=1$ のとき\textbf{偶置換}，$-1$ のとき\textbf{奇置換}という．各因子 $\frac{\sigma(j)-\sigma(i)}{j-i}$ が負になるのは $i<j$ かつ $\sigma(i)>\sigma(j)$（順序が逆転する対）のときである．たとえば $n=3$ で $\sigma(1)=2,\,\sigma(2)=3,\,\sigma(3)=1$ のとき逆転対は $(1,3)$ と $(2,3)$ の $2$ 組なので $\sgn\sigma=(-1)^2=+1$（偶置換）となる．
 \end{definition}
 
 \begin{lemma}[符号の性質]\label{lem:02-sign}
-(1) $\forall\sigma,\tau\in S_n\quad\sgn(\sigma\tau)=\sgn\sigma\cdot\sgn\tau$．
-(2) 互換の符号は $-1$．
-(3) 任意の置換は互換の積であり，$\sigma=\tau_1\cdots\tau_r$（$\tau_i$ は互換）ならば $\sgn\sigma=(-1)^r$．
+\begin{enumerate}
+\item $\forall\sigma,\tau\in S_n\quad\sgn(\sigma\tau)=\sgn\sigma\cdot\sgn\tau$．
+\item 互換の符号は $-1$．
+\item 任意の置換は互換の積であり，$\sigma=\tau_1\cdots\tau_r$（$\tau_i$ は互換）ならば $\sgn\sigma=(-1)^r$．
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 (1) $\sgn(\sigma\tau)=\prod_{i<j}\frac{\sigma\tau(j)-\sigma\tau(i)}{\tau(j)-\tau(i)}\cdot\prod_{i<j}\frac{\tau(j)-\tau(i)}{j-i}$．第 1 因子は，$\{i,j\}\mapsto\{\tau(i),\tau(j)\}$ が非順序対の全単射で，各因子 $\frac{\sigma(b)-\sigma(a)}{b-a}$ が $a,b$ の入れ替えで不変なので $\sgn\sigma$ に等しい．
@@ -30,6 +32,8 @@ $\sigma\in S_n$ について
 \end{proof}
 
 \subsection{交代多重線形形式}
+
+$n$ 個のベクトルが張る平行体の符号付き体積は，1 本の辺を $a$ 倍すれば体積も $a$ 倍になり和についても線形に振る舞う（多重線形性）一方，2 本の辺が一致すると平行体が潰れて体積 $0$ になる（交代性）．この 2 性質を抽出したものが交代 $n$ 重線形形式である．
 
 \begin{definition}[交代多重線形形式]\label{def:02-alternating}
 \index{こうたいえぬじゅうせんけいけいしき@交代 $n$ 重線形形式}%
@@ -76,12 +80,14 @@ $\dim V=n$, $(e_1,\dots,e_n)$ を $V$ の基底とする．
 特に $\dim\Lambda^n(V^*)=1$．
 \end{theorem}
 \begin{proof}
-\emph{一意性と公式.} 多重線形性で展開すると
+\emph{一意性と公式．} 多重線形性で展開すると
 \[
 \omega(v_1,\dots,v_n)=\sum_{i_1,\dots,i_n}a_{i_11}\cdots a_{i_nn}\,\omega(e_{i_1},\dots,e_{i_n}).
 \]
 添字に重複があれば交代性で $0$．重複がなければ $i_k=\sigma(k)$ となる $\sigma\in S_n$ があり，補題~\ref{lem:02-alternating-basic}(2) から $\omega(e_{\sigma(1)},\dots,e_{\sigma(n)})=\sgn\sigma$．
-\emph{存在.} 右辺の式で $\omega$ を定義する．多重線形性は明らか．$\omega(e_1,\dots,e_n)$ は $\sigma=\id$ の項のみで $1$．交代性：$v_k=v_l$（$k<l$）とし $\tau=(k\ l)$ とする．$\sigma\mapsto\sigma\tau$ は $S_n$ の全単射で $\sgn(\sigma\tau)=-\sgn\sigma$ であり，$a_{ik}=a_{il}$ から $\prod_ja_{\sigma\tau(j)j}=\prod_ja_{\sigma(j)j}$．よって偶置換の集合 $A_n$ 上の和と $A_n\tau$ 上の和が打ち消し合う．
+
+\emph{存在．} 右辺の式で $\omega$ を定義する．多重線形性は明らか．$\omega(e_1,\dots,e_n)$ は $\sigma=\id$ の項のみで $1$．交代性：$v_k=v_l$（$k<l$）とし $\tau=(k\ l)$ とする．$\sigma\mapsto\sigma\tau$ は $S_n$ の全単射で $\sgn(\sigma\tau)=-\sgn\sigma$ であり，$a_{ik}=a_{il}$ から $\prod_ja_{\sigma\tau(j)j}=\prod_ja_{\sigma(j)j}$．よって偶置換の集合 $A_n$ 上の和と $A_n\tau$ 上の和が打ち消し合う．
+
 $\dim\Lambda^n(V^*)=1$：任意の $\omega'$ は一意性の議論により $\omega'=\omega'(e_1,\dots,e_n)\,\omega$．
 \end{proof}
 
@@ -148,13 +154,21 @@ $\tilde a_{ji}\defeq(-1)^{i+j}\det A_{ij}$ を $(j,i)$ 成分とする行列 $\o
 $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ の第 $j$ 列を第 $k$ 列で置き換えた行列の第 $j$ 列に関する余因子展開なので，$k=j$ ならば $\det A$，$k\ne j$ ならば同じ列を二つもつので $0$．$A(\operatorname{adj}A)=(\det A)I$ は行に関する展開で同様．
 \end{proof}
 
+\begin{remark}[余因子行列の添字の転置]
+余因子行列の $(j,i)$ 成分は $(i,j)$ 余因子 $(-1)^{i+j}\det A_{ij}$ であり，\textbf{添字が転置されている}点に注意せよ．たとえば $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ では $\operatorname{adj}A=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ となり，$(\operatorname{adj}A)A=(ad-bc)I$ である．
+\end{remark}
+
 \begin{proposition}[ブロック三角行列と Vandermonde 行列式]\label{prop:02-det-examples}
-(1) $A\in M_k(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
-(2) $\displaystyle\det\bigl(x_i^{j-1}\bigr)_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)$．
+\begin{enumerate}
+\item $A\in M_k(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
+\item $\displaystyle\det\bigl(x_i^{j-1}\bigr)_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) 第 $j$ 列（$j\le k$）の第 $k+1$ 行以下は $0$ なので，公式で $0$ でない項は $\sigma(\{1,\dots,k\})=\{1,\dots,k\}$ を満たす $\sigma$ に限る．そのような $\sigma$ は $\{1,\dots,k\}$ と $\{k+1,\dots,n\}$ の置換の組 $(\sigma_1,\sigma_2)$ と対応し，$\sgn\sigma=\sgn\sigma_1\sgn\sigma_2$．和は $\det A\det D$ に分解する．
-(2) $n$ の帰納法．$j=n,\dots,2$ の順に「第 $j$ 列から第 $j-1$ 列の $x_1$ 倍を引く」と行列式は変わらず，第 1 行は $(1,0,\dots,0)$，第 $i$ 行（$i\ge2$）は $(1,\,x_i-x_1,\,(x_i-x_1)x_i,\dots,(x_i-x_1)x_i^{n-2})$ となる．第 1 行で展開し，各行から $x_i-x_1$ をくくり出すと，$\prod_{i\ge2}(x_i-x_1)$ と $x_2,\dots,x_n$ の Vandermonde 行列式の積になる．
+\begin{enumerate}
+\item 第 $j$ 列（$j\le k$）の第 $k+1$ 行以下は $0$ なので，公式で $0$ でない項は $\sigma(\{1,\dots,k\})=\{1,\dots,k\}$ を満たす $\sigma$ に限る．そのような $\sigma$ は $\{1,\dots,k\}$ と $\{k+1,\dots,n\}$ の置換の組 $(\sigma_1,\sigma_2)$ と対応し，$\sgn\sigma=\sgn\sigma_1\sgn\sigma_2$．和は $\det A\det D$ に分解する．
+\item $n$ の帰納法．$j=n,\dots,2$ の順に「第 $j$ 列から第 $j-1$ 列の $x_1$ 倍を引く」と行列式は変わらず，第 1 行は $(1,0,\dots,0)$，第 $i$ 行（$i\ge2$）は $(1,\,x_i-x_1,\,(x_i-x_1)x_i,\dots,(x_i-x_1)x_i^{n-2})$ となる．第 1 行で展開し，各行から $x_i-x_1$ をくくり出すと，$\prod_{i\ge2}(x_i-x_1)$ と $x_2,\dots,x_n$ の Vandermonde 行列式の積になる．
+\end{enumerate}
 \end{proof}
 
 \begin{proposition}[Schur 補行列の行列式公式と Sylvester の行列式恒等式]\label{prop:02-schur-sylvester}

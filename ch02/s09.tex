@@ -1,6 +1,6 @@
 \section{トレース・行列のノルム・行列の指数関数}\label{sec:02-9}
 
-本節では $\K=\R$ または $\C$ とし，$M_n=M_n(\K)$ と書く．
+本節では $\K=\R$ または $\C$ とし，$M_n=M_n(\K)$ と書く．トレース，作用素ノルムとノルムの同値性・Gelfand のスペクトル半径公式，および行列の指数関数・対数と Lie--Trotter の積公式を扱う．
 
 \subsection{トレース}
 
@@ -29,7 +29,7 @@ $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ 
 \end{enumerate}
 \end{proof}
 
-\begin{proposition}[トレースの特徴付け]\label{prop:02-trace-char}
+\begin{proposition}[トレースの特徴づけ]\label{prop:02-trace-char}
 線形写像 $\varphi\colon M_n\to\K$ が $\forall A,B\ \varphi(AB)=\varphi(BA)$ を満たすならば $\varphi=\varphi(I)/n\cdot\tr$．
 \end{proposition}
 \begin{proof}
@@ -37,7 +37,7 @@ $(i,j)$ 成分のみが $1$ で他が $0$ の行列 $E_{ij}$（\textbf{行列単
 \end{proof}
 
 \begin{remark}
-$[A,B]\defeq AB-BA$（\textbf{交換子}）について $\tr[A,B]=0$．したがって有限次元では正準交換関係 $[Q,P]=\ii\hbar I$ を満たす行列 $Q,P$ は存在しない（トレースをとると $0=\ii\hbar n$）．これが量子力学に無限次元 Hilbert 空間と非有界作用素が必要な理由の一つである（\chref{ch:12}, \chref{ch:54}, \chref{ch:57}）．
+$[A,B]\defeq AB-BA$（\textbf{交換子}）について $\tr[A,B]=0$．したがって有限次元では正準交換関係 $[Q,P]=\ii\hbar I$ を満たす行列 $Q,P$ は存在しない（トレースをとると $0=\ii\hbar n$）．これが量子力学に無限次元 Hilbert 空間と非有界作用素が必要な理由の一つである（\chref{ch:12}，\chref{ch:54}，\chref{ch:57}）．
 \end{remark}
 
 \subsection{行列のノルム}
@@ -48,7 +48,7 @@ $\K^n$ に標準内積のノルム $\norm x=(\sum|x_j|^2)^{1/2}$ を入れる．
 \[
 \norm A\defeq\sup\{\norm{Ax}\st\norm x=1\}
 \]
-を\textbf{作用素ノルム}という．一般に有限次元内積空間 $V$ 上の $T$ についても同様に定める．
+を\textbf{作用素ノルム}という．一般に有限次元内積空間 $V$ 上の $T$ についても同様に定める．$\norm A$ は単位ベクトルを $A$ で写したときの最大の拡大率を表す．
 \end{definition}
 
 \begin{proposition}[作用素ノルムの性質]\label{prop:02-opnorm}
@@ -63,9 +63,14 @@ $\K^n$ に標準内積のノルム $\norm x=(\sum|x_j|^2)^{1/2}$ を入れる．
 \begin{enumerate}
 \item (3) Cauchy--Schwarz により $|(Ax)_i|^2\le\sum_j|a_{ij}|^2\norm x^2$ で $\norm{Ax}^2\le\sum_{i,j}|a_{ij}|^2\norm x^2$．$|a_{ij}|=|\ip{e_i}{Ae_j}|\le\norm A$．達成：単位球面 $\{\norm x=1\}$ 上で上限に近づく点列の成分ごとに Bolzano--Weierstrass の定理を繰り返し適用して収束部分列をとり，$x\mapsto\norm{Ax}$ の連続性を用いる．
 \item 三角不等式は $\norm{(A+B)x}\le\norm{Ax}+\norm{Bx}$．$\norm{ABx}\le\norm A\norm{Bx}\le\norm A\norm B\norm x$．
+
 (4) $A=0$ ならば特異値の集合は空で $\norm{A^*}=\norm A=\norm{A^*A}=0=\max(\{0\}\cup\{s_j\})$．$A\ne0$ のとき，$\norm{Ax}^2=\ip x{A^*Ax}$ で，$A^*A\ge0$ は非零なので最大固有値 $s_1^2>0$（$s_1>0$ は最大特異値）をもち，スペクトル分解から $\ip x{A^*Ax}\le s_1^2\norm x^2$（等号は単位固有ベクトル）となる．よって $\norm A=s_1=\max(\{0\}\cup\{s_j\})$．$A^*$ の特異値は $A$ と同じ（$AA^*$ と $A^*A$ の正の固有値 $\mu>0$ は一致：$A^*Av=\mu v$（$v\ne0$）$\Rightarrow$ $\norm{Av}^2=\mu\norm v^2>0$ より $Av\ne0$ で $AA^*(Av)=\mu Av$）なので $\norm{A^*}=\norm A$．また $A^*A$ は自己共役で固有値はすべて非負なので $\norm{A^*A}=s_1^2=\norm A^2$．$\K=\C$ で $A$ が正規（または $\K=\R$ で $A$ が対称）ならば，系~\ref{cor:02-functional-calculus} で $f(z)=z$ とおいて $\norm A=\max\{|\lambda|\st\lambda\in\sigma(A)\}$ を得る．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[非正規行列での作用素ノルムと固有値]
+正規でない行列では $\norm A$ は固有値の絶対値の最大値より真に大きくなりうる：たとえば $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ は固有値が $0$ のみだが $\norm{Ae_2}=\norm{e_1}=1$ より $\norm A=1$ である．
+\end{remark}
 
 \begin{theorem}[有限次元空間におけるノルムの同値性]\label{thm:02-norm-equiv}
 \index{のるむのどうちせい@ノルムの同値性}%
@@ -81,15 +86,17 @@ $V=\{0\}$ のときは $c=C=1$ で自明なので，以下 $n\defeq\dim V\ge1$ �
 
 \begin{definition}[行列の列の収束]
 \index{しゅうそくする@収束する}%
-$M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．(3) により，これは各成分の収束と同値である．距離 $d(A,B)\defeq\norm{A-B}$ により $M_n$ は完備距離空間（後の \chref{ch:05} 定義~\ref{def:01-metric}, \ref{def:01-metric-conv}）をなす（$\K^{n^2}$ と同じ完備性をもつ）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
+$M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．命題~\ref{prop:02-opnorm}(3)（および定理~\ref{thm:02-norm-equiv}）により，これは各成分の収束と同値である．距離 $d(A,B)\defeq\norm{A-B}$ により $M_n$ は完備距離空間（\chref{ch:01} 定義~\ref{def:01-metric}，\ref{def:01-metric-conv}）をなす（$\K^{n^2}$ と同じ完備性をもつ）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
 \end{definition}
+
+実数の幾何級数 $(1-r)^{-1}=\sum_{k=0}^\infty r^k$（$|r|<1$；\chref{ch:01} 例~\ref{ex:01-geometric}）を行列へ一般化したのが次の Neumann 級数である．
 
 \begin{proposition}[Neumann 級数]\label{prop:02-neumann}
 $\norm A<1$ ならば $I-A$ は可逆で
 \[
 (I-A)^{-1}=\sum_{k=0}^\infty A^k,\qquad\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.
 \]
-したがって可逆行列の全体 $\GL(n,\K)$（一般線形群；後の \chref{ch:07} \S\ref{sec:07-1} 参照）は距離空間 $M_n$ の開集合（後の \chref{ch:05} \S\ref{sec:01-9}）で，$A\mapsto A^{-1}$ は連続である．
+したがって可逆行列の全体 $\GL(n,\K)$（一般線形群；後の \chref{ch:07} \S\ref{sec:07-1} 参照）は距離空間 $M_n$ の開集合（\chref{ch:01} \S\ref{sec:01-9}）で，$A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
 $\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-A^{N+1}\to I$．同様に右からも．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
@@ -97,6 +104,10 @@ $\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-
 \norm{(A+H)^{-1}-A^{-1}}\le\norm{A^{-1}}\sum_{k\ge1}\norm{A^{-1}H}^k\le\frac{\norm{A^{-1}}^2\norm H}{1-\norm{A^{-1}}\norm H}\to0\quad(H\to0).
 \]
 \end{proof}
+
+\begin{remark}
+$\norm A<1$ は $I-A$ の可逆性の十分条件であって必要条件ではない．たとえば $A=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ は $\norm A=2$ だが $(I-A)^{-1}=I+A$ である．
+\end{remark}
 
 \begin{theorem}[スペクトル半径公式（Gelfand の公式・有限次元版）]\label{thm:02-gelfand}
 \index{すぺくとるはんけい@スペクトル半径}\index{Gelfandのこうしき@Gelfand の公式}%
@@ -107,7 +118,11 @@ r(A)\le\norm A_*,\qquad\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)
 が成り立つ．したがって「$\lim_{k\to\infty}A^k=0\iff r(A)<1$」であり，$r(A)<1$ ならば Neumann 級数 $\sum_{k=0}^\infty A^k=(I-A)^{-1}$ が収束する．
 \end{theorem}
 \begin{proof}
-任意の固有値 $\lambda\in\sigma(A)$ に対し固有ベクトル $v\ne0$ をとり第 1 列が $v$ で他が $0$ の行列 $V\ne0$ を作ると，$AV=\lambda V$ より $|\lambda|\norm V_*=\norm{AV}_*\le\norm A_*\norm V_*$ ゆえ $|\lambda|\le\norm A_*$，すなわち $r(A)\le\norm A_*$．これを $A^k$（固有値 $\lambda^k$）に適用すると $r(A)\le\norm{A^k}_*^{1/k}$ を得る．一方任意の $\varepsilon>0$ に対し $B\defeq\frac{1}{r(A)+\varepsilon}A$ とおくと，$B$ の固有値 $\mu$ はすべて $|\mu|\le\frac{r(A)}{r(A)+\varepsilon}<1$ を満たす．$B=PJP^{-1}$ を Jordan 標準形（定理~\ref{thm:02-jordan}）とすれば演習~\ref{ex:02-s5-jordan-power} より $J^k\to0$（成分ごと）であり，定理~\ref{thm:02-norm-equiv} により $\norm{B^k}_*=\norm{PJ^kP^{-1}}_*\to0$ となるから，定数 $M>0$ があってすべての $k\ge1$ で $\norm{B^k}_*\le M$ すなわち $\norm{A^k}_*\le M(r(A)+\varepsilon)^k$ が成り立つ．ゆえに $\limsup_{k\to\infty}\norm{A^k}_*^{1/k}\le r(A)+\varepsilon$（$\varepsilon\to+0$ として $\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)$）．後半：$r(A)<1$ なら $\theta\in(r(A),1)$ をとれば十分大きな $k$ で $\norm{A^k}\le\theta^k$ となるため $A^k\to0$ かつ $\sum_{k=0}^\infty\norm{A^k}<\infty$ となり Neumann 級数が収束する（逆は $r(A)^k\le\norm{A^k}\to0$ による）．
+任意の固有値 $\lambda\in\sigma(A)$ に対し固有ベクトル $v\ne0$ をとり第 1 列が $v$ で他が $0$ の行列 $V\ne0$ を作ると，$AV=\lambda V$ より $|\lambda|\norm V_*=\norm{AV}_*\le\norm A_*\norm V_*$ ゆえ $|\lambda|\le\norm A_*$，すなわち $r(A)\le\norm A_*$．これを $A^k$（固有値 $\lambda^k$）に適用すると $r(A)\le\norm{A^k}_*^{1/k}$ を得る．
+
+一方，任意の $\varepsilon>0$ に対し $B\defeq\frac{1}{r(A)+\varepsilon}A$ とおくと，$B$ の固有値 $\mu$ はすべて $|\mu|\le\frac{r(A)}{r(A)+\varepsilon}<1$ を満たす．$B=PJP^{-1}$ を Jordan 標準形（定理~\ref{thm:02-jordan}）とすれば演習~\ref{ex:02-s5-jordan-power} より $J^k\to0$（成分ごと）であり，定理~\ref{thm:02-norm-equiv} により $\norm{B^k}_*=\norm{PJ^kP^{-1}}_*\to0$ となるから，定数 $M>0$ があってすべての $k\ge1$ で $\norm{B^k}_*\le M$ すなわち $\norm{A^k}_*\le M(r(A)+\varepsilon)^k$ が成り立つ．ゆえに $\limsup_{k\to\infty}\norm{A^k}_*^{1/k}\le r(A)+\varepsilon$（$\varepsilon\to+0$ として $\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)$）．
+
+後半：$r(A)<1$ なら $\theta\in(r(A),1)$ をとれば十分大きな $k$ で $\norm{A^k}\le\theta^k$ となるため $A^k\to0$ かつ $\sum_{k=0}^\infty\norm{A^k}<\infty$ となり Neumann 級数が収束する（逆は $r(A)^k\le\norm{A^k}\to0$ による）．
 \end{proof}
 
 \subsection{行列の指数関数}
@@ -168,9 +183,13 @@ x(t)=e^{tA}x_0+\int_0^t e^{(t-s)A}f(s)\,\dd s
 \end{proof}
 
 \begin{example}
-(1) $A=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$ について $A^2=-\theta^2I$ から，$\theta\ne0$ のとき $e^A=\cos\theta\,I+\frac{\sin\theta}\theta A=R_\theta$（$\theta=0$ でも $e^0=I=R_0$）（回転行列）．
-(2) $e^{tJ_k(\lambda)}=e^{\lambda t}\sum_{j<k}\frac{t^j}{j!}J_k(0)^j$．したがって Jordan 標準形により $e^{tA}$ の成分は $t^je^{\lambda t}$ の一次結合であり，すべての固有値の実部が負ならば $e^{tA}\to0$（$t\to\infty$）．
+\begin{enumerate}
+\item $A=\begin{pmatrix}0&-\theta\\\theta&0\end{pmatrix}$ について $A^2=-\theta^2I$ から，$\theta\ne0$ のとき $e^A=\cos\theta\,I+\frac{\sin\theta}\theta A=R_\theta$（回転行列）を得る（$\theta=0$ でも $e^0=I=R_0$）．
+\item $e^{tJ_k(\lambda)}=e^{\lambda t}\sum_{j<k}\frac{t^j}{j!}J_k(0)^j$．したがって Jordan 標準形により $e^{tA}$ の成分は $t^je^{\lambda t}$ の一次結合であり，すべての固有値の実部が負ならば $e^{tA}\to0$（$t\to\infty$）．
+\end{enumerate}
 \end{example}
+
+一般の非可換な行列では $e^A e^B\ne e^{A+B}$ となる（演習~\ref{ex:02-s9-noncommute}）が，ステップ幅を $1/m$ に細分すると $e^{A/m}e^{B/m}$ と $e^{(A+B)/m}$ のずれは $O(1/m^2)$ に抑えられる．これを $m$ 回繰り返しても累積誤差は $m\cdot O(1/m^2)=O(1/m)\to0$ となるため，極限で $e^{A+B}$ が回復する．
 
 \begin{theorem}[Lie--Trotter の積公式]\label{thm:02-trotter}
 任意の $A,B\in M_n$ について
@@ -232,7 +251,14 @@ e^{tA}e^{tB}=\exp\Bigl(t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)\Bigr).
 e^{tA}e^{tB}=I+t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3),\qquad
 e^{-tA}e^{-tB}=I-t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)
 \]
-である（逆符号では $(-A)(-B)=AB$ ゆえ $t^2$ の項の符号は変わらない）．両者を乗じると $t$ の 1 次の項は消え，$t^2$ の項は $(A^2+2AB+B^2)-(A+B)^2=AB-BA=[A,B]$ となるため第 1 式を得る．第 2 式は，十分小さい $|t|$ で $\norm{e^{tA}e^{tB}-I}<1$ ゆえ $W(t)\defeq e^{tA}e^{tB}-I=t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)$ に命題~\ref{prop:02-log} を適用すると $\log(e^{tA}e^{tB})=W(t)-\frac12 W(t)^2+O(t^3)=t(A+B)+\frac{t^2}{2}\bigl((A^2+2AB+B^2)-(A+B)^2\bigr)+O(t^3)=t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)$ となり $e^{\log(e^{tA}e^{tB})}=e^{tA}e^{tB}$ から従う．
+である（逆符号では $(-A)(-B)=AB$ ゆえ $t^2$ の項の符号は変わらない）．両者を乗じると $t$ の 1 次の項は消え，$t^2$ の項は $(A^2+2AB+B^2)-(A+B)^2=AB-BA=[A,B]$ となるため第 1 式を得る．第 2 式は，十分小さい $|t|$ で $\norm{e^{tA}e^{tB}-I}<1$ ゆえ $W(t)\defeq e^{tA}e^{tB}-I=t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)$ に命題~\ref{prop:02-log} を適用すると，
+\begin{align*}
+\log(e^{tA}e^{tB})
+&= W(t)-\frac12 W(t)^2+O(t^3) \\
+&= t(A+B)+\frac{t^2}{2}\bigl((A^2+2AB+B^2)-(A+B)^2\bigr)+O(t^3) \\
+&= t(A+B)+\frac{t^2}{2}[A,B]+O(t^3)
+\end{align*}
+となり，$e^{\log(e^{tA}e^{tB})}=e^{tA}e^{tB}$ から第 2 式が従う．
 \end{enumerate}
 \end{proof}
 
