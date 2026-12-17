@@ -1,5 +1,7 @@
 \section{部分分数展開・無限積・Gamma 関数}\label{sec:04-11}
 
+本節では Liouville の定理と一致の定理の応用として，$\pi\cot\pi z$ の部分分数展開と $\sin\pi z$ の無限積表示を導く．さらに実変数の Gamma 関数を全複素平面の有理型関数へ解析接続し，相補公式・Weierstrass 積表示・Legendre の倍数公式を証明する．
+
 \begin{theorem}[$\pi\cot\pi z$ の部分分数展開]\label{thm:04-cot}
 $z\in\C\setminus\Z$ について
 \[
@@ -8,9 +10,11 @@ $z\in\C\setminus\Z$ について
 右辺の級数は $\C\setminus\Z$ 上で広義一様に絶対収束する．
 \end{theorem}
 \begin{proof}
-$|z|\le R$, $n\ge2R$ ならば $|2z/(z^2-n^2)|\le2R/(n^2-R^2)\le4R/n^2$ なので M 判定法により広義一様に絶対収束し，右辺 $S(z)$ は $\C\setminus\Z$ 上正則（定理~\ref{thm:04-morera}(2)）．$S(z)=\lim_N\sum_{|n|\le N}\frac1{z-n}$ なので $S(z+1)-S(z)=\lim_N\bigl(\frac1{z+1+N}-\frac1{z-N}\bigr)=0$，$S$ は周期 $1$ をもつ．また $S$ は奇関数．
+$|z|\le R$, $n\ge2R$ ならば $|2z/(z^2-n^2)|\le2R/(n^2-R^2)\le4R/n^2$ なので M 判定法により広義一様に絶対収束し，右辺 $S(z)$ は $\C\setminus\Z$ 上正則（定理~\ref{thm:04-morera}(2)）．$S(z)=\lim_N\sum_{|n|\le N}\frac1{z-n}$ なので $S(z+1)-S(z)=\lim_N\bigl(\frac1{z+1+N}-\frac1{z-N}\bigr)=0$，$S$ は周期 $1$ をもつ．また $S$ は奇関数である．
+
 $\pi\cot\pi z$ も周期 $1$ の奇関数で，整数 $n$ で 1 位の極をもち留数は $1$（$\sin\pi z$ の零点は $\Z$ ちょうどで単純，留数は命題~\ref{prop:04-residue-calc}(2) から $\pi\cos\pi n/(\pi\cos\pi n)=1$）．$S$ も $n$ で留数 $1$ の 1 位の極をもつ．よって $D=\pi\cot\pi z-S$ は整関数に拡張される．
-$D$ の有界性：帯 $|\Re z|\le\frac12$ を考える．$|\Im z|\ge1$ では $|\cot\pi z|=\bigl|\frac{e^{2\pi\ii z}+1}{e^{2\pi\ii z}-1}\bigr|\le\frac{1+e^{-2\pi}}{1-e^{-2\pi}}$（$\Im z\le-1$ では分子分母を $e^{2\pi\ii z}$ で割る）．$z=x+\ii y$, $|x|\le\frac12$, $|y|\ge1$ について $|z^2-n^2|\ge y^2+n^2-\frac14\ge\frac12(y^2+n^2)$, $|2z|\le3|y|$ なので $|S(z)-1/z|\le\sum_n\frac{6|y|}{y^2+n^2}\le6|y|\int_0^\infty\frac{\dd t}{y^2+t^2}=3\pi$．残りのコンパクト集合 $\{|x|\le\frac12,|y|\le1\}$ 上では $D$ は連続なので有界．周期性から $D$ は $\C$ 上有界で，Liouville の定理により定数，奇関数なので $D=0$．
+
+\emph{$D$ の有界性：}帯 $|\Re z|\le\frac12$ を考える．$|\Im z|\ge1$ では $|\cot\pi z|=\bigl|\frac{e^{2\pi\ii z}+1}{e^{2\pi\ii z}-1}\bigr|\le\frac{1+e^{-2\pi}}{1-e^{-2\pi}}$（$\Im z\le-1$ では分子分母を $e^{2\pi\ii z}$ で割る）．$z=x+\ii y$, $|x|\le\frac12$, $|y|\ge1$ について $|z^2-n^2|\ge y^2+n^2-\frac14\ge\frac12(y^2+n^2)$, $|2z|\le3|y|$ なので $|S(z)-1/z|\le\sum_n\frac{6|y|}{y^2+n^2}\le6|y|\int_0^\infty\frac{\dd t}{y^2+t^2}=3\pi$．残りのコンパクト集合 $\{|x|\le\frac12,|y|\le1\}$ 上では $D$ は連続なので有界．周期性から $D$ は $\C$ 上有界で，Liouville の定理により定数，奇関数なので $D=0$．
 \end{proof}
 
 \begin{definition}[無限積]\label{def:04-infinite-product}
@@ -18,25 +22,41 @@ $D$ の有界性：帯 $|\Re z|\le\frac12$ を考える．$|\Im z|\ge1$ では $
 複素数列 $(a_n)_{n\ge1}$ に対し，部分積 $P_N\defeq\prod_{n=1}^N a_n$ が有限な極限 $P\in\C$ に収束するとき $\prod_{n=1}^\infty a_n\defeq P$ と書き，無限積は\textbf{収束する}という（関数列 $a_n(z)$ についても部分積 $P_N(z)$ の各点収束・広義一様収束により同様に定める）．なお，$a_n$ のうち零であるものが有限個で，残りの因子の部分積が $0$ でない極限に収束する場合には $\prod_{n=1}^\infty a_n=0\Leftrightarrow\exists n\ (a_n=0)$ が成り立つ．
 \end{definition}
 
+\begin{remark}[無限積が $0$ に収束する退化例]
+すべての因子が $0$ でなくても部分積が $0$ に収束することがある．例えば $a_n=1-\frac1n$（$n\ge2$）では各 $a_n\ne0$ だが $P_N=\prod_{n=2}^N\frac{n-1}{n}=\frac1N\to0$ となる．このため無限積で零点の位置を因子から読み取るには，上のように残りの部分積が非零極限をもつことの確認が不可欠である．
+\end{remark}
+
 \begin{theorem}[正弦関数の無限積表示]\label{thm:04-sine-product}
 $\displaystyle\sin\pi z=\pi z\prod_{n=1}^\infty\Bigl(1-\frac{z^2}{n^2}\Bigr)$（右辺の部分積は $\C$ 上で広義一様に収束する）．
 \end{theorem}
 \begin{proof}
-$P_N(z)=\pi z\prod_{n\le N}(1-z^2/n^2)$ とする．$|z|\le R$ で $|P_N|\le\pi R\prod(1+R^2/n^2)\le\pi R\exp(R^2\sum n^{-2})\eqdef B$，$|P_{N+1}-P_N|=|P_N||z|^2/(N+1)^2\le BR^2/(N+1)^2$ なので，$P_N$ は広義一様に整関数 $P$ に収束する．$z\notin\Z$ ならば $P(z)\ne0$：$|w|\le\frac12$ で $|1-w|\ge e^{-2|w|}$ なので，$n_0>2|z|$ について $\prod_{n>n_0}|1-z^2/n^2|\ge\exp(-2|z|^2\sum_{n>n_0}n^{-2})>0$．
+$P_N(z)=\pi z\prod_{n\le N}(1-z^2/n^2)$ とする．$|z|\le R$ で $|P_N|\le\pi R\prod(1+R^2/n^2)\le\pi R\exp(R^2\sum n^{-2})\eqdef B$，$|P_{N+1}-P_N|=|P_N||z|^2/(N+1)^2\le BR^2/(N+1)^2$ なので，$P_N$ は広義一様に整関数 $P$ に収束する．$z\notin\Z$ ならば $P(z)\ne0$：$|w|\le\frac12$ で $|1-w|\ge e^{-2|w|}$ なので，$n_0>2|z|$ について $\prod_{n>n_0}|1-z^2/n^2|\ge\exp(-2|z|^2\sum_{n>n_0}n^{-2})>0$ となる．
+
 $\C\setminus\Z$ 上で $P_N'/P_N=\frac1z+\sum_{n\le N}\frac{2z}{z^2-n^2}\to\pi\cot\pi z$（定理~\ref{thm:04-cot}）で，Weierstrass の定理により $P_N'\to P'$ なので $P'/P=\pi\cot\pi z=(\sin\pi z)'/\sin\pi z$．よって $h=P/\sin\pi z$ は連結な開集合 $\C\setminus\Z$ 上で $h'=0$，定数である．$z\to0$ で $P(z)/z\to\pi$, $\sin\pi z/z\to\pi$ なので $h=1$．
 \end{proof}
 
 \begin{theorem}[複素 Gamma 関数]\label{thm:04-gamma}
-(1) $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t$（$t^{z-1}=e^{(z-1)\log t}$）は $\Re z>0$ で絶対収束し正則で，$\Gamma(z+1)=z\Gamma(z)$．
-(2) $\Gamma$ は $\C$ 上の有理型関数に一意に拡張され，極は $0,-1,-2,\dots$ でいずれも 1 位，$\Res(\Gamma,-k)=(-1)^k/k!$．
-(3)（相補公式）$\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$（$z\notin\Z$）．特に $\Gamma$ は零点をもたず，$1/\Gamma$ は整関数である．
+\begin{enumerate}
+\item $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,\dd t$（$t^{z-1}=e^{(z-1)\log t}$）は $\Re z>0$ で絶対収束して正則であり，$\Gamma(z+1)=z\Gamma(z)$ を満たす．
+\item $\Gamma$ は $\C$ 上の有理型関数に一意に拡張され，極は $0,-1,-2,\dots$ でいずれも 1 位，$\Res(\Gamma,-k)=(-1)^k/k!$ である．
+\item（相補公式）$\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$（$z\notin\Z$）．特に $\Gamma$ は零点をもたず，$1/\Gamma$ は整関数である．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) $|t^{z-1}|=t^{\Re z-1}$．$\Gamma_n(z)=\int_{1/n}^nt^{z-1}e^{-t}\dd t$ は $z$ について連続で，閉三角形 $\Delta$ について，境界のパラメータ表示と $t$ の積分の順序を Fubini の定理（\chref{ch:03} 定理~\ref{thm:03-fubini} を実部・虚部に適用，被積分関数は連続）で交換すると $\int_{\partial\Delta}\Gamma_n=\int_{1/n}^ne^{-t}\int_{\partial\Delta}t^{z-1}\dd z\,\dd t=0$．Morera の定理により $\Gamma_n$ は整関数．$a\le\Re z\le b$（$0<a$）で $|\Gamma(z)-\Gamma_n(z)|\le\int_0^{1/n}t^{a-1}\dd t+\int_n^\infty t^{b-1}e^{-t}\dd t\to0$ なので，Weierstrass の定理により $\Gamma$ は $\Re z>0$ で正則．関数等式は実数の場合（\chref{ch:01} 命題~\ref{prop:01-gamma}）と同じ部分積分．
-(2) $\Re z>-n$ で $\Gamma_{(n)}(z)\defeq\Gamma(z+n)/(z(z+1)\cdots(z+n-1))$ と定めると，関数等式から $\Re z>0$ では $\Gamma$ と一致し，$n<m$ のとき $\Gamma_{(m)}=\Gamma_{(n)}$（$\Re z>-n$ で，一致の定理）．$-k$ の近くで $\Gamma(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k)}$ で，$(z+k)\Gamma(z)\to\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}$．
-(3) $0<x<1$ では \chref{ch:01} 定理~\ref{thm:01-bohr-mollerup} の Gauss の公式から
-$\Gamma(x)\Gamma(1-x)=\lim_n\frac{(n!)^2n}{x\prod_{k=1}^n(k+x)\prod_{k=1}^{n+1}(k-x)}=\lim_n\frac n{n+1-x}\cdot\frac1{x\prod_{k\le n}(1-x^2/k^2)}=\frac\pi{\sin\pi x}$（定理~\ref{thm:04-sine-product}）．両辺は $\C\setminus\Z$ 上正則で $(0,1)$ 上一致するので，一致の定理により $\C\setminus\Z$ 上一致する．右辺は $0$ にならないので $\Gamma(z)\ne0$．$1/\Gamma$ の極での値は $0$ と定めれば整関数．
+\begin{enumerate}
+\item $|t^{z-1}|=t^{\Re z-1}$ より $\Re z>0$ で絶対収束する．$\Gamma_n(z)=\int_{1/n}^nt^{z-1}e^{-t}\,\dd t$ は $z$ について連続で，閉三角形 $\Delta$ について境界のパラメータ表示と $t$ の積分の順序を Fubini の定理（\chref{ch:03} 定理~\ref{thm:03-fubini} を実部・虚部に適用）で交換すると $\int_{\partial\Delta}\Gamma_n=\int_{1/n}^ne^{-t}\int_{\partial\Delta}t^{z-1}\,\dd z\,\dd t=0$．Morera の定理により $\Gamma_n$ は整関数である．
+
+$0<a\le\Re z\le b$ で $|\Gamma(z)-\Gamma_n(z)|\le\int_0^{1/n}t^{a-1}\,\dd t+\int_n^\infty t^{b-1}e^{-t}\,\dd t\to0$ なので，Weierstrass の定理により $\Gamma$ は $\Re z>0$ で正則となる．関数等式は実数の場合（\chref{ch:01} 命題~\ref{prop:01-gamma}）と同じ部分積分による．
+\item $\Re z>-n$ で $\Gamma_{(n)}(z)\defeq\Gamma(z+n)/(z(z+1)\cdots(z+n-1))$ と定めると，関数等式から $\Re z>0$ では $\Gamma$ と一致し，$n<m$ のとき $\Gamma_{(m)}=\Gamma_{(n)}$（$\Re z>-n$ で，一致の定理）．$-k$ の近くで $\Gamma(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k)}$ であり，$(z+k)\Gamma(z)\to\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}$ を得る．
+\item $0<x<1$ では \chref{ch:01} 定理~\ref{thm:01-bohr-mollerup} の Gauss の公式と定理~\ref{thm:04-sine-product} から
+\[
+\Gamma(x)\Gamma(1-x)=\lim_{n\to\infty}\frac{(n!)^2n}{x\prod_{k=1}^n(k+x)\prod_{k=1}^{n+1}(k-x)}=\lim_{n\to\infty}\frac{n}{n+1-x}\cdot\frac{1}{x\prod_{k=1}^n(1-x^2/k^2)}=\frac{\pi}{\sin\pi x}.
+\]
+両辺は $\C\setminus\Z$ 上正則で $(0,1)$ 上一致するので，一致の定理により $\C\setminus\Z$ 上一致する．右辺は $0$ にならないので $\Gamma(z)\ne0$ であり，$1/\Gamma$ の極での値を $0$ と定めれば整関数となる．
+\end{enumerate}
 \end{proof}
+
+$1/\Gamma(z)$ は非正整数 $0,-1,-2,\dots$ に単純零点をもつ整関数であるが，素朴な積 $\prod_{n=1}^\infty(1+z/n)$ は調和級数 $\sum 1/n$ の発散のため収束しない．そこで各因子に収束因子 $e^{-z/n}$ を掛けて $(1+z/n)e^{-z/n}=1+O(z^2/n^2)$ とすることで絶対・広義一様収束が達成される．
 
 \begin{theorem}[$1/\Gamma$ の Weierstrass 積表示]\label{thm:04-weierstrass-gamma}
 Euler の定数を $\gamma=\lim_{n\to\infty}(\sum_{k=1}^n\frac1k-\log n)$（\chref{ch:01} 命題~\ref{prop:01-euler-gamma}）とすると，$z\in\C$ について
@@ -46,7 +66,8 @@ Euler の定数を $\gamma=\lim_{n\to\infty}(\sum_{k=1}^n\frac1k-\log n)$（\chr
 右辺の積は $\C$ 上で広義一様に収束する．
 \end{theorem}
 \begin{proof}
-$E(w)=(1+w)e^{-w}$ について，$|w|\le\frac12$ で $|E(w)-1|\le|w|^2$（$E(w)=1-\sum_{k\ge2}\frac{k-1}{k!}(-w)^k$ と係数の評価）．$|z|\le R$ で $n\ge2R$ ならば $|E(z/n)-1|\le R^2/n^2$．部分積 $Q_N=\prod_{n\le N}E(z/n)$ について $|Q_{N+1}-Q_N|=|Q_N||E(z/(N+1))-1|$ で，$|Q_N|$ は一様有界（$\prod(1+R^2/n^2)$ と有限個の因子）なので広義一様収束し，極限は整関数（定理~\ref{thm:04-morera}(2)）．
+$E(w)=(1+w)e^{-w}$ について，$|w|\le\frac12$ で $|E(w)-1|\le|w|^2$（$E(w)=1-\sum_{k\ge2}\frac{k-1}{k!}(-w)^k$ と係数の評価）．$|z|\le R$ で $n\ge2R$ ならば $|E(z/n)-1|\le R^2/n^2$．部分積 $Q_N=\prod_{n\le N}E(z/n)$ について $|Q_{N+1}-Q_N|=|Q_N||E(z/(N+1))-1|$ で，$|Q_N|$ は一様有界（$\prod(1+R^2/n^2)$ と有限個の因子）なので広義一様収束し，極限は整関数となる（定理~\ref{thm:04-morera}(2)）．
+
 $x>0$ について，Gauss の公式（\chref{ch:01} 定理~\ref{thm:01-bohr-mollerup}）$\Gamma(x)=\lim_n\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$ から
 \[
 \frac1{\Gamma(x)}=\lim_nx\prod_{k=1}^n\Bigl(1+\frac xk\Bigr)n^{-x}=\lim_nxe^{x(\sum_{k\le n}1/k-\log n)}\prod_{k=1}^n\Bigl(1+\frac xk\Bigr)e^{-x/k}

@@ -1,13 +1,20 @@
 \section{指数関数・三角関数・対数関数}\label{sec:04-3}
 
+本節では冪級数により複素指数関数・三角関数・双曲線関数を定義してその基本性質（Euler の公式，周期性，零点）を導いたのち，指数関数の逆関数としての対数の分枝および冪関数の主値を厳密に構成する．
+
 \subsection{指数関数と三角関数}
 
-\begin{definition}
+\begin{definition}[複素指数関数・三角関数・双曲線関数]\label{def:04-elementary}
 $z\in\C$ について
 \[
 \exp z\defeq\sum_{k=0}^\infty\frac{z^k}{k!},\qquad\cos z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},\qquad\sin z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}
 \]
-と定める（収束半径はいずれも $\infty$）．$\cosh z=\frac12(e^z+e^{-z})$, $\sinh z=\frac12(e^z-e^{-z})$, $\tan z=\sin z/\cos z$, $\cot z=\cos z/\sin z$, $\tanh z=\sinh z/\cosh z$, $\coth z=\cosh z/\sinh z$．$e^z=\exp z$ とも書く．
+と定める（収束半径はいずれも $\infty$；$e^z\defeq\exp z$ とも書く）．さらに双曲線関数と正接・余接類を
+\begin{gather*}
+\cosh z\defeq\frac{e^z+e^{-z}}2,\qquad\sinh z\defeq\frac{e^z-e^{-z}}2,\\[2pt]
+\tan z\defeq\frac{\sin z}{\cos z},\qquad\cot z\defeq\frac{\cos z}{\sin z},\qquad\tanh z\defeq\frac{\sinh z}{\cosh z},\qquad\coth z\defeq\frac{\cosh z}{\sinh z}
+\end{gather*}
+と定める（各々分母が $0$ でない点上で定義される）．
 \end{definition}
 
 \begin{proposition}[複素指数関数]\label{prop:04-exp}
@@ -22,7 +29,9 @@ $z\in\C$ について
 \begin{enumerate}
 \item 加法公式は \chref{ch:01} 定理~\ref{thm:01-exp} と同じく Cauchy 積（命題~\ref{prop:04-complex-seq}(4)）による．$\exp z\exp(-z)=1$．
 \item 級数を偶数次と奇数次に分ける．
-\item $w\ne0$ について $w=|w|(\cos\theta+\ii\sin\theta)$ と書き，$e^x=|w|$ となる $x\in\R$（\chref{ch:01} \S\ref{sec:01-8}）をとれば $e^{x+\ii\theta}=w$．$e^{x+\ii y}=1$ ならば $e^x=1$, $\cos y=1$, $\sin y=0$ で $x=0$, $y\in2\pi\Z$（\chref{ch:01} 定理~\ref{thm:01-trig}）．
+\item $w\ne0$ について $w=|w|(\cos\theta+\ii\sin\theta)$ と書き，$e^x=|w|$ となる $x\in\R$（\chref{ch:01} \S\ref{sec:01-8}）をとれば $e^{x+\ii\theta}=w$ となる（全射性）．
+
+また $e^{x+\ii y}=1$ ならば $|e^{x+\ii y}|=e^x=1$ より $x=0$，さらに $\cos y=1$, $\sin y=0$ より $y\in2\pi\Z$ を得る（\chref{ch:01} 定理~\ref{thm:01-trig}）．
 \item (2) の式と (1) から加法定理と $\cos^2+\sin^2=1$．$\sin z=0\Leftrightarrow e^{2\ii z}=1\Leftrightarrow z\in\pi\Z$（(3)）．$\cos$ も同様．
 \end{enumerate}
 \end{proof}
@@ -61,10 +70,16 @@ $\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ �
 \frac{L(z)-L(z_0)}{z-z_0}=\frac{w-w_0}{\exp w-\exp w_0}\to\frac1{\exp w_0}=\frac1{z_0}.
 \]
 \item 差 $L_1-L_2$ は $2\pi\ii\Z$ に値をとる連続関数なので，各値の逆像は開かつ閉であり，連結性から定数．
-\item $\operatorname{Arg}$ の連続性：$z=x+\ii y\in U$ について $\operatorname{Arg}z=2\arctan\frac y{|z|+x}$（半角の公式 $\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}$；$|z|+x>0$）であり，右辺は連続．$\exp(\operatorname{Log}z)=|z|e^{\ii\operatorname{Arg}z}=z$．級数：右辺 $S(z)$ は $D(0,1)$ 上正則で $S'(z)=\sum(-z)^{k-1}=\frac1{1+z}=(\operatorname{Log}(1+z))'$，$S(0)=0=\operatorname{Log}1$．$D(0,1)$ は連結なので一致（命題~\ref{prop:04-holo-basic}(1)）．
+\item \emph{$\operatorname{Arg}$ の連続性：}$z=x+\ii y\in U$ について $\operatorname{Arg}z=2\arctan\frac y{|z|+x}$（半角の公式 $\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}$；$z\notin(-\infty,0]$ より $|z|+x>0$）であり，右辺は $U$ 上連続で $\exp(\operatorname{Log}z)=|z|e^{\ii\operatorname{Arg}z}=z$ を満たす．
+
+\emph{冪級数展開：}右辺 $S(z)$ は $D(0,1)$ 上正則で $S'(z)=\sum_{k\ge1}(-z)^{k-1}=\frac1{1+z}=(\operatorname{Log}(1+z))'$，$S(0)=0=\operatorname{Log}1$．$D(0,1)$ は連結なので命題~\ref{prop:04-holo-basic}(1) により一致する．
 \item 分枝 $L$ があれば，$g(t)=L(\cos t+\ii\sin t)-\ii t$ は $[0,2\pi]$ 上の連続関数で，$\exp g(t)=1$ から $2\pi\ii\Z$ に値をとる（命題~\ref{prop:04-exp}(3)）．$g(t)/(2\pi\ii)$ は整数値の連続関数なので中間値の定理により定数であり，$g(0)=g(2\pi)$ から $L(1)=L(1)-2\pi\ii$ となって矛盾する．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[主枝の切れ目に沿う跳び]
+主枝 $\operatorname{Log}z$ の定義域から除かれた半直線 $(-\infty,0]$ を\textbf{分枝の切れ目}（branch cut）という．負の実数 $-r$（$r>0$）に上側（$\Im z>0$）から近づくと $\operatorname{Log}z\to\log r+\ii\pi$，下側（$\Im z<0$）から近づくと $\operatorname{Log}z\to\log r-\ii\pi$ となり，切れ目をまたいで $2\pi\ii$ の不連続な跳びが生じる．これが $\C\setminus\{0\}$ 全体に連続な分枝をとれない幾何学的理由である．
+\end{remark}
 
 \begin{definition}[冪関数]
 \index{しゅち@主値}%
@@ -72,7 +87,7 @@ $U$ 上の対数の分枝 $L$ を一つ選び，$\alpha\in\C$ について $z^\a
 \end{definition}
 
 \begin{remark}
-本書では「多価関数」を用いない．$\sqrt z$ や $\log z$ はつねに，分枝を固定した一価関数として，定義域を明示して用いる．分枝の切れ目（branch cut）は，物理的な選択（例えば散乱振幅の物理的なシート）を反映する\emph{定義の一部}である．$\operatorname{Log}(zw)=\operatorname{Log}z+\operatorname{Log}w$ は一般には成り立たない（$z=w=e^{3\pi\ii/4}$）．
+本書では「多価関数」を用いない．$\sqrt z$ や $\log z$ はつねに，分枝を固定した一価関数として，定義域を明示して用いる．分枝の切れ目（branch cut）は，物理的な選択（例えば散乱振幅の物理的なシート）を反映する\emph{定義の一部}である．対数・冪の指数法則は一般には成り立たない．実際 $z=w=e^{3\pi\ii/4}$ とすると，$zw=e^{3\pi\ii/2}=e^{-\pi\ii/2}$ より $\operatorname{Log}(zw)=-\frac{\pi\ii}2$ であるのに対し $\operatorname{Log}z+\operatorname{Log}w=\frac{3\pi\ii}2$ となり $2\pi\ii$ だけ異なる．同様に主値の平方根でも $\sqrt{zw}=e^{-\pi\ii/4}$ である一方，$\sqrt{z}\sqrt{w}=e^{3\pi\ii/8}\cdot e^{3\pi\ii/8}=e^{3\pi\ii/4}=-\sqrt{zw}$ となる．
 \end{remark}
 
 \begin{proposition}[二項級数]\label{prop:04-binomial}

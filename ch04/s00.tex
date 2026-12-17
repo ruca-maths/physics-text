@@ -1,4 +1,5 @@
 \section*{導入と動機付け}
+\addcontentsline{toc}{section}{導入と動機付け}
 
 物理では，実変数の積分を複素平面の周回積分に変えて計算する（留数計算），応答関数の解析性から分散関係を導く，Green 関数に「$x\pm\ii0$」の処方を与える，Minkowski 時空の相関関数を虚時間（Euclid 時空）へ解析接続する，二次元の静電場や完全流体の流れを等角写像で解く，といった操作が日常的に行われる．これらの背後にあるのは，複素微分可能な関数（正則関数）が極めて強い剛性をもつという事実である：
 \[
@@ -6,7 +7,19 @@ f\text{ が正則}\ \Longrightarrow\ f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}
 \]
 すなわち正則関数は解析的であり（定理~\ref{thm:04-analytic}），その値は一部分の値から一意に定まる（一致の定理，定理~\ref{thm:04-identity}）．
 
-本章では 1 変数の複素関数論を，Cauchy の定理（ホモトピー形）を中心に完全な証明付きで構成する．内容は日本の標準的な教科書における「複素関数論」「関数論」の全範囲（正則関数，Cauchy の積分定理と積分公式，Laurent 展開と留数，偏角原理，調和関数，解析接続，等角写像と Riemann の写像定理，無限積と Gamma 関数）に相当する．主な典拠は \cite{M53}（Lebl），計算例は \cite{M54}（Beck ほか），日本語の用語は \cite{M55} による．
+本章では 1 変数の複素関数論を，Cauchy の定理（ホモトピー形）を中心に完全な証明付きで構成する．内容は日本の標準的な教科書における「複素関数論」「関数論」の全範囲（正則関数，Cauchy の積分定理と積分公式，Laurent 展開と留数，偏角原理，調和関数，解析接続，等角写像と Riemann の写像定理，無限積と Gamma 関数）に，さらに物理で頻出する積分の漸近評価（Laplace の方法・停留位相法・鞍点法，\S\ref{sec:04-asymptotics}）を加えた構成である．主な典拠は \cite{M53}（Lebl），計算例は \cite{M54}（Beck ほか），日本語の用語は \cite{M55} による．
 
-\paragraph{位相についての約束.}
-$\C=\R^2$ の開集合・閉集合・コンパクト性・弧状連結性は \chref{ch:03} \S\ref{sec:03-1} のとおりとする．開円板を $D(a,r)=\{z\st|z-a|<r\}$，閉円板を $\bar D(a,r)=\{z\st|z-a|\le r\}$，単位円板を $\mathbb D=D(0,1)$ と書く．点 $a\in\C$ と空でない集合 $A\subset\C$ の距離を $\operatorname{dist}(a,A)\defeq d(a,A)=\inf_{w\in A}|a-w|$（\chref{ch:03} 命題~\ref{prop:03-distance}；$A=\emptyset$ のときは $\operatorname{dist}(a,\emptyset)\defeq+\infty$）と書く．集合 $S\subset\C$ について，点 $a\in\C$ の任意の開円板 $D(a,r)$ が $a$ 以外の $S$ の点を含むとき $a$ を $S$ の\textbf{集積点}\index{しゅうせきてん@集積点}といい，$S$ の点で集積点でないものを\textbf{孤立点}\index{こりつてん@孤立点}という．$S$ が $\C$ で\textbf{稠密}\index{ちゅうみつ@稠密}であるとは，$\bar S=\C$（すなわち任意の $w\in\C$ と $\varepsilon>0$ に対し $|s-w|<\varepsilon$ となる $s\in S$ が存在すること）をいう（一般の位相空間での定義は後の \chref{ch:05} 定義~\ref{def:05-closure} 参照）．開集合 $U$ が\textbf{連結}\index{れんけつ@連結}であるとは，互いに交わらない空でない二つの開集合の和に書けないことをいう．開集合については連結性と弧状連結性は同値である（命題~\ref{prop:04-connected}）．空でない連結な開集合を\textbf{領域}という．また区間 $I\subset\R$（特に $[0,1]$）の連結性については，$A\subset I$ が $I$ 内で相対的に開（$\forall t\in A\ \exists\delta>0\ (t-\delta,t+\delta)\cap I\subset A$）かつ閉（$I\setminus A$ が $I$ 内で相対的に開）で $A\ne\emptyset$ ならば $A=I$ が成り立つ（実際 $I\setminus A\ne\emptyset$ として $a\in A$, $b\in I\setminus A$ をとり，$a<b$ なら $t_0=\sup([a,b]\cap A)$，$b<a$ なら $t_0=\inf([b,a]\cap A)$ とおくと，$t_0\in A$ かつ $t_0\in\overline{I\setminus A}$ となり開性・閉性に反する；一般の連結性の定義は後の \chref{ch:05} 定義~\ref{def:05-connected} 参照）．一般の位相空間での定義は後の \chref{ch:05} で与える．
+\paragraph{読書ガイド．}
+\begin{itemize}
+\item \textbf{基礎の核（\S\ref{sec:04-1}--\S\ref{sec:04-7}）}：複素数と初等関数から Cauchy の積分定理・積分公式，Laurent 展開，留数定理による実積分・級数計算までを一貫して構成する．物理の多くの応用ではまずここが直接の道具となる．
+\item \textbf{構造論と幾何的応用（\S\ref{sec:04-8}--\S\ref{sec:04-11}）}：偏角原理・Rouché の定理・開写像定理，二次元調和関数と Dirichlet 問題，解析接続・Riemann の写像定理，無限積と複素 Gamma 関数を扱う．
+\item \textbf{漸近解析への発展（\S\ref{sec:04-asymptotics}）}：\chref{ch:01}・\chref{ch:03} の実解析と本章の複素積分を統合し，大パラメータ積分の漸近評価を厳密に証明する（多次元停留位相法の証明では Morse の補題を引用する）．初読時は \S\ref{sec:04-7} までの習得後に必要に応じて参照してよい．
+\end{itemize}
+
+\paragraph{位相についての約束．}
+$\C=\R^2$ の開集合・閉集合・コンパクト性・弧状連結性は \chref{ch:03} \S\ref{sec:03-1} のとおりとし，本章で頻用する記号と用語を以下にまとめる（一般の位相空間での定義は後の \chref{ch:05} で与える）．
+\begin{itemize}
+\item \textbf{円板と距離}：開円板を $D(a,r)=\{z\st|z-a|<r\}$，閉円板を $\bar D(a,r)=\{z\st|z-a|\le r\}$，単位円板を $\mathbb D=D(0,1)$ と書く．点 $a\in\C$ と空でない集合 $A\subset\C$ の距離を $\operatorname{dist}(a,A)\defeq d(a,A)=\inf_{w\in A}|a-w|$（\chref{ch:03} 命題~\ref{prop:03-distance}；$A=\emptyset$ のときは $\operatorname{dist}(a,\emptyset)\defeq+\infty$）とする．
+\item \textbf{集積点・孤立点・稠密性}：集合 $S\subset\C$ について，点 $a\in\C$ の任意の開円板 $D(a,r)$ が $a$ 以外の $S$ の点を含むとき $a$ を $S$ の\textbf{集積点}\index{しゅうせきてん@集積点}といい，$S$ の点で集積点でないものを\textbf{孤立点}\index{こりつてん@孤立点}という．$S$ が $\C$ で\textbf{稠密}\index{ちゅうみつ@稠密}であるとは，$\bar S=\C$（すなわち任意の $w\in\C$ と $\varepsilon>0$ に対し $|s-w|<\varepsilon$ となる $s\in S$ が存在すること）をいう（後の \chref{ch:05} 定義~\ref{def:05-closure} 参照）．
+\item \textbf{連結性と領域}：開集合 $U$ が\textbf{連結}\index{れんけつ@連結}であるとは，互いに交わらない空でない二つの開集合の和に書けないことをいう．開集合については連結性と弧状連結性は同値である（命題~\ref{prop:04-connected}）．空でない連結な開集合を\textbf{領域}という．また区間 $I\subset\R$（特に $[0,1]$）の連結性については，$A\subset I$ が $I$ 内で相対的に開（$\forall t\in A\ \exists\delta>0\ (t-\delta,t+\delta)\cap I\subset A$）かつ閉（$I\setminus A$ が $I$ 内で相対的に開）で $A\ne\emptyset$ ならば $A=I$ が成り立つ（実際 $I\setminus A\ne\emptyset$ として $a\in A$, $b\in I\setminus A$ をとり，$a<b$ なら $t_0=\sup([a,b]\cap A)$，$b<a$ なら $t_0=\inf([b,a]\cap A)$ とおくと，$t_0\in A$ かつ $t_0\in\overline{I\setminus A}$ となり開性・閉性に反する；後の \chref{ch:05} 定義~\ref{def:05-connected} 参照）．
+\end{itemize}
