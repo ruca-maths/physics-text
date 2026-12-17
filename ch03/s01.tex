@@ -1,5 +1,7 @@
 \section{\texorpdfstring{$\R^n$}{Rn} のノルムと位相}\label{sec:03-1}
 
+本節では，多変数解析の舞台となる $\R^n$ の位相構造（ノルムの同値性，開集合・閉集合，極限と連続性，コンパクト性，連結性）を整備する．一般の距離空間・位相空間への抽象化は \chref{ch:05} で行う．
+
 \subsection{ノルムと距離}
 
 \begin{definition}[ノルム]\label{def:03-norm}
@@ -27,9 +29,11 @@ $\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$�
 \end{theorem}
 \begin{proof}
 基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
-\emph{上からの評価.} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
-\emph{連続性.} $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．
-\emph{下からの評価.} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}\to x$ を得る．$\norm\cdot_\infty$ の連続性から $\norm x_\infty=1$，$N$ の連続性から $N(x)=m$．$x\ne0$ なので $c\defeq m>0$ で，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+\emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
+
+\emph{連続性．} $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．
+
+\emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}\to x$ を得る．$\norm\cdot_\infty$ の連続性から $\norm x_\infty=1$，$N$ の連続性から $N(x)=m$．$x\ne0$ なので $c\defeq m>0$ で，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
 \end{proof}
 
 したがって $\R^n$ の開集合・収束・連続性・有界性などは，どのノルムを用いても同じである．以下では主に Euclid ノルム $\norm\cdot$ を用いる．
@@ -51,7 +55,7 @@ $A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A
 \item 開球 $B(x,r)$ は開集合，閉球 $\bar B(x,r)$ は閉集合．
 \item 開集合の任意個の和集合と有限個の共通部分は開集合．閉集合の任意個の共通部分と有限個の和集合は閉集合．
 \item $A^\circ$ は $A$ に含まれる最大の開集合，$\bar A$ は $A$ を含む最小の閉集合．
-\item（閉集合の点列による特徴付け）$A$ が閉集合 $\Leftrightarrow$ $A$ の点列 $x_k$ が $x\in\R^n$ に収束するならば $x\in A$．また $x\in\bar A\Leftrightarrow A$ の点列で $x$ に収束するものがある．
+\item（閉集合の点列による特徴づけ）$A$ が閉集合 $\Leftrightarrow$ $A$ の点列 $x_k$ が $x\in\R^n$ に収束するならば $x\in A$．また $x\in\bar A\Leftrightarrow A$ の点列で $x$ に収束するものがある．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -63,6 +67,13 @@ $A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A
 \end{enumerate}
 \end{proof}
 
+\begin{example}[無限操作の反例と内部・閉包・境界]\label{ex:03-open-counter}
+\begin{enumerate}
+\item 命題~\ref{prop:03-open-basic}(2) で「有限個」の条件は外せない：$\R$ において開区間の可算共通部分 $\bigcap_{k=1}^\infty(-1/k,1/k)=\{0\}$ は開集合ではなく，閉区間の可算和集合 $\bigcup_{k=1}^\infty[1/k,1]=(0,1]$ は閉集合ではない．
+\item $\R^2$ の部分集合 $A=[0,1)\times(0,1]$ について，内部は $A^\circ=(0,1)\times(0,1)$，閉包は $\bar A=[0,1]\times[0,1]$，境界 $\partial A=\bar A\setminus A^\circ$ は正方形 $[0,1]^2$ の 4 辺である．
+\end{enumerate}
+\end{example}
+
 \begin{definition}[点列の収束と連続写像]\label{def:03-continuity}
 \index{しゅうそくする@収束する}\index{れんぞく@連続}%
 $\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$ であること（各座標の収束と同値）をいう．$A\subset\R^n$ 上の写像 $f\colon A\to\R^m$ が $a\in A$ で\textbf{連続}であるとは
@@ -73,7 +84,7 @@ $\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$
 \end{definition}
 
 \begin{definition}[多変数関数の極限]\label{def:03-limit}
-$A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対し $(B(a,\delta)\setminus\{a\})\cap A\ne\emptyset$ となる点；\S\ref{sec:03-1} の定義~\ref{def:03-open} による近傍に同じ）において，$f\colon A\to\R^m$ が $x\to a$ で $L\in\R^m$ に収束する（$\lim_{x\to a}f(x)=L$）とは，
+$A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対し $(B(a,\delta)\setminus\{a\})\cap A\ne\emptyset$ となる点）において，$f\colon A\to\R^m$ が $x\to a$ で $L\in\R^m$ に収束する（$\lim_{x\to a}f(x)=L$）とは，
 \[
 \forall\varepsilon>0\ \exists\delta>0\ \forall x\in A\quad\bigl(0<\norm{x-a}<\delta\Rightarrow\norm{f(x)-L}<\varepsilon\bigr)
 \]
@@ -119,6 +130,10 @@ $K\subset\R^n$ について次は同値である．
 \end{itemize}
 \end{proof}
 
+\begin{remark}[コンパクト性の意義]
+$\R^n$ では有界閉集合とコンパクト集合が一致するが，「任意の開被覆から有限部分被覆がとれる」という定義は，局所的な評価を有限個の開集合上で張り合わせて大域的な結論（最大値の存在，一様連続性，Lebesgue 数の存在，1 の分割の構成など）へ持ち上げる強力な道具になる．なお無限次元空間では「有界閉」でもコンパクトとは限らない（後の \chref{ch:05} 例~\ref{ex:01-inf-dim-ball}）．
+\end{remark}
+
 \begin{corollary}[Cantor の共通部分定理（$\R^n$ 版）]\label{cor:03-cantor-intersection}
 \index{Cantorのきょうつうぶぶんていり@Cantor の共通部分定理}%
 $\R^n$ の空でないコンパクト集合の減少列 $K_1\supset K_2\supset K_3\supset\cdots$ に対して $\bigcap_{m=1}^\infty K_m\ne\emptyset$ が成り立つ．
@@ -140,6 +155,8 @@ $K\subset\R^n$ をコンパクト，$f\colon K\to\R^m$ を連続とする．
 \item 否定すると $\varepsilon>0$ と $\norm{x_k-y_k}<1/k$，$\norm{f(x_k)-f(y_k)}\ge\varepsilon$ となる点列がある．部分列で $x_{k_l}\to x$ とすると $y_{k_l}\to x$ で，連続性から $f(x_{k_l})-f(y_{k_l})\to0$ となり矛盾．
 \end{enumerate}
 \end{proof}
+
+コンパクト集合 $K$ の開被覆が与えられたとき，十分小さな部分集合は必ずどれか一つの開集合に丸ごと収まる．この閾値を保証するのが次の補題であり，\S\ref{sec:03-6} の Lebesgue の可積分判定（定理~\ref{thm:03-lebesgue-criterion}）で要となる．
 
 \begin{lemma}[Lebesgue 数]\label{lem:03-lebesgue-number}
 コンパクト集合 $K\subset\R^n$ の開被覆 $\{U_\alpha\}$ に対し，
@@ -170,9 +187,14 @@ $A\subset\R^n$ が\textbf{弧状連結}であるとは，任意の $x,y\in A$ �
 $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間である．また $U$ が領域ならば，$U$ の任意の 2 点は，座標軸に平行な線分をつないだ折れ線で $U$ 内で結べる．
 \end{proposition}
 \begin{proof}
-前半：$f(x)<c<f(y)$ について $f\circ\gamma$ に 1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）．
-後半：$x\in U$ を固定し，$x$ と折れ線で結べる点の集合を $W$ とする．$W$ は開（球 $B(y,r)\subset U$ の点は $y$ と座標軸に平行な高々 $n$ 本の線分で結べる）．$U\setminus W$ も同じ理由で開．$x$ から $y\in U$ への道 $\gamma$ について $\{t\st\gamma(t)\in W\}$ は $[0,1]$ の開かつ閉な（相対位相で）部分集合で $0$ を含むので，$\sup$ の議論（\chref{ch:01} の連続性）で $[0,1]$ 全体．よって $W=U$．
+前半：$f(x)<c<f(y)$ について $f\circ\gamma$ に 1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）を適用する．
+
+後半：$x\in U$ を固定し，$x$ と折れ線で結べる点の集合を $W$ とする．$W$ は開集合である（球 $B(z,r)\subset U$ の点は $z$ と座標軸に平行な高々 $n$ 本の線分で結べる）．$U\setminus W$ も同じ理由で開集合である．$x$ から $y\in U$ への道 $\gamma\colon[0,1]\to U$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in W\}$ とおくと $0\in S$ なので $t_*\defeq\sup S\in[0,1]$ が定まる．もし $\gamma(t_*)\in U\setminus W$ ならば，$U\setminus W$ の開性と $\gamma$ の連続性により $t_*$ の近傍で $\gamma(t)\in U\setminus W$（すなわち $t\notin S$）となり $t_*=\sup S$ に矛盾する．よって $\gamma(t_*)\in W$ であるが，$t_*<1$ ならば $W$ の開性と $\gamma$ の連続性より $t_*$ より少し大きい $t$ も $S$ に属して矛盾する．したがって $t_*=1$，すなわち $y=\gamma(1)\in W$ であり $W=U$ を得る．
 \end{proof}
+
+\begin{remark}[凸・星形・弧状連結の包含関係]\label{rem:03-convex-star-path}
+定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため）．
+\end{remark}
 
 \begin{definition}[連結性]\label{def:03-connected-def}
 \index{れんけつ@連結}%
@@ -187,7 +209,9 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $A$ が弧状連結であり，開集合 $U,V$ が $U\cap A\ne\emptyset$, $V\cap A\ne\emptyset$, $U\cap V\cap A=\emptyset$, $A\subset U\cup V$ を満たすと仮定する．$x\in U\cap A$，$y\in V\cap A$ を結ぶ道 $\gamma\colon[0,1]\to A$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in U\}$ の上限 $t_*\defeq\sup S\in[0,1]$ を考える．$\gamma(t_*)\in A\subset U\cup V$ であるが，$\gamma(t_*)\in U$ なら連続性より $t_*$ の近傍で $\gamma(t)\in U$ となるため $t_*=1$ かつ $y=\gamma(1)\in U\cap V\cap A=\emptyset$ となり矛盾する．また $\gamma(t_*)\in V$ なら $t_*$ の近傍で $\gamma(t)\in V\cap A$（したがって $\gamma(t)\notin U$）となり，$t_*=\sup S$ に矛盾する．よって $A$ は連結である．閉包について，開集合 $U,V$ が $\bar A$ を分離すれば $U\cap\bar A\ne\emptyset\Rightarrow U\cap A\ne\emptyset$，$V\cap\bar A\ne\emptyset\Rightarrow V\cap A\ne\emptyset$ より $A$ も分離されるため，$\bar A$ は連結である．
+\item $A$ が弧状連結であり，開集合 $U,V$ が $U\cap A\ne\emptyset$, $V\cap A\ne\emptyset$, $U\cap V\cap A=\emptyset$, $A\subset U\cup V$ を満たすと仮定する．$x\in U\cap A$，$y\in V\cap A$ を結ぶ道 $\gamma\colon[0,1]\to A$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in U\}$ の上限 $t_*\defeq\sup S\in[0,1]$ を考える．$\gamma(t_*)\in A\subset U\cup V$ であるが，$\gamma(t_*)\in U$ なら連続性より $t_*$ の近傍で $\gamma(t)\in U$ となるため $t_*=1$ かつ $y=\gamma(1)\in U\cap V\cap A=\emptyset$ となり矛盾する．また $\gamma(t_*)\in V$ なら $t_*$ の近傍で $\gamma(t)\in V\cap A$（したがって $\gamma(t)\notin U$）となり，$t_*=\sup S$ に矛盾する．よって $A$ は連結である．
+
+閉包について，開集合 $U,V$ が $\bar A$ を分離すれば $U\cap\bar A\ne\emptyset\Rightarrow U\cap A\ne\emptyset$，$V\cap\bar A\ne\emptyset\Rightarrow V\cap A\ne\emptyset$ より $A$ も分離されるため，$\bar A$ は連結である．
 \item 折れ線連結 $\Rightarrow$ 弧状連結 $\Rightarrow$ 連結は自明および (1) から．逆に $U$ を連結な開集合とし，空なら自明ゆえ $x\in U$ を固定して命題~\ref{prop:03-connected} と同様に折れ線で結べる集合 $W\subset U$ と補集合 $V\defeq U\setminus W$ をとると，$W$ と $V$ はともに開集合で $U=W\cup V$, $W\cap V=\emptyset$, $x\in W$ である．連結性から $V=\emptyset$ すなわち $W=U$ を得る．
 \end{enumerate}
 \end{proof}
@@ -214,5 +238,5 @@ $M_n(\R)$ 上の作用素ノルムと $\norm A_{\mathrm{HS}}=(\sum a_{ij}^2)^{1/
 コンパクト集合の有限和と，コンパクト集合と閉集合の共通部分はコンパクトであることを示せ．また連続写像 $f\colon\R^n\to\R^m$ について，コンパクト集合の逆像はコンパクトとは限らないことを例で示せ．
 \end{exercise}
 \begin{solution}
-有界閉集合の特徴付けから．$f=0$ のとき $f^{-1}(\{0\})=\R^n$．
+有界閉集合の特徴づけから．$f=0$ のとき $f^{-1}(\{0\})=\R^n$．
 \end{solution}

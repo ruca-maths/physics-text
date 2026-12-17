@@ -1,5 +1,7 @@
 \section{\texorpdfstring{$\R^n$}{Rn} の Riemann 積分と Fubini の定理}\label{sec:03-6}
 
+本節では $\R^n$ の閉矩形上の Riemann 積分を Darboux 和により定義し，測度零集合と Lebesgue の可積分判定条件，Jordan 可測集合上の積分・広義積分，および累次積分への帰着を与える Fubini の定理を証明する．
+
 \subsection{矩形上の Riemann 積分}
 
 \begin{definition}[矩形と分割]
@@ -36,9 +38,11 @@ L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) 一つの小矩形を分けると，それぞれの $\inf$ は元の $\inf$ 以上である（体積は加法的，補題~\ref{lem:03-volume-additive}）．$P_1,P_2$ の共通細分 $P'$ について $L(P_1)\le L(P')\le U(P')\le U(P_2)$．
-(2)(3) \chref{ch:01} 命題~\ref{prop:01-riemann-crit}, \ref{prop:01-integral-props} と同じ証明（小区間を小矩形に置き換える）．
-(4) $f$ は一様連続（命題~\ref{prop:03-compact-cont}）なので，$\varepsilon>0$ について $\mathrm{mesh}(P)<\delta$ ならば各 $Q$ で $M_Q-m_Q<\varepsilon$，$U-L<\varepsilon|R|$．
+\begin{enumerate}
+\item 一つの小矩形を分けると，それぞれの $\inf$ は元の $\inf$ 以上である（体積は加法的，補題~\ref{lem:03-volume-additive}）．$P_1,P_2$ の共通細分 $P'$ について $L(P_1)\le L(P')\le U(P')\le U(P_2)$．
+\item[(2),(3)] \chref{ch:01} 命題~\ref{prop:01-riemann-crit}，\ref{prop:01-integral-props} と同じ証明（小区間を小矩形に置き換える）．
+\item[(4)] $f$ は一様連続（命題~\ref{prop:03-compact-cont}）なので，$\varepsilon>0$ について $\mathrm{mesh}(P)<\delta$ ならば各 $Q$ で $M_Q-m_Q<\varepsilon$，$U-L<\varepsilon|R|$．
+\end{enumerate}
 \end{proof}
 
 \begin{proposition}[Riemann 和]\label{prop:03-riemann-sum}
@@ -58,6 +62,10 @@ $S\subset\R^n$ が\textbf{測度零}であるとは
 \]
 が成り立つことをいう．（閉矩形で定義しても同じ：閉矩形を体積が少し大きい開矩形で覆う．）
 \end{definition}
+
+\begin{remark}[可算被覆と有限被覆の違い]
+ここで有限個ではなく\emph{可算個}の開矩形を許す点が重要である．たとえば $[0,1]\cap\Q$ は可算集合なので可算被覆で総長を任意に小さくできる（測度零）が，有限個の閉区間で覆うと閉包 $[0,1]$ ごと覆うことになり総長は必ず $1$ 以上となる（命題~\ref{prop:03-null-examples}(4) と例~\ref{ex:03-non-jordan} を比較せよ）．
+\end{remark}
 
 \begin{proposition}[測度零集合の例]\label{prop:03-null-examples}
 \begin{enumerate}
@@ -86,6 +94,8 @@ o(f,x)\defeq\lim_{\delta\to0}\Bigl(\sup_{B(x,\delta)\cap R}f-\inf_{B(x,\delta)\c
 \]
 と定める（$\delta$ について単調なので極限が存在する）．$f$ が $x$ で連続 $\Leftrightarrow$ $o(f,x)=0$．
 \end{definition}
+
+たとえば $[-1,1]$ 上の階段関数 $\1_{[0,1]}$ は $x=0$ で $o(f,0)=1$，それ以外の点で $o(f,x)=0$ であり，Dirichlet 関数 $\1_{\Q\cap[0,1]}$ はすべての $x\in[0,1]$ で $o(f,x)=1$ となる．
 
 \begin{theorem}[Lebesgue の可積分判定]\label{thm:03-lebesgue-criterion}
 閉矩形 $R$ 上の有界関数 $f$ について
@@ -123,7 +133,9 @@ U(P,f)-L(P,f)\le2B\varepsilon+\tfrac1k|R|<(2B+|R|)\varepsilon .
 \begin{enumerate}
 \item $\partial(E_1\cup E_2),\partial(E_1\cap E_2),\partial(E_1\setminus E_2)\subset\partial E_1\cup\partial E_2$．
 \item $f\1_E$ の不連続点は $\partial E$ に含まれる．
-\item 前半：$\int\1_E=0$ ならば任意の $\varepsilon$ について $U(P,\1_E)<\varepsilon$ となる $P$ があり，$\bar E$ は $E$ と交わる小矩形の和に含まれる．逆も同様．後半：$f\1_{E_i}=(f\1_{E_1\cup E_2})\1_{E_i}$ の不連続点は $f\1_{E_1\cup E_2}$ の不連続点と $\partial E_i$ の和に含まれるので，$f$ は $E_i$ 上積分可能．$\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ と，体積 $0$ の集合上の有界関数の積分が $0$ であることから結論．
+\item \emph{前半．} $\int\1_E=0$ ならば任意の $\varepsilon$ について $U(P,\1_E)<\varepsilon$ となる $P$ があり，$\bar E$ は $E$ と交わる小矩形の和に含まれる．逆も同様．
+
+\emph{後半．} $f\1_{E_i}=(f\1_{E_1\cup E_2})\1_{E_i}$ の不連続点は $f\1_{E_1\cup E_2}$ の不連続点と $\partial E_i$ の和に含まれるので，$f$ は $E_i$ 上積分可能．$\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ と，体積 $0$ の集合上の有界関数の積分が $0$ であることから結論．
 \item 境界は二つのグラフ（命題~\ref{prop:03-null-examples}(3)）と $\partial K\times[\min\phi_1,\max\phi_2]$ に含まれ，後者も測度零（$\partial K$ を総体積 $<\varepsilon$ で覆い高さを掛ける）．
 \end{enumerate}
 \end{proof}
@@ -143,7 +155,9 @@ $E\defeq[0,1]^n\cap\Q^n$ は可算集合であるから測度零である（命�
 \begin{proof}
 \begin{enumerate}
 \item $(K_m)$ と $(L_j)$ を $U$ の二つの近似増大列とする．$m$ を固定すると $K_m$ はコンパクトゆえある $j_0$ ですべての $j\ge j_0$ に対し $K_m\subset L_j$ となり，$f\ge0$ より $f\1_{K_m}\le f\1_{L_j}$ ゆえ $\int_{K_m}f\le\int_{L_j}f$．$j\to\infty$ 次いで $m\to\infty$ とすれば $\lim_m\int_{K_m}f\le\lim_j\int_{L_j}f$ であり，対称性から等号が成り立つ．
-\item $0\le f^\pm\le|f|$ より $\int_U|f|<\infty$ ならば $\int_U f^\pm<\infty$ であり，$\int_{K_m}f=\int_{K_m}f^+-\int_{K_m}f^-\to\int_U f^+-\int_U f^-$ は $(K_m)$ によらない．線形性・単調性は各 $K_m$ での性質から極限により従う．最後に $\Phi\colon U\to V$ が $C^1$ 微分同相ならば，定理~\ref{thm:03-cov-jordan} より $(\Phi(K_m))$ はコンパクト Jordan 可測集合からなる $V$ の近似増大列となり，極限をとって変数変換公式を得る．
+\item $0\le f^\pm\le|f|$ より $\int_U|f|<\infty$ ならば $\int_U f^\pm<\infty$ であり，$\int_{K_m}f=\int_{K_m}f^+-\int_{K_m}f^-\to\int_U f^+-\int_U f^-$ は $(K_m)$ によらない．線形性・単調性は各 $K_m$ での性質から極限により従う．
+
+最後に $\Phi\colon U\to V$ が $C^1$ 微分同相ならば，定理~\ref{thm:03-cov-jordan} より $(\Phi(K_m))$ はコンパクト Jordan 可測集合からなる $V$ の近似増大列となり，極限をとって変数変換公式を得る．
 \end{enumerate}
 \end{proof}
 
@@ -159,6 +173,8 @@ $\int_E g=0$ ならば $\bigl|\int_E fg\bigr|\le\norm f_\infty\int_E g=0$ より
 \end{proof}
 
 \subsection{Fubini の定理}
+
+$A\times B$ 上で $f$ が Riemann 可積分であっても，特定の $x\in A$ に対する切り口 $y\mapsto f(x,y)$ が $B$ 上で可積分になるとは限らない．そのため一般の Riemann 可積分関数については，内側の積分として下積分 $g(x)$ と上積分 $h(x)$ を用いて定式化する．
 
 \begin{theorem}[Fubini（Riemann 積分版）]\label{thm:03-fubini}
 $A\subset\R^n$, $B\subset\R^m$ を閉矩形，$f$ を $A\times B$ 上 Riemann 可積分とする．
