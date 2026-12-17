@@ -1,5 +1,7 @@
 \section{距離化定理と 1 の分割}\label{sec:05-metrization}
 
+一般の位相空間がいつ距離空間になるか（距離化可能か）を位相的性質だけで判定する基本定理が Urysohn の距離化定理である．これにより，たとえば第二可算な局所コンパクト Hausdorff 空間（後の多様体論の舞台）には必ず距離が入ることが直ちに保証される．
+
 \begin{lemma}\label{lem:05-regular-normal}
 第二可算な正則空間は正規である．
 \end{lemma}
@@ -12,9 +14,11 @@ $U_n'=U_n\setminus\bigcup_{k\le n}\bar V_k$, $V_n'=V_n\setminus\bigcup_{k\le n}\
 第二可算な T3 空間は距離化可能である．すなわち，その位相を導く距離が存在する．
 \end{theorem}
 \begin{proof}
+距離を直接定義する代わりに，可算個の連続関数 $f_k\colon X\to[0,1]$ を座標とする写像 $F(x)=(f_1(x),f_2(x),\dots)$ によって，$X$ を距離空間である無限次元立方体（\textbf{Hilbert 立方体}）$[0,1]^{\N_{\ge1}}$ の部分空間へ同相に埋め込み，その距離を引き戻す．
+
 $\{B_n\}$ を可算開基とする．$\bar B_n\subset B_m$ を満たす組 $(n,m)$ ごとに，Urysohn の補題（定理~\ref{thm:05-urysohn}，補題~\ref{lem:05-regular-normal} により $X$ は正規）で連続関数 $f_{nm}\colon X\to[0,1]$ を $\bar B_n$ 上 $1$，$X\setminus B_m$ 上 $0$ となるようにとる．これらを $f_1,f_2,\dots$ と並べる．
 \emph{点と閉集合の分離.} $x\in U$（開）について，$x\in B_m\subset U$ となる $m$ をとる．正則性から $x\in W$, $\bar W\subset B_m$ となる開集合 $W$ があり，$x\in B_n\subset W$ となる $n$ をとれば $\bar B_n\subset B_m$．よって $f_k(x)=1$ かつ $U$ の外で $f_k=0$ となる $k$ がある．
-\emph{埋め込み.} 関数 $f_{nm}$ に番号を付け直して $f_1,f_2,\dots$（$k\ge1$）とする（条件を満たす組 $(n,m)$ が有限個のときは，後ろに定数関数 $0$ を補って無限列にする）．$F(x)=(f_k(x))_{k\ge1}\in[0,1]^{\N_{\ge1}}$ とし，$[0,1]^{\N_{\ge1}}$ 上の距離 $\rho(s,t)=\sum_{k\ge1}2^{-k}|s_k-t_k|$ を考える（$\sum_{k=1}^N2^{-k}<1$, $\sum_{k>N}2^{-k}=2^{-N}$）．$\rho$ の位相は積位相に一致する：$\rho$ の球 $B_\rho(s,\varepsilon)$ は $2^{-N}<\varepsilon/2$ について $\{t\mid|t_k-s_k|<\varepsilon/2,\ k\le N\}$ を含み，逆に $\{|t_k-s_k|<\delta\}$ は $B_\rho(s,2^{-k}\delta)$ を含む．したがって $F$ は各成分が連続なので連続（命題~\ref{prop:05-universal}）．T1 性と分離の性質から $F$ は単射．$U$ が開，$x\in U$ のとき，上の $k$ について $F(X)\cap\{t\mid t_k>0\}$ は $F(x)$ を含み $F(U)$ に含まれる $F(X)$ の開集合なので，$F$ は像への開写像である．よって $F$ は像への同相写像で，$d(x,y)=\rho(F(x),F(y))$ が $X$ の位相を導く．
+\emph{埋め込み.} 関数 $f_{nm}$ に番号を付け直して $f_1,f_2,\dots$（$k\ge1$）とする（条件を満たす組 $(n,m)$ が有限個のときは，後ろに定数関数 $0$ を補って無限列にする）．$F(x)=(f_k(x))_{k\ge1}\in[0,1]^{\N_{\ge1}}$ とし，$[0,1]^{\N_{\ge1}}$ 上の距離 $\rho(s,t)=\sum_{k\ge1}2^{-k}|s_k-t_k|$ を考える（$\sum_{k=1}^N2^{-k}<1$, $\sum_{k>N}2^{-k}=2^{-N}$）．$\rho$ の位相は積位相に一致する：$\rho$ の球 $B_\rho(s,\varepsilon)$ は $2^{-N}<\varepsilon/2$ について $\{t\mid|t_k-s_k|<\varepsilon/2,\ k\le N\}$ を含み，逆に $\{|t_k-s_k|<\delta\}$ は $B_\rho(s,2^{-k}\delta)$ を含む．したがって $F$ は各成分が連続なので連続（命題~\ref{prop:05-universal}）．T1 性より相異なる 2 点 $x\ne y$ に対し $U\defeq X\setminus\{y\}$ は $x$ を含む開集合であるから，上の点と閉集合の分離の性質により $f_k(x)=1$ かつ $f_k(y)=0$ となる $k$ が存在し，よって $F(x)\ne F(y)$（単射）．$U$ が開，$x\in U$ のとき，上の $k$ について $F(X)\cap\{t\mid t_k>0\}$ は $F(x)$ を含み $F(U)$ に含まれる $F(X)$ の開集合なので，$F$ は像への開写像である．よって $F$ は像への同相写像で，$d(x,y)=\rho(F(x),F(y))$ が $X$ の位相を導く．
 \end{proof}
 
 位相空間 $X$ 上の関数 $\psi\colon X\to\R$ の\textbf{台}\index{だい@台}を $\supp\psi\defeq\overline{\{x\in X\st\psi(x)\ne0\}}$ と定める（\chref{ch:03} \S\ref{sec:03-7} と同様）．また部分集合族 $\{S_k\}$ が\textbf{局所有限}\index{きょくしょゆうげん@局所有限}であるとは，各点 $x\in X$ が開近傍 $V$ をもち，$V\cap S_k\ne\emptyset$ となる $k$ が有限個に限ることをいう（したがって連続関数族 $\psi_k$ の台が局所有限ならば，各点の近傍で有限個を除き $\psi_k\equiv0$ である）．なお局所有限被覆と連続な 1 の分割の一般構成は本節で完結させ，\chref{ch:17} \S\ref{sec:17-3} の滑らかな 1 の分割ではこれに滑らかなバンプ関数を組み合わせる部分のみを扱う．
@@ -25,7 +29,9 @@ $X$ を第二可算な局所コンパクト Hausdorff 空間とする．
 (2) $X$ の任意の開被覆 $\{U_\alpha\}$ に対し，連続関数の可算族 $\psi_k\colon X\to[0,1]$ で，各 $\psi_k$ の台 $\supp\psi_k$ はコンパクトでいずれかの $U_\alpha$ に含まれ，台の族は局所有限であり，$\sum_k\psi_k=1$ となるものが存在する（\textbf{1 の分割}\index{1のぶんかつ@1 の分割}）．
 \end{theorem}
 \begin{proof}
+（たとえば $X=\R^n$ では閉球の列 $K_j\defeq\bar B(0,j)$ が (1) の条件を満たし，一般の開集合 $U\subset\R^n$ でも \chref{ch:03} 命題~\ref{prop:03-improper-rn} の近似増大列と同様に構成できる．）
+
 (1) 局所コンパクト性から，閉包がコンパクトな開集合からなる開基がある（各点のコンパクト近傍の内部に含まれる開基の元は，閉包がコンパクト集合の閉部分集合なのでコンパクト；命題~\ref{prop:05-compact-basic}(1)(2)）．可算開基 $\mathcal B$ のうち閉包がコンパクトなものの全体 $W_1,W_2,\dots$ も開基である．（このような開基の元が有限個 $W_1,\dots,W_N$ しかなければ，それらは $X$ を覆うので $X=\bar W_1\cup\dots\cup\bar W_N$ はコンパクトで，すべての $j$ について $K_j=X$ とすればよい．以下，無限個あるとする．）$K_1=\bar W_1$ とし，$K_j$ が定まったら，$K_j\subset W_1\cup\dots\cup W_m$ となる最小の $m$（コンパクト性から存在）と $j+1$ の大きい方を $m_j$ として $K_{j+1}=\bar W_1\cup\dots\cup\bar W_{m_j}$ とおく．
-(2) $K_0=K_{-1}=\emptyset$ とする．各 $j\ge1$ について，コンパクト集合 $C_j=K_j\setminus(K_{j-1})^\circ$ は開集合 $O_j=(K_{j+1})^\circ\setminus K_{j-2}$ に含まれる．$x\in C_j$ について $x\in U_\alpha$ となる $\alpha$ をとり，閉包がコンパクトな開集合 $N\ni x$ で $\bar N\subset U_\alpha\cap O_j$ となるものをとる（局所コンパクト Hausdorff 空間は正則：一点コンパクト化 $X^+$ がコンパクト Hausdorff で正規なので）．$X^+$ の交わらない閉集合 $\{x\}$ と $X^+\setminus N$ に Urysohn の補題を適用して，$\varphi_x(x)=1$，$N$ の外で $0$ の連続関数 $\varphi_x\colon X\to[0,1]$ を得る．$\{\varphi_x>0\}$ はコンパクト集合 $C_j$ を覆うので有限個で足りる．すべての $j$ についてこれらを集めた可算族を $\varphi_1,\varphi_2,\dots$ とする．
+(2) $X$ をコンパクトな「殻（層）」$C_j=K_j\setminus(K_{j-1})^\circ$（$\R^n$ では球殻 $\{j-1\le\norm x\le j\}$ に相当）に分割し，各殻 $C_j$ を覆う関数の台をその前後 1 層分だけ膨らませた開集合 $O_j=(K_{j+1})^\circ\setminus K_{j-2}$ の内側に閉じ込めることで，各点の近傍と交わる層が有限個に抑えられ局所有限性が自動的に保証される．以下，$K_0=K_{-1}=\emptyset$ とする．各 $j\ge1$ について，コンパクト集合 $C_j=K_j\setminus(K_{j-1})^\circ$ は開集合 $O_j=(K_{j+1})^\circ\setminus K_{j-2}$ に含まれる．$x\in C_j$ について $x\in U_\alpha$ となる $\alpha$ をとり，閉包がコンパクトな開集合 $N\ni x$ で $\bar N\subset U_\alpha\cap O_j$ となるものをとる（局所コンパクト Hausdorff 空間は正則：一点コンパクト化 $X^+$ がコンパクト Hausdorff で正規なので）．$X^+$ の交わらない閉集合 $\{x\}$ と $X^+\setminus N$ に Urysohn の補題を適用して，$\varphi_x(x)=1$，$N$ の外で $0$ の連続関数 $\varphi_x\colon X\to[0,1]$ を得る．$\{\varphi_x>0\}$ はコンパクト集合 $C_j$ を覆うので有限個で足りる．すべての $j$ についてこれらを集めた可算族を $\varphi_1,\varphi_2,\dots$ とする．
 $x\in(K_m)^\circ$ ならば，$O_j$ が $(K_m)^\circ$ と交わるのは $j\le m+1$ のときに限るので，$(K_m)^\circ$ 上で $0$ でない $\varphi_k$ は有限個である（局所有限性）．したがって $\Phi=\sum_k\varphi_k$ は連続で，$x\in C_j$（$j$ は $x\in K_j$ となる最小の番号）でいずれかの $\varphi_k(x)>0$ なので $\Phi>0$．$\psi_k=\varphi_k/\Phi$ が求めるものである．
 \end{proof}
