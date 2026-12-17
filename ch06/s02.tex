@@ -1,9 +1,16 @@
 \section{関手と自然変換}\label{sec:06-1}
 
-\begin{definition}[関手・自然変換]
-\index{かんしゅ@関手}\index{きょうへん@共変}\index{はんぺんかんしゅ@反変関手}\index{こうとうかんしゅ@恒等関手}\index{かんしゅのごうせい@関手の合成}\index{しぜんへんかん@自然変換}\index{しぜんせい@自然性}\index{かかんずしき@可換図式}\index{しぜんどうけい@自然同型}\index{かんしゅけん@関手圏}%
-\textbf{関手} $F\colon\mathcal C\to\mathcal D$ は対象と射の対応で $F(g\circ f)=F(g)\circ F(f)$, $F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たすもの（\textbf{共変}）．$\mathcal C^\op\to\mathcal D$ の関手を $\mathcal C$ から $\mathcal D$ への\textbf{反変関手}という．対象と射をそのまま自分自身に移す関手を\textbf{恒等関手} $\mathrm{Id}_{\mathcal C}\colon\mathcal C\to\mathcal C$ といい，関手 $F\colon\mathcal C\to\mathcal D$ と $G\colon\mathcal D\to\mathcal E$ に対し $(GF)(A)\defeq G(F(A))$, $(GF)(f)\defeq G(F(f))$ で定まる関手を\textbf{関手の合成} $GF$（または $G\circ F$）という．
-関手 $F,G\colon\mathcal C\to\mathcal D$ の間の\textbf{自然変換} $\alpha\colon F\Rightarrow G$ は射の族 $\alpha_A\colon F(A)\to G(A)$ で，任意の $f\colon A\to B$ について $G(f)\circ\alpha_A=\alpha_B\circ F(f)$（\textbf{自然性}）を満たすもの．一般に，射からなる図式において始点と終点が同じどの経路をたどって合成しても等しいとき，その図式は\textbf{可換}であるといい，そのような図式を\textbf{可換図式}という．自然性の条件は次の可換図式で表される：
+本節では，圏の間の構造を保つ写像である関手と，関手の間の射である自然変換を定義し，二つの圏が本質的に同じであることを捉える圏同値の判定条件（充満・忠実・本質的全射）を証明する．
+
+\begin{definition}[関手]\label{def:06-functor}
+\index{かんしゅ@関手}\index{きょうへん@共変}\index{はんぺんかんしゅ@反変関手}\index{こうとうかんしゅ@恒等関手}\index{かんしゅのごうせい@関手の合成}%
+\textbf{関手} $F\colon\mathcal C\to\mathcal D$ は対象と射の対応で $F(g\circ f)=F(g)\circ F(f)$, $F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たすものをいう（\textbf{共変}）．$\mathcal C^\op\to\mathcal D$ の関手を $\mathcal C$ から $\mathcal D$ への\textbf{反変関手}という．すなわち反変関手 $F$ は各射 $f\colon A\to B$ に逆向きの射 $F(f)\colon F(B)\to F(A)$ を対応させ，$F(g\circ f)=F(f)\circ F(g)$，$F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たす（例：\chref{ch:02} 命題~\ref{prop:02-dual} の転置 $f\mapsto f^{\mathsf T}$ は $(g\circ f)^{\mathsf T}=f^{\mathsf T}\circ g^{\mathsf T}$ を満たす）．
+対象と射をそのまま自分自身に移す関手を\textbf{恒等関手} $\mathrm{Id}_{\mathcal C}\colon\mathcal C\to\mathcal C$ といい，関手 $F\colon\mathcal C\to\mathcal D$ と $G\colon\mathcal D\to\mathcal E$ に対し $(GF)(A)\defeq G(F(A))$, $(GF)(f)\defeq G(F(f))$ で定まる関手を\textbf{関手の合成} $GF$（または $G\circ F$）という．
+\end{definition}
+
+\begin{definition}[自然変換と関手圏]\label{def:06-nat-trans}
+\index{しぜんへんかん@自然変換}\index{しぜんせい@自然性}\index{かかんずしき@可換図式}\index{しぜんどうけい@自然同型}\index{かんしゅけん@関手圏}%
+関手 $F,G\colon\mathcal C\to\mathcal D$ の間の\textbf{自然変換} $\alpha\colon F\Rightarrow G$ は射の族 $\alpha_A\colon F(A)\to G(A)$ で，任意の $f\colon A\to B$ について $G(f)\circ\alpha_A=\alpha_B\circ F(f)$（\textbf{自然性}）を満たすものをいう．一般に，射からなる図式において始点と終点が同じどの経路をたどって合成しても等しいとき，その図式は\textbf{可換}であるといい，そのような図式を\textbf{可換図式}という．自然性の条件は次の可換図式で表される：
 \[
 \begin{tikzcd}
 F(A)\arrow[r,"\alpha_A"]\arrow[d,"F(f)"'] & G(A)\arrow[d,"G(f)"]\\
@@ -19,19 +26,35 @@ $F$ が\textbf{忠実}（\textbf{充満}）であるとは，各 $\mathcal C(A,B
 $F\colon\mathcal C\to\mathcal D$ が\textbf{圏の同型}であるとは，$G\colon\mathcal D\to\mathcal C$ で $GF=\mathrm{Id}_{\mathcal C}$, $FG=\mathrm{Id}_{\mathcal D}$ となるものが存在することをいう．これに対し，$F\colon\mathcal C\to\mathcal D$ が\textbf{圏同値}であるとは，$G\colon\mathcal D\to\mathcal C$ と自然同型 $GF\cong\mathrm{Id}_{\mathcal C}$, $FG\cong\mathrm{Id}_{\mathcal D}$ が存在することをいう．
 \end{definition}
 
+\begin{remark}[忠実・充満の反例と圏同値の動機]
+忘却関手 $U\colon\cat{Top}\to\cat{Set}$ は連続写像を台集合の写像とみなすため忠実だが，不連続な写像を像に含まないため充満ではない．一方，2 本以上の射をもつ圏 $\mathcal C$ から対象 1 個・射 1 個の自明圏 $\mathbf 1$ への定数関手は充満だが忠実でない．また圏の同型は対象の集まりの濃度まで厳密な一致を要求するため強すぎ，例えば $\cat{FinVect}_\K$ と行列の圏 $\cat{Mat}_\K$（反例~\ref{rem:06-counter}(1)）は圏同型ではないが，関手 $n\mapsto\K^n$ によって本質的に同じ圏（圏同値）である．
+\end{remark}
+
 \begin{example}[二重双対]\label{ex:06-double-dual}
-有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ において，$\mathrm{ev}_V\colon V\to V^{**}$, $v\mapsto(\varphi\mapsto\varphi(v))$ は恒等関手から二重双対関手への自然同型である（\chref{ch:02} \S\ref{sec:02-2}）．一方，$V\cong V^*$ は基底の選択に依存し，自然変換にはならない（$V\mapsto V^*$ は反変なので，そもそも同じ型の関手でない）．「自然な」という日常語の数学的意味がここにある．
+有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ において，$\mathrm{ev}_V\colon V\to V^{**}$, $v\mapsto(\varphi\mapsto\varphi(v))$ は恒等関手から二重双対関手への自然同型である（\chref{ch:02} \S\ref{sec:02-2}）．実際，任意の線形写像 $f\colon V\to W$ と $v\in V$, $\psi\in W^*$ に対し，
+\[
+\bigl((f^{**}\circ\mathrm{ev}_V)(v)\bigr)(\psi)=\mathrm{ev}_V(v)(f^{\mathsf T}\psi)=(f^{\mathsf T}\psi)(v)=\psi(f(v))=\bigl(\mathrm{ev}_W(f(v))\bigr)(\psi)
+\]
+となるため自然性の可換図式 $f^{**}\circ\mathrm{ev}_V=\mathrm{ev}_W\circ f$ が成り立つ．一方，$V\cong V^*$ は基底の選択に依存し，自然変換にはならない（$V\mapsto V^*$ は反変なので，そもそも同じ型の関手でない）．「自然な」という日常語の数学的意味がここにある．
 \end{example}
 
-\begin{theorem}[圏同値の判定]\label{thm:06-equivalence}関手 $F\colon\mathcal C\to\mathcal D$ が圏同値であるための必要十分条件は，$F$ が充満・忠実・本質的全射であることである（十分性の証明に選択公理を用いる）．
+\begin{theorem}[圏同値の判定]\label{thm:06-equivalence}
+関手 $F\colon\mathcal C\to\mathcal D$ が圏同値であるための必要十分条件は，$F$ が充満・忠実・本質的全射であることである（十分性の証明に選択公理を用いる）．
 \end{theorem}
 \begin{proof}
 （必要性）$GF\cong\mathrm{Id}$ による $\eta_A\colon A\to GFA$ を用いると，$f\mapsto F(f)$ の左逆が $g\mapsto\eta_B^{-1}\circ G(g)\circ\eta_A$ で与えられ，$F$ は忠実．対称に $G$ も忠実．$g\colon FA\to FB$ に対し $f\defeq\eta_B^{-1}G(g)\eta_A$ とおくと，自然性から $GF(f)=\eta_Bf\eta_A^{-1}=G(g)$，$G$ の忠実性から $F(f)=g$ で充満．本質的全射は $FGD\cong D$ から．
+
 （十分性）各 $D$ について $\varepsilon_D\colon FA_D\xrightarrow{\cong}D$ となる $A_D$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ はクラスでありうるが，規約により宇宙 $\mathcal U'\ni\mathcal U$ の中の集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)$ を，$F(G(g))=\varepsilon_{D'}^{-1}g\varepsilon_D$ となる唯一の射（充満忠実性）と定める．一意性から $G$ は関手，$\varepsilon\colon FG\Rightarrow\mathrm{Id}$ は自然同型．$\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めれば，充満忠実関手は同型を反映するので $\eta_A$ は同型で，自然性も $F$ の忠実性から従う．
 \end{proof}
 
 \begin{example}[関手の例]\label{ex:06-functors}
-(1) 忘却関手 $\cat{Grp}\to\cat{Set}$（\chref{ch:07}）．(2) 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}^\op\to\cat{Vect}$．(3) 基本群 $\pi_1$（後の \chref{ch:20}）．(4) $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$．(5) 群 $G$（一対象の圏）から $\cat{Vect}$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
+\begin{enumerate}
+\item 忘却関手 $\cat{Grp}\to\cat{Set}$（\chref{ch:07}）．
+\item 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}^\op\to\cat{Vect}$．
+\item 基本群 $\pi_1$（後の \chref{ch:20}）．
+\item $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$．
+\item 群 $G$（一対象の圏）から $\cat{Vect}$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
+\end{enumerate}
 \end{example}
 
 \begin{proposition}[自然変換の合成]\label{prop:06-whisker}

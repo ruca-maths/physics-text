@@ -1,11 +1,16 @@
 \section{表現可能関手と米田の補題}\label{sec:06-2}
 
-\begin{definition}
+本節では，関手 $\mathcal C(-,A)$ によって表現される前層を定義し，圏論の基本定理である米田の補題と米田埋め込みの充満忠実性を証明する．
+
+記号 $\mathcal C(-,A)$ のハイフン `$-$'' は変数の入る場所（プレースホルダ）を表す．すなわち $\mathcal C(-,A)$ は各対象 $X$ に集合 $\mathcal C(X,A)$ を対応させ，射 $f\colon X\to Y$ に前合成 $(-\circ f)\colon\mathcal C(Y,A)\to\mathcal C(X,A),\ g\mapsto g\circ f$ を対応させる反変関手である（同様に $\mathcal C(A,-)$ は射 $f\colon X\to Y$ に後合成 $(f\circ -)\colon\mathcal C(A,X)\to\mathcal C(A,Y),\ h\mapsto f\circ h$ を対応させる共変関手である）．
+
+\begin{definition}[前層と表現可能関手]\label{def:06-representable}
 \index{ぜんそう@前層}\index{ひょうげんかのう@表現可能}\index{ひょうげんたいしょう@表現対象}%
-$A\in\mathcal C$ について $\mathcal C(-,A)\colon\mathcal C^\op\to\cat{Set}$, $X\mapsto\mathcal C(X,A)$, $f\mapsto(-\circ f)$．関手 $P\colon\mathcal C^\op\to\cat{Set}$（\textbf{前層}）が\textbf{表現可能}であるとは，ある $A$ について $P\cong\mathcal C(-,A)$ となることをいい，$A$ を\textbf{表現対象}という．共変関手 $F\colon\mathcal C\to\cat{Set}$ についても，$\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$，$X\mapsto\mathcal C(A,X)$，$f\mapsto(f\circ-)$ を用いて，ある $A$ について $F\cong\mathcal C(A,-)$ となるとき表現可能といい，$A$ を表現対象という（$\mathcal C^\op$ 上の前層 $(\mathcal C^\op)(-,A)=\mathcal C(A,-)$ として上の定義を適用したものである）．
+$A\in\mathcal C$ に対し，反変関手 $\mathcal C(-,A)\colon\mathcal C^\op\to\cat{Set}$ を $X\mapsto\mathcal C(X,A)$，$f\mapsto(-\circ f)$ で定める．関手 $P\colon\mathcal C^\op\to\cat{Set}$（\textbf{前層}）が\textbf{表現可能}であるとは，ある $A$ について $P\cong\mathcal C(-,A)$ となることをいい，$A$ を\textbf{表現対象}という．共変関手 $F\colon\mathcal C\to\cat{Set}$ についても，$\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$，$X\mapsto\mathcal C(A,X)$，$f\mapsto(f\circ-)$ を用いて，ある $A$ について $F\cong\mathcal C(A,-)$ となるとき表現可能といい，$A$ を表現対象という（$\mathcal C^\op$ 上の前層 $(\mathcal C^\op)(-,A)=\mathcal C(A,-)$ として上の定義を適用したものである）．
 \end{definition}
 
-\begin{theorem}[米田の補題]\label{thm:06-yoneda}$P\colon\mathcal C^\op\to\cat{Set}$, $A\in\mathcal C$ について，写像
+\begin{theorem}[米田の補題]\label{thm:06-yoneda}
+$P\colon\mathcal C^\op\to\cat{Set}$, $A\in\mathcal C$ について，写像
 \[
 \Phi\colon\mathrm{Nat}(\mathcal C(-,A),P)\to P(A),\qquad\alpha\mapsto\alpha_A(\mathrm{id}_A)
 \]
@@ -13,15 +18,26 @@ $A\in\mathcal C$ について $\mathcal C(-,A)\colon\mathcal C^\op\to\cat{Set}$,
 \end{theorem}
 \begin{proof}
 $x\in P(A)$ に対し $\Psi(x)_X\colon\mathcal C(X,A)\to P(X)$, $f\mapsto P(f)(x)$ とおく．自然性：$g\colon Y\to X$ について $\Psi(x)_Y(f\circ g)=P(f\circ g)(x)=P(g)(P(f)(x))$．
-$\Phi\Psi(x)=P(\mathrm{id}_A)(x)=x$．逆に $\alpha$ の自然性を $f\colon X\to A$ と $\mathrm{id}_A$ に適用すると $\alpha_X(f)=\alpha_X(\mathrm{id}_A\circ f)=P(f)(\alpha_A(\mathrm{id}_A))$，すなわち $\Psi\Phi(\alpha)=\alpha$．
+
+$\Phi\Psi(x)=P(\mathrm{id}_A)(x)=x$．逆に任意の射 $f\colon X\to A$ は $f=\mathrm{id}_A\circ f=(-\circ f)(\mathrm{id}_A)$ と書けるため，$\alpha$ の自然性の可換図式 $\alpha_X\circ(-\circ f)=P(f)\circ\alpha_A$ に $\mathrm{id}_A\in\mathcal C(A,A)$ を代入すると $\alpha_X(f)=P(f)(\alpha_A(\mathrm{id}_A))$ が一意に決まる（すなわち $\Psi\Phi(\alpha)=\alpha$ であり，自然変換 $\alpha$ のすべての成分がただ一つの元 $x=\alpha_A(\mathrm{id}_A)\in P(A)$ に圧縮される）．
+
 $A$ と $P$ についての自然性は同様の直接計算で確かめられる．
 \end{proof}
 
-\begin{corollary}[米田埋め込み]\label{cor:06-yoneda-embedding}$\mathcal C$ を小さい圏とする（局所的に小さいだけの場合は，\appref{app:A} \S\ref{sec:00-4} の宇宙公理により $\mathcal C\in\mathcal U'$ となるより大きな宇宙 $\mathcal U'\ni\mathcal U$ をとると，$\mathcal C$ は $\mathcal U'$-小さく $\cat{Set}$ の対象と射も $\mathcal U'$ に属するので，$\mathcal U'$ 上の関手圏 $[\mathcal C^\op,\cat{Set}]$ が定義でき，米田の補題によりその射集合 $\mathrm{Nat}(yA,yB)\cong\mathcal C(A,B)$ は $\mathcal U$-小さい）．$y\colon\mathcal C\to[\mathcal C^\op,\cat{Set}]$, $A\mapsto\mathcal C(-,A)$ は充満忠実である．特に $\mathcal C(-,A)\cong\mathcal C(-,B)$ ならば $A\cong B$，すなわち表現対象は同型を除いて一意である．
+例えば共変版の米田の補題 $\mathrm{Nat}(\mathcal C(A,-),F)\cong F(A)$ を $\mathcal C=\cat{Vect}_\K$, $A=\K$, $F=U\colon\cat{Vect}_\K\to\cat{Set}$（忘却関手）に適用すると，$U(V)\cong\cat{Vect}_\K(\K,V)$（$v\leftrightarrow(\lambda\mapsto\lambda v)$）により，自然変換 $\cat{Vect}_\K(\K,-)\Rightarrow U$ は $U(\K)=\K$ の元と一対一に対応する．
+
+\begin{corollary}[米田埋め込み]\label{cor:06-yoneda-embedding}
+$\mathcal C$ を小さい圏とする．関手 $y\colon\mathcal C\to[\mathcal C^\op,\cat{Set}]$，$A\mapsto\mathcal C(-,A)$ は充満忠実である．特に $\mathcal C(-,A)\cong\mathcal C(-,B)$ ならば $A\cong B$，すなわち表現対象は同型を除いて一意である．
 \end{corollary}
 \begin{proof}
 $P=\mathcal C(-,B)$ として米田の補題を適用すると $\mathrm{Nat}(yA,yB)\cong\mathcal C(A,B)$ で，この対応は $f\mapsto(f\circ-)$ に一致する．充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）．
 \end{proof}
+
+積・商・テンソル積など普遍性で定義される対象は，対応する前層（または共変関手）の表現対象として捉えられるため，系~\ref{cor:06-yoneda-embedding} が「普遍性で定まる対象は同型を除いて一意である」ことの統一的な根拠を与える．
+
+\begin{remark}[局所的に小さい圏への適用]
+$\mathcal C$ が局所的に小さいだけの場合でも，\appref{app:A} \S\ref{sec:00-4} の宇宙公理により $\mathcal C\in\mathcal U'$ となるより大きな宇宙 $\mathcal U'\ni\mathcal U$ をとれば，$\mathcal C$ は $\mathcal U'$-小さく $\cat{Set}$ の対象と射も $\mathcal U'$ に属する．したがって $\mathcal U'$ 上の関手圏 $[\mathcal C^\op,\cat{Set}]$ が定義でき，米田の補題によりその射集合 $\mathrm{Nat}(yA,yB)\cong\mathcal C(A,B)$ は $\mathcal U$-小さい．
+\end{remark}
 
 \begin{remark}
 米田の補題の哲学は「対象は，そこへのすべての射（あらゆる『プローブ』からの見え方）によって決まる」である．物理では，系を外部からの探針に対する応答の全体で特徴づける考え方（相関関数による場の理論の再構成，\chref{ch:77}）や，時空を「その上の局所的な観測量の代数の全体」で捉える代数的場の量子論（\chref{ch:79}）に，この考え方の反映を見ることができる（ただし後者は類比であり，定理の主張ではない）．
@@ -29,7 +45,11 @@ $P=\mathcal C(-,B)$ として米田の補題を適用すると $\mathrm{Nat}(yA,
 
 \begin{example}[表現可能関手]
 \index{Sierpinskiくうかん@Sierpiński 空間}%
-(1) 忘却関手 $U\colon\cat{Grp}\to\cat{Set}$（\chref{ch:07}）は $\cat{Grp}(\Z,-)$ で表現される．(2) 冪集合の反変関手 $X\mapsto\mathcal P(X)$ は $\cat{Set}(-,\{0,1\})$ で表現される（指示関数／特性関数；\chref{ch:01} 例~\ref{ex:01-continuity-examples}）．(3) $\cat{Top}$ で開集合の反変関手は，\textbf{Sierpiński 空間}（開集合が $\emptyset,\{1\},\{0,1\}$ のみである $\{0,1\}$ 上の位相空間）で表現される（連続写像 $f\colon X\to\{0,1\}$ に対し $f^{-1}(\{1\})$ が開集合を与える）．
+\begin{enumerate}
+\item 忘却関手 $U\colon\cat{Grp}\to\cat{Set}$（\chref{ch:07}）は $\cat{Grp}(\Z,-)$ で表現される．
+\item 冪集合の反変関手 $X\mapsto\mathcal P(X)$ は $\cat{Set}(-,\{0,1\})$ で表現される（指示関数／特性関数；\chref{ch:01} 例~\ref{ex:01-continuity-examples}）．
+\item $\cat{Top}$ で開集合の反変関手は，\textbf{Sierpiński 空間}（開集合が $\emptyset,\{1\},\{0,1\}$ のみである $\{0,1\}$ 上の位相空間）で表現される（連続写像 $f\colon X\to\{0,1\}$ に対し $f^{-1}(\{1\})$ が開集合を与える）．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:06-2} の演習}

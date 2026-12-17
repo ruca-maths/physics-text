@@ -1,5 +1,7 @@
 \section{圏}\label{sec:06-cat}
 
+本節では，圏・反対圏・部分圏・積圏の基本定義と具体例を導入し，同型・モノ射・エピ射や始対象・終対象といった対象と射の基本的性質および双対原理を整理する．
+
 \subsection{圏の定義と例}
 
 \begin{definition}[圏]\label{def:06-category}
@@ -18,15 +20,21 @@ h\circ(g\circ f)=(h\circ g)\circ f,\qquad f\circ\mathrm{id}_A=f=\mathrm{id}_B\ci
 射の向きを逆にした圏 $\mathcal C^\op$（$\mathcal C^\op(A,B)=\mathcal C(B,A)$，$f\circ^\op g=g\circ f$）を\textbf{反対圏}という．
 \end{definition}
 
+圏論では対象が集合であることも射が写像であることも仮定せず，対象の性質を射の合成関係だけから記述する．反対圏 $\mathcal C^\op$ において $g\colon A\to B$（すなわち $\mathcal C$ の射 $g\colon B\to A$）と $f\colon B\to C$（$\mathcal C$ の射 $f\colon C\to B$）の合成は，$\mathcal C$ での合成 $g\circ f\colon C\to A$ を逆向きの射 $A\to C$ とみなしたものとして well-defined に定まる．
+
 \begin{example}\label{ex:06-categories}
-$\cat{Set}$（集合と写像），$\cat{Grp}$（群と群準同型，\chref{ch:07} \S\ref{sec:07-1}），$\cat{Ab}$（アーベル群と準同型，\chref{ch:07} \S\ref{sec:07-1}），$\cat{Ring}$（単位的環と環準同型；可換環は \chref{ch:00} 定義~\ref{def:00-ring-field}，一般の環は \chref{ch:07} \S\ref{sec:07-2}），$\cat{Vect}_\K$（$\K$-線形空間と線形写像，\chref{ch:02}；無限次元を含む一般論は \chref{ch:07} \S\ref{sec:07-3}），$\cat{Top}$（位相空間と連続写像，\chref{ch:05}），$\cat{Met}$（距離空間と 1-Lipschitz 写像，すなわち $d_Y(f(x),f(y))\le d_X(x,y)$ なる写像，\chref{ch:05} \S\ref{sec:01-9}），$\cat{Hilb}$（Hilbert 空間と有界線形写像，後の \chref{ch:09}）．
-反射的かつ推移的な関係 $\le$ をもつ集合を\textbf{前順序集合}\index{ぜんじゅんじょしゅうごう@前順序集合}という．前順序集合 $(P,\le)$ は，$x\le y$ のとき $P(x,y)$ が一点，そうでなければ空とする圏である．群 $G$ は一対象の圏（射が $G$ の元）であり，すべての射が同型である圏を\textbf{亜群}（groupoid）という．位相空間 $X$ の点を対象，道のホモトピー類を射とする\textbf{基本亜群} $\Pi_1(X)$ もその例である（道のホモトピー類は後の \chref{ch:20} で定義する）．
+\begin{itemize}
+\item \emph{具体的な数学的構造の圏．} $\cat{Set}$（集合と写像），$\cat{Grp}$（群と群準同型，\chref{ch:07} \S\ref{sec:07-1}），$\cat{Ab}$（アーベル群と準同型，\chref{ch:07} \S\ref{sec:07-1}），$\cat{Ring}$（単位的環と環準同型；可換環は \chref{ch:00} 定義~\ref{def:00-ring-field}，一般の環は \chref{ch:07} \S\ref{sec:07-2}），$\cat{Vect}_\K$（$\K$-線形空間と線形写像，\chref{ch:02}；無限次元を含む一般論は \chref{ch:07} \S\ref{sec:07-3}），$\cat{Top}$（位相空間と連続写像，\chref{ch:05}），$\cat{Met}$（距離空間と 1-Lipschitz 写像，すなわち $d_Y(f(x),f(y))\le d_X(x,y)$ なる写像，\chref{ch:05} \S\ref{sec:01-9}），$\cat{Hilb}$（Hilbert 空間と有界線形写像，後の \chref{ch:09}）．
+\item \emph{前順序集合・群・亜群．} 反射的かつ推移的な関係 $\le$ をもつ集合を\textbf{前順序集合}\index{ぜんじゅんじょしゅうごう@前順序集合}という．前順序集合 $(P,\le)$ は，$x\le y$ のとき $P(x,y)$ が一点，そうでなければ空とする圏である．群 $G$ は一対象の圏（射が $G$ の元）であり，すべての射が同型である圏を\textbf{亜群}（groupoid）という．位相空間 $X$ の点を対象，道のホモトピー類を射とする\textbf{基本亜群} $\Pi_1(X)$ もその例である（道のホモトピー類は後の \chref{ch:20} で定義する）．
+\end{itemize}
 \end{example}
 
 \begin{definition}[部分圏・積圏]
 \index{ぶぶんけん@部分圏}\index{じゅうまんぶぶんけん@充満部分圏}\index{せきけん@積圏}%
 $\mathcal C$ の対象と射の部分的な集まりで，合成と恒等射で閉じたものを\textbf{部分圏}という．$\mathcal D(A,B)=\mathcal C(A,B)$（$A,B\in\mathcal D$）を満たす部分圏を\textbf{充満部分圏}という．$\mathcal C\times\mathcal D$ は対象 $(A,B)$，射 $(f,g)$ からなる\textbf{積圏}である．
 \end{definition}
+
+例えば，有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ は $\cat{Vect}_\K$ の充満部分圏である（対象を有限次元に制限しても線形写像はすべて残る）．一方，$\cat{Top}$ で対象はすべての位相空間のまま射を同相写像のみに制限した部分圏は，連続写像の一部しか含まないため充満ではない．
 
 \subsection{特別な射}
 
@@ -45,21 +53,31 @@ $f\circ s=\mathrm{id}_B$ となる $s$ があるとき $f$ を\textbf{分裂エ�
 \begin{enumerate}
 \item 同型の逆射は一意である．分裂モノはモノ，分裂エピはエピ．モノかつ分裂エピならば同型．
 \item $\cat{Set}$, $\cat{Vect}_\K$ ではモノ射 $=$ 単射，エピ射 $=$ 全射．$\cat{Grp}$ ではモノ射 $=$ 単射．
-\item 環の圏 $\cat{Ring}$ では包含 $\Z\to\mathbb Q$ はモノかつエピだが同型でない．Hausdorff 空間の圏で稠密な像をもつ連続写像はエピ射である．
+\item 環の圏 $\cat{Ring}$ では包含 $\Z\to\Q$ はモノかつエピだが同型でない．Hausdorff 空間の圏で稠密な像をもつ連続写像はエピ射である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
 \item $g=g\circ(f\circ g')=(g\circ f)\circ g'=g'$．$rf=\mathrm{id}$ で $fg_1=fg_2$ ならば $g_1=rfg_1=rfg_2=g_2$．$fs=\mathrm{id}$ でモノならば $f(sf)=f=f\,\mathrm{id}$ から $sf=\mathrm{id}$．
+
 \item 単射ならモノは明らか．$\cat{Set}$ でモノならば一点集合からの射 $g_1,g_2$ で単射性を得る．$\cat{Grp}$ では $X=\Z$（加法群としての整数；$1$ の像で準同型が決まる），$\cat{Vect}$ では $X=\K$ を用いる．全射ならエピは明らか．$\cat{Set}$ でエピならば $Y=\{0,1\}$ への指示関数（特性関数；\chref{ch:01} 例~\ref{ex:01-continuity-examples}：$B\setminus\im f$ 上で $1$，$\im f$ 上で $0$）と定数写像 $0$ を比べて全射性．$\cat{Vect}$ では商空間 $B\to B/\im f$（\chref{ch:02} 定義~\ref{def:02-quotient}）と零写像．（$\cat{Grp}$ でもエピ射 $=$ 全射が成り立つ：\RLabel{引用}\cite{M42}；本書では用いない．）
-\item 環準同型（\chref{ch:07} \S\ref{sec:07-2}）$h_1,h_2\colon\mathbb Q\to R$ が $\Z$ 上で一致すれば $h_i(1/n)=h_i(n)^{-1}$ から一致．Hausdorff 空間では稠密集合上で一致する連続写像は一致する（\chref{ch:05} 演習~\ref{ex:05-s4-equalizer}）．
+
+\item 環準同型（\chref{ch:07} \S\ref{sec:07-2}）$h_1,h_2\colon\Q\to R$ が $\Z$ 上で一致すれば $h_i(1/n)=h_i(n)^{-1}$ から一致．Hausdorff 空間では稠密集合上で一致する連続写像は一致する（\chref{ch:05} 演習~\ref{ex:05-s4-equalizer}）．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[$\cat{Top}$ における反例]
+$\cat{Top}$ において連続全単射 $f\colon[0,2\pi)\to S^1,\ t\mapsto e^{\ii t}$（\chref{ch:05} \S\ref{sec:05-1}）は全単射ゆえモノ射かつエピ射だが，逆写像が不連続なため同型ではなく，分裂モノでも分裂エピでもない．また包含 $\{0,1\}\hookrightarrow[0,1]$ はモノ射だが，$[0,1]$ の連結性（\chref{ch:05} 命題~\ref{prop:05-connected}）により連続な左逆写像 $[0,1]\to\{0,1\}$ をもたないため分裂モノでない．
+\end{remark}
 
 \begin{definition}[始対象・終対象]
 \index{したいしょう@始対象}\index{しゅうたいしょう@終対象}\index{れいたいしょう@零対象}%
 $I$ が\textbf{始対象} $\defiff\forall A\ \ |\mathcal C(I,A)|=1$，$T$ が\textbf{終対象} $\defiff\forall A\ \ |\mathcal C(A,T)|=1$．始かつ終な対象を\textbf{零対象}という．
 \end{definition}
+
+\begin{remark}[双対原理]
+反対圏 $\mathcal C^\op$ におけるモノ射は $\mathcal C$ のエピ射であり，$\mathcal C^\op$ の始対象は $\mathcal C$ の終対象である．一般に，任意の圏で成り立つ命題は，すべての射の向きを逆転した双対命題も自動的に成り立つ（\textbf{双対原理}；演習~\ref{ex:06-end-op} も参照）．
+\end{remark}
 
 \begin{example}
 $\cat{Set}$：始対象 $\emptyset$，終対象 $\{\ast\}$．$\cat{Grp}$, $\cat{Vect}$：自明な群 $\{e\}$（単位元のみからなる群，\chref{ch:07}）・零空間 $\{0\}$ が零対象．$\cat{Ring}$：始対象 $\Z$，終対象 $0$（$1=0$ とする零環 $\{0\}$）．始対象は（存在すれば）一意な同型を除いて一意である（二つの始対象の間の射の合成は恒等射しかありえない）．
