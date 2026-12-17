@@ -1,16 +1,27 @@
 \section{完全系列と分裂・加法圏}\label{sec:07-7}
 
+本節では，加群や群の完全系列と分裂補題，加法圏・アーベル圏の基本語彙，および五項補題を整備し，後のホモロジー代数（\chref{ch:19}）への橋渡しを行う．
+
 \begin{definition}
 \index{かんぜん@完全}\index{たんかんぜんけいれつ@短完全系列}%
 加群（あるいは群）の準同型の列 $\cdots\to M_{i-1}\xrightarrow{f_{i-1}}M_i\xrightarrow{f_i}M_{i+1}\to\cdots$ が $M_i$ で\textbf{完全}であるとは $\im f_{i-1}=\ker f_i$ となることをいう．$0\to A\xrightarrow fB\xrightarrow gC\to0$ が完全なとき\textbf{短完全系列}という（$f$ 単射，$g$ 全射，$\im f=\ker g$）．
 \end{definition}
 
-\begin{proposition}[分裂補題]\label{prop:07-splitting}$R$ 加群の短完全系列 $0\to A\xrightarrow fB\xrightarrow gC\to0$ について次は同値である：(a) $r\circ f=\mathrm{id}_A$ となる $R$ 加群準同型 $r\colon B\to A$ がある；(b) $g\circ s=\mathrm{id}_C$ となる $R$ 加群準同型 $s\colon C\to B$ がある；(c) 同型 $B\cong A\oplus C$ で $f$ が第 1 成分の包含，$g$ が第 2 成分への射影に対応するものがある．
+\begin{proposition}[分裂補題]\label{prop:07-splitting}
+$R$ 加群の短完全系列 $0\to A\xrightarrow fB\xrightarrow gC\to0$ について次は同値である．
+\begin{enumerate}
+\item[(a)] $r\circ f=\mathrm{id}_A$ となる $R$ 加群準同型 $r\colon B\to A$ がある．
+\item[(b)] $g\circ s=\mathrm{id}_C$ となる $R$ 加群準同型 $s\colon C\to B$ がある．
+\item[(c)] 同型 $B\cong A\oplus C$ で $f$ が第 1 成分の包含，$g$ が第 2 成分への射影に対応するものがある．
+\end{enumerate}
 $R=\K$（線形空間）ならば短完全系列は常に分裂する．
 \end{proposition}
 \begin{proof}
-(a)$\Rightarrow$(c)：$b\mapsto(r(b),g(b))$ が同型（単射：$r(b)=0$, $g(b)=0$ なら $b=f(a)$ で $a=rf(a)=0$．全射：$(a,c)$ に対し $g(b_0)=c$ をとり $b=b_0+f(a-r(b_0))$）．(b)$\Rightarrow$(c)：$(a,c)\mapsto f(a)+s(c)$ が同型（同様）．(c)$\Rightarrow$(a)(b) は明らか．
-線形空間の場合：$C$ の基底 $(c_\alpha)$ をとり（\chref{ch:07} 定理~\ref{thm:07-basis}），$g(b_\alpha)=c_\alpha$ となる $b_\alpha$ を選んで $s(c_\alpha)=b_\alpha$ と線形に延長する．
+(a)$\Rightarrow$(c)：$b\mapsto(r(b),g(b))$ が同型である（単射：$r(b)=0$, $g(b)=0$ なら $b=f(a)$ で $a=rf(a)=0$．全射：$(a,c)$ に対し $g(b_0)=c$ をとり $b=b_0+f(a-r(b_0))$）．
+
+(b)$\Rightarrow$(c)：$(a,c)\mapsto f(a)+s(c)$ が同型である（同様）．(c)$\Rightarrow$(a)(b) は明らか．
+
+線形空間の場合：$C$ の基底 $(c_\alpha)$ をとり（\chref{ch:07} 定理~\ref{thm:07-basis}），$g(b_\alpha)=c_\alpha$ となる $b_\alpha$ を選んで $s(c_\alpha)=b_\alpha$ と線形に延長すれば (b) が成り立つ．
 \end{proof}
 
 \begin{example}
@@ -34,8 +45,10 @@ B_1\arrow[r]&B_2\arrow[r]&B_3\arrow[r]&B_4\arrow[r]&B_5
 \end{lemma}
 \begin{proof}
 上段の写像を $\alpha_i\colon A_i\to A_{i+1}$，下段を $\beta_i$ とする．
-\emph{単射.} $f_3(a_3)=0$ とする．$f_4\alpha_3(a_3)=\beta_3f_3(a_3)=0$ で $f_4$ 単射から $\alpha_3(a_3)=0$，完全性から $a_3=\alpha_2(a_2)$．$\beta_2f_2(a_2)=f_3(a_3)=0$ なので $f_2(a_2)=\beta_1(b_1)$，$f_1$ 全射から $b_1=f_1(a_1)$．$f_2(\alpha_1(a_1))=\beta_1f_1(a_1)=f_2(a_2)$ で $f_2$ 単射から $a_2=\alpha_1(a_1)$，$a_3=\alpha_2\alpha_1(a_1)=0$．
-\emph{全射.} $b_3\in B_3$ について $\beta_3(b_3)=f_4(a_4)$ となる $a_4$ がある．$f_5\alpha_4(a_4)=\beta_4\beta_3(b_3)=0$ で $f_5$ 単射から $\alpha_4(a_4)=0$，$a_4=\alpha_3(a_3)$．$\beta_3(b_3-f_3(a_3))=0$ なので $b_3-f_3(a_3)=\beta_2(b_2)$，$b_2=f_2(a_2)$．$f_3(a_3+\alpha_2(a_2))=f_3(a_3)+\beta_2f_2(a_2)=b_3$．
+
+\emph{単射．} $f_3(a_3)=0$ とする．$f_4\alpha_3(a_3)=\beta_3f_3(a_3)=0$ で $f_4$ 単射から $\alpha_3(a_3)=0$，完全性から $a_3=\alpha_2(a_2)$．$\beta_2f_2(a_2)=f_3(a_3)=0$ なので $f_2(a_2)=\beta_1(b_1)$，$f_1$ 全射から $b_1=f_1(a_1)$．$f_2(\alpha_1(a_1))=\beta_1f_1(a_1)=f_2(a_2)$ で $f_2$ 単射から $a_2=\alpha_1(a_1)$，$a_3=\alpha_2\alpha_1(a_1)=0$．
+
+\emph{全射．} $b_3\in B_3$ について $\beta_3(b_3)=f_4(a_4)$ となる $a_4$ がある．$f_5\alpha_4(a_4)=\beta_4\beta_3(b_3)=0$ で $f_5$ 単射から $\alpha_4(a_4)=0$，$a_4=\alpha_3(a_3)$．$\beta_3(b_3-f_3(a_3))=0$ なので $b_3-f_3(a_3)=\beta_2(b_2)$，$b_2=f_2(a_2)$．$f_3(a_3+\alpha_2(a_2))=f_3(a_3)+\beta_2f_2(a_2)=b_3$．
 \end{proof}
 
 \subsection*{\S\ref{sec:07-7} の演習}

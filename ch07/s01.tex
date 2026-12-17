@@ -1,6 +1,10 @@
 \section{群・群作用・商群}\label{sec:07-1}
 
+本節では，群・部分群・群作用・正規部分群と商群の基本概念を導入し，Lagrange の定理・軌道と固定部分群の公式・類等式と Burnside の補題・準同型定理・対称群の符号と Cayley の定理，さらに半直積の構成を確立する．これらは表現論（\S\ref{sec:07-2}）および物理の対称性群の直接の基盤となる．
+
 \subsection{群と部分群}
+
+図形や空間の対称変換の合成は，結合律・恒等変換の存在・逆変換の存在という共通の性質をもつ．この演算構造を抽象化したものが群である．
 
 \begin{definition}[群]\label{def:07-group}
 \index{ぐん@群}\index{かかんぐん@可換群}\index{じゅんどうけい@準同型}\index{かく@核}\index{ぶぶんぐん@部分群}\index{ぐんのどうけい@群の同型}\index{じこどうけいぐん@自己同型群}\index{じめいなぐん@自明な群}\index{げんのべき@元の冪}\index{じゅんかいぐん@巡回群}%
@@ -8,11 +12,14 @@
 \[
 (gh)k=g(hk),\qquad\exists e\ \forall g\ \ eg=ge=g,\qquad\forall g\ \exists g^{-1}\ \ gg^{-1}=g^{-1}g=e
 \]
-が成り立つことをいう．$gh=hg$ が常に成り立つとき\textbf{可換群}（アーベル群）という．単位元のみからなる群 $\{e\}$ を\textbf{自明な群}という（部分群についても同様に自明という）．写像 $\phi\colon G\to H$ が $\phi(gh)=\phi(g)\phi(h)$ を満たすとき\textbf{準同型}といい，$\ker\phi=\phi^{-1}(e)$ を\textbf{核}という．全単射な準同型（このとき逆写像も準同型）を群の\textbf{同型}といい，同型が存在するとき $G\cong H$ と書く．$G$ から自身への同型全体のなす群を\textbf{自己同型群} $\Aut(G)$ という．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}という．$g\in G$ の\textbf{冪}を $g^0\defeq e$，$k\ge1$ について $g^k\defeq g\cdots g$（$k$ 個），$g^{-k}\defeq(g^{-1})^k$ と定め，一つの元 $g$ の冪全体 $\{g^k\st k\in\Z\}$ に等しい群を\textbf{巡回群}という．
+が成り立つことをいう．$gh=hg$ が常に成り立つとき\textbf{可換群}（アーベル群）という．単位元のみからなる群 $\{e\}$ を\textbf{自明な群}という（部分群についても同様に自明という）．写像 $\phi\colon G\to H$ が $\phi(gh)=\phi(g)\phi(h)$ を満たすとき\textbf{準同型}といい，$\ker\phi=\phi^{-1}(e)$ を\textbf{核}という．全単射な準同型（このとき逆写像も準同型）を群の\textbf{同型}といい，同型が存在するとき $G\cong H$ と書く．$G$ から自身への同型全体のなす群を\textbf{自己同型群} $\Aut(G)$ という．空でない部分集合 $H\subset G$ が $h,k\in H\Rightarrow hk^{-1}\in H$ を満たすとき\textbf{部分群}という（これは $H$ が単位元 $e$ を含み，積と逆元で閉じていること，すなわち $G$ の演算の制限で群をなすことと同値である）．$g\in G$ の\textbf{冪}を $g^0\defeq e$，$k\ge1$ について $g^k\defeq g\cdots g$（$k$ 個），$g^{-k}\defeq(g^{-1})^k$ と定め，一つの元 $g$ の冪全体 $\{g^k\st k\in\Z\}$ に等しい群を\textbf{巡回群}という．
 \end{definition}
 
 \begin{example}\label{ex:07-groups}
-$\GL(n,\K)$（\chref{ch:02} \S\ref{sec:02-9}），$\SL(n,\K)=\ker\det$（正規部分群；正規性は本節後半の定義および後の \chref{ch:22} 定義~\ref{def:05-group-prelim} 参照），$\Or(n)=\{A\mid A^{\mathsf T}A=I\}$，$\SO(n)=\{A\in\Or(n)\st\det A=1\}$，$\U(n)$（\chref{ch:02} 定義~\ref{def:02-operator-types}），\textbf{特殊ユニタリ群}\index{とくしゅゆにたりぐん@特殊ユニタリ群} $\SU(n)\defeq\{U\in\U(n)\st\det U=1\}$．Lorentz 群 $\Or(1,n-1)=\{\Lambda\mid\Lambda^{\mathsf T}\eta\Lambda=\eta\}$（$\eta=\mathrm{diag}(-1,1,\dots,1)$）．対称群 $\mathfrak S_n$（$\{1,\dots,n\}$ の置換全体；\chref{ch:02} \S\ref{sec:02-3} の $S_n$ に同じ），巡回群 $\Z/n\Z$（$\Z$ に法 $n$ の加法を入れた群で，略して $\Z/n$ とも書く）．$\U(1)=\{e^{\ii\theta}\st\theta\in\R\}$ の $\C^n$ への作用 $z\mapsto e^{\ii\theta}z$ は単位球面 $S^{2n-1}$ 上で自由であり（作用・軌道空間は後の \chref{ch:22} 定義~\ref{def:05-group-prelim}，自由性は次の定義~\ref{def:07-action} 参照），軌道空間は\textbf{複素射影空間}\index{ふくそしゃえいくうかん@複素射影空間} $\C P^{n-1}\defeq S^{2n-1}/\U(1)$ である（量子力学の純粋状態の空間，後の \chref{ch:54}）．
+\begin{enumerate}
+\item \emph{数と置換の群．} 加法群 $(\Z,+)$，乗法群 $(\R\setminus\{0\},\times)$，巡回群 $\Z/n\Z$（$\Z$ に法 $n$ の加法を入れた群で，略して $\Z/n$ とも書く）．対称群 $\mathfrak S_n$（$\{1,\dots,n\}$ の置換全体；フラクトゥール体の $\mathfrak S_n$ は \chref{ch:02} \S\ref{sec:02-3} の $S_n$ と同じものである）．特に $\mathfrak S_3$（位数 $6$）は正三角形の対称変換群と同型であり，最小の非可換群を与える．
+\item \emph{行列群（古典群）．} 一般線形群 $\GL(n,\K)$（\chref{ch:02} \S\ref{sec:02-9}），特殊線形群 $\SL(n,\K)=\ker\det$（$\det\colon\GL(n,\K)\to\K\setminus\{0\}$ の核となる部分群；本節後半の正規部分群の例でもある），直交群 $\Or(n)=\{A\st A^{\mathsf T}A=I\}$，特殊直交群 $\SO(n)=\{A\in\Or(n)\st\det A=1\}$，ユニタリ群 $\U(n)$（\chref{ch:02} 定義~\ref{def:02-operator-types}），\textbf{特殊ユニタリ群}\index{とくしゅゆにたりぐん@特殊ユニタリ群} $\SU(n)\defeq\{U\in\U(n)\st\det U=1\}$，および Lorentz 群 $\Or(1,n-1)=\{\Lambda\st\Lambda^{\mathsf T}\eta\Lambda=\eta\}$（$\eta=\mathrm{diag}(-1,1,\dots,1)$）．
+\end{enumerate}
 \end{example}
 
 部分群 $H\subset G$ に対し，各 $g\in G$ による集合 $gH\defeq\{gh\st h\in H\}$ を（左）\textbf{剰余類}\index{ひだりじょうよるい@左剰余類}といい，その全体の集合を $G/H$ と書く（後の \chref{ch:22} 定義~\ref{def:05-group-prelim}）．有限群 $G$ において，元 $g$ の\textbf{位数}\index{げんのいすう@元の位数}とは $g^k=e$ となる最小の整数 $k\ge1$ をいう．
@@ -28,6 +35,10 @@ $H$ を有限群 $G$ の部分群とすると，左剰余類 $gH$ は $G$ を分
 $g\sim g'\defiff g^{-1}g'\in H$ は同値関係（部分群の公理）で，同値類が $gH$．$h\mapsto gh$ は $H\to gH$ の全単射．元の位数は $\{e,g,\dots,g^{k-1}\}$ という部分群の位数．
 \end{proof}
 
+\begin{remark}[Lagrange の定理の逆について]
+Lagrange の定理は部分群の位数に対する必要条件を与えるものであり，逆（「$|G|$ の任意の約数 $d$ に対して位数 $d$ の部分群が存在する」）は一般には成り立たない．最小の反例は本節後半（命題~\ref{prop:07-sign}）で定義する位数 $12$ の交代群 $\mathfrak A_4$ であり，$\mathfrak A_4$ は位数 $6$ の部分群をもたない．
+\end{remark}
+
 \subsection{群作用}
 
 \begin{definition}[群作用]\label{def:07-action}
@@ -39,11 +50,29 @@ e\cdot x=x,\qquad g\cdot(h\cdot x)=(gh)\cdot x
 を満たすものをいう（同値に，準同型 $G\to\mathrm{Bij}(X)$；ここで $\mathrm{Bij}(X)$ は $X$ から自身への全単射全体のなす群）．$x$ の\textbf{軌道} $G\cdot x=\{g\cdot x\st g\in G\}$，\textbf{固定部分群} $G_x=\{g\st g\cdot x=x\}$．作用が\textbf{推移的}とは軌道が一つであること，\textbf{自由}とはすべての $G_x$ が自明（すなわち $G_x=\{e\}$）であることをいう．
 \end{definition}
 
-\begin{proposition}[軌道・固定部分群]\label{prop:07-orbit-stabilizer}(1) 軌道は $X$ を分割する．(2) $gG_x\mapsto g\cdot x$ は剰余類の集合 $G/G_x$ から軌道 $G\cdot x$ への全単射である．特に $G$ が有限ならば $|G|=|G\cdot x|\,|G_x|$．(3) $G_{g\cdot x}=gG_xg^{-1}$．
+\begin{proposition}[軌道・固定部分群]\label{prop:07-orbit-stabilizer}
+群 $G$ が集合 $X$ に作用するとき，次が成り立つ．
+\begin{enumerate}
+\item 軌道は $X$ を分割する．
+\item $gG_x\mapsto g\cdot x$ は剰余類の集合 $G/G_x$ から軌道 $G\cdot x$ への全単射である．特に $G$ が有限ならば $|G|=|G\cdot x|\,|G_x|$．
+\item 任意の $g\in G$, $x\in X$ について $G_{g\cdot x}=gG_xg^{-1}$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $x\sim y\Leftrightarrow\exists g$, $y=g\cdot x$ は同値関係（単位元・逆元・積による）．(2) $g\cdot x=h\cdot x\Leftrightarrow h^{-1}g\in G_x\Leftrightarrow gG_x=hG_x$．定理~\ref{thm:07-lagrange}．(3) $k\cdot(g\cdot x)=g\cdot x\Leftrightarrow g^{-1}kg\in G_x$．
+(1) $x\sim y\Leftrightarrow\exists g\in G,\ y=g\cdot x$ は同値関係（単位元・逆元・積による）であり，同値類が軌道である．
+
+(2) $g\cdot x=h\cdot x\Leftrightarrow h^{-1}g\in G_x\Leftrightarrow gG_x=hG_x$ より写像は well-defined かつ単射であり，全射性も定義から従う．有限群のときは定理~\ref{thm:07-lagrange} による．
+
+(3) $k\cdot(g\cdot x)=g\cdot x\Leftrightarrow (g^{-1}kg)\cdot x=x\Leftrightarrow g^{-1}kg\in G_x\Leftrightarrow k\in gG_xg^{-1}$．
 \end{proof}
+
+\begin{example}[群作用の具体例]
+\begin{enumerate}
+\item $\SO(3)$ の $\R^3$ への通常の回転作用では，原点 $0$ の軌道は $\{0\}$，半径 $r>0$ の点の軌道は半径 $r$ の球面となり推移的ではない．単位球面 $S^2$ に制限すると作用は推移的になり，北極 $e_3=(0,0,1)$ の固定部分群は $z$ 軸回りの回転群（$\cong\SO(2)$）なので自由ではない．
+\item $\Z/n\Z$ の正 $n$ 角形の頂点集合への回転作用は，推移的かつ自由である（任意の頂点の固定部分群が自明）．
+\item $\U(1)=\{e^{\ii\theta}\st\theta\in\R\}$ の $\C^n$ への作用 $z\mapsto e^{\ii\theta}z$ は単位球面 $S^{2n-1}$ 上で自由であり（軌道空間の位相的扱いについては後の \chref{ch:22} 定義~\ref{def:05-group-prelim} 参照），軌道空間は\textbf{複素射影空間}\index{ふくそしゃえいくうかん@複素射影空間} $\C P^{n-1}\defeq S^{2n-1}/\U(1)$ である（量子力学の純粋状態の空間，後の \chref{ch:54}）．
+\end{enumerate}
+\end{example}
 
 \begin{definition}[共役作用・中心化群・中心]
 \index{きょうやくさよう@共役作用}\index{きょうやくるい@共役類}\index{ちゅうしんかぐん@中心化群}\index{ちゅうしん@中心}%
@@ -51,14 +80,20 @@ e\cdot x=x,\qquad g\cdot(h\cdot x)=(gh)\cdot x
 \end{definition}
 
 \begin{corollary}[類等式・Burnside の補題]\label{cor:07-class-equation}
-有限群 $G$ が有限集合 $X$ に作用するとき，軌道の代表 $x_1,\dots,x_r$ について
+有限群 $G$ が有限集合 $X$ に作用するとき，各 $g\in G$ の不動点集合を $X^g\defeq\{x\in X\st g\cdot x=x\}$ とおく．軌道の代表 $x_1,\dots,x_r$ について
 \[
-|X|=\sum_{i=1}^r[G:G_{x_i}],\qquad r=\frac1{|G|}\sum_{g\in G}|X^g|\quad(X^g=\{x\st g\cdot x=x\}).
+|X|=\sum_{i=1}^r[G:G_{x_i}],\qquad r=\frac1{|G|}\sum_{g\in G}|X^g|.
 \]
 特に共役作用について $|G|=|Z(G)|+\sum_{i}[G:C(x_i)]$（和は 2 元以上の共役類の代表を 1 つずつとる）．
 \end{corollary}
 \begin{proof}
-第 1 式は (1)(2)．第 2 式：$\sum_g|X^g|=|\{(g,x)\st g\cdot x=x\}|=\sum_x|G_x|=\sum_x|G|/|G\cdot x|=|G|\,r$（各軌道 $O$ について $\sum_{x\in O}1/|O|=1$）．共役作用で固定部分群は中心化群 $C(x)$，一点軌道は中心の元．
+第 1 式は命題~\ref{prop:07-orbit-stabilizer}(1)(2) による．
+
+第 2 式は集合 $S\defeq\{(g,x)\in G\times X\st g\cdot x=x\}$ の元数を $g$ ごと・$x$ ごとに 2 通りに数えることで得る．$X$ を軌道 $O_1,\dots,O_r$ に分割すると，命題~\ref{prop:07-orbit-stabilizer}(2) により $|G_x|=|G|/|G\cdot x|$ なので
+\[
+\sum_{g\in G}|X^g|=|S|=\sum_{x\in X}|G_x|=|G|\sum_{i=1}^r\sum_{x\in O_i}\frac{1}{|O_i|}=|G|\sum_{i=1}^r 1=|G|\,r.
+\]
+共役作用では固定部分群が中心化群 $C(x)$，一点軌道が中心の元であることから類等式が従う．
 \end{proof}
 
 \begin{corollary}\label{cor:07-p-group}
@@ -75,6 +110,10 @@ $|G|=p^n$（$p$ 素数，$n\ge1$）ならば $Z(G)\ne\{e\}$．
 部分群 $N\subset G$ が\textbf{正規}であるとは，すべての $g$ で $gNg^{-1}=N$ となることをいう．このとき剰余類の集合 $G/N$ は $(gN)(hN)=ghN$ で群になる（\textbf{商群}；well-defined 性は $g'=gn$, $h'=hm$ について $g'h'=gh(h^{-1}nh)m$ から）．
 \end{definition}
 
+\begin{remark}[非正規部分群では商の演算が定まらないこと]
+一般の部分群 $H$ では，代表元の選び方によって左剰余類の積が変わるため $(gH)(hH)=ghH$ は well-defined にならない．例えば $\mathfrak S_3$ の部分群 $H=\{e,(12)\}$ では $(13)H=\{(13),(123)\}$，$(23)H=\{(23),(132)\}$ であるが，$(13)(23)=(132)$ と $(123)(23)=(12)$ は異なる左剰余類に属する（実際 $(132)H=\{(132),(23)\}\ne H=(12)H$）．代表元の取り替え $g'=gn$ で現れる共役 $h^{-1}nh$ が再び部分群に収まること，すなわち正規条件 $h^{-1}Nh=N$ がちょうど必要になる．
+\end{remark}
+
 \begin{theorem}[準同型定理]\label{thm:07-iso}準同型 $\phi\colon G\to H$ について，$\ker\phi$ は正規部分群で，$G/\ker\phi\to\phi(G)$, $g\ker\phi\mapsto\phi(g)$ は群の同型である．さらに，$N\subset\ker\phi$ を満たす正規部分群 $N$ について，$\phi$ は $\bar\phi\circ\pi$（$\pi\colon G\to G/N$）と一意に分解する（商群の普遍性）．
 \end{theorem}
 \begin{proof}
@@ -84,12 +123,15 @@ $\phi(gkg^{-1})=\phi(g)\phi(g)^{-1}=e$ ($k\in\ker\phi$)．写像の well-defined
 部分集合 $A,B\subset G$ の積を $AB\defeq\{ab\st a\in A,\ b\in B\}$ と定める．
 
 \begin{theorem}[第 2・第 3 同型定理]\label{thm:07-iso23}
-(1) $H$ が部分群，$N$ が正規部分群ならば $HN$ は部分群，$H\cap N$ は $H$ の正規部分群で $H/(H\cap N)\cong HN/N$．
-(2) $N\subset M$ がともに $G$ の正規部分群ならば $M/N$ は $G/N$ の正規部分群で $(G/N)/(M/N)\cong G/M$．
+\begin{enumerate}
+\item $H$ が部分群，$N$ が正規部分群ならば $HN$ は部分群，$H\cap N$ は $H$ の正規部分群で $H/(H\cap N)\cong HN/N$．
+\item $N\subset M$ がともに $G$ の正規部分群ならば $M/N$ は $G/N$ の正規部分群で $(G/N)/(M/N)\cong G/M$．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) $hnh'n'=hh'(h'^{-1}nh')n'$ から $HN$ は積で閉じ，逆元も同様．$H\to HN/N$, $h\mapsto hN$ は全射（$hnN=hN$）で核は $H\cap N$．定理~\ref{thm:07-iso}．
-(2) $G/N\to G/M$, $gN\mapsto gM$ は well-defined な全射準同型で核は $M/N$．定理~\ref{thm:07-iso}．
+(1) $hnh'n'=hh'(h'^{-1}nh')n'$ から $HN$ は積で閉じ，逆元も $(hn)^{-1}=h^{-1}(hn^{-1}h^{-1})\in HN$ と閉じる．$H\to HN/N$, $h\mapsto hN$ は全射（$hnN=hN$）で核は $H\cap N$ なので，定理~\ref{thm:07-iso} による．
+
+(2) $G/N\to G/M$, $gN\mapsto gM$ は $N\subset M$ により well-defined な全射準同型で核は $M/N$ なので，定理~\ref{thm:07-iso} による．
 \end{proof}
 
 \subsection{対称群と置換の符号}
@@ -109,6 +151,12 @@ $\mathfrak S_n$ の任意の元は互換の積であり，準同型 $\operatorna
 \end{proof}
 
 \subsection{直積と半直積}
+
+$\R^n$ 上の剛体変換 $T_{(a,A)}(x)=Ax+a$（$a\in\R^n$, $A\in\Or(n)$）を合成すると
+\[
+T_{(a,A)}\bigl(T_{(b,B)}(x)\bigr)=A(Bx+b)+a=(AB)x+(a+Ab)
+\]
+となり，並進成分は単なる和 $a+b$ ではなく「先の回転 $A$ が後の並進 $b$ に作用した $a+Ab$」になる．このように，一方の群が他方に自己同型として作用しながら合成される構造を一般化したものが半直積である．
 
 \begin{definition}[半直積]\label{def:07-semidirect}
 \index{はんちょくせき@半直積}%

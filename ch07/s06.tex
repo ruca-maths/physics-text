@@ -8,18 +8,34 @@
 $v\ne0$ は，$\eta(v,v)<0$ のとき\textbf{時間的}，$>0$ のとき\textbf{空間的}，$=0$ のとき\textbf{光的}（null）という．$0$ を空間的に含める約束もあるが，本書では $0$ はどれにも含めない．
 \end{definition}
 
-\begin{theorem}[時間的ベクトルの直交補空間]\label{thm:07-lorentz-perp}$(V,\eta)$ を Minkowski ベクトル空間，$t$ を時間的ベクトルとする．このとき $V=\R t\oplus t^\perp$（$t^\perp=\{v\mid\eta(t,v)=0\}$）であり，$\eta|_{t^\perp}$ は正定値である．
+\begin{example}
+$\R^{1,1}=(\R^2,\eta)$（$\eta\bigl((t,x),(t,x)\bigr)=-t^2+x^2$）において，$(2,1)$ は $\eta=-3<0$ なので時間的，$(1,2)$ は $\eta=3>0$ なので空間的，$(1,1)$ と $(1,-1)$ は $\eta=0$ なので光的である．
+\end{example}
+
+\begin{theorem}[時間的ベクトルの直交補空間]\label{thm:07-lorentz-perp}$(V,\eta)$ を Minkowski ベクトル空間，$t$ を時間的ベクトルとする．このとき $V=\R t\oplus t^\perp$（$t^\perp=\{v\st\eta(t,v)=0\}$）であり，$\eta|_{t^\perp}$ は正定値である．
 \end{theorem}
 \begin{proof}
 $v=\frac{\eta(t,v)}{\eta(t,t)}t+\Bigl(v-\frac{\eta(t,v)}{\eta(t,t)}t\Bigr)$ で第 2 項は $t^\perp$ に属し，$\R t\cap t^\perp=0$（$\eta(t,t)\ne0$）なので直和．
 $t^\perp$ に任意の内積を入れて \chref{ch:02} 定理~\ref{thm:02-simultaneous}(1) を適用すると，$\eta(u_j,u_k)=\mu_j\delta_{jk}$ となる $t^\perp$ の基底 $u_2,\dots,u_n$ が得られる．$\eta$ は非退化で $V=\R t\oplus t^\perp$ は $\eta$ に関する直交直和なので，$\eta|_{t^\perp}$ も非退化であり（$w\in t^\perp$ が $t^\perp$ と直交すれば $t$ とも直交するので $w=0$），すべての $\mu_j\ne0$ である．$u_j$ を $|\mu_j|^{-1/2}$ 倍し，$u_1=t/\sqrt{-\eta(t,t)}$ と合わせると，$V$ の基底で $\eta$ が対角成分 $-1,\epsilon_2,\dots,\epsilon_n$（$\epsilon_j\in\{1,-1\}$）の対角行列となるものが得られる．Sylvester の慣性法則（\chref{ch:02} 定理~\ref{thm:02-sylvester}）により $-1$ の個数は $1$ なので，すべての $\epsilon_j=1$．
 \end{proof}
 
+\begin{remark}[時間的でないベクトルに対する反例]
+定理~\ref{thm:07-lorentz-perp} で「時間的」という仮定は本質的である．(i) 光的ベクトル $l=(1,1)\in\R^{1,1}$ では $\eta(l,l)=0$ より $l\in l^\perp$（実際 $l^\perp=\R l$）となるため $\R l\cap l^\perp\ne\{0\}$ であり，直和分解 $V=\R l\oplus l^\perp$ 自体が成り立たない．(ii) 空間的ベクトル $s$ では $\eta(s,s)>0$ より $V=\R s\oplus s^\perp$ は成り立つが，$\eta|_{s^\perp}$ は正定値ではなく不定値である．
+\end{remark}
+
 \begin{corollary}[逆 Cauchy--Schwarz 不等式]\label{cor:07-reverse-CS}$u$ が時間的ならば，任意の $v$ について $\eta(u,v)^2\ge\eta(u,u)\eta(v,v)$ であり，等号は $v\in\R u$ のときに限る．特に $u,v$ がともに時間的ならば $|\eta(u,v)|\ge\sqrt{\eta(u,u)\eta(v,v)}>0$．
 \end{corollary}
 \begin{proof}
-$v=au+w$, $w\in u^\perp$ と分解すると $\eta(u,v)^2-\eta(u,u)\eta(v,v)=-\eta(u,u)\eta(w,w)\ge0$（定理~\ref{thm:07-lorentz-perp}）で，等号は $w=0$ のとき．
+定理~\ref{thm:07-lorentz-perp} により $v=au+w$（$w\in u^\perp$）と分解すると，$\eta(u,v)=a\eta(u,u)$，および $\eta(v,v)=a^2\eta(u,u)+\eta(w,w)$ であるから，
+\[
+\eta(u,v)^2-\eta(u,u)\eta(v,v)=-\eta(u,u)\eta(w,w)\ge0
+\]
+が $\eta(u,u)<0$ と $\eta(w,w)\ge0$ より従い，等号は $\eta(w,w)=0$ すなわち $w=0$ のときに限る．
 \end{proof}
+
+\begin{remark}
+空間的ベクトル同士では不等号の向きは確定しない．例えば $\R^{1,2}$ の直交する空間的ベクトル $(0,1,0),(0,0,1)$ では $\eta(u,v)^2=0<1=\eta(u,u)\eta(v,v)$ だが，$\R^{1,1}$ の空間的ベクトル $(0,1),(1,2)$ では $\eta(u,v)^2=4>3=\eta(u,u)\eta(v,v)$ となる．
+\end{remark}
 
 部分集合 $C\subset V$ が正のスカラー倍と和で閉じている（すなわち $u,v\in C$ かつ $\lambda,\mu\ge0$（少なくとも一方 $>0$）に対して $\lambda u+\mu v\in C$ である）とき，$C$ を\textbf{凸錐}\index{とつすい@凸錐}という．
 
@@ -37,18 +53,18 @@ $u+v\in C_+$（凸錐）．系~\ref{cor:07-reverse-CS} と命題~\ref{prop:07-co
 \end{proof}
 
 \begin{physics}
-\textbf{固有時間と双子のパラドックス.}
+\textbf{固有時間と双子のパラドックス．}
 特殊相対論（後の \chref{ch:39}）では時空を 4 次元のアフィン空間（後の \chref{ch:32} 定義~\ref{def:32-affine-space}）とし，その平行移動の空間（並進空間）が Minkowski ベクトル空間 $(V,\eta)$ である（$c=1$）．慣性運動する観測者が事象 $p$ から事象 $q$ へ進むとき，変位 $q-p$ は未来向きの時間的ベクトルで，観測者の時計の経過時間（固有時間）は $\tau(q-p)$ である．
 別の観測者が途中の事象 $r$ で向きを変えて（$p\to r\to q$）進むとき，その固有時間は $\tau(r-p)+\tau(q-r)$ であり，逆三角不等式（定理~\ref{thm:07-reverse-triangle}）により $\tau(q-p)$ \emph{以下}である．すなわち「旅をした双子のほうが若い」という結論は，Lorentz 型内積の符号数から従う幾何学的事実であり，加速度の効果などの追加の仮定を要しない．
 定理~\ref{thm:07-lorentz-perp} は，各観測者（4 元速度 $t$）が時空を「自分の時間方向 $\R t$」と「自分にとっての同時刻空間 $t^\perp$（Euclid 空間）」に分解することを意味し，同時刻の相対性は $t^\perp$ が $t$ に依存することにほかならない．
 \end{physics}
 
 \begin{proposition}[ブーストと速度の合成]\label{prop:07-boost}
-$\R^{1,1}\defeq(\R^2,\eta)$（$\eta=\mathrm{diag}(-1,1)$）において，$\Or(1,1)$ の単位元を含む連結成分の元は
+$\R^{1,1}\defeq(\R^2,\eta)$（$\eta=\mathrm{diag}(-1,1)$）において，$\Or(1,1)\subset\R^{2\times 2}$（部分空間位相）の単位元を含む連結成分の元は
 \[
 \Lambda(\theta)=\begin{pmatrix}\cosh\theta&\sinh\theta\\\sinh\theta&\cosh\theta\end{pmatrix}\qquad(\theta\in\R)
 \]
-であり，$\Lambda(\theta)\Lambda(\theta')=\Lambda(\theta+\theta')$．ブースト $\Lambda(\theta)$ をその速度 $v=\tanh\theta\in(-1,1)$ で表し，$\Lambda(\theta)\Lambda(\theta')$ の速度を $v\oplus v'$ と書く（直和の記号ではない）と，速度の合成則は
+であり，$\Lambda(\theta)\Lambda(\theta')=\Lambda(\theta+\theta')$．静止時間軸 $(1,0)^{\mathsf T}$ の像が $\Lambda(\theta)\binom{1}{0}=\cosh\theta\binom{1}{\tanh\theta}$ となることから，傾き $v=\tanh\theta\in(-1,1)$ をブースト $\Lambda(\theta)$ の速度と呼ぶ（$\gamma\defeq\cosh\theta=(1-v^2)^{-1/2}$ とおけば $\Lambda(\theta)=\gamma\begin{psmallmatrix}1&v\\v&1\end{psmallmatrix}$）．$\Lambda(\theta)\Lambda(\theta')$ の速度を $v\oplus v'$ と書く（直和の記号ではない）と，速度の合成則は
 \[
 v\oplus v'=\frac{v+v'}{1+vv'}\qquad(|v|,|v'|<1)
 \]
