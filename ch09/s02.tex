@@ -1,17 +1,32 @@
 \section{Baire の定理の帰結}\label{sec:09-2}
 
+距離空間の完備性は，Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）を通じて Banach 空間の三大基本定理——一様有界性原理・開写像定理・閉グラフ定理——をもたらす．これらはいずれも「各点での情報やグラフの閉性から作用素全体の一様評価・有界性を導く」強力な道具であり，完備性を落とすと成り立たない（反例~\ref{rem:09-counter}(4) および下記の注意~\ref{rem:09-open-mapping-caution}）．
+
 \begin{theorem}[一様有界性原理（Banach--Steinhaus）]\label{thm:09-ubp}$X$ を Banach 空間，$\{T_\alpha\}\subset\Bop(X,Y)$ とする．各 $x$ で $\sup_\alpha\norm{T_\alpha x}<\infty$ ならば $\sup_\alpha\norm{T_\alpha}<\infty$．
 \end{theorem}
 \begin{proof}
-$F_n=\{x\mid\sup_\alpha\norm{T_\alpha x}\le n\}$ は閉集合で $X=\bigcup F_n$．Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）により，ある $F_n$ が球 $\bar B(x_0,r)$ を含む．$\norm x\le r$ ならば $\norm{T_\alpha x}\le\norm{T_\alpha(x_0+x)}+\norm{T_\alpha x_0}\le2n$，よって $\norm{T_\alpha}\le2n/r$．
+$F_n=\{x\st\sup_\alpha\norm{T_\alpha x}\le n\}$ は閉集合で $X=\bigcup F_n$．Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）により，ある $F_n$ が球 $\bar B(x_0,r)$ を含む．$\norm x\le r$ ならば $\norm{T_\alpha x}\le\norm{T_\alpha(x_0+x)}+\norm{T_\alpha x_0}\le2n$，よって $\norm{T_\alpha}\le2n/r$．
 \end{proof}
 
 \begin{theorem}[開写像定理]\label{thm:09-open-mapping}Banach 空間の間の全射有界作用素 $T\colon X\to Y$ は開写像である．特に全単射な有界作用素の逆は有界である（\textbf{逆写像定理}）．
 \end{theorem}
 \begin{proof}
-$B_r$ を半径 $r$ の開球とする．$Y=\bigcup_n\overline{T(B_n)}$ に Baire の範疇定理を適用すると，ある $\overline{T(B_n)}$ が内点をもち，対称性と凸性（$\overline{T(B_n)}-\overline{T(B_n)}\subset\overline{T(B_{2n})}$）から，ある $\delta>0$ で $B^Y_\delta\subset\overline{T(B_1)}$，スケールして $B^Y_{\delta2^{-k}}\subset\overline{T(B_{2^{-k}})}$．
-$y\in B^Y_{\delta/2}$ について，$x_1\in B_{1/2}$ を $\norm{y-Tx_1}<\delta/4$ に，$x_2\in B_{1/4}$ を $\norm{y-Tx_1-Tx_2}<\delta/8$ に，と順にとれば，$x=\sum x_k$ は収束して $\norm x<1$, $Tx=y$．よって $B^Y_{\delta/2}\subset T(B_1)$ で，平行移動とスケールにより $T$ は開写像．
+$B_r$ を原点中心・半径 $r$ の開球とする．$T$ は全射なので $Y=\bigcup_{n=1}^\infty\overline{T(B_n)}$ であり，完備空間 $Y$ に Baire の範疇定理を適用すると，ある $n$ に対し $\overline{T(B_n)}$ が内点 $y_0$ をもつ．すなわちある $r>0$ で $B^Y(y_0,r)\subset\overline{T(B_n)}$ である．このとき $\overline{T(B_n)}$ の対称性（$-B_n=B_n$）と凸性から
+\[
+B^Y(0,r)=B^Y(y_0,r)-y_0\subset\overline{T(B_n)}-\overline{T(B_n)}\subset\overline{T(B_{2n})}=2n\,\overline{T(B_1)}
+\]
+となる（$z_1,z_2\in\overline{T(B_n)}$ に対し $Tx_k\to z_1$, $Tx'_k\to z_2$ となる $x_k,x'_k\in B_n$ をとれば $x_k-x'_k\in B_{2n}$ で $T(x_k-x'_k)\to z_1-z_2$）．よって $\delta\defeq r/(2n)>0$ とおけば $B^Y_\delta\subset\overline{T(B_1)}$ であり，スケールして $B^Y_{\delta2^{-k}}\subset\overline{T(B_{2^{-k}})}$ を得る．
+
+$y\in B^Y_{\delta/2}$ について，$x_1\in B_{1/2}$ を $\norm{y-Tx_1}<\delta/4$ に，$x_2\in B_{1/4}$ を $\norm{y-Tx_1-Tx_2}<\delta/8$ に，と順にとれば，$\sum\norm{x_k}<1$ より完備な $X$ で $x=\sum x_k$ は収束して $\norm x<1$, $Tx=y$ となる．よって $B^Y_{\delta/2}\subset T(B_1)$ であり，平行移動とスケールにより $T$ は開写像である．
 \end{proof}
+
+\begin{remark}[開写像定理・逆写像定理における仮定の必要性]\label{rem:09-open-mapping-caution}
+終域の完備性や全射性を落とすと定理~\ref{thm:09-open-mapping} は成り立たない．
+\begin{enumerate}
+\item \emph{完備性の欠如：} 恒等写像 $I\colon(C([0,1]),\norm\cdot_\infty)\to(C([0,1]),\norm\cdot_1)$ は有界全単射（$\norm f_1\le\norm f_\infty$）だが，終域 $(C([0,1]),\norm\cdot_1)$ は完備でなく，列 $f_n(x)=\max(0,1-nx)$ について $\norm{f_n}_\infty=1$ かつ $\norm{f_n}_1=\frac1{2n}\to 0$ なので $I^{-1}$ は非有界である．
+\item \emph{全射性の欠如：} $\ell^2$ 上の対角作用素 $D(x_n)_{n\ge 1}=(x_n/n)_{n\ge 1}$ は Banach 空間の間の有界単射だが全射でなく，$\norm{De_n}=1/n\to 0$ より像上の逆写像 $D^{-1}\colon\im D\to\ell^2$ は非有界である（反例~\ref{rem:09-counter}(3)）．
+\end{enumerate}
+\end{remark}
 
 \begin{theorem}[閉グラフ定理]\label{thm:09-closed-graph}Banach 空間の間の線形写像 $T\colon X\to Y$ のグラフ $\{(x,Tx)\}$ が $X\times Y$ で閉ならば $T$ は有界である．
 \end{theorem}
@@ -32,7 +47,16 @@ Banach 空間 $X$ 上の $T_n\in\Bop(X,Y)$ が各 $x$ で収束するならば�
 
 \begin{example}[Fourier 級数の発散]
 \index{1じげんとーらす@1 次元トーラス}%
-$1$ 次元トーラス $\T\defeq\R/2\pi\Z$ 上の連続関数（$2\pi$-周期連続関数）の Fourier 級数（後の \chref{ch:13} \S\ref{sec:13-4}）の部分和作用素 $S_N\colon C(\T)\to\C$，$S_Nf(0)\defeq\sum_{|k|\le N}\hat f(k)=\int_{-\pi}^\pi D_N(\theta)f(\theta)\,\dd\theta$（$\hat f(k)=\frac1{2\pi}\int_{-\pi}^\pi f(\theta)e^{-\ii k\theta}\,\dd\theta$）のノルムは Dirichlet 核 $D_N(\theta)=\frac1{2\pi}\sum_{|k|\le N}e^{\ii k\theta}$ の $L^1([-\pi,\pi])$ ノルム $\int_{-\pi}^\pi|D_N(\theta)|\,\dd\theta\sim\frac4{\pi^2}\log N\to\infty$（詳しい計算は後の \chref{ch:13} 定理~\ref{thm:13-dirichlet-pointwise} 参照）なので，一様有界性原理により，$0$ で Fourier 級数が発散する連続関数が存在する．
+$1$ 次元トーラス $\T\defeq\R/2\pi\Z$ 上の連続関数（$2\pi$-周期連続関数）の Fourier 級数（後の \chref{ch:13} \S\ref{sec:13-4}）を考え，原点での部分和作用素 $S_N\colon C(\T)\to\C$ を
+\[
+S_Nf(0)\defeq\sum_{|k|\le N}\hat f(k)=\int_{-\pi}^\pi D_N(\theta)f(\theta)\,\dd\theta
+\qquad\Bigl(\hat f(k)\defeq\frac1{2\pi}\int_{-\pi}^\pi f(\theta)e^{-\ii k\theta}\,\dd\theta\Bigr)
+\]
+と定める．ここで $D_N(\theta)\defeq\frac1{2\pi}\sum_{|k|\le N}e^{\ii k\theta}$ は Dirichlet 核であり，作用素ノルム $\norm{S_N}$ は $D_N$ の $L^1([-\pi,\pi])$ ノルムに一致して
+\[
+\norm{S_N}=\int_{-\pi}^\pi|D_N(\theta)|\,\dd\theta\sim\frac4{\pi^2}\log N\to\infty\qquad(N\to\infty)
+\]
+となる（詳しい計算は後の \chref{ch:13} 定理~\ref{thm:13-dirichlet-pointwise} 参照）．したがって一様有界性原理（定理~\ref{thm:09-ubp}）の対偶により，$\sup_N|S_Nf(0)|=\infty$ すなわち $0$ で Fourier 級数が発散する連続関数 $f\in C(\T)$ が存在する．
 \end{example}
 
 \subsection*{\S\ref{sec:09-2} の演習}
