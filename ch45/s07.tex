@@ -43,6 +43,9 @@ Schwarzschild データでは $A=16\pi m^2$（命題~\ref{prop:45-kerr-area}）�
 \begin{theorem}[Hawking の面積定理]\label{thm:45-area}
 \RLabel{引用}\cite{R17}, \cite{R02}．光的エネルギー条件を満たす強漸近的に予測可能な時空で，事象の地平面の断面積は未来に向かって減少しない．
 \end{theorem}
+\begin{remark}[面積定理の証明の概略]\label{rem:45-area-sketch}
+事象の地平面 $\mathcal H^+$ は未来に延長不可能な光的測地線（生成線）で生成される．もし $\mathcal H^+$ 上のある点で生成線束の光的膨張 $\theta<0$ になると，光的エネルギー条件と光的 Raychaudhuri 方程式（\chref{ch:45} 定理~\ref{thm:45-null-raychaudhuri}・定理~\ref{thm:45-focal-null}）により有限のアフィン径数で焦点が生じ，その先の生成線は $\mathcal H^+$ を離れてブラックホール内部へ入ることになり，強漸近的予測可能性と矛盾する．したがって $\mathcal H^+$ 上では常に $\theta\ge 0$ であり，断面積要素の微分 $\frac{\dd}{\dd\lambda}(\dd A)=\theta\,\dd A\ge 0$ から面積の非減少性が従う．
+\end{remark}
 
 \subsection{表面重力とブラックホール力学の法則}
 
@@ -54,6 +57,9 @@ Schwarzschild データでは $A=16\pi m^2$（命題~\ref{prop:45-kerr-area}）�
 \]
 この係数関数 $\kappa$ を（$\chi$ に関する）\textbf{表面重力}という．漸近的に平坦な定常軸対称時空では，空間無限遠で $g(K,K)\to-1$ に正規化した時間的 Killing 場 $K$ と閉軌道が周期 $2\pi$ の軸対称 Killing 場 $\Phi$ を用いて $\chi=K+\Omega_H\Phi$ と正規化することで $\kappa$ が一意に定まり，係数 $\Omega_H$ を\textbf{地平面の角速度}\index{ちへいめんのかくそくど@地平面の角速度}という．
 \end{definition}
+\begin{remark}[表面重力 $\kappa$ の物理的意味]\label{rem:45-kappa-meaning}
+静的ブラックホールにおいて地平面近傍に静止する観測者が感じる固有加速度 $a$ は地平面で発散するが，無限遠からの赤方偏移因子 $V=\sqrt{-g(K,K)}$ を掛けた量 $\lim_{r\to r_+}V\,a=\kappa$ は有限値に収束する．すなわち表面重力 $\kappa$ は，無限遠の観測者が質量のないロープで地平面直上の単位質量物体を支えるのに必要な張力（赤方偏移された加速度）に対応する．
+\end{remark}
 
 \begin{proposition}[Kerr ブラックホールの表面重力と質量変分]\label{prop:45-kerr-surface-gravity}
 $m>0$, $|a|<m$ の Kerr 時空（定義~\ref{def:45-kerr}，角運動量 $J=am$，$r_+=m+\sqrt{m^2-a^2}$，$A=4\pi(r_+^2+a^2)=8\pi mr_+$ は命題~\ref{prop:45-kerr-area}）において，Kerr 座標の事象の地平面 $\mathcal H^+=\{r=r_+\}$ は Killing ベクトル場 $\chi=\partial_v+\Omega_H\partial_{\tilde\phi}$ の Killing 地平面であり，地平面の角速度と表面重力は
@@ -190,10 +196,30 @@ m_{\mathrm B}(u)\defeq\frac{1}{4\pi G}\int_{S^2_u}M_{\mathrm B}(u,\vartheta,\phi
 さらに $m_{\mathrm B}(u)\ge 0$ であり（Bondi 正質量定理，Schoen--Yau 1982），$u\to-\infty$ で $m_{\mathrm B}(u)\to m_{\mathrm{ADM}}$ へ漸近する．
 \end{theorem}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \draw[thick] (0,-2.0) -- (2.2,0) -- (0,2.0);
+  \draw[thick, dashed] (0,-2.0) -- (0,2.0);
+  \fill[black] (2.2,0) circle (2pt) node[right, font=\footnotesize] {$i^0$（$m_{\mathrm{ADM}}$ 不変）};
+  \fill[black] (0,2.0) circle (1.6pt) node[above, font=\footnotesize] {$i^+$};
+  \fill[black] (0,-2.0) circle (1.6pt) node[below, font=\footnotesize] {$i^-$};
+  \draw[thick, blue!75!black] (0,-0.2) .. controls (1.0,-0.1) .. (2.2,0) node[midway, below, font=\scriptsize] {$\Sigma$（ADM 質量）};
+  \draw[thick, green!55!black] (0,0.15) -- (1.45,0.75);
+  \draw[thick, green!55!black] (0,0.85) -- (0.85,1.35);
+  \fill[green!50!black] (1.45,0.75) circle (1.6pt) node[right, font=\scriptsize] {$u_1$（$m_{\mathrm B}(u_1)$）};
+  \fill[green!50!black] (0.85,1.35) circle (1.6pt) node[right, font=\scriptsize] {$u_2$（$m_{\mathrm B}(u_2)<m_{\mathrm B}(u_1)$）};
+  \draw[->, thick, orange!85!black, decorate, decoration={snake, amplitude=1.3pt, segment length=5pt}] (0.2,0.45) -- (1.1,1.0);
+  \node[font=\scriptsize, orange!70!black, left] at (0.0,0.5) {重力波 $N_{AB}$};
+  \node[font=\footnotesize, above right] at (1.2,1.1) {$\mathscr I^+$};
+\end{tikzpicture}
+\caption{空間的無限遠 $i^0$ で定義される時間不変な ADM 質量 $m_{\mathrm{ADM}}$ と，未来光的無限遠 $\mathscr I^+$ 上の遅延時刻 $u_1<u_2$ に沿って重力波放射（ニューステンソル $N_{AB}$）により減少する Bondi 質量 $m_{\mathrm B}(u)$ の関係．}\label{fig:45b-adm-bondi-mass}
+\end{figure}
+
 \begin{center}
-\small
+\footnotesize
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lllll}
+\begin{tabular}{p{0.14\linewidth}p{0.19\linewidth}p{0.16\linewidth}p{0.21\linewidth}p{0.20\linewidth}}
 \hline
 質量概念 & 評価場所・対象 & 対称性の仮定 & 時間依存性と主要性質 & 対称群・参照 \\
 \hline
