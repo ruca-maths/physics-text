@@ -56,7 +56,7 @@ $\eta_t$ を時間依存ベクトル場 $u_t$ の流れとし，$\rho_t\in C^\in
 Cauchy 応力テンソル $\sigma$ に具体的な物質の\textbf{構成則}を与えると，物理学の標準的な偏微分方程式が導かれる：
 \begin{enumerate}
 \item \emph{非圧縮完全流体（Euler 方程式）}：$\sigma=-p\,g^{-1}$（$p$ は圧力関数）とおくと $(\dvg\sigma)^i=-g^{ij}\partial_j p=-(\grad p)^i$ となり，密度一定のとき（単位 $\rho=1$ で）次節の非圧縮 Euler 方程式 $\partial_t u+\nabla_u u=-\grad p$ を得る．
-\item \emph{非圧縮粘性流体（Navier--Stokes 方程式）}：速度場の対称化勾配（変形速度テンソル）$(\operatorname{Def}u)_{ij}\defeq\frac12(\nabla_i u_j+\nabla_j u_i)$ に対し，粘性率（動的粘性係数）$\mu>0$ を用いて $\sigma=-p\,g^{-1}+2\mu(\operatorname{Def}u)^{\sharp\sharp}$ とおくと，
+\item \emph{非圧縮粘性流体（Navier--Stokes 方程式）}：一様な剛体回転では流体粒子間の相対滑りがなく内部摩擦が生じないため，粘性応力は速度勾配の反対称部分（渦度）には依らず対称化勾配（変形速度テンソル）$(\operatorname{Def}u)_{ij}\defeq\frac12(\nabla_i u_j+\nabla_j u_i)$ に対し，粘性率（動的粘性係数）$\mu>0$ を用いて $\sigma=-p\,g^{-1}+2\mu(\operatorname{Def}u)^{\sharp\sharp}$ とおくと，
 \[
 \rho(\partial_t u+\nabla_u u)=-\grad p+2\mu\dvg(\operatorname{Def}u)+\rho b
 \]
@@ -80,6 +80,44 @@ U_{\mathrm P}(y)=\frac{G}{2\rho\nu}\bigl(h^2-y^2\bigr)
 \end{enumerate}
 \end{example}
 
+平行平板間の Poiseuille--Couette 層流の速度分布と非粘性極限 $\nu\downarrow 0$ における壁面境界層の特異性を図~\ref{fig:37b-poiseuille-couette} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % Left: Poiseuille (parabolic) & Couette (linear)
+  \begin{scope}
+    \draw[very thick] (-1.6,1.2) -- (1.8,1.2);
+    \draw[very thick] (-1.6,-1.2) -- (1.8,-1.2);
+    \draw[gray!70] (-0.8,-1.2) -- (-0.8,1.2);
+    % Poiseuille parabola U(y) = 1.6*(1 - (y/1.2)^2)
+    \draw[very thick,blue!75!black,smooth] plot[domain=-1.2:1.2,samples=40] ({-0.8 + 1.65*(1 - (\x/1.2)*(\x/1.2))}, \x);
+    \foreach \y in {-0.8,-0.4,0,0.4,0.8} {
+      \draw[->,blue!75!black] (-0.8,\y) -- ({-0.8 + 1.65*(1 - (\y/1.2)*(\y/1.2))},\y);
+    }
+    % Couette linear profile (dashed red)
+    \draw[thick,dashed,red!75!black] (-0.8,-1.2) -- (1.4,1.2);
+    \node[right,blue!75!black] at (0.85,0) {\scriptsize Poiseuille};
+    \node[right,red!75!black] at (0.55,0.92) {\scriptsize Couette};
+    \node[left] at (-1.6,1.2) {\scriptsize $y=+h$};
+    \node[left] at (-1.6,-1.2) {\scriptsize $y=-h$};
+    \node[below] at (0.1,-1.5) {\small (a) 平行平板間の層流分布};
+  \end{scope}
+  % Right: Boundary layer singularity as nu -> 0
+  \begin{scope}[xshift=5.6cm]
+    \draw[very thick] (-1.5,-1.2) -- (2.1,-1.2) node[right] {\scriptsize 壁面 $y=0$};
+    \draw[->,gray!70] (-1.2,-1.2) -- (-1.2,1.5) node[above] {\scriptsize $y$};
+    % Euler slip profile (constant U_0)
+    \draw[thick,dashed,red!75!black] (1.3,-1.2) -- (1.3,1.35) node[above] {\scriptsize Euler（滑り）};
+    % Viscous boundary layer (sharp transition near y=0, thickness delta ~ sqrt(nu))
+    \draw[very thick,blue!75!black] (-1.2,-1.2) .. controls (0.6,-1.18) and (1.15,-0.9) .. (1.28,-0.45) -- (1.3,1.35);
+    \draw[<->,green!55!black,thick] (-1.45,-1.2) -- (-1.45,-0.55) node[midway,left] {\scriptsize $\delta\sim\sqrt{\nu}$};
+    \node[below] at (0.3,-1.5) {\small (b) 非粘性極限 $\nu\downarrow 0$ の境界層};
+  \end{scope}
+\end{tikzpicture}
+\caption{平行平板間の Poiseuille 流（放物線分布，青）と Couette 流（線形分布，赤破線）の速度プロファイル（a），および非粘性極限 $\nu\downarrow 0$ で壁面近傍に形成される境界層の特異性（b；例~\ref{ex:37b-poiseuille-couette}）．}\label{fig:37b-poiseuille-couette}
+\end{figure}
+
 \begin{example}[圧縮性順圧流と 1 次元浅水波の保存則]\label{ex:37b-compressible-conservation}
 補題~\ref{lem:37b-reynolds}(2) と定理~\ref{thm:37b-cauchy-eom} において非圧縮条件 $\dvg u=0$ を外し，構成則 $\sigma=-p(\rho)g^{-1}$（圧力が密度のみの関数 $p=p(\rho)$ である\textbf{順圧流体}）および $b=0$ を $\R^n$ 上で課すと，質量保存則と Cauchy の運動方程式は連続体力学の保存則型偏微分方程式系
 \[
@@ -93,7 +131,7 @@ U_{\mathrm P}(y)=\frac{G}{2\rho\nu}\bigl(h^2-y^2\bigr)
 \end{example}
 
 \begin{exercise}\label{ex:37b-s1-bernoulli}
-$\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，ベクトル恒等式 $(\mathbf u\cdot\nabla)\mathbf u=\frac12\nabla|\mathbf u|^2-\mathbf u\times(\rot\mathbf u)$ を用いて，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}）を示せ．
+$\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}）を示せ．
 \end{exercise}
 \begin{solution}
 Euler 方程式に上記のベクトル恒等式を代入すると $-\mathbf u\times(\rot\mathbf u)=-\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)$ となる．右辺の勾配ベクトルに速度 $\mathbf u$ との内積をとると左辺は $\mathbf u\cdot(\mathbf u\times\rot\mathbf u)=0$ ゆえ $\mathbf u\cdot\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)=0$ である．流線 $\dot\gamma(t)=\mathbf u(\gamma(t))$ に沿った微分 $\frac{\dd}{\dd t}\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)(\gamma(t))$ が $0$ となるため，Bernoulli 量は各流線に沿って保存する．

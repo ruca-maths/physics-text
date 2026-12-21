@@ -19,6 +19,8 @@ $\pair{\dd J_x(v)}{\xi}=\dd J^\xi_x(v)=\omega(\xi_M(x),v)$．第 1 式はこれ�
 \RLabel{引用}\cite{C03}．Lie 群 $K$ が多様体 $N$ に自由かつ固有に（写像 $K\times N\to N\times N$, $(k,y)\mapsto(k\cdot y,y)$ が固有写像）作用すれば，$N/K$ は射影 $\pi\colon N\to N/K$ が沈め込みとなる多様体の構造をただ一つもち，$\pi$ は主 $K$ 束である．
 \end{theorem}
 
+対称性による相空間の次元縮減は，(1) 保存量 $J=\mu$ を固定して $\dim G$ 次元だけ制限し，(2) 等位面 $J^{-1}(\mu)$ 上に残る対称性 $G_\mu$ の軌道方向に沿って商をとる（循環座標を消去する）ことでさらに $\dim G_\mu$ 次元減らす，という $2$ 段階で行われる．次の定理はその商空間に非退化なシンプレクティック構造が一意に誘導されることを保証する．
+
 \begin{theorem}[Marsden--Weinstein--Meyer]\label{thm:36-mwm}
 $G$ が $(M,\omega)$ に同変な運動量写像 $J$ をもってシンプレクティックに作用するとする．$\mu\in\Lie g^*$ が $J$ の正則値で $J^{-1}(\mu)\ne\emptyset$ であり，$G_\mu$ が $J^{-1}(\mu)$ に自由かつ固有に作用するとき，次が成り立つ．
 \begin{enumerate}
@@ -46,6 +48,41 @@ $G$ が $(M,\omega)$ に同変な運動量写像 $J$ をもってシンプレク
 $\dd\pi_\mu$ は全射なので $\iota_Y\omega_\mu=\dd H_\mu$，すなわち $Y=X_{H_\mu}$ である．
 \end{enumerate}
 \end{proof}
+
+Marsden--Weinstein--Meyer のシンプレクティック簡約の $2$ 段階幾何を図~\ref{fig:36-mwm-reduction} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Left: Geometric picture
+  \begin{scope}
+    \draw[thick,rounded corners=10pt,fill=gray!6] (-2.3,-0.5) rectangle (2.3,1.85);
+    \node at (1.7,1.55) {\small $(M,\omega)$};
+    % Level set J^{-1}(mu)
+    \fill[blue!12] (-1.65,0.2) .. controls (-0.6,0.5) and (0.6,0.5) .. (1.65,0.2) -- (1.65,1.05) .. controls (0.6,1.35) and (-0.6,1.35) .. (-1.65,1.05) -- cycle;
+    \draw[thick,blue!75!black] (-1.65,0.2) .. controls (-0.6,0.5) and (0.6,0.5) .. (1.65,0.2);
+    \draw[thick,blue!75!black] (-1.65,1.05) .. controls (-0.6,1.35) and (0.6,1.35) .. (1.65,1.05);
+    \foreach \x in {-1.0,-0.3,0.4,1.1} {
+      \draw[red!70!black] (\x,0.35) -- (\x,1.2);
+    }
+    \node[blue!75!black] at (-1.0,1.48) {\scriptsize $J^{-1}(\mu)$（$G_\mu$ 軌道＝縦線）};
+    % Projection to M_mu
+    \draw[->,thick] (0,-0.55) -- (0,-1.35) node[midway,right] {\small $\pi_\mu$};
+    \draw[very thick,green!55!black] (-1.5,-1.6) .. controls (-0.5,-1.4) and (0.5,-1.4) .. (1.5,-1.6);
+    \node[below,green!55!black] at (0,-1.65) {\small 簡約相空間 $(M_\mu,\omega_\mu)$};
+  \end{scope}
+  % Right: Commutative diagram & dimension count
+  \begin{scope}[xshift=5.6cm,yshift=0.35cm]
+    \node (J) at (0,0.8) {$J^{-1}(\mu)$};
+    \node (M) at (2.4,0.8) {$(M,\omega)$};
+    \node (Mm) at (0,-1.0) {$(M_\mu,\omega_\mu)$};
+    \draw[->,thick] (J) -- node[above] {\small $\iota_\mu$} (M);
+    \draw[->,thick] (J) -- node[left] {\small $\pi_\mu$} (Mm);
+    \node[align=left,font=\scriptsize] at (1.5,-0.65) {$\iota_\mu^*\omega=\pi_\mu^*\omega_\mu$\\[2pt]$\dim M_\mu=\dim M-\dim G-\dim G_\mu$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Marsden--Weinstein--Meyer のシンプレクティック簡約（定理~\ref{thm:36-mwm}）：運動量等位面 $J^{-1}(\mu)$ への包含 $\iota_\mu$ と固定部分群 $G_\mu$ による商射影 $\pi_\mu$ により，$\iota_\mu^*\omega=\pi_\mu^*\omega_\mu$ を満たす簡約相空間 $(M_\mu,\omega_\mu)$ が定まる．}\label{fig:36-mwm-reduction}
+\end{figure}
 
 \begin{remark}[余随伴軌道による定式化]
 同じ仮定のもとで，$M_\mu\cong J^{-1}(\mathcal O_\mu)/G$ であり，$J^{-1}(\mathcal O_\mu)/G$ のシンプレクティック形式は $\omega$ と $\mathcal O_\mu$ の KKS 形式から定まる（\textbf{軌道簡約}，\RLabel{引用}\cite{C03}）．$G$ が可換ならば $G_\mu=G$ で，$M_\mu=J^{-1}(\mu)/G$，$\dim M_\mu=\dim M-2\dim G$：対称性の次元 1 つごとに相空間の次元が 2 つ減る（保存量を固定して 1 つ，その対称性の方向の座標を忘れて 1 つ）．

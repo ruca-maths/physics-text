@@ -61,8 +61,44 @@ KAM トーラスの補集合（共鳴領域）では，摂動によって共鳴�
 \[
 T\begin{pmatrix}x\\y\end{pmatrix}\defeq\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}\pmod 1
 \]
-を \textbf{Arnold の猫写像}という．行列 $A=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}\in\SL(2,\Z)$ は $\det A=1$ より面積（シンプレクティック形式）を保存し，固有値は $\Lambda_+=\frac{3+\sqrt5}{2}>1$ と $\Lambda_-=\Lambda_+^{-1}=\frac{3-\sqrt5}{2}\in(0,1)$ である．したがって任意の 2 つの近接軌道の差は不安定固有方向に指数的発散 $\Lambda_+^n=\ee^{n\lambda}$（\textbf{Lyapunov 指数} $\lambda=\log\frac{3+\sqrt5}{2}>0$）を示す（Anosov 微分同相の典型例）．さらに Fourier 展開 $f(x)=\sum_{k\in\Z^2}\hat f_k\ee^{2\pi\ii\pair{k}{x}}$ に対して $(A^\top)^n k\to\infty$（$k\ne 0$）となるため，任意の $f,g\in L^2(\T^2)$ について $\int_{\T^2}f(T^n x)g(x)\,\dd x\to\bigl(\int f\bigr)\bigl(\int g\bigr)$（$n\to\infty$）が成り立ち，強混合的かつエルゴード的である．
+を \textbf{Arnold の猫写像}という．行列 $A=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}\in\SL(2,\Z)$ は $\det A=1$ より面積（シンプレクティック形式）を保存し，固有値は $\Lambda_+=\frac{3+\sqrt5}{2}>1$ と $\Lambda_-=\Lambda_+^{-1}=\frac{3-\sqrt5}{2}\in(0,1)$ である．したがって任意の 2 つの近接軌道の差は不安定固有方向に指数的発散 $\Lambda_+^n=\ee^{n\lambda}$（\textbf{Lyapunov 指数} $\lambda=\log\frac{3+\sqrt5}{2}>0$）を示す（Anosov 微分同相の典型例）．さらに $T$ は強混合的かつエルゴード的である（証明は本節末の演習~\ref{ex:37-s6-cat} を見よ）．
 \end{example}
+
+Arnold の猫写像による単位正方形 $[0,1)^2$ の引き伸ばしと $\bmod\,1$ での切断・再配置を図~\ref{fig:37-cat-map} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  % Left: [0,1)^2 with triangle
+  \begin{scope}
+    \draw[thick] (0,0) rectangle (1.6,1.6);
+    \fill[blue!25] (0.2,0.2) -- (1.3,0.4) -- (0.5,1.35) -- cycle;
+    \draw[thick,blue!75!black] (0.2,0.2) -- (1.3,0.4) -- (0.5,1.35) -- cycle;
+    \draw[->,red!75!black,thick] (0.8,0.8) -- (1.42,1.18) node[right] {\scriptsize $v_+$};
+    \node[below] at (0.8,-0.15) {\small (a) $[0,1)^2$};
+  \end{scope}
+  \draw[->,thick] (1.85,0.8) -- (2.4,0.8) node[midway,above] {\scriptsize $A$};
+  % Center: Stretched parallelogram (0,0)-(2,1)-(3,2)-(1,1) scaled by 0.8
+  \begin{scope}[xshift=2.6cm]
+    \draw[dashed,gray!60] (0,0) grid[step=0.8] (2.4,1.6);
+    \fill[blue!15] (0,0) -- (1.6,0.8) -- (2.4,1.6) -- (0.8,0.8) -- cycle;
+    \draw[thick,blue!75!black] (0,0) -- (1.6,0.8) -- (2.4,1.6) -- (0.8,0.8) -- cycle;
+    \node[below] at (1.2,-0.15) {\small (b) 線形伸張 $A([0,1)^2)$};
+  \end{scope}
+  \draw[->,thick] (5.2,0.8) -- (5.85,0.8) node[midway,above] {\scriptsize $\bmod\,1$};
+  % Right: Folded back into [0,1)^2 as diagonal strips
+  \begin{scope}[xshift=6.1cm]
+    \draw[thick] (0,0) rectangle (1.6,1.6);
+    \fill[blue!25] (0,0) -- (1.6,0.8) -- (1.6,1.15) -- (0,0.35) -- cycle;
+    \fill[blue!25] (0,0.8) -- (1.6,1.6) -- (0.9,1.6) -- (0,1.15) -- cycle;
+    \fill[blue!25] (0.9,0) -- (1.6,0.35) -- (1.6,0) -- cycle;
+    \draw[thick,blue!75!black] (0,0) -- (1.6,0.8);
+    \draw[thick,blue!75!black] (0,0.8) -- (1.6,1.6);
+    \node[below] at (0.8,-0.15) {\small (c) 切断・再配置（混合）};
+  \end{scope}
+\end{tikzpicture}
+\caption{Arnold の猫写像 $T(x)=Ax\bmod 1$（例~\ref{ex:37-cat-map}）：単位正方形 $[0,1)^2$（a）が不安定固有方向 $v_+$ へ引き伸ばされ（b），$\bmod\,1$ の平行移動で切断・再配置されることで面積を保ったまま急速に混合する（c）．}\label{fig:37-cat-map}
+\end{figure}
 
 \begin{remark}[\chref{ch:11} → \chref{ch:37} → \chref{ch:48} の連続的移行]
 第 0 部 \chref{ch:11}（常微分方程式と流れ）で扱った線形安定性と周期軌道から出発し，本章では「可積分系（全軌道が準周期）→ 近可積分系（KAM トーラスの残存と共鳴崩壊）→ 双曲カオス（正の Lyapunov 指数と強混合性）」という力学系のスペクトルをたどった．第 3 部 \chref{ch:48}（エルゴード理論）では，例~\ref{ex:37-cat-map} のような測度保存力学系のエルゴード性・混合性・Kolmogorov--Sinai エントロピーを一般論として定式化し，平衡統計力学の基礎へと繋げる．
