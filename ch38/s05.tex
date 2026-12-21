@@ -1,5 +1,7 @@
 \section{Peierls 括弧と遅延・先進 Green 作用素}\label{sec:38-5}
 
+Peierls（1952）は，時間スライス $\Sigma$ を特別扱いせずに Poisson 括弧を定める物理的方法として，作用 $S$ に微小な観測量 $\varepsilon F$ を加えたときに別の観測量 $H$ が受ける\textbf{遅延応答}（未来側への影響 $D^+_F H$）と\textbf{先進応答}（過去側への影響 $D^-_F H$）の差 $D^+_F H-D^-_F H$ を提案した．本節では線形 Klein--Gordon 場においてこの応答を遅延・先進 Green 作用素 $G^\pm$ で厳密に構成し，\S\ref{sec:38-4} の共変相空間シンプレクティック形式から定まる Poisson 括弧と一致することを示す．
+
 本節では，Minkowski 時空 $(\R^n,\eta)$ 上の Klein--Gordon 作用素
 \[
 P\defeq-\Box_\eta+m^2=\partial_t^2-\Delta_{\mathbf x}+m^2\qquad(m\ge 0)
@@ -81,6 +83,43 @@ $f\equiv 0$ のときは両辺ともに $0$ なので明らかである．$f\not
 \]
 を積分する．$u$ と $\phi$ の台は $R$ 内でコンパクトなので空間発散の積分は $0$ であり，また $t\le t_-$ で $u=\dot u=0$ なので $\Sigma_{t_-}$ 上の境界項も $0$ である．左辺は $Pu=f$, $P\phi=0$ より $\int_R f\phi\,\dd^nx=\int_{\R^n}f\phi\,\dd^nx=F_f(\phi)$ に等しく，右辺は $\int_{\Sigma_{t_+}}(\phi\dot u-u\dot\phi)\,\dd^{n-1}x=\Omega_{\Sigma_{t_+}}(G^+f,\phi)=\Omega_{\Sigma_{t_+}}(Gf,\phi)$ である．これで $\Omega_{\Sigma_t}(Gf,\phi)=F_f(\phi)$ が示された．Peierls 括弧の公式は $\phi=Gh$ を代入すれば得られる．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.84]
+  % Left: Covariant phase space Stokes slab (#2133)
+  \begin{scope}[shift={(-4.0,0)}]
+    \fill[gray!12] (-2.4,-1.1) .. controls (-0.8,-1.35) and (0.8,-0.85) .. (2.4,-1.1)
+      -- (2.4,1.1) .. controls (0.8,1.35) and (-0.8,0.85) .. (-2.4,1.1) -- cycle;
+    % Compactly supported perturbation strip
+    \fill[green!18] (-0.7,-1.2) -- (-1.1,1.0) -- (1.1,1.1) -- (0.7,-1.05) -- cycle;
+    \draw[thick,blue!75!black] (-2.4,-1.1) .. controls (-0.8,-1.35) and (0.8,-0.85) .. (2.4,-1.1) node[right] {$\Sigma_1$};
+    \draw[thick,blue!75!black] (-2.4,1.1) .. controls (-0.8,0.85) and (0.8,1.35) .. (2.4,1.1) node[right] {$\Sigma_2$};
+    \node at (0,0) {\scriptsize 領域 $R$ ($\dd\omega_{\mathcal L}=0$)};
+    \node[green!45!black] at (0,-0.55) {\scriptsize 空間コンパクト台};
+    \node[below] at (0,-1.95) {(a) Cauchy 面独立性 $\int_{\Sigma_2}\omega_{\mathcal L}=\int_{\Sigma_1}\omega_{\mathcal L}$};
+  \end{scope}
+  % Right: Retarded/advanced causal support & Cauchy slab (#2087, #2133)
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[->] (-2.8,0) -- (2.8,0) node[right] {$\mathbf x$};
+    \draw[->] (0,-2.1) -- (0,2.2) node[above] {$t$};
+    \fill[blue!15] (-0.5,0) -- (-2.3,1.8) -- (2.3,1.8) -- (0.5,0) -- cycle;
+    \draw[blue!75!black,thick] (-0.5,0) -- (-2.3,1.8);
+    \draw[blue!75!black,thick] (0.5,0) -- (2.3,1.8);
+    \fill[red!15] (-0.5,0) -- (-2.3,-1.8) -- (2.3,-1.8) -- (0.5,0) -- cycle;
+    \draw[red!75!black,thick] (-0.5,0) -- (-2.3,-1.8);
+    \draw[red!75!black,thick] (0.5,0) -- (2.3,-1.8);
+    \filldraw[fill=gray!40,draw=black,thick] (0,0) ellipse (0.55 and 0.28);
+    \node at (0,0) {\scriptsize$\supp f$};
+    \draw[thick,dashed] (-2.5,1.15) -- (2.5,1.15) node[right] {\scriptsize$\Sigma_{t_+}$ ($G^-f=0$)};
+    \draw[thick,dashed] (-2.5,-1.15) -- (2.5,-1.15) node[right] {\scriptsize$\Sigma_{t_-}$ ($G^+f=0$)};
+    \node[blue!75!black] at (1.3,1.5) {\scriptsize$J^+(\supp f)$};
+    \node[red!75!black] at (1.3,-1.5) {\scriptsize$J^-(\supp f)$};
+    \node[below] at (0,-1.95) {(b) 遅延・先進 Green 作用素の因果的台};
+  \end{scope}
+\end{tikzpicture}
+\caption{共変相空間におけるシンプレクティック形式の Cauchy 面独立性（左）と，Peierls 括弧の証明で用いる遅延・先進 Green 作用素の因果的台 $J^\pm(\supp f)$ および Cauchy 面 $\Sigma_{t_\pm}$（右）．}\label{fig:38-peierls-causal}
+\end{figure}
 
 \begin{remark}[大域的双曲時空への拡張と Peierls の方法]
 Peierls（1952）は，作用 $S$ に $\varepsilon F$ を加えたときの解の遅延・先進の変化 $D^\pm_FH$ の差として，観測量 $F,H$ の括弧 $\{F,H\}=D^+_FH-D^-_FH$ を定義した（Klein--Gordon 作用 $S[\phi]=-\frac12\int\phi P\phi\,\dd^nx$ に対し $S+\varepsilon F_f$ の運動方程式は $P\phi=\varepsilon f$ となるため $D^\pm_{F_f}\phi=G^\pm f$ となり，$D^+_{F_f}F_h-D^-_{F_f}F_h=\int h\,(Gf)\,\dd^nx=-\int f\,(Gh)\,\dd^nx=\{F_f,F_h\}$ が上式と一致する）．これは時間の選び方によらない共変な括弧で，正準な場合は Poisson 括弧と一致する．定理~\ref{thm:38-peierls} の構成は，一般の曲がった大域的双曲 Lorentz 多様体 $(M,g)$（Cauchy 超曲面 $\Sigma$，因果的未来・過去 $J^\pm$，時間的過去 $I^-(\Sigma)$：\chref{ch:41}）上の正規双曲型作用素へそのまま拡張される（遅延・先進 Green 作用素の存在・一意性と共変相空間は \chref{ch:43} \S\ref{sec:43-7} で証明し，非線形相互作用と波面集合による解析的正当化は摂動論的代数的場の量子論 \chref{ch:82} で扱う；なお \chref{ch:43}・\chref{ch:81}・\chref{ch:82} では Klein--Gordon 作用素を $\Box_g-m^2=-P$ ととるため対応する因果伝播子は $-G$ となり，括弧の符号はそのまま一致する）．

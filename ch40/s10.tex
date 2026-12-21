@@ -1,6 +1,6 @@
 \section{静電・静磁場の境界値問題と多重極展開}\label{sec:40-10}
 
-これまでの節では Minkowski 時空全域における Cauchy 問題と放射解を主に扱った．しかし実際の物理系（導体・誘電体・原子・分子の相互作用や重力波の四重極公式との比較）では，時間に依存しない極限での \textbf{Poisson 方程式の境界値問題}，\textbf{鏡像法}，および遠方での \textbf{多重極展開}が基本道具となる．
+前章 \chref{ch:40} で確立した Maxwell 方程式と構成関係を出発点とし，本章ではまず時間依存しない静的極限における \textbf{Poisson 方程式の境界値問題}，\textbf{鏡像法}，および遠方での \textbf{多重極展開}を扱う（時間発展を伴う Minkowski 時空上の Cauchy 問題と放射解は，続く \S\ref{sec:40-6}--\S\ref{sec:40-7} で展開する）．これらは導体・誘電体・原子や分子の相互作用，さらに重力波の四重極公式との比較における基本道具となる．
 
 \subsection{静電・静磁場の境界条件・Green 関数と鏡像法}
 
@@ -41,7 +41,7 @@
 \varphi(\mathbf x)=\frac{q}{4\pi|\mathbf x-\mathbf y_0|}-\frac{q}{4\pi|\mathbf x-\mathbf y'_0|}
 \]
 は $\Omega\setminus\{\mathbf y_0\}$ で調和かつ $\mathbf y_0$ で正しい $q\,\delta_{\mathbf y_0}$ 特異性をもち，$z=0$ 上で $\varphi=0$ かつ $|\mathbf x|\to\infty$ で $0$ に減衰する．一意性（命題~\ref{prop:40-dirichlet-green}(2) の無限領域版）からこれが唯一の解であり，$z=0$ 上の誘導面電荷密度は $\sigma(x,y)=-\partial_z\varphi(x,y,0)=-\frac{qd}{2\pi(x^2+y^2+d^2)^{3/2}}$，全誘導電荷は $\int_{\R^2}\sigma\,\dd x\,\dd y=-q$ である．
-\item \emph{接地導体球外の点電荷.} 原点中心・半径 $a$ の接地導体球外の点 $\mathbf y_0$（$r_0\defeq|\mathbf y_0|>a$）に点電荷 $q$ を置く．球内部の点 $\mathbf y'_0\defeq\frac{a^2}{r_0^2}\mathbf y_0$ に鏡像電荷 $q'\defeq-\frac{a}{r_0}q$ を配置すると，球面 $|\mathbf x|=a$ 上では
+\item \emph{接地導体球外の点電荷.} 原点中心・半径 $a$ の接地導体球外の点 $\mathbf y_0$（$r_0\defeq|\mathbf y_0|>a$）に点電荷 $q$ を置く．球面 $|\mathbf x|=a$ に関する反転点 $\mathbf y'_0\defeq\frac{a^2}{r_0^2}\mathbf y_0$（Apollonius の球の幾何学的性質により球面上で距離比 $|\mathbf x-\mathbf y'_0|/|\mathbf x-\mathbf y_0|=a/r_0$ が一定となる点）に鏡像電荷 $q'\defeq-\frac{a}{r_0}q$ を配置すると，球面 $|\mathbf x|=a$ 上では
 \[
 |\mathbf x-\mathbf y'_0|^2=a^2-2\frac{a^2}{r_0^2}\mathbf x\cdot\mathbf y_0+\frac{a^4}{r_0^2}=\frac{a^2}{r_0^2}\bigl(r_0^2-2\mathbf x\cdot\mathbf y_0+a^2\bigr)=\frac{a^2}{r_0^2}|\mathbf x-\mathbf y_0|^2
 \]
@@ -52,6 +52,33 @@
 は $|\mathbf x|=a$ 上で恒等的に $0$ であり，導体球外における一意な静電ポテンシャルを与える．とくに領域 $\Omega=\{|\mathbf x|>a\}$ の Dirichlet Green 関数は $q=1$ とおいた $\varphi$ に等しい．
 \end{enumerate}
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(-3.5,0)}]
+    \fill[gray!20] (-1.9,-1.35) rectangle (1.9,0);
+    \draw[very thick] (-1.9,0) -- (1.9,0) node[right] {$z=0$};
+    \fill[red!75!black] (0,0.95) circle (2.4pt) node[right] {$+q\ (0,0,d)$};
+    \fill[blue!75!black] (0,-0.95) circle (2.4pt) node[right] {$q'=-q\ (0,0,-d)$};
+    \draw[dashed] (0,-0.95) -- (0,0.95);
+    \node[below] at (0,-1.6) {(a) 接地平面の鏡像};
+  \end{scope}
+  \begin{scope}[shift={(2.6,0)}]
+    \filldraw[fill=gray!15,draw=black,thick] (0,0) circle (1.15);
+    \draw[->] (-1.45,0) -- (2.9,0);
+    \fill (0,0) circle (1.5pt) node[below left] {$O$};
+    \fill[blue!75!black] (0.52,0) circle (2.2pt) node[below] {\scriptsize$q'$};
+    \fill[red!75!black] (2.5,0) circle (2.4pt) node[below] {$q\ (r_0)$};
+    \coordinate (X) at (60:1.15);
+    \fill (X) circle (2pt) node[above] {$\mathbf x$};
+    \draw[thick] (0,0) -- (X) -- (2.5,0);
+    \draw[thick,blue!75!black] (0.52,0) -- (X);
+    \node[below] at (0.5,-1.6) {(b) 接地導体球の鏡像 ($r'_0=a^2/r_0$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{鏡像法による Dirichlet Green 関数の構成：接地平面（左）と接地導体球の反転対称性（右）．}\label{fig:40-image-method}
+\end{figure}
 
 \subsection{静電多重極展開と磁気双極子モーメント}
 
@@ -83,6 +110,10 @@ P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})=\frac{4\pi}{2\ell+1}\sum_{m=-\ell}^\
 \item $P_0(u)=1$，$P_1(u)=u$，$P_2(u)=\frac{1}{2}(3u^2-1)$（\chref{ch:12} 演習~\ref{ex:12-s11-legendre}）を $|\mathbf x-\mathbf y|^{-1}=\sum_{\ell=0}^\infty \frac{|\mathbf y|^\ell}{r^{\ell+1}}P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})$ に代入すると，$\ell=0,1,2$ の項がそれぞれ $\frac{1}{r}$，$\frac{\mathbf y\cdot\hat{\mathbf x}}{r^2}$，$\frac{1}{2r^3}(3(\mathbf y\cdot\hat{\mathbf x})^2-|\mathbf y|^2)=\frac{1}{2r^3}\sum_{i,j}(3y_i y_j-|\mathbf y|^2\delta_{ij})\hat x_i\hat x_j$（$|\hat{\mathbf x}|^2=1$）となる．$r>2R$ で剰余 $\sum_{\ell=3}^\infty$ は $O(r^{-4})$ で一様に抑えられる．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[多重極展開の各項の物理的意味]\label{rem:40-multipole-meaning}
+遠方 $r\gg R$ における展開（命題~\ref{prop:40-multipole}(2)）の初項 $Q/r$ は分布を一点に集約した全電荷（単極子）の寄与，第 2 項 $\mathbf p\cdot\hat{\mathbf x}/r^2$ は正負の電荷重心のずれ（電気双極子），第 3 項の四重極テンソル $Q_{ij}$ は球対称からの扁平・伸長の歪みを表す．全電荷が $0$ の中性分子では双極子項が，さらに反転対称な分布では四重極項が遠方場の主寄与となる．
+\end{remark}
 
 同様に，局在した定常電流には磁気単極子が存在せず（$\operatorname{div}\mathbf B=0$），遠方の主寄与は磁気双極子モーメントで与えられる．
 
