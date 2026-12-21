@@ -43,3 +43,71 @@ $\Lambda$ は凸（Hölder の不等式）である．任意の $\lambda_0\in\R^
 \begin{proof}
 (1) $x\in(0,1)$ で $\frac{\dd}{\dd\lambda}(\lambda x-\Lambda(\lambda))=x-\frac{e^\lambda}{1+e^\lambda}=0$ から $e^\lambda=\frac x{1-x}$．代入して $x\log\frac x{1-x}-\log\frac{1}{2(1-x)}=x\log x+(1-x)\log(1-x)+\log2$．$x=0$ では $\lambda x-\Lambda(\lambda)=-\log\frac{1+e^\lambda}{2}$ が $\lambda$ について単調減少なので $\lambda\to-\infty$ で上限 $\log2$，$x=1$ では $\lambda-\Lambda(\lambda)=\log\frac{2}{1+e^{-\lambda}}$ が単調増加なので $\lambda\to\infty$ で上限 $\log2$（$0\log 0\defeq0$ として一致）．$x>1$ では $\lambda\to\infty$ で $\lambda x-\Lambda(\lambda)\ge\lambda(x-1)\to\infty$，$x<0$ では $\lambda\to-\infty$ で $\Lambda(\lambda)\to-\log2$ より $\lambda x-\Lambda(\lambda)\to\infty$．(2) 最大は $\lambda=x$．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=stealth]
+  % Left panel (a): Concentration of sample mean and rare tail F
+  \begin{scope}
+    \draw[->] (-0.2,0) -- (4.4,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.85) node[above] {密度};
+    % Shaded rare event tail F = [a,1]
+    \fill[red!14] (3.0,0) rectangle (4.0,2.45);
+    \draw[red!70!black,dashed] (3.0,0) -- (3.0,2.45);
+    \node[red!70!black,below] at (3.0,0) {$a$};
+    \node[red!70!black,font=\scriptsize,align=center] at (3.5,2.05) {稀な事象\\$F=[a,1]$};
+    % n1 < n2 < n3 bell curves centered at x=2 (p=1/2)
+    \draw[blue!40,thick,domain=0.15:3.85,samples=70]
+      plot (\x, {0.85*exp(-1.1*(\x-2)^2)});
+    \draw[blue!70,thick,domain=0.45:3.55,samples=70]
+      plot (\x, {1.55*exp(-3.6*(\x-2)^2)});
+    \draw[blue!95!black,very thick,domain=0.95:3.05,samples=70]
+      plot (\x, {2.35*exp(-9.5*(\x-2)^2)});
+    \node[blue!45!black,font=\scriptsize] at (0.85,0.65) {$n_1$};
+    \node[blue!75!black,font=\scriptsize] at (1.15,1.25) {$n_2$};
+    \node[blue!95!black,font=\scriptsize] at (1.42,2.22) {$n_3$};
+    % CLT width bracket
+    \draw[<->,thick,teal!75!black] (1.62,1.15) -- (2.38,1.15);
+    \node[teal!75!black,font=\scriptsize,above] at (2.0,1.16) {$O(n^{-1/2})$};
+    \draw[dotted] (2.0,0) -- (2.0,2.55);
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2.0,0) {$\tfrac12$};
+    \node[below] at (4.0,0) {$1$};
+    \node[font=\small] at (2.0,-0.78) {(a) 標本平均 $\bar X_n$ の集中と稀な裾 $F$};
+  \end{scope}
+
+  % Right panel (b): Exact Cramér rate function vs CLT quadratic approx
+  \begin{scope}[xshift=5.7cm]
+    \draw[->] (-0.45,0) -- (4.55,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.85) node[above] {$\Lambda^*(x)$};
+    % Vertical boundaries at x=0 and x=1
+    \draw[gray,dashed] (0,2.08) -- (4.0,2.08);
+    \draw[gray,dashed] (4.0,0) -- (4.0,2.55);
+    \node[left,font=\scriptsize] at (0,2.08) {$\log 2$};
+    % Outside [0,1]: +infty
+    \node[gray!80!black,font=\scriptsize] at (-0.28,1.4) {$+\infty$};
+    \node[gray!80!black,font=\scriptsize] at (4.35,1.4) {$+\infty$};
+    % CLT quadratic approximation 2(x-1/2)^2 (scaled by y*3)
+    \draw[orange!85!black,dashed,thick,domain=0.05:0.95,samples=60]
+      plot ({4*\x}, {3.0*(2*(\x-0.5)*(\x-0.5))});
+    % Exact rate function x ln x + (1-x) ln(1-x) + ln 2 (scaled by y*3)
+    \draw[blue!85!black,very thick,domain=0.008:0.992,samples=80]
+      plot ({4*\x}, {3.0*(\x*ln(\x)+(1-\x)*ln(1-\x)+ln(2))});
+    \fill[blue!85!black] (0,2.08) circle (1.8pt) (4.0,2.08) circle (1.8pt) (2.0,0) circle (1.8pt);
+    % Highlight point x=a=0.75 -> Lambda*(0.75) = 0.75 ln(1.5)+0.25 ln(0.5) = 0.1308 -> y = 0.392
+    \draw[red!70!black,dotted,thick] (3.0,0) -- (3.0,0.392) -- (0,0.392);
+    \fill[red!70!black] (3.0,0.392) circle (1.8pt);
+    \node[red!70!black,below] at (3.0,0) {$a$};
+    \node[red!70!black,font=\scriptsize,right] at (3.05,0.45) {$\Lambda^*(a)$};
+    % Legend labels
+    \node[blue!85!black,font=\scriptsize,right] at (0.35,2.42) {厳密レート関数 $\Lambda^*(x)$};
+    \node[orange!85!black,font=\scriptsize,right] at (0.55,1.62) {CLT 2 次近似 $2(x-\tfrac12)^2$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2.0,0) {$\tfrac12$};
+    \node[below] at (4.0,0) {$1$};
+    \node[font=\small] at (2.0,-0.78) {(b) レート関数 $\Lambda^*(x)$ と CLT 近似の比較};
+  \end{scope}
+\end{tikzpicture}
+\caption{公正なコイン投げ（例~\ref{ex:49-cramer-examples}(1)）に対する標本平均の集中と Cram\'er のレート関数．(a) $n_1<n_2<n_3$ と増大すると分布は $x=\frac12$ の $O(n^{-1/2})$ 近傍（中心極限定理の領域）へ集中し，稀な事象 $F=[a,1]$ の確率は $e^{-n\Lambda^*(a)}$ で指数減衰する．(b) 厳密なレート関数 $\Lambda^*(x)=x\log(2x)+(1-x)\log(2(1-x))$（$[0,1]$ 外では $+\infty$）は $x=\frac12$ 付近で CLT の 2 次近似 $2(x-\frac12)^2$ に接するが，大偏差領域ではより急峻に立ち上がる．}
+\label{fig:49-cramer-coin}
+\end{figure}
