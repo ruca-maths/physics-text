@@ -45,6 +45,29 @@ $W(t_*)=P(t_*)\dot J(t_*)\ne0$ となる滑らかな $W$（$W(a)=W(b)=0$）を�
 $m>0$, $\omega>0$ とし，$L=\frac12 m\dot q^2-\frac12 m\omega^2 q^2$（$n=1$）では $P=m$, $C=0$, $R=-m\omega^2$ で，Jacobi 方程式は $\ddot J+\omega^2 J=0$，$J(0)=0$ の解は $\sin\omega t$ である．$t_*=\pi/\omega$ が $0$ に共役な点である．したがって時間 $T>\pi/\omega$ の区間 $[0,T]$ では，古典解（例えば $q\equiv 0$）は作用を極小にしない：実際 $V(t)=\sin(\pi t/T)$ について $\mathcal Q(V)=\frac{mT}{2}\bigl(\frac{\pi^2}{T^2}-\omega^2\bigr)<0$ である．
 \end{example}
 
+1 次元調和振動子の解族における共役点 $t^*=\pi/\omega$ と作用極小性の破綻を図~\ref{fig:33-conjugate-oscillator} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \draw[->,gray!70] (-0.3,0) -- (5.5,0) node[right] {\small $t$};
+  \draw[->,gray!70] (0,-1.55) -- (0,1.65) node[above] {\small $q$};
+  % Family of solutions q(t) = A sin(t), pi mapped to x=3.14, T mapped to x=4.6
+  \draw[thick,blue!70!black,smooth] plot[domain=0:4.6,samples=60] (\x, {1.25*sin(\x r)});
+  \draw[thick,blue!45!black,smooth] plot[domain=0:4.6,samples=60] (\x, {0.65*sin(\x r)});
+  \draw[thick,blue!45!black,smooth] plot[domain=0:4.6,samples=60] (\x, {-0.85*sin(\x r)});
+  % Piecewise Jacobi variation rounded near t*=pi (lowers action)
+  \draw[very thick,dashed,red!75!black,smooth]
+    plot[domain=0:2.8,samples=35] (\x, {0.95*sin(\x r)})
+    .. controls (3.05,0.15) and (3.25,0.03) .. (3.6,0) -- (4.6,0);
+  \fill (0,0) circle (2pt) node[below left] {\scriptsize $0$};
+  \fill[red!75!black] (3.1416,0) circle (2.4pt) node[below] {\scriptsize 共役点 $t^*=\frac{\pi}{\omega}$};
+  \fill (4.6,0) circle (2pt) node[below] {\scriptsize $T$};
+  \node[red!75!black] at (2.1,1.35) {\scriptsize 角を丸めた変分（作用を真に減少）};
+\end{tikzpicture}
+\caption{$1$ 次元調和振動子の解族 $q(t)=A\sin(\omega t)$ が再収束する共役点 $t^*=\pi/\omega$ と，$T>t^*$ の区間で区分的 Jacobi 場の角を丸める変分（赤破線）により作用が極小でなくなる機構（定理~\ref{thm:33-jacobi}・例~\ref{ex:33-oscillator}）．}\label{fig:33-conjugate-oscillator}
+\end{figure}
+
 \begin{remark}
 共役点がなければ（さらに強い条件のもとで）$\gamma$ は局所的に極小である（Jacobi の十分条件，\RLabel{引用}\cite{C04}）．Riemann 幾何での対応物は \chref{ch:25} \S\ref{sec:25-8}（測地線は共役点を越えると最短でない）である．第 4 部で扱う量子力学の経路積分および半古典（WKB）近似では，古典軌道の共役点を通過するごとに位相因子 $\ee^{-\ii\pi/2}$ が現れ，その整数倍の位相ずれを \textbf{Maslov 指数}と呼ぶ（経路積分は \chref{ch:58} \S\ref{sec:58-7}，半古典近似と Maslov 指数は \chref{ch:64} \S\ref{sec:64-9}）．
 \end{remark}

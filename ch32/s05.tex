@@ -26,6 +26,8 @@ $\mu\ddot{\mathbf r}=-U'(r)\frac{\mathbf r}{r}$（$r=|\mathbf r|>0$）の解に�
 
 引力ポテンシャル $U(r)=-\frac kr$（$k>0$；重力では $k=Gm_1m_2$）を考える．
 
+とくに重力・Coulomb 型の引力ポテンシャル $U(r)=-k/r$（$k>0$，$\ell>0$）では，有効ポテンシャル $U_{\mathrm{eff}}(r)=-\frac{k}{r}+\frac{\ell^2}{2\mu r^2}$ は $r\to 0$ で遠心力障壁 $+\infty$ に発散し，$r_0=\frac{\ell^2}{\mu k}$ で唯一の極小値 $E_{\min}=-\frac{\mu k^2}{2\ell^2}<0$ をとる．したがって微分方程式を解く前でも，$E=E_{\min}$ が円軌道，$E_{\min}<E<0$ が 2 つの転回点 $r_{\min}\le r\le r_{\max}$ の間を往復する束縛軌道，$E\ge 0$ が無限遠へ抜ける非束縛軌道であることが直ちに分かる．一般の中心力場では束縛軌道の近日点が周回ごとに歳差（回転）して軌道は閉じないが，$1/r$ ポテンシャルで楕円軌道が完全に閉じる背後には，軌道面内で近日点方向を指し続ける追加の保存ベクトルが存在する．
+
 \begin{theorem}[Laplace--Runge--Lenz ベクトル]\label{thm:32-lrl}
 $\mathbf A\defeq\mu\dot{\mathbf r}\times\mathbf L-\mu k\frac{\mathbf r}{r}$ は保存する．さらに $\mathbf A\cdot\mathbf L=0$, $|\mathbf A|^2=\mu^2k^2+2\mu E\ell^2$ が成り立つ．
 \end{theorem}
@@ -47,6 +49,40 @@ r=\frac{p}{1+e\cos(\varphi-\varphi_0)},\qquad p\defeq\frac{\ell^2}{\mu k},\quad 
 \begin{proof}
 $\mathbf A\cdot\mathbf r=\mu\,\mathbf r\cdot(\dot{\mathbf r}\times\mathbf L)-\mu kr=\ell^2-\mu kr$．$\mathbf A\cdot\mathbf r=|\mathbf A|r\cos(\varphi-\varphi_0)$ と合わせて $r(\mu k+|\mathbf A|\cos(\varphi-\varphi_0))=\ell^2$．$e$ の式は定理~\ref{thm:32-lrl} による．$e<1$ では $\frac p{1+e}\le r\le\frac p{1-e}$ で衝突せず，速度もエネルギー保存から有界なので解は大域的に存在し（定理~\ref{thm:32-existence}），$\dot\varphi=\frac{\ell}{\mu r^2}\ge\frac{\ell(1-e)^2}{\mu p^2}>0$ から楕円全体を周期的に描く．$e\ge1$ では $1+e\cos(\varphi-\varphi_0)=0$ となる方向で $r\to\infty$ である．楕円の長半径は $a=\frac{p}{1-e^2}=\frac{\ell^2/(\mu k)}{-2E\ell^2/(\mu k^2)}=\frac{k}{2|E|}$．面積速度 $\frac{\ell}{2\mu}$ が一定なので $T=\frac{2\mu}{\ell}\pi ab$，$b=a\sqrt{1-e^2}=\sqrt{ap}$ から $T^2=\frac{4\mu^2\pi^2 a^3p}{\ell^2}=\frac{4\pi^2\mu}{k}a^3$ を得る．
 \end{proof}
+
+Kepler 問題の有効ポテンシャル $U_{\mathrm{eff}}(r)$ による軌道分類と楕円軌道における Laplace--Runge--Lenz ベクトル $\mathbf A$ の幾何を図~\ref{fig:32-kepler-ueff} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  % Left: U_eff(r) = -2/r + 1/r^2 (min at r=1, U_min=-1)
+  \begin{scope}
+    \draw[->,gray!70] (-0.1,0) -- (4.2,0) node[right] {\small $r$};
+    \draw[->,gray!70] (0,-1.55) -- (0,1.75) node[above] {\small $U_{\mathrm{eff}}(r)$};
+    % Plot U_eff(r) = -2/r + 1/r^2 for r in [0.42, 4.0]
+    \draw[very thick,blue!75!black,smooth]
+      plot coordinates {(0.42,0.91) (0.5,0.0) (0.65,-0.71) (0.8,-0.94) (1.0,-1.0) (1.3,-0.95) (1.7,-0.83) (2.2,-0.70) (2.8,-0.59) (3.4,-0.50) (4.0,-0.44)};
+    % Energy levels
+    \draw[dashed,red!75!black] (0,0.65) -- (4.0,0.65) node[right] {\scriptsize $E>0$（双曲線）};
+    \draw[dashed,green!55!black] (0,-0.75) -- (3.6,-0.75) node[right] {\scriptsize $E<0$（楕円）};
+    \fill[green!55!black] (0.67,-0.75) circle (1.8pt) node[below left] {\scriptsize $r_{\min}$};
+    \fill[green!55!black] (2.0,-0.75) circle (1.8pt) node[above right] {\scriptsize $r_{\max}$};
+    \fill[blue!75!black] (1.0,-1.0) circle (2pt) node[below] {\scriptsize $r_0$（円，$E_{\min}$）};
+    \node[below] at (2.0,-1.75) {\small (a) 有効ポテンシャル $U_{\mathrm{eff}}(r)$};
+  \end{scope}
+  % Right: Elliptical orbit with LRL vector A
+  \begin{scope}[xshift=7.8cm,yshift=0.1cm]
+    \draw[thick,blue!75!black] (-0.75,0) ellipse (1.85 and 1.35);
+    \fill (0.5,0) circle (2pt) node[below] {\scriptsize 焦点 $O$};
+    \draw[->,very thick,red!75!black] (0.5,0) -- (1.1,0) node[right] {\small $\mathbf A$};
+    \draw[->,thick] (0.5,0) -- (-0.4,1.32) node[above] {\scriptsize $\mathbf r$};
+    \fill[green!55!black] (1.1,0) circle (1.8pt) node[above right] {\scriptsize 近日点};
+    \fill[gray!80] (-2.6,0) circle (1.8pt) node[left] {\scriptsize 遠日点};
+    \node[below] at (-0.6,-1.85) {\small (b) 楕円軌道と LRL ベクトル $\mathbf A$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Kepler 問題の有効ポテンシャル $U_{\mathrm{eff}}(r)=-\frac{k}{r}+\frac{\ell^2}{2\mu r^2}$ によるエネルギー準位別軌道分類（a）と，楕円軌道において焦点 $O$ から近日点方向を指し続ける Laplace--Runge--Lenz ベクトル $\mathbf A$（b；定理~\ref{thm:32-lrl}・\ref{thm:32-kepler}）．}\label{fig:32-kepler-ueff}
+\end{figure}
 
 \begin{remark}
 $\ell=0$ の場合は $\mathbf r$ と $\dot{\mathbf r}$ が平行で直線運動となる．$E<0$ ならば $\frac12\mu\dot r^2-\frac kr=E$ から $r\le k/|E|$ で，$\mu\ddot r=-k/r^2\le-E^2/k<0$ なので，有限時間で $r=0$（衝突）に達する．
@@ -95,6 +131,36 @@ $k=-\alpha$ として定理~\ref{thm:32-kepler}（斥力 $\alpha>0$ の場合も
 \frac{\dd\sigma}{\dd\Omega}=\frac{b}{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|=\frac{\frac{|\alpha|}{2E}\frac{\cos(\theta/2)}{\sin(\theta/2)}}{2\sin(\theta/2)\cos(\theta/2)}\cdot\frac{|\alpha|}{4E\sin^2(\theta/2)}=\left(\frac{\alpha}{4E\sin^2(\theta/2)}\right)^2.\qedhere
 \]
 \end{proof}
+
+中心力場の古典散乱における衝突径数 $b$，散乱角 $\theta$，および微小断面積 $\dd\sigma$ と立体角 $\dd\Omega$ の対応を図~\ref{fig:32-scattering} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Horizontal axis through force center O
+  \draw[dashed,gray!70] (-3.5,0) -- (3.3,0);
+  \fill (0.6,0) circle (2.2pt) node[below] {\small $O$};
+  % Incoming beam ring (d\sigma = 2\pi b db)
+  \draw[thick,blue!75!black] (-2.9,0) ellipse (0.22 and 0.85);
+  \draw[thick,blue!75!black,fill=blue!12,even odd rule] (-2.9,0) ellipse (0.28 and 1.1) (-2.9,0) ellipse (0.22 and 0.85);
+  \node[below,blue!75!black] at (-2.9,-1.15) {\scriptsize $\dd\sigma=2\pi b\,\dd b$};
+  % Incoming ray and impact parameter b
+  \draw[<->,gray!80!black] (-2.2,0) -- (-2.2,0.95) node[midway,right] {\small $b$};
+  % Repulsive hyperbolic trajectory
+  \draw[->,very thick,blue!75!black] (-3.1,0.95) .. controls (-0.6,0.95) and (0.2,1.15) .. (2.4,2.25);
+  % Outgoing asymptote
+  \draw[dashed,red!75!black] (0.6,0) -- (2.9,2.1);
+  % Closest approach r_min
+  \draw[->,green!55!black,thick] (0.6,0) -- (0.15,1.14) node[midway,left] {\scriptsize $r_{\min}$};
+  % Scattering angle theta
+  \draw[->,red!75!black,thick] (1.55,0) arc (0:42:0.95);
+  \node[red!75!black] at (1.92,0.36) {\small $\theta$};
+  % Solid angle ring hint
+  \draw[thick,red!70!black] (2.6,1.82) arc (35:50:3.1);
+  \node[right,red!75!black] at (2.75,1.65) {\scriptsize $\dd\Omega=2\pi\sin\theta\,\dd\theta$};
+\end{tikzpicture}
+\caption{中心力場の古典散乱（定義~\ref{def:32-scattering}・定理~\ref{thm:32-rutherford}）：衝突径数 $b$ と $b+\dd b$ の間の入射円環 $\dd\sigma=2\pi b\,\dd b$ が，最近接距離 $r_{\min}$ を経て散乱角 $\theta$ と $\theta+\dd\theta$ の間の立体角 $\dd\Omega=2\pi\sin\theta\,\dd\theta$ へ写される．}\label{fig:32-scattering}
+\end{figure}
 
 \begin{remark}[量子散乱との対照と長距離ポテンシャル問題]
 定理~\ref{thm:32-rutherford} の Rutherford 散乱公式は，量子散乱理論（\chref{ch:60}）における Coulomb ポテンシャルの厳密な微分断面積および Born 近似の結果と（$\hbar$ が打ち消し合って）完全に一致する稀有な例である．また，全断面積 $\sigma_{\mathrm{tot}}=\int_{S^2}\frac{\dd\sigma}{\dd\Omega}\,\dd\Omega=2\pi\int_0^\pi\frac{\dd\sigma}{\dd\Omega}\sin\theta\,\dd\theta$ は前方散乱 $\theta\downarrow 0$ で $\theta^{-3}$ の発散を示す．これは $U(r)=\alpha/r$ の長距離性によるものであり，量子論でも通常の M\o ller 波動作用素が存在せず修正波動作用素を要する長距離散乱問題（\chref{ch:60} \S\ref{sec:60-5}）に対応する．
