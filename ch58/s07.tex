@@ -53,3 +53,36 @@ $N$ 分割の全変動は $1$ に保たれる & 正則化しても $N$ 分割の
 \end{center}
 要するに，$N\to\infty$ の極限を\emph{作用素の強極限}としてとる限り実時間も虚時間も厳密である一方，\emph{経路空間上の測度}へ持ち上げようとした瞬間に，虚時間だけが Wiener 測度として生き残り，実時間は測度として崩壊する．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.90]
+  % (a) Brown 運動経路アンサンブル
+  \begin{scope}
+    \draw[->] (0,-1.3) -- (4.3,-1.3) node[right] {$s$};
+    \draw[->] (0,-1.3) -- (0,1.8) node[above] {位置};
+    \foreach \k/\x in {1/0.9,2/1.8,3/2.7,n/3.6}
+      \draw[dotted,gray] (\x,-1.3) node[below,font=\scriptsize] {$s_{\k}$} -- (\x,1.5);
+    \fill (0,0.1) circle (2pt) node[left,font=\scriptsize] {$x$};
+    % 3本の折れ線 Brown 運動経路
+    \draw[thick,blue!75!black] (0,0.1) -- (0.45,0.45) -- (0.9,0.2) -- (1.35,0.85) -- (1.8,0.6) -- (2.25,1.1) -- (2.7,0.75) -- (3.15,1.25) -- (3.6,0.95);
+    \draw[thick,red!75!black] (0,0.1) -- (0.45,-0.25) -- (0.9,0.15) -- (1.35,-0.35) -- (1.8,-0.1) -- (2.25,-0.55) -- (2.7,-0.2) -- (3.15,-0.65) -- (3.6,-0.4);
+    \draw[thick,green!55!black] (0,0.1) -- (0.45,0.05) -- (0.9,-0.4) -- (1.35,-0.05) -- (1.8,0.35) -- (2.25,0.1) -- (2.7,0.45) -- (3.15,0.2) -- (3.6,0.3);
+    \node[right,font=\scriptsize,align=left] at (3.65,0.3) {$\psi(x+B_t)$\\重み $e^{-\int V\dd s}$};
+    \node[below,font=\small] at (2.1,-1.85) {(a) 虚時間の Brown 運動経路};
+  \end{scope}
+  % (b) 虚時間熱核 vs 実時間振動核
+  \begin{scope}[xshift=7.8cm,yshift=0.1cm]
+    \draw[->] (-2.4,0) -- (2.5,0) node[right] {$y$};
+    \draw[->] (0,-1.3) -- (0,1.75) node[above] {伝播核};
+    % 虚時間熱核 p_s(y)
+    \draw[very thick,blue!75!black,domain=-2.3:2.3,samples=80] plot (\x,{1.35*exp(-\x*\x/0.7)});
+    \node[blue!75!black,font=\scriptsize,above right] at (0.35,1.15) {$p_s(y)>0$（$\int p_s=1$）};
+    % 実時間自由核の実部
+    \draw[thick,red!75!black,domain=-2.3:2.3,samples=160] plot (\x,{0.65*cos(deg(2.2*\x*\x - 0.785))});
+    \node[red!75!black,font=\scriptsize,below] at (1.55,-0.75) {$\operatorname{Re}K_s(y)$（非減衰振動）};
+    \node[below,font=\small] at (0,-1.95) {(b) 熱核 vs 実時間自由核};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Feynman--Kac の公式（定理~\ref{thm:58-feynman-kac}）：時間分割 $s_k=kt/n$ 上の Brown 運動経路にポテンシャル重み $\exp(-\int_0^t V(x+B_s)\dd s)$ を掛けて期待値をとる．(b) 虚時間熱核 $p_s(y)$（正値・全変動 $1$）と実時間自由核 $\operatorname{Re}K_s(y)$（振幅一定で激しく振動し $L^1$ 発散；Cameron の定理の直観）．}\label{fig:58-feynman-kac-vs-realtime}
+\end{figure}

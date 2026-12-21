@@ -13,7 +13,7 @@ $L^2(0,2\pi)$ 上の周期境界条件の運動量 $P_{\mathrm{per}}=-\ii\frac{\
 
 \subsection{時間・エネルギー不確定性関係と Pauli の定理}\label{subsec:57-time-energy}
 
-位置 $Q$ と運動量 $P$ の対称性にもかかわらず，量子力学には $[H,T]=\ii\hbar I$ を満たす自己共役な「時間演算子」$T$ は一般には存在しない．その本質的障害が Stone--von Neumann の定理（定理~\ref{thm:57-stone-von-neumann}）と同源の\textbf{Pauli の定理}である．
+本小節では時間とエネルギーの次元および物理的意味を見やすくするため，一時的に $\hbar$ を明示して記す．位置 $Q$ と運動量 $P$ の対称性にもかかわらず，量子力学には $[H,T]=\ii\hbar I$ を満たす自己共役な「時間演算子」$T$ は一般には存在しない．その本質的障害が Stone--von Neumann の定理（定理~\ref{thm:57-stone-von-neumann}）と同源の\textbf{Pauli の定理}である．
 
 \begin{theorem}[Pauli の定理：自己共役時間演算子の非存在]\label{thm:57-pauli-time}
 \index{Pauliのていり@Pauli の定理}%
@@ -78,3 +78,41 @@ t_\perp \ge \frac{\pi\hbar}{2\,\Delta H_\psi}
 \end{enumerate}
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.90]
+  % (a) Pauli の定理
+  \begin{scope}
+    \draw[->] (-2.2,0.8) -- (2.5,0.8) node[right] {$\sigma(H)$};
+    \fill[blue!15] (-0.2,0.62) rectangle (2.2,0.98);
+    \draw[very thick,blue!75!black] (-0.2,0.5) -- (-0.2,1.1);
+    \node[above,font=\scriptsize] at (-0.2,1.1) {$E_0=\inf\sigma(H)$};
+    % 並進後
+    \draw[->] (-2.2,-0.6) -- (2.5,-0.6) node[right] {$\sigma(H)+E$};
+    \fill[red!15] (-1.5,-0.78) rectangle (0.9,-0.42);
+    \draw[very thick,red!75!black] (-1.5,-0.9) -- (-1.5,-0.3);
+    \node[below,font=\scriptsize,red!75!black] at (-1.5,-0.9) {$E_0+E<E_0$};
+    \draw[thick,red!75!black,->] (0.4,0.55) -- (-0.9,-0.35) node[midway,left,font=\scriptsize] {$E<0$ で並進};
+    \node[font=\scriptsize,align=center] at (0.2,-1.45) {$\sigma(H)+E=\sigma(H)$ と矛盾};
+    \node[below,font=\small] at (0.2,-1.9) {(a) Pauli の定理};
+  \end{scope}
+  % (b) Mandelstam-Tamm 量子速度限界
+  \begin{scope}[xshift=5.6cm,yshift=-0.95cm]
+    \draw[->] (0,0) -- (4.7,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,2.5) node[above] {$\abs{\langle\psi|\psi(t)\rangle}$};
+    \node[left,font=\small] at (0,2.1) {$1$};
+    % 禁止領域 (cos 下側)
+    \fill[red!10] (0,0) -- plot[domain=0:2.2,samples=60] (\x,{2.1*cos(deg(\x*1.5708/2.2))}) -- (2.2,0) -- cycle;
+    \draw[very thick,red!75!black,domain=0:2.2,samples=60] plot (\x,{2.1*cos(deg(\x*1.5708/2.2))});
+    % 実際の生存振幅
+    \draw[very thick,blue!75!black,domain=0:3.2,samples=70] plot (\x,{2.1*cos(deg(\x*1.5708/3.2))^1.4});
+    \fill[red!75!black] (2.2,0) circle (1.8pt) node[below,font=\scriptsize] {$\frac{\pi\hbar}{2\Delta H_\psi}$};
+    \fill[blue!75!black] (3.2,0) circle (1.8pt) node[below,font=\scriptsize] {$t_\perp$};
+    \node[red!75!black,font=\scriptsize] at (0.95,0.55) {禁止領域};
+    \node[blue!75!black,font=\scriptsize,above right] at (1.5,1.45) {$\abs{\langle\psi|\psi(t)\rangle}$};
+    \node[red!75!black,font=\scriptsize,left] at (2.1,1.05) {$\cos\frac{\Delta H_\psi t}{\hbar}$};
+    \node[below,font=\small] at (2.3,-0.95) {(b) Mandelstam--Tamm 量子速度限界};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Pauli の定理（定理~\ref{thm:57-pauli-time}）：時間演算子 $T$ の存在はスペクトルの任意並進不変性 $\sigma(H)+E=\sigma(H)$ を強制し，下に有界な Hamiltonian と矛盾する．(b) Mandelstam--Tamm 不等式（定理~\ref{thm:57-mandelstam-tamm}）：生存振幅 $\abs{\langle\psi|\psi(t)\rangle}$ は $\cos(\Delta H_\psi t/\hbar)$ で下から抑えられ，直交到達時間 $t_\perp$ に下界を与える．}\label{fig:57-pauli-qsl}
+\end{figure}

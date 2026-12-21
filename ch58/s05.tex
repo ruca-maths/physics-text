@@ -29,3 +29,54 @@ $\alpha\in\R$ について
 \begin{remark}[時間発展の非一意性と点相互作用]
 定理~\ref{thm:58-robin} の異なる $\alpha$ は異なる時間発展 $e^{-\ii tH_\alpha}$ を与える．「形式的に Hermite な Hamiltonian $-\frac{\dd^2}{\dd x^2}$」だけでは物理が定まらず，境界条件（壁での反射の位相）を物理的に指定しなければならない．$\alpha<0$ の場合は束縛状態 $e^{\alpha x}$（エネルギー $-\alpha^2$）が現れる．3 次元の点相互作用（$-\Delta$ の $C_c^\infty(\R^3\setminus0)$ への制限の自己共役拡張）も 1 パラメータ族をなし，散乱長で特徴づけられる（\RLabel{引用}\cite{Q06}）．逆に，$-\Delta+\gamma/|x|^2$（$\R^3$）は斥力 $\gamma\ge\frac34$ のときのみ $C_c^\infty(\R^3\setminus0)$ 上本質的に自己共役であり，引力 $-\Delta-c/|x|^2$ はすべての $c>0$ で本質的自己共役でない（$0<c\le\frac14$ では下に有界で Friedrichs 拡張が定まる一方，$c>\frac14$ では下に有界でもなく，「原点への落下」という物理的不定性が現れる）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.90]
+  % (a) S^1 パラメータ空間
+  \begin{scope}
+    \draw[very thick,blue!75!black] (0,1.35) arc (90:-90:1.35);
+    \draw[very thick,red!75!black] (0,1.35) arc (90:270:1.35);
+    \fill (0,1.35) circle (2.2pt) node[above,font=\scriptsize,align=center] {$\alpha=\infty$\\Dirichlet $\psi(0)=0$};
+    \fill (0,-1.35) circle (2.2pt) node[below,font=\scriptsize,align=center] {$\alpha=0$\\Neumann $\psi'(0)=0$};
+    \node[blue!75!black,font=\scriptsize,right,align=left] at (1.42,0) {$\alpha>0$\\$\sigma(H_\alpha)=[0,\infty)$};
+    \node[red!75!black,font=\scriptsize,left,align=right] at (-1.42,0) {$\alpha<0$\\束縛状態\\$E=-\alpha^2$};
+    \node[font=\small] at (0,0) {$S^1\cong\R\cup\{\infty\}$};
+    \node[below,font=\small] at (0,-2.2) {(a) 自己共役拡張の $S^1$ 族};
+  \end{scope}
+  % (b) 波動関数の振る舞い
+  \begin{scope}[xshift=5.6cm,yshift=-1.1cm]
+    \draw[->] (-0.2,0) -- (4.4,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,2.7) node[above] {$\psi(x)$};
+    \draw[very thick] (0,-0.3) -- (0,2.5);
+    % 束縛状態 e^{\alpha x}
+    \draw[very thick,red!75!black,domain=0:4.0,samples=60] plot (\x,{2.1*exp(-0.9*\x)});
+    \draw[dashed,red!75!black] (0,2.1) -- (1.1,0);
+    \node[red!75!black,font=\scriptsize,right] at (1.0,1.15) {$\alpha<0$：束縛状態 $e^{\alpha x}$};
+    % Neumann
+    \draw[thick,blue!75!black,dashed,domain=0:3.8,samples=60] plot (\x,{1.1*cos(deg(1.2*\x))});
+    \node[blue!75!black,font=\scriptsize,above right] at (0.15,1.15) {Neumann ($\alpha=0$)};
+    % Dirichlet
+    \draw[thick,gray!80!black,dotted,domain=0:3.8,samples=60] plot (\x,{1.0*sin(deg(1.2*\x))});
+    \node[gray!80!black,font=\scriptsize,above] at (1.5,0.95) {Dirichlet ($\alpha=\infty$)};
+    \node[below,font=\small] at (2.1,-1.1) {(b) 境界条件 $\psi'(0)=\alpha\psi(0)$ と束縛状態};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) 半直線上の $-\frac{\dd^2}{\dd x^2}$ の自己共役拡張 $H_\alpha$ を媒介する円周 $S^1\cong\R\cup\{\infty\}$（定理~\ref{thm:58-robin}）．(b) 境界条件 $\alpha$ による原点付近の波動関数の違いと，$\alpha<0$ で現れる束縛状態 $e^{\alpha x}$（エネルギー $-\alpha^2$）．}\label{fig:58-robin-extensions}
+\end{figure}
+
+\begin{example}[1 次元有限井戸型ポテンシャルと矩形障壁のトンネル効果]\label{ex:58-1d-well-tunnel}
+境界条件によるエネルギー離散化と連続スペクトルの共存，および量子特有のトンネル効果を最も端的に示す 1 次元模型（$H=-\frac{\dd^2}{\dd x^2}+V(x)$，有界ポテンシャルゆえ Kato--Rellich の定理により $\Dom(H)=H^2(\R)$ 上で自己共役）を挙げておく．
+\begin{enumerate}
+\item \emph{有限井戸型ポテンシャル：} $V(x)=-V_0\mathbf 1_{[-a,a]}(x)$（$V_0,a>0$）を考える．エネルギー $-V_0<E<0$ の束縛状態では，井戸の内部 $|x|<a$ で波数 $k\defeq\sqrt{E+V_0}$ の振動解（偶関数 $\cos kx$ または奇関数 $\sin kx$），外部 $|x|>a$ では減衰率 $\kappa\defeq\sqrt{-E}$ の指数減衰解 $e^{-\kappa|x|}$（古典的禁制領域への染み出し）となる．$x=\pm a$ における $\psi,\psi'$ の連続条件（$H^2(\R)$ への帰属条件）から超越方程式
+\[
+k\tan(ka)=\kappa\quad(\text{偶状態}),\qquad -k\cot(ka)=\kappa\quad(\text{奇状態})
+\]
+が得られ，離散的な束縛エネルギー $E_0<E_1<\cdots<0$（$n$ 番目の固有関数は $n$ 個の節をもつ）が決まる．特にどんなに浅い井戸 $V_0>0$ でも偶の束縛状態が少なくとも 1 つ存在する．$V_0\to\infty$ の極限では $\psi(\pm a)=0$（Dirichlet 境界条件）に収束して無限井戸の準位 $E_n+V_0=(\frac{(n+1)\pi}{2a})^2$ を回復する一方，$E\ge 0$ では無限遠で振動する散乱状態（連続スペクトル $[0,\infty)$）が現れる（次章 \chref{ch:59} の離散スペクトル $\sigma_d$ と本質的スペクトル $\sigma_{\mathrm{ess}}$ の分離の原型）．
+\item \emph{矩形障壁とトンネル効果：} $V(x)=V_0\mathbf 1_{[0,a]}(x)$（$V_0,a>0$）にエネルギー $0<E<V_0$ の平面波 $e^{\ii kx}$（$k=\sqrt E$）を入射させると，障壁内部 $0<x<a$ の解は $\kappa\defeq\sqrt{V_0-E}$ を用いた指数関数 $e^{\pm\kappa x}$ の線形結合となる．$x=0,a$ での $\psi,\psi'$ の接続条件を解くと，透過確率 $T(E)$ は
+\[
+T(E)=\left(1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right)^{-1}>0
+\]
+となり，古典力学では通過不可能な $E<V_0$ でも非零の確率で透過する（\textbf{トンネル効果}）．反射確率 $R(E)=1-T(E)$ との和 $R(E)+T(E)=1$ は定常状態における確率流密度 $j=2\operatorname{Im}(\bar\psi\psi')$ の保存（\chref{ch:54} 命題~\ref{prop:54-prob-current}）の表現である．
+\end{enumerate}
+\end{example}

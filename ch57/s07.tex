@@ -93,3 +93,52 @@ e^{-\ii tH}(B^{-1}\psi_w)=e^{-|w|^2/2}\sum_{n=0}^\infty\frac{\bar w^n}{\sqrt{n!}
 大域位相 $e^{-\ii t/2}$ を除いてこれは時刻 $t$ におけるパラメータ $w(t)=we^{\ii t}$ のコヒーレント状態なので，命題~\ref{prop:57-coherent} (4) と (1) により形を崩さず最小不確定性を保ち，$\langle Q\rangle_t+\ii\langle P\rangle_t=\sqrt2\,\overline{w(t)}=(q_0+\ii p_0)e^{-\ii t}=(q_0\cos t+p_0\sin t)+\ii(-q_0\sin t+p_0\cos t)$ を満たす．
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.90]
+  % (a) 位相空間円軌道
+  \begin{scope}
+    \draw[->] (-2.3,0) -- (2.4,0) node[right] {$q$};
+    \draw[->] (0,-2.3) -- (0,2.4) node[above] {$p$};
+    % 真空 h0
+    \fill[gray!18] (0,0) circle (0.42);
+    \draw[dashed,gray] (0,0) circle (0.42);
+    \node[font=\scriptsize,gray!80!black] at (0,-0.62) {$h_0$};
+    % 古典円軌道
+    \draw[thick,dashed,blue!75!black] (0,0) circle (1.55);
+    % t=0 (1.55, 0)
+    \fill[blue!20] (1.55,0) circle (0.42);
+    \draw[thick,blue!75!black] (1.55,0) circle (0.42);
+    \fill[blue!75!black] (1.55,0) circle (1.6pt);
+    \node[font=\scriptsize,above right] at (1.6,0.35) {$t=0$};
+    % t=pi/2 (0, -1.55)
+    \fill[red!18] (0,-1.55) circle (0.42);
+    \draw[thick,red!75!black] (0,-1.55) circle (0.42);
+    \fill[red!75!black] (0,-1.55) circle (1.6pt);
+    \node[font=\scriptsize,right] at (0.45,-1.55) {$t=\tfrac\pi2$};
+    % 並進と回転矢印
+    \draw[->,thick] (0,0) -- (1.12,0) node[midway,above,font=\scriptsize] {$W_S$};
+    \draw[->,very thick,red!75!black] (1.55,-0.55) arc (-20:-70:1.55);
+    \node[below,font=\small] at (0,-2.5) {(a) 位相空間上の円軌道（幅一定）};
+  \end{scope}
+  % (b) 実空間 Gauss 波束
+  \begin{scope}[xshift=6.8cm,yshift=-1.4cm]
+    \draw[->] (-2.6,0) -- (2.7,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.2) node[above] {$V(x),\ \abs{\psi}^2$};
+    \draw[thick,gray!70,domain=-2.4:2.4,samples=60] plot (\x,{0.45*\x*\x});
+    % t=0: center x=+1.4
+    \draw[very thick,blue!75!black,domain=-0.2:2.5,samples=60] plot (\x,{1.35*exp(-(\x-1.4)^2/0.32)});
+    \node[blue!75!black,font=\scriptsize,above] at (1.4,1.38) {$t=0$};
+    % t=pi/2: center x=0
+    \draw[very thick,red!75!black,dashed,domain=-1.5:1.5,samples=60] plot (\x,{1.35*exp(-(\x)^2/0.32)});
+    \node[red!75!black,font=\scriptsize,above] at (0.45,1.42) {$t=\tfrac\pi2$};
+    % t=pi: center x=-1.4
+    \draw[very thick,green!55!black,dotted,domain=-2.5:0.2,samples=60] plot (\x,{1.35*exp(-(\x+1.4)^2/0.32)});
+    \node[green!55!black,font=\scriptsize,above] at (-1.4,1.38) {$t=\pi$};
+    \draw[<->,thick] (-1.2,2.1) -- (1.2,2.1) node[midway,above,font=\scriptsize] {$q_0(t)=q_0\cos t$};
+    \node[below,font=\small] at (0,-1.1) {(b) 実空間 Gauss 波束の非拡散振動};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) コヒーレント状態は最小不確定性円盤（$\Delta Q=\Delta P=\frac1{\sqrt2}$）を保ったまま位相空間内の古典的円軌道を描く（命題~\ref{prop:57-coherent-dynamics}）．(b) 実空間では Gauss 波束が幅を広げずに中心 $q_0(t)$ に沿って往復振動する．}\label{fig:57-coherent-dynamics}
+\end{figure}
