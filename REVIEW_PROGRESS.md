@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 03:22
-- **Latest Commit**: `488fc68`
+- **Last Updated**: 2026-12-22 03:20
+- **Latest Commit**: `a2d62d7`
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -12,9 +12,9 @@
 - [x] Batch 5: ch32–ch34（完了 / Issue 21 件処理：重大誤り 2 件修正 `#1881, #1946`・物理的動機補足・TikZ 図 8 点追加）
 - [x] Batch 6: ch35–ch37b（完了 / Issue 19 件処理：物理的動機補足・演習ネタバレ除去・TikZ 図 10 点追加）
 - [x] Batch 7: ch39, ch38, ch40, ch40b（完了 / Issue 27 件処理：誤り 2 件修正 `#1877, #1936`・既修正確認 `#1926`・物理的動機補足・平面波例追加・TikZ 図 12 点追加）
-- [-] Batch 8: ch41, ch42, ch42b（進行中：Part 2 ローレンツ幾何・一般相対論）
-- [ ] Batch 9: ch43–ch45b（Part 2 波動・特異点）
-- [ ] Batch 10A: ch46–ch48（Part 3 前半）
+- [x] Batch 8: ch41, ch42, ch42b（完了 / Issue 22 件処理：重大誤り 2 件修正 `#1944, #1894`・構成改善・重複演習刷新・TikZ 図 11 点追加）
+- [x] Batch 9: ch43–ch45b, part2_summary（完了 / Issue 20 件処理：誤り・はみ出し 3 件修正 `#1873, #1895, #1935`・教育的補足・第 2 部総括改訂・TikZ 図 10 点追加）
+- [-] Batch 10A: ch46–ch48（進行中：Part 3 前半・熱力学・接触幾何・エルゴード理論）
 - [ ] Batch 10B: ch49–ch50（Part 3 中盤）
 - [ ] Batch 10C: ch51, ch53, ch53b（Part 3 後半）
 - [ ] Batch 11: ch54, ch56–ch58b（Part 4 前半）
@@ -28,8 +28,8 @@
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 207 件
-- Processed in Current Round: 採択 144 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 165 件
+- Processed in Current Round: 採択 186 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: なし
 
 ## Added / Updated Figures
@@ -40,20 +40,22 @@
 - **Batch 5（8 点）**: `ch32/s01.tex` (`fig:32-galilei-spacetime`), `ch32/s05.tex` (`fig:32-kepler-ueff`, `fig:32-scattering`), `ch33/s02.tex` (`fig:33-variation`), `ch33/s05.tex` (`fig:33-skate-nonholonomic`), `ch33/s07.tex` (`fig:33-conjugate-oscillator`), `ch33/s08.tex` (`fig:33-harmonic-chain`), `ch34/s06.tex` (`fig:34-lagrangian-caustic`)
 - **Batch 6（10 点）**: `ch35/s02.tex` (`fig:35-liouville-filament`), `ch35/s05.tex` (`fig:35-hj-wavefront`), `ch35/s07.tex` (`fig:35-rigid-body`), `ch36/s05.tex` (`fig:36-mwm-reduction`), `ch37/s02.tex` (`fig:37-pendulum-action`), `ch37/s04.tex` (`fig:37-kam-poincare`), `ch37/s06.tex` (`fig:37-cat-map`), `ch37/s07.tex` (`fig:37-sg-kink`), `ch37/s08.tex` (`fig:37-kdv-soliton`), `ch37b/s01.tex` (`fig:37b-poiseuille-couette`)
 - **Batch 7（12 点）**: `ch38/s09.tex` (`fig:38-kelvin-circulation`), `ch39/s05.tex` (`fig:39-minkowski-twin`), `ch39/s07.tex` (`fig:39-celestial-aberration`), `ch38/s01.tex` (`fig:38-jet-bundle`), `ch38/s05.tex` (`fig:38-peierls-causal`), `ch40/s03.tex` (`fig:40-premetric-chains`), `ch40/s04.tex` (`fig:40-optical-cone`), `ch40/s05.tex` (`fig:40-dirac-monopole`), `ch40/s08.tex` (`fig:40-radiation-pressure`), `ch40/s10.tex` (`fig:40-image-method`), `ch40/s07.tex` (`fig:40-lienard-larmor`), `ch40b/s05.tex` (`fig:40b-kramers-kronig`)
+- **Batch 8（11 点）**: `ch41/s05.tex` (`fig:41-causal-ladder`), `ch41/s06.tex` (`fig:41-bernal-sanchez`), `ch41/s08.tex` (`fig:41-zigzag-usc`), `ch42/s01.tex` (`fig:42-geodesic-deviation`), `ch42/s03.tex` (`fig:42-ghy-domain`), `ch42/s04.tex` (`fig:42-energy-conditions`), `ch42/s07.tex` (`fig:42-hole-argument`), `ch42/s05.tex` (`fig:42-gw-polarizations`), `ch42/s06.tex` (`fig:42-kruskal-uv`), `ch42/s08.tex` (`fig:42-eff-light-deflection`), `ch42/s09.tex` (`fig:42-chandrasekhar-energy`)
+- **Batch 9（10 点）**: `ch43/s03.tex` (`fig:43-huygens-tail`), `ch43/s04.tex` (`fig:43-domain-dependence`), `ch43/s08.tex` (`fig:43-ads-conformal`), `ch44/s01.tex` (`fig:44-adm-lapse-shift`), `ch44/s08.tex` (`fig:44-cosmic-censorship`), `ch45/s02.tex` (`fig:45-beyond-focal`), `ch45/s03.tex` (`fig:45-trapped-surface`), `ch45/s04.tex` (`fig:45-penrose-proof`), `ch45/s06.tex` (`fig:45b-kerr-ergosphere`), `ch45/s07.tex` (`fig:45b-adm-bondi-mass`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
   - `preamble.tex` 準拠（`\defeq`, `\dd`, `\ii`, `\ee`, `\chref`, `\appref` 等）。`tabularx` は未読込のため幅広表は `p{...}` 列で `\linewidth` 以内に収める。`longtable` は Batch 5（#1881）で追加済み。
   - 旧章番号を数式添字にハードコードしていた `\mathrm{ch24}, \mathrm{ch40}, \mathrm{ch68}, \mathrm{ch70}` を意味的添字（`\mathrm{Cl}, \mathrm{em}, \mathrm{math}`）へ統一済み（#1886）。
+  - `事象の地平線` → `事象の地平面` に統一（`parts/part2_summary.tex`、#2194）。
 - 後続章で要確認の参照・依存関係：
-  - `ch75/s01.tex`（`prop:75-canonical`）の 4 次元実構造を本書規約（$D_M=\sum c(e_i)\nabla_{e_i}$）に合わせて $J_M=\kappa$ へ修正済み（#1937）。
-  - `backmatter_reference.tex` の「物理公理・基本法則一覧」を `longtable` 化し `ch:39` を `ch:38` の前へ並べ替え済み（#1881）。
-  - `ch40b/s99.tex` の `#1926`（`\chref{ch:58b}`）は既修正確認済み、`#1936`（臨界減衰 $\gamma=2\omega_0$ の 2 位の極）と `ch40/s10.tex` の `#1877`（冒頭節順矛盾）を修正済み。
-- 残存している軽微な警告・確認事項：Batch 3–7 の TikZ 67 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+  - `#1873` の右端切れ 3 箇所（`ch45/s07.tex` 表、`ch53/s06.tex` Onsager--Casimir 証明、`ch60b/s03.tex` 断熱定理証明＋`**Berry 位相**` 誤記）は Batch 9 で一括修正済み。
+  - `ch44/s02.tex`（`prop:44-em-constraints`）の体積形式符号を `\mathrm{vol}_\Sigma=\iota_n\mathrm{vol}_g` に統一済み（#1935）。
+- 残存している軽微な警告・確認事項：Batch 3–9 の TikZ 98 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–7 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–9 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 8（`ch41, ch42, ch42b`）の未処理 Issue を検証・適用する。
+- Batch 10A（`ch46, ch47, ch48`）の未処理 Issue 19 件（TikZ 図 10 点 `#2169–#2178`＋教育的・構成改善 `#2026, #2082, #2083, #2114, #2229–#2233`）を検証・適用する。
