@@ -43,6 +43,21 @@ $A_t\psi\in\Dom(H)$ のときは $H$ の自己共役性より $\ip{H\phi}{A_t\ps
 強可換性から $P^A(\Delta)$ は $H$ のスペクトル射影と可換で，したがって $U(t)=e^{-\ii tH/\hbar}$（$H$ の関数計算の強極限）とも可換．$P^{A_t}(\Delta)=U(t)^*P^A(\Delta)U(t)=P^A(\Delta)$．
 \end{proof}
 
+\begin{proposition}[定常状態と確率流の連続の式]\label{prop:54-prob-current}
+\index{ていじょうじょうたい@定常状態}\index{かくりつりゅう@確率流}%
+\begin{enumerate}
+\item \emph{定常状態.} $\varphi\in\Dom(H)$ が固有値方程式 $H\varphi=E\varphi$（$E\in\R$，$\norm\varphi=1$）を満たすとき，時間発展は位相因子 $\psi_t=e^{-\ii Et/\hbar}\varphi$ のみであり，任意の観測量 $A$ について測定分布は時間によらない（$\mu^A_{\psi_t}=\mu^A_\varphi$）．
+\item \emph{確率流の保存.} $\Hil=L^2(\R^3)$ 上の Schrödinger 方程式 $\ii\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\Delta\psi+V(x)\psi$（$V$ は実数値）の滑らかな解 $\psi(t,x)$ に対し，確率密度 $\rho(t,x)\defeq|\psi(t,x)|^2$ と\textbf{確率流密度} $\boldsymbol j(t,x)\defeq\frac{\hbar}{m}\operatorname{Im}(\overline{\psi(t,x)}\nabla\psi(t,x))$ は連続の式
+\[
+\partial_t\rho+\nabla\cdot\boldsymbol j=0
+\]
+を満たす．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $U(t)\varphi=e^{-\ii Et/\hbar}\varphi$ は関数計算から従い，$\ket{\psi_t}\bra{\psi_t}=\ket\varphi\bra\varphi$ より任意の観測量の分布は不変．(2) $\partial_t|\psi|^2=2\operatorname{Re}(\bar\psi\partial_t\psi)=2\operatorname{Re}\bigl(\frac{\ii\hbar}{2m}\bar\psi\Delta\psi-\frac{\ii}{\hbar}V|\psi|^2\bigr)=-\frac{\hbar}{m}\operatorname{Im}(\bar\psi\Delta\psi)=-\nabla\cdot\bigl(\frac{\hbar}{m}\operatorname{Im}(\bar\psi\nabla\psi)\bigr)$（$\nabla\bar\psi\cdot\nabla\psi\in\R$ の虚部は $0$）．
+\end{proof}
+
 \subsection{2 準位系の時間発展：Larmor 歳差・Rabi 振動・Landau--Zener 遷移}\label{subsec:54-two-level}
 
 $\Hil=\C^2$ 上の 2 準位系（量子ビット，\S\ref{sec:54-1}）は，状態密度行列が Bloch ベクトル $\boldsymbol r\in\R^3$（$\abs{\boldsymbol r}\le 1$）を用いて $\rho=\frac12(I+\boldsymbol r\cdot\boldsymbol\sigma)$ と表され（図~\ref{fig:54-bloch}），時間依存する外場のもとで NMR・原子時計・量子ゲート操作の基本ダイナミクスを与える．
@@ -106,9 +121,13 @@ $\langle e|I|g\rangle=\langle e|\sigma_3|g\rangle=0$ かつ $\langle e|\sigma_1|
 \end{enumerate}
 \end{proof}
 
+命題~\ref{prop:54-larmor-rabi}(2) の遷移確率は，共鳴現象の典型的な姿を示している．離調 $\delta\ne 0$ があると，最大遷移確率は幅 $\sim\Omega_{\mathrm R}$ の Lorentz 型共鳴曲線 $\Omega_{\mathrm R}^2/(\Omega_{\mathrm R}^2+\delta^2)$ に従って低下する一方，実効 Rabi 振動数 $\tilde\Omega=\sqrt{\Omega_{\mathrm R}^2+\delta^2}$ 自体はかえって速くなる（図~\ref{fig:54-rabi-lz}(a)）．したがって NMR や量子ビット制御で完全反転（$\pi$ パルス）を実現するには外場周波数を共鳴 $\delta=0$ に精密に合わせる必要がある（大離調極限 $|\delta|\gg\Omega_{\mathrm R}$ で振幅と振動数がどう振る舞うか確認せよ）．
+
 \begin{remark}[回転波近似と単一量子ビットゲート]
 直線偏光外場 $H_{\mathrm{lin}}(t)=\frac{\hbar\omega_0}{2}\sigma_3+\hbar\Omega_{\mathrm R}\cos(\omega t)\sigma_1$ では，回転座標系において $\tilde H_{\mathrm{lin}}(t)=\frac{\hbar}{2}(-\delta\sigma_3+\Omega_{\mathrm R}\sigma_1)+\frac{\hbar\Omega_{\mathrm R}}{2}(e^{2\ii\omega t}\sigma_++e^{-2\ii\omega t}\sigma_-)$ が現れる．近共鳴かつ弱結合領域 $\abs{\delta},\Omega_{\mathrm R}\ll\omega+\omega_0$ では，高速振動する逆回転項 $e^{\pm 2\ii\omega t}$ の時間積分寄与は $O(\Omega_{\mathrm R}/\omega)$ となり無視できる（\textbf{回転波近似}\index{かいてんはきんじ@回転波近似}）．これにより命題~\ref{prop:54-larmor-rabi} の解が任意の単一量子ビット $\mathrm{SU}(2)$ 回転（X ゲートや Hadamard 型重ね合わせ生成）を与える．
 \end{remark}
+
+次の定理は時間依存 Hamiltonian の代表的な厳密解であるが，証明には放物柱関数の複素漸近接続を用いる発展的計算を要する（一般の量子断熱定理は \chref{ch:60b} \S\ref{sec:60b-3} で扱う）．初読では主張と図~\ref{fig:54-rabi-lz}(b) の擬交差の描像のみを押さえて証明をスキップしてよい．
 
 \begin{theorem}[Landau--Zener 非断熱遷移公式]\label{thm:54-landau-zener}
 \index{Landau-Zenerてんい@Landau--Zener 遷移}%
@@ -145,4 +164,45 @@ D_\mu(e^{-\ii\pi}w)=e^{-\ii\pi\mu}D_\mu(w)+\frac{\sqrt{2\pi}}{\Gamma(-\mu)}e^{-\
 \]
 となり，$P_{\mathrm{LZ}}=e^{-2\pi\gamma}=\exp\bigl(-\frac{\pi\Delta^2}{2\hbar v}\bigr)$ を得る．時間発展のユニタリ性より断熱通過確率は $\lim_{t\to+\infty}\abs{c_2(t)}^2=1-P_{\mathrm{LZ}}$ である（実際，$\abs{\Gamma(\ii\gamma)}^2=\frac{\pi}{\gamma\sinh(\pi\gamma)}$ と $D_{\ii\gamma-1}$ の係数から直接 $\abs{c_2(+\infty)}^2=2\sinh(\pi\gamma)e^{-\pi\gamma}=1-e^{-2\pi\gamma}$ も確かめられる）．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.9]
+  % (a) Rabi oscillation
+  \begin{scope}
+    \draw[->] (0,0) -- (4.8,0) node[right] {$\Omega_{\mathrm R}t$};
+    \draw[->] (0,0) -- (0,2.7) node[above] {$P_{g\to e}(t)$};
+    \draw[dashed,gray] (0,2.2) -- (4.5,2.2);
+    \node[left,font=\small] at (0,2.2) {$1$};
+    \node[left,font=\small] at (0,1.1) {$\tfrac12$};
+    % Resonance delta=0: x=2 corresponds to pi -> sin^2(45*x)
+    \draw[very thick,blue!75!black,domain=0:4.4,samples=80] plot (\x,{2.2*(sin(45*\x))^2});
+    % Detuned delta=Omega_R: 0.5 * sin^2(sqrt(2)*45*x)
+    \draw[thick,red!75!black,dashed,domain=0:4.4,samples=80] plot (\x,{1.1*(sin(63.64*\x))^2});
+    \draw[dotted] (1.0,0) node[below,font=\scriptsize] {$\pi/2$} -- (1.0,1.1);
+    \draw[dotted] (2.0,0) node[below,font=\scriptsize] {$\pi$} -- (2.0,2.2);
+    \fill[blue!75!black] (1.0,1.1) circle (1.8pt) (2.0,2.2) circle (1.8pt);
+    \node[blue!75!black,font=\scriptsize,above right] at (2.0,2.2) {$\delta=0$（$\pi$ パルス）};
+    \node[red!75!black,font=\scriptsize,right] at (2.45,0.95) {$\delta=\Omega_{\mathrm R}$};
+    \node[below,font=\small] at (2.2,-0.65) {(a) Rabi 振動（共鳴 vs 離調）};
+  \end{scope}
+  % (b) Landau-Zener avoided crossing
+  \begin{scope}[xshift=7.0cm,yshift=1.35cm]
+    \draw[->] (-2.3,0) -- (2.4,0) node[right] {$t$};
+    \draw[->] (0,-1.55) -- (0,1.65) node[above] {$E$};
+    \draw[dashed,gray] (-2.0,-1.1) -- (2.0,1.1) node[right,font=\scriptsize] {$\ket{1}$};
+    \draw[dashed,gray] (-2.0,1.1) -- (2.0,-1.1) node[right,font=\scriptsize] {$\ket{2}$};
+    \draw[very thick,blue!75!black,domain=-2.0:2.0,samples=80] plot (\x,{sqrt((0.55*\x)^2+0.2025)});
+    \draw[very thick,blue!75!black,domain=-2.0:2.0,samples=80] plot (\x,{-sqrt((0.55*\x)^2+0.2025)});
+    \draw[<->,thick] (0,-0.45) -- (0,0.45) node[midway,right,font=\small] {$\Delta$};
+    \draw[->,very thick,red!75!black] (-0.9,-0.65) -- (0.9,0.65);
+    \node[red!75!black,font=\scriptsize,above left] at (0.85,0.62) {$P_{\mathrm{LZ}}$};
+    \draw[->,thick,blue!75!black] (0.55,-0.55) -- (1.45,-0.92);
+    \node[blue!75!black,font=\scriptsize,below] at (1.35,-0.95) {$1-P_{\mathrm{LZ}}$};
+    \node[below,font=\small] at (0,-2.0) {(b) Landau--Zener 擬交差};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Rabi 振動における共鳴（$\delta=0$）と離調（$\delta=\Omega_{\mathrm R}$）の比較（命題~\ref{prop:54-larmor-rabi}）．(b) Landau--Zener 擬交差の透熱準位（破線）と断熱固有値 $\lambda_\pm(t)$（実線），および非断熱遷移確率 $P_{\mathrm{LZ}}=\exp(-\pi\Delta^2/(2\hbar v))$ と断熱通過確率 $1-P_{\mathrm{LZ}}$（定理~\ref{thm:54-landau-zener}）．}
+\label{fig:54-rabi-lz}
+\end{figure}
 

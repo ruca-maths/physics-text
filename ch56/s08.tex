@@ -24,5 +24,43 @@ $\Theta$ がユニタリならば，$\Theta e^{-\ii tH/\hbar}\Theta^{-1}=e^{-\ii
 自己共役作用素 $H$ について，反ユニタリ作用素 $\Theta$ が $\Theta^2=-\mathbf 1$ を満たし，$\Theta H\Theta^{-1}=H$（$\Theta\Dom(H)=\Dom(H)$）ならば，$H$ の各固有空間は $\Theta$ で不変で，有限次元ならばその次元は偶数である．
 \end{theorem}
 \begin{proof}
-$\psi\in\Dom(H)$ が $H\psi=E\psi$ を満たすならば，$H$ の自己共役性より $E\in\R$ であり，$\Theta\psi\in\Dom(H)$ かつ $H\Theta\psi=\Theta H\psi=\bar E\Theta\psi=E\Theta\psi$ となる（よって固有空間 $W$ は $\Theta$ で不変である）．また $\ip\psi{\Theta\psi}=\overline{\ip{\Theta\psi}{\Theta^2\psi}}=-\overline{\ip{\Theta\psi}\psi}=-\ip\psi{\Theta\psi}$ から $\ip\psi{\Theta\psi}=0$：$\psi\perp\Theta\psi$．$W$ が有限次元のとき，$W=0$ ならば次元 $0$ は偶数であり，$W\ne0$ ならば $0\ne\psi_1\in W$ をとると $\psi_1\perp\Theta\psi_1$ かつ $\norm{\Theta\psi_1}=\norm{\psi_1}\ne0$ から $\{\psi_1,\Theta\psi_1\}$ の張る空間 $W_1$ は $2$ 次元で $\Theta$ 不変である（$\Theta^2\psi_1=-\psi_1$）．$W_1^\perp\cap W$ も $\Theta$ 不変（$\phi\perp W_1$ ならば $\ip{\Theta\phi}{\Theta w}=\overline{\ip\phi w}=0$ で，$\Theta W_1=W_1$）．帰納法により $W$ は 2 次元の不変部分空間の直和で，次元は偶数である．
+$\psi\in\Dom(H)$ が $H\psi=E\psi$ を満たすならば，$H$ の自己共役性より $E\in\R$ であり，$\Theta\psi\in\Dom(H)$ かつ $H\Theta\psi=\Theta H\psi=\bar E\Theta\psi=E\Theta\psi$ となる（よって固有空間 $W$ は $\Theta$ で不変である）．また $\ip\psi{\Theta\psi}=\overline{\ip{\Theta\psi}{\Theta^2\psi}}=-\overline{\ip{\Theta\psi}\psi}=-\ip\psi{\Theta\psi}$ から $\ip\psi{\Theta\psi}=0$：$\psi\perp\Theta\psi$．$W$ が有限次元のとき，$W=0$ ならば次元 $0$ は偶数であり，$W\ne0$ ならば $0\ne\psi_1\in W$ をとると $\psi_1\perp\Theta\psi_1$ かつ $\norm{\Theta\psi_1}=\norm{\psi_1}\ne0$ から $\{\psi_1,\Theta\psi_1\}$ の張る空間 $W_1$ は $2$ 次元で $\Theta$ 不変である（$\Theta^2\psi_1=-\psi_1$）．$W_1^\perp\cap W$ も $\Theta$ 不変（$\phi\perp W_1$ ならば $\ip{\Theta\phi}{\Theta w}=\overline{\ip\phi w}=0$ で，$\Theta W_1=W_1$）．帰納法により $W$ は 2 次元の不変部分空間の直和で，次元は偶数である（図~\ref{fig:56-time-reversal-kramers}）．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.9]
+  % (a) Spectrum inversion vs preservation
+  \begin{scope}
+    \draw[->] (0,-1.7) -- (0,2.1) node[above] {$E$};
+    \draw[dashed,gray] (-0.25,0) -- (3.9,0);
+    \node[left,font=\scriptsize] at (0,0) {$0$};
+    \fill[blue!15] (0.5,1.1) rectangle (1.3,1.9);
+    \foreach \y in {0.35,0.65,0.9} \draw[very thick,blue!75!black] (0.5,\y) -- (1.3,\y);
+    \node[above,font=\scriptsize,blue!75!black] at (0.9,1.9) {$\sigma(H)$};
+    \fill[red!15] (2.6,-1.6) rectangle (3.4,-1.1);
+    \foreach \y in {-0.35,-0.65,-0.9} \draw[very thick,red!75!black] (2.6,\y) -- (3.4,\y);
+    \draw[thick,red!75!black,->,bend left=20] (1.35,0.7) to node[above,font=\scriptsize,align=center] {ユニタリ仮定\\$\sigma(-H)$（破綻）} (2.55,-0.6);
+    \draw[thick,blue!75!black,->] (0.9,1.15) .. controls (1.9,1.5) and (1.9,0.2) .. (1.35,0.5);
+    \node[blue!75!black,font=\scriptsize,right] at (1.55,1.35) {反ユニタリ：保存};
+    \node[below,font=\small] at (1.8,-1.95) {(a) スペクトル下界と反ユニタリ性};
+  \end{scope}
+  % (b) Kramers degeneracy
+  \begin{scope}[xshift=6.5cm,yshift=0.1cm]
+    \draw[->] (0,-1.8) -- (0,2.0) node[above] {$E$};
+    \draw[very thick,blue!75!black] (0.5,-0.8) -- (1.9,-0.8) node[midway,above,font=\scriptsize] {$\psi_1$};
+    \draw[very thick,blue!75!black] (2.5,-0.8) -- (3.9,-0.8) node[midway,above,font=\scriptsize] {$\Theta\psi_1$};
+    \draw[<->,thick,red!75!black,bend left=22] (1.35,-0.7) to node[above,font=\scriptsize] {$\Theta$（$\psi_1\perp\Theta\psi_1$）} (3.05,-0.7);
+    \node[left,font=\scriptsize] at (0,-0.8) {$E_0$};
+    \foreach \x/\lb in {0.5/\psi_2,1.4/\Theta\psi_2,2.5/\psi_3,3.4/\Theta\psi_3}
+      \draw[very thick,blue!75!black] (\x,0.75) -- ++(0.7,0) node[midway,above,font=\scriptsize] {$\lb$};
+    \draw[dashed,gray] (0.4,0.5) rectangle (2.2,1.25);
+    \draw[dashed,gray] (2.4,0.5) rectangle (4.2,1.25);
+    \node[left,font=\scriptsize] at (0,0.75) {$E_1$};
+    \node[font=\scriptsize] at (2.2,-1.35) {$\Theta^2=-\mathbf 1 \implies \dim W_E = 2k$（偶数）};
+    \node[below,font=\small] at (2.1,-2.05) {(b) Kramers 対と偶数重縮退};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) 下に有界な Hamiltonian ではユニタリ時間反転はスペクトルを上下反転させて破綻するため，時間反転 $\Theta$ は反ユニタリでなければならない（定理~\ref{thm:56-time-reversal-antiunitary}）．(b) $\Theta^2=-\mathbf 1$ のとき各固有空間は直交対 $\{\psi,\Theta\psi\}$ の直和に分解され必ず偶数次元になる（定理~\ref{thm:56-kramers}）．}
+\label{fig:56-time-reversal-kramers}
+\end{figure}

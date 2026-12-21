@@ -10,14 +10,12 @@ $L^2(\R^3)$ 上で，質量 $m>0$ の自由粒子の時刻 $0$ における並�
 \[
 (T(a)\psi)(x)\defeq\psi(x-a),\qquad(B(v)\psi)(x)\defeq e^{\ii mv\cdot x/\hbar}\psi(x)
 \]
-で表す（$B(v)$ は運動量を $mv$ だけずらす：$B(v)PB(v)^{-1}=P-mv$）．このとき
+で表す．ここでブーストに平面波因子 $e^{\ii mv\cdot x/\hbar}$ が現れるのは，運動量 $p$ の平面波 $e^{\ii p\cdot x/\hbar}$ に $B(v)$ を掛けると $e^{\ii(p+mv)\cdot x/\hbar}$ となり速度が $v$ だけ増すためである（運動量作用素 $P=-\ii\hbar\nabla$ の厳密な定義域と $B(v)PB(v)^{-1}=P-mv$ は次章 \chref{ch:57} で扱う）．このとき
 \[
-T(a)B(v)=e^{-\ii mv\cdot a/\hbar}\,B(v)T(a).
+T(a)B(v)=e^{-\ii mv\cdot a/\hbar}\,B(v)T(a)
 \]
+が成り立つ（両辺を $\psi(x)$ へ直接作用させて位相因子 $e^{-\ii mv\cdot a/\hbar}$ が生じることを確かめよ）．
 \end{proposition}
-\begin{proof}
-$(T(a)B(v)\psi)(x)=e^{\ii mv\cdot(x-a)/\hbar}\psi(x-a)$，$(B(v)T(a)\psi)(x)=e^{\ii mv\cdot x/\hbar}\psi(x-a)$．
-\end{proof}
 
 \begin{theorem}[Bargmann：Galilei 群の射影表現の非自明性]\label{thm:56-galilei-nontrivial}
 $T,B$ を命題~\ref{prop:56-free-particle} のものとすると，$g\mapsto[\,\cdot\,]$ で定まる部分群 $\{\tau_a\beta_v\}\cong\R^6$ の射影表現は，真のユニタリ表現に持ち上がらない．より一般に，Galilei 群の射影ユニタリ表現について，可換な $\tau_a$ と $\beta_v$ の代表の群交換子
@@ -34,8 +32,39 @@ C(a,v)\defeq U(\tau_a)U(\beta_v)U(\tau_a)^{-1}U(\beta_v)^{-1}
 質量 $m_1\ne m_2$ の二つの系の状態 $\psi_1,\psi_2$ の重ね合わせ $\psi=\alpha\psi_1+\beta\psi_2$（$\alpha\beta\ne0$）は，Galilei 対称性のもとで物理的な純粋状態として一貫して扱えない．
 \end{corollary}
 \begin{proof}
-群の元 $\tau_a\beta_v\tau_a^{-1}\beta_v^{-1}=e$ は，各成分にスカラー $e^{-\ii m_jv\cdot a/\hbar}$ で作用するので，$\psi$ を $\alpha e^{-\ii m_1v\cdot a/\hbar}\psi_1+\beta e^{-\ii m_2v\cdot a/\hbar}\psi_2$ に写す．$m_1\ne m_2$ ならば，$v\cdot a$ を選んで相対位相を任意に変えられ，射線が変わる（$\psi_1\perp\psi_2$ ならば $\tau$ の値が変わる）．恒等変換が射線を変えることは，$\psi$ を Galilei 対称性をもつ系の状態とみなすことと矛盾する．したがって異なる質量の状態の相対位相は観測できず，重ね合わせは混合状態 $|\alpha|^2P_{\psi_1}+|\beta|^2P_{\psi_2}$ と区別できない（\textbf{超選択則}）．
+群の元 $\tau_a\beta_v\tau_a^{-1}\beta_v^{-1}=e$ は，各成分にスカラー $e^{-\ii m_jv\cdot a/\hbar}$ で作用するので，$\psi$ を $\alpha e^{-\ii m_1v\cdot a/\hbar}\psi_1+\beta e^{-\ii m_2v\cdot a/\hbar}\psi_2$ に写す．$m_1\ne m_2$ ならば，$v\cdot a$ を選んで相対位相を任意に変えられ，射線が変わる（$\psi_1\perp\psi_2$ ならば $\tau$ の値が変わる）．恒等変換が射線を変えることは，$\psi$ を Galilei 対称性をもつ系の状態とみなすことと矛盾する．したがって異なる質量の状態の相対位相は観測できず，重ね合わせは混合状態 $|\alpha|^2P_{\psi_1}+|\beta|^2P_{\psi_2}$ と区別できない（\textbf{超選択則}；図~\ref{fig:56-galilei-superselection}）．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.92]
+  % (a) Closed loop in (a, v)
+  \begin{scope}
+    \draw[->] (-0.3,0) -- (3.8,0) node[right] {並進 $a$};
+    \draw[->] (0,-0.3) -- (0,2.7) node[above] {ブースト $v$};
+    \fill[blue!10] (0.5,0.4) rectangle (3.1,2.1);
+    \draw[very thick,blue!75!black,->] (0.5,0.4) -- (3.1,0.4) node[midway,below,font=\scriptsize] {$T(a)$};
+    \draw[very thick,blue!75!black,->] (3.1,0.4) -- (3.1,2.1) node[midway,right,font=\scriptsize] {$B(v)$};
+    \draw[very thick,blue!75!black,->] (3.1,2.1) -- (0.5,2.1) node[midway,above,font=\scriptsize] {$T(a)^{-1}$};
+    \draw[very thick,blue!75!black,->] (0.5,2.1) -- (0.5,0.4) node[midway,left,font=\scriptsize] {$B(v)^{-1}$};
+    \node[align=center,font=\scriptsize] at (1.8,1.25) {古典では $e$\\[2pt]位相 $e^{-\ii mv\cdot a/\hbar}$};
+    \node[below,font=\small] at (1.8,-0.55) {(a) 並進・ブーストの閉ループ};
+  \end{scope}
+  % (b) Relative phase shift (superselection)
+  \begin{scope}[xshift=7.0cm,yshift=1.25cm]
+    \draw[thick,gray!70] (0,0) circle (1.15);
+    \draw[->] (-1.4,0) -- (1.5,0);
+    \draw[->] (0,-1.4) -- (0,1.45);
+    \draw[very thick,blue!75!black,->] (0,0) -- (40:1.15) node[above right,font=\scriptsize] {$e^{-\ii m_1 v\cdot a/\hbar}$};
+    \draw[very thick,red!75!black,->] (0,0) -- (115:1.15) node[above left,font=\scriptsize] {$e^{-\ii m_2 v\cdot a/\hbar}$};
+    \draw[<->,thick,orange!85!black] (40:0.65) arc (40:115:0.65);
+    \node[orange!85!black,font=\scriptsize] at (78:0.88) {$\Delta\theta\ne0$};
+    \node[below,font=\small] at (0,-1.8) {(b) $m_1\ne m_2$ の相対位相ずれ};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Galilei 群で可換な並進とブーストの閉ループが量子表現では質量依存の位相 $e^{-\ii mv\cdot a/\hbar}$ を生む（定理~\ref{thm:56-galilei-nontrivial}）．(b) 異なる質量 $m_1\ne m_2$ の重ね合わせでは恒等変換により相対位相 $\Delta\theta=(m_1-m_2)v\cdot a/\hbar$ が変化して射線が保たれず，超選択則が従う（系~\ref{cor:56-mass-superselection}）．}
+\label{fig:56-galilei-superselection}
+\end{figure}
 
 \begin{remark}
 Galilei 群の Lie 代数は $H^2\ne0$ をもち（質量が中心電荷），その 1 次元中心拡大（Bargmann 群）の真のユニタリ表現が非相対論的量子力学の粒子を記述する（\RLabel{引用}\cite{Q03}, \cite{C14}）．Poincaré 群では $H^2=0$（単連結被覆について）であり，相対論では質量は中心電荷ではなく Casimir 作用素 $P^\mu P_\mu$ の値になる（\chref{ch:67}）．
