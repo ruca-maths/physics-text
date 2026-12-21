@@ -32,6 +32,42 @@ $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_
 \]可測な実数値 $f$ は $\int|f|\,\dd\mu<\infty$ のとき\textbf{可積分}といい，$\int f=\int f^+-\int f^-$（$f^\pm=\max(\pm f,0)$）と定める．複素数値も実部・虚部に分けて定める．可測集合 $E\in\mathcal M$ 上の積分を $\int_E f\,\dd\mu\defeq\int_X f\1_E\,\dd\mu$ と定める．
 \end{definition}
 
+定義域分割（Riemann 積分）と値域分割による単関数近似（Lebesgue 積分）の対比を図~\ref{fig:08-lebesgue-vs-riemann} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \begin{scope}
+    \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
+    \foreach \i/\h in {0/0.95, 1/1.95, 2/2.35, 3/1.65, 4/1.35, 5/1.85, 6/2.15, 7/1.35}{
+      \fill[blue!15,draw=blue!60!black] (0.35+\i*0.48,0) rectangle (0.35+\i*0.48+0.48,\h);
+    }
+    \draw[very thick,blue!80!black,domain=0.35:4.19,samples=60] plot (\x,{1.7+0.75*sin(deg(1.9*(\x-0.6)))+0.35*cos(deg(3.2*(\x-1.0)))});
+    \node[font=\footnotesize] at (2.2,-0.55) {(左) Riemann 積分（定義域の縦分割）};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
+    \foreach \y in {0.6,1.2,1.8,2.4}{
+      \draw[dashed,gray!55] (0,\y) -- (4.3,\y);
+    }
+    \fill[red!12] (0,1.8) rectangle (4.3,2.4);
+    \node[left,font=\scriptsize,red!75!black] at (0,2.1) {$[y_{k-1},y_k)$};
+    \draw[line width=2.8pt,red!75!black] (0.95,0) -- (1.88,0);
+    \draw[line width=2.8pt,red!75!black] (2.98,0) -- (3.86,0);
+    \draw[dotted,red!65!black] (0.95,0) -- (0.95,1.8) (1.88,0) -- (1.88,1.8) (2.98,0) -- (2.98,1.8) (3.86,0) -- (3.86,1.8);
+    \fill[red!22] (0.95,0) rectangle (1.88,1.8);
+    \fill[red!22] (2.98,0) rectangle (3.86,1.8);
+    \node[below,font=\scriptsize,red!75!black] at (1.42,-0.06) {$E_k^{(1)}$};
+    \node[below,font=\scriptsize,red!75!black] at (3.42,-0.06) {$E_k^{(2)}$};
+    \draw[very thick,blue!80!black,domain=0.35:4.19,samples=60] plot (\x,{1.7+0.75*sin(deg(1.9*(\x-0.6)))+0.35*cos(deg(3.2*(\x-1.0)))});
+    \node[font=\footnotesize] at (2.2,-0.55) {(右) Lebesgue 積分（値域の水平分割と $E_k$）};
+  \end{scope}
+\end{tikzpicture}
+\caption{Riemann 積分と Lebesgue 積分の近似構造の対比．(左) 定義域の分割による縦の短冊近似．(右) 補題~\ref{lem:08-simple-approx} における値域の水平分割と逆像可測集合 $E_k$ による単関数近似 $s_n$．}\label{fig:08-lebesgue-vs-riemann}
+\end{figure}
+
 \subsection{基本収束定理}
 
 \begin{theorem}[単調収束定理]\label{thm:08-mct}可測関数の列 $0\le f_1\le f_2\le\cdots$ が $f$ に各点収束するならば $\int f_n\,\dd\mu\to\int f\,\dd\mu$．

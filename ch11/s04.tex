@@ -37,3 +37,54 @@ $A\in M_2(\R)$, $\det A\ne0$ とし，$x'=Ax$ の原点の振る舞いを考え�
 \begin{proof}
 固有値 $\lambda_{1,2}$ は $\lambda^2-(\tr A)\lambda+\det A=0$ の根で，$\lambda_1\lambda_2=\det A$, $\lambda_1+\lambda_2=\tr A$．(1) 実根で積が負．(2)(3) 実根なら同符号で和の符号，複素根なら実部 $\tr A/2$．命題~\ref{prop:11-exp-bound} と，後の \S\ref{sec:11-5} の定理~\ref{thm:11-instability}（線形の場合）．(4) $A^2=(\tr A)A-(\det A)I=-\omega^2I$ から $e^{tA}=\cos(\omega t)I+\omega^{-1}\sin(\omega t)A$（演習~\ref{ex:11-rotation} と同じ計算）で周期 $2\pi/\omega$．
 \end{proof}
+
+平面線形系 $x'=Ax$ の $(\tr A,\det A)$ 平面による分類と各領域の相図を図~\ref{fig:11-trace-det} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \draw[->,thick] (-4.4,0) -- (4.5,0) node[right] {$\tau=\tr A$};
+  \draw[->,thick] (0,-2.3) -- (0,3.6) node[above] {$\Delta=\det A$};
+  \draw[thick,blue!75!black,domain=-3.7:3.7,samples=60] plot (\x,{0.24*\x*\x});
+  \node[font=\scriptsize,blue!75!black,right] at (3.4,3.1) {$\tau^2=4\Delta$};
+  \begin{scope}[shift={(0,-1.3)},scale=0.36]
+    \draw[->,red!75!black] (-1.6,-1.2) -- (1.6,1.2);
+    \draw[<-,blue!75!black] (-1.6,1.2) -- (1.6,-1.2);
+    \draw[gray!75] (-1.4,0.8) .. controls (-0.2,0.15) .. (1.4,0.8);
+    \draw[gray!75] (-1.4,-0.8) .. controls (0.2,-0.15) .. (1.4,-0.8);
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize] at (1.55,-1.3) {鞍点（不安定）};
+  \begin{scope}[shift={(-3.1,0.95)},scale=0.34]
+    \draw[->,blue!75!black] (-1.5,0) -- (-0.2,0); \draw[->,blue!75!black] (1.5,0) -- (0.2,0);
+    \draw[->,blue!75!black] (-1.3,1.2) .. controls (-0.7,0.3) .. (-0.1,0.05);
+    \draw[->,blue!75!black] (1.3,-1.2) .. controls (0.7,-0.3) .. (0.1,-0.05);
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize] at (-3.1,0.3) {安定結節点};
+  \begin{scope}[shift={(-1.55,2.45)},scale=0.35]
+    \draw[->,blue!75!black,domain=0:9.5,samples=50] plot ({1.4*exp(-0.18*\x)*cos(deg(\x))},{1.4*exp(-0.18*\x)*sin(deg(\x))});
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize] at (-1.55,1.65) {安定渦状点};
+  \begin{scope}[shift={(3.1,0.95)},scale=0.34]
+    \draw[->,red!75!black] (-0.2,0) -- (-1.5,0); \draw[->,red!75!black] (0.2,0) -- (1.5,0);
+    \draw[->,red!75!black] (-0.1,0.05) .. controls (-0.7,0.3) .. (-1.3,1.2);
+    \draw[->,red!75!black] (0.1,-0.05) .. controls (0.7,-0.3) .. (1.3,-1.2);
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize] at (3.1,0.3) {不安定結節点};
+  \begin{scope}[shift={(1.55,2.45)},scale=0.35]
+    \draw[<-,red!75!black,domain=0:9.5,samples=50] plot ({1.4*exp(-0.18*\x)*cos(deg(\x))},{1.4*exp(-0.18*\x)*sin(deg(\x))});
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize] at (1.55,1.65) {不安定渦状点};
+  \begin{scope}[shift={(0,2.55)},scale=0.32]
+    \draw[teal!75!black] (0,0) circle (1.2);
+    \draw[teal!75!black] (0,0) circle (0.65);
+    \fill (0,0) circle (3pt);
+  \end{scope}
+  \node[font=\scriptsize,teal!75!black] at (0,3.15) {渦心点};
+\end{tikzpicture}
+\caption{平面線形系 $x'=Ax$ の $(\tr A,\det A)$ 平面による分類と各領域における代表的相図（境界は $\det A=0$，$\tr A=0$，および放物線 $(\tr A)^2=4\det A$）．}\label{fig:11-trace-det}
+\end{figure}

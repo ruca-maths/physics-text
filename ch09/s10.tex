@@ -97,6 +97,34 @@ f(y)\ge f(x)+\pair{x^*}{y-x}\qquad(\forall y\in X)
 を満たす $x^*\in X^*$ を $f$ の $x$ における\textbf{劣勾配}といい，その全体の集合 $\partial f(x)\subset X^*$ を $f$ の $x$ における\textbf{劣微分}という（$x\notin\operatorname{dom}(f)$ では $\partial f(x)\defeq\emptyset$）．
 \end{definition}
 
+エピグラフおよび非微分点における劣微分の幾何学的意味を図~\ref{fig:09-subdifferential} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \fill[blue!10] plot[domain=-2.3:0.2,samples=40] (\x,{0.65+0.25*(\x-0.2)*(\x-0.2)-0.35*(\x-0.2)})
+    -- plot[domain=0.2:2.3,samples=40] (\x,{0.65+0.28*(\x-0.2)*(\x-0.2)+0.65*(\x-0.2)})
+    -- (2.3,3.2) -- (-2.3,3.2) -- cycle;
+  \draw[->] (-2.6,0) -- (3.1,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.3) node[above] {$y$};
+  \fill[red!12] (-1.3,{0.65-0.35*(-1.5)}) -- (0.2,0.65) -- (2.1,{0.65+0.65*(1.9)}) -- (2.1,{0.65-0.35*(1.9)}) -- (0.2,0.65) -- (-1.3,{0.65+0.65*(-1.5)}) -- cycle;
+  \draw[thick,red!75!black] (-1.3,{0.65-0.35*(-1.5)}) -- (2.1,{0.65-0.35*(1.9)});
+  \draw[thick,red!75!black] (-1.1,{0.65+0.65*(-1.3)}) -- (2.1,{0.65+0.65*(1.9)});
+  \draw[dashed,red!65!black] (-1.2,{0.65+0.15*(-1.4)}) -- (2.1,{0.65+0.15*(1.9)});
+  \draw[thick,teal!75!black] (-2.4,{1.85-1.15*(-1.0)}) -- (-0.1,{1.85-1.15*(1.3)});
+  \draw[very thick,blue!80!black,domain=-2.3:0.2,samples=40] plot (\x,{0.65+0.25*(\x-0.2)*(\x-0.2)-0.35*(\x-0.2)});
+  \draw[very thick,blue!80!black,domain=0.2:2.3,samples=40] plot (\x,{0.65+0.28*(\x-0.2)*(\x-0.2)+0.65*(\x-0.2)});
+  \fill[red!80!black] (0.2,0.65) circle (2pt);
+  \draw[dotted] (0.2,0.65) -- (0.2,0) node[below,font=\scriptsize] {$x_0$};
+  \fill[teal!75!black] (-1.4,1.85) circle (2pt);
+  \draw[dotted] (-1.4,1.85) -- (-1.4,0) node[below,font=\scriptsize] {$x_1$};
+  \node[blue!80!black,font=\small] at (0.3,2.55) {$\operatorname{epi}f$};
+  \node[red!75!black,font=\scriptsize,right] at (2.15,1.05) {$\partial f(x_0)=[p_-,p_+]$};
+  \node[teal!75!black,font=\scriptsize,left] at (-1.55,1.2) {一意な接線 $f'(x_1)$};
+\end{tikzpicture}
+\caption{凸関数のエピグラフ $\operatorname{epi}f$ と劣微分 $\partial f(x_0)$（定義~\ref{def:09-subdifferential}）．滑らかな点 $x_1$ では支持接線は一意だが，折れ曲がり点 $x_0$ では下から支える傾き $p\in[p_-,p_+]$ の全体が劣微分 $\partial f(x_0)$ をなす．}\label{fig:09-subdifferential}
+\end{figure}
+
 \begin{example}[非微分点における劣微分]
 $\R$ 上の凸関数 $f(x)=|x|$ は $x=0$ で微分可能でないが，すべての $y\in\R$ で $|y|\ge a y$ となる傾き $a$ は $[-1,1]$ に限るため，$\partial f(0)=[-1,1]$（$x>0$ では $\{1\}$，$x<0$ では $\{-1\}$）となる．
 \end{example}
