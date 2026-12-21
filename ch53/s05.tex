@@ -18,13 +18,55 @@ g_{k+1}(y)&=\sum_xg_k(x)e^{-\beta(E_{k+1}(x)-E_k(x))}P_{k+1}(x,y)\\
 $\mathbb E[e^{-\beta W}]=\sum_xg_n(x)=Z_n/Z_0$．不等式は Jensen の不等式 $e^{-\beta\mathbb E W}\le\mathbb E e^{-\beta W}$ から．
 \end{proof}
 
+\begin{remark}[Jarzynski 等式と第二法則の両立機構]
+熱力学第二法則 $\mathbb E[W]\ge\Delta F$ が厳密等式 $\mathbb E[e^{-\beta W}]=e^{-\beta\Delta F}$ と両立する物理的本質は，指数重み $e^{-\beta W}$ の非対称性にある．非平衡操作では典型的な経路のほとんどが $W>\Delta F$（散逸仕事 $W-\Delta F>0$）を与えるが，確率的には極めて稀な「第二法則を一時的に破る軌道（$W<\Delta F$）」が $e^{-\beta W}$ によって指数的に増幅され，その寄与がちょうど平均を $e^{-\beta\Delta F}$ へ引き戻す（図~\ref{fig:53-jarzynski-gc}(a)）．巨視的系（$N\sim 10^{23}$）ではそのような稀軌道の確率は観測不能なほど小さいが，単一分子やコロイド粒子のようなメゾスコピック系では実際に観測され，非平衡操作から平衡自由エネルギー差 $\Delta F$ を直接決定できる．
+\end{remark}
+
+\begin{example}[移動する調和トラップ上の仕事分布に対する Jarzynski 等式の明示計算]\label{ex:53-moving-trap-jarzynski}
+定理~\ref{thm:53-jarzynski}（Jarzynski 等式）の連続空間・連続時間版の可解模型として，中心が一定速度 $v\in\R$ で移動する $1$ 次元調和トラップ
+\[
+V(x,t)\defeq\frac{\kappa}{2}(x-vt)^2\qquad(0\le t\le\tau,\;\kappa>0)
+\]
+中の過減衰 Brownian 粒子を考える．各時刻 $t$ を固定した平衡分布は $\pi_t(x)=\sqrt{\frac{\beta\kappa}{2\pi}}\exp\bigl(-\frac{\beta\kappa}{2}(x-vt)^2\bigr)$ であり，分配関数 $Z_t=\int_\R e^{-\beta V(x,t)}\,\dd x=\sqrt{\frac{2\pi}{\beta\kappa}}$ は $t$ によらないため平衡自由エネルギー差は $\Delta F=F_\tau-F_0=0$ である．初期位置を $X_0\sim\pi_0=N(0,(\beta\kappa)^{-1})$ とし，Einstein の関係式 $D=\mu\beta^{-1}$ のもとでの過減衰 Langevin 方程式
+\[
+\dd X_t=-\mu\kappa(X_t-vt)\,\dd t+\sqrt{2\mu\beta^{-1}}\,\dd B_t\qquad(0\le t\le\tau)
+\]
+に従うとき，経路 $X_{[0,\tau]}$ に沿って系になされる仕事は $W\defeq\int_0^\tau\partial_t V(X_t,t)\,\dd t=-\kappa v\int_0^\tau(X_t-vt)\,\dd t$ で与えられる．
+\begin{enumerate}
+\item \emph{仕事分布の厳密決定.} 並進変数 $Y_t\defeq X_t-vt$ とおくと $Y_0=X_0\sim N(0,(\beta\kappa)^{-1})$ かつ $\dd Y_t=-(\mu\kappa Y_t+v)\,\dd t+\sqrt{2\mu\beta^{-1}}\,\dd B_t$ であり，解は
+\[
+Y_t=Y_0 e^{-\mu\kappa t}-\frac{v}{\mu\kappa}(1-e^{-\mu\kappa t})+\sqrt{2\mu\beta^{-1}}\int_0^t e^{-\mu\kappa(t-s)}\,\dd B_s
+\]
+となる．$\mathbb E[Y_0]=0$ から $\mathbb E[Y_t]=-\frac{v}{\mu\kappa}(1-e^{-\mu\kappa t})$ であり，平均仕事は
+\[
+\mu_W\defeq\mathbb E[W]=-\kappa v\int_0^\tau\mathbb E[Y_t]\,\dd t=\frac{v^2}{\mu}\Bigl(\tau-\frac{1-e^{-\mu\kappa\tau}}{\mu\kappa}\Bigr)\ge0
+\]
+となる（$x>0$ で $1-e^{-x}<x$ より $v\ne0,\tau>0$ で $\mu_W>0=\Delta F$）．また $\tilde Y_t\defeq Y_t-\mathbb E[Y_t]$ と $\psi(t)\defeq\frac{1-e^{-\mu\kappa(\tau-t)}}{\mu\kappa}$（$\psi'(t)=\mu\kappa\psi(t)-1$, $\psi(\tau)=0$）に対して $\psi(t)\tilde Y_t$ に Itô の公式（\chref{ch:10} 定理~\ref{thm:10-ito-formula}）を適用して $[0,\tau]$ で積分すると，
+\[
+\int_0^\tau\tilde Y_t\,\dd t=\psi(0)Y_0+\sqrt{2\mu\beta^{-1}}\int_0^\tau\psi(t)\,\dd B_t
+\]
+を得る．$Y_0$ と $B$ は独立なので $W=\mu_W-\kappa v\int_0^\tau\tilde Y_t\,\dd t$ は正規分布 $N(\mu_W,\sigma_W^2)$ に従い，Itô の等長性（\chref{ch:10} 定理~\ref{thm:10-ito-integral}）と $\alpha\defeq\mu\kappa$ を用いて分散を計算すると
+\begin{align*}
+\sigma_W^2&=\kappa^2 v^2\biggl(\frac{(1-e^{-\alpha\tau})^2}{\beta\kappa\alpha^2}+\frac{2\mu}{\beta\alpha^2}\int_0^\tau(1-e^{-\alpha u})^2\,\dd u\biggr)\\
+&=\frac{2v^2}{\beta\mu}\biggl(\frac{1-2e^{-\alpha\tau}+e^{-2\alpha\tau}}{2\alpha}+\tau-\frac{2(1-e^{-\alpha\tau})}{\alpha}+\frac{1-e^{-2\alpha\tau}}{2\alpha}\biggr)\\
+&=\frac{2}{\beta}\cdot\frac{v^2}{\mu}\Bigl(\tau-\frac{1-e^{-\mu\kappa\tau}}{\mu\kappa}\Bigr)=\frac{2}{\beta}\mu_W
+\end{align*}
+という揺動散逸型関係式 $\sigma_W^2=\frac{2}{\beta}\mu_W$ が厳密に成り立つ．
+\item \emph{Jarzynski 等式の検証.} 正規分布 $W\sim N(\mu_W,\sigma_W^2)$ の積率母関数と $\sigma_W^2=\frac{2}{\beta}\mu_W$ より
+\[
+\mathbb E\bigl[e^{-\beta W}\bigr]=\exp\Bigl(-\beta\mu_W+\frac{1}{2}\beta^2\sigma_W^2\Bigr)=\exp\Bigl(-\beta\mu_W+\frac{1}{2}\beta^2\cdot\frac{2}{\beta}\mu_W\Bigr)=1=e^{-\beta\Delta F}
+\]
+が任意の $\tau\ge0$, $v\in\R$ に対して厳密に成立する．しかも $v\ne0,\tau>0$ では平均 $\mu_W>0$ であっても $W$ が正規分布ゆえ $\mathbb P(W<0)>0$ であり，負の仕事（第二法則の一時的な逆転）を起こす少数経路が指数関数 $e^{-\beta W}$ の重みを通じて Jarzynski 等式 $\mathbb E[e^{-\beta W}]=1$ を支えていることが明示的に確認できる．
+\end{enumerate}
+\end{example}
+
 \begin{definition}[経路のエントロピー生成]\label{def:53-path-entropy}
 \index{えんとろぴーせいせい@エントロピー生成}%
 既約な確率行列 $P$ が「$P(x,y)>0\iff P(y,x)>0$」を満たし，$\pi$ をその定常分布とする．定常 Markov 連鎖 $X_0\sim\pi$ の経路 $\gamma=(x_0,\dots,x_n)$ の確率を $\mathbb P(\gamma)=\pi(x_0)\prod_{k}P(x_k,x_{k+1})$，逆向きの経路を $\hat\gamma\defeq(x_n,\dots,x_0)$ とし，
 \[
 S_n(\gamma)\defeq\log\frac{\mathbb P(\gamma)}{\mathbb P(\hat\gamma)}=\log\frac{\pi(x_0)}{\pi(x_n)}+\sum_{k=0}^{n-1}\log\frac{P(x_k,x_{k+1})}{P(x_{k+1},x_k)}
 \]
-を\textbf{エントロピー生成}という（$\mathbb P(\gamma)>0$ の経路について）．詳細つり合いのもとでは $S_n\equiv0$ である．
+を\textbf{エントロピー生成}という（$\mathbb P(\gamma)>0$ の経路について）．詳細つり合いのもとでは $S_n\equiv0$ である．物理的には，局所詳細つり合い $\log\frac{P(x,y)}{P(y,x)}=-\beta(E(y)-E(x))=\beta Q_{x\to y}$（$Q_{x\to y}$ は遷移 $x\to y$ で熱浴へ放出される熱）が成り立つとき，第 1 項 $\log\frac{\pi(x_0)}{\pi(x_n)}$ が系の確率エントロピー変化 $\Delta S_{\mathrm{sys}}$ を，第 2 項の和が熱浴のエントロピー増加 $\beta Q_{\mathrm{bath}}$ を表し，$S_n(\gamma)$ は全エントロピー生成に一致する．
 \end{definition}
 
 \begin{theorem}[有限時間のゆらぎの定理]\label{thm:53-fluctuation}
@@ -58,5 +100,36 @@ $\delta\to0$ とすると $I$ の連続性から $I(-s)\ge I(s)+s$ かつ $I(s)+
 \end{proof}
 
 \begin{remark}
-Gallavotti と Cohen（1995）は，Anosov 系（一様双曲的な力学系）の位相空間の収縮率について同じ対称性を証明した（\RLabel{引用}\cite{T15}）．定理~\ref{thm:53-fluctuation} は第二法則 $\mathbb E[S_n]\ge0$ を等式 $\mathbb E[e^{-S_n}]=1$ に精密化し，エントロピーが減少する事象の確率が $\mathbb P(S_n\le-a)\le e^{-a}$ のように指数的に小さいことを示す．
+Gallavotti と Cohen（1995）は，Anosov 系（一様双曲的な力学系）の位相空間の収縮率について同じ対称性を証明した（\RLabel{引用}\cite{T15}）．定理~\ref{thm:53-fluctuation} は第二法則 $\mathbb E[S_n]\ge0$ を等式 $\mathbb E[e^{-S_n}]=1$ に精密化し，エントロピーが減少する事象の確率が $\mathbb P(S_n\le-a)\le e^{-a}$ のように指数的に小さいことを示す（図~\ref{fig:53-jarzynski-gc}(b)）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.88]
+  % Left: Work distribution P(W) and tilted e^{-beta W} P(W)
+  \begin{scope}
+    \draw[->] (-2.2,0) -- (2.6,0) node[right,font=\small]{$W$};
+    \draw[->] (0,-0.15) -- (0,2.15) node[above,font=\small]{$P(W)$};
+    \fill[red!18,domain=-1.8:0,samples=30] (-1.8,0) -- plot (\x,{1.7*exp(-(\x-0.9)*(\x-0.9)/0.9)}) -- (0,0) -- cycle;
+    \draw[thick,blue!75!black,domain=-1.8:2.4,samples=60] plot (\x,{1.7*exp(-(\x-0.9)*(\x-0.9)/0.9)});
+    \draw[thick,red!75!black,dashed,domain=-2.1:1.6,samples=60] plot (\x,{1.7*exp(-(\x+0.9)*(\x+0.9)/0.9)});
+    \draw[dotted] (0.9,0) node[below,font=\scriptsize]{$\mu_W>0$} -- (0.9,1.7);
+    \node[blue!75!black,font=\scriptsize,right] at (1.35,1.4) {$P(W)$};
+    \node[red!75!black,font=\scriptsize,left] at (-1.1,1.4) {$e^{-\beta W}P(W)$};
+    \node[font=\footnotesize] at (0.2,-0.72) {(a) $W<0$ の裾と指数重み};
+  \end{scope}
+  % Right: Gallavotti-Cohen symmetry I(-s) = I(s) + s
+  \begin{scope}[shift={(5.8,0)}]
+    \draw[->] (-2.0,0) -- (2.2,0) node[right,font=\small]{$s$};
+    \draw[->] (0,-0.15) -- (0,2.2) node[above,font=\small]{$I(s)$};
+    \draw[very thick,blue!75!black,domain=-1.35:2.0,samples=50] plot (\x,{0.45*(\x-0.7)*(\x-0.7)});
+    \draw[dashed,red!75!black] (-0.9,1.152) -- (0.9,0.018);
+    \fill[red!75!black] (0.9,0.018) circle (2pt) node[below,font=\scriptsize]{$+s$};
+    \fill[red!75!black] (-0.9,1.152) circle (2pt) node[above left,font=\scriptsize]{$-s$};
+    \node[red!75!black,font=\footnotesize,right] at (0.25,1.42) {$I(-s)-I(s)=s$};
+    \node[font=\footnotesize] at (0.1,-0.72) {(b) Gallavotti--Cohen 対称性};
+  \end{scope}
+\end{tikzpicture}
+\caption{移動調和トラップの仕事分布 $P(W)$ と Jarzynski 等式を支える指数重み（左；例~\ref{ex:53-moving-trap-jarzynski}），およびレート関数の Gallavotti--Cohen 対称性（右；系~\ref{cor:53-gallavotti-cohen}）．}
+\label{fig:53-jarzynski-gc}
+\end{figure}

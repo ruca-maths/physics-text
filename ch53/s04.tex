@@ -57,66 +57,10 @@ $\log u\le u-1$ から $r(x)\log\frac{r(y)}{r(x)}\le r(y)-r(x)$．よって
 詳細つり合いを満たさない定常分布は\textbf{非平衡定常状態}であり，定常的な確率流 $J(x,y)\defeq\pi(x)w(x,y)-\pi(y)w(y,x)\ne0$ が存在する（例えば二つの異なる温度の熱浴に接した系）．定理~\ref{thm:53-relative-entropy-decay} は詳細つり合いを仮定せずに成り立ち，非平衡定常状態への緩和も記述する．
 \end{remark}
 
-ここまでは有限状態空間 $X$ 上の Markov 連鎖を扱ったが，連続状態空間 $\R$ 上の過減衰 Langevin 方程式（厳密な偏微分方程式定式化は後の \S\ref{sec:53-8} で行う）における揺動散逸関係・平衡収束，および連続時間・連続空間における Jarzynski 等式（\S\ref{sec:53-5} 定理~\ref{thm:53-jarzynski} の連続版）の具体的挙動を明らかにするため，2 つの厳密に計算可能な連続模型を例示する．
-
-\begin{example}[1 次元 Ornstein--Uhlenbeck 粒子の揺動散逸関係と平衡分布への収束]\label{ex:53-ou-fdt-convergence}
-逆温度 $\beta>0$ の熱浴中で調和ポテンシャル $V(x)=\frac12\kappa x^2$（$\kappa>0$）を受ける $1$ 次元過減衰粒子（移動度 $\mu>0$，拡散係数 $D>0$）の運動は，確率微分方程式（\chref{ch:10} \S\ref{sec:10-sde} 定理~\ref{thm:10-sde-existence}，\S\ref{sec:53-8} 参照）
+\begin{example}[2 状態 Markov 連鎖の緩和と相対エントロピー減衰]\label{ex:53-two-state-markov}
+状態空間 $X=\{0,1\}$ にエネルギー $E(0)=0$，$E(1)=\Delta>0$ を与え，遷移率を $w(0,1)=\gamma e^{-\beta\Delta/2}$，$w(1,0)=\gamma e^{\beta\Delta/2}$（$\gamma>0$）と定めると，Gibbs 分布 $\pi(0)=(1+e^{-\beta\Delta})^{-1}$，$\pi(1)=e^{-\beta\Delta}(1+e^{-\beta\Delta})^{-1}$ について詳細つり合い $\pi(0)w(0,1)=\pi(1)w(1,0)$ が成り立つ．マスター方程式の解は緩和率 $\lambda\defeq w(0,1)+w(1,0)=2\gamma\cosh(\beta\Delta/2)$ を用いて
 \[
-\dd X_t=-\mu\kappa X_t\,\dd t+\sqrt{2D}\,\dd B_t
+p_t(1)-\pi(1)=\bigl(p_0(1)-\pi(1)\bigr)e^{-\lambda t}
 \]
-（$B_t$ は標準 Brown 運動）で記述される．\chref{ch:10} 定理~\ref{thm:10-ito-formula}（Itô の公式）を $e^{\mu\kappa t}X_t$ に適用して積分すると，解は明示的に
-\[
-X_t=X_0 e^{-\mu\kappa t}+\sqrt{2D}\int_0^t e^{-\mu\kappa(t-s)}\,\dd B_s
-\]
-となる．初期分布を $X_0\sim N(m_0,\sigma_0^2)$（$\sigma_0^2>0$，$B$ と独立）とすると，$X_t$ は正規分布 $p_t=N\bigl(m(t),\sigma(t)^2\bigr)$（平均 $m(t)=m_0e^{-\mu\kappa t}$，分散 $\sigma(t)^2=\sigma_0^2e^{-2\mu\kappa t}+\frac{D}{\mu\kappa}(1-e^{-2\mu\kappa t})$；Fokker--Planck 方程式による直接確認は後の演習~\ref{ex:53-s8-ornstein-uhlenbeck}）に従い，$t\to\infty$ で定常分布 $N\bigl(0,\frac{D}{\mu\kappa}\bigr)$ に収束する．
-\begin{enumerate}
-\item \emph{Einstein の揺動散逸関係と線形応答.} 定常分布が熱平衡の Gibbs 分布 $\pi_\beta(x)=\sqrt{\frac{\beta\kappa}{2\pi}}\exp(-\frac{\beta\kappa}{2}x^2)=N(0,(\beta\kappa)^{-1})$ に一致する条件から，Einstein の関係式 $D=\mu\beta^{-1}$（命題~\ref{prop:53-einstein-relation}）が従う．このとき平衡状態 $X_0\sim\pi_\beta$ のもとで位置の自己相関関数は $C_{xx}(t)\defeq\mathbb E_{\pi_\beta}[X_0X_t]=e^{-\mu\kappa t}\mathbb E_{\pi_\beta}[X_0^2]=\frac{1}{\beta\kappa}e^{-\mu\kappa t}$（$t\ge0$）となる．一方，定数外力 $h$（$V(x)\mapsto V(x)-hx$）を加えた平衡平均は $\langle x\rangle_h=\frac{h}{\kappa}$ なので，応答関数 $R_{xx}(t)=-\beta\frac{\dd}{\dd t}C_{xx}(t)=\mu e^{-\mu\kappa t}$（$t>0$；定理~\ref{thm:53-fdt} の連続空間版）は $\int_0^\infty R_{xx}(t)\,\dd t=\frac{1}{\kappa}=\frac{\dd}{\dd h}\langle x\rangle_h\big|_{h=0}=\beta C_{xx}(0)$（系~\ref{cor:53-static-fdt}）および $R_{xx}(0^+)=\mu$ を満たす．
-\item \emph{相対エントロピーの指数的収束.} $D=\mu\beta^{-1}$ のもとで $\sigma_{\mathrm{eq}}^2\defeq(\beta\kappa)^{-1}$，$u(t)\defeq\frac{m(t)^2}{\sigma_{\mathrm{eq}}^2}$，$r(t)\defeq\frac{\sigma(t)^2}{\sigma_{\mathrm{eq}}^2}=1+(r(0)-1)e^{-2\mu\kappa t}$ とおくと，2 つの正規分布間の相対エントロピー（\chref{ch:49} 定義~\ref{def:49-relative-entropy}）は
-\[
-D(p_t\,\|\,\pi_\beta)=\int_\R p_t(x)\log\frac{p_t(x)}{\pi_\beta(x)}\,\dd x=\frac12\bigl(u(t)+r(t)-1-\log r(t)\bigr)
-\]
-と計算される．$\dot u=-2\mu\kappa u$ と $\dot r=-2\mu\kappa(r-1)$ を用いて微分すれば（後の定理~\ref{thm:53-fp-entropy} の具体例として）
-\[
-\frac{\dd}{\dd t}D(p_t\,\|\,\pi_\beta)=-\mu\kappa\Bigl(\frac{(r(t)-1)^2}{r(t)}+u(t)\Bigr)\le 0
-\]
-が得られ，さらに任意の $r>0$ に対する初等的不等式 $\frac{(r-1)^2}{r}-(r-1-\log r)=\frac{r\log r-r+1}{r}\ge0$ から $\frac{\dd}{\dd t}D(p_t\,\|\,\pi_\beta)\le -2\mu\kappa\,D(p_t\,\|\,\pi_\beta)$，すなわちすべての $t\ge0$ で指数収束評価 $D(p_t\,\|\,\pi_\beta)\le e^{-2\mu\kappa t}D(p_0\,\|\,\pi_\beta)$ が従う．
-\end{enumerate}
-\end{example}
-
-\begin{example}[移動する調和トラップ上の仕事分布に対する Jarzynski 等式の明示計算]\label{ex:53-moving-trap-jarzynski}
-定理~\ref{thm:53-jarzynski}（Jarzynski 等式）の連続空間・連続時間版の可解模型として，中心が一定速度 $v\in\R$ で移動する $1$ 次元調和トラップ
-\[
-V(x,t)\defeq\frac{\kappa}{2}(x-vt)^2\qquad(0\le t\le\tau,\;\kappa>0)
-\]
-中の過減衰 Brownian 粒子を考える．各時刻 $t$ を固定した平衡分布は $\pi_t(x)=\sqrt{\frac{\beta\kappa}{2\pi}}\exp\bigl(-\frac{\beta\kappa}{2}(x-vt)^2\bigr)$ であり，分配関数 $Z_t=\int_\R e^{-\beta V(x,t)}\,\dd x=\sqrt{\frac{2\pi}{\beta\kappa}}$ は $t$ によらないため平衡自由エネルギー差は $\Delta F=F_\tau-F_0=0$ である．初期位置を $X_0\sim\pi_0=N(0,(\beta\kappa)^{-1})$ とし，Einstein の関係式 $D=\mu\beta^{-1}$ のもとでの過減衰 Langevin 方程式
-\[
-\dd X_t=-\mu\kappa(X_t-vt)\,\dd t+\sqrt{2\mu\beta^{-1}}\,\dd B_t\qquad(0\le t\le\tau)
-\]
-に従うとき，経路 $X_{[0,\tau]}$ に沿って系になされる仕事は $W\defeq\int_0^\tau\partial_t V(X_t,t)\,\dd t=-\kappa v\int_0^\tau(X_t-vt)\,\dd t$ で与えられる．
-\begin{enumerate}
-\item \emph{仕事分布の厳密決定.} 並進変数 $Y_t\defeq X_t-vt$ とおくと $Y_0=X_0\sim N(0,(\beta\kappa)^{-1})$ かつ $\dd Y_t=-(\mu\kappa Y_t+v)\,\dd t+\sqrt{2\mu\beta^{-1}}\,\dd B_t$ であり，解は
-\[
-Y_t=Y_0 e^{-\mu\kappa t}-\frac{v}{\mu\kappa}(1-e^{-\mu\kappa t})+\sqrt{2\mu\beta^{-1}}\int_0^t e^{-\mu\kappa(t-s)}\,\dd B_s
-\]
-となる．$\mathbb E[Y_0]=0$ から $\mathbb E[Y_t]=-\frac{v}{\mu\kappa}(1-e^{-\mu\kappa t})$ であり，平均仕事は
-\[
-\mu_W\defeq\mathbb E[W]=-\kappa v\int_0^\tau\mathbb E[Y_t]\,\dd t=\frac{v^2}{\mu}\Bigl(\tau-\frac{1-e^{-\mu\kappa\tau}}{\mu\kappa}\Bigr)\ge0
-\]
-となる（$x>0$ で $1-e^{-x}<x$ より $v\ne0,\tau>0$ で $\mu_W>0=\Delta F$）．また $\tilde Y_t\defeq Y_t-\mathbb E[Y_t]$ と $\psi(t)\defeq\frac{1-e^{-\mu\kappa(\tau-t)}}{\mu\kappa}$（$\psi'(t)=\mu\kappa\psi(t)-1$, $\psi(\tau)=0$）に対して $\psi(t)\tilde Y_t$ に Itô の公式（\chref{ch:10} 定理~\ref{thm:10-ito-formula}）を適用して $[0,\tau]$ で積分すると，
-\[
-\int_0^\tau\tilde Y_t\,\dd t=\psi(0)Y_0+\sqrt{2\mu\beta^{-1}}\int_0^\tau\psi(t)\,\dd B_t
-\]
-を得る．$Y_0$ と $B$ は独立なので $W=\mu_W-\kappa v\int_0^\tau\tilde Y_t\,\dd t$ は正規分布 $N(\mu_W,\sigma_W^2)$ に従い，Itô の等長性（\chref{ch:10} 定理~\ref{thm:10-ito-integral}）と $\alpha\defeq\mu\kappa$ を用いて分散を計算すると
-\begin{align*}
-\sigma_W^2&=\kappa^2 v^2\biggl(\frac{(1-e^{-\alpha\tau})^2}{\beta\kappa\alpha^2}+\frac{2\mu}{\beta\alpha^2}\int_0^\tau(1-e^{-\alpha u})^2\,\dd u\biggr)\\
-&=\frac{2v^2}{\beta\mu}\biggl(\frac{1-2e^{-\alpha\tau}+e^{-2\alpha\tau}}{2\alpha}+\tau-\frac{2(1-e^{-\alpha\tau})}{\alpha}+\frac{1-e^{-2\alpha\tau}}{2\alpha}\biggr)\\
-&=\frac{2}{\beta}\cdot\frac{v^2}{\mu}\Bigl(\tau-\frac{1-e^{-\mu\kappa\tau}}{\mu\kappa}\Bigr)=\frac{2}{\beta}\mu_W
-\end{align*}
-という揺動散逸型関係式 $\sigma_W^2=\frac{2}{\beta}\mu_W$ が厳密に成り立つ．
-\item \emph{Jarzynski 等式の検証.} 正規分布 $W\sim N(\mu_W,\sigma_W^2)$ の積率母関数と $\sigma_W^2=\frac{2}{\beta}\mu_W$ より
-\[
-\mathbb E\bigl[e^{-\beta W}\bigr]=\exp\Bigl(-\beta\mu_W+\frac{1}{2}\beta^2\sigma_W^2\Bigr)=\exp\Bigl(-\beta\mu_W+\frac{1}{2}\beta^2\cdot\frac{2}{\beta}\mu_W\Bigr)=1=e^{-\beta\Delta F}
-\]
-が任意の $\tau\ge0$, $v\in\R$ に対して厳密に成立する．しかも $v\ne0,\tau>0$ では平均 $\mu_W>0$ であっても $W$ が正規分布ゆえ $\mathbb P(W<0)>0$ であり，負の仕事（第二法則の一時的な逆転）を起こす少数経路が指数関数 $e^{-\beta W}$ の重みを通じて Jarzynski 等式 $\mathbb E[e^{-\beta W}]=1$ を支えていることが明示的に確認できる．
-\end{enumerate}
+と明示的に解け，任意の初期分布から指数的に $\pi$ へ収束する（系~\ref{cor:53-convergence}）．また相対エントロピー $D(p_t\,\|\,\pi)$ も $\frac{\dd}{\dd t}D(p_t\,\|\,\pi)\le 0$（定理~\ref{thm:53-relative-entropy-decay}）に従って $0$ へ単調減少する．なお，連続状態空間 $\R$ 上の過減衰 Langevin 過程に対する Jarzynski 等式および Ornstein--Uhlenbeck 過程の総合例は，必要な理論が揃う \S\ref{sec:53-5}（例~\ref{ex:53-moving-trap-jarzynski}）および \S\ref{sec:53-8}（例~\ref{ex:53-ou-fdt-convergence}）で扱う．
 \end{example}

@@ -80,6 +80,42 @@ Z_N(\beta,h)&=\int_\R e^{N\varphi(m)}\,\dd\nu_N(m),\\
 \end{itemize}
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.9]
+  % Left: Landau double-well free energy
+  \begin{scope}
+    \draw[->] (-2.1,0) -- (2.1,0) node[right,font=\small]{$m$};
+    \draw[->] (0,-0.8) -- (0,2.2) node[above,font=\small]{$f_{\beta,0}(m)$};
+    \draw[thick,blue!75!black,dashed,domain=-1.45:1.45,samples=50]
+      plot (\x,{0.65*\x*\x+0.12*\x*\x*\x*\x+0.4});
+    \draw[thick,teal!75!black,domain=-1.5:1.5,samples=50]
+      plot (\x,{0.25*\x*\x*\x*\x+0.1});
+    \draw[very thick,red!75!black,domain=-1.55:1.55,samples=60]
+      plot (\x,{-0.6*\x*\x+0.32*\x*\x*\x*\x-0.1});
+    \node[blue!75!black,font=\scriptsize,right] at (0.85,1.55) {$\beta<\beta_c$};
+    \node[teal!75!black,font=\scriptsize,left] at (-0.95,0.65) {$\beta=\beta_c$};
+    \node[red!75!black,font=\scriptsize,right] at (1.15,-0.35) {$\beta>\beta_c$};
+    \node[font=\footnotesize] at (0,-1.1) {(a) Landau 型自由エネルギー};
+  \end{scope}
+  % Right: Self-consistent equation m = tanh(beta J m)
+  \begin{scope}[shift={(5.5,0.7)}]
+    \draw[->] (-1.8,0) -- (1.8,0) node[right,font=\small]{$m$};
+    \draw[->] (0,-1.45) -- (0,1.45) node[above,font=\small]{$y$};
+    \draw[thick,gray] (-1.35,-1.35) -- (1.35,1.35) node[right,font=\scriptsize]{$y=m$};
+    \draw[thick,blue!75!black,dashed,domain=-1.5:1.5,samples=50]
+      plot (\x,{(exp(0.6*\x)-exp(-0.6*\x))/(exp(0.6*\x)+exp(-0.6*\x))});
+    \draw[very thick,red!75!black,domain=-1.5:1.5,samples=60]
+      plot (\x,{(exp(1.8*\x)-exp(-1.8*\x))/(exp(1.8*\x)+exp(-1.8*\x))});
+    \fill[red!75!black] (0.935,0.935) circle (2.2pt) node[below right,font=\scriptsize]{$+m^*$};
+    \fill[red!75!black] (-0.935,-0.935) circle (2.2pt) node[above left,font=\scriptsize]{$-m^*$};
+    \node[font=\footnotesize] at (0,-1.8) {(b) $m=\tanh(\beta J m)$ の交点};
+  \end{scope}
+\end{tikzpicture}
+\caption{Curie--Weiss 模型（定理~\ref{thm:51-curie-weiss}）における Landau 型自由エネルギーの二重井戸転移（左）と自己無撞着方程式 $m=\tanh(\beta Jm)$ のピッチフォーク分岐（右）．}
+\label{fig:51-curie-weiss-landau}
+\end{figure}
+
 \begin{heuristic}[Landau 理論]
 \index{じょうぶりんかいじげん@上部臨界次元}%
 定理~\ref{thm:51-curie-weiss} の Curie--Weiss 模型では，すべてのスピン対が $1/N$ の重みで結合しているため空間構造がなく，平均磁化 $m_N$ の揺らぎが抑えられて Landau 型自由エネルギーが厳密に導かれた．これに対し，有限次元格子 $\Z^d$ 上の短距離相互作用模型について，自由エネルギーを秩序変数 $m$ の関数 $f(m)=a(T-T_c)m^2+bm^4$（$a,b>0$，$T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}$）として展開し，$T<T_c$ における正の最小点として $m^*\propto(T_c-T)^{1/2}$ を得る（$\hat\beta=\frac12$）のが現象論的な \textbf{Landau 理論}である．これは自由エネルギーが $m$ について解析的であるという仮定に基づき，空間的揺らぎを無視している．$d\ge4$ では揺らぎが重要でなく Landau 理論（平均場理論）の指数が正しい（定理~\ref{thm:51-known-exponents}(2)）が，$d=2,3$ では正しくない（$d=2$ で $\hat\beta=\frac18$）．Landau 理論が成り立つ次元の下限 $d=4$ を\textbf{上部臨界次元}という（Ginzburg の判定条件）．
