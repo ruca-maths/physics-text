@@ -1,6 +1,6 @@
 \section{複素多様体・Riemann 面・Dolbeault コホモロジーと Kähler 幾何}\label{sec:29-8}
 
-\chref{ch:34} \S\ref{sec:34-7} で概複素構造を通じて顔を出した Kähler 多様体，および後の第 5 部 \chref{ch:70} \S\ref{sec:70-4}・\chref{ch:71} \S\ref{sec:71-5}・第 6 部の弦理論・共形場理論の基盤となる \textbf{複素多様体}・\textbf{Riemann 面}・\textbf{Dolbeault コホモロジー}と \textbf{Kähler 恒等式}を，本章の楕円型理論・Hodge 分解の直接的展開として整備する．
+後の \chref{ch:34} \S\ref{sec:34-7} で概複素構造を通じて現れる Kähler 多様体，および第 5 部 \chref{ch:70} \S\ref{sec:70-4}・\chref{ch:71} \S\ref{sec:71-5}・第 8 部の弦理論・共形場理論の基盤となる \textbf{複素多様体}・\textbf{Riemann 面}・\textbf{Dolbeault コホモロジー}と \textbf{Kähler 恒等式}を，本章の楕円型理論・Hodge 分解の直接的展開として整備する．
 
 \subsection{複素多様体・概複素構造と Riemann 面}
 
@@ -183,8 +183,59 @@ H^k_{\mathrm{dR}}(M;\C)\cong\bigoplus_{p+q=k}H^{p,q}_{\bar\partial}(M),\qquad H^
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[\chref{ch:34}・\chref{ch:70}・\chref{ch:71}・第 6 部への接続]
-本節で整備した正則ベクトル束・Dolbeault コホモロジー・Kähler 幾何は，\chref{ch:34} \S\ref{sec:34-7}（Fubini--Study 形式をもつ $\C P^n$ や射影 Hilbert 空間），後の \chref{ch:70} \S\ref{sec:70-4}（閉 Riemann 面 $\Sigma_g$ 上の平坦接続モジュライ空間の Kähler 幾何学的量子化），\chref{ch:71} \S\ref{sec:71-5} 定理~\ref{thm:71-riemann-roch}（曲線の Riemann--Roch の定理），および第 6 部の $2$ 次元共形場理論・弦理論（複素構造のモジュライ空間）において直接用いられる．
+コンパクト Riemann 面の標準サイクルと Kähler 多様体の Hodge ダイヤモンドの対称構造を図~\ref{fig:29-hodge-diamond} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % Left: Genus 2 Riemann surface with a_1,b_1,a_2,b_2 cycles
+  \begin{scope}
+    \fill[gray!6] (-2.1,0) .. controls (-2.1,1.15) and (-0.75,1.25) .. (0,0.7) .. controls (0.75,1.25) and (2.1,1.15) .. (2.1,0) .. controls (2.1,-1.15) and (0.75,-1.25) .. (0,-0.7) .. controls (-0.75,-1.25) and (-2.1,-1.15) .. (-2.1,0);
+    \draw[thick] (-2.1,0) .. controls (-2.1,1.15) and (-0.75,1.25) .. (0,0.7) .. controls (0.75,1.25) and (2.1,1.15) .. (2.1,0) .. controls (2.1,-1.15) and (0.75,-1.25) .. (0,-0.7) .. controls (-0.75,-1.25) and (-2.1,-1.15) .. (-2.1,0);
+    % Holes
+    \fill[white] (-1.05,0) ellipse (0.38 and 0.18);
+    \draw[thick] (-1.45,0) .. controls (-1.22,-0.2) and (-0.88,-0.2) .. (-0.65,0);
+    \draw[thick] (-1.35,-0.04) .. controls (-1.18,0.16) and (-0.92,0.16) .. (-0.75,-0.04);
+    \fill[white] (1.05,0) ellipse (0.38 and 0.18);
+    \draw[thick] (0.65,0) .. controls (0.88,-0.2) and (1.22,-0.2) .. (1.45,0);
+    \draw[thick] (0.75,-0.04) .. controls (0.92,0.16) and (1.18,0.16) .. (1.35,-0.04);
+    % a_1, b_1 cycles (left hole)
+    \draw[thick,blue!75!black] (-1.05,0) ellipse (0.62 and 0.42);
+    \node[blue!75!black] at (-1.05,0.58) {\scriptsize $a_1$};
+    \draw[thick,red!75!black] (-1.05,-0.18) .. controls (-0.85,-0.55) and (-0.85,-0.85) .. (-1.05,-1.04);
+    \draw[dashed,red!75!black] (-1.05,-0.18) .. controls (-1.25,-0.55) and (-1.25,-0.85) .. (-1.05,-1.04);
+    \node[red!75!black] at (-0.65,-0.72) {\scriptsize $b_1$};
+    % a_2, b_2 cycles (right hole)
+    \draw[thick,blue!75!black] (1.05,0) ellipse (0.62 and 0.42);
+    \node[blue!75!black] at (1.05,0.58) {\scriptsize $a_2$};
+    \draw[thick,red!75!black] (1.05,-0.18) .. controls (1.25,-0.55) and (1.25,-0.85) .. (1.05,-1.04);
+    \draw[dashed,red!75!black] (1.05,-0.18) .. controls (0.85,-0.55) and (0.85,-0.85) .. (1.05,-1.04);
+    \node[red!75!black] at (1.42,-0.72) {\scriptsize $b_2$};
+    \node[below] at (0,-1.55) {\small (a) 種数 $g=2$ の標準サイクル};
+  \end{scope}
+  % Right: Hodge diamond (dim_C = 2 example)
+  \begin{scope}[xshift=5.6cm]
+    \draw[dashed,gray!60] (0,-1.25) -- (0,1.25);
+    \node at (0,1.0) {\small $h^{0,0}$};
+    \node at (-0.85,0.5) {\small $h^{1,0}$}; \node at (0.85,0.5) {\small $h^{0,1}$};
+    \node at (-1.7,0) {\small $h^{2,0}$}; \node at (0,0) {\small $h^{1,1}$}; \node at (1.7,0) {\small $h^{0,2}$};
+    \node at (-0.85,-0.5) {\small $h^{2,1}$}; \node at (0.85,-0.5) {\small $h^{1,2}$};
+    \node at (0,-1.0) {\small $h^{2,2}$};
+    % Symmetry arrows
+    \draw[<->,blue!70!black] (-0.42,0.5) -- (0.42,0.5);
+    \node[right,gray!70!black] at (2.15,1.0) {\scriptsize $b_0$};
+    \node[right,gray!70!black] at (2.15,0.5) {\scriptsize $b_1$};
+    \node[right,gray!70!black] at (2.15,0) {\scriptsize $b_2$};
+    \node[right,gray!70!black] at (2.15,-0.5) {\scriptsize $b_3$};
+    \node[right,gray!70!black] at (2.15,-1.0) {\scriptsize $b_4$};
+    \node[below] at (0,-1.55) {\small (b) Hodge ダイヤモンド（$h^{p,q}=h^{q,p}$）};
+  \end{scope}
+\end{tikzpicture}
+\caption{コンパクト Riemann 面の標準サイクルと Kähler 多様体の Hodge ダイヤモンド（定理~\ref{thm:29-hodge-decomposition}）．(a) 種数 $g=2$ の Riemann 面上の正準サイクル基底 $a_i,b_i$．(b) Hodge 数 $h^{p,q}=\dim_\C H^{p,q}_{\bar\partial}$ の対称配置（複素共役 $h^{p,q}=h^{q,p}$ と Poincaré/Serre 双対 $h^{p,q}=h^{n-p,n-q}$）と各行の和としての Betti 数 $b_k$．}\label{fig:29-hodge-diamond}
+\end{figure}
+
+\begin{remark}[\chref{ch:34}・\chref{ch:70}・\chref{ch:71}・第 8 部への接続]
+本節で整備した正則ベクトル束・Dolbeault コホモロジー・Kähler 幾何は，\chref{ch:34} \S\ref{sec:34-7}（Fubini--Study 形式をもつ $\C P^n$ や射影 Hilbert 空間），後の \chref{ch:70} \S\ref{sec:70-4}（閉 Riemann 面 $\Sigma_g$ 上の平坦接続モジュライ空間の Kähler 幾何学的量子化），\chref{ch:71} \S\ref{sec:71-5} 定理~\ref{thm:71-riemann-roch}（曲線の Riemann--Roch の定理），および第 8 部の $2$ 次元共形場理論・弦理論（複素構造のモジュライ空間）において直接用いられる．
 \end{remark}
 
 \subsection*{\S\ref{sec:29-8} の演習}
