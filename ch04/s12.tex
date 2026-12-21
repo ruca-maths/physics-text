@@ -106,7 +106,7 @@ I(\lambda)=J_k(\lambda)=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda
 
 \begin{proposition}[鞍点法・最急降下法]\label{prop:04-saddle-point}
 \index{あんてんほう@鞍点法}\index{さいきゅうこうかろ@最急降下路}%
-$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\Omega$ の端点では $\Re\phi(\gamma(a)),\Re\phi(\gamma(b))<\Re\phi(z_0)$ とする．$\gamma$ は端点固定のホモトピーによって，$z_0=\tilde\gamma(t_0)\in\Omega$（$t_0\in(a,b)$）を通る区分的 $C^1$ 曲線 $\tilde\gamma$ に変形でき，
+$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\Omega$ の端点では $\Re\phi(\gamma(a)),\Re\phi(\gamma(b))<\Re\phi(z_0)$ とする．$\gamma$ は端点固定のホモトピーによって，$z_0=\tilde\gamma(t_0)\in\Omega$（$t_0\in(a,b)$）を通り $t_0$ の近傍では $C^3$ 級（例えば最急降下路の解析的パラメータ化）である区分的 $C^1$ 曲線 $\tilde\gamma$ に変形でき，
 \begin{enumerate}
 \item $\phi'(z_0)=0$ かつ $\phi''(z_0)\ne 0$（単純\textbf{鞍点}），
 \item $t\ne t_0$ のとき $\Re\phi(\tilde\gamma(t))<\Re\phi(z_0)$ かつ $\tilde\gamma'(t_0)\ne 0$，および $z_0$ の近傍で最急降下条件 $\Im\phi(\tilde\gamma(t))=\Im\phi(z_0)$
@@ -120,10 +120,42 @@ $\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数
 \begin{proof}
 Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）により $\int_\gamma g e^{\lambda\phi}\dd z=\int_{\tilde\gamma} g e^{\lambda\phi}\dd z$ である．曲線 $\tilde\gamma(t)$ に沿って $f(t)\defeq\phi(\tilde\gamma(t))$ とおくと，$\Im f$ は $t_0$ の近傍で定数 $\Im\phi(z_0)$ であるため，$t\in(t_0-\delta,t_0+\delta)$ 上で $e^{\lambda f(t)}=e^{\ii\lambda\Im\phi(z_0)}e^{\lambda\Re\phi(\tilde\gamma(t))}$ となり，位相因子が定数として積分の外にくくり出される．また $f'(t_0)=\phi'(z_0)\tilde\gamma'(t_0)=0$，および $f''(t_0)=\phi''(z_0)(\tilde\gamma'(t_0))^2<0$ であるから，$|f''(t_0)|=|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2$ が成り立つ．一方 $\tilde\gamma$ の $(t_0-\delta,t_0+\delta)$ 外側では $\Re\phi(\tilde\gamma(t))\le\Re\phi(z_0)-\eta$（$\eta>0$）ゆえ $O(e^{\lambda(\Re\phi(z_0)-\eta)})$ である．したがって $t\in(t_0-\delta,t_0+\delta)$ 上の積分に 1 次元の Laplace の方法（定理~\ref{thm:04-laplace-method}）を被積分関数 $g(\tilde\gamma(t))\tilde\gamma'(t)$ に対して適用すれば，
 \[
-\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda\Re f(t)}\,\dd t=e^{\lambda\Re\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,g(z_0)\tilde\gamma'(t_0)(1+o(1))
+\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda\Re f(t)}\,\dd t=e^{\lambda\Re\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,\bigl(g(z_0)\tilde\gamma'(t_0)+o(1)\bigr)
 \]
 となり，$\tilde\gamma'(t_0)/|\tilde\gamma'(t_0)|=e^{\ii\alpha}$ と $e^{\lambda\Re\phi(z_0)+\ii\lambda\Im\phi(z_0)}=e^{\lambda\phi(z_0)}$ を合わせて主張の漸近式を得る．
 \end{proof}
+
+鞍点 $z_0$ 近傍の山・谷領域と最急降下路への経路変形を図~\ref{fig:04-saddle-point} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \begin{scope}
+    \clip (-3.0,-2.1) rectangle (3.0,2.1);
+    \fill[blue!14] (0,0) -- (3.2,3.2) -- (3.2,-3.2) -- cycle;
+    \fill[blue!14] (0,0) -- (-3.2,3.2) -- (-3.2,-3.2) -- cycle;
+    \fill[red!10] (0,0) -- (-3.2,3.2) -- (3.2,3.2) -- cycle;
+    \fill[red!10] (0,0) -- (-3.2,-3.2) -- (3.2,-3.2) -- cycle;
+    \draw[dashed,black!60] (-2.5,-2.5) -- (2.5,2.5);
+    \draw[dashed,black!60] (-2.5,2.5) -- (2.5,-2.5);
+  \end{scope}
+  \draw[black!40] (-3.0,-2.1) rectangle (3.0,2.1);
+  \node[font=\scriptsize,blue!75!black] at (-2.1,0.55) {谷 ($\Re\phi<\Re\phi(z_0)$)};
+  \node[font=\scriptsize,blue!75!black] at (2.1,0.55) {谷 ($\Re\phi<\Re\phi(z_0)$)};
+  \node[font=\scriptsize,red!75!black] at (0,1.65) {山 ($\Re\phi>\Re\phi(z_0)$)};
+  \node[font=\scriptsize,red!75!black] at (0,-1.65) {山 ($\Re\phi>\Re\phi(z_0)$)};
+  \draw[ultra thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}] (-2.6,0) -- (2.6,0);
+  \node[font=\footnotesize,blue!75!black] at (1.55,-0.32) {最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）};
+  \draw[thick,dashed,black,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-2.6,0) .. controls (-1.2,-1.1) and (1.2,-1.1) .. (2.6,0);
+  \node[font=\footnotesize] at (0,-1.05) {元の積分路 $\gamma$};
+  \draw[->,black!70] (-0.75,-0.7) -- (-0.75,-0.12);
+  \draw[->,black!70] (0.75,-0.7) -- (0.75,-0.12);
+  \fill[black] (-2.6,0) circle (2pt) node[below,font=\scriptsize] {$\gamma(a)$};
+  \fill[black] (2.6,0) circle (2pt) node[below,font=\scriptsize] {$\gamma(b)$};
+  \fill[red!75!black] (0,0) circle (2.3pt) node[above right,font=\footnotesize] {$z_0$};
+\end{tikzpicture}
+\caption{鞍点法・最急降下法（命題~\ref{prop:04-saddle-point}）における複素平面上の地形と経路変形．鞍点 $z_0$ 周りの谷領域（$\Re\phi<\Re\phi(z_0)$）と山領域（$\Re\phi>\Re\phi(z_0)$），および元の積分路 $\gamma$ から最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）へのホモトピー変形．}\label{fig:04-saddle-point}
+\end{figure}
 
 \begin{example}[最急降下方向 $\alpha$ の決定]
 $\phi(z)=\frac{\ii}{2}z^2$ では鞍点 $z_0=0$ で $\phi''(0)=\ii=e^{\ii\pi/2}$（$\theta_0=\pi/2$）である．$z=re^{\ii\alpha}$ とおくと $\phi(z)=\frac{r^2}{2}(-\sin 2\alpha+\ii\cos 2\alpha)$ となり，最急降下条件 $\Im\phi=0$ かつ $\Re\phi<0$ は $\sin 2\alpha=1$ すなわち $\alpha=\frac{\pi}{4}$（または $\frac{5\pi}{4}$）で満たされる．命題~\ref{prop:04-saddle-point} の公式 $\alpha=\frac{\pi-\theta_0}{2}=\frac{\pi}{4}$ と一致し，係数 $e^{\ii\pi/4}\sqrt{2\pi/\lambda}$ は Fresnel 積分の漸近形を与える．

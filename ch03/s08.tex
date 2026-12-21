@@ -293,6 +293,49 @@ P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 定理~\ref{thm:03-stokes} では，上向き法線 $\nu$（右手の親指の向き）に対して境界曲線 $\gamma$ が反時計回り（右手の 4 本指が巻く向き；\emph{右ねじの法則}）となるように向きが整合している．法線または境界曲線のどちらか一方の向きを反転すると符号が変わる．
 \end{remark}
 
+発散定理における貼り合わせ・くり抜き構造と Stokes の定理における向き対応を図~\ref{fig:03-gauss-stokes} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (1.8,2.55) {(左) 領域の貼り合わせと原点くり抜き};
+    \fill[blue!10] (-0.4,0.3) rectangle (1.0,1.8);
+    \fill[green!10] (1.0,0.3) rectangle (2.4,1.8);
+    \draw[thick] (-0.4,0.3) rectangle (2.4,1.8);
+    \draw[dashed,thick,red!75!black] (1.0,0.3) -- (1.0,1.8);
+    \node[font=\footnotesize] at (0.3,1.05) {$\Omega_1$};
+    \node[font=\footnotesize] at (1.7,1.05) {$\Omega_2$};
+    \draw[->,thick,blue!75!black] (1.0,1.35) -- (1.45,1.35) node[right,font=\scriptsize] {$\nu_1$};
+    \draw[->,thick,red!75!black] (1.0,0.75) -- (0.55,0.75) node[left,font=\scriptsize] {$\nu_2=-\nu_1$};
+    \begin{scope}[shift={(3.7,1.05)}]
+      \draw[thick,fill=blue!8] plot[smooth cycle] coordinates {(-0.9,-0.7) (0.7,-0.8) (1.1,0.1) (0.6,0.9) (-0.7,0.8) (-1.1,0.0)};
+      \fill[white] (0,0) circle (0.35);
+      \draw[thick,red!75!black] (0,0) circle (0.35);
+      \fill[black] (0,0) circle (1.3pt);
+      \draw[->,thick,blue!75!black] (0.95,0.45) -- (1.4,0.65) node[right,font=\scriptsize] {$\nu$};
+      \draw[->,thick,red!75!black] (0.28,0.22) -- (0.06,0.05);
+      \node[font=\scriptsize,red!75!black] at (0,-0.55) {$-\hat r$};
+      \node[font=\scriptsize] at (0,-1.15) {$\Omega\setminus\bar B(0,\varepsilon)$};
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.2,0)}]
+    \node[font=\small\bfseries] at (1.1,2.55) {(右) Stokes の定理（右手系）};
+    \fill[black!8] (1.1,0.2) ellipse (1.35 and 0.42);
+    \draw[thick,black!60,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.75 with {\arrow{>}}}] (1.1,0.2) ellipse (1.35 and 0.42);
+    \node[font=\scriptsize,black!70] at (1.1,0.2) {$D$};
+    \node[font=\scriptsize,black!70] at (2.65,0.2) {$\partial D$};
+    \draw[dotted,black!45] (-0.25,0.2) -- (-0.25,1.25) (2.45,0.2) -- (2.45,1.25);
+    \fill[blue!14] (-0.25,1.25) .. controls (0.4,1.95) and (1.8,1.95) .. (2.45,1.25) .. controls (1.8,0.85) and (0.4,0.85) .. (-0.25,1.25);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}] (-0.25,1.25) .. controls (0.4,0.85) and (1.8,0.85) .. (2.45,1.25) .. controls (1.8,1.8) and (0.4,1.8) .. (-0.25,1.25);
+    \node[font=\footnotesize,blue!75!black] at (0.35,1.35) {$S$};
+    \node[font=\footnotesize,blue!75!black] at (2.7,1.25) {$\gamma$};
+    \draw[->,very thick,red!75!black] (1.1,1.45) -- (1.1,2.25) node[right,font=\footnotesize] {$\nu$};
+  \end{scope}
+\end{tikzpicture}
+\caption{ベクトル解析の積分定理における向きと貼り合わせ．(左) 基本領域の共有境界での法線相殺および原点くり抜き領域 $\Omega\setminus\bar B(0,\varepsilon)$（命題~\ref{prop:03-gluing-div}）．(右) グラフ曲面 $S$ の上向き法線 $\nu$ と境界曲線 $\gamma$ の右手系対応（定理~\ref{thm:03-stokes}）．}\label{fig:03-gauss-stokes}
+\end{figure}
+
 \begin{proposition}[発散・回転の座標によらない極限特徴づけ]\label{prop:03-div-rot-limit}
 $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，および単位ベクトル $\nu\in\R^3$ に対し，球面 $\partial B(a,r)$ 上の外向き単位法線を $n(x)\defeq(x-a)/r$ とおき，$D_r(a,\nu)\defeq\{x\in\R^3\st (x-a)\cdot\nu=0,\ \norm{x-a}\le r\}$ を法線 $\nu$ の向きをもつ円板（境界 $\partial D_r(a,\nu)$ には $\nu$ に関する右ねじの向きを与える）とおくと，次が成り立つ：
 \[

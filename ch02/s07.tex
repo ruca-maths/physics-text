@@ -177,6 +177,50 @@ $s_j$（\textbf{特異値}）は $T^*T$ の正の固有値の平方根で，$r=\
 \end{enumerate}
 \end{proof}
 
+2 次元実空間における特異値分解と極分解の幾何学的作用を図~\ref{fig:02-svd} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {$V=\R^2$（単位円 $S^1$）};
+    \draw[->,black!40] (-1.6,0) -- (1.6,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \draw[thick,blue!75!black] (0,0) circle (1.1);
+    \begin{scope}[rotate=25]
+      \draw[->,very thick,red!75!black] (0,0) -- (1.1,0) node[right,font=\footnotesize] {$e_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,1.1) node[above,font=\footnotesize] {$e_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick] (1.95,0.15) -- (3.15,0.15) node[midway,above,font=\footnotesize] {$\sqrt{T^*T}$};
+  \node[font=\scriptsize,black!70] at (2.55,-0.15) {主軸伸縮};
+  \begin{scope}[shift={(5.1,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {正作用素による伸縮};
+    \draw[->,black!40] (-1.8,0) -- (1.8,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \begin{scope}[rotate=25]
+      \draw[thick,blue!75!black] (0,0) ellipse (1.55 and 0.65);
+      \draw[->,very thick,red!75!black] (0,0) -- (1.55,0) node[right,font=\footnotesize] {$s_1 e_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,0.65) node[above left,font=\footnotesize] {$s_2 e_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick] (7.1,0.15) -- (8.3,0.15) node[midway,above,font=\footnotesize] {$S$};
+  \node[font=\scriptsize,black!70] at (7.7,-0.15) {ユニタリ回転};
+  \begin{scope}[shift={(10.2,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {$W=\R^2$（像 $T(S^1)$）};
+    \draw[->,black!40] (-1.8,0) -- (1.8,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \begin{scope}[rotate=-30]
+      \draw[thick,blue!75!black] (0,0) ellipse (1.55 and 0.65);
+      \draw[->,very thick,red!75!black] (0,0) -- (1.55,0) node[below right,font=\footnotesize] {$s_1 f_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,0.65) node[above right,font=\footnotesize] {$s_2 f_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick,dashed,black!70] (0.5,-1.75) to[bend right=12] node[midway,below,font=\footnotesize] {$T = S\sqrt{T^*T}$：$v\mapsto \sum_{j=1}^2 s_j\ip{e_j}{v} f_j$（$s_1\ge s_2>0$）} (9.7,-1.75);
+\end{tikzpicture}
+\caption{特異値分解・極分解（定理~\ref{thm:02-svd}）の幾何学的構造．単位円 $S^1$ の正規直交基底 $\{e_1,e_2\}$ が正作用素 $\sqrt{T^*T}$ により主軸方向に特異値 $s_1,s_2$ 倍へ伸縮され，ユニタリ作用素 $S$ により楕円の主軸 $\{s_1 f_1, s_2 f_2\}$ へ回転される．}\label{fig:02-svd}
+\end{figure}
+
 \begin{corollary}[SVD の行列形式・Moore--Penrose 擬似逆行列・Eckart--Young--Mirsky 定理]\label{cor:02-svd-apps}
 \index{Moore-Penroseぎじぎゃくぎょうれつ@Moore--Penrose 擬似逆行列}\index{Eckart-Young-Mirskyのていり@Eckart--Young--Mirsky の定理}%
 $A\in M_{m,n}(\K)$（$\rank A=r$）に対し，$T\colon\K^n\to\K^m$（$v\mapsto Av$）の特異値分解（定理~\ref{thm:02-svd}(2)）の正規直交系 $(e_1,\dots,e_r)$ と $(f_1,\dots,f_r)$ をそれぞれ $\K^n,\K^m$ の正規直交基底 $(e_1,\dots,e_n)$，$(f_1,\dots,f_m)$ に延長し，$U\defeq(f_1,\dots,f_m)\in M_m(\K)$，$V\defeq(e_1,\dots,e_n)\in M_n(\K)$ とおく．
