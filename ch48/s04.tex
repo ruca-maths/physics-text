@@ -26,6 +26,10 @@
 
 混合的ならばエルゴード的である（命題~\ref{prop:48-ergodic-char}(4)：収束する数列の Cesàro 平均は同じ極限に収束する）．
 
+\begin{remark}[エルゴード性と混合性の物理的イメージ（Gibbs のインク滴）]\label{rem:48-mixing-intuition}
+無理数回転 $T_\alpha$ のような「エルゴード的だが非混合」な系では，初期領域 $A$ は形と体積を保ったまま空間内を剛体的に巡り続けるだけであり，長時間平均をとって初めて一様分布に見える．これに対し，倍角写像や Arnold の猫写像のような\textbf{混合的}な系では，水中に落としたインク滴が攪拌によって引き伸ばされ折り畳まれるように，$T^n A$ が空間全体へ細繊維状に広がり，任意の粗視化領域 $B$ に入る割合が時間平均なしで $\mu(A)\mu(B)$ へ緩和する．
+\end{remark}
+
 \begin{theorem}[回転と倍角写像]\label{thm:48-rotation-doubling}
 \begin{enumerate}
 \item 回転 $T_\alpha$ がエルゴード的であることと $\alpha\notin\mathbb Q$ は同値である．$T_\alpha$ はどの $\alpha$ についても混合的でない．
@@ -39,6 +43,30 @@ $e_k(x)\defeq e^{2\pi\ii kx}$（$k\in\Z$）は $L^2(\R/\Z)$ の正規直交基�
 \item $U_Te_k=e_{2k}$ なので，$\langle U^ne_k,e_l\rangle=\delta_{2^nk,l}$．$k\ne0$ ならば十分大きな $n$ で $2^nk\ne l$ なので $0$ に収束し，$k=0$ ならば $\delta_{0,l}=\langle e_0,1\rangle\langle1,e_l\rangle$．一次結合と稠密性（$\|U^n\|=1$）から，すべての $f,g$ について混合の条件が成り立つ．
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth]
+  \begin{scope}[shift={(-3.2,0)}]
+    \draw[thick] (0,0) circle (1.05);
+    \draw[line width=3.5pt, blue!75!black] (10:1.05) arc (10:60:1.05);
+    \draw[line width=3.5pt, orange!80!black, dashed] (150:1.05) arc (150:200:1.05);
+    \draw[->, thick, gray] (40:1.25) arc (40:160:1.25);
+    \node[font=\scriptsize, blue!75!black] at (35:0.65) {$A$};
+    \node[font=\scriptsize, orange!70!black] at (175:0.62) {$T_\alpha^n A$};
+    \node[font=\footnotesize, align=center] at (0,-1.55) {無理数回転 $T_\alpha$\\（エルゴード的・非混合：弧の形を保持）};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[thick] (0,0) circle (1.05);
+    \foreach \ang in {0,45,90,135,180,225,270,315} {
+      \draw[line width=3.0pt, red!75!black] (\ang:1.05) arc (\ang:\ang+16:1.05);
+    }
+    \node[font=\scriptsize, red!75!black] at (0,0) {$T^{-n}A$ が一様分散};
+    \node[font=\footnotesize, align=center] at (0,-1.55) {倍角写像 $Tx=2x\bmod 1$\\（混合的：細分化され空間全体へ拡散）};
+  \end{scope}
+\end{tikzpicture}
+\caption{円周 $S^1$ 上の無理数回転 $T_\alpha$（左：弧は形を保ったまま回転するため非混合）と倍角写像（右：原像が細かな弧に分裂して空間全体に一様分布する混合性）の対比．}\label{fig:48-ergodic-vs-mixing}
+\end{figure}
 
 \begin{remark}[弱混合とスペクトル]
 $T$ が\textbf{弱混合的}（すべての $A,B\in\mathcal F$ について $\frac1n\sum_{k<n}|\mu(T^{-k}A\cap B)-\mu(A)\mu(B)|\to0$）であることは，$U_T$ が定数関数以外に固有関数をもたないこと（$T$ が可逆で $U_T$ がユニタリのときは $1$ の直交補空間上で連続スペクトルをもつこと）と同値である（\RLabel{引用}\cite{T14}）．混合 $\Rightarrow$ 弱混合 $\Rightarrow$ エルゴード的で，逆はいずれも成り立たない．

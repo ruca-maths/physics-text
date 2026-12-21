@@ -31,6 +31,31 @@ $\theta=\dd U-T\dd S+P\dd V=\dd(U-TS)+S\dd T+P\dd V$．$L_U$ 上で $\theta=0$ �
 $L_U$ 上では $\dd U=T\,\dd S-P\,\dd V+\mu\,\dd N$ なので，$\dd(U-TS-\mu N)=-S\,\dd T-P\,\dd V-N\,\dd\mu$ が直ちに従う（命題~\ref{prop:47-legendre-transform} の部分変換 $\Phi_{\{1,3\}}$ にあたる）．また \chref{ch:46} 命題~\ref{prop:46-gibbs-duhem}(1) より $U=TS-PV+\mu N$ ゆえ $\Omega=U-TS-\mu N=-PV$ である．
 \end{proof}
 
+\begin{remark}[熱力学ポテンシャルの実験的使い分けと極値原理]\label{rem:47-potential-choice}
+複数の熱力学ポテンシャルを導入する物理的理由は，実験室で制御する独立変数（自然変数）に応じて平衡条件が最小化原理として簡潔に書ける点にある：
+\begin{itemize}
+\item 孤立系（$U,V,N$ 固定）：エントロピー $S(U,V,N)$ が最大（エネルギー表示では $S,V,N$ 固定で $U$ 最小）；
+\item 等温・定積系（熱浴に接触，$T,V,N$ 固定）：Helmholtz 自由エネルギー $F(T,V,N)$ が最小；
+\item 等温・定圧系（大気圧下の化学反応・相転移，$T,P,N$ 固定）：Gibbs 自由エネルギー $G(T,P,N)$ が最小；
+\item 開放系（熱浴と粒子溜に接触，$T,V,\mu$ 固定）：大ポテンシャル $\Omega(T,V,\mu)$ が最小．
+\end{itemize}
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >=stealth, node distance=2.6cm]
+  \node[draw, rounded corners, fill=blue!8, align=center, font=\footnotesize] (U) at (0,2.2) {$U(S,V)$\\$\dd U=T\dd S-P\dd V$};
+  \node[draw, rounded corners, fill=green!8, align=center, font=\footnotesize] (F) at (4.4,2.2) {$F(T,V)=U-TS$\\$\dd F=-S\dd T-P\dd V$};
+  \node[draw, rounded corners, fill=orange!10, align=center, font=\footnotesize] (H) at (0,0) {$H(S,P)=U+PV$\\$\dd H=T\dd S+V\dd P$};
+  \node[draw, rounded corners, fill=red!8, align=center, font=\footnotesize] (G) at (4.4,0) {$G(T,P)=U-TS+PV$\\$\dd G=-S\dd T+V\dd P$};
+  \draw[<->, thick] (U) -- (F) node[midway, above, font=\scriptsize] {$\Phi_{\{1\}}\ (S\leftrightarrow T)$};
+  \draw[<->, thick] (U) -- (H) node[midway, left, font=\scriptsize] {$\Phi_{\{2\}}\ (V\leftrightarrow P)$};
+  \draw[<->, thick] (F) -- (G) node[midway, right, font=\scriptsize] {$\Phi_{\{2\}}\ (V\leftrightarrow P)$};
+  \draw[<->, thick] (H) -- (G) node[midway, below, font=\scriptsize] {$\Phi_{\{1\}}\ (S\leftrightarrow T)$};
+\end{tikzpicture}
+\caption{4 つの熱力学ポテンシャル $U,F,H,G$ を結ぶ部分 Legendre 変換（厳密接触変換 $\Phi_I$）の可換図式．さらに物質量 $N$ を含めて $(S,N)$ について変換すると大ポテンシャル $\Omega(T,V,\mu)$ を得る．}\label{fig:47-legendre-square}
+\end{figure}
+
 \begin{example}[理想気体の自由エネルギー]\label{ex:47-ideal-gas-F}
 1 モルの単原子理想気体（\chref{ch:46} 例~\ref{ex:46-ideal-gas-entropy}；ここで $R$ は気体定数であり Reeb ベクトル場とは別記号）で $F(T,V)=\frac32RT-RT\log\bigl(T^{3/2}V\bigr)+cT$（$c$ は定数）．
 \end{example}
@@ -59,6 +84,36 @@ F(T,V)=-RT\log(V-b)-\frac aV-\frac32RT\log T+cT
 
 (2) $P_+=P(T,V_+)=\frac{2a(V_+-b)}{V_+^3}-\frac{a}{V_+^2}=\frac{a(V_+-2b)}{V_+^3}>0$（$V_+>3b$ より）．$P>0$ では $F(T,V)+PV$ が $V\downarrow b$ および $V\to\infty$ で $+\infty$ に発散するため，最小値は $\partial_V(F+PV)=P-P(T,V)=0$ かつ $\partial_V^2F=-(\partial_VP)_T\ge0$ を満たす臨界点のみでとられる．$P\in(\max(0,P_-),P_+)$ に対し，液相枝 $(b,V_-)$ と気相枝 $(V_+,\infty)$ にそれぞれ一意的な解 $V_l(P)<V_-<V_+<V_g(P)$ があり，$G_\alpha(P)\defeq F(T,V_\alpha(P))+PV_\alpha(P)$（$\alpha\in\{l,g\}$）とおくと $\frac{\dd G_\alpha}{\dd P}=V_\alpha(P)$ である．$P\uparrow P_+$ の極限では $P(T,V)<P_+$（$V\in(V_1,V_+)$，ただし $V_1<V_-$ は $P(T,V_1)=P_+$）なので $G_g(P_+)-G_l(P_+)=\int_{V_1}^{V_+}(P_+-P(T,V))\,\dd V>0$．一方 $P_->0$ のときは $P\downarrow P_-$ で同様に $G_g(P_-)-G_l(P_-)<0$，$P_-\le0$ のときは $P\downarrow0$ で $G_g(P)\to-\infty$ 一方 $G_l(P)$ は有界なので $G_g(P)-G_l(P)<0$．$\frac{\dd}{\dd P}(G_g-G_l)=V_g-V_l>0$（狭義単調増加）により $G_g=G_l$ となる一意の $P_{\mathrm{eq}}(T)>0$ が定まる．このとき $G(T,P)=\min(G_l(P),G_g(P))$ で，$G_l(P_{\mathrm{eq}})=G_g(P_{\mathrm{eq}})$ は $F(T,V_g)-F(T,V_l)=-P_{\mathrm{eq}}(V_g-V_l)$ すなわち $\int_{V_l}^{V_g}(P(T,V)-P_{\mathrm{eq}})\,\dd V=0$ と同値である．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9, >=stealth]
+  \begin{scope}[shift={(-3.3,0)}]
+    \draw[->] (0,0) -- (3.8,0) node[right, font=\footnotesize] {$V$};
+    \draw[->] (0,0) -- (0,2.8) node[above, font=\footnotesize] {$F(T,V)$};
+    \draw[very thick, blue!75!black] (0.4,2.5) .. controls (0.8,1.2) and (1.2,1.15) .. (1.55,1.42) .. controls (1.95,1.72) and (2.35,1.45) .. (2.8,0.85) .. controls (3.1,0.5) .. (3.6,0.35);
+    \draw[very thick, red!75!black, dashed] (0.95,1.35) -- (2.92,0.72);
+    \fill[red!80!black] (0.95,1.35) circle (1.8pt) (2.92,0.72) circle (1.8pt);
+    \draw[dotted] (0.95,0) node[below, font=\scriptsize] {$V_l$} -- (0.95,1.35);
+    \draw[dotted] (2.92,0) node[below, font=\scriptsize] {$V_g$} -- (2.92,0.72);
+    \node[font=\scriptsize, red!75!black, below] at (1.95,0.95) {共通接線（傾き $-P_{\mathrm{eq}}$）};
+    \node[font=\footnotesize] at (1.8,-0.75) {自由エネルギーの凸包絡 $F^{**}$};
+  \end{scope}
+  \begin{scope}[shift={(2.7,0)}]
+    \draw[->] (0,0) -- (3.8,0) node[right, font=\footnotesize] {$V$};
+    \draw[->] (0,0) -- (0,2.8) node[above, font=\footnotesize] {$P$};
+    \draw[very thick, blue!75!black] (0.45,2.6) .. controls (0.75,1.3) and (1.1,0.55) .. (1.45,0.75) .. controls (1.8,0.95) and (2.1,1.65) .. (2.45,1.45) .. controls (2.85,1.2) and (3.2,0.75) .. (3.65,0.55);
+    \draw[very thick, red!75!black] (0.8,1.12) -- (3.02,1.12);
+    \node[font=\scriptsize, red!75!black, left] at (0.8,1.12) {$P_{\mathrm{eq}}$};
+    \draw[dotted] (0.8,0) node[below, font=\scriptsize] {$V_l$} -- (0.8,1.12);
+    \draw[dotted] (3.02,0) node[below, font=\scriptsize] {$V_g$} -- (3.02,1.12);
+    \node[font=\scriptsize, orange!75!black] at (1.45,0.95) {$A_-$};
+    \node[font=\scriptsize, green!50!black] at (2.32,1.28) {$A_+$};
+    \node[font=\footnotesize] at (1.8,-0.75) {Maxwell の等面積則（$A_-=A_+$）};
+  \end{scope}
+\end{tikzpicture}
+\caption{van der Waals 気体（$T<T_c$）における自由エネルギー $F(T,V)$ の非凸領域と共通接線による凸包絡（左），および $(V,P)$ 等温線上の Maxwell 等面積則とスピノーダル領域（右）．}\label{fig:47-vdw-maxwell}
+\end{figure}
 
 \begin{remark}[凸包絡・Clausius--Clapeyron 方程式と統計力学の相転移理論との接続]
 例~\ref{ex:47-vdw} は，熱力学的な 1 次相転移が Legendre 射影の非単射性および自由エネルギーの凸包絡（凸化；\chref{ch:49} \S\ref{sec:49-2} の二重 Legendre--Fenchel 変換 $F^{**}(T,V)$ において区間 $[V_l(T),V_g(T)]$ が傾き $-P_{\mathrm{eq}}(T)$ の直線部分として置換されること）と $G(T,P)$ の折れ目として幾何学的に特徴づけられることを示す．さらに共存曲線 $P=P_{\mathrm{eq}}(T)$ は $G_l(T,P_{\mathrm{eq}}(T))=G_g(T,P_{\mathrm{eq}}(T))$ を満たすため，$\partial_T G_\alpha=-S_\alpha$, $\partial_P G_\alpha=V_\alpha$ を用いて $T$ で全微分すれば，\chref{ch:46} 定理~\ref{thm:46-clausius-clapeyron} の Clausius--Clapeyron 方程式
