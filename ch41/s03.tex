@@ -13,12 +13,44 @@
 \end{enumerate}
 \end{definition}
 
+\begin{remark}[因果の梯子の物理的意味]\label{rem:41-ladder-meaning}
+各段階は段階的に強い物理的病態を排除する：\textbf{因果的}は閉じた因果曲線（タイムマシン）を禁じ，\textbf{強因果的}は「ほとんど閉じた」因果曲線による局所因果律の破綻を禁じる．\textbf{安定因果的}は計量の微小摂動でも因果律が壊れないことを保証し，最上位の\textbf{大域的双曲}は因果ダイヤモンドのコンパクト性により，1 点欠落や時間的境界（例：帯領域 $\{|x|<1\}\subset\R^{1,1}$）からの予測不能な情報流入を排除して初期値問題の決定論を確立する．
+\end{remark}
+
 \begin{theorem}[因果の梯子]\label{thm:41-ladder}
 大域的双曲 $\Rightarrow$ 因果単純 $\Rightarrow$ 安定因果的 $\Rightarrow$ 強因果的 $\Rightarrow$ 因果的 $\Rightarrow$ 年代的．どの矢印も逆は成り立たない．
 \end{theorem}
 \begin{proof}
 因果的 $\Rightarrow$ 年代的は定義から．強因果的 $\Rightarrow$ 因果的：閉じた因果曲線が $p$ を通れば，$p$ の十分小さい近傍 $V$（曲線全体を含まないもの）について，どの近傍 $W$ にも端点をもつ曲線が $V$ を出て戻る．大域的双曲 $\Rightarrow$ 因果単純は後の定理~\ref{thm:41-gh-closed}（\S\ref{sec:41-6}）で示す（そこでは本定理を用いず，「大域的双曲 $\Rightarrow$ 強因果的」（\RLabel{引用}\cite{R11}）と定義~\ref{def:41-ladder} の強因果性のみに依存する補題~\ref{lem:41-limit-endpoints} から直接導くため，循環はない）．残りの含意（因果単純 $\Rightarrow$ 安定因果的 $\Rightarrow$ 強因果的）は \RLabel{引用}\cite{R11}．逆が成り立たない例は例~\ref{ex:41-ladder}（と \RLabel{引用}\cite{R11}）．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \node[draw,rounded corners,fill=blue!5,minimum width=3.2cm] (gh) at (0,3.75) {大域的双曲};
+  \node[draw,rounded corners,minimum width=3.2cm] (cs) at (0,3.0) {因果的単純};
+  \node[draw,rounded corners,minimum width=3.2cm] (sc) at (0,2.25) {安定因果的};
+  \node[draw,rounded corners,minimum width=3.2cm] (str) at (0,1.5) {強因果的};
+  \node[draw,rounded corners,minimum width=3.2cm] (cau) at (0,0.75) {因果的};
+  \node[draw,rounded corners,minimum width=3.2cm] (chr) at (0,0.0) {年代的};
+  \draw[->] (gh)--(cs); \draw[->] (cs)--(sc); \draw[->] (sc)--(str);
+  \draw[->] (str)--(cau); \draw[->] (cau)--(chr);
+  \begin{scope}[shift={(5.0,2.65)}]
+    \draw[thick] (-1.2,-0.75) rectangle (1.2,0.75);
+    \draw[->,red!75!black,thick] (0,-0.75) -- (0,0.75);
+    \node[font=\footnotesize] at (0,-1.05) {(a) $S^1_t\times\R_x$: 閉時間的曲線};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0.45)}]
+    \draw[->] (-1.3,0)--(1.3,0) node[right,font=\footnotesize]{$x$};
+    \draw[->] (0,-0.55)--(0,1.15) node[above,font=\footnotesize]{$t$};
+    \fill[blue!12] (-0.75,0.0) -- (0.0,0.75) -- (0.75,0.0) -- (0.0,-0.4) -- cycle;
+    \draw[blue!75!black] (-0.75,0.0) -- (0.0,0.75) -- (0.75,0.0) -- (0.0,-0.4) -- cycle;
+    \filldraw[fill=white,draw=red!75!black,thick] (0,0.22) circle (2.2pt);
+    \node[font=\footnotesize] at (0,-0.8) {(b) $\R^{1,1}\setminus\{o\}$: 非コンパクト};
+  \end{scope}
+\end{tikzpicture}
+\caption{因果の梯子（左）と階層の真の分離を示す代表的反例（右）．}\label{fig:41-causal-ladder}
+\end{figure}
 
 \begin{remark}[時間関数と大域的双曲性の梯子における位置づけ]
 後の \S\ref{sec:41-6}--\S\ref{sec:41-7} で述べる時間関数・Cauchy 超曲面による特徴づけを合わせると，因果の梯子の主要階層は次の通りである（\RLabel{引用}\cite{R10}, \cite{R11}, \cite{R15}, \cite{R16}）：

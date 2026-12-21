@@ -36,6 +36,10 @@ g=-\beta\,\dd t^2+g_t
 （$\beta>0$ は滑らかな関数，$g_t$ は $\{t\}\times\Sigma$ 上の Riemann 計量で $t$ に滑らかに依存）と書ける．各 $\{t\}\times\Sigma$ は滑らかな空間的 Cauchy 超曲面である．さらに，任意の滑らかな空間的 Cauchy 超曲面は，ある Cauchy 時間関数の等位集合として実現できる．
 \end{theorem}
 
+\begin{remark}[ADM 分解との接続と命題~\ref{prop:41-orthogonal-splitting} の役割]\label{rem:41-adm-bridge}
+分解 $g=-\beta\,\dd t^2+g_t$ は，\chref{ch:44} で展開する ADM $3+1$ 分解においてラプス関数 $N=\sqrt{\beta}$・シフトベクトル $\beta^i=0$ ととった場合に一致する．なお，滑らかな Cauchy 時間関数 $t$ とその勾配流の完備性が確保されれば直交分解の構成自体は初等的であり（次の命題~\ref{prop:41-orthogonal-splitting}），Bernal--Sánchez の定理の深い核心は滑らかな Cauchy 時間関数 $t$ の存在証明にある．
+\end{remark}
+
 \begin{proposition}[直交分解の構成]\label{prop:41-orthogonal-splitting}
 時空 $(M,g)$ が滑らかな時間的関数 $t$ をもち，$|\nabla t|_g^2\defeq-g(\nabla t,\nabla t)>0$ に対してベクトル場 $X\defeq-\nabla t/|\nabla t|_g^2$ の流れ $\varphi^X_s$ が完備であるとする．このとき $\Sigma\defeq t^{-1}(0)$ は空でない滑らかな空間的超曲面であり，$\Phi\colon\R\times\Sigma\to M$, $(s,x)\mapsto\varphi^X_s(x)$ は微分同相で，
 \[
@@ -46,3 +50,19 @@ g=-\beta\,\dd t^2+g_t
 \begin{proof}
 $\dd t(X)=g(\nabla t,X)=-g(\nabla t,\nabla t)/|\nabla t|_g^2=1$ なので，$X$ の完備性より任意の $p\in M$ と $s\in\R$ について $\frac{\dd}{\dd s}t(\varphi^X_s(p))=\dd t(X_{\varphi^X_s(p)})=1$，すなわち $t(\varphi^X_s(p))=t(p)+s$ が成り立つ．とくに $s=-t(p)$ をとれば $\varphi^X_{-t(p)}(p)\in t^{-1}(0)=\Sigma$ となるため $\Sigma\ne\emptyset$ であり（命題~\ref{prop:41-temporal-implies-causal} より滑らかな空間的超曲面），滑らかな写像 $\Psi\colon M\to\R\times\Sigma$, $p\mapsto(t(p),\varphi^X_{-t(p)}(p))$ が定義される．$\Phi(\Psi(p))=\varphi^X_{t(p)}(\varphi^X_{-t(p)}(p))=p$，および $x\in\Sigma$ に対し $t(\varphi^X_s(x))=s$ より $\Psi(\Phi(s,x))=(s,\varphi^X_{-s}(\varphi^X_s(x)))=(s,x)$ となるので，$\Phi$ は微分同相である．また各 $s\in\R$ について $\varphi^X_s(\Sigma)=t^{-1}(s)$ は空間的超曲面なので $g_s=(\varphi^X_s|_\Sigma)^*g$ は $\Sigma$ 上の Riemann 計量となる．さらに $\dd\Phi_{(s,x)}(\partial_s)=X_{\Phi(s,x)}$，および $w\in T_x\Sigma=\ker\dd t_x$ に対し $\dd\Phi_{(s,x)}(w)=\dd(\varphi^X_s)_x(w)\in\ker\dd t_{\Phi(s,x)}$（$t\circ\varphi^X_s=t+s$ の微分より）であり，$X\parallel\nabla t\perp\ker\dd t$ なので交差項は $0$ となり，$g(X,X)=g(\nabla t,\nabla t)/|\nabla t|_g^4=-|\nabla t|_g^{-2}$ から $\Phi^*g=-\beta\,\dd s^2+g_s$ を得る．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  \foreach \y/\lbl in {-0.95/{\Sigma_{t_1}}, 0.0/{\Sigma_t}, 0.95/{\Sigma_{t_2}}}{
+    \draw[thick,blue!75!black] (-2.7,\y) .. controls (-1.0,\y+0.22) and (1.0,\y-0.18) .. (2.7,\y)
+      node[right,font=\small] {$\lbl$};
+  }
+  \foreach \x in {-1.5, 0.0, 1.5}{
+    \draw[->,red!75!black,thick] (\x,-1.35) .. controls (\x+0.14,-0.45) and (\x-0.1,0.45) .. (\x+0.05,1.45);
+  }
+  \node[red!75!black,font=\small,above] at (0.05,1.45) {$X = -\nabla t / |\nabla t|_g^2$};
+  \node[font=\footnotesize] at (0,-1.75) {$M \cong \R\times\Sigma,\quad g = -\beta\,\dd t^2 + g_t$};
+\end{tikzpicture}
+\caption{Cauchy 時間関数 $t$ の等位面 $\Sigma_t$ と直交する時間的勾配流 $X$ による直交分解．}\label{fig:41-bernal-sanchez}
+\end{figure}
