@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 04:05
-- **Latest Commit**: `deeecd4`
+- **Last Updated**: 2026-12-22 04:30
+- **Latest Commit**: `72a43a7`
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -17,9 +17,10 @@
 - [x] Batch 10A: ch46–ch48, part3_intro（完了 / Issue 19 件処理：教育的補足・光子気体例・重複演習刷新・TikZ 図 10 点追加）
 - [x] Batch 10B: ch49–ch50（完了 / Issue 9 件処理：重大誤り修正 `#1927`・自由エントロピー統一/初等導入 `#2067, #2234, #2235`・TikZ 図 5 点追加 `#2159, #2160, #2179–#2181`）
 - [x] Batch 10C: ch51, ch53, ch53b（完了 / Issue 14 件処理：誤り修正 `#1934`・部番号整合 `#1918, #1964`・構成/直観改善 `#2117, #2118, #2146`・TikZ 図 8 点追加 `#2161–#2168`）
-- [-] Batch 11A: ch54, ch56（進行中：Part 4 前半・量子論の公理と対称性）
-- [ ] Batch 11B: ch57, ch58, ch58b（Part 4 前半・正準交換関係・Schrödinger・角運動量）
-- [ ] Batch 12: ch59, ch60, ch60b（Part 4 中盤）
+- [x] Batch 11A: ch54, ch56（完了 / Issue 9 件処理：教育的構成・直観改善 `#2027, #2032, #2115, #2195`・TikZ 図 5 点追加 `#2199–#2203`）
+- [x] Batch 11B: ch57, ch58, ch58b（完了 / Issue 13 件処理：誤り修正 `#1943, #1949`・既修正確認 `#1879`・教育的補足 `#2033, #2069, #2196`・TikZ 図 7 点追加 `#2204–#2208, #2211, #2227`）
+- [-] Batch 12A: ch59, ch60（進行中：スペクトル・水素原子・散乱理論）
+- [ ] Batch 12B: ch60b, ch61/s07（摂動論・断熱発展・Berry 位相・Aharonov--Bohm）
 - [ ] Batch 13: ch60c, ch61, ch62（Part 4 後半）
 - [ ] Batch 14: ch55, ch63, ch52, ch64–ch66b（Part 4 終盤）
 - [ ] Batch 15: ch68, ch71, ch69, ch70, ch67, ch76–ch81（Part 5–6）
@@ -29,8 +30,8 @@
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 123 件
-- Processed in Current Round: 採択 228 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 101 件
+- Processed in Current Round: 採択 249 / 修正採択 13（重複統合・既修正確認含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: `#1907, #2021, #2110, #2116`（横断検証バッチで一括対応）
 
 ## Added / Updated Figures
@@ -46,6 +47,8 @@
 - **Batch 10A（10 点）**: `ch46/s05.tex` (`fig:46-forward-sector`), `ch46/s06.tex` (`fig:46-thermal-contact-carnot`), `ch46/s09.tex` (`fig:46-third-law-ts`, `fig:46-phase-diagram-tp`), `ch47/s01.tex` (`fig:47-standard-contact`), `ch47/s06.tex` (`fig:47-legendre-square`, `fig:47-vdw-maxwell`), `ch48/s04.tex` (`fig:48-ergodic-vs-mixing`), `ch48/s05.tex` (`fig:48-ks-partition`), `ch48/s06.tex` (`fig:48-leray-shell`)
 - **Batch 10B（5 点）**: `ch49/s02.tex` (`fig:49-cramer-coin`), `ch49/s05.tex` (`fig:49-sanov-iprojection`), `ch49/s06.tex` (`fig:49-ensemble-equivalence`), `ch50/s04.tex` (`fig:50-dlr-consistency`), `ch50/s06.tex` (`fig:50-extremal-pressure-kink`)
 - **Batch 10C（8 点）**: `ch51/s03.tex` (`fig:51-edwards-sokal`), `ch51/s05.tex` (`fig:51-kw-magnetization`), `ch51/s07.tex` (`fig:51-curie-weiss-landau`), `ch51/s08.tex` (`fig:51-bkt-vortex`), `ch53/s02.tex` (`fig:53-hard-sphere-collision`), `ch53/s05.tex` (`fig:53-jarzynski-gc`), `ch53/s07.tex` (`fig:53-boltzmann-typicality`), `ch53/s08.tex` (`fig:53-fokker-planck-balance`)
+- **Batch 11A（5 点）**: `ch54/s01.tex` (`fig:54-stern-gerlach`), `ch54/s05.tex` (`fig:54-rabi-lz`), `ch54/s07.tex` (`fig:54-povm-naimark`), `ch56/s07.tex` (`fig:56-galilei-superselection`), `ch56/s08.tex` (`fig:56-time-reversal-kramers`)
+- **Batch 11B（7 点）**: `ch57/s05.tex` (`fig:57-pauli-qsl`), `ch57/s06.tex` (`fig:57-harmonic-oscillator`), `ch57/s07.tex` (`fig:57-coherent-dynamics`), `ch58/s01.tex` (`fig:58-free-dispersion`), `ch58/s05.tex` (`fig:58-robin-extensions`), `ch58/s07.tex` (`fig:58-feynman-kac-vs-realtime`), `ch61/s03.tex` (`fig:61-cg-e1`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
@@ -57,11 +60,11 @@
   - `#1873` の右端切れ 3 箇所（`ch45/s07.tex`, `ch53/s06.tex`, `ch60b/s03.tex`）は Batch 9 で一括修正済み。
   - `#1918, #1964` の旧部番号・旧部タイトル参照は Batch 10C で全対象ファイル（`ch51/s01,s06`, `ch52/s09`, `ch66/s08`, `ch82/s03`, `ch83/s07`）を一括修正済み。
   - `ch53/s04.tex` から連続空間例 2 件を移設（`ex:53-moving-trap-jarzynski` → `ch53/s05.tex`, `ex:53-ou-fdt-convergence` → `ch53/s08.tex`；ラベル不変）。
-- 残存している軽微な警告・確認事項：Batch 3–10C の TikZ 121 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+- 残存している軽微な警告・確認事項：Batch 3–11B の TikZ 133 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–10C 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–11B 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 11A（`ch54, ch56`）の未処理 Issue 9 件（教育的構成・直観改善 `#2027, #2032, #2115, #2195`＋TikZ 図 5 点 `#2199–#2203`）を検証・適用し、続けて Batch 11B（`ch57, ch58, ch58b`）へ進む。
+- Batch 12A（`ch59, ch60`）の未処理 Issue 10 件（誤り `#1966, #1967`・構成/直観改善 `#2119`・TikZ 図 `#2217–#2222, #2228`）を検証・適用し、続けて Batch 12B（`ch60b, ch61/s07`）へ進む。
