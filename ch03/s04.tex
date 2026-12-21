@@ -1,5 +1,7 @@
 \section{逆関数定理と陰関数定理}\label{sec:03-4}
 
+本節では，非線形写像の局所構造を線形近似 $Df(a)$ から読み解く逆関数定理・陰関数定理・定階数定理を証明し，その帰結として $\R^n$ の部分多様体，Lagrange の未定乗数法，および多変数凸関数の Legendre 変換を扱う．
+
 \subsection{逆関数定理}
 
 \begin{definition}[微分同相]
@@ -22,21 +24,21 @@ $A\defeq Df(a)$, $\lambda\defeq1/(2\norm{A^{-1}})$ とおき，$Df$ の連続性
 \[
 \forall x\in W\quad\norm{Df(x)-A}<\lambda
 \]
-となるようにとる．各 $y\in\R^n$ に対し $\varphi_y(x)\defeq x+A^{-1}(y-f(x))$ とおくと $D\varphi_y(x)=A^{-1}(A-Df(x))$, $\norm{D\varphi_y(x)}<\frac12$ なので，平均値不等式（定理~\ref{thm:03-mvi}；$W$ は凸）により
+となるようにとる．方程式 $f(x)=y$ を $x=a$ の近くで解くため，導関数を $A=Df(a)$ に固定した簡易 Newton 反復（後の \chref{ch:05} 系~\ref{cor:01-newton} 参照）に対応する写像 $\varphi_y(x)\defeq x+A^{-1}(y-f(x))$ を考える．すると $D\varphi_y(x)=A^{-1}(A-Df(x))$, $\norm{D\varphi_y(x)}<\frac12$ なので，平均値不等式（定理~\ref{thm:03-mvi}；$W$ は凸）により
 \begin{equation}\label{eq:03-contr}
 \norm{\varphi_y(x_1)-\varphi_y(x_2)}\le\tfrac12\norm{x_1-x_2}\qquad(x_1,x_2\in W).
 \end{equation}
 $f(x)=y\Leftrightarrow\varphi_y(x)=x$ であり，\eqref{eq:03-contr} により不動点は高々一つなので $f$ は $W$ 上で単射．$V\defeq f(W)$ とおく．
 
-\emph{$V$ は開集合.} $y_0=f(x_0)$, $x_0\in W$ とし，$\bar B(x_0,r)\subset W$ をとる．$\norm{y-y_0}<\lambda r$ ならば，$x\in\bar B(x_0,r)$ について
+\emph{$V$ は開集合．} $y_0=f(x_0)$, $x_0\in W$ とし，$\bar B(x_0,r)\subset W$ をとる．$\norm{y-y_0}<\lambda r$ ならば，$x\in\bar B(x_0,r)$ について
 \[
 \norm{\varphi_y(x)-x_0}\le\norm{\varphi_y(x)-\varphi_y(x_0)}+\norm{\varphi_y(x_0)-x_0}\le\tfrac r2+\norm{A^{-1}}\lambda r=r.
 \]
 よって $\varphi_y$ は完備距離空間 $\bar B(x_0,r)$（$\R^n$ の閉集合）の縮小写像で，縮小写像の原理（後の \chref{ch:05} 定理~\ref{thm:01-contraction}）により不動点 $x$ をもち $f(x)=y$．ゆえに $B(y_0,\lambda r)\subset V$．
 
-\emph{$Df(x)$ の可逆性.} $x\in W$ について $\norm{A^{-1}(Df(x)-A)}<\frac12$ なので，Neumann 級数（\chref{ch:02} 命題~\ref{prop:02-neumann}）により $A^{-1}Df(x)=I-A^{-1}(A-Df(x))$ は可逆で，$Df(x)$ も可逆．
+\emph{$Df(x)$ の可逆性．} $x\in W$ について $\norm{A^{-1}(Df(x)-A)}<\frac12$ なので，Neumann 級数（\chref{ch:02} 命題~\ref{prop:02-neumann}）により $A^{-1}Df(x)=I-A^{-1}(A-Df(x))$ は可逆で，$Df(x)$ も可逆．
 
-\emph{$g$ の微分可能性.} $y,y+k\in V$, $x=g(y)$, $h=g(y+k)-x$ とおく．$\varphi_y(x+h)-\varphi_y(x)=h-A^{-1}k$ と \eqref{eq:03-contr} から $\norm h-\norm{A^{-1}k}\le\frac12\norm h$，すなわち
+\emph{$g$ の微分可能性．} $y,y+k\in V$, $x=g(y)$, $h=g(y+k)-x$ とおく．$\varphi_y(x+h)-\varphi_y(x)=h-A^{-1}k$ と \eqref{eq:03-contr} から $\norm h-\norm{A^{-1}k}\le\frac12\norm h$，すなわち
 \[
 \norm h\le2\norm{A^{-1}}\norm k=\norm k/\lambda .
 \]
@@ -46,7 +48,7 @@ $f(x)=y\Leftrightarrow\varphi_y(x)=x$ であり，\eqref{eq:03-contr} により�
 \]
 よって $Dg(y)=Df(g(y))^{-1}$．
 
-\emph{正則性.} $Dg=\mathrm{inv}\circ Df\circ g$ で，$\mathrm{inv}\colon\GL(n)\to\GL(n)$, $X\mapsto X^{-1}$ は Cramer の公式（\chref{ch:02} 命題~\ref{prop:02-adjugate}）により成分の有理関数なので $C^\infty$ 級．$g$ が連続，$Df$ が連続なので $Dg$ は連続で $g\in C^1$．$f\in C^k$ ならば，$g\in C^j$（$j<k$）から $Dg=\mathrm{inv}\circ Df\circ g\in C^j$，すなわち $g\in C^{j+1}$．帰納法で $g\in C^k$．
+\emph{正則性．} $Dg=\mathrm{inv}\circ Df\circ g$ で，$\mathrm{inv}\colon\GL(n)\to\GL(n)$, $X\mapsto X^{-1}$ は Cramer の公式（\chref{ch:02} 命題~\ref{prop:02-adjugate}）により成分の有理関数なので $C^\infty$ 級．$g$ が連続，$Df$ が連続なので $Dg$ は連続で $g\in C^1$．$f\in C^k$ ならば，$g\in C^j$（$j<k$）から $Dg=\mathrm{inv}\circ Df\circ g\in C^j$，すなわち $g\in C^{j+1}$．帰納法で $g\in C^k$．
 \end{proof}
 
 \begin{corollary}[開写像性]\label{cor:03-open-map}
@@ -62,7 +64,7 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $\det D\Phi=r$ なので，$r>0$ 
 
 \subsection{陰関数定理}
 
-$\R^n\times\R^m$ の点を $(x,y)$ と書き，$F\colon U\to\R^m$（$U\subset\R^{n+m}$）について，$D_xF$（$m\times n$）と $D_yF$（$m\times m$）を $x$ と $y$ についての偏微分の Jacobi 行列とする．$DF=(D_xF\ \ D_yF)$．
+方程式 $F(x,y)=0$ を $(a,b)$ の近くで $y=\phi(x)$ と解けるかどうかは，一次近似 $D_xF(a,b)\Delta x+D_yF(a,b)\Delta y=0$ が $\Delta y$ について一意に解けること，すなわち $D_yF(a,b)$ の可逆性で決まる．以下で $\R^n\times\R^m$ の点を $(x,y)$ と書き，$F\colon U\to\R^m$（$U\subset\R^{n+m}$）について，$D_xF$（$m\times n$）と $D_yF$（$m\times m$）を $x$ と $y$ についての偏微分の Jacobi 行列とする．$DF=(D_xF\ \ D_yF)$．
 
 \begin{theorem}[陰関数定理]\label{thm:03-implicit}
 $U\subset\R^n\times\R^m$ を開集合，$F\colon U\to\R^m$ を $C^k$ 級（$k\ge1$），$(a,b)\in U$ で
@@ -90,8 +92,40 @@ F(x,y)=0\iff\Phi(x,y)=(x,0)\iff(x,y)=\Psi(x,0)=(x,\phi(x)).
 \end{proof}
 
 \begin{example}
-$F(x,y)=x^2+y^2-1$ は $(a,b)$, $b\ne0$ の近くで $y=\phi(x)=\operatorname{sgn}(b)\sqrt{1-x^2}$ と解け，$\phi'(x)=-F_x/F_y=-x/y$．$b=0$ の点 $(\pm1,0)$ では $y$ について解けない（が $x$ について解ける）．
+\begin{enumerate}
+\item $F(x,y)=x^2+y^2-1$ は $(a,b)$（$b\ne0$）の近くで $y=\phi(x)=\operatorname{sgn}(b)\sqrt{1-x^2}$ と解け，$\phi'(x)=-F_x/F_y=-x/y$．$b=0$ の点 $(\pm1,0)$ では $F_y=0$ であり $y$ について解けない（が $F_x\ne0$ なので $x$ について解ける）．
+\item $D_yF(a,b)=0$ のときの退化例：$F(x,y)=y^2-x$ の原点 $(0,0)$ では $x<0$ に解がなく $x>0$ に 2 つの枝 $y=\pm\sqrt x$ が現れる．また $F(x,y)=x^2-y^2$ の原点では 2 直線 $y=\pm x$ が交差し，一意な関数 $y=\phi(x)$ としては解けない．
+\end{enumerate}
 \end{example}
+
+単位円上の正則点と垂直接線点における対比を図~\ref{fig:03-implicit} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \draw[->] (-2.6,0) -- (3.1,0) node[right,font=\footnotesize] {$x$};
+  \draw[->] (0,-2.3) -- (0,2.5) node[above,font=\footnotesize] {$y$};
+  \draw[thick,black!70] (0,0) circle (1.7);
+  \node[font=\scriptsize,black!70] at (-1.75,-1.5) {$F(x,y)=x^2+y^2-1=0$};
+  \fill[blue!12] (-0.95,1.05) rectangle (0.35,1.95);
+  \draw[dashed,blue!70!black] (-0.95,1.05) rectangle (0.35,1.95);
+  \draw[ultra thick,blue!75!black] (124:1.7) arc (124:78:1.7);
+  \fill[blue!75!black] (105:1.7) circle (2pt) node[above left,font=\scriptsize] {$(a,b)$};
+  \node[font=\scriptsize,blue!75!black] at (-0.3,2.15) {$W=U_0\times V_0$（一価グラフ $y=\phi(x)$）};
+  \draw[dotted,blue!70!black] (-0.95,1.05) -- (-0.95,0) (0.35,1.05) -- (0.35,0);
+  \draw[very thick,blue!75!black] (-0.95,0) -- (0.35,0) node[midway,below,font=\scriptsize] {$V$};
+  \fill[red!10] (1.35,-0.75) rectangle (2.05,0.75);
+  \draw[dashed,red!70!black] (1.35,-0.75) rectangle (2.05,0.75);
+  \draw[dashed,thick,red!75!black] (1.7,-1.35) -- (1.7,1.35) node[above,font=\scriptsize] {垂直接線（$F_y=0$）};
+  \fill[red!75!black] (1.7,0) circle (2pt) node[below right,font=\scriptsize] {$(1,0)$};
+  \draw[dotted,red!75!black] (1.5,-0.8) -- (1.5,0.8);
+  \fill[red!75!black] (1.5,0.79) circle (1.5pt) (1.5,-0.79) circle (1.5pt);
+  \node[font=\scriptsize,red!75!black,align=left] at (2.85,-0.9) {$x<1$ に2枝\\$y=\pm\sqrt{1-x^2}$};
+\end{tikzpicture}
+\caption{陰関数定理（定理~\ref{thm:03-implicit}）の幾何学的意味．$\partial_y F(a,b)\neq 0$ の点の近傍 $W$ では等位線 $F=0$ がグラフ $y=\phi(x)$ として一価に表されるが，垂直接線点 $(1,0)$（$\partial_y F=0$）では $y$ の関数にならない．}\label{fig:03-implicit}
+\end{figure}
+
+逆関数定理（$n=m$ で最大階数）と陰関数定理を統一し，$Df(x)$ の階数が近傍で一定な写像を座標変換で標準形（射影と埋め込みの合成）へ還元するのが次の定階数定理である．なお「近傍で階数が一定」という仮定は不可欠である：たとえば $f(x)=x^2$ は $x\ne0$ で階数 $1$，$x=0$ で階数 $0$ であり，原点の近くで線形写像と同値にはならない．
 
 \begin{theorem}[定階数定理]\label{thm:03-rank-theorem}
 \index{ていかいすうていり@定階数定理}\index{はめこみ@はめ込み}\index{しずめこみ@沈め込み}%
@@ -106,7 +140,13 @@ $U\subset\R^n$ を開集合，$f\colon U\to\R^m$ を $C^k$ 級（$k\ge1$）と�
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$r=0$ なら $Df\equiv0$ より連結成分上で定数（$\Psi$ に平行移動をとればよい）なので $r\ge1$ とする．$\R^n,\R^m$ の座標の並べ替え（線形微分同相）を $\Phi,\Psi$ に吸収させることで，$Df(a)$ の左上 $r\times r$ 小行列式が非零であると仮定してよい．$x=(u,v)\in\R^r\times\R^{n-r}$，$f(u,v)=(g(u,v),h(u,v))\in\R^r\times\R^{m-r}$ と書くと，$D_u g(a)$ は可逆である．$\Phi_1(u,v)\defeq(g(u,v),v)$ は $D\Phi_1(a)=\begin{pmatrix}D_u g(a)&D_v g(a)\\0&I_{n-r}\end{pmatrix}$ が可逆であるため，逆関数定理（定理~\ref{thm:03-inverse}）により $\Phi_1(a)$ の開積近傍 $\tilde U_0=W_1\times W_2\subset\R^r\times\R^{n-r}$（$W_1,W_2$ は開球）と $a$ の開近傍 $U_0\defeq\Phi_1^{-1}(\tilde U_0)\subset U$ との間の $C^k$ 微分同相を与える．$\tilde f\defeq f\circ\Phi_1^{-1}\colon W_1\times W_2\to\R^m$ は $\tilde f(y,v)=(y,\tilde h(y,v))$ の形であり，$D\tilde f(y,v)=\begin{pmatrix}I_r&0\\D_y\tilde h&D_v\tilde h\end{pmatrix}$ の階数が $U_0$ 上の定階数性から常に $r$ であるため，すべての $(y,v)\in W_1\times W_2$ で $D_v\tilde h(y,v)=0$ となる．$W_2$ は凸ゆえ平均値不等式（定理~\ref{thm:03-mvi}）より $\tilde h(y,v)=\tilde h_0(y)$ は $v$ に依存しない $C^k$ 写像となる．ここで開集合 $V_0\defeq W_1\times\R^{m-r}$ 上に $\Psi_1(z_1,z_2)\defeq(z_1,\,z_2-\tilde h_0(z_1))$ を定めれば，逆写像 $(z_1,w_2)\mapsto(z_1,w_2+\tilde h_0(z_1))$ を明示的にもつ $C^k$ 微分同相であり，$(\Psi_1\circ f\circ\Phi_1^{-1})(y,v)=(y,0)$ が成り立つ．(1),(2) については最大階数（$\rank Df(a)=\min\{n,m\}$）が小行列式の非零性（開条件）で与えられるため $a$ の開近傍で定階数となり，$r=n$ のときは $\Phi_1$ を $\Psi$ 側へ，$r=m$ のときは $\tilde h$ がなく $\Psi_1=\id$ として結論を得る．
+$r=0$ なら $Df\equiv0$ より連結成分上で定数（$\Psi$ に平行移動をとればよい）なので $r\ge1$ とする．$\R^n,\R^m$ の座標の並べ替え（線形微分同相）を $\Phi,\Psi$ に吸収させることで，$Df(a)$ の左上 $r\times r$ 小行列式が非零であると仮定してよい．
+
+$x=(u,v)\in\R^r\times\R^{n-r}$，$f(u,v)=(g(u,v),h(u,v))\in\R^r\times\R^{m-r}$ と書くと，$D_u g(a)$ は可逆である．$\Phi_1(u,v)\defeq(g(u,v),v)$ は $D\Phi_1(a)=\begin{pmatrix}D_u g(a)&D_v g(a)\\0&I_{n-r}\end{pmatrix}$ が可逆であるため，逆関数定理（定理~\ref{thm:03-inverse}）により $\Phi_1(a)$ の開積近傍 $\tilde U_0=W_1\times W_2\subset\R^r\times\R^{n-r}$（$W_1,W_2$ は開球）と $a$ の開近傍 $U_0\defeq\Phi_1^{-1}(\tilde U_0)\subset U$ との間の $C^k$ 微分同相を与える．
+
+$\tilde f\defeq f\circ\Phi_1^{-1}\colon W_1\times W_2\to\R^m$ は $\tilde f(y,v)=(y,\tilde h(y,v))$ の形であり，$D\tilde f(y,v)=\begin{pmatrix}I_r&0\\D_y\tilde h&D_v\tilde h\end{pmatrix}$ の階数が $U_0$ 上の定階数性から常に $r$ であるため，すべての $(y,v)\in W_1\times W_2$ で $D_v\tilde h(y,v)=0$ となる．$W_2$ は凸ゆえ平均値不等式（定理~\ref{thm:03-mvi}）より $\tilde h(y,v)=\tilde h_0(y)$ は $v$ に依存しない $C^k$ 写像となる．ここで開集合 $V_0\defeq W_1\times\R^{m-r}$ 上に $\Psi_1(z_1,z_2)\defeq(z_1,\,z_2-\tilde h_0(z_1))$ を定めれば，逆写像 $(z_1,w_2)\mapsto(z_1,w_2+\tilde h_0(z_1))$ を明示的にもつ $C^k$ 微分同相であり，$(\Psi_1\circ f\circ\Phi_1^{-1})(y,v)=(y,0)$ が成り立つ．
+
+(1),(2) については最大階数（$\rank Df(a)=\min\{n,m\}$）が小行列式の非零性（開条件）で与えられるため $a$ の開近傍で定階数となり，$r=n$ のときは $\Phi_1$ を $\Psi$ 側へ，$r=m$ のときは $\tilde h$ がなく $\Psi_1=\id$ として結論を得る．
 \end{proof}
 
 \subsection{部分多様体と接空間}
@@ -119,6 +159,10 @@ M\cap W=\{x\in W\st g(x)=0\},\qquad\rank Dg(x)=n-d\quad(x\in W)
 \]
 を満たすものが存在することをいう．このとき $T_pM\defeq\ker Dg(p)$ を $p$ における\textbf{接空間}という．
 \end{definition}
+
+\begin{example}[単位球面 $S^{n-1}$]\label{ex:03-sphere-submanifold}
+$g(x)\defeq\norm x^2-1$ は $C^\infty$ 級で $\nabla g(x)=2x$ は $x\in S^{n-1}=g^{-1}(0)$ 上で常に非零（階数 $1$）である．したがって $S^{n-1}$ は $\R^n$ の $(n-1)$ 次元 $C^\infty$ 部分多様体であり，接空間は $T_p S^{n-1}=\ker Dg(p)=\{v\in\R^n\st p\cdot v=0\}=p^\perp$ となる．
+\end{example}
 
 \begin{proposition}[部分多様体の局所表示]\label{prop:03-submanifold}
 $M$ を $d$ 次元 $C^k$ 部分多様体，$p\in M$ とする．
@@ -151,14 +195,26 @@ $M\subset\R^n$ と $k\ge1$ について次の 4 条件は互いに同値であ�
 \begin{itemize}
 \item[(a)$\Rightarrow$(b)] は命題~\ref{prop:03-submanifold}(1)．
 \item[(b)$\Rightarrow$(c)] $f(u)\defeq(u,\phi(u))$ は単射な $C^k$ はめ込みであり，$f^{-1}$ は第 1 成分への射影の制限なので連続．
-\item[(c)$\Rightarrow$(d)] $u_0\defeq f^{-1}(p)$ において定理~\ref{thm:03-rank-theorem}(1) を $f$ に適用すると，$u_0$ の開近傍 $V_1\subset V$ と $p$ の開近傍 $W_1\subset W$ 上の $C^k$ 微分同相 $\Psi\colon W_1\to\tilde W_1$ で $(\Psi\circ f)(u)=(u,0)$（$u\in V_1$）となるものを得る．逆写像 $f^{-1}\colon M\cap W\to V$ の連続性より $f(V_1)$ は $M\cap W$ で相対開集合であるため，$M\cap W'\subset f(V_1)$ を満たす $p$ の開近傍 $W'\subset\R^n$ をとれる．さらに $W_0\defeq W'\cap W_1\cap\Psi^{-1}\bigl(\tilde W_1\cap(V_1\times\R^{n-d})\bigr)$ とおき $\Phi\defeq\Psi|_{W_0}\colon W_0\to\tilde W_0\defeq\Psi(W_0)$ とすれば，$\Phi(M\cap W_0)\subset(\R^d\times\{0\})\cap\tilde W_0$ かつ $\tilde W_0\subset V_1\times\R^{n-d}$ より任意の $(u,0)\in(\R^d\times\{0\})\cap\tilde W_0$ は $u\in V_1$ を満たして $\Phi^{-1}(u,0)=f(u)\in M\cap W_0$ となるため，$\Phi(M\cap W_0)=(\R^d\times\{0\})\cap\tilde W_0$ が成り立ち (d) を満たす．
-\item[(d)$\Rightarrow$(a)] $\Phi=(\Phi_1,\dots,\Phi_n)$ に対し $g\defeq(\Phi_{d+1},\dots,\Phi_n)\colon W\to\R^{n-d}$ をとればよい．正則値の定理は $Dg(x)$ の全射性が開条件（$n-d$ 次小行列式の連続性）であることから $g-c$ に定義~\ref{def:03-submanifold} が適用されて従う．
+\item[(c)$\Rightarrow$(d)] $u_0\defeq f^{-1}(p)$ において定理~\ref{thm:03-rank-theorem}(1) を $f$ に適用すると，$u_0$ の開近傍 $V_1\subset V$ と $p$ の開近傍 $W_1\subset W$ 上の $C^k$ 微分同相 $\Psi\colon W_1\to\tilde W_1$ で $(\Psi\circ f)(u)=(u,0)$（$u\in V_1$）となるものを得る．
+
+$V_1$ は開集合なので $B(u_0,\varepsilon)\subset V_1$ なる $\varepsilon>0$ をとる．逆写像 $f^{-1}\colon M\cap W\to V$ の $p$ における連続性（定義~\ref{def:03-continuity}）から，ある $\delta>0$ が存在して $x\in M\cap W$ かつ $\norm{x-p}<\delta$ ならば $\norm{f^{-1}(x)-u_0}<\varepsilon$（すなわち $x\in f(V_1)$）となる．よって $W'\defeq W\cap B(p,\delta)$ とおけば $p$ の開近傍であり $M\cap W'\subset f(V_1)$ を満たす．
+
+さらに $W_0\defeq W'\cap W_1\cap\Psi^{-1}\bigl(\tilde W_1\cap(V_1\times\R^{n-d})\bigr)$ とおき $\Phi\defeq\Psi|_{W_0}\colon W_0\to\tilde W_0\defeq\Psi(W_0)$ とすれば，$\Phi(M\cap W_0)\subset(\R^d\times\{0\})\cap\tilde W_0$ かつ $\tilde W_0\subset V_1\times\R^{n-d}$ より任意の $(u,0)\in(\R^d\times\{0\})\cap\tilde W_0$ は $u\in V_1$ を満たして $\Phi^{-1}(u,0)=f(u)\in M\cap W_0$ となるため，$\Phi(M\cap W_0)=(\R^d\times\{0\})\cap\tilde W_0$ が成り立ち (d) を満たす．
+\item[(d)$\Rightarrow$(a)] $\Phi=(\Phi_1,\dots,\Phi_n)$ に対し $g\defeq(\Phi_{d+1},\dots,\Phi_n)\colon W\to\R^{n-d}$ をとればよい．
+
+正則値の定理は $Dg(x)$ の全射性が開条件（$n-d$ 次小行列式の連続性）であることから $g-c$ に定義~\ref{def:03-submanifold} が適用されて従う．
 \end{itemize}
 \end{proof}
+
+\begin{remark}[逆写像の連続性の必要性：8 の字曲線]\label{rem:03-figure-eight}
+命題~\ref{prop:03-submanifold-equiv}(c) で逆写像 $f^{-1}$ の連続性は外せない．たとえば $f(t)\defeq(\sin t,\sin 2t)$（$t\in(-\pi,\pi)$）は単射な $C^\infty$ はめ込みだが，像は原点で自己接触する「8 の字曲線」を描き，$t\to\pm\pi$ のとき $f(t)\to(0,0)=f(0)$ となるため $f^{-1}$ は原点で連続でなく，像は $\R^2$ の部分多様体ではない．
+\end{remark}
 
 \subsection{Lagrange の未定乗数法}
 
 部分集合 $M\subset\R^n$ 上への制限 $f|_M$ が $a\in M$ で\textbf{極小}（\textbf{極大}）をとるとは，ある $r>0$ が存在してすべての $x\in M\cap B(a,r)$ について $f(x)\ge f(a)$（$f(x)\le f(a)$）が成り立つことをいう（これらを合わせて $f|_M$ の\textbf{極値}\index{きょくち@極値}という）．
+
+幾何学的には，$f|_M$ が $a\in M$ で極値をとるとき，$f$ の等位面は $M$ に接しており，$\nabla f(a)$ は接空間 $T_a M$ に直交する（したがって $T_a M^\perp$ の基底 $\nabla g_1(a),\dots,\nabla g_k(a)$ の一次結合で表される）．これを厳密に述べたものが次の定理である．
 
 \begin{theorem}[Lagrange の未定乗数法]\label{thm:03-lagrange}
 $U\subset\R^n$ を開集合，$f\colon U\to\R$, $g\colon U\to\R^k$（$k<n$）を $C^1$ 級，$M=g^{-1}(0)$ とする．$a\in M$ で $\rank Dg(a)=k$ であり，$f|_M$ が $a$ で極値をとるならば
@@ -178,6 +234,44 @@ $f(x)=x^{\mathsf T}Ax$（$A$ 対称）を $\R^n$ の\textbf{単位球面}\index{
 \begin{example}[正則性条件が外せない反例]\label{ex:03-lagrange-singular}
 定理~\ref{thm:03-lagrange} において $\rank Dg(a)=k$ の仮定は外せない．$g(x,y)\defeq y^2-x^3=0$（原点に尖点をもつ曲線 $M=g^{-1}(0)$）上で $f(x,y)\defeq x$ を考えると，$M$ 上では常に $x=y^{2/3}\ge0$ であるから $(0,0)$ は $f|_M$ の最小点である．しかし $\nabla f(0,0)=(1,0)\ne(0,0)$ である一方 $\nabla g(0,0)=(0,0)$ となるため，$\nabla f(0,0)=\lambda\nabla g(0,0)$ を満たす $\lambda\in\R$ は存在しない．
 \end{example}
+
+正則点における勾配の平行性と尖点における破綻の幾何学的対比を図~\ref{fig:03-lagrange} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0,2.55) {(左) 正則点 $a\in M$（$\nabla f \parallel \nabla g$）};
+    \draw[->,black!40] (-2.2,0) -- (2.3,0) node[right,font=\footnotesize] {$x$};
+    \draw[->,black!40] (0,-1.8) -- (0,2.1) node[above,font=\footnotesize] {$y$};
+    \foreach \r in {0.65,1.05,1.45,1.85}{
+      \draw[blue!45] (-0.8,0.8) circle (\r);
+    }
+    \node[font=\scriptsize,blue!70!black] at (-1.55,1.75) {$f=c$};
+    \draw[very thick,black] (-1.8,-1.3) .. controls (-0.4,-0.9) and (0.9,-0.2) .. (1.8,1.5) node[right,font=\footnotesize] {$M$};
+    \coordinate (A) at (0.34,-0.08);
+    \fill[black] (A) circle (2.2pt) node[below right,font=\footnotesize] {$a$};
+    \draw[dashed,black!60] (-0.3,-0.85) -- (1.05,0.75) node[right,font=\scriptsize] {$T_a M$};
+    \draw[->,very thick,red!75!black] (A) -- ++(-0.75,0.62) node[left,font=\scriptsize] {$\nabla f(a)$};
+    \draw[->,very thick,blue!75!black] (A) -- ++(0.95,-0.78) node[below,font=\scriptsize] {$\nabla g(a)$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \node[font=\small\bfseries] at (0.4,2.55) {(右) 尖点反例 $y^2-x^3=0$};
+    \draw[->,black!40] (-1.2,0) -- (2.6,0) node[right,font=\footnotesize] {$x$};
+    \draw[->,black!40] (0,-1.8) -- (0,2.1) node[above,font=\footnotesize] {$y$};
+    \foreach \xx in {0,0.6,1.2,1.8}{
+      \draw[dashed,blue!45] (\xx,-1.6) -- (\xx,1.7);
+    }
+    \node[font=\scriptsize,blue!70!black] at (1.5,1.85) {$f(x,y)=x$};
+    \draw[very thick,black,domain=-1.2:1.2,samples=60] plot ({1.3*\x*\x},{1.1*\x*\x*\x});
+    \node[font=\scriptsize] at (1.9,1.25) {$M$};
+    \fill[red!75!black] (0,0) circle (2.2pt) node[below left,font=\scriptsize] {$(0,0)$};
+    \draw[->,very thick,red!75!black] (0,0) -- (1.05,0) node[below,font=\scriptsize] {$\nabla f=(1,0)$};
+    \node[font=\scriptsize,red!75!black,align=left] at (0.85,-1.25) {$\nabla g(0,0)=(0,0)$\\（乗数 $\lambda$ なし）};
+  \end{scope}
+\end{tikzpicture}
+\caption{Lagrange の未定乗数法（定理~\ref{thm:03-lagrange}）と正則性条件の役割．(左) 正則点 $a\in M$ では $f$ の等高線が $M$ に接し，$\nabla f(a)$ と $\nabla g(a)$ が平行となる．(右) 例~\ref{ex:03-lagrange-singular} の尖点 $y^2-x^3=0$ では $(0,0)$ が最小点だが $\nabla g(0,0)=0$ となり乗数が存在しない．}\label{fig:03-lagrange}
+\end{figure}
 
 \begin{proposition}[Lagrange 未定乗数法の 2 階十分条件]\label{prop:03-lagrange-2nd}
 定理~\ref{thm:03-lagrange} の設定で $f,g$ が $C^2$ 級とし，$a\in M=g^{-1}(0)$ と $\lambda\in\R^k$ が $\rank Dg(a)=k$ かつ $\nabla_x L(a,\lambda)=0$（ここで $L(x,\lambda)\defeq f(x)-\lambda\cdot g(x)$）を満たすとする．$L$ の $x$ に関する Hesse 行列 $H_x L(a,\lambda)$ を接空間 $T_a M=\ker Dg(a)$ 上の二次形式とみなすとき：
@@ -213,8 +307,12 @@ H_{f^*}\bigl(\nabla f(x)\bigr)=H_f(x)^{-1},\qquad
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item $x\ne y$ に対し直線への制限 $g(t)\defeq f(x+t(y-x))$ を考えると，$(\nabla f(y)-\nabla f(x))\cdot(y-x)=g'(1)-g'(0)=\int_0^1(y-x)^{\mathsf T}H_f(x+t(y-x))(y-x)\,\dd t>0$（$H_f>0$）ゆえ $\nabla f$ は単射である．次に任意の $p\in\R^n$ を固定し $\varphi_p(x)\defeq f(x)-p\cdot x$ とおくと，超線形増大より $R>|f(0)|$ を十分大きくとれば $\norm x\ge R$ で $f(x)/\norm x\ge\norm p+1$ すなわち $\varphi_p(x)\ge\norm x\ge R>f(0)=\varphi_p(0)$ が成り立つ．コンパクト集合 $\bar B(0,R)$ 上の連続関数 $\varphi_p$ は最小値点 $x_0\in\bar B(0,R)$ をもち（命題~\ref{prop:03-compact-cont}），境界値より $x_0\in B(0,R)$ となるため命題~\ref{prop:03-critical} から $\nabla f(x_0)=p$（$\nabla f$ の全射性）．さらに $\nabla f$ は $C^1$ 級であり各点で $D(\nabla f)(x)=H_f(x)$ が正定値（とくに可逆）であるから，逆関数定理（定理~\ref{thm:03-inverse}）により逆写像 $(\nabla f)^{-1}$ も $C^1$ 級である．
-\item 命題~\ref{prop:03-convex}(2) より $f$ は凸関数であるから $\varphi_p$ も凸であり，臨界点 $x(p)\defeq(\nabla f)^{-1}(p)$ が $\R^n$ 全体での最小点（したがって $p\cdot x-f(x)$ の最大点）を与える（命題~\ref{prop:03-convex}(3)）．ゆえに $f^*(p)=p\cdot x(p)-f(x(p))$ および Fenchel--Young の不等式（等号 $\iff x=x(p)\iff p=\nabla f(x)$）が従う．$x(p)\in C^1(\R^n;\R^n)$ を用いて成分ごとに微分すると $\partial_{p_i}f^*(p)=x_i(p)+\sum_{j=1}^n\bigl(p_j-\partial_{x_j}f(x(p))\bigr)\partial_{p_i}x_j(p)=x_i(p)$，すなわち $\nabla f^*(p)=(\nabla f)^{-1}(p)$ である．したがって $f^*\in C^2(\R^n)$ であり，連鎖律から $H_{f^*}(p)=Dx(p)=D(\nabla f)^{-1}(p)=H_f(x(p))^{-1}>0$ を得る．最後に任意の $x\in\R^n$ に対し $p\mapsto x\cdot p-f^*(p)$ は凹（$H_{f^*}>0$）かつ臨界点が $\nabla f^*(p)=x\iff p=\nabla f(x)$ で与えられるため，$(f^*)^*(x)=x\cdot\nabla f(x)-f^*(\nabla f(x))=f(x)$ となる．
+\item \emph{単射性．} $x\ne y$ に対し直線への制限 $g(t)\defeq f(x+t(y-x))$ を考えると，$(\nabla f(y)-\nabla f(x))\cdot(y-x)=g'(1)-g'(0)=\int_0^1(y-x)^{\mathsf T}H_f(x+t(y-x))(y-x)\,\dd t>0$（$H_f>0$）ゆえ $\nabla f$ は単射である．
+
+\emph{全射性と正則性．} 任意の $p\in\R^n$ を固定し $\varphi_p(x)\defeq f(x)-p\cdot x$ とおくと，超線形増大より $R>|f(0)|$ を十分大きくとれば $\norm x\ge R$ で $f(x)/\norm x\ge\norm p+1$ すなわち $\varphi_p(x)\ge\norm x\ge R>f(0)=\varphi_p(0)$ が成り立つ．コンパクト集合 $\bar B(0,R)$ 上の連続関数 $\varphi_p$ は最小値点 $x_0\in\bar B(0,R)$ をもち（命題~\ref{prop:03-compact-cont}），境界値より $x_0\in B(0,R)$ となるため命題~\ref{prop:03-critical} から $\nabla f(x_0)=p$ を得る．さらに $\nabla f$ は $C^1$ 級であり各点で $D(\nabla f)(x)=H_f(x)$ が正定値（とくに可逆）であるから，逆関数定理（定理~\ref{thm:03-inverse}）により逆写像 $(\nabla f)^{-1}$ も $C^1$ 級である．
+\item \emph{有限値性と Fenchel--Young 不等式．} 命題~\ref{prop:03-convex}(2) より $f$ は凸関数であるから $\varphi_p$ も凸であり，臨界点 $x(p)\defeq(\nabla f)^{-1}(p)$ が $\R^n$ 全体での最小点（したがって $p\cdot x-f(x)$ の最大点）を与える（命題~\ref{prop:03-convex}(3)）．ゆえに $f^*(p)=p\cdot x(p)-f(x(p))$ および Fenchel--Young の不等式（等号 $\iff x=x(p)\iff p=\nabla f(x)$）が従う．
+
+\emph{導関数・Hesse 行列・対合性．} $x(p)\in C^1(\R^n;\R^n)$ を用いて成分ごとに微分すると $\partial_{p_i}f^*(p)=x_i(p)+\sum_{j=1}^n\bigl(p_j-\partial_{x_j}f(x(p))\bigr)\partial_{p_i}x_j(p)=x_i(p)$，すなわち $\nabla f^*(p)=(\nabla f)^{-1}(p)$ である．したがって $f^*\in C^2(\R^n)$ であり，連鎖律から $H_{f^*}(p)=Dx(p)=D(\nabla f)^{-1}(p)=H_f(x(p))^{-1}>0$ を得る．最後に任意の $x\in\R^n$ に対し $p\mapsto x\cdot p-f^*(p)$ は凹（$H_{f^*}>0$）かつ臨界点が $\nabla f^*(p)=x\iff p=\nabla f(x)$ で与えられるため，$(f^*)^*(x)=x\cdot\nabla f(x)-f^*(\nabla f(x))=f(x)$ となる．
 \end{enumerate}
 \end{proof}
 
@@ -228,7 +326,7 @@ H_{f^*}\bigl(\nabla f(x)\bigr)=H_f(x)^{-1},\qquad
 $f(x,y)=x^2+y^2$ を制約 $x^4+y^4=1$ の下で最大化・最小化せよ．
 \end{exercise}
 \begin{solution}
-$\nabla g=(4x^3,4y^3)\ne0$ on $M$．$(2x,2y)=\lambda(4x^3,4y^3)$ から $x=0$ または $y=0$ または $x^2=y^2$．$x=0$ で $f=1$，$x^2=y^2$ で $2x^4=1$, $f=\sqrt2$．$M$ はコンパクトなので最大値 $\sqrt2$，最小値 $1$．
+$M$ 上で $\nabla g=(4x^3,4y^3)\ne0$．$(2x,2y)=\lambda(4x^3,4y^3)$ から $x=0$ または $y=0$ または $x^2=y^2$．$x=0$ で $f=1$，$x^2=y^2$ で $2x^4=1$, $f=\sqrt2$．$M$ はコンパクトなので最大値 $\sqrt2$，最小値 $1$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s4-son}

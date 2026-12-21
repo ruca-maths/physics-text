@@ -1,5 +1,7 @@
 \section{複素数と複素平面}\label{sec:04-1}
 
+本節では複素関数論の舞台となる複素平面 $\C$ の代数・極形式・数列と級数の収束，開集合の連結性を整理したのち，無限遠点を加えた Riemann 球面 $\hat\C$ とその上の一次分数変換（Möbius 変換）の基本性質を確立する．
+
 \subsection{複素数の代数と極形式}
 
 $\C$ の構成（$\R^2$ に積 $(a,b)(c,d)=(ac-bd,ad+bc)$ を入れた体）と $|z|$，複素共役 $\bar z$ は \chref{ch:00} \S\ref{sec:00-5} による．$z=x+\ii y$（$x,y\in\R$）について $\Re z=x$, $\Im z=y$．
@@ -38,7 +40,9 @@ z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qq
 \begin{proof}
 \begin{enumerate}
 \item 加法定理（\chref{ch:01} 定理~\ref{thm:01-trig}）．
-\item $z_k^n=w$ は (1) から．$z_k$ は相異なる（偏角 $\frac{\theta+2\pi k}n$ は長さ $2\pi$ の半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属し，差が $2\pi\Z$ に属さない）．$z^n-w$ の根は高々 $n$ 個（\chref{ch:02} 補題~\ref{lem:02-roots}）．最後の和は $n\mid m$ のとき $\zeta^m=1$ より $n$，$n\nmid m$ のとき $\zeta^m\ne1$ より有限等比和 $\frac{1-\zeta^{mn}}{1-\zeta^m}=0$．
+\item $z_k^n=w$ は (1) から従う．偏角 $\frac{\theta+2\pi k}n$ は長さ $2\pi$ の半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属し差が $2\pi\Z$ に属さないため $z_k$ は相異なり，$z^n-w$ の根は高々 $n$ 個（\chref{ch:02} 補題~\ref{lem:02-roots}）であるからこれで尽くされる．
+
+最後の和は $n\mid m$ のとき $\zeta^m=1$ より $n$，$n\nmid m$ のとき $\zeta^m\ne1$ より有限等比和 $\frac{1-\zeta^{mn}}{1-\zeta^m}=0$ となる．
 \end{enumerate}
 \end{proof}
 
@@ -59,23 +63,28 @@ z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qq
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)(2)(3) 実部・虚部に分けて \chref{ch:01} の結果（定理~\ref{thm:01-completeness}）を適用する．(4) \chref{ch:01} 定理~\ref{thm:01-abs-rearr}, \ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．また比判定法・根判定法（\chref{ch:01} 定理~\ref{thm:01-ratio-root}）も絶対値 $|z_n|$ に対して適用でき（$\limsup|z_n|^{1/n}>1$ 等では $z_n\not\to0$ ゆえ発散），複素二重級数の和の順序交換（\chref{ch:01} 定理~\ref{thm:01-double-series}）も実部・虚部に分けて同様に成り立つ．
+(1)--(3) 実部・虚部に分けて \chref{ch:01} の結果（定理~\ref{thm:01-completeness}）を適用する．
+
+(4) \chref{ch:01} 定理~\ref{thm:01-abs-rearr}・\ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．また比判定法・根判定法（\chref{ch:01} 定理~\ref{thm:01-ratio-root}）も絶対値 $|z_n|$ に対して適用でき（$\limsup|z_n|^{1/n}>1$ 等では $z_n\not\to0$ ゆえ発散），複素二重級数の和の順序交換（\chref{ch:01} 定理~\ref{thm:01-double-series}）も実部・虚部に分けて同様に成り立つ．
 \end{proof}
 
 \begin{definition}[複素関数の極限と連続性]
 \index{いちようしゅうそく@一様収束}\index{こうぎいちようしゅうそく@広義一様収束}%
-$A\subset\C$ 上の $f\colon A\to\C$ について，極限 $\lim_{z\to a}f(z)$ と連続性は \chref{ch:03} 定義~\ref{def:03-continuity} と同じく定める．関数列 $f_n\colon A\to\C$ が $f$ に\textbf{一様収束}するとは $\sup_A|f_n-f|\to0$，\textbf{広義一様収束}するとは $A$ の各コンパクト部分集合上で一様収束することをいう．一様収束極限は連続であり，Weierstrass の M 判定法が成り立つ（\chref{ch:01} 定理~\ref{thm:01-unif-limit}, \ref{thm:01-M-test} と同じ証明）．
+$A\subset\C$ 上の $f\colon A\to\C$ について，極限 $\lim_{z\to a}f(z)$ と連続性は \chref{ch:03} 定義~\ref{def:03-continuity} と同じく定める．関数列 $f_n\colon A\to\C$ が $f$ に\textbf{一様収束}するとは $\sup_A|f_n-f|\to0$，\textbf{広義一様収束}するとは $A$ の各コンパクト部分集合上で一様収束することをいう．一様収束極限は連続であり，Weierstrass の M 判定法が成り立つ（\chref{ch:01} 定理~\ref{thm:01-unif-limit}・\ref{thm:01-M-test} と同じ証明）．
 \end{definition}
 
 \begin{proposition}[開集合の連結性]\label{prop:04-connected}
 開集合 $U\subset\C$ について，$U$ が連結 $\Leftrightarrow$ $U$ が弧状連結．さらにこのとき，$U$ の任意の 2 点は $U$ 内の折れ線（有限個の線分をつないだ曲線）で結べる．
 \end{proposition}
 \begin{proof}
-($\Leftarrow$) $U=V_1\sqcup V_2$（空でない開集合）とし $p\in V_1$, $q\in V_2$ を道 $\gamma$ で結ぶ．$t_0=\sup\{t\st\gamma([0,t])\subset V_1\}$ とすると，$\gamma(t_0)$ が $V_1$ に属しても $V_2$ に属しても開性と連続性に矛盾．
+($\Leftarrow$) $U=V_1\sqcup V_2$（空でない開集合）とし $p\in V_1$, $q\in V_2$ を道 $\gamma$ で結ぶ．$t_0=\sup\{t\st\gamma([0,t])\subset V_1\}$ とすると，$\gamma(t_0)$ が $V_1$ に属しても $V_2$ に属しても開性と連続性に矛盾する．
+
 ($\Rightarrow$) $p\in U$ と折れ線で結べる点の集合を $W$ とすると，$W$ と $U\setminus W$ はともに開（円板内の点は中心と線分で結べる）．$p\in W$ なので連結性から $W=U$．
 \end{proof}
 
 \subsection{Riemann 球面}
+
+実直線 $\R$ には $+\infty$ と $-\infty$ の二つの無限遠端があるが，複素平面 $\C$ では任意の方向に $|z|\to\infty$ となる点列を単一の無限遠点 $\infty$ へ集約すると幾何学的に見通しがよい．単位球面 $S^2\subset\R^3$ の北極 $N=(0,0,1)$ と球面上の点 $x=(x_1,x_2,x_3)\ne N$ を結ぶ直線が赤道面 $\{x_3=0\}\cong\C$ と交わる点を求めると $(1-t)N+tx$ の第 3 成分が $0$ すなわち $t=1/(1-x_3)$ となり，交点は $(x_1/(1-x_3),x_2/(1-x_3),0)$ となる．これが以下の立体射影の式である．
 
 \begin{definition}[Riemann 球面]
 \index{Riemannきゅうめん@Riemann 球面}%
@@ -97,6 +106,32 @@ $\hat\C$ の点列 $z_n\in\C$ について $z_n\to\infty$ $\Leftrightarrow$ $|z_
 $x=\sigma^{-1}(z)$ が $S^2$ 上にあり $\sigma(x)=z$ となることを直接確かめる．$\sigma(x)$ から $x$ を求めると，$|\sigma(x)|^2=\frac{1+x_3}{1-x_3}$ から $x_3$ が定まり，単射性を得る．弦の距離は展開して計算する．コンパクト性は $S^2$ が $\R^3$ の有界閉集合であること（\chref{ch:03} 定理~\ref{thm:03-heine-borel}）．
 \end{proof}
 
+立体射影 $\sigma$ の幾何学的対応を図~\ref{fig:04-stereographic} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \fill[black!6] (-3.2,-0.8) -- (2.4,-0.8) -- (3.5,0.8) -- (-2.1,0.8) -- cycle;
+  \draw[black!50] (-3.2,-0.8) -- (2.4,-0.8) -- (3.5,0.8) -- (-2.1,0.8) -- cycle;
+  \node[font=\small] at (2.8,0.5) {$\C$};
+  \draw[thick,black!80] (0,0) circle (1.5);
+  \draw[thick,blue!75!black] (-1.5,0) arc (180:360:1.5 and 0.45);
+  \draw[dashed,blue!75!black] (1.5,0) arc (0:180:1.5 and 0.45);
+  \node[font=\scriptsize,blue!75!black] at (-1.85,-0.35) {$|z|=1$};
+  \fill[black] (0,1.5) circle (2pt) node[above,font=\footnotesize] {$N=(0,0,1)\leftrightarrow\infty$};
+  \fill[black] (0,-1.5) circle (2pt) node[below,font=\footnotesize] {$S=(0,0,-1)\leftrightarrow 0$};
+  \fill[black!60] (0,0) circle (1.5pt) node[below left,font=\scriptsize] {$0$};
+  \coordinate (N) at (0,1.5);
+  \coordinate (P) at (1.05,0.68);
+  \coordinate (Z) at (1.92,0.0);
+  \draw[dashed,thick,red!75!black] (N) -- (P);
+  \draw[thick,red!75!black] (P) -- (Z);
+  \fill[red!75!black] (P) circle (2pt) node[above right,font=\footnotesize] {$P\in S^2$};
+  \fill[red!75!black] (Z) circle (2pt) node[below right,font=\footnotesize] {$z=\sigma(P)\in\C$};
+\end{tikzpicture}
+\caption{Riemann 球面 $S^2$ と複素平面 $\C$ の間の立体射影（命題~\ref{prop:04-stereographic}）．北極 $N$ が無限遠点 $\infty$ に対応し，赤道が単位円 $|z|=1$ に対応する．}\label{fig:04-stereographic}
+\end{figure}
+
 \subsection{一次分数変換}
 
 \begin{definition}[一次分数変換]
@@ -107,6 +142,8 @@ T(z)=\frac{az+b}{cz+d}
 \]
 を $\hat\C$ の写像として（$c\ne0$ のとき $T(-d/c)=\infty$, $T(\infty)=a/c$；$c=0$ のとき $T(\infty)=\infty$ と約束して）定め，\textbf{一次分数変換}（Möbius 変換）という．
 \end{definition}
+
+条件 $ad-bc\ne0$ は $T$ が定数写像に退化しないための必要十分条件である（$ad-bc=0$ かつ $(c,d)\ne(0,0)$ ならば分子と分母が比例し $T$ は定数になる）．
 
 可逆な複素数の乗法群を $\C^\times\defeq\C\setminus\{0\}$，行列式 $1$ の $2\times2$ 複素行列の全体を $\SL(2,\C)\defeq\{A\in\GL(2,\C)\st\det A=1\}$ と書く（$\GL(2,\C)$ は \chref{ch:02} 命題~\ref{prop:02-neumann}；一般の群・正規部分群・商群・同型 $\cong$ の定義は後の \chref{ch:07} \S\ref{sec:07-1} 参照）．
 
@@ -131,6 +168,10 @@ $T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ な�
 \]
 の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c=0$ のときは $T(z)=\frac adz+\frac bd$，$c\ne0$ のときは $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動 $z\mapsto z+b_0$（$b_0\in\C$）・回転拡大 $z\mapsto\lambda z$（$\lambda\in\C^\times$）・反転 $z\mapsto1/z$ の合成である．前二者が方程式の形を保つことは明らか．$w=1/z$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．
 \end{proof}
+
+\begin{example}[反転による直線から円への写像]
+反転 $w=1/z$ の下で直線 $\Re z=\frac12$（すなわち $z+\bar z=1$）の像を求める．$z=1/w$ を代入して $|w|^2$ を掛けると $w+\bar w=|w|^2$，すなわち $|w-1|^2=1$ となり，中心 $1$・半径 $1$ で原点（$\infty$ の像）を通る円に写る．
+\end{example}
 
 \begin{proposition}[3 点の像と複比]\label{prop:04-cross-ratio}
 相異なる $z_1,z_2,z_3\in\hat\C$ と相異なる $w_1,w_2,w_3\in\hat\C$ に対し，$T(z_j)=w_j$（$j=1,2,3$）を満たす一次分数変換 $T$ がただ一つ存在する．\textbf{複比}

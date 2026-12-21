@@ -11,6 +11,15 @@
 （$h$ は Planck 定数，$N!$ は同種粒子の区別不可能性による補正で，古典論の内部からは導かれない；$h$ については \chref{ch:57}, \chref{ch:64}，同種粒子については \chref{ch:61}, \chref{ch:62} 参照．）
 \end{definition}
 
+\begin{remark}[熱浴との接触による正準分布の物理的導出]\label{rem:50-heat-bath}
+正準集団の重み $e^{-\beta H_S}$ は，対象系 $S$ が巨大な熱浴 $R$ と弱くエネルギー交換し，合成系 $S+R$ が全エネルギー $E_{\mathrm{tot}}$ の微小正準集団に従う状況から直観的に導かれる．$S$ の状態がエネルギー $E_S=H_S(q,p)$ をとるとき，熱浴 $R$ がとりうる状態数は $\Omega_R(E_{\mathrm{tot}}-E_S)$ に比例する．$E_S\ll E_{\mathrm{tot}}$ として熱浴のエントロピー $S_R(E)=k\log\Omega_R(E)$ を 1 次展開すれば
+\[
+\Omega_R(E_{\mathrm{tot}}-E_S)=\exp\!\left(\frac{1}{k}S_R(E_{\mathrm{tot}}-E_S)\right)\approx\Omega_R(E_{\mathrm{tot}})\,e^{-\beta H_S},\qquad
+\beta\defeq\frac{1}{k}\frac{\partial S_R}{\partial E}(E_{\mathrm{tot}})=\frac{1}{kT}
+\]
+となり，Boltzmann 因子 $e^{-\beta H_S}$ が現れる．この発見的導出の厳密な数学的対応物が，独立粒子系に対する Gibbs の条件付け原理（\chref{ch:49} 系~\ref{cor:49-gibbs-conditioning}）および無限体積格子系における DLR 方程式と変分原理（\S\ref{sec:50-4}, \S\ref{sec:50-7}）である．
+\end{remark}
+
 \begin{proposition}[分配関数と熱力学量]\label{prop:50-thermo-quantities}
 正準集団のもとで
 \[
@@ -22,12 +31,41 @@
 $\partial_\beta Z=-\int He^{-\beta H}$, $\partial_\beta^2Z=\int H^2e^{-\beta H}$（優収束定理：$\beta$ の近傍で $H^ke^{-\beta H}\le C_\epsilon e^{-(\beta-\epsilon)H}$，$H$ は下に有界と仮定）．$\partial_\beta^2\log Z=\frac{Z''}{Z}-\bigl(\frac{Z'}Z\bigr)^2=\langle H^2\rangle-\langle H\rangle^2$．
 \end{proof}
 
-\begin{example}[理想気体]\label{ex:50-ideal-gas}
-$U_N=0$ のとき $Z_N(\beta)=\frac{V^N}{N!}\bigl(\frac{2\pi m}{\beta h^2}\bigr)^{3N/2}$，$\langle H_N\rangle=\frac32NkT$（$\beta=1/kT$），$\Xi=\exp\bigl(zV(\frac{2\pi m}{\beta h^2})^{3/2}\bigr)$ で $PV=\langle N\rangle kT$．
+\begin{example}[理想気体・Sackur--Tetrode の式と Gibbs のパラドックス]\label{ex:50-ideal-gas}
+$U_N=0$ の古典単原子理想気体では，運動量積分が Gauss 積分 $\int_{\R^3}e^{-\beta|p|^2/2m}\,\dd p=(2\pi m/\beta)^{3/2}$ により実行でき，熱的 de Broglie 波長 $\lambda\defeq h\sqrt{\beta/(2\pi m)}$ を用いると
+\[
+Z_N(\beta)=\frac{1}{N!}\left(\frac{V}{\lambda^3}\right)^N,\qquad
+\langle H_N\rangle=-\frac{\partial}{\partial\beta}\log Z_N=\frac32NkT\quad(\beta=1/kT)
+\]
+を得る．さらに大正準集団では $\log\Xi=zV\lambda^{-3}$ かつ $\langle N\rangle=z\partial_z\log\Xi=zV\lambda^{-3}$ となり，状態方程式 $PV=\langle N\rangle kT$ が従う．また $F=-kT\log Z_N$ に Stirling の近似 $\log N!=N\log N-N+O(\log N)$ を適用すると，エントロピー $S=-(\partial F/\partial T)_V$ は \textbf{Sackur--Tetrode の公式}
+\[
+S=Nk\left[\log\!\left(\frac{V}{N\lambda^3}\right)+\frac52\right]+O(\log N)
+\]
+を与える．ここで $1/N!$ の因子がなければ $\log(V/\lambda^3)$ が残り，同じ気体を仕切りで 2 等分・再混合した際にエントロピーが $2N\log 2$ だけ変化してしまう（\textbf{Gibbs のパラドックス}）．$N!$ による除算があって初めて比 $V/N$ が現れ，エントロピーの広延性（\chref{ch:46}）が保たれる．
 \end{example}
+
+\begin{proposition}[古典等分配則]\label{prop:50-equipartition}
+\index{とうぶんぱいそく@等分配則}%
+正準集団において，Hamilton 関数 $H_N(q,p)$ が座標または運動量成分 $x_i$ について $C^1$ 級であり，境界で $x_i e^{-\beta H_N}\to 0$（かつ積分収束）を満たすとき，
+\[
+\left\langle x_i\frac{\partial H_N}{\partial x_i}\right\rangle=kT
+\]
+が成り立つ．特に $H_N$ に含まれる 2 次形式の独立自由度（並進運動量や調和振動子の座標・運動量など）は，熱平衡でそれぞれ $\frac12 kT$ の平均エネルギーをもつ．
+\end{proposition}
 \begin{proof}
-Gauss 積分 $\int_{\R^3}e^{-\beta|p|^2/2m}\dd p=(2\pi m/\beta)^{3/2}$．$\langle H\rangle=-\partial_\beta\log Z=\frac{3N}{2\beta}$．$\log\Xi=zV\lambda^{-3}$（$\lambda\defeq h\sqrt{\beta/2\pi m}$），$\langle N\rangle=z\partial_z\log\Xi=zV\lambda^{-3}=\log\Xi=\beta PV$．
+部分積分により $\int x_i(\partial_{x_i}H_N)e^{-\beta H_N}\,\dd x_i=-\beta^{-1}\int x_i\partial_{x_i}(e^{-\beta H_N})\,\dd x_i=\beta^{-1}\int e^{-\beta H_N}\,\dd x_i$ となり，両辺を $Z_N(\beta)$ で割れば得る．
 \end{proof}
+
+\begin{example}[2 準位常磁性体と Schottky 比熱]\label{ex:50-two-level}
+互いに相互作用しない $N$ 個の 2 準位系（各サイトがエネルギー $\pm\varepsilon$ の 2 状態をとるスピン模型）の分配関数は $Z_N(\beta)=(e^{\beta\varepsilon}+e^{-\beta\varepsilon})^N=(2\cosh\beta\varepsilon)^N$ である．命題~\ref{prop:50-thermo-quantities} から平均エネルギーと比熱は
+\[
+\langle H_N\rangle=-N\varepsilon\tanh(\beta\varepsilon),\qquad
+C_V=Nk(\beta\varepsilon)^2\operatorname{sech}^2(\beta\varepsilon)
+\]
+となる．低温（$\beta\varepsilon\gg 1$）ではエネルギーギャップ $2\varepsilon$ により $C_V\sim 4Nk(\beta\varepsilon)^2e^{-2\beta\varepsilon}\to 0$ と指数的に抑制され（古典等分配則の破れ），高温（$\beta\varepsilon\ll 1$）では状態数有限性のため $C_V\sim Nk(\beta\varepsilon)^2\to 0$ となり，中間の $kT\approx 0.83\varepsilon$ に特徴的な極大（\textbf{Schottky 異常}）を示す．
+\end{example}
+
+上の例がいずれも解析的な分配関数を与えたように，有限体積・有限粒子数 $N$ の系では $Z_N(\beta)$ は正の指数関数の和・積分であるため，$\beta>0$ で常に実解析的であり，相転移に対応する自由エネルギーの非解析性（特異点）は決して生じない．相転移と自発的対称性の破れを数学的に厳密に捉えるには，熱力学的極限 $V,N\to\infty$ をとった無限体積系の枠組みが不可欠である．以下では，まず連続気体における熱力学的極限の条件を確認したうえで，より構造が見通しやすい無限格子系と DLR 平衡理論（\S\ref{sec:50-2} 以降）へ進む．
 
 \begin{definition}[Ruelle の安定性条件と連続気体から格子系への移行]\label{def:50-ruelle-stability}
 \index{Ruelleのあんていせいじょうけん@Ruelle の安定性条件}%

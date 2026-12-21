@@ -1,6 +1,8 @@
 \section{コンパクト作用素と Fredholm の択一定理}\label{sec:09-6}
 
-\begin{definition}
+無限次元空間の有界作用素は一般に固有値を一つももたないことがあるが，有限次元作用素で一様近似できる「コンパクト作用素」に対しては，有限次元の対角化定理や「単射 $\Leftrightarrow$ 全射」という性質が美しい形で蘇る．本節ではコンパクト作用素のスペクトル定理と Fredholm の択一定理を証明する．
+
+\begin{definition}[コンパクト作用素と有限階作用素]
 \index{こんぱくと@コンパクト}\index{ゆうげんかい@有限階}%
 $T\in\Bop(X,Y)$ が\textbf{コンパクト}であるとは，単位球の像の閉包がコンパクトであることをいう（同値に，有界列の像が収束部分列をもつ：\chref{ch:05} 定理~\ref{thm:05-metric-compact}）．その全体を $\Kop(X,Y)$ と書く．像が有限次元の有界作用素を\textbf{有限階}という．
 \end{definition}
@@ -15,7 +17,11 @@ $T\in\Bop(X,Y)$ が\textbf{コンパクト}であるとは，単位球の像の�
 \begin{lemma}\label{lem:09-numerical-radius}$\Hil\ne\{0\}$ とする．$T\in\Bop(\Hil)$ が自己共役（$T=T^*$）ならば $\norm T=\sup_{\norm x=1}|\ip x{Tx}|$．
 \end{lemma}
 \begin{proof}
-右辺を $m$ とする．$\norm x=\norm y=1$ について，$\ip{x\pm y}{T(x\pm y)}$ の差をとると $4\Re\ip y{Tx}\le m(\norm{x+y}^2+\norm{x-y}^2)=4m$．$Tx\ne0$ のとき $y=Tx/\norm{Tx}$ とおけば $\norm{Tx}\le m$（$Tx=0$ なら明らか）．
+右辺を $m$ とする．$T=T^*$ より $\ip x{Ty}=\overline{\ip y{Tx}}$ なので，$\norm x=\norm y=1$ について $\ip{x\pm y}{T(x\pm y)}$ の差をとると
+\[
+4\Re\ip y{Tx}=\ip{x+y}{T(x+y)}-\ip{x-y}{T(x-y)}\le m(\norm{x+y}^2+\norm{x-y}^2)=4m
+\]
+となる．$Tx\ne0$ のとき $y=Tx/\norm{Tx}$ とおけば $\norm{Tx}\le m$（$Tx=0$ なら明らか）．
 \end{proof}
 
 \begin{theorem}[コンパクト自己共役作用素のスペクトル定理]\label{thm:09-compact-spectral}$T\in\Kop(\Hil)$ が自己共役ならば，$0$ でない実数の列 $\lambda_n\to0$（有限列・空列でもよい）と正規直交系 $\{e_n\}$ が存在して
@@ -25,26 +31,40 @@ Tx=\sum_n\lambda_n\ip{e_n}xe_n\qquad(x\in\Hil)
 となる．$\Hil=\ker T\oplus\overline{\spn\{e_n\}}$ であり，$0$ でない各固有値の固有空間は有限次元である．
 \end{theorem}
 \begin{proof}
-$T\ne0$ とする．補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm T$ と単位ベクトル列 $x_k$ で $\ip{x_k}{Tx_k}\to\lambda$ となるものがある．
-$\norm{Tx_k-\lambda x_k}^2=\norm{Tx_k}^2-2\lambda\ip{x_k}{Tx_k}+\lambda^2\le2\lambda^2-2\lambda\ip{x_k}{Tx_k}\to0$．コンパクト性により $Tx_{k_j}\to y$，すると $x_{k_j}\to y/\lambda=:e_1$, $\norm{e_1}=1$, $Te_1=\lambda e_1$．
-$\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役なので繰り返す．ある段階で $\{e_1,\dots,e_n\}^\perp$ への制限が $0$ になれば手続きは終わる（$T=0$ なら空列）．こうして $|\lambda_1|\ge|\lambda_2|\ge\cdots>0$ と $e_n$ を得る．無限個なら $\lambda_n\to0$（そうでなければ $Te_n=\lambda_ne_n$ が収束部分列をもたない：$\norm{\lambda_ne_n-\lambda_me_m}^2=\lambda_n^2+\lambda_m^2$）．$M=\overline{\spn\{e_n\}}$ について $T|_{M^\perp}$ のノルムは各段階の $|\lambda_n|$ 以下なので $0$，すなわち $M^\perp\subset\ker T$．逆に $x\in\ker T$ ならば $\ip{e_n}x=\lambda_n^{-1}\ip{Te_n}x=\lambda_n^{-1}\ip{e_n}{Tx}=0$ なので $x\in M^\perp$．よって $\ker T=M^\perp$ で $\Hil=\ker T\oplus M$，展開式は $x$ の $M$ 成分の展開から従う．$Tx=\mu x$（$\mu\ne0$）ならば $x\in(\ker T)^\perp=M$ で，展開を比べると $\lambda_n\ne\mu$ となる $n$ について $\ip{e_n}x=0$．$\lambda_n\to0$ なので $\lambda_n=\mu$ となる $n$ は有限個であり，固有空間は有限次元である．
+\emph{固有値の存在.} $T\ne0$ とする．補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm T$ と単位ベクトル列 $x_k$ で $\ip{x_k}{Tx_k}\to\lambda$ となるものがある．このとき
+\[
+\norm{Tx_k-\lambda x_k}^2=\norm{Tx_k}^2-2\lambda\ip{x_k}{Tx_k}+\lambda^2\le2\lambda^2-2\lambda\ip{x_k}{Tx_k}\to0.
+\]
+コンパクト性により部分列で $Tx_{k_j}\to y$ とできるから，$x_{k_j}=\lambda^{-1}\bigl(Tx_{k_j}-(Tx_{k_j}-\lambda x_{k_j})\bigr)\to y/\lambda\eqdef e_1$ となり，$\norm{e_1}=1$, $Te_1=\lambda e_1$ を得る．
+
+\emph{帰納的構成と $\lambda_n\to 0$.} $\{e_1\}^\perp$ は $T$ 不変で，$T$ の制限はコンパクト自己共役なのでこの手続きを繰り返す．ある段階で $\{e_1,\dots,e_n\}^\perp$ への制限が $0$ になれば手続きは終わる（$T=0$ なら空列）．こうして $|\lambda_1|\ge|\lambda_2|\ge\cdots>0$ と正規直交系 $\{e_n\}$ を得る．無限個なら $\lambda_n\to0$ である（そうでなければ $\norm{Te_n-Te_m}^2=\lambda_n^2+\lambda_m^2$ より $Te_n$ が収束部分列をもたない）．
+
+\emph{直交分解・展開と有限重複度.} $M=\overline{\spn\{e_n\}}$ について $T|_{M^\perp}$ のノルムは各段階の $|\lambda_n|$ 以下なので $0$，すなわち $M^\perp\subset\ker T$．逆に $x\in\ker T$ ならば $\ip{e_n}x=\lambda_n^{-1}\ip{Te_n}x=\lambda_n^{-1}\ip{e_n}{Tx}=0$ なので $x\in M^\perp$．よって $\ker T=M^\perp$ で $\Hil=\ker T\oplus M$，展開式は $x$ の $M$ 成分の展開から従う．$Tx=\mu x$（$\mu\ne0$）ならば $x\in(\ker T)^\perp=M$ で，展開を比べると $\lambda_n\ne\mu$ となる $n$ について $\ip{e_n}x=0$．$\lambda_n\to0$ なので $\lambda_n=\mu$ となる $n$ は有限個であり，固有空間は有限次元である．
 \end{proof}
 
-\begin{theorem}[Fredholm の択一定理]\label{thm:09-fredholm}$K\in\Kop(\Hil)$, $A=I-K$ とすると：
-(1) $\ker A$ は有限次元，$\im A$ は閉で $\im A=(\ker A^*)^\perp$；
-(2) $A$ が単射 $\Leftrightarrow$ $A$ が全射；
-(3) $\dim\ker A=\dim\ker A^*$．
+\begin{remark}[自己共役性の必要性]
+コンパクト作用素であっても自己共役でなければ固有値を一つももたないことがある．例えば $\ell^2$ 上の重み付き右シフト $K(x_1,x_2,\dots)\defeq(0,x_1,x_2/2,x_3/3,\dots)$ は有限階作用素でノルム近似できるためコンパクトだが，任意の $\lambda\in\C$ に対し $Kx=\lambda x$ は $x=0$ のみしか解をもたない．
+\end{remark}
+
+\begin{theorem}[Fredholm の択一定理]\label{thm:09-fredholm}$K\in\Kop(\Hil)$, $A=I-K$ とすると次が成り立つ：
+\begin{enumerate}
+\item $\ker A$ は有限次元，$\im A$ は閉で $\im A=(\ker A^*)^\perp$；
+\item $A$ が単射 $\Leftrightarrow$ $A$ が全射；
+\item $\dim\ker A=\dim\ker A^*$．
+\end{enumerate}
 したがって，方程式 $x-Kx=y$ は，斉次方程式 $x-Kx=0$ が自明な解しかもたなければ任意の $y$ について一意に解ける．
 \end{theorem}
 \begin{proof}
 (1) $\ker A$ の単位球上で $K=I$ なので単位球がコンパクト，定理~\ref{thm:09-unit-ball} により有限次元．値域：$Ax_n\to y$ とし，$x_n\perp\ker A$ としてよい．$\norm{x_n}\to\infty$（の部分列）なら $z_n=x_n/\norm{x_n}$ について $Az_n\to0$，$Kz_{n_j}\to w$ から $z_{n_j}\to w$, $Aw=0$, $w\perp\ker A$, $\norm w=1$ となり矛盾．よって $x_n$ は有界で，$Kx_{n_j}\to v$ から $x_{n_j}\to y+v=:x$, $Ax=y$．閉値域と系~\ref{cor:09-adjoint} から $\im A=(\ker A^*)^\perp$．
+
 (2) 単射で $\Hil_1=\im A\ne\Hil$ とする．$A^k=I-K_k$（$K_k$ コンパクト）なので $\Hil_k=A^k\Hil$ は閉で，単射性から $\Hil_{k+1}\subsetneq\Hil_k$．単位ベクトル $x_k\in\Hil_k\ominus\Hil_{k+1}$ をとると，$k<l$ で $Kx_k-Kx_l=x_k-(Ax_k+x_l-Ax_l)$，括弧内は $\Hil_{k+1}$ に属するので $\norm{Kx_k-Kx_l}\ge1$ となりコンパクト性に反する．逆に全射なら $\ker A^*=(\im A)^\perp=0$ で，$A^*=I-K^*$ に前半を適用して $A^*$ は全射，$\ker A=(\im A^*)^\perp=0$．
+
 (3) $n=\dim\ker A<m=\dim\ker A^*$ と仮定し，単射線形写像 $V\colon\ker A\to\ker A^*$ をとり $K'=K+VP$（$P$ は $\ker A$ への射影，$VP$ は有限階）とする．$(I-K')x=0$ ならば $Ax=VPx\in\im A\cap\ker A^*=0$ なので $Px=0$, $x\in\ker A$, $x=0$．よって $I-K'$ は単射，(2) により全射．しかし $y\in\ker A^*\ominus\im V$, $y\ne0$ をとると $\ip y{(I-K')x}=\ip{A^*y}x-\ip y{VPx}=0$ がすべての $x$ で成り立ち矛盾．よって $n\ge m$．$K^*$ について同じ議論で $m\ge n$．
 \end{proof}
 
 \begin{definition}[Fredholm 作用素]
 \index{Fredholmさようそ@Fredholm 作用素}\index{しすう@指数}%
-$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\coker T=\Hil_2/\im T$ が有限次元であることをいい（このとき $\im T$ は閉である．$\im T$ の有限次元の代数的補空間 $F$ をとり $(\ker T)^\perp\oplus F\to\Hil_2$, $(x,f)\mapsto Tx+f$ に逆写像定理を適用すればよい），$\operatorname{ind}T=\dim\ker T-\dim\coker T$ を\textbf{指数}という．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は後の \chref{ch:71} \S\ref{sec:71-1} で証明し，Atiyah--Singer の指数定理（\chref{ch:71} \S\ref{sec:71-3}）の出発点とする．
+$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\coker T=\Hil_2/\im T$ が有限次元であることをいい，$\operatorname{ind}T=\dim\ker T-\dim\coker T$ を\textbf{指数}という（このとき $\im T$ は自動的に閉である：$\im T$ の有限次元の代数的補空間 $F$ をとり $(\ker T)^\perp\oplus F\to\Hil_2$, $(x,f)\mapsto Tx+f$ に逆写像定理を適用すればよい）．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は後の \chref{ch:71} \S\ref{sec:71-1} で証明し，Atiyah--Singer の指数定理（\chref{ch:71} \S\ref{sec:71-3}）の出発点とする．
 \end{definition}
 
 \begin{theorem}[Riesz--Schauder]\label{thm:09-riesz-schauder}

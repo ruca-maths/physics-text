@@ -11,6 +11,32 @@ I(E)=\frac{1}{2\pi}\oint_{\gamma_E}p\,\dd q=\frac{A(E)}{2\pi}
 $I$ は定理~\ref{thm:37-liouville-arnold}(3) の証明の $\lambda=p\,\dd q$（$\omega=\dd q\wedge\dd p=-\dd(p\,\dd q)$）による値で，Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}）から面積に等しい（向きは $X_H$ の向き：$D_E$ の内部で $H<E$ なので $\nabla H=(\partial_q H,\partial_p H)$ は $\gamma_E$ 上で $D_E$ の外向きを向き，$X_H=(\partial_p H,-\partial_q H)$ は $\nabla H$ を時計回りに $90^\circ$ 回転させたものなので，$\gamma_E$ 上で時計回り）．$\dd I=\frac{1}{2\pi}v\,\dd H$（$v=T$ は周期，同証明の公式）から $T=2\pi\,\dd I/\dd E$ であり，$\dot\theta=h'(I)=1/(\dd I/\dd E)=2\pi/T$ である．
 \end{proof}
 
+1 自由度系（単振り子）の相空間における作用変数 $I(E)$ の面積表示とセパラトリクスを図~\ref{fig:37-pendulum-action} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \draw[->,gray!70] (-3.7,0) -- (3.85,0) node[right] {\small $q$};
+  \draw[->,gray!70] (0,-2.05) -- (0,2.15) node[above] {\small $p$};
+  % Filled closed orbit inside separatrix (area = 2*pi*I(E))
+  \fill[blue!14] (0,0) ellipse (1.65 and 0.92);
+  \draw[thick,blue!75!black] (0,0) ellipse (1.65 and 0.92);
+  \draw[thick,blue!50!black] (0,0) ellipse (0.85 and 0.48);
+  \node[blue!75!black] at (0,-0.02) {\scriptsize 面積 $=2\pi I(E)$};
+  % Separatrix p = +- 1.55 * cos(q/2) on [-pi, pi]
+  \draw[very thick,red!75!black,smooth] plot[domain=-3.1416:3.1416,samples=60] (\x, {1.55*cos(deg(\x/2))});
+  \draw[very thick,red!75!black,smooth] plot[domain=-3.1416:3.1416,samples=60] (\x, {-1.55*cos(deg(\x/2))});
+  % Rotational orbits outside separatrix
+  \draw[thick,green!55!black,smooth] plot[domain=-3.4:3.4,samples=60] (\x, {1.55+0.35*cos(deg(\x))});
+  \draw[thick,green!55!black,smooth] plot[domain=-3.4:3.4,samples=60] (\x, {-1.55-0.35*cos(deg(\x))});
+  \fill[red!75!black] (-3.1416,0) circle (2.2pt) node[below] {\scriptsize $-\pi$};
+  \fill[red!75!black] (3.1416,0) circle (2.2pt) node[below] {\scriptsize $\pi$};
+  \node[above right,red!75!black] at (1.5,1.05) {\scriptsize セパラトリクス};
+  \node[right,green!55!black] at (2.2,1.92) {\scriptsize 回転軌道};
+\end{tikzpicture}
+\caption{$1$ 自由度系（単振り子）の相空間と作用変数（命題~\ref{prop:37-one-dof}）：閉軌道 $\gamma_E$ が囲む面積が $2\pi I(E)=\oint_{\gamma_E} p\,\dd q$ を与え，セパラトリクス（赤太線）が振動領域と回転領域を隔てる．}\label{fig:37-pendulum-action}
+\end{figure}
+
 \begin{example}\label{ex:37-action-examples}
 \begin{enumerate}
 \item \emph{調和振動子} $H=\frac{p^2}{2m}+\frac12 m\nu^2 q^2$（$m,\nu>0$, $E>0$）：$\gamma_E$ は半軸 $\sqrt{2mE}$, $\sqrt{2E/(m\nu^2)}$ の楕円で $A=2\pi E/\nu$，$I=E/\nu$，$h(I)=\nu I$．周期はエネルギーによらない．
@@ -21,6 +47,10 @@ $I$ は定理~\ref{thm:37-liouville-arnold}(3) の証明の $\lambda=p\,\dd q$�
 \begin{proof}
 (1) 楕円の面積 $\pi ab=\pi\sqrt{2mE}\sqrt{2E/(m\nu^2)}=2\pi E/\nu$．(2) 周期 $T(E)=2\int_{-q_0}^{q_0}\dd q/\sqrt{2(E+\cos q)}$ で，$E\uparrow 1$ のとき $q_0\to\pi$，$q=\pm\pi$ 付近で $E+\cos q\approx-(1-E)+\frac12(q\mp\pi)^2$（$|q|\le q_0$ では $|q\mp\pi|$ はおよそ $\sqrt{2(1-E)}$ 以上）となり，積分は $\log\frac{1}{1-E}$ の程度で発散する．(3) $I_r=\frac{1}{2\pi}\oint p_r\,\dd r$ を $p_r=\sqrt{2\mu(E+k/r)-I_1^2/r^2}$ について計算すると $I_r=-I_1+k\sqrt{\mu/(-2E)}$（留数計算，\RLabel{引用}\cite{C04}）．これを $E$ について解く．
 \end{proof}
+
+\begin{remark}[Kepler 問題の縮退と軌道の閉鎖性]\label{rem:37-kepler-degeneracy}
+例~\ref{ex:37-action-examples} の Kepler 問題で Hamiltonian が作用変数の和 $I_r+I_\varphi$ のみに依存する（\textbf{縮退}している）ことは，動径振動数と方位角振動数が恒等的に一致すること（$\nu_r=\partial H/\partial I_r=\partial H/\partial I_\varphi=\nu_\varphi$）を意味し，これが楕円軌道が歳差せず完全に閉じる幾何学的理由である．逆に，一般相対論的補正や他惑星の摂動で縮退が解けると $\nu_r\neq\nu_\varphi$ となり，近日点移動が生じる．
+\end{remark}
 
 \begin{definition}[非退化性]\label{def:37-nondegenerate}
 \index{ひたいかせい@非退化性}%

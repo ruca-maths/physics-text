@@ -91,6 +91,37 @@ F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu=\frac{q}{4\pi d_{\mathrm{ret}}^
 $(u^\flat\wedge r^\flat)_{\mu\nu}=u_\mu r_\nu-u_\nu r_\mu$ と $r^\mu=Rn^\mu$, $d_{\mathrm{ret}}=R(-\eta(n,u))$ を代入すれば $F=F_{\mathrm{vel}}+F_{\mathrm{rad}}$ を得る．$\eta(w,n)=0$ より $w^0=\mathbf n\cdot\mathbf w$ であり，$n_0=-1$, $n_i=n^i$ から $(w^\flat\wedge n^\flat)_{i0}=-w_i+(\mathbf n\cdot\mathbf w)n_i=\bigl(\mathbf n\times(\mathbf n\times\mathbf w)\bigr)_i$，$(w^\flat\wedge n^\flat)_{ij}=w_in_j-w_jn_i=-\epsilon_{ijk}(\mathbf n\times\mathbf w)_k$．よって \chref{ch:40} 命題~\ref{prop:40-F-components} より $\mathbf E_{\mathrm{rad}}$ と $\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}$ を得る．特に $\mathbf E_{\mathrm{rad}}\perp\mathbf n$ より $\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}=|\mathbf E_{\mathrm{rad}}|^2\mathbf n$．$F_{\mathrm{vel}}=O(R^{-2})$, $F_{\mathrm{rad}}=O(R^{-1})$ なので，Poynting ベクトル（\chref{ch:40} \S\ref{sec:40-8} 定理~\ref{thm:40-energy-momentum}）は $\mathbf E\times\mathbf B=\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}+O(R^{-3})$ となり，速度場および交差項の積分は $R\to\infty$ で $0$ に収束する．瞬間静止系 $u=(1,\mathbf 0)$, $\dot u=(0,\dot{\mathbf v})$ では $-\eta(n,u)=1$, $\mathbf w=\dot{\mathbf v}$ で $|\mathbf E_{\mathrm{rad}}|^2=\frac{q^2}{16\pi^2 R^2}|\mathbf n\times(\mathbf n\times\dot{\mathbf v})|^2=\frac{q^2|\dot{\mathbf v}|^2\sin^2\theta}{16\pi^2 R^2}$（$\theta$ は $\mathbf n$ と $\dot{\mathbf v}$ のなす角）だから，球面上で積分すると $\int_0^{2\pi}\dd\varphi\int_0^\pi\sin^3\theta\,\dd\theta=\frac{8\pi}{3}$ より $P=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}$ を得る．
 \end{proof}
 
+\begin{remark}[なぜ加速電荷だけがエネルギーを放射するか]\label{rem:40-why-accel-radiates}
+Liénard--Wiechert 場の速度場 $F_{\mathrm{vel}}=O(R^{-2})$ は粒子に束縛された場であり，Poynting 流束が $O(R^{-4})$ のため半径 $R$ の球面上の積分は $4\pi R^2\cdot O(R^{-4})=O(R^{-2})\to 0$ となって無限遠へエネルギーを運ばない（等速運動する電荷は Lorentz ブーストで静止系に移れば静的な Coulomb 場しかもたないため放射しえない）．これに対し，加速度 $\dot u\neq 0$ に比例する放射場 $F_{\mathrm{rad}}=O(R^{-1})$ は Poynting 流束が $O(R^{-2})$ となり球面積 $4\pi R^2$ と相殺して有限のエネルギーを無限遠へ運び去る．
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(-3.3,0)}]
+    \draw[->] (-0.4,-1.7) -- (-0.4,2.1) node[above] {$x^0$};
+    \draw[->] (-2.3,-1.4) -- (2.1,-1.4) node[right] {$\mathbf x$};
+    \draw[blue!75!black,very thick] (-1.2,-1.3) .. controls (-0.6,-0.2) and (-1.2,0.9) .. (-0.7,1.9) node[above] {$z(\tau)$};
+    \fill (1.15,1.5) circle (2.2pt) node[right] {$x$};
+    \draw[red!75!black,thick] (1.15,1.5) -- (-1.55,-1.2);
+    \draw[red!75!black,thick] (1.15,1.5) -- (2.1,0.55);
+    \draw[red!75!black,dashed] (-1.55,-1.2) arc (180:360:1.85 and 0.26);
+    \fill[blue!75!black] (-0.9,-0.55) circle (2.2pt) node[left] {$z(\tau_r)$};
+    \draw[->,thick] (-0.9,-0.55) -- (1.1,1.45) node[midway,above left] {\scriptsize$r^\mu$};
+    \node[below] at (0,-1.95) {(a) 過去光円錐との交点 $\tau_r(x)$};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0.15)}]
+    \draw[->,very thick,red!75!black] (0,-1.05) -- (0,1.25) node[above] {$\dot{\mathbf v}$};
+    \draw[blue!75!black,thick,fill=blue!10,domain=0:180,samples=60] plot ({1.55*(sin(\x))^3},{1.55*(sin(\x))^2*cos(\x)});
+    \draw[blue!75!black,thick,fill=blue!10,domain=0:180,samples=60] plot ({-1.55*(sin(\x))^3},{1.55*(sin(\x))^2*cos(\x)});
+    \draw[->] (0,0) -- (1.4,0.6) node[right] {$\mathbf n$};
+    \draw (0,0.45) arc (90:24:0.45) node[midway,above right] {\scriptsize$\theta$};
+    \node[below] at (0,-2.1) {(b) Larmor 放射分布 $\dd P/\dd\Omega\propto\sin^2\theta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Liénard--Wiechert 場の遅延時刻 $\tau_r(x)$ の決定（左）と Larmor の公式による $\sin^2\theta$ 放射パターン（右）．}\label{fig:40-lienard-larmor}
+\end{figure}
+
 \begin{remark}[相対論的放射と Liénard の公式]
 瞬間静止系では $\eta(\dot u,\dot u)=|\dot{\mathbf v}|^2$ なので，単位固有時あたりの放射エネルギーは Lorentz 不変な形 $P=\frac{q^2}{6\pi}\eta(\dot u,\dot u)$（\textbf{Liénard の公式}；\RLabel{引用}\cite{B15}, \cite{B16}）に一般化される．この係数 $\frac{q^2}{6\pi}$ が \S\ref{sec:40-9} の放射反作用の項に現れる．
 \end{remark}

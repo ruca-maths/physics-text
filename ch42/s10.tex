@@ -34,6 +34,14 @@ m(r)\defeq\int_0^r 4\pi\tilde r^2\rho(\tilde r)\,\dd\tilde r\qquad\bigl(M\defeq 
 が成り立つ（空間添字 $i\in\{1,2,3\}$ の項は $T^i{}_i=p$ が等方的であるため相殺する）．よって $p'=-(\rho+p)\alpha'$ に上の $\alpha'$ の式を代入すれば TOV 方程式が従う．
 \end{proof}
 
+\begin{remark}[圧力による重力の正のフィードバック]\label{rem:42-tov-feedback}
+TOV 方程式を Newton の静水圧平衡に 3 つの無次元相対論因子を掛けた形（$c=1$）
+\[
+\frac{\dd p}{\dd r}=-\frac{G\rho m}{r^2}\Bigl(1+\frac{p}{\rho}\Bigr)\Bigl(1+\frac{4\pi r^3 p}{m}\Bigr)\Bigl(1-\frac{2Gm}{r}\Bigr)^{-1}
+\]
+で書くと，3 つの補正因子がいずれも $>1$ であることが一目で分かる．一般相対論では圧力 $p$ 自身が慣性質量密度（$1+p/\rho$）と重力源（$1+4\pi r^3 p/m$）の双方を増大させ，さらに空間曲率因子 $(1-2Gm/r)^{-1}$ が重力を強めるため，星を支えようと圧力を上げるほど逆に重力が強まる\textbf{正のフィードバック}が働き，これが次の Buchdahl 限界を生む物理的原因となる．
+\end{remark}
+
 TOV 方程式の分子には Newton 静水圧平衡 $p'=-G\rho m/r^2$ に比べて相対論的寄与（圧力による慣性・重力質量項 $\rho+p/c^2, m+4\pi r^3 p/c^2$ と空間曲率因子 $(1-2Gm/c^2 r)^{-1}$）がいずれも圧力を強める方向に働くため，半径に対する質量比 $GM/R$ には厳格な上限が存在する．
 
 \begin{theorem}[一様密度星の厳密内部解と Buchdahl の定理]\label{thm:42-buchdahl}
@@ -76,6 +84,8 @@ e^{-2\beta}\Bigl(\alpha''+(\alpha')^2-\alpha'\beta'-\frac{\alpha'+\beta'}{r}\Big
 
 \subsection{相対論的縮退圧と Chandrasekhar 質量限界}
 
+本小節では，後に \chref{ch:52} で厳密に導出する量子統計力学（Pauli 排他原理と理想 Fermi 気体）の状態方程式を先取りして用いる．\chref{ch:52} 未読の初学者は，縮退電子気体の状態方程式が非相対論的極限の $P\propto n_e^{5/3}$ から超相対論的極限の $P\propto n_e^{4/3}$ へ軟化することを認めたうえで，定理~\ref{thm:42-chandrasekhar} のエネルギー競合 $R^{-2}$ 対 $R^{-1}$ の議論を追えば十分である．
+
 白色矮星や中性子星を支える主要な圧力は熱運動ではなく，Pauli の排他原理に基づく量子力学的\textbf{縮退圧}（\chref{ch:52} \S\ref{sec:52-8}）である．
 
 \begin{proposition}[相対論的理想 Fermi 気体の状態方程式]\label{prop:42-degenerate-eos}
@@ -109,6 +119,21 @@ E_{\mathrm{kin}}\sim N_e\,p_{\mathrm F} c\sim\frac{\hbar c N_e^{4/3}}{R},\qquad 
 \]
 全エネルギー $E(R)=E_{\mathrm{kin}}+E_{\mathrm{grav}}\sim\bigl(\hbar c (Y_e N)^{4/3}-G N^2 m_p^2\bigr)R^{-1}$ が下に有界であるためには正の係数が必要であり，$N\lesssim Y_e^2(\hbar c/G)^{3/2}m_p^{-3}$ すなわち $M=N m_p\lesssim Y_e^2(\hbar c/G)^{3/2}m_p^{-2}$ が得られる（逆向きでは $R\to 0$ へ収縮して平衡解を失う；より厳密には非相対論・超相対論の間をつなぐ $P=K\rho^{4/3}$ と Newton 平衡 $\frac{\dd}{\dd r}(\frac{r^2}{\rho}P')=-4\pi G r^2\rho$ の $n=3$ ポリトロープ解が半径に依存しない単一質量 $M_{\mathrm{Ch}}$ を与える）．プランク質量 $m_{\mathrm{Pl}}=\sqrt{\hbar c/G}\approx 2.18\times 10^{-8}\,\mathrm{kg}$ を用いて $m_{\mathrm{Pl}}^3/m_p^2\approx 1.85\,M_\odot$ を評価すると，数値因子を含めて約 $1.44\,M_\odot$ となる．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  \draw[->] (0,0) -- (4.6,0) node[right,font=\small]{$R$};
+  \draw[->] (0,-1.7) -- (0,1.7) node[above,font=\small]{$E(R)$};
+  \draw[thick,blue!75!black] (0.55,1.45) .. controls (0.95,-1.05) and (1.5,-0.95) .. (4.2,-0.15)
+    node[right,font=\footnotesize]{$M < M_{\mathrm{Ch}}$（安定平衡）};
+  \draw[thick,dashed] (0.5,-1.45) .. controls (1.1,-0.85) and (2.2,-0.45) .. (4.2,-0.25);
+  \node[font=\footnotesize,right] at (4.2,-0.32) {$M = M_{\mathrm{Ch}}$};
+  \draw[thick,red!75!black] (0.8,-1.65) .. controls (1.4,-0.95) and (2.6,-0.62) .. (4.2,-0.48)
+    node[right,font=\footnotesize]{$M > M_{\mathrm{Ch}}$（重力崩壊）};
+\end{tikzpicture}
+\caption{白色矮星モデルにおける全エネルギー曲線 $E(R)$ と Chandrasekhar 質量限界 $M_{\mathrm{Ch}}$．}\label{fig:42-chandrasekhar-energy}
+\end{figure}
 
 \begin{remark}[中性子星 TOV 限界とブラックホール形成（\chrange{ch:45}{ch:45b}）への導線]
 Chandrasekhar 限界を超えた星では逆 $\beta$ 崩壊による中性子化が進み，中性子縮退圧と核力の強い斥力で支えられた中性子星が形成されるが，その最大質量も定理~\ref{thm:42-tov}・定理~\ref{thm:42-buchdahl} により約 $2$--$3\,M_\odot$（核子状態方程式に依存）以下に制限される．これを越える重力崩壊が捕捉面の形成と Penrose 特異点定理（後の \chref{ch:45} \S\ref{sec:45-3}--\S\ref{sec:45-4}）を通じて事象の地平面をもつブラックホール（後の \chref{ch:45b} \S\ref{sec:45-6}）を生み出す．

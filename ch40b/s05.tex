@@ -64,6 +64,10 @@ $z=u+\ii v$（$v=\Im z\ge 0$）とおくと，$\tau\ge 0$ で $|G(\tau)\ee^{\ii 
 となり（主値極限 $\lim_{R\to\infty}\int_{-R}^R$ は対称区間なので正負の折り返しがそのまま正当化される），$[0,\infty)$ 上の標準的 Kramers--Kronig 公式を得る．
 \end{proof}
 
+\begin{remark}[吸収と分散の不可分性]\label{rem:40b-kk-meaning}
+定理~\ref{thm:40b-kramers-kronig} は，媒質の微視的模型の詳細に一切よらず因果律だけから，エネルギー吸収スペクトル $\Im\chi(\omega)$ と屈折率の振動数依存性（分散）$\Re\chi(\omega)$ が互いに他方を一意に決定することを意味する．したがって，吸収を伴わずに非自明な分散だけをもつ線形因果媒質は存在しない．
+\end{remark}
+
 \begin{example}[Lorentz 振動子模型と分散・吸収]\label{ex:40b-lorentz-oscillator}
 共鳴角振動数 $\omega_0>0$，減衰定数 $\gamma>0$，プラズマ角振動数 $\omega_{\mathrm p}>0$ をもつ束縛電子の減衰調和振動子方程式 $\ddot{\mathbf r}+\gamma\dot{\mathbf r}+\omega_0^2\mathbf r=-\frac{e}{m}\mathbf E$ のグリーン関数（因果的応答核）は $G(\tau)=\omega_{\mathrm p}^2\frac{\ee^{-\gamma\tau/2}}{\tilde\omega_0}\sin(\tilde\omega_0\tau)\mathbf 1_{\{\tau\ge 0\}}$（$\gamma<2\omega_0$ で $\tilde\omega_0\defeq\sqrt{\omega_0^2-\gamma^2/4}$）で与えられ，複素感受率は
 \[
@@ -75,6 +79,36 @@ $z=u+\ii v$（$v=\Im z\ge 0$）とおくと，$\tau\ge 0$ で $|G(\tau)\ee^{\ii 
 \]
 となり，$\Im\chi(\omega)>0$（$\omega>0$）が媒質による電磁波エネルギーの吸収（散逸）を表す（複素誘電率 $\varepsilon(\omega)=1+\chi(\omega)$ から定まる位相速度・屈折率と減衰率の正確な関係は直後の注意を参照；吸収が無視できる透明域 $\Im\varepsilon=0,\ \Re\varepsilon>0$ に限って実屈折率が $\sqrt{\Re\varepsilon}$ となる）．共鳴付近 $|\omega-\omega_0|\lesssim\gamma$ で $\frac{\dd}{\dd\omega}\Re\chi(\omega)<0$（\textbf{異常分散}）が現れて群速度が見かけ上 $c=1$ を超えうるが，$\varepsilon(z)\to 1$（$z\in\overline{\mathbb H_+}, |z|\to\infty$）と上半平面正則性によりステップ波面の先端（信号速度）は常に光速 $c=1$ を超えない（系~\ref{cor:40-finite-speed} の相対論的因果律の分散媒質版；詳細は \RLabel{引用}\cite{B16} 参照）．
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.86]
+  \begin{scope}[shift={(-3.7,0)}]
+    \fill[blue!6] (-2.5,0) rectangle (2.5,2.3);
+    \draw[->] (-2.5,0) -- (2.6,0) node[right] {$\Re z$};
+    \draw[->] (0,-1.15) -- (0,2.4) node[above] {$\Im z$};
+    \draw[red!75!black,very thick] (-2.0,0) -- (0.35,0) arc (180:0:0.35) -- (2.0,0) arc (0:180:2.0);
+    \fill (0.7,0) circle (1.8pt) node[below] {$\omega$};
+    \node[red!75!black,above] at (0.7,0.35) {\scriptsize$\gamma_\varepsilon$};
+    \node[red!75!black,above right] at (1.3,1.45) {$\Gamma_R$};
+    \node[blue!75!black] at (-1.05,-0.55) {$\times$};
+    \node[blue!75!black] at (1.05,-0.55) {$\times$};
+    \node[blue!75!black,right] at (1.1,-0.6) {\scriptsize$z_+$};
+    \node[below] at (0,-1.4) {(a) 積分路 $\mathcal C_{\varepsilon,R}$ と極 $z_\pm\in\mathbb H_-$};
+  \end{scope}
+  \begin{scope}[shift={(2.9,-0.2)}]
+    \draw[->] (-0.2,0) -- (4.1,0) node[right] {$\omega$};
+    \draw[->] (0,-0.95) -- (0,2.1);
+    \draw[dashed,gray] (2.0,-0.95) -- (2.0,2.0) node[above] {$\omega_0$};
+    \draw[red!75!black,thick,domain=0.2:3.8,samples=80] plot (\x,{1.65*(0.45*\x)/((\x*\x-4)^2+0.2*\x*\x)});
+    \node[red!75!black,right] at (2.2,1.6) {\scriptsize$\Im\chi(\omega)$ (吸収)};
+    \draw[blue!75!black,thick,domain=0.2:3.8,samples=80] plot (\x,{0.45*(4-\x*\x)/((\x*\x-4)^2+0.2*\x*\x)});
+    \node[blue!75!black,right] at (2.35,-0.55) {\scriptsize$\Re\chi(\omega)$ (異常分散)};
+    \node[below] at (2.0,-1.2) {(b) Lorentz 振動子の分散・吸収曲線};
+  \end{scope}
+\end{tikzpicture}
+\caption{Kramers--Kronig 関係の複素積分路（左）と Lorentz 振動子模型の異常分散・吸収スペクトル（右）．}\label{fig:40b-kramers-kronig}
+\end{figure}
 
 \begin{remark}[古典電磁波から幾何光学・量子光学へ]
 正の角振動数 $\omega>0$ に対し複素屈折率 $n(\omega)\defeq\sqrt{\varepsilon(\omega)}=\sqrt{1+\chi(\omega)}\eqdef n_r(\omega)+\ii\kappa(\omega)$（$\omega>0$ で $n_r,\kappa\ge 0$ となる分枝；上半平面で $\sqrt{1}=1$ の分枝に接続する）をとると，線形媒質中の単色平面波 $e^{\ii(\mathbf k\cdot\mathbf x-\omega t)}$ は分散関係 $k^2=\omega^2\varepsilon(\omega)$（進行方向 $z$ に沿う減衰波として $k=\omega(n_r+\ii\kappa)$）を満たす．したがって $n_r^2-\kappa^2=\Re\varepsilon$ および $2n_r\kappa=\Im\varepsilon$ より

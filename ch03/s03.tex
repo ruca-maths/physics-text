@@ -1,5 +1,7 @@
 \section{高階微分・Taylor の定理・極値}\label{sec:03-3}
 
+本節では高階偏導関数の順序交換（Schwarz の定理）から多変数 Taylor の定理を導き，Hesse 行列による極値判定・凸関数の特徴づけ，さらに多変数解析や多様体論で多用される $C^\infty$ 級 1 の分割を構成する．
+
 \subsection{高階偏導関数}
 
 \begin{definition}[$C^k$ 級・多重指数]
@@ -94,6 +96,16 @@ f(x+h)=f(x)+\nabla f(x)\cdot h+\tfrac12h^{\mathsf T}H_f(x)h+o(\norm h^2)\qquad(f
 \]
 （$C^2$ 級については $k=1$ の積分型剰余から $o(\norm h^2)$ を得る．）
 
+\begin{example}[2 変数での多重指数と 2 次展開]\label{ex:03-multiindex-2d}
+$n=2$ で $h=(h_1,h_2)$ とすると，多重指数 $\alpha=(2,1)$ に対して $|\alpha|=3$，$\alpha!=2!\,1!=2$，$h^\alpha=h_1^2h_2$，$\partial^\alpha f=\partial_1^2\partial_2 f$ である．また $|\alpha|=2$ を動く多重指数は $(2,0),(1,1),(0,2)$ の 3 つであり，
+\[
+\sum_{|\alpha|=2}\frac{\partial^\alpha f(x)}{\alpha!}h^\alpha
+=\frac12\partial_1^2f(x)h_1^2+\partial_1\partial_2f(x)h_1h_2+\frac12\partial_2^2f(x)h_2^2
+=\frac12 h^{\mathsf T}H_f(x)h
+\]
+となって上の行列表示と一致する（$\alpha=(1,1)$ の係数 $1/(1!1!)=1$ が非対角成分 2 個の和に等しい）．
+\end{example}
+
 \subsection{極値}
 
 \begin{definition}[極値・臨界点]
@@ -105,8 +117,14 @@ $f\colon U\to\R$ が $a\in U$ で\textbf{極小}（\textbf{狭義の極小}）�
 $f$ が $a$ で微分可能で極値をとれば $\nabla f(a)=0$．$f\in C^2$ で $a$ が極小ならば $H_f(a)$ は半正定値．
 \end{proposition}
 \begin{proof}
-各 $v$ について $t\mapsto f(a+tv)$ は $t=0$ で極値をとるので，1 変数の結果（\chref{ch:01} 命題~\ref{prop:01-extremum}）から $\nabla f(a)\cdot v=0$．後半：$\nabla f(a)=0$ と Taylor の定理から $0\le f(a+tv)-f(a)=\frac{t^2}2v^{\mathsf T}H_f(a)v+o(t^2)$．
+各 $v$ について $t\mapsto f(a+tv)$ は $t=0$ で極値をとるので，1 変数の結果（\chref{ch:01} 命題~\ref{prop:01-extremum}）から $\nabla f(a)\cdot v=0$．
+
+後半：$\nabla f(a)=0$ と Taylor の定理から $0\le f(a+tv)-f(a)=\frac{t^2}2v^{\mathsf T}H_f(a)v+o(t^2)$．
 \end{proof}
+
+\begin{remark}[境界点での最大値・最小値]
+命題~\ref{prop:03-critical} は $a$ が開集合 $U$ の内点であることに依拠している．有界閉集合 $K$ 上で連続関数の最大値・最小値を求めるときは，内部 $K^\circ$ の臨界点（$\nabla f=0$）だけでなく，境界 $\partial K$ 上の挙動も別途調べる必要がある（境界が滑らかな部分多様体であれば \S\ref{sec:03-4} の Lagrange の未定乗数法が使える）．
+\end{remark}
 
 \begin{proposition}[極値の十分条件]\label{prop:03-extremum}
 $f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が正定値ならば $f$ は $a$ で狭義の極小をとる．
@@ -159,6 +177,8 @@ $U$ を凸開集合とする．
 
 \subsection{\texorpdfstring{$\R^n$}{Rn} 上の \texorpdfstring{$C^\infty$}{C∞} 級カットオフ関数と滑らかな 1 の分割}
 
+局所的にしか定義されない関数や評価を滑らかさを保ったまま大域的に貼り合わせるために，指定された領域の内側で $1$・外側で $0$ となる滑らかな重み（カットオフ関数）と，開被覆に従属する滑らかな 1 の分割を構成しておく．
+
 \begin{proposition}[$C^\infty$ 級カットオフ関数とコンパクト集合上の 1 の分割]\label{prop:03-smooth-pou}
 \begin{enumerate}
 \item \chref{ch:01} 命題~\ref{prop:01-bump} の $\eta\in C^\infty(\R)$（$\eta(t)\defeq e^{-1/t}\ (t>0)$，$\eta(t)\defeq0\ (t\le0)$）を用い，任意の $a\in\R^n$ と $0<r_1<r_2$ に対して
@@ -167,15 +187,19 @@ $U$ を凸開集合とする．
 \]
 とおくと，$\chi\in C^\infty(\R^n)$ であり，値域は $[0,1]$，$\bar B(a,r_1)$ 上で $\chi\equiv1$，$\R^n\setminus B(a,r_2)$ 上で $\chi\equiv0$ を満たす（滑らかな\textbf{カットオフ関数}；とくに球対称な $C^\infty$ 級バンプ関数）．
 \item コンパクト集合 $K\subset\R^n$ とその任意の開被覆 $\{W_\alpha\}_{\alpha\in\Lambda}$ に対して，有限個の関数 $\psi_1,\dots,\psi_N\in C^\infty(\R^n)$ で次を満たすものが存在する（\S\ref{sec:03-7} 補題~\ref{lem:03-partition} の $C^\infty$ 級版）：
-(a) $0\le\psi_k\le1$ かつ $\sum_{k=1}^N\psi_k\le1$（$\R^n$ 全体）；
-(b) 各 $k=1,\dots,N$ に対し $\operatorname{supp}\psi_k\defeq\overline{\{x\st\psi_k(x)\ne0\}}$ はコンパクトで，ある $W_{\alpha_k}$ に含まれる；
-(c) すべての $x\in K$ で $\sum_{k=1}^N\psi_k(x)=1$．
+\begin{enumerate}
+\item[(a)] $0\le\psi_k\le1$ かつ $\sum_{k=1}^N\psi_k\le1$（$\R^n$ 全体）；
+\item[(b)] 各 $k=1,\dots,N$ に対し $\operatorname{supp}\psi_k\defeq\overline{\{x\st\psi_k(x)\ne0\}}$ はコンパクトで，ある $W_{\alpha_k}$ に含まれる；
+\item[(c)] すべての $x\in K$ で $\sum_{k=1}^N\psi_k(x)=1$．
+\end{enumerate}
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
 \item $x\mapsto r_2^2-\norm{x-a}^2$ および $x\mapsto\norm{x-a}^2-r_1^2$ は $\R^n$ 上の多項式ゆえ $C^\infty$ 級である．$r_1<r_2$ より任意の $x\in\R^n$ で少なくとも一方の引数は正になるため分母は常に正であり，$\chi\in C^\infty(\R^n)$ かつ $0\le\chi\le1$ である．$\norm{x-a}\le r_1$ なら $\eta(\norm{x-a}^2-r_1^2)=0$ ゆえ $\chi(x)=1$，$\norm{x-a}\ge r_2$ なら $\eta(r_2^2-\norm{x-a}^2)=0$ ゆえ $\chi(x)=0$ となる．
-\item 各 $x\in K$ に対し $x\in W_{\alpha_x}$ となる $\alpha_x$ と $\bar B(x,2r_x)\subset W_{\alpha_x}$ を満たす $r_x>0$ を選ぶ．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）により有限個の開球 $B(x_1,r_{x_1}),\dots,B(x_N,r_{x_N})$ が $K$ を覆う．各 $k=1,\dots,N$ に対し，中心 $x_k$，半径 $r_1=r_{x_k}$，$r_2=2r_{x_k}$ として (1) で構成した関数を $\chi_k\in C^\infty(\R^n)$ とおき，$\psi_1\defeq\chi_1$，$\psi_k\defeq\chi_k\prod_{j=1}^{k-1}(1-\chi_j)$（$k\ge2$）と定める．$\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，帰納法により $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^m(1-\chi_j)\ge0$ が成り立つため $\sum_{k=1}^N\psi_k\le1$ である．さらに任意の $x\in K$ はある $B(x_j,r_{x_j})$ に属し $\chi_j(x)=1$ となるため $\prod_{j=1}^N(1-\chi_j(x))=0$ すなわち $\sum_{k=1}^N\psi_k(x)=1$ となり，$\operatorname{supp}\psi_k\subset\operatorname{supp}\chi_k\subset\bar B(x_k,2r_{x_k})\subset W_{\alpha_{x_k}}$ はコンパクトである．
+\item 各 $x\in K$ に対し $x\in W_{\alpha_x}$ となる $\alpha_x$ と $\bar B(x,2r_x)\subset W_{\alpha_x}$ を満たす $r_x>0$ を選ぶ．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）により有限個の開球 $B(x_1,r_{x_1}),\dots,B(x_N,r_{x_N})$ が $K$ を覆う．各 $k=1,\dots,N$ に対し，中心 $x_k$，半径 $r_1=r_{x_k}$，$r_2=2r_{x_k}$ として (1) で構成した関数を $\chi_k\in C^\infty(\R^n)$ とおき，$\psi_1\defeq\chi_1$，$\psi_k\defeq\chi_k\prod_{j=1}^{k-1}(1-\chi_j)$（$k\ge2$）と定める（これは重みの総量 $1$ から順に未配分残量 $\prod_{j=1}^{k-1}(1-\chi_j)$ のうち割合 $\chi_k$ を $k$ 番目に割り当てる手続きである）．
+
+$\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，帰納法により $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^m(1-\chi_j)\ge0$ が成り立つため $\sum_{k=1}^N\psi_k\le1$ である．さらに任意の $x\in K$ はある $B(x_j,r_{x_j})$ に属し $\chi_j(x)=1$ となるため $\prod_{j=1}^N(1-\chi_j(x))=0$ すなわち $\sum_{k=1}^N\psi_k(x)=1$ となり，$\operatorname{supp}\psi_k\subset\operatorname{supp}\chi_k\subset\bar B(x_k,2r_{x_k})\subset W_{\alpha_{x_k}}$ はコンパクトである．
 \end{enumerate}
 \end{proof}
 

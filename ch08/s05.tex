@@ -1,27 +1,51 @@
 \section{符号付き測度・Radon--Nikodym の定理・Lebesgue 分解}\label{sec:08-5}
 
-\begin{definition}
+本節では負の値も許す有限符号付き測度を導入し，Hahn・Jordan 分解を経て，測度を絶対連続部分と特異部分に分解し密度関数を与える Lebesgue--Radon--Nikodym の定理を証明する．
+
+\begin{definition}[有限符号付き測度・絶対連続性・特異性]
 \index{ゆうげんふごうつきそくど@有限符号付き測度}\index{せいしゅうごう@正集合}\index{しゅうちゅうする@集中する（測度が）}\index{ぜったいれんぞく@絶対連続}\index{たがいにとくい@互いに特異}%
 $\nu\colon\mathcal M\to\R$ が $\nu(\emptyset)=0$ と可算加法性（右辺の級数は絶対収束する）を満たすとき\textbf{有限符号付き測度}という（本書で必要なのはこの場合である）．$P$ が\textbf{正集合}であるとは，$P$ の可測部分集合 $E$ についてつねに $\nu(E)\ge0$ となることをいう（負集合も同様）．
-測度 $\nu$ が可測集合 $B\in\mathcal M$ に\textbf{集中する}とは，すべての $E\in\mathcal M$ について $\nu(E)=\nu(E\cap B)$（すなわち $E\subset X\setminus B\Rightarrow\nu(E)=0$）となることをいう．測度 $\nu$ が $\mu$ に関して\textbf{絶対連続}（$\nu\ll\mu$）とは $\mu(E)=0\Rightarrow\nu(E)=0$ となること，$\nu$ と $\mu$ が\textbf{互いに特異}（$\nu\perp\mu$）とは $X=A\sqcup B$（$A,B\in\mathcal M$）で $\nu(A)=0=\mu(B)$（すなわち $\nu$ が $B$ に集中し $\mu$ が $A$ に集中する）となる可測な分割があることをいう．有限符号付き測度 $\nu$ に対しては，任意の $E\subset A$ で $\nu(E)=0$ となること（定理~\ref{thm:08-hahn} の全変動 $|\nu|$ について $|\nu|\ll\mu$, $|\nu|\perp\mu$ となることと同値）として同様に定める．
+測度 $\nu$ が可測集合 $B\in\mathcal M$ に\textbf{集中する}とは，すべての $E\in\mathcal M$ について $\nu(E)=\nu(E\cap B)$（すなわち $E\subset X\setminus B\Rightarrow\nu(E)=0$）となることをいう．
+
+測度 $\nu$ が $\mu$ に関して\textbf{絶対連続}（$\nu\ll\mu$）とは $\mu(E)=0\Rightarrow\nu(E)=0$ となることをいう．また，$\nu$ と $\mu$ が\textbf{互いに特異}（$\nu\perp\mu$）とは，$X=A\sqcup B$（$A,B\in\mathcal M$）で $\nu(A)=0=\mu(B)$（すなわち $\nu$ が $B$ に集中し $\mu$ が $A$ に集中する）となる可測な分割が存在することをいう．
+
+有限符号付き測度 $\nu$ についても，$\nu\ll\mu$ は $\mu(E)=0\Rightarrow\nu(E)=0$ として，また $\nu\perp\mu$ は可測な分割 $X=A\sqcup B$ が存在して $\mu(B)=0$ かつ任意の可測な $E\subset A$ で $\nu(E)=0$ となることとして定める（それぞれ定理~\ref{thm:08-hahn} の全変動 $|\nu|$ について $|\nu|\ll\mu$，$|\nu|\perp\mu$ となることと同値である）．
 \end{definition}
+
+\begin{example}[符号付き測度・絶対連続性・特異性の典型例]
+\begin{enumerate}
+\item \emph{符号付き測度.} 可積分関数 $g\in L^1(\mu)$ に対する $\nu(E)\defeq\int_E g\,\dd\mu$ は有限符号付き測度であり，次の定理~\ref{thm:08-hahn} の Hahn 分解は $P=\{g\ge0\}$, $N=\{g<0\}$，全変動は $|\nu|(E)=\int_E|g|\,\dd\mu$ で与えられる（物理的には正負の電荷密度による電荷分布に対応する）．
+\item \emph{絶対連続性.} 非負可測関数 $f$ に対する $\nu(E)=\int_E f\,\dd\mu$ は $\nu\ll\mu$ を満たす．定理~\ref{thm:08-radon-nikodym}（Radon--Nikodym の定理）は逆に「$\mu$-零集合を必ず $0$ にする測度 $\nu$ は密度関数 $f$ を用いた積分表示をもつ」ことを主張する．
+\item \emph{互いに特異.} $\R$ 上の Dirac 測度 $\delta_0$ と Lebesgue 測度 $\lambda$ は分割 $A=\R\setminus\{0\}$, $B=\{0\}$ により $\delta_0\perp\lambda$ である．また \S\ref{sec:08-2} の Cantor 測度 $\mu_F$ も Cantor 集合 $C$ を用いた分割 $A=\R\setminus C$, $B=C$ により $\mu_F\perp\lambda$ である．
+\end{enumerate}
+\end{example}
 
 \begin{theorem}[Hahn 分解]\label{thm:08-hahn}有限符号付き測度 $\nu$ に対し，正集合 $P$ と負集合 $N=X\setminus P$ が存在する．したがって $\nu^+(E)=\nu(E\cap P)$, $\nu^-(E)=-\nu(E\cap N)$ により $\nu=\nu^+-\nu^-$, $\nu^+\perp\nu^-$（\textbf{Jordan 分解}）．$|\nu|=\nu^++\nu^-$ を\textbf{全変動}という．
 \end{theorem}
 \begin{proof}
 \emph{(i) $\nu(E)>0$ ならば，$E$ は $\nu(P)>0$ となる正集合 $P$ を含む.} $E$ が正集合でなければ，$\nu(E_1)<-1/n_1$ となる $E_1\subset E$ を最小の $n_1\in\N_{\ge1}$ でとる．$E\setminus E_1$ について繰り返す．ある $k$ で $E\setminus(E_1\cup\cdots\cup E_k)$ が正集合になれば，それを $P$ とすると $\nu(P)=\nu(E)-\sum_{j\le k}\nu(E_j)>\nu(E)>0$ である．手続きが終わらない場合，$P=E\setminus\bigcup E_k$ とおくと，$\nu(E)=\nu(P)+\sum\nu(E_k)$ であり，$\nu$ は実数値なので $\sum1/n_k<\sum|\nu(E_k)|<\infty$．よって $n_k\to\infty$ であり，$P$ の部分集合 $F$ で $\nu(F)<0$ のものがあれば，十分大きな $k$ で $\nu(F)<-1/(n_k-1)$ となり $n_k$ の最小性に反する．$\nu(P)\ge\nu(E)>0$．
-\emph{(ii)} $m=\sup\{\nu(P)\mid P\text{ 正集合}\}$ とし，$\nu(P_k)\to m$ となる正集合の和 $P$（正集合の可算和は正集合）をとると $\nu(P_k)\le\nu(P)\le m$ なので $\nu(P)=m$（特に $m<\infty$）．$N=X\setminus P$ が負集合でないなら，$\nu(E)>0$ となる $E\subset N$ に (i) を適用して $P$ より大きい正集合を得て矛盾．
+\emph{(ii)} $m=\sup\{\nu(P)\st P\text{ 正集合}\}$ とし，$\nu(P_k)\to m$ となる正集合の和 $P$（正集合の可算和は正集合）をとると $\nu(P_k)\le\nu(P)\le m$ なので $\nu(P)=m$（特に $m<\infty$）．$N=X\setminus P$ が負集合でないなら，$\nu(E)>0$ となる $E\subset N$ に (i) を適用して $P$ より大きい正集合を得て矛盾．
 \end{proof}
 
 \begin{theorem}[Lebesgue--Radon--Nikodym]\label{thm:08-radon-nikodym}$\mu,\nu$ を $\sigma$-有限な測度とする．$\nu=\nu_a+\nu_s$, $\nu_a\ll\mu$, $\nu_s\perp\mu$ と一意に分解され（\textbf{Lebesgue 分解}），可測な $f\ge0$ で $\nu_a(E)=\int_Ef\,\dd\mu$ となるものが a.e. の意味で一意に存在する．特に $\nu\ll\mu$ ならば $\nu=f\mu$ であり，$f=\frac{\dd\nu}{\dd\mu}$ を \textbf{Radon--Nikodym 導関数}という．
 \end{theorem}
 \begin{proof}
-$\mu,\nu$ が有限の場合を示す（$\sigma$-有限の場合は有限測度の部分に分けて和をとる）．
-$\mathcal F=\{f\ge0\text{ 可測}\mid\int_Ef\,\dd\mu\le\nu(E)\ \forall E\}$ は $\max$ で閉じる（$E$ を $\{f\ge g\}$ とその補集合に分ける）．$a=\sup_{f\in\mathcal F}\int f\,\dd\mu\le\nu(X)$ とし，$\int f_k\to a$ となる $f_k$ を $\max(f_1,\dots,f_k)$ に取り替えて増大とし，極限 $f$ をとると単調収束定理により $f\in\mathcal F$, $\int f=a$．$\nu_s\defeq\nu-f\mu\ge0$．
-$\nu_s\perp\mu$ を示す．各 $n$ について符号付き測度 $\nu_s-\frac1n\mu$ の Hahn 分解 $P_n\sqcup N_n$ をとる．$P=\bigcup P_n$, $N=\bigcap N_n$ とおくと $\nu_s(N)\le\frac1n\mu(N)$ がすべての $n$ で成り立ち $\nu_s(N)=0$．もし $\mu(P_n)>0$ なら $f+\frac1n\1_{P_n}\in\mathcal F$（$\int_E(f+\frac1n\1_{P_n})\dd\mu\le\int_Ef\,\dd\mu+\nu_s(E\cap P_n)\le\nu(E)$）で $\int>a$ となり矛盾．よって $\mu(P)=0$．
-一意性（有限の場合；$\sigma$-有限の場合は各有限部分で適用する）：$\nu=\nu_s+f\mu=\nu'_s+f'\mu$ とする．$\nu$ が有限なのですべての項は有限で，$f,f'$ は可積分である．$\mu(A)=0$, $\nu_s(X\setminus A)=0$ となる $A$ と，$\nu'_s$ について同様の $A'$ をとり，$B=A\cup A'$ とおくと $\mu(B)=0$．任意の $E$ について $\nu_s(E\setminus B)=\nu'_s(E\setminus B)=0$ であり，$\nu_s(E\cap B)=\nu(E\cap B)=\nu'_s(E\cap B)$（$\mu(E\cap B)=0$ なので $f\mu$, $f'\mu$ の寄与は $0$）．よって $\nu_s=\nu'_s$ であり，$\int_E(f-f')\dd\mu=0$ がすべての $E$ で成り立つので $f=f'$ a.e.
-$\nu\ll\mu$ ならば $\nu_s(B)=\nu(B)=0$（$\mu(B)=0$ の集合 $B$ に集中）で $\nu_s=0$．
+\emph{存在（有限の場合）.} まず $\mu,\nu$ が有限の場合を示す（$\sigma$-有限の場合は，$X=\bigsqcup_i A_i$（$\mu(A_i)<\infty$）と $X=\bigsqcup_j B_j$（$\nu(B_j)<\infty$）の共通分割 $X_{ij}=A_i\cap B_j$ 上では $\mu,\nu$ がともに有限となるため，各 $X_{ij}$ 上で得た分解・密度関数を足し合わせる）．$\mathcal F=\{f\ge0\text{ 可測}\st\int_Ef\,\dd\mu\le\nu(E)\ \forall E\}$ は $\max$ で閉じる（$E$ を $\{f\ge g\}$ とその補集合に分ける）．$a=\sup_{f\in\mathcal F}\int f\,\dd\mu\le\nu(X)$ とし，$\int f_k\,\dd\mu\to a$ となる $f_k$ を $\max(f_1,\dots,f_k)$ に取り替えて増大とし，極限 $f$ をとると単調収束定理により $f\in\mathcal F$, $\int f\,\dd\mu=a$．$\nu_s\defeq\nu-f\mu\ge0$ とおく．
+
+\emph{特異性（$\nu_s\perp\mu$）.} 各 $n\in\N_{\ge1}$ について符号付き測度 $\nu_s-\frac1n\mu$ の Hahn 分解 $P_n\sqcup N_n$ をとり，$P=\bigcup_n P_n$, $N=\bigcap_n N_n$ とおく．すべての $n$ で $\nu_s(N)\le\frac1n\mu(N)$ が成り立つから $\nu_s(N)=0$ である．もしある $n$ で $\mu(P_n)>0$ ならば，$P_n$ は $\nu_s-\frac1n\mu$ の正集合なので任意の $E\in\mathcal M$ に対し $\frac1n\mu(E\cap P_n)\le\nu_s(E\cap P_n)\le\nu_s(E)=\nu(E)-\int_E f\,\dd\mu$，すなわち
+\[
+\int_E\Bigl(f+\frac1n\1_{P_n}\Bigr)\,\dd\mu\le\int_E f\,\dd\mu+\nu_s(E\cap P_n)\le\nu(E)
+\]
+ゆえ $f+\frac1n\1_{P_n}\in\mathcal F$ となるが，$\int\bigl(f+\frac1n\1_{P_n}\bigr)\,\dd\mu=a+\frac1n\mu(P_n)>a$ となり $a$ の定義に反する．よってすべての $n$ で $\mu(P_n)=0$，したがって $\mu(P)=0$ である．
+
+\emph{一意性（有限の場合；$\sigma$-有限の場合は各有限部分で適用する）.} $\nu=\nu_s+f\mu=\nu'_s+f'\mu$ とする．$\nu$ が有限なのですべての項は有限で，$f,f'$ は可積分である．$\mu(A)=0$, $\nu_s(X\setminus A)=0$ となる $A$ と，$\nu'_s$ について同様の $A'$ をとり，$B=A\cup A'$ とおくと $\mu(B)=0$．任意の $E$ について $\nu_s(E\setminus B)=\nu'_s(E\setminus B)=0$ であり，$\nu_s(E\cap B)=\nu(E\cap B)=\nu'_s(E\cap B)$（$\mu(E\cap B)=0$ なので $f\mu$, $f'\mu$ の寄与は $0$）．よって $\nu_s=\nu'_s$ であり，$\int_E(f-f')\,\dd\mu=0$ がすべての $E$ で成り立つので $f=f'$ a.e.
+
+\emph{$\nu\ll\mu$ の場合.} $\nu_s$ は $\mu(B)=0$ の集合 $B$ に集中するから，$\nu\ll\mu$ より $\nu_s(B)\le\nu(B)=0$ となり $\nu_s=0$ である．
 \end{proof}
+
+\begin{remark}[$\sigma$-有限仮定の必要性]
+定理~\ref{thm:08-radon-nikodym} で $\mu$ の $\sigma$-有限性は外せない．$[0,1]$ 上で $\nu=\lambda$（Lebesgue 測度），$\mu=\#$（数え上げ測度；非可算集合上なので $\sigma$-有限でない）とおくと，$\#(E)=0\Leftrightarrow E=\emptyset\Rightarrow\lambda(E)=0$ より $\lambda\ll\#$ である．しかし $\lambda(E)=\int_E f\,\dd\#$ を満たす $f\ge0$ が存在するとすれば，各一点 $\{x\}$ について $0=\lambda(\{x\})=f(x)$ となり $f\equiv0$，したがって $\lambda([0,1])=0$ となって矛盾する．
+\end{remark}
 
 \subsection*{\S\ref{sec:08-5} の演習}
 
@@ -29,5 +53,5 @@ $\nu\ll\mu$ ならば $\nu_s(B)=\nu(B)=0$（$\mu(B)=0$ の集合 $B$ に集中�
 $\sigma$-有限な測度 $\nu\ll\mu\ll\rho$ について $\dfrac{\dd\nu}{\dd\rho}=\dfrac{\dd\nu}{\dd\mu}\dfrac{\dd\mu}{\dd\rho}$ a.e. を示せ．
 \end{exercise}
 \begin{solution}
-$\int g\,\dd\mu=\int g\frac{\dd\mu}{\dd\rho}\dd\rho$ が $g=\1_E$，単関数，単調収束で可測な $g\ge0$ に成り立つ．$g=\1_E\frac{\dd\nu}{\dd\mu}$ に適用し，Radon--Nikodym 導関数の一意性．
+$\int g\,\dd\mu=\int g\frac{\dd\mu}{\dd\rho}\,\dd\rho$ が $g=\1_E$，単関数，単調収束で可測な $g\ge0$ に成り立つ．$g=\1_E\frac{\dd\nu}{\dd\mu}$ に適用し，Radon--Nikodym 導関数の一意性．
 \end{solution}

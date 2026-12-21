@@ -1,6 +1,6 @@
 \section{Lebesgue の微分定理と絶対連続関数}\label{sec:08-diff}
 
-$B(x,r)=\{y\st|y-x|<r\}$ とし，$\lambda(B(x,r))=\omega_nr^n$ と書く．
+本節では Vitali の被覆補題と Hardy--Littlewood の極大関数を用いて $\R^n$ 上の Lebesgue の微分定理を示し，その $1$ 次元版として絶対連続関数に対する微積分学の基本定理を確立する．連続関数なら小球上の平均 $\frac{1}{\lambda(B(x,r))}\int_{B(x,r)}f$ が $f(x)$ に収束するのは自明だが，一般の $L^1_{\mathrm{loc}}$ 関数では不連続点が無数にあり得る．そこで $f$ を連続関数 $g$ で近似し，誤差 $f-g$ の局所平均の上限（Hardy--Littlewood の極大関数）が大きくなる集合の測度を Vitali の被覆補題で抑えることで，a.e. 収束を導く．以下 $B(x,r)=\{y\in\R^n\st|y-x|<r\}$ とし，$\lambda(B(x,r))=\omega_n r^n$ と書く．
 
 \begin{lemma}[Vitali の被覆補題]\label{lem:08-vitali-cover}
 $\R^n$ の開球の有限族 $B_1,\dots,B_N$ に対し，互いに素な部分族 $B_{i_1},\dots,B_{i_k}$ で
@@ -10,7 +10,7 @@ $\R^n$ の開球の有限族 $B_1,\dots,B_N$ に対し，互いに素な部分�
 となるものが存在する．したがって $\lambda\bigl(\bigcup_iB_i\bigr)\le3^n\sum_j\lambda(B_{i_j})$．
 \end{lemma}
 \begin{proof}
-半径の最大の球を $B_{i_1}$ とし，それと交わらない球のうち半径最大のものを $B_{i_2}$，以下同様に（$B_{i_1},\dots,B_{i_j}$ のどれとも交わらない球がなくなるまで）選ぶ．選ばれなかった球 $B$ は，選ばれた球のうち最初に交わる $B_{i_j}$ をもち，選び方から $B$ の半径は $B_{i_j}$ の半径 $r$ 以下なので $B\subset B(x_{i_j},3r)$．測度の評価は補題~\ref{lem:08-linear}（$\lambda(3B)=3^n\lambda(B)$）．
+半径の最大の球を $B_{i_1}$ とし，それと交わらない球のうち半径最大のものを $B_{i_2}$，以下同様に（$B_{i_1},\dots,B_{i_j}$ のどれとも交わらない球がなくなるまで）選ぶ．選ばれなかった球 $B=B(y,s)$ は，選ばれた球のうち最初に交わる $B_{i_j}=B(x_{i_j},r)$ をもち，選び方から $s\le r$ である．交点 $z\in B\cap B_{i_j}$ をとれば，任意の $w\in B$ に対し $|w-x_{i_j}|\le|w-y|+|y-z|+|z-x_{i_j}|<s+s+r\le3r$ なので $B\subset B(x_{i_j},3r)$ である．測度の評価は補題~\ref{lem:08-linear}（$\lambda(3B)=3^n\lambda(B)$）．
 \end{proof}
 
 \begin{definition}[Hardy--Littlewood の極大関数]
@@ -52,7 +52,7 @@ $f\in L^1_{\mathrm{loc}}(\R^n)$ ならば，a.e. $x$ について
 \[
 \Omega f(x)\le\Omega(f-g)(x)+\Omega g(x)\le M(f-g)(x)+|f(x)-g(x)| .
 \]
-したがって $t>0$ について $\{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$ であり，定理~\ref{thm:08-maximal} と Chebyshev の不等式から，右辺の測度は $\le(3^n+1)\norm{f-g}_1/t$．$g$ を選んでこれをいくらでも小さくできる（系~\ref{cor:08-cc-dense}）ので，$\{\Omega f>2t\}$ は Lebesgue 外測度 $0$ の集合，したがって（完備性により）零集合である．$t=1/k$ についての和をとれば $\{\Omega f>0\}$ は零集合．
+したがって $t>0$ について $\{\Omega f>2t\}\subset\{M(f-g)>t\}\cup\{|f-g|>t\}$ であり，定理~\ref{thm:08-maximal} と Chebyshev の不等式から，右辺の測度は $\le(3^n+1)\norm{f-g}_1/t$．$g$ を選んでこれをいくらでも小さくできる（\S\ref{sec:08-conv} 補題~\ref{lem:08-cc-dense-rn}）ので，$\{\Omega f>2t\}$ は Lebesgue 外測度 $0$ の集合，したがって（完備性により）零集合である．$t=1/k$ についての和をとれば $\{\Omega f>0\}$ は零集合．
 \end{proof}
 
 \begin{corollary}[密度定理]\label{cor:08-density}
@@ -70,18 +70,22 @@ $f\in L^1([a,b])$（区間 $[a,b]$ 上の Lebesgue 測度 $\lambda$ に関する
 \begin{proof}
 $f$ を $[a,b]$ の外で $0$ として $\R$ 上の可積分関数とみる．$x$ が Lebesgue 点ならば，$0<|h|$ について
 \[
-\Bigl|\frac{F(x+h)-F(x)}h-f(x)\Bigr|\le\frac1{|h|}\int_{x-|h|}^{x+|h|}|f(t)-f(x)|\,\dd t\to0 .\qedhere
+\Bigl|\frac{F(x+h)-F(x)}h-f(x)\Bigr|\le 2\cdot\frac1{\lambda(B(x,|h|))}\int_{B(x,|h|)}|f(t)-f(x)|\,\dd t\to0 .\qedhere
 \]
 \end{proof}
 
 \begin{definition}[絶対連続関数]\label{def:08-ac}
 \index{ぜったいれんぞく@絶対連続}%
-$F\colon[a,b]\to\R$ が\textbf{絶対連続}であるとは
+$F\colon[a,b]\to\R$ が\textbf{絶対連続}であるとは，任意の $\varepsilon>0$ に対しある $\delta>0$ が存在して，$[a,b]$ 内の互いに素な任意の有限個の開区間 $(a_1,b_1),\dots,(a_m,b_m)$ について
 \[
-\forall\varepsilon>0\ \exists\delta>0\quad\sum_{i=1}^m(b_i-a_i)<\delta\ \Longrightarrow\ \sum_{i=1}^m|F(b_i)-F(a_i)|<\varepsilon
+\sum_{i=1}^m(b_i-a_i)<\delta\ \Longrightarrow\ \sum_{i=1}^m|F(b_i)-F(a_i)|<\varepsilon
 \]
-（$(a_i,b_i)\subset[a,b]$ は互いに素な有限個の区間）が成り立つことをいう．
+が成り立つことをいう．
 \end{definition}
+
+\begin{remark}[一様連続性および測度の絶対連続性との対応]
+定義~\ref{def:08-ac} で $m=1$（区間 $1$ 個のみ）に制限した条件が通常の一様連続性であり，絶対連続性は「細切れの区間の寄与をすべて足し合わせても小さい」というより強い条件である（連続・一様連続だが絶対連続でない反例が直後の Cantor 関数である）．また，単調非減少な関数 $G$ の絶対連続性は対応する Lebesgue--Stieltjes 測度 $\mu_G$ の測度論的な絶対連続性 $\mu_G\ll\lambda$（\S\ref{sec:08-5}）にちょうど対応し（定理~\ref{thm:08-ftc2} 証明 (iii)），ゆえに同じ名称で呼ばれる．
+\end{remark}
 
 \begin{theorem}[絶対連続関数の微積分学の基本定理]\label{thm:08-ftc2}
 $F\colon[a,b]\to\R$ について次は同値である．
@@ -92,17 +96,21 @@ $F\colon[a,b]\to\R$ について次は同値である．
 このとき $F'=f$ a.e. である．
 \end{theorem}
 \begin{proof}
-\begin{itemize}
-\item[(2)$\Rightarrow$(1)] 互いに素な区間の和 $E=\bigcup(a_i,b_i)$ について $\sum|F(b_i)-F(a_i)|\le\int_E|f|$ で，積分の絶対連続性（演習~\ref{ex:08-s3-abs-cont}）．$F'=f$ a.e. は定理~\ref{thm:08-ftc1}．
-\item[(1)$\Rightarrow$(2)] \emph{(i) 有界変動性.} $\varepsilon=1$ に対する $\delta$ をとり，$[a,b]$ を長さ $<\delta$ の $N$ 個の区間に分けると，各区間上の変動は $\le1$ なので，\textbf{全変動関数}\index{ぜんへんどうかんすう@全変動関数} $V(x)\defeq\sup\sum_j|F(t_j)-F(t_{j-1})|$（$[a,x]$ の分割 $a=t_0<t_1<\dots<t_k=x$ について上限）は $V(b)\le N<\infty$ を満たす（すなわち $F$ は $[a,b]$ 上で\textbf{有界変動}\index{ゆうかいへんどう@有界変動}である）．
-\emph{(ii) $V$ と $V-F$ は単調非減少な絶対連続関数.} 単調性は $V(y)-V(x)\ge|F(y)-F(x)|$（$x<y$）から．絶対連続性：互いに素な区間 $(a_i,b_i)$, $\sum(b_i-a_i)<\delta$ について，各 $[a_i,b_i]$ の分割を合わせたものも総長 $<\delta$ なので $\sum(V(b_i)-V(a_i))\le\varepsilon$．
-\emph{(iii) 単調非減少で絶対連続な $G$ について.} $G$ は連続なので，Lebesgue--Stieltjes 測度 $\mu_G$（定理~\ref{thm:08-stieltjes}，$G$ を $[a,b]$ の外で定数に延長）について $\mu_G\ll\lambda$ を示す．$\lambda(E)=0$, $E\subset(a,b)$ とし，$\varepsilon$ に対する $\delta$ をとる．外正則性から開集合 $U\supset E$, $\lambda(U)<\delta$ がとれ（$U$ を $U\cap(a,b)$ に取り替えて $U\subset(a,b)$ としてよい），$U$ は互いに素な開区間の可算和 $\bigsqcup(c_i,d_i)$ である（$U$ 上で「$x,y$ を結ぶ閉区間が $U$ に含まれる」という同値関係の同値類が $U$ の連結成分である開区間をなし，各開区間が有理数を含むことから可算個に限る）．有限部分和について $\sum_{i\le m}(G(d_i)-G(c_i))<\varepsilon$ なので，$G$ の連続性から $\mu_G(U)=\sum_i(G(d_i)-G(c_i))\le\varepsilon$，したがって $\mu_G(E)=0$．Radon--Nikodym の定理（定理~\ref{thm:08-radon-nikodym}）により $g\ge0$, $g\in L^1([a,b])$ で $G(x)-G(a)=\mu_G((a,x])=\int_a^xg$．
-\emph{(iv)} $F=V-(V-F)$ に (iii) を適用して差をとる．
-\end{itemize}
+\emph{(2)$\Rightarrow$(1).} 互いに素な開区間の和 $E=\bigcup_{i=1}^m(a_i,b_i)$ について $\sum_{i=1}^m|F(b_i)-F(a_i)|\le\int_E|f|\,\dd\lambda$ であり，積分の絶対連続性（演習~\ref{ex:08-s3-abs-cont}）から従う．$F'=f$ a.e. は定理~\ref{thm:08-ftc1} による．
+
+\emph{(1)$\Rightarrow$(2).} 以下の四段階で示す．
+
+\emph{(i) 有界変動性.} $\varepsilon=1$ に対する $\delta$ をとり，$[a,b]$ を長さ $<\delta$ の $N$ 個の区間に分けると，各区間上の変動は $\le1$ なので，\textbf{全変動関数}\index{ぜんへんどうかんすう@全変動関数} $V(x)\defeq\sup\sum_j|F(t_j)-F(t_{j-1})|$（$[a,x]$ の分割 $a=t_0<t_1<\dots<t_k=x$ について上限）は $V(b)\le N<\infty$ を満たす（すなわち $F$ は $[a,b]$ 上で\textbf{有界変動}\index{ゆうかいへんどう@有界変動}である）．
+
+\emph{(ii) $V$ と $V-F$ は単調非減少な絶対連続関数.} 単調性は $V(y)-V(x)\ge|F(y)-F(x)|$（$x<y$）から従う．絶対連続性については，互いに素な区間 $(a_i,b_i)$, $\sum(b_i-a_i)<\delta$ に対して各 $[a_i,b_i]$ の分割を合わせたものも総長 $<\delta$ なので $\sum(V(b_i)-V(a_i))\le\varepsilon$ を得る．
+
+\emph{(iii) 単調非減少で絶対連続な $G$ について.} $G$ は連続なので，Lebesgue--Stieltjes 測度 $\mu_G$（定理~\ref{thm:08-stieltjes}，$G$ を $[a,b]$ の外で定数に延長）について $\mu_G\ll\lambda$ を示す．$\lambda(E)=0$, $E\subset(a,b)$ とし，$\varepsilon>0$ に対する $\delta$ をとる．外正則性から $E\subset U\subset(a,b)$ かつ $\lambda(U)<\delta$ を満たす開集合 $U$ がとれる（必要に応じて $U\cap(a,b)$ に取り替える）．$\R$ の開集合 $U$ は互いに素な開区間の可算和 $\bigsqcup_i(c_i,d_i)$ に分解される（$U$ 上で「$x,y$ を結ぶ閉区間が $U$ に含まれる」という同値関係の同値類が連結成分たる開区間をなし，各開区間が有理数を含むことから可算個に限る）．有限部分和について $\sum_{i\le m}(G(d_i)-G(c_i))<\varepsilon$ なので，$G$ の連続性から $\mu_G(U)=\sum_i(G(d_i)-G(c_i))\le\varepsilon$，したがって $\mu_G(E)=0$ である．Radon--Nikodym の定理（定理~\ref{thm:08-radon-nikodym}）により $g\ge0$, $g\in L^1([a,b])$ で $G(x)-G(a)=\mu_G((a,x])=\int_a^x g(t)\,\dd t$ を満たすものが存在する．
+
+\emph{(iv) 一般の場合.} $F=V-(V-F)$ に (iii) を適用して差をとればよい．
 \end{proof}
 
 \begin{example}[Cantor 関数]
-Cantor 関数 $F$ は連続・単調非減少で $F'=0$ a.e.（Cantor 集合の補集合の各開区間上で一定値，すなわち\textbf{局所定数}\index{きょくしょていすう@局所定数}）だが $F(1)-F(0)=1\ne\int_0^1F'$．定理~\ref{thm:08-ftc2} により $F$ は絶対連続でない．
+Cantor 関数 $F$（\S\ref{sec:08-2}・図~\ref{fig:08-cantor-function} 参照）は連続・単調非減少で $F'=0$ a.e.（Cantor 集合の補集合の各開区間上で一定値，すなわち\textbf{局所定数}\index{きょくしょていすう@局所定数}）だが $F(1)-F(0)=1\ne\int_0^1F'$．定理~\ref{thm:08-ftc2} により $F$ は絶対連続でない．
 \end{example}
 
 \begin{corollary}[部分積分]\label{cor:08-parts}

@@ -11,6 +11,8 @@ X\text{ が\textbf{弧状連結}}&\defiff\forall x,y\in X\ \exists\gamma\colon[0
 各点の任意の近傍が連結な（弧状連結な）近傍を含むとき\textbf{局所連結}（\textbf{局所弧状連結}）という．$x$ を含む連結部分集合全体の和を $x$ の\textbf{連結成分}という．
 \end{definition}
 
+部分集合 $A\subset X$ が連結であるとは，$A$ に部分空間位相を入れた空間が連結であることをいう（たとえば $\R$ の部分集合 $A=[0,1]\cup[2,3]$ において，$[0,1]$ は $\R$ で開ではないが $A$ の部分空間位相では $(-1,3/2)\cap A=[0,1]$ より開かつ閉であるため $A$ は連結でない）．
+
 \begin{proposition}[連結性の基本性質]\label{prop:05-connected}
 \begin{enumerate}
 \item $\R$ の部分集合が連結 $\Leftrightarrow$ 区間．
@@ -34,9 +36,35 @@ X\text{ が\textbf{弧状連結}}&\defiff\forall x,y\in X\ \exists\gamma\colon[0
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[連結成分が位相的直和にならない例と局所連結性の役割]
+\begin{itemize}
+\item \textbf{連結成分が開集合とは限らない例}：有理数空間 $\Q$ の連結成分は各一点集合 $\{q\}$ である（演習~\ref{ex:05-s6-components}）が，一点集合は $\Q$ の開集合ではない．もし $\Q$ が連結成分の位相的直和 $\bigsqcup_{q\in\Q}\{q\}$ と同相なら $\Q$ は離散空間になってしまうため，連結成分への分割は一般には位相的直和と一致しない．
+\item \textbf{局所連結性の役割}：一方，空間 $X$ が\textbf{局所連結}であれば，各点 $x$ の連結成分 $C$ は $x$ の連結な近傍を含むため開集合となり，したがって $X$ は連結成分の位相的直和 $\bigsqcup C_\lambda$ と同相になる．
+\end{itemize}
+\end{remark}
+
 \begin{example}[連結だが弧状連結でない空間]\label{ex:05-sine-curve}
 $S=\{(x,\sin(1/x))\st0<x\le1\}$ の閉包 $\bar S=S\cup(\{0\}\times[-1,1])$（位相幾何学者の正弦曲線）は，$S$ が連結（$(0,1]$ の連続像）なので (4) により連結だが，弧状連結でない（\chref{ch:03} 演習~\ref{ex:03-s1-closure}）．
 \end{example}
+
+位相幾何学者の正弦曲線 $\bar S$ の概形を図~\ref{fig:05-sine-curve} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \draw[->] (-0.4,0) -- (5.8,0) node[right,font=\footnotesize] {$x$};
+  \draw[->] (0,-1.85) -- (0,1.95) node[above,font=\footnotesize] {$y$};
+  \draw[thick,blue!75!black,domain=1:48,samples=400] plot ({5/\x},{1.35*sin(deg(\x))});
+  \draw[ultra thick,red!75!black] (0,-1.35) -- (0,1.35);
+  \fill[red!75!black] (0,1.35) circle (2pt) node[left,font=\scriptsize] {$(0,1)$};
+  \fill[red!75!black] (0,-1.35) circle (2pt) node[left,font=\scriptsize] {$(0,-1)$};
+  \fill[red!75!black] (0,0) circle (2pt) node[below left,font=\scriptsize] {$p=(0,0)$};
+  \fill[blue!75!black] (5,{1.35*sin(deg(1))}) circle (2pt) node[right,font=\scriptsize] {$(1,\sin 1)$};
+  \node[font=\footnotesize,blue!75!black] at (3.2,1.6) {$S=\{(x,\sin(1/x))\mid 0<x\le 1\}$};
+  \node[font=\scriptsize,red!75!black,align=left] at (1.55,-1.6) {集積線分 $\{0\}\times[-1,1]$\\（$x\downarrow 0$ で無限振動）};
+\end{tikzpicture}
+\caption{位相幾何学者の正弦曲線 $\bar S = S\cup(\{0\}\times[-1,1])$（例~\ref{ex:05-sine-curve}）．$S$ の閉包ゆえ連結だが，$x\downarrow 0$ での無限振動により縦線分 $\{0\}\times[-1,1]$ と $S$ を連続な道で結べず弧状連結ではない．}\label{fig:05-sine-curve}
+\end{figure}
 
 \begin{corollary}[中間値の定理]
 連結空間 $X$ 上の連続関数 $f\colon X\to\R$ について $f(X)$ は区間である．

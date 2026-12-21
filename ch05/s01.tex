@@ -2,6 +2,8 @@
 
 \subsection{位相の定義}
 
+\chref{ch:03} 命題~\ref{prop:03-open-basic}(2) で見たように，$\R^n$ の開集合全体は「任意個の和」と「有限個の共通部分」で閉じている．距離を用いずにこの最小限の性質だけを公理として抽出したのが位相空間である．
+
 \begin{definition}[位相空間]\label{def:05-topology}
 \index{いそう@位相}\index{いそうくうかん@位相空間}\index{かいしゅうごう@開集合}\index{へいしゅうごう@閉集合}%
 集合 $X$ の部分集合族 $\mathcal O\subset\mathcal P(X)$ が
@@ -34,6 +36,10 @@ A^\circ&\defeq\{x\st A\text{ は }x\text{ の近傍}\}\quad(\textbf{内部}),\\
 \end{align*}
 $x$ の近傍の全体を $\mathcal N_x$ と書く．$\bar A=X$ のとき $A$ は\textbf{稠密}であるという．可算な稠密部分集合をもつ空間を\textbf{可分}という．また点列 $(x_n)_{n\in\N}$ が $x$ に\textbf{収束する}\index{てんれつのしゅうそく@点列の収束}（$x_n\to x$）とは，$\forall N\in\mathcal N_x\ \exists n_0\ \forall n\ge n_0\ (x_n\in N)$ が成り立つことをいう（距離空間では後の \S\ref{sec:01-9} 定義~\ref{def:01-metric-conv} と一致し，後の \S\ref{sec:05-2} のネットの収束の特別な場合である）．
 \end{definition}
+
+\begin{remark}[近傍は開集合とは限らない]
+本書の定義では，点 $x$ の近傍は開集合である必要はない（たとえば $\R$ において閉区間 $[-1,1]$ は開区間 $(-1,1)$ を含むため $0$ の近傍である）．特に開集合である近傍を強調するときは\textbf{開近傍}という．
+\end{remark}
 
 \begin{proposition}[内部と閉包]\label{prop:05-closure}
 \begin{enumerate}
@@ -82,7 +88,7 @@ $\mathcal B\subset\mathcal O$ が\textbf{開基}であるとは
 \end{proof}
 
 \begin{example}
-距離空間は第一可算（$B(x,1/n)$）．$\R^n$ は第二可算（有理中心・有理半径の球）．可分な距離空間は第二可算（可算稠密集合 $D$ について $\{B(q,1/n)\st q\in D\}$）．Sorgenfrey 直線は第一可算かつ可分だが第二可算でない（$x\mapsto$「$x=\min B$ となる開基の元 $B\subset[x,x+1)$」が単射）．
+距離空間は第一可算（$B(x,1/n)$）．$\R^n$ は第二可算（有理中心・有理半径の球）．可分な距離空間は第二可算（可算稠密集合 $D$ について $\{B(q,1/n)\st q\in D\}$）．Sorgenfrey 直線は第一可算かつ可分だが第二可算でない（$x\mapsto$「$x=\min B$ となる開基の元 $B\subset[x,x+1)$」が単射）．また $\R$ の開区間全体 $\{(a,b)\}$ は開基であるが，半直線の族 $\mathcal S=\{(a,\infty),(-\infty,b)\st a,b\in\R\}$ はそのままでは有界な開区間を含まないため開基ではない．しかし有限共通部分 $(a,\infty)\cap(-\infty,b)=(a,b)$ が開基を作るので，$\mathcal S$ は準開基である．
 \end{example}
 
 \subsection{連続写像}
@@ -117,6 +123,10 @@ $f\colon X\to Y$ について次は同値である．
 \item[(b)$\Rightarrow$(a)] $N\in\mathcal N_{f(x)}$ は開集合 $V\ni f(x)$ を含み，$x\in f^{-1}(V)\subset f^{-1}(N)$．
 \end{itemize}
 \end{proof}
+
+\begin{remark}[連続写像と開写像の違い]
+連続性は開集合の\textbf{逆像}が開になる条件であり，\textbf{像}が開になること（開写像）とは別概念である．たとえば定値写像 $f\colon\R\to\R$, $f(x)=0$ は連続だが，開集合 $\R$ の像 $\{0\}$ は開でないため開写像ではない．
+\end{remark}
 
 \begin{example}
 (1) 距離空間の間では，連続性は $\varepsilon$-$\delta$ による定義と一致する．(2) 離散空間からの写像，密着空間への写像はすべて連続．(3) 恒等写像 $(X,\mathcal O_1)\to(X,\mathcal O_2)$ が連続 $\Leftrightarrow$ $\mathcal O_2\subset\mathcal O_1$（$\mathcal O_1$ は $\mathcal O_2$ より\textbf{強い}，細かい）．(4) $S^1\defeq\{z\in\C\st|z|=1\}$ とし，$S^1$ と $[0,2\pi)$ にそれぞれ $\C,\R$ の距離の制限による距離位相を入れると（後の \S\ref{sec:05-6} の部分空間位相と一致する），$[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は連続な全単射だが同相でない（$[0,\pi)$ の像は $S^1$ で開でない：点 $1=e^{\ii 0}$ の任意の $\varepsilon$-球は $t$ が $2\pi$ に近い点の像を含む）．

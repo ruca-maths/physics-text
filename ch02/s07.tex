@@ -1,6 +1,6 @@
 \section{内積空間上の作用素とスペクトル定理}\label{sec:02-7}
 
-本節では $V,W$ を有限次元内積空間とする．
+本節では $V,W$ を有限次元内積空間とし，随伴作用素と自己共役・正規・ユニタリ作用素を定めたうえで，Schur の三角化から本章の中心定理である有限次元スペクトル定理，特異値分解・極分解，および実正規作用素の標準形を証明する．
 
 \subsection{随伴作用素}
 
@@ -43,6 +43,10 @@ P\text{ が\textbf{直交射影}}&\defiff P^2=P=P^*
 と定める．行列についても同様に定め，ユニタリ行列の全体を $\U(n)$，実直交行列の全体を $\Or(n)$，$\det R=1$ を満たす実直交行列の全体を $\SO(n)$ と書く（これらが群をなすことは後の \chref{ch:07} \S\ref{sec:07-1} で扱う）．
 \end{definition}
 
+\begin{remark}[作用素クラスの包含関係と実空間の反例]
+自己共役作用素（とくに正作用素・直交射影）およびユニタリ作用素はすべて正規作用素である（$T^*=T$ や $T^*=T^{-1}$ は $T$ と可換）．逆に正規だが自己共役でもユニタリでもない例として $\C$ 上の $2\ii\,\id$ や $\R^2$ 上の $\begin{pmatrix}1&-1\\1&1\end{pmatrix}$ がある．なお実内積空間 $\R^2$ の $90^\circ$ 回転 $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ は直交（したがって正規）だが実固有値をもたないため，後のスペクトル定理（定理~\ref{thm:02-spectral}）で $\K=\R$ の条件が正規ではなく自己共役に強まる．
+\end{remark}
+
 \begin{proposition}[基本的性質]\label{prop:02-selfadjoint-real}
 \begin{enumerate}
 \item 自己共役作用素の固有値は実数で，相異なる固有値の固有ベクトルは直交する．
@@ -56,7 +60,16 @@ P\text{ が\textbf{直交射影}}&\defiff P^2=P=P^*
 \begin{proof}
 \begin{enumerate}
 \item $Tv=\lambda v$, $\norm v=1$ ならば $\lambda=\ip v{Tv}=\ip{Tv}v=\bar\lambda$．$Tv=\lambda v$, $Tw=\mu w$ ならば $\mu\ip vw=\ip v{Tw}=\ip{Tv}w=\lambda\ip vw$ で，$\lambda\ne\mu$ ならば $\ip vw=0$．
-\item $\K=\C$：分極恒等式と同様に $\ip u{Tw}=\frac14\sum_{k=0}^3\ii^k\ip{\ii^ku+w}{T(\ii^ku+w)}$（展開して確かめる）．自己共役の場合：$\ip u{Tw}+\ip w{Tu}=\frac12(\ip{u+w}{T(u+w)}-\ip{u-w}{T(u-w)})=0$ で，$\ip w{Tu}=\ip{Tw}u=\overline{\ip u{Tw}}$ から $\Re\ip u{Tw}=0$；$u$ を $\ii u$ に（$\K=\R$ では不要）．$\K=\R$ では $\ip u{Tw}=\ip w{Tu}$ なので $\ip u{Tw}=0$．
+\item $\K=\C$ の場合：分極恒等式と同様に
+\[
+\ip u{Tw}=\frac14\sum_{k=0}^3\ii^k\ip{\ii^ku+w}{T(\ii^ku+w)}
+\]
+（展開して確かめる）が成り立つため，$\forall v\ \ip v{Tv}=0$ ならば任意の $u,w$ で $\ip u{Tw}=0$，すなわち $T=0$ である．
+$\K=\R$ で $T$ が自己共役の場合：
+\[
+\ip u{Tw}+\ip w{Tu}=\frac12\bigl(\ip{u+w}{T(u+w)}-\ip{u-w}{T(u-w)}\bigr)=0
+\]
+であり，$\ip w{Tu}=\ip{Tw}u=\ip u{Tw}$ なので $2\ip u{Tw}=0$，すなわち $T=0$ となる（$\K=\R$ で自己共役でないと結論は成り立たない：$\R^2$ の $90^\circ$ 回転 $R_{\pi/2}$ はすべての $v\in\R^2$ で $\ip{v}{R_{\pi/2}v}=0$ だが $R_{\pi/2}\ne0$ である）．
 \item $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{(T-T^*)v}$ と (2)．
 \item $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ と (2)（$T^*T-TT^*$ は自己共役）．$T-\lambda$ も正規なので $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$．直交性は (1) と同様．
 \item $\ip{Uv}{Uw}=\ip v{U^*Uw}$．ノルムの保存から内積の保存は分極恒等式．正規直交基底を正規直交基底に写せば $U^*U=\id$ で，系~\ref{cor:02-inj-surj} から $UU^*=\id$．$Uv=\lambda v$ ならば $\norm v=|\lambda|\norm v$．
@@ -120,7 +133,14 @@ $\K=\C$，$V$ を有限次元内積空間とする．
 \begin{proof}
 \begin{enumerate}
 \item $A^*=A$ より $\ip{Av}{v}\in\R$ であるから $\norm{(A\pm\ii\,\id)v}^2=\norm{Av}^2+\norm v^2\ge\norm v^2$（$\forall v\in V$），ゆえに $A\pm\ii\,\id$ は単射すなわち可逆である（系~\ref{cor:02-inj-surj}）．任意の $v\in V$ に対し $w\defeq(A+\ii\,\id)^{-1}v$ とおくと $\norm{Uv}^2=\norm{(A-\ii\,\id)w}^2=\norm{Aw}^2+\norm w^2=\norm{(A+\ii\,\id)w}^2=\norm v^2$ となり $U$ はユニタリ（分極恒等式，命題~\ref{prop:02-polarization}）である．また $(\id-U)(A+\ii\,\id)=(A+\ii\,\id)-(A-\ii\,\id)=2\ii\,\id$ より $\id-U$ は可逆で $(\id-U)^{-1}=\frac{1}{2\ii}(A+\ii\,\id)$，ゆえに $1\notin\sigma(U)$．さらに $\ii(\id+U)(\id-U)^{-1}=\ii\cdot 2A(A+\ii\,\id)^{-1}\cdot\frac{1}{2\ii}(A+\ii\,\id)=A$．
-\item $U^*=U^{-1}$ かつ $1\notin\sigma(U)$ ならば $A^*=-\ii(\id-U^*)^{-1}(\id+U^*)=-\ii(\id-U^{-1})^{-1}(\id+U^{-1})=\ii(U-\id)^{-1}(-U)(U^{-1}(\id+U))=\ii(\id+U)(\id-U)^{-1}=A$ であり（$\id+U$ と $(\id-U)^{-1}$ の可換性），$A+\ii\,\id=2\ii(\id-U)^{-1}$，$A-\ii\,\id=2\ii U(\id-U)^{-1}$ から $(A-\ii\,\id)(A+\ii\,\id)^{-1}=U$ を得る．
+\item $U^*=U^{-1}$ かつ $1\notin\sigma(U)$ とする．$\id+U$ と $(\id-U)^{-1}$ は可換であり，
+\begin{align*}
+A^* &= -\ii(\id-U^*)^{-1}(\id+U^*)
+     = -\ii(\id-U^{-1})^{-1}(\id+U^{-1}) \\
+    &= \ii(U-\id)^{-1}(-U)\bigl(U^{-1}(\id+U)\bigr)
+     = \ii(\id+U)(\id-U)^{-1}=A
+\end{align*}
+より $A$ は自己共役である．さらに $A+\ii\,\id=2\ii(\id-U)^{-1}$，$A-\ii\,\id=2\ii U(\id-U)^{-1}$ から $(A-\ii\,\id)(A+\ii\,\id)^{-1}=U$ を得る．
 \end{enumerate}
 \end{proof}
 
@@ -135,6 +155,8 @@ $\K=\C$，$V$ を有限次元内積空間とする．
 \begin{proof}
 $u\defeq\tilde A\psi$，$v\defeq\tilde B\psi$ とおくと Cauchy--Schwarz の不等式（定理~\ref{thm:02-cs}）より $(\Delta_\psi A)^2(\Delta_\psi B)^2=\norm u^2\norm v^2\ge|\ip uv|^2=(\Re\ip uv)^2+(\Im\ip uv)^2=\frac14|\ip uv+\ip vu|^2+\frac14|\ip uv-\ip vu|^2$ である．$\tilde A,\tilde B$ は自己共役で $[\tilde A,\tilde B]=[A,B]$ ゆえ，$\ip uv+\ip vu=\ip{\psi}{(\tilde A\tilde B+\tilde B\tilde A)\psi}=\ip\psi{\{\tilde A,\tilde B\}\psi}$ かつ $\ip uv-\ip vu=\ip\psi{[A,B]\psi}$ となり主張を得る．
 \end{proof}
+
+異なる空間の間の線形写像 $T\colon V\to W$ には固有値が定義できず，同じ空間上の作用素でも正規でなければ正規直交固有基底をもたない．しかし入力側 $V$ と出力側 $W$ で別々の正規直交基底を選べば，任意の線形写像を「各軸の非負の拡大率 $s_j$」だけで表せるのが特異値分解である．また極分解 $T=S\sqrt{T^*T}$ は，複素数の極形式 $z=e^{\ii\theta}|z|$（\chref{ch:01} 定理~\ref{thm:01-euler-formula}）における「位相因子（ユニタリ $S$）$\times$ 絶対値（正作用素 $\sqrt{T^*T}$）」の作用素版である．
 
 \begin{theorem}[正作用素の平方根・特異値分解・極分解]\label{thm:02-svd}
 \begin{enumerate}
@@ -154,6 +176,50 @@ $s_j$（\textbf{特異値}）は $T^*T$ の正の固有値の平方根で，$r=\
 \item (2) の記号で $e_1,\dots,e_n$ を $T^*T$ の正規直交固有基底とし，$f_1,\dots,f_r$ を正規直交基底 $f_1,\dots,f_n$ に延長して $Se_j\defeq f_j$ でユニタリ $S$ を定める．$\sqrt{T^*T}e_j=s_je_j$（$j\le r$），$0$（$j>r$）で $Te_j=s_jf_j$（$j\le r$），$0$（$j>r$）なので $S\sqrt{T^*T}=T$．可逆ならば $S=T(\sqrt{T^*T})^{-1}$．
 \end{enumerate}
 \end{proof}
+
+2 次元実空間における特異値分解と極分解の幾何学的作用を図~\ref{fig:02-svd} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {$V=\R^2$（単位円 $S^1$）};
+    \draw[->,black!40] (-1.6,0) -- (1.6,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \draw[thick,blue!75!black] (0,0) circle (1.1);
+    \begin{scope}[rotate=25]
+      \draw[->,very thick,red!75!black] (0,0) -- (1.1,0) node[right,font=\footnotesize] {$e_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,1.1) node[above,font=\footnotesize] {$e_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick] (1.95,0.15) -- (3.15,0.15) node[midway,above,font=\footnotesize] {$\sqrt{T^*T}$};
+  \node[font=\scriptsize,black!70] at (2.55,-0.15) {主軸伸縮};
+  \begin{scope}[shift={(5.1,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {正作用素による伸縮};
+    \draw[->,black!40] (-1.8,0) -- (1.8,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \begin{scope}[rotate=25]
+      \draw[thick,blue!75!black] (0,0) ellipse (1.55 and 0.65);
+      \draw[->,very thick,red!75!black] (0,0) -- (1.55,0) node[right,font=\footnotesize] {$s_1 e_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,0.65) node[above left,font=\footnotesize] {$s_2 e_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick] (7.1,0.15) -- (8.3,0.15) node[midway,above,font=\footnotesize] {$S$};
+  \node[font=\scriptsize,black!70] at (7.7,-0.15) {ユニタリ回転};
+  \begin{scope}[shift={(10.2,0)}]
+    \node[font=\small\bfseries] at (0,2.15) {$W=\R^2$（像 $T(S^1)$）};
+    \draw[->,black!40] (-1.8,0) -- (1.8,0);
+    \draw[->,black!40] (0,-1.6) -- (0,1.6);
+    \begin{scope}[rotate=-30]
+      \draw[thick,blue!75!black] (0,0) ellipse (1.55 and 0.65);
+      \draw[->,very thick,red!75!black] (0,0) -- (1.55,0) node[below right,font=\footnotesize] {$s_1 f_1$};
+      \draw[->,very thick,green!50!black] (0,0) -- (0,0.65) node[above right,font=\footnotesize] {$s_2 f_2$};
+    \end{scope}
+  \end{scope}
+  \draw[->,thick,dashed,black!70] (0.5,-1.75) to[bend right=12] node[midway,below,font=\footnotesize] {$T = S\sqrt{T^*T}$：$v\mapsto \sum_{j=1}^2 s_j\ip{e_j}{v} f_j$（$s_1\ge s_2>0$）} (9.7,-1.75);
+\end{tikzpicture}
+\caption{特異値分解・極分解（定理~\ref{thm:02-svd}）の幾何学的構造．単位円 $S^1$ の正規直交基底 $\{e_1,e_2\}$ が正作用素 $\sqrt{T^*T}$ により主軸方向に特異値 $s_1,s_2$ 倍へ伸縮され，ユニタリ作用素 $S$ により楕円の主軸 $\{s_1 f_1, s_2 f_2\}$ へ回転される．}\label{fig:02-svd}
+\end{figure}
 
 \begin{corollary}[SVD の行列形式・Moore--Penrose 擬似逆行列・Eckart--Young--Mirsky 定理]\label{cor:02-svd-apps}
 \index{Moore-Penroseぎじぎゃくぎょうれつ@Moore--Penrose 擬似逆行列}\index{Eckart-Young-Mirskyのていり@Eckart--Young--Mirsky の定理}%
@@ -176,8 +242,19 @@ AA^+A=A,\qquad A^+AA^+=A^+,\qquad (AA^+)^*=AA^+,\qquad (A^+A)^*=A^+A
 \begin{proof}
 \begin{enumerate}
 \item $U^*AV$ の $(i,j)$ 成分は $\ip{f_i}{Ae_j}=s_j\delta_{ij}$（$j\le r$），$0$（$j>r$）なので $U^*AV=\Sigma$ すなわち $A=U\Sigma V^*$．
-\item $U,V$ がユニタリゆえ $\Sigma\Sigma^+=\mathrm{diag}(I_r,0_{m-r})$，$\Sigma^+\Sigma=\mathrm{diag}(I_r,0_{n-r})$ から 4 条件は直ちに確かめられる．一意性：$X,Y\in M_{n,m}(\K)$ がともに 4 条件を満たすとすると，$AX=A(YA)X=(AY)(AX)$ より $AX=((AY)(AX))^*=(AX)^*(AY)^*=(AX)(AY)=AY$ であり，同様に $XA=X(AY)A=(XA)(YA)=((XA)(YA))^*=(YA)(XA)=YA$ となるから $X=XAX=XAY=YAY=Y$．最小性：$U^*b=\sum_{i=1}^m c_i\tilde e_i$（$\tilde e_i$ は標準基底）とおき $y\defeq V^*x=(y_1,\dots,y_n)^{\mathsf T}$ とおくと，$\norm{Ax-b}^2=\norm{\Sigma y-U^*b}^2=\sum_{j=1}^r|s_j y_j-c_j|^2+\sum_{i=r+1}^m|c_i|^2$ である．よって $\norm{Ax-b}$ が最小となるのは $y_j=c_j/s_j$（$1\le j\le r$）のときに限り，そのうち $\norm x^2=\norm y^2=\sum_{j=1}^r|c_j/s_j|^2+\sum_{j=r+1}^n|y_j|^2$ を最小にするのは $y_j=0$（$j>r$），すなわち $x=V\Sigma^+U^*b=A^+b$ のみである．
-\item $A-A_k=\sum_{j=k+1}^r s_j f_j e_j^*$ であり，直交系 $(e_j),(f_j)$ から任意の $x\in\K^n$ で $\norm{(A-A_k)x}^2=\sum_{j=k+1}^r s_j^2|\ip{e_j}{x}|^2\le s_{k+1}^2\norm x^2$（$x=e_{k+1}$ で等号），およびユニタリ変換の不変性より $\norm{A-A_k}_{\mathrm{HS}}^2=\norm{\Sigma-\Sigma_k}_{\mathrm{HS}}^2=\sum_{j=k+1}^r s_j^2$ である．$\rank B\le k$ に対し $M\defeq A-B$ とおき，$M^*M\ge0$ の正規直交固有基底 $(v_1,\dots,v_n)$ と対応する固有値 $t_1^2\ge t_2^2\ge\dots\ge t_n^2\ge0$（$\norm M=t_1$，$\norm M_{\mathrm{HS}}^2=\tr(M^*M)=\sum_{l=1}^n t_l^2$）をとる（トレースの詳細は \S\ref{sec:02-9} 定義~\ref{def:02-trace}；ここでは固有値の和 $\sum_{l=1}^n t_l^2$ がユニタリ基底の取り方に依らず $\sum_{l=1}^n\norm{Mv_l}^2=\sum_{i,j}|m_{ij}|^2$ に等しいことによる）．任意の $l\in\{1,\dots,r-k\}$ に対し $E_{l+k}\defeq\spn(e_1,\dots,e_{l+k})$（次元 $l+k$），$W_l\defeq\spn(v_1,\dots,v_{l-1})^\perp$（次元 $n-l+1$），および $\dim\ker B=n-\rank B\ge n-k$ を比べると，次元公式（命題~\ref{prop:02-subspace-dim}）の反復適用から $\dim(E_{l+k}\cap\ker B\cap W_l)\ge(l+k)+(n-k)+(n-l+1)-2n=1$ となる．よって単位ベクトル $u\in E_{l+k}\cap\ker B\cap W_l$ がとれ，$Bu=0$ より
+\item $U,V$ がユニタリゆえ $\Sigma\Sigma^+=\mathrm{diag}(I_r,0_{m-r})$，$\Sigma^+\Sigma=\mathrm{diag}(I_r,0_{n-r})$ から 4 条件は直ちに確かめられる．
+
+\emph{一意性．} $X,Y\in M_{n,m}(\K)$ がともに 4 条件を満たすとすると，$AX=A(YA)X=(AY)(AX)$ より $AX=((AY)(AX))^*=(AX)^*(AY)^*=(AX)(AY)=AY$ であり，同様に $XA=X(AY)A=(XA)(YA)=((XA)(YA))^*=(YA)(XA)=YA$ となるから $X=XAX=XAY=YAY=Y$．
+
+\emph{最小性．} $U^*b=\sum_{i=1}^m c_i\tilde e_i$（$\tilde e_i$ は標準基底）とおき $y\defeq V^*x=(y_1,\dots,y_n)^{\mathsf T}$ とおくと，
+\[
+\norm{Ax-b}^2=\norm{\Sigma y-U^*b}^2=\sum_{j=1}^r|s_j y_j-c_j|^2+\sum_{i=r+1}^m|c_i|^2
+\]
+である．よって $\norm{Ax-b}$ が最小となるのは $y_j=c_j/s_j$（$1\le j\le r$）のときに限り，そのうち $\norm x^2=\norm y^2=\sum_{j=1}^r|c_j/s_j|^2+\sum_{j=r+1}^n|y_j|^2$ を最小にするのは $y_j=0$（$j>r$），すなわち $x=V\Sigma^+U^*b=A^+b$ のみである．
+
+\item $A-A_k=\sum_{j=k+1}^r s_j f_j e_j^*$ であり，直交系 $(e_j),(f_j)$ から任意の $x\in\K^n$ で $\norm{(A-A_k)x}^2=\sum_{j=k+1}^r s_j^2|\ip{e_j}{x}|^2\le s_{k+1}^2\norm x^2$（$x=e_{k+1}$ で等号），およびユニタリ変換の不変性より $\norm{A-A_k}_{\mathrm{HS}}^2=\norm{\Sigma-\Sigma_k}_{\mathrm{HS}}^2=\sum_{j=k+1}^r s_j^2$ である．
+
+次に一般の $\rank B\le k$ に対し $M\defeq A-B$ とおき，$M^*M\ge0$ の正規直交固有基底 $(v_1,\dots,v_n)$ と対応する固有値 $t_1^2\ge t_2^2\ge\dots\ge t_n^2\ge0$（$\norm M=t_1$，$\norm M_{\mathrm{HS}}^2=\tr(M^*M)=\sum_{l=1}^n t_l^2$）をとる（トレースの詳細は \S\ref{sec:02-9} 定義~\ref{def:02-trace}；ここでは固有値の和 $\sum_{l=1}^n t_l^2$ がユニタリ基底の取り方に依らず $\sum_{l=1}^n\norm{Mv_l}^2=\sum_{i,j}|m_{ij}|^2$ に等しいことによる）．任意の $l\in\{1,\dots,r-k\}$ に対し $E_{l+k}\defeq\spn(e_1,\dots,e_{l+k})$（次元 $l+k$），$W_l\defeq\spn(v_1,\dots,v_{l-1})^\perp$（次元 $n-l+1$），および $\dim\ker B=n-\rank B\ge n-k$ を比べると，次元公式（命題~\ref{prop:02-subspace-dim}）の反復適用から $\dim(E_{l+k}\cap\ker B\cap W_l)\ge(l+k)+(n-k)+(n-l+1)-2n=1$ となる．よって単位ベクトル $u\in E_{l+k}\cap\ker B\cap W_l$ がとれ，$Bu=0$ より
 \[
 t_l^2\ge\sum_{j=l}^n t_j^2|\ip{v_j}{u}|^2=\ip{u}{M^*Mu}=\norm{Mu}^2=\norm{Au}^2=\sum_{j=1}^{l+k}s_j^2|\ip{e_j}{u}|^2\ge s_{l+k}^2.
 \]

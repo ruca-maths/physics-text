@@ -21,8 +21,58 @@ $\tau,\tau'$ が $y$ でのみ異なるとき，$|H_{\{x\}}^\tau(s)-H_{\{x\}}^{\
 \end{proof}
 
 \begin{remark}[相転移と圧力・自由エネルギーの非解析性]
-相転移のもう一つの特徴づけは，無次元化圧力 $p(\beta,h)$（したがって $\beta>0$ では Helmholtz の自由エネルギー密度 $f(\beta,h)=-\beta^{-1}p(\beta,h)$）の非解析性である．例えば Ising 模型では，$h$ についての右微分と左微分 $\partial_h^\pm p(\beta,0)$ が異なることと，正の磁化をもつ Gibbs 測度 $\mu^+$ と負の磁化をもつ $\mu^-$ が異なることが同値である（$\partial_h^\pm p(\beta,0)=\beta\langle\sigma_0\rangle_{\mu^\pm}$；\RLabel{引用}\cite{T06}）．一般には「Gibbs 測度の非一意性」と「圧力の非微分可能性」は，圧力の接汎関数の非一意性（並進不変 Gibbs 測度の非一意性）として変分原理（\S\ref{sec:50-7}）を通じて結びつく．具体的な模型での相転移の証明（Peierls の議論）は \chref{ch:51} で行う．
+相転移のもう一つの特徴づけは，無次元化圧力 $p(\beta,h)$（したがって $\beta>0$ では Helmholtz の自由エネルギー密度 $f(\beta,h)=-\beta^{-1}p(\beta,h)$）の非解析性である．例えば Ising 模型では，$h$ についての右微分と左微分 $\partial_h^\pm p(\beta,0)$ が異なることと，正の磁化をもつ Gibbs 測度 $\mu^+$ と負の磁化をもつ $\mu^-$ が異なることが同値である（$\partial_h^\pm p(\beta,0)=\beta\langle\sigma_0\rangle_{\mu^\pm}$；\RLabel{引用}\cite{T06}）．一般には「Gibbs 測度の非一意性」と「圧力の非微分可能性」は，圧力の接汎関数の非一意性（並進不変 Gibbs 測度の非一意性）として変分原理（\S\ref{sec:50-7}）を通じて結びつく．具体的な模型での相転移の証明（Peierls の議論）は \chref{ch:51} で行う（図~\ref{fig:50-extremal-pressure-kink}）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=stealth]
+  % Left panel (a): Choquet simplex / segment of Gibbs measures for beta > beta_c
+  \begin{scope}
+    \node[font=\scriptsize,gray!80!black] at (2.1,2.65) {Gibbs 測度の凸集合 $\mathcal G(\beta\Phi)$（$\beta>\beta_c$）};
+    % Segment [mu^-, mu^+]
+    \draw[blue!85!black,line width=2pt] (0.5,1.45) -- (3.7,1.45);
+    \fill[blue!85!black] (0.5,1.45) circle (3pt) (3.7,1.45) circle (3pt);
+    \fill[orange!85!black] (2.35,1.45) circle (2.6pt);
+    \node[blue!85!black,above,font=\small] at (0.5,1.58) {$\mu^-$};
+    \node[blue!85!black,above,font=\small] at (3.7,1.58) {$\mu^+$};
+    \node[blue!75!black,below,font=\scriptsize,align=center] at (0.5,1.32) {純粋相\\$m=-m^*$};
+    \node[blue!75!black,below,font=\scriptsize,align=center] at (3.7,1.32) {純粋相\\$m=+m^*$};
+    \node[orange!80!black,above,font=\scriptsize] at (2.35,1.62) {$\mu=\lambda\mu^++(1-\lambda)\mu^-$};
+    \node[orange!80!black,below,font=\scriptsize] at (2.35,1.25) {混合相（非エルゴード）};
+    % Single point comparison for beta < beta_c
+    \fill[teal!75!black] (2.1,0.22) circle (2.5pt);
+    \node[teal!75!black,right,font=\scriptsize] at (2.25,0.22) {$\beta<\beta_c$: 唯一の純粋相 $\{\mu\}$};
+    \node[font=\small] at (2.1,-0.72) {(a) 極値 Gibbs 測度への Choquet 分解};
+  \end{scope}
+
+  % Right panel (b): Pressure p(beta, h) vs h (smooth vs kink)
+  \begin{scope}[xshift=5.6cm]
+    \draw[->] (-0.1,0) -- (4.3,0) node[right] {$h$};
+    \draw[->] (2.1,-0.25) -- (2.1,2.75) node[above] {$p(\beta,h)$};
+    \node[below right,font=\scriptsize] at (2.1,0) {$0$};
+    % Smooth pressure for beta < beta_c (dashed)
+    \draw[teal!75!black,dashed,thick,domain=0.25:3.95,samples=60]
+      plot (\x, {0.55 + 0.36*(\x-2.1)*(\x-2.1)});
+    % Kinked pressure for beta > beta_c (solid)
+    \draw[blue!85!black,very thick,domain=0.25:2.1,samples=40]
+      plot (\x, {0.95 + 0.62*(2.1-\x) + 0.12*(\x-2.1)*(\x-2.1)});
+    \draw[blue!85!black,very thick,domain=2.1:3.95,samples=40]
+      plot (\x, {0.95 + 0.62*(\x-2.1) + 0.12*(\x-2.1)*(\x-2.1)});
+    % Tangent slopes at h=0
+    \draw[red!75!black,dotted,thick] (2.1,0.95) -- (3.35,1.725);
+    \draw[red!75!black,dotted,thick] (2.1,0.95) -- (0.85,1.725);
+    \fill[red!80!black] (2.1,0.95) circle (2.2pt);
+    \node[red!80!black,right,font=\scriptsize] at (2.85,1.40) {傾き $+\beta m^*$};
+    \node[red!80!black,left,font=\scriptsize] at (1.35,1.40) {傾き $-\beta m^*$};
+    \node[blue!85!black,font=\scriptsize,right] at (3.25,2.42) {$\beta>\beta_c$（角あり）};
+    \node[teal!75!black,font=\scriptsize,right] at (3.25,0.95) {$\beta<\beta_c$（滑らか）};
+    \node[font=\small] at (2.1,-0.72) {(b) 外場 $h$ に対する圧力 $p(\beta,h)$ の角};
+  \end{scope}
+\end{tikzpicture}
+\caption{相転移と圧力の非解析性の対応（2 次元強磁性 Ising 模型の模式図）．(a) 低温 $\beta>\beta_c$ では並進不変 Gibbs 測度の集合 $\mathcal G(\beta\Phi)$ が 2 つの純粋相 $\mu^\pm$ を端点とする線分に広がり，任意の Gibbs 測度は一意に凸結合分解される（定理~\ref{thm:50-decomposition}）．(b) これに対応して，圧力 $p(\beta,h)$ は $h=0$ で微分不可能（角）となり，左右の片側微分が $\pm\beta m^*$ を与える．}
+\label{fig:50-extremal-pressure-kink}
+\end{figure}
 
 \begin{remark}[1 次元では相転移は起こらない]
 有限距離の相互作用をもつ 1 次元格子系では Gibbs 測度は一意で，圧力は解析的である（転送行列の Perron--Frobenius 固有値の単純性；演習~\ref{ex:50-end-transfer}）．

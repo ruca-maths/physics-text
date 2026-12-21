@@ -68,10 +68,40 @@ $u_t$ を非圧縮 Euler 方程式（定理~\ref{thm:38-arnold-euler}）の滑�
 \end{enumerate}
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  % Vortex tube
+  \draw[blue!60!black,thick,fill=blue!8]
+    (-3.2,0.85) .. controls (-1.2,0.75) and (1.0,0.45) .. (3.2,0.5)
+    -- (3.2,-0.5) .. controls (1.0,-0.45) and (-1.2,-0.75) .. (-3.2,-0.85) -- cycle;
+  % Initial closed curve gamma at t=0
+  \draw[red!75!black,very thick] (-2.2,0) ellipse (0.32 and 0.80);
+  \draw[->,red!75!black,thick] (-2.2,0.80) -- (-2.15,0.80);
+  \node[red!75!black,above] at (-2.2,0.90) {$\gamma\ (t=0)$};
+  % Transported closed curve eta_t(gamma) at time t
+  \draw[red!75!black,very thick] (2.1,0) ellipse (0.22 and 0.50);
+  \draw[->,red!75!black,thick] (2.1,0.50) -- (2.15,0.50);
+  \node[red!75!black,above] at (2.1,0.62) {$\eta_t(\gamma)\ (\text{時刻 }t)$};
+  % Flow arrows eta_t
+  \draw[->,thick,dashed,gray!70!black] (-1.8,0.65) .. controls (-0.2,0.55) and (0.8,0.45) .. (1.8,0.42);
+  \draw[->,thick,dashed,gray!70!black] (-1.8,-0.65) .. controls (-0.2,-0.55) and (0.8,-0.45) .. (1.8,-0.42);
+  \node[gray!60!black,above] at (0,0.56) {流れ $\eta_t$};
+  % Vorticity arrows inside tube
+  \draw[->,blue!75!black,thick] (-1.5,0) -- (-0.2,0) node[midway,below] {\scriptsize 渦管 ($\boldsymbol\omega=\operatorname{rot}\mathbf u$)};
+  \draw[->,blue!75!black,thick] (0.5,0) -- (1.6,0);
+  % Conservation formula
+  \node[below] at (0,-1.15) {循環保存：$\displaystyle\oint_{\gamma}u_0^\flat=\oint_{\eta_t(\gamma)}u_t^\flat=\iint\omega_t=\text{一定}$};
+\end{tikzpicture}
+\caption{Kelvin の循環定理と Helmholtz の渦度輸送：流れ $\eta_t$ に運ばれる物質閉曲線 $\eta_t(\gamma)$ に沿う循環（およびそれを貫く渦管の渦度流束）は時間によらず保存する．}\label{fig:38-kelvin-circulation}
+\end{figure}
+
 \begin{remark}[剛体との双対性：$\SO(3)$ と $\mathcal D_{\vol}(M)$ の Lie--Poisson 構造]
 定理~\ref{thm:38-arnold-euler} と定理~\ref{thm:38-kelvin} は，\chref{ch:35} \S\ref{sec:35-8} の剛体力学の精密な無限次元対応物である（\LCited{C03}）：
 \begin{center}
-\begin{tabular}{lll}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.18\linewidth}p{0.28\linewidth}p{0.44\linewidth}}
 \hline
 幾何学的対象 & 剛体（\chref{ch:35} \S\ref{sec:35-8}） & 非圧縮完全流体（本節） \\
 \hline

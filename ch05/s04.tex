@@ -12,6 +12,10 @@
 T1 かつ正則を \textbf{T3}，T1 かつ正規を \textbf{T4} という．T4 $\Rightarrow$ T3 $\Rightarrow$ T2 $\Rightarrow$ T1．
 \end{definition}
 
+\begin{remark}[T1 の仮定の必要性]
+T1 を仮定しない「正則」「正規」だけでは T2（Hausdorff）は従わない．たとえば 2 点以上の密着空間は空でない真の閉集合をもたないため空虚に正則かつ正規だが，T1 でも T2 でもない．一点集合が閉である（T1）ことを合わせて初めて，T4 $\Rightarrow$ T3 $\Rightarrow$ T2 の階層が成り立つ．
+\end{remark}
+
 \begin{example}
 (1) 距離空間は T4（補題~\ref{lem:05-normal}）．(2) 無限集合上の補有限位相は T1 だが T2 でない（演習~\ref{ex:05-s1-cofinite}）．(3) 原点を二重化した直線は T1 だが T2 でない．(4) Sorgenfrey 平面（Sorgenfrey 直線の積）は T3 だが正規でない（反対角線 $\{(x,-x)\}$ の有理点と無理点の部分が分離できないことが知られる；本書では用いない）．
 \end{example}
@@ -29,9 +33,13 @@ T1 かつ正則を \textbf{T3}，T1 かつ正規を \textbf{T4} という．T4 $
 前半は $A$ と $X\setminus U$ に正規性を適用する（逆も同様）．距離空間：交わらない閉集合 $A,B$ の一方が空ならば $\emptyset$ と $X$ を近傍にとればよいので，$A,B\ne\emptyset$ とする．各 $x\in X$ に対し点と集合の距離を $d(x,A)\defeq\inf_{a\in A}d(x,a)$ で定めると，三角不等式から $|d(x,A)-d(y,A)|\le d(x,y)$（定数 $1$ で Lipschitz 連続，すなわち $1$-Lipschitz；\chref{ch:03} 命題~\ref{prop:03-distance} と同様）であり，閉集合 $A$ について $d(x,A)=0\Leftrightarrow x\in A$．よって $\{x\mid d(x,A)<d(x,B)\}$ と $\{x\mid d(x,A)>d(x,B)\}$ が $A,B$ を分離する交わらない開近傍である．
 \end{proof}
 
+距離空間（たとえば $\R^n$）であれば，交わらない空でない閉集合 $A,B$ を分離する連続関数は $f(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}$ と即座に書ける．次の Urysohn の補題は，距離が一切ない正規空間でも開集合の操作だけから同じ連続関数を構成できることを保証する．
+
 \begin{theorem}[Urysohn の補題]\label{thm:05-urysohn}$X$ が正規，$A,B$ が交わらない閉集合ならば，連続関数 $f\colon X\to[0,1]$ で $f|_A=0$, $f|_B=1$ となるものが存在する．
 \end{theorem}
 \begin{proof}
+求める連続関数 $f\colon X\to[0,1]$ ができたとすれば，劣レベル集合 $U_r=\{f<r\}$ は $r<s$ で $\bar U_r\subset U_s$ を満たす入れ子の開集合族になるはずである．証明はこの発想を逆にたどり，二進有理数 $r\in Q$ ごとに補題~\ref{lem:05-normal} で入れ子の開集合族 $\{U_r\}$ を構成し，$f(x)=\inf\{r\in Q\st x\in U_r\}$ で関数を復元する．
+
 $[0,1]$ の\textbf{二進有理数}\index{にしんゆうりすう@二進有理数}（$k/2^n$，$n\in\N$, $0\le k\le2^n$ の形の有理数）の集合を $Q$ とする．$U_1\defeq X\setminus B$ とし，補題~\ref{lem:05-normal} により $A\subset U_0$, $\bar U_0\subset U_1$ となる開集合 $U_0$ をとる．分母 $2^n$ の二進有理数について帰納的に，$r<s$ ならば $\bar U_r\subset U_s$ となる開集合 $U_r$ を構成する：$r=(2k+1)/2^{n+1}$ に対し，隣り合う $r_-=k/2^n<r<r_+=(k+1)/2^n$ について $\bar U_{r_-}\subset U_{r_+}$ なので，補題により $\bar U_{r_-}\subset U_r\subset\bar U_r\subset U_{r_+}$ となる $U_r$ をとる．
 $f(x)\defeq\inf\{r\in Q\mid x\in U_r\}$（空集合の下限は $1$）とおく．$A\subset U_0$ より $f|_A=0$，$B\cap U_r=\emptyset$（$r\le1$）より $f|_B=1$．
 連続性：$0<a<1$ とする（$[0,a)$ と $(a,1]$（$0<a<1$）の形の集合は $[0,1]$ の準開基をなす）．$f(x)<a\Leftrightarrow\exists r<a$, $x\in U_r$ なので $f^{-1}([0,a))=\bigcup_{r<a}U_r$ は開．
@@ -39,12 +47,59 @@ $f(x)>a\Leftrightarrow\exists r>a$, $x\notin\bar U_r$ を示す：($\Leftarrow$)
 よって $f^{-1}((a,1])=\bigcup_{r>a}(X\setminus\bar U_r)$ も開．
 \end{proof}
 
+二進有理数で添字づけられた開集合の入れ子構造と構成される連続関数のイメージを図~\ref{fig:05-urysohn} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0,2.35) {(左) 二進有理数添字の入れ子開集合族};
+    \draw[thick,black!60,rounded corners=6pt] (-2.6,-1.7) rectangle (2.6,1.9);
+    \node[font=\scriptsize] at (-2.3,1.65) {$X$};
+    \fill[red!25] (1.6,-1.25) rectangle (2.35,1.45);
+    \draw[thick,red!75!black] (1.6,-1.25) rectangle (2.35,1.45);
+    \node[font=\footnotesize,red!75!black] at (1.98,0.1) {$B$};
+    \draw[dashed,blue!50] (-0.65,0.1) ellipse (2.05 and 1.45);
+    \node[font=\scriptsize,blue!70!black] at (0.85,1.25) {$U_{3/4}$};
+    \draw[thick,blue!65] (-0.95,0.1) ellipse (1.55 and 1.15);
+    \node[font=\scriptsize,blue!75!black] at (0.15,0.95) {$U_{1/2}$};
+    \draw[dashed,blue!80] (-1.2,0.1) ellipse (1.1 and 0.85);
+    \node[font=\scriptsize,blue!85!black] at (-0.45,0.65) {$U_{1/4}$};
+    \draw[thick,blue!90!black] (-1.42,0.1) ellipse (0.72 and 0.56);
+    \node[font=\scriptsize,blue!90!black] at (-1.0,0.45) {$U_0$};
+    \fill[blue!35] (-1.55,0.1) ellipse (0.38 and 0.3);
+    \draw[thick,blue!90!black] (-1.55,0.1) ellipse (0.38 and 0.3);
+    \node[font=\footnotesize,blue!90!black] at (-1.55,0.1) {$A$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,-1.2)}]
+    \node[font=\small\bfseries] at (2.1,3.55) {(右) 構成される連続関数 $f(x)$};
+    \draw[->] (-0.2,0) -- (4.4,0) node[right,font=\scriptsize] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.8) node[above,font=\scriptsize] {$f(x)$};
+    \draw[dotted,black!45] (0,2.2) -- (4.2,2.2);
+    \node[left,font=\scriptsize] at (0,2.2) {$1$};
+    \node[left,font=\scriptsize] at (0,1.1) {$\tfrac12$};
+    \node[left,font=\scriptsize] at (0,0) {$0$};
+    \draw[ultra thick,blue!75!black] (0,0) -- (0.9,0) .. controls (1.6,0) and (2.4,2.2) .. (3.2,2.2) -- (4.2,2.2);
+    \draw[dotted,blue!60] (2.05,0) -- (2.05,1.1) -- (0,1.1);
+    \node[below,font=\scriptsize,blue!90!black] at (0.45,-0.05) {$A$};
+    \node[below,font=\scriptsize,red!75!black] at (3.7,-0.05) {$B$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Urysohn の補題（定理~\ref{thm:05-urysohn}）の証明構造．二進有理数 $r\in Q$ に対し $\bar U_r\subset U_s$（$r<s$）を満たす入れ子開集合族を構成し，その境界を等高線として $f|_A=0$, $f|_B=1$ を満たす連続関数 $f$ を得る．}\label{fig:05-urysohn}
+\end{figure}
+
 \begin{theorem}[Tietze の拡張定理]\label{thm:05-tietze}$X$ が正規，$A\subset X$ が閉，$f\colon A\to[-1,1]$ が連続ならば，連続な拡張 $F\colon X\to[-1,1]$ が存在する．
 \end{theorem}
 \begin{proof}
+証明の方針は，次の主張を用いて $A$ 上の誤差を毎回 $2/3$ 倍以下に縮める連続関数 $h_k$ を順に構成し，その一様収束級数 $F=\sum_{k=0}^\infty h_k$ で拡張を得ることにある．
+
 \emph{主張}：$c>0$ と $|g|\le c$ の連続関数 $g\colon A\to\R$ に対し，$X$ 上の連続関数 $h$ で $|h|\le c/3$, $|g-h|\le2c/3$（$A$ 上）となるものがある．実際 $A_\pm=\{\pm g\ge c/3\}$ は交わらない閉集合なので，Urysohn の補題による $[0,1]$ 値関数 $u$（$A_-$ で $0$，$A_+$ で $1$）から $h=\frac c3(2u-1)$ とすればよい．
 $g_0=f$ に主張を適用して $h_0$，$g_1=f-h_0$（$|g_1|\le2/3$）に適用して $h_1$（$|h_1|\le\frac13\cdot\frac23$）…と続けると，$|f-\sum_{k\le n}h_k|\le(2/3)^{n+1}$ on $A$，$|h_k|\le\frac13(2/3)^k$．一般の集合 $X$ 上でも一様ノルム $\norm g_\infty\defeq\sup_{x\in X}|g(x)|$ による一様収束（$\lim_{n\to\infty}\norm{S_n-F}_\infty=0$）と Weierstrass の M 判定法（\chref{ch:01} 定義~\ref{def:01-uniform}, 定理~\ref{thm:01-M-test}）は同様に成り立ち，各 $x$ における絶対収束極限 $F=\sum_{k=0}^\infty h_k$ に部分和 $S_n=\sum_{k=0}^nh_k$ が一様収束する．位相空間 $X$ 上の連続関数列の一様収束極限も連続である（$x\in X$, $\varepsilon>0$ に対し $\norm{S_N-F}_\infty<\varepsilon/3$ となる $N$ をとり，$S_N$ の連続性から $|S_N(y)-S_N(x)|<\varepsilon/3$ となる近傍 $U\in\mathcal N_x$ をとれば $|F(y)-F(x)|<\varepsilon$；\chref{ch:01} 定理~\ref{thm:01-unif-limit} と同じ議論）．さらに $|F|\le\sum\frac13(2/3)^k=1$，$F|_A=f$．
 \end{proof}
+
+\begin{remark}[閉集合仮定の必要性]
+定理~\ref{thm:05-tietze} で $A$ が閉集合である仮定は外せない．たとえば $X=\R$ で $A=(0,1]$（閉でない）上の有界連続関数 $f(x)=\sin(1/x)$ は $x\to0$ で極限をもたないため，$\R$ 全体の連続関数へ拡張できない．
+\end{remark}
 
 \begin{corollary}[非有界関数の拡張]\label{cor:05-tietze-R}
 $X$ が正規，$A$ が閉，$f\colon A\to\R$ が連続ならば，連続な拡張 $F\colon X\to\R$ が存在する．

@@ -1,5 +1,7 @@
 \section{ノルム空間・Banach 空間・有界作用素}\label{sec:09-1}
 
+本節では，ノルム空間・Banach 空間および有界線形作用素の基本概念を定義し，有限次元との決定的な違い（単位球のコンパクト性）と，商空間・BLT 定理・完備化・Neumann 級数といった基本構成を確立する．
+
 \begin{definition}[ノルム空間・有界作用素]\label{def:09-normed}
 \index{のるむ@ノルム}\index{のるむくうかん@ノルム空間}\index{Banachくうかん@Banach 空間}\index{ゆうかい@有界}\index{そうついくうかん@双対空間}%
 $\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{ノルム}であるとは
@@ -12,6 +14,15 @@ $\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{
 \]
 となることをいう．有界作用素の全体を $\Bop(X,Y)$，$\Bop(X)=\Bop(X,X)$，$X^*=\Bop(X,\K)$（\textbf{双対空間}）と書く．
 \end{definition}
+
+\begin{remark}[作用素の有界性と作用素ノルムの同値な表現]\label{rem:09-opnorm}
+線形写像 $T\colon X\to Y$（$T\ne 0$）の値域はスカラー倍で閉じるため，実数値関数の意味で有界（像全体が一つの球に収まる）になることはない．作用素の「有界性」とは，単位球などの有界集合を有界集合に写すことを意味する．作用素ノルムについては，ノルムの斉次性から次の四つの表現がすべて一致する（$X\ne\{0\}$ のとき）：
+\[
+\norm T=\sup_{\norm x\le 1}\norm{Tx}=\sup_{\norm x=1}\norm{Tx}=\sup_{x\ne 0}\frac{\norm{Tx}}{\norm x}=\inf\{C\ge 0\st \forall x\in X,\ \norm{Tx}\le C\norm x\}.
+\]
+とくにすべての $x\in X$ に対し基本不等式 $\norm{Tx}\le\norm T\norm x$ が成り立つ．
+\end{remark}
+
 \begin{proposition}\label{prop:09-bounded}(1) 線形写像について，有界 $\Leftrightarrow$ 連続 $\Leftrightarrow$ $0$ で連続．
 (2) $Y$ が Banach 空間ならば $\Bop(X,Y)$ は作用素ノルムについて Banach 空間である．特に $X^*$ は常に Banach 空間．
 (3) $\norm{ST}\le\norm S\norm T$．
@@ -23,14 +34,20 @@ $\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{
 
 \begin{example}\label{ex:09-spaces}
 \index{c0@$c_0$}\index{c00@$c_{00}$}%
-$\ell^p$（$1\le p\le\infty$，数え上げ測度の $L^p$），$L^p(X,\mu)$（\chref{ch:08} 定理~\ref{thm:08-lp-complete}），コンパクト Hausdorff 空間 $K$ 上の連続関数の空間 $C(K)$（上限ノルム），$c_0$（$0$ に収束する数列に上限ノルム $\norm x_\infty\defeq\sup_n|x_n|$ を入れた空間）は Banach 空間である．\textbf{有限台の数列}（有限個の項を除き $0$ である数列）の空間 $c_{00}$ は $\ell^p$（$1\le p<\infty$）や $c_0$ のノルムで完備でない．\end{example}
+$\ell^p$（$1\le p\le\infty$，数え上げ測度の $L^p$），$L^p(X,\mu)$（\chref{ch:08} 定理~\ref{thm:08-lp-complete}），コンパクト Hausdorff 空間 $K$ 上の連続関数の空間 $C(K)$（上限ノルム），$c_0$（$0$ に収束する数列に上限ノルム $\norm x_\infty\defeq\sup_n|x_n|$ を入れた空間）は Banach 空間である．\textbf{有限台の数列}（有限個の項を除き $0$ である数列）の空間 $c_{00}$ は $\ell^p$（$1\le p<\infty$）や $c_0$ のノルムで完備でない（例えば列 $x^{(n)}\defeq(1,1/2,\dots,1/n,0,0,\dots)\in c_{00}$ は $p>1$ の $\ell^p$ および $c_0$ で Cauchy 列だが，極限 $(1/k)_{k\ge 1}$ は $c_{00}$ に属さない；$\ell^1$ では $x^{(n)}\defeq(1,1/2^2,\dots,1/n^2,0,\dots)$ が同様の反例を与える）．\end{example}
 
 ノルム空間 $X$ の空でない部分集合 $A,B\subset X$ と点 $x\in X$ に対し，\textbf{点と集合の距離}\index{てんとしゅうごうのきょり@点と集合の距離}を $\dist(x,A)\defeq\inf_{a\in A}\norm{x-a}$，\textbf{集合間の距離}\index{しゅうごうかんのきょり@集合間の距離}を $\dist(A,B)\defeq\inf_{a\in A,b\in B}\norm{a-b}$ と定める（$\R^n$ については \chref{ch:03} 命題~\ref{prop:03-distance} 参照；$K$ がコンパクト，$F$ が閉集合で $K\cap F=\emptyset$ ならば，$x\mapsto\dist(x,F)$ の連続性により同様に $\dist(K,F)>0$ である）．
+
+内積をもつ空間では閉部分空間 $M$ に直交する単位ベクトル（$\dist(x,M)=1$）がとれるが，一般のノルム空間には直交性がない．次の Riesz の補題は，「ほぼ直交する」単位ベクトル（$\dist(x,M)\ge\theta$，$0<\theta<1$）ならば常に構成できることを述べ，無限次元空間の単位球がコンパクトでないこと（定理~\ref{thm:09-unit-ball}）の鍵となる．
 
 \begin{lemma}[Riesz の補題]\label{lem:09-riesz-lemma}$M\subsetneq X$ が閉部分空間ならば，任意の $0<\theta<1$ について $\norm x=1$, $\dist(x,M)\ge\theta$ となる $x$ が存在する．
 \end{lemma}
 \begin{proof}
-$x_0\notin M$, $d=\dist(x_0,M)>0$（$M$ 閉）．$m_0\in M$ を $\norm{x_0-m_0}\le d/\theta$ にとり $x=(x_0-m_0)/\norm{x_0-m_0}$．$m\in M$ について $\norm{x-m}=\norm{x_0-(m_0+\norm{x_0-m_0}m)}/\norm{x_0-m_0}\ge d\theta/d$．
+$x_0\notin M$ とすると，$M$ は閉なので $d\defeq\dist(x_0,M)>0$ である．$d/\theta>d$ より $m_0\in M$ を $\norm{x_0-m_0}\le d/\theta$ を満たすようにとり，$x\defeq(x_0-m_0)/\norm{x_0-m_0}$ とおく．任意の $m\in M$ に対し $m_0+\norm{x_0-m_0}m\in M$ なので
+\[
+\norm{x-m}=\frac{\norm{x_0-(m_0+\norm{x_0-m_0}m)}}{\norm{x_0-m_0}}\ge\frac{d}{d/\theta}=\theta
+\]
+を得る．よって $\dist(x,M)\ge\theta$．
 \end{proof}
 
 \begin{theorem}\label{thm:09-unit-ball}ノルム空間 $X$ の閉単位球がコンパクトであるための必要十分条件は $\dim X<\infty$ である．また有限次元部分空間は閉である．
@@ -58,11 +75,17 @@ $x\in X$ に $D$ の点列 $x_n\to x$ をとると $\norm{Tx_n-Tx_m}\le C\norm{x
 任意のノルム空間 $X$ に対し，Banach 空間 $\hat X$ と等長線形写像 $\iota\colon X\to\hat X$ で $\iota(X)$ が稠密となるものが，等長同型を除いて一意に存在する．
 \end{proposition}
 \begin{proof}
-存在：距離空間としての完備化（\chref{ch:05} 定理~\ref{thm:05-completion}）$\hat X$ において，和 $X\times X\to X$ は一様連続なので（\chref{ch:05} の議論で）一意に連続に延長される．スカラー倍は積空間上では一様連続でないが，各 $a\in\K$ を固定すれば $x\mapsto ax$ は $|a|$-Lipschitz なので $\hat X$ 上へ一意に延長され，$|a\hat x-b\hat x|\le|a-b|\norm{\hat x}$ から $(a,\hat x)\mapsto a\hat x$ は連続である．ノルムも 1-Lipschitz なので延長され，線形空間とノルムの公理は稠密な $X$ 上の等式・不等式の極限として従う．一意性：二つの完備化 $\hat X_1$, $\hat X_2$ について，$X$ 上の恒等写像は稠密部分空間から完備空間への等長線形写像なので，BLT 定理で $T\colon\hat X_1\to\hat X_2$, $S\colon\hat X_2\to\hat X_1$ に延長される．等長性は連続性により延長後も保たれ，$ST$, $TS$ は稠密な $X$ 上で恒等写像に一致するので恒等写像である．よって $T$ は等長同型である．
+\emph{存在.} 距離空間としての完備化（\chref{ch:05} 定理~\ref{thm:05-completion}）$\hat X$ において，和 $X\times X\to X$ は一様連続なので（\chref{ch:05} の議論で）一意に連続に延長される．スカラー倍は積空間上では一様連続でないが，各 $a\in\K$ を固定すれば $x\mapsto ax$ は $|a|$-Lipschitz なので $\hat X$ 上へ一意に延長され，$|a\hat x-b\hat x|\le|a-b|\norm{\hat x}$ から $(a,\hat x)\mapsto a\hat x$ は連続である．ノルムも 1-Lipschitz なので延長され，線形空間とノルムの公理は稠密な $X$ 上の等式・不等式の極限として従う．
+
+\emph{一意性.} 二つの完備化 $\hat X_1$, $\hat X_2$ について，$X$ 上の恒等写像は稠密部分空間から完備空間への等長線形写像なので，BLT 定理（定理~\ref{thm:09-blt}）で $T\colon\hat X_1\to\hat X_2$, $S\colon\hat X_2\to\hat X_1$ に延長される．等長性は連続性により延長後も保たれ，$ST$, $TS$ は稠密な $X$ 上で恒等写像に一致するので恒等写像である．よって $T$ は等長同型である．
 \end{proof}
 
 \begin{proposition}[Neumann 級数]\label{prop:09-neumann}
-$X$ を Banach 空間，$T\in\Bop(X)$, $\norm T<1$ ならば $I-T$ は $\Bop(X)$ で\textbf{可逆}\index{かぎゃく（ゆうかいさようそ）@可逆（有界作用素）}（すなわち $S(I-T)=(I-T)S=I$ となる $S\in\Bop(X)$ が存在する；\chref{ch:02} \S\ref{sec:02-2} の有限次元の場合の拡張）で $(I-T)^{-1}=\sum_{n=0}^\infty T^n$, $\norm{(I-T)^{-1}}\le(1-\norm T)^{-1}$．したがって可逆な作用素の全体は $\Bop(X)$ の開集合で，$A\mapsto A^{-1}$ は連続である．
+$X$ を Banach 空間，$T\in\Bop(X)$ とする．$\norm T<1$ ならば $I-T$ は $\Bop(X)$ で\textbf{可逆}\index{かぎゃく（ゆうかいさようそ）@可逆（有界作用素）}（すなわち $S(I-T)=(I-T)S=I$ となる $S\in\Bop(X)$ が存在する；\chref{ch:02} \S\ref{sec:02-2} の有限次元の場合の拡張）であり，
+\[
+(I-T)^{-1}=\sum_{n=0}^\infty T^n,\qquad \norm{(I-T)^{-1}}\le\frac{1}{1-\norm T}
+\]
+が成り立つ．したがって可逆な作用素の全体は $\Bop(X)$ の開集合であり，写像 $A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
 $\sum\norm{T^n}\le\sum\norm T^n<\infty$ なので級数は収束し（命題~\ref{prop:09-bounded}(2)），$(I-T)\sum_{n\le N}T^n=\bigl(\sum_{n\le N}T^n\bigr)(I-T)=I-T^{N+1}\to I$ なので，和は $I-T$ の両側逆である．$A$ 可逆，$\norm{A^{-1}}\norm{B-A}<1$ ならば $B=A(I-A^{-1}(A-B))$ は可逆で，$B^{-1}-A^{-1}=\sum_{n\ge1}(A^{-1}(A-B))^nA^{-1}$ のノルムは $\norm{B-A}\to0$ で $0$ に収束する．

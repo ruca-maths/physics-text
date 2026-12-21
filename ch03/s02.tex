@@ -1,8 +1,10 @@
 \section{全微分と偏微分}\label{sec:03-2}
 
-本節では $U\subset\R^n$ を開集合とする．
+本節では $U\subset\R^n$ を開集合とし，多変数写像の全微分・偏微分・連鎖律・$C^1$ 級の判定法および平均値不等式を確立する．
 
 \subsection{全微分}
+
+1 変数関数では微分係数 $f'(a)$ を差分商 $(f(a+h)-f(a))/h$ の極限として定義したが，多変数ではベクトル $h\in\R^n$ で割ることができない．そこで 1 変数の同値表現 $f(a+h)=f(a)+f'(a)h+o(|h|)$ に立ち返り，増分 $h$ に線形に作用する写像 $A\in\Hom(\R^n,\R^m)$ による一次近似として全微分を定義する．
 
 \begin{definition}[全微分]\label{def:03-differential}
 \index{びぶんかのう@（全）微分可能}\index{びぶん@微分}%
@@ -19,8 +21,10 @@ $f\colon U\to\R^m$, $a\in U$ とする．線形写像 $A\in\Hom(\R^n,\R^m)$ で
 (1) $Df(a)$ は存在すれば一意である．(2) $f$ が $a$ で微分可能ならば $a$ で連続である．
 \end{proposition}
 \begin{proof}
-(1) $A,B$ がともに条件を満たせば $\norm{(A-B)h}/\norm h\to0$．単位ベクトル $e$ について $h=te$（$t\to0$）とすれば $\norm{(A-B)e}=0$．
-(2) $\norm{f(a+h)-f(a)}\le\norm A\norm h+\norm{r(h)}\to0$．
+\begin{enumerate}
+\item $A,B$ がともに条件を満たせば $\norm{(A-B)h}/\norm h\to0$．単位ベクトル $e$ について $h=te$（$t\to0$）とすれば $\norm{(A-B)e}=0$．
+\item $\norm{f(a+h)-f(a)}\le\norm A\norm h+\norm{r(h)}\to0$．
+\end{enumerate}
 \end{proof}
 
 \begin{definition}[方向微分・偏微分・Jacobi 行列]\label{def:03-partial}
@@ -51,15 +55,20 @@ $m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\pa
 \end{remark}
 
 \begin{example}\label{ex:03-diff-examples}
-(1) 線形写像 $f(x)=Ax$ は $Df(a)=A$（剰余は $0$）．アフィン写像も同様．
-(2) $f(x)=x^{\mathsf T}Bx$（$B$ 対称）は $f(a+h)=f(a)+2a^{\mathsf T}Bh+h^{\mathsf T}Bh$ で $|h^{\mathsf T}Bh|\le\norm B\norm h^2$ なので $Df(a)h=2a^{\mathsf T}Bh$，$\nabla f(a)=2Ba$．
-(3) $f(x)=\norm x$ は $x\ne0$ で $\nabla f(x)=x/\norm x$，$x=0$ で微分可能でない（$\partial_{e_1}$ が存在しない）．
-(4) $\det\colon M_n(\R)\to\R$ は $I$ で $D\det(I)H=\tr H$（成分の公式で $\det(I+H)=1+\tr H+O(\norm H^2)$）．
-(5) $\GL(n,\R)\ni X\mapsto X^{-1}$ は $D(X^{-1})H=-X^{-1}HX^{-1}$（Neumann 級数 \chref{ch:02} 命題~\ref{prop:02-neumann} から $(X+H)^{-1}=X^{-1}-X^{-1}HX^{-1}+O(\norm H^2)$）．
+\begin{enumerate}
+\item 線形写像 $f(x)=Ax$ は $Df(a)=A$（剰余は $0$）．アフィン写像も同様．
+\item $f(x)=x^{\mathsf T}Bx$（$B$ 対称）は $f(a+h)=f(a)+2a^{\mathsf T}Bh+h^{\mathsf T}Bh$ で $|h^{\mathsf T}Bh|\le\norm B\norm h^2$ なので $Df(a)h=2a^{\mathsf T}Bh$，$\nabla f(a)=2Ba$．
+\item $f(x)=\norm x$ は $x\ne0$ で $\nabla f(x)=x/\norm x$，$x=0$ で微分可能でない（$\partial_{e_1}$ が存在しない）．
+\item $\det\colon M_n(\R)\to\R$ は $I$ で $D\det(I)H=\tr H$（成分の公式で $\det(I+H)=1+\tr H+O(\norm H^2)$）．
+\item $\GL(n,\R)\ni X\mapsto X^{-1}$ は $D(X^{-1})H=-X^{-1}HX^{-1}$（Neumann 級数 \chref{ch:02} 命題~\ref{prop:02-neumann} から $(X+H)^{-1}=X^{-1}-X^{-1}HX^{-1}+O(\norm H^2)$）．
+\end{enumerate}
 \end{example}
 
 \begin{example}[偏微分可能だが微分可能でない関数]\label{ex:03-partial-not-diff}
-$f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．$g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0)=0$ はすべての方向微分 $\partial_vg(0)=v_1^2v_2/\norm v^2$ をもつが，これは $v$ について線形でないので微分可能でない．
+\begin{enumerate}
+\item $f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．
+\item $g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$ は原点で連続かつすべての方向微分 $\partial_vg(0)=v_1^2v_2/\norm v^2$ をもつが，これは $v$ について線形でないので全微分可能でない．
+\end{enumerate}
 \end{example}
 
 \subsection{微分の計算規則}
@@ -103,10 +112,18 @@ f(g(a+h))-f(g(a))-BAh=\bigl[f(g(a)+k)-f(g(a))-Bk\bigr]+B\,r_g(h).
 \end{proof}
 
 \begin{example}[極座標での偏微分]
-$f(x,y)$ と $F(r,\theta)=f(r\cos\theta,r\sin\theta)$ について，連鎖律より
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．連鎖律を行列積で表すと
 \[
-\partial_rF=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf,\qquad\partial_\theta F=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf .
+\begin{pmatrix}\partial_r F&\partial_\theta F\end{pmatrix}
+=\begin{pmatrix}\partial_x f&\partial_y f\end{pmatrix}J_\Phi(r,\theta)
+=\begin{pmatrix}\partial_x f&\partial_y f\end{pmatrix}
+\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}
 \]
+となり，成分ごとに
+\[
+\partial_rF=\cos\theta\,\partial_xf+\sin\theta\,\partial_yf,\qquad\partial_\theta F=-r\sin\theta\,\partial_xf+r\cos\theta\,\partial_yf
+\]
+を得る．
 \end{example}
 
 \subsection{\texorpdfstring{$C^1$}{C1} 級写像}
@@ -135,6 +152,18 @@ $\norm{\xi_j-a}\le\norm h$ と偏導関数の連続性から右辺は $o(\norm h
 定理~\ref{thm:03-C1-criterion} の証明において，最初の項 $f(y_1)-f(y_0)=f(a+h_1 e_1)-f(a)$ には平均値定理を用いる必要がなく，$\partial_1 f(a)$ が点 $a$ だけで存在すれば $f(a+h_1 e_1)-f(a)-\partial_1 f(a)h_1=o(|h_1|)$ が従う．したがって $m=1$ の関数 $f\colon U\to\R$ については，$a$ の近傍で $n-1$ 個の偏導関数が存在して $a$ で連続であり，残り 1 個の偏導関数が $a$ で存在するだけで，$f$ は $a$ において全微分可能である．
 \end{remark}
 
+\begin{remark}[正則性概念の包含関係]\label{rem:03-diff-hierarchy}
+多変数関数における主要な正則性概念の間には，次の厳密な包含関係がある：
+\[
+C^1\text{ 級}\implies\text{全微分可能}\implies
+\begin{cases}
+\text{連続},\\
+\text{全方向微分可能}\implies\text{偏微分可能}.
+\end{cases}
+\]
+逆はいずれも一般には成り立たない：全微分可能だが $C^1$ 級でない例として 1 変数の $x^2\sin(1/x)$（\chref{ch:01} 例~\ref{ex:01-x2sin}），連続かつ全方向微分可能だが全微分可能でない例および偏微分可能だが連続でない例として例~\ref{ex:03-partial-not-diff} がある．
+\end{remark}
+
 \begin{proposition}[実数値関数の等式型平均値の定理]\label{prop:03-mvt-scalar}
 $f\colon U\to\R$ が線分 $[x,y]\subset U$ 上の各点で微分可能ならば，ある $\theta\in(0,1)$ が存在して
 \[
@@ -159,6 +188,7 @@ $u=f(y)-f(x)$ とし $\varphi(t)=u\cdot f(x+t(y-x))$ とおく．連鎖律によ
 \norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)}\,\norm{y-x},
 \]
 ここで $z=x+\tau(y-x)$．
+
 最後の主張：$f(x)=c$ となる点の集合は閉（連続性），かつ開（各点の球の上で定数）であり，領域の弧状連結性から $U$ 全体（命題~\ref{prop:03-connected} の議論）．
 \end{proof}
 

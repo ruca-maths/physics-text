@@ -42,6 +42,66 @@ m_i\Delta x_i\le\inf_{[x_{i-1},y]}f\cdot(y-x_{i-1})+\inf_{[y,x_i]}f\cdot(x_i-y).
 一般の場合は一点ずつ加える．$L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$．$P$ について上限，$Q$ について下限をとる．
 \end{proof}
 
+Darboux 上和・下和と細分による単調縮小を図\ref{fig:01-darboux}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries] at (2.3,3.8) {(左) 分割 $P$ による $L(f,P)$ と $U(f,P)$};
+    \fill[blue!16] (0.000,0) rectangle (1.125,1.837);
+    \fill[red!14] (0.000,1.837) rectangle (1.125,2.162);
+    \draw[blue!75!black] (0.000,0) rectangle (1.125,1.837);
+    \draw[red!75!black,densely dashed] (0.000,1.837) rectangle (1.125,2.162);
+    \fill[blue!16] (1.125,0) rectangle (2.250,1.846);
+    \fill[red!14] (1.125,1.846) rectangle (2.250,2.242);
+    \draw[blue!75!black] (1.125,0) rectangle (2.250,1.846);
+    \draw[red!75!black,densely dashed] (1.125,1.846) rectangle (2.250,2.242);
+    \fill[blue!16] (2.250,0) rectangle (3.375,2.242);
+    \fill[red!14] (2.250,2.242) rectangle (3.375,2.899);
+    \draw[blue!75!black] (2.250,0) rectangle (3.375,2.242);
+    \draw[red!75!black,densely dashed] (2.250,2.242) rectangle (3.375,2.899);
+    \fill[blue!16] (3.375,0) rectangle (4.500,2.899);
+    \fill[red!14] (3.375,2.899) rectangle (4.500,3.361);
+    \draw[blue!75!black] (3.375,0) rectangle (4.500,2.899);
+    \draw[red!75!black,densely dashed] (3.375,2.899) rectangle (4.500,3.361);
+    \draw[->] (-0.2,0) -- (4.95,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.45) node[above] {$y$};
+    \draw[very thick,black] plot[smooth] coordinates {(0.000,2.162) (0.075,2.110) (0.150,2.062) (0.225,2.020) (0.300,1.982) (0.375,1.949) (0.450,1.921) (0.525,1.897) (0.600,1.877) (0.675,1.861) (0.750,1.850) (0.825,1.842) (0.900,1.837) (0.975,1.837) (1.050,1.840) (1.125,1.846) (1.200,1.855) (1.275,1.867) (1.350,1.883) (1.425,1.901) (1.500,1.921) (1.575,1.944) (1.650,1.970) (1.725,1.997) (1.800,2.027) (1.875,2.059) (1.950,2.093) (2.025,2.128) (2.100,2.165) (2.175,2.203) (2.250,2.242) (2.325,2.283) (2.400,2.325) (2.475,2.367) (2.550,2.411) (2.625,2.455) (2.700,2.499) (2.775,2.544) (2.850,2.589) (2.925,2.634) (3.000,2.679) (3.075,2.724) (3.150,2.768) (3.225,2.813) (3.300,2.856) (3.375,2.899) (3.450,2.941) (3.525,2.981) (3.600,3.021) (3.675,3.060) (3.750,3.097) (3.825,3.132) (3.900,3.166) (3.975,3.198) (4.050,3.228) (4.125,3.256) (4.200,3.282) (4.275,3.306) (4.350,3.327) (4.425,3.345) (4.500,3.361)};
+    \node[below,font=\scriptsize] at (0,0) {$a=x_0$};
+    \node[below,font=\scriptsize] at (1.125,0) {$x_1$};
+    \node[below,font=\scriptsize] at (2.250,0) {$x_2$};
+    \node[below,font=\scriptsize] at (3.375,0) {$x_3$};
+    \node[below,font=\scriptsize] at (4.500,0) {$b=x_4$};
+    \node[font=\scriptsize,blue!75!black] at (2.25,0.62) {$L(f,P)$};
+    \node[font=\scriptsize,red!75!black] at (1.75,2.9) {$U(f,P)-L(f,P)$};
+  \end{scope}
+  \begin{scope}[xshift=6.3cm]
+    \node[font=\small\bfseries] at (2.5,3.8) {(右) 細分 $P'=P\cup\{y\}$ による縮小};
+    \fill[blue!14] (0.5,0) rectangle (4.500,0.990);
+    \fill[blue!35] (2.580,0.990) rectangle (4.500,2.117);
+    \fill[red!12] (0.5,0.990) rectangle (2.580,2.117);
+    \fill[red!12] (2.580,2.117) rectangle (4.500,2.904);
+    \fill[green!22] (0.5,2.117) rectangle (2.580,2.904);
+    \draw[blue!75!black] (0.5,0) rectangle (4.500,0.990);
+    \draw[blue!75!black,thick] (2.580,0.990) rectangle (4.500,2.117);
+    \draw[red!75!black,densely dashed] (0.5,0.990) rectangle (4.500,2.904);
+    \draw[black!60,dashed] (2.580,0) -- (2.580,2.904);
+    \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0.2,-0.2) -- (0.2,3.45) node[above] {$y$};
+    \draw[very thick,black] plot[smooth] coordinates {(0.500,0.990) (0.580,1.039) (0.660,1.087) (0.740,1.135) (0.820,1.182) (0.900,1.229) (0.980,1.275) (1.060,1.322) (1.140,1.367) (1.220,1.412) (1.300,1.457) (1.380,1.502) (1.460,1.546) (1.540,1.589) (1.620,1.632) (1.700,1.675) (1.780,1.717) (1.860,1.759) (1.940,1.801) (2.020,1.842) (2.100,1.882) (2.180,1.923) (2.260,1.962) (2.340,2.002) (2.420,2.041) (2.500,2.079) (2.580,2.117) (2.660,2.155) (2.740,2.192) (2.820,2.229) (2.900,2.265) (2.980,2.301) (3.060,2.337) (3.140,2.372) (3.220,2.406) (3.300,2.441) (3.380,2.475) (3.460,2.508) (3.540,2.541) (3.620,2.574) (3.700,2.606) (3.780,2.637) (3.860,2.669) (3.940,2.700) (4.020,2.730) (4.100,2.760) (4.180,2.790) (4.260,2.819) (4.340,2.848) (4.420,2.876) (4.500,2.904)};
+    \node[below,font=\scriptsize] at (0.5,0) {$x_{i-1}$};
+    \node[below,font=\scriptsize] at (2.580,0) {$y$};
+    \node[below,font=\scriptsize] at (4.500,0) {$x_i$};
+    \node[left,font=\scriptsize] at (0.2,0.990) {$m_i$};
+    \node[left,font=\scriptsize] at (0.2,2.904) {$M_i$};
+    \node[font=\scriptsize,green!45!black] at (1.52,2.55) {$U$ の減少分};
+    \node[font=\scriptsize,blue!75!black] at (3.55,1.58) {$L$ の増加分};
+  \end{scope}
+\end{tikzpicture}
+\caption{分割 $P$ に対する下 Darboux 和 $L(f,P)$ と上 Darboux 和 $U(f,P)$（左），および細分点 $y\in(x_{i-1},x_i)$ の追加による $L(f,P)\le L(f,P')\le U(f,P')\le U(f,P)$ の幾何学的意味（右；補題~\ref{lem:01-refine}）．}\label{fig:01-darboux}
+\end{figure}
+
 \begin{proposition}[Riemann の可積分条件]\label{prop:01-riemann-crit}
 有界関数 $f$ について
 \[
@@ -61,6 +121,7 @@ f\in\mathcal R([a,b])\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \ \exist
 \end{theorem}
 \begin{proof}
 ($\Leftarrow$) $\varepsilon>0$ に対する $\delta$ と $|P|<\delta$ の分割を一つとる．各 $i$ で $\xi_i$ を $f(\xi_i)>M_i-\varepsilon/(b-a)$ となるようにとれば $U(f,P)<S+\varepsilon<I+2\varepsilon$．同様に $L(f,P)>I-2\varepsilon$．よって $U-L<4\varepsilon$ で可積分，かつ $\int f=I$．
+
 ($\Rightarrow$) $|f|\le B$ とし，$\varepsilon>0$ に対し $U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$（分点数 $k+1$）をとる．$\delta=\varepsilon/(2Bk+1)$ とし，$|P|<\delta$ とする．$P$ の小区間のうち $Q$ の内部分点を含まないものの寄与の和は，$P\cup Q$ の対応する小区間の寄与に等しい．$Q$ の分点を含む小区間は高々 $k$ 個で，その寄与は $U$ と $L$ でそれぞれ高々 $2B\delta$ ずつ変わる．よって
 \[
 U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\varepsilon,
@@ -73,20 +134,27 @@ U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\
 \subsection{可積分関数の例}
 
 \begin{theorem}[連続関数・単調関数の可積分性]\label{thm:01-cont-integrable}
-(1) $f\in C([a,b])$ ならば $f\in\mathcal R([a,b])$．
-(2) $f$ が $[a,b]$ 上で単調ならば $f\in\mathcal R([a,b])$．
-(3) 有界な $f$ が有限個の点を除いて連続ならば $f\in\mathcal R([a,b])$．
+次が成り立つ．
+\begin{enumerate}
+\item $f\in C([a,b])$ ならば $f\in\mathcal R([a,b])$．
+\item $f$ が $[a,b]$ 上で単調ならば $f\in\mathcal R([a,b])$．
+\item 有界な $f$ が有限個の点を除いて連続ならば $f\in\mathcal R([a,b])$．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) Heine--Cantor の定理（定理~\ref{thm:01-unif-cont}）により，$\varepsilon>0$ に対し $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$．$|P|<\delta$ ならば最大値・最小値の定理により各小区間で $M_i-m_i<\varepsilon/(b-a)$ で，$U-L<\varepsilon$．
-(2) 非減少とし，等分割 $x_i=a+i(b-a)/n$ について $U-L=\frac{b-a}n\sum_i(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))\to0$．
-(3) $|f|\le B$ とし，不連続点 $c_1,\dots,c_k$ の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．
+\begin{enumerate}
+\item Heine--Cantor の定理（定理~\ref{thm:01-unif-cont}）により，$\varepsilon>0$ に対し $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$．$|P|<\delta$ ならば最大値・最小値の定理により各小区間で $M_i-m_i<\varepsilon/(b-a)$ で，$U-L<\varepsilon$．
+\item 非減少とし，等分割 $x_i=a+i(b-a)/n$ について $U-L=\frac{b-a}n\sum_i(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))\to0$．
+\item $|f|\le B$ とし，不連続点 $c_1,\dots,c_k$ の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．
+\end{enumerate}
 \end{proof}
 
 \begin{example}\label{ex:01-integrable-examples}
-(1) Dirichlet 関数 $\chi_\Q$ は $[0,1]$ 上で積分可能でない：どの小区間にも有理数と無理数が含まれる（命題~\ref{prop:01-archimedes}）ので，常に $L=0$, $U=1$．
-(2) Thomae 関数（例~\ref{ex:01-continuity-examples}(2)）は $[0,1]$ 上で積分可能で積分は $0$ である：$L(f,P)=0$ は常に成り立つ（無理数はどの小区間にもある）．$0<\varepsilon\le1$ とする．$f\ge\varepsilon$ となる点は有限個（$N$ 個とする；$f(0)=f(1)=1$ なので $N\ge2$）なので，これらの点を含む小区間の長さがすべて $\varepsilon/(2N)$ 以下となる分割 $P$ をとる．各点は高々二つの小区間（分割点に一致するとき）に含まれるので，該当する小区間は高々 $2N$ 個で，その寄与は合計 $2N\cdot1\cdot\varepsilon/(2N)=\varepsilon$ 以下である．他の小区間ではすべての点で $f<\varepsilon$ なので $M_i\le\varepsilon$ で，寄与は合計 $\varepsilon$ 以下．よって $U(f,P)\le2\varepsilon$．
-(3) $\int_0^1x\,\dd x=\frac12$：等分割で $U=\frac1{n^2}\sum_{i=1}^ni=\frac{n+1}{2n}$, $L=\frac{n-1}{2n}$．
+\begin{enumerate}
+\item Dirichlet 関数 $\chi_\Q$ は $[0,1]$ 上で積分可能でない：どの小区間にも有理数と無理数が含まれる（命題~\ref{prop:01-archimedes}）ので，常に $L=0$, $U=1$．
+\item Thomae 関数（例~\ref{ex:01-continuity-examples}(2)）は $[0,1]$ 上で積分可能で積分は $0$ である：$L(f,P)=0$ は常に成り立つ（無理数はどの小区間にもある）．$0<\varepsilon\le1$ とする．$f\ge\varepsilon$ となる点は有限個（$N$ 個とする；$f(0)=f(1)=1$ なので $N\ge2$）なので，これらの点を含む小区間の長さがすべて $\varepsilon/(2N)$ 以下となる分割 $P$ をとる．各点は高々二つの小区間（分割点に一致するとき）に含まれるので，該当する小区間は高々 $2N$ 個で，その寄与は合計 $2N\cdot1\cdot\varepsilon/(2N)=\varepsilon$ 以下である．他の小区間ではすべての点で $f<\varepsilon$ なので $M_i\le\varepsilon$ で，寄与は合計 $\varepsilon$ 以下．よって $U(f,P)\le2\varepsilon$．
+\item $\int_0^1x\,\dd x=\frac12$：等分割で $U=\frac1{n^2}\sum_{i=1}^ni=\frac{n+1}{2n}$, $L=\frac{n-1}{2n}$．
+\end{enumerate}
 \end{example}
 
 \begin{remark}
@@ -113,7 +181,11 @@ $a>b$ のとき $\int_a^bf\defeq-\int_b^af$，$\int_a^af\defeq0$ と定めると
 \item $L(f,P)\le L(g,P)$．
 \item $P$ に $c$ を加えた細分を考えると $U-L$ は二つの区間の和に分かれる．
 \item $\sup_J|f|-\inf_J|f|\le\sup_Jf-\inf_Jf$（$\bigl||x|-|y|\bigr|\le|x-y|$）で可積分．$-|f|\le f\le|f|$ と (2)．
-\item 後半：$\phi$ が連続である閉区間 $J\supset f([a,b])$ と $[\inf f,\sup f]$ の共通部分 $[c,d]$ は $f([a,b])$ を含む有界閉区間で，$\phi$ は $[c,d]$ 上で一様連続かつ有界（$|\phi|\le K$）である．$\varepsilon>0$ に対し $|s-t|<\delta\Rightarrow|\phi(s)-\phi(t)|<\varepsilon$（$\delta<\varepsilon$）．$U(f,P)-L(f,P)<\delta^2$ となる $P$ をとる．$M_i-m_i<\delta$ の小区間では $\phi\circ f$ の振幅 $\le\varepsilon$，そうでない小区間の長さの和は $\sum\Delta x_i\le\delta^2/\delta=\delta$．よって $U(\phi\circ f,P)-L(\phi\circ f,P)\le\varepsilon(b-a)+2K\delta$．前半は $fg=\frac14((f+g)^2-(f-g)^2)$ と $\phi(t)=t^2$．
+\item 後半：$\phi$ が連続である閉区間 $J\supset f([a,b])$ と $[\inf f,\sup f]$ の共通部分 $[c,d]$ は $f([a,b])$ を含む有界閉区間で，$\phi$ は $[c,d]$ 上で一様連続かつ有界（$|\phi|\le K$）である．$\varepsilon>0$ に対し $|s-t|<\delta\Rightarrow|\phi(s)-\phi(t)|<\varepsilon$（$\delta<\varepsilon$）．$U(f,P)-L(f,P)<\delta^2$ となる $P$ をとる．$M_i-m_i<\delta$ の小区間では $\phi\circ f$ の振幅 $\le\varepsilon$ である．一方，$M_i-m_i\ge\delta$ となる添字の集合を $I'$ とすると，
+\[
+\delta\sum_{i\in I'}\Delta x_i\le\sum_{i\in I'}(M_i-m_i)\Delta x_i\le U(f,P)-L(f,P)<\delta^2
+\]
+より $\sum_{i\in I'}\Delta x_i<\delta$ である．よって $U(\phi\circ f,P)-L(\phi\circ f,P)\le\varepsilon(b-a)+2K\delta$．前半は $fg=\frac14((f+g)^2-(f-g)^2)$ と $\phi(t)=t^2$．
 \item 任意の $t\in\R$ について $0\le\int(f+tg)^2=\int f^2+2t\int fg+t^2\int g^2$．2 次式の判別式による．
 \end{enumerate}
 \end{proof}
@@ -132,19 +204,31 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 \subsection{微積分学の基本定理}
 
 \begin{theorem}[微積分学の基本定理]\label{thm:01-ftc}
-(1) $f\in\mathcal R([a,b])$ とし $F(x)\defeq\int_a^xf$ とおくと，$F$ は $[a,b]$ 上 Lipschitz 連続で，$f$ が $c\in[a,b]$ で連続ならば $F$ は $c$ で微分可能で $F'(c)=f(c)$．
-(2) $F\in C([a,b])$ が $(a,b)$ で微分可能で $F'\in\mathcal R([a,b])$（$F'$ を端点で任意に定める）ならば
+次が成り立つ．
+\begin{enumerate}
+\item $f\in\mathcal R([a,b])$ とし $F(x)\defeq\int_a^xf$ とおくと，$F$ は $[a,b]$ 上 Lipschitz 連続で，$f$ が $c\in[a,b]$ で連続ならば $F$ は $c$ で微分可能で $F'(c)=f(c)$．
+\item $F\in C([a,b])$ が $(a,b)$ で微分可能で $F'\in\mathcal R([a,b])$（$F'$ を端点で任意に定める）ならば
 \[
 \int_a^bF'(x)\,\dd x=F(b)-F(a).
 \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) $|f|\le B$ ならば $|F(x)-F(y)|=\bigl|\int_y^xf\bigr|\le B|x-y|$．$f$ が $c$ で連続ならば，$\varepsilon>0$ に対する $\delta$ をとって $0<|h|<\delta$ で
+\begin{enumerate}
+\item $|f|\le B$ ならば $|F(x)-F(y)|=\bigl|\int_y^xf\bigr|\le B|x-y|$．$f$ が $c$ で連続ならば，$\varepsilon>0$ に対する $\delta$ をとって $0<|h|<\delta$ で
 \[
 \Bigl|\frac{F(c+h)-F(c)}h-f(c)\Bigr|=\Bigl|\frac1h\int_c^{c+h}(f(t)-f(c))\,\dd t\Bigr|\le\varepsilon.
 \]
-(2) 任意の分割 $P$ について，平均値の定理により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ となる $\xi_i$ があり，$F(b)-F(a)=\sum F'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$．$P$ について上限・下限をとる．
+\item 任意の分割 $P$ について，平均値の定理により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ となる $\xi_i$ があり，$F(b)-F(a)=\sum F'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$．$P$ について上限・下限をとる．
+\end{enumerate}
 \end{proof}
+
+\begin{remark}[基本定理の仮定の役割と反例]\label{rem:01-ftc-caution}
+\begin{itemize}
+\item \textbf{(1) における $f$ の連続性}：階段関数 $f(x)\defeq 0$（$x<0$），$1$（$x\ge 0$）は $[-1,1]$ 上単調ゆえ可積分であるが，$F(x)=\int_{-1}^x f=\max\{0,x\}$ は $x=0$ で連続であるものの微分可能ではない（$f$ の不連続点では $F'$ が存在するとは限らない）．
+\item \textbf{(2) における $F'\in\mathcal R([a,b])$ の仮定}：微分可能な関数 $F$ であっても，導関数 $F'$ が有界でない，あるいは有界でも Riemann 積分可能でない場合が存在する（例：Volterra 型関数）．そのため Riemann 積分の枠内では $F'\in\mathcal R([a,b])$ の仮定を外せない．
+\end{itemize}
+\end{remark}
 
 \begin{definition}[原始関数]
 \index{げんしかんすう@原始関数}%

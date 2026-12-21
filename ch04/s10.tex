@@ -1,5 +1,7 @@
 \section{解析接続と等角写像}\label{sec:04-10}
 
+本節では，曲線に沿った解析接続と一価性定理から始め，Schwarz の補題による単位円板の自己同型群の決定，Montel の正規族定理を経て，複素幾何の頂点の一つである Riemann の写像定理および Schwarz の鏡像の原理を証明する．
+
 \subsection{解析接続}
 
 \begin{definition}[解析接続]
@@ -8,25 +10,40 @@
 開円板 $D$ とその上の正則関数 $f$ の組 $(f,D)$ を\textbf{関数要素}という．連続曲線 $\gamma\colon[0,1]\to\C$ に沿った\textbf{解析接続}とは，関数要素の族 $(f_t,D_t)_{t\in[0,1]}$ で，$\gamma(t)\in D_t$ であり，各 $t$ に $\delta_t>0$ があって $|s-t|<\delta_t$ ならば $\gamma(s)\in D_t$ かつ $D_s\cap D_t$ 上で $f_s=f_t$ となるものをいう．二つの関数が点 $p$ の近傍で一致するとき，$p$ で\textbf{同じ芽}をもつという．
 \end{definition}
 
+\begin{example}[冪級数の再展開による解析接続]
+$f_0(z)=\sum_{n=0}^\infty z^n$ は $D(0,1)$ 上で $1/(1-z)$ に収束する．中心を $b=\ii/2\in D(0,1)$ に移して展開すると
+\[
+f_1(z)=\sum_{n=0}^\infty\frac{(z-\ii/2)^n}{(1-\ii/2)^{n+1}}
+\]
+となり，その収束半径は $|1-\ii/2|=\frac{\sqrt5}2>1$ であるため，円板 $D(\ii/2,\frac{\sqrt5}2)$ は $D(0,1)$ の外側へはみ出して $f_0$ の解析接続を与える（命題~\ref{prop:04-recenter} の注意も参照）．
+\end{example}
+
 \begin{lemma}[曲線に沿った接続の一意性]\label{lem:04-continuation-unique}
 $(f_t,D_t)$, $(g_t,E_t)$ が同じ曲線 $\gamma$ に沿った解析接続で，$f_0$ と $g_0$ が $\gamma(0)$ で同じ芽をもつならば，すべての $t$ で $f_t$ と $g_t$ は $\gamma(t)$ で同じ芽をもつ．
 \end{lemma}
 \begin{proof}
-$T=\{t\mid f_t,g_t\text{ は }\gamma(t)\text{ で同じ芽をもつ}\}$ とおく．$0\in T$．二つの円板の共通部分は凸なので連結であり，一致の定理により「$f_t$ と $g_t$ が $\gamma(t)$ で同じ芽をもつ」ことは「$D_t\cap E_t$ 上で $f_t=g_t$」と同値である．
-\emph{$T$ は $[0,1]$ 内で相対的に開.} $t\in T$ に対し $s\in[0,1]$, $|s-t|<\min(\delta_t,\delta'_t)$ ならば，$D_s\cap D_t\cap E_s\cap E_t$（凸で $\gamma(s)$ を含む）上で $f_s=f_t=g_t=g_s$．
-\emph{$T$ は $[0,1]$ 内で相対的に閉.} $t\in[0,1]$ について，任意の $\delta>0$ に対し $(t-\delta,t+\delta)\cap[0,1]$ が $T$ と交わるなら，$|s-t|<\min(\delta_t,\delta'_t)$ となる $s\in T$ をとる．同じ凸集合の上で $f_t=f_s=g_s=g_t$ なので，$D_t\cap E_t$ 上で $f_t=g_t$，ゆえに $t\in T$．
-$[0,1]$ は連結なので（\S\ref{sec:04-1} 前の位相についての約束参照）$T=[0,1]$．
+$T=\{t\mid f_t,g_t\text{ は }\gamma(t)\text{ で同じ芽をもつ}\}$ とおく．$0\in T$ である．二つの円板の共通部分は凸なので連結であり，一致の定理により「$f_t$ と $g_t$ が $\gamma(t)$ で同じ芽をもつ」ことは「$D_t\cap E_t$ 上で $f_t=g_t$」と同値である．
+
+\emph{$T$ は $[0,1]$ 内で相対的に開．} $t\in T$ に対し $s\in[0,1]$, $|s-t|<\min(\delta_t,\delta'_t)$ ならば，$D_s\cap D_t\cap E_s\cap E_t$（凸で $\gamma(s)$ を含む）上で $f_s=f_t=g_t=g_s$ となる．
+
+\emph{$T$ は $[0,1]$ 内で相対的に閉．} $t\in[0,1]$ について，任意の $\delta>0$ に対し $(t-\delta,t+\delta)\cap[0,1]$ が $T$ と交わるなら，$|s-t|<\min(\delta_t,\delta'_t)$ となる $s\in T$ をとる．同じ凸集合の上で $f_t=f_s=g_s=g_t$ なので，$D_t\cap E_t$ 上で $f_t=g_t$，ゆえに $t\in T$ である．
+
+$[0,1]$ は連結なので（\S\ref{sec:04-1} 前の位相についての約束参照）$T=[0,1]$ を得る．
 \end{proof}
 
 \begin{theorem}[一価性定理]\label{thm:04-monodromy}
 $H\colon[0,1]\times[0,1]\to\C$ を連続写像で $H(0,u)=z_0$, $H(1,u)=z_1$（端点を固定したホモトピー），$\gamma_u=H(\cdot,u)$ とする．関数要素 $(f,D)$（$z_0\in D$）が，すべての $\gamma_u$ に沿って解析接続できるならば，$\gamma_0$ と $\gamma_1$ に沿った接続の終点での芽は一致する．
 \end{theorem}
 \begin{proof}
-$\gamma_u$ に沿った接続の終点 $z_1$ での芽を $\tau(u)$ とする（補題~\ref{lem:04-continuation-unique} により接続の選び方によらない）．$\tau$ が局所的に定数であることを示せば，$[0,1]$ の連結性から $\tau(0)=\tau(1)$．
-$u$ を固定し，$\gamma=\gamma_u$ に沿った接続 $(f_t,D_t)$ をとる．各 $t$ について $\bar B(\gamma(t),3r_t)\subset D_t$ となる $r_t>0$ をとり，$\delta_t$ を，接続の定義の条件を満たし，かつ $|s-t|<\delta_t\Rightarrow|\gamma(s)-\gamma(t)|<r_t$ となるように小さくとる．開区間 $(t-\delta_t/2,t+\delta_t/2)$ の有限個 $t_1,\dots,t_N$ で $[0,1]$ を覆い，$\varepsilon=\min_jr_{t_j}$ とする．
-(i) $|s-t_j|<\delta_{t_j}$, $|s-t_k|<\delta_{t_k}$ ならば $D_{t_j}\cap D_{t_k}$ 上で $f_{t_j}=f_{t_k}$：凸集合 $D_s\cap D_{t_j}\cap D_{t_k}\ni\gamma(s)$ 上で両者は $f_s$ に等しく，一致の定理を連結な $D_{t_j}\cap D_{t_k}$ に適用する．
-(ii) $\sup_t|\sigma(t)-\gamma(t)|<\varepsilon$ を満たす連続曲線 $\sigma$（端点は $z_0,z_1$）について，各 $s$ に $|s-t_{j(s)}|<\delta_{t_{j(s)}}/2$ となる添字 $j(s)$ を選び $(h_s,B_s)=(f_{t_{j(s)}},D_{t_{j(s)}})$ とおく．$|\sigma(s')-\gamma(t_j)|<\varepsilon+r_{t_j}\le2r_{t_j}$（$|s'-t_j|<\delta_{t_j}$ のとき）なので，$|s'-s|<\delta_{t_{j(s)}}/2$ ならば $\sigma(s')\in B_s$ で，(i) により $B_{s'}\cap B_s$ 上で $h_{s'}=h_s$．よって $(h_s,B_s)$ は $\sigma$ に沿った解析接続である．$j=j(0)$ について $|0-t_j|<\delta_{t_j}$ なので，接続の定義から $D_0\cap D_{t_j}$ 上で $f_0=f_{t_j}=h_0$，すなわち $h_0$ と $f_0$ は $z_0$ で同じ芽をもつ．$s=1$ でも同様に $h_1$ と $f_1$ は $z_1$ で同じ芽をもつ．補題~\ref{lem:04-continuation-unique} により，$\sigma$ に沿った任意の接続の終点の芽は $\tau(u)$ に等しい．
-$H$ は一様連続なので，$|u'-u|$ が小さければ $\sup_t|\gamma_{u'}(t)-\gamma_u(t)|<\varepsilon$ で，(ii) から $\tau(u')=\tau(u)$．
+$\gamma_u$ に沿った接続の終点 $z_1$ での芽を $\tau(u)$ とする（補題~\ref{lem:04-continuation-unique} により接続の選び方によらない）．$\tau$ が局所的に定数であることを示せば，$[0,1]$ の連結性から $\tau(0)=\tau(1)$ が従う．
+
+$u$ を固定し，$\gamma=\gamma_u$ に沿った接続 $(f_t,D_t)$ をとる．各 $t$ について $\bar B(\gamma(t),3r_t)\subset D_t$ となる $r_t>0$ をとり，$\delta_t$ を，接続の定義の条件を満たしかつ $|s-t|<\delta_t\Rightarrow|\gamma(s)-\gamma(t)|<r_t$ となるように小さくとる．開区間 $(t-\delta_t/2,t+\delta_t/2)$ の有限個 $t_1,\dots,t_N$ で $[0,1]$ を覆い，$\varepsilon=\min_jr_{t_j}$ とする．
+
+(i) $|s-t_j|<\delta_{t_j}$, $|s-t_k|<\delta_{t_k}$ ならば $D_{t_j}\cap D_{t_k}$ 上で $f_{t_j}=f_{t_k}$：凸集合 $D_s\cap D_{t_j}\cap D_{t_k}\ni\gamma(s)$ 上で両者は $f_s$ に等しく，一致の定理を連結な $D_{t_j}\cap D_{t_k}$ に適用すればよい．
+
+(ii) $\sup_t|\sigma(t)-\gamma(t)|<\varepsilon$ を満たす連続曲線 $\sigma$（端点は $z_0,z_1$）について，各 $s$ に $|s-t_{j(s)}|<\delta_{t_{j(s)}}/2$ となる添字 $j(s)$ を選び $(h_s,B_s)=(f_{t_{j(s)}},D_{t_{j(s)}})$ とおく．$|\sigma(s')-\gamma(t_j)|<\varepsilon+r_{t_j}\le2r_{t_j}$（$|s'-t_j|<\delta_{t_j}$ のとき）なので，$|s'-s|<\delta_{t_{j(s)}}/2$ ならば $\sigma(s')\in B_s$ で，(i) により $B_{s'}\cap B_s$ 上で $h_{s'}=h_s$ となる．よって $(h_s,B_s)$ は $\sigma$ に沿った解析接続である．$j=j(0)$ について $|0-t_j|<\delta_{t_j}$ なので，接続の定義から $D_0\cap D_{t_j}$ 上で $f_0=f_{t_j}=h_0$，すなわち $h_0$ と $f_0$ は $z_0$ で同じ芽をもつ．$s=1$ でも同様に $h_1$ と $f_1$ は $z_1$ で同じ芽をもつ．補題~\ref{lem:04-continuation-unique} により，$\sigma$ に沿った任意の接続の終点の芽は $\tau(u)$ に等しい．
+
+$H$ は一様連続なので，$|u'-u|$ が小さければ $\sup_t|\gamma_{u'}(t)-\gamma_u(t)|<\varepsilon$ となり，(ii) から $\tau(u')=\tau(u)$ を得る．
 \end{proof}
 
 \begin{corollary}\label{cor:04-monodromy-convex}
@@ -66,32 +83,48 @@ $\phi$ を自己同型，$b=\phi^{-1}(0)$ とし $h=\phi\circ\psi_{-b}$ とお�
 
 \subsection{Montel の定理と Riemann の写像定理}
 
+実の連続関数列（あるいは $C^\infty$ 関数列）は一様有界であっても一様収束部分列をもつとは限らない（例えば $f_n(x)=\sin(nx)$ は $[-1,1]$ 上で $|f_n|\le1$ だが激しく振動し収束部分列をもたない）．しかし正則関数列では，Cauchy の評価により関数値の一様有界性から導関数の一様有界性（同程度連続性）が自動的に従うため，一様有界性だけで広義一様収束する部分列が取り出せる．
+
 \begin{theorem}[Montel]\label{thm:04-montel}
 \index{いちようゆうかい@一様有界}\index{ゆうりてん@有理点}%
 領域 $U$ 上の正則関数の列 $(f_n)$ が各コンパクト集合 $K\subset U$ 上で\textbf{一様有界}（すなわち $\sup_n\sup_K|f_n|<\infty$）ならば，広義一様収束する部分列をもつ．
 \end{theorem}
 \begin{proof}
-\emph{(i) 同程度連続性.} コンパクト $K\subset U$ について $K_\rho=\{z\mid\operatorname{dist}(z,K)\le\rho\}$ とし，$K_{3r}\subset U$ となる $r>0$ をとる（$K$ と $\C\setminus U$ の距離は正）．$M=\sup_n\sup_{K_{3r}}|f_n|$ とすると，$\zeta\in K_{r}$ で $\bar D(\zeta,r)\subset K_{2r}$ なので Cauchy の評価から $|f_n'(\zeta)|\le M/r$．$z,w\in K_r$, $|z-w|<r$ ならば線分 $[z,w]\subset K_{2r}$ の各点 $\zeta$ で $\bar D(\zeta,r)\subset K_{3r}$ なので，$|f_n(z)-f_n(w)|=\bigl|\int_{[z,w]}f_n'\bigr|\le\frac Mr|z-w|$（すなわち $n$ に一様な Lipschitz 評価・同程度連続性が成り立つ）．
-\emph{(ii) 対角線論法.} 実部・虚部が有理数である $U$ の点（\textbf{有理点}）を $q_1,q_2,\dots$ と並べる．$(f_n(q_1))$ は有界なので収束部分列をもつ（\chref{ch:03} 定理~\ref{thm:03-heine-borel}）．その部分列から $q_2$ で収束する部分列をとり，と繰り返して，$k$ 番目の部分列の $k$ 番目の項を並べた列 $(g_m)$ はすべての $q_k$ で収束する．
-\emph{(iii) 広義一様収束.} $K$, $r$, $M$ を (i) のとおりとし，$\varepsilon>0$ について $\delta=\min\{r,\varepsilon r/(3(M+1))\}$ とおく．$K$ はコンパクトで，有理点は稠密なので，$K$ の各点から距離 $<\delta$ にある有理点 $q\in K_r$ の有限集合 $Q$ が存在する．$m,l$ が大きければ $q\in Q$ について $|g_m(q)-g_l(q)|<\varepsilon/3$ で，$z\in K$ に対し $|z-q|<\delta$ の $q\in Q$ をとると
-$|g_m(z)-g_l(z)|\le|g_m(z)-g_m(q)|+|g_m(q)-g_l(q)|+|g_l(q)-g_l(z)|<\varepsilon$．
-よって $(g_m)$ は $K$ 上一様 Cauchy 列であり一様収束する．
+\emph{(i) 同程度連続性．} コンパクト $K\subset U$ について $K_\rho=\{z\mid\operatorname{dist}(z,K)\le\rho\}$ とし，$K_{3r}\subset U$ となる $r>0$ をとる（$K$ と $\C\setminus U$ の距離は正）．$M=\sup_n\sup_{K_{3r}}|f_n|$ とすると，$\zeta\in K_{r}$ で $\bar D(\zeta,r)\subset K_{2r}$ なので Cauchy の評価から $|f_n'(\zeta)|\le M/r$．$z,w\in K_r$, $|z-w|<r$ ならば線分 $[z,w]\subset K_{2r}$ の各点 $\zeta$ で $\bar D(\zeta,r)\subset K_{3r}$ なので，$|f_n(z)-f_n(w)|=\bigl|\int_{[z,w]}f_n'\bigr|\le\frac Mr|z-w|$（すなわち $n$ に一様な Lipschitz 評価・同程度連続性が成り立つ）．
+
+\emph{(ii) 対角線論法．} 実部・虚部が有理数である $U$ の点（\textbf{有理点}）を $q_1,q_2,\dots$ と並べる．$(f_n(q_1))$ は有界なので収束部分列をもつ（\chref{ch:03} 定理~\ref{thm:03-heine-borel}）．その部分列から $q_2$ で収束する部分列をとり，と繰り返して，$k$ 番目の部分列の $k$ 番目の項を並べた列 $(g_m)$ はすべての $q_k$ で収束する．
+
+\emph{(iii) 広義一様収束．} $K$, $r$, $M$ を (i) のとおりとし，$\varepsilon>0$ について $\delta=\min\{r,\varepsilon r/(3(M+1))\}$ とおく．$K$ はコンパクトで有理点は稠密なので，$K$ の各点から距離 $<\delta$ にある有理点 $q\in K_r$ の有限集合 $Q$ が存在する．$m,l$ が大きければ $q\in Q$ について $|g_m(q)-g_l(q)|<\varepsilon/3$ となり，$z\in K$ に対し $|z-q|<\delta$ の $q\in Q$ をとると
+\[
+|g_m(z)-g_l(z)|\le|g_m(z)-g_m(q)|+|g_m(q)-g_l(q)|+|g_l(q)-g_l(z)|<\varepsilon
+\]
+を得る．よって $(g_m)$ は $K$ 上一様 Cauchy 列であり一様収束する．
 \end{proof}
 
 \begin{theorem}[Riemann の写像定理]\label{thm:04-riemann-mapping}
 $U\ne\C$ を単連結な領域とする．このとき正則な全単射 $f\colon U\to\mathbb D$ が存在し，その逆写像も正則である．
 \end{theorem}
 \begin{proof}
-\emph{(i) 平方根の存在.} $U$ 上で $0$ にならない正則関数 $g$ は，$h^2=g$ となる正則関数 $h$ をもつ：$g'/g$ は $U$ 上正則なので，定理~\ref{thm:04-cauchy-homotopy} により原始関数 $L$ をもち，$(ge^{-L})'=0$ から $g=ce^L$（$c\ne0$）．$e^{c_0}=c$ となる $c_0$ をとり（命題~\ref{prop:04-exp}），$h=e^{(L+c_0)/2}$．
-\emph{(ii) $\Sigma\ne\emptyset$.} $z_0\in U$ を固定し，$\Sigma$ を $\phi(z_0)=0$ を満たす単射な正則関数 $\phi\colon U\to\mathbb D$ の全体とする．$a\notin U$ をとり，(i) で $h^2=z-a$ とする．$h$ は単射で，$h(z_1)=-h(z_2)$ ならば平方して $z_1=z_2$, $h(z_1)=0$ となり矛盾するので，$h(U)\cap(-h(U))=\emptyset$．開写像定理により $h(U)$ は円板 $D(w_0,\rho)$ を含むので，$h(U)$ は $D(-w_0,\rho)$ と交わらない．$h(U)$ は開集合なので $\bar D(-w_0,\rho)$ の境界の点も $h(U)$ に属さない（属すれば $h(U)$ がその点の近傍として $D(-w_0,\rho)$ の点を含む）．よって $|h(z)+w_0|>\rho$ で，$\phi_0=\rho/(h+w_0)$ は $U$ から $\mathbb D$ への単射な正則関数である．$\psi_{\phi_0(z_0)}\circ\phi_0\in\Sigma$（補題~\ref{lem:04-disc-aut}）．
-\emph{(iii) 極値問題.} $\bar D(z_0,r)\subset U$ とすると，Cauchy の評価から $\phi\in\Sigma$ について $|\phi'(z_0)|\le1/r$．$s=\sup_{\phi\in\Sigma}|\phi'(z_0)|$ とおくと，$\Sigma\ne\emptyset$ と系~\ref{cor:04-inverse}（単射な正則関数の導関数は $0$ にならない）により $0<s<\infty$．$|\phi_n'(z_0)|\to s$ となる $\phi_n\in\Sigma$ をとると，Montel の定理により広義一様収束する部分列があり，極限 $\phi$ は正則で（定理~\ref{thm:04-morera}(2)），$|\phi|\le1$, $\phi(z_0)=0$, $|\phi'(z_0)|=s>0$．$\phi$ は定数でないので最大値原理から $|\phi|<1$，Hurwitz の補題（補題~\ref{lem:04-hurwitz}(2)）から単射．よって $\phi\in\Sigma$．
-\emph{(iv) $\phi$ は全射.} $b\in\mathbb D\setminus\phi(U)$ があったとする．$b\ne0$．$\psi_b\circ\phi$ は $U$ 上で $0$ にならないので，(i) により $g^2=\psi_b\circ\phi$ となる $g$ があり，$g$ は単射で $|g|<1$．$c=g(z_0)$ とおくと $c^2=\psi_b(0)=-b$．$G=\psi_c\circ g\in\Sigma$ で，
+証明は $z_0\in U$ を $0$ に写す単射正則写像 $\phi\colon U\to\mathbb D$ の族 $\Sigma$ の中で，原点での拡大率 $|\phi'(z_0)|$ を最大化する写像が必然的に $\mathbb D$ 全体への全射になる（像に抜けがあれば平方根で引き伸ばして拡大率を真に上げられる）という極値原理に基づく．
+
+\emph{(i) 平方根の存在．} $U$ 上で $0$ にならない正則関数 $g$ は，$h^2=g$ となる正則関数 $h$ をもつ：$g'/g$ は $U$ 上正則なので，定理~\ref{thm:04-cauchy-homotopy} により原始関数 $L$ をもち，$(ge^{-L})'=0$ から $g=ce^L$（$c\ne0$）．$e^{c_0}=c$ となる $c_0$ をとり（命題~\ref{prop:04-exp}），$h=e^{(L+c_0)/2}$ とおけばよい．
+
+\emph{(ii) $\Sigma\ne\emptyset$．} $z_0\in U$ を固定し，$\Sigma$ を $\phi(z_0)=0$ を満たす単射な正則関数 $\phi\colon U\to\mathbb D$ の全体とする．$a\notin U$ をとり，(i) で $h^2=z-a$ とする．$h$ は単射で，$h(z_1)=-h(z_2)$ ならば平方して $z_1=z_2$, $h(z_1)=0$ となり矛盾するので，$h(U)\cap(-h(U))=\emptyset$．開写像定理により $h(U)$ は円板 $D(w_0,\rho)$ を含むので，$h(U)$ は $D(-w_0,\rho)$ と交わらない．$h(U)$ は開集合なので $\bar D(-w_0,\rho)$ の境界の点も $h(U)$ に属さない（属すれば $h(U)$ がその点の近傍として $D(-w_0,\rho)$ の点を含む）．よって $|h(z)+w_0|>\rho$ で，$\phi_0=\rho/(h+w_0)$ は $U$ から $\mathbb D$ への単射な正則関数である．$\psi_{\phi_0(z_0)}\circ\phi_0\in\Sigma$（補題~\ref{lem:04-disc-aut}）．
+
+\emph{(iii) 極値問題．} $\bar D(z_0,r)\subset U$ とすると，Cauchy の評価から $\phi\in\Sigma$ について $|\phi'(z_0)|\le1/r$．$s=\sup_{\phi\in\Sigma}|\phi'(z_0)|$ とおくと，$\Sigma\ne\emptyset$ と系~\ref{cor:04-inverse}（単射な正則関数の導関数は $0$ にならない）により $0<s<\infty$．$|\phi_n'(z_0)|\to s$ となる $\phi_n\in\Sigma$ をとると，Montel の定理により広義一様収束する部分列があり，極限 $\phi$ は正則で（定理~\ref{thm:04-morera}(2)），$|\phi|\le1$, $\phi(z_0)=0$, $|\phi'(z_0)|=s>0$．$\phi$ は定数でないので最大値原理から $|\phi|<1$，Hurwitz の補題（補題~\ref{lem:04-hurwitz}(2)）から単射．よって $\phi\in\Sigma$．
+
+\emph{(iv) $\phi$ は全射．} $b\in\mathbb D\setminus\phi(U)$ があったとする．$b\ne0$ である．$\psi_b\circ\phi$ は $U$ 上で $0$ にならないので，(i) により $g^2=\psi_b\circ\phi$ となる $g$ があり，$g$ は単射で $|g|<1$．$c=g(z_0)$ とおくと $c^2=\psi_b(0)=-b$．$G=\psi_c\circ g\in\Sigma$ で，
 \[
 |G'(z_0)|=\frac{|g'(z_0)|}{1-|c|^2}=\frac{|\psi_b'(0)||\phi'(z_0)|}{2|c|(1-|c|^2)}=\frac{(1-|b|^2)\,s}{2\sqrt{|b|}(1-|b|)}=\frac{1+|b|}{2\sqrt{|b|}}\,s>s
 \]
-（$g'=(\psi_b\circ\phi)'/(2g)$，$0<|b|<1$ では $1+|b|>2\sqrt{|b|}$）．$s$ の定義に反する．
+（$g'=(\psi_b\circ\phi)'/(2g)$，$0<|b|<1$ では $1+|b|>2\sqrt{|b|}$）となり，$s$ の定義に反する．
+
 \emph{(v)} $\phi\colon U\to\mathbb D$ は正則な全単射で，逆写像は系~\ref{cor:04-inverse} により正則である．
 \end{proof}
+
+\begin{remark}[写像の一意性]
+$z_0\in U$ を固定し，正規化条件 $f(z_0)=0$ かつ $f'(z_0)>0$ を課すと，定理~\ref{thm:04-riemann-mapping} の正則全単射 $f\colon U\to\mathbb D$ はただ一つに定まる．実際，同じ条件を満たす二つの写像 $f_1,f_2$ に対し $f_1\circ f_2^{-1}$ は原点を固定する $\mathbb D$ の自己同型なので系~\ref{cor:04-aut-disc} より $e^{\ii\theta}w$ の形をとり，導関数が正であることから $e^{\ii\theta}=1$ となる．
+\end{remark}
 
 \subsection{鏡像の原理}
 
@@ -99,7 +132,11 @@ $U\ne\C$ を単連結な領域とする．このとき正則な全単射 $f\colo
 $U$ を実軸に関して対称な領域，$U^\pm=U\cap\{\pm\Im z>0\}$, $I=U\cap\R$ とする．$f$ が $U^+\cup I$ 上連続，$U^+$ 上正則で，$I$ 上で実数値ならば，$F(z)=f(z)$（$z\in U^+\cup I$），$F(z)=\overline{f(\bar z)}$（$z\in U^-$）は $U$ 上正則である．
 \end{theorem}
 \begin{proof}
-$F$ は $U$ 上連続（$I$ 上で $f$ は実数なので両側の定義がつながる）．$U^-$ 上の正則性は，$\overline{f(\bar z)}$ の差分商が $f$ の差分商の共役になることから．Morera の定理（定理~\ref{thm:04-morera}(1)）により，$U$ 内の閉三角形 $\Delta$ について $\int_{\partial\Delta}F=0$ を示せばよい．$\Delta$ が実軸と交わらなければ Goursat の定理．交わる場合は，$\Delta$ を実軸で切って得られる（高々二つの）凸多角形（三角形または四角形）$\Delta^\pm$ の境界の積分の和に分ける（共通の辺は打ち消す）．$\Delta^+$ について，$\Delta^+_\varepsilon=\Delta^+\cap\{\Im z\ge\varepsilon\}$ は $U^+$ 内の凸なコンパクト多角形であり，$0<r<\operatorname{dist}(\Delta^+_\varepsilon,\C\setminus U^+)$（\chref{ch:03} 命題~\ref{prop:03-distance}）に対しその開 $r$-近傍 $\{z\st\operatorname{dist}(z,\Delta^+_\varepsilon)<r\}\subset U^+$ は凸領域なので，その境界の積分は $0$（凸領域の Cauchy の定理）．$\varepsilon\to0$ のとき，$F$ の $\Delta^+$ 上での一様連続性により $\int_{\partial\Delta^+_\varepsilon}F\to\int_{\partial\Delta^+}F$．よって $\int_{\partial\Delta^+}F=0$，$\Delta^-$ も同様．
+$F$ は $U$ 上連続であり（$I$ 上で $f$ は実数なので両側の定義がつながる），$U^-$ 上の正則性は $\overline{f(\bar z)}$ の差分商が $f$ の差分商の共役になることから従う．
+
+Morera の定理（定理~\ref{thm:04-morera}(1)）により，$U$ 内の閉三角形 $\Delta$ について $\int_{\partial\Delta}F=0$ を示せばよい．$\Delta$ が実軸と交わらなければ Goursat の定理による．交わる場合は，$\Delta$ を実軸で切って得られる（高々二つの）凸多角形（三角形または四角形）$\Delta^\pm$ の境界の積分の和に分ける（共通の辺は打ち消す）．
+
+$\Delta^+$ について，$\Delta^+_\varepsilon=\Delta^+\cap\{\Im z\ge\varepsilon\}$ は $U^+$ 内の凸なコンパクト多角形であり，$0<r<\operatorname{dist}(\Delta^+_\varepsilon,\C\setminus U^+)$（\chref{ch:03} 命題~\ref{prop:03-distance}）に対しその開 $r$-近傍 $\{z\st\operatorname{dist}(z,\Delta^+_\varepsilon)<r\}\subset U^+$ は凸領域なので，その境界の積分は $0$ である（凸領域の Cauchy の定理）．$\varepsilon\to0$ のとき，$F$ の $\Delta^+$ 上での一様連続性により $\int_{\partial\Delta^+_\varepsilon}F\to\int_{\partial\Delta^+}F$ となるので $\int_{\partial\Delta^+}F=0$，$\Delta^-$ も同様である．
 \end{proof}
 
 \subsection{等角写像の例}

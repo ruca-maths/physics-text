@@ -1,8 +1,12 @@
 \section{Laurent 展開と留数定理}\label{sec:04-6}
 
+本節では，特異点を含む円環領域上の正則関数を負冪を含む Laurent 級数へ展開し，孤立特異点を除去可能特異点・極・真性特異点に分類する．さらにその展開係数 $c_{-1}$ としての留数を導入し，複素積分計算の要となる留数定理と具体的な留数計算法を確立する．
+
 \subsection{Laurent 展開}
 
 両側無限級数 $\sum_{n=-\infty}^\infty a_n$ が収束するとは，二つの級数 $\sum_{n=0}^\infty a_n$ と $\sum_{m=1}^\infty a_{-m}$ がともに収束することをいい，その和を $\sum_{n=0}^\infty a_n+\sum_{m=1}^\infty a_{-m}$ と定める（絶対収束とは $\sum_{n=0}^\infty|a_n|<\infty$ かつ $\sum_{m=1}^\infty|a_{-m}|<\infty$ のこととする）．
+
+円板上の正則関数は非負冪の Taylor 級数に展開されたが，中心 $a$ に特異点をもつ関数（たとえば $1/(z-a)$ や $e^{1/(z-a)}$）は $a$ のまわりの円環領域で正則であっても Taylor 展開できない．負冪の項まで許すことで，任意の円環上の正則関数が一意に展開される．
 
 \begin{theorem}[Laurent 展開]\label{thm:04-laurent}
 \index{えんかん@円環}%
@@ -21,8 +25,9 @@ g(w)=\frac{f(w)-f(z)}{w-z}\ (w\ne z),\qquad g(z)=f'(z)
 \[
 2\pi\ii f(z)=\int_{C_{\rho_2}}\frac{f(w)}{w-z}\,\dd w-\int_{C_{\rho_1}}\frac{f(w)}{w-z}\,\dd w .
 \]
-第 1 項で $\frac1{w-z}=\sum_{n\ge0}\frac{z^n}{w^{n+1}}$（$|z|<|w|=\rho_2$），第 2 項で $-\frac1{w-z}=\sum_{n\ge1}\frac{w^{n-1}}{z^n}$（$|w|=\rho_1<|z|$）と展開して項別積分する（一様収束）．係数の積分が $\rho$ によらないことはホモトピー不変性から．広義一様収束は係数の評価 $|c_n|\le M_\rho\rho^{-n}$ と M 判定法から．
-一意性：$f=\sum d_n(z-a)^n$ が $C_\rho(a)$ 上一様収束するならば，$(z-a)^{-m-1}$ を掛けて項別積分すると例~\ref{ex:04-circle} から $d_m=c_m$．
+第 1 項で $\frac1{w-z}=\sum_{n\ge0}\frac{z^n}{w^{n+1}}$（$|z|<|w|=\rho_2$），第 2 項で $-\frac1{w-z}=\sum_{n\ge1}\frac{w^{n-1}}{z^n}$（$|w|=\rho_1<|z|$）と展開して項別積分する（一様収束）．係数の積分が $\rho$ によらないことはホモトピー不変性から，広義一様収束は係数の評価 $|c_n|\le M_\rho\rho^{-n}$ と M 判定法から従う．
+
+\emph{一意性：}$f=\sum d_n(z-a)^n$ が $C_\rho(a)$ 上一様収束するならば，$(z-a)^{-m-1}$ を掛けて項別積分すると例~\ref{ex:04-circle} から $d_m=c_m$ を得る．
 \end{proof}
 
 \begin{example}
@@ -42,7 +47,11 @@ $f$ が $0<|z-a|<r$ で正則なとき，$a$ を $f$ の\textbf{孤立特異点}
 という．$c_{-1}$ を $a$ における\textbf{留数}といい $\Res(f,a)$ と書く．開集合 $U$ 上で，離散集合（$U$ 内に集積点をもたない集合）を除いて正則で，その各点が極であるような関数を\textbf{有理型関数}という．
 \end{definition}
 
-\begin{proposition}[特異点の特徴付け]\label{prop:04-singularities}
+\begin{remark}[孤立特異点でない特異点]
+すべての特異点が孤立特異点とは限らない．例えば $f(z)=1/\sin(\pi/z)$ は $z=1/n$（$n\in\Z\setminus\{0\}$）に極をもつため，$z=0$ は極の集積点であり孤立特異点ではない．また $\operatorname{Log}z$ の分岐点 $z=0$ も，その任意の穴あき近傍で一価正則でないため孤立特異点ではない．
+\end{remark}
+
+\begin{proposition}[特異点の特徴づけ]\label{prop:04-singularities}
 $a$ を $f$ の孤立特異点とする．
 \begin{enumerate}
 \item（Riemann の除去可能特異点定理）$f$ が $a$ の近傍で有界ならば $a$ は除去可能である．
@@ -53,8 +62,12 @@ $a$ を $f$ の孤立特異点とする．
 \begin{proof}
 \begin{enumerate}
 \item $|f|\le M$ ならば Laurent 係数の評価で $|c_n|\le M\rho^{-n}$，$\rho\to0$ とすれば $n<0$ について $c_n=0$．
-\item 第 1 の同値は Laurent 展開の定義から．$|f|\to\infty$ ならば $1/f$ は $a$ の近くで有界で，(1) により除去可能，$a$ で値 $0$（$f$ は恒等的に $\infty$ でないので $1/f\not\equiv0$）．$1/f=(z-a)^mh$, $h(a)\ne0$ ならば $f=(z-a)^{-m}/h$．
-\item 否定すると $w\in\C$, $\varepsilon,r>0$ で $|f(z)-w|\ge\varepsilon$（$0<|z-a|<r$）．$g=1/(f-w)$ は有界で (1) により除去可能．$g(a)\ne0$ なら $f=w+1/g$ は $a$ で除去可能，$g(a)=0$ なら (2) により $f$ は極をもつ．いずれも真性特異点であることに反する．
+\item 第 1 の同値は Laurent 展開の定義から従う．
+
+後半：$|f|\to\infty$ ならば $1/f$ は $a$ の近くで有界となり (1) により除去可能で，$a$ での極限値は $0$（$f$ は恒等的に $\infty$ でないので $1/f\not\equiv0$）．$1/f=(z-a)^mh$（$h(a)\ne0$）ならば $f=(z-a)^{-m}/h$ となる．
+\item 結論を否定すると，$w\in\C$, $\varepsilon,r>0$ が存在して $0<|z-a|<r$ で $|f(z)-w|\ge\varepsilon$ となる．すると $g=1/(f-w)$ は有界で (1) により除去可能である．
+
+$g(a)\ne0$ なら $f=w+1/g$ は $a$ で除去可能，$g(a)=0$ なら (2) により $f$ は $a$ で極をもつ．いずれも $a$ が真性特異点であることに反する．
 \end{enumerate}
 \end{proof}
 
@@ -65,6 +78,10 @@ $\frac{\sin z}z$ は $0$ で除去可能，$\frac1{\sin z}$ は $\pi\Z$ の各�
 \begin{definition}[無限遠点における挙動]
 $f$ が $|z|>R$ で正則なとき，$g(w)=f(1/w)$ の $w=0$ での特異点の種類を $f$ の $\infty$ での特異点の種類とする．$\Res(f,\infty)\defeq-\frac1{2\pi\ii}\int_{C_\rho(0)}f\,\dd z$（$\rho>R$）$=-c_{-1}$ と定める．
 \end{definition}
+
+\begin{remark}[無限遠点での留数の符号と注意点]
+変数変換 $z=1/w$ により $\dd z=-w^{-2}\,\dd w$ かつ $\C$ での反時計回り $C_\rho(0)$ は Riemann 球面上で $\infty$ のまわりを時計回りに回るため，負号が付いて $\Res(f,\infty)=-\Res(w^{-2}f(1/w),0)$ となる．したがって $f$ が $\infty$ で正則であっても $\Res(f,\infty)$ は $0$ とは限らない（例えば $f(z)=1/z$ は $g(w)=w$ で $\infty$ において正則だが $\Res(1/z,\infty)=-1$ である）．
+\end{remark}
 
 \begin{proposition}\label{prop:04-rational}
 $\hat\C$ 上で極以外の特異点をもたない（$\infty$ を含めて）有理型関数は有理関数である．
@@ -111,10 +128,16 @@ $f$ が $\C$ 上で有限個の点を除いて正則ならば，$\sum_j\Res(f,a_
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[真性特異点の留数]
+命題~\ref{prop:04-residue-calc} は極にのみ適用できる．真性特異点の留数は，Laurent 展開を直接書き下して $(z-a)^{-1}$ の係数 $c_{-1}$ を読み取ることで求める（演習~\ref{ex:04-s6-essential} 参照）．
+\end{remark}
+
 \begin{example}
-(1) $\Res\bigl(\frac{e^z}{z^3},0\bigr)=\frac12$（Laurent 展開の $z^{-1}$ の係数）．
-(2) $\Res\bigl(\frac1{z^4+1},e^{\ii\pi/4}\bigr)=\frac1{4e^{3\ii\pi/4}}=-\frac{e^{\ii\pi/4}}4$．
-(3) $\Res(\pi\cot\pi z,n)=\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$（$n\in\Z$）．
+\begin{enumerate}
+\item $\Res\bigl(\frac{e^z}{z^3},0\bigr)=\frac12$（Laurent 展開の $z^{-1}$ の係数）．
+\item $\Res\bigl(\frac1{z^4+1},e^{\ii\pi/4}\bigr)=\frac1{4e^{3\ii\pi/4}}=-\frac{e^{\ii\pi/4}}4$．
+\item $\Res(\pi\cot\pi z,n)=\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$（$n\in\Z$）．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:04-6} の演習}

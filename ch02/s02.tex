@@ -1,5 +1,7 @@
 \section{線形写像・行列・連立一次方程式}\label{sec:02-2}
 
+本節では，線形写像とその表現行列・基底変換を定式化し，核・像と次元定理，商空間と準同型定理，Gauss--Jordan の掃き出し法による連立一次方程式の解法，および双対空間の基本性質を確立する．
+
 \subsection{線形写像}
 
 \begin{definition}[線形写像]\label{def:02-linear-map}
@@ -12,16 +14,20 @@ $\K$ 上の線形空間 $V,W$ の間の写像 $T\colon V\to W$ が\textbf{線形
 \end{definition}
 
 \begin{example}\label{ex:02-linear-maps}
-(1) $A=(a_{ij})\in M_{m,n}(\K)$ と $x=(x_1,\dots,x_n)^{\mathsf T}\in\K^n$ について，積 $Ax\in\K^m$ を第 $i$ 成分が $\sum_{j=1}^na_{ij}x_j$ である列ベクトルと定めると（後の定理~\ref{thm:02-matrix-props}(3) の行列の積において $\K^n=M_{n,1}(\K)$ とみた場合に一致する），$x\mapsto Ax$ は $\K^n\to\K^m$ の線形写像．
-(2) $\K[x]$ 上の\textbf{形式的微分}\index{けいしきてきびぶん@形式的微分} $D\colon\K[x]\to\K[x]$, $\bigl(\sum_{k=0}^da_kx^k\bigr)'\defeq\sum_{k=1}^dka_kx^{k-1}$（ここで $ka_k$ は $a_k$ を $k$ 回加えたもの；後の \S\ref{sec:02-4} 参照）；$\K=\R$ のときの積分 $C([a,b])\to\R$, $f\mapsto\int_a^bf$．
-(3) 評価写像 $C(I)\to\R$, $f\mapsto f(c)$．
-(4) 座標写像 $V\to\K^n$, $v\mapsto[v]_{\mathcal B}$ は同型写像（定理~\ref{thm:02-dimension}(5)）．
+\begin{enumerate}
+\item $A=(a_{ij})\in M_{m,n}(\K)$ と $x=(x_1,\dots,x_n)^{\mathsf T}\in\K^n$ について，積 $Ax\in\K^m$ を第 $i$ 成分が $\sum_{j=1}^na_{ij}x_j$ である列ベクトルと定めると（後の定理~\ref{thm:02-matrix-props}(3) の行列の積において $\K^n=M_{n,1}(\K)$ とみた場合に一致する），$x\mapsto Ax$ は $\K^n\to\K^m$ の線形写像．
+\item $\K[x]$ 上の\textbf{形式的微分}\index{けいしきてきびぶん@形式的微分} $D\colon\K[x]\to\K[x]$, $\bigl(\sum_{k=0}^da_kx^k\bigr)'\defeq\sum_{k=1}^dka_kx^{k-1}$（ここで $ka_k$ は $a_k$ を $k$ 回加えたもの；後の \S\ref{sec:02-4} 参照）；$\K=\R$ のときの積分 $C([a,b])\to\R$, $f\mapsto\int_a^bf$．
+\item 評価写像 $C(I)\to\R$, $f\mapsto f(c)$．
+\item 座標写像 $V\to\K^n$, $v\mapsto[v]_{\mathcal B}$ は同型写像（定理~\ref{thm:02-dimension}(5)）．
+\end{enumerate}
 \end{example}
 
 \begin{proposition}\label{prop:02-hom}
-(1) $\Hom(V,W)$ は $(S+T)v=Sv+Tv$, $(aT)v=a(Tv)$ により線形空間である．
-(2) 線形写像の合成は線形で，同型写像の逆写像は線形である．
-(3)（基底による決定）$v_1,\dots,v_n$ を $V$ の基底とすると，任意の $w_1,\dots,w_n\in W$ に対し $Tv_j=w_j$ を満たす $T\in\Hom(V,W)$ がただ一つ存在する．
+\begin{enumerate}
+\item $\Hom(V,W)$ は $(S+T)v=Sv+Tv$, $(aT)v=a(Tv)$ により線形空間である．
+\item 線形写像の合成は線形で，同型写像の逆写像は線形である．
+\item（基底による決定）$v_1,\dots,v_n$ を $V$ の基底とすると，任意の $w_1,\dots,w_n\in W$ に対し $Tv_j=w_j$ を満たす $T\in\Hom(V,W)$ がただ一つ存在する．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 (1)(2) 定義から確かめる．逆写像：$T^{-1}(aw+bw')$ と $aT^{-1}w+bT^{-1}w'$ はともに $T$ で $aw+bw'$ に写るので単射性から一致．
@@ -54,7 +60,13 @@ Tv_j=\sum_{i=1}^ma_{ij}w_i\qquad(j=1,\dots,n)
 \end{enumerate}
 \end{proof}
 
-行列の積の結合律 $(AB)C=A(BC)$ は写像の合成の結合律から従う．$(i,j)$ 成分が \textbf{Kronecker のデルタ}\index{Kroneckerのでるた@Kronecker のデルタ} $\delta_{ij}$（$i=j$ のとき $1$，$i\ne j$ のとき $0$）である $n$ 次正方行列を\textbf{単位行列}\index{たんいぎょうれつ@単位行列}といい $I$（次数を明示するときは $I_n$）と書く（任意の基底 $\mathcal B$ について $[\id]_{\mathcal B\mathcal B}=I$）．正方行列 $P\in M_n(\K)$（または作用素 $T\in\End(V)$）が\textbf{可逆}\index{かぎゃく@可逆}（正則）であるとは，$PQ=QP=I$（または $TS=ST=\id$）となる $Q\in M_n(\K)$（$S\in\End(V)$）が存在することをいい，このような $Q$（$S$）は存在すればただ一つ定まり\textbf{逆行列}\index{ぎゃくぎょうれつ@逆行列} $P^{-1}$（逆作用素 $T^{-1}$）と書く．
+行列の積の結合律 $(AB)C=A(BC)$ は写像の合成の結合律から従う．
+
+\begin{definition}[単位行列と可逆性]\label{def:02-invertible}
+\index{Kroneckerのでるた@Kronecker のデルタ}\index{たんいぎょうれつ@単位行列}\index{かぎゃく@可逆}\index{ぎゃくぎょうれつ@逆行列}%
+$(i,j)$ 成分が \textbf{Kronecker のデルタ} $\delta_{ij}$（$i=j$ のとき $1$，$i\ne j$ のとき $0$）である $n$ 次正方行列を\textbf{単位行列}といい，$I$（次数を明示するときは $I_n$）と書く（任意の基底 $\mathcal B$ について $[\id]_{\mathcal B\mathcal B}=I$）．
+正方行列 $P\in M_n(\K)$（または作用素 $T\in\End(V)$）が\textbf{可逆}（正則）であるとは，$PQ=QP=I$（または $TS=ST=\id$）となる $Q\in M_n(\K)$（$S\in\End(V)$）が存在することをいう．このような $Q$（$S$）は存在すればただ一つ定まり，\textbf{逆行列} $P^{-1}$（逆作用素 $T^{-1}$）と書く．
+\end{definition}
 
 \begin{proposition}[基底の変換]\label{prop:02-change-basis}
 $\mathcal B,\mathcal B'$ を $V$ の基底とし，\textbf{基底変換行列} $P=[\id]_{\mathcal B\mathcal B'}$（第 $j$ 列は $[v'_j]_{\mathcal B}$）とすると，$P$ は可逆で $[v]_{\mathcal B}=P[v]_{\mathcal B'}$．$T\in\End(V)$ について
@@ -67,6 +79,14 @@ $\mathcal B,\mathcal B'$ を $V$ の基底とし，\textbf{基底変換行列} $
 \end{proof}
 
 正方行列 $A,B$ について，可逆な $P$ で $B=P^{-1}AP$ となるとき $A$ と $B$ は\textbf{相似}であるという．同じ作用素の異なる基底に関する表現行列は相似である．
+
+\begin{example}[基底変換の手計算例]
+$T\colon\R^2\to\R^2$ を標準基底 $\mathcal B=(e_1,e_2)$ で $[T]_{\mathcal B\mathcal B}=A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$（成分の入れ替え）とする．新基底 $\mathcal B'=(v'_1,v'_2)$ を $v'_1=(1,1)^{\mathsf T}$，$v'_2=(1,-1)^{\mathsf T}$ とすると，基底変換行列は $v'_1,v'_2$ の $\mathcal B$ 座標を縦（列）に並べた $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$（$P^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$）となる．実際 $Tv'_1=v'_1$，$Tv'_2=-v'_2$ より $[T]_{\mathcal B'\mathcal B'}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ であり，$P^{-1}AP=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ と一致する．
+\end{example}
+
+\begin{remark}[表現行列と基底変換の添字の向き]
+$[T]_{\mathcal C\mathcal B}$ の添字は右が入力基底 $\mathcal B$，左が出力基底 $\mathcal C$ であり，積 $[S]_{\mathcal D\mathcal C}[T]_{\mathcal C\mathcal B}=[ST]_{\mathcal D\mathcal B}$ で内側の基底記号が打ち消し合う．この規則に照らすと $[T]_{\mathcal B'\mathcal B'}=[\id]_{\mathcal B'\mathcal B}[T]_{\mathcal B\mathcal B}[\id]_{\mathcal B\mathcal B'}=P^{-1}AP$ における $P$ と $P^{-1}$ の向きを取り違えにくい．
+\end{remark}
 
 \subsection{核・像・次元定理}
 
@@ -119,7 +139,9 @@ T\text{ が単射}\ \Longleftrightarrow\ T\text{ が全射}\ \Longleftrightarrow
 $P\in\End(V)$ が $P^2=P$（\textbf{冪等作用素}または\textbf{射影作用素}）を満たすとき，$V=\im P\oplus\ker P$ であり，$\im P=\ker(\id-P)$ が成り立つ．逆に，$V$ の任意の直和分解 $V=U\oplus W$ に対して $\im P=U$ かつ $\ker P=W$ を満たす冪等作用素 $P\in\End(V)$ がただ一つ存在する．
 \end{proposition}
 \begin{proof}
-$P^2=P$ とする．任意の $v\in V$ は $v=Pv+(v-Pv)$ と書け，$Pv\in\im P$ かつ $P(v-Pv)=Pv-P^2v=0$ より $v-Pv\in\ker P$．また $u\in\im P\cap\ker P$ なら $u=Px$ かつ $0=Pu=P^2x=Px=u$ であるから $V=\im P\oplus\ker P$．$u=Px\in\im P\Rightarrow(\id-P)u=Px-P^2x=0$，逆に $u\in\ker(\id-P)\Rightarrow u=Pu\in\im P$ ゆえ $\im P=\ker(\id-P)$．逆に $V=U\oplus W$ に対し各 $v=u+w$（$u\in U,w\in W$ 一意）に $Pv\defeq u$ を対応させると $P$ は線形かつ $P^2v=Pu=u=Pv$，$\im P=U$，$\ker P=W$ を満たす．一意性は条件から $v=u+w\Rightarrow Pv=Pu+Pw=u$ が強制されることによる（内積空間での直交射影 $P^*=P$ については \S\ref{sec:02-6} 定理~\ref{thm:02-projection} 参照）．
+$P^2=P$ とする．任意の $v\in V$ は $v=Pv+(v-Pv)$ と書け，$Pv\in\im P$ かつ $P(v-Pv)=Pv-P^2v=0$ より $v-Pv\in\ker P$．また $u\in\im P\cap\ker P$ なら $u=Px$ かつ $0=Pu=P^2x=Px=u$ であるから $V=\im P\oplus\ker P$．$u=Px\in\im P\Rightarrow(\id-P)u=Px-P^2x=0$，逆に $u\in\ker(\id-P)\Rightarrow u=Pu\in\im P$ ゆえ $\im P=\ker(\id-P)$．
+
+逆に $V=U\oplus W$ に対し各 $v=u+w$（$u\in U,w\in W$ 一意）に $Pv\defeq u$ を対応させると $P$ は線形かつ $P^2v=Pu=u=Pv$，$\im P=U$，$\ker P=W$ を満たす．一意性は条件から $v=u+w\Rightarrow Pv=Pu+Pw=u$ が強制されることによる（内積空間での直交射影 $P^*=P$ については \S\ref{sec:02-6} 定理~\ref{thm:02-projection} 参照）．
 \end{proof}
 
 \begin{corollary}[線形写像・行列の階数標準形]\label{cor:02-rank-normal-form}
@@ -131,11 +153,11 @@ PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}
 となる（これを $A$ の\textbf{階数標準形}という）．
 \end{corollary}
 \begin{proof}
-定理~\ref{thm:02-rank-nullity} の証明と同じく，$\ker T$ の基底 $u_{r+1},\dots,u_n$ を $V$ の基底 $\mathcal B'=(v_1,\dots,v_r,u_{r+1},\dots,u_n)$ に延長すると $(Tv_1,\dots,Tv_r)$ は $\im T$ の基底であるから，これを $W$ の基底 $\mathcal C'=(w_1,\dots,w_r,w_{r+1},\dots,w_m)$（$w_j=Tv_j$ for $1\le j\le r$）に延長すれば $[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる．とくに $V=\K^n$，$W=\K^m$，$Tx=Ax$（標準基底 $\mathcal E_n,\mathcal E_m$ に関し $[T]_{\mathcal E_m\mathcal E_n}=A$）として $T=\id_{\K^m}\circ T\circ\id_{\K^n}$ に定理~\ref{thm:02-matrix-props}(3) を適用すれば，可逆行列 $P\defeq[\id_{\K^m}]_{\mathcal C'\mathcal E_m}\in M_m(\K)$，$Q\defeq[\id_{\K^n}]_{\mathcal E_n\mathcal B'}\in M_n(\K)$ により $PAQ=[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ を得る．
+定理~\ref{thm:02-rank-nullity} の証明と同じく，$\ker T$ の基底 $u_{r+1},\dots,u_n$ を $V$ の基底 $\mathcal B'=(v_1,\dots,v_r,u_{r+1},\dots,u_n)$ に延長すると $(Tv_1,\dots,Tv_r)$ は $\im T$ の基底であるから，これを $W$ の基底 $\mathcal C'=(w_1,\dots,w_r,w_{r+1},\dots,w_m)$（$1\le j\le r$ で $w_j=Tv_j$）に延長すれば $[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる．とくに $V=\K^n$，$W=\K^m$，$Tx=Ax$（標準基底 $\mathcal E_n,\mathcal E_m$ に関し $[T]_{\mathcal E_m\mathcal E_n}=A$）として $T=\id_{\K^m}\circ T\circ\id_{\K^n}$ に定理~\ref{thm:02-matrix-props}(3) を適用すれば，可逆行列 $P\defeq[\id_{\K^m}]_{\mathcal C'\mathcal E_m}\in M_m(\K)$，$Q\defeq[\id_{\K^n}]_{\mathcal E_n\mathcal B'}\in M_n(\K)$ により $PAQ=[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ を得る．
 \end{proof}
 
 \begin{remark}
-無限次元では系~\ref{cor:02-inj-surj} は成り立たない：$\K[x]$ 上の $p\mapsto xp$ は単射だが全射でなく，微分 $p\mapsto p'$ は全射だが単射でない．これが無限次元の作用素論（\chref{ch:09}, \chref{ch:12}）で「固有値」に代えて「スペクトル」を考える理由である．
+無限次元では系~\ref{cor:02-inj-surj} は成り立たない：$\K[x]$ 上の $p\mapsto xp$ は単射だが全射でなく，微分 $p\mapsto p'$ は全射だが単射でない．これが無限次元の作用素論（\chref{ch:09}，\chref{ch:12}）で「固有値」に代えて「スペクトル」を考える理由である．
 \end{remark}
 
 \subsection{商空間と準同型定理}
@@ -148,6 +170,10 @@ $U\subset V$ を部分空間とし，$v\sim v'\defiff v-v'\in U$ とすると同
 \]
 と定めると，これらは代表の取り方によらず，$V/U$ は線形空間になる．これを\textbf{商空間}という．射影 $\pi\colon V\to V/U$, $v\mapsto v+U$ は線形全射で $\ker\pi=U$，したがって $\dim V/U=\dim V-\dim U$．
 \end{definition}
+
+\begin{example}[商空間の幾何的イメージ]
+$V=\R^2$，$U=\spn(e_1)$（$x$ 軸）とすると，同値類 $(x,y)^{\mathsf T}+U=\{(t,y)^{\mathsf T}\st t\in\R\}$ は $x$ 軸に平行で高さ $y$ の水平直線である．$U$ 方向の成分を無視して各水平直線を 1 点とみなした空間が $V/U$ であり，$(x,y)^{\mathsf T}+U\mapsto y$ は次の準同型定理（定理~\ref{thm:02-iso}）により同型 $\R^2/U\cong\R$ を与える．
+\end{example}
 
 \begin{theorem}[準同型定理]\label{thm:02-iso}
 $T\in\Hom(V,W)$ について
@@ -174,9 +200,11 @@ $v-v'\in\ker T$ ならば $Tv=Tv'$ なので well-defined．線形性は明ら�
 任意の $A\in M_{m,n}(\K)$ は行基本変形の繰り返しにより簡約階段形 $R$ に変形できる：$R=EA$（$E$ は基本行列の積で可逆）．$R$ は $A$ によってただ一つに定まり，$\rank A$（$x\mapsto Ax$ の階数）は $R$ の零でない行の個数に等しい．
 \end{theorem}
 \begin{proof}
-\emph{存在.} 列数 $n$ の帰納法．第 1 列が $0$ ならば，残りの $m\times(n-1)$ 行列に帰納法の仮定を適用する．第 1 列に $0$ でない成分があれば，その行を第 1 行と入れ替え，第 1 行をその成分で割り，第 1 行の倍数を他の行から引いて第 1 列を $e_1$ にする．次に第 2 行以下・第 2 列以降の部分行列に帰納法の仮定を適用する（第 2 行以下の行基本変形は第 1 列を変えない）．最後に，第 2 行以下の各主成分の列について，第 1 行のその列の成分を，その主成分の行の倍数を引いて $0$ にする．結果は簡約階段形である．
-\emph{一意性.} 可逆な $E$ について，列ベクトルの間の一次関係 $\sum_kc_ka_k=0$ と $\sum_kc_kEa_k=0$ は同値である．簡約階段形では，第 $j$ 列が主成分の列であることは「第 $j$ 列がそれより前の列の一次結合でない」ことと同値であり，主成分を含まない列は，それより前の主成分の列（$e_1,e_2,\dots$）の一次結合として一意的に書け，その係数が列の成分である．これらは列の間の一次関係だけで決まるので，$R$ は $A$ から一意に定まる．
-\emph{階数.} $E$ は可逆なので $\rank A=\rank R$ で，$R$ の列空間は $e_1,\dots,e_r$（$r$ は零でない行の個数）で張られる．
+\emph{存在．} 列数 $n$ の帰納法．第 1 列が $0$ ならば，残りの $m\times(n-1)$ 行列に帰納法の仮定を適用する．第 1 列に $0$ でない成分があれば，その行を第 1 行と入れ替え，第 1 行をその成分で割り，第 1 行の倍数を他の行から引いて第 1 列を $e_1$ にする．次に第 2 行以下・第 2 列以降の部分行列に帰納法の仮定を適用する（第 2 行以下の行基本変形は第 1 列を変えない）．最後に，第 2 行以下の各主成分の列について，第 1 行のその列の成分を，その主成分の行の倍数を引いて $0$ にする．結果は簡約階段形である．
+
+\emph{一意性．} 可逆な $E$ について，列ベクトルの間の一次関係 $\sum_kc_ka_k=0$ と $\sum_kc_kEa_k=0$ は同値である．簡約階段形では，第 $j$ 列が主成分の列であることは「第 $j$ 列がそれより前の列の一次結合でない」ことと同値であり，主成分を含まない列は，それより前の主成分の列（$e_1,e_2,\dots$）の一次結合として一意的に書け，その係数が列の成分である．これらは列の間の一次関係だけで決まるので，$R$ は $A$ から一意に定まる．
+
+\emph{階数．} $E$ は可逆なので $\rank A=\rank R$ で，$R$ の列空間は $e_1,\dots,e_r$（$r$ は零でない行の個数）で張られる．
 \end{proof}
 
 \begin{corollary}[行階数と列階数]\label{cor:02-row-rank}
@@ -217,6 +245,10 @@ $V^*\defeq\Hom(V,\K)$ を\textbf{双対空間}，その元を\textbf{線形形�
 で定まる $(\varphi_1,\dots,\varphi_n)$ を\textbf{双対基底}という．$T\in\Hom(V,W)$ の\textbf{転置} $T^{\mathsf T}\in\Hom(W^*,V^*)$ を $T^{\mathsf T}\psi\defeq\psi\circ T$ で定める．部分空間 $U\subset V$ の\textbf{零化空間}を $U^0\defeq\{\varphi\in V^*\st\varphi|_U=0\}$ と定める．
 \end{definition}
 
+\begin{example}[双対空間と双対基底の具体例]
+$V=\K^n$ の標準基底 $(e_1,\dots,e_n)$ に対する双対基底は第 $j$ 成分を取り出す座標写像 $\varphi_j(x)=x_j$ であり，任意の線形形式 $\varphi\in(\K^n)^*$ は行ベクトル $a^{\mathsf T}=(\varphi(e_1),\dots,\varphi(e_n))$ との積 $\varphi(x)=a^{\mathsf T}x$ で表される．また例~\ref{ex:02-linear-maps}(2),(3) の定積分 $f\mapsto\int_a^b f$ や一点評価 $f\mapsto f(c)$ も $C([a,b])^*$ の元である．
+\end{example}
+
 \begin{proposition}[双対空間の基本性質]\label{prop:02-dual}
 \begin{enumerate}
 \item 双対基底は $V^*$ の基底であり，$\dim V^*=\dim V$．$\varphi\in V^*$ は $\varphi=\sum_j\varphi(v_j)\varphi_j$ と展開される．
@@ -249,14 +281,20 @@ $V,W$ を有限次元線形空間とする．
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $u\in U$, $\varphi\in U^0$ なら $\iota(u)(\varphi)=\varphi(u)=0$ ゆえ $\iota(U)\subset(U^0)^0$．命題~\ref{prop:02-dual}(4) より $\dim(U^0)^0=\dim V^*-\dim U^0=\dim U=\dim\iota(U)$ なので等号が成り立つ．また $\bar\varphi\mapsto\bar\varphi\circ\pi$ は $\ker\pi=U$ より値が $U^0$ に入り単射であり（$\bar\varphi\circ\pi=0\Rightarrow\bar\varphi=0$），$\dim(V/U)^*=\dim(V/U)=\dim V-\dim U=\dim U^0$ ゆえ同型である．制限写像 $R\colon V^*\to U^*$，$\varphi\mapsto\varphi|_U$ は基底延長により全射であり $\ker R=U^0$ ゆえ準同型定理（定理~\ref{thm:02-iso}）から $V^*/U^0\cong U^*$．
-\item $\varphi=T^{\mathsf T}\psi=\psi\circ T\in\im T^{\mathsf T}$ と $u\in\ker T$ に対し $\varphi(u)=\psi(Tu)=0$ ゆえ $\im T^{\mathsf T}\subset(\ker T)^0$．命題~\ref{prop:02-dual}(4) と次元定理より $\dim\im T^{\mathsf T}=\rank T=\dim V-\dim\ker T=\dim(\ker T)^0$ であるから $\im T^{\mathsf T}=(\ker T)^0$．これを行列 $T=A^{\mathsf T}\colon\K^m\to\K^n$（$y\mapsto A^{\mathsf T}y$）に適用し，標準基底とその双対基底による同型 $(\K^m)^*\cong\K^m$ の下で $b\in\K^m$ を線形形式 $y\mapsto y^{\mathsf T}b$ と同一視すれば，$T^{\mathsf T}$ の表現行列は $(A^{\mathsf T})^{\mathsf T}=A$（命題~\ref{prop:02-dual}(3)）であるから，$\im A=(\ker A^{\mathsf T})^0$ すなわち $b\in\im A\iff\forall y\in\ker A^{\mathsf T},\ y^{\mathsf T}b=0$ を得る．
+\item $u\in U$, $\varphi\in U^0$ なら $\iota(u)(\varphi)=\varphi(u)=0$ ゆえ $\iota(U)\subset(U^0)^0$．命題~\ref{prop:02-dual}(4) より $\dim(U^0)^0=\dim V^*-\dim U^0=\dim U=\dim\iota(U)$ なので等号が成り立つ．
+
+また $\bar\varphi\mapsto\bar\varphi\circ\pi$ は $\ker\pi=U$ より値が $U^0$ に入り単射であり（$\bar\varphi\circ\pi=0\Rightarrow\bar\varphi=0$），$\dim(V/U)^*=\dim(V/U)=\dim V-\dim U=\dim U^0$ ゆえ同型である．制限写像 $R\colon V^*\to U^*$，$\varphi\mapsto\varphi|_U$ は基底延長により全射であり $\ker R=U^0$ ゆえ準同型定理（定理~\ref{thm:02-iso}）から $V^*/U^0\cong U^*$．
+
+\item $\varphi=T^{\mathsf T}\psi=\psi\circ T\in\im T^{\mathsf T}$ と $u\in\ker T$ に対し $\varphi(u)=\psi(Tu)=0$ ゆえ $\im T^{\mathsf T}\subset(\ker T)^0$．命題~\ref{prop:02-dual}(4) と次元定理より $\dim\im T^{\mathsf T}=\rank T=\dim V-\dim\ker T=\dim(\ker T)^0$ であるから $\im T^{\mathsf T}=(\ker T)^0$．
+
+これを行列 $T=A^{\mathsf T}\colon\K^m\to\K^n$（$y\mapsto A^{\mathsf T}y$）に適用し，標準基底とその双対基底による同型 $(\K^m)^*\cong\K^m$ の下で $b\in\K^m$ を線形形式 $y\mapsto y^{\mathsf T}b$ と同一視すれば，$T^{\mathsf T}$ の表現行列は $(A^{\mathsf T})^{\mathsf T}=A$（命題~\ref{prop:02-dual}(3)）であるから，$\im A=(\ker A^{\mathsf T})^0$ すなわち $b\in\im A\iff\forall y\in\ker A^{\mathsf T},\ y^{\mathsf T}b=0$ を得る．
+
 \item $\varphi=\sum_j\varphi(v'_j)\varphi'_j$ であるから，$[\varphi]_{{\mathcal B'}^*}$ の第 $j$ 成分は $\varphi(v'_j)=\varphi(\sum_i p_{ij}v_i)=\sum_i p_{ij}\varphi(v_i)=(P^{\mathsf T}[\varphi]_{\mathcal B^*})_j$ である．また $v_i=\sum_k(P^{-1})_{ki}v'_k$ を $\varphi'_j=\sum_i\varphi'_j(v_i)\varphi_i$ に代入すると $\varphi'_j(v_i)=\sum_k(P^{-1})_{ki}\varphi'_j(v'_k)=(P^{-1})_{ji}=((P^{-1})^{\mathsf T})_{ij}$ を得る．
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-同型 $V\cong V^*$ は基底の選択に依存するが，$V\cong V^{**}$ は依存しない（\emph{自然な}同型；\chref{ch:06} の自然変換の例）．無限次元では $\iota$ は単射だが全射とは限らない（\chref{ch:09} の反射性）．
+二重双対への写像 $\iota(v)(\varphi)=\varphi(v)$ は，$v\in V$ を固定して各線形形式 $\varphi\in V^*$ にその評価値 $\varphi(v)\in\K$ を返す写像とみなすことで定まる．同型 $V\cong V^*$ は基底を選んで $v_j\mapsto\varphi_j$ と定める必要があり基底の選択に依存するが，$\iota\colon V\cong V^{**}$ は基底を一切使わず依存しない（\emph{自然な}同型；\chref{ch:06} の自然変換の例）．無限次元では $\iota$ は単射だが全射とは限らない（\chref{ch:09} の反射性）．
 \end{remark}
 
 \subsection*{\S\ref{sec:02-2} の演習}

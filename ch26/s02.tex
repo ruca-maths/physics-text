@@ -51,6 +51,42 @@ $s_\gamma=s_\beta g_{\beta\gamma}=s_\alpha g_{\alpha\beta}g_{\beta\gamma}$ と�
 $\tau_{\alpha\beta}(x,g)\defeq g_{\alpha\beta}(x)g$ は \eqref{eq:26-cocycle-tau} を満たすので，定理~\ref{thm:26-gluing} によりファイバー $G$ の束 $P=\bigsqcup U_\alpha\times G/\sim$ を得る．右作用 $[(x,h)_\alpha]g\defeq[(x,hg)_\alpha]$ は，左からの掛け算 $\tau_{\alpha\beta}$ と右からの掛け算が可換なので well-defined で，各チャートで滑らか．$\varphi_\alpha$ は同変なので $P$ は主 $G$ 束で，$s_\alpha(x)=[(x,e)_\alpha]$ について $s_\beta(x)=[(x,e)_\beta]=[(x,g_{\alpha\beta}(x))_\alpha]=s_\alpha(x)g_{\alpha\beta}(x)$．
 \end{proof}
 
+主 $G$ 束の局所自明化と変換関数 $g_{\beta\alpha}$ による貼り合わせ構造を図~\ref{fig:26-principal-bundle} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Total space P (top)
+  \draw[thick,rounded corners=12pt,fill=gray!6] (-2.6,1.6) rectangle (2.6,3.4);
+  \node at (-2.15,3.1) {\small $P$};
+  \draw[thick,blue!75!black] (0,1.75) -- (0,3.25);
+  \node[right,blue!75!black] at (0.05,2.55) {\scriptsize $\pi^{-1}(x)\cong G$};
+  \draw[->,thick] (0,1.55) -- (0,0.65) node[midway,right] {\small $\pi$};
+  % Base space M (middle)
+  \draw[thick,rounded corners=10pt,fill=gray!5] (-2.7,-0.45) rectangle (2.7,0.6);
+  \node at (2.3,0.35) {\small $M$};
+  \fill[blue!10,opacity=0.8] (-0.75,0.08) ellipse (1.25 and 0.42);
+  \fill[red!10,opacity=0.8] (0.75,0.08) ellipse (1.25 and 0.42);
+  \draw[blue!70!black] (-0.75,0.08) ellipse (1.25 and 0.42);
+  \draw[red!70!black] (0.75,0.08) ellipse (1.25 and 0.42);
+  \node[blue!75!black] at (-1.35,0.08) {\scriptsize $U_\alpha$};
+  \node[red!75!black] at (1.35,0.08) {\scriptsize $U_\beta$};
+  \fill (0,0.08) circle (1.6pt) node[below] {\scriptsize $x\in U_\alpha\cap U_\beta$};
+  % Trivializations (bottom left & right)
+  \draw[thick,blue!75!black,fill=blue!5] (-3.5,-2.5) rectangle (-1.1,-1.3);
+  \node at (-2.3,-1.9) {\small $U_\alpha\times G$};
+  \draw[thick,red!75!black,fill=red!5] (1.1,-2.5) rectangle (3.5,-1.3);
+  \node at (2.3,-1.9) {\small $U_\beta\times G$};
+  % Arrows phi_alpha, phi_beta
+  \draw[->,thick,blue!75!black] (-2.1,1.6) to[bend right=25] node[left] {\small $\phi_\alpha$} (-2.5,-1.25);
+  \draw[->,thick,red!75!black] (2.1,1.6) to[bend left=25] node[right] {\small $\phi_\beta$} (2.5,-1.25);
+  % Transition map arrow
+  \draw[->,very thick] (-1.05,-1.9) -- (1.05,-1.9) node[midway,above] {\scriptsize $\phi_\beta\circ\phi_\alpha^{-1}$};
+  \node[below] at (0,-1.95) {\scriptsize $(x,g)\mapsto (x,g_{\beta\alpha}(x)g)$};
+\end{tikzpicture}
+\caption{主 $G$ 束 $\pi\colon P\to M$ の局所自明化 $\phi_\alpha,\phi_\beta$ と，重なり $U_\alpha\cap U_\beta$ 上の変換関数 $g_{\beta\alpha}\colon U_\alpha\cap U_\beta\to G$（命題~\ref{prop:26-cocycle}・定理~\ref{thm:26-principal-from-cocycle}）．}\label{fig:26-principal-bundle}
+\end{figure}
+
 \begin{example}[主束の例]\label{ex:26-principal-examples}
 (1) \emph{枠束}：$n$ 次元多様体 $M$ の各点 $x$ の接空間の順序付き基底（枠）全体の集合 $\mathrm{Fr}(M)=\bigsqcup_x\{\text{$T_xM$ の基底}\}$ に，$(e_1,\dots,e_n)\cdot A=(e_jA^j{}_1,\dots,e_jA^j{}_n)$（$A\in\GL(n,\R)$）で右作用させる．座標近傍 $(U_\alpha,x_\alpha)$ の座標枠 $s_\alpha=(\partial_1^{(\alpha)},\dots,\partial_n^{(\alpha)})$ を局所切断とすると，$\partial^{(\beta)}_j=\frac{\partial x_\alpha^i}{\partial x_\beta^j}\partial^{(\alpha)}_i$ から変換関数は Jacobi 行列 $g_{\alpha\beta}=\bigl(\partial x_\alpha^i/\partial x_\beta^j\bigr)$ である．定理~\ref{thm:26-principal-from-cocycle} の構成により $\mathrm{Fr}(M)$ は主 $\GL(n,\R)$ 束になる．
 (2) \emph{等質空間}：$G\to G/H$ は主 $H$ 束（$H$ は右から作用；局所切断は \chref{ch:22} 定理~\ref{thm:22-homogeneous}(2)）．
@@ -64,6 +100,44 @@ s_2=\frac{(1/w,1)}{\sqrt{1+|w|^{-2}}}=\frac{(1,w)}{\sqrt{1+|w|^2}}\cdot\frac{|w|
 \]
 すなわち $g_{12}([1:w])=|w|/w=e^{-\ii\arg w}$．$\C P^1\cong S^2$ の赤道 $|w|=1$ で $g_{12}$ は $S^1\to\U(1)=S^1$ の写像度 $-1$（\chref{ch:20} \S\ref{sec:20-3} 命題~\ref{prop:20-degree}；向きの取り方により $\pm1$）の写像で，これが Hopf 束の非自明性（後の \chref{ch:28} \S\ref{sec:28-5} 例~\ref{ex:28-s2-direct} で第一 Chern 類による積分値 $-1$ すなわち Chern 数 $-1$ として定式化）と Dirac の単極子の磁荷の量子化（後の \chref{ch:40} \S\ref{sec:40-5}）の起源である．
 \end{example}
+
+Hopf 束の貼り合わせ構造とファイバー円周の絡み合いを図~\ref{fig:26-hopf-fibration} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Left: S^2 clutching construction
+  \begin{scope}
+    \fill[blue!8] (1.35,0) arc (0:180:1.35) -- cycle;
+    \fill[red!8] (-1.35,0) arc (180:360:1.35) -- cycle;
+    \draw[thick] (0,0) circle (1.35);
+    \draw[dashed,gray] (-1.35,0) arc (180:0:1.35 and 0.35);
+    \draw[very thick,green!55!black] (-1.35,0) arc (180:360:1.35 and 0.35);
+    \node[blue!75!black] at (0,0.72) {\small $U_+\times S^1$};
+    \node[red!75!black] at (0,-0.78) {\small $U_-\times S^1$};
+    \node[green!55!black] at (0,-0.12) {\scriptsize $g_{+-}(e^{\ii\varphi})=e^{\ii\varphi}$};
+    \node[below] at (0,-1.65) {\small (a) 赤道での巻数 $1$ の貼り合わせ};
+  \end{scope}
+  % Right: Linked fibers in R^3 (Hopf link)
+  \begin{scope}[xshift=5.2cm]
+    % Central fiber axis (fiber through infinity)
+    \draw[thick,gray!80] (0,-1.35) -- (0,1.45) node[above] {\scriptsize 無限遠を通るファイバー};
+    % Blue equatorial circle (back half)
+    \draw[very thick,blue!75!black] (1.3,0) arc (0:180:1.3 and 0.42);
+    % Red Villarceau circle (linked with blue)
+    \draw[white,line width=4pt] (-0.35,-0.95) .. controls (-1.15,-0.55) and (-0.95,0.65) .. (0.35,0.95) .. controls (1.15,0.55) and (0.95,-0.65) .. (-0.35,-0.95);
+    \draw[very thick,red!75!black] (-0.35,-0.95) .. controls (-1.15,-0.55) and (-0.95,0.65) .. (0.35,0.95) .. controls (1.15,0.55) and (0.95,-0.65) .. (-0.35,-0.95);
+    % Blue equatorial circle (front half over red on right, under on left)
+    \draw[white,line width=4pt] (-1.3,0) arc (180:315:1.3 and 0.42);
+    \draw[very thick,blue!75!black] (-1.3,0) arc (180:360:1.3 and 0.42);
+    % Re-draw right crossing of red over blue
+    \draw[white,line width=4pt] (0.75,-0.45) .. controls (0.92,-0.15) and (0.88,0.25) .. (0.65,0.62);
+    \draw[very thick,red!75!black] (0.75,-0.45) .. controls (0.92,-0.15) and (0.88,0.25) .. (0.65,0.62);
+    \node[below] at (0,-1.65) {\small (b) $\R^3$ 内のファイバー円周の絡み合い};
+  \end{scope}
+\end{tikzpicture}
+\caption{Hopf 束 $S^1\to S^3\to S^2$（例~\ref{ex:26-hopf}）．(a) 南北半球の自明化を赤道上で巻数 $1$ の変換関数 $e^{\ii\varphi}$ で貼り合わせる構造．(b) $S^3\setminus\{\text{1 点}\}\cong\R^3$ におけるファイバー円周の絡み合い（任意の $2$ 本のファイバーは絡み数 $1$ の Hopf 絡み目をなす）．}\label{fig:26-hopf-fibration}
+\end{figure}
 
 \subsection*{\S\ref{sec:26-2} の演習}
 

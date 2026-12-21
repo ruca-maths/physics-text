@@ -2,6 +2,8 @@
 
 $\pi\colon T^*Q\to Q$ を余接束とする．
 
+配位空間 $Q$ の座標変換のもとで，速度 $\dot q^i$ は接ベクトル（反変）として変換する一方，正準運動量 $p_i=\partial L/\partial\dot q^i$ は余接ベクトル（共変）として変換するため，微小作用・仕事に対応する $1$ 形式 $\sum_i p_i\,\dd q^i$ は座標の選び方によらず余接束 $T^*Q$ 上に大域的に定まる．次の座標によらない定義はその幾何学的定式化である．
+
 \begin{definition}[標準 1 形式（Liouville 1 形式）]\label{def:34-tautological}
 \index{ひょうじゅんいちけいしき@標準 1 形式}\index{Liouville1けいしき@Liouville 1 形式}\index{ひょうじゅんしんぷれくてぃっくけいしき@標準シンプレクティック形式}%
 $T^*Q$ 上の\textbf{標準 1 形式}（\textbf{Liouville 1 形式}；定義~\ref{def:34-symplectic-manifold} の Liouville 体積形式 $\omega^{\wedge n}/n!$ と区別する）$\alpha$ を
@@ -48,6 +50,39 @@ $Q$ 上の 1 形式 $\beta$ について，グラフ $\Gamma_\beta\defeq\beta(Q)
 \begin{proof}
 $\beta\colon Q\to\Gamma_\beta$ は微分同相（逆は $\pi|_{\Gamma_\beta}$）で，$\beta^*\omega=-\beta^*\dd\alpha=-\dd\beta^*\alpha=-\dd\beta$（定理~\ref{thm:34-tautological}）．$\Gamma_\beta$ は $n$ 次元なので，Lagrange であることと $\omega|_{\Gamma_\beta}=0$ は同値である．
 \end{proof}
+
+余接束 $T^*Q$ 内の Lagrange 部分多様体における正則な閉 $1$ 形式グラフと折り目（焦点・コースティック）の対比を図~\ref{fig:34-lagrangian-caustic} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Left: Regular graph Gamma_{dS}
+  \begin{scope}
+    \draw[->,gray!70] (-1.8,-0.8) -- (2.1,-0.8) node[right] {\small $q\in Q$};
+    \draw[->,gray!70] (-1.5,-1.0) -- (-1.5,1.5) node[above] {\small $p\in T^*_q Q$};
+    \draw[very thick,blue!75!black] (-1.2,0.15) .. controls (-0.3,0.95) and (0.7,0.35) .. (1.7,1.15);
+    \node[above,blue!75!black] at (0.3,0.9) {\small $\Gamma_{\dd S}=\{(q,\partial S/\partial q)\}$};
+    \draw[->,dashed,gray!80] (0.2,0.62) -- (0.2,-0.75) node[midway,right] {\scriptsize $\pi$};
+    \node[below] at (0.1,-1.25) {\small (a) 射影が正則（単価グラフ）};
+  \end{scope}
+  % Right: Fold / Caustic
+  \begin{scope}[xshift=5.6cm]
+    \draw[->,gray!70] (-1.8,-0.8) -- (2.1,-0.8) node[right] {\small $q\in Q$};
+    \draw[->,gray!70] (-1.5,-1.0) -- (-1.5,1.5) node[above] {\small $p\in T^*_q Q$};
+    % S-shaped Lagrangian submanifold with vertical tangents at q=-0.2 and q=0.9
+    \draw[very thick,red!75!black] (-1.2,-0.25) .. controls (0.6,-0.25) and (1.1,0.0) .. (0.9,0.35) .. controls (0.7,0.7) and (-0.4,0.45) .. (-0.2,0.85) .. controls (0.0,1.2) and (0.9,1.25) .. (1.7,1.3);
+    \fill[red!75!black] (0.91,0.32) circle (2.2pt);
+    \fill[red!75!black] (-0.21,0.82) circle (2.2pt);
+    \draw[->,dashed,red!70!black] (0.91,0.28) -- (0.91,-0.76);
+    \draw[->,dashed,red!70!black] (-0.21,0.78) -- (-0.21,-0.76);
+    \fill[red!75!black] (0.91,-0.8) circle (2pt) node[below] {\scriptsize 焦点};
+    \fill[red!75!black] (-0.21,-0.8) circle (2pt) node[below] {\scriptsize 焦点};
+    \node[right,red!75!black] at (1.1,0.35) {\scriptsize 折り目};
+    \node[below] at (0.1,-1.25) {\small (b) ファイバー方向への折り返し（コースティック）};
+  \end{scope}
+\end{tikzpicture}
+\caption{余接束 $T^*Q$ 内の Lagrange 部分多様体（命題~\ref{prop:34-closed-graph}）：射影 $\pi$ が正則な領域では局所的に閉 $1$ 形式のグラフ $\Gamma_{\dd S}$ で表される（a）が，接空間がファイバー方向と一致する折り返し点では底空間 $Q$ 上に焦点（コースティック）が生じ多価となる（b）．}\label{fig:34-lagrangian-caustic}
+\end{figure}
 
 \begin{remark}
 命題~\ref{prop:34-closed-graph} は Hamilton--Jacobi 理論の幾何学的な核心である：解 $S$ の微分 $\dd S$ のグラフが Hamiltonian $H$ の等位面に含まれることが Hamilton--Jacobi 方程式 $H(q,\partial S/\partial q)=E$ であり，Lagrange 部分多様体が Hamilton 流で不変になる（\chref{ch:35} \S\ref{sec:35-6}）．第 4 部 \chref{ch:64} \S\ref{sec:64-9} で扱う量子力学の半古典（WKB）近似 $\psi\approx a\,\ee^{\ii S/\hbar}$ の位相 $S$ は，まさにこの Lagrange 部分多様体の生成関数である．

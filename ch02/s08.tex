@@ -21,6 +21,10 @@ b(v,w)=\tfrac12\bigl(q(v+w)-q(v)-q(w)\bigr)
 を $b$ の\textbf{根基}といい，$\operatorname{rad}b=\{0\}$ のとき $b$ は\textbf{非退化}であるという．
 \end{definition}
 
+\begin{example}[退化形式と交代形式]
+$\R^2$ 上で $q(x,y)=x^2$ に対応する対称形式 $b((x,y),(x',y'))=xx'$ は $\operatorname{rad}b=\spn(e_2)\ne\{0\}$ であり退化している．また $b((x,y),(x',y'))=xy'-yx'$（$2$ 次行列式）は非退化な交代双線形形式の例である．
+\end{example}
+
 \begin{proposition}[表現行列と合同変換]\label{prop:02-bilinear-matrix}
 $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,k}$ を $b$ の\textbf{表現行列}（Gram 行列）という．
 \begin{enumerate}
@@ -38,7 +42,7 @@ $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,
 \end{proof}
 
 \begin{remark}
-線形変換の表現行列は基底変換で $P^{-1}AP$（相似）に，双線形形式の表現行列は $P^{\mathsf T}BP$（合同）に変わる．両者は $P$ が直交行列（$P^{-1}=P^{\mathsf T}$）のときに一致する．この違いのため，「双線形形式の固有値」は内積を固定して初めて意味をもつ．
+線形変換の表現行列は基底変換で $P^{-1}AP$（相似）に，双線形形式の表現行列は $P^{\mathsf T}BP$（合同）に変わる．両者は $P$ が直交行列（$P^{-1}=P^{\mathsf T}$）のときに一致する．この違いのため，「双線形形式の固有値」は内積を固定して初めて意味をもつ．たとえば $B=I_2$ を $P=2I_2$ で合同変換すると $P^{\mathsf T}BP=4I_2$ となり固有値は $1$ から $4$ へ変化する（相似なら $P^{-1}I_2P=I_2$ で不変）．したがって一般の基底変換で保存されるのは固有値の大きさではなく，正・負・零の個数（符号数）だけである（定理~\ref{thm:02-sylvester}）．
 \end{remark}
 
 \subsection{対角化と慣性法則}
@@ -59,6 +63,10 @@ a(e_j,e_k)=\delta_{jk},\qquad b(e_j,e_k)=\mu_j\delta_{jk}
 \item $a$ を内積として (1) を適用する．$\mu$ については，$P^{\mathsf T}AP=I$, $P^{\mathsf T}BP=D$ から $\det(B-\mu A)=\det(P)^{-2}\det(D-\mu I)$．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[同時対角化における正定値性の必要性]
+定理~\ref{thm:02-simultaneous}(2) で一方の形式に課された正定値性は外せない．たとえば不定値な $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ と退化な $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ に対し，もし可逆な $P$ で $P^{\mathsf T}AP=D_1$，$P^{\mathsf T}BP=D_2$ がともに対角ならば $A^{-1}B=PD_1^{-1}D_2P^{-1}$ が対角化可能になるはずだが，$A^{-1}B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ は冪零で対角化不可能（例~\ref{ex:02-eigen-examples}(2)）であり矛盾する．
+\end{remark}
 
 \begin{theorem}[Sylvester の慣性法則]\label{thm:02-sylvester}
 $V$ を $n$ 次元実線形空間，$b$ を対称双線形形式とする．
@@ -91,7 +99,7 @@ $p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）
 \index{Lagrangeのへいほうかんせいほう@Lagrange の平方完成法}\index{Hermiteけいしき@Hermite 形式}%
 \begin{enumerate}
 \item （\textbf{Lagrange の平方完成法}）$\mathrm{char}\,\K\ne2$ の体 $\K$ 上の有限次元線形空間 $V$ と対称双線形形式 $b\colon V\times V\to\K$ に対し，固有値・内積を用いずに $b$ の表現行列を対角行列にする基底（$b$-直交基底）を構成できる．
-\item （Hermite 形式の慣性法則）$\K=\C$ 上の写像 $h\colon V\times V\to\C$ が第 1 変数について共役線形，第 2 変数について線形，かつ $h(v,u)=\overline{h(u,v)}$ を満たすとき \textbf{Hermite 形式}という．基底変換行列 $P$ の下で表現行列 $H\defeq(h(v_j,v_k))$ は $P^*HP$（$*$-合同）と変換され，$H$ は $*$-合同により $\mathrm{diag}(I_p,-I_q,0_z)$ と同型である．$(p,q,z)$ は基底によらない不変量（符号数）である．
+\item （Hermite 形式の慣性法則）$\K=\C$ 上の写像 $h\colon V\times V\to\C$ が第 1 変数について共役線形，第 2 変数について線形，かつ $h(v,u)=\overline{h(u,v)}$ を満たすとき \textbf{Hermite 形式}という．基底変換行列 $P$ の下で表現行列 $H\defeq(h(v_j,v_k))$ は $P^*HP$ と変換され（この関係を\textbf{$*$-合同}という），$H$ は $\mathrm{diag}(I_p,-I_q,0_z)$ に $*$-合同である．$(p,q,z)$ は基底によらない不変量（符号数）である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -109,7 +117,9 @@ $p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）
 となる $V$ の基底が存在する．とくに，非退化な交代双線形形式が存在すれば $\dim V$ は偶数であり，奇数次の実歪対称行列の行列式は $0$ である．また交代双線形形式の合同類は偶数階数 $2m$ のみで完全に分類される．
 \end{theorem}
 \begin{proof}
-補空間 $W$ をとって $V=W\oplus\operatorname{rad}\omega$ と分解すると $\omega|_{W\times W}$ は非退化（$\operatorname{rad}(\omega|_W)=\{0\}$）である．$\dim W$ の帰納法で $W$ に基底 $(u_1,\dots,u_m,v_1,\dots,v_m)$ で $\omega(u_i,v_j)=\delta_{ij}$，$\omega(u_i,u_j)=\omega(v_i,v_j)=0$ となるものを構成する．$W=\{0\}$ なら $m=0$．$W\ne\{0\}$ なら $u_1\in W\setminus\{0\}$ をとり，非退化性より $\omega(u_1,v)\ne0$ となる $v\in W$ があるので定数倍して $\omega(u_1,v_1)=1$ とおく（$\omega(u_1,u_1)=0$ より $u_1,v_1$ は一次独立）．このとき $H\defeq\spn(u_1,v_1)$ と $H^\perp\defeq\{w\in W\st\omega(u_1,w)=\omega(v_1,w)=0\}$ について，任意の $w\in W$ は $w=\bigl(\omega(w,v_1)u_1-\omega(w,u_1)v_1\bigr)+w'$（$w'\in H^\perp$）と一意に分解されるので $W=H\oplus H^\perp$ であり，$\omega|_{H^\perp\times H^\perp}$ は非退化（$\operatorname{rad}(\omega|_H)=\{0\}$ と直和による）．$H^\perp$ に帰納法の仮定を適用し，最後に $\operatorname{rad}\omega$ の基底を付け加えればよい．
+補空間 $W$ をとって $V=W\oplus\operatorname{rad}\omega$ と分解すると $\omega|_{W\times W}$ は非退化（$\operatorname{rad}(\omega|_W)=\{0\}$）である．
+
+$\dim W$ の帰納法で $W$ に基底 $(u_1,\dots,u_m,v_1,\dots,v_m)$ で $\omega(u_i,v_j)=\delta_{ij}$，$\omega(u_i,u_j)=\omega(v_i,v_j)=0$ となるものを構成する．$W=\{0\}$ なら $m=0$．$W\ne\{0\}$ なら $u_1\in W\setminus\{0\}$ をとり，非退化性より $\omega(u_1,v)\ne0$ となる $v\in W$ があるので定数倍して $\omega(u_1,v_1)=1$ とおく（$\omega(u_1,u_1)=0$ より $u_1,v_1$ は一次独立）．このとき $H\defeq\spn(u_1,v_1)$ と $H^\perp\defeq\{w\in W\st\omega(u_1,w)=\omega(v_1,w)=0\}$ について，任意の $w\in W$ は $w=\bigl(\omega(w,v_1)u_1-\omega(w,u_1)v_1\bigr)+w'$（$w'\in H^\perp$）と一意に分解されるので $W=H\oplus H^\perp$ であり，$\omega|_{H^\perp\times H^\perp}$ は非退化（$\operatorname{rad}(\omega|_H)=\{0\}$ と直和による）．$H^\perp$ に帰納法の仮定を適用し，最後に $\operatorname{rad}\omega$ の基底を付け加えればよい．
 \end{proof}
 
 \begin{definition}[定値性]
@@ -126,6 +136,43 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 \begin{example}[主軸変換]
 二次曲線 $5x^2-4xy+8y^2=36$ は $B=\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$ の固有値 $4,9$ と正規直交固有ベクトル $\frac1{\sqrt5}(2,1)$, $\frac1{\sqrt5}(-1,2)$ により，回転した座標 $(X,Y)$ で $4X^2+9Y^2=36$，すなわち半径 $3,2$ の楕円となる．一般に $\R^n$ の二次超曲面 $x^{\mathsf T}Bx=1$ の形状は $B$ の符号数で分類され，主軸は $B$ の固有ベクトルである．
 \end{example}
+
+正定値形式の主軸変換と不定値 Minkowski 形式の等位面の違いを図~\ref{fig:02-quadratic-forms} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (0,2.65) {(左) 符号数 $(2,0)$：主軸変換の楕円};
+    \draw[->,black!45] (-2.4,0) -- (2.4,0) node[right,font=\footnotesize] {$x$};
+    \draw[->,black!45] (0,-2.1) -- (0,2.1) node[above,font=\footnotesize] {$y$};
+    \begin{scope}[rotate=26.57]
+      \draw[->,dashed,red!70!black] (-2.2,0) -- (2.2,0) node[right,font=\footnotesize] {$X$};
+      \draw[->,dashed,red!70!black] (0,-1.7) -- (0,1.7) node[above,font=\footnotesize] {$Y$};
+      \draw[very thick,blue!75!black] (0,0) ellipse (1.8 and 1.2);
+      \node[font=\scriptsize,blue!75!black] at (1.3,-0.25) {$3$};
+      \node[font=\scriptsize,blue!75!black] at (-0.25,0.85) {$2$};
+    \end{scope}
+    \node[font=\scriptsize] at (0,-2.35) {$5x^2-4xy+8y^2=36 \iff \frac{X^2}{9}+\frac{Y^2}{4}=1$};
+  \end{scope}
+  \begin{scope}[shift={(6.8,0)}]
+    \node[font=\small\bfseries] at (0,2.65) {(右) 符号数 $(1,1)$：Minkowski 形式};
+    \draw[->,black!50] (-2.3,0) -- (2.3,0) node[right,font=\footnotesize] {$x^1$};
+    \draw[->,black!50] (0,-2.1) -- (0,2.1) node[above,font=\footnotesize] {$x^0$};
+    \draw[dashed,thick,black!75] (-1.9,-1.9) -- (1.9,1.9);
+    \draw[dashed,thick,black!75] (-1.9,1.9) -- (1.9,-1.9);
+    \node[font=\scriptsize,black!75] at (1.75,1.25) {光円錐};
+    \draw[very thick,blue!75!black,domain=-1.15:1.15,samples=40] plot ({0.85*sinh(\x)},{0.85*cosh(\x)});
+    \draw[very thick,blue!75!black,domain=-1.15:1.15,samples=40] plot ({0.85*sinh(\x)},{-0.85*cosh(\x)});
+    \node[font=\scriptsize,blue!75!black] at (0,1.55) {時間的 ($-c^2$)};
+    \draw[very thick,red!75!black,domain=-1.15:1.15,samples=40] plot ({0.85*cosh(\x)},{0.85*sinh(\x)});
+    \draw[very thick,red!75!black,domain=-1.15:1.15,samples=40] plot ({-0.85*cosh(\x)},{0.85*sinh(\x)});
+    \node[font=\scriptsize,red!75!black] at (1.55,-0.35) {空間的 ($+c^2$)};
+    \node[font=\scriptsize] at (0,-2.35) {$-(x^0)^2+(x^1)^2 = 0,\ \pm c^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{二次形式の符号数 $(p,q)$ と等位面の幾何．(左) 正定値形式（主軸変換）の楕円と固有ベクトルによる主軸 $(X,Y)$．(右) 符号数 $(1,1)$ の Minkowski 形式における光円錐および時間的・空間的双曲線．}\label{fig:02-quadratic-forms}
+\end{figure}
 
 \begin{theorem}[正定値性の判定]\label{thm:02-posdef}
 実対称行列 $A\in M_n(\R)$ について次は同値である．

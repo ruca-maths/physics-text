@@ -38,6 +38,25 @@ S(T_1,X)-S(\varepsilon,X)=\int_\varepsilon^{T_1}\frac{C_X(T)}{T}\,\dd T
 \end{enumerate}
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \draw[->] (0,0) -- (4.2,0) node[right] {$T$};
+  \draw[->] (0,0) -- (0,3.0) node[above] {$S$};
+  \fill[black] (0,0.45) circle (1.8pt) node[left, font=\footnotesize] {$S_0$};
+  \draw[very thick, blue!75!black] (0,0.45) .. controls (1.0,0.65) and (2.2,1.35) .. (3.8,2.65) node[right, font=\footnotesize] {$X=X_1$};
+  \draw[very thick, green!55!black] (0,0.45) .. controls (1.2,0.52) and (2.4,0.95) .. (3.8,1.85) node[right, font=\footnotesize] {$X=X_2$};
+  \draw[->, thick, red!75!black] (3.1,2.08) -- (3.1,1.37) node[midway, right, font=\scriptsize] {等温};
+  \draw[->, thick, orange!85!black] (3.1,1.37) -- (2.15,1.37) node[midway, above, font=\scriptsize] {断熱};
+  \draw[->, thick, red!75!black] (2.15,1.37) -- (2.15,0.92);
+  \draw[->, thick, orange!85!black] (2.15,0.92) -- (1.35,0.92);
+  \draw[->, thick, red!75!black] (1.35,0.92) -- (1.35,0.65);
+  \draw[->, thick, orange!85!black] (1.35,0.65) -- (0.75,0.65);
+  \node[font=\footnotesize, align=center] at (2.1,-0.55) {2 本の曲線が $(0,S_0)$ で合流するため有限回では $T=0$ に到達不可};
+\end{tikzpicture}
+\caption{熱力学第三法則（Nernst の定理）による $(T,S)$ 図と絶対零度到達不能性．等温冷却（縦矢印）と断熱消磁・膨張（横矢印）を交互に繰り返しても，すべての $X$ 曲線が $(0,S_0)$ で合流するため有限回の操作で $T=0$ には到達できない．}\label{fig:46-third-law-ts}
+\end{figure}
+
 \begin{remark}[古典統計の破綻と量子統計力学（\chref{ch:52}）への必然的移行]
 単原子理想気体の Sackur--Tetrode 型エントロピー $S(T,V)=R\bigl(\frac{3}{2}\log T+\log V\bigr)+s'_0$（例~\ref{ex:46-ideal-gas-entropy}，\chref{ch:47} 例~\ref{ex:47-ideal-gas-F}）は，$T\downarrow 0$ で $-\infty$ に発散し，また $C_V=\frac{3}{2}R>0$ で消滅しないため公理~\ref{ax:46-third-law} と明らかに矛盾する．これに対し，離散エネルギー準位や Pauli 排他原理を具える量子統計力学（後の \chref{ch:52} 命題~\ref{prop:52-third-law}）では，$T\downarrow 0$ において系が基底状態空間へ凝縮することで $S(T)\to k_{\mathrm B}\log g_0\ge 0$（$g_0$ は基底状態縮退度）と $C_V\to 0$ が自動的に実現される．熱力学第三法則は古典物理学の範囲では根拠を与えられず，量子力学への移行を必然とする実験的指標である．
 \end{remark}
@@ -58,6 +77,9 @@ $c$ 種類の化学成分からなり物質量 $N=(N_1,\dots,N_c)$ を変数に�
 \]
 で与えられる．
 \end{definition}
+\begin{remark}[化学ポテンシャルの物理的意味]\label{rem:46-mu-meaning}
+温度 $T$ がエネルギー交換の駆動力（高温から低温へ熱が流れる），圧力 $P$ が体積交換の駆動力（高圧から低圧へ膨張する）であるのと全く並行に，化学ポテンシャル $\mu_i$ は\textbf{粒子交換の駆動力}である．温度・圧力が等しい 2 相間で粒子が行き来できるとき，全エントロピーの増大 $\dd S = -\frac{\mu_i^{(1)}-\mu_i^{(2)}}{T}\,\dd N_i^{(1)}\ge 0$ により，粒子は $\mu_i$ の高い側から低い側へ自発的に移動し，$\mu_i^{(1)}=\mu_i^{(2)}$ で物質平衡に達する．
+\end{remark}
 
 \begin{proposition}[Euler の関係式と Gibbs--Duhem の関係式]\label{prop:46-gibbs-duhem}
 \index{Eulerのかんけいしき@Euler の関係式}\index{Gibbs--Duhemのかんけいしき@Gibbs--Duhem の関係式}%
@@ -111,3 +133,21 @@ f=c-p+2
 \item 各相 $a\in\{1,\dots,p\}$ は Gibbs--Duhem 関係式 $S^{(a)}\dd T-V^{(a)}\dd P+\sum_{i=1}^c N_i^{(a)}\dd\mu_i^{(a)}=0$（あるいは化学ポテンシャルが $(T,P)$ と各相内 $c-1$ 個のモル分率 $x_1^{(a)},\dots,x_{c-1}^{(a)}$ で決まること）に従うため，温度 $T$・圧力 $P$ および各相の独立組成比を含めた全強度変数の総数は $2+p(c-1)$ である．一方，(1) の相間平衡条件 $\mu_i^{(1)}=\mu_i^{(2)}=\dots=\mu_i^{(p)}$（$1\le i\le c$）は $c(p-1)$ 本の方程式を課す．独立と仮定した一般位置の自由度は $f=\bigl(2+p(c-1)\bigr)-c(p-1)=c-p+2$ となる（なお気液共存曲線が終端をもつ点は $v_l=v_g,s_l=s_g$ となる\textbf{臨界点}\index{りんかいてん@臨界点}であり，次章 \chref{ch:47} 例~\ref{ex:47-vdw} で幾何学的に解析する）．
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \draw[->] (0,0) -- (4.5,0) node[right] {$T$};
+  \draw[->] (0,0) -- (0,3.2) node[above] {$P$};
+  \draw[very thick, blue!75!black] (0.15,0.12) .. controls (0.9,0.35) and (1.3,0.75) .. (1.6,1.1);
+  \draw[very thick, blue!75!black] (1.6,1.1) .. controls (1.72,1.8) and (1.85,2.4) .. (1.98,2.95);
+  \draw[very thick, blue!75!black] (1.6,1.1) .. controls (2.3,1.4) and (3.0,1.9) .. (3.55,2.55);
+  \fill[red!80!black] (1.6,1.1) circle (2.2pt) node[below right, font=\scriptsize] {三重点 ($f=0$)};
+  \fill[orange!85!black] (3.55,2.55) circle (2.2pt) node[above, font=\scriptsize] {臨界点};
+  \node[font=\footnotesize] at (0.85,2.1) {固相 ($f=2$)};
+  \node[font=\footnotesize] at (2.45,2.35) {液相 ($f=2$)};
+  \node[font=\footnotesize] at (3.25,0.85) {気相 ($f=2$)};
+  \node[font=\scriptsize, blue!75!black, right, align=left] at (2.8,1.62) {共存線 ($f=1$)\\$\frac{\dd P}{\dd T}=\frac{\Delta s}{\Delta v}$};
+\end{tikzpicture}
+\caption{1 成分系の $(T,P)$ 相図と Gibbs の相律 $f=3-p$．単相領域では自由度 $f=2$，2 相共存線上では $f=1$（傾きは Clausius--Clapeyron 方程式で与えられる），三重点では $f=0$ となり，液気共存線は臨界点で終端する．}\label{fig:46-phase-diagram-tp}
+\end{figure}

@@ -1,10 +1,15 @@
 \section{積分の漸近評価：Laplace の方法・停留位相法・鞍点法}\label{sec:04-asymptotics}
 
-物理学では，分配関数の熱力学的極限（$N\to\infty$），大偏差原理の Laplace 漸近評価，散乱振幅の長時間挙動（$t\to\infty$），経路積分や WKB 近似の半古典極限（$\hbar\to 0$）など，大きなパラメータ $\lambda\to+\infty$ を含む積分の主要漸近挙動を求める問題が繰り返し現れる．本節では，実指数積分の\textbf{Laplace の方法}，振動積分の\textbf{停留位相法}，および Cauchy の積分定理を用いた複素積分の\textbf{鞍点法（最急降下法）}の 3 手法を厳密に証明する．
+物理学では，分配関数の熱力学的極限（$N\to\infty$），大偏差原理の Laplace 漸近評価，散乱振幅の長時間挙動（$t\to\infty$），経路積分や WKB 近似の半古典極限（$\hbar\to 0$）など，大きなパラメータ $\lambda\to+\infty$ を含む積分の主要漸近挙動を求める問題が繰り返し現れる．本節では，大きなパラメータ $\lambda\to+\infty$ を含む積分の主要漸近評価を与える次の 3 手法を厳密に証明する．
+\begin{itemize}
+\item \textbf{Laplace の方法}：実指数積分 $\int g(x)e^{\lambda\phi(x)}\,\dd x$（$\phi$ 実数値）に対し，大域的最大点 $x_0$ の近傍のみが支配的となる．
+\item \textbf{停留位相法}：振動積分 $\int g(x)e^{\ii\lambda\phi(x)}\,\dd x$（$\phi$ 実数値）に対し，高速振動の相殺により臨界点 $\nabla\phi(x_0)=0$ の寄与が残る．
+\item \textbf{鞍点法（最急降下法）}：複素積分 $\int_\gamma g(z)e^{\lambda\phi(z)}\,\dd z$（$\phi$ 正則）に対し，積分路を鞍点を通る最急降下路へ変形して Laplace の方法へ帰着する．
+\end{itemize}
 
 \begin{definition}[漸近展開の記法]\label{def:04-asymptotic}
 \index{ぜんきんてんかい@漸近展開}%
-$\lambda\to+\infty$ において，関数 $I(\lambda), J(\lambda)$ が $\lim_{\lambda\to+\infty}I(\lambda)/J(\lambda)=1$ を満たすとき $I(\lambda)\sim J(\lambda)$（$\lambda\to+\infty$）と書く．また $g(\lambda)=O(h(\lambda))$（$|g(\lambda)|\le C|h(\lambda)|$ for $\lambda\ge\lambda_0$），$g(\lambda)=o(h(\lambda))$（$g(\lambda)/h(\lambda)\to 0$）は標準的なランダウ記号とする．
+$\lambda\to+\infty$ において，関数 $I(\lambda), J(\lambda)$ が $\lim_{\lambda\to+\infty}I(\lambda)/J(\lambda)=1$ を満たすとき $I(\lambda)\sim J(\lambda)$（$\lambda\to+\infty$）と書く．また $g(\lambda)=O(h(\lambda))$（十分大きい $\lambda\ge\lambda_0$ に対し $|g(\lambda)|\le C|h(\lambda)|$），$g(\lambda)=o(h(\lambda))$（$g(\lambda)/h(\lambda)\to 0$）は標準的な Landau の記号（\chref{ch:01} 定義~\ref{def:01-landau}）とする．
 \end{definition}
 
 \subsection{Laplace の方法（実指数積分）}
@@ -28,7 +33,7 @@ $e^{-\lambda\phi(x_0)}I(\lambda)$ を考えることで一般性を失わず $\p
 \]
 が成り立つ．正定値性より $\ip{y}{Ay}\ge c_0|y|^2$（$c_0>0$ は $A$ の最小固有値）であるから，$\delta>0$ を $M\delta\le c_0/4$ かつ $\overline{B_\delta}\subset U$（閉区間 $[a,b]$ の場合は $\overline{B_\delta}\subset(a,b)$）となるように固定する．
 
-積分域を $B_\delta$ と $U\setminus B_\delta$ に分割する．$K\defeq\overline{U}\setminus B_\delta$ はコンパクトで $\phi<0$ 上で連続なので，$\eta\defeq -\max_{x\in K}\phi(x)>0$ である．ゆえに外側からの寄与は
+積分域を $B_\delta$ と $U\setminus B_\delta$ に分割する．$K\defeq\overline{U}\setminus B_\delta$ はコンパクトであり，$\phi$ は $K$ 上で連続かつ $\phi<0$ を満たすので，$\eta\defeq -\max_{x\in K}\phi(x)>0$ である．ゆえに外側からの寄与は
 \[
 \left|\int_{U\setminus B_\delta}g(x)e^{\lambda\phi(x)}\,\dd x\right|\le\mathrm{Vol}(U)\norm{g}_\infty\,e^{-\lambda\eta}=o(\lambda^{-n/2}).
 \]
@@ -71,12 +76,24 @@ g(x_0+\lambda^{-1/2}u)e^{\lambda R(\lambda^{-1/2}u)}=g(x_0)+\lambda^{-1/2}\bigl(
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item 微分作用素 $L\defeq\frac{1}{\ii\lambda|\nabla\phi|^2}\sum_{j=1}^n(\partial_j\phi)\partial_j$ を考えると $L(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ である．$\operatorname{supp}(g)$ はコンパクトかつ $|\nabla\phi|>0$ なので，転置作用素 $L^{\mathsf T}h=-\frac{1}{\ii\lambda}\sum_{j=1}^n\partial_j\bigl(\frac{\partial_j\phi}{|\nabla\phi|^2}h\bigr)$ を部分積分によって $N$ 回適用すれば（境界項は $g\in C_c^\infty$ より消える），
+\item 1 次元では $\frac{1}{\ii\lambda\phi'(x)}\frac{\dd}{\dd x}(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ を用いた部分積分の反復で $\lambda^{-1}$ の因子が次々に現れる．これを多次元に一般化するため微分作用素 $L\defeq\frac{1}{\ii\lambda|\nabla\phi|^2}\sum_{j=1}^n(\partial_j\phi)\partial_j$ を考えると $L(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ が成り立つ．$\operatorname{supp}(g)$ はコンパクトかつ $|\nabla\phi|>0$ なので，転置作用素 $L^{\mathsf T}h=-\frac{1}{\ii\lambda}\sum_{j=1}^n\partial_j\bigl(\frac{\partial_j\phi}{|\nabla\phi|^2}h\bigr)$ を部分積分によって $N$ 回適用すれば（境界項は $g\in C_c^\infty$ より消える），
 \[
 \int_U g(x)e^{\ii\lambda\phi(x)}\,\dd x=\int_U (L^{\mathsf T})^N g(x)\,e^{\ii\lambda\phi(x)}\,\dd x=O(\lambda^{-N})
 \]
 を得る．
-\item まず Fresnel 積分 $\int_{-\infty}^\infty e^{\pm\ii s^2/2}\,\dd s=\sqrt{2\pi}\,e^{\pm\ii\pi/4}$（広義 Riemann 積分として Cauchy の積分定理を扇形領域 $0\le\arg z\le\pi/4$ に適用し，$z=re^{\pm\ii\pi/4}$ 上の Gauss 積分に帰着して示される）を確認する．つぎに原点近傍で $1$ に等しいカットオフ関数 $\chi_0\in C_c^\infty(\R)$ を固定すると，任意の $m\in C_c^\infty(\R)$ に対し $m(s)=m(0)\chi_0(s)+s\,h_m(s)$（$h_m(s)\defeq\frac{m(s)-m(0)\chi_0(s)}{s}\in C_c^\infty(\R)$）と分解できる．ここで $\int_\R\chi_0(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\int_\R e^{\pm\ii\lambda s^2/2}\,\dd s-\int_\R(1-\chi_0(s))e^{\pm\ii\lambda s^2/2}\,\dd s$ の第 $1$ 項は $\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}$ であり，第 $2$ 項は $|s|\ge 1$ 上で $\frac{1}{\pm\ii\lambda s}\frac{\dd}{\dd s}(e^{\pm\ii\lambda s^2/2})=e^{\pm\ii\lambda s^2/2}$ を用いた $2$ 回の部分積分（$1-\chi_0$ は $|s|$ 大で定数 $1$ ゆえ広義積分の境界項は消え，被積分関数は $O(|s|^{-3})$ で広義可積分）により $O(\lambda^{-2})$ である．一方，部分積分により $\int_\R s\,h_m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\mp\frac{1}{\ii\lambda}\int_\R h_m'(s)e^{\pm\ii\lambda s^2/2}\,\dd s$ となるため，任意の $m\in C_c^\infty(\R)$ に対して $J_m(\lambda)\defeq\int_\R m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}m(0)+O(\lambda^{-1})=O(\lambda^{-1/2})$ が成り立つ．これを $m=h_k'\in C_c^\infty(\R)$ に適用して $J_{h_k'}(\lambda)=O(\lambda^{-1/2})$ を得た上で $k\in C_c^\infty(\R)$ に戻せば，$I(\lambda)=J_k(\lambda)=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-2})\mp\frac{1}{\ii\lambda}J_{h_k'}(\lambda)=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-3/2})$ を得る．
+\item まず Fresnel 積分 $\int_{-\infty}^\infty e^{\pm\ii s^2/2}\,\dd s=\sqrt{2\pi}\,e^{\pm\ii\pi/4}$ を確認する（広義 Riemann 積分として Cauchy の積分定理を扇形領域 $0\le\arg z\le\pi/4$ に適用し，$z=re^{\pm\ii\pi/4}$ 上の Gauss 積分に帰着する；演習~\ref{ex:04-fresnel} 参照）．
+
+つぎに原点近傍で $1$ に等しいカットオフ関数 $\chi_0\in C_c^\infty(\R)$ を固定すると，任意の $m\in C_c^\infty(\R)$ に対し $m(s)=m(0)\chi_0(s)+s\,h_m(s)$（$h_m(s)\defeq\frac{m(s)-m(0)\chi_0(s)}{s}\in C_c^\infty(\R)$）と分解できる．
+\[
+\int_\R\chi_0(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\int_\R e^{\pm\ii\lambda s^2/2}\,\dd s-\int_\R(1-\chi_0(s))e^{\pm\ii\lambda s^2/2}\,\dd s
+\]
+の第 $1$ 項は $\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}$ であり，第 $2$ 項は $|s|\ge 1$ 上で $\frac{1}{\pm\ii\lambda s}\frac{\dd}{\dd s}(e^{\pm\ii\lambda s^2/2})=e^{\pm\ii\lambda s^2/2}$ を用いた $2$ 回の部分積分（$1-\chi_0$ は $|s|$ 大で定数 $1$ ゆえ広義積分の境界項は消え，被積分関数は $O(|s|^{-3})$ で広義可積分）により $O(\lambda^{-2})$ である．
+
+一方，部分積分により $\int_\R s\,h_m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\mp\frac{1}{\ii\lambda}\int_\R h_m'(s)e^{\pm\ii\lambda s^2/2}\,\dd s$ となるため，任意の $m\in C_c^\infty(\R)$ に対して $J_m(\lambda)\defeq\int_\R m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}m(0)+O(\lambda^{-1})=O(\lambda^{-1/2})$ が成り立つ．これを $m=h_k'\in C_c^\infty(\R)$ に適用して $J_{h_k'}(\lambda)=O(\lambda^{-1/2})$ を得た上で $k\in C_c^\infty(\R)$ に戻せば，
+\[
+I(\lambda)=J_k(\lambda)=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-2})\mp\frac{1}{\ii\lambda}J_{h_k'}(\lambda)=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-3/2})
+\]
+を得る．
 
 つぎに一般的な $\phi$ について，$\phi(x_0)=0$ と正規化し $\sigma\defeq\sgn\phi''(x_0)\in\{\pm1\}$ とおく．Taylor の定理（積分形剰余項）により $x_0$ の近傍 $(x_0-\delta,x_0+\delta)$ 上で $\phi(x)=\frac12\sigma(x-x_0)^2\psi(x)$（$\psi(x)\defeq 2\sigma\int_0^1(1-t)\phi''(x_0+t(x-x_0))\dd t>0$，$\psi(x_0)=|\phi''(x_0)|$）と書ける．したがって座標変換 $s(x)\defeq(x-x_0)\sqrt{\psi(x)}$ を定めると $s(x_0)=0$，$s'(x_0)=\sqrt{|\phi''(x_0)|}>0$ となり，1 次元の逆関数定理により十分小さい $\delta>0$ 上で $s$ は微分同相で $\phi(x)=\frac12\sigma s^2$ を満たす．$1=\chi(x)+(1-\chi(x))$（$\chi\in C_c^\infty((x_0-\delta,x_0+\delta))$ は $x_0$ の近くで $1$）と分解すると，$(1-\chi)g$ の寄与は (1) より $O(\lambda^{-N})$ であり，$\chi g$ の積分は変数変換 $s=s(x)$ により $\int_\R k(s)e^{\ii\lambda\sigma s^2/2}\dd s$（$k(s)\defeq(\chi g)(x(s))\,x'(s)\in C_c^\infty$，$k(0)=g(x_0)/s'(x_0)=g(x_0)|\phi''(x_0)|^{-1/2}$）に帰着する．よって上の二次相の結果から主張の漸近公式と剰余評価 $O(\lambda^{-3/2})$ を得る．
 \item $x_0$ の十分小さい近傍で非退化臨界点の標準形（Morse の補題：\RLabel{引用}\cite{B27,M15} の陰関数定理による 2 次形式の対角化）により，$\phi(x(y))=\phi(x_0)+\frac12\bigl(\sum_{j=1}^{n_+}y_j^2-\sum_{j=n_++1}^n y_j^2\bigr)$ かつ $|\det D x(0)|=|\det H_\phi(x_0)|^{-1/2}$ を満たす局所微分同相 $y\mapsto x(y)$ が存在する．(1) により局所化したのち，各座標 $y_j$ ごとに (2) の 1 次元計算（Fubini により $\int\cdots\int$ あるいは 1 次元停留位相法の反復適用）を行えば，各正固有値から $e^{+\ii\pi/4}(2\pi/\lambda)^{1/2}$，各負固有値から $e^{-\ii\pi/4}(2\pi/\lambda)^{1/2}$ が生じ，合計で $e^{\ii\frac\pi 4(n_+-n_-)}(2\pi/\lambda)^{n/2}|\det H_\phi(x_0)|^{-1/2}g(x_0)+O(\lambda^{-n/2-1})$ を得る．
@@ -85,11 +102,11 @@ g(x_0+\lambda^{-1/2}u)e^{\lambda R(\lambda^{-1/2}u)}=g(x_0)+\lambda^{-1/2}\bigl(
 
 \subsection{鞍点法（最急降下法）}
 
-被積分関数が複素領域 $U\subset\C$ 上で正則なとき，積分路 $\gamma$ を Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）で変形し，正則関数 $\phi(z)$ の鞍点 $\phi'(z_0)=0$ を通り虚部 $\Im\phi$ が一定かつ実部 $\Re\phi$ が最も急激に減少する曲線（\textbf{最急降下路}）の上に乗せることで，複素積分を直接 Laplace の方法に帰着できる．
+被積分関数が複素領域 $U\subset\C$ 上で正則なとき，積分路 $\gamma$ を Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）で変形し，正則関数 $\phi(z)=u+\ii v$ については Cauchy--Riemann 方程式から $\nabla u\cdot\nabla v=u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$ が成り立つため，位相一定線（$\Im\phi=v=\text{定数}$）はつねに $\Re\phi=u$ の勾配方向（最急上昇・最急降下方向）に一致する．したがって積分路を鞍点 $\phi'(z_0)=0$ を通り $\Im\phi$ が一定かつ $\Re\phi$ が減少する曲線（\textbf{最急降下路}）の上に乗せれば，振動を完全に除いたまま複素積分を直接 Laplace の方法に帰着できる．
 
 \begin{proposition}[鞍点法・最急降下法]\label{prop:04-saddle-point}
 \index{あんてんほう@鞍点法}\index{さいきゅうこうかろ@最急降下路}%
-$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\Omega$ の端点では $\Re\phi(\gamma(a)),\Re\phi(\gamma(b))<\Re\phi(z_0)$ とする．$\gamma$ は端点固定のホモトピーによって，$z_0=\tilde\gamma(t_0)\in\Omega$（$t_0\in(a,b)$）を通る区分的 $C^1$ 曲線 $\tilde\gamma$ に変形でき，
+$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\Omega$ の端点では $\Re\phi(\gamma(a)),\Re\phi(\gamma(b))<\Re\phi(z_0)$ とする．$\gamma$ は端点固定のホモトピーによって，$z_0=\tilde\gamma(t_0)\in\Omega$（$t_0\in(a,b)$）を通り $t_0$ の近傍では $C^3$ 級（例えば最急降下路の解析的パラメータ化）である区分的 $C^1$ 曲線 $\tilde\gamma$ に変形でき，
 \begin{enumerate}
 \item $\phi'(z_0)=0$ かつ $\phi''(z_0)\ne 0$（単純\textbf{鞍点}），
 \item $t\ne t_0$ のとき $\Re\phi(\tilde\gamma(t))<\Re\phi(z_0)$ かつ $\tilde\gamma'(t_0)\ne 0$，および $z_0$ の近傍で最急降下条件 $\Im\phi(\tilde\gamma(t))=\Im\phi(z_0)$
@@ -103,10 +120,46 @@ $\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数
 \begin{proof}
 Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）により $\int_\gamma g e^{\lambda\phi}\dd z=\int_{\tilde\gamma} g e^{\lambda\phi}\dd z$ である．曲線 $\tilde\gamma(t)$ に沿って $f(t)\defeq\phi(\tilde\gamma(t))$ とおくと，$\Im f$ は $t_0$ の近傍で定数 $\Im\phi(z_0)$ であるため，$t\in(t_0-\delta,t_0+\delta)$ 上で $e^{\lambda f(t)}=e^{\ii\lambda\Im\phi(z_0)}e^{\lambda\Re\phi(\tilde\gamma(t))}$ となり，位相因子が定数として積分の外にくくり出される．また $f'(t_0)=\phi'(z_0)\tilde\gamma'(t_0)=0$，および $f''(t_0)=\phi''(z_0)(\tilde\gamma'(t_0))^2<0$ であるから，$|f''(t_0)|=|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2$ が成り立つ．一方 $\tilde\gamma$ の $(t_0-\delta,t_0+\delta)$ 外側では $\Re\phi(\tilde\gamma(t))\le\Re\phi(z_0)-\eta$（$\eta>0$）ゆえ $O(e^{\lambda(\Re\phi(z_0)-\eta)})$ である．したがって $t\in(t_0-\delta,t_0+\delta)$ 上の積分に 1 次元の Laplace の方法（定理~\ref{thm:04-laplace-method}）を被積分関数 $g(\tilde\gamma(t))\tilde\gamma'(t)$ に対して適用すれば，
 \[
-\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda\Re f(t)}\,\dd t=e^{\lambda\Re\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,g(z_0)\tilde\gamma'(t_0)(1+o(1))
+\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda\Re f(t)}\,\dd t=e^{\lambda\Re\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,\bigl(g(z_0)\tilde\gamma'(t_0)+o(1)\bigr)
 \]
 となり，$\tilde\gamma'(t_0)/|\tilde\gamma'(t_0)|=e^{\ii\alpha}$ と $e^{\lambda\Re\phi(z_0)+\ii\lambda\Im\phi(z_0)}=e^{\lambda\phi(z_0)}$ を合わせて主張の漸近式を得る．
 \end{proof}
+
+鞍点 $z_0$ 近傍の山・谷領域と最急降下路への経路変形を図~\ref{fig:04-saddle-point} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \begin{scope}
+    \clip (-3.0,-2.1) rectangle (3.0,2.1);
+    \fill[blue!14] (0,0) -- (3.2,3.2) -- (3.2,-3.2) -- cycle;
+    \fill[blue!14] (0,0) -- (-3.2,3.2) -- (-3.2,-3.2) -- cycle;
+    \fill[red!10] (0,0) -- (-3.2,3.2) -- (3.2,3.2) -- cycle;
+    \fill[red!10] (0,0) -- (-3.2,-3.2) -- (3.2,-3.2) -- cycle;
+    \draw[dashed,black!60] (-2.5,-2.5) -- (2.5,2.5);
+    \draw[dashed,black!60] (-2.5,2.5) -- (2.5,-2.5);
+  \end{scope}
+  \draw[black!40] (-3.0,-2.1) rectangle (3.0,2.1);
+  \node[font=\scriptsize,blue!75!black] at (-2.1,0.55) {谷 ($\Re\phi<\Re\phi(z_0)$)};
+  \node[font=\scriptsize,blue!75!black] at (2.1,0.55) {谷 ($\Re\phi<\Re\phi(z_0)$)};
+  \node[font=\scriptsize,red!75!black] at (0,1.65) {山 ($\Re\phi>\Re\phi(z_0)$)};
+  \node[font=\scriptsize,red!75!black] at (0,-1.65) {山 ($\Re\phi>\Re\phi(z_0)$)};
+  \draw[ultra thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}] (-2.6,0) -- (2.6,0);
+  \node[font=\footnotesize,blue!75!black] at (1.55,-0.32) {最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）};
+  \draw[thick,dashed,black,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-2.6,0) .. controls (-1.2,-1.1) and (1.2,-1.1) .. (2.6,0);
+  \node[font=\footnotesize] at (0,-1.05) {元の積分路 $\gamma$};
+  \draw[->,black!70] (-0.75,-0.7) -- (-0.75,-0.12);
+  \draw[->,black!70] (0.75,-0.7) -- (0.75,-0.12);
+  \fill[black] (-2.6,0) circle (2pt) node[below,font=\scriptsize] {$\gamma(a)$};
+  \fill[black] (2.6,0) circle (2pt) node[below,font=\scriptsize] {$\gamma(b)$};
+  \fill[red!75!black] (0,0) circle (2.3pt) node[above right,font=\footnotesize] {$z_0$};
+\end{tikzpicture}
+\caption{鞍点法・最急降下法（命題~\ref{prop:04-saddle-point}）における複素平面上の地形と経路変形．鞍点 $z_0$ 周りの谷領域（$\Re\phi<\Re\phi(z_0)$）と山領域（$\Re\phi>\Re\phi(z_0)$），および元の積分路 $\gamma$ から最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）へのホモトピー変形．}\label{fig:04-saddle-point}
+\end{figure}
+
+\begin{example}[最急降下方向 $\alpha$ の決定]
+$\phi(z)=\frac{\ii}{2}z^2$ では鞍点 $z_0=0$ で $\phi''(0)=\ii=e^{\ii\pi/2}$（$\theta_0=\pi/2$）である．$z=re^{\ii\alpha}$ とおくと $\phi(z)=\frac{r^2}{2}(-\sin 2\alpha+\ii\cos 2\alpha)$ となり，最急降下条件 $\Im\phi=0$ かつ $\Re\phi<0$ は $\sin 2\alpha=1$ すなわち $\alpha=\frac{\pi}{4}$（または $\frac{5\pi}{4}$）で満たされる．命題~\ref{prop:04-saddle-point} の公式 $\alpha=\frac{\pi-\theta_0}{2}=\frac{\pi}{4}$ と一致し，係数 $e^{\ii\pi/4}\sqrt{2\pi/\lambda}$ は Fresnel 積分の漸近形を与える．
+\end{example}
 
 \begin{example}[Gamma 関数の積分表示と Stirling の公式の再導出]\label{ex:04-stirling-laplace}
 $\lambda>0$ に対し $\Gamma(\lambda+1)=\int_0^\infty s^\lambda e^{-s}\,\dd s$ において変数変換 $s=\lambda t$ を行うと，
@@ -127,7 +180,7 @@ $\lambda>0$ に対し $\Gamma(\lambda+1)=\int_0^\infty s^\lambda e^{-s}\,\dd s$ 
 第 1 種 Bessel 関数の積分表示 $J_0(\lambda)=\frac{1}{\pi}\int_0^\pi\cos(\lambda\cos\theta)\,\dd\theta=\frac{1}{\pi}\Re\int_0^\pi e^{\ii\lambda\cos\theta}\,\dd\theta$ に停留位相法（定理~\ref{thm:04-stationary-phase}；端点 $\theta=0,\pi$ への半分の寄与に注意）を適用し，$\lambda\to+\infty$ での主漸近項 $J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos\bigl(\lambda-\frac\pi 4\bigr)+O(\lambda^{-3/2})$ を導け．
 \end{exercise}
 \begin{solution}
-被積分関数 $e^{\ii\lambda\cos\theta}$ は偶・$2\pi$ 周期なので $J_0(\lambda)=\frac{1}{2\pi}\Re\int_{-\pi/2}^{3\pi/2}e^{\ii\lambda\cos\theta}\,\dd\theta$ と書ける．区間 $(-\frac\pi 2,\frac{3\pi}{2})$ の内部で $\phi(\theta)=\cos\theta$ の臨界点は $\theta_1=0$（$\phi(0)=1$, $\phi''(0)=-1<0$）と $\theta_2=\pi$（$\phi(\pi)=-1$, $\phi''(\pi)=1>0$）の 2 点のみである（一様単位分割により各臨界点の近傍とそれ以外に分けられる）．定理~\ref{thm:04-stationary-phase}(2) よりそれぞれの寄与は $\sqrt{\frac{2\pi}{\lambda}}e^{\ii(\lambda-\pi/4)}$ と $\sqrt{\frac{2\pi}{\lambda}}e^{-\ii(\lambda-\pi/4)}$（$\operatorname{Re}$ をとるとともに $\sqrt{\frac{2\pi}{\lambda}}\cos(\lambda-\frac\pi 4)$）であるから，和をとって $2\pi$ で割ると $J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos(\lambda-\frac\pi 4)+O(\lambda^{-3/2})$ を得る．
+被積分関数 $e^{\ii\lambda\cos\theta}$ は偶・$2\pi$ 周期なので $J_0(\lambda)=\frac{1}{2\pi}\Re\int_{-\pi/2}^{3\pi/2}e^{\ii\lambda\cos\theta}\,\dd\theta$ と書ける．区間 $(-\frac\pi 2,\frac{3\pi}{2})$ の内部で $\phi(\theta)=\cos\theta$ の臨界点は $\theta_1=0$（$\phi(0)=1$, $\phi''(0)=-1<0$）と $\theta_2=\pi$（$\phi(\pi)=-1$, $\phi''(\pi)=1>0$）の 2 点のみである（1 の分割により各臨界点の近傍とそれ以外に分けられる）．定理~\ref{thm:04-stationary-phase}(2) よりそれぞれの寄与は $\sqrt{\frac{2\pi}{\lambda}}e^{\ii(\lambda-\pi/4)}$ と $\sqrt{\frac{2\pi}{\lambda}}e^{-\ii(\lambda-\pi/4)}$（実部 $\Re$ をとるとともに $\sqrt{\frac{2\pi}{\lambda}}\cos(\lambda-\frac\pi 4)$）であるから，和をとって $2\pi$ で割ると $J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos(\lambda-\frac\pi 4)+O(\lambda^{-3/2})$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s12-laplace-1d}

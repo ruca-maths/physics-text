@@ -1,5 +1,7 @@
 \section{Cauchy の積分公式とその帰結}\label{sec:04-5}
 
+本節では Cauchy の積分定理から Cauchy の積分公式を導き，正則関数の解析性（無限回微分可能性と Taylor 展開），Liouville の定理，一致の定理，最大値原理，そして Morera・Weierstrass の定理まで，複素解析の剛性を表す基本定理群を一気に確立する．
+
 \subsection{Cauchy の積分公式}
 
 \begin{theorem}[Cauchy の積分公式]\label{thm:04-cauchy-formula}
@@ -34,8 +36,16 @@ $|z-a|<r=|w-a|$ では
 \[
 \frac1{w-z}=\frac1{(w-a)-(z-a)}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}},
 \]
-右辺は $w\in C_r(a)$ について一様収束する（M 判定法，比 $|z-a|/r<1$）．Cauchy の積分公式に代入し項別に積分する（命題~\ref{prop:04-contour-basic}(4)）．$c_n=f^{(n)}(a)/n!$ は定理~\ref{thm:04-power-series}(3)．(2) は $r<\operatorname{dist}(a,\C\setminus U)$ が任意だから．(3) ML 不等式で $|c_n|\le\frac1{2\pi}2\pi r\cdot M/r^{n+1}$．(4) $z_0\in D(a,r)$ を固定する．$|z-z_0|<r-|z_0-a|$ と $w\in C_r(a)$ について $|z-z_0|<|w-z_0|$ なので，$\frac1{w-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(w-z_0)^{n+1}}$ は $w\in C_r(a)$ について一様収束する．Cauchy の積分公式（$|z-a|<r$）に代入して項別に積分すると $f(z)=\sum_nd_n(z-z_0)^n$，$d_n=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-z_0)^{n+1}}\dd w$ となり，定理~\ref{thm:04-power-series}(3) から $f^{(n)}(z_0)=n!\,d_n$．
+右辺は $w\in C_r(a)$ について一様収束する（M 判定法，比 $|z-a|/r<1$）．Cauchy の積分公式に代入して項別積分する（命題~\ref{prop:04-contour-basic}(4)）．$c_n=f^{(n)}(a)/n!$ は定理~\ref{thm:04-power-series}(3) による．
+
+(2) は $r<\operatorname{dist}(a,\C\setminus U)$ が任意であることから従い，(3) は ML 不等式により $|c_n|\le\frac1{2\pi}\cdot 2\pi r\cdot M/r^{n+1}$ を得て従う．
+
+(4) $z_0\in D(a,r)$ を固定する．$|z-z_0|<r-|z_0-a|$ と $w\in C_r(a)$ について $|z-z_0|<|w-z_0|$ なので，$\frac1{w-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(w-z_0)^{n+1}}$ は $w\in C_r(a)$ について一様収束する．Cauchy の積分公式（$|z-a|<r$）に代入して項別積分すると $f(z)=\sum_nd_n(z-z_0)^n$，$d_n=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-z_0)^{n+1}}\dd w$ となり，定理~\ref{thm:04-power-series}(3) から $f^{(n)}(z_0)=n!\,d_n$ を得る．
 \end{proof}
+
+\begin{example}[収束半径と複素特異点]
+$f(z)=1/(1+z^2)$ は $U=\C\setminus\{\pm\ii\}$ 上正則である．定理~\ref{thm:04-analytic}(2) により，$a\in\R$ での Taylor 級数の収束半径は少なくとも $\operatorname{dist}(a,\{\pm\ii\})=\sqrt{a^2+1}$ である（実際，$a=0$ で $1/(1+z^2)=\sum_{n=0}^\infty(-1)^nz^{2n}$ の収束半径はちょうど $1$ となる）．実軸上では至る所滑らかであっても，収束半径は複素平面内の特異点までの距離で決まる．
+\end{example}
 
 \begin{corollary}\label{cor:04-real-imag-smooth}
 正則関数の実部と虚部は $C^\infty$ 級である．
@@ -85,9 +95,14 @@ $U$ を領域，$f\in\mathcal O(U)$ とする．次は同値である．
 \item[(a)$\Rightarrow$(c)] は自明．
 \item[(c)$\Rightarrow$(b)] $Z(f)$ の集積点 $a\in U$ をとる．連続性から $f(a)=0$．$a$ で (b) が成り立たないとすると，$a$ は有限位数 $m$ の零点で $f=(z-a)^mg$, $g(a)\ne0$．$g$ の連続性から $a$ の近傍で $a$ 以外に零点がなく，集積点であることに反する．
 \item[(b)$\Rightarrow$(a)] $A=\{a\in U\st\forall n\ f^{(n)}(a)=0\}$ とおく．$U\setminus A=\bigcup_n\{a\in U\st f^{(n)}(a)\ne0\}$ は（各 $f^{(n)}$ の連続性から）開集合であり，$A$ も開集合である（$a\in A$ ならば冪級数展開（定理~\ref{thm:04-analytic}）により $a$ の近傍で $f\equiv0$）．$A\ne\emptyset$ で $U$ は連結なので $A=U$．
-最後の主張：零点が非孤立ならば (c)．コンパクト集合内に無限個あれば集積点をもつ（Bolzano--Weierstrass）．
 \end{itemize}
+
+最後の主張については，零点が非孤立ならば (c) が成り立ち $f\equiv0$ となる．またコンパクト集合内に無限個の零点があれば Bolzano--Weierstrass の定理によりそのコンパクト集合（ゆえに $U$）内に集積点をもつのでやはり $f\equiv0$ となる．
 \end{proof}
+
+\begin{remark}[集積点が領域 $U$ に属することの重要性]
+定理~\ref{thm:04-identity}(c) で集積点が $U$ の\emph{内部}に属する仮定は不可欠である．例えば $f(z)=\sin(\pi/z)$ は穴あき円板 $U=\mathbb D\setminus\{0\}$ 上正則で，零点列 $z_n=1/n$（$n\ge2$）をもつが，その集積点 $0$ は $U$ に属さず $f\not\equiv0$ である．
+\end{remark}
 
 \begin{example}
 $\sin^2z+\cos^2z=1$ は $\R$ 上で成り立つので，一致の定理により $\C$ 上で成り立つ．一般に実解析的な恒等式は複素領域に延長される（\emph{恒等式の延長の原理}）．
@@ -115,7 +130,9 @@ $U$ を領域，$f\in\mathcal O(U)$ とする．
 \[
 M=|f(a)|\le\frac1{2\pi}\int_0^{2\pi}|f(a+re^{\ii t})|\,\dd t\le M
 \]
-で，連続関数 $M-|f(a+re^{\ii t})|\ge0$ の積分が $0$ なので，円周上で $|f|=M$（\chref{ch:01} 演習~\ref{ex:01-s6-zero}）．$r$ は任意なので $a$ の近傍で $|f|=M$，命題~\ref{prop:04-holo-basic}(2) により $a$ の近傍で定数，一致の定理で $U$ 全体で定数．
+となり，連続関数 $M-|f(a+re^{\ii t})|\ge0$ の積分が $0$ なので円周上で $|f|=M$ である（\chref{ch:01} 演習~\ref{ex:01-s6-zero}）．
+
+$r$ は任意なので $a$ の近傍で $|f|=M$ となり，命題~\ref{prop:04-holo-basic}(2) により $a$ の近傍で $f$ は定数，一致の定理により $U$ 全体で定数となる．
 \item $\bar U$ はコンパクトなので $|f|$ は最大値をとる．それが内点ならば (1) により $f$ は（$\bar U$ のその連結成分で）定数で，境界でも同じ値．
 \end{enumerate}
 \end{proof}
@@ -126,6 +143,10 @@ M=|f(a)|\le\frac1{2\pi}\int_0^{2\pi}|f(a+re^{\ii t})|\,\dd t\le M
 \begin{proof}
 $1/f$ に最大値原理を適用する．
 \end{proof}
+
+\begin{remark}[零点をもたない仮定の必要性]
+最小値原理では $f$ が零点をもたない仮定が不可欠である．実際 $f(z)=z$ は $\mathbb D$ 上正則で定数でないが，$|f(z)|=|z|$ は内点 $z=0$ で最小値 $0$ をとる．
+\end{remark}
 
 \subsection{Morera の定理と正則関数列}
 
@@ -139,7 +160,9 @@ $1/f$ に最大値原理を適用する．
 \begin{proof}
 \begin{enumerate}
 \item 各円板 $D\subset U$ 上で定理~\ref{thm:04-cauchy-convex} の証明の $F(z)=\int_{[z_0,z]}f$ が原始関数になる（仮定は Goursat の定理の結論そのもの）．$F$ は正則なので $F'=f$ も正則（定理~\ref{thm:04-analytic}(1)）．
-\item 三角形上の積分は一様収束により極限と交換し $0$．(1) で $f$ は正則．導関数：$\bar D(a,2r)\subset U$ とすると，$|z-a|\le r$ について導関数の積分公式から
+\item 三角形上の積分は一様収束により極限と交換して $0$ となるので，(1) により $f$ は正則である．
+
+\emph{導関数の収束：}$\bar D(a,2r)\subset U$ とすると，$|z-a|\le r$ について導関数の積分公式から
 \[
 |f_n^{(k)}(z)-f^{(k)}(z)|\le\frac{k!}{2\pi}\cdot2\pi(2r)\cdot\frac{\max_{C_{2r}(a)}|f_n-f|}{r^{k+1}}\to0
 \]
@@ -147,6 +170,10 @@ $1/f$ に最大値原理を適用する．
 \item 部分和に (2) を適用する．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[実解析との対比]
+実関数列では一様収束しても微分可能性や導関数の収束は保たれない（例えば \chref{ch:01} 例~\ref{ex:01-pointwise-not-uniform}(3) の $f_n(x)=\frac1n\sin(nx)$ は $0$ に一様収束するが $f_n'(x)=\cos(nx)$ は収束しない）．正則関数列では Cauchy の積分公式により導関数が関数値そのものの積分で制御されるため，広義一様収束だけで正則性とすべての階数の導関数の収束が自動的に従う．
+\end{remark}
 
 \begin{example}[Riemann のゼータ関数]
 $\zeta(s)=\sum_{n\ge1}n^{-s}$（$n^{-s}=e^{-s\log n}$）は $\Re s\ge\sigma_0>1$ で $|n^{-s}|=n^{-\Re s}\le n^{-\sigma_0}$ なので M 判定法で一様収束し，$\Re s>1$ で正則である．

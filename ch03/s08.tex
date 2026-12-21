@@ -4,9 +4,8 @@
 
 \subsection{勾配・発散・回転}
 
-\begin{definition}[$\R^3$ の外積]\label{def:03-cross-product}
-\index{がいせき@外積}%
-二つのベクトル $a=(a_1,a_2,a_3)$, $b=(b_1,b_2,b_3)\in\R^3$ の\textbf{外積}（ベクトル積）を
+\begin{definition}[$\R^3$ の外積（再掲）]\label{def:03-cross-product}
+\chref{ch:02} 命題~\ref{prop:02-cross-product} で導入した $\R^3$ の外積（ベクトル積）を，本節の計算のため成分表示で再掲する．二つのベクトル $a=(a_1,a_2,a_3)$, $b=(b_1,b_2,b_3)\in\R^3$ の外積を
 \[
 a\times b\defeq(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)
 \]
@@ -23,6 +22,13 @@ $U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクト�
 と定める．さらに $\varphi\in C^2(U)$ に対して $\Delta\varphi\defeq\dvg\grad\varphi$（\S\ref{sec:03-3} の Laplacian と一致する）．$\R^n$ でも勾配と発散は同様に定める．
 \end{definition}
 
+\begin{example}[発散と回転の基本例]\label{ex:03-div-rot-basic}
+\begin{enumerate}
+\item 放射状ベクトル場 $F(x)=(x_1,x_2,x_3)$ は $\dvg F=3$（一様な湧き出し），$\rot F=0$（渦なし）である．
+\item $z$ 軸まわりの剛体回転場 $F(x)=(-x_2,x_1,0)$ は $\dvg F=0$（湧き出しなし），$\rot F=(0,0,2)$（角速度の 2 倍の渦度）である．
+\end{enumerate}
+\end{example}
+
 \begin{proposition}[ベクトル解析の恒等式]\label{prop:03-vector-identities}
 $\varphi,\psi\in C^2$, $F,G\in C^2$（ベクトル場）について
 \begin{enumerate}
@@ -33,7 +39,14 @@ $\varphi,\psi\in C^2$, $F,G\in C^2$（ベクトル場）について
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) Schwarz の定理（定理~\ref{thm:03-schwarz}）で $\partial_i\partial_j=\partial_j\partial_i$．例えば $(\rot\grad\varphi)_1=\partial_2\partial_3\varphi-\partial_3\partial_2\varphi=0$．(2)(3)(4) 成分で計算する．(4) の第 1 成分：$\partial_2(\partial_1F_2-\partial_2F_1)-\partial_3(\partial_3F_1-\partial_1F_3)=\partial_1(\partial_1F_1+\partial_2F_2+\partial_3F_3)-\Delta F_1$．
+(1) Schwarz の定理（定理~\ref{thm:03-schwarz}）で $\partial_i\partial_j=\partial_j\partial_i$．例えば $(\rot\grad\varphi)_1=\partial_2\partial_3\varphi-\partial_3\partial_2\varphi=0$．
+
+(2)–(4) 成分で計算する．(4) の第 1 成分は
+\[
+\partial_2(\partial_1F_2-\partial_2F_1)-\partial_3(\partial_3F_1-\partial_1F_3)
+=\partial_1(\partial_1F_1+\partial_2F_2+\partial_3F_3)-\Delta F_1
+\]
+である．
 \end{proof}
 
 \begin{proposition}[対流微分を含むベクトル解析の恒等式]\label{prop:03-vector-identities-ext}
@@ -46,10 +59,23 @@ $C^1$ ベクトル場 $F,G\colon U\to\R^3$ に対し，\textbf{対流微分}を 
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 第 1 成分を計算すると $\partial_2(F_1 G_2-F_2 G_1)-\partial_3(F_3 G_1-F_1 G_3)=F_1(\partial_2 G_2+\partial_3 G_3)-G_1(\partial_2 F_2+\partial_3 F_3)+(G_2\partial_2 F_1+G_3\partial_3 F_1)-(F_2\partial_2 G_1+F_3\partial_3 G_1)$ となり，$F_1\partial_1 G_1-G_1\partial_1 F_1$ を加減すれば右辺の第 1 成分に一致する（他の成分も巡回対称性による）．
-\item 第 1 成分について $(F\times\rot G)_1=F_2(\partial_1 G_2-\partial_2 G_1)-F_3(\partial_3 G_1-\partial_1 G_3)=F_2\partial_1 G_2+F_3\partial_1 G_3-(F_2\partial_2 G_1+F_3\partial_3 G_1)$ に $\bigl((F\cdot\nabla)G\bigr)_1=\sum_{j=1}^3 F_j\partial_j G_1$ を加えると $\sum_{j=1}^3 F_j\partial_1 G_j$ となる．$F$ と $G$ を入れ替えた和を足せば $\partial_1(F\cdot G)=\sum_{j=1}^3\bigl((\partial_1 F_j)G_j+F_j\partial_1 G_j\bigr)$ に一致する．$G=F$ とおけば後半を得る．
+\item 第 1 成分を計算すると
+\begin{align*}
+\bigl(\rot(F\times G)\bigr)_1&=\partial_2(F_1 G_2-F_2 G_1)-\partial_3(F_3 G_1-F_1 G_3)\\
+&=F_1(\partial_2 G_2+\partial_3 G_3)-G_1(\partial_2 F_2+\partial_3 F_3)\\
+&\quad+(G_2\partial_2 F_1+G_3\partial_3 F_1)-(F_2\partial_2 G_1+F_3\partial_3 G_1)
+\end{align*}
+となり，$F_1\partial_1 G_1-G_1\partial_1 F_1$ を加減すれば右辺の第 1 成分に一致する（他の成分も巡回対称性による）．
+\item 第 1 成分について
+\begin{align*}
+(F\times\rot G)_1&=F_2(\partial_1 G_2-\partial_2 G_1)-F_3(\partial_3 G_1-\partial_1 G_3)\\
+&=F_2\partial_1 G_2+F_3\partial_1 G_3-(F_2\partial_2 G_1+F_3\partial_3 G_1)
+\end{align*}
+に $\bigl((F\cdot\nabla)G\bigr)_1=\sum_{j=1}^3 F_j\partial_j G_1$ を加えると $\sum_{j=1}^3 F_j\partial_1 G_j$ となる．$F$ と $G$ を入れ替えた和を足せば $\partial_1(F\cdot G)=\sum_{j=1}^3\bigl((\partial_1 F_j)G_j+F_j\partial_1 G_j\bigr)$ に一致する．$G=F$ とおけば後半を得る．
 \end{enumerate}
 \end{proof}
+
+物理では円柱座標や球座標のように座標曲線が互いに直交する曲線座標系が頻出する．座標 $u_i$ を微小量 $\dd u_i$ だけ動かしたときの空間内の移動距離は $\norm{\partial_{u_i}\Phi}\,\dd u_i=h_i\,\dd u_i$ となるため，$h_i$ を\emph{スケール因子}と呼び，各点の正規直交基底 $e_i$ に関する展開係数 $F_i=F\cdot e_i$ をベクトル場の\emph{物理成分}という．
 
 \begin{proposition}[直交曲線座標系における $\nabla,\dvg,\rot,\Delta$]\label{prop:03-curvilinear}
 \index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}%
@@ -63,19 +89,33 @@ $U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$
 （$\rot F$ の行列式は第 1 行を基底とする余因子展開の略記，たとえば $e_1$ 成分は $\frac{1}{h_2 h_3}\bigl(\partial_{u_2}(h_3 F_3)-\partial_{u_3}(h_2 F_2)\bigr)$ である）．
 \end{proposition}
 \begin{proof}
-$u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\delta_{ij}$ ゆえ $\nabla u_i=h_i^{-1}e_i$ である．よって $\nabla\varphi=\sum_{i=1}^3\frac{\partial\varphi}{\partial u_i}\nabla u_i=\sum_{i=1}^3 h_i^{-1}\frac{\partial\varphi}{\partial u_i}e_i$．次に $\rot(\nabla u_i)=0$ と $e_1=e_2\times e_3=(h_2 h_3)(\nabla u_2\times\nabla u_3)$ を用い，命題~\ref{prop:03-vector-identities}(2),(3) を適用すると $\dvg(\nabla u_2\times\nabla u_3)=0$ から $\dvg(F_1 e_1)=\nabla(h_2 h_3 F_1)\cdot(\nabla u_2\times\nabla u_3)=\frac{1}{h_1 h_2 h_3}\frac{\partial}{\partial u_1}(h_2 h_3 F_1)$ となり，3 成分の和が $\dvg F$ を与える．同様に $F=\sum_{i=1}^3(h_i F_i)\nabla u_i$ より $\rot F=\sum_{i=1}^3\nabla(h_i F_i)\times\nabla u_i=\sum_{i,j=1}^3\frac{1}{h_i h_j}\frac{\partial(h_i F_i)}{\partial u_j}(e_j\times e_i)$ を成分ごとにまとめれば $\rot F$ の式を得る．$\Delta\varphi=\dvg(\nabla\varphi)$ に $F_i=h_i^{-1}\partial_{u_i}\varphi$ を代入すれば Laplacian の式を得る．
+$u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\delta_{ij}$ ゆえ $\nabla u_i=h_i^{-1}e_i$ である．よって $\nabla\varphi=\sum_{i=1}^3\frac{\partial\varphi}{\partial u_i}\nabla u_i=\sum_{i=1}^3 h_i^{-1}\frac{\partial\varphi}{\partial u_i}e_i$．
+
+次に $\rot(\nabla u_i)=0$ と $e_1=e_2\times e_3=(h_2 h_3)(\nabla u_2\times\nabla u_3)$ を用い，命題~\ref{prop:03-vector-identities}(2),(3) を適用すると $\dvg(\nabla u_2\times\nabla u_3)=0$ から $\dvg(F_1 e_1)=\nabla(h_2 h_3 F_1)\cdot(\nabla u_2\times\nabla u_3)=\frac{1}{h_1 h_2 h_3}\frac{\partial}{\partial u_1}(h_2 h_3 F_1)$ となり，3 成分の和が $\dvg F$ を与える．
+
+同様に $F=\sum_{i=1}^3(h_i F_i)\nabla u_i$ より $\rot F=\sum_{i=1}^3\nabla(h_i F_i)\times\nabla u_i=\sum_{i,j=1}^3\frac{1}{h_i h_j}\frac{\partial(h_i F_i)}{\partial u_j}(e_j\times e_i)$ を成分ごとにまとめれば $\rot F$ の式を得る．$\Delta\varphi=\dvg(\nabla\varphi)$ に $F_i=h_i^{-1}\partial_{u_i}\varphi$ を代入すれば Laplacian の式を得る．
 \end{proof}
 
 \begin{example}[円柱座標・球座標の微分作用素]
-命題~\ref{prop:03-curvilinear} を適用する．
+命題~\ref{prop:03-curvilinear} を適用すると次の公式を得る．
 \begin{enumerate}
-\item \emph{円柱座標}（$h_r=1,h_\theta=r,h_z=1$）：$\nabla\varphi=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\partial_z\varphi\,e_z$，$\dvg F=\frac1r\partial_r(rF_r)+\frac1r\partial_\theta F_\theta+\partial_z F_z$，$\Delta\varphi=\frac1r\partial_r(r\partial_r\varphi)+\frac1{r^2}\partial_\theta^2\varphi+\partial_z^2\varphi$．
-\item \emph{球座標}（$h_r=1,h_\theta=r,h_\phi=r\sin\theta$）：$\nabla\varphi=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\frac1{r\sin\theta}\partial_\phi\varphi\,e_\phi$，$\dvg F=\frac1{r^2}\partial_r(r^2 F_r)+\frac1{r\sin\theta}\partial_\theta(\sin\theta\,F_\theta)+\frac1{r\sin\theta}\partial_\phi F_\phi$，$\Delta\varphi=\frac1{r^2}\partial_r(r^2\partial_r\varphi)+\frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\varphi)+\frac{1}{r^2\sin^2\theta}\partial_\phi^2\varphi$．
+\item \emph{円柱座標}（$h_r=1,\ h_\theta=r,\ h_z=1$）：
+\begin{align*}
+\nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\partial_z\varphi\,e_z,\\
+\dvg F&=\frac1r\partial_r(rF_r)+\frac1r\partial_\theta F_\theta+\partial_z F_z,\\
+\Delta\varphi&=\frac1r\partial_r(r\partial_r\varphi)+\frac1{r^2}\partial_\theta^2\varphi+\partial_z^2\varphi.
+\end{align*}
+\item \emph{球座標}（$h_r=1,\ h_\theta=r,\ h_\phi=r\sin\theta$）：
+\begin{align*}
+\nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\frac1{r\sin\theta}\partial_\phi\varphi\,e_\phi,\\
+\dvg F&=\frac1{r^2}\partial_r(r^2 F_r)+\frac1{r\sin\theta}\partial_\theta(\sin\theta\,F_\theta)+\frac1{r\sin\theta}\partial_\phi F_\phi,\\
+\Delta\varphi&=\frac1{r^2}\partial_r(r^2\partial_r\varphi)+\frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\varphi)+\frac{1}{r^2\sin^2\theta}\partial_\phi^2\varphi.
+\end{align*}
 \end{enumerate}
 \end{example}
 
 \begin{remark}
-(1) の逆，すなわち「$\rot F=0$ ならば $F=\grad\varphi$」「$\dvg G=0$ ならば $G=\rot F$」は星形領域では成り立つ（前者は定理~\ref{thm:03-poincare}，後者は演習~\ref{ex:03-s8-vector-potential}）が，一般の領域では成り立たない（例~\ref{ex:03-winding}）．これは \chref{ch:18} の Poincaré の補題と de Rham コホモロジーの特別な場合である．
+命題~\ref{prop:03-vector-identities}(1) の逆，すなわち「$\rot F=0$ ならば $F=\grad\varphi$」「$\dvg G=0$ ならば $G=\rot F$」は星形領域では成り立つ（前者は定理~\ref{thm:03-poincare}，後者は演習~\ref{ex:03-s8-vector-potential}）が，一般の領域では成り立たない（例~\ref{ex:03-winding}）．これは \chref{ch:18} の Poincaré の補題と de Rham コホモロジーの特別な場合である．
 \end{remark}
 
 \subsection{Green の定理}
@@ -119,12 +159,16 @@ $D\subset\R^2$ を Jordan 可測なコンパクト集合，$r\colon D\to\R^3$ �
 をそれぞれ\textbf{面積分}，$F$ の\textbf{流束}という．$|S|\defeq\int_S1\,\dd S$ を\textbf{曲面積}という．
 \end{definition}
 
+幾何学的には，パラメータ領域の微小矩形 $[u,u+\dd u]\times[v,v+\dd v]$ は曲面上で $\partial_u r\,\dd u$ と $\partial_v r\,\dd v$ の張る微小平行四辺形に写され，その面積が $\norm{\partial_u r\times\partial_v r}\,\dd u\,\dd v=\norm{N}\,\dd u\,\dd v$ に等しい（\chref{ch:02} 命題~\ref{prop:02-cross-product}）．これが面積要素 $\dd S=\norm N\,\dd u\,\dd v$ の由来である．
+
 \begin{proposition}[パラメータのとり方によらないこと]\label{prop:03-surface-reparam}
 $\tau\colon D'\to D$ が $D'$ の近傍で定義された $C^1$ 写像で，$D'^\circ$ から $D^\circ$ への $C^1$ 微分同相であり，$D',D$ の境界が測度零ならば，$\tilde r=r\circ\tau$ について面積分は同じ値をとり，流束は $\det D\tau>0$ ならば同じ値，$<0$ ならば符号が逆になる．
 \end{proposition}
 \begin{proof}
 連鎖律から $\partial_s\tilde r\times\partial_t\tilde r=(\det D\tau)\,(\partial_ur\times\partial_vr)\circ\tau$（外積の双線形性と交代性）．変数変換公式（定理~\ref{thm:03-cov-jordan}；内部の Jordan 可測なコンパクト集合で近似し極限をとる）．
 \end{proof}
+
+すなわち，スカラー場の面積分 $\int_S g\,\dd S$ は曲面の向きによらない（$\norm N$ のみによる）のに対し，ベクトル場の流束 $\int_S F\cdot\nu\,\dd S$ は法線 $\nu$ の向き（$\det D\tau$ の符号）に依存し，向きを反転すると符号が変わる（線積分の命題~\ref{prop:03-reparam}・\ref{prop:03-scalar-line} との対比に注意）．
 
 \begin{example}[球面]
 $r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]\times[0,2\pi]$ について $N=R^2\sin\theta\,(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$（球の外部へ向かうので外向き），$\norm N=R^2\sin\theta$．球面の面積は $\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,\dd\phi\,\dd\theta=4\pi R^2$．
@@ -211,7 +255,7 @@ u(a)=\frac{1}{4\pi R^2}\int_{\partial B(a,R)}u\,\dd S=\frac{3}{4\pi R^3}\int_{B(
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item $w\defeq u_1-u_2$ とおくと $\Delta w=0$ であり，どちらの境界条件でも $w\frac{\partial w}{\partial\nu}=0$ on $\partial\Omega$ ゆえ Green の第一恒等式（命題~\ref{prop:03-green-identities}(2)）から $\int_\Omega\norm{\nabla w}^2\,\dd V=0$ を得る．連続性と非負性より $\nabla w\equiv0$ on $\Omega^\circ$ であり，定理~\ref{thm:03-mvi} から $w$ は $\Omega^\circ$ 上で定数となり，$\Omega=\overline{\Omega^\circ}$ と $w$ の連続性により $\Omega$ 上で定数となる．Dirichlet 条件では $w|_{\partial\Omega}=0$ かつ $\partial\Omega\ne\emptyset$ から $w\equiv0$．
+\item $w\defeq u_1-u_2$ とおくと $\Delta w=0$ であり，どちらの境界条件でも $\partial\Omega$ 上で $w\frac{\partial w}{\partial\nu}=0$ ゆえ Green の第一恒等式（命題~\ref{prop:03-green-identities}(2)）から $\int_\Omega\norm{\nabla w}^2\,\dd V=0$ を得る．連続性と非負性より $\Omega^\circ$ 上で $\nabla w\equiv0$ であり，定理~\ref{thm:03-mvi} から $w$ は $\Omega^\circ$ 上で定数となり，$\Omega=\overline{\Omega^\circ}$ と $w$ の連続性により $\Omega$ 上で定数となる．Dirichlet 条件では $w|_{\partial\Omega}=0$ かつ $\partial\Omega\ne\emptyset$ から $w\equiv0$．
 \item $0<r\le R$ に対し $M(r)\defeq\frac{1}{4\pi r^2}\int_{\partial B(a,r)}u\,\dd S=\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}u\bigl(a+r\omega(\theta,\phi)\bigr)\sin\theta\,\dd\phi\,\dd\theta$（$\omega(\theta,\phi)\defeq(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$）とおくと，定理~\ref{thm:03-leibniz}（積分記号下の微分）および命題~\ref{prop:03-gluing-div}(2) より
 \[
 M'(r)=\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}\bigl(\nabla u(a+r\omega)\cdot\omega\bigr)\sin\theta\,\dd\phi\,\dd\theta=\frac{1}{4\pi r^2}\int_{\partial B(a,r)}\frac{\partial u}{\partial\nu}\,\dd S=\frac{1}{4\pi r^2}\int_{\bar B(a,r)}\Delta u\,\dd V=0
@@ -245,6 +289,53 @@ P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 \]
 \end{proof}
 
+\begin{remark}[法線と境界曲線の向きの対応]
+定理~\ref{thm:03-stokes} では，上向き法線 $\nu$（右手の親指の向き）に対して境界曲線 $\gamma$ が反時計回り（右手の 4 本指が巻く向き；\emph{右ねじの法則}）となるように向きが整合している．法線または境界曲線のどちらか一方の向きを反転すると符号が変わる．
+\end{remark}
+
+発散定理における貼り合わせ・くり抜き構造と Stokes の定理における向き対応を図~\ref{fig:03-gauss-stokes} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (1.8,2.55) {(左) 領域の貼り合わせと原点くり抜き};
+    \fill[blue!10] (-0.4,0.3) rectangle (1.0,1.8);
+    \fill[green!10] (1.0,0.3) rectangle (2.4,1.8);
+    \draw[thick] (-0.4,0.3) rectangle (2.4,1.8);
+    \draw[dashed,thick,red!75!black] (1.0,0.3) -- (1.0,1.8);
+    \node[font=\footnotesize] at (0.3,1.05) {$\Omega_1$};
+    \node[font=\footnotesize] at (1.7,1.05) {$\Omega_2$};
+    \draw[->,thick,blue!75!black] (1.0,1.35) -- (1.45,1.35) node[right,font=\scriptsize] {$\nu_1$};
+    \draw[->,thick,red!75!black] (1.0,0.75) -- (0.55,0.75) node[left,font=\scriptsize] {$\nu_2=-\nu_1$};
+    \begin{scope}[shift={(3.7,1.05)}]
+      \draw[thick,fill=blue!8] plot[smooth cycle] coordinates {(-0.9,-0.7) (0.7,-0.8) (1.1,0.1) (0.6,0.9) (-0.7,0.8) (-1.1,0.0)};
+      \fill[white] (0,0) circle (0.35);
+      \draw[thick,red!75!black] (0,0) circle (0.35);
+      \fill[black] (0,0) circle (1.3pt);
+      \draw[->,thick,blue!75!black] (0.95,0.45) -- (1.4,0.65) node[right,font=\scriptsize] {$\nu$};
+      \draw[->,thick,red!75!black] (0.28,0.22) -- (0.06,0.05);
+      \node[font=\scriptsize,red!75!black] at (0,-0.55) {$-\hat r$};
+      \node[font=\scriptsize] at (0,-1.15) {$\Omega\setminus\bar B(0,\varepsilon)$};
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.2,0)}]
+    \node[font=\small\bfseries] at (1.1,2.55) {(右) Stokes の定理（右手系）};
+    \fill[black!8] (1.1,0.2) ellipse (1.35 and 0.42);
+    \draw[thick,black!60,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.75 with {\arrow{>}}}] (1.1,0.2) ellipse (1.35 and 0.42);
+    \node[font=\scriptsize,black!70] at (1.1,0.2) {$D$};
+    \node[font=\scriptsize,black!70] at (2.65,0.2) {$\partial D$};
+    \draw[dotted,black!45] (-0.25,0.2) -- (-0.25,1.25) (2.45,0.2) -- (2.45,1.25);
+    \fill[blue!14] (-0.25,1.25) .. controls (0.4,1.95) and (1.8,1.95) .. (2.45,1.25) .. controls (1.8,0.85) and (0.4,0.85) .. (-0.25,1.25);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}] (-0.25,1.25) .. controls (0.4,0.85) and (1.8,0.85) .. (2.45,1.25) .. controls (1.8,1.8) and (0.4,1.8) .. (-0.25,1.25);
+    \node[font=\footnotesize,blue!75!black] at (0.35,1.35) {$S$};
+    \node[font=\footnotesize,blue!75!black] at (2.7,1.25) {$\gamma$};
+    \draw[->,very thick,red!75!black] (1.1,1.45) -- (1.1,2.25) node[right,font=\footnotesize] {$\nu$};
+  \end{scope}
+\end{tikzpicture}
+\caption{ベクトル解析の積分定理における向きと貼り合わせ．(左) 基本領域の共有境界での法線相殺および原点くり抜き領域 $\Omega\setminus\bar B(0,\varepsilon)$（命題~\ref{prop:03-gluing-div}）．(右) グラフ曲面 $S$ の上向き法線 $\nu$ と境界曲線 $\gamma$ の右手系対応（定理~\ref{thm:03-stokes}）．}\label{fig:03-gauss-stokes}
+\end{figure}
+
 \begin{proposition}[発散・回転の座標によらない極限特徴づけ]\label{prop:03-div-rot-limit}
 $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，および単位ベクトル $\nu\in\R^3$ に対し，球面 $\partial B(a,r)$ 上の外向き単位法線を $n(x)\defeq(x-a)/r$ とおき，$D_r(a,\nu)\defeq\{x\in\R^3\st (x-a)\cdot\nu=0,\ \norm{x-a}\le r\}$ を法線 $\nu$ の向きをもつ円板（境界 $\partial D_r(a,\nu)$ には $\nu$ に関する右ねじの向きを与える）とおくと，次が成り立つ：
 \[
@@ -271,7 +362,7 @@ $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，
 $\R^3$ 上の $C^1$ ベクトル場 $G$ が $\dvg G=0$ を満たすならば，$F(x)\defeq\int_0^1tG(tx)\times x\,\dd t$ が $\rot F=G$ を満たすことを示せ（ベクトルポテンシャルの存在）．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を公式 $\rot(A\times B)=A\dvg B-B\dvg A+(B\cdot\nabla)A-(A\cdot\nabla)B$（ここで $(B\cdot\nabla)A$ は第 $i$ 成分が $\sum_{j=1}^3B_j\partial_jA_i$ であるベクトル場を表し，公式は成分で確かめられる）で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
+定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を命題~\ref{prop:03-vector-identities-ext}(1) で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s8-flux}

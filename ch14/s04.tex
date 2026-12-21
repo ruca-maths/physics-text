@@ -26,6 +26,25 @@ E_\chi'(t)=\int\partial_t\chi\,e\,\dd x+\Re\int\chi\,\nabla\cdot(\overline{\part
 $\Box u=\Box v$ の $C^2$ 解で，$t=0$ のデータが $B(x_0,R)$（$R>0$）上で一致するものは，円錐 $\{|x-x_0|<R-t,\ 0\le t<R\}$ 上で一致する．すなわち $t_0>0$ の点 $(t_0,x_0)$ における解の値は $t=0$ の球 $B(x_0,t_0)$（$(t_0,x_0)$ の\textbf{依存領域}）上の Cauchy データのみに依存する．特に $\R^{1+n}$ 上の $\Box u=F$ の $C^2$ 解は Cauchy データで一意に定まる（$t<0$ も時間反転で同様）．
 \end{corollary}
 
+波動方程式の過去光錐と依存領域の幾何学的配置を図~\ref{fig:14-wave-cone} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \draw[->] (-2.9,0) -- (3.1,0) node[right] {\scriptsize $x$};
+  \draw[->] (0,-0.35) -- (0,2.75) node[above] {\scriptsize $t$};
+  \draw[thick,fill=blue!8] (0,0) ellipse (2.0 and 0.36);
+  \node[below,font=\scriptsize] at (0,-0.42) {$B(x_0,R)$（依存領域）};
+  \draw[thick,blue!75!black,fill=blue!18] (0,1.15) ellipse (1.0 and 0.19);
+  \node[right,font=\scriptsize] at (1.08,1.15) {$B(x_0,R-t)$};
+  \draw[thick] (-2.0,0) -- (0,2.3) -- (2.0,0);
+  \fill (0,2.3) circle (1.8pt) node[above right,font=\scriptsize] {$(R,x_0)$};
+  \fill (0,0) circle (1.5pt) node[below left,font=\scriptsize] {$x_0$};
+  \node[left,font=\scriptsize] at (-1.15,1.25) {光錐側面 $|x-x_0|=R-t$};
+\end{tikzpicture}
+\caption{波動方程式の有限伝播速度と依存領域（定理~\ref{thm:14-finite-speed}，系~\ref{cor:14-domain-dependence}）：時刻 $t$ の球 $B(x_0,R-t)$ 上のエネルギーは $t=0$ の底面 $B(x_0,R)$ 上のデータのみで押さえられる．}\label{fig:14-wave-cone}
+\end{figure}
+
 \begin{remark}
 定理~\ref{thm:14-finite-speed} は「信号は光速（ここでは $1$）を超えて伝わらない」ことの数学的表現であり，熱方程式（定理~\ref{thm:14-heat}(3)）と鋭い対照をなす．同じエネルギー法は Lorentz 多様体上の波動方程式に一般化され（後の \chref{ch:43}），因果構造（後の \chref{ch:41}）と結びつく．
 \end{remark}
@@ -71,9 +90,10 @@ $n=3$ のとき $U(t,r)\defeq r\,M_u(t,x,r)$ とおくと，$\partial_r^2 U=r(\p
 U(t,r)=\frac{1}{2}\bigl(\phi(r+t)+\phi(r-t)\bigr)+\frac{1}{2}\int_{r-t}^{r+t}s\,M_g(x,s)\,\dd s
 \]
 となる．$\phi(-t)=-\phi(t)$（したがって $\phi'(-t)=\phi'(t)$）かつ $sM_g(x,s)$ も奇関数であるから，$r\downarrow 0$ での比の極限は $r=0$ での微分に等しく，
-\[
-u(t,x)=M_u(t,x,0)=\lim_{r\downarrow 0}\frac{U(t,r)}{r}=\partial_r U(t,0)=\frac{1}{2}\bigl(\phi'(t)+\phi'(-t)\bigr)+\frac{1}{2}\bigl(t M_g(x,t)-(-t)M_g(x,-t)\bigr)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)
-\]
+\begin{align*}
+u(t,x)&=M_u(t,x,0)=\lim_{r\downarrow 0}\frac{U(t,r)}{r}=\partial_r U(t,0)\\
+&=\frac{1}{2}\bigl(\phi'(t)+\phi'(-t)\bigr)+\frac{1}{2}\bigl(t M_g(x,t)-(-t)M_g(x,-t)\bigr)=\partial_t\bigl(t\,M_f(x,t)\bigr)+t\,M_g(x,t)
+\end{align*}
 を得る．$M_f(x,t)=\frac{1}{4\pi}\int_{S^2}f(x+t\omega)\dd\sigma$ を $t$ で微分すれば面積分表示が従う．$f\in C^3, g\in C^2$ のときこの式が $\Box u=0$ の $C^2$ 解となることも \chref{ch:13} 定理~\ref{thm:13-wave}（または直接計算）により確かめられる．
 \end{proof}
 
@@ -92,6 +112,41 @@ t\,M_{\tilde g}(\tilde x,t)=\frac{t}{4\pi t^2}\int_{S_t}\tilde g(y)\,\dd S(y)=\f
 \]
 を得る．$M_{\tilde f}(\tilde x,t)$ についてもまったく同様であり，主張の公式が従う．
 \end{proof}
+
+3 次元球面から 2 次元円板への降下法による射影と依存領域の違いを図~\ref{fig:14-descent-huygens} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \begin{scope}[xshift=-2.3cm]
+    \fill[blue!10] (0,1.35) circle (1.25);
+    \draw[thick,blue!75!black] (0,1.35) circle (1.25);
+    \draw[blue!60!black,dashed] (1.25,1.35) arc (0:180:1.25 and 0.28);
+    \draw[blue!60!black] (-1.25,1.35) arc (180:360:1.25 and 0.28);
+    \node[above,blue!75!black,font=\scriptsize] at (0,2.65) {3 次元球面 $\partial B_3(x,t)$};
+    \fill[red!80!black] (0.55,2.05) circle (1.8pt);
+    \fill[red!80!black] (0.55,0.65) circle (1.8pt);
+    \fill[blue!18] (0,-1.05) ellipse (1.25 and 0.36);
+    \draw[thick,blue!75!black] (0,-1.05) ellipse (1.25 and 0.36);
+    \fill[red!80!black] (0.55,-1.05) circle (1.8pt) node[right,font=\scriptsize] {$y$};
+    \draw[->,red!75!black,dashed,thick] (0.55,2.00) -- (0.55,-0.98);
+    \draw[->,gray!70!black,dashed] (-1.25,1.35) -- (-1.25,-1.05);
+    \draw[->,gray!70!black,dashed] (1.25,1.35) -- (1.25,-1.05);
+    \node[below,blue!75!black,font=\scriptsize] at (0,-1.48) {2 次元円板 $|y-x|\le t$（重み $\frac{1}{\sqrt{t^2-|y-x|^2}}$）};
+  \end{scope}
+  \begin{scope}[xshift=3.4cm]
+    \node[font=\scriptsize\bfseries] at (0,2.15) {3 次元（強 Huygens 原理）};
+    \draw[->] (-1.8,1.15) -- (1.9,1.15) node[right] {\scriptsize $t$};
+    \draw[thick,blue!75!black] (-1.6,1.15) -- (-0.4,1.15) .. controls (-0.1,1.95) and (0.1,1.95) .. (0.4,1.15) -- (1.6,1.15);
+    \node[font=\scriptsize,gray!70!black] at (0,0.82) {波面通過後は厳密に $0$};
+    \node[font=\scriptsize\bfseries] at (0,-0.05) {2 次元（波の尾引き）};
+    \draw[->] (-1.8,-1.15) -- (1.9,-1.15) node[right] {\scriptsize $t$};
+    \draw[thick,red!75!black] (-1.6,-1.15) -- (-0.5,-1.15) .. controls (-0.2,-0.35) and (0.1,-0.55) .. (0.5,-0.82) .. controls (0.9,-0.98) and (1.3,-1.05) .. (1.7,-1.08);
+    \node[font=\scriptsize,gray!70!black] at (0,-1.48) {円板内部の寄与により残響が残る};
+  \end{scope}
+\end{tikzpicture}
+\caption{降下法による 3 次元 Kirchhoff の公式（定理~\ref{thm:14-kirchhoff}）から 2 次元 Poisson の公式（定理~\ref{thm:14-poisson-2d}）への射影．3 次元では半径 $t$ の球面上の初期値のみが寄与する（強 Huygens の原理）が，2 次元への射影により円板内部 $|y-x|<t$ 全体が寄与し波の尾引きが生じる．}\label{fig:14-descent-huygens}
+\end{figure}
 
 \begin{corollary}[強 Huygens の原理と空間次元依存性]\label{cor:14-huygens}
 \index{きょうHuygensのげんり@強 Huygens の原理}%

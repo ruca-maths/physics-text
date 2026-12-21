@@ -60,6 +60,10 @@ g_{\mathrm{S}}=-\Bigl(1-\frac{2m}r\Bigr)\dd t^2+\Bigl(1-\frac{2m}r\Bigr)^{-1}\dd
 逆：$e^{2\alpha}=e^{-2\beta}=1-\frac{2m}r$, $\dot\beta=0$ のとき，$\alpha'=-\beta'$ で $X=\partial_r(\alpha'e^{2\alpha})=\frac12(e^{2\alpha})''=-\frac{2m}{r^3}$，$\alpha'e^{2\alpha}=\frac12(e^{2\alpha})'=\frac m{r^2}$．よって $R_{00}=-\frac{2m}{r^3}+\frac{2m}{r^3}=0$, $R_{11}=\frac{2m}{r^3}-\frac{2m}{r^3}=0$, $R_{01}=0$, $R_{22}=-\frac{2\alpha'e^{2\alpha}}r+\frac{2m}{r^3}=0$．残りの成分 $R_{0i}$, $R_{1i}$, $R_{23}$（$i=2,3$）は $\Omega$ の形から $0$．$m=0$ では $g$ は Minkowski 計量の極座標表示．
 \end{proof}
 
+\begin{remark}[面積半径 $r$・座標特異点と Birkhoff の定理の物理的帰結]\label{rem:42-schwarzschild-meaning}
+Schwarzschild 計量の動径座標 $r$ は中心からの固有距離ではなく，各 $2$ 次元球面の面積が $4\pi r^2$ となる\textbf{面積半径}（areal radius）である（時刻一定面上の固有動径距離は $\int(1-2m/r)^{-1/2}\dd r$）．$r=2m$ における計量成分の発散は座標の選び方に起因する\textbf{座標特異点}にすぎず（真の曲率特異点は $r=0$），以下の Kruskal 拡張で解消される．また Birkhoff の定理が「球対称真空解は必然的に静的である」と述べることは，物理的には\textbf{球対称に脈動する星は外部へ一切の重力波を放射しない（単極重力放射の不在）}ことを意味する．
+\end{remark}
+
 \begin{remark}
 $\dd r$ が時間的な領域でも，$t$ と $r$ の役割を入れ替えた同じ計算により，計量は $r<2m$ での Schwarzschild 計量（$-(1-\frac{2m}r)>0$ が $\dd t^2$ の係数）となる．$r$ が定数（$\dd r=0$）の開集合では $R_{22}=1/r^2\ne0$ なので真空でない．
 \end{remark}
@@ -90,6 +94,8 @@ $G_{01}=0$，および $G_{11}=\frac{1}{r^2}(r f'-1+f)=\frac{1}{r^2}\bigl(2m/r-2
 
 \subsection{Kruskal 拡張}
 
+Schwarzschild 座標 $(t,r)$ では，動径光線（$\dd s^2=0$）の傾き $\dd t/\dd r=\pm(1-2m/r)^{-1}$ が $r\downarrow 2m$ で発散するため，光円錐が内向きに閉じて見える．さらに $r<2m$ では $g_{tt}>0, g_{rr}<0$ と符号が入れ替わり，$r$ が時間的座標となるため，任意の未来向き因果曲線は必然的に $r$ の減少方向すなわち未来の特異点 $r=0$ へ向かう．亀座標 $r_*=r+2m\ln|r/(2m)-1|$ を経て導入される次の Kruskal 座標は，この地平面 $r=2m$ を光円錐が常に $45^\circ$ となる滑らかな座標系へ拡張する．
+
 外部領域で計量は $r=2m$ で特異に見えるが，これは座標の特異点であることを示す．
 
 \begin{theorem}[Kruskal による極大拡張]\label{thm:42-kruskal}
@@ -117,6 +123,26 @@ $(t,r)\mapsto(U,V)$ は $\R\times(2m,\infty)$ から $\{U<0<V\}$ への微分同
 (1) $\operatorname{Ric}(g_{\mathrm K})$ は実解析的で，(2)(3) と時間反転・$U\leftrightarrow V$ の対称性により $\{UV\ne0\}$（$\mathcal K$ の稠密開集合）上で $0$（定理~\ref{thm:42-birkhoff}）．連続性から $\mathcal K$ 全体で $0$．
 (4) Schwarzschild 計量の曲率は補題~\ref{lem:42-spherical-curvature} の証明から $R^0{}_{101}=-X=\frac{2m}{r^3}$, $R^0{}_{202}=R^0{}_{303}=-\frac m{r^3}$, $R^1{}_{212}=R^1{}_{313}=-\frac m{r^3}$, $R^2{}_{323}=\frac{2m}{r^3}$ で，他の独立な成分は $0$．$R_{abcd}R^{abcd}=4\sum_{a<b}(R_{abab})^2=4\cdot\frac{m^2}{r^6}(4+1+1+1+1+4)=\frac{48m^2}{r^6}$．この値は (1) の連続性で $\mathcal K$ 全体で成り立つ．$C^2$ の延長があれば曲率は境界の近くで有界になるはずで矛盾．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.86]
+  \draw[->] (-2.6,0) -- (2.6,0) node[right,font=\small]{$U$};
+  \draw[->] (0,-2.6) -- (0,2.6) node[above,font=\small]{$V$};
+  \draw[thick,blue!75!black] (-2.2,-2.2) -- (2.2,2.2);
+  \draw[thick,blue!75!black] (-2.2,2.2) -- (2.2,-2.2) node[below right,font=\footnotesize]{$r=2m$};
+  \draw[very thick,red!75!black,domain=-2.0:2.0,samples=50] plot (\x,{sqrt(1+\x*\x)});
+  \draw[very thick,red!75!black,domain=-2.0:2.0,samples=50] plot (\x,{-sqrt(1+\x*\x)});
+  \node[red!75!black,font=\footnotesize,above] at (0,2.2) {$r=0$ 特異点};
+  \draw[dashed,domain=-1.25:1.25,samples=40] plot ({sqrt(0.6+\x*\x)},\x);
+  \draw[dotted] (0,0) -- (2.1,1.05) node[right,font=\footnotesize]{$t=\mathrm{const}$};
+  \node[font=\small] at (1.65,0.28) {I};
+  \node[font=\small] at (0.35,0.82) {II};
+  \node[font=\small] at (-1.65,0.28) {III};
+  \node[font=\small] at (0.35,-0.82) {IV};
+\end{tikzpicture}
+\caption{Kruskal--Szekeres $(U,V)$ 座標図（$45^\circ$ 光円錐，地平面 $r=2m$，双曲線特異点 $r=0$ と 4 領域）．}\label{fig:42-kruskal-uv}
+\end{figure}
 
 \begin{remark}
 $(\mathcal K\times S^2,g_{\mathrm K})$ は\textbf{Kruskal--Szekeres 時空}と呼ばれ，二つの外部領域（$U<0<V$ と $V<0<U$），ブラックホール領域，ホワイトホール領域からなる．すべての延長不可能な因果測地線が完備であるか $r\to0$ に到達することから，これは解析的な（さらに $C^2$ の）Lorentz 多様体として延長不可能である（\RLabel{引用}\cite{R21}）．$r\to0$ に至る時間的測地線は有限の固有時間で終わり，時空は測地的に不完備である（特異点，\chref{ch:45}）．

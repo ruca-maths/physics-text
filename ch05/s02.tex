@@ -18,6 +18,8 @@
 \end{enumerate}
 \end{definition}
 
+始位相では $f_i$ を連続にするために必要最小限の開集合だけを入れることで，$X$ へ\emph{入ってくる}写像 $h\colon Z\to X$ の連続性が成分 $f_i\circ h$ だけで判定できる（命題~\ref{prop:05-universal}(1)）．逆に終位相では $g_i$ の連続性を壊さない範囲で最大限の開集合を入れることで，$X$ から\emph{出ていく}写像 $h\colon X\to Z$ の連続性が $h\circ g_i$ だけで判定できる（同 (2)）．
+
 \begin{proposition}[普遍性]\label{prop:05-universal}
 \begin{enumerate}
 \item 始位相について，任意の位相空間 $Z$ と写像 $h\colon Z\to X$ に対し
@@ -50,6 +52,13 @@ h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
 二つの空間の積 $X\times Y$ の点 $(x,y)$ について，$U\in\mathcal N_x$ と $V\in\mathcal N_y$ の直積 $U\times V$ を\textbf{積近傍}という．
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[相対開集合と積位相の有限条件]
+\begin{itemize}
+\item \textbf{相対開集合の注意}：$\R$ の部分空間 $A=[0,1]$ において，$[0,1/2)=(-1,1/2)\cap[0,1]$ は $A$ の開集合（相対開集合）であるが，$\R$ の開集合ではない．
+\item \textbf{積位相の有限条件}：準開基の元 $p_i^{-1}(V_i)$ は第 $i$ 座標だけを制限し他の座標は $X_j$ 全体のままにする集合であり，その\emph{有限個}の共通部分をとるため開基では有限個の座標だけが制限される．
+\end{itemize}
+\end{remark}
 
 \begin{proposition}[積空間の性質]\label{prop:05-product}
 \begin{enumerate}
@@ -97,7 +106,7 @@ $\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-
 \begin{enumerate}
 \item $[0,1]/(0\sim1)\cong S^1$：$g\colon[0,1]\to S^1$, $g(t)=e^{2\pi\ii t}$ は連続全射であり，任意の閉集合 $F\subset[0,1]$ は $\R$ の有界閉集合ゆえコンパクト（\chref{ch:03} 定理~\ref{thm:03-heine-borel}），よって像 $g(F)$ も $\R^2$ でコンパクト（\chref{ch:03} 命題~\ref{prop:03-compact-cont}(1)）すなわち閉である．したがって誘導される連続全単射 $\bar g\colon[0,1]/(0\sim1)\to S^1$（命題~\ref{prop:05-quotient}）は閉写像（$F$ が閉ならば $q^{-1}(F)$ が閉で $\bar g(F)=g(q^{-1}(F))$ が閉）ゆえ同相写像である（後の \S\ref{sec:05-4} 命題~\ref{prop:05-compact-basic}(4) からも直ちに従う）．
 \item \textbf{トーラス} $T^2\defeq\R^2/\Z^2$（同値関係 $(x,y)\sim(x',y')\defiff(x-x',y-y')\in\Z^2$）は $S^1\times S^1$ に同相である（$p\colon\R^2\to S^1\times S^1$, $(x,y)\mapsto(e^{2\pi\ii x},e^{2\pi\ii y})$ は開写像かつ連続全射で商写像（後の命題~\ref{prop:05-quotient-criterion}）であり，同じ同値関係を誘導する）．
-\item \textbf{実射影空間} $\R P^n\defeq(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\in\R\setminus\{0\})\cong S^n/(x\sim-x)$．
+\item \textbf{実射影空間} $\R P^n\defeq(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\in\R\setminus\{0\})\cong S^n/(x\sim-x)$．幾何学的には $\R^{n+1}$ 内の原点を通る直線全体の空間であり，各直線が単位球面 $S^n$ と対蹠点 $\{x,-x\}$ で交わることから $S^n/(x\sim-x)$ と同一視される．
 \item 空でない部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$（同値関係 $y\sim y'\defiff y=y'$ または $y,y'\in A$）：$D^n/\partial D^n\cong S^n$（$x\in D^n$ を $(2\sqrt{1-\norm x^2}\,x,\,2\norm x^2-1)\in S^n$ に写す連続全射は (1) と同様の閉写像論法により $D^n/\partial D^n\to S^n$ の同相写像を誘導する）．
 \end{enumerate}
 \end{example}
@@ -105,6 +114,39 @@ $\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-
 \begin{remark}[商空間は Hausdorff とは限らない]\label{rem:05-two-origins}
 $Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}\index{げんてんをにじゅうかしたちょくせん@原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ は交わらない近傍をもたない（すなわち後の \S\ref{sec:05-3} の意味で Hausdorff でない）．点列 $((1/n,0))_{n\ge1}$ の像は両方に収束する．
 \end{remark}
+
+商空間の貼り合わせと原点を二重化した直線の近傍構造を図~\ref{fig:05-quotient-two-origins} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (1.5,2.2) {(左) 商空間 $[0,1]/\{0\sim 1\}\cong S^1$};
+    \draw[very thick,blue!75!black] (-0.2,0.5) -- (1.4,0.5);
+    \fill[red!75!black] (-0.2,0.5) circle (2.2pt) node[below,font=\scriptsize] {$0$};
+    \fill[red!75!black] (1.4,0.5) circle (2.2pt) node[below,font=\scriptsize] {$1$};
+    \draw[->,thick] (1.75,0.5) -- (2.45,0.5) node[midway,above,font=\scriptsize] {$q$};
+    \draw[very thick,blue!75!black] (3.4,0.5) circle (0.65);
+    \fill[red!75!black] (3.4,1.15) circle (2.2pt) node[above,font=\scriptsize] {$[0]=[1]$};
+  \end{scope}
+  \begin{scope}[shift={(6.8,0)}]
+    \node[font=\small\bfseries] at (0.6,2.2) {(右) 原点を二重化した直線};
+    \draw[thick,black] (-1.8,0.5) -- (-0.1,0.5);
+    \draw[thick,black] (0.1,0.5) -- (2.8,0.5) node[right,font=\scriptsize] {$t\ne 0$};
+    \fill[blue!75!black] (0,1.05) circle (2.2pt) node[above,font=\scriptsize] {$0_+=[(0,0)]$};
+    \fill[red!75!black] (0,-0.05) circle (2.2pt) node[below,font=\scriptsize] {$0_-=[(0,1)]$};
+    \draw[very thick,blue!75!black] (-0.9,0.62) -- (-0.1,0.62) (0.1,0.62) -- (1.1,0.62);
+    \draw[very thick,red!75!black] (-0.75,0.38) -- (-0.1,0.38) (0.1,0.38) -- (0.9,0.38);
+    \node[font=\scriptsize,blue!75!black] at (1.35,0.85) {$U$};
+    \node[font=\scriptsize,red!75!black] at (1.15,0.15) {$V$};
+    \foreach \xx in {0.8,0.45,0.28,0.18}{
+      \fill[black!75] (\xx,0.5) circle (1.3pt);
+    }
+    \node[font=\scriptsize] at (1.6,-0.55) {$1/n \in U\cap V\ne\emptyset$};
+  \end{scope}
+\end{tikzpicture}
+\caption{商空間の構成と非 Hausdorff 反例．(左) 端点の同一視による $S^1$ の構成．(右) 原点を二重化した直線（注意~\ref{rem:05-two-origins}）：二つの原点 $0_+, 0_-$ の任意の開近傍は $(-\varepsilon,0)\cup(0,\varepsilon)$ 上で必ず交わり，点列 $1/n$ は両方に収束する．}\label{fig:05-quotient-two-origins}
+\end{figure}
 
 \begin{proposition}[商写像の判定]\label{prop:05-quotient-criterion}
 連続な全射 $q\colon Y\to X$ が開写像または閉写像ならば商写像である．

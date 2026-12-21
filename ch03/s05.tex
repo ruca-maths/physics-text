@@ -1,5 +1,7 @@
 \section{パラメータを含む積分・曲線・線積分}\label{sec:03-5}
 
+本節では，パラメータを含む積分の微分法則（積分記号下の微分），空間曲線の弧長と Frenet--Serret の公式，およびベクトル場の線積分とポテンシャル存在条件（Poincar\'e の補題）を扱う．
+
 \subsection{パラメータを含む積分}
 
 \begin{theorem}[積分記号下の微分]\label{thm:03-leibniz}
@@ -9,8 +11,9 @@ F'(x)=\int_c^d\frac{\partial f}{\partial x}(x,y)\,\dd y .
 \]
 \end{theorem}
 \begin{proof}
-連続性：$f$ はコンパクト集合上で一様連続（命題~\ref{prop:03-compact-cont}）なので，$|x-x'|<\delta$ ならば $|F(x)-F(x')|\le\varepsilon(d-c)$．
-微分：平均値定理で $\frac{f(x+h,y)-f(x,y)}h=\partial_xf(x+\theta h,y)$（$0<\theta<1$, $\theta$ は $y$ に依存）．$\partial_xf$ の一様連続性により，差分商は $y$ について一様に $\partial_xf(x,y)$ に収束し，積分と極限を交換できる（\chref{ch:01} 定理~\ref{thm:01-unif-integral}）．$F'$ の連続性は前半を $\partial_xf$ に適用する．
+\emph{連続性．} $f$ はコンパクト集合上で一様連続（命題~\ref{prop:03-compact-cont}）なので，$|x-x'|<\delta$ ならば $|F(x)-F(x')|\le\varepsilon(d-c)$．
+
+\emph{微分．} 平均値定理で $\frac{f(x+h,y)-f(x,y)}h=\partial_xf(x+\theta h,y)$（$0<\theta<1$, $\theta$ は $y$ に依存）．$\partial_xf$ の一様連続性により，差分商は $y$ について一様に $\partial_xf(x,y)$ に収束し，積分と極限を交換できる（\chref{ch:01} 定理~\ref{thm:01-unif-integral}）．$F'$ の連続性は前半を $\partial_xf$ に適用する．
 \end{proof}
 
 \begin{corollary}[積分区間も変数に依存する場合]\label{cor:03-leibniz-limits}
@@ -25,7 +28,8 @@ G'(x)=f(x,\beta(x))\beta'(x)-f(x,\alpha(x))\alpha'(x)+\int_{\alpha(x)}^{\beta(x)
 G(x+h)-G(x)=\int_{\alpha(x)}^{\beta(x)}\bigl(f(x+h,y)-f(x,y)\bigr)\dd y+\int_{\beta(x)}^{\beta(x+h)}f(x+h,y)\,\dd y-\int_{\alpha(x)}^{\alpha(x+h)}f(x+h,y)\,\dd y .
 \]
 第 1 項を $h$ で割ったものは，定理の証明と同様に差分商が $y$ について一様に $\partial_xf(x,y)$ に収束するので $\int_{\alpha(x)}^{\beta(x)}\partial_xf(x,y)\dd y$ に収束する．第 2 項は，積分の平均値定理により $\beta(x)$ と $\beta(x+h)$ の間の $\eta_h$ を用いて $f(x+h,\eta_h)(\beta(x+h)-\beta(x))$ と書け，$h$ で割ると $f$ の連続性と $\beta$ の微分可能性から $f(x,\beta(x))\beta'(x)$ に収束する．第 3 項も同様．
-$G'$ の連続性：境界項は連続関数の合成として連続．$K(x)=\int_{\alpha(x)}^{\beta(x)}g(x,y)\dd y$（$g=\partial_xf$，$|g|\le M$）は $|K(x')-K(x)|\le\int_c^d|g(x',y)-g(x,y)|\dd y+M\bigl(|\beta(x')-\beta(x)|+|\alpha(x')-\alpha(x)|\bigr)$ と $g$ の一様連続性から連続．
+
+\emph{$G'$ の連続性．} 境界項は連続関数の合成として連続．$K(x)=\int_{\alpha(x)}^{\beta(x)}g(x,y)\dd y$（$g=\partial_xf$，$|g|\le M$）は $|K(x')-K(x)|\le\int_c^d|g(x',y)-g(x,y)|\dd y+M\bigl(|\beta(x')-\beta(x)|+|\alpha(x')-\alpha(x)|\bigr)$ と $g$ の一様連続性から連続．
 \end{proof}
 
 \begin{theorem}[広義積分の場合]\label{thm:03-leibniz-improper}
@@ -34,6 +38,10 @@ $f,\partial_xf$ が $[a,b]\times[c,\infty)$ 上連続で，$g\colon[c,\infty)\to
 \begin{proof}
 $F_R(x)=\int_c^Rf(x,y)\,\dd y$ は定理により $C^1$ 級で，$|F_R(x)-F(x)|\le\int_R^\infty g\to0$，$|F_R'(x)-\int_c^\infty\partial_xf|\le\int_R^\infty g\to0$ はいずれも $x$ について一様．\chref{ch:01} 定理~\ref{thm:01-diff-limit}．
 \end{proof}
+
+\begin{remark}[\chref{ch:01} の結果との関係]
+定理~\ref{thm:03-leibniz} および定理~\ref{thm:03-leibniz-improper} は，\chref{ch:01} のパラメータ依存積分（定理~\ref{thm:01-leibniz-integral}・定理~\ref{thm:01-improper-unif}）を多変数の連続性・一様連続性の枠組みで統一的に再整理したものである（\S\ref{sec:03-8} や後続章で多用する）．
+\end{remark}
 
 \begin{example}
 $F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，$|\partial_t(\cdot)|\le xe^{-x^2}$ から $F'(t)=-\int_0^\infty xe^{-x^2}\sin(tx)\,\dd x=-\frac t2F(t)$（部分積分）．よって $F(t)=F(0)e^{-t^2/4}$．
@@ -45,6 +53,10 @@ $F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，$|\partial_t(\cdot)|
 \index{きょくせん@曲線}\index{せいそく@正則}\index{くぶんてきしーわん@区分的 $C^1$}\index{へいきょくせん@閉曲線}%
 区間 $I$ 上の連続写像 $\gamma\colon I\to\R^n$ を\textbf{曲線}という．$\gamma$ が $C^1$ 級で $\gamma'(t)\ne0$ のとき\textbf{正則}という．$[a,b]$ 上の曲線が\textbf{区分的 $C^1$} であるとは，分割 $a=t_0<\dots<t_m=b$ があって各 $[t_{i-1},t_i]$ 上で $C^1$ 級（端点では片側微分）であることをいう．$\gamma(a)=\gamma(b)$ のとき\textbf{閉曲線}という．
 \end{definition}
+
+\begin{remark}[正則性の意味]
+写像として $C^\infty$ 級であっても $\gamma'(t)=0$ となる点では曲線の軌跡に角（尖点）が生じうる：たとえば $\gamma(t)=(t^3,t^2)$ は $C^\infty$ 級だが $\gamma'(0)=(0,0)$ であり，像 $y^3=x^2$ は原点に尖点をもつ．正則性 $\gamma'(t)\ne0$ は速度が零にならず接線が一意に定まることを保証する．
+\end{remark}
 
 \begin{definition}[弧長]
 \index{こちょう@弧長}\index{きゅうちょうかのう@求長可能}%
@@ -62,7 +74,9 @@ $\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd 
 \end{theorem}
 \begin{proof}
 各 $C^1$ 部分で示せば十分（弧長は分割点で加法的）．
+
 ($\le$) $\norm{\gamma(t_i)-\gamma(t_{i-1})}=\norm{\int_{t_{i-1}}^{t_i}\gamma'}\le\int_{t_{i-1}}^{t_i}\norm{\gamma'}$（成分ごとの積分；ノルムの不等式は $u=\int\gamma'$ との内積をとって Cauchy--Schwarz）．
+
 ($\ge$) $\varepsilon>0$ について $\gamma'$ の一様連続性から $\delta$ をとり，幅 $<\delta$ の分割で，$s\in[t_{i-1},t_i]$ について $\norm{\gamma'(s)-\gamma'(t_i)}<\varepsilon$．すると $\norm{\gamma(t_i)-\gamma(t_{i-1})}\ge\norm{\gamma'(t_i)}\Delta t_i-\varepsilon\Delta t_i\ge\int_{t_{i-1}}^{t_i}\norm{\gamma'}-2\varepsilon\Delta t_i$．和をとると $L(\gamma)\ge\int_a^b\norm{\gamma'}-2\varepsilon(b-a)$．
 \end{proof}
 
@@ -86,9 +100,17 @@ B'=-\tau N
 \begin{proof}
 \begin{enumerate}
 \item $s'(t)=\norm{\gamma'(t)}>0$ かつ連続であるから $s$ は狭義単調増加な $C^1$ 全単射であり，逆関数の微分（\chref{ch:01} 命題~\ref{prop:01-inv-diff}）より $t(s)$ も $C^1$ 級で $t'(s)=1/\norm{\gamma'(t(s))}$．連鎖律より $\tilde\gamma'(s)=\gamma'(t(s))/\norm{\gamma'(t(s))}$ ゆえ $\norm{\tilde\gamma'(s)}=1$．
-\item $T\cdot T=1$ を微分すると $T\cdot T'=0$ すなわち $T\perp N$（$\norm N=1$）であり，\chref{ch:02} 命題~\ref{prop:02-cross-product} より $B=T\times N$ は $T,N$ に直交する単位ベクトルで $N\times B=T$，$B\times T=N$ を満たす．$T'=\kappa N$ は定義そのものである．次に $B=T\times N$ を微分すると $B'=T'\times N+T\times N'=T\times N'$（$T'\parallel N$ ゆえ $T'\times N=0$）から $B'\perp T$ であり，$B\cdot B=1$ の微分から $B'\perp B$ となる．正規直交基底 $(T,N,B)$ で展開すれば $B'=(B'\cdot N)N=-\tau N$．さらに $N=B\times T$ を微分すると $N'=B'\times T+B\times T'=(-\tau N)\times T+B\times(\kappa N)=-\kappa T+\tau B$ を得る．最後に $\gamma'(t)=\dot s\,T(s(t))$ を $t$ で微分すれば $\gamma''(t)=\ddot s\,T+\dot s^2 T'=\ddot s\,T+\kappa\dot s^2 N$ となる．
+\item $T\cdot T=1$ を微分すると $T\cdot T'=0$ すなわち $T\perp N$（$\norm N=1$）であり，\chref{ch:02} 命題~\ref{prop:02-cross-product} より $B=T\times N$ は $T,N$ に直交する単位ベクトルで $N\times B=T$，$B\times T=N$ を満たす．$T'=\kappa N$ は定義そのものである．
+
+次に $B=T\times N$ を微分すると $B'=T'\times N+T\times N'=T\times N'$（$T'\parallel N$ ゆえ $T'\times N=0$）から $B'\perp T$ であり，$B\cdot B=1$ の微分から $B'\perp B$ となる．正規直交基底 $(T,N,B)$ で展開すれば $B'=(B'\cdot N)N=-\tau N$．さらに $N=B\times T$ を微分すると $N'=B'\times T+B\times T'=(-\tau N)\times T+B\times(\kappa N)=-\kappa T+\tau B$ を得る．
+
+最後に $\gamma'(t)=\dot s\,T(s(t))$ を $t$ で微分すれば $\gamma''(t)=\ddot s\,T+\dot s^2 T'=\ddot s\,T+\kappa\dot s^2 N$ となる．
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[曲率・捩率の幾何的意味と円の例]
+曲率 $\kappa=\norm{T'}$ は単位弧長あたりの接ベクトルの曲がり具合を，捩率 $\tau$ は曲線が接触平面（$T,N$ の張る平面）から離れてねじれる速さを測る．たとえば半径 $R>0$ の平面円 $\tilde\gamma(s)=(R\cos(s/R),R\sin(s/R),0)$ では $T=(-\sin(s/R),\cos(s/R),0)$，$T'=(-\frac1R\cos(s/R),-\frac1R\sin(s/R),0)$ ゆえ $\kappa=1/R$（一定），$B=(0,0,1)$（一定）より $\tau=0$ となる（3 次元螺旋の計算は章末の演習~\ref{ex:03-s99-helix-frenet}）．
+\end{remark}
 
 \subsection{線積分}
 
@@ -148,7 +170,9 @@ $U$ を領域，$F\colon U\to\R^n$ を連続とする．次は同値である．
 \[
 \varphi(x+te_j)-\varphi(x)=\int_0^tF_j(x+se_j)\,\dd s,
 \]
-微積分学の基本定理から $\partial_j\varphi(x)=F_j(x)$．偏導関数は連続なので $\varphi\in C^1$．一意性は平均値不等式（定理~\ref{thm:03-mvi}）．
+微積分学の基本定理から $\partial_j\varphi(x)=F_j(x)$．偏導関数は連続なので $\varphi\in C^1$．
+
+一意性は平均値不等式（定理~\ref{thm:03-mvi}）より $\nabla(\varphi_1-\varphi_2)=0\Rightarrow\varphi_1-\varphi_2$ が定数となることから従う．
 \end{itemize}
 \end{proof}
 
@@ -160,7 +184,7 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 を満たすならば，$F=\nabla\varphi$ となる $\varphi\in C^2(U)$ が存在する．
 \end{theorem}
 \begin{proof}
-$\varphi(x)\defeq\int_0^1F(tx)\cdot x\,\dd t$ とおく．$x$ の近くの閉球の点 $y$ について，$(t,y)\mapsto F(ty)\cdot y$ とその $y_j$ 偏導関数は連続なので定理~\ref{thm:03-leibniz} が使えて
+原点 $0$ から $x$ への線分 $\gamma(t)=tx$（$t\in[0,1]$）に沿った線積分として $\varphi(x)\defeq\int_0^1F(tx)\cdot x\,\dd t$ とおく（$U$ が星形ゆえ常に $tx\in U$ である）．$x$ の近くの閉球の点 $y$ について，$(t,y)\mapsto F(ty)\cdot y$ とその $y_j$ 偏導関数は連続なので定理~\ref{thm:03-leibniz} が使えて
 \begin{align*}
 \partial_j\varphi(x)&=\int_0^1\Bigl(\sum_it\,\partial_jF_i(tx)x_i+F_j(tx)\Bigr)\dd t=\int_0^1\Bigl(t\sum_ix_i\partial_iF_j(tx)+F_j(tx)\Bigr)\dd t\\
 &=\int_0^1\frac{\dd}{\dd t}\bigl(tF_j(tx)\bigr)\dd t=F_j(x).

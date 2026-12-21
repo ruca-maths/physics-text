@@ -11,6 +11,8 @@ G(\lambda,T)\defeq\ker(T-\lambda)^{\dim V}=\{v\in V\st\exists k\in\N\ (T-\lambda
 を\textbf{一般固有空間}という（等号は次の補題による）．$N\in\End(V)$ が\textbf{冪零}であるとは $\exists k\ (N^k=0)$ が成り立つことをいう．
 \end{definition}
 
+たとえば $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ では $Ne_1=0$ だが $e_2$ は固有ベクトルでなく $Ne_2=e_1$，$N^2e_2=0$ を満たす．このように $N$ を 1 回作用させると消えなくても有限回で $0$ になるベクトル（鎖 $e_2\mapsto e_1\mapsto 0$）まで含めたのが一般固有空間であり，これによって任意の作用素について空間全体を直和分解できる．
+
 \begin{lemma}[核の増大列]\label{lem:02-kernel-chain}
 $N\in\End(V)$, $n=\dim V$ とする．
 \begin{enumerate}
@@ -64,11 +66,17 @@ $N$ は冪零なので単射でなく $\dim\im N<\dim V$．$\im N$ は $N$ 不�
 \[
 N^{m_j}u_j,\ \dots,\ Nu_j,\ u_j\qquad(N^{m_j+1}u_j=0,\ j=1,\dots,r)
 \]
-の形のものがある．$u_j\in\im N$ なので $u_j=Nw_j$ となる $w_j$ をとる．$\ker N\cap\im N$ は $N^{m_1}u_1,\dots,N^{m_r}u_r$ で張られる（$\im N$ の鎖の基底に $N$ を作用させると各鎖の末尾 $N^{m_j}u_j$ だけが消え，残りは一次独立）ので，$\ker N$ の基底をこれらに $z_1,\dots,z_s$ を加えて延長する．
-\emph{主張：$\{N^iw_j\st0\le i\le m_j+1\}\cup\{z_l\}$ は $V$ の基底である.} 個数は $\dim\im N+r+s=\dim\im N+\dim\ker N=\dim V$（$\dim(\ker N\cap\im N)=r$ と次元定理）．一次独立性：一次結合 $=0$ に $N$ を作用させると $\{N^iu_j\}$ の一次結合 $=0$（$z_l$ と $N^{m_j+1}w_j$ は消える）となり，$\im N$ の基底の一次独立性から $N^{m_j+1}w_j$ と $z_l$ 以外の係数が $0$．残る $\sum a_jN^{m_j}u_j+\sum b_lz_l=0$ は $\ker N$ の基底の一次結合なので全係数 $0$．
+の形のものがある．$u_j\in\im N$ なので $u_j=Nw_j$ となる $w_j$ をとる．$\im N$ の任意の元 $v=\sum_{j=1}^r\sum_{i=0}^{m_j}c_{j,i}N^i u_j$ に $N$ を作用させると，$N^{m_j+1}u_j=0$ より $Nv=\sum_{j=1}^r\sum_{i=0}^{m_j-1}c_{j,i}N^{i+1}u_j$ となる．$\{N^i u_j\}$ の一次独立性から $Nv=0$ は $i\le m_j-1$ の全係数 $c_{j,i}=0$ と同値であり，ゆえに $\ker N\cap\im N=\spn(N^{m_1}u_1,\dots,N^{m_r}u_r)$ である．そこで $\ker N$ の基底をこれらに $z_1,\dots,z_s$ を加えて延長する．
+
+\emph{主張：$\{N^iw_j\st0\le i\le m_j+1\}\cup\{z_l\}$ は $V$ の基底である．} 個数は $\dim\im N+r+s=\dim\im N+\dim\ker N=\dim V$（$\dim(\ker N\cap\im N)=r$ と次元定理）．一次独立性：一次結合 $=0$ に $N$ を作用させると $\{N^iu_j\}$ の一次結合 $=0$（$z_l$ と $N^{m_j+1}w_j$ は消える）となり，$\im N$ の基底の一次独立性から $N^{m_j+1}w_j$ と $z_l$ 以外の係数が $0$．残る $\sum a_jN^{m_j}u_j+\sum b_lz_l=0$ は $\ker N$ の基底の一次結合なので全係数 $0$．
 この基底について $N$ はサイズ $m_j+2$ の鎖 $r$ 個とサイズ $1$ の鎖 $s$ 個の Jordan ブロック $J(0)$ の直和で表される（各鎖 $N^{m_j+1}w_j,\dots,w_j$ をこの順に並べる）．
-\emph{ブロック数の公式.} $(J_k(\lambda)-\lambda)^i=J_k(0)^i$ の核の次元は $\min\{i,k\}$ であり，$\lambda'\ne\lambda$ のブロックでは $(J_k(\lambda')-\lambda)^i$ は可逆．よって $\dim\ker(T-\lambda)^k=\sum_{i:\mu_i=\lambda}\min\{k,k_i\}$ で，差をとると主張を得る．右辺は $T$ だけで決まるので一意性が従う．
+
+\emph{ブロック数の公式．} $(J_k(\lambda)-\lambda)^i=J_k(0)^i$ の核の次元は $\min\{i,k\}$ であり，$\lambda'\ne\lambda$ のブロックでは $(J_k(\lambda')-\lambda)^i$ は可逆．よって $\dim\ker(T-\lambda)^k=\sum_{i:\mu_i=\lambda}\min\{k,k_i\}$ で，差をとると主張を得る．右辺は $T$ だけで決まるので一意性が従う．
 \end{proof}
+
+\begin{remark}[サイズごとのブロック数]
+定理~\ref{thm:02-jordan} の右辺 $c_k\defeq\dim\ker(T-\lambda)^k-\dim\ker(T-\lambda)^{k-1}$ はサイズが $k$ \textbf{以上}の Jordan ブロックの個数であるから，サイズが\textbf{ちょうど $k$} のブロックの個数は差 $c_k-c_{k+1}$ で求まる（節末の具体例では $c_1=2,\,c_2=1,\,c_3=0$ よりサイズ $1$ が $2-1=1$ 個，サイズ $2$ が $1-0=1$ 個となり $J_2(2)\oplus J_1(2)$ を得る）．
+\end{remark}
 
 \begin{corollary}[相似の判定]\label{cor:02-similar}
 $A,B\in M_n(\C)$ が相似 $\Leftrightarrow$ Jordan 標準形が（ブロックの並べ替えを除いて）一致する $\Leftrightarrow$ すべての $\lambda\in\C$, $k\ge1$ について $\rank(A-\lambda)^k=\rank(B-\lambda)^k$．
@@ -81,8 +89,9 @@ $A,B\in M_n(\C)$ が相似 $\Leftrightarrow$ Jordan 標準形が（ブロック�
 $T\in\End(V)$ は，対角化可能な $S$ と冪零な $N$ で $SN=NS$ を満たすものの和 $T=S+N$ にただ一通りに書ける．さらに $S,N$ は $T$ の多項式である．
 \end{corollary}
 \begin{proof}
-\emph{存在.} $S$ を各 $G(\lambda,T)$ 上で $\lambda$ 倍とし，$N=T-S$ とする．$G(\lambda,T)$ 上で $N=T-\lambda$ は冪零で $S$ と可換．$\chi_T=\prod_{j=1}^m q_j$（$q_j=(z-\lambda_j)^{d_j}$）とおく．$q_1,\dots,q_m$ は対ごとに互いに素なので，各 $j$ に対し $q_j$ と $Q_j\defeq\prod_{k\ne j}q_k$ も互いに素である（命題~\ref{prop:02-polynomial}(3)）．よって $a_jq_j+b_jQ_j=1$ となる $a_j,b_j\in\K[z]$ が存在し，$p\defeq\sum_{j=1}^m\lambda_jb_jQ_j$ とおくと，$p-\lambda_j=-\lambda_ja_jq_j+\sum_{k\ne j}\lambda_kb_kQ_k$ は $q_j$ で割り切れる（この意味で $p\equiv\lambda_j\pmod{q_j}$ と書く；\textbf{多項式環における中国剰余定理}\index{ちゅうごくじょうよていり@中国剰余定理}）．$G(\lambda_j,T)=\ker q_j(T)$ 上では $q_j(T)=0$ なので $p(T)=\lambda_j\,\id$ となり，$p(T)=S$．
-\emph{一意性.} $T=S'+N'$ も条件を満たすとする．$S',N'$ は $T$ と可換なので $S,N$（$T$ の多項式）とも可換．$S-S'=N'-N$ の左辺は可換な対角化可能作用素の差で対角化可能（定理~\ref{thm:02-commuting}(3)），右辺は可換な冪零作用素の差で冪零（二項展開）．対角化可能かつ冪零な作用素は $0$．
+\emph{存在．} $S$ を各 $G(\lambda,T)$ 上で $\lambda$ 倍とし，$N=T-S$ とする．$G(\lambda,T)$ 上で $N=T-\lambda$ は冪零で $S$ と可換．$\chi_T=\prod_{j=1}^m q_j$（$q_j=(z-\lambda_j)^{d_j}$）とおく．$q_1,\dots,q_m$ は対ごとに互いに素なので，各 $j$ に対し $q_j$ と $Q_j\defeq\prod_{k\ne j}q_k$ も互いに素である（命題~\ref{prop:02-polynomial}(3)）．よって $a_jq_j+b_jQ_j=1$ となる $a_j,b_j\in\K[z]$ が存在し，$p\defeq\sum_{j=1}^m\lambda_jb_jQ_j$ とおくと，$p-\lambda_j=-\lambda_ja_jq_j+\sum_{k\ne j}\lambda_kb_kQ_k$ は $q_j$ で割り切れる（この意味で $p\equiv\lambda_j\pmod{q_j}$ と書く；\textbf{多項式環における中国剰余定理}\index{ちゅうごくじょうよていり@中国剰余定理}）．$G(\lambda_j,T)=\ker q_j(T)$ 上では $q_j(T)=0$ なので $p(T)=\lambda_j\,\id$ となり，$p(T)=S$．
+
+\emph{一意性．} $T=S'+N'$ も条件を満たすとする．$S',N'$ は $T$ と可換なので $S,N$（$T$ の多項式）とも可換．$S-S'=N'-N$ の左辺は可換な対角化可能作用素の差で対角化可能（定理~\ref{thm:02-commuting}(3)），右辺は可換な冪零作用素の差で冪零（二項展開）．対角化可能かつ冪零な作用素は $0$．
 \end{proof}
 
 \begin{corollary}[最小多項式と転置行列との相似]\label{cor:02-jordan-minpoly-transpose}
@@ -116,7 +125,19 @@ C\defeq\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-$A$ を $\C^n$ 上の線形作用素とみなすとき，成分が実数ゆえ $\overline{Az}=A\bar z$ である．したがって $\mu=a+\ii b$（$b>0$）の Jordan 鎖 $w_1,\dots,w_k\in\C^n$（$(A-\mu I)w_1=0$, $(A-\mu I)w_j=w_{j-1}$）があれば複素共役 $\bar w_1,\dots,\bar w_k$ は $\bar\mu=a-\ii b$ の同じサイズ $k$ の Jordan 鎖をなし，定理~\ref{thm:02-jordan} のブロック数の一意性から $\mu$ と $\bar\mu$ には各サイズ $k$ のブロックが同数ずつ対応する（共役対の鎖を選んで対応づけられる）．また実固有値 $\lambda\in\R$ に対しては $(A-\lambda I)^j$ が実行列であるから，$\ker(A-\lambda I)^j$ の増大列から $\R^n$ 内に実数の Jordan 鎖の基底を選ぶことができる．次に $\mu=a+\ii b$（$b>0$）の一つの Jordan 鎖 $w_j=u_j+\ii v_j$（$u_j,v_j\in\R^n$）に対し，$Aw_1=(a+\ii b)(u_1+\ii v_1)$ の虚部・実部を比較すると $Av_1=a v_1+b u_1$，$Au_1=-b v_1+a u_1$ であり，$j\ge 2$ では $Aw_j=\mu w_j+w_{j-1}$ から $Av_j=v_{j-1}+a v_j+b u_j$，$Au_j=u_{j-1}-b v_j+a u_j$ を得る．したがって実ベクトル列 $(v_1,u_1,v_2,u_2,\dots,v_k,u_k)$ 上で $A$ はブロック $J_k^{\R}(a,b)$ を表す．最後に，実固有値の実 Jordan 鎖とすべての $b>0$ の鎖から得られる実ベクトル組全体（計 $n$ 個）は，$\spn_\C\{v_j,u_j\}=\spn_\C\{w_j,\bar w_j\}$ より $\C^n$ を $\C$ 上で張るので，$\R^n$ の基底をなす．
+\emph{共役固有値対と実固有値の鎖の対応．} $A$ を $\C^n$ 上の線形作用素とみなすと成分が実数ゆえ $\overline{Az}=A\bar z$ である．したがって $\mu=a+\ii b$（$b>0$）の Jordan 鎖 $w_1,\dots,w_k\in\C^n$（$(A-\mu I)w_1=0$, $(A-\mu I)w_j=w_{j-1}$）があれば複素共役 $\bar w_1,\dots,\bar w_k$ は $\bar\mu=a-\ii b$ の同じサイズ $k$ の Jordan 鎖をなし，定理~\ref{thm:02-jordan} のブロック数の一意性から $\mu$ と $\bar\mu$ には各サイズ $k$ のブロックが同数ずつ対応する（共役対の鎖を選んで対応づけられる）．また実固有値 $\lambda\in\R$ に対しては $(A-\lambda I)^j$ が実行列であるから，$\ker(A-\lambda I)^j$ の増大列から $\R^n$ 内に実数の Jordan 鎖の基底を選ぶことができる．
+
+\emph{実 $2k\times2k$ ブロックの構成．} $\mu=a+\ii b$（$b>0$）の一つの Jordan 鎖 $w_j=u_j+\ii v_j$（$u_j,v_j\in\R^n$）に対し，$Aw_1=(a+\ii b)(u_1+\ii v_1)$ の虚部・実部を比較すると
+\[
+Av_1=a v_1+b u_1,\qquad Au_1=-b v_1+a u_1
+\]
+であり，$j\ge 2$ では $Aw_j=\mu w_j+w_{j-1}$ から
+\[
+Av_j=v_{j-1}+a v_j+b u_j,\qquad Au_j=u_{j-1}-b v_j+a u_j
+\]
+を得る．したがって実ベクトル列 $(v_1,u_1,v_2,u_2,\dots,v_k,u_k)$ 上で $A$ はブロック $J_k^{\R}(a,b)$ を表す．
+
+\emph{$\R^n$ の基底であること．} 実固有値の実 Jordan 鎖とすべての $b>0$ の鎖から得られる実ベクトル組全体（計 $n$ 個）は，$\spn_\C\{v_j,u_j\}=\spn_\C\{w_j,\bar w_j\}$ より $\C^n$ を $\C$ 上で張るので，$\R^n$ の基底をなす．
 \end{proof}
 
 \begin{example}

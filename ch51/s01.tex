@@ -9,42 +9,7 @@
 である（和は $\Lambda$ 内の最近接対；境界条件は外場 $h_x$ に含めて表せる）．$q$ 状態 \textbf{Potts 模型}（$q\ge2$ は整数，$\beta\ge0$）は $\{1,\dots,q\}^\Lambda$ 上の $\frac1Z\exp(\beta\sum_{\{x,y\}}\delta_{\sigma_x\sigma_y})$ である（$q=2$ は，$\{1,2\}$ をスピン $\{-1,1\}$ に対応させると $\delta_{\sigma_x\sigma_y}=\frac12(1+\sigma_x\sigma_y)$ なので，$\beta$ を $\beta/2$ に替えた $J_{xy}=1$，$h_x=0$ の Ising 模型と一致する）．
 \end{definition}
 
-\begin{definition}[FKG 格子条件]\label{def:51-fkg-condition}
-\index{FKGこうしじょうけん@FKG 格子条件}\index{ぞうか@増加}%
-$\{-1,1\}^\Lambda$ に成分ごとの順序を入れ，$\sigma\vee\tau\defeq\max$, $\sigma\wedge\tau\defeq\min$（成分ごと）とする．正値の確率測度 $\mu$ が
-\[
-\mu(\sigma\vee\tau)\mu(\sigma\wedge\tau)\ge\mu(\sigma)\mu(\tau)
-\]
-を満たすとき \textbf{FKG 格子条件}を満たすという．関数 $f$ が\textbf{増加}であるとは，$\sigma\le\tau$ ならば $f(\sigma)\le f(\tau)$ となることをいう．
-\end{definition}
-
-\begin{theorem}[FKG 不等式]\label{thm:51-fkg}
-FKG 格子条件を満たす $\mu$ と増加関数 $f,g$ について $\mu(fg)\ge\mu(f)\mu(g)$．
-\end{theorem}
-\begin{proof}
-$|\Lambda|=n$ についての帰納法．
-\emph{$n=1$.} $\{-1,1\}$ 上の任意の確率測度と増加関数 $f,g$ について $\sum_{s,t}\mu(s)\mu(t)(f(s)-f(t))(g(s)-g(t))\ge0$（$f(s)-f(t)$ と $g(s)-g(t)$ は同符号）で，展開すると $2(\mu(fg)-\mu(f)\mu(g))\ge0$．
-\emph{帰納段階.} $\Lambda=\Lambda'\cup\{z\}$ とし，$\sigma=(\sigma',s)$ と書く．(i) 条件付き分布 $\mu(\cdot\mid\sigma')$（$s$ の分布）について，$n=1$ の場合から $\mu(fg\mid\sigma')\ge\mu(f\mid\sigma')\mu(g\mid\sigma')$．(ii) $F(\sigma')\defeq\mu(f\mid\sigma')$ は増加関数である：$\sigma'\le\tau'$ とすると，格子条件を $(\sigma',+),(\tau',-)$ に適用して $\mu(\tau',+)\mu(\sigma',-)\ge\mu(\sigma',+)\mu(\tau',-)$，すなわち $\mu(+\mid\tau')\ge\mu(+\mid\sigma')$（$s$ の条件付き分布が確率的に大きい）．$f$ は増加なので $F(\tau')=\mu(+\mid\tau')f(\tau',+)+\mu(-\mid\tau')f(\tau',-)\ge\mu(+\mid\sigma')f(\tau',+)+\mu(-\mid\sigma')f(\tau',-)\ge F(\sigma')$．(iii) 周辺分布 $\mu'(\sigma')\defeq\sum_s\mu(\sigma',s)$ は FKG 格子条件を満たす：$\sigma',\tau'$ を固定し，$a_s\defeq\mu(\sigma'\vee\tau',s)$, $b_s\defeq\mu(\sigma'\wedge\tau',s)$, $c_s\defeq\mu(\sigma',s)$, $d_s\defeq\mu(\tau',s)$ とおくと，格子条件から $a_{s\vee t}b_{s\wedge t}\ge c_sd_t$（すべての $s,t$）．示すべきは $(a_++a_-)(b_++b_-)\ge(c_++c_-)(d_++d_-)$ である．$a_+b_+\ge c_+d_+$, $a_-b_-\ge c_-d_-$ なので，$u\defeq a_+b_-$, $v\defeq a_-b_+$, $X\defeq c_+d_-$, $Y\defeq c_-d_+$ について $u+v\ge X+Y$ を示せばよい．$u\ge\max(X,Y)$ かつ $uv=(a_+b_+)(a_-b_-)\ge(c_+d_+)(c_-d_-)=XY$ である．$u>0$ ならば $u+v\ge u+\frac{XY}u$ で，$u\mapsto u+\frac{XY}u$ は $u\ge\sqrt{XY}$ で増加し $u=\max(X,Y)$ で $X+Y$ に等しいので $u+v\ge X+Y$．$u=0$ ならば $X=Y=0$．以上から，帰納法の仮定を $\mu'$ と増加関数 $F,G$ に適用して $\mu(fg)=\mu'(\mu(fg\mid\cdot))\ge\mu'(FG)\ge\mu'(F)\mu'(G)=\mu(f)\mu(g)$．
-\end{proof}
-
-\begin{proposition}[Ising 模型の格子条件]\label{prop:51-ising-fkg}
-強磁性 Ising 模型（$\beta\ge0$，$J_{xy}\ge0$，$h_x$ は任意）は FKG 格子条件を満たす．
-\end{proposition}
-\begin{proof}
-$\log\mu(\sigma\vee\tau)+\log\mu(\sigma\wedge\tau)-\log\mu(\sigma)-\log\mu(\tau)$ を計算する．外場の項は $(\sigma\vee\tau)_x+(\sigma\wedge\tau)_x=\sigma_x+\tau_x$ から打ち消し合う．各対 $\{x,y\}$ について，$\sigma,\tau$ の大小が $x$ と $y$ で同じならば寄与は $0$．異なる場合，$a\defeq\max(\sigma_x,\tau_x)$, $b\defeq\min$, $c\defeq\max(\sigma_y,\tau_y)$, $e\defeq\min$ とすると，例えば $\sigma_x=a$, $\sigma_y=e$, $\tau_x=b$, $\tau_y=c$ のとき寄与は $\beta J_{xy}(ac+be-ae-bc)=\beta J_{xy}(a-b)(c-e)\ge0$．
-\end{proof}
-
-\begin{theorem}[Griffiths 不等式（GKS）]\label{thm:51-griffiths}
-$\{-1,1\}^\Lambda$ 上の $\mu(\sigma)\propto\exp\bigl(\sum_BJ_B\sigma_B\bigr)$（$\sigma_B\defeq\prod_{x\in B}\sigma_x$，すべての $J_B\ge0$）について，すべての $A,B\subset\Lambda$ で
-\[
-\text{(GKS I)}\quad\langle\sigma_A\rangle\ge0,\qquad\text{(GKS II)}\quad\langle\sigma_A\sigma_B\rangle\ge\langle\sigma_A\rangle\langle\sigma_B\rangle .
-\]
-したがって $\langle\sigma_A\rangle$ は各 $J_B$ について単調増加である：$\frac{\partial}{\partial J_B}\langle\sigma_A\rangle=\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle\ge0$．
-\end{theorem}
-\begin{proof}
-(I) $e^{J_B\sigma_B}=\sum_n\frac{J_B^n}{n!}\sigma_B^n$ と展開すると，$Z\langle\sigma_A\rangle$ は非負係数の $\sum_\sigma\prod_x\sigma_x^{m_x}$ の和で，各項は $2^{|\Lambda|}$（すべての $m_x$ が偶数）か $0$．
-(II) 独立な複製 $\sigma,\sigma'$ を考えると $\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle=\frac12\langle(\sigma_A-\sigma'_A)(\sigma_B-\sigma'_B)\rangle_{\mu\otimes\mu}$．$\sigma'_x=\sigma_xt_x$（$t_x\in\{\pm1\}$）と変数変換すると，重みは $\exp\bigl(\sum_CJ_C\sigma_C(1+t_C)\bigr)$，被積分関数は $\sigma_A\sigma_B(1-t_A)(1-t_B)$．各 $t$ を固定して $\sigma$ について和をとると，(I) と同じ展開（係数 $J_C(1+t_C)\ge0$）により非負で，$(1-t_A)(1-t_B)\ge0$．$t$ について和をとって非負．最後の主張は $\partial_{J_B}\log Z=\langle\sigma_B\rangle$ から．
-\end{proof}
+本章の見取り図を示しておく．本節ではまず 1 次元 Ising 模型を転送行列法で厳密に解き，正温度で相転移が起きない理由と平均場 Curie--Weiss 模型（\S\ref{sec:51-7} で大偏差原理から厳密化）の基本像を掴んだうえで，高次元への還元に用いる強磁性相関不等式（FKG・Griffiths）を準備する．続く \S\ref{sec:51-2} で Peierls の輪郭論により $d\ge 2$ の相転移を証明し，\S\ref{sec:51-3}--\S\ref{sec:51-6} でランダムクラスター表現・2 次元厳密臨界温度・臨界現象へ進み，最後に \S\ref{sec:51-7}--\S\ref{sec:51-8} で平均場 Landau 理論・繰り込み群および連続対称性の破れ（Mermin--Wagner 定理・BKT 転移）を対照する．
 
 \subsection{転送行列法と 1 次元 Ising 模型の厳密解}
 
@@ -84,8 +49,12 @@ T_{s,s'}\defeq\exp\Bigl(\beta J s s'+\frac{\beta h}{2}(s+s')\Bigr),\qquad\text{�
 $1$ 次元格子 $\Z$ 上の有限状態スピン $\{1,\dots,q\}$（各サイト）をもつ任意の有限到達距離（range $R<\infty$）並進不変模型の周期分配関数は，隣接する $R$ サイトブロックの状態を添字とする $q^R\times q^R$ 正値転送行列 $T>0$ のトレース $Z_N=\Tr(T^{N/R})$ で与えられる．正値行列に対する \textbf{Perron--Frobenius の定理}\index{Perron--Frobeniusのていり@Perron--Frobenius の定理}（\RLabel{引用}\cite{T06}）により最大固有値 $\lambda_+$ は単純（非縮退）かつ結合定数・温度に実解析的に依存し，かつ連結 $2$ 点相関は比率 $\le(\lambda_2/\lambda_+)^{r/R}$ で指数減衰するため，有限温度 $T>0$ で相転移は起こらない（次節 \S\ref{sec:51-2} で示す $d\ge 2$ の強磁性相転移との決定的な対比）．
 \end{corollary}
 
+\begin{remark}[なぜ 1 次元では相転移せず，2 次元以上で相転移するのか]
+1 次元鎖で有限温度の相転移が起きない物理的理由は，秩序を壊す\textbf{磁壁}（スピンが $+$ から $-$ へ反転する境界）のエネルギーとエントロピーの競合にある．長さ $N$ の 1 次元鎖に 1 個の磁壁を作るとエネルギーは $2J$ だけ増えるが，磁壁を置く位置は $N$ 通りあるため自由エネルギー変化は $\Delta F = 2J - k_{\mathrm B}T\log N$ となり，任意の正温度 $T>0$ で $N\to\infty$ とすると $\Delta F\to -\infty$ となって熱揺らぎが常に長距離秩序を破壊する．これに対し $d=2$ 次元では，長さ $\ell$ の閉じた磁壁（輪郭）のエネルギー損失 $2J\ell$ と配置エントロピー $\lesssim k_{\mathrm B}T\ell\log 3$ がともに $\ell$ に比例して競合するため，低温ではエネルギーが勝って相転移が生じる（次節 \S\ref{sec:51-2} の Peierls の議論）．
+\end{remark}
+
 \begin{remark}[量子・古典対応：$d$ 次元量子スピン系と $(d+1)$ 次元古典転送行列]
-正値対称転送行列 $T$ は $T=\ee^{-a H_{\mathrm{eff}}}$ の形に書け，$1$ 次元（一般に $d$ 次元）空間方向への転送ステップ数を虚時間 $\beta=N a$ とみなすことで，$d$ 次元量子系の虚時間発展 $\ee^{-\beta H}$（後の \chref{ch:52} \S\ref{sec:52-9}・\chref{ch:58} \S\ref{sec:58-7}）が $(d+1)$ 次元古典格子模型の転送行列の連続時間極限（$a\to 0$）と対応する．たとえば $2$ 次元古典 Ising 模型の転送行列の異方極限から $1$ 次元量子横磁場 Ising 鎖（\chref{ch:52} 定理~\ref{thm:52-tfim}）が得られ，この量子・古典対応は第 6 部の格子ゲージ理論の基盤でもある．
+正値対称転送行列 $T$ は $T=\ee^{-a H_{\mathrm{eff}}}$ の形に書け，$1$ 次元（一般に $d$ 次元）空間方向への転送ステップ数を虚時間 $\beta=N a$ とみなすことで，$d$ 次元量子系の虚時間発展 $\ee^{-\beta H}$（後の \chref{ch:52} \S\ref{sec:52-9}・\chref{ch:58} \S\ref{sec:58-7}）が $(d+1)$ 次元古典格子模型の転送行列の連続時間極限（$a\to 0$）と対応する．たとえば $2$ 次元古典 Ising 模型の転送行列の異方極限から $1$ 次元量子横磁場 Ising 鎖（\chref{ch:52} 定理~\ref{thm:52-tfim}）が得られ，この量子・古典対応は第 7 部の格子ゲージ理論の基盤でもある．
 \end{remark}
 
 \begin{example}[1 次元 Ising 模型の転送行列と相転移非存在の具体計算]\label{ex:51-1d-ising-explicit}
@@ -101,13 +70,13 @@ $d\to\infty$ の極限あるいは全スピン対が等しく相互作用する�
 \[
 Z_N(\beta,h)=\sqrt{\frac{\beta N}{2\pi}}\int_\R \exp\bigl(-N\phi_{\beta,h}(x)\bigr)\,\dd x,\qquad\phi_{\beta,h}(x)\defeq\frac{\beta}{2}x^2-\log\cosh\bigl(\beta(x+h)\bigr)
 \]
-と $1$ 次元積分に帰着される（例えば $N=2$ では直接 $Z_2(\beta,h)=\frac12\ee^\beta\cosh(2\beta h)+\frac12\ee^{-\beta}$ であり有限 $N$ では常に解析的である）．$N\to\infty$ の鞍点条件 $\phi_{\beta,h}'(x)=0$ は自己無撞着方程式 $x=\tanh\bigl(\beta(x+h)\bigr)$ を与える（これは後の定理~\ref{thm:51-curie-weiss} で厳密化する平均磁化の変分方程式 $m=\tanh(\beta(m+h))$ に一致する）．$\tanh u=u-\frac{u^3}{3}+O(u^5)$ を用いて臨界点 $\beta_c=1$ 近傍の臨界指数（定義~\ref{def:51-exponents} の記法に従い自発磁化の指数を $\hat\beta$ と記す）を求めると：
+と $1$ 次元積分に帰着される（例えば $N=2$ では直接 $Z_2(\beta,h)=\frac12\ee^\beta\cosh(2\beta h)+\frac12$ であり有限 $N$ では常に解析的である）．$N\to\infty$ の鞍点条件 $\phi_{\beta,h}'(x)=0$ は自己無撞着方程式 $x=\tanh\bigl(\beta(x+h)\bigr)$ を与える（これは後の定理~\ref{thm:51-curie-weiss} で厳密化する平均磁化の変分方程式 $m=\tanh(\beta(m+h))$ に一致する）．$\tanh u=u-\frac{u^3}{3}+O(u^5)$ を用いて臨界点 $\beta_c=1$ 近傍の臨界指数（定義~\ref{def:51-exponents} の記法に従い自発磁化の指数を $\hat\beta$ と記す）を求めると：
 \begin{enumerate}
 \item $h=0$ かつ $\beta>\beta_c=1$（$0<\beta-1\ll 1$）のとき，正の解 $m^*(\beta)>0$ について $m^*=\beta m^*-\frac13\beta^3(m^*)^3+O((m^*)^5)$ より $(\beta-1)=\frac13\beta^3(m^*)^2+O((m^*)^4)$ となるため，
 \[
 m^*(\beta)=\sqrt{3}(\beta-1)^{1/2}\bigl(1+o(1)\bigr)\quad(\beta\downarrow 1),\qquad\text{すなわち}\quad\hat\beta=\frac12
 \]
-を得る（例えば $\beta=1.1$ では漸近式が $\sqrt{0.3}\approx 0.548$，厳密解 $m^*=\tanh(1.1\,m^*)$ は $m^*\approx 0.510$ である）．
+を得る（例えば $\beta=1.1$ では漸近式が $\sqrt{0.3}\approx 0.548$，厳密解 $m^*=\tanh(1.1\,m^*)$ は $m^*\approx 0.503$ である）．
 \item $\beta<\beta_c=1$ で $|h|\ll 1$ のとき，$m(\beta,h)=\beta(m(\beta,h)+h)+O(|h|^3)$ から $(1-\beta)m(\beta,h)=\beta h+O(|h|^3)$ が従い，ゼロ外場磁化率は
 \[
 \chi_{\mathrm{CW}}(\beta)\defeq\left.\frac{\partial m(\beta,h)}{\partial h}\right|_{h=0}=\frac{\beta}{1-\beta}\sim(1-\beta)^{-1}\quad(\beta\uparrow 1),\qquad\text{すなわち}\quad\gamma=1
@@ -115,3 +84,44 @@ m^*(\beta)=\sqrt{3}(\beta-1)^{1/2}\bigl(1+o(1)\bigr)\quad(\beta\downarrow 1),\qq
 となる（例えば $\beta=0.9$ で $\chi_{\mathrm{CW}}=9$，$\beta=0.99$ で $\chi_{\mathrm{CW}}=99$ となり，高温相から臨界点へ向かって $(1-\beta)^{-1}$ で発散する）．
 \end{enumerate}
 \end{example}
+
+\subsection{強磁性相関不等式（FKG 不等式と Griffiths 不等式）}
+
+以下の 2 つの相関不等式は，強磁性スピン系における期待値の単調性・境界条件の比較・$d\ge 3$ 次元への相転移の還元（\S\ref{sec:51-2}）を支える基本道具である．
+
+\begin{definition}[FKG 格子条件]\label{def:51-fkg-condition}
+\index{FKGこうしじょうけん@FKG 格子条件}\index{ぞうか@増加}%
+$\{-1,1\}^\Lambda$ に成分ごとの順序を入れ，$\sigma\vee\tau\defeq\max$, $\sigma\wedge\tau\defeq\min$（成分ごと）とする．正値の確率測度 $\mu$ が
+\[
+\mu(\sigma\vee\tau)\mu(\sigma\wedge\tau)\ge\mu(\sigma)\mu(\tau)
+\]
+を満たすとき \textbf{FKG 格子条件}を満たすという．関数 $f$ が\textbf{増加}であるとは，$\sigma\le\tau$ ならば $f(\sigma)\le f(\tau)$ となることをいう．
+\end{definition}
+
+\begin{theorem}[FKG 不等式]\label{thm:51-fkg}
+FKG 格子条件を満たす $\mu$ と増加関数 $f,g$ について $\mu(fg)\ge\mu(f)\mu(g)$．
+\end{theorem}
+\begin{proof}
+$|\Lambda|=n$ についての帰納法．
+\emph{$n=1$.} $\{-1,1\}$ 上の任意の確率測度と増加関数 $f,g$ について $\sum_{s,t}\mu(s)\mu(t)(f(s)-f(t))(g(s)-g(t))\ge0$（$f(s)-f(t)$ と $g(s)-g(t)$ は同符号）で，展開すると $2(\mu(fg)-\mu(f)\mu(g))\ge0$．
+\emph{帰納段階.} $\Lambda=\Lambda'\cup\{z\}$ とし，$\sigma=(\sigma',s)$ と書く．(i) 条件付き分布 $\mu(\cdot\mid\sigma')$（$s$ の分布）について，$n=1$ の場合から $\mu(fg\mid\sigma')\ge\mu(f\mid\sigma')\mu(g\mid\sigma')$．(ii) $F(\sigma')\defeq\mu(f\mid\sigma')$ は増加関数である：$\sigma'\le\tau'$ とすると，格子条件を $(\sigma',+),(\tau',-)$ に適用して $\mu(\tau',+)\mu(\sigma',-)\ge\mu(\sigma',+)\mu(\tau',-)$，すなわち $\mu(+\mid\tau')\ge\mu(+\mid\sigma')$（$s$ の条件付き分布が確率的に大きい）．$f$ は増加なので $F(\tau')=\mu(+\mid\tau')f(\tau',+)+\mu(-\mid\tau')f(\tau',-)\ge\mu(+\mid\sigma')f(\tau',+)+\mu(-\mid\sigma')f(\tau',-)\ge F(\sigma')$．(iii) 周辺分布 $\mu'(\sigma')\defeq\sum_s\mu(\sigma',s)$ は FKG 格子条件を満たす：$\sigma',\tau'$ を固定し，$a_s\defeq\mu(\sigma'\vee\tau',s)$, $b_s\defeq\mu(\sigma'\wedge\tau',s)$, $c_s\defeq\mu(\sigma',s)$, $d_s\defeq\mu(\tau',s)$ とおくと，格子条件から $a_{s\vee t}b_{s\wedge t}\ge c_sd_t$（すべての $s,t$）．示すべきは $(a_++a_-)(b_++b_-)\ge(c_++c_-)(d_++d_-)$ である．$a_+b_+\ge c_+d_+$, $a_-b_-\ge c_-d_-$ なので，$u\defeq a_+b_-$, $v\defeq a_-b_+$, $X\defeq c_+d_-$, $Y\defeq c_-d_+$ について $u+v\ge X+Y$ を示せばよい．$u\ge\max(X,Y)$ かつ $uv=(a_+b_+)(a_-b_-)\ge(c_+d_+)(c_-d_-)=XY$ である．$u>0$ ならば $u+v\ge u+\frac{XY}u$ で，$u\mapsto u+\frac{XY}u$ は $u\ge\sqrt{XY}$ で増加し $u=\max(X,Y)$ で $X+Y$ に等しいので $u+v\ge X+Y$．$u=0$ ならば $X=Y=0$．以上から，帰納法の仮定を $\mu'$ と増加関数 $F,G$ に適用して $\mu(fg)=\mu'(\mu(fg\mid\cdot))\ge\mu'(FG)\ge\mu'(F)\mu'(G)=\mu(f)\mu(g)$．
+\end{proof}
+
+\begin{proposition}[Ising 模型の格子条件]\label{prop:51-ising-fkg}
+強磁性 Ising 模型（$\beta\ge0$，$J_{xy}\ge0$，$h_x$ は任意）は FKG 格子条件を満たす．
+\end{proposition}
+\begin{proof}
+$\log\mu(\sigma\vee\tau)+\log\mu(\sigma\wedge\tau)-\log\mu(\sigma)-\log\mu(\tau)$ を計算する．外場の項は $(\sigma\vee\tau)_x+(\sigma\wedge\tau)_x=\sigma_x+\tau_x$ から打ち消し合う．各対 $\{x,y\}$ について，$\sigma,\tau$ の大小が $x$ と $y$ で同じならば寄与は $0$．異なる場合，$a\defeq\max(\sigma_x,\tau_x)$, $b\defeq\min$, $c\defeq\max(\sigma_y,\tau_y)$, $e\defeq\min$ とすると，例えば $\sigma_x=a$, $\sigma_y=e$, $\tau_x=b$, $\tau_y=c$ のとき寄与は $\beta J_{xy}(ac+be-ae-bc)=\beta J_{xy}(a-b)(c-e)\ge0$．
+\end{proof}
+
+\begin{theorem}[Griffiths 不等式（GKS）]\label{thm:51-griffiths}
+$\{-1,1\}^\Lambda$ 上の $\mu(\sigma)\propto\exp\bigl(\sum_BJ_B\sigma_B\bigr)$（$\sigma_B\defeq\prod_{x\in B}\sigma_x$，すべての $J_B\ge0$）について，すべての $A,B\subset\Lambda$ で
+\[
+\text{(GKS I)}\quad\langle\sigma_A\rangle\ge0,\qquad\text{(GKS II)}\quad\langle\sigma_A\sigma_B\rangle\ge\langle\sigma_A\rangle\langle\sigma_B\rangle .
+\]
+したがって $\langle\sigma_A\rangle$ は各 $J_B$ について単調増加である：$\frac{\partial}{\partial J_B}\langle\sigma_A\rangle=\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle\ge0$．
+\end{theorem}
+\begin{proof}
+(I) $e^{J_B\sigma_B}=\sum_n\frac{J_B^n}{n!}\sigma_B^n$ と展開すると，$Z\langle\sigma_A\rangle$ は非負係数の $\sum_\sigma\prod_x\sigma_x^{m_x}$ の和で，各項は $2^{|\Lambda|}$（すべての $m_x$ が偶数）か $0$．
+(II) 独立な複製 $\sigma,\sigma'$ を考えると $\langle\sigma_A\sigma_B\rangle-\langle\sigma_A\rangle\langle\sigma_B\rangle=\frac12\langle(\sigma_A-\sigma'_A)(\sigma_B-\sigma'_B)\rangle_{\mu\otimes\mu}$．$\sigma'_x=\sigma_xt_x$（$t_x\in\{\pm1\}$）と変数変換すると，重みは $\exp\bigl(\sum_CJ_C\sigma_C(1+t_C)\bigr)$，被積分関数は $\sigma_A\sigma_B(1-t_A)(1-t_B)$．各 $t$ を固定して $\sigma$ について和をとると，(I) と同じ展開（係数 $J_C(1+t_C)\ge0$）により非負で，$(1-t_A)(1-t_B)\ge0$．$t$ について和をとって非負．最後の主張は $\partial_{J_B}\log Z=\langle\sigma_B\rangle$ から．
+\end{proof}

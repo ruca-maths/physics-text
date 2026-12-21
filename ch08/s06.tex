@@ -1,22 +1,45 @@
 \section{\texorpdfstring{$L^p$}{Lp} 空間}\label{sec:08-6}
 
-\begin{definition}
+本節では可測関数の $p$ 乗可積分空間 $L^p(X,\mu)$ を定義し，Hölder・Minkowski の不等式，および $L^p$ 空間の完備性（Riesz--Fischer の定理）と包含・補間関係を確立する．
+
+\begin{definition}[$L^p$ 空間と共役指数]
 \index{きょうやくしすう@共役指数}%
-$1\le p<\infty$ について $\norm f_p=\bigl(\int|f|^p\dd\mu\bigr)^{1/p}$，$\norm f_\infty=\esssup|f|=\inf\{c\in[0,\infty]\mid|f|\le c\text{ a.e.}\}$．$\norm f_p<\infty$ となる実数値または複素数値（文脈により $\K=\R$ または $\C$）の可測関数を a.e. で等しいものを同一視した同値類の空間を $L^p(X,\mu)$ と書く．$1/p+1/q=1$ となる $q$ を $p$ の\textbf{共役指数}という（$p=1$ なら $q=\infty$）．
+実数値または複素数値（文脈により $\K=\R$ または $\C$）の可測関数 $f$ に対し，$1\le p\le\infty$ に応じて
+\[
+\norm f_p\defeq\Bigl(\int_X |f|^p\,\dd\mu\Bigr)^{1/p}\quad(1\le p<\infty), \qquad
+\norm f_\infty\defeq\esssup|f|\defeq\inf\{c\in[0,\infty]\st |f|\le c\text{ a.e.}\}
+\]
+と定める．$\norm f_p<\infty$ を満たす可測関数のうち，a.e. で等しいものを同一視した同値類の全体を $L^p(X,\mu)$ と書く．$1/p+1/q=1$ を満たす $q\in[1,\infty]$ を $p$ の\textbf{共役指数}という（$p=1$ なら $q=\infty$，$p=\infty$ なら $q=1$）．
 \end{definition}
 
-\begin{theorem}[Hölder・Minkowski]\label{thm:08-holder}$\norm{fg}_1\le\norm f_p\norm g_q$，$\norm{f+g}_p\le\norm f_p+\norm g_p$．したがって $L^p$ はノルム空間である（$\norm f_p=0\Leftrightarrow f=0$ a.e.，$\norm{af}_p=|a|\norm f_p$，$a\in\K$ かつ三角不等式；実空間でのノルムの定義は \chref{ch:03} 定義~\ref{def:03-norm}，複素空間を含む一般のノルム空間は次章 \chref{ch:09} 定義~\ref{def:09-normed} で定義する）．
+\begin{remark}[同値類と $\esssup$ について]
+$\norm f_p=0\Leftrightarrow f=0\text{ a.e.}$（系~\ref{cor:08-linearity}(4)）であるため，ノルムの正定値性（$\norm f_p=0\Rightarrow f=0$）を成り立たせるには a.e. で一致する関数を同一視する必要がある（したがって $L^p$ の元には一点 $x_0$ での値自体は定まらない）．また $\R$ 上の $f=\1_{\{0\}}$ は $\sup|f|=1$ だが $\esssup|f|=0$ であり，$\esssup$ は「零集合上の飛び値を無視した上限」である．
+\end{remark}
+
+\begin{theorem}[Hölder・Minkowski]\label{thm:08-holder}
+$1\le p\le\infty$ とし，$q$ をその共役指数とする．可測関数 $f,g$ について
+\[
+\norm{fg}_1\le\norm f_p\norm g_q,\qquad \norm{f+g}_p\le\norm f_p+\norm g_p.
+\]
+したがって $L^p$ はノルム空間である（$\norm f_p=0\Leftrightarrow f=0$ a.e.，$\norm{af}_p=|a|\norm f_p$，$a\in\K$ かつ三角不等式；実空間でのノルムの定義は \chref{ch:03} 定義~\ref{def:03-norm}，複素空間を含む一般のノルム空間は次章 \chref{ch:09} 定義~\ref{def:09-normed} で定義する）．
 \end{theorem}
 \begin{proof}
 \emph{Hölder.} $p=1$（$q=\infty$）のときは $|fg|\le\norm g_\infty|f|$ a.e. を積分すればよく，$p=\infty$ も同様．$1<p<\infty$ とする．Young の不等式 $ab\le a^p/p+b^q/q$（$a,b\ge0$）は，$a=0$ または $b=0$ なら明らかで，$a,b>0$ なら $\log$ の凹性（$\log''<0$，\chref{ch:01}）から $\log(\frac{a^p}p+\frac{b^q}q)\ge\frac1p\log a^p+\frac1q\log b^q=\log(ab)$．$\norm f_p=0$ なら $f=0$ a.e. で $fg=0$ a.e. なので不等式は自明であり，$\norm g_q=0$ も同様．どちらも正でどちらかが $\infty$ なら右辺は $\infty$ で自明．残る場合は $f/\norm f_p$, $g/\norm g_q$ に Young の不等式を適用して積分すれば $\norm{fg}_1\le\norm f_p\norm g_q$．
+
 \emph{Minkowski.} 右辺が $\infty$ なら自明なので $f,g\in L^p$ とする．$p=1$ は $|f+g|\le|f|+|g|$ を積分し，$p=\infty$ は $|f+g|\le\norm f_\infty+\norm g_\infty$ a.e. から．$1<p<\infty$ のとき，$|f+g|^p\le2^p(|f|^p+|g|^p)$ から $\norm{f+g}_p<\infty$ で，$\norm{f+g}_p=0$ なら自明．そうでなければ $|f+g|^p\le|f||f+g|^{p-1}+|g||f+g|^{p-1}$ に Hölder を適用し，$\norm{|f+g|^{p-1}}_q=\norm{f+g}_p^{p-1}$（$(p-1)q=p$）で割る．
 \end{proof}
 
 \begin{theorem}[Riesz--Fischer：$L^p$ の完備性]\label{thm:08-lp-complete}$1\le p\le\infty$ について $L^p$ は完備なノルム空間，すなわち Banach 空間（次章 \chref{ch:09} 定義~\ref{def:09-normed}）である．$L^p$ で収束する列は a.e. 収束する部分列をもつ．
 \end{theorem}
 \begin{proof}
-$p<\infty$ とする．ノルム空間が距離 $d(f,g)=\norm{f-g}_p$ について完備であることは，$\sum\norm{f_k}<\infty$ ならば $\sum f_k$ が収束することと同値である（Cauchy 列から $\norm{f_{n_{k+1}}-f_{n_k}}<2^{-k}$ の部分列をとる）．$G=\sum|f_k|$ は Minkowski と単調収束定理により $\norm G_p\le\sum\norm{f_k}_p<\infty$ なので a.e. 有限．よって $\sum f_k$ は a.e. 絶対収束し，和 $F$ について $|F-\sum_{k\le n}f_k|^p\le(2G)^p$ なので優収束定理で $\norm{F-\sum_{k\le n}f_k}_p\to0$．$p=\infty$ は，零集合の可算和を除いて一様収束の議論．後半は上の構成の部分列．
+\emph{$p<\infty$ の場合.} Cauchy 列 $(g_n)$ から $\norm{g_{n_{k+1}}-g_{n_k}}_p<2^{-k}$ なる部分列を選び $f_k\defeq g_{n_{k+1}}-g_{n_k}$ とおけば，$g_{n_m}=g_{n_1}+\sum_{k=1}^{m-1}f_k$ であり，部分列 $(g_{n_m})$ が $g\in L^p$ に収束すれば $\norm{g_n-g}_p\le\norm{g_n-g_{n_m}}_p+\norm{g_{n_m}-g}_p$ より元の Cauchy 列 $(g_n)$ 自身も同じ $g$ に収束する．したがって $\sum_{k=1}^\infty\norm{f_k}_p<\infty$ を満たす列 $(f_k)$ に対して級数 $\sum f_k$ が $L^p$ で収束することを示せばよい．$G\defeq\sum_{k=1}^\infty|f_k|$ は Minkowski の不等式と単調収束定理により $\norm G_p\le\sum_{k=1}^\infty\norm{f_k}_p<\infty$ なので a.e. 有限である．よって $\sum f_k$ は a.e. 絶対収束し，その和 $F$ について $|F-\sum_{k\le n}f_k|^p\le(2G)^p$ が成り立つので，優収束定理により $\norm{F-\sum_{k\le n}f_k}_p\to0$ である．
+
+\emph{$p=\infty$ の場合.} Cauchy 列 $(g_n)$ に対し，各 $m,n$ についての零集合 $A_m\defeq\{|g_m|>\norm{g_m}_\infty\}$ および $B_{m,n}\defeq\{|g_m-g_n|>\norm{g_m-g_n}_\infty\}$ の可算和 $N\defeq\bigl(\bigcup_m A_m\bigr)\cup\bigl(\bigcup_{m,n}B_{m,n}\bigr)$ は零集合である．$X\setminus N$ 上で $(g_n)$ は通常の意味で一様 Cauchy 列となるため一様極限 $g$（$N$ 上では $0$ とおく）へ $L^\infty$ 収束する．
+
+\emph{後半.} $L^p$ 収束する列に対して上の構成で選んだ部分列（$p=\infty$ では $X\setminus N$ 上の一様収束列そのもの）が a.e. 収束する．
 \end{proof}
+
+なお，$L^p$ 収束する列全体は必ずしも a.e. 収束しない（例~\ref{ex:08-typewriter} のタイプライター列）ため，定理~\ref{thm:08-lp-complete} の後半で「部分列をとる」ことが本質的である．
 
 \begin{proposition}[$L^p$ の包含と補間]\label{prop:08-lp-inclusion}
 (1) $\mu(X)<\infty$, $1\le p<q\le\infty$ ならば $\norm f_p\le\mu(X)^{1/p-1/q}\norm f_q$，したがって $L^q\subset L^p$．
@@ -25,6 +48,10 @@ $p<\infty$ とする．ノルム空間が距離 $d(f,g)=\norm{f-g}_p$ につい�
 \begin{proof}
 (1) $q<\infty$ なら $|f|^p\cdot1$ に指数 $q/p$ とその共役の Hölder．$q=\infty$ なら $|f|^p\le\norm f_\infty^p$ a.e. を積分して $\norm f_p^p\le\mu(X)\norm f_\infty^p$．(2) $q<\infty$ なら $|f|^r=|f|^{\theta r}|f|^{(1-\theta)r}$ に指数 $\frac p{\theta r}$, $\frac q{(1-\theta)r}$ の Hölder（共役であることは仮定の式から）．$q=\infty$ なら $\theta=p/r$ で，$|f|^r\le|f|^p\norm f_\infty^{r-p}$ a.e. を積分して $\norm f_r^r\le\norm f_p^p\norm f_\infty^{r-p}$，すなわち $\norm f_r\le\norm f_p^\theta\norm f_\infty^{1-\theta}$．
 \end{proof}
+
+\begin{example}[無限測度空間では $L^p$ に包含関係はない]
+$(0,\infty)$ 上の Lebesgue 測度に対し，$f(x)=x^{-1/2}\1_{(0,1)}(x)$ は $\int_0^1 x^{-1/2}\,\dd x=2<\infty$ かつ $\int_0^1 x^{-1}\,\dd x=\infty$ ゆえ $f\in L^1\setminus L^2$ である．一方，$g(x)=x^{-1}\1_{[1,\infty)}(x)$ は $\int_1^\infty x^{-2}\,\dd x=1<\infty$ かつ $\int_1^\infty x^{-1}\,\dd x=\infty$ ゆえ $g\in L^2\setminus L^1$ である．
+\end{example}
 
 \subsection*{\S\ref{sec:08-6} の演習}
 

@@ -1,0 +1,70 @@
+# Autonomous Proofread Progress
+- **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
+- **Current Round**: Round 1
+- **Last Updated**: 2026-12-22 04:30
+- **Latest Commit**: `72a43a7`
+
+## Batch Status
+- [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
+- [x] Batch 2: ch07, ch06, ch08–ch11（完了 / Issue 22 件処理：誤り 3 件修正・重複 4 件統合・TikZ 図 15 点追加）
+- [x] Batch 3: ch12–ch14, ch17–ch21（完了 / Issue 26 件処理：誤り・構成 7 件修正・TikZ 図 19 点追加・`refs.bib` に `[B84]` Thaller 追加）
+- [x] Batch 4: ch22–ch28, ch15–ch16, ch29–ch31（完了 / Issue 21 件処理：誤り・記号統一 3 件修正 `#1886, #1925, #1937`・TikZ 図 18 点追加）
+- [x] Batch 5: ch32–ch34（完了 / Issue 21 件処理：重大誤り 2 件修正 `#1881, #1946`・物理的動機補足・TikZ 図 8 点追加）
+- [x] Batch 6: ch35–ch37b（完了 / Issue 19 件処理：物理的動機補足・演習ネタバレ除去・TikZ 図 10 点追加）
+- [x] Batch 7: ch39, ch38, ch40, ch40b（完了 / Issue 27 件処理：誤り 2 件修正 `#1877, #1936`・既修正確認 `#1926`・物理的動機補足・平面波例追加・TikZ 図 12 点追加）
+- [x] Batch 8: ch41, ch42, ch42b（完了 / Issue 22 件処理：重大誤り 2 件修正 `#1944, #1894`・構成改善・重複演習刷新・TikZ 図 11 点追加）
+- [x] Batch 9: ch43–ch45b, part2_summary（完了 / Issue 20 件処理：誤り・はみ出し 3 件修正 `#1873, #1895, #1935`・教育的補足・第 2 部総括改訂・TikZ 図 10 点追加）
+- [x] Batch 10A: ch46–ch48, part3_intro（完了 / Issue 19 件処理：教育的補足・光子気体例・重複演習刷新・TikZ 図 10 点追加）
+- [x] Batch 10B: ch49–ch50（完了 / Issue 9 件処理：重大誤り修正 `#1927`・自由エントロピー統一/初等導入 `#2067, #2234, #2235`・TikZ 図 5 点追加 `#2159, #2160, #2179–#2181`）
+- [x] Batch 10C: ch51, ch53, ch53b（完了 / Issue 14 件処理：誤り修正 `#1934`・部番号整合 `#1918, #1964`・構成/直観改善 `#2117, #2118, #2146`・TikZ 図 8 点追加 `#2161–#2168`）
+- [x] Batch 11A: ch54, ch56（完了 / Issue 9 件処理：教育的構成・直観改善 `#2027, #2032, #2115, #2195`・TikZ 図 5 点追加 `#2199–#2203`）
+- [x] Batch 11B: ch57, ch58, ch58b（完了 / Issue 13 件処理：誤り修正 `#1943, #1949`・既修正確認 `#1879`・教育的補足 `#2033, #2069, #2196`・TikZ 図 7 点追加 `#2204–#2208, #2211, #2227`）
+- [-] Batch 12A: ch59, ch60（進行中：スペクトル・水素原子・散乱理論）
+- [ ] Batch 12B: ch60b, ch61/s07（摂動論・断熱発展・Berry 位相・Aharonov--Bohm）
+- [ ] Batch 13: ch60c, ch61, ch62（Part 4 後半）
+- [ ] Batch 14: ch55, ch63, ch52, ch64–ch66b（Part 4 終盤）
+- [ ] Batch 15: ch68, ch71, ch69, ch70, ch67, ch76–ch81（Part 5–6）
+- [ ] Batch 16A: ch82–ch86, ch72–ch75（Part 7）
+- [ ] Batch 16B: ch87–ch91, appA, other（Part 8・終章・付録・その他）
+- [ ] Cross-Chapter Audit（横断検証）
+
+## Open Issues Summary
+- Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
+- Remaining Open Issues (Unprocessed): 101 件
+- Processed in Current Round: 採択 249 / 修正採択 13（重複統合・既修正確認含む） / 却下 0 / 保留 0
+- Deferred Issues（理由付き）: `#1907, #2021, #2110, #2116`（横断検証バッチで一括対応）
+
+## Added / Updated Figures
+- **Batch 1（12 点）**: `ch02/s07.tex` (`fig:02-svd`), `ch02/s08.tex` (`fig:02-quadratic-forms`), `ch03/s04.tex` (`fig:03-implicit`, `fig:03-lagrange`), `ch03/s07.tex` (`fig:03-jacobian-coords`), `ch03/s08.tex` (`fig:03-gauss-stokes`), `ch04/s01.tex` (`fig:04-stereographic`), `ch04/s03.tex` (`fig:04-log-branch`), `ch04/s12.tex` (`fig:04-saddle-point`), `ch05/s02.tex` (`fig:05-quotient-two-origins`), `ch05/s04.tex` (`fig:05-urysohn`), `ch05/s06.tex` (`fig:05-sine-curve`)
+- **Batch 2（15 点）**: `ch07/s06.tex` (`fig:07-lorentz-geom`), `ch06/s04.tex` (`fig:06-limits-pullback`), `ch06/s09.tex` (`fig:06-bord2`), `ch08/s02.tex` (`fig:08-cantor-function`), `ch08/s03.tex` (`fig:08-lebesgue-vs-riemann`), `ch08/s10.tex` (`fig:08-mollifier`), `ch09/s03.tex` (`fig:09-hahn-banach-sep`), `ch09/s04.tex` (`fig:09-projection`), `ch09/s10.tex` (`fig:09-subdifferential`), `ch10/s07.tex` (`fig:10-levy-ciesielski`), `ch10/s07b.tex` (`fig:10-ou-process`), `ch11/s04.tex` (`fig:11-trace-det`), `ch11/s06.tex` (`fig:11-lyapunov`, `fig:11-damped-pendulum`), `ch11/s07.tex` (`fig:11-poincare-map`)
+- **Batch 3（19 点）**: `ch12/s03.tex` (`fig:12-momentum-ext`), `ch12/s09.tex` (`fig:12-spectral-types`), `ch12/s10.tex` (`fig:12-hydrogen-spectrum`), `ch13/s04.tex` (`fig:13-uncertainty`), `ch13/s08.tex` (`fig:13-fundamental-sols`), `ch14/s03b.tex` (`fig:14-parabolic-cylinder`), `ch14/s04.tex` (`fig:14-wave-cone`, `fig:14-descent-huygens`), `ch17/s02.tex` (`fig:17-manifold-charts`), `ch17/s07.tex` (`fig:17-lie-bracket`), `ch17/s08.tex` (`fig:17-frobenius-contact`), `ch18/s01.tex` (`fig:18-vector-bundle`), `ch18/s05.tex` (`fig:18-stokes-orientation`), `ch19/s03.tex` (`fig:19-snake-lemma`), `ch19/s05.tex` (`fig:19-spectral-sequence`), `ch20/s01.tex` (`fig:20-van-kampen`), `ch20/s03.tex` (`fig:20-barycentric-subdivision`), `ch20/s04.tex` (`fig:20-cw-surfaces`), `ch21/s01.tex` (`fig:21-sheaf-stalk`)
+- **Batch 4（18 点）**: `ch22/s08.tex` (`fig:22-a2-roots`), `ch22/s09.tex` (`fig:22-so3-belt`), `ch23/s04.tex` (`fig:23-sl2-ladder`), `ch23/s05.tex` (`fig:23-su3-weights`), `ch24/s03.tex` (`fig:24-two-reflections`), `ch25/s02.tex` (`fig:25-sphere-parallel`), `ch25/s08.tex` (`fig:25-jacobi-curvature`), `ch26/s02.tex` (`fig:26-principal-bundle`, `fig:26-hopf-fibration`), `ch27/s05.tex` (`fig:27-aharonov-bohm`), `ch28/s08.tex` (`fig:28-poincare-hopf`), `ch15/s06.tex` (`fig:15-state-space-bloch`), `ch16/s07.tex` (`fig:16-kms-strip`), `ch29/s08.tex` (`fig:29-hodge-diamond`), `ch30/s03.tex` (`fig:30-hormander-product`), `ch30/s05.tex` (`fig:30-propagation`), `ch31/s03.tex` (`fig:31-braid-trace`), `ch31/s05.tex` (`fig:31-frobenius-string`)
+- **Batch 5（8 点）**: `ch32/s01.tex` (`fig:32-galilei-spacetime`), `ch32/s05.tex` (`fig:32-kepler-ueff`, `fig:32-scattering`), `ch33/s02.tex` (`fig:33-variation`), `ch33/s05.tex` (`fig:33-skate-nonholonomic`), `ch33/s07.tex` (`fig:33-conjugate-oscillator`), `ch33/s08.tex` (`fig:33-harmonic-chain`), `ch34/s06.tex` (`fig:34-lagrangian-caustic`)
+- **Batch 6（10 点）**: `ch35/s02.tex` (`fig:35-liouville-filament`), `ch35/s05.tex` (`fig:35-hj-wavefront`), `ch35/s07.tex` (`fig:35-rigid-body`), `ch36/s05.tex` (`fig:36-mwm-reduction`), `ch37/s02.tex` (`fig:37-pendulum-action`), `ch37/s04.tex` (`fig:37-kam-poincare`), `ch37/s06.tex` (`fig:37-cat-map`), `ch37/s07.tex` (`fig:37-sg-kink`), `ch37/s08.tex` (`fig:37-kdv-soliton`), `ch37b/s01.tex` (`fig:37b-poiseuille-couette`)
+- **Batch 7（12 点）**: `ch38/s09.tex` (`fig:38-kelvin-circulation`), `ch39/s05.tex` (`fig:39-minkowski-twin`), `ch39/s07.tex` (`fig:39-celestial-aberration`), `ch38/s01.tex` (`fig:38-jet-bundle`), `ch38/s05.tex` (`fig:38-peierls-causal`), `ch40/s03.tex` (`fig:40-premetric-chains`), `ch40/s04.tex` (`fig:40-optical-cone`), `ch40/s05.tex` (`fig:40-dirac-monopole`), `ch40/s08.tex` (`fig:40-radiation-pressure`), `ch40/s10.tex` (`fig:40-image-method`), `ch40/s07.tex` (`fig:40-lienard-larmor`), `ch40b/s05.tex` (`fig:40b-kramers-kronig`)
+- **Batch 8（11 点）**: `ch41/s05.tex` (`fig:41-causal-ladder`), `ch41/s06.tex` (`fig:41-bernal-sanchez`), `ch41/s08.tex` (`fig:41-zigzag-usc`), `ch42/s01.tex` (`fig:42-geodesic-deviation`), `ch42/s03.tex` (`fig:42-ghy-domain`), `ch42/s04.tex` (`fig:42-energy-conditions`), `ch42/s07.tex` (`fig:42-hole-argument`), `ch42/s05.tex` (`fig:42-gw-polarizations`), `ch42/s06.tex` (`fig:42-kruskal-uv`), `ch42/s08.tex` (`fig:42-eff-light-deflection`), `ch42/s09.tex` (`fig:42-chandrasekhar-energy`)
+- **Batch 9（10 点）**: `ch43/s03.tex` (`fig:43-huygens-tail`), `ch43/s04.tex` (`fig:43-domain-dependence`), `ch43/s08.tex` (`fig:43-ads-conformal`), `ch44/s01.tex` (`fig:44-adm-lapse-shift`), `ch44/s08.tex` (`fig:44-cosmic-censorship`), `ch45/s02.tex` (`fig:45-beyond-focal`), `ch45/s03.tex` (`fig:45-trapped-surface`), `ch45/s04.tex` (`fig:45-penrose-proof`), `ch45/s06.tex` (`fig:45b-kerr-ergosphere`), `ch45/s07.tex` (`fig:45b-adm-bondi-mass`)
+- **Batch 10A（10 点）**: `ch46/s05.tex` (`fig:46-forward-sector`), `ch46/s06.tex` (`fig:46-thermal-contact-carnot`), `ch46/s09.tex` (`fig:46-third-law-ts`, `fig:46-phase-diagram-tp`), `ch47/s01.tex` (`fig:47-standard-contact`), `ch47/s06.tex` (`fig:47-legendre-square`, `fig:47-vdw-maxwell`), `ch48/s04.tex` (`fig:48-ergodic-vs-mixing`), `ch48/s05.tex` (`fig:48-ks-partition`), `ch48/s06.tex` (`fig:48-leray-shell`)
+- **Batch 10B（5 点）**: `ch49/s02.tex` (`fig:49-cramer-coin`), `ch49/s05.tex` (`fig:49-sanov-iprojection`), `ch49/s06.tex` (`fig:49-ensemble-equivalence`), `ch50/s04.tex` (`fig:50-dlr-consistency`), `ch50/s06.tex` (`fig:50-extremal-pressure-kink`)
+- **Batch 10C（8 点）**: `ch51/s03.tex` (`fig:51-edwards-sokal`), `ch51/s05.tex` (`fig:51-kw-magnetization`), `ch51/s07.tex` (`fig:51-curie-weiss-landau`), `ch51/s08.tex` (`fig:51-bkt-vortex`), `ch53/s02.tex` (`fig:53-hard-sphere-collision`), `ch53/s05.tex` (`fig:53-jarzynski-gc`), `ch53/s07.tex` (`fig:53-boltzmann-typicality`), `ch53/s08.tex` (`fig:53-fokker-planck-balance`)
+- **Batch 11A（5 点）**: `ch54/s01.tex` (`fig:54-stern-gerlach`), `ch54/s05.tex` (`fig:54-rabi-lz`), `ch54/s07.tex` (`fig:54-povm-naimark`), `ch56/s07.tex` (`fig:56-galilei-superselection`), `ch56/s08.tex` (`fig:56-time-reversal-kramers`)
+- **Batch 11B（7 点）**: `ch57/s05.tex` (`fig:57-pauli-qsl`), `ch57/s06.tex` (`fig:57-harmonic-oscillator`), `ch57/s07.tex` (`fig:57-coherent-dynamics`), `ch58/s01.tex` (`fig:58-free-dispersion`), `ch58/s05.tex` (`fig:58-robin-extensions`), `ch58/s07.tex` (`fig:58-feynman-kac-vs-realtime`), `ch61/s03.tex` (`fig:61-cg-e1`)
+
+## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
+- 統一した記号・用語ルール：
+  - `preamble.tex` 準拠（`\defeq`, `\dd`, `\ii`, `\ee`, `\chref`, `\appref` 等）。`tabularx` は未読込のため幅広表は `p{...}` 列で `\linewidth` 以内に収める。`longtable` は Batch 5（#1881）で追加済み。
+  - 旧章番号を数式添字にハードコードしていた `\mathrm{ch24}, \mathrm{ch40}, \mathrm{ch68}, \mathrm{ch70}` を意味的添字（`\mathrm{Cl}, \mathrm{em}, \mathrm{math}`）へ統一済み（#1886）。
+  - `事象の地平線` → `事象の地平面` に統一（`parts/part2_summary.tex`、#2194）。
+  - `ch49` の $\varphi(\beta)=\lim_n\frac1n\log Z_n(\beta)$ を「自由エントロピー」へ統一し、Helmholtz 自由エネルギー $f(\beta)=-\beta^{-1}\varphi(\beta)$ と区別（#2235）。
+- 後続章で要確認の参照・依存関係：
+  - `#1873` の右端切れ 3 箇所（`ch45/s07.tex`, `ch53/s06.tex`, `ch60b/s03.tex`）は Batch 9 で一括修正済み。
+  - `#1918, #1964` の旧部番号・旧部タイトル参照は Batch 10C で全対象ファイル（`ch51/s01,s06`, `ch52/s09`, `ch66/s08`, `ch82/s03`, `ch83/s07`）を一括修正済み。
+  - `ch53/s04.tex` から連続空間例 2 件を移設（`ex:53-moving-trap-jarzynski` → `ch53/s05.tex`, `ex:53-ou-fdt-convergence` → `ch53/s08.tex`；ラベル不変）。
+- 残存している軽微な警告・確認事項：Batch 3–11B の TikZ 133 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+
+## Build Gate Status
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–11B 静的整合性検査通過）
+- Public PDF synced: No（ローカル全体ビルド検証待ち）
+
+## Next Action（次セッション再開時の最初の1手）
+- Batch 12A（`ch59, ch60`）の未処理 Issue 10 件（誤り `#1966, #1967`・構成/直観改善 `#2119`・TikZ 図 `#2217–#2222, #2228`）を検証・適用し、続けて Batch 12B（`ch60b, ch61/s07`）へ進む。

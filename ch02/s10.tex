@@ -21,6 +21,8 @@ $v\ne0$ について $R_T(v)\defeq\dfrac{\ip v{Tv}}{\ip vv}\in\R$ を \textbf{Ra
 正規直交固有基底 $Te_j=\lambda_je_j$ をとり，$v=\sum c_je_j$ について $w_j\defeq|c_j|^2/\sum_i|c_i|^2\ge0$（$\sum_j w_j=1$）とおくと，$R_T(v)=\sum_j w_j\lambda_j$ は $\lambda_j$ の\textbf{凸結合}\index{とつけつごう@凸結合}（非負で和が $1$ の重みによる一次結合）である．よって $\lambda_n\le R_T(v)\le\lambda_1$ であり，上側の等号は $\lambda_j<\lambda_1$ の $c_j$ がすべて $0$ のとき，下側の等号は $\lambda_j>\lambda_n$ の $c_j$ がすべて $0$ のときに限る．
 \end{proof}
 
+第 2 固有値 $\lambda_2$ は本来 $e_1^\perp$ 上での Rayleigh 商の最大値だが，固有ベクトル $e_1$ を知らずに $\lambda_k$ を特徴づけたい．任意の $k$ 次元部分空間 $U$ は必ず下位固有空間 $\spn(e_k,\dots,e_n)$ と非零ベクトルで交わるため $U$ 上での最小値は $\lambda_k$ を超えられず，一方 $U=\spn(e_1,\dots,e_k)$ を選べば最小値はちょうど $\lambda_k$ に達する．これが次の min-max 原理の仕組みである．
+
 \begin{theorem}[Courant--Fischer の min-max 原理]\label{thm:02-minmax}
 $k=1,\dots,n$ について
 \[
@@ -70,8 +72,13 @@ Hermite 行列 $A\in M_n$ が正定値 $\Leftrightarrow$ すべての首座小�
 \end{theorem}
 \begin{proof}
 ($\Rightarrow$) $A^{(k)}$ は $\spn(e_1,\dots,e_k)$ に制限した形式の行列で正定値なので，固有値はすべて正で行列式（固有値の積）は正．
+
 ($\Leftarrow$) $n$ の帰納法．帰納法の仮定から $A^{(n-1)}$ は正定値．交錯定理により $\lambda_{n-1}(A)\ge\lambda_{n-1}(A^{(n-1)})>0$ なので $\lambda_1,\dots,\lambda_{n-1}>0$．$\det A=\prod\lambda_j>0$ から $\lambda_n>0$．
 \end{proof}
+
+\begin{remark}[半正定値性に対する反例]
+半正定値性に対して「すべての首座小行列式が $\ge0$」という条件は十分ではない．たとえば $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ は首座小行列式が $\det A^{(1)}=0$，$\det A^{(2)}=0$ といずれも非負だが，固有値 $-1$ をもち半正定値でない（半正定値であるには左上だけでなく\textbf{すべての}主小行列式が非負である必要がある）．
+\end{remark}
 
 \begin{theorem}[固有値の一次摂動]\label{thm:02-perturbation}
 $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1），$\psi$ を単位固有ベクトルとし，$V$ を自己共役とする．十分小さい $|\varepsilon|$ について $H_0+\varepsilon V$ は $\lambda$ の近くにただ一つの固有値 $\lambda(\varepsilon)$ をもち，
@@ -80,7 +87,15 @@ $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1�
 \]
 \end{theorem}
 \begin{proof}
-空間の次元 $n$ が $1$ ならば $H_0+\varepsilon V=\lambda+\varepsilon\ip\psi{V\psi}$ で主張は明らかなので，$n\ge2$ とする．$H_0$ が $\lambda$ 以外の固有値をもたなければ $H_0=\lambda I$ と $\lambda$ の単純性から $n=1$ となるので，$\lambda$ 以外の固有値があり，$\delta>0$ を $\lambda$ と他の固有値の距離とする．Weyl の不等式から $|\varepsilon|\norm V<\delta/2$ ならば $H_\varepsilon=H_0+\varepsilon V$ の固有値で $(\lambda-\delta/2,\lambda+\delta/2)$ にあるものは $\lambda_k(H_\varepsilon)$（$\lambda=\lambda_k(H_0)$ と同じ番号）ただ一つ．これを $\lambda(\varepsilon)$，単位固有ベクトルを $\psi_\varepsilon$ とする．$Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\lambda(\varepsilon)$ は可逆で逆の作用素ノルムは $2/\delta$ 以下（$\psi^\perp$ 上の固有値は $\lambda(\varepsilon)$ から $\delta/2$ 以上離れる）．$(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ に $Q$ を作用させると $\norm{Q\psi_\varepsilon}\le2|\varepsilon|\norm V/\delta$．位相を選んで $\ip\psi{\psi_\varepsilon}\ge0$ とすると $\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$．$\ip\psi{\cdot}$ をとると $(\lambda-\lambda(\varepsilon))\ip\psi{\psi_\varepsilon}=-\varepsilon\ip\psi{V\psi_\varepsilon}$ で，$\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$, $\ip\psi{V\psi_\varepsilon}=\ip\psi{V\psi}+O(\varepsilon)$ から結論．
+空間の次元 $n$ が $1$ ならば $H_0+\varepsilon V=\lambda+\varepsilon\ip\psi{V\psi}$ で主張は明らかなので，$n\ge2$ とする．$H_0$ が $\lambda$ 以外の固有値をもたなければ $H_0=\lambda I$ と $\lambda$ の単純性から $n=1$ となるので，$\lambda$ 以外の固有値があり，$\delta>0$ を $\lambda$ と他の固有値の距離とする．Weyl の不等式から $|\varepsilon|\norm V<\delta/2$ ならば $H_\varepsilon=H_0+\varepsilon V$ の固有値で $(\lambda-\delta/2,\lambda+\delta/2)$ にあるものは $\lambda_k(H_\varepsilon)$（$\lambda=\lambda_k(H_0)$ と同じ番号）ただ一つである．これを $\lambda(\varepsilon)$，単位固有ベクトルを $\psi_\varepsilon$ とする．
+
+$Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\lambda(\varepsilon)$ は可逆で逆の作用素ノルムは $2/\delta$ 以下（$\psi^\perp$ 上の固有値は $\lambda(\varepsilon)$ から $\delta/2$ 以上離れる）である．$(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ に $Q$ を作用させると $\norm{Q\psi_\varepsilon}\le2|\varepsilon|\norm V/\delta=O(\varepsilon)$ を得る．位相を選んで $c\defeq\ip\psi{\psi_\varepsilon}\ge0$ とおくと，直交分解 $\psi_\varepsilon=c\psi+Q\psi_\varepsilon$ と $\norm{\psi_\varepsilon}=1$ より $c^2+\norm{Q\psi_\varepsilon}^2=1$ であるから，
+\[
+1-c=\frac{1-c^2}{1+c}\le\norm{Q\psi_\varepsilon}^2=O(\varepsilon^2)
+\]
+すなわち $c=1+O(\varepsilon^2)$ を得て，さらに $\norm{\psi_\varepsilon-\psi}^2=(1-c)^2+\norm{Q\psi_\varepsilon}^2=2(1-c)=O(\varepsilon^2)$ より $\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$ が従う．
+
+最後に固有方程式と $\psi$ の内積をとると $(\lambda-\lambda(\varepsilon))\ip\psi{\psi_\varepsilon}=-\varepsilon\ip\psi{V\psi_\varepsilon}$ であり，$\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\ip\psi{V\psi_\varepsilon}=\ip\psi{V\psi}+O(\varepsilon)$ から結論を得る．
 \end{proof}
 
 \begin{proposition}[単純固有値の二次摂動公式]\label{prop:02-perturbation-2nd}
@@ -92,7 +107,9 @@ $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1�
 が成り立つ．とくに最小固有値（基底状態 $k=n$）に対する 2 次の補正は常に $\le0$ であり，最大固有値（$k=1$）に対する 2 次の補正は常に $\ge0$ である．
 \end{proposition}
 \begin{proof}
-$n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ かつ $\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，$\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}+O(\varepsilon^2)$ を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ より $Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ および $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$ の展開が従う．さらに $\bigl(\lambda(\varepsilon)-\lambda\bigr)c(\varepsilon)=\varepsilon\ip\psi{V\psi_\varepsilon}=\varepsilon c(\varepsilon)\ip\psi{V\psi}+\varepsilon\ip\psi{V Q\psi_\varepsilon}$ に上を代入し，$V^*=V$ より $\ip\psi{V\psi_j}=\overline{\ip{\psi_j}{V\psi}}$ に注意すると
+$n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ かつ $\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，$\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}+O(\varepsilon^2)$ を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ より $Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ および $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$ の展開が従う．
+
+さらに $\bigl(\lambda(\varepsilon)-\lambda\bigr)c(\varepsilon)=\varepsilon\ip\psi{V\psi_\varepsilon}=\varepsilon c(\varepsilon)\ip\psi{V\psi}+\varepsilon\ip\psi{V Q\psi_\varepsilon}$ に上を代入し，$V^*=V$ より $\ip\psi{V\psi_j}=\overline{\ip{\psi_j}{V\psi}}$ に注意すると
 \[
 \ip\psi{V Q\psi_\varepsilon}=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\ip\psi{V\psi_j}=-\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda_j-\lambda}+O(\varepsilon^2)=\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^2)
 \]
@@ -116,7 +133,7 @@ $\lambda(t)=\ip{\psi(t)}{H(t)\psi(t)}$ を $t$ で微分すると（正規直交
 \end{proof}
 
 \begin{remark}
-縮退した固有値（重複度 $\ge2$）では，一次の補正は $V$ を固有空間に制限した行列の固有値で与えられる（演習）．非 Hermite な摂動では固有値は $\varepsilon$ について Lipschitz 連続とは限らない（\S\ref{sec:02-5} の注意）．
+縮退した固有値（重複度 $\ge2$）では，一次の補正は $V$ を固有空間に制限した行列の固有値で与えられる（演習~\ref{ex:02-s10-degenerate}）．非 Hermite な摂動では固有値は $\varepsilon$ について Lipschitz 連続とは限らない（\S\ref{sec:02-5} の注意）．
 \end{remark}
 
 \subsection*{\S\ref{sec:02-10} の演習}

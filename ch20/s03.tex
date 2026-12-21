@@ -85,6 +85,51 @@ $\mathcal U=\{U_j\}$ を，内部が $X$ を覆う部分集合の族とし，$C^
 第 1 項は $C^{\mathcal U}$ に属する．第 2 項は，$\partial\sigma$ の各項 $\tau$（$m(\tau)\le m(\sigma)$）について $D_{m(\sigma)}\tau-D_{m(\tau)}\tau=\sum_{m(\tau)\le i<m(\sigma)}TS^i\tau$ で，$S^i\tau\in C^{\mathcal U}$（$i\ge m(\tau)$）と，$T$ が $C^{\mathcal U}$ を保つこと（$T\sigma$ の単体の像は $\sigma$ の像に含まれる）から $C^{\mathcal U}$ に属する．$\sigma\in C^{\mathcal U}$ ならば $m(\sigma)=0$, $D\sigma=0$ で，$\partial\sigma$ の項も $C^{\mathcal U}$ に属するので $D\partial\sigma=0$，$\rho\sigma=\sigma$．$S,T,D,\rho$ の像の単体はもとの単体の像に含まれるので，$C_\bullet(A)$ を保つ．
 \end{proof}
 
+$2$ 単体の境界の向き付けと重心細分の構成を図~\ref{fig:20-barycentric-subdivision} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \begin{scope}[xshift=-3.5cm]
+    \node[font=\small\bfseries] at (0,2.55) {(a) $2$ 単体の境界 $\partial\Delta^2$ と $\partial^2=0$};
+    \coordinate (V0) at (-1.55,-0.65);
+    \coordinate (V1) at (1.55,-0.65);
+    \coordinate (V2) at (0,1.95);
+    \fill[blue!10] (V0) -- (V1) -- (V2) -- cycle;
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}] (V0) -- (V1);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}] (V1) -- (V2);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}] (V2) -- (V0);
+    \fill (V0) circle (2pt) node[below left,font=\scriptsize] {$v_0$};
+    \fill (V1) circle (2pt) node[below right,font=\scriptsize] {$v_1$};
+    \fill (V2) circle (2pt) node[above,font=\scriptsize] {$v_2$};
+    \node[font=\scriptsize] at (0,0.35) {$\Delta^2$};
+    \node[below,font=\scriptsize,gray!70!black] at (0,-0.92) {$\partial[v_0,v_1,v_2]=[v_1,v_2]-[v_0,v_2]+[v_0,v_1]$};
+  \end{scope}
+  \begin{scope}[xshift=3.5cm]
+    \node[font=\small\bfseries] at (0,2.55) {(b) 重心細分 $\operatorname{sd}\Delta^2$（6 分割）};
+    \coordinate (A0) at (-1.55,-0.65);
+    \coordinate (A1) at (1.55,-0.65);
+    \coordinate (A2) at (0,1.95);
+    \coordinate (M01) at ($(A0)!0.5!(A1)$);
+    \coordinate (M12) at ($(A1)!0.5!(A2)$);
+    \coordinate (M20) at ($(A2)!0.5!(A0)$);
+    \coordinate (B) at (0,0.217);
+    \fill[orange!10] (A0) -- (A1) -- (A2) -- cycle;
+    \draw[thick,blue!75!black] (A0) -- (A1) -- (A2) -- cycle;
+    \draw[thick,red!75!black] (A0) -- (M12) (A1) -- (M20) (A2) -- (M01);
+    \foreach \p in {A0,A1,A2}{\fill (\p) circle (2pt);}
+    \foreach \p in {M01,M12,M20}{\fill[blue!75!black] (\p) circle (1.7pt);}
+    \fill[red!80!black] (B) circle (2.2pt);
+    \node[above right,red!80!black,font=\scriptsize] at (B) {$b$};
+    \node[below,font=\scriptsize] at (M01) {$m_{01}$};
+    \node[right,font=\scriptsize] at (M12) {$m_{12}$};
+    \node[left,font=\scriptsize] at (M20) {$m_{20}$};
+    \node[below,font=\scriptsize,gray!70!black] at (0,-1.08) {各小単体の直径 $\le \frac{2}{3}\operatorname{diam}(\Delta^2)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{$2$ 単体の境界作用素と重心細分（補題~\ref{lem:20-subdivision}）．(a) $\Delta^2=[v_0,v_1,v_2]$ の境界の向き付けと各頂点での相殺（$\partial^2=0$）．(b) 重心 $b$ と辺の中点による重心細分（一般に $n$ 次元では直径比 $\frac{n}{n+1}$ 以下に縮小する）．}\label{fig:20-barycentric-subdivision}
+\end{figure}
+
 \begin{theorem}[切除定理]\label{thm:20-excision}
 $Z\subset A\subset X$ で $Z$ の閉包が $A$ の内部に含まれるならば，包含 $(X\setminus Z,A\setminus Z)\to(X,A)$ はすべての $n$ で同型 $H_n(X\setminus Z,A\setminus Z)\to H_n(X,A)$ を誘導する．同値に，$A,B\subset X$ の内部が $X$ を覆うならば $(B,A\cap B)\to(X,A)$ は同型を誘導する．
 \end{theorem}

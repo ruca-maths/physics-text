@@ -17,8 +17,47 @@ $V\psi\defeq\sum_iE_i^{1/2}\psi\otimes e_i$，$P_i\defeq\mathbf 1\otimes\ket{e_i
 \end{proof}
 
 \begin{remark}
-Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）を合わせた大きな系の射影測定」として実現できることを示す．一般の可測空間上の POVM についても同様の拡大が成り立つ（\RLabel{引用}\cite{Q05}）．
+Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）を合わせた大きな系の射影測定」として実現できることを示す（図~\ref{fig:54-povm-naimark}）．一般の可測空間上の POVM についても同様の拡大が成り立つ（\RLabel{引用}\cite{Q05}）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.9]
+  % (a) SIC-POVM regular tetrahedron in Bloch sphere
+  \begin{scope}
+    \draw[thick,gray!70] (0,0) circle (1.45);
+    \draw[dashed,gray!55] (-1.45,0) arc (180:0:1.45 and 0.36);
+    \draw[gray!55] (-1.45,0) arc (180:360:1.45 and 0.36);
+    \coordinate (n1) at (0,1.45);
+    \coordinate (n2) at (-1.18,-0.60);
+    \coordinate (n3) at (1.12,-0.70);
+    \coordinate (n4) at (0.18,-0.24);
+    \draw[thick,blue!75!black] (n1)--(n2)--(n3)--cycle;
+    \draw[thick,blue!75!black,dashed] (n1)--(n4) (n2)--(n4) (n3)--(n4);
+    \fill[red!75!black] (n1) circle (2pt) node[above,font=\scriptsize] {$n_1$};
+    \fill[red!75!black] (n2) circle (2pt) node[below left,font=\scriptsize] {$n_2$};
+    \fill[red!75!black] (n3) circle (2pt) node[below right,font=\scriptsize] {$n_3$};
+    \fill[red!75!black] (n4) circle (2pt) node[right,font=\scriptsize] {$n_4$};
+    \node[below,font=\small] at (0,-1.82) {(a) SIC-POVM（正四面体）};
+  \end{scope}
+  % (b) Naimark dilation
+  \begin{scope}[xshift=4.2cm,yshift=0cm]
+    \node[font=\small] (in1) at (0,0.62) {$\psi\in\Hil$};
+    \node[font=\small] (in2) at (0,-0.62) {補助系 $\C^m$};
+    \node[draw,thick,fill=blue!7,minimum width=1.55cm,minimum height=1.75cm,align=center] (V) at (2.25,0) {$V$\\[-2pt]{\scriptsize 等長拡大}};
+    \draw[thick,->] (in1.east) -- (1.47,0.62);
+    \draw[thick,dashed,->] (in2.east) -- (1.47,-0.62);
+    \draw[thick,->] (3.03,0.62) -- (5.05,0.62) node[right,font=\small] {$\Hil$};
+    \node[draw,thick,fill=red!8,minimum width=1.45cm,minimum height=0.75cm,font=\scriptsize] (M) at (4.45,-0.62) {$P_i=\ket{e_i}\bra{e_i}$};
+    \draw[thick,->] (3.03,-0.62) -- (M.west);
+    \draw[thick,->] (M.east) -- ++(0.75,0) node[right,font=\scriptsize] {結果 $i$};
+    \node[below,font=\scriptsize] at (2.85,-1.28) {$E_i = V^*(\mathbf 1\otimes\ket{e_i}\bra{e_i})V$};
+    \node[below,font=\small] at (2.85,-1.82) {(b) Naimark の拡大定理};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) $\C^2$ の Bloch 球に内接する正四面体の 4 頂点が定める情報完全な SIC-POVM $E_j=\frac14(\mathbf 1+n_j\cdot\sigma)$．(b) Naimark の拡大定理（定理~\ref{thm:54-naimark}）：POVM $\{E_i\}$ は等長作用素 $V\colon\Hil\to\Hil\otimes\C^m$ と補助系上の射影測定 $\{P_i\}$ として実現される．}
+\label{fig:54-povm-naimark}
+\end{figure}
 
 \begin{definition}[量子機器と Lüders 則]\label{def:54-instrument}
 \index{かんぜんせいち@完全正値}\index{りょうしきき@量子機器}\index{Ludersそく@Lüders 則}%

@@ -43,6 +43,40 @@ $q\ge2$ 状態の Potts 模型（$\beta>0$，$p=1-e^{-\beta}$）について，$
 定理~\ref{thm:51-edwards-sokal}(3) から，$x\leftrightarrow y$ ならば $\sigma_x=\sigma_y$，そうでなければ $\sigma_x$, $\sigma_y$ は独立一様で $\mathbb P(\sigma_x=\sigma_y)=\frac1q$．よって $\pi(\sigma_x=\sigma_y)=\phi(x\leftrightarrow y)+\frac1q(1-\phi(x\leftrightarrow y))$．Ising では $\sigma_x\sigma_y=2\delta_{\sigma_x\sigma_y}-1$．
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.82]
+  % Left: spin configuration sigma
+  \begin{scope}
+    \draw[gray!35] (0,0) grid (2,2);
+    \foreach \x/\y in {0/0,1/0,0/1,1/1,2/2}{\fill[blue!75!black] (\x,\y) circle (3.2pt);}
+    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\fill[red!75!black] (\x,\y) circle (3.2pt);}
+    \node[font=\footnotesize] at (1,-0.55) {(a) スピン配置 $\sigma$};
+  \end{scope}
+  \draw[->,thick] (2.35,1.05) -- (3.35,1.05) node[midway,above,font=\scriptsize,align=center]{同色辺を\\確率 $p$ で開く};
+  % Middle: joint configuration (sigma, omega)
+  \begin{scope}[shift={(3.75,0)}]
+    \draw[gray!25,dashed] (0,0) grid (2,2);
+    \draw[very thick,blue!75!black] (0,0)--(1,0)--(1,1)--(0,1);
+    \draw[very thick,red!75!black] (2,0)--(2,1) (0,2)--(1,2);
+    \foreach \x/\y in {0/0,1/0,0/1,1/1,2/2}{\fill[blue!75!black] (\x,\y) circle (3.2pt);}
+    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\fill[red!75!black] (\x,\y) circle (3.2pt);}
+    \node[font=\footnotesize] at (1,-0.55) {(b) 同時配置 $(\sigma,\omega)$};
+  \end{scope}
+  \draw[->,thick] (6.1,1.15) -- (7.1,1.15) node[midway,above,font=\scriptsize]{色を忘却};
+  \draw[->,thick,teal!75!black] (7.1,0.80) -- (6.1,0.80) node[midway,below,font=\scriptsize]{成分ごとに独立着色};
+  % Right: random-cluster omega
+  \begin{scope}[shift={(7.5,0)}]
+    \draw[gray!25,dashed] (0,0) grid (2,2);
+    \draw[very thick] (0,0)--(1,0)--(1,1)--(0,1) (2,0)--(2,1) (0,2)--(1,2);
+    \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\fill (\x,\y) circle (2.4pt);}}
+    \node[font=\footnotesize] at (1,-0.55) {(c) クラスター配置 $\omega$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Edwards--Sokal 結合（定理~\ref{thm:51-edwards-sokal}）：スピン配置 $\sigma$ とランダムクラスター配置 $\omega$ の双方向対応．同色スピン間のみ確率 $p=1-e^{-\beta}$ で辺を開き，逆に各連結成分ごとに独立一様に $q$ 色を割り当てることで $\langle\sigma_x\sigma_y\rangle=\phi_{p,2}(x\leftrightarrow y)$ が得られる．}
+\label{fig:51-edwards-sokal}
+\end{figure}
+
 \begin{remark}
-系~\ref{cor:51-fk-correlation} により，スピン模型の長距離秩序はランダムクラスター模型の無限クラスターの存在（パーコレーション）と同値になる．ランダムクラスター測度は（$q\ge1$ で）FKG 格子条件を満たし，$p$ について単調であるので，臨界点 $p_c(q)$ が定義される（\RLabel{引用}\cite{T06}）．
+系~\ref{cor:51-fk-correlation} により，スピン模型の長距離秩序はランダムクラスター模型の無限クラスターの存在（パーコレーション）と同値になる（図~\ref{fig:51-edwards-sokal}）．ランダムクラスター測度は（$q\ge1$ で）FKG 格子条件を満たし，$p$ について単調であるので，臨界点 $p_c(q)$ が定義される（\RLabel{引用}\cite{T06}）．
 \end{remark}

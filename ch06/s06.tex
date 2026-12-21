@@ -1,5 +1,7 @@
 \section{随伴と極限}\label{sec:06-5}
 
+本節では，右随伴が極限を保存する基本定理を証明し，その逆にあたる Freyd の一般随伴関手定理をコンマ圏と解集合条件を用いて確立する．
+
 \begin{theorem}[右随伴は極限を保存する]\label{thm:06-RAPL}$F\dashv G$ ならば，$G$ は $\mathcal D$ に存在するすべての極限を保存し，$F$ は $\mathcal C$ に存在するすべての余極限を保存する．
 \end{theorem}
 \begin{proof}
@@ -9,6 +11,8 @@ $D\colon J\to\mathcal D$ の極限 $(L,\lambda)$ について，$(GL,G\lambda)$ 
 \begin{example}
 忘却関手 $\cat{Grp}\to\cat{Set}$ は左随伴（自由群）をもつので積を保存する（群の直積の台集合は直積）が，余積を保存しない（自由積の台集合は非交和ではない）ので右随伴をもたない．
 \end{example}
+
+定理~\ref{thm:06-RAPL} の逆，すなわち「極限を保存する関手 $G$ はいつ左随伴をもつか」に答えるのが一般随伴関手定理（定理~\ref{thm:06-GAFT}）である．左随伴の構成は各 $A$ に対する普遍射 $\eta_A\colon A\to GB$ の構成に帰着し（補題~\ref{lem:06-universal-to-adjoint}），それはコンマ圏 $(A\downarrow G)$ における始対象の存在にほかならない．しかし $(A\downarrow G)$ の対象は大きすぎる（真のクラスになりうる）ため全対象の積をとることができず，「小さい集合 $\{x_i\}$ で任意の射を仲介できる」というサイズ制限（解集合条件＝弱始集合の存在）を課して小さな積から始対象を切り出す．
 
 \begin{definition}[コンマ圏]
 \index{こんまけん@コンマ圏}%
@@ -27,19 +31,24 @@ $h\colon A\to A'$ に対し，$\eta_{A'}\circ h\colon A\to GFA'$ を普遍性で
 任意の対象 $y$ に対し少なくとも一つの射 $W\to y$ が存在する対象 $W$ を\textbf{弱始対象}という．完備で局所的に小さい圏 $\mathcal A$ が\textbf{弱始集合}（小さい集合 $\{x_i\}$ で，任意の対象 $y$ に対しある $x_i$ から $y$ への射が存在するもの）をもてば，$\mathcal A$ は始対象をもつ．
 \end{lemma}
 \begin{proof}
-$W=\prod_ix_i$ は弱始対象である（射影と $x_i\to y$ の合成）．$\mathcal A(W,W)$ は集合なので，一対象圏 $J$（射集合をモノイド $\mathcal A(W,W)$ とする）からの図式 $D(\ast)=W$, $D(h)=h$ を考えると，この図式上の錐は対象 $Z$ とすべての $h\in\mathcal A(W,W)$ について $h\circ c=c$ を満たす射 $c\colon Z\to W$ の組 $(Z,c)$ である．$\mathcal A$ は完備なので $D$ の極限，すなわち $W$ のすべての自己射の同時等化子 $e\colon V\to W$ が存在する（$h\circ e=e$，すべての $h\in\mathcal A(W,W)$）．$V$ も弱始対象である．
-$f,g\colon V\to y$ とし，その等化子 $k\colon U\to V$ をとる．$W$ は弱始なので $s\colon W\to U$ がある．$eks\in\mathcal A(W,W)$ なので $e(kse)=(eks)e=e=e\circ\mathrm{id}_V$．同時等化子 $e$ はモノ射である：$eu_1=eu_2$（$u_1,u_2\colon Z\to V$）ならば任意の $h\in\mathcal A(W,W)$ に対し $h(eu_1)=(he)u_1=eu_1$ ゆえ $(Z,eu_1)$ は図式 $D$ 上の錐であり，$u_1,u_2$ はともにこの錐から極限 $(V,e)$ への射なので，極限の普遍性の一意性から $u_1=u_2$．よって $kse=\mathrm{id}_V$．よって $f=f(kse)=(fk)se=(gk)se=g$．$V$ は始対象である．
+弱始集合の積 $W=\prod_i x_i$ は任意の対象 $y$ へ少なくとも 1 本の射をもつ（存在）が，2 本以上ありうる（一意性の欠如）．そこで $W$ のすべての自己射 $h\colon W\to W$ を一致させる同時等化子 $e\colon V\to W$ に制限して余分な対称性を削ぎ落とすことで，射の存在を保ったまま一意性を強制し，始対象 $V$ を得る．
+
+\emph{同時等化子の構成．} $W=\prod_ix_i$ は弱始対象である（射影と $x_i\to y$ の合成）．$\mathcal A(W,W)$ は集合なので，一対象圏 $J$（射集合をモノイド $\mathcal A(W,W)$ とする）からの図式 $D(\ast)=W$, $D(h)=h$ を考えると，この図式上の錐は対象 $Z$ とすべての $h\in\mathcal A(W,W)$ について $h\circ c=c$ を満たす射 $c\colon Z\to W$ の組 $(Z,c)$ である．$\mathcal A$ は完備なので $D$ の極限，すなわち $W$ のすべての自己射の同時等化子 $e\colon V\to W$ が存在する（$h\circ e=e$，すべての $h\in\mathcal A(W,W)$）．$V$ も弱始対象である．
+
+\emph{射の一意性．} $f,g\colon V\to y$ とし，その等化子 $k\colon U\to V$ をとる．$W$ は弱始なので $s\colon W\to U$ がある．$eks\in\mathcal A(W,W)$ なので $e(kse)=(eks)e=e=e\circ\mathrm{id}_V$．同時等化子 $e$ はモノ射である（$eu_1=eu_2$（$u_1,u_2\colon Z\to V$）ならば任意の $h\in\mathcal A(W,W)$ に対し $h(eu_1)=(he)u_1=eu_1$ ゆえ $(Z,eu_1)$ は図式 $D$ 上の錐であり，$u_1,u_2$ はともにこの錐から極限 $(V,e)$ への射なので，極限の普遍性の一意性から $u_1=u_2$）．よって $kse=\mathrm{id}_V$ となり，$f=f(kse)=(fk)se=(gk)se=g$．したがって $V$ は始対象である．
 \end{proof}
 
 \begin{theorem}[一般随伴関手定理（Freyd）]\label{thm:06-GAFT}
 $\mathcal D$ が局所的に小さく完備で，$G\colon\mathcal D\to\mathcal C$ が極限を保存するとき，$G$ が左随伴をもつための必要十分条件は，各 $A\in\mathcal C$ について\textbf{解集合条件}（小さい添字集合 $I$ と，対象と射の組の族 $\{(B_i,f_i\colon A\to GB_i)\}_{i\in I}$ で，任意の $f\colon A\to GB$ がある $f_i$ と $g\colon B_i\to B$ により $f=G(g)f_i$ と分解されるもの）が成り立つことである．
 \end{theorem}
 \begin{proof}
-必要性：$F\dashv G$ ならば一つの射 $\eta_A\colon A\to GFA$ が解集合をなす．
-十分性：補題~\ref{lem:06-universal-to-adjoint} により，各 $(A\downarrow G)$ が始対象をもつことを示せばよい．$(A\downarrow G)$ は局所的に小さい（射集合は $\mathcal D(B,B')$ の部分集合）．
-\emph{完備性.} 小さい図式 $j\mapsto(B_j,f_j)$ について，$\mathcal D$ での極限 $(L,\lambda_j)$ をとる．$G$ は極限を保存するので $(GL,G\lambda_j)$ は $GB_j$ の極限で，$(A,f_j)$ は（図式の射が $(A\downarrow G)$ の射であることから）錐なので，$G\lambda_j\circ f=f_j$ となる $f\colon A\to GL$ が一意に存在する．$(L,f)$ が $(A\downarrow G)$ での極限であること：錐 $((M,m),g_j)$ について，$\mathcal D$ で $\lambda_jg=g_j$ となる $g\colon M\to L$ が一意にあり，$G\lambda_j\circ(G(g)m)=G(g_j)m=f_j=G\lambda_j\circ f$ なので，極限への射の一意性から $G(g)m=f$，すなわち $g$ は $(A\downarrow G)$ の射である．
-\emph{弱始集合.} 解集合条件はちょうど $\{(B_i,f_i)\}$ が $(A\downarrow G)$ の弱始集合であることを意味する．
-補題~\ref{lem:06-initial} により始対象が存在する．
+\emph{必要性．} $F\dashv G$ ならば一つの射 $\eta_A\colon A\to GFA$ が解集合をなす．
+
+\emph{十分性．} 補題~\ref{lem:06-universal-to-adjoint} により，各コンマ圏 $(A\downarrow G)$ が始対象をもつことを示せばよい．$(A\downarrow G)$ は局所的に小さい（射集合は $\mathcal D(B,B')$ の部分集合）．
+
+\emph{完備性．} 小さい図式 $j\mapsto(B_j,f_j)$ について，$\mathcal D$ での極限 $(L,\lambda_j)$ をとる．$G$ は極限を保存するので $(GL,G\lambda_j)$ は $GB_j$ の極限で，$(A,f_j)$ は（図式の射が $(A\downarrow G)$ の射であることから）錐なので，$G\lambda_j\circ f=f_j$ となる $f\colon A\to GL$ が一意に存在する．$(L,f)$ が $(A\downarrow G)$ での極限であること：錐 $((M,m),g_j)$ について，$\mathcal D$ で $\lambda_jg=g_j$ となる $g\colon M\to L$ が一意にあり，$G\lambda_j\circ(G(g)m)=G(g_j)m=f_j=G\lambda_j\circ f$ なので，極限への射の一意性から $G(g)m=f$，すなわち $g$ は $(A\downarrow G)$ の射である．
+
+\emph{弱始集合．} 解集合条件はちょうど $\{(B_i,f_i)\}$ が $(A\downarrow G)$ の弱始集合であることを意味する．よって補題~\ref{lem:06-initial} により始対象が存在する．
 \end{proof}
 
 \subsection*{\S\ref{sec:06-5} の演習}

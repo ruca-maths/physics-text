@@ -1,5 +1,7 @@
 \section{数列の極限}\label{sec:01-2}
 
+本節では，$\varepsilon$-$N$ 論法によって数列の収束と発散を定式化し，単調収束定理，Bolzano--Weierstrass の定理，Cauchy の収束判定法，および完備性の同値な言い換えを確立する．あわせて上極限・下極限と Stolz--Cesàro の定理を扱う．
+
 \subsection{収束の定義}
 
 \begin{definition}[数列]
@@ -23,23 +25,30 @@
 \end{remark}
 
 \begin{example}\label{ex:01-basic-limits}
-(1) 定数列 $x_n=c$ は $c$ に収束する（任意の $\varepsilon$ に対し $N=0$）．
-(2) $\lim_{n\to\infty}\frac1n=0$（$n\ge1$）．実際，$\varepsilon>0$ に対し Archimedes 性（定理~\ref{thm:01-archimedes-main}）で $N>1/\varepsilon$ をとると，$n\ge N$ ならば $0<\frac1n\le\frac1N<\varepsilon$．
-(3) $\lim_{n\to\infty}\frac{2n+1}{3n-1}=\frac23$．$\bigl|\frac{2n+1}{3n-1}-\frac23\bigr|=\frac{5}{3(3n-1)}\le\frac5{6n}$（$n\ge1$）であるから，$N>\frac5{6\varepsilon}$ をとればよい．
-(4) $x_n=(-1)^n$ は発散する．$\alpha$ に収束すると仮定し $\varepsilon=1$ に対する $N$ をとると，$|1-\alpha|<1$ かつ $|-1-\alpha|<1$ で，$2=|1-(-1)|\le|1-\alpha|+|\alpha+1|<2$ となり矛盾．
+\begin{enumerate}
+\item 定数列 $x_n=c$ は $c$ に収束する（任意の $\varepsilon$ に対し $N=0$）．
+\item $\lim_{n\to\infty}\frac1n=0$（$n\ge1$）．実際，$\varepsilon>0$ に対し Archimedes 性（定理~\ref{thm:01-archimedes-main}）で $N>1/\varepsilon$ をとると，$n\ge N$ ならば $0<\frac1n\le\frac1N<\varepsilon$．
+\item $\lim_{n\to\infty}\frac{2n+1}{3n-1}=\frac23$．$\bigl|\frac{2n+1}{3n-1}-\frac23\bigr|=\frac{5}{3(3n-1)}\le\frac5{6n}$（$n\ge1$）であるから，$N>\frac5{6\varepsilon}$ をとればよい．
+\item $x_n=(-1)^n$ は発散する．$\alpha$ に収束すると仮定し $\varepsilon=1$ に対する $N$ をとると，$|1-\alpha|<1$ かつ $|-1-\alpha|<1$ で，$2=|1-(-1)|\le|1-\alpha|+|\alpha+1|<2$ となり矛盾．
+\end{enumerate}
 \end{example}
 
 \begin{proposition}[極限の一意性と有界性]\label{prop:01-limits}
-(1) 収束列の極限はただ一つである：$x_n\to\alpha$ かつ $x_n\to\beta$ ならば $\alpha=\beta$．
-(2) 収束列は有界である：$x_n\to\alpha$ ならば $\exists M>0\ \forall n\ (|x_n|\le M)$．
-(3)（順序の保存）$x_n\to\alpha$, $y_n\to\beta$ で，ある $N_0$ 以降 $x_n\le y_n$ ならば $\alpha\le\beta$．
-(4)（はさみうちの原理）$x_n\le z_n\le y_n$（$n\ge N_0$）で $x_n\to\alpha$, $y_n\to\alpha$ ならば $z_n\to\alpha$．
+次が成り立つ．
+\begin{enumerate}
+\item 収束列の極限はただ一つである：$x_n\to\alpha$ かつ $x_n\to\beta$ ならば $\alpha=\beta$．
+\item 収束列は有界である：$x_n\to\alpha$ ならば $\exists M>0\ \forall n\ (|x_n|\le M)$．
+\item （順序の保存）$x_n\to\alpha$, $y_n\to\beta$ で，ある $N_0$ 以降 $x_n\le y_n$ ならば $\alpha\le\beta$．
+\item （はさみうちの原理）$x_n\le z_n\le y_n$（$n\ge N_0$）で $x_n\to\alpha$, $y_n\to\alpha$ ならば $z_n\to\alpha$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
-(2) $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
-(3) $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
-(4) $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
+\begin{enumerate}
+\item $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
+\item $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
+\item $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
+\item $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
+\end{enumerate}
 \end{proof}
 
 \begin{remark}
@@ -185,6 +194,10 @@ $n\ge N\Rightarrow|x_n-\alpha|<\varepsilon$ ならば，$k\ge N$ で $n_k\ge k\g
 
 Cauchy 列の定義には極限値 $\alpha$ が現れない．したがって「数列が収束するか」を極限値を知らずに判定できる．
 
+\begin{remark}[隣り合う項の差が $0$ に収束するだけでは Cauchy 列にならない]\label{rem:01-non-cauchy}
+Cauchy 列の定義では，隣り合う項だけでなく $m,n\ge N$ を満たす\emph{任意の二項}の差が小さくなる必要がある．実際，$x_n\defeq\sqrt n$ は $|x_{n+1}-x_n|=\frac{1}{\sqrt{n+1}+\sqrt n}<\frac{1}{2\sqrt n}\to 0$ を満たすが，任意の $n\ge 1$ で $x_{4n}-x_n=\sqrt n\ge 1$ となるため Cauchy 列ではない．
+\end{remark}
+
 \begin{theorem}[Cauchy の収束判定法]\label{thm:01-cauchy}
 実数列 $(x_n)$ について
 \[
@@ -193,6 +206,7 @@ Cauchy 列の定義には極限値 $\alpha$ が現れない．したがって「
 \end{theorem}
 \begin{proof}
 ($\Rightarrow$) $n\ge N\Rightarrow|x_n-\alpha|<\varepsilon/2$ ならば，$m,n\ge N$ で $|x_m-x_n|\le|x_m-\alpha|+|\alpha-x_n|<\varepsilon$．
+
 ($\Leftarrow$) Cauchy 列は有界である：$\varepsilon=1$ に対する $N$ について $|x_n|\le|x_N|+1$（$n\ge N$）．Bolzano--Weierstrass の定理により収束部分列 $x_{n_k}\to\alpha$ がある．$\varepsilon>0$ に対し，$m,n\ge N\Rightarrow|x_m-x_n|<\varepsilon/2$ となる $N$ と，$k\ge K\Rightarrow|x_{n_k}-\alpha|<\varepsilon/2$ となる $K$ をとる．$n\ge N$ について $k\ge\max\{K,N\}$ を一つとれば $n_k\ge k\ge N$ で $|x_n-\alpha|\le|x_n-x_{n_k}|+|x_{n_k}-\alpha|<\varepsilon$．
 \end{proof}
 
@@ -221,6 +235,35 @@ Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$�
 (b) と (c) はそれぞれ単独で Archimedes 性を導く：順序体 $F$ が Archimedes 的でなければ $\N\cdot1$ は上に有界で，$x_n=n\cdot1$ は上に有界な単調増加列かつ有界な数列であるが，$m\ne n$ で $|x_m-x_n|\ge1$ なので収束する部分列をもたない．したがって定理の証明で Archimedes 性の仮定を本質的に用いるのは (d), (e) から (a) を導く部分である．Archimedes 的でない順序体の基本例は，有理関数体 $\R(t)$（実係数多項式の商の体；多項式環と商体の構成は後の \chref{ch:07} \S\ref{sec:07-2} で定式化する）に「$t$ はすべての実数より大きい」という順序を入れたものである（演習~\ref{ex:01-s2-nonarch}）．
 \end{remark}
 
+五つの同値命題の論理循環と Archimedes 性の役割を図\ref{fig:01-completeness-cycle}にまとめる．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92,
+  box/.style={draw,rounded corners=3pt,fill=blue!5,minimum width=3.0cm,minimum height=0.80cm,align=center,font=\small},
+  arch/.style={draw=red!70!black,thick,rounded corners=3pt,fill=red!6,minimum width=2.7cm,minimum height=0.70cm,align=center,font=\small\bfseries}]
+  \node[box] (a) at (0, 3.0) {(a) 上限公理};
+  \node[box] (b) at (4.3, 1.35) {(b) 単調収束定理};
+  \node[box] (c) at (2.9, -1.65) {(c) Bolzano--Weierstrass};
+  \node[box] (d) at (-2.9, -1.65) {(d) Cauchy 完備性};
+  \node[box] (e) at (-4.3, 1.35) {(e) 区間縮小法};
+  \node[arch] (arch) at (0, 0.25) {Archimedes 性};
+
+  \draw[->,thick] (a.east) to[bend left=12] node[above right,font=\scriptsize,align=left] {定理~\ref{thm:01-monotone}} (b.north);
+  \draw[->,thick] (b.south) to[bend left=10] node[right,font=\scriptsize,align=left] {単調部分列\\（補題~\ref{lem:01-monotone-subseq}）} (c.east);
+  \draw[->,thick] (c.west) -- node[below,font=\scriptsize] {有界性＋収束部分列（定理~\ref{thm:01-cauchy}）} (d.east);
+  \draw[->,thick] (d.west) to[bend left=10] node[left,font=\scriptsize,align=right] {左端点列 $(a_n)$\\の Cauchy 性} (e.south);
+  \draw[->,very thick,red!75!black] (e.north) to[bend left=12]
+    node[pos=0.48,above left,font=\scriptsize,align=right,text=red!75!black] {\textbf{二分法}\\（Archimedes 性を使用）}
+    coordinate[pos=0.48] (ea) (a.west);
+
+  \draw[->,dashed,blue!75!black,thick] (b.west) to[bend right=8] node[above,font=\scriptsize,sloped] {単独で含意} (arch.east);
+  \draw[->,dashed,blue!75!black,thick] (c.north west) to[bend left=8] node[below,font=\scriptsize,sloped] {単独で含意} (arch.south east);
+  \draw[->,dotted,red!75!black,very thick] (arch.north west) to[bend left=12] node[below left,font=\scriptsize,text=red!75!black] {仮定として合流} (ea);
+\end{tikzpicture}
+\caption{順序体 $F$ における完備性の 5 つの同値な特徴づけ（定理~\ref{thm:01-completeness}）の証明構造と Archimedes 性の役割．}\label{fig:01-completeness-cycle}
+\end{figure}
+
 \subsection{上極限と下極限}
 
 \begin{definition}[上極限・下極限]\label{def:01-limsup}
@@ -231,6 +274,10 @@ Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$�
 \]
 と定める（$\overline\R$ における上限・下限，定義~\ref{def:01-extended}）．$s_n=\sup_{k\ge n}x_k$ は単調非増加，$i_n=\inf_{k\ge n}x_k$ は単調非減少なので，$\limsup x_n=\lim s_n$, $\liminf x_n=\lim i_n$（$\overline\R$ における極限）である．
 \end{definition}
+
+\begin{example}[上極限・下極限の具体計算]\label{ex:01-limsup-basic}
+$x_n\defeq(-1)^n\bigl(1+\frac1n\bigr)$（$n\ge1$）を考える．$n$ 番目以降の上限 $s_n=\sup_{k\ge n}x_k$ は偶数の $n$ で $1+\frac1n$，奇数の $n$ で $1+\frac1{n+1}$ となり単調に $1$ へ下がる．同様に $i_n=\inf_{k\ge n}x_k$ は単調に $-1$ へ上がる．したがって $\sup_{n\ge1}x_n=\frac32$ だが $\limsup_{n\to\infty}x_n=1$，$\inf_{n\ge1}x_n=-2$ だが $\liminf_{n\to\infty}x_n=-1$ であり，上極限・下極限は最初の有限個の項には影響されない．
+\end{example}
 
 \begin{definition}[集積値]
 \index{しゅうせきち@集積値}%
@@ -257,6 +304,39 @@ $(x_n)$ を有界な数列とし，$L=\limsup x_n$, $\ell=\liminf x_n$ とする
 \item $\sup_{k\ge n}(x_k+y_k)\le\sup_{k\ge n}x_k+\sup_{k\ge n}y_k$ で $n\to\infty$．後半は定義から．
 \end{enumerate}
 \end{proof}
+
+包絡列と上極限・下極限の挙動を図\ref{fig:01-limsup}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \fill[blue!10] (2.520,0.897) rectangle (9.450,1.403);
+  \draw[->] (0,0) -- (10.0,0) node[right] {$n$};
+  \draw[->] (0,-2.65) -- (0,2.25) node[above] {$x_n$};
+  \foreach \yv/\yl in {-2/$-2$,-1/$-1$,1/$1$,1.5/$\tfrac32$}{
+    \draw (-0.08,\yv*1.15) -- (0.08,\yv*1.15);
+    \node[left,font=\scriptsize] at (-0.1,\yv*1.15) {\yl};
+  }
+  \foreach \nv in {2,6,10,14,18,22}{
+    \draw (\nv*0.42,-0.07) -- (\nv*0.42,0.07);
+    \node[below,font=\scriptsize] at (\nv*0.42,-0.08) {$\nv$};
+  }
+  \draw[dashed,blue!75!black] (0,1.150) -- (9.65,1.150) node[right,font=\scriptsize] {$L=\limsup x_n=1$};
+  \draw[dashed,red!75!black] (0,-1.150) -- (9.65,-1.150) node[right,font=\scriptsize] {$\ell=\liminf x_n=-1$};
+  \draw[dotted,blue!60!black] (2.520,1.403) -- (9.65,1.403) node[right,font=\scriptsize] {$L+\varepsilon$};
+  \draw[dotted,blue!60!black] (2.520,0.897) -- (9.65,0.897) node[right,font=\scriptsize] {$L-\varepsilon$};
+  \draw[dashed,black!60] (2.520,-2.55) -- (2.520,2.05) node[above,font=\scriptsize] {$n=N$};
+  \draw[thick,blue!75!black] plot coordinates {(0.420,1.725) (0.840,1.725) (0.840,1.725) (1.260,1.725) (1.260,1.438) (1.680,1.438) (1.680,1.438) (2.100,1.438) (2.100,1.342) (2.520,1.342) (2.520,1.342) (2.940,1.342) (2.940,1.294) (3.360,1.294) (3.360,1.294) (3.780,1.294) (3.780,1.265) (4.200,1.265) (4.200,1.265) (4.620,1.265) (4.620,1.246) (5.040,1.246) (5.040,1.246) (5.460,1.246) (5.460,1.232) (5.880,1.232) (5.880,1.232) (6.300,1.232) (6.300,1.222) (6.720,1.222) (6.720,1.222) (7.140,1.222) (7.140,1.214) (7.560,1.214) (7.560,1.214) (7.980,1.214) (7.980,1.208) (8.400,1.208) (8.400,1.208) (8.820,1.208) (8.820,1.202) (9.240,1.202) (9.240,1.202)};
+  \draw[thick,red!75!black,densely dashed] plot coordinates {(0.420,-2.300) (0.840,-2.300) (0.840,-1.533) (1.260,-1.533) (1.260,-1.533) (1.680,-1.533) (1.680,-1.380) (2.100,-1.380) (2.100,-1.380) (2.520,-1.380) (2.520,-1.314) (2.940,-1.314) (2.940,-1.314) (3.360,-1.314) (3.360,-1.278) (3.780,-1.278) (3.780,-1.278) (4.200,-1.278) (4.200,-1.255) (4.620,-1.255) (4.620,-1.255) (5.040,-1.255) (5.040,-1.238) (5.460,-1.238) (5.460,-1.238) (5.880,-1.238) (5.880,-1.227) (6.300,-1.227) (6.300,-1.227) (6.720,-1.227) (6.720,-1.218) (7.140,-1.218) (7.140,-1.218) (7.560,-1.218) (7.560,-1.211) (7.980,-1.211) (7.980,-1.211) (8.400,-1.211) (8.400,-1.205) (8.820,-1.205) (8.820,-1.205) (9.240,-1.205) (9.240,-1.200)};
+  \foreach \px/\py in {0.420/-2.300,0.840/1.725,1.260/-1.533,1.680/1.438,2.100/-1.380,2.520/1.342,2.940/-1.314,3.360/1.294,3.780/-1.278,4.200/1.265,4.620/-1.255,5.040/1.246,5.460/-1.238,5.880/1.232,6.300/-1.227,6.720/1.222,7.140/-1.218,7.560/1.214,7.980/-1.211,8.400/1.208,8.820/-1.205,9.240/1.202}{
+    \fill[black] (\px,\py) circle (1.5pt);
+  }
+  \node[blue!75!black,font=\scriptsize,above] at (5.2,1.62) {$s_n=\sup_{k\ge n}x_k\downarrow L$};
+  \node[red!75!black,font=\scriptsize,below] at (5.2,-1.65) {$i_n=\inf_{k\ge n}x_k\uparrow\ell$};
+  \node[anchor=west,font=\scriptsize] at (2.8,2.05) {$n\ge N$ で常に $x_n<L+\varepsilon$，無限回 $x_n>L-\varepsilon$};
+\end{tikzpicture}
+\caption{有界数列 $x_n=(-1)^n(1+\frac1n)$（$n\ge1$）に対する上側包絡列 $s_n=\sup_{k\ge n}x_k\downarrow L$，下側包絡列 $i_n=\inf_{k\ge n}x_k\uparrow\ell$，および命題~\ref{prop:01-limsup}(1) の $\varepsilon$-帯による特徴づけ．}\label{fig:01-limsup}
+\end{figure}
 
 \subsection{Stolz--Cesàro の定理}
 
@@ -287,7 +367,18 @@ $x_n\to\alpha$ ならば $\displaystyle\frac1n\sum_{k=1}^nx_k\to\alpha$．また
 \end{proof}
 
 \begin{example}
-$\displaystyle\lim_{n\to\infty}\frac{1^k+2^k+\dots+n^k}{n^{k+1}}=\frac1{k+1}$（$k\in\N$）．Stolz--Cesàro により $\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}$ の極限を求めればよく，分母を二項展開すると $(k+1)n^k+(\text{$n$ の $k-1$ 次以下})$ なので極限は $\frac1{k+1}$．また $y_n=\frac{n^n}{n!}$ について $\frac{y_{n+1}}{y_n}=(1+\frac1n)^n\to e$ であるから，系~\ref{cor:01-cesaro} の後半を $x_k=y_{k+1}/y_k$（$k=1,\dots,n$）に適用して $\bigl(y_{n+1}/y_1\bigr)^{1/n}=\frac{(n+1)^{1+1/n}}{\sqrt[n]{(n+1)!}}\to e$ を得る（$(n+1)^{1/n}\to1$ と合わせて $\frac{n+1}{\sqrt[n]{(n+1)!}}\to e$）．
+\begin{enumerate}
+\item 任意の $k\in\N$ に対し
+\[
+\lim_{n\to\infty}\frac{1^k+2^k+\dots+n^k}{n^{k+1}}=\frac1{k+1}.
+\]
+実際，Stolz--Cesàro の定理により $\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}$ の極限を求めればよく，分母を二項展開すると $(k+1)n^k+(\text{$n$ の $k-1$ 次以下})$ なので極限は $\frac1{k+1}$ である．
+\item $y_n\defeq\frac{n^n}{n!}$ とおくと $\frac{y_{n+1}}{y_n}=\bigl(1+\frac1n\bigr)^n\to e$ である．系~\ref{cor:01-cesaro} の後半を $x_k\defeq y_{k+1}/y_k$（$k=1,\dots,n$）に適用すると
+\[
+\bigl(y_{n+1}/y_1\bigr)^{1/n}=\frac{(n+1)^{1+1/n}}{\sqrt[n]{(n+1)!}}\longrightarrow e
+\]
+を得る．$(n+1)^{1/n}\to1$ と合わせて $\displaystyle\lim_{n\to\infty}\frac{n+1}{\sqrt[n]{(n+1)!}}=e$ が従う．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:01-2} の演習}
@@ -318,4 +409,11 @@ $x_n=(-1)^n\bigl(1+\frac1n\bigr)+\sin\frac{n\pi}2$ の $\limsup$ と $\liminf$ �
 \end{exercise}
 \begin{solution}
 $n\equiv0,1,2,3\pmod4$ で $\sin\frac{n\pi}2=0,1,0,-1$．$(-1)^n(1+\frac1n)$ は偶数で $1+\frac1n$，奇数で $-1-\frac1n$．よって部分列の極限は $1,0,1,-2$ で，$\limsup=1$, $\liminf=-2$．
+\end{solution}
+
+\begin{exercise}\label{ex:01-cesaro-converse}
+$x_n\to x$ ならば Cesàro 平均も $x$ に収束する（系~\ref{cor:01-cesaro}）が，逆は成り立たないことを例で示せ．
+\end{exercise}
+\begin{solution}
+$x_k=(-1)^k$ の Cesàro 平均は $0$ に収束するが $x_k$ は収束しない．
 \end{solution}

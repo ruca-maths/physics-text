@@ -4,14 +4,14 @@
 
 \begin{definition}[凸関数・下半連続性・Fenchel 共役]\label{def:09-convex-conjugate}
 \index{とつかんすう@凸関数}\index{しんとつかんすう@真凸関数}\index{かはんれんぞく@下半連続}\index{Fenchelきょうやく@Fenchel 共役}\index{えぴぐらふ@エピグラフ}%
-$X$ を実 Banach 空間，$X^*$ をその連続双対空間とし，双対対合を $\pair{x^*}{x}\defeq x^*(x)$（$x^*\in X^*,\,x\in X$）と書く．拡張実数値関数 $f\colon X\to(-\infty,+\infty]$ が\textbf{真}\index{しん（かんすうの）@真（凸関数の）}（proper）であるとは，実効定義域 $\operatorname{dom}(f)\defeq\{x\in X\mid f(x)<+\infty\}$ が空でないことをいう．また $f$ の\textbf{エピグラフ}（epigraph）を
+$X$ を実 Banach 空間，$X^*$ をその連続双対空間とし，双対対合を $\pair{x^*}{x}\defeq x^*(x)$（$x^*\in X^*,\,x\in X$）と書く．拡張実数値関数 $f\colon X\to(-\infty,+\infty]$ が\textbf{真}\index{しん（かんすうの）@真（凸関数の）}（proper）であるとは，実効定義域 $\operatorname{dom}(f)\defeq\{x\in X\st f(x)<+\infty\}$ が空でないことをいう．また $f$ の\textbf{エピグラフ}（epigraph）を
 \[
-\operatorname{epi}(f)\defeq\{(x,\alpha)\in X\times\R\mid f(x)\le\alpha\}
+\operatorname{epi}(f)\defeq\{(x,\alpha)\in X\times\R\st f(x)\le\alpha\}
 \]
 で定める．
 \begin{enumerate}
-\item 任意の $x,y\in X$ と $t\in(0,1)$ に対し $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ が成り立つとき（右辺で $+\infty$ を許し，$0\cdot(+\infty)$ の不定形は現れない），$f$ を\textbf{凸関数}（proper のとき\textbf{真凸関数}）という．
-\item 任意の $\alpha\in\R$ に対し劣位集合 $\{x\in X\mid f(x)\le\alpha\}$ が $X$ の閉集合であるとき（同値に，任意の列 $x_n\to x$ に対し $f(x)\le\liminf_{n\to\infty}f(x_n)$），$f$ は\textbf{下半連続}（l.s.c.）であるという．
+\item 任意の $x,y\in X$ と $t\in(0,1)$ に対し $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ が成り立つとき（右辺で $+\infty$ を許し，$0\cdot(+\infty)$ の不定形は現れない），$f$ を\textbf{凸関数}（真であるとき\textbf{真凸関数}）という．
+\item 任意の $\alpha\in\R$ に対し劣位集合 $\{x\in X\st f(x)\le\alpha\}$ が $X$ の閉集合であるとき（同値に，任意の列 $x_n\to x$ に対し $f(x)\le\liminf_{n\to\infty}f(x_n)$），$f$ は\textbf{下半連続}（l.s.c.）であるという．
 \item $f\colon X\to(-\infty,+\infty]$ の \textbf{Fenchel 共役}（または \textbf{Legendre--Fenchel 変換}）$f^*\colon X^*\to(-\infty,+\infty]$ を
 \[
 f^*(x^*)\defeq\sup_{x\in X}\bigl(\pair{x^*}{x}-f(x)\bigr)\qquad(x^*\in X^*)
@@ -23,6 +23,10 @@ f^{**}(x)\defeq\sup_{x^*\in X^*}\bigl(\pair{x^*}{x}-f^*(x^*)\bigr)\qquad(x\in X)
 で定める．
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[値 $+\infty$ とエピグラフの意味]
+値 $+\infty$ を許すことで，定義域の制約（例えば $x\in C$ という条件を指示関数 $\iota_C$ で表すこと，演習~\ref{ex:09-s10-indicator}）を関数自身の定義に吸収し，全空間 $X$ 上の無制約問題として統一的に扱える．またエピグラフ $\operatorname{epi}(f)$ は関数グラフの上側の領域であり，凸性・下半連続性・Fenchel 共役を $X\times\R$ 内の幾何（閉凸集合と支持超平面）へ翻訳する役割を果たす．
+\end{remark}
 
 \begin{lemma}[エピグラフの特徴づけと Fenchel--Young の不等式]\label{lem:09-epigraph-young}
 \index{Fenchel-Youngのふとうしき@Fenchel--Young の不等式}%
@@ -54,20 +58,20 @@ f^{**}(x)=f(x)\qquad(\forall x\in X)
 が成り立つ（特に $f^*$ も真凸かつ下半連続である）．
 \end{theorem}
 \begin{proof}
-補題~\ref{lem:09-epigraph-young}(3) よりすべての $x\in X$ で $f^{**}(x)\le f(x)$ である．まず $f^*$ が真であること（$\exists x_0^*\in X^*$ s.t.\ $f^*(x_0^*)<+\infty$）を示す．$x_0\in\operatorname{dom}(f)$ を一つとると $(x_0,f(x_0)-1)\notin\operatorname{epi}(f)$ である．補題~\ref{lem:09-epigraph-young}(1),(2) により $\operatorname{epi}(f)$ は $X\times\R$ の空でない閉凸集合であるから，実 Banach 空間 $X\times\R$ に対して Hahn--Banach の分離定理（定理~\ref{thm:09-separation}(2)，コンパクト集合 $\{(x_0,f(x_0)-1)\}$ と閉凸集合 $\operatorname{epi}(f)$ の分離）を適用すると，$(\phi,\gamma)\in(X\times\R)^*\cong X^*\times\R$ および定数 $c_1<c_2$ が存在して
+補題~\ref{lem:09-epigraph-young}(3) よりすべての $x\in X$ で $f^{**}(x)\le f(x)$ である．まず $f^*$ が真であること（$f^*(x_0^*)<+\infty$ となる $x_0^*\in X^*$ の存在）を示す．$x_0\in\operatorname{dom}(f)$ を一つとると $(x_0,f(x_0)-1)\notin\operatorname{epi}(f)$ である．補題~\ref{lem:09-epigraph-young}(1),(2) により $\operatorname{epi}(f)$ は $X\times\R$ の空でない閉凸集合であるから，実 Banach 空間 $X\times\R$ に対して Hahn--Banach の分離定理（定理~\ref{thm:09-separation}(2)，コンパクト集合 $\{(x_0,f(x_0)-1)\}$ と閉凸集合 $\operatorname{epi}(f)$ の分離）を適用すると，$(\phi,\gamma)\in(X\times\R)^*\cong X^*\times\R$ および定数 $c_1<c_2$ が存在して
 \[
 \phi(x_0)+\gamma(f(x_0)-1)\le c_1<c_2\le\phi(y)+\gamma\alpha\qquad(\forall(y,\alpha)\in\operatorname{epi}(f))
 \]
-を満たす．$y=x_0$, $\alpha\ge f(x_0)$ について $\alpha\to+\infty$ とすれば $\gamma\ge0$ が従う．もし $\gamma=0$ でなければ，$\gamma>0$ より $x_0^*\defeq-\phi/\gamma\in X^*$ とおくと，$(y,f(y))\in\operatorname{epi}(f)$（$y\in\operatorname{dom}(f)$）に対し $\pair{x_0^*}{y}-f(y)\le-c_2/\gamma$，すなわち $f^*(x_0^*)\le-c_2/\gamma<+\infty$ となる．一方，仮に $\gamma=0$ のときも後段の共通調整のため次の一般の厳密分離を行う．
+を満たす．$y=x_0$, $\alpha\ge f(x_0)$ について $\alpha\to+\infty$ とすれば $\gamma\ge0$ が従う．もし $\gamma=0$ なら上式に $(y,\alpha)=(x_0,f(x_0))\in\operatorname{epi}(f)$ を代入して $\phi(x_0)\le c_1<c_2\le\phi(x_0)$ となり矛盾するから，必ず $\gamma>0$ である．よって $x_0^*\defeq-\phi/\gamma\in X^*$ とおけば，すべての $y\in\operatorname{dom}(f)$ に対し $\pair{x_0^*}{y}-f(y)\le-c_2/\gamma$，すなわち $f^*(x_0^*)\le-c_2/\gamma<+\infty$（$x_0^*\in\operatorname{dom}(f^*)$）を得る．
 
-ここで任意の $x\in X$ と $\beta<f(x)$ を固定して $f^{**}(x)\ge\beta$ を示せば，すべての $x\in X$（$f(x)=+\infty$ の場合を含む）で $f^{**}(x)=f(x)$ となる．$(x,\beta)\notin\operatorname{epi}(f)$ ゆえ，同じく定理~\ref{thm:09-separation}(2) により $(x^*_1,\gamma_1)\in X^*\times\R$ と $a_1<a_2$ が存在し
+次に任意の $x\in X$ と $\beta<f(x)$ を固定して $f^{**}(x)\ge\beta$ を示せば，すべての $x\in X$（$f(x)=+\infty$ の場合を含む）で $f^{**}(x)=f(x)$ となる．$(x,\beta)\notin\operatorname{epi}(f)$ ゆえ，同じく定理~\ref{thm:09-separation}(2) により $(x^*_1,\gamma_1)\in X^*\times\R$ と $a_1<a_2$ が存在し
 \[
 \pair{x_1^*}{x}+\gamma_1\beta\le a_1<a_2\le\pair{x_1^*}{y}+\gamma_1\alpha\qquad(\forall(y,\alpha)\in\operatorname{epi}(f)).
 \]
 $(y,\alpha)\in\operatorname{epi}(f)$ について $\alpha\to+\infty$ とすると $\gamma_1\ge0$ を得る．
 \begin{enumerate}
-\item[(a)] $\gamma_1>0$ の場合：$x^*\defeq-x_1^*/\gamma_1\in X^*$ とおくと，すべての $y\in\operatorname{dom}(f)$ に対し $\pair{x^*}{y}-f(y)\le-a_2/\gamma_1$ ゆえ $f^*(x^*)\le-a_2/\gamma_1<+\infty$（同時に $f^*$ が真であることがここで独立に確証される）であり，他方 $\pair{x^*}{x}-\beta\ge-a_1/\gamma_1>-a_2/\gamma_1\ge f^*(x^*)$ から $\pair{x^*}{x}-f^*(x^*)>\beta$ を得る．したがって $f^{**}(x)\ge\pair{x^*}{x}-f^*(x^*)>\beta$．
-\item[(b)] $\gamma_1=0$ の場合（とくに $f(x)=+\infty$ のときに生じうる）：このとき上式は $\pair{x_1^*}{x}\le a_1<a_2\le\pair{x_1^*}{y}$（$\forall y\in\operatorname{dom}(f)$）となる．上の $\gamma>0$ となる分離（$x_0\in\operatorname{dom}(f)$ に対する $(x_0,f(x_0)-1)$ の分離；万一これも $\gamma=0$ なら $x_0\in\operatorname{dom}(f)$ に代入して $a_1<\dots$ に反し $\phi(x_0)<c_2\le\phi(x_0)$ の矛盾が出るため $\gamma>0$ は必ず成立する！）から得た $x_0^*\in\operatorname{dom}(f^*)$ を用いる．任意の $t>0$ に対し $x^*_t\defeq x_0^*-t x_1^*\in X^*$ をとると，すべての $y\in\operatorname{dom}(f)$ について
+\item[(a)] $\gamma_1>0$ の場合：$x^*\defeq-x_1^*/\gamma_1\in X^*$ とおくと，すべての $y\in\operatorname{dom}(f)$ に対し $\pair{x^*}{y}-f(y)\le-a_2/\gamma_1$ ゆえ $f^*(x^*)\le-a_2/\gamma_1<+\infty$ であり，他方 $\pair{x^*}{x}-\beta\ge-a_1/\gamma_1>-a_2/\gamma_1\ge f^*(x^*)$ から $\pair{x^*}{x}-f^*(x^*)>\beta$ を得る．したがって $f^{**}(x)\ge\pair{x^*}{x}-f^*(x^*)>\beta$．
+\item[(b)] $\gamma_1=0$ の場合（とくに $f(x)=+\infty$ のときに生じうる）：このとき上式は $\pair{x_1^*}{x}\le a_1<a_2\le\pair{x_1^*}{y}$（$\forall y\in\operatorname{dom}(f)$）となる．上で得た $x_0^*\in\operatorname{dom}(f^*)$ を用い，任意の $t>0$ に対し $x^*_t\defeq x_0^*-t x_1^*\in X^*$ とおくと，すべての $y\in\operatorname{dom}(f)$ について
 \[
 \pair{x^*_t}{y}-f(y)=\bigl(\pair{x_0^*}{y}-f(y)\bigr)-t\pair{x_1^*}{y}\le f^*(x_0^*)-ta_2,
 \]
@@ -80,6 +84,10 @@ $a_2-a_1>0$ なので，$t>0$ を十分大きくとれば右辺は $\beta$ を�
 いずれの場合も $f^{**}(x)\ge\beta$ が任意の $\beta<f(x)$ に対して成立するため，$f^{**}(x)=f(x)$ を得る．
 \end{proof}
 
+\begin{remark}[下半連続性の必要性]
+$f$ が下半連続でない場合，$f^{**}$ は $f$ に一致せず，$f$ の下側閉凸包絡となる．例えば $\R$ 上の真凸関数 $f(x)=0$（$x>0$），$f(0)=1$，$f(x)=+\infty$（$x<0$）は $x=0$ で下半連続でなく，$f^{**}(0)=0\ne 1=f(0)$ となる．
+\end{remark}
+
 \begin{definition}[劣微分と劣勾配]\label{def:09-subdifferential}
 \index{れつびぶん@劣微分}\index{れつこうばい@劣勾配}%
 真凸関数 $f\colon X\to(-\infty,+\infty]$ と $x\in\operatorname{dom}(f)$ に対し，不等式
@@ -89,6 +97,38 @@ f(y)\ge f(x)+\pair{x^*}{y-x}\qquad(\forall y\in X)
 を満たす $x^*\in X^*$ を $f$ の $x$ における\textbf{劣勾配}といい，その全体の集合 $\partial f(x)\subset X^*$ を $f$ の $x$ における\textbf{劣微分}という（$x\notin\operatorname{dom}(f)$ では $\partial f(x)\defeq\emptyset$）．
 \end{definition}
 
+エピグラフおよび非微分点における劣微分の幾何学的意味を図~\ref{fig:09-subdifferential} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \fill[blue!10] plot[domain=-2.3:0.2,samples=40] (\x,{0.65+0.25*(\x-0.2)*(\x-0.2)-0.35*(\x-0.2)})
+    -- plot[domain=0.2:2.3,samples=40] (\x,{0.65+0.28*(\x-0.2)*(\x-0.2)+0.65*(\x-0.2)})
+    -- (2.3,3.2) -- (-2.3,3.2) -- cycle;
+  \draw[->] (-2.6,0) -- (3.1,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.3) node[above] {$y$};
+  \fill[red!12] (-1.3,{0.65-0.35*(-1.5)}) -- (0.2,0.65) -- (2.1,{0.65+0.65*(1.9)}) -- (2.1,{0.65-0.35*(1.9)}) -- (0.2,0.65) -- (-1.3,{0.65+0.65*(-1.5)}) -- cycle;
+  \draw[thick,red!75!black] (-1.3,{0.65-0.35*(-1.5)}) -- (2.1,{0.65-0.35*(1.9)});
+  \draw[thick,red!75!black] (-1.1,{0.65+0.65*(-1.3)}) -- (2.1,{0.65+0.65*(1.9)});
+  \draw[dashed,red!65!black] (-1.2,{0.65+0.15*(-1.4)}) -- (2.1,{0.65+0.15*(1.9)});
+  \draw[thick,teal!75!black] (-2.4,{1.85-1.15*(-1.0)}) -- (-0.1,{1.85-1.15*(1.3)});
+  \draw[very thick,blue!80!black,domain=-2.3:0.2,samples=40] plot (\x,{0.65+0.25*(\x-0.2)*(\x-0.2)-0.35*(\x-0.2)});
+  \draw[very thick,blue!80!black,domain=0.2:2.3,samples=40] plot (\x,{0.65+0.28*(\x-0.2)*(\x-0.2)+0.65*(\x-0.2)});
+  \fill[red!80!black] (0.2,0.65) circle (2pt);
+  \draw[dotted] (0.2,0.65) -- (0.2,0) node[below,font=\scriptsize] {$x_0$};
+  \fill[teal!75!black] (-1.4,1.85) circle (2pt);
+  \draw[dotted] (-1.4,1.85) -- (-1.4,0) node[below,font=\scriptsize] {$x_1$};
+  \node[blue!80!black,font=\small] at (0.3,2.55) {$\operatorname{epi}f$};
+  \node[red!75!black,font=\scriptsize,right] at (2.15,1.05) {$\partial f(x_0)=[p_-,p_+]$};
+  \node[teal!75!black,font=\scriptsize,left] at (-1.55,1.2) {一意な接線 $f'(x_1)$};
+\end{tikzpicture}
+\caption{凸関数のエピグラフ $\operatorname{epi}f$ と劣微分 $\partial f(x_0)$（定義~\ref{def:09-subdifferential}）．滑らかな点 $x_1$ では支持接線は一意だが，折れ曲がり点 $x_0$ では下から支える傾き $p\in[p_-,p_+]$ の全体が劣微分 $\partial f(x_0)$ をなす．}\label{fig:09-subdifferential}
+\end{figure}
+
+\begin{example}[非微分点における劣微分]
+$\R$ 上の凸関数 $f(x)=|x|$ は $x=0$ で微分可能でないが，すべての $y\in\R$ で $|y|\ge a y$ となる傾き $a$ は $[-1,1]$ に限るため，$\partial f(0)=[-1,1]$（$x>0$ では $\{1\}$，$x<0$ では $\{-1\}$）となる．
+\end{example}
+
 \begin{proposition}[劣微分の共役関係と古典 Legendre 変換への帰着]\label{prop:09-subdiff}
 \label{prop:09-legendre-classical}%
 実 Banach 空間 $X$ 上の真凸関数 $f\colon X\to(-\infty,+\infty]$ について次が成り立つ．
@@ -97,7 +137,7 @@ f(y)\ge f(x)+\pair{x^*}{y-x}\qquad(\forall y\in X)
 \[
 x^*\in\partial f(x)\ \Longleftrightarrow\ f(x)+f^*(x^*)=\pair{x^*}{x}.
 \]
-さらに $f$ が下半連続ならば，これらは $x\in\partial f^*(x^*)$（すなわち $x^*\in X^*$ のすべての $y^*$ に対し $f^*(y^*)\ge f^*(x^*)+\pair{y^*-x^*}{x}$）とも同値である．
+さらに $f$ が下半連続ならば，これらは $x\in\partial f^*(x^*)$（すなわちすべての $y^*\in X^*$ に対し $f^*(y^*)\ge f^*(x^*)+\pair{y^*-x^*}{x}$）とも同値である．
 \item $X=\R^n$ で $f\in C^2(\R^n)$ が強凸（$\mathrm{Hess}\,f(x)>0$）かつ強制的（$\lim_{|x|\to\infty}f(x)/|x|=+\infty$）ならば，$\partial f(x)=\{\nabla f(x)\}$ であり，写像 $x\mapsto p=\nabla f(x)$ は $\R^n\to\R^n$ の $C^1$ 微分同相であって，$f^*(p)=\ip{p}{x}-f(x)$（$p=\nabla f(x)$）は古典的 Legendre 変換（\chref{ch:03} 定理~\ref{thm:03-legendre-multivar}）と一致し，$\nabla f^*(p)=(\nabla f)^{-1}(p)$ を満たす．
 \end{enumerate}
 \end{proposition}
@@ -120,13 +160,21 @@ f^*(y)=\sup_{x\ge 0}\bigl(xy-x\log x+x\bigr)=e^y
 \end{example}
 
 \begin{remark}[物理学諸分野における共通基盤]\label{rem:09-convex-physics}
-本節の Legendre--Fenchel 双対性は，本書後半の次の 5 つの場面で統一的に機能する：(1) 解析力学における超正則 Lagrangian から Hamiltonian への移行（\chref{ch:33} \S\ref{sec:33-3}），(2) 公理的熱力学におけるエントロピーの凹性と熱力学ポテンシャル $F,H,G$ の Legendre 変換（\chrange{ch:46}{ch:47}），(3) 大偏差原理における対数モーメント母関数とレート関数の双対（Cram\'er--Varadhan；\chref{ch:49} \S\ref{sec:49-2}），(4) 古典統計力学の圧力 $p(\beta)$ と Gibbs 変分原理（\chref{ch:50}），および (5) 量子統計力学の相対エントロピーの凸性と KMS 変分特徴づけ（\chref{ch:52}）．古典的 Legendre 変換が微分同相を要するのに対し，Fenchel--Moreau の定理（定理~\ref{thm:09-fenchel-moreau}）は 1 次相転移のように接線が平坦・角をもつ場合にも双対性 $f^{**}=f$ を無条件に保証する（凸包絡・Maxwell の等面積則の厳密な意味づけ）．
+本節の Legendre--Fenchel 双対性は，本書後半の次の 5 つの場面で統一的に機能する：
+\begin{enumerate}
+\item 解析力学における超正則 Lagrangian から Hamiltonian への移行（\chref{ch:33} \S\ref{sec:33-3}）；
+\item 公理的熱力学におけるエントロピーの凹性と熱力学ポテンシャル $F,H,G$ の Legendre 変換（\chrange{ch:46}{ch:47}）；
+\item 大偏差原理における対数モーメント母関数とレート関数の双対（Cram\'er--Varadhan；\chref{ch:49} \S\ref{sec:49-2}）；
+\item 古典統計力学の圧力 $p(\beta)$ と Gibbs 変分原理（\chref{ch:50}）；
+\item 量子統計力学の相対エントロピーの凸性と KMS 変分特徴づけ（\chref{ch:52}）．
+\end{enumerate}
+古典的 Legendre 変換が微分同相を要するのに対し，Fenchel--Moreau の定理（定理~\ref{thm:09-fenchel-moreau}）は 1 次相転移のように接線が平坦・角をもつ場合にも双対性 $f^{**}=f$ を無条件に保証する（凸包絡・Maxwell の等面積則の厳密な意味づけ）．
 \end{remark}
 
 \subsection*{\S\ref{sec:09-convex} の演習}
 
 \begin{exercise}\label{ex:09-s10-indicator}
-実 Banach 空間 $X$ の空でない閉凸集合 $C\subset X$ の\textbf{指示関数}\index{しじかんすう（とつかいせきの）@指示関数（凸解析の）} $\iota_C(x)\defeq 0$（$x\in C$），$+\infty$（$x\notin C$）について，Fenchel 共役 $\iota_C^*(x^*)=\sup_{x\in C}\pair{x^*}{x}$（$C$ の\textbf{支持関数}）を求め，定理~\ref{thm:09-fenchel-moreau} を用いて $\iota_C^{**}=\iota_C$ を直接確かめよ．さらに $C=\{x\in X\mid\norm{x}\le 1\}$ のとき $\iota_C^*(x^*)=\norm{x^*}_{X^*}$ を示せ．
+実 Banach 空間 $X$ の空でない閉凸集合 $C\subset X$ の\textbf{指示関数}\index{しじかんすう（とつかいせきの）@指示関数（凸解析の）} $\iota_C(x)\defeq 0$（$x\in C$），$+\infty$（$x\notin C$）について，Fenchel 共役 $\iota_C^*(x^*)=\sup_{x\in C}\pair{x^*}{x}$（$C$ の\textbf{支持関数}）を求め，定理~\ref{thm:09-fenchel-moreau} を用いて $\iota_C^{**}=\iota_C$ を直接確かめよ．さらに $C=\{x\in X\st\norm{x}\le 1\}$ のとき $\iota_C^*(x^*)=\norm{x^*}_{X^*}$ を示せ．
 \end{exercise}
 \begin{solution}
 $\iota_C$ は $C$ が空でない閉凸集合ゆえ真凸かつ下半連続である．定義より $\iota_C^*(x^*)=\sup_{x\in X}(\pair{x^*}{x}-\iota_C(x))=\sup_{x\in C}\pair{x^*}{x}$．閉単位球 $C=\overline{B(0,1)}$ のときは双対ノルムの定義そのものにより $\iota_C^*(x^*)=\sup_{\norm x\le 1}\pair{x^*}{x}=\norm{x^*}_{X^*}$ となる．したがって $\iota_C^{**}(x)=\sup_{x^*\in X^*}(\pair{x^*}{x}-\norm{x^*})$ は，$\norm x\le 1$ なら $\pair{x^*}{x}\le\norm{x^*}\norm x\le\norm{x^*}$ より最大値 $0$（$x^*=0$ で実現），他方 $\norm x>1$ なら Hahn--Banach の系（系~\ref{cor:09-hb}(1)）で $\norm{x_0^*}=1$, $\pair{x_0^*}{x}=\norm x$ をとり $t x_0^*$（$t\to+\infty$）を代入すれば $t(\norm x-1)\to+\infty$ となり，確かに $\iota_C(x)$ を復元する．

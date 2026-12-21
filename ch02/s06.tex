@@ -1,6 +1,6 @@
 \section{内積空間}\label{sec:02-6}
 
-本節以降 $\K=\R$ または $\C$ とし，$z=x+\ii y$（$x,y\in\R$）の複素共役を $\bar z=x-\ii y$（$\K=\R$ では $\bar a=a$），実部を $\Re z=x$（\chref{ch:00} \S\ref{sec:00-5}），\textbf{虚部}\index{きょぶ@虚部}を $\Im z\defeq y$ と書く．
+本節以降 $\K=\R$ または $\C$ とし，$z=x+\ii y$（$x,y\in\R$）の複素共役を $\bar z=x-\ii y$（$\K=\R$ では $\bar a=a$），実部を $\Re z=x$（\chref{ch:00} \S\ref{sec:00-5}），\textbf{虚部}\index{きょぶ@虚部}を $\Im z\defeq y$ と書く．本節では，内積とノルムの基本不等式，Gram--Schmidt の直交化と QR 分解，および直交補空間・直交射影と Riesz の表現定理を確立する．
 
 \subsection{内積とノルム}
 
@@ -19,11 +19,17 @@ $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}
 を $v$ の\textbf{ノルム}という．$\ip uv=0$ のとき $u$ と $v$ は\textbf{直交する}といい $u\perp v$ と書く．
 \end{definition}
 
+\begin{remark}[内積の共役線形性の規約]
+数学の教科書では「第 1 変数について線形・第 2 変数について共役線形」とする流儀も多い．本書の規約（第 1 変数共役線形）では，スカラー $a$ は右の変数からはそのまま $\ip{u}{av}=a\ip{u}{v}$，左の変数からは共役になって $\ip{au}{v}=\bar a\ip{u}{v}$ と外に出る．以下の展開式 $v=\sum\ip{e_j}{v}e_j$ や Gram--Schmidt・Riesz の表現定理における変数の順序と共役の位置はこの規約に従っている．
+\end{remark}
+
 \begin{example}\label{ex:02-inner-examples}
-(1)（標準内積）$\K^n$ 上 $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（ここで $A=(a_{ij})\in M_{m,n}(\K)$ に対し共役転置 $A^*\defeq\bar A^{\mathsf T}=(\bar a_{ji})\in M_{n,m}(\K)$ とおき，後の \S\ref{sec:02-7} で随伴行列として扱う；特に $x\in\K^n=M_{n,1}(\K)$ に対し $x^*=\bar x^{\mathsf T}$）．
-(2) 区間 $[a,b]$ 上の $\K$ 値連続関数の空間 $C([a,b];\K)$（$\K=\C$ では実部・虚部がともに $C([a,b])$ に属する関数 $f=\Re f+\ii\Im f$ の全体とし，$\int_a^b f(x)\,\dd x\defeq\int_a^b\Re f(x)\,\dd x+\ii\int_a^b\Im f(x)\,\dd x$ と定める）上の $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$．正定値性は実数値非負連続関数 $|f|^2=(\Re f)^2+(\Im f)^2$ に \chref{ch:01} 演習~\ref{ex:01-s6-zero} を適用して従う．
-(3) $M_n(\K)$ 上 $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積；$\tr C\defeq\sum_{i=1}^n c_{ii}$ は対角成分の和で，詳しくは後の \S\ref{sec:02-9} 定義~\ref{def:02-trace} で扱う）．
-(4) 正定値 Hermite 行列 $G$（すなわち $G^*=G$ かつ $\forall x\ne0\ x^*Gx>0$；後の \S\ref{sec:02-8} 参照）について $\ip xy_G=x^*Gy$．
+\begin{enumerate}
+\item （標準内積）$\K^n$ 上の $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（ここで $A=(a_{ij})\in M_{m,n}(\K)$ に対し共役転置 $A^*\defeq\bar A^{\mathsf T}=(\bar a_{ji})\in M_{n,m}(\K)$ とおき，後の \S\ref{sec:02-7} で随伴行列として扱う；特に $x\in\K^n=M_{n,1}(\K)$ に対し $x^*=\bar x^{\mathsf T}$）．
+\item 区間 $[a,b]$ 上の $\K$ 値連続関数の空間 $C([a,b];\K)$ 上の $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$（$\K=\C$ では実部・虚部がともに $C([a,b])$ に属する関数 $f=\Re f+\ii\Im f$ の全体とし，$\int_a^b f(x)\,\dd x\defeq\int_a^b\Re f(x)\,\dd x+\ii\int_a^b\Im f(x)\,\dd x$ と定める）．正定値性は実数値非負連続関数 $|f|^2=(\Re f)^2+(\Im f)^2$ に \chref{ch:01} 演習~\ref{ex:01-s6-zero} を適用して従う．
+\item $M_n(\K)$ 上の $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積；$\tr C\defeq\sum_{i=1}^n c_{ii}$ は対角成分の和で，詳しくは後の \S\ref{sec:02-9} 定義~\ref{def:02-trace} で扱う）．
+\item 正定値 Hermite 行列 $G$（すなわち $G^*=G$ かつ $\forall x\ne0\ x^*Gx>0$；後の \S\ref{sec:02-8} 参照）について $\ip xy_G=x^*Gy$．
+\end{enumerate}
 \end{example}
 
 \begin{theorem}[Cauchy--Schwarz の不等式と三角不等式]\label{thm:02-cs}
@@ -36,7 +42,7 @@ $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}
 \]
 \end{theorem}
 \begin{proof}
-$w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$ とおくと $\ip wu=0$ で，
+$w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$（$v$ から $w$ 方向の正射影成分を除いた直交成分）とおくと $\ip wu=0$ で，
 \[
 \norm v^2=\Bigl\|u+\frac{\ip wv}{\norm w^2}w\Bigr\|^2=\norm u^2+\frac{|\ip wv|^2}{\norm w^2}\ge\frac{|\ip wv|^2}{\norm w^2}
 \]
@@ -117,7 +123,7 @@ $A$ の列が一次従属（とくに零列を含む場合）なら $\det A=0\le
 \end{proof}
 
 \begin{example}[Legendre 多項式]
-$C([-1,1])$ の内積で $1,x,x^2,\dots$ に Gram--Schmidt を施すと，定数倍を除いて Legendre 多項式 $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1),\dots$ を得る．これは水素原子の角度部分（\chref{ch:61}）や多重極展開に現れる．
+$C([-1,1])$ の内積 $\ip fg=\int_{-1}^1 f(x)g(x)\,\dd x$ で $1,x,x^2,\dots$ に Gram--Schmidt を施す．奇関数の積分は $0$ なので $\ip 1x=0$ となり $1$ と $x$ はすでに直交する．次に $x^2$ について $\ip 11=2$，$\ip{1}{x^2}=\frac23$，$\ip{x}{x^2}=0$ より $f_2(x)=x^2-\frac{\ip{1}{x^2}}{\ip 11}\cdot 1=x^2-\frac13$ が得られ，$P_2(1)=1$ となるよう $\frac32$ 倍すると $P_2(x)=\frac12(3x^2-1)$ となる．同様に続けて定数倍を除き Legendre 多項式 $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1),\dots$ を得る．これは水素原子の角度部分（\chref{ch:61}）や多重極展開に現れる．
 \end{example}
 
 \subsection{直交補空間と直交射影}
@@ -175,7 +181,9 @@ u\times(v\times w)=\ip uw v-\ip uv w,\qquad
 
 \begin{example}[Householder 鏡映]\label{ex:02-householder}
 \index{Householderきょうえい@Householder 鏡映}%
-内積空間 $V$ の単位ベクトル $u\in V$（$\norm u=1$）に対し，線形作用素 $H_u v\defeq v-2\ip uv u$ を \textbf{Householder 鏡映}という．任意の $v,w\in V$ に対し $\ip{H_u v}{w}=\ip vw-2\overline{\ip uv}\ip uw=\ip vw-2\ip vu\ip uw=\ip{v}{H_u w}$ ゆえ $H_u^*=H_u$ であり，$H_u^2 v=v-2\ip uv u-2\ip{u}{v-2\ip uv u}u=v$ より $H_u^{-1}=H_u=H_u^*$（自己共役かつユニタリ／直交）となる．$u$ を含む正規直交基底では行列表示が $\mathrm{diag}(-1,1,\dots,1)$ となるため $\det H_u=-1$ である．また $\K=\R$ で異なるベクトル $x\ne y$ が $\norm x=\norm y$ を満たせば，$u\defeq(x-y)/\norm{x-y}$ とおくことで $2\ip{x-y}{x}=\norm x^2-\norm y^2+\norm{x-y}^2=\norm{x-y}^2$ から $H_u x=x-(x-y)=y$ となる．
+内積空間 $V$ の単位ベクトル $u\in V$（$\norm u=1$）に対し，線形作用素 $H_u v\defeq v-2\ip uv u$ を \textbf{Householder 鏡映}という．任意の $v,w\in V$ に対し $\ip{H_u v}{w}=\ip vw-2\overline{\ip uv}\ip uw=\ip vw-2\ip vu\ip uw=\ip{v}{H_u w}$ ゆえ $H_u^*=H_u$ であり，$H_u^2 v=v-2\ip uv u-2\ip{u}{v-2\ip uv u}u=v$ より $H_u^{-1}=H_u=H_u^*$（自己共役かつユニタリ／直交）となる．$u$ を含む正規直交基底では行列表示が $\mathrm{diag}(-1,1,\dots,1)$ となるため $\det H_u=-1$ である．
+
+また $\K=\R$ で異なるベクトル $x\ne y$ が $\norm x=\norm y$ を満たせば，$u\defeq(x-y)/\norm{x-y}$ とおくことで $2\ip{x-y}{x}=\norm x^2-\norm y^2+\norm{x-y}^2=\norm{x-y}^2$ から $H_u x=x-(x-y)=y$ となる．
 \end{example}
 
 \subsection*{\S\ref{sec:02-6} の演習}
