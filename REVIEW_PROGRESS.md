@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 03:20
-- **Latest Commit**: `a2d62d7`
+- **Last Updated**: 2026-12-22 03:25
+- **Latest Commit**: `b1524f6`
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -14,8 +14,8 @@
 - [x] Batch 7: ch39, ch38, ch40, ch40b（完了 / Issue 27 件処理：誤り 2 件修正 `#1877, #1936`・既修正確認 `#1926`・物理的動機補足・平面波例追加・TikZ 図 12 点追加）
 - [x] Batch 8: ch41, ch42, ch42b（完了 / Issue 22 件処理：重大誤り 2 件修正 `#1944, #1894`・構成改善・重複演習刷新・TikZ 図 11 点追加）
 - [x] Batch 9: ch43–ch45b, part2_summary（完了 / Issue 20 件処理：誤り・はみ出し 3 件修正 `#1873, #1895, #1935`・教育的補足・第 2 部総括改訂・TikZ 図 10 点追加）
-- [-] Batch 10A: ch46–ch48（進行中：Part 3 前半・熱力学・接触幾何・エルゴード理論）
-- [ ] Batch 10B: ch49–ch50（Part 3 中盤）
+- [x] Batch 10A: ch46–ch48, part3_intro（完了 / Issue 19 件処理：教育的補足・光子気体例・重複演習刷新・TikZ 図 10 点追加）
+- [-] Batch 10B: ch49–ch50（進行中：Part 3 中盤・大偏差原理・Gibbs 測度）
 - [ ] Batch 10C: ch51, ch53, ch53b（Part 3 後半）
 - [ ] Batch 11: ch54, ch56–ch58b（Part 4 前半）
 - [ ] Batch 12: ch59, ch60, ch60b（Part 4 中盤）
@@ -28,8 +28,8 @@
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 165 件
-- Processed in Current Round: 採択 186 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 146 件
+- Processed in Current Round: 採択 205 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: なし
 
 ## Added / Updated Figures
@@ -42,6 +42,7 @@
 - **Batch 7（12 点）**: `ch38/s09.tex` (`fig:38-kelvin-circulation`), `ch39/s05.tex` (`fig:39-minkowski-twin`), `ch39/s07.tex` (`fig:39-celestial-aberration`), `ch38/s01.tex` (`fig:38-jet-bundle`), `ch38/s05.tex` (`fig:38-peierls-causal`), `ch40/s03.tex` (`fig:40-premetric-chains`), `ch40/s04.tex` (`fig:40-optical-cone`), `ch40/s05.tex` (`fig:40-dirac-monopole`), `ch40/s08.tex` (`fig:40-radiation-pressure`), `ch40/s10.tex` (`fig:40-image-method`), `ch40/s07.tex` (`fig:40-lienard-larmor`), `ch40b/s05.tex` (`fig:40b-kramers-kronig`)
 - **Batch 8（11 点）**: `ch41/s05.tex` (`fig:41-causal-ladder`), `ch41/s06.tex` (`fig:41-bernal-sanchez`), `ch41/s08.tex` (`fig:41-zigzag-usc`), `ch42/s01.tex` (`fig:42-geodesic-deviation`), `ch42/s03.tex` (`fig:42-ghy-domain`), `ch42/s04.tex` (`fig:42-energy-conditions`), `ch42/s07.tex` (`fig:42-hole-argument`), `ch42/s05.tex` (`fig:42-gw-polarizations`), `ch42/s06.tex` (`fig:42-kruskal-uv`), `ch42/s08.tex` (`fig:42-eff-light-deflection`), `ch42/s09.tex` (`fig:42-chandrasekhar-energy`)
 - **Batch 9（10 点）**: `ch43/s03.tex` (`fig:43-huygens-tail`), `ch43/s04.tex` (`fig:43-domain-dependence`), `ch43/s08.tex` (`fig:43-ads-conformal`), `ch44/s01.tex` (`fig:44-adm-lapse-shift`), `ch44/s08.tex` (`fig:44-cosmic-censorship`), `ch45/s02.tex` (`fig:45-beyond-focal`), `ch45/s03.tex` (`fig:45-trapped-surface`), `ch45/s04.tex` (`fig:45-penrose-proof`), `ch45/s06.tex` (`fig:45b-kerr-ergosphere`), `ch45/s07.tex` (`fig:45b-adm-bondi-mass`)
+- **Batch 10A（10 点）**: `ch46/s05.tex` (`fig:46-forward-sector`), `ch46/s06.tex` (`fig:46-thermal-contact-carnot`), `ch46/s09.tex` (`fig:46-third-law-ts`, `fig:46-phase-diagram-tp`), `ch47/s01.tex` (`fig:47-standard-contact`), `ch47/s06.tex` (`fig:47-legendre-square`, `fig:47-vdw-maxwell`), `ch48/s04.tex` (`fig:48-ergodic-vs-mixing`), `ch48/s05.tex` (`fig:48-ks-partition`), `ch48/s06.tex` (`fig:48-leray-shell`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
@@ -51,11 +52,11 @@
 - 後続章で要確認の参照・依存関係：
   - `#1873` の右端切れ 3 箇所（`ch45/s07.tex` 表、`ch53/s06.tex` Onsager--Casimir 証明、`ch60b/s03.tex` 断熱定理証明＋`**Berry 位相**` 誤記）は Batch 9 で一括修正済み。
   - `ch44/s02.tex`（`prop:44-em-constraints`）の体積形式符号を `\mathrm{vol}_\Sigma=\iota_n\mathrm{vol}_g` に統一済み（#1935）。
-- 残存している軽微な警告・確認事項：Batch 3–9 の TikZ 98 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+- 残存している軽微な警告・確認事項：Batch 3–10A の TikZ 108 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–9 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–10A 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 10A（`ch46, ch47, ch48`）の未処理 Issue 19 件（TikZ 図 10 点 `#2169–#2178`＋教育的・構成改善 `#2026, #2082, #2083, #2114, #2229–#2233`）を検証・適用する。
+- Batch 10B（`ch49, ch50`）の未処理 Issue 9 件（重大誤り `#1927`＋TikZ 図 5 点 `#2159, #2160, #2179–#2181`＋教育的補足 `#2067, #2234, #2235`）を検証・適用する。
