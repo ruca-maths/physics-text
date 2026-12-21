@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 03:15
-- **Latest Commit**: `d9b44df`
+- **Last Updated**: 2026-12-22 03:22
+- **Latest Commit**: `488fc68`
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -11,8 +11,8 @@
 - [x] Batch 4: ch22–ch28, ch15–ch16, ch29–ch31（完了 / Issue 21 件処理：誤り・記号統一 3 件修正 `#1886, #1925, #1937`・TikZ 図 18 点追加）
 - [x] Batch 5: ch32–ch34（完了 / Issue 21 件処理：重大誤り 2 件修正 `#1881, #1946`・物理的動機補足・TikZ 図 8 点追加）
 - [x] Batch 6: ch35–ch37b（完了 / Issue 19 件処理：物理的動機補足・演習ネタバレ除去・TikZ 図 10 点追加）
-- [-] Batch 7: ch39, ch38, ch40, ch40b（進行中：Part 2 特殊相対論・古典場・電磁気学）
-- [ ] Batch 8: ch41, ch42, ch42b（Part 2 一般相対論）
+- [x] Batch 7: ch39, ch38, ch40, ch40b（完了 / Issue 27 件処理：誤り 2 件修正 `#1877, #1936`・既修正確認 `#1926`・物理的動機補足・平面波例追加・TikZ 図 12 点追加）
+- [-] Batch 8: ch41, ch42, ch42b（進行中：Part 2 ローレンツ幾何・一般相対論）
 - [ ] Batch 9: ch43–ch45b（Part 2 波動・特異点）
 - [ ] Batch 10A: ch46–ch48（Part 3 前半）
 - [ ] Batch 10B: ch49–ch50（Part 3 中盤）
@@ -28,8 +28,8 @@
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 234 件
-- Processed in Current Round: 採択 119 / 修正採択 10（重複統合含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 207 件
+- Processed in Current Round: 採択 144 / 修正採択 12（重複統合・既修正確認含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: なし
 
 ## Added / Updated Figures
@@ -39,6 +39,7 @@
 - **Batch 4（18 点）**: `ch22/s08.tex` (`fig:22-a2-roots`), `ch22/s09.tex` (`fig:22-so3-belt`), `ch23/s04.tex` (`fig:23-sl2-ladder`), `ch23/s05.tex` (`fig:23-su3-weights`), `ch24/s03.tex` (`fig:24-two-reflections`), `ch25/s02.tex` (`fig:25-sphere-parallel`), `ch25/s08.tex` (`fig:25-jacobi-curvature`), `ch26/s02.tex` (`fig:26-principal-bundle`, `fig:26-hopf-fibration`), `ch27/s05.tex` (`fig:27-aharonov-bohm`), `ch28/s08.tex` (`fig:28-poincare-hopf`), `ch15/s06.tex` (`fig:15-state-space-bloch`), `ch16/s07.tex` (`fig:16-kms-strip`), `ch29/s08.tex` (`fig:29-hodge-diamond`), `ch30/s03.tex` (`fig:30-hormander-product`), `ch30/s05.tex` (`fig:30-propagation`), `ch31/s03.tex` (`fig:31-braid-trace`), `ch31/s05.tex` (`fig:31-frobenius-string`)
 - **Batch 5（8 点）**: `ch32/s01.tex` (`fig:32-galilei-spacetime`), `ch32/s05.tex` (`fig:32-kepler-ueff`, `fig:32-scattering`), `ch33/s02.tex` (`fig:33-variation`), `ch33/s05.tex` (`fig:33-skate-nonholonomic`), `ch33/s07.tex` (`fig:33-conjugate-oscillator`), `ch33/s08.tex` (`fig:33-harmonic-chain`), `ch34/s06.tex` (`fig:34-lagrangian-caustic`)
 - **Batch 6（10 点）**: `ch35/s02.tex` (`fig:35-liouville-filament`), `ch35/s05.tex` (`fig:35-hj-wavefront`), `ch35/s07.tex` (`fig:35-rigid-body`), `ch36/s05.tex` (`fig:36-mwm-reduction`), `ch37/s02.tex` (`fig:37-pendulum-action`), `ch37/s04.tex` (`fig:37-kam-poincare`), `ch37/s06.tex` (`fig:37-cat-map`), `ch37/s07.tex` (`fig:37-sg-kink`), `ch37/s08.tex` (`fig:37-kdv-soliton`), `ch37b/s01.tex` (`fig:37b-poiseuille-couette`)
+- **Batch 7（12 点）**: `ch38/s09.tex` (`fig:38-kelvin-circulation`), `ch39/s05.tex` (`fig:39-minkowski-twin`), `ch39/s07.tex` (`fig:39-celestial-aberration`), `ch38/s01.tex` (`fig:38-jet-bundle`), `ch38/s05.tex` (`fig:38-peierls-causal`), `ch40/s03.tex` (`fig:40-premetric-chains`), `ch40/s04.tex` (`fig:40-optical-cone`), `ch40/s05.tex` (`fig:40-dirac-monopole`), `ch40/s08.tex` (`fig:40-radiation-pressure`), `ch40/s10.tex` (`fig:40-image-method`), `ch40/s07.tex` (`fig:40-lienard-larmor`), `ch40b/s05.tex` (`fig:40b-kramers-kronig`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
@@ -47,11 +48,12 @@
 - 後続章で要確認の参照・依存関係：
   - `ch75/s01.tex`（`prop:75-canonical`）の 4 次元実構造を本書規約（$D_M=\sum c(e_i)\nabla_{e_i}$）に合わせて $J_M=\kappa$ へ修正済み（#1937）。
   - `backmatter_reference.tex` の「物理公理・基本法則一覧」を `longtable` 化し `ch:39` を `ch:38` の前へ並べ替え済み（#1881）。
-- 残存している軽微な警告・確認事項：Batch 3–6 の TikZ 55 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+  - `ch40b/s99.tex` の `#1926`（`\chref{ch:58b}`）は既修正確認済み、`#1936`（臨界減衰 $\gamma=2\omega_0$ の 2 位の極）と `ch40/s10.tex` の `#1877`（冒頭節順矛盾）を修正済み。
+- 残存している軽微な警告・確認事項：Batch 3–7 の TikZ 67 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–6 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–7 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 7（`ch39, ch38, ch40, ch40b`＋`ch37b/s02.tex`）の誤り 3 件（`#1877, #1926, #1936`）・図 12 点・物理的動機補足を適用する。
+- Batch 8（`ch41, ch42, ch42b`）の未処理 Issue を検証・適用する。
