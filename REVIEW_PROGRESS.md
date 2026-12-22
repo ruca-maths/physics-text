@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 17:50
-- **Latest Commit**: Batch 12B（直前 Batch 12A: `2619334`）
+- **Last Updated**: 2026-12-22 18:10
+- **Latest Commit**: `33c676f`（Batch 13A；直前 Batch 12B: `077bade`, Batch 12A: `2619334`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -21,7 +21,8 @@
 - [x] Batch 11B: ch57, ch58, ch58b（完了 / Issue 13 件処理：誤り修正 `#1943, #1949`・既修正確認 `#1879`・教育的補足 `#2033, #2069, #2196`・TikZ 図 7 点追加 `#2204–#2208, #2211, #2227`）
 - [x] Batch 12A: ch59, ch60（完了 / Issue 10 件処理：誤り修正 `#1966, #1967`・構成/物理的解釈改善 `#2119`・TikZ 図 7 点追加 `#2217–#2222, #2228`）
 - [x] Batch 12B: ch60b, ch61/s07（完了 / Issue 12 件処理：誤り修正 `#1909, #1910, #1911, #1917(ch60b箇所), #1952, #1953, #1954`・直観補足 `#2070`・TikZ 図 4 点追加 `#2223–#2226`）
-- [-] Batch 13: ch60c, ch61, ch62（次バッチ：Part 4 後半）
+- [x] Batch 13A: ch60c（完了 / Issue 8 件処理：誤り修正 `#1875, #1912, #1913, #1950, #1956`・既修正確認 `#1876, #1955`・物理的直観補足 `#2147`・`refs.bib` に `[B85]`–`[B88]` 追加・TikZ 図 2 点追加）
+- [-] Batch 13B: ch61, ch62（次バッチ：Part 4 後半）
 - [ ] Batch 14: ch55, ch63, ch52, ch64–ch66b（Part 4 終盤）
 - [ ] Batch 15: ch68, ch71, ch69, ch70, ch67, ch76–ch81（Part 5–6）
 - [ ] Batch 16A: ch82–ch86, ch72–ch75（Part 7）
@@ -30,8 +31,8 @@
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 80 件（`#1917` の `ch66b` 残箇所は Batch 14 で対応）
-- Processed in Current Round: 採択 268 / 修正採択 16（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 72 件（`#1917` の `ch66b` 残箇所は Batch 14 で対応）
+- Processed in Current Round: 採択 276 / 修正採択 16（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: `#1907, #2021, #2110, #2116`（横断検証バッチで一括対応）
 
 ## Added / Updated Figures
@@ -51,6 +52,7 @@
 - **Batch 11B（7 点）**: `ch57/s05.tex` (`fig:57-pauli-qsl`), `ch57/s06.tex` (`fig:57-harmonic-oscillator`), `ch57/s07.tex` (`fig:57-coherent-dynamics`), `ch58/s01.tex` (`fig:58-free-dispersion`), `ch58/s05.tex` (`fig:58-robin-extensions`), `ch58/s07.tex` (`fig:58-feynman-kac-vs-realtime`), `ch61/s03.tex` (`fig:61-cg-e1`)
 - **Batch 12A（7 点）**: `ch59/s04.tex` (`fig:59-radial-effective`, `fig:59-so4-degeneracy`), `ch59/s06.tex` (`fig:59-hvz-ims`), `ch59/s09.tex` (`fig:59-h2plus-bonding`), `ch60/s03.tex` (`fig:60-enss-phasespace`), `ch60/s04.tex` (`fig:60-square-well-rt`), `ch60/s06.tex` (`fig:60-smatrix-poles`)
 - **Batch 12B（4 点）**: `ch60b/s01.tex` (`fig:60b-kato-stark`), `ch60b/s02.tex` (`fig:60b-fermi-fejer`), `ch60b/s03.tex` (`fig:60b-berry-monopole`), `ch61/s07.tex` (`fig:61-ab-interference`)
+- **Batch 13A（2 点）**: `ch60c/s01.tex` (`fig:60c-bloch-bragg`), `ch60c/s03.tex` (`fig:60c-landau-edge`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
@@ -62,11 +64,11 @@
   - `#1873` の右端切れ 3 箇所（`ch45/s07.tex`, `ch53/s06.tex`, `ch60b/s03.tex`）は Batch 9 で一括修正済み。
   - `#1918, #1964` の旧部番号・旧部タイトル参照は Batch 10C で全対象ファイル（`ch51/s01,s06`, `ch52/s09`, `ch66/s08`, `ch82/s03`, `ch83/s07`）を一括修正済み。
   - `ch53/s04.tex` から連続空間例 2 件を移設（`ex:53-moving-trap-jarzynski` → `ch53/s05.tex`, `ex:53-ou-fdt-convergence` → `ch53/s08.tex`；ラベル不変）。
-- 残存している軽微な警告・確認事項：Batch 3–12B の TikZ 144 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。`#1917` の `ch66b/s00.tex`・`ch66b/s03.tex` の Markdown 生記法有無は Batch 14 で確認する。
+- 残存している軽微な警告・確認事項：Batch 3–13A の TikZ 146 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。`#1917` の `ch66b/s00.tex`・`ch66b/s03.tex` の Markdown 生記法有無は Batch 14 で確認する。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–12B 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–13A 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 13（`ch60c, ch61, ch62`：Part 4 後半）の未処理 Issue を検証・適用し、続けて Batch 14（`ch55, ch63, ch52, ch64–ch66b`）へ進む。
+- Batch 13B（`ch61, ch62`：Part 4 後半，`#1945, #2120, #2142, #2148, #2197` 等）の未処理 Issue を検証・適用し、続けて Batch 14（`ch55, ch63, ch52, ch64–ch66b`）へ進む。
