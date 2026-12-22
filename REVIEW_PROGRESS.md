@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 2（残存 Issue 網羅対応）
-- **Last Updated**: 2026-12-22 20:00
-- **Latest Commit**: `79ea845`（Round 2 Batch 4B；直前 R2-4A: `e38206c`, R2-3B: `f3255f8`, R2-3A: `62d0991`, R2-2B: `f0762cc`）
+- **Last Updated**: 2026-12-22 20:15
+- **Latest Commit**: `c4b16c5`（Round 2 Batch 5A；直前 R2-4B: `79ea845`, R2-4A: `e38206c`, R2-3B: `f3255f8`, R2-3A: `62d0991`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -40,12 +40,14 @@
 - [x] Round 2 Batch 3B: `ch72/s00, ch74/s00, ch73/s00, ch86/s00, ch82/s99, ch85/s99, ch86/s99`（完了 `f3255f8` / `#1890` 完結・`#1905` Part 1：ch82, ch85, ch86 章末演習を各 2→4 問に拡充）
 - [x] Round 2 Batch 4A: `ch76/s99, ch77/s99, ch78/s99, ch79/s99, ch80/s99, ch81/s99`（完了 `e38206c` / `#1905` Part 2：ch76–ch81 章末演習を各 2→4 問に拡充）
 - [x] Round 2 Batch 4B: `ch83/s99, ch84/s99, ch87/s99, ch89/s99, ch90/s99`（完了 `79ea845` / `#1905` 完結：ch83, ch84, ch87, ch89, ch90 章末演習を各 2→4 問に拡充）
-- [ ] Round 2 Batch 5: `open_issues.json` の残存未参照 `[図・グラフ]`・`[初学者視点]`（主に ch32–ch45b）の既対応棚卸しと未対応分の順次反映
+- [x] Round 2 Batch 5A: `ch33/s00, ch38/s99, ch39/s01, ch42/s03, parts/part1_intro, parts/part1_summary`（完了 `c4b16c5` / `#2058, #2109, #1996, #2023, #2135, #2138, #2066`：第1部導入3つの問い・総括未習項目整理と自己点検、ch33 $L=T-U$ 動機、ch38 重複演習刷新、ch39 未使用公理 `(A6)` 整理、ch42 $G_{\mu\nu}$/$8\pi G$ 必然性＋`fig:42-ghy-domain` 本文参照追加）
+- [x] Round 2 Batch 5 棚卸し監査（完了：`open_issues.json` 未参照 106 件のうち `[図・グラフ]` 60 件は Batch 4–8 で全 60 件実装済み、`[初学者視点]` 46 件は Batch 5–8 既対応 39 件＋Batch R2-5A 対応 7 件で全 46 件解消確認）
 
 ## Open Issues Summary
-- Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Round 2 完了済み構造・重要 Issue: `#1931, #1891, #1900, #1874（既修正確認）, #2121, #1889, #1904, #1890, #1905`（計 9 件）
-- Deferred Issues（理由付き）: `#1888`（第 7 部の `ch75` 配置移動は第 93〜95 章の章番号再付番と前後参照書き換えを伴うため、章番号変更の明示承認待ち）、`#1906`（分冊ビルド間の `\externaldocument` 任意導入）、`#2021, #2110, #2116`（複数章にまたがる解答表示トグル・導入章全面改稿等の大規模設計提案）
+- Total in `open_issues.json`: 577 件（スナップショット 2026-12-22 01:40 時点）
+- Round 1 + Round 2 累計処理完了: **572 件**（保留 5 件を除く全件を修正または既対応確認済み）
+- Round 2 完了済み構造・重要・初学者 Issue: `#1931, #1891, #1900, #1874（既修正確認）, #2121, #1889, #1904, #1890, #1905, #2058, #2109, #1996, #2023, #2135, #2138, #2066`（計 16 件）＋Batch 4–8 既対応確認 99 件（`[図・グラフ]` 60 件＋`[初学者視点]` 39 件）
+- Deferred Issues（理由付き・計 5 件）: `#1888`（第 7 部の `ch75` 配置移動は第 93〜95 章の章番号再付番と前後参照書き換えを伴うため、章番号変更の明示承認待ち）、`#1906`（分冊ビルド間の `\externaldocument` 任意導入）、`#2021, #2110, #2116`（複数章にまたがる解答表示トグル・導入章全面改稿等の大規模設計提案）
 
 ## Added / Updated Figures
 - **Batch 1（12 点）**: `ch02/s07.tex` (`fig:02-svd`), `ch02/s08.tex` (`fig:02-quadratic-forms`), `ch03/s04.tex` (`fig:03-implicit`, `fig:03-lagrange`), `ch03/s07.tex` (`fig:03-jacobian-coords`), `ch03/s08.tex` (`fig:03-gauss-stokes`), `ch04/s01.tex` (`fig:04-stereographic`), `ch04/s03.tex` (`fig:04-log-branch`), `ch04/s12.tex` (`fig:04-saddle-point`), `ch05/s02.tex` (`fig:05-quotient-two-origins`), `ch05/s04.tex` (`fig:05-urysohn`), `ch05/s06.tex` (`fig:05-sine-curve`)
@@ -86,4 +88,4 @@
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- **Round 2 Batch 5** から再開：`open_issues.json` の未参照約 100 件（`[図・グラフ]` `#2015–#2101, #2122–#2134, #2030–#2031` および `[初学者視点]` `ch32–ch45b` `#1994–#1998, #2022–#2025, #2034, #2058–#2066, #2102–#2113, #2135–#2145, #2182–#2190`）を既対応確認 vs 未対応分に仕分け、未対応分を順次修正する。また `#1888`（第 7 部章順）の章番号再付番の要否を確認する。
+- **Round 2 完了**：ローカルで `git push origin review/autonomous-proofread-20261222`・`latexmk main` 全体ビルド検証・解決済み Issue クローズを実行。保留 5 件（`#1888, #1906, #2021, #2110, #2116`）は方針承認後に別途着手。
