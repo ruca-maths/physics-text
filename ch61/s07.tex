@@ -38,5 +38,38 @@ $\alpha\notin\Z$ の場合，粒子が磁場の存在しない領域だけを運
 \[
 \frac{\dd\sigma}{\dd\theta}=\frac{\sin^2(\pi\alpha)}{2\pi k\sin^2(\theta/2)}
 \]
-となる（Friedrichs 拡張について；\RLabel{引用}\cite{Q01}，Aharonov--Bohm 1959，Ruijsenaars 1983）．これは $\alpha$ の整数部分によらず，ホロノミー $e^{2\pi\ii\alpha}=e^{\ii q\Phi/\hbar}$（\chref{ch:27} 定義~\ref{def:27-holonomy}）だけで決まる．したがって，ベクトルポテンシャルそのものではなく，接続のホロノミー（ゲージ不変量）が観測可能な物理量である．外村らの電子線ホログラフィー実験（1986）は，超伝導体で磁場を完全に遮蔽したトロイダル磁石でこの効果を確認した．自己共役拡張の選択（$h_m$ の $0$ での境界条件）は，ソレノイドの内部の物理によって決まる．\S\ref{sec:60b-3} の Berry 位相（パラメータ多様体上の非平坦接続）に対し，本節の Aharonov--Bohm 位相は多重連結な実空間 $\R^2\setminus\{0\}$ 上の平坦 $\U(1)$ 接続（曲率 $F=0$）の非自明ホロノミー（\chref{ch:27} 定理~\ref{thm:27-flat-classification}）として理解される．
+となる（Friedrichs 拡張について；\RLabel{引用}\cite{Q01}，Aharonov--Bohm 1959，Ruijsenaars 1983）．これは $\alpha$ の整数部分によらず，ホロノミー $e^{2\pi\ii\alpha}=e^{\ii q\Phi/\hbar}$（\chref{ch:27} 定義~\ref{def:27-holonomy}）だけで決まる（図~\ref{fig:61-ab-interference}）．したがって，ベクトルポテンシャルそのものではなく，接続のホロノミー（ゲージ不変量）が観測可能な物理量である．外村らの電子線ホログラフィー実験（1986）は，超伝導体で磁場を完全に遮蔽したトロイダル磁石でこの効果を確認した．自己共役拡張の選択（$h_m$ の $0$ での境界条件）は，ソレノイドの内部の物理によって決まる．\S\ref{sec:60b-3} の Berry 位相（パラメータ多様体上の非平坦接続）に対し，本節の Aharonov--Bohm 位相は多重連結な実空間 $\R^2\setminus\{0\}$ 上の平坦 $\U(1)$ 接続（曲率 $F=0$）の非自明ホロノミー（\chref{ch:27} 定理~\ref{thm:27-flat-classification}）として理解される．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % 電子源 S
+  \fill[black] (-3.6,0) circle (2.2pt) node[left,font=\small] {$S$（電子源）};
+  % 無限細ソレノイド断面（原点）
+  \fill[red!25] (0,0) circle (0.42);
+  \draw[very thick,red!75!black] (0,0) circle (0.42);
+  \fill[red!75!black] (0,0) circle (1.6pt);
+  \node[below,red!75!black,font=\scriptsize] at (0,-0.46) {ソレノイド（磁束 $\Phi$）};
+  % 外部の平坦接続 A = α ∇θ の循環矢印（B = 0）
+  \draw[->,gray!70!black,dashed] (0.72,0) arc (0:115:0.72);
+  \draw[->,gray!70!black,dashed] (-0.72,0) arc (180:295:0.72);
+  \node[above right,gray!55!black,font=\scriptsize] at (0.58,0.48) {$\boldsymbol B=0$, $\boldsymbol A=\alpha\nabla\theta$};
+  % 上側経路 C_1 と下側経路 C_2
+  \draw[very thick,blue!75!black] (-3.6,0) .. controls (-1.8,1.75) and (1.6,1.75) .. (3.5,0.45);
+  \draw[->,very thick,blue!75!black] (-0.1,1.31) -- (0.15,1.31);
+  \node[above,blue!75!black,font=\footnotesize] at (0,1.36) {経路 $C_1$};
+  \draw[very thick,green!55!black] (-3.6,0) .. controls (-1.8,-1.75) and (1.6,-1.75) .. (3.5,0.45);
+  \draw[->,very thick,green!55!black] (-0.1,-1.25) -- (0.15,-1.23);
+  \node[below,green!55!black,font=\footnotesize] at (0,-1.32) {経路 $C_2$};
+  % 検出スクリーンと干渉縞シフト
+  \draw[ultra thick,black] (3.5,-1.8) -- (3.5,1.9);
+  \node[above,font=\footnotesize] at (3.5,1.92) {スクリーン};
+  \fill[black] (3.5,0.45) circle (2pt) node[left,font=\scriptsize] {$P$};
+  % 干渉強度曲線（Φ=0 破線 vs Φ≠0 実線）
+  \draw[gray!65,dashed,domain=-1.5:1.5,samples=70] plot ({3.65+0.65*(cos(deg(2.6*\x)))^2},\x);
+  \draw[thick,red!75!black,domain=-1.5:1.5,samples=70] plot ({3.65+0.65*(cos(deg(2.6*\x-0.9)))^2},\x);
+  \node[right,red!75!black,font=\scriptsize,align=left] at (4.4,0.85) {干渉縞シフト\\$\Delta\varphi=\oint_{C_1-C_2}\boldsymbol A\cdot\dd\boldsymbol x$\\$\phantom{\Delta\varphi}=2\pi\alpha=q\Phi/\hbar$};
+\end{tikzpicture}
+\caption{Aharonov--Bohm 効果の多重連結配置空間 $\R^2\setminus\{0\}$ と二経路ホロノミー干渉（定義~\ref{def:61-ab}・定理~\ref{thm:61-ab-integer}）．ソレノイド外部では磁場 $\boldsymbol B=0$ であるが，ソレノイドを上下に迂回する経路 $C_1,C_2$ の閉ループ $C=C_1-C_2$ に沿う平坦接続 $\boldsymbol A=\alpha\nabla\theta$ のホロノミー $e^{2\pi\ii\alpha}=e^{\ii q\Phi/\hbar}$ がスクリーン上の干渉縞をシフトさせる（$\alpha\in\Z$ のときのみシフトは消失する）．}\label{fig:61-ab-interference}
+\end{figure}
