@@ -31,8 +31,54 @@ $[J_3,J_\pm]=\pm J_\pm$，$J_\pm^*=J_\mp$，$J_\mp J_\pm=J^2-J_3^2\mp J_3$ が�
 \[
 \langle j,m|J_1^2+J_2^2|j,m\rangle=\langle j,m|J^2-J_3^2|j,m\rangle=j(j+1)-m^2\ge j>0
 \]
-となる．これは $J_1,J_2,J_3$ が互いに非可換であるため 3 成分を同時に確定できないことの現れであり，量子角運動量ベクトルは $z$ 軸に完全に揃うことなく，半径 $\sqrt{j(j+1)-m^2}$ の円周上（\textbf{不確定性円錐}）に非局在化しているという描像を与える．
+となる．これは $J_1,J_2,J_3$ が互いに非可換であるため 3 成分を同時に確定できないことの現れであり，量子角運動量ベクトルは $z$ 軸に完全に揃うことなく，半径 $\sqrt{j(j+1)-m^2}$ の円周上（\textbf{不確定性円錐}）に非局在化しているという描像を与える（図~\ref{fig:61-angular-cone-ladder}）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % Left panel: Vector model uncertainty cones for j=2 (R = sqrt(6) ≈ 2.45)
+  \begin{scope}[xshift=0cm]
+    \draw[->] (0,-2.8) -- (0,2.9) node[above] {$J_3\ (m)$};
+    \draw[->] (-0.3,0) -- (2.9,0) node[right, font=\footnotesize] {$\sqrt{J_1^2+J_2^2}$};
+    % Semicircle of radius sqrt(6) ≈ 2.45
+    \draw[dashed, gray!70] (0,-2.45) arc (-90:90:2.45);
+    \node[font=\footnotesize, gray!60!black, anchor=west] at (1.75,2.25) {$|\boldsymbol J|=\sqrt{6}$};
+    % Cones and vectors for m = +2, +1, 0, -1, -2 (scale 1 unit = 1cm)
+    \foreach \m/\rx/\col in {2/1.414/blue!75!black, 1/2.236/blue!55!black, 0/2.449/teal!70!black, -1/2.236/red!60!black, -2/1.414/red!75!black} {
+      \draw[dotted, gray] (0,\m) -- (\rx,\m);
+      \draw[->, \col, thick] (0,0) -- (\rx,\m);
+      \draw[\col, thin, dashed] (0,\m) ellipse ({\rx} and {0.16*\rx});
+      \node[left, font=\footnotesize] at (-0.05,\m) {$\m$};
+    }
+    \node[font=\footnotesize, blue!75!black, anchor=west] at (1.5,1.88) {$\sqrt{j(j+1)}>j$};
+    \node[font=\footnotesize] at (1.1,-3.25) {(a) 不確定性円錐（$j=2$）};
+  \end{scope}
+
+  % Right panel: J_+ and J_- ladder structure for j=2
+  \begin{scope}[xshift=7.4cm]
+    \foreach \m/\y in {2/2.0, 1/1.0, 0/0.0, -1/-1.0, -2/-2.0} {
+      \draw[very thick, blue!75!black] (-0.9,\y) -- (0.9,\y);
+      \node[font=\footnotesize] at (0,\y+0.24) {$\ket{2,\m}$};
+    }
+    % Upward arrows J_+
+    \draw[->, red!75!black, thick] (1.05,-1.95) to[bend right=35] node[right, font=\scriptsize] {$J_+$ ($\sqrt{4}$)} (1.05,-1.05);
+    \draw[->, red!75!black, thick] (1.05,-0.95) to[bend right=35] node[right, font=\scriptsize] {$J_+$ ($\sqrt{6}$)} (1.05,-0.05);
+    \draw[->, red!75!black, thick] (1.05,0.05) to[bend right=35] node[right, font=\scriptsize] {$J_+$ ($\sqrt{6}$)} (1.05,0.95);
+    \draw[->, red!75!black, thick] (1.05,1.05) to[bend right=35] node[right, font=\scriptsize] {$J_+$ ($\sqrt{4}$)} (1.05,1.95);
+    % Downward arrows J_-
+    \draw[->, teal!75!black, thick] (-1.05,1.95) to[bend right=35] node[left, font=\scriptsize] {$J_-$} (-1.05,1.05);
+    \draw[->, teal!75!black, thick] (-1.05,0.95) to[bend right=35] node[left, font=\scriptsize] {$J_-$} (-1.05,0.05);
+    \draw[->, teal!75!black, thick] (-1.05,-0.05) to[bend right=35] node[left, font=\scriptsize] {$J_-$} (-1.05,-0.95);
+    \draw[->, teal!75!black, thick] (-1.05,-1.05) to[bend right=35] node[left, font=\scriptsize] {$J_-$} (-1.05,-1.95);
+    % Termination at top and bottom
+    \draw[->, dashed, red!75!black] (0.5,2.15) -- (0.5,2.65) node[above, font=\scriptsize] {$J_+\ket{2,2}=0$};
+    \draw[->, dashed, teal!75!black] (-0.5,-2.15) -- (-0.5,-2.65) node[below, font=\scriptsize] {$J_-\ket{2,-2}=0$};
+    \node[font=\footnotesize] at (0,-3.25) {(b) 昇降演算子 $J_\pm$ の梯子構造};
+  \end{scope}
+\end{tikzpicture}
+\caption{角運動量の空間量子化と昇降梯子（定理~\ref{thm:61-ladder}，$j=2$ の例）．(a) 大きさ $\sqrt{j(j+1)}=\sqrt{6}$ と $z$ 成分 $m\in\{-2,\dots,2\}$ が定める不確定性円錐（最大射影 $m=j$ でも横成分 $\sqrt{j}$ が残る）．(b) 昇降演算子 $J_\pm$ が長さ $2j+1=5$ の有限梯子を往復し，両端 $m=\pm j$ で消滅する．}\label{fig:61-angular-cone-ladder}
+\end{figure}
 
 
 \begin{example}[スピン $\frac12$]\label{ex:61-spin-half}

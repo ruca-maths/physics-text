@@ -1,13 +1,71 @@
 \section{局所性原理と局所環のネット}\label{sec:79-1}
 
-$\mathcal K$ を Minkowski 時空 $\R^{1,3}$ の\textbf{二重錐}（$\{x\st x-a\in V_+,\ b-x\in V_+\}$，$b-a\in V_+$ の形の開集合）の全体とする．開集合 $\mathcal O$ の\textbf{空間的補集合}を $\mathcal O'\defeq\{x\st (x-y)^2<0\ \forall y\in\mathcal O\}$ の内部とする．
+$\mathcal K$ を Minkowski 時空 $\R^{1,3}$ の\textbf{二重錐}（因果ダイヤモンド；$\{x\st x-a\in V_+,\ b-x\in V_+\}$，$b-a\in V_+$ の形の開集合）の全体とする．開集合 $\mathcal O$ の\textbf{空間的補集合}を $\mathcal O'\defeq\{x\st (x-y)^2<0\ \forall y\in\mathcal O\}$ の内部とする．
+
+二重錐を基本領域に選ぶ物理的理由は，半径 $R$ の有限実験室（時刻 $t=0$ の空間球 $B_R$）で時間幅 $2R/c$ のあいだに外部からの因果的影響を受けずに完結して行える測定の時空領域が，ちょうど $B_R$ の因果依存領域である二重錐 $\mathcal O=D(B_R)$ に一致するからである（図~\ref{fig:79-double-cone} 左）．また局所環 $\mathcal R(\mathcal O)$ の元は，その実験室内で実行可能な有界観測量（例えば \chref{ch:76} の自由場では，$\operatorname{supp}f\subset\mathcal O$ を満たす実試験関数 $f$ でなました Weyl 作用素 $W(f)=e^{\ii\phi(f)}$ や検出器の射影測定）の全体から生成される作用素環を表す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Left panel: Double cone O and spacelike complement O'
+  \begin{scope}[shift={(-3.3,0)}]
+    \draw[->, gray] (-2.6,0) -- (2.6,0) node[right, black] {\small $x$};
+    \draw[->, gray] (0,-2.0) -- (0,2.1) node[above, black] {\small $t$};
+    % Spacelike complement shading
+    \fill[orange!12] (-1.2,0) -- (-2.4,1.2) -- (-2.4,-1.2) -- cycle;
+    \fill[orange!12] (1.2,0) -- (2.4,1.2) -- (2.4,-1.2) -- cycle;
+    % Double cone O
+    \fill[blue!15] (0,-1.2) -- (1.2,0) -- (0,1.2) -- (-1.2,0) -- cycle;
+    \draw[blue!70!black, thick] (0,-1.2) -- (1.2,0) -- (0,1.2) -- (-1.2,0) -- cycle;
+    % Lightcone extensions
+    \draw[orange!70!black, dashed] (-1.2,0) -- (-2.3,1.1);
+    \draw[orange!70!black, dashed] (-1.2,0) -- (-2.3,-1.1);
+    \draw[orange!70!black, dashed] (1.2,0) -- (2.3,1.1);
+    \draw[orange!70!black, dashed] (1.2,0) -- (2.3,-1.1);
+    % Spatial ball B_R
+    \draw[red!75!black, very thick] (-1.2,0) -- (1.2,0);
+    \node[red!75!black, below] at (0.55,-0.02) {\scriptsize $B_R$};
+    % Apices
+    \fill[blue!70!black] (0,-1.2) circle (1.6pt) node[below right, black] {\scriptsize $a$};
+    \fill[blue!70!black] (0,1.2) circle (1.6pt) node[above right, black] {\scriptsize $b$};
+    \node[blue!70!black] at (0,0.45) {\small $\mathcal O$};
+    \node[orange!70!black] at (-1.95,0.28) {\small $\mathcal O'$};
+    \node[orange!70!black] at (1.95,0.28) {\small $\mathcal O'$};
+    \node at (0,-2.45) {\small (a) 二重錐 $\mathcal O$ と空間的補集合 $\mathcal O'$};
+  \end{scope}
+
+  % Right panel: HK1 & HK2
+  \begin{scope}[shift={(3.1,0)}]
+    \draw[->, gray] (-2.6,0) -- (2.6,0) node[right, black] {\small $x$};
+    \draw[->, gray] (0,-2.0) -- (0,2.1) node[above, black] {\small $t$};
+    % Larger double cone O_2
+    \fill[blue!10] (-1.1,-1.1) -- (0.0,0) -- (-1.1,1.1) -- (-2.2,0) -- cycle;
+    \draw[blue!60!black, thick] (-1.1,-1.1) -- (0.0,0) -- (-1.1,1.1) -- (-2.2,0) -- cycle;
+    % Nested O_1 inside O_2
+    \fill[blue!28] (-1.1,-0.55) -- (-0.55,0) -- (-1.1,0.55) -- (-1.65,0) -- cycle;
+    \draw[blue!85!black, thick] (-1.1,-0.55) -- (-0.55,0) -- (-1.1,0.55) -- (-1.65,0) -- cycle;
+    \node[blue!85!black] at (-1.1,0) {\scriptsize $\mathcal O_1$};
+    \node[blue!60!black] at (-1.1,0.82) {\scriptsize $\mathcal O_2$};
+    % Spacelike separated O_3
+    \fill[teal!18] (1.35,-0.75) -- (2.1,0) -- (1.35,0.75) -- (0.6,0) -- cycle;
+    \draw[teal!70!black, thick] (1.35,-0.75) -- (2.1,0) -- (1.35,0.75) -- (0.6,0) -- cycle;
+    \node[teal!70!black] at (1.35,0) {\scriptsize $\mathcal O_3$};
+    % Annotations
+    \node[align=center, font=\scriptsize] at (-1.1,-1.55) {HK1: $\mathcal O_1\subset\mathcal O_2$\\$\Rightarrow\mathcal R(\mathcal O_1)\subset\mathcal R(\mathcal O_2)$};
+    \node[align=center, font=\scriptsize] at (1.35,-1.55) {HK2: $\mathcal O_3\subset\mathcal O_2'$\\$\Rightarrow[\mathcal R(\mathcal O_2),\mathcal R(\mathcal O_3)]=0$};
+    \node at (0,-2.45) {\small (b) 単調性（HK1）と局所性（HK2）};
+  \end{scope}
+\end{tikzpicture}
+\caption{二重錐（因果ダイヤモンド）$\mathcal O=\{x\st x-a\in V_+,\ b-x\in V_+\}$ と Haag--Kastler の公理（HK1・HK2）の幾何学的対応．}
+\label{fig:79-double-cone}
+\end{figure}
 
 \begin{axiom}[Haag--Kastler の公理（真空表現での形）]\label{ax:79-haag-kastler}
 \index{Haag-Kastlerのこうり@Haag--Kastler の公理}\index{きょくしょかんのねっと@局所環のネット}%
 Hilbert 空間 $\Hil$ 上で，各 $\mathcal O\in\mathcal K$ に von Neumann 環 $\mathcal R(\mathcal O)\subset\Bop(\Hil)$ が対応し，次を満たす．
 \begin{description}
-\item[HK1（単調性；isotony）] $\mathcal O_1\subset\mathcal O_2$ ならば $\mathcal R(\mathcal O_1)\subset\mathcal R(\mathcal O_2)$．
-\item[HK2（局所性・Einstein 因果律）] $\mathcal O_1\subset\mathcal O_2'$ ならば $[\mathcal R(\mathcal O_1),\mathcal R(\mathcal O_2)]=0$．
+\item[HK1（単調性；isotony）] $\mathcal O_1\subset\mathcal O_2$ ならば $\mathcal R(\mathcal O_1)\subset\mathcal R(\mathcal O_2)$（より広い時空領域ほど実行できる測定が多い；図~\ref{fig:79-double-cone} 右）．
+\item[HK2（局所性・Einstein 因果律）] $\mathcal O_1\subset\mathcal O_2'$ ならば $[\mathcal R(\mathcal O_1),\mathcal R(\mathcal O_2)]=0$（空間的に離れた実験室の測定は互いに干渉せず同時測定可能；図~\ref{fig:79-double-cone} 右）．
 \item[HK3（共変性）] Poincaré 群 $\mathcal P_+^\uparrow$ の強連続ユニタリ表現 $U$ があり，$U(g)\mathcal R(\mathcal O)U(g)^*=\mathcal R(g\mathcal O)$．
 \item[HK4（スペクトル条件）] 平行移動のエネルギー運動量スペクトルは $\overline V_+$ に含まれる．
 \item[HK5（真空）] $U$ で不変な単位ベクトル $\Omega$ が位相を除いて一意に存在し，$\bigcup_{\mathcal O}\mathcal R(\mathcal O)$ について巡回的である．
