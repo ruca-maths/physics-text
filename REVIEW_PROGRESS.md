@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 4（目次・本文・表の文字重なり修正および複数項目定義・定理の `enumerate`/`itemize` 整形）
-- **Last Updated**: 2026-12-23 06:30
-- **Latest Commit**: Round 4 Batch 6 完了（R4-1: `3f04926`, R4-2: `cf18fd7`, R4-3: `9da0691`, R4-4: `49b9b7c`, R4-5: `18824fd`, R4-6: `d1fc75e`）
+- **Last Updated**: 2026-12-23 07:30
+- **Latest Commit**: Round 4 Batch 19 完了（全章 `ch00`–`ch91` 確認・整形完了；R4-1〜R4-18: `3f04926`〜`a200544`＋R4-19 `ch73/s01.tex`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -60,6 +60,15 @@
 - [x] Round 4 Batch 4: `preamble.tex, ch52/s08, ch61/s04, ch60c/s99, ch59/s09, ch42/s06, ch66b/s01, ch73/s07`（完了 `49b9b7c` / `ltjsbook` の `\bfseries` による `\@tempdima` 初期化を回避し目次章番号幅 `5.5\zw` を確実に反映，残存 40--53.7pt 数式はみ出し 8 箇所を折り返し修正）
 - [x] Round 4 Batch 5: `ch02/s03, ch03/s02, ch05/s03,s05,s08, ch07/s03, ch08/s01,s03`（完了 `18824fd` / 第2・3・5・7・8章の複数項目定義・インライン `(1)(2)` 定理・命題・系・例・証明 20 件超を `enumerate`/`itemize` へ整形）
 - [x] Round 4 Batch 6: `ch00/s01, ch12/s11, ch38/s99, ch45/s07, ch55/s99, ch64/s99, ch83/s08, ch91/s01`（完了 `d1fc75e` / 4--6 列の高密度 `p{...}` 対照表 8 件すべてに `>{\raggedright\arraybackslash}`・`\tabcolsep` 調整・相対幅を適用し列間文字重なりを防止）
+- [x] Round 4 Batch 7–11: `parts/` および全章 `ch00`–`ch90` の残存 `p{...}` 表すべて（完了 `ada5989`, `051640b`, `26b30f2`, `5fa3bc2`, `b4687d3` / リポジトリ全体の `p{...}` 表 100% に `>{\raggedright\arraybackslash}` と相対幅を適用、未処理 0 件）
+- [x] Round 4 Batch 12: `ch08/s06,s07, ch09/s01,s03,s04,s07, ch10/s01,s05`（完了 `37f7e79` / 複数項目定義・インライン `(1)(2)` 定理・命題・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 13: `ch10/s08, ch11/s04,s05,s06, ch12/s01,s03,s05,s07`（完了 `49dd5df` / 複数項目定義・定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 14: `ch12/s08, ch13/s01,s03,s04, ch14/s02,s03, ch15/s01,s02`（完了 `29160d3` / 複数項目定義・定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 15: `ch15/s03,s05,s06, ch16/s05,s06,s07,s08, ch17/s04`（完了 `6b188d3` / 複数項目定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 16: `ch17/s07, ch18/s04, ch19/s04,s05, ch20/s01,s02,s03,s04`（完了 `a6b85b6` / 複数項目定義・定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 17: `ch20/s05,s08,s09, ch21/s01,s02,s04, ch22/s01,s02`（完了 `db4f1a5` / 複数項目例・補題・定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 18: `ch22/s03,s06,s09, ch23/s01,s02,s03,s04,s09`（完了 `a200544` / 複数項目例・命題・定理・証明を `enumerate` へ整形）
+- [x] Round 4 Batch 19: `ch24`–`ch91` 全章最終監査および `ch73/s01.tex`（完了 / `thm:73-z6` 証明のインライン `(1)(2)` を `enumerate` へ整形；その他 `ch24`–`ch91` の候補7ファイルはすべて既整形済みを確認し全章完了）
 
 ## Open Issues Summary
 - GitHub 上のオープン Issue（実測確認済み）: **残り 1 件（`#1933` のみ）**（直近 295 件中 294 件を根拠・コミットハッシュ付きでクローズ完了；`#1933` はローカル `latexmk main` 確認後にクローズ）
@@ -102,9 +111,8 @@
 
 ## Build Gate Status
 - Round 4 Batch 3 完了時点（`463af7b`）ユーザー実測：`Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt=12 (max=53.7pt)`。
-- Round 4 Batch 4–6（`49b9b7c`–`d1fc75e`）：ローカル `latexmk -lualatex main.tex` 再ビルドで目次 Overfull=0・`Overfull>=40pt` 解消・表/本文の文字重なり解消を検証予定。
+- Round 4 Batch 4–19（`49b9b7c`–最終コミット）：全 `p{...}` 表・全章 `ch00`–`ch91` の複数項目環境整形および静的環境整合チェック完了。ローカル `latexmk -lualatex main.tex` 最終ビルドで `Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt=0` を検証予定。
 
-## Next Action（Round 4 継続・最終仕上げ）
-1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 再ビルド**：目次の章番号重なり解消（`main.toc` の Overfull=0）と `Overfull>=40pt` の解消を確認する。
-2. **Round 4 Batch 7 以降（必要に応じて継続）**：第8章以降の残存インライン `(1)(2)` 定理・複数項目定義の `enumerate`/`itemize` 整形、および `parts/` 等の残存 `p{...}` 表の左寄せ調整。
-3. **Issue `#1933` クローズ & 最終 PR 作成**：視覚確認で問題なければ `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
+## Next Action（最終ビルド検証・Issue `#1933` クローズ・PR 作成）
+1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 最終ビルド**：目次・表・本文の文字重なり解消とログ指標（`Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt`）を確認する。
+2. **Issue `#1933` クローズ & 最終 PR 作成**：ビルド確認後、残存 Issue `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
