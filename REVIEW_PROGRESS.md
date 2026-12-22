@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 3（`main.log` 検出の重大 `Overfull \hbox` >= 50pt 撲滅・横断レイアウト仕上げ）
-- **Last Updated**: 2026-12-23 05:30
-- **Latest Commit**: `cb470bb`（Round 3 Batch 6；直前 R3-5: `74fe5ed`, R3-4: `3798d0a`, R3-3: `93f9b00`, R3-2: `57c9d1f`, R3-1: `9f90f72`）
+- **Last Updated**: 2026-12-23 05:35
+- **Latest Commit**: `3a7f838`（Round 3 Batch 8 完了；R3-7: `ea11395`, R3-6: `cb470bb`, R3-5: `74fe5ed`, R3-4: `3798d0a`, R3-3: `93f9b00`, R3-2: `57c9d1f`, R3-1: `9f90f72`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -51,11 +51,13 @@
 - [x] Round 3 Batch 4: `ch61/s04, ch62/s06, ch60b/s02, ch29/s02, ch37b/s01, ch47/s03, ch33/s09, ch01/s07`（完了 `3798d0a` / 重大 `Overfull \hbox` 85--103pt の 15 箇所を `align*`/`\allowbreak` で整形・静的検証通過）
 - [x] Round 3 Batch 5: `ch57/s07, ch03/s08, ch59/s08, ch31/s01, ch14/s03b, ch52/s08, ch04/s11, ch76/s00`（完了 `74fe5ed` / 重大 `Overfull \hbox` 77--85pt の 9 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
 - [x] Round 3 Batch 6: `ch40/s06, ch51/s01, ch41/s03, ch08/s03, ch46/s07, ch51/s08, ch65/s10, ch67/s08`（完了 `cb470bb` / 重大 `Overfull \hbox` 64--76pt の 8 箇所を `align*`/`gather*` で整形・静的検証通過）
+- [x] Round 3 Batch 7: `ch38/s05, ch37/s07, ch45/s06, ch75/s05, ch66/s08, ch60c/s03, ch11/s03, ch65/s09`（完了 `ea11395` / 重大 `Overfull \hbox` 55--64pt の 8 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 8: `ch73/s05, ch57/s06, ch23/s02, ch42/s10, ch40/s10, ch46/s06`（完了 `3a7f838` / 重大 `Overfull \hbox` 51--55pt の最終 6 箇所を `align*`/`\allowbreak` で整形・静的検証通過）
 
 ## Open Issues Summary
-- GitHub 上のオープン Issue（実測確認済み）: **残り 1 件（`#1933` のみ）**（直近 295 件中 294 件を根拠・コミットハッシュ付きでクローズ完了）
+- GitHub 上のオープン Issue（実測確認済み）: **残り 1 件（`#1933` のみ）**（直近 295 件中 294 件を根拠・コミットハッシュ付きでクローズ完了；`#1933` はローカル `latexmk main` 確認後にクローズ）
 - Round 1 + Round 2 累計処理完了: **577 / 577 件（全件完了・保留 0 件）**
-- Round 3（`#1933` 収束作業）: `main.log` 検出の `Overfull \hbox >= 50pt` 全 90 箇所中 **75 箇所解消済み**（Batch 1–6：47 ファイル修正完了＋`ch00/s02` 誤帰属 1 箇所除外 → 残 **14 ファイル・14 箇所**）
+- Round 3（`#1933` 収束作業）: `main.log` 検出の `Overfull \hbox >= 50pt` 実在全 **89 / 89 箇所（61 ファイル）修正完了**（`ch00/s02` ログ誤帰属 1 件除外）
 
 ## Added / Updated Figures
 - **Batch 1（12 点）**: `ch02/s07.tex` (`fig:02-svd`), `ch02/s08.tex` (`fig:02-quadratic-forms`), `ch03/s04.tex` (`fig:03-implicit`, `fig:03-lagrange`), `ch03/s07.tex` (`fig:03-jacobian-coords`), `ch03/s08.tex` (`fig:03-gauss-stokes`), `ch04/s01.tex` (`fig:04-stereographic`), `ch04/s03.tex` (`fig:04-log-branch`), `ch04/s12.tex` (`fig:04-saddle-point`), `ch05/s02.tex` (`fig:05-quotient-two-origins`), `ch05/s04.tex` (`fig:05-urysohn`), `ch05/s06.tex` (`fig:05-sine-curve`)
@@ -92,10 +94,10 @@
 - 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- `main.log`（2026-12-22 20:07 時点）監査結果：Errors: 0 / Undefined refs: 0 / Multiply-defined labels: 0 / `Overfull \hbox >= 50pt`: 90 箇所検出 → **Round 3 Batch 1–6 で上位 75 箇所（64–220pt，47 ファイル）を解消済み**（残 14 ファイル・14 箇所：51–64pt）。
-- Public PDF synced: No（Batch 7–8 完了後にローカル `latexmk main` 全体再ビルドで確認）。
+- `main.log`（2026-12-22 20:07 時点）監査結果：Errors: 0 / Undefined refs: 0 / Multiply-defined labels: 0 / `Overfull \hbox >= 50pt`: 90 箇所検出 → **Round 3 Batch 1–8 で実在全 89 / 89 箇所（61 ファイル，51–220pt）を修正完了**。
+- Public PDF synced: Pending（ローカル `latexmk main` 全体再ビルドで 0 件収束を最終確認）。
 
-## Next Action（次セッション再開時の最初の1手）
-1. **Round 3 Batch 7（8 ファイル，55–64pt）**：`ch38/s05.tex` (L28), `ch37/s07.tex` (L195), `ch45/s06.tex` (L68), `ch75/s05.tex` (L15), `ch66/s08.tex` (L32–42), `ch60c/s03.tex` (L69), `ch11/s03.tex` (L11), `ch65/s09.tex` (L29) を修正・静的検証・コミット。
-2. **Round 3 Batch 8（最終 6 ファイル，51–55pt）**：`ch73/s05.tex` (L28), `ch57/s06.tex` (L94), `ch23/s02.tex` (L56–57), `ch42/s10.tex` (L54), `ch40/s10.tex` (L136), `ch46/s06.tex` (L112) を修正・静的検証・コミット。
-3. **最終ビルド・Issue `#1933` クローズ・PR 作成**：ローカル PowerShell で `git push origin review/autonomous-proofread-20261222` と `latexmk main` を実行し、`Overfull \hbox >= 50pt` の 0 件収束を確認後、`#1933` をコメント付きクローズして `review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
+## Next Action（最終仕上げ）
+1. **ローカル端末で `latexmk main` ビルド＆ログ検証**：Errors 0・Undefined refs/cites 0・`Overfull \hbox >= 50pt` 0 件を確認する。
+2. **リモートへ push**：`git push origin review/autonomous-proofread-20261222`。
+3. **Issue `#1933` クローズ & 最終 PR 作成**：ローカルビルド通過報告とともに `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR（Round 2 + Round 3 統合）を作成する。
