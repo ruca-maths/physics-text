@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
-- **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 19:30
-- **Latest Commit**: `e004a54`（Cross-Chapter Audit；直前 Batch 16C: `9608633`, Batch 16B: `c717973`, Batch 16A: `59791c9`）
+- **Current Round**: Round 2（残存 Issue 網羅対応）
+- **Last Updated**: 2026-12-22 19:25
+- **Latest Commit**: `f0762cc`（Round 2 Batch 2B；直前 R2-2A: `5960d6a`, R2-1B: `cf08d7e`, R2-1A: `cad5862`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -32,6 +32,11 @@
 - [x] Batch 16B: ch73, ch75（完了 / Issue 6 件処理：誤り修正 `#1916, #1940, #1941, #1959`・既修正確認 `#1937`・左巻き表記/電荷公式解説 `#2236`；Part 7 完了）
 - [x] Batch 16C: ch89, appA, frontmatter_preface, part7_intro（完了 / Issue 3 件処理：誤り修正 `#1962, #1970`・全体構成/部数/章順整合 `#1907`；Part 8・付録完了）
 - [x] Cross-Chapter Audit（完了 / 全 1,055 `.tex` 横断監査：実質重複ラベル 0・未定義参照 0・未解決引用 0・本文 `\LNeedRef` 0；`#1887, #1915, #1930, #1903, #1899` 修正・`#1880, #1901, #1902, #1942` 既修正確認・`#1906, #2021, #2110, #2116` を後続設計課題として整理）
+- [x] Round 2 Batch 1A: `preamble.tex, main.tex, vol4_qft.tex, ch91, ch00, ch79/s04, ch88/s02`（完了 `cad5862` / `#1931` 略目次幅・終章重複解消、`#1891` 参考文献 `sorting=anyt`・PDF しおり記号修正）
+- [x] Round 2 Batch 1B: `ch83/s08, ch84/s02, ch86/s04`（完了 `cf08d7e` / `#1900` 超過数式折り返し・3方式比較表幅修正、`#1874` 6箇所既修正確認）
+- [x] Round 2 Batch 2A: `ch66b/s01, ch67/s00, ch76/s04`（完了 `5960d6a` / `#2121` KG破綻・4成分スピノル必然性補足、`#1889` ch66b↔QFT 逆参照追加）
+- [x] Round 2 Batch 2B: `ch20/s09, ch88/s99, ch51/s08&s99, ch52/s09&s99, ch53/s08&s99`（完了 `f0762cc` / `#1904` 節末孤立演習4件を章末へ移設・重複コボルディズム演習刷新）
+- [ ] Round 2 Batch 3: `#1890`（巻末記号一覧・後半章 Lorentz 計量符号明記）、`#1888`（第7部章順検討）、`#1905`（第87章ほか章末演習拡充）＋残存 `[初学者視点]`/`[図・グラフ]` 既対応棚卸し・未対応分反映
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
@@ -77,5 +82,5 @@
 - Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–16C 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
-## Next Action（ローカル最終工程）
-- 全バッチおよび横断検証バッチが完了。ローカル環境で `latexmk main` による最終ビルド確認、`git push -u origin review/autonomous-proofread-20261222`、`gh pr create --base ruca-logic`、および検証済み Issue のクローズを実行する。
+## Next Action（次セッション再開時の最初の1手）
+- **Round 2 Batch 3** から再開：`#1890`（`backmatter_reference.tex` と後半各章の計量符号宣言）、`#1888`（第 7 部章配置の検証）、`#1905`（第 87 章など演習 1〜2 問の章の演習拡充）を順次処理し、その後 `open_issues.json` の未参照 100 件強（うち多数は Batch 4–8 で既対応済みの図・初学者提案）を既対応確認 vs 未対応分に仕分けて順次消化する。
