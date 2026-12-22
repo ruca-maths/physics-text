@@ -95,6 +95,56 @@ E_-(R)-E_{1s}=\frac{e^{-R}}{R(1-S(R))}\,g(R),\qquad g(R)\defeq e^{-R}(1+R)-1+\fr
 \end{enumerate}
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  % (a) 断熱ポテンシャル曲線 E_±(R) - E_{1s}
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-0.1,0) -- (5.9,0) node[right] {$R/a_0$};
+    \draw[->] (0,-1.25) -- (0,2.45) node[above] {$E(R)-E_{1s}$};
+    \node[above right,font=\small] at (0.1,2.1) {(a) 断熱ポテンシャル曲線};
+    % 解離閾値 E = E_{1s}
+    \node[above left,font=\scriptsize,gray!50!black] at (5.7,0.02) {解離閾値 $\mathrm{H}(1s)+\mathrm{H}^+$};
+    % 結合性曲線 E_+ - E_{1s}: 0.8/R^2 - 1.4/R + ... (R_eq ~ 2.5 で負の極小)
+    \draw[thick,blue!75!black,domain=0.85:5.5,samples=80] plot (\x,{2.2*exp(-1.1*\x)-1.35*exp(-0.52*\x)});
+    \fill[blue!75!black] (2.5,-0.23) circle (1.6pt);
+    \draw[->,blue!75!black] (2.5,-0.9) -- (2.5,-0.28);
+    \node[below,blue!75!black,font=\scriptsize] at (2.8,-0.88) {安定な共有結合 $E_+(R)<E_{1s}$};
+    % 反結合性曲線 E_- - E_{1s}: 正の単調減少
+    \draw[thick,red!75!black,domain=0.85:5.5,samples=70] plot (\x,{2.8*exp(-0.62*\x)});
+    \node[red!75!black,font=\footnotesize] at (2.7,1.15) {$E_-(R)$（反結合性）};
+    % 古典静電曲線 1/R + J(R) = e^{-2R}(1+1/R) > 0
+    \draw[thick,gray!70!black,dashed,domain=0.72:5.5,samples=70] plot (\x,{2.2*exp(-1.25*\x)*(1+0.6/\x)});
+    \node[gray!55!black,font=\scriptsize] at (3.75,0.42) {$\frac1R+J(R)>0$（古典静電）};
+  \end{scope}
+  % (b) 核間軸上の波動関数 ψ_+, ψ_-
+  \begin{scope}[xshift=7.3cm]
+    \node[above right,font=\small] at (-0.1,2.1) {(b) 核間軸上の軌道断面};
+    % 上段：結合性軌道 ψ_+
+    \begin{scope}[yshift=0.95cm]
+      \draw[->] (-0.1,0) -- (5.5,0) node[right] {$z$};
+      \fill[black] (1.6,0) circle (1.8pt) node[below,font=\scriptsize] {$R_A$};
+      \fill[black] (3.8,0) circle (1.8pt) node[below,font=\scriptsize] {$R_B$};
+      \draw[gray!65,dashed,domain=0.1:5.2,samples=60] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))});
+      \draw[gray!65,dashed,domain=0.1:5.2,samples=60] plot (\x,{0.65*exp(-0.85*abs(\x-3.8))});
+      \draw[thick,blue!75!black,domain=0.1:5.2,samples=80] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))+0.65*exp(-0.85*abs(\x-3.8))});
+      \node[blue!75!black,font=\footnotesize] at (2.7,0.92) {$\psi_+$（建設的干渉）};
+    \end{scope}
+    % 下段：反結合性軌道 ψ_-
+    \begin{scope}[yshift=-0.45cm]
+      \draw[->] (-0.1,0) -- (5.5,0) node[right] {$z$};
+      \fill[black] (1.6,0) circle (1.8pt) node[below,font=\scriptsize] {$R_A$};
+      \fill[black] (3.8,0) circle (1.8pt) node[below,font=\scriptsize] {$R_B$};
+      \draw[thick,red!75!black,domain=0.1:5.2,samples=80] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))-0.65*exp(-0.85*abs(\x-3.8))});
+      \fill[red!75!black] (2.7,0) circle (1.6pt);
+      \node[above right,red!75!black,font=\scriptsize] at (2.7,0.05) {節};
+      \node[red!75!black,font=\footnotesize] at (4.5,-0.58) {$\psi_-$（破壊的干渉）};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{水素分子イオン $\mathrm{H}_2^+$ の共有結合機構（命題~\ref{prop:59-h2plus}）．(a) 結合性 $E_+(R)$・反結合性 $E_-(R)$ の断熱ポテンシャル曲線と交換項を省いた古典静電曲線 $E_{1s}+\frac1R+J(R)$．(b) 核間軸上の結合性軌道 $\psi_+$（中点での建設的干渉）と反結合性軌道 $\psi_-$（中点の節）．}\label{fig:59-h2plus-bonding}
+\end{figure}
+
 \begin{remark}[共有結合の量子力学的機構：運動エネルギーの低下と交換干渉]
-命題~\ref{prop:59-h2plus} の式で交換項 $K(R)$ を無視した古典静電的エネルギー期待値 $\frac{1}{R}+J(R)=e^{-2R}(1+\frac{1}{R})>0$ はすべての $R>0$ で正（斥力）であり，純粋に静電的な引き合いだけでは $\mathrm{H}_2^+$ は結合しない．$\psi_+=\frac{\phi_A+\phi_B}{\sqrt{2(1+S)}}$ は両陽子間の中点領域で建設的干渉を起こして電子を非局在化させ，運動エネルギー（勾配 $\nabla\psi_+$）の低下と負の交換積分 $K(R)<0$ によって $E_+(R)<E_{1s}$ を実現する．これが量子力学に固有の\textbf{共有結合}（covalent bond）の機構である．なお原子軌道指数 $\zeta$ を変分パラメータとした最適化（および H$_2$ 分子の Heitler--London 理論）でも同一の交換干渉機構が結合を支配する．
+命題~\ref{prop:59-h2plus} の式で交換項 $K(R)$ を無視した古典静電的エネルギー期待値 $\frac{1}{R}+J(R)=e^{-2R}(1+\frac{1}{R})>0$ はすべての $R>0$ で正（斥力）であり，純粋に静電的な引き合いだけでは $\mathrm{H}_2^+$ は結合しない（図~\ref{fig:59-h2plus-bonding}(a)）．$\psi_+=\frac{\phi_A+\phi_B}{\sqrt{2(1+S)}}$ は両陽子間の中点領域で建設的干渉を起こして電子を非局在化させ（図~\ref{fig:59-h2plus-bonding}(b)），運動エネルギー（勾配 $\nabla\psi_+$）の低下と負の交換積分 $K(R)<0$ によって $E_+(R)<E_{1s}$ を実現する．これが量子力学に固有の\textbf{共有結合}（covalent bond）の機構である．なお原子軌道指数 $\zeta$ を変分パラメータとした最適化（および H$_2$ 分子の Heitler--London 理論）でも同一の交換干渉機構が結合を支配する．
 \end{remark}

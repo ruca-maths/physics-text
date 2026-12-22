@@ -41,6 +41,58 @@ $a_0=1$ として定まる級数は，比 $|a_{k+1}/a_k|\to0$ なので $\C$ 全
 よって $|u_0(r)|\ge c\,r^{l+1}e^{(\kappa-\varepsilon)r}-r^{l+1}e^{-\kappa r}p(r)$ は $L^2$ に属さない．級数が有限項で終わるのは，ある $n_r$ で分子 $2\kappa(n_r+l+1)-Z=0$ となるときに限り，そのとき $v_0$ は $n_r$ 次多項式で $u_0\in L^2$．
 \end{proof}
 
+部分波分解によって現れる有効動径ポテンシャル $V_{\mathrm{eff},l}(r)\defeq\frac{l(l+1)}{r^2}-\frac{Z}{r}$ と，補題~\ref{lem:59-radial} の動径解 $u_{nl}(r)=r^{l+1}e^{-\kappa r}v(r)$ が定める動径確率密度 $|u_{nl}(r)|^2$ の特徴を図~\ref{fig:59-radial-effective} に示す．$l=0$ では遠心力障壁がなく原点で $-\infty$ へ落ち込む一方，$l\ge 1$ では $\frac{l(l+1)}{r^2}$ が原点近傍に障壁をつくり，動径確率密度は原点付近で $r^{2l+2}$ の速さで平坦に立ち上がり，動径量子数 $n_r=n-l-1$ 個の節をもつ．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.88]
+  % (a) 有効動径ポテンシャル
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-0.1,0) -- (5.8,0) node[right] {$r$};
+    \draw[->] (0,-2.3) -- (0,2.2) node[above] {$V_{\mathrm{eff},l}(r)$};
+    \node[above right,font=\small] at (0.1,1.85) {(a) 有効動径ポテンシャル};
+    % l=0: -2/r
+    \draw[thick,blue!75!black,domain=0.88:5.4,samples=60] plot (\x,{-1.9/\x});
+    \node[blue!75!black,font=\footnotesize] at (1.55,-1.95) {$l=0$};
+    % l=1: 2/r^2 - 2/r (min at r=2, val=-0.5 -> scaled: 3.2/r^2 - 2.6/r, min at r=2.46, val=-0.53)
+    \draw[thick,red!75!black,domain=0.92:5.4,samples=70] plot (\x,{2.4/(\x*\x)-2.6/\x});
+    \node[red!75!black,font=\footnotesize] at (1.65,1.3) {$l=1$};
+    % l=2: 6/r^2 - 2.6/r
+    \draw[thick,green!55!black,dashed,domain=1.42:5.4,samples=70] plot (\x,{6.0/(\x*\x)-2.6/\x});
+    \node[green!55!black,font=\footnotesize] at (2.45,1.25) {$l=2$};
+    % 固有値 E_1, E_2
+    \draw[densely dotted,gray!80!black] (0,-1.35) -- (5.2,-1.35);
+    \node[left,font=\footnotesize] at (0,-1.35) {$E_1$};
+    \draw[densely dotted,gray!80!black] (0,-0.45) -- (5.2,-0.45);
+    \node[left,font=\footnotesize] at (0,-0.45) {$E_2$};
+    % 転回点（l=1, E_2）
+    \fill[red!75!black] (1.35,-0.45) circle (1.5pt);
+    \fill[red!75!black] (4.45,-0.45) circle (1.5pt);
+    \node[below,font=\scriptsize,gray!50!black] at (3.7,-0.48) {転回点};
+  \end{scope}
+  % (b) 動径確率密度 |u_{nl}(r)|^2
+  \begin{scope}[xshift=7.3cm]
+    \draw[->] (-0.1,0) -- (5.9,0) node[right] {$r$};
+    \draw[->] (0,-0.15) -- (0,2.2) node[above] {$|u_{nl}(r)|^2$};
+    \node[above right,font=\small] at (0.1,1.85) {(b) 動径確率密度};
+    % 1s: 4 r^2 e^{-2r} (x = r/2 -> 1s peak at x=0.5, let's scale r = 2.5*x)
+    \draw[thick,blue!75!black,domain=0:5.5,samples=80] plot (\x,{3.4*(\x)*(\x)*exp(-2.0*\x)*2.0});
+    \node[blue!75!black,font=\footnotesize] at (1.35,1.65) {$1s\,(n_r=0)$};
+    % 2s: (1 - r/2)^2 r^2 e^{-r} node at x=1.6
+    \draw[thick,green!55!black,dashed,domain=0:5.5,samples=90] plot (\x,{0.65*(\x)*(\x)*(1-\x/1.6)*(1-\x/1.6)*exp(-0.85*\x)*1.8});
+    \fill[green!55!black] (1.6,0) circle (1.6pt);
+    \node[below,green!55!black,font=\scriptsize] at (1.6,-0.08) {節 ($n_r=1$)};
+    \node[green!55!black,font=\footnotesize] at (4.4,0.95) {$2s\,(n_r=1)$};
+    % 2p: r^4 e^{-r}
+    \draw[thick,red!75!black,domain=0:5.5,samples=80] plot (\x,{0.38*(\x)*(\x)*(\x)*(\x)*exp(-1.15*\x)});
+    \node[red!75!black,font=\footnotesize] at (3.7,1.45) {$2p\,(l=1,\,n_r=0)$};
+    \draw[->,red!75!black] (0.95,0.45) -- (0.45,0.06);
+    \node[above,red!75!black,font=\scriptsize] at (0.95,0.45) {$\sim r^4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{水素原子の動径構造（補題~\ref{lem:59-radial}）．(a) 角運動量 $l=0,1,2$ に対する有効動径ポテンシャル $V_{\mathrm{eff},l}(r)=\frac{l(l+1)}{r^2}-\frac{Z}{r}$ と束縛準位 $E_1,E_2$．(b) $1s,2s,2p$ 状態の動径確率密度 $|u_{nl}(r)|^2$（節の数は $n_r=n-l-1$，原点近傍では $|u_{nl}(r)|^2\sim r^{2l+2}$）．}\label{fig:59-radial-effective}
+\end{figure}
+
 \paragraph{証明の見取り図．}
 まず減衰ポテンシャルに対する Weyl の定理（定理~\ref{thm:59-weyl}）で $\sigma_{\mathrm{ess}}(H)=[0,\infty)$ を確定させ，負のスペクトルを有限多重度の固有値のみに絞る．次に部分波分解（命題~\ref{prop:59-partial-wave}）で $H\psi=E\psi$（$E<0$）を各角運動量 $(l,m)$ の動径常微分方程式へ還元し，$H^2(\R^3)\subset L^\infty(\R^3)$（\chref{ch:58} 補題~\ref{lem:58-sobolev}）による原点近傍の正則性条件と無限遠での指数増大の排除（補題~\ref{lem:59-radial}）から，量子化条件 $E_n=-Z^2/(4n^2)$ と Laguerre 多項式型固有関数 $\psi_{nlm}\in H^2(\R^3)$ の構成，および多重度 $n^2$ を同時に得る．
 
@@ -81,5 +133,42 @@ $H=-\Delta-Z/|x|$ について
 \end{proof}
 
 \begin{remark}[縮退の起源]
-$m$ についての $2l+1$ 重の縮退は回転対称性（$\SO(3)$ の既約表現）による．異なる $l$ の間の縮退（\textbf{偶然縮退}）は，Coulomb 問題に特有の保存量である Runge--Lenz ベクトルによって生じる $\SO(4)$ 対称性の帰結である（\chref{ch:23}；Pauli 1926, Fock 1935）．微細構造（\chref{ch:67}）や Lamb シフト（\chref{ch:83}）はこの縮退を解く．
+$m$ についての $2l+1$ 重の縮退は回転対称性（$\SO(3)$ の既約表現）による．異なる $l$ の間の縮退（\textbf{偶然縮退}）は，Coulomb 問題に特有の保存量である Runge--Lenz ベクトルによって生じる $\SO(4)$ 対称性の帰結である（\chref{ch:23}；Pauli 1926, Fock 1935；図~\ref{fig:59-so4-degeneracy}）．微細構造（\chref{ch:67}）や Lamb シフト（\chref{ch:83}）はこの縮退を解く．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % 連続スペクトル領域 E >= 0
+  \fill[blue!10] (0,0) rectangle (6.6,0.75);
+  \draw[->] (-0.2,0) -- (6.8,0) node[right] {$l$};
+  \draw[->] (0,-3.5) -- (0,1.0) node[above] {$E$};
+  \node[blue!75!black,font=\footnotesize] at (3.3,0.38) {連続スペクトル $\sigma_{\mathrm{ess}}(H)=[0,\infty)$};
+  % 列ラベル l=0,1,2
+  \node[below,font=\small] at (1.3,-3.45) {$l=0\,(s)$};
+  \node[below,font=\small] at (3.3,-3.45) {$l=1\,(p)$};
+  \node[below,font=\small] at (5.3,-3.45) {$l=2\,(d)$};
+  % n=1: E_1 = -3.0
+  \draw[densely dotted,gray!70] (0,-3.0) -- (6.5,-3.0);
+  \node[left,font=\footnotesize] at (0,-3.0) {$E_1$};
+  \draw[very thick,blue!75!black] (0.75,-3.0) -- (1.85,-3.0) node[midway,above,font=\footnotesize] {$1s$};
+  \node[right,font=\footnotesize] at (6.55,-3.0) {$n=1$（多重度 $1^2=1$）};
+  % n=2: E_2 = -1.2
+  \draw[densely dotted,gray!70] (0,-1.2) -- (6.5,-1.2);
+  \node[left,font=\footnotesize] at (0,-1.2) {$E_2$};
+  \draw[very thick,red!75!black] (0.75,-1.2) -- (1.85,-1.2) node[midway,above,font=\footnotesize] {$2s$};
+  \draw[very thick,red!75!black] (2.75,-1.2) -- (3.85,-1.2) node[midway,above,font=\footnotesize] {$2p$};
+  \node[right,font=\footnotesize] at (6.55,-1.2) {$n=2$（多重度 $2^2=4$）};
+  % n=3: E_3 = -0.55
+  \draw[densely dotted,gray!70] (0,-0.55) -- (6.5,-0.55);
+  \node[left,font=\footnotesize] at (0,-0.55) {$E_3$};
+  \draw[very thick,green!55!black] (0.75,-0.55) -- (1.85,-0.55) node[midway,above,font=\footnotesize] {$3s$};
+  \draw[very thick,green!55!black] (2.75,-0.55) -- (3.85,-0.55) node[midway,above,font=\footnotesize] {$3p$};
+  \draw[very thick,green!55!black] (4.75,-0.55) -- (5.85,-0.55) node[midway,above,font=\footnotesize] {$3d$};
+  \node[right,font=\footnotesize] at (6.55,-0.55) {$n=3$（多重度 $3^2=9$）};
+  % 偶然縮退の注記
+  \draw[<->,red!65!black] (1.95,-1.2) -- (2.65,-1.2);
+  \node[below,red!65!black,font=\scriptsize] at (2.3,-1.25) {$\SO(4)$ 偶然縮退};
+\end{tikzpicture}
+\caption{水素原子の $(n,l)$ 偶然縮退準位図．異なる角運動量 $l=0,1,\dots,n-1$ の準位が同じエネルギー $E_n=-Z^2/(4n^2)$ に水平に揃い，合計の多重度は $\sum_{l=0}^{n-1}(2l+1)=n^2$ となる．}\label{fig:59-so4-degeneracy}
+\end{figure}

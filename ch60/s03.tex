@@ -24,8 +24,55 @@ $\mathcal A\defeq\{f\in C_\infty(\R)\st f(H)-f(H_0)\text{ はコンパクト}\}$
 \end{lemma}
 
 \begin{remark}
-補題~\ref{lem:60-propagation} は，エネルギーが正の範囲に制限された外向き（内向き）の自由な波束が，未来（過去）に向かって速さ $v$ 以上で原点から遠ざかることを，任意の多項式の速さの誤差で表す．証明は伸張の生成子のスペクトル表示（Mellin 変換）と非定常位相の方法による．なお $3$ 次元空間では $H_0$ と $D$ が運動量空間の角度変数 $L^2(S^2)$ に自明に作用するため $[f(H_0),P_\pm]$ はコンパクトではないが，以下の定理の証明では共役作用素をとることで交換子のコンパクト性を用いずに済ませられる．
+補題~\ref{lem:60-propagation} は，エネルギーが正の範囲に制限された外向き（内向き）の自由な波束が，未来（過去）に向かって速さ $v$ 以上で原点から遠ざかることを，任意の多項式の速さの誤差で表す（図~\ref{fig:60-enss-phasespace}）．証明は伸張の生成子のスペクトル表示（Mellin 変換）と非定常位相の方法による．なお $3$ 次元空間では $H_0$ と $D$ が運動量空間の角度変数 $L^2(S^2)$ に自明に作用するため $[f(H_0),P_\pm]$ はコンパクトではないが，以下の定理の証明では共役作用素をとることで交換子のコンパクト性を用いずに済ませられる．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % エネルギー帯 f(H_0): |p| in [p_min, p_max]
+  \fill[blue!10] (0,0.85) rectangle (4.6,2.0);
+  \fill[blue!10] (-4.6,-2.0) rectangle (0,-0.85);
+  \fill[red!10] (-4.6,0.85) rectangle (0,2.0);
+  \fill[red!10] (0,-2.0) rectangle (4.6,-0.85);
+  % ポテンシャル作用領域 |x| < r/2 + vt の強調（時刻 t=0 の |x| < r/2）
+  \fill[gray!22] (-1.05,-2.3) rectangle (1.05,2.3);
+  \draw[gray!65!black,dashed] (-1.05,-2.3) -- (-1.05,2.3);
+  \draw[gray!65!black,dashed] (1.05,-2.3) -- (1.05,2.3);
+  % F_r の境界 |x| = r
+  \draw[blue!75!black,densely dotted,thick] (2.1,-2.3) -- (2.1,2.3);
+  \draw[blue!75!black,densely dotted,thick] (-2.1,-2.3) -- (-2.1,2.3);
+  % 座標軸
+  \draw[->] (-4.8,0) -- (4.9,0) node[right] {$x$};
+  \draw[->] (0,-2.45) -- (0,2.55) node[above] {$p$};
+  % エネルギー帯境界線
+  \draw[gray!60,thin] (-4.6,0.85) -- (4.6,0.85);
+  \draw[gray!60,thin] (-4.6,2.0) -- (4.6,2.0);
+  \draw[gray!60,thin] (-4.6,-0.85) -- (4.6,-0.85);
+  \draw[gray!60,thin] (-4.6,-2.0) -- (4.6,-2.0);
+  \node[left,font=\scriptsize] at (-4.6,1.42) {$f(H_0)$ 帯};
+  \node[left,font=\scriptsize] at (-4.6,-1.42) {$f(H_0)$ 帯};
+  % 外向き P_+ の古典流線（第1・第3象限：t>0 で逃走）
+  \draw[->,very thick,blue!75!black] (2.25,1.42) -- (4.35,1.42);
+  \fill[blue!75!black] (2.25,1.42) circle (1.8pt);
+  \draw[->,very thick,blue!75!black] (-2.25,-1.42) -- (-4.35,-1.42);
+  \fill[blue!75!black] (-2.25,-1.42) circle (1.8pt);
+  % 内向き P_- の古典流線（第2・第4象限：t<0 で逃走、t>0 で原点方向へ）
+  \draw[->,thick,red!75!black,dashed] (-2.25,1.42) -- (-4.25,1.42);
+  \fill[red!75!black] (-2.25,1.42) circle (1.6pt);
+  \draw[->,thick,red!75!black,dashed] (2.25,-1.42) -- (4.25,-1.42);
+  \fill[red!75!black] (2.25,-1.42) circle (1.6pt);
+  % ラベル
+  \node[blue!75!black,font=\footnotesize,above] at (3.35,2.02) {外向き $P_+$ ($x\cdot p>0$, $t>0$ 逃走)};
+  \node[red!75!black,font=\footnotesize,above] at (-2.75,2.02) {内向き $P_-$ ($x\cdot p<0$, $t<0$ 逃走)};
+  \node[below,font=\scriptsize] at (1.05,-2.32) {$\tfrac{r}{2}$};
+  \node[below,font=\scriptsize] at (-1.05,-2.32) {$-\tfrac{r}{2}$};
+  \node[below,blue!75!black,font=\scriptsize] at (2.1,-2.32) {$r$};
+  \node[below,blue!75!black,font=\scriptsize] at (-2.1,-2.32) {$-r$};
+  \node[gray!45!black,font=\scriptsize,align=center] at (0,0.35) {$\bar F_{r/2+v|t|}$\\[-2pt](相互作用領域)};
+\end{tikzpicture}
+\caption{Enss の方法（定義~\ref{def:60-outgoing}・補題~\ref{lem:60-propagation}）における相空間 $(x,p)$ の外向き（$x\cdot p>0$，$P_+$）・内向き（$x\cdot p<0$，$P_-$）分解．エネルギー帯 $f(H_0)$（$|p|\in[p_{\min},p_{\max}]$）に制限された外向き波束は $|x|\ge r$（$F_r$ の台）から $t\ge 0$ で速さ $v<p_{\min}$ 以上で遠方へ逃走し，領域 $|x|<r/2+vt$（$\bar F_{r/2+vt}$）への残留は任意の多項式より速く減衰する．}\label{fig:60-enss-phasespace}
+\end{figure}
 
 \begin{lemma}[外向き状態の波動作用素]\label{lem:60-key}
 $f\in C_c^\infty((0,\infty))$ について
