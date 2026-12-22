@@ -8,6 +8,7 @@
 \usepackage{bm}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
 \usepackage{tikz-cd}
 \usetikzlibrary{arrows.meta,decorations.markings,calc}
 \usepackage{enumitem}
@@ -198,4 +199,30 @@
 \newcommand{\Lie}[1]{\mathfrak{#1}}
 
 \allowdisplaybreaks[2]
-\setlist{nosep,leftmargin=2.2em}
+\emergencystretch=2.5em
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=2.6em}
+
+% ---------- TOC layout: 3桁章番号・4桁ページ番号での文字重なりを防止 ----------
+\makeatletter
+\renewcommand{\@pnumwidth}{3.0em}
+\renewcommand{\@tocrmarg}{3.8em}
+\setcounter{tocdepth}{2}
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \setlength\@tempdima{5.5\zw}%
+      \def\numberline##1{\hb@xt@5.5\zw{##1\hfil}}%
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.8em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{5.3em}{4.8em}}
+\makeatother

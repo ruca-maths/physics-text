@@ -18,12 +18,13 @@
 
 \begin{definition}[命題論理の論理式]
 \index{めいだいへんすう@命題変数}\index{ろんりしき@論理式}%
-可算集合 $\mathrm{Var}=\{p_0,p_1,\dots\}$ の元を\textbf{命題変数}という．
-\textbf{論理式}の全体 $\mathrm{Form}$ は，次の規則で生成される記号列の最小の集合である．
-(i) 命題変数は論理式である．
-(ii) $\varphi$ が論理式ならば $(\neg\varphi)$ は論理式である．
-(iii) $\varphi,\psi$ が論理式ならば $(\varphi\to\psi)$ は論理式である．
-$\varphi\vee\psi$ を $(\neg\varphi)\to\psi$ の，$\varphi\wedge\psi$ を $\neg(\varphi\to\neg\psi)$ の，$\varphi\leftrightarrow\psi$ を $(\varphi\to\psi)\wedge(\psi\to\varphi)$ の略記とする．
+可算集合 $\mathrm{Var}=\{p_0,p_1,\dots\}$ の元を\textbf{命題変数}という．\textbf{論理式}の全体 $\mathrm{Form}$ は，次の規則で生成される記号列の最小の集合である．
+\begin{enumerate}[label=(\roman*)]
+\item 命題変数は論理式である．
+\item $\varphi$ が論理式ならば $(\neg\varphi)$ は論理式である．
+\item $\varphi,\psi$ が論理式ならば $(\varphi\to\psi)$ は論理式である．
+\end{enumerate}
+また，$\varphi\vee\psi$ を $(\neg\varphi)\to\psi$ の，$\varphi\wedge\psi$ を $\neg(\varphi\to\neg\psi)$ の，$\varphi\leftrightarrow\psi$ を $(\varphi\to\psi)\wedge(\psi\to\varphi)$ の略記とする．
 \end{definition}
 
 記号列 $w$ に対し，$w=su$（$u$ は空列でもよい）と書ける記号列 $s$ を $w$ の\textbf{始切片}\index{しせっぺん@始切片}といい，$u$ が空でないとき\textbf{真の始切片}\index{しんのしせっぺん@真の始切片}という．
@@ -42,12 +43,16 @@ $\varphi\vee\psi$ を $(\neg\varphi)\to\psi$ の，$\varphi\wedge\psi$ を $\neg
 
 \begin{definition}[付値]
 \index{ふち@付値}\index{こうしんしき@恒真式}\index{いみろんてききけつ@意味論的帰結}\index{じゅうそくかのう@充足可能}\index{じゅうそくふかのう@充足不可能}%
-写像 $v\colon\mathrm{Var}\to\{0,1\}$ を\textbf{付値}という．
-一意読み取りにより，$v$ は再帰的に $\bar v\colon\mathrm{Form}\to\{0,1\}$ に一意に延長される：
-$\bar v(\neg\varphi)=1-\bar v(\varphi)$，$\bar v(\varphi\to\psi)=0\Leftrightarrow(\bar v(\varphi)=1$ かつ $\bar v(\psi)=0)$．
-すべての付値について $\bar v(\varphi)=1$ となる $\varphi$ を\textbf{恒真式}（トートロジー）という．
-論理式の集合 $\Gamma$ のすべての元に対して $\bar v(\psi)=1$ となる付値 $v$ が存在するとき，$\Gamma$ は付値で\textbf{充足可能}であるといい，存在しないとき\textbf{充足不可能}であるという．
-論理式の集合 $\Gamma$ と論理式 $\varphi$ について，$\Gamma$ のすべての元を真にする付値が必ず $\varphi$ を真にするとき，$\varphi$ は $\Gamma$ の\textbf{意味論的帰結}であるといい，$\Gamma\models\varphi$ と書く．
+写像 $v\colon\mathrm{Var}\to\{0,1\}$ を\textbf{付値}という．一意読み取りにより，$v$ は再帰的に $\bar v\colon\mathrm{Form}\to\{0,1\}$ に一意に延長される：
+\[
+\bar v(\neg\varphi)=1-\bar v(\varphi),\qquad \bar v(\varphi\to\psi)=0\iff(\bar v(\varphi)=1\text{ かつ }\bar v(\psi)=0).
+\]
+これを用いて次の用語を定める．
+\begin{itemize}
+\item \textbf{恒真式}：すべての付値について $\bar v(\varphi)=1$ となる $\varphi$ を\textbf{恒真式}（トートロジー）という．
+\item \textbf{充足可能性}：論理式の集合 $\Gamma$ のすべての元に対して $\bar v(\psi)=1$ となる付値 $v$ が存在するとき，$\Gamma$ は付値で\textbf{充足可能}であるといい，存在しないとき\textbf{充足不可能}であるという．
+\item \textbf{意味論的帰結}：論理式の集合 $\Gamma$ と論理式 $\varphi$ について，$\Gamma$ のすべての元を真にする付値が必ず $\varphi$ を真にするとき，$\varphi$ は $\Gamma$ の\textbf{意味論的帰結}であるといい，$\Gamma\models\varphi$ と書く．
+\end{itemize}
 \end{definition}
 
 \begin{remark}[真理値表と実質含意の意味]\label{rem:00-material-implication}
@@ -105,9 +110,10 @@ $S\defeq\{a\in\{0,1\}^n\mid f(a)=1\}$ とおく．$S=\emptyset$ のときは $\v
 \text{(A2)}\ \ (\varphi\to(\psi\to\chi))\to((\varphi\to\psi)\to(\varphi\to\chi)),\\
 &\text{(A3)}\ \ (\neg\psi\to\neg\varphi)\to(\varphi\to\psi).
 \end{align*}
-推論規則は\textbf{三段論法}（モーダス・ポネンス，MP）「$\varphi$ と $\varphi\to\psi$ から $\psi$ を導く」のみである．
-論理式の集合 $\Gamma$ からの\textbf{証明}とは，論理式の有限列 $\theta_1,\dots,\theta_n$ で，各 $\theta_i$ が論理公理であるか，$\Gamma$ の元であるか，$j,k<i$ について $\theta_k=(\theta_j\to\theta_i)$ となっているものをいう．
-最後の論理式が $\varphi$ である証明が存在するとき $\Gamma\vdash\varphi$ と書き，$\varphi$ は $\Gamma$ から\textbf{証明可能}であるという．
+\begin{itemize}
+\item \textbf{推論規則}：\textbf{三段論法}（モーダス・ポネンス，MP）「$\varphi$ と $\varphi\to\psi$ から $\psi$ を導く」のみとする．
+\item \textbf{証明と証明可能性}：論理式の集合 $\Gamma$ からの\textbf{証明}とは，論理式の有限列 $\theta_1,\dots,\theta_n$ で，各 $\theta_i$ が論理公理であるか，$\Gamma$ の元であるか，$j,k<i$ について $\theta_k=(\theta_j\to\theta_i)$ となっているものをいう．最後の論理式が $\varphi$ である証明が存在するとき $\Gamma\vdash\varphi$ と書き，$\varphi$ は $\Gamma$ から\textbf{証明可能}であるという．
+\end{itemize}
 \end{definition}
 
 ここで公理 (A1),(A2) は直後の演繹定理（定理~\ref{thm:00-deduction-prop}）を成立させるための最小限の公理であり，公理 (A3) は対偶と背理法を担う公理である．
@@ -225,17 +231,18 @@ $\Gamma$ が充足不可能ならば $\Gamma\models\neg(p_0\to p_0)$，完全性
 
 \begin{definition}[一階の言語]
 \index{げんご@言語}\index{へんすう@変数}\index{こう@項}\index{げんしろんりしき@原子論理式}\index{ろんりしき@論理式}%
-\textbf{言語} $L$ とは，定数記号の集合，各 $n\ge1$ について $n$ 変数の関数記号の集合，$n$ 変数の関係記号の集合の組をいう．
-すべての言語は，論理記号 $\neg,\to,\forall,=$，括弧，可算個の\textbf{変数} $v_0,v_1,\dots$ を共通にもつ．
-\textbf{項}は，変数と定数記号から関数記号を有限回適用して得られる記号列である（$f$ が $n$ 変数で $t_1,\dots,t_n$ が項ならば $ft_1\cdots t_n$ は項）．
-\textbf{原子論理式}は $t_1=t_2$ と $Rt_1\cdots t_n$（$R$ は $n$ 変数の関係記号）である．
-\textbf{論理式}の全体は，次の規則で生成される記号列の最小の集合である．
-(i) 原子論理式は論理式である．
-(ii) $\varphi$ が論理式ならば $(\neg\varphi)$ は論理式である．
-(iii) $\varphi,\psi$ が論理式ならば $(\varphi\to\psi)$ は論理式である．
-(iv) $\varphi$ が論理式で $x$ が変数ならば $(\forall x\varphi)$ は論理式である．
-読みやすさのため，誤解のおそれがない限り外側の括弧は省略して書く．
-$\exists x\varphi$ は $\neg\forall x\neg\varphi$ の略記とし，$\vee,\wedge,\leftrightarrow$ は \S\ref{sec:00-3} と同様に略記する．
+\begin{itemize}
+\item \textbf{言語と変数}：\textbf{言語} $L$ とは，定数記号の集合，各 $n\ge1$ について $n$ 変数の関数記号の集合，$n$ 変数の関係記号の集合の組をいう．すべての言語は，論理記号 $\neg,\to,\forall,=$，括弧，可算個の\textbf{変数} $v_0,v_1,\dots$ を共通にもつ．
+\item \textbf{項と原子論理式}：\textbf{項}は，変数と定数記号から関数記号を有限回適用して得られる記号列である（$f$ が $n$ 変数で $t_1,\dots,t_n$ が項ならば $ft_1\cdots t_n$ は項）．\textbf{原子論理式}は $t_1=t_2$ と $Rt_1\cdots t_n$（$R$ は $n$ 変数の関係記号）である．
+\item \textbf{論理式}：\textbf{論理式}の全体は，次の規則で生成される記号列の最小の集合である．
+\begin{enumerate}[label=(\roman*)]
+\item 原子論理式は論理式である．
+\item $\varphi$ が論理式ならば $(\neg\varphi)$ は論理式である．
+\item $\varphi,\psi$ が論理式ならば $(\varphi\to\psi)$ は論理式である．
+\item $\varphi$ が論理式で $x$ が変数ならば $(\forall x\varphi)$ は論理式である．
+\end{enumerate}
+\end{itemize}
+読みやすさのため，誤解のおそれがない限り外側の括弧は省略して書く．$\exists x\varphi$ は $\neg\forall x\neg\varphi$ の略記とし，$\vee,\wedge,\leftrightarrow$ は \S\ref{sec:00-3} と同様に略記する．
 \end{definition}
 
 項と論理式は一意に読み取れる．
@@ -246,11 +253,12 @@ $\exists x\varphi$ は $\neg\forall x\neg\varphi$ の略記とし，$\vee,\wedge
 
 \begin{definition}[自由変数・代入]
 \index{そくばく@束縛}\index{じゆう@自由}\index{ぶん@文}\index{ぜんしょうへいほう@全称閉包}\index{だいにゅうかのう@代入可能}%
-論理式 $\varphi$ における変数 $x$ の出現が $\forall x$ の作用域の中にあるとき\textbf{束縛}されているといい，そうでないとき\textbf{自由}であるという．
-自由変数をもたない論理式を\textbf{文}という．
-論理式 $\varphi$ に現れるすべての自由変数を $x_1,\dots,x_k$ とするとき，$\forall x_1\cdots\forall x_k\varphi$ を $\varphi$ の\textbf{全称閉包}といい，$\bar\varphi$ などと表す（変数の並べ方によらず論理的に同値な文である）．
-$\varphi[t/x]$ は $\varphi$ の $x$ の自由な出現をすべて項 $t$ で置き換えた論理式を表す．
-$t$ が $\varphi$ において $x$ に\textbf{代入可能}であるとは，$x$ の自由な出現のどれも，$t$ に現れる変数 $y$ についての $\forall y$ の作用域の中にないことをいう（代入によって $t$ の変数が束縛されない）．
+論理式 $\varphi$ について次の用語を定める．
+\begin{itemize}
+\item \textbf{束縛変数と自由変数}：$\varphi$ における変数 $x$ の出現が $\forall x$ の作用域の中にあるとき\textbf{束縛}されているといい，そうでないとき\textbf{自由}であるという．自由変数をもたない論理式を\textbf{文}という．
+\item \textbf{全称閉包}：$\varphi$ に現れるすべての自由変数を $x_1,\dots,x_k$ とするとき，$\forall x_1\cdots\forall x_k\varphi$ を $\varphi$ の\textbf{全称閉包}といい，$\bar\varphi$ などと表す（変数の並べ方によらず論理的に同値な文である）．
+\item \textbf{代入と代入可能性}：$\varphi[t/x]$ は $\varphi$ の $x$ の自由な出現をすべて項 $t$ で置き換えた論理式を表す．$t$ が $\varphi$ において $x$ に\textbf{代入可能}であるとは，$x$ の自由な出現のどれも，$t$ に現れる変数 $y$ についての $\forall y$ の作用域の中にないことをいう（代入によって $t$ の変数が束縛されない）．
+\end{itemize}
 \end{definition}
 
 \begin{example}[代入可能性の反例：変数の捕獲]\label{ex:00-var-capture}
@@ -284,8 +292,10 @@ $\Gamma$ を満たす任意の構造と割り当てが $\varphi$ を満たすと
 \end{example}
 
 \begin{lemma}[一致補題と代入補題]\label{lem:00-substitution}
-(1) $s,s'$ が $\varphi$ の自由変数で一致すれば，$\mathfrak A\models\varphi[s]\Leftrightarrow\mathfrak A\models\varphi[s']$．
-(2) 項 $t$ が $\varphi$ において $x$ に代入可能ならば，$\mathfrak A\models\varphi[t/x][s]\Leftrightarrow\mathfrak A\models\varphi[s(x|t^{\mathfrak A}[s])]$．
+\begin{enumerate}
+\item $s,s'$ が $\varphi$ の自由変数で一致すれば，$\mathfrak A\models\varphi[s]\Leftrightarrow\mathfrak A\models\varphi[s']$．
+\item 項 $t$ が $\varphi$ において $x$ に代入可能ならば，$\mathfrak A\models\varphi[t/x][s]\Leftrightarrow\mathfrak A\models\varphi[s(x|t^{\mathfrak A}[s])]$．
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 (1) 項について $t^{\mathfrak A}[s]$ が $t$ の変数での値のみに依存することを項の帰納法で示し，論理式の帰納法に移る．$\forall y\varphi$ の場合，$s(y|a)$ と $s'(y|a)$ は $\varphi$ の自由変数で一致する．
@@ -313,8 +323,10 @@ $\Gamma$ を満たす任意の構造と割り当てが $\varphi$ を満たすと
 \end{remark}
 
 \begin{theorem}[演繹定理と一般化定理]\label{thm:00-deduction}
-(1) $\Gamma\cup\{\varphi\}\vdash\psi\Leftrightarrow\Gamma\vdash\varphi\to\psi$．
-(2) $\Gamma\vdash\varphi$ で，$x$ が $\Gamma$ のどの元にも自由に現れないならば $\Gamma\vdash\forall x\varphi$．
+\begin{enumerate}
+\item $\Gamma\cup\{\varphi\}\vdash\psi\Leftrightarrow\Gamma\vdash\varphi\to\psi$．
+\item $\Gamma\vdash\varphi$ で，$x$ が $\Gamma$ のどの元にも自由に現れないならば $\Gamma\vdash\forall x\varphi$．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 (1) 定理~\ref{thm:00-deduction-prop} の証明は (A1), (A2) と MP しか用いないので，そのまま通用する（(A1), (A2) の代入例は (Q1) に含まれる）．
@@ -477,9 +489,11 @@ $x\subset y$ は $\forall z(z\in x\to z\in y)$ の略記である．また $x\su
 
 \begin{proposition}[基本的な構成]\label{prop:00-basic-sets}
 \index{いちげんしゅうごう@一元集合}\index{にげんしゅうごう@二元集合}\index{きょうつうぶぶん@共通部分}\index{さしゅうごう@差集合}%
-(1) 元をもたない集合 $\emptyset$ がただ一つ存在する．
-(2) 任意の $x,y$ について $\{x,y\}$（元がちょうど $x,y$ である集合），$\bigcup x$（$x$ の元の元の全体），$\mathcal P(x)$（$x$ の部分集合の全体），$\{z\in x\mid\varphi(z)\}$ がただ一つ存在する．とくに $\{x\}\defeq\{x,x\}$ を\textbf{一元集合}，$x\ne y$ のときの $\{x,y\}$ を\textbf{二元集合}とよび，$x\cup y\defeq\bigcup\{x,y\}$，$x\cap y\defeq\{z\in x\mid z\in y\}$（\textbf{共通部分}），$x\setminus y\defeq\{z\in x\mid z\notin y\}$（\textbf{差集合}），および $x\ne\emptyset$ に対し $\bigcap x\defeq\{z\in\bigcup x\mid\forall w\in x\,(z\in w)\}$ が定まる．
-(3) すべての集合を元とする集合は存在しない（\textbf{Russell}）．
+\begin{enumerate}
+\item 元をもたない集合 $\emptyset$ がただ一つ存在する．
+\item 任意の $x,y$ について $\{x,y\}$（元がちょうど $x,y$ である集合），$\bigcup x$（$x$ の元の元の全体），$\mathcal P(x)$（$x$ の部分集合の全体），$\{z\in x\mid\varphi(z)\}$ がただ一つ存在する．とくに $\{x\}\defeq\{x,x\}$ を\textbf{一元集合}，$x\ne y$ のときの $\{x,y\}$ を\textbf{二元集合}とよび，$x\cup y\defeq\bigcup\{x,y\}$，$x\cap y\defeq\{z\in x\mid z\in y\}$（\textbf{共通部分}），$x\setminus y\defeq\{z\in x\mid z\notin y\}$（\textbf{差集合}），および $x\ne\emptyset$ に対し $\bigcap x\defeq\{z\in\bigcup x\mid\forall w\in x\,(z\in w)\}$ が定まる．
+\item すべての集合を元とする集合は存在しない（\textbf{Russell}）．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 一意性はいずれも外延性から．
@@ -490,7 +504,10 @@ $x\subset y$ は $\forall z(z\in x\to z\in y)$ の略記である．また $x\su
 
 \begin{definition}[クラス]
 \index{くらす@クラス}\index{しんのくらす@真のクラス}\index{くらすかんすう@クラス関数}%
-論理式 $\varphi(z)$ で定まる集まり $\{z\mid\varphi(z)\}$ を\textbf{クラス}という．クラスは ZFC の対象ではなく論理式の略記である．集合でないクラス（例：すべての集合のクラス $V$，すべての順序数のクラス $\mathrm{Ord}$）を\textbf{真のクラス}という．また，任意の $x$ に対しただ一つの $y$ を定める（$\forall x\,\exists!y\,\psi(x,y)$ を満たす）論理式 $\psi(x,y)$ が定める対応 $x\mapsto y$ を\textbf{クラス関数}といい，$G(x)=y$ のように書く．
+\begin{itemize}
+\item \textbf{クラスと真のクラス}：論理式 $\varphi(z)$ で定まる集まり $\{z\mid\varphi(z)\}$ を\textbf{クラス}という（ZFC の対象ではなく論理式の略記である）．集合でないクラス（例：すべての集合のクラス $V$，すべての順序数のクラス $\mathrm{Ord}$）を\textbf{真のクラス}という．
+\item \textbf{クラス関数}：任意の $x$ に対しただ一つの $y$ を定める（$\forall x\,\exists!y\,\psi(x,y)$ を満たす）論理式 $\psi(x,y)$ が定める対応 $x\mapsto y$ を\textbf{クラス関数}といい，$G(x)=y$ のように書く．
+\end{itemize}
 \end{definition}
 
 \subsection{順序対・関係・写像}
@@ -536,12 +553,14 @@ $\Leftarrow$ は明らか．$\Rightarrow$：$x=y$ ならば $(x,y)=\{\{x\}\}$ �
 
 \begin{definition}[集合族の非交和と順序関係の基本語彙]\label{def:00-disjoint-order}
 \index{ひこうわ@非交和}\index{ちょくわ@直和}\index{ぜんじゅんじょ@前順序}\index{ゆうこうしゅうごう@有向集合}%
-集合族 $\{A_i\}_{i\in I}$ に対し，その\textbf{非交和}（または集合の\textbf{直和}）を
+\begin{itemize}
+\item \textbf{非交和（直和）}：集合族 $\{A_i\}_{i\in I}$ に対し，その\textbf{非交和}（または集合の\textbf{直和}）を
 \[
 \bigsqcup_{i\in I}A_i\defeq\bigcup_{i\in I}\bigl(\{i\}\times A_i\bigr)\subset I\times\bigcup_{i\in I}A_i
 \]
 で定め，各 $j\in I$ に対する単射 $\iota_j\colon A_j\to\bigsqcup_{i\in I}A_i$，$a\mapsto(j,a)$ を標準包含写像という．
-また集合 $X$ 上の関係 $\preceq$ が反射的（$\forall x\,(x\preceq x)$）かつ推移的（$\forall x,y,z\,(x\preceq y\wedge y\preceq z\Rightarrow x\preceq z)$）であるとき\textbf{前順序}という（さらに反対称的であるとき半順序という；\S\ref{sec:00-card}）．空でない前順序集合 $(X,\preceq)$ において任意の $x,y\in X$ に対し $x\preceq z$ かつ $y\preceq z$ となる $z\in X$ が存在するとき，$(X,\preceq)$ を\textbf{有向集合}という（上界・下界・上限・下限は \S\ref{sec:00-ord} および \chref{ch:00} \S\ref{sec:00-5} で定める）．
+\item \textbf{前順序と有向集合}：集合 $X$ 上の関係 $\preceq$ が反射的（$\forall x\,(x\preceq x)$）かつ推移的（$\forall x,y,z\,(x\preceq y\wedge y\preceq z\Rightarrow x\preceq z)$）であるとき\textbf{前順序}という（さらに反対称的であるとき半順序という；\S\ref{sec:00-card}）．空でない前順序集合 $(X,\preceq)$ において任意の $x,y\in X$ に対し $x\preceq z$ かつ $y\preceq z$ となる $z\in X$ が存在するとき，$(X,\preceq)$ を\textbf{有向集合}という（上界・下界・上限・下限は \S\ref{sec:00-ord} および \chref{ch:00} \S\ref{sec:00-5} で定める）．
+\end{itemize}
 \end{definition}
 
 \begin{proposition}[像・逆像の集合演算則]\label{prop:00-image-preimage}
@@ -562,9 +581,10 @@ $\Leftarrow$ は明らか．$\Rightarrow$：$x=y$ ならば $(x,y)=\{\{x\}\}$ �
 
 \begin{proposition}[写像の標準分解と商集合の普遍性]\label{prop:00-canonical-factorization}
 \index{しょうしゃぞう@商写像}\index{しゃぞうのひょうじゅんぶんかい@写像の標準分解}\index{ふへんせい@普遍性}%
-(1)（商集合の普遍性）$A$ 上の同値関係 $\sim$ に対する全射 $\pi\colon A\to A/{\sim}$，$\pi(a)\defeq[a]$ を\textbf{商写像}という．任意の写像 $g\colon A\to C$ であって「$a\sim a'\Rightarrow g(a)=g(a')$」を満たすものに対し，$\bar g\circ\pi=g$ を満たす写像 $\bar g\colon A/{\sim}\to C$ がただ一つ存在する．
-
-(2)（\textbf{写像の標準分解}）任意の写像 $f\colon A\to B$ に対し，関係 $a\sim_f a'\defiff f(a)=f(a')$ は $A$ 上の同値関係であり，商写像 $\pi\colon A\to A/{\sim_f}$，全単射 $\bar f\colon A/{\sim_f}\to f(A)$（$\bar f([a])\defeq f(a)$），および包含写像 $\iota\colon f(A)\hookrightarrow B$（$\iota(y)\defeq y$）の合成として $f=\iota\circ\bar f\circ\pi$ と一意に分解される．
+\begin{enumerate}
+\item （商集合の普遍性）$A$ 上の同値関係 $\sim$ に対する全射 $\pi\colon A\to A/{\sim}$，$\pi(a)\defeq[a]$ を\textbf{商写像}という．任意の写像 $g\colon A\to C$ であって「$a\sim a'\Rightarrow g(a)=g(a')$」を満たすものに対し，$\bar g\circ\pi=g$ を満たす写像 $\bar g\colon A/{\sim}\to C$ がただ一つ存在する．
+\item （\textbf{写像の標準分解}）任意の写像 $f\colon A\to B$ に対し，関係 $a\sim_f a'\defiff f(a)=f(a')$ は $A$ 上の同値関係であり，商写像 $\pi\colon A\to A/{\sim_f}$，全単射 $\bar f\colon A/{\sim_f}\to f(A)$（$\bar f([a])\defeq f(a)$），および包含写像 $\iota\colon f(A)\hookrightarrow B$（$\iota(y)\defeq y$）の合成として $f=\iota\circ\bar f\circ\pi$ と一意に分解される．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 (1) $\bar g([a])\defeq g(a)$ とおくと，$[a]=[a']\iff a\sim a'\Rightarrow g(a)=g(a')$ より $\bar g$ は well-defined であり $\bar g(\pi(a))=g(a)$ を満たす．一意性：$\bar g'\circ\pi=g$ ならば任意の $[a]\in A/{\sim}$ に対し $\bar g'([a])=\bar g'(\pi(a))=g(a)=\bar g([a])$．
@@ -606,10 +626,12 @@ $S(x)=x\cup\{x\}$ を $x$ の\textbf{後者}という．$\emptyset\in X$ かつ 
 具体的に展開すると $0=\emptyset$，$1=\{0\}=\{\emptyset\}$，$2=\{0,1\}=\{\emptyset,\{\emptyset\}\}$，$3=\{0,1,2\}$ であり，各自然数 $n$ は $n$ より小さい自然数全体の集合 $\{0,1,\dots,n-1\}$ となっている．これにより $n$ はちょうど $n$ 個の元をもち，直後の算術における大小関係は所属関係 $m\in n$ として表される．
 
 \begin{theorem}[Peano の公理]\label{thm:00-peano}
-(1) $0\in\N$，$n\in\N\Rightarrow S(n)\in\N$．
-(2) $S(n)\ne0$．
-(3) $S(m)=S(n)\Rightarrow m=n$．
-(4)（\textbf{数学的帰納法}）$A\subset\N$ が $0\in A$ かつ $n\in A\Rightarrow S(n)\in A$ を満たせば $A=\N$．
+\begin{enumerate}
+\item $0\in\N$，$n\in\N\Rightarrow S(n)\in\N$．
+\item $S(n)\ne0$．
+\item $S(m)=S(n)\Rightarrow m=n$．
+\item （\textbf{数学的帰納法}）$A\subset\N$ が $0\in A$ かつ $n\in A\Rightarrow S(n)\in A$ を満たせば $A=\N$．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 (1)(4) は定義から（$A$ は帰納的なので $\N\subset A$）．(2) $n\in S(n)$ なので $S(n)\ne\emptyset$．
@@ -635,9 +657,11 @@ $n\in B$ で $(n,b)\in h$ がただ一つとする．$(S(n),c)\in h$, $c\ne g(n,
 
 \begin{definition}[演算と全順序・整列集合]
 \index{けつごうてき@結合的}\index{かかん@可換}\index{たんいげん@単位元}\index{ぶんぱいほうそく@分配法則}\index{ひはんしゃてき@非反射的}\index{さんぶんりつ@三分律}\index{ぜんじゅんじょ@全順序}\index{さいしょうげん@最小元}\index{せいれつしゅうごう@整列集合}\index{せいれつせい@整列性}%
-集合 $X$ 上の二項演算 $* \colon X\times X\to X$ が任意の $x,y,z\in X$ について $(x*y)*z=x*(y*z)$ を満たすとき\textbf{結合的}，$x*y=y*x$ を満たすとき\textbf{可換}といい，すべての $x\in X$ について $x*e=e*x=x$ となる元 $e\in X$ を\textbf{単位元}という．加法 $+$ と乗法 $\cdot$ が $x\cdot(y+z)=x\cdot y+x\cdot z$ および $(y+z)\cdot x=y\cdot x+z\cdot x$ を満たすことを\textbf{分配法則}という．
-集合 $X$ 上の関係 $<$ が\textbf{非反射的}（$\forall x\in X\,(x\not<x)$）かつ推移的（$\forall x,y,z\in X\,(x<y\wedge y<z\Rightarrow x<z)$）で，任意の $x,y\in X$ について $x<y$, $x=y$, $y<x$ のちょうど一つが成り立つ（\textbf{三分律}；非反射的・推移的ならば「$x\ne y\Rightarrow x<y$ または $y<x$」と同値）とき，$<$ を（狭義の）\textbf{全順序}といい，$x\le y\defiff(x<y$ または $x=y)$ と定める．
-空でない部分集合 $S\subset X$ の元 $m\in S$ がすべての $x\in S$ に対して $m\le x$ を満たすとき $m$ を $S$ の\textbf{最小元}という．空でない任意の部分集合が最小元をもつ全順序集合を\textbf{整列集合}といい，この性質を\textbf{整列性}という．
+\begin{itemize}
+\item \textbf{二項演算の法則}：集合 $X$ 上の二項演算 $* \colon X\times X\to X$ が任意の $x,y,z\in X$ について $(x*y)*z=x*(y*z)$ を満たすとき\textbf{結合的}，$x*y=y*x$ を満たすとき\textbf{可換}といい，すべての $x\in X$ について $x*e=e*x=x$ となる元 $e\in X$ を\textbf{単位元}という．加法 $+$ と乗法 $\cdot$ が $x\cdot(y+z)=x\cdot y+x\cdot z$ および $(y+z)\cdot x=y\cdot x+z\cdot x$ を満たすことを\textbf{分配法則}という．
+\item \textbf{全順序}：集合 $X$ 上の関係 $<$ が\textbf{非反射的}（$\forall x\in X\,(x\not<x)$）かつ推移的（$\forall x,y,z\in X\,(x<y\wedge y<z\Rightarrow x<z)$）で，任意の $x,y\in X$ について $x<y$, $x=y$, $y<x$ のちょうど一つが成り立つ（\textbf{三分律}；非反射的・推移的ならば「$x\ne y\Rightarrow x<y$ または $y<x$」と同値）とき，$<$ を（狭義の）\textbf{全順序}といい，$x\le y\defiff(x<y$ または $x=y)$ と定める．
+\item \textbf{最小元と整列集合}：空でない部分集合 $S\subset X$ の元 $m\in S$ がすべての $x\in S$ に対して $m\le x$ を満たすとき $m$ を $S$ の\textbf{最小元}という．空でない任意の部分集合が最小元をもつ全順序集合を\textbf{整列集合}といい，この性質を\textbf{整列性}という．
+\end{itemize}
 \end{definition}
 
 \begin{proposition}\label{prop:00-arith}
@@ -771,7 +795,12 @@ $F(\alpha)$ を「$\alpha+1$-近似の $\alpha$ での値」と定めればよ�
 
 \begin{definition}[順序を保つ写像・順序同型]
 \index{じゅんじょをたもつ@順序を保つ}\index{じゅんじょどうけい@順序同型}%
-全順序集合（または半順序集合）$(X,<_X)$ から $(Y,<_Y)$ への写像 $f\colon X\to Y$ が\textbf{順序を保つ}とは，任意の $x_1,x_2\in X$ について $x_1<_X x_2\Rightarrow f(x_1)<_Y f(x_2)$ を満たすことをいう．全単射 $f\colon X\to Y$ であって $f$ と $f^{-1}$ がともに順序を保つもの（全順序のときは順序を保つ全単射と同値）を\textbf{順序同型}といい，順序同型が存在するとき $(X,<_X)\cong(Y,<_Y)$ と書く．また $x\in X$ に対し $X_x\defeq\{y\in X\mid y<x\}$ を $x$ による（順序集合の）\textbf{始切片}という．
+全順序集合（または半順序集合）$(X,<_X)$，$(Y,<_Y)$ について次を定める．
+\begin{itemize}
+\item \textbf{順序を保つ写像}：写像 $f\colon X\to Y$ が任意の $x_1,x_2\in X$ について $x_1<_X x_2\Rightarrow f(x_1)<_Y f(x_2)$ を満たすとき，\textbf{順序を保つ}という．
+\item \textbf{順序同型}：全単射 $f\colon X\to Y$ であって $f$ と $f^{-1}$ がともに順序を保つもの（全順序のときは順序を保つ全単射と同値）を\textbf{順序同型}といい，順序同型が存在するとき $(X,<_X)\cong(Y,<_Y)$ と書く．
+\item \textbf{始切片}：$x\in X$ に対し $X_x\defeq\{y\in X\mid y<x\}$ を $x$ による（順序集合の）\textbf{始切片}という．
+\end{itemize}
 \end{definition}
 
 \begin{theorem}[整列集合の分類]\label{thm:00-ordinal-iso}
@@ -851,9 +880,11 @@ $X$ の部分集合 $A$ とその上の整列順序の組 $(A,<)$ の全体 $\ma
 
 \begin{definition}[半順序と Zorn の補題]
 \index{はんじゅんじょ@半順序}\index{はんたいしょうてき@反対称的}\index{さ@鎖}\index{きょくだいげん@極大元}\index{Zornのほだい@Zorn の補題}\index{せいれつかのうていり@整列可能定理}%
-集合 $P$ 上の反射的・\textbf{反対称的}（$\forall x,y\in P\,(x\le y\wedge y\le x\Rightarrow x=y)$）・推移的な関係 $\le$ を\textbf{半順序}といい，$x<y\defiff(x\le y\wedge x\ne y)$ と定める．任意の二元が $x\le y$ または $y\le x$ を満たす（比較可能な）部分集合を\textbf{鎖}という．$m\in P$ で $m<x$ となる $x$ がないとき $m$ を\textbf{極大元}という．
-\textbf{Zorn の補題}：空でない半順序集合で，すべての鎖が上界をもつならば，極大元が存在する．
-\textbf{整列可能定理}：任意の集合上に整列順序が存在する．
+\begin{itemize}
+\item \textbf{半順序・鎖・極大元}：集合 $P$ 上の反射的・\textbf{反対称的}（$\forall x,y\in P\,(x\le y\wedge y\le x\Rightarrow x=y)$）・推移的な関係 $\le$ を\textbf{半順序}といい，$x<y\defiff(x\le y\wedge x\ne y)$ と定める．任意の二元が $x\le y$ または $y\le x$ を満たす（比較可能な）部分集合を\textbf{鎖}といい，$m<x$ となる $x\in P$ がない元 $m\in P$ を\textbf{極大元}という．
+\item \textbf{Zorn の補題}：空でない半順序集合で，すべての鎖が上界をもつならば，極大元が存在する．
+\item \textbf{整列可能定理}：任意の集合上に整列順序が存在する．
+\end{itemize}
 \end{definition}
 
 \begin{example}[極大元と最大元の違い，および鎖]\label{ex:00-maximal-vs-maximum}
@@ -889,7 +920,10 @@ $P\defeq\{F\subset\N\mid F\text{ は有限集合}\}$ に包含関係 $\subset$ �
 
 \begin{definition}[対等と可算性]
 \index{たいとう@対等}\index{かさんむげん@可算無限}\index{かさん@可算}%
-集合 $A$ から $B$ への単射があるとき $|A|\le|B|$，全単射があるとき $|A|=|B|$（\textbf{対等}）と書く．$|A|\le|B|$ かつ $|A|\ne|B|$ のとき $|A|<|B|$．$|A|=|\N|$ のとき\textbf{可算無限}，有限または可算無限のとき\textbf{可算}という．
+\begin{itemize}
+\item 集合 $A$ から $B$ への単射があるとき $|A|\le|B|$，全単射があるとき $|A|=|B|$（\textbf{対等}）と書き，$|A|\le|B|$ かつ $|A|\ne|B|$ のとき $|A|<|B|$ と書く．
+\item $|A|=|\N|$ のとき\textbf{可算無限}，有限または可算無限のとき\textbf{可算}という．
+\end{itemize}
 \end{definition}
 
 \begin{theorem}[Schröder--Bernstein]\label{thm:00-schroeder-bernstein}
@@ -910,7 +944,10 @@ $a\mapsto\{a\}$ は単射．全射 $f\colon A\to\mathcal P(A)$ があれば $D=\
 
 \begin{definition}[基数]
 \index{きすう@基数}%
-（AC の下で）任意の集合 $A$ は整列可能なので，$A$ と対等な順序数が存在する．その最小のものを $A$ の\textbf{基数}（濃度）$|A|$ と同一視する．どの小さい順序数とも対等でない順序数を\textbf{基数}という．無限基数を小さい順に並べたものを $\aleph_0=\omega<\aleph_1<\cdots<\aleph_\alpha<\cdots$ と書く（$\aleph_0$ は「アレフ・ゼロ」と読み，$\aleph_{\alpha+1}=h(\aleph_\alpha)$ は $\aleph_\alpha$ の次の基数である）．基数の和・積・冪を $\kappa+\lambda=|\kappa\sqcup\lambda|$, $\kappa\lambda=|\kappa\times\lambda|$, $\kappa^\lambda=|\kappa^\lambda|$ で定める．ここで $\kappa\sqcup\lambda\defeq(\kappa\times\{0\})\cup(\lambda\times\{1\})$ は\textbf{非交和}\index{ひこうわ@非交和}であり，$\kappa^\lambda=|\kappa^\lambda|$ の右辺の $\kappa^\lambda$ は $\lambda$ から $\kappa$ への写像の集合（\S\ref{sec:00-3s} の $B^A$）を表す．
+\begin{itemize}
+\item \textbf{基数と濃度}：（AC の下で）任意の集合 $A$ は整列可能なので，$A$ と対等な順序数が存在する．その最小のものを $A$ の\textbf{基数}（濃度）$|A|$ と同一視する．どの小さい順序数とも対等でない順序数を\textbf{基数}といい，無限基数を小さい順に並べたものを $\aleph_0=\omega<\aleph_1<\cdots<\aleph_\alpha<\cdots$ と書く（$\aleph_0$ は「アレフ・ゼロ」と読み，$\aleph_{\alpha+1}=h(\aleph_\alpha)$ は $\aleph_\alpha$ の次の基数である）．
+\item \textbf{基数の演算}：基数の和・積・冪を $\kappa+\lambda=|\kappa\sqcup\lambda|$, $\kappa\lambda=|\kappa\times\lambda|$, $\kappa^\lambda=|\kappa^\lambda|$ で定める．ここで $\kappa\sqcup\lambda\defeq(\kappa\times\{0\})\cup(\lambda\times\{1\})$ は\textbf{非交和}\index{ひこうわ@非交和}であり，$\kappa^\lambda=|\kappa^\lambda|$ の右辺の $\kappa^\lambda$ は $\lambda$ から $\kappa$ への写像の集合（\S\ref{sec:00-3s} の $B^A$）を表す．
+\end{itemize}
 \end{definition}
 
 \begin{theorem}[Hessenberg]\label{thm:00-hessenberg}
@@ -946,7 +983,12 @@ $\kappa$ についての超限帰納法．$\kappa\times\kappa$ に次の整列�
 
 \begin{definition}[共終数・正則基数・到達不能基数]\label{def:00-cofinality}
 \index{きょうしゅうすう@共終数}\index{ひゆうかい@非有界}\index{せいそく@正則}\index{きょうきょくげん@強極限}\index{とうたつふのうきすう@（強）到達不能基数}%
-無限基数 $\kappa$ の部分集合 $A\subset\kappa$ が（$\kappa$ 内で）\textbf{非有界}であるとは，任意の $\alpha<\kappa$ に対して $\alpha\le\beta$ となる $\beta\in A$ が存在すること（$\kappa$ 内に上界をもたないこと）をいう．$\kappa$ の\textbf{共終数} $\operatorname{cf}\kappa$ は，$\kappa$ の非有界な部分集合の濃度の最小値である．$\operatorname{cf}\kappa=\kappa$ のとき\textbf{正則}という（同値に，濃度 $<\kappa$ の集合を濃度 $<\kappa$ 個合わせた和は濃度 $<\kappa$：系~\ref{cor:00-countable-union} の証明と同様）．$\lambda<\kappa\Rightarrow2^\lambda<\kappa$ のとき\textbf{強極限}といい，非可算・正則・強極限な基数を\textbf{（強）到達不能基数}という．
+無限基数 $\kappa$ について次の用語を定める．
+\begin{itemize}
+\item \textbf{非有界と共終数}：部分集合 $A\subset\kappa$ が（$\kappa$ 内で）\textbf{非有界}であるとは，任意の $\alpha<\kappa$ に対して $\alpha\le\beta$ となる $\beta\in A$ が存在すること（$\kappa$ 内に上界をもたないこと）をいう．$\kappa$ の\textbf{共終数} $\operatorname{cf}\kappa$ は，$\kappa$ の非有界な部分集合の濃度の最小値である．
+\item \textbf{正則基数}：$\operatorname{cf}\kappa=\kappa$ のとき\textbf{正則}という（同値に，濃度 $<\kappa$ の集合を濃度 $<\kappa$ 個合わせた和は濃度 $<\kappa$：系~\ref{cor:00-countable-union} の証明と同様）．
+\item \textbf{強極限・到達不能基数}：$\lambda<\kappa\Rightarrow2^\lambda<\kappa$ のとき\textbf{強極限}といい，非可算・正則・強極限な基数を\textbf{（強）到達不能基数}という．
+\end{itemize}
 \end{definition}
 
 \begin{example}[正則基数 $\omega$ と特異基数 $\aleph_\omega$]\label{ex:00-cofinality-ex}
@@ -1039,8 +1081,10 @@ $V_\kappa$ は推移的なので，外延性・基礎公理は $V$ から引き�
 \Exercises
 
 \begin{exercise}\label{ex:00-prop-dnf}
-(1) $\{\neg,\wedge\}$ が真理関数完全であることを示せ（すべての結合子を $\{\neg,\wedge\}$ のみで書けることを確かめればよい）．
-(2) \S\ref{sec:00-3} の Hilbert 流の公理系 (A1)--(A3) と MP のみを用いて，背理法の推論規則 $\{\neg\varphi\to\psi,\ \neg\varphi\to\neg\psi\}\vdash\varphi$ を導け．
+\begin{enumerate}
+\item $\{\neg,\wedge\}$ が真理関数完全であることを示せ（すべての結合子を $\{\neg,\wedge\}$ のみで書けることを確かめればよい）．
+\item \S\ref{sec:00-3} の Hilbert 流の公理系 (A1)--(A3) と MP のみを用いて，背理法の推論規則 $\{\neg\varphi\to\psi,\ \neg\varphi\to\neg\psi\}\vdash\varphi$ を導け．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
 (1) $\varphi\to\psi$ と $\neg(\varphi\wedge\neg\psi)$ は任意の付値で同じ真理値をとる（$\varphi$ が真で $\psi$ が偽のときのみ $0$）．よって命題~\ref{prop:00-dnf} により任意の真理値関数は $\{\neg,\wedge\}$ のみで表現できる．
@@ -1048,8 +1092,10 @@ $V_\kappa$ は推移的なので，外延性・基礎公理は $V$ から引き�
 \end{solution}
 
 \begin{exercise}\label{ex:00-fol-eq-capture}
-(1) \S\ref{sec:00-4l} の公理 (Q5),(Q6) および (Q1), MP から，等号の対称律 $\vdash x=y\to y=x$ と推移律 $\vdash x=y\to(y=z\to x=z)$ を形式的に導け．
-(2) 代入可能性の条件を無視して $\forall x\,\exists y\,(x\ne y)\to\exists y\,(y\ne y)$ を考えたとき，これが偽となる具体的な構造 $\mathfrak A$ を構成せよ．
+\begin{enumerate}
+\item \S\ref{sec:00-4l} の公理 (Q5),(Q6) および (Q1), MP から，等号の対称律 $\vdash x=y\to y=x$ と推移律 $\vdash x=y\to(y=z\to x=z)$ を形式的に導け．
+\item 代入可能性の条件を無視して $\forall x\,\exists y\,(x\ne y)\to\exists y\,(y\ne y)$ を考えたとき，これが偽となる具体的な構造 $\mathfrak A$ を構成せよ．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
 (1) 対称律：公理 (Q6) において原子論理式 $\varphi\defeq(x=x)$，左辺の $x$ を $y$ に替えた $\varphi'\defeq(y=x)$ をとると $\vdash x=y\to((x=x)\to(y=x))$．$\{x=y\}$ から (Q5) $\vdash x=x$ と MP により $\{x=y\}\vdash y=x$ を得るので，演繹定理より $\vdash x=y\to y=x$．
@@ -1086,8 +1132,10 @@ $A=\{n\in\N\mid\forall m\,(m\in n\Rightarrow m\subset n)\}$ とおく．$0=\empt
 \end{solution}
 
 \begin{exercise}\label{ex:00-ord-arith-rk}
-(1) 順序数の乗法について $\omega\cdot 2\ne 2\cdot\omega$ を定義~\ref{def:00-ordinal-arith} から直接計算して確かめよ．
-(2) 累積階層の階数公式（定理~\ref{thm:00-cumulative}）を用いて，各 $n\in\N$ に対し $\operatorname{rk}(n)=n$ であり，$\operatorname{rk}(\omega)=\omega$ であることを示せ．
+\begin{enumerate}
+\item 順序数の乗法について $\omega\cdot 2\ne 2\cdot\omega$ を定義~\ref{def:00-ordinal-arith} から直接計算して確かめよ．
+\item 累積階層の階数公式（定理~\ref{thm:00-cumulative}）を用いて，各 $n\in\N$ に対し $\operatorname{rk}(n)=n$ であり，$\operatorname{rk}(\omega)=\omega$ であることを示せ．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
 (1) 定義~\ref{def:00-ordinal-arith} より $\omega\cdot 2=\omega\cdot(1+1)=\omega\cdot 1+\omega=(\omega\cdot 0+\omega)+\omega=\omega+\omega>\omega$（$\omega+0=\omega$，$\omega+S(n)=S(\omega+n)>\omega$ から $\omega+\omega>\omega$）．一方 $2\cdot\omega=\sup_{n<\omega}(2\cdot n)=\omega$ であるから $\omega\cdot 2\ne 2\cdot\omega$．

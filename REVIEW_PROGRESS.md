@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
-- **Current Round**: Round 2（残存 Issue 網羅対応）
-- **Last Updated**: 2026-12-22 20:30
-- **Latest Commit**: `3d2a622`（Round 2 Batch 6C；直前 R2-6B: `d252498`, R2-6A: `f024c2d`, R2-5A: `c4b16c5`）
+- **Current Round**: Round 4（目次・本文・表の文字重なり修正および複数項目定義・定理の `enumerate`/`itemize` 整形）
+- **Last Updated**: 2026-12-23 06:30
+- **Latest Commit**: Round 4 Batch 6 完了（R4-1: `3f04926`, R4-2: `cf18fd7`, R4-3: `9da0691`, R4-4: `49b9b7c`, R4-5: `18824fd`, R4-6: `d1fc75e`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -45,12 +45,26 @@
 - [x] Round 2 Batch 6A: `main.tex, vol4_qft.tex, parts/part7_intro.tex, vol1–vol3.tex, frontmatter_preface.tex`（完了 `f024c2d` / `#1888` 第7部の `ch75` を `ch73` 直後へ移設・副題更新、`#1906` 4巻分冊の双方向条件付き `\externaldocument` 追加）
 - [x] Round 2 Batch 6B: `preamble.tex, frontmatter_preface.tex, ch32/s04,s05, ch39/s06, ch46/s04,s99, ch54/s99`（完了 `d252498` / `#2021, #2110`：略解デフォルト非表示 `\inlineSolutionsfalse`＋`\showInlineSolutions` 切替、自明 1 行 proof・見取り図・反例ネタバレ整理、散乱角積分導出追記、`ch39/s06` の `mathbf` 誤記修正）
 - [x] Round 2 Batch 6C: `parts/part1_intro, parts/part1_summary, ch33/s99, ch34/s00, ch40/s00, ch46/s00, ch54/s00`（完了 `3d2a622` / `#2116, #2110`：第1部反例対照表を部末総括へ移設、各章導入を問い先行・ストーリー見取り図へ刷新、`ch33/s99` 球面振り子演習のネタバレ除去）
+- [x] Round 3 Batch 1: `ch61/s05, ch10/s07b, ch34/s06, ch57/s05, ch10/s07, ch09/s11, ch61/s03`（完了 `9f90f72` / 重大 `Overfull \hbox` 131--220pt の 15 箇所を `align*` 改行整形・静的検証通過）
+- [x] Round 3 Batch 2: `ch66b/s02, ch02/s10, ch45/s07, ch14/s04, ch60b/s03, ch60/s04, ch26/s00, ch01/s09`（完了 `57c9d1f` / 重大 `Overfull \hbox` 118--138pt の 16 箇所を `align*`/`gather*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 3: `ch49/s05, ch02/s09, ch23/s05, ch59/s09, ch12/s11, ch66b/s01, ch82/s03, ch27/s00`（完了 `93f9b00` / 重大 `Overfull \hbox` 104--114pt の 12 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 4: `ch61/s04, ch62/s06, ch60b/s02, ch29/s02, ch37b/s01, ch47/s03, ch33/s09, ch01/s07`（完了 `3798d0a` / 重大 `Overfull \hbox` 85--103pt の 15 箇所を `align*`/`\allowbreak` で整形・静的検証通過）
+- [x] Round 3 Batch 5: `ch57/s07, ch03/s08, ch59/s08, ch31/s01, ch14/s03b, ch52/s08, ch04/s11, ch76/s00`（完了 `74fe5ed` / 重大 `Overfull \hbox` 77--85pt の 9 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 6: `ch40/s06, ch51/s01, ch41/s03, ch08/s03, ch46/s07, ch51/s08, ch65/s10, ch67/s08`（完了 `cb470bb` / 重大 `Overfull \hbox` 64--76pt の 8 箇所を `align*`/`gather*` で整形・静的検証通過）
+- [x] Round 3 Batch 7: `ch38/s05, ch37/s07, ch45/s06, ch75/s05, ch66/s08, ch60c/s03, ch11/s03, ch65/s09`（完了 `ea11395` / 重大 `Overfull \hbox` 55--64pt の 8 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 8: `ch73/s05, ch57/s06, ch23/s02, ch42/s10, ch40/s10, ch46/s06`（完了 `3a7f838` / 重大 `Overfull \hbox` 51--55pt の最終 6 箇所を `align*`/`\allowbreak` で整形・静的検証通過）
+- [x] Round 3 Batch 9: `ch00, ch59/s09, ch60/s04, ch61/s05`（完了 `d6047a8` / 最終 5 箇所を解消し，ユーザー実測ビルド `Errors=0, UndefRef=0, UndefCite=0, Overfull>=50pt=0 (max=49.3pt)` を確認）
+- [x] Round 4 Batch 1: `preamble.tex, frontmatter_preface.tex, refs.bib, ch00_introduction_and_foundations.tex`（完了 `3f04926` / 略目次・詳細目次の3桁章番号・4桁ページ番号重なり解消，`\usepackage{array}`・`\emergencystretch=2.5em`・リスト余白改善，巻頭表9件の列はみ出し修正，`refs.bib` Unicode 添字9件修正，`ch00` 複数項目定義整形）
+- [x] Round 4 Batch 2: `appA_logic_set_theory.tex, ch01/s01,s02,s04,s05,s06, ch02/s04`（完了 `cf18fd7` / 付録A・第1章・第2章のインライン `(1)(2)` 定理・命題・系および複数項目定義25件超を `enumerate`/`itemize` へ整形）
+- [x] Round 4 Batch 3: `ch01/s04, ch03/s05, ch59/s08, ch37/s07, ch08/s06, ch62/s06, ch79/s02, backmatter_reference.tex`（完了 `9da0691` / 45--49.3pt の数式はみ出し7箇所を折り返し修正，巻末記号・公理・定理索引表7件すべてを左寄せ・幅調整で列重なり防止）
+- [x] Round 4 Batch 4: `preamble.tex, ch52/s08, ch61/s04, ch60c/s99, ch59/s09, ch42/s06, ch66b/s01, ch73/s07`（完了 `49b9b7c` / `ltjsbook` の `\bfseries` による `\@tempdima` 初期化を回避し目次章番号幅 `5.5\zw` を確実に反映，残存 40--53.7pt 数式はみ出し 8 箇所を折り返し修正）
+- [x] Round 4 Batch 5: `ch02/s03, ch03/s02, ch05/s03,s05,s08, ch07/s03, ch08/s01,s03`（完了 `18824fd` / 第2・3・5・7・8章の複数項目定義・インライン `(1)(2)` 定理・命題・系・例・証明 20 件超を `enumerate`/`itemize` へ整形）
+- [x] Round 4 Batch 6: `ch00/s01, ch12/s11, ch38/s99, ch45/s07, ch55/s99, ch64/s99, ch83/s08, ch91/s01`（完了 `d1fc75e` / 4--6 列の高密度 `p{...}` 対照表 8 件すべてに `>{\raggedright\arraybackslash}`・`\tabcolsep` 調整・相対幅を適用し列間文字重なりを防止）
 
 ## Open Issues Summary
-- Total in `open_issues.json`: 577 件（スナップショット 2026-12-22 01:40 時点）
+- GitHub 上のオープン Issue（実測確認済み）: **残り 1 件（`#1933` のみ）**（直近 295 件中 294 件を根拠・コミットハッシュ付きでクローズ完了；`#1933` はローカル `latexmk main` 確認後にクローズ）
 - Round 1 + Round 2 累計処理完了: **577 / 577 件（全件完了・保留 0 件）**
-- Round 2 完了済み Issue: `#1931, #1891, #1900, #1874（既修正確認）, #2121, #1889, #1904, #1890, #1905, #2058, #2109, #1996, #2023, #2135, #2138, #2066, #1888, #1906, #2021, #2110, #2116`（計 21 件）＋Batch 4–8 既対応確認 99 件（`[図・グラフ]` 60 件＋`[初学者視点]` 39 件）
-- Deferred Issues: なし（0 件）
+- Round 3（`#1933` 収束作業）: `main.log` 検出の `Overfull \hbox >= 50pt` 実在全 **89 / 89 箇所（61 ファイル）修正完了**（`ch00/s02` ログ誤帰属 1 件除外）
 
 ## Added / Updated Figures
 - **Batch 1（12 点）**: `ch02/s07.tex` (`fig:02-svd`), `ch02/s08.tex` (`fig:02-quadratic-forms`), `ch03/s04.tex` (`fig:03-implicit`, `fig:03-lagrange`), `ch03/s07.tex` (`fig:03-jacobian-coords`), `ch03/s08.tex` (`fig:03-gauss-stokes`), `ch04/s01.tex` (`fig:04-stereographic`), `ch04/s03.tex` (`fig:04-log-branch`), `ch04/s12.tex` (`fig:04-saddle-point`), `ch05/s02.tex` (`fig:05-quotient-two-origins`), `ch05/s04.tex` (`fig:05-urysohn`), `ch05/s06.tex` (`fig:05-sine-curve`)
@@ -87,8 +101,10 @@
 - 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–16C 静的整合性検査通過）
-- Public PDF synced: No（ローカル全体ビルド検証待ち）
+- Round 4 Batch 3 完了時点（`463af7b`）ユーザー実測：`Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt=12 (max=53.7pt)`。
+- Round 4 Batch 4–6（`49b9b7c`–`d1fc75e`）：ローカル `latexmk -lualatex main.tex` 再ビルドで目次 Overfull=0・`Overfull>=40pt` 解消・表/本文の文字重なり解消を検証予定。
 
-## Next Action（次セッション再開時の最初の1手）
-- **全 577 件完了**：ローカルで `git push origin review/autonomous-proofread-20261222`・`latexmk main`（および分冊 2 パスビルド）・解決済み Issue 一括クローズを実行し、PR `#2240` をマージ。
+## Next Action（Round 4 継続・最終仕上げ）
+1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 再ビルド**：目次の章番号重なり解消（`main.toc` の Overfull=0）と `Overfull>=40pt` の解消を確認する。
+2. **Round 4 Batch 7 以降（必要に応じて継続）**：第8章以降の残存インライン `(1)(2)` 定理・複数項目定義の `enumerate`/`itemize` 整形、および `parts/` 等の残存 `p{...}` 表の左寄せ調整。
+3. **Issue `#1933` クローズ & 最終 PR 作成**：視覚確認で問題なければ `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
