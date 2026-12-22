@@ -1,0 +1,77 @@
+name: Build PDF
+
+on:
+  push:
+    branches:
+      - ruca-logic
+    paths:
+      - '**.tex'
+      - 'refs.bib'
+      - '.latexmkrc'
+      - 'index.ist'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compile main.tex with LuaLaTeX (latexmk + biber + upmendex)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_lualatex: true
+          args: -lualatex -interaction=nonstopmode -file-line-error
+
+      - name: Verify build log
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+          log = pathlib.Path("main.log").read_text(encoding="utf-8", errors="ignore")
+          errs = re.findall(r"^! .*", log, re.M)
+          uref = re.findall(r"LaTeX Warning: Reference .* undefined", log)
+          ucite = re.findall(r"LaTeX Warning: Citation .* undefined", log)
+          miss = re.findall(r"Missing character:", log)
+          ov = [float(x) for x in re.findall(r"Overfull \\hbox \((\d+\.\d+)pt too wide\)", log)]
+          ov40 = [x for x in ov if x >= 40.0]
+          print(f"Errors={len(errs)} UndefRef={len(uref)} UndefCite={len(ucite)} MissingChar={len(miss)} Overfull>=40pt={len(ov40)} (max={max(ov) if ov else 0:.1f}pt)")
+          EOF
+
+      - name: Copy main.pdf to physics-text.pdf
+        run: cp main.pdf physics-text.pdf
+
+      - name: Upload physics-text.pdf artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-text-pdf
+          path: |
+            physics-text.pdf
+            main.log
+          retention-days: 90
+
+      - name: Commit updated physics-text.pdf to ruca-logic
+        if: github.ref == 'refs/heads/ruca-logic'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet physics-text.pdf; then
+            git add physics-text.pdf
+            git commit -m "chore(pdf): rebuild physics-text.pdf [skip ci]"
+            git push origin HEAD:ruca-logic
+          else
+            echo "physics-text.pdf is unchanged; skipping commit."
+          fi
