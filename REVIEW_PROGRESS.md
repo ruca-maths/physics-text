@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 18:25
-- **Latest Commit**: `0edcdf9`（Batch 14；直前 Batch 13C: `38daf73`, Batch 13B: `f70a585`, Batch 13A: `33c676f`）
+- **Last Updated**: 2026-12-22 19:00
+- **Latest Commit**: `87aa25e`（Batch 15C；直前 Batch 15B: `7cdc580`, Batch 15A: `e7401c9`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -25,15 +25,17 @@
 - [x] Batch 13B: ch61（完了 / Issue 6 件処理：前方参照解消 `#1882(ch61/s07)`・物理的起源/単位系/He 交換相互作用 `#2120, #2142`・重複統合 `#2216`・TikZ 図 2 点追加 `#2214, #2215`）
 - [x] Batch 13C: ch62（完了 / Issue 3 件処理：CRITICAL LHY 修正 `#1945`・占有数表示/Segal 場/XY 量子相転移 `#2148, #2197`・TikZ 図 1 点追加）
 - [x] Batch 14: ch55, ch63, ch52, ch64–ch66b（完了 / Issue 8 件処理：誤り修正 `#1892, #1896, #1948`・既修正確認 `#1878, #1917(完結)`・構成/導入改善 `#1885(ch63), #2068, #2198`）
-- [-] Batch 15: ch68, ch71, ch69, ch70, ch67, ch76–ch81（次バッチ：Part 5–6）
-- [ ] Batch 16A: ch82–ch86, ch72–ch75（Part 7）
+- [x] Batch 15A: ch68, ch69, ch70, ch71（完了 / Issue 8 件処理：誤り修正 `#1897, #1898, #1938, #1939, #1960`・前方参照/前章記述完結 `#1882, #1885`・規約表/重複見取り図整理 `#2144`）
+- [x] Batch 15B: ch67, ch79（完了 / Issue 5 件処理：誤り修正 `#1951, #1961, #1968`・物理的直観/構成改善 `#2143, #2237`・TikZ 図 1 点追加 `fig:79-double-cone`）
+- [x] Batch 15C: ch76（完了 / Issue 1 件処理：未習 `ch81` 規約整理・調和振動子集合橋渡し `#2210`；Part 5–6 完了）
+- [ ] Batch 16A: ch82–ch86, ch72–ch75（次バッチ：Part 7）
 - [ ] Batch 16B: ch87–ch91, appA, other（Part 8・終章・付録・その他）
 - [ ] Cross-Chapter Audit（横断検証）
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 57 件（`#1882(ch71/s02)`・`#1885(ch69/s00)` 残箇所は Batch 15 で完結）
-- Processed in Current Round: 採択 289 / 修正採択 18（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
+- Remaining Open Issues (Unprocessed): 約 45 件（Part 7–8・付録・横断検証のみ）
+- Processed in Current Round: 採択 300 / 修正採択 19（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
 - Deferred Issues（理由付き）: `#1907, #2021, #2110, #2116`（横断検証バッチで一括対応）
 
 ## Added / Updated Figures
@@ -56,6 +58,7 @@
 - **Batch 13A（2 点）**: `ch60c/s01.tex` (`fig:60c-bloch-bragg`), `ch60c/s03.tex` (`fig:60c-landau-edge`)
 - **Batch 13B（2 点）**: `ch61/s01.tex` (`fig:61-angular-cone-ladder`), `ch61/s02.tex` (`fig:61-spherical-harmonics`)
 - **Batch 13C（1 点）**: `ch62/s06.tex` (`fig:62-xy-bogoliubov`)
+- **Batch 15B（1 点）**: `ch79/s01.tex` (`fig:79-double-cone`)
 
 ## Cross-Chapter Handoff Notes（後続バッチ・次セッションへの申し送り）
 - 統一した記号・用語ルール：
@@ -67,11 +70,11 @@
   - `#1873` の右端切れ 3 箇所（`ch45/s07.tex`, `ch53/s06.tex`, `ch60b/s03.tex`）は Batch 9 で一括修正済み。
   - `#1918, #1964` の旧部番号・旧部タイトル参照は Batch 10C で全対象ファイル（`ch51/s01,s06`, `ch52/s09`, `ch66/s08`, `ch82/s03`, `ch83/s07`）を一括修正済み。
   - `ch53/s04.tex` から連続空間例 2 件を移設（`ex:53-moving-trap-jarzynski` → `ch53/s05.tex`, `ex:53-ou-fdt-convergence` → `ch53/s08.tex`；ラベル不変）。
-- 残存している軽微な警告・確認事項：Batch 3–13C の TikZ 149 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
+- 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–14 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–15C 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 15（`ch68, ch71, ch69, ch70, ch67, ch76–ch81`：Part 5–6，`#1882(ch71/s02)`, `#1885(ch69/s00)` 含む）の未処理 Issue を小粒度バッチ分割して検証・適用し、続けて Batch 16A・16B・横断検証へ進む。
+- Batch 16A（`ch82–ch86, ch72–ch75`：Part 7）の未処理 Issue を抽出し、小粒度バッチで検証・適用する。続けて Batch 16B（Part 8・終章・付録）および横断検証（`#1907, #2021, #2110, #2116` 等）を完了させ、最終ローカルビルド・push・PR 作成へ進む。
