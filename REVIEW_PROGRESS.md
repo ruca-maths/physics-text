@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
 - **Current Round**: Round 1
-- **Last Updated**: 2026-12-22 19:00
-- **Latest Commit**: `87aa25e`（Batch 15C；直前 Batch 15B: `7cdc580`, Batch 15A: `e7401c9`）
+- **Last Updated**: 2026-12-22 19:20
+- **Latest Commit**: `9608633`（Batch 16C；直前 Batch 16B: `c717973`, Batch 16A: `59791c9`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -28,15 +28,16 @@
 - [x] Batch 15A: ch68, ch69, ch70, ch71（完了 / Issue 8 件処理：誤り修正 `#1897, #1898, #1938, #1939, #1960`・前方参照/前章記述完結 `#1882, #1885`・規約表/重複見取り図整理 `#2144`）
 - [x] Batch 15B: ch67, ch79（完了 / Issue 5 件処理：誤り修正 `#1951, #1961, #1968`・物理的直観/構成改善 `#2143, #2237`・TikZ 図 1 点追加 `fig:79-double-cone`）
 - [x] Batch 15C: ch76（完了 / Issue 1 件処理：未習 `ch81` 規約整理・調和振動子集合橋渡し `#2210`；Part 5–6 完了）
-- [ ] Batch 16A: ch82–ch86, ch72–ch75（次バッチ：Part 7）
-- [ ] Batch 16B: ch87–ch91, appA, other（Part 8・終章・付録・その他）
-- [ ] Cross-Chapter Audit（横断検証）
+- [x] Batch 16A: ch83, ch84, ch72, ch74（完了 / Issue 6 件処理：CRITICAL 質量次元修正 `#1947`・誤り修正 `#1893, #1958, #1963`・前後参照逆転 `#1965`・可換 U(1) Higgs 模型追加 `#2209`）
+- [x] Batch 16B: ch73, ch75（完了 / Issue 6 件処理：誤り修正 `#1916, #1940, #1941, #1959`・既修正確認 `#1937`・左巻き表記/電荷公式解説 `#2236`；Part 7 完了）
+- [x] Batch 16C: ch89, appA, frontmatter_preface, part7_intro（完了 / Issue 3 件処理：誤り修正 `#1962, #1970`・全体構成/部数/章順整合 `#1907`；Part 8・付録完了）
+- [-] Cross-Chapter Audit（次バッチ：横断検証 `#2021, #2110, #2116`・未処理残存スキャン・最終チェック）
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（うちローカル `ruca-logic` 未 push 15 コミットで既参照 214 件、実質未処理 363 件：誤り 75 / 修正提案 275 / ラベルなし 13）
-- Remaining Open Issues (Unprocessed): 約 45 件（Part 7–8・付録・横断検証のみ）
-- Processed in Current Round: 採択 300 / 修正採択 19（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
-- Deferred Issues（理由付き）: `#1907, #2021, #2110, #2116`（横断検証バッチで一括対応）
+- Remaining Open Issues (Unprocessed): 横断検証バッチ（`#2021, #2110, #2116` および未処理残存 Issue スキャン）のみ
+- Processed in Current Round: 採択 314 / 修正採択 20（重複統合・既修正確認・部分対応含む） / 却下 0 / 保留 0
+- Deferred Issues（理由付き）: `#2021, #2110, #2116`（横断検証バッチで一括判定・対応）
 
 ## Added / Updated Figures
 - **Batch 1（12 点）**: `ch02/s07.tex` (`fig:02-svd`), `ch02/s08.tex` (`fig:02-quadratic-forms`), `ch03/s04.tex` (`fig:03-implicit`, `fig:03-lagrange`), `ch03/s07.tex` (`fig:03-jacobian-coords`), `ch03/s08.tex` (`fig:03-gauss-stokes`), `ch04/s01.tex` (`fig:04-stereographic`), `ch04/s03.tex` (`fig:04-log-branch`), `ch04/s12.tex` (`fig:04-saddle-point`), `ch05/s02.tex` (`fig:05-quotient-two-origins`), `ch05/s04.tex` (`fig:05-urysohn`), `ch05/s06.tex` (`fig:05-sine-curve`)
@@ -73,8 +74,8 @@
 - 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–15C 静的整合性検査通過）
+- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–16C 静的整合性検査通過）
 - Public PDF synced: No（ローカル全体ビルド検証待ち）
 
 ## Next Action（次セッション再開時の最初の1手）
-- Batch 16A（`ch82–ch86, ch72–ch75`：Part 7）の未処理 Issue を抽出し、小粒度バッチで検証・適用する。続けて Batch 16B（Part 8・終章・付録）および横断検証（`#1907, #2021, #2110, #2116` 等）を完了させ、最終ローカルビルド・push・PR 作成へ進む。
+- 最終バッチ **Cross-Chapter Audit（横断検証）** を実行する：`open_issues.json` と全コミット履歴を突合して未処理残存 Issue の有無を完全スキャンし、横断設計 Issue（`#2021, #2110, #2116`）の反映・整理、および全巻横断の静的検査（未定義ラベル・重複ラベル・`\LNeedRef` 確認）を完了させた上で、最終ローカルビルド・push・Issue クローズ・PR 作成手順を出力する。
