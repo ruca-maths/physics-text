@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
-- **Current Round**: Round 3（`main.log` 検出の重大 `Overfull \hbox` >= 50pt 撲滅・横断レイアウト仕上げ）
-- **Last Updated**: 2026-12-23 05:35
-- **Latest Commit**: `3a7f838`（Round 3 Batch 8 完了；R3-7: `ea11395`, R3-6: `cb470bb`, R3-5: `74fe5ed`, R3-4: `3798d0a`, R3-3: `93f9b00`, R3-2: `57c9d1f`, R3-1: `9f90f72`）
+- **Current Round**: Round 4（目次・本文・表の文字重なり修正および複数項目定義・定理の `enumerate`/`itemize` 整形）
+- **Last Updated**: 2026-12-23 06:15
+- **Latest Commit**: Round 4 Batch 3 完了（R4-1: `3f04926`, R4-2: `cf18fd7`, R4-3: 本コミット直前；Round 3 完了 `d6047a8` ビルド通過済み）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -53,6 +53,10 @@
 - [x] Round 3 Batch 6: `ch40/s06, ch51/s01, ch41/s03, ch08/s03, ch46/s07, ch51/s08, ch65/s10, ch67/s08`（完了 `cb470bb` / 重大 `Overfull \hbox` 64--76pt の 8 箇所を `align*`/`gather*` で整形・静的検証通過）
 - [x] Round 3 Batch 7: `ch38/s05, ch37/s07, ch45/s06, ch75/s05, ch66/s08, ch60c/s03, ch11/s03, ch65/s09`（完了 `ea11395` / 重大 `Overfull \hbox` 55--64pt の 8 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
 - [x] Round 3 Batch 8: `ch73/s05, ch57/s06, ch23/s02, ch42/s10, ch40/s10, ch46/s06`（完了 `3a7f838` / 重大 `Overfull \hbox` 51--55pt の最終 6 箇所を `align*`/`\allowbreak` で整形・静的検証通過）
+- [x] Round 3 Batch 9: `ch00, ch59/s09, ch60/s04, ch61/s05`（完了 `d6047a8` / 最終 5 箇所を解消し，ユーザー実測ビルド `Errors=0, UndefRef=0, UndefCite=0, Overfull>=50pt=0 (max=49.3pt)` を確認）
+- [x] Round 4 Batch 1: `preamble.tex, frontmatter_preface.tex, refs.bib, ch00_introduction_and_foundations.tex`（完了 `3f04926` / 略目次・詳細目次の3桁章番号・4桁ページ番号重なり解消，`\usepackage{array}`・`\emergencystretch=2.5em`・リスト余白改善，巻頭表9件の列はみ出し修正，`refs.bib` Unicode 添字9件修正，`ch00` 複数項目定義整形）
+- [x] Round 4 Batch 2: `appA_logic_set_theory.tex, ch01/s01,s02,s04,s05,s06, ch02/s04`（完了 `cf18fd7` / 付録A・第1章・第2章のインライン `(1)(2)` 定理・命題・系および複数項目定義25件超を `enumerate`/`itemize` へ整形）
+- [x] Round 4 Batch 3: `ch01/s04, ch03/s05, ch59/s08, ch37/s07, ch08/s06, ch62/s06, ch79/s02, backmatter_reference.tex`（完了 / 45--49.3pt の数式はみ出し7箇所を折り返し修正，巻末記号・公理・定理索引表7件すべてを左寄せ・幅調整で列重なり防止）
 
 ## Open Issues Summary
 - GitHub 上のオープン Issue（実測確認済み）: **残り 1 件（`#1933` のみ）**（直近 295 件中 294 件を根拠・コミットハッシュ付きでクローズ完了；`#1933` はローカル `latexmk main` 確認後にクローズ）
@@ -94,10 +98,10 @@
 - 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- `main.log`（2026-12-22 20:07 時点）監査結果：Errors: 0 / Undefined refs: 0 / Multiply-defined labels: 0 / `Overfull \hbox >= 50pt`: 90 箇所検出 → **Round 3 Batch 1–8 で実在全 89 / 89 箇所（61 ファイル，51–220pt）を修正完了**。
-- Public PDF synced: Pending（ローカル `latexmk main` 全体再ビルドで 0 件収束を最終確認）。
+- Round 3 完了時点（`d6047a8`）ユーザー実測：`Errors=0, UndefRef=0, UndefCite=0, Overfull>=50pt=0 (max=49.3pt)`。
+- Round 4 Batch 1–3（`3f04926` 以降）：ローカル `latexmk -lualatex main.tex` 再ビルドで目次 Overfull=0・Missing character=0・表/本文の文字重なり解消を検証予定。
 
-## Next Action（最終仕上げ）
-1. **ローカル端末で `latexmk main` ビルド＆ログ検証**：Errors 0・Undefined refs/cites 0・`Overfull \hbox >= 50pt` 0 件を確認する。
-2. **リモートへ push**：`git push origin review/autonomous-proofread-20261222`。
-3. **Issue `#1933` クローズ & 最終 PR 作成**：ローカルビルド通過報告とともに `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR（Round 2 + Round 3 統合）を作成する。
+## Next Action（Round 4 継続・最終仕上げ）
+1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 再ビルド**：目次・巻頭/巻末表・本文の文字重なり解消を確認する（残存する特定のページ・図があれば直接修正）。
+2. **Round 4 Batch 4 以降（必要に応じて継続）**：第3章以降のインライン `(1)(2)` 定理・複数項目定義の `enumerate`/`itemize` 整形、および残存する幅広表の `>{\raggedright\arraybackslash}` 適用。
+3. **Issue `#1933` クローズ & 最終 PR 作成**：Round 4 収束後、`#1933` をクローズして `review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
