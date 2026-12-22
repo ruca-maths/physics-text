@@ -1,8 +1,8 @@
 # Autonomous Proofread Progress
 - **Working Branch**: `review/autonomous-proofread-20261222` (Base: `ruca-logic`)
-- **Current Round**: Round 2（残存 Issue 網羅対応）
-- **Last Updated**: 2026-12-22 20:30
-- **Latest Commit**: `3d2a622`（Round 2 Batch 6C；直前 R2-6B: `d252498`, R2-6A: `f024c2d`, R2-5A: `c4b16c5`）
+- **Current Round**: Round 3（`main.log` 検出の重大 `Overfull \hbox` >= 50pt 撲滅・横断レイアウト仕上げ）
+- **Last Updated**: 2026-12-23 04:28
+- **Latest Commit**: `93f9b00`（Round 3 Batch 3；直前 R3-2: `57c9d1f`, R3-1: `9f90f72`, R2完了: `8eb0c9b`）
 
 ## Batch Status
 - [x] Batch 1: ch00–ch05（完了 / Issue 20 件処理：誤り 4 件修正・表幅修正・重複 4 件統合・TikZ 図 12 点追加）
@@ -45,6 +45,9 @@
 - [x] Round 2 Batch 6A: `main.tex, vol4_qft.tex, parts/part7_intro.tex, vol1–vol3.tex, frontmatter_preface.tex`（完了 `f024c2d` / `#1888` 第7部の `ch75` を `ch73` 直後へ移設・副題更新、`#1906` 4巻分冊の双方向条件付き `\externaldocument` 追加）
 - [x] Round 2 Batch 6B: `preamble.tex, frontmatter_preface.tex, ch32/s04,s05, ch39/s06, ch46/s04,s99, ch54/s99`（完了 `d252498` / `#2021, #2110`：略解デフォルト非表示 `\inlineSolutionsfalse`＋`\showInlineSolutions` 切替、自明 1 行 proof・見取り図・反例ネタバレ整理、散乱角積分導出追記、`ch39/s06` の `mathbf` 誤記修正）
 - [x] Round 2 Batch 6C: `parts/part1_intro, parts/part1_summary, ch33/s99, ch34/s00, ch40/s00, ch46/s00, ch54/s00`（完了 `3d2a622` / `#2116, #2110`：第1部反例対照表を部末総括へ移設、各章導入を問い先行・ストーリー見取り図へ刷新、`ch33/s99` 球面振り子演習のネタバレ除去）
+- [x] Round 3 Batch 1: `ch61/s05, ch10/s07b, ch34/s06, ch57/s05, ch10/s07, ch09/s11, ch61/s03`（完了 `9f90f72` / 重大 `Overfull \hbox` 131--220pt の 15 箇所を `align*` 改行整形・静的検証通過）
+- [x] Round 3 Batch 2: `ch66b/s02, ch02/s10, ch45/s07, ch14/s04, ch60b/s03, ch60/s04, ch26/s00, ch01/s09`（完了 `57c9d1f` / 重大 `Overfull \hbox` 118--138pt の 16 箇所を `align*`/`gather*`/幅広表 `p{...}` 列で整形・静的検証通過）
+- [x] Round 3 Batch 3: `ch49/s05, ch02/s09, ch23/s05, ch59/s09, ch12/s11, ch66b/s01, ch82/s03, ch27/s00`（完了 `93f9b00` / 重大 `Overfull \hbox` 104--114pt の 12 箇所を `align*`/幅広表 `p{...}` 列で整形・静的検証通過）
 
 ## Open Issues Summary
 - Total in `open_issues.json`: 577 件（スナップショット 2026-12-22 01:40 時点）
@@ -87,8 +90,9 @@
 - 残存している軽微な警告・確認事項：Batch 1–15C の TikZ 150 点は静的整合性検査（`STATIC_CHECK_OK`）通過済み。ローカル全体 `latexmk main` ビルド時に視覚・Overfull 確認をまとめて行う。
 
 ## Build Gate Status
-- Errors: 0 / Undefined refs: 0 / Undefined cites: 0 / Critical Overfull: 0（ベースライン `main.log`＋Batch 1–2 LuaLaTeX 単体テスト＋Batch 3–16C 静的整合性検査通過）
-- Public PDF synced: No（ローカル全体ビルド検証待ち）
+- `main.log`（2026-12-22 20:07 時点）監査結果：Errors: 0 / Undefined refs: 0 / Multiply-defined labels: 0 / `Overfull \hbox >= 50pt`: 90 箇所検出 → **Round 3 Batch 1–3 で上位 43 箇所（104–220pt）を解消済み**（残 47 箇所：51–103pt，約 39 ファイル）。
+- Public PDF synced: No（ローカル `latexmk main` 全体再ビルド待ち；TeX Live 2026・`gh` 認証はサンドボックス外のためローカル端末で実行）。
 
 ## Next Action（次セッション再開時の最初の1手）
-- **全 577 件完了**：ローカルで `git push origin review/autonomous-proofread-20261222`・`latexmk main`（および分冊 2 パスビルド）・解決済み Issue 一括クローズを実行し、PR `#2240` をマージ。
+1. **Round 3 Batch 4 以降（残 47 箇所の `Overfull \hbox` 51–103pt）**：`ch61/s04, ch62/s06, ch60b/s02, ch29/s02, ch37b/s01, ch47/s03, ch33/s09, ch01/s07` から 8 ファイル単位で再開し、重大 `Overfull \hbox` を 0 件へ収束させる。
+2. **ローカル端末でのプッシュ・全体ビルド・Issue クローズ**：ローカル PowerShell で `git push origin review/autonomous-proofread-20261222`・`latexmk main`（および `vol1`–`vol4` 2 パスビルド）・未クローズ Issue 一括クローズを実行し、PR `#2240` を最終確認のうえマージする。
