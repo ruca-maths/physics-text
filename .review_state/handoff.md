@@ -44,3 +44,11 @@
   - `thm:01-expansion`: 望遠鏡和の一般項 $d_kb^{-k}=b^{-k}\lfloor b^kx\rfloor-b^{-(k-1)}\lfloor b^{k-1}x\rfloor$ と $\lfloor x\rfloor=0$ を明示．
   - `thm:01-countable`(2): $b_n-a_n>0$ の帰納的保持，$a_n+\ell<b_n-\ell$ による両端区間の排他性，`thm:01-nested` の明示引用を補完．
 - `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 6 (Examples & Counterexamples)
+- `STATUS: OK`
+- 追加した反例一覧:
+  - `cex:01-C-not-ordered`（`prop:01-order-basic` 直後）: 複素数体 $\C$ が順序体にならないことの簡潔な反例（$\ii^2=-1<0$ と命題 `prop:01-order-basic`(4) の矛盾）．
+  - `cex:01-sup-prod-neg`（`prop:01-sup-ops` 直後）: $A=B=\{-2,-1\}$ により，積の上限公式における非負性仮定 $A,B\subset\R_{\ge0}$ が本質的であることを示す反例．
+- `FOR_AGENT_4:` 補題 `lem:01-sup`（上限の $\varepsilon$ による特徴づけ）の直後に，$S$・$s=\sup S$・$s-\varepsilon<x\le s$・任意の上界 $b\ge s$ の配置を示す数直線図（`tikz`）を 1 点追加すると視覚的理解が大きく進む．
+- `NEW_ISSUE_PROPOSAL:` なし
