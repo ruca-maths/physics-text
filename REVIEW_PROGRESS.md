@@ -130,3 +130,9 @@
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
 - [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build Verification (`lualatex` on `ch01_calculus_one_variable.tex`)**: `exit 0`（エラー 0 件，新設図 `fig:01-sup-eps` を含め `Overfull \hbox >= 40pt` 0 件，静的構文検査 `STATIC_CHECK_OK`）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s02.tex`（\S 1.2 数列の極限）の Agent 2 から開始
