@@ -20,3 +20,18 @@
   - 未登録だった重要用語 8 件（三分律，三角不等式，Archimedes 性，整数部分／床関数，稠密性，冪根，区間縮小法，$b$ 進展開）の `\index` を補完した．
 - `FOR_AGENT_1:` 新規追加した `lem:01-int-power`（特に $0^0=1$ を含む $p,q\in\N$ の場合と負指数への拡張）および既存命題全体の仮定漏れ・厳密性を重点監査されたい．
 - `CROSS_CHAPTER_NOTE:` なし / `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 1 (Full Rigor Audit)
+- `STATUS: OK`
+- 検証・修正一覧:
+  - `lem:01-int-power`（Agent 3 追加）: $0^0=1$ を含む全場合で真であることを確認済み．
+  - `cor:01-triangle-n`・`lem:01-bernoulli`(3): $n\in\N_{\ge1}$ および $x,y,z\in\R$ の量化を明示．
+  - `prop:01-interval`: 空集合 $I=\emptyset=(0,0)$ の場合分けが証明から抜けていたため補完．
+  - `thm:01-expansion`: 条件の $N\in\N_{\ge1}$ を明示し，背理法での「ある $N$ 以降」と $k\ge N+1$ の添字ずれを解消．
+  - `def:01-extended` 直後の記述: $S\subset\R$ の規約から $S\subset\overline\R$ の一般部分集合への拡張を厳密化．
+  - `ex:01-s1-am-gm` 略解: $A=0$ でのゼロ除算を回避するため $A=0$ と $A>0$ の場合分けを明示．
+- `FOR_AGENT_7:`
+  - `prop:01-sup-ops`(3): $\varepsilon$ の選び方（任意の $\eta>0$ に対する $\varepsilon$ の明示）を補完されたい．
+  - `prop:01-rational-power`: 整数乗の指数法則として `lem:01-int-power` の明示的引用と $u^{qq'}=a^{pq'}$ の中間変形を補完されたい．
+  - `thm:01-countable`(2): 三等分閉区間 $[a_n,a_n+\ell]$ と $[b_n-\ell,b_n]$ が互いに素である根拠（$a_n+\ell<b_n-\ell$）を明示されたい．
+- `NEW_ISSUE_PROPOSAL:` なし
