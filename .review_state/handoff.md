@@ -78,3 +78,11 @@
   - 句読点（「，」「．」）の統一を確認（違反 0 件）．
 - `FOR_AGENT_1_DIFF_CHECK:` 上記 7 箇所の差分について論理不変および構文健全性を確認されたい．
 - `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 1 (Diff-Check)
+- `STATUS: PASS`
+- 検証結果:
+  - Agent 8 差分（7 箇所）の論理不変・数式/マクロ/TikZ 不変を確認．
+  - バッチ全体の静的構文検査を通過（`STATIC_CHECK_OK: envs=81, labels=34, figs=['fig:01-sup-eps', 'fig:01-nested']`）．
+- `VERIFIED_ISSUES:` なし（該当 Open Issue 0 件）
+- `HOLD_ISSUES:` なし
