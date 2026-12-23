@@ -52,3 +52,10 @@
   - `cex:01-sup-prod-neg`（`prop:01-sup-ops` 直後）: $A=B=\{-2,-1\}$ により，積の上限公式における非負性仮定 $A,B\subset\R_{\ge0}$ が本質的であることを示す反例．
 - `FOR_AGENT_4:` 補題 `lem:01-sup`（上限の $\varepsilon$ による特徴づけ）の直後に，$S$・$s=\sup S$・$s-\varepsilon<x\le s$・任意の上界 $b\ge s$ の配置を示す数直線図（`tikz`）を 1 点追加すると視覚的理解が大きく進む．
 - `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 4 (Diagrams)
+- `STATUS: OK`
+- 挿入・確認した図の一覧:
+  - `fig:01-sup-eps`（新規・`tikz`・`\subsection{上限の特徴づけと演算}` 補題 `lem:01-sup` 直後）: 数直線上の集合 $S$，上限 $s=\sup S$，$s-\varepsilon$，区間 $(s-\varepsilon,s]$ 内の点 $x\in S$，および任意の上界 $b\ge s$ の配置を図示し，本文から `\ref{fig:01-sup-eps}` で参照を追記．
+  - `fig:01-nested`（既存・`tikz`・区間縮小法）: `preamble.tex` 準拠・ラベル参照正常を確認（変更なし）．
+- `NEW_ISSUE_PROPOSAL:` なし
