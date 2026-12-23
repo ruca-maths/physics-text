@@ -52,7 +52,7 @@ jobs:
           python3 - <<'EOF'
           import pathlib, re
           log = pathlib.Path("main.log").read_text(encoding="utf-8", errors="ignore")
-          errs = re.findall(r"^! .*", log, re.M)
+          errs = re.findall(r"(?:^! .*|^\.?/?[^\s]+\.tex:\d+: (?!ignored:).*)", log, re.M)
           uref = re.findall(r"LaTeX Warning: Reference .* undefined", log)
           ucite = re.findall(r"LaTeX Warning: Citation .* undefined", log)
           miss = re.findall(r"Missing character:", log)
