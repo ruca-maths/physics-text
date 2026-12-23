@@ -26,16 +26,26 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      - name: Compile main.tex with LuaLaTeX (latexmk + biber + upmendex)
-        uses: xu-cheng/latex-action@v3
+      - name: Compile main.tex with LuaLaTeX (Debian TeX Live + latexmk + biber + upmendex)
+        uses: xu-cheng/latex-action@v4
         with:
           root_file: main.tex
+          os: debian
           latexmk_use_lualatex: true
-          args: -lualatex -interaction=nonstopmode -file-line-error
+          args: -interaction=nonstopmode -file-line-error
+
+      - name: Upload main.log on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: build-failure-log
+          path: main.log
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Verify build log
         run: |
@@ -55,7 +65,7 @@ jobs:
         run: cp main.pdf physics-text.pdf
 
       - name: Upload physics-text.pdf artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: physics-text-pdf
           path: |
