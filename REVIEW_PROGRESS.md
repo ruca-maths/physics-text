@@ -116,3 +116,17 @@
 ## Next Action（最終ビルド検証・Issue `#1933` クローズ・PR 作成）
 1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 最終ビルド**：目次・表・本文の文字重なり解消とログ指標（`Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt`）を確認する。
 2. **Issue `#1933` クローズ & 最終 PR 作成**：ビルド確認後、残存 Issue `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
+
+## Auto-Review Pipeline（`.gemini/agents/orchestrator.md` 試験実行）
+- **Working Branch**: `auto-review/pipeline` (Base: `ruca-logic`)
+- **Target Batch**: `ch01/s01.tex`（\S 1.1 実数の基本的性質）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
