@@ -59,3 +59,12 @@
   - `fig:01-sup-eps`（新規・`tikz`・`\subsection{上限の特徴づけと演算}` 補題 `lem:01-sup` 直後）: 数直線上の集合 $S$，上限 $s=\sup S$，$s-\varepsilon$，区間 $(s-\varepsilon,s]$ 内の点 $x\in S$，および任意の上界 $b\ge s$ の配置を図示し，本文から `\ref{fig:01-sup-eps}` で参照を追記．
   - `fig:01-nested`（既存・`tikz`・区間縮小法）: `preamble.tex` 準拠・ラベル参照正常を確認（変更なし）．
 - `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 5 (Formatting)
+- `STATUS: OK`
+- 構造化した環境・箇所一覧:
+  - `lem:01-sup` 証明: 同値性の両方向 `($\Rightarrow$)` / `($\Leftarrow$)` を `itemize` 環境へ分離し，下限に関する結びの文を独立させた（参照変更なし）．
+  - `lem:01-bernoulli` 証明: インライン `(1)(2)(3)` を `enumerate` 環境へ統一した（他命題の証明形式と整合）．
+  - `ex:01-s1-sup-inf` 略解: インライン `(a)(b)(c)` を `enumerate[label=(\alph*)]` へ整形した．
+- `FOR_AGENT_8:` 上記 `lem:01-bernoulli` 証明および新規追加箇所（Agent 2/3/6）を含め，ファイル全体の日本語文体・表記ゆれを推敲されたい．
+- `NEW_ISSUE_PROPOSAL:` なし
