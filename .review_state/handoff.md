@@ -35,3 +35,12 @@
   - `prop:01-rational-power`: 整数乗の指数法則として `lem:01-int-power` の明示的引用と $u^{qq'}=a^{pq'}$ の中間変形を補完されたい．
   - `thm:01-countable`(2): 三等分閉区間 $[a_n,a_n+\ell]$ と $[b_n-\ell,b_n]$ が互いに素である根拠（$a_n+\ell<b_n-\ell$）を明示されたい．
 - `NEW_ISSUE_PROPOSAL:` なし
+
+## Agent 7 (Proofs)
+- `STATUS: OK`
+- 行間を補完した証明リスト:
+  - `prop:01-sup-ops`(3): 任意の $\eta>0$ に対する $\varepsilon=\min\{\frac\alpha2,\frac\beta2,\frac\eta{\alpha+\beta}\}$ の構成を明示．
+  - `prop:01-rational-power`: `lem:01-int-power`(2) を用いた $u^{qq'}=a^{pq'}$ の中間式，指数法則での `lem:01-int-power`・`thm:01-roots` の明示引用，単調性での `lem:01-bernoulli`(3) の適用を補完．
+  - `thm:01-expansion`: 望遠鏡和の一般項 $d_kb^{-k}=b^{-k}\lfloor b^kx\rfloor-b^{-(k-1)}\lfloor b^{k-1}x\rfloor$ と $\lfloor x\rfloor=0$ を明示．
+  - `thm:01-countable`(2): $b_n-a_n>0$ の帰納的保持，$a_n+\ell<b_n-\ell$ による両端区間の排他性，`thm:01-nested` の明示引用を補完．
+- `NEW_ISSUE_PROPOSAL:` なし
