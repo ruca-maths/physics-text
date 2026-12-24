@@ -979,3 +979,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch10/s07.tex`〜`ch10/s07b.tex`（\S 10.7 Brown 運動と Wiener 測度・Itô 積分・確率微分方程式と生成作用素，計 363 行）の Agent 2 から開始
+
+### Batch 49: `ch10/s07.tex`〜`ch10/s07b.tex`（\S 10.7 Brown 運動と Wiener 測度・Itô 積分・確率微分方程式と生成作用素）
+- **Open Issues (ch10)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10/s07.tex`, `ch10/s07b.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch10/s07.tex` の `prop:10-bm-semigroup` 33.85pt はみ出し数式を `gather*` 2 行化して解消，既存 TikZ 図 `fig:10-levy-ciesielski`・`fig:10-ou-process` 描画確認済み）および `STATIC_CHECK_OK`（`s07.tex`: `142 lines, begin/end=24/24, brace_diff=0, $=418 (even), labels=10, refs=26`；`s07b.tex`: `239 lines, begin/end=32/32, brace_diff=0, $=700 (even), labels=11, refs=38`；全 5,506 ラベルに対する未定義 `\ref` 0 件・`ch10` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 3 件（`def:10-bm`, `rem:10-bm-kolmogorov`, `rem:10-bm-semigroup`）・索引 1 件（`Ornstein--Uhlenbeck 過程`）・`ch10/s07.tex` の `\emph{...．}` / `\textbf{...．}` 句読点統一・`prop:10-nowhere-diff` と `ex:10-s7-inversion` の行間補完・`ch10/s07b.tex` の英語混入（`for $\alpha\ne\beta$`→日本語）修正・長大数式の `align*` 化・`ex:10-s7b-geometric-bm` の $L^2$ 確認補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch10/s08.tex`・`ch10/s99.tex`（\S 10.9 無限次元の Gauss 測度・物理的解釈・注意と反例・章末演習・文献，計 129 行，完了で第 10 章完結）の Agent 2 から開始
