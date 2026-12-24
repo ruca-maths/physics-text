@@ -1,6 +1,8 @@
-## Agent 4 (Diagrams / TikZ)
+## Agent 5 (Formatting / Structuring)
 - `STATUS: OK`
-- 追加・確認した図:
-  - `ch02/s08.tex`: 既存図 `fig:02-quadratic-forms` の構文・参照（`図~\ref{fig:02-quadratic-forms}`）を確認済み。
-  - `ch02/s09.tex`: 新設図 `fig:02-trotter`（Lie--Trotter の積公式における $m=1$ と細分列 $(e^{A/m}e^{B/m})^m$ の収束概念図）。`preamble.tex` 既存の `tikz` / `arrows.meta` のみ使用、幅約 7 cm。
+- 整形内容:
+  - `ch02/s09.tex`: `prop:02-opnorm` の証明で `\item` 内に混在していた `(1)(3)` と `(4)` を `\item[(1), (3)]`, `\item[(2)]`, `\item[(4)]` へ整理し、命題の項目番号と明示的に対応づけた。
+  - `ch02/s08.tex`: 既存の `enumerate`・`itemize` 構造が整っていることを確認済み。
+- `FOR_AGENT_8`:
+  - `ch02/s08.tex`・`ch02/s09.tex` の表記揺れ（「特に」vs「とくに」、「例えば」vs「たとえば」、「全く」vs「まったく」）および句読点・常体の統一を確認してください。数式・`\label`・`\ref`・`\index`・`tikz` は変更しないこと。
 - `NEW_ISSUE_PROPOSAL:` なし
