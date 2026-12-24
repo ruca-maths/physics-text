@@ -13,7 +13,7 @@ a\times b\defeq(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)
 \end{definition}
 
 \begin{definition}[勾配・発散・回転]\label{def:03-grad-div-rot}
-\index{はっさん@発散}\index{かいてん@回転}%
+\index{こうばい@勾配}\index{はっさん@発散}\index{かいてん@回転}%
 $U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクトル場 $F=(F_1,F_2,F_3)\colon U\to\R^3$ について
 \begin{align*}
 \grad\varphi&=\nabla\varphi\defeq(\partial_1\varphi,\partial_2\varphi,\partial_3\varphi),\qquad\dvg F=\nabla\cdot F\defeq\partial_1F_1+\partial_2F_2+\partial_3F_3,\\
@@ -78,7 +78,7 @@ $C^1$ ベクトル場 $F,G\colon U\to\R^3$ に対し，\textbf{対流微分}を 
 物理では円柱座標や球座標のように，座標曲線が互いに直交する曲線座標系が頻出する．以下では，このような座標系における微分作用素 $\nabla,\dvg,\rot,\Delta$ の一般公式を導く．
 
 \begin{proposition}[直交曲線座標系における $\nabla,\dvg,\rot,\Delta$]\label{prop:03-curvilinear}
-\index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}%
+\index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}\index{ぶつりせいぶん@物理成分}%
 $U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$x=\Phi(u_1,u_2,u_3)$）がすべての $u\in U$ で $\partial_{u_i}\Phi\cdot\partial_{u_j}\Phi=0$（$i\ne j$）かつ $\det D\Phi(u)>0$ を満たすとする（\textbf{直交曲線座標系}）．各 $i\in\{1,2,3\}$ に対し\textbf{スケール因子} $h_i\defeq\norm{\partial_{u_i}\Phi}>0$（第 $i$ 座標方向の弧長の伸び率）および右手系正規直交基底 $e_i\defeq h_i^{-1}\partial_{u_i}\Phi$（$e_1\times e_2=e_3$ 等）とおく．逆写像で見た関数 $\varphi(u)$ と，正規直交基底による成分（\textbf{物理成分}）$F_i\defeq F\cdot e_i$ をもつベクトル場 $F=\sum_{i=1}^3 F_i e_i$ について次が成り立つ：
 \begin{gather*}
 \nabla\varphi=\sum_{i=1}^3\frac{1}{h_i}\frac{\partial\varphi}{\partial u_i}e_i,\qquad
@@ -97,18 +97,21 @@ $u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\del
 \end{proof}
 
 \begin{example}[円柱座標・球座標の微分作用素]
-命題~\ref{prop:03-curvilinear} を適用すると次の公式を得る．
+命題~\ref{prop:03-curvilinear} を適用すると次の公式を得る（座標が微分同相となる領域，すなわち円柱座標では $r>0$，球座標では $r>0$ かつ $0<\theta<\pi$ において成り立つ）．
 \begin{enumerate}
 \item \emph{円柱座標}（$h_r=1,\ h_\theta=r,\ h_z=1$）：
 \begin{align*}
 \nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\partial_z\varphi\,e_z,\\
 \dvg F&=\frac1r\partial_r(rF_r)+\frac1r\partial_\theta F_\theta+\partial_z F_z,\\
+\rot F&=\Bigl(\frac1r\partial_\theta F_z-\partial_z F_\theta\Bigr)e_r+(\partial_z F_r-\partial_r F_z)e_\theta+\frac1r\bigl(\partial_r(rF_\theta)-\partial_\theta F_r\bigr)e_z,\\
 \Delta\varphi&=\frac1r\partial_r(r\partial_r\varphi)+\frac1{r^2}\partial_\theta^2\varphi+\partial_z^2\varphi.
 \end{align*}
 \item \emph{球座標}（$h_r=1,\ h_\theta=r,\ h_\phi=r\sin\theta$）：
 \begin{align*}
 \nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\frac1{r\sin\theta}\partial_\phi\varphi\,e_\phi,\\
 \dvg F&=\frac1{r^2}\partial_r(r^2 F_r)+\frac1{r\sin\theta}\partial_\theta(\sin\theta\,F_\theta)+\frac1{r\sin\theta}\partial_\phi F_\phi,\\
+\rot F&=\frac1{r\sin\theta}\bigl(\partial_\theta(\sin\theta\,F_\phi)-\partial_\phi F_\theta\bigr)e_r+\Bigl(\frac1{r\sin\theta}\partial_\phi F_r-\frac1r\partial_r(rF_\phi)\Bigr)e_\theta\\
+&\quad+\frac1r\bigl(\partial_r(rF_\theta)-\partial_\theta F_r\bigr)e_\phi,\\
 \Delta\varphi&=\frac1{r^2}\partial_r(r^2\partial_r\varphi)+\frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\varphi)+\frac{1}{r^2\sin^2\theta}\partial_\phi^2\varphi.
 \end{align*}
 \end{enumerate}
@@ -128,6 +131,7 @@ $D\subset\R^2$ が\textbf{縦線型}であるとは，$C^1$ 関数 $\phi_1\le\ph
 \end{definition}
 
 \begin{theorem}[Green の定理]\label{thm:03-green}
+\index{Greenのていり@Green の定理}%
 $D\subset\R^2$ が縦線型かつ横線型で，$P,Q$ が $D$ の近傍で $C^1$ 級ならば
 \[
 \int_{\partial D}(P\,\dd x+Q\,\dd y)=\int_D\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\,\dd y .
@@ -192,6 +196,7 @@ $D\subset\R^2$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$ を
 \end{definition}
 
 \begin{theorem}[Gauss の発散定理（基本領域）]\label{thm:03-gauss}
+\index{Gaussのはっさんていり@Gauss の発散定理}%
 $\Omega$ を $z$ 方向の基本領域，$g$ を $\Omega$ の近傍で $C^1$ 級とすると
 \[
 \int_\Omega\partial_zg=\int_D\bigl(g(x,y,\phi_2(x,y))-g(x,y,\phi_1(x,y))\bigr)\,\dd x\,\dd y .
@@ -250,7 +255,7 @@ $\Omega\subset\R^3$ を基本領域（または閉球や有限個の貼り合わ
 \end{proof}
 
 \begin{theorem}[調和関数の基本性質：一意性・平均値性質・最大値原理]\label{thm:03-harmonic}
-\index{ちょうわかんすう@調和関数}\index{さいだいちげんり@最大値原理（調和関数の）}%
+\index{ちょうわかんすう@調和関数}\index{へいきんちせいしつ@平均値性質（調和関数の）}\index{さいだいちげんり@最大値原理（調和関数の）}%
 開集合 $U\subset\R^3$ 上の $C^2$ 級関数 $u\colon U\to\R$ が $\Delta u=0$ を満たすとき，$u$ を\textbf{調和関数}という．
 \begin{enumerate}
 \item （Dirichlet・Neumann 問題の一意性）$\Omega=\overline{\Omega^\circ}$ かつ内部 $\Omega^\circ$ が空でない連結開集合である基本領域（または閉球）$\Omega$ とし，近傍で $C^2$ 級の $u_1,u_2$ が $\Delta u_1=\Delta u_2$ を満たすとする．$\partial\Omega$ 上で $u_1=u_2$ ならば $\Omega$ 上で $u_1\equiv u_2$ であり，$\partial\Omega$ 上で $\frac{\partial u_1}{\partial\nu}=\frac{\partial u_2}{\partial\nu}$ ならば $\Omega$ 上で $u_1-u_2$ は定数である．
@@ -281,6 +286,7 @@ M'(r)
 本節の最後に，平面の Green の定理を $\R^3$ 内のグラフ曲面へ拡張する Stokes の定理を示し，Gauss・Stokes の両定理を用いて発散と回転の座標によらない極限特徴づけを得る．
 
 \begin{theorem}[Stokes の定理（グラフ曲面）]\label{thm:03-stokes}
+\index{Stokesのていり@Stokes の定理}%
 $D$ を定理~\ref{thm:03-green} の仮定を満たす領域，$c\colon[0,1]\to\R^2$ をその境界を正の向きに一周する区分的 $C^1$ 閉曲線，$\phi$ を $D$ の近傍で $C^2$ 級，$S$ をそのグラフ（$r(x,y)=(x,y,\phi(x,y))$，上向き法線 $N=(-\phi_x,-\phi_y,1)$），$\gamma=(c,\phi\circ c)$ とする．$F$ が $S$ の近傍で $C^1$ 級ならば
 \[
 \int_S\rot F\cdot\nu\,\dd S=\int_\gamma F\cdot\dd x .
@@ -368,6 +374,19 @@ $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，
 \]
 の特別な場合として扱う．Green・Gauss・Stokes の定理と微積分学の基本定理は，すべてこの一つの定理の現れである．
 \end{remark}
+
+\begin{physics}
+本節で導入したベクトル解析の微分作用素と積分定理は，古典物理学の諸法則における局所形（微分形）と大域形（積分形）を結びつける．
+\begin{enumerate}
+\item \emph{電磁気学と Maxwell 方程式．} Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$；\chref{ch:40}）において，電場 $E$，磁場 $B$，電荷密度 $\rho$，電流密度 $j$ に対する真空中の Maxwell 方程式は，微分形で
+\[
+\dvg E=\rho,\qquad\dvg B=0,\qquad\rot E=-\partial_t B,\qquad\rot B=j+\partial_t E
+\]
+と書かれる．Gauss の発散定理（定理~\ref{thm:03-gauss}・命題~\ref{prop:03-gluing-div}）を前二式に適用すると，閉曲面を通る電場の流束が内部の全電荷に等しいこと（Gauss の法則）および磁束の湧き出しが存在しないことが得られ，Stokes の定理（定理~\ref{thm:03-stokes}）を後二式に適用すると，Faraday の電磁誘導の法則と Amp\`ere--Maxwell の法則の積分形が得られる．静電場では $\rot E=0$ から局所的に静電ポテンシャル $\phi$ が存在して $E=-\nabla\phi$ と書け（定理~\ref{thm:03-poincare}），電荷のない領域では Laplace 方程式 $\Delta\phi=0$ に従う．また静磁場・一般の磁場では $\dvg B=0$ から\textbf{ベクトルポテンシャル}\index{べくとるぽてんしゃる@ベクトルポテンシャル} $A$ が存在して $B=\rot A$ と表せる（星形領域では演習~\ref{ex:03-s8-vector-potential}）．
+\item \emph{流体力学の連続の方程式と渦度．} 質量密度 $\rho$ と速度場 $v$ をもつ流体において，質量保存則 $\frac{\dd}{\dd t}\int_\Omega\rho\,\dd V=-\int_{\partial\Omega}\rho v\cdot\nu\,\dd S$ は積分記号下の微分と Gauss の発散定理により連続の方程式 $\partial_t\rho+\dvg(\rho v)=0$ に帰着し，非圧縮流れでは $\dvg v=0$ となる．また回転 $\omega\defeq\rot v$ は流体の\textbf{渦度}\index{うずど@渦度}と呼ばれ，Stokes の定理により閉曲線 $\gamma$ に沿う循環 $\int_\gamma v\cdot\dd x$ は $\gamma$ を境界にもつ曲面を通る渦度の流束に等しい．対流微分に関する恒等式（命題~\ref{prop:03-vector-identities-ext}(2)）の $(v\cdot\nabla)v=\frac12\nabla\norm v^2-v\times\omega$ は，Euler 方程式の記述や Bernoulli の定理の導出の基礎となる（\chref{ch:37b}）．
+\item \emph{熱伝導と静電ポテンシャルの境界値問題．} 熱伝導率 $\kappa>0$ が一定の媒質中で Fourier の法則（熱流束 $q=-\kappa\nabla T$）とエネルギー保存則を組み合わせると，熱源のない定常状態では温度 $T$ が Laplace 方程式 $\Delta T=0$ を満たす．定理~\ref{thm:03-harmonic} は，境界条件による定常温度分布や静電ポテンシャルの一意性，および境界上で最大・最小値をとること（最大値原理）を数学的に保証する．
+\end{enumerate}
+\end{physics}
 
 \subsection*{\S\ref{sec:03-8} の演習}
 
