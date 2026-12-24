@@ -2,7 +2,7 @@
 
 - Batch: Batch 14 (`ch03/s02.tex`〜`ch03/s03.tex`, \S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理)
 - Open Issues: 0 件
-- Current Step: Agent 5 完了
+- Current Step: Agent 8 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -83,4 +83,15 @@
   - `ch03/s03.tex` 例（$n=2$ Sylvester 判定法）: 4 つの判定ケースを `itemize` 化。
 - FOR_AGENT_8:
   - 上記 5 箇所の `enumerate` / `itemize` 化に伴い，導入文（「次が成り立つ：」「臨界点において次が成り立つ：」等）や末尾文の文体を全体に軽く馴染ませてください。
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 8（日本語推敲）
+- STATUS: OK
+- 担当 Issue: 0 件
+- 主な推敲内容（句読点「，」「．」・文体「である」調・数式／ラベル／参照／論理不変を確認済み）:
+  - 表記統一: 両ファイル内の「とくに」→「特に」（`s02.tex` 4箇所，`s03.tex` 2箇所），「平均値定理」→「平均値の定理」（`s02.tex` 3箇所，`s03.tex` 2箇所），「一次」→「1 次」（`s02.tex` 定義~\ref{def:03-differential} 直後）。
+  - 表現・用語修正: `s02.tex` で助詞「で」の重複解消（定義~\ref{def:03-differential} 直後），直訳調「満たす下では」→「満たすとき」および「力学エネルギー保存則」→「力学的エネルギー保存則」（`physics` 環境），「実務上」→「応用上」（\S3.2.3 導入文），注意（勾配の幾何学的意味）の文末補完。
+  - Agent 5 申し送り対応: `s02.tex` 定理~\ref{thm:03-mvi} と `s03.tex` 命題~\ref{prop:03-saddle} の導入文を「このとき次が成り立つ：」で統一，`s03.tex` 命題~\ref{prop:03-critical}(2) および Sylvester 判定法の例の箇条書き末尾を「である．」に統一。
+- FOR_AGENT_1_DIFF_CHECK:
+  - 文構造の大きな組み替えはなし（表記統一・助詞／直訳調の局所推敲・導入文および文末表現の整備のみ）。全差分について数式・量化子・条件の向き・`\label`・`\ref` の変更なし。
 - NEW_ISSUE_PROPOSAL: なし
