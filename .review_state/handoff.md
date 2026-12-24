@@ -1,6 +1,8 @@
-## Agent 4 (Diagrams / TikZ)
+## Agent 5 (Formatting / Structuring)
 - `STATUS: OK`
-- 追加・確認した図（`ch02/s07.tex`）:
-  - 新設: `fig:02-operator-classes`（正規作用素 $\supset$ 自己共役・ユニタリ；正・直交射影の包含関係図、`remark` から参照）。`preamble.tex` の既存 `tikz` のみを使用（幅 9.2 cm）。
-  - 既存: `fig:02-svd` の構文・参照（`図~\ref{fig:02-svd}`）を確認済み。
+- 整形内容（`ch02/s07.tex`）:
+  - `thm:02-real-normal` の証明を `\emph{対称・歪対称部分への分解．}` と `\emph{ブロックの構成．}` の 2 段落へ構造化。
+  - その他の複数項目定理・命題はすべて `enumerate` が主張と証明で対応していることを確認済み。
+- `FOR_AGENT_8`:
+  - `ch02/s07.tex` の表記揺れ（「特に」vs「とくに」、「例えば」vs「たとえば」）や句読点・常体の統一を確認・推敲してください。数式・`\label`・`\ref`・`\index`・`tikz` は変更しないこと。
 - `NEW_ISSUE_PROPOSAL:` なし
