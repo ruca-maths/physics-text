@@ -12,7 +12,13 @@
 
 ## Agent 7 (Proofs) - ch01/s08.tex, ch01/s09.tex
 - STATUS: OK
-- 行間を埋めた証明リスト:
-  - `ch01/s08.tex`: `thm:01-exp`(4)（負の有理数ケースと冪根一意性参照）、`prop:01-log`(1)(2)(3)(4)（定理参照と極限論証の明示）、`prop:01-power`（各恒等式と微分・有理数一致の展開）、`prop:01-arctan`(2)（$x=-1$ での奇関数性による成立明記）。
-  - `ch01/s09.tex`: `prop:01-gamma`(1)（$\Gamma(s)>0$ の下界評価）、`thm:01-bohr-mollerup`（$n\ge1$ 明示と $s>1$ への帰納的拡張）、`thm:01-wallis`（部分積分漸化式と階乗変形の展開）、`thm:01-laplace-method`（$R(\lambda)$ 分解と誤差評価の中間ステップ）。
+- 実施: `s08.tex` 4 件・`s09.tex` 4 件の証明の行間を補完。
+
+## Agent 6 (Examples) - ch01/s08.tex, ch01/s09.tex
+- STATUS: OK
+- 追加した例・反例:
+  - `ch01/s08.tex`: `ex:01-binomial-sqrt`（$(1-x)^{-1/2}$ の展開と収束半径 $R=1$ の鋭さ）、`ex:01-euler-polar`（$1+\ii=\sqrt2 e^{\ii\pi/4}$ の極形式計算と加法定理の復元）。
+  - `ch01/s09.tex`: `ex:01-beta-trig`（Beta 関数の三角関数表示と $\int_0^{\pi/2}\sin^3\theta\cos^2\theta\,\dd\theta=\frac2{15}$ の計算）、`cex:01-laplace-degenerate`（$\phi(x)=x^4$ の退化臨界点で $\lambda^{-1/4}$ 減衰となる反例）。
+- FOR_AGENT_4:
+  - `ch01/s08.tex` `thm:01-euler-formula`・`ex:01-euler-polar`：複素平面上の単位円 $e^{\ii\theta}=\cos\theta+\ii\sin\theta$ と極形式 $z=|z|e^{\ii\theta}$（例：$1+\ii=\sqrt2 e^{\ii\pi/4}$）の幾何学的対応を `tikz` で図示すると理解が大きく進む。
 - NEW_ISSUE_PROPOSAL: なし

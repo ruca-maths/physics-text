@@ -163,6 +163,18 @@ $y$ を固定し $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ とおき，Bohr--Mo
 \end{enumerate}
 \end{proof}
 
+\begin{example}[Beta 関数の三角関数表示と定積分評価]\label{ex:01-beta-trig}
+$B(x,y)=\int_0^1 t^{x-1}(1-t)^{y-1}\,\dd t$ で $t=\sin^2\theta$（$\theta\in[0,\frac\pi2]$，$\dd t=2\sin\theta\cos\theta\,\dd\theta$）と置換すると，
+\[
+B(x,y)=2\int_0^{\pi/2}\sin^{2x-1}\theta\cos^{2y-1}\theta\,\dd\theta\qquad(x,y>0)
+\]
+を得る．たとえば $x=2,\ y=\frac32$ とすると，命題~\ref{prop:01-beta} と関数等式（命題~\ref{prop:01-gamma}(2)）により
+\[
+\int_0^{\pi/2}\sin^3\theta\cos^2\theta\,\dd\theta=\frac12B\Bigl(2,\frac32\Bigr)=\frac{\Gamma(2)\Gamma(\frac32)}{2\Gamma(\frac72)}=\frac{1\cdot\Gamma(\frac32)}{2\cdot\frac52\cdot\frac32\,\Gamma(\frac32)}=\frac2{15}
+\]
+と計算できる（$\Gamma(\frac32)$ は約分されて消える）．
+\end{example}
+
 \subsection{Wallis の公式と Stirling の公式}
 
 次に，Wallis の無限積公式を通じて特殊値 $\Gamma(\frac12)=\sqrt\pi$ と Gauss 積分を評価し，階乗の漸近公式である Stirling の公式と，その背後にある一般の積分漸近評価法（1 次元 Laplace の方法）を導く．
@@ -342,6 +354,14 @@ Laplace の方法における 2 次包絡と被積分関数の局在化を図\re
 \end{tikzpicture}
 \caption{1 次元 Laplace の方法（定理~\ref{thm:01-laplace-method}）の幾何学的構造（$\phi(x)=x-\log x$，$x_0=1$ の例）．(上) 最小点 $x_0$ 近傍 $J_\delta$ における $\phi(x)$ の 2 次包絡 $a_\pm(x-x_0)^2$ と $K_\delta$ 上のギャップ $\eta>0$．(下) $\lambda$ の増大に伴う指数因子 $e^{-\lambda(\phi(x)-\phi(x_0))}$ の $x_0$ 近傍への局在化．}\label{fig:01-laplace}
 \end{figure}
+
+\begin{counterexample}[退化臨界点 $\phi''(x_0)=0$ における漸近次数の変化]\label{cex:01-laplace-degenerate}
+定理~\ref{thm:01-laplace-method} で非退化仮定 $\phi''(x_0)>0$ を外すと，標準の $\lambda^{-1/2}$ 則は成り立たない．$[a,b]=[-1,1]$，$g\equiv1$，$\phi(x)=x^4$ とおくと最小点 $x_0=0$ で $\phi''(0)=0$ であり，偶関数性と置換 $t=\lambda x^4$（$x>0$ で $x=(t/\lambda)^{1/4}$，$\dd x=\frac14\lambda^{-1/4}t^{-3/4}\,\dd t$）により
+\[
+\int_{-1}^1 e^{-\lambda x^4}\,\dd x=2\int_0^1 e^{-\lambda x^4}\,\dd x=\frac12\lambda^{-1/4}\int_0^\lambda t^{-3/4}e^{-t}\,\dd t\ \sim\ \frac12\Gamma\Bigl(\frac14\Bigr)\lambda^{-1/4}\qquad(\lambda\to+\infty)
+\]
+となる（$\int_0^\lambda t^{-3/4}e^{-t}\,\dd t\to\Gamma(\frac14)$）．臨界点が $2$ 次より平坦なため，積分の減衰は $\lambda^{-1/2}$ より遅い $\lambda^{-1/4}$ となる．
+\end{counterexample}
 
 \begin{remark}[Stirling 公式・物理的応用との関係]
 $\Gamma(\lambda+1)=\int_0^\infty x^\lambda e^{-x}\,\dd x=\lambda^{\lambda+1}\int_0^\infty e^{-\lambda(t-\log t)}\,\dd t$（$x=\lambda t$）に $\phi(t)=t-\log t$（最小点 $t_0=1$ で $\phi(1)=1$，$\phi''(1)=1$）の Laplace の方法を（有限区間 $[1/2,2]$ の外を指数減衰で評価して）適用すれば Stirling の公式 $\Gamma(\lambda+1)\sim\sqrt{2\pi\lambda}\,(\lambda/e)^\lambda$ が再現される．統計力学の分配関数の熱力学極限（\chref{ch:49}，\chref{ch:50}）や量子力学・場の理論の半古典近似（鞍点法）は定理~\ref{thm:01-laplace-method} の自然な拡張である．
