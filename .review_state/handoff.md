@@ -1,0 +1,21 @@
+# Handoff Log (Batch 17: ch03/s07.tex)
+
+- **対象ファイル**: `ch03/s07.tex`（§3.7 変数変換公式）
+- **ブランチ**: `auto-review/pipeline`
+- **参照資料**: `/working_dir/c_b84ef83ef24436cc/downloads/ch03_syllabus.md`, `/working_dir/c_b84ef83ef24436cc/downloads/notation_and_conventions.md`
+- **前バッチからの申し送り**: `ch03/s06.tex` の `prop:03-improper-rn`(2) が `thm:03-cov-jordan` を参照し，逆に `ch03/s07.tex:257` が `prop:03-improper-rn`(2) を参照している（非循環は確認済み）。
+
+## Agent 2（構成・記述品質）
+- `STATUS: OK`
+- **実施した構成調整・導入文整備**:
+  - 節冒頭に見取り図を追加し，「線形変換」「1 の分割」「$C^1$ 微分同相による変数変換」「Jordan 可測集合への拡張」各小節の冒頭に動機づけ・接続文（1〜2文）を補った。
+  - 最終小節を「座標変換の例と Gauss 積分」へ改題して導入文を追加し，座標変換の例（極座標→注意→円柱座標→球座標→図 `fig:03-jacobian-coords`）の直後に Gauss 積分系（`thm:03-gauss-integral` → `cor:03-gauss-linear`）および動径積分公式（`prop:03-radial-int`）を配置し直した。
+  - 図 `fig:03-jacobian-coords` の導入文・キャプションを「微小体積要素」から「Jacobian の幾何学的解釈（体積比）」へ改め，`ch03_syllabus.md` の厳密性規約と整合させた（`\label` はすべて保持）。
+  - 句読点（`，`・`．`）・`である` 調はファイル全体で統一されていることを確認した。
+- **FOR_AGENT_1 / FOR_AGENT_3**:
+  - `ex:03-cylindrical`（円柱座標）の領域記号 `C_{R,h}` と定義式 `a\le z\le b` の添字不整合を確認されたい。
+  - `ex:03-s7-gaussian-matrix` は `cor:03-gauss-linear`（$b=0$ の特別場合）と内容が重複しているため，演習としての位置づけ・別解指示の整理を検討されたい。
+  - `prop:03-radial-int`・`thm:03-cov-jordan` 等の証明詳細（`N_\delta` や `a\to+0` 等）および `ch03/s07.tex` 内の `prop:03-improper-rn`(2) 参照の厳密性は Agent 1 / Agent 7 に委ねる。
+- **FOR_AGENT_4**: `fig:03-jacobian-coords` 内 TikZ ノード文字列 `{(右) 球座標の微小体積要素}` の表現をキャプションに合わせて調整されたい。
+- **NEW_ISSUE_PROPOSAL**: なし
+
