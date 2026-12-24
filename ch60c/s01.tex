@@ -80,11 +80,9 @@ $d=1$，$\Gamma=a\Z$（$\Omega=\R/a\Z$，双対格子 $\Gamma^*=\frac{2\pi}{a}\Z
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.92]
-  % Left panel: 1D band structure in reduced zone
+\begin{tikzpicture}[scale=0.86]
   \begin{scope}[xshift=0cm]
-    % Gap shading (drawn before axes and curves)
-    \fill[orange!18] (-1.8,1.42) rectangle (1.8,2.15);
+    \fill[orange!18] (-1.8,0.607) rectangle (1.8,1.207);
     \draw[->] (-2.4,0) -- (2.5,0) node[right] {$k$};
     \draw[->] (0,-0.2) -- (0,4.2) node[above] {$E(k)$};
     \draw[dashed, gray!70] (-1.8,0) -- (-1.8,4.0);
@@ -92,45 +90,31 @@ $d=1$，$\Gamma=a\Z$（$\Omega=\R/a\Z$，双対格子 $\Gamma^*=\frac{2\pi}{a}\Z
     \node[below, font=\footnotesize] at (-1.8,0) {$-\pi/a$};
     \node[below, font=\footnotesize] at (1.8,0) {$\pi/a$};
     \node[below left, font=\footnotesize] at (0,0) {$0$};
-    % Free electron folded parabola (dashed)
-    \draw[dashed, gray!80, thick, domain=-1.8:1.8, samples=50] plot (\x, {0.55*\x*\x});
-    \draw[dashed, gray!80, thick, domain=-1.8:0, samples=30] plot (\x, {0.55*(\x+3.6)*(\x+3.6)});
-    \draw[dashed, gray!80, thick, domain=0:1.8, samples=30] plot (\x, {0.55*(\x-3.6)*(\x-3.6)});
-    % Band 1 (lower, with gap at +-1.8: 0.55*3.24=1.78 -> lowered to 1.42)
-    \draw[blue!75!black, very thick, smooth] plot coordinates {
-      (-1.8,1.42) (-1.4,1.15) (-0.9,0.45) (0,0.02) (0.9,0.45) (1.4,1.15) (1.8,1.42)
-    };
-    % Band 2 (upper, starts at 2.15 at +-1.8, goes up to ~3.8 at 0)
-    \draw[red!75!black, very thick, smooth] plot coordinates {
-      (-1.8,2.15) (-1.3,2.55) (-0.6,3.45) (0,3.85) (0.6,3.45) (1.3,2.55) (1.8,2.15)
-    };
-    % Gap annotation
-    \draw[<->, orange!80!black, thick] (1.95,1.42) -- (1.95,2.15) node[midway, right, font=\footnotesize] {$\Delta E=2|\lambda|$};
-    \node[font=\footnotesize, blue!75!black] at (0.65,0.22) {$E_1(k)$};
-    \node[font=\footnotesize, red!75!black] at (0.95,3.55) {$E_2(k)$};
-    \node[font=\footnotesize] at (0,-0.75) {(a) 第 1 Brillouin ゾーンとバンドギャップ};
+    % 自由電子の放物線（破線）と 2 波近似のバンド（実線）
+    \draw[dashed, gray!80!black, thick, domain=-1.8:1.8, samples=50] plot (\x, {0.28*\x*\x});
+    \draw[dashed, gray!80!black, thick, domain=-1.8:1.8, samples=61] plot (\x, {0.28*(3.6-abs(\x))*(3.6-abs(\x))});
+    \draw[blue!75!black, very thick, domain=-1.8:1.8, samples=81] plot (\x, {(0.28*\x*\x+0.28*(3.6-abs(\x))*(3.6-abs(\x)))/2-sqrt(((0.28*\x*\x-0.28*(3.6-abs(\x))*(3.6-abs(\x)))/2)^2+0.09)});
+    \draw[red!75!black, very thick, domain=-1.8:1.8, samples=81] plot (\x, {(0.28*\x*\x+0.28*(3.6-abs(\x))*(3.6-abs(\x)))/2+sqrt(((0.28*\x*\x-0.28*(3.6-abs(\x))*(3.6-abs(\x)))/2)^2+0.09)});
+    \draw[<->, orange!80!black, thick] (1.95,0.607) -- (1.95,1.207) node[midway, right, font=\footnotesize] {$\Delta E=2|\lambda|$};
+    \node[font=\footnotesize, blue!75!black] at (0.46,0.44) {$E_1(k)$};
+    \node[font=\footnotesize, red!75!black, right] at (0.72,2.80) {$E_2(k)$};
+    \node[font=\footnotesize] at (0,-0.85) {(a) 第 1 Brillouin ゾーンとバンドギャップ};
   \end{scope}
-
-  % Right panel: Bragg standing waves vs periodic potential
-  \begin{scope}[xshift=6.6cm]
-    \draw[->] (-0.3,0) -- (5.2,0) node[right] {$x$};
+  \begin{scope}[xshift=6.0cm,yshift=0.9cm]
+    \draw[->] (-0.3,0) -- (5.0,0) node[right] {$x$};
     \draw[->] (0,-1.1) -- (0,3.4) node[above, font=\footnotesize] {密度 / $V(x)$};
-    % Ion cores at x=0, 2.2, 4.4
     \foreach \xc/\lbl in {0/$0$, 2.2/$a$, 4.4/$2a$} {
-      \draw[dotted, gray] (\xc,-1.0) -- (\xc,3.1);
+      \draw[dotted, gray] (\xc,-1.0) -- (\xc,2.45);
       \fill[black] (\xc,0) circle (2.2pt);
       \node[below right, font=\footnotesize] at (\xc,-0.02) {\lbl};
     }
-    % Attractive potential V(x) = -0.8*cos(2*pi*x/a) (lambda < 0)
     \draw[gray!80!black, thick, domain=0:4.6, samples=80] plot (\x, {-0.75*cos(360*\x/2.2)});
-    \node[font=\footnotesize, gray!60!black] at (3.3,-0.92) {$V(x)\ (\lambda<0)$};
-    % |psi_cos|^2 peaking at ion cores
+    \node[font=\scriptsize, gray!60!black, align=center] at (1.14,-0.52) {$V(x)$\\$(\lambda<0)$};
     \draw[blue!75!black, very thick, domain=0:4.6, samples=80] plot (\x, {0.9 + 1.5*cos(180*\x/2.2)*cos(180*\x/2.2)});
-    \node[font=\footnotesize, blue!75!black, anchor=west] at (2.3,2.55) {$|\psi_{\cos}|^2$（低エネルギー）};
-    % |psi_sin|^2 peaking between ion cores
+    \node[font=\footnotesize, blue!75!black, anchor=west] at (0.15,2.72) {$|\psi_{\cos}|^2$（低エネルギー，実線）};
     \draw[red!75!black, very thick, dashed, domain=0:4.6, samples=80] plot (\x, {0.9 + 1.5*sin(180*\x/2.2)*sin(180*\x/2.2)});
-    \node[font=\footnotesize, red!75!black, anchor=west] at (0.3,2.95) {$|\psi_{\sin}|^2$（高エネルギー）};
-    \node[font=\footnotesize] at (2.4,-1.45) {(b) Bragg 反射定在波の確率密度分布};
+    \node[font=\footnotesize, red!75!black, anchor=west] at (0.15,3.12) {$|\psi_{\sin}|^2$（高エネルギー，破線）};
+    \node[font=\footnotesize] at (2.4,-1.75) {(b) Bragg 反射定在波の確率密度分布};
   \end{scope}
 \end{tikzpicture}
 \caption{1 次元弱周期ポテンシャル（例~\ref{ex:60c-nearly-free}）のバンド構造と Bragg 反射機構．(a) 自由電子の放物線（破線）が第 1 Brillouin ゾーン $B_*=[-\pi/a,\pi/a)$ へ折り返され，境界 $k=\pm\pi/a$ で大きさ $\Delta E=2|\lambda|$ の禁止帯（橙帯）が開く．(b) $\lambda<0$ の引力イオン芯（黒点 $x=na$）上で密度が高い定在波 $\psi_{\cos}$ と格子点間で密度が高い $\psi_{\sin}$ のエネルギー差がギャップを生む．}\label{fig:60c-bloch-bragg}
