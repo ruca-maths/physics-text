@@ -727,3 +727,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（`main.tex` で `ch07` は `ch06` より前に配置されているため，`ch07/s04.tex` の「後の \chref{ch:06}」は整合を確認済み）
 - **次セッション開始地点**: `ch07/s06.tex`・`ch07/s99.tex`（\S 7.6 符号数と Lorentz 型の内積空間・物理的解釈・注意と反例・章末演習・文献，計 166 行，完了で第 7 章完結）の Agent 2 から開始
+
+### Batch 35: `ch07/s06.tex`・`ch07/s99.tex`（\S 7.6 符号数と Lorentz 型の内積空間・物理的解釈・注意と反例・章末演習・文献）【ch07 完了】
+- **Open Issues (ch07)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:07-lorentz-geom` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07/s06.tex`, `ch07/s99.tex` + `ch07` 全体)**: `ch07_algebra_multilinear.tex` 全体で `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s06.tex`: `151 lines, begin/end=26/26, brace_diff=0, $=606 (even), labels=13, refs=32`；`s99.tex`: `45 lines, begin/end=8/8, brace_diff=0, $=124 (even), labels=2, refs=14`；全 5,423 ラベルに対する未定義 `\ref` 0 件・`ch07` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；`rem:07-lorentz-perp-counter`(ii) の $n=2$ での符号数修正（負定値 vs $n\ge3$ の不定値）・新設ラベル 5 件（`def:07-lorentz-inner-product`, `ex:07-r11-vectors`, `rem:07-lorentz-perp-counter`, `rem:07-spacelike-cs`, `ex:07-boost-velocity`）・索引 5 件・新設具体例 `ex:07-boost-velocity`・`rem:07-lorentz-perp-counter` の `enumerate` 化と `ex:07-end-S3` 解答の `itemize` 構造化・`thm:07-lorentz-perp` / `cor:07-reverse-CS` / `prop:07-cones` / `thm:07-reverse-triangle` / `prop:07-boost` / `ex:07-s6-null` / `ex:07-end-S3` の証明行間補完・`第 1 式`〜`第 3 式` 等の表記統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 7 章（`ch07_algebra_multilinear.tex` 読み込み対象全節：`ch07/s00`〜`s06`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch08/s00.tex`〜`ch08/s02.tex`（第 8 章 測度と積分：導入と \S 8.1〜\S 8.2，計 249 行）の Agent 2 から開始
