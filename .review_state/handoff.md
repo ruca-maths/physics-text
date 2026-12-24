@@ -1,0 +1,11 @@
+## Agent 2 (Structure)
+- `STATUS: OK`
+- 構成・導入文整備:
+  - `ch02/s03.tex`: `\subsection{置換と符号}`・`\subsection{行列式の性質}`・`prop:02-det-examples` 直前に動機づけ・接続文を追加。
+  - `ch02/s04.tex`: `\subsection{多項式環}`・`\subsection{代数学の基本定理}`・`def:02-charpoly`・`thm:02-gershgorin` 直前に見取り図・接続文を追加。
+  - 依存順序: `s03.tex`・`s04.tex` ともに良好（`thm:02-upper-tri` の `def:02-charpoly` への括弧内参照は意図的順序）。
+- `FOR_AGENT_3:`
+  - `ch02/s03.tex`: `余因子展開`・`余因子行列`・`Cramer の公式`・`Vandermonde 行列式`・`符号` 等の `\index` 漏れ確認。行列式の物理的意味づけ（`physics` 環境：相空間体積・座標変換 Jacobian 等）の補完検討。
+  - `ch02/s04.tex`: `固有値`・`不変部分空間`・`対角化可能`・`Cayley--Hamilton の定理` 等の `\index` 漏れ確認。固有値・同時対角化の物理的意味づけ（`physics` 環境：基準振動・可換観測量の同時固有状態等）の補完検討。
+  - `ch02/s04.tex` L250 (`ex:02-s4-minpoly`) は L205 の `example` と同一行列のため確認（Agent 3/6 で検討）。
+- `NEW_ISSUE_PROPOSAL:` なし
