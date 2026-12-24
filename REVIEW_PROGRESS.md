@@ -388,3 +388,15 @@
 - **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
 - **保留 / 章跨ぎメモ**: 該当なし
 - **次回開始地点**: `ch03/s05.tex`〜`ch03/s06.tex`（§3.5 積分記号下の微分と線積分・§3.6 $\R^n$ の Riemann 積分と Fubini の定理，計 475 行）の Agent 2 から開始
+
+### Batch 16: `ch03/s05.tex`〜`ch03/s06.tex`（\S 3.5 パラメータを含む積分・曲線・線積分・\S 3.6 $\R^n$ の Riemann 積分と Fubini の定理）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）

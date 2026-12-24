@@ -1,8 +1,10 @@
 \section{パラメータを含む積分・曲線・線積分}\label{sec:03-5}
 
-本節では，パラメータを含む積分の微分法則（積分記号下の微分），空間曲線の弧長と Frenet--Serret の公式，およびベクトル場の線積分とポテンシャル存在条件（Poincar\'e の補題）を扱う．
+本節では，パラメータを含む積分の微分法則（積分記号下の微分），曲線の弧長と空間曲線の Frenet--Serret の公式，およびベクトル場の線積分とポテンシャル存在条件（Poincar\'e の補題）を扱う．
 
 \subsection{パラメータを含む積分}
+
+積分で定義された関数の微分を扱う方法は，後の Poincar\'e の補題（定理~\ref{thm:03-poincare}）や曲線変形不変性（命題~\ref{prop:03-homotopy-line}）の証明でも基礎となる．
 
 \begin{theorem}[積分記号下の微分]\label{thm:03-leibniz}
 $f\colon[a,b]\times[c,d]\to\R$ が連続ならば $F(x)=\int_c^df(x,y)\,\dd y$ は $[a,b]$ 上連続である．さらに $\partial_xf$ が $[a,b]\times[c,d]$ 上で存在して連続ならば，$F$ は $C^1$ 級で
@@ -13,7 +15,7 @@ F'(x)=\int_c^d\frac{\partial f}{\partial x}(x,y)\,\dd y .
 \begin{proof}
 \emph{連続性．} $f$ はコンパクト集合上で一様連続（命題~\ref{prop:03-compact-cont}）なので，$|x-x'|<\delta$ ならば $|F(x)-F(x')|\le\varepsilon(d-c)$．
 
-\emph{微分．} 平均値定理で $\frac{f(x+h,y)-f(x,y)}h=\partial_xf(x+\theta h,y)$（$0<\theta<1$, $\theta$ は $y$ に依存）．$\partial_xf$ の一様連続性により，差分商は $y$ について一様に $\partial_xf(x,y)$ に収束し，積分と極限を交換できる（\chref{ch:01} 定理~\ref{thm:01-unif-integral}）．$F'$ の連続性は前半を $\partial_xf$ に適用する．
+\emph{微分．} 平均値定理で $\frac{f(x+h,y)-f(x,y)}h=\partial_xf(x+\theta h,y)$（$0<\theta<1$，$\theta$ は $y$ に依存）．$\partial_xf$ の一様連続性により，差分商は $y$ について一様に $\partial_xf(x,y)$ に収束し，積分と極限を交換できる（\chref{ch:01} 定理~\ref{thm:01-unif-integral}）．$F'$ の連続性は前半を $\partial_xf$ に適用する．
 \end{proof}
 
 \begin{corollary}[積分区間も変数に依存する場合]\label{cor:03-leibniz-limits}
@@ -51,6 +53,8 @@ $F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，$|\partial_t(\cdot)|
 
 \subsection{曲線と弧長}
 
+次に，曲線に沿った積分（線積分）を定式化するための準備として，曲線・弧長および空間曲線の動標構を定義する．
+
 \begin{definition}[曲線]
 \index{きょくせん@曲線}\index{せいそく@正則}\index{くぶんてきしーわん@区分的 $C^1$}\index{へいきょくせん@閉曲線}%
 区間 $I$ 上の連続写像 $\gamma\colon I\to\R^n$ を\textbf{曲線}という．$\gamma$ が $C^1$ 級で $\gamma'(t)\ne0$ のとき\textbf{正則}という．$[a,b]$ 上の曲線が\textbf{区分的 $C^1$} であるとは，分割 $a=t_0<\dots<t_m=b$ があって各 $[t_{i-1},t_i]$ 上で $C^1$ 級（端点では片側微分）であることをいう．$\gamma(a)=\gamma(b)$ のとき\textbf{閉曲線}という．
@@ -83,7 +87,7 @@ $\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd 
 \end{proof}
 
 \begin{example}
-単位円 $\gamma(t)=(\cos t,\sin t)$, $t\in[0,2\pi]$ の弧長は $\int_0^{2\pi}1\,\dd t=2\pi$．これにより \chref{ch:01} で冪級数から定義した $\pi$ が円周率（円周と直径の比）と一致することが確かめられる．
+単位円 $\gamma(t)=(\cos t,\sin t)$，$t\in[0,2\pi]$ の弧長は $\int_0^{2\pi}1\,\dd t=2\pi$．これにより \chref{ch:01} で冪級数から定義した $\pi$ が円周率（円周と直径の比）と一致することが確かめられる．
 \end{example}
 
 \begin{proposition}[弧長パラメータ表示と Frenet--Serret の公式]\label{prop:03-frenet}
@@ -145,7 +149,7 @@ $C^1$ 全単射 $\tau\colon[c,d]\to[a,b]$ について，$\tau'>0$ なら $\int_
 \end{proof}
 
 \begin{proposition}[勾配場の線積分]\label{prop:03-gradient-line}
-$\varphi\in C^1(U)$, $F=\nabla\varphi$ ならば，任意の区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ について
+$\varphi\in C^1(U)$，$F=\nabla\varphi$ ならば，任意の区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ について
 \[
 \int_\gamma\nabla\varphi\cdot\dd x=\varphi(\gamma(b))-\varphi(\gamma(a)).
 \]
@@ -168,7 +172,7 @@ $U$ を領域，$F\colon U\to\R^n$ を連続とする．次は同値である．
 \begin{itemize}
 \item[(a)$\Rightarrow$(b)] は命題~\ref{prop:03-gradient-line}．
 \item[(b)$\Rightarrow$(c)] 二つの経路の一方と他方の逆向きをつなげた閉曲線．
-\item[(c)$\Rightarrow$(a)] 点 $x_0\in U$ を固定し，$\varphi(x)\defeq\int_{\gamma_x}F\cdot\dd x$（$\gamma_x$ は $x_0$ から $x$ への区分的 $C^1$ 曲線；命題~\ref{prop:03-connected} の折れ線がとれる）とおく．$B(x,r)\subset U$, $|t|<r$ について，$\gamma_x$ に線分 $s\mapsto x+se_j$（$s\in[0,t]$）をつなげれば
+\item[(c)$\Rightarrow$(a)] 点 $x_0\in U$ を固定し，$\varphi(x)\defeq\int_{\gamma_x}F\cdot\dd x$（$\gamma_x$ は $x_0$ から $x$ への区分的 $C^1$ 曲線；命題~\ref{prop:03-connected} の折れ線がとれる）とおく．$B(x,r)\subset U$，$|t|<r$ について，$\gamma_x$ に線分 $s\mapsto x+se_j$（$s\in[0,t]$）をつなげれば
 \[
 \varphi(x+te_j)-\varphi(x)=\int_0^tF_j(x+se_j)\,\dd s,
 \]
@@ -177,6 +181,8 @@ $U$ を領域，$F\colon U\to\R^n$ を連続とする．次は同値である．
 一意性は平均値不等式（定理~\ref{thm:03-mvi}）より $\nabla(\varphi_1-\varphi_2)=0\Rightarrow\varphi_1-\varphi_2$ が定数となることから従う．
 \end{itemize}
 \end{proof}
+
+定理~\ref{thm:03-potential} の条件はすべての曲線にわたる大域的な積分条件である．一方，$C^1$ 級ベクトル場 $F$ が勾配場 $F=\nabla\varphi$（$\varphi\in C^2$）ならば Schwarz の定理から $\partial_iF_j=\partial_jF_i$ が必要条件となる．この局所的な微分条件が十分条件にもなるのは，領域の形状（星形性など）に依存する．
 
 \begin{theorem}[星形領域上の Poincaré の補題]\label{thm:03-poincare}
 $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
@@ -193,6 +199,8 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 \end{align*}
 2 番目の等号で仮定 $\partial_jF_i=\partial_iF_j$ を用いた．
 \end{proof}
+
+一般の開集合 $U$ でも，局所条件 $\partial_i F_j=\partial_j F_i$ の下では端点を固定した滑らかな変形に対して線積分は変わらない．
 
 \begin{proposition}[局所保存場の曲線変形不変性]\label{prop:03-homotopy-line}
 開集合 $U\subset\R^n$ 上の $C^1$ 級ベクトル場 $F\colon U\to\R^n$ が $\partial_i F_j=\partial_j F_i$（$1\le i,j\le n$）を満たすとする．端点固定の $C^2$ 級曲線族 $H\colon[0,1]\times[a,b]\to U$（$\forall s\in[0,1],\ H(s,a)=p,\ H(s,b)=q$）に対し，$I(s)\defeq\int_a^b F(H(s,t))\cdot\partial_t H(s,t)\,\dd t$ は定数である（$\frac{\dd I}{\dd s}(s)=0$）．
@@ -217,7 +225,7 @@ $U=\R^2\setminus\{0\}$ 上の $F=\Bigl(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\Big
 $F(t)=\int_0^1\frac{x^t-1}{\log x}\,\dd x$（$t>-1$）について $F'(t)=\frac1{t+1}$ を示し，$F(t)=\log(1+t)$ を導け．
 \end{exercise}
 \begin{solution}
-被積分関数は $x\to1$ で $t$ に連続に拡張できる．$x\to+0$ では，$t\ge0$ ならば $0$ に収束するが，$-1<t<0$ ならば発散する．そこで $-1<t_0\le t$ とすると，$x\in(0,\frac12]$ で $\bigl|\frac{x^t-1}{\log x}\bigr|\le\frac{x^{t_0}+1}{\log2}$（可積分）であり，$\partial_t\frac{x^t-1}{\log x}=x^t$, $|x^t|\le x^{t_0}$（可積分）なので，定理~\ref{thm:03-leibniz-improper} の議論（$x\to0$ の広義積分）により $F'(t)=\int_0^1x^t\,\dd x=\frac1{t+1}$．$F(0)=0$．
+被積分関数は $x\to1$ で $t$ に連続に拡張できる．$x\to+0$ では，$t\ge0$ ならば $0$ に収束するが，$-1<t<0$ ならば発散する．そこで $-1<t_0\le t$ とすると，$x\in(0,\frac12]$ で $\bigl|\frac{x^t-1}{\log x}\bigr|\le\frac{x^{t_0}+1}{\log2}$（可積分）であり，$\partial_t\frac{x^t-1}{\log x}=x^t$，$|x^t|\le x^{t_0}$（可積分）なので，定理~\ref{thm:03-leibniz-improper} の議論（$x\to0$ の広義積分）により $F'(t)=\int_0^1x^t\,\dd x=\frac1{t+1}$．$F(0)=0$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s5-helix}
