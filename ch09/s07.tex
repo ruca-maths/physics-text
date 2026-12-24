@@ -2,18 +2,21 @@
 
 無限次元 Hilbert 空間では恒等作用素 $I$ の対角和 $\sum_k\ip{\varphi_k}{I\varphi_k}$ は発散し，条件収束する対角和も基底のとり方に依存するため，一般の有界作用素にトレースは定義できない．本節ではコンパクト作用素の特異値分解（Schmidt 分解）を用いて Hilbert--Schmidt 作用素とトレースクラス作用素を定義し，基底によらないトレースと双対関係 $\Kop(\Hil)^*\cong\mathcal L^1(\Hil)$, $\mathcal L^1(\Hil)^*\cong\Bop(\Hil)$ を確立する．
 
-\begin{proposition}[Schmidt 分解]\label{prop:09-schmidt}$T\in\Kop(\Hil)$ に対し，非増加な正数列 $s_1\ge s_2\ge\cdots>0$（$\to0$；有限列・空列でもよい）と正規直交系 $\{e_n\}$, $\{f_n\}$ で $Tx=\sum_ns_n\ip{e_n}xf_n$ となるものが存在する．$s_n=s_n(T)$ を\textbf{特異値}という（$T^*T$ の $0$ でない固有値の正の平方根を重複度込みで並べたもの）．
+\begin{proposition}[Schmidt 分解]\label{prop:09-schmidt}
+\index{とくいち@特異値}%
+$T\in\Kop(\Hil)$ に対し，非増加な正数列 $s_1\ge s_2\ge\cdots>0$（$\to0$；有限列・空列でもよい）と正規直交系 $\{e_n\}$, $\{f_n\}$ で $Tx=\sum_ns_n\ip{e_n}xf_n$ となるものが存在する．$s_n=s_n(T)$ を\textbf{特異値}という（$T^*T$ の $0$ でない固有値の正の平方根を重複度込みで並べたもの）．
 \end{proposition}
 \begin{proof}
-$T^*T$ はコンパクトな正の自己共役作用素なので定理~\ref{thm:09-compact-spectral} により $T^*Tx=\sum s_n^2\ip{e_n}xe_n$．$f_n=Te_n/s_n$ は正規直交（$\ip{Te_n}{Te_m}=\ip{e_n}{T^*Te_m}$）で，$x\in\ker T^*T=\ker T$ の成分は消える．
+$T^*T$ はコンパクトな正の自己共役作用素なので定理~\ref{thm:09-compact-spectral} により $T^*Tx=\sum_n s_n^2\ip{e_n}xe_n$ と表され，$\Hil=\ker(T^*T)\oplus\overline{\spn\{e_n\}}$ である．$f_n\defeq Te_n/s_n$ は $\ip{f_n}{f_m}=(s_ns_m)^{-1}\ip{e_n}{T^*Te_m}=\delta_{nm}$ より正規直交系であり，$\norm{Tx}^2=\ip x{T^*Tx}$ から $\ker(T^*T)=\ker T$ なので，任意の $x\in\Hil$ に対し $Tx=\sum_n\ip{e_n}xTe_n=\sum_n s_n\ip{e_n}xf_n$ を得る．
 \end{proof}
 
-\begin{definition}[Hilbert--Schmidt 作用素・トレースクラス作用素]
+\begin{definition}[Hilbert--Schmidt 作用素・トレースクラス作用素]\label{def:09-hs-trace}
 \index{Hilbert-Schmidtさようそ@Hilbert--Schmidt 作用素}\index{とれーすくらす@トレースクラス}%
 $T\in\Kop(\Hil)$ が \textbf{Hilbert--Schmidt} であるとは $\norm T_2\defeq(\sum s_n^2)^{1/2}<\infty$，\textbf{トレースクラス}であるとは $\norm T_1\defeq\sum s_n<\infty$ であることをいう．それぞれの全体を $\mathcal L^2(\Hil)$, $\mathcal L^1(\Hil)$ と書く．
 \end{definition}
 
-\begin{proposition}[Hilbert--Schmidt 作用素]\label{prop:09-hs}有界作用素 $T\in\Bop(\Hil)$ について次が成り立つ：
+\begin{proposition}[Hilbert--Schmidt 作用素]\label{prop:09-hs}
+有界作用素 $T\in\Bop(\Hil)$ について次が成り立つ：
 \begin{enumerate}
 \item 任意の正規直交基底 $\{\varphi_k\}$ に対し $\sum_k\norm{T\varphi_k}^2$ は基底によらず，これが有限ならば $T$ はコンパクトであり $\norm T_2^2=\sum_k\norm{T\varphi_k}^2$ を満たす．
 \item $\mathcal L^2(\Hil)$ は内積 $\ip ST_2=\sum_k\ip{S\varphi_k}{T\varphi_k}$ について Hilbert 空間である．
@@ -29,36 +32,39 @@ $T\in\Kop(\Hil)$ が \textbf{Hilbert--Schmidt} であるとは $\norm T_2\defeq(
 \end{proof}
 
 \begin{theorem}[トレース]\label{thm:09-trace}
+\index{とれーす@トレース}%
 \begin{enumerate}
-\item $T\in\mathcal L^1(\Hil)$ ならば，任意の正規直交基底について $\Tr T\defeq\sum_k\ip{\varphi_k}{T\varphi_k}$（有限次元のトレース $\tr$（\chref{ch:02} 定義~\ref{def:02-trace}）と区別して $\Tr$ と書く）は絶対収束し，基底によらない．$|\Tr T|\le\norm T_1$．
-\item $T\in\Kop(\Hil)$ について（両辺が $+\infty$ の場合も含めて）$\norm T_1=\sup\sum_k|\ip{\psi_k}{T\varphi_k}|$（上限は二つの正規直交系 $\{\varphi_k\},\{\psi_k\}$ にわたる）．したがって $\norm\cdot_1$ はノルムで，$\norm T\le\norm T_2\le\norm T_1$，$\norm{T^*}_1=\norm T_1$．
-\item $A\in\Bop(\Hil)$, $T\in\mathcal L^1$ ならば $AT,TA\in\mathcal L^1$, $\norm{AT}_1,\norm{TA}_1\le\norm A\norm T_1$, $\Tr(AT)=\Tr(TA)$．
+\item $T\in\mathcal L^1(\Hil)$ ならば，任意の正規直交基底について $\Tr T\defeq\sum_k\ip{\varphi_k}{T\varphi_k}$（有限次元のトレース $\tr$（\chref{ch:02} 定義~\ref{def:02-trace}）と区別して $\Tr$ と書く）は絶対収束し，基底によらない．$|\Tr T|\le\norm T_1$ である．
+\item $T\in\Kop(\Hil)$ について（両辺が $+\infty$ の場合も含めて）$\norm T_1=\sup\sum_k|\ip{\psi_k}{T\varphi_k}|$（上限は二つの正規直交系 $\{\varphi_k\},\{\psi_k\}$ にわたる）．したがって $\norm\cdot_1$ はノルムで，$\norm T\le\norm T_2\le\norm T_1$，$\norm{T^*}_1=\norm T_1$ である．
+\item $A\in\Bop(\Hil)$, $T\in\mathcal L^1(\Hil)$ ならば $AT,TA\in\mathcal L^1(\Hil)$, $\norm{AT}_1,\norm{TA}_1\le\norm A\norm T_1$, $\Tr(AT)=\Tr(TA)$ である．
 \item $\mathcal L^1(\Hil)$ は Banach 空間であり，有限階作用素は稠密である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$T=\sum s_n\ip{e_n}\cdot f_n$ とする．一般に $S=\sum_ns_n\ip{e_n}\cdot g_n$（$\{e_n\}$ 正規直交，$\norm{g_n}\le C$）について
+$T=\sum_n s_n\ip{e_n}\cdot f_n$ とする．一般に $S=\sum_ns_n\ip{e_n}\cdot g_n$（$\{e_n\}$ 正規直交，$\norm{g_n}\le C$）について
 \begin{equation}\label{eq:09-trace-comp}
 \sum_k|\ip{\psi_k}{S\varphi_k}|\le\sum_ns_n\sum_k|\ip{e_n}{\varphi_k}||\ip{\psi_k}{g_n}|\le\sum_ns_n\norm{g_n}
 \end{equation}
-（Cauchy--Schwarz と Bessel）．$\psi_k=\varphi_k$ が基底なら，和の交換（絶対収束）と Parseval により $\sum_k\ip{\varphi_k}{S\varphi_k}=\sum_ns_n\ip{e_n}{g_n}$ で，基底によらない．
-(1) $S=T$, $g_n=f_n$ を適用する．
+が成り立つ（Cauchy--Schwarz と Bessel の不等式）．$\psi_k=\varphi_k$ が基底なら，和の交換（絶対収束）と Parseval の等式により $\sum_k\ip{\varphi_k}{S\varphi_k}=\sum_ns_n\ip{e_n}{g_n}$ となり，基底によらない．
 
-(2) \eqref{eq:09-trace-comp} で $\le$，$\varphi=e$, $\psi=f$ で等号．三角不等式は上限の形から．$\norm T_2^2=\sum s_n^2\le s_1\sum s_n$ と $\norm T=s_1$．$T^*=\sum s_n\ip{f_n}\cdot e_n$．
+(1) $S=T$, $g_n=f_n$ を適用すれば直ちに得られる．
 
-(3) $AT=\sum s_n\ip{e_n}\cdot Af_n$ に \eqref{eq:09-trace-comp} と (2) を適用して $\norm{AT}_1\le\norm A\norm T_1$．$TA=(A^*T^*)^*$ から $\norm{TA}_1\le\norm A\norm T_1$．トレースについては $\Tr(AT)=\sum s_n\ip{e_n}{Af_n}$ であり，$TA=\sum s_n\ip{A^*e_n}\cdot f_n$ に（$\{A^*e_n\}$ は正規直交とは限らないが Parseval の等式を直接用いて）同じ計算を行うと
-\[
-\Tr(TA)=\sum_ns_n\sum_k\ip{A^*e_n}{\varphi_k}\ip{\varphi_k}{f_n}=\sum_n s_n\ip{A^*e_n}{f_n}=\sum_n s_n\ip{e_n}{Af_n}=\Tr(AT)
-\]
+(2) \eqref{eq:09-trace-comp} で $\le$ が従い，$\varphi_k=e_k$, $\psi_k=f_k$ で等号が成立する．三角不等式は上限の形から明らかである．また $\norm T=s_1\le(\sum s_n^2)^{1/2}=\norm T_2$ かつ $\norm T_2^2=\sum s_n^2\le s_1\sum s_n\le(\sum s_n)^2=\norm T_1^2$ より $\norm T\le\norm T_2\le\norm T_1$ であり，$T^*=\sum_n s_n\ip{f_n}\cdot e_n$ より $\norm{T^*}_1=\norm T_1$ を得る．
+
+(3) $AT=\sum_n s_n\ip{e_n}\cdot Af_n$ に \eqref{eq:09-trace-comp} と (2) を適用して $\norm{AT}_1\le\norm A\norm T_1$ であり，$TA=(A^*T^*)^*$ から $\norm{TA}_1\le\norm A\norm T_1$ も従う．トレースについては $\Tr(AT)=\sum_n s_n\ip{e_n}{Af_n}$ であり，$TA=\sum_n s_n\ip{A^*e_n}\cdot f_n$ に（$\{A^*e_n\}$ は正規直交とは限らないが Parseval の等式を直接用いて）同じ計算を行うと
+\begin{align*}
+\Tr(TA)&=\sum_n s_n\sum_k\ip{A^*e_n}{\varphi_k}\ip{\varphi_k}{f_n} \\
+&=\sum_n s_n\ip{A^*e_n}{f_n}=\sum_n s_n\ip{e_n}{Af_n}=\Tr(AT)
+\end{align*}
 を得る．
 
-(4) Schmidt 分解の打ち切り $T_N$ について $\norm{T-T_N}_1=\sum_{n>N}s_n\to0$．完備性：$\norm\cdot_1$-Cauchy 列は作用素ノルムでも Cauchy で，極限 $T$ はコンパクト．(2) の有限和を固定して極限をとれば $\norm{T-T_n}_1\le\limsup_m\norm{T_m-T_n}_1$．
+(4) Schmidt 分解の打ち切り $T_N$ について $\norm{T-T_N}_1=\sum_{n>N}s_n\to0$ より有限階作用素は稠密である．完備性については，$\norm\cdot_1$-Cauchy 列 $\{T_n\}$ は作用素ノルムでも Cauchy なので極限 $T\in\Kop(\Hil)$ をもつ．任意の有限正規直交系 $\{\varphi_k\}_{k=1}^M$, $\{\psi_k\}_{k=1}^M$ を固定すれば $\sum_{k=1}^M|\ip{\psi_k}{(T-T_n)\varphi_k}|=\lim_{m\to\infty}\sum_{k=1}^M|\ip{\psi_k}{(T_m-T_n)\varphi_k}|\le\limsup_{m\to\infty}\norm{T_m-T_n}_1$ となり，上限をとって $\norm{T-T_n}_1\le\limsup_{m\to\infty}\norm{T_m-T_n}_1\to 0$ を得る．
 \end{proof}
 
 \begin{theorem}[双対性]\label{thm:09-duality}
 \begin{enumerate}
 \item $\mathcal L^1(\Hil)^*\cong\Bop(\Hil)$：$B\in\Bop(\Hil)$ に $T\mapsto\Tr(BT)$ を対応させる写像は等長同型である．
-\item $\Kop(\Hil)^*\cong\mathcal L^1(\Hil)$：$T\in\mathcal L^1$ に $K\mapsto\Tr(TK)$ を対応させる写像は等長同型である．
+\item $\Kop(\Hil)^*\cong\mathcal L^1(\Hil)$：$T\in\mathcal L^1(\Hil)$ に $K\mapsto\Tr(TK)$ を対応させる写像は等長同型である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -68,7 +74,7 @@ $x,y\in\Hil$ について階数 $1$ の作用素 $\ket x\bra y\colon z\mapsto\ip
 
 (2) $|\Tr(TK)|\le\norm T_1\norm K$．逆に $\phi\in\Kop(\Hil)^*$ について同様に $\ip y{Bx}=\phi(\ket x\bra y)$ となる有界な $B$ をとる．
 
-\emph{$B$ は Hilbert--Schmidt.} 有限階の直交射影 $P$ について $PBP=\sum t_m\ip{u_m}\cdot v_m$（$u_m,v_m\in P\Hil$）と Schmidt 分解すると，作用素 $V\defeq\sum_m\ket{u_m}\bra{v_m}$ は正規直交系 $\{v_m\}$ を $\{u_m\}$ に等長に写し $(\spn\{v_m\})^\perp$ 上で $0$ となる部分等長なので $\norm V\le1$ であり，
+\emph{$B$ は Hilbert--Schmidt．} 有限階の直交射影 $P$ について $PBP=\sum t_m\ip{u_m}\cdot v_m$（$u_m,v_m\in P\Hil$）と Schmidt 分解すると，作用素 $V\defeq\sum_m\ket{u_m}\bra{v_m}$ は正規直交系 $\{v_m\}$ を $\{u_m\}$ に等長に写し $(\spn\{v_m\})^\perp$ 上で $0$ となる部分等長なので $\norm V\le1$ であり，
 \[
 \norm{PBP}_1=\sum_m t_m=\sum_m\ip{v_m}{Bu_m}=\phi\Bigl(\sum_m\ket{u_m}\bra{v_m}\Bigr)\le\norm\phi.
 \]
@@ -78,14 +84,15 @@ $x,y\in\Hil$ について階数 $1$ の作用素 $\ket x\bra y\colon z\mapsto\ip
 \]
 となる．よって $B\in\mathcal L^2(\Hil)$，特にコンパクト（命題~\ref{prop:09-hs}）である．
 
-\emph{$B$ はトレースクラス.} $B=\sum s_n\ip{e_n}\cdot f_n$ について $\sum_{n\le N}s_n=\sum_{n\le N}\ip{f_n}{Be_n}=\phi(\sum_{n\le N}\ket{e_n}\bra{f_n})\le\norm\phi$ なので $B\in\mathcal L^1(\Hil)$ かつ $\norm B_1\le\norm\phi$ である．有限階作用素上で $\phi(K)=\Tr(BK)$ であり，有限階作用素は $\Kop(\Hil)$ で稠密（命題~\ref{prop:09-compact-ideal}）なので，すべての $K\in\Kop(\Hil)$ で成り立つ．等長性は以上の不等式から従う．
+\emph{$B$ はトレースクラス．} $B=\sum s_n\ip{e_n}\cdot f_n$ について $\sum_{n\le N}s_n=\sum_{n\le N}\ip{f_n}{Be_n}=\phi(\sum_{n\le N}\ket{e_n}\bra{f_n})\le\norm\phi$ なので $B\in\mathcal L^1(\Hil)$ かつ $\norm B_1\le\norm\phi$ である．有限階作用素上で $\phi(K)=\Tr(BK)$ であり，有限階作用素は $\Kop(\Hil)$ で稠密（命題~\ref{prop:09-compact-ideal}）なので，すべての $K\in\Kop(\Hil)$ で成り立つ．等長性は以上の不等式から従う．
 \end{proof}
 
 \subsection*{\S\ref{sec:09-7} の演習}
 
 \begin{exercise}\label{ex:09-s7-purity}
+\index{みつどさようそ@密度作用素}%
 $\rho\in\mathcal L^1(\Hil)$ が $\rho\ge0$, $\Tr\rho=1$ を満たす（\textbf{密度作用素}）とき，$\Tr\rho^2\le1$ で，等号は $\rho$ が階数 $1$ の射影（量子力学における\textbf{純粋状態}；詳しくは後の \chref{ch:54} 参照）のときに限ることを示せ．
 \end{exercise}
 \begin{solution}
-$\rho=\sum p_n\ket{e_n}\bra{e_n}$（定理~\ref{thm:09-compact-spectral}，$p_n\ge0$, $\sum p_n=1$）．$\Tr\rho^2=\sum p_n^2\le(\max p_n)\sum p_n\le1$，等号はある $p_n=1$ のとき．
+$\rho\in\mathcal L^1(\Hil)$ はコンパクト自己共役かつ $\rho\ge 0$ なので，定理~\ref{thm:09-compact-spectral} より正規直交系 $\{e_n\}$ と固有値 $p_n>0$ で $\rho=\sum_n p_n\ket{e_n}\bra{e_n}$ と表され，$\sum_n p_n=\Tr\rho=1$（ゆえに $0<p_n\le 1$）を満たす．したがって $\Tr\rho^2=\sum_n p_n^2\le\sum_n p_n=1$ であり，等号はすべての $n$ で $p_n^2=p_n$（すなわち $p_n=1$）のときに限る．$\sum_n p_n=1$ よりこれはただ一つの固有値 $p_1=1$ のみが現れること，すなわち $\rho=\ket{e_1}\bra{e_1}$ が階数 $1$ の直交射影であることに同値である．
 \end{solution}
