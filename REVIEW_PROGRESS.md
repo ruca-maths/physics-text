@@ -925,3 +925,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch09/s11.tex`・`ch09/s99.tex`（\S 9.11 Banach 空間上の微分法と変分法の直接法・物理的解釈・注意と反例・章末演習・文献，計 173 行，完了で第 9 章完結）の Agent 2 から開始
+
+### Batch 46: `ch09/s11.tex`・`ch09/s99.tex`（\S 9.11 Banach 空間上の微分法と変分法の直接法・物理的解釈・注意と反例・章末演習・文献）【ch09 完了】
+- **Open Issues (ch09)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09_banach_hilbert.tex` 全体 + `ch09/s11.tex`, `ch09/s99.tex`)**: `ch09_banach_hilbert.tex` 全体の `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`prop:09-frechet-basic`(2) 証明の 16.79pt はみ出し数式を 3 行 `align*` 化して解消）および `STATIC_CHECK_OK`（`s11.tex`: `120 lines, begin/end=22/22, brace_diff=0, $=554 (even), labels=12, refs=21`；`s99.tex`: `55 lines, begin/end=10/10, brace_diff=0, $=168 (even), labels=4, refs=5`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch09` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；厳密性修正：`thm:09-direct-method` 証明の最小化列上界を $F(u_1)=+\infty$ の場合にも成立するよう定数 $M_0<\infty$ に修正；新設ラベル 4 件（`rem:09-gateaux-not-frechet`, `rem:09-wlsc-vs-wcont`, `ex:09-hs-matrix`, `ex:09-weak-metrizable`）・索引 1 件（`Euler--Lagrange 条件`）・`s99.tex` に `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`ex:09-s11-rayleigh` / `ex:09-hellinger` / `ex:09-hs-matrix` / `ex:09-weak-metrizable` の解答行間補完・`\textbf{...．}` / `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch10/s00.tex`〜`ch10/s03.tex`（導入と動機付け・\S 10.1 確率空間・確率変数・独立性・\S 10.2 Kolmogorov の拡張定理・\S 10.3 収束の諸概念と大数の法則，計 161 行）の Agent 2 から開始
