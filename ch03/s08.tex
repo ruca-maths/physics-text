@@ -1,6 +1,6 @@
 \section{ベクトル解析}\label{sec:03-8}
 
-本節では $\R^3$ における勾配・発散・回転と線積分・面積分・体積分の公式を座標計算で導入し，直観的・計算的な基礎を固める．外微分形式を用いた多様体上の統一的な定式化と一般の Stokes の定理からの一括導出は \chref{ch:18} \S\ref{sec:18-5}（系~\ref{cor:18-classical}）で与える．
+本節では $\R^3$ における勾配・発散・回転と線積分・面積分・体積分の公式を座標計算で導入し，直観的・計算的な基礎を固める．まず微分作用素と直交曲線座標系での表示を整理したのち，平面の Green の定理，曲面と面積分，空間の Gauss の発散定理（および調和関数への応用），Stokes の定理の順に論じる．外微分形式を用いた多様体上の統一的な定式化と一般の Stokes の定理からの一括導出は \chref{ch:18} \S\ref{sec:18-5}（系~\ref{cor:18-classical}）で与える．
 
 \subsection{勾配・発散・回転}
 
@@ -75,11 +75,11 @@ $C^1$ ベクトル場 $F,G\colon U\to\R^3$ に対し，\textbf{対流微分}を 
 \end{enumerate}
 \end{proof}
 
-物理では円柱座標や球座標のように座標曲線が互いに直交する曲線座標系が頻出する．座標 $u_i$ を微小量 $\dd u_i$ だけ動かしたときの空間内の移動距離は $\norm{\partial_{u_i}\Phi}\,\dd u_i=h_i\,\dd u_i$ となるため，$h_i$ を\emph{スケール因子}と呼び，各点の正規直交基底 $e_i$ に関する展開係数 $F_i=F\cdot e_i$ をベクトル場の\emph{物理成分}という．
+物理では円柱座標や球座標のように，座標曲線が互いに直交する曲線座標系が頻出する．以下では，このような座標系における微分作用素 $\nabla,\dvg,\rot,\Delta$ の一般公式を導く．
 
 \begin{proposition}[直交曲線座標系における $\nabla,\dvg,\rot,\Delta$]\label{prop:03-curvilinear}
 \index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}%
-$U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$x=\Phi(u_1,u_2,u_3)$）がすべての $u\in U$ で $\partial_{u_i}\Phi\cdot\partial_{u_j}\Phi=0$（$i\ne j$）かつ $\det D\Phi(u)>0$ を満たすとする（\textbf{直交曲線座標系}）．各 $i\in\{1,2,3\}$ に対し\textbf{スケール因子} $h_i\defeq\norm{\partial_{u_i}\Phi}>0$ および右手系正規直交基底 $e_i\defeq h_i^{-1}\partial_{u_i}\Phi$（$e_1\times e_2=e_3$ 等）とおく．逆写像で見た関数 $\varphi(u)$ とベクトル場 $F=\sum_{i=1}^3 F_i e_i$ について次が成り立つ：
+$U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$x=\Phi(u_1,u_2,u_3)$）がすべての $u\in U$ で $\partial_{u_i}\Phi\cdot\partial_{u_j}\Phi=0$（$i\ne j$）かつ $\det D\Phi(u)>0$ を満たすとする（\textbf{直交曲線座標系}）．各 $i\in\{1,2,3\}$ に対し\textbf{スケール因子} $h_i\defeq\norm{\partial_{u_i}\Phi}>0$（第 $i$ 座標方向の弧長の伸び率）および右手系正規直交基底 $e_i\defeq h_i^{-1}\partial_{u_i}\Phi$（$e_1\times e_2=e_3$ 等）とおく．逆写像で見た関数 $\varphi(u)$ と，正規直交基底による成分（\textbf{物理成分}）$F_i\defeq F\cdot e_i$ をもつベクトル場 $F=\sum_{i=1}^3 F_i e_i$ について次が成り立つ：
 \begin{gather*}
 \nabla\varphi=\sum_{i=1}^3\frac{1}{h_i}\frac{\partial\varphi}{\partial u_i}e_i,\qquad
 \dvg F=\frac{1}{h_1 h_2 h_3}\sum_{i=1}^3\frac{\partial}{\partial u_i}\Bigl(\frac{h_1 h_2 h_3}{h_i}F_i\Bigr),\\
@@ -120,6 +120,8 @@ $u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\del
 
 \subsection{Green の定理}
 
+ここからは微分作用素と積分を結びつける古典的な積分定理に進む．その 2 次元の原型が，\S\ref{sec:03-5} の線積分と \S\ref{sec:03-6} の重積分を結ぶ Green の定理である．
+
 \begin{definition}[縦線型・横線型領域]
 \index{じゅうせんがた@縦線型}\index{おうせんがた@横線型}\index{せいのむき@正の向き}%
 $D\subset\R^2$ が\textbf{縦線型}であるとは，$C^1$ 関数 $\phi_1\le\phi_2$ によって $D=\{(x,y)\st a\le x\le b,\ \phi_1(x)\le y\le\phi_2(x)\}$ と書けることをいい，\textbf{横線型}も $x,y$ の役割を入れ替えて同様に定める．$\partial D$ を\textbf{正の向き}（反時計回り；$D$ を左手に見る向き）に一周する区分的 $C^1$ 閉曲線を同じ記号 $\partial D$ で表す．
@@ -149,6 +151,8 @@ $D\subset\R^2$ が縦線型かつ横線型で，$P,Q$ が $D$ の近傍で $C^1$
 
 \subsection{曲面と面積分}
 
+3 次元の積分定理（Gauss の発散定理および Stokes の定理）を定式化するため，まずパラメータ付き曲面上の面積分とベクトル場の流束を定義する．
+
 \begin{definition}[パラメータ付き曲面・面積・流束]\label{def:03-surface}
 \index{ぱらめーたつききょくめん@パラメータ付き曲面}\index{ほうせんべくとる@法線ベクトル}\index{たんいほうせん@単位法線}\index{めんせきぶん@面積分}\index{りゅうそく@流束}\index{きょくめんせき@曲面積}%
 $D\subset\R^2$ を Jordan 可測なコンパクト集合，$r\colon D\to\R^3$ を $D$ の近傍で定義された $C^1$ 写像とし，$D^\circ$ 上で $r$ は単射かつ $N\defeq\partial_ur\times\partial_vr\ne0$ とする（$\partial D$ 上ではこれらを要求しない）．$S=r(D)$ を\textbf{パラメータ付き曲面}，$N$ を\textbf{法線ベクトル}，$\nu=N/\norm N$ を\textbf{単位法線}という．連続関数 $g$ とベクトル場 $F$ について
@@ -175,6 +179,8 @@ $r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]
 \end{example}
 
 \subsection{Gauss の発散定理}
+
+前小節の流束を用いて，領域内部での発散の体積分と境界面からの外向き流束を結ぶ Gauss の発散定理を導く．まずは証明が直接的な基本領域から始め，貼り合わせや球への拡張と調和関数への応用へと進む．
 
 \begin{definition}[基本領域]
 \index{zほうこうのきほんりょういき@$z$ 方向の基本領域}\index{きほんりょういき@基本領域}%
@@ -221,6 +227,8 @@ $\Omega=\bar B(0,R)$, $F(x)=x$ について $\dvg F=3$ で $\int_\Omega\dvg F=3\
 \item $B(0,\varepsilon)\subset\Omega^\circ$ を選び，球面 $\partial B(0,\varepsilon)$ と $\partial\Omega$ の間（座標超平面で分割し球壁を (2) と同様に扱った貼り合わせ領域 $\Omega_\varepsilon$）に $\dvg F=0$（$\dvg(x/\norm x^3)=3\norm x^{-3}+x\cdot(-3x\norm x^{-5})=0$）を適用すると，$\int_{\partial\Omega}F\cdot\nu\,\dd S-\int_{\partial B(0,\varepsilon)}F\cdot\nu\,\dd S=\int_{\Omega_\varepsilon}\dvg F\,\dd V=0$．$\partial B(0,\varepsilon)$ 上では $\nu=x/\varepsilon$ より $F\cdot\nu=1/\varepsilon^2$ ゆえ流束は $4\pi$ である．
 \end{enumerate}
 \end{proof}
+
+発散定理の代表的な応用として，多次元の部分積分と Green の恒等式，およびそれらから従う調和関数の基本性質を導く．
 
 \begin{proposition}[多次元の部分積分と Green の第一・第二恒等式]\label{prop:03-green-identities}
 \index{Greenのだいいちこうとうしき@Green の第一恒等式}\index{Greenのだいにこうとうしき@Green の第二恒等式}%
@@ -269,6 +277,8 @@ M'(r)
 \end{proof}
 
 \subsection{Stokes の定理}
+
+本節の最後に，平面の Green の定理を $\R^3$ 内のグラフ曲面へ拡張する Stokes の定理を示し，Gauss・Stokes の両定理を用いて発散と回転の座標によらない極限特徴づけを得る．
 
 \begin{theorem}[Stokes の定理（グラフ曲面）]\label{thm:03-stokes}
 $D$ を定理~\ref{thm:03-green} の仮定を満たす領域，$c\colon[0,1]\to\R^2$ をその境界を正の向きに一周する区分的 $C^1$ 閉曲線，$\phi$ を $D$ の近傍で $C^2$ 級，$S$ をそのグラフ（$r(x,y)=(x,y,\phi(x,y))$，上向き法線 $N=(-\phi_x,-\phi_y,1)$），$\gamma=(c,\phi\circ c)$ とする．$F$ が $S$ の近傍で $C^1$ 級ならば
