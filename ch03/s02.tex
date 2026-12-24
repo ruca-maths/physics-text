@@ -192,6 +192,10 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．�
 を得る．
 \end{example}
 
+\begin{counterexample}[偏微分可能性だけでは連鎖律が成り立たない]\label{cex:03-chain-partial}
+定理~\ref{thm:03-chain} において外側の写像 $f$ に全微分可能性を課さず，偏微分可能性（さらには連続性と全方向微分可能性）だけを仮定すると連鎖律は破綻する．例~\ref{ex:03-partial-not-diff}(2) の関数 $g(x,y)=\dfrac{x^2y}{x^2+y^2}$（$g(0,0)=0$）は原点で連続かつ $\nabla g(0,0)=(0,0)$ である．$C^\infty$ 級写像 $\gamma\colon\R\to\R^2$ を $\gamma(t)=(t,t)$ とすると $\gamma(0)=(0,0)$，$\gamma'(0)=(1,1)$ であり，連鎖律を形式的に当てはめると $\nabla g(0,0)\cdot\gamma'(0)=0$ となる．しかし合成関数は $t\ne0$ で $(g\circ\gamma)(t)=\dfrac{t^3}{2t^2}=\dfrac{t}{2}$，$(g\circ\gamma)(0)=0$ であるから $(g\circ\gamma)'(0)=\dfrac12\ne0$ となり，連鎖律の等式は成立しない．
+\end{counterexample}
+
 \begin{physics}
 開区間 $I\subset\R$ 上の微分可能な軌道 $\gamma\colon I\to U\subset\R^3$ に沿ってスカラーポテンシャル $V\in C^1(U)$ を評価すると，連鎖律（定理~\ref{thm:03-chain}）により
 \[
@@ -281,6 +285,22 @@ $U$ が凸で $\norm{Df}\le M$ のときは，任意の $x,y\in U$ に対して 
 \begin{remark}
 $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」という等式型の平均値定理は成り立たない：$f(t)=(\cos t,\sin t)$ は $f(2\pi)-f(0)=0$ だが $f'(t)\ne0$．
 \end{remark}
+
+\begin{counterexample}[平均値不等式における連結性・凸性の必要性]\label{cex:03-mvi-domain}
+定理~\ref{thm:03-mvi} において定義域 $U$ の幾何学的仮定を外すと主張は成り立たない：
+\begin{enumerate}
+\item \textbf{連結性の必要性：}非連結な開集合 $U=(-\infty,0)\cup(0,\infty)$ 上で $f(x)=\sgn(x)$（$x>0$ で $1$，$x<0$ で $-1$）とおくと，$f$ は $U$ 上で微分可能かつ $f'\equiv0$ であるが定数ではない．
+\item \textbf{凸性の必要性：}非凸な領域 $V=\{(x,y)\in\R^2\st x^2+y^2>1\}\setminus\{(x,0)\st x\le-1\}$（単位閉円板と負の実軸を除いた平面）上で，極角を与える関数
+\[
+\theta(x,y)\defeq 2\arctan\!\left(\frac{y}{x+\sqrt{x^2+y^2}}\right)\in(-\pi,\pi)
+\]
+を考える．$r=\sqrt{x^2+y^2}$ とおくと $V$ 上で $x+r>0$ ゆえ $\theta\in C^\infty(V)$ であり，直接計算から
+\[
+\nabla\theta(x,y)=\left(\frac{-y}{x^2+y^2},\,\frac{x}{x^2+y^2}\right)
+\]
+となるので，$V$ 全域で $\norm{D\theta(x,y)}=\norm{\nabla\theta(x,y)}=1/r<1$ が成り立つ．しかし $p_\eps=(-2,\eps)$，$q_\eps=(-2,-\eps)$（$0<\eps<1$）に対しては，$\norm{p_\eps-q_\eps}=2\eps\to0$（$\eps\to0^+$）である一方，$p_\eps$ で $x+r=\eps^2/(2+\sqrt{4+\eps^2})\to0^+$ より $\theta(p_\eps)\to\pi$，$\theta(q_\eps)=-\theta(p_\eps)\to-\pi$ となるため $|\theta(p_\eps)-\theta(q_\eps)|\to2\pi$．よって $\norm{D\theta}\le1$ にもかかわらず，$\theta$ はいかなる定数 $M>0$ についても $V$ 上で $M$-Lipschitz ではない．
+\end{enumerate}
+\end{counterexample}
 
 \subsection*{\S\ref{sec:03-2} の演習}
 

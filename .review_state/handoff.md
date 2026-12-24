@@ -2,7 +2,7 @@
 
 - Batch: Batch 14 (`ch03/s02.tex`〜`ch03/s03.tex`, \S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理)
 - Open Issues: 0 件
-- Current Step: Agent 7 完了
+- Current Step: Agent 6 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -49,4 +49,17 @@
   - 補完した証明: 定理~\ref{thm:03-schwarz}（$i\ne j$ 明記・閉矩形の $U$ 包含・極限移行・一般 $k$ 階置換）、補題~\ref{lem:03-line-derivative}（$C^l$ 性の帰納法）、定理~\ref{thm:03-taylor}（Peano 型および $k=1$, $C^2$ 時の $o(\norm h^2)$ 導出）、命題~\ref{prop:03-critical}（開集合性・半正定値性の極限移行）、命題~\ref{prop:03-extremum}（ノルム同値・$\xi$ の球内包含・Cauchy--Schwarz 評価）、命題~\ref{prop:03-saddle}（符号変化と極値否定）、命題~\ref{prop:03-convex}（(1) の計算と (2) の逆向き補足）、命題~\ref{prop:03-smooth-pou}（帰納段階の明示）。
   - 補完した略解: 演習~\ref{ex:03-s3-extrema}, \ref{ex:03-s3-harmonic}, \ref{ex:03-s3-taylor}。
 - 論理破綻・仮定不足: なし（エスカレーション不要）。
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 6（具体例・反例作成）
+- STATUS: OK
+- 担当 Issue: 0 件
+- 追加した例・反例一覧:
+  - `ch03/s02.tex` 反例~\ref{cex:03-chain-partial}（定理~\ref{thm:03-chain} の直後付近）: 例~\ref{ex:03-partial-not-diff}(2) の $g$ と $\gamma(t)=(t,t)$ を用い、偏微分可能性（＋連続性・全方向微分可能性）だけでは連鎖律が破綻する反例を追加。
+  - `ch03/s02.tex` 反例~\ref{cex:03-mvi-domain}（定理~\ref{thm:03-mvi} の注意の直後）: 連結性の必要性（非連結集合上の $\sgn(x)$）および凸性の必要性（スリット領域 $V$ 上の極角関数 $\theta(x,y)=2\arctan(y/(x+r))$ で $\norm{D\theta}<1$ だが非 $M$-Lipschitz）の反例を追加。
+  - `ch03/s03.tex` 反例~\ref{cex:03-peano-surface}（2 変数 Sylvester 判定法の例の直後）: Peano の曲面 $f(x,y)=(y-x^2)(y-3x^2)$（すべての直線上で狭義極小だが放物線 $y=2x^2$ 上で負となり極小でない）を追加し、命題~\ref{prop:03-extremum} における正定値性の必要性を明示。
+  - `ch03/s03.tex` 例~\ref{ex:03-convex-examples}（命題~\ref{prop:03-convex} の証明の直後）: 半正定値 2 次形式および統計力学の自由エネルギーに対応する log-sum-exp 関数 $f(x)=\log\sum_{k=1}^n e^{x_k}$ の凸性の検証例を追加。
+- FOR_AGENT_4:
+  - `ch03/s02.tex` 反例~\ref{cex:03-mvi-domain}(2) のスリット領域 $V$ と近接 2 点 $p_\eps,q_\eps$（スリットを挟むため直線で結べず $\theta$ が $\pm\pi$ に飛ぶ様子）は図示すると直観的理解が大きく進む。
+  - `ch03/s03.tex` 反例~\ref{cex:03-peano-surface} の Peano の曲面で負値をとる領域（2 本の放物線 $y=x^2$ と $y=3x^2$ に挟まれた帯状領域）を $xy$ 平面の符号図で示すと有効。
 - NEW_ISSUE_PROPOSAL: なし

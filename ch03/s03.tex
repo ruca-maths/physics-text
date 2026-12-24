@@ -178,6 +178,10 @@ $f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が負定値ならば $f$ �
 $n=2$ では Sylvester の判定法（\chref{ch:02} 定理~\ref{thm:02-sylvester-criterion}）により，臨界点で $f_{xx}>0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極小，$f_{xx}<0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極大，$f_{xx}f_{yy}-f_{xy}^2<0$ ならば鞍点．$=0$ の場合は判定できない：$x^2+y^4$（極小），$x^2-y^4$（鞍点），$x^2$（非狭義の極小）はいずれも原点で Hesse 行列 $\mathrm{diag}(2,0)$．
 \end{example}
 
+\begin{counterexample}[すべての直線上で極小だが極小でない関数]\label{cex:03-peano-surface}
+$f\in C^\infty(\R^2)$ を $f(x,y)=(y-x^2)(y-3x^2)=y^2-4x^2y+3x^4$ と定める（Peano の曲面）．$\nabla f(x,y)=(-8xy+12x^3,\,2y-4x^2)$ より原点は臨界点であり，$H_f(0,0)=\mathrm{diag}(0,2)$ は半正定値（正定値でない）である．原点を通る任意の直線 $(x,y)=(tv_1,tv_2)$（$(v_1,v_2)\ne(0,0)$）上では，$v_2\ne0$ なら $f(tv_1,tv_2)=v_2^2t^2+O(t^3)$，$v_2=0$ なら $f(tv_1,0)=3v_1^4t^4$ となるため，いずれの直線に制限しても $t=0$ は狭義の極小点となる．しかし放物線 $y=2x^2$ 上では $f(x,2x^2)=-x^4<0$（$x\ne0$）であるから，原点は $f$ の極小点ではない．これは命題~\ref{prop:03-extremum} で $H_f(a)$ の正定値性を半正定値性に弱められないこと，また直線への制限だけでは多変数の極小性を判定できないことを示している．
+\end{counterexample}
+
 \begin{physics}
 ポテンシャル $V\in C^2(U)$ をもつ力学系（共通の定数質量 $m>0$ をもつ座標系）の平衡点は $\nabla V(a)=0$ で特徴づけられる．平衡点まわりで変位 $h=x-a$ について Taylor 展開すると $V(a+h)=V(a)+\frac12 h^{\mathsf T}H_V(a)h+o(\norm h^2)$ を得る．$H_V(a)$ が正定値であれば $a$ は狭義の極小（安定平衡点）であり，対称行列 $H_V(a)$ の直交対角化（\chref{ch:02}）により 2 次近似系は固有値 $\lambda_j>0$ に対応する固有振動数 $\omega_j=\sqrt{\lambda_j/m}$ の独立な基準振動モードに分解される．一方，$H_V(a)$ が負の固有値をもつ（負定値または不定値）場合は，対応する固有ベクトル方向にエネルギーが下がるため不安定平衡点となる．
 \end{physics}
@@ -215,6 +219,17 @@ f(x)\ge f(z)+\nabla f(z)\cdot(x-z),\qquad f(y)\ge f(z)+\nabla f(z)\cdot(y-z)
 \item (1) で $\nabla f(x)=0$ とすれば，すべての $y\in U$ に対し $f(y)\ge f(x)$ となる．
 \end{enumerate}
 \end{proof}
+
+\begin{example}[凸関数の具体例]\label{ex:03-convex-examples}
+\begin{enumerate}
+\item \textbf{半正定値な 2 次形式：}$Q\in M_n(\R)$ を半正定値対称行列，$b\in\R^n$，$c\in\R$ とすると，$f(x)=\frac12x^{\mathsf T}Qx+b\cdot x+c$ は $H_f(x)\equiv Q$ が半正定値であるため，命題~\ref{prop:03-convex}(2) により $\R^n$ 上凸である．よって (3) から臨界点（$Qx+b=0$ の解）は大域的最小点であり，特に $Q$ が正定値ならば $x=-Q^{-1}b$ が唯一の最小点となる．
+\item \textbf{対数和指数関数（log-sum-exp）：}$f\colon\R^n\to\R$ を $f(x)=\log\sum_{k=1}^n e^{x_k}$ とおく．$p_k(x)\defeq e^{x_k}/\sum_{j=1}^n e^{x_j}>0$（$\sum_{k=1}^n p_k=1$）とおくと，$\partial_if=p_i$ かつ $\partial_j\partial_if=\delta_{ij}p_i-p_ip_j$ である．任意の $v\in\R^n$ に対し $\bar v\defeq\sum_{k=1}^n p_kv_k$ とおけば，
+\[
+v^{\mathsf T}H_f(x)v=\sum_{k=1}^n p_kv_k^2-\bar v^2=\sum_{k=1}^n p_k(v_k-\bar v)^2\ge0
+\]
+となるため，$H_f(x)$ は常に半正定値であり $f$ は $\R^n$ 上凸である（統計力学において分配関数の対数として現れる自由エネルギーの凸性に対応する）．
+\end{enumerate}
+\end{example}
 
 \subsection{\texorpdfstring{$\R^n$}{Rn} 上の \texorpdfstring{$C^\infty$}{C∞} 級カットオフ関数と滑らかな 1 の分割}
 
