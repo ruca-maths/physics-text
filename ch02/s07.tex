@@ -27,8 +27,8 @@ $T\in\Hom(V,W)$ の\textbf{随伴} $T^*\in\Hom(W,V)$ を
 \begin{enumerate}
 \item 定義式を確かめる．例えば $\ip w{STv}=\ip{S^*w}{Tv}=\ip{T^*S^*w}v$．
 \item $T^*$ の表現行列の $(j,i)$ 成分は $\ip{e_j}{T^*f_i}=\overline{\ip{T^*f_i}{e_j}}=\overline{\ip{f_i}{Te_j}}=\overline{a_{ij}}$．
-\item $w\in\ker T^*\Leftrightarrow\forall v\ \ip{T^*w}v=0\Leftrightarrow\forall v\ \ip w{Tv}=0$．後半は $T^*$ に適用して直交補空間をとる．
-\item (3) から $\ker(T^*-\bar\lambda)=(\im(T-\lambda))^\perp$ で，次元定理．
+\item $w\in\ker T^*\Leftrightarrow\forall v\ \ip{T^*w}v=0\Leftrightarrow\forall v\ \ip w{Tv}=0$ より $\ker T^*=(\im T)^\perp$ である．後半はこれを $T^*$ に適用して $\ker T=(\im T^*)^\perp$ を得，両辺の直交補空間をとれば有限次元性（定理~\ref{thm:02-projection}(1)）より $\im T^*=(\ker T)^\perp$ を得る．
+\item (3) を $T-\lambda\,\id$ に適用すると $\ker(T^*-\bar\lambda\,\id)=(\im(T-\lambda\,\id))^\perp$ となる．有限次元ゆえ次元定理と定理~\ref{thm:02-projection}(1) から $\dim\ker(T^*-\bar\lambda\,\id)=\dim V-\dim\im(T-\lambda\,\id)=\dim\ker(T-\lambda\,\id)$ であり，一方の核が非自明であることと他方の核が非自明であることが同値である．
 \end{enumerate}
 \end{proof}
 
@@ -72,8 +72,8 @@ $\K=\R$ で $T$ が自己共役の場合：
 \ip u{Tw}+\ip w{Tu}=\frac12\bigl(\ip{u+w}{T(u+w)}-\ip{u-w}{T(u-w)}\bigr)=0
 \]
 であり，$\ip w{Tu}=\ip{Tw}u=\ip u{Tw}$ なので $2\ip u{Tw}=0$，すなわち $T=0$ となる（$\K=\R$ で自己共役でないと結論は成り立たない：$\R^2$ の $90^\circ$ 回転 $R_{\pi/2}$ はすべての $v\in\R^2$ で $\ip{v}{R_{\pi/2}v}=0$ だが $R_{\pi/2}\ne0$ である）．
-\item $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{(T-T^*)v}$ と (2)．
-\item $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ と (2)（$T^*T-TT^*$ は自己共役）．$T-\lambda$ も正規なので $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$．直交性は (1) と同様．
+\item $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{Tv}-\ip{Tv}{v}=\ip v{(T-T^*)v}$ であるから，$\forall v\ \ip v{Tv}\in\R\Leftrightarrow\forall v\ \ip v{(T-T^*)v}=0$ となり，(2) より $T=T^*$ と同値である．
+\item $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ であり $T^*T-TT^*$ は自己共役なので，(2) より正規性は $\forall v\ \norm{Tv}=\norm{T^*v}$ と同値である．$T-\lambda\,\id$ も正規ゆえ $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$ から $E(\lambda,T)=E(\bar\lambda,T^*)$ を得る．さらに $Tv=\lambda v$, $Tw=\mu w$（$\lambda\ne\mu$）ならば $T^*v=\bar\lambda v$ より $\mu\ip vw=\ip v{Tw}=\ip{T^*v}{w}=\ip{\bar\lambda v}{w}=\lambda\ip vw$ となり，$\ip vw=0$ である．
 \item $\ip{Uv}{Uw}=\ip v{U^*Uw}$．ノルムの保存から内積の保存は分極恒等式．正規直交基底を正規直交基底に写せば $U^*U=\id$ で，系~\ref{cor:02-inj-surj} から $UU^*=\id$．$Uv=\lambda v$ ならば $\norm v=|\lambda|\norm v$．
 \item $P^2=P$ ならば $V=\ker P\oplus\im P$（$v=(v-Pv)+Pv$）で，$P^*=P$ ならば $\ker P=(\im P)^\perp$（命題~\ref{prop:02-adjoint}(3)）．逆は定理~\ref{thm:02-projection} の式から．
 \end{enumerate}
@@ -126,7 +126,7 @@ $\K=\C$，$V\ne\{0\}$ とする．正規作用素 $T=\sum_{\lambda\in\sigma(T)}\
 ここで $\norm S\defeq\sup_{\norm v=1}\norm{Sv}$（作用素ノルム；一般の定義と上限の達成は後の \S\ref{sec:02-9} 定義~\ref{def:02-opnorm}, 命題~\ref{prop:02-opnorm} で示すが，$f(T)$ では固有ベクトルで最大値が達成される）．（$\K=\R$，$V\ne\{0\}$ の場合は $T$ を自己共役作用素，$f\colon\sigma(T)\to\R$ に限れば同様に成り立つ．）
 \end{corollary}
 \begin{proof}
-$P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$, $P_\lambda^*=P_\lambda$ から最初の二つ．多項式は $T^k=\sum\lambda^kP_\lambda$ から．ノルム：$\norm{f(T)v}^2=\sum|f(\lambda)|^2\norm{P_\lambda v}^2\le\max|f|^2\norm v^2$ で，最大値を与える $\lambda$ の固有ベクトルで等号．
+$P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$ より $f(T)g(T)=\sum_{\lambda,\mu}f(\lambda)g(\mu)P_\lambda P_\mu=\sum_\lambda f(\lambda)g(\lambda)P_\lambda=(fg)(T)$，また $P_\lambda^*=P_\lambda$ より $f(T)^*=\sum_\lambda\overline{f(\lambda)}P_\lambda^*=(\bar f)(T)$ である．帰納法から $T^k=\sum_\lambda\lambda^kP_\lambda$（$k\ge 0$）ゆえ，多項式 $f$ については代入による定義と一致する．ノルムは直交和分解 $v=\sum_\lambda P_\lambda v$ から $\norm{f(T)v}^2=\sum_\lambda|f(\lambda)|^2\norm{P_\lambda v}^2\le\bigl(\max_{\sigma(T)}|f|\bigr)^2\sum_\lambda\norm{P_\lambda v}^2=\bigl(\max_{\sigma(T)}|f|\bigr)^2\norm v^2$ となり，最大値を達成する固有値 $\lambda_0\in\sigma(T)$ の単位固有ベクトル $v\in E(\lambda_0,T)$ で等号が成立する．
 \end{proof}
 
 \begin{proposition}[Cayley 変換]\label{prop:02-cayley-transform}
@@ -286,7 +286,7 @@ $\K=\R$，$T$ を正規作用素とする．正規直交基底で，$T$ の表�
 \end{theorem}
 \begin{proof}
 $A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$ とおくと $A^*=A$, $B^*=-B$，正規性から $AB=BA$．実スペクトル定理により $V=\bigoplus_aE(a,A)$（直交和）で，各 $E(a,A)$ は $B$ 不変．$E=E(a,A)$ 上で $T=a+B$．$B^2$ は $E$ 上の自己共役作用素で $\ip v{B^2v}=-\norm{Bv}^2\le0$ なので，$E$ は $B^2$ の固有空間 $F=E(-b^2,B^2|_E)$（$b\ge0$）の直交和に分かれ，各 $F$ は $B$ 不変．
-$b=0$ ならば $F$ 上 $B=0$ で $T=a$．$b>0$ ならば単位ベクトル $v\in F$ と $w=Bv/b$ について $\norm w^2=-\ip v{B^2v}/b^2=1$，$\ip vw=\ip v{Bv}/b=0$（$\ip v{Bv}=-\ip{Bv}v=-\ip v{Bv}$），$Bw=-bv$．$\spn(v,w)$ とその $F$ 内の直交補空間は $B$ 不変で，基底 $(v,w)$ について $Tv=av+bw$, $Tw=-bv+aw$．$F$ の次元の帰納法．直交変換では各ブロックが直交行列なので $\lambda^2=1$, $a^2+b^2=1$．
+$b=0$ ならば $F$ 上 $B=0$ で $T=a$．$b>0$ ならば単位ベクトル $v\in F$ と $w=Bv/b$ について $\norm w^2=-\ip v{B^2v}/b^2=1$，$\ip vw=\ip v{Bv}/b=0$（$\ip v{Bv}=-\ip{Bv}v=-\ip v{Bv}$），$Bw=-bv$．$\spn(v,w)$ は $B$ 不変であり，その $F$ 内の直交補空間に属する任意の $u$ についても $\ip v{Bu}=-\ip{Bv}{u}=-b\ip wu=0$ かつ $\ip w{Bu}=-\ip{Bw}{u}=b\ip vu=0$ ゆえ $B$ 不変である．基底 $(v,w)$ について $Tv=av+bw$, $Tw=-bv+aw$ となるから，$F$ の次元に関する帰納法により主張を得る．直交変換では各ブロックが直交行列なので $\lambda^2=1$, $a^2+b^2=1$ である．
 \end{proof}
 
 \begin{corollary}[Euler の回転定理]\label{cor:02-euler-rotation}
