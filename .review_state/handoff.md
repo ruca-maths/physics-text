@@ -1,9 +1,8 @@
-## Agent 7 (Proofs)
+## Agent 6 (Examples & Counterexamples)
 - `STATUS: OK`
-- 行間を埋めた証明リスト（`ch02/s07.tex`）:
-  - `prop:02-adjoint`(3), (4)（有限次元性による $((\im T^*)^\perp)^\perp=\im T^*$ と次元定理による固有値の対応）
-  - `prop:02-selfadjoint-real`(3), (4)（自己共役性の同値変形と第 1 変数共役線形性を用いた正規作用素の固有空間直交性）
-  - `cor:02-functional-calculus`（積・随伴・多項式一致・作用素ノルム達成の導出）
-  - `thm:02-real-normal`（$\spn(v,w)^\perp\cap F$ の $B$ 不変性の明示）
-- エスカレーション: なし。
+- 追加した反例リスト（`ch02/s07.tex`）:
+  - `counterexample[対角化可能だが正規でない行列は正規直交固有基底をもたない]`（$A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ による `thm:02-spectral` の正規性・自己共役性仮定の反例）
+  - `counterexample[非可逆作用素の極分解におけるユニタリ因子の一意性の破れ]`（$T=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ による `thm:02-svd`(3) の可逆性仮定の反例）
+- `FOR_AGENT_4`:
+  - `ch02/s07.tex` にはすでに特異値分解・極分解の完成度の高い TikZ 図 `fig:02-svd` が配置されている。`def:02-operator-types` / `remark[作用素クラスの包含関係と実空間の反例]` 付近に作用素クラスの包含関係図（一般の作用素 $\supset$ 正規 $\supset$ 自己共役・ユニタリ；正・直交射影）を追加するか、既存 `fig:02-svd` の構文・見やすさを確認してください。
 - `NEW_ISSUE_PROPOSAL:` なし
