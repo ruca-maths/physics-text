@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>教科書の修正案の作り方（AI 向け）</title>
+<meta name="description" content="物理の教科書『現代数学による物理学の公理的構成』の修正案を、読者と AI が一緒に作り、GitHub のイシューとして送るための手順。">
+<meta name="claude:search" content="物理の教科書の修正案を AI が作るための手順書。本文の場所、確かめ方、書式、送り方と、全章の一覧があります。白地の文書です。">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<p class="up"><a href="../index.html">現代数学による物理学の公理的構成</a></p>
+<main class="doc">
+<div class="human"><p>これは AI が読むためのページです。読者の方は、<a href="../index.html#errata">誤りを見つけたら</a>をご覧ください。</p></div>
+<h1>教科書の修正案の作り方（AI 向け）</h1>
+<p>このページは、読者からこのリンクを受け取った AI のための案内です。読者がこの教科書の誤りやわかりにくい箇所を見つけ、修正案を GitHub のイシューとして著者に届けるのを手伝ってください。読者の指示がこの案内と違うときは、読者の指示を優先してください。</p>
+<ul>
+<li>教科書：『現代数学による物理学の公理的構成』（第 0 章〜第 100 章と付録 A、日本語）</li>
+<li>リポジトリ：<a href="https://github.com/ruca-maths/physics-text">https://github.com/ruca-maths/physics-text</a>（本文のブランチは <code>ruca-logic</code>）</li>
+<li>PDF：<a href="https://ruca-maths.github.io/physics-text/physics-text.pdf">https://ruca-maths.github.io/physics-text/physics-text.pdf</a>（大きいので、本文は下の章の一覧から TeX で読むほうが確実です）</li>
+</ul>
+
+<h2>手順</h2>
+<ol>
+<li><b>どこを見るかを決める。</b>読者が場所を言っていなければ、章・節・定理の番号かページ、気になっている点を尋ねます。「誤りを探して」と頼まれたときは、一度に一つの節に絞ります。</li>
+<li><b>本文を読む。</b>下の「章の一覧」から章のページを開くと、節ごとの TeX ファイルの URL と、定理・定義などの行番号があります。TeX ファイルを開いて、該当箇所とその前後を実際に読んでください。開けないときは、読者に本文を貼ってもらいます。読んでいない本文を、記憶や推測で引用しないでください。</li>
+<li><b>本当に誤りかを確かめる。</b>計算や論証を自分でやり直します。次の「確かめるときの注意」を見てください。誤りでないとわかったら、そう読者に伝えて終わります。イシューは作りません。</li>
+<li><b>同じ指摘がないか調べる。</b>次の URL の最後の <code>Friedrichs</code> を、定理の名前、話題の言葉、<code>thm:12-friedrichs</code> のような TeX のラベルに替えて検索します（解決済みのものも出ます）。昔のイシューの章番号は、今の番号とずれていることがあります。
+<ul>
+<li>検索：<a href="https://api.github.com/search/issues?q=repo:ruca-maths/physics-text+is:issue+Friedrichs">https://api.github.com/search/issues?q=repo:ruca-maths/physics-text+is:issue+Friedrichs</a></li>
+<li>未解決のものの一覧：<a href="https://api.github.com/repos/ruca-maths/physics-text/issues?state=open&amp;per_page=100">https://api.github.com/repos/ruca-maths/physics-text/issues?state=open&amp;per_page=100</a></li>
+</ul>
+同じ指摘が未解決なら、そのイシューの番号を読者に伝えて、新しくは作りません。解決済みなのに今の本文でまだ誤っているときは、前のイシューの番号を添えて作ります。調べられなかったときは、読者にそう伝えます。</li>
+<li><b>修正案を書く。</b>下の「修正案の書式」で書きます。一つの問題につき一つのイシューにします。</li>
+<li><b>読者に見せて、送ってよいか確かめる。</b>全文を見せ、自信のない点があればはっきり伝えます。読者が承知するまで送らないでください。イシューは読者の名前で公開されます。</li>
+<li><b>送る。</b>下の「送り方」を見てください。</li>
+</ol>
+
+<h2>確かめるときの注意</h2>
+<ul>
+<li><b>章番号とファイル名の番号は違います。</b>たとえば印刷された第 6 章のファイルは <code>ch07</code> です。必ず下の一覧で対応を確かめ、イシューには印刷された番号とファイル名の両方を書きます。</li>
+<li><b>ラベルの数字は、印刷される番号ではありません。</b><code>\ref{thm:12-xxx}</code> のような参照の行き先は、章のページに並んだラベルで探します。</li>
+<li><b>流儀の違いは誤りではありません。</b>計量の符号、内積のどちらの変数が線形か、Fourier 変換の係数などは、その章や次のファイルで決めた規約と照らし合わせます。
+<ul>
+<li>まえがき（単位系などの規約）：<a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/frontmatter_preface.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/frontmatter_preface.tex</a></li>
+<li>第 0 章（記述と記法の規則）：<a href="https://ruca-maths.github.io/physics-text/ai/ch/0.html">https://ruca-maths.github.io/physics-text/ai/ch/0.html</a></li>
+<li>記号・公理・主要定理の一覧：<a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/backmatter_reference.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/backmatter_reference.tex</a></li>
+<li>TeX マクロの定義：<a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/preamble.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/preamble.tex</a></li>
+</ul></li>
+<li><b>証明していない主張には印があります。</b><code>\LAxiom</code>（公理）、<code>\LHyp</code>（仮説）、<code>\LCited</code>（引用）、<code>\LSketch</code>（概略）、<code>\LHeur</code>（発見的）、<code>\LOpen</code>（未解決）。印どおりに書かれているものを「証明がない」とだけ指摘しないでください。</li>
+<li><b><code>solution</code> 環境（演習の略解）は、PDF には印刷されません。</b>略解の誤りも報告できますが、「PDF には出ない略解」と書いてください。</li>
+<li><b>文献は、実在を確かめたものだけを挙げます。</b>確かめられないときは書かないでください。</li>
+</ul>
+
+<h2>修正案の書式</h2>
+<p>次の形で書きます。最初の三行（題名、章・節、種類）と区切りの <code>---</code> は、送信ページが読み取るので、このままの形にしてください。読者がコピーしやすいように、全体を一つのコードブロックに入れます。中で <code>```</code> を使うので、外側は <code>~~~~</code> で囲んでください。</p>
+<pre>
+題名: [誤り] 第N章 §N.M: 何が問題かを短く
+章・節: 第N章 §N.M、定理 N.K（chXX/sYY.tex の 123 行目付近、p. 456）
+種類: 数学的な誤り
+---
+### どこがどう誤っているか
+
+本文の引用（TeX のまま、短く）と、何がなぜ誤りか。確かめた計算や反例も書く。
+
+### 修正案
+
+直す前:
+```tex
+（本文にある TeX をそのまま）
+```
+
+直した後:
+```tex
+（置き換える TeX）
+```
+
+### 影響する箇所
+
+この修正に合わせて直す必要がある他の定理や章。なければ「なし」、調べていなければ「未確認」。
+
+### 根拠・文献
+
+根拠になる議論や、実在を確かめた文献。
+
+### AI について
+
+使った AI の名前と、確かめられなかった点。
+</pre>
+<ul>
+<li>題名の先頭は、一か所の誤りなら <code>[誤り]</code>、説明の改善や複数の章にまたがる案なら <code>[提案]</code> にします。</li>
+<li>種類は、誤植・表記／数学的な誤り／証明の不備・飛躍／物理的な解釈の誤り／参照・文献の誤り／説明がわかりにくい／記号・用語の統一／構成・章の順序／内容の追加・削除／その他、から一つ選びます。</li>
+<li>置き換える TeX では、既存の <code>\label</code> の名前を変えず、本文と同じマクロと句読点（，．）を使います。</li>
+<li>イシューは誰でも読めます。読者の本名や連絡先など、個人の情報は書かないでください。</li>
+</ul>
+
+<h2>送り方</h2>
+<h3>GitHub を操作できる場合</h3>
+<p><code>gh</code> コマンドや GitHub の連携機能が使えて、読者のアカウントでログインしているなら、読者の承知を得てから <code>ruca-maths/physics-text</code> にイシューを作ります。イシューの題名は書式の「題名」、本文は「章・節」「種類」の二行と、<code>---</code> より下の全部です。本文はファイルに書き出して渡すと、TeX の記号が崩れません。</p>
+<pre>gh issue create --repo ruca-maths/physics-text --title "題名" --body-file issue.md</pre>
+<p>作ったら、イシューの URL を読者に伝えてください。</p>
+<h3>GitHub を操作できない場合（ふつうのチャット）</h3>
+<p>修正案をコードブロックで出し、読者に次のように案内してください。</p>
+<ol>
+<li>コードブロックをまるごとコピーする。</li>
+<li>送信ページ <a href="https://ruca-maths.github.io/physics-text/send/">https://ruca-maths.github.io/physics-text/send/</a> に貼り付ける。</li>
+<li>読み返してから「投稿画面を開く」を押し、開いた GitHub の画面で送信する（GitHub へのログインが必要）。</li>
+</ol>
+<p>自分で送れないときに「送りました」と言わないでください。記入済みの長い URL を自分で組み立てる必要はありません。送信ページが作ります。</p>
+
+<h2>章の一覧</h2>
+<p>番号は PDF に印刷される番号です。各章のページに、節ごとの TeX ファイルの URL があります。本文が直された直後は、行番号が少しずれることがあります。そのときは TeX ファイルの内容を正としてください。</p>
+<h3>第0A部 数学的基礎 I：基礎解析・代数・確率・常微分方程式</h3>
+<ul>
+<li>第0章 序章：本書の方法・記法と数の体系（p. 5 から）: <a href="ch/0.html">https://ruca-maths.github.io/physics-text/ai/ch/0.html</a></li>
+<li>第1章 微積分学 I：実数と 1 変数の解析（p. 29 から）: <a href="ch/1.html">https://ruca-maths.github.io/physics-text/ai/ch/1.html</a></li>
+<li>第2章 線形代数（p. 120 から）: <a href="ch/2.html">https://ruca-maths.github.io/physics-text/ai/ch/2.html</a></li>
+<li>第3章 微積分学 II：多変数の微分と積分（p. 197 から）: <a href="ch/3.html">https://ruca-maths.github.io/physics-text/ai/ch/3.html</a></li>
+<li>第4章 複素関数論（p. 300 から）: <a href="ch/4.html">https://ruca-maths.github.io/physics-text/ai/ch/4.html</a></li>
+<li>第5章 位相空間（p. 361 から）: <a href="ch/5.html">https://ruca-maths.github.io/physics-text/ai/ch/5.html</a></li>
+<li>第6章 代数系と多線形代数（p. 403 から）: <a href="ch/6.html">https://ruca-maths.github.io/physics-text/ai/ch/6.html</a></li>
+<li>第7章 圏論の基礎（p. 432 から）: <a href="ch/7.html">https://ruca-maths.github.io/physics-text/ai/ch/7.html</a></li>
+<li>第8章 測度と積分（p. 455 から）: <a href="ch/8.html">https://ruca-maths.github.io/physics-text/ai/ch/8.html</a></li>
+<li>第9章 Banach 空間と Hilbert 空間（p. 494 から）: <a href="ch/9.html">https://ruca-maths.github.io/physics-text/ai/ch/9.html</a></li>
+<li>第10章 測度論的確率論（p. 531 から）: <a href="ch/10.html">https://ruca-maths.github.io/physics-text/ai/ch/10.html</a></li>
+<li>第11章 常微分方程式と流れ（p. 558 から）: <a href="ch/11.html">https://ruca-maths.github.io/physics-text/ai/ch/11.html</a></li>
+<li>第 0A 部の導入：基礎解析・代数・確率・常微分方程式: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0_intro.tex</a></li>
+</ul>
+<h3>第0B部 数学的基礎 II：作用素論・PDE・幾何学・Lie 理論</h3>
+<ul>
+<li>第12章 非有界作用素とスペクトル理論（p. 576 から）: <a href="ch/12.html">https://ruca-maths.github.io/physics-text/ai/ch/12.html</a></li>
+<li>第13章 超関数と Fourier 解析（p. 599 から）: <a href="ch/13.html">https://ruca-maths.github.io/physics-text/ai/ch/13.html</a></li>
+<li>第14章 Sobolev 空間と偏微分方程式の関数解析的理論（p. 614 から）: <a href="ch/14.html">https://ruca-maths.github.io/physics-text/ai/ch/14.html</a></li>
+<li>第15章 可微分多様体（p. 635 から）: <a href="ch/15.html">https://ruca-maths.github.io/physics-text/ai/ch/15.html</a></li>
+<li>第16章 ベクトル束・テンソル場・微分形式（p. 650 から）: <a href="ch/16.html">https://ruca-maths.github.io/physics-text/ai/ch/16.html</a></li>
+<li>第17章 ホモロジー代数（p. 666 から）: <a href="ch/17.html">https://ruca-maths.github.io/physics-text/ai/ch/17.html</a></li>
+<li>第18章 代数的位相幾何（p. 681 から）: <a href="ch/18.html">https://ruca-maths.github.io/physics-text/ai/ch/18.html</a></li>
+<li>第19章 層と層コホモロジー（p. 712 から）: <a href="ch/19.html">https://ruca-maths.github.io/physics-text/ai/ch/19.html</a></li>
+<li>第20章 Lie 群と Lie 代数（p. 729 から）: <a href="ch/20.html">https://ruca-maths.github.io/physics-text/ai/ch/20.html</a></li>
+<li>第21章 群の表現論（p. 750 から）: <a href="ch/21.html">https://ruca-maths.github.io/physics-text/ai/ch/21.html</a></li>
+<li>第22章 Clifford 代数とスピン群（p. 775 から）: <a href="ch/22.html">https://ruca-maths.github.io/physics-text/ai/ch/22.html</a></li>
+<li>第23章 擬 Riemann 幾何（p. 799 から）: <a href="ch/23.html">https://ruca-maths.github.io/physics-text/ai/ch/23.html</a></li>
+<li>第24章 ファイバー束と主束（p. 828 から）: <a href="ch/24.html">https://ruca-maths.github.io/physics-text/ai/ch/24.html</a></li>
+<li>第25章 接続と曲率（p. 843 から）: <a href="ch/25.html">https://ruca-maths.github.io/physics-text/ai/ch/25.html</a></li>
+<li>第26章 特性類（p. 861 から）: <a href="ch/26.html">https://ruca-maths.github.io/physics-text/ai/ch/26.html</a></li>
+<li>第 0B 部の導入：作用素論・PDE・幾何学・Lie 理論: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0B_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0B_intro.tex</a></li>
+</ul>
+<h3>第0C部 数学的基礎 III：発展的数学ツール</h3>
+<ul>
+<li>第27章 Banach 環と C* 環（p. 881 から）: <a href="ch/27.html">https://ruca-maths.github.io/physics-text/ai/ch/27.html</a></li>
+<li>第28章 von Neumann 環とモジュラー理論（p. 898 から）: <a href="ch/28.html">https://ruca-maths.github.io/physics-text/ai/ch/28.html</a></li>
+<li>第29章 大域解析：楕円型作用素・Hodge 理論・Dirac 作用素（p. 919 から）: <a href="ch/29.html">https://ruca-maths.github.io/physics-text/ai/ch/29.html</a></li>
+<li>第30章 多様体上の超関数とマイクロ局所解析（p. 944 から）: <a href="ch/30.html">https://ruca-maths.github.io/physics-text/ai/ch/30.html</a></li>
+<li>第31章 モノイダル圏・テンソル圏・組紐圏（p. 959 から）: <a href="ch/31.html">https://ruca-maths.github.io/physics-text/ai/ch/31.html</a></li>
+<li>第 0C 部の導入：発展的数学ツール: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0C_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part0C_intro.tex</a></li>
+</ul>
+<h3>第1部 古典力学</h3>
+<ul>
+<li>第32章 Newton 力学の数学的定式化（p. 978 から）: <a href="ch/32.html">https://ruca-maths.github.io/physics-text/ai/ch/32.html</a></li>
+<li>第33章 変分原理と Lagrange 力学（p. 995 から）: <a href="ch/33.html">https://ruca-maths.github.io/physics-text/ai/ch/33.html</a></li>
+<li>第34章 シンプレクティック幾何（p. 1014 から）: <a href="ch/34.html">https://ruca-maths.github.io/physics-text/ai/ch/34.html</a></li>
+<li>第35章 Hamilton 力学と Poisson 幾何（p. 1031 から）: <a href="ch/35.html">https://ruca-maths.github.io/physics-text/ai/ch/35.html</a></li>
+<li>第36章 対称性・運動量写像・簡約（p. 1050 から）: <a href="ch/36.html">https://ruca-maths.github.io/physics-text/ai/ch/36.html</a></li>
+<li>第37章 可積分系と KAM 理論（p. 1065 から）: <a href="ch/37.html">https://ruca-maths.github.io/physics-text/ai/ch/37.html</a></li>
+<li>第38章 連続体と流体力学の幾何学（p. 1089 から）: <a href="ch/38.html">https://ruca-maths.github.io/physics-text/ai/ch/38.html</a></li>
+<li>第 1 部の導入：質点・剛体から連続体に至る古典力学の幾何: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part1_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part1_intro.tex</a></li>
+<li>第 1 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part1_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part1_summary.tex</a></li>
+</ul>
+<h3>第2部 古典場と時空：電磁気学と相対論</h3>
+<ul>
+<li>第39章 Minkowski 時空と特殊相対論の公理化（p. 1105 から）: <a href="ch/39.html">https://ruca-maths.github.io/physics-text/ai/ch/39.html</a></li>
+<li>第40章 古典場の理論の幾何学（p. 1120 から）: <a href="ch/40.html">https://ruca-maths.github.io/physics-text/ai/ch/40.html</a></li>
+<li>第41章 電磁気学 I：前計量的公理系とゲージ構造（p. 1142 から）: <a href="ch/41.html">https://ruca-maths.github.io/physics-text/ai/ch/41.html</a></li>
+<li>第42章 電磁気学 II：境界値問題・電磁波・放射と媒質（p. 1155 から）: <a href="ch/42.html">https://ruca-maths.github.io/physics-text/ai/ch/42.html</a></li>
+<li>第43章 Lorentz 多様体の因果構造（p. 1176 から）: <a href="ch/43.html">https://ruca-maths.github.io/physics-text/ai/ch/43.html</a></li>
+<li>第44章 一般相対論の公理系と Einstein 方程式（p. 1193 から）: <a href="ch/44.html">https://ruca-maths.github.io/physics-text/ai/ch/44.html</a></li>
+<li>第45章 一般相対論の厳密解・重力波・宇宙論（p. 1209 から）: <a href="ch/45.html">https://ruca-maths.github.io/physics-text/ai/ch/45.html</a></li>
+<li>第46章 Lorentz 多様体上の波動方程式（p. 1233 から）: <a href="ch/46.html">https://ruca-maths.github.io/physics-text/ai/ch/46.html</a></li>
+<li>第47章 Einstein 方程式の初期値問題（p. 1250 から）: <a href="ch/47.html">https://ruca-maths.github.io/physics-text/ai/ch/47.html</a></li>
+<li>第48章 特異点定理と因果幾何の応用（p. 1266 から）: <a href="ch/48.html">https://ruca-maths.github.io/physics-text/ai/ch/48.html</a></li>
+<li>第49章 ブラックホールの幾何学・熱力学と安定性（p. 1277 から）: <a href="ch/49.html">https://ruca-maths.github.io/physics-text/ai/ch/49.html</a></li>
+<li>第 2 部の導入：絶対時間の放棄と古典場・時空の幾何: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part2_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part2_intro.tex</a></li>
+<li>第 2 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part2_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part2_summary.tex</a></li>
+</ul>
+<h3>第3部 熱力学と古典統計力学</h3>
+<ul>
+<li>第50章 熱力学の公理論（p. 1298 から）: <a href="ch/50.html">https://ruca-maths.github.io/physics-text/ai/ch/50.html</a></li>
+<li>第51章 熱力学の接触幾何と散逸系（p. 1318 から）: <a href="ch/51.html">https://ruca-maths.github.io/physics-text/ai/ch/51.html</a></li>
+<li>第52章 エルゴード理論（p. 1335 から）: <a href="ch/52.html">https://ruca-maths.github.io/physics-text/ai/ch/52.html</a></li>
+<li>第53章 大偏差原理（p. 1348 から）: <a href="ch/53.html">https://ruca-maths.github.io/physics-text/ai/ch/53.html</a></li>
+<li>第54章 古典平衡統計力学：Gibbs 測度と熱力学的極限（p. 1361 から）: <a href="ch/54.html">https://ruca-maths.github.io/physics-text/ai/ch/54.html</a></li>
+<li>第55章 相転移の厳密理論（p. 1379 から）: <a href="ch/55.html">https://ruca-maths.github.io/physics-text/ai/ch/55.html</a></li>
+<li>第56章 非平衡統計力学 I：運動論的極限と不可逆性の起源（p. 1402 から）: <a href="ch/56.html">https://ruca-maths.github.io/physics-text/ai/ch/56.html</a></li>
+<li>第57章 非平衡統計力学 II：確率熱力学と線形応答理論（p. 1414 から）: <a href="ch/57.html">https://ruca-maths.github.io/physics-text/ai/ch/57.html</a></li>
+<li>第 3 部の導入：大自由度の極限と熱力学・古典統計力学: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part3_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part3_intro.tex</a></li>
+<li>第 3 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part3_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part3_summary.tex</a></li>
+</ul>
+<h3>第4部 量子力学</h3>
+<ul>
+<li>第58章 量子論の公理系（p. 1435 から）: <a href="ch/58.html">https://ruca-maths.github.io/physics-text/ai/ch/58.html</a></li>
+<li>第59章 量子力学における対称性（p. 1455 から）: <a href="ch/59.html">https://ruca-maths.github.io/physics-text/ai/ch/59.html</a></li>
+<li>第60章 正準交換関係と Stone–von Neumann の定理（p. 1467 から）: <a href="ch/60.html">https://ruca-maths.github.io/physics-text/ai/ch/60.html</a></li>
+<li>第61章 Schrödinger 作用素 I：自己共役性と動力学（p. 1484 から）: <a href="ch/61.html">https://ruca-maths.github.io/physics-text/ai/ch/61.html</a></li>
+<li>第62章 角運動量と球面テンソル演算子（p. 1498 から）: <a href="ch/62.html">https://ruca-maths.github.io/physics-text/ai/ch/62.html</a></li>
+<li>第63章 Schrödinger 作用素 II：スペクトル理論と水素原子（p. 1509 から）: <a href="ch/63.html">https://ruca-maths.github.io/physics-text/ai/ch/63.html</a></li>
+<li>第64章 散乱理論（p. 1533 から）: <a href="ch/64.html">https://ruca-maths.github.io/physics-text/ai/ch/64.html</a></li>
+<li>第65章 摂動論・断熱発展と幾何学的位相（p. 1552 から）: <a href="ch/65.html">https://ruca-maths.github.io/physics-text/ai/ch/65.html</a></li>
+<li>第66章 周期系・バンド理論とトポロジカル相（p. 1571 から）: <a href="ch/66.html">https://ruca-maths.github.io/physics-text/ai/ch/66.html</a></li>
+<li>第67章 スピン・原子微細構造と同種粒子（p. 1585 から）: <a href="ch/67.html">https://ruca-maths.github.io/physics-text/ai/ch/67.html</a></li>
+<li>第68章 多体系・Fock 空間・CCR/CAR 代数（p. 1596 から）: <a href="ch/68.html">https://ruca-maths.github.io/physics-text/ai/ch/68.html</a></li>
+<li>第69章 量子論理・Gleason の定理・文脈性とトポス（p. 1615 から）: <a href="ch/69.html">https://ruca-maths.github.io/physics-text/ai/ch/69.html</a></li>
+<li>第70章 作用素環による量子論と古典系（p. 1630 から）: <a href="ch/70.html">https://ruca-maths.github.io/physics-text/ai/ch/70.html</a></li>
+<li>第71章 量子統計力学と KMS 状態（p. 1640 から）: <a href="ch/71.html">https://ruca-maths.github.io/physics-text/ai/ch/71.html</a></li>
+<li>第72章 量子化と古典極限（p. 1662 から）: <a href="ch/72.html">https://ruca-maths.github.io/physics-text/ai/ch/72.html</a></li>
+<li>第73章 量子情報理論の数学（p. 1679 から）: <a href="ch/73.html">https://ruca-maths.github.io/physics-text/ai/ch/73.html</a></li>
+<li>第74章 圏論的量子力学：† モノイダル圏と量子過程（p. 1700 から）: <a href="ch/74.html">https://ruca-maths.github.io/physics-text/ai/ch/74.html</a></li>
+<li>第75章 相対論的量子力学と Dirac 作用素（p. 1709 から）: <a href="ch/75.html">https://ruca-maths.github.io/physics-text/ai/ch/75.html</a></li>
+<li>第 4 部の導入：非可換観測量代数と Hilbert 空間の力学: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part4_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part4_intro.tex</a></li>
+<li>第 4 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part4_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part4_summary.tex</a></li>
+</ul>
+<h3>第5部 ゲージ理論の幾何と大域解析</h3>
+<ul>
+<li>第76章 古典ゲージ場の理論（p. 1730 から）: <a href="ch/76.html">https://ruca-maths.github.io/physics-text/ai/ch/76.html</a></li>
+<li>第77章 指数定理（p. 1745 から）: <a href="ch/77.html">https://ruca-maths.github.io/physics-text/ai/ch/77.html</a></li>
+<li>第78章 自己双対方程式・インスタントン・4 次元多様体（p. 1762 から）: <a href="ch/78.html">https://ruca-maths.github.io/physics-text/ai/ch/78.html</a></li>
+<li>第79章 Chern–Simons 理論と位相的作用（p. 1776 から）: <a href="ch/79.html">https://ruca-maths.github.io/physics-text/ai/ch/79.html</a></li>
+<li>第 5 部の導入：主束接続・指数定理と位相的ゲージ幾何: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part5_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part5_intro.tex</a></li>
+<li>第 5 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part5_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part5_summary.tex</a></li>
+</ul>
+<h3>第6部 場の量子論 I：公理的・代数的基礎</h3>
+<ul>
+<li>第80章 Poincaré 群の表現と粒子の分類（p. 1793 から）: <a href="ch/80.html">https://ruca-maths.github.io/physics-text/ai/ch/80.html</a></li>
+<li>第81章 自由場の構成（p. 1811 から）: <a href="ch/81.html">https://ruca-maths.github.io/physics-text/ai/ch/81.html</a></li>
+<li>第82章 Wightman 公理と再構成定理（p. 1824 から）: <a href="ch/82.html">https://ruca-maths.github.io/physics-text/ai/ch/82.html</a></li>
+<li>第83章 Euclid 場の理論と Osterwalder–Schrader 再構成（p. 1837 から）: <a href="ch/83.html">https://ruca-maths.github.io/physics-text/ai/ch/83.html</a></li>
+<li>第84章 代数的場の量子論：Haag–Kastler の公理系（p. 1848 から）: <a href="ch/84.html">https://ruca-maths.github.io/physics-text/ai/ch/84.html</a></li>
+<li>第85章 超選択セクターと Doplicher–Roberts 再構成（p. 1860 から）: <a href="ch/85.html">https://ruca-maths.github.io/physics-text/ai/ch/85.html</a></li>
+<li>第86章 曲がった時空上の場の量子論と局所共変性（p. 1871 から）: <a href="ch/86.html">https://ruca-maths.github.io/physics-text/ai/ch/86.html</a></li>
+<li>第 6 部の導入：Poincaré 対称性・公理的場の量子論と 6 つの道: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part6_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part6_intro.tex</a></li>
+<li>第 6 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part6_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part6_summary.tex</a></li>
+</ul>
+<h3>第7部 場の量子論 II：摂動・繰り込み・標準模型と非摂動構成</h3>
+<ul>
+<li>第87章 摂動論的代数的場の量子論（p. 1888 から）: <a href="ch/87.html">https://ruca-maths.github.io/physics-text/ai/ch/87.html</a></li>
+<li>第88章 繰り込み理論（p. 1903 から）: <a href="ch/88.html">https://ruca-maths.github.io/physics-text/ai/ch/88.html</a></li>
+<li>第89章 量子ゲージ理論の摂動論的構成：BV 形式（p. 1919 から）: <a href="ch/89.html">https://ruca-maths.github.io/physics-text/ai/ch/89.html</a></li>
+<li>第90章 アノマリーの幾何学（p. 1932 から）: <a href="ch/90.html">https://ruca-maths.github.io/physics-text/ai/ch/90.html</a></li>
+<li>第91章 自発的対称性の破れと Higgs 機構（p. 1947 から）: <a href="ch/91.html">https://ruca-maths.github.io/physics-text/ai/ch/91.html</a></li>
+<li>第92章 標準模型の数学的構造（p. 1964 から）: <a href="ch/92.html">https://ruca-maths.github.io/physics-text/ai/ch/92.html</a></li>
+<li>第93章 非可換幾何と標準模型（p. 1985 から）: <a href="ch/93.html">https://ruca-maths.github.io/physics-text/ai/ch/93.html</a></li>
+<li>第94章 構成的場の量子論（p. 1997 から）: <a href="ch/94.html">https://ruca-maths.github.io/physics-text/ai/ch/94.html</a></li>
+<li>第95章 量子 Yang–Mills 理論と質量ギャップ問題（p. 2008 から）: <a href="ch/95.html">https://ruca-maths.github.io/physics-text/ai/ch/95.html</a></li>
+<li>第 7 部の導入：繰り込み・標準模型と非摂動構成: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part7_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part7_intro.tex</a></li>
+<li>第 7 部の総括と次部への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part7_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part7_summary.tex</a></li>
+</ul>
+<h3>第8部 共形・位相・高次圏的場の理論</h3>
+<ul>
+<li>第96章 共形場理論の作用素環的定式化（p. 2022 から）: <a href="ch/96.html">https://ruca-maths.github.io/physics-text/ai/ch/96.html</a></li>
+<li>第97章 位相的場の量子論（p. 2031 から）: <a href="ch/97.html">https://ruca-maths.github.io/physics-text/ai/ch/97.html</a></li>
+<li>第98章 関手的場の量子論とコボルディズム仮説（p. 2042 から）: <a href="ch/98.html">https://ruca-maths.github.io/physics-text/ai/ch/98.html</a></li>
+<li>第99章 AQFT の高次構造とオペラッド（p. 2052 から）: <a href="ch/99.html">https://ruca-maths.github.io/physics-text/ai/ch/99.html</a></li>
+<li>第 8 部の導入：共形ネット・位相的場の量子論と高次圏的定式化: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part8_intro.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part8_intro.tex</a></li>
+<li>第 8 部の総括と終章への橋渡し: <a href="https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part8_summary.tex">https://raw.githubusercontent.com/ruca-maths/physics-text/ruca-logic/parts/part8_summary.tex</a></li>
+</ul>
+<h3>終章</h3>
+<ul>
+<li>第100章 体系の統合と未解決問題（p. 2064 から）: <a href="ch/100.html">https://ruca-maths.github.io/physics-text/ai/ch/100.html</a></li>
+</ul>
+<h3>付録</h3>
+<ul>
+<li>付録 A 形式論理と公理的集合論（p. 2074 から）: <a href="ch/A.html">https://ruca-maths.github.io/physics-text/ai/ch/A.html</a></li>
+</ul>
+</main>
+</body>
+</html>

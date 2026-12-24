@@ -69,31 +69,35 @@ Arnold の猫写像による単位正方形 $[0,1)^2$ の引き伸ばしと $\bm
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
-  % Left: [0,1)^2 with triangle
   \begin{scope}
+    \fill[blue!25] (0,0) rectangle (0.8,1.6);
+    \fill[orange!18] (0.8,0) rectangle (1.6,1.6);
     \draw[thick] (0,0) rectangle (1.6,1.6);
-    \fill[blue!25] (0.2,0.2) -- (1.3,0.4) -- (0.5,1.35) -- cycle;
-    \draw[thick,blue!75!black] (0.2,0.2) -- (1.3,0.4) -- (0.5,1.35) -- cycle;
-    \draw[->,red!75!black,thick] (0.8,0.8) -- (1.42,1.18) node[right] {\scriptsize $v_+$};
+    \draw[->,red!75!black,very thick] (0.25,0.46) -- (1.35,1.14);
+    \node[red!75!black] at (1.08,0.55) {\scriptsize $v_+$};
     \node[below] at (0.8,-0.15) {\small (a) $[0,1)^2$};
   \end{scope}
-  \draw[->,thick] (1.85,0.8) -- (2.4,0.8) node[midway,above] {\scriptsize $A$};
-  % Center: Stretched parallelogram (0,0)-(2,1)-(3,2)-(1,1) scaled by 0.8
-  \begin{scope}[xshift=2.6cm]
-    \draw[dashed,gray!60] (0,0) grid[step=0.8] (2.4,1.6);
-    \fill[blue!15] (0,0) -- (1.6,0.8) -- (2.4,1.6) -- (0.8,0.8) -- cycle;
-    \draw[thick,blue!75!black] (0,0) -- (1.6,0.8) -- (2.4,1.6) -- (0.8,0.8) -- cycle;
-    \node[below] at (1.2,-0.15) {\small (b) 線形伸張 $A([0,1)^2)$};
+  \draw[->,thick] (1.95,0.8) -- (2.85,0.8) node[midway,above] {\scriptsize $A$};
+  \begin{scope}[xshift=2.9cm]
+    \fill[blue!25] (0,0) -- (1.6,0.8) -- (3.2,2.4) -- (1.6,1.6) -- cycle;
+    \fill[orange!18] (1.6,0.8) -- (3.2,1.6) -- (4.8,3.2) -- (3.2,2.4) -- cycle;
+    \draw[dashed,gray!60] (0,0) grid[step=1.6] (4.8,3.2);
+    \draw[thick] (0,0) -- (3.2,1.6) -- (4.8,3.2) -- (1.6,1.6) -- cycle;
+    \node[below] at (2.4,-0.15) {\small (b) 線形伸張 $A([0,1)^2)$};
   \end{scope}
-  \draw[->,thick] (5.2,0.8) -- (5.85,0.8) node[midway,above] {\scriptsize $\bmod\,1$};
-  % Right: Folded back into [0,1)^2 as diagonal strips
-  \begin{scope}[xshift=6.1cm]
+  \draw[->,thick] (7.75,0.8) -- (8.75,0.8) node[midway,above] {\scriptsize $\bmod\,1$};
+  \begin{scope}[xshift=9.1cm]
+    \begin{scope}
+      \clip (0,0) rectangle (1.6,1.6);
+      \foreach \i in {0,1,2} \foreach \j in {0,1} {
+        \begin{scope}[shift={(-1.6*\i,-1.6*\j)}]
+          \fill[blue!25] (0,0) -- (1.6,0.8) -- (3.2,2.4) -- (1.6,1.6) -- cycle;
+          \fill[orange!18] (1.6,0.8) -- (3.2,1.6) -- (4.8,3.2) -- (3.2,2.4) -- cycle;
+          \draw (0,0) -- (3.2,1.6) -- (4.8,3.2) -- (1.6,1.6) -- cycle;
+        \end{scope}
+      }
+    \end{scope}
     \draw[thick] (0,0) rectangle (1.6,1.6);
-    \fill[blue!25] (0,0) -- (1.6,0.8) -- (1.6,1.15) -- (0,0.35) -- cycle;
-    \fill[blue!25] (0,0.8) -- (1.6,1.6) -- (0.9,1.6) -- (0,1.15) -- cycle;
-    \fill[blue!25] (0.9,0) -- (1.6,0.35) -- (1.6,0) -- cycle;
-    \draw[thick,blue!75!black] (0,0) -- (1.6,0.8);
-    \draw[thick,blue!75!black] (0,0.8) -- (1.6,1.6);
     \node[below] at (0.8,-0.15) {\small (c) 切断・再配置（混合）};
   \end{scope}
 \end{tikzpicture}

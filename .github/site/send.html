@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI の修正案を送る</title>
+<meta name="description" content="AI が書いた修正案を貼り付けて読み返し、GitHub のイシューとして送るページ。">
+<meta name="claude:search" content="AI が書いた教科書の修正案を貼り付けて、数式を表示して読み返し、GitHub のイシューの投稿画面に記入された状態で移るためのページです。">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<p class="up"><a href="../index.html">現代数学による物理学の公理的構成</a></p>
+<main class="doc send">
+<noscript><p>このページは JavaScript を使います。使えないときは、<a href="{{REPO}}/issues/new?template=ai_proposal.yml">GitHub の投稿画面</a>に直接貼り付けてください。</p></noscript>
+
+<section id="s1">
+<h1>AI の修正案を送る</h1>
+<p>AI が書いた修正案を、枠の中身ごとコピーして、下に貼り付けてください。</p>
+<textarea id="paste" aria-label="AI の修正案" spellcheck="false" autocapitalize="off"></textarea>
+<p class="cp"><button id="pastebtn" type="button">コピーしたものを貼り付ける</button> <span id="pastemsg" class="said" role="status"></span></p>
+<p class="s">貼っただけでは送信されません。下書きは、このブラウザの中にだけ残ります。</p>
+<p class="s">まだ修正案がない場合は、<a href="../index.html#errata">AI に渡す文</a>をコピーするところから始めてください。</p>
+</section>
+
+<section id="s2" hidden>
+<h1 id="s2h" tabindex="-1">送る前に読み返す</h1>
+<p>教科書の該当箇所と見比べて、違っていれば直してください。イシューは、あなたの GitHub のアカウント名で公開されます。</p>
+<div id="problem" role="status" hidden></div>
+<div id="need"></div>
+<div class="cols">
+<div id="edit" hidden>
+<div class="f"><label for="title">題名</label><input id="title" type="text" autocomplete="off"></div>
+<div class="f"><label for="location">章・節</label><input id="location" type="text" autocomplete="off"></div>
+<div class="f"><label for="kind">種類</label><input id="kind" type="text" autocomplete="off" list="kinds"><datalist id="kinds"></datalist></div>
+<div class="f"><label for="report">修正案</label><textarea id="report" spellcheck="false" autocapitalize="off"></textarea></div>
+</div>
+<article id="view"><h2 id="vt"></h2><p class="meta"><span id="vl"></span><br><span id="vk"></span></p><div id="body"></div></article>
+</div>
+<p><button id="toggle" type="button">文を直す</button> <button id="again" type="button">別のものを貼り直す</button></p>
+
+<div class="go">
+<h2>GitHub で送る</h2>
+<p>先に <a href="https://github.com/login" target="_blank" rel="noopener">GitHub にログイン</a>しておいてください。ログインしていないと、記入した内容が消えることがあります。</p>
+<p id="how"></p>
+<p><a id="open" class="b" target="_blank" rel="noopener" href="{{REPO}}/issues/new?template=ai_proposal.yml">投稿画面を開く</a> <span id="miss" class="said err" role="status"></span></p>
+<p id="after" hidden>送り終えたら、下書きを消せます。 <button id="sent" type="button">下書きを消す</button></p>
+</div>
+</section>
+</main>
+<script src="macros.js"></script>
+<script src="send.js"></script>
+</body>
+</html>

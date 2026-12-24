@@ -2,7 +2,9 @@
 
 **現代数学による物理学の公理的構成**
 
-このテキストは**Claude Opus 5.5** による執筆・改訂です。
+教科書のサイト：<https://ruca-maths.github.io/physics-text/>
+
+このテキストは**AI** による執筆・改訂です。
 
 全体は**第 0 章〜第 100 章**および**付録 A**の全 102 単位（第 0A・0B・0C 部，第 1〜8 部，独立終章）で構成されており、このリポジトリには全章の単一ソース（Single Source of Truth）が入っています。
 
@@ -74,6 +76,7 @@ lualatex '\def\noInlineSolutions{}\input{main.tex}'
 
 誤植・数学的な誤り・証明の穴・わかりにくい説明など、どんなことでも歓迎します。
 
+- **AI と一緒に修正案を作る場合**：<https://ruca-maths.github.io/physics-text/ai/> のリンクを、お使いの AI に渡してください。AI が本文を読んで修正案を作り、イシューとして送るところまで案内します。くわしくは[教科書のサイト](https://ruca-maths.github.io/physics-text/)にあります。
 - **報告するだけなら**：[Issues](../../issues/new/choose) の「誤りの報告」から書き込んでください。章・節、PDF のページ、どこがどう違うか、を書いていただけると助かります。
 - **全体や複数の章にまたがる提案**：[Issues](../../issues/new/choose) の「修正の提案（全体・複数の章）」から書き込んでください。
 - **直接直したい場合**：プルリクエストを送ってください。手順は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。

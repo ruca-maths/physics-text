@@ -10,10 +10,13 @@ on:
       - '.latexmkrc'
       - 'index.ist'
       - '.github/workflows/build-pdf.yml'
+      - '.github/site/**'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  issues: read
 
 concurrency:
   group: build-pdf-${{ github.ref }}
@@ -64,6 +67,16 @@ jobs:
       - name: Copy main.pdf to physics-text.pdf
         run: cp main.pdf physics-text.pdf
 
+      - name: Rebuild site (index.html, ai/, send/)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          python3 -m venv /tmp/site-venv
+          /tmp/site-venv/bin/pip install --quiet pypdf==6.4.1
+          /tmp/site-venv/bin/python .github/site/build_site.py
+
       - name: Upload physics-text.pdf artifact
         uses: actions/upload-artifact@v6
         with:
@@ -73,15 +86,23 @@ jobs:
             main.log
           retention-days: 90
 
-      - name: Commit updated physics-text.pdf to ruca-logic
+      - name: Commit updated physics-text.pdf and site to ruca-logic
         if: github.ref == 'refs/heads/ruca-logic'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet physics-text.pdf; then
-            git add physics-text.pdf
-            git commit -m "chore(pdf): rebuild physics-text.pdf [skip ci]"
+          git add -A physics-text.pdf index.html home.js site.css img ai send .github/site/recent.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(pdf): rebuild physics-text.pdf and site [skip ci]"
             git push origin HEAD:ruca-logic
           else
-            echo "physics-text.pdf is unchanged; skipping commit."
+            echo "physics-text.pdf and site are unchanged; skipping commit."
           fi
+
+      # Actions からの push ではサイトが作り直されないので、明示的に頼む
+      - name: Request GitHub Pages build
+        if: github.ref == 'refs/heads/ruca-logic'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
