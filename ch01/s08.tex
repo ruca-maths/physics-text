@@ -29,7 +29,7 @@
 \exp(x)\exp(y)=\sum_{n=0}^\infty\sum_{j=0}^n\frac{x^j}{j!}\frac{y^{n-j}}{(n-j)!}=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}.
 \]
 \item $\exp(x)\exp(-x)=\exp(0)=1$ から $\exp(x)\ne0$．$x\ge0$ で $\exp(x)\ge1>0$，$x<0$ で $\exp(x)=1/\exp(-x)>0$．$\exp'=\exp>0$ から狭義単調増加（系~\ref{cor:01-monotone}）．$x>0$ で $\exp(x)\ge1+x$ なので上に有界でなく，$\exp(-x)=1/\exp(x)\to0$．中間値の定理により像は $(0,\infty)$．
-\item $\exp(1)=\sum1/k!=e$．(2) から $\exp(n)=e^n$（$n\in\N$），$\exp(1/q)^q=\exp(1)$ と正の冪根の一意性から $\exp(1/q)=e^{1/q}$，したがって $\exp(p/q)=e^{p/q}$．
+\item $\exp(1)=\sum_{k=0}^\infty 1/k!=e$（定理~\ref{thm:01-e}）．(2) の帰納法から任意の $n\in\N$ で $\exp(n)=e^n$，さらに (3) より $\exp(-n)=1/\exp(n)=e^{-n}$ が成り立つ．任意の $q\in\N_{\ge1}$ に対し $\exp(1/q)^q=\exp(1)=e$ かつ $\exp(1/q)>0$ であるから，正の冪根の一意性（定理~\ref{thm:01-roots}）により $\exp(1/q)=e^{1/q}$ を得る．よって任意の $p\in\Z$ に対し $\exp(p/q)=\exp(1/q)^p=e^{p/q}$ である．
 \item $f'=f$, $f(0)=1$ ならば $(f(x)\exp(-x))'=f\exp(-x)-f\exp(-x)=0$ で，$f(x)\exp(-x)=1$．
 \end{enumerate}
 \end{proof}
@@ -124,10 +124,10 @@ y=\log x\quad\Longleftrightarrow\quad x=e^y\qquad(x>0,\ y\in\R).
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 逆関数の微分（命題~\ref{prop:01-inv-diff}）により $\log'(x)=1/\exp(\log x)=1/x$．基本定理．
-\item $e^{\log x+\log y}=xy$ と単射性．
-\item 単調性と像が $\R$ であること．
-\item $\frac1{1+t}=\sum_{k\ge0}(-t)^k$（$|t|<1$）を $0$ から $x$ まで項別積分（定理~\ref{thm:01-power-series}(4)）．$x=1$ では，右辺の級数は Leibniz の判定法で収束し，Abel の極限定理と $\log$ の連続性から．
+\item 逆関数の微分（命題~\ref{prop:01-inv-diff}）により $\log'(x)=1/\exp'(\log x)=1/\exp(\log x)=1/x$ であり，$1/x$ は $(0,\infty)$ 上 $C^\infty$ 級ゆえ $\log$ も $C^\infty$ 級である．$e^0=1,e^1=e$ より $\log1=0,\log e=1$ であり，微積分学の基本定理（定理~\ref{thm:01-ftc}）から $\log x=\log x-\log1=\int_1^x\frac{\dd t}t$ を得る．
+\item 指数法則（定理~\ref{thm:01-exp}(2)）より $e^{\log x+\log y}=e^{\log x}e^{\log y}=xy=e^{\log(xy)}$ であるから，$\exp$ の単射性より $\log(xy)=\log x+\log y$ を得る．$y=1/x$ とおけば $\log(1/x)=-\log x$ が従う．
+\item $\log$ は狭義単調増加で像が $\R$ であるため，任意の $M\in\R$ に対し $x>e^M$ ならば $\log x>M$（よって $\lim_{x\to+\infty}\log x=+\infty$），また $0<x<e^{-M}$ ならば $\log x<-M$（よって $\lim_{x\to+0}\log x=-\infty$）である．
+\item $|t|<1$ で $\frac1{1+t}=\sum_{k=0}^\infty(-t)^k$ を $0$ から $x$（$|x|<1$）まで項別積分（定理~\ref{thm:01-power-series}(4)）すると $\log(1+x)=\sum_{k=1}^\infty\frac{(-1)^{k-1}}kx^k$ を得る．$x=1$ では右辺の級数は Leibniz の判定法（定理~\ref{thm:01-leibniz}）で収束し，Abel の極限定理（定理~\ref{thm:01-abel-limit}）と $\log$ の $x=1$ における連続性から等式が成り立つ．
 \end{enumerate}
 \end{proof}
 
@@ -144,7 +144,11 @@ a^{x+y}=a^xa^y,\quad(a^x)^y=a^{xy},\quad(ab)^x=a^xb^x,\quad\frac{\dd}{\dd x}a^x=
 であり，$x>0$, $\alpha\in\R$ について $\frac{\dd}{\dd x}x^\alpha=\alpha x^{\alpha-1}$ である．$x$ が有理数のとき $a^x$ は定義~\ref{def:01-rational-power} のものと一致する．
 \end{proposition}
 \begin{proof}
-指数法則と $\log$ の加法性から．微分は合成関数の微分．有理数での一致は定理~\ref{thm:01-exp}(4) の証明と同じ（$a^{1/q}$ の $q$ 乗が $a$）．
+指数法則（定理~\ref{thm:01-exp}(2)）と命題~\ref{prop:01-log}(2) より，
+\[
+a^{x+y}=e^{(x+y)\log a}=e^{x\log a}e^{y\log a}=a^xa^y,\qquad (a^x)^y=e^{y\log(e^{x\log a})}=e^{xy\log a}=a^{xy},
+\]
+および $(ab)^x=e^{x(\log a+\log b)}=e^{x\log a}e^{x\log b}=a^xb^x$ を得る．微分は合成関数の微分則より $\frac{\dd}{\dd x}a^x=(e^{x\log a})'=e^{x\log a}\log a=a^x\log a$，および $\frac{\dd}{\dd x}x^\alpha=(e^{\alpha\log x})'=e^{\alpha\log x}\cdot\frac\alpha x=\alpha x^{\alpha-1}$ である．有理数 $r=p/q$（$p\in\Z,\ q\in\N_{\ge1}$）での一致は，$(a^{1/q})^q=a^1=a$ かつ $a^{1/q}>0$ と正の冪根の一意性（定理~\ref{thm:01-roots}）から $a^{1/q}$ が定義~\ref{def:01-rational-power} の $q$ 乗根に一致し，$a^{p/q}=(a^{1/q})^p$ となることで従う．
 \end{proof}
 
 次に，極限評価や漸近解析で頻出する指数・冪・対数の増大度の比較，調和級数の対数的発散を測る Euler の定数，および一般の実数冪に対する冪級数展開（一般二項級数）を確立する．
@@ -254,7 +258,7 @@ $\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（導関数 $\cos>0$ �
 \begin{proof}
 \begin{enumerate}
 \item 逆関数の微分：$\arcsin'(x)=1/\cos(\arcsin x)=1/\sqrt{1-x^2}$（$\cos\ge0$ の範囲）．$\tan'=1/\cos^2=1+\tan^2$ から $\arctan'(x)=1/(1+x^2)$．
-\item $|x|<1$ で $\frac1{1+t^2}=\sum(-t^2)^k$ を項別積分．$x=1$ では級数は Leibniz の判定法で収束し，Abel の極限定理と $\arctan1=\frac\pi4$（$\sin\frac\pi4=\cos\frac\pi4$ は $\sin(\frac\pi2-x)=\cos x$ と $x=\frac\pi4$ から）による．
+\item $|x|<1$ に対し，幾何級数 $\frac1{1+t^2}=\sum_{k=0}^\infty(-t^2)^k$（$|t|<1$）を $0$ から $x$ まで項別積分（定理~\ref{thm:01-power-series}(4)）すると $\arctan x=\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}x^{2k+1}$ を得る．$x=1$ では右辺の級数は Leibniz の判定法（定理~\ref{thm:01-leibniz}）で収束し，Abel の極限定理（定理~\ref{thm:01-abel-limit}）と $\arctan$ の連続性から等式が成り立つ．また $\sin(\frac\pi2-x)=\cos x$ に $x=\frac\pi4$ を代入して $\sin\frac\pi4=\cos\frac\pi4>0$ を得るため $\tan\frac\pi4=1$，すなわち $\arctan1=\frac\pi4$ となり Leibniz の公式が従う．$x=-1$ でも両辺とも奇関数であることから同じ等式が成り立つ．
 \end{enumerate}
 \end{proof}
 

@@ -39,7 +39,7 @@ $A=(\int f^p)^{1/p}$, $B=(\int g^q)^{1/q}$ とする．$f^p,g^q$ の可積分性
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $(0,1]$ では $0<x^{s-1}e^{-x}\le x^{s-1}$ で $\int_0^1x^{s-1}\dd x=\frac1s<\infty$（例~\ref{ex:01-improper-examples} を一般の実数冪で：原始関数 $x^s/s$）．$[1,\infty)$ では命題~\ref{prop:01-growth} から $x^{s+1}e^{-x}\le C$ となる $C$ があり，被積分関数は $Cx^{-2}$ 以下．比較判定法．
+\item $(0,1]$ では $0<x^{s-1}e^{-x}\le x^{s-1}$ であり，原始関数 $x^s/s$（$s>0$）を用いて $\int_0^1x^{s-1}\,\dd x=\lim_{\varepsilon\to+0}(1-\varepsilon^s)/s=\frac1s<\infty$ となる（例~\ref{ex:01-improper-examples} の一般実数冪版）．$[1,\infty)$ では命題~\ref{prop:01-growth} より $\lim_{x\to+\infty}x^{s+1}e^{-x}=0$ なので定数 $C>0$ が存在して $x^{s+1}e^{-x}\le C$（$x\ge1$），すなわち $0<x^{s-1}e^{-x}\le Cx^{-2}$ となる．比較判定法により両区間の広義積分は収束する．また被積分関数は $(0,\infty)$ 上連続で常に正ゆえ，$[1,2]$ 上の最小値 $m>0$ を用いて $\Gamma(s)\ge\int_1^2 x^{s-1}e^{-x}\,\dd x\ge m>0$ である．
 \item $0<\varepsilon<R$ で部分積分すると
 \[
 \int_\varepsilon^Rx^se^{-x}\dd x=\bigl[-x^se^{-x}\bigr]_\varepsilon^R+s\int_\varepsilon^Rx^{s-1}e^{-x}\dd x.
@@ -81,15 +81,15 @@ $f\colon(0,\infty)\to(0,\infty)$ が
 \]
 \end{theorem}
 \begin{proof}
-$\varphi=\log f$ とおく．(i)(ii) から $\varphi(n+1)=\log n!$．まず $0<s\le1$ とする．凸関数の傾きの単調性（命題~\ref{prop:01-convex}(1)）を $n<n+1<n+1+s\le n+2$ に適用して
+$\varphi=\log f$ とおく．(i)(ii) の帰納法から任意の $n\in\N$ で $\varphi(n+1)=\log n!$ である．まず $0<s\le1$ とし，任意の整数 $n\ge1$ をとる．凸関数の傾きの単調性（命題~\ref{prop:01-convex}(1)）を $n<n+1<n+1+s\le n+2$ に適用して（$s=1$ のときは右端が等号で自明に成り立つ）
 \[
 \log n=\varphi(n+1)-\varphi(n)\le\frac{\varphi(n+1+s)-\varphi(n+1)}s\le\varphi(n+2)-\varphi(n+1)=\log(n+1).
 \]
-(ii) を繰り返して $\varphi(n+1+s)=\varphi(s)+\log\bigl(s(s+1)\cdots(s+n)\bigr)$ を代入すると
+(ii) を $n+1$ 回繰り返して得られる $\varphi(n+1+s)=\varphi(s)+\log\bigl(s(s+1)\cdots(s+n)\bigr)$ と $\varphi(n+1)=\log n!$ を代入し，$s>0$ を掛けて整理すると
 \[
-0\le\varphi(s)-\log\frac{n!\,n^s}{s(s+1)\cdots(s+n)}\le s\log\Bigl(1+\frac1n\Bigr)\to0.
+0\le\varphi(s)-\log\frac{n!\,n^s}{s(s+1)\cdots(s+n)}\le s\log\Bigl(1+\frac1n\Bigr)\to0\qquad(n\to\infty).
 \]
-よって $0<s\le1$ では $f(s)$ は Gauss の公式の右辺に等しい．$s>1$ では (ii) と，右辺の式も $s\mapsto s+1$ で $s$ 倍になること（$\frac{n!n^{s+1}}{(s+1)\cdots(s+n+1)}=s\cdot\frac{n!n^s}{s\cdots(s+n)}\cdot\frac n{s+n+1}$）から成り立つ．命題~\ref{prop:01-gamma} により $\Gamma$ は (i)--(iii) を満たすので $f=\Gamma$．
+よって $\exp$ の連続性により，$0<s\le1$ では $f(s)$ は Gauss の公式の右辺に等しい．$s>1$ に対しては，$s=s_0+m$（$0<s_0\le1,\ m\in\N_{\ge1}$）と表し $m$ に関する帰納法で示す：Gauss の公式の右辺を $G_n(s)$ とおけば $G_n(s+1)=\frac{n!\,n^{s+1}}{(s+1)\cdots(s+n+1)}=s\,G_n(s)\cdot\frac n{s+n+1}\to s\lim_{n\to\infty}G_n(s)$ であり，(ii) の $f(s+1)=sf(s)$ と同じ漸化式を満たすため，すべての $s>0$ で $f(s)=\lim_{n\to\infty}G_n(s)$ が成り立つ．命題~\ref{prop:01-gamma} により $\Gamma$ も (i)--(iii) を満たすので $f=\Gamma$ である．
 \end{proof}
 
 Gamma 関数のグラフと Bohr--Mollerup 証明における割線傾きの挟み込みを図\ref{fig:01-gamma-bm}に示す．
@@ -174,16 +174,20 @@ $y$ を固定し $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ とおき，Bohr--Mo
 \]
 \end{theorem}
 \begin{proof}
-$I_n=\int_0^{\pi/2}\sin^nx\,\dd x$ とすると，部分積分で $I_n=\frac{n-1}nI_{n-2}$（$n\ge2$），$I_0=\frac\pi2$, $I_1=1$．よって
+$I_n\defeq\int_0^{\pi/2}\sin^nx\,\dd x$ とおく．$n\ge2$ に対し $\sin^n x=\sin^{n-1}x\cdot\sin x$ を部分積分すると，境界項 $[-\sin^{n-1}x\cos x]_0^{\pi/2}=0$ より
+\[
+I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,\dd x=(n-1)(I_{n-2}-I_n)
+\]
+となり，$I_n=\frac{n-1}nI_{n-2}$ を得る．$I_0=\frac\pi2$, $I_1=1$ から帰納的に
 \[
 I_{2n}=\frac\pi2\prod_{k=1}^n\frac{2k-1}{2k},\qquad I_{2n+1}=\prod_{k=1}^n\frac{2k}{2k+1}.
 \]
-$0\le\sin x\le1$ から $I_n$ は単調非増加で，$1\le\frac{I_{2n}}{I_{2n+1}}\le\frac{I_{2n-1}}{I_{2n+1}}=\frac{2n+1}{2n}\to1$．比をとると Wallis の公式．
-Gauss の公式で $s=\frac12$ とすると，$\prod_{k=0}^n(k+\frac12)=\frac{(2n+1)!}{2^{2n+1}n!}$ から $\Gamma(\frac12)=\lim_n\frac{2(2^nn!)^2\sqrt n}{(2n+1)!}$．Wallis の積は $\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$ に等しいので
+$0\le\sin x\le1$ から $I_n$ は単調非増加ゆえ $I_{2n+1}\le I_{2n}\le I_{2n-1}$ であり，$I_{2n+1}>0$ で割ると $1\le\frac{I_{2n}}{I_{2n+1}}\le\frac{I_{2n-1}}{I_{2n+1}}=\frac{2n+1}{2n}\to1$（$n\to\infty$）．よって $\frac{I_{2n}}{I_{2n+1}}=\frac\pi2\prod_{k=1}^n\frac{(2k-1)(2k+1)}{(2k)^2}\to1$ となり，逆数をとって Wallis の公式を得る．
+次に Gauss の公式（定理~\ref{thm:01-bohr-mollerup}）で $s=\frac12$ とすると，$\prod_{k=0}^n(k+\frac12)=\frac{1\cdot3\cdots(2n+1)}{2^{n+1}}=\frac{(2n+1)!}{2^{n+1}\cdot2^nn!}=\frac{(2n+1)!}{2^{2n+1}n!}$ より $\Gamma(\frac12)=\lim_{n\to\infty}\frac{2(2^nn!)^2\sqrt n}{(2n+1)!}$．一方 Wallis の積は $\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}=\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$ に等しいので
 \[
-\Gamma\Bigl(\frac12\Bigr)^2=\lim_n\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}\cdot\frac{4n}{2n+1}=\frac\pi2\cdot2=\pi.
+\Gamma\Bigl(\frac12\Bigr)^2=\lim_{n\to\infty}\frac{4(2^nn!)^4 n}{((2n+1)!)^2}=\lim_{n\to\infty}\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}\cdot\frac{4n}{2n+1}=\frac\pi2\cdot2=\pi.
 \]
-$\Gamma(\frac12)>0$ から結論．
+命題~\ref{prop:01-gamma}(1) より $\Gamma(\frac12)>0$ であるから $\Gamma(\frac12)=\sqrt\pi$ を得る．
 \end{proof}
 
 \begin{proposition}[Legendre の倍角公式]\label{prop:01-legendre-dup}
@@ -273,11 +277,15 @@ E(\lambda) &\defeq \int_{J_\delta}\bigl(g(x)-g(x_0)\bigr)e^{-\lambda(\phi(x)-\ph
 \[
 \sqrt{\frac{\lambda\phi''(x_0)}{2\pi}}\int_{-\delta}^\delta e^{-\lambda a_\pm u^2}\,\dd u=\frac{1}{\sqrt{\pi(1\pm\varepsilon)}}\int_{-\delta\sqrt{\lambda a_\pm}}^{\delta\sqrt{\lambda a_\pm}}e^{-y^2}\,\dd y\longrightarrow\frac{1}{\sqrt{1\pm\varepsilon}}
 \]
-となる（系~\ref{cor:01-gauss-1d}）．ゆえに $R(\lambda)\defeq\frac{e^{\lambda\phi(x_0)}I(\lambda)}{g(x_0)\sqrt{2\pi/(\lambda\phi''(x_0))}}$ は十分大きな $\lambda$ で
+となる（系~\ref{cor:01-gauss-1d}）．ここで $R(\lambda)\defeq\frac{e^{\lambda\phi(x_0)}I(\lambda)}{g(x_0)\sqrt{2\pi/(\lambda\phi''(x_0))}}$ とおくと，
+\[
+R(\lambda)=\sqrt{\frac{\lambda\phi''(x_0)}{2\pi}}\,A(\lambda)+\sqrt{\frac{\lambda\phi''(x_0)}{2\pi}}\,\frac{E(\lambda)+I_2(\lambda)}{g(x_0)}
+\]
+と分解される．第 1 項は上の評価より $\lambda\to+\infty$ で下から $\frac{1}{\sqrt{1+\varepsilon}}$ の近傍，上から $\frac{1}{\sqrt{1-\varepsilon}}$ 以下に収まり，誤差項は $|E(\lambda)/g(x_0)|\le\varepsilon\int_{-\delta}^\delta e^{-\lambda a_- u^2}\,\dd u$ および $\sqrt\lambda\,I_2(\lambda)\to0$ より十分大きな $\lambda$ で絶対値が $\frac{3\varepsilon}{2\sqrt{1-\varepsilon}}$ 以下に抑えられる．したがって十分大きな $\lambda$ に対して
 \[
 \frac{1}{\sqrt{1+\varepsilon}}-\frac{2\varepsilon}{\sqrt{1-\varepsilon}}\le R(\lambda)\le\frac{1}{\sqrt{1-\varepsilon}}+\frac{2\varepsilon}{\sqrt{1-\varepsilon}}
 \]
-を満たす．$\varepsilon\to+0$ で両端が $1$ に収束するため $\lim_{\lambda\to+\infty}R(\lambda)=1$ である．
+が成り立つ．$\varepsilon\to+0$ で両端が $1$ に収束するため $\lim_{\lambda\to+\infty}R(\lambda)=1$ である．
 \end{proof}
 
 Laplace の方法における 2 次包絡と被積分関数の局在化を図\ref{fig:01-laplace}に示す．
