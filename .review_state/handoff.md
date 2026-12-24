@@ -1,7 +1,8 @@
-## Agent 4 (Diagrams)
+## Agent 5 (Formatting & Structuring)
 - `STATUS: OK`
-- 挿入した図の一覧:
-  - `ch02/s03.tex`: `fig:02-det-parallelogram`（`tikz`，`remark[行列式の幾何的意味]` 直後）：2 次元平行四辺形の符号付き面積と順序入れ替えによる向き反転。本文から `図~\ref{fig:02-det-parallelogram}` で参照済み。
-  - `ch02/s04.tex`: `fig:02-gershgorin`（`tikz`，`ex:02-gershgorin-3x3` 直後）：Gershgorin の 3 円板 $D_1,D_2,D_3$ と原点 $0$ の複素平面上の配置。本文から `図~\ref{fig:02-gershgorin}` で参照済み。
-- パッケージ制約: `preamble.tex` の標準 `tikz` + `arrows.meta` のみ使用（幅 ~10cm 以内で Overfull 回避）。
+- `enumerate` 化した箇所一覧:
+  - `ch02/s03.tex`: `def:02-det` 直後の `example`（2 次・3 次 Sarrus の公式・上三角行列の 3 項目を `enumerate` 化，Sarrus の公式をディスプレイ数式化して行内あふれも予防），`physics[体積保存・空間反転・Pauli の排他原理]`（第一・第二・第三の 3 項目を `enumerate` 化）。
+  - `ch02/s04.tex`: `prop:02-minpoly` の `proof`（インライン `(1)(2)` を命題本文と揃えて `enumerate` 化）。
+- ラベル追加・参照変更: なし（既存参照への影響なし）。
+- `FOR_AGENT_8:` `ch02/s03.tex` の `example`・`physics` 環境および `ch02/s04.tex` の `prop:02-minpoly` 証明の文末統一・日本語の滑らかさを確認。
 - `NEW_ISSUE_PROPOSAL:` なし
