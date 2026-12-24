@@ -2,7 +2,7 @@
 
 - Batch: Batch 15 (`ch03/s04.tex`, \S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法)
 - Open Issues: 0 件
-- Current Step: Agent 5 完了
+- Current Step: Agent 8 完了
 
 ## Agent 2（構成・記述品質）申し送り
 - STATUS: OK
@@ -96,3 +96,14 @@
 - 既存構造の確認結果: `thm:03-inverse`, `thm:03-rank-theorem`, `prop:03-submanifold`, `prop:03-submanifold-equiv`, `prop:03-lagrange-2nd`, `ex:03-lagrange-2nd`, `thm:03-legendre-multivar`, `rem:03-legendre-fenchel`, `ex:03-s4-lagrange` は既に適切に `enumerate`/`itemize` 化済みのため維持．
 - FOR_AGENT_8: なし（接続文・文体への影響は最小限）．
 - NEW_ISSUE_PROPOSAL: なし
+
+## Agent 8（日本語推敲）申し送り
+- STATUS: OK
+- 担当 Issue: 該当なし（0 件）
+- 主な推敲傾向・変更箇所（全 8 箇所，句読点「，」「．」・数式・ラベル・参照は変更なし）:
+  - 表記ゆれ統一：「特に」→「とくに」（59, 248行），「一次近似」→「線形近似」（97行），「Lagrange 未定乗数法」→「Lagrange の未定乗数法」（376行 命題見出し），「Fenchel--Young 不等式」→「Fenchel--Young の不等式」（441行）．
+  - 文体（「である」調）・係り受け整備：59行（`$h\to0$ となる`，`写像であるから`），97行（`解くことができるかどうか`，`すなわち $DF=(D_xF\ \ D_yF)$ である`），133行（`（が`→`（ただし ... については解ける）`），206行（`$\Psi_1$ は` の主語明示），329行（`$f(x)=\lambda$ となる`），443行（`正定値対称である`）．
+  - 誤字脱字修正: 0 件．
+- FOR_AGENT_1_DIFF_CHECK: なし（すべて軽微な表記統一と文末・係り受け整備であり，量化子・条件・同値性・数式構造への影響なし）．
+- NEW_ISSUE_PROPOSAL: なし
+
