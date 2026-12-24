@@ -39,3 +39,19 @@
 - `FOR_AGENT_7:` 以下は論理的に正しいが証明の行間補完を推奨：`prop:03-vector-identities` (2)(3)，`thm:03-green` 横線型側，`prop:03-curvilinear` の $\rot F$ 導出，`prop:03-surface-reparam` のコンパクト Jordan 可測近似と極限，`prop:03-div-rot-limit` 第 2 式の $\nu_k$ の符号に応じた向き対応．
 - `NEW_ISSUE_PROPOSAL:` なし（`ch03/s99.tex` の単位系統一は既出の `CROSS_CHAPTER_NOTE` を維持）．
 
+## Agent 7（証明の行間埋め）
+- `STATUS: OK`
+- 補完した証明・演習略解：
+  - `prop:03-vector-identities`: (1) の $\dvg\rot F=0$，(2)(3) の全成分計算，(4) の $\partial_1^2 F_1$ 加減と巡回対称性を補完．
+  - `prop:03-curvilinear`: $\det D\Phi>0$ による右手系性の確認，$\dvg(\nabla u_2\times\nabla u_3)=0$ の根拠，$\rot F$ の成分展開と行列式表示への一致，$\Delta\varphi$ の $C^1$ 性確認を補完．
+  - `thm:03-green`: 縦線型・横線型両表示の累次積分および境界曲線・端点退化・正の向きの寄与を補完．
+  - `prop:03-surface-reparam`: 連鎖律による法線変換，内部のコンパクト Jordan 可測集合列 $K'_n$ の構成と $|D'\setminus K'_n|\to 0$，$|D\setminus\tau(K'_n)|\to 0$ による極限評価（面積分・流束双方）を補完．
+  - `thm:03-gauss`: 上面・下面法線 $N_2,-N_1$ と $ge_3$ の内積確認，3 方向の和を補完．
+  - `prop:03-gluing-div`: 共有境界相殺，(2) の残余体積・赤道帯面積の $0$ 収束評価，(3) の $\dvg F=0$ 計算と 2 次元円環の計算を補完．
+  - `prop:03-green-identities`: 発散定理・命題~\ref{prop:03-vector-identities}(2) の適用根拠を明記．
+  - `thm:03-harmonic`: Dirichlet/Neumann 条件の確認，$\lim_{r\to+0}M(r)=u(a)$ の評価，有界連結開集合での境界達成の議論を補完．
+  - `prop:03-div-rot-limit`: 第 1 式の詳細および第 2 式の $\nu_k\ne 0$ 座標巡回・$\nu_3$ の符号に応じた $\nu_{\mathrm{up}}$ と境界向き対応・平均値定理を補完．
+  - 演習略解（`ex:03-s8-vector-potential`, `ex:03-s8-flux`, `ex:03-s8-stokes`）：微分積分交換の根拠，各項計算，両辺一致の確認を補完．
+- `prop:03-vector-identities-ext` および `thm:03-stokes` は既存証明で論理的飛躍がないことを確認済み．
+- 既存 `\label{...}` はすべて保持．`git diff` で変更範囲を確認済み．
+- `NEW_ISSUE_PROPOSAL:` なし．
