@@ -2,7 +2,7 @@
 
 - Batch: Batch 15 (`ch03/s04.tex`, \S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法)
 - Open Issues: 0 件
-- Current Step: Agent 7 完了
+- Current Step: Agent 6 完了
 
 ## Agent 2（構成・記述品質）申し送り
 - STATUS: OK
@@ -63,4 +63,15 @@
   - 定理~\ref{thm:03-lagrange}・命題~\ref{prop:03-lagrange-2nd}・定理~\ref{thm:03-legendre-multivar}：小行列式連続性，曲線上の極値条件と連鎖律，2 階偏導関数展開と $Dx(u_0)\colon\R^{n-k}\xrightarrow\sim T_aM$，Cauchy--Schwarz による境界除外と凸性・正定値性を補完。
   - 演習略解（`\ref{ex:03-s4-inverse-global}`, `\ref{ex:03-s4-son}`, `\ref{ex:03-s4-lagrange}`）：Jacobi 行列計算，$Dg(X)H$ と正則値定理適用，コンパクト性と場合分けを補完（`\ref{ex:03-s4-legendre}` は既に厳密）。
 - NEW_ISSUE_PROPOSAL: なし
+
+## Agent 6（具体例・反例作成）申し送り
+- STATUS: OK
+- 担当 Issue: 該当なし（0 件）
+- 追加した例・反例リスト（すべて自己完結・前方参照なし・既存例と重複なし）:
+  - 反例~\ref{cex:03-inverse-not-c1}（`\subsection{逆関数定理}` 極座標の例の直後）：$f(x)=x+2x^2\sin(1/x)$（$x\ne0$），$f(0)=0$．$f'(0)=1\ne0$ だが $C^1$ でなく，原点いかなる近傍でも単射でないことを中間値の定理で直接示した．
+  - 例~\ref{ex:03-rank-nonmax}（`\subsection{陰関数定理}` 定理~\ref{thm:03-rank-theorem} の直後）：$f(x,y)=(x+y,(x+y)^2)$．全点で階数 $1$（はめ込みでも沈め込みでもない）であり，大域的 $C^\infty$ 微分同相 $\Phi,\Psi$ による標準形 $(u,v)\mapsto(u,0)$ への還元を明示．
+  - 例~\ref{ex:03-lagrange-2nd}（`\subsection{Lagrange の未定乗数法}` 命題~\ref{prop:03-lagrange-2nd} の直後）：$f(x,y)=x^2-y^2$ を $S^1$ 上で判定．$H_f$ が $\R^2$ 上で不定値，$H_x L$ が半定値にとどまる一方，接空間 $T_a M$ 上での定値性が極大点 $(\pm1,0)$・極小点 $(0,\pm1)$ を判定することを確認．
+- FOR_AGENT_4: 反例~\ref{cex:03-inverse-not-c1} の原点付近の振動するグラフ（必要なら拡大図）は視覚的理解を助けるが必須ではない．
+- NEW_ISSUE_PROPOSAL: なし
+
 
