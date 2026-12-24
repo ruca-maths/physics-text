@@ -2,7 +2,7 @@
 
 本節では，関手 $\mathcal C(-,A)$ によって表現される前層を定義し，圏論の基本定理である米田の補題と米田埋め込みの充満忠実性を証明する．
 
-記号 $\mathcal C(-,A)$ のハイフン `$-$'' は変数の入る場所（プレースホルダ）を表す．すなわち $\mathcal C(-,A)$ は各対象 $X$ に集合 $\mathcal C(X,A)$ を対応させ，射 $f\colon X\to Y$ に前合成 $(-\circ f)\colon\mathcal C(Y,A)\to\mathcal C(X,A),\ g\mapsto g\circ f$ を対応させる反変関手である（同様に $\mathcal C(A,-)$ は射 $f\colon X\to Y$ に後合成 $(f\circ -)\colon\mathcal C(A,X)\to\mathcal C(A,Y),\ h\mapsto f\circ h$ を対応させる共変関手である）．
+記号 $\mathcal C(-,A)$ のハイフン「$-$」は変数の入る場所（プレースホルダ）を表す．すなわち $\mathcal C(-,A)$ は各対象 $X$ に集合 $\mathcal C(X,A)$ を対応させ，射 $f\colon X\to Y$ に前合成 $(-\circ f)\colon\mathcal C(Y,A)\to\mathcal C(X,A),\ g\mapsto g\circ f$ を対応させる反変関手である（同様に $\mathcal C(A,-)$ は射 $f\colon X\to Y$ に後合成 $(f\circ -)\colon\mathcal C(A,X)\to\mathcal C(A,Y),\ h\mapsto f\circ h$ を対応させる共変関手である）．
 
 \begin{definition}[前層と表現可能関手]\label{def:06-representable}
 \index{ぜんそう@前層}\index{ひょうげんかのう@表現可能}\index{ひょうげんたいしょう@表現対象}%
@@ -10,6 +10,7 @@ $A\in\mathcal C$ に対し，反変関手 $\mathcal C(-,A)\colon\mathcal C^\op\t
 \end{definition}
 
 \begin{theorem}[米田の補題]\label{thm:06-yoneda}
+\index{よねだのほだい@米田の補題}%
 $P\colon\mathcal C^\op\to\cat{Set}$, $A\in\mathcal C$ について，写像
 \[
 \Phi\colon\mathrm{Nat}(\mathcal C(-,A),P)\to P(A),\qquad\alpha\mapsto\alpha_A(\mathrm{id}_A)
@@ -17,33 +18,41 @@ $P\colon\mathcal C^\op\to\cat{Set}$, $A\in\mathcal C$ について，写像
 は全単射であり，$A$ と $P$ について自然である．
 \end{theorem}
 \begin{proof}
-$x\in P(A)$ に対し $\Psi(x)_X\colon\mathcal C(X,A)\to P(X)$, $f\mapsto P(f)(x)$ とおく．自然性：$g\colon Y\to X$ について $\Psi(x)_Y(f\circ g)=P(f\circ g)(x)=P(g)(P(f)(x))$．
+$x\in P(A)$ に対し $\Psi(x)_X\colon\mathcal C(X,A)\to P(X)$, $f\mapsto P(f)(x)$ とおく．任意の $g\colon Y\to X$ と $f\in\mathcal C(X,A)$ について，反変性から $\Psi(x)_Y(f\circ g)=P(f\circ g)(x)=P(g)(P(f)(x))=P(g)(\Psi(x)_X(f))$ が成り立つので，$\Psi(x)\colon\mathcal C(-,A)\Rightarrow P$ は自然変換である．
 
-$\Phi\Psi(x)=P(\mathrm{id}_A)(x)=x$．逆に任意の射 $f\colon X\to A$ は $f=\mathrm{id}_A\circ f=(-\circ f)(\mathrm{id}_A)$ と書けるため，$\alpha$ の自然性の可換図式 $\alpha_X\circ(-\circ f)=P(f)\circ\alpha_A$ に $\mathrm{id}_A\in\mathcal C(A,A)$ を代入すると $\alpha_X(f)=P(f)(\alpha_A(\mathrm{id}_A))$ が一意に決まる（すなわち $\Psi\Phi(\alpha)=\alpha$ であり，自然変換 $\alpha$ のすべての成分がただ一つの元 $x=\alpha_A(\mathrm{id}_A)\in P(A)$ に圧縮される）．
+$\Phi(\Psi(x))=\Psi(x)_A(\mathrm{id}_A)=P(\mathrm{id}_A)(x)=x$ である．逆に，任意の射 $f\colon X\to A$ は $f=\mathrm{id}_A\circ f=(-\circ f)(\mathrm{id}_A)$ と書けるため，$\alpha\colon\mathcal C(-,A)\Rightarrow P$ の自然性の可換図式
+\[
+\begin{tikzcd}[column sep=large]
+\mathcal C(A,A)\arrow[r,"\alpha_A"]\arrow[d,"-\circ f"'] & P(A)\arrow[d,"P(f)"]\\
+\mathcal C(X,A)\arrow[r,"\alpha_X"'] & P(X)
+\end{tikzcd}
+\]
+において $\mathrm{id}_A\in\mathcal C(A,A)$ を二通りに追うと $\alpha_X(f)=P(f)(\alpha_A(\mathrm{id}_A))$ が一意に決まる（すなわち $\Psi(\Phi(\alpha))=\alpha$ であり，自然変換 $\alpha$ のすべての成分がただ一つの元 $x=\alpha_A(\mathrm{id}_A)\in P(A)$ に圧縮される）．
 
-$A$ と $P$ についての自然性は同様の直接計算で確かめられる．
+さらに自然性について，自然変換 $\theta\colon P\Rightarrow Q$ に対し $\Phi_{A,Q}(\theta\cdot\alpha)=(\theta\cdot\alpha)_A(\mathrm{id}_A)=\theta_A(\alpha_A(\mathrm{id}_A))=\theta_A(\Phi_{A,P}(\alpha))$ であり，射 $h\colon A'\to A$ に対し $\Phi_{A',P}(\alpha\cdot(h\circ-))=\alpha_{A'}(h\circ\mathrm{id}_{A'})=\alpha_{A'}(h)=P(h)(\alpha_A(\mathrm{id}_A))=P(h)(\Phi_{A,P}(\alpha))$ が成り立つため，$\Phi$ は $A$ と $P$ の双方について自然である．
 \end{proof}
 
 例えば共変版の米田の補題 $\mathrm{Nat}(\mathcal C(A,-),F)\cong F(A)$ を $\mathcal C=\cat{Vect}_\K$, $A=\K$, $F=U\colon\cat{Vect}_\K\to\cat{Set}$（忘却関手）に適用すると，$U(V)\cong\cat{Vect}_\K(\K,V)$（$v\leftrightarrow(\lambda\mapsto\lambda v)$）により，自然変換 $\cat{Vect}_\K(\K,-)\Rightarrow U$ は $U(\K)=\K$ の元と一対一に対応する．
 
 \begin{corollary}[米田埋め込み]\label{cor:06-yoneda-embedding}
-$\mathcal C$ を小さい圏とする．関手 $y\colon\mathcal C\to[\mathcal C^\op,\cat{Set}]$，$A\mapsto\mathcal C(-,A)$ は充満忠実である．特に $\mathcal C(-,A)\cong\mathcal C(-,B)$ ならば $A\cong B$，すなわち表現対象は同型を除いて一意である．
+\index{よねだうめこみ@米田埋め込み}%
+$\mathcal C$ を小さい圏とする．関手 $y\colon\mathcal C\to[\mathcal C^\op,\cat{Set}]$，$A\mapsto\mathcal C(-,A)$，$f\mapsto(f\circ-)$ は充満忠実である．特に $\mathcal C(-,A)\cong\mathcal C(-,B)$ ならば $A\cong B$，すなわち表現対象は同型を除いて一意である．
 \end{corollary}
 \begin{proof}
-$P=\mathcal C(-,B)$ として米田の補題を適用すると $\mathrm{Nat}(yA,yB)\cong\mathcal C(A,B)$ で，この対応は $f\mapsto(f\circ-)$ に一致する．充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）．
+$P=\mathcal C(-,B)$ として米田の補題（定理~\ref{thm:06-yoneda}）を適用すると全単射 $\Psi\colon\mathcal C(A,B)\xrightarrow{\cong}\mathrm{Nat}(yA,yB)$ が得られ，各 $f\in\mathcal C(A,B)$ と $g\in\mathcal C(X,A)$ に対し $\Psi(f)_X(g)=\mathcal C(g,B)(f)=f\circ g=(y(f))_X(g)$ より $\Psi$ は $y$ の射への作用に一致する．よって $y$ は充満忠実であり，充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）から $yA\cong yB\Rightarrow A\cong B$ である．
 \end{proof}
 
 積・商・テンソル積など普遍性で定義される対象は，対応する前層（または共変関手）の表現対象として捉えられるため，系~\ref{cor:06-yoneda-embedding} が「普遍性で定まる対象は同型を除いて一意である」ことの統一的な根拠を与える．
 
-\begin{remark}[局所的に小さい圏への適用]
+\begin{remark}[局所的に小さい圏への適用]\label{rem:06-yoneda-small}
 $\mathcal C$ が局所的に小さいだけの場合でも，\appref{app:A} \S\ref{sec:00-4} の宇宙公理により $\mathcal C\in\mathcal U'$ となるより大きな宇宙 $\mathcal U'\ni\mathcal U$ をとれば，$\mathcal C$ は $\mathcal U'$-小さく $\cat{Set}$ の対象と射も $\mathcal U'$ に属する．したがって $\mathcal U'$ 上の関手圏 $[\mathcal C^\op,\cat{Set}]$ が定義でき，米田の補題によりその射集合 $\mathrm{Nat}(yA,yB)\cong\mathcal C(A,B)$ は $\mathcal U$-小さい．
 \end{remark}
 
-\begin{remark}
+\begin{remark}[米田の補題の哲学と物理的類比]\label{rem:06-yoneda-philosophy}
 米田の補題の哲学は「対象は，そこへのすべての射（あらゆる『プローブ』からの見え方）によって決まる」である．物理では，系を外部からの探針に対する応答の全体で特徴づける考え方（相関関数による場の理論の再構成，\chref{ch:77}）や，時空を「その上の局所的な観測量の代数の全体」で捉える代数的場の量子論（\chref{ch:79}）に，この考え方の反映を見ることができる（ただし後者は類比であり，定理の主張ではない）．
 \end{remark}
 
-\begin{example}[表現可能関手]
+\begin{example}[表現可能関手]\label{ex:06-representables}
 \index{Sierpinskiくうかん@Sierpiński 空間}%
 \begin{enumerate}
 \item 忘却関手 $U\colon\cat{Grp}\to\cat{Set}$（\chref{ch:07}）は $\cat{Grp}(\Z,-)$ で表現される．
@@ -58,5 +67,9 @@ $\mathcal C$ が局所的に小さいだけの場合でも，\appref{app:A} \S\r
 米田の補題を用いて，$\cat{Set}$ における積の結合性の同型 $(A\times B)\times C\cong A\times(B\times C)$ が自然であることを示せ．
 \end{exercise}
 \begin{solution}
-任意の $X$ について $\cat{Set}(X,(A\times B)\times C)\cong\cat{Set}(X,A)\times\cat{Set}(X,B)\times\cat{Set}(X,C)\cong\cat{Set}(X,A\times(B\times C))$ が $X$ について自然．系~\ref{cor:06-yoneda-embedding}．
+任意の集合 $X$ について，直積の普遍性により全単射の合成
+\[
+\cat{Set}(X,(A\times B)\times C)\cong\cat{Set}(X,A)\times\cat{Set}(X,B)\times\cat{Set}(X,C)\cong\cat{Set}(X,A\times(B\times C))
+\]
+は $X$ および $A,B,C$ のすべてについて自然である．系~\ref{cor:06-yoneda-embedding}（米田埋め込みの充満忠実性）により，この $X$ に関する自然同型は一意な同型 $(A\times B)\times C\xrightarrow{\cong}A\times(B\times C)$ から誘導され，その $A,B,C$ に関する自然性も米田の補題（定理~\ref{thm:06-yoneda}）の自然性から直ちに従う．
 \end{solution}
