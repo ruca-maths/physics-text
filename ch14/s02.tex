@@ -1,11 +1,12 @@
 \section{楕円型方程式の内部正則性}\label{sec:14-2}
 
-\begin{definition}
+\begin{definition}[差分商と局所 Sobolev 空間]\label{def:14-difference}
 \index{さぶんしょう@差分商}%
 $W\Subset V$ は $\overline W$ がコンパクトで $V$ に含まれることを表す．$D_k^hu(x)=\frac{u(x+he_k)-u(x)}h$（$h\ne0$）を\textbf{差分商}という．$u\in H^m_{\mathrm{loc}}(\Omega)$ とは，すべての $W\Subset\Omega$ で $\partial^\alpha u\in L^2(W)$（$|\alpha|\le m$）となることをいう．
 \end{definition}
 
-\begin{lemma}[差分商]\label{lem:14-difference}$W\Subset V\subset\R^n$ を開集合，$0<|h|<\mathrm{dist}(W,V^c)$（$V=\R^n$ なら右辺は $+\infty$ と読む）とする．
+\begin{lemma}[差分商]\label{lem:14-difference}
+$W\Subset V\subset\R^n$ を開集合，$0<|h|<\mathrm{dist}(W,V^c)$（$V=\R^n$ ならば右辺は $+\infty$ と読む）とする．
 \begin{enumerate}
 \item $u\in H^1(V)$ ならば $\norm{D_k^hu}_{L^2(W)}\le\norm{\partial_ku}_{L^2(V)}$．
 \item $u\in L^2(V)$ で，$0<|h|<h_0$ について $\norm{D_k^hu}_{L^2(W)}\le C$ ならば，$\partial_ku\in L^2(W)$ で $\norm{\partial_ku}_{L^2(W)}\le C$．
@@ -13,28 +14,35 @@ $W\Subset V$ は $\overline W$ がコンパクトで $V$ に含まれること�
 \end{lemma}
 \begin{proof}
 \begin{enumerate}
-\item $u$ が滑らかなら $D_k^hu(x)=\int_0^1\partial_ku(x+the_k)\dd t$ で，Cauchy--Schwarz と Fubini により $\int_W|D_k^hu|^2\le\int_0^1\int_W|\partial_ku(x+the_k)|^2\dd x\,\dd t\le\norm{\partial_ku}^2_{L^2(V)}$．一般の $u$ は軟化 $\rho_\varepsilon*u$（\chref{ch:13} 補題~\ref{lem:13-bump}）で近似する（$W$ の近傍で $\partial_k(\rho_\varepsilon*u)=\rho_\varepsilon*\partial_ku\to\partial_ku$）．
-\item $h_m\to0$ をとると，$D_k^{h_m}u$ は $L^2(W)$ の有界列なので，\chref{ch:09} 定理~\ref{thm:09-weak-compact} により部分列が $v\in L^2(W)$ に弱収束する（$\norm v\le C$：\chref{ch:09} 命題~\ref{prop:09-weak-conv}(1)）．部分列を改めて $h_m$ と書く．$\varphi\in C_c^\infty(W)$ について，離散的な部分積分 $\int uD_k^{-h}\varphi=-\int(D_k^hu)\varphi$（変数を平行移動）と $D_k^{-h}\varphi\to\partial_k\varphi$（一様，台は一定のコンパクト集合）から $\int u\partial_k\varphi=-\int v\varphi$．すなわち $\partial_ku=v$．
+\item $u$ が滑らかならば $D_k^hu(x)=\int_0^1\partial_ku(x+the_k)\,\dd t$ であり，Cauchy--Schwarz の不等式と Fubini の定理により $\int_W|D_k^hu|^2\,\dd x\le\int_0^1\int_W|\partial_ku(x+the_k)|^2\,\dd x\,\dd t\le\norm{\partial_ku}^2_{L^2(V)}$．一般の $u$ は軟化 $\rho_\varepsilon*u$（\chref{ch:13} 補題~\ref{lem:13-bump}）で近似する（$W$ の近傍で $\partial_k(\rho_\varepsilon*u)=\rho_\varepsilon*\partial_ku\to\partial_ku$）．
+\item $h_m\to0$ をとると，$D_k^{h_m}u$ は $L^2(W)$ の有界列なので，\chref{ch:09} 定理~\ref{thm:09-weak-compact} により部分列が $v\in L^2(W)$ に弱収束する（$\norm v_{L^2(W)}\le C$：\chref{ch:09} 命題~\ref{prop:09-weak-conv}(1)）．部分列を改めて $h_m$ と書く．$\varphi\in C_c^\infty(W)$ について，離散的な部分積分 $\int uD_k^{-h}\varphi=-\int(D_k^hu)\varphi$（変数を平行移動）と $D_k^{-h}\varphi\to\partial_k\varphi$（一様，台は一定のコンパクト集合）から $\int u\partial_k\varphi=-\int v\varphi$，すなわち $\partial_ku=v$ である．
 \end{enumerate}
 \end{proof}
 
-\begin{theorem}[内部正則性]\label{thm:14-interior-regularity}$a^{ij}=a^{ji}\in C^{m+1}(\Omega)$（実数値，$m\ge0$）が各コンパクト集合上で一様楕円的であるとし，$Lu=-\sum_{i,j}\partial_i(a^{ij}\partial_ju)$ とおく．$u\in H^1_{\mathrm{loc}}(\Omega)$ が $f\in H^m_{\mathrm{loc}}(\Omega)$ について弱い意味で $Lu=f$（台がコンパクトな $v\in H^1$ について $\sum\int a^{ij}\overline{\partial_iv}\,\partial_ju=\int\bar vf$）を満たすならば，$u\in H^{m+2}_{\mathrm{loc}}(\Omega)$．
-特に $a^{ij},f\in C^\infty(\Omega)$ ならば $u\in C^\infty(\Omega)$．
+\begin{theorem}[内部正則性]\label{thm:14-interior-regularity}
+\index{ないぶせいそくせい@内部正則性}%
+$a^{ij}=a^{ji}\in C^{m+1}(\Omega)$（実数値，$m\ge0$）が各コンパクト集合上で一様楕円的であるとし，$Lu=-\sum_{i,j}\partial_i(a^{ij}\partial_ju)$ とおく．$u\in H^1_{\mathrm{loc}}(\Omega)$ が $f\in H^m_{\mathrm{loc}}(\Omega)$ について弱い意味で $Lu=f$（台がコンパクトな $v\in H^1(\Omega)$ について $\sum\int a^{ij}\overline{\partial_iv}\,\partial_ju=\int\bar vf$）を満たすならば，$u\in H^{m+2}_{\mathrm{loc}}(\Omega)$ である．特に $a^{ij},f\in C^\infty(\Omega)$ ならば $u\in C^\infty(\Omega)$．
 \end{theorem}
 \begin{proof}
-\emph{$m=0$.} $W\Subset V\Subset V'\Subset\Omega$ をとり，$\zeta\in C_c^\infty(V)$, $0\le\zeta\le1$, $W$ 上で $\zeta=1$ とする．$|h|$ を小さくとり，$w=D_k^hu$, $v=-D_k^{-h}(\zeta^2w)$ を試験関数に使う（台は $V'$ 内でコンパクト，$v\in H^1$）．離散的な部分積分と $D_k^h(a^{ij}\partial_ju)=a^{ij}_h\partial_jw+(D_k^ha^{ij})\partial_ju$（$a^{ij}_h(x)=a^{ij}(x+he_k)$）から
+\emph{$m=0$}：$W\Subset V\Subset V'\Subset\Omega$ をとり，$\zeta\in C_c^\infty(V)$，$0\le\zeta\le1$，$W$ 上で $\zeta=1$ とする．$|h|$ を小さくとり，$w=D_k^hu$，$v=-D_k^{-h}(\zeta^2w)$ を試験関数に使う（台は $V'$ 内でコンパクト，$v\in H^1(\Omega)$）．離散的な部分積分と $D_k^h(a^{ij}\partial_ju)=a^{ij}_h\partial_jw+(D_k^ha^{ij})\partial_ju$（$a^{ij}_h(x)=a^{ij}(x+he_k)$）から
 \[
 \sum\int a^{ij}_h\,\zeta^2\,\overline{\partial_iw}\,\partial_jw=\int\bar vf-\sum\int\bigl[a^{ij}_h\,2\zeta\partial_i\zeta\,\bar w\,\partial_jw+(D_k^ha^{ij})\partial_ju\,\overline{\partial_i(\zeta^2w)}\bigr].
 \]
-左辺の実部は $\ge\theta\norm{\zeta\nabla w}^2$（$\theta$ は $V'$ 上の楕円性定数）．右辺は，補題~\ref{lem:14-difference}(1) で $\norm v\le\norm{\partial_k(\zeta^2w)}_{L^2(V')}\le\norm{\zeta\nabla w}+C\norm w_{L^2(V)}$，$\norm w_{L^2(V)}\le\norm{\nabla u}_{L^2(V')}$ と評価でき，$ab\le\varepsilon a^2+\frac1{4\varepsilon}b^2$ で $\norm{\zeta\nabla w}$ の項を左辺に吸収すると
-$\norm{D_k^h\nabla u}_{L^2(W)}^2\le\norm{\zeta\nabla w}^2\le C(\norm f_{L^2(V')}^2+\norm u_{H^1(V')}^2)$
-（$C$ は $h$ によらない）．補題~\ref{lem:14-difference}(2) により $\partial_k\nabla u\in L^2(W)$．
-\emph{帰納法.} $m\ge1$ とし，$m-1$ まで正しいとする．$u\in H^{m+1}_{\mathrm{loc}}$ であり，$\tilde u=\partial_lu\in H^1_{\mathrm{loc}}$ は，まず $v\in C_c^\infty(\Omega)$ について弱形式の $v$ を $-\partial_lv$ に替えて部分積分し，稠密性により台がコンパクトな $v\in H^1$ へ延ばすことにより，
-$L\tilde u=\partial_lf+\sum_{i,j}\partial_i\bigl((\partial_la^{ij})\partial_ju\bigr)\eqdef\tilde f\in H^{m-1}_{\mathrm{loc}}$
-を弱い意味で満たす．$a^{ij}\in C^m$ なので帰納法の仮定から $\tilde u\in H^{m+1}_{\mathrm{loc}}$，すなわち $u\in H^{m+2}_{\mathrm{loc}}$．
-\emph{滑らかさ.} すべての $m$ で $u\in H^m_{\mathrm{loc}}$ ならば，$\chi\in C_c^\infty(\Omega)$ について $\chi u\in H^m(\R^n)$（Leibniz 則）がすべての $m$ で成り立ち，定理~\ref{thm:13-sobolev-embedding} により $\chi u\in C^\infty$．
+左辺の実部は $\theta\norm{\zeta\nabla w}^2$ 以上である（$\theta$ は $V'$ 上の楕円性定数）．右辺は，補題~\ref{lem:14-difference}(1) で $\norm v\le\norm{\partial_k(\zeta^2w)}_{L^2(V')}\le\norm{\zeta\nabla w}+C\norm w_{L^2(V)}$，$\norm w_{L^2(V)}\le\norm{\nabla u}_{L^2(V')}$ と評価でき，$ab\le\varepsilon a^2+\frac1{4\varepsilon}b^2$ で $\norm{\zeta\nabla w}$ の項を左辺に吸収すると
+\[
+\norm{D_k^h\nabla u}_{L^2(W)}^2\le\norm{\zeta\nabla w}^2\le C\bigl(\norm f_{L^2(V')}^2+\norm u_{H^1(V')}^2\bigr)
+\]
+を得る（$C$ は $h$ によらない）．補題~\ref{lem:14-difference}(2) により $\partial_k\nabla u\in L^2(W)$ である．
+
+\emph{帰納法}：$m\ge1$ とし，$m-1$ まで正しいとする．$u\in H^{m+1}_{\mathrm{loc}}(\Omega)$ であり，$\tilde u=\partial_lu\in H^1_{\mathrm{loc}}(\Omega)$ は，まず $v\in C_c^\infty(\Omega)$ について弱形式の $v$ を $-\partial_lv$ に替えて部分積分し，稠密性により台がコンパクトな $v\in H^1(\Omega)$ へ延ばすことにより，
+\[
+L\tilde u=\partial_lf+\sum_{i,j}\partial_i\bigl((\partial_la^{ij})\partial_ju\bigr)\eqdef\tilde f\in H^{m-1}_{\mathrm{loc}}(\Omega)
+\]
+を弱い意味で満たす．$a^{ij}\in C^m(\Omega)$ なので帰納法の仮定から $\tilde u\in H^{m+1}_{\mathrm{loc}}(\Omega)$，すなわち $u\in H^{m+2}_{\mathrm{loc}}(\Omega)$ を得る．
+
+\emph{滑らかさ}：すべての $m$ で $u\in H^m_{\mathrm{loc}}(\Omega)$ ならば，$\chi\in C_c^\infty(\Omega)$ について $\chi u\in H^m(\R^n)$（Leibniz 則）がすべての $m$ で成り立ち，定理~\ref{thm:13-sobolev-embedding} により $\chi u\in C^\infty(\R^n)$ である．
 \end{proof}
 
-\begin{remark}
-低階項 $\sum b^j\partial_ju+cu$（$b^j,c\in C^{m}$）を加えても，それを右辺に移せば同じ証明が通る．特に，Dirichlet Laplacian の固有関数（系~\ref{cor:14-dirichlet-laplacian}）は $\Omega$ の内部で $C^\infty$ であり，超関数の意味で調和な $L^2_{\mathrm{loc}}$ 関数は $C^\infty$ である（演習~\ref{ex:14-weyl}，Weyl の補題）．境界までの正則性には境界の滑らかさが必要である（\cite{M16}）．
+\begin{remark}\label{rem:14-weyl-lemma}
+低階項 $\sum b^j\partial_ju+cu$（$b^j,c\in C^m(\Omega)$）を加えても，それを右辺に移せば同じ証明が通る．特に，Dirichlet Laplacian の固有関数（系~\ref{cor:14-dirichlet-laplacian}）は $\Omega$ の内部で $C^\infty$ であり，超関数の意味で調和な $L^2_{\mathrm{loc}}$ 関数は $C^\infty$ である（演習~\ref{ex:14-weyl}，Weyl の補題）．境界までの正則性には境界の滑らかさが必要である（\cite{M16}）．
 \end{remark}

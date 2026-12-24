@@ -1159,3 +1159,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（なお `ch13/s07.tex` は `ch14_pde_functional_analytic.tex` から `\input` されているため Batch 59 で第 14 章冒頭として校閲する）
 - **次セッション開始地点**: `ch14/s00.tex`・`ch13/s07.tex`・`ch14/s01.tex`・`ch14/s02.tex`・`ch14/s02b.tex`・`ch14/s03.tex`（第 14 章「Sobolev 空間と偏微分方程式の関数解析的理論」導入〜前半，計 247 行）の Agent 2 から開始
+
+### Batch 59: `ch14/s00.tex`・`ch13/s07.tex`・`ch14/s01.tex`・`ch14/s02.tex`・`ch14/s02b.tex`・`ch14/s03.tex`（第 14 章 導入・\S 14.1 Sobolev 空間・\S 14.2 弱解と Lax--Milgram の定理・\S 14.3 楕円型方程式の内部正則性・\S 14.4 古典的な最大値原理・\S 14.5 作用素半群と Hille--Yosida の定理）
+- **Open Issues (ch14)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：追加図不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch14/s00.tex`, `ch13/s07.tex`, `ch14/s01.tex`〜`s03.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch13/s07.tex` の `thm:13-rellich` 証明の `Overfull \hbox` 2.61pt および `ch14/s03.tex` の `thm:14-hille-yosida` 証明の `Overfull \hbox` 6.74pt を `align*` 2 行化で解消済み）および `STATIC_CHECK_OK`（`ch14/s00.tex`: `6 lines, begin/end=0/0, brace_diff=0, $=24 (even), labels=0, refs=15`；`ch13/s07.tex`: `56 lines, begin/end=11/11, brace_diff=0, $=202 (even), labels=7, refs=6`；`ch14/s01.tex`: `66 lines, begin/end=14/14, brace_diff=0, $=228 (even), labels=8, refs=17`；`ch14/s02.tex`: `48 lines, begin/end=8/8, brace_diff=0, $=190 (even), labels=5, refs=11`；`ch14/s02b.tex`: `32 lines, begin/end=7/7, brace_diff=0, $=134 (even), labels=5, refs=4`；`ch14/s03.tex`: `75 lines, begin/end=13/13, brace_diff=0, $=360 (even), labels=6, refs=19`；全 5,551 ラベルに対する未定義 `\ref` 0 件・`ch14` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 7 件（`def:13-sobolev`, `def:13-H10`, `def:14-H1`, `def:14-difference`, `rem:14-weyl-lemma`, `ex:14-earnshaw`, `def:14-semigroup`）・索引 13 件（`Sobolev の埋め込み定理`, `Rellich のコンパクト埋め込み定理`, `Poincaré の不等式`, `Lax--Milgram の定理`, `Dirichlet Laplacian`, `内部正則性`, `弱最大値原理`, `劣調和`, `Hille--Yosida の定理`, `吉田近似`, `Lumer--Phillips の定理`, `散逸的`, `Duhamel の公式`）・`ch14/s02b.tex` の `on` 英語混在の日本語化・`thm:14-interior-regularity` / `thm:14-hille-yosida` 証明の段落・`enumerate` 整形・`ex:14-s1-neumann` / `ex:14-s3-heat-max` の解答補完・`\st` / `\norm` 記法統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch14/s03b.tex`・`ch14/s04.tex`（第 14 章 放物型方程式・双曲型方程式，計 268 行）の Agent 2 から開始
