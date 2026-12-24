@@ -89,3 +89,20 @@
   - 演習略解（`ex:03-s8-vector-potential`, `ex:03-s8-flux`, `ex:03-s8-stokes`）: 長大な数式を `align*` で折り返し，`ex:03-s8-vector-potential` の 4 項の計算を `itemize` 化．
 - `FOR_AGENT_8:` `prop:03-gluing-div`(2)(3)・`cex:03-div-free-no-potential` の段落分割および `thm:03-green`・`ex:03-s8-vector-potential` の箇条書き導入文の接続を軽く確認されたい．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+## Agent 8（日本語推敲）
+- `STATUS: OK`
+- 句読点・文体・表記の確認結果：
+  - `ch03/s08.tex` 全文で `、`・`。` の混入ゼロ（全角 `，`・`．` に完全統一），文体は「である」調で統一済み．
+  - 既存 `\label{...}`・`\ref{...}`・`\chref{...}`・`\index{...}`・TikZ コード・数式内容・論理構造はいずれも不変（`git diff` で確認済み）．
+- 主な推敲箇所：
+  - `thm:03-green`（証明）：箇条書き導入文の読点整理，「二式」→「2 式」．
+  - `prop:03-surface-reparam`（証明）：「上でと同様に」→「上と同様に」．
+  - 基本領域定義：「三方向」→「3 方向」，「例えば」→「たとえば」．
+  - `prop:03-gluing-div`（証明 (3)）：「球壁」→「球面部分」，読点追加，「線積分が」→「線積分は」．
+  - `thm:03-stokes`（証明）：句点直後の省略的等号「から $=\int_D(\partial_xQ-\partial_yP)$．」を「Green の定理よりこれは $\int_D(\partial_xQ-\partial_yP)\,\dd x\,\dd y$ に等しい．」へ整え，直後の括弧注記に「ここで〜評価する」を補完．
+  - `cex:03-div-free-no-potential`：12 辺相殺の長文を 2 文に分割し，「の」の連続と重複表現を整理．
+  - `physics` 環境：「前二式」「後二式」→「前 2 式」「後 2 式」．
+  - `ex:03-s8-stokes`（略解）：「となり両辺は一致する．」→「となり，両辺は一致する．」．
+- `FOR_AGENT_1_DIFF_CHECK:` `thm:03-stokes` 証明中の一文（$\int_D(\partial_x Q-\partial_y P)\,\dd x\,\dd y$ の測度記号補完と表現調整）および `cex:03-div-free-no-potential` の 2 文分割について論理不変の重点確認を推奨（いずれも軽微）．
+- `NEW_ISSUE_PROPOSAL:` なし．
