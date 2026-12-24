@@ -226,3 +226,15 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（第 1 章 `ch01/s00.tex`〜`s09.tex`, `s99.tex` の全公開節が完了）
 - **次セッション開始地点**: `ch02/s00.tex`〜`ch02/s02.tex`（第 2 章 冒頭節群）の Agent 2 から開始
+
+### Batch 7: `ch02/s00.tex`〜`ch02/s02.tex`（第 2 章 導入・線形空間・基底・次元・線形写像・行列・連立一次方程式・双対空間）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
