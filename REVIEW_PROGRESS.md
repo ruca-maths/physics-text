@@ -1296,4 +1296,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch16_von_neumann_algebras_modular_theory.tex`, `ch16/s07.tex`〜`ch16/s99.tex`)**: サンドボックス内に `lualatex` 未配置のため静的構文検査を実行し `STATIC_CHECK_OK`（`s07.tex`: `114 lines, begin/end=20/20, brace_diff=0, $=540 (even), labels=8, refs=36`；`s08.tex`: `66 lines, begin/end=11/11, brace_diff=0, $=344 (even), labels=7, refs=13`；`s99.tex`: `50 lines, begin/end=11/11, brace_diff=0, $=188 (even), labels=5, refs=4`；全 5,597 ラベルに対する未定義 `\ref` 0 件・`ch16` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 5 件（`def:16-kms`, `cex:16-stationary-not-kms`, `def:16-subfactor-jones`, `rem:16-jones-physics`, `fig:16-jones-spectrum`）・索引 3 件（`KMS 条件`, `竹崎の定理`, `Jones の指数定理`）・TikZ 図 1 件（`fig:16-jones-spectrum`；既存 `fig:16-kms-strip` の記号を本文 $D_\beta, x, y$ へ統一）・`s99.tex` 目次登録および英語混在 `on` 解消・`\st`/`\dd`/`I` 統一・証明および演習略解の行間補完・`itemize`/`enumerate` 整形・日本語推敲を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 16 章 `ch16_von_neumann_algebras_modular_theory.tex`（`ch16/s00`〜`s08`, `s99` の全 10 ファイル）の校閲が完了**）
+- **次セッション開始地点**: `ch17/s00.tex`〜`ch17/s05.tex`（第 17 章「可微分多様体」導入と前半，計 243 行；全 502 行のため続く Batch 68 の `ch17/s06.tex`〜`ch17/s99.tex` 計 259 行で第 17 章完結予定）の Agent 2 から開始
