@@ -1,8 +1,7 @@
-## Agent 5 (Formatting / Structuring)
+## Agent 8 (Japanese Copyediting)
 - `STATUS: OK`
-- 整形内容:
-  - `ch02/s06.tex`: `prop:02-polarization` と `thm:02-projection` の証明内のインライン `(1)(2)`・`(3)` を `enumerate` 環境（`\item[(1), (2)]`・`\item[(3)]`）へ構造化し、主張の番号と対応づけた。
-  - `ch02/s05.tex`: 既存の `enumerate`・段落区切り（`\emph{...}`）が適切に構造化されていることを確認。
-- `FOR_AGENT_8`:
-  - `ch02/s05.tex`・`ch02/s06.tex` 全体で「特に」と「とくに」の表記揺れ（「特に」を「とくに」に統一）や文末の体言止め・常体の揺れを整えてください。数式・`\label`・`\ref`・`\index`・`tikz` は一切変更しないでください。
+- 推敲内容:
+  - `ch02/s05.tex`: `cor:02-similar` 証明の接続（「逆に」）と文末（「相似である．」）、定理参照の明示を整えた。
+  - `ch02/s06.tex`: 「特に」→「とくに」（2 箇所）へ表記統一。
+  - 両ファイルとも句読点（`，`・`．`）および「である」調の一貫性を確認済み。数式・`\label`・`\index`・`tikz` は未変更。
 - `NEW_ISSUE_PROPOSAL:` なし
