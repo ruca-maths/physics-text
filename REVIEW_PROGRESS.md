@@ -399,4 +399,9 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt；初回検出の `ch03/s05.tex` L71 の 51.75pt をディスプレイ数式化で解消），静的検証 `STATIC_CHECK_OK`（両ファイルで環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: `ch03/s06.tex` の `prop:03-improper-rn`(2) 末尾の変数変換公式を将来 `ch03/s07.tex` の `thm:03-cov-jordan` 直後へ移す場合は `ch03/s07.tex:257` の参照も同時更新（現時点では非循環を確認済み）
+- **次回開始地点**: `ch03/s07.tex`（§3.7 変数変換公式，285 行）の Agent 2 から開始（余力に応じ `ch03/s08.tex`・`ch03/s99.tex` は次バッチ以降で分割）
