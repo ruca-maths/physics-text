@@ -19,9 +19,10 @@ $\sum_{Q\in\mathcal Q(P)}|Q|=|R|$．
 \begin{definition}[上積分・下積分・Riemann 積分]\label{def:03-riemann}
 \index{かだるぶーわ@下 Darboux 和}\index{じょうだるぶーわ@上 Darboux 和}\index{Riemannかせきぶん@Riemann 可積分}%
 有界関数 $f\colon R\to\R$ と分割 $P$ について
-\[
-L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal Q(P)}M_Q|Q|\qquad(m_Q=\inf_Qf,\ M_Q=\sup_Qf)
-\]
+\begin{gather*}
+L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\qquad U(P,f)\defeq\sum_{Q\in\mathcal Q(P)}M_Q|Q|\\
+\bigl(m_Q=\inf_Qf,\ M_Q=\sup_Qf\bigr)
+\end{gather*}
 を\textbf{下 Darboux 和}・\textbf{上 Darboux 和}という．
 \[
 \underline{\int_R}f\defeq\sup_PL(P,f),\qquad\overline{\int_R}f\defeq\inf_PU(P,f)
@@ -56,9 +57,11 @@ $\mathrm{mesh}(P)<\delta$ なる分割 $P$ の小矩形 $Q\in\mathcal Q(P)$ を�
 \sum_{Q\in\mathcal Q_{\mathrm{bad}}}|Q|\le C\delta\qquad\Bigl(C\defeq 2\sum_{j=1}^n\#P_{0,j}\prod_{k\ne j}(b_k-a_k)\Bigr).
 \]
 一方，各 $Q\in\mathcal Q_{\mathrm{good}}$ は $P_0$ のある一つの小矩形 $Q_0\in\mathcal Q(P_0)$ に含まれるため $M_Q\le M_{Q_0}$ である．$P$ と $P_0$ の共通細分 $P'$ の各 $Q'\in\mathcal Q(P')$ が含まれる $P_0$ の小矩形を $Q_0(Q')$ と書くと，$U(P_0,f)=\sum_{Q\in\mathcal Q(P)}\sum_{Q'\subset Q}M_{Q_0(Q')}|Q'|$ と書けるから，
-\[
-U(P,f)-U(P_0,f)\le\sum_{Q\in\mathcal Q_{\mathrm{bad}}}\sum_{Q'\subset Q}\bigl(M_Q-M_{Q_0(Q')}\bigr)|Q'|\le 2B\sum_{Q\in\mathcal Q_{\mathrm{bad}}}|Q|\le 2BC\delta .
-\]
+\begin{align*}
+U(P,f)-U(P_0,f)
+&\le\sum_{Q\in\mathcal Q_{\mathrm{bad}}}\sum_{Q'\subset Q}\bigl(M_Q-M_{Q_0(Q')}\bigr)|Q'|\\
+&\le 2B\sum_{Q\in\mathcal Q_{\mathrm{bad}}}|Q|\le 2BC\delta .
+\end{align*}
 同様に $L(P_0,f)-L(P,f)\le 2BC\delta$ である．したがって $\delta<\frac{\varepsilon}{8BC}$ と選べば
 \[
 U(P,f)-L(P,f)\le U(P_0,f)-L(P_0,f)+4BC\delta<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .
@@ -216,9 +219,11 @@ f(x,y)\defeq\frac{x^2-y^2}{(x^2+y^2)^2}
 =\int_0^1\frac{-\dd y}{1+y^2}=-\frac\pi4.
 \end{align*}
 同様に，矩形 $R_{a,b}\defeq[a,1]\times[b,1]\subset(0,1]^2$（$a,b\in(0,1)$）上では
-\[
-\int_{R_{a,b}}f=\int_a^1\Bigl(\frac1{1+x^2}-\frac{b}{x^2+b^2}\Bigr)\dd x=\frac\pi4-\arctan a-\arctan\frac1b+\arctan\frac ab
-\]
+\begin{align*}
+\int_{R_{a,b}}f
+&=\int_a^1\Bigl(\frac1{1+x^2}-\frac{b}{x^2+b^2}\Bigr)\dd x\\
+&=\frac\pi4-\arctan a-\arctan\frac1b+\arctan\frac ab
+\end{align*}
 となるから，極限のとり方によって $\frac\pi4$（$b\to+0$ の後 $a\to+0$），$-\frac\pi4$（$a\to+0$ の後 $b\to+0$），$0$（$a=b\to+0$）と異なる値が得られる．
 
 これが命題~\ref{prop:03-improper-rn}(2) と矛盾しないのは，$f$ が $U$ 上で絶対可積分でない（$\int_U|f|=\infty$）からである．実際，各 $k\ge1$ について互いに素なコンパクト閉矩形 $Q_k\defeq\bigl[2^{-k},\tfrac32\cdot2^{-k}\bigr]\times\bigl[2^{-k-2},2^{-k-1}\bigr]\subset U$（図~\ref{fig:03-improper-fubini-fail}）上では $x^2-y^2\ge\tfrac34\cdot2^{-2k}>0$ かつ $x^2+y^2\le\bigl(\tfrac94+\tfrac14\bigr)2^{-2k}=\tfrac52\cdot2^{-2k}$ ゆえ
@@ -288,9 +293,12 @@ g(x)\defeq\underline{\int_B}f(x,y)\,\dd y,\qquad h(x)\defeq\overline{\int_B}f(x,
 \end{theorem}
 \begin{proof}
 直積分割 $P=P_A\times P_B$ の小矩形 $Q_A\times Q_B$ について，任意の $x\in Q_A$ と $y\in Q_B$ で $m_{Q_A\times Q_B}(f)\le f(x,y)$ だから，$m_{Q_A\times Q_B}(f)\le\inf_{y\in Q_B}f(x,y)$ であり，
-\[
-g(x)=\underline{\int_B}f(x,y)\,\dd y\ge L(P_B,f(x,\cdot))=\sum_{Q_B}\inf_{Q_B}f(x,\cdot)\,|Q_B|\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|.
-\]
+\begin{align*}
+g(x)=\underline{\int_B}f(x,y)\,\dd y
+&\ge L(P_B,f(x,\cdot))
+ =\sum_{Q_B}\inf_{Q_B}f(x,\cdot)\,|Q_B|\\
+&\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|.
+\end{align*}
 $x\in Q_A$ は任意ゆえ $\inf_{Q_A}g\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|$．$|Q_A|$ を掛けて $Q_A\in\mathcal Q(P_A)$ で和をとると $L(P_A,g)\ge L(P,f)$．同様に $U(P_A,h)\le U(P,f)$．$g\le h$ だから
 \begin{gather*}
 L(P,f)\le L(P_A,g)\le U(P_A,g)\le U(P_A,h)\le U(P,f),\\
@@ -311,8 +319,10 @@ $E$ を含む閉矩形 $A\times[c,d]$ 上で $f\1_E$ に Fubini の定理（定�
 \end{proof}
 
 \begin{example}
-(1) 単位円板 $D=\{x^2+y^2\le1\}$ の面積は $\int_{-1}^12\sqrt{1-x^2}\,\dd x=\pi$．
-(2) 単位球 $B^3$ の体積は $\int_D2\sqrt{1-x^2-y^2}\,\dd x\,\dd y=\int_{-1}^1\pi(1-z^2)\,\dd z=\frac43\pi$（$z$ 断面の円板の面積を積分）．
+\begin{enumerate}
+\item 単位円板 $D=\{x^2+y^2\le1\}$ の面積は $\int_{-1}^12\sqrt{1-x^2}\,\dd x=\pi$．
+\item 単位球 $B^3$ の体積は $\int_D2\sqrt{1-x^2-y^2}\,\dd x\,\dd y=\int_{-1}^1\pi(1-z^2)\,\dd z=\frac43\pi$（$z$ 断面の円板の面積を積分）．
+\end{enumerate}
 \end{example}
 
 \begin{remark}
@@ -335,24 +345,33 @@ $\int_0^1\int_y^1e^{-x^2}\,\dd x\,\dd y$ を積分の順序を交換して計算
 \end{exercise}
 \begin{solution}
 積分領域は $\{(x,y)\st 0\le y\le x\le1\}$ であり，被積分関数 $(x,y)\mapsto e^{-x^2}$ は連続であるから，系~\ref{cor:03-iterated} により順序を交換すると
-\[
-\int_0^1\Bigl(\int_y^1e^{-x^2}\,\dd x\Bigr)\dd y=\int_0^1\Bigl(\int_0^xe^{-x^2}\,\dd y\Bigr)\dd x=\int_0^1xe^{-x^2}\,\dd x=\Bigl[-\tfrac12e^{-x^2}\Bigr]_0^1=\tfrac12(1-e^{-1}).
-\]
+\begin{align*}
+\int_0^1\Bigl(\int_y^1e^{-x^2}\,\dd x\Bigr)\dd y
+&=\int_0^1\Bigl(\int_0^xe^{-x^2}\,\dd y\Bigr)\dd x
+ =\int_0^1xe^{-x^2}\,\dd x\\
+&=\Bigl[-\tfrac12e^{-x^2}\Bigr]_0^1=\tfrac12(1-e^{-1}).
+\end{align*}
 \end{solution}
 
 \begin{exercise}\label{ex:03-s6-ball-volume}
 $n\ge2$ とし，$\R^n$ の\textbf{単位球}\index{たんいきゅう@単位球} $\bar B^n\defeq\bar B(0,1)=\{x\in\R^n\st\norm x\le1\}$ の体積 $\omega_n$ について（$\omega_1=2$），Fubini の定理から $\omega_n=\omega_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}\dd t$ を導き，$\omega_n=\dfrac{\pi^{n/2}}{\Gamma(n/2+1)}$ を示せ．
 \end{exercise}
 \begin{solution}
-$\bar B^n=\{(x',t)\in\bar B^{n-1}\times\R\st -\sqrt{1-\norm{x'}^2}\le t\le\sqrt{1-\norm{x'}^2}\}$ が Jordan 可測であることは，$n=1$（$\bar B^1=[-1,1]$，$\omega_1=2$）を基底とする帰納法と命題~\ref{prop:03-jordan}(4) から従う．$t\in(-1,1)$ における断面 $\{x'\in\R^{n-1}\st (x',t)\in\bar B^n\}$ は半径 $r=\sqrt{1-t^2}>0$ の $(n-1)$ 次元閉球 $r\bar B^{n-1}$ である．一般に $r>0$ と Jordan 可測な $E\subset\R^m$ について相似変換 $rE$ は $|rE|=r^m|E|$ を満たす（後の系~\ref{cor:03-linear-jordan} の特別な場合であるが，直接次のように示せる）：矩形 $A\supset E$ の分割 $P$ を $r$ 倍した分割 $rP$ について，小矩形の体積はすべて $r^m$ 倍になるので $U(rP,\1_{rE})=r^mU(P,\1_E)$, $L(rP,\1_{rE})=r^mL(P,\1_E)$．よって $t\in(-1,1)$ の断面の $(n-1)$ 次元体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ である．また端点 $t=\pm1$（$r=0$）における断面は 1 点 $\{0\}\subset\R^{n-1}$ であり，その $(n-1)$ 次元体積は $0=\omega_{n-1}(1-(\pm1)^2)^{(n-1)/2}$ となる．したがってすべての $t\in[-1,1]$ で断面は Jordan 可測で体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ であり，$[-1,1]^{n-1}\times[-1,1]$ 上で $\1_{\bar B^n}$ に Fubini の定理（定理~\ref{thm:03-fubini}）を適用すれば（各 $t$ で切り口が可積分ゆえ $g(t)=h(t)=\omega_{n-1}(1-t^2)^{(n-1)/2}$），
+$\bar B^n=\{(x',t)\in\bar B^{n-1}\times\R\st -\sqrt{1-\norm{x'}^2}\le t\le\sqrt{1-\norm{x'}^2}\}$ が Jordan 可測であることは，$n=1$（$\bar B^1=[-1,1]$，$\omega_1=2$）を基底とする帰納法と命題~\ref{prop:03-jordan}(4) から従う．$t\in(-1,1)$ における断面 $\{x'\in\R^{n-1}\st (x',t)\in\bar B^n\}$ は半径 $r=\sqrt{1-t^2}>0$ の $(n-1)$ 次元閉球 $r\bar B^{n-1}$ である．一般に $r>0$ と Jordan 可測な $E\subset\R^m$ について相似変換 $rE$ は $|rE|=r^m|E|$ を満たす（後の系~\ref{cor:03-linear-jordan} の特別な場合であるが，直接次のように示せる）：矩形 $A\supset E$ の分割 $P$ を $r$ 倍した分割 $rP$ について，小矩形の体積はすべて $r^m$ 倍になるので $U(rP,\1_{rE})=r^mU(P,\1_E)$, $L(rP,\1_{rE})=r^mL(P,\1_E)$．よって $t\in(-1,1)$ の断面の $(n-1)$ 次元体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ である．また端点 $t=\pm1$（$r=0$）における断面は 1 点 $\{0\}\subset\R^{n-1}$ であり，その $(n-1)$ 次元体積は $0=\omega_{n-1}(1-(\pm1)^2)^{(n-1)/2}$ となる．
+
+したがってすべての $t\in[-1,1]$ で断面は Jordan 可測で体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ であり，$[-1,1]^{n-1}\times[-1,1]$ 上で $\1_{\bar B^n}$ に Fubini の定理（定理~\ref{thm:03-fubini}）を適用すれば（各 $t$ で切り口が可積分ゆえ $g(t)=h(t)=\omega_{n-1}(1-t^2)^{(n-1)/2}$），
 \[
 \omega_n=\omega_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}\,\dd t
 \]
 を得る．
 
 被積分関数は偶関数ゆえ $s=t^2$（$\dd t=\frac12s^{-1/2}\dd s$）と置換すれば，\chref{ch:01} 命題~\ref{prop:01-beta} と $\Gamma(1/2)=\sqrt\pi$ より
-\[
-\int_{-1}^1(1-t^2)^{(n-1)/2}\,\dd t=2\int_0^1(1-t^2)^{(n-1)/2}\,\dd t=\int_0^1s^{-1/2}(1-s)^{(n-1)/2}\,\dd s=B\Bigl(\frac12,\frac{n+1}2\Bigr)=\frac{\sqrt\pi\,\Gamma((n+1)/2)}{\Gamma(n/2+1)}.
-\]
+\begin{align*}
+\int_{-1}^1(1-t^2)^{(n-1)/2}\,\dd t
+&=2\int_0^1(1-t^2)^{(n-1)/2}\,\dd t
+ =\int_0^1s^{-1/2}(1-s)^{(n-1)/2}\,\dd s\\
+&=B\Bigl(\frac12,\frac{n+1}2\Bigr)
+ =\frac{\sqrt\pi\,\Gamma((n+1)/2)}{\Gamma(n/2+1)}.
+\end{align*}
 $n=1$ のときは $\frac{\pi^{1/2}}{\Gamma(3/2)}=\frac{\sqrt\pi}{\frac12\sqrt\pi}=2=\omega_1$．$n\ge2$ で $\omega_{n-1}=\frac{\pi^{(n-1)/2}}{\Gamma((n+1)/2)}$ を仮定すれば，$\omega_n=\frac{\pi^{(n-1)/2}}{\Gamma((n+1)/2)}\cdot\frac{\sqrt\pi\,\Gamma((n+1)/2)}{\Gamma(n/2+1)}=\frac{\pi^{n/2}}{\Gamma(n/2+1)}$ となり，帰納法で示された．
 \end{solution}

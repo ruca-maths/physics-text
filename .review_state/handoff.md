@@ -77,3 +77,19 @@
   - `ch03/s06.tex` `fig:03-improper-fubini-fail`（`cex:03-improper-fubini-fail` 直後）: $U=(0,1)^2$ 上の $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ の符号分布（$x>y$ で正，$x<y$ で負，$x=y$ で $0$）と互いに素な矩形列 $Q_k$（$k=1,\dots,5$，$Q_1,Q_2,Q_3$ に引き出しラベル付き）．
 - 検証結果: `/tmp/test_figs_s05_s06.tex` にて単独 `lualatex` コンパイル成功（EXIT=0，Overfull/Error なし），`pdftoppm` 変換後の PNG を `view_file` で視認確認し，ラベルの重なり・はみ出し・文字切れを解消済み（一時ファイルは `/tmp/` のみ，リポジトリ内への混入なし）．
 - `NEW_ISSUE_PROPOSAL:` なし（`active_issues.md` の Open Issues は 0 件）．
+
+### Agent 5（構造化・箇条書き整形）
+- `STATUS: OK`
+- `ch03/s05.tex`:
+  - `cor:03-leibniz-limits`: 証明の第 1〜3 項評価を `itemize` 化し，`|K(x')-K(x)|` 評価式を `align*` で折り返し．
+  - `cex:03-leibniz-improper-no-majorant`: 末尾の一様優関数非存在の議論を改段落．
+  - `thm:03-arclength`・`prop:03-reparam`・`prop:03-gradient-line`・`thm:03-poincare`・`prop:03-homotopy-line`・`ex:03-s5-frullani`: 長大な 1 行ディスプレイ数式を `align*` で折り返し．
+  - `prop:03-scalar-line`: 証明を「パラメータ変換不変性（`itemize` で $\tau'>0$/$\tau'<0$ 分割）」と「基本評価」に段落分け．
+  - `thm:03-potential`: 一意性段落を `\end{itemize}` の外（(c)$\Rightarrow$(a) の外）へ移動．
+- `ch03/s06.tex`:
+  - `def:03-riemann`: Darboux 和の定義式を `gather*` で 2 行化．
+  - `prop:03-riemann-sum`・`cex:03-improper-fubini-fail`・`thm:03-fubini`・`ex:03-s6-order`・`ex:03-s6-ball-volume`: 長大な 1 行ディスプレイ数式を `align*` で折り返し（`ex:03-s6-ball-volume` は結論前を改段落）．
+  - `cor:03-iterated` 直後の例: `(1)` `(2)` のインライン列挙を `enumerate` 化．
+- 検証: 既存 `\label{...}` はすべて保持（差分 0 件），`\begin`/`\end` の対応も正常（`s05.tex`: 58 組，`s06.tex`: 55 組）．`active_issues.md` の Open Issues は 0 件．
+- `FOR_AGENT_8:` `cor:03-leibniz-limits`・`prop:03-scalar-line` の箇条書き化前後の接続語，および `thm:03-potential` で移動した一意性段落の接続を軽く確認推奨．
+- `NEW_ISSUE_PROPOSAL:` なし．
