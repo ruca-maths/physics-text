@@ -7,7 +7,7 @@
 \S\ref{sec:03-2} の $C^1$ 級写像をさらに高階へ拡張するため，偏導関数の反復と多重指数記法を定める．
 
 \begin{definition}[$C^k$ 級・多重指数]
-\index{Ckきゅう@$C^k$ 級}\index{Cinftyきゅう@$C^\infty$ 級}%
+\index{Ckきゅう@$C^k$ 級}\index{Cinftyきゅう@$C^\infty$ 級}\index{たじゅうしすう@多重指数}%
 $f\colon U\to\R$ の偏導関数を繰り返しとった $\partial_{j_1}\partial_{j_2}\cdots\partial_{j_k}f$ を $k$ 階偏導関数という．$k$ 階までのすべての偏導関数が存在して連続なとき $f$ は \textbf{$C^k$ 級}であるといい，すべての $k$ で $C^k$ 級のとき \textbf{$C^\infty$ 級}という．全体を $C^k(U)$, $C^\infty(U)$ と書く．
 多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\N^n$ について
 \[
@@ -65,6 +65,10 @@ $|\alpha|$ に関する帰納法による．$|\alpha|=0$ は自明．$|\alpha|\l
 \index{Hesseぎょうれつ@Hesse 行列}\index{Laplacian@Laplacian}%
 $f\in C^2(U)$ について $H_f(x)\defeq(\partial_i\partial_jf(x))_{i,j}$ を \textbf{Hesse 行列}という．Schwarz の定理により $H_f(x)$ は対称行列である．$\Delta f\defeq\tr H_f=\sum_j\partial_j^2f$ を \textbf{Laplacian} という．
 \end{definition}
+
+\begin{remark}[Laplacian の符号規約]
+本書では解析学の標準に従い $\Delta\defeq\sum_{j=1}^n\partial_j^2$ と定義する（Fourier 変換の記号では $\widehat{\Delta f}(\xi)=-\norm\xi^2\hat f(\xi)$ に対応する負半定値作用素）．一部の幾何学・物理学文献では $-\sum_{j=1}^n\partial_j^2$ を Laplacian と呼ぶが，本書で正の作用素が必要なときは $-\Delta$ と明記する．
+\end{remark}
 
 \subsection{Taylor の定理}
 
@@ -145,6 +149,7 @@ f(a+h)-f(a)=\tfrac12h^{\mathsf T}H_f(\xi)h\ge\tfrac12\bigl(h^{\mathsf T}Hh-\norm
 \end{proof}
 
 \begin{proposition}[鞍点]\label{prop:03-saddle}
+\index{あんてん@鞍点}%
 $f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が負定値ならば $f$ は $a$ で狭義の極大をとる．$H_f(a)$ が正の固有値と負の固有値をともにもつ（不定値）ならば，$f$ は $a$ で極値をとらない（$a$ は\textbf{鞍点}）．
 \end{proposition}
 \begin{proof}
@@ -154,6 +159,10 @@ $f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が負定値ならば $f$ �
 \begin{example}
 $n=2$ では Sylvester の判定法（\chref{ch:02} 定理~\ref{thm:02-sylvester-criterion}）により，臨界点で $f_{xx}>0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極小，$f_{xx}<0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極大，$f_{xx}f_{yy}-f_{xy}^2<0$ ならば鞍点．$=0$ の場合は判定できない：$x^2+y^4$（極小），$x^2-y^4$（鞍点），$x^2$（非狭義の極小）はいずれも原点で Hesse 行列 $\mathrm{diag}(2,0)$．
 \end{example}
+
+\begin{physics}
+ポテンシャル $V\in C^2(U)$ をもつ力学系の平衡点は $\nabla V(a)=0$ で特徴づけられる．平衡点まわりで変位 $h=x-a$ について Taylor 展開すると $V(a+h)=V(a)+\frac12 h^{\mathsf T}H_V(a)h+o(\norm h^2)$ を得る．$H_V(a)$ が正定値であれば $a$ は狭義の極小（安定平衡点）であり，対称行列 $H_V(a)$ の直交対角化（\chref{ch:02}）により 2 次近似系は固有振動数 $\omega_j=\sqrt{\lambda_j/m}$ の独立な基準振動モードに分解される．一方，$H_V(a)$ が負の固有値をもつ（負定値または鞍点）場合は，対応する固有ベクトル方向にエネルギーが下がるため不安定平衡点となる．
+\end{physics}
 
 \subsection{凸関数}
 
@@ -190,6 +199,7 @@ $U$ を凸開集合とする．
 局所的にしか定義されない関数や評価を滑らかさを保ったまま大域的に貼り合わせるために，指定された領域の内側で $1$・外側で $0$ となる滑らかな重み（カットオフ関数）と，開被覆に従属する滑らかな 1 の分割を構成しておく．
 
 \begin{proposition}[$C^\infty$ 級カットオフ関数とコンパクト集合上の 1 の分割]\label{prop:03-smooth-pou}
+\index{かっとおふかんすう@カットオフ関数}\index{いちのぶんかつ@1 の分割}%
 \begin{enumerate}
 \item \chref{ch:01} 命題~\ref{prop:01-bump} の $\eta\in C^\infty(\R)$（$\eta(t)\defeq e^{-1/t}\ (t>0)$，$\eta(t)\defeq0\ (t\le0)$）を用い，任意の $a\in\R^n$ と $0<r_1<r_2$ に対して
 \[

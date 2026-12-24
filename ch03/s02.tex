@@ -7,12 +7,12 @@
 1 変数関数では微分係数 $f'(a)$ を差分商 $(f(a+h)-f(a))/h$ の極限として定義したが，多変数ではベクトル $h\in\R^n$ で割ることができない．そこで 1 変数の同値表現 $f(a+h)=f(a)+f'(a)h+o(|h|)$ に立ち返り，増分 $h$ に線形に作用する写像 $A\in\Hom(\R^n,\R^m)$ による一次近似として全微分を定義する．
 
 \begin{definition}[全微分]\label{def:03-differential}
-\index{びぶんかのう@（全）微分可能}\index{びぶん@微分}%
+\index{びぶんかのう@（全）微分可能}\index{びぶん@微分}\index{Frechetびぶん@Fréchet 微分}%
 $f\colon U\to\R^m$, $a\in U$ とする．線形写像 $A\in\Hom(\R^n,\R^m)$ で
 \[
 \lim_{h\to0}\frac{\norm{f(a+h)-f(a)-Ah}}{\norm h}=0
 \]
-を満たすものが存在するとき，$f$ は $a$ で\textbf{（全）微分可能}であるといい，$A$ を $f$ の $a$ における\textbf{微分}（全微分）と呼んで $Df(a)$ と書く．$U$ の各点で微分可能なとき $f$ は $U$ 上微分可能であるという．
+を満たすものが存在するとき，$f$ は $a$ で\textbf{（全）微分可能}であるといい，$A$ を $f$ の $a$ における\textbf{微分}（全微分，\textbf{Fréchet 微分}）と呼んで $Df(a)$ と書く．$U$ の各点で微分可能なとき $f$ は $U$ 上微分可能であるという．
 \end{definition}
 
 同値な言い換え：$f(a+h)=f(a)+Ah+r(h)$, $\norm{r(h)}/\norm h\to0$．すなわち $f$ は $a$ の近くで\emph{アフィン写像} $h\mapsto f(a)+Ah$ で一次の精度で近似される．
@@ -109,6 +109,7 @@ DB(a,b)(h,k)=B(h,b)+B(a,k)\qquad\bigl((h,k)\in\R^n\times\R^m\bigr)
 \end{proof}
 
 \begin{theorem}[連鎖律]\label{thm:03-chain}
+\index{れんさりつ@連鎖律}%
 $U\subset\R^n$, $V\subset\R^m$ を開集合，$g\colon U\to V$ が $a$ で，$f\colon V\to\R^p$ が $g(a)$ で微分可能ならば，$f\circ g$ は $a$ で微分可能で
 \[
 D(f\circ g)(a)=Df(g(a))\,Dg(a)\qquad\Bigl(\text{成分で }\frac{\partial(f\circ g)_i}{\partial x_j}=\sum_{k=1}^m\frac{\partial f_i}{\partial y_k}\frac{\partial g_k}{\partial x_j}\Bigr).
@@ -136,6 +137,14 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．�
 \]
 を得る．
 \end{example}
+
+\begin{physics}
+質点の軌道 $\gamma\colon I\to U\subset\R^3$（微分可能）に沿ってスカラーポテンシャル $V\in C^1(U)$ を評価すると，連鎖律（定理~\ref{thm:03-chain}）により
+\[
+\frac{\dd}{\dd t}(V\circ\gamma)(t)=\nabla V(\gamma(t))\cdot\dot\gamma(t)
+\]
+が成り立つ．Newton の運動方程式 $m\ddot\gamma=-\nabla V(\gamma)$ の下では，全エネルギー $E(t)\defeq\frac12m\norm{\dot\gamma(t)}^2+V(\gamma(t))$ の時間微分が $\dot E=m\dot\gamma\cdot\ddot\gamma+\nabla V(\gamma)\cdot\dot\gamma=0$ となり，力学エネルギー保存則（\S\ref{sec:03-5}）が直ちに導かれる．また物理学で頻繁に書かれる「全微分 $\dd f=\sum_j\frac{\partial f}{\partial x_j}\dd x_j$」は，本書では無限小量ではなく線形写像 $Df(a)\colon h\mapsto\sum_j\partial_j f(a)h_j$（あるいは後の \chref{ch:18} の微分 1 形式）として正確に定式化する．
+\end{physics}
 
 \subsection{\texorpdfstring{$C^1$}{C1} 級写像}
 
