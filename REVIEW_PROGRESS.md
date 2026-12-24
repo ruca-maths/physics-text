@@ -1141,3 +1141,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch13/s05.tex`・`ch13/s06.tex`・`ch13/s08.tex`・`ch13/s99.tex`（第 13 章 残部，計 191 行；完了で第 13 章完結．なお `ch13/s07.tex`（47 行）は `ch13_distributions_fourier_sobolev.tex` から `\input` されていない点に留意）の Agent 2 から開始
+
+### Batch 58: `ch13/s05.tex`・`ch13/s06.tex`・`ch13/s08.tex`・`ch13/s99.tex`（\S 13.5 Paley--Wiener--Schwartz の定理・\S 13.6 Schwartz の核定理・\S 13.7 基本解・物理的解釈・注意と反例・章末演習・文献）【ch13 完了】
+- **Open Issues (ch13)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:13-fundamental-sols` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch13_distributions_fourier_sobolev.tex` 全章含む)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch13/s08.tex` の `thm:13-laplace` 証明の `Overfull \hbox` 11.13pt を `align*` 2 行化で解消済み）および `STATIC_CHECK_OK`（`s05.tex`: `45 lines, begin/end=5/5, brace_diff=0, $=214 (even), labels=4, refs=11`；`s06.tex`: `31 lines, begin/end=7/7, brace_diff=0, $=126 (even), labels=4, refs=5`；`s08.tex`: `116 lines, begin/end=18/18, brace_diff=0, $=300 (even), labels=8, refs=18`；`s99.tex`: `39 lines, begin/end=5/5, brace_diff=0, $=82 (even), labels=2, refs=40`；全 5,544 ラベルに対する未定義 `\ref` 0 件・`ch13` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 2 件（`def:13-entire-multivar`, `rem:13-kernel-D'`）・索引 7 件（`Paley--Wiener の定理`, `Paley--Wiener--Schwartz の定理`, `Schwartz の核定理`, `基本解`, `熱核`, `Laplace 作用素の基本解`, `遅延基本解`, `先進基本解` 計 8 件）・`ch13/s99.tex` に `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`thm:13-pws` の $\varepsilon^{-N}$ 由来指数 $2N$ 明示・`thm:13-kernel` の多項式増大評価補完・`ex:13-s8-retarded` / `ex:13-s8-1d` / `ex:13-end-heat-semigroup` の解答補完・`\textbf{...}：` / `\emph{...}：` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（なお `ch13/s07.tex` は `ch14_pde_functional_analytic.tex` から `\input` されているため Batch 59 で第 14 章冒頭として校閲する）
+- **次セッション開始地点**: `ch14/s00.tex`・`ch13/s07.tex`・`ch14/s01.tex`・`ch14/s02.tex`・`ch14/s02b.tex`・`ch14/s03.tex`（第 14 章「Sobolev 空間と偏微分方程式の関数解析的理論」導入〜前半，計 247 行）の Agent 2 から開始
