@@ -91,9 +91,9 @@ v=\sum_{j=1}^n\ip{e_j}v\,e_j,\\
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $\sum a_je_j=0$ と $e_k$ の内積をとって $a_k=0$．
-\item $u=v-\sum\ip{e_j}ve_j$ は各 $e_k$ と直交し，Pythagoras から $\norm v^2=\norm u^2+\sum|\ip{e_j}v|^2$．
-\item (2) の $u$ は基底のすべてと直交するので $0$．
+\item $\sum_{j=1}^m a_je_j=0$ と $e_k$ の内積をとると，正規直交性より $0=\ip{e_k}{\sum_{j=1}^m a_je_j}=\sum_{j=1}^m a_j\delta_{kj}=a_k$ となる．
+\item $u\defeq v-\sum_{j=1}^m\ip{e_j}ve_j$ とおくと各 $k$ に対し $\ip{e_k}u=\ip{e_k}v-\sum_{j=1}^m\ip{e_j}v\delta_{kj}=0$ であるから，$u$ は $\sum_{j=1}^m\ip{e_j}ve_j$ と直交する．したがって Pythagoras の定理（命題~\ref{prop:02-polarization}(1)）より $\norm v^2=\norm u^2+\norm{\sum_{j=1}^m\ip{e_j}ve_j}^2=\norm u^2+\sum_{j=1}^m|\ip{e_j}v|^2\ge\sum_{j=1}^m|\ip{e_j}v|^2$ を得る．
+\item (2) の $u$ は基底のすべての元 $e_1,\dots,e_n$ と直交するため，任意の $w=\sum_{j=1}^n c_je_j\in V$ に対して $\ip wu=\sum_{j=1}^n\bar c_j\ip{e_j}u=0$ となる．とくに $w=u$ として $\norm u^2=0$ すなわち $u=0$ を得るので，$v=\sum_{j=1}^n\ip{e_j}ve_j$ が従う．内積とノルムの等式はこの展開を $\ip vw$ に代入して正規直交性を用いれば直ちに出る．
 \end{enumerate}
 \end{proof}
 
@@ -116,7 +116,9 @@ $k$ についての帰納法．$e_1,\dots,e_{k-1}$ が $\spn(v_1,\dots,v_{k-1})$
 可逆な $A\in M_n(\K)$ は，ユニタリ行列 $Q$（$Q^*Q=I$；$\K=\R$ のときは直交行列 $Q^{\mathsf T}Q=I$，詳しくは後の \S\ref{sec:02-7} 定義~\ref{def:02-operator-types}）と対角成分が正の上三角行列 $R$ の積 $A=QR$ にただ一通りに書ける．
 \end{corollary}
 \begin{proof}
-$A$ の列に Gram--Schmidt を施した $e_k$ を列とする $Q$ について，$v_k=\sum_{j\le k}r_{jk}e_j$, $r_{kk}=\norm{f_k}>0$．一意性：$Q_1R_1=Q_2R_2$ ならば $Q_2^*Q_1=R_2R_1^{-1}$ はユニタリかつ対角成分正の上三角で，そのような行列は $I$（列の正規直交性から帰納的に）．
+$A$ の列 $v_1,\dots,v_n$ は可逆性より一次独立なので Gram--Schmidt の直交化（定理~\ref{thm:02-gram-schmidt}）を施し，得られた正規直交基底 $e_1,\dots,e_n$ を列とする行列を $Q$ とおく．すると $Q^*Q=I$ かつ定義式より $v_k=\sum_{j<k}\ip{e_j}{v_k}e_j+\norm{f_k}e_k$ となるから，$r_{jk}\defeq\ip{e_j}{v_k}$（$j<k$），$r_{kk}\defeq\norm{f_k}>0$，$r_{jk}\defeq 0$（$j>k$）で定まる上三角行列 $R=(r_{jk})$ について $A=QR$ が成り立つ．
+
+一意性：$Q_1R_1=Q_2R_2$ ならば $U\defeq Q_2^*Q_1=R_2R_1^{-1}$ はユニタリ行列であり，かつ対角成分が正の上三角行列の積・逆行列として対角成分が正の上三角行列でもある．第 $1$ 列のノルムが $1$ かつ $u_{11}>0$ より $u_{11}=1$，第 $1$ 列と第 $k$ 列（$k>1$）の直交性より $u_{1k}=0$ となる．同様に列 $k=2,\dots,n$ について帰納的に $u_{kk}=1$ かつ $u_{jk}=0$（$j\ne k$）が従うので $U=I$，よって $Q_1=Q_2$ かつ $R_1=R_2$ である．
 \end{proof}
 
 \begin{corollary}[Hadamard の不等式]\label{cor:02-hadamard}
@@ -158,8 +160,8 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1)(2) $P_Uv\defeq\sum_j\ip{e_j}ve_j$ とおくと $v-P_Uv\perp e_k$ なので $v-P_Uv\in U^\perp$，$U\cap U^\perp=\{0\}$（$\ip uu=0$）．$u\in U$ について Pythagoras から $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$．$(U^\perp)^\perp\supset U$ で次元が等しい（$\dim U^\perp=n-\dim U$）．
-(3) 正規直交基底 $(e_j)$ について $u\defeq\sum_j\overline{\varphi(e_j)}e_j$ とおくと $\ip uv=\sum_j\varphi(e_j)\ip{e_j}v=\varphi(v)$（第 1 変数の共役線形性）．一意性は $\ip{u-u'}v=0$ を $v=u-u'$ で用いる．
+(1)(2) $U=\{0\}$ のときは $U^\perp=V$，$P_{\{0\}}=0$ として自明に成り立つ．$\dim U=k\ge 1$ のとき，$U$ の正規直交基底 $e_1,\dots,e_k$（定理~\ref{thm:02-gram-schmidt}）をとって $P_Uv\defeq\sum_{j=1}^k\ip{e_j}ve_j\in U$ とおくと，各 $e_i$ に対し $\ip{e_i}{v-P_Uv}=\ip{e_i}v-\ip{e_i}v=0$ なので $v-P_Uv\in U^\perp$ となり $V=U+U^\perp$ を得る．さらに $u\in U\cap U^\perp$ なら $\norm u^2=\ip uu=0$ より $u=0$ だから $V=U\oplus U^\perp$ である．この直和分解より $\dim U^\perp=\dim V-\dim U$ であり，同様に $\dim(U^\perp)^\perp=\dim V-\dim U^\perp=\dim U$ となる．定義から明らかに $U\subset(U^\perp)^\perp$ なので，次元比較により $(U^\perp)^\perp=U$ が従う．また任意の $u\in U$ について $v-P_Uv\in U^\perp$ と $P_Uv-u\in U$ は直交するから，Pythagoras の定理（命題~\ref{prop:02-polarization}(1)）より $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2\ge\norm{v-P_Uv}^2$ となり，等号は $u=P_Uv$ のときに限る．
+(3) $V$ の正規直交基底 $e_1,\dots,e_n$ について $u\defeq\sum_{j=1}^n\overline{\varphi(e_j)}e_j$ とおくと，命題~\ref{prop:02-orthonormal}(3) と内積の第 1 変数の共役線形性より，任意の $v=\sum_{j=1}^n\ip{e_j}ve_j\in V$ に対し $\ip uv=\sum_{j=1}^n\varphi(e_j)\ip{e_j}v=\varphi\bigl(\sum_{j=1}^n\ip{e_j}ve_j\bigr)=\varphi(v)$ となる．一意性は $\ip uv=\ip{u'}v$（$\forall v\in V$）から $\ip{u-u'}{v}=0$ を得て $v=u-u'$ を代入すれば $\norm{u-u'}^2=0$ すなわち $u=u'$ となることから従う．
 \end{proof}
 
 \begin{remark}
