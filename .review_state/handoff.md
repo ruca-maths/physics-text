@@ -2,7 +2,7 @@
 
 - Batch: Batch 15 (`ch03/s04.tex`, \S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法)
 - Open Issues: 0 件
-- Current Step: Agent 1 (Full) 完了
+- Current Step: Agent 7 完了
 
 ## Agent 2（構成・記述品質）申し送り
 - STATUS: OK
@@ -49,3 +49,18 @@
 - NEW_ISSUE_PROPOSAL: なし
 
 - ORCHESTRATOR_NOTE: `ch01/s10.tex` は `ch05_topological_spaces.tex` から `\input{ch01/s10}` されているため，定理~\ref{thm:03-inverse} の 2 箇所の参照は `後の \chref{ch:05}` へ復元済み．Agent 7 は $\bar B(x_0,r)$ 上の縮小写像 $\varphi_y$ の不動点存在を \S\ref{sec:03-1} の完備性（Cauchy 列の収束）で 2〜3 行自己完結に補完し（後の \chref{ch:05} 定理~\ref{thm:01-contraction} は参考参照として併記），前方参照への論理依存を解消されたい．
+
+## Agent 7（証明の行間埋め）申し送り
+- STATUS: OK
+- 担当 Issue: 該当なし（0 件）
+- 行間を埋めた証明・略解リスト:
+  - 定理~\ref{thm:03-inverse}（逆関数定理）：$n=0$・$\norm{A^{-1}}>0$・作用素ノルム劣乗法性・不動点一意性を明示。$\bar B(x_0,r)$ 上の反復列 $x^{(k+1)}=\varphi_y(x^{(k)})$ が Cauchy 列となり定理~\ref{thm:03-heine-borel}（点列コンパクト性）から極限 $x\in\bar B(x_0,r)$ をもって不動点を与えることを自己完結補完（`後の \chref{ch:05} 定理~\ref{thm:01-contraction}` は参考参照として併記）。Lipschitz 評価・微分可能性・帰納法の各段階も補足。
+  - 系~\ref{cor:03-open-map}（開写像性）：$f|_O$ への逆関数定理適用と単射時の局所逆写像一致を明記。
+  - 定理~\ref{thm:03-implicit}（陰関数定理）：$\det D\Phi=\det D_yF$ の全点表示，$V$ の開性・$a\in V$，連鎖律からの導関数公式と $W$ 上での $D_yF$ 可逆性を補足。
+  - 定理~\ref{thm:03-rank-theorem}（定階数定理）：$r=0$ での凸球適用，$(r+1)\times(r+1)$ ブロック下三角小行列式による $D_v\tilde h=0$ の根拠，(1) はめ込みの $\Psi$ の逆写像と単射性，(2) 沈め込みの全射先 $W_1$ を補足。
+  - 命題~\ref{prop:03-submanifold}（部分多様体の局所表示）：(1) 陰関数定理適用，(2) $\gamma$ の定義域と $D\phi(u_0)v_u=v_y$，(3) $(T_pM)^\perp$ の次元・一次独立性を補足。
+  - 命題~\ref{prop:03-submanifold-equiv}（同値な特徴づけ）：(b)$\Rightarrow$(c) の $\rank Df=d$，(c)$\Rightarrow$(d) の $W_0$ の開性と $\Phi(M\cap W_0)=(\R^d\times\{0\})\cap\tilde W_0$ の両包含（$\subset$, $\supset$），(d)$\Rightarrow$(a) の $\rank Dg=n-d$ を明記。
+  - 定理~\ref{thm:03-lagrange}・命題~\ref{prop:03-lagrange-2nd}・定理~\ref{thm:03-legendre-multivar}：小行列式連続性，曲線上の極値条件と連鎖律，2 階偏導関数展開と $Dx(u_0)\colon\R^{n-k}\xrightarrow\sim T_aM$，Cauchy--Schwarz による境界除外と凸性・正定値性を補完。
+  - 演習略解（`\ref{ex:03-s4-inverse-global}`, `\ref{ex:03-s4-son}`, `\ref{ex:03-s4-lagrange}`）：Jacobi 行列計算，$Dg(X)H$ と正則値定理適用，コンパクト性と場合分けを補完（`\ref{ex:03-s4-legendre}` は既に厳密）。
+- NEW_ISSUE_PROPOSAL: なし
+
