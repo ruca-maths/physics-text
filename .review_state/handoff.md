@@ -57,3 +57,15 @@
     - その他 `lem:03-volume-additive`, `prop:03-riemann-basic`, `prop:03-riemann-sum`（共通細分での $U(P,f)-U(P_0,f)$ 評価・帯状領域評価，`\#P_{0,j}` 記法統一）, `prop:03-null-examples`, `thm:03-lebesgue-criterion`, `thm:03-fubini`, `cor:03-iterated`, `ex:03-s6-cantor`, `ex:03-s6-order` の行間を補完．
 - 既存 `\label{...}` はすべて保持．命題・定義本文への変更なし．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+### Agent 6（具体例・反例作成）
+- `STATUS: OK`
+- 追加した反例（計2件，既存ラベルはすべて保持・本文改変なし）:
+  - `ch03/s05.tex` `cex:03-leibniz-improper-no-majorant`（`thm:03-leibniz-improper` 直後の例の後）: $f(x,y)=x^3e^{-x^2y}$ on $[0,1]\times[0,\infty)$．$f$ 自身は可積分な一様優関数をもち，$\int_0^\infty\partial_xf(x,y)\,\dd y$ も各点で絶対収束するが，$\partial_xf$ が可積分な一様優関数をもたない（$x=y^{-1/2}$ で $e^{-1}y^{-1}$）ため $F'(0)=1\ne0=\int_0^\infty\partial_xf(0,y)\,\dd y$ となる反例．
+  - `ch03/s06.tex` `cex:03-improper-fubini-fail`（`prop:03-improper-rn` 証明直後）: $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ on $(0,1)^2$．互いに素な矩形列 $Q_k=[2^{-k},\frac32\cdot2^{-k}]\times[2^{-k-2},2^{-k-1}]$ 上の評価（$\int_{Q_k}|f|\ge\frac3{200}$）により極座標を用いず $\int_U|f|=\infty$ を直接示し，累次積分が $\pm\frac\pi4$ と一致しないこと，および矩形 $R_{a,b}=[a,1]\times[b,1]$ の極限がとり方により $\frac\pi4,-\frac\pi4,0$ になることを示した反例．
+- 確認事項:
+  - §3.5 の螺旋 Frenet--Serret は章末演習 `ex:03-s99-helix-frenet` で言及済み，§3.6 の測度零だが Jordan 非可測な例（$[0,1]^n\cap\Q^n$）は `ex:03-non-jordan` として既出のため重複追加を見送り．
+  - `active_issues.md` の Open Issues は 0 件．
+- `FOR_AGENT_4:`
+  - `cex:03-improper-fubini-fail` の $(0,1)^2$ 上での符号分布（$x>y$ で正，$x<y$ で負）と矩形列 $Q_k$ の配置図は直感的理解に有効．
+- `NEW_ISSUE_PROPOSAL:` なし．

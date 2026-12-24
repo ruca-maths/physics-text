@@ -196,6 +196,38 @@ $f\1_E$ は命題~\ref{prop:03-jordan}(2) より，$g\1_E$ は仮定より可積
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[絶対可積分性を欠く広義積分と累次積分の順序交換]\label{cex:03-improper-fubini-fail}
+開集合 $U\defeq(0,1)^2$ 上の連続関数
+\[
+f(x,y)\defeq\frac{x^2-y^2}{(x^2+y^2)^2}
+\]
+を考える．直接微分すると
+\[
+\frac{\partial}{\partial y}\Bigl(\frac{y}{x^2+y^2}\Bigr)=f(x,y),\qquad
+\frac{\partial}{\partial x}\Bigl(\frac{-x}{x^2+y^2}\Bigr)=f(x,y)
+\]
+であるから，任意の $x\in(0,1]$ と $y\in(0,1]$ について $1$ 変数の Riemann 積分が計算でき，二つの累次積分はともに有限値に収束するが一致しない：
+\begin{align*}
+\int_0^1\Bigl(\int_0^1 f(x,y)\,\dd y\Bigr)\dd x
+&=\int_0^1\Bigl[\frac{y}{x^2+y^2}\Bigr]_{y=0}^{y=1}\dd x
+=\int_0^1\frac{\dd x}{1+x^2}=\bigl[\arctan x\bigr]_0^1=\frac\pi4,\\
+\int_0^1\Bigl(\int_0^1 f(x,y)\,\dd x\Bigr)\dd y
+&=\int_0^1\Bigl[\frac{-x}{x^2+y^2}\Bigr]_{x=0}^{x=1}\dd y
+=\int_0^1\frac{-\dd y}{1+y^2}=-\frac\pi4.
+\end{align*}
+同様に，矩形 $R_{a,b}\defeq[a,1]\times[b,1]\subset(0,1]^2$（$a,b\in(0,1)$）上では
+\[
+\int_{R_{a,b}}f=\int_a^1\Bigl(\frac1{1+x^2}-\frac{b}{x^2+b^2}\Bigr)\dd x=\frac\pi4-\arctan a-\arctan\frac1b+\arctan\frac ab
+\]
+となるから，極限のとり方によって $\frac\pi4$（$b\to+0$ の後 $a\to+0$），$-\frac\pi4$（$a\to+0$ の後 $b\to+0$），$0$（$a=b\to+0$）と異なる値が得られる．
+
+これが命題~\ref{prop:03-improper-rn}(2) と矛盾しないのは，$f$ が $U$ 上で絶対可積分でない（$\int_U|f|=\infty$）からである．実際，各 $k\ge1$ について互いに素なコンパクト閉矩形 $Q_k\defeq\bigl[2^{-k},\tfrac32\cdot2^{-k}\bigr]\times\bigl[2^{-k-2},2^{-k-1}\bigr]\subset U$ 上では $x^2-y^2\ge\tfrac34\cdot2^{-2k}>0$ かつ $x^2+y^2\le\bigl(\tfrac94+\tfrac14\bigr)2^{-2k}=\tfrac52\cdot2^{-2k}$ ゆえ
+\[
+|f(x,y)|\ge\frac{\frac34\cdot2^{-2k}}{\bigl(\frac52\cdot2^{-2k}\bigr)^2}=\frac3{25}\cdot2^{2k}.
+\]
+面積 $|Q_k|=2^{-k-1}\cdot2^{-k-2}=\tfrac18\cdot2^{-2k}$ より $\int_{Q_k}|f|\ge\tfrac3{200}$ であるから，$K_m\defeq\bigcup_{k=1}^m Q_k$（コンパクトな Jordan 可測集合）に対し $\int_U|f|\ge\int_{K_m}|f|\ge\tfrac3{200}m\xrightarrow{m\to\infty}\infty$ となる．
+\end{counterexample}
+
 \subsection{Fubini の定理}
 
 $A\times B$ 上で $f$ が Riemann 可積分であっても，特定の $x\in A$ に対する切り口 $y\mapsto f(x,y)$ が $B$ 上で可積分になるとは限らない．そのため一般の Riemann 可積分関数については，内側の積分として下積分 $g(x)$ と上積分 $h(x)$ を用いて定式化する．

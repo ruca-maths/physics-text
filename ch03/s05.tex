@@ -64,6 +64,26 @@ $f,\partial_xf$ が $[a,b]\times[c,\infty)$ 上連続で，$g\colon[c,\infty)\to
 $F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，任意の $t\in\R$ で $|e^{-x^2}\cos(tx)|,|\partial_t(e^{-x^2}\cos(tx))|\le(1+x)e^{-x^2}$（$[0,\infty)$ 上可積分）なので，任意の有界閉区間上で定理~\ref{thm:03-leibniz-improper} を適用でき，$F'(t)=-\int_0^\infty xe^{-x^2}\sin(tx)\,\dd x=-\frac t2F(t)$（部分積分）．よって $F(t)=F(0)e^{-t^2/4}$．
 \end{example}
 
+\begin{counterexample}[一様優関数条件を欠くと微分と積分が交換できない]\label{cex:03-leibniz-improper-no-majorant}
+$[0,1]\times[0,\infty)$ 上の $C^\infty$ 級関数 $f(x,y)\defeq x^3e^{-x^2y}$ を考える．
+\[
+F(x)\defeq\int_0^\infty x^3e^{-x^2y}\,\dd y=
+\begin{cases}
+x^3\bigl[-\frac1{x^2}e^{-x^2y}\bigr]_{y=0}^{y\to\infty}=x & (x\in(0,1]),\\
+0 & (x=0)
+\end{cases}
+\]
+であるから，$F(x)=x$ は $[0,1]$ 上 $C^\infty$ 級で $F'(0)=1$ である（しかも $f$ 自身は，$y\in[0,1]$ で $0\le f\le1$，$y\ge1$ では $u=x\sqrt y$ とおいて $f(x,y)=y^{-3/2}u^3e^{-u^2}\le(3/2)^{3/2}e^{-3/2}y^{-3/2}$ と可積分な一様優関数をもつ）．一方，
+\[
+\partial_xf(x,y)=(3x^2-2x^4y)e^{-x^2y}
+\]
+の広義積分もすべての $x\in[0,1]$ で絶対収束し，$x>0$ では $u=x^2y$ の置換と $\int_0^\infty ue^{-u}\,\dd u=1$ より $\int_0^\infty\partial_xf(x,y)\,\dd y=3-2=1$ だが，$x=0$ では $\partial_xf(0,y)=0$ ゆえ
+\[
+F'(0)=1\ne0=\int_0^\infty\partial_xf(0,y)\,\dd y
+\]
+となる．これが定理~\ref{thm:03-leibniz-improper} と矛盾しないのは，$\partial_xf$ が可積分な一様優関数をもたないからである：実際，任意の $y\ge1$ に対し $x=y^{-1/2}\in(0,1]$ とおくと $\partial_xf(y^{-1/2},y)=e^{-1}y^{-1}$ であるため，すべての $(x,y)\in[0,1]\times[0,\infty)$ で $|\partial_xf(x,y)|\le g(y)$ を満たす非負関数 $g$ は $y\ge1$ で $g(y)\ge e^{-1}y^{-1}$ となり，$\int_0^\infty g(y)\,\dd y=\infty$ となる．
+\end{counterexample}
+
 \subsection{曲線と弧長}
 
 次に，曲線に沿った積分（線積分）を定式化するための準備として，曲線・弧長および空間曲線の動標構を定義する．
