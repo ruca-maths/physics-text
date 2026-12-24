@@ -1,10 +1,9 @@
-## Agent 3 (Completeness)
+## Agent 1 (Full)
 - `STATUS: OK`
-- 補完内容:
-  - `ch02/s05.tex`: `\index` 追加（Jordan 標準形・Jordan 基底・Jordan 分解），`physics[臨界減衰・永年項と例外点]` 追加。
-  - `ch02/s06.tex`: `\index` 追加（Cauchy--Schwarz の不等式・三角不等式・中線定理・分極恒等式・Bessel の不等式・Parseval の等式・Gram--Schmidt の直交化・QR 分解・直交射影・Riesz の表現定理），`physics[量子状態の確率振幅・射影測定と Dirac 記法]` 追加。
-  - `\LNeedRef` 箇所: なし。
-- `FOR_AGENT_1:`
-  - `ch02/s05.tex`: 全般の有限次元仮定（`definition[一般固有空間・冪零作用素]`, `thm:02-gen-eigen`, `thm:02-jordan`, `cor:02-jordan-chevalley`），`cor:02-jordan-chevalley` 証明中の `\K[z]`（本節は $\K=\C$ なので `\C[z]` が自然），および `thm:02-jordan` の $k=0$ 規約（`dim ker (T-\lambda)^0 = 0`）を確認。
-  - `ch02/s06.tex`: `prop:02-polarization`(3) の分極恒等式の符号（第 1 変数共役線形規約と完全整合するか要検算！），`thm:02-projection`(2) の $U=\{0\}$ 境界ケース，`ex:02-householder` の $\det H_u=-1$ の有限次元仮定を確認。
-- `CROSS_CHAPTER_NOTE:` なし
+- 検証・修正結果:
+  - `ch02/s05.tex`: 節冒頭に有限次元仮定（$\dim V=n\ge 1$）を明示，`definition[一般固有空間・冪零作用素]` の冪零定義を $\exists k\ge 1\ (N^k=0)$ に明確化，`cor:02-jordan-chevalley` 証明中の `\K[z]` を `\C[z]` へ統一。`thm:02-jordan` ブロック数公式および `prop:02-real-jordan` の $C=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ 符号は完全検算済み。
+  - `ch02/s06.tex`: `prop:02-polarization`(3) の分極恒等式・Parseval 等式・Gram--Schmidt 係数が第 1 変数共役線形規約（記法 §3.1）と完全整合することを確認，`prop:02-cross-product` の縮約恒等式を検算済み。`thm:02-projection`(2) に $U=\{0\}$ 境界ケースを補足，`ex:02-householder` の $\det H_u=-1$ に有限次元仮定を明示。
+- `FOR_AGENT_7:`
+  - `ch02/s05.tex`: `lem:02-kernel-chain`, `thm:02-gen-eigen`（$T-\lambda_j$ の可逆性）, `cor:02-jordan-chevalley`（二項展開による冪零性と対角化可能かつ冪零 $\Rightarrow 0$）の行間を補完。
+  - `ch02/s06.tex`: `prop:02-orthonormal`(2)(3), `cor:02-qr`（一意性の帰納ステップ）, `thm:02-projection`(1)(2) の行間を補完。
+- `NEW_ISSUE_PROPOSAL:` なし
