@@ -2,7 +2,7 @@
 
 本節では測度を公理的に定義し，外測度と Carathéodory の拡張定理によって前測度から測度を構成する一般論を確立する．$\R^n$ のすべての部分集合 $2^{\R^n}$ に平行移動不変かつ可算加法的な体積を割り当てることはできないため（次節の Vitali の集合，命題~\ref{prop:08-vitali}），測度を定義できる集合の族（$\sigma$-代数）を公理的に定めることから出発する．
 
-\begin{definition}[$\sigma$-代数と測度]
+\begin{definition}[$\sigma$-代数と測度]\label{def:08-sigma-measure}
 \index{σだいすう@$\sigma$-代数}\index{かそくくうかん@可測空間}\index{Borelσだいすう@Borel $\sigma$-代数}\index{かさんかほうせい@可算加法性}\index{そくど@測度}\index{そくどくうかん@測度空間}\index{σゆうげん@$\sigma$-有限}\index{かくりつそくど@確率測度}\index{れいしゅうごう@零集合}\index{かんび@完備}\index{かんびか@完備化}\index{ほとんどいたるところ@ほとんどいたるところ}%
 \begin{itemize}
 \item 集合 $X$ の部分集合族 $\mathcal M$ が
@@ -24,32 +24,41 @@
 \end{itemize}
 \end{definition}
 
-\begin{example}[Dirac 測度]\label{ex:08-dirac}
-$a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)$ 上の確率測度である（ここで $2^X\defeq\mathcal P(X)$ は $X$ の冪集合を表す；\appref{app:A} 命題~\ref{prop:00-basic-sets}）．数え上げ測度 $\#(E)=|E|$ も測度である．
+\begin{example}[Dirac 測度・数え上げ測度・可算補可算 $\sigma$-代数]\label{ex:08-dirac}
+\index{Diracそくど@Dirac 測度}\index{かぞえあげそくど@数え上げ測度}%
+\begin{enumerate}
+\item $a\in X$ について $\delta_a(E)=1$（$a\in E$），$0$（$a\notin E$）は $(X,2^X)$ 上の確率測度である（\textbf{Dirac 測度}；ここで $2^X\defeq\mathcal P(X)$ は $X$ の冪集合を表す，\appref{app:A} 命題~\ref{prop:00-basic-sets}）．また，$E$ が有限集合ならその元の個数 $|E|$，無限集合なら $\infty$ と定める\textbf{数え上げ測度} $\#$ も $(X,2^X)$ 上の測度である．
+\item 非可算集合 $X$ 上で $\mathcal M\defeq\{E\subset X\st E\text{ または }X\setminus E\text{ が高々可算}\}$ は $\sigma$-代数をなし，$E$ が高々可算のとき $\mu(E)=0$，$X\setminus E$ が高々可算のとき $\mu(E)=1$ と定めると，$(X,\mathcal M,\mu)$ は確率測度空間になる．
+\end{enumerate}
 \end{example}
 
-\begin{proposition}[測度の連続性]\label{prop:08-continuity}
+\begin{proposition}[測度の連続性]\label{prop:08-continuity}\index{かさんれつかほうせい@可算劣加法性}%
+$(X,\mathcal M,\mu)$ を測度空間，$E_1,E_2,\dots\in\mathcal M$ とする．
 \begin{enumerate}
-\item $E_1\subset E_2\subset\cdots$ ならば $\mu(\bigcup E_k)=\lim\mu(E_k)$．
-\item $E_1\supset E_2\supset\cdots$, $\mu(E_1)<\infty$ ならば $\mu(\bigcap E_k)=\lim\mu(E_k)$．
-\item $\mu(\bigcup E_k)\le\sum\mu(E_k)$（可算劣加法性）．
+\item $E_1\subset E_2\subset\cdots$ ならば $\mu\bigl(\bigcup_{k=1}^\infty E_k\bigr)=\lim_{k\to\infty}\mu(E_k)$．
+\item $E_1\supset E_2\supset\cdots$ かつ $\mu(E_1)<\infty$ ならば $\mu\bigl(\bigcap_{k=1}^\infty E_k\bigr)=\lim_{k\to\infty}\mu(E_k)$．
+\item $\mu\bigl(\bigcup_{k=1}^\infty E_k\bigr)\le\sum_{k=1}^\infty\mu(E_k)$（\textbf{可算劣加法性}）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
+まず，$A\subset B$（$A,B\in\mathcal M$）のとき $B=A\sqcup(B\setminus A)$ より $\mu(B)=\mu(A)+\mu(B\setminus A)\ge\mu(A)$（単調性）が成り立つ．
 \begin{enumerate}
-\item $E_0=\emptyset$ とおくと $F_k=E_k\setminus E_{k-1}$ は互いに素で $\bigcup_{k\le n}F_k=E_n$．可算加法性から従う．
-\item $E_1\setminus E_k$ に (1) を適用する．
-\item $F_k=E_k\setminus\bigcup_{j<k}E_j\subset E_k$ に可算加法性を適用する．
+\item $E_0=\emptyset$ とおくと $F_k\defeq E_k\setminus E_{k-1}\in\mathcal M$（$k\ge1$）は互いに素で $\bigsqcup_{k=1}^\infty F_k=\bigcup_{k=1}^\infty E_k$，かつ $\bigsqcup_{k=1}^n F_k=E_n$ である．可算加法性より
+\[
+\mu\Bigl(\bigcup_{k=1}^\infty E_k\Bigr)=\sum_{k=1}^\infty\mu(F_k)=\lim_{n\to\infty}\sum_{k=1}^n\mu(F_k)=\lim_{n\to\infty}\mu(E_n).
+\]
+\item $E_1\setminus E_1\subset E_1\setminus E_2\subset\cdots$ に (1) を適用すると，$\bigcup_{k=1}^\infty(E_1\setminus E_k)=E_1\setminus\bigcap_{k=1}^\infty E_k$ より $\mu(E_1)-\mu\bigl(\bigcap_{k=1}^\infty E_k\bigr)=\lim_{k\to\infty}\bigl(\mu(E_1)-\mu(E_k)\bigr)$ を得る．$\mu(E_1)<\infty$ なので両辺から $\mu(E_1)$ を引いて結論を得る．
+\item $F_k\defeq E_k\setminus\bigcup_{j<k}E_j\subset E_k$（$F_1\defeq E_1$）は互いに素で $\bigsqcup_{k=1}^\infty F_k=\bigcup_{k=1}^\infty E_k$ を満たすので，可算加法性と単調性から $\mu\bigl(\bigcup_{k=1}^\infty E_k\bigr)=\sum_{k=1}^\infty\mu(F_k)\le\sum_{k=1}^\infty\mu(E_k)$ を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[減少列の連続性における有限性仮定]
+\begin{remark}[減少列の連続性における有限性仮定]\label{rem:08-continuity-finite}
 命題~\ref{prop:08-continuity}(2) の仮定 $\mu(E_1)<\infty$ は外せない．実際，$X=\N$ 上の数え上げ測度 $\#$（例~\ref{ex:08-dirac}）に対し $E_k\defeq\{k,k+1,\dots\}$ とおくと，$E_1\supset E_2\supset\cdots$ かつ各 $k$ で $\#(E_k)=\infty$ だが，$\bigcap_{k=1}^\infty E_k=\emptyset$ より $\#\bigl(\bigcap_{k=1}^\infty E_k\bigr)=0\neq\lim_{k\to\infty}\#(E_k)=\infty$ である．
 \end{remark}
 
 外測度 $\mu^*$ は任意の集合 $E\subset X$ に定義できる代わりに一般には可算加法性をもたない．そこで，任意の試験集合 $E$ を $A$ とその補集合 $A^c$ で切り分けたときに外測度に余分な重なり（真の不等号）が生じないような「境界の素直な集合 $A$」だけを取り出す条件が，次の Carathéodory 可測性である．
 
-\begin{definition}[外測度と可測性]
+\begin{definition}[外測度と可測性]\label{def:08-outer-measure}
 \index{がいそくど@外測度}\index{μ*かそく@$\mu^*$-可測}%
 \begin{itemize}
 \item $\mu^*\colon2^X\to[0,\infty]$ が $\mu^*(\emptyset)=0$，\textbf{単調}（$A\subset B\Rightarrow\mu^*(A)\le\mu^*(B)$），\textbf{可算劣加法的}（$\mu^*(\bigcup_{k=1}^\infty E_k)\le\sum_{k=1}^\infty\mu^*(E_k)$）であるとき\textbf{外測度}という．
@@ -64,19 +73,19 @@ $a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)
 \begin{theorem}[Carathéodory]\label{thm:08-caratheodory}$\mu^*$-可測集合の全体 $\mathcal M$ は $\sigma$-代数であり，$\mu^*|_{\mathcal M}$ は完備な測度である．
 \end{theorem}
 \begin{proof}
-\emph{補集合と有限和.} 定義は $A$ と $A^c$ について対称なので $\mathcal M$ は補集合で閉じる．$A,B\in\mathcal M$ ならば，任意の $E\subset X$ について
+\emph{空集合・補集合と有限和．} $\mu^*(\emptyset)=0$ より任意の $E\subset X$ に対し $\mu^*(E\cap\emptyset)+\mu^*(E\setminus\emptyset)=0+\mu^*(E)$ なので $\emptyset\in\mathcal M$ である．定義は $A$ と $A^c$ について対称なので $\mathcal M$ は補集合で閉じる．$A,B\in\mathcal M$ ならば，任意の $E\subset X$ について（$A$ の可測性を $E$ に，$B$ の可測性を $E\cap A^c$ に適用し）
 \begin{align*}
 \mu^*(E)
   &= \mu^*(E\cap A)+\mu^*(E\cap A^c\cap B)+\mu^*(E\cap A^c\cap B^c) \\
   &\ge \mu^*(E\cap(A\cup B))+\mu^*(E\setminus(A\cup B))
 \end{align*}
-（$E\cap(A\cup B)=(E\cap A)\cup(E\cap A^c\cap B)$ と劣加法性）なので $A\cup B\in\mathcal M$ である．よって $\mathcal M$ は有限和で閉じる．
+（$E\cap(A\cup B)=(E\cap A)\cup(E\cap A^c\cap B)$ と劣加法性）なので $A\cup B\in\mathcal M$ である．よって $\mathcal M$ は有限和（および補集合との組合せで有限共通部分・差）で閉じる．
 
-\emph{可算和と可算加法性.} 互いに素な $A_j\in\mathcal M$ について $B_n=\bigcup_{j\le n}A_j$ とおくと，$A_n$ の可測性を $E\cap B_n$ に繰り返し適用して
+\emph{可算和と可算加法性．} 互いに素な $A_j\in\mathcal M$ について $B_n=\bigcup_{j\le n}A_j$ とおくと，$A_n$ の可測性を $E\cap B_n$ に繰り返し適用して
 \[
 \mu^*(E\cap B_n)=\mu^*(E\cap A_n)+\mu^*(E\cap B_{n-1})=\cdots=\sum_{j\le n}\mu^*(E\cap A_j)
 \]
-を得る．$B=\bigcup_{j=1}^\infty A_j$ について
+を得る．$B=\bigcup_{j=1}^\infty A_j$ について $B_n\in\mathcal M$ と単調性から
 \[
 \mu^*(E)=\mu^*(E\cap B_n)+\mu^*(E\setminus B_n)\ge\sum_{j\le n}\mu^*(E\cap A_j)+\mu^*(E\setminus B).
 \]
@@ -84,45 +93,66 @@ $a\in X$ について $\delta_a(E)=1$ ($a\in E$), $0$ ($a\notin E$) は $(X,2^X)
 \[
 \mu^*(E)\ge\sum_{j=1}^\infty\mu^*(E\cap A_j)+\mu^*(E\setminus B)\ge\mu^*(E\cap B)+\mu^*(E\setminus B).
 \]
-よって $B\in\mathcal M$ であり，上の不等号はすべて等号となるから，$E=B$ として $\mu^*(B)=\sum_{j=1}^\infty\mu^*(A_j)$ を得る．一般の可算和は互いに素な可算和に書き直せるので，$\mathcal M$ は $\sigma$-代数である．
+よって $B\in\mathcal M$ であり，上の不等号はすべて等号となるから，$E=B$ として $\mu^*(B)=\sum_{j=1}^\infty\mu^*(A_j)$ を得る．一般の $A_j\in\mathcal M$ についても $C_k\defeq A_k\setminus\bigcup_{j<k}A_j\in\mathcal M$ と互いに素化すれば $\bigcup_{j=1}^\infty A_j=\bigsqcup_{k=1}^\infty C_k\in\mathcal M$ なので，$\mathcal M$ は $\sigma$-代数である．
 
-\emph{完備性.} $\mu^*(N)=0$ かつ $S\subset N$ ならば，単調性から $\mu^*(S)=0$ なので $\mu^*(E\cap S)+\mu^*(E\setminus S)\le0+\mu^*(E)$ となり，$S\in\mathcal M$ である．
+\emph{完備性．} $\mu^*(N)=0$ かつ $S\subset N$ ならば，単調性から $\mu^*(S)=0$ なので任意の $E\subset X$ に対し $\mu^*(E\cap S)+\mu^*(E\setminus S)\le0+\mu^*(E)$ となり，$S\in\mathcal M$ である．
 \end{proof}
 
-\begin{definition}[前測度]
+具体的な測度を構成する際には，区間や矩形などの扱いやすい集合族の上にあらかじめ「体積」に相当する前測度を定義し，そこから外測度を作り出して定理~\ref{thm:08-caratheodory} を適用する．
+
+\begin{definition}[前測度]\label{def:08-premeasure}
 \index{だいすう@代数（集合の）}\index{ぜんそくど@前測度}\index{しゅうごうかん@集合環}%
-$X$ の部分集合の\textbf{代数} $\mathcal A$（$\emptyset$ を含み，補集合と有限和で閉じる族）上の $\mu_0\colon\mathcal A\to[0,\infty]$ が $\mu_0(\emptyset)=0$ を満たし，互いに素な $A_j\in\mathcal A$ で $\bigcup A_j\in\mathcal A$ となるものについて $\mu_0(\bigcup A_j)=\sum\mu_0(A_j)$ を満たすとき\textbf{前測度}という．より一般に，$\emptyset$ を含み有限和と差 $A\setminus B$ で閉じる族を\textbf{集合環}といい（代数は集合環である），集合環上でも同じ条件で前測度を定める．
+$X$ の部分集合の\textbf{代数} $\mathcal A$（$\emptyset$ を含み，補集合と有限和で閉じる族）上の $\mu_0\colon\mathcal A\to[0,\infty]$ が $\mu_0(\emptyset)=0$ を満たし，互いに素な $A_j\in\mathcal A$ で $\bigcup_{j=1}^\infty A_j\in\mathcal A$ となるものについて $\mu_0\bigl(\bigcup_{j=1}^\infty A_j\bigr)=\sum_{j=1}^\infty\mu_0(A_j)$ を満たすとき\textbf{前測度}という．より一般に，$\emptyset$ を含み有限和と差 $A\setminus B$ で閉じる族を\textbf{集合環}といい（代数は集合環である），集合環上でも同じ条件で前測度を定める．なお，集合環は $A\cap B=A\setminus(A\setminus B)$ により有限共通部分でも閉じる．
 \end{definition}
 
 測度の一意性を示す際，二つの測度が一致する集合の族 $\{E\st\mu(E)=\nu(E)\}$ が差と増大列の和で閉じる（$\lambda$-系）ことは測度の性質からすぐ分かるが，共通部分で閉じることは直接には分からない．生成元が有限共通部分で閉じていれば（$\pi$-系），自動的に $\sigma$-代数全体で一致することを保証するのが次の補題である．
 
 \begin{lemma}[Dynkin の $\pi$-$\lambda$ 定理]\label{lem:08-dynkin}
+\index{πけい@$\pi$-系}\index{λけい@$\lambda$-系}\index{Dynkinのπλていり@Dynkin の $\pi$-$\lambda$ 定理}%
 集合 $X$ の部分集合族 $\mathcal P$ が有限個の共通部分で閉じるとき \textbf{$\pi$-系}といい，部分集合族 $\mathcal L$ が $X\in\mathcal L$，差 $B\setminus A$（$A,B\in\mathcal L$, $A\subset B$），および増大列の和で閉じるとき \textbf{$\lambda$-系}という．$\pi$-系 $\mathcal P$ が $\lambda$-系 $\mathcal L$ に含まれるならば，$\sigma(\mathcal P)\subset\mathcal L$ である．
-したがって，二つの測度 $\mu,\nu$ が $\pi$-系 $\mathcal P$ 上で一致し，$X=\bigcup P_k$（$P_k\in\mathcal P$ 増大, $\mu(P_k)<\infty$）ならば，$\mu=\nu$ が $\sigma(\mathcal P)$ 上で成り立つ．
+したがって，二つの測度 $\mu,\nu$ が $\pi$-系 $\mathcal P$ 上で一致し，$X=\bigcup_{k=1}^\infty P_k$（$P_k\in\mathcal P$ 増大, $\mu(P_k)<\infty$）ならば，$\mu=\nu$ が $\sigma(\mathcal P)$ 上で成り立つ．
 \end{lemma}
 \begin{proof}
-$\mathcal P$ を含む最小の $\lambda$-系を $\ell(\mathcal P)$ とする．$\ell(\mathcal P)$ が $\pi$-系であることを示せばよい（$\pi$-系である $\lambda$-系は $\sigma$-代数：$A\cup B=X\setminus((X\setminus A)\cap(X\setminus B))$ と増大列の和）．$A\in\mathcal P$ について $\{B\st A\cap B\in\ell(\mathcal P)\}$ は $\mathcal P$ を含む $\lambda$-系なので $\ell(\mathcal P)$ を含む．次に $B\in\ell(\mathcal P)$ について $\{A\st A\cap B\in\ell(\mathcal P)\}$ は（今示したことから）$\mathcal P$ を含む $\lambda$-系なので $\ell(\mathcal P)$ を含む．
+$\mathcal P$ を含む最小の $\lambda$-系を $\ell(\mathcal P)$ とする．$\pi$-系かつ $\lambda$-系である族は $\sigma$-代数である（$\emptyset=X\setminus X$，補集合 $A^c=X\setminus A$，有限和 $A\cup B=X\setminus(A^c\cap B^c)$，さらに一般の可算和 $\bigcup_{k=1}^\infty A_k=\bigcup_{n=1}^\infty\bigl(\bigcup_{k=1}^n A_k\bigr)$ は増大列の和で閉じる）から，$\ell(\mathcal P)$ が $\pi$-系であることを示せば $\sigma(\mathcal P)\subset\ell(\mathcal P)\subset\mathcal L$ を得る．
 
-\emph{後半.} まず $\mu(P_k)$ を有限として，$\{E\in\sigma(\mathcal P)\st\mu(E\cap P_k)=\nu(E\cap P_k)\}$ は $\mathcal P$ を含む $\lambda$-系（差については有限性を用いる）であるから $\sigma(\mathcal P)$ 全体である．最後に $k\to\infty$ とする（命題~\ref{prop:08-continuity}(1)）．
+任意の $A\in\mathcal P$ について $\mathcal L_A\defeq\{B\subset X\st A\cap B\in\ell(\mathcal P)\}$ を考えると，$X\in\mathcal L_A$，$B_1\subset B_2$ のとき $A\cap(B_2\setminus B_1)=(A\cap B_2)\setminus(A\cap B_1)$，増大列 $B_n\uparrow B$ のとき $A\cap B_n\uparrow A\cap B$ なので $\mathcal L_A$ は $\lambda$-系であり，$\mathcal P$ が $\pi$-系なので $\mathcal P\subset\mathcal L_A$ である．最小性より $\ell(\mathcal P)\subset\mathcal L_A$．次に任意の $B\in\ell(\mathcal P)$ について $\mathcal L^B\defeq\{A\subset X\st A\cap B\in\ell(\mathcal P)\}$ も同様に $\lambda$-系であり，今示したことから $\mathcal P\subset\mathcal L^B$ なので $\ell(\mathcal P)\subset\mathcal L^B$ を得る．よって $\ell(\mathcal P)$ は $\pi$-系である．
+
+\emph{後半．} 各 $k$ を固定して $\mathcal L_k\defeq\{E\in\sigma(\mathcal P)\st\mu(E\cap P_k)=\nu(E\cap P_k)\}$ とおく．$\mathcal P$ は $\pi$-系なので $\mathcal P\subset\mathcal L_k$ であり，$X\cap P_k=P_k\in\mathcal P$ より $X\in\mathcal L_k$，差 $B\setminus A$（$A\subset B$）については $\mu(A\cap P_k)=\nu(A\cap P_k)\le\mu(P_k)<\infty$ を用いて引き算でき，増大列の和については命題~\ref{prop:08-continuity}(1) より閉じる．ゆえに $\mathcal L_k$ は $\mathcal P$ を含む $\lambda$-系だから $\mathcal L_k=\sigma(\mathcal P)$ である．最後に任意の $E\in\sigma(\mathcal P)$ に対し $E\cap P_k\uparrow E$ として命題~\ref{prop:08-continuity}(1) を適用すれば $\mu(E)=\nu(E)$ を得る．
 \end{proof}
 
-\begin{remark}[$\pi$-系仮定の必要性]
-生成元 $\mathcal S$ が $\pi$-系でないと一意性は成り立たない．実際，$4$ 点集合 $X=\{1,2,3,4\}$ 上で $\mathcal S=\{\{1,2\},\{2,3\},\{3,4\},\{4,1\}\}$ とすると $\sigma(\mathcal S)=2^X$ だが，$\{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal S$ ゆえ $\mathcal S$ は $\pi$-系でない．このとき $\mu(\{1\})=\mu(\{3\})=\frac12$（他は $0$）と $\nu(\{2\})=\nu(\{4\})=\frac12$（他は $0$）は $\mathcal S$ 上で一致する（いずれも値 $\frac12$）が，$\sigma(\mathcal S)$ 上では一致しない．
+\begin{remark}[$\pi$-系仮定の必要性]\label{rem:08-pi-system-necessary}
+生成元 $\mathcal S$ が $\pi$-系でないと一意性は成り立たない．実際，4 点集合 $X=\{1,2,3,4\}$ 上で $\mathcal S=\{\{1,2\},\{2,3\},\{3,4\},\{4,1\}\}$ とすると $\sigma(\mathcal S)=2^X$ だが，$\{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal S$ ゆえ $\mathcal S$ は $\pi$-系でない．このとき $\mu(\{1\})=\mu(\{3\})=\frac12$（他は $0$）と $\nu(\{2\})=\nu(\{4\})=\frac12$（他は $0$）は $\mathcal S$ 上で一致する（いずれも値 $\frac12$）が，$\sigma(\mathcal S)$ 上では一致しない．
 \end{remark}
 
 \paragraph{証明の見取り図．}
-集合環 $\mathcal A$ 上の前測度 $\mu_0$ から可算被覆の下限で外測度 $\mu^*$ を構成すれば，定理~\ref{thm:08-caratheodory} により $\mu^*$-可測集合の全体 $\mathcal M$ は自動的に $\sigma$-代数と測度をなす．したがって本定理の核心は，$\mathcal A$ 上での値の一致 $\mu^*|_{\mathcal A}=\mu_0$ と可測性 $\mathcal A\subset\mathcal M$ を $\mu_0$ の可算・有限加法性から確かめて $\sigma(\mathcal A)$ への拡張を確立し，さらに $\sigma$-有限性のもとで $\mathcal A$ が $\pi$-系であることから Dynkin の $\pi$-$\lambda$ 定理（補題~\ref{lem:08-dynkin}）を用いて一意性を確定させる点にある．
+集合環 $\mathcal A$ 上の前測度 $\mu_0$ から可算被覆の下限で外測度 $\mu^*$ を構成すれば，定理~\ref{thm:08-caratheodory} により $\mu^*$-可測集合の全体 $\mathcal M$ は自動的に $\sigma$-代数と測度をなす（図~\ref{fig:08-caratheodory-flow}）．したがって本定理の核心は，$\mathcal A$ 上での値の一致 $\mu^*|_{\mathcal A}=\mu_0$ と可測性 $\mathcal A\subset\mathcal M$ を $\mu_0$ の可算・有限加法性から確かめて $\sigma(\mathcal A)$ への拡張を確立し，さらに $\sigma$-有限性のもとで $\mathcal A$ が $\pi$-系であることから Dynkin の $\pi$-$\lambda$ 定理（補題~\ref{lem:08-dynkin}）を用いて一意性を確定させる点にある．
 
-\begin{theorem}[Carathéodory の拡張定理]\label{thm:08-extension}代数（より一般に集合環）$\mathcal A$ 上の前測度 $\mu_0$ に対し，$\mu^*(E)\defeq\inf\{\sum_j\mu_0(A_j)\st E\subset\bigcup_jA_j,\ A_j\in\mathcal A\}$ は外測度であり，$\mathcal A$ の元は $\mu^*$-可測で $\mu^*|_{\mathcal A}=\mu_0$．したがって $\mu^*$ は $\sigma(\mathcal A)$ 上の測度で $\mu_0$ を拡張する（被覆が存在しない $E$ については $\mu^*(E)=\inf\emptyset=\infty$）．$\mu_0$ が $\sigma$-有限（$X=\bigcup_kX_k$, $X_k\in\mathcal A$, $\mu_0(X_k)<\infty$）ならば，拡張は $\sigma(\mathcal A)$ 上で一意である．
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=3.2em]
+(\mathcal A,\,\mu_0) \arrow[r, "\text{可算被覆の下限}"]
+  & (2^X,\,\mu^*) \arrow[r, "\text{Carathéodory}"]
+  & (\mathcal M,\,\mu^*|_{\mathcal M}) \arrow[r, hookleftarrow, "\mathcal A\subset\mathcal M"]
+  & \bigl(\sigma(\mathcal A),\,\mu^*|_{\sigma(\mathcal A)}\bigr)
+\end{tikzcd}
+\caption{Carathéodory の拡張定理（定理~\ref{thm:08-extension}）の構成手順．前測度 $\mu_0$ から外測度 $\mu^*$ を経て完備な測度空間 $(\mathcal M,\mu^*|_{\mathcal M})$ を得たのち，$\sigma(\mathcal A)$ への制限が一意な拡張を与える．}\label{fig:08-caratheodory-flow}
+\end{figure}
+
+\begin{theorem}[Carathéodory の拡張定理]\label{thm:08-extension}\index{Caratheodoryのかくちょうていり@Carathéodory の拡張定理}%
+代数（より一般に集合環）$\mathcal A$ 上の前測度 $\mu_0$ に対し，$\mu^*(E)\defeq\inf\bigl\{\sum_{j=1}^\infty\mu_0(A_j)\st E\subset\bigcup_{j=1}^\infty A_j,\ A_j\in\mathcal A\bigr\}$ は外測度であり，$\mathcal A$ の元は $\mu^*$-可測で $\mu^*|_{\mathcal A}=\mu_0$ である．したがって $\mu^*$ は $\sigma(\mathcal A)$ 上の測度で $\mu_0$ を拡張する（被覆が存在しない $E$ については $\mu^*(E)=\inf\emptyset=\infty$）．$\mu_0$ が $\sigma$-有限（$X=\bigcup_{k=1}^\infty X_k$, $X_k\in\mathcal A$, $\mu_0(X_k)<\infty$）ならば，拡張は $\sigma(\mathcal A)$ 上で一意である．
 \end{theorem}
 \begin{proof}
-\emph{外測度であること.} 単調性は明らか．劣加法性は，各 $E_k$ の被覆を $\sum<\mu^*(E_k)+\varepsilon2^{-k}$ ととって合わせる．
+\emph{外測度であること．} $\emptyset$ の被覆として $\{\emptyset\}$ をとれば $0\le\mu^*(\emptyset)\le\mu_0(\emptyset)=0$ であり，単調性も定義から明らかである．可算劣加法性については，$\sum_{k=1}^\infty\mu^*(E_k)=\infty$ なら自明であり，有限のときは任意の $\varepsilon>0$ に対し各 $E_k$ の被覆 $\{A_{k,j}\}_j\subset\mathcal A$ を $\sum_{j=1}^\infty\mu_0(A_{k,j})<\mu^*(E_k)+\varepsilon2^{-k}$ ととって合わせれば，$\bigcup_{k=1}^\infty E_k\subset\bigcup_{k,j}A_{k,j}$ より $\mu^*\bigl(\bigcup_{k=1}^\infty E_k\bigr)\le\sum_{k=1}^\infty\mu^*(E_k)+\varepsilon$ を得る．$\varepsilon\downarrow 0$ として従う．
 
-\emph{$\mu^*(A)=\mu_0(A)$（$A\in\mathcal A$）.} $\le$ は明らか．$A\subset\bigcup A_j$ ならば $B_j=A\cap A_j\setminus\bigcup_{i<j}A_i\in\mathcal A$ は互いに素で和が $A$ なので，前測度の性質から $\mu_0(A)=\sum\mu_0(B_j)\le\sum\mu_0(A_j)$．
+\emph{$\mu^*(A)=\mu_0(A)$（$A\in\mathcal A$）．} $\mu^*(A)\le\mu_0(A)$ は被覆 $\{A\}$ から明らかである．逆に $A\subset\bigcup_{j=1}^\infty A_j$（$A_j\in\mathcal A$）ならば，集合環は有限共通部分と差で閉じるので $B_j\defeq (A\cap A_j)\setminus\bigcup_{i<j}A_i\in\mathcal A$ は互いに素で $\bigsqcup_{j=1}^\infty B_j=A$ を満たす．前測度の可算加法性と単調性（$B_j\subset A_j\Rightarrow\mu_0(B_j)\le\mu_0(A_j)$）から $\mu_0(A)=\sum_{j=1}^\infty\mu_0(B_j)\le\sum_{j=1}^\infty\mu_0(A_j)$ となり，下限をとって $\mu_0(A)\le\mu^*(A)$ を得る．
 
-\emph{$A\in\mathcal A$ の可測性.} $E$ と被覆 $\{A_j\}$（$\sum\mu_0(A_j)\le\mu^*(E)+\varepsilon$）について，$\{A_j\cap A\}$, $\{A_j\setminus A\}$ はそれぞれ $E\cap A$, $E\setminus A$ の被覆で，$\mu_0$ の有限加法性から $\mu^*(E\cap A)+\mu^*(E\setminus A)\le\sum\mu_0(A_j)\le\mu^*(E)+\varepsilon$．
+\emph{$A\in\mathcal A$ の可測性．} $\mu^*(E)=\infty$ のときは自明である．$\mu^*(E)<\infty$ のとき，任意の $\varepsilon>0$ に対し被覆 $\{A_j\}\subset\mathcal A$ を $\sum_{j=1}^\infty\mu_0(A_j)\le\mu^*(E)+\varepsilon$ ととる．集合環の性質から $A_j\cap A,A_j\setminus A\in\mathcal A$ であり，それぞれ $E\cap A$, $E\setminus A$ の被覆をなすから，$\mu_0$ の有限加法性（$\mu_0(A_j)=\mu_0(A_j\cap A)+\mu_0(A_j\setminus A)$）より
+\[
+\mu^*(E\cap A)+\mu^*(E\setminus A)\le\sum_{j=1}^\infty\mu_0(A_j\cap A)+\sum_{j=1}^\infty\mu_0(A_j\setminus A)=\sum_{j=1}^\infty\mu_0(A_j)\le\mu^*(E)+\varepsilon.
+\]
+$\varepsilon\downarrow 0$ として $A\in\mathcal M$ を得る．
 
-\emph{一意性.} 補題~\ref{lem:08-dynkin} による（$\mathcal A$ は $\pi$-系で，$P_k=X_1\cup\cdots\cup X_k\in\mathcal A$ は増大列，$\mu_0(P_k)<\infty$）．
+\emph{一意性．} 集合環 $\mathcal A$ は $\pi$-系であり，$P_k\defeq X_1\cup\cdots\cup X_k\in\mathcal A$ は $\bigcup_{k=1}^\infty P_k=X$ かつ $\mu_0(P_k)\le\sum_{i=1}^k\mu_0(X_i)<\infty$ を満たす増大列なので，補題~\ref{lem:08-dynkin} により一意性が従う．
 \end{proof}
 
 \subsection*{\S\ref{sec:08-1} の演習}
@@ -131,12 +161,12 @@ $\mathcal P$ を含む最小の $\lambda$-系を $\ell(\mathcal P)$ とする．
 可算無限集合 $X$ 上で $\mu(E)=0$（$E$ 有限），$\infty$（$E$ 無限）とおくと有限加法的だが可算加法的でないことを示せ．
 \end{exercise}
 \begin{solution}
-$X=\bigsqcup_x\{x\}$ で左辺 $\infty$，右辺 $0$．
+互いに素な有限個の集合 $E_1,\dots,E_n$ の和が無限集合であることと少なくとも一つの $E_i$ が無限集合であることは同値なので，$\mu$ は有限加法的である．一方 $X=\bigsqcup_{x\in X}\{x\}$ は可算個の互いに素な有限集合の和であり，$\mu(X)=\infty\neq 0=\sum_{x\in X}\mu(\{x\})$ となるため可算加法的でない．
 \end{solution}
 
 \begin{exercise}\label{ex:08-s1-borel-gen}
-$\mathcal B(\R)$ は $\{(-\infty,a]\st a\in\Q\}$ で生成されることを示せ．
+$\mathcal B(\R)$ は $\mathcal S\defeq\{(-\infty,a]\st a\in\Q\}$ で生成されることを示せ．
 \end{exercise}
 \begin{solution}
-生成される $\sigma$-代数は $(a,b]=(-\infty,b]\setminus(-\infty,a]$ と，その可算和である開区間 $(a,b)=\bigcup(a,b-1/n]$（有理端点で近似）を含み，開集合は有理端点の開区間の可算和．
+各 $(-\infty,a]$ は閉集合なので $\mathcal S\subset\mathcal B(\R)$，よって $\sigma(\mathcal S)\subset\mathcal B(\R)$ である．逆に，任意の有理数 $a<b$ に対し $(a,b]=(-\infty,b]\setminus(-\infty,a]\in\sigma(\mathcal S)$ であり，さらに $(a,b)=\bigcup_{n\ge N}(a,b-1/n]\in\sigma(\mathcal S)$（$1/N<b-a$ ととれば $b-1/n\in\Q$）となる．$\R$ の任意の開集合は有理端点をもつ開区間の可算和として表せるので，すべての開集合が $\sigma(\mathcal S)$ に属し，$\mathcal B(\R)\subset\sigma(\mathcal S)$ を得る．
 \end{solution}

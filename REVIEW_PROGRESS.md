@@ -745,3 +745,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 7 章（`ch07_algebra_multilinear.tex` 読み込み対象全節：`ch07/s00`〜`s06`, `s99`）の校閲が完了**）
 - **次セッション開始地点**: `ch08/s00.tex`〜`ch08/s02.tex`（第 8 章 測度と積分：導入と \S 8.1〜\S 8.2，計 249 行）の Agent 2 から開始
+
+### Batch 36: `ch08/s00.tex`〜`ch08/s02.tex`（第 8 章 導入と動機付け・\S 8.1 $\sigma$-代数・測度・外測度・Carathéodory の拡張定理・\S 8.2 Lebesgue 測度と Lebesgue--Stieltjes 測度）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s00.tex`, `ch08/s01.tex`, `ch08/s02.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 `tikzcd` 図式 `fig:08-caratheodory-flow` を含む）および `STATIC_CHECK_OK`（`s00.tex`: `12 lines, begin/end=1/1, brace_diff=0, $=40 (even), labels=0, refs=13`；`s01.tex`: `172 lines, begin/end=26/26, brace_diff=0, $=720 (even), labels=14, refs=14`；`s02.tex`: `107 lines, begin/end=15/15, brace_diff=0, $=520 (even), labels=9, refs=29`；全 5,431 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:08-sigma-measure`, `rem:08-continuity-finite`, `def:08-outer-measure`, `def:08-premeasure`, `rem:08-pi-system-necessary`, `fig:08-caratheodory-flow`, `ex:08-stieltjes-examples`, `rem:08-solovay`）・索引 12 件・新設具体例（`ex:08-dirac`(2) 可算補可算 $\sigma$-代数と $0$-$1$ 確率測度）・新設 `tikzcd` 図式 `fig:08-caratheodory-flow`・`thm:08-caratheodory` の $\emptyset\in\mathcal M$ 補完および `prop:08-continuity` / `lem:08-dynkin` / `thm:08-extension` / `thm:08-lebesgue` / `prop:08-riemann-lebesgue` / `thm:08-stieltjes` / `prop:08-vitali` / 各演習解答の行間補完・`\paragraph{約束．}` および `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s03.tex`〜`ch08/s04.tex`（\S 8.3 可測関数と積分・収束定理・\S 8.4 積測度と Fubini--Tonelli の定理，計 264 行）の Agent 2 から開始
