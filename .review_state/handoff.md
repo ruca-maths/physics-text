@@ -1,10 +1,11 @@
-## Agent 2 (Structure & Quality) - ch02/s00.tex, ch02/s01.tex, ch02/s02.tex
+## Agent 2 Summary - ch02/s00-s02
+- Agent 2 (OK): `s01` 座標索引・列ベクトル表記明示、`s02` 相似索引・連立一次方程式例の列ベクトル表記統一。
+
+## Agent 3 (Completeness) - ch02/s00-s02
 - STATUS: OK
-- 実施内容:
-  - `ch02/s00.tex`: 構成・動機付け・記号と約束は明確かつ第 2 章全体と整合しているため変更なし。
-  - `ch02/s01.tex`: 座標に `\index{ざひょう@座標}` を補完し、$[v]_{\mathcal B}\defeq(a_1,\dots,a_n)^{\mathsf T}\in\K^n$ として `s00.tex` の列ベクトル規約と明示的に接続。
-  - `ch02/s02.tex`: 相似に `\index{そうじ@相似}` を補完し、連立一次方程式の解の例（L234）を列ベクトル表記 $(x,y,z)^{\mathsf T}$ に統一。
-- FOR_AGENT_3: `s01`（線形空間・直和・基底・次元）と `s02`（線形写像・表現行列・次元定理・商空間・掃き出し法・双対空間）の標準的事項（例：Frobenius の階数不等式・直和の普遍性や逆行列の性質など）に不足がないか確認してほしい。
-- FOR_AGENT_1 / AGENT_7: `ch02/s02.tex` 定理~\ref{thm:02-matrix-props}(3) の証明（L59）で $X$ の基底 $\mathcal D=(x_1,\dots,x_l)$ が未宣言のまま $x_k$ が登場し、添字も声明文とズレている点を確認・補完してほしい。
-- FOR_AGENT_5: `ch02/s02.tex` 定義「基本変形と簡約階段形」（L191-195）のインライン `(i)(ii)(iii)` と `(a)(b)(c)(d)` の箇条書き化を検討してほしい。
+- 補完内容:
+  - `ch02/s02.tex`: 後続節・命題~\ref{prop:02-dual-ext} 等で無断使用されていた逆行列と転置の基本法則（$(PQ)^{-1}=Q^{-1}P^{-1}$, $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$, $(P^{\mathsf T})^{-1}=(P^{-1})^{\mathsf T}$ 等）を命題~\ref{prop:02-matrix-ops} として定義~\ref{def:02-invertible} の直後に補完（証明付き）。
+  - `ch02/s00.tex`, `ch02/s01.tex`: 標準的事項（体・線形空間・直和・交換補題・次元公式・双対空間・掃き出し法）は過不足なく網羅されているため追加なし。
+- FOR_AGENT_1: 新設の命題~\ref{prop:02-matrix-ops} および既存全定理・証明・演習の厳密性監査を実施してほしい（特に `ch02/s02.tex` 定理~\ref{thm:02-matrix-props}(3) の証明における $X$ の基底記号・添字、`ch02/s01.tex` 交換補題や `ch02/s02.tex` 掃き出し法・双対空間の証明の細部）。
+- FOR_AGENT_5: `ch02/s02.tex` 定義「基本変形と簡約階段形」のインライン箇条書き整形を検討してほしい。
 - NEW_ISSUE_PROPOSAL: なし
