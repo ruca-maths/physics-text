@@ -1260,4 +1260,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch16/s00.tex`〜`ch16/s05.tex`)**: サンドボックス内に `lualatex` 未配置のため静的構文検査を実行し `STATIC_CHECK_OK`（`s00.tex`: `14 lines, begin/end=0/0, brace_diff=0, $=14 (even), labels=0, refs=38`；`s01.tex`: `43 lines, begin/end=10/10, brace_diff=0, $=204 (even), labels=6, refs=10`；`s02.tex`: `38 lines, begin/end=8/8, brace_diff=0, $=152 (even), labels=4, refs=7`；`s03.tex`: `101 lines, begin/end=20/20, brace_diff=0, $=522 (even), labels=12, refs=26`；`s04.tex`: `44 lines, begin/end=9/9, brace_diff=0, $=156 (even), labels=5, refs=15`；`s05.tex`: `55 lines, begin/end=11/11, brace_diff=0, $=368 (even), labels=6, refs=15`；全 5,589 ラベルに対する未定義 `\ref` 0 件・`ch16` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 12 件（定義・注意 8 件，反例 2 件，図 2 件：`def:16-vn-algebra`, `def:16-projection-equiv`, `def:16-factor-types`, `def:16-faithful-trace`, `rem:16-type-III`, `def:16-normal-state`, `def:16-crossed-product`, `rem:16-group-measure`, `cex:16-cstar-not-vn`, `cex:16-nonfactor-comparison`, `fig:16-factor-types`, `fig:16-crossed-covariance`）・索引 7 件・`physics` 環境 2 件（`s01`, `s05`）・TikZ 図 / `tikz-cd` 図式 2 件（`fig:16-factor-types`, `fig:16-crossed-covariance`）・`s00` 忠実な状態参照節修正・`s03` `z=c_eI` / `\otimes I_{\mathcal L}` 修正・`s05`「分離的」定義明示・`\st` 記法統一・証明行間補完・`enumerate`/`itemize` 整形・日本語推敲を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch16/s06.tex`（\S 16.6 富田--竹崎のモジュラー理論，194 行；続く Batch 66 の `ch16/s07.tex`〜`ch16/s99.tex` 計 191 行で第 16 章完結予定）の Agent 2 から開始
