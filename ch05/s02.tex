@@ -34,15 +34,17 @@ h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $h^{-1}(f_i^{-1}(V))=(f_i\circ h)^{-1}(V)$ で，$f_i^{-1}(V)$ は準開基（命題~\ref{prop:05-continuity}(e)）．
-\item $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ と終位相の定義．
+\item ($\Rightarrow$) 連続写像の合成は連続（命題~\ref{prop:05-continuity}）なので $f_i\circ h$ はすべて連続．($\Leftarrow$) 任意の $i\in I$ と開集合 $V\subset Y_i$ に対し $h^{-1}(f_i^{-1}(V))=(f_i\circ h)^{-1}(V)$ は $Z$ で開である．$f_i^{-1}(V)$ の全体は $X$ の始位相の準開基なので，命題~\ref{prop:05-continuity}(e) より $h$ は連続である．
+\item ($\Rightarrow$) 連続写像の合成は連続なので $h\circ g_i$ はすべて連続．($\Leftarrow$) 任意の開集合 $W\subset Z$ と $i\in I$ に対し $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ は $Y_i$ で開である．したがって終位相の定義により $h^{-1}(W)$ は $X$ で開となり，$h$ は連続である．
 \end{enumerate}
 \end{proof}
 
 \subsection{部分空間と積空間}
 
-\begin{definition}[部分空間・積空間]
-\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}\index{せききんぼう@積近傍}%
+始位相の最も代表的な二つの例が，部分集合に位相を制限する部分空間と，空間の族を束ねる積空間である．
+
+\begin{definition}[部分空間・積空間]\label{def:05-subspace-product}
+\index{ぶぶんくうかん@部分空間}\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}\index{せききんぼう@積近傍}%
 \begin{enumerate}
 \item $A\subset X$ について，包含写像 $\iota\colon A\to X$ による始位相 $\mathcal O_A=\{U\cap A\st U\in\mathcal O\}$ を\textbf{部分空間位相}（相対位相）という．
 \item 位相空間の族 $(X_i)_{i\in I}$ の直積 $\prod_iX_i$ に射影 $p_i$ による始位相を入れたものを\textbf{積空間}といい，その位相を\textbf{積位相}という．開基は
@@ -69,19 +71,21 @@ h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 命題~\ref{prop:05-universal}(1)．
+\item 命題~\ref{prop:05-universal}(1) に $f_i=p_i$ として適用すればよい．
 \item 開立方体 $\prod_{j=1}^n(x_j-r,x_j+r)=\{y\in\R^n\st\norm{y-x}_\infty<r\}$（積位相の開基の元）は Euclid 開球に含まれ，逆も成り立つ（\chref{ch:03} 定理~\ref{thm:03-norm-equiv}）．
-\item 開基の元の像は開．
+\item 任意の開集合 $U\subset\prod_j X_j$ は開基の元 $B_\lambda=\prod_j U_{\lambda,j}$ の和 $U=\bigcup_\lambda B_\lambda$ と書け，$p_i(U)=\bigcup_\lambda p_i(B_\lambda)$．各 $B_\lambda$ について，空なら $p_i(B_\lambda)=\emptyset$，非空なら $p_i(B_\lambda)=U_{\lambda,i}$ でありいずれも開なので，$p_i(U)$ は (O2) により開である．
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-箱位相（すべての $\prod U_i$ を開基とする位相）は無限積では積位相より真に強く，(1) が成り立たない：$\R^\N$ に箱位相を入れると $t\mapsto(t,t,\dots)$ は各成分が連続だが連続でない（$\prod(-1/n,1/n)$ の逆像は $\{0\}$）．
+\textbf{箱位相}\index{はこいそう@箱位相}（すべての $\prod U_i$ を開基とする位相）は無限積では積位相より真に強く，(1) が成り立たない：$\R^{\N_{\ge1}}$ に箱位相を入れると $t\mapsto(t,t,\dots)$ は各成分が連続だが連続でない（$\prod_{n\ge1}(-1/n,1/n)$ の逆像は $\{0\}$）．
 \end{remark}
 
 \subsection{商空間}
 
-\begin{definition}[商空間・直和]
+終位相の最も代表的な例が，同値関係による同一視を行う商空間と，空間の族を互いに交わらないよう並べる直和空間である．
+
+\begin{definition}[商空間・直和]\label{def:05-quotient-coproduct}
 \index{しょうくうかん@商空間}\index{しょうしゃぞう@商写像}\index{ちょくわくうかん@直和空間}%
 \begin{enumerate}
 \item 位相空間 $Y$ 上の同値関係 $\sim$ について，射影 $q\colon Y\to Y/{\sim}$ による終位相
@@ -99,6 +103,17 @@ $q\colon Y\to Y/{\sim}$ を商写像，$f\colon Y\to Z$ を連続写像で $y\si
 \begin{proof}
 $\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-universal}(2)．
 \end{proof}
+
+この普遍性は図~\ref{fig:05-quotient-universal} の可換図式で表される．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[row sep=large, column sep=large]
+Y \arrow[r, "q"] \arrow[dr, "f"'] & Y/{\sim} \arrow[d, dashed, "\exists!\,\bar f"] \\
+& Z
+\end{tikzcd}
+\caption{商空間の普遍性（命題~\ref{prop:05-quotient}）．同値関係と両立する任意の連続写像 $f\colon Y\to Z$ は，商写像 $q\colon Y\to Y/{\sim}$ を通じてただ一つの連続写像 $\bar f\colon Y/{\sim}\to Z$ に分解される．}\label{fig:05-quotient-universal}
+\end{figure}
 
 \begin{example}\label{ex:05-quotients}
 \index{とーらす@トーラス}\index{じつしゃえいくうかん@実射影空間}\index{たんいきゅうめん@単位球面}\index{へいたんいきゅう@閉単位球}%
@@ -152,8 +167,21 @@ $Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textb
 連続な全射 $q\colon Y\to X$ が開写像または閉写像ならば商写像である．
 \end{proposition}
 \begin{proof}
-$q^{-1}(U)$ が開ならば $U=q(q^{-1}(U))$ は開（開写像の場合）．閉写像の場合は補集合で同様．
+$q$ は連続なので $U\subset X$ が開ならば $q^{-1}(U)$ は開である．逆に $q^{-1}(U)$ が開であると仮定する．$q$ が開写像ならば全射性より $U=q(q^{-1}(U))$ は開である．$q$ が閉写像ならば $q^{-1}(X\setminus U)=Y\setminus q^{-1}(U)$ が閉であり，全射性より $X\setminus U=q(q^{-1}(X\setminus U))$ が閉となるため $U$ は開である．したがっていずれの場合も $q$ は商写像である．
 \end{proof}
+
+\begin{counterexample}[連続全射は商写像とは限らない]\label{cex:05-cont-surj-not-quot}
+\S\ref{sec:05-1} で見た連続全単射 $f\colon[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は商写像ではない．実際，$V\defeq f([0,\pi))\subset S^1$ に対し $f^{-1}(V)=[0,\pi)$ は $[0,2\pi)$ の部分空間位相で開であるが，$V$ は $S^1$ で開ではない（$1=e^{\ii 0}\in V$ の任意の $\varepsilon$-近傍は $t$ が $2\pi$ に近い点の像を含む）．
+\end{counterexample}
+
+\begin{physics}[周期境界条件・配向空間・ゲージ軌道空間]
+積空間と商空間は物理系の配位空間を構成する基本操作である．
+\begin{itemize}
+\item 空間 $d$ 次元の周期境界条件を課した箱の配位空間は $d$ 次元トーラス $T^d=(S^1)^d\cong\R^d/\Z^d$ として得られる．
+\item ネマティック液晶の分子配向のように頭尾を区別しない単位ベクトルは，対蹠点を同一視した実射影平面 $\R P^2=S^2/(x\sim-x)$ を配位空間とする．
+\item ゲージ理論では，ゲージ変換群で同一視した軌道空間が商空間として現れるが，軌道の閉包が別の軌道と交わるような場合には商位相が Hausdorff にならないことがあり，分離公理（\S\ref{sec:05-3}）の確認が不可欠となる．
+\end{itemize}
+\end{physics}
 
 \subsection*{\S\ref{sec:05-6} の演習}
 

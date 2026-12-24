@@ -17,11 +17,11 @@
 
 \begin{example}\label{ex:05-topologies}
 \begin{enumerate}
-\item \textbf{離散位相} $\mathcal O=\mathcal P(X)$，\textbf{密着位相} $\mathcal O=\{\emptyset,X\}$．
-\item \textbf{距離位相}：距離空間 $(X,d)$（後の \S\ref{sec:01-9} 定義~\ref{def:01-metric}）で，$U$ が開 $\defiff\forall x\in U\ \exists r>0\ B(x,r)\subset U$．$\R^n$ の通常の位相（\chref{ch:03} \S\ref{sec:03-1}）はこの例．
-\item \textbf{補有限位相}：$\mathcal O=\{\emptyset\}\cup\{U\st X\setminus U\text{ は有限}\}$．
-\item \textbf{順序位相}：全順序集合 $(X,<)$（\appref{app:A} \S\ref{sec:00-nat}）で，開区間 $(a,b)\defeq\{x\in X\st a<x<b\}$, $(a,\infty)\defeq\{x\in X\st a<x\}$, $(-\infty,b)\defeq\{x\in X\st x<b\}$（$a,b\in X$）の和集合全体に $X$ 自身を加えたもの（$|X|\ge2$ ならば $X$ はすでにこれらの和で，$|X|=1$ のときのために $X$ を加える）．
-\item \textbf{Sorgenfrey 直線}：$\R$ で半開区間 $[a,b)$ の和集合全体．
+\item \textbf{離散位相}\index{りさんいそう@離散位相} $\mathcal O=\mathcal P(X)$，\textbf{密着位相}\index{みっちゃくいそう@密着位相} $\mathcal O=\{\emptyset,X\}$．
+\item \textbf{距離位相}\index{きょりいそう@距離位相}：距離空間 $(X,d)$（後の \S\ref{sec:01-9} 定義~\ref{def:01-metric}）で，$U$ が開 $\defiff\forall x\in U\ \exists r>0\ B(x,r)\subset U$．$\R^n$ の通常の位相（\chref{ch:03} \S\ref{sec:03-1}）はこの例．
+\item \textbf{補有限位相}\index{ほゆうげんいそう@補有限位相}：$\mathcal O=\{\emptyset\}\cup\{U\st X\setminus U\text{ は有限}\}$．
+\item \textbf{順序位相}\index{じゅんじょいそう@順序位相}：全順序集合 $(X,<)$（\appref{app:A} \S\ref{sec:00-nat}）で，開区間 $(a,b)\defeq\{x\in X\st a<x<b\}$, $(a,\infty)\defeq\{x\in X\st a<x\}$, $(-\infty,b)\defeq\{x\in X\st x<b\}$（$a,b\in X$）の和集合全体に $X$ 自身を加えたもの（$|X|\ge2$ ならば $X$ はすでにこれらの和で，$|X|=1$ のときのために $X$ を加える）．
+\item \textbf{Sorgenfrey 直線}\index{Sorgenfreyちょくせん@Sorgenfrey 直線}：$\R$ で半開区間 $[a,b)$ の和集合全体．
 \end{enumerate}
 \end{example}
 
@@ -42,6 +42,7 @@ $x$ の近傍の全体を $\mathcal N_x$ と書く．$\bar A=X$ のとき $A$ �
 \end{remark}
 
 \begin{proposition}[内部と閉包]\label{prop:05-closure}
+\index{Kuratowskiのへいほうこうり@Kuratowski の閉包公理}%
 \begin{enumerate}
 \item $A^\circ$ は $A$ に含まれる最大の開集合，$\bar A$ は $A$ を含む最小の閉集合．$X\setminus\bar A=(X\setminus A)^\circ$．
 \item $A$ が開 $\Leftrightarrow A=A^\circ$，$A$ が閉 $\Leftrightarrow A=\bar A$．
@@ -50,20 +51,47 @@ $x$ の近傍の全体を $\mathcal N_x$ と書く．$\bar A=X$ のとき $A$ �
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $x\in A^\circ$ ならば $x\in U\subset A$ の開集合 $U$ の各点も $A^\circ$ に属するので $A^\circ=\bigcup\{U\in\mathcal O\st U\subset A\}$（O2 で開）．閉包は $x\notin\bar A\Leftrightarrow$ $X\setminus A$ が $x$ の近傍，から．
-\item (1) から．
-\item $\bar A\cup\bar B$ は $A\cup B$ を含む閉集合（O3 の補集合）なので $\overline{A\cup B}\subset\bar A\cup\bar B$．逆は単調性．他は (1) から．
+\item $x\in A^\circ$ ならば $x\in U\subset A$ を満たす開集合 $U$ の各点も $A^\circ$ に属するので $A^\circ=\bigcup\{U\in\mathcal O\st U\subset A\}$ となり，(O2) により開集合であり，かつ $A$ に含まれる最大の開集合である．閉包については，
+\[
+x\notin\bar A
+\iff \exists N\in\mathcal N_x\ (N\cap A=\emptyset)
+\iff \exists N\in\mathcal N_x\ (N\subset X\setminus A)
+\iff X\setminus A\in\mathcal N_x
+\iff x\in(X\setminus A)^\circ
+\]
+より $X\setminus\bar A=(X\setminus A)^\circ$ を得る．補集合をとれば $\bar A$ は閉集合であり，$(X\setminus A)^\circ$ が $X\setminus A$ に含まれる最大の開集合であることから，$\bar A$ は $A$ を含む最小の閉集合となる．
+\item (1) から直ちに従う．
+\item $\bar A\cup\bar B$ は $A\cup B$ を含む閉集合（(O3) の補集合）なので (1) より $\overline{A\cup B}\subset\bar A\cup\bar B$．逆向きの包含は $A,B\subset A\cup B$ からの単調性（(1)）による．また $\emptyset$ は閉なので $\bar\emptyset=\emptyset$，$A\subset\bar A$ は定義（あるいは (1)）から，$\bar{\bar A}=\bar A$ は $\bar A$ が閉であることから (2) により従う．
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[無限和の閉包と閉包の無限和]\label{cex:05-closure-inf-union}
+命題~\ref{prop:05-closure}(3) の $\overline{A\cup B}=\bar A\cup\bar B$ は一般には無限和へ拡張できない．$\R$ の通常の位相で $A_n\defeq\{1/n\}$（$n\in\N_{\ge1}$）とおくと各 $A_n$ は閉集合なので $\overline{A_n}=\{1/n\}$ であるが，
+\[
+\bigcup_{n\ge1}\overline{A_n}=\{1/n\st n\in\N_{\ge1}\}
+\subsetneq
+\{1/n\st n\in\N_{\ge1}\}\cup\{0\}=\overline{\bigcup_{n\ge1}A_n}
+\]
+となる（常に $\bigcup_\lambda\overline{A_\lambda}\subset\overline{\bigcup_\lambda A_\lambda}$ は成り立つが，逆向きの包含は偽）．
+\end{counterexample}
+
 \begin{proposition}[近傍系の性質]\label{prop:05-neighborhood}
-各 $x$ の近傍系 $\mathcal N_x$ は次を満たす：(N1) $X\in\mathcal N_x$，$N\in\mathcal N_x\Rightarrow x\in N$；(N2) $N\in\mathcal N_x$, $N\subset M\Rightarrow M\in\mathcal N_x$；(N3) $N,M\in\mathcal N_x\Rightarrow N\cap M\in\mathcal N_x$；(N4) $N\in\mathcal N_x\Rightarrow\exists M\in\mathcal N_x\ \forall y\in M\ N\in\mathcal N_y$．逆に，各点に (N1)--(N4) を満たす族 $\mathcal N_x$ を与えると，$\mathcal O=\{U\st\forall x\in U\ U\in\mathcal N_x\}$ はそれを近傍系とする唯一の位相である．
+各 $x\in X$ の近傍系 $\mathcal N_x$ は次を満たす．
+\begin{enumerate}[label=\textnormal{(N\arabic*)}]
+\item $X\in\mathcal N_x$ かつ $N\in\mathcal N_x\Rightarrow x\in N$．
+\item $N\in\mathcal N_x$, $N\subset M\Rightarrow M\in\mathcal N_x$．
+\item $N,M\in\mathcal N_x\Rightarrow N\cap M\in\mathcal N_x$．
+\item $N\in\mathcal N_x\Rightarrow\exists M\in\mathcal N_x\ \forall y\in M\ (N\in\mathcal N_y)$．
+\end{enumerate}
+逆に，各点に (N1)--(N4) を満たす族 $\mathcal N_x$ を与えると，$\mathcal O=\{U\st\forall x\in U\ U\in\mathcal N_x\}$ はそれを近傍系とする唯一の位相である．
 \end{proposition}
 \begin{proof}
-前半は定義から（(N4) は $M=$ 開集合 $U\subset N$）．後半：$\mathcal O$ が位相であることは (N2)(N3) から．$N\in\mathcal N_x$ について $U=\{y\st N\in\mathcal N_y\}$ は (N4) により $\mathcal O$ に属し，$x\in U\subset N$（(N1)）．よって $N$ は $\mathcal O$ に関する近傍．逆も定義から．
+前半は定義から直ちに従う（(N4) は $x\in U\subset N$ となる開集合 $U$ を $M=U$ とおけばよい）．後半：まず $\mathcal O$ が位相であることを確かめる．$\emptyset\in\mathcal O$ は空虚に真，$X\in\mathcal O$ は (N1) から従う．開集合の族 $(U_\lambda)_{\lambda\in\Lambda}\subset\mathcal O$ に対し，$x\in\bigcup_\lambda U_\lambda$ ならばある $\lambda_0$ で $x\in U_{\lambda_0}\in\mathcal N_x$ となり，(N2) より $\bigcup_\lambda U_\lambda\in\mathcal N_x$，したがって $\bigcup_\lambda U_\lambda\in\mathcal O$．また $U_1,U_2\in\mathcal O$ と $x\in U_1\cap U_2$ に対し (N3) より $U_1\cap U_2\in\mathcal N_x$ なので $U_1\cap U_2\in\mathcal O$．次に $\mathcal O$ の近傍系が $\mathcal N_x$ と一致することを示す．$N\in\mathcal N_x$ について $U\defeq\{y\in X\st N\in\mathcal N_y\}$ とおくと，$x\in U$ かつ (N1) より $U\subset N$．任意の $y\in U$ に対し $N\in\mathcal N_y$ なので，(N4) により $M\in\mathcal N_y$ で $M\subset U$ を満たすものが存在し，(N2) より $U\in\mathcal N_y$．よって $U\in\mathcal O$ となり，$N$ は $\mathcal O$ に関する $x$ の近傍である．逆に $N$ が $\mathcal O$ に関する $x$ の近傍ならば，ある $U\in\mathcal O$ で $x\in U\subset N$ となるから $U\in\mathcal N_x$，(N2) により $N\in\mathcal N_x$．最後に位相の一意性は，位相 $\mathcal O$ がその近傍系 $\mathcal N_x$ から $U\in\mathcal O\iff\forall x\in U\ (U\in\mathcal N_x)$ と復元されること（命題~\ref{prop:05-closure}(2)）から従う．
 \end{proof}
 
 \subsection{開基と可算公理}
+
+位相のすべての開集合を直接書き下すことは一般に煩雑である．より小さな部分集合族から開集合全体を生成し，位相の「大きさ」を可算性で測る道具として開基・準開基と可算公理を導入する．
 
 \begin{definition}[開基・準開基・近傍基]\label{def:05-base}
 \index{かいき@開基}\index{じゅんかいき@準開基}\index{きんぼうき@近傍基}\index{だいいちかさん@第一可算}\index{だいにかさん@第二可算}%
@@ -71,7 +99,7 @@ $\mathcal B\subset\mathcal O$ が\textbf{開基}であるとは
 \[
 \forall U\in\mathcal O\ \ \forall x\in U\ \ \exists B\in\mathcal B\quad x\in B\subset U
 \]
-が成り立つこと（すべての開集合が $\mathcal B$ の元の和であること）をいう．$\mathcal S\subset\mathcal O$ が\textbf{準開基}であるとは，$\mathcal S$ の元の有限個の共通部分の全体が開基になることをいう．$\mathcal B_x\subset\mathcal N_x$ が $x$ の\textbf{近傍基}であるとは，任意の $N\in\mathcal N_x$ が $\mathcal B_x$ のある元を含むことをいう．各点が可算な近傍基をもつとき\textbf{第一可算}，可算な開基をもつとき\textbf{第二可算}という．
+が成り立つこと（すべての開集合が $\mathcal B$ の元の和であること）をいう．$\mathcal S\subset\mathcal O$ が\textbf{準開基}であるとは，$\mathcal S$ の元の有限個の共通部分（空な共通部分は $X$ と規約する）の全体が開基になることをいう．$\mathcal B_x\subset\mathcal N_x$ が $x$ の\textbf{近傍基}であるとは，任意の $N\in\mathcal N_x$ が $\mathcal B_x$ のある元を含むことをいう．各点が可算な近傍基をもつとき\textbf{第一可算}，可算な開基をもつとき\textbf{第二可算}という．
 \end{definition}
 
 \begin{proposition}[開基の判定と生成される位相]\label{prop:05-base}
@@ -82,16 +110,18 @@ $\mathcal B\subset\mathcal O$ が\textbf{開基}であるとは
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 必要性は $B_1\cap B_2$ が開であることから．十分性：$\mathcal B$ の元の和の全体が (O1)(O2) を満たすことは明らか，(O3) は条件から．
-\item $\mathcal S$ の有限個の共通部分（空な共通部分は $X$）の全体 $\mathcal B$ は (1) の条件を満たす．その生成する位相は $\mathcal S$ を含み，$\mathcal S$ を含む任意の位相は $\mathcal B$ の元の和を含む．
+\item 必要性は $B_1\cap B_2$ が開集合であり定義~\ref{def:05-base} から直ちに従う．十分性：$\mathcal B$ の元の和の全体 $\mathcal O$ を考える．$\emptyset$ は空な和，$\bigcup\mathcal B=X$ より (O1) を満たし，和集合の和集合は再び $\mathcal B$ の元の和なので (O2) を満たす．(O3) については，$U=\bigcup_\alpha B_\alpha$, $V=\bigcup_\beta B'_\beta\in\mathcal O$ と $x\in U\cap V$ をとると，$x\in B_\alpha$ かつ $x\in B'_\beta$ となる $\alpha,\beta$ が存在し，仮定から $x\in B_3\subset B_\alpha\cap B'_\beta\subset U\cap V$ を満たす $B_3\in\mathcal B$ が得られるため，$U\cap V$ は $\mathcal B$ の元の和として表せる．
+\item $\mathcal S$ の有限個の共通部分（空な共通部分は $X$）の全体 $\mathcal B$ は，$\bigcup\mathcal B=X$（$X\in\mathcal B$）かつ有限共通部分同士の共通部分も有限共通部分であることから (1) の条件を満たす．したがって $\mathcal B$ を開基とする位相 $\mathcal O(\mathcal S)$ が存在して $\mathcal S\subset\mathcal B\subset\mathcal O(\mathcal S)$ となる．一方，$\mathcal S$ を含む任意の位相は (O1)(O3) により $\mathcal B$ を含み，(O2) により $\mathcal O(\mathcal S)$ を含むので，$\mathcal O(\mathcal S)$ が最小である．
 \end{enumerate}
 \end{proof}
 
 \begin{example}
-距離空間は第一可算（$B(x,1/n)$）．$\R^n$ は第二可算（有理中心・有理半径の球）．可分な距離空間は第二可算（可算稠密集合 $D$ について $\{B(q,1/n)\st q\in D\}$）．Sorgenfrey 直線は第一可算かつ可分だが第二可算でない（$x\mapsto$「$x=\min B$ となる開基の元 $B\subset[x,x+1)$」が単射）．また $\R$ の開区間全体 $\{(a,b)\}$ は開基であるが，半直線の族 $\mathcal S=\{(a,\infty),(-\infty,b)\st a,b\in\R\}$ はそのままでは有界な開区間を含まないため開基ではない．しかし有限共通部分 $(a,\infty)\cap(-\infty,b)=(a,b)$ が開基を作るので，$\mathcal S$ は準開基である．
+距離空間は第一可算（$\{B(x,1/n)\st n\in\N_{\ge1}\}$）．$\R^n$ は第二可算（有理中心・有理半径の球）．可分な距離空間は第二可算（可算稠密集合 $D$ について $\{B(q,1/n)\st q\in D,\ n\in\N_{\ge1}\}$）．Sorgenfrey 直線は第一可算かつ可分だが第二可算でない（開基 $\mathcal B$ に対し，各 $x\in\R$ で $x\in B_x\subset[x,x+1)$ を満たす $B_x\in\mathcal B$ を選ぶと $\min B_x=x$ より $x\mapsto B_x$ は単射）．また $\R$ の開区間全体 $\{(a,b)\}$ は開基であるが，半直線の族 $\mathcal S=\{(a,\infty),(-\infty,b)\st a,b\in\R\}$ はそのままでは有界な開区間を含まないため開基ではない．しかし有限共通部分 $(a,\infty)\cap(-\infty,b)=(a,b)$ が開基を作るので，$\mathcal S$ は準開基である．
 \end{example}
 
 \subsection{連続写像}
+
+位相空間の間の構造を保つ写像が連続写像であり，構造の同一視を与えるのが同相写像である．
 
 \begin{definition}[連続写像・同相]\label{def:05-continuous}
 \index{れんぞく@連続}\index{どうそうしゃぞう@同相写像}\index{どうそう@同相}\index{かいしゃぞう@開写像}\index{へいしゃぞう@閉写像}\index{いそうてきせいしつ@位相的性質}\index{いそうふへんりょう@位相不変量}%
@@ -115,13 +145,14 @@ $f\colon X\to Y$ について次は同値である．
 \end{proposition}
 \begin{proof}
 \begin{itemize}
-\item[(a)$\Rightarrow$(b)] $x\in f^{-1}(V)$ ならば $V\in\mathcal N_{f(x)}$ なので $f^{-1}(V)\in\mathcal N_x$；$f^{-1}(V)$ はその各点の近傍で開．
-\item[(b)$\Leftrightarrow$(c)] $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$．
-\item[(c)$\Rightarrow$(d)] $f^{-1}(\overline{f(A)})$ は $A$ を含む閉集合．
-\item[(d)$\Rightarrow$(c)] $A=f^{-1}(F)$ について $f(\bar A)\subset\bar F=F$ なので $\bar A\subset A$．
-\item[(b)$\Leftrightarrow$(e)] $f^{-1}$ は和と共通部分を保つ．
-\item[(b)$\Rightarrow$(a)] $N\in\mathcal N_{f(x)}$ は開集合 $V\ni f(x)$ を含み，$x\in f^{-1}(V)\subset f^{-1}(N)$．
+\item[(a)$\Rightarrow$(b)] $x\in f^{-1}(V)$ ならば $V\in\mathcal N_{f(x)}$ なので $f^{-1}(V)\in\mathcal N_x$；よって $f^{-1}(V)$ はその各点の近傍であり開集合である．
+\item[(b)$\Leftrightarrow$(c)] $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$ より従う．
+\item[(c)$\Rightarrow$(d)] $\overline{f(A)}$ は閉なので $f^{-1}(\overline{f(A)})$ は $A$ を含む閉集合であり，命題~\ref{prop:05-closure}(1) から $\bar A\subset f^{-1}(\overline{f(A)})$，すなわち $f(\bar A)\subset\overline{f(A)}$．
+\item[(d)$\Rightarrow$(c)] 閉集合 $F\subset Y$ に対し $A=f^{-1}(F)$ とおくと $f(\bar A)\subset\overline{f(A)}\subset\bar F=F$ なので $\bar A\subset f^{-1}(F)=A$，よって $A$ は閉である．
+\item[(b)$\Leftrightarrow$(e)] (b)$\Rightarrow$(e) は自明．逆向きは，$f^{-1}$ が和と共通部分を保つことと $f^{-1}(Y)=X$ を用いる．準開基 $\mathcal S$ の元の有限共通部分 $B=\bigcap_{k=1}^m S_k$ に対し $f^{-1}(B)=\bigcap_{k=1}^m f^{-1}(S_k)$ は (O3)（$m=0$ のときは (O1)）により開であり，任意の開集合 $V=\bigcup_\lambda B_\lambda$ に対し $f^{-1}(V)=\bigcup_\lambda f^{-1}(B_\lambda)$ は (O2) により開となる．
+\item[(b)$\Rightarrow$(a)] 任意の $N\in\mathcal N_{f(x)}$ は開集合 $V\ni f(x)$ を含み，$x\in f^{-1}(V)\subset f^{-1}(N)$ かつ $f^{-1}(V)$ は開なので $f^{-1}(N)\in\mathcal N_x$．
 \end{itemize}
+最後に連続写像 $f\colon X\to Y$, $g\colon Y\to Z$ に対し，任意の開集合 $W\subset Z$ について $(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$ が開なので，(b) より $g\circ f$ は連続である．
 \end{proof}
 
 \begin{remark}[連続写像と開写像の違い]
@@ -129,8 +160,17 @@ $f\colon X\to Y$ について次は同値である．
 \end{remark}
 
 \begin{example}
-(1) 距離空間の間では，連続性は $\varepsilon$-$\delta$ による定義と一致する．(2) 離散空間からの写像，密着空間への写像はすべて連続．(3) 恒等写像 $(X,\mathcal O_1)\to(X,\mathcal O_2)$ が連続 $\Leftrightarrow$ $\mathcal O_2\subset\mathcal O_1$（$\mathcal O_1$ は $\mathcal O_2$ より\textbf{強い}，細かい）．(4) $S^1\defeq\{z\in\C\st|z|=1\}$ とし，$S^1$ と $[0,2\pi)$ にそれぞれ $\C,\R$ の距離の制限による距離位相を入れると（後の \S\ref{sec:05-6} の部分空間位相と一致する），$[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は連続な全単射だが同相でない（$[0,\pi)$ の像は $S^1$ で開でない：点 $1=e^{\ii 0}$ の任意の $\varepsilon$-球は $t$ が $2\pi$ に近い点の像を含む）．
+\begin{enumerate}
+\item 距離空間の間では，連続性は $\varepsilon$-$\delta$ による定義と一致する．
+\item 離散空間からの写像，および密着空間への写像はすべて連続である．
+\item 恒等写像 $(X,\mathcal O_1)\to(X,\mathcal O_2)$ が連続 $\Leftrightarrow$ $\mathcal O_2\subset\mathcal O_1$（$\mathcal O_1$ は $\mathcal O_2$ より\textbf{強い}\index{いそうのつよさ@位相の強弱}，細かい；逆に $\mathcal O_2$ は $\mathcal O_1$ より\textbf{弱い}，粗い）．
+\item $S^1\defeq\{z\in\C\st|z|=1\}$ とし，$S^1$ と $[0,2\pi)$ にそれぞれ $\C,\R$ の距離の制限による距離位相を入れると（後の \S\ref{sec:05-6} の部分空間位相と一致する），$[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は連続な全単射だが同相でない（$[0,\pi)$ の像は $S^1$ で開でない：点 $1=e^{\ii 0}$ の任意の $\varepsilon$-球は $t$ が $2\pi$ に近い点の像を含む）．
+\end{enumerate}
 \end{example}
+
+\begin{physics}[非距離化可能な位相の物理的出現]
+物理学で現れる空間は必ずしも距離空間や第一可算空間ではない．たとえば無限自由度系の観測量全体のなす作用素環（\chref{ch:15}）では，ノルム収束（強い位相）よりも期待値の収束（弱い位相）が物理的測定に対応し，状態空間に備わる弱 $*$ 位相は一般には第一可算にならない．また極限の概念を点列だけで測ろうとすると，近傍系の非可算性のために閉包や連続性を捉え損ねることがある（\S\ref{sec:05-2} でネットとフィルターを導入する理由）．
+\end{physics}
 
 \subsection*{\S\ref{sec:05-1} の演習}
 
