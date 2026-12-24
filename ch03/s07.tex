@@ -113,6 +113,27 @@ DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'
 が成り立つ．$|\det D_{y'}h(y',y_n)|=|\det DH(y',y_n)|$ であり，$\operatorname{supp}f$ と $H^{-1}(\operatorname{supp}f)$ を含む十分大きい閉矩形上で $y_n$ について積分し Fubini の定理を用いれば $\mathrm{CV}(H)$ を得る．以上で帰納法が完成する．
 \end{proof}
 
+\begin{counterexample}[単射性・絶対値の仮定の必然性]\label{cex:03-cov-hypotheses}
+定理~\ref{thm:03-cov} において，$\Phi$ の単射性（微分同相性）や $|\det D\Phi(x)|$ の絶対値を落とすと等式は成り立たない．
+\begin{enumerate}
+\item \emph{単射性を落とした場合（$2$ 対 $1$ 被覆）：} $n=1$，$U=(-1,1)\setminus\{0\}$，$V=(0,1)$，$\Phi(x)\defeq x^2$ とおく．$\Phi\colon U\to V$ は $C^\infty$ 級の全射かつ各点で $\Phi'(x)=2x\ne0$ であるが，単射ではない（各 $y\in V$ が $x=\pm\sqrt y$ の $2$ 点を原像にもつ）．$f\in C_c(\R)$ を $\operatorname{supp}f\subset(0,1)$，$f\ge0$，$f\not\equiv0$ とすると，コンパクト集合 $\operatorname{supp}f\subset(0,1)$ に対し $\Phi^{-1}(\operatorname{supp}f)\subset U$ もコンパクトであるから，$U$ の外で $0$ 延長した $f(\Phi(x))|\Phi'(x)|$ は $C_c(\R)$ に属する．ここで $y=x^2$ と置換すると，$(-1,0)$ では $|\Phi'(x)|=-2x$ かつ積分区間が $y\colon 1\to 0$ へ反転し，$(0,1)$ では $|\Phi'(x)|=2x$ かつ $y\colon 0\to 1$ となるため（\chref{ch:01} 系~\ref{cor:01-subst}），
+\[
+\int_\R f(\Phi(x))\,|\Phi'(x)|\,\dd x
+=\int_{-1}^0 f(x^2)(-2x)\,\dd x+\int_0^1 f(x^2)(2x)\,\dd x
+=2\int_0^1 f(y)\,\dd y
+=2\int_\R f(y)\,\dd y
+\]
+となる．$f$ は連続かつ非負で $f\not\equiv0$ ゆえ $\int_\R f(y)\,\dd y>0$ であり，左辺は右辺 $\int_\R f(y)\,\dd y$ と一致しない．同様に $2$ 次元極座標写像 $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ でも，$\theta$ の範囲を $(0,4\pi)$ に広げると開円板から原点と正の $x$ 軸を除いた領域を $2$ 重に覆い，右辺の積分値は左辺の $2$ 倍になる．
+\item \emph{絶対値を落とした場合（向き反転変換）：} $U=V=\R^n$ 上の鏡映 $\Phi(x_1,x_2,\dots,x_n)\defeq(-x_1,x_2,\dots,x_n)$ は $C^\infty$ 微分同相で，Jacobi 行列は $\operatorname{diag}(-1,1,\dots,1)$ すなわち $\det D\Phi(x)=-1$（定数）である．$f\in C_c(\R^n)$ を $f\ge0$，$f\not\equiv0$ とすると $\int_{\R^n}f(y)\,\dd y>0$ であるが，定理~\ref{thm:03-cov} から
+\[
+\int_{\R^n}f(\Phi(x))\,\det D\Phi(x)\,\dd x
+=-\int_{\R^n}f(\Phi(x))\,|\det D\Phi(x)|\,\dd x
+=-\int_{\R^n}f(y)\,\dd y<0
+\]
+となり，左辺 $\int_{\R^n}f(y)\,\dd y$ と符号が反転する．
+\end{enumerate}
+\end{counterexample}
+
 \subsection{Jordan 可測集合への拡張}
 
 定理~\ref{thm:03-cov} を Jordan 可測集合 $E$ 上の積分へ拡張するには，まず像 $\Phi(E)$ が再び Jordan 可測であること，すなわちその境界 $\partial\Phi(E)=\Phi(\partial E)$ が測度零であることを確認する必要がある．その準備として，$C^1$ 写像が測度零のコンパクト集合を測度零集合へ写すことを示す．
@@ -387,6 +408,27 @@ n\omega_n\sum_{j=1}^N m_j\int_{r_{j-1}}^{r_j}r^{n-1}\,\dd r&\le n\omega_n\int_a^
 となる．下端 $R+1/m\to R>0$ は正則なので，\chref{ch:01} 例~\ref{ex:01-improper-examples}(1) より有限性の条件は $n-1-\alpha<-1\iff\alpha>n$ である．
 \end{enumerate}
 \end{proof}
+
+\begin{example}[臨界指数 $\alpha=n$ と動径積分の明示計算]\label{ex:03-radial-critical}
+$R>0$ と $\alpha\in\R$ に対し，命題~\ref{prop:03-radial-int}(2) の近似増大列 $K_m=\{1/m\le\norm x\le R-1/m\}$（$m>2/R$），$L_m=\{R+1/m\le\norm x\le m\}$（$m>R+1$）上で積分を直接計算すると，臨界指数 $\alpha=n$ を境とする収束・発散の切り替わりが明瞭になる．
+\begin{itemize}
+\item \emph{原点付近 $B(0,R)\setminus\{0\}$：} $\alpha<n$ のとき $n-\alpha>0$ より $(1/m)^{n-\alpha}\to0$ となり，
+\[
+\int_{B(0,R)\setminus\{0\}}\norm x^{-\alpha}\,\dd x
+=n\omega_n\lim_{m\to\infty}\Bigl[\frac{r^{n-\alpha}}{n-\alpha}\Bigr]_{1/m}^{R-1/m}
+=\frac{n\omega_n}{n-\alpha}R^{n-\alpha}<\infty .
+\]
+一方，臨界指数 $\alpha=n$ では $\int_{K_m}\norm x^{-n}\,\dd x=n\omega_n\bigl(\log(R-1/m)+\log m\bigr)\to+\infty$（対数発散），$\alpha>n$ では $\int_{K_m}\norm x^{-\alpha}\,\dd x=\frac{n\omega_n}{\alpha-n}\bigl(m^{\alpha-n}-(R-1/m)^{n-\alpha}\bigr)\to+\infty$（冪発散）となる．
+\item \emph{無限遠 $\R^n\setminus\bar B(0,R)$：} $\alpha>n$ のとき $n-\alpha<0$ より $m^{n-\alpha}\to0$ となり，
+\[
+\int_{\R^n\setminus\bar B(0,R)}\norm x^{-\alpha}\,\dd x
+=n\omega_n\lim_{m\to\infty}\Bigl[\frac{r^{n-\alpha}}{n-\alpha}\Bigr]_{R+1/m}^m
+=\frac{n\omega_n}{\alpha-n}R^{n-\alpha}<\infty .
+\]
+一方，$\alpha=n$ では $\int_{L_m}\norm x^{-n}\,\dd x=n\omega_n\bigl(\log m-\log(R+1/m)\bigr)\to+\infty$（対数発散），$\alpha<n$ では $\int_{L_m}\norm x^{-\alpha}\,\dd x=\frac{n\omega_n}{n-\alpha}\bigl(m^{n-\alpha}-(R+1/m)^{n-\alpha}\bigr)\to+\infty$（冪発散）となる．
+\end{itemize}
+とくに $n=3$（$3\omega_3=4\pi$）では，力場型の $\alpha=2$ で $\int_{B(0,R)\setminus\{0\}}\norm x^{-2}\,\dd x=4\pi R$（有限）かつ遠方は発散し，短距離型の $\alpha=4$ では原点付近が発散かつ $\int_{\R^3\setminus\bar B(0,R)}\norm x^{-4}\,\dd x=4\pi/R$（有限），臨界値 $\alpha=3$ では双方で対数発散する．
+\end{example}
 
 \begin{physics}
 \textbf{分配関数と Maxwell--Boltzmann 分布．}

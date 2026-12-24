@@ -61,3 +61,11 @@
   - `prop:03-radial-int`: (1) の球面測度零・隣接球殻の有限加法性・一様連続性による $a=0$ を含む直接証明（$a\to+0$ 極限不要）および Gamma 積分の極限正当化，(2) の $m>2/R$・$m>R+1$ の明記と尽き方・端点正則性を補完．
   - 演習略解（`ex:03-s7-spherical`, `ex:03-gauss`, `ex:03-s7-gaussian-matrix`）: 小行列式展開，置換 $x=\sqrt t$ と極限，直交対角化・置換の途中計算を補完．
 - **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
+
+## Agent 6（具体例・反例作成）
+- `STATUS: OK`
+- **追加した例・反例**（既存 `\label` はすべて保持，既存本文の改変なし）:
+  - `cex:03-cov-hypotheses`（`thm:03-cov` 直後，新規 `counterexample`）: (1) 単射性の欠落として $1$ 次元 $2$ 対 $1$ 写像 $\Phi(x)=x^2$（$(-1,1)\setminus\{0\}\to(0,1)$）で右辺が左辺の $2$ 倍となること（および極座標 $\theta\in(0,4\pi)$ の二重被覆の言及），(2) $|\det D\Phi|$ の絶対値の欠落として鏡映 $(x_1,\dots,x_n)\mapsto(-x_1,x_2,\dots,x_n)$ で符号が反転すること．
+  - `ex:03-radial-critical`（`prop:03-radial-int` 直後，新規 `example`）: 近似増大列 $K_m,L_m$ 上での明示計算により，$\alpha<n$（原点付近の収束値 $\frac{n\omega_n}{n-\alpha}R^{n-\alpha}$），$\alpha>n$（無限遠の収束値 $\frac{n\omega_n}{\alpha-n}R^{n-\alpha}$），臨界指数 $\alpha=n$（双方で対数発散），および $n=3$（$\alpha=2,3,4$）の具体比較を補完．
+- **FOR_AGENT_4**: `cex:03-cov-hypotheses`(1) の $x\mapsto x^2$ の $2$ 対 $1$ 被覆，または `ex:03-radial-critical` の $\alpha$ に対する収束・発散の比較図があれば理解がさらに深まる（必須ではない）．
+- **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
