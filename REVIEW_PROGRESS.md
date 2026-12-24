@@ -1123,3 +1123,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch13/s00.tex`〜`ch13/s04.tex`（第 13 章 導入と \S 13.1〜\S 13.4，計 296 行；なお `ch13/s07.tex` は `ch13_distributions_fourier_sobolev.tex` から `\input` されていない点に留意）の Agent 2 から開始
+
+### Batch 57: `ch13/s00.tex`〜`ch13/s04.tex`（第 13 章 導入・\S 13.1 試験関数の空間・\S 13.2 超関数・\S 13.3 畳み込みと正則化・\S 13.4 Fourier 変換と緩増加超関数）
+- **Open Issues (ch13)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:13-uncertainty` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch13/s00.tex`〜`ch13/s04.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch13/s02.tex` の `ex:13-derivatives`(2) 証明の `Overfull \hbox` 62.31pt をディスプレイ数式化で解消済み）および `STATIC_CHECK_OK`（`s00.tex`: `8 lines, begin/end=0/0, brace_diff=0, $=24 (even), labels=0, refs=15`；`s01.tex`: `36 lines, begin/end=8/8, brace_diff=0, $=174 (even), labels=4, refs=19`；`s02.tex`: `86 lines, begin/end=17/17, brace_diff=0, $=358 (even), labels=9, refs=15`；`s03.tex`: `20 lines, begin/end=5/5, brace_diff=0, $=94 (even), labels=3, refs=3`；`s04.tex`: `181 lines, begin/end=34/34, brace_diff=0, $=512 (even), labels=17, refs=33`；全 5,542 ラベルに対する未定義 `\ref` 0 件・`ch13` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:13-test-spaces`, `def:13-distribution`, `def:13-dist-ops`, `cor:13-xu-zero`, `def:13-dist-conv`, `def:13-tempered`, `ex:13-sawtooth`, `def:13-hermite`）・索引 13 件（`隆起関数`, `軟化子`, `試験関数`, `Schwartz 空間`, `弱 * 収束`, `主値`, `Heaviside 関数`, `Sokhotski--Plemelj の公式`, `Riemann--Lebesgue の補題`, `Plancherel の定理`, `不確定性原理`, `Fourier 級数`, `Dirichlet の定理`）・`lem:13-bump` / `ex:13-derivatives` / `prop:13-derivative-zero` / `thm:13-point-support` / `prop:13-convolution` / `thm:13-fourier-S`（反転公式・Parseval の等式）/ `thm:13-hermite` の証明行間補完と箇条書き整形・`ex:13-s1-not-analytic` / `ex:13-s2-xPv` / `ex:13-s4-poisson` / `ex:13-s4-pv` の解答補完・`\st` 記法および句読点・英語混在箇所の日本語化を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch13/s05.tex`・`ch13/s06.tex`・`ch13/s08.tex`・`ch13/s99.tex`（第 13 章 残部，計 191 行；完了で第 13 章完結．なお `ch13/s07.tex`（47 行）は `ch13_distributions_fourier_sobolev.tex` から `\input` されていない点に留意）の Agent 2 から開始

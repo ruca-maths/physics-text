@@ -1,20 +1,20 @@
 \section{畳み込みと正則化}\label{sec:13-3}
 
-\begin{definition}
-$u\in\mathcal D'(\R^n)$, $\varphi\in C_c^\infty(\R^n)$ について $(u*\varphi)(x)\defeq\pair u{\varphi(x-\cdot)}$．
+\begin{definition}[超関数と試験関数の畳み込み]\label{def:13-dist-conv}
+$u\in\mathcal D'(\R^n)$，$\varphi\in C_c^\infty(\R^n)$ について $(u*\varphi)(x)\defeq\pair u{\varphi(x-\cdot)}$ と定める．
 \end{definition}
 
 \begin{proposition}\label{prop:13-convolution}
 \begin{enumerate}
-\item $u*\varphi\in C^\infty$ で $\partial^\alpha(u*\varphi)=(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$．
-\item $u*\rho_\varepsilon\to u$（$\mathcal D'$）．したがって $C_c^\infty$ は $\mathcal D'(\R^n)$ で弱 * 位相（\chref{ch:09} \S\ref{sec:09-3}）に関して稠密（\textbf{弱 * 稠密}\index{じゃくすたーちゅうみつ@弱 * 稠密}）である（切断と合わせて）．
+\item $u*\varphi\in C^\infty(\R^n)$ であり，$\partial^\alpha(u*\varphi)=(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$ が成り立つ．
+\item $u*\rho_\varepsilon\to u$（$\mathcal D'(\R^n)$ で）．したがって $C_c^\infty(\R^n)$ は $\mathcal D'(\R^n)$ で弱 * 位相（\chref{ch:09} \S\ref{sec:09-3}）に関して稠密（\textbf{弱 * 稠密}\index{じゃくすたーちゅうみつ@弱 * 稠密}）である．
 \item $\supp(u*\varphi)\subset\supp u+\supp\varphi$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $x_k\to x$ ならば $\varphi(x_k-\cdot)\to\varphi(x-\cdot)$（$\mathcal D$）なので，$u$ の連続性から $u*\varphi$ は連続．差分商 $\frac{\varphi(x+he_j-\cdot)-\varphi(x-\cdot)}h\to\partial_j\varphi(x-\cdot)$ は $\mathcal D$ で収束するので，$u$ の連続性から $\partial_j(u*\varphi)=u*\partial_j\varphi$ で，これも連続．帰納法で $u*\varphi\in C^\infty$．また $\pair{\partial_ju}{\varphi(x-\cdot)}=-\pair u{\partial_{y_j}(\varphi(x-y))}=\pair u{(\partial_j\varphi)(x-\cdot)}$ から $(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$．
-\item $\pair{u*\rho_\varepsilon}\varphi=\pair u{\check\rho_\varepsilon*\varphi}$（$\check\rho(x)=\rho(-x)$，Riemann 和による近似で $u$ と積分を交換）と $\check\rho_\varepsilon*\varphi\to\varphi$（$\mathcal D$）．
-\item $x\notin\supp u+\supp\varphi$ ならば $\supp\varphi(x-\cdot)=x-\supp\varphi$ は $\supp u$ と交わらないので $(u*\varphi)(x)=0$．$\supp u$ は閉，$\supp\varphi$ はコンパクトなので $\supp u+\supp\varphi$ は閉集合であり（$a_k+b_k\to c$ なら $b_k$ の収束部分列をとる），右辺は閉包をとらずに台を含む．
+\item $x_k\to x$ ならば $\varphi(x_k-\cdot)\to\varphi(x-\cdot)$（$\mathcal D(\R^n)$ で）なので，$u$ の連続性から $u*\varphi$ は連続である．差分商 $\frac{\varphi(x+he_j-\cdot)-\varphi(x-\cdot)}h\to(\partial_j\varphi)(x-\cdot)$ も $\mathcal D(\R^n)$ で収束するので，$u$ の連続性から $\partial_j(u*\varphi)=u*\partial_j\varphi$ となり，これも連続である．帰納法により $u*\varphi\in C^\infty(\R^n)$．また $\pair{\partial_j u}{\varphi(x-\cdot)}=-\pair u{\partial_{y_j}(\varphi(x-y))}=\pair u{(\partial_j\varphi)(x-\cdot)}$ から $(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$ を得る．
+\item $\check\rho(x)\defeq\rho(-x)$ とおくと，Riemann 和による $\mathcal D(\R^n)$ での近似により $u$ と積分を交換して $\pair{u*\rho_\varepsilon}\varphi=\pair u{\check\rho_\varepsilon*\varphi}$ を得る．補題~\ref{lem:13-bump}(2) より $\check\rho_\varepsilon*\varphi\to\varphi$（$\mathcal D(\R^n)$ で）ゆえ $u*\rho_\varepsilon\to u$（$\mathcal D'(\R^n)$ で）．さらに $\bar B(0,1)$ の近傍で $1$ となる $\tilde\chi\in C_c^\infty(\R^n)$ をとり $\chi_R(x)=\tilde\chi(x/R)$ とおけば，$\chi_R(u*\rho_\varepsilon)\in C_c^\infty(\R^n)$ は $R\to\infty$，$\varepsilon\downarrow0$ で $u$ に弱 * 収束する．
+\item $x\notin\supp u+\supp\varphi$ ならば $\supp\varphi(x-\cdot)=x-\supp\varphi$ は $\supp u$ と交わらないので $(u*\varphi)(x)=0$．$\supp u$ は閉，$\supp\varphi$ はコンパクトなので $\supp u+\supp\varphi$ は閉集合であり（$a_k+b_k\to c$ ならば $b_k$ の収束部分列をとる），右辺は閉包をとらずに台を含む．
 \end{enumerate}
 \end{proof}
