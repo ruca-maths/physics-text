@@ -2,7 +2,7 @@
 
 - Batch: Batch 13 (`ch03/s00.tex`〜`ch03/s01.tex`, 第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相)
 - Open Issues: 0 件
-- Current Step: Agent 4 完了
+- Current Step: Agent 5 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -81,3 +81,17 @@
   1. `fig:03-distance-closed`（`cex:03-distance-closed` 直後 / `tikz`）：互いに素な非コンパクト閉集合 $F\colon y=0$ と $K\colon xy=1$，および $k=1,2,3$ における距離 $\norm{(k,1/k)-(k,0)}=1/k\to0$ を図示．
   2. `fig:03-convex-star-path`（`rem:03-convex-star-path` 直後 / `tikz`）：(a) 点 $p=(-\tfrac12,-\tfrac12)$ に関して星形だが凸でない L 字型領域（線分 $ab$ が除去領域を通過），(b) 弧状連結だが星形でない穴あき平面 $\R^2\setminus\{0\}$（$-p$ から $p$ への直線は原点を通り，迂回する道 $\gamma$ を図示）．
 - NEW_ISSUE_PROPOSAL: なし
+
+## Agent 5（構造化・箇条書き整形）
+- STATUS: OK
+- `ch03/s00.tex`: 記号と約束は既に `itemize` 済みで，他段落も簡潔な散文のため変更なし．
+- `ch03/s01.tex`: 数学的意味・数式・図・`\label`/`\ref` を一切変えず，以下 6 箇所を構造化（新規ラベル追加・参照変更なし）．
+  1. 定理~\ref{thm:03-norm-equiv} 証明：3 段階（上からの評価・Lipschitz 評価・下からの評価）を `itemize` 化．
+  2. 定義~\ref{def:03-open}：内部・閉包・境界の定義を `align*` に揃えて整理．
+  3. 例~\ref{ex:03-limit-path}：直線 $y=mx$ / $x=0$ と放物線 $y=x^2$ の経路比較を `itemize` 化．
+  4. 命題~\ref{prop:03-cont-open} 証明：`($\Rightarrow$)`・`($\Leftarrow$)` を `itemize` 化．
+  5. 命題~\ref{prop:03-distance} 証明：前半・後半を `itemize` 化．
+  6. 定義（弧状連結・領域）および命題~\ref{prop:03-connected} 証明：4 定義を `enumerate` 化（星形の条件も原文準拠），証明の前半・後半を `itemize` 化．
+- FOR_AGENT_8: 例~\ref{ex:03-limit-path} 2 項目冒頭の「しかし」および定義（弧状連結・領域）の文末トーンを必要に応じ微調整．
+- NEW_ISSUE_PROPOSAL: なし
+

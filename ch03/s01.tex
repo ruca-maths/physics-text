@@ -31,16 +31,16 @@ $\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$�
 \end{theorem}
 \begin{proof}
 次元 $n=0$ ならば自明ゆえ $n\ge1$ とする．基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
-\emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
-
-\emph{Lipschitz 評価．} 三角不等式より $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．同様に $|\norm x_\infty-\norm y_\infty|\le\norm{x-y}_\infty$．
-
-\emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}$ とその極限 $x\in\R^n$ を得る．このとき $\norm{x^{(k_l)}-x}_\infty=\max_j|x_j^{(k_l)}-x_j|\to0$ であるから，上の Lipschitz 評価により
+\begin{itemize}
+\item \emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
+\item \emph{Lipschitz 評価．} 三角不等式より $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．同様に $|\norm x_\infty-\norm y_\infty|\le\norm{x-y}_\infty$．
+\item \emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}$ とその極限 $x\in\R^n$ を得る．このとき $\norm{x^{(k_l)}-x}_\infty=\max_j|x_j^{(k_l)}-x_j|\to0$ であるから，上の Lipschitz 評価により
 \[
 |\norm{x^{(k_l)}}_\infty-\norm x_\infty|\le\norm{x^{(k_l)}-x}_\infty\to0,\qquad
 |N(x^{(k_l)})-N(x)|\le C\norm{x^{(k_l)}-x}_\infty\to0
 \]
 となり，$\norm x_\infty=1$ および $N(x)=m$ を得る．$x\ne0$ なので $c\defeq m=N(x)>0$ であり，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+\end{itemize}
 \end{proof}
 
 \begin{counterexample}[無限次元ではノルムは同値とは限らない]\label{cex:03-norm-equiv-inf}
@@ -61,9 +61,12 @@ $\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$�
 $A\subset\R^n$ とする．
 \begin{align*}
 A\text{ が\textbf{開集合}}&\defiff\forall x\in A\ \exists r>0\ \ B(x,r)\subset A,\\
-A\text{ が\textbf{閉集合}}&\defiff\R^n\setminus A\text{ が開集合}.
+A\text{ が\textbf{閉集合}}&\defiff\R^n\setminus A\text{ が開集合},\\
+A^\circ&\defeq\{x\st\exists r>0\ B(x,r)\subset A\}&&\text{（\textbf{内部}）},\\
+\bar A&\defeq\{x\st\forall r>0\ B(x,r)\cap A\ne\emptyset\}&&\text{（\textbf{閉包}）},\\
+\partial A&\defeq\bar A\setminus A^\circ&&\text{（\textbf{境界}）}.
 \end{align*}
-$A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A\defeq\{x\st\forall r>0\ B(x,r)\cap A\ne\emptyset\}$ を\textbf{閉包}，$\partial A\defeq\bar A\setminus A^\circ$ を\textbf{境界}という．$x\in\R^n$ を含む開集合を $x$ の\textbf{開近傍}という．
+$x\in\R^n$ を含む開集合を $x$ の\textbf{開近傍}という．
 \end{definition}
 
 \begin{proposition}[開集合・閉集合の基本性質]\label{prop:03-open-basic}
@@ -115,16 +118,22 @@ $A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対
 \end{definition}
 
 \begin{example}[経路依存により極限が存在しない例]\label{ex:03-limit-path}
-2 変数関数 $f\colon\R^2\setminus\{(0,0)\}\to\R$ を $f(x,y)\defeq\frac{x^2 y}{x^4+y^2}$ で定める．原点を通る任意の直線 $y=mx$（$m\in\R$）に沿うと $f(x,mx)=\frac{m x^3}{x^4+m^2 x^2}=\frac{mx}{x^2+m^2}\to0$（$x\to0$，$m=0$ なら恒等的に $0$），直線 $x=0$ 上でも $f(0,y)=0$ である．しかし放物線 $y=x^2$（$x\ne0$）に沿って $(x,x^2)\to(0,0)$ とすると $f(x,x^2)=\frac{x^4}{2x^4}=\frac12\ne0$ となる．したがって $\lim_{(x,y)\to(0,0)}f(x,y)$ は存在しない．
+2 変数関数 $f\colon\R^2\setminus\{(0,0)\}\to\R$ を $f(x,y)\defeq\frac{x^2 y}{x^4+y^2}$ で定める．
+\begin{itemize}
+\item 原点を通る任意の直線 $y=mx$（$m\in\R$）に沿うと $f(x,mx)=\frac{m x^3}{x^4+m^2 x^2}=\frac{mx}{x^2+m^2}\to0$（$x\to0$，$m=0$ なら恒等的に $0$），直線 $x=0$ 上でも $f(0,y)=0$ である．
+\item しかし放物線 $y=x^2$（$x\ne0$）に沿って $(x,x^2)\to(0,0)$ とすると $f(x,x^2)=\frac{x^4}{2x^4}=\frac12\ne0$ となる．
+\end{itemize}
+したがって $\lim_{(x,y)\to(0,0)}f(x,y)$ は存在しない．
 \end{example}
 
 \begin{proposition}[連続写像と開集合]\label{prop:03-cont-open}
 $U\subset\R^n$ を開集合とする．$f\colon U\to\R^m$ が連続 $\Leftrightarrow$ 任意の開集合 $V\subset\R^m$ について $f^{-1}(V)$ は開集合．
 \end{proposition}
 \begin{proof}
-($\Rightarrow$) 開集合 $V\subset\R^m$ と $a\in f^{-1}(V)$ をとる．$f(a)\in V$ かつ $V$ は開なので $B(f(a),\varepsilon)\subset V$ なる $\varepsilon>0$ がある．$f$ の $a$ での連続性より，任意の $x\in U$ について $\norm{x-a}<\delta_1\Rightarrow\norm{f(x)-f(a)}<\varepsilon$ なる $\delta_1>0$ が存在する．また $U$ は開で $a\in U$ だから $B(a,\delta_2)\subset U$ なる $\delta_2>0$ がある．$\delta\defeq\min(\delta_1,\delta_2)>0$ とおけば，任意の $x\in B(a,\delta)$ は $x\in U$ かつ $f(x)\in B(f(a),\varepsilon)\subset V$ を満たすので $B(a,\delta)\subset f^{-1}(V)$．よって $f^{-1}(V)$ は開集合．
-
-($\Leftarrow$) $a\in U$ と $\varepsilon>0$ を任意にとる．命題~\ref{prop:03-open-basic}(1) より $V\defeq B(f(a),\varepsilon)$ は開集合ゆえ，仮定により $f^{-1}(V)$ は $a$ を含む開集合である．したがって $B(a,\delta)\subset f^{-1}(V)$ なる $\delta>0$ が存在し，任意の $x\in U$ について $\norm{x-a}<\delta\Rightarrow f(x)\in V\Leftrightarrow\norm{f(x)-f(a)}<\varepsilon$ が成り立つ．
+\begin{itemize}
+\item[($\Rightarrow$)] 開集合 $V\subset\R^m$ と $a\in f^{-1}(V)$ をとる．$f(a)\in V$ かつ $V$ は開なので $B(f(a),\varepsilon)\subset V$ なる $\varepsilon>0$ がある．$f$ の $a$ での連続性より，任意の $x\in U$ について $\norm{x-a}<\delta_1\Rightarrow\norm{f(x)-f(a)}<\varepsilon$ なる $\delta_1>0$ が存在する．また $U$ は開で $a\in U$ だから $B(a,\delta_2)\subset U$ なる $\delta_2>0$ がある．$\delta\defeq\min(\delta_1,\delta_2)>0$ とおけば，任意の $x\in B(a,\delta)$ は $x\in U$ かつ $f(x)\in B(f(a),\varepsilon)\subset V$ を満たすので $B(a,\delta)\subset f^{-1}(V)$．よって $f^{-1}(V)$ は開集合．
+\item[($\Leftarrow$)] $a\in U$ と $\varepsilon>0$ を任意にとる．命題~\ref{prop:03-open-basic}(1) より $V\defeq B(f(a),\varepsilon)$ は開集合ゆえ，仮定により $f^{-1}(V)$ は $a$ を含む開集合である．したがって $B(a,\delta)\subset f^{-1}(V)$ なる $\delta>0$ が存在し，任意の $x\in U$ について $\norm{x-a}<\delta\Rightarrow f(x)\in V\Leftrightarrow\norm{f(x)-f(a)}<\varepsilon$ が成り立つ．
+\end{itemize}
 \end{proof}
 
 \begin{example}
@@ -236,12 +245,13 @@ $K=\emptyset$ かつ被覆が空でないなら任意の $\delta>0$ で成り立
 $A\subset\R^n$（$A\ne\emptyset$）について $d(x,A)\defeq\inf_{a\in A}\norm{x-a}$ は $|d(x,A)-d(y,A)|\le\norm{x-y}$ を満たす．$K$ がコンパクトで $F$ が閉集合，$K\cap F=\emptyset$ ならば $\inf\{\norm{x-y}\st x\in K,y\in F\}>0$．
 \end{proposition}
 \begin{proof}
-前半：任意の $x,y\in\R^n$ と $a\in A$ に対し，三角不等式より $d(x,A)\le\norm{x-a}\le\norm{x-y}+\norm{y-a}$．右辺の $a\in A$ に関する下限をとれば $d(x,A)\le\norm{x-y}+d(y,A)$，すなわち $d(x,A)-d(y,A)\le\norm{x-y}$．$x$ と $y$ を入れ替えた不等式と合わせて $|d(x,A)-d(y,A)|\le\norm{x-y}$ を得る．
-
-後半：$K=\emptyset$ または $F=\emptyset$ のときは $\inf\emptyset=+\infty>0$ なので，ともに空でないとする．前半の不等式より $x\mapsto d(x,F)$ は $K$ 上で連続である．また任意の $x\in\R^n$ で $d(x,F)\ge0$ であり，もし $d(x,F)=0$ ならば下限の定義より各 $k\ge1$ で $\norm{x-y_k}<1/k$ なる $y_k\in F$ がとれて $y_k\to x$ となるから，$F$ の閉性（命題~\ref{prop:03-open-basic}(4)）により $x\in F$ となる．$K\cap F=\emptyset$ ゆえ任意の $x\in K$ で $d(x,F)>0$．命題~\ref{prop:03-compact-cont}(1) より $x\mapsto d(x,F)$ はある点 $x_*\in K$ で最小値をとるので，
+\begin{itemize}
+\item \emph{前半．} 任意の $x,y\in\R^n$ と $a\in A$ に対し，三角不等式より $d(x,A)\le\norm{x-a}\le\norm{x-y}+\norm{y-a}$．右辺の $a\in A$ に関する下限をとれば $d(x,A)\le\norm{x-y}+d(y,A)$，すなわち $d(x,A)-d(y,A)\le\norm{x-y}$．$x$ と $y$ を入れ替えた不等式と合わせて $|d(x,A)-d(y,A)|\le\norm{x-y}$ を得る．
+\item \emph{後半．} $K=\emptyset$ または $F=\emptyset$ のときは $\inf\emptyset=+\infty>0$ なので，ともに空でないとする．前半の不等式より $x\mapsto d(x,F)$ は $K$ 上で連続である．また任意の $x\in\R^n$ で $d(x,F)\ge0$ であり，もし $d(x,F)=0$ ならば下限の定義より各 $k\ge1$ で $\norm{x-y_k}<1/k$ なる $y_k\in F$ がとれて $y_k\to x$ となるから，$F$ の閉性（命題~\ref{prop:03-open-basic}(4)）により $x\in F$ となる．$K\cap F=\emptyset$ ゆえ任意の $x\in K$ で $d(x,F)>0$．命題~\ref{prop:03-compact-cont}(1) より $x\mapsto d(x,F)$ はある点 $x_*\in K$ で最小値をとるので，
 \[
 \inf\{\norm{x-y}\st x\in K,\ y\in F\}=\inf_{x\in K}d(x,F)=d(x_*,F)>0.\qedhere
 \]
+\end{itemize}
 \end{proof}
 
 \begin{counterexample}[互いに素な閉集合でも距離が $0$ になり得る例]\label{cex:03-distance-closed}
@@ -292,22 +302,29 @@ $\R^2$ において $F\defeq\{(x,0)\st x\in\R\}$ と $K\defeq\{(x,y)\in\R^2\st x
 
 \begin{definition}[弧状連結・領域]
 \index{こじょうれんけつ@弧状連結}\index{みち@道}\index{りょういき@領域}\index{とつ@凸}\index{ほしがた@星形}%
-$A\subset\R^n$ が\textbf{弧状連結}であるとは，任意の $x,y\in A$ に対し連続写像 $\gamma\colon[0,1]\to A$ で $\gamma(0)=x$, $\gamma(1)=y$ となるもの（\textbf{道}）が存在することをいう．弧状連結な開集合を\textbf{領域}という．$A$ が\textbf{凸}であるとは $x,y\in A$, $t\in[0,1]$ ならば $(1-t)x+ty\in A$ であることをいい，\textbf{星形}（点 $p$ に関して）であるとは $x\in A$, $t\in[0,1]$ ならば $p+t(x-p)\in A$ であることをいう．
+$A\subset\R^n$ とする．
+\begin{enumerate}
+\item 任意の $x,y\in A$ に対し連続写像 $\gamma\colon[0,1]\to A$ で $\gamma(0)=x$, $\gamma(1)=y$ となるもの（\textbf{道}）が存在するとき，$A$ は\textbf{弧状連結}であるという．
+\item 弧状連結な開集合を\textbf{領域}という．
+\item 任意の $x,y\in A$, $t\in[0,1]$ について $(1-t)x+ty\in A$ が成り立つとき，$A$ は\textbf{凸}であるという．
+\item 任意の $x\in A$, $t\in[0,1]$ について $p+t(x-p)\in A$ が成り立つとき，$A$ は点 $p$ に関して\textbf{星形}であるという．
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[領域上の中間値の定理]\label{prop:03-connected}
 $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間である．また $U$ が領域ならば，$U$ の任意の 2 点は，座標軸に平行な線分をつないだ折れ線で $U$ 内で結べる．
 \end{proposition}
 \begin{proof}
-前半：任意の $u,v\in f(A)$ と $u<c<v$ に対し，$f(x)=u$，$f(y)=v$ となる $x,y\in A$ をとり，$x$ から $y$ への道 $\gamma\colon[0,1]\to A$ を選ぶ．合成写像 $f\circ\gamma\colon[0,1]\to\R$ は連続であり $(f\circ\gamma)(0)=u<c<v=(f\circ\gamma)(1)$ を満たすので，1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）により $f(\gamma(t))=c$ となる $t\in(0,1)$ が存在する．よって $c\in f(A)$ となり，$f(A)$ は区間である．
-
-後半：$U$ が空なら自明ゆえ $x\in U$ を固定し，$x$ と座標軸に平行な有限本の線分からなる折れ線で $U$ 内で結べる点の集合を $W\subset U$ とする．まず任意の $z\in U$ と $B(z,r)\subset U$ に対し，任意の $y\in B(z,r)$ が $z$ と $B(z,r)$ 内の高々 $n$ 本の軸平行線分で結べることを確かめる：$z^{(0)}\defeq z$，$z^{(m)}\defeq(y_1,\dots,y_m,z_{m+1},\dots,z_n)^{\mathsf T}$（$m=1,\dots,n$）とおくと $z^{(n)}=y$ であり，$z^{(m-1)}$ と $z^{(m)}$ を結ぶ線分は $e_m$ に平行で，線分上の任意の点 $w=(1-s)z^{(m-1)}+sz^{(m)}$（$s\in[0,1]$）は
+\begin{itemize}
+\item \emph{前半．} 任意の $u,v\in f(A)$ と $u<c<v$ に対し，$f(x)=u$，$f(y)=v$ となる $x,y\in A$ をとり，$x$ から $y$ への道 $\gamma\colon[0,1]\to A$ を選ぶ．合成写像 $f\circ\gamma\colon[0,1]\to\R$ は連続であり $(f\circ\gamma)(0)=u<c<v=(f\circ\gamma)(1)$ を満たすので，1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）により $f(\gamma(t))=c$ となる $t\in(0,1)$ が存在する．よって $c\in f(A)$ となり，$f(A)$ は区間である．
+\item \emph{後半．} $U$ が空なら自明ゆえ $x\in U$ を固定し，$x$ と座標軸に平行な有限本の線分からなる折れ線で $U$ 内で結べる点の集合を $W\subset U$ とする．まず任意の $z\in U$ と $B(z,r)\subset U$ に対し，任意の $y\in B(z,r)$ が $z$ と $B(z,r)$ 内の高々 $n$ 本の軸平行線分で結べることを確かめる：$z^{(0)}\defeq z$，$z^{(m)}\defeq(y_1,\dots,y_m,z_{m+1},\dots,z_n)^{\mathsf T}$（$m=1,\dots,n$）とおくと $z^{(n)}=y$ であり，$z^{(m-1)}$ と $z^{(m)}$ を結ぶ線分は $e_m$ に平行で，線分上の任意の点 $w=(1-s)z^{(m-1)}+sz^{(m)}$（$s\in[0,1]$）は
 \[
 \norm{w-z}^2=\sum_{j=1}^{m-1}(y_j-z_j)^2+s^2(y_m-z_m)^2\le\sum_{j=1}^n(y_j-z_j)^2=\norm{y-z}^2<r^2
 \]
 を満たすので $w\in B(z,r)\subset U$（特に $\norm{z^{(m)}-z}\le\norm{y-z}<r$）．したがって折れ線の連結により，$z\in W$ かつ $B(z,r)\subset U$ ならば $B(z,r)\subset W$ となり，$W$ は開集合である．同様に，$z\in U\setminus W$ かつ $B(z,r)\subset U$ ならば $B(z,r)\subset U\setminus W$ である（もし $y\in B(z,r)\cap W$ があれば，$x$ から $y$ への折れ線と $y$ から $z$ への上記折れ線をつないで $z\in W$ となり矛盾）．よって $U\setminus W$ も開集合である．
 
 いま任意の $y\in U$ に対し，$x$ から $y$ への道 $\gamma\colon[0,1]\to U$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in W\}$ とおく．$0\in S$（$\gamma(0)=x\in W$）なので $t_*\defeq\sup S\in[0,1]$ が定まる．もし $\gamma(t_*)\in U\setminus W$ ならば，$U\setminus W$ の開性と $\gamma$ の連続性により $t_*$ の近傍で $\gamma(t)\in U\setminus W$（すなわち $t\notin S$）となり $t_*=\sup S$ に矛盾する．よって $\gamma(t_*)\in W$ であるが，$t_*<1$ ならば $W$ の開性と $\gamma$ の連続性より $t_*$ より少し大きい $t\in[0,1]$ も $S$ に属して矛盾する．したがって $t_*=1$，すなわち $y=\gamma(1)\in W$ であり $W=U$ を得る．
+\end{itemize}
 \end{proof}
 
 \begin{remark}[凸・星形・弧状連結の包含関係]\label{rem:03-convex-star-path}
