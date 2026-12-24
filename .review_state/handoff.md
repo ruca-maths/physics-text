@@ -19,3 +19,14 @@
 - **FOR_AGENT_4**: `fig:03-jacobian-coords` 内 TikZ ノード文字列 `{(右) 球座標の微小体積要素}` の表現をキャプションに合わせて調整されたい。
 - **NEW_ISSUE_PROPOSAL**: なし
 
+## Agent 3（不足内容の確認・補完）
+- `STATUS: OK`
+- **補完・修正内容**（既存 `\label` はすべて保持，`\LNeedRef` なし）:
+  - `ex:03-cylindrical`: 領域記号 `C_{R,h}` と定義式 `a\le z\le b` の不整合を `C_{R,a,b}` に統一。
+  - `ex:03-s7-gaussian-matrix`: `cor:03-gauss-linear`（$b=0$，$A\mapsto 2A$）の特別場合であることを明記したうえで，Cholesky 分解の重複を避け，直交対角化（\chref{ch:02} 定理~\ref{thm:02-spectral}）による別解演習へ整理（`ch03/s99.tex:18` の参照ラベルを保持）。
+  - `rem:03-cov-lebesgue`（新規）: `cor:03-linear-jordan` の直後に Riemann 積分版変数変換の限界と Lebesgue 積分（\chref{ch:08}）への動機を追加。
+  - `physics` 環境（新規）: `prop:03-radial-int` の直後に，分配関数・Maxwell--Boltzmann 分布（\chref{ch:50}），球対称ポテンシャルの可積分性（\chref{ch:40}），体積保存変換と Liouville の定理（\chref{ch:33}, \chref{ch:48}, \chref{ch:50}）を追加。
+  - `\index{...}` 追加: コンパクト台，台，1 の分割，変数変換公式，極座標，球座標，Jacobian，Gauss 積分，動径積分公式。
+- **FOR_AGENT_1**: 新規追加した `physics` 環境（分配関数 $(2\pi/\beta)^N(\det K)^{-1/2}(\det M)^{1/2}$・Maxwell--Boltzmann 分布の平均運動エネルギー $\frac32 T$）および `ex:03-s7-gaussian-matrix` 解答の直交対角化＋立方体近似の正当化（`prop:03-improper-rn`(2) との整合）を監査されたい。
+- **FOR_AGENT_7**: `prop:03-radial-int`・`thm:03-cov-jordan` 等の証明の行間（Agent 2 申し送り分含む）を必要に応じて補完されたい。
+- **CROSS_CHAPTER_NOTE / NEW_ISSUE_PROPOSAL**: なし（参照した `\chref{ch:08,ch:33,ch:40,ch:48,ch:50}` および `\ref{thm:02-spectral}` の存在を確認済み）。
