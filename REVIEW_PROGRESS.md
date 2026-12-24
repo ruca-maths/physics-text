@@ -201,4 +201,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s08.tex`, `ch01/s09.tex`)**: `STATIC_CHECK_OK`（`s08.tex`: `begin/end=60/60, env_errors=[], brace_diff=0, $=1118 (even), labels=24, refs=55`；`s09.tex`: `begin/end=49/49, env_errors=[], brace_diff=0, $=796 (even), labels=21, refs=43`；全 5,270 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:01-euler-polar`・新設例 `ex:01-binomial-sqrt`, `ex:01-euler-polar`, `ex:01-beta-trig`・新設反例 `cex:01-laplace-degenerate` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（参考：`ch01/s10.tex` は `ch01_calculus_one_variable.tex` から `\input` されていない）
+- **次セッション開始地点**: `ch01/s99.tex`（第 1 章 章末演習・文献・自己点検）の Agent 2 から開始（第 1 章完結後、`ch02` へ移行）
