@@ -165,4 +165,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s04.tex`, `ch01/s05.tex`)**: `STATIC_CHECK_OK`（`s04.tex`: `begin/end=72/72, brace_diff=0, $=1292`；`s05.tex`: `begin/end=68/68, brace_diff=0, $=1270`；全 5,261 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:01-mvt` 構文確認済み；※本環境では `lualatex` 実行がツール制約でスキップされたため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s06.tex`（\S 1.6 積分）の Agent 2 から開始
