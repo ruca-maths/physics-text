@@ -1285,3 +1285,15 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch16/s07.tex`〜`ch16/s99.tex`（\S 16.7 KMS 条件とモジュラー群・\S 16.8 部分因子と Jones 指数（入門）・物理的解釈・章末演習・文献，計 191 行；完了で `ch16_von_neumann_algebras_modular_theory.tex` 全章完結予定）の Agent 2 から開始
+
+### Batch 66: `ch16/s07.tex`〜`ch16/s99.tex`（\S 16.7 KMS 条件とモジュラー群・\S 16.8 部分因子と Jones 指数（入門）・物理的解釈・章末演習・文献）【ch16 完了】
+- **Open Issues (ch16)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
