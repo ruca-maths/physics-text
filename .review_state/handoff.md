@@ -1,7 +1,8 @@
-## Agent 4 (Diagrams / TikZ)
+## Agent 5 (Formatting / Structuring)
 - `STATUS: OK`
-- 追加した図:
-  - `ch02/s05.tex`: `fig:02-jordan-chain`（Jordan 鎖 $w_k\xrightarrow{N}w_{k-1}\xrightarrow{N}\cdots\xrightarrow{N}w_1\xrightarrow{N}0$ と核の階層構造）
-  - `ch02/s06.tex`: `fig:02-ortho-projection`（部分空間 $U$ への直交射影 $P_U v$ と最良近似の幾何図）
-- いずれも既存の `preamble.tex` の `tikz` / `arrows.meta`（`Stealth`）と明示座標のみを使用（横幅 10 cm 以下、追加ライブラリ不要）。
+- 整形内容:
+  - `ch02/s06.tex`: `prop:02-polarization` と `thm:02-projection` の証明内のインライン `(1)(2)`・`(3)` を `enumerate` 環境（`\item[(1), (2)]`・`\item[(3)]`）へ構造化し、主張の番号と対応づけた。
+  - `ch02/s05.tex`: 既存の `enumerate`・段落区切り（`\emph{...}`）が適切に構造化されていることを確認。
+- `FOR_AGENT_8`:
+  - `ch02/s05.tex`・`ch02/s06.tex` 全体で「特に」と「とくに」の表記揺れ（「特に」を「とくに」に統一）や文末の体言止め・常体の揺れを整えてください。数式・`\label`・`\ref`・`\index`・`tikz` は一切変更しないでください。
 - `NEW_ISSUE_PROPOSAL:` なし
