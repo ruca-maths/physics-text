@@ -179,8 +179,46 @@ $n=2$ では Sylvester の判定法（\chref{ch:02} 定理~\ref{thm:02-sylvester
 \end{example}
 
 \begin{counterexample}[すべての直線上で極小だが極小でない関数]\label{cex:03-peano-surface}
-$f\in C^\infty(\R^2)$ を $f(x,y)=(y-x^2)(y-3x^2)=y^2-4x^2y+3x^4$ と定める（Peano の曲面）．$\nabla f(x,y)=(-8xy+12x^3,\,2y-4x^2)$ より原点は臨界点であり，$H_f(0,0)=\mathrm{diag}(0,2)$ は半正定値（正定値でない）である．原点を通る任意の直線 $(x,y)=(tv_1,tv_2)$（$(v_1,v_2)\ne(0,0)$）上では，$v_2\ne0$ なら $f(tv_1,tv_2)=v_2^2t^2+O(t^3)$，$v_2=0$ なら $f(tv_1,0)=3v_1^4t^4$ となるため，いずれの直線に制限しても $t=0$ は狭義の極小点となる．しかし放物線 $y=2x^2$ 上では $f(x,2x^2)=-x^4<0$（$x\ne0$）であるから，原点は $f$ の極小点ではない．これは命題~\ref{prop:03-extremum} で $H_f(a)$ の正定値性を半正定値性に弱められないこと，また直線への制限だけでは多変数の極小性を判定できないことを示している．
+$f\in C^\infty(\R^2)$ を $f(x,y)=(y-x^2)(y-3x^2)=y^2-4x^2y+3x^4$ と定める（Peano の曲面）．$\nabla f(x,y)=(-8xy+12x^3,\,2y-4x^2)$ より原点は臨界点であり，$H_f(0,0)=\mathrm{diag}(0,2)$ は半正定値（正定値でない）である．原点を通る任意の直線 $(x,y)=(tv_1,tv_2)$（$(v_1,v_2)\ne(0,0)$）上では，$v_2\ne0$ なら $f(tv_1,tv_2)=v_2^2t^2+O(t^3)$，$v_2=0$ なら $f(tv_1,0)=3v_1^4t^4$ となるため，いずれの直線に制限しても $t=0$ は狭義の極小点となる．しかし放物線 $y=2x^2$ 上では $f(x,2x^2)=-x^4<0$（$x\ne0$）であるから，原点は $f$ の極小点ではない（図~\ref{fig:03-peano-sign}）．これは命題~\ref{prop:03-extremum} で $H_f(a)$ の正定値性を半正定値性に弱められないこと，また直線への制限だけでは多変数の極小性を判定できないことを示している．
 \end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,xscale=2.05,yscale=0.90]
+  \begin{scope}
+    \clip (-1.65,-0.68) rectangle (1.65,3.58);
+    % f(x,y) < 0 の帯状領域 x^2 < y < 3x^2
+    \fill[red!14]
+      plot[domain=-1.65:1.65,samples=80] (\x,{\x*\x}) --
+      plot[domain=1.65:-1.65,samples=80] (\x,{3*\x*\x}) -- cycle;
+    % 境界放物線 f = 0
+    \draw[thick,blue!75!black,domain=-1.65:1.65,samples=80] plot (\x,{\x*\x});
+    \draw[thick,blue!75!black,domain=-1.12:1.12,samples=80] plot (\x,{3*\x*\x});
+    % f < 0 を通る放物線 y = 2x^2
+    \draw[thick,dashed,red!75!black,domain=-1.36:1.36,samples=80] plot (\x,{2*\x*\x});
+    % 原点を通る直線 y = mx (m = 1.2)
+    \draw[thick,dashdotted,black!75] (-0.42,-0.50) -- (1.65,1.98);
+  \end{scope}
+  % 座標軸
+  \draw[->,black!65] (-1.75,0) -- (1.82,0) node[right,font=\footnotesize,black] {$x$};
+  \draw[->,black!65] (0,-0.80) -- (0,3.76) node[above,font=\footnotesize,black] {$y$};
+  % 原点
+  \fill[black] (0,0) circle (1.7pt);
+  \node[font=\scriptsize,below right] at (0.04,-0.06) {$(0,0)$};
+  % 符号ラベル
+  \node[font=\scriptsize,black!80] at (0.36,2.25) {$f>0$};
+  \node[font=\scriptsize,black!80] at (0.85,-0.38) {$f>0$};
+  \node[font=\scriptsize,black!80] at (-0.85,-0.38) {$f>0$};
+  \node[font=\scriptsize,red!75!black] at (1.42,2.95) {$f<0$};
+  \node[font=\scriptsize,red!75!black] at (-1.42,2.95) {$f<0$};
+  % 曲線ラベル
+  \node[font=\scriptsize,blue!75!black,above] at (1.09,3.58) {$y=3x^2$};
+  \node[font=\scriptsize,red!75!black,above] at (-1.34,3.58) {$y=2x^2$};
+  \node[font=\scriptsize,blue!75!black,right] at (1.65,2.72) {$y=x^2$};
+  \node[font=\scriptsize,black!80,right] at (1.65,1.98) {$y=mx$};
+\end{tikzpicture}
+\caption{Peano の曲面 $f(x,y)=(y-x^2)(y-3x^2)$（反例~\ref{cex:03-peano-surface}）の $xy$ 平面上の符号図．2 本の放物線 $y=x^2$, $y=3x^2$ に挟まれた領域（網掛け）で $f<0$ となり，放物線 $y=2x^2$ は原点近傍からこの領域へ入る．一方，原点を通る直線 $y=mx$ は十分小さい $|x|>0$ で必ず $f>0$ の領域に留まる．}\label{fig:03-peano-sign}
+\end{figure}
 
 \begin{physics}
 ポテンシャル $V\in C^2(U)$ をもつ力学系（共通の定数質量 $m>0$ をもつ座標系）の平衡点は $\nabla V(a)=0$ で特徴づけられる．平衡点まわりで変位 $h=x-a$ について Taylor 展開すると $V(a+h)=V(a)+\frac12 h^{\mathsf T}H_V(a)h+o(\norm h^2)$ を得る．$H_V(a)$ が正定値であれば $a$ は狭義の極小（安定平衡点）であり，対称行列 $H_V(a)$ の直交対角化（\chref{ch:02}）により 2 次近似系は固有値 $\lambda_j>0$ に対応する固有振動数 $\omega_j=\sqrt{\lambda_j/m}$ の独立な基準振動モードに分解される．一方，$H_V(a)$ が負の固有値をもつ（負定値または不定値）場合は，対応する固有ベクトル方向にエネルギーが下がるため不安定平衡点となる．

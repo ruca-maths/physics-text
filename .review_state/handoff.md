@@ -2,7 +2,7 @@
 
 - Batch: Batch 14 (`ch03/s02.tex`〜`ch03/s03.tex`, \S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理)
 - Open Issues: 0 件
-- Current Step: Agent 6 完了
+- Current Step: Agent 4 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -62,4 +62,12 @@
 - FOR_AGENT_4:
   - `ch03/s02.tex` 反例~\ref{cex:03-mvi-domain}(2) のスリット領域 $V$ と近接 2 点 $p_\eps,q_\eps$（スリットを挟むため直線で結べず $\theta$ が $\pm\pi$ に飛ぶ様子）は図示すると直観的理解が大きく進む。
   - `ch03/s03.tex` 反例~\ref{cex:03-peano-surface} の Peano の曲面で負値をとる領域（2 本の放物線 $y=x^2$ と $y=3x^2$ に挟まれた帯状領域）を $xy$ 平面の符号図で示すと有効。
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 4（図の探索・TikZ 作成）
+- STATUS: OK
+- 担当 Issue: 0 件
+- 挿入した図一覧（いずれも純粋 `tikz`、`preamble.tex` 既存ライブラリのみ使用、`lualatex` 単独コンパイル＆PNG 目視確認済み）:
+  - `ch03/s02.tex` `\label{fig:03-slit-domain}`（反例~\ref{cex:03-mvi-domain}(2) 直後、本文から `\ref{fig:03-slit-domain}` で参照）: 非凸スリット領域 $V$、除外される単位閉円板・負の実軸スリット、近接 2 点 $p_\eps,q_\eps$ と $V$ 内を迂回する際の $\Delta\theta\approx -2\pi$ を図示。
+  - `ch03/s03.tex` `\label{fig:03-peano-sign}`（反例~\ref{cex:03-peano-surface} 直後、本文から `\ref{fig:03-peano-sign}` で参照）: Peano の曲面 $f(x,y)=(y-x^2)(y-3x^2)$ の $xy$ 平面上の符号図（$f<0$ の帯状領域、$y=2x^2$、原点を通る直線 $y=mx$）。
 - NEW_ISSUE_PROPOSAL: なし
