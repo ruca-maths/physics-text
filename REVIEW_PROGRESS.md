@@ -433,4 +433,9 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt），静的検証 `STATIC_CHECK_OK`（環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: `ch03/s99.tex` の `physics` 環境内にある $\dvg E=\rho/\varepsilon_0$（SI 単位系寄り）を，次バッチ（`ch03/s99.tex`）にて `notation_and_conventions.md` §11 の Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$）と統一検討する
+- **次回開始地点**: `ch03/s99.tex`（第 3 章末：物理的解釈・注意と反例，150 行）の Agent 2 から開始（完了後に第 3 章全体完了→第 4 章へ移行）
