@@ -2,8 +2,8 @@
 
 本節では，自由構成・テンソル積・完備化といった多様な普遍的構成を統一的に捉える随伴関手を導入し，Hom 集合の自然同型・単位と余単位・普遍射による三つの同値な特徴づけを証明する．
 
-\begin{definition}[随伴]
-\index{ひだりずいはん@左随伴}\index{みぎずいはん@右随伴}%
+\begin{definition}[随伴]\label{def:06-adjunction}
+\index{ずいはん@随伴}\index{ひだりずいはん@左随伴}\index{みぎずいはん@右随伴}%
 関手 $F\colon\mathcal C\to\mathcal D$, $G\colon\mathcal D\to\mathcal C$ について，$A\in\mathcal C$, $B\in\mathcal D$ について自然な全単射
 \[
 \varphi_{A,B}\colon\mathcal D(FA,B)\xrightarrow{\ \cong\ }\mathcal C(A,GB)
@@ -21,40 +21,49 @@
 \end{enumerate}
 \end{example}
 
-\begin{theorem}[随伴の三つの定義]\label{thm:06-adjoint-defs}$F\colon\mathcal C\to\mathcal D$, $G\colon\mathcal D\to\mathcal C$ について，次のデータは互いに一対一に対応する．
+\begin{theorem}[随伴の三つの定義]\label{thm:06-adjoint-defs}
+\index{たんい@単位}\index{よたんい@余単位}\index{さんかくとうしき@三角等式}\index{ふへんしゃ@普遍射}%
+$F\colon\mathcal C\to\mathcal D$, $G\colon\mathcal D\to\mathcal C$ について，次のデータは互いに一対一に対応する．
 \begin{enumerate}
 \item[(a)] Hom 集合の自然な全単射 $\varphi\colon\mathcal D(FA,B)\cong\mathcal C(A,GB)$．
 \item[(b)] 自然変換 $\eta\colon\mathrm{Id}_{\mathcal C}\Rightarrow GF$（\textbf{単位}）と $\varepsilon\colon FG\Rightarrow\mathrm{Id}_{\mathcal D}$（\textbf{余単位}）で，\textbf{三角等式} $\varepsilon_{FA}\circ F(\eta_A)=\mathrm{id}_{FA}$, $G(\varepsilon_B)\circ\eta_{GB}=\mathrm{id}_{GB}$ を満たすもの．
-\item[(c)] 自然変換 $\eta\colon\mathrm{Id}\Rightarrow GF$ で，各 $\eta_A$ が $A$ から $G$ への\textbf{普遍射}であるもの：任意の $f\colon A\to GB$ に対し $f=G(g)\circ\eta_A$ となる $g\colon FA\to B$ が一意に存在する．
+\item[(c)] 自然変換 $\eta\colon\mathrm{Id}_{\mathcal C}\Rightarrow GF$ で，各 $\eta_A$ が $A$ から $G$ への\textbf{普遍射}であるもの：任意の $f\colon A\to GB$ に対し $f=G(g)\circ\eta_A$ となる $g\colon FA\to B$ が一意に存在する：
+\[
+\begin{tikzcd}[column sep=large]
+A \arrow[r,"\eta_A"] \arrow[dr,"f"'] & GFA \arrow[d,dashed,"G(g)"] & FA \arrow[d,dashed,"\exists!\,g"] \\
+ & GB & B
+\end{tikzcd}
+\]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{itemize}
-\item[(a)$\to$(b)] $\eta_A\defeq\varphi(\mathrm{id}_{FA})$, $\varepsilon_B\defeq\varphi^{-1}(\mathrm{id}_{GB})$．$\varphi$ の自然性は $\varphi(g\circ F(f))=\varphi(g)\circ f$, $\varphi(h\circ g)=G(h)\circ\varphi(g)$ を意味し，これより $\varphi(g)=G(g)\circ\eta_A$, $\varphi^{-1}(f)=\varepsilon_B\circ F(f)$．$\varphi^{-1}(\eta_A)=\mathrm{id}_{FA}$ を書き下すと第 1 の三角等式，$\varphi(\varepsilon_B)=\mathrm{id}_{GB}$ が第 2 の三角等式．$\eta,\varepsilon$ の自然性も上の二式から．
+\item[(a)$\to$(b)] $\eta_A\defeq\varphi(\mathrm{id}_{FA})$, $\varepsilon_B\defeq\varphi^{-1}(\mathrm{id}_{GB})$ とおく．$\varphi$ の自然性から $\varphi(g)=\varphi(g\circ\mathrm{id}_{FA})=G(g)\circ\eta_A$ および $\varphi^{-1}(f)=\varphi^{-1}(\mathrm{id}_{GB}\circ f)=\varepsilon_B\circ F(f)$ が成り立つ．$\varphi^{-1}(\eta_A)=\mathrm{id}_{FA}$ を書き下すと第 1 の三角等式，$\varphi(\varepsilon_B)=\mathrm{id}_{GB}$ が第 2 の三角等式を与える．また任意の $f\colon A'\to A$ に対し $GF(f)\circ\eta_{A'}=\varphi(F(f)\circ\mathrm{id}_{FA'})=\varphi(\mathrm{id}_{FA}\circ F(f))=\eta_A\circ f$ より $\eta$ は自然であり，双対に $\varepsilon$ も自然である．
 
-\item[(b)$\to$(c)] $f\colon A\to GB$ に対し $g\defeq\varepsilon_B\circ F(f)$ とおくと，$G(g)\eta_A=G(\varepsilon_B)GF(f)\eta_A=G(\varepsilon_B)\eta_{GB}f=f$（$\eta$ の自然性と第 2 の三角等式）．一意性：$G(g)\eta_A=f$ ならば $\varepsilon_BF(f)=\varepsilon_BFG(g)F(\eta_A)=g\,\varepsilon_{FA}F(\eta_A)=g$（$\varepsilon$ の自然性と第 1 の三角等式）．
+\item[(b)$\to$(c)] $f\colon A\to GB$ に対し $g\defeq\varepsilon_B\circ F(f)$ とおくと，$G(g)\circ\eta_A=G(\varepsilon_B)\circ GF(f)\circ\eta_A=G(\varepsilon_B)\circ\eta_{GB}\circ f=f$（$\eta$ の自然性と第 2 の三角等式）．一意性：$G(g)\circ\eta_A=f$ ならば $\varepsilon_B\circ F(f)=\varepsilon_B\circ FG(g)\circ F(\eta_A)=g\circ\varepsilon_{FA}\circ F(\eta_A)=g$（$\varepsilon$ の自然性と第 1 の三角等式）．
 
-\item[(c)$\to$(a)] $\varphi(g)\defeq G(g)\circ\eta_A$ は普遍性により全単射で，自然性は $\eta$ の自然性と $G$ の関手性から．
+\item[(c)$\to$(a)] $\varphi(g)\defeq G(g)\circ\eta_A$ は普遍性により全単射であり，射 $f\colon A'\to A$, $h\colon B\to B'$ に対し $\varphi(h\circ g\circ F(f))=G(h)\circ G(g)\circ GF(f)\circ\eta_{A'}=G(h)\circ G(g)\circ\eta_A\circ f=G(h)\circ\varphi(g)\circ f$ となるため自然性も従う．
 \end{itemize}
 
-これらの対応が互いに逆であることは，上の式 $\varphi(g)=G(g)\eta_A$ がどの方向でも保たれることから従う．
+これらの対応が互いに逆であることは，上の式 $\varphi(g)=G(g)\circ\eta_A$ がどの方向でも保たれることから従う．
 \end{proof}
 
-\begin{example}[自由ベクトル空間での単位・余単位・三角等式]
+\begin{example}[自由ベクトル空間での単位・余単位・三角等式]\label{ex:06-free-vect-unit}
 例~\ref{ex:06-adjunctions}(1) の随伴 $F\dashv U$ において，集合 $S$ に対する単位 $\eta_S\colon S\to U(\K^{(S)})$ は各元 $s\in S$ を基底ベクトル $e_s\in\K^{(S)}$ へ送る包含写像であり（これが普遍射：任意の写像 $f\colon S\to U(V)$ は $e_s\mapsto f(s)$ により一意な線形写像 $\K^{(S)}\to V$ へ延長される），ベクトル空間 $V$ に対する余単位 $\varepsilon_V\colon\K^{(U(V))}\to V$ は形式的一次結合 $\sum c_i[v_i]$ を $V$ 内の実際の和 $\sum c_i v_i$ へ評価する線形写像である．このとき三角等式は，基底元 $e_s$ に対し $\varepsilon_{F(S)}(F(\eta_S)(e_s))=\varepsilon_{F(S)}([e_s])=e_s$，$v\in V$ に対し $U(\varepsilon_V)(\eta_{U(V)}(v))=\varepsilon_V([v])=v$ と自明な恒等式に一致する．
 \end{example}
 
-\begin{proposition}\label{prop:06-adjoint-unique}左随伴（右随伴）は存在すれば自然同型を除いて一意である．
+\begin{proposition}\label{prop:06-adjoint-unique}
+左随伴（右随伴）は存在すれば自然同型を除いて一意である．
 \end{proposition}
 \begin{proof}
-$F\dashv G$, $F'\dashv G$ ならば $\mathcal D(FA,-)\cong\mathcal C(A,G-)\cong\mathcal D(F'A,-)$ が $A$ について自然で，米田埋め込み（$\mathcal D^\op$ についての系~\ref{cor:06-yoneda-embedding}）により $FA\cong F'A$ が自然に得られる．
+$F\dashv G$, $F'\dashv G$ ならば $\mathcal D(FA,-)\cong\mathcal C(A,G-)\cong\mathcal D(F'A,-)$ が $A$ について自然であり，米田埋め込み（$\mathcal D^\op$ についての系~\ref{cor:06-yoneda-embedding}）により $FA\cong F'A$ が自然に得られる．右随伴の一意性も双対である．
 \end{proof}
 
 \begin{proposition}[随伴の合成]\label{prop:06-adjoint-compose}
 $F\dashv G$（$\mathcal C\rightleftarrows\mathcal D$），$F'\dashv G'$（$\mathcal D\rightleftarrows\mathcal E$）ならば $F'F\dashv GG'$．
 \end{proposition}
 \begin{proof}
-$\mathcal E(F'FA,C)\cong\mathcal D(FA,G'C)\cong\mathcal C(A,GG'C)$ は自然な全単射の合成．
+$\mathcal E(F'FA,C)\cong\mathcal D(FA,G'C)\cong\mathcal C(A,GG'C)$ は自然な全単射の合成である．
 \end{proof}
 
 \subsection*{\S\ref{sec:06-4} の演習}
@@ -63,12 +72,13 @@ $\mathcal E(F'FA,C)\cong\mathcal D(FA,G'C)\cong\mathcal C(A,GG'C)$ は自然な�
 $\cat{Set}$ で $-\times B\dashv\cat{Set}(B,-)$（カリー化）を示し，単位と余単位を書け．
 \end{exercise}
 \begin{solution}
-$f\colon A\times B\to C$ に $a\mapsto f(a,\cdot)$ を対応させる．単位 $\eta_A(a)=(b\mapsto(a,b))$，余単位 $\varepsilon_C(g,b)=g(b)$（評価写像）．
+$f\colon A\times B\to C$ に $a\mapsto f(a,\cdot)$ を対応させる写像が自然な全単射 $\cat{Set}(A\times B,C)\cong\cat{Set}(A,\cat{Set}(B,C))$ を与える．単位は $\eta_A\colon A\to\cat{Set}(B,A\times B)$, $\eta_A(a)=(b\mapsto(a,b))$，余単位は $\varepsilon_C\colon\cat{Set}(B,C)\times B\to C$, $\varepsilon_C(g,b)=g(b)$（評価写像）である．
 \end{solution}
 
 \begin{exercise}\label{ex:06-s5-galois}
+\index{Galois せつぞく@Galois 接続}%
 前順序集合 $P,Q$ の間の単調写像（順序を保つ写像：$p\le p'\Rightarrow f(p)\le f(p')$）$f\colon P\to Q$, $g\colon Q\to P$ について，$f\dashv g\Leftrightarrow\forall p,q\ (f(p)\le q\Leftrightarrow p\le g(q))$（\textbf{Galois 接続}）を示し，$\lceil\cdot\rceil,\lfloor\cdot\rfloor\colon\R\to\Z$ と包含 $\iota\colon\Z\to\R$ について $\lceil\cdot\rceil\dashv\iota\dashv\lfloor\cdot\rfloor$ を確かめよ．
 \end{exercise}
 \begin{solution}
-射集合が高々一点なので自然な全単射は同値条件そのもの．$\lceil x\rceil\le n\Leftrightarrow x\le n$，$n\le x\Leftrightarrow n\le\lfloor x\rfloor$．
+射集合が高々一点なので自然な全単射 $Q(f(p),q)\cong P(p,g(q))$ は同値条件 $f(p)\le q\Leftrightarrow p\le g(q)$ そのものである．$\lceil x\rceil\le n\Leftrightarrow x\le\iota(n)$，$\iota(n)\le x\Leftrightarrow n\le\lfloor x\rfloor$ が成り立つ．
 \end{solution}

@@ -655,3 +655,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch06/s04.tex`〜`ch06/s06.tex`（\S 6.4〜\S 6.6，計 237 行）の Agent 2 から開始
+
+### Batch 31: `ch06/s04.tex`〜`ch06/s06.tex`（\S 6.4 極限と余極限・\S 6.5 随伴関手・\S 6.6 随伴と極限）
+- **Open Issues (ch06)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch06/s04.tex`, `ch06/s05.tex`, `ch06/s06.tex`)**: `STATIC_CHECK_OK`（`s04.tex`: `103 lines, begin/end=22/22, brace_diff=0, $=400 (even), labels=12, refs=13`；`s05.tex`: `84 lines, begin/end=17/17, brace_diff=0, $=232 (even), labels=9, refs=12`；`s06.tex`: `62 lines, begin/end=14/14, brace_diff=0, $=314 (even), labels=8, refs=9`；全 5,369 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設 `tikzcd` 普遍射図式（`thm:06-adjoint-defs`(c)）・新設ラベル 7 件・索引 17 件・`\cat{Vect}_\K` 表記統一・`thm:06-limits-from-products` / `prop:06-pointwise-limit` / `prop:06-mono-pullback` / `thm:06-adjoint-defs` / `thm:06-RAPL` / `lem:06-universal-to-adjoint` / `lem:06-initial` / `thm:06-GAFT` および各演習解答の証明行間補完と箇条書き構造化を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch06/s07.tex`〜`ch06/s09.tex`・`ch06/s99.tex`（\S 6.7〜\S 6.9・物理的解釈・注意と反例・章末演習・文献，計 293 行，完了で第 6 章完結）の Agent 2 から開始
