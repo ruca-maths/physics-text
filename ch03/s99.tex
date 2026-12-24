@@ -1,6 +1,8 @@
 \section*{物理的解釈・注意と反例}
 \addcontentsline{toc}{section}{物理的解釈・注意と反例}
 
+本章で構築した多変数の微積分とベクトル解析（\S\ref{sec:03-1}--\S\ref{sec:03-8}）は，力学・電磁気学・熱力学・統計力学の基本法則を記述する共通の言語を与える．本節では主要な物理的対応と，仮定を外したときに成り立たなくなる代表的な反例を整理する．
+
 \begin{physics}
 \textbf{保存力とポテンシャル．}
 力の場 $F$ が\emph{保存力}であるとは，任意の閉曲線に沿った仕事 $\int_\gamma F\cdot\dd x$ が $0$ であることをいい，定理~\ref{thm:03-potential} によりこれは $F=-\nabla V$ と同値である．星形領域では「$\rot F=0$」が保存力であるための十分条件になる（定理~\ref{thm:03-poincare}）．しかし例~\ref{ex:03-winding} のように，穴のある領域では局所的な条件 $\rot F=0$ から大域的なポテンシャルは得られない．この障害は de Rham コホモロジー（\chref{ch:18}, \chref{ch:20}）として定式化され，Aharonov--Bohm 効果（\chref{ch:61}）はその量子力学的な現れである．
@@ -12,18 +14,18 @@
 状態方程式 $F(p,V,T)=0$ で偏導関数が $0$ でない点の近くでは，陰関数定理により各変数を他の二変数の $C^1$ 関数として解ける．物理の文献の記法 $(\partial p/\partial V)_T$ は「$T$ を固定して $V$ の関数とみた $p$ の導関数」の意味であり，陰関数定理がその存在を保証する（演習~\ref{ex:03-thermo}，\chref{ch:46}）．
 
 \textbf{Gauss の法則と保存則．}
-電荷密度 $\rho$ が作る電場 $E$ は $\dvg E=\rho/\varepsilon_0$ を満たし，発散定理により閉曲面を通る電場の流束は内部の全電荷に比例する（演習~\ref{ex:03-s8-flux}）．連続の方程式 $\partial_t\rho+\dvg j=0$ を領域 $\Omega$ で積分すると，$\frac{\dd}{\dd t}\int_\Omega\rho=-\int_{\partial\Omega}j\cdot\nu\,\dd S$（積分記号下の微分と発散定理）となり，電荷の局所的な保存を表す．Stokes の定理は Faraday の電磁誘導の法則の積分形と微分形を結ぶ（\chref{ch:40}）．
+電荷密度 $\rho$ が作る電場 $E$ は，本書の Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$）では $\dvg E=\rho$（SI 単位系では $\dvg E=\rho/\varepsilon_0$）を満たし，発散定理により閉曲面を通る電場の流束は内部の全電荷に等しい（演習~\ref{ex:03-s8-flux}）．連続の方程式 $\partial_t\rho+\dvg j=0$ を時間によらない領域 $\Omega$ で積分すると，$\frac{\dd}{\dd t}\int_\Omega\rho\,\dd V=-\int_{\partial\Omega}j\cdot\nu\,\dd S$（積分記号下の微分と発散定理）となり，電荷の局所的な保存を表す．Stokes の定理は Faraday の電磁誘導の法則の積分形と微分形を結ぶ（\chref{ch:40}）．
 
 \textbf{Gauss 積分と統計力学．}
-正定値行列 $A$ についての $\int e^{-x^{\mathsf T}Ax}\dd x=\pi^{n/2}(\det A)^{-1/2}$（演習~\ref{ex:03-s7-gaussian-matrix}）は，調和振動子系の古典分配関数や，Gauss 型確率分布の正規化定数の計算の基礎である（\chref{ch:10}, \chref{ch:50}）．
+実対称正定値行列 $A\in M_n(\R)$ についての $\int_{\R^n} e^{-x^{\mathsf T}Ax}\,\dd x=\pi^{n/2}(\det A)^{-1/2}$（演習~\ref{ex:03-s7-gaussian-matrix}）は，調和振動子系の古典分配関数や，Gauss 型確率分布の正規化定数の計算の基礎である（\chref{ch:10}, \chref{ch:50}）．
 \end{physics}
 
-\begin{counterexample}[反例]\label{rem:03-counter}
+\begin{counterexample}[本章の代表的な反例と落とし穴]\label{rem:03-counter}
 \begin{enumerate}
 \item \emph{偏微分可能でも連続とは限らない．} 例~\ref{ex:03-partial-not-diff}．
 \item \emph{2 階偏導関数の順序．} 例~\ref{ex:03-schwarz-counter}．
 \item \emph{逆関数定理は局所的．} 演習~\ref{ex:03-s4-inverse-global}：各点で $Df$ が可逆でも大域的に単射とは限らない．
-\item \emph{Hesse 行列が退化すると判定できない．} $x^2+y^4$, $x^2-y^4$．
+\item \emph{Hesse 行列が退化すると極値判定ができない．} $f_\pm(x,y)=x^2\pm y^4$ はともに原点で $\nabla f_\pm(0,0)=0$ かつ $H_{f_\pm}(0,0)=\mathrm{diag}(2,0)$（半正定値で退化）だが，$f_+$ は原点で厳密な極小値，$f_-$ は鞍点をとる．
 \item \emph{累次積分の順序を交換できない例．} $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ について $\int_0^1\int_0^1f\,\dd y\,\dd x=\frac\pi4$, $\int_0^1\int_0^1f\,\dd x\,\dd y=-\frac\pi4$（$f$ は原点の近くで有界でなく，Riemann 可積分でない）．
 \end{enumerate}
 \end{counterexample}
@@ -33,14 +35,14 @@
 以下の章末演習では，本章の複数の節にまたがる総合問題および物理への直接的な応用を扱う．
 
 \begin{exercise}\label{ex:03-thermo}
-$F(p,V,T)=0$ で $\partial_pF,\partial_VF,\partial_TF$ がすべて $0$ でない点の近くで，陰関数定理により $p=p(V,T)$, $V=V(T,p)$, $T=T(p,V)$ と書けるとき
+$C^1$ 級関数 $F(p,V,T)$ が $F(p,V,T)=0$ を満たし，$\partial_pF,\partial_VF,\partial_TF$ がすべて $0$ でない点の近くで，陰関数定理により $p=p(V,T)$, $V=V(T,p)$, $T=T(p,V)$ と書けるとき
 \[
 \Bigl(\frac{\partial p}{\partial V}\Bigr)_T\Bigl(\frac{\partial V}{\partial T}\Bigr)_p\Bigl(\frac{\partial T}{\partial p}\Bigr)_V=-1
 \]
 を示せ．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:03-implicit} の導関数の式から $(\partial p/\partial V)_T=-\partial_VF/\partial_pF$ など．三つの積は $(-1)^3\frac{\partial_VF}{\partial_pF}\frac{\partial_TF}{\partial_VF}\frac{\partial_pF}{\partial_TF}=-1$．
+定理~\ref{thm:03-implicit} の導関数の式から $(\partial p/\partial V)_T=-\partial_VF/\partial_pF$，同様に $(\partial V/\partial T)_p=-\partial_TF/\partial_VF$，$(\partial T/\partial p)_V=-\partial_pF/\partial_TF$ を得る．これら三つの積は $(-1)^3\frac{\partial_VF}{\partial_pF}\frac{\partial_TF}{\partial_VF}\frac{\partial_pF}{\partial_TF}=-1$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:03-counter-iterated}
@@ -51,10 +53,15 @@ $\partial_y\frac y{x^2+y^2}=\frac{x^2-y^2}{(x^2+y^2)^2}$ から，$x>0$ のと�
 \end{solution}
 
 \begin{exercise}\label{ex:03-moment-inertia}
-密度一様（全質量 $M$）の半径 $R$ の球の，中心を通る軸のまわりの\textbf{慣性モーメント}\index{かんせいもーめんと@慣性モーメント}（軸からの距離 $d_\perp$ の $2$ 乗に質量密度 $\rho$ を掛けて体積積分した量 $\int_{B_R}\rho\,d_\perp^2\,\dd V$；\chref{ch:36} で剛体の慣性テンソルとして一般化する）が $\frac25MR^2$ であることを球座標で示せ．
+密度一様（全質量 $M$）の半径 $R>0$ の閉球 $B_R\defeq\bar B(0,R)\subset\R^3$ の，中心を通る軸のまわりの\textbf{慣性モーメント}\index{かんせいもーめんと@慣性モーメント}（軸からの距離 $d_\perp$ の $2$ 乗に質量密度 $\rho$ を掛けて体積積分した量 $\int_{B_R}\rho\,d_\perp^2\,\dd V$；\chref{ch:36} で剛体の慣性テンソルとして一般化する）が $\frac25MR^2$ であることを球座標で示せ．
 \end{exercise}
 \begin{solution}
-$\rho=M/(\frac43\pi R^3)$，$I=\rho\int_{B_R}(x^2+y^2)=\rho\int_0^R\int_0^\pi\int_0^{2\pi}r^2\sin^2\theta\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r=\rho\cdot\frac{R^5}5\cdot\frac43\cdot2\pi=\frac25MR^2$．
+回転対称性より軸を $z$ 軸にとれるので $d_\perp^2=x^2+y^2$ であり，一様密度は $\rho=M/(\frac43\pi R^3)$ である．球座標への変数変換と $\int_0^\pi\sin^3\theta\,\dd\theta=\int_{-1}^1(1-t^2)\,\dd t=\frac43$（$t=\cos\theta$）を用いて
+\begin{align*}
+I&=\rho\int_{B_R}(x^2+y^2)\,\dd V=\rho\int_0^R\int_0^\pi\int_0^{2\pi}r^2\sin^2\theta\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r\\
+&=\rho\cdot\frac{R^5}{5}\cdot\frac{4}{3}\cdot 2\pi=\frac{2}{5}MR^2
+\end{align*}
+を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s99-cutoff}
@@ -65,18 +72,23 @@ $\rho=M/(\frac43\pi R^3)$，$I=\rho\int_{B_R}(x^2+y^2)=\rho\int_0^R\int_0^\pi\in
 \end{solution}
 
 \begin{exercise}\label{ex:03-s99-legendre-multivar}
-$f(x)\defeq\sqrt{1+\norm x^2}$（$x\in\R^n$）について，(1) $\nabla f(x)$ と Hesse 行列 $H_f(x)$ を計算し $H_f(x)>0$ を示せ．(2) $\nabla f\colon\R^n\to B(0,1)$ が全単射であることを確かめ，Legendre 変換 $f^*(p)\defeq\sup_{x\in\R^n}(p\cdot x-f(x))$ が $\norm p<1$ で $f^*(p)=-\sqrt{1-\norm p^2}$ となること，および $H_{f^*}(\nabla f(x))=H_f(x)^{-1}$ を直接計算で確かめよ．
+$f(x)\defeq\sqrt{1+\norm x^2}$（$x\in\R^n$）について，次を示せ．
+\begin{enumerate}
+\item $\nabla f(x)$ と Hesse 行列 $H_f(x)$ を計算し，$H_f(x)>0$ を示せ．
+\item $\nabla f\colon\R^n\to B(0,1)$ が全単射であることを確かめ，Legendre 変換 $f^*(p)\defeq\sup_{x\in\R^n}(p\cdot x-f(x))$ が $\norm p<1$ で $f^*(p)=-\sqrt{1-\norm p^2}$ となること，および $H_{f^*}(\nabla f(x))=H_f(x)^{-1}$ を直接計算で確かめよ．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) $\nabla f(x)=\frac{x}{\sqrt{1+\norm x^2}}$，成分ごとの微分により
+\begin{enumerate}
+\item $\nabla f(x)=\frac{x}{\sqrt{1+\norm x^2}}$，成分ごとの微分により
 \[
 H_f(x)=\frac{1}{(1+\norm x^2)^{3/2}}\bigl((1+\norm x^2)I_n-xx^{\mathsf T}\bigr).
 \]
 任意の $v\in\R^n\setminus\{0\}$ に対し Cauchy--Schwarz の不等式から $v^{\mathsf T}H_f(x)v=\frac{\norm v^2+\norm v^2\norm x^2-(v\cdot x)^2}{(1+\norm x^2)^{3/2}}\ge\frac{\norm v^2}{(1+\norm x^2)^{3/2}}>0$ ゆえ $H_f(x)$ は正定値である．
-
-(2) 任意の $x$ で $\norm{\nabla f(x)}<1$ であり，$p\in B(0,1)$ に対し $\nabla f(x)=p$ は $x=\frac{p}{\sqrt{1-\norm p^2}}$ とただ一通りに解ける．$\varphi_p(x)=f(x)-p\cdot x$ は凸（命題~\ref{prop:03-convex}(2)）ゆえ $x(p)=\frac{p}{\sqrt{1-\norm p^2}}$ で最小値をとり，$f^*(p)=p\cdot x(p)-f(x(p))=\frac{\norm p^2-1}{\sqrt{1-\norm p^2}}=-\sqrt{1-\norm p^2}$（$\norm p<1$；なお $\norm p=1$ で $f^*(p)=0$，$\norm p>1$ で $+\infty$）．
+\item 任意の $x$ で $\norm{\nabla f(x)}<1$ であり，$p\in B(0,1)$ に対し $\nabla f(x)=p$ は $x=\frac{p}{\sqrt{1-\norm p^2}}$ とただ一通りに解ける．$\varphi_p(x)=f(x)-p\cdot x$ は $H_{\varphi_p}=H_f>0$ より凸（命題~\ref{prop:03-convex}(2)）であり，臨界点 $x(p)=\frac{p}{\sqrt{1-\norm p^2}}$ は大域的最小点となる（命題~\ref{prop:03-convex}(3)）．よって $f^*(p)=p\cdot x(p)-f(x(p))=\frac{\norm p^2-1}{\sqrt{1-\norm p^2}}=-\sqrt{1-\norm p^2}$（$\norm p<1$；なお $\norm p=1$ で $f^*(p)=0$，$\norm p>1$ で $+\infty$）．
 
 また $\nabla f^*(p)=\frac{p}{\sqrt{1-\norm p^2}}$ より $H_{f^*}(p)=\frac{1}{(1-\norm p^2)^{3/2}}\bigl((1-\norm p^2)I_n+pp^{\mathsf T}\bigr)$ である．$p=\nabla f(x)$ では $1-\norm p^2=(1+\norm x^2)^{-1}$ ゆえ $H_{f^*}(\nabla f(x))=(1+\norm x^2)^{1/2}(I_n+xx^{\mathsf T})$ となり，$H_{f^*}(\nabla f(x))H_f(x)=(1+\norm x^2)^{-1}(I_n+xx^{\mathsf T})((1+\norm x^2)I_n-xx^{\mathsf T})=I_n$ が成り立つ．
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:03-s99-helix-frenet}
@@ -96,7 +108,7 @@ B(s)=T(s)\times N(s)=\frac{1}{v}\Bigl(b\sin\frac{s}{v},\ -b\cos\frac{s}{v},\ a\B
 \end{solution}
 
 \begin{exercise}\label{ex:03-s99-green-3rd}
-基本領域（または球・貼り合わせ領域）$\Omega\subset\R^3$ とその内点 $a\in\Omega^\circ$，および $\Omega$ の近傍で $C^2$ 級の関数 $u$ に対し，$\Omega_\varepsilon\defeq\Omega\setminus B(a,\varepsilon)$ 上で $u$ と $v(x)\defeq\frac{1}{4\pi\norm{x-a}}$ に Green の第二恒等式（命題~\ref{prop:03-green-identities}(2)）を適用し $\varepsilon\to+0$ の極限をとることで，\textbf{Green の第三恒等式}
+基本領域（または球・貼り合わせ領域）$\Omega\subset\R^3$ とその内点 $a\in\Omega^\circ$，および $\Omega$ の近傍で $C^2$ 級の関数 $u$ に対し，$\Omega_\varepsilon\defeq\Omega\setminus B(a,\varepsilon)$（図~\ref{fig:03-green-3rd}）上で $u$ と $v(x)\defeq\frac{1}{4\pi\norm{x-a}}$ に Green の第二恒等式（命題~\ref{prop:03-green-identities}(2)）を適用し $\varepsilon\to+0$ の極限をとることで，\textbf{Green の第三恒等式}\index{Greenのだいさんこうとうしき@Green の第三恒等式}
 \[
 u(a)=-\int_\Omega\frac{\Delta u(x)}{4\pi\norm{x-a}}\,\dd V(x)+\int_{\partial\Omega}\Bigl(\frac{1}{4\pi\norm{x-a}}\frac{\partial u}{\partial\nu}(x)-u(x)\frac{\partial}{\partial\nu}\frac{1}{4\pi\norm{x-a}}\Bigr)\,\dd S(x)
 \]
@@ -105,32 +117,57 @@ u(a)=-\int_\Omega\frac{\Delta u(x)}{4\pi\norm{x-a}}\,\dd V(x)+\int_{\partial\Ome
 \begin{solution}
 $x\ne a$ で $\Delta v(x)=0$（例：球座標 Laplacian で $r=\norm{x-a}$ に対し $\frac{1}{r^2}\frac{\dd}{\dd r}(r^2(-r^{-2}))=0$）．$\bar B(a,\varepsilon)\subset\Omega^\circ$ なる $\varepsilon>0$ について $\Omega_\varepsilon$ に Green の第二恒等式を適用すると（$\Omega_\varepsilon$ は $a$ を取り巻く貼り合わせ領域で $\partial\Omega_\varepsilon=\partial\Omega\cup\partial B(a,\varepsilon)$），
 \[
-\int_{\Omega_\varepsilon}v\Delta u\,\dd V=\int_{\partial\Omega}\Bigl(v\frac{\partial u}{\partial\nu}-u\frac{\partial v}{\partial\nu}\Bigr)\dd S+\int_{\partial B(a,\varepsilon)}\Bigl(v\frac{\partial u}{\partial\nu_{\text{in}}}-u\frac{\partial v}{\partial\nu_{\text{in}}}\Bigr)\dd S
+\int_{\Omega_\varepsilon}v\Delta u\,\dd V=\int_{\partial\Omega}\Bigl(v\frac{\partial u}{\partial\nu}-u\frac{\partial v}{\partial\nu}\Bigr)\dd S+\int_{\partial B(a,\varepsilon)}\Bigl(v\frac{\partial u}{\partial\nu_{\mathrm{in}}}-u\frac{\partial v}{\partial\nu_{\mathrm{in}}}\Bigr)\dd S
 \]
-を得る．ここで $\Omega_\varepsilon$ の内側の境界面 $\partial B(a,\varepsilon)$ における外向き単位法線は $a$ の向き $\nu_{\text{in}}(x)=-\frac{x-a}{\varepsilon}$ である．
+を得る．ここで $\Omega_\varepsilon$ の内側の境界面 $\partial B(a,\varepsilon)$ における外向き単位法線は $a$ の向き $\nu_{\mathrm{in}}(x)=-\frac{x-a}{\varepsilon}$ である．
 
-$x\in\partial B(a,\varepsilon)$ 上で $v=\frac{1}{4\pi\varepsilon}$，$\frac{\partial v}{\partial\nu_{\text{in}}}=\nabla v(x)\cdot\nu_{\text{in}}(x)=\bigl(-\frac{x-a}{4\pi\varepsilon^3}\bigr)\cdot\bigl(-\frac{x-a}{\varepsilon}\bigr)=\frac{1}{4\pi\varepsilon^2}$ ゆえ，$\bigl|\int_{\partial B(a,\varepsilon)}v\frac{\partial u}{\partial\nu_{\text{in}}}\,\dd S\bigr|\le\frac{4\pi\varepsilon^2}{4\pi\varepsilon}\max_{\bar\Omega}\norm{\nabla u}\to0$ かつ $u$ の連続性より $\int_{\partial B(a,\varepsilon)}u\frac{\partial v}{\partial\nu_{\text{in}}}\,\dd S=\frac{1}{4\pi\varepsilon^2}\int_{\partial B(a,\varepsilon)}u\,\dd S\to u(a)$（$\varepsilon\to+0$）．
+$x\in\partial B(a,\varepsilon)$ 上で $v=\frac{1}{4\pi\varepsilon}$，$\frac{\partial v}{\partial\nu_{\mathrm{in}}}=\nabla v(x)\cdot\nu_{\mathrm{in}}(x)=\bigl(-\frac{x-a}{4\pi\varepsilon^3}\bigr)\cdot\bigl(-\frac{x-a}{\varepsilon}\bigr)=\frac{1}{4\pi\varepsilon^2}$ ゆえ，$\bigl|\int_{\partial B(a,\varepsilon)}v\frac{\partial u}{\partial\nu_{\mathrm{in}}}\,\dd S\bigr|\le\frac{4\pi\varepsilon^2}{4\pi\varepsilon}\max_{\bar\Omega}\norm{\nabla u}\to0$ かつ $u$ の点 $a$ における連続性より $\bigl|\frac{1}{4\pi\varepsilon^2}\int_{\partial B(a,\varepsilon)}u\,\dd S-u(a)\bigr|\le\max_{x\in\partial B(a,\varepsilon)}|u(x)-u(a)|\to0$，すなわち $\int_{\partial B(a,\varepsilon)}u\frac{\partial v}{\partial\nu_{\mathrm{in}}}\,\dd S\to u(a)$（$\varepsilon\to+0$）である．
 
 命題~\ref{prop:03-radial-int}(2)（$\alpha=1<3$）より左辺は広義積分 $\int_\Omega v\Delta u\,\dd V$ に収束するため，$\varepsilon\to+0$ で主張の等式を得る．
 \end{solution}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % 外側の領域 \Omega
+  \draw[thick,fill=black!6] plot[smooth cycle,tension=0.8]
+    coordinates {(-2.4,-0.8) (-1.7,1.4) (0.6,1.7) (2.5,0.8) (2.2,-1.2) (0.1,-1.6)};
+  \node at (-1.55,0.85) {$\Omega_\varepsilon$};
+  \node at (2.25,1.25) {$\partial\Omega$};
+  % 外側境界の外向き法線 \nu
+  \draw[thick,->] (2.25,0.15) -- (3.05,0.35) node[right] {$\nu$};
+  % くり抜き球 B(a,\varepsilon)
+  \draw[thick,fill=white] (0.1,0.0) circle (0.85);
+  \fill (0.1,0.0) circle (1.6pt) node[below left] {$a$};
+  % 半径 \varepsilon
+  \draw[thin,dashed] (0.1,0.0) -- ({0.1+0.85*cos(135)},{0.85*sin(135)});
+  \node[above right,inner sep=1pt] at (-0.28,0.22) {$\varepsilon$};
+  % 内側境界 \partial B(a,\varepsilon) と \Omega_\varepsilon の外向き法線 \nu_{\mathrm{in}}
+  \draw[thick,->] ({0.1+0.85*cos(-20)},{0.85*sin(-20)}) -- ({0.1+0.35*cos(-20)},{0.35*sin(-20)});
+  \node[below] at (0.62,-0.25) {$\nu_{\mathrm{in}}$};
+  \node[below] at (0.1,-0.92) {$\partial B(a,\varepsilon)$};
+\end{tikzpicture}
+\caption{Green の第三恒等式（演習~\ref{ex:03-s99-green-3rd}）におけるくり抜き領域 $\Omega_\varepsilon=\Omega\setminus B(a,\varepsilon)$ の断面模式図．内側境界 $\partial B(a,\varepsilon)$ 上での $\Omega_\varepsilon$ の外向き単位法線 $\nu_{\mathrm{in}}$ は中心 $a$ を向く．}
+\label{fig:03-green-3rd}
+\end{figure}
+
 \begin{exercise}\label{ex:03-s99-dirichlet-principle}
-基本領域（または球）$\Omega\subset\R^3$ 上の調和関数 $u$（$\Delta u=0$）と，同じ境界値 $v|_{\partial\Omega}=u|_{\partial\Omega}$ を満たす任意の $C^2$ 級関数 $v$ に対して，Dirichlet エネルギーの最小性（\textbf{Dirichlet 原理}）
+$\Omega=\overline{\Omega^\circ}$ を満たす基本領域（または閉球）$\Omega\subset\R^3$ の近傍で $C^2$ 級の関数 $u,v$ に対し，$u$ が調和関数（$\Delta u=0$）かつ同じ境界値 $v|_{\partial\Omega}=u|_{\partial\Omega}$ を満たすとする．このとき Dirichlet エネルギーの最小性（\textbf{Dirichlet 原理}\index{Dirichletげんり@Dirichlet 原理}）
 \[
 \int_\Omega\norm{\nabla v}^2\,\dd V\ge\int_\Omega\norm{\nabla u}^2\,\dd V
 \]
-を示し，$\Omega^\circ$ が連結のとき等号は $v\equiv u$ に限ることを確かめよ．
+を示し，$\Omega^\circ$ が空でない連結開集合のとき等号は $\Omega$ 上で $v\equiv u$ に限ることを確かめよ．
 \end{exercise}
 \begin{solution}
 $w\defeq v-u$ とおくと $w|_{\partial\Omega}=0$ である．$\norm{\nabla v}^2=\norm{\nabla u+\nabla w}^2=\norm{\nabla u}^2+2\nabla u\cdot\nabla w+\norm{\nabla w}^2$ を $\Omega$ 上で積分すると，Green の第一恒等式（命題~\ref{prop:03-green-identities}(2)）より
 \[
 \int_\Omega\nabla u\cdot\nabla w\,\dd V=\int_{\partial\Omega}w\frac{\partial u}{\partial\nu}\,\dd S-\int_\Omega w\,\Delta u\,\dd V=0
 \]
-である（$\Delta u=0$ かつ $w|_{\partial\Omega}=0$）．よって $\int_\Omega\norm{\nabla v}^2\,\dd V=\int_\Omega\norm{\nabla u}^2\,\dd V+\int_\Omega\norm{\nabla w}^2\,\dd V\ge\int_\Omega\norm{\nabla u}^2\,\dd V$ を得る．等号が成り立つのは $\nabla w\equiv0$ のときに限り，$\Omega^\circ$ が連結かつ $w|_{\partial\Omega}=0$ ならば $w\equiv0$ すなわち $v\equiv u$ である．
+である（$\Delta u=0$ かつ $w|_{\partial\Omega}=0$）．よって $\int_\Omega\norm{\nabla v}^2\,\dd V=\int_\Omega\norm{\nabla u}^2\,\dd V+\int_\Omega\norm{\nabla w}^2\,\dd V\ge\int_\Omega\norm{\nabla u}^2\,\dd V$ を得る．等号が成り立つのは $\int_\Omega\norm{\nabla w}^2\,\dd V=0$ のときに限り，$\norm{\nabla w}^2\ge0$ の連続性よりこれは $\Omega^\circ$ 上で $\nabla w\equiv0$ と同値である．$\Omega^\circ$ が空でない連結開集合ならば $w$ は $\Omega^\circ$ 上で定数となり，さらに $w$ の連続性と $\Omega=\overline{\Omega^\circ}$ および境界条件 $w|_{\partial\Omega}=0$（$\Omega$ は有界ゆえ $\partial\Omega\ne\emptyset$）から，この定数は $0$ であり $\Omega$ 上で $w\equiv0$ すなわち $v\equiv u$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s99-yukawa}
-$\mu>0$ に対し $\R^3\setminus\{0\}$ 上の Yukawa ポテンシャル $u(x)\defeq\frac{e^{-\mu r}}{r}$（$r=\norm x$）を考える．球座標の Laplacian 公式を用いて $\Delta u=\mu^2 u$（$x\ne0$）を示し，さらに $\lim_{\varepsilon\to+0}\int_{\partial B(0,\varepsilon)}\frac{\partial u}{\partial\nu}\,\dd S=-4\pi$ を確かめよ（$\nu=x/\varepsilon$ は $B(0,\varepsilon)$ の外向き単位法線）．
+$\mu>0$ に対し $\R^3\setminus\{0\}$ 上の\textbf{Yukawa ポテンシャル}\index{Yukawaぽてんしゃる@Yukawa ポテンシャル} $u(x)\defeq\frac{e^{-\mu r}}{r}$（$r=\norm x$）を考える．球座標の Laplacian 公式を用いて $\Delta u=\mu^2 u$（$x\ne0$）を示し，さらに $\lim_{\varepsilon\to+0}\int_{\partial B(0,\varepsilon)}\frac{\partial u}{\partial\nu}\,\dd S=-4\pi$ を確かめよ（$\nu=x/\varepsilon$ は $B(0,\varepsilon)$ の外向き単位法線）．
 \end{exercise}
 \begin{solution}
 $u$ は $r$ のみに依存するから，球座標 Laplacian（\S\ref{sec:03-8}）より $\Delta u=\frac{1}{r^2}\frac{\dd}{\dd r}(r^2 u'(r))$ である．$u'(r)=-\frac{\mu r+1}{r^2}e^{-\mu r}$ すなわち $r^2 u'(r)=-(\mu r+1)e^{-\mu r}$ ゆえ，これを微分すると $\bigl(-\mu+\mu(\mu r+1)\bigr)e^{-\mu r}=\mu^2 r e^{-\mu r}$，したがって $\Delta u=\mu^2\frac{e^{-\mu r}}{r}=\mu^2 u$ となる．また半径 $\varepsilon>0$ の球面 $\partial B(0,\varepsilon)$ 上で $\frac{\partial u}{\partial\nu}=\nabla u(x)\cdot\frac{x}{\varepsilon}=u'(\varepsilon)=-\frac{\mu\varepsilon+1}{\varepsilon^2}e^{-\mu\varepsilon}$ であるから，
