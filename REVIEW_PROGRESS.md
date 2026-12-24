@@ -835,3 +835,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch09/s00.tex`〜`ch09/s02.tex`（導入と動機付け・\S 9.1 ノルム空間・Banach 空間・有界作用素・\S 9.2 Baire の定理の帰結，計 189 行）の Agent 2 から開始
+
+### Batch 41: `ch09/s00.tex`〜`ch09/s02.tex`（導入と動機付け・\S 9.1 ノルム空間・Banach 空間・有界作用素・\S 9.2 Baire の定理の帰結）
+- **Open Issues (ch09)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09/s00.tex`, `ch09/s01.tex`, `ch09/s02.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 TikZ 図 `fig:09-baire-consequences` を含む）および `STATIC_CHECK_OK`（`s00.tex`: `13 lines, begin/end=1/1, brace_diff=0, $=14 (even), labels=0, refs=12`；`s01.tex`: `130 lines, begin/end=21/21, brace_diff=0, $=562 (even), labels=12, refs=14`；`s02.tex`: `101 lines, begin/end=16/16, brace_diff=0, $=264 (even), labels=10, refs=23`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch09` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；厳密性修正：`prop:09-completion` 証明中のスカラー絶対値誤記 `|a\hat x-b\hat x|` をノルム評価 `\norm{a\hat x-b\hat y}\le |a|\norm{\hat x-\hat y}+|a-b|\norm{\hat y}` に修正・`thm:09-ubp` / `cor:09-pointwise-limit` で終域 $Y$ が一般のノルム空間で成立することを明記；新設ラベル 3 件（`fig:09-baire-consequences`, `rem:09-closed-graph-physics`, `ex:09-fourier-div`）・索引 10 件・新設 TikZ 図 `fig:09-baire-consequences`（Baire の範疇定理から三大基本定理への依存関係図）・`prop:09-bounded` / `thm:09-unit-ball` / `prop:09-quotient` / `thm:09-blt` / `prop:09-neumann` / `ex:09-s1-c0` / `thm:09-ubp` / `thm:09-open-mapping` / `thm:09-closed-graph` / `cor:09-pointwise-limit` / `ex:09-s2-norm-equiv` の証明・解答行間補完・`\paragraph{約束．}` / `\emph{存在．}` / `\emph{一意性．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s03.tex`（\S 9.3 Hahn--Banach の定理と双対空間，170 行）の Agent 2 から開始
