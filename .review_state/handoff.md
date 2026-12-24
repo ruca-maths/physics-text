@@ -69,3 +69,11 @@
 - `FOR_AGENT_4:`
   - `cex:03-improper-fubini-fail` の $(0,1)^2$ 上での符号分布（$x>y$ で正，$x<y$ で負）と矩形列 $Q_k$ の配置図は直感的理解に有効．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+### Agent 4（図の探索・TikZ 作成）
+- `STATUS: OK`
+- 追加した図（計2枚，すべて `tikz`，`preamble.tex` 既存ライブラリのみで実装，既存 `\label` 保持，本文に `\ref{fig:...}` を追記）:
+  - `ch03/s05.tex` `fig:03-homotopy-line`（`ex:03-winding` 直後，`physics` 直前）: 2パネル構成．(a) 命題~\ref{prop:03-homotopy-line} の端点 $p,q$ 固定の曲線変形 $H(s,t)$ と $\partial_t H, \partial_s H$，(b) 例~\ref{ex:03-winding} の $U=\R^2\setminus\{0\}$ 上の回転場 $F$ と単位円 $\gamma$（$\int_\gamma F\cdot\dd x=2\pi$）．※星形領域の図は `ch03/s01.tex` `fig:03-convex-star-path` と重複するため見送り．
+  - `ch03/s06.tex` `fig:03-improper-fubini-fail`（`cex:03-improper-fubini-fail` 直後）: $U=(0,1)^2$ 上の $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ の符号分布（$x>y$ で正，$x<y$ で負，$x=y$ で $0$）と互いに素な矩形列 $Q_k$（$k=1,\dots,5$，$Q_1,Q_2,Q_3$ に引き出しラベル付き）．
+- 検証結果: `/tmp/test_figs_s05_s06.tex` にて単独 `lualatex` コンパイル成功（EXIT=0，Overfull/Error なし），`pdftoppm` 変換後の PNG を `view_file` で視認確認し，ラベルの重なり・はみ出し・文字切れを解消済み（一時ファイルは `/tmp/` のみ，リポジトリ内への混入なし）．
+- `NEW_ISSUE_PROPOSAL:` なし（`active_issues.md` の Open Issues は 0 件）．

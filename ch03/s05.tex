@@ -270,7 +270,7 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 一般の点 $x_0\in U$ に関して星形な開集合 $U$ についても，平行移動 $y\mapsto x_0+y$ で原点中心に帰着させることにより（具体的には $\varphi(x)\defeq\int_0^1 F\bigl(x_0+t(x-x_0)\bigr)\cdot(x-x_0)\,\dd t$ とおけばよい），定理~\ref{thm:03-poincare} とまったく同じ結論が成り立つ．特に空でない凸開集合は任意の $x_0\in U$ に関して星形である（注意~\ref{rem:03-convex-star-path}）から，凸領域上では局所条件 $\partial_i F_j=\partial_j F_i$ が $C^2$ 級ポテンシャルの存在（したがって定理~\ref{thm:03-potential} により線積分の経路独立性）の十分条件となる．なお，星形開集合は弧状連結（領域）であるから，得られる $\varphi$ は定数の差を除いて一意である．
 \end{remark}
 
-一般の開集合 $U$ でも，局所条件 $\partial_i F_j=\partial_j F_i$ の下では端点を固定した滑らかな変形に対して線積分は変わらない．
+一般の開集合 $U$ でも，局所条件 $\partial_i F_j=\partial_j F_i$ の下では端点を固定した滑らかな変形に対して線積分は変わらない（図~\ref{fig:03-homotopy-line}(a)）．
 
 \begin{proposition}[局所保存場の曲線変形不変性]\label{prop:03-homotopy-line}
 開集合 $U\subset\R^n$ 上の $C^1$ 級ベクトル場 $F\colon U\to\R^n$ が $\partial_i F_j=\partial_j F_i$（$1\le i,j\le n$）を満たすとする．端点固定の $C^2$ 級曲線族 $H\colon[0,1]\times[a,b]\to U$（$\forall s\in[0,1],\ H(s,a)=p,\ H(s,b)=q$）に対し，$I(s)\defeq\int_a^b F(H(s,t))\cdot\partial_t H(s,t)\,\dd t$ は定数である（$\frac{\dd I}{\dd s}(s)=0$）．
@@ -286,8 +286,83 @@ I'(s)&=\int_a^b\sum_{i=1}^n\Bigl(\sum_{j=1}^n\partial_j F_i\bigl(H(s,t)\bigr)\pa
 \end{proof}
 
 \begin{example}[星形でない領域]\label{ex:03-winding}
-$U=\R^2\setminus\{0\}$ 上の $F=\Bigl(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\Bigr)$ は $\partial_xF_2=\partial_yF_1=\dfrac{y^2-x^2}{(x^2+y^2)^2}$ を満たすが，単位円 $\gamma(t)=(\cos t,\sin t)$ に沿って $\int_\gamma F\cdot\dd x=\int_0^{2\pi}1\,\dd t=2\pi\ne0$ なので，定理~\ref{thm:03-potential} により $U$ 上の勾配場でない．局所的には $(x,y)=(r\cos\theta,r\sin\theta)$ を満たす角度 $\theta$（\textbf{偏角}\index{へんかく@偏角}；\chref{ch:04} \S\ref{sec:04-1} 参照）について $F=\nabla\theta$ だが，$\theta$ には $2\pi$ の整数倍の不定性があるため，$U$ 全体で値が一意に定まる連続関数（一価連続な関数）として定義できない．この障害は領域の「穴」によるもので，de Rham コホモロジー（\chref{ch:18}, \chref{ch:20}）として定式化される．
+$U=\R^2\setminus\{0\}$ 上の $F=\Bigl(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\Bigr)$ は $\partial_xF_2=\partial_yF_1=\dfrac{y^2-x^2}{(x^2+y^2)^2}$ を満たすが，単位円 $\gamma(t)=(\cos t,\sin t)$ に沿って $\int_\gamma F\cdot\dd x=\int_0^{2\pi}1\,\dd t=2\pi\ne0$ なので（図~\ref{fig:03-homotopy-line}(b)），定理~\ref{thm:03-potential} により $U$ 上の勾配場でない．局所的には $(x,y)=(r\cos\theta,r\sin\theta)$ を満たす角度 $\theta$（\textbf{偏角}\index{へんかく@偏角}；\chref{ch:04} \S\ref{sec:04-1} 参照）について $F=\nabla\theta$ だが，$\theta$ には $2\pi$ の整数倍の不定性があるため，$U$ 全体で値が一意に定まる連続関数（一価連続な関数）として定義できない．この障害は領域の「穴」によるもので，de Rham コホモロジー（\chref{ch:18}, \chref{ch:20}）として定式化される．
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \begin{scope}
+    \fill[blue!8] plot[smooth cycle,tension=0.8] coordinates {
+      (-0.15,1.45) (0.75,2.95) (2.55,3.45) (4.55,2.85)
+      (5.15,1.65) (4.55,0.45) (2.65,0.05) (0.65,0.45)
+    };
+    \draw[dashed,blue!45!black,thick] plot[smooth cycle,tension=0.8] coordinates {
+      (-0.15,1.45) (0.75,2.95) (2.55,3.45) (4.55,2.85)
+      (5.15,1.65) (4.55,0.45) (2.65,0.05) (0.65,0.45)
+    };
+    \node[font=\footnotesize,blue!75!black] at (0.62,2.52) {$U$};
+
+    \coordinate (P) at (0.75,1.35);
+    \coordinate (Q) at (4.45,1.95);
+    \fill[blue!15]
+      (P) .. controls (1.75,0.30) and (3.35,0.60) .. (Q)
+      .. controls (3.20,3.10) and (1.70,2.85) .. (P) -- cycle;
+
+    \draw[thin,blue!45] (P) .. controls (1.74,0.78) and (3.32,1.12) .. (Q);
+    \draw[thin,blue!45] (P) .. controls (1.72,2.10) and (3.26,2.45) .. (Q);
+
+    \draw[thick,blue!70!black] (P) .. controls (1.75,0.30) and (3.35,0.60) .. (Q);
+    \draw[thick,blue!70!black] (P) .. controls (1.70,2.85) and (3.20,3.10) .. (Q);
+    \draw[very thick,blue!80!black] (P) .. controls (1.73,1.40) and (3.29,1.76) .. (Q);
+
+    \coordinate (M) at (2.53,1.60);
+    \draw[->,thick,black!85] (M) -- ++(0.92,0.21)
+      node[below,font=\scriptsize,black!85,fill=blue!15,inner sep=1pt,yshift=-2pt] {$\partial_t H$};
+    \draw[->,thick,red!75!black] (M) -- ++(-0.04,0.64)
+      node[right,font=\scriptsize,red!75!black,fill=blue!15,inner sep=1pt,xshift=2pt,yshift=-2pt] {$\partial_s H$};
+    \fill[black!85] (M) circle (1.8pt);
+
+    \fill[blue!85!black] (P) circle (2.2pt) node[left,font=\footnotesize,black] {$p$};
+    \fill[blue!85!black] (Q) circle (2.2pt) node[right,font=\footnotesize,black] {$q$};
+
+    \node[font=\scriptsize,blue!80!black,below] at (2.60,0.62) {$s=0$};
+    \node[font=\scriptsize,blue!80!black,above] at (2.48,2.78) {$s=1$};
+    \node[font=\scriptsize,blue!80!black,fill=blue!15,inner sep=1pt] at (1.58,1.78) {$H(s,\cdot)$};
+
+    \node[font=\footnotesize] at (2.50,-0.45) {(a) 端点固定の曲線変形 $H(s,t)$};
+  \end{scope}
+
+  \begin{scope}[xshift=8.1cm,yshift=1.70cm]
+    \fill[blue!8] (-2.15,-1.65) rectangle (2.15,1.65);
+    \draw[->,black!60] (-2.25,0) -- (2.35,0) node[right,font=\footnotesize,black] {$x$};
+    \draw[->,black!60] (0,-1.75) -- (0,1.88) node[above,font=\footnotesize,black] {$y$};
+
+    \draw[very thick,blue!75!black,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.125 with {\arrow{Latex[length=2.4mm,width=1.8mm]}},
+        mark=at position 0.625 with {\arrow{Latex[length=2.4mm,width=1.8mm]}}
+      }] (0,0) circle (1.02);
+
+    \foreach \ang in {45,135,225,315} {
+      \draw[->,red!70!black,thick] (\ang:1.38) -- ++(\ang+90:0.36);
+    }
+
+    \fill[white] (0,0) circle (3.0pt);
+    \draw[red!75!black,thick,dashed] (0,0) circle (3.0pt);
+    \node[font=\scriptsize,red!75!black,below right] at (0.04,-0.04) {$0$};
+
+    \node[font=\footnotesize,blue!75!black] at (1.35,1.38) {$U=\R^2\setminus\{0\}$};
+    \node[font=\scriptsize,blue!80!black,above right] at (0.64,0.68) {$\gamma$};
+    \node[font=\scriptsize,red!75!black,left] at (-1.05,1.08) {$F$};
+    \node[font=\scriptsize,black!80,fill=blue!8,inner sep=1.2pt] at (0.0,-1.38) {$\int_\gamma F\cdot\dd x=2\pi$};
+
+    \node[font=\footnotesize] at (0.0,-2.15) {(b) 穴のある領域と閉曲線 $\gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption{局所保存場の曲線変形と穴による障害．(a) 命題~\ref{prop:03-homotopy-line}：開集合 $U$ 内で端点 $p,q$ を固定した $C^2$ 曲線族 $H(s,t)$ に沿って線積分は不変である（矢印は接ベクトル $\partial_t H$ と変分ベクトル $\partial_s H$）．(b) 例~\ref{ex:03-winding}：穴のある領域 $U=\R^2\setminus\{0\}$ 上の回転場 $F=(-y,x)/(x^2+y^2)$ は局所条件 $\partial_xF_2=\partial_yF_1$ を満たすが，原点を囲む閉曲線 $\gamma$ は $U$ 内で 1 点へ変形できず $\int_\gamma F\cdot\dd x=2\pi\ne0$ となる．}\label{fig:03-homotopy-line}
+\end{figure}
 
 \begin{physics}
 力学において，力の場 $F\colon U\to\R^n$ が区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to U$ に沿って粒子になす\textbf{仕事}\index{しごと@仕事}は線積分 $W\defeq\int_\gamma F\cdot\dd x$ で与えられる．$F$ が\textbf{保存力}\index{ほぞんりょく@保存力}であるとは，仕事が経路によらず端点のみで決まること（同値に，任意の区分的 $C^1$ 閉曲線に沿った仕事が $0$ であること）をいう．定理~\ref{thm:03-potential} により，これは\textbf{ポテンシャル}\index{ぽてんしゃる@ポテンシャル} $V\in C^1(U)$ が存在して $F=-\nabla V$ と書けることと同値である（符号は力学的エネルギーの保存と整合させる慣習であり，$\varphi=-V$ に対応する）．一方，局所的な微分条件 $\partial_i F_j=\partial_j F_i$（$\R^3$ では $\rot F=0$；\S\ref{sec:03-8}）は，凸領域・星形領域上では保存力であるための十分条件となる（定理~\ref{thm:03-poincare}，注意~\ref{rem:03-poincare-general-star}）が，例~\ref{ex:03-winding} のように穴のある領域では大域的なポテンシャルの存在を保証しない．このような大域的障害は de Rham コホモロジー（\chref{ch:18}, \chref{ch:20}）として定式化される．
