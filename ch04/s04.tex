@@ -4,6 +4,8 @@
 
 \subsection{複素線積分}
 
+正則関数の大域的な性質を調べる鍵は，複素平面内の曲線に沿った線積分にある．
+
 \begin{definition}[複素線積分]\label{def:04-contour}
 \index{ふくそせんせきぶん@複素線積分}%
 区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\C$ と，$\gamma$ の像（これも $\gamma$ と書く）上の連続関数 $f$ について
@@ -17,18 +19,27 @@
 \[
 \int_\gamma f(z)\,\dd z=\int_\gamma(u\,\dd x-v\,\dd y)+\ii\int_\gamma(v\,\dd x+u\,\dd y)
 \]
-となり，複素線積分は $\R^2$ 上の二つの実線積分（\chref{ch:03} \S\ref{sec:03-7}）の組として表される．
+となり，複素線積分は $\R^2$ 上の二つの実線積分（\chref{ch:03} \S\ref{sec:03-5}）の組として表される．
 
 \begin{proposition}[線積分の基本性質]\label{prop:04-contour-basic}
 \begin{enumerate}
 \item $\int_\gamma(\alpha f+\beta g)=\alpha\int_\gamma f+\beta\int_\gamma g$，$\int_{-\gamma}f=-\int_\gamma f$，曲線をつないだものの積分は和．
 \item 向きを保つ $C^1$ のパラメータ変換で値は変わらない．
-\item（ML 不等式）$\displaystyle\Bigl|\int_\gamma f\,\dd z\Bigr|\le\ell(\gamma)\max_\gamma|f|$．
+\item（ML 不等式\index{ML ふとうしき@ML 不等式}）$\displaystyle\Bigl|\int_\gamma f\,\dd z\Bigr|\le\ell(\gamma)\max_\gamma|f|$．
 \item $f_n\to f$ が $\gamma$ 上一様収束ならば $\int_\gamma f_n\to\int_\gamma f$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)(2) 定義と置換積分．(3) $I=\int_\gamma f$ について $|I|^2=\Re(\bar I\int_a^bf(\gamma)\gamma')=\int_a^b\Re(\bar If(\gamma)\gamma')\le|I|\int_a^b|f(\gamma)||\gamma'|$．(4) (3) を $f_n-f$ に適用．
+\begin{enumerate}
+\item 積分の線形性と定義から直接従う．
+\item 向きを保つ $C^1$ パラメータ変換に対する置換積分による．
+\item $I=\int_\gamma f\,\dd z$ とおく．$I=0$ なら自明であり，$I\ne 0$ のときは
+\[
+|I|^2=\Re\Bigl(\bar I\int_a^bf(\gamma(t))\gamma'(t)\,\dd t\Bigr)=\int_a^b\Re(\bar If(\gamma(t))\gamma'(t))\,\dd t\le|I|\int_a^b|f(\gamma(t))|\,|\gamma'(t)|\,\dd t
+\]
+の両辺を $|I|$ で割って $|I|\le\ell(\gamma)\max_\gamma|f|$ を得る．
+\item (3) を $f_n-f$ に適用すれば $\bigl|\int_\gamma f_n-\int_\gamma f\bigr|\le\ell(\gamma)\max_\gamma|f_n-f|\to0$ となる．
+\end{enumerate}
 \end{proof}
 
 \begin{proposition}[原始関数]\label{prop:04-primitive}
@@ -39,7 +50,7 @@ $F$ が開集合 $U$ 上正則で $F'=f$（連続）ならば，$U$ 内の区分
 特に閉曲線に沿った積分は $0$ である．
 \end{proposition}
 \begin{proof}
-$(F\circ\gamma)'(t)=F'(\gamma(t))\gamma'(t)$（$F$ の複素微分可能性と $\gamma$ の実微分可能性から $F(\gamma(t+h))-F(\gamma(t))=F'(\gamma(t))(\gamma(t+h)-\gamma(t))+o(|h|)$ として従う；複素数値関数の微分は \chref{ch:02} \S\ref{sec:02-9} 参照）の実部・虚部に微積分学の基本定理（\chref{ch:01} 定理~\ref{thm:01-ftc}）を適用する．
+$\gamma$ の各 $C^1$ 小区間 $[t_{j-1},t_j]$ 上で $(F\circ\gamma)'(t)=F'(\gamma(t))\gamma'(t)$（$F$ の複素微分可能性と $\gamma$ の実微分可能性から $F(\gamma(t+h))-F(\gamma(t))=F'(\gamma(t))(\gamma(t+h)-\gamma(t))+o(|h|)$ として従う；複素数値関数の微分は \chref{ch:02} \S\ref{sec:02-9} 参照）が成り立つ．実部・虚部ごとに微積分学の基本定理（\chref{ch:01} 定理~\ref{thm:01-ftc}）を適用して各小区間の和をとると，中間点が打ち消し合い $F(\gamma(b))-F(\gamma(a))$ を得る．
 \end{proof}
 
 \begin{example}\label{ex:04-circle}
@@ -47,7 +58,15 @@ $n\in\Z$ について
 \[
 \int_{C_r(a)}(z-a)^n\,\dd z=\begin{cases}2\pi\ii&(n=-1),\\0&(n\ne-1).\end{cases}
 \]
-$n\ne-1$ では原始関数 $(z-a)^{n+1}/(n+1)$ がある．$n=-1$ は直接計算 $\int_0^{2\pi}\frac{\ii re^{\ii t}}{re^{\ii t}}\dd t=2\pi\ii$．
+$n\ne-1$ では原始関数 $(z-a)^{n+1}/(n+1)$ がある．$n=-1$ は直接計算 $\int_0^{2\pi}\frac{\ii re^{\ii t}}{re^{\ii t}}\,\dd t=2\pi\ii$．
+\end{example}
+
+\begin{example}[$\C\setminus\{0\}$ 上での積分経路依存性]\label{ex:04-path-dep}
+$z=1$ から $z=-1$ へ上半円 $\gamma_+(t)=e^{\ii t}$（$t\in[0,\pi]$）と下半円 $\gamma_-(t)=e^{-\ii t}$（$t\in[0,\pi]$）に沿って $1/z$ を積分すると，
+\[
+\int_{\gamma_+}\frac{\dd z}{z}=\int_0^\pi\ii\,\dd t=\pi\ii,\qquad\int_{\gamma_-}\frac{\dd z}{z}=\int_0^\pi(-\ii)\,\dd t=-\pi\ii
+\]
+となり経路に依存する．両者の差 $\int_{\gamma_+}-\int_{\gamma_-}=\int_{C_1(0)}\frac{\dd z}{z}=2\pi\ii$ は前節で見た対数主枝の跳びと一致し，$1/z$ が $\C\setminus\{0\}$ 全体で原始関数をもたないことを示している．
 \end{example}
 
 \subsection{Goursat の定理}
@@ -55,6 +74,7 @@ $n\ne-1$ では原始関数 $(z-a)^{n+1}/(n+1)$ がある．$n=-1$ は直接計�
 $f=u+\ii v$ が $C^1$ 級であれば，Green の定理（\chref{ch:03} 定理~\ref{thm:03-green}）と Cauchy--Riemann 方程式から $\int_{\partial\Delta}(u\,\dd x-v\,\dd y)=-\iint_\Delta(v_x+u_y)\,\dd x\dd y=0$ および $\int_{\partial\Delta}(v\,\dd x+u\,\dd y)=\iint_\Delta(u_x-v_y)\,\dd x\dd y=0$ が直ちに得られる．しかし「正則関数は自動的に $C^1$ 級（さらには $C^\infty$ 級）である」という事実自体を Cauchy の積分公式から導きたいので，$f'$ の連続性を仮定せずに三角形上の積分が $0$ になることを直接示す必要がある．これが次の Goursat の定理である．
 
 \begin{theorem}[Goursat]\label{thm:04-goursat}
+\index{ぐるさのていり@Goursat の定理}%
 $f$ が開集合 $U$ 上正則で，閉三角形 $\Delta$（内部を含み，境界 $\partial\Delta$ は反時計回りに一周する 3 辺の線分をつないだ閉曲線とする）が $U$ に含まれるならば
 \[
 \int_{\partial\Delta}f\,\dd z=0.
@@ -62,7 +82,7 @@ $f$ が開集合 $U$ 上正則で，閉三角形 $\Delta$（内部を含み，�
 さらに，$f$ が $U$ 上連続で一点 $p$ を除いて正則な場合も同じ結論が成り立つ．
 \end{theorem}
 \begin{proof}
-$I=\bigl|\int_{\partial\Delta}f\bigr|$ とする．辺の中点を結んで $\Delta$ を 4 つの合同な三角形に分けると，内部の辺の積分は逆向きに二度現れて打ち消し合うので，そのうち一つ $\Delta_1$ について $\bigl|\int_{\partial\Delta_1}f\bigr|\ge I/4$．繰り返して $\Delta\supset\Delta_1\supset\cdots$ で $\bigl|\int_{\partial\Delta_k}f\bigr|\ge4^{-k}I$ を満たすものを得る（周長 $\ell_k=2^{-k}\ell$，直径 $d_k=2^{-k}d$）．コンパクト集合の縮小列なので $\bigcap\Delta_k=\{z_0\}$（各 $\Delta_k$ の点を選ぶと Cauchy 列）．$f$ は $z_0$ で複素微分可能なので
+$I=\bigl|\int_{\partial\Delta}f\bigr|$ とする．辺の中点を結んで $\Delta$ を 4 つの合同な三角形に分けると（図~\ref{fig:04-goursat-subdiv}），内部の辺の積分は逆向きに二度現れて打ち消し合うので，そのうち一つ $\Delta_1$ について $\bigl|\int_{\partial\Delta_1}f\bigr|\ge I/4$．繰り返して $\Delta\supset\Delta_1\supset\cdots$ で $\bigl|\int_{\partial\Delta_k}f\bigr|\ge4^{-k}I$ を満たすものを得る（周長 $\ell_k=2^{-k}\ell$，直径 $d_k=2^{-k}d$）．コンパクト集合の縮小列なので $\bigcap\Delta_k=\{z_0\}$（各 $\Delta_k$ の点を選ぶと Cauchy 列）．$f$ は $z_0$ で複素微分可能なので
 \[
 f(z)=f(z_0)+f'(z_0)(z-z_0)+\eta(z)(z-z_0),\qquad\eta(z)\to0\ (z\to z_0)
 \]
@@ -75,23 +95,70 @@ f(z)=f(z_0)+f'(z_0)(z-z_0)+\eta(z)(z-z_0),\qquad\eta(z)\to0\ (z\to z_0)
 \emph{例外点 $p$ がある場合：}$p$ が頂点のときは，$\Delta$ を $p$ を中心に相似比 $\varepsilon$（$0<\varepsilon<1$）で縮小した小三角形 $\Delta'$（$p$ を頂点にもち周長 $\varepsilon\ell$，$\ell$ は $\Delta$ の周長）を切り出し，残りを $p$ を含まない三角形（高々 2 個）に分割すれば，積分は $\int_{\partial\Delta'}f$ に等しく，その絶対値は $\varepsilon\ell\max_\Delta|f|\to0$．$p$ が辺上または内部にあるときは，$\Delta$ を $p$ を頂点とする三角形に分割すればよい．
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.2,0);
+  \coordinate (C) at (2.2,3.6);
+  \coordinate (MAB) at (2.6,0);
+  \coordinate (MBC) at (3.7,1.8);
+  \coordinate (MCA) at (1.1,1.8);
+  % Highlight Delta_1
+  \fill[blue!10] (MAB) -- (B) -- (MBC) -- cycle;
+  % Outer boundary (counterclockwise)
+  \draw[thick,black!80,->] (A) -- (1.35,0);
+  \draw[thick,black!80] (1.35,0) -- (MAB);
+  \draw[thick,black!80,->] (MAB) -- (3.95,0);
+  \draw[thick,black!80] (3.95,0) -- (B);
+  \draw[thick,black!80,->] (B) -- (4.45,0.9);
+  \draw[thick,black!80] (4.45,0.9) -- (MBC);
+  \draw[thick,black!80,->] (MBC) -- (2.95,2.7);
+  \draw[thick,black!80] (2.95,2.7) -- (C);
+  \draw[thick,black!80,->] (C) -- (1.65,2.7);
+  \draw[thick,black!80] (1.65,2.7) -- (MCA);
+  \draw[thick,black!80,->] (MCA) -- (0.55,0.9);
+  \draw[thick,black!80] (0.55,0.9) -- (A);
+  % Inner edges (cancelling pairs)
+  \draw[thick,red!75!black] (MAB) -- (MBC) -- (MCA) -- cycle;
+  \draw[->,red!75!black,thin] ($(MAB)!0.38!(MBC)+(0.12,-0.07)$) -- ($(MAB)!0.64!(MBC)+(0.12,-0.07)$);
+  \draw[->,red!75!black,thin] ($(MBC)!0.38!(MAB)+(-0.12,0.07)$) -- ($(MBC)!0.64!(MAB)+(-0.12,0.07)$);
+  \draw[->,red!75!black,thin] ($(MBC)!0.38!(MCA)+(0,0.11)$) -- ($(MBC)!0.64!(MCA)+(0,0.11)$);
+  \draw[->,red!75!black,thin] ($(MCA)!0.38!(MBC)+(0,-0.11)$) -- ($(MCA)!0.64!(MBC)+(0,-0.11)$);
+  \draw[->,red!75!black,thin] ($(MCA)!0.38!(MAB)+(-0.12,-0.06)$) -- ($(MCA)!0.64!(MAB)+(-0.12,-0.06)$);
+  \draw[->,red!75!black,thin] ($(MAB)!0.38!(MCA)+(0.12,0.06)$) -- ($(MAB)!0.64!(MCA)+(0.12,0.06)$);
+  % Labels
+  \node[font=\small,blue!75!black] at (3.85,0.62) {$\Delta_1$};
+  \node[font=\scriptsize,red!75!black,align=left] at (6.7,2.1) {内部辺の積分は\\逆向きに相殺};
+  \draw[->,red!75!black,dashed] (5.35,2.05) -- (3.35,1.85);
+  \node[font=\scriptsize,black!75] at (2.2,3.9) {$\partial\Delta$（反時計回り）};
+\end{tikzpicture}
+\caption{Goursat の定理（定理~\ref{thm:04-goursat}）の三角形 4 分割．各小三角形の境界を反時計回りに辿ると，内部の 3 辺は互いに逆向きに二度通過するため積分が打ち消し合い，少なくとも一つの小三角形 $\Delta_1$ で $\bigl|\int_{\partial\Delta_1}f\bigr|\ge\frac14\bigl|\int_{\partial\Delta}f\bigr|$ が成り立つ．}\label{fig:04-goursat-subdiv}
+\end{figure}
+
 \subsection{凸領域の Cauchy の定理}
 
+Goursat の定理を三角形から一般の閉曲線へ広げる第一歩として，任意の二点を結ぶ線分が領域内に収まる凸領域の場合を考える．
+
 \begin{theorem}[凸領域の Cauchy の定理]\label{thm:04-cauchy-convex}
+\index{こーしーのせきぶんていり@Cauchy の積分定理}%
 $U$ が凸な開集合で，$f$ が $U$ 上連続かつ高々一点を除いて正則ならば，$f$ は $U$ 上に原始関数 $F$（$F'=f$）をもち，$U$ 内の任意の区分的 $C^1$ 閉曲線 $\gamma$ について
 \[
 \int_\gamma f\,\dd z=0.
 \]
 \end{theorem}
 \begin{proof}
-$z_0\in U$ を固定し $F(z)=\int_{[z_0,z]}f$（線分上の積分）とおく．$z,z+h\in U$ について三角形 $z_0,z,z+h$ は $U$ に含まれる（凸性）ので，Goursat の定理により $F(z+h)-F(z)=\int_{[z,z+h]}f$．よって
-\[
-\Bigl|\frac{F(z+h)-F(z)}h-f(z)\Bigr|=\Bigl|\frac1h\int_{[z,z+h]}(f(w)-f(z))\,\dd w\Bigr|\le\max_{w\in[z,z+h]}|f(w)-f(z)|\to0.
-\]
-$F'=f$．後半は命題~\ref{prop:04-primitive}．
+$z_0\in U$ を固定し $F(z)=\int_{[z_0,z]}f$（線分上の積分）とおく．$z,z+h\in U$（$h\ne 0$）について三角形 $z_0,z,z+h$ は $U$ に含まれる（凸性）ので，Goursat の定理により $F(z+h)-F(z)=\int_{[z,z+h]}f$ となる（三点が同一直線上にあっても線分積分の加法性から成り立つ）．線分 $[z,z+h]$ の長さは $|h|$ であり $\int_{[z,z+h]}f(z)\,\dd w=h\,f(z)$ なので，ML 不等式より
+\begin{align*}
+\Bigl|\frac{F(z+h)-F(z)}h-f(z)\Bigr|&=\Bigl|\frac1h\int_{[z,z+h]}(f(w)-f(z))\,\dd w\Bigr|\\
+&\le\max_{w\in[z,z+h]}|f(w)-f(z)|\to0\qquad(h\to0).
+\end{align*}
+よって $F'=f$ である．後半は命題~\ref{prop:04-primitive} から従う．
 \end{proof}
 
 \subsection{ホモトピー形の Cauchy の定理}
+
+凸でない一般の開集合上で積分経路を連続的に変形しても積分値が変わらないことを定式化するため，閉曲線のホモトピーと単連結性を導入する．
 
 \begin{definition}[ホモトピー・単連結]
 \index{へいきょくせんとしてほもとーぷ@閉曲線としてホモトープ}\index{れいほもとーぷ@零ホモトープ}\index{たんれんけつ@単連結}%
@@ -127,6 +194,8 @@ $K=H([0,1]^2)$ はコンパクトである．$K$ の各点を中心とし $U$ �
 
 \subsection{回転数}
 
+閉曲線がある点のまわりを何回反時計回りに周回するかを積分によって定量化する量が回転数である．
+
 \begin{definition}[回転数]
 \index{かいてんすう@回転数}%
 区分的 $C^1$ 閉曲線 $\gamma$ と $a\notin\gamma$ について
@@ -151,15 +220,19 @@ $k\in\Z$ に対し $\gamma_k(t)=a+re^{\ii kt}$（$t\in[0,2\pi]$）は $a$ のま
 \end{lemma}
 \begin{proof}
 \begin{enumerate}
-\item 積分 $g(t)\defeq\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}\,\dd s$ は形式的に $\log(\gamma(t)-a)$ の増分に相当するため，比 $(\gamma(t)-a)/e^{g(t)}$ が定数であることを確認する．実際，$\gamma\colon[0,1]\to\C$ について
+\item パラメータ変換（命題~\ref{prop:04-contour-basic}(2)）により $\gamma\colon[0,1]\to\C$ としてよい．積分 $g(t)\defeq\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}\,\dd s$ は形式的に $\log(\gamma(t)-a)$ の増分に相当するため，比 $(\gamma(t)-a)/e^{g(t)}$ が定数であることを確認する．実際，
 \[
-\phi(t)\defeq\exp\Bigl(-\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}\,\dd s\Bigr)(\gamma(t)-a)
+\phi(t)\defeq e^{-g(t)}(\gamma(t)-a)
 \]
-は連続かつ区分的に微分すると $0$ なので定数である．$\phi(1)=\phi(0)$ と $\gamma(1)=\gamma(0)\ne a$ から $\exp(-2\pi\ii\,n(\gamma,a))=1$ を得て，命題~\ref{prop:04-exp}(3) により $n(\gamma,a)\in\Z$ となる．
-\item $a\mapsto n(\gamma,a)$ は連続（被積分関数が $a$ について一様連続）で整数値なので，連結成分上で定数（命題~\ref{prop:04-connected} と中間値の定理）．$|a|\to\infty$ で ML 不等式から $n\to0$．
-\item $z=a$ では例~\ref{ex:04-circle}，円板内は (2)．$|z-a|>r$ では $w\mapsto1/(w-z)$ が円板 $D(a,|z-a|)$ 上正則なので定理~\ref{thm:04-cauchy-convex}．
+は $[0,1]$ 上連続であり，各 $C^1$ 小区間で $\phi'(t)=e^{-g(t)}\bigl(-g'(t)(\gamma(t)-a)+\gamma'(t)\bigr)=0$ となるので定数である．$\phi(1)=\phi(0)$ と $\gamma(1)=\gamma(0)\ne a$ から $e^{-g(1)}=\exp(-2\pi\ii\,n(\gamma,a))=1$ を得て，命題~\ref{prop:04-exp}(3) により $n(\gamma,a)\in\Z$ となる．
+\item $a_0\notin\gamma$ に対し $d\defeq\operatorname{dist}(a_0,\gamma)>0$ とおくと，$|a-a_0|<d/2$ では $\gamma$ 上で $|z-a|\ge d/2$ なので ML 不等式から $\bigl|n(\gamma,a)-n(\gamma,a_0)\bigr|\le\frac{\ell(\gamma)}{\pi d^2}|a-a_0|\to0$ となり，$a\mapsto n(\gamma,a)$ は連続である．整数値なので各連結成分上で定数となる（命題~\ref{prop:04-connected} と中間値の定理）．また $R\defeq\max_\gamma|z|$ とおくと $|a|>R$ で $|n(\gamma,a)|\le\frac{\ell(\gamma)}{2\pi(|a|-R)}\to0$（$|a|\to\infty$）となるため，非有界成分上では $0$ である．
+\item $z=a$ では例~\ref{ex:04-circle} より $1$，円板 $D(a,r)$ 内は連結なので (2) より $1$ である．$|z-a|>r$ では $w\mapsto1/(w-z)$ が凸開集合 $D(a,|z-a|)\supset C_r(a)$ 上正則なので定理~\ref{thm:04-cauchy-convex} より $0$ である．
 \end{enumerate}
 \end{proof}
+
+\begin{physics}[トポロジカル量子化と Aharonov--Bohm 効果]
+回転数 $n(\gamma,a)\in\Z$ が連続変形で変わらない整数である事実は，物理におけるトポロジカル量子化の原型を与える．超伝導体や超流体の渦糸のまわりでは秩序変数の位相が一周で $2\pi\Z$ だけ変化するため循環や磁束が離散化され，またソレノイド外部の非単連結領域 $\R^2\setminus\{0\}$ では磁場が零でもベクトルポテンシャルの線積分が回転数に比例する Aharonov--Bohm 位相を生む．
+\end{physics}
 
 \subsection*{\S\ref{sec:04-4} の演習}
 
@@ -167,12 +240,12 @@ $k\in\Z$ に対し $\gamma_k(t)=a+re^{\ii kt}$（$t\in[0,2\pi]$）は $a$ のま
 $\int_{C_r(0)}\bar z\,\dd z=2\pi\ii r^2$ を示し，Cauchy の定理が成り立たない理由を述べよ．
 \end{exercise}
 \begin{solution}
-$C_r(0)$ 上で $\bar z=r^2/z$ ゆえ積分は $2\pi\ii r^2$．$\bar z$ は正則でない．
+$C_r(0)$ 上では $|z|=r$ より $\bar z=r^2/z$ なので，例~\ref{ex:04-circle} から $\int_{C_r(0)}\bar z\,\dd z=r^2\int_{C_r(0)}\frac{\dd z}{z}=2\pi\ii r^2$ となる．$\bar z$ は正則でない（演習~\ref{ex:04-s2-zbar}）ため，Cauchy の定理は適用できない．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s4-ellipse}
 楕円 $\gamma(t)=a\cos t+\ii b\sin t$ について $\int_\gamma\frac{\dd z}z=2\pi\ii$ を用いて $\int_0^{2\pi}\frac{\dd t}{a^2\cos^2t+b^2\sin^2t}=\frac{2\pi}{ab}$（$a,b>0$）を示せ．
 \end{exercise}
 \begin{solution}
-楕円は $\C\setminus\{0\}$ 内で単位円とホモトープ（$H=((1-s)a+s)\cos t+\ii((1-s)b+s)\sin t$）．$\frac{\gamma'}\gamma=\frac{(-a\sin t+\ii b\cos t)(a\cos t-\ii b\sin t)}{a^2\cos^2t+b^2\sin^2t}$ の虚部は $\frac{ab}{a^2\cos^2t+b^2\sin^2t}$．
+$H(t,s)=((1-s)a+s)\cos t+\ii((1-s)b+s)\sin t$（$s\in[0,1]$）は $a,b>0$ より $(1-s)a+s>0$, $(1-s)b+s>0$ なので $H(t,s)\ne0$ であり，$\gamma$ と単位円 $C_1(0)$ を $\C\setminus\{0\}$ 内で結ぶホモトピーを与える．よって定理~\ref{thm:04-cauchy-homotopy} と例~\ref{ex:04-circle} より $\int_\gamma\frac{\dd z}{z}=2\pi\ii$．一方 $\frac{\gamma'(t)}{\gamma(t)}=\frac{(-a\sin t+\ii b\cos t)(a\cos t-\ii b\sin t)}{a^2\cos^2t+b^2\sin^2t}$ の虚部は $\frac{ab}{a^2\cos^2t+b^2\sin^2t}$ なので，両辺の虚部を比較して $\int_0^{2\pi}\frac{ab\,\dd t}{a^2\cos^2t+b^2\sin^2t}=2\pi$，すなわち求める等式を得る．
 \end{solution}
