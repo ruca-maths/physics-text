@@ -63,3 +63,11 @@
   - `cex:03-div-free-no-potential`（一般の Stokes の定理の注意直後・`physics` 環境直前）：$U=\R^3\setminus\{0\}$ 上の $F(x)=x/\norm x^3$ は $\dvg F=0$ だが大域的な $C^1$ ベクトルポテンシャル $A$（$F=\rot A$）をもたないことを，立方体 $\Omega=[-1,1]^3$ の 6 枚の正方形の面（定数関数のグラフゆえ定理~\ref{thm:03-stokes} を近似なしで直接適用可能）の 12 辺の向き相殺と命題~\ref{prop:03-gluing-div}(3) の流束 $4\pi\ne 0$ から厳密に導出．
 - `FOR_AGENT_4:` 立方体 $\Omega=[-1,1]^3$ の隣接 2 面（上面 $Q_3^+$ と前面 $Q_2^-$）の共有辺で境界向きが逆向きに相殺する図があると，`cex:03-div-free-no-potential` の直観的理解がさらに進む．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+## Agent 4（図の探索・TikZ 作成）
+- `STATUS: OK`
+- 修正・追加した図（いずれも `tikz`；`preamble.tex` 既存ライブラリのみ使用，`/tmp/fig_check/` にて単独 `lualatex` コンパイル・`pdftoppm` PNG 変換・`view_file` 視認確認済み）：
+  - `fig:03-gauss-stokes`（既存修正，`thm:03-stokes` 直後）：左パネルで $\nu_2=-\nu_1$ が $\Omega_1$ の左枠に重なっていた問題を領域拡張・改行配置で解消．右パネルで曲面 $S$ の塗りと境界曲線 $\gamma$ の制御点不一致・奥側矢印と上向き法線 $\nu$ の衝突を修正し，$\partial D$ ラベル間隔と曲面の立体補助線を改善．
+  - `fig:03-cube-edge-cancel`（新規追加，`cex:03-div-free-no-potential` 直後＋本文参照追記）：`FOR_AGENT_4` 指摘に対応し，立方体 $\Omega=[-1,1]^3$ の隣接 2 面 $Q_3^+$（$\nu=e_3$）と $Q_2^-$（$\nu=-e_2$）の共有辺 $\{z=1,\ y=-1,\ -1\le x\le 1\}$ において右ねじ則による境界向きが逆向きに相殺する様子を図示（原点 $0$・右手系座標軸付き）．
+- 既存 `\label{...}` はすべて保持．一時ファイルは `/tmp/fig_check/` にのみ出力しリポジトリ内には未混入．
+- `NEW_ISSUE_PROPOSAL:` なし．
