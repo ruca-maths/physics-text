@@ -997,3 +997,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch10/s08.tex`・`ch10/s99.tex`（\S 10.9 無限次元の Gauss 測度・物理的解釈・注意と反例・章末演習・文献，計 129 行，完了で第 10 章完結）の Agent 2 から開始
+
+### Batch 50: `ch10/s08.tex`・`ch10/s99.tex`（\S 10.9 無限次元の Gauss 測度・物理的解釈・注意と反例・章末演習・文献）【ch10 完了】
+- **Open Issues (ch10)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10_probability.tex` 全体 + `ch10/s08.tex`, `ch10/s99.tex`)**: `ch10_probability.tex` 全体の `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；新設図 `fig:10-convergence-modes`・`fig:10-two-state-markov` および既存図 `fig:10-levy-ciesielski`・`fig:10-ou-process` を含む全 11 節の描画・参照を検証済み）および `STATIC_CHECK_OK`（`s08.tex`: `103 lines, begin/end=23/23, brace_diff=0, $=400 (even), labels=12, refs=38`；`s99.tex`: `42 lines, begin/end=6/6, brace_diff=0, $=54 (even), labels=2, refs=11`；全 5,511 ラベルに対する未定義 `\ref` 0 件・`ch10` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 5 件（`def:10-gauss-hilbert`, `rem:10-isonormal-no-hilbert`, `def:10-rapid-seq`, `rem:10-schwartz-minlos`, `rem:10-cameron-martin`）・索引 4 件（`Bochner の定理`, `正定値関数`, `Minlos の定理`, `Cameron--Martin の定理`）・`thm:10-bochner` と `thm:10-minlos` の長大数式の `align*` 化と行間補完・`s99.tex` の `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`\textbf{...．}` / `\emph{...．}` 句読点統一・演習 `ex:10-no-lebesgue` / `ex:10-end-poisson` の解答補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 10 章（`ch10_probability.tex` 全 11 ファイル：`s00`〜`s08`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch11/s00.tex`〜`ch11/s03.tex`（第 11 章 導入と動機付け・\S 11.1 Picard--Lindelöf の定理・\S 11.2 最大解と延長・\S 11.3 初期値とパラメータへの依存性，計 111 行；余力に応じ `s04.tex` まで含め計 208 行）の Agent 2 から開始
