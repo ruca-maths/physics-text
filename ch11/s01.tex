@@ -14,44 +14,63 @@ x(t)=x_0+\int_{t_0}^tf(s,x(s))\,\dd s\qquad(t\in I)
 を満たすことと同値である．
 \end{definition}
 
-\begin{theorem}[Picard--Lindelöf]\label{thm:11-picard}$a,b>0$ とし，$R=[t_0-a,t_0+a]\times\bar B(x_0,b)\subset U$ 上で $\norm f\le M$，$\norm{f(t,x)-f(t,y)}\le L\norm{x-y}$ とする．$T=\min(a,b/M)$（$M=0$ なら $T=a$）とおくと，初期値問題は $[t_0-T,t_0+T]$ 上でただ一つの解をもつ．
+\begin{theorem}[Picard--Lindelöf]\label{thm:11-picard}
+\index{Picard--Lindelöfのていり@Picard--Lindelöf の定理}%
+$a,b>0$ とし，$R=[t_0-a,t_0+a]\times\bar B(x_0,b)\subset U$ 上で $\norm f\le M$，$\norm{f(t,x)-f(t,y)}\le L\norm{x-y}$ とする．$T=\min(a,b/M)$（$M=0$ なら $T=a$）とおくと，初期値問題は $[t_0-T,t_0+T]$ 上でただ一つの解をもつ．
 \end{theorem}
 \begin{proof}
-$I=[t_0-T,t_0+T]$ とし，連続関数の空間 $C(I;X)$ に\textbf{重み付きノルム}\index{おもみつきのるむ@重み付きノルム} $\norm x_L\defeq\sup_{t\in I}e^{-2L|t-t_0|}\norm{x(t)}$ を入れ，閉部分集合 $\mathcal X=\{x\in C(I;X)\mid\norm{x(t)-x_0}\le b\}$ に距離 $\norm{x-y}_L$ を入れる（上限ノルム $\norm x_\infty\defeq\sup_{t\in I}\norm{x(t)}$ と同値なので $\mathcal X$ は完備距離空間：\chref{ch:05} 例~\ref{ex:01-metrics} の議論）．
-$(\Phi x)(t)=x_0+\int_{t_0}^tf(s,x(s))\dd s$ は $\norm{(\Phi x)(t)-x_0}\le M|t-t_0|\le b$ により $\mathcal X$ を自身に移す．$t\ge t_0$ について
-\[
-\norm{(\Phi x)(t)-(\Phi y)(t)}\le L\int_{t_0}^te^{2L(s-t_0)}\norm{x-y}_L\,\dd s\le\tfrac12e^{2L(t-t_0)}\norm{x-y}_L,
-\]
-（$t<t_0$ も同様）なので $\norm{\Phi x-\Phi y}_L\le\frac12\norm{x-y}_L$．縮小写像の原理により $\Phi$ は唯一の不動点をもつ．逆に $x$ を $I$ 上の解とする．$s^*=\sup\{s\in[t_0,t_0+T]\st[t_0,s]\text{ 上で }\norm{x(t)-x_0}\le b\}$ とおくと，$[t_0,s^*]$ 上で $\norm{x(t)-x_0}\le M(t-t_0)$ である．$s^*<t_0+T$ ならば $M(s^*-t_0)<MT\le b$（$M=0$ なら $0<b$）なので，連続性により $s^*$ より少し先まで $\norm{x(t)-x_0}\le b$ となり $s^*$ の定義に反する．$t<t_0$ も同様で，$x$ のグラフは $R$ に留まり，$x\in\mathcal X$ は $\Phi$ の不動点である．$[t_0-T',t_0+T']$（$T'\le T$）上の解についても，$I$ をこの区間に替えた同じ議論により不動点の制限に一致する．
+$I\defeq[t_0-T,t_0+T]$ とし，連続関数の空間 $C(I;X)$ に\textbf{重み付きノルム}\index{おもみつきのるむ@重み付きノルム} $\norm x_L\defeq\sup_{t\in I}e^{-2L|t-t_0|}\norm{x(t)}$ を入れ，閉部分集合 $\mathcal X\defeq\{x\in C(I;X)\st\norm{x(t)-x_0}\le b\}$ に距離 $\norm{x-y}_L$ を入れる（上限ノルム $\norm x_\infty\defeq\sup_{t\in I}\norm{x(t)}$ と同値なので $\mathcal X$ は完備距離空間：\chref{ch:05} 例~\ref{ex:01-metrics} の議論）．
+$(\Phi x)(t)\defeq x_0+\int_{t_0}^tf(s,x(s))\,\dd s$ は $\norm{(\Phi x)(t)-x_0}\le M|t-t_0|\le b$ により $\mathcal X$ を自身に移す．$L>0$ かつ $t\ge t_0$ のとき
+\begin{align*}
+\norm{(\Phi x)(t)-(\Phi y)(t)}
+&\le L\int_{t_0}^te^{2L(s-t_0)}\norm{x-y}_L\,\dd s \\
+&=\tfrac12\bigl(e^{2L(t-t_0)}-1\bigr)\norm{x-y}_L\le\tfrac12e^{2L(t-t_0)}\norm{x-y}_L
+\end{align*}
+（$t<t_0$ および $L=0$ の場合も同様）なので $\norm{\Phi x-\Phi y}_L\le\frac12\norm{x-y}_L$．縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）により $\Phi$ は唯一の不動点をもつ．
+
+逆に $x$ を $I$ 上の解とする．$s^*\defeq\sup\{s\in[t_0,t_0+T]\st[t_0,s]\text{ 上で }\norm{x(t)-x_0}\le b\}$ とおくと，$[t_0,s^*]$ 上で $\norm{x(t)-x_0}\le M(t-t_0)$ である．$s^*<t_0+T$ ならば $M(s^*-t_0)<MT\le b$（$M=0$ なら $0<b$）なので，連続性により $s^*$ より少し先まで $\norm{x(t)-x_0}\le b$ となり $s^*$ の定義に反する．$t<t_0$ も同様で，$x$ のグラフは $R$ に留まり，$x\in\mathcal X$ は $\Phi$ の不動点である．$[t_0-T',t_0+T']$（$T'\le T$）上の解についても，$I$ をこの区間に替えた同じ議論により不動点の制限に一致する．
 \end{proof}
 
-\begin{lemma}[Gronwall]\label{lem:11-gronwall}連続な $u\ge0$ が $u(t)\le\alpha+\int_{t_0}^t\beta u(s)\,\dd s$（$t\ge t_0$, $\alpha,\beta\ge0$ 定数）を満たせば $u(t)\le\alpha e^{\beta(t-t_0)}$．
+\begin{lemma}[Gronwall]\label{lem:11-gronwall}
+\index{Gronwallのほだい@Gronwall の補題}%
+連続な $u\ge0$ が $u(t)\le\alpha+\int_{t_0}^t\beta u(s)\,\dd s$（$t\ge t_0$, $\alpha,\beta\ge0$ 定数）を満たせば $u(t)\le\alpha e^{\beta(t-t_0)}$．
 \end{lemma}
 \begin{proof}
-$w(t)=\alpha+\beta\int_{t_0}^tu$ とおくと $w'=\beta u\le\beta w$，$(e^{-\beta(t-t_0)}w)'\le0$ なので $u\le w\le\alpha e^{\beta(t-t_0)}$．
+$w(t)\defeq\alpha+\beta\int_{t_0}^tu(s)\,\dd s$ とおくと $w'(t)=\beta u(t)\le\beta w(t)$ であるから，$\frac{\dd}{\dd t}\bigl(e^{-\beta(t-t_0)}w(t)\bigr)=e^{-\beta(t-t_0)}(w'(t)-\beta w(t))\le0$．したがって $e^{-\beta(t-t_0)}w(t)\le w(t_0)=\alpha$ となり，$u(t)\le w(t)\le\alpha e^{\beta(t-t_0)}$．
 \end{proof}
 
-\begin{corollary}[一意性と連続依存性]\label{cor:11-unique}$f$ が局所 Lipschitz ならば，同じ初期値をもつ二つの解は共通の定義区間上で一致する．さらに，$x,y$ がそれぞれ初期値 $x_0,y_0$ の解で，そのグラフが Lipschitz 定数 $L$ の領域にあれば $\norm{x(t)-y(t)}\le\norm{x_0-y_0}e^{L|t-t_0|}$．
+\begin{corollary}[一意性と連続依存性]\label{cor:11-unique}
+$f$ が局所 Lipschitz ならば，同じ初期値をもつ二つの解は共通の定義区間上で一致する．さらに，$x,y$ がそれぞれ初期値 $x_0,y_0$ の解で，そのグラフが Lipschitz 定数 $L$ の領域にあれば $\norm{x(t)-y(t)}\le\norm{x_0-y_0}e^{L|t-t_0|}$．
 \end{corollary}
 \begin{proof}
-後半は，$t\ge t_0$ では $\norm{x(t)-y(t)}\le\norm{x_0-y_0}+L\int_{t_0}^t\norm{x-y}$ に Gronwall の補題を適用する．$t<t_0$ では $\tilde x(s)=x(t_0-s)$, $\tilde y(s)=y(t_0-s)$ が $\tilde x'=-f(t_0-s,\tilde x)$（右辺の Lipschitz 定数は同じ $L$）を満たすので，$s=t_0-t>0$ について同じ評価を得る．前半：一致する $t$ の集合は閉で，後半（局所的に適用）により開，区間は連結．
+後半は，$t\ge t_0$ では $\norm{x(t)-y(t)}\le\norm{x_0-y_0}+L\int_{t_0}^t\norm{x(s)-y(s)}\,\dd s$ に Gronwall の補題（補題~\ref{lem:11-gronwall}）を適用して得られる．$t<t_0$ では $\tilde x(s)\defeq x(t_0-s)$, $\tilde y(s)\defeq y(t_0-s)$ が $\tilde x'=-f(t_0-s,\tilde x)$（右辺の Lipschitz 定数は同じ $L$）を満たすので，$s=t_0-t>0$ について同じ評価を得る．
+
+前半については，共通の定義区間 $I\ni t_0$ 上で $E\defeq\{t\in I\st x(t)=y(t)\}$ とおくと，$t_0\in E$ で空でなく，連続性から $E$ は $I$ で閉である．また任意の $t_1\in E$ の近傍で局所 Lipschitz 性と後半を初期値 $x(t_1)=y(t_1)$ に適用すれば $E$ は $I$ で開である．区間 $I$ の連結性により $E=I$ となる．
 \end{proof}
 
 \begin{example}[一意性が破れる例]\label{ex:11-nonunique}
-$x'=|x|^{1/2}$, $x(0)=0$ は，$x\equiv0$ のほかに，任意の $c\ge0$ について $x(t)=\frac14(t-c)^2$ ($t\ge c$), $0$ ($t<c$) を解にもつ．右辺は $x=0$ で Lipschitz でない．
+$x'=|x|^{1/2}$, $x(0)=0$ は，$x\equiv0$ のほかに，任意の $c\ge0$ について $x(t)=\frac14(t-c)^2$（$t\ge c$），$0$（$t<c$）を解にもつ．右辺は $x=0$ で Lipschitz でない．
 \end{example}
 
-\begin{theorem}[Peano]\label{thm:11-peano}$X=\R^n$ で $f$ が連続ならば（Lipschitz 性を仮定せず），$R\subset U$, $\norm f\le M$ のもとで定理~\ref{thm:11-picard} の $[t_0-T,t_0+T]$ 上に少なくとも一つ解が存在する．
+\begin{theorem}[Peano]\label{thm:11-peano}
+\index{Peanoのそんざいていり@Peano の存在定理}%
+$X=\R^n$ で $f$ が連続ならば（Lipschitz 性を仮定せず），$R\subset U$, $\norm f\le M$ のもとで定理~\ref{thm:11-picard} の $[t_0-T,t_0+T]$ 上に少なくとも一つ解が存在する．
 \end{theorem}
 \begin{proof}
-$\pi_1\colon\R\to[t_0-a,t_0+a]$ を最も近い点への射影，$\pi_2\colon\R^n\to\bar B(x_0,b)$ を最も近い点への射影（どちらも 1-Lipschitz）とし，$\tilde f(t,x)=f(\pi_1(t),\pi_2(x))$ とおくと，$\tilde f$ は $\R\times\R^n$ 上の有界連続関数で $R$ 上 $f$ に一致し，$\norm{\tilde f}\le M$．$\tilde f$ は一様連続である（コンパクト集合 $R$ 上の一様連続関数と 1-Lipschitz 写像の合成）．台が半径 $1/k$ の球に含まれる軟化子 $\rho_k\ge0$（$\int\rho_k=1$，\chref{ch:08} \S\ref{sec:08-conv}）で $x$ 変数について畳み込んだ $f_k(t,x)=\int\tilde f(t,x-y)\rho_k(y)\,\dd y$ は，$D_xf_k=\int\tilde f(t,x-y)\,D\rho_k(y)\,\dd y$（$D_x$ は $x\in\R^n$ についての偏微分，\chref{ch:03} \S\ref{sec:03-4}）が有界なので $x$ について Lipschitz であり，一様連続性から $\sup\norm{\tilde f-f_k}\to0$，また $\norm{f_k}\le M$．$f_k$ の解 $x_k$（Picard--Lindelöf）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli（\chref{ch:05} 定理~\ref{thm:05-arzela-ascoli}）により一様収束部分列をもち，積分方程式で極限をとれば極限は $\tilde f$ の解であり，そのグラフは $R$ に留まる（$\norm{x(t)-x_0}\le M|t-t_0|\le b$）ので $f$ の解である．
+$\pi_1\colon\R\to[t_0-a,t_0+a]$ を最も近い点への射影，$\pi_2\colon\R^n\to\bar B(x_0,b)$ を最も近い点への射影（どちらも $1$-Lipschitz）とし，$\tilde f(t,x)\defeq f(\pi_1(t),\pi_2(x))$ とおくと，$\tilde f$ は $\R\times\R^n$ 上の有界連続関数で $R$ 上 $f$ に一致し，$\norm{\tilde f}\le M$ である．$\tilde f$ はコンパクト集合 $R$ 上の一様連続関数と $1$-Lipschitz 写像の合成なので一様連続である．
+
+台が半径 $1/k$ の球に含まれる軟化子 $\rho_k\ge0$（$\int\rho_k=1$，\chref{ch:08} \S\ref{sec:08-conv}）で $x$ 変数について畳み込んだ $f_k(t,x)\defeq\int\tilde f(t,x-y)\rho_k(y)\,\dd y$ は，$D_xf_k=\int\tilde f(t,x-y)\,D\rho_k(y)\,\dd y$（$D_x$ は $x\in\R^n$ についての偏微分，\chref{ch:03} \S\ref{sec:03-4}）が有界なので $x$ について Lipschitz であり，一様連続性から $\sup\norm{\tilde f-f_k}\to0$，また $\norm{f_k}\le M$．$f_k$ の解 $x_k$（定理~\ref{thm:11-picard}）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli の定理（\chref{ch:05} 定理~\ref{thm:05-arzela-ascoli}）により $[t_0-T,t_0+T]$ 上一様収束する部分列 $x_{k_j}\to x$ をもつ．一様収束から $\norm{f_{k_j}(s,x_{k_j}(s))-\tilde f(s,x(s))}\to0$ も一様であり，積分方程式で極限をとれば $x$ は $\tilde f$ の解となる．さらに $\norm{x(t)-x_0}\le M|t-t_0|\le b$ よりグラフは $R$ に留まるので $f$ の解である．
 \end{proof}
 
 \subsection*{\S\ref{sec:11-1} の演習}
 
 \begin{exercise}\label{ex:11-s1-picard-iter}
-$x'=x$, $x(0)=1$ の Picard 反復 $x_{k+1}(t)=1+\int_0^tx_k$, $x_0=1$ を計算し，$x_k(t)=\sum_{j\le k}t^j/j!$ を示せ．
+$x'=x$, $x(0)=1$ の Picard 反復 $x_{k+1}(t)=1+\int_0^tx_k(s)\,\dd s$, $x_0(t)=1$ を計算し，$x_k(t)=\sum_{j=0}^k t^j/j!$ を示せ．
 \end{exercise}
 \begin{solution}
-帰納法：$1+\int_0^t\sum_{j\le k}s^j/j!\,\dd s=1+\sum_{j\le k}t^{j+1}/(j+1)!$．
+$k=0$ のとき $x_0(t)=1=\sum_{j=0}^0 t^j/j!$ で成り立つ．$k$ で成り立つと仮定すると，
+\[
+x_{k+1}(t)=1+\int_0^t\sum_{j=0}^k\frac{s^j}{j!}\,\dd s=1+\sum_{j=0}^k\frac{t^{j+1}}{(j+1)!}=\sum_{j=0}^{k+1}\frac{t^j}{j!}
+\]
+となり，帰納法によりすべての $k\in\N$ で成り立つ．
 \end{solution}

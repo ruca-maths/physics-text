@@ -1,21 +1,29 @@
 \section{初期値とパラメータへの依存性}\label{sec:11-3}
 
-\begin{theorem}[初期値への $C^k$ 依存性]\label{thm:11-smooth-dependence}$X=\R^n$, $f\in C^k(U;\R^n)$（$k\ge1$；\chref{ch:03} \S\ref{sec:03-3}--\S\ref{sec:03-4}）とし，$\phi(t,t_0,x_0)$ を初期値問題の最大解の $t$ での値とする．その定義域 $W\subset\R\times U$ は開集合で，$\phi$ は $W$ 上 $C^k$ 級である．$y(t)=D_{x_0}\phi(t,t_0,x_0)$ は\textbf{変分方程式} $y'=D_xf(t,\phi(t))\,y$, $y(t_0)=I$ の解である．
+\begin{theorem}[初期値への $C^k$ 依存性]\label{thm:11-smooth-dependence}
+\index{へんぶんほうていしき@変分方程式}%
+$X=\R^n$, $f\in C^k(U;\R^n)$（$k\ge1$；\chref{ch:03} \S\ref{sec:03-3}--\S\ref{sec:03-4}）とし，$\phi(t,t_0,x_0)$ を初期値問題の最大解の $t$ での値とする．その定義域 $W\subset\R\times U$ は開集合で，$\phi$ は $W$ 上 $C^k$ 級である．$y(t)=D_{x_0}\phi(t,t_0,x_0)$ は\textbf{変分方程式} $y'=D_xf(t,\phi(t))\,y$, $y(t_0)=I$ の解である．
 \end{theorem}
 \begin{proof}
-\emph{(i) $W$ は開，$\phi$ は連続.} $(t_1,t_0,x_0)\in W$ とし，解のグラフ $\{(s,\phi(s))\mid s\in[t_0,t_1]\}$（コンパクト）の閉 $\delta$-近傍（\chref{ch:03} \S\ref{sec:03-7}；定理~\ref{thm:11-maximal} の証明と同様に，これが $U$ に含まれその上で $f$ が有界かつ Lipschitz 定数 $L$ をもつように $\delta>0$ をとる）で $f$ は有界・Lipschitz（定数 $L$）とする．近い初期値 $(s_0,y_0)$ の解は，系~\ref{cor:11-unique} の評価（と，初期時刻のずれ $|s_0-t_0|\le\eta$ を $\norm{\phi(s_0)-y_0}$ の評価に吸収すること）により，$[t_0,t_1+\eta]$ 上でグラフの $\delta$-近傍に留まり，定理~\ref{thm:11-maximal} から延長できる．同じ評価で連続性も従う．$t_1<t_0$ の場合も同様である．
-\emph{(ii) $C^1$.} $y(t)$ を変分方程式の解とし，$x_h(t)=\phi(t,t_0,x_0+h)$, $x(t)=\phi(t,t_0,x_0)$, $r(t)=x_h(t)-x(t)-y(t)h$ とおく．
-$r'=f(t,x_h)-f(t,x)-D_xf(t,x)(x_h-x)+D_xf(t,x)r$．第 1 部分は $\norm{\cdot}\le\varepsilon(h)\norm{x_h-x}\le\varepsilon(h)e^{L|t-t_0|}\norm h$（$D_xf$ の一様連続性と平均値不等式，$\varepsilon(h)\to0$）．Gronwall の補題により $\sup\norm{r}\le C\varepsilon(h)\norm h=o(\norm h)$．よって $D_{x_0}\phi=y$ で，$y$ は（(i) を変分方程式を含む拡大系に適用して）連続．$\partial_t\phi=f(t,\phi)$ は方程式そのものである．$t_0$ については，一意性から $\phi(t,t_0,x_0)=\phi(t,t_0+h,\phi(t_0+h,t_0,x_0))$ なので
+\emph{(i) $W$ は開，$\phi$ は連続．} $(t_1,t_0,x_0)\in W$ とし，解のグラフ $\{(s,\phi(s))\st s\in[t_0,t_1]\}$（コンパクト）の閉 $\delta$-近傍（\chref{ch:03} \S\ref{sec:03-7}；定理~\ref{thm:11-maximal} の証明と同様に，これが $U$ に含まれその上で $f$ が有界かつ Lipschitz 定数 $L$ をもつように $\delta>0$ をとる）で $f$ は有界・Lipschitz（定数 $L$）とする．近い初期値 $(s_0,y_0)$ の解は，系~\ref{cor:11-unique} の評価（と，初期時刻のずれ $|s_0-t_0|\le\eta$ を $\norm{\phi(s_0)-y_0}$ の評価に吸収すること）により，$[t_0,t_1+\eta]$ 上でグラフの $\delta$-近傍に留まり，定理~\ref{thm:11-maximal} から延長できる．同じ評価で連続性も従う．$t_1<t_0$ の場合も同様である．
+
+\emph{(ii) $C^1$ 級．} $y(t)$ を変分方程式の解とし，$x_h(t)\defeq\phi(t,t_0,x_0+h)$, $x(t)\defeq\phi(t,t_0,x_0)$, $r(t)\defeq x_h(t)-x(t)-y(t)h$ とおく．このとき $r(t_0)=0$ かつ
+\[
+r'(t)=f(t,x_h)-f(t,x)-D_xf(t,x)(x_h-x)+D_xf(t,x)r.
+\]
+右辺の前半は $D_xf$ の一様連続性と平均値不等式から $\norm{\cdot}\le\varepsilon(h)\norm{x_h-x}\le\varepsilon(h)e^{L|t-t_0|}\norm h$（$\varepsilon(h)\to0$）であり，積分して Gronwall の補題を適用すると $\sup\norm{r}\le C\varepsilon(h)\norm h=o(\norm h)$ を得る．よって $D_{x_0}\phi=y$ であり，$y$ は (i) を変分方程式を含む拡大系に適用して連続である．$\partial_t\phi=f(t,\phi)$ は方程式そのものである．$t_0$ については，一意性から $\phi(t,t_0,x_0)=\phi(t,t_0+h,\phi(t_0+h,t_0,x_0))$ なので
 \begin{align*}
 &\phi(t,t_0+h,x_0)-\phi(t,t_0,x_0) \\
-&\qquad=\int_0^1D_{x_0}\phi\bigl(t,t_0+h,x_0+\theta(\phi(t_0+h,t_0,x_0)-x_0)\bigr)\dd\theta\,\bigl(x_0-\phi(t_0+h,t_0,x_0)\bigr)
+&\qquad=\int_0^1D_{x_0}\phi\bigl(t,t_0+h,x_0+\theta(\phi(t_0+h,t_0,x_0)-x_0)\bigr)\,\dd\theta\,\bigl(x_0-\phi(t_0+h,t_0,x_0)\bigr)
 \end{align*}
-であり，$\phi(t_0+h,t_0,x_0)-x_0=hf(t_0,x_0)+o(h)$ と $D_{x_0}\phi$ の連続性（(i) を変分方程式を含む拡大系に適用）から $\partial_{t_0}\phi(t,t_0,x_0)=-D_{x_0}\phi(t,t_0,x_0)f(t_0,x_0)$．偏微分がすべて連続なので $\phi$ は $C^1$ 級である（\chref{ch:03}）．
-\emph{(iii) $C^k$.} 拡大系 $(x,y)'=(f(t,x),D_xf(t,x)y)$ は $C^{k-1}$ 級で，その解は $(\phi,D_{x_0}\phi)$．$k$ についての帰納法により $D_{x_0}\phi\in C^{k-1}$ であり，$\partial_t\phi=f(t,\phi)$ と $\partial_{t_0}\phi=-D_{x_0}\phi\,f(t_0,x_0)$ も $C^{k-1}$ なので $\phi\in C^k$．
+であり，$\phi(t_0+h,t_0,x_0)-x_0=hf(t_0,x_0)+o(h)$ と $D_{x_0}\phi$ の連続性から $\partial_{t_0}\phi(t,t_0,x_0)=-D_{x_0}\phi(t,t_0,x_0)f(t_0,x_0)$．偏微分がすべて連続なので $\phi$ は $C^1$ 級である（\chref{ch:03}）．
+
+\emph{(iii) $C^k$ 級．} 拡大系 $(x,y)'=(f(t,x),D_xf(t,x)y)$ は $C^{k-1}$ 級で，その解は $(\phi,D_{x_0}\phi)$．$k$ についての帰納法により $D_{x_0}\phi\in C^{k-1}$ であり，$\partial_t\phi=f(t,\phi)$ と $\partial_{t_0}\phi=-D_{x_0}\phi\,f(t_0,x_0)$ も $C^{k-1}$ なので $\phi\in C^k$ である．
 \end{proof}
 
-\begin{corollary}[パラメータへの依存性]\label{cor:11-parameter}$x'=f(t,x,\lambda)$ の解は，$f$ が $(t,x,\lambda)$ について $C^k$ ならば $\lambda$ についても $C^k$ である．
+\begin{corollary}[パラメータへの依存性]\label{cor:11-parameter}
+$x'=f(t,x,\lambda)$ の解は，$f$ が $(t,x,\lambda)$ について $C^k$ ならば $\lambda$ についても $C^k$ である．
 \end{corollary}
 \begin{proof}
-$\lambda'=0$ を加えた拡大系 $(x,\lambda)'=(f(t,x,\lambda),0)$ に定理~\ref{thm:11-smooth-dependence} を適用する．
+$\lambda'=0$ を加えた拡大系 $(x,\lambda)'=(f(t,x,\lambda),0)$ に定理~\ref{thm:11-smooth-dependence} を適用すればよい．
 \end{proof}

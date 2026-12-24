@@ -1015,3 +1015,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 10 章（`ch10_probability.tex` 全 11 ファイル：`s00`〜`s08`, `s99`）の校閲が完了**）
 - **次セッション開始地点**: `ch11/s00.tex`〜`ch11/s03.tex`（第 11 章 導入と動機付け・\S 11.1 Picard--Lindelöf の定理・\S 11.2 最大解と延長・\S 11.3 初期値とパラメータへの依存性，計 111 行；余力に応じ `s04.tex` まで含め計 208 行）の Agent 2 から開始
+
+### Batch 51: `ch11/s00.tex`〜`ch11/s04.tex`（第 11 章 導入と動機付け・\S 11.1 Picard--Lindelöf の定理・\S 11.2 最大解と延長・\S 11.3 初期値とパラメータへの依存性・\S 11.4 流れと線形系）
+- **Open Issues (ch11)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:11-phase-portraits` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch11/s00.tex`〜`ch11/s04.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`thm:11-picard` の 39.80pt 超過を `align*` 2 行化で解消済み）および `STATIC_CHECK_OK`（`s00.tex`: `6 lines, begin/end=0/0, brace_diff=0, $=38 (even), labels=0, refs=17`；`s01.tex`: `76 lines, begin/end=13/13, brace_diff=0, $=302 (even), labels=8, refs=18`；`s02.tex`: `35 lines, begin/end=7/7, brace_diff=0, $=150 (even), labels=5, refs=7`；`s03.tex`: `29 lines, begin/end=5/5, brace_diff=0, $=136 (even), labels=3, refs=10`；`s04.tex`: `110 lines, begin/end=21/21, brace_diff=0, $=300 (even), labels=7, refs=34`；全 5,512 ラベルに対する未定義 `\ref` 0 件・`ch11` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `def:11-flow`・索引 12 件（`Picard--Lindelöf の定理`, `Gronwall の補題`, `Peano の存在定理`, `最大解`, `変分方程式`, `Duhamel の公式`, `Liouville の公式`, `基本行列`, `鞍点`, `結節点`, `渦状点`, `渦心点`）・`thm:11-picard` / `lem:11-gronwall` / `cor:11-unique` / `thm:11-peano` / `ex:11-s1-picard-iter` / `thm:11-maximal` / `cor:11-global` / `ex:11-s2-riccati` / `thm:11-smooth-dependence` / `thm:11-flow` / `thm:11-linear` / `prop:11-exp-bound` / `prop:11-planar` の証明・解答行間補完と段落・箇条書き整形・`\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch11/s05.tex`〜`ch11/s06.tex`（\S 11.5 線形微分方程式の一般論・\S 11.6 安定性，計 238 行）の Agent 2 から開始
