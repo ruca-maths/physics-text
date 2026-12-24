@@ -71,3 +71,21 @@
   - `fig:03-cube-edge-cancel`（新規追加，`cex:03-div-free-no-potential` 直後＋本文参照追記）：`FOR_AGENT_4` 指摘に対応し，立方体 $\Omega=[-1,1]^3$ の隣接 2 面 $Q_3^+$（$\nu=e_3$）と $Q_2^-$（$\nu=-e_2$）の共有辺 $\{z=1,\ y=-1,\ -1\le x\le 1\}$ において右ねじ則による境界向きが逆向きに相殺する様子を図示（原点 $0$・右手系座標軸付き）．
 - 既存 `\label{...}` はすべて保持．一時ファイルは `/tmp/fig_check/` にのみ出力しリポジトリ内には未混入．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+## Agent 5（構造化・箇条書き整形）
+- `STATUS: OK`
+- 実施した整形・構造化（数学的意味・仮定・結論・符号・既存 `\label{...}` はすべて保持，`git diff` で `\label` 不変を確認済み）：
+  - `def:03-grad-div-rot`: `grad`, `dvg`, `rot` の定義式を 1 行 1 作用素の `align*` へ整形．
+  - `prop:03-vector-identities`（証明）: `(1)`〜`(4)` を `enumerate` 環境へ統一し，長大な等式列を `align*` で折り返し．
+  - `prop:03-curvilinear`（主張・証明）および直後の円柱座標・球座標の例: `gather*` を 1 行 1 公式の `align*` に変更し，証明内の `rot F`・成分式・円柱座標 $\rot F$・球座標 $\rot F, \Delta\varphi$ を折り返し．
+  - `thm:03-green`（証明）: 縦線型・横線型それぞれの境界 4 区間を `itemize` で構造化．
+  - `prop:03-surface-reparam`（証明）: 法線変換・変数変換・極限評価の長大な数式を `align*` で折り返し．
+  - `thm:03-gauss`（証明）: 累次積分と $N_2$ 計算を `align*` で折り返し．
+  - `prop:03-gluing-div`（証明 (2)(3)）: 円筒殻・赤道帯・極限，原点くり抜き流束，2 次元円環の計算を段落分け＋独立ディスプレイ数式化．
+  - `thm:03-harmonic`（証明 (2)）: $M(r)$ の定義・連続性評価・体積平均計算を `align*` で折り返し．
+  - `thm:03-stokes`（証明）: 最終等式を `align*` で折り返し．
+  - `prop:03-div-rot-limit`（主張・証明）: 極限 2 式および円板平均の等式を `align*` で折り返し．
+  - `cex:03-div-free-no-potential`: 長大な段落を「6 面への Stokes 適用」「共有辺の逆向き相殺」「全 12 辺相殺と矛盾」の 3 段落に分割．
+  - 演習略解（`ex:03-s8-vector-potential`, `ex:03-s8-flux`, `ex:03-s8-stokes`）: 長大な数式を `align*` で折り返し，`ex:03-s8-vector-potential` の 4 項の計算を `itemize` 化．
+- `FOR_AGENT_8:` `prop:03-gluing-div`(2)(3)・`cex:03-div-free-no-potential` の段落分割および `thm:03-green`・`ex:03-s8-vector-potential` の箇条書き導入文の接続を軽く確認されたい．
+- `NEW_ISSUE_PROPOSAL:` なし．
