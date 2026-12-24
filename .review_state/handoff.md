@@ -26,3 +26,16 @@
 - `FOR_AGENT_1:` 新規追加した円柱座標・球座標の $\rot F$ の符号・係数，および `physics` 環境の記述（特に「局所的に静電ポテンシャル $\phi$ が存在」「星形領域では演習~\ref{ex:03-s8-vector-potential}」等の厳密性・単位系表記）を確認されたい．
 - `CROSS_CHAPTER_NOTE:` `ch03/s99.tex` の `physics` 環境内では $\dvg E=\rho/\varepsilon_0$（SI 単位系寄り）となっているが，`notation_and_conventions.md` §11 では Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$）を採用．本節の `physics` 環境は規約準拠としたので，`ch03/s99.tex` との統一を後続で検討されたい．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+## Agent 1（厳密性監査・誤り検証 / FULL モード）
+- `STATUS: OK`
+- 検証・修正した事項：
+  - `def:03-surface` 直後（170 行）：無限小表現（`微小矩形 [u,u+\dd u]\times[v,v+\dd v]`，`微小平行四辺形`）を `notation_and_conventions.md` §1.3 に準拠し，正の有限増分 $h,k>0$ と一次近似による幾何学的説明へ修正．
+  - `prop:03-curvilinear`（82 行）：関数 $\varphi$（$C^1$ 級，$\Delta\varphi$ では $C^2$ 級）およびベクトル場 $F$（$C^1$ 級）の微分可能性の仮定を明記．
+  - `physics` 環境（385 行）：$\dvg B=0$ からベクトルポテンシャル $A$ が「局所的に」存在することを明記し，$\R^3$（演習~\ref{ex:03-s8-vector-potential}）と一般の星形開領域での大域的存在を正確に区別．
+- 検証済み（誤りなし）：
+  - 微分作用素恒等式（`prop:03-vector-identities`, `prop:03-vector-identities-ext`），直交曲線座標系と円柱・球座標の公式（Agent 3 追加の $\rot F$ の符号・係数・適用領域含む），Green の定理，Gauss の発散定理・貼り合わせ・球・点電荷流束，Green の恒等式，調和関数の一意性・平均値性質・最大値原理，Stokes の定理・発散と回転の極限特徴づけ，Heaviside--Lorentz 単位系の Maxwell 方程式・流体力学・熱伝導の整合性，演習 3 問の略解．
+  - 既存 `\label{...}` はすべて保持．
+- `FOR_AGENT_7:` 以下は論理的に正しいが証明の行間補完を推奨：`prop:03-vector-identities` (2)(3)，`thm:03-green` 横線型側，`prop:03-curvilinear` の $\rot F$ 導出，`prop:03-surface-reparam` のコンパクト Jordan 可測近似と極限，`prop:03-div-rot-limit` 第 2 式の $\nu_k$ の符号に応じた向き対応．
+- `NEW_ISSUE_PROPOSAL:` なし（`ch03/s99.tex` の単位系統一は既出の `CROSS_CHAPTER_NOTE` を維持）．
+
