@@ -4,6 +4,8 @@
 
 \subsection{逆関数定理}
 
+1 変数では $f'(a)\ne0$ ならば $f$ は $a$ の近くで狭義単調となり逆関数をもつ．多変数においてこの「局所的に滑らかに可逆である」という性質を定式化するため，まず微分同相写像を定義する．
+
 \begin{definition}[微分同相]
 \index{Ckびぶんどうそう@$C^k$ 微分同相}%
 開集合 $U,V\subset\R^n$ の間の全単射 $\Phi\colon U\to V$ で，$\Phi$ と $\Phi^{-1}$ がともに $C^k$ 級（$k\ge1$）であるものを \textbf{$C^k$ 微分同相}という．
@@ -151,6 +153,8 @@ $\tilde f\defeq f\circ\Phi_1^{-1}\colon W_1\times W_2\to\R^m$ は $\tilde f(y,v)
 
 \subsection{部分多様体と接空間}
 
+陰関数定理や定階数定理が示すとおり，階数が最大の写像 $g$ の等位集合 $g(x)=0$ は局所的に滑らかなグラフとして記述できる．この性質を用いて曲線・曲面およびその高次元版である $\R^n$ の部分多様体と接空間を定式化すれば，次小節の制約付き極値問題や多変数積分の幾何学的舞台が得られる．
+
 \begin{definition}[$\R^n$ の部分多様体]\label{def:03-submanifold}
 \index{dじげんのCkぶぶんたようたい@$d$ 次元の $C^k$ 部分多様体}\index{せっくうかん@接空間}%
 $M\subset\R^n$ が \textbf{$d$ 次元の $C^k$ 部分多様体}であるとは，各 $p\in M$ に対し，開近傍 $W\ni p$ と $C^k$ 写像 $g\colon W\to\R^{n-d}$ で
@@ -179,6 +183,8 @@ $M$ を $d$ 次元 $C^k$ 部分多様体，$p\in M$ とする．
 \item $\nabla g_i(p)\cdot v=Dg_i(p)v=0$（$v\in T_pM$）で，$Dg(p)$ の行は一次独立．次元を比べる．
 \end{enumerate}
 \end{proof}
+
+命題~\ref{prop:03-submanifold}(1) の局所グラフ表示を定階数定理（定理~\ref{thm:03-rank-theorem}）と組み合わせると，部分多様体の定義はパラメータ表示や微分同相による平坦化とも同値になる．
 
 \begin{proposition}[部分多様体の同値な特徴づけと正則値定理]\label{prop:03-submanifold-equiv}
 \index{せいそくち@正則値}%
@@ -273,6 +279,8 @@ $f(x)=x^{\mathsf T}Ax$（$A$ 対称）を $\R^n$ の\textbf{単位球面}\index{
 \caption{Lagrange の未定乗数法（定理~\ref{thm:03-lagrange}）と正則性条件の役割．(左) 正則点 $a\in M$ では $f$ の等高線が $M$ に接し，$\nabla f(a)$ と $\nabla g(a)$ が平行となる．(右) 例~\ref{ex:03-lagrange-singular} の尖点 $y^2-x^3=0$ では $(0,0)$ が最小点だが $\nabla g(0,0)=0$ となり乗数が存在しない．}\label{fig:03-lagrange}
 \end{figure}
 
+定理~\ref{thm:03-lagrange} は極値であるための 1 階の必要条件にとどまるため，実際に極小・極大か鞍点かを判定するには，次のように $L$ の 2 階微分（Hesse 行列）を接空間 $T_a M$ に制限して調べる．
+
 \begin{proposition}[Lagrange 未定乗数法の 2 階十分条件]\label{prop:03-lagrange-2nd}
 定理~\ref{thm:03-lagrange} の設定で $f,g$ が $C^2$ 級とし，$a\in M=g^{-1}(0)$ と $\lambda\in\R^k$ が $\rank Dg(a)=k$ かつ $\nabla_x L(a,\lambda)=0$（ここで $L(x,\lambda)\defeq f(x)-\lambda\cdot g(x)$）を満たすとする．$L$ の $x$ に関する Hesse 行列 $H_x L(a,\lambda)$ を接空間 $T_a M=\ker Dg(a)$ 上の二次形式とみなすとき：
 \begin{enumerate}
@@ -290,6 +298,8 @@ H_h(u_0)=Dx(u_0)^{\mathsf T}H_x L(a,\lambda)Dx(u_0)
 \end{proof}
 
 \subsection{多変数凸関数の Legendre 変換}
+
+逆関数定理（定理~\ref{thm:03-inverse}）のもう一つの重要な応用として，勾配写像 $\nabla f$ の大域的可逆性に基づく多変数関数の Legendre 変換を扱う．これは解析力学における Lagrangian と Hamiltonian の対応（\chref{ch:33}・\chref{ch:35}）や熱力学ポテンシャルの変換の基礎となる．
 
 \begin{theorem}[多変数 $C^2$ 狭義凸関数の Legendre 変換]\label{thm:03-legendre-multivar}
 \index{Legendre-Fenchelへんかん@Legendre--Fenchel 変換}%
@@ -322,11 +332,11 @@ H_{f^*}\bigl(\nabla f(x)\bigr)=H_f(x)^{-1},\qquad
 
 \subsection*{\S\ref{sec:03-4} の演習}
 
-\begin{exercise}\label{ex:03-s4-lagrange}
-$f(x,y)=x^2+y^2$ を制約 $x^4+y^4=1$ の下で最大化・最小化せよ．
+\begin{exercise}\label{ex:03-s4-inverse-global}
+$f(x,y)=(e^x\cos y,e^x\sin y)$ は各点で $Df$ が可逆だが単射でないことを示せ．
 \end{exercise}
 \begin{solution}
-$M$ 上で $\nabla g=(4x^3,4y^3)\ne0$．$(2x,2y)=\lambda(4x^3,4y^3)$ から $x=0$ または $y=0$ または $x^2=y^2$．$x=0$ で $f=1$，$x^2=y^2$ で $2x^4=1$, $f=\sqrt2$．$M$ はコンパクトなので最大値 $\sqrt2$，最小値 $1$．
+$\det Df=e^{2x}>0$．$f(x,y+2\pi)=f(x,y)$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s4-son}
@@ -336,9 +346,9 @@ $\Or(n)=\{X\in M_n(\R)\st X^{\mathsf T}X=I\}$ が $M_n(\R)\cong\R^{n^2}$ の $n(
 $g(X)=X^{\mathsf T}X-I$ を対称行列の空間（$n(n+1)/2$ 次元）への写像とみる．$Dg(X)H=X^{\mathsf T}H+H^{\mathsf T}X$ は $X\in\Or(n)$ で全射（対称 $S$ について $H=\frac12XS$）．$\ker Dg(I)=\{H\in M_n(\R)\st H^{\mathsf T}=-H\}$（\textbf{歪対称行列}\index{わいたいしょうぎょうれつ@歪対称行列}）．
 \end{solution}
 
-\begin{exercise}\label{ex:03-s4-inverse-global}
-$f(x,y)=(e^x\cos y,e^x\sin y)$ は各点で $Df$ が可逆だが単射でないことを示せ．
+\begin{exercise}\label{ex:03-s4-lagrange}
+$f(x,y)=x^2+y^2$ を制約 $x^4+y^4=1$ の下で最大化・最小化せよ．
 \end{exercise}
 \begin{solution}
-$\det Df=e^{2x}>0$．$f(x,y+2\pi)=f(x,y)$．
+$M$ 上で $\nabla g=(4x^3,4y^3)\ne0$．$(2x,2y)=\lambda(4x^3,4y^3)$ から $x=0$ または $y=0$ または $x^2=y^2$．$x=0$ で $f=1$，$x^2=y^2$ で $2x^4=1$, $f=\sqrt2$．$M$ はコンパクトなので最大値 $\sqrt2$，最小値 $1$．
 \end{solution}
