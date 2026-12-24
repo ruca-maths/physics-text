@@ -2,7 +2,7 @@
 
 - Batch: Batch 14 (`ch03/s02.tex`〜`ch03/s03.tex`, \S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理)
 - Open Issues: 0 件
-- Current Step: Agent 4 完了
+- Current Step: Agent 5 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -70,4 +70,17 @@
 - 挿入した図一覧（いずれも純粋 `tikz`、`preamble.tex` 既存ライブラリのみ使用、`lualatex` 単独コンパイル＆PNG 目視確認済み）:
   - `ch03/s02.tex` `\label{fig:03-slit-domain}`（反例~\ref{cex:03-mvi-domain}(2) 直後、本文から `\ref{fig:03-slit-domain}` で参照）: 非凸スリット領域 $V$、除外される単位閉円板・負の実軸スリット、近接 2 点 $p_\eps,q_\eps$ と $V$ 内を迂回する際の $\Delta\theta\approx -2\pi$ を図示。
   - `ch03/s03.tex` `\label{fig:03-peano-sign}`（反例~\ref{cex:03-peano-surface} 直後、本文から `\ref{fig:03-peano-sign}` で参照）: Peano の曲面 $f(x,y)=(y-x^2)(y-3x^2)$ の $xy$ 平面上の符号図（$f<0$ の帯状領域、$y=2x^2$、原点を通る直線 $y=mx$）。
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 5（構造化・箇条書き整形）
+- STATUS: OK
+- 担当 Issue: 0 件
+- 構造化した環境・箇所一覧（既存 `\label` / `\ref` 整合済み、新規ラベル追加なし）:
+  - `ch03/s02.tex` 命題~\ref{prop:03-diff-rules}（主張・証明）: 線形性・積 $\varphi f$・内積 $f\cdot g$ の 3 項目を `enumerate` 化。
+  - `ch03/s02.tex` 定理~\ref{thm:03-mvi}（主張・証明）: 平均値不等式・凸時の Lipschitz 性・領域で $Df\equiv0$ 時の定数性の 3 項目を `enumerate` 化し、証明内参照を `(1)` に調整。
+  - `ch03/s03.tex` 命題~\ref{prop:03-critical}（主張・証明）: 1 階必要条件（$\nabla f(a)=0$）と 2 階必要条件（半正定値性）を `enumerate` 化し、証明内参照を `(1)` に調整。
+  - `ch03/s03.tex` 命題~\ref{prop:03-saddle}（主張・証明）: 負定値（狭義極大）と不定値（鞍点）の 2 項目を `enumerate` 化。
+  - `ch03/s03.tex` 例（$n=2$ Sylvester 判定法）: 4 つの判定ケースを `itemize` 化。
+- FOR_AGENT_8:
+  - 上記 5 箇所の `enumerate` / `itemize` 化に伴い，導入文（「次が成り立つ：」「臨界点において次が成り立つ：」等）や末尾文の文体を全体に軽く馴染ませてください。
 - NEW_ISSUE_PROPOSAL: なし

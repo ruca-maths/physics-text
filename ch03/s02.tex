@@ -97,22 +97,22 @@ $m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\pa
 1 変数の場合と同様に，全微分についても線形性・積の法則・双線形写像の微分および連鎖律が成り立つ．これらを順に確立する．
 
 \begin{proposition}[線形性と積の微分]\label{prop:03-diff-rules}
-$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a\in U$ で微分可能であり，$\alpha,\beta\in\R$ とすると，$\alpha f+\beta g$, $\varphi f$, $f\cdot g$ も $a$ で微分可能で
-\[
-D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a),\quad D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h,
-\]
-\[
-D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h).
-\]
+$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a\in U$ で微分可能であり，$\alpha,\beta\in\R$ とすると，次が成り立つ：
+\begin{enumerate}
+\item $\alpha f+\beta g$ は $a$ で微分可能であり，$D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a)$．
+\item $\varphi f$ は $a$ で微分可能であり，$D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h$．
+\item $f\cdot g$ は $a$ で微分可能であり，$D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h)$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-$r_f(h)\defeq f(a+h)-f(a)-Df(a)h$，$r_g(h)\defeq g(a+h)-g(a)-Dg(a)h$，$r_\varphi(h)\defeq\varphi(a+h)-\varphi(a)-D\varphi(a)h$ とおく．線形性については剰余項が $\alpha r_f(h)+\beta r_g(h)$ であり，
+$r_f(h)\defeq f(a+h)-f(a)-Df(a)h$，$r_g(h)\defeq g(a+h)-g(a)-Dg(a)h$，$r_\varphi(h)\defeq\varphi(a+h)-\varphi(a)-D\varphi(a)h$ とおく．
+\begin{enumerate}
+\item 剰余項は $\alpha r_f(h)+\beta r_g(h)$ であり，
 \[
 \frac{\norm{\alpha r_f(h)+\beta r_g(h)}}{\norm h}\le|\alpha|\frac{\norm{r_f(h)}}{\norm h}+|\beta|\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
 \]
 から直ちに従う．
-
-積 $\varphi f$ については，
+\item 積 $\varphi f$ については，
 \[
 \varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))
 \]
@@ -129,8 +129,7 @@ R_{\varphi f}(h)=(D\varphi(a)h)\bigl(f(a+h)-f(a)\bigr)+r_\varphi(h)f(a+h)+\varph
 \frac{\norm{R_{\varphi f}(h)}}{\norm h}\le\norm{D\varphi(a)}\,\norm{f(a+h)-f(a)}+\frac{|r_\varphi(h)|}{\norm h}\norm{f(a+h)}+|\varphi(a)|\frac{\norm{r_f(h)}}{\norm h}.
 \]
 命題~\ref{prop:03-diff-unique}(2) により $f$ は $a$ で連続だから $\norm{f(a+h)-f(a)}\to0$ かつ $\norm{f(a+h)}\to\norm{f(a)}$（$h\to0$）であり，仮定より $|r_\varphi(h)|/\norm h\to0$，$\norm{r_f(h)}/\norm h\to0$ なので右辺は $0$ に収束する．
-
-内積 $f\cdot g$ についても同様に，剰余項
+\item 内積 $f\cdot g$ についても同様に，剰余項
 \[
 R_{f\cdot g}(h)\defeq(Df(a)h)\cdot\bigl(g(a+h)-g(a)\bigr)+r_f(h)\cdot g(a+h)+f(a)\cdot r_g(h)
 \]
@@ -138,7 +137,9 @@ R_{f\cdot g}(h)\defeq(Df(a)h)\cdot\bigl(g(a+h)-g(a)\bigr)+r_f(h)\cdot g(a+h)+f(a
 \[
 \frac{|R_{f\cdot g}(h)|}{\norm h}\le\norm{Df(a)}\,\norm{g(a+h)-g(a)}+\frac{\norm{r_f(h)}}{\norm h}\norm{g(a+h)}+\norm{f(a)}\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
 \]
-を得る．いずれの主要部も $h$ について線形であるから主張が従う．
+を得る．
+\end{enumerate}
+いずれの主要部も $h$ について線形であるから主張が従う．
 \end{proof}
 
 \begin{proposition}[双線形写像の微分]\label{prop:03-bilinear-diff}
@@ -264,22 +265,26 @@ f(y)-f(x)=\nabla f\bigl(x+\theta(y-x)\bigr)\cdot(y-x)
 \end{proof}
 
 \begin{theorem}[平均値不等式]\label{thm:03-mvi}
-$f\colon U\to\R^m$ が微分可能で，線分 $[x,y]=\{x+t(y-x)\st t\in[0,1]\}\subset U$ ならば
+$f\colon U\to\R^m$ が微分可能であるとする．
+\begin{enumerate}
+\item 線分 $[x,y]=\{x+t(y-x)\st t\in[0,1]\}\subset U$ ならば
 \[
 \norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{Df(z)}\cdot\norm{y-x}.
 \]
-特に $U$ が凸で $\norm{Df}\le M$ ならば $f$ は $U$ 上 $M$-Lipschitz である．$U$ が領域で $Df\equiv0$ ならば $f$ は定数である．
+\item 特に $U$ が凸で $\norm{Df}\le M$ ならば，$f$ は $U$ 上 $M$-Lipschitz である．
+\item $U$ が領域で $Df\equiv0$ ならば，$f$ は定数である．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-$u\defeq f(y)-f(x)$ とし，$\varphi(t)\defeq u\cdot f(x+t(y-x))$（$t\in[0,1]$）とおく．$f$ は線分 $[x,y]\subset U$ 上で微分可能ゆえ $\varphi$ は $[0,1]$ 上で連続かつ微分可能であり，連鎖律（定理~\ref{thm:03-chain}）より $\varphi'(t)=u\cdot Df(x+t(y-x))(y-x)$．1 変数の平均値定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）により $\tau\in(0,1)$ が存在し，$z\defeq x+\tau(y-x)\in[x,y]$ とおくと，Cauchy--Schwarz の不等式と作用素ノルムの定義から
+\begin{enumerate}
+\item $u\defeq f(y)-f(x)$ とし，$\varphi(t)\defeq u\cdot f(x+t(y-x))$（$t\in[0,1]$）とおく．$f$ は線分 $[x,y]\subset U$ 上で微分可能ゆえ $\varphi$ は $[0,1]$ 上で連続かつ微分可能であり，連鎖律（定理~\ref{thm:03-chain}）より $\varphi'(t)=u\cdot Df(x+t(y-x))(y-x)$．1 変数の平均値定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）により $\tau\in(0,1)$ が存在し，$z\defeq x+\tau(y-x)\in[x,y]$ とおくと，Cauchy--Schwarz の不等式と作用素ノルムの定義から
 \[
 \norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)(y-x)}\le\norm u\,\norm{Df(z)}\,\norm{y-x}.
 \]
 $u=0$ のとき主張は自明であり，$u\ne0$ のときは両辺を $\norm u>0$ で割って $\norm{f(y)-f(x)}\le\norm{Df(z)}\,\norm{y-x}\le\sup_{w\in[x,y]}\norm{Df(w)}\cdot\norm{y-x}$ を得る．
-
-$U$ が凸で $\norm{Df}\le M$ のときは，任意の $x,y\in U$ に対して $[x,y]\subset U$ であるから上の不等式より直ちに $\norm{f(y)-f(x)}\le M\norm{y-x}$ となる．
-
-最後の主張：$U$ は領域（とくに空でない）なので 1 点 $x_0\in U$ をとり $c\defeq f(x_0)$，$S\defeq\{x\in U\st f(x)=c\}$ とおく．$S$ は $x_0\in S$ より空でなく，$f$ の連続性（命題~\ref{prop:03-diff-unique}(2)）より $U$ において閉である．また任意の $x\in S$ に対し $B(x,r)\subset U$ をとれば，任意の $y\in B(x,r)$ について $[x,y]\subset B(x,r)\subset U$ なので平均値不等式と $Df\equiv0$ から $\norm{f(y)-f(x)}\le0$ すなわち $y\in S$ となり，$S$ は $U$ において開でもある．領域の連結性（命題~\ref{prop:03-connected}）から $S=U$，すなわち $f\equiv c$．
+\item $U$ が凸で $\norm{Df}\le M$ のときは，任意の $x,y\in U$ に対して $[x,y]\subset U$ であるから (1) の不等式より直ちに $\norm{f(y)-f(x)}\le M\norm{y-x}$ となる．
+\item $U$ は領域（とくに空でない）なので 1 点 $x_0\in U$ をとり $c\defeq f(x_0)$，$S\defeq\{x\in U\st f(x)=c\}$ とおく．$S$ は $x_0\in S$ より空でなく，$f$ の連続性（命題~\ref{prop:03-diff-unique}(2)）より $U$ において閉である．また任意の $x\in S$ に対し $B(x,r)\subset U$ をとれば，任意の $y\in B(x,r)$ について $[x,y]\subset B(x,r)\subset U$ なので (1) の不等式と $Df\equiv0$ から $\norm{f(y)-f(x)}\le0$ すなわち $y\in S$ となり，$S$ は $U$ において開でもある．領域の連結性（命題~\ref{prop:03-connected}）から $S=U$，すなわち $f\equiv c$．
+\end{enumerate}
 \end{proof}
 
 \begin{remark}
