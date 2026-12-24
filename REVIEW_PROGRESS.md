@@ -871,3 +871,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch09/s04.tex`〜`ch09/s05.tex`（\S 9.4 Hilbert 空間・\S 9.5 Hilbert 空間の直和とテンソル積，計 218 行）の Agent 2 から開始
+
+### Batch 43: `ch09/s04.tex`〜`ch09/s05.tex`（\S 9.4 Hilbert 空間・\S 9.5 Hilbert 空間の直和とテンソル積）
+- **Open Issues (ch09)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09/s04.tex`, `ch09/s05.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`thm:09-projection` 証明の 12.81pt はみ出し数式を `align*` 2 行化・`thm:09-fourier-series` 証明の 7.46pt はみ出し箇所をディスプレイ数式化して解消）および `STATIC_CHECK_OK`（`s04.tex`: `201 lines, begin/end=32/32, brace_diff=0, $=640 (even), labels=17, refs=27`；`s05.tex`: `40 lines, begin/end=7/7, brace_diff=0, $=174 (even), labels=6, refs=5`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch09` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:09-hilbert`, `rem:09-projection-caution`, `def:09-onb`, `rem:09-hamel-vs-onb`, `ex:09-onb-examples`, `def:09-direct-sum`, `rem:09-alg-tensor-incomplete`, `ex:09-fock`）・索引 8 件・`thm:09-projection` / `thm:09-riesz` / `cor:09-adjoint` / `thm:09-onb` / `thm:09-weak-compact` / `ex:09-s4-min` / `ex:09-s5-dim` の証明・解答行間補完・`\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s06.tex`〜`ch09/s08.tex`（\S 9.6 コンパクト作用素と Fredholm の択一定理・\S 9.7 Hilbert--Schmidt 作用素とトレースクラス作用素・\S 9.8 局所凸空間と Fréchet 空間，計 210 行）の Agent 2 から開始
