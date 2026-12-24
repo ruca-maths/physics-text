@@ -1249,3 +1249,15 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 15 章 `ch15_banach_and_c_star_algebras.tex`（`ch15/s00`〜`s08`, `s99` の全 10 ファイル）の校閲が完了**）
 - **次セッション開始地点**: `ch16/s00.tex`〜`ch16/s05.tex`（第 16 章 前半，計 206 行；全 591 行のため 3 バッチ構成予定）の Agent 2 から開始
+
+### Batch 64: `ch16/s00.tex`〜`ch16/s05.tex`（第 16 章 導入・\S 16.1 可換子と二重可換子定理・\S 16.2 Kaplansky の稠密性定理・\S 16.3 射影の比較と因子の型・\S 16.4 正規状態・$\sigma$-弱位相・前双対・\S 16.5 接合積）
+- **Open Issues (ch16)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
