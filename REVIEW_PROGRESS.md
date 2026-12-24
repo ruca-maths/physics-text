@@ -601,3 +601,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch05/s06.tex`・`ch01/s10.tex`・`ch05/s07.tex`（`ch05_topological_spaces.tex` の読み込み順）の Agent 2 から開始
+
+### Batch 28: `ch05/s06.tex`・`ch01/s10.tex`・`ch05/s07.tex`（\S 5.6 連結性と弧状連結性・\S 5.7 距離空間・\S 5.8 距離空間のコンパクト性・完備性・関数空間の近似定理）
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s06.tex`, `ch01/s10.tex`, `ch05/s07.tex`)**: `STATIC_CHECK_OK`（`ch05/s06.tex`: `98 lines, begin/end=18/18, env_errs=[], brace_diff=0, $=288 (even), labels=8, refs=10`；`ch01/s10.tex`: `260 lines, begin/end=37/37, env_errs=[], brace_diff=0, $=656 (even), labels=18, refs=40`；`ch05/s07.tex`: `178 lines, begin/end=34/34, env_errs=[], brace_diff=0, $=610 (even), labels=13, refs=34`；全 5,346 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `cor:05-ivt`, `def:01-metric-open`, `def:01-metric-cont`, `def:05-equicont`, `def:05-func-algebra`, `fig:05-baire-nested`・物理コラム 2 件・索引 12 件・`prop:05-connected` / `thm:05-metric-compact` / `thm:05-baire` / `thm:05-arzela-ascoli` / `thm:05-stone-weierstrass` 証明行間補完と箇条書き構造化・`ch01/s10.tex` 導入文の第 5 章配置整合と `図~\ref{...}` 統一・`prop:01-closed-seq` 添字 $n\in\N_{\ge1}$ 厳密化を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s08.tex`・`ch05/s10.tex`・`ch05/s99.tex`（計 140 行，完了で第 5 章完結；なお `ch05/s09.tex` は `ch05_topological_spaces.tex` から `\input` されていない）の Agent 2 から開始
