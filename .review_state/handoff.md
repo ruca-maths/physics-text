@@ -30,3 +30,20 @@
 - **FOR_AGENT_1**: 新規追加した `physics` 環境（分配関数 $(2\pi/\beta)^N(\det K)^{-1/2}(\det M)^{1/2}$・Maxwell--Boltzmann 分布の平均運動エネルギー $\frac32 T$）および `ex:03-s7-gaussian-matrix` 解答の直交対角化＋立方体近似の正当化（`prop:03-improper-rn`(2) との整合）を監査されたい。
 - **FOR_AGENT_7**: `prop:03-radial-int`・`thm:03-cov-jordan` 等の証明の行間（Agent 2 申し送り分含む）を必要に応じて補完されたい。
 - **CROSS_CHAPTER_NOTE / NEW_ISSUE_PROPOSAL**: なし（参照した `\chref{ch:08,ch:33,ch:40,ch:48,ch:50}` および `\ref{thm:02-spectral}` の存在を確認済み）。
+
+## Agent 1（厳密性監査・誤り検証，MODE: FULL）
+- `STATUS: OK`
+- **修正した誤り・仮定漏れ**（既存 `\label` はすべて保持）:
+  - `lem:03-partition` 証明: $K=\emptyset$ の場合（`prop:03-compact-cont` で最小値が取れない境界ケース）に $N=0$（空和）とする旨を明記。
+  - `lem:03-null-image` 証明: (i) 閉 $\delta$-近傍定義の前提に合わせ $S=\emptyset$ を除外，(ii) 立方体の凸性による平均値不等式の適用と，$M=0$ 退化および閉・開境界のズレを回避するため辺 $2M\sqrt n\ell$ を辺 $2(M+1)\sqrt n\,\ell_i$ の開立方体（中心 $\Phi(c_i)$）に修正し，総体積 $\le(2(M+1)\sqrt n)^n\varepsilon$ として結論を明記。
+  - `physics` 環境: 分配関数・Maxwell--Boltzmann 分布の Gauss 積分収束に必要な正値性仮定 $\beta=1/T>0$，質量 $m>0$ を明記。
+- **検証済み（誤りなし）**:
+  - `thm:03-linear-cov`, `thm:03-cov`（(a)–(e) 帰納法・切り口微分同相）, `cor:03-lowdim-null`, `thm:03-cov-jordan`（$\partial\Phi(E)=\Phi(\partial E)$・$\chi_\delta,\psi_\delta$ 評価）, `cor:03-linear-jordan`, `rem:03-cov-lebesgue`, 極・円柱（`C_{R,a,b}` 整合）・球座標, `thm:03-gauss-integral`, `cor:03-gauss-linear`, `prop:03-radial-int`。
+  - `physics` 環境の分配関数 $(2\pi/\beta)^N(\det K)^{-1/2}(\det M)^{1/2}$（次元整合・$M^{-1}$ 正定値対称性含む）および平均運動エネルギー $\frac32 T$（$3\omega_3=4\pi$・Gamma 置換）を検算し一致を確認。
+  - `ex:03-s7-gaussian-matrix` 解答の直交対角化（`thm:02-spectral`）＋`prop:03-improper-rn`(2) による変数変換＋立方体近似列 $[-R,R]^n$＋Fubini の正当化を確認（`cor:03-gauss-linear` の特別場合との一致も確認済み）。
+- **FOR_AGENT_7**:
+  - `thm:03-cov-jordan`: $\operatorname{supp}(\chi_\delta-\psi_\delta)\subset N_\delta$ の正当化（$E^\circ\ne\emptyset$ での線分上の境界点存在，$E^\circ=\emptyset$ で $\bar E=\partial E$）。
+  - `lem:03-null-image`: 開矩形を $K^\circ$ 内の有限個の開立方体（総体積 $<\varepsilon$）に置き換える手順の補完。
+  - `prop:03-radial-int`: (1) の $a=0$ ケースは $a\to+0$ 極限なしでも直接分割で成立する旨の整理，および (2) の近似増大列で「十分大きい $m$（$m>2/R$ 等）」の明記。
+- **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
+
