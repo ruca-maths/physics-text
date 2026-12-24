@@ -1,9 +1,6 @@
 # Handoff Log (Batch 3: ch01/s04.tex - ch01/s05.tex)
 
-## Agent 2 / 3 / 1 (Full) / 7 / 6 / 4 — DONE
-- 構成・不足補完・厳密性監査・証明の行間埋め・反例作成・TikZ 図（`fig:01-mvt`）追加を完了．
-
-## Agent 5 (Formatting) — DONE
-- `ch01/s04.tex`: `prop:01-func-limit-props` 証明，`cor:01-ivt` 証明，`ex:01-s4-limits` およびその解答を `itemize` / `enumerate` へ整形した．
-- `ch01/s05.tex`: `thm:01-mvt` 証明，`ex:01-s5-deriv` およびその解答を `itemize` / `enumerate` へ整形した．
-- `FOR_AGENT_8`: 表記統一（`図~\ref` のノーブレークスペース補完，`たとえば`→`例えば`）および証明中の電報調断片の自然な日本語推敲を行うこと（論理・数式・LaTeX 構文は変更しないこと）．
+## Agent 8 (Japanese Polish) — DONE
+- `ch01/s04.tex`: `図~\ref{fig:01-unif-cont}` 統一，`たとえば`→`例えば`，`prop:01-seq-cont` 証明の電報調断片を自然な「である」調へ推敲（数式・論理変更なし）．
+- `ch01/s05.tex`: `図~\ref{fig:01-legendre}` 統一，`たとえば`→`例えば`，`prop:01-leibniz-rule` 証明を自然な「である」調へ推敲（数式・論理変更なし）．
+- `FOR_AGENT_1_DIFF`: Agent 8 の差分に論理・数式・LaTeX 構文の劣化がないことと，Batch 3 全体の静的構文検査（`begin/end`, `brace_diff`, `$` 偶奇, 全ラベルに対する `\ref` 解決）を実施すること．
