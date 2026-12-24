@@ -2,7 +2,7 @@
 
 - Batch: Batch 15 (`ch03/s04.tex`, \S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法)
 - Open Issues: 0 件
-- Current Step: Agent 4 完了
+- Current Step: Agent 5 完了
 
 ## Agent 2（構成・記述品質）申し送り
 - STATUS: OK
@@ -84,4 +84,15 @@
 - Agent 6 申し送りへの判断: 反例~\ref{cex:03-inverse-not-c1} の振動グラフは本節では必須でないため過剰挿入を避け見送り．
 - NEW_ISSUE_PROPOSAL: なし
 
-
+## Agent 5（構造化・箇条書き整形）申し送り
+- STATUS: OK
+- 担当 Issue: 該当なし（0 件）
+- 構造化・長大数式整形を行った箇所（ラベル・参照整合維持）:
+  - 定理~\ref{thm:03-inverse} 証明：Cauchy 列評価の長大 1 行数式および微分可能性評価式をそれぞれ `align*` で 2 行に分割．
+  - 定理~\ref{thm:03-rank-theorem} 主張・証明：標準形の長大ディスプレイ数式を `align*` で 2 行に分割し，証明末尾で 1 段落にまとめられていた (1) はめ込み・(2) 沈め込みを `enumerate` に構造化（定理側の番号 (1)(2) と完全整合）．
+  - 命題~\ref{prop:03-lagrange-2nd} 証明：2 階偏導関数展開のディスプレイ数式を `align*` で 2 行に分割．
+  - 演習~\ref{ex:03-s4-son} 略解：$Dg(X)H$ の長大 1 行計算式を `align*` で 2 行に分割．
+  - 演習~\ref{ex:03-s4-legendre} 略解：$\xi=0$ と $\xi\ne0$ の場合分けを `itemize` に整理し，$g(r_0)$ 計算をディスプレイ数式化（`ex:03-s4-lagrange` と書式統一）．
+- 既存構造の確認結果: `thm:03-inverse`, `thm:03-rank-theorem`, `prop:03-submanifold`, `prop:03-submanifold-equiv`, `prop:03-lagrange-2nd`, `ex:03-lagrange-2nd`, `thm:03-legendre-multivar`, `rem:03-legendre-fenchel`, `ex:03-s4-lagrange` は既に適切に `enumerate`/`itemize` 化済みのため維持．
+- FOR_AGENT_8: なし（接続文・文体への影響は最小限）．
+- NEW_ISSUE_PROPOSAL: なし
