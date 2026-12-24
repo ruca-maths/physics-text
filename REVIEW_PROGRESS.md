@@ -237,4 +237,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s00.tex`, `ch02/s01.tex`, `ch02/s02.tex`)**: `STATIC_CHECK_OK`（`s00.tex`: `begin/end=1/1, env_errors=[], brace_diff=0, $=62 (even), labels=0, refs=7`；`s01.tex`: `begin/end=41/41, env_errors=[], brace_diff=0, $=608 (even), labels=17, refs=20`；`s02.tex`: `begin/end=87/87, env_errors=[], brace_diff=0, $=1054 (even), labels=26, refs=29`；全 5,273 ラベルに対する未定義 `\ref` 0 件；新設命題 `prop:02-matrix-ops`・新設反例 `cex:02-matrix-noncomm`・新設図 `fig:02-first-iso` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s03.tex`〜`ch02/s04.tex`（第 2 章 行列式・固有値と多項式）の Agent 2 から開始
