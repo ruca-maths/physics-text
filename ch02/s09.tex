@@ -26,7 +26,7 @@ $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ 
 \begin{enumerate}
 \item $\tr(AB)=\sum_i\sum_ja_{ij}b_{ji}=\sum_j\sum_ib_{ji}a_{ij}=\tr(BA)$．
 \item $\tr(P^{-1}(AP))=\tr((AP)P^{-1})$．
-\item 上三角化（定理~\ref{thm:02-upper-tri}）．
+\item 上三角基底（定理~\ref{thm:02-upper-tri}）では表現行列の対角成分が重複を込めて固有値 $\lambda_1,\dots,\lambda_n$ に一致し，トレースと行列式は基底によらないため $\tr T=\sum_{j=1}^n\lambda_j$，$\det T=\prod_{j=1}^n\lambda_j$ を得る．
 \item $\ip{e_j}{Te_j}$ は表現行列の $(j,j)$ 成分．
 \end{enumerate}
 \end{proof}
@@ -104,7 +104,7 @@ $\norm A<1$ ならば $I-A$ は可逆で
 したがって可逆行列の全体 $\GL(n,\K)$（一般線形群；後の \chref{ch:07} \S\ref{sec:07-1} 参照）は距離空間 $M_n$ の開集合（後の \chref{ch:05} \S\ref{sec:01-9}）で，$A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
-$\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-A^{N+1}\to I$．同様に右からも．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
+$\norm{A^k}\le\norm A^k$（命題~\ref{prop:02-opnorm}(2)）より $\sum_{k=0}^\infty\norm{A^k}\le\frac{1}{1-\norm A}<\infty$ なので級数 $S\defeq\sum_{k=0}^\infty A^k$ は収束し $\norm S\le\frac{1}{1-\norm A}$ を満たす．部分和について $(I-A)\sum_{k=0}^N A^k=\bigl(\sum_{k=0}^N A^k\bigr)(I-A)=I-A^{N+1}\to I$（$\norm{A^{N+1}}\le\norm A^{N+1}\to0$）より $S=(I-A)^{-1}$ である．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
 \[
 \norm{(A+H)^{-1}-A^{-1}}\le\norm{A^{-1}}\sum_{k\ge1}\norm{A^{-1}H}^k\le\frac{\norm{A^{-1}}^2\norm H}{1-\norm{A^{-1}}\norm H}\to0\quad(H\to0).
 \]
@@ -166,7 +166,7 @@ x'(t)=Ax(t),\qquad x(0)=x_0
 の $\R$ 上の微分可能な解は $x(t)=e^{tA}x_0$ ただ一つである．
 \end{corollary}
 \begin{proof}
-存在は定理 (3)．一意性：解 $x$ について $y(t)=e^{-tA}x(t)$ は $y'=-Ae^{-tA}x+e^{-tA}Ax=0$（積の微分は成分ごと）なので定数 $y(0)=x_0$．
+存在は定理~\ref{thm:02-exp}(3) から従う．一意性：任意の解 $x$ に対し $y(t)\defeq e^{-tA}x(t)$ とおくと積の微分法（成分ごと）と定理~\ref{thm:02-exp}(3) より $y'(t)=-e^{-tA}Ax(t)+e^{-tA}Ax(t)=0$ となるため，$y$ は各成分が定数であり $e^{-tA}x(t)=y(0)=x_0$，よって $x(t)=e^{tA}x_0$ である．
 \end{proof}
 
 \begin{proposition}[非斉次線形常微分方程式と Duhamel の公式]\label{prop:02-duhamel}
