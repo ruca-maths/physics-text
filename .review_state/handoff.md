@@ -78,3 +78,15 @@
 - **単独コンパイル＆視認検証**: 両図とも `/tmp/` にて `lualatex`（エラー 0）＋ `pdftoppm` PNG 変換＋`view_file` で視認確認済み（重なり・はみ出し・文字切れなし）．`cex:03-cov-hypotheses` / `ex:03-radial-critical` の追加図は過剰挿入を避けるため見送り．
 - **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
 
+## Agent 5（構造化・箇条書き整形）
+- `STATUS: OK`
+- **整形・構造化した環境・箇所**（数学的意味・符号・`\label` はすべて保持，既存 `enumitem` 規約に準拠）:
+  - `thm:03-linear-cov` 証明: 平行移動の一般の $T$ の等式列・基本行列分解の等式列・`(b)` の $c>0$/$c<0$ 置換積分を `align*` へ折り返し．
+  - `thm:03-cov` 証明 `(d)`: $\Phi'>0$ および $\Phi'<0$ の長大なインライン等式列を `align*` へ折り返し．
+  - `thm:03-cov-jordan` 証明: 境界確認段落を $\Phi(\bar E)=\overline{\Phi(E)}$ と $\Phi(E^\circ)=\Phi(E)^\circ$ の 2 段落へ分割し，はさみうち評価の並置数式を `align*` で 2 行化．
+  - `thm:03-gauss-integral`: 主張の並置ディスプレイ数式を `gather*` 化し，証明内の円板積分計算（インライン）およびはさみうち評価を `align*` で折り返し．
+  - `cor:03-gauss-linear` 証明: Cholesky 変換の 2 次形式計算および最終積分評価（複数行 `\[...\]`）を `align*` 化．
+  - `prop:03-radial-int`: (2) の並置同値式，証明 (1) の Gamma 置換式，証明 (2) の $K_m,L_m$ 極限式（複数行 `\[...\]`）を `align*` 化．
+  - `ex:03-radial-critical`, `ex:03-s7-gaussian-matrix` 略解: 複数行 `\[...\]` を `align*` 化し 1 行結合による `Overfull \hbox` を解消．
+- **FOR_AGENT_8**: なし（接続表現は最小限の維持にとどめた）．
+- **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
