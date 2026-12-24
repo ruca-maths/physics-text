@@ -2,7 +2,7 @@
 
 Hilbert 空間上の有界作用素環 $\Bop(\Hil)$ では，目的に応じて以下の 4 種類の位相を使い分ける：ノルム位相は C$^*$ 環の一般論（後の \chref{ch:15}）に，強位相（特に強連続性）は量子力学の時間発展を与える Stone の定理（後の \chref{ch:12} \S\ref{sec:12-8}）に，弱位相および $\sigma$-弱位相は von Neumann 環と二重可換子定理（後の \chref{ch:16} \S\ref{sec:16-1}）や正規状態・量子統計力学（後の \chref{ch:16} \S\ref{sec:16-4}, \chref{ch:52}, \chref{ch:63}）に直結する．
 
-\begin{definition}[作用素位相]
+\begin{definition}[作用素位相]\label{def:09-operator-topologies}
 \index{のるむいそう@ノルム位相}\index{きょういそう@強位相}\index{じゃくいそう@弱位相}\index{σじゃくいそう@$\sigma$-弱位相}%
 $\Bop(\Hil)$ 上に次の 4 種類の位相を考える（ネットの収束で記す）：
 \begin{itemize}
@@ -13,13 +13,38 @@ $\Bop(\Hil)$ 上に次の 4 種類の位相を考える（ネットの収束で�
 \end{itemize}
 \end{definition}
 
-\begin{proposition}\label{prop:09-operator-topologies}ノルム位相 $\supset$ 強位相 $\supset$ 弱位相，ノルム位相 $\supset$ $\sigma$-弱位相 $\supset$ 弱位相（$\supset$ は「より強い」）．$\sigma$-弱位相は，定理~\ref{thm:09-duality}(1) による $\Bop(\Hil)=\mathcal L^1(\Hil)^*$ の弱$^*$位相であり，したがって $\Bop(\Hil)$ の閉単位球は $\sigma$-弱位相でコンパクト（Banach--Alaoglu），そこで弱位相と一致する．
+\begin{proposition}\label{prop:09-operator-topologies}
+ノルム位相 $\supset$ 強位相 $\supset$ 弱位相，ノルム位相 $\supset$ $\sigma$-弱位相 $\supset$ 弱位相（$\supset$ は「より強い」；図~\ref{fig:09-operator-topologies}）．$\sigma$-弱位相は，定理~\ref{thm:09-duality}(1) による $\Bop(\Hil)=\mathcal L^1(\Hil)^*$ の弱$^*$位相であり，したがって $\Bop(\Hil)$ の閉単位球は $\sigma$-弱位相でコンパクト（Banach--Alaoglu），そこで弱位相と一致する．
 \end{proposition}
 \begin{proof}
-包含関係は $|\ip y{Sx}|\le\norm y\norm{Sx}\le\norm y\norm S\norm x$ と $|\Tr(\rho S)|\le\norm\rho_1\norm S$，および $\ip y{Sx}=\Tr(\ket x\bra yS)$ から．単位球上での一致：$\rho$ を有限階作用素で $\norm\cdot_1$ 近似し（定理~\ref{thm:09-trace}(4)），有限階では弱位相の収束と同じ．
+包含関係は $|\ip y{Sx}|\le\norm y\norm{Sx}\le\norm y\norm S\norm x$，$|\Tr(\rho S)|\le\norm\rho_1\norm S$，および $\ip y{Sx}=\Tr(\ket x\bra yS)$ から従う．閉単位球 $B_1$ 上での一致を示すため，$T_\alpha,T\in B_1$ が $T_\alpha\to T$（弱位相）を満たすとする．任意の $\rho\in\mathcal L^1(\Hil)$ と $\varepsilon>0$ に対し有限階作用素 $\rho_0$ を $\norm{\rho-\rho_0}_1<\varepsilon$ となるようにとれば（定理~\ref{thm:09-trace}(4)），
+\[
+|\Tr(\rho(T_\alpha-T))|\le|\Tr((\rho-\rho_0)(T_\alpha-T))|+|\Tr(\rho_0(T_\alpha-T))|\le 2\varepsilon+|\Tr(\rho_0(T_\alpha-T))|
+\]
+であり，$\rho_0$ は階数 $1$ 作用素の有限和ゆえ $|\Tr(\rho_0(T_\alpha-T))|\to 0$ である．よって $B_1$ 上で弱位相と $\sigma$-弱位相は一致する．
 \end{proof}
 
-\begin{remark}[強位相と $\sigma$-弱位相の比較不能性]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4.5pt, minimum width=2.8cm},
+  arr/.style={->, >=stealth, thick}
+]
+  \node[box, fill=gray!10] (norm) at (0,1.6) {ノルム位相};
+  \node[box] (sot) at (-2.6,0) {強位相 (SOT)};
+  \node[box] (sw) at (2.6,0) {$\sigma$-弱位相 (弱$^*$)};
+  \node[box] (wot) at (0,-1.6) {弱位相 (WOT)};
+  \draw[arr] (norm) -- (sot);
+  \draw[arr] (norm) -- (sw);
+  \draw[arr] (sot) -- (wot);
+  \draw[arr] (sw) -- (wot);
+  \draw[dashed, gray] (sot) -- (sw) node[midway, fill=white, font=\scriptsize] {比較不能（無限次元）};
+\end{tikzpicture}
+\caption{$\Bop(\Hil)$ 上の 4 種類の作用素位相の強弱関係（矢印は「より強い $\to$ より弱い」；閉単位球上では $\sigma$-弱位相と弱位相が一致する）．}
+\label{fig:09-operator-topologies}
+\end{figure}
+
+\begin{remark}[強位相と $\sigma$-弱位相の比較不能性]\label{rem:09-sot-vs-sigma-weak}
 無限次元 Hilbert 空間では，強位相と $\sigma$-弱位相の間に包含関係はない．実際，下の例~\ref{ex:09-shift-topologies} の右シフト列 $S^n$ は閉単位球上で弱位相 $0$ に収束するため $\sigma$-弱位相でも $0$ に収束するが，強位相では収束しない．逆に，正規直交列 $\{e_k\}_{k\ge 1}$ をとって $\rho\defeq\sum_{k=1}^\infty 2^{-k}\ket{e_k}\bra{e_k}\in\mathcal L^1(\Hil)$ とおき，各有限次元部分空間 $F\subset\Hil$ に対し単位ベクトル $u_F\in F^\perp\cap\overline{\spn\{e_k\}}$ を選んで $T_F\defeq\ip{u_F}{\rho u_F}^{-1}\ket{u_F}\bra{u_F}$ と定めると（$\ip{u_F}{\rho u_F}>0$），包含で順序づけたネット $\{T_F\}$ は任意の $x\in\Hil$ で最終的に $T_Fx=0$ となり強位相で $0$ に収束するが，$\Tr(\rho T_F)=1\not\to 0$ より $\sigma$-弱位相では $0$ に収束しない．
 \end{remark}
 
@@ -37,5 +62,5 @@ $\ell^2$ 上の右シフト $S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ とその随伴
 強位相で $A_n\to A$, $B_n\to B$ ならば $A_nB_n\to AB$（強位相）であることを示せ（$\sup\norm{A_n}<\infty$ を一様有界性原理で得る）．弱位相では積が連続でないことを右シフトの例で確かめよ．
 \end{exercise}
 \begin{solution}
-$\norm{A_nB_nx-ABx}\le\sup_n\norm{A_n}\norm{B_nx-Bx}+\norm{(A_n-A)Bx}\to0$．弱位相：$S^n\to0$, $(S^*)^n\to0$（弱）だが $(S^*)^nS^n=I$．
+各 $x\in\Hil$ で $\{A_nx\}$ は収束列ゆえ有界なので，一様有界性原理（定理~\ref{thm:09-ubp}）より $M\defeq\sup_n\norm{A_n}<\infty$ である．したがって任意の $x\in\Hil$ に対し $\norm{A_nB_nx-ABx}\le\norm{A_n(B_nx-Bx)}+\norm{(A_n-A)Bx}\le M\norm{B_nx-Bx}+\norm{(A_n-A)Bx}\to0$ となり $A_nB_n\to AB$（強位相）である．一方，例~\ref{ex:09-shift-topologies} の右シフト $S$ と左シフト $S^*$ は $S^n\to0$, $(S^*)^n\to0$（弱位相）だが $(S^*)^nS^n=I\not\to 0$ であり，弱位相では積は連続でない．
 \end{solution}

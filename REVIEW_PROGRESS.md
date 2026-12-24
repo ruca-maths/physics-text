@@ -907,3 +907,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch09/s09.tex`〜`ch09/s10.tex`（\S 9.9 作用素位相・\S 9.10 凸解析と Legendre--Fenchel 双対性，計 229 行）の Agent 2 から開始
+
+### Batch 45: `ch09/s09.tex`〜`ch09/s10.tex`（\S 9.9 作用素位相・\S 9.10 凸解析と Legendre--Fenchel 双対性）
+- **Open Issues (ch09)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09/s09.tex`, `ch09/s10.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；新設 TikZ 図 `fig:09-operator-topologies` を含み，`thm:09-fenchel-moreau` 証明中の 28.26pt はみ出し数式を `align*` 2 行化して解消）および `STATIC_CHECK_OK`（`s09.tex`: `66 lines, begin/end=10/10, brace_diff=0, $=182 (even), labels=7, refs=10`；`s10.tex`: `190 lines, begin/end=28/28, brace_diff=0, $=652 (even), labels=15, refs=23`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch09` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；厳密性修正：`prop:09-subdiff`(2) の「強凸（$\mathrm{Hess}\,f(x)>0$）」を「狭義凸（$\mathrm{Hess}\,f(x)>0$）かつ超線形増大」へ精密化；新設ラベル 6 件（`def:09-operator-topologies`, `fig:09-operator-topologies`, `rem:09-sot-vs-sigma-weak`, `rem:09-epigraph-meaning`, `rem:09-lsc-necessity`, `ex:09-subdiff-abs`）・索引 1 件（`支持関数`）・新設 TikZ 図 `fig:09-operator-topologies`（作用素位相の強弱関係図）・`prop:09-operator-topologies` / `ex:09-s9-strong-product` / `ex:09-s10-indicator` の行間補完・`ex:09-fenchel-examples` の `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s11.tex`・`ch09/s99.tex`（\S 9.11 Banach 空間上の微分法と変分法の直接法・物理的解釈・注意と反例・章末演習・文献，計 173 行，完了で第 9 章完結）の Agent 2 から開始

@@ -24,7 +24,7 @@ f^{**}(x)\defeq\sup_{x^*\in X^*}\bigl(\pair{x^*}{x}-f^*(x^*)\bigr)\qquad(x\in X)
 \end{enumerate}
 \end{definition}
 
-\begin{remark}[値 $+\infty$ とエピグラフの意味]
+\begin{remark}[値 $+\infty$ とエピグラフの意味]\label{rem:09-epigraph-meaning}
 値 $+\infty$ を許すことで，定義域の制約（例えば $x\in C$ という条件を指示関数 $\iota_C$ で表すこと，演習~\ref{ex:09-s10-indicator}）を関数自身の定義に吸収し，全空間 $X$ 上の無制約問題として統一的に扱える．またエピグラフ $\operatorname{epi}(f)$ は関数グラフの上側の領域であり，凸性・下半連続性・Fenchel 共役を $X\times\R$ 内の幾何（閉凸集合と支持超平面）へ翻訳する役割を果たす．
 \end{remark}
 
@@ -76,15 +76,16 @@ $(y,\alpha)\in\operatorname{epi}(f)$ について $\alpha\to+\infty$ とする�
 \pair{x^*_t}{y}-f(y)=\bigl(\pair{x_0^*}{y}-f(y)\bigr)-t\pair{x_1^*}{y}\le f^*(x_0^*)-ta_2,
 \]
 ゆえに $f^*(x^*_t)\le f^*(x_0^*)-ta_2<+\infty$ である．したがって
-\[
-f^{**}(x)\ge\pair{x^*_t}{x}-f^*(x^*_t)\ge\pair{x_0^*}{x}-t a_1-\bigl(f^*(x_0^*)-t a_2\bigr)=\bigl(\pair{x_0^*}{x}-f^*(x_0^*)\bigr)+t(a_2-a_1).
-\]
+\begin{align*}
+f^{**}(x)&\ge\pair{x^*_t}{x}-f^*(x^*_t)\ge\pair{x_0^*}{x}-t a_1-\bigl(f^*(x_0^*)-t a_2\bigr) \\
+&=\bigl(\pair{x_0^*}{x}-f^*(x_0^*)\bigr)+t(a_2-a_1).
+\end{align*}
 $a_2-a_1>0$ なので，$t>0$ を十分大きくとれば右辺は $\beta$ を超える．
 \end{enumerate}
 いずれの場合も $f^{**}(x)\ge\beta$ が任意の $\beta<f(x)$ に対して成立するため，$f^{**}(x)=f(x)$ を得る．
 \end{proof}
 
-\begin{remark}[下半連続性の必要性]
+\begin{remark}[下半連続性の必要性]\label{rem:09-lsc-necessity}
 $f$ が下半連続でない場合，$f^{**}$ は $f$ に一致せず，$f$ の下側閉凸包絡となる．例えば $\R$ 上の真凸関数 $f(x)=0$（$x>0$），$f(0)=1$，$f(x)=+\infty$（$x<0$）は $x=0$ で下半連続でなく，$f^{**}(0)=0\ne 1=f(0)$ となる．
 \end{remark}
 
@@ -125,7 +126,7 @@ f(y)\ge f(x)+\pair{x^*}{y-x}\qquad(\forall y\in X)
 \caption{凸関数のエピグラフ $\operatorname{epi}f$ と劣微分 $\partial f(x_0)$（定義~\ref{def:09-subdifferential}）．滑らかな点 $x_1$ では支持接線は一意だが，折れ曲がり点 $x_0$ では下から支える傾き $p\in[p_-,p_+]$ の全体が劣微分 $\partial f(x_0)$ をなす．}\label{fig:09-subdifferential}
 \end{figure}
 
-\begin{example}[非微分点における劣微分]
+\begin{example}[非微分点における劣微分]\label{ex:09-subdiff-abs}
 $\R$ 上の凸関数 $f(x)=|x|$ は $x=0$ で微分可能でないが，すべての $y\in\R$ で $|y|\ge a y$ となる傾き $a$ は $[-1,1]$ に限るため，$\partial f(0)=[-1,1]$（$x>0$ では $\{1\}$，$x<0$ では $\{-1\}$）となる．
 \end{example}
 
@@ -138,20 +139,20 @@ $\R$ 上の凸関数 $f(x)=|x|$ は $x=0$ で微分可能でないが，すべ�
 x^*\in\partial f(x)\ \Longleftrightarrow\ f(x)+f^*(x^*)=\pair{x^*}{x}.
 \]
 さらに $f$ が下半連続ならば，これらは $x\in\partial f^*(x^*)$（すなわちすべての $y^*\in X^*$ に対し $f^*(y^*)\ge f^*(x^*)+\pair{y^*-x^*}{x}$）とも同値である．
-\item $X=\R^n$ で $f\in C^2(\R^n)$ が強凸（$\mathrm{Hess}\,f(x)>0$）かつ強制的（$\lim_{|x|\to\infty}f(x)/|x|=+\infty$）ならば，$\partial f(x)=\{\nabla f(x)\}$ であり，写像 $x\mapsto p=\nabla f(x)$ は $\R^n\to\R^n$ の $C^1$ 微分同相であって，$f^*(p)=\ip{p}{x}-f(x)$（$p=\nabla f(x)$）は古典的 Legendre 変換（\chref{ch:03} 定理~\ref{thm:03-legendre-multivar}）と一致し，$\nabla f^*(p)=(\nabla f)^{-1}(p)$ を満たす．
+\item $X=\R^n$ で $f\in C^2(\R^n)$ が狭義凸（$\mathrm{Hess}\,f(x)>0$）かつ超線形増大（$\lim_{|x|\to\infty}f(x)/|x|=+\infty$）ならば，$\partial f(x)=\{\nabla f(x)\}$ であり，写像 $x\mapsto p=\nabla f(x)$ は $\R^n\to\R^n$ の $C^1$ 微分同相であって，$f^*(p)=\ip{p}{x}-f(x)$（$p=\nabla f(x)$）は古典的 Legendre 変換（\chref{ch:03} 定理~\ref{thm:03-legendre-multivar}）と一致し，$\nabla f^*(p)=(\nabla f)^{-1}(p)$ を満たす．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
 \item 定義より $x^*\in\partial f(x)$ は「すべての $y\in X$ に対し $\pair{x^*}{x}-f(x)\ge\pair{x^*}{y}-f(y)$」と同値であるから，$y$ に関する上限をとって $\pair{x^*}{x}-f(x)\ge f^*(x^*)$ を得る．逆向きの不等号 $\le$ は Fenchel--Young の不等式（補題~\ref{lem:09-epigraph-young}(3)）で常に成り立つので，これは $f(x)+f^*(x^*)=\pair{x^*}{x}$ と同値である．さらに $f$ が下半連続のときは定理~\ref{thm:09-fenchel-moreau} より $f=f^{**}$ であるため，$f(x)+f^*(x^*)=\pair{x^*}{x}$ は $f^{**}(x)+f^*(x^*)=\pair{x^*}{x}$，すなわち $f^*(y^*)\ge f^*(x^*)+\pair{y^*-x^*}{x}$（$\forall y^*\in X^*$）と同値となる．
-\item 微分可能な凸関数は 1 階 Taylor 展開と凸性から $f(y)\ge f(x)+\ip{\nabla f(x)}{y-x}$ を満たすため $\nabla f(x)\in\partial f(x)$ である．逆に $p\in\partial f(x)$ なら $y=x\pm te_j$（$t\downarrow0$）を代入して $p=\nabla f(x)$ を得る．さらに $y\mapsto\ip{p}{y}-f(y)$ は強制的かつ強凸な $-f$ を含むためただ一つの大域的最大点 $x$ をもち，最大点では勾配が消えて $\nabla f(x)=p$ となる．ゆえに $\nabla f\colon\R^n\to\R^n$ は全単射であり，各点で Jacobian $D(\nabla f)(x)=\mathrm{Hess}\,f(x)$ が正定値で可逆ゆえ逆関数定理（\chref{ch:03} 定理~\ref{thm:03-inverse}）により $C^1$ 微分同相である．このとき $f^*(p)=\ip{p}{(\nabla f)^{-1}(p)}-f((\nabla f)^{-1}(p))$ であり，$x=(\nabla f)^{-1}(p)$ を代入すれば (1) と古典 Legendre 変換の一致および $\nabla f^*(p)=x$ が直ちに従う（詳細は \chref{ch:03} 定理~\ref{thm:03-legendre-multivar} 参照）．
+\item 微分可能な凸関数は 1 階 Taylor 展開と凸性から $f(y)\ge f(x)+\ip{\nabla f(x)}{y-x}$ を満たすため $\nabla f(x)\in\partial f(x)$ である．逆に $p\in\partial f(x)$ なら $y=x\pm te_j$（$t\downarrow0$）を代入して $p=\nabla f(x)$ を得る．さらに $y\mapsto\ip{p}{y}-f(y)$ は超線形増大より $|y|\to\infty$ で $-\infty$ に発散し，かつ $-f$ が狭義凹ゆえただ一つの大域的最大点 $x$ をもち，最大点では勾配が消えて $\nabla f(x)=p$ となる．ゆえに $\nabla f\colon\R^n\to\R^n$ は全単射であり，各点で Jacobian $D(\nabla f)(x)=\mathrm{Hess}\,f(x)$ が正定値で可逆ゆえ逆関数定理（\chref{ch:03} 定理~\ref{thm:03-inverse}）により $C^1$ 微分同相である．このとき $f^*(p)=\ip{p}{(\nabla f)^{-1}(p)}-f((\nabla f)^{-1}(p))$ であり，$x=(\nabla f)^{-1}(p)$ を代入すれば (1) と古典 Legendre 変換の一致および $\nabla f^*(p)=x$ が直ちに従う（詳細は \chref{ch:03} 定理~\ref{thm:03-legendre-multivar} 参照）．
 \end{enumerate}
 \end{proof}
 
 \begin{example}[二次関数と負エントロピーの Fenchel 共役]\label{ex:09-fenchel-examples}
 \begin{enumerate}
-\item \emph{Hilbert 空間上の二次関数.} 実 Hilbert 空間 $\Hil$（Riesz の表現定理により $\Hil^*\cong\Hil$ と同一視）上で $f(x)\defeq\frac12\norm{x}^2$ とおくと，$f^*(y)=\sup_{x\in\Hil}(\ip{y}{x}-\frac12\norm{x}^2)=\frac12\norm{y}^2-\inf_{x\in\Hil}\frac12\norm{x-y}^2=\frac12\norm{y}^2$ となる．Fenchel--Young の不等式は $\frac12\norm{x}^2+\frac12\norm{y}^2\ge\ip{y}{x}$ であり，Cauchy--Schwarz の不等式と対応する．
-\item \emph{1 次元負エントロピー.} $f\colon\R\to(-\infty,+\infty]$ を $x>0$ で $f(x)\defeq x\log x-x$，$f(0)\defeq 0$，$x<0$ で $+\infty$ と定める．$f$ は真凸かつ下半連続であり，その Fenchel 共役は $y\in\R$ に対し
+\item \emph{Hilbert 空間上の二次関数．} 実 Hilbert 空間 $\Hil$（Riesz の表現定理により $\Hil^*\cong\Hil$ と同一視）上で $f(x)\defeq\frac12\norm{x}^2$ とおくと，$f^*(y)=\sup_{x\in\Hil}(\ip{y}{x}-\frac12\norm{x}^2)=\frac12\norm{y}^2-\inf_{x\in\Hil}\frac12\norm{x-y}^2=\frac12\norm{y}^2$ となる．Fenchel--Young の不等式は $\frac12\norm{x}^2+\frac12\norm{y}^2\ge\ip{y}{x}$ であり，Cauchy--Schwarz の不等式と対応する．
+\item \emph{1 次元負エントロピー．} $f\colon\R\to(-\infty,+\infty]$ を $x>0$ で $f(x)\defeq x\log x-x$，$f(0)\defeq 0$，$x<0$ で $+\infty$ と定める．$f$ は真凸かつ下半連続であり，その Fenchel 共役は $y\in\R$ に対し
 \[
 f^*(y)=\sup_{x\ge 0}\bigl(xy-x\log x+x\bigr)=e^y
 \]
@@ -174,10 +175,11 @@ f^*(y)=\sup_{x\ge 0}\bigl(xy-x\log x+x\bigr)=e^y
 \subsection*{\S\ref{sec:09-convex} の演習}
 
 \begin{exercise}\label{ex:09-s10-indicator}
-実 Banach 空間 $X$ の空でない閉凸集合 $C\subset X$ の\textbf{指示関数}\index{しじかんすう（とつかいせきの）@指示関数（凸解析の）} $\iota_C(x)\defeq 0$（$x\in C$），$+\infty$（$x\notin C$）について，Fenchel 共役 $\iota_C^*(x^*)=\sup_{x\in C}\pair{x^*}{x}$（$C$ の\textbf{支持関数}）を求め，定理~\ref{thm:09-fenchel-moreau} を用いて $\iota_C^{**}=\iota_C$ を直接確かめよ．さらに $C=\{x\in X\st\norm{x}\le 1\}$ のとき $\iota_C^*(x^*)=\norm{x^*}_{X^*}$ を示せ．
+\index{しじかんすう@支持関数}%
+実 Banach 空間 $X$ の空でない閉凸集合 $C\subset X$ の\textbf{指示関数}\index{しじかんすう（とつかいせきの）@指示関数（凸解析の）} $\iota_C(x)\defeq 0$（$x\in C$），$+\infty$（$x\notin C$）について，Fenchel 共役 $\iota_C^*(x^*)=\sup_{x\in C}\pair{x^*}{x}$（$C$ の\textbf{支持関数}）を求め，定理~\ref{thm:09-fenchel-moreau} を用いて $\iota_C^{**}=\iota_C$ を確かめよ．さらに $C=\{x\in X\st\norm{x}\le 1\}$ のとき $\iota_C^*(x^*)=\norm{x^*}_{X^*}$ を示し，$\iota_C^{**}=\iota_C$ を直接計算で確かめよ．
 \end{exercise}
 \begin{solution}
-$\iota_C$ は $C$ が空でない閉凸集合ゆえ真凸かつ下半連続である．定義より $\iota_C^*(x^*)=\sup_{x\in X}(\pair{x^*}{x}-\iota_C(x))=\sup_{x\in C}\pair{x^*}{x}$．閉単位球 $C=\overline{B(0,1)}$ のときは双対ノルムの定義そのものにより $\iota_C^*(x^*)=\sup_{\norm x\le 1}\pair{x^*}{x}=\norm{x^*}_{X^*}$ となる．したがって $\iota_C^{**}(x)=\sup_{x^*\in X^*}(\pair{x^*}{x}-\norm{x^*})$ は，$\norm x\le 1$ なら $\pair{x^*}{x}\le\norm{x^*}\norm x\le\norm{x^*}$ より最大値 $0$（$x^*=0$ で実現），他方 $\norm x>1$ なら Hahn--Banach の系（系~\ref{cor:09-hb}(1)）で $\norm{x_0^*}=1$, $\pair{x_0^*}{x}=\norm x$ をとり $t x_0^*$（$t\to+\infty$）を代入すれば $t(\norm x-1)\to+\infty$ となり，確かに $\iota_C(x)$ を復元する．
+$\iota_C$ は $C$ が空でない閉凸集合ゆえ真凸かつ下半連続であり，定理~\ref{thm:09-fenchel-moreau} から $\iota_C^{**}=\iota_C$ が従う．定義より $\iota_C^*(x^*)=\sup_{x\in X}(\pair{x^*}{x}-\iota_C(x))=\sup_{x\in C}\pair{x^*}{x}$ である．閉単位球 $C=\overline{B(0,1)}$ のときは双対ノルムの定義そのものにより $\iota_C^*(x^*)=\sup_{\norm x\le 1}\pair{x^*}{x}=\norm{x^*}_{X^*}$ となる．したがって $\iota_C^{**}(x)=\sup_{x^*\in X^*}(\pair{x^*}{x}-\norm{x^*})$ は，$\norm x\le 1$ なら $\pair{x^*}{x}\le\norm{x^*}\norm x\le\norm{x^*}$ より最大値 $0$（$x^*=0$ で実現），他方 $\norm x>1$ なら Hahn--Banach の系（系~\ref{cor:09-hb}(1)）で $\norm{x_0^*}=1$, $\pair{x_0^*}{x}=\norm x$ をとり $t x_0^*$（$t\to+\infty$）を代入すれば $t(\norm x-1)\to+\infty$ となり，確かに $\iota_C(x)$ を復元する．
 \end{solution}
 
 \begin{exercise}\label{ex:09-s10-lp-young}
