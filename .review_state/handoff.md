@@ -93,3 +93,18 @@
 - 検証: 既存 `\label{...}` はすべて保持（差分 0 件），`\begin`/`\end` の対応も正常（`s05.tex`: 58 組，`s06.tex`: 55 組）．`active_issues.md` の Open Issues は 0 件．
 - `FOR_AGENT_8:` `cor:03-leibniz-limits`・`prop:03-scalar-line` の箇条書き化前後の接続語，および `thm:03-potential` で移動した一意性段落の接続を軽く確認推奨．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+### Agent 8（日本語推敲）
+- `STATUS: OK`
+- 実施内容:
+  - `ch03/s05.tex`:
+    - 表記統一: 「特に」→「とくに」（4 箇所：`thm:03-leibniz` 証明，`prop:03-gradient-line` 本文・証明，`rem:03-poincare-general-star`）．`ex:03-s5-helix` の和文中半角カンマ 1 箇所を全角「，」に統一．
+    - Agent 5 申し送り対応: `cor:03-leibniz-limits` の `itemize` 前後に接続文を補い各項目を並列表現へ整理（`定理~\ref{thm:03-leibniz}` 明記・第 3 項の「符号を含む」明確化・「連続である」へ統一）；`prop:03-scalar-line` の `itemize` 導入文を接続；`thm:03-potential` で移動した一意性段落を「最後に，一意性を示す．」で導入し多重括弧を解消．
+    - 文体・表現: `thm:03-arclength` の「である（…ため）から」および「第 2 項のノルムは… $\le\varepsilon\Delta t_i$ であるから」を自然な日本語へ推敲．
+  - `ch03/s06.tex`:
+    - 表記統一: 「特に」→「とくに」（4 箇所：`prop:03-null-examples` 主張・証明，`thm:03-fubini`，`cor:03-iterated`），「一点集合」→「1 点集合」（`prop:03-null-examples`），「積分可能」→「可積分」（`prop:03-jordan`(3) 主張・証明）．
+    - 句読点・文長: `ex:03-s6-ball-volume` の和文中半角カンマ 1 箇所を全角「，」に統一し，Fubini 適用直前の長文を 2 文に分割．
+- 検証: 句読点 `、`・`。` は両ファイル 0 件．既存 `\label` はすべて保持（`s05.tex`: 19 件，`s06.tex`: 20 件），`\begin`/`\end` 対応も一致（`s05.tex`: 58 組，`s06.tex`: 55 組）．`active_issues.md` の Open Issues は 0 件．
+- `FOR_AGENT_1_DIFF_CHECK:` `ch03/s05.tex` の `cor:03-leibniz-limits`（L37–43）・`thm:03-potential`（一意性段落）および `ch03/s06.tex` の `prop:03-jordan`(3)（「積分可能」→「可積分」）で論理・仮定・結論の不変確認を推奨．
+- `NEW_ISSUE_PROPOSAL:` `ch03/s01.tex`–`s03.tex`, `s07.tex` に「特に」が残存しているため，他章バッチで「とくに」への統一検討を推奨（`s04.tex`・`s08.tex` は「とくに」で統一済み）．
+

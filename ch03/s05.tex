@@ -13,7 +13,7 @@ F'(x)=\int_c^d\frac{\partial f}{\partial x}(x,y)\,\dd y .
 \]
 \end{theorem}
 \begin{proof}
-\emph{連続性．} $f$ はコンパクト集合 $[a,b]\times[c,d]$ 上で一様連続（命題~\ref{prop:03-compact-cont}）なので，任意の $\varepsilon>0$ に対し $\delta>0$ があって，$\norm{(x,y)-(x',y')}<\delta$ ならば $|f(x,y)-f(x',y')|<\varepsilon$ となる．特に $x,x'\in[a,b]$ が $|x-x'|<\delta$ を満たせばすべての $y\in[c,d]$ で $|f(x,y)-f(x',y)|<\varepsilon$ であり，
+\emph{連続性．} $f$ はコンパクト集合 $[a,b]\times[c,d]$ 上で一様連続（命題~\ref{prop:03-compact-cont}）なので，任意の $\varepsilon>0$ に対し $\delta>0$ があって，$\norm{(x,y)-(x',y')}<\delta$ ならば $|f(x,y)-f(x',y')|<\varepsilon$ となる．とくに $x,x'\in[a,b]$ が $|x-x'|<\delta$ を満たせばすべての $y\in[c,d]$ で $|f(x,y)-f(x',y)|<\varepsilon$ であり，
 \[
 |F(x)-F(x')|\le\int_c^d|f(x,y)-f(x',y)|\,\dd y\le\varepsilon(d-c).
 \]
@@ -32,15 +32,17 @@ G'(x)=f(x,\beta(x))\beta'(x)-f(x,\alpha(x))\alpha'(x)+\int_{\alpha(x)}^{\beta(x)
 \begin{align*}
 G(x+h)-G(x)
 &=\int_{\alpha(x)}^{\beta(x)}\bigl(f(x+h,y)-f(x,y)\bigr)\dd y\\
-&\quad+\int_{\beta(x)}^{\beta(x+h)}f(x+h,y)\,\dd y-\int_{\alpha(x)}^{\alpha(x+h)}f(x+h,y)\,\dd y .
+&\quad+\int_{\beta(x)}^{\beta(x+h)}f(x+h,y)\,\dd y-\int_{\alpha(x)}^{\alpha(x+h)}f(x+h,y)\,\dd y
 \end{align*}
+と分解し，右辺の各項を $h$ で割って $h\to0$ の極限をとる．
 \begin{itemize}
-\item 第 1 項を $h$ で割ったものは，定理の証明と同様に差分商が $y$ について一様に $\partial_xf(x,y)$ に収束するので $\int_{\alpha(x)}^{\beta(x)}\partial_xf(x,y)\dd y$ に収束する．
-\item 第 2 項は，積分の平均値定理により $\beta(x)$ と $\beta(x+h)$ の間の $\eta_h$ を用いて $f(x+h,\eta_h)(\beta(x+h)-\beta(x))$ と書ける（$\beta(x+h)=\beta(x)$ のときも $\eta_h=\beta(x)$ で成り立つ）．$h\to0$ のとき $\beta$ の連続性から $\eta_h\to\beta(x)$ となるので，$h$ で割ると $f$ の連続性と $\beta$ の微分可能性から $f(x,\beta(x))\beta'(x)$ に収束する．
-\item 第 3 項も同様に $-f(x,\alpha(x))\alpha'(x)$ に収束する．
+\item 第 1 項を $h$ で割ったものは，定理~\ref{thm:03-leibniz} の証明と同様に差分商が $y$ について一様に $\partial_xf(x,y)$ に収束するため，$\int_{\alpha(x)}^{\beta(x)}\partial_xf(x,y)\,\dd y$ に収束する．
+\item 第 2 項については，積分の平均値定理により $\beta(x)$ と $\beta(x+h)$ の間の $\eta_h$ を用いて $\int_{\beta(x)}^{\beta(x+h)}f(x+h,y)\,\dd y=f(x+h,\eta_h)(\beta(x+h)-\beta(x))$ と書ける（$\beta(x+h)=\beta(x)$ のときも $\eta_h=\beta(x)$ で成り立つ）．$h\to0$ のとき $\beta$ の連続性から $\eta_h\to\beta(x)$ となるため，$h$ で割ると $f$ の連続性と $\beta$ の微分可能性から $f(x,\beta(x))\beta'(x)$ に収束する．
+\item 第 3 項（符号を含む）を $h$ で割ったものも同様に $-f(x,\alpha(x))\alpha'(x)$ に収束する．
 \end{itemize}
+これらを合わせれば求める公式を得る．
 
-\emph{$G'$ の連続性．} 境界項は連続関数の合成として連続．$K(x)=\int_{\alpha(x)}^{\beta(x)}g(x,y)\dd y$（$g=\partial_xf$，$|g|\le M$）について，積分区間を分割して三角不等式を用いれば
+\emph{$G'$ の連続性．} 境界項は連続関数の合成として連続である．$K(x)=\int_{\alpha(x)}^{\beta(x)}g(x,y)\dd y$（$g=\partial_xf$，$|g|\le M$）について，積分区間を分割して三角不等式を用いれば
 \begin{align*}
 |K(x')-K(x)|
 &\le\Bigl|\int_{\alpha(x)}^{\beta(x)}\bigl(g(x',y)-g(x,y)\bigr)\dd y\Bigr|\\
@@ -119,7 +121,7 @@ L(\gamma)\defeq\sup\Bigl\{\sum_{i=1}^m\norm{\gamma(t_i)-\gamma(t_{i-1})}\st a=t_
 $\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd t$．
 \end{theorem}
 \begin{proof}
-弧長は分割点で加法的である（任意の分割に固定点を加えて細分すると三角不等式により折れ線の長さは減らないため）から，各 $C^1$ 部分で示せば十分である．
+弧長は分割点で加法的である（任意の分割に分割点を加えて細分すると，三角不等式により折れ線の長さは減らない）ため，各 $C^1$ 部分で示せば十分である．
 
 ($\le$) 任意の分割 $a=t_0<\dots<t_m=b$ に対し，基本定理（成分ごと）より $\gamma(t_i)-\gamma(t_{i-1})=\int_{t_{i-1}}^{t_i}\gamma'(s)\,\dd s$．$u\defeq\int_{t_{i-1}}^{t_i}\gamma'(s)\,\dd s$ とおくと，$u=0$ ならば自明，$u\ne0$ ならば Cauchy--Schwarz の不等式より
 \begin{align*}
@@ -134,7 +136,7 @@ $\gamma$ が区分的 $C^1$ ならば $L(\gamma)=\int_a^b\norm{\gamma'(t)}\,\dd 
 \[
 \gamma(t_i)-\gamma(t_{i-1})=\gamma'(t_i)\Delta t_i+\int_{t_{i-1}}^{t_i}\bigl(\gamma'(s)-\gamma'(t_i)\bigr)\,\dd s
 \]
-の第 2 項のノルムは前半の不等式より $\le\varepsilon\Delta t_i$ であるから，逆三角不等式により $\norm{\gamma(t_i)-\gamma(t_{i-1})}\ge\norm{\gamma'(t_i)}\Delta t_i-\varepsilon\Delta t_i$．さらに $\norm{\gamma'(t_i)}\ge\norm{\gamma'(s)}-\varepsilon$ を $[t_{i-1},t_i]$ 上で積分すると $\norm{\gamma'(t_i)}\Delta t_i\ge\int_{t_{i-1}}^{t_i}\norm{\gamma'(s)}\,\dd s-\varepsilon\Delta t_i$．ゆえに
+の右辺第 2 項のノルムは前半の不等式より $\varepsilon\Delta t_i$ 以下であるから，逆三角不等式により $\norm{\gamma(t_i)-\gamma(t_{i-1})}\ge\norm{\gamma'(t_i)}\Delta t_i-\varepsilon\Delta t_i$．さらに $\norm{\gamma'(t_i)}\ge\norm{\gamma'(s)}-\varepsilon$ を $[t_{i-1},t_i]$ 上で積分すると $\norm{\gamma'(t_i)}\Delta t_i\ge\int_{t_{i-1}}^{t_i}\norm{\gamma'(s)}\,\dd s-\varepsilon\Delta t_i$．ゆえに
 \[
 \norm{\gamma(t_i)-\gamma(t_{i-1})}\ge\int_{t_{i-1}}^{t_i}\norm{\gamma'(s)}\,\dd s-2\varepsilon\Delta t_i .
 \]
@@ -206,7 +208,7 @@ $\tau'>0$ ならば $\tau$ は狭義単調増加ゆえ $\tau(c)=a,\tau(d)=b$ で
 \]
 \end{proposition}
 \begin{proof}
-\emph{パラメータ変換不変性．} $C^1$ 全単射 $\tau\colon[c,d]\to[a,b]$（各 $C^1$ 区間ごとに適用）について，連鎖律と 1 変数の置換積分を用いる．
+\emph{パラメータ変換不変性．} $C^1$ 全単射 $\tau\colon[c,d]\to[a,b]$（各 $C^1$ 区間ごとに適用）について，連鎖律と 1 変数の置換積分を用いると，向きに応じて以下のようになる．
 \begin{itemize}
 \item $\tau'>0$ のとき $\tau(c)=a,\tau(d)=b$ であり，$\norm{(\gamma\circ\tau)'(u)}=\norm{\gamma'(\tau(u))}\tau'(u)$ から
 \[
@@ -223,7 +225,7 @@ $\varphi\in C^1(U)$，$F=\nabla\varphi$ ならば，任意の区分的 $C^1$ 曲
 \[
 \int_\gamma\nabla\varphi\cdot\dd x=\varphi(\gamma(b))-\varphi(\gamma(a)).
 \]
-特に閉曲線に沿った積分は $0$ である．
+とくに閉曲線に沿った積分は $0$ である．
 \end{proposition}
 \begin{proof}
 $\gamma$ が各 $[t_{i-1},t_i]$ 上で $C^1$ 級となる分割 $a=t_0<t_1<\dots<t_m=b$ をとる．各区間 $[t_{i-1},t_i]$ で連鎖律により $\frac{\dd}{\dd t}\varphi(\gamma(t))=\nabla\varphi(\gamma(t))\cdot\gamma'(t)$ が成り立つので，微積分学の基本定理を適用して和をとれば
@@ -233,7 +235,7 @@ $\gamma$ が各 $[t_{i-1},t_i]$ 上で $C^1$ 級となる分割 $a=t_0<t_1<\dots
 &=\sum_{i=1}^m\bigl(\varphi(\gamma(t_i))-\varphi(\gamma(t_{i-1}))\bigr)
  =\varphi(\gamma(b))-\varphi(\gamma(a))
 \end{align*}
-を得る．特に $\gamma$ が閉曲線（$\gamma(a)=\gamma(b)$）ならば右辺は $0$ である．
+を得る．とくに $\gamma$ が閉曲線（$\gamma(a)=\gamma(b)$）ならば右辺は $0$ である．
 \end{proof}
 
 \begin{theorem}[ポテンシャルの存在]\label{thm:03-potential}
@@ -256,7 +258,7 @@ $U$ を領域，$F\colon U\to\R^n$ を連続とする．次は同値である．
 $s\mapsto F_j(x+se_j)$ は連続なので，$t$ で割って $t\to0$ とすれば微積分学の基本定理から $\partial_j\varphi(x)=F_j(x)$．すべての偏導関数 $\partial_j\varphi=F_j$ が $U$ 上で連続なので $\varphi\in C^1(U)$ であり $F=\nabla\varphi$．
 \end{itemize}
 
-一意性は次のように従う：$\nabla\varphi_1=\nabla\varphi_2=F$ ならば $\psi\defeq\varphi_1-\varphi_2$ は $U$ 上で $D\psi=0$．任意の開球 $B(x,r)\subset U$ 上で平均値不等式（定理~\ref{thm:03-mvi}）より $\psi$ は定数となり（局所定数），$U$ は連結であるから（ある $x_0\in U$ に対し $\{x\in U\st\psi(x)=\psi(x_0)\}$ は空でない開閉集合ゆえ $U$ に一致）$\psi$ は $U$ 上で定数である．
+最後に，一意性を示す．$\nabla\varphi_1=\nabla\varphi_2=F$ とすると，$\psi\defeq\varphi_1-\varphi_2$ は $U$ 上で $D\psi=0$ を満たす．任意の開球 $B(x,r)\subset U$ 上で平均値不等式（定理~\ref{thm:03-mvi}）より $\psi$ は定数となる（局所定数）．ある $x_0\in U$ に対し集合 $\{x\in U\st\psi(x)=\psi(x_0)\}$ は空でない開閉集合であるから，$U$ の連結性により $U$ 全体に一致し，$\psi$ は $U$ 上で定数である．
 \end{proof}
 
 定理~\ref{thm:03-potential} の条件はすべての曲線にわたる大域的な積分条件である．一方，$C^1$ 級ベクトル場 $F$ が勾配場 $F=\nabla\varphi$（$\varphi\in C^2$）ならば Schwarz の定理から $\partial_iF_j=\partial_jF_i$ が必要条件となる．この局所的な微分条件が十分条件にもなるのは，領域の形状（星形性など）に依存する．
@@ -293,7 +295,7 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 \end{proof}
 
 \begin{remark}[一般の星形中心と凸領域]\label{rem:03-poincare-general-star}
-一般の点 $x_0\in U$ に関して星形な開集合 $U$ についても，平行移動 $y\mapsto x_0+y$ で原点中心に帰着させることにより（具体的には $\varphi(x)\defeq\int_0^1 F\bigl(x_0+t(x-x_0)\bigr)\cdot(x-x_0)\,\dd t$ とおけばよい），定理~\ref{thm:03-poincare} とまったく同じ結論が成り立つ．特に空でない凸開集合は任意の $x_0\in U$ に関して星形である（注意~\ref{rem:03-convex-star-path}）から，凸領域上では局所条件 $\partial_i F_j=\partial_j F_i$ が $C^2$ 級ポテンシャルの存在（したがって定理~\ref{thm:03-potential} により線積分の経路独立性）の十分条件となる．なお，星形開集合は弧状連結（領域）であるから，得られる $\varphi$ は定数の差を除いて一意である．
+一般の点 $x_0\in U$ に関して星形な開集合 $U$ についても，平行移動 $y\mapsto x_0+y$ で原点中心に帰着させることにより（具体的には $\varphi(x)\defeq\int_0^1 F\bigl(x_0+t(x-x_0)\bigr)\cdot(x-x_0)\,\dd t$ とおけばよい），定理~\ref{thm:03-poincare} とまったく同じ結論が成り立つ．とくに空でない凸開集合は任意の $x_0\in U$ に関して星形である（注意~\ref{rem:03-convex-star-path}）から，凸領域上では局所条件 $\partial_i F_j=\partial_j F_i$ が $C^2$ 級ポテンシャルの存在（したがって定理~\ref{thm:03-potential} により線積分の経路独立性）の十分条件となる．なお，星形開集合は弧状連結（領域）であるから，得られる $\varphi$ は定数の差を除いて一意である．
 \end{remark}
 
 一般の開集合 $U$ でも，局所条件 $\partial_i F_j=\partial_j F_i$ の下では端点を固定した滑らかな変形に対して線積分は変わらない（図~\ref{fig:03-homotopy-line}(a)）．
@@ -424,7 +426,7 @@ $t_0>-1$ より $\int_0^{1/2}x^{t_0}\,\dd x=\frac{(1/2)^{t_0+1}}{t_0+1}<\infty$ 
 \end{solution}
 
 \begin{exercise}\label{ex:03-s5-helix}
-螺旋 $\gamma(t)=(\cos t,\sin t,ct)$, $t\in[0,2\pi]$ の弧長と，$F=(-y,x,1)$ の線積分を求めよ．
+螺旋 $\gamma(t)=(\cos t,\sin t,ct)$，$t\in[0,2\pi]$ の弧長と，$F=(-y,x,1)$ の線積分を求めよ．
 \end{exercise}
 \begin{solution}
 $\gamma'(t)=(-\sin t,\cos t,c)$ より $\norm{\gamma'(t)}=\sqrt{\sin^2t+\cos^2t+c^2}=\sqrt{1+c^2}$．定理~\ref{thm:03-arclength} から弧長は $\int_0^{2\pi}\sqrt{1+c^2}\,\dd t=2\pi\sqrt{1+c^2}$．また $F(\gamma(t))=(-\sin t,\cos t,1)$ なので $F(\gamma(t))\cdot\gamma'(t)=\sin^2t+\cos^2t+c=1+c$ であり，線積分は $\int_0^{2\pi}(1+c)\,\dd t=2\pi(1+c)$．

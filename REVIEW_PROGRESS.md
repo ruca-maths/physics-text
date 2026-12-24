@@ -398,5 +398,5 @@
 - [x] Agent 6（具体例・反例作成）
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
-- [ ] Agent 8（日本語推敲）
+- [x] Agent 8（日本語推敲）
 - [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
