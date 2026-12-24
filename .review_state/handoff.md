@@ -2,7 +2,7 @@
 
 - Batch: Batch 13 (`ch03/s00.tex`〜`ch03/s01.tex`, 第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相)
 - Open Issues: 0 件
-- Current Step: Agent 1 (Full) 完了
+- Current Step: Agent 6 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -45,4 +45,31 @@
   - 定理~\ref{thm:03-heine-borel}（(a)$\Rightarrow$(c)）の「$C_k\cap K$ が有限部分被覆をもたない $\Rightarrow C_k\cap K\ne\emptyset$」および直径評価 $\sqrt{n}2^{-k}\ell<r\Rightarrow C_k\subset B(p,r)$ を必要に応じ補足．
   - 命題~\ref{prop:03-connected} 後半・命題~\ref{prop:03-conn-path}(2) の折れ線連結に関する球内の距離評価 $\norm{z^{(m)}-z}\le\norm{y-z}<r$ を必要に応じ補足．
   - 演習~\ref{ex:03-s1-compact-union} 略解は有界閉特徴づけの一行記述のみのため，必要に応じ展開．
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 7（証明の行間埋め）
+- STATUS: OK
+- `ch03/s00.tex`: 証明・略解なし（変更なし）．
+- `ch03/s01.tex`: 以下の証明・略解の行間を補完（命題・定義本文は無変更，定理~\ref{thm:03-norm-equiv}・系~\ref{cor:03-cantor-intersection}・演習~\ref{ex:03-s1-normequiv} は既に自己完結しており維持）．
+  1. 命題~\ref{prop:03-open-basic}(1)–(4)：開球・閉球の三角不等式，有限共通部分の最小半径，内部の開性，補集合による閉包の特徴づけ，点列特徴づけを補完．
+  2. 命題~\ref{prop:03-cont-open}：$\delta=\min(\delta_1,\delta_2)$ の構成と逆向きの命題~\ref{prop:03-open-basic}(1) 参照を明記．
+  3. 定理~\ref{thm:03-heine-borel}（`FOR_AGENT_7` 対応）：(a)$\Rightarrow$(c) で $C_k\cap K\ne\emptyset$ の根拠・直径評価 $\norm{y-z}\le\sqrt n2^{-k}\ell$・$C_k\subset B(p,r)\subset U_\alpha$ を補完し，(a)$\Leftrightarrow$(b)・(c)$\Rightarrow$(a) も整理．
+  4. 命題~\ref{prop:03-compact-cont}(1)(2)：Heine--Borel 参照，上限の点列近似，三角不等式による一様連続性を補完．
+  5. 補題~\ref{lem:03-lebesgue-number}：部分列の添字 $k_l$ を統一し三角不等式を補完．
+  6. 命題~\ref{prop:03-distance}：下限評価・空集合処理・閉集合ゆえの $d(x,F)=0\Rightarrow x\in F$ を補完．
+  7. 命題~\ref{prop:03-connected}・命題~\ref{prop:03-conn-path}（`FOR_AGENT_7` 対応）：開球内の軸平行折れ線 $z^{(m)}$ と $\norm{w-z}^2\le\norm{y-z}^2<r^2$ を補完し，閉包分離の証明と折れ線連結の引用を整備．
+  8. 演習~\ref{ex:03-s1-closure}：$\bar A=A\cup(\{0\}\times[-1,1])$ の両包含と中間値の定理・不連続性の議論を補完．
+  9. 演習~\ref{ex:03-s1-compact-union}（`FOR_AGENT_7` 対応）：有限和・閉集合との共通部分・定数写像の反例を Heine--Borel と命題~\ref{prop:03-open-basic}(2) から展開．
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 6（具体例・反例作成）
+- STATUS: OK
+- `ch03/s00.tex`: 導入・動機付け節のため具体例・反例の追加不要（変更なし）．
+- `ch03/s01.tex`: 既存の例・注意・演習を活かし，仮定の必要性を示す `counterexample` を 5 件追加（すべて既出概念のみで構成・自己完結・既存例と重複なし）．
+  1. `cex:03-norm-equiv-inf`（定理~\ref{thm:03-norm-equiv} 直後）：$C([0,1])$ 上の $\norm\cdot_\infty$ と $\norm\cdot_1$（$f_k(t)=t^k$）により「有限次元」の仮定が不可欠であることを提示．
+  2. `cex:03-cantor-noncompact`（系~\ref{cor:03-cantor-intersection} 直後）：$\R^n$（$n\ge1$）の $F_m=\R^n\setminus B(0,m)$ と $A_m=B(0,1/m)\setminus\{0\}$ により有界性・閉性のいずれを外しても共通部分が空になり得ることを提示．
+  3. `cex:03-compact-cont-drop`（命題~\ref{prop:03-compact-cont} 直後）：$(0,1]$ 上の $1/x$ と $\R$ 上の $1/(1+x^2)$, $x^2$ により非コンパクト集合上で最大値・最小値や一様連続性が失われることを提示．
+  4. `cex:03-lebesgue-noncompact`（補題~\ref{lem:03-lebesgue-number} 直後）：$(0,1)$ の開被覆 $U_k=(\frac{1}{k+1},1)$ が Lebesgue 数をもたないことを提示．
+  5. `cex:03-distance-closed`（命題~\ref{prop:03-distance} 直後）：$\R^2$ の $F=\{(x,0)\}$ と $K=\{xy=1\}$ により互いに素な閉集合でも非コンパクトなら距離が $0$ になり得ることを提示．
+- FOR_AGENT_4: `cex:03-distance-closed`（$x$ 軸と双曲線 $xy=1$ が漸近して距離 $0$ になる様子）および既存の `rem:03-convex-star-path`（L 字型領域と穴あき平面）は図示すると直観的．
 - NEW_ISSUE_PROPOSAL: なし
