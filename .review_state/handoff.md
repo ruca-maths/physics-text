@@ -2,7 +2,7 @@
 
 - Batch: Batch 14 (`ch03/s02.tex`〜`ch03/s03.tex`, \S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理)
 - Open Issues: 0 件
-- Current Step: Agent 1 (Full) 完了
+- Current Step: Agent 7 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -39,3 +39,14 @@
   - `ch03/s03.tex`: 定理~\ref{thm:03-schwarz} の証明で $i\ne j$ の明記と矩形が $U$ 内に含まれる点の確認、定理~\ref{thm:03-taylor} の $C^2$ 時の $o(\norm h^2)$ 導出の簡潔な補足、命題~\ref{prop:03-convex}(2) の逆向きの 1 行補足。
 - NEW_ISSUE_PROPOSAL: なし
 
+## Agent 7（証明の行間埋め）
+- STATUS: OK
+- 担当 Issue: 0 件
+- `ch03/s02.tex`:
+  - 補完した証明: 命題~\ref{prop:03-diff-unique}（三角不等式・単位ベクトル・剰余評価）、命題~\ref{prop:03-diff-partial}（$v=0$ と $v\ne0$ の区別・行列表現）、命題~\ref{prop:03-diff-rules}（線形性・$\varphi f$・$f\cdot g$ の剰余評価）、定理~\ref{thm:03-chain}（$\psi(k)$ による $k(h)=0$ の統一処理）、定理~\ref{thm:03-C1-criterion}（$h_j=0$ での $\xi_j$ 選択・線分包含・逆向き連続性）、命題~\ref{prop:03-mvt-scalar}（$[0,1]$ 連続・$(0,1)$ 微分可能の明示）、定理~\ref{thm:03-mvi}（作用素ノルム評価・凸性・clopen 集合 $S$）。
+  - 補完した略解: 演習~\ref{ex:03-s2-det}, \ref{ex:03-s2-euler}, \ref{ex:03-s2-radial}。
+- `ch03/s03.tex`:
+  - 補完した証明: 定理~\ref{thm:03-schwarz}（$i\ne j$ 明記・閉矩形の $U$ 包含・極限移行・一般 $k$ 階置換）、補題~\ref{lem:03-line-derivative}（$C^l$ 性の帰納法）、定理~\ref{thm:03-taylor}（Peano 型および $k=1$, $C^2$ 時の $o(\norm h^2)$ 導出）、命題~\ref{prop:03-critical}（開集合性・半正定値性の極限移行）、命題~\ref{prop:03-extremum}（ノルム同値・$\xi$ の球内包含・Cauchy--Schwarz 評価）、命題~\ref{prop:03-saddle}（符号変化と極値否定）、命題~\ref{prop:03-convex}（(1) の計算と (2) の逆向き補足）、命題~\ref{prop:03-smooth-pou}（帰納段階の明示）。
+  - 補完した略解: 演習~\ref{ex:03-s3-extrema}, \ref{ex:03-s3-harmonic}, \ref{ex:03-s3-taylor}。
+- 論理破綻・仮定不足: なし（エスカレーション不要）。
+- NEW_ISSUE_PROPOSAL: なし

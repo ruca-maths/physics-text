@@ -25,8 +25,16 @@ $f\colon U\to\R^m$, $a\in U$ とする．線形写像 $A\in\Hom(\R^n,\R^m)$ で
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $A,B$ がともに条件を満たせば $\norm{(A-B)h}/\norm h\to0$．単位ベクトル $e$ について $h=te$（$t\to0$）とすれば $\norm{(A-B)e}=0$．
-\item $\norm{f(a+h)-f(a)}\le\norm A\norm h+\norm{r(h)}\to0$．
+\item $A,B\in\Hom(\R^n,\R^m)$ がともに定義~\ref{def:03-differential} の条件を満たすとすると，三角不等式より
+\[
+\frac{\norm{(A-B)h}}{\norm h}\le\frac{\norm{f(a+h)-f(a)-Bh}}{\norm h}+\frac{\norm{f(a+h)-f(a)-Ah}}{\norm h}\to0\qquad(h\to0).
+\]
+任意の単位ベクトル $e\in\R^n$ と $t\ne0$ に対し $h=te$ を代入すると $\norm{(A-B)(te)}/\norm{te}=\norm{(A-B)e}$ なので，$t\to0$ の極限をとって $(A-B)e=0$．線形性より任意の $v\in\R^n$ について $(A-B)v=0$ すなわち $A=B$．
+\item $A=Df(a)$，$r(h)\defeq f(a+h)-f(a)-Ah$ とおくと，$\norm{r(h)}=\frac{\norm{r(h)}}{\norm h}\norm h\to0$（$h\to0$）であり，
+\[
+\norm{f(a+h)-f(a)}=\norm{Ah+r(h)}\le\norm A\norm h+\norm{r(h)}\to0\qquad(h\to0)
+\]
+となって $f$ は $a$ で連続である．
 \end{enumerate}
 \end{proof}
 
@@ -56,7 +64,11 @@ Df(a)h=\nabla f(a)\cdot h=\sum_{j=1}^n\frac{\partial f}{\partial x_j}(a)h_j .
 \]
 \end{proposition}
 \begin{proof}
-$\norm{\frac{f(a+tv)-f(a)}t-Df(a)v}=\frac{\norm{r(tv)}}{|t|}\to0$．
+$r(h)\defeq f(a+h)-f(a)-Df(a)h$ とおくと $\norm{r(h)}/\norm h\to0$（$h\to0$）である．任意の $v\in\R^n$ について，$v=0$ のときは任意の $t\ne0$ に対し $(f(a+tv)-f(a))/t=0$ であるから $\partial_0f(a)=0=Df(a)0$ が成り立つ．$v\ne0$ のときは，十分小さい $t\ne0$（$a+tv\in U$）に対し
+\[
+\norm{\frac{f(a+tv)-f(a)}t-Df(a)v}=\frac{\norm{r(tv)}}{|t|}=\norm v\,\frac{\norm{r(tv)}}{\norm{tv}}\to0\qquad(t\to0)
+\]
+となり，$\partial_vf(a)=Df(a)v$ が従う．とくに $v=e_j$ とおくと $Df(a)$ の表現行列の第 $j$ 列は $\partial_jf(a)=(\partial_jf_1(a),\dots,\partial_jf_m(a))^{\mathsf T}$ であるから，表現行列は $J_f(a)$ である．$m=1$ のときは線形性より $Df(a)h=\sum_{j=1}^nh_j\,Df(a)e_j=\sum_{j=1}^n\partial_jf(a)h_j=\nabla f(a)\cdot h$ を得る．
 \end{proof}
 
 \begin{remark}[勾配の幾何学的意味]
@@ -94,7 +106,39 @@ D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h).
 \]
 \end{proposition}
 \begin{proof}
-積については $\varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))$ を展開し，剰余項が $o(\norm h)$ であることを $f$ の連続性から確かめる．
+$r_f(h)\defeq f(a+h)-f(a)-Df(a)h$，$r_g(h)\defeq g(a+h)-g(a)-Dg(a)h$，$r_\varphi(h)\defeq\varphi(a+h)-\varphi(a)-D\varphi(a)h$ とおく．線形性については剰余項が $\alpha r_f(h)+\beta r_g(h)$ であり，
+\[
+\frac{\norm{\alpha r_f(h)+\beta r_g(h)}}{\norm h}\le|\alpha|\frac{\norm{r_f(h)}}{\norm h}+|\beta|\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
+\]
+から直ちに従う．
+
+積 $\varphi f$ については，
+\[
+\varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))
+\]
+に $\varphi(a+h)-\varphi(a)=D\varphi(a)h+r_\varphi(h)$，$f(a+h)-f(a)=Df(a)h+r_f(h)$ を代入して整理すると，剰余項
+\[
+R_{\varphi f}(h)\defeq\varphi(a+h)f(a+h)-\varphi(a)f(a)-(D\varphi(a)h)f(a)-\varphi(a)Df(a)h
+\]
+は
+\[
+R_{\varphi f}(h)=(D\varphi(a)h)\bigl(f(a+h)-f(a)\bigr)+r_\varphi(h)f(a+h)+\varphi(a)r_f(h)
+\]
+と表される．よって
+\[
+\frac{\norm{R_{\varphi f}(h)}}{\norm h}\le\norm{D\varphi(a)}\,\norm{f(a+h)-f(a)}+\frac{|r_\varphi(h)|}{\norm h}\norm{f(a+h)}+|\varphi(a)|\frac{\norm{r_f(h)}}{\norm h}.
+\]
+命題~\ref{prop:03-diff-unique}(2) により $f$ は $a$ で連続だから $\norm{f(a+h)-f(a)}\to0$ かつ $\norm{f(a+h)}\to\norm{f(a)}$（$h\to0$）であり，仮定より $|r_\varphi(h)|/\norm h\to0$，$\norm{r_f(h)}/\norm h\to0$ なので右辺は $0$ に収束する．
+
+内積 $f\cdot g$ についても同様に，剰余項
+\[
+R_{f\cdot g}(h)\defeq(Df(a)h)\cdot\bigl(g(a+h)-g(a)\bigr)+r_f(h)\cdot g(a+h)+f(a)\cdot r_g(h)
+\]
+に Cauchy--Schwarz の不等式を適用すれば，
+\[
+\frac{|R_{f\cdot g}(h)|}{\norm h}\le\norm{Df(a)}\,\norm{g(a+h)-g(a)}+\frac{\norm{r_f(h)}}{\norm h}\norm{g(a+h)}+\norm{f(a)}\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
+\]
+を得る．いずれの主要部も $h$ について線形であるから主張が従う．
 \end{proof}
 
 \begin{proposition}[双線形写像の微分]\label{prop:03-bilinear-diff}
@@ -116,11 +160,21 @@ D(f\circ g)(a)=Df(g(a))\,Dg(a)\qquad\Bigl(\text{成分で }\frac{\partial(f\circ
 \]
 \end{theorem}
 \begin{proof}
-$A=Dg(a)$, $B=Df(g(a))$, $k(h)\defeq g(a+h)-g(a)=Ah+r_g(h)$ とする．$h$ が小さいとき $\norm{r_g(h)}\le\norm h$ なので $\norm{k(h)}\le(\norm A+1)\norm h$．
+$A=Dg(a)$，$B=Df(g(a))$，$k(h)\defeq g(a+h)-g(a)=Ah+r_g(h)$ とおく．$\norm{r_g(h)}/\norm h\to0$（$h\to0$）であるから，$h$ が十分小さいとき $g(a+h)\in V$（$V$ は開集合で $g$ は $a$ で連続）かつ $\norm{r_g(h)}\le\norm h$ となり，$\norm{k(h)}\le(\norm A+1)\norm h$ が成り立つ．
 \[
-f(g(a+h))-f(g(a))-BAh=\bigl[f(g(a)+k)-f(g(a))-Bk\bigr]+B\,r_g(h).
+f(g(a+h))-f(g(a))-BAh=\bigl[f(g(a)+k(h))-f(g(a))-Bk(h)\bigr]+B\,r_g(h).
 \]
-第 1 項は $r_f(k)$ で，$\norm{r_f(k)}/\norm k\to0$（$k\to0$）と $\norm k\le(\norm A+1)\norm h$ から $o(\norm h)$（$k=0$ の場合は第 1 項は $0$）．第 2 項は $\norm B\norm{r_g(h)}=o(\norm h)$．
+第 1 項を $r_f(k(h))$ と書き，
+\[
+\psi(k)\defeq\begin{cases}\dfrac{\norm{r_f(k)}}{\norm k}&(k\ne0),\\[6pt]0&(k=0)\end{cases}
+\]
+とおくと，$f$ の $g(a)$ での微分可能性から $\psi(k)\to0$（$k\to0$）であり，$k(h)=0$ の場合を含めて常に $\norm{r_f(k(h))}=\psi(k(h))\norm{k(h)}$ が成り立つ．よって十分小さい $h\ne0$ に対し
+\[
+\frac{\norm{f(g(a+h))-f(g(a))-BAh}}{\norm h}
+\le\psi(k(h))\frac{\norm{k(h)}}{\norm h}+\norm B\frac{\norm{r_g(h)}}{\norm h}
+\le(\norm A+1)\psi(k(h))+\norm B\frac{\norm{r_g(h)}}{\norm h}.
+\]
+$h\to0$ のとき $k(h)\to0$ より $\psi(k(h))\to0$ であり，$\norm{r_g(h)}/\norm h\to0$ なので右辺は $0$ に収束する．したがって $f\circ g$ は $a$ で微分可能で $D(f\circ g)(a)=BA=Df(g(a))\,Dg(a)$．成分表示は命題~\ref{prop:03-diff-partial} の行列積 $J_{f\circ g}(a)=J_f(g(a))\,J_g(a)$ から直ちに従う．
 \end{proof}
 
 \begin{example}[極座標での偏微分]
@@ -159,15 +213,21 @@ $f\colon U\to\R^m$ が $U$ 上微分可能で，$Df\colon U\to\Hom(\R^n,\R^m)$ �
 $f\colon U\to\R^m$ のすべての偏導関数 $\partial_jf_i$ が $U$ 上で存在して連続ならば，$f$ は $C^1$ 級である．逆に $C^1$ 級ならば偏導関数はすべて連続である．
 \end{theorem}
 \begin{proof}
-成分ごとに考え $m=1$ とする．$a\in U$, $B(a,r)\subset U$，$\norm h<r$ とし，$y_0=a$, $y_j=a+\sum_{l\le j}h_le_l$ とおく（$y_j\in B(a,r)$）．$t\mapsto f(y_{j-1}+te_j)$ に 1 変数の平均値定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）を適用すると，$y_{j-1}$ と $y_j$ を結ぶ線分上の点 $\xi_j$ で
+$f=(f_1,\dots,f_m)$ の微分可能性および $Df$ の連続性は各成分 $f_i$ ごとに判定できるため，$m=1$ としてよい．$a\in U$ と $B(a,r)\subset U$ をとり，$\norm h<r$ とする．$y_0\defeq a$, $y_j\defeq a+\sum_{l=1}^j h_le_l$（$1\le j\le n$）とおくと，$\norm{y_j-a}=\bigl(\sum_{l=1}^j h_l^2\bigr)^{1/2}\le\norm h<r$ より $y_j\in B(a,r)$ であり，球の凸性から各線分 $[y_{j-1},y_j]$ も $B(a,r)\subset U$ に含まれる．
+
+各 $j=1,\dots,n$ について，$h_j\ne0$ のときは $t\mapsto f(y_{j-1}+te_j)$（$t$ は $0$ と $h_j$ の間の閉区間）に 1 変数の平均値定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）を適用して，線分 $(y_{j-1},y_j)$ 上の点 $\xi_j$ で $f(y_j)-f(y_{j-1})=h_j\,\partial_jf(\xi_j)$ となるものをとる．$h_j=0$ のときは $y_j=y_{j-1}$ ゆえ $\xi_j\defeq y_{j-1}$ とおけば同じ等式が両辺 $0$ で成り立つ．これらを足し合わせると
 \[
 f(a+h)-f(a)=\sum_{j=1}^n\bigl(f(y_j)-f(y_{j-1})\bigr)=\sum_{j=1}^nh_j\,\partial_jf(\xi_j).
 \]
-よって
+したがって $|h_j|\le\norm h$ より
 \[
-\Bigl|f(a+h)-f(a)-\sum_j\partial_jf(a)h_j\Bigr|\le\norm h\sum_j|\partial_jf(\xi_j)-\partial_jf(a)|,
+\Bigl|f(a+h)-f(a)-\sum_{j=1}^n\partial_jf(a)h_j\Bigr|
+\le\sum_{j=1}^n|h_j|\,|\partial_jf(\xi_j)-\partial_jf(a)|
+\le\norm h\sum_{j=1}^n|\partial_jf(\xi_j)-\partial_jf(a)|.
 \]
-$\norm{\xi_j-a}\le\norm h$ と偏導関数の連続性から右辺は $o(\norm h)$．$Df$ の連続性は Jacobi 行列の成分の連続性と同値（作用素ノルムと成分の最大値ノルムの同値性，定理~\ref{thm:03-norm-equiv}）．
+$\xi_j-a$ は第 $1,\dots,j-1$ 成分が $h_1,\dots,h_{j-1}$，第 $j$ 成分が $0$ と $h_j$ の間の数，それ以降が $0$ であるから $\norm{\xi_j-a}\le\norm h$．よって $h\to0$ のとき $\xi_j\to a$ となり，各 $\partial_jf$ の $a$ における連続性から $\sum_{j=1}^n|\partial_jf(\xi_j)-\partial_jf(a)|\to0$．すなわち $f$ は $a$ で微分可能で $Df(a)h=\sum_{j=1}^n\partial_jf(a)h_j$．
+
+最後に，作用素ノルムと成分の最大値ノルムの同値性（定理~\ref{thm:03-norm-equiv}）により，$Df\colon U\to\Hom(\R^n,\R^m)$ の連続性は Jacobi 行列 $J_f$ のすべての成分 $\partial_jf_i$ の連続性と同値である（これにより逆向きの主張も同時に従う）．
 \end{proof}
 
 \begin{remark}[1 点での全微分可能性の十分条件]\label{rem:03-diff-at-point}
@@ -196,7 +256,7 @@ f(y)-f(x)=\nabla f\bigl(x+\theta(y-x)\bigr)\cdot(y-x)
 が成り立つ．
 \end{proposition}
 \begin{proof}
-1 変数関数 $\varphi(t)\defeq f(x+t(y-x))$（$t\in[0,1]$）は $[0,1]$ 上で微分可能かつ $\varphi'(t)=\nabla f(x+t(y-x))\cdot(y-x)$（連鎖律）であるから，1 変数の平均値の定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）を適用して $\varphi(1)-\varphi(0)=\varphi'(\theta)$ となる $\theta\in(0,1)$ をとればよい．
+1 変数関数 $\varphi(t)\defeq f(x+t(y-x))$（$t\in[0,1]$）は，仮定と連鎖律（定理~\ref{thm:03-chain}）・命題~\ref{prop:03-diff-unique}(2) より $[0,1]$ 上で連続かつ $(0,1)$ で微分可能であり，$\varphi'(t)=\nabla f(x+t(y-x))\cdot(y-x)$ が成り立つ．よって 1 変数の平均値の定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）を適用して $\varphi(1)-\varphi(0)=\varphi'(\theta)$ となる $\theta\in(0,1)$ をとればよい．
 \end{proof}
 
 \begin{theorem}[平均値不等式]\label{thm:03-mvi}
@@ -207,13 +267,15 @@ $f\colon U\to\R^m$ が微分可能で，線分 $[x,y]=\{x+t(y-x)\st t\in[0,1]\}\
 特に $U$ が凸で $\norm{Df}\le M$ ならば $f$ は $U$ 上 $M$-Lipschitz である．$U$ が領域で $Df\equiv0$ ならば $f$ は定数である．
 \end{theorem}
 \begin{proof}
-$u=f(y)-f(x)$ とし $\varphi(t)=u\cdot f(x+t(y-x))$ とおく．連鎖律により $\varphi$ は $[0,1]$ で微分可能で，1 変数の平均値定理により $\tau\in(0,1)$ があって
+$u\defeq f(y)-f(x)$ とし，$\varphi(t)\defeq u\cdot f(x+t(y-x))$（$t\in[0,1]$）とおく．$f$ は線分 $[x,y]\subset U$ 上で微分可能ゆえ $\varphi$ は $[0,1]$ 上で連続かつ微分可能であり，連鎖律（定理~\ref{thm:03-chain}）より $\varphi'(t)=u\cdot Df(x+t(y-x))(y-x)$．1 変数の平均値定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）により $\tau\in(0,1)$ が存在し，$z\defeq x+\tau(y-x)\in[x,y]$ とおくと，Cauchy--Schwarz の不等式と作用素ノルムの定義から
 \[
-\norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)}\,\norm{y-x},
+\norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)(y-x)}\le\norm u\,\norm{Df(z)}\,\norm{y-x}.
 \]
-ここで $z=x+\tau(y-x)$．$u=0$ のとき主張は自明であり，$u\ne0$ のときは両辺を $\norm u$ で割って結論を得る．
+$u=0$ のとき主張は自明であり，$u\ne0$ のときは両辺を $\norm u>0$ で割って $\norm{f(y)-f(x)}\le\norm{Df(z)}\,\norm{y-x}\le\sup_{w\in[x,y]}\norm{Df(w)}\cdot\norm{y-x}$ を得る．
 
-最後の主張：$f(x)=c$ となる点の集合は閉（連続性），かつ開（各点の球の上で定数）であり，領域の弧状連結性から $U$ 全体（命題~\ref{prop:03-connected} の議論）．
+$U$ が凸で $\norm{Df}\le M$ のときは，任意の $x,y\in U$ に対して $[x,y]\subset U$ であるから上の不等式より直ちに $\norm{f(y)-f(x)}\le M\norm{y-x}$ となる．
+
+最後の主張：$U$ は領域（とくに空でない）なので 1 点 $x_0\in U$ をとり $c\defeq f(x_0)$，$S\defeq\{x\in U\st f(x)=c\}$ とおく．$S$ は $x_0\in S$ より空でなく，$f$ の連続性（命題~\ref{prop:03-diff-unique}(2)）より $U$ において閉である．また任意の $x\in S$ に対し $B(x,r)\subset U$ をとれば，任意の $y\in B(x,r)$ について $[x,y]\subset B(x,r)\subset U$ なので平均値不等式と $Df\equiv0$ から $\norm{f(y)-f(x)}\le0$ すなわち $y\in S$ となり，$S$ は $U$ において開でもある．領域の連結性（命題~\ref{prop:03-connected}）から $S=U$，すなわち $f\equiv c$．
 \end{proof}
 
 \begin{remark}
@@ -226,19 +288,31 @@ $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」とい�
 $\det\colon M_n(\R)\to\R$ の $X\in\GL(n,\R)$ における微分が $D\det(X)H=\det X\cdot\tr(X^{-1}H)$ であることを示せ（Jacobi の公式）．
 \end{exercise}
 \begin{solution}
-$\det(X+H)=\det X\det(I+X^{-1}H)$ と例~\ref{ex:03-diff-examples}(4)．
+$X\in\GL(n,\R)$ と $H\in M_n(\R)$ について $\det(X+H)=\det\bigl(X(I+X^{-1}H)\bigr)=\det X\cdot\det(I+X^{-1}H)$ である．例~\ref{ex:03-diff-examples}(4) を $X^{-1}H$ に適用すると
+\[
+\det(X+H)=\det X\bigl(1+\tr(X^{-1}H)+O(\norm{X^{-1}H}^2)\bigr)=\det X+\det X\cdot\tr(X^{-1}H)+O(\norm H^2)
+\]
+（$\norm{X^{-1}H}\le\norm{X^{-1}}\norm H$ を用いた）．$H\mapsto\det X\cdot\tr(X^{-1}H)$ は線形写像であり $O(\norm H^2)=o(\norm H)$ なので，$D\det(X)H=\det X\cdot\tr(X^{-1}H)$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s2-euler}
 $f\colon\R^n\setminus\{0\}\to\R$ が $C^1$ 級で $\alpha$ 次の正斉次（$f(tx)=t^\alpha f(x)$, $t>0$）ならば $x\cdot\nabla f(x)=\alpha f(x)$ を示せ（Euler の関係式）．
 \end{exercise}
 \begin{solution}
-$t$ で微分して $t=1$ とおく（連鎖律）．
+$x\in\R^n\setminus\{0\}$ を固定し，$\varphi(t)\defeq f(tx)=t^\alpha f(x)$（$t>0$）とおく．左辺を連鎖律（定理~\ref{thm:03-chain}）で微分すると $\varphi'(t)=Df(tx)x=x\cdot\nabla f(tx)$ であり，右辺を微分すると $\varphi'(t)=\alpha t^{\alpha-1}f(x)$ である．$t=1$ を代入して $x\cdot\nabla f(x)=\alpha f(x)$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s2-radial}
 $f(x)=g(\norm x)$（$g\in C^1(0,\infty)$）について $\nabla f(x)=g'(\norm x)\,x/\norm x$ を示し，Newton ポテンシャル $V(x)=-GMm/\norm x$ の力 $-\nabla V$ を求めよ．
 \end{exercise}
 \begin{solution}
-連鎖律と例~\ref{ex:03-diff-examples}(3)．$-\nabla V=-GMm\,x/\norm x^3$（中心に向かう逆二乗の引力）．
+$\R^n\setminus\{0\}$ 上で $r(x)\defeq\norm x$ とおくと，$r$ は微分可能で $\nabla r(x)=x/\norm x$ である（例~\ref{ex:03-diff-examples}(3)）．$f=g\circ r$ に連鎖律（定理~\ref{thm:03-chain}）を適用すると
+\[
+Df(x)h=g'(r(x))\,Dr(x)h=g'(\norm x)\frac{x}{\norm x}\cdot h
+\]
+となるので $\nabla f(x)=g'(\norm x)\dfrac{x}{\norm x}$．$V(x)=-GMm/\norm x$ は $g(r)=-GMm\,r^{-1}$ に相当し $g'(r)=GMm\,r^{-2}$ だから，
+\[
+-\nabla V(x)=-GMm\frac{x}{\norm x^3}
+\]
+（原点に向かう逆二乗の引力）．
 \end{solution}
