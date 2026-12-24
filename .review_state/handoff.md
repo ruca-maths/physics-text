@@ -55,3 +55,11 @@
 - `prop:03-vector-identities-ext` および `thm:03-stokes` は既存証明で論理的飛躍がないことを確認済み．
 - 既存 `\label{...}` はすべて保持．`git diff` で変更範囲を確認済み．
 - `NEW_ISSUE_PROPOSAL:` なし．
+
+## Agent 6（具体例・反例作成）
+- `STATUS: OK`
+- 追加した反例（既存の例と非重複，既存 `\label{...}` はすべて保持）：
+  - `cex:03-harmonic-unbounded`（`thm:03-harmonic` 証明直後）：上半空間 $U=\{z>0\}\subset\R^3$ 上の調和関数 $u(x,y,z)=z$ により，有界性を欠くと最大値原理（境界上で最大値をとらない）および Dirichlet 問題の一意性（$v\equiv 0$ との比較）がいずれも破綻することを示す．2 次元半平面 $u(x,y)=y$ や $\R^3$ 上の $u(x,y,z)=x$ にも言及．
+  - `cex:03-div-free-no-potential`（一般の Stokes の定理の注意直後・`physics` 環境直前）：$U=\R^3\setminus\{0\}$ 上の $F(x)=x/\norm x^3$ は $\dvg F=0$ だが大域的な $C^1$ ベクトルポテンシャル $A$（$F=\rot A$）をもたないことを，立方体 $\Omega=[-1,1]^3$ の 6 枚の正方形の面（定数関数のグラフゆえ定理~\ref{thm:03-stokes} を近似なしで直接適用可能）の 12 辺の向き相殺と命題~\ref{prop:03-gluing-div}(3) の流束 $4\pi\ne 0$ から厳密に導出．
+- `FOR_AGENT_4:` 立方体 $\Omega=[-1,1]^3$ の隣接 2 面（上面 $Q_3^+$ と前面 $Q_2^-$）の共有辺で境界向きが逆向きに相殺する図があると，`cex:03-div-free-no-potential` の直観的理解がさらに進む．
+- `NEW_ISSUE_PROPOSAL:` なし．

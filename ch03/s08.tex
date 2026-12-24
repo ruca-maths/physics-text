@@ -447,6 +447,19 @@ M'(r)
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[非有界領域では最大値原理と Dirichlet 問題の一意性が成り立たない]\label{cex:03-harmonic-unbounded}
+定理~\ref{thm:03-harmonic}(1) および (3) において，領域の有界性は落とせない．上半空間 $U\defeq\{(x,y,z)\in\R^3\st z>0\}$ 上で
+\[
+u(x,y,z)\defeq z
+\]
+を考える．$U$ は非有界な連結開集合であり，$u\in C^2(\R^3)$ は $\Delta u=0$ を満たすので $U$ 上調和かつ $\bar U=\{z\ge 0\}$ 上連続である．
+\begin{enumerate}
+\item （最大値原理の破綻）境界 $\partial U=\{z=0\}$ 上で $u\equiv 0$ であるが，任意の内点 $(x,y,z)\in U$ において $u(x,y,z)=z>0$ であり，$u(0,0,R)=R\to+\infty$（$R\to+\infty$）となるため，$u$ は最大値をもたず境界上で最大値を達成しない（最小値 $0$ は境界上で達成される）．
+\item （Dirichlet 問題の一意性の破綻）定数関数 $v\equiv 0$ も $U$ 上調和かつ $\bar U$ 上連続であり，$\partial U$ 上で $u=v=0$ を満たすが，$U$ 上で $u\not\equiv v$ である．
+\end{enumerate}
+2 次元の半平面 $\{(x,y)\in\R^2\st y>0\}$ 上の $u(x,y)=y$ や，全空間 $\R^3$ 上の $u(x,y,z)=x$（境界をもたない）も同様に非有界領域での反例を与える．
+\end{counterexample}
+
 \subsection{Stokes の定理}
 
 本節の最後に，平面の Green の定理を $\R^3$ 内のグラフ曲面へ拡張する Stokes の定理を示し，Gauss・Stokes の両定理を用いて発散と回転の座標によらない極限特徴づけを得る．
@@ -575,6 +588,26 @@ N=(-\phi_x,-\phi_y,1)=\Bigl(\frac{\nu_1}{\nu_3},\frac{\nu_2}{\nu_3},1\Bigr)=\fra
 \]
 の特別な場合として扱う．Green・Gauss・Stokes の定理と微積分学の基本定理は，すべてこの一つの定理の現れである．
 \end{remark}
+
+\begin{counterexample}[$\dvg F=0$ だが大域的なベクトルポテンシャルが存在しない例]\label{cex:03-div-free-no-potential}
+開集合 $U\defeq\R^3\setminus\{0\}$ 上の $C^\infty$ ベクトル場
+\[
+F(x)\defeq\frac{x}{\norm x^3}
+\]
+は命題~\ref{prop:03-gluing-div}(3) で確認したとおり $U$ 上で $\dvg F=0$ を満たすが，大域的な $C^1$ ベクトルポテンシャル $A\colon U\to\R^3$（すなわち $U$ 上で $F=\rot A$）は存在しない．
+
+実際，そのような $A$ が存在すると仮定し，原点を含む立方体 $\Omega\defeq[-1,1]^3$ を考える．$\partial\Omega$ は 6 枚の正方形の面 $Q_1^\pm, Q_2^\pm, Q_3^\pm$（$Q_k^\pm\defeq\{x\in\Omega\st x_k=\pm 1\}$）からなり，各面は $0$ を含まないので $A$ はその近傍で $C^1$ 級である．各面 $Q_k^\pm$ はそれぞれの座標平面上の正方形（縦線型かつ横線型で境界は区分的 $C^1$ 級）の上の定数関数（とくに $C^2$ 級）のグラフであるから，必要なら右手系を保つ座標の巡回置換および面の向き付け（$\nu=-e_k$ のときは境界の向きを反転）を施して Stokes の定理（定理~\ref{thm:03-stokes}）を適用できる．外向き単位法線 $\nu$ をとったとき，各面 $Q_k^\pm$ について
+\[
+\int_{Q_k^\pm}F\cdot\nu\,\dd S=\int_{Q_k^\pm}\rot A\cdot\nu\,\dd S=\int_{\partial Q_k^\pm}A\cdot\dd x
+\]
+が成り立つ（$\partial Q_k^\pm$ には外向き法線 $\nu$ に関する右ねじの向きを与える）．たとえば上面 $Q_3^+$（$\nu=e_3$）と前面 $Q_2^-$（$\nu=-e_2$）が共有する辺 $\{z=1,\ y=-1,\ -1\le x\le 1\}$ 上では，$\partial Q_3^+$ の向きは $(-1,-1,1)\to(1,-1,1)$ であるのに対し，$\partial Q_2^-$ の向きは $(1,-1,1)\to(-1,-1,1)$ と逆向きになる．立方体の回転対称性（$\SO(3)$ による変換は右手系を保つ）により，12 本の辺すべてで隣接する 2 面の境界の向きが互いに逆向きとなって線積分が相殺するので，6 面の和をとると
+\[
+\int_{\partial\Omega}F\cdot\nu\,\dd S=\sum_{k=1}^3\sum_{\pm}\int_{\partial Q_k^\pm}A\cdot\dd x=0
+\]
+を得る．一方，命題~\ref{prop:03-gluing-div}(3) より $\int_{\partial\Omega}F\cdot\nu\,\dd S=4\pi\ne 0$ であり，矛盾する．
+
+これは $\R^3$（演習~\ref{ex:03-s8-vector-potential}）のような星形領域を仮定できないこと（\chref{ch:18} の 2 次 de Rham コホモロジーにおける非自明な障害；物理的には磁気単極子が存在しないこと $\dvg B=0$ に対する数学的な対比）を示す反例である．
+\end{counterexample}
 
 \begin{physics}
 本節で導入したベクトル解析の微分作用素と積分定理は，古典物理学の諸法則における局所形（微分形）と大域形（積分形）を結びつける．
