@@ -1242,4 +1242,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch15_banach_and_c_star_algebras.tex`, `ch15/s06.tex`〜`ch15/s99.tex`)**: サンドボックス内に `lualatex` 未配置のため静的構文検査を実行し `STATIC_CHECK_OK`（`s06.tex`: `121 lines, begin/end=21/21, brace_diff=0, $=404 (even), labels=10, refs=23`；`s07.tex`: `66 lines, begin/end=15/15, brace_diff=0, $=306 (even), labels=8, refs=19`；`s08.tex`: `82 lines, begin/end=14/14, brace_diff=0, $=388 (even), labels=9, refs=33`；`s99.tex`: `67 lines, begin/end=14/14, brace_diff=0, $=216 (even), labels=6, refs=25`；全 5,577 ラベルに対する未定義 `\ref` 0 件・`ch15` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 7 件（`def:15-state-rep`, `def:15-convex-extreme`, `def:15-min-tensor`, `ex:15-tensor-examples`, `cex:15-gns-nonfaithful`, `cex:15-km-noncompact`, `fig:15-universal-cstar`）・索引 9 件・`physics` 環境 1 件（`s07`）・`tikz-cd` 可換図式 1 件（`fig:15-universal-cstar`）・`lem:15-schur` の非零仮定 $\Hil\ne\{0\}$ 明示・`fig:15-state-space-bloch` キャプションの $S(\mathfrak A)$ 記法統一・`\st` / `\norm` 統一・`ch15/s99.tex` 目次登録および見出し句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 15 章 `ch15_banach_and_c_star_algebras.tex`（`ch15/s00`〜`s08`, `s99` の全 10 ファイル）の校閲が完了**）
+- **次セッション開始地点**: `ch16/s00.tex`〜`ch16/s05.tex`（第 16 章 前半，計 206 行；全 591 行のため 3 バッチ構成予定）の Agent 2 から開始
