@@ -2,7 +2,7 @@
 
 - Batch: Batch 13 (`ch03/s00.tex`〜`ch03/s01.tex`, 第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相)
 - Open Issues: 0 件
-- Current Step: Agent 6 完了
+- Current Step: Agent 4 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -72,4 +72,12 @@
   4. `cex:03-lebesgue-noncompact`（補題~\ref{lem:03-lebesgue-number} 直後）：$(0,1)$ の開被覆 $U_k=(\frac{1}{k+1},1)$ が Lebesgue 数をもたないことを提示．
   5. `cex:03-distance-closed`（命題~\ref{prop:03-distance} 直後）：$\R^2$ の $F=\{(x,0)\}$ と $K=\{xy=1\}$ により互いに素な閉集合でも非コンパクトなら距離が $0$ になり得ることを提示．
 - FOR_AGENT_4: `cex:03-distance-closed`（$x$ 軸と双曲線 $xy=1$ が漸近して距離 $0$ になる様子）および既存の `rem:03-convex-star-path`（L 字型領域と穴あき平面）は図示すると直観的．
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 4（図の探索・TikZ 作成）
+- STATUS: OK
+- `ch03/s00.tex`: 導入・動機付け節のため新規図追加なし（変更なし）．
+- `ch03/s01.tex`: 既存図なしを確認し，Agent 6 の `FOR_AGENT_4` 申し送りに沿って `preamble.tex` 利用可能範囲の純粋 `tikz` 図（`arrows.meta`・`tcolorbox` 経由 `xcolor` 使用）を 2 点作成・挿入し，本文から `\ref{fig:...}` で参照（`lualatex` 単独コンパイル・画像目視検証済み）．
+  1. `fig:03-distance-closed`（`cex:03-distance-closed` 直後 / `tikz`）：互いに素な非コンパクト閉集合 $F\colon y=0$ と $K\colon xy=1$，および $k=1,2,3$ における距離 $\norm{(k,1/k)-(k,0)}=1/k\to0$ を図示．
+  2. `fig:03-convex-star-path`（`rem:03-convex-star-path` 直後 / `tikz`）：(a) 点 $p=(-\tfrac12,-\tfrac12)$ に関して星形だが凸でない L 字型領域（線分 $ab$ が除去領域を通過），(b) 弧状連結だが星形でない穴あき平面 $\R^2\setminus\{0\}$（$-p$ から $p$ への直線は原点を通り，迂回する道 $\gamma$ を図示）．
 - NEW_ISSUE_PROPOSAL: なし

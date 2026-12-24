@@ -245,8 +245,46 @@ $A\subset\R^n$（$A\ne\emptyset$）について $d(x,A)\defeq\inf_{a\in A}\norm{
 \end{proof}
 
 \begin{counterexample}[互いに素な閉集合でも距離が $0$ になり得る例]\label{cex:03-distance-closed}
-$\R^2$ において $F\defeq\{(x,0)\st x\in\R\}$ と $K\defeq\{(x,y)\in\R^2\st xy=1\}$ はともに閉集合（連続関数の零点集合・等位集合）であり，$K\cap F=\emptyset$ を満たす．しかしどちらも非有界（非コンパクト）であり，各 $k\ge1$ に対し $(k,1/k)\in K$，$(k,0)\in F$ の距離は $\norm{(k,1/k)-(k,0)}=1/k\to0$ となるため，$\inf\{\norm{x-y}\st x\in K,\ y\in F\}=0$ である．
+$\R^2$ において $F\defeq\{(x,0)\st x\in\R\}$ と $K\defeq\{(x,y)\in\R^2\st xy=1\}$ はともに閉集合（連続関数の零点集合・等位集合）であり，$K\cap F=\emptyset$ を満たす．しかしどちらも非有界（非コンパクト）であり，各 $k\ge1$ に対し $(k,1/k)\in K$，$(k,0)\in F$ の距離は $\norm{(k,1/k)-(k,0)}=1/k\to0$ となるため，$\inf\{\norm{x-y}\st x\in K,\ y\in F\}=0$ である（図~\ref{fig:03-distance-closed}）．
 \end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Axes
+  \draw[->, gray!70] (-3.7,0) -- (4.1,0) node[right, black] {$x$};
+  \draw[->, gray!70] (0,-2.7) -- (0,3.2) node[above, black] {$y$};
+  \node[below left, gray!80, font=\small] at (0,0) {$0$};
+
+  % Closed set F: y = 0
+  \draw[very thick, blue!70!black] (-3.6,0) -- (3.9,0);
+  \node[above, blue!70!black, font=\small] at (-2.3,0.12) {$F\colon y=0$};
+
+  % Closed set K: xy = 1
+  \draw[very thick, red!70!black, domain=0.33:3.6, samples=80, smooth]
+    plot (\x, {1/\x});
+  \draw[very thick, red!70!black, domain=-3.6:-0.39, samples=80, smooth]
+    plot (\x, {1/\x});
+  \node[right, red!70!black, font=\small] at (0.50,2.35) {$K\colon xy=1$};
+
+  % Sample vertical distance segments for k = 1, 2, 3
+  \foreach \k/\ylbl in {1/{1}, 2/{\tfrac{1}{2}}, 3/{\tfrac{1}{3}}} {
+    \draw[dashed, thick, teal!70!black] (\k,0) -- (\k,{1/\k});
+    \fill[blue!70!black] (\k,0) circle (1.6pt);
+    \fill[red!70!black] (\k,{1/\k}) circle (1.6pt);
+    \node[below, font=\small] at (\k,-0.08) {$\k$};
+    \node[above right, font=\scriptsize, inner sep=1.5pt] at (\k,{1/\k}) {$(\k,\ylbl)$};
+  }
+
+  % Asymptotic distance annotation
+  \node[teal!70!black, font=\small, anchor=north west] at (0.95,-1.05)
+    {$\norm{(k,1/k)-(k,0)} = \dfrac{1}{k}\to 0\ \ (k\to\infty)$};
+  \draw[->, thin, teal!70!black, shorten >=3pt] (1.95,-1.00) to[bend left=10] (2.02,-0.52);
+  \draw[thin, teal!70!black, opacity=0.45, dashed] (2.0,-0.50) -- (2.0,0);
+\end{tikzpicture}
+\caption{互いに素な閉集合 $F=\{(x,0)\st x\in\R\}$ と $K=\{(x,y)\in\R^2\st xy=1\}$．ともに非コンパクトであるため距離は $0$ になる（反例~\ref{cex:03-distance-closed}）．}
+\label{fig:03-distance-closed}
+\end{figure}
 
 \subsection{連結性}
 
@@ -273,8 +311,92 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 \end{proof}
 
 \begin{remark}[凸・星形・弧状連結の包含関係]\label{rem:03-convex-star-path}
-定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため）．
+定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため；図~\ref{fig:03-convex-star-path}）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.55, >=Stealth]
+  % ===== Left panel: L-shaped domain =====
+  \begin{scope}[shift={(-2.1,0)}]
+    % Open L-shaped region (-1,1)^2 \setminus ([0,1) x [0,1))
+    \fill[blue!8] (-1,-1) -- (1,-1) -- (1,0) -- (0,0) -- (0,1) -- (-1,1) -- cycle;
+    \draw[dashed, thick, blue!60!black]
+      (-1,-1) -- (1,-1) -- (1,0) -- (0,0) -- (0,1) -- (-1,1) -- cycle;
+
+    % Axes
+    \draw[->, gray!70] (-1.25,0) -- (1.28,0) node[right, black, font=\small] {$x$};
+    \draw[->, gray!70] (0,-1.25) -- (0,1.28) node[above, black, font=\small] {$y$};
+
+    % Ticks
+    \node[below left, font=\scriptsize, gray!80] at (-1,-1) {$-1$};
+    \node[below, font=\scriptsize, gray!80] at (1,-1) {$1$};
+    \node[left, font=\scriptsize, gray!80] at (-1,1) {$1$};
+
+    % Key points
+    \coordinate (P) at (-0.5,-0.5);
+    \coordinate (A) at (-0.5,0.75);
+    \coordinate (B) at (0.75,-0.5);
+
+    % Star-shaped segments from p
+    \draw[thick, teal!70!black] (P) -- (A);
+    \draw[thick, teal!70!black] (P) -- (B);
+
+    % Segment showing non-convexity (passes through removed quadrant)
+    \draw[dashed, thick, red!70!black] (A) -- (B);
+    \fill[red!70!black] (0.125,0.125) circle (0.9pt);
+    \node[above right, red!70!black, font=\scriptsize, inner sep=1pt] at (0.125,0.125) {領域外};
+
+    % Dots & labels
+    \fill[teal!70!black] (P) circle (1.2pt);
+    \node[below left, font=\scriptsize, teal!70!black, inner sep=2pt] at (P) {$p$};
+    \fill[black] (A) circle (1.0pt);
+    \node[left, font=\scriptsize, inner sep=2pt] at (A) {$a$};
+    \fill[black] (B) circle (1.0pt);
+    \node[below, font=\scriptsize, inner sep=2pt] at (B) {$b$};
+
+    \node[below, font=\small] at (0,-1.38) {(a) 星形だが凸でない L 字型領域};
+  \end{scope}
+
+  % ===== Right panel: Punctured plane R^2 \ {0} =====
+  \begin{scope}[shift={(2.1,0)}]
+    % Background representing R^2
+    \fill[blue!8, rounded corners=6pt] (-1.12,-1.12) rectangle (1.12,1.12);
+
+    % Axes
+    \draw[->, gray!70] (-1.28,0) -- (1.28,0) node[right, black, font=\small] {$x$};
+    \draw[->, gray!70] (0,-1.28) -- (0,1.28) node[above, black, font=\small] {$y$};
+
+    % Points p and -p
+    \coordinate (Q) at (0.65,0.38);
+    \coordinate (MQ) at (-0.65,-0.38);
+
+    % Straight segment through the origin (blocked)
+    \draw[dashed, thick, red!70!black] (MQ) -- (Q);
+
+    % Curved path avoiding the origin
+    \draw[thick, teal!70!black, ->]
+      (MQ) .. controls (-0.82,0.55) and (-0.15,0.92) .. (0.05,0.82)
+      .. controls (0.28,0.72) and (0.52,0.58) .. (Q);
+    \node[above, teal!70!black, font=\scriptsize] at (-0.28,0.78) {道 $\gamma$};
+
+    % Hole at origin (drawn on top so line breaks cleanly)
+    \fill[white] (0,0) circle (2.2pt);
+    \draw[thick, red!70!black] (0,0) circle (2.2pt);
+    \node[below right, font=\scriptsize, red!70!black, inner sep=1.5pt] at (0.03,-0.03) {$0$（除外）};
+
+    % Dots & labels
+    \fill[black] (Q) circle (1.1pt);
+    \node[right, font=\scriptsize, inner sep=2pt] at (Q) {$p$};
+    \fill[black] (MQ) circle (1.1pt);
+    \node[below left, font=\scriptsize, inner sep=1.5pt] at (MQ) {$-p$};
+
+    \node[below, font=\small] at (0,-1.38) {(b) 弧状連結だが星形でない穴あき平面};
+  \end{scope}
+\end{tikzpicture}
+\caption{凸・星形・弧状連結の包含関係に対する反例（注意~\ref{rem:03-convex-star-path}）．(a) $p=(-\tfrac12,-\tfrac12)$ から領域内の各点への線分は領域に収まるが，2 点 $a,b$ を結ぶ線分は除去された第 1 象限を通る．(b) どの点 $p\ne0$ についても $-p$ と $p$ を結ぶ線分は原点を通る一方，原点を迂回する道 $\gamma$ は存在する．}
+\label{fig:03-convex-star-path}
+\end{figure}
 
 \begin{physics}
 力学における保存力場や電磁気学の静電場（および電流の外での磁場）のスカラーポテンシャルの存在は，場が定義される領域の形状に敏感である．\S\ref{sec:03-5} で示すように，星形領域上では局所的な積分可能条件 $\partial_j F_i=\partial_i F_j$（3 次元では無回転条件 $\rot F=0$）から大域的なポテンシャルの存在が従う．一方，$\R^2\setminus\{0\}$ のように「穴」をもつ領域（たとえば無限長直線電流のまわりの空間から導線を除いた領域 $\R^3\setminus\{\text{$z$ 軸}\}$ の断面）では，局所的に無回転（$\rot F=0$）でも一周線積分が $0$ にならない場が存在し，大域的なスカラーポテンシャルの存在に対する位相的障害が生じる（一般の多様体上では de Rham コホモロジーによって定式化され，ベクトルポテンシャルの存在障害は高次のコホモロジーに対応する；\chref{ch:18}，\chref{ch:20}）．
