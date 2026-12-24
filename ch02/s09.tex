@@ -220,6 +220,31 @@ X_m-Y_m=R(B/m)+\frac{AB}{m^2}+\frac AmR(B/m)+R(A/m)e^{B/m}-R\bigl((A+B)/m\bigr)
 $Y_m^m=e^{A+B}$（定理 (2)）．
 \end{proof}
 
+非可換な $A,B$ に対する Lie--Trotter 近似の幾何的イメージを図~\ref{fig:02-trotter} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (Target) at (6.0,3.0);
+  % Smooth target trajectory exp(t(A+B))
+  \draw[very thick, blue!75!black, ->] (O) .. controls (2.2,1.6) and (4.0,2.4) .. (Target)
+    node[above right, font=\small] {$e^{A+B}$};
+  % Coarse m=1 path: e^B then e^A (misses Target)
+  \draw[dashed, thick, gray!80!black, ->] (O) -- (3.8,0.4) node[midway, below, font=\scriptsize] {$e^B$};
+  \draw[dashed, thick, gray!80!black, ->] (3.8,0.4) -- (5.2,3.4) node[midway, right, font=\scriptsize] {$e^A$};
+  \fill[gray!80!black] (5.2,3.4) circle (1.6pt) node[above, font=\scriptsize] {$e^A e^B$（$m=1$）};
+  % Fine m=4 zig-zag path closely tracking Target
+  \draw[thick, red!75!black] (0,0) -- (1.1,0.15) -- (1.45,0.88) -- (2.55,1.05) -- (2.92,1.72) -- (4.02,1.90) -- (4.42,2.48) -- (5.52,2.62) -- (5.85,3.12);
+  \fill[red!75!black] (5.85,3.12) circle (1.6pt);
+  \node[red!75!black, font=\scriptsize, align=left] at (2.25,2.45) {$(e^{A/m}e^{B/m})^m$\\（細分すると誤差 $O(1/m)$）};
+  \fill (O) circle (1.8pt) node[below left, font=\small] {$I$};
+  \fill[blue!75!black] (Target) circle (1.8pt);
+\end{tikzpicture}
+\caption{Lie--Trotter の積公式（定理~\ref{thm:02-trotter}）の概念図．非可換な場合 $m=1$ の $e^Ae^B$ は $e^{A+B}$ からずれるが，$e^{A/m}$ と $e^{B/m}$ を交互に $m$ 回細分して適用すると誤差は $O(1/m)$ で $0$ に収束する．}
+\label{fig:02-trotter}
+\end{figure}
+
 \begin{proposition}[行列の対数]\label{prop:02-log}
 \index{ぎょうれつのたいすう@行列の対数}%
 $\norm{A-I}<1$ ならば $\log A\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k(A-I)^k$ は収束し $e^{\log A}=A$．
