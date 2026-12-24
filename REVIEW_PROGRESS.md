@@ -1224,4 +1224,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch15/s00.tex`〜`ch15/s05.tex`)**: サンドボックス内に `lualatex` 未配置のため静的構文検査を実行し `STATIC_CHECK_OK`（`s00.tex`: `14 lines, begin/end=0/0, brace_diff=0, $=2 (even), labels=0, refs=23`；`s01.tex`: `72 lines, begin/end=16/16, brace_diff=0, $=282 (even), labels=9, refs=18`；`s02.tex`: `49 lines, begin/end=11/11, brace_diff=0, $=216 (even), labels=7, refs=13`；`s03.tex`: `71 lines, begin/end=16/16, brace_diff=0, $=364 (even), labels=7, refs=13`；`s04.tex`: `49 lines, begin/end=10/10, brace_diff=0, $=92 (even), labels=5, refs=17`；`s05.tex`: `94 lines, begin/end=25/25, brace_diff=0, $=382 (even), labels=10, refs=18`；全 5,570 ラベルに対する未定義 `\ref` 0 件・`ch15` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 14 件（定義・注意 8 件，反例 4 件，図 2 件：`def:15-banach-algebra`, `def:15-gelfand-spectrum`, `def:15-ideal-norm-decreasing`, `rem:15-gelfand-not-iso`, `def:15-cstar-algebra`, `rem:15-nonunital-gelfand`, `def:15-positive`, `rem:15-unitization`, `cex:15-nilpotent-spectral-radius`, `cex:15-gelfand-noninj`, `cex:15-sw-conjugate`, `cex:15-positive-noncomm`, `fig:15-gelfand-duality`, `fig:15-functional-calculus`）・索引 12 件・`physics` 環境 3 件（`s03`, `s04`, `s05`）・`tikz-cd` 可換図式 2 件（`fig:15-gelfand-duality`, `fig:15-functional-calculus`）および証明行間補完・レイアウト整形・日本語推敲を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch15/s06.tex`〜`ch15/s99.tex`（第 15 章 残部：\S 15.6 状態と GNS 構成・\S 15.7 Gelfand--Naimark の定理・\S 15.8 テンソル積と生成元・関係式による C* 環・章末演習・文献，計 284 行；完了で `ch15_banach_and_c_star_algebras.tex` 全章完結）の Agent 2 から開始
