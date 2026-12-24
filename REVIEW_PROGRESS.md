@@ -1069,3 +1069,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 11 章（`ch11_ode_flows.tex` 全 9 ファイル：`s00`〜`s07`, `s99`）の校閲が完了**）
 - **次セッション開始地点**: `ch12/s00.tex`〜`ch12/s05.tex`（第 12 章 非有界作用素とスペクトル理論：導入と \S 12.1〜\S 12.5，計 232 行）の Agent 2 から開始
+
+### Batch 54: `ch12/s00.tex`〜`ch12/s05.tex`（第 12 章 導入と動機付け・\S 12.1 閉作用素・可閉作用素・随伴作用素・\S 12.2 対称作用素と自己共役作用素・\S 12.3 不足指数と von Neumann の自己共役拡張理論・\S 12.4 二次形式と Friedrichs 拡張・\S 12.5 レゾルベントとスペクトル）
+- **Open Issues (ch12)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:12-momentum-ext` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch12/s00.tex`〜`ch12/s05.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s00.tex`: `6 lines, begin/end=0/0, brace_diff=0, $=18 (even), labels=0, refs=9`；`s01.tex`: `46 lines, begin/end=8/8, brace_diff=0, $=146 (even), labels=4, refs=3`；`s02.tex`: `44 lines, begin/end=9/9, brace_diff=0, $=148 (even), labels=5, refs=5`；`s03.tex`: `91 lines, begin/end=14/14, brace_diff=0, $=348 (even), labels=5, refs=14`；`s04.tex`: `39 lines, begin/end=7/7, brace_diff=0, $=228 (even), labels=5, refs=6`；`s05.tex`: `44 lines, begin/end=8/8, brace_diff=0, $=184 (even), labels=5, refs=7`；全 5,526 ラベルに対する未定義 `\ref` 0 件・`ch12` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 6 件（`def:12-symmetric`, `def:12-deficiency`, `def:12-lower-bounded`, `def:12-form-closure`, `def:12-resolvent`, `def:12-discrete-ess`）・索引 3 件（`von Neumann の拡張定理`, `Friedrichs 拡張`, `第 1 レゾルベント方程式`）・`prop:12-adjoint` / `thm:12-basic-criterion` / `thm:12-von-neumann` / `ex:12-momentum-interval` / `thm:12-friedrichs` / `prop:12-resolvent` の証明行間補完と箇条書き構造化・`ex:12-s1-nonclosable` / `ex:12-s2-unitary-equiv` / `ex:12-s4-dirichlet` / `ex:12-s5-mult-spec` の解答補完・`\st` 記法および `\emph{...}：` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch12/s06.tex`〜`ch12/s10.tex`（\S 12.6〜\S 12.10，計 291 行）の Agent 2 から開始
