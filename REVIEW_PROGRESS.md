@@ -1195,3 +1195,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch14/s05.tex`・`ch14/s06.tex`・`ch14/s99.tex`（第 14 章 残部，計 148 行；完了で `ch14_pde_functional_analytic.tex` 全章完結）の Agent 2 から開始
+
+### Batch 61: `ch14/s05.tex`・`ch14/s06.tex`・`ch14/s99.tex`（\S 14.8 対称双曲型系と Friedrichs の定理・\S 14.9 準線形双曲型方程式の局所存在定理・物理的解釈・注意と反例・章末演習・文献）【ch14 完了】
+- **Open Issues (ch14)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：追加図不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch14_pde_functional_analytic.tex`, `ch14/s05.tex`・`ch14/s06.tex`・`ch14/s99.tex`)**: `ch14_pde_functional_analytic.tex` 全章 2 パス `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s05.tex`: `86 lines, begin/end=14/14, brace_diff=0, $=378 (even), labels=8, refs=30`；`s06.tex`: `44 lines, begin/end=5/5, brace_diff=0, $=112 (even), labels=4, refs=6`；`s99.tex`: `67 lines, begin/end=12/12, brace_diff=0, $=160 (even), labels=5, refs=24`；全 5,556 ラベルに対する未定義 `\ref` 0 件・`ch14` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 3 件（`rem:14-friedrichs-hyp`, `rem:14-quasilinear-s`, `ex:14-heat-l1-mass`）・索引 2 件（`対称双曲型系`, `Friedrichs の補題`）・`ch14/s99.tex` の `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加および `physics` 見出し句読点 `\textbf{...}：` 統一・`ex:14-sym-hyp-examples` の `enumerate` 整形と Dirac 方程式 $L^2$ 保存の追記・`lem:14-friedrichs` / `thm:14-weak-strong` / `thm:14-friedrichs-hyperbolic` / `prop:14-sobolev-algebra` および章末演習（`ex:14-s5-maxwell-div`, `ex:14-weyl`, `ex:14-hadamard`, `ex:14-heat-l1-mass`）の証明・解答行間補完・`\st` および `\,\dd` 記法統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 14 章 `ch14_pde_functional_analytic.tex`（`ch14/s00`, `ch13/s07`, `ch14/s01`〜`s06`, `s99` の全 11 ファイル）の校閲が完了**）
+- **次セッション開始地点**: `ch15/s00.tex`〜`ch15/s05.tex`（第 15 章「Banach 環と C* 環」導入と \S 15.1〜\S 15.5，計 248 行；続く Batch 63 の `ch15/s06.tex`〜`ch15/s99.tex` 計 284 行で第 15 章完結予定）の Agent 2 から開始

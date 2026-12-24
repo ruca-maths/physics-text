@@ -4,39 +4,76 @@ $u\colon\R\times\R^n\to\C^N$ についての一階の系
 \begin{equation}\label{eq:14-sym-hyp}
 \partial_tu=Lu,\qquad Lu\defeq\sum_{j=1}^nA_j(x)\partial_ju+B(x)u
 \end{equation}
-を考える．$A_j$ は $C^1$ で，$A_j$ と $\partial_kA_j$ は有界な\emph{Hermite 行列}値関数，$B$ は有界可測な行列値関数とする．このとき \eqref{eq:14-sym-hyp} を\textbf{対称双曲型系}という．$u\in L^2$ について $A_j\partial_ju\defeq\partial_j(A_ju)-(\partial_jA_j)u$ と定めれば $Lu$ は超関数として意味をもつ．$L_{\max}$ を $\Dom(L_{\max})=\{u\in L^2\mid Lu\in L^2\}$ 上の $L$，$L_{\min}$ を $C_c^\infty$ 上の $L$ の閉包とする．
+を考える．$A_j$ は $C^1$ で，$A_j$ と $\partial_kA_j$ は有界な\emph{Hermite 行列}値関数，$B$ は有界可測な行列値関数とする．このとき \eqref{eq:14-sym-hyp} を\textbf{対称双曲型系}\index{たいしょうそうきょくがたけい@対称双曲型系}という．$u\in L^2(\R^n;\C^N)$ について $A_j\partial_ju\defeq\partial_j(A_ju)-(\partial_jA_j)u$ と定めれば $Lu$ は超関数として意味をもつ．$L_{\max}$ を $\Dom(L_{\max})=\{u\in L^2\st Lu\in L^2\}$ 上の $L$，$L_{\min}$ を $C_c^\infty(\R^n;\C^N)$ 上の $L$ の閉包とする．
 
 \begin{example}\label{ex:14-sym-hyp-examples}
-(1)（波動方程式）$v=(\partial_tu,\partial_1u,\dots,\partial_nu)$ は $\partial_tv_0=\sum_j\partial_jv_j$, $\partial_tv_j=\partial_jv_0$ を満たし，$A_j=E_{0j}+E_{j0}$ は実対称．
-(2)（真空の Maxwell 方程式，Heaviside--Lorentz 単位系で $c=1$，後の \chref{ch:40b} \S\ref{sec:40-6} 参照）$\partial_t\mathbf E=\nabla\times\mathbf B$, $\partial_t\mathbf B=-\nabla\times\mathbf E$．$(\nabla\times\mathbf B)_i=\sum_{j,k}\varepsilon_{ijk}\partial_jB_k$ なので $(R_j)_{ik}=\varepsilon_{ijk}$ とおくと $R_j$ は実反対称で，$A_j=\begin{pmatrix}0&R_j\\-R_j&0\end{pmatrix}$ は実対称．
-(3)（Dirac 方程式，後の \chref{ch:24}・\chref{ch:67} \S\ref{sec:67-8}・\chref{ch:76} 参照；$m\in\R$，$\alpha_j,\beta$ は定数 Hermite 行列）$\ii\partial_t\psi=-\ii\sum_j\alpha_j\partial_j\psi+m\beta\psi$ で，$\alpha_j$ は Hermite 行列なので $A_j=-\alpha_j$．
+\begin{enumerate}
+\item（波動方程式）$v=(v_0,v_1,\dots,v_n)=(\partial_tu,\partial_1u,\dots,\partial_nu)$ は $\partial_tv_0=\sum_{j=1}^n\partial_jv_j$，$\partial_tv_j=\partial_jv_0$ を満たし，$A_j=E_{0j}+E_{j0}$ は実対称（$B=0$）である．
+\item（真空の Maxwell 方程式，Heaviside--Lorentz 単位系で $c=1$，後の \chref{ch:40b} \S\ref{sec:40-6} 参照）$\partial_t\mathbf E=\nabla\times\mathbf B$，$\partial_t\mathbf B=-\nabla\times\mathbf E$．$(\nabla\times\mathbf B)_i=\sum_{j,k}\varepsilon_{ijk}\partial_jB_k$ なので $(R_j)_{ik}=\varepsilon_{ijk}$ とおくと $R_j$ は実反対称であり，$A_j=\begin{pmatrix}0&R_j\\-R_j&0\end{pmatrix}$ は実対称（$B=0$）である．
+\item（Dirac 方程式，後の \chref{ch:24}・\chref{ch:67} \S\ref{sec:67-8}・\chref{ch:76} 参照；$m\in\R$，$\alpha_j,\beta$ は定数 Hermite 行列）$\ii\partial_t\psi=-\ii\sum_{j=1}^n\alpha_j\partial_j\psi+m\beta\psi$ を $\ii$ で割ると $\partial_t\psi=-\sum_{j=1}^n\alpha_j\partial_j\psi-\ii m\beta\psi$ となり，$\alpha_j$ は Hermite 行列なので $A_j=-\alpha_j$，$B=-\ii m\beta$（反 Hermite 行列）である．
+\end{enumerate}
 \end{example}
 
-\begin{lemma}[Friedrichs の補題]\label{lem:14-friedrichs}$A$ を $C^1$ で $A,\partial_kA$ が有界な行列値関数，$\rho_\varepsilon$ を軟化子（\chref{ch:13} 補題~\ref{lem:13-bump}）とし，$u\in L^2(\R^n;\C^N)$ について $C_\varepsilon u=\rho_\varepsilon*(A\partial_ju)-A\partial_j(\rho_\varepsilon*u)$ とおく．このとき $\norm{C_\varepsilon u}\le C\norm u$（$C$ は $\varepsilon$ によらない）で，$C_\varepsilon u\to0$（$L^2$, $\varepsilon\to0$）．
+\begin{lemma}[Friedrichs の補題]\label{lem:14-friedrichs}\index{Friedrichs のほだい@Friedrichs の補題}%
+$A$ を $C^1$ で $A,\partial_kA$ が有界な行列値関数，$\rho_\varepsilon$ を軟化子（\chref{ch:13} 補題~\ref{lem:13-bump}）とし，$u\in L^2(\R^n;\C^N)$ について $C_\varepsilon u=\rho_\varepsilon*(A\partial_ju)-A\partial_j(\rho_\varepsilon*u)$ とおく．このとき $\varepsilon$ によらない定数 $C>0$ が存在して $\norm{C_\varepsilon u}\le C\norm u$ であり，$\varepsilon\to0$ のとき $C_\varepsilon u\to0$（$L^2$）となる．
 \end{lemma}
 \begin{proof}
 超関数の定義と部分積分から
-$C_\varepsilon u(x)=\int(\partial_j\rho_\varepsilon)(x-y)\bigl(A(y)-A(x)\bigr)u(y)\,\dd y-\int\rho_\varepsilon(x-y)(\partial_jA)(y)u(y)\,\dd y$．
-$\rho_\varepsilon(x-y)\ne0$ ならば $|A(y)-A(x)|\le\norm{\nabla A}_\infty|x-y|$ で，$\int|\partial_j\rho_\varepsilon(z)||z|\dd z=\int|\partial_j\rho(z)||z|\dd z\eqdef c_\rho$ は $\varepsilon$ によらない．Young の不等式（\chref{ch:13} 補題~\ref{lem:13-bump} の証明）から $\norm{C_\varepsilon u}\le(c_\rho+1)\norm{\nabla A}_\infty\norm u$．$u\in C_c^\infty$ ならば $\rho_\varepsilon*(A\partial_ju)\to A\partial_ju$, $\rho_\varepsilon*\partial_ju\to\partial_ju$（$L^2$）なので $C_\varepsilon u\to0$．一様有界性と稠密性から全体へ．
+\begin{align*}
+C_\varepsilon u(x)&=\int_{\R^n}(\partial_j\rho_\varepsilon)(x-y)\bigl(A(y)-A(x)\bigr)u(y)\,\dd y\\
+&\quad-\int_{\R^n}\rho_\varepsilon(x-y)(\partial_jA)(y)u(y)\,\dd y
+\end{align*}
+を得る．$\rho_\varepsilon(x-y)\ne0$ ならば平均値の定理より $\norm{A(y)-A(x)}\le\norm{\nabla A}_\infty|x-y|$ である．また $\partial_j\rho_\varepsilon(z)=\varepsilon^{-n-1}(\partial_j\rho)(z/\varepsilon)$ より $w=z/\varepsilon$ と変数変換すれば
+\[
+\int_{\R^n}|\partial_j\rho_\varepsilon(z)||z|\,\dd z=\int_{\R^n}|\partial_j\rho(w)||w|\,\dd w\eqdef c_\rho
+\]
+は $\varepsilon$ によらない．したがって $K_\varepsilon(z)\defeq|\partial_j\rho_\varepsilon(z)||z|$ に Young の不等式（\chref{ch:13} 補題~\ref{lem:13-bump} の証明）を適用すれば $\norm{C_\varepsilon u}\le(c_\rho+1)\norm{\nabla A}_\infty\norm u$ となる．
+
+$u\in C_c^\infty$ ならば $\rho_\varepsilon*(A\partial_ju)\to A\partial_ju$，$\partial_j(\rho_\varepsilon*u)=\rho_\varepsilon*\partial_ju\to\partial_ju$（$L^2$）であり，$A$ の有界性から $A\partial_j(\rho_\varepsilon*u)\to A\partial_ju$（$L^2$）となるので $C_\varepsilon u\to0$ である．一様有界性と $C_c^\infty$ の $L^2$ における稠密性から，任意の $u\in L^2$ に対して $C_\varepsilon u\to0$ が従う．
 \end{proof}
 
-\begin{theorem}[弱解は強解]\label{thm:14-weak-strong}$L_{\max}=L_{\min}$．また $u\in\Dom(L_{\max})$ について $\Re\ip u{Lu}\le\omega\norm u^2$，$\omega=\frac12\bigl\|\sum_j\partial_jA_j\bigr\|_\infty+\frac12\norm{B+B^*}_\infty$．
+\begin{theorem}[弱解は強解]\label{thm:14-weak-strong}
+$L_{\max}=L_{\min}$ が成り立つ．また $u\in\Dom(L_{\max})$ について
+\[
+\Re\ip u{Lu}\le\omega\norm u^2,\qquad \omega\defeq\frac12\biggl\|\sum_{j=1}^n\partial_jA_j\biggr\|_\infty+\frac12\norm{B+B^*}_\infty
+\]
+である．
 \end{theorem}
 \begin{proof}
-$u\in\Dom(L_{\max})$ について $u_\varepsilon=\rho_\varepsilon*u\in H^1$ は $u_\varepsilon\to u$, $Lu_\varepsilon=\rho_\varepsilon*(Lu)-\sum_jC^{(j)}_\varepsilon u+\bigl(B\rho_\varepsilon*u-\rho_\varepsilon*(Bu)\bigr)\to Lu$（補題~\ref{lem:14-friedrichs}）．$H^1$ の元は $C_c^\infty$ で $H^1$ 近似され，$L\colon H^1\to L^2$ は有界なので $u\in\Dom(L_{\min})$．
-評価：$u\in C_c^\infty$ について，$A_j$ が Hermite なので $u^*A_j\partial_ju+(\partial_ju)^*A_ju=\partial_j(u^*A_ju)-u^*(\partial_jA_j)u$，積分して $2\Re\ip u{A_j\partial_ju}=-\ip u{(\partial_jA_j)u}$．さらに $2\Re\ip u{Bu}=\ip u{(B+B^*)u}$ なので $\Re\ip u{Lu}\le\omega\norm u^2$．$L_{\min}$ の定義（閉包）から $\Dom(L_{\min})$ 全体に延びる．
+まず $L_{\max}$ は閉作用素である（$u_m\to u$，$Lu_m\to f$（$L^2$）ならば超関数の意味で $Lu_m\to Lu$ ゆえ $Lu=f\in L^2$）．したがって $L|_{C_c^\infty}$ は可閉で $L_{\min}\subset L_{\max}$ である．
+
+逆に $u\in\Dom(L_{\max})$ について $u_\varepsilon=\rho_\varepsilon*u\in H^1(\R^n;\C^N)$ をとると，$u_\varepsilon\to u$（$L^2$）かつ
+\[
+Lu_\varepsilon=\rho_\varepsilon*(Lu)-\sum_{j=1}^nC^{(j)}_\varepsilon u+\bigl(B(\rho_\varepsilon*u)-\rho_\varepsilon*(Bu)\bigr)\to Lu\quad(L^2)
+\]
+である（補題~\ref{lem:14-friedrichs} と $B$ の有界性による）．$H^1$ の元は $C_c^\infty$ で $H^1$ 近似でき，$L\colon H^1\to L^2$ は有界なので $u_\varepsilon\in\Dom(L_{\min})$ である．$L_{\min}$ の閉性より $u\in\Dom(L_{\min})$ となり，$L_{\max}=L_{\min}$ を得る．
+
+評価を示す．$u\in C_c^\infty$ について $A_j$ は Hermite 行列なので
+\[
+u^*A_j\partial_ju+(\partial_ju)^*A_ju=\partial_j(u^*A_ju)-u^*(\partial_jA_j)u
+\]
+であり，これを $\R^n$ 上で積分して $2\Re\ip u{A_j\partial_ju}=-\ip u{(\partial_jA_j)u}$ を得る．さらに $2\Re\ip u{Bu}=\ip u{(B+B^*)u}$ なので $\Re\ip u{Lu}\le\omega\norm u^2$ である．この不等式は $L_{\min}$ の定義（閉包）により $\Dom(L_{\min})=\Dom(L_{\max})$ 全体へ延びる．
 \end{proof}
 
-\begin{theorem}[Friedrichs：対称双曲型系の $L^2$ 適切性]\label{thm:14-friedrichs-hyperbolic}$L=L_{\max}$ は $L^2(\R^n;\C^N)$ 上の $C_0$ 群 $\{T(t)\}_{t\in\R}$（\S\ref{sec:14-3}）を生成し，$\norm{T(t)}\le e^{\omega|t|}$．$u_0\in\Dom(L)$ について $u(t)=T(t)u_0$ は \eqref{eq:14-sym-hyp} の $C^1(\R,L^2)\cap C(\R,\Dom(L))$ に属するただ一つの解である．$B^*=-B$ かつ $\sum_j\partial_jA_j=0$ ならば $T(t)$ はユニタリで，$\norm{u(t)}$ は保存される．
+\begin{theorem}[Friedrichs：対称双曲型系の $L^2$ 適切性]\label{thm:14-friedrichs-hyperbolic}
+$L=L_{\max}$ は $L^2(\R^n;\C^N)$ 上の $C_0$ 群 $\{T(t)\}_{t\in\R}$（\S\ref{sec:14-3}）を生成し，$\norm{T(t)}\le e^{\omega|t|}$ を満たす．$u_0\in\Dom(L)$ について $u(t)=T(t)u_0$ は \eqref{eq:14-sym-hyp} の $C^1(\R,L^2)\cap C(\R,\Dom(L))$ に属するただ一つの解である．さらに $B^*=-B$ かつ $\sum_{j=1}^n\partial_jA_j=0$ ならば $T(t)$ はユニタリで，$\norm{u(t)}$ は保存される．
 \end{theorem}
 \begin{proof}
-形式随伴 $L^\dagger v=-\sum_j\partial_j(A_jv)+B^*v=\sum_j(-A_j)\partial_jv+\bigl(B^*-\sum_j\partial_jA_j\bigr)v$（$u,v\in C_c^\infty$ に対し $\ip{Lu}v=\ip u{L^\dagger v}$ を満たす作用素）も同じ型の系である（その $\omega(L^\dagger)$ は一般に $\omega$ と異なる）．超関数の微分の定義から $(L_{\min})^*=(L^\dagger)_{\max}$ であり，定理~\ref{thm:14-weak-strong} を $L^\dagger$ に適用すると $(L^\dagger)_{\max}=(L^\dagger)_{\min}$．$v\in C_c^\infty$ については $\ip v{L^\dagger v}=\ip{Lv}v=\overline{\ip v{Lv}}$ なので $\Re\ip v{L^\dagger v}=\Re\ip v{Lv}\le\omega\norm v^2$ であり，閉包をとって $\Dom((L^\dagger)_{\max})$ 全体で $\Re\ip v{L^\dagger v}\le\omega\norm v^2$．
-$\lambda>0$ について $\operatorname{Ran}(\lambda+\omega-L)$ は閉（$L-\omega$ は散逸的で閉，系~\ref{cor:14-lumer-phillips} の証明の評価）であり，その直交補空間 $\ker(\lambda+\omega-L^*)=\ker(\lambda+\omega-(L^\dagger)_{\max})$ の元 $v$ は $(\lambda+\omega)\norm v^2=\Re\ip v{L^\dagger v}\le\omega\norm v^2$ を満たすので $0$．よって $\operatorname{Ran}(\lambda+\omega-L)=L^2$ で，系~\ref{cor:14-lumer-phillips} により $L$ は $\norm{T(t)}\le e^{\omega t}$ の半群を生成する．$-L$（$A_j$ を $-A_j$, $B$ を $-B$ に替えた系）にも同じ議論を適用すると逆向きの半群 $S(t)$ を得て，$T(t)S(t)=I$（$\frac{\dd}{\dd t}T(t)S(t)x=0$, $x\in\Dom(L)$）から群をなす．一意性は補題~\ref{lem:14-generator}(4)．ユニタリ性は $\omega=0$ のとき $\norm{T(\pm t)}\le1$ から．
+形式随伴
+\[
+L^\dagger v\defeq-\sum_{j=1}^n\partial_j(A_jv)+B^*v=\sum_{j=1}^n(-A_j)\partial_jv+\biggl(B^*-\sum_{j=1}^n\partial_jA_j\biggr)v
+\]
+（$u,v\in C_c^\infty$ に対し $\ip{Lu}v=\ip u{L^\dagger v}$ を満たす作用素）も同じ型の系である（その $\omega(L^\dagger)$ は一般に $\omega$ と異なる）．超関数の微分の定義から $(L_{\min})^*=(L^\dagger)_{\max}$ であり，定理~\ref{thm:14-weak-strong} を $L^\dagger$ に適用すると $(L^\dagger)_{\max}=(L^\dagger)_{\min}$ となる．$v\in C_c^\infty$ については $\ip v{L^\dagger v}=\ip{Lv}v=\overline{\ip v{Lv}}$ なので $\Re\ip v{L^\dagger v}=\Re\ip v{Lv}\le\omega\norm v^2$ であり，閉包をとって $\Dom((L^\dagger)_{\max})$ 全体で $\Re\ip v{L^\dagger v}\le\omega\norm v^2$ が成り立つ．
+
+$\lambda>0$ について $L-\omega$ は散逸的で閉作用素なので（系~\ref{cor:14-lumer-phillips} の証明の評価により）$\operatorname{Ran}(\lambda+\omega-L)$ は閉である．その直交補空間 $\ker(\lambda+\omega-L^*)=\ker(\lambda+\omega-(L^\dagger)_{\max})$ の元 $v$ は $(\lambda+\omega)\norm v^2=\Re\ip v{L^\dagger v}\le\omega\norm v^2$ を満たすので $v=0$ である．よって $\operatorname{Ran}(\lambda+\omega-L)=L^2$ となり，系~\ref{cor:14-lumer-phillips} を $L-\omega$ に適用すれば $L$ は $\norm{T(t)}\le e^{\omega t}$（$t\ge0$）の $C_0$ 半群を生成する．
+
+$-L$（$A_j$ を $-A_j$，$B$ を $-B$ に替えた系；その定数も $\omega(-L)=\omega$ である）にも同じ議論を適用すると逆向きの半群 $S(t)$（$t\ge0$，$\norm{S(t)}\le e^{\omega t}$）を得る．$x\in\Dom(L)$ に対し $\frac{\dd}{\dd t}\bigl(T(t)S(t)x\bigr)=0$ および $\frac{\dd}{\dd t}\bigl(S(t)T(t)x\bigr)=0$ であるから，稠密性より $T(t)S(t)=S(t)T(t)=I$ となり，$T(-t)\defeq S(t)$ とおけば $\{T(t)\}_{t\in\R}$ は $C_0$ 群をなす．一意性は補題~\ref{lem:14-generator}(4) から従う．$B^*=-B$ かつ $\sum_{j=1}^n\partial_jA_j=0$ のときは $\omega=0$ ゆえ $\norm{T(\pm t)}\le1$ であり，$T(t)$ は全射等長作用素すなわちユニタリである．
 \end{proof}
 
-\begin{remark}
-係数が滑らかならば $H^s$（$s\in\N$）でも適切であり（$\partial^\alpha u$ が満たす系に同じ議論を適用する），$\sup_{|\xi|=1}\norm{\sum_j\xi_jA_j}$（Hermite 行列 $\sum_j\xi_jA_j$ の固有値の絶対値の最大値，すなわち後の \chref{ch:15} \S\ref{sec:15-1} の意味でのスペクトル半径）を速さとする有限伝播速度が成り立つ．係数が時間に依存する場合の同様の結果は \RLabel{引用}\cite{R12} \S2 を参照（本書の証明には用いない）．
-例~\ref{ex:14-sym-hyp-examples}(2) の Maxwell 方程式では $\omega=0$ で，$T(t)$ はユニタリ：電磁場のエネルギー $\frac12\int(|\mathbf E|^2+|\mathbf B|^2)$ が保存される（後の \chref{ch:40b} \S\ref{sec:40-6} および \chref{ch:40} \S\ref{sec:40-8} 参照）．
+\begin{remark}\label{rem:14-friedrichs-hyp}
+係数が滑らかならば $H^s$（$s\in\N$）でも適切であり（$\partial^\alpha u$ が満たす系に同じ議論を適用する），$\sup_{|\xi|=1}\norm{\sum_{j=1}^n\xi_jA_j}$（Hermite 行列 $\sum_{j=1}^n\xi_jA_j$ の固有値の絶対値の最大値，すなわち後の \chref{ch:15} \S\ref{sec:15-1} の意味でのスペクトル半径）を速さとする有限伝播速度が成り立つ．係数が時間に依存する場合の同様の結果は \RLabel{引用}\cite{R12} \S2 を参照（本書の証明には用いない）．
+
+例~\ref{ex:14-sym-hyp-examples}(2) の Maxwell 方程式では $\omega=0$ で $T(t)$ はユニタリとなり，電磁場のエネルギー $\frac12\int_{\R^3}(|\mathbf E|^2+|\mathbf B|^2)\,\dd x$ が保存される（後の \chref{ch:40b} \S\ref{sec:40-6} および \chref{ch:40} \S\ref{sec:40-8} 参照）．同様に例~\ref{ex:14-sym-hyp-examples}(3) の Dirac 方程式でも $B^*=-B$ かつ $\partial_jA_j=0$ ゆえ $\omega=0$ であり，$L^2$ ノルム $\norm{\psi(t)}_{L^2}$ が保存される．
 \end{remark}
 
 \subsection*{\S\ref{sec:14-5} の演習}
@@ -45,5 +82,5 @@ $\lambda>0$ について $\operatorname{Ran}(\lambda+\omega-L)$ は閉（$L-\ome
 例~\ref{ex:14-sym-hyp-examples}(2) の Maxwell 方程式の解 $(\mathbf E,\mathbf B)(t)=T(t)(\mathbf E_0,\mathbf B_0)$ について，$\nabla\cdot\mathbf E_0=\nabla\cdot\mathbf B_0=0$（超関数の意味）ならばすべての $t$ で $\nabla\cdot\mathbf E(t)=\nabla\cdot\mathbf B(t)=0$ であることを示せ（後の \chref{ch:40b} \S\ref{sec:40-6} における拘束条件の伝播）．
 \end{exercise}
 \begin{solution}
-Fourier 変換すると $\partial_t\hat{\mathbf E}=\ii\xi\times\hat{\mathbf B}$, $\partial_t\hat{\mathbf B}=-\ii\xi\times\hat{\mathbf E}$ で，$\xi\cdot(\xi\times\cdot)=0$ から $\partial_t(\xi\cdot\hat{\mathbf E})=\partial_t(\xi\cdot\hat{\mathbf B})=0$．
+まず $(\mathbf E_0,\mathbf B_0)\in\Dom(L)$ とし，空間変数について Fourier 変換すると $\partial_t\hat{\mathbf E}=\ii\xi\times\hat{\mathbf B}$，$\partial_t\hat{\mathbf B}=-\ii\xi\times\hat{\mathbf E}$ となる．$\xi\cdot(\xi\times\cdot)=0$ より $\partial_t(\xi\cdot\hat{\mathbf E})=\partial_t(\xi\cdot\hat{\mathbf B})=0$（$\Sch'$ の意味）であるから，すべての $t\in\R$ で $\xi\cdot\hat{\mathbf E}(t)=\xi\cdot\hat{\mathbf E}_0=0$，$\xi\cdot\hat{\mathbf B}(t)=\xi\cdot\hat{\mathbf B}_0=0$，すなわち $\nabla\cdot\mathbf E(t)=\nabla\cdot\mathbf B(t)=0$ が成り立つ．一般の $(\mathbf E_0,\mathbf B_0)\in L^2$ へは，$\Dom(L)$ の稠密性と $T(t)$ の $L^2$ 連続性（したがって $\Sch'$ 連続性）により直ちに延びる．
 \end{solution}
