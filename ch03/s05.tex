@@ -37,10 +37,10 @@ G(x+h)-G(x)
 \end{proof}
 
 \begin{theorem}[広義積分の場合]\label{thm:03-leibniz-improper}
-$f,\partial_xf$ が $[a,b]\times[c,\infty)$ 上連続で，$g\colon[c,\infty)\to[0,\infty)$ が $\int_c^\infty g<\infty$ かつ $|f(x,y)|,|\partial_xf(x,y)|\le g(y)$ を満たすならば，$F(x)=\int_c^\infty f(x,y)\,\dd y$ は $C^1$ 級で $F'(x)=\int_c^\infty\partial_xf(x,y)\,\dd y$．
+$f,\partial_xf$ が $[a,b]\times[c,\infty)$ 上連続で，$g\colon[c,\infty)\to[0,\infty)$ が各 $[c,R]$ 上 Riemann 可積分かつ広義積分 $\int_c^\infty g<\infty$ を満たし，すべての $(x,y)\in[a,b]\times[c,\infty)$ で $|f(x,y)|,|\partial_xf(x,y)|\le g(y)$ であるとする．このとき広義積分 $F(x)=\int_c^\infty f(x,y)\,\dd y$ および $\int_c^\infty\partial_xf(x,y)\,\dd y$ は収束し，$F$ は $[a,b]$ 上 $C^1$ 級で $F'(x)=\int_c^\infty\partial_xf(x,y)\,\dd y$．
 \end{theorem}
 \begin{proof}
-$F_R(x)=\int_c^Rf(x,y)\,\dd y$ は定理により $C^1$ 級で，$|F_R(x)-F(x)|\le\int_R^\infty g\to0$，$|F_R'(x)-\int_c^\infty\partial_xf|\le\int_R^\infty g\to0$ はいずれも $x$ について一様．\chref{ch:01} 定理~\ref{thm:01-diff-limit}．
+比較判定により $F(x)$ と $\int_c^\infty\partial_xf(x,y)\,\dd y$ は各 $x\in[a,b]$ で絶対収束する．$F_R(x)=\int_c^Rf(x,y)\,\dd y$ は定理~\ref{thm:03-leibniz} により $C^1$ 級で，$|F_R(x)-F(x)|\le\int_R^\infty g\to0$，$|F_R'(x)-\int_c^\infty\partial_xf(x,y)\,\dd y|\le\int_R^\infty g\to0$ はいずれも $x\in[a,b]$ について一様である．\chref{ch:01} 定理~\ref{thm:01-diff-limit} により結論を得る．
 \end{proof}
 
 \begin{remark}[\chref{ch:01} の結果との関係]
@@ -48,7 +48,7 @@ $F_R(x)=\int_c^Rf(x,y)\,\dd y$ は定理により $C^1$ 級で，$|F_R(x)-F(x)|\
 \end{remark}
 
 \begin{example}
-$F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，$|\partial_t(\cdot)|\le xe^{-x^2}$ から $F'(t)=-\int_0^\infty xe^{-x^2}\sin(tx)\,\dd x=-\frac t2F(t)$（部分積分）．よって $F(t)=F(0)e^{-t^2/4}$．
+$F(t)=\int_0^\infty e^{-x^2}\cos(tx)\,\dd x$ について，任意の $t\in\R$ で $|e^{-x^2}\cos(tx)|,|\partial_t(e^{-x^2}\cos(tx))|\le(1+x)e^{-x^2}$（$[0,\infty)$ 上可積分）なので，任意の有界閉区間上で定理~\ref{thm:03-leibniz-improper} を適用でき，$F'(t)=-\int_0^\infty xe^{-x^2}\sin(tx)\,\dd x=-\frac t2F(t)$（部分積分）．よって $F(t)=F(0)e^{-t^2/4}$．
 \end{example}
 
 \subsection{曲線と弧長}
@@ -202,7 +202,7 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 \end{proof}
 
 \begin{remark}[一般の星形中心と凸領域]\label{rem:03-poincare-general-star}
-一般の点 $x_0\in U$ に関して星形な開集合 $U$ についても，平行移動 $y\mapsto x_0+y$ で原点中心に帰着させることにより（具体的には $\varphi(x)\defeq\int_0^1 F\bigl(x_0+t(x-x_0)\bigr)\cdot(x-x_0)\,\dd t$ とおけばよい），定理~\ref{thm:03-poincare} とまったく同じ結論が成り立つ．特に凸開集合は任意の $x_0\in U$ に関して星形である（注意~\ref{rem:03-convex-star-path}）から，凸領域上では局所条件 $\partial_i F_j=\partial_j F_i$ が $C^2$ 級ポテンシャルの存在（したがって定理~\ref{thm:03-potential} により線積分の経路独立性）の十分条件となる．なお，得られる $\varphi$ は定数の差を除いて一意である．
+一般の点 $x_0\in U$ に関して星形な開集合 $U$ についても，平行移動 $y\mapsto x_0+y$ で原点中心に帰着させることにより（具体的には $\varphi(x)\defeq\int_0^1 F\bigl(x_0+t(x-x_0)\bigr)\cdot(x-x_0)\,\dd t$ とおけばよい），定理~\ref{thm:03-poincare} とまったく同じ結論が成り立つ．特に空でない凸開集合は任意の $x_0\in U$ に関して星形である（注意~\ref{rem:03-convex-star-path}）から，凸領域上では局所条件 $\partial_i F_j=\partial_j F_i$ が $C^2$ 級ポテンシャルの存在（したがって定理~\ref{thm:03-potential} により線積分の経路独立性）の十分条件となる．なお，星形開集合は弧状連結（領域）であるから，得られる $\varphi$ は定数の差を除いて一意である．
 \end{remark}
 
 一般の開集合 $U$ でも，局所条件 $\partial_i F_j=\partial_j F_i$ の下では端点を固定した滑らかな変形に対して線積分は変わらない．
@@ -211,7 +211,7 @@ $U$ が点 $0$ に関して星形な開集合で，$F\in C^1(U;\R^n)$ が
 開集合 $U\subset\R^n$ 上の $C^1$ 級ベクトル場 $F\colon U\to\R^n$ が $\partial_i F_j=\partial_j F_i$（$1\le i,j\le n$）を満たすとする．端点固定の $C^2$ 級曲線族 $H\colon[0,1]\times[a,b]\to U$（$\forall s\in[0,1],\ H(s,a)=p,\ H(s,b)=q$）に対し，$I(s)\defeq\int_a^b F(H(s,t))\cdot\partial_t H(s,t)\,\dd t$ は定数である（$\frac{\dd I}{\dd s}(s)=0$）．
 \end{proposition}
 \begin{proof}
-定理~\ref{thm:03-leibniz}，連鎖律，仮定 $\partial_j F_i=\partial_i F_j$，および Schwarz の定理（$\partial_s\partial_t H_i=\partial_t\partial_s H_i$）を用いると
+$F\in C^1(U;\R^n)$ かつ $H$ が $[0,1]\times[a,b]$ 上 $C^2$ 級であるから，被積分関数 $(s,t)\mapsto F(H(s,t))\cdot\partial_t H(s,t)$ およびその $s$ 偏導関数は $[0,1]\times[a,b]$ 上で連続であり，定理~\ref{thm:03-leibniz} が適用できて $I\in C^1([0,1])$ となる．また開矩形 $(0,1)\times(a,b)$ 上で Schwarz の定理（定理~\ref{thm:03-schwarz}）を適用し，2 階偏導関数の連続性により閉矩形 $[0,1]\times[a,b]$ 全体で $\partial_s\partial_t H_i=\partial_t\partial_s H_i$ を得る．連鎖律および仮定 $\partial_j F_i=\partial_i F_j$ と合わせると
 \begin{align*}
 I'(s)&=\int_a^b\sum_{i=1}^n\Bigl(\sum_{j=1}^n\partial_j F_i\bigl(H(s,t)\bigr)\partial_s H_j\,\partial_t H_i+F_i\bigl(H(s,t)\bigr)\partial_s\partial_t H_i\Bigr)\dd t\\
 &=\int_a^b\sum_{j=1}^n\Bigl(\sum_{i=1}^n\partial_i F_j\bigl(H(s,t)\bigr)\partial_t H_i\,\partial_s H_j+F_j\bigl(H(s,t)\bigr)\partial_t\partial_s H_j\Bigr)\dd t\\

@@ -29,3 +29,19 @@
 - `CROSS_CHAPTER_NOTE:`
   - `ch03/s06.tex` `prop:03-improper-rn` (2) 末尾の変数変換公式を `ch03/s07.tex` へ移す場合は `ch03/s07.tex:257` の参照も同時更新が必要．
 
+### Agent 1（厳密性監査・誤り検証 / MODE: FULL）
+- `STATUS: OK`
+- 検証結果と修正内容:
+  - `ch03/s05.tex` `thm:03-leibniz-improper`・直後の例: $g$ が各 $[c,R]$ 上 Riemann 可積分かつ広義積分 $\int_c^\infty g<\infty$ である仮定と，比較判定による絶対収束を明記．例では $|f|,|\partial_t f|$ 双方の優関数 $(1+x)e^{-x^2}$ を明示．
+  - `ch03/s05.tex` `rem:03-poincare-general-star`: 平行移動帰着式 $\varphi(x)=\int_0^1 F(x_0+t(x-x_0))\cdot(x-x_0)\,\dd t$ の妥当性と一意性（星形開集合の弧状連結性），および `physics` 環境の符号規約（$F=-\nabla V$, $\varphi=-V$）を確認済み．空でない凸開集合である旨と一意性の根拠を補足．
+  - `ch03/s05.tex` `prop:03-homotopy-line`: $F\in C^1$, $H\in C^2$ から被積分関数と $\partial_s$ 偏導関数が $[0,1]\times[a,b]$ 上連続となり `thm:03-leibniz` が適用可能である旨，および Schwarz の定理（`thm:03-schwarz`）が開矩形 $(0,1)\times(a,b)$ から連続性により閉矩形へ拡張される旨を証明に明記．
+  - `ch03/s06.tex` `prop:03-int-mvt-rn`: $(fg)\1_E=(f\1_E)(g\1_E)$ の可積分性の根拠（`prop:03-jordan`(2), `prop:03-riemann-basic`(3)）を追記．
+  - `ch03/s06.tex` `prop:03-improper-rn`(2): 変数変換公式の仮定と結論（$f\ge0$ で $[0,\infty]$ の等式，$|f|$ への適用で絶対可積分性の同値性，$f^\pm$ の差で一般の等式）および $(\Phi(K_m))$ が近似増大列となる理由（$\Phi$ が同相）を明記．`thm:03-cov-jordan` との非循環性も確認済み．
+- `FOR_AGENT_7:`
+  - `ch03/s05.tex` `thm:03-poincare`: 閉球 $\bar B(x,r)$ 上で全 $t\in[0,1]$ に対し $ty\in U$ が成立する理由（コンパクト線分 $\{tx\}$ と $\R^n\setminus U$ の距離が正）の行間補完．
+  - `ch03/s05.tex` `ex:03-s5-frullani`: $t\in[t_0,T]$ の上界 $T$ を明示し，$[0,\tfrac12]$ と $[\tfrac12,1]$ に分ける補足．
+  - `ch03/s06.tex` `prop:03-jordan`(3): 有限個の小矩形の被覆から $\bar E\subset\bigcup\{Q:Q\cap E\ne\emptyset\}$ が出る論理と，逆方向（Lebesgue 数）の簡潔な補完．
+  - `ch03/s06.tex` `ex:03-s6-ball-volume`: $t=\pm1$（$r=0$）の断面が 1 点（$(n-1)$ 次元体積 $0$）である旨の補足．
+- `NEW_ISSUE_PROPOSAL:` なし（既存ラベルはすべて保持，`active_issues.md` の Open Issues は 0 件）．
+
+
