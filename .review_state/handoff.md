@@ -1,11 +1,16 @@
 ## Agent 2 (Structure)
 - `STATUS: OK`
-- 構成・導入文整備:
-  - `ch02/s03.tex`: `\subsection{置換と符号}`・`\subsection{行列式の性質}`・`prop:02-det-examples` 直前に動機づけ・接続文を追加。
-  - `ch02/s04.tex`: `\subsection{多項式環}`・`\subsection{代数学の基本定理}`・`def:02-charpoly`・`thm:02-gershgorin` 直前に見取り図・接続文を追加。
-  - 依存順序: `s03.tex`・`s04.tex` ともに良好（`thm:02-upper-tri` の `def:02-charpoly` への括弧内参照は意図的順序）。
-- `FOR_AGENT_3:`
-  - `ch02/s03.tex`: `余因子展開`・`余因子行列`・`Cramer の公式`・`Vandermonde 行列式`・`符号` 等の `\index` 漏れ確認。行列式の物理的意味づけ（`physics` 環境：相空間体積・座標変換 Jacobian 等）の補完検討。
-  - `ch02/s04.tex`: `固有値`・`不変部分空間`・`対角化可能`・`Cayley--Hamilton の定理` 等の `\index` 漏れ確認。固有値・同時対角化の物理的意味づけ（`physics` 環境：基準振動・可換観測量の同時固有状態等）の補完検討。
-  - `ch02/s04.tex` L250 (`ex:02-s4-minpoly`) は L205 の `example` と同一行列のため確認（Agent 3/6 で検討）。
-- `NEW_ISSUE_PROPOSAL:` なし
+- 構成・導入文整備: `ch02/s03.tex`（置換と符号・行列式の性質・ブロック公式前）および `ch02/s04.tex`（多項式環・代数学の基本定理・特性多項式・Gershgorin前）に動機づけ・接続文を追加。
+- `FOR_AGENT_3:` 索引漏れ・物理的意味づけ・重複度関係の補完。
+
+## Agent 3 (Completeness)
+- `STATUS: OK`
+- 補完内容:
+  - `ch02/s03.tex`: `\index` 追加（符号・余因子展開・Cramer の公式・余因子行列・Vandermonde 行列式），`remark[相似不変性]` 追加（`thm:02-det-props` 直後），`physics[体積保存・空間反転・Pauli の排他原理]` 追加。
+  - `ch02/s04.tex`: `\index` 追加（固有値・不変部分空間・Cayley--Hamilton の定理・対角化可能），`remark[幾何的重複度と代数的重複度の不等式]` 追加（`def:02-charpoly` 直後），`physics[基準振動と可換観測量の同時測定]` 追加（`thm:02-commuting` 直後）。
+  - `\LNeedRef` 箇所: なし。
+- `FOR_AGENT_1:`
+  - `ch02/s03.tex`: 新設 `remark[相似不変性]` の `\GL_n(\K)` 記法（`s02.tex` 等での既出・`preamble.tex` 整合確認）および `thm:02-det-props` の $n=1$ 退化ケースや `def:02-alternating` の有限次元仮定を確認。
+  - `ch02/s04.tex`: `thm:02-eigen-exists`・`def:02-minpoly`・`thm:02-upper-tri`・`thm:02-cayley-hamilton`・`thm:02-diagonalizable`・`thm:02-commuting` における有限次元仮定の明示漏れを確認。新設 `remark[幾何的重複度と代数的重複度の不等式]` の $\K=\C$ 仮定（代数的重複度の定義域）を確認。
+  - `ch02/s04.tex`: `ex:02-s4-minpoly` と本文 `example[特性多項式と最小多項式の対比]` が同一行列（Agent 6 での調整候補）。
+- `CROSS_CHAPTER_NOTE:` なし

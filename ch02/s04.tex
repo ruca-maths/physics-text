@@ -5,7 +5,7 @@
 \subsection{固有値と固有ベクトル}
 
 \begin{definition}[固有値・固有ベクトル・固有空間]\label{def:02-eigen}
-\index{こゆうべくとる@固有ベクトル}\index{こゆうくうかん@固有空間}\index{きかてきじゅうふくど@幾何的重複度}\index{すぺくとる@スペクトル}%
+\index{こゆうち@固有値}\index{こゆうべくとる@固有ベクトル}\index{こゆうくうかん@固有空間}\index{きかてきじゅうふくど@幾何的重複度}\index{すぺくとる@スペクトル}%
 $T\in\End(V)$, $\lambda\in\K$ について
 \[
 \lambda\text{ が }T\text{ の固有値}\quad\defiff\quad\exists v\in V\setminus\{0\}\quad Tv=\lambda v
@@ -19,7 +19,7 @@ $T\in\End(V)$, $\lambda\in\K$ について
 \]
 
 \begin{definition}[不変部分空間]
-\index{Tふへん@$T$ 不変}%
+\index{ふへんぶぶんくうかん@不変部分空間}\index{Tふへん@$T$ 不変}%
 部分空間 $U\subset V$ が $T(U)\subset U$ を満たすとき \textbf{$T$ 不変}という．このとき $T|_U\in\End(U)$ と，商空間上の誘導作用素 $\tilde T\in\End(V/U)$, $\tilde T(v+U)\defeq Tv+U$ が定まる．
 \end{definition}
 
@@ -181,7 +181,16 @@ $\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．�
 （$\tr T$ は表現行列の対角成分の和；後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．$\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，$\lambda$ の根としての重複度を\textbf{代数的重複度}という．
 \end{definition}
 
+\begin{remark}[幾何的重複度と代数的重複度の不等式]
+任意の固有値 $\lambda\in\sigma(T)$ に対し，幾何的重複度 $d_g\defeq\dim E(\lambda,T)$ と代数的重複度 $d_a$ の間には常に
+\[
+1 \le d_g \le d_a
+\]
+が成り立つ．実際，$E(\lambda,T)$ の基底 $(v_1,\dots,v_{d_g})$ を $V$ の基底へ延長すると，$T$ の表現行列はブロック上三角行列 $\begin{pmatrix}\lambda I_{d_g} & B \\ 0 & D\end{pmatrix}$ の形になるため，命題~\ref{prop:02-det-examples}(1) より $\chi_T(z)=(z-\lambda)^{d_g}\det(zI-D)$ となり $(z-\lambda)^{d_g}\mid\chi_T(z)$ が従う．
+\end{remark}
+
 \begin{theorem}[Cayley--Hamilton]\label{thm:02-cayley-hamilton}
+\index{Cayley--Hamiltonのていり@Cayley--Hamilton の定理}%
 $\K=\R$ または $\C$ について，任意の $T\in\End(V)$ は $\chi_T(T)=0$ を満たす．したがって $m_T\mid\chi_T$．
 \end{theorem}
 \begin{proof}
@@ -190,6 +199,7 @@ $\K=\R$：表現行列を複素行列とみなせば特性多項式は同じな�
 \end{proof}
 
 \begin{theorem}[対角化可能性]\label{thm:02-diagonalizable}
+\index{たいかくかかのう@対角化可能}%
 $\K=\C$ のとき，次は同値である．
 \begin{enumerate}
 \item[(a)] $T$ は\textbf{対角化可能}（固有ベクトルからなる基底をもつ）．
@@ -226,6 +236,10 @@ $\K=\C$ とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
 \item $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので $V=\bigoplus_\lambda E(\lambda,S)$ で，$S$ がスカラー倍でないことから各成分の次元は $\dim V$ より真に小さい．各成分は $\mathcal F$ 不変で（(1) の証明と同じ計算），対角化可能な作用素の不変部分空間への制限は対角化可能（最小多項式が $m_T$ を割り切り重根をもたない）．各成分に帰納法の仮定を適用し，得られた基底を合わせればよい．
 \end{enumerate}
 \end{proof}
+
+\begin{physics}[基準振動と可換観測量の同時測定]
+固有値分解は古典力学では連成振動子の基準振動解析（\chref{ch:33}）に現れ，運動方程式の係数行列を対角化することで結合した自由度が独立な振動モードへ分離される．さらに量子力学（\chref{ch:54}）では物理量が線形作用素で表され，その固有値が測定可能な値に対応する．定理~\ref{thm:02-commuting}(3) は，互いに可換な（$ST=TS$ を満たす）対角化可能作用素の族が共通の固有基底をもつことを保証しており，可換な物理量は同時に確定値をとる状態（同時固有状態）を構成できるという量子論の原理の有限次元版である．
+\end{physics}
 
 一般の行列に対して固有値を厳密に求めることは高次代数方程式を解くことに相当するが，行列成分の大きさのみから固有値の存在範囲を直ちに評価できるのが次の定理である．
 

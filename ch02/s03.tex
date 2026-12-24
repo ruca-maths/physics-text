@@ -12,7 +12,7 @@ $\{1,\dots,n\}$ から自身への全単射を $n$ 次の\textbf{置換}とい�
 \end{definition}
 
 \begin{definition}[符号]
-\index{ぐうちかん@偶置換}\index{きちかん@奇置換}%
+\index{ふごう@符号}\index{ぐうちかん@偶置換}\index{きちかん@奇置換}%
 $\sigma\in S_n$ について
 \[
 \sgn\sigma\defeq\prod_{1\le i<j\le n}\frac{\sigma(j)-\sigma(i)}{j-i}
@@ -119,6 +119,7 @@ $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$．$3$ 次では Sarrus の公�
 行列式の定義と一意性から，乗法性・可逆性判定・余因子展開・Cramer の公式といった基本性質が一挙に導かれる．さらに掃き出し法による計算則，余因子行列，およびブロック行列に関する応用公式へと展開する．
 
 \begin{theorem}[行列式の基本性質]\label{thm:02-det-props}
+\index{よいんしてんかい@余因子展開}\index{Cramerのこうしき@Cramer の公式}%
 $S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
 \begin{enumerate}
 \item（乗法性）$\det(ST)=\det S\cdot\det T$，$\det\id=1$．
@@ -142,6 +143,14 @@ $S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[相似不変性]
+定理~\ref{thm:02-det-props}(1)(2) より，任意の可逆行列 $P\in\GL_n(\K)$ に対して
+\[
+\det(P^{-1}AP)=(\det P)^{-1}(\det A)(\det P)=\det A
+\]
+が成り立つ．これは定義~\ref{def:02-det} で述べた「$\det T$ は表現行列をとる基底の選び方によらない」ことの行列レベルでの表現である．
+\end{remark}
+
 \begin{corollary}[行基本変形と行列式]\label{cor:02-det-row-ops}
 行基本変形に対し，行列式は次のように変化する：
 \begin{enumerate}
@@ -156,6 +165,7 @@ $S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
 \end{proof}
 
 \begin{proposition}[余因子行列]\label{prop:02-adjugate}
+\index{よいんしぎょうれつ@余因子行列}%
 $\tilde a_{ji}\defeq(-1)^{i+j}\det A_{ij}$ を $(j,i)$ 成分とする行列 $\operatorname{adj}A$（\textbf{余因子行列}）について
 \[
 (\operatorname{adj}A)\,A=A\,(\operatorname{adj}A)=(\det A)\,I.
@@ -173,6 +183,7 @@ $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ �
 不変部分空間による分解や多項式補間，さらにはブロック行列の消去では，次の構造的な行列式公式が頻繁に現れる．
 
 \begin{proposition}[ブロック三角行列と Vandermonde 行列式]\label{prop:02-det-examples}
+\index{Vandermondeぎょうれつしき@Vandermonde 行列式}%
 \begin{enumerate}
 \item $A\in M_k(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
 \item $\displaystyle\det\bigl(x_i^{j-1}\bigr)_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)$．
@@ -211,6 +222,10 @@ $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ �
 \begin{remark}[行列式の幾何的意味]
 $\R^n$ の $n$ 個のベクトル $a_1,\dots,a_n$ の張る平行体 $\{\sum t_ja_j\st0\le t_j\le1\}$ の体積は $|\det(a_1,\dots,a_n)|$ である．これは Lebesgue 測度の線形変換による変換則（\chref{ch:08}）として証明され，多変数の置換積分（\chref{ch:03}）の Jacobian の意味を与える．符号は向き（基底の順序の向き付け）を表す（\chref{ch:18}）．
 \end{remark}
+
+\begin{physics}[体積保存・空間反転・Pauli の排他原理]
+行列式の代数的性質は物理学の基本構造に直結している．第一に，Hamilton 力学の正準変換では相空間の体積要素が保存され（Liouville の定理，\chref{ch:35}），その Jacobian 行列式は $1$ である．第二に，3 次元空間の直交変換のうち向きを保つ回転は $\det R=+1$（特殊直交群 $\SO(3)$），空間反転（パリティ変換）を含む反転操作は $\det R=-1$ で区別される（\chref{ch:22}）．第三に，多数のフェルミオン系の状態は 1 粒子状態の交代多重線形結合（Slater 行列式，\chref{ch:62}）として構成され，二つの粒子が同一状態をとると行列式の交代性から状態が $0$ になる（Pauli の排他原理）．
+\end{physics}
 
 \subsection*{\S\ref{sec:02-3} の演習}
 
