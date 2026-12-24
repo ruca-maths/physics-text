@@ -1105,3 +1105,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch56/s06.tex`・`ch12/s11.tex`・`ch12/s99.tex`（\S 12.11 Nelson の解析ベクトル定理・\S 12.12 Sturm--Liouville 型固有値問題と古典直交多項式・物理的解釈・注意と反例・章末演習・文献，完了で第 12 章完結）の Agent 2 から開始
+
+### Batch 56: `ch56/s06.tex`・`ch12/s11.tex`・`ch12/s99.tex`（\S 12.11 Nelson の解析ベクトル定理・\S 12.12 Sturm--Liouville 問題と古典直交多項式・物理的解釈・注意と反例・章末演習・文献）【ch12 完了】
+- **Open Issues (ch12)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：古典直交多項式一覧表の幅を `0.14/0.17/0.16/0.26/0.16\linewidth` に調整し Overfull 解消・追加図不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch12_unbounded_spectral.tex` 全章含む)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch12/s11.tex` の古典直交多項式一覧表の `Overfull \hbox` 2.40pt を列幅調整で解消済み）および `STATIC_CHECK_OK`（`ch56/s06.tex`: `28 lines, begin/end=6/6, brace_diff=0, $=104 (even), labels=5, refs=0`；`ch12/s11.tex`: `162 lines, begin/end=19/19, brace_diff=0, $=646 (even), labels=9, refs=36`；`ch12/s99.tex`: `60 lines, begin/end=12/12, brace_diff=0, $=218 (even), labels=5, refs=29`；全 5,534 ラベルに対する未定義 `\ref` 0 件・`ch12` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 2 件（`ex:12-stone-ode`, `ex:12-free-hamiltonian`）・索引 1 件（`Nelson の解析ベクトル定理`）・`ch12/s99.tex` に `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`thm:56-nelson` の `enumerate` 整形と `prop:56-analytic-example` の比判定法明示・`thm:12-sl-spectral` / `prop:12-rodrigues` / 古典直交多項式表の符号検証・`\emph{...}：` / `\textbf{...}：` 句読点統一・`\st` 記法統一・「一次結合」「基礎づけられる」統一・`ex:12-s11-legendre` / `ex:12-half-line` / `ex:12-stone-ode` / `ex:12-free-hamiltonian` の解答補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch13/s00.tex`〜`ch13/s04.tex`（第 13 章 導入と \S 13.1〜\S 13.4，計 296 行；なお `ch13/s07.tex` は `ch13_distributions_fourier_sobolev.tex` から `\input` されていない点に留意）の Agent 2 から開始
