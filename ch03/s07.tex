@@ -113,6 +113,66 @@ DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'
 が成り立つ．$|\det D_{y'}h(y',y_n)|=|\det DH(y',y_n)|$ であり，$\operatorname{supp}f$ と $H^{-1}(\operatorname{supp}f)$ を含む十分大きい閉矩形上で $y_n$ について積分し Fubini の定理を用いれば $\mathrm{CV}(H)$ を得る．以上で帰納法が完成する．
 \end{proof}
 
+定理~\ref{thm:03-cov} の幾何学的意味（コンパクト台 $\Phi^{-1}(\operatorname{supp}f)\subset U$ と $\operatorname{supp}f\subset V$ の対応，および小矩形 $Q$ の像の体積比）を図~\ref{fig:03-cov-jacobian-geom} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % Left: U in R^n
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (1.55,3.25) {定義域 $U\subset\R^n$};
+    \draw[fill=gray!8,draw=black!60,thick] plot[smooth cycle,tension=0.75]
+      coordinates {(0.15,0.4) (1.3,0.0) (2.85,0.45) (3.05,1.75) (2.25,2.75) (0.7,2.65) (-0.05,1.5)};
+    \node[font=\scriptsize,black!75] at (0.55,2.22) {$U$};
+    % support Phi^-1(supp f)
+    \draw[fill=orange!12,draw=orange!70!black,dashed,thin] plot[smooth cycle,tension=0.75]
+      coordinates {(0.55,0.85) (1.5,0.62) (2.4,0.95) (2.3,2.05) (1.1,2.18)};
+    \node[font=\scriptsize,orange!70!black] at (1.5,0.32) {$\Phi^{-1}(\operatorname{supp}f)$};
+    % small cube Q around x
+    \fill[blue!22] (1.15,1.15) rectangle (1.8,1.8);
+    \draw[thick,blue!75!black] (1.15,1.15) rectangle (1.8,1.8);
+    \fill[blue!80!black] (1.15,1.15) circle (1.5pt) node[below left,font=\scriptsize] {$x$};
+    \node[font=\scriptsize,blue!75!black] at (1.48,1.47) {$Q$};
+    \draw[->,blue!75!black,thick] (1.15,1.15) -- (1.8,1.15) node[midway,below,font=\scriptsize] {$he_1$};
+    \draw[->,blue!75!black,thick] (1.15,1.15) -- (1.15,1.8) node[midway,left,font=\scriptsize] {$he_2$};
+  \end{scope}
+
+  % Arrow Phi
+  \draw[->,thick,bend left=18] (3.25,1.65) to node[midway,above,font=\small] {$\Phi$（$C^1$ 微分同相）} (5.35,1.65);
+  \draw[<-,black!55,dashed,bend right=18] (3.25,1.2) to node[midway,below,font=\scriptsize] {$\Phi^{-1}$} (5.35,1.2);
+
+  % Right: V in R^n
+  \begin{scope}[shift={(5.55,0)}]
+    \node[font=\small\bfseries] at (1.85,3.25) {値域 $V\subset\R^n$};
+    \draw[fill=gray!8,draw=black!60,thick] plot[smooth cycle,tension=0.75]
+      coordinates {(0.1,0.4) (1.5,-0.02) (3.45,0.5) (3.65,1.85) (2.6,2.8) (0.7,2.65) (-0.05,1.45)};
+    \node[font=\scriptsize,black!75] at (0.52,2.2) {$V$};
+    % supp f
+    \draw[fill=orange!12,draw=orange!70!black,dashed,thin] plot[smooth cycle,tension=0.75]
+      coordinates {(0.55,0.82) (1.85,0.56) (3.05,1.02) (2.85,2.22) (1.05,2.3)};
+    \node[font=\scriptsize,orange!70!black] at (1.8,0.27) {$\operatorname{supp}f$};
+    % Curved image Phi(Q)
+    \coordinate (Y0) at (1.25,1.12);
+    \coordinate (Y1) at (2.15,1.3);
+    \coordinate (Y2) at (1.52,1.88);
+    \coordinate (Y12) at ($(Y1)+(Y2)-(Y0)$);
+    \coordinate (YC) at ($(Y12)+(0.08,0.06)$);
+    \fill[blue!18] (Y0) to[bend right=8] (Y1) to[bend left=10] (YC) to[bend right=8] (Y2) to[bend left=8] cycle;
+    \draw[thick,blue!75!black] (Y0) to[bend right=8] (Y1) to[bend left=10] (YC) to[bend right=8] (Y2) to[bend left=8] cycle;
+    % Linearized parallelogram Phi(x) + DPhi(x)(Q-x)
+    \draw[dashed,red!75!black,thick] (Y0) -- (Y1) -- (Y12) -- (Y2) -- cycle;
+    \draw[->,red!75!black,thick] (Y0) -- (Y1);
+    \draw[->,red!75!black,thick] (Y0) -- (Y2);
+    \fill[blue!80!black] (Y0) circle (1.5pt) node[below left,font=\scriptsize] {$\Phi(x)$};
+    \node[font=\scriptsize,blue!75!black] at (2.56,1.62) {$\Phi(Q)$};
+    \node[font=\scriptsize,red!75!black,below] at (2.05,1.12) {$D\Phi(x)(he_1)$};
+    \node[font=\scriptsize,red!75!black,above] at (1.6,2.04) {$D\Phi(x)(he_2)$};
+    \node[font=\scriptsize,black!80] at (1.85,-0.42) {体積比 $\displaystyle\frac{|\Phi(Q)|}{|Q|}\longrightarrow|\det D\Phi(x)|\ (h\to 0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{$C^1$ 微分同相 $\Phi\colon U\to V$ による小矩形 $Q$ の像 $\Phi(Q)$（実線）と，点 $\Phi(x)$ における線形化像 $\Phi(x)+D\Phi(x)(Q-x)$（破線の平行体）．体積の拡大率は $|\det D\Phi(x)|$ で与えられる．}\label{fig:03-cov-jacobian-geom}
+\end{figure}
+
 \begin{counterexample}[単射性・絶対値の仮定の必然性]\label{cex:03-cov-hypotheses}
 定理~\ref{thm:03-cov} において，$\Phi$ の単射性（微分同相性）や $|\det D\Phi(x)|$ の絶対値を落とすと等式は成り立たない．
 \begin{enumerate}
@@ -283,25 +343,33 @@ $\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ 
     \end{scope}
   \end{scope}
   \begin{scope}[shift={(8.4,-0.5)}]
-    \node[font=\small\bfseries] at (0.6,3.15) {(右) 球座標の微小体積要素};
+    \node[font=\small\bfseries] at (0.75,3.15) {(右) 球座標 $\Phi(r,\theta,\phi)$};
     \draw[->,black!50] (0,0) -- (-1.3,-0.8) node[below left,font=\scriptsize] {$x$};
-    \draw[->,black!50] (0,0) -- (2.2,-0.3) node[right,font=\scriptsize] {$y$};
+    \draw[->,black!50] (0,0) -- (2.4,-0.3) node[right,font=\scriptsize] {$y$};
     \draw[->,black!50] (0,0) -- (0,2.5) node[above,font=\scriptsize] {$z$};
-    \coordinate (P1) at (0.85,1.15);
-    \coordinate (P2) at (1.28,1.72);
-    \coordinate (P3) at (1.55,1.25);
-    \coordinate (P4) at (1.12,0.68);
+    \coordinate (P1) at (0.85,1.05);
+    \coordinate (P2) at (1.30,1.62);
+    \coordinate (P3) at (1.58,1.15);
+    \coordinate (P4) at (1.13,0.58);
+    \coordinate (D)  at (0.42,0.16);
+    \coordinate (Q2) at ($(P2)+(D)$);
+    \coordinate (Q3) at ($(P3)+(D)$);
+    \coordinate (Q4) at ($(P4)+(D)$);
     \draw[dotted,black!60] (0,0) -- (P1);
     \draw[dotted,black!60] (0,0) -- (0.85,-0.35) -- (P1);
-    \draw[->,black!70] (0,0.65) arc (90:54:0.65) node[midway,above,font=\scriptsize] {$\theta$};
+    \draw[->,black!70] (0,0.65) arc (90:51:0.65) node[midway,above,font=\scriptsize] {$\theta$};
     \draw[->,black!70] (-0.42,-0.26) arc (-148:-25:0.5) node[midway,below,font=\scriptsize] {$\phi$};
+    % Three visible faces of the parallelepiped
     \fill[blue!18] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    \fill[blue!10] (P2) -- (Q2) -- (Q3) -- (P3) -- cycle;
+    \fill[blue!26] (P3) -- (Q3) -- (Q4) -- (P4) -- cycle;
     \draw[thick,blue!75!black] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
-    \draw[thick,blue!75!black] (P2) -- ++(0.35,0.12) -- ++(0.27,-0.47) -- (P3);
-    \draw[thick,blue!75!black] (P2) ++(0.35,0.12) -- ++(-0.43,-0.57);
-    \node[font=\scriptsize,blue!75!black] at (0.82,1.62) {$\Delta r$};
-    \node[font=\scriptsize,blue!75!black] at (1.92,1.75) {$r\sin\theta\,\Delta\phi$};
-    \node[font=\scriptsize,blue!75!black] at (1.88,0.85) {$r\Delta\theta$};
+    \draw[thick,blue!75!black] (P2) -- (Q2) -- (Q3) -- (P3);
+    \draw[thick,blue!75!black] (Q3) -- (Q4) -- (P4);
+    % Non-overlapping edge labels
+    \node[font=\scriptsize,blue!75!black,above left=1pt] at ($(P1)!0.55!(P2)$) {$\Delta r$};
+    \node[font=\scriptsize,blue!75!black,above right=0pt] at ($(P2)!0.45!(Q2)$) {$r\sin\theta\,\Delta\phi$};
+    \node[font=\scriptsize,blue!75!black,below right=0pt] at ($(P3)!0.65!(P4)$) {$r\Delta\theta$};
   \end{scope}
 \end{tikzpicture}
 \caption{変数変換の Jacobian の幾何学的解釈．(左) 極座標写像 $\Phi(r,\theta)$ による矩形から扇形（面積比 $r$）への変換．(右) 球座標における直方体の像の 3 辺（体積比 $r^2\sin\theta$）の構成．}\label{fig:03-jacobian-coords}

@@ -69,3 +69,12 @@
   - `ex:03-radial-critical`（`prop:03-radial-int` 直後，新規 `example`）: 近似増大列 $K_m,L_m$ 上での明示計算により，$\alpha<n$（原点付近の収束値 $\frac{n\omega_n}{n-\alpha}R^{n-\alpha}$），$\alpha>n$（無限遠の収束値 $\frac{n\omega_n}{\alpha-n}R^{n-\alpha}$），臨界指数 $\alpha=n$（双方で対数発散），および $n=3$（$\alpha=2,3,4$）の具体比較を補完．
 - **FOR_AGENT_4**: `cex:03-cov-hypotheses`(1) の $x\mapsto x^2$ の $2$ 対 $1$ 被覆，または `ex:03-radial-critical` の $\alpha$ に対する収束・発散の比較図があれば理解がさらに深まる（必須ではない）．
 - **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
+
+## Agent 4（図の探索・TikZ 作成）
+- `STATUS: OK`
+- **修正・追加した図**（`preamble.tex` 既設の `tikz`・`arrows.meta`・`calc` のみ使用，既存 `\label` はすべて保持）:
+  - `fig:03-jacobian-coords`（修正，`tikz`，`§3.7.4` 座標変換の例）: 右パネル見出しを `{(右) 球座標の微小体積要素}` から `{(右) 球座標 $\Phi(r,\theta,\phi)$}` へ改め（`FOR_AGENT_2` 対応），並行六面体の 3 可視面とエッジを `calc` で正確に再構成．あわせて旧版で枠線に重なっていた `$r\sin\theta\,\Delta\phi$` を含む全辺ラベルを枠外へ再配置し，重なり・途切れ線を解消．
+  - `fig:03-cov-jacobian-geom`（新規追加，`tikz`，`§3.7.3` 定理~\ref{thm:03-cov} 証明直後）: 一般の $C^1$ 微分同相 $\Phi\colon U\to V$ におけるコンパクト台 $\Phi^{-1}(\operatorname{supp}f)\subset U$ と $\operatorname{supp}f\subset V$ の対応，小矩形 $Q$ の像 $\Phi(Q)$ と線形化平行体 $\Phi(x)+D\Phi(x)(Q-x)$，および体積比 $|\Phi(Q)|/|Q|\to|\det D\Phi(x)|$ の概念図を追加し，本文から `\ref{fig:03-cov-jacobian-geom}` で参照．
+- **単独コンパイル＆視認検証**: 両図とも `/tmp/` にて `lualatex`（エラー 0）＋ `pdftoppm` PNG 変換＋`view_file` で視認確認済み（重なり・はみ出し・文字切れなし）．`cex:03-cov-hypotheses` / `ex:03-radial-critical` の追加図は過剰挿入を避けるため見送り．
+- **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
+
