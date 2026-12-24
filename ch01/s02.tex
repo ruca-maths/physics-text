@@ -45,7 +45,7 @@
 \begin{proof}
 \begin{enumerate}
 \item $\alpha\ne\beta$ と仮定し $\varepsilon=|\alpha-\beta|/2>0$ とする．$n\ge N_1\Rightarrow|x_n-\alpha|<\varepsilon$，$n\ge N_2\Rightarrow|x_n-\beta|<\varepsilon$ となる $N_1,N_2$ をとり $n=\max\{N_1,N_2\}$ とすると，$|\alpha-\beta|\le|\alpha-x_n|+|x_n-\beta|<2\varepsilon=|\alpha-\beta|$ となり矛盾．
-\item $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおく．
+\item $\varepsilon=1$ に対する $N$ をとると，$n\ge N$ で $|x_n|\le|x_n-\alpha|+|\alpha|<1+|\alpha|$．$N=0$ なら $M=1+|\alpha|$，$N\ge1$ なら $M=\max\{|x_0|,\dots,|x_{N-1}|,1+|\alpha|\}$ とおけばすべての $n$ で $|x_n|\le M$．
 \item $\alpha>\beta$ と仮定し $\varepsilon=(\alpha-\beta)/2$ とする．十分大きな $n$ で $x_n>\alpha-\varepsilon=\beta+\varepsilon>y_n$ となり仮定に反する．
 \item $\varepsilon>0$ に対し，十分大きな $n$ で $\alpha-\varepsilon<x_n\le z_n\le y_n<\alpha+\varepsilon$．
 \end{enumerate}
@@ -159,7 +159,11 @@ a_n=\sum_{k=0}^n\binom nk\frac1{n^k}=\sum_{k=0}^n\frac1{k!}\prod_{j=1}^{k-1}\Big
 \]
 各項は $n$ について増加し，$a_{n+1}$ は項が一つ多いので $a_n<a_{n+1}$．また $a_n\le b_n$．$b_n\le1+\sum_{k=1}^n2^{-(k-1)}<3$（$k!\ge2^{k-1}$）．
 \item $a=\lim a_n$, $b=\lim b_n$ とする．$a_n\le b_n$ から $a\le b$．逆に $m$ を固定し $n\ge m$ とすると $a_n\ge\sum_{k=0}^m\frac1{k!}\prod_{j<k}(1-\frac jn)$ で，$n\to\infty$ として（有限和の極限，命題~\ref{prop:01-limit-arith}）$a\ge b_m$．$m\to\infty$ で $a\ge b$．
-\item $e\ge b_2=2.5>2$．$e<3$：$e-b_n=\lim_m\sum_{k=n+1}^m\frac1{k!}\le\frac1{(n+1)!}\sum_{j\ge0}(n+2)^{-j}=\frac{n+2}{(n+1)!(n+1)}$ で，$n=2$ として $e\le2.5+\frac4{18}<3$．$e=p/q$（$p,q\in\N_{\ge1}$）と仮定すると，$q!(e-b_q)$ は整数で $0<q!(e-b_q)\le\frac{q+2}{(q+1)^2}<1$ となり矛盾．
+\item $e\ge b_2=2.5>2$．また $k=n+1+j$（$j\ge0$）に対し $k!=(n+1)!(n+2)\cdots(n+1+j)\ge(n+1)!(n+2)^j$ なので，幾何級数の和（$r=(n+2)^{-1}$）により
+\[
+\frac1{(n+1)!}<e-b_n=\lim_{m\to\infty}\sum_{k=n+1}^m\frac1{k!}\le\frac1{(n+1)!}\sum_{j=0}^\infty(n+2)^{-j}=\frac{n+2}{(n+1)!(n+1)}.
+\]
+$n=2$ として $e\le2.5+\frac4{18}<3$ を得る．さらに $e=p/q$（$p,q\in\N_{\ge1}$）と仮定すると，$q!e=(q-1)!p\in\Z$ かつ $q!b_q=\sum_{k=0}^q q!/k!\in\Z$ より $q!(e-b_q)$ は整数である一方，$(q+1)^2-(q+2)=q^2+q-1>0$ から $0<q!(e-b_q)\le\frac{q+2}{(q+1)^2}<1$ となり矛盾．
 \end{enumerate}
 \end{proof}
 
@@ -242,7 +246,7 @@ Archimedes 的な順序体 $F$（$\forall x\in F\ \exists n\in\N\ (n\cdot1>x)$�
 \begin{proof}
 \begin{itemize}
 \item[(a)$\Rightarrow$(b)] は定理~\ref{thm:01-monotone} の証明，(b)$\Rightarrow$(c) は定理~\ref{thm:01-bw} の証明，(c)$\Rightarrow$(d) は定理~\ref{thm:01-cauchy} の証明がそのまま $F$ で通用する（これらの証明では上限公理を単調収束定理を通してしか用いていない）．
-\item[(d)$\Rightarrow$(e)] $m\ge n$ について $|a_m-a_n|\le b_n-a_n$ なので $(a_n)$ は Cauchy 列で，(d) により $a_n\to c$．$a_m\le b_n$（$m\ge n$ では $a_m\le b_m\le b_n$）から $c\le b_n$，$(a_m)$ の単調性から $a_n\le c$．
+\item[(d)$\Rightarrow$(e)] $m\ge n$ について $a_n\le a_m\le b_m\le b_n$ より $|a_m-a_n|\le b_n-a_n$ なので $(a_n)$ は Cauchy 列で，(d) により $a_n\to c$．任意の $n$ に対し $m\ge n$ で $a_n\le a_m\le b_n$ なので命題~\ref{prop:01-limits}(3) から $a_n\le c\le b_n$，すなわち $c\in\bigcap_{n\in\N}[a_n,b_n]$．また $c'\in\bigcap_{n\in\N}[a_n,b_n]$ ならば $|c-c'|\le b_n-a_n\to0$ より $c'=c$ となり一意である．
 \item[(e)$\Rightarrow$(a)] $S$ を空でなく上に有界とし，$a_0\in S$, $b_0$ を上界とする（$a_0=b_0$ ならそれが最大元）．$c=(a_n+b_n)/2$ が上界ならば $[a_{n+1},b_{n+1}]=[a_n,c]$，そうでなければ $[c,b_n]$ とする．各 $b_n$ は上界であり，各 $a_n$ について $x\ge a_n$ となる $x\in S$ が存在する（$a_n$ を更新するのは $c$ が上界でないとき）．$b_n-a_n=2^{-n}(b_0-a_0)\to0$（Archimedes 性と $2^n\ge n$）．(e) により $s\in\bigcap[a_n,b_n]$ がある．$x\in S$ について $x\le b_n$ で $b_n-s\le b_n-a_n\to0$ なので $x\le s$．$\varepsilon>0$ に対し $b_n-a_n<\varepsilon$ となる $n$ をとると，$x\ge a_n\ge s-\varepsilon$ となる $x\in S$ がある（$x>s-\varepsilon$ を得るには $\varepsilon/2$ で行う）．補題~\ref{lem:01-sup} により $s=\sup S$．
 \end{itemize}
 \end{proof}
@@ -373,11 +377,15 @@ $(b_n)$ が狭義単調増加で $b_n\to+\infty$ とし，
 とすると，$\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}=L$．
 \end{theorem}
 \begin{proof}
-$\varepsilon>0$ に対し $N$ を，$n\ge N$ で $b_n>0$ かつ $L-\varepsilon<\frac{a_{n+1}-a_n}{b_{n+1}-b_n}<L+\varepsilon$ となるようにとる．$b_{n+1}-b_n>0$ を掛けて $n=N,\dots,m-1$ について加えると
+$\varepsilon>0$ に対し $N$ を，$n\ge N$ で $b_n>0$ かつ $L-\varepsilon<\frac{a_{n+1}-a_n}{b_{n+1}-b_n}<L+\varepsilon$ となるようにとる．任意の $m>N$ に対し，$b_{n+1}-b_n>0$ を掛けて $n=N,\dots,m-1$ について加えると
 \[
 (L-\varepsilon)(b_m-b_N)<a_m-a_N<(L+\varepsilon)(b_m-b_N).
 \]
-$b_m$ で割ると $\Bigl|\frac{a_m}{b_m}-L\Bigr|<\varepsilon+\frac{|a_N|+|L|b_N+\varepsilon b_N}{b_m}$ で，第 2 項は $m\to\infty$ で $0$ に収束する（$b_m\to+\infty$）．よって十分大きな $m$ で $|a_m/b_m-L|<2\varepsilon$．
+両辺に $a_N-Lb_m$ を加えて整理すると
+\[
+|a_m-Lb_m|<\varepsilon b_m+|a_N|+|L|b_N+\varepsilon b_N
+\]
+を得る（$b_N>0$ より $|(L\pm\varepsilon)b_N|\le(|L|+\varepsilon)b_N$）．両辺を $b_m>0$ で割れば $\Bigl|\frac{a_m}{b_m}-L\Bigr|<\varepsilon+\frac{|a_N|+|L|b_N+\varepsilon b_N}{b_m}$ となり，第 2 項は $b_m\to+\infty$ より $m\to\infty$ で $0$ に収束する．よって十分大きな $m$ で $|a_m/b_m-L|<2\varepsilon$．
 \end{proof}
 
 \begin{corollary}[Cesàro 平均]\label{cor:01-cesaro}
