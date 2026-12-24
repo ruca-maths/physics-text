@@ -89,23 +89,29 @@ u(\phi)=\frac{\sin\phi}{b}+\frac{m}{b^2}(1+\cos^2\phi)+O(\varepsilon^2/b)
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
   \begin{scope}
-    \draw[->] (0,0) -- (4.2,0) node[right,font=\small]{$r/m$};
+    \draw[->] (0,0) -- (4.6,0) node[right,font=\small]{$r$};
     \draw[->] (0,-0.4) -- (0,2.1) node[above,font=\small]{$V_{\mathrm{eff}}$};
-    \draw[thick,blue!75!black] (0.5,0.0) .. controls (1.1,2.0) and (1.5,2.0) .. (2.1,0.48)
-      .. controls (2.5,-0.15) and (3.2,-0.1) .. (4.0,0.0);
-    \draw[dashed,red!75!black] (1.35,0) node[below,font=\footnotesize]{$3m$} -- (1.35,1.6);
-    \draw[dashed] (2.4,0) node[below,font=\footnotesize]{$6m$} -- (2.4,0.58);
-    \node[font=\footnotesize] at (2.1,-0.75) {(a) 有効ポテンシャル（光子球・ISCO）};
+    \draw[thick,green!45!black,domain=2.0:9.4,samples=80] plot ({0.45*\x},{1.7*(1-2/\x)*(1+12/(\x*\x))});
+    \draw[thick,blue!75!black,domain=2.0:9.4,samples=80] plot ({0.45*\x},{1.7*(1-2/\x)*12/(\x*\x)});
+    \draw[dashed,red!75!black] (1.35,0) node[below,font=\footnotesize]{$3m$} -- (1.35,0.756);
+    \fill[red!75!black] (1.35,0.756) circle (1.8pt);
+    \draw[dashed] (2.7,0) node[below,font=\footnotesize]{$6m$} -- (2.7,1.511);
+    \fill (2.7,1.511) circle (1.8pt);
+    \node[font=\scriptsize,green!35!black] at (3.1,1.86) {粒子（$\kappa=1,\ L^2=12m^2$）};
+    \node[font=\scriptsize,blue!75!black] at (3.55,0.62) {光（$\kappa=0$）};
+    \node[font=\footnotesize] at (2.1,-0.95) {(a) 有効ポテンシャル（光子球・ISCO）};
   \end{scope}
-  \begin{scope}[shift={(7.0,0.75)}]
+  \begin{scope}[shift={(8.0,0.75)}]
     \fill[orange!60] (0,0) circle (0.33);
     \node[font=\footnotesize] at (0,-0.55) {$M$};
-    \draw[dashed] (-2.1,0.88) -- (2.1,0.88);
-    \draw[dashed] (-0.3,0.96) -- (2.1,0.2);
-    \draw[thick,red!75!black,->] (-2.1,0.88) .. controls (-0.3,0.85) and (0.3,0.80) .. (2.1,0.2);
+    \draw[dashed] (-2.1,0.88) -- (2.3,0.88);
+    \draw[dashed] (-0.3,0.984) -- (2.1,0.2);
+    \draw[thick,red!75!black,->] (-2.1,0.88) .. controls (-0.3,0.88) and (0.5,0.72) .. (2.1,0.2);
+    \draw[dotted] (-2.1,0) -- (-0.33,0);
     \draw[<->] (-1.55,0) -- (-1.55,0.88) node[midway,left,font=\footnotesize]{$b$};
-    \node[font=\footnotesize,right] at (0.95,0.72) {$\Delta\phi \approx \frac{4m}{b}$};
-    \node[font=\footnotesize] at (0,-1.5) {(b) 光の重力屈折};
+    \draw (1.9,0.88) arc (0:-18:1.88);
+    \node[font=\footnotesize] at (1.2,1.25) {$\Delta\phi \approx \frac{4m}{b}$};
+    \node[font=\footnotesize] at (0,-1.70) {(b) 光の重力屈折};
   \end{scope}
 \end{tikzpicture}
 \caption{Schwarzschild 時空の有効ポテンシャル $V_{\mathrm{eff}}(r)$（左）と光の重力屈折（右）．}\label{fig:42-eff-light-deflection}
