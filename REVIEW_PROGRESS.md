@@ -1177,3 +1177,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch14/s03b.tex`・`ch14/s04.tex`（第 14 章 放物型方程式・双曲型方程式，計 268 行）の Agent 2 から開始
+
+### Batch 60: `ch14/s03b.tex`・`ch14/s04.tex`（\S 14.6 放物型方程式：熱方程式・熱核と平滑化効果・\S 14.7 波動方程式：エネルギー評価と有限伝播速度・球面平均法と強 Huygens の原理）
+- **Open Issues (ch14)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:14-parabolic-cylinder`・`fig:14-wave-cone`・`fig:14-descent-huygens` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch14/s03b.tex`・`ch14/s04.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch14/s03b.tex` 三大類型表の 11.01pt 超過を `\tabcolsep=4pt`・列幅調整で解消，`ch14/s04.tex` の `thm:14-kirchhoff` 主張 8.22pt・証明 17.41pt 超過を `align*` 改行で解消済み）および `STATIC_CHECK_OK`（`s03b.tex`: `90 lines, begin/end=12/12, brace_diff=0, $=266 (even), labels=6, refs=34`；`s04.tex`: `191 lines, begin/end=30/30, brace_diff=0, $=496 (even), labels=12, refs=28`；全 5,553 ラベルに対する未定義 `\ref` 0 件・`ch14` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 2 件（`rem:14-pde-types`, `rem:14-wave-causality`）・索引 3 件（`放物型方程式`, `有限伝播速度`, `Darboux の方程式`）・`thm:14-heat` の `enumerate` 整形・`rem:14-pde-types` の「$C_0$ 群」語順修正および逆向き熱方程式の不適切性評価の厳密化・`on` 英語混在の日本語化・`cor:14-huygens` の `\emph{...}：` 句読点統一・`ex:14-s4-dalembert` の解答補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch14/s05.tex`・`ch14/s06.tex`・`ch14/s99.tex`（第 14 章 残部，計 148 行；完了で `ch14_pde_functional_analytic.tex` 全章完結）の Agent 2 から開始
