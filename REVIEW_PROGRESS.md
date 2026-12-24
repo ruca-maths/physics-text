@@ -1217,7 +1217,7 @@
 ### Batch 62: `ch15/s00.tex`〜`ch15/s05.tex`（第 15 章 導入・\S 15.1 Banach 環とスペクトル・\S 15.2 可換 Banach 環の Gelfand 理論・\S 15.3 C* 環と可換 Gelfand--Naimark の定理・\S 15.4 Gelfand 双対・\S 15.5 連続関数計算と正元）
 - **Open Issues (ch15)**: 0 件（`gh issue list` 実測確認済み）
 - [x] Agent 2（構成・記述品質）
-- [ ] Agent 3（不足内容の確認・補完）
+- [x] Agent 3（不足内容の確認・補完）
 - [ ] Agent 1 (Full)（厳密性監査・誤り検証）
 - [ ] Agent 7（証明の行間埋め）
 - [ ] Agent 6（具体例・反例作成）
