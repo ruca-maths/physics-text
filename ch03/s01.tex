@@ -30,12 +30,17 @@ $\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$�
 有限次元実線形空間上の任意の二つのノルムは同値である．
 \end{theorem}
 \begin{proof}
-基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
+次元 $n=0$ ならば自明ゆえ $n\ge1$ とする．基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
 \emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
 
-\emph{連続性．} $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．
+\emph{Lipschitz 評価．} 三角不等式より $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．同様に $|\norm x_\infty-\norm y_\infty|\le\norm{x-y}_\infty$．
 
-\emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}\to x$ を得る．$\norm\cdot_\infty$ の連続性から $\norm x_\infty=1$，$N$ の連続性から $N(x)=m$．$x\ne0$ なので $c\defeq m>0$ で，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+\emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}$ とその極限 $x\in\R^n$ を得る．このとき $\norm{x^{(k_l)}-x}_\infty=\max_j|x_j^{(k_l)}-x_j|\to0$ であるから，上の Lipschitz 評価により
+\[
+|\norm{x^{(k_l)}}_\infty-\norm x_\infty|\le\norm{x^{(k_l)}-x}_\infty\to0,\qquad
+|N(x^{(k_l)})-N(x)|\le C\norm{x^{(k_l)}-x}_\infty\to0
+\]
+となり，$\norm x_\infty=1$ および $N(x)=m$ を得る．$x\ne0$ なので $c\defeq m=N(x)>0$ であり，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
 \end{proof}
 
 したがって $\R^n$ の開集合・収束・連続性・有界性などは，どのノルムを用いても同じである．以下では主に Euclid ノルム $\norm\cdot$ を用いる．
@@ -88,6 +93,7 @@ $\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$
 \end{definition}
 
 \begin{definition}[多変数関数の極限]\label{def:03-limit}
+\index{しゅうせきてん@集積点}\index{きょくげん@極限}%
 $A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対し $(B(a,\delta)\setminus\{a\})\cap A\ne\emptyset$ となる点）において，$f\colon A\to\R^m$ が $x\to a$ で $L\in\R^m$ に収束する（$\lim_{x\to a}f(x)=L$）とは，
 \[
 \forall\varepsilon>0\ \exists\delta>0\ \forall x\in A\quad\bigl(0<\norm{x-a}<\delta\Rightarrow\norm{f(x)-L}<\varepsilon\bigr)
@@ -165,6 +171,7 @@ $K\subset\R^n$ をコンパクト，$f\colon K\to\R^m$ を連続とする．
 コンパクト集合 $K$ の開被覆が与えられたとき，十分小さな部分集合は必ずどれか一つの開集合に丸ごと収まる．この閾値を保証するのが次の補題であり，\S\ref{sec:03-6} の Lebesgue の可積分判定（定理~\ref{thm:03-lebesgue-criterion}）で要となる．
 
 \begin{lemma}[Lebesgue 数]\label{lem:03-lebesgue-number}
+\index{Lebesgueすう@Lebesgue 数}%
 コンパクト集合 $K\subset\R^n$ の開被覆 $\{U_\alpha\}$ に対し，
 \[
 \exists\delta>0\ \ \forall S\subset K\quad\bigl(\operatorname{diam}S<\delta\ \Rightarrow\ \exists\alpha\ \ S\subset U_\alpha\bigr).
@@ -204,6 +211,10 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため）．
 \end{remark}
 
+\begin{physics}
+力学における保存力場や電磁気学の静電場・ベクトルポテンシャルの存在は，力の場が定義される領域の形状に敏感である．\S\ref{sec:03-5} で示すように，星形領域上では局所的な無回転条件（$\operatorname{rot} F=0$）から大域的なポテンシャルの存在が従う．一方，$\R^2\setminus\{0\}$ のように「穴」をもつ領域（たとえば無限長直線電流のまわりの空間から導線を除いた領域）では，局所的に渦度が $0$ でも一周線積分が $0$ にならない場が存在し，大域的なポテンシャルの存在に対する位相的障害が生じる（一般の多様体上では de Rham コホモロジーによって定式化される；\chref{ch:18}，\chref{ch:20}）．
+\end{physics}
+
 一方，一般の位相空間（\chref{ch:05}）では，道による連結性よりも「交わらない二つの開集合に分けられない」という次の定義が基本となる．
 
 \begin{definition}[連結性]\label{def:03-connected-def}
@@ -241,7 +252,18 @@ $\bar A=A\cup(\{0\}\times[-1,1])$．$(0,0)$ から $(1,\sin1)$ への道 $\gamma
 $M_n(\R)$ 上の作用素ノルムと $\norm A_{\mathrm{HS}}=(\sum a_{ij}^2)^{1/2}$ について，$\norm A\le\norm A_{\mathrm{HS}}\le\sqrt n\norm A$ を示せ．
 \end{exercise}
 \begin{solution}
-\chref{ch:02} 演習~\ref{ex:02-s9-trace-ip}．
+任意の $x\in\R^n$ に対し Cauchy--Schwarz の不等式より
+\[
+\norm{Ax}^2=\sum_{i=1}^n\Bigl(\sum_{j=1}^n a_{ij}x_j\Bigr)^2
+\le\sum_{i=1}^n\Bigl(\sum_{j=1}^n a_{ij}^2\Bigr)\Bigl(\sum_{j=1}^n x_j^2\Bigr)
+=\norm A_{\mathrm{HS}}^2\norm x^2
+\]
+であるから $\norm A\le\norm A_{\mathrm{HS}}$．また標準基底 $e_1,\dots,e_n$（$\norm{e_j}=1$）を用いると
+\[
+\norm A_{\mathrm{HS}}^2=\sum_{j=1}^n\sum_{i=1}^n a_{ij}^2=\sum_{j=1}^n\norm{Ae_j}^2
+\le\sum_{j=1}^n\norm A^2\norm{e_j}^2=n\norm A^2
+\]
+であるから $\norm A_{\mathrm{HS}}\le\sqrt n\norm A$（\chref{ch:02} 演習~\ref{ex:02-s9-trace-ip} も参照）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s1-compact-union}
