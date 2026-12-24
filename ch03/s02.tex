@@ -76,7 +76,7 @@ $m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\pa
 \begin{example}[偏微分可能だが微分可能でない関数]\label{ex:03-partial-not-diff}
 \begin{enumerate}
 \item $f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．
-\item $g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$ は原点で連続かつすべての方向微分 $\partial_vg(0)=v_1^2v_2/\norm v^2$ をもつが，これは $v$ について線形でないので全微分可能でない．
+\item $g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$ は原点で連続かつすべての方向微分（$v\ne0$ で $\partial_vg(0)=v_1^2v_2/\norm v^2$，$\partial_0g(0)=0$）をもつが，これは $v$ について線形でないので全微分可能でない．
 \end{enumerate}
 \end{example}
 
@@ -85,9 +85,9 @@ $m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\pa
 1 変数の場合と同様に，全微分についても線形性・積の法則・双線形写像の微分および連鎖律が成り立つ．これらを順に確立する．
 
 \begin{proposition}[線形性と積の微分]\label{prop:03-diff-rules}
-$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a$ で微分可能ならば，$af+bg$, $\varphi f$, $f\cdot g$ も微分可能で
+$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a\in U$ で微分可能であり，$\alpha,\beta\in\R$ とすると，$\alpha f+\beta g$, $\varphi f$, $f\cdot g$ も $a$ で微分可能で
 \[
-D(af+bg)=aDf+bDg,\quad D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h,
+D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a),\quad D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h,
 \]
 \[
 D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h).
@@ -139,11 +139,11 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．�
 \end{example}
 
 \begin{physics}
-質点の軌道 $\gamma\colon I\to U\subset\R^3$（微分可能）に沿ってスカラーポテンシャル $V\in C^1(U)$ を評価すると，連鎖律（定理~\ref{thm:03-chain}）により
+開区間 $I\subset\R$ 上の微分可能な軌道 $\gamma\colon I\to U\subset\R^3$ に沿ってスカラーポテンシャル $V\in C^1(U)$ を評価すると，連鎖律（定理~\ref{thm:03-chain}）により
 \[
 \frac{\dd}{\dd t}(V\circ\gamma)(t)=\nabla V(\gamma(t))\cdot\dot\gamma(t)
 \]
-が成り立つ．Newton の運動方程式 $m\ddot\gamma=-\nabla V(\gamma)$ の下では，全エネルギー $E(t)\defeq\frac12m\norm{\dot\gamma(t)}^2+V(\gamma(t))$ の時間微分が $\dot E=m\dot\gamma\cdot\ddot\gamma+\nabla V(\gamma)\cdot\dot\gamma=0$ となり，力学エネルギー保存則（\S\ref{sec:03-5}）が直ちに導かれる．また物理学で頻繁に書かれる「全微分 $\dd f=\sum_j\frac{\partial f}{\partial x_j}\dd x_j$」は，本書では無限小量ではなく線形写像 $Df(a)\colon h\mapsto\sum_j\partial_j f(a)h_j$（あるいは後の \chref{ch:18} の微分 1 形式）として正確に定式化する．
+が成り立つ．さらに $\gamma$ が 2 回微分可能で，定数質量 $m>0$ に対する Newton の運動方程式 $m\ddot\gamma=-\nabla V(\gamma)$ を満たす下では，全エネルギー $E(t)\defeq\frac12m\norm{\dot\gamma(t)}^2+V(\gamma(t))$ の時間微分が $\dot E=m\dot\gamma\cdot\ddot\gamma+\nabla V(\gamma)\cdot\dot\gamma=0$ となり，力学エネルギー保存則（\S\ref{sec:03-5}）が直ちに導かれる．また物理学で頻繁に書かれる「全微分 $\dd f=\sum_j\frac{\partial f}{\partial x_j}\dd x_j$」は，本書では無限小量ではなく線形写像 $Df(a)\colon h\mapsto\sum_j\partial_j f(a)h_j$（あるいは後の \chref{ch:18} の微分 1 形式）として正確に定式化する．
 \end{physics}
 
 \subsection{\texorpdfstring{$C^1$}{C1} 級写像}
@@ -211,7 +211,7 @@ $u=f(y)-f(x)$ とし $\varphi(t)=u\cdot f(x+t(y-x))$ とおく．連鎖律によ
 \[
 \norm u^2=\varphi(1)-\varphi(0)=\varphi'(\tau)=u\cdot Df(z)(y-x)\le\norm u\,\norm{Df(z)}\,\norm{y-x},
 \]
-ここで $z=x+\tau(y-x)$．
+ここで $z=x+\tau(y-x)$．$u=0$ のとき主張は自明であり，$u\ne0$ のときは両辺を $\norm u$ で割って結論を得る．
 
 最後の主張：$f(x)=c$ となる点の集合は閉（連続性），かつ開（各点の球の上で定数）であり，領域の弧状連結性から $U$ 全体（命題~\ref{prop:03-connected} の議論）．
 \end{proof}
