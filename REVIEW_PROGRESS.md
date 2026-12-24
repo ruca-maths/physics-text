@@ -172,3 +172,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch01/s06.tex`（\S 1.6 積分）の Agent 2 から開始
+
+### Batch 4: `ch01/s06.tex`–`ch01/s07.tex`（\S 1.6 Riemann 積分・\S 1.7 関数列と関数項級数）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s06.tex`, `ch01/s07.tex`)**: `STATIC_CHECK_OK`（`s06.tex`: `begin/end=60/60, brace_diff=0, $=842 (even), labels=24, refs=24`；`s07.tex`: `begin/end=69/69, brace_diff=0, $=1092 (even), labels=26, refs=39`；新設図 `fig:01-integral-test`・新設反例 `cex:01-ftc-continuity`・新設例 `ex:01-bernstein-x2` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s08.tex`（\S 1.8 初等関数）の Agent 2 から開始

@@ -5,7 +5,7 @@
 \subsection{各点収束と一様収束}
 
 \begin{definition}[各点収束・一様収束]\label{def:01-uniform}
-\index{いちようのるむ@一様ノルム}%
+\index{かくてんしゅうそく@各点収束}\index{いちようしゅうそく@一様収束}\index{いちようのるむ@一様ノルム}%
 \begin{align*}
 f_n\to f\ \text{（各点収束）}&\quad\defiff\quad\forall x\in D\ \ \forall\varepsilon>0\ \ \exists N\ \ \forall n\ge N\ \ |f_n(x)-f(x)|<\varepsilon,\\
 f_n\rightrightarrows f\ \text{（一様収束）}&\quad\defiff\quad\forall\varepsilon>0\ \ \exists N\ \ \forall n\ge N\ \ \forall x\in D\ \ |f_n(x)-f(x)|<\varepsilon.
@@ -93,10 +93,15 @@ f_n\rightrightarrows f\quad\Longleftrightarrow\quad\lim_{n\to\infty}\norm{f_n-f}
 \]
 \end{proposition}
 \begin{proof}
-($\Rightarrow$) 三角不等式．($\Leftarrow$) 各 $x$ で $(f_n(x))$ は Cauchy 列なので $f(x)=\lim f_n(x)$ が定まる．$|f_m(x)-f_n(x)|<\varepsilon$（$m,n\ge N$）で $m\to\infty$ とすると $|f(x)-f_n(x)|\le\varepsilon$ がすべての $x$ で成り立つ．
+\begin{itemize}
+\item[$(\Rightarrow)$] $\varepsilon>0$ に対し $\norm{f_n-f}_\infty<\varepsilon/2$（$n\ge N$）とすれば，$m,n\ge N$ で $\norm{f_m-f_n}_\infty\le\norm{f_m-f}_\infty+\norm{f-f_n}_\infty<\varepsilon$．
+\item[$(\Leftarrow)$] 各 $x$ で $(f_n(x))$ は Cauchy 列なので $f(x)=\lim f_n(x)$ が定まる．$|f_m(x)-f_n(x)|<\varepsilon$（$m,n\ge N$）で $m\to\infty$ とすると $|f(x)-f_n(x)|\le\varepsilon$ がすべての $x$ で成り立つ．
+\end{itemize}
 \end{proof}
 
 \subsection{極限操作の交換}
+
+例~\ref{ex:01-pointwise-not-uniform} で見たように，各点収束では極限と連続性・積分・微分の交換が一般に破綻する．一様収束の仮定の下でこれら三つの交換定理を順に証明し，さらにパラメータを含む積分および広義積分へ拡張する．
 
 \begin{theorem}[一様収束と連続性]\label{thm:01-unif-limit}
 $f_n\rightrightarrows f$ で各 $f_n$ が $c\in D$ で連続ならば，$f$ は $c$ で連続である．すなわち $D$ の集積点 $c$ について
@@ -120,7 +125,7 @@ $f_n\in\mathcal R([a,b])$, $f_n\rightrightarrows f$ ならば $f\in\mathcal R([a
 さらに $F_n(x)=\int_a^xf_n$ は $F(x)=\int_a^xf$ に一様収束する．
 \end{theorem}
 \begin{proof}
-$\varepsilon_n=\norm{f_n-f}_\infty$ とすると $f_n-\varepsilon_n\le f\le f_n+\varepsilon_n$ なので，$f$ は有界で，任意の分割について $U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\varepsilon_n(b-a)$．$n$ を固定して $P$ を選べば可積分．$\bigl|\int_a^xf_n-\int_a^xf\bigr|\le\varepsilon_n(b-a)$．
+$\varepsilon_n=\norm{f_n-f}_\infty$ とすると $f_n-\varepsilon_n\le f\le f_n+\varepsilon_n$ なので，$f$ は有界で，任意の分割について $U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\varepsilon_n(b-a)$．与えられた $\varepsilon>0$ に対し $\varepsilon_n<\varepsilon/(4(b-a))$ なる $n$ を固定し，次に $U(f_n,P)-L(f_n,P)<\varepsilon/2$ なる分割 $P$ を選べば $U(f,P)-L(f,P)<\varepsilon$ となるため $f\in\mathcal R([a,b])$（命題~\ref{prop:01-riemann-crit}）．さらに任意の $x\in[a,b]$ で $\bigl|\int_a^xf_n-\int_a^xf\bigr|\le\int_a^x|f_n-f|\le\varepsilon_n(b-a)\to0$．
 \end{proof}
 
 \begin{theorem}[Dini の定理]\label{thm:01-dini}
@@ -187,11 +192,15 @@ F'(t)=\int_a^b\partial_t f(x,t)\,\dd x\qquad(t\in[c,d]).
 \end{enumerate}
 \end{proof}
 
+\begin{remark}
+定理~\ref{thm:01-leibniz-integral}(2) の積分記号下の微分は，物理学ではパラメータ微分による定積分の計算法として頻繁に用いられる（例：分配関数 $Z(\beta)$ の $\beta$ 微分から平均エネルギーを得る操作や，\chref{ch:03} における Gauss 積分のパラメータ微分）．ただし被積分関数が特異性をもつ場合や積分範囲が非有界な場合は，次定理の支配関数による一様収束の確認が不可欠である．
+\end{remark}
+
 \begin{theorem}[広義積分の一様収束と Weierstrass の M 判定法（積分版）]\label{thm:01-improper-unif}
 区間 $I\subset\R$ と $f\colon[a,\infty)\times I\to\R$ について，各 $(R,t)\in(a,\infty)\times I$ で $f(\cdot,t)\in\mathcal R([a,R])$ とし，$F_R(t)\defeq\int_a^R f(x,t)\,\dd x$ とおく．
 \begin{enumerate}
-\item （積分版 Weierstrass の M 判定法）非負関数 $g\colon[a,\infty)\to[0,\infty)$ が存在して $\sup_{t\in I}|f(x,t)|\le g(x)$（$\forall x\ge a$）かつ $\int_a^\infty g(x)\,\dd x<\infty$ ならば，$F(t)\defeq\int_a^\infty f(x,t)\,\dd x$ はすべての $t\in I$ で収束し，$R\to\infty$ で $F_R\rightrightarrows F$（$I$ 上の一様収束：$\sup_{t\in I}|F(t)-F_R(t)|\to0$）が成り立つ．とくに $f$ が $[a,\infty)\times I$ 上で連続ならば，$F$ も $I$ 上で連続である．
-\item $f$ および $\partial_t f$ が $[a,\infty)\times I$ 上で連続で，$F(t)=\int_a^\infty f(x,t)\,\dd x$ が各点収束し，さらに $|\partial_t f(x,t)|\le h(x)$（$\forall (x,t)\in[a,\infty)\times I$）かつ $\int_a^\infty h(x)\,\dd x<\infty$ ならば，$F\in C^1(I)$ であり $F'(t)=\int_a^\infty\partial_t f(x,t)\,\dd x$ が成り立つ．
+\item （積分版 Weierstrass の M 判定法）各 $R>a$ で $g\in\mathcal R([a,R])$ である非負関数 $g\colon[a,\infty)\to[0,\infty)$ が存在して $\sup_{t\in I}|f(x,t)|\le g(x)$（$\forall x\ge a$）かつ $\int_a^\infty g(x)\,\dd x<\infty$ ならば，$F(t)\defeq\int_a^\infty f(x,t)\,\dd x$ はすべての $t\in I$ で収束し，$R\to\infty$ で $F_R\rightrightarrows F$（$I$ 上の一様収束：$\sup_{t\in I}|F(t)-F_R(t)|\to0$）が成り立つ．とくに $f$ が $[a,\infty)\times I$ 上で連続ならば，$F$ も $I$ 上で連続である．
+\item $f$ および $\partial_t f$ が $[a,\infty)\times I$ 上で連続で，$F(t)=\int_a^\infty f(x,t)\,\dd x$ が各点収束し，さらに各 $R>a$ で $h\in\mathcal R([a,R])$ かつ $\int_a^\infty h(x)\,\dd x<\infty$ なる非負関数 $h$ で $|\partial_t f(x,t)|\le h(x)$（$\forall (x,t)\in[a,\infty)\times I$）を満たすものが存在するならば，$F\in C^1(I)$ であり $F'(t)=\int_a^\infty\partial_t f(x,t)\,\dd x$ が成り立つ．
 \end{enumerate}
 （左端が特異な広義積分 $\int_a^b f(x,t)\,\dd x$ についても $\int_{a+\varepsilon}^b$ をとることで全く同様の結果が成り立つ．）
 \end{theorem}
@@ -203,6 +212,8 @@ F'(t)=\int_a^b\partial_t f(x,t)\,\dd x\qquad(t\in[c,d]).
 \end{proof}
 
 \subsection{関数項級数}
+
+関数項級数の収束は部分和の関数列の収束として定まるため，前項の交換定理をそのまま適用して項別積分・項別微分を正当化できる．
 
 \begin{definition}
 関数列 $(u_k)$ について，部分和 $S_n=\sum_{k=0}^nu_k$ が $S$ に各点（一様）収束するとき，関数項級数 $\sum_ku_k$ は $S$ に各点（一様）収束するという．
@@ -228,6 +239,8 @@ $\bigl\|\sum_{k=m+1}^nu_k\bigr\|_\infty\le\sum_{k=m+1}^nM_k$ と命題~\ref{prop
 
 \subsection{冪級数}
 
+解析学と物理学で最も重要な関数項級数は冪級数である．収束領域が中心からの距離で特徴づけられ，内部では任意回項別微分・項別積分が可能になる．
+
 \begin{definition}[冪級数と収束半径]
 \index{べききゅうすう@冪級数}\index{しゅうそくはんけい@収束半径}\index{Cauchy-Hadamardのこうしき@Cauchy--Hadamard の公式}%
 $a_k\in\R$, $x_0\in\R$ について $\sum_{k=0}^\infty a_k(x-x_0)^k$ を\textbf{冪級数}という．\textbf{収束半径}を
@@ -247,15 +260,15 @@ R\defeq\frac1{\limsup_{k\to\infty}|a_k|^{1/k}}\in[0,\infty]\qquad(1/0=\infty,\ 1
 f^{(n)}(x)=\sum_{k=n}^\infty\frac{k!}{(k-n)!}a_k(x-x_0)^{k-n},\qquad a_n=\frac{f^{(n)}(x_0)}{n!}.
 \]
 \item 項別積分：$|x-x_0|<R$ について $\int_{x_0}^xf=\sum_k\frac{a_k}{k+1}(x-x_0)^{k+1}$．
-\item（一致の定理）$R>0$ で，$x_n\to x_0$（$x_n\ne x_0$）について $f(x_n)=0$ ならば，すべての $a_k=0$．
+\item（一致の定理）\index{いっちのていり@一致の定理}$R>0$ で，$x_n\to x_0$（$x_n\ne x_0$）について $f(x_n)=0$ ならば，すべての $a_k=0$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
 \item $\limsup|a_k(x-x_0)^k|^{1/k}=|x-x_0|/R$ で，根判定法（定理~\ref{thm:01-ratio-root}）．
-\item $\sum|a_k|r^k<\infty$ と M 判定法．
+\item $\sum|a_k|r^k<\infty$ より M 判定法を適用する．
 \item 項別微分した級数は $\sum_{j=0}^\infty(j+1)a_{j+1}(x-x_0)^j$ である．$\limsup_k(k|a_k|)^{1/k}=\limsup_k|a_k|^{1/k}$（$k^{1/k}\to1$，命題~\ref{prop:01-important-limits}）なので，$\sum_kka_ky^k$ の収束半径は $R$ であり，$y\ne0$ では $\sum_kka_ky^{k-1}=y^{-1}\sum_kka_ky^k$ と $\sum_kka_ky^k$ は同時に収束する．よって項別微分した級数の収束半径も $R$ である．$|x-x_0|<r<R$ で (2) と系~\ref{cor:01-termwise}(2) を繰り返し用いる．$x=x_0$ を代入して $f^{(n)}(x_0)=n!a_n$．
-\item 系~\ref{cor:01-termwise}(1)．
+\item 系~\ref{cor:01-termwise}(1) による．
 \item $a_m$ を最初の $0$ でない係数とすると $f(x)=(x-x_0)^m g(x)$, $g(x_0)=a_m\ne0$ で $g$ は連続なので，$x_0$ の近くで $f(x)\ne0$（$x\ne x_0$）となり矛盾．
 \end{enumerate}
 \end{proof}
@@ -280,12 +293,15 @@ $\sum_ka_k$ が収束すれば，冪級数 $f(x)=\sum_ka_kx^k$ は $[0,1]$ 上�
 \]
 \end{theorem}
 \begin{proof}
-Abel の判定法（命題~\ref{prop:01-abel}(3)）の証明を一様に行う：$r_n=\sum_{k>n}a_k\to0$ とし，$\sum_{k=m}^na_kx^k$ に Abel の総和公式を $A_k=-r_k$ として適用すると，$b_k=x^k$ が単調で $0\le b_k\le1$ なので $\bigl|\sum_{k=m}^na_kx^k\bigr|\le3\sup_{k\ge m-1}|r_k|$（$x$ によらない）．よって一様 Cauchy 条件が成り立ち，連続性（定理~\ref{thm:01-unif-limit}）から結論．
+Abel の判定法（命題~\ref{prop:01-abel}(3)）の証明を一様に行う：$r_n=\sum_{k>n}a_k\to0$ とし，$\sum_{k=m}^na_kx^k$ に Abel の総和公式を $A_k=-r_k$ として適用すると，$b_k=x^k$ が単調で $0\le b_k\le1$ なので $\bigl|\sum_{k=m}^na_kx^k\bigr|\le3\sup_{k\ge m-1}|r_k|$（$x$ によらない）．よって一様 Cauchy 条件が成り立ち，連続性（定理~\ref{thm:01-unif-limit}）から結論を得る．
 \end{proof}
 
 \subsection{Weierstrass の近似定理}
 
+すべての連続関数が冪級数で表せるわけではないが，有界閉区間上では多項式の列によって一様近似できる．
+
 \begin{theorem}[Weierstrass の近似定理]\label{thm:01-weierstrass-approx}
+\index{Bernsteinたこうしき@Bernstein 多項式}%
 $f\in C([a,b])$ ならば，多項式の列 $p_n$ で $p_n\rightrightarrows f$ となるものが存在する．具体的に $[a,b]=[0,1]$ のとき，\textbf{Bernstein 多項式}
 \[
 B_n(f)(x)\defeq\sum_{k=0}^nf\Bigl(\frac kn\Bigr)\binom nkx^k(1-x)^{n-k}
@@ -299,7 +315,7 @@ B_n(f)(x)\defeq\sum_{k=0}^nf\Bigl(\frac kn\Bigr)\binom nkx^k(1-x)^{n-k}
 \[
 \sum_kb_k=1,\qquad\sum_kkb_k=nx,\qquad\sum_kk(k-1)b_k=n(n-1)x^2
 \]
-（$(x+y)^n$ を $x$ で 1 回，2 回微分して $y=1-x$ を代入）．よって $\sum_k(k-nx)^2b_k=nx(1-x)\le n/4$．$\varepsilon>0$ に対し，一様連続性から $|s-t|<\delta\Rightarrow|f(s)-f(t)|<\varepsilon$，$\norm f_\infty=M$ とする．
+（$(x+y)^n$ を $x$ で 1 回，2 回微分して $y=1-x$ を代入）．よって $\sum_k(k-nx)^2b_k=\sum_k(k(k-1)+k-2nkx+n^2x^2)b_k=n(n-1)x^2+nx-2n^2x^2+n^2x^2=nx(1-x)\le n/4$（$x(1-x)=\frac14-(x-\frac12)^2\le\frac14$）．$\varepsilon>0$ に対し，一様連続性から $|s-t|<\delta\Rightarrow|f(s)-f(t)|<\varepsilon$，$\norm f_\infty=M$ とする．
 \begin{align*}
 |B_n(f)(x)-f(x)|&\le\sum_{|k/n-x|<\delta}\varepsilon b_k+\sum_{|k/n-x|\ge\delta}2Mb_k\\
 &\le\varepsilon+2M\sum_k\frac{(k-nx)^2}{n^2\delta^2}b_k\le\varepsilon+\frac{M}{2n\delta^2}.
@@ -307,7 +323,17 @@ B_n(f)(x)\defeq\sum_{k=0}^nf\Bigl(\frac kn\Bigr)\binom nkx^k(1-x)^{n-k}
 $n>M/(2\varepsilon\delta^2)$ で $\norm{B_n(f)-f}_\infty<2\varepsilon$．
 \end{proof}
 
+\begin{example}[Bernstein 多項式の一様収束誤差]\label{ex:01-bernstein-x2}
+$[0,1]$ 上の関数 $f(x)=x^2$ に対し，定理~\ref{thm:01-weierstrass-approx} の証明で得た恒等式を用いると
+\[
+B_n(f)(x)=\sum_{k=0}^n\frac{k^2}{n^2}b_k(x)=\frac{n(n-1)x^2+nx}{n^2}=x^2+\frac{x(1-x)}{n}
+\]
+となる．したがって $\norm{B_n(f)-f}_\infty=\sup_{x\in[0,1]}\frac{x(1-x)}{n}=\frac{1}{4n}\to 0$（$n\to\infty$）と一様収束が具体的な誤差評価付きで確認できる．
+\end{example}
+
 \subsection{至る所微分不可能な連続関数}
+
+最後に，連続関数の一様収束極限は連続性を保つ（定理~\ref{thm:01-unif-limit}）一方，微分可能性は全く保たないことを極端な例で構成的に示す．
 
 \begin{proposition}[至る所微分不可能な連続関数]\label{prop:01-nowhere}
 $\phi(x)=\operatorname{dist}(x,\Z)=\min_{m\in\Z}|x-m|$ とし，
