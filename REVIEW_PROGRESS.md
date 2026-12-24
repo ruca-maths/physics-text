@@ -583,3 +583,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch05/s03.tex`〜`ch05/s05.tex`（計 362 行）の Agent 2 から開始
+
+### Batch 27: `ch05/s03.tex`〜`ch05/s05.tex`（\S 5.3 収束：ネットとフィルター・\S 5.4 分離公理・Urysohn の補題・Tietze の拡張定理・\S 5.5 コンパクト性）
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s03.tex`, `ch05/s04.tex`, `ch05/s05.tex`)**: `STATIC_CHECK_OK`（`s03.tex`: `124 lines, begin/end=28/28, env_errs=[], brace_diff=0, $=404 (even), labels=10, refs=15`；`s04.tex`: `141 lines, begin/end=25/25, env_errs=[], brace_diff=0, $=510 (even), labels=11, refs=16`；`s05.tex`: `172 lines, begin/end=34/34, env_errs=[], brace_diff=0, $=530 (even), labels=13, refs=27`；全 5,340 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `def:05-net`, `def:05-filter`, `def:05-local-compact`, `cex:05-cofinite-const`, `cex:05-box-not-compact`, `fig:05-one-point`・物理コラム 2 件・索引 16 件・`prop:05-net-filter` の添字衝突解消と `enumerate` 化・`ch05/s04.tex` 分離公理例の `enumerate` 化・`thm:05-compact-char` 証明の `itemize` 化・各種証明行間補完・表記統一「特徴づけ」を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s06.tex`・`ch01/s10.tex`・`ch05/s07.tex`（`ch05_topological_spaces.tex` の読み込み順）の Agent 2 から開始

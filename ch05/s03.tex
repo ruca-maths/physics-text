@@ -4,7 +4,7 @@ $\R^n$ や一般の第一可算空間では，閉包も連続性も点列の収�
 
 \subsection{ネット}
 
-\begin{definition}[有向集合とネット]
+\begin{definition}[有向集合とネット]\label{def:05-net}
 \index{ぜんじゅんじょ@前順序}\index{ゆうこうしゅうごう@有向集合}\index{ねっと@ネット}\index{しゅうそく@収束}\index{しゅうせきてん@集積点}\index{ぶぶんねっと@部分ネット}%
 \begin{itemize}
 \item 集合 $D$ 上の反射的かつ推移的な関係 $\le$ を\textbf{前順序}という（反対称性は仮定しない）．空でない前順序集合 $(D,\le)$ で任意の二元 $d_1,d_2\in D$ が上界（$d_1\le d_3$ かつ $d_2\le d_3$ となる $d_3\in D$）をもつものを\textbf{有向集合}といい，写像 $x\colon D\to X$, $d\mapsto x_d$ を\textbf{ネット}という．
@@ -44,7 +44,7 @@ x\text{ が }(x_d)\text{ の集積点}&\defiff\forall U\in\mathcal N_x\ \forall 
 \begin{proposition}[点列で十分な場合]\label{prop:05-first-countable}第一可算空間では，定理~\ref{thm:05-nets}(1)(2) のネットを点列に置き換えてよい．
 \end{proposition}
 \begin{proof}
-$x$ の可算な近傍基 $\{B_n\}_{n\ge1}$ から $U_n\defeq B_1\cap\dots\cap B_n$ とおくと，$U_1\supset U_2\supset\cdots$ も $x$ の近傍基である．ネットの代わりに $x_n\in U_n\cap A$（(2) では $x_n\in U_n$ で $f(x_n)\notin V$）を用いる．
+$x$ の可算な近傍基を（有限個なら重複を許して）$\{B_n\}_{n\ge1}$ と並べ，$U_n\defeq B_1\cap\dots\cap B_n$ とおくと，$U_1\supset U_2\supset\cdots$ も $x$ の近傍基である．ネットの代わりに $x_n\in U_n\cap A$（(2) では $x_n\in U_n$ で $f(x_n)\notin V$）をとれば，$x_n\to x$ となる．
 \end{proof}
 
 \begin{example}
@@ -57,8 +57,10 @@ $x$ の可算な近傍基 $\{B_n\}_{n\ge1}$ から $U_n\defeq B_1\cap\dots\cap B
 
 \subsection{フィルター}
 
-\begin{definition}[フィルター]
-\index{ふぃるたー@フィルター}\index{ちょうふぃるたー@超フィルター}\index{しゅうそくする@収束する}%
+ネットによる収束は点列の直接的な拡張として直観的だが，部分ネットの構成や積空間・コンパクト性の議論では添字集合の取り直しが煩雑になる．これを「十分先の項を含む部分集合族」の包含関係だけで扱う双対的な定式化がフィルターである．
+
+\begin{definition}[フィルター]\label{def:05-filter}
+\index{ふぃるたー@フィルター}\index{ちょうふぃるたー@超フィルター}\index{しゅうそくする@収束する}\index{ぞうふぃるたー@像フィルター}%
 \begin{itemize}
 \item $X$ の部分集合族 $\mathcal F$ が\textbf{フィルター}であるとは
 \[
@@ -81,18 +83,29 @@ $x$ の可算な近傍基 $\{B_n\}_{n\ge1}$ から $U_n\defeq B_1\cap\dots\cap B
 \end{lemma}
 \begin{proof}
 \begin{enumerate}
-\item $\mathcal F$ を含むフィルター全体を包含で順序づけると，鎖の和はフィルターなので Zorn の補題（\appref{app:A} 定理~\ref{thm:00-choice}）．
+\item $\mathcal F$ を含むフィルター全体を包含で順序づけると，空でない鎖の和は再びフィルターとなるので Zorn の補題（\appref{app:A} 定理~\ref{thm:00-choice}）により極大元が存在する．
 \item ($\Leftarrow$) $\mathcal U\subsetneq\mathcal V$ ならば $A\in\mathcal V\setminus\mathcal U$ について $X\setminus A\in\mathcal U\subset\mathcal V$ で $\emptyset=A\cap(X\setminus A)\in\mathcal V$ となり矛盾．($\Rightarrow$) $A\notin\mathcal U$ かつ $X\setminus A\notin\mathcal U$ とする．すべての $U\in\mathcal U$ が $A$ と交わるなら $\{B\mid B\supset U\cap A,\ U\in\mathcal U\}$ は $\mathcal U$ を真に含むフィルターで矛盾．よってある $U\in\mathcal U$ で $U\subset X\setminus A$ となり，$X\setminus A\in\mathcal U$ で矛盾．
-\item (2) を $f^{-1}(B)$ と $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ に適用する．
+\item 逆像 $f^{-1}$ は空集合・全体集合・共通部分・包含を保つので，$f_*\mathcal U$ はフィルターである．さらに任意の $B\subset Y$ に対し，$f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ へ (2) を適用すれば $B\in f_*\mathcal U$ または $Y\setminus B\in f_*\mathcal U$ となるため，$f_*\mathcal U$ は超フィルターである．
 \end{enumerate}
 \end{proof}
 
 \begin{proposition}[ネットとフィルターの対応]\label{prop:05-net-filter}
-ネット $(x_d)_{d\in D}$ に対し $\mathcal F=\{A\subset X\st\exists d_0\ \forall d\ge d_0\ x_d\in A\}$（\textbf{末端フィルター}）はフィルターで，$x_d\to x\Leftrightarrow\mathcal F\to x$．逆にフィルター $\mathcal F$ に対し $D=\{(x,A)\st x\in A\in\mathcal F\}$ に $(x,A)\le(y,B)\defiff A\supset B$ を入れ，$x_{(x,A)}=x$ とおくと，$x_d\to x\Leftrightarrow\mathcal F\to x$．
+\index{まったんふぃるたー@末端フィルター}%
+\begin{enumerate}
+\item ネット $(x_d)_{d\in D}$ に対し $\mathcal F\defeq\{A\subset X\st\exists d_0\in D\ \forall d\ge d_0\ (x_d\in A)\}$（\textbf{末端フィルター}）はフィルターであり，任意の $x\in X$ について $x_d\to x\Leftrightarrow\mathcal F\to x$．
+\item フィルター $\mathcal F$ に対し $D\defeq\{(y,A)\st y\in A\in\mathcal F\}$ に $(y,A)\le(z,B)\defiff A\supset B$ を入れ，ネットを $x_{(y,A)}\defeq y$ とおくと，$D$ は有向集合であり，任意の $x\in X$ について $x_d\to x\Leftrightarrow\mathcal F\to x$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-前半は定義を比べる．後半：$\mathcal F\to x$ ならば近傍 $N\in\mathcal F$ について $(y,N)$ 以降の項は $N$ に属する．逆に $x_d\to x$ ならば近傍 $N$ について $(y_0,A_0)$ があって $A_0\supset B$ の $(y,B)$ について $y\in N$，すなわち $A_0\subset N$（$y\in A_0$ は任意）で $N\in\mathcal F$．
+\begin{enumerate}
+\item $D\ne\emptyset$ より $\emptyset\notin\mathcal F$ かつ $X\in\mathcal F$．$A,B\in\mathcal F$ に対し $d\ge d_1\Rightarrow x_d\in A$, $d\ge d_2\Rightarrow x_d\in B$ とすると，有向性から $d_0\ge d_1,d_2$ をとれば $d\ge d_0\Rightarrow x_d\in A\cap B$ より $A\cap B\in\mathcal F$．上閉性も明らかである．また $x_d\to x\Leftrightarrow\forall N\in\mathcal N_x\ (N\in\mathcal F)\Leftrightarrow\mathcal N_x\subset\mathcal F\Leftrightarrow\mathcal F\to x$．
+\item $X\in\mathcal F$ かつ $\emptyset\notin\mathcal F$ より $X\ne\emptyset$ なので $D\ne\emptyset$．また $(y,A),(z,B)\in D$ に対し $A\cap B\in\mathcal F$ は非空なので $w\in A\cap B$ をとれば $(w,A\cap B)\in D$ が上界となり，$D$ は有向集合である．$\mathcal F\to x$ ならば任意の近傍 $N\in\mathcal N_x\subset\mathcal F$ は非空なので $y_0\in N$ をとれ，$(y,A)\ge(y_0,N)$ なる元は $y\in A\subset N$ を満たすため $x_d\to x$．逆に $x_d\to x$ ならば，任意の近傍 $N\in\mathcal N_x$ に対し $(y_0,A_0)\in D$ が存在し $A\subset A_0$ かつ $y\in A$ ならば $y\in N$ となる．特に $A=A_0$ とすれば任意の $y\in A_0$ で $y\in N$，すなわち $A_0\subset N$ となり $N\in\mathcal F$，よって $\mathcal F\to x$．
+\end{enumerate}
 \end{proof}
+
+\begin{physics}[熱力学的極限とネット]
+統計力学では，有限格子領域 $\Lambda\subset\Z^d$ を包含関係で順序づけた有向集合上で自由エネルギー密度や相関関数を定義し，体積無限大の極限（熱力学的極限）をとる．また無限自由度系の観測量全体のなす作用素環（\chref{ch:15}）では，状態空間の弱 $*$ 位相が一般には第一可算にならないため，平衡状態や極限状態の構成に点列ではなくネットやフィルターによる収束が不可欠となる（\chref{ch:50}）．
+\end{physics}
 
 \subsection*{\S\ref{sec:05-2} の演習}
 
@@ -104,7 +117,7 @@ $x$ の可算な近傍基 $\{B_n\}_{n\ge1}$ から $U_n\defeq B_1\cap\dots\cap B
 \end{solution}
 
 \begin{exercise}\label{ex:05-s3-principal}
-$x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}），無限集合上の非単項超フィルターの存在には選択公理（補題~\ref{lem:05-ultrafilter}(1)）が要ることを説明せよ．
+$x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}\index{たんこうちょうふぃるたー@単項超フィルター}），無限集合上の非単項超フィルターの存在には選択公理（補題~\ref{lem:05-ultrafilter}(1)）が要ることを説明せよ．
 \end{exercise}
 \begin{solution}
 補題~\ref{lem:05-ultrafilter}(2) を確かめる．\textbf{補有限集合}\index{ほゆうげんしゅうごう@補有限集合}（補集合 $X\setminus A$ が有限である部分集合 $A\subset X$）の全体 $\{A\subset X\st X\setminus A\text{ は有限}\}$ は，無限集合 $X$ 上で単項超フィルターに含まれないフィルターであり，それを含む超フィルターの存在に Zorn の補題（補題~\ref{lem:05-ultrafilter}(1)）を用いる．
