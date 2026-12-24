@@ -529,3 +529,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch04/s09.tex`〜`ch04/s10.tex`（\S 4.9 調和関数・\S 4.10 解析接続と等角写像，計 288 行）の Agent 2 から開始
+
+### Batch 24: `ch04/s09.tex`〜`ch04/s10.tex`（\S 4.9 調和関数・\S 4.10 解析接続と等角写像）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s09.tex`, `ch04/s10.tex`)**: `STATIC_CHECK_OK`（`s09.tex`: `164 lines, env_errs=[], brace_diff=0, $=even`；`s10.tex`: `227 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；新設図 `fig:04-poisson-mirror`・`fig:04-reflection`，新設反例 `cex:04-reflection-not-real`，物理コラム 2 件，索引 9 件追加，`thm:04-montel` の $U=\C$ 場合分けと `ex:04-s9-conjugate` の定数差 $+C$ を厳密化；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s11.tex`〜`ch04/s12.tex`・`ch04/s99.tex`（\S 4.11 部分分数展開・無限積・Gamma 関数・\S 4.12 積分の漸近評価：Laplace の方法・停留位相法・鞍点法・物理的解釈・注意と反例，計 323 行）の Agent 2 から開始
