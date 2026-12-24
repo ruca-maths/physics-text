@@ -327,4 +327,11 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s10.tex`, `ch02/s99.tex`)**: `STATIC_CHECK_OK`（`s10.tex`: `198 lines, env_errors=[], brace_diff=0, $=even, labels=13, refs=21`；`s99.tex`: `148 lines, env_errors=[], brace_diff=0, $=even, labels=11, refs=28`；全 5,284 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:02-interlacing`・新設具体例 1 件・物理コラム 1 件構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **備考**: 本バッチ完了により **第 2 章（`ch02/s00.tex`〜`ch02/s99.tex`）の全節校閲が完了**．
+- **次セッション開始地点**: `ch03/s00.tex`〜`ch03/s01.tex`（第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相，計 268 行）の Agent 2 から開始
