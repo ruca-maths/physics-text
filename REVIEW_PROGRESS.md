@@ -817,3 +817,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch08/s07.tex`・`ch08/s08.tex`・`ch08/s99.tex`（\S 8.7 Radon 測度と Riesz--Markov--角谷の表現定理・\S 8.8 局所コンパクト群上の抽象 Haar 測度・物理的解釈・注意と反例・章末演習・文献，計 215 行，完了で第 8 章完結）の Agent 2 から開始
+
+### Batch 40: `ch08/s07.tex`・`ch08/s08.tex`・`ch08/s99.tex`（\S 8.7 Radon 測度と Riesz--Markov--角谷の表現定理・\S 8.8 局所コンパクト群上の抽象 Haar 測度・物理的解釈・注意と反例・章末演習・文献）【ch08 完了】
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08_measure_integration.tex` 全体 + `ch08/s07.tex`, `ch08/s08.tex`, `ch08/s99.tex`)**: `ch08_measure_integration.tex` 全体の `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s07.tex`: `76 lines, begin/end=13/13, brace_diff=0, $=388 (even), labels=6, refs=10`；`s08.tex`: `85 lines, begin/end=14/14, brace_diff=0, $=402 (even), labels=8, refs=20`；`s99.tex`: `61 lines, begin/end=12/12, brace_diff=0, $=146 (even), labels=5, refs=15`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 5 件（`def:08-radon`, `rem:08-modular`, `ex:08-dirichlet-not-L1`, `ex:08-char-func`, `ex:08-so2-haar`）・索引 5 件（`Riesz--Markov--角谷の表現定理`, `左 Haar 測度`, `Haar 測度`, `モジュラー関数`, `ユニモジュラー`）・`s99.tex` に `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`ex:08-haar-examples` の `enumerate` 構造化・`lem:08-urysohn-lch` / `thm:08-riesz-markov` / `ex:08-s7-dirac` / `lem:08-group-unif` / `ex:08-s8-affine` / `ex:08-mass-escape` / `ex:08-dirichlet-not-L1` / `ex:08-char-func` / `ex:08-so2-haar` の証明・解答行間補完・`\emph{...．}` / `\textbf{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s00.tex`〜`ch09/s02.tex`（導入と動機付け・\S 9.1 ノルム空間・Banach 空間・有界作用素・\S 9.2 Baire の定理の帰結，計 189 行）の Agent 2 から開始
