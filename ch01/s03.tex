@@ -126,6 +126,32 @@ $(b_k)$ が単調非増加で $b_k\to0$ ならば，\textbf{交代級数} $\sum_
 単調非増加と $b_k\to0$ から，命題~\ref{prop:01-limits}(3) によりすべての $k$ で $b_k\ge0$ である．ゆえに $s_{2m+2}-s_{2m}=-b_{2m+1}+b_{2m+2}\le0$，$s_{2m+1}-s_{2m-1}=b_{2m}-b_{2m+1}\ge0$，$s_{2m+1}=s_{2m}-b_{2m+1}\le s_{2m}$．よって $s_1\le s_3\le\cdots\le s_{2m+1}\le s_{2m}\le\cdots\le s_0$ で，偶数番目・奇数番目の部分和はそれぞれ単調で有界，差 $b_{2m+1}\to0$ なので同じ極限 $s$ に収束する．$s$ は $s_n$ と $s_{n+1}$ の間にあるので $|s-s_n|\le|s_{n+1}-s_n|=b_{n+1}$．
 \end{proof}
 
+偶数番目と奇数番目の部分和が交互に極限 $s$ を挟み込む様子を図~\ref{fig:01-leibniz}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \draw[->] (0.2,0) -- (10.0,0) node[right] {$\R$};
+  \draw[dashed,red!75!black,thick] (4.6,-1.65) -- (4.6,1.85) node[above,font=\small] {$s=\lim_{n\to\infty}s_n$};
+  \foreach \px/\lbl/\pos in {1.2/$s_1$/below left, 3.0/$s_3$/below, 6.0/$s_4$/below, 7.4/$s_2$/below, 9.2/$s_0$/below right}{
+    \fill[blue!75!black] (\px,0) circle (1.8pt);
+    \node[\pos=3pt,font=\small,blue!75!black] at (\px,0) {\lbl};
+  }
+  \fill[red!75!black] (4.6,0) circle (2.2pt);
+  \draw[->,thick,blue!75!black] (9.2,0.12) .. controls (7.2,1.55) and (3.2,1.55) .. (1.2,0.12)
+    node[midway,above,font=\scriptsize] {$-b_1$};
+  \draw[->,thick,teal!75!black] (1.2,-0.12) .. controls (2.8,-1.35) and (5.8,-1.35) .. (7.4,-0.12)
+    node[midway,below,font=\scriptsize] {$+b_2$};
+  \draw[->,thick,blue!75!black] (7.4,0.12) .. controls (6.3,0.92) and (4.1,0.92) .. (3.0,0.12)
+    node[midway,above,font=\scriptsize] {$-b_3$};
+  \draw[->,thick,teal!75!black] (3.0,-0.12) .. controls (3.8,-0.75) and (5.2,-0.75) .. (6.0,-0.12)
+    node[midway,below,font=\scriptsize] {$+b_4$};
+  \draw[<->,red!75!black] (4.6,-1.48) -- (7.4,-1.48)
+    node[midway,below,font=\scriptsize] {$|s-s_2|\le b_3$};
+\end{tikzpicture}
+\caption{Leibniz の判定法（定理~\ref{thm:01-leibniz}）における部分和の配置．奇数番目 $(s_{2m+1})$ は単調非減少，偶数番目 $(s_{2m})$ は単調非増加に共通の極限 $s$ を挟み込み，打切り誤差は $|s-s_n|\le b_{n+1}$ で押さえられる．}\label{fig:01-leibniz}
+\end{figure}
+
 \begin{example}
 $\sum_{k\ge1}\frac{(-1)^{k-1}}k$ は収束するが絶対収束しない（条件収束）．その和が $\log2$ であることは \S\ref{sec:01-8} で示す．
 \end{example}
