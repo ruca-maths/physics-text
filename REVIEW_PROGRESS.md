@@ -1087,3 +1087,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch12/s06.tex`〜`ch12/s10.tex`（\S 12.6〜\S 12.10，計 291 行）の Agent 2 から開始
+
+### Batch 55: `ch12/s06.tex`〜`ch12/s10.tex`（\S 12.6 スペクトル定理・\S 12.7 関数計算・射影値測度・可換な作用素・\S 12.8 強連続一径数ユニタリ群と Stone の定理・\S 12.9 スペクトル型・\S 12.10 摂動論：Kato--Rellich の定理と Weyl の定理）
+- **Open Issues (ch12)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:12-spectral-types`・`fig:12-hydrogen-spectrum` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch12/s06.tex`〜`ch12/s10.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch12/s09.tex` の 23.61pt 超過を `align*` 2 行化で解消済み）および `STATIC_CHECK_OK`（`s06.tex`: `58 lines, begin/end=7/7, brace_diff=0, $=348 (even), labels=4, refs=21`；`s07.tex`: `45 lines, begin/end=10/10, brace_diff=0, $=220 (even), labels=5, refs=10`；`s08.tex`: `36 lines, begin/end=7/7, brace_diff=0, $=154 (even), labels=3, refs=11`；`s09.tex`: `70 lines, begin/end=9/9, brace_diff=0, $=170 (even), labels=5, refs=8`；`s10.tex`: `123 lines, begin/end=19/19, brace_diff=0, $=298 (even), labels=8, refs=29`；全 5,532 ラベルに対する未定義 `\ref` 0 件・`ch12` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 6 件（`def:12-reducing-cyclic`, `def:12-functional-calculus`, `def:12-strong-commute`, `def:12-unitary-group`, `def:12-spectral-measures`, `def:12-rel-bounded`）・索引 12 件（`Herglotz 表現`, `Stieltjes の反転公式`, `スペクトル測度`, `スペクトル定理`, `Borel 関数計算`, `Stone の定理`, `生成子`, `純点スペクトル`, `絶対連続スペクトル`, `特異連続スペクトル`, `Kato--Rellich の定理`, `Weyl の定理`）・`lem:12-herglotz` / `thm:12-spectral` / `thm:12-functional-calculus` / `thm:12-joint` / `thm:12-stone` / `thm:12-spectral-types` / `thm:12-kato-rellich` / `prop:12-ess` / `thm:12-weyl` の証明行間補完と箇条書き・段落構造化・`\st` 記法および「特徴づけ」・句読点統一・演習 `ex:12-s9-pp` / `ex:12-s10-bounded` 解答補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch56/s06.tex`・`ch12/s11.tex`・`ch12/s99.tex`（\S 12.11 Nelson の解析ベクトル定理・\S 12.12 Sturm--Liouville 型固有値問題と古典直交多項式・物理的解釈・注意と反例・章末演習・文献，完了で第 12 章完結）の Agent 2 から開始
