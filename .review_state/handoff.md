@@ -47,3 +47,17 @@
   - `prop:03-radial-int`: (1) の $a=0$ ケースは $a\to+0$ 極限なしでも直接分割で成立する旨の整理，および (2) の近似増大列で「十分大きい $m$（$m>2/R$ 等）」の明記。
 - **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
 
+## Agent 7（証明の行間埋め）
+- `STATUS: OK`
+- **行間を補完した証明・略解**（既存 `\label` はすべて保持，命題本文の変更なし）:
+  - `thm:03-linear-cov`: 平行移動（$R'=R+\max|b_k|$ での 1 変数置換），積への帰納法，基本行列 (a)–(c) の積分領域・符号別計算を明示．
+  - `lem:03-partition`: $B(y,4r_y)\subset W_{\alpha(y)}$，$\operatorname{supp}\varphi_k=\bar B(y_k,2r_k)$，$\psi_k$ の連続性・値域 $[0,1]$・和が $1$ の確認を補完．
+  - `thm:03-cov`: $0$ 延長関数の連続性と台保存，(a)(b) の台包含，(d) の符号別置換積分，(e) の座標置換・切り口開集合／空切り口・Fubini の矩形を補完．
+  - `lem:03-null-image`: 格子閉立方体 $G_p=h(p+[0,1]^n)$ の抽出と $(1+\eta)$ 膨張により $K^\circ$ 内の有限開立方体被覆（総体積 $<\varepsilon$）を構成し，平均値不等式評価を完結．
+  - `cor:03-lowdim-null`: $U=\emptyset$ と有理中心・有理辺長閉立方体の明示構成，$C^1$ 拡張 $\tilde f$ を補完．
+  - `thm:03-cov-jordan`: $\operatorname{supp}(\chi_\delta-\psi_\delta)\subset N_\delta$（$E^\circ=\emptyset$ で $\bar E=\partial E$，$E^\circ\ne\emptyset$ で線分上の $t_*=\sup\{t\st (1-t)p+tq\in\bar E\}$ が与える境界点 $w$），$\bar E_{\delta_0}\subset U$ と各台・$N_\delta$ のコンパクト性，はさみうち評価を補完．
+  - `cor:03-linear-jordan`: アフィン写像が $C^1$ 微分同相である旨を明記．
+  - `thm:03-gauss-integral`, `cor:03-gauss-linear`: 極座標積分計算・はさみうち・平方完成と Cholesky 変換の途中計算を補完．
+  - `prop:03-radial-int`: (1) の球面測度零・隣接球殻の有限加法性・一様連続性による $a=0$ を含む直接証明（$a\to+0$ 極限不要）および Gamma 積分の極限正当化，(2) の $m>2/R$・$m>R+1$ の明記と尽き方・端点正則性を補完．
+  - 演習略解（`ex:03-s7-spherical`, `ex:03-gauss`, `ex:03-s7-gaussian-matrix`）: 小行列式展開，置換 $x=\sqrt t$ と極限，直交対角化・置換の途中計算を補完．
+- **NEW_ISSUE_PROPOSAL**: なし（担当 Open Issue: 0 件）
