@@ -2,7 +2,7 @@
 
 - Batch: Batch 15 (`ch03/s04.tex`, \S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法)
 - Open Issues: 0 件
-- Current Step: Agent 6 完了
+- Current Step: Agent 4 完了
 
 ## Agent 2（構成・記述品質）申し送り
 - STATUS: OK
@@ -72,6 +72,16 @@
   - 例~\ref{ex:03-rank-nonmax}（`\subsection{陰関数定理}` 定理~\ref{thm:03-rank-theorem} の直後）：$f(x,y)=(x+y,(x+y)^2)$．全点で階数 $1$（はめ込みでも沈め込みでもない）であり，大域的 $C^\infty$ 微分同相 $\Phi,\Psi$ による標準形 $(u,v)\mapsto(u,0)$ への還元を明示．
   - 例~\ref{ex:03-lagrange-2nd}（`\subsection{Lagrange の未定乗数法}` 命題~\ref{prop:03-lagrange-2nd} の直後）：$f(x,y)=x^2-y^2$ を $S^1$ 上で判定．$H_f$ が $\R^2$ 上で不定値，$H_x L$ が半定値にとどまる一方，接空間 $T_a M$ 上での定値性が極大点 $(\pm1,0)$・極小点 $(0,\pm1)$ を判定することを確認．
 - FOR_AGENT_4: 反例~\ref{cex:03-inverse-not-c1} の原点付近の振動するグラフ（必要なら拡大図）は視覚的理解を助けるが必須ではない．
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 4（図の探索・TikZ 作成）申し送り
+- STATUS: OK
+- 担当 Issue: 該当なし（0 件）
+- 既存図の確認結果: `fig:03-implicit`（陰関数定理），`fig:03-lagrange`（Lagrange の未定乗数法と尖点反例）は十分かつ明瞭で変更不要．
+- 新規挿入した図:
+  - `\label{fig:03-legendre}`（`tikz` 区分，`\subsection{多変数凸関数の Legendre 変換}` の二次形式の例直後・注意~\ref{rem:03-legendre-fenchel} 直前）：1 次元狭義凸関数 $y=f(x)=\frac12 x^2$ に対する傾き $p$ の支持直線 $y=px-f^*(p)$，$y$ 切片 $-f^*(p)$，直線 $y=px$ との鉛直距離 $px-f(x)$ が接点 $x_0=(\nabla f)^{-1}(p)$ で最大値 $f^*(p)$ をとる様子を描画し，本文から `\ref{fig:03-legendre}` で参照．
+- コンパイル・視覚確認: `/tmp/test_legendre.tex` で `lualatex` 単独コンパイル成功（exit 0），PNG 化してラベル重なりなしを確認済み（リポジトリ内に一時ファイル未作成）．
+- Agent 6 申し送りへの判断: 反例~\ref{cex:03-inverse-not-c1} の振動グラフは本節では必須でないため過剰挿入を避け見送り．
 - NEW_ISSUE_PROPOSAL: なし
 
 

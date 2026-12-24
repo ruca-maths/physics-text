@@ -437,6 +437,47 @@ H_{f^*}\bigl(\nabla f(x)\bigr)=H_f(x)^{-1},\qquad
 正定値実対称行列 $M\in M_n(\R)$ に対する $f(x)=\frac12 x^{\mathsf T}Mx$ では $\nabla f(x)=Mx$，$H_f(x)=M>0$ であり，$f(x)/\norm x\ge\frac12\lambda_{\min}(M)\norm x\to+\infty$ を満たす．$(\nabla f)^{-1}(p)=M^{-1}p$ より，Legendre 変換は $f^*(p)=\frac12 p^{\mathsf T}M^{-1}p$（$H_{f^*}=M^{-1}$）となる（Lagrangian と Hamiltonian の関係，\chref{ch:33}・\chref{ch:35}）．
 \end{example}
 
+1 次元の狭義凸関数 $f(x)$ に対する Legendre 変換 $f^*(p)$ の幾何学的意味（傾き $p$ の支持直線と $y$ 切片 $-f^*(p)$，および最大鉛直距離）を図~\ref{fig:03-legendre} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \draw[->] (-2.0,0) -- (3.3,0) node[right,font=\footnotesize] {$x$};
+  \draw[->] (0,-1.85) -- (0,4.35) node[above,font=\footnotesize] {$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \draw[very thick,blue!75!black,domain=-1.95:2.8,samples=80]
+    plot (\x,{0.5*\x*\x}) node[right,font=\scriptsize] {$y=f(x)$};
+  \draw[dashed,black!65,domain=-0.35:2.52]
+    plot (\x,{1.6*\x}) node[above,font=\scriptsize] {$y=px$};
+  \draw[thick,red!75!black,domain=-0.2:2.95]
+    plot (\x,{1.6*\x-1.28});
+  \node[red!75!black,font=\scriptsize,right] at (2.82,3.22) {$y=px-f^*(p)$};
+  \coordinate (X0) at (1.6,1.28);
+  \coordinate (P0) at (1.6,2.56);
+  \draw[dotted,black!60] (1.6,0) -- (X0);
+  \fill[blue!75!black] (X0) circle (2.2pt);
+  \fill[red!75!black] (X0) circle (1.2pt);
+  \node[below,font=\scriptsize] at (1.6,0) {$x_0$};
+  \node[below right,font=\scriptsize,blue!75!black] at (1.62,1.22) {$(x_0,f(x_0))$};
+  \draw[<->,very thick,red!75!black] (X0) -- (P0);
+  \node[right,font=\scriptsize,red!75!black,fill=white,inner sep=1.2pt] at (1.80,1.92) {$f^*(p)=px_0-f(x_0)$};
+  \coordinate (Yint) at (0,-1.28);
+  \fill[red!75!black] (Yint) circle (2pt);
+  \draw[<->,thick,red!75!black] (-0.12,0) -- (-0.12,-1.28);
+  \node[left,font=\scriptsize,red!75!black,fill=white,inner sep=1pt] at (-0.18,-1.28) {$-f^*(p)$};
+  \coordinate (XA) at (0.55,0.15125);
+  \coordinate (PA) at (0.55,0.88);
+  \draw[dotted,black!55] (0.55,0) -- (XA);
+  \draw[<->,thick,teal!75!black] (XA) -- (PA);
+  \fill[teal!75!black] (XA) circle (1.6pt);
+  \node[below,font=\scriptsize,teal!75!black] at (0.52,0) {$x$};
+  \draw[thin,teal!75!black] (0.52,0.52) -- (-0.35,0.88);
+  \node[left,font=\scriptsize,teal!75!black,fill=white,inner sep=1pt] at (-0.35,0.88) {$px-f(x)$};
+  \node[left,font=\scriptsize,black!70,align=right] at (-0.18,3.25) {$x_0=(\nabla f)^{-1}(p)$\\（傾き $p=\nabla f(x_0)$）};
+\end{tikzpicture}
+\caption{1 次元における Legendre 変換（定理~\ref{thm:03-legendre-multivar}）の幾何学的意味．直線 $y=px$ と曲線 $y=f(x)$ の鉛直距離 $px-f(x)$ は接点 $x_0=(\nabla f)^{-1}(p)$ で最大値 $f^*(p)$ をとり，$x_0$ における傾き $p$ の接線（支持直線）の $y$ 切片が $-f^*(p)$ に等しい．}\label{fig:03-legendre}
+\end{figure}
+
 \begin{remark}[非平滑・一般凸関数への拡張：Legendre--Fenchel 変換]\label{rem:03-legendre-fenchel}
 \index{れつびぶん@劣微分}%
 定理~\ref{thm:03-legendre-multivar} の定義式 $f^*(p)\defeq\sup_{x\in\R^n}(p\cdot x-f(x))$ 自体は微分可能性も狭義凸性も仮定せず，一般の関数 $f\colon\R^n\to(-\infty,+\infty]$（有効定義域 $\mathrm{dom}\,f\defeq\{x\in\R^n\st f(x)<\infty\}\ne\emptyset$）に対して\textbf{Legendre--Fenchel 変換}として定義される．この一般の設定では：
