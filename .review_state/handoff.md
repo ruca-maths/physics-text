@@ -2,7 +2,7 @@
 
 - Batch: Batch 13 (`ch03/s00.tex`〜`ch03/s01.tex`, 第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相)
 - Open Issues: 0 件
-- Current Step: Agent 3 完了
+- Current Step: Agent 1 (Full) 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -30,4 +30,19 @@
   - 定理~\ref{thm:03-norm-equiv} の書き換え後証明（$n=0$ 処理・Lipschitz 評価・$m=N(x)>0$）および演習~\ref{ex:03-s1-normequiv} 略解の不等式評価を確認．
   - 追加した `physics` 環境の表現（$\operatorname{rot}F=0$，穴あき領域とポテンシャル存在）が \S\ref{sec:03-5}・ch18/ch20 と整合するか確認．
 - CROSS_CHAPTER_NOTE: なし
+- NEW_ISSUE_PROPOSAL: なし
+
+## Agent 1 (Full)（厳密性監査・誤り検証）
+- STATUS: OK
+- `ch03/s00.tex`: 全記述・記号と約束（`notation_and_conventions.md` 準拠）・前方参照の明示を検証し，誤りなし（変更なし）．
+- `ch03/s01.tex`: 全定義・定理・命題・補題・系・例・物理的解釈・演習略解を監査．
+  - Agent 3 申し送り確認：定理~\ref{thm:03-norm-equiv} の書き換え後証明（$n=0$ 処理・Lipschitz 評価・$C=\sum_j N(e_j)>0$・$c=m=N(x)>0$）は数学的に完全かつ前方参照なし．演習~\ref{ex:03-s1-normequiv} 略解の Cauchy--Schwarz・標準基底評価も厳密に成立．
+  - 修正箇所（3 件）：
+    1. 命題~\ref{prop:03-compact-cont}(1)：最大値・最小値存在の仮定に $K\ne\emptyset$ を追記．
+    2. `physics` 環境（注意~\ref{rem:03-convex-star-path} 直後）：`\operatorname{rot}` を `\rot` マクロへ統一し，一般次元の積分可能条件 $\partial_j F_i=\partial_i F_j$（3 次元で $\rot F=0$）を明示．「渦度」を「無回転」へ統一し，スカラーポテンシャルの障害（$\R^2\setminus\{0\}$・$\R^3\setminus\{z\text{軸}\}$）とベクトルポテンシャルの高次コホモロジー障害を区別．
+    3. 演習~\ref{ex:03-s1-compact-union} 略解：反例 $f=0$ による $f^{-1}(\{0\})=\R^n$ 非コンパクトに $n\ge1$ の仮定を明記．
+- FOR_AGENT_7:
+  - 定理~\ref{thm:03-heine-borel}（(a)$\Rightarrow$(c)）の「$C_k\cap K$ が有限部分被覆をもたない $\Rightarrow C_k\cap K\ne\emptyset$」および直径評価 $\sqrt{n}2^{-k}\ell<r\Rightarrow C_k\subset B(p,r)$ を必要に応じ補足．
+  - 命題~\ref{prop:03-connected} 後半・命題~\ref{prop:03-conn-path}(2) の折れ線連結に関する球内の距離評価 $\norm{z^{(m)}-z}\le\norm{y-z}<r$ を必要に応じ補足．
+  - 演習~\ref{ex:03-s1-compact-union} 略解は有界閉特徴づけの一行記述のみのため，必要に応じ展開．
 - NEW_ISSUE_PROPOSAL: なし
