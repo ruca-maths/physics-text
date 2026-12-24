@@ -346,4 +346,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`, `ch03/s00.tex`, `ch03/s01.tex`)**: `lualatex` `exit 0`（エラー 0 件，章全体で `Overfull \hbox >= 40pt` 0 件・最大 `17.24pt`），`STATIC_CHECK_OK`（`s00.tex`: `26 lines, begin/end=1/1, env_errs=[], brace_diff=0, $=38 (even), labels=0, refs=14`；`s01.tex`: `489 lines, begin/end=71/71, env_errs=[], brace_diff=0, $=1614 (even), labels=31, refs=63`；全 5,291 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:03-distance-closed`, `fig:03-convex-star-path`・新設反例 5 件・物理的解釈 1 件の構文・描画検証済み）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch03/s02.tex`〜`ch03/s03.tex`（\S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理，計 454 行）の Agent 2 から開始
