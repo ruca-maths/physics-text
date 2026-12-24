@@ -781,3 +781,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch08/s05.tex`・`ch08/s06.tex`・`ch08/s09.tex`（\S 8.5 符号付き測度・Radon--Nikodym の定理・Lebesgue 分解・\S 8.6 $L^p$ 空間・\S 8.9 $\R^n$ の Lebesgue 積分の変数変換公式，計 185 行）の Agent 2 から開始
+
+### Batch 38: `ch08/s05.tex`・`ch08/s06.tex`・`ch08/s09.tex`（\S 8.5 符号付き測度・Radon--Nikodym の定理・Lebesgue 分解・\S 8.6 $L^p$ 空間・\S 8.9 $\R^n$ の Lebesgue 積分の変数変換公式）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：追加不要と判断）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s05.tex`, `ch08/s06.tex`, `ch08/s09.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s05.tex`: `62 lines, begin/end=10/10, brace_diff=0, $=440 (even), labels=7, refs=10`；`s06.tex`: `71 lines, begin/end=14/14, brace_diff=0, $=350 (even), labels=8, refs=15`；`s09.tex`: `66 lines, begin/end=11/11, brace_diff=0, $=274 (even), labels=7, refs=22`；全 5,446 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 7 件（`def:08-signed-measure`, `ex:08-signed-examples`, `rem:08-rn-sigma-finite`, `def:08-lp-space`, `rem:08-esssup`, `ex:08-lp-no-inclusion`, `rem:08-cov-null`）・索引 13 件・`ex:08-s6-holder-eq` の $f\in L^p, g\in L^q$ 仮定明記と解答行間補完・`thm:08-hahn` / `thm:08-radon-nikodym` / `thm:08-holder` / `thm:08-lp-complete` / `prop:08-lp-inclusion` / `lem:08-linear` / `lem:08-null-image` / `cor:08-gauss` / `ex:08-s5-chain` / `ex:08-s9-ball` の証明行間補完・`\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s10.tex`〜`ch08/s11.tex`（\S 8.10 畳み込みと近似・\S 8.11 Lebesgue の微分定理と絶対連続関数，計 283 行）の Agent 2 から開始
