@@ -961,3 +961,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch10/s04.tex`〜`ch10/s06.tex`（\S 10.4 特性関数と中心極限定理・\S 10.5 条件付き期待値とマルチンゲール・\S 10.6 Markov 連鎖，計 231 行）の Agent 2 から開始
+
+### Batch 48: `ch10/s04.tex`〜`ch10/s06.tex`（\S 10.4 特性関数と中心極限定理・\S 10.5 条件付き期待値とマルチンゲール・\S 10.6 Markov 連鎖）
+- **Open Issues (ch10)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10/s04.tex`〜`ch10/s06.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch10/s05.tex` の `thm:10-upcrossing`(1) 3.99pt はみ出し数式を 2 行 `align*` 化して解消）および `STATIC_CHECK_OK`（`s04.tex`: `104 lines, begin/end=16/16, brace_diff=0, $=332 (even), labels=9, refs=20`；`s05.tex`: `135 lines, begin/end=28/28, brace_diff=0, $=490 (even), labels=13, refs=27`；`s06.tex`: `80 lines, begin/end=16/16, brace_diff=0, $=278 (even), labels=10, refs=9`；全 5,503 ラベルに対する未定義 `\ref` 0 件・`ch10` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 10 件（`def:10-char-func`, `ex:10-lindeberg-examples`, `def:10-martingale`, `subsec:10-5-ui`, `def:10-ui`, `cor:10-zero-one-martingale`, `def:10-markov`, `def:10-irreducible`, `rem:10-metropolis`, `fig:10-two-state-markov`）・索引 9 件（`Lévy の連続性定理`, `中心極限定理`, `Lindeberg 条件`, `任意抽出定理`, `Doob の最大不等式`, `Doob の上渡回数不等式`, `マルチンゲール収束定理`, `Lévy の上向き定理`, `詳細つり合い`）・新設 TikZ 図 `fig:10-two-state-markov`（二状態 Markov 連鎖の状態遷移図）・`thm:10-levy` / `thm:10-clt` / `thm:10-lindeberg` / `prop:10-cond-exp-props` / `thm:10-doob` / `thm:10-upcrossing` / `prop:10-ui` / `thm:10-markov` および各節演習解答の行間補完・箇条書き整形・`a.s.` 句読点修正を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch10/s07.tex`〜`ch10/s07b.tex`（\S 10.7 Brown 運動と Wiener 測度・Itô 積分・確率微分方程式と生成作用素，計 363 行）の Agent 2 から開始

@@ -1,52 +1,80 @@
 \section{Markov 連鎖}\label{sec:10-6}
 
-\begin{definition}
+\begin{definition}[Markov 連鎖と定常分布]\label{def:10-markov}
 \index{すいいぎょうれつ@推移行列}\index{Markovれんさ@Markov 連鎖}\index{かくりつべくとる@確率ベクトル}\index{ていじょうぶんぷ@定常分布}%
 空でない有限集合 $S$ 上の\textbf{推移行列} $P=(P(x,y))$（$P(x,y)\ge0$, $\sum_yP(x,y)=1$）と初期分布 $\mu$ に対し，確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の過程で $\mathbb P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)$ を満たす確率過程を \textbf{Markov 連鎖}という（存在は Kolmogorov の拡張定理による）．$v(x)\ge0$, $\sum_{x\in S}v(x)=1$ を満たす $v\in\R^S$ を\textbf{確率ベクトル}といい，$\pi P=\pi$ を満たす確率ベクトル $\pi$ を\textbf{定常分布}という．
 \end{definition}
 
-\begin{theorem}[Markov 連鎖の収束定理]\label{thm:10-markov}ある $m\ge1$ について $P^m$ のすべての成分が正ならば，定常分布 $\pi$ はただ一つ存在し，任意の初期分布 $\mu$ について
-$\sum_y|(\mu P^n)(y)-\pi(y)|\le2(1-c)^{\lfloor n/m\rfloor}$，$c=\sum_y\min_xP^m(x,y)>0$．
+\begin{theorem}[Markov 連鎖の収束定理]\label{thm:10-markov}
+ある $m\ge1$ について $P^m$ のすべての成分が正ならば，定常分布 $\pi$ はただ一つ存在し，任意の初期分布 $\mu$ について
+\[
+\sum_{y\in S}|(\mu P^n)(y)-\pi(y)|\le2(1-c)^{\lfloor n/m\rfloor},\qquad c\defeq\sum_{y\in S}\min_{x\in S}P^m(x,y)>0.
+\]
 \end{theorem}
 \begin{proof}
-$\nu(y)=\min_xP^m(x,y)/c$ とおくと $P^m(x,y)=c\,\nu(y)+(1-c)R(x,y)$ で $R$ は推移行列（$c<1$ のとき；$c=1$ なら自明）．成分の和 $\sum_{x\in S}\eta(x)=0$ を満たすベクトル $\eta\in\R^S$ について $\eta P^m=(1-c)\eta R$ で $\norm{\eta R}_1\le\norm\eta_1$ なので，確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小写像である．縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つあり，$\pi P$ も $P^m$ の不動点なので $\pi P=\pi$．評価は縮小の反復と $\norm{\mu P^r-\pi}_1\le2$ から．
+任意の $x_0\in S$ に対し $c\le\sum_y P^m(x_0,y)=1$ であり，$c=1$ なら $P^m(x,y)$ は $x$ に依らない確率ベクトル $\pi(y)$ に等しく，主張は自明である．$0<c<1$ とする．確率ベクトル $\nu(y)\defeq\min_xP^m(x,y)/c$ と推移行列 $R(x,y)\defeq(P^m(x,y)-c\,\nu(y))/(1-c)$ を定めると $P^m(x,y)=c\,\nu(y)+(1-c)R(x,y)$ が成り立つ．成分の和 $\sum_{x\in S}\eta(x)=0$ を満たすベクトル $\eta\in\R^S$ について $\eta P^m=(1-c)\eta R$ であり，
+\[
+\norm{\eta R}_1=\sum_{y\in S}\Bigl|\sum_{x\in S}\eta(x)R(x,y)\Bigr|\le\sum_{x\in S}|\eta(x)|\sum_{y\in S}R(x,y)=\norm\eta_1
+\]
+なので，確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小率 $1-c$ の縮小写像である．縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つ存在し，$(\pi P)P^m=(\pi P^m)P=\pi P$ より $\pi P$ も $P^m$ の不動点なので一意性から $\pi P=\pi$ である．さらに $n=qm+r$（$q=\lfloor n/m\rfloor,\ 0\le r<m$）と書くと，$\norm{\mu P^r-\pi}_1\le\norm{\mu P^r}_1+\norm\pi_1=2$ と縮小の反復から $\norm{\mu P^n-\pi}_1=\norm{(\mu P^r-\pi)P^{qm}}_1\le2(1-c)^q$ を得る．
 \end{proof}
 
-\begin{definition}[既約性と周期]
+\begin{definition}[既約性と周期]\label{def:10-irreducible}
 \index{きやく@既約}\index{しゅうき@周期}\index{ひしゅうきてき@非周期的}\index{さいだいこうやくすう@最大公約数}%
-推移行列 $P$ が\textbf{既約}であるとは，任意の $x,y$ について $P^n(x,y)>0$ となる $n\ge1$ が存在することをいう．空でない正整数の集合 $A$ について，$A$ のすべての元を割り切る最大の正整数を\textbf{最大公約数} $\gcd A$ と書く．$x$ の\textbf{周期}を $\gcd\{n\ge1\mid P^n(x,x)>0\}$ とし（この集合は既約なら空でない），すべての $x$ の周期が $1$ のとき\textbf{非周期的}という．
+推移行列 $P$ が\textbf{既約}であるとは，任意の $x,y$ について $P^n(x,y)>0$ となる $n\ge1$ が存在することをいう．空でない正整数の集合 $A$ について，$A$ のすべての元を割り切る最大の正整数を\textbf{最大公約数} $\gcd A$ と書く．$x$ の\textbf{周期}を $\gcd\{n\ge1\st P^n(x,x)>0\}$ とし（この集合は既約なら空でない），すべての $x$ の周期が $1$ のとき\textbf{非周期的}という．
 \end{definition}
 
 \begin{lemma}\label{lem:10-numerical-semigroup}
 正の整数の集合 $T$ が加法で閉じていて最大公約数が $1$ ならば，ある $N$ 以上のすべての整数は $T$ に属する．
 \end{lemma}
 \begin{proof}
-$T$ の有限部分集合の最大公約数は単調に減少する正整数なので，ある有限集合 $\{t_1,\dots,t_r\}$ で $\gcd=1$ となる．$\Z$ のイデアル $\sum t_i\Z$ は（除法の原理から）その最小の正元で生成され，それは各 $t_i$ を割り切るので $1$．よって $1=\sum a_it_i$（$a_i\in\Z$）．$p=\sum_{a_i>0}a_it_i$, $q=\sum_{a_i<0}|a_i|t_i$ とおくと $p-q=1$ で，$p\in T$，$q\in T\cup\{0\}$．$q=0$ ならば $1\in T$ で $T=\{1,2,\dots\}$．$q\ge1$ のとき，正の整数 $n\ge q(q-1)$ を $n=aq+r$（$0\le r<q$）と書くと $a\ge q-1\ge r$ なので $n=(a-r)q+rp$ であり，$n\ge1$ より $a-r$ と $r$ は同時に $0$ でないので $n\in T$．
+$T$ の有限部分集合の最大公約数は単調に減少する正整数なので，ある有限集合 $\{t_1,\dots,t_r\}\subset T$ で $\gcd=1$ となる．$\Z$ のイデアル $\sum_{i=1}^r t_i\Z$ は（除法の原理から）その最小の正元で生成され，それは各 $t_i$ を割り切るので $1$ である．よって $1=\sum_{i=1}^r a_it_i$（$a_i\in\Z$）と書ける．$p\defeq\sum_{a_i>0}a_it_i$, $q\defeq\sum_{a_i<0}|a_i|t_i$ とおくと $p-q=1$ で，$p\in T$，$q\in T\cup\{0\}$ である．$q=0$ ならば $1\in T$ で $T=\{1,2,\dots\}$．$q\ge1$ のとき，任意の整数 $n\ge q(q-1)$ を $n=aq+r$（$0\le r<q$）と書くと $a\ge q-1\ge r$ なので $n=(a-r)q+rp$ であり，$n\ge1$ より $a-r$ と $r$ は同時に $0$ でないため $n\in T$ となる．
 \end{proof}
 
 \begin{proposition}\label{prop:10-primitive}
 有限状態の推移行列 $P$ が既約かつ非周期的ならば，ある $m$ について $P^m$ のすべての成分が正である．
 \end{proposition}
 \begin{proof}
-$T_x=\{n\ge1\mid P^n(x,x)>0\}$ は $P^{n+n'}(x,x)\ge P^n(x,x)P^{n'}(x,x)$ により加法で閉じ，最大公約数は $1$ なので，補題~\ref{lem:10-numerical-semigroup} により $n\ge N_x$ で $P^n(x,x)>0$．既約性から $P^{n_{xy}}(x,y)>0$ となる $n_{xy}$ をとると，$n\ge N_x+n_{xy}$ で $P^n(x,y)\ge P^{n-n_{xy}}(x,x)P^{n_{xy}}(x,y)>0$．$m=\max_{x,y}(N_x+n_{xy})$ とすればよい．
+$T_x\defeq\{n\ge1\st P^n(x,x)>0\}$ は $P^{n+n'}(x,x)\ge P^n(x,x)P^{n'}(x,x)$ により加法で閉じ，最大公約数は $1$ なので，補題~\ref{lem:10-numerical-semigroup} によりある $N_x$ 以上のすべての $n$ で $P^n(x,x)>0$ となる．既約性から $P^{n_{xy}}(x,y)>0$ となる $n_{xy}$ をとると，$n\ge N_x+n_{xy}$ で $P^n(x,y)\ge P^{n-n_{xy}}(x,x)P^{n_{xy}}(x,y)>0$．$m\defeq\max_{x,y\in S}(N_x+n_{xy})$ とすればよい．
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:10-metropolis}
 統計力学の Monte Carlo 法（Metropolis 法）は，Gibbs 分布（後の \chref{ch:50}）を定常分布とする既約かつ非周期的な Markov 連鎖を作り，定理~\ref{thm:10-markov} と命題~\ref{prop:10-primitive} に頼って Gibbs 分布からの標本を得る方法である．
 \end{remark}
 
 \subsection*{\S\ref{sec:10-6} の演習}
 
 \begin{exercise}\label{ex:10-s6-two-state}
-二状態の Markov 連鎖 $P=\begin{psmallmatrix}1-p&p\\q&1-q\end{psmallmatrix}$（$0<p,q<1$）の定常分布を求め，収束の速さが $|1-p-q|^n$ であることを示せ．
+二状態の Markov 連鎖 $P=\begin{psmallmatrix}1-p&p\\q&1-q\end{psmallmatrix}$（$0<p,q<1$）の定常分布を求め，収束の速さが $|1-p-q|^n$ であることを示せ（図~\ref{fig:10-two-state-markov}）．
 \end{exercise}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  state/.style={circle, draw, minimum size=0.85cm, font=\small},
+  arr/.style={-{Stealth[length=5.5pt]}, thick}
+]
+  \node[state] (s1) at (0,0) {$1$};
+  \node[state] (s2) at (3.8,0) {$2$};
+
+  \draw[arr, bend left=22] (s1) to node[above, font=\small] {$p$} (s2);
+  \draw[arr, bend left=22] (s2) to node[below, font=\small] {$q$} (s1);
+  \draw[arr] (s1) edge[loop left, looseness=6] node[left, font=\small] {$1-p$} (s1);
+  \draw[arr] (s2) edge[loop right, looseness=6] node[right, font=\small] {$1-q$} (s2);
+\end{tikzpicture}
+\caption{二状態の Markov 連鎖（演習~\ref{ex:10-s6-two-state}）の状態遷移図．}\label{fig:10-two-state-markov}
+\end{figure}
 \begin{solution}
-$\pi=(\frac q{p+q},\frac p{p+q})$．$P$ の固有値は $1$ と $1-p-q$ で，$\mu P^n-\pi=(\mu-\pi)P^n=(1-p-q)^n(\mu-\pi)$．
+$\pi=(\pi_1,\pi_2)$ に対し $\pi P=\pi$ を解くと $p\pi_1=q\pi_2$ かつ $\pi_1+\pi_2=1$ より $\pi=\bigl(\frac q{p+q},\frac p{p+q}\bigr)$．任意の確率ベクトル $\mu$ について $\mu-\pi$ は成分の和が $0$ であるから $(1,-1)$ のスカラー倍であり，$(1,-1)P=(1-p-q)(1,-1)$ が成り立つ．したがって $\mu P^n-\pi=(\mu-\pi)P^n=(1-p-q)^n(\mu-\pi)$ となり，$\norm{\mu P^n-\pi}_1=|1-p-q|^n\norm{\mu-\pi}_1$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:10-s6-detailed}
+\index{しょうさいつりあい@詳細つり合い}%
 $\pi(x)P(x,y)=\pi(y)P(y,x)$（\textbf{詳細つり合い}）を満たす確率ベクトル $\pi$ は定常分布であることを示し，すべての $x\in S$ で $\pi(x)>0$ とし，$Q$ を対称な推移行列とするとき，Metropolis 法の推移行列 $P(x,y)=Q(x,y)\min(1,\pi(y)/\pi(x))$（$x\ne y$），$P(x,x)=1-\sum_{y\ne x}P(x,y)$ が詳細つり合いを満たすことを確かめよ．
 \end{exercise}
 \begin{solution}
-$\sum_x\pi(x)P(x,y)=\sum_x\pi(y)P(y,x)=\pi(y)$．$\pi(x)Q(x,y)\min(1,\pi(y)/\pi(x))=Q(x,y)\min(\pi(x),\pi(y))$ は対称．
+詳細つり合いから $\sum_{x\in S}\pi(x)P(x,y)=\sum_{x\in S}\pi(y)P(y,x)=\pi(y)\sum_{x\in S}P(y,x)=\pi(y)$ となり，$\pi P=\pi$ である．また $P(x,y)\ge0$（$x\ne y$）かつ $\sum_{y\ne x}P(x,y)\le\sum_{y\ne x}Q(x,y)\le1$ より $P(x,x)\ge0$ なので $P$ は推移行列であり，$x\ne y$ に対し
+\[
+\pi(x)P(x,y)=\pi(x)Q(x,y)\min\Bigl(1,\frac{\pi(y)}{\pi(x)}\Bigr)=Q(x,y)\min\bigl(\pi(x),\pi(y)\bigr)
+\]
+は $Q$ の対称性より $x,y$ について対称である（$x=y$ では自明）．よって $P$ は詳細つり合いを満たす．
 \end{solution}
