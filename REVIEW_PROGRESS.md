@@ -1213,3 +1213,15 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 14 章 `ch14_pde_functional_analytic.tex`（`ch14/s00`, `ch13/s07`, `ch14/s01`〜`s06`, `s99` の全 11 ファイル）の校閲が完了**）
 - **次セッション開始地点**: `ch15/s00.tex`〜`ch15/s05.tex`（第 15 章「Banach 環と C* 環」導入と \S 15.1〜\S 15.5，計 248 行；続く Batch 63 の `ch15/s06.tex`〜`ch15/s99.tex` 計 284 行で第 15 章完結予定）の Agent 2 から開始
+
+### Batch 62: `ch15/s00.tex`〜`ch15/s05.tex`（第 15 章 導入・\S 15.1 Banach 環とスペクトル・\S 15.2 可換 Banach 環の Gelfand 理論・\S 15.3 C* 環と可換 Gelfand--Naimark の定理・\S 15.4 Gelfand 双対・\S 15.5 連続関数計算と正元）
+- **Open Issues (ch15)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
