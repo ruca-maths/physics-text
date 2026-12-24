@@ -7,15 +7,16 @@ x'=A(t)x+b(t)
 を考える．$b=0$ のとき\textbf{斉次}という．
 
 \begin{theorem}[大域存在と解空間]\label{thm:11-linear-space}
+\index{Wronskiぎょうれつしき@Wronski 行列式}\index{きほんかいけい@基本解系}\index{ていすうへんかほう@定数変化法}%
 \begin{enumerate}
 \item 任意の $t_0\in I$, $x_0\in\K^n$ について，\eqref{eq:11-linear} の解で $x(t_0)=x_0$ を満たすものが $I$ 全体で一意に存在する．
 \item 斉次方程式の解の全体 $\mathcal S$ は $n$ 次元の線形空間で，$\mathcal S\to\K^n$, $x\mapsto x(t_0)$ は同型である．
-\item 斉次方程式の解 $x_1,\dots,x_n$ について，\textbf{Wronski 行列式} $W(t)=\det(x_1(t),\dots,x_n(t))$ は
+\item 斉次方程式の解 $x_1,\dots,x_n$ の\textbf{Wronski 行列式} $W(t)=\det(x_1(t),\dots,x_n(t))$ は
 \[
 W(t)=W(t_0)\exp\int_{t_0}^t\tr A(s)\,\dd s
 \]
 を満たし，恒等的に $0$ であるか，どの点でも $0$ でない．後者は $x_1,\dots,x_n$ が $\mathcal S$ の基底であること（\textbf{基本解系}）と同値である．
-\item （定数変化法）基本解系を列にもつ行列 $\Phi(t)=(x_1(t),\dots,x_n(t))$（これも\textbf{基本行列}という；定理~\ref{thm:11-linear}(3) は $\Phi(t_0)=I$ の場合）について，\eqref{eq:11-linear} の解は
+\item （定数変化法）基本解系を列にもつ行列 $\Phi(t)=(x_1(t),\dots,x_n(t))$（これも\textbf{基本行列}という；定理~\ref{thm:11-linear}(3) は $\Phi(t_0)=I_n$（単位行列）の場合）について，\eqref{eq:11-linear} の解は
 \[
 x(t)=\Phi(t)\Phi(t_0)^{-1}x_0+\Phi(t)\int_{t_0}^t\Phi(s)^{-1}b(s)\,\dd s .
 \]
@@ -23,10 +24,19 @@ x(t)=\Phi(t)\Phi(t_0)^{-1}x_0+\Phi(t)\int_{t_0}^t\Phi(s)^{-1}b(s)\,\dd s .
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item $\K=\C$ のときは $\C^n\cong\R^{2n}$ とみなす．$U=I\times\K^n$ 上で右辺は局所 Lipschitz（$\norm{A(t)}$ は局所有界）．最大解の右端 $T_+$ が $T_+<\sup I$ を満たすと仮定し，$\beta=\max_{[t_0,T_+]}\norm{A}$, $\alpha=\max_{[t_0,T_+]}\norm b$ とおく．$t\in[t_0,T_+)$ で $\norm{x(t)}\le\norm{x_0}+\alpha(T_+-t_0)+\int_{t_0}^t\beta\norm{x}$ なので，Gronwall の補題により $x$ は $[t_0,T_+)$ 上で有界であり，$(t,x(t))$ は $U$ 内のコンパクト集合に留まって定理~\ref{thm:11-maximal} に反する．よって $T_+=\sup I$．$t<t_0$ も時間反転で同様．
-\item 線形性は明らか．$x\mapsto x(t_0)$ は (1) により全単射．
-\item 前半は定理~\ref{thm:11-linear}(3) の証明と同じ計算（行についての多重線形性による $\frac{\dd}{\dd t}\det\Phi=\tr A\det\Phi$；$\Phi$ の可逆性は用いない）．$W(t_0)\ne0$ $\Leftrightarrow$ $x_i(t_0)$ が一次独立 $\Leftrightarrow$（(2) により）$x_i$ が $\mathcal S$ の基底．
-\item 右辺を微分すると $\Phi'=A\Phi$ により $Ax+b$ となり，$t_0$ での値は $x_0$．一意性による．
+\item $\K=\C$ のときは $\C^n\cong\R^{2n}$ とみなす．$U=I\times\K^n$ 上で右辺は局所 Lipschitz である（$\norm{A(t)}$ は局所有界）．最大解の右端 $T_+$ が $T_+<\sup I$ を満たすと仮定すると，$T_+\in I$ ゆえ $[t_0,T_+]\subset I$ はコンパクトであるから，$\beta=\max_{[t_0,T_+]}\norm{A}$, $\alpha=\max_{[t_0,T_+]}\norm b$ が有限に定まる．$t\in[t_0,T_+)$ で
+\[
+\norm{x(t)}\le\norm{x_0}+\alpha(T_+-t_0)+\int_{t_0}^t\beta\norm{x(s)}\,\dd s
+\]
+なので，Gronwall の補題（補題~\ref{lem:11-gronwall}）により $x$ は $[t_0,T_+)$ 上で有界であり，$(t,x(t))$ は $U$ 内のコンパクト集合に留まって定理~\ref{thm:11-maximal} に反する．よって $T_+=\sup I$．$t<t_0$ も時間反転で同様である．
+\item 線形性は明らかで，$x\mapsto x(t_0)$ は (1) により全単射である．
+\item 前半は定理~\ref{thm:11-linear}(3) の証明と同じ計算（行についての多重線形性による $\frac{\dd}{\dd t}\det\Phi=\tr A\det\Phi$；$\Phi$ の可逆性は用いない）からこの常微分方程式を解いて得られる．指数因子は決して $0$ にならないので $W(t)\ne0\iff W(t_0)\ne0$ であり，$W(t_0)\ne0$ $\Leftrightarrow$ $x_1(t_0),\dots,x_n(t_0)$ が一次独立 $\Leftrightarrow$（(2) の同型により）$x_1,\dots,x_n$ が $\mathcal S$ の基底である．
+\item $\Phi'=A\Phi$ を用いて右辺を微分すると
+\begin{align*}
+x'(t)&=\Phi'(t)\Phi(t_0)^{-1}x_0+\Phi'(t)\int_{t_0}^t\Phi(s)^{-1}b(s)\,\dd s+\Phi(t)\Phi(t)^{-1}b(t)\\
+&=A(t)x(t)+b(t)
+\end{align*}
+となり，$t_0$ での値は $x_0$ である．解の一意性（(1)）により求める解に一致する．
 \end{enumerate}
 \end{proof}
 
@@ -34,13 +44,13 @@ x(t)=\Phi(t)\Phi(t_0)^{-1}x_0+\Phi(t)\int_{t_0}^t\Phi(s)^{-1}b(s)\,\dd s .
 
 \subsection{高階線形方程式}
 
-$n$ 階の線形方程式 $y^{(n)}+a_{n-1}(t)y^{(n-1)}+\dots+a_0(t)y=g(t)$（$a_j,g$ 連続）は，$x=(y,y',\dots,y^{(n-1)})$ とおけば \eqref{eq:11-linear} の形になる．したがって斉次方程式の解空間は $n$ 次元で，解 $y_1,\dots,y_n$ の Wronski 行列式 $W=\det(y_j^{(i-1)})_{i,j}$ は $W'=-a_{n-1}W$ を満たす．
+$n$ 階の線形方程式 $y^{(n)}+a_{n-1}(t)y^{(n-1)}+\dots+a_0(t)y=g(t)$（$a_j,g$ 連続）は，縦ベクトル $x=(y,y',\dots,y^{(n-1)})^{\mathsf T}$ とおけば \eqref{eq:11-linear} の形になり，係数行列 $A(t)$ の対角成分の和は $\tr A(t)=-a_{n-1}(t)$ である．したがって斉次方程式の解空間は $n$ 次元で，解 $y_1,\dots,y_n$ の Wronski 行列式 $W=\det(y_j^{(i-1)})_{i,j}$ は $W'=-a_{n-1}W$ を満たす．
 
 \begin{lemma}[指数多項式の一次独立性]\label{lem:11-exp-poly}
-相異なる $\lambda_1,\dots,\lambda_r\in\C$ と多項式 $q_1,\dots,q_r$ について，$\sum_jq_j(t)e^{\lambda_jt}=0$（$t\in\R$）ならばすべての $q_j=0$．
+相異なる $\lambda_1,\dots,\lambda_r\in\C$ と複素係数多項式 $q_1,\dots,q_r$ について，$\sum_{j=1}^r q_j(t)e^{\lambda_jt}=0$（$t\in\R$）ならばすべての $q_j=0$ である．
 \end{lemma}
 \begin{proof}
-$r$ についての帰納法．$r=1$ は明らか．$q_1=0$ なら $r-1$ 個の場合に帰着するので $q_1\ne0$ としてよい．$e^{-\lambda_1t}$ を掛けて $q_1(t)+\sum_{j\ge2}q_j(t)e^{(\lambda_j-\lambda_1)t}=0$ とし，$\deg q_1+1$ 回微分する．$\mu\ne0$ について $(qe^{\mu t})'=(q'+\mu q)e^{\mu t}$ で $q'+\mu q$ は $q$ と同じ次数をもつので，$\sum_{j\ge2}\tilde q_j(t)e^{(\lambda_j-\lambda_1)t}=0$（$\deg\tilde q_j=\deg q_j$，$q_j\ne0\Rightarrow\tilde q_j\ne0$）を得る．帰納法の仮定から $\tilde q_j=0$，よって $q_j=0$（$j\ge2$），そして $q_1=0$．
+$r$ についての帰納法による．$r=1$ は $e^{\lambda_1 t}\ne0$ から明らか．$r\ge2$ とし，$q_1=0$ なら $r-1$ 個の場合に帰着するので，$q_1\ne0$ と仮定して矛盾を導く．$e^{-\lambda_1t}$ を掛けて $q_1(t)+\sum_{j\ge2}q_j(t)e^{(\lambda_j-\lambda_1)t}=0$ とし，$\deg q_1+1$ 回微分する．$\mu\ne0$ について $(qe^{\mu t})'=(q'+\mu q)e^{\mu t}$ であり $q'+\mu q$ は $q$ と同じ次数をもつので，$\sum_{j\ge2}\tilde q_j(t)e^{(\lambda_j-\lambda_1)t}=0$（$\deg\tilde q_j=\deg q_j$，$q_j\ne0\Rightarrow\tilde q_j\ne0$）を得る．帰納法の仮定から $\tilde q_j=0$，よって $q_j=0$（$j\ge2$）となり，元の式に戻すと $q_1(t)=0$ となって $q_1\ne0$ に反する．
 \end{proof}
 
 \begin{theorem}[定数係数の線形方程式]\label{thm:11-const-coeff}
@@ -51,35 +61,42 @@ $p(\lambda)=\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0=\prod_{j=1}^r(\lambda-\lamb
 である．$a_k$ が実数ならば，実数でない共役な根の組 $\lambda=\alpha\pm\ii\beta$（$\beta\ne0$）を $t^ke^{\alpha t}\cos\beta t$, $t^ke^{\alpha t}\sin\beta t$ に置き換えた実数値関数の族も基底である．
 \end{theorem}
 \begin{proof}
-$(D-\lambda)(t^ke^{\lambda t})=kt^{k-1}e^{\lambda t}$ なので $(D-\lambda)^m(t^ke^{\lambda t})=0$（$k<m$）．$p(D)=\prod_i(D-\lambda_i)^{m_i}$ の因子は可換なので $p(D)(t^ke^{\lambda_jt})=0$．これら $n$ 個の関数は補題~\ref{lem:11-exp-poly} により一次独立で，解空間は $n$ 次元（定理~\ref{thm:11-linear-space}）なので基底．実数版は $\cos,\sin$ が $e^{\pm\ii\beta t}$ の可逆な一次結合であることから．
+$(D-\lambda)(t^ke^{\lambda t})=kt^{k-1}e^{\lambda t}$（$k=0$ のときは $0$）を繰り返し適用すると，$(D-\lambda)^m(t^ke^{\lambda t})=0$（$0\le k<m$）を得る．$p(D)=\prod_i(D-\lambda_i)^{m_i}$ の因子は互いに可換なので $p(D)(t^ke^{\lambda_jt})=0$ である．これら $n=\sum_j m_j$ 個の関数は補題~\ref{lem:11-exp-poly} により一次独立で，解空間は $n$ 次元（定理~\ref{thm:11-linear-space}）なので基底をなす．$a_k\in\R$ のときは実数でない根は等しい重複度の共役な組 $\alpha\pm\ii\beta$ で現れ，Euler の公式により $\cos\beta t$, $\sin\beta t$ が $e^{\pm\ii\beta t}$ の可逆な一次結合で表されるので，置き換えた $n$ 個の実数値関数も $\C$ 上一次独立（したがって $\R$ 上一次独立）な実数値解となり，実解空間の基底をなす．
 \end{proof}
 
-\begin{example}[減衰振動子]
-$y''+2\gamma y'+\omega_0^2y=0$（$\gamma,\omega_0>0$）の特性根は $-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$．$\gamma<\omega_0$ で $e^{-\gamma t}\cos\omega t$, $e^{-\gamma t}\sin\omega t$（$\omega=\sqrt{\omega_0^2-\gamma^2}$；\textbf{減衰振動}），$\gamma=\omega_0$ で $e^{-\gamma t}$, $te^{-\gamma t}$（\textbf{臨界減衰}），$\gamma>\omega_0$ で二つの減衰指数関数（\textbf{過減衰}）．
+\begin{example}[減衰振動子]\label{ex:11-damped-osc}
+$y''+2\gamma y'+\omega_0^2y=0$（$\gamma,\omega_0>0$）の特性根は $-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$ である．
+\begin{itemize}
+\item $\gamma<\omega_0$ のとき，基本解は $e^{-\gamma t}\cos\omega t$, $e^{-\gamma t}\sin\omega t$（$\omega=\sqrt{\omega_0^2-\gamma^2}$；\textbf{減衰振動}）．
+\item $\gamma=\omega_0$ のとき，基本解は $e^{-\gamma t}$, $te^{-\gamma t}$（\textbf{臨界減衰}）．
+\item $\gamma>\omega_0$ のとき，基本解は二つの減衰指数関数 $e^{(-\gamma\pm\sqrt{\gamma^2-\omega_0^2})t}$（\textbf{過減衰}）．
+\end{itemize}
 \end{example}
 
 \subsection{Sturm の比較定理}
 
 \begin{theorem}[Sturm の比較定理]\label{thm:11-sturm}
-$q_1\le q_2$ を区間 $J$ 上の連続関数とし，$y$, $z$ をそれぞれ $y''+q_1y=0$, $z''+q_2z=0$ の自明でない実数値解とする．$a<b$ が $y$ の相続く零点で，$q_1(t_1)<q_2(t_1)$ となる $t_1\in(a,b)$ があれば，$z$ は $(a,b)$ に零点をもつ．
+\index{Sturmのひかくていり@Sturm の比較定理}%
+$q_1\le q_2$ を区間 $J$ 上の連続関数とし，$y$, $z$ をそれぞれ $y''+q_1y=0$, $z''+q_2z=0$ の自明でない実数値解とする．$a<b$（$a,b\in J$）が $y$ の相続く零点で，$q_1(t_1)<q_2(t_1)$ となる $t_1\in(a,b)$ があれば，$z$ は $(a,b)$ に零点をもつ．
 \end{theorem}
 \begin{proof}
-$y>0$ on $(a,b)$ としてよい．自明でない解は $y(a)=y'(a)=0$ を満たさない（一意性）ので $y'(a)>0$, $y'(b)<0$．$z$ が $(a,b)$ に零点をもたないと仮定し，$z>0$ on $(a,b)$ とする（必要なら $-z$）．$W=yz'-y'z$ とおくと $W'=yz''-y''z=(q_1-q_2)yz$ なので
+必要なら $-y$ に替えて $(a,b)$ 上で $y>0$ としてよい．自明でない解は $y(a)=y'(a)=0$ や $y(b)=y'(b)=0$ を満たさない（解の一意性）ので $y'(a)>0$, $y'(b)<0$ である．$z$ が $(a,b)$ に零点をもたないと仮定し，必要なら $-z$ に替えて $(a,b)$ 上で $z>0$ とする（連続性により $z(a)\ge0$, $z(b)\ge0$）．$W=yz'-y'z$ とおくと $W'=yz''-y''z=(q_1-q_2)yz$ なので
 \[
 W(b)-W(a)=\int_a^b(q_1-q_2)yz\,\dd t<0
 \]
-（被積分関数は $\le0$ で，$t_1$ の近くで $<0$）．一方 $W(a)=-y'(a)z(a)\le0$, $W(b)=-y'(b)z(b)\ge0$ なので $W(b)-W(a)\ge0$．矛盾．
+である（被積分関数は $(a,b)$ 上で $\le0$ で，連続性から $t_1$ の近傍で $<0$）．一方 $W(a)=-y'(a)z(a)\le0$, $W(b)=-y'(b)z(b)\ge0$ なので $W(b)-W(a)\ge0$ となり矛盾する．
 \end{proof}
 
 \begin{corollary}[Sturm の分離定理]\label{cor:11-sturm-separation}
+\index{Sturmのぶんりていり@Sturm の分離定理}%
 $y''+q(t)y=0$ の一次独立な実数値解 $y,z$ の零点は互いに分離する：$y$ の相続く零点の間に $z$ の零点がちょうど一つある．
 \end{corollary}
 \begin{proof}
-$W=yz'-y'z$ は定数（$W'=0$）で，一次独立性から $W\ne0$（定理~\ref{thm:11-linear-space}(3)）．$z$ が $(a,b)$ に零点をもたなければ，上の証明と同様に $W(a)=-y'(a)z(a)$, $W(b)=-y'(b)z(b)$ は（$z(a),z(b)\ne0$ のとき；$z(a)=0$ なら $W(a)=0$ となり矛盾）異符号で，$W$ が定数であることに反する．二つあれば，その間に $y$ の零点があることになり（役割を交換）$a,b$ が相続くことに反する．
+$W=yz'-y'z$ は $W'=0$ ゆえ定数であり，一次独立性から $W\ne0$（定理~\ref{thm:11-linear-space}(3)）である．$a<b$ を $y$ の相続く零点とし，$(a,b)$ 上で $y>0$ としてよい（ゆえに $y'(a)>0$, $y'(b)<0$）．$z$ が $(a,b)$ に零点をもたないと仮定し $(a,b)$ 上で $z>0$ とすると，連続性から $z(a)\ge0$, $z(b)\ge0$ であるが，$z(a)=0$ なら $W(a)=-y'(a)z(a)=0$ となって $W\ne0$ に反するので $z(a)>0$，同様に $z(b)>0$．したがって $W(a)=-y'(a)z(a)<0<W(b)=-y'(b)z(b)$ となり，$W$ が定数であることに反する．また $(a,b)$ に $z$ の零点が二つ以上あれば，$y$ と $z$ の役割を交換してそれらの間に $y$ の零点があることになり，$a,b$ が相続く零点であることに反する．
 \end{proof}
 
-\begin{example}[振動の評価]
-$q(t)\ge\omega^2>0$ ならば，$y''+qy=0$ の任意の解は長さ $\pi/\omega$ の任意の閉区間に零点をもつ（$\sin(\omega(t-a))$ と比較；$q\equiv\omega^2$ の場合は直接）．量子力学の 1 次元 Schrödinger 方程式 $-\psi''+V\psi=E\psi$（後の \chref{ch:58} \S\ref{sec:58-1}, \chref{ch:59} \S\ref{sec:59-3} 参照）では，$E-V$ が大きい領域ほど波動関数 $\psi$ がよく振動し，$n$ 番目の束縛状態がちょうど $n-1$ 個の節（零点）をもつこと（後の \chref{ch:59} も参照）の出発点となる．
+\begin{example}[振動の評価]\label{ex:11-osc-bound}
+$q(t)\ge\omega^2>0$ ならば，$y''+qy=0$ の任意の解は長さ $\pi/\omega$ の任意の閉区間に零点をもつ（$\sin(\omega(t-a))$ と比較；$q\equiv\omega^2$ の場合は直接確かめられる）．量子力学の 1 次元 Schrödinger 方程式 $-\psi''+V\psi=E\psi$（後の \chref{ch:58} \S\ref{sec:58-1}, \chref{ch:59} \S\ref{sec:59-3} 参照）では，$E-V$ が大きい領域ほど波動関数 $\psi$ がよく振動し，$n$ 番目の束縛状態がちょうど $n-1$ 個の節（零点）をもつこと（後の \chref{ch:59} も参照）の出発点となる．
 \end{example}
 
 \subsection*{\S\ref{sec:11-linear} の演習}
@@ -88,12 +105,17 @@ $q(t)\ge\omega^2>0$ ならば，$y''+qy=0$ の任意の解は長さ $\pi/\omega$
 Euler の方程式 $t^2y''+aty'+by=0$（$t>0$）は $t=e^s$ により定数係数の方程式に帰着することを示し，$t^2y''-ty'+y=0$ の一般解を求めよ．
 \end{exercise}
 \begin{solution}
-$u(s)=y(e^s)$ とおくと $ty'=u'$, $t^2y''=u''-u'$ で $u''+(a-1)u'+bu=0$．例では $u''-2u'+u=0$, $u=(c_1+c_2s)e^s$，$y=(c_1+c_2\log t)t$．
+$u(s)=y(e^s)$ とおくと，連鎖律により $u'(s)=e^s y'(e^s)=ty'(t)$ であり，$u''(s)=\frac{\dd}{\dd s}(e^s y'(e^s))=e^s y'(e^s)+e^{2s}y''(e^s)=ty'+t^2y''$ となるから $t^2y''=u''-u'$．代入して $u''+(a-1)u'+bu=0$ を得る．例では $u''-2u'+u=0$（特性根 $1$，重複度 $2$）より $u(s)=(c_1+c_2s)e^s$，したがって $y(t)=(c_1+c_2\log t)t$（$c_1,c_2$ は任意定数）．
 \end{solution}
 
 \begin{exercise}\label{ex:11-s5-resonance}
 $\omega>0$ とする．$y''+\omega^2y=\cos\omega t$ の特殊解 $\frac t{2\omega}\sin\omega t$ を定数変化法で求め，共鳴（振幅の線形増大）を確かめよ．
 \end{exercise}
 \begin{solution}
-基本解 $\cos\omega t$, $\sin\omega t$（$W=\omega$）で $y_p=-\cos\omega t\int\frac{\sin\omega s\cos\omega s}\omega\dd s+\sin\omega t\int\frac{\cos^2\omega s}\omega\dd s$ を計算すると，$\frac t{2\omega}\sin\omega t$ に斉次解を加えたものになる（物理的な共鳴現象は後の \chref{ch:33} 等参照）．
+基本解 $y_1(t)=\cos\omega t$, $y_2(t)=\sin\omega t$ の Wronski 行列式は $W(t)=\omega$ であるから，定数変化法により
+\begin{align*}
+y_p(t)&=-\frac{\cos\omega t}{\omega}\int_0^t\sin\omega s\cos\omega s\,\dd s+\frac{\sin\omega t}{\omega}\int_0^t\cos^2\omega s\,\dd s\\
+&=-\frac{\cos\omega t\sin^2\omega t}{2\omega^2}+\frac{\sin\omega t}{\omega}\left(\frac t2+\frac{\sin\omega t\cos\omega t}{2\omega}\right)=\frac t{2\omega}\sin\omega t
+\end{align*}
+を得る（不定積分で選べばこれに斉次解が加わる；物理的な共鳴現象は後の \chref{ch:33} 等参照）．
 \end{solution}

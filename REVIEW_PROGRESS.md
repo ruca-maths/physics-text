@@ -1033,3 +1033,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch11/s05.tex`〜`ch11/s06.tex`（\S 11.5 線形微分方程式の一般論・\S 11.6 安定性，計 238 行）の Agent 2 から開始
+
+### Batch 52: `ch11/s05.tex`〜`ch11/s06.tex`（\S 11.5 線形微分方程式の一般論・\S 11.6 安定性）
+- **Open Issues (ch11)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:11-lyapunov`・`fig:11-damped-pendulum` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch11/s05.tex`, `ch11/s06.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch11/s05.tex` の 7.48pt・5.82pt 超過を文言調整と `align*` 2 行化で解消済み）および `STATIC_CHECK_OK`（`s05.tex`: `121 lines, begin/end=22/22, brace_diff=0, $=462 (even), labels=11, refs=18`；`s06.tex`: `161 lines, begin/end=25/25, brace_diff=0, $=586 (even), labels=11, refs=21`；全 5,516 ラベルに対する未定義 `\ref` 0 件・`ch11` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 4 件（`ex:11-damped-osc`, `ex:11-osc-bound`, `def:11-stability`, `def:11-invariant-omega`）・索引 8 件（`Wronski 行列式`, `基本解系`, `定数変化法`, `Sturm の比較定理`, `Sturm の分離定理`, `Lyapunov の安定性定理`, `Lyapunov 関数`, `LaSalle の不変原理`）・`thm:11-linear-space`(4) の単位行列 $I_n$ 記号衝突回避と証明行間補完・`lem:11-exp-poly` 背理法完結・`thm:11-lyapunov`(1) の $\delta\in(0,\varepsilon]$ 明記・`thm:11-linearization` / `thm:11-instability` の `\norm` 統一と行間補完・`def:11-stability` / `lem:11-omega` / `ex:11-damped-osc` の箇条書き構造化・英語前置詞 `on` の和文化・`ex:11-s5-euler` / `ex:11-s5-resonance` / `ex:11-s6-lotka` 解答補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch11/s07.tex`・`ch11/s99.tex`（\S 11.7 Poincaré 写像と周期軌道・物理的解釈・注意と反例・章末演習・文献，計 117 行，完了で第 11 章完結）の Agent 2 から開始
