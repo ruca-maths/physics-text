@@ -619,3 +619,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch05/s08.tex`・`ch05/s10.tex`・`ch05/s99.tex`（計 140 行，完了で第 5 章完結；なお `ch05/s09.tex` は `ch05_topological_spaces.tex` から `\input` されていない）の Agent 2 から開始
+
+### Batch 29: `ch05/s08.tex`・`ch05/s10.tex`・`ch05/s99.tex`（\S 5.9 距離化定理と 1 の分割・\S 5.10 写像空間とコンパクト開位相・物理的解釈・注意と反例・章末演習・文献）【ch05 完了】
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s08.tex`, `ch05/s10.tex`, `ch05/s99.tex`)**: `STATIC_CHECK_OK`（`ch05/s08.tex`: `106 lines, begin/end=14/14, brace_diff=0, $=444 (even), labels=7, refs=16`；`ch05/s10.tex`: `64 lines, begin/end=13/13, brace_diff=0, $=274 (even), labels=7, refs=12`；`ch05/s99.tex`: `46 lines, begin/end=9/9, brace_diff=0, $=118 (even), labels=3, refs=15`；全 5,352 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `cex:05-non-metrizable`, `def:05-support-locally-finite`, `fig:05-exhaustion-shell`, `ex:05-wave-compact-open`, `cor:05-homotopy-path`, `ex:05-compact-max`・新設 TikZ 図 `fig:05-exhaustion-shell`・新設反例 `cex:05-non-metrizable`・索引 6 件・各種証明行間補完と構造化・`rem:05-counter` の可算補集合表記修正および `cor:05-homotopy-path` の明示参照 `定理~\ref{thm:05-exponential}(2)` を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 5 章（`ch05_topological_spaces.tex` 読み込み対象全節：`ch05/s00`〜`s06`, `ch01/s10`, `ch05/s07`, `s08`, `s10`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch06/s00.tex`〜`ch06/s03.tex`（第 6 章 圏論：導入と \S 6.1〜\S 6.3，計 242 行）の Agent 2 から開始
