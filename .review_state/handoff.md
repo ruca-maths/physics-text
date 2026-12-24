@@ -1,9 +1,10 @@
-## Agent 2 (Structure)
+## Agent 3 (Completeness)
 - `STATUS: OK`
-- 構成・導入文整備:
-  - `ch02/s05.tex`: 節冒頭見取り図（`prop:02-real-jordan` の $\K=\R$ 例外明記を含む），`definition[Jordan ブロック]` 直前および `prop:02-real-jordan` 直前に接続文を追加。
-  - `ch02/s06.tex`: `\subsection{内積とノルム}`・`\subsection{正規直交基底}`・`\subsection{直交補空間と直交射影}` の冒頭に動機づけ・接続文を追加。
-- `FOR_AGENT_3:`
-  - `ch02/s05.tex`: `Jordan 標準形`・`Jordan 基底`・`Jordan 分解` 等の `\index` 漏れ確認。Jordan 標準形・非対角化可能行列の物理的意味（`physics` 環境：臨界減衰・例外点・線形微分方程式の $t^k e^{\lambda t}$ 永年項等）の補完検討。
-  - `ch02/s06.tex`: `Cauchy--Schwarz の不等式`・`Gram--Schmidt の直交化`・`QR 分解`・`直交射影`・`Riesz の表現定理`・`Bessel の不等式`・`Parseval の等式`・`分極恒等式` 等の `\index` 漏れ確認。内積・直交射影・Riesz の物理的意味（`physics` 環境：量子力学の確率振幅・射影測定・bra-ket 記法）の補完検討。
-- `NEW_ISSUE_PROPOSAL:` なし
+- 補完内容:
+  - `ch02/s05.tex`: `\index` 追加（Jordan 標準形・Jordan 基底・Jordan 分解），`physics[臨界減衰・永年項と例外点]` 追加。
+  - `ch02/s06.tex`: `\index` 追加（Cauchy--Schwarz の不等式・三角不等式・中線定理・分極恒等式・Bessel の不等式・Parseval の等式・Gram--Schmidt の直交化・QR 分解・直交射影・Riesz の表現定理），`physics[量子状態の確率振幅・射影測定と Dirac 記法]` 追加。
+  - `\LNeedRef` 箇所: なし。
+- `FOR_AGENT_1:`
+  - `ch02/s05.tex`: 全般の有限次元仮定（`definition[一般固有空間・冪零作用素]`, `thm:02-gen-eigen`, `thm:02-jordan`, `cor:02-jordan-chevalley`），`cor:02-jordan-chevalley` 証明中の `\K[z]`（本節は $\K=\C$ なので `\C[z]` が自然），および `thm:02-jordan` の $k=0$ 規約（`dim ker (T-\lambda)^0 = 0`）を確認。
+  - `ch02/s06.tex`: `prop:02-polarization`(3) の分極恒等式の符号（第 1 変数共役線形規約と完全整合するか要検算！），`thm:02-projection`(2) の $U=\{0\}$ 境界ケース，`ex:02-householder` の $\det H_u=-1$ の有限次元仮定を確認。
+- `CROSS_CHAPTER_NOTE:` なし
