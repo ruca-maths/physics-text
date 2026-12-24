@@ -24,9 +24,9 @@
 \end{lemma}
 \begin{proof}
 \begin{enumerate}
-\item Neumann 級数は絶対収束し，$a\sum_{n\le N}(1-a)^n=1-(1-a)^{N+1}\to1$．
-\item $a$ が可逆で $\norm{b-a}<\norm{a^{-1}}^{-1}$ ならば $b=a(1-a^{-1}(a-b))$ は可逆で，$b^{-1}=\sum_n(a^{-1}(a-b))^na^{-1}$ から $\norm{b^{-1}-a^{-1}}\le\frac{\norm{a^{-1}}^2\norm{a-b}}{1-\norm{a^{-1}}\norm{a-b}}$．
-\item (1)(2) と，\chref{ch:12} 命題~\ref{prop:12-resolvent} の証明と同じ Neumann 級数．
+\item $\sum_{n\ge0}\norm{(1-a)^n}\le\sum_{n\ge0}\norm{1-a}^n<\infty$ より Neumann 級数は絶対収束し，完備性から和 $s\defeq\sum_{n=0}^\infty(1-a)^n\in\mathfrak A$ が存在する．$a\sum_{n=0}^N(1-a)^n=\bigl(\sum_{n=0}^N(1-a)^n\bigr)a=1-(1-a)^{N+1}\to1$（$N\to\infty$）より $as=sa=1$ である．
+\item $a$ が可逆で $\norm{b-a}<\norm{a^{-1}}^{-1}$ ならば $\norm{a^{-1}(a-b)}\le\norm{a^{-1}}\norm{a-b}<1$ より (1) から $1-a^{-1}(a-b)$ は可逆であり，$b=a(1-a^{-1}(a-b))$ も可逆で $b^{-1}=\sum_{n=0}^\infty(a^{-1}(a-b))^na^{-1}$ となる．したがって $b^{-1}-a^{-1}=\sum_{n=1}^\infty(a^{-1}(a-b))^na^{-1}$ から $\norm{b^{-1}-a^{-1}}\le\frac{\norm{a^{-1}}^2\norm{a-b}}{1-\norm{a^{-1}}\norm{a-b}}$ を得て連続性が従う．
+\item 写像 $\lambda\mapsto\lambda1-a$ の連続性と (2) から $\rho(a)$ は開集合ゆえ $\sigma(a)$ は閉集合である．$|\lambda|>\norm a$ では $\lambda-a=\lambda(1-a/\lambda)$ に (1) を適用して可逆かつ $R(\lambda)=\sum_{n\ge0}a^n\lambda^{-n-1}$ を得るため $\sigma(a)$ は有界閉（コンパクト）となる．任意の $\lambda_0\in\rho(a)$ の近傍 $|\lambda-\lambda_0|<\norm{R(\lambda_0)}^{-1}$ でも $\lambda-a=(\lambda_0-a)(1+(\lambda-\lambda_0)R(\lambda_0))$ より $R(\lambda)=\sum_{n=0}^\infty(-1)^n(\lambda-\lambda_0)^n R(\lambda_0)^{n+1}$ と展開され，ノルム位相で解析的である（\chref{ch:12} 命題~\ref{prop:12-resolvent} と同様）．
 \end{enumerate}
 \end{proof}
 
@@ -34,8 +34,8 @@
 $\sigma(a)\ne\emptyset$ であり，$r(a)=\lim_{n\to\infty}\norm{a^n}^{1/n}=\inf_{n\ge1}\norm{a^n}^{1/n}$．
 \end{theorem}
 \begin{proof}
-\emph{非空性.} $\sigma(a)=\emptyset$ とすると，$f\in\mathfrak A^*$ について $f(R(\lambda))$ は整関数で，$|\lambda|\to\infty$ で $\norm{R(\lambda)}\le\frac1{|\lambda|-\norm a}\to0$．Liouville の定理（\chref{ch:04} 定理~\ref{thm:04-liouville}）により $f(R(\lambda))\equiv0$．Hahn--Banach の定理（\chref{ch:09} 系~\ref{cor:09-hb}）により $R(0)=-a^{-1}=0$ となり矛盾．
-\emph{公式.} $\lambda\in\sigma(a)$ ならば $n\ge1$ について $\lambda^n-a^n=(\lambda-a)p(a)=p(a)(\lambda-a)$（$p$ は多項式）なので $\lambda^n\in\sigma(a^n)$，よって $|\lambda|^n\le\norm{a^n}$，$r(a)\le\inf_{n\ge1}\norm{a^n}^{1/n}$．逆に $f\in\mathfrak A^*$ について $f(R(\lambda))$ は $|\lambda|>r(a)$ で正則で，$|\lambda|>\norm a$ では Laurent 展開 $\sum f(a^n)\lambda^{-n-1}$ をもつ．Laurent 展開の一意性（\chref{ch:04} 定理~\ref{thm:04-laurent}）によりこの級数は $|\lambda|>r(a)$ で収束し，特に各 $|\lambda|>r(a)$ について $\sup_n|f(a^n\lambda^{-n})|<\infty$．$\mathfrak A\subset\mathfrak A^{**}$ に一様有界性原理（\chref{ch:09} 定理~\ref{thm:09-ubp}）を用いると $\sup_n\norm{a^n}|\lambda|^{-n}\eqdef C_\lambda<\infty$，よって $\limsup\norm{a^n}^{1/n}\le|\lambda|$．
+\emph{非空性.} $\sigma(a)=\emptyset$ とすると，$f\in\mathfrak A^*$ について $f(R(\lambda))$ は整関数で，$|\lambda|\to\infty$ で $|f(R(\lambda))|\le\norm f\norm{R(\lambda)}\le\frac{\norm f}{|\lambda|-\norm a}\to0$．Liouville の定理（\chref{ch:04} 定理~\ref{thm:04-liouville}）により $f(R(\lambda))\equiv0$．Hahn--Banach の定理（\chref{ch:09} 系~\ref{cor:09-hb}）により $R(0)=-a^{-1}=0$ となり，$1=(-a)R(0)=0$ が $\norm1=1$ に矛盾する．
+\emph{公式.} $\lambda\in\sigma(a)$ ならば $n\ge1$ について $\lambda^n-a^n=(\lambda-a)p(a)=p(a)(\lambda-a)$（$p(a)=\sum_{k=0}^{n-1}\lambda^{n-1-k}a^k$）なので $\lambda^n\in\sigma(a^n)$，よって補題~\ref{lem:15-invertible}(3) から $|\lambda|^n\le\norm{a^n}$，$r(a)\le\inf_{n\ge1}\norm{a^n}^{1/n}$．逆に $f\in\mathfrak A^*$ について $f(R(\lambda))$ は $|\lambda|>r(a)$ で正則で，$|\lambda|>\norm a$ では Laurent 展開 $\sum_{n=0}^\infty f(a^n)\lambda^{-n-1}$ をもつ．Laurent 展開の一意性（\chref{ch:04} 定理~\ref{thm:04-laurent}）によりこの級数は $|\lambda|>r(a)$ で収束し，特に各 $|\lambda|>r(a)$ について $f(a^n\lambda^{-n})\to0$ より $\sup_n|f(a^n\lambda^{-n})|<\infty$．$\mathfrak A\subset\mathfrak A^{**}$ に一様有界性原理（\chref{ch:09} 定理~\ref{thm:09-ubp}）を用いると $\sup_n\norm{a^n}|\lambda|^{-n}\eqdef C_\lambda<\infty$，よって $\limsup_{n\to\infty}\norm{a^n}^{1/n}\le|\lambda|$．$|\lambda|>r(a)$ は任意なので $\limsup_{n\to\infty}\norm{a^n}^{1/n}\le r(a)$ を得て，$r(a)\le\inf_{n\ge1}\norm{a^n}^{1/n}\le\liminf_{n\to\infty}\norm{a^n}^{1/n}\le\limsup_{n\to\infty}\norm{a^n}^{1/n}\le r(a)$ から主張が従う．
 \end{proof}
 
 \begin{corollary}[Gelfand--Mazur]\label{cor:15-gelfand-mazur}\index{Gelfand--Mazurのていり@Gelfand--Mazur の定理}%
@@ -63,5 +63,5 @@ $\lambda\ne0$ について $\lambda-ab$ が可逆ならば $\lambda-ba$ も可�
 $\ell^2(\N)$ 上の右シフト $S$ について $\sigma(S)=\sigma(S^*)=\overline{\mathbb D}$ を示せ．また $S^*S=1$, $SS^*\ne1$ を用いて，$\sigma(ab)$ と $\sigma(ba)$ が $0$ で異なりうることを確かめよ．
 \end{exercise}
 \begin{solution}
-$\norm S=1$ から $\sigma\subset\overline{\mathbb D}$．$|\lambda|<1$ について $x=(1,\lambda,\lambda^2,\dots)\in\ell^2$ は $S^*x=\lambda x$ を満たし，$\lambda\in\sigma(S^*)$．$\sigma(S)=\overline{\sigma(S^*)}$ で閉集合．$\sigma(S^*S)=\{1\}$, $\sigma(SS^*)=\{0,1\}$（$SS^*$ は射影）．
+$\norm S=\norm{S^*}=1$ から $\sigma(S),\sigma(S^*)\subset\overline{\mathbb D}$．$|\lambda|<1$ について $x=(1,\lambda,\lambda^2,\dots)\in\ell^2(\N)$ は $S^*x=\lambda x$ を満たすので $\mathbb D\subset\sigma(S^*)$，また $\sigma(S^*)$ は閉集合なので $\sigma(S^*)=\overline{\mathbb D}$．$\lambda-S$ が可逆 $\Leftrightarrow$ $(\lambda-S)^*=\bar\lambda-S^*$ が可逆より $\sigma(S)=\overline{\sigma(S^*)}=\overline{\mathbb D}$．また $S^*S=1$ より $\sigma(S^*S)=\{1\}$ である一方，$SS^*$ は第 $0$ 成分を $0$ にする非自明な直交射影なので $\sigma(SS^*)=\{0,1\}$ となる．
 \end{solution}
