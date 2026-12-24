@@ -1,27 +1,45 @@
 \section{Paley--Wiener--Schwartz の定理}\label{sec:13-5}
 
-\begin{definition}[多変数の整関数]
+\begin{definition}[多変数の整関数]\label{def:13-entire-multivar}
 \index{せいかんすう@整関数（多変数の）}%
 関数 $F\colon\C^n\to\C$ が $\C^n$ 上の\textbf{整関数}であるとは，$F$ が連続（または局所有界）かつ各変数 $\zeta_j$ について他の変数を固定したとき $\C$ 上の整関数（\chref{ch:04} \S\ref{sec:04-2}）であることをいう．
 \end{definition}
 
-\begin{theorem}[Paley--Wiener]\label{thm:13-paley-wiener}$\varphi\in C_c^\infty(\R^n)$, $\supp\varphi\subset\bar B(0,R)$ ならば $\hat\varphi$ は $\C^n$ 上の整関数 $\hat\varphi(\zeta)=(2\pi)^{-n/2}\int e^{-\ii\zeta\cdot x}\varphi(x)\dd x$ に延び，各 $N$ について
-$|\hat\varphi(\zeta)|\le C_N(1+|\zeta|)^{-N}e^{R|\Im\zeta|}$．
-逆に，この評価を満たす整関数 $F$ は，台が $\bar B(0,R)$ に含まれる $\varphi\in C_c^\infty$ の Fourier 変換である．
+\begin{theorem}[Paley--Wiener]\label{thm:13-paley-wiener}
+\index{Paley--Wienerのていり@Paley--Wiener の定理}%
+$\varphi\in C_c^\infty(\R^n)$，$\supp\varphi\subset\bar B(0,R)$ ならば $\hat\varphi$ は $\C^n$ 上の整関数 $\hat\varphi(\zeta)=(2\pi)^{-n/2}\int e^{-\ii\zeta\cdot x}\varphi(x)\,\dd x$ に延び，各 $N\in\N$ についてある定数 $C_N$ が存在して
+\[
+|\hat\varphi(\zeta)|\le C_N(1+|\zeta|)^{-N}e^{R|\Im\zeta|}
+\]
+を満たす．逆に，この評価を満たす整関数 $F$ は，台が $\bar B(0,R)$ に含まれる $\varphi\in C_c^\infty(\R^n)$ の Fourier 変換である．
 \end{theorem}
 \begin{proof}
-前半：積分記号下で $\zeta$ について正則（各変数について Morera），$|e^{-\ii\zeta\cdot x}|\le e^{R|\Im\zeta|}$ ($|x|\le R$)，$\zeta^\alpha\hat\varphi=(-\ii)^{|\alpha|}\widehat{\partial^\alpha\varphi}$ の評価．
-後半：$\xi\in\R^n$ を中心とする半径 $1$ の多重円板上で Cauchy の積分公式（\chref{ch:04}，各変数ごと）を用いると $|\partial^\alpha F(\xi)|\le\alpha!\sup_{|\zeta_j-\xi_j|\le1}|F(\zeta)|\le\alpha!\,C_Ne^{R\sqrt n}(1+|\xi|-\sqrt n)_+^{-N}$ の形の評価（$|\xi|$ が大きいとき）が得られるので，$F|_{\R^n}\in\Sch$ であり $\varphi=\mathcal F^{-1}(F|_{\R^n})\in\Sch$．$|x|>R$ とし，$\eta=tx/|x|$（$t>0$）について，各変数ごとの Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex} を矩形の周に適用し，評価で側辺を消す）により積分路を $\R^n+\ii\eta$ に移すと
-$\varphi(x)=(2\pi)^{-n/2}\int e^{\ii(\xi+\ii\eta)\cdot x}F(\xi+\ii\eta)\dd\xi$，
-$|\varphi(x)|\le C_{n+1}e^{-t|x|+Rt}\int(1+|\xi|)^{-n-1}\dd\xi\to0$（$t\to\infty$）．
+\emph{前半}：積分記号下で $\zeta$ について正則（各変数について Morera の定理），$|e^{-\ii\zeta\cdot x}|=e^{\Im\zeta\cdot x}\le e^{R|\Im\zeta|}$（$|x|\le R$），および部分積分による $\zeta^\alpha\hat\varphi(\zeta)=(-\ii)^{|\alpha|}\widehat{\partial^\alpha\varphi}(\zeta)$ の評価から従う．
+
+\emph{後半}：$\xi\in\R^n$ を中心とする半径 $1$ の多重円板上で Cauchy の積分公式（\chref{ch:04}，各変数ごと）を用いると，$|\xi|>\sqrt n$ に対し
+\[
+|\partial^\alpha F(\xi)|\le\alpha!\sup_{|\zeta_j-\xi_j|\le1}|F(\zeta)|\le\alpha!\,C_Ne^{R\sqrt n}(1+|\xi|-\sqrt n)^{-N}
+\]
+が得られるので，$F|_{\R^n}\in\Sch(\R^n)$ であり $\varphi\defeq\mathcal F^{-1}(F|_{\R^n})\in\Sch(\R^n)$ である．$|x|>R$ とし，$\eta=tx/|x|$（$t>0$）について各変数ごとの Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex} を矩形の周に適用し，仮定の減衰評価で側辺を消す）により積分路を $\R^n+\ii\eta$ に移すと
+\[
+\varphi(x)=(2\pi)^{-n/2}\int_{\R^n} e^{\ii(\xi+\ii\eta)\cdot x}F(\xi+\ii\eta)\,\dd\xi
+\]
+となる．よって $|\varphi(x)|\le C_{n+1}e^{-t(|x|-R)}\int_{\R^n}(1+|\xi|)^{-n-1}\,\dd\xi\to0$（$t\to\infty$）となり，$\supp\varphi\subset\bar B(0,R)$ を得る．
 \end{proof}
 
 \begin{theorem}[Paley--Wiener--Schwartz]\label{thm:13-pws}
-$u\in\mathcal E'(\R^n)$, $\supp u\subset\bar B(0,R)$ ならば $\hat u$ は整関数 $\hat u(\zeta)=(2\pi)^{-n/2}\pair u{e^{-\ii\zeta\cdot x}}$ に延長され，ある $C,N$ について $|\hat u(\zeta)|\le C(1+|\zeta|)^Ne^{R|\Im\zeta|}$．逆に，この評価を満たす整関数 $F$ に対し，台が $\bar B(0,R)$ に含まれる $u\in\mathcal E'$ で $\hat u=F$ となるものがただ一つ存在する．
+\index{Paley--Wiener--Schwartzのていり@Paley--Wiener--Schwartz の定理}%
+$u\in\mathcal E'(\R^n)$，$\supp u\subset\bar B(0,R)$ ならば $\hat u$ は整関数 $\hat u(\zeta)=(2\pi)^{-n/2}\pair u{e^{-\ii\zeta\cdot x}}$ に延長され，ある $C,N$ について $|\hat u(\zeta)|\le C(1+|\zeta|)^Ne^{R|\Im\zeta|}$ を満たす．逆に，この評価を満たす整関数 $F$ に対し，台が $\bar B(0,R)$ に含まれる $u\in\mathcal E'(\R^n)$ で $\hat u=F$ となるものがただ一つ存在する．
 \end{theorem}
 \begin{proof}
-\emph{前半.} コンパクト台の超関数 $u$ は，コンパクト集合 $K=\bar B(0,R+1)$ に対する定義の評価 $|\pair u\psi|\le C\sup_{|\alpha|\le N}\sup_K|\partial^\alpha\psi|$（$\supp\psi\subset K$）をもつ（有限階）．$\supp u$ の近傍で $1$ となる切断 $\chi$ について $\pair u\psi=\pair u{\chi\psi}$．$\chi$ の台を $\bar B(0,R+\varepsilon)$ にとれば $|\pair u{\chi e^{-\ii\zeta\cdot x}}|\le C\sup_{|\alpha|\le N}|\partial^\alpha(\chi e^{-\ii\zeta\cdot x})|\le C'(1+|\zeta|)^Ne^{(R+\varepsilon)|\Im\zeta|}$．$\varepsilon$ を $|\zeta|$ に応じて $1/(1+|\zeta|)\le1$ にとれば（$\chi$ の導関数は $\varepsilon^{-N}$ で増え，$e^{\varepsilon|\Im\zeta|}\le e$）指数を $R$ にできる．$\varepsilon\le1$ なので $\chi$ の台はつねに固定した $K$ に含まれ，上の評価の $C,N$ は $\varepsilon$ によらない．$\hat u$ が $\Sch'$ の意味の Fourier 変換と一致することは Fubini（Riemann 和による $u$ と積分の交換）による．正則性は積分記号下の微分（各変数について Morera）．
-\emph{後半.} $F$ の $\R^n$ への制限は多項式増大なので $F\in\Sch'$ で，$u=\mathcal F^{-1}F\in\Sch'$ とおく．すなわち $\psi\in\Sch$ について $\pair u\psi=\int F(\xi)(\mathcal F^{-1}\psi)(\xi)\dd\xi$．
-$\rho\in C_c^\infty(B(0,1))$, $\rho\ge0$, $\int\rho=1$, $\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$ とする．定理~\ref{thm:13-paley-wiener} の前半により $|\hat\rho_\varepsilon(\zeta)|\le C_{M,\varepsilon}(1+|\zeta|)^{-M}e^{\varepsilon|\Im\zeta|}$（任意の $M$）なので，$G_\varepsilon=(2\pi)^{n/2}F\hat\rho_\varepsilon$ は $|G_\varepsilon(\zeta)|\le C'_{M,\varepsilon}(1+|\zeta|)^{-M}e^{(R+\varepsilon)|\Im\zeta|}$ を満たす整関数である．定理~\ref{thm:13-paley-wiener} の後半により $G_\varepsilon=\hat\varphi_\varepsilon$, $\varphi_\varepsilon\in C_c^\infty$, $\supp\varphi_\varepsilon\subset\bar B(0,R+\varepsilon)$．$\psi\in\Sch$ について $\int\varphi_\varepsilon\psi=\int\hat\varphi_\varepsilon\,\mathcal F^{-1}\psi=\int F(\xi)(2\pi)^{n/2}\hat\rho_\varepsilon(\xi)(\mathcal F^{-1}\psi)(\xi)\dd\xi$．$\varepsilon\to0$ のとき $(2\pi)^{n/2}\hat\rho_\varepsilon(\xi)=\int e^{-\ii\xi\cdot x}\rho_\varepsilon(x)\dd x\to1$（絶対値 $\le1$）で，$F\cdot\mathcal F^{-1}\psi$ は可積分なので，優収束定理により $\int\varphi_\varepsilon\psi\to\pair u\psi$．
-$\psi\in C_c^\infty$ の台が $\bar B(0,R)$ と交わらなければ，台までの距離 $\delta>0$ について $\varepsilon<\delta$ で $\int\varphi_\varepsilon\psi=0$，したがって $\pair u\psi=0$．よって $\supp u\subset\bar B(0,R)$ で $u\in\mathcal E'$．前半により $\hat u$ は整関数で，$\R^n$ 上で $F$ と一致する．$g=\hat u-F$ は整関数で $\R^n$ 上 $0$ なので，実数 $x_2,\dots,x_n$ を固定して $z_1\mapsto g(z_1,x_2,\dots)$ に一致の定理（\chref{ch:04} 定理~\ref{thm:04-identity}）を適用し，次に $z_1\in\C$ を固定して $z_2$ について，と順に適用すると $g\equiv0$．一意性は Fourier 変換の単射性による．
+\emph{前半}：コンパクト台の超関数 $u$ は，コンパクト集合 $K=\bar B(0,R+1)$ に対する定義~\ref{def:13-distribution} の評価 $|\pair u\psi|\le C\sup_{|\alpha|\le N}\sup_K|\partial^\alpha\psi|$（$\supp\psi\subset K$）をもつ（有限階）．$\supp u$ の近傍で $1$ となる切断 $\chi$ について $\pair u\psi=\pair u{\chi\psi}$ である．$0<\varepsilon\le1$ に対し補題~\ref{lem:13-bump}(3) の構成で $\supp\chi\subset\bar B(0,R+\varepsilon)$ かつ $|\partial^\alpha\chi|\le C_\alpha\varepsilon^{-|\alpha|}$ となるようにとれば，
+\[
+|\pair u{\chi e^{-\ii\zeta\cdot x}}|\le C\sup_{|\alpha|\le N}\sup_K|\partial^\alpha(\chi e^{-\ii\zeta\cdot x})|\le C'\varepsilon^{-N}(1+|\zeta|)^Ne^{(R+\varepsilon)|\Im\zeta|}.
+\]
+$\varepsilon=1/(1+|\zeta|)\le1$ にとれば $\varepsilon^{-N}=(1+|\zeta|)^N$，$e^{\varepsilon|\Im\zeta|}\le e$ となり（$\supp\chi\subset K$ ゆえ $C,N$ は $\varepsilon$ によらない），$|\hat u(\zeta)|\le C''(1+|\zeta|)^{2N}e^{R|\Im\zeta|}$ を得る（$2N$ を改めて $N$ とおけばよい）．$\hat u$ が $\Sch'(\R^n)$ の意味の Fourier 変換と一致することは Fubini の定理（Riemann 和による $u$ と積分の交換）により，正則性は各変数についての Morera の定理による．
+
+\emph{後半}：$F$ の $\R^n$ への制限は多項式増大なので $F|_{\R^n}\in\Sch'(\R^n)$ であり，$u\defeq\mathcal F^{-1}(F|_{\R^n})\in\Sch'(\R^n)$ とおく．すなわち $\psi\in\Sch(\R^n)$ について $\pair u\psi=\int F(\xi)(\mathcal F^{-1}\psi)(\xi)\,\dd\xi$ である．
+$\rho\in C_c^\infty(B(0,1))$，$\rho\ge0$，$\int\rho=1$，$\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$ とする．定理~\ref{thm:13-paley-wiener} の前半により $|\hat\rho_\varepsilon(\zeta)|\le C_{M,\varepsilon}(1+|\zeta|)^{-M}e^{\varepsilon|\Im\zeta|}$（任意の $M$）なので，$G_\varepsilon=(2\pi)^{n/2}F\hat\rho_\varepsilon$ は $|G_\varepsilon(\zeta)|\le C'_{M,\varepsilon}(1+|\zeta|)^{-M}e^{(R+\varepsilon)|\Im\zeta|}$ を満たす整関数である．定理~\ref{thm:13-paley-wiener} の後半により $G_\varepsilon=\hat\varphi_\varepsilon$ となる $\varphi_\varepsilon\in C_c^\infty(\R^n)$（$\supp\varphi_\varepsilon\subset\bar B(0,R+\varepsilon)$）が存在する．$\psi\in\Sch(\R^n)$ について $\int\varphi_\varepsilon\psi=\int\hat\varphi_\varepsilon\,\mathcal F^{-1}\psi=\int F(\xi)(2\pi)^{n/2}\hat\rho_\varepsilon(\xi)(\mathcal F^{-1}\psi)(\xi)\,\dd\xi$．$\varepsilon\downarrow0$ のとき $(2\pi)^{n/2}\hat\rho_\varepsilon(\xi)=\int e^{-\ii\xi\cdot x}\rho_\varepsilon(x)\,\dd x\to1$（絶対値 $\le1$）で $F\cdot\mathcal F^{-1}\psi$ は可積分なので，優収束定理により $\int\varphi_\varepsilon\psi\to\pair u\psi$．
+
+$\psi\in C_c^\infty(\R^n)$ の台が $\bar B(0,R)$ と交わらなければ，台までの距離 $\delta>0$ について $\varepsilon<\delta$ で $\int\varphi_\varepsilon\psi=0$，したがって $\pair u\psi=0$．よって $\supp u\subset\bar B(0,R)$ であり $u\in\mathcal E'(\R^n)$．前半により $\hat u$ は整関数で $\R^n$ 上で $F$ と一致する．$g=\hat u-F$ は整関数で $\R^n$ 上 $0$ なので，実数 $x_2,\dots,x_n$ を固定して $z_1\mapsto g(z_1,x_2,\dots)$ に一致の定理（\chref{ch:04} 定理~\ref{thm:04-identity}）を適用し，次に $z_1\in\C$ を固定して $z_2$ について，と順に適用すると $g\equiv0$ である．一意性は Fourier 変換の単射性による．
 \end{proof}

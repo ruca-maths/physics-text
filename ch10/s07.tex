@@ -1,6 +1,6 @@
 \section{Brown 運動と Wiener 測度}\label{sec:10-7}
 
-\begin{definition}
+\begin{definition}[Brown 運動・Wiener 測度・Gauss 過程]\label{def:10-bm}
 \index{Brownうんどう@Brown 運動}\index{Wienerそくど@Wiener 測度}\index{Gaussかてい@Gauss 過程}%
 確率過程 $(B_t)_{t\ge0}$ が（標準）\textbf{Brown 運動}であるとは，$B_0=0$，増分 $B_{t_1}-B_{t_0},\dots,B_{t_n}-B_{t_{n-1}}$（$0\le t_0<\cdots<t_n$）が独立で $B_t-B_s\sim N(0,t-s)$（$0\le s<t$），かつ a.s. すべての道 $t\mapsto B_t$ が連続であることをいう．零集合上で道を $0$ に取り替えれば，すべての道が連続としてよい．$C([0,\infty))$ に筒 $\sigma$-代数（評価写像 $\omega\mapsto\omega(t)$ をすべて可測にする最小の $\sigma$-代数；これはコンパクト一様収束の位相に関する Borel $\sigma$-代数に一致する）を入れたときの $B$ の分布を \textbf{Wiener 測度}という．なお，一般の確率過程 $(X_t)_{t\in T}$ について，任意の有限個の添字 $t_1,\dots,t_n\in T$ に対し $(X_{t_1},\dots,X_{t_n})$ が（平均 $0$ の）Gauss ベクトルとなるとき \textbf{Gauss 過程}（\textbf{中心化 Gauss 過程}）という．
 \end{definition}
@@ -9,11 +9,14 @@
 Brown 運動は存在する．
 \end{theorem}
 \begin{proof}
-\emph{(i) Haar 系.} $h_0=1$ とし，$n\ge0$, $0\le k<2^n$ について $h_{n,k}$ を $[k2^{-n},(k+\frac12)2^{-n})$ 上 $2^{n/2}$，$[(k+\frac12)2^{-n},(k+1)2^{-n})$ 上 $-2^{n/2}$，それ以外で $0$ とする．これは $L^2([0,1])$ の正規直交系であり，完全である：その張る空間は（$n$ の帰納法で）すべての二進区間 $[k2^{-n},(k+1)2^{-n})$ の指示関数を含み，二進区間上の階段関数は連続関数を一様に近似するので $L^2([0,1])$ で稠密（\chref{ch:08} の $C([0,1])$ の稠密性と \chref{ch:09} の完全正規直交系の判定）．$S_0(t)=t$, $S_{n,k}(t)=\int_0^th_{n,k}$ とおくと，$S_{n,k}$ は台が $[k2^{-n},(k+1)2^{-n}]$ で高さ $2^{-n/2-1}$ の山形の関数であり，同じ $n$ の $S_{n,k}$ の台は内部で交わらない．
-\emph{(ii) 一様収束.} 独立な標準正規変数 $Z_0,Z_{n,k}$（系~\ref{cor:10-iid}）をとり，$X_N(t)=Z_0t+\sum_{n<N}\sum_kZ_{n,k}S_{n,k}(t)$ とおく．$x\ge1$ で $\mathbb P(|Z|>x)\le\frac{2}{\sqrt{2\pi}}\int_x^\infty\frac uxe^{-u^2/2}\dd u\le e^{-x^2/2}$ なので，$M_n=\max_k|Z_{n,k}|$ について $\mathbb P(M_n>2\sqrt n)\le2^ne^{-2n}$ は総和可能で，Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）から a.s. 十分大きい $n$ で $M_n\le2\sqrt n$．台が交わらないので $\sup_t|\sum_kZ_{n,k}S_{n,k}(t)|\le M_n2^{-n/2-1}\le\sqrt n\,2^{-n/2}$ となり，$X_N$ は a.s. $[0,1]$ 上一様収束し，極限 $B_t$ は連続である（零集合上では $B\equiv0$ と定める）．
-\emph{(iii) 分布.} $t$ を固定すると，$X_N(t)$ の各項は直交するので $\mathbb E[(X_N(t)-X_M(t))^2]=\sum_{M\le n<N}\sum_kS_{n,k}(t)^2$，ここで $S_{n,k}(t)=\ip{h_{n,k}}{\1_{[0,t]}}$．Parseval の等式から $\sum S(t)^2=\|\1_{[0,t]}\|^2=t<\infty$ なので $X_N(t)$ は $L^2$ でも収束し，極限は a.s. 極限 $B_t$ に等しい．同様に $\mathbb E[B_sB_t]=\sum\ip h{\1_{[0,s]}}\ip h{\1_{[0,t]}}=\ip{\1_{[0,s]}}{\1_{[0,t]}}=\min(s,t)$．
-$(X_N(t_1),\dots,X_N(t_m))$ は独立な正規変数の一次結合なので Gauss ベクトルで，特性関数 $\exp(-\frac12\theta^{\mathsf T}C_N\theta)$ は $L^2$ 収束により $(B_{t_j})$ の特性関数に収束し，極限は $\exp(-\frac12\theta^{\mathsf T}C\theta)$，$C_{ij}=\min(t_i,t_j)$．よって $(B_{t_1},\dots,B_{t_m})$ は共分散行列 $C$ の Gauss ベクトルである．$0=t_0<t_1<\dots<t_m$ について増分 $B_{t_j}-B_{t_{j-1}}$ の共分散は $\delta_{ij}(t_j-t_{j-1})$ となるので，特性関数が積に分解して増分は独立で $N(0,t_j-t_{j-1})$ に従う．
-\emph{(iv) $[0,\infty)$ への延長.} 独立な $[0,1]$ 上の Brown 運動 $B^{(0)},B^{(1)},\dots$ をとり，$B_t=\sum_{j<\lfloor t\rfloor}B^{(j)}_1+B^{(\lfloor t\rfloor)}_{t-\lfloor t\rfloor}$ とおけば，連続性と増分の独立性・正規性は各区間での性質と独立性から従う．
+\emph{(i) Haar 系．} $h_0=1$ とし，$n\ge0$, $0\le k<2^n$ について $h_{n,k}$ を $[k2^{-n},(k+\frac12)2^{-n})$ 上 $2^{n/2}$，$[(k+\frac12)2^{-n},(k+1)2^{-n})$ 上 $-2^{n/2}$，それ以外で $0$ とする．これは $L^2([0,1])$ の正規直交系であり，完全である：その張る空間は（$n$ の帰納法で）すべての二進区間 $[k2^{-n},(k+1)2^{-n})$ の指示関数を含み，二進区間上の階段関数は連続関数を一様に近似するので $L^2([0,1])$ で稠密である（\chref{ch:08} の $C([0,1])$ の稠密性と \chref{ch:09} の完全正規直交系の判定）．$S_0(t)\defeq t$, $S_{n,k}(t)\defeq\int_0^th_{n,k}(u)\,\dd u$ とおくと，$S_{n,k}$ は台が $[k2^{-n},(k+1)2^{-n}]$ で高さ $2^{-n/2-1}$ の山形の関数であり，同じ $n$ の $S_{n,k}$ の台は内部で交わらない．
+
+\emph{(ii) 一様収束．} 独立な標準正規変数 $Z_0,Z_{n,k}$（系~\ref{cor:10-iid}）をとり，$X_N(t)\defeq Z_0t+\sum_{n<N}\sum_kZ_{n,k}S_{n,k}(t)$ とおく．$x\ge1$ で $\mathbb P(|Z|>x)\le\frac{2}{\sqrt{2\pi}}\int_x^\infty\frac uxe^{-u^2/2}\,\dd u=\frac{2}{\sqrt{2\pi}\,x}e^{-x^2/2}\le e^{-x^2/2}$ なので，$M_n\defeq\max_k|Z_{n,k}|$ について $\mathbb P(M_n>2\sqrt n)\le2^ne^{-2n}=(2/e^2)^n$（$n\ge 1$）は総和可能であり，Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}(1)）から a.s. 十分大きい $n$ で $M_n\le2\sqrt n$．台が交わらないので $\sup_t\bigl|\sum_kZ_{n,k}S_{n,k}(t)\bigr|\le M_n2^{-n/2-1}\le\sqrt n\,2^{-n/2}$ となり，$X_N$ は a.s. $[0,1]$ 上一様収束し，極限 $B_t$ は連続である（零集合上では $B\equiv0$ と定める）．
+
+\emph{(iii) 分布．} $t$ を固定すると，$X_N(t)$ の各項は直交するので $\mathbb E[(X_N(t)-X_M(t))^2]=\sum_{M\le n<N}\sum_kS_{n,k}(t)^2$，ここで $S_{n,k}(t)=\ip{h_{n,k}}{\1_{[0,t]}}$．Parseval の等式から $\sum S(t)^2=\norm{\1_{[0,t]}}_2^2=t<\infty$ なので $X_N(t)$ は $L^2$ でも収束し，極限は a.s. 極限 $B_t$ に等しい．同様に $\mathbb E[B_sB_t]=\sum\ip h{\1_{[0,s]}}\ip h{\1_{[0,t]}}=\ip{\1_{[0,s]}}{\1_{[0,t]}}=\min(s,t)$．
+$(X_N(t_1),\dots,X_N(t_m))$ は独立な正規変数の一次結合なので Gauss ベクトルで，特性関数 $\exp(-\frac12\theta^{\mathsf T}C_N\theta)$ は $L^2$ 収束により $(B_{t_j})$ の特性関数に収束し，極限は $\exp(-\frac12\theta^{\mathsf T}C\theta)$（$C_{ij}=\min(t_i,t_j)$）である．よって $(B_{t_1},\dots,B_{t_m})$ は共分散行列 $C$ の Gauss ベクトルである．$0=t_0<t_1<\dots<t_m$ について増分 $B_{t_j}-B_{t_{j-1}}$ の共分散は $\delta_{ij}(t_j-t_{j-1})$ となるので，特性関数が積に分解して増分は独立で $N(0,t_j-t_{j-1})$ に従う．
+
+\emph{(iv) $[0,\infty)$ への延長．} 独立な $[0,1]$ 上の Brown 運動 $B^{(0)},B^{(1)},\dots$ をとり，$B_t\defeq\sum_{j<\lfloor t\rfloor}B^{(j)}_1+B^{(\lfloor t\rfloor)}_{t-\lfloor t\rfloor}$ とおけば，連続性と増分の独立性・正規性は各区間での性質と独立性から従う．
 \end{proof}
 
 Schauder 関数の階層構造と部分和による Brown 運動の標本経路構成を図~\ref{fig:10-levy-ciesielski} に示す．
@@ -55,30 +58,35 @@ Schauder 関数の階層構造と部分和による Brown 運動の標本経路�
 Brown 運動の道は a.s. いたるところ微分不可能である．正確には，ある $s\in[0,1]$ で微分可能な道の集合は零集合に含まれる．$B_{N+t}-B_N$（$t\ge0$）も Brown 運動なので，$N\in\N$ について和をとれば，ある $s\ge0$ で微分可能な道の集合も零集合に含まれる．
 \end{proposition}
 \begin{proof}
-道が $s\in[0,1]$ で微分可能ならば，$M$ と $\delta>0$ があって $|t-s|\le\delta$ で $|B_t-B_s|\le M|t-s|$．$n\ge4/\delta$ について $k=\lfloor ns\rfloor$ とおくと，$j=k+1,k+2,k+3$ に対し $j/n$, $(j-1)/n$ は $s$ から $4/n$ 以内にあるので $|B_{j/n}-B_{(j-1)/n}|\le8M/n$．したがって，この道は事象
-$A_{M,n}=\bigcup_{k=0}^{n}\bigcap_{j=k+1}^{k+3}\{|B_{j/n}-B_{(j-1)/n}|\le8M/n\}$
-に，ある $M,n_0\in\N$ とすべての $n\ge n_0$ について属する．増分の独立性と $B_{j/n}-B_{(j-1)/n}\sim N(0,1/n)$ から
-$\mathbb P(A_{M,n})\le(n+1)\Bigl(\mathbb P\bigl(|Z|\le8M/\sqrt n\bigr)\Bigr)^3\le(n+1)\Bigl(\frac{16M}{\sqrt{2\pi n}}\Bigr)^3\to0$．
-よって $\mathbb P(\bigcap_{n\ge n_0}A_{M,n})=0$ で，可算個の $M,n_0$ について和をとっても零集合である．
+道が $s\in[0,1]$ で微分可能ならば，正整数 $M$ と $\delta>0$ があって $|t-s|\le\delta$ で $|B_t-B_s|\le M|t-s|$．$n\ge4/\delta$ について $k=\lfloor ns\rfloor$ とおくと，$j=k+1,k+2,k+3$ に対し $j/n$, $(j-1)/n$ は $s$ から $4/n$ 以内にあるので $|B_{j/n}-B_{(j-1)/n}|\le8M/n$．したがって，この道は事象
+\[
+A_{M,n}\defeq\bigcup_{k=0}^{n}\bigcap_{j=k+1}^{k+3}\bigl\{|B_{j/n}-B_{(j-1)/n}|\le8M/n\bigr\}
+\]
+に，ある $M,n_0\in\N_{\ge 1}$ とすべての $n\ge n_0$ について属する．増分の独立性と $B_{j/n}-B_{(j-1)/n}\sim N(0,1/n)$，および標準正規密度の上界 $(2\pi)^{-1/2}e^{-z^2/2}\le(2\pi)^{-1/2}$ から，
+\[
+\mathbb P(A_{M,n})\le(n+1)\Bigl(\mathbb P\bigl(|Z|\le8M/\sqrt n\bigr)\Bigr)^3\le(n+1)\Bigl(\frac{16M}{\sqrt{2\pi n}}\Bigr)^3\xrightarrow{n\to\infty}0.
+\]
+よって $\mathbb P\bigl(\bigcap_{n\ge n_0}A_{M,n}\bigr)=0$ であり，可算個の $M,n_0$ について和をとっても零集合である．
 \end{proof}
 
-\begin{remark}
-有限次元分布 $N(0,(\min(t_i,t_j))_{ij})$ の整合性から，Kolmogorov の拡張定理で $\R^{[0,\infty)}$ 上の過程は直ちに得られるが，\S\ref{sec:10-2} の注意のとおり道の連続性はそこからは出ない．上の構成は，Haar 系の完全性（Hilbert 空間の構造）と Gauss 変数の裾の評価（確率論）の組み合わせで連続性を得ている．
+\begin{remark}\label{rem:10-bm-kolmogorov}
+有限次元分布 $N(0,(\min(t_i,t_j))_{ij})$ の整合性から，Kolmogorov の拡張定理で $\R^{[0,\infty)}$ 上の過程は直ちに得られるが，注意~\ref{rem:10-kolmogorov-countable} のとおり道の連続性はそこからは出ない．上の構成は，Haar 系の完全性（Hilbert 空間の構造）と Gauss 変数の裾の評価（確率論）の組み合わせで連続性を得ている．
 \end{remark}
 
 \begin{proposition}[二次変動]\label{prop:10-qv}\index{にじへんどう@二次変動}%
 $t>0$ とし，$[0,t]$ の（確率変数によらない）分割 $\Pi_n$ の幅が $0$ に収束するとき $\sum_{\Pi_n}(B_{t_{k+1}}-B_{t_k})^2\to t$（$L^2$ 収束；この極限を $[0,t]$ 上の\textbf{二次変動}という）．
 \end{proposition}
 \begin{proof}
-$\Delta_k=B_{t_{k+1}}-B_{t_k}$ は独立で $\mathbb E[\Delta_k^2]=\delta_k\defeq t_{k+1}-t_k$, $\mathrm{Var}(\Delta_k^2)=\mathbb E[\Delta_k^4]-\delta_k^2=3\delta_k^2-\delta_k^2=2\delta_k^2$（標準正規変数 $Z$ について $\mathbb E[Z^4]=3$：$\int z^3\cdot ze^{-z^2/2}\dd z$ を部分積分して $3\int z^2e^{-z^2/2}\dd z$）．よって $\mathbb E[(\sum\Delta_k^2-t)^2]=\sum2\delta_k^2\le2t\max\delta_k\to0$．
+$\Delta_k\defeq B_{t_{k+1}}-B_{t_k}$ は独立で $\mathbb E[\Delta_k^2]=\delta_k\defeq t_{k+1}-t_k$, $\mathrm{Var}(\Delta_k^2)=\mathbb E[\Delta_k^4]-\delta_k^2=3\delta_k^2-\delta_k^2=2\delta_k^2$（標準正規変数 $Z$ について $\mathbb E[Z^4]=3$：$\int z^3\cdot ze^{-z^2/2}\,\dd z$ を部分積分して $3\int z^2e^{-z^2/2}\,\dd z$）．よって $\mathbb E\bigl[(\sum\Delta_k^2-t)^2\bigr]=\sum2\delta_k^2\le2t\max_k\delta_k\to0$．
 \end{proof}
 
 \begin{proposition}[Brown 運動の遷移半群と生成作用素]\label{prop:10-bm-semigroup}
 \index{せんいはんぐん@遷移半群}\index{せいせいさようそ@生成作用素}%
 $d$ 個の独立な標準 Brown 運動 $B_t^{(1)},\dots,B_t^{(d)}$ からなる $\R^d$ 値の標準 Brown 運動 $B_t\defeq(B_t^{(1)},\dots,B_t^{(d)})$（$t\ge0$）について，有界可測関数 $f\colon\R^d\to\R$ に対し
-\[
-(P_t f)(x)\defeq\mathbb E[f(x+B_t)]=\int_{\R^d} p_t(x,y)f(y)\,\dd y,\qquad p_t(x,y)\defeq(2\pi t)^{-d/2}e^{-|x-y|^2/(2t)}\quad(t>0)
-\]
+\begin{gather*}
+(P_t f)(x)\defeq\mathbb E[f(x+B_t)]=\int_{\R^d} p_t(x,y)f(y)\,\dd y,\\
+p_t(x,y)\defeq(2\pi t)^{-d/2}e^{-|x-y|^2/(2t)}\qquad(t>0)
+\end{gather*}
 （$P_0 f\defeq f$）とおく．このとき次が成り立つ：
 \begin{enumerate}
 \item（半群性）任意の $s,t\ge0$ と有界可測関数 $f$ に対し $P_{t+s}f=P_t(P_s f)$．
@@ -93,9 +101,10 @@ $d$ 個の独立な標準 Brown 運動 $B_t^{(1)},\dots,B_t^{(d)}$ からなる 
 &= \int_{\R^d}p_t(x,z)(P_s f)(z)\,\dd z = (P_t(P_s f))(x).
 \end{align*}
 \item $f\in C_c^2(\R^d)$ より $\Delta f$ や 2 階偏導関数 $\partial_j\partial_k f$ は有界かつ一様連続である．$B_t=\sqrt t\,Z$（$Z=(Z_1,\dots,Z_d)\sim N(0,I_d)$）と書くと，Taylor の定理（\chref{ch:03}）により各 $x\in\R^d$ で
-\[
-f(x+\sqrt t\,Z)-f(x)=\sqrt t\sum_{j=1}^d\partial_j f(x)Z_j+\frac{t}{2}\sum_{j,k=1}^d\partial_j\partial_k f(x)Z_j Z_k+t\sum_{j,k=1}^d R_{jk}(x,\sqrt t\,Z)Z_j Z_k
-\]
+\begin{align*}
+f(x+\sqrt t\,Z)-f(x) &= \sqrt t\sum_{j=1}^d\partial_j f(x)Z_j+\frac{t}{2}\sum_{j,k=1}^d\partial_j\partial_k f(x)Z_j Z_k \\
+&\quad +t\sum_{j,k=1}^d R_{jk}(x,\sqrt t\,Z)Z_j Z_k
+\end{align*}
 と展開でき，ここで $|R_{jk}(x,h)|\le\sup_{\theta\in[0,1]}|\partial_j\partial_k f(x+\theta h)-\partial_j\partial_k f(x)|$ である．$\mathbb E[Z_j]=0$ および $\mathbb E[Z_j Z_k]=\delta_{jk}$ より期待値をとると
 \[
 \frac{(P_t f)(x)-f(x)}{t}-\frac12\Delta f(x)=\sum_{j,k=1}^d\mathbb E\bigl[R_{jk}(x,\sqrt t\,Z)Z_j Z_k\bigr].
@@ -106,16 +115,16 @@ f(x+\sqrt t\,Z)-f(x)=\sqrt t\sum_{j=1}^d\partial_j f(x)Z_j+\frac{t}{2}\sum_{j,k=
 &\le \varepsilon\,\mathbb E[|Z_j Z_k|]+M\,\mathbb E\bigl[|Z_j Z_k|\1_{\{\sqrt t|Z|>\delta\}}\bigr] \\
 &\le \varepsilon+M(\mathbb E[Z_j^2Z_k^2])^{1/2}\mathbb P(\sqrt t|Z|>\delta)^{1/2}
 \end{align*}
-を得る（$\mathbb E[|Z_j Z_k|]\le(\mathbb E[Z_j^2]\mathbb E[Z_k^2])^{1/2}=1$）．$\mathbb P(\sqrt t|Z|>\delta)\le\frac{t\mathbb E[|Z|^2]}{\delta^2}=\frac{dt}{\delta^2}\to0$（$t\downarrow0$）は $x$ によらないので，一様収束が示された．
+を得る（$\mathbb E[|Z_j Z_k|]\le(\mathbb E[Z_j^2]\mathbb E[Z_k^2])^{1/2}=1$）．$\mathbb P(\sqrt t|Z|>\delta)\le\frac{t\mathbb E[|Z|^2]}{\delta^2}=\frac{dt}{\delta^2}\to0$（$t\downarrow0$）は $x$ によらないので，一様収束が示された．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[連続時間の遷移半群と生成作用素]
+\begin{remark}[連続時間の遷移半群と生成作用素]\label{rem:10-bm-semigroup}
 命題~\ref{prop:10-bm-semigroup} は \S\ref{sec:10-6} の離散時間 Markov 連鎖における推移行列の冪 $P^n$ の連続時間版（Feller 半群）であり，Brown 運動の生成作用素は $\frac12\Delta$ で与えられる．一般の作用素半群（$C_0$ 半群）と生成作用素および熱核 $e^{t\Delta}$ の理論は後の \chref{ch:14} \S\ref{sec:14-3}（定理~\ref{thm:14-heat}），連続時間 Markov 過程の非平衡模型（過減衰 Langevin 方程式・Fokker--Planck 方程式を含む）は後の \chref{ch:53b} \S\ref{sec:53-4}・\S\ref{sec:53-8}，さらに $\R^d$ 上の Brown 運動に対する $e^{-t(-\frac12\Delta+V)}$ の表現は後の \chref{ch:58} \S\ref{sec:58-7}（Feynman--Kac の公式，定理~\ref{thm:58-feynman-kac}）で扱う．
 \end{remark}
 
 \begin{physics}
-\textbf{Brown 運動の道は微分できない.}
+\textbf{Brown 運動の道は微分できない．}
 命題~\ref{prop:10-qv} は「$\dd B^2=\dd t$」と略記されることがある．道が $C^1$ ならば $\sum(f(t_{k+1})-f(t_k))^2\le\max|f'|^2\sum(t_{k+1}-t_k)^2\to0$ より二次変動は $0$ なので，Brown 運動の道は（ほとんど確実に）区分的 $C^1$ でない．経路積分の「$\exp(-\frac12\int\dot x^2\dd t)\mathcal Dx$」という形式的な表示で，$\dot x$ も $\mathcal Dx$（無限次元の Lebesgue 測度，存在しない：演習~\ref{ex:10-no-lebesgue}）も単独では意味をもたないが，両者の組み合わせが Wiener 測度として意味をもつ．これが Feynman--Kac 公式（後の \chref{ch:58} 定理~\ref{thm:58-feynman-kac}）で虚時間の経路積分が厳密に定義される理由であり，実時間の経路積分にはこのような測度が存在しない（後の \chref{ch:58} \S\ref{sec:58-7}）．
 \end{physics}
 
@@ -125,5 +134,9 @@ f(x+\sqrt t\,Z)-f(x)=\sqrt t\sum_{j=1}^d\partial_j f(x)Z_j+\frac{t}{2}\sum_{j,k=
 Brown 運動について $\mathbb E[B_sB_t]=\min(s,t)$ を示し，$W_t=tB_{1/t}$ ($t>0$), $W_0=0$ の有限次元分布が Brown 運動と同じであることを示せ．また $cB_{t/c^2}$（$c>0$）も同じ有限次元分布をもつこと（スケール不変性）を示せ．
 \end{exercise}
 \begin{solution}
-$s<t$ なら $\mathbb E[B_sB_t]=\mathbb E[B_s^2]+\mathbb E[B_s(B_t-B_s)]=s$．$\mathbb E[W_sW_t]=st\min(1/s,1/t)=\min(s,t)$，$\mathbb E[cB_{s/c^2}cB_{t/c^2}]=\min(s,t)$ で，中心化 Gauss 過程の有限次元分布は共分散で決まる．
+$0\le s\le t$ なら $B_t-B_s$ は $B_s$ と独立で平均 $0$ ゆえ $\mathbb E[B_sB_t]=\mathbb E[B_s^2]+\mathbb E[B_s(B_t-B_s)]=s$，したがって一般に $\mathbb E[B_sB_t]=\min(s,t)$．$W_t$ と $cB_{t/c^2}$ はいずれも $B$ の有限個の値のスカラー倍からなるので中心化 Gauss 過程であり，$s,t>0$ に対し
+\[
+\mathbb E[W_sW_t]=st\min(1/s,1/t)=\min(s,t),\qquad \mathbb E\bigl[(cB_{s/c^2})(cB_{t/c^2})\bigr]=c^2\min(s/c^2,t/c^2)=\min(s,t)
+\]
+（$s=0$ または $t=0$ でも両辺 $0$ で一致）．中心化 Gauss 過程の有限次元分布は共分散行列で一意に決まるため，いずれも Brown 運動と同じ有限次元分布をもつ．
 \end{solution}

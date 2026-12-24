@@ -1,8 +1,14 @@
 \section{C* 環と可換 Gelfand--Naimark の定理}\label{sec:15-3}
 
-\begin{definition}
+一般の可換 Banach 環では Gelfand 変換は等長とも全射とも限らない．本節では Hilbert 空間上の随伴を抽象化した対合と C* 等式を課して C* 環を定義し，Stone--Weierstrass の定理を用いて，可換な単位的 C* 環では Gelfand 変換が等長 $*$-同型となることを示す．
+
+\begin{definition}[対合・C* 環・$*$-準同型]\label{def:15-cstar-algebra}
 \index{たいごう@対合}\index{C*かん@C* 環}\index{C*とうしき@C* 等式}\index{じこきょうやく@自己共役}\index{せいき@正規}\index{ゆにたり@ユニタリ}\index{*じゅんどうけい@$*$-準同型}%
-Banach 環 $\mathfrak A$ 上の\textbf{対合}とは，共役線形写像 $a\mapsto a^*$ で $(ab)^*=b^*a^*$, $a^{**}=a$ を満たすものをいう．\textbf{C* 環}とは，対合をもつ Banach 環で \textbf{C* 等式} $\norm{a^*a}=\norm a^2$ を満たすものをいう．$a=a^*$ のとき\textbf{自己共役}，$a^*a=aa^*$ のとき\textbf{正規}，$u^*u=uu^*=1$ のとき\textbf{ユニタリ}という．C* 環の間の $*$ を保つ準同型を \textbf{$*$-準同型}という（単位元 $1$ を仮定しない場合は\textbf{非単位的}な C* 環という）．
+\begin{itemize}
+\item Banach 環 $\mathfrak A$ 上の\textbf{対合}とは，共役線形写像 $a\mapsto a^*$ で $(ab)^*=b^*a^*$, $a^{**}=a$ を満たすものをいう．対合をもつ Banach 環が \textbf{C* 等式} $\norm{a^*a}=\norm a^2$ を満たすとき，\textbf{C* 環}という（単位元 $1$ を仮定しない場合は\textbf{非単位的}な C* 環という）．
+\item C* 環の元 $a$ について，$a=a^*$ のとき\textbf{自己共役}，$a^*a=aa^*$ のとき\textbf{正規}，$u^*u=uu^*=1$ のとき\textbf{ユニタリ}という．
+\item C* 環の間の $*$ を保つ代数準同型を \textbf{$*$-準同型}という．
+\end{itemize}
 \end{definition}
 
 \begin{example}\label{ex:15-cstar}
@@ -19,30 +25,47 @@ Banach 環 $\mathfrak A$ 上の\textbf{対合}とは，共役線形写像 $a\map
 \item $\norm{a^*}=\norm a$，$\norm1=1$（定義の公理であるが C* 等式のみからも従う）．
 \item $a$ が正規ならば $r(a)=\norm a$．
 \item $u$ がユニタリならば $\sigma(u)\subset\mathbb T$．$a$ が自己共役ならば $\sigma(a)\subset\R$．
-\item $*$-準同型 $\pi\colon\mathfrak A\to\mathfrak B$（単位元を保つ）は $\norm{\pi(a)}\le\norm a$ を満たす．
+\item 単位的 C* 環 $\mathfrak B$ への単位元を保つ $*$-準同型 $\pi\colon\mathfrak A\to\mathfrak B$ は $\norm{\pi(a)}\le\norm a$ を満たす．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 \begin{enumerate}
-\item $\norm a^2=\norm{a^*a}\le\norm{a^*}\norm a$ から $\norm a\le\norm{a^*}$，対称性で等号．また $1^*=1^*1=(1^*1)^*=1$ より $\norm1=\norm{1^*1}=\norm1^2$ なので $1\ne0$ より $\norm1=1$．
-\item 自己共役な $h$ について $\norm{h^2}=\norm h^2$ なので $\norm{h^{2^k}}=\norm h^{2^k}$，定理~\ref{thm:15-spectral-radius} から $r(h)=\norm h$．正規な $a$ について $\norm{a^{n}}^2=\norm{(a^n)^*a^n}=\norm{(a^*a)^n}$ から $r(a)^2=r(a^*a)=\norm{a^*a}=\norm a^2$．
-\item $\norm u^2=\norm{u^*u}=1$ で $\sigma(u)\subset\{|\lambda|\le1\}$，$\sigma(u^{-1})=\sigma(u)^{-1}$ も同様なので $\sigma(u)\subset\mathbb T$．$h$ が自己共役ならば $u=e^{\ii h}=\sum(\ii h)^n/n!$ はユニタリ．$\lambda\in\sigma(h)$ ならば $e^{\ii\lambda}-e^{\ii h}=e^{\ii\lambda}(1-e^{\ii(h-\lambda)})=(\lambda-h)\cdot c$（$c$ は $h$ と可換な級数）は可逆でないので $|e^{\ii\lambda}|=1$，$\lambda\in\R$．
-\item $\sigma(\pi(b))\subset\sigma(b)$ なので $\norm{\pi(a)}^2=\norm{\pi(a^*a)}=r(\pi(a^*a))\le r(a^*a)=\norm a^2$．
+\item $\norm a^2=\norm{a^*a}\le\norm{a^*}\norm a$ から $\norm a\le\norm{a^*}$，対称性（$a^{**}=a$）で等号．また $1^*=1^*1=(1^*1)^*=(1^*)^*=1$ より $\norm1=\norm{1^*1}=\norm1^2$ なので $1\ne0$ より $\norm1=1$．
+\item 自己共役な $h$ について $\norm{h^2}=\norm{h^*h}=\norm h^2$ なので帰納法により $\norm{h^{2^k}}=\norm h^{2^k}$，定理~\ref{thm:15-spectral-radius} から $r(h)=\lim_{k\to\infty}\norm{h^{2^k}}^{1/2^k}=\norm h$．正規な $a$ については $a^*a=aa^*$ より $(a^n)^*a^n=(a^*)^na^n=(a^*a)^n$ なので $\norm{a^n}^2=\norm{(a^n)^*a^n}=\norm{(a^*a)^n}$，両辺の $n$ 乗根の極限と $a^*a$ の自己共役性から $r(a)^2=r(a^*a)=\norm{a^*a}=\norm a^2$．
+\item $\norm u^2=\norm{u^*u}=\norm1=1$ より $\sigma(u)\subset\{|\lambda|\le1\}$ であり，可逆性から $0\notin\sigma(u)$．また $u^{-1}=u^*$ もユニタリなので $\sigma(u^{-1})\subset\{|\lambda|\le1\}$，さらに $\lambda^{-1}-u^{-1}=-\lambda^{-1}u^{-1}(\lambda-u)$ より $\sigma(u^{-1})=\sigma(u)^{-1}$ ゆえ $\sigma(u)\subset\mathbb T$．$h$ が自己共役ならば，$u=e^{\ii h}=\sum_{n=0}^\infty(\ii h)^n/n!$ は対合の連続性（(1)）から $u^*=e^{-\ii h}=u^{-1}$ となりユニタリである．$\lambda\in\sigma(h)$ ならば $e^{\ii\lambda}-e^{\ii h}=e^{\ii\lambda}(1-e^{\ii(h-\lambda)})=(\lambda-h)\cdot c$（ここで $c=e^{\ii\lambda}\sum_{n=1}^\infty\frac{\ii^n(h-\lambda)^{n-1}}{n!}$ は $h$ と可換な絶対収束級数）は可逆でないので $e^{\ii\lambda}\in\sigma(e^{\ii h})\subset\mathbb T$，すなわち $|e^{\ii\lambda}|=e^{-\Im\lambda}=1$ より $\lambda\in\R$．
+\item $\pi$ は単位元を保つ準同型なので $\lambda1_{\mathfrak A}-b$ が可逆なら $\pi((\lambda1_{\mathfrak A}-b)^{-1})$ が $\lambda1_{\mathfrak B}-\pi(b)$ の逆元となり $\sigma(\pi(b))\subset\sigma(b)$．よって自己共役元 $a^*a$ に適用すれば $\norm{\pi(a)}^2=\norm{\pi(a^*a)}=r(\pi(a^*a))\le r(a^*a)=\norm{a^*a}=\norm a^2$．
 \end{enumerate}
 \end{proof}
+
+可換 Gelfand--Naimark の定理で Gelfand 変換の全射性を示すため，\chref{ch:05} 定理~\ref{thm:05-stone-weierstrass}（実数値版）の複素版を自己完結的に証明しておく．
 
 \begin{theorem}[Stone--Weierstrass]\label{thm:15-stone-weierstrass}$X$ をコンパクト Hausdorff 空間とする．$C(X)$ の部分環 $\mathcal B$ が定数を含み，点を分離し，複素共役で閉じていれば，$\mathcal B$ は $C(X)$ で（上限ノルムについて）稠密である．
 \end{theorem}
 \begin{proof}
-実数値関数の部分環 $\mathcal B_\R=\{f\in\mathcal B\mid f=\bar f\}$ の閉包 $\overline{\mathcal B_\R}$ が $C(X;\R)$ に等しいことを示せばよい（$f=\Re f+\ii\Im f$, $\Re f=\frac{f+\bar f}2\in\mathcal B$）．$\mathcal B_\R$ も点を分離する．
-\emph{(i) $|t|$ の多項式近似.} $p_0=0$, $p_{k+1}(s)=p_k(s)+\frac12(s-p_k(s)^2)$ とおくと，$s\in[0,1]$ について帰納法で $0\le p_k(s)\le p_{k+1}(s)\le\sqrt s$（$\sqrt s-p_{k+1}=(\sqrt s-p_k)(1-\frac{\sqrt s+p_k}2)$）．単調収束の極限 $q$ は $q=q+\frac12(s-q^2)$ から $q=\sqrt s$ で，一様収束する（Dini の議論：$g_k=\sqrt s-p_k$ は連続で単調に $0$ に減少するので，開集合 $\{g_k<\varepsilon\}$ は増大しながら $[0,1]$ を覆い，コンパクト性から一つで覆う）．$|t|=\sqrt{t^2}$ なので $|t|$ は $[-1,1]$ 上で多項式 $p_k(t^2)$ で一様近似される．
-\emph{(ii) 束演算（各点での $\max,\min$）.} $f\in\overline{\mathcal B_\R}$ ならば，$f=0$ のときは $|f|=0\in\overline{\mathcal B_\R}$，$f\ne0$ のときは $|f|=\norm f\cdot|f/\norm f|\in\overline{\mathcal B_\R}$（(i)，定数項は $p_k(0)=0$）．よって $\max(f,g)=\frac{f+g+|f-g|}2$, $\min(f,g)=\frac{f+g-|f-g|}2\in\overline{\mathcal B_\R}$．
-\emph{(iii) 近似.} $h\in C(X;\R)$, $\varepsilon>0$ とする．$x\ne y$ について $f_{xy}\in\mathcal B_\R$ で $f_{xy}(x)=h(x)$, $f_{xy}(y)=h(y)$ となるものがあり（$g(x)\ne g(y)$ となる $g$ と定数の一次結合），$x=y$ のときは定数関数 $f_{xx}\equiv h(x)\in\mathcal B_\R$ をとる．$x$ を固定すると，$\{f_{xy}>h-\varepsilon\}$（$y\in X$）は $X$ を覆うので有限個で覆え，それらの $\max$ を $g_x$ とすると $g_x>h-\varepsilon$，$g_x(x)=h(x)$．$\{g_x<h+\varepsilon\}$ の有限部分被覆 $x_1,\dots,x_m$ をとり $F\defeq\min_i g_{x_i}$ とおくと $|F-h|<\varepsilon$．
+実数値関数の部分環 $\mathcal B_\R=\{f\in\mathcal B\st f=\bar f\}$ の閉包 $\overline{\mathcal B_\R}$ が $C(X;\R)$ に等しいことを示せばよい（$f=\Re f+\ii\Im f$, $\Re f=\frac{f+\bar f}2\in\mathcal B$）．$\mathcal B_\R$ も点を分離する．
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$|t|$ の多項式近似：} $p_0=0$, $p_{k+1}(s)=p_k(s)+\frac12(s-p_k(s)^2)$ とおくと，$s\in[0,1]$ について帰納法で $0\le p_k(s)\le p_{k+1}(s)\le\sqrt s$（$\sqrt s-p_{k+1}=(\sqrt s-p_k)(1-\frac{\sqrt s+p_k}2)$）．単調収束の極限 $q$ は $q=q+\frac12(s-q^2)$ から $q=\sqrt s$ で，一様収束する（Dini の議論：$g_k=\sqrt s-p_k$ は連続で単調に $0$ に減少するので，開集合 $\{g_k<\varepsilon\}$ は増大しながら $[0,1]$ を覆い，コンパクト性からそのうちの一つが $[0,1]$ 全体を覆う）．$|t|=\sqrt{t^2}$ なので $|t|$ は $[-1,1]$ 上で多項式 $p_k(t^2)$ で一様近似される．
+\item \emph{束演算（各点での $\max,\min$）：} $f\in\overline{\mathcal B_\R}$ ならば，$f=0$ のときは $|f|=0\in\overline{\mathcal B_\R}$，$f\ne0$ のときは $|f|=\norm f\cdot|f/\norm f|\in\overline{\mathcal B_\R}$（(i)，定数項は $p_k(0)=0$）．よって $\max(f,g)=\frac{f+g+|f-g|}2$, $\min(f,g)=\frac{f+g-|f-g|}2\in\overline{\mathcal B_\R}$．
+\item \emph{近似：} $h\in C(X;\R)$, $\varepsilon>0$ とする．$x\ne y$ について $f_{xy}\in\mathcal B_\R$ で $f_{xy}(x)=h(x)$, $f_{xy}(y)=h(y)$ となるものがあり（$g(x)\ne g(y)$ となる $g$ と定数の一次結合），$x=y$ のときは定数関数 $f_{xx}\equiv h(x)\in\mathcal B_\R$ をとる．$x$ を固定すると，$\{f_{xy}>h-\varepsilon\}$（$y\in X$）は $X$ を覆うので有限個で覆え，それらの $\max$ を $g_x$ とすると $g_x>h-\varepsilon$，$g_x(x)=h(x)$．$\{g_x<h+\varepsilon\}$ の有限部分被覆 $x_1,\dots,x_m$ をとり $F\defeq\min_i g_{x_i}$ とおくと $|F-h|<\varepsilon$．
+\end{enumerate}
 \end{proof}
 
-\begin{theorem}[可換 Gelfand--Naimark]\label{thm:15-commutative-gn}可換な単位的 C* 環 $\mathfrak A$ について，Gelfand 変換 $a\mapsto\hat a$ は $\mathfrak A$ から $C(\Delta(\mathfrak A))$ への等長 $*$-同型である．
+\begin{counterexample}[複素共役で閉じている仮定の必要性]\label{cex:15-sw-conjugate}
+単位円周 $\mathbb T$ 上の $z$ の多項式全体 $\mathcal B\defeq\C[z]\subset C(\mathbb T)$ は定数を含み点を分離するが，複素共役で閉じていない．任意の $p\in\mathcal B$ は $\int_0^{2\pi}p(e^{\ii\theta})e^{\ii\theta}\dd\theta=0$ を満たし，この性質は一様極限でも保たれるが，関数 $f(z)=\bar z\in C(\mathbb T)$ に対しては $\int_0^{2\pi}\bar z\cdot z\dd\theta=\int_0^{2\pi}1\dd\theta=2\pi\ne0$ となるため $\bar z\notin\overline{\mathcal B}$ である．したがって複素版 Stone--Weierstrass の定理では共役閉性を落とせない．
+\end{counterexample}
+
+\begin{theorem}[可換 Gelfand--Naimark]\label{thm:15-commutative-gn}\index{かかんGelfand--Naimarkのていり@可換 Gelfand--Naimark の定理}%
+可換な単位的 C* 環 $\mathfrak A$ について，Gelfand 変換 $a\mapsto\hat a$ は $\mathfrak A$ から $C(\Delta(\mathfrak A))$ への等長 $*$-同型である．
 \end{theorem}
 \begin{proof}
-指標は $*$ を保つ：$a=h+\ii k$（$h=\frac{a+a^*}2$, $k=\frac{a-a^*}{2\ii}$ は自己共役）について $\varphi(h),\varphi(k)\in\sigma(\cdot)\subset\R$（補題~\ref{lem:15-cstar-basic}(3)，定理~\ref{thm:15-gelfand}(3)）なので $\varphi(a^*)=\overline{\varphi(a)}$．等長性：すべての元は正規なので補題~\ref{lem:15-cstar-basic}(2) と定理~\ref{thm:15-gelfand}(3) から $\norm{\hat a}_\infty=r(a)=\norm a$．像は閉（等長）で，定数を含み，点を分離し（$\varphi\ne\psi$ ならある $a$ で $\varphi(a)\ne\psi(a)$），共役で閉じているので，定理~\ref{thm:15-stone-weierstrass} により $C(\Delta(\mathfrak A))$ 全体．
+\begin{itemize}
+\item \emph{$*$ の保存：} $a=h+\ii k$（$h=\frac{a+a^*}2$, $k=\frac{a-a^*}{2\ii}$ は自己共役）について $\varphi(h)\in\sigma(h)\subset\R$，$\varphi(k)\in\sigma(k)\subset\R$（補題~\ref{lem:15-cstar-basic}(3)，定理~\ref{thm:15-gelfand}(3)）なので $\varphi(a^*)=\varphi(h)-\ii\varphi(k)=\overline{\varphi(a)}$．
+\item \emph{等長性：} すべての元は正規なので補題~\ref{lem:15-cstar-basic}(2) と定理~\ref{thm:15-gelfand}(3) から $\norm{\hat a}_\infty=r(a)=\norm a$．
+\item \emph{全射性：} 像は完備空間の等長像として閉であり，定数を含み（$\hat1\equiv1$），点を分離し（$\varphi\ne\psi$ ならある $a$ で $\varphi(a)\ne\psi(a)$），共役で閉じているので，定理~\ref{thm:15-stone-weierstrass} により $C(\Delta(\mathfrak A))$ 全体に一致する．
+\end{itemize}
 \end{proof}
+
+\begin{physics}
+可換 Gelfand--Naimark の定理は，すべての可換な単位的 C* 環がコンパクト状態空間 $\Delta(\mathfrak A)$ 上の連続関数環と同一視できることを意味する．古典力学（\chrange{ch:32}{ch:38}）では物理量は相空間上の実数値関数であり，その複素化は可換な C* 環をなす．逆に，観測量の代数が非可換である量子系では単一の点集合上の関数環へは還元できず，\S\ref{sec:15-6}--\ref{sec:15-7} で扱う Hilbert 空間上の作用素表現が必要になる．
+\end{physics}
 

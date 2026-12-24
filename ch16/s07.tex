@@ -1,13 +1,15 @@
 \section{KMS 条件とモジュラー群}\label{sec:16-7}
 
-\begin{definition}[KMS 条件]
-\index{KMSじょうたい@$(\alpha,\beta)$-KMS 状態}\index{σじゃくれんぞくなじこどうけいのいちけいすうぐん@$\sigma$-弱連続な自己同型の一径数群}%
-$\alpha\colon\R\to\operatorname{Aut}(M)$，$t\mapsto\alpha_t$ を von Neumann 環 $M$ の $*$-自己同型の一径数群（$\alpha_{t+s}=\alpha_t\circ\alpha_s$, $\alpha_0=\mathrm{id}_M$）であって，各 $t\in\R$ について $\alpha_t$ が $\sigma$-弱連続かつ各 $x\in M$ について $t\mapsto\alpha_t(x)$ が $\sigma$-弱位相で連続なもの（\textbf{$\sigma$-弱連続な自己同型の一径数群}）とし，$\beta\in\R$ とする．正規状態 $\omega$ が \textbf{$(\alpha,\beta)$-KMS 状態}であるとは，任意の $x,y\in M$ に対し，帯 $\overline{D_\beta}=\{z\mid0\le\Im z\le\beta\}$（$\beta<0$ なら $\beta\le\Im z\le0$）上の有界連続関数 $F_{x,y}$ で，内部で正則，
+前節で構成したモジュラー自己同型群 $\sigma_t^\omega$ は，有限次元では Gibbs 状態に対応する Heisenberg 時間発展に一致する．本節では，無限自由度系でも意味をもつ熱平衡状態の解析的特徴づけとして KMS 条件を導入し，有限次元における Gibbs 状態との同値性，および一般の von Neumann 環で $\sigma_t^\omega$ が $\beta=-1$ の KMS 条件を満たす唯一の一径数群であることを示す竹崎の定理を証明する．
+
+\begin{definition}[KMS 条件]\label{def:16-kms}
+\index{KMSじょうけん@KMS 条件}\index{KMSじょうたい@$(\alpha,\beta)$-KMS 状態}\index{σじゃくれんぞくなじこどうけいのいちけいすうぐん@$\sigma$-弱連続な自己同型の一径数群}%
+$\alpha\colon\R\to\operatorname{Aut}(M)$，$t\mapsto\alpha_t$ を von Neumann 環 $M$ の $*$-自己同型の一径数群（$\alpha_{t+s}=\alpha_t\circ\alpha_s$, $\alpha_0=\mathrm{id}_M$）であって，各 $t\in\R$ について $\alpha_t$ が $\sigma$-弱連続かつ各 $x\in M$ について $t\mapsto\alpha_t(x)$ が $\sigma$-弱位相で連続なもの（\textbf{$\sigma$-弱連続な自己同型の一径数群}）とし，$\beta\in\R$ とする．正規状態 $\omega$ が \textbf{$(\alpha,\beta)$-KMS 状態}であるとは，任意の $x,y\in M$ に対し，帯 $\overline{D_\beta}=\{z\in\C\st 0\le\Im z\le\beta\}$（$\beta<0$ なら $\beta\le\Im z\le0$）上の有界連続関数 $F_{x,y}$ で，内部で正則，
 $F_{x,y}(t)=\omega(x\alpha_t(y))$, $F_{x,y}(t+\ii\beta)=\omega(\alpha_t(y)x)$（$t\in\R$）
 を満たすものが存在することをいう．
 \end{definition}
 
-KMS 条件における複素解析的な帯状領域 $S_\beta$ と境界値の対応を図~\ref{fig:16-kms-strip} に示す．
+KMS 条件における複素解析的な帯状領域 $D_\beta$（$\beta>0$）と境界値の対応を図~\ref{fig:16-kms-strip} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -18,40 +20,46 @@ KMS 条件における複素解析的な帯状領域 $S_\beta$ と境界値の�
   \draw[very thick,blue!75!black] (-4.2,0) -- (3.2,0);
   \draw[very thick,red!75!black] (-4.2,1.9) -- (3.2,1.9);
   \node[above right] at (0,1.9) {\small $\ii\beta$};
-  \node[blue!65!black,align=center,font=\scriptsize] at (-2.1,0.95) {帯状領域 $S_\beta=\{0<\Im z<\beta\}$\\（$F_{A,B}(z)$ は正則）};
+  \node[blue!65!black,align=center,font=\scriptsize] at (-2.1,0.95) {帯状領域 $D_\beta=\{0<\Im z<\beta\}$\\（$F_{x,y}(z)$ は正則）};
   % Vertical shift arrow at t
   \fill[blue!75!black] (1.6,0) circle (2pt) node[below] {\small $t$};
   \fill[red!75!black] (1.6,1.9) circle (2pt) node[above] {\small $t+\ii\beta$};
   \draw[->,dashed,thick] (1.6,0.08) -- (1.6,1.82) node[midway,right] {\scriptsize $+\ii\beta$};
   % Boundary value labels
-  \node[below left,blue!75!black] at (-0.05,-0.08) {\small $F_{A,B}(t)=\omega(A\alpha_t(B))$};
-  \node[above left,red!75!black] at (-0.05,1.94) {\small $F_{A,B}(t+\ii\beta)=\omega(\alpha_t(B)A)$};
+  \node[below left,blue!75!black] at (-0.05,-0.08) {\small $F_{x,y}(t)=\omega(x\alpha_t(y))$};
+  \node[above left,red!75!black] at (-0.05,1.94) {\small $F_{x,y}(t+\ii\beta)=\omega(\alpha_t(y)x)$};
 \end{tikzpicture}
-\caption{KMS 条件の複素解析的幾何：幅 $\beta$ の帯状領域 $S_\beta=\{z\in\C\st 0<\Im z<\beta\}$ 上の正則関数 $F_{A,B}(z)$ が，下端で $\omega(A\alpha_t(B))$，上端で順序を入れ替えた $\omega(\alpha_t(B)A)$ を与える．}\label{fig:16-kms-strip}
+\caption{KMS 条件の複素解析的幾何：幅 $\beta$ の帯状領域 $D_\beta=\{z\in\C\st 0<\Im z<\beta\}$ 上の正則関数 $F_{x,y}(z)$ が，下端で $\omega(x\alpha_t(y))$，上端で順序を入れ替えた $\omega(\alpha_t(y)x)$ を与える．}\label{fig:16-kms-strip}
 \end{figure}
 
 \begin{theorem}[有限次元の KMS 状態は Gibbs 状態]\label{thm:16-kms-finite}$M=M_n(\C)$, $\alpha_t(x)=e^{\ii tH}xe^{-\ii tH}$（$H$ は Hermite 行列），$\beta\in\R$ とする．状態 $\omega$ が $(\alpha,\beta)$-KMS 状態であるための必要十分条件は $\omega(x)=\Tr(e^{-\beta H}x)/\Tr(e^{-\beta H})$ となることである．
 \end{theorem}
 \begin{proof}
-$\alpha_z(y)=e^{\ii zH}ye^{-\ii zH}$ は $z\in\C$ について整関数で，$G(z)=\omega(x\alpha_z(y))$ は帯の上で有界．
-($\Rightarrow$) $\beta=0$ のときは境界条件から $t=0$ で直ちに $\omega(yx)=F_{x,y}(0)=\omega(xy)$ が得られる．$\beta\ne0$ のときは，$\Phi(z)\defeq F_{x,y}(z)-G(z)$ が帯の内部で正則，閉帯で連続，実軸上で $0$ なので，鏡像の原理（実軸を越えて $\overline{\Phi(\bar z)}$ で延長した関数が Morera の定理，\chref{ch:04} 定理~\ref{thm:04-morera}，により対称開帯 $\{|\Im z|<|\beta|\}$ 上で正則）と一致の定理（\chref{ch:04} 定理~\ref{thm:04-identity}）で閉帯上恒等的に $0$ となり，$\omega(yx)=F_{x,y}(\ii\beta)=G(\ii\beta)=\omega(x\alpha_{\ii\beta}(y))=\omega(xe^{-\beta H}ye^{\beta H})$（$\beta=0$ でもこの等式は $\omega(yx)=\omega(xy)$ として成り立つ）．Hilbert--Schmidt 内積による双対性（定理~\ref{thm:16-normal-BH} または Riesz 表現）により $\omega=\Tr(\rho\,\cdot)$（$\rho\ge0$，$\Tr\rho=1$）と書くと，すべての $x,y$ で $\Tr(e^{\beta H}\rho xe^{-\beta H}y)=\Tr(x\rho y)$，よって $e^{\beta H}\rho xe^{-\beta H}=x\rho$．$x=1$ から $\rho$ は $e^{\beta H}$ と可換で，$(\rho e^{\beta H})x=x(\rho e^{\beta H})$ が全ての $x$ で成り立つので $\rho e^{\beta H}=cI$（$c\in\C$），すなわち $\rho=ce^{-\beta H}$．$\Tr\rho=1$ から $c=(\Tr e^{-\beta H})^{-1}$ を得る．
-($\Leftarrow$) $F=G$ とおけば，巡回性 $\Tr(e^{-\beta H}xe^{-\beta H}\alpha_t(y)e^{\beta H})=\Tr(e^{-\beta H}\alpha_t(y)x)$ から境界条件が成り立つ．
+$\alpha_z(y)=e^{\ii zH}ye^{-\ii zH}$ は $z\in\C$ について整関数で，$G(z)=\omega(x\alpha_z(y))$ は帯の上で有界である．
+\begin{itemize}
+\item[$(\Rightarrow)$] $\beta=0$ のときは境界条件から $t=0$ で直ちに $\omega(yx)=F_{x,y}(0)=\omega(xy)$ が得られる．$\beta\ne0$ のときは，$\Phi(z)\defeq F_{x,y}(z)-G(z)$ が帯の内部で正則，閉帯で連続，実軸上で $0$ なので，鏡像の原理（実軸を越えて $\overline{\Phi(\bar z)}$ で延長した関数が Morera の定理，\chref{ch:04} 定理~\ref{thm:04-morera}，により対称開帯 $\{|\Im z|<|\beta|\}$ 上で正則）と一致の定理（\chref{ch:04} 定理~\ref{thm:04-identity}）で閉帯上恒等的に $0$ となり，$\omega(yx)=F_{x,y}(\ii\beta)=G(\ii\beta)=\omega(x\alpha_{\ii\beta}(y))=\omega(xe^{-\beta H}ye^{\beta H})$（$\beta=0$ でもこの等式は $\omega(yx)=\omega(xy)$ として成り立つ）．Hilbert--Schmidt 内積による双対性（定理~\ref{thm:16-normal-BH} または Riesz 表現）により $\omega=\Tr(\rho\,\cdot)$（$\rho\ge0$，$\Tr\rho=1$）と書くと，すべての $x,y$ で $\Tr(e^{\beta H}\rho xe^{-\beta H}y)=\Tr(x\rho y)$，よって $e^{\beta H}\rho xe^{-\beta H}=x\rho$．$x=I$ から $\rho$ は $e^{\beta H}$ と可換で，$(\rho e^{\beta H})x=x(\rho e^{\beta H})$ がすべての $x$ で成り立つので $\rho e^{\beta H}=cI$（$c\in\C$），すなわち $\rho=ce^{-\beta H}$．$\Tr\rho=1$ から $c=(\Tr e^{-\beta H})^{-1}$ を得る．
+\item[$(\Leftarrow)$] $F=G$ とおけば，巡回性 $\Tr(e^{-\beta H}xe^{-\beta H}\alpha_t(y)e^{\beta H})=\Tr(e^{\beta H}e^{-\beta H}xe^{-\beta H}\alpha_t(y))=\Tr(e^{-\beta H}\alpha_t(y)x)$ から境界条件が成り立つ．
+\end{itemize}
 \end{proof}
+
+\begin{counterexample}[定常状態だが有限温度の KMS 状態ではない例]\label{cex:16-stationary-not-kms}
+$M=M_2(\C)$，$H=\mathrm{diag}(0,E)$（$E>0$），$\alpha_t(x)=e^{\ii tH}xe^{-\ii tH}$ とする．密度行列 $\rho=\mathrm{diag}(1,0)$ の定める純粋状態 $\omega(x)=\Tr(\rho x)$ は $\rho H=H\rho$ より時間不変（$\omega\circ\alpha_t=\omega$）である．しかし $x=E_{12}, y=E_{21}$ に対し $\omega(x\alpha_t(y))=e^{\ii tE}$ である一方 $\omega(\alpha_t(y)x)=0$ なので，任意の有限 $\beta\in\R$ について $F_{x,y}(t)=e^{\ii tE}$ の解析接続は $F_{x,y}(t+\ii\beta)=e^{\ii tE-\beta E}\ne0$ となり，$\omega$ はどの有限 $\beta\in\R$ に対する $(\alpha,\beta)$-KMS 状態でもない（$\beta\to+\infty$ の基底状態極限に対応する；演習~\ref{ex:16-two-level-kms} 参照）．
+\end{counterexample}
 
 \begin{lemma}\label{lem:16-boundary-measure}
 $\nu,\rho$ を $\R$ 上の有限な複素測度とし，$F$ を帯 $\{-1\le\Im z\le0\}$ 上の有界連続関数で内部で正則，
-$F(t)=\int e^{\ii tk}d\nu(k)$, $F(t-\ii)=\int e^{\ii tk}d\rho(k)$（$t\in\R$）を満たすものとする．このとき $d\rho=e^{k}d\nu$（すなわち $\int g\,d\rho=\int g(k)e^{k}d\nu(k)$, $g\in C_c(\R)$）．
+$F(t)=\int e^{\ii tk}\,\dd\nu(k)$, $F(t-\ii)=\int e^{\ii tk}\,\dd\rho(k)$（$t\in\R$）を満たすものとする．このとき $\dd\rho=e^{k}\,\dd\nu$（すなわち $\int g\,\dd\rho=\int g(k)e^{k}\,\dd\nu(k)$, $g\in C_c(\R)$）．
 \end{lemma}
 \begin{proof}
-$g\in C_c^\infty(\R)$ について $\psi(z)=\int e^{-\ii zk}g(k)\,dk$ は整関数で，$-1\le\Im z\le0$ において $|\psi(t+\ii s')|$ は $t$ について急減少（部分積分により $|t|^{-2}$ 以下）が一様に成り立つ．$0<\varepsilon<s<1$ について長方形 $[-R,R]\times[-s,-\varepsilon]$ の周に Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex}）を $F\psi$ に適用し $R\to\infty$ とすると $\int F(t-\ii s)\psi(t-\ii s)dt=\int F(t-\ii\varepsilon)\psi(t-\ii\varepsilon)dt$ で，$\varepsilon\to0$, $s\to1$ として（$F$ の有界性・連続性と優収束定理）$\int F(t-\ii)\psi(t-\ii)dt=\int F(t)\psi(t)dt$．Fubini の定理と Fourier 反転公式（\chref{ch:13} 定理~\ref{thm:13-fourier-S}）により
+$g\in C_c^\infty(\R)$ について $\psi(z)=\int e^{-\ii zk}g(k)\,\dd k$ は整関数で，$-1\le\Im z\le0$ において $|\psi(t+\ii s')|$ は $t$ について急減少（部分積分により $|t|^{-2}$ 以下）が一様に成り立つ．$0<\varepsilon<s<1$ について長方形 $[-R,R]\times[-s,-\varepsilon]$ の周に Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex}）を $F\psi$ に適用し $R\to\infty$ とすると $\int F(t-\ii s)\psi(t-\ii s)\,\dd t=\int F(t-\ii\varepsilon)\psi(t-\ii\varepsilon)\,\dd t$ で，$\varepsilon\to0$, $s\to1$ として（$F$ の有界性・連続性と優収束定理）$\int F(t-\ii)\psi(t-\ii)\,\dd t=\int F(t)\psi(t)\,\dd t$．Fubini の定理と Fourier 反転公式（\chref{ch:13} 定理~\ref{thm:13-fourier-S}）により
 \begin{align*}
-\int F(t)\psi(t)dt&=\int d\nu(k')\int e^{\ii tk'}\psi(t)dt=2\pi\int g\,d\nu,\\
-\int F(t-\ii)\psi(t-\ii)dt&=\int d\rho(k')\int e^{\ii tk'}\psi(t-\ii)dt=2\pi\int g(k)e^{-k}d\rho(k)
+\int F(t)\psi(t)\,\dd t&=\int \dd\nu(k')\int e^{\ii tk'}\psi(t)\,\dd t=2\pi\int g\,\dd\nu,\\
+\int F(t-\ii)\psi(t-\ii)\,\dd t&=\int \dd\rho(k')\int e^{\ii tk'}\psi(t-\ii)\,\dd t=2\pi\int g(k)e^{-k}\,\dd\rho(k)
 \end{align*}
-（$\psi(t-\ii)=\int e^{-\ii tk}e^{-k}g(k)dk$）．よって $\int g\,d\nu=\int ge^{-k}d\rho$ がすべての $g\in C_c^\infty$ で成り立ち，$g$ を $ge^{k}$ に替えて $C_c$ への稠密性を用いれば主張を得る．
+（$\psi(t-\ii)=\int e^{-\ii tk}e^{-k}g(k)\,\dd k$）．よって $\int g\,\dd\nu=\int ge^{-k}\,\dd\rho$ がすべての $g\in C_c^\infty$ で成り立ち，$g$ を $ge^{k}$ に替えて $C_c$ への稠密性を用いれば主張を得る．
 \end{proof}
 
-\begin{theorem}[竹崎]\label{thm:16-takesaki-kms}
+\begin{theorem}[竹崎]\label{thm:16-takesaki-kms}\index{たけさきのていり@竹崎の定理}%
 巡回的かつ分離的な単位ベクトル $\Omega$（$\norm\Omega=1$）の定める状態 $\omega=\ip\Omega{\cdot\,\Omega}$ について：
 \begin{enumerate}
 \item $\omega\circ\sigma_t^\omega=\omega$ であり，$\omega$ は $\sigma^\omega$ について $\beta=-1$ の KMS 状態である．
@@ -59,33 +67,39 @@ $g\in C_c^\infty(\R)$ について $\psi(z)=\int e^{-\ii zk}g(k)\,dk$ は整関�
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) 系~\ref{cor:16-omega-fixed} から $\omega(\sigma_t(x))=\ip{\Delta^{-\ii t}\Omega}{x\Delta^{-\ii t}\Omega}=\omega(x)$．$x,y\in M$ とし $\xi=x^*\Omega$, $\eta=y\Omega\in D(\Delta^{1/2})$ とおく．スペクトル定理により $\Delta$ を測度空間 $(X,\mu)$ 上の正値関数 $m$ による乗法作用素とみなすと，帯 $\overline{D}=\{-1\le\Im z\le0\}$ 上で
+\begin{enumerate}
+\item 系~\ref{cor:16-omega-fixed} から $\omega(\sigma_t(x))=\ip{\Delta^{-\ii t}\Omega}{x\Delta^{-\ii t}\Omega}=\omega(x)$．$x,y\in M$ とし $\xi=x^*\Omega$, $\eta=y\Omega\in D(\Delta^{1/2})$ とおく．スペクトル定理により $\Delta$ を測度空間 $(X,\mu)$ 上の正値関数 $m$ による乗法作用素とみなすと，帯 $\overline{D}=\{-1\le\Im z\le0\}$ 上で
 \[
-G(z)=\int_X\overline{\xi}\,\eta\,m^{\ii z}\,d\mu
+G(z)=\int_X\overline{\xi}\,\eta\,m^{\ii z}\,\dd\mu
 \]
-は well-defined である：$z=t-\ii s$（$0\le s\le1$）について $|\bar\xi\eta m^{\ii z}|=|\xi||\eta|m^{s}\le|\xi||\eta|(1+m)$ で，$\int|\xi||\eta|m\,d\mu\le\norm{\Delta^{1/2}\xi}\norm{\Delta^{1/2}\eta}$．優収束定理から $G$ は有界連続，Fubini の定理と Morera の定理（\chref{ch:04} 定理~\ref{thm:04-morera}）から内部で正則．$G(t)=\ip\xi{\Delta^{\ii t}\eta}=\ip{x^*\Omega}{\sigma_t(y)\Omega}=\omega(x\sigma_t(y))$．一方
+は well-defined である：$z=t-\ii s$（$0\le s\le1$）について $|\bar\xi\eta m^{\ii z}|=|\xi||\eta|m^{s}\le|\xi||\eta|(1+m)$ で，$\int|\xi||\eta|m\,\dd\mu\le\norm{\Delta^{1/2}\xi}\norm{\Delta^{1/2}\eta}$．優収束定理から $G$ は有界連続，Fubini の定理と Morera の定理（\chref{ch:04} 定理~\ref{thm:04-morera}）から内部で正則．$G(t)=\ip\xi{\Delta^{\ii t}\eta}=\ip{x^*\Omega}{\sigma_t(y)\Omega}=\omega(x\sigma_t(y))$．一方
 \begin{align*}
 G(t-\ii)&=\ip{\Delta^{1/2}\xi}{\Delta^{\ii t}\Delta^{1/2}\eta}=\ip{J\Delta^{\ii t}\Delta^{1/2}\eta}{J\Delta^{1/2}\xi}\\
 &=\ip{\Delta^{\ii t}S\eta}{S\xi}=\ip{\sigma_t(y^*)\Omega}{x\Omega}=\omega(\sigma_t(y)x)
 \end{align*}
 （$J$ は反ユニタリで $J\Delta^{\ii t}=\Delta^{\ii t}J$，$S=J\Delta^{1/2}$）．よって $F_{x,y}=G$ が $\beta=-1$ の KMS 条件を満たす．
-(2) \emph{(i) 不変性.} $x=1$ とすると $F=F_{1,y}$ は $F(t)=\omega(\alpha_t(y))=F(t-\ii)$ を満たす．$F$ を $F(z+\ii k)\defeq F(z)$（$k\in\Z$）で $\C$ 全体に周期的に延長すると，境界での一致から連続で，直線 $\Im z\in\Z$ の外で正則．Morera の定理により（直線と交わる三角形は直線で分割し，直線からわずかに離した三角形の極限として扱う）整関数で，有界なので Liouville の定理（\chref{ch:04} 定理~\ref{thm:04-liouville}）により定数．よって $\omega\circ\alpha_t=\omega$．
-\emph{(ii) 実装するユニタリ群.} $\norm{\alpha_t(x)\Omega}^2=\omega(\alpha_t(x^*x))=\norm{x\Omega}^2$ なので，$U_tx\Omega\defeq\alpha_t(x)\Omega$ は $M\Omega$ 上の等長写像で値域は $M\Omega$（$\alpha_t$ は全射），したがってユニタリ $U_t$ に延長され，$U_{t+s}=U_tU_s$．$\ip{x\Omega}{U_ty\Omega}=F_{x^*,y}(t)$ は $t$ について連続なので $U_t$ は弱連続，したがって強連続（$\norm{U_t\psi-\psi}^2=2\norm\psi^2-2\Re\ip\psi{U_t\psi}$）．Stone の定理（\chref{ch:12} 定理~\ref{thm:12-stone}）により $U_t=e^{\ii tK}$ となる自己共役作用素 $K$ がある．$SU_tx\Omega=\alpha_t(x)^*\Omega=U_tSx\Omega$ から $U_tSU_t^*=S$（$M\Omega$ は芯），したがって $U_t\Delta U_t^*=\Delta$（$\Delta=S^*S$）で，補題~\ref{lem:16-closed-polar}(4) により $U_t$ は $\Delta$ のスペクトル射影と可換．よって $K$ と $L\defeq\log\Delta$ は強可換で，\chref{ch:12} 定理~\ref{thm:12-joint} の同時スペクトル測度 $E$ が $\R^2$ 上にある．
-\emph{(iii) 生成作用素の一致.} $x,y\in M$, $\xi=x^*\Omega$, $\eta=y\Omega$ とし，$\nu_{\xi\eta}(B)=\ip\xi{E(B)\eta}$ とおく．KMS 条件から
+\item 以下の 3 段階で示す．
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{不変性：} $x=I$ とすると $F=F_{I,y}$ は $F(t)=\omega(\alpha_t(y))=F(t-\ii)$ を満たす．$F$ を $F(z+\ii k)\defeq F(z)$（$k\in\Z$）で $\C$ 全体に周期的に延長すると，境界での一致から連続で，直線 $\Im z\in\Z$ の外で正則．Morera の定理により（直線と交わる三角形は直線で分割し，直線からわずかに離した三角形の極限として扱う）整関数で，有界なので Liouville の定理（\chref{ch:04} 定理~\ref{thm:04-liouville}）により定数．よって $\omega\circ\alpha_t=\omega$．
+\item \textbf{実装するユニタリ群：} $\norm{\alpha_t(x)\Omega}^2=\omega(\alpha_t(x^*x))=\norm{x\Omega}^2$ なので，$U_tx\Omega\defeq\alpha_t(x)\Omega$ は $M\Omega$ 上の等長写像で値域は $M\Omega$（$\alpha_t$ は全射），したがってユニタリ $U_t$ に延長され，$U_{t+s}=U_tU_s$．$\ip{x\Omega}{U_ty\Omega}=F_{x^*,y}(t)$ は $t$ について連続なので $U_t$ は弱連続，したがって強連続（$\norm{U_t\psi-\psi}^2=2\norm\psi^2-2\Re\ip\psi{U_t\psi}$）．Stone の定理（\chref{ch:12} 定理~\ref{thm:12-stone}）により $U_t=e^{\ii tK}$ となる自己共役作用素 $K$ がある．$SU_tx\Omega=\alpha_t(x)^*\Omega=U_tSx\Omega$ から $U_tSU_t^*=S$（$M\Omega$ は芯），したがって $U_t\Delta U_t^*=\Delta$（$\Delta=S^*S$）で，補題~\ref{lem:16-closed-polar}(4) により $U_t$ は $\Delta$ のスペクトル射影と可換．よって $K$ と $L\defeq\log\Delta$ は強可換で，\chref{ch:12} 定理~\ref{thm:12-joint} の同時スペクトル測度 $E$ が $\R^2$ 上にある．
+\item \textbf{生成作用素の一致：} $x,y\in M$, $\xi=x^*\Omega$, $\eta=y\Omega$ とし，$\nu_{\xi\eta}(B)=\ip\xi{E(B)\eta}$ とおく．KMS 条件から
 \begin{align*}
-F_{x,y}(t)&=\ip\xi{U_t\eta}=\int e^{\ii tk}d\nu_{\xi\eta}(k,l),\\
+F_{x,y}(t)&=\ip\xi{U_t\eta}=\int e^{\ii tk}\,\dd\nu_{\xi\eta}(k,l),\\
 F_{x,y}(t-\ii)&=\omega(\alpha_t(y)x)=\ip{U_tS\eta}{S\xi}\\
-&=\ip{SU_t\eta}{S\xi}=\ip{\Delta^{1/2}\xi}{U_t\Delta^{1/2}\eta}=\int e^{\ii tk}e^{l}d\nu_{\xi\eta}(k,l)
+&=\ip{SU_t\eta}{S\xi}=\ip{\Delta^{1/2}\xi}{U_t\Delta^{1/2}\eta}=\int e^{\ii tk}e^{l}\,\dd\nu_{\xi\eta}(k,l)
 \end{align*}
-（$\ip{S\alpha}{S\beta}=\ip{\Delta^{1/2}\beta}{\Delta^{1/2}\alpha}$，$U_t$ と $\Delta^{1/2}$ の可換性）．$e^{l}d|\nu_{\xi\eta}|$ は有限測度である（Cauchy--Schwarz により全変動 $\le\norm{\Delta^{1/2}\xi}\norm{\Delta^{1/2}\eta}$）．$\nu,\rho$ をそれぞれ $\nu_{\xi\eta}$, $e^l\nu_{\xi\eta}$ の $k$ への像測度として補題~\ref{lem:16-boundary-measure} を適用すると，$g\in C_c(\R)$ について $\int g(k)(e^{l}-e^{k})d\nu_{\xi\eta}=0$．$y$ を $\sigma_s(y)$（$s\in\R$）に替えると $\eta$ は $\Delta^{\ii s}\eta$ に替わり，$\nu_{\xi\eta}$ は $e^{\ii sl}\nu_{\xi\eta}$ に替わる（定理~\ref{thm:16-tomita-takesaki} により $\sigma_s(y)\in M$）．よって有限な複素測度 $g(k)(e^{l}-e^{k})d\nu_{\xi\eta}$ の $l$ への像測度の Fourier 変換は $0$ で，\chref{ch:13} 系~\ref{cor:13-fourier-S'} により像測度は $0$：すべての有界 Borel 関数 $h$ について $\int g(k)h(l)(e^l-e^k)d\nu_{\xi\eta}=0$．矩形の示性関数で近似すれば，$k,l$ の有界な Borel 集合 $B$ について $\ip\xi{\int_B(e^l-e^k)dE\,\eta}=0$．$\xi,\eta$ は稠密集合 $M\Omega$ を動き，$\int_B(e^l-e^k)dE$ は有界作用素なので $0$．$B$ は任意なので $E$ は $\{k=l\}$ に集中し，$K=L$，すなわち $U_t=\Delta^{\ii t}$．よって $\alpha_t(x)\Omega=\Delta^{\ii t}x\Omega=\sigma_t(x)\Omega$ で，$\Omega$ の分離性から $\alpha_t=\sigma_t^\omega$．
+（$\ip{S\alpha}{S\beta}=\ip{\Delta^{1/2}\beta}{\Delta^{1/2}\alpha}$，$U_t$ と $\Delta^{1/2}$ の可換性）．$e^{l}\,\dd|\nu_{\xi\eta}|$ は有限測度である（Cauchy--Schwarz により全変動 $\le\norm{\Delta^{1/2}\xi}\norm{\Delta^{1/2}\eta}$）．$\nu,\rho$ をそれぞれ $\nu_{\xi\eta}$, $e^l\nu_{\xi\eta}$ の $k$ への像測度として補題~\ref{lem:16-boundary-measure} を適用すると，$g\in C_c(\R)$ について $\int g(k)(e^{l}-e^{k})\,\dd\nu_{\xi\eta}=0$．$y$ を $\sigma_s(y)$（$s\in\R$）に替えると $\eta$ は $\Delta^{\ii s}\eta$ に替わり，$\nu_{\xi\eta}$ は $e^{\ii sl}\nu_{\xi\eta}$ に替わる（定理~\ref{thm:16-tomita-takesaki} により $\sigma_s(y)\in M$）．よって有限な複素測度 $g(k)(e^{l}-e^{k})\,\dd\nu_{\xi\eta}$ の $l$ への像測度の Fourier 変換は $0$ で，\chref{ch:13} 系~\ref{cor:13-fourier-S'} により像測度は $0$：すべての有界 Borel 関数 $h$ について $\int g(k)h(l)(e^l-e^k)\,\dd\nu_{\xi\eta}=0$．矩形の示性関数で近似すれば，$k,l$ の有界な Borel 集合 $B$ について $\ip\xi{\int_B(e^l-e^k)\,\dd E\,\eta}=0$．$\xi,\eta$ は稠密集合 $M\Omega$ を動き，$\int_B(e^l-e^k)\,\dd E$ は有界作用素なので $0$．$B$ は任意なので $E$ は $\{k=l\}$ に集中し，$K=L$，すなわち $U_t=\Delta^{\ii t}$．よって $\alpha_t(x)\Omega=\Delta^{\ii t}x\Omega=\sigma_t(x)\Omega$ で，$\Omega$ の分離性から $\alpha_t=\sigma_t^\omega$．
+\end{enumerate}
+\end{enumerate}
 \end{proof}
 
 例~\ref{ex:16-finite-modular} では $\sigma_t^\omega=\alpha_{-\beta t}$ であり，$\beta\ne0$ のとき $(\alpha,\beta)$-KMS 条件（定理~\ref{thm:16-kms-finite}）は時間を $t\mapsto-\beta t$ と取り替えれば $(\sigma^\omega,-1)$-KMS 条件になる．こうして竹崎の定理は定理~\ref{thm:16-kms-finite} の無限次元への一般化とみなせる．
 
 \begin{physics}
-\textbf{KMS 条件は熱平衡の定義である.}
-無限に大きな系（熱力学極限）では，全 Hamiltonian $H$ は意味をもたず $e^{-\beta H}$ はトレースクラスでないので，Gibbs の公式は使えない．しかし KMS 条件は時間発展 $\alpha_t$ と状態だけで書けるので無限系でも意味をもち，量子統計力学における熱平衡状態の定義として採用される（\cite{N09}）．本章では von Neumann 環と富田--竹崎理論の立場から，有限次元の Gibbs 状態との同値性（定理~\ref{thm:16-kms-finite}）およびモジュラー群による特徴づけ（定理~\ref{thm:16-takesaki-kms}）を証明した．一方，C$^*$ 力学系における解析的元を用いた一般論，量子 Gibbs の変分原理，量子スピン格子系の熱力学的極限，および受動性（Pusz--Woronowicz の定理）による熱力学的特徴づけは第 4 部 \chref{ch:52}（特に \S\ref{sec:52-2}--\S\ref{sec:52-6}）で扱う．
-\textbf{モジュラー理論と時間.}
+\textbf{KMS 条件は熱平衡の定義である：}
+無限に大きな系（熱力学極限）では，全 Hamiltonian $H$ は意味をもたず $e^{-\beta H}$ はトレースクラスでないので，Gibbs の公式は使えない．しかし KMS 条件は時間発展 $\alpha_t$ と状態だけで書けるので無限系でも意味をもち，量子統計力学における熱平衡状態の定義として採用される（\cite{N09}）．本章では von Neumann 環と富田--竹崎理論の立場から，有限次元の Gibbs 状態との同値性（定理~\ref{thm:16-kms-finite}）およびモジュラー群による特徴づけ（定理~\ref{thm:16-takesaki-kms}）を証明した．一方，C* 力学系における解析的元を用いた一般論，量子 Gibbs の変分原理，量子スピン格子系の熱力学的極限，および受動性（Pusz--Woronowicz の定理）による熱力学的特徴づけは第 4 部 \chref{ch:52}（特に \S\ref{sec:52-2}--\S\ref{sec:52-6}）で扱う．
+
+\textbf{モジュラー理論と時間：}
 竹崎の定理は「忠実な状態は，自分自身のモジュラー群に関する平衡状態である」ことを述べる．場の量子論では，Rindler くさび領域の局所観測量の代数と真空状態のモジュラー群が Lorentz ブーストに一致する（Bisognano--Wichmann の定理，\chref{ch:79}）．加速度 $a$ の観測者の固有時間に換算するとこれは温度 $a/2\pi$ の KMS 条件であり，Unruh 効果の数学的に厳密な形である（\chref{ch:81}）．
 \end{physics}
 

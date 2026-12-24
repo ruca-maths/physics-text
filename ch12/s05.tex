@@ -1,26 +1,35 @@
 \section{レゾルベントとスペクトル}\label{sec:12-5}
 
-\begin{definition}
+\begin{definition}[レゾルベントとスペクトル]\label{def:12-resolvent}
 \index{れぞるべんとしゅうごう@レゾルベント集合}\index{れぞるべんと@レゾルベント}\index{すぺくとる@スペクトル}\index{こゆうち@固有値}\index{てんすぺくとる@点スペクトル}%
 閉作用素 $A$ について，$A-z\colon\Dom(A)\to\Hil$ が全単射（したがって逆は閉グラフ定理により有界）となる $z\in\C$ の全体を\textbf{レゾルベント集合} $\rho(A)$，$R_A(z)=(A-z)^{-1}$ を\textbf{レゾルベント}，$\sigma(A)=\C\setminus\rho(A)$ を\textbf{スペクトル}という．$A\psi=\lambda\psi$ となる $\psi\ne0$ があるとき $\lambda$ を\textbf{固有値}といい，その全体を\textbf{点スペクトル} $\sigma_p(A)$ という．
 \end{definition}
 
 \begin{proposition}\label{prop:12-resolvent}
+\index{だいいちれぞるべんとほうていしき@第 1 レゾルベント方程式}%
 \begin{enumerate}
-\item （第 1 レゾルベント方程式）$R(z)-R(w)=(z-w)R(z)R(w)$．
-\item $\rho(A)$ は開集合で，$R(z)$ は $\rho(A)$ 上でノルム位相について解析的（各点の近傍でノルム収束する冪級数に展開される）．$\norm{R(z)}\ge1/\operatorname{dist}(z,\sigma(A))$．
-\item $A$ が自己共役ならば $\sigma(A)\subset\R$ で，$z\in\C\setminus\R$ について $\norm{R(z)}\le1/|\Im z|$，$z\in\rho(A)$ について $R(z)^*=R(\bar z)$．$\Hil\ne\{0\}$ ならば $\sigma(A)$ は空でない．
+\item （第 1 レゾルベント方程式）$z,w\in\rho(A)$ について $R(z)-R(w)=(z-w)R(z)R(w)$．
+\item $\rho(A)$ は開集合で，$R(z)$ は $\rho(A)$ 上でノルム位相について解析的（各点の近傍でノルム収束する冪級数に展開される）である．さらに $\norm{R(z)}\ge1/\operatorname{dist}(z,\sigma(A))$．
+\item $A$ が自己共役ならば $\sigma(A)\subset\R$ で，$z\in\C\setminus\R$ について $\norm{R(z)}\le1/|\Im z|$，$z\in\rho(A)$ について $R(z)^*=R(\bar z)$ である．$\Hil\ne\{0\}$ ならば $\sigma(A)$ は空でない．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $R(z)[(A-w)-(A-z)]R(w)$ を二通りに計算する．
-\item $|w-z|\norm{R(z)}<1$ ならば $R(w)=\sum_n(w-z)^nR(z)^{n+1}$（Neumann 級数）．
-\item $\norm{(A-z)\psi}^2=\norm{(A-\Re z)\psi}^2+(\Im z)^2\norm\psi^2$ と定理~\ref{thm:12-basic-criterion} の議論（$\pm\ii$ を $z$ に替える）．$R(z)^*=R(\bar z)$：$\bar z\in\rho(A)$ でもあり（$\sigma(A)\subset\R$），$\varphi,\psi\in\Hil$ について $R(z)\varphi\in\Dom(A)$ と $A$ の対称性から $\ip{R(z)\varphi}\psi=\ip{R(z)\varphi}{(A-\bar z)R(\bar z)\psi}=\ip{(A-z)R(z)\varphi}{R(\bar z)\psi}=\ip\varphi{R(\bar z)\psi}$．非空性：まず有界な自己共役作用素 $B$ について，$B=0$ なら $\Hil\ne\{0\}$ より $0\in\sigma(B)$．$B\ne0$ ならば，\chref{ch:09} 補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm B$ と単位ベクトル列 $x_n$ で $\ip{x_n}{Bx_n}\to\lambda$ となるものがあり，\chref{ch:09} 定理~\ref{thm:09-compact-spectral} の証明と同じ計算で $\norm{(B-\lambda)x_n}\to0$，よって $\lambda\in\sigma(B)$．一般の $A$ で $\sigma(A)=\emptyset$ とすると $B=A^{-1}=R_A(0)$ は有界な自己共役作用素（$R_A(0)^*=R_A(0)$）で，単射かつ $\Hil\ne\{0\}$ なので $B\ne0$．上の $\lambda\ne0$ について $(A-\lambda^{-1})B=-\lambda^{-1}(B-\lambda)$ なので，$B-\lambda=-\lambda(A-\lambda^{-1})B$ は有界な逆 $-\lambda^{-1}AR_A(\lambda^{-1})=-\lambda^{-1}(I+\lambda^{-1}R_A(\lambda^{-1}))$ をもち，$\lambda\in\sigma(B)$ に矛盾．
+\item $R(z)[(A-w)-(A-z)]R(w)$ を二通りに計算すればよい．
+\item $|w-z|\norm{R(z)}<1$ ならば Neumann 級数 $S(w)\defeq\sum_{n=0}^\infty(w-z)^nR(z)^{n+1}$ がノルム収束し，$(A-w)S(w)=\bigl((A-z)-(w-z)\bigr)S(w)=I$ および $\Dom(A)$ 上で $S(w)(A-w)=I$ となるので $w\in\rho(A)$ かつ $R(w)=S(w)$ である．特に開円板 $B(z,1/\norm{R(z)})\subset\rho(A)$ であるから $\operatorname{dist}(z,\sigma(A))\ge1/\norm{R(z)}$ を得る．
+\item \emph{$\sigma(A)\subset\R$ とノルム評価}：$\norm{(A-z)\psi}^2=\norm{(A-\Re z)\psi}^2+(\Im z)^2\norm\psi^2$ により $\norm{(A-z)\psi}\ge|\Im z|\norm\psi$ であり，定理~\ref{thm:12-basic-criterion} の議論（$\pm\ii$ を $z\in\C\setminus\R$ に替える）から $z\in\rho(A)$ かつ $\norm{R(z)}\le1/|\Im z|$ を得る．
+
+\emph{共役関係}：$z\in\rho(A)$ ならば $\sigma(A)\subset\R$ より $\bar z\in\rho(A)$ でもあり，$\varphi,\psi\in\Hil$ について $R(z)\varphi\in\Dom(A)$ と $A$ の対称性から
+\[
+\ip{R(z)\varphi}\psi=\ip{R(z)\varphi}{(A-\bar z)R(\bar z)\psi}=\ip{(A-z)R(z)\varphi}{R(\bar z)\psi}=\ip\varphi{R(\bar z)\psi}
+\]
+ゆえ $R(z)^*=R(\bar z)$ である．
+
+\emph{非空性}：まず有界な自己共役作用素 $B$ について，$B=0$ なら $\Hil\ne\{0\}$ より $0\in\sigma(B)$ である．$B\ne0$ ならば，\chref{ch:09} 補題~\ref{lem:09-numerical-radius} により $\lambda=\pm\norm B$ と単位ベクトル列 $x_n$ で $\ip{x_n}{Bx_n}\to\lambda$ となるものがあり，\chref{ch:09} 定理~\ref{thm:09-compact-spectral} の証明と同じ計算で $\norm{(B-\lambda)x_n}\to0$，よって $\lambda\in\sigma(B)$ を得る．一般の $A$ で $\sigma(A)=\emptyset$ と仮定すると $B=A^{-1}=R_A(0)$ は有界な自己共役作用素（$R_A(0)^*=R_A(0)$）で，単射かつ $\Hil\ne\{0\}$ なので $B\ne0$ である．上の $\lambda\ne0$ について $(A-\lambda^{-1})B=-\lambda^{-1}(B-\lambda)$ なので，$B-\lambda=-\lambda(A-\lambda^{-1})B$ は有界な逆 $-\lambda^{-1}AR_A(\lambda^{-1})=-\lambda^{-1}(I+\lambda^{-1}R_A(\lambda^{-1}))$ をもち，$\lambda\in\sigma(B)$ に矛盾する．
 \end{enumerate}
 \end{proof}
 
-\begin{definition}[離散スペクトルと本質的スペクトル]
+\begin{definition}[離散スペクトルと本質的スペクトル]\label{def:12-discrete-ess}
 \index{りさんすぺくとる@離散スペクトル}\index{ほんしつてきすぺくとる@本質的スペクトル}%
 自己共役作用素 $A$ について，$\sigma(A)$ の孤立点で有限多重度の固有値であるものの全体を\textbf{離散スペクトル} $\sigma_d(A)$，$\sigma_{\mathrm{ess}}(A)=\sigma(A)\setminus\sigma_d(A)$ を\textbf{本質的スペクトル}という．
 \end{definition}
@@ -31,5 +40,5 @@
 $(X,\mu)$ を $\sigma$-有限とする．乗法作用素 $M_a$（例~\ref{ex:12-multiplication}）のスペクトルは $a$ の\textbf{本質的値域} $\{\lambda\st\forall\varepsilon>0\ \mu(\{|a-\lambda|<\varepsilon\})>0\}$ であることを示せ．
 \end{exercise}
 \begin{solution}
-$\lambda$ が本質的値域の外なら $(a-\lambda)^{-1}$ は a.e. 有界で $R(\lambda)$ を与える．内なら，$\sigma$-有限性から $\{|a-\lambda|<1/n\}$ の正の有限測度の部分集合 $E_n$ がとれ，$\psi_n=\1_{E_n}/\mu(E_n)^{1/2}$ は単位ベクトルで $\norm{(M_a-\lambda)\psi_n}\le1/n$．$(M_a-\lambda)^{-1}$ が有界なら $1=\norm{\psi_n}\le\norm{(M_a-\lambda)^{-1}}/n$ となって矛盾するので，$\lambda\in\sigma(M_a)$．
+$\lambda$ が本質的値域の外ならある $\varepsilon>0$ で $|a-\lambda|\ge\varepsilon$（a.e.）となり，$(a-\lambda)^{-1}$ は a.e. 有界で $R(\lambda)=M_{(a-\lambda)^{-1}}$ を与えるため $\lambda\in\rho(M_a)$ である．内なら，$\sigma$-有限性から $\{|a-\lambda|<1/n\}$ の正の有限測度の部分集合 $E_n$ がとれ，$\psi_n=\1_{E_n}/\mu(E_n)^{1/2}$ は単位ベクトルで $\norm{(M_a-\lambda)\psi_n}\le1/n$ である．$(M_a-\lambda)^{-1}$ が有界なら $1=\norm{\psi_n}\le\norm{(M_a-\lambda)^{-1}}/n$ となって矛盾するので，$\lambda\in\sigma(M_a)$ を得る．
 \end{solution}

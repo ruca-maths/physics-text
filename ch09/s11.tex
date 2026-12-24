@@ -20,6 +20,7 @@ $X,Y$ を実 Banach 空間，$U\subset X$ を開集合，$F\colon U\to Y$ を写
 \end{definition}
 
 \begin{proposition}[Fréchet 微分・Gâteaux 微分の基本性質と極値の必要条件]\label{prop:09-frechet-basic}
+\index{Euler--Lagrangeじょうけん@Euler--Lagrange 条件}%
 \begin{enumerate}
 \item $F\colon U\to Y$ が $u\in U$ で Fréchet 微分可能ならば，$F$ は $u$ で連続かつ Gâteaux 微分可能であり，$d_{\mathrm G}F(u)=DF(u)$ が成り立つ．また写像 $F\colon U\to Y$（$u$ で微分可能）と $G\colon V\to Z$（$F(U)\subset V$，$F(u)$ で微分可能）の合成について連鎖律 $D(G\circ F)(u)=DG(F(u))\circ DF(u)$ が成り立つ．
 \item （連続な Gâteaux 微分による Fréchet 微分可能性）$F\colon U\to Y$ が $U$ 上で Gâteaux 微分可能であり，$u\mapsto d_{\mathrm G}F(u)\in\Bop(X,Y)$ が作用素ノルムに関し $u_0\in U$ で連続ならば，$F$ は $u_0$ で Fréchet 微分可能で $DF(u_0)=d_{\mathrm G}F(u_0)$ である．
@@ -31,16 +32,16 @@ $X,Y$ を実 Banach 空間，$U\subset X$ を開集合，$F\colon U\to Y$ を写
 \item Fréchet 微分可能性より $\norm{F(u+h)-F(u)}\le(\norm{DF(u)}+o(1))\norm{h}\to 0$（$h\to 0$）なので連続である．$h=tv$（$t\to 0$）とおけば $t^{-1}(F(u+tv)-F(u))-DF(u)v\to 0$ となり $d_{\mathrm G}F(u)=DF(u)$（一意性も $\norm{Ah}\le o(\norm h)$ より $A=0$ として従う）．連鎖律は $\R^n$ の場合（\chref{ch:03} 定理~\ref{thm:03-chain}）の証明と一言一句同じノルム評価 $\norm{G(F(u+h))-G(F(u))-DG(F(u))DF(u)h}=o(\norm{h})$ で従う．
 \item 球 $B(u_0,r)\subset U$ 内の $h$ に対し，任意の $y^*\in Y^*$（$\norm{y^*}\le 1$）をとって実関数 $\phi(t)\defeq\pair{y^*}{F(u_0+th)}$（$t\in[0,1]$）に 1 変数の平均値の定理を適用する（$\phi'(t)=\pair{y^*}{d_{\mathrm G}F(u_0+th)h}$ が連続）．ある $\theta\in(0,1)$ で
 \begin{align*}
-\pair{y^*}{F(u_0+h)-F(u_0)-d_{\mathrm G}F(u_0)h}
-&= \pair{y^*}{\bigl(d_{\mathrm G}F(u_0+\theta h)-d_{\mathrm G}F(u_0)\bigr)h} \\
-&\le \sup_{s\in[0,1]}\norm{d_{\mathrm G}F(u_0+sh)-d_{\mathrm G}F(u_0)}_{\Bop(X,Y)}\norm{h}
+&\pair{y^*}{F(u_0+h)-F(u_0)-d_{\mathrm G}F(u_0)h} \\
+&\qquad= \pair{y^*}{\bigl(d_{\mathrm G}F(u_0+\theta h)-d_{\mathrm G}F(u_0)\bigr)h} \\
+&\qquad\le \sup_{s\in[0,1]}\norm{d_{\mathrm G}F(u_0+sh)-d_{\mathrm G}F(u_0)}_{\Bop(X,Y)}\norm{h}
 \end{align*}
 となる．$y^*$ について上限をとれば（系~\ref{cor:09-hb}(1)）左辺のノルム評価が得られ，$d_{\mathrm G}F$ の連続性より $o(\norm h)$ が従う．
 \item $u_0$ が局所極小点ならば，各 $h\in X$ に対し十分小さい $t>0$ で $F(u_0+th)-F(u_0)\ge 0$ および $F(u_0-th)-F(u_0)\ge 0$ であるから，$\pair{d_{\mathrm G}F(u_0)}{h}\ge 0$ かつ $-\pair{d_{\mathrm G}F(u_0)}{h}\ge 0$，ゆえに $\pair{d_{\mathrm G}F(u_0)}{h}=0$．$h\in X$ は任意なので $d_{\mathrm G}F(u_0)=0$．
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[Gâteaux 微分可能だが Fréchet 微分可能でない例]
+\begin{remark}[Gâteaux 微分可能だが Fréchet 微分可能でない例]\label{rem:09-gateaux-not-frechet}
 Gâteaux 微分可能であっても連続性や Fréchet 微分可能性は従わない．例えば $f\colon\R^2\to\R$ を $f(x,y)\defeq\frac{x^3 y}{x^6+y^2}$（$(x,y)\ne(0,0)$），$f(0,0)\defeq 0$ と定めると，任意の $h=(h_1,h_2)\in\R^2$ に対し $h_2=0$ なら $f(th)=0$，$h_2\ne 0$ なら $\frac{f(th)}{t}=\frac{th_1^3 h_2}{t^4 h_1^6+h_2^2}\to 0$（$t\to 0$）なので $\delta f(0;h)=0$ すなわち $d_{\mathrm G}f(0)=0\in(\R^2)^*$ で Gâteaux 微分可能である．しかし曲線 $y=x^3$（$x\ne 0$）上では $f(x,x^3)=\frac12\not\to 0$ ゆえ $(0,0)$ で連続でなく，したがって命題~\ref{prop:09-frechet-basic}(1) より Fréchet 微分可能でない．
 \end{remark}
 
@@ -60,7 +61,7 @@ Gâteaux 微分可能であっても連続性や Fréchet 微分可能性は従�
 $x_n\rightharpoonup x$ とし，$l\defeq\liminf_{n\to\infty}F(x_n)$ とおく．$l=+\infty$ なら不等式 $F(x)\le l$ は自明である．$l<+\infty$ のとき，任意の $\alpha>l$ をとると部分列 $(x_{n_k})$ で $F(x_{n_k})\le\alpha$ を満たすものが無限個とれる．劣位集合 $C_\alpha\defeq\{y\in X\st F(y)\le\alpha\}$ は $F$ の凸性と下半連続性により閉凸集合であるから，命題~\ref{prop:09-weak-conv}(3)（Hahn--Banach の分離定理の帰結）により $C_\alpha$ は弱点列閉である．したがって $x_{n_k}\rightharpoonup x$ より $x\in C_\alpha$，すなわち $F(x)\le\alpha$．$\alpha>l$ は任意なので $F(x)\le l$ を得る．
 \end{proof}
 
-\begin{remark}[弱下半連続性と弱連続性の違い]
+\begin{remark}[弱下半連続性と弱連続性の違い]\label{rem:09-wlsc-vs-wcont}
 無限次元 Hilbert 空間のノルム二乗 $F(u)=\norm u^2$ は凸かつ連続なので命題~\ref{prop:09-weak-lsc} により弱下半連続であるが，弱連続ではない（正規直交列 $e_n\rightharpoonup 0$ に対し $F(0)=0<1=\lim_{n\to\infty}F(e_n)$）．変分法の直接法では弱連続性ではなく弱下半連続性で十分であり，この点が無限次元変分法を可能にしている．
 \end{remark}
 
@@ -73,7 +74,7 @@ F(u_*)=\inf_{u\in M}F(u)>-\infty .
 さらに $M$ が凸集合であり，$F$ が強凸（あるいは $\operatorname{dom}(F)\cap M$ 上で狭義凸）ならば最小元 $u_*$ は一意である．
 \end{theorem}
 \begin{proof}
-\emph{存在.} $m\defeq\inf_{u\in M}F(u)$ とおくと，$F\not\equiv+\infty$ より $m<+\infty$ である．定義より最小化列 $(u_n)\subset M$ で $F(u_n)\to m$ となるものが存在する（もし $m=-\infty$ なら $F(u_n)\to-\infty$ ととる）．十分大きい $n$ に対し $F(u_n)\le F(u_1)+1<+\infty$ なので，強制性により $(u_n)$ は $X$ で有界である（$\sup_n\norm{u_n}\le R<\infty$）．
+\emph{存在．} $m\defeq\inf_{u\in M}F(u)$ とおくと，$F\not\equiv+\infty$ より $m<+\infty$ である．定義より最小化列 $(u_n)\subset M$ で $F(u_n)\to m$ となるものが存在する（もし $m=-\infty$ なら $F(u_n)\to-\infty$ ととる）．ある定数 $M_0<\infty$ に対し十分大きい $n$ で $F(u_n)\le M_0$ なので，強制性により $(u_n)$ は $X$ で有界である（$\sup_n\norm{u_n}\le R<\infty$）．
 
 $X$ が実 Hilbert 空間のとき定理~\ref{thm:09-weak-compact} により（一般の反射的 Banach 空間のときは Eberlein--\v{S}mulian の定理により有界列が弱収束部分列をもつ，\RLabel{引用}\cite{B49}），部分列 $(u_{n_k})$ と極限 $u_*\in X$ が存在して $u_{n_k}\rightharpoonup u_*$ となる．$M$ は弱点列閉（閉凸集合は命題~\ref{prop:09-weak-conv}(3) により弱点列閉）なので $u_*\in M$ である．さらに $F$ の弱点列下半連続性から
 \[
@@ -81,7 +82,7 @@ $X$ が実 Hilbert 空間のとき定理~\ref{thm:09-weak-compact} により（�
 \]
 が成り立つ（特に $m>-\infty$ であり $m=-\infty$ は排除される）．ゆえに $F(u_*)=m$ である．
 
-\emph{一意性.} $F$ が $\operatorname{dom}(F)\cap M$ 上で狭義凸とし，異なる 2 点 $u_1,u_2\in M$ がともに最小値 $m$ を与えるとすると，$M$ の凸性より $\frac{u_1+u_2}{2}\in M$ であり，$m\le F\bigl(\frac{u_1+u_2}{2}\bigr)<\frac12 F(u_1)+\frac12 F(u_2)=m$ となり矛盾する．
+\emph{一意性．} $F$ が $\operatorname{dom}(F)\cap M$ 上で狭義凸とし，異なる 2 点 $u_1,u_2\in M$ がともに最小値 $m$ を与えるとすると，$M$ の凸性より $\frac{u_1+u_2}{2}\in M$ であり，$m\le F\bigl(\frac{u_1+u_2}{2}\bigr)<\frac12 F(u_1)+\frac12 F(u_2)=m$ となり矛盾する．
 \end{proof}
 
 \begin{proposition}[Banach 空間の Lagrange 乗数法（1 制約版）]\label{prop:09-lagrange-banach}
@@ -93,9 +94,9 @@ DF(u_0)=\lambda\,DG(u_0)\qquad(X^*\text{ において})
 が成り立つ．
 \end{proposition}
 \begin{proof}
-\emph{接空間上の停留条件.} $DG(u_0)\ne 0$ より $\pair{DG(u_0)}{v_0}=1$ となる $v_0\in X$ を固定する．任意の $h\in\ker DG(u_0)$ に対し，$g(t,s)\defeq G(u_0+th+sv_0)$ は $(0,0)$ の近傍で $C^1$ 級であり，$g(0,0)=0$ かつ $\partial_s g(0,0)=\pair{DG(u_0)}{v_0}=1\ne 0$ である．1 変数の陰関数定理（\chref{ch:03} 定理~\ref{thm:03-implicit} を 2 変数関数 $g$ に適用）により，ある $\delta>0$ と $C^1$ 関数 $s\colon(-\delta,\delta)\to\R$ が存在して $s(0)=0$，$g(t,s(t))=0$（すなわち $\gamma(t)\defeq u_0+th+s(t)v_0\in M$）を満たす．$g(t,s(t))=0$ を $t=0$ で微分すると $\pair{DG(u_0)}{h}+s'(0)\pair{DG(u_0)}{v_0}=0$ すなわち $s'(0)=0$ を得る．したがって $t\mapsto F(\gamma(t))$ は $t=0$ で極小となるため $0=\frac{\dd}{\dd t}\big|_{t=0}F(\gamma(t))=\pair{DF(u_0)}{h}$．すなわち $\ker DG(u_0)\subset\ker DF(u_0)$ が成り立つ．
+\emph{接空間上の停留条件．} $DG(u_0)\ne 0$ より $\pair{DG(u_0)}{v_0}=1$ となる $v_0\in X$ を固定する．任意の $h\in\ker DG(u_0)$ に対し，$g(t,s)\defeq G(u_0+th+sv_0)$ は $(0,0)$ の近傍で $C^1$ 級であり，$g(0,0)=0$ かつ $\partial_s g(0,0)=\pair{DG(u_0)}{v_0}=1\ne 0$ である．1 変数の陰関数定理（\chref{ch:03} 定理~\ref{thm:03-implicit} を 2 変数関数 $g$ に適用）により，ある $\delta>0$ と $C^1$ 関数 $s\colon(-\delta,\delta)\to\R$ が存在して $s(0)=0$，$g(t,s(t))=0$（すなわち $\gamma(t)\defeq u_0+th+s(t)v_0\in M$）を満たす．$g(t,s(t))=0$ を $t=0$ で微分すると $\pair{DG(u_0)}{h}+s'(0)\pair{DG(u_0)}{v_0}=0$ すなわち $s'(0)=0$ を得る．したがって $t\mapsto F(\gamma(t))$ は $t=0$ で極小となるため $0=\frac{\dd}{\dd t}\big|_{t=0}F(\gamma(t))=\pair{DF(u_0)}{h}$．すなわち $\ker DG(u_0)\subset\ker DF(u_0)$ が成り立つ．
 
-\emph{乗数の構成と一意性.} $\lambda\defeq\pair{DF(u_0)}{v_0}$ とおけば，任意の $w\in X$ は $w=(w-\pair{DG(u_0)}{w}v_0)+\pair{DG(u_0)}{w}v_0$（第 1 項は $\ker DG(u_0)$ に属する）と分解され，$\pair{DF(u_0)}{w}=\lambda\pair{DG(u_0)}{w}$ を得る．$DG(u_0)\ne 0$ より $\lambda$ は一意である．
+\emph{乗数の構成と一意性．} $\lambda\defeq\pair{DF(u_0)}{v_0}$ とおけば，任意の $w\in X$ は $w=(w-\pair{DG(u_0)}{w}v_0)+\pair{DG(u_0)}{w}v_0$（第 1 項は $\ker DG(u_0)$ に属する）と分解され，$\pair{DF(u_0)}{w}=\lambda\pair{DG(u_0)}{w}$ を得る．$DG(u_0)\ne 0$ より $\lambda$ は一意である．
 \end{proof}
 
 \begin{example}[二次エネルギーの最小化と Dirichlet 原理の原型]\label{ex:09-direct-quadratic}
@@ -115,5 +116,5 @@ $F(u+h)-F(u)=\ip{u}{h}+\frac12\norm{h}^2$ ゆえ $\frac{|F(u+h)-F(u)-\ip{u}{h}|}
 実 Hilbert 空間 $\Hil$ 上のコンパクト自己共役作用素 $K\in\Kop(\Hil)$（$\sup_{\norm{u}=1}\ip{u}{Ku}>0$）に対し，制約集合 $S\defeq\{u\in\Hil\st\norm{u}^2-1=0\}$ 上で $F(u)\defeq-\frac12\ip{u}{Ku}$ が最小値を達成することを（\S\ref{sec:09-6} 定理~\ref{thm:09-compact-spectral} の変分版の別証として）示し，命題~\ref{prop:09-lagrange-banach} により最小元が $K$ の最大固有値に対応する固有ベクトルを与えることを確かめよ．
 \end{exercise}
 \begin{solution}
-$S$ 自体は弱点列閉でないが（反例~\ref{rem:09-counter}(1)），閉単位球 $B\defeq\{u\in\Hil\st\norm{u}\le 1\}$ は閉凸集合ゆえ弱点列閉かつ強制的（有界）である．$K$ はコンパクト作用素ゆえ弱収束列 $u_n\rightharpoonup u$ を強収束列 $Ku_n\to Ku$ に写し（もし強収束しない部分列があれば有界列 $u_n$ から $Ku_{n_k}\to w$ ととると $w=Ku$ ゆえ矛盾），したがって $u\mapsto\ip{u}{Ku}$ は弱連続（よって $F$ は弱下半連続）である．定理~\ref{thm:09-direct-method} より $F$ は $B$ 上で最小元 $u_*$ をとる．$\inf_B F<0$ より $u_*\ne 0$ であり，$\norm{u_*}<1$ なら $u_*/\norm{u_*}$ はより小さい値 $\norm{u_*}^{-2}F(u_*)<F(u_*)$ を与えるため $\norm{u_*}=1$（$u_*\in S$）でなければならない．制約関数 $G(u)=\norm{u}^2-1$ は $DG(u_*)h=2\ip{u_*}{h}\ne 0$（$h=u_*$ で値 $2$）を満たすため，命題~\ref{prop:09-lagrange-banach} よりある $\lambda\in\R$ で $-Ku_*=2\lambda u_*$ すなわち $Ku_*=(-2\lambda)u_*$ を得る．
+$S$ 自体は弱点列閉でないが（反例~\ref{rem:09-counter}(1)），閉単位球 $B\defeq\{u\in\Hil\st\norm{u}\le 1\}$ は閉凸集合ゆえ弱点列閉かつ有界（したがって $F$ は $B$ 上で自明に強制的）である．$K$ はコンパクト作用素ゆえ弱収束列 $u_n\rightharpoonup u$ を強収束列 $Ku_n\to Ku$ に写し（もし強収束しない部分列があれば有界列 $u_n$ から $Ku_{n_k}\to w$ ととると $w=Ku$ ゆえ矛盾），したがって $u\mapsto\ip{u}{Ku}$ は弱連続（よって $F$ は弱下半連続）である．定理~\ref{thm:09-direct-method} より $F$ は $B$ 上で最小元 $u_*$ をとる．$\inf_B F<0$ より $u_*\ne 0$ であり，$\norm{u_*}<1$ なら $u_*/\norm{u_*}\in B$ はより小さい値 $\norm{u_*}^{-2}F(u_*)<F(u_*)$ を与えるため $\norm{u_*}=1$（$u_*\in S$）でなければならない．制約関数 $G(u)=\norm{u}^2-1$ は $DG(u_*)h=2\ip{u_*}{h}\ne 0$（$h=u_*$ で値 $2$）を満たすため，命題~\ref{prop:09-lagrange-banach} よりある $\lambda\in\R$ で $-Ku_*=2\lambda u_*$ すなわち $Ku_*=(-2\lambda)u_*$ を得る．このとき固有値 $-2\lambda=\ip{u_*}{Ku_*}=\sup_{\norm u=1}\ip u{Ku}$ が $K$ の最大固有値である．
 \end{solution}

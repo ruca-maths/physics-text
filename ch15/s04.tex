@@ -1,19 +1,42 @@
 \section{Gelfand 双対}\label{sec:15-4}
 
-\begin{theorem}[Gelfand 双対]\label{thm:15-gelfand-duality}非空なコンパクト Hausdorff 空間と連続写像の圏を $\cat{CHaus}$，可換な単位的 C* 環と単位元を保つ $*$-準同型の圏を $\cat{CommC^*_1}$ とする．関手
+前節の可換 Gelfand--Naimark の定理により，各可換な単位的 C* 環はコンパクト Hausdorff 空間上の連続関数環と同型であることが分かった．本節ではこの対応を圏論の枠組み（\chref{ch:06}）で定式化し，空間と連続写像の情報が可換 C* 環と $*$-準同型の情報と完全に等価であること（Gelfand 双対性）を確立する．
+
+\begin{theorem}[Gelfand 双対]\label{thm:15-gelfand-duality}\index{Gelfandそうつい@Gelfand 双対}%
+非空なコンパクト Hausdorff 空間と連続写像の圏を $\cat{CHaus}$，可換な単位的 C* 環と単位元を保つ $*$-準同型の圏を $\cat{CommC^*_1}$ とする．関手
 $C\colon\cat{CHaus}^{\op}\to\cat{CommC^*_1}$, $X\mapsto C(X)$, $(f\colon X\to Y)\mapsto(f^*\colon g\mapsto g\circ f)$
 は圏同値であり，\textbf{準逆}\index{じゅんぎゃく@準逆}（\chref{ch:06} \S\ref{sec:06-1} の圏同値を与える逆向きの関手）は $\mathfrak A\mapsto\Delta(\mathfrak A)$，$(\pi\colon\mathfrak A\to\mathfrak B)\mapsto(\pi^*\colon\Delta(\mathfrak B)\to\Delta(\mathfrak A),\ \varphi\mapsto\varphi\circ\pi)$ で与えられる．
 \end{theorem}
 \begin{proof}
-$\pi^*$ は弱 * 連続（$\varphi\mapsto\varphi(\pi(a))$ が連続）で，$\Delta$ は関手である．自然同型を二つ構成する．
-\emph{(i) $\mathfrak A\cong C(\Delta(\mathfrak A))$.} Gelfand 変換（定理~\ref{thm:15-commutative-gn}）．自然性 $\widehat{\pi(a)}=\hat a\circ\pi^*$ は定義から．
-\emph{(ii) $X\cong\Delta(C(X))$, $x\mapsto\mathrm{ev}_x$.} 全射：指標 $\varphi$ がどの $\mathrm{ev}_x$ とも異なるとすると，各 $x$ に $f_x\in\ker\varphi$ で $f_x(x)\ne0$ となるものがある（$f-\varphi(f)\in\ker\varphi$ を用いる）．コンパクト性から有限個の $f_{x_i}$ で $g=\sum_i\overline{f_{x_i}}f_{x_i}>0$ となり，$g\in\ker\varphi$ は可逆，矛盾．単射性は Urysohn の補題（\chref{ch:05} 定理~\ref{thm:05-urysohn}）．連続性は弱 * 位相の定義から．コンパクト空間から Hausdorff 空間への連続全単射は同相（\chref{ch:05} 命題~\ref{prop:05-compact-basic}）．自然性は $\mathrm{ev}_{f(x)}=\mathrm{ev}_x\circ f^*$．
-自然同型の存在から圏同値が従う（\chref{ch:06} 定理~\ref{thm:06-equivalence}）．
+$\norm1=1$ より $1\ne0$ なので $\sigma(1)=\{1\}\ne\emptyset$，したがって定理~\ref{thm:15-gelfand}(3) から $\Delta(\mathfrak A)\ne\emptyset$ であり $\Delta(\mathfrak A)\in\cat{CHaus}$ である．また $\pi^*$ は弱 * 連続（$\varphi\mapsto\varphi(\pi(a))$ が連続）で，$\Delta$ は反変関手である．自然同型を二つ構成する．
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$\mathfrak A\cong C(\Delta(\mathfrak A))$：} Gelfand 変換（定理~\ref{thm:15-commutative-gn}）で与えられ，自然性 $\widehat{\pi(a)}=\hat a\circ\pi^*$ は定義から従う．
+\item \emph{$X\cong\Delta(C(X))$（$x\mapsto\mathrm{ev}_x$）：} 全射性については，指標 $\varphi$ がどの $\mathrm{ev}_x$ とも異なると仮定すると，各 $x$ に対し $f_x\in\ker\varphi$ で $f_x(x)\ne0$ となるものがとれ（$f-\varphi(f)\in\ker\varphi$ を用いる），コンパクト性から有限個の $f_{x_i}$ を選んで $g=\sum_i\overline{f_{x_i}}f_{x_i}>0$ とできるが，これは $g\in\ker\varphi$ が可逆であることに矛盾する．単射性は Urysohn の補題（\chref{ch:05} 定理~\ref{thm:05-urysohn}），連続性は弱 * 位相の定義から従い，コンパクト空間から Hausdorff 空間への連続全単射は同相である（\chref{ch:05} 命題~\ref{prop:05-compact-basic}）．自然性は $\mathrm{ev}_{f(x)}=\mathrm{ev}_x\circ f^*$ から従う．
+\end{enumerate}
+自然同型の存在から圏同値が従う（\chref{ch:06} 定理~\ref{thm:06-equivalence}；二つの自然同型の可換性を図~\ref{fig:15-gelfand-duality} に示す）．
 \end{proof}
 
-\begin{remark}
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large,row sep=large]
+\mathfrak A \arrow[r,"\pi"] \arrow[d,"\sim"',"\Gamma_{\mathfrak A}"] & \mathfrak B \arrow[d,"\Gamma_{\mathfrak B}","\sim"'] \\
+C(\Delta(\mathfrak A)) \arrow[r,"(\pi^*)^*"'] & C(\Delta(\mathfrak B))
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,"f"] \arrow[d,"\sim"',"\mathrm{ev}"] & Y \arrow[d,"\mathrm{ev}","\sim"'] \\
+\Delta(C(X)) \arrow[r,"(f^*)^*"'] & \Delta(C(Y))
+\end{tikzcd}
+\caption{Gelfand 双対性（定理~\ref{thm:15-gelfand-duality}）を与える二つの自然同型．ここで $\Gamma_{\mathfrak A}(a)\defeq\hat a$ は Gelfand 変換，$\mathrm{ev}(x)\defeq\mathrm{ev}_x$ は点評価である．}\label{fig:15-gelfand-duality}
+\end{figure}
+
+\begin{remark}\label{rem:15-nonunital-gelfand}
 非単位的な可換 C* 環は局所コンパクト Hausdorff 空間の $C_0(X)$ と同じものであり，空間側の射を\textbf{固有連続写像}\index{こゆうしゃぞう@固有写像}（すべてのコンパクト集合の逆像がコンパクトになる連続写像），C* 環側の射を非退化な $*$-準同型（$\pi(\mathfrak A)\mathfrak B$ の張る閉部分空間が $\mathfrak B$ に一致するもの）に選ぶと同様の双対性が成り立つ（\cite{N11}）．Gelfand 双対は「空間とその上の関数環は同じ情報をもつ」ことを述べ，非可換な C* 環を「非可換空間」とみなす非可換幾何学（後の \chref{ch:75}，\cite{G07}）の出発点になる．
 \end{remark}
+
+\begin{physics}
+Gelfand 双対では，空間 $X$ 上の点の変換 $f\colon X\to Y$（状態の運動）が，関数環の上の反変な引き戻し $f^*\colon C(Y)\to C(X)$（観測量の時間発展）と 1 対 1 に対応する．これは古典系における相空間上の流れ（Schr\"odinger 描像に相当）と観測量関数の引き戻し（Heisenberg 描像に相当）の双対性の圏論的表現である．
+\end{physics}
 
 
 \subsection*{\S\ref{sec:15-4} の演習}
@@ -22,5 +45,5 @@ $\pi^*$ は弱 * 連続（$\varphi\mapsto\varphi(\pi(a))$ が連続）で，$\De
 コンパクト Hausdorff 空間 $X,Y$ について，$C(X)\cong C(Y)$（$*$-同型）$\Leftrightarrow$ $X\cong Y$（同相）を示せ．
 \end{exercise}
 \begin{solution}
-同相写像の引き戻しは $*$-同型．逆は指標空間の同相（演習~\ref{ex:15-s2-CX}，または定理~\ref{thm:15-gelfand-duality} の証明 (ii)）．
+同相写像の引き戻しは $*$-同型を与える．逆は指標空間の同相性から従う（演習~\ref{ex:15-s2-CX}，または定理~\ref{thm:15-gelfand-duality} の証明 (ii)）．
 \end{solution}

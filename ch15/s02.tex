@@ -1,11 +1,13 @@
 \section{可換 Banach 環の Gelfand 理論}\label{sec:15-2}
 
-\begin{definition}
+前節で導入した一般の Banach 環に対し，積が可換な場合には，環の元をあるコンパクト Hausdorff 空間上の連続関数として表現できる．本節では指標と極大イデアルの対応を通じて Gelfand スペクトルと Gelfand 変換を構成し，スペクトルが関数値域として記述されることを示す．
+
+\begin{definition}[指標・Gelfand スペクトル・Gelfand 変換]\label{def:15-gelfand-spectrum}
 \index{しひょう@指標}\index{Gelfandすぺくとる@Gelfand スペクトル}\index{Gelfandへんかん@Gelfand 変換}%
 可換 Banach 環 $\mathfrak A$ の\textbf{指標}とは，零でない代数準同型 $\varphi\colon\mathfrak A\to\C$ をいう．指標の全体 $\Delta(\mathfrak A)$ を \textbf{Gelfand スペクトル}といい，$\mathfrak A^*$ の弱 * 位相（\chref{ch:09} \S\ref{sec:09-3}）の相対位相を入れる．$\hat a(\varphi)=\varphi(a)$ で定まる $\hat a\colon\Delta(\mathfrak A)\to\C$ を $a$ の \textbf{Gelfand 変換}という（次の定理~\ref{thm:15-gelfand}(1) によりすべての指標は有界であり，$\Delta(\mathfrak A)\subset\mathfrak A^*$ となる）．
 \end{definition}
 
-\begin{definition}[真のイデアル・極大イデアル・余次元・ノルム減少]
+\begin{definition}[真のイデアル・極大イデアル・余次元・ノルム減少]\label{def:15-ideal-norm-decreasing}
 \index{しんのいである@真のイデアル}\index{きょくだいいである@極大イデアル}\index{よじげん@余次元}\index{のるむげんしょう@ノルム減少}%
 \begin{itemize}
 \item 可換環 $\mathfrak A$ のイデアル（\chref{ch:07} 定義~\ref{def:07-ring}）$I\subsetneq\mathfrak A$ を\textbf{真のイデアル}といい，真のイデアルのうち包含に関して極大なものを\textbf{極大イデアル}という．
@@ -23,12 +25,19 @@
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item $\varphi(a)\varphi(1)=\varphi(a)$ から $\varphi(1)=1$．$a-\varphi(a)\in\ker\varphi$ は可逆でないので $\varphi(a)\in\sigma(a)$，$|\varphi(a)|\le\norm a$．$\ker\varphi$ は余次元 1 なので極大イデアルであり，$\ker\varphi_1=\ker\varphi_2$ ならば $a-\varphi_1(a)1\in\ker\varphi_2$ より $\varphi_2(a)=\varphi_1(a)$ となって写像 $\varphi\mapsto\ker\varphi$ は単射である．逆に，極大イデアル $M$ は閉（$\overline M$ も真のイデアル：$M$ は開集合 $G(\mathfrak A)$ と交わらない）で，任意の $m\in M$ に対し $1+m\notin G(\mathfrak A)$ ゆえ補題~\ref{lem:15-invertible}(1) から $\norm{1+m}\ge1$ となり $\norm{[1]}=1$，したがって $\mathfrak A/M$ は商ノルムで Banach 環になる．極大性から非零元はすべて可逆なので Gelfand--Mazur により $\mathfrak A/M\cong\C$ であり，商写像との合成が核 $M$ の指標を与える．
-\item $\Delta(\mathfrak A)$ は $\mathfrak A^*$ の単位球の，$\varphi(ab)=\varphi(a)\varphi(b)$, $\varphi(1)=1$ で定まる弱 * 閉部分集合なので，Banach--Alaoglu の定理（\chref{ch:09} 定理~\ref{thm:09-banach-alaoglu}）によりコンパクト．Hausdorff 性は弱 * 位相から．
-\item $\lambda\in\sigma(a)$ ならば $(\lambda-a)\mathfrak A$ は真のイデアルで，Zorn の補題により極大イデアル $\ker\varphi$ に含まれ，$\varphi(a)=\lambda$．逆は (1) の証明．後半は前半と定理~\ref{thm:15-spectral-radius}．
+\item $\varphi\ne0$ より $\varphi(a_0)\ne0$ となる $a_0\in\mathfrak A$ をとれば $\varphi(a_0)\varphi(1)=\varphi(a_0)$ から $\varphi(1)=1$．任意の $a\in\mathfrak A$ に対し $a-\varphi(a)1\in\ker\varphi$ は可逆でないので $\varphi(a)\in\sigma(a)$，ゆえに補題~\ref{lem:15-invertible}(3) から $|\varphi(a)|\le\norm a$．これと $\varphi(1)=1$，$\norm1=1$ を合わせて $\norm\varphi=1$ を得る．$\ker\varphi$ は余次元 1 なので極大イデアルであり，$\ker\varphi_1=\ker\varphi_2$ ならば $a-\varphi_1(a)1\in\ker\varphi_2$ より $\varphi_2(a)=\varphi_1(a)$ となって写像 $\varphi\mapsto\ker\varphi$ は単射である．逆に，極大イデアル $M$ は開集合 $G(\mathfrak A)$ と交わらないため閉包 $\overline M$ も $G(\mathfrak A)$ と交わらない真のイデアルとなり，極大性から $M=\overline M$（閉）である．さらに任意の $m\in M$ に対し $1+m\notin G(\mathfrak A)$ ゆえ補題~\ref{lem:15-invertible}(1) から $\norm{1+m}\ge1$ となり，商ノルムについて $\norm{[1]}\le\norm1=1$ と合わせて $\norm{[1]}=1$ を得る．商ノルムの劣乗法性 $\norm{[a][b]}\le\norm{[a]}\norm{[b]}$ と閉部分空間による商の完備性から $\mathfrak A/M$ は Banach 環になる．極大性から非零元はすべて可逆なので Gelfand--Mazur の定理（系~\ref{cor:15-gelfand-mazur}）により $\mathfrak A/M\cong\C$ であり，商写像との合成が核 $M$ の指標を与える．
+\item $\Delta(\mathfrak A)$ は $\mathfrak A^*$ の閉単位球において $\varphi(ab)=\varphi(a)\varphi(b)$, $\varphi(1)=1$（$a,b\in\mathfrak A$）で定まる弱 * 閉部分集合なので，Banach--Alaoglu の定理（\chref{ch:09} 定理~\ref{thm:09-banach-alaoglu}）によりコンパクトである．Hausdorff 性は弱 * 位相の性質から従う．
+\item $\lambda\in\sigma(a)$ ならば $(\lambda-a)\mathfrak A$ は単位元 $1$ を含まない真のイデアル（もし $1=(\lambda-a)b$ なら可換性より $b(\lambda-a)=1$ となり可逆性に矛盾）なので，Zorn の補題により極大イデアル $M=\ker\varphi$ に含まれ，$\varphi(a)=\lambda$ となる．逆包含は (1) の証明から従う．また各 $a\in\mathfrak A$ に対し $\hat a(\varphi)=\varphi(a)$ は弱 * 位相の定義により連続であり，後半は前半と定理~\ref{thm:15-spectral-radius} から $\norm{\hat a}_\infty=r(a)\le\norm a$ を得る．
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[Gelfand 変換の限界]\label{rem:15-gelfand-not-iso}
+一般の可換 Banach 環では，Gelfand 変換 $a\mapsto\hat a$ は単射・全射・等長のいずれとも限らない．例えば，円板環 $A(\mathbb D)$（注意~\ref{rem:15-disk-algebra}）では Gelfand 変換の像は $\overline{\mathbb D}$ 上の正則関数に限られ $C(\overline{\mathbb D})$ への全射にならず，また非零のべき零元（$a^2=0$ かつ $a\ne0$）をもつ可換 Banach 環では $r(a)=0$ より $\hat a=0$ となって単射性も破れる．これらを一挙に解決するのが次節の C* 環である．
+\end{remark}
+
+\begin{counterexample}[Gelfand 変換が単射でない可換 Banach 環]\label{cex:15-gelfand-noninj}
+2 次元可換代数 $\mathfrak A\defeq\C[t]/(t^2)$ にノルム $\norm{\alpha+\beta\bar t}\defeq|\alpha|+|\beta|$（$\bar t\defeq t+(t^2)$）を入れると，積の劣乗法性 $\norm{(\alpha+\beta\bar t)(\gamma+\delta\bar t)}=|\alpha\gamma|+|\alpha\delta+\beta\gamma|\le(|\alpha|+|\beta|)(|\gamma|+|\delta|)$ と $\norm1=1$ を満たし可換 Banach 環となる．任意の指標 $\varphi\in\Delta(\mathfrak A)$ について $\varphi(\bar t)^2=\varphi(\bar t^2)=0$ より $\varphi(\bar t)=0$ なので，$\Delta(\mathfrak A)$ は $\varphi(\alpha+\beta\bar t)=\alpha$ のみからなる一点集合であり，$\widehat{\bar t}=0$（$\bar t\ne0$）となって Gelfand 変換は単射でない．
+\end{counterexample}
 
 \subsection*{\S\ref{sec:15-2} の演習}
 
@@ -36,5 +45,5 @@
 コンパクト Hausdorff 空間 $X$ について，$C(X)$ の指標はすべて点評価 $f\mapsto f(x)$ であることを示せ．
 \end{exercise}
 \begin{solution}
-指標 $\varphi$ の核 $M$ が全ての $x$ について $f_x(x)\ne0$ となる $f_x\in M$ をもつとすると，コンパクト性で有限個をとり $g=\sum|f_{x_i}|^2=\sum\overline{f_{x_i}}f_{x_i}\in M$ は正で可逆，矛盾．よって $M\subset\{f\st f(x_0)=0\}$ となる $x_0$ があり，余次元 $1$ どうしなので一致．
+指標 $\varphi$ の核 $M$ がすべての $x$ について $f_x(x)\ne0$ となる $f_x\in M$ をもつとすると，コンパクト性から有限個をとって $g=\sum|f_{x_i}|^2=\sum\overline{f_{x_i}}f_{x_i}\in M$ は正で可逆となり矛盾する．よって $M\subset\{f\st f(x_0)=0\}$ となる $x_0$ があり，余次元 $1$ の部分空間どうしなので一致する．
 \end{solution}

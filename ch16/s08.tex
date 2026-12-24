@@ -1,6 +1,8 @@
 \section{部分因子と Jones 指数（入門）}\label{sec:16-8}
 
-\begin{definition}[部分因子・von Neumann 環のテンソル積・Jones 指数]
+II$_1$ 型因子は一意な忠実正規トレースをもち，射影の大きさが連続的な値をとる豊かな幾何学をもつ．本節では，II$_1$ 型因子の包含関係（部分因子）$N\subset M$ に対して Murray--von Neumann 次元から Jones 指数を定義し，条件付き期待値と基本構成を確立したうえで，Jones の指数定理と位相的場の理論・超選択セクターへの接続を概観する．
+
+\begin{definition}[部分因子・von Neumann 環のテンソル積・Jones 指数]\label{def:16-subfactor-jones}
 \index{ぶぶんいんし@部分因子}\index{vonNeumannかんのてんそるせき@von Neumann 環のテンソル積}\index{Murray-vonNeumannじげん@Murray--von Neumann 次元}\index{けつごうじげん@結合次元}\index{Jonesしすう@Jones 指数}%
 Hilbert 空間上の von Neumann 環 $M_1\subset\Bop(\Hil_1)$ と $M_2\subset\Bop(\Hil_2)$ に対し，$\Hil_1\otimes\Hil_2$ 上で代数的テンソル積 $M_1\odot M_2$（\chref{ch:15} \S\ref{sec:15-8}）から生成される von Neumann 環 $(M_1\odot M_2)''\subset\Bop(\Hil_1\otimes\Hil_2)$ を \textbf{von Neumann 環のテンソル積} $M_1\otimes M_2$ という（$M_2=M_k(\C)$ のとき $M_0\otimes M_k(\C)$ は $M_0$ 成分の $k\times k$ 行列環 $M_k(M_0)$ に一致する）．
 II$_1$ 型因子 $M$ は $\tau(1)=1$ となる忠実な正規トレース $\tau$ をただ一つもち（\RLabel{引用}\cite{M14}），射影の「次元」$\tau(p)\in[0,1]$ は連続な値をとる（\S\ref{sec:16-3} で定義した I$_n$ 型因子 $M_n(\C)$ の $\{0,\frac1n,\dots,1\}$ と対照的）．$M$ の完備化（内積 $\ip xy_\tau=\tau(x^*y)$ による $\tau$ の GNS 空間）を $L^2(M,\tau)$ と書き，$M$ の元 $x$ に対応するベクトルを $\hat x$，$\Omega=\hat 1$ と記す．
@@ -23,11 +25,33 @@ $N\subset M$ を可分な II$_1$ 型因子の部分因子，$\tau$ を $M$ の�
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[Jones の指数定理]\label{thm:16-jones}
-II$_1$ 型因子の部分因子の指数は $\{4\cos^2(\pi/n)\mid n\ge3\}\cup[4,\infty]$ に属し，これらの値はすべて実現される．（\RLabel{引用}\cite{M14}．本書の証明には用いない．）
+\begin{remark}[Jones の指数定理]\label{thm:16-jones}\index{Jonesのしすうていり@Jones の指数定理}%
+II$_1$ 型因子の部分因子の指数は $\{4\cos^2(\pi/n)\st n\ge3\}\cup[4,\infty]$ に属し，これらの値はすべて実現される（図~\ref{fig:16-jones-spectrum}；\RLabel{引用}\cite{M14}．本書の証明には用いない）．
 \end{remark}
 
-\begin{remark}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.0cm, y=1.0cm, font=\small]
+  \draw[->, >=stealth, gray!75] (0.6,0) -- (5.5,0) node[right] {$[M:N]$};
+  \draw[line width=2.2pt, blue!75!black] (4.0,0) -- (5.35,0);
+  \foreach \x in {1.0, 2.0, 2.618, 3.0, 3.247, 3.414, 3.532, 3.618, 3.732, 3.820, 4.0} {
+    \fill[blue!75!black] (\x,0) circle (1.8pt);
+  }
+  \node[below=4pt] at (1.0,0) {$1$};
+  \node[below=4pt] at (2.0,0) {$2$};
+  \node[below=4pt] at (2.618,0) {\scriptsize $\frac{3+\sqrt5}{2}$};
+  \node[below=4pt] at (3.0,0) {$3$};
+  \node[below=4pt] at (4.0,0) {$4$};
+  \node[above=4pt, font=\scriptsize] at (1.0,0) {$n=3$};
+  \node[above=4pt, font=\scriptsize] at (2.0,0) {$n=4$};
+  \node[above=4pt, font=\scriptsize] at (3.0,0) {$n=6$};
+  \node[above=4pt, blue!75!black] at (4.68,0) {連続部 $[4,\infty)$};
+  \node[below=18pt, gray!80!black, font=\scriptsize] at (2.4,0) {離散列 $4\cos^2(\pi/n)\ (n\ge3)$};
+\end{tikzpicture}
+\caption{Jones の指数定理（注意~\ref{thm:16-jones}）による部分因子指数 $[M:N]$ の可能値集合 $\{4\cos^2(\pi/n)\st n\ge3\}\cup[4,\infty]$．}\label{fig:16-jones-spectrum}
+\end{figure}
+
+\begin{remark}[位相的場の理論・超選択セクターとの接続]\label{rem:16-jones-physics}
 指数の値 $4\cos^2(\pi/n)$ は，組紐群の表現と Jones 多項式（結び目の不変量）を生み，位相的場の理論（\chref{ch:88}）と結びつく．場の量子論では，超選択セクターの統計次元 $d$ が $d^2=$（局所環の部分因子の指数）で与えられ（\chref{ch:80}, \chref{ch:87}），\cite{F37} はこの関係を日本語で概観している．
 \end{remark}
 

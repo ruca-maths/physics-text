@@ -1,16 +1,24 @@
 \section{最大解と延長}\label{sec:11-2}
 
-\begin{theorem}[最大解]\label{thm:11-maximal}$f$ が $U$ 上で局所 Lipschitz ならば，各 $(t_0,x_0)\in U$ に対し，解 $x\colon(T_-,T_+)\to X$ で，他のすべての解はその制限であるもの（\textbf{最大解}）がただ一つ存在する．$X=\R^n$ で $T_+<\infty$ ならば，任意のコンパクト集合 $K\subset U$ について，$T_+$ に十分近い $t$ で $(t,x(t))\notin K$ となる．
+\begin{theorem}[最大解]\label{thm:11-maximal}
+\index{さいだいかい@最大解}%
+$f$ が $U$ 上で局所 Lipschitz ならば，各 $(t_0,x_0)\in U$ に対し，解 $x\colon(T_-,T_+)\to X$ で，他のすべての解はその制限であるもの（\textbf{最大解}）がただ一つ存在する．$X=\R^n$ で $T_+<\infty$ ならば，任意のコンパクト集合 $K\subset U$ について，$T_+$ に十分近い $t$ で $(t,x(t))\notin K$ となる．
 \end{theorem}
 \begin{proof}
 すべての解の定義区間の和の上で，解は一意性（系~\ref{cor:11-unique}）により矛盾なく貼り合わされる．こうして得た解の定義区間は開区間である：右端 $T_+$ を含めば $(T_+,x(T_+))\in U$ を初期値として定理~\ref{thm:11-picard} を適用し，さらに右へ延長できて矛盾する（左端も同様）．
-後半：$(t_k,x(t_k))\in K$, $t_k\uparrow T_+$ となる列があるとする．各 $p\in K$ に，$f$ が有界で Lipschitz（定数 $L_p$）となる近傍 $V_p$ と，$p$ を中心とする幅・半径 $2r_p$ の矩形が $V_p$ に含まれる $r_p>0$ をとる．$K$ はコンパクトなので，有限個の $p_1,\dots,p_m$ について幅・半径 $r_{p_i}$ の矩形で覆われる．$\delta=\min_ir_{p_i}$ とおくと，$(t,x)\in K$ を中心とする幅・半径 $\delta$ の矩形は，$(t,x)$ を含む矩形の中心 $p_i$ を中心とする幅・半径 $2r_{p_i}$ の矩形，したがって $V_{p_i}$ に含まれる．よってこれらの矩形上で $\norm f\le M$（$M=\max_i\sup_{V_{p_i}}\norm f$），Lipschitz 定数 $L=\max_iL_{p_i}$ が成り立つ．定理~\ref{thm:11-picard} を $(t_k,x(t_k))$ を中心とする幅 $a=\delta$, 半径 $b=\delta$ の矩形に適用すると，解は $t_k+\min(\delta,\delta/M)$（$M=0$ なら $t_k+\delta$）まで延長でき，$t_k$ が $T_+$ に十分近ければ $T_+$ を超えて矛盾．$T_->-\infty$ の場合も同様．
+
+後半を背理法で示す．$(t_k,x(t_k))\in K$, $t_k\uparrow T_+$ となる列があるとする．各 $p\in K$ に，$f$ が有界で Lipschitz（定数 $L_p$）となる近傍 $V_p$ と，$p$ を中心とする幅・半径 $2r_p$ の矩形が $V_p$ に含まれる $r_p>0$ をとる．$K$ はコンパクトなので，有限個の $p_1,\dots,p_m$ について幅・半径 $r_{p_i}$ の矩形で覆われる．$\delta\defeq\min_i r_{p_i}$ とおくと，任意の $(t,x)\in K$ を中心とする幅・半径 $\delta$ の矩形は，$(t,x)$ を含む矩形の中心 $p_i$ を中心とする幅・半径 $2r_{p_i}$ の矩形，したがって $V_{p_i}$ に含まれる．よってこれらの矩形上で $\norm f\le M$（$M\defeq\max_i\sup_{V_{p_i}}\norm f$），Lipschitz 定数 $L\defeq\max_i L_{p_i}$ が成り立つ．定理~\ref{thm:11-picard} を $(t_k,x(t_k))$ を中心とする幅 $a=\delta$, 半径 $b=\delta$ の矩形に適用すると，解は $t_k+\min(\delta,\delta/M)$（$M=0$ なら $t_k+\delta$）まで延長でき，$t_k$ が $T_+$ に十分近ければ $T_+$ を超えて矛盾する．$T_->-\infty$ の場合も同様である．
 \end{proof}
 
-\begin{corollary}[大域解の判定]\label{cor:11-global}$U=\R\times\R^n$, $f$ 局所 Lipschitz で $\norm{f(t,x)}\le\alpha(t)+\beta(t)\norm x$（$\alpha,\beta\ge0$ 連続；この条件を $x$ に関する\textbf{線形増大}\index{せんけいぞうだい@線形増大}という）ならば，最大解は $\R$ 全体で定義される．
+\begin{corollary}[大域解の判定]\label{cor:11-global}
+$U=\R\times\R^n$, $f$ 局所 Lipschitz で $\norm{f(t,x)}\le\alpha(t)+\beta(t)\norm x$（$\alpha,\beta\ge0$ 連続；この条件を $x$ に関する\textbf{線形増大}\index{せんけいぞうだい@線形増大}という）ならば，最大解は $\R$ 全体で定義される．
 \end{corollary}
 \begin{proof}
-$T_+<\infty$ と仮定する．$A=\max_{[t_0,T_+]}\alpha$, $B=\max_{[t_0,T_+]}\beta$ とおくと，$t\in[t_0,T_+)$ について $\norm{x(t)}\le\norm{x_0}+\int_{t_0}^t(\alpha+\beta\norm x)\le\norm{x_0}+A(T_+-t_0)+\int_{t_0}^tB\norm{x(s)}\,\dd s$ なので，Gronwall の補題（を $[t_0,t]$ に適用したもの）により $\norm{x(t)}\le(\norm{x_0}+A(T_+-t_0))e^{B(T_+-t_0)}$．したがって $(t,x(t))$ はコンパクト集合 $[t_0,T_+]\times\bar B(0,\rho)$（$\rho$ は右辺）に留まり，定理~\ref{thm:11-maximal} に反する．$T_-=-\infty$ も時間反転 $t\mapsto t_0-(t-t_0)$ で同様．
+$T_+<\infty$ と仮定する．$A\defeq\max_{[t_0,T_+]}\alpha$, $B\defeq\max_{[t_0,T_+]}\beta$ とおくと，$t\in[t_0,T_+)$ について
+\[
+\norm{x(t)}\le\norm{x_0}+\int_{t_0}^t\bigl(\alpha(s)+\beta(s)\norm{x(s)}\bigr)\,\dd s\le\norm{x_0}+A(T_+-t_0)+\int_{t_0}^t B\norm{x(s)}\,\dd s
+\]
+なので，Gronwall の補題（補題~\ref{lem:11-gronwall}）により $\norm{x(t)}\le\bigl(\norm{x_0}+A(T_+-t_0)\bigr)e^{B(T_+-t_0)}\eqdef\rho$．したがって $(t,x(t))$ はコンパクト集合 $[t_0,T_+]\times\bar B(0,\rho)$ に留まり，定理~\ref{thm:11-maximal} に反する．$T_-=-\infty$ も時間反転 $t\mapsto t_0-(t-t_0)$ で同様である．
 \end{proof}
 
 \begin{example}[有限時間爆発]\label{ex:11-blowup}
@@ -23,5 +31,5 @@ $x'=x^2$, $x(0)=x_0>0$ の最大解は $x(t)=x_0/(1-x_0t)$, $T_+=1/x_0$．右辺
 $x'=1+x^2$, $x(0)=0$ の最大解とその存在区間を求めよ．
 \end{exercise}
 \begin{solution}
-$x=\tan t$, $(T_-,T_+)=(-\pi/2,\pi/2)$．$t\to\pi/2$ で $x\to\infty$（定理~\ref{thm:11-maximal}）．
+変数分離により $\frac{\dd}{\dd t}\arctan x(t)=\frac{x'(t)}{1+x(t)^2}=1$ であり，$x(0)=0$ より $\arctan x(t)=t$，すなわち $x(t)=\tan t$（$t\in(-\pi/2,\pi/2)$）を得る．$t\to\pm\pi/2$ で $|x(t)|\to\infty$ となるため，最大存在区間は $(T_-,T_+)=(-\pi/2,\pi/2)$ である（定理~\ref{thm:11-maximal}）．
 \end{solution}
