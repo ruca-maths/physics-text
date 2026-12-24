@@ -255,4 +255,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s03.tex`, `ch02/s04.tex`)**: `STATIC_CHECK_OK`（`s03.tex`: `begin/end=62/62, env_errors=[], brace_diff=0, $=816 (even), labels=15, refs=26`；`s04.tex`: `begin/end=68/68, env_errors=[], brace_diff=0, $=1242 (even), labels=23, refs=37`；全 5,279 ラベルに対する未定義 `\ref` 0 件；新設反例 `cex:02-det-nonadditive`, `cex:02-infdim-no-eigen`, `cex:02-noncomm-not-simdiag`・新設例 `ex:02-gershgorin-3x3`・新設図 `fig:02-det-parallelogram`, `fig:02-gershgorin` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s05.tex`〜`ch02/s06.tex`（\S 2.5 一般固有空間と Jordan 標準形・\S 2.6 内積空間）の Agent 2 から開始
