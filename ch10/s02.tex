@@ -1,9 +1,19 @@
 \section{Kolmogorov の拡張定理}\label{sec:10-2}
 
-\begin{lemma}[有限 Borel 測度の正則性]\label{lem:10-regular}$\R^k$ 上の有限 Borel 測度 $\nu$ は，任意の Borel 集合 $B$ について $\nu(B)=\sup\{\nu(K)\st K\subset B\text{ コンパクト}\}=\inf\{\nu(U)\st U\supset B\text{ 開}\}$ を満たす．特に $\nu$ は Radon 測度である（\chref{ch:08} \S\ref{sec:08-7}）．
+\begin{lemma}[有限 Borel 測度の正則性]\label{lem:10-regular}
+$\R^k$ 上の有限 Borel 測度 $\nu$ は，任意の Borel 集合 $B$ について $\nu(B)=\sup\{\nu(K)\st K\subset B\text{ コンパクト}\}=\inf\{\nu(U)\st U\supset B\text{ 開}\}$ を満たす．特に $\nu$ は Radon 測度である（\chref{ch:08} \S\ref{sec:08-7}）．
 \end{lemma}
 \begin{proof}
-任意の $\varepsilon>0$ に対し閉集合 $F$ と開集合 $U$ で $F\subset B\subset U$, $\nu(U\setminus F)<\varepsilon$ となるものがある Borel 集合 $B$ の全体を $\mathcal G$ とする．閉集合 $F$ は $\mathcal G$ に属する（$U_m=\{x\st\operatorname{dist}(x,F)<1/m\}$ は開で $U_m\downarrow F$，$\nu$ は有限なので \chref{ch:08} 命題~\ref{prop:08-continuity}(2) により $\nu(U_m\setminus F)\to0$）．$\mathcal G$ は補集合で閉じ（$F$ と $U$ の役割を入れ替える），可算和で閉じる（$B_n$ に対し $\nu(U_n\setminus F_n)<\varepsilon2^{-n}$ ととり，$U=\bigcup U_n$，$F=\bigcup_{n\le N}F_n$ で $N$ を $\nu(\bigcup_nF_n\setminus F)<\varepsilon$ ととる）．よって $\mathcal G$ は $\sigma$-代数で $\mathcal B(\R^k)$ 全体に等しい．最後に閉集合 $F$ は $F\cap\bar B(0,R)$（コンパクト）で内から近似される（$R\to\infty$，\chref{ch:08} 命題~\ref{prop:08-continuity}(1)）．
+任意の $\varepsilon>0$ に対し閉集合 $F$ と開集合 $U$ で $F\subset B\subset U$, $\nu(U\setminus F)<\varepsilon$ となるものがある Borel 集合 $B$ の全体を $\mathcal G$ とする．
+\begin{itemize}
+\item 閉集合 $F$ は $\mathcal G$ に属する：$U_m\defeq\{x\st\operatorname{dist}(x,F)<1/m\}$ は開で $U_m\downarrow F$ であり，$\nu$ は有限なので \chref{ch:08} 命題~\ref{prop:08-continuity}(2) により $\nu(U_m\setminus F)\to0$．
+\item $\mathcal G$ は補集合で閉じる：$F\subset B\subset U$ の補集合をとれば $U^c\subset B^c\subset F^c$ かつ $F^c\setminus U^c=U\setminus F$ であり，$U^c$ は閉，$F^c$ は開である．
+\item $\mathcal G$ は可算和で閉じる：$B_n\in\mathcal G$ に対し閉集合 $F_n$ と開集合 $U_n$ を $F_n\subset B_n\subset U_n$, $\nu(U_n\setminus F_n)<\varepsilon2^{-n-1}$ ととり，$U\defeq\bigcup_{n=1}^\infty U_n$（開）とおく．$\bigcup_{n=1}^N F_n\uparrow\bigcup_{n=1}^\infty F_n$ と $\nu$ の有限性から，$\nu\bigl(\bigcup_{n=1}^\infty F_n\setminus\bigcup_{n=1}^N F_n\bigr)<\varepsilon/2$ となる $N$ を選んで $F\defeq\bigcup_{n=1}^N F_n$（閉）とおけば，$F\subset\bigcup_{n=1}^\infty B_n\subset U$ かつ
+\[
+\nu(U\setminus F)\le\sum_{n=1}^\infty\nu(U_n\setminus F_n)+\nu\Bigl(\bigcup_{n=1}^\infty F_n\setminus F\Bigr)<\frac\varepsilon2+\frac\varepsilon2=\varepsilon.
+\]
+\end{itemize}
+よって $\mathcal G$ は $\sigma$-代数で閉集合をすべて含むから $\mathcal G=\mathcal B(\R^k)$ である．最後に閉集合 $F$ はコンパクト集合 $F\cap\bar B(0,R)$ で内から近似される（$R\to\infty$，\chref{ch:08} 命題~\ref{prop:08-continuity}(1)）．
 \end{proof}
 
 \begin{definition}[確率過程と筒集合]\label{def:10-process}
@@ -11,21 +21,32 @@
 共通の確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上で添字集合 $T$ で添字付けられた確率変数の族 $(X_t)_{t\in T}$ を\textbf{確率過程}といい，各有限部分集合 $F=\{t_1,\dots,t_n\}\subset T$ に対する $(X_{t_1},\dots,X_{t_n})$ の同時分布をその\textbf{有限次元分布}という．$\R^T$ を $T$ から $\R$ への写像全体の集合とし，有限部分集合 $F\subset G\subset T$ に対する自然な射影を $\pi_F\colon\R^T\to\R^F$, $\pi_{GF}\colon\R^G\to\R^F$ と書く．$\pi_F^{-1}(B)$（$F\subset T$ 有限，$B\in\mathcal B(\R^F)$）の形の集合を\textbf{筒集合}といい，すべての筒集合が生成する $\R^T$ 上の $\sigma$-代数を\textbf{積 $\sigma$-代数} $\mathcal B(\R)^{\otimes T}$ という．
 \end{definition}
 
-\begin{theorem}[Kolmogorov の拡張定理]\label{thm:10-kolmogorov}$T$ を任意の添字集合とし，$T$ の各有限部分集合 $F$ に $\R^F$ 上の Borel 確率測度 $\mu_F$ が与えられ，$F\subset G$ について射影 $\pi_{GF}\colon\R^G\to\R^F$ による像測度が $(\pi_{GF})_*\mu_G=\mu_F$ を満たす（\textbf{整合的}）とする．このとき $\R^T$ 上の積 $\sigma$-代数 $\mathcal B(\R)^{\otimes T}$ 上の確率測度 $\mu$ で，すべての $F$ について $(\pi_F)_*\mu=\mu_F$ となるものがただ一つ存在する．
+\begin{theorem}[Kolmogorov の拡張定理]\label{thm:10-kolmogorov}
+\index{Kolmogorovのかくちょうていり@Kolmogorov の拡張定理}%
+$T$ を任意の添字集合とし，$T$ の各有限部分集合 $F$ に $\R^F$ 上の Borel 確率測度 $\mu_F$ が与えられ，$F\subset G$ について射影 $\pi_{GF}\colon\R^G\to\R^F$ による像測度が $(\pi_{GF})_*\mu_G=\mu_F$ を満たす（\textbf{整合的}）とする．このとき $\R^T$ 上の積 $\sigma$-代数 $\mathcal B(\R)^{\otimes T}$ 上の確率測度 $\mu$ で，すべての $F$ について $(\pi_F)_*\mu=\mu_F$ となるものがただ一つ存在する．
 \end{theorem}
 \begin{proof}
 筒集合 $\pi_F^{-1}(B)$（$F\subset T$ 有限，$B\in\mathcal B(\R^F)$）の全体 $\mathcal A$ は代数をなし，$\mu_0(\pi_F^{-1}(B))\defeq\mu_F(B)$ は整合性により well-defined で有限加法的である．Carathéodory の拡張定理（\chref{ch:08} 定理~\ref{thm:08-extension}）により，$\mu_0$ が前測度であること，すなわち筒集合の減少列 $C_n\downarrow\emptyset$ について $\mu_0(C_n)\to0$ を示せばよい（有限加法的な有限測度ではこれが可算加法性と同値）．
-$\mu_0(C_n)\ge\varepsilon>0$ と仮定する．$C_n=\pi_{F_n}^{-1}(B_n)$, $F_1\subset F_2\subset\cdots$ としてよい．$\R^{F_n}$ 上の Borel 確率測度の内正則性（補題~\ref{lem:10-regular}）により，コンパクト集合 $K_n\subset B_n$ で $\mu_{F_n}(B_n\setminus K_n)<\varepsilon2^{-n-1}$ となるものをとり，$D_n=\bigcap_{k\le n}\pi_{F_k}^{-1}(K_k)$ とおくと $\mu_0(C_n\setminus D_n)<\varepsilon/2$，よって $D_n\ne\emptyset$．$x^{(n)}\in D_n$ をとると，各 $t\in\bigcup F_k$ について座標 $x^{(n)}_t$（$n$ が大きいとき）はコンパクト集合の射影に属するので有界である．$\bigcup F_k$ は可算なので，対角線論法により，すべての $t\in\bigcup F_k$ で $x^{(n_j)}_t$ が収束する部分列をとり，極限 $x$（他の座標は任意）とする．$K_k$ は閉なので $\pi_{F_k}(x)\in K_k$ がすべての $k$ で成り立ち，$x\in\bigcap D_k\subset\bigcap C_k$ となって矛盾．
-一意性は筒集合の全体が $\pi$-系であることと Dynkin の定理（\chref{ch:08} 補題~\ref{lem:08-dynkin}）．
+
+背理法により $\mu_0(C_n)\ge\varepsilon>0$（すべての $n$）と仮定する．必要なら有限部分集合を増大させて $C_n=\pi_{F_n}^{-1}(B_n)$，$F_1\subset F_2\subset\cdots$ としてよい．$\R^{F_n}$ 上の Borel 確率測度の内正則性（補題~\ref{lem:10-regular}）により，コンパクト集合 $K_n\subset B_n$ で $\mu_{F_n}(B_n\setminus K_n)<\varepsilon2^{-n-1}$ となるものをとり，$D_n\defeq\bigcap_{k=1}^n\pi_{F_k}^{-1}(K_k)$ とおくと，$C_n\subset C_k$（$k\le n$）から $C_n\setminus D_n\subset\bigcup_{k=1}^n\pi_{F_k}^{-1}(B_k\setminus K_k)$ であるから，
+\[
+\mu_0(C_n\setminus D_n)\le\sum_{k=1}^n\mu_{F_k}(B_k\setminus K_k)<\sum_{k=1}^n\varepsilon2^{-k-1}<\frac\varepsilon2.
+\]
+したがって $\mu_0(D_n)=\mu_0(C_n)-\mu_0(C_n\setminus D_n)>\varepsilon/2>0$，よって $D_n\ne\emptyset$ である．
+
+各 $n$ に対し $x^{(n)}\in D_n$ をとる．可算集合 $\bigcup_{k=1}^\infty F_k$ を $\{t_1,t_2,\dots\}$ と並べると，各 $t_m$ はある $F_{k_m}$ に属し，$n\ge k_m$ に対し $x^{(n)}_{t_m}$ はコンパクト集合 $K_{k_m}$ の $t_m$-座標への射影に属するため有界である．Bolzano--Weierstrass の定理と対角線論法により，すべての $t\in\bigcup_{k=1}^\infty F_k$ で $x^{(n_j)}_t$ が収束する部分列をとり，極限を座標にもつ $x\in\R^T$（$\bigcup_k F_k$ 外の座標は任意）を定める．任意の $k$ に対し $n_j\ge k$ で $\pi_{F_k}(x^{(n_j)})\in K_k$ であり $K_k$ は閉なので $\pi_{F_k}(x)\in K_k$，すなわち $x\in\bigcap_{k=1}^\infty D_k\subset\bigcap_{k=1}^\infty C_k$ となり $C_n\downarrow\emptyset$ に矛盾する．
+
+一意性は筒集合の全体 $\mathcal A$ が $\pi$-系であることと Dynkin の定理（\chref{ch:08} 補題~\ref{lem:08-dynkin}）による．
 \end{proof}
 
-\begin{corollary}[独立な確率変数列の存在]\label{cor:10-iid}$\R$ 上の任意の確率測度の列 $(\nu_n)_{n\in\N}$ に対し，独立で $X_n$ の分布が $\nu_n$ となる確率変数列 $(X_n)_{n\in\N}$ が存在する（$\R^\N$ 上の無限直積測度 $\bigotimes_{n\in\N}\nu_n$ の座標関数）．
+\begin{corollary}[独立な確率変数列の存在]\label{cor:10-iid}
+$\R$ 上の任意の確率測度の列 $(\nu_n)_{n\in\N}$ に対し，独立で $X_n$ の分布が $\nu_n$ となる確率変数列 $(X_n)_{n\in\N}$ が存在する（$\R^\N$ 上の無限直積測度 $\bigotimes_{n\in\N}\nu_n$ の座標関数）．
 \end{corollary}
 \begin{proof}
 各有限部分集合 $F\subset\N$ に対し，\chref{ch:08} 定理~\ref{thm:08-product} を有限回適用して積確率測度 $\mu_F\defeq\bigotimes_{n\in F}\nu_n$ を定めると，Fubini の定理（\chref{ch:08} 定理~\ref{thm:08-fubini}）により $(\pi_{GF})_*\mu_G=\mu_F$（$F\subset G$）を満たす．定理~\ref{thm:10-kolmogorov} により $\R^\N$ 上の確率測度 $\bigotimes_{n\in\N}\nu_n$ が得られ，座標射影 $X_n(\omega)\defeq\omega_n$ は各 $n$ で分布 $\nu_n$ をもち，任意の有限個の添字 $n_1,\dots,n_m$ について積に分解するので独立である．
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:10-kolmogorov-countable}
 Kolmogorov の拡張定理で得られる測度は，$\R^T$ の\emph{可算個の座標で決まる}集合しか測れない．$T=[0,\infty)$ のとき「道 $t\mapsto x_t$ が連続である」という集合は可測でない．Brown 運動の連続性（\S\ref{sec:10-7}）を論じるには，連続関数の空間上に直接測度を構成する必要がある．
 \end{remark}
 
@@ -35,5 +56,5 @@ Kolmogorov の拡張定理で得られる測度は，$\R^T$ の\emph{可算個�
 公平な硬貨の無限回投げの確率空間を構成し，$[0,1]$ 上の Lebesgue 測度と（二進展開により，零集合を除いて可測かつ可測逆写像をもち測度を保つ全単射が存在するという意味で）同型であることを示せ．
 \end{exercise}
 \begin{solution}
-系~\ref{cor:10-iid} で $\{0,1\}^\N$ 上の積測度をとる．$x=(x_k)_{k\in\N}\mapsto\sum_{k\ge0}x_k2^{-k-1}\in[0,1]$ は可算集合（有限二進展開をもつ点の逆像）を除いて全単射で，二進区間の測度を保つので，Dynkin の定理により測度を保つ．
+各 $n\in\N$ で $\nu_n=\frac12(\delta_0+\delta_1)$ として系~\ref{cor:10-iid} を適用し，積測度 $\mu=\bigotimes_{n\in\N}\nu_n$ を $\{0,1\}^\N$ 上に構成する．写像 $\Phi\colon\{0,1\}^\N\to[0,1]$ を $\Phi((x_k)_{k\in\N})\defeq\sum_{k\ge0}x_k2^{-k-1}$ で定めると，$\Phi$ は可測（部分和の極限）である．有限二進展開をもつ点の全体 $D=\{m2^{-n}\st n\ge0,\ 0\le m\le2^n\}\subset[0,1]$ は可算なので Lebesgue 測度 $0$ であり，その逆像 $\Phi^{-1}(D)$（ある番号以降すべて $0$ またはすべて $1$ の列の全体）も可算なので $\mu(\Phi^{-1}(D))=0$ である．これらを除いた $\{0,1\}^\N\setminus\Phi^{-1}(D)\to[0,1]\setminus D$ 上で $\Phi$ は全単射であり，各 $k$ 桁目の値が二進区間の左右で決まるため逆写像も可測である．さらに任意の二進区間 $I=[m2^{-n},(m+1)2^{-n})$ に対し $\Phi^{-1}(I)$ は先頭 $n$ 桁を固定する筒集合（差は高々可算）ゆえ $\mu(\Phi^{-1}(I))=2^{-n}=\lambda(I)$ となる．二進区間の全体は $\mathcal B([0,1])$ を生成する $\pi$-系なので，Dynkin の定理（\chref{ch:08} 補題~\ref{lem:08-dynkin}）により $\Phi_*\mu=\lambda$ を得る．
 \end{solution}

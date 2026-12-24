@@ -943,3 +943,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch10/s00.tex`〜`ch10/s03.tex`（導入と動機付け・\S 10.1 確率空間・確率変数・独立性・\S 10.2 Kolmogorov の拡張定理・\S 10.3 収束の諸概念と大数の法則，計 161 行）の Agent 2 から開始
+
+### Batch 47: `ch10/s00.tex`〜`ch10/s03.tex`（第 10 章 導入と動機付け・\S 10.1 確率空間・確率変数・独立性・\S 10.2 Kolmogorov の拡張定理・\S 10.3 収束の諸概念と大数の法則）
+- **Open Issues (ch10)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10/s00.tex`〜`ch10/s03.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件；`ch10/s01.tex` の `def:10-probability` 10.69pt・`prop:10-independence`(3) 25.59pt のはみ出し数式を `gather*` / `align*` 化して解消）および `STATIC_CHECK_OK`（`s00.tex`: `5 lines, begin/end=0/0, brace_diff=0, $=0 (even), labels=0, refs=5`；`s01.tex`: `102 lines, begin/end=17/17, brace_diff=0, $=332 (even), labels=7, refs=13`；`s02.tex`: `60 lines, begin/end=11/11, brace_diff=0, $=328 (even), labels=7, refs=21`；`s03.tex`: `106 lines, begin/end=15/15, brace_diff=0, $=234 (even), labels=8, refs=9`；全 5,493 ラベルに対する未定義 `\ref` 0 件・`ch10` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 4 件（`rem:10-kolmogorov-countable`, `def:10-convergence`, `fig:10-convergence-modes`, `rem:10-lln-interpretation`）・索引 7 件（`Borel--Cantelli の補題`, `Chebyshev の不等式`, `Jensen の不等式`, `Kolmogorov の拡張定理`, `Kolmogorov の 0-1 法則`, `大数の弱法則`, `大数の強法則`）・新設 TikZ 図 `fig:10-convergence-modes`（確率変数列の収束概念の包含関係）・`prop:10-independence` / `lem:10-borel-cantelli` / `prop:10-inequalities` / `lem:10-regular` / `thm:10-kolmogorov` / `thm:10-wlln` / `thm:10-slln` および各節演習解答の行間補完・`thm:10-slln` の `\emph{...．}` 句読点統一と長大数式の `align*` 化を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch10/s04.tex`〜`ch10/s06.tex`（\S 10.4 特性関数と中心極限定理・\S 10.5 条件付き期待値とマルチンゲール・\S 10.6 Markov 連鎖，計 231 行）の Agent 2 から開始
