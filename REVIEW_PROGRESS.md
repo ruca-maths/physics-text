@@ -763,3 +763,21 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch08/s03.tex`〜`ch08/s04.tex`（\S 8.3 可測関数と積分・収束定理・\S 8.4 積測度と Fubini--Tonelli の定理，計 264 行）の Agent 2 から開始
+
+### Batch 37: `ch08/s03.tex`〜`ch08/s04.tex`（\S 8.3 可測関数と積分・収束定理・\S 8.4 積測度と Fubini--Tonelli の定理）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s03.tex`, `ch08/s04.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，`thm:08-fubini` の 0.40pt 超過を `align*` 改行で解消，新設 `tikzcd` 図式 `fig:08-convergence-relations` を含む）および `STATIC_CHECK_OK`（`s03.tex`: `233 lines, begin/end=45/45, brace_diff=0, $=590 (even), labels=20, refs=23`；`s04.tex`: `63 lines, begin/end=11/11, brace_diff=0, $=246 (even), labels=6, refs=11`；全 5,439 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:08-measurable-func`, `def:08-integral`, `rem:08-mct-decreasing`, `rem:08-fatou-counter`, `def:08-conv-measure`, `rem:08-egorov-finite`, `fig:08-convergence-relations`, `def:08-product-sigma`）・索引 12 件・新設 `tikzcd` 図式 `fig:08-convergence-relations`・`cor:08-parameter` 証明の `enumerate` 化・`thm:08-mct` / `cor:08-linearity` / `lem:08-fatou` / `thm:08-dct` / `prop:08-chebyshev-jensen` / `thm:08-egorov` / `prop:08-convergence-modes` / `thm:08-product` / `thm:08-fubini` / `ex:08-s3-abs-cont` / `ex:08-s4-layer` の証明行間補完・「実戦的」→「実践的」および `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s05.tex`・`ch08/s06.tex`・`ch08/s09.tex`（\S 8.5 符号付き測度・Radon--Nikodym の定理・Lebesgue 分解・\S 8.6 $L^p$ 空間・\S 8.9 $\R^n$ の Lebesgue 積分の変数変換公式，計 185 行）の Agent 2 から開始
