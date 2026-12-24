@@ -2,7 +2,7 @@
 
 - Batch: Batch 13 (`ch03/s00.tex`〜`ch03/s01.tex`, 第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相)
 - Open Issues: 0 件
-- Current Step: Agent 5 完了
+- Current Step: Agent 8 完了
 
 ## Agent 2（構成・記述品質）
 - STATUS: OK
@@ -95,3 +95,16 @@
 - FOR_AGENT_8: 例~\ref{ex:03-limit-path} 2 項目冒頭の「しかし」および定義（弧状連結・領域）の文末トーンを必要に応じ微調整．
 - NEW_ISSUE_PROPOSAL: なし
 
+## Agent 8（日本語推敲）
+- STATUS: OK
+- 句読点検査：`ch03/s00.tex`, `ch03/s01.tex` ともに「、」「。」の混在なし（「，」「．」に統一済み），文体も「である」調で統一済み．
+- `ch03/s00.tex`（1 箇所）：「次の通りである」→「次のとおりである」へ表記統一．
+- `ch03/s01.tex`（5 箇所）：
+  1. 例~\ref{ex:03-norms}：「Cauchy--Schwarz，」→「Cauchy--Schwarz の不等式，」（演習~\ref{ex:03-s1-normequiv} 略解と統一）．
+  2. 命題~\ref{prop:03-open-basic}(4)：「収束するものがある．」→「収束するものが存在する．」
+  3. 例~\ref{ex:03-limit-path}（`FOR_AGENT_8` 対応）：箇条書き 2 項目冒頭「しかし放物線」→「一方，放物線」．
+  4. 注意（コンパクト性の意義）：「張り合わせて」→「貼り合わせて」．
+  5. 命題~\ref{prop:03-conn-path} 直後：「代表的反例」→「代表的な反例」．
+- 定義（弧状連結・領域，Agent 5 申し送り）は 4 項目の文末トーン（`〜という．`）が標準的であり変更なし．数式・量化子・論理・`\label`/`\ref`・TikZ への変更なし．
+- FOR_AGENT_1_DIFF_CHECK: 文構造を大きく組み替えた箇所はなく，軽微な語句・表記の統一のみ．
+- NEW_ISSUE_PROPOSAL: なし
