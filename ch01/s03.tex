@@ -134,8 +134,8 @@ $(b_k)$ が単調非増加で $b_k\to0$ ならば，\textbf{交代級数} $\sum_
 \centering
 \begin{tikzpicture}[>=Latex]
   \draw[->] (0.2,0) -- (10.0,0) node[right] {$\R$};
-  \draw[dashed,red!75!black,thick] (4.6,-1.65) -- (4.6,1.85) node[above,font=\small] {$s=\lim_{n\to\infty}s_n$};
-  \foreach \px/\lbl/\pos in {1.2/$s_1$/below left, 3.0/$s_3$/below, 6.0/$s_4$/below, 7.4/$s_2$/below, 9.2/$s_0$/below right}{
+  \draw[dashed,red!75!black,thick] (4.6,-1.80) -- (4.6,1.85) node[above,font=\small] {$s=\lim_{n\to\infty}s_n$};
+  \foreach \px/\lbl/\pos in {1.2/$s_1$/below left, 3.0/$s_3$/below left, 6.0/$s_4$/below right, 7.4/$s_2$/below right, 9.2/$s_0$/below right}{
     \fill[blue!75!black] (\px,0) circle (1.8pt);
     \node[\pos=3pt,font=\small,blue!75!black] at (\px,0) {\lbl};
   }
@@ -143,12 +143,12 @@ $(b_k)$ が単調非増加で $b_k\to0$ ならば，\textbf{交代級数} $\sum_
   \draw[->,thick,blue!75!black] (9.2,0.12) .. controls (7.2,1.55) and (3.2,1.55) .. (1.2,0.12)
     node[midway,above,font=\scriptsize] {$-b_1$};
   \draw[->,thick,teal!75!black] (1.2,-0.12) .. controls (2.8,-1.35) and (5.8,-1.35) .. (7.4,-0.12)
-    node[midway,below,font=\scriptsize] {$+b_2$};
+    node[pos=0.36,below,font=\scriptsize] {$+b_2$};
   \draw[->,thick,blue!75!black] (7.4,0.12) .. controls (6.3,0.92) and (4.1,0.92) .. (3.0,0.12)
     node[midway,above,font=\scriptsize] {$-b_3$};
   \draw[->,thick,teal!75!black] (3.0,-0.12) .. controls (3.8,-0.75) and (5.2,-0.75) .. (6.0,-0.12)
-    node[midway,below,font=\scriptsize] {$+b_4$};
-  \draw[<->,red!75!black] (4.6,-1.48) -- (7.4,-1.48)
+    node[pos=0.72,below,font=\scriptsize] {$+b_4$};
+  \draw[<->,red!75!black] (4.6,-1.62) -- (7.4,-1.62)
     node[midway,below,font=\scriptsize] {$|s-s_2|\le b_3$};
 \end{tikzpicture}
 \caption{Leibniz の判定法（定理~\ref{thm:01-leibniz}）における部分和の配置．奇数番目 $(s_{2m+1})$ は単調非減少，偶数番目 $(s_{2m})$ は単調非増加に共通の極限 $s$ を挟み込み，打切り誤差は $|s-s_n|\le b_{n+1}$ で押さえられる．}\label{fig:01-leibniz}
@@ -243,10 +243,14 @@ $+\infty$ の場合：非負の項を部分和が $1$ を超えるまで，負�
                       (3.060,2.125) circle (2.2pt)
                       (5.100,2.999) circle (2.2pt)
                       (6.120,2.362) circle (2.2pt);
-  \draw[<->,red!75!black,thick] (2.190,2.932) -- (2.190,3.400) node[midway,right,font=\scriptsize] {$\le p_{j_1}$};
-  \draw[<->,red!75!black,thick] (3.210,2.125) -- (3.210,2.932) node[midway,right,font=\scriptsize] {$\le q_{k_1}$};
-  \draw[<->,red!75!black] (5.220,2.932) -- (5.220,2.999) node[above right=-1pt,font=\scriptsize] {$\le p_{j_2}$};
-  \draw[<->,red!75!black] (6.240,2.362) -- (6.240,2.932) node[below right=-1pt,font=\scriptsize] {$\le q_{k_2}$};
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (2.040,2.932) -- (2.040,3.400);
+  \node[above=2pt,font=\scriptsize,red!75!black] at (2.040,3.400) {$s_n-c\le p_{j_1}$};
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (3.060,2.125) -- (3.060,2.932);
+  \node[below=2pt,font=\scriptsize,red!75!black] at (3.060,2.125) {$c-s_n\le q_{k_1}$};
+  \draw[red!75!black,thick] (5.100,2.932) -- (5.100,2.999);
+  \node[above=2pt,font=\scriptsize,red!75!black] at (5.100,2.999) {$s_n-c\le p_{j_2}$};
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (6.120,2.362) -- (6.120,2.932);
+  \node[below=2pt,font=\scriptsize,red!75!black] at (6.120,2.362) {$c-s_n\le q_{k_2}$};
   \node[font=\scriptsize,align=left,anchor=west] at (5.6,1.1) {各折り返し誤差 $\le p_j, q_j \to 0$\\$\Longrightarrow\ s_n\to c$};
 \end{tikzpicture}
 \caption{Riemann の再配列定理（定理~\ref{thm:01-riemann-rearr}）における部分和の折り返し構成（調和交代級数 $\sum_{k\ge0}\frac{(-1)^k}{k+1}$ を目標値 $c=1.15$ へ並べ替えた例）．各折り返し点と目標値 $c$ の差は最後に加えた項 $p_j$ または $q_j$ の大きさ以下であり，$p_j,q_j\to0$ により $c$ へ収束する．}\label{fig:01-riemann-rearr}
