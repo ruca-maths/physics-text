@@ -194,7 +194,7 @@
 ### Batch 5: `ch01/s08.tex`–`ch01/s09.tex`（\S 1.8 初等関数の厳密な定義・\S 1.9 Gamma 関数と Stirling の公式）
 - **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
 - [x] Agent 2（構成・記述品質）
-- [ ] Agent 3（不足内容の確認・補完）
+- [x] Agent 3（不足内容の確認・補完）
 - [ ] Agent 1 (Full)（厳密性監査・誤り検証）
 - [ ] Agent 7（証明の行間埋め）
 - [ ] Agent 6（具体例・反例作成）

@@ -7,6 +7,7 @@
 Gamma 関数の対数凸性を示すための基礎として，まず Riemann 積分（および広義積分）に対する Hölder の不等式を確立しておく．
 
 \begin{lemma}[Hölder の不等式]\label{lem:01-holder-int}
+\index{Holderのふとうしき@Hölder の不等式（積分の）}%
 $p,q>1$, $\frac1p+\frac1q=1$ とし，$f,g\ge0$ を $[a,b]$ 上で Riemann 積分可能とすると
 \[
 \int_a^bfg\le\Bigl(\int_a^bf^p\Bigr)^{1/p}\Bigl(\int_a^bg^q\Bigr)^{1/q}.
@@ -48,6 +49,10 @@ $\varepsilon\to0$, $R\to\infty$ で境界項は $0$（命題~\ref{prop:01-growth
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[積分表示の収束域と負の領域への拡張]\label{rem:01-gamma-domain}
+定義~\ref{def:01-gamma} の広義積分 $\int_0^\infty x^{s-1}e^{-x}\,\dd x$ は $s\le0$ では $x\to+0$ 付近で発散するため収束しない．しかし関数等式 $\Gamma(s)=\Gamma(s+1)/s$ を繰り返し用いることで，$\Gamma$ は $0,-1,-2,\dots$ を除くすべての実数（さらに \chref{ch:04} では複素数）へ有理型関数として一意に拡張される．
+\end{remark}
+
 \begin{proposition}[Gamma 関数の滑らかさ]\label{prop:01-gamma-smooth}
 Gamma 関数は $(0,\infty)$ 上で $C^\infty$ 級であり，すべての $n\in\N$ と $s>0$ に対して
 \[
@@ -65,11 +70,12 @@ Gamma 関数は $(0,\infty)$ 上で $C^\infty$ 級であり，すべての $n\in
 \end{proof}
 
 \begin{theorem}[Bohr--Mollerup]\label{thm:01-bohr-mollerup}
+\index{Bohr--Mollerupのていり@Bohr--Mollerup の定理}%
 $f\colon(0,\infty)\to(0,\infty)$ が
 \[
 \text{(i)}\ f(1)=1,\qquad\text{(ii)}\ \forall s>0\ \ f(s+1)=sf(s),\qquad\text{(iii)}\ \log f\text{ は凸}
 \]
-を満たすならば $f=\Gamma$ である．さらに次の \textbf{Gauss の公式}が成り立つ：
+を満たすならば $f=\Gamma$ である．さらに次の \textbf{Gauss の公式}\index{Gaussのこうしき@Gauss の公式}が成り立つ：
 \[
 \Gamma(s)=\lim_{n\to\infty}\frac{n!\,n^s}{s(s+1)\cdots(s+n)}\qquad(s>0).
 \]
@@ -162,6 +168,7 @@ $y$ を固定し $f(x)=\frac{\Gamma(x+y)B(x,y)}{\Gamma(y)}$ とおき，Bohr--Mo
 次に，Wallis の無限積公式を通じて特殊値 $\Gamma(\frac12)=\sqrt\pi$ と Gauss 積分を評価し，階乗の漸近公式である Stirling の公式と，その背後にある一般の積分漸近評価法（1 次元 Laplace の方法）を導く．
 
 \begin{theorem}[Wallis の公式と $\Gamma(\frac12)$]\label{thm:01-wallis}
+\index{Wallisのこうしき@Wallis の公式}%
 \[
 \frac\pi2=\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)},\qquad\Gamma\Bigl(\frac12\Bigr)=\sqrt\pi.
 \]
@@ -198,6 +205,7 @@ $t>0$ に対し $f(t)\defeq\frac{2^{t-1}}{\sqrt\pi}\Gamma(\frac t2)\Gamma(\frac{
 \end{proof}
 
 \begin{corollary}[Gauss 積分]\label{cor:01-gauss-1d}
+\index{Gaussせきぶん@Gauss 積分}%
 $\displaystyle\int_{-\infty}^\infty e^{-x^2}\,\dd x=\sqrt\pi$．
 \end{corollary}
 \begin{proof}
@@ -217,6 +225,7 @@ $\displaystyle\int_{-\infty}^\infty e^{-x^2}\,\dd x=\sqrt\pi$．
 \end{proof}
 
 \begin{theorem}[Stirling の公式]\label{thm:01-stirling}
+\index{Stirlingのこうしき@Stirling の公式}%
 \[
 \lim_{n\to\infty}\frac{n!}{\sqrt{2\pi n}\,(n/e)^n}=1.
 \]
@@ -231,6 +240,10 @@ d_n-d_{n+1}=\sum_{j\ge1}\frac{t^{2j}}{2j+1}\in\Bigl(0,\ \frac13\sum_{j\ge1}t^{2j
 
 \emph{定数 $C$ の決定．} $n!=e^{d_n}n^{n+1/2}e^{-n}$ を Wallis の積 $\frac{(2^nn!)^4}{((2n)!)^2(2n+1)}$ に代入すると $\frac{e^{4d_n-2d_{2n}}\,n}{2(2n+1)}\to\frac{e^{2C}}4$ で，これが $\frac\pi2$ に等しいので $e^C=\sqrt{2\pi}$．
 \end{proof}
+
+\begin{physics}
+統計力学では $N\sim10^{23}$ 個の粒子配置の数え上げに $N!$ や二項係数が頻出する．Stirling の公式の対数形 $\log N!=N\log N-N+\frac12\log(2\pi N)+O(N^{-1})$ により，粒子数 $N$ 当たりのエントロピー $\frac1N\log\Omega$ が熱力学極限 $N\to\infty$ で有限の示強量へ収束し，エントロピーの示量性が保証される（\chref{ch:49}，\chref{ch:50}）．
+\end{physics}
 
 Stirling の公式に現れる積分表示の漸近評価の原理を一般の指数型積分へ抽出したのが，次の 1 次元 Laplace の方法である．
 
