@@ -1278,4 +1278,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch16/s06.tex`)**: サンドボックス内に `lualatex` 未配置のため静的構文検査を実行し `STATIC_CHECK_OK`（`s06.tex`: `228 lines, begin/end=41/41, brace_diff=0, $=1158 (even), labels=18, refs=46`；全 5,592 ラベルに対する未定義 `\ref` 0 件・`ch16` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 3 件（`def:16-cyclic-separating`, `cex:16-cyclic-not-separating`, `fig:16-tomita-takesaki`）・索引 3 件（`Tomita 作用素`, `富田--竹崎の定理`, `モジュラー自己同型群`）・`physics` 環境 1 件・TikZ 図 1 件（`fig:16-tomita-takesaki`）・`\st`/`\dd`/`I` 記法統一・証明行間補完・`itemize`/段落整形・日本語推敲を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch16/s07.tex`〜`ch16/s99.tex`（\S 16.7 KMS 条件とモジュラー群・\S 16.8 部分因子と Jones 指数（入門）・物理的解釈・章末演習・文献，計 191 行；完了で `ch16_von_neumann_algebras_modular_theory.tex` 全章完結予定）の Agent 2 から開始
