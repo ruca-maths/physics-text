@@ -8,7 +8,7 @@
 
 \begin{definition}[置換群]
 \index{ちかん@置換}\index{たいしょうぐん@対称群}\index{ごかん@互換}%
-$\{1,\dots,n\}$ から自身への全単射を $n$ 次の\textbf{置換}といい，その全体を $S_n$ と書く．$S_n$ は合成について結合律を満たし，恒等写像 $\id$ を単位元とし，各元が逆写像をもつ（すなわち\textbf{対称群}をなす，$|S_n|=n!$；一般の群の定義は後の \chref{ch:07} \S\ref{sec:07-1} 参照）．相異なる $k,l$ を入れ替え他を固定する置換を\textbf{互換}といい $(k\ l)$ と書く．
+正の整数 $n\ge 1$ に対し，$\{1,\dots,n\}$ から自身への全単射を $n$ 次の\textbf{置換}といい，その全体を $S_n$ と書く．$S_n$ は合成について結合律を満たし，恒等写像 $\id$ を単位元とし，各元が逆写像をもつ（すなわち\textbf{対称群}をなす，$|S_n|=n!$；一般の群の定義は後の \chref{ch:07} \S\ref{sec:07-1} 参照）．相異なる $k,l$ を入れ替え他を固定する置換を\textbf{互換}といい $(k\ l)$ と書く．
 \end{definition}
 
 \begin{definition}[符号]
@@ -41,7 +41,7 @@ $n$ 個のベクトルが張る平行体の符号付き体積は，1 本の辺�
 
 \begin{definition}[交代多重線形形式]\label{def:02-alternating}
 \index{こうたいえぬじゅうせんけいけいしき@交代 $n$ 重線形形式}%
-$\dim V=n$ とする．写像 $\omega\colon V^n\to\K$ が
+$V$ を有限次元線形空間とし，$\dim V=n\ge 1$ とする．写像 $\omega\colon V^n\to\K$ が
 \begin{align*}
 &\text{(多重線形性：各変数について)}\\
 &\qquad\omega(\dots,au+bv,\dots)=a\,\omega(\dots,u,\dots)+b\,\omega(\dots,v,\dots),\\
@@ -97,7 +97,7 @@ $\dim\Lambda^n(V^*)=1$：任意の $\omega'$ は一意性の議論により $\om
 
 \begin{definition}[行列式]\label{def:02-det}
 \index{ぎょうれつしき@行列式}%
-$T\in\End(V)$ について，$0\ne\omega\in\Lambda^n(V^*)$ を一つとり
+有限次元線形空間 $V$（$\dim V=n\ge 1$）上の $T\in\End(V)$ について，$0\ne\omega\in\Lambda^n(V^*)$ を一つとり
 \[
 \omega(Tv_1,\dots,Tv_n)=(\det T)\,\omega(v_1,\dots,v_n)\qquad(\forall v_1,\dots,v_n\in V)
 \]
@@ -120,12 +120,12 @@ $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$．$3$ 次では Sarrus の公�
 
 \begin{theorem}[行列式の基本性質]\label{thm:02-det-props}
 \index{よいんしてんかい@余因子展開}\index{Cramerのこうしき@Cramer の公式}%
-$S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
+$V$ を有限次元線形空間（$\dim V=n\ge 1$）とし，$S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
 \begin{enumerate}
-\item（乗法性）$\det(ST)=\det S\cdot\det T$，$\det\id=1$．
+\item（乗法性）$\det(ST)=\det S\cdot\det T$，$\det\id=1$．とくに行列について $\det(AB)=\det A\cdot\det B$，$\det I_n=1$．
 \item $T$ が可逆 $\Leftrightarrow$ $\det T\ne0$．このとき $\det T^{-1}=(\det T)^{-1}$．
 \item $\det A^{\mathsf T}=\det A$．したがって $\det$ は行についても交代多重線形である．
-\item（余因子展開）$A$ の第 $i$ 行・第 $j$ 列を除いた $(n-1)$ 次正方行列を $A_{ij}$ とすると，各 $j$ について
+\item（余因子展開）$A$ の第 $i$ 行・第 $j$ 列を除いた $(n-1)$ 次正方行列を $A_{ij}$ とすると（$n=1$ のときは $\det A_{11}\defeq 1$ と約束する），各 $j$ について
 \[
 \det A=\sum_{i=1}^n(-1)^{i+j}a_{ij}\det A_{ij}\qquad(\text{第 }j\text{ 列に関する展開}),
 \]
@@ -144,7 +144,7 @@ $S,T\in\End(V)$, $A,B\in M_n(\K)$ とする．
 \end{proof}
 
 \begin{remark}[相似不変性]
-定理~\ref{thm:02-det-props}(1)(2) より，任意の可逆行列 $P\in\GL_n(\K)$ に対して
+定理~\ref{thm:02-det-props}(1)(2) より，任意の可逆行列 $P\in M_n(\K)$ に対して
 \[
 \det(P^{-1}AP)=(\det P)^{-1}(\det A)(\det P)=\det A
 \]
@@ -185,7 +185,7 @@ $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ �
 \begin{proposition}[ブロック三角行列と Vandermonde 行列式]\label{prop:02-det-examples}
 \index{Vandermondeぎょうれつしき@Vandermonde 行列式}%
 \begin{enumerate}
-\item $A\in M_k(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
+\item $1\le k<n$ とし，$A\in M_k(\K)$, $B\in M_{k,n-k}(\K)$, $D\in M_{n-k}(\K)$ について $\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\cdot\det D$．
 \item $\displaystyle\det\bigl(x_i^{j-1}\bigr)_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)$．
 \end{enumerate}
 \end{proposition}
@@ -198,7 +198,7 @@ $((\operatorname{adj}A)A)_{jk}=\sum_i(-1)^{i+j}\det A_{ij}\,a_{ik}$ は，$A$ �
 
 \begin{proposition}[Schur 補行列の行列式公式と Sylvester の行列式恒等式]\label{prop:02-schur-sylvester}
 \index{Schurほぎょうれつ@Schur 補行列}\index{Sylvesterのぎょうれつしきこうとうしき@Sylvester の行列式恒等式}%
-ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$（$A\in M_k(\K)$，$D\in M_{n-k}(\K)$）を考える．
+ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$（$1\le k<n$，$A\in M_k(\K)$，$B\in M_{k,n-k}(\K)$，$C\in M_{n-k,k}(\K)$，$D\in M_{n-k}(\K)$）を考える．
 \begin{enumerate}
 \item （\textbf{Schur 補行列}の行列式公式）$A$ が可逆ならば $\det M=\det(A)\det(D-CA^{-1}B)$ である（$D-CA^{-1}B$ を $A$ に関する Schur 補行列という）．同様に $D$ が可逆ならば $\det M=\det(D)\det(A-BD^{-1}C)$ である．
 \item （\textbf{Sylvester の行列式恒等式}）任意の $A\in M_{m,n}(\K)$ と $B\in M_{n,m}(\K)$ に対して

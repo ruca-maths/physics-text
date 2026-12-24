@@ -1,16 +1,18 @@
-## Agent 2 (Structure)
+## Agent 1 (Full)
 - `STATUS: OK`
-- 構成・導入文整備: `ch02/s03.tex`（置換と符号・行列式の性質・ブロック公式前）および `ch02/s04.tex`（多項式環・代数学の基本定理・特性多項式・Gershgorin前）に動機づけ・接続文を追加。
-- `FOR_AGENT_3:` 索引漏れ・物理的意味づけ・重複度関係の補完。
-
-## Agent 3 (Completeness)
-- `STATUS: OK`
-- 補完内容:
-  - `ch02/s03.tex`: `\index` 追加（符号・余因子展開・Cramer の公式・余因子行列・Vandermonde 行列式），`remark[相似不変性]` 追加（`thm:02-det-props` 直後），`physics[体積保存・空間反転・Pauli の排他原理]` 追加。
-  - `ch02/s04.tex`: `\index` 追加（固有値・不変部分空間・Cayley--Hamilton の定理・対角化可能），`remark[幾何的重複度と代数的重複度の不等式]` 追加（`def:02-charpoly` 直後），`physics[基準振動と可換観測量の同時測定]` 追加（`thm:02-commuting` 直後）。
-  - `\LNeedRef` 箇所: なし。
-- `FOR_AGENT_1:`
-  - `ch02/s03.tex`: 新設 `remark[相似不変性]` の `\GL_n(\K)` 記法（`s02.tex` 等での既出・`preamble.tex` 整合確認）および `thm:02-det-props` の $n=1$ 退化ケースや `def:02-alternating` の有限次元仮定を確認。
-  - `ch02/s04.tex`: `thm:02-eigen-exists`・`def:02-minpoly`・`thm:02-upper-tri`・`thm:02-cayley-hamilton`・`thm:02-diagonalizable`・`thm:02-commuting` における有限次元仮定の明示漏れを確認。新設 `remark[幾何的重複度と代数的重複度の不等式]` の $\K=\C$ 仮定（代数的重複度の定義域）を確認。
-  - `ch02/s04.tex`: `ex:02-s4-minpoly` と本文 `example[特性多項式と最小多項式の対比]` が同一行列（Agent 6 での調整候補）。
-- `CROSS_CHAPTER_NOTE:` なし
+- 修正した誤り・仮定漏れ:
+  - `ch02/s03.tex`:
+    - `definition[置換群]`, `def:02-alternating`, `def:02-det`, `thm:02-det-props`: $n\ge 1$・有限次元仮定を明示，`thm:02-det-props`(1) に行列積の乗法性 $\det(AB)=\det A\cdot\det B$ を追記，(4) に $n=1$ の規約を明記。
+    - `remark[相似不変性]`: 未定義の `\GL_n(\K)` を `可逆行列 $P\in M_n(\K)$` に修正。
+    - `prop:02-det-examples`(1), `prop:02-schur-sylvester`: ブロックサイズ $1\le k<n$ および $B,C$ のサイズを明示。
+  - `ch02/s04.tex`:
+    - `def:02-eigen` 直後: 略記 $T-\lambda\defeq T-\lambda\,\id$ を明示。
+    - `prop:02-eigen-indep`: 「高々 $\dim V$ 個」に有限次元仮定を明示。
+    - `lem:02-roots`: `$k\ge 1$` を `整数 $k\ge 1$` に明確化。
+    - `thm:02-eigen-exists`, `definition[最小多項式]`, `thm:02-upper-tri`, `def:02-charpoly`, `thm:02-cayley-hamilton`, `thm:02-diagonalizable`, `thm:02-commuting`: 有限次元仮定（および必要な箇所で $\dim V=n\ge 1$）を明示。
+    - `def:02-charpoly`・`remark[幾何的重複度と代数的重複度の不等式]`: $\K=\R,\C$ 両方で代数的重複度が定義されるよう整合させ，$d_g=n$ 境界ケースを補足。
+    - `ex:02-s4-fib` 略解: $n\ge 1$（および $n=0$）の範囲を明示。
+- `FOR_AGENT_7:`
+  - `ch02/s03.tex`: `lem:02-sign`(2)(3)，`thm:02-det`（存在の $A_n\sqcup A_n\tau$ 分解），`thm:02-det-props`(2)(4)，`cor:02-det-row-ops` の行間を補完。
+  - `ch02/s04.tex`: `prop:02-eigen-indep`（直和性），`prop:02-polynomial`(1)（一意性），`thm:02-upper-tri`（$\tilde T$ からの引き戻し），`thm:02-cayley-hamilton`（帰納ステップ），`thm:02-commuting`(3)（$m_{T|_W}\mid m_T$）の行間を補完。
+- `NEW_ISSUE_PROPOSAL:` なし

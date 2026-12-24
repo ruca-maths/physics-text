@@ -13,7 +13,7 @@ $T\in\End(V)$, $\lambda\in\K$ について
 と定め，このような $v$ を固有値 $\lambda$ に属する\textbf{固有ベクトル}，$E(\lambda,T)\defeq\ker(T-\lambda\,\id)$ を\textbf{固有空間}という．$\dim E(\lambda,T)$ を $\lambda$ の\textbf{幾何的重複度}という．固有値の全体を $\sigma(T)$ と書き，$T$ の\textbf{スペクトル}という．正方行列の固有値は $x\mapsto Ax$ の固有値とする．
 \end{definition}
 
-系~\ref{cor:02-inj-surj} により，有限次元では
+以下，誤解の恐れがないとき $T-\lambda\,\id$ を単に $T-\lambda$ と略記する．系~\ref{cor:02-inj-surj} により，$V$ が有限次元のとき
 \[
 \lambda\in\sigma(T)\ \Longleftrightarrow\ T-\lambda\text{ が単射でない}\ \Longleftrightarrow\ T-\lambda\text{ が可逆でない}\ \Longleftrightarrow\ \det(T-\lambda)=0.
 \]
@@ -32,7 +32,7 @@ $T\in\End(V)$, $\lambda\in\K$ について
 \end{example}
 
 \begin{proposition}\label{prop:02-eigen-indep}
-相異なる固有値 $\lambda_1,\dots,\lambda_m$ に属する固有ベクトル $v_1,\dots,v_m$ は一次独立である．したがって $E(\lambda_1,T)+\dots+E(\lambda_m,T)$ は直和で，$T$ の相異なる固有値は高々 $\dim V$ 個である．
+相異なる固有値 $\lambda_1,\dots,\lambda_m$ に属する固有ベクトル $v_1,\dots,v_m$ は一次独立である．したがって $E(\lambda_1,T)+\dots+E(\lambda_m,T)$ は直和であり，とくに $V$ が有限次元ならば $T$ の相異なる固有値は高々 $\dim V$ 個である．
 \end{proposition}
 \begin{proof}
 一次従属と仮定し，補題~\ref{lem:02-dependence} により $v_k=\sum_{j<k}a_jv_j$ となる最小の $k$ をとる（$v_1,\dots,v_{k-1}$ は一次独立）．$T-\lambda_k$ を作用させると $0=\sum_{j<k}a_j(\lambda_j-\lambda_k)v_j$ で，$a_j=0$（$j<k$），$v_k=0$ となり矛盾．
@@ -70,7 +70,7 @@ $\K$ 係数の\textbf{多項式}は，有限個を除き $0$ である係数の�
 \begin{lemma}[剰余定理と根の個数]\label{lem:02-roots}
 $p\in\K[z]$, $\lambda\in\K$ について $p(\lambda)=0\Leftrightarrow\exists s\ (p(z)=(z-\lambda)s(z))$．次数 $d\ge0$ の多項式 $p\ne0$ は高々 $d$ 個の根をもつ．
 
-また $\K=\C$ において，$|u|=1$ の $u\in\C$ はある $\theta\in\R$ について $u=\cos\theta+\ii\sin\theta$ と書け，任意の $k\ge1$ について $u$ は $k$ 乗根 $\cos(\theta/k)+\ii\sin(\theta/k)$ をもつ．
+また $\K=\C$ において，$|u|=1$ の $u\in\C$ はある $\theta\in\R$ について $u=\cos\theta+\ii\sin\theta$ と書け，任意の整数 $k\ge1$ について $u$ は $k$ 乗根 $\cos(\theta/k)+\ii\sin(\theta/k)$ をもつ．
 \end{lemma}
 \begin{proof}
 $p=(z-\lambda)s+r$, $\deg r<1$ で $r=p(\lambda)$．根の個数は次数の帰納法．
@@ -107,7 +107,7 @@ $p(z)=\sum_{k=0}^nc_kz^k$, $c_n\ne0$ とする．
 \subsection{固有値の存在と上三角化}
 
 \begin{theorem}[固有値の存在]\label{thm:02-eigen-exists}
-$\K=\C$, $V\ne\{0\}$ ならば，任意の $T\in\End(V)$ は固有値をもつ．
+$\K=\C$ とし，$V$ を $0$ でない有限次元線形空間とする．このとき任意の $T\in\End(V)$ は固有値をもつ．
 \end{theorem}
 \begin{proof}
 $n=\dim V$, $v\ne0$ とする．$n+1$ 個のベクトル $v,Tv,\dots,T^nv$ は一次従属なので，$0$ でない多項式 $p$ で $p(T)v=0$ となるものがある．$p$ は定数でない（定数 $c\ne0$ ならば $p(T)v=cv\ne0$）．定理~\ref{thm:02-fta} により $p(z)=c(z-\lambda_1)\cdots(z-\lambda_m)$ で $(T-\lambda_1)\cdots(T-\lambda_m)v=0$．すべての $T-\lambda_j$ が単射ならば合成も単射で矛盾するので，ある $T-\lambda_j$ は単射でなく，$\lambda_j$ は固有値．
@@ -115,7 +115,7 @@ $n=\dim V$, $v\ne0$ とする．$n+1$ 個のベクトル $v,Tv,\dots,T^nv$ は�
 
 \begin{definition}[最小多項式]
 \index{さいしょうたこうしき@最小多項式}%
-$\dim\End(V)=n^2$ なので $\id,T,\dots,T^{n^2}$ は一次従属であり，$p(T)=0$ を満たすモニック多項式で次数最小のものがただ一つ存在する（二つあれば差が低次の消去多項式の定数倍になる）．これを $T$ の\textbf{最小多項式} $m_T$ という．
+$V$ を有限次元線形空間（$\dim V=n\ge 1$），$T\in\End(V)$ とする．$\dim\End(V)=n^2$ なので $\id,T,\dots,T^{n^2}$ は一次従属であり，$p(T)=0$ を満たすモニック多項式で次数最小のものがただ一つ存在する（二つあれば差が低次の消去多項式の定数倍になる；$\id\ne 0$ より $\deg m_T\ge 1$）．これを $T$ の\textbf{最小多項式} $m_T$ という．
 \end{definition}
 
 \begin{proposition}\label{prop:02-minpoly}
@@ -144,7 +144,7 @@ $m=2$：$a_1p_1+a_2p_2=1$ をとる．$v=a_1(T)p_1(T)v+a_2(T)p_2(T)v$ の第 1 �
 \end{proof}
 
 \begin{theorem}[上三角化]\label{thm:02-upper-tri}
-$\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三角になる基底 $(v_1,\dots,v_n)$，すなわち
+$\K=\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．任意の $T\in\End(V)$ について，表現行列が上三角になる基底 $(v_1,\dots,v_n)$，すなわち
 \[
 \forall k\quad T\bigl(\spn(v_1,\dots,v_k)\bigr)\subset\spn(v_1,\dots,v_k)
 \]
@@ -174,24 +174,24 @@ $\K=\R$ とする．
 
 \begin{definition}[特性多項式]\label{def:02-charpoly}
 \index{とくせいたこうしき@特性多項式}\index{だいすうてきじゅうふくど@代数的重複度}%
-$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について $zI-A$ の成分を多項式環 $\K[z]$ の元とみなし，行列式の成分の公式（定義~\ref{def:02-det}）を $\K[z]$ の中で計算したものである（成分の公式は和と積しか用いないので可換環 $\K[z]$ 上でも意味をもち，基底変換で変わらないことも同じ計算で示される）．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
+有限次元線形空間 $V$（$\dim V=n\ge 1$）上の $T\in\End(V)$ に対し，$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について $zI-A$ の成分を多項式環 $\K[z]$ の元とみなし，行列式の成分の公式（定義~\ref{def:02-det}）を $\K[z]$ の中で計算したものである（成分の公式は和と積しか用いないので可換環 $\K[z]$ 上でも意味をもち，基底変換で変わらないことも同じ計算で示される）．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
 \[
 \chi_T(z)=z^n-(\tr T)z^{n-1}+\dots+(-1)^n\det T
 \]
-（$\tr T$ は表現行列の対角成分の和；後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．$\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，$\lambda$ の根としての重複度を\textbf{代数的重複度}という．
+（$\tr T$ は表現行列の対角成分の和；後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．固有値 $\lambda\in\sigma(T)$ が $\chi_T(z)$ の根としてもつ重複度（$(z-\lambda)^k\mid\chi_T(z)$ を満たす最大の $k$）を $\lambda$ の\textbf{代数的重複度}という．とくに $\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，代数的重複度は対角成分に $\lambda$ が現れる回数に一致する．
 \end{definition}
 
 \begin{remark}[幾何的重複度と代数的重複度の不等式]
-任意の固有値 $\lambda\in\sigma(T)$ に対し，幾何的重複度 $d_g\defeq\dim E(\lambda,T)$ と代数的重複度 $d_a$ の間には常に
+$\K=\R,\C$ のいずれにおいても，任意の固有値 $\lambda\in\sigma(T)$ に対し，幾何的重複度 $d_g\defeq\dim E(\lambda,T)$ と代数的重複度 $d_a$ の間には常に
 \[
 1 \le d_g \le d_a
 \]
-が成り立つ．実際，$E(\lambda,T)$ の基底 $(v_1,\dots,v_{d_g})$ を $V$ の基底へ延長すると，$T$ の表現行列はブロック上三角行列 $\begin{pmatrix}\lambda I_{d_g} & B \\ 0 & D\end{pmatrix}$ の形になるため，命題~\ref{prop:02-det-examples}(1) より $\chi_T(z)=(z-\lambda)^{d_g}\det(zI-D)$ となり $(z-\lambda)^{d_g}\mid\chi_T(z)$ が従う．
+が成り立つ．実際，$E(\lambda,T)$ の基底 $(v_1,\dots,v_{d_g})$ を $V$ の基底へ延長すると，$T$ の表現行列はブロック上三角行列 $\begin{pmatrix}\lambda I_{d_g} & B \\ 0 & D\end{pmatrix}$ の形になるため（$d_g=n$ のときは $T=\lambda\,\id$ で自明），命題~\ref{prop:02-det-examples}(1) より $\chi_T(z)=(z-\lambda)^{d_g}\det(zI-D)$ となり $(z-\lambda)^{d_g}\mid\chi_T(z)$ が従う．
 \end{remark}
 
 \begin{theorem}[Cayley--Hamilton]\label{thm:02-cayley-hamilton}
 \index{Cayley--Hamiltonのていり@Cayley--Hamilton の定理}%
-$\K=\R$ または $\C$ について，任意の $T\in\End(V)$ は $\chi_T(T)=0$ を満たす．したがって $m_T\mid\chi_T$．
+$\K=\R$ または $\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．任意の $T\in\End(V)$ は $\chi_T(T)=0$ を満たす．したがって $m_T\mid\chi_T$．
 \end{theorem}
 \begin{proof}
 $\K=\C$：上三角基底 $(v_1,\dots,v_n)$ と対角成分 $\lambda_1,\dots,\lambda_n$ をとる．$(T-\lambda_1)\cdots(T-\lambda_k)$ が $\spn(v_1,\dots,v_k)$ を $0$ に写すことを $k$ の帰納法で示す：$(T-\lambda_k)v_k\in\spn(v_1,\dots,v_{k-1})$ で，$T-\lambda_j$ たちは可換．$k=n$ で $\chi_T(T)=0$．
@@ -200,7 +200,7 @@ $\K=\R$：表現行列を複素行列とみなせば特性多項式は同じな�
 
 \begin{theorem}[対角化可能性]\label{thm:02-diagonalizable}
 \index{たいかくかかのう@対角化可能}%
-$\K=\C$ のとき，次は同値である．
+$\K=\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．$T\in\End(V)$ について次は同値である．
 \begin{enumerate}
 \item[(a)] $T$ は\textbf{対角化可能}（固有ベクトルからなる基底をもつ）．
 \item[(b)] $V=\bigoplus_{\lambda\in\sigma(T)}E(\lambda,T)$．
@@ -222,7 +222,7 @@ $\K=\C$ のとき，次は同値である．
 \end{example}
 
 \begin{theorem}[可換な作用素の同時三角化・同時対角化]\label{thm:02-commuting}
-$\K=\C$ とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
+$\K=\C$，$V$ を有限次元線形空間とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
 \begin{enumerate}
 \item $V\ne\{0\}$ ならば，$\mathcal F$ のすべての元に共通の固有ベクトルが存在する．
 \item $\mathcal F$ のすべての元の表現行列を同時に上三角にする基底が存在する．
@@ -265,7 +265,7 @@ $\lambda\in\sigma(A)$ に対する固有ベクトル $x=(x_1,\dots,x_n)^{\mathsf
 $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ を対角化して $A^n$ を求め，Fibonacci 数 $F_n$（$F_0=0$, $F_1=1$, $F_{n+1}=F_n+F_{n-1}$）の一般項を導け．
 \end{exercise}
 \begin{solution}
-$\chi_A=z^2-z-1$ の根 $\phi=\frac{1+\sqrt5}2$, $\psi=\frac{1-\sqrt5}2$．$A^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ で，固有分解から $F_n=\frac{\phi^n-\psi^n}{\sqrt5}$．
+$\chi_A=z^2-z-1$ の根 $\phi=\frac{1+\sqrt5}2$, $\psi=\frac{1-\sqrt5}2$．帰納法により $n\ge 1$ で $A^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ であり，固有分解から $F_n=\frac{\phi^n-\psi^n}{\sqrt5}$（$n=0$ でも成立）．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s4-minpoly}
