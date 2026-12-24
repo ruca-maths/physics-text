@@ -364,4 +364,10 @@
 - [x] Agent 4（図の探索・TikZ 作成）
 - [x] Agent 5（構造化・箇条書き整形）
 - [x] Agent 8（日本語推敲）
-- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`, `ch03/s02.tex`, `ch03/s03.tex`)**: `lualatex` `exit 0`（エラー 0 件，ビルド検出の `ch03/s02.tex` 数式はみ出し 3 箇所を Agent 5 で `align*` 折り返し修復後，章全体で `Overfull \hbox >= 40pt` 0 件・最大 `22.65pt`），`STATIC_CHECK_OK`（`s02.tex`: `387 lines, begin/end=56/56, env_errs=[], brace_diff=0, $=918 (even), labels=21, refs=38`；`s03.tex`: `356 lines, begin/end=52/52, env_errs=[], brace_diff=0, $=1004 (even), labels=18, refs=42`；全 5,297 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:03-slit-domain`, `fig:03-peano-sign`・新設反例 3 件・新設例 1 件・物理的解釈 2 件の構文・描画検証済み）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回；※最終ビルド検証で検出した `Overfull \hbox >= 40pt` 3 箇所の折り返し整形のため Agent 5 を 1 回修復起動）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch03/s04.tex`（\S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法，344 行）の Agent 2 から開始
