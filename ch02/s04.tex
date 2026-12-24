@@ -115,6 +115,10 @@ $\K=\C$ とし，$V$ を $0$ でない有限次元線形空間とする．この
 $n=\dim V$, $v\ne0$ とする．$n+1$ 個のベクトル $v,Tv,\dots,T^nv$ は一次従属なので，$0$ でない多項式 $p$ で $p(T)v=0$ となるものがある．$p$ は定数でない（定数 $c\ne0$ ならば $p(T)v=cv\ne0$）．定理~\ref{thm:02-fta} により $p(z)=c(z-\lambda_1)\cdots(z-\lambda_m)$ で $(T-\lambda_1)\cdots(T-\lambda_m)v=0$．すべての $T-\lambda_j$ が単射ならば合成も単射で矛盾するので，ある $T-\lambda_j$ は単射でなく，$\lambda_j$ は固有値．
 \end{proof}
 
+\begin{counterexample}[無限次元空間における固有値の非存在]\label{cex:02-infdim-no-eigen}
+定理~\ref{thm:02-eigen-exists} の有限次元仮定は不可欠である．複素多項式全体のなす無限次元空間 $V=\C[z]$ 上で線形作用素 $(Tp)(z)\defeq z\,p(z)$ を考えると，任意の $\lambda\in\C$ と $p\in\C[z]\setminus\{0\}$ に対し $\deg(Tp)=\deg p+1\ne\deg(\lambda p)$ ゆえ $Tp=\lambda p$ は解をもたず，$\sigma(T)=\emptyset$ である．
+\end{counterexample}
+
 \begin{definition}[最小多項式]
 \index{さいしょうたこうしき@最小多項式}%
 $V$ を有限次元線形空間（$\dim V=n\ge 1$），$T\in\End(V)$ とする．$\dim\End(V)=n^2$ なので $\id,T,\dots,T^{n^2}$ は一次従属であり，$p(T)=0$ を満たすモニック多項式で次数最小のものがただ一つ存在する（二つあれば差が低次の消去多項式の定数倍になる；$\id\ne 0$ より $\deg m_T\ge 1$）．これを $T$ の\textbf{最小多項式} $m_T$ という．
@@ -240,6 +244,15 @@ $\K=\C$，$V$ を有限次元線形空間とし，$\mathcal F\subset\End(V)$ の
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[非可換な対角化可能作用素の同時対角化不能性]\label{cex:02-noncomm-not-simdiag}
+定理~\ref{thm:02-commuting}(3) において可換性の仮定は外せない．$M_2(\C)$ の二つの行列
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+はいずれも相異なる固有値 $+1,-1$ をもつため単独では対角化可能である．しかし $\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\ne\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\sigma_z\sigma_x$ と非可換であり，$\sigma_z$ の固有空間 $\spn(e_1),\spn(e_2)$ はいずれも $\sigma_x$ により互いに移り合う（$\sigma_x e_1=e_2,\ \sigma_x e_2=e_1$）ため共通固有ベクトルをもたず，同時対角化できない．
+\end{counterexample}
+
 \begin{physics}[基準振動と可換観測量の同時測定]
 固有値分解は古典力学では連成振動子の基準振動解析（\chref{ch:33}）に現れ，運動方程式の係数行列を対角化することで結合した自由度が独立な振動モードへ分離される．さらに量子力学（\chref{ch:54}）では物理量が線形作用素で表され，その固有値が測定可能な値に対応する．定理~\ref{thm:02-commuting}(3) は，互いに可換な（$ST=TS$ を満たす）対角化可能作用素の族が共通の固有基底をもつことを保証しており，可換な物理量は同時に確定値をとる状態（同時固有状態）を構成できるという量子論の原理の有限次元版である．
 \end{physics}
@@ -261,6 +274,16 @@ $\lambda\in\sigma(A)$ に対する固有ベクトル $x=(x_1,\dots,x_n)^{\mathsf
 \]
 となり，両辺を $|x_i|>0$ で割れば $\lambda\in D_i$ を得る．狭義優対角行列ではすべての $i$ で $0\notin D_i$ ゆえ $0\notin\sigma(A)$ となり可逆である（$A^{\mathsf T}$ に適用すれば列和による円板でも同様に成り立つ）．
 \end{proof}
+
+\begin{example}[Gershgorin の円板による固有値の局在化]\label{ex:02-gershgorin-3x3}
+行列 $A=\begin{pmatrix}4&1&0\\0&1&\frac12\\\frac12&0&-3\end{pmatrix}\in M_3(\C)$ の各行に対応する Gershgorin の円板は
+\[
+D_1=\{z\in\C\st|z-4|\le1\},\quad
+D_2=\Bigl\{z\in\C\st|z-1|\le\tfrac12\Bigr\},\quad
+D_3=\Bigl\{z\in\C\st|z+3|\le\tfrac12\Bigr\}
+\]
+である．$A$ のすべての固有値は $D_1\cup D_2\cup D_3$ に含まれ，いずれの円板も原点 $0$ を含まない（$|a_{11}|=4>1$, $|a_{22}|=1>\tfrac12$, $|a_{33}|=3>\tfrac12$）ので，$A$ は狭義優対角行列であり特性多項式を解くことなく可逆とわかる．
+\end{example}
 
 \subsection*{\S\ref{sec:02-4} の演習}
 
