@@ -30,7 +30,10 @@ $f,g$ が $z$ で複素微分可能ならば，$f\pm g$, $fg$, $f/g$（$g(z)\ne0
 
 \subsection{Cauchy--Riemann 方程式}
 
+$\C$ を実 2 次元空間 $\R^2$ と同一視し，$f(x+\ii y)=u(x,y)+\ii v(x,y)$ と実部・虚部に分けると，複素微分可能性は $u,v$ に関する 1 階偏微分方程式系として特徴づけられる．
+
 \begin{theorem}[Cauchy--Riemann 方程式]\label{thm:04-CR}
+\index{Cauchy-Riemannほうていしき@Cauchy--Riemann 方程式}%
 $f=u+\ii v$ を $\R^2$ の開集合 $U$ 上の写像として $z=x+\ii y$ で（実）微分可能とする．$f$ が $z$ で複素微分可能であるための必要十分条件は
 \[
 \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}\qquad(z\text{ において})
@@ -53,8 +56,13 @@ $C^1$ ならば実微分可能（\chref{ch:03} 定理~\ref{thm:03-C1-criterion}�
 \end{proof}
 
 \begin{remark}[Wirtinger 微分]
+\index{Wirtingerびぶん@Wirtinger 微分}%
 $\partial_z\defeq\frac12(\partial_x-\ii\partial_y)$, $\partial_{\bar z}\defeq\frac12(\partial_x+\ii\partial_y)$ とおくと，Cauchy--Riemann 方程式は $\partial_{\bar z}f=0$ と同値であり，このとき $f'=\partial_zf$．
 \end{remark}
+
+\begin{physics}
+正則関数 $f=u+\ii v$ が $C^2$ 級であれば（後に定理~\ref{thm:04-analytic} により正則関数は自動的に $C^\infty$ 級となる），Cauchy--Riemann 方程式と Schwarz の定理（\chref{ch:03} 定理~\ref{thm:03-schwarz}）から $\Delta u=u_{xx}+u_{yy}=v_{yx}-v_{xy}=0$ かつ $\Delta v=0$ が直ちに従う．すなわち正則関数の実部と虚部は $2$ 次元静電ポテンシャルや非圧縮・渦なし完全流体の速度ポテンシャル・流れ関数を与える（\S\ref{sec:04-9}）．
+\end{physics}
 
 \begin{proposition}[正則関数の基本性質]\label{prop:04-holo-basic}
 $U$ を領域，$f\in\mathcal O(U)$ とする．
@@ -74,21 +82,31 @@ $|f|^2=u^2+v^2=c$ が定数の場合，$uu_x+vv_x=0$, $uu_y+vv_y=0$ に CR 方�
 
 \subsection{等角性}
 
+複素数の乗法 $h\mapsto f'(z_0)h$（$f'(z_0)\ne0$）は拡大と回転の合成であるから，正則写像は臨界点以外で局所的に曲線のなす角を保つ．
+
 \begin{proposition}[正則関数の等角性]\label{prop:04-conformal}
+\index{とうかくしゃぞう@等角写像}%
 $f$ が $z_0$ で正則で $f'(z_0)\ne0$ とする．$z_0$ を通る二つの $C^1$ 曲線 $\gamma_1,\gamma_2$（$\gamma_j(0)=z_0$, $\gamma_j'(0)\ne0$）について，像曲線 $f\circ\gamma_j$ の $f(z_0)$ における接ベクトルのなす角は，$\gamma_1,\gamma_2$ の接ベクトルのなす角に（向きも含めて）等しい．ここで接ベクトル $\gamma_j'(0)$ 間の向きを込めたなす角は偏角の差 $\arg\gamma_2'(0)-\arg\gamma_1'(0)\pmod{2\pi}$ で定める．
 \end{proposition}
 \begin{proof}
 $(f\circ\gamma_j)'(0)=f'(z_0)\gamma_j'(0)$．$f'(z_0)$ を掛けることは $|f'(z_0)|$ 倍の拡大と $\arg f'(z_0)$ の回転なので，二つの接ベクトルの偏角の差を変えない．
 \end{proof}
 
+\begin{counterexample}[臨界点での等角性の破綻]\label{cex:04-conformal-fail}
+仮定 $f'(z_0)\ne0$ を落とすと等角性は成り立たない．$f(z)=z^2$ は $z_0=0$ で $f'(0)=0$ であり，原点から角 $\alpha$ をなして出る $2$ 本の半直線 $\gamma_1(t)=t$，$\gamma_2(t)=t(\cos\alpha+\ii\sin\alpha)$（$t\ge0$）は，像 $f(\gamma_1(t))=t^2$，$f(\gamma_2(t))=t^2(\cos2\alpha+\ii\sin2\alpha)$ によって原点でのなす角が $2\alpha$ に $2$ 倍される．
+\end{counterexample}
+
 \subsection{冪級数}
 
+多項式と有理関数を超えて豊富な正則関数を構成する基本手段が冪級数である．後に \S\ref{sec:04-5} で示すように，逆にすべての正則関数は局所的に冪級数で表される．
+
 \begin{theorem}[冪級数は正則]\label{thm:04-power-series}
+\index{しゅうそくはんけい@収束半径}\index{Cauchy-Hadamardのこうしき@Cauchy--Hadamard の公式}%
 冪級数 $\sum_{k\ge0}c_k(z-a)^k$ の\textbf{収束半径}を
 \[
 R\defeq\frac1{\limsup_{k\to\infty}|c_k|^{1/k}}\in[0,\infty]
 \]
-とすると（Cauchy--Hadamard の公式），
+とすると（Cauchy--Hadamard の公式；ここで $1/0\defeq\infty$，$1/\infty\defeq0$ と規約する），
 \begin{enumerate}
 \item $|z-a|<R$ で絶対収束し，$|z-a|\le r<R$ で一様収束する．$|z-a|>R$ では発散する．
 \item 和 $f$ は $D(a,R)$ 上正則で $f'(z)=\sum_{k\ge1}kc_k(z-a)^{k-1}$（収束半径は同じ $R$）．
@@ -100,14 +118,15 @@ R\defeq\frac1{\limsup_{k\to\infty}|c_k|^{1/k}}\in[0,\infty]
 \item 根判定法（\chref{ch:01} 定理~\ref{thm:01-ratio-root}）と M 判定法．$|z-a|>R$ では $|c_k(z-a)^k|\ge1$ が無限個の $k$ で成り立つ．
 \item $a=0$ とする．$\limsup(k|c_k|)^{1/k}=\limsup|c_k|^{1/k}$（$k^{1/k}\to1$）なので項別微分した級数の収束半径も $R$ である．
 
-$|z|,|w|\le r$（$0<r<R$）とすると，$k\ge2$ について
+$|z|,|w|\le r$（$0<r<R$，$w\ne z$）とすると，$k\ge2$ について
 \[
 \frac{w^k-z^k}{w-z}-kz^{k-1}=\sum_{j=0}^{k-1}(w^j-z^j)z^{k-1-j},\qquad|w^j-z^j|\le jr^{j-1}|w-z|
 \]
-より，この量の絶対値は $\le k^2r^{k-2}|w-z|$（$k=0,1$ ではこの量は $0$）．$\sum_{k\ge2}k^2|c_k|r^{k-2}<\infty$ なので
+より，この量の絶対値は $\sum_{j=1}^{k-1}jr^{j-1}|w-z|\cdot r^{k-1-j}=\frac{k(k-1)}{2}r^{k-2}|w-z|\le k^2r^{k-2}|w-z|$ で抑えられる（$k=0,1$ では左辺は $0$）．$\limsup(k^2|c_k|)^{1/k}=1/R<1/r$ より $C\defeq\sum_{k\ge2}k^2|c_k|r^{k-2}<\infty$ なので，
 \[
-\Bigl|\frac{f(w)-f(z)}{w-z}-\sum_kkc_kz^{k-1}\Bigr|\le C|w-z|\to0.
+\Bigl|\frac{f(w)-f(z)}{w-z}-\sum_{k=1}^\infty kc_kz^{k-1}\Bigr|\le C|w-z|\to0\qquad(w\to z)
 \]
+を得る．
 \item (2) を繰り返し，$z=a$ とおく．
 \end{enumerate}
 \end{proof}
@@ -124,6 +143,39 @@ $f(z)=\sum c_k(z-a)^k$ の収束半径を $R>0$ とし，$|b-a|<R$ とすると�
 $(z-a)^k=((z-b)+(b-a))^k$ を二項展開すると，$\sum_k\sum_{n\le k}|c_k|\binom kn|z-b|^n|b-a|^{k-n}=\sum_k|c_k|(|z-b|+|b-a|)^k<\infty$ なので，二重級数の和の順序を交換できる（\chref{ch:01} 定理~\ref{thm:01-double-series}）．係数は定理~\ref{thm:04-power-series}(3)．
 \end{proof}
 
+\begin{example}[中心変更による収束円板の拡大]\label{ex:04-recenter-geom}
+幾何級数 $f(z)=\sum_{k=0}^\infty z^k=\frac{1}{1-z}$ の $a=0$ まわりの収束半径は $R=1$ である．中心を $b=-\frac12$ に移すと，
+\[
+\frac{1}{1-z}=\frac{1}{\frac32-(z+\frac12)}=\frac23\sum_{n=0}^\infty\Bigl(\frac23\Bigr)^n\Bigl(z+\frac12\Bigr)^n
+\]
+となり，命題~\ref{prop:04-recenter} が保証する内接円板の半径 $R-|b-a|=\frac12$ を超えて，実際の収束半径は $\frac32$ まで広がり（特異点 $z=1$ に接する），元の収束円板 $D(0,1)$ の外側へ延長される（図~\ref{fig:04-recenter}）．
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.35,>=Stealth]
+  % 実際の拡大収束円板 D(-1/2, 3/2)
+  \draw[thick,dashed,blue!75!black,fill=blue!5] (-0.5,0) circle (1.5);
+  % 元の収束円板 D(0,1)
+  \draw[thick,black!80,fill=black!6,fill opacity=0.6] (0,0) circle (1.0);
+  % 保証される内接円板 D(-1/2, 1/2)
+  \draw[thick,green!50!black] (-0.5,0) circle (0.5);
+  % 座標軸
+  \draw[->,black!55] (-2.35,0) -- (1.75,0) node[right,font=\footnotesize] {$\Re z$};
+  \draw[->,black!55] (0,-1.8) -- (0,1.8) node[above,font=\footnotesize] {$\Im z$};
+  % 代表点
+  \fill[black] (0,0) circle (1.5pt) node[below right,font=\footnotesize] {$0$};
+  \fill[blue!75!black] (-0.5,0) circle (1.5pt) node[below,font=\footnotesize] {$b=-\frac12$};
+  \fill[red!75!black] (1,0) circle (1.8pt) node[above right,font=\footnotesize,red!75!black] {$1$};
+  % ラベル
+  \node[font=\footnotesize,black!80] at (0.62,0.92) {$D(0,1)$};
+  \node[font=\footnotesize,green!45!black] at (-0.5,0.66) {$D(b,\frac12)$};
+  \node[font=\footnotesize,blue!75!black] at (-1.55,1.28) {$D(b,\frac32)$};
+\end{tikzpicture}
+\caption{冪級数の中心変更（命題~\ref{prop:04-recenter}・例~\ref{ex:04-recenter-geom}）．$b=-\frac12$ まわりの再展開は，保証される内接円板 $D(b,\frac12)$ を超えて特異点 $z=1$ に接する円板 $D(b,\frac32)$ まで収束する．}
+\label{fig:04-recenter}
+\end{figure}
+
 \begin{remark}[内接円板と解析接続への見通し]
 命題~\ref{prop:04-recenter} の半径 $R-|b-a|$ は，$b$ を中心とし元の収束円板 $D(a,R)$ に内接する最大円板の半径である．実際には $b$ を中心に再展開した冪級数の収束半径は $R-|b-a|$ より真に大きくなり得て，元の収束円板の外側へ関数を延長できることがある（これが \S\ref{sec:04-10} で扱う\textbf{解析接続}の基本機構である）．
 \end{remark}
@@ -131,22 +183,22 @@ $(z-a)^k=((z-b)+(b-a))^k$ を二項展開すると，$\sum_k\sum_{n\le k}|c_k|\b
 \subsection*{\S\ref{sec:04-2} の演習}
 
 \begin{exercise}\label{ex:04-s2-CR-polar}
-極座標 $z=r(\cos\theta+\ii\sin\theta)$ で Cauchy--Riemann 方程式が $u_r=\frac1rv_\theta$, $v_r=-\frac1ru_\theta$ となることを示せ．
+極座標 $z=r(\cos\theta+\ii\sin\theta)$（$r>0$）で Cauchy--Riemann 方程式が $u_r=\frac1rv_\theta$, $v_r=-\frac1ru_\theta$ となることを示せ．
 \end{exercise}
 \begin{solution}
-連鎖律 $u_r=\cos\theta u_x+\sin\theta u_y$, $u_\theta=-r\sin\theta u_x+r\cos\theta u_y$ などに CR を代入する．
+連鎖律より $u_r=\cos\theta\,u_x+\sin\theta\,u_y$，$v_r=\cos\theta\,v_x+\sin\theta\,v_y$，$u_\theta=-r\sin\theta\,u_x+r\cos\theta\,u_y$，$v_\theta=-r\sin\theta\,v_x+r\cos\theta\,v_y$ である．これに Cauchy--Riemann 方程式 $u_x=v_y$, $u_y=-v_x$ を代入すると $v_\theta=r(\sin\theta\,u_y+\cos\theta\,u_x)=ru_r$，$u_\theta=-r(\sin\theta\,v_y+\cos\theta\,v_x)=-rv_r$ となり，$r>0$ で割って $u_r=\frac1rv_\theta$，$v_r=-\frac1ru_\theta$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s2-radius}
 $\sum_{k\ge1}z^{k!}$，$\sum k^kz^k$，$\sum z^k/k^2$ の収束半径を求めよ．
 \end{exercise}
 \begin{solution}
-$1$，$0$，$1$．
+Cauchy--Hadamard の公式（定理~\ref{thm:04-power-series}）より，順に：非零係数 $c_{k!}=1$ ゆえ $\limsup_{n\to\infty}|c_n|^{1/n}=1$ より $R=1$；$|k^k|^{1/k}=k\to\infty$ より $R=0$；$|k^{-2}|^{1/k}=(k^{1/k})^{-2}\to1$ より $R=1$．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s2-zbar}
 $f(z)=|z|^2$ は原点でのみ複素微分可能であり，どの開集合上でも正則でないことを示せ．
 \end{exercise}
 \begin{solution}
-$u=x^2+y^2$, $v=0$ で CR は $2x=0$, $2y=0$．
+$u=x^2+y^2$, $v=0$ は $C^\infty$ 級（特に実微分可能）であり，Cauchy--Riemann 方程式は $2x=0$, $2y=0$ すなわち $z=0$ のみで成り立つ．定理~\ref{thm:04-CR} より $f$ は原点でのみ複素微分可能であり，原点のどの開近傍にも $z\ne0$ が含まれるため，いかなる開集合上でも正則でない．
 \end{solution}
