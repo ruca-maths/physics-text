@@ -2,14 +2,14 @@
 
 本節では，多重線形写像を線形化する普遍性によってテンソル積を定義し，その存在と一意性・基底・基本同型を確立したうえで，テンソル代数・対称代数・外積代数を構成する．
 
-\begin{definition}[多重線形写像と双線形写像]
-\index{たじゅうせんけいしゃぞう@多重線形写像}\index{そうせんけいしゃぞう@双線形写像}%
+\begin{definition}[多重線形写像と双線形写像]\label{def:07-multilinear}
+\index{たじゅうせんけいしゃぞう@多重線形写像}\index{そうせんけいしゃぞう@双線形写像}\index{こうたいたじゅうせんけいしゃぞう@交代 $k$ 重線形写像}%
 $\K$-線形空間 $V_1,\dots,V_k,U$ について，写像 $f\colon V_1\times\cdots\times V_k\to U$ が各変数について線形であるとき（他の $k-1$ 個の変数を固定した写像 $V_i\to U$ がすべて線形写像であるとき），$f$ を\textbf{$k$ 重線形写像}（\textbf{多重線形写像}）という．特に $k=2$ のとき\textbf{双線形写像}という（$U=\K$ の場合が \chref{ch:02} 定義~\ref{def:02-bilinear} の双線形形式である）．$V_1=\dots=V_k=V$ で，任意の二つの変数が等しいとき $0$ になるものを\textbf{交代 $k$ 重線形写像}という．
 \end{definition}
 
 直積 $V\times W$ 上の双線形写像は線形写像ではないため，線形代数の道具を直接には適用しにくい．そこで「任意の双線形写像を一意の線形写像へ無損失に翻訳（線形化）できる最も自由な線形空間」としてテンソル積を特徴づける．
 
-\begin{definition}[テンソル積]
+\begin{definition}[テンソル積]\label{def:07-tensor-product}
 \index{てんそるせき@テンソル積}\index{ふへんせい@普遍性}\index{じゅんすいてんそる@純粋テンソル}%
 $\K$-線形空間 $V,W$ の\textbf{テンソル積}とは，線形空間 $V\otimes W$ と双線形写像 $\otimes\colon V\times W\to V\otimes W$ の組で，次の\textbf{普遍性}をもつものをいう：任意の線形空間 $U$ と双線形写像 $\beta\colon V\times W\to U$ に対し，線形写像 $\tilde\beta\colon V\otimes W\to U$ で $\tilde\beta(v\otimes w)=\beta(v,w)$ となるものが一意に存在する．$v\otimes w$（$v\in V$, $w\in W$）の形の元を\textbf{純粋テンソル}という．
 \[
@@ -27,10 +27,10 @@ V\times W\arrow[r,"\otimes"]\arrow[dr,"\beta"'] & V\otimes W\arrow[d,dashed,"\ex
 
 \emph{一意性．} 二つのテンソル積 $(T,\otimes)$, $(T',\otimes')$ について，普遍性から $\phi\colon T\to T'$, $\psi\colon T'\to T$ が得られ，$\psi\phi$ と $\mathrm{id}_T$ はともに $\otimes$ を $\otimes$ に移すので普遍性の一意性から等しい（米田の補題，後の \chref{ch:06} 系~\ref{cor:06-yoneda-embedding} の特別な場合）．同様に $\phi\psi=\mathrm{id}_{T'}$．
 
-\emph{基底．} $v\otimes w$ を双線形に展開すれば $(v_i\otimes w_j)$ が張ることがわかる．一次独立性：$(i_0,j_0)$ について，命題~\ref{prop:07-basis-extension}(2) により基底上で $v_{i_0}^*(v_i)=\delta_{ii_0}$, $w_{j_0}^*(w_j)=\delta_{jj_0}$ と定まる線形汎関数 $v_{i_0}^*\in V^*$, $w_{j_0}^*\in W^*$ をとり，双線形写像 $\beta(v,w)\defeq v_{i_0}^*(v)w_{j_0}^*(w)$ を考えると $\tilde\beta(v_i\otimes w_j)=\delta_{ii_0}\delta_{jj_0}$．
+\emph{基底．} $v\otimes w$ を双線形に展開すれば $(v_i\otimes w_j)$ が張ることがわかる．一次独立性：$(i_0,j_0)$ について，命題~\ref{prop:07-basis-extension}(2) により基底上で $v_{i_0}^*(v_i)=\delta_{ii_0}$, $w_{j_0}^*(w_j)=\delta_{jj_0}$ と定まる線形汎関数 $v_{i_0}^*\in V^*$, $w_{j_0}^*\in W^*$ をとり，双線形写像 $\beta_{i_0,j_0}(v,w)\defeq v_{i_0}^*(v)w_{j_0}^*(w)$ を考えると，普遍性で誘導される線形写像 $\tilde\beta_{i_0,j_0}\colon V\otimes W\to\K$ は $\tilde\beta_{i_0,j_0}(v_i\otimes w_j)=\delta_{ii_0}\delta_{jj_0}$ を満たす．したがって有限和 $\sum_{(i,j)}c_{ij}(v_i\otimes w_j)=0$ の両辺に $\tilde\beta_{i_0,j_0}$ を適用すれば $c_{i_0j_0}=0$ が得られ，一次独立性が従う．
 \end{proof}
 
-\begin{remark}[計算規則と直和との違い]
+\begin{remark}[計算規則と直和との違い]\label{rem:07-tensor-vs-directsum}
 $\otimes$ の双線形性から $(v_1+v_2)\otimes w=v_1\otimes w+v_2\otimes w$，$(av)\otimes w=a(v\otimes w)=v\otimes(aw)$，$0\otimes w=0$ が従う（例えば $\R^2\otimes\R^2$ では $(e_1+e_2)\otimes(e_1-e_2)=e_1\otimes e_1-e_1\otimes e_2+e_2\otimes e_1-e_2\otimes e_2$）．直和 $V\oplus W$ では次元が和であり $(av,aw)=a(v,w)$ であるのに対し，テンソル積では次元が積であり $(av)\otimes(aw)=a^2(v\otimes w)$ となる点に注意する．
 \end{remark}
 
@@ -41,20 +41,22 @@ $\otimes$ の双線形性から $(v_1+v_2)\otimes w=v_1\otimes w+v_2\otimes w$�
 が存在する（後者は後の \chref{ch:06} 例~\ref{ex:06-adjunctions}(2) の随伴）．$V$ が有限次元ならば $V^*\otimes W\to\Hom(V,W)$, $\varphi\otimes w\mapsto\varphi(\cdot)w$ は同型である．
 \end{proposition}
 \begin{proof}
-いずれも普遍性から線形写像と逆写像を構成して同型を確かめる．例えば $V\otimes W\cong W\otimes V$ では，双線形写像 $(v,w)\mapsto w\otimes v$ の普遍性から線形写像 $\Phi\colon V\otimes W\to W\otimes V$（$v\otimes w\mapsto w\otimes v$）が，同様に $\Psi\colon W\otimes V\to V\otimes W$（$w\otimes v\mapsto v\otimes w$）が得られ，$\Psi\Phi$ と $\Phi\Psi$ は純粋テンソルを固定するので恒等写像である．結合律・$\K\otimes V\cong V$・随伴同型も同様である．
+いずれも普遍性から線形写像と逆写像を構成して同型を確かめる．例えば $V\otimes W\cong W\otimes V$ では，双線形写像 $(v,w)\mapsto w\otimes v$ の普遍性から線形写像 $\Phi\colon V\otimes W\to W\otimes V$（$v\otimes w\mapsto w\otimes v$）が，同様に $\Psi\colon W\otimes V\to V\otimes W$（$w\otimes v\mapsto v\otimes w$）が得られ，$\Psi\Phi$ と $\Phi\Psi$ は純粋テンソルを固定するので恒等写像である．結合律・$\K\otimes V\cong V$ も同様である．随伴同型 $\Hom(U\otimes V,W)\cong\Hom(U,\Hom(V,W))$ は，$f\in\Hom(U\otimes V,W)$ に $u\mapsto(v\mapsto f(u\otimes v))$ を対応させ，逆に $g\in\Hom(U,\Hom(V,W))$ には双線形写像 $(u,v)\mapsto g(u)(v)$ の普遍性で誘導される $\tilde g\in\Hom(U\otimes V,W)$ を対応させることで互いに逆の線形写像を得る．
 
-最後の写像については，$V$ が有限次元ならば基底 $(v_i)$ と双対基底 $(v_i^*)$ を用いて $T\mapsto\sum_i v_i^*\otimes Tv_i$ が逆写像を与える．
+最後の写像 $\Theta\colon V^*\otimes W\to\Hom(V,W)$, $\varphi\otimes w\mapsto\varphi(\cdot)w$ について，$V$ が有限次元ならば基底 $(v_i)$ と双対基底 $(v_i^*)$ を用いて $\Theta^{-1}(T)\defeq\sum_i v_i^*\otimes Tv_i$ とおく．実際，$\Theta(\sum_i v_i^*\otimes Tv_i)(v)=\sum_i v_i^*(v)Tv_i=T(\sum_i v_i^*(v)v_i)=Tv$ であり，$\Theta^{-1}(\Theta(\varphi\otimes w))=\sum_i v_i^*\otimes(\varphi(v_i)w)=(\sum_i \varphi(v_i)v_i^*)\otimes w=\varphi\otimes w$ となるため，互いに逆写像である．
 \end{proof}
 
-\begin{remark}
+\begin{remark}[無限次元での有限階数写像]\label{rem:07-tensor-finiterank}
 $V$ が無限次元のとき，写像 $V^*\otimes W\to\Hom(V,W)$ の像は有限階数（像が有限次元）の線形写像に限られる．特に $W=V$ のとき恒等写像 $\mathrm{id}_V$ は像に含まれず，全射にならない．
 \end{remark}
 
-\begin{definition}[テンソル代数・対称代数・外積代数]
+テンソル積を繰り返し適用して任意の階数のテンソルを一つの代数にまとめ，さらに対称性・反対称性の関係式で割ることで，物理に頻出する対称代数と外積代数が得られる．
+
+\begin{definition}[テンソル代数・対称代数・外積代数]\label{def:07-tensor-algebra}
 \index{てんそるだいすう@テンソル代数}\index{たいしょうだいすう@対称代数}\index{がいせきだいすう@外積代数}\index{じすうつきだいすう@次数付き代数}\index{せいじ@斉次}\index{じすうつきかかん@次数付き可換}%
 \begin{itemize}
-\item \textbf{次数付き代数}：$\K$-代数 $A$ が線形空間として外部直和 $A=\bigoplus_{k\ge0}A^k$（有限個の成分を除き $0$ である族の空間，後の \chref{ch:06} 例~\ref{ex:06-limits}(1)）に分解され $A^kA^l\subset A^{k+l}$ を満たすもの．$A^k$ の元を次数 $k$ の\textbf{斉次}元といい，各 $a\in A^k$, $b\in A^l$ について $ab=(-1)^{kl}ba$ を満たすとき\textbf{次数付き可換代数}という．斉次元で生成される両側イデアル $I$ は $I=\bigoplus_{k\ge0}(I\cap A^k)$ を満たすため，商代数 $A/I$ も $\bigoplus_{k\ge0}A^k/(I\cap A^k)$ と次数づけられる．
-\item \textbf{テンソル代数}：$T^0V=\K$, $T^kV=V^{\otimes k}$ とし，$T(V)=\bigoplus_{k\ge0}T^kV$ に $(v_1\otimes\cdots\otimes v_k)(w_1\otimes\cdots\otimes w_l)=v_1\otimes\cdots\otimes w_l$（$\K$ からの元にはスカラー倍）で積を入れた次数付き代数．
+\item \textbf{次数付き代数}：$\K$-代数 $A$ が線形空間として外部直和 $A=\bigoplus_{k\ge0}A^k$（有限個の成分を除き $0$ である族の空間，後の \chref{ch:06} 例~\ref{ex:06-limits}(1)）に分解され $A^kA^l\subset A^{k+l}$ を満たすものをいう．$A^k$ の元を次数 $k$ の\textbf{斉次}元といい，各 $a\in A^k$, $b\in A^l$ について $ab=(-1)^{kl}ba$ を満たすとき\textbf{次数付き可換代数}という．斉次元で生成される両側イデアル $I$ は $I=\bigoplus_{k\ge0}(I\cap A^k)$ を満たすため，商代数 $A/I$ も $\bigoplus_{k\ge0}A^k/(I\cap A^k)$ と次数づけられる．
+\item \textbf{テンソル代数}：$T^0V=\K$, $T^kV=V^{\otimes k}$ とし，$T(V)=\bigoplus_{k\ge0}T^kV$ に $(v_1\otimes\cdots\otimes v_k)(w_1\otimes\cdots\otimes w_l)=v_1\otimes\cdots\otimes w_l$（$\K$ からの元にはスカラー倍）で積を入れた次数付き代数をいう．
 \item \textbf{対称代数・外積代数}：$T(V)$ を $v\otimes w-w\otimes v$（$v,w\in V$）の生成する両側イデアルで割った商を\textbf{対称代数} $S(V)$（積は並置で表す），$v\otimes v$（$v\in V$）の生成する両側イデアル $I$ で割った商を\textbf{外積代数} $\Lambda(V)$（積を $\wedge$ と書く）という．生成元が次数 $2$ の斉次元なので，$T^kV$ の像を $S^kV$, $\Lambda^kV$ と書くと $S(V)=\bigoplus_{k\ge0}S^kV$, $\Lambda(V)=\bigoplus_{k\ge0}\Lambda^kV$ と次数づけられる（$S^0V=\Lambda^0V=\K$）．
 \end{itemize}
 外積代数では任意の $v,w\in V$ に対し $0=(v+w)\wedge(v+w)=v\wedge v+v\wedge w+w\wedge v+w\wedge w=v\wedge w+w\wedge v$ より $v\wedge w=-w\wedge v$ が自動的に従い，帰納的に $\alpha\in\Lambda^kV$, $\beta\in\Lambda^lV$ について $\alpha\wedge\beta=(-1)^{kl}\beta\wedge\alpha$（次数付き可換性）が成り立つ．
@@ -63,17 +65,27 @@ $V$ が無限次元のとき，写像 $V^*\otimes W\to\Hom(V,W)$ の像は有限
 \begin{proposition}[普遍性]\label{prop:07-algebra-universal}
 \begin{enumerate}
 \item 線形写像 $f\colon V\to A$（$A$ は $\K$-代数）は代数準同型 $T(V)\to A$ に一意に延長される．
-\item $f(v)^2=0$ がすべての $v\in V$ で成り立つならば $f$ は $\Lambda(V)\to A$ に一意に延長される．
+\item $f(v)^2=0$ がすべての $v\in V$ で成り立つならば $f$ は $\Lambda(V)\to A$ に一意に延長される（図~\ref{fig:07-algebra-universal}）．
 \item $\Lambda^kV$ から $U$ への線形写像は，交代 $k$ 重線形写像 $V^k\to U$（二つの変数が等しいと $0$）と一対一に対応する．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $T^0V=\K$ 上では $1\mapsto 1_A$ と定め，$k\ge1$ では $v_1\otimes\cdots\otimes v_k\mapsto f(v_1)\cdots f(v_k)$ は $k$ 重線形写像から誘導される（テンソル積の普遍性を繰り返す）．
-
-(2) (1) の準同型は $I$ を消すので商に誘導される．
-
-(3) $I\cap T^kV$ は $a\otimes v\otimes v\otimes b$ の形の元で張られ，$\Lambda^kV$ への写像 $(v_1,\ldots,v_k)\mapsto v_1\wedge\cdots\wedge v_k$ は交代的である（隣接する二変数の入れ替えで符号が変わり，隣接でない二変数は入れ替えを繰り返して隣接させる）．交代 $k$ 重線形写像は $T^kV$ 上の線形写像を誘導し，それは $a\otimes v\otimes v\otimes b$ を $0$ に移すので $\Lambda^kV$ に降りる．
+\begin{enumerate}[label=(\arabic*)]
+\item $T^0V=\K$ 上では $1\mapsto 1_A$ と定め，$k\ge1$ では $k$ 重線形写像 $(v_1,\dots,v_k)\mapsto f(v_1)\cdots f(v_k)$ に対しテンソル積の普遍性を繰り返し適用して線形写像 $T^kV\to A$, $v_1\otimes\cdots\otimes v_k\mapsto f(v_1)\cdots f(v_k)$ を得る．直和の普遍性によりこれらを合わせた線形写像 $\tilde f\colon T(V)\to A$ は純粋テンソル上で積を保つため代数準同型であり，$V$ が $T(V)$ を代数として生成することから一意性も従う．
+\item (1) で得た代数準同型 $\tilde f\colon T(V)\to A$ は各生成元 $v\otimes v$ を $f(v)^2=0$ に移すため両側イデアル $I$ 全体を $0$ に移す．よって商代数 $\Lambda(V)=T(V)/I$ 上の代数準同型へ一意に誘導される．
+\item 両側イデアル $I$ の次数 $k$ 成分 $I\cap T^kV$ は $a\otimes v\otimes v\otimes b$（$a\in T^pV$, $b\in T^qV$, $p+q+2=k$）の形の元で張られる．自然な写像 $(v_1,\dots,v_k)\mapsto v_1\wedge\cdots\wedge v_k$ は，隣接する二変数の入れ替えで符号が変わり（$v\wedge w=-w\wedge v$），一般の二変数が等しいときも隣接入れ替えを繰り返して隣接させれば $v\wedge v=0$ から $0$ となるため交代 $k$ 重線形写像である．逆に任意の交代 $k$ 重線形写像 $g\colon V^k\to U$ は $T^kV$ 上の線形写像 $\tilde g\colon T^kV\to U$ を一意に誘導し，各生成元 $a\otimes v\otimes v\otimes b$ には隣接する等しい二変数 $v,v$ が現れるため $\tilde g(a\otimes v\otimes v\otimes b)=0$ となる．よって $\tilde g$ は $\Lambda^kV=T^kV/(I\cap T^kV)$ 上の線形写像へ一意に降りる．
+\end{enumerate}
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=3.4em,row sep=2.8em]
+V \arrow[r,"\iota"] \arrow[dr,"f"'] & T(V) \arrow[r,"\pi"] \arrow[d,dashed,"\exists!\,\tilde f"] & \Lambda(V) \arrow[dl,dashed,"\exists!\,\bar f"] \\
+& A &
+\end{tikzcd}
+\caption{テンソル代数 $T(V)$ と外積代数 $\Lambda(V)$ の普遍性（命題~\ref{prop:07-algebra-universal}）：任意の線形写像 $f\colon V\to A$ は代数準同型 $\tilde f\colon T(V)\to A$ に一意に延長され，すべての $v\in V$ で $f(v)^2=0$ を満たすとき商写像 $\pi$ を経由して $\bar f\colon\Lambda(V)\to A$ へ一意に降りる．}
+\label{fig:07-algebra-universal}
+\end{figure}
 
 \begin{theorem}[外積代数の次元と行列式]\label{thm:07-exterior}$\dim V=n$，$(e_1,\dots,e_n)$ を基底とする．$I=\{i_1<\cdots<i_k\}$ について $e_I=e_{i_1}\wedge\cdots\wedge e_{i_k}$ とおくと，$0\le k\le n$ について $(e_I)_{|I|=k}$ は $\Lambda^kV$ の基底であり（$e_\emptyset=1$），$\dim\Lambda^kV=\binom nk$．$k>n$ ならば $\Lambda^kV=0$．したがって $\dim\Lambda(V)=\sum_{k=0}^n\binom nk=2^n$．
 特に $\Lambda^nV$ は 1 次元で，$T\in\End(V)$ について $\Lambda^nT(v_1\wedge\cdots\wedge v_n)\defeq Tv_1\wedge\cdots\wedge Tv_n$ は $\det T$ 倍写像である．
@@ -83,36 +95,30 @@ $V$ が無限次元のとき，写像 $V^*\otimes W\to\Hom(V,W)$ の像は有限
 
 \emph{一次独立性．} $J=\{j_1<\cdots<j_k\}$ を固定し，$\omega_J(v_1,\dots,v_k)\defeq\det\bigl(e_{j_a}^*(v_b)\bigr)_{a,b}$（$k\times k$ 小行列式）とおく．これは交代 $k$ 重線形（\chref{ch:02} 定理~\ref{thm:02-det}）なので，命題~\ref{prop:07-algebra-universal}(3) により線形写像 $\tilde\omega_J\colon\Lambda^kV\to\K$ を誘導し，$\tilde\omega_J(e_I)=\delta_{IJ}$．
 
-\emph{行列式．} $\Lambda^nV$ は $e_1\wedge\cdots\wedge e_n\ne0$ で張られる．$\Lambda^nT$ はスカラー $c$ 倍で，$\tilde\omega\colon\Lambda^nV\to\K$ を $\omega\in\Lambda^n(V^*)$（\chref{ch:02} の交代形式）から誘導すれば $\omega(Tv_1,\ldots,Tv_n)=c\,\omega(v_1,\ldots,v_n)$ となり，\chref{ch:02} の定義から $c=\det T$．
+\emph{行列式．} $(v_1,\dots,v_n)\mapsto Tv_1\wedge\cdots\wedge Tv_n$ は交代 $n$ 重線形なので命題~\ref{prop:07-algebra-universal}(3) より線形写像 $\Lambda^nT\in\End(\Lambda^nV)$ が well-defined に定まる．$\Lambda^nV$ は $e_1\wedge\cdots\wedge e_n\ne0$ で張られる $1$ 次元空間なので $\Lambda^nT$ はあるスカラー $c$ 倍であり，$\tilde\omega\colon\Lambda^nV\to\K$ を $\omega\in\Lambda^n(V^*)$（\chref{ch:02} の交代形式）から誘導すれば $\omega(Tv_1,\ldots,Tv_n)=c\,\omega(v_1,\ldots,v_n)$ となり，\chref{ch:02} の定義から $c=\det T$．
 \end{proof}
 
-\begin{remark}[偶数次の外積では $\alpha\wedge\alpha\ne 0$ になり得る]
+\begin{example}[$\R^3$ の外積代数]\label{ex:07-exterior-r3}
+$V=\R^3$（標準基底 $e_1,e_2,e_3$）では $\Lambda(\R^3)=\Lambda^0\R^3\oplus\Lambda^1\R^3\oplus\Lambda^2\R^3\oplus\Lambda^3\R^3$ の各次数成分の次元はそれぞれ $\binom30=1$, $\binom31=3$, $\binom32=3$, $\binom33=1$（総次元 $2^3=8$）である．$1$ 次元空間 $\Lambda^3\R^3=\R(e_1\wedge e_2\wedge e_3)$ は符号付き体積要素に対応し，$3$ 次元空間 $\Lambda^2\R^3=\spn\{e_2\wedge e_3,e_3\wedge e_1,e_1\wedge e_2\}$ はベクトル積と対応する（演習~\ref{ex:07-s4-cross}）．
+\end{example}
+
+\begin{remark}[偶数次の外積では $\alpha\wedge\alpha\ne 0$ になり得る]\label{rem:07-even-wedge}
 $\alpha\wedge\alpha=0$ は次数 $1$（より一般に奇数次）の斉次元や純粋な元 $v_1\wedge\cdots\wedge v_k$ では成り立つが，偶数次の一般の元では成り立たない．実際，$\R^4$ 上の $\alpha=e_1\wedge e_2+e_3\wedge e_4\in\Lambda^2\R^4$ に対しては $\alpha\wedge\alpha=e_1\wedge e_2\wedge e_3\wedge e_4+e_3\wedge e_4\wedge e_1\wedge e_2=2\,e_1\wedge e_2\wedge e_3\wedge e_4\ne 0$ である．
 \end{remark}
 
-\begin{remark}
+\begin{remark}[行列式の関手性]\label{rem:07-det-functor}
 こうして行列式は「$n$ 次の外積代数への誘導作用」という普遍的な（基底によらない）特徴づけをもつ．$\Lambda^{\bullet}$ は $\cat{Vect}_\K$ から次数付き可換代数の圏への関手であり，$\det(ST)=\det S\det T$ は関手性 $\Lambda^n(ST)=\Lambda^nS\,\Lambda^nT$ にほかならない．
 \end{remark}
 
-\begin{physics}
-\textbf{「テンソルは変換則に従う量」の意味．}
-$V$ の基底 $(e_i)$ と双対基底 $(e^i)$ をとると，$(p,q)$ 型テンソル $T\in V^{\otimes p}\otimes(V^*)^{\otimes q}$ は
-$T=\sum T^{i_1\cdots i_p}{}_{j_1\cdots j_q}\,e_{i_1}\otimes\cdots\otimes e^{j_q}$ と一意に展開される（定理~\ref{thm:07-tensor}）．基底を $e'_i=\sum_k(\Lambda^{-1})^k{}_ie_k$ に取り替えると，双対基底の定義 $e'^i(e'_j)=\delta^i_j$ より $e'^i=\sum_k\Lambda^i{}_ke^k$（実際 $\sum_k\Lambda^i{}_k e^k\bigl(\sum_l(\Lambda^{-1})^l{}_j e_l\bigr)=\sum_k\Lambda^i{}_k(\Lambda^{-1})^k{}_j=\delta^i_j$）となる．これを逆向きに解いた $e_k=\sum_i\Lambda^i{}_k e'_i$，$e^l=\sum_j(\Lambda^{-1})^l{}_j e'^j$ を $(1,1)$ 型テンソル $T=\sum_{k,l}T^k{}_l\,e_k\otimes e^l$ に代入して $e'_i\otimes e'^j$ の係数を比較すると，同じ $T$ の新基底での成分は $T'^{i}{}_{j}=\sum_{k,l}\Lambda^i{}_k(\Lambda^{-1})^l{}_jT^k{}_l$ と定まる．
-「変換則に従う量」とは，基底の取り替えに伴って成分がこのように変わる成分の族のことであり，それは基底によらない一つの元 $T$ を各基底で表示したものと一対一に対応する．すなわち物理流の定義と普遍性による定義は同値であり，後者は「何が変換しているのか」に答える．多様体上のテンソル場（\chref{ch:18} \S\ref{sec:18-2}）では，$V$ を各点の接空間 $T_pM$ とし，基底を座標の偏微分 $\partial/\partial x^i$ にとる．
-
-\textbf{合成系と外積代数．}
-量子力学では，二つの系の合成系の状態空間はテンソル積 $\Hil_1\otimes\Hil_2$（Hilbert 空間としての完備化，\chref{ch:09}）であり，純粋テンソル $\psi_1\otimes\psi_2$ で書けない状態が\emph{もつれた状態}である（演習~\ref{ex:07-entangled}）．同種粒子の系は対称テンソル（Bose 粒子）または反対称テンソル $\Lambda^n\Hil$（Fermi 粒子）の空間に住み，Pauli の排他原理は $v\wedge v=0$ という外積代数の関係式そのものである（\chref{ch:62} の Fock 空間）．
-\end{physics}
-
 \begin{proposition}[線形写像のテンソル積]\label{prop:07-tensor-maps}
-線形写像 $S\colon V\to V'$, $T\colon W\to W'$ について，線形写像 $S\otimes T\colon V\otimes W\to V'\otimes W'$ で $(S\otimes T)(v\otimes w)=Sv\otimes Tw$ となるものがただ一つ存在し，$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$．有限次元で基底をとると，$S\otimes T$ の行列は Kronecker 積
+線形写像 $S\colon V\to V'$, $T\colon W\to W'$ について，線形写像 $S\otimes T\colon V\otimes W\to V'\otimes W'$ で $(S\otimes T)(v\otimes w)=Sv\otimes Tw$ となるものがただ一つ存在し，$(S\otimes T)(S'\otimes T')=SS'\otimes TT'$．有限次元で基底をとると，$S\otimes T$ の行列は \textbf{Kronecker 積}\index{Kroneckerせき@Kronecker 積}
 \[
 A\otimes B=\begin{pmatrix}a_{11}B&\cdots&a_{1n}B\\\vdots&&\vdots\\a_{m1}B&\cdots&a_{mn}B\end{pmatrix}
 \]
-である．さらに $V'=V$, $W'=W$（$S\in\End(V)$, $T\in\End(W)$）のとき $\tr(S\otimes T)=\tr S\tr T$，$\det(S\otimes T)=(\det S)^{\dim W}(\det T)^{\dim V}$．
+である．さらに $V,W$ が有限次元で $V'=V$, $W'=W$（$S\in\End(V)$, $T\in\End(W)$）のとき $\tr(S\otimes T)=\tr S\tr T$，$\det(S\otimes T)=(\det S)^{\dim W}(\det T)^{\dim V}$．
 \end{proposition}
 \begin{proof}
-$(v,w)\mapsto Sv\otimes Tw$ は双線形なので普遍性．合成の式は純粋テンソル上で一致．行列は基底 $v_i\otimes w_j$ を辞書式に並べて読む．$\tr$ は対角成分 $a_{ii}b_{jj}$ の和．$\det$：$S\otimes T=(S\otimes I)(I\otimes T)$，$I\otimes T$ は $T$ の行列を $\dim V$ 個並べたブロック対角，$S\otimes I$ は基底の並べ替えで同様．
+写像 $(v,w)\mapsto Sv\otimes Tw$ は双線形なので，テンソル積の普遍性により線形写像 $S\otimes T$ が一意に存在する．合成については $((S\otimes T)(S'\otimes T'))(v\otimes w)=SS'v\otimes TT'w=(SS'\otimes TT')(v\otimes w)$ より純粋テンソル上で一致するため等しい．有限次元で基底 $v_i\otimes w_j$ を辞書式に並べると表現行列は Kronecker 積 $A\otimes B$ となり，$V'=V$, $W'=W$ のときトレースは対角成分の和 $\sum_{i,j}a_{ii}b_{jj}=(\sum_i a_{ii})(\sum_j b_{jj})=\tr S\tr T$ に等しい．行列式は分解 $S\otimes T=(S\otimes I_W)(I_V\otimes T)$ を用いる：$I_V\otimes T$ の行列は $T$ の行列を $\dim V$ 個並べたブロック対角行列なので $\det(I_V\otimes T)=(\det T)^{\dim V}$ であり，$S\otimes I_W$ も基底を $(w_j,v_i)$ の辞書式順へ並べ替える相似変換により $S$ の行列を $\dim W$ 個並べたブロック対角行列となるため $\det(S\otimes I_W)=(\det S)^{\dim W}$ である．よって $\det(S\otimes T)=(\det S)^{\dim W}(\det T)^{\dim V}$ を得る．
 \end{proof}
 
 \begin{proposition}[対称テンソルの次元]\label{prop:07-sym-dim}
@@ -126,6 +132,16 @@ $\dim V=n$ ならば $\dim S^kV=\binom{n+k-1}k$ で，$e_{i_1}\cdots e_{i_k}$（
 
 \emph{基底と次元．} $\Phi$ は $S^kV$ を $k$ 次斉次多項式の空間に移し，$e_{i_1}\cdots e_{i_k}$ を単項式 $x_{i_1}\cdots x_{i_k}$ に移す．単項式は一次独立なので $e_{i_1}\cdots e_{i_k}$（$i_1\le\dots\le i_k$）は $S^kV$ の基底である．個数は，$1\le i_1\le\dots\le i_k\le n$ に $j_r\defeq i_r+r-1$（$1\le r\le k$）を対応させる全単射により $\{1,\dots,n+k-1\}$ の $k$ 元部分集合 $1\le j_1<\dots<j_k\le n+k-1$ の個数（重複組合せ）$\binom{n+k-1}k$ に等しい．
 \end{proof}
+
+\begin{physics}
+\textbf{「テンソルは変換則に従う量」の意味．}
+$V$ の基底 $(e_i)$ と双対基底 $(e^i)$ をとると，$(p,q)$ 型テンソル $T\in V^{\otimes p}\otimes(V^*)^{\otimes q}$ は
+$T=\sum T^{i_1\cdots i_p}{}_{j_1\cdots j_q}\,e_{i_1}\otimes\cdots\otimes e^{j_q}$ と一意に展開される（定理~\ref{thm:07-tensor}）．基底を $e'_i=\sum_k(\Lambda^{-1})^k{}_ie_k$ に取り替えると，双対基底の定義 $e'^i(e'_j)=\delta^i_j$ より $e'^i=\sum_k\Lambda^i{}_ke^k$（実際 $\sum_k\Lambda^i{}_k e^k\bigl(\sum_l(\Lambda^{-1})^l{}_j e_l\bigr)=\sum_k\Lambda^i{}_k(\Lambda^{-1})^k{}_j=\delta^i_j$）となる．これを逆向きに解いた $e_k=\sum_i\Lambda^i{}_k e'_i$，$e^l=\sum_j(\Lambda^{-1})^l{}_j e'^j$ を $(1,1)$ 型テンソル $T=\sum_{k,l}T^k{}_l\,e_k\otimes e^l$ に代入して $e'_i\otimes e'^j$ の係数を比較すると，同じ $T$ の新基底での成分は $T'^{i}{}_{j}=\sum_{k,l}\Lambda^i{}_k(\Lambda^{-1})^l{}_jT^k{}_l$ と定まる．
+「変換則に従う量」とは，基底の取り替えに伴って成分がこのように変わる成分の族のことであり，それは基底によらない一つの元 $T$ を各基底で表示したものと一対一に対応する．すなわち物理流の定義と普遍性による定義は同値であり，後者は「何が変換しているのか」に答える．多様体上のテンソル場（\chref{ch:18} \S\ref{sec:18-2}）では，$V$ を各点の接空間 $T_pM$ とし，基底を座標の偏微分 $\partial/\partial x^i$ にとる．
+
+\textbf{合成系と外積代数．}
+量子力学では，二つの系の合成系の状態空間はテンソル積 $\Hil_1\otimes\Hil_2$（Hilbert 空間としての完備化，\chref{ch:09}）であり，純粋テンソル $\psi_1\otimes\psi_2$ で書けない状態が\emph{もつれた状態}である（演習~\ref{ex:07-entangled}）．同種粒子の系は対称テンソル（Bose 粒子）または反対称テンソル $\Lambda^n\Hil$（Fermi 粒子）の空間に住み，Pauli の排他原理は $v\wedge v=0$ という外積代数の関係式そのものである（\chref{ch:62} の Fock 空間）．
+\end{physics}
 
 \subsection*{\S\ref{sec:07-4} の演習}
 
