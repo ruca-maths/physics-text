@@ -1,14 +1,44 @@
 \section{Baire の定理の帰結}\label{sec:09-2}
 
-距離空間の完備性は，Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）を通じて Banach 空間の三大基本定理——一様有界性原理・開写像定理・閉グラフ定理——をもたらす．これらはいずれも「各点での情報やグラフの閉性から作用素全体の一様評価・有界性を導く」強力な道具であり，完備性を落とすと成り立たない（反例~\ref{rem:09-counter}(4) および下記の注意~\ref{rem:09-open-mapping-caution}）．
+距離空間の完備性は，Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）を通じて Banach 空間の三大基本定理——一様有界性原理・開写像定理・閉グラフ定理——をもたらす（図~\ref{fig:09-baire-consequences}）．これらはいずれも「各点での情報やグラフの閉性から作用素全体の一様評価・有界性を導く」強力な道具であり，完備性を落とすと成り立たない（反例~\ref{rem:09-counter}(4) および下記の注意~\ref{rem:09-open-mapping-caution}）．
 
-\begin{theorem}[一様有界性原理（Banach--Steinhaus）]\label{thm:09-ubp}$X$ を Banach 空間，$\{T_\alpha\}\subset\Bop(X,Y)$ とする．各 $x$ で $\sup_\alpha\norm{T_\alpha x}<\infty$ ならば $\sup_\alpha\norm{T_\alpha}<\infty$．
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=5pt, minimum width=3.2cm},
+  arr/.style={->, >=stealth, thick}
+]
+  \node[box, fill=gray!10] (baire) at (0,0) {Baire の範疇定理\\(\chref{ch:05} 定理~\ref{thm:05-baire})};
+  \node[box] (ubp) at (-3.5,-1.8) {一様有界性原理\\(定理~\ref{thm:09-ubp})};
+  \node[box] (open) at (3.5,-1.8) {開写像定理\\(定理~\ref{thm:09-open-mapping})};
+  \node[box] (pt) at (-3.5,-3.6) {作用素列の各点極限\\(系~\ref{cor:09-pointwise-limit})};
+  \node[box] (inv) at (0.8,-3.6) {逆写像定理\\(定理~\ref{thm:09-open-mapping})};
+  \node[box] (cg) at (5.0,-3.6) {閉グラフ定理\\(定理~\ref{thm:09-closed-graph})};
+  \draw[arr] (baire) -- (ubp) node[midway, above left, font=\footnotesize] {$X$ 完備};
+  \draw[arr] (baire) -- (open) node[midway, above right, font=\footnotesize] {$X,Y$ 完備・全射};
+  \draw[arr] (ubp) -- (pt);
+  \draw[arr] (open) -- (inv) node[midway, above left, font=\footnotesize] {全単射};
+  \draw[arr] (inv) -- (cg);
+\end{tikzpicture}
+\caption{Baire の範疇定理から導かれる Banach 空間の三大基本定理の依存関係．}
+\label{fig:09-baire-consequences}
+\end{figure}
+
+\begin{theorem}[一様有界性原理（Banach--Steinhaus）]\label{thm:09-ubp}
+\index{いちようゆうかいせいげんり@一様有界性原理}\index{Banach--Steinhausのていり@Banach--Steinhaus の定理}%
+$X$ を Banach 空間，$Y$ をノルム空間，$\{T_\alpha\}\subset\Bop(X,Y)$ とする．各 $x\in X$ で $\sup_\alpha\norm{T_\alpha x}<\infty$ ならば $\sup_\alpha\norm{T_\alpha}<\infty$ である．
 \end{theorem}
 \begin{proof}
-$F_n=\{x\st\sup_\alpha\norm{T_\alpha x}\le n\}$ は閉集合で $X=\bigcup F_n$．Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）により，ある $F_n$ が球 $\bar B(x_0,r)$ を含む．$\norm x\le r$ ならば $\norm{T_\alpha x}\le\norm{T_\alpha(x_0+x)}+\norm{T_\alpha x_0}\le2n$，よって $\norm{T_\alpha}\le2n/r$．
+$F_n\defeq\{x\in X\st\sup_\alpha\norm{T_\alpha x}\le n\}=\bigcap_\alpha\{x\in X\st\norm{T_\alpha x}\le n\}$ は各 $T_\alpha$ の連続性により閉集合であり，仮定から $X=\bigcup_{n=1}^\infty F_n$ である．$X$ は完備なので Baire の範疇定理（\chref{ch:05} 定理~\ref{thm:05-baire}）により，ある $n$ に対し $F_n$ は閉球 $\bar B(x_0,r)$（$r>0$）を含む．任意の $x\in X$（$\norm x\le r$）に対し $x_0+x\in F_n$ かつ $x_0\in F_n$ なので
+\[
+\norm{T_\alpha x}=\norm{T_\alpha(x_0+x)-T_\alpha x_0}\le\norm{T_\alpha(x_0+x)}+\norm{T_\alpha x_0}\le 2n
+\]
+を得る．スケーリングによりすべての $y\in X$（$\norm y\le 1$）で $\norm{T_\alpha y}\le 2n/r$ となり，$\sup_\alpha\norm{T_\alpha}\le 2n/r<\infty$ である．
 \end{proof}
 
-\begin{theorem}[開写像定理]\label{thm:09-open-mapping}Banach 空間の間の全射有界作用素 $T\colon X\to Y$ は開写像である．特に全単射な有界作用素の逆は有界である（\textbf{逆写像定理}）．
+\begin{theorem}[開写像定理]\label{thm:09-open-mapping}
+\index{かいしゃぞうていり@開写像定理}\index{ぎゃくしゃぞうていり@逆写像定理}%
+Banach 空間の間の全射有界作用素 $T\colon X\to Y$ は開写像である．特に全単射な有界作用素の逆は有界である（\textbf{逆写像定理}）．
 \end{theorem}
 \begin{proof}
 $B_r$ を原点中心・半径 $r$ の開球とする．$T$ は全射なので $Y=\bigcup_{n=1}^\infty\overline{T(B_n)}$ であり，完備空間 $Y$ に Baire の範疇定理を適用すると，ある $n$ に対し $\overline{T(B_n)}$ が内点 $y_0$ をもつ．すなわちある $r>0$ で $B^Y(y_0,r)\subset\overline{T(B_n)}$ である．このとき $\overline{T(B_n)}$ の対称性（$-B_n=B_n$）と凸性から
@@ -17,7 +47,7 @@ B^Y(0,r)=B^Y(y_0,r)-y_0\subset\overline{T(B_n)}-\overline{T(B_n)}\subset\overlin
 \]
 となる（$z_1,z_2\in\overline{T(B_n)}$ に対し $Tx_k\to z_1$, $Tx'_k\to z_2$ となる $x_k,x'_k\in B_n$ をとれば $x_k-x'_k\in B_{2n}$ で $T(x_k-x'_k)\to z_1-z_2$）．よって $\delta\defeq r/(2n)>0$ とおけば $B^Y_\delta\subset\overline{T(B_1)}$ であり，スケールして $B^Y_{\delta2^{-k}}\subset\overline{T(B_{2^{-k}})}$ を得る．
 
-$y\in B^Y_{\delta/2}$ について，$x_1\in B_{1/2}$ を $\norm{y-Tx_1}<\delta/4$ に，$x_2\in B_{1/4}$ を $\norm{y-Tx_1-Tx_2}<\delta/8$ に，と順にとれば，$\sum\norm{x_k}<1$ より完備な $X$ で $x=\sum x_k$ は収束して $\norm x<1$, $Tx=y$ となる．よって $B^Y_{\delta/2}\subset T(B_1)$ であり，平行移動とスケールにより $T$ は開写像である．
+任意の $y\in B^Y_{\delta/2}$ に対し，$B^Y_{\delta/2}\subset\overline{T(B_{1/2})}$ から $\norm{y-Tx_1}<\delta/4$ となる $x_1\in B_{1/2}$ を選ぶ．帰納的に $y-\sum_{j=1}^k Tx_j\in B^Y_{\delta 2^{-(k+1)}}\subset\overline{T(B_{2^{-(k+1)}})}$ から $\norm{y-\sum_{j=1}^{k+1}Tx_j}<\delta 2^{-(k+2)}$ を満たす $x_{k+1}\in B_{2^{-(k+1)}}$ を順にとる．すると $\sum_{k=1}^\infty\norm{x_k}<\sum_{k=1}^\infty 2^{-k}=1$ なので $X$ の完備性から $x\defeq\sum_{k=1}^\infty x_k\in X$ が収束して $\norm x<1$ となり，$T$ の連続性より $Tx=\lim_{N\to\infty}\sum_{k=1}^N Tx_k=y$ を得る．よって $B^Y_{\delta/2}\subset T(B_1)$ である．任意の開集合 $U\subset X$ と $x_0\in U$ に対し $B(x_0,\varepsilon)\subset U$ とすれば，$T(U)\supset T(x_0+B_\varepsilon)=Tx_0+\varepsilon T(B_1)\supset B^Y(Tx_0,\varepsilon\delta/2)$ となるから $T(U)$ は開集合であり，$T$ は開写像である．特に $T$ が全単射ならば，任意の開集合 $U\subset X$ の $T^{-1}$ による逆像 $(T^{-1})^{-1}(U)=T(U)$ が開集合ゆえ $T^{-1}$ は連続，すなわち有界である（命題~\ref{prop:09-bounded}(1)）．
 \end{proof}
 
 \begin{remark}[開写像定理・逆写像定理における仮定の必要性]\label{rem:09-open-mapping-caution}
@@ -28,24 +58,26 @@ $y\in B^Y_{\delta/2}$ について，$x_1\in B_{1/2}$ を $\norm{y-Tx_1}<\delta/
 \end{enumerate}
 \end{remark}
 
-\begin{theorem}[閉グラフ定理]\label{thm:09-closed-graph}Banach 空間の間の線形写像 $T\colon X\to Y$ のグラフ $\{(x,Tx)\}$ が $X\times Y$ で閉ならば $T$ は有界である．
+\begin{theorem}[閉グラフ定理]\label{thm:09-closed-graph}
+\index{へいぐらふていり@閉グラフ定理}%
+Banach 空間の間の線形写像 $T\colon X\to Y$ のグラフ $\Gamma\defeq\{(x,Tx)\st x\in X\}$ が $X\times Y$ で閉ならば $T$ は有界である．
 \end{theorem}
 \begin{proof}
-グラフ $\Gamma$ は Banach 空間 $X\times Y$（ノルム $\norm x+\norm y$）の閉部分空間で，射影 $\Gamma\to X$ は全単射有界なので逆写像定理により逆 $x\mapsto(x,Tx)$ は有界．
+積空間 $X\times Y$ にノルム $\norm{(x,y)}\defeq\norm x+\norm y$ を入れると Banach 空間であり，仮定からグラフ $\Gamma$ はその閉部分空間なので Banach 空間である．第 1 射影 $\pi_1\colon\Gamma\to X$（$(x,Tx)\mapsto x$）は線形全単射であり，$\norm{\pi_1(x,Tx)}=\norm x\le\norm x+\norm{Tx}=\norm{(x,Tx)}$ より有界である．したがって逆写像定理（定理~\ref{thm:09-open-mapping}）から $\pi_1^{-1}\colon X\to\Gamma$（$x\mapsto(x,Tx)$）は有界となり，第 2 射影 $\pi_2\colon\Gamma\to Y$ も $\norm{\pi_2(x,Tx)}=\norm{Tx}\le\norm{(x,Tx)}$ より有界なので，$T=\pi_2\circ\pi_1^{-1}$ は有界である．
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:09-closed-graph-physics}
 閉グラフ定理は，非有界作用素（後の \chref{ch:12}）が\emph{全空間では定義できない}ことの理由を与える：Hilbert 空間全体で定義された対称作用素（$\ip x{Ay}=\ip{Ax}y$；定義は後の \chref{ch:12} \S\ref{sec:12-2}）はグラフが閉なので有界である（Hellinger--Toeplitz，演習~\ref{ex:09-hellinger}）．量子力学の位置・運動量・Hamiltonian（後の \chref{ch:54}・\chref{ch:58}）の多くは非有界なので，定義域を指定することが不可欠になる．
 \end{remark}
 
 \begin{corollary}[作用素列の各点極限]\label{cor:09-pointwise-limit}
-Banach 空間 $X$ 上の $T_n\in\Bop(X,Y)$ が各 $x$ で収束するならば，$Tx\defeq\lim T_nx$ は有界作用素で $\norm T\le\liminf\norm{T_n}<\infty$．
+Banach 空間 $X$ からノルム空間 $Y$ への有界作用素列 $T_n\in\Bop(X,Y)$ が各 $x\in X$ で収束するならば，$Tx\defeq\lim_{n\to\infty}T_nx$ は有界作用素であり $\norm T\le\liminf_{n\to\infty}\norm{T_n}<\infty$ が成り立つ．
 \end{corollary}
 \begin{proof}
-各点で有界なので一様有界性原理により $\sup\norm{T_n}<\infty$．$\norm{Tx}=\lim\norm{T_nx}\le\liminf\norm{T_n}\norm x$．
+各 $x\in X$ で収束列 $\{T_nx\}$ は有界なので $\sup_n\norm{T_nx}<\infty$ であり，一様有界性原理（定理~\ref{thm:09-ubp}）より $M\defeq\sup_n\norm{T_n}<\infty$ を得る．極限の線形性から $T$ は線形写像であり，任意の $x\in X$ に対し $\norm{Tx}=\lim_{n\to\infty}\norm{T_nx}=\liminf_{n\to\infty}\norm{T_nx}\le(\liminf_{n\to\infty}\norm{T_n})\norm x\le M\norm x$ である．よって $T\in\Bop(X,Y)$ かつ $\norm T\le\liminf_{n\to\infty}\norm{T_n}\le M<\infty$ である．
 \end{proof}
 
-\begin{example}[Fourier 級数の発散]
+\begin{example}[Fourier 級数の発散]\label{ex:09-fourier-div}
 \index{1じげんとーらす@1 次元トーラス}%
 $1$ 次元トーラス $\T\defeq\R/2\pi\Z$ 上の連続関数（$2\pi$-周期連続関数）の Fourier 級数（後の \chref{ch:13} \S\ref{sec:13-4}）を考え，原点での部分和作用素 $S_N\colon C(\T)\to\C$ を
 \[
@@ -65,5 +97,5 @@ S_Nf(0)\defeq\sum_{|k|\le N}\hat f(k)=\int_{-\pi}^\pi D_N(\theta)f(\theta)\,\dd\
 線形空間 $X$ が二つのノルムについて Banach 空間で $\norm x_1\le C\norm x_2$ ならば，二つのノルムは同値であることを示せ．
 \end{exercise}
 \begin{solution}
-恒等写像 $(X,\norm\cdot_2)\to(X,\norm\cdot_1)$ は有界な全単射．逆写像定理．
+恒等写像 $I\colon(X,\norm\cdot_2)\to(X,\norm\cdot_1)$ は全単射線形写像であり，仮定 $\norm{Ix}_1=\norm x_1\le C\norm x_2$ より有界である．両空間はともに Banach 空間なので，逆写像定理（定理~\ref{thm:09-open-mapping}）により $I^{-1}\colon(X,\norm\cdot_1)\to(X,\norm\cdot_2)$ も有界となる．したがってある定数 $C'>0$ が存在してすべての $x\in X$ に対し $\norm x_2\le C'\norm x_1$ が成り立ち，二つのノルムは同値である．
 \end{solution}

@@ -1,6 +1,6 @@
 \section{ベクトル解析}\label{sec:03-8}
 
-本節では $\R^3$ における勾配・発散・回転と線積分・面積分・体積分の公式を座標計算で導入し，直観的・計算的な基礎を固める．外微分形式を用いた多様体上の統一的な定式化と一般の Stokes の定理からの一括導出は \chref{ch:18} \S\ref{sec:18-5}（系~\ref{cor:18-classical}）で与える．
+本節では $\R^3$ における勾配・発散・回転と線積分・面積分・体積分の公式を座標計算で導入し，直観的・計算的な基礎を固める．まず微分作用素と直交曲線座標系での表示を整理したのち，平面の Green の定理，曲面と面積分，空間の Gauss の発散定理（および調和関数への応用），Stokes の定理の順に論じる．外微分形式を用いた多様体上の統一的な定式化と一般の Stokes の定理からの一括導出は \chref{ch:18} \S\ref{sec:18-5}（系~\ref{cor:18-classical}）で与える．
 
 \subsection{勾配・発散・回転}
 
@@ -13,10 +13,11 @@ a\times b\defeq(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)
 \end{definition}
 
 \begin{definition}[勾配・発散・回転]\label{def:03-grad-div-rot}
-\index{はっさん@発散}\index{かいてん@回転}%
+\index{こうばい@勾配}\index{はっさん@発散}\index{かいてん@回転}%
 $U\subset\R^3$ を開集合とする．$\varphi\in C^1(U)$ と $C^1$ ベクトル場 $F=(F_1,F_2,F_3)\colon U\to\R^3$ について
 \begin{align*}
-\grad\varphi&=\nabla\varphi\defeq(\partial_1\varphi,\partial_2\varphi,\partial_3\varphi),\qquad\dvg F=\nabla\cdot F\defeq\partial_1F_1+\partial_2F_2+\partial_3F_3,\\
+\grad\varphi&=\nabla\varphi\defeq(\partial_1\varphi,\partial_2\varphi,\partial_3\varphi),\\
+\dvg F&=\nabla\cdot F\defeq\partial_1F_1+\partial_2F_2+\partial_3F_3,\\
 \rot F&=\nabla\times F\defeq(\partial_2F_3-\partial_3F_2,\ \partial_3F_1-\partial_1F_3,\ \partial_1F_2-\partial_2F_1)
 \end{align*}
 と定める．さらに $\varphi\in C^2(U)$ に対して $\Delta\varphi\defeq\dvg\grad\varphi$（\S\ref{sec:03-3} の Laplacian と一致する）．$\R^n$ でも勾配と発散は同様に定める．
@@ -39,14 +40,59 @@ $\varphi,\psi\in C^2$, $F,G\in C^2$（ベクトル場）について
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) Schwarz の定理（定理~\ref{thm:03-schwarz}）で $\partial_i\partial_j=\partial_j\partial_i$．例えば $(\rot\grad\varphi)_1=\partial_2\partial_3\varphi-\partial_3\partial_2\varphi=0$．
-
-(2)–(4) 成分で計算する．(4) の第 1 成分は
+\begin{enumerate}
+\item $\varphi$ と $F$ の各成分が $C^2$ 級なので Schwarz の定理（定理~\ref{thm:03-schwarz}）により $\partial_i\partial_j=\partial_j\partial_i$ が成り立つ．したがって
 \[
-\partial_2(\partial_1F_2-\partial_2F_1)-\partial_3(\partial_3F_1-\partial_1F_3)
-=\partial_1(\partial_1F_1+\partial_2F_2+\partial_3F_3)-\Delta F_1
+(\rot\grad\varphi)_1=\partial_2\partial_3\varphi-\partial_3\partial_2\varphi=0
 \]
+であり，巡回対称性より第 2・第 3 成分も $0$ となる．また
+\begin{align*}
+\dvg\rot F
+&=\partial_1(\partial_2 F_3-\partial_3 F_2)+\partial_2(\partial_3 F_1-\partial_1 F_3)+\partial_3(\partial_1 F_2-\partial_2 F_1)\\
+&=(\partial_1\partial_2 F_3-\partial_2\partial_1 F_3)+(\partial_2\partial_3 F_1-\partial_3\partial_2 F_1)\\
+&\quad+(\partial_3\partial_1 F_2-\partial_1\partial_3 F_2)=0
+\end{align*}
 である．
+\item 積の微分法を成分ごとに適用する．任意の $i\in\{1,2,3\}$ について
+\[
+\bigl(\grad(\varphi\psi)\bigr)_i=\partial_i(\varphi\psi)=\varphi\,\partial_i\psi+\psi\,\partial_i\varphi=(\varphi\grad\psi+\psi\grad\varphi)_i
+\]
+であり，また
+\begin{align*}
+\dvg(\varphi F)
+&=\sum_{i=1}^3\partial_i(\varphi F_i)\\
+&=\sum_{i=1}^3(\partial_i\varphi)F_i+\varphi\sum_{i=1}^3\partial_i F_i
+=\grad\varphi\cdot F+\varphi\dvg F
+\end{align*}
+となる．回転の第 1 成分は
+\begin{align*}
+\bigl(\rot(\varphi F)\bigr)_1
+&=\partial_2(\varphi F_3)-\partial_3(\varphi F_2)\\
+&=(\partial_2\varphi)F_3-(\partial_3\varphi)F_2+\varphi(\partial_2 F_3-\partial_3 F_2)\\
+&=(\grad\varphi\times F)_1+\varphi(\rot F)_1
+\end{align*}
+であり，第 2・第 3 成分も巡回対称性から同様に成り立つ．
+\item 積の微分法で各項を展開して整理すると
+\begin{align*}
+\dvg(F\times G)
+&=\partial_1(F_2 G_3-F_3 G_2)+\partial_2(F_3 G_1-F_1 G_3)\\
+&\quad+\partial_3(F_1 G_2-F_2 G_1)\\
+&=G_1(\partial_2 F_3-\partial_3 F_2)+G_2(\partial_3 F_1-\partial_1 F_3)\\
+&\quad+G_3(\partial_1 F_2-\partial_2 F_1)-F_1(\partial_2 G_3-\partial_3 G_2)\\
+&\quad-F_2(\partial_3 G_1-\partial_1 G_3)-F_3(\partial_1 G_2-\partial_2 G_1)\\
+&=G\cdot\rot F-F\cdot\rot G
+\end{align*}
+を得る．
+\item Schwarz の定理と $\partial_1^2 F_1$ の加減により，第 1 成分は
+\begin{align*}
+(\rot\rot F)_1
+&=\partial_2(\partial_1 F_2-\partial_2 F_1)-\partial_3(\partial_3 F_1-\partial_1 F_3)\\
+&=(\partial_1^2 F_1+\partial_1\partial_2 F_2+\partial_1\partial_3 F_3)-(\partial_1^2 F_1+\partial_2^2 F_1+\partial_3^2 F_1)\\
+&=\partial_1(\partial_1 F_1+\partial_2 F_2+\partial_3 F_3)-\Delta F_1
+=(\grad\dvg F-\Delta F)_1
+\end{align*}
+である．第 2・第 3 成分も巡回対称性から同様に成り立つ．
+\end{enumerate}
 \end{proof}
 
 \begin{proposition}[対流微分を含むベクトル解析の恒等式]\label{prop:03-vector-identities-ext}
@@ -75,41 +121,91 @@ $C^1$ ベクトル場 $F,G\colon U\to\R^3$ に対し，\textbf{対流微分}を 
 \end{enumerate}
 \end{proof}
 
-物理では円柱座標や球座標のように座標曲線が互いに直交する曲線座標系が頻出する．座標 $u_i$ を微小量 $\dd u_i$ だけ動かしたときの空間内の移動距離は $\norm{\partial_{u_i}\Phi}\,\dd u_i=h_i\,\dd u_i$ となるため，$h_i$ を\emph{スケール因子}と呼び，各点の正規直交基底 $e_i$ に関する展開係数 $F_i=F\cdot e_i$ をベクトル場の\emph{物理成分}という．
+物理では円柱座標や球座標のように，座標曲線が互いに直交する曲線座標系が頻出する．以下では，このような座標系における微分作用素 $\nabla,\dvg,\rot,\Delta$ の一般公式を導く．
 
 \begin{proposition}[直交曲線座標系における $\nabla,\dvg,\rot,\Delta$]\label{prop:03-curvilinear}
-\index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}%
-$U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$x=\Phi(u_1,u_2,u_3)$）がすべての $u\in U$ で $\partial_{u_i}\Phi\cdot\partial_{u_j}\Phi=0$（$i\ne j$）かつ $\det D\Phi(u)>0$ を満たすとする（\textbf{直交曲線座標系}）．各 $i\in\{1,2,3\}$ に対し\textbf{スケール因子} $h_i\defeq\norm{\partial_{u_i}\Phi}>0$ および右手系正規直交基底 $e_i\defeq h_i^{-1}\partial_{u_i}\Phi$（$e_1\times e_2=e_3$ 等）とおく．逆写像で見た関数 $\varphi(u)$ とベクトル場 $F=\sum_{i=1}^3 F_i e_i$ について次が成り立つ：
-\begin{gather*}
-\nabla\varphi=\sum_{i=1}^3\frac{1}{h_i}\frac{\partial\varphi}{\partial u_i}e_i,\qquad
-\dvg F=\frac{1}{h_1 h_2 h_3}\sum_{i=1}^3\frac{\partial}{\partial u_i}\Bigl(\frac{h_1 h_2 h_3}{h_i}F_i\Bigr),\\
-\rot F=\frac{1}{h_1 h_2 h_3}\det\begin{pmatrix}h_1 e_1&h_2 e_2&h_3 e_3\\\partial_{u_1}&\partial_{u_2}&\partial_{u_3}\\h_1 F_1&h_2 F_2&h_3 F_3\end{pmatrix},\qquad
-\Delta\varphi=\frac{1}{h_1 h_2 h_3}\sum_{i=1}^3\frac{\partial}{\partial u_i}\Bigl(\frac{h_1 h_2 h_3}{h_i^2}\frac{\partial\varphi}{\partial u_i}\Bigr)
-\end{gather*}
+\index{ちょっこうきょくせんざひょうけい@直交曲線座標系}\index{すけーるいんし@スケール因子}\index{ぶつりせいぶん@物理成分}%
+$U,V\subset\R^3$ を開集合とし，$C^2$ 微分同相 $\Phi\colon U\to V$（$x=\Phi(u_1,u_2,u_3)$）がすべての $u\in U$ で $\partial_{u_i}\Phi\cdot\partial_{u_j}\Phi=0$（$i\ne j$）かつ $\det D\Phi(u)>0$ を満たすとする（\textbf{直交曲線座標系}）．各 $i\in\{1,2,3\}$ に対し\textbf{スケール因子} $h_i\defeq\norm{\partial_{u_i}\Phi}>0$（第 $i$ 座標方向の弧長の伸び率）および右手系正規直交基底 $e_i\defeq h_i^{-1}\partial_{u_i}\Phi$（$e_1\times e_2=e_3$ 等）とおく．逆写像で見た $C^1$ 級関数 $\varphi(u)$（$\Delta\varphi$ の式では $C^2$ 級）と，正規直交基底による成分（\textbf{物理成分}）$F_i\defeq F\cdot e_i$ をもつ $C^1$ ベクトル場 $F=\sum_{i=1}^3 F_i e_i$ について次が成り立つ：
+\begin{align*}
+\nabla\varphi&=\sum_{i=1}^3\frac{1}{h_i}\frac{\partial\varphi}{\partial u_i}e_i,\\
+\dvg F&=\frac{1}{h_1 h_2 h_3}\sum_{i=1}^3\frac{\partial}{\partial u_i}\Bigl(\frac{h_1 h_2 h_3}{h_i}F_i\Bigr),\\
+\rot F&=\frac{1}{h_1 h_2 h_3}\det\begin{pmatrix}h_1 e_1&h_2 e_2&h_3 e_3\\\partial_{u_1}&\partial_{u_2}&\partial_{u_3}\\h_1 F_1&h_2 F_2&h_3 F_3\end{pmatrix},\\
+\Delta\varphi&=\frac{1}{h_1 h_2 h_3}\sum_{i=1}^3\frac{\partial}{\partial u_i}\Bigl(\frac{h_1 h_2 h_3}{h_i^2}\frac{\partial\varphi}{\partial u_i}\Bigr)
+\end{align*}
 （$\rot F$ の行列式は第 1 行を基底とする余因子展開の略記，たとえば $e_1$ 成分は $\frac{1}{h_2 h_3}\bigl(\partial_{u_2}(h_3 F_3)-\partial_{u_3}(h_2 F_2)\bigr)$ である）．
 \end{proposition}
 \begin{proof}
-$u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\delta_{ij}$ ゆえ $\nabla u_i=h_i^{-1}e_i$ である．よって $\nabla\varphi=\sum_{i=1}^3\frac{\partial\varphi}{\partial u_i}\nabla u_i=\sum_{i=1}^3 h_i^{-1}\frac{\partial\varphi}{\partial u_i}e_i$．
+各 $u\in U$ に対し，$D\Phi(u)$ の列ベクトルは互いに直交する $h_1 e_1, h_2 e_2, h_3 e_3$ なので，
+\[
+\det D\Phi(u)=h_1 h_2 h_3\,(e_1\times e_2)\cdot e_3>0
+\]
+から $(e_1\times e_2)\cdot e_3=1$ が得られ，$\{e_1,e_2,e_3\}$ は右手系正規直交基底（$e_1\times e_2=e_3$, $e_2\times e_3=e_1$, $e_3\times e_1=e_2$）をなす．また $\Phi\colon U\to V$ が $C^2$ 微分同相なので，逆写像の各成分関数 $u_i=u_i(x)$ は $V$ 上 $C^2$ 級であり，スケール因子 $h_i$ と基底 $e_i$ は $C^1$ 級である．
 
-次に $\rot(\nabla u_i)=0$ と $e_1=e_2\times e_3=(h_2 h_3)(\nabla u_2\times\nabla u_3)$ を用い，命題~\ref{prop:03-vector-identities}(2),(3) を適用すると $\dvg(\nabla u_2\times\nabla u_3)=0$ から $\dvg(F_1 e_1)=\nabla(h_2 h_3 F_1)\cdot(\nabla u_2\times\nabla u_3)=\frac{1}{h_1 h_2 h_3}\frac{\partial}{\partial u_1}(h_2 h_3 F_1)$ となり，3 成分の和が $\dvg F$ を与える．
+恒等式 $u_i(\Phi(u))=u_i$ を $u_j$ で連鎖律を用いて微分すると $\nabla u_i(\Phi(u))\cdot(h_j e_j)=\delta_{ij}$ が得られる．$\{e_1,e_2,e_3\}$ の正規直交性より $\nabla u_i=h_i^{-1}e_i$ である．したがって $\varphi$ に対し連鎖律から
+\[
+\nabla\varphi=\sum_{i=1}^3\frac{\partial\varphi}{\partial u_i}\nabla u_i=\sum_{i=1}^3\frac{1}{h_i}\frac{\partial\varphi}{\partial u_i}e_i
+\]
+を得る．
 
-同様に $F=\sum_{i=1}^3(h_i F_i)\nabla u_i$ より $\rot F=\sum_{i=1}^3\nabla(h_i F_i)\times\nabla u_i=\sum_{i,j=1}^3\frac{1}{h_i h_j}\frac{\partial(h_i F_i)}{\partial u_j}(e_j\times e_i)$ を成分ごとにまとめれば $\rot F$ の式を得る．$\Delta\varphi=\dvg(\nabla\varphi)$ に $F_i=h_i^{-1}\partial_{u_i}\varphi$ を代入すれば Laplacian の式を得る．
+次に $u_i$ が $C^2$ 級なので命題~\ref{prop:03-vector-identities}(1) から $\rot(\nabla u_i)=0$ であり，命題~\ref{prop:03-vector-identities}(3) より
+\[
+\dvg(\nabla u_2\times\nabla u_3)=\nabla u_3\cdot\rot(\nabla u_2)-\nabla u_2\cdot\rot(\nabla u_3)=0
+\]
+が成り立つ．また $e_1=e_2\times e_3=h_2 h_3(\nabla u_2\times\nabla u_3)$ であるから $F_1 e_1=(h_2 h_3 F_1)(\nabla u_2\times\nabla u_3)$ であり，命題~\ref{prop:03-vector-identities}(2) と上で得た勾配の公式を適用すると
+\begin{align*}
+\dvg(F_1 e_1)
+&=\nabla(h_2 h_3 F_1)\cdot(\nabla u_2\times\nabla u_3)+(h_2 h_3 F_1)\dvg(\nabla u_2\times\nabla u_3)\\
+&=\nabla(h_2 h_3 F_1)\cdot\frac{e_1}{h_2 h_3}
+=\frac{1}{h_1 h_2 h_3}\frac{\partial(h_2 h_3 F_1)}{\partial u_1}
+\end{align*}
+となる．巡回対称性により $\dvg(F_2 e_2)$, $\dvg(F_3 e_3)$ も同様に求まり，3 成分の和をとれば $\dvg F$ の公式を得る．
+
+回転については，$e_i=h_i\nabla u_i$ より $F=\sum_{i=1}^3(h_i F_i)\nabla u_i$ と書ける．$h_i F_i$ は $C^1$ 級なので命題~\ref{prop:03-vector-identities}(2) と $\rot(\nabla u_i)=0$ から
+\begin{align*}
+\rot F
+&=\sum_{i=1}^3\bigl(\nabla(h_i F_i)\times\nabla u_i+(h_i F_i)\rot(\nabla u_i)\bigr)\\
+&=\sum_{i=1}^3\nabla(h_i F_i)\times\nabla u_i
+\end{align*}
+である．ここで勾配の公式 $\nabla(h_i F_i)=\sum_{j=1}^3 h_j^{-1}\frac{\partial(h_i F_i)}{\partial u_j}e_j$ と $\nabla u_i=h_i^{-1}e_i$ を代入すると
+\[
+\rot F=\sum_{i,j=1}^3\frac{1}{h_i h_j}\frac{\partial(h_i F_i)}{\partial u_j}(e_j\times e_i)
+\]
+を得る．$i=j$ の項は $e_i\times e_i=0$ で消える．$e_1$ 成分に寄与するのは $(j,i)=(2,3)$（$e_2\times e_3=e_1$）と $(j,i)=(3,2)$（$e_3\times e_2=-e_1$）のみなので，
+\begin{align*}
+(\rot F)_1
+&=\frac{1}{h_2 h_3}\Bigl(\frac{\partial(h_3 F_3)}{\partial u_2}-\frac{\partial(h_2 F_2)}{\partial u_3}\Bigr)\\
+&=\frac{h_1}{h_1 h_2 h_3}\Bigl(\frac{\partial(h_3 F_3)}{\partial u_2}-\frac{\partial(h_2 F_2)}{\partial u_3}\Bigr)
+\end{align*}
+となる．巡回対称性より $e_2,e_3$ 成分は
+\begin{align*}
+(\rot F)_2&=\frac{h_2}{h_1 h_2 h_3}\Bigl(\frac{\partial(h_1 F_1)}{\partial u_3}-\frac{\partial(h_3 F_3)}{\partial u_1}\Bigr),\\
+(\rot F)_3&=\frac{h_3}{h_1 h_2 h_3}\Bigl(\frac{\partial(h_2 F_2)}{\partial u_1}-\frac{\partial(h_1 F_1)}{\partial u_2}\Bigr)
+\end{align*}
+となり，これらをまとめると主張の行列式表示に一致する．
+
+最後に $\varphi$ が $C^2$ 級のとき $\nabla\varphi$ は $C^1$ 級であり，その物理成分は $F_i=h_i^{-1}\partial_{u_i}\varphi$ である．これを $\dvg F$ の公式に代入すれば $\Delta\varphi=\dvg(\nabla\varphi)$ の式を得る．
 \end{proof}
 
 \begin{example}[円柱座標・球座標の微分作用素]
-命題~\ref{prop:03-curvilinear} を適用すると次の公式を得る．
+命題~\ref{prop:03-curvilinear} を適用すると次の公式を得る（座標が微分同相となる領域，すなわち円柱座標では $r>0$，球座標では $r>0$ かつ $0<\theta<\pi$ において成り立つ）．
 \begin{enumerate}
 \item \emph{円柱座標}（$h_r=1,\ h_\theta=r,\ h_z=1$）：
 \begin{align*}
 \nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\partial_z\varphi\,e_z,\\
 \dvg F&=\frac1r\partial_r(rF_r)+\frac1r\partial_\theta F_\theta+\partial_z F_z,\\
+\rot F&=\Bigl(\frac1r\partial_\theta F_z-\partial_z F_\theta\Bigr)e_r+(\partial_z F_r-\partial_r F_z)e_\theta\\
+&\quad+\frac1r\bigl(\partial_r(rF_\theta)-\partial_\theta F_r\bigr)e_z,\\
 \Delta\varphi&=\frac1r\partial_r(r\partial_r\varphi)+\frac1{r^2}\partial_\theta^2\varphi+\partial_z^2\varphi.
 \end{align*}
 \item \emph{球座標}（$h_r=1,\ h_\theta=r,\ h_\phi=r\sin\theta$）：
 \begin{align*}
 \nabla\varphi&=\partial_r\varphi\,e_r+\frac1r\partial_\theta\varphi\,e_\theta+\frac1{r\sin\theta}\partial_\phi\varphi\,e_\phi,\\
 \dvg F&=\frac1{r^2}\partial_r(r^2 F_r)+\frac1{r\sin\theta}\partial_\theta(\sin\theta\,F_\theta)+\frac1{r\sin\theta}\partial_\phi F_\phi,\\
-\Delta\varphi&=\frac1{r^2}\partial_r(r^2\partial_r\varphi)+\frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\varphi)+\frac{1}{r^2\sin^2\theta}\partial_\phi^2\varphi.
+\rot F&=\frac1{r\sin\theta}\bigl(\partial_\theta(\sin\theta\,F_\phi)-\partial_\phi F_\theta\bigr)e_r\\
+&\quad+\Bigl(\frac1{r\sin\theta}\partial_\phi F_r-\frac1r\partial_r(rF_\phi)\Bigr)e_\theta\\
+&\quad+\frac1r\bigl(\partial_r(rF_\theta)-\partial_\theta F_r\bigr)e_\phi,\\
+\Delta\varphi&=\frac1{r^2}\partial_r(r^2\partial_r\varphi)+\frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta\varphi)\\
+&\quad+\frac{1}{r^2\sin^2\theta}\partial_\phi^2\varphi.
 \end{align*}
 \end{enumerate}
 \end{example}
@@ -120,23 +216,58 @@ $u_i(\Phi(u))=u_i$ を連鎖律で微分すると $\nabla u_i\cdot(h_j e_j)=\del
 
 \subsection{Green の定理}
 
+ここからは微分作用素と積分を結びつける古典的な積分定理に進む．その 2 次元の原型が，\S\ref{sec:03-5} の線積分と \S\ref{sec:03-6} の重積分を結ぶ Green の定理である．
+
 \begin{definition}[縦線型・横線型領域]
 \index{じゅうせんがた@縦線型}\index{おうせんがた@横線型}\index{せいのむき@正の向き}%
 $D\subset\R^2$ が\textbf{縦線型}であるとは，$C^1$ 関数 $\phi_1\le\phi_2$ によって $D=\{(x,y)\st a\le x\le b,\ \phi_1(x)\le y\le\phi_2(x)\}$ と書けることをいい，\textbf{横線型}も $x,y$ の役割を入れ替えて同様に定める．$\partial D$ を\textbf{正の向き}（反時計回り；$D$ を左手に見る向き）に一周する区分的 $C^1$ 閉曲線を同じ記号 $\partial D$ で表す．
 \end{definition}
 
 \begin{theorem}[Green の定理]\label{thm:03-green}
+\index{Greenのていり@Green の定理}%
 $D\subset\R^2$ が縦線型かつ横線型で，$P,Q$ が $D$ の近傍で $C^1$ 級ならば
 \[
 \int_{\partial D}(P\,\dd x+Q\,\dd y)=\int_D\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\,\dd y .
 \]
 \end{theorem}
 \begin{proof}
-縦線型の表示で累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理を用いると
+まず縦線型の表示 $D=\{(x,y)\st a\le x\le b,\ \phi_1(x)\le y\le\phi_2(x)\}$ を用いる．$\partial_y P$ は $D$ 上連続なので累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理により
+\begin{align*}
+-\int_D\frac{\partial P}{\partial y}\,\dd x\,\dd y
+&=-\int_a^b\Bigl(\int_{\phi_1(x)}^{\phi_2(x)}\frac{\partial P}{\partial y}(x,y)\,\dd y\Bigr)\dd x\\
+&=\int_a^b P(x,\phi_1(x))\,\dd x-\int_a^b P(x,\phi_2(x))\,\dd x
+\end{align*}
+である．一方，正の向き（反時計回り）に一周する境界 $\partial D$ は次の 4 部分からなる（$\phi_1(a)=\phi_2(a)$ または $\phi_1(b)=\phi_2(b)$ のとき，対応する縦線分は 1 点に退化する）：
+\begin{itemize}
+\item 下側の曲線 $x\mapsto(x,\phi_1(x))$（$x\colon a\to b$），
+\item 右端の縦線分 $x=b$（$y\colon\phi_1(b)\to\phi_2(b)$），
+\item 上側の曲線 $x\mapsto(x,\phi_2(x))$（$x\colon b\to a$），
+\item 左端の縦線分 $x=a$（$y\colon\phi_2(a)\to\phi_1(a)$）．
+\end{itemize}
+縦線分上では $x'=0$ ゆえ $P\,\dd x$ の積分は $0$ であるから，
 \[
--\int_D\partial_yP=-\int_a^b\bigl(P(x,\phi_2(x))-P(x,\phi_1(x))\bigr)\dd x .
+\int_{\partial D}P\,\dd x=\int_a^b P(x,\phi_1(x))\,\dd x-\int_a^b P(x,\phi_2(x))\,\dd x=-\int_D\frac{\partial P}{\partial y}\,\dd x\,\dd y
 \]
-一方，$\int_{\partial D}P\,\dd x$ は，下側の曲線 $x\mapsto(x,\phi_1(x))$（$x$ 増加）の寄与が $\int_a^bP(x,\phi_1(x))\dd x$，上側の曲線（$x$ 減少）が $-\int_a^bP(x,\phi_2(x))\dd x$，縦の辺（$x$ 一定）は $\dd x$ の寄与が $0$ なので，両者は一致する．横線型の表示で同様に $\int_D\partial_xQ=\int_{\partial D}Q\,\dd y$．
+が成り立つ．
+
+次に横線型の表示 $D=\{(x,y)\st c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}$（$\psi_1\le\psi_2$ は $C^1$ 級）を用いる．同様に累次積分と微積分学の基本定理により
+\begin{align*}
+\int_D\frac{\partial Q}{\partial x}\,\dd x\,\dd y
+&=\int_c^d\Bigl(\int_{\psi_1(y)}^{\psi_2(y)}\frac{\partial Q}{\partial x}(x,y)\,\dd x\Bigr)\dd y\\
+&=\int_c^d Q(\psi_2(y),y)\,\dd y-\int_c^d Q(\psi_1(y),y)\,\dd y
+\end{align*}
+である．正の向きの境界 $\partial D$ は次の 4 部分からなる（端点では横線分が 1 点に退化し得る）：
+\begin{itemize}
+\item 右側の曲線 $y\mapsto(\psi_2(y),y)$（$y\colon c\to d$），
+\item 上端の横線分 $y=d$（$x\colon\psi_2(d)\to\psi_1(d)$），
+\item 左側の曲線 $y\mapsto(\psi_1(y),y)$（$y\colon d\to c$），
+\item 下端の横線分 $y=c$（$x\colon\psi_1(c)\to\psi_2(c)$）．
+\end{itemize}
+横線分上では $y'=0$ ゆえ $Q\,\dd y$ の積分は $0$ であり，
+\[
+\int_{\partial D}Q\,\dd y=\int_c^d Q(\psi_2(y),y)\,\dd y-\int_c^d Q(\psi_1(y),y)\,\dd y=\int_D\frac{\partial Q}{\partial x}\,\dd x\,\dd y
+\]
+が成り立つ．上の 2 式を辺々加えれば求める等式を得る．
 \end{proof}
 
 \begin{corollary}[面積公式]
@@ -149,6 +280,8 @@ $D\subset\R^2$ が縦線型かつ横線型で，$P,Q$ が $D$ の近傍で $C^1$
 
 \subsection{曲面と面積分}
 
+3 次元の積分定理（Gauss の発散定理および Stokes の定理）を定式化するため，まずパラメータ付き曲面上の面積分とベクトル場の流束を定義する．
+
 \begin{definition}[パラメータ付き曲面・面積・流束]\label{def:03-surface}
 \index{ぱらめーたつききょくめん@パラメータ付き曲面}\index{ほうせんべくとる@法線ベクトル}\index{たんいほうせん@単位法線}\index{めんせきぶん@面積分}\index{りゅうそく@流束}\index{きょくめんせき@曲面積}%
 $D\subset\R^2$ を Jordan 可測なコンパクト集合，$r\colon D\to\R^3$ を $D$ の近傍で定義された $C^1$ 写像とし，$D^\circ$ 上で $r$ は単射かつ $N\defeq\partial_ur\times\partial_vr\ne0$ とする（$\partial D$ 上ではこれらを要求しない）．$S=r(D)$ を\textbf{パラメータ付き曲面}，$N$ を\textbf{法線ベクトル}，$\nu=N/\norm N$ を\textbf{単位法線}という．連続関数 $g$ とベクトル場 $F$ について
@@ -159,13 +292,50 @@ $D\subset\R^2$ を Jordan 可測なコンパクト集合，$r\colon D\to\R^3$ �
 をそれぞれ\textbf{面積分}，$F$ の\textbf{流束}という．$|S|\defeq\int_S1\,\dd S$ を\textbf{曲面積}という．
 \end{definition}
 
-幾何学的には，パラメータ領域の微小矩形 $[u,u+\dd u]\times[v,v+\dd v]$ は曲面上で $\partial_u r\,\dd u$ と $\partial_v r\,\dd v$ の張る微小平行四辺形に写され，その面積が $\norm{\partial_u r\times\partial_v r}\,\dd u\,\dd v=\norm{N}\,\dd u\,\dd v$ に等しい（\chref{ch:02} 命題~\ref{prop:02-cross-product}）．これが面積要素 $\dd S=\norm N\,\dd u\,\dd v$ の由来である．
+幾何学的には，点 $(u,v)\in D^\circ$ と小さな正の数 $h,k>0$ に対し，矩形 $[u,u+h]\times[v,v+k]$ は $r$ の一次近似によって $h\,\partial_u r(u,v)$ と $k\,\partial_v r(u,v)$ の張る平行四辺形に写され，その面積は $\norm{\partial_u r(u,v)\times\partial_v r(u,v)}\,hk=\norm{N(u,v)}\,hk$ に等しい（\chref{ch:02} 命題~\ref{prop:02-cross-product}）．したがって面積分の記号における $\norm{N(u,v)}\,\dd u\,\dd v$ は，この局所的な面積の拡大率 $\norm{N(u,v)}$ を重みとした 2 重積分を表している．
 
 \begin{proposition}[パラメータのとり方によらないこと]\label{prop:03-surface-reparam}
 $\tau\colon D'\to D$ が $D'$ の近傍で定義された $C^1$ 写像で，$D'^\circ$ から $D^\circ$ への $C^1$ 微分同相であり，$D',D$ の境界が測度零ならば，$\tilde r=r\circ\tau$ について面積分は同じ値をとり，流束は $\det D\tau>0$ ならば同じ値，$<0$ ならば符号が逆になる．
 \end{proposition}
 \begin{proof}
-連鎖律から $\partial_s\tilde r\times\partial_t\tilde r=(\det D\tau)\,(\partial_ur\times\partial_vr)\circ\tau$（外積の双線形性と交代性）．変数変換公式（定理~\ref{thm:03-cov-jordan}；内部の Jordan 可測なコンパクト集合で近似し極限をとる）．
+$\tau(s,t)=(u(s,t),v(s,t))$ と書き，連鎖律を $\tilde r=r\circ\tau$ に適用すると
+\begin{align*}
+\partial_s\tilde r&=(\partial_s u)\,\partial_u r\circ\tau+(\partial_s v)\,\partial_v r\circ\tau,\\
+\partial_t\tilde r&=(\partial_t u)\,\partial_u r\circ\tau+(\partial_t v)\,\partial_v r\circ\tau
+\end{align*}
+である．外積の双線形性と交代性（$\partial_u r\times\partial_u r=\partial_v r\times\partial_v r=0$, $\partial_v r\times\partial_u r=-\partial_u r\times\partial_v r$）を用いると，$\tilde N\defeq\partial_s\tilde r\times\partial_t\tilde r$ と $N\defeq\partial_u r\times\partial_v r$ の間に
+\begin{align*}
+\tilde N
+&=\bigl((\partial_s u)(\partial_t v)-(\partial_s v)(\partial_t u)\bigr)\,(N\circ\tau)\\
+&=(\det D\tau)\,(N\circ\tau)
+\end{align*}
+が成り立つ．したがって $\norm{\tilde N}=|\det D\tau|\,(\norm N\circ\tau)$ である．
+
+次に内部からの近似を構成する．各 $n\ge 1$ に対し，一辺の長さ $\delta_n<\frac{1}{2\sqrt{2}\,n}$ の格子正方形のうち $A_n\defeq\{p\in D'\st\operatorname{dist}(p,\partial D')\ge 1/n\}$ と交わるものの有限和集合を $K'_n$ とおく．各正方形の直径は $1/(2n)$ 未満なので $K'_n\subset D'^\circ$ であり，$K'_n$ はコンパクトかつ Jordan 可測である．必要なら $K'_n$ を $\bigcup_{j=1}^n K'_j$ で置き換えて単調増大 $K'_1\subset K'_2\subset\cdots\subset D'^\circ$ としてよい．
+
+任意のコンパクト集合 $C'\subset D'^\circ$ は $\operatorname{dist}(C',\partial D')>0$ ゆえ十分大きな $n$ で $C'\subset K'_n$ を満たす．$|\partial D'|=0$ なので，任意の $\varepsilon>0$ に対し $\partial D'$ を総面積 $\varepsilon$ 未満の有限個の開長方形で覆いその和集合を $W'$ とおくと，コンパクト集合 $C'\defeq D'\setminus W'\subset D'^\circ$ は十分大きな $n$ で $K'_n$ に含まれ，$|D'\setminus K'_n|\le|D'\cap W'|\le|W'|<\varepsilon$ となる．よって $\lim_{n\to\infty}|D'\setminus K'_n|=0$ である．
+
+同様に $|\partial D|=0$ から，任意の $\varepsilon>0$ に対しコンパクト集合 $C\subset D^\circ$ で $|D\setminus C|<\varepsilon$ なるものがとれる．$\tau|_{D'^\circ}\colon D'^\circ\to D^\circ$ は $C^1$ 微分同相ゆえ $\tau^{-1}(C)$ は $D'^\circ$ のコンパクト部分集合であり，十分大きな $n$ で $\tau^{-1}(C)\subset K'_n$ すなわち $C\subset\tau(K'_n)$ となる．ここで $K_n\defeq\tau(K'_n)$ は $\tau$ が $D'$ の近傍で $C^1$ 級（したがって $K'_n$ 上 Lipschitz 連続）かつ $\partial K_n=\tau(\partial K'_n)$ が測度零であることから Jordan 可測である．よって $|D\setminus\tau(K'_n)|\le|D\setminus C|<\varepsilon$ が十分大きな $n$ で成り立ち，$\lim_{n\to\infty}|D\setminus\tau(K'_n)|=0$ を得る．
+
+変数変換公式（定理~\ref{thm:03-cov-jordan}）を $C^1$ 微分同相 $\tau|_{D'^\circ}\colon D'^\circ\to D^\circ$ とコンパクト Jordan 可測集合 $K'_n\subset D'^\circ$ に適用すると，面積分について
+\begin{align*}
+\int_{K'_n}g(\tilde r)\norm{\tilde N}\,\dd s\,\dd t
+&=\int_{K'_n}\bigl(g(r)\norm N\bigr)\circ\tau\,|\det D\tau|\,\dd s\,\dd t\\
+&=\int_{\tau(K'_n)}g(r)\norm N\,\dd u\,\dd v
+\end{align*}
+が成り立つ．被積分関数はコンパクト集合 $D'$ および $D$ 上で連続ゆえ有界（それぞれ上界を $M',M$ とする）なので，
+\begin{align*}
+\Bigl|\int_{D'}g(\tilde r)\norm{\tilde N}\,\dd s\,\dd t-\int_{K'_n}g(\tilde r)\norm{\tilde N}\,\dd s\,\dd t\Bigr|
+&\le M'|D'\setminus K'_n|\xrightarrow{n\to\infty}0
+\end{align*}
+であり，右辺も同様に $M|D\setminus\tau(K'_n)|\to 0$ より $\int_D g(r)\norm N\,\dd u\,\dd v$ へ収束する．ゆえに面積分は一致する．
+
+流束についても同様に，
+\begin{align*}
+\int_{K'_n}F(\tilde r)\cdot\tilde N\,\dd s\,\dd t
+&=\int_{K'_n}\bigl(F(r)\cdot N\bigr)\circ\tau\,(\det D\tau)\,\dd s\,\dd t
+\end{align*}
+である．$D'^\circ$ 上で $\det D\tau>0$ ならば $\det D\tau=|\det D\tau|$ なので右辺は $\int_{\tau(K'_n)}F(r)\cdot N\,\dd u\,\dd v$ に等しく，$\det D\tau<0$ ならば $\det D\tau=-|\det D\tau|$ なので $-\int_{\tau(K'_n)}F(r)\cdot N\,\dd u\,\dd v$ に等しい．上と同様に $n\to\infty$ の極限をとれば主張を得る．
 \end{proof}
 
 すなわち，スカラー場の面積分 $\int_S g\,\dd S$ は曲面の向きによらない（$\norm N$ のみによる）のに対し，ベクトル場の流束 $\int_S F\cdot\nu\,\dd S$ は法線 $\nu$ の向き（$\det D\tau$ の符号）に依存し，向きを反転すると符号が変わる（線積分の命題~\ref{prop:03-reparam}・\ref{prop:03-scalar-line} との対比に注意）．
@@ -176,16 +346,19 @@ $r(\theta,\phi)=R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $D=[0,\pi]
 
 \subsection{Gauss の発散定理}
 
+前小節の流束を用いて，領域内部での発散の体積分と境界面からの外向き流束を結ぶ Gauss の発散定理を導く．まずは証明が直接的な基本領域から始め，貼り合わせや球への拡張と調和関数への応用へと進む．
+
 \begin{definition}[基本領域]
 \index{zほうこうのきほんりょういき@$z$ 方向の基本領域}\index{きほんりょういき@基本領域}%
 $D\subset\R^2$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$ を $D$ の近傍で $C^1$ 級とするとき，
 \[
 \Omega=\{(x,y,z)\st(x,y)\in D,\ \phi_1(x,y)\le z\le\phi_2(x,y)\}
 \]
-を \textbf{$z$ 方向の基本領域}という．$x$ 方向，$y$ 方向も同様に定める．三方向すべての基本領域であるものを単に\textbf{基本領域}という（閉矩形としての直方体など）．球や四面体（例えば $\{x,y,z\ge0,\ x+y+z\le1\}$）は，上面・下面を表す関数が $D$ の境界（球）や稜線（四面体）で微分可能でないので，この定義には当てはまらない．
+を \textbf{$z$ 方向の基本領域}という．$x$ 方向，$y$ 方向も同様に定める．3 方向すべての基本領域であるものを単に\textbf{基本領域}という（閉矩形としての直方体など）．球や四面体（たとえば $\{x,y,z\ge0,\ x+y+z\le1\}$）は，上面・下面を表す関数が $D$ の境界（球）や稜線（四面体）で微分可能でないので，この定義には当てはまらない．
 \end{definition}
 
 \begin{theorem}[Gauss の発散定理（基本領域）]\label{thm:03-gauss}
+\index{Gaussのはっさんていり@Gauss の発散定理}%
 $\Omega$ を $z$ 方向の基本領域，$g$ を $\Omega$ の近傍で $C^1$ 級とすると
 \[
 \int_\Omega\partial_zg=\int_D\bigl(g(x,y,\phi_2(x,y))-g(x,y,\phi_1(x,y))\bigr)\,\dd x\,\dd y .
@@ -196,11 +369,21 @@ $\Omega$ を $z$ 方向の基本領域，$g$ を $\Omega$ の近傍で $C^1$ 級
 \]
 \end{theorem}
 \begin{proof}
-$\Omega$ は Jordan 可測（命題~\ref{prop:03-jordan}(4)）．累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理から
-\[
-\int_\Omega\partial_zg=\int_D\Bigl(\int_{\phi_1}^{\phi_2}\partial_zg(x,y,z)\,\dd z\Bigr)\dd x\,\dd y=\int_D\bigl(g(x,y,\phi_2)-g(x,y,\phi_1)\bigr)\dd x\,\dd y .
-\]
-$ge_3\cdot N_2=g$ なので第 1 項は上面での流束，第 2 項は下向き法線 $-N_1$ による下面での流束．$F=F_1e_1+F_2e_2+F_3e_3$ の各項に，それぞれの方向の基本領域としての表示で適用して加える．
+$\Omega$ は Jordan 可測である（命題~\ref{prop:03-jordan}(4)）．$\partial_z g$ は $\Omega$ 上連続なので，累次積分（系~\ref{cor:03-iterated}）と微積分学の基本定理から
+\begin{align*}
+\int_\Omega\partial_z g\,\dd V
+&=\int_D\Bigl(\int_{\phi_1(x,y)}^{\phi_2(x,y)}\partial_z g(x,y,z)\,\dd z\Bigr)\dd x\,\dd y\\
+&=\int_D\bigl(g(x,y,\phi_2(x,y))-g(x,y,\phi_1(x,y))\bigr)\,\dd x\,\dd y
+\end{align*}
+を得る．上面 $S_2$ のパラメータ表示 $r_2(x,y)=(x,y,\phi_2(x,y))$ に対し，
+\begin{align*}
+N_2&=\partial_x r_2\times\partial_y r_2\\
+&=(1,0,\partial_x\phi_2)\times(0,1,\partial_y\phi_2)
+=(-\partial_x\phi_2,-\partial_y\phi_2,1)
+\end{align*}
+は $z$ 成分が正で上向き（外向き）であり，$(ge_3)\cdot N_2=g(x,y,\phi_2(x,y))$ となる．同様に下面 $S_1$ の下向き（外向き）法線は $-N_1=(\partial_x\phi_1,\partial_y\phi_1,-1)$ であり，$(ge_3)\cdot(-N_1)=-g(x,y,\phi_1(x,y))$ となる．したがって右辺は $S_2$ と $S_1$ 上の $ge_3$ の外向き流束の和に等しい．
+
+$\Omega$ が基本領域のとき，$F=F_1 e_1+F_2 e_2+F_3 e_3$ の各成分に対し，$x,y,z$ 方向それぞれの基本領域表示で上の等式を適用し，3 式を辺々加えれば $\int_\Omega\dvg F\,\dd V=\int_{\partial\Omega}F\cdot\nu\,\dd S$ を得る．
 \end{proof}
 
 \begin{example}
@@ -216,11 +399,53 @@ $\Omega=\bar B(0,R)$, $F(x)=x$ について $\dvg F=3$ で $\int_\Omega\dvg F=3\
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 各 $\Omega_k$ に定理~\ref{thm:03-gauss}（または定理~\ref{thm:03-green}）を適用して和をとれば，内側の共有境界面上の流束は逆向き法線により打ち消し合い，外側の境界 $\partial\Omega$ のみが残る．
-\item 各 $\delta\in(0,R)$ に対し内接領域 $K_\delta^{(z)}\defeq\{(x,y,z)\st (x-a_1)^2+(y-a_2)^2\le(R-\delta)^2,\,|z-a_3|\le\sqrt{R^2-(x-a_1)^2-(y-a_2)^2}\}$ は $z$ 方向の基本領域であり，側面（$(x-a_1)^2+(y-a_2)^2=(R-\delta)^2$）では法線が水平で $\nu_z=0$ ゆえ，定理~\ref{thm:03-gauss} から $\int_{K_\delta^{(z)}}\partial_z F_3\,\dd V$ は上下の球面キャップ上の $F_3\nu_z$ の面積分に等しい．$\delta\to+0$ で $K_\delta^{(z)}$ 以外の部分体積と赤道帯の球面積がともに $0$ へ収束するため $\int_{\bar B(a,R)}\partial_z F_3\,\dd V=\int_{\partial B(a,R)}F_3\nu_z\,\dd S$ を得る．$x,y$ 方向も同様に加えると主張が従う．
-\item $B(0,\varepsilon)\subset\Omega^\circ$ を選び，球面 $\partial B(0,\varepsilon)$ と $\partial\Omega$ の間（座標超平面で分割し球壁を (2) と同様に扱った貼り合わせ領域 $\Omega_\varepsilon$）に $\dvg F=0$（$\dvg(x/\norm x^3)=3\norm x^{-3}+x\cdot(-3x\norm x^{-5})=0$）を適用すると，$\int_{\partial\Omega}F\cdot\nu\,\dd S-\int_{\partial B(0,\varepsilon)}F\cdot\nu\,\dd S=\int_{\Omega_\varepsilon}\dvg F\,\dd V=0$．$\partial B(0,\varepsilon)$ 上では $\nu=x/\varepsilon$ より $F\cdot\nu=1/\varepsilon^2$ ゆえ流束は $4\pi$ である．
+\item 各 $\Omega_k$ に定理~\ref{thm:03-gauss}（2 次元では定理~\ref{thm:03-green}）を適用して和をとる．$\Omega_j^\circ\cap\Omega_k^\circ=\emptyset$ かつ各 $\partial\Omega_k$ の体積（面積）が $0$ であるから，左辺の和は $\int_\Omega\dvg F\,\dd V$ に等しい．右辺では，内側の共有境界面上で隣接する 2 領域の外向き単位法線が互いに逆向きなので対応する流束が打ち消し合い，外側の境界 $\partial\Omega$ のみが残る（2 次元では共有境界曲線上の線積分が逆向きで相殺する）．
+\item 各 $\delta\in(0,R)$ に対し $D_\delta\defeq\{(x,y)\st (x-a_1)^2+(y-a_2)^2\le(R-\delta)^2\}$ とおく．$D_\delta$ の近傍では $R^2-(x-a_1)^2-(y-a_2)^2>0$ なので $\phi_\pm(x,y)\defeq a_3\pm\sqrt{R^2-(x-a_1)^2-(y-a_2)^2}$ は $C^1$ 級であり，
+\[
+K_\delta^{(z)}\defeq\{(x,y,z)\st (x,y)\in D_\delta,\ \phi_-(x,y)\le z\le\phi_+(x,y)\}
+\]
+は $z$ 方向の基本領域である．側面（$(x-a_1)^2+(y-a_2)^2=(R-\delta)^2$）では外向き法線が水平で $\nu_z=0$ ゆえ，定理~\ref{thm:03-gauss} から $\int_{K_\delta^{(z)}}\partial_z F_3\,\dd V$ は上下の球面キャップ $S_\delta^\pm$ 上の $F_3\nu_z$ の面積分の和に等しい．
+
+ここで $\bar B(a,R)\setminus K_\delta^{(z)}$ は円筒殻
+\[
+\{(x,y,z)\st R-\delta<\sqrt{(x-a_1)^2+(y-a_2)^2}\le R,\ |z-a_3|\le R\}
+\]
+に含まれ，その体積は $2\pi R\bigl(R^2-(R-\delta)^2\bigr)\to 0$（$\delta\to+0$）である．また球座標 $(\theta,\phi)$（中心 $a$）で $\sin\theta_\delta=(R-\delta)/R$ とおくと，$S_\delta^+\cup S_\delta^-$ の補集合である赤道帯 $\theta\in[\theta_\delta,\pi-\theta_\delta]$ の球面積は $4\pi R^2\cos\theta_\delta\to 0$（$\delta\to+0$）である．
+
+$\partial_z F_3$ と $F_3\nu_z$ はそれぞれ $\bar B(a,R)$ と $\partial B(a,R)$ 上で連続ゆえ有界なので，$\delta\to+0$ の極限をとれば
+\[
+\int_{\bar B(a,R)}\partial_z F_3\,\dd V=\int_{\partial B(a,R)}F_3\nu_z\,\dd S
+\]
+を得る．$x,y$ 方向も同様に示して 3 式を加えれば主張が従う．
+\item まず $\R^3\setminus\{0\}$ 上で $\partial_j(\norm x^{-3})=-3x_j\norm x^{-5}$ なので，命題~\ref{prop:03-vector-identities}(2) より
+\[
+\dvg F(x)=\nabla(\norm x^{-3})\cdot x+\norm x^{-3}\dvg x=-3\norm x^{-5}\norm x^2+3\norm x^{-3}=0
+\]
+である．$0\notin\Omega$ ならば $F$ は $\Omega$ の近傍で $C^1$ 級ゆえ (1),(2) より $\int_{\partial\Omega}F\cdot\nu\,\dd S=\int_\Omega\dvg F\,\dd V=0$ となる．
+
+$0\in\Omega^\circ$ のとき，$\bar B(0,\varepsilon)\subset\Omega^\circ$ を満たす $\varepsilon>0$ を選び，球面 $\partial B(0,\varepsilon)$ と $\partial\Omega$ の間の領域 $\Omega_\varepsilon\defeq\Omega\setminus B(0,\varepsilon)$ を座標平面で分割し，球面部分を (2) と同様に扱って (1) を適用する．内側境界 $\partial B(0,\varepsilon)$ 上での $\Omega_\varepsilon$ の外向き単位法線は $-\hat r\defeq -x/\varepsilon$ なので，
+\[
+0=\int_{\Omega_\varepsilon}\dvg F\,\dd V=\int_{\partial\Omega}F\cdot\nu\,\dd S-\int_{\partial B(0,\varepsilon)}F\cdot\hat r\,\dd S
+\]
+となる．$\partial B(0,\varepsilon)$ 上では $F\cdot\hat r=(x/\varepsilon^3)\cdot(x/\varepsilon)=1/\varepsilon^2$ ゆえ
+\[
+\int_{\partial B(0,\varepsilon)}F\cdot\hat r\,\dd S=\varepsilon^{-2}\cdot 4\pi\varepsilon^2=4\pi
+\]
+となり，$\int_{\partial\Omega}F\cdot\nu\,\dd S=4\pi$ を得る．
+
+2 次元の $F=(-y/(x^2+y^2),x/(x^2+y^2))$ も同様に $\R^2\setminus\{0\}$ 上で
+\[
+\partial_x F_2-\partial_y F_1=\frac{y^2-x^2}{(x^2+y^2)^2}-\frac{y^2-x^2}{(x^2+y^2)^2}=0
+\]
+であり，原点を囲む小円 $(\varepsilon\cos t,\varepsilon\sin t)$（$0\le t\le 2\pi$）上の線積分は
+\[
+\int_0^{2\pi}\frac{\varepsilon^2(\sin^2 t+\cos^2 t)}{\varepsilon^2}\,\dd t=2\pi
+\]
+となる．
 \end{enumerate}
 \end{proof}
+
+発散定理の代表的な応用として，多次元の部分積分と Green の恒等式，およびそれらから従う調和関数の基本性質を導く．
 
 \begin{proposition}[多次元の部分積分と Green の第一・第二恒等式]\label{prop:03-green-identities}
 \index{Greenのだいいちこうとうしき@Green の第一恒等式}\index{Greenのだいにこうとうしき@Green の第二恒等式}%
@@ -236,13 +461,13 @@ $\Omega\subset\R^3$ を基本領域（または閉球や有限個の貼り合わ
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item ベクトル場 $F\defeq uv\,e_j$ に対し $\dvg F=(\partial_j u)v+u(\partial_j v)$ へ発散定理を適用する．
-\item ベクトル場 $F\defeq u\nabla v$ に発散定理（$\dvg(u\nabla v)=\nabla u\cdot\nabla v+u\Delta v$）を適用すれば第一恒等式を得，これから $u$ と $v$ を入れ替えた式を引けば第二恒等式を得る．
+\item $C^1$ ベクトル場 $F\defeq uv\,e_j$ に対し $\dvg F=\partial_j(uv)=(\partial_j u)v+u(\partial_j v)$ かつ $F\cdot\nu=uv\,\nu_j$ である．これに発散定理（定理~\ref{thm:03-gauss}・命題~\ref{prop:03-gluing-div}(1),(2)）を適用して移項すれば主張を得る．
+\item $u,v$ が $C^2$ 級ゆえ $F\defeq u\nabla v$ は $C^1$ 級であり，命題~\ref{prop:03-vector-identities}(2) より $\dvg(u\nabla v)=\nabla u\cdot\nabla v+u\Delta v$，また $F\cdot\nu=u(\nabla v\cdot\nu)=u\frac{\partial v}{\partial\nu}$ である．これに発散定理を適用すれば第一恒等式を得る．第一恒等式から $u$ と $v$ を入れ替えた式を辺々引くと，$\nabla u\cdot\nabla v$ の項が相殺して第二恒等式を得る．
 \end{enumerate}
 \end{proof}
 
 \begin{theorem}[調和関数の基本性質：一意性・平均値性質・最大値原理]\label{thm:03-harmonic}
-\index{ちょうわかんすう@調和関数}\index{さいだいちげんり@最大値原理（調和関数の）}%
+\index{ちょうわかんすう@調和関数}\index{へいきんちせいしつ@平均値性質（調和関数の）}\index{さいだいちげんり@最大値原理（調和関数の）}%
 開集合 $U\subset\R^3$ 上の $C^2$ 級関数 $u\colon U\to\R$ が $\Delta u=0$ を満たすとき，$u$ を\textbf{調和関数}という．
 \begin{enumerate}
 \item （Dirichlet・Neumann 問題の一意性）$\Omega=\overline{\Omega^\circ}$ かつ内部 $\Omega^\circ$ が空でない連結開集合である基本領域（または閉球）$\Omega$ とし，近傍で $C^2$ 級の $u_1,u_2$ が $\Delta u_1=\Delta u_2$ を満たすとする．$\partial\Omega$ 上で $u_1=u_2$ ならば $\Omega$ 上で $u_1\equiv u_2$ であり，$\partial\Omega$ 上で $\frac{\partial u_1}{\partial\nu}=\frac{\partial u_2}{\partial\nu}$ ならば $\Omega$ 上で $u_1-u_2$ は定数である．
@@ -255,22 +480,63 @@ u(a)=\frac{1}{4\pi R^2}\int_{\partial B(a,R)}u\,\dd S=\frac{3}{4\pi R^3}\int_{B(
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item $w\defeq u_1-u_2$ とおくと $\Delta w=0$ であり，どちらの境界条件でも $\partial\Omega$ 上で $w\frac{\partial w}{\partial\nu}=0$ ゆえ Green の第一恒等式（命題~\ref{prop:03-green-identities}(2)）から $\int_\Omega\norm{\nabla w}^2\,\dd V=0$ を得る．連続性と非負性より $\Omega^\circ$ 上で $\nabla w\equiv0$ であり，定理~\ref{thm:03-mvi} から $w$ は $\Omega^\circ$ 上で定数となり，$\Omega=\overline{\Omega^\circ}$ と $w$ の連続性により $\Omega$ 上で定数となる．Dirichlet 条件では $w|_{\partial\Omega}=0$ かつ $\partial\Omega\ne\emptyset$ から $w\equiv0$．
-\item $0<r\le R$ に対し $M(r)\defeq\frac{1}{4\pi r^2}\int_{\partial B(a,r)}u\,\dd S=\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}u\bigl(a+r\omega(\theta,\phi)\bigr)\sin\theta\,\dd\phi\,\dd\theta$（$\omega(\theta,\phi)\defeq(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$）とおくと，定理~\ref{thm:03-leibniz}（積分記号下の微分）および命題~\ref{prop:03-gluing-div}(2) より
+\item $w\defeq u_1-u_2$ とおくと $\Delta w=0$ である．Dirichlet 条件では $\partial\Omega$ 上で $w=0$，Neumann 条件では $\partial\Omega$ 上で $\frac{\partial w}{\partial\nu}=0$ であり，いずれの場合も $\partial\Omega$ 上で $w\frac{\partial w}{\partial\nu}=0$ となる．よって Green の第一恒等式（命題~\ref{prop:03-green-identities}(2)）で $u=v=w$ とおくと
+\[
+\int_\Omega\norm{\nabla w}^2\,\dd V=\int_{\partial\Omega}w\frac{\partial w}{\partial\nu}\,\dd S-\int_\Omega w\Delta w\,\dd V=0
+\]
+を得る．$\norm{\nabla w}^2\ge 0$ の連続性より $\Omega^\circ$ 上で $\nabla w\equiv 0$ であり（ある点 $x\in\Omega^\circ$ で $\norm{\nabla w(x)}>0$ ならその小近傍で正となり積分が正となって矛盾），$\Omega^\circ$ の連結性と定理~\ref{thm:03-mvi} から $w$ は $\Omega^\circ$ 上で定数となる．$\Omega=\overline{\Omega^\circ}$ と $w$ の連続性により $w$ は $\Omega$ 上で定数である．Dirichlet 条件では $w|_{\partial\Omega}=0$ かつ $\Omega$ が有界・空でない（ゆえに $\partial\Omega\ne\emptyset$）ことから $w\equiv 0$ を得る．
+\item $0<r\le R$ に対し，$\omega(\theta,\phi)\defeq(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ とおき，
+\begin{align*}
+M(r)
+&\defeq\frac{1}{4\pi r^2}\int_{\partial B(a,r)}u\,\dd S\\
+&=\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}u\bigl(a+r\omega(\theta,\phi)\bigr)\sin\theta\,\dd\phi\,\dd\theta
+\end{align*}
+と定める．$u$ は $U$ 上 $C^2$ 級なので $(r,\theta,\phi)\mapsto u(a+r\omega)\sin\theta$ およびその $r$ 偏導関数は $[0,R]\times[0,\pi]\times[0,2\pi]$ 上で連続であり，定理~\ref{thm:03-leibniz}（積分記号下の微分）および命題~\ref{prop:03-gluing-div}(2) より
 \begin{align*}
 M'(r)
 &=\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}\bigl(\nabla u(a+r\omega)\cdot\omega\bigr)\sin\theta\,\dd\phi\,\dd\theta \\
 &=\frac{1}{4\pi r^2}\int_{\partial B(a,r)}\frac{\partial u}{\partial\nu}\,\dd S
 =\frac{1}{4\pi r^2}\int_{\bar B(a,r)}\Delta u\,\dd V=0
 \end{align*}
-となる．$u$ の連続性から $\lim_{r\to+0}M(r)=u(a)$ ゆえ $M(R)=u(a)$ である．球座標と動径積分（命題~\ref{prop:03-radial-int}(1) と同様）から $\int_{B(a,R)}u\,\dd V=\int_0^R 4\pi r^2 M(r)\,\dd r=\frac43\pi R^3 u(a)$ を得る．
-\item 最大値 $M\defeq u(x_0)$ をとるとし $S\defeq\{x\in U\st u(x)=M\}$ とおくと，$S\ne\emptyset$ であり連続性から $U\setminus S=\{x\in U\st u(x)<M\}$ は開集合である．また任意の $x\in S$ に対し $\bar B(x,r)\subset U$ をとれば (2) より $\int_{B(x,r)}(M-u)\,\dd V=0$ であり，$M-u\ge0$ の連続性から $B(x,r)\subset S$ ゆえ $S$ も開集合となる．$U$ の連結性（定義~\ref{def:03-connected-def}）から $U\setminus S=\emptyset$ すなわち $u\equiv M$（最小値は $-u$ に適用）．
+となる．したがって $M(r)$ は $(0,R]$ 上定数である．また $\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}\sin\theta\,\dd\phi\,\dd\theta=1$ なので
+\begin{align*}
+|M(r)-u(a)|
+&\le\frac{1}{4\pi}\int_0^\pi\int_0^{2\pi}\bigl|u(a+r\omega)-u(a)\bigr|\sin\theta\,\dd\phi\,\dd\theta\\
+&\le\sup_{x\in\bar B(a,r)}|u(x)-u(a)|\xrightarrow{r\to+0}0
+\end{align*}
+（$u$ の $a$ での連続性による）から $\lim_{r\to+0}M(r)=u(a)$ であり，$M(R)=u(a)$ を得る．さらに球座標と動径積分（命題~\ref{prop:03-radial-int}(1) と同様）から
+\begin{align*}
+\int_{B(a,R)}u\,\dd V
+&=\int_0^R\Bigl(\int_{\partial B(a,r)}u\,\dd S\Bigr)\dd r\\
+&=\int_0^R 4\pi r^2 M(r)\,\dd r
+=u(a)\int_0^R 4\pi r^2\,\dd r=\frac43\pi R^3 u(a)
+\end{align*}
+を得る．
+\item 最大値 $M\defeq u(x_0)$ をとるとし $S\defeq\{x\in U\st u(x)=M\}$ とおくと，$x_0\in S$ ゆえ $S\ne\emptyset$ であり，$u$ の連続性から $U\setminus S=\{x\in U\st u(x)<M\}$ は開集合である．また任意の $x\in S$ に対し $\bar B(x,r)\subset U$ をとれば (2) より $\int_{B(x,r)}(M-u)\,\dd V=|B(x,r)|M-|B(x,r)|u(x)=0$ であり，$M-u\ge 0$ の連続性から $B(x,r)\subset S$ ゆえ $S$ も開集合となる．$U$ の連結性（定義~\ref{def:03-connected-def}）から $U\setminus S=\emptyset$ すなわち $u\equiv M$ である（最小値は $-u$ に適用する）．
+
+有界連結開集合 $U$ 上調和で $\bar U$ 上連続な関数 $u$ は，$\bar U$ がコンパクトなので $\bar U$ 上で最大値・最小値をとる．もしそれが内点 $x_0\in U$ で達成されれば，前半より $u$ は $U$ 上，連続性より $\bar U$ 上定数であり，空でない境界 $\partial U$ 上でも同じ最大値・最小値をとる．
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[非有界領域では最大値原理と Dirichlet 問題の一意性が成り立たない]\label{cex:03-harmonic-unbounded}
+定理~\ref{thm:03-harmonic}(1) および (3) において，領域の有界性は落とせない．上半空間 $U\defeq\{(x,y,z)\in\R^3\st z>0\}$ 上で
+\[
+u(x,y,z)\defeq z
+\]
+を考える．$U$ は非有界な連結開集合であり，$u\in C^2(\R^3)$ は $\Delta u=0$ を満たすので $U$ 上調和かつ $\bar U=\{z\ge 0\}$ 上連続である．
+\begin{enumerate}
+\item （最大値原理の破綻）境界 $\partial U=\{z=0\}$ 上で $u\equiv 0$ であるが，任意の内点 $(x,y,z)\in U$ において $u(x,y,z)=z>0$ であり，$u(0,0,R)=R\to+\infty$（$R\to+\infty$）となるため，$u$ は最大値をもたず境界上で最大値を達成しない（最小値 $0$ は境界上で達成される）．
+\item （Dirichlet 問題の一意性の破綻）定数関数 $v\equiv 0$ も $U$ 上調和かつ $\bar U$ 上連続であり，$\partial U$ 上で $u=v=0$ を満たすが，$U$ 上で $u\not\equiv v$ である．
+\end{enumerate}
+2 次元の半平面 $\{(x,y)\in\R^2\st y>0\}$ 上の $u(x,y)=y$ や，全空間 $\R^3$ 上の $u(x,y,z)=x$（境界をもたない）も同様に非有界領域での反例を与える．
+\end{counterexample}
+
 \subsection{Stokes の定理}
 
+本節の最後に，平面の Green の定理を $\R^3$ 内のグラフ曲面へ拡張する Stokes の定理を示し，Gauss・Stokes の両定理を用いて発散と回転の座標によらない極限特徴づけを得る．
+
 \begin{theorem}[Stokes の定理（グラフ曲面）]\label{thm:03-stokes}
+\index{Stokesのていり@Stokes の定理}%
 $D$ を定理~\ref{thm:03-green} の仮定を満たす領域，$c\colon[0,1]\to\R^2$ をその境界を正の向きに一周する区分的 $C^1$ 閉曲線，$\phi$ を $D$ の近傍で $C^2$ 級，$S$ をそのグラフ（$r(x,y)=(x,y,\phi(x,y))$，上向き法線 $N=(-\phi_x,-\phi_y,1)$），$\gamma=(c,\phi\circ c)$ とする．$F$ が $S$ の近傍で $C^1$ 級ならば
 \[
 \int_S\rot F\cdot\nu\,\dd S=\int_\gamma F\cdot\dd x .
@@ -281,15 +547,18 @@ $\gamma'=(c_1',c_2',\phi_xc_1'+\phi_yc_2')$ なので，
 \[
 P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 \]
-とおくと $\int_\gamma F\cdot\dd x=\int_{\partial D}(P\,\dd x+Q\,\dd y)$．$P,Q$ は $C^1$ 級なので Green の定理から $=\int_D(\partial_xQ-\partial_yP)$．連鎖律で計算すると
+とおくと $\int_\gamma F\cdot\dd x=\int_{\partial D}(P\,\dd x+Q\,\dd y)$ である．$P,Q$ は $C^1$ 級なので，Green の定理よりこれは $\int_D(\partial_xQ-\partial_yP)\,\dd x\,\dd y$ に等しい．連鎖律で計算すると
 \begin{align*}
 \partial_xQ&=\partial_1F_2+\partial_3F_2\,\phi_x+(\partial_1F_3+\partial_3F_3\,\phi_x)\phi_y+F_3\phi_{yx},\\
 \partial_yP&=\partial_2F_1+\partial_3F_1\,\phi_y+(\partial_2F_3+\partial_3F_3\,\phi_y)\phi_x+F_3\phi_{xy}
 \end{align*}
-（$F$ の偏導関数は $r(x,y)$ で評価）．Schwarz の定理で $\phi_{xy}=\phi_{yx}$ なので
-\[
-\partial_xQ-\partial_yP=(\partial_1F_2-\partial_2F_1)-\phi_x(\partial_2F_3-\partial_3F_2)-\phi_y(\partial_3F_1-\partial_1F_3)=\rot F(r)\cdot N.\qedhere
-\]
+となる（ここで $F$ の偏導関数は $r(x,y)$ で評価する）．Schwarz の定理で $\phi_{xy}=\phi_{yx}$ なので
+\begin{align*}
+\partial_xQ-\partial_yP
+&=(\partial_1F_2-\partial_2F_1)-\phi_x(\partial_2F_3-\partial_3F_2)\\
+&\quad-\phi_y(\partial_3F_1-\partial_1F_3)
+=\rot F(r)\cdot N.\qedhere
+\end{align*}
 \end{proof}
 
 \begin{remark}[法線と境界曲線の向きの対応]
@@ -300,40 +569,54 @@ P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,scale=0.88]
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  % Left panel: gluing + punctured domain
   \begin{scope}[shift={(0,0)}]
-    \node[font=\small\bfseries] at (1.8,2.55) {(左) 領域の貼り合わせと原点くり抜き};
-    \fill[blue!10] (-0.4,0.3) rectangle (1.0,1.8);
-    \fill[green!10] (1.0,0.3) rectangle (2.4,1.8);
-    \draw[thick] (-0.4,0.3) rectangle (2.4,1.8);
-    \draw[dashed,thick,red!75!black] (1.0,0.3) -- (1.0,1.8);
-    \node[font=\footnotesize] at (0.3,1.05) {$\Omega_1$};
-    \node[font=\footnotesize] at (1.7,1.05) {$\Omega_2$};
-    \draw[->,thick,blue!75!black] (1.0,1.35) -- (1.45,1.35) node[right,font=\scriptsize] {$\nu_1$};
-    \draw[->,thick,red!75!black] (1.0,0.75) -- (0.55,0.75) node[left,font=\scriptsize] {$\nu_2=-\nu_1$};
-    \begin{scope}[shift={(3.7,1.05)}]
+    \node[font=\small\bfseries] at (2.3,2.65) {(左) 領域の貼り合わせと原点くり抜き};
+    \fill[blue!10] (-0.9,0.25) rectangle (0.95,1.85);
+    \fill[green!10] (0.95,0.25) rectangle (2.8,1.85);
+    \draw[thick] (-0.9,0.25) rectangle (2.8,1.85);
+    \draw[dashed,thick,red!75!black] (0.95,0.25) -- (0.95,1.85);
+    \node[font=\footnotesize] at (0.0,1.52) {$\Omega_1$};
+    \node[font=\footnotesize] at (1.88,1.52) {$\Omega_2$};
+    \draw[->,thick,blue!75!black] (0.95,1.12) -- (1.50,1.12) node[right,font=\scriptsize] {$\nu_1$};
+    \draw[->,thick,red!75!black] (0.95,0.68) -- (0.40,0.68) node[left,font=\scriptsize,align=right] {$\nu_2$\\[-1pt]$=-\nu_1$};
+    \begin{scope}[shift={(4.45,1.05)}]
       \draw[thick,fill=blue!8] plot[smooth cycle] coordinates {(-0.9,-0.7) (0.7,-0.8) (1.1,0.1) (0.6,0.9) (-0.7,0.8) (-1.1,0.0)};
-      \fill[white] (0,0) circle (0.35);
-      \draw[thick,red!75!black] (0,0) circle (0.35);
+      \fill[white] (0,0) circle (0.36);
+      \draw[thick,red!75!black] (0,0) circle (0.36);
       \fill[black] (0,0) circle (1.3pt);
-      \draw[->,thick,blue!75!black] (0.95,0.45) -- (1.4,0.65) node[right,font=\scriptsize] {$\nu$};
-      \draw[->,thick,red!75!black] (0.28,0.22) -- (0.06,0.05);
-      \node[font=\scriptsize,red!75!black] at (0,-0.55) {$-\hat r$};
-      \node[font=\scriptsize] at (0,-1.15) {$\Omega\setminus\bar B(0,\varepsilon)$};
+      \draw[->,thick,blue!75!black] (0.95,0.45) -- (1.45,0.68) node[right,font=\scriptsize] {$\nu$};
+      \draw[->,thick,red!75!black] (0.28,0.22) -- (0.07,0.06);
+      \node[font=\scriptsize,red!75!black] at (0,-0.58) {$-\hat r$};
+      \node[font=\scriptsize] at (0,-1.18) {$\Omega\setminus\bar B(0,\varepsilon)$};
     \end{scope}
   \end{scope}
-  \begin{scope}[shift={(8.2,0)}]
-    \node[font=\small\bfseries] at (1.1,2.55) {(右) Stokes の定理（右手系）};
-    \fill[black!8] (1.1,0.2) ellipse (1.35 and 0.42);
-    \draw[thick,black!60,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.75 with {\arrow{>}}}] (1.1,0.2) ellipse (1.35 and 0.42);
+  % Right panel: Stokes' theorem (right-handed orientation)
+  \begin{scope}[shift={(9.2,0)}]
+    \node[font=\small\bfseries] at (1.1,2.65) {(右) Stokes の定理（右手系）};
+    \fill[black!8] (1.1,0.2) ellipse (1.35 and 0.40);
+    \draw[thick,black!60,postaction={decorate},decoration={markings,
+      mark=at position 0.22 with {\arrow{>}},
+      mark=at position 0.72 with {\arrow{>}}}] (1.1,0.2) ellipse (1.35 and 0.40);
     \node[font=\scriptsize,black!70] at (1.1,0.2) {$D$};
-    \node[font=\scriptsize,black!70] at (2.65,0.2) {$\partial D$};
+    \node[font=\scriptsize,black!70,right] at (2.48,0.2) {$\partial D$};
     \draw[dotted,black!45] (-0.25,0.2) -- (-0.25,1.25) (2.45,0.2) -- (2.45,1.25);
-    \fill[blue!14] (-0.25,1.25) .. controls (0.4,1.95) and (1.8,1.95) .. (2.45,1.25) .. controls (1.8,0.85) and (0.4,0.85) .. (-0.25,1.25);
-    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}] (-0.25,1.25) .. controls (0.4,0.85) and (1.8,0.85) .. (2.45,1.25) .. controls (1.8,1.8) and (0.4,1.8) .. (-0.25,1.25);
-    \node[font=\footnotesize,blue!75!black] at (0.35,1.35) {$S$};
-    \node[font=\footnotesize,blue!75!black] at (2.7,1.25) {$\gamma$};
-    \draw[->,very thick,red!75!black] (1.1,1.45) -- (1.1,2.25) node[right,font=\footnotesize] {$\nu$};
+    \fill[blue!14]
+      (-0.25,1.25) .. controls (0.4,0.82) and (1.8,0.82) .. (2.45,1.25)
+      .. controls (1.8,1.88) and (0.4,1.88) .. (-0.25,1.25);
+    \draw[blue!35,thin] (1.1,0.93) .. controls (1.02,1.28) and (1.02,1.55) .. (1.1,1.72);
+    \draw[blue!35,thin] (-0.25,1.25) .. controls (0.55,1.48) and (1.65,1.48) .. (2.45,1.25);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,
+      mark=at position 0.30 with {\arrow{>}}}]
+      (2.45,1.25) .. controls (1.8,1.88) and (0.4,1.88) .. (-0.25,1.25);
+    \draw[very thick,blue!75!black,postaction={decorate},decoration={markings,
+      mark=at position 0.55 with {\arrow{>}}}]
+      (-0.25,1.25) .. controls (0.4,0.82) and (1.8,0.82) .. (2.45,1.25);
+    \node[font=\footnotesize,blue!75!black] at (0.38,1.35) {$S$};
+    \node[font=\footnotesize,blue!75!black,right] at (2.48,1.25) {$\gamma$};
+    \fill[red!75!black] (1.1,1.42) circle (1.3pt);
+    \draw[->,very thick,red!75!black] (1.1,1.42) -- (1.1,2.30) node[right,font=\footnotesize] {$\nu$};
   \end{scope}
 \end{tikzpicture}
 \caption{ベクトル解析の積分定理における向きと貼り合わせ．(左) 基本領域の共有境界での法線相殺および原点くり抜き領域 $\Omega\setminus\bar B(0,\varepsilon)$（命題~\ref{prop:03-gluing-div}）．(右) グラフ曲面 $S$ の上向き法線 $\nu$ と境界曲線 $\gamma$ の右手系対応（定理~\ref{thm:03-stokes}）．}\label{fig:03-gauss-stokes}
@@ -341,14 +624,49 @@ P\defeq F_1(r)+F_3(r)\phi_x,\qquad Q\defeq F_2(r)+F_3(r)\phi_y
 
 \begin{proposition}[発散・回転の座標によらない極限特徴づけ]\label{prop:03-div-rot-limit}
 $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，および単位ベクトル $\nu\in\R^3$ に対し，球面 $\partial B(a,r)$ 上の外向き単位法線を $n(x)\defeq(x-a)/r$ とおき，$D_r(a,\nu)\defeq\{x\in\R^3\st (x-a)\cdot\nu=0,\ \norm{x-a}\le r\}$ を法線 $\nu$ の向きをもつ円板（境界 $\partial D_r(a,\nu)$ には $\nu$ に関する右ねじの向きを与える）とおくと，次が成り立つ：
-\[
-\dvg F(a)=\lim_{r\to+0}\frac{1}{|B(a,r)|}\int_{\partial B(a,r)}F\cdot n\,\dd S,\qquad
-(\rot F(a))\cdot\nu=\lim_{r\to+0}\frac{1}{\pi r^2}\int_{\partial D_r(a,\nu)}F\cdot\dd x.
-\]
+\begin{align*}
+\dvg F(a)&=\lim_{r\to+0}\frac{1}{|B(a,r)|}\int_{\partial B(a,r)}F\cdot n\,\dd S,\\
+(\rot F(a))\cdot\nu&=\lim_{r\to+0}\frac{1}{\pi r^2}\int_{\partial D_r(a,\nu)}F\cdot\dd x.
+\end{align*}
 とくに $\dvg F$ と $\rot F$ の大きさおよび内積構造は右手系正規直交座標の回転変換（$R\in\SO(3)$）に依存しない不変量である．
 \end{proposition}
 \begin{proof}
-第 1 式は命題~\ref{prop:03-gluing-div}(2) と多変数積分の平均値の定理（命題~\ref{prop:03-int-mvt-rn}）により $\frac{1}{|B(a,r)|}\int_{\bar B(a,r)}\dvg F\,\dd V=\dvg F(c_r)$（$c_r\in\bar B(a,r)$）となり $r\to+0$ で $\dvg F(a)$ へ収束する．第 2 式は $\nu_k\ne0$ なる軸方向へのグラフ表示として平面円板 $D_r(a,\nu)$ に Stokes の定理（定理~\ref{thm:03-stokes}；円板境界の近似は正則グラフ領域の極限，あるいは円板のパラメータ表示の線積分と面積分）を適用すると $(\rot F(c'_r))\cdot\nu$（$c'_r\in D_r(a,\nu)$）となり極限 $\rot F(a)\cdot\nu$ を得る．球体積・面積・内積が $\SO(3)$ 回転で不変ゆえ回転不変性も直ちに導かれる．
+第 1 式については，$\bar B(a,r)\subset U$ なる十分小さい $r>0$ に対し命題~\ref{prop:03-gluing-div}(2) を適用し，さらに連続関数 $\dvg F$ に対する多変数積分の平均値の定理（命題~\ref{prop:03-int-mvt-rn}；$|\bar B(a,r)|=|B(a,r)|$）を用いると，ある $c_r\in\bar B(a,r)$ が存在して
+\[
+\frac{1}{|B(a,r)|}\int_{\partial B(a,r)}F\cdot n\,\dd S
+=\frac{1}{|B(a,r)|}\int_{\bar B(a,r)}\dvg F\,\dd V
+=\dvg F(c_r)
+\]
+となる．$\norm{c_r-a}\le r\to 0$ と $\dvg F$ の $a$ での連続性から $\lim_{r\to+0}\dvg F(c_r)=\dvg F(a)$ を得る．
+
+第 2 式については，$\norm\nu=1$ より $\nu_k\ne 0$ を満たす $k\in\{1,2,3\}$ が存在する．座標 $(x_1,x_2,x_3)$ の巡回置換（偶置換であり右手系・$\rot$・外積を保つ）により，一般性を失わず $k=3$ すなわち $\nu_3\ne 0$ と仮定してよい．$D_r(a,\nu)\subset U$ なる十分小さい $r>0$ に対し，$D_r(a,\nu)$ は $xy$ 平面上の閉楕円 $E_r$ 上の一次関数（とくに $C^2$ 級）
+\[
+z=\phi(x,y)\defeq a_3-\frac{\nu_1}{\nu_3}(x-a_1)-\frac{\nu_2}{\nu_3}(y-a_2)
+\]
+のグラフ $r(x,y)=(x,y,\phi(x,y))$ として表される．上向き法線ベクトルは
+\[
+N=(-\phi_x,-\phi_y,1)=\Bigl(\frac{\nu_1}{\nu_3},\frac{\nu_2}{\nu_3},1\Bigr)=\frac{1}{\nu_3}\nu
+\]
+なので，上向き単位法線は $\nu_{\mathrm{up}}=N/\norm N=\operatorname{sgn}(\nu_3)\,\nu$ となる（ここで $\norm N=1/|\nu_3|$ は定数である）．したがって：
+\begin{itemize}
+\item $\nu_3>0$ のとき $\nu_{\mathrm{up}}=\nu$ であり，$\nu$ に関する右ねじの向きをもつ境界 $\partial D_r(a,\nu)$ は $xy$ 平面上で $\partial E_r$ を正の向き（反時計回り）に射影する．
+\item $\nu_3<0$ のとき $\nu_{\mathrm{up}}=-\nu$ であり，$\nu$ に関する右ねじの向きをもつ境界 $\partial D_r(a,\nu)$ は $xy$ 平面上で $\partial E_r$ を負の向き（時計回り）に射影するため，線積分の符号が上向き法線の場合の逆になる．
+\end{itemize}
+いずれの符号の場合も，Stokes の定理（定理~\ref{thm:03-stokes}；楕円 $E_r$ は両端点を除いた内部グラフ領域で近似し極限をとる）により
+\[
+\int_{\partial D_r(a,\nu)}F\cdot\dd x
+=\operatorname{sgn}(\nu_3)\int_{D_r(a,\nu)}\rot F\cdot\nu_{\mathrm{up}}\,\dd S
+=\int_{D_r(a,\nu)}\rot F\cdot\nu\,\dd S
+\]
+が成り立つ．円板の面積は $|D_r(a,\nu)|=|E_r|\,\norm N=\pi r^2$ であり，連続関数 $(x,y)\mapsto\rot F(r(x,y))\cdot\nu$ に多変数積分の平均値の定理（命題~\ref{prop:03-int-mvt-rn}）を適用すると，ある $c'_r\in D_r(a,\nu)$ が存在して
+\begin{align*}
+\frac{1}{\pi r^2}\int_{\partial D_r(a,\nu)}F\cdot\dd x
+&=\frac{1}{|E_r|\,\norm N}\int_{E_r}\bigl(\rot F(r(x,y))\cdot\nu\bigr)\norm N\,\dd x\,\dd y\\
+&=\rot F(c'_r)\cdot\nu
+\end{align*}
+となる．$\norm{c'_r-a}\le r\to 0$ と $\rot F$ の $a$ での連続性（$F$ は $C^1$ 級）から，$\lim_{r\to+0}\rot F(c'_r)\cdot\nu=\rot F(a)\cdot\nu$ を得る．
+
+最後に，球体積・円板面積・流束・線積分・内積はいずれも $R\in\SO(3)$ による右手系正規直交座標の回転変換で不変なので，上の 2 つの極限表示から $\dvg F$ と $\rot F$ の大きさおよび内積構造の回転不変性が従う．
 \end{proof}
 
 \begin{remark}
@@ -359,25 +677,189 @@ $U\subset\R^3$ 上の $C^1$ ベクトル場 $F\colon U\to\R^3$，点 $a\in U$，
 の特別な場合として扱う．Green・Gauss・Stokes の定理と微積分学の基本定理は，すべてこの一つの定理の現れである．
 \end{remark}
 
+\begin{counterexample}[$\dvg F=0$ だが大域的なベクトルポテンシャルが存在しない例]\label{cex:03-div-free-no-potential}
+開集合 $U\defeq\R^3\setminus\{0\}$ 上の $C^\infty$ ベクトル場
+\[
+F(x)\defeq\frac{x}{\norm x^3}
+\]
+は命題~\ref{prop:03-gluing-div}(3) で確認したとおり $U$ 上で $\dvg F=0$ を満たすが，大域的な $C^1$ ベクトルポテンシャル $A\colon U\to\R^3$（すなわち $U$ 上で $F=\rot A$）は存在しない．
+
+実際，そのような $A$ が存在すると仮定し，原点を含む立方体 $\Omega\defeq[-1,1]^3$ を考える．$\partial\Omega$ は 6 枚の正方形の面 $Q_1^\pm, Q_2^\pm, Q_3^\pm$（$Q_k^\pm\defeq\{x\in\Omega\st x_k=\pm 1\}$）からなり，各面は $0$ を含まないので $A$ はその近傍で $C^1$ 級である．各面 $Q_k^\pm$ はそれぞれの座標平面上の正方形（縦線型かつ横線型で境界は区分的 $C^1$ 級）の上の定数関数（とくに $C^2$ 級）のグラフであるから，必要なら右手系を保つ座標の巡回置換および面の向き付け（$\nu=-e_k$ のときは境界の向きを反転）を施して Stokes の定理（定理~\ref{thm:03-stokes}）を適用できる．外向き単位法線 $\nu$ をとったとき，各面 $Q_k^\pm$ について
+\[
+\int_{Q_k^\pm}F\cdot\nu\,\dd S=\int_{Q_k^\pm}\rot A\cdot\nu\,\dd S=\int_{\partial Q_k^\pm}A\cdot\dd x
+\]
+が成り立つ（$\partial Q_k^\pm$ には外向き法線 $\nu$ に関する右ねじの向きを与える）．
+
+たとえば上面 $Q_3^+$（$\nu=e_3$）と前面 $Q_2^-$（$\nu=-e_2$）が共有する辺 $\{z=1,\ y=-1,\ -1\le x\le 1\}$ 上では，$\partial Q_3^+$ の向きは $(-1,-1,1)\to(1,-1,1)$ であるのに対し，$\partial Q_2^-$ の向きは $(1,-1,1)\to(-1,-1,1)$ と逆向きになる（図~\ref{fig:03-cube-edge-cancel}）．
+
+立方体の回転対称性（$\SO(3)$ による変換は右手系を保つ）により，12 本の辺すべてで隣接する 2 面の境界が互いに逆向きとなり線積分が相殺する．したがって 6 面の和をとると
+\[
+\int_{\partial\Omega}F\cdot\nu\,\dd S=\sum_{k=1}^3\sum_{\pm}\int_{\partial Q_k^\pm}A\cdot\dd x=0
+\]
+を得る．一方，命題~\ref{prop:03-gluing-div}(3) より $\int_{\partial\Omega}F\cdot\nu\,\dd S=4\pi\ne 0$ であり，矛盾する．
+
+これは $\R^3$（演習~\ref{ex:03-s8-vector-potential}）のような星形領域を仮定できないこと（\chref{ch:18} の 2 次 de Rham コホモロジーにおける非自明な障害；物理的には磁気単極子が存在しないこと $\dvg B=0$ に対する数学的な対比）を示す反例である．
+\end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.08,
+  x={(1.0cm,0cm)},
+  y={(0.52cm,0.36cm)},
+  z={(0cm,1.0cm)}]
+  % Cube vertices Omega = [-1,1]^3
+  \coordinate (A) at (-1,-1,-1);
+  \coordinate (B) at ( 1,-1,-1);
+  \coordinate (C) at ( 1, 1,-1);
+  \coordinate (D) at (-1, 1,-1);
+  \coordinate (E) at (-1,-1, 1);
+  \coordinate (F) at ( 1,-1, 1);
+  \coordinate (G) at ( 1, 1, 1);
+  \coordinate (H) at (-1, 1, 1);
+
+  % Hidden back edges
+  \draw[dashed,black!40] (D) -- (A) (D) -- (C) (D) -- (H);
+
+  % Origin inside the cube
+  \fill[black] (0,0,0) circle (1.7pt);
+  \node[font=\footnotesize,below right] at (0,0,0) {$0$};
+
+  % Shaded faces Q_3^+ (top) and Q_2^- (front)
+  \fill[blue!10,fill opacity=0.72] (E) -- (F) -- (G) -- (H) -- cycle;
+  \fill[red!10,fill opacity=0.72]  (A) -- (B) -- (F) -- (E) -- cycle;
+
+  % Right face outline (unshaded)
+  \draw[black!55,thin] (B) -- (C) -- (G) -- (F);
+
+  % Boundary of Q_3^+ (top face, nu = e_3, counterclockwise looking from +z)
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}] (F) -- (G);
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}] (G) -- (H);
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}] (H) -- (E);
+
+  % Boundary of Q_2^- (front face, nu = -e_2, counterclockwise looking from -y)
+  \draw[thick,red!75!black,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}] (A) -- (B);
+  \draw[thick,red!75!black,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}] (B) -- (F);
+  \draw[thick,red!75!black,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}] (E) -- (A);
+
+  % Shared edge {z=1, y=-1, -1<=x<=1}: black base + two offset opposing arrows
+  \draw[black!80,thick] (E) -- (F);
+  \draw[->,very thick,blue!75!black,shorten <=4pt,shorten >=4pt] ($(E)+(0,0,0.095)$) -- ($(F)+(0,0,0.095)$);
+  \draw[->,very thick,red!75!black,shorten <=4pt,shorten >=4pt]  ($(F)+(0,0,-0.095)$) -- ($(E)+(0,0,-0.095)$);
+
+  % Face labels positioned away from normal vectors and edges
+  \node[font=\footnotesize,blue!75!black] at (0.48,0.30,1) {$Q_3^+$};
+  \node[font=\footnotesize,red!75!black]  at (0.58,-1,-0.58) {$Q_2^-$};
+
+  % Outward normal vectors
+  \fill[blue!75!black] (0.05,0.08,1) circle (1.4pt);
+  \draw[->,very thick,blue!75!black] (0.05,0.08,1) -- (0.05,0.08,1.76) node[above,font=\footnotesize] {$\nu=e_3$};
+  \fill[red!75!black] (-0.32,-1,0.05) circle (1.4pt);
+  \draw[->,very thick,red!75!black] (-0.32,-1,0.05) -- (-0.32,-2.35,0.05) node[below left=1pt,font=\footnotesize] {$\nu=-e_2$};
+
+  % Vertex labels on shared edge (cleanly outside)
+  \node[font=\scriptsize,left] at ($(E)+(-0.06,0,0)$) {$(-1,-1,1)$};
+  \node[font=\scriptsize,below right,fill=white,inner sep=1.2pt] at ($(F)+(0.05,0,-0.06)$) {$(1,-1,1)$};
+
+  % Annotation for cancellation on shared edge (above-left, zero overlap)
+  \node[font=\scriptsize,black!80,above left] (cancel) at (-0.95,0.1,1.62) {共有辺上で逆向きに相殺};
+  \draw[->,thin,black!65,shorten >=2pt] (cancel.south east) .. controls (-0.82,-0.35,1.45) and (-0.42,-0.80,1.25) .. (-0.12,-1,1.06);
+
+  % Right-handed coordinate triad on the right
+  \begin{scope}[shift={(2.55,0.0,-0.75)}]
+    \draw[->,thick,black!75] (0,0,0) -- (0.62,0,0) node[right,font=\scriptsize] {$x$};
+    \draw[->,thick,black!75] (0,0,0) -- (0,0.72,0) node[above right,font=\scriptsize] {$y$};
+    \draw[->,thick,black!75] (0,0,0) -- (0,0,0.62) node[above,font=\scriptsize] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\caption{反例~\ref{cex:03-div-free-no-potential} における立方体 $\Omega=[-1,1]^3$ の隣接 2 面 $Q_3^+$（$\nu=e_3$）と $Q_2^-$（$\nu=-e_2$）．右ねじの法則で定めた境界の向きは，共有辺 $\{z=1,\ y=-1,\ -1\le x\le 1\}$ 上で $\partial Q_3^+$ が $(-1,-1,1)\to(1,-1,1)$（青），$\partial Q_2^-$ が $(1,-1,1)\to(-1,-1,1)$（赤）となり逆向きに相殺する．}\label{fig:03-cube-edge-cancel}
+\end{figure}
+
+\begin{physics}
+本節で導入したベクトル解析の微分作用素と積分定理は，古典物理学の諸法則における局所形（微分形）と大域形（積分形）を結びつける．
+\begin{enumerate}
+\item \emph{電磁気学と Maxwell 方程式．} Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$；\chref{ch:40}）において，電場 $E$，磁場 $B$，電荷密度 $\rho$，電流密度 $j$ に対する真空中の Maxwell 方程式は，微分形で
+\[
+\dvg E=\rho,\qquad\dvg B=0,\qquad\rot E=-\partial_t B,\qquad\rot B=j+\partial_t E
+\]
+と書かれる．Gauss の発散定理（定理~\ref{thm:03-gauss}・命題~\ref{prop:03-gluing-div}）を前 2 式に適用すると，閉曲面を通る電場の流束が内部の全電荷に等しいこと（Gauss の法則）および磁束の湧き出しが存在しないことが得られ，Stokes の定理（定理~\ref{thm:03-stokes}）を後 2 式に適用すると，Faraday の電磁誘導の法則と Amp\`ere--Maxwell の法則の積分形が得られる．静電場では $\rot E=0$ から局所的に静電ポテンシャル $\phi$ が存在して $E=-\nabla\phi$ と書け（定理~\ref{thm:03-poincare}），電荷のない領域では Laplace 方程式 $\Delta\phi=0$ に従う．また静磁場・一般の磁場では $\dvg B=0$ から局所的に\textbf{ベクトルポテンシャル}\index{べくとるぽてんしゃる@ベクトルポテンシャル} $A$ が存在して $B=\rot A$ と表せる（$\R^3$ 上では演習~\ref{ex:03-s8-vector-potential}，一般の星形開領域でも同様の構成が成り立つ）．
+\item \emph{流体力学の連続の方程式と渦度．} 質量密度 $\rho$ と速度場 $v$ をもつ流体において，質量保存則 $\frac{\dd}{\dd t}\int_\Omega\rho\,\dd V=-\int_{\partial\Omega}\rho v\cdot\nu\,\dd S$ は積分記号下の微分と Gauss の発散定理により連続の方程式 $\partial_t\rho+\dvg(\rho v)=0$ に帰着し，非圧縮流れでは $\dvg v=0$ となる．また回転 $\omega\defeq\rot v$ は流体の\textbf{渦度}\index{うずど@渦度}と呼ばれ，Stokes の定理により閉曲線 $\gamma$ に沿う循環 $\int_\gamma v\cdot\dd x$ は $\gamma$ を境界にもつ曲面を通る渦度の流束に等しい．対流微分に関する恒等式（命題~\ref{prop:03-vector-identities-ext}(2)）の $(v\cdot\nabla)v=\frac12\nabla\norm v^2-v\times\omega$ は，Euler 方程式の記述や Bernoulli の定理の導出の基礎となる（\chref{ch:37b}）．
+\item \emph{熱伝導と静電ポテンシャルの境界値問題．} 熱伝導率 $\kappa>0$ が一定の媒質中で Fourier の法則（熱流束 $q=-\kappa\nabla T$）とエネルギー保存則を組み合わせると，熱源のない定常状態では温度 $T$ が Laplace 方程式 $\Delta T=0$ を満たす．定理~\ref{thm:03-harmonic} は，境界条件による定常温度分布や静電ポテンシャルの一意性，および境界上で最大・最小値をとること（最大値原理）を数学的に保証する．
+\end{enumerate}
+\end{physics}
+
 \subsection*{\S\ref{sec:03-8} の演習}
 
 \begin{exercise}\label{ex:03-s8-vector-potential}
 $\R^3$ 上の $C^1$ ベクトル場 $G$ が $\dvg G=0$ を満たすならば，$F(x)\defeq\int_0^1tG(tx)\times x\,\dd t$ が $\rot F=G$ を満たすことを示せ（ベクトルポテンシャルの存在）．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:03-leibniz} で微分と積分を交換し，$\rot(G(tx)\times x)$ を命題~\ref{prop:03-vector-identities-ext}(1) で計算すると，$\dvg x=3$, $\dvg_x(G(tx))=t(\dvg G)(tx)=0$ から $\rot(G(tx)\times x)=2G(tx)+t\frac{\dd}{\dd t}G(tx)$．よって $\rot F=\int_0^1(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx))\dd t=\int_0^1\frac{\dd}{\dd t}(t^2G(tx))\dd t=G(x)$．
+$G$ が $\R^3$ 上 $C^1$ 級なので，$(t,x)\mapsto t\,G(tx)\times x$ とその $x$ に関する偏導関数は $[0,1]\times\R^3$ 上連続である．したがって定理~\ref{thm:03-leibniz} により微分と積分を交換でき，
+\[
+\rot F(x)=\int_0^1 t\,\rot_x\bigl(G(tx)\times x\bigr)\,\dd t
+\]
+となる．固定した $t\in[0,1]$ に対し，命題~\ref{prop:03-vector-identities-ext}(1) を $G(tx)$ と $x$ に適用すると
+\begin{align*}
+\rot_x\bigl(G(tx)\times x\bigr)
+&=G(tx)\,\dvg_x x-x\,\dvg_x\bigl(G(tx)\bigr)\\
+&\quad+(x\cdot\nabla_x)G(tx)-\bigl(G(tx)\cdot\nabla_x\bigr)x
+\end{align*}
+である．各項を計算すると次のとおりである：
+\begin{itemize}
+\item $\dvg_x x=3$，
+\item 仮定 $\dvg G=0$ より $\dvg_x(G(tx))=t(\dvg G)(tx)=0$，
+\item 連鎖律より $(x\cdot\nabla_x)G(tx)=\sum_{j=1}^3 t x_j(\partial_j G)(tx)=t\frac{\dd}{\dd t}G(tx)$，
+\item $\partial_{x_j}x_i=\delta_{ij}$ より $(G(tx)\cdot\nabla_x)x=G(tx)$．
+\end{itemize}
+これらをまとめると
+\begin{align*}
+\rot_x\bigl(G(tx)\times x\bigr)
+&=3G(tx)-0+t\frac{\dd}{\dd t}G(tx)-G(tx)\\
+&=2G(tx)+t\frac{\dd}{\dd t}G(tx)
+\end{align*}
+となり，
+\begin{align*}
+\rot F(x)
+&=\int_0^1\Bigl(2tG(tx)+t^2\frac{\dd}{\dd t}G(tx)\Bigr)\dd t\\
+&=\int_0^1\frac{\dd}{\dd t}\bigl(t^2 G(tx)\bigr)\dd t
+=\Bigl[t^2 G(tx)\Bigr]_{t=0}^{t=1}=G(x)
+\end{align*}
+を得る（$t\mapsto t^2 G(tx)$ は $t\in[0,1]$ で $C^1$ 級ゆえ微積分学の基本定理が適用できる）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s8-flux}
 $F(x)=x/\norm x^3$ の，原点を中心とする半径 $R$ の球面を通る外向き流束が $4\pi$ であることを示し，$\R^3\setminus\{0\}$ 上で $\dvg F=0$ であることと比べよ．
 \end{exercise}
 \begin{solution}
-球面上 $F\cdot\nu=R^{-2}$ で流束 $4\pi$．$\dvg F=0$（演習~\ref{ex:03-s3-harmonic} と $F=-\nabla(1/\norm x)$）．原点を含む球には発散定理を適用できない（$F$ は原点で定義されない）．これが点電荷の Gauss の法則であり，後の \chref{ch:13} で定義する超関数の意味では $\dvg F=4\pi\delta_0$ となる．
+半径 $R$ の球面 $\partial B(0,R)$ 上の外向き単位法線は $\nu=x/R$ なので，
+\[
+F(x)\cdot\nu=\frac{x}{R^3}\cdot\frac{x}{R}=\frac{\norm x^2}{R^4}=\frac{1}{R^2}
+\]
+である．球面の面積は $4\pi R^2$ なので，外向き流束は $\int_{\partial B(0,R)}F\cdot\nu\,\dd S=R^{-2}\cdot 4\pi R^2=4\pi$ となる．一方，$\R^3\setminus\{0\}$ 上では $\partial_j(\norm x^{-3})=-3x_j\norm x^{-5}$ ゆえ命題~\ref{prop:03-vector-identities}(2) より
+\begin{align*}
+\dvg F(x)
+&=\nabla(\norm x^{-3})\cdot x+\norm x^{-3}\dvg x\\
+&=-3\norm x^{-5}\norm x^2+3\norm x^{-3}=0
+\end{align*}
+である（$F=-\nabla(1/\norm x)$ なので演習~\ref{ex:03-s3-harmonic} からも直ちに従う）．流束が $4\pi\ne 0$ であるのに内部（原点を除く）で $\dvg F=0$ となるのは，$F$ が原点で定義されず，原点を含む球には発散定理を適用できないためである．これが点電荷の Gauss の法則であり，後の \chref{ch:13} で定義する超関数の意味では $\dvg F=4\pi\delta_0$ となる．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s8-stokes}
 上半球面 $x^2+y^2+z^2=1$, $z\ge0$ と $F=(-y,x,0)$ について Stokes の定理の両辺を計算せよ．
 \end{exercise}
 \begin{solution}
-$\rot F=(0,0,2)$．グラフ $z=\sqrt{1-x^2-y^2}$ は境界で $C^2$ でないので，$x^2+y^2\le\rho^2<1$ 上のグラフに適用して $\rho\to1$：左辺 $\int2\,\dd x\,\dd y=2\pi\rho^2$，右辺は半径 $\rho$ の円周に沿って $2\pi\rho^2$．$\rho\to1$ で $2\pi$．
+$F=(-y,x,0)$ に対し，定義より
+\[
+\rot F=\bigl(\partial_y 0-\partial_z x,\ \partial_z(-y)-\partial_x 0,\ \partial_x x-\partial_y(-y)\bigr)=(0,0,2)
+\]
+である．グラフ表示 $z=\phi(x,y)\defeq\sqrt{1-x^2-y^2}$ は単位円周 $x^2+y^2=1$ 上で微分可能でないため，各 $\rho\in(0,1)$ に対し $D_\rho\defeq\{x^2+y^2\le\rho^2\}$ 上のグラフ曲面 $S_\rho$（近傍で $\phi$ は $C^2$ 級）に定理~\ref{thm:03-stokes} を適用する．上向き法線は $N=(-\phi_x,-\phi_y,1)$ なので $\rot F\cdot N=2$ となり，面積分は
+\[
+\int_{S_\rho}\rot F\cdot\nu\,\dd S=\int_{D_\rho}2\,\dd x\,\dd y=2\pi\rho^2
+\]
+である．境界曲線は $\gamma_\rho(t)=(\rho\cos t,\rho\sin t,\sqrt{1-\rho^2})$（$0\le t\le 2\pi$；上向き法線に対して反時計回り）と表示でき，$\gamma_\rho'(t)=(-\rho\sin t,\rho\cos t,0)$，$F(\gamma_\rho(t))=(-\rho\sin t,\rho\cos t,0)$ なので，線積分は
+\begin{align*}
+\int_{\gamma_\rho}F\cdot\dd x
+&=\int_0^{2\pi}\bigl(\rho^2\sin^2 t+\rho^2\cos^2 t\bigr)\,\dd t\\
+&=\int_0^{2\pi}\rho^2\,\dd t=2\pi\rho^2
+\end{align*}
+となり，両辺は一致する．$\rho\to 1-0$ の極限をとると，いずれも $2\pi$ を与える（球面上の直接計算でも $\int_0^{\pi/2}\int_0^{2\pi}(2\cos\theta)\sin\theta\,\dd\phi\,\dd\theta=2\pi$ であり，赤道 $\gamma_1(t)=(\cos t,\sin t,0)$ に沿う線積分も $2\pi$ である）．
 \end{solution}

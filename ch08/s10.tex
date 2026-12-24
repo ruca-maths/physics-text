@@ -1,6 +1,6 @@
 \section{畳み込みと近似}\label{sec:08-conv}
 
-本節では $\R^n$ 上の畳み込みを導入し，近似単位元と軟化子を用いて $L^p$ 関数を滑らかな関数で近似する手法を確立する．畳み込みは $f$ の各点での値を核 $g$ で重み付けして移動平均（平滑化）する操作であり，滑らかな山型関数（軟化子）と畳み込むことで不連続な $L^p$ 関数を $C^\infty$ 級に滑らかにしつつ $L^p$ で近似できる（後の超関数や偏微分方程式論の基本技法となる）．以下 $\R^n$ 上の Lebesgue 測度を $\dd x$ と書き，$L^p=L^p(\R^n)$ とする．$f$ が\textbf{局所可積分}（$f\in L^1_{\mathrm{loc}}$）とは，任意のコンパクト集合 $K$ について $\int_K|f|<\infty$ となることをいう．開集合 $U\subset\R^n$ に対し，台 $\supp\psi=\overline{\{x\in U\st\psi(x)\ne0\}}$ が $U$ 内のコンパクト集合となる $C^\infty$ 級関数（\chref{ch:03} \S\ref{sec:03-3}）の全体を $C_c^\infty(U)$ と書く．
+本節では $\R^n$ 上の畳み込みを導入し，近似単位元と軟化子を用いて $L^p$ 関数を滑らかな関数で近似する手法を確立する．畳み込みは $f$ の各点での値を核 $g$ で重み付けして移動平均（平滑化）する操作であり，滑らかな山型関数（軟化子）と畳み込むことで不連続な $L^p$ 関数を $C^\infty$ 級に滑らかにしつつ $L^p$ で近似できる（後の超関数や偏微分方程式論の基本技法となる）．以下 $\R^n$ 上の Lebesgue 測度を $\dd x$ と書き，$L^p=L^p(\R^n)$ とする．$f$ が\textbf{局所可積分}\index{きょくしょかせきぶん@局所可積分}（$f\in L^1_{\mathrm{loc}}$）とは，任意のコンパクト集合 $K$ について $\int_K|f|<\infty$ となることをいう．開集合 $U\subset\R^n$ に対し，台 $\supp\psi=\overline{\{x\in U\st\psi(x)\ne0\}}$ が $U$ 内のコンパクト集合となる $C^\infty$ 級関数（\chref{ch:03} \S\ref{sec:03-3}）の全体を $C_c^\infty(U)$ と書く．
 
 まず，次以降の議論で用いる連続関数の $L^p$ 稠密性を Lebesgue 測度の正則性から直接示しておく（一般の Radon 測度への拡張は後の \S\ref{sec:08-7} 系~\ref{cor:08-cc-dense} で与える）．
 
@@ -12,7 +12,7 @@
 \[
 f(x)\defeq\frac{\operatorname{dist}(x,V'^c)}{\operatorname{dist}(x,K)+\operatorname{dist}(x,V'^c)}
 \]
-は $0\le f\le1$, $f|_K=1$, $\supp f\subset\overline{V'}\subset V\subset U$ を満たすので $f\in C_c(U)$ であり，$\norm{\1_E-f}_p^p\le\lambda(V\setminus K)<\varepsilon$ を得る．
+は $K\cap V'^c=\emptyset$ ゆえ分母が正で連続であり，$0\le f\le1$, $f|_K=1$, $\supp f\subset\overline{V'}\subset V\subset U$ を満たすので $f\in C_c(U)$ であり，$\norm{\1_E-f}_p^p\le\lambda(V\setminus K)<\varepsilon$ を得る．
 \end{proof}
 
 \begin{definition}[畳み込み]\label{def:08-convolution}
@@ -24,55 +24,56 @@ f(x)\defeq\frac{\operatorname{dist}(x,V'^c)}{\operatorname{dist}(x,K)+\operatorn
 と定め，\textbf{畳み込み}という．
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{rem:08-conv-borel}
 Lebesgue 可測関数は Borel 可測関数と a.e. で一致する（単関数近似と定理~\ref{thm:08-lebesgue} の完備化の記述による）ので，$f,g$ は Borel 可測としてよい．すると $(x,y)\mapsto f(x-y)g(y)$ は $\mathcal B(\R^n)\otimes\mathcal B(\R^n)$-可測で（$(x,y)\mapsto x-y$ は連続），$f$ を零集合 $N$ 上で変えても $\{(x,y)\st x-y\in N\}$ は Tonelli により $\R^{2n}$ の零集合なので，以下の積分は代表のとり方によらない．
 \end{remark}
 
-\begin{theorem}[Young の不等式]\label{thm:08-young}
+\begin{theorem}[Young の不等式]\label{thm:08-young}\index{Youngのふとうしき@Young の不等式（畳み込み）}%
 $f\in L^1$, $g\in L^p$（$1\le p\le\infty$）ならば，$f*g(x)$ は a.e. $x$ で絶対収束し
 \[
 \norm{f*g}_p\le\norm f_1\norm g_p .
 \]
-また $f*g=g*f$ であり，$f,g,h\in L^1$ について $(f*g)*h=f*(g*h)$．
+また $f*g=g*f$ であり，$f,g,h\in L^1$ について $(f*g)*h=f*(g*h)$ である．
 \end{theorem}
 \begin{proof}
-$p=\infty$ は $|f*g(x)|\le\norm g_\infty\int|f(x-y)|\,\dd y=\norm f_1\norm g_\infty$（平行移動・反転不変性）．$1\le p<\infty$ とし，$q$ を共役指数とする．Hölder の不等式を測度 $|f(x-y)|\,\dd y$ について用いると
+$p=\infty$ は $|f*g(x)|\le\norm g_\infty\int|f(x-y)|\,\dd y=\norm f_1\norm g_\infty$（平行移動・反転不変性）である．$1\le p<\infty$ とし，$q$ を共役指数とする．Hölder の不等式を測度 $|f(x-y)|\,\dd y$ について用いると
 \[
 \int|f(x-y)||g(y)|\,\dd y\le\Bigl(\int|f(x-y)|\,\dd y\Bigr)^{1/q}\Bigl(\int|f(x-y)||g(y)|^p\,\dd y\Bigr)^{1/p}
 \]
-（$p=1$ では第 1 因子を除く）．$p$ 乗して $x$ について積分し，Tonelli を用いると
+（$p=1$ では第 1 因子を除く）．$p$ 乗して $x$ について積分し，Tonelli の定理（および $p/q+1=p$）を用いると
 \[
 \int\Bigl(\int|f(x-y)||g(y)|\,\dd y\Bigr)^p\,\dd x\le\norm f_1^{p/q}\iint|f(x-y)|\,\dd x\,|g(y)|^p\,\dd y=\norm f_1^{p}\norm g_p^p .
 \]
-左辺が有限なので内側の積分は a.e. 有限で，不等式が従う．交換則は変数変換 $y\mapsto x-y$（定理~\ref{thm:08-cov} の線形の場合），結合則は Fubini（三重積分が絶対収束することは上の評価から）．
+左辺が有限なので内側の積分は a.e. 有限で，不等式が従う．交換則は変数変換 $y\mapsto x-y$（定理~\ref{thm:08-cov} の線形の場合），結合則は Fubini の定理（三重積分が $\norm f_1\norm g_1\norm h_1<\infty$ で絶対収束する）から従う．
 \end{proof}
 
 \begin{proposition}[平行移動の連続性]\label{prop:08-translation}
-$1\le p<\infty$, $f\in L^p$ について，$\tau_hf(x)\defeq f(x-h)$ とおくと $\lim_{h\to0}\norm{\tau_hf-f}_p=0$．
+$1\le p<\infty$, $f\in L^p$ について，$\tau_hf(x)\defeq f(x-h)$ とおくと $\lim_{h\to0}\norm{\tau_hf-f}_p=0$ である．
 \end{proposition}
 \begin{proof}
-$\varepsilon>0$ に対し $g\in C_c(\R^n)$ で $\norm{f-g}_p<\varepsilon$ となるものをとる（補題~\ref{lem:08-cc-dense-rn}）．$g$ は一様連続で，$|h|\le1$ のとき $\tau_hg-g$ の台は $\supp g$ の $1$-近傍 $K$ に含まれるので $\norm{\tau_hg-g}_p\le\lambda(K)^{1/p}\sup|\tau_hg-g|\to0$．$\norm{\tau_hf-f}_p\le\norm{\tau_h(f-g)}_p+\norm{\tau_hg-g}_p+\norm{g-f}_p<3\varepsilon$（十分小さい $h$）．
+$\varepsilon>0$ に対し $g\in C_c(\R^n)$ で $\norm{f-g}_p<\varepsilon$ となるものをとる（補題~\ref{lem:08-cc-dense-rn}）．$g$ は一様連続で，$|h|\le1$ のとき $\tau_hg-g$ の台は $\supp g$ の $1$-近傍 $K$ に含まれるので $\norm{\tau_hg-g}_p\le\lambda(K)^{1/p}\sup|\tau_hg-g|\to0$ である．平行移動不変性より $\norm{\tau_h(f-g)}_p=\norm{f-g}_p<\varepsilon$ なので，十分小さい $h$ で $\norm{\tau_hf-f}_p\le\norm{\tau_h(f-g)}_p+\norm{\tau_hg-g}_p+\norm{g-f}_p<3\varepsilon$ を得る．
 \end{proof}
 
-\begin{theorem}[近似単位元]\label{thm:08-approx-identity}
+\begin{theorem}[近似単位元]\label{thm:08-approx-identity}\index{きんじたんいげん@近似単位元}%
 $\varphi\in L^1$, $\int\varphi=1$ とし，$\varphi_\varepsilon(x)\defeq\varepsilon^{-n}\varphi(x/\varepsilon)$ とおく．$1\le p<\infty$, $f\in L^p$ ならば
 \[
 \lim_{\varepsilon\to0}\norm{\varphi_\varepsilon*f-f}_p=0 .
 \]
 \end{theorem}
 \begin{proof}
-$\int\varphi_\varepsilon=1$ と変数変換 $y=\varepsilon z$ により $\varphi_\varepsilon*f(x)-f(x)=\int\varphi(z)\bigl(f(x-\varepsilon z)-f(x)\bigr)\,\dd z$．Young の不等式の証明と同じく測度 $|\varphi(z)|\,\dd z$ について Hölder を用い，$x$ で積分して Tonelli を適用すると
+変数変換 $y=\varepsilon z$ により $\int\varphi_\varepsilon=1$ および $\varphi_\varepsilon*f(x)-f(x)=\int\varphi(z)\bigl(f(x-\varepsilon z)-f(x)\bigr)\,\dd z$ である．Young の不等式の証明と同じく測度 $|\varphi(z)|\,\dd z$ について Hölder の不等式を用い，$x$ で積分して Tonelli の定理を適用すると
 \[
 \norm{\varphi_\varepsilon*f-f}_p^p\le\norm\varphi_1^{p-1}\int|\varphi(z)|\,\norm{\tau_{\varepsilon z}f-f}_p^p\,\dd z .
 \]
-被積分関数は各 $z$ で $0$ に収束し（命題~\ref{prop:08-translation}），$2^p\norm f_p^p|\varphi(z)|$ で抑えられるので，優収束定理により $0$ に収束する．
+被積分関数は各 $z$ で $0$ に収束し（命題~\ref{prop:08-translation}），$\norm{\tau_{\varepsilon z}f-f}_p^p\le2^p\norm f_p^p$ より可積分関数 $2^p\norm f_p^p|\varphi(z)|$ で抑えられるので，優収束定理により $0$ に収束する．
 \end{proof}
 
-\begin{proposition}[軟化子]\label{prop:08-mollifier}
-$\rho(x)\defeq c\exp\bigl(-1/(1-|x|^2)\bigr)$（$|x|<1$），$0$（$|x|\ge1$）は $C_c^\infty(\R^n)$ に属し，$c>0$ を $\int\rho=1$ となるように選べる．$f\in L^1_{\mathrm{loc}}$, $\psi\in C_c^\infty$ ならば $\psi*f\in C^\infty$ で，任意の多重指数 $\alpha$ について $\partial^\alpha(\psi*f)=(\partial^\alpha\psi)*f$．
+\begin{proposition}[軟化子]\label{prop:08-mollifier}\index{なんかしかんすう@軟化子}%
+$\rho(x)\defeq c\exp\bigl(-1/(1-|x|^2)\bigr)$（$|x|<1$），$0$（$|x|\ge1$）は $C_c^\infty(\R^n)$ に属し，$c>0$ を $\int\rho=1$ となるように選べる．$f\in L^1_{\mathrm{loc}}$, $\psi\in C_c^\infty$ ならば $\psi*f\in C^\infty$ で，任意の多重指数 $\alpha$ について $\partial^\alpha(\psi*f)=(\partial^\alpha\psi)*f$ である．
 \end{proposition}
 \begin{proof}
-$e(t)=e^{-1/t}$（$t>0$），$0$（$t\le0$）は $C^\infty$：$t>0$ で $e^{(k)}(t)=P_k(1/t)e^{-1/t}$（$P_k$ は多項式）であり，$s^me^{-s}\to0$（$s\to\infty$）から各導関数は $t\downarrow0$ で $0$ に収束するので，帰納的に $t=0$ でも微分可能で導関数 $0$．$\rho=c\,e(1-|x|^2)$ は合成で $C^\infty$．
+$e(t)=e^{-1/t}$（$t>0$），$0$（$t\le0$）は $C^\infty$ 級である：$t>0$ で $e^{(k)}(t)=P_k(1/t)e^{-1/t}$（$P_k$ は多項式）であり，$s^me^{-s}\to0$（$s\to\infty$）から各導関数は $t\downarrow0$ で $0$ に収束するので，平均値定理を用いて帰納的に $t=0$ でも微分可能かつ導関数 $0$ となる．よって $\rho=c\,e(1-|x|^2)$ は合成で $C_c^\infty$ 級であり，$\rho\ge0$ かつ $\rho(0)>0$ より $c>0$ を $\int\rho=1$ に選べる．
+
 次に $\psi*f(x)=\int\psi(x-y)f(y)\,\dd y$ の滑らかさを示す．$x$ が有界集合 $B$ を動くとき，被積分関数はコンパクト集合 $K\defeq\bar B-\supp\psi=\{b-z\st b\in\bar B,\ z\in\supp\psi\}$ 上の $y$ でのみ $0$ でない．したがって任意の多重指数 $\alpha$ について
 \[
 |\partial_x^\alpha\psi(x-y)f(y)|\le\bigl(\sup|\partial^\alpha\psi|\bigr)\,|f(y)|\1_K(y)
@@ -115,10 +116,10 @@ $e(t)=e^{-1/t}$（$t>0$），$0$（$t\le0$）は $C^\infty$：$t>0$ で $e^{(k)}
 $1\le p<\infty$ について $C_c^\infty(\R^n)$ は $L^p(\R^n)$ で稠密である．さらに開集合 $U\subset\R^n$ について $C_c^\infty(U)$ は $L^p(U)$ で稠密である．
 \end{corollary}
 \begin{proof}
-$g\in C_c(U)$ について $\rho_\varepsilon*g\in C^\infty$ で，台は $\supp g$ の $\varepsilon$-近傍に含まれるので，$\varepsilon<\operatorname{dist}(\supp g,\R^n\setminus U)$ なら $C_c^\infty(U)$ に属する．定理~\ref{thm:08-approx-identity} により $\rho_\varepsilon*g\to g$（$L^p$）であり，補題~\ref{lem:08-cc-dense-rn} と合わせて結論を得る．
+$g\in C_c(U)$ について $\rho_\varepsilon*g\in C^\infty$ で，台は $\supp g$ の閉 $\varepsilon$-近傍に含まれるので，$\varepsilon<\operatorname{dist}(\supp g,\R^n\setminus U)$（$U=\R^n$ なら任意の $\varepsilon>0$）なら $C_c^\infty(U)$ に属する．定理~\ref{thm:08-approx-identity} により $\rho_\varepsilon*g\to g$（$L^p$）であり，補題~\ref{lem:08-cc-dense-rn} と合わせて結論を得る．
 \end{proof}
 
-\begin{remark}[$p=\infty$ では成り立たない]
+\begin{remark}[$p=\infty$ では成り立たない]\label{rem:08-pinfty-fails}
 命題~\ref{prop:08-translation}・定理~\ref{thm:08-approx-identity}・系~\ref{cor:08-cinfty-dense} のいずれも $p=\infty$ では成り立たない．実際，$f=\1_{[0,\infty)}\in L^\infty(\R)$ に対して任意の $h\ne0$ で $\tau_h f-f$ は幅 $|h|$ の区間上で $\pm1$ をとるため $\norm{\tau_h f-f}_\infty=1\not\to0$ である．また $C_c^\infty(\R)$ の関数の $L^\infty$ 極限は（a.e. で修正すれば）連続かつ無限遠で $0$ になる関数に限るため，$f$ を $C_c^\infty(\R)$ で $L^\infty$ 近似することはできない．
 \end{remark}
 
@@ -132,12 +133,16 @@ $g\in C_c(U)$ について $\rho_\varepsilon*g\in C^\infty$ で，台は $\supp 
 $f\in L^p$, $g\in L^q$（$1<p<\infty$, $\frac1p+\frac1q=1$）ならば $f*g$ は有界かつ一様連続であることを示せ．
 \end{exercise}
 \begin{solution}
-Hölder で $|f*g(x)|\le\norm f_p\norm g_q$．$|f*g(x+h)-f*g(x)|\le\norm{\tau_{-h}f-f}_p\norm g_q\to0$（命題~\ref{prop:08-translation}）．
+Hölder の不等式と測度の平行移動・反転不変性から $|f*g(x)|\le\norm{f(x-\cdot)}_p\norm g_q=\norm f_p\norm g_q$（有界）であり，同様に $|f*g(x+h)-f*g(x)|\le\norm{\tau_{-h}f-f}_p\norm g_q$ である．右辺は $x$ によらず $h\to0$ で $0$ に収束する（命題~\ref{prop:08-translation}）ので $f*g$ は一様連続である．
 \end{solution}
 
-\begin{exercise}\label{ex:08-s10-steinhaus}
+\begin{exercise}\label{ex:08-s10-steinhaus}\index{Steinhausのていり@Steinhaus の定理}%
 Lebesgue 可測集合 $A\subset\R$ が $\lambda(A)>0$ ならば，$A-A=\{a-b\st a,b\in A\}$ は $0$ の近傍を含むことを示せ（Steinhaus の定理）．
 \end{exercise}
 \begin{solution}
-$0<\lambda(A\cap[-N,N])<\infty$ としてよい．$\1_A*\1_{-A}(x)=\lambda(A\cap(A+x))$ は前問により連続で，$x=0$ で $\lambda(A)>0$．よって $0$ の近傍で正となり，$A\cap(A+x)\ne\emptyset$，すなわち $x\in A-A$．
+$A'\defeq A\cap[-N,N]$ を $0<\lambda(A')<\infty$ となるようにとれば $A'-A'\subset A-A$ なので，初めから $0<\lambda(A)<\infty$ としてよい．このとき $\1_A,\1_{-A}\in L^2(\R)$ であり，前問（演習~\ref{ex:08-s10-conv-cont}，$p=q=2$）により
+\[
+(\1_A*\1_{-A})(x)=\int_\R\1_A(x-y)\1_{-A}(y)\,\dd y=\int_\R\1_A(x+z)\1_A(z)\,\dd z=\lambda\bigl(A\cap(A-x)\bigr)
+\]
+は連続関数で，$x=0$ で値 $\lambda(A)>0$ をとる．よって $0$ の近傍で $\lambda(A\cap(A-x))>0$，特に $A\cap(A-x)\ne\emptyset$ となり，$z\in A$ かつ $x+z\in A$ より $x=(x+z)-z\in A-A$ を得る．
 \end{solution}

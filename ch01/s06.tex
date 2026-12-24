@@ -1,6 +1,6 @@
 \section{Riemann 積分}\label{sec:01-6}
 
-本節では $a<b$ とし，$f\colon[a,b]\to\R$ を有界関数とする．
+本節では $a<b$ とし，$f\colon[a,b]\to\R$ を有界関数とする．以下，Darboux 和によって Riemann 積分を定義し，可積分条件と Riemann 和による特徴づけ，連続・単調関数の可積分性，積分の基本性質，微積分学の基本定理，および広義積分（Dirichlet・Abel 判定法を含む）を順に確立する．
 
 \subsection{Darboux 和と Riemann 積分の定義}
 
@@ -28,6 +28,7 @@ L(f,P)\defeq\sum_{i=1}^nm_i\Delta x_i,\qquad U(f,P)\defeq\sum_{i=1}^nM_i\Delta x
 記号 $\dd x$ は積分変数を示す記号であり，それ自体は量を表さない（読み替え規則 (ii)）．
 
 \begin{lemma}[細分]\label{lem:01-refine}
+\index{さいぶん@細分}%
 分割 $P\subset P'$（$P'$ を $P$ の\textbf{細分}という）について
 \[
 L(f,P)\le L(f,P')\le U(f,P')\le U(f,P).
@@ -39,7 +40,7 @@ $P'$ が $P$ に一点 $y\in(x_{i-1},x_i)$ を加えたものの場合，$\inf_{
 \[
 m_i\Delta x_i\le\inf_{[x_{i-1},y]}f\cdot(y-x_{i-1})+\inf_{[y,x_i]}f\cdot(x_i-y).
 \]
-一般の場合は一点ずつ加える．$L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$．$P$ について上限，$Q$ について下限をとる．
+同様に $\sup_{[x_{i-1},y]}f,\sup_{[y,x_i]}f\le M_i$ から $U(f,P')\le U(f,P)$ を得る．一般の場合は一点ずつ加え，$L(f,P')\le U(f,P')$ は各小区間で $m_j'\le M_j'$ であることから従う．任意の $P,Q$ について $L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$ であり，$P$ について上限，$Q$ について下限をとると $\underline\int f\le\overline\int f$ を得る．
 \end{proof}
 
 Darboux 上和・下和と細分による単調縮小を図\ref{fig:01-darboux}に示す．
@@ -109,11 +110,14 @@ f\in\mathcal R([a,b])\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \ \exist
 \]
 \end{proposition}
 \begin{proof}
-($\Leftarrow$) $0\le\overline\int f-\underline\int f\le U(f,P)-L(f,P)<\varepsilon$．
-($\Rightarrow$) $L(f,P_1)>\int f-\varepsilon/2$, $U(f,P_2)<\int f+\varepsilon/2$ となる分割をとり $P=P_1\cup P_2$ とすれば，補題~\ref{lem:01-refine} により $U(f,P)-L(f,P)<\varepsilon$．
+\begin{itemize}
+\item[$(\Leftarrow)$] $0\le\overline\int f-\underline\int f\le U(f,P)-L(f,P)<\varepsilon$．
+\item[$(\Rightarrow)$] $L(f,P_1)>\int f-\varepsilon/2$, $U(f,P_2)<\int f+\varepsilon/2$ となる分割をとり $P=P_1\cup P_2$ とすれば，補題~\ref{lem:01-refine} により $U(f,P)-L(f,P)<\varepsilon$．
+\end{itemize}
 \end{proof}
 
 \begin{theorem}[Riemann 和による特徴づけ]\label{thm:01-riemann-sum}
+\index{だいひょうてん@代表点}\index{Riemannわ@Riemann 和}%
 分割 $P$ と\textbf{代表点} $\xi_i\in[x_{i-1},x_i]$ について \textbf{Riemann 和} $S(f,P,\xi)=\sum_if(\xi_i)\Delta x_i$ を考える．$f\in\mathcal R([a,b])$ であることと，次を満たす $I\in\R$ が存在することは同値であり，そのとき $I=\int_a^bf$：
 \[
 \forall\varepsilon>0\ \ \exists\delta>0\ \ \forall(P,\xi)\ \ \bigl(|P|<\delta\ \Rightarrow\ |S(f,P,\xi)-I|<\varepsilon\bigr).
@@ -122,7 +126,7 @@ f\in\mathcal R([a,b])\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \ \exist
 \begin{proof}
 ($\Leftarrow$) $\varepsilon>0$ に対する $\delta$ と $|P|<\delta$ の分割を一つとる．各 $i$ で $\xi_i$ を $f(\xi_i)>M_i-\varepsilon/(b-a)$ となるようにとれば $U(f,P)<S+\varepsilon<I+2\varepsilon$．同様に $L(f,P)>I-2\varepsilon$．よって $U-L<4\varepsilon$ で可積分，かつ $\int f=I$．
 
-($\Rightarrow$) $|f|\le B$ とし，$\varepsilon>0$ に対し $U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$（分点数 $k+1$）をとる．$\delta=\varepsilon/(2Bk+1)$ とし，$|P|<\delta$ とする．$P$ の小区間のうち $Q$ の内部分点を含まないものの寄与の和は，$P\cup Q$ の対応する小区間の寄与に等しい．$Q$ の分点を含む小区間は高々 $k$ 個で，その寄与は $U$ と $L$ でそれぞれ高々 $2B\delta$ ずつ変わる．よって
+($\Rightarrow$) $|f|\le B$ とし，$\varepsilon>0$ に対し $U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$（分点数 $k+1$）をとる．$\delta=\varepsilon/(2Bk+1)$ とし，$|P|<\delta$ とする．$P$ の小区間のうち $Q$ の内部分点を含まないものの寄与の和は，$P\cup Q$ の対応する小区間の寄与に等しい．$Q$ の内部分点は $k-1$ 個（$\le k$ 個）であり，それらを含む $P$ の開小区間 $(x_{i-1},x_i)$ は高々 $k$ 個である．各そのような小区間では $|f|\le B$ ゆえ $U$ と $L$ の寄与はそれぞれ高々 $2B\Delta x_i<2B\delta$ ずつ変わる．よって
 \[
 U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\varepsilon,
 \]
@@ -145,7 +149,7 @@ U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\
 \begin{enumerate}
 \item Heine--Cantor の定理（定理~\ref{thm:01-unif-cont}）により，$\varepsilon>0$ に対し $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$．$|P|<\delta$ ならば最大値・最小値の定理により各小区間で $M_i-m_i<\varepsilon/(b-a)$ で，$U-L<\varepsilon$．
 \item 非減少とし，等分割 $x_i=a+i(b-a)/n$ について $U-L=\frac{b-a}n\sum_i(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))\to0$．
-\item $|f|\le B$ とし，不連続点 $c_1,\dots,c_k$ の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．
+\item (1) で $k=0$ の場合は既済なので $k\ge1$ とし，$|f|\le B$（$B>0$）ととる．不連続点 $c_1,\dots,c_k$ の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．
 \end{enumerate}
 \end{proof}
 
@@ -203,6 +207,8 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 
 \subsection{微積分学の基本定理}
 
+ここまでは積分を Darboux 和の極限として定義してきたが，次の定理は積分と微分（\S\ref{sec:01-5}）が互いに逆操作であることを確立する．
+
 \begin{theorem}[微積分学の基本定理]\label{thm:01-ftc}
 次が成り立つ．
 \begin{enumerate}
@@ -219,7 +225,7 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 \[
 \Bigl|\frac{F(c+h)-F(c)}h-f(c)\Bigr|=\Bigl|\frac1h\int_c^{c+h}(f(t)-f(c))\,\dd t\Bigr|\le\varepsilon.
 \]
-\item 任意の分割 $P$ について，平均値の定理により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ となる $\xi_i$ があり，$F(b)-F(a)=\sum F'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$．$P$ について上限・下限をとる．
+\item 任意の分割 $P$ に対し，各小区間 $[x_{i-1},x_i]$ 上で $F$ は連続かつ $(x_{i-1},x_i)$ 上で微分可能なので，平均値の定理（定理~\ref{thm:01-mvt}）により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ を満たす $\xi_i\in(x_{i-1},x_i)$ が存在する．よって $F(b)-F(a)=\sum_{i=1}^nF'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$ であり，$P$ について $L$ の上限・$U$ の下限をとり $F'\in\mathcal R([a,b])$ を用いると $F(b)-F(a)=\int_a^bF'$ を得る．
 \end{enumerate}
 \end{proof}
 
@@ -229,6 +235,14 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 \item \textbf{(2) における $F'\in\mathcal R([a,b])$ の仮定}：微分可能な関数 $F$ であっても，導関数 $F'$ が有界でない，あるいは有界でも Riemann 積分可能でない場合が存在する（例：Volterra 型関数）．そのため Riemann 積分の枠内では $F'\in\mathcal R([a,b])$ の仮定を外せない．
 \end{itemize}
 \end{remark}
+
+\begin{physics}
+微積分学の基本定理（定理~\ref{thm:01-ftc}）は，力学における運動と力の記述の土台である．連続な速度 $v(t)$ から時刻 $t_0$ から $t_1$ までの変位が $x(t_1)-x(t_0)=\int_{t_0}^{t_1}v(t)\,\dd t$ と定まること（(2)），および一次元の保存力 $F(x)=-U'(x)$ がなす仕事が終点と始点のポテンシャルエネルギー差 $U(a)-U(b)$ に等しく経路の細部に依存しないことは，いずれも本定理の直接の帰結である．
+\end{physics}
+
+\begin{counterexample}[基本定理 (2) における端点の連続性]\label{cex:01-ftc-continuity}
+$F\colon[0,1]\to\R$ を $F(x)=0$（$x\in[0,1)$），$F(1)=1$ と定めると，$F$ は開区間 $(0,1)$ で微分可能であり導関数 $F'\equiv 0$ は $[0,1]$ 上で Riemann 積分可能であるが，端点 $x=1$ での連続性が成り立たないため $\int_0^1 F'(x)\,\dd x=0\ne 1=F(1)-F(0)$ となる．
+\end{counterexample}
 
 \begin{definition}[原始関数]
 \index{げんしかんすう@原始関数}%
@@ -245,7 +259,10 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-(1) $(fg)'=f'g+fg'$ に基本定理 (2)．(2) $F(x)=\int_{\varphi(\alpha)}^xf$ とすると $(F\circ\varphi)'=f(\varphi)\varphi'$（合成関数の微分）で，基本定理 (2) により右辺 $=F(\varphi(\beta))-F(\varphi(\alpha))=$ 左辺．
+\begin{enumerate}
+\item $(fg)'=f'g+fg'$ に基本定理 (2) を適用する．
+\item $F(x)=\int_{\varphi(\alpha)}^xf$ とすると $(F\circ\varphi)'=f(\varphi)\varphi'$（合成関数の微分）であり，基本定理 (2) により右辺は $F(\varphi(\beta))-F(\varphi(\alpha))$ となり左辺に等しい．
+\end{enumerate}
 \end{proof}
 
 \begin{corollary}[積分形の剰余項をもつ Taylor の定理]\label{cor:01-taylor-integral}
@@ -259,6 +276,8 @@ $n=0$ は基本定理．$n-1$ の場合の剰余項 $\frac1{(n-1)!}\int_a^x(x-t)
 \end{proof}
 
 \subsection{広義積分}
+
+前節までの Riemann 積分は有界閉区間上の有界関数を対象としていたが，物理学では無限区間での積分や特異点をもつ関数の積分が頻繁に現れる．これらを極限として拡張する．
 
 \begin{definition}[広義積分]\label{def:01-improper}
 \index{こうぎせきぶんがしゅうそくする@広義積分が収束する}\index{とくい@特異（広義積分の）}\index{ぜったいしゅうそくする@絶対収束する}%
@@ -285,6 +304,33 @@ $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\math
 \item $f(k+1)\le\int_k^{k+1}f\le f(k)$ を加える．
 \end{enumerate}
 \end{proof}
+
+積分判定法における単調非増加関数 $f$ と長方形の面積比較を図~\ref{fig:01-integral-test}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  % Rectangles for f(k+1) (below curve) and f(k) (above curve), k=1..4
+  \foreach \k/\fk/\fkp in {1/3.0/1.5, 2/1.5/1.0, 3/1.0/0.75, 4/0.75/0.6} {
+    \fill[blue!15] (\k,0) rectangle (\k+1,\fkp);
+    \fill[red!10] (\k,\fkp) rectangle (\k+1,\fk);
+    \draw[blue!70!black] (\k,0) rectangle (\k+1,\fkp);
+    \draw[red!70!black,densely dashed] (\k,\fkp) rectangle (\k+1,\fk);
+  }
+  % Curve y = 3/x
+  \draw[very thick,black,domain=0.85:5.3,samples=80] plot (\x,{3/\x});
+  % Axes
+  \draw[->] (0.3,0) -- (5.8,0) node[right,font=\scriptsize] {$x$};
+  \draw[->] (0.5,-0.2) -- (0.5,3.55) node[above,font=\scriptsize] {$y$};
+  \foreach \k in {1,2,3,4,5} {
+    \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  }
+  \node[font=\scriptsize,blue!75!black] at (1.5,0.72) {$f(2)$};
+  \node[font=\scriptsize,red!75!black] at (1.5,2.45) {$f(1)$};
+  \node[font=\scriptsize,black,right] at (5.3,0.58) {$y=f(x)$};
+\end{tikzpicture}
+\caption{単調非増加関数 $f\ge 0$ に対する積分判定法（命題~\ref{prop:01-improper}(4)）の幾何学的比較．各区間 $[k,k+1]$ において $f(k+1)\le\int_k^{k+1}f(x)\,\dd x\le f(k)$ が成り立つ．}\label{fig:01-integral-test}
+\end{figure}
 
 \begin{example}\label{ex:01-improper-examples}
 \begin{enumerate}

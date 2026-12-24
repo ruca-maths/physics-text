@@ -14,7 +14,7 @@
 \begin{proposition}[調和関数と正則関数]\label{prop:04-harmonic}
 \begin{enumerate}
 \item 正則関数の実部・虚部は調和関数である．
-\item 星形領域（特に円板）上の調和関数 $u$ は，ある正則関数の実部である（調和共役の存在）．調和共役は定数の差を除いて一意．
+\item 星形領域（特に円板）上の調和関数 $u$ は，ある正則関数の実部である（調和共役の存在）．調和共役は定数の差を除いて一意である．
 \item 調和関数は $C^\infty$ 級で，平均値の性質
 \[
 u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,\dd t\qquad(\bar D(a,r)\subset U)
@@ -24,11 +24,11 @@ u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,\dd t\qquad(\bar D(a,r)\subset U)
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 正則関数は $C^\infty$（系~\ref{cor:04-real-imag-smooth}）で，CR 方程式を微分して $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$（Schwarz）．
-\item ベクトル場 $(-u_y,u_x)$ は $\partial_y(-u_y)=\partial_x(u_x)$（$\Delta u=0$）を満たすので，\chref{ch:03} 定理~\ref{thm:03-poincare} により $v_x=-u_y$, $v_y=u_x$ となる $v\in C^2$ が存在し，$u+\ii v$ は CR 方程式を満たす（系~\ref{cor:04-CR-C1}）．一意性：二つの差 $w$ は $w_x=w_y=0$．
+\item 正則関数は $C^\infty$ 級であり（系~\ref{cor:04-real-imag-smooth}），Cauchy--Riemann 方程式 $u_x=v_y$, $u_y=-v_x$ を微分して Schwarz の定理を用いると $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$ を得る．
+\item ベクトル場 $(-u_y,u_x)$ は $\partial_y(-u_y)=\partial_x(u_x)$（すなわち $\Delta u=0$）を満たすので，\chref{ch:03} 定理~\ref{thm:03-poincare} により $v_x=-u_y$, $v_y=u_x$ となる $v\in C^2$ が存在し，$u+\ii v$ は Cauchy--Riemann 方程式を満たす（系~\ref{cor:04-CR-C1}）．一意性については，二つの調和共役の差 $w$ が $w_x=w_y=0$ を満たすため，星形領域 $U$ の連結性から $w$ は定数となる．
 \item 円板上で (2) の正則関数に平均値の性質（命題~\ref{prop:04-mean-value}）を適用して実部をとれば平均値の性質が得られ，$C^\infty$ 性は局所的に正則関数の実部であることから従う．
 
-\emph{最大値原理：}$u$ が $U$ の点で最大値 $M$ をとるとし，$A=\{a\in U\st u(a)=M\}$ とおく．$a\in A$ と $\bar D(a,r)\subset U$ について平均値の性質から $M=u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\dd t$ であり，被積分関数は $\le M$ の連続関数なので円周上で $u=M$ となる．$r$ は任意なので $A$ は開集合であり，$U\setminus A=\{u<M\}$ も連続性から開集合なので，$U$ の連結性から $A=U$ を得る．
+\emph{最大値原理：}領域 $U$ 上で $u$ が内点において最大値 $M$ をとるとし，$A=\{a\in U\st u(a)=M\}$ とおく．$a\in A$ と $\bar D(a,r)\subset U$ について平均値の性質から $M=u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,\dd t$ であり，被積分関数は $M$ 以下の連続関数なので円周上で $u=M$ となる．$r$ は任意なので $A$ は開集合であり，$U\setminus A=\{u<M\}$ も連続性から開集合である．よって $U$ の連結性から $A=U$ を得る（$-u$ に適用すれば最小値原理も従う）．
 \end{enumerate}
 \end{proof}
 
@@ -36,19 +36,51 @@ u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+re^{\ii t})\,\dd t\qquad(\bar D(a,r)\subset U)
 $\C\setminus\{0\}$ 上の調和関数 $\log|z|$ は，$\C\setminus\{0\}$ 全体で正則関数の実部にはならない：$\log|z|=\Re F$ ならば $F'=u_x-\ii u_y=\bar z/|z|^2=1/z$ で，$\int_{C_1(0)}F'=0$ と $\int_{C_1(0)}\dd z/z=2\pi\ii$ が矛盾する．(2) の星形の仮定は本質的である．
 \end{remark}
 
+次に，Cauchy の積分公式に単位円に関する鏡像点の項を組み合わせることで，円板内部の調和関数の値を境界値のみから実数値の積分核で復元する公式を導く．
+
 \begin{theorem}[円板上の Poisson 積分]\label{thm:04-poisson}
+\index{Poisson かく@Poisson 核}%
 $u$ が閉単位円板の近傍で調和ならば，$|z|<1$ で
-\[
-u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)\,u(e^{\ii t})\,\dd t,\qquad P(z,t)\defeq\frac{1-|z|^2}{|e^{\ii t}-z|^2}\quad(\textbf{Poisson 核}).
-\]
+\begin{gather*}
+u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)\,u(e^{\ii t})\,\dd t,\\
+P(z,t)\defeq\frac{1-|z|^2}{|e^{\ii t}-z|^2}\quad(\textbf{Poisson 核})
+\end{gather*}
+が成り立つ．
 \end{theorem}
 \begin{proof}
-$u$ は円板 $D(0,R)$（$R>1$）上で調和としてよく，命題~\ref{prop:04-harmonic}(2) により $u=\Re f$（$f\in\mathcal O(D(0,R))$）．$|z|<1$ を固定する．Cauchy の積分公式で $w=e^{\ii t}$, $\dd w=\ii w\,\dd t$ とおくと $f(z)=\frac1{2\pi}\int_0^{2\pi}f(w)\frac w{w-z}\dd t$．ここで核を実数値にそろえるため，単位円に関する $z$ の鏡像点 $1/\bar z$（$|1/\bar z|=1/|z|>1$ ゆえ閉単位円板の外側にある）を極にもつ項を付け加える．実際 $w\mapsto f(w)\bar z/(1-\bar zw)$ は円板 $D(0,\min\{R,1/|z|\})$（$z=0$ なら $D(0,R)$）上正則でこの円板は閉単位円板を含むので，Cauchy の定理から $0=\frac1{2\pi}\int_0^{2\pi}f(w)\frac{\bar zw}{1-\bar zw}\dd t$．$|w|=1$ では $\bar w=1/w$ なので $\frac{\bar zw}{1-\bar zw}=\frac{\bar z}{\bar w-\bar z}$ であり，
+$u$ は円板 $D(0,R)$（$R>1$）上で調和としてよく，命題~\ref{prop:04-harmonic}(2) により $u=\Re f$（$f\in\mathcal O(D(0,R))$）と表せる．$|z|<1$ を固定する．Cauchy の積分公式で $w=e^{\ii t}$, $\dd w=\ii w\,\dd t$ とおくと $f(z)=\frac1{2\pi}\int_0^{2\pi}f(w)\frac w{w-z}\,\dd t$ である．ここで核を実数値にそろえるため，$z\ne0$ のときは単位円に関する $z$ の鏡像点 $1/\bar z$（$|1/\bar z|=1/|z|>1$ ゆえ閉単位円板の外側にある；図~\ref{fig:04-poisson-mirror}）を極にもつ項を付け加える（$z=0$ のときは付加項は恒等的に $0$ である）．実際 $w\mapsto f(w)\bar z/(1-\bar zw)$ は円板 $D(0,\min\{R,1/|z|\})$（$z=0$ ならば $D(0,R)$）上で正則であり，この円板は閉単位円板を含むので，Cauchy の定理から
 \[
-\frac w{w-z}+\frac{\bar z}{\bar w-\bar z}=\frac{w(\bar w-\bar z)+\bar z(w-z)}{|w-z|^2}=\frac{1-|z|^2}{|w-z|^2}.
+0=\frac1{2\pi\ii}\int_{|w|=1}f(w)\frac{\bar z}{1-\bar zw}\,\dd w=\frac1{2\pi}\int_0^{2\pi}f(w)\frac{\bar zw}{1-\bar zw}\,\dd t
 \]
-二式を加えると $f(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)f(e^{\ii t})\dd t$ で，核が実数なので実部をとれば結論を得る．
+を得る．$|w|=1$ では $\bar w=1/w$ なので $\frac{\bar zw}{1-\bar zw}=\frac{\bar z}{\bar w-\bar z}$ であり，
+\[
+\frac w{w-z}+\frac{\bar z}{\bar w-\bar z}=\frac{w(\bar w-\bar z)+\bar z(w-z)}{|w-z|^2}=\frac{1-|z|^2}{|w-z|^2}
+\]
+となる．二式を加えると $f(z)=\frac1{2\pi}\int_0^{2\pi}P(z,t)f(e^{\ii t})\,\dd t$ を得るので，核が実数値であることから実部をとれば結論が従う．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+  \draw[->,gray!70] (-2.2,0) -- (2.9,0) node[right,black] {$\Re w$};
+  \draw[->,gray!70] (0,-1.85) -- (0,1.95) node[above,black] {$\Im w$};
+  \fill[blue!8] (0,0) circle (1);
+  \draw[thick,blue!75!black] (0,0) circle (1);
+  \draw[dashed,gray!70] (0,0) circle (1.35);
+  \node[gray!75!black] at (-1.12,1.18) {\scriptsize $|w|=R$};
+  \node[blue!75!black] at (-0.65,-0.55) {\scriptsize $\mathbb D$};
+  \coordinate (Z) at (0.48,0.28);
+  \coordinate (Zinv) at (1.554,0.907);
+  \coordinate (W) at (0.35,0.937);
+  \draw[densely dotted,gray!70] (0,0) -- (2.05,1.20);
+  \draw[red!70!black] (Z) -- (W);
+  \fill[red!75!black] (Z) circle (1.7pt) node[below right] {\scriptsize $z$};
+  \fill[orange!85!black] (Zinv) circle (1.7pt) node[above right] {\scriptsize $1/\bar z$（鏡像点）};
+  \fill[blue!75!black] (W) circle (1.6pt) node[above] {\scriptsize $w=e^{\ii t}$};
+  \node[red!70!black] at (0.68,0.70) {\scriptsize $|w-z|$};
+\end{tikzpicture}
+\caption{定理~\ref{thm:04-poisson} の証明における単位円 $\partial\mathbb D$，内点 $z\in\mathbb D$，および単位円に関する鏡像点 $1/\bar z$（$|1/\bar z|=1/|z|>1$）．鏡像点の項は閉単位円板を含む円板上で正則であるため，Cauchy の定理により積分への寄与が $0$ となり，核が実数値の Poisson 核にそろう．}\label{fig:04-poisson-mirror}
+\end{figure}
 
 \begin{proposition}[Poisson 核の性質]\label{prop:04-poisson-kernel}
 $|z|<1$ について
@@ -57,15 +89,27 @@ $|z|<1$ について
 \item $z=re^{\ii\theta}$ とすると
 \[
 P(z,t)=\frac{1-r^2}{1-2r\cos(\theta-t)+r^2}=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}=\sum_{n\in\Z}r^{|n|}e^{\ii n(\theta-t)}.
-\]特に $P(\cdot,t)$ は調和．
+\]特に $P(\cdot,t)$ は調和関数である．
 \item $\delta>0$ について，$|t-\theta_0|\ge\delta$（$\bmod2\pi$）の範囲で $P(z,t)\to0$ が $z\to e^{\ii\theta_0}$ のとき一様に成り立つ．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 第 2 式は定理を $u\equiv1$ に適用．
-\item 展開して計算．$\frac{w+z}{w-z}$ は $z$ について正則なので実部は調和．
-\item $|e^{\ii t}-z|\ge|e^{\ii t}-e^{\ii\theta_0}|-|z-e^{\ii\theta_0}|\ge c_\delta/2$（$z$ が $e^{\ii\theta_0}$ に十分近いとき）であり，分子 $1-|z|^2\to0$ となる．
+\item $|z|<1$ より $P(z,t)>0$ は明らかであり，第 2 式は定理~\ref{thm:04-poisson} を $u\equiv1$ に適用すれば得られる．
+\item $z=re^{\ii\theta}$ に対し $|e^{\ii t}-z|^2=(e^{\ii t}-re^{\ii\theta})(e^{-\ii t}-re^{-\ii\theta})=1-2r\cos(\theta-t)+r^2$ が第 1 の等式を与える．また $w=e^{\ii t}$ とおくと
+\[
+\frac{w+z}{w-z}=\frac{(w+z)(\bar w-\bar z)}{|w-z|^2}=\frac{1-|z|^2+2\ii\Im(z\bar w)}{|w-z|^2}
+\]
+より $\Re\frac{w+z}{w-z}=P(z,t)$ となる．さらに $|z/w|=r<1$ より等比級数展開
+\[
+\frac{w+z}{w-z}=\frac{1+z/w}{1-z/w}=1+2\sum_{n=1}^\infty r^ne^{\ii n(\theta-t)}
+\]
+の実部をとれば $\sum_{n\in\Z}r^{|n|}e^{\ii n(\theta-t)}$ を得る．$\frac{w+z}{w-z}$ は $z\in\mathbb D$ について正則なので，その実部 $P(\cdot,t)$ は調和である（命題~\ref{prop:04-harmonic}(1)）．
+\item $0<\delta\le\pi$ としてよく，$|t-\theta_0|\ge\delta$（$\bmod 2\pi$）のとき $c_\delta\defeq 2\sin(\delta/2)>0$ に対して $|e^{\ii t}-e^{\ii\theta_0}|\ge c_\delta$ である．よって $|z-e^{\ii\theta_0}|<c_\delta/2$ ならば $|e^{\ii t}-z|\ge|e^{\ii t}-e^{\ii\theta_0}|-|z-e^{\ii\theta_0}|\ge c_\delta/2$ となり，
+\[
+0<P(z,t)\le\frac{4(1-|z|^2)}{c_\delta^2}\to 0\qquad(z\to e^{\ii\theta_0})
+\]
+が一様に成り立つ．
 \end{enumerate}
 \end{proof}
 
@@ -74,27 +118,29 @@ P(z,t)=\frac{1-r^2}{1-2r\cos(\theta-t)+r^2}=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}=\
 \end{remark}
 
 \begin{theorem}[円板の Dirichlet 問題]\label{thm:04-dirichlet-problem}
+\index{Dirichlet もんだい@Dirichlet 問題}%
 $\varphi$ を単位円周上の実数値連続関数とし，
-\[
-u(z)\defeq\frac1{2\pi}\int_0^{2\pi}P(z,t)\varphi(e^{\ii t})\,\dd t\ \ (|z|<1),\qquad u(e^{\ii\theta})\defeq\varphi(e^{\ii\theta})
-\]
+\begin{gather*}
+u(z)\defeq\frac1{2\pi}\int_0^{2\pi}P(z,t)\varphi(e^{\ii t})\,\dd t\qquad(|z|<1),\\
+u(e^{\ii\theta})\defeq\varphi(e^{\ii\theta})
+\end{gather*}
 と定めると，$u$ は $\mathbb D$ で調和，閉円板 $\bar{\mathbb D}$ 上で連続である．このような $u$ は一意である．
 \end{theorem}
 \begin{proof}
-\emph{調和性：}$P(z,t)=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}$ なので $u=\Re F$，$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{e^{\ii t}+z}{e^{\ii t}-z}\varphi(e^{\ii t})\dd t$ は（積分記号下の微分，あるいは Morera の定理により）$\mathbb D$ 上正則である．
+\emph{調和性：}$P(z,t)=\Re\frac{e^{\ii t}+z}{e^{\ii t}-z}$ なので $u=\Re F$ と書け，$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{e^{\ii t}+z}{e^{\ii t}-z}\varphi(e^{\ii t})\,\dd t$ は（積分記号下の微分，あるいは Morera の定理により）$\mathbb D$ 上正則である．
 
-\emph{境界での連続性：}$\varepsilon>0$ について $\varphi$ の一様連続性から $\delta>0$ を $|t-\theta_0|<\delta\Rightarrow|\varphi(e^{\ii t})-\varphi(e^{\ii\theta_0})|<\varepsilon$ となるようにとる．Poisson 核の性質 (1) から
+\emph{境界での連続性：}$\varepsilon>0$ について $\varphi$ の一様連続性から $\delta>0$ を $|t-\theta_0|<\delta\Rightarrow|\varphi(e^{\ii t})-\varphi(e^{\ii\theta_0})|<\varepsilon$ となるようにとる．Poisson 核の性質 (1)（$\frac1{2\pi}\int_0^{2\pi}P\,\dd t=1$，$P>0$）から
 \[
 |u(z)-\varphi(e^{\ii\theta_0})|\le\frac1{2\pi}\int_{|t-\theta_0|<\delta}P\,\varepsilon\,\dd t+\frac1{2\pi}\int_{|t-\theta_0|\ge\delta}P\cdot2\max|\varphi|\,\dd t
 \]
-となり，第 1 項は $\le\varepsilon$，第 2 項は (3) により $z\to e^{\ii\theta_0}$ で $0$ に収束する．境界上の点からの極限については $\varphi$ の連続性による．
+となり，第 1 項は $\varepsilon$ 以下，第 2 項は (3) により $z\to e^{\ii\theta_0}$ で $0$ に収束する．境界上の点からの極限については $\varphi$ の連続性による．
 
-\emph{一意性：}二つの解の差は $\bar{\mathbb D}$ 上連続，$\mathbb D$ で調和，境界で $0$ なので，最大値原理（$\pm$ について）により恒等的に $0$ である．
+\emph{一意性：}二つの解の差 $w$ はコンパクト集合 $\bar{\mathbb D}$ 上連続なので最大値と最小値をとる．もし $\mathbb D$ の内点で最大値または最小値をとれば，命題~\ref{prop:04-harmonic}(3) の最大値・最小値原理により $w$ は定数となり，境界で $0$ であることから恒等的に $0$ となる．境界上で最大値・最小値をとる場合も境界値 $0$ により $0\le w\le 0$，すなわち $w\equiv0$ である．
 \end{proof}
 
-\begin{remark}
-定理~\ref{thm:04-dirichlet-problem} は，二次元の静電場（境界の電位を与えたときの内部の電位）や定常熱伝導の問題の解を与える．一般の領域の Dirichlet 問題は，Riemann の写像定理と組み合わせるか，Hilbert 空間の方法（\chref{ch:14}）で扱う．
-\end{remark}
+\begin{physics}
+\textbf{2 次元静電場・定常熱伝導と鏡像法．} 定理~\ref{thm:04-dirichlet-problem} は，境界の電位（または温度）$\varphi$ を与えたときの 2 次元円筒内部の静電ポテンシャル（または定常温度分布）を一意に与える．定理~\ref{thm:04-poisson} の証明で現れた鏡像点 $1/\bar z$ は，電磁気学における接地導体円筒に対する\textbf{鏡像法}そのものであり，Poisson 核 $\frac1{2\pi}P(z,t)$ は Dirichlet 問題に対する Green 関数の境界法線微分に対応する（一般領域の Dirichlet 問題は次節の Riemann の写像定理と組み合わせるか，Hilbert 空間の方法として \chref{ch:14} で扱う）．
+\end{physics}
 
 \subsection*{\S\ref{sec:04-9} の演習}
 
@@ -102,12 +148,17 @@ u(z)\defeq\frac1{2\pi}\int_0^{2\pi}P(z,t)\varphi(e^{\ii t})\,\dd t\ \ (|z|<1),\q
 $u(x,y)=x^3-3xy^2$ の調和共役を求めよ．
 \end{exercise}
 \begin{solution}
-$v=3x^2y-y^3$（$f=z^3$）．
+Cauchy--Riemann 方程式より $v_y=u_x=3x^2-3y^2$ なので，$y$ について積分すると $v(x,y)=3x^2y-y^3+g(x)$ となる．これを $v_x=-u_y=6xy$ に代入すると $6xy+g'(x)=6xy$ より $g'(x)=0$，したがって $g(x)=C$（実定数）を得る．よって調和共役は $v(x,y)=3x^2y-y^3+C$（$C\in\R$）である（$C=0$ で $u+\ii v=z^3$）．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s9-harnack}
+\index{Harnack のふとうしき@Harnack の不等式}%
 $u\ge0$ が $\bar{\mathbb D}$ の近傍で調和ならば，$|z|=r<1$ で $\frac{1-r}{1+r}u(0)\le u(z)\le\frac{1+r}{1-r}u(0)$ を示せ（Harnack の不等式）．
 \end{exercise}
 \begin{solution}
-$\frac{1-r}{1+r}\le P(z,t)\le\frac{1+r}{1-r}$ と平均値の性質．
+$|z|=r<1$ に対し三角不等式から $1-r\le|e^{\ii t}-z|\le1+r$ なので，Poisson 核は
+\[
+\frac{1-r}{1+r}=\frac{1-r^2}{(1+r)^2}\le P(z,t)=\frac{1-r^2}{|e^{\ii t}-z|^2}\le\frac{1-r^2}{(1-r)^2}=\frac{1+r}{1-r}
+\]
+を満たす．$u(e^{\ii t})\ge0$ にこれを掛けて $[0,2\pi]$ で平均をとり，定理~\ref{thm:04-poisson} と平均値の性質 $u(0)=\frac1{2\pi}\int_0^{2\pi}u(e^{\ii t})\,\dd t$ を適用すれば結論を得る．
 \end{solution}

@@ -4,7 +4,7 @@
 \[
 \lambda_1(T)\ge\lambda_2(T)\ge\dots\ge\lambda_n(T)
 \]
-と並べる．量子力学のエネルギー準位の変分法による評価（\chref{ch:59} \S\ref{sec:59-2}）の有限次元の原型である．
+と並べる．量子力学のエネルギー準位の変分法による評価（\chref{ch:59} \S\ref{sec:59-2}）の有限次元の原型であり，以下では Rayleigh 商と Courant--Fischer の min-max 原理から Weyl の不等式・Cauchy の交錯定理・Sylvester の判定法を経て，固有値の一次・二次摂動論および Hellmann--Feynman の定理までを導く．
 
 \begin{definition}[Rayleigh 商]
 \index{Rayleighしょう@Rayleigh 商}%
@@ -24,6 +24,7 @@ $v\ne0$ について $R_T(v)\defeq\dfrac{\ip v{Tv}}{\ip vv}\in\R$ を \textbf{Ra
 第 2 固有値 $\lambda_2$ は本来 $e_1^\perp$ 上での Rayleigh 商の最大値だが，固有ベクトル $e_1$ を知らずに $\lambda_k$ を特徴づけたい．任意の $k$ 次元部分空間 $U$ は必ず下位固有空間 $\spn(e_k,\dots,e_n)$ と非零ベクトルで交わるため $U$ 上での最小値は $\lambda_k$ を超えられず，一方 $U=\spn(e_1,\dots,e_k)$ を選べば最小値はちょうど $\lambda_k$ に達する．これが次の min-max 原理の仕組みである．
 
 \begin{theorem}[Courant--Fischer の min-max 原理]\label{thm:02-minmax}
+\index{Courant--Fischerのmin-maxげんり@Courant--Fischer の min-max 原理}%
 $k=1,\dots,n$ について
 \[
 \lambda_k(T)=\max_{\substack{U\subset V\\\dim U=k}}\ \min_{\substack{v\in U\\\norm v=1}}\ip v{Tv}=\min_{\substack{U\subset V\\\dim U=n-k+1}}\ \max_{\substack{v\in U\\\norm v=1}}\ip v{Tv}.
@@ -35,7 +36,10 @@ $k=1,\dots,n$ について
 $U_k=\spn(e_1,\dots,e_k)$ 上の単位ベクトルについて $\ip v{Tv}\ge\lambda_k\sum|c_j|^2=\lambda_k$ で，$v=e_k$ で等号．よって左の $\max\ge\lambda_k$．任意の $k$ 次元部分空間 $U$ は $W=\spn(e_k,\dots,e_n)$（$n-k+1$ 次元）と $0$ でない共通元をもつ（$\dim U+\dim W=n+1>n$ と命題~\ref{prop:02-subspace-dim} の次元公式；演習~\ref{ex:02-s1-intersection}）．その単位ベクトル $v\in W$ について $\ip v{Tv}=\sum_{j\ge k}\lambda_j|c_j|^2\le\lambda_k$．よって $U$ 上の $\min\le\lambda_k$．第 1 式を得る．第 2 式は $-T$ に適用する（$\lambda_k(-T)=-\lambda_{n-k+1}(T)$）．
 \end{proof}
 
+Courant--Fischer の min-max 原理から，自己共役作用素の摂動に対する固有値の安定性（Weyl の不等式）と部分行列の固有値の交錯（Cauchy の交錯定理・Sylvester の判定法）が直ちに導かれる．
+
 \begin{corollary}[Weyl の不等式]\label{cor:02-weyl}
+\index{Weylのふとうしき@Weyl の不等式}%
 自己共役な $S,T$ について
 \[
 \forall k\quad|\lambda_k(S)-\lambda_k(T)|\le\norm{S-T}.
@@ -43,7 +47,7 @@ $U_k=\spn(e_1,\dots,e_k)$ 上の単位ベクトルについて $\ip v{Tv}\ge\lam
 さらに $S-T\ge0$ ならば $\lambda_k(S)\ge\lambda_k(T)$（単調性）．
 \end{corollary}
 \begin{proof}
-単位ベクトル $v$ について $\ip v{Sv}\le\ip v{Tv}+\norm{S-T}$（Cauchy--Schwarz）．この不等式は min-max の各段階（$\min$ と $\max$）で保たれるので $\lambda_k(S)\le\lambda_k(T)+\norm{S-T}$．$S,T$ を入れ替える．単調性も同様．
+単位ベクトル $v$ について $\ip v{Sv}-\ip v{Tv}=\ip v{(S-T)v}\le\norm v\norm{(S-T)v}\le\norm{S-T}$（Cauchy--Schwarz の不等式と作用素ノルムの定義），すなわち $\ip v{Sv}\le\ip v{Tv}+\norm{S-T}$ である．任意の $k$ 次元部分空間 $U$ 上で最小値をとり，さらに $U$ について最大値をとれば定理~\ref{thm:02-minmax} より $\lambda_k(S)\le\lambda_k(T)+\norm{S-T}$ を得る．$S$ と $T$ を入れ替えて逆向きの不等式も従う．単調性も $S-T\ge0$ より $\ip v{Sv}\ge\ip v{Tv}$ から同様に得られる．
 \end{proof}
 
 \begin{proposition}[一般形 Weyl の不等式]\label{prop:02-weyl-general}
@@ -58,16 +62,18 @@ $S,T$ の正規直交固有基底において大きい方から $i-1$ 個およ�
 \end{proof}
 
 \begin{corollary}[Cauchy の交錯定理]\label{cor:02-interlacing}
+\index{Cauchyのこうさくていり@Cauchy の交錯定理}%
 $A$ を $n$ 次 Hermite 行列，$B$ をその左上 $(n-1)$ 次部分とすると
 \[
 \lambda_1(A)\ge\lambda_1(B)\ge\lambda_2(A)\ge\lambda_2(B)\ge\dots\ge\lambda_{n-1}(B)\ge\lambda_n(A).
 \]
 \end{corollary}
 \begin{proof}
-$W=\spn(e_1,\dots,e_{n-1})$ の部分空間は $\K^n$ の部分空間でもあり，$B$ の二次形式は $A$ の $W$ への制限なので，第 1 式から $\lambda_k(B)=\max_{U\subset W,\dim U=k}\min\le\lambda_k(A)$．第 2 式から $\lambda_k(B)=\min_{U\subset W,\dim U=n-k}\max\ge\min_{\dim U=n-k}\max=\lambda_{k+1}(A)$．
+$W=\spn(e_1,\dots,e_{n-1})$（次元 $n-1$）の部分空間は $\K^n$ の部分空間でもあり，$B$ の二次形式は $A$ の $W$ への制限である．定理~\ref{thm:02-minmax} の第 1 式より $\lambda_k(B)=\max_{U\subset W,\,\dim U=k}\min_{v\in U,\,\norm v=1}\ip v{Av}\le\lambda_k(A)$ を得る．同様に第 2 式を次元 $n-1$ の空間 $W$ に適用すると $(n-1)-k+1=n-(k+1)+1$ ゆえ $\lambda_k(B)=\min_{U\subset W,\,\dim U=n-k}\max_{v\in U,\,\norm v=1}\ip v{Av}\ge\min_{U\subset\K^n,\,\dim U=n-k}\max_{v\in U,\,\norm v=1}\ip v{Av}=\lambda_{k+1}(A)$ が従う．
 \end{proof}
 
 \begin{theorem}[Sylvester の判定法]\label{thm:02-sylvester-criterion}
+\index{Sylvesterのはんていほう@Sylvester の判定法}%
 Hermite 行列 $A\in M_n$ が正定値 $\Leftrightarrow$ すべての首座小行列式 $\det A^{(k)}$（$A^{(k)}$ は左上 $k\times k$ 部分，$k=1,\dots,n$）が正．
 \end{theorem}
 \begin{proof}
@@ -76,9 +82,43 @@ Hermite 行列 $A\in M_n$ が正定値 $\Leftrightarrow$ すべての首座小�
 ($\Leftarrow$) $n$ の帰納法．帰納法の仮定から $A^{(n-1)}$ は正定値．交錯定理により $\lambda_{n-1}(A)\ge\lambda_{n-1}(A^{(n-1)})>0$ なので $\lambda_1,\dots,\lambda_{n-1}>0$．$\det A=\prod\lambda_j>0$ から $\lambda_n>0$．
 \end{proof}
 
+\begin{example}[交錯定理と Sylvester の判定法の具体例]
+実対称行列 $A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$ の首座小行列式は $\det A^{(1)}=2>0$，$\det A^{(2)}=3>0$，$\det A^{(3)}=4>0$ であり，定理~\ref{thm:02-sylvester-criterion} により $A$ は正定値である．また $A^{(2)}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ の固有値は $3,1$ であるのに対し，$A$ の固有値は $2+\sqrt2,\,2,\,2-\sqrt2$ であり，系~\ref{cor:02-interlacing} の交錯関係 $2+\sqrt2>3>2>1>2-\sqrt2$ が具体的に成り立つ（図~\ref{fig:02-interlacing}）．
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->, thick] (0,0) -- (8.8,0) node[right, font=\small] {$\R$};
+  % Scale: lambda in [0, 4] mapped to x = 2*lambda + 0.4
+  \foreach \val/\lbl in {0/0, 1/1, 2/2, 3/3, 4/4} {
+    \draw ({2*\val+0.4},-0.08) -- ({2*\val+0.4},0.08);
+    \node[below, font=\scriptsize, gray!80!black] at ({2*\val+0.4},-0.12) {$\lbl$};
+  }
+  % Eigenvalues of A: 2-sqrt(2)=0.586 (x=1.57), 2 (x=4.4), 2+sqrt(2)=3.414 (x=7.23)
+  \foreach \x/\lbl in {1.57/2-\sqrt2, 4.40/2, 7.23/2+\sqrt2} {
+    \draw[dashed, blue!55] (\x,0) -- (\x,0.75);
+    \fill[blue!75!black] (\x,0.75) circle (2.2pt);
+    \node[above, font=\scriptsize, blue!75!black] at (\x,0.82) {$\lbl$};
+  }
+  \node[left, font=\footnotesize, blue!75!black] at (0.3,0.75) {$A$：};
+  % Eigenvalues of A^(2): 1 (x=2.4), 3 (x=6.4)
+  \foreach \x/\lbl in {2.40/1, 6.40/3} {
+    \draw[dashed, red!55] (\x,0) -- (\x,-0.75);
+    \fill[red!75!black] (\x-0.07,-0.82) rectangle (\x+0.07,-0.68);
+    \node[below, font=\scriptsize, red!75!black] at (\x,-0.84) {$\lbl$};
+  }
+  \node[left, font=\footnotesize, red!75!black] at (0.3,-0.75) {$A^{(2)}$：};
+\end{tikzpicture}
+\caption{Cauchy の交錯定理（系~\ref{cor:02-interlacing}）の具体例．$3$ 次実対称行列 $A$ の固有値 $2\pm\sqrt2,\,2$（青丸）のあいだに左上 $2$ 次部分行列 $A^{(2)}$ の固有値 $1,\,3$（赤四角）が交互に配置される．}
+\label{fig:02-interlacing}
+\end{figure}
+
 \begin{remark}[半正定値性に対する反例]
 半正定値性に対して「すべての首座小行列式が $\ge0$」という条件は十分ではない．たとえば $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ は首座小行列式が $\det A^{(1)}=0$，$\det A^{(2)}=0$ といずれも非負だが，固有値 $-1$ をもち半正定値でない（半正定値であるには左上だけでなく\textbf{すべての}主小行列式が非負である必要がある）．
 \end{remark}
+
+ここからはパラメータ $\varepsilon$ を含む摂動 $H_0+\varepsilon V$ に対し，単純固有値と固有ベクトルの漸近展開（一次・二次摂動公式）およびパラメータ微分（Hellmann--Feynman の定理）を導出する．
 
 \begin{theorem}[固有値の一次摂動]\label{thm:02-perturbation}
 $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1），$\psi$ を単位固有ベクトルとし，$V$ を自己共役とする．十分小さい $|\varepsilon|$ について $H_0+\varepsilon V$ は $\lambda$ の近くにただ一つの固有値 $\lambda(\varepsilon)$ をもち，
@@ -104,7 +144,7 @@ $Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\
 \psi_\varepsilon=\psi-\varepsilon\sum_{j\ne k}\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}\psi_j+O(\varepsilon^2),\qquad
 \lambda(\varepsilon)=\lambda+\varepsilon\ip\psi{V\psi}+\varepsilon^2\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^3)
 \]
-が成り立つ．とくに最小固有値（基底状態 $k=n$）に対する 2 次の補正は常に $\le0$ であり，最大固有値（$k=1$）に対する 2 次の補正は常に $\ge0$ である．
+が成り立つ．とくに最小固有値（基底状態 $k=n$）に対する 2 次の補正はつねに $\le0$ であり，最大固有値（$k=1$）に対する 2 次の補正はつねに $\ge0$ である．
 \end{proposition}
 \begin{proof}
 $n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ かつ $\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，$\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}+O(\varepsilon^2)$ を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ より $Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ および $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$ の展開が従う．
@@ -136,6 +176,10 @@ $\lambda(t)=\ip{\psi(t)}{H(t)\psi(t)}$ を $t$ で微分すると（正規直交
 \begin{remark}
 縮退した固有値（重複度 $\ge2$）では，一次の補正は $V$ を固有空間に制限した行列の固有値で与えられる（演習~\ref{ex:02-s10-degenerate}）．非 Hermite な摂動では固有値は $\varepsilon$ について Lipschitz 連続とは限らない（\S\ref{sec:02-5} の注意）．
 \end{remark}
+
+\begin{physics}[変分法・二次摂動の準位反発と分子間力]
+量子力学の近似解法（\chref{ch:59}）において，Rayleigh の原理（命題~\ref{prop:02-rayleigh}）は任意の試行波動関数 $\psi$ に対するエネルギー期待値 $R_H(\psi)$ が基底状態エネルギーの上界を与えること（Ritz の変分原理）の根拠となる．また二次摂動公式（命題~\ref{prop:02-perturbation-2nd}）は，非縮退な基底状態のエネルギーが 2 次補正によってつねに引き下げられること，および近接する 2 準位が摂動によって互いに押し広げられること（準位反発；章末演習~\ref{ex:02-s99-level-repulsion}）を示す．さらに Hellmann--Feynman の定理（命題~\ref{prop:02-hellmann-feynman}）は，原子核座標 $t$ をパラメータとする電子 Hamiltonian $H(t)$ において，原子核に働く力 $-\lambda'(t)$ がハミルトニアン微分の期待値 $-\ip{\psi(t)}{H'(t)\psi(t)}$ で直接計算できることを保証する．
+\end{physics}
 
 \subsection*{\S\ref{sec:02-10} の演習}
 

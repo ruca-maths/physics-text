@@ -1,5 +1,7 @@
 \section*{物理的解釈・注意と反例}
 
+本章で公理的に構成した 1 変数微積分学の諸定理が，物理学の代表的な概念や近似計算をどのように厳密に裏づけるかを整理し，あわせて極限操作の落とし穴を示す主要反例を一覧する．
+
 \begin{physics}
 \textbf{速度と加速度．}
 質点の位置を時刻の関数 $x\colon I\to\R$ とするとき，速度は導関数 $\dot x(t)\defeq x'(t)$，加速度は $\ddot x(t)\defeq x''(t)$ として\emph{定義}される．「時刻 $t$ から $t+\dd t$ の間の変位 $\dd x$」という表現は，平均値の定理（定理~\ref{thm:01-mvt}）の
@@ -25,8 +27,8 @@ $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log
 \]
 という誤差つきの主張として正当化される．$\log N!$ に対する相対誤差は $O(1/N)$（$\frac{\frac12\log(2\pi N)}{N\log N}\sim\frac1{2N}$）であり，1 粒子あたりの量 $\frac1N\log N!$ の絶対誤差は $O(\log N/N)$ である．
 
-\textbf{反復法．}
-縮小写像の原理は，Picard の逐次近似による運動方程式の解の存在と一意性（\chref{ch:11}），陰関数定理（\chref{ch:03}），自己無撞着場の方法の収束の判定など，物理で用いる反復法の数学的な裏付けを与える．
+\textbf{反復法への展望．}
+本章で確立した完備性（Cauchy 列の収束）を一般の距離空間へ拡張した縮小写像の原理（\chref{ch:05} で定式化する）は，Picard の逐次近似による運動方程式の解の存在と一意性（\chref{ch:11}），陰関数定理（\chref{ch:03}），自己無撞着場の方法の収束判定など，物理で用いる反復法の数学的な裏づけを与える．
 \end{physics}
 
 \begin{counterexample}[反例のまとめ]\label{rem:01-counterexamples}
@@ -39,6 +41,9 @@ $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log
 \item \emph{条件収束級数の和は並べ替えで変わる}（定理~\ref{thm:01-riemann-rearr}）．
 \item \emph{$C^\infty$ 級でも Taylor 級数で表せるとは限らない}：$e^{-1/x^2}$（演習~\ref{ex:01-flat}）．
 \item \emph{至る所連続で至る所微分不可能な関数}が存在する（命題~\ref{prop:01-nowhere}）．
+\item \emph{微積分学の基本定理では原始関数の端点連続性が不可欠}（反例~\ref{cex:01-ftc-continuity}）．
+\item \emph{関数等式と $C^\infty$ 級性だけでは Gamma 関数は一意に定まらない}：対数凸性を外した $\Gamma(s)(1+\frac12\sin(2\pi s))$（注意~\ref{rem:01-bohr-mollerup-logconvex}）．
+\item \emph{Laplace の方法で退化臨界点 $\phi''(x_0)=0$ を許すと $\lambda^{-1/2}$ 則が破綻する}：$\phi(x)=x^4$（反例~\ref{cex:01-laplace-degenerate}）．
 \end{enumerate}
 \end{counterexample}
 
@@ -50,7 +55,7 @@ $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log
 $f(x)=e^{-1/x^2}$（$x\ne0$），$f(0)=0$ が $C^\infty$ 級で，すべての $k$ について $f^{(k)}(0)=0$ となることを示せ．したがって $f$ の $0$ での Taylor 級数は恒等的に $0$ で，$x\ne0$ で $f(x)$ に一致しない．
 \end{exercise}
 \begin{solution}
-$x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式）が帰納法で成り立つ．命題~\ref{prop:01-growth} から $y^me^{-y^2}\to0$（$|y|\to\infty$）なので $f^{(k)}(x)\to0$（$x\to0$）．$f^{(k)}(0)=0$ を帰納法で示す：$f^{(k+1)}(0)=\lim_{h\to0}f^{(k)}(h)/h=\lim P_k(1/h)h^{-1}e^{-1/h^2}=0$．$f^{(k)}$ の $0$ での連続性も同じ評価から．
+$x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式）が帰納法で成り立つ．命題~\ref{prop:01-growth} から $y^me^{-y^2}\to0$（$|y|\to\infty$）なので $f^{(k)}(x)\to0$（$x\to0$）である．$f^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から成り立ち，ある $k$ で $f^{(k)}(0)=0$ ならば $f^{(k+1)}(0)=\lim_{h\to0}f^{(k)}(h)/h=\lim_{h\to0}P_k(1/h)h^{-1}e^{-1/h^2}=0$ となる．さらに $\lim_{x\to0}f^{(k)}(x)=0=f^{(k)}(0)$ ゆえ $f^{(k)}$ は $x=0$ でも連続であり，$f\in C^\infty(\R)$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:01-pendulum}
@@ -61,7 +66,7 @@ T(\theta_0)=2\pi\sqrt{\ell/g}\Bigl(1+\frac{\theta_0^2}{16}+O(\theta_0^4)\Bigr)
 を示せ．項別積分が許される理由を述べよ．
 \end{exercise}
 \begin{solution}
-まず $(1-u)^{-1/2}=\sum_j\binom{2j}j4^{-j}u^j$（$|u|<1$）を示す．右辺の冪級数を $g(u)$ とすると，係数 $c_j=\binom{2j}j4^{-j}$ は $c_{j+1}/c_j=\frac{2j+1}{2(j+1)}\to1$ を満たすので収束半径は $1$（比判定法）であり，項別微分により $(1-u)g'(u)=\sum_j\bigl((j+1)c_{j+1}-jc_j\bigr)u^j=\frac12g(u)$．よって $\bigl((1-u)^{1/2}g(u)\bigr)'=(1-u)^{-1/2}\bigl((1-u)g'(u)-\frac12g(u)\bigr)=0$ で，$g(0)=1$ から $g(u)=(1-u)^{-1/2}$．これに $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で M 判定法により $[0,\pi/2]$ 上一様収束するので項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T=2\pi\sqrt{\ell/g}\sum_j\bigl(\binom{2j}j4^{-j}\bigr)^2k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+\cdots)$，$k^2=\frac{\theta_0^2}4+O(\theta_0^4)$．
+まず $(1-u)^{-1/2}=\sum_{j=0}^\infty\binom{2j}j4^{-j}u^j$（$|u|<1$）を示す（定理~\ref{thm:01-binomial-series} および例~\ref{ex:01-binomial-sqrt} からも直ちに従うが，直接示すこともできる）．右辺の冪級数を $g(u)$ とすると，係数 $c_j=\binom{2j}j4^{-j}$ は $c_{j+1}/c_j=\frac{2j+1}{2(j+1)}\to1$ を満たすので収束半径は $1$（比判定法）であり，項別微分により $(1-u)g'(u)=\sum_{j=0}^\infty\bigl((j+1)c_{j+1}-jc_j\bigr)u^j=\frac12g(u)$ となる．よって $\bigl((1-u)^{1/2}g(u)\bigr)'=(1-u)^{-1/2}\bigl((1-u)g'(u)-\frac12g(u)\bigr)=0$ で，$g(0)=1$ から $g(u)=(1-u)^{-1/2}$ を得る．これに $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で Weierstrass の M 判定法により $[0,\pi/2]$ 上一様収束するため項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T(\theta_0)=2\pi\sqrt{\ell/g}\sum_{j=0}^\infty c_j^2 k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+O(k^4))$ を得る．さらに $\sin(\theta_0/2)=\frac{\theta_0}2+O(\theta_0^3)$ より $k^2=\frac{\theta_0^2}4+O(\theta_0^4)$ かつ $O(k^4)=O(\theta_0^4)$ であるから，主張の展開が従う．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s99-bose-zeta}
@@ -95,16 +100,21 @@ $u\defeq v^2/c^2\in[0,1)$ とおき，$f(u)\defeq(1-u)^{-1/2}$ に $\alpha=-1/2$
 \end{solution}
 
 \begin{exercise}\label{ex:01-s99-damped-osc}
-減衰振動子の方程式 $x''(t)+2\gamma x'(t)+\omega_0^2 x(t)=0$（$\gamma\ge0$，$\omega_0>0$，$t\in\R$）について，(1) $E(t)\defeq\frac12 x'(t)^2+\frac12\omega_0^2 x(t)^2$ が単調非増加であることを用いて $t\ge0$ 上での初期値問題（$x(0)=x_0,x'(0)=v_0$）の解の一意性を示し，(2) $y(t)\defeq e^{\gamma t}x(t)$ とおくことにより $\gamma<\omega_0$，$\gamma=\omega_0$，$\gamma>\omega_0$ の各場合の $\R$ 全体での一般解とその一意性を導け．
+減衰振動子の方程式 $x''(t)+2\gamma x'(t)+\omega_0^2 x(t)=0$（$\gamma\ge0$，$\omega_0>0$，$t\in\R$）について，次を示せ．
+\begin{enumerate}
+\item $E(t)\defeq\frac12 x'(t)^2+\frac12\omega_0^2 x(t)^2$ が単調非増加であることを用いて，$t\ge0$ 上での初期値問題（$x(0)=x_0,x'(0)=v_0$）の解の一意性を示せ．
+\item $y(t)\defeq e^{\gamma t}x(t)$ とおくことにより，$\gamma<\omega_0$，$\gamma=\omega_0$，$\gamma>\omega_0$ の各場合における $\R$ 全体での一般解とその一意性を導け．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) 線形性より二つの解の差 $u$ も同じ方程式を満たし $u(0)=u'(0)=0$．$E(t)=\frac12 u'(t)^2+\frac12\omega_0^2 u(t)^2$ を微分すると $E'(t)=u'(u''+\omega_0^2 u)=-2\gamma(u')^2\le0$ であるから，任意の $t\ge0$ で $0\le E(t)\le E(0)=0$ となり $u(t)=0$（$t\ge0$）．
-
-(2) $x(t)=e^{-\gamma t}y(t)$ を代入すると $y''(t)+(\omega_0^2-\gamma^2)y(t)=0$ となる．
 \begin{enumerate}
-\item[(i)] $\gamma<\omega_0$ のとき：$\omega\defeq\sqrt{\omega_0^2-\gamma^2}>0$ とおけば $z(s)\defeq y(s/\omega)$ は $z''+z=0$ を満たす．一般解 $y(t)=A\cos\omega t+B\sin\omega t$ が解であることは明らかであり，同じ初期条件を満たす二つの解の差に補題~\ref{lem:01-harmonic-unique} を適用すれば $\R$ 全体で一意（$x(t)=e^{-\gamma t}(A\cos\omega t+B\sin\omega t)$）．
-\item[(ii)] $\gamma=\omega_0$ のとき：$y''=0$ より $y(t)=A+Bt$，すなわち $x(t)=e^{-\gamma t}(A+Bt)$ が唯一の解．
+\item 線形性より二つの解の差 $u$ も同じ方程式と $u(0)=u'(0)=0$ を満たす．$E(t)=\frac12 u'(t)^2+\frac12\omega_0^2 u(t)^2$ を微分すると $E'(t)=u'(u''+\omega_0^2 u)=-2\gamma(u')^2\le0$ であるから，任意の $t\ge0$ で $0\le E(t)\le E(0)=0$ となり，$t\ge0$ で $u(t)=0$ を得る．
+\item $x(t)=e^{-\gamma t}y(t)$ を代入すると $y''(t)+(\omega_0^2-\gamma^2)y(t)=0$ となる．
+\begin{enumerate}
+\item[(i)] $\gamma<\omega_0$ のとき：$\omega\defeq\sqrt{\omega_0^2-\gamma^2}>0$ とおけば $z(s)\defeq y(s/\omega)$ は $z''+z=0$ を満たす．一般解 $y(t)=A\cos\omega t+B\sin\omega t$ が解であることは明らかであり，同じ初期条件を満たす二つの解の差に補題~\ref{lem:01-harmonic-unique} を適用すれば $\R$ 全体で一意であり，$x(t)=e^{-\gamma t}(A\cos\omega t+B\sin\omega t)$ を得る．
+\item[(ii)] $\gamma=\omega_0$ のとき：$y''=0$ より $y(t)=A+Bt$，すなわち $x(t)=e^{-\gamma t}(A+Bt)$ が唯一の解である．
 \item[(iii)] $\gamma>\omega_0$ のとき：$\alpha\defeq\sqrt{\gamma^2-\omega_0^2}>0$ とおくと $y''-\alpha^2 y=0$ であり，一意性は $(y'-\alpha y)'+\alpha(y'-\alpha y)=0\Rightarrow(e^{\alpha t}(y'-\alpha y))'=0$ から $y(0)=y'(0)=0\Rightarrow y'-\alpha y\equiv0\Rightarrow(e^{-\alpha t}y)'\equiv0\Rightarrow y\equiv0$ で示され，一般解は $x(t)=e^{-\gamma t}(Ae^{\alpha t}+Be^{-\alpha t})$ である．
+\end{enumerate}
 \end{enumerate}
 \end{solution}
 
@@ -128,16 +138,16 @@ $\int_0^1\sin(x^2)\,\dd x$ は通常の定積分である．$[1,\infty)$ につ�
 \end{exercise}
 \begin{solution}
 \begin{enumerate}
-\item $f_n$ は高々 $2n$ 次の多項式なので $f_n^{(2n+2)}\equiv0$．よって $F_n''+F_n=\sum_{k=0}^n(-1)^k f_n^{(2k+2)}+\sum_{k=0}^n(-1)^k f_n^{(2k)}=f_n(x)+(-1)^n f_n^{(2n+2)}(x)=f_n(x)$．すると $(F_n'\sin x-F_n\cos x)'=(F_n''+F_n)\sin x=f_n(x)\sin x$ となるから，微積分学の基本定理により $\int_0^\pi f_n(x)\sin x\,\dd x=\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi=F_n(\pi)+F_n(0)$（$\sin\pi=\sin0=0$，$\cos\pi=-1$，$\cos0=1$）．
-\item $x^n(a-bx)^n$ を展開すると $n$ 次以上 $2n$ 次以下の整数係数多項式 $\sum_{m=n}^{2n}c_m x^m$（$c_m\in\Z$）となる．$j<n$ で $f_n^{(j)}(0)=0$，$n\le j\le 2n$ で $f_n^{(j)}(0)=\frac{j!}{n!}c_j\in\Z$（$j\ge n$ より $j!/n!\in\Z$），$j>2n$ で $f_n^{(j)}(0)=0$ ゆえ，すべての $j\in\N$ で $f_n^{(j)}(0)\in\Z$．さらに $a-bx=b(\pi-x)$ より $f_n(\pi-x)=f_n(x)$ が成り立つから，連鎖律により $f_n^{(j)}(\pi-x)=(-1)^j f_n^{(j)}(x)$，よって $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ である．
+\item $f_n$ は高々 $2n$ 次の多項式なので $f_n^{(2n+2)}\equiv0$ である．よって $F_n''+F_n=\sum_{k=0}^n(-1)^k f_n^{(2k+2)}+\sum_{k=0}^n(-1)^k f_n^{(2k)}=f_n(x)+(-1)^n f_n^{(2n+2)}(x)=f_n(x)$ となる．すると $(F_n'\sin x-F_n\cos x)'=(F_n''+F_n)\sin x=f_n(x)\sin x$ となるから，微積分学の基本定理により $\int_0^\pi f_n(x)\sin x\,\dd x=\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi=F_n(\pi)+F_n(0)$ を得る（$\sin\pi=\sin0=0$，$\cos\pi=-1$，$\cos0=1$）．
+\item $x^n(a-bx)^n$ を展開すると $n$ 次以上 $2n$ 次以下の整数係数多項式 $\sum_{m=n}^{2n}c_m x^m$（$c_m\in\Z$）となる．$j<n$ で $f_n^{(j)}(0)=0$，$n\le j\le 2n$ で $f_n^{(j)}(0)=\frac{j!}{n!}c_j\in\Z$（$j\ge n$ より $j!/n!\in\Z$），$j>2n$ で $f_n^{(j)}(0)=0$ ゆえ，すべての $j\in\N$ で $f_n^{(j)}(0)\in\Z$ である．さらに $a-bx=b(\pi-x)$ より $f_n(\pi-x)=f_n(x)$ が成り立つから，連鎖律により $f_n^{(j)}(\pi-x)=(-1)^j f_n^{(j)}(x)$，よって $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ である．
 
-したがって $F_n(0),F_n(\pi)\in\Z$ となり，整数 $F_n(\pi)+F_n(0)=\int_0^\pi f_n(x)\sin x\,\dd x$ を得る．しかし $0<x<\pi$ で $\sin x>0$，$0<x<\pi=a/b$ より $0<f_n(x)\sin x<\frac{(\pi a)^n}{n!}$ であるから，任意の $n$ で $0<\int_0^\pi f_n(x)\sin x\,\dd x<\pi\frac{(\pi a)^n}{n!}$ となる．$\lim_{n\to\infty}\frac{(\pi a)^n}{n!}=0$ より十分大きな $n$ でこの積分は $(0,1)$ に入り，整数であることに矛盾する．ゆえに $\pi\notin\Q$ である．
+したがって $F_n(0),F_n(\pi)\in\Z$ となり，整数 $F_n(\pi)+F_n(0)=\int_0^\pi f_n(x)\sin x\,\dd x$ を得る．しかし任意の $n\ge1$ と $0<x<\pi=a/b$ に対して $\sin x\in(0,1]$ および $0<x(a-bx)<\pi a$ であるから $0<f_n(x)\sin x<\frac{(\pi a)^n}{n!}$ となり，$0<\int_0^\pi f_n(x)\sin x\,\dd x<\pi\frac{(\pi a)^n}{n!}$ を得る．$\lim_{n\to\infty}\frac{(\pi a)^n}{n!}=0$ より十分大きな $n\ge1$ でこの積分は $(0,1)$ に入り，整数であることに矛盾する．ゆえに $\pi\notin\Q$ である．
 \end{enumerate}
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列，距離空間と縮小写像の原理．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．
+\item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列（距離空間と縮小写像の原理は \chref{ch:05} へ移設）．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．
 \item \cite{M50}：冪級数・指数関数・三角関数の構成，Gamma 関数（Bohr--Mollerup の定理），Wallis の公式と Stirling の公式．本書の $\pi$ の定義（$\cos$ の最小の正の零点の 2 倍）は同書の方針と同じである．
 \item \cite{M20}：日本語の用語（上限・下限，一様連続，広義積分，収束半径など），物理的な例（自由落下，仕事，振り子の周期）．
 \item 併読を勧める標準的な教科書：\cite{B51}, \cite{B25}, \cite{B24}, \cite{M59}．

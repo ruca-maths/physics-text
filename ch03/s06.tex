@@ -13,15 +13,16 @@ $a_j<b_j$ について $R=\prod_{j=1}^n[a_j,b_j]$ を\textbf{閉矩形}，$\prod
 $\sum_{Q\in\mathcal Q(P)}|Q|=|R|$．
 \end{lemma}
 \begin{proof}
-$\prod_j(b_j-a_j)=\prod_j\sum_{I\in P_j}|I|$ を展開する．
+各辺について $\sum_{I\in P_j}|I|=b_j-a_j$（隣り合う分点が相殺する）であるから，$|R|=\prod_{j=1}^n(b_j-a_j)=\prod_{j=1}^n\sum_{I\in P_j}|I|$ を展開すれば $\sum_{(I_1,\dots,I_n)\in P_1\times\dots\times P_n}\prod_{j=1}^n|I_j|=\sum_{Q\in\mathcal Q(P)}|Q|$ を得る．
 \end{proof}
 
 \begin{definition}[上積分・下積分・Riemann 積分]\label{def:03-riemann}
 \index{かだるぶーわ@下 Darboux 和}\index{じょうだるぶーわ@上 Darboux 和}\index{Riemannかせきぶん@Riemann 可積分}%
 有界関数 $f\colon R\to\R$ と分割 $P$ について
-\[
-L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal Q(P)}M_Q|Q|\qquad(m_Q=\inf_Qf,\ M_Q=\sup_Qf)
-\]
+\begin{gather*}
+L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\qquad U(P,f)\defeq\sum_{Q\in\mathcal Q(P)}M_Q|Q|\\
+\bigl(m_Q=\inf_Qf,\ M_Q=\sup_Qf\bigr)
+\end{gather*}
 を\textbf{下 Darboux 和}・\textbf{上 Darboux 和}という．
 \[
 \underline{\int_R}f\defeq\sup_PL(P,f),\qquad\overline{\int_R}f\defeq\inf_PU(P,f)
@@ -39,9 +40,9 @@ L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal 
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 一つの小矩形を分けると，それぞれの $\inf$ は元の $\inf$ 以上である（体積は加法的，補題~\ref{lem:03-volume-additive}）．$P_1,P_2$ の共通細分 $P'$ について $L(P_1)\le L(P')\le U(P')\le U(P_2)$．
+\item 各 $Q\in\mathcal Q(P)$ は $Q'\subset Q$ なる $Q'\in\mathcal Q(P')$ に分割され，それらについて $\inf_Qf\le\inf_{Q'}f$ および $\sup_{Q'}f\le\sup_Qf$ が成り立つ．補題~\ref{lem:03-volume-additive} より $|Q|=\sum_{Q'\subset Q}|Q'|$ であるから，$m_Q|Q|\le\sum_{Q'\subset Q}m_{Q'}|Q'|$ および $\sum_{Q'\subset Q}M_{Q'}|Q'|\le M_Q|Q|$ を得て，$Q\in\mathcal Q(P)$ で和をとれば $L(P,f)\le L(P',f)\le U(P',f)\le U(P,f)$．任意の $P_1,P_2$ に対し各辺の分点の和集合から定まる共通細分 $P'$ をとれば $L(P_1,f)\le L(P',f)\le U(P',f)\le U(P_2,f)$ となり，$P_1$ で $\sup$，$P_2$ で $\inf$ をとって $\underline\int f\le\overline\int f$．
 \item[(2),(3)] \chref{ch:01} 命題~\ref{prop:01-riemann-crit}，\ref{prop:01-integral-props} と同じ証明（小区間を小矩形に置き換える）．
-\item[(4)] $f$ は一様連続（命題~\ref{prop:03-compact-cont}）なので，$\varepsilon>0$ について $\mathrm{mesh}(P)<\delta$ ならば各 $Q$ で $M_Q-m_Q<\varepsilon$，$U-L<\varepsilon|R|$．
+\item[(4)] $f$ はコンパクト集合 $R$ 上で一様連続（命題~\ref{prop:03-compact-cont}）なので，任意の $\varepsilon>0$ に対し $\delta>0$ があって，$\norm{x-y}<\delta$ ならば $|f(x)-f(y)|<\frac{\varepsilon}{2|R|}$．$\mathrm{mesh}(P)<\delta$ となる分割 $P$ をとれば各 $Q\in\mathcal Q(P)$ で $M_Q-m_Q\le\frac{\varepsilon}{2|R|}$ となり，補題~\ref{lem:03-volume-additive} より $U(P,f)-L(P,f)\le\frac{\varepsilon}{2}<\varepsilon$．したがって (2) により $f$ は可積分である．
 \end{enumerate}
 \end{proof}
 
@@ -49,10 +50,28 @@ L(P,f)\defeq\sum_{Q\in\mathcal Q(P)}m_Q|Q|,\quad U(P,f)\defeq\sum_{Q\in\mathcal 
 $f$ が可積分ならば，任意の $\varepsilon>0$ について $\delta>0$ があり，$\mathrm{mesh}(P)<\delta$ と代表点 $\xi_Q\in Q$ の任意の選び方について $\bigl|\sum_Qf(\xi_Q)|Q|-\int_Rf\bigr|<\varepsilon$．
 \end{proposition}
 \begin{proof}
-$U(P_0,f)-L(P_0,f)<\varepsilon/2$ となる $P_0$ をとる．$P_0$ の各辺の分点 $c\in P_{0,j}$ を含む座標\textbf{超平面}\index{ちょうへいめん@超平面} $\{x\in\R^n\st x_j=c\}$（各 $j$ につき $|P_{0,j}|$ 個；一般に $a\in\R^n\setminus\{0\}$ と $c\in\R$ に対する $\{x\in\R^n\st a\cdot x=c\}$ をアフィン超平面という）を考える．$\mathrm{mesh}(P)<\delta$ の $P$ の小矩形のうち，$P_0$ の分点の超平面と内部で交わるものの体積の和は $\le C\delta$（$C$ は $P_0$ と $R$ のみによる）．それ以外の小矩形は $P_0$ のある小矩形に含まれる．$P$ と $P_0$ の共通細分を経由して比べると，$U(P,f)\le U(P_0,f)+2\sup|f|\,C\delta$，$L(P,f)\ge L(P_0,f)-2\sup|f|\,C\delta$ で，$\delta$ を小さくとれば $U(P,f)-L(P,f)<\varepsilon$．Riemann 和は $L(P,f)$ と $U(P,f)$ の間にあり，積分もそうである．
+$B\defeq\sup_R|f|$ とおく．$B=0$ ならば $f\equiv0$ で自明なので $B>0$ とする．$U(P_0,f)-L(P_0,f)<\varepsilon/2$ となる分割 $P_0$ をとる．$P_0$ の各辺の分点 $c\in P_{0,j}$ を含む座標\textbf{超平面}\index{ちょうへいめん@超平面} $\{x\in\R^n\st x_j=c\}$（各 $j$ につき $\#P_{0,j}$ 個；一般に $a\in\R^n\setminus\{0\}$ と $c\in\R$ に対する $\{x\in\R^n\st a\cdot x=c\}$ をアフィン超平面という）を考える．
+
+$\mathrm{mesh}(P)<\delta$ なる分割 $P$ の小矩形 $Q\in\mathcal Q(P)$ を，上記の超平面のいずれかと内部で交わるもの（$\mathcal Q_{\mathrm{bad}}$）と，そうでないもの（$\mathcal Q_{\mathrm{good}}$）に分ける．$\{x_j=c\}$ と内部で交わる $Q$ は直径が $<\delta$ ゆえ帯状領域 $\{x\in R\st c-\delta\le x_j\le c+\delta\}$（体積は高々 $2\delta\prod_{k\ne j}(b_k-a_k)$）に含まれる．互いに内部で交わらない小矩形の体積の和はこの体積を超えない（共通細分で比較する）ので，すべての $j$ と $c\in P_{0,j}$ について足し合わせると
+\[
+\sum_{Q\in\mathcal Q_{\mathrm{bad}}}|Q|\le C\delta\qquad\Bigl(C\defeq 2\sum_{j=1}^n\#P_{0,j}\prod_{k\ne j}(b_k-a_k)\Bigr).
+\]
+一方，各 $Q\in\mathcal Q_{\mathrm{good}}$ は $P_0$ のある一つの小矩形 $Q_0\in\mathcal Q(P_0)$ に含まれるため $M_Q\le M_{Q_0}$ である．$P$ と $P_0$ の共通細分 $P'$ の各 $Q'\in\mathcal Q(P')$ が含まれる $P_0$ の小矩形を $Q_0(Q')$ と書くと，$U(P_0,f)=\sum_{Q\in\mathcal Q(P)}\sum_{Q'\subset Q}M_{Q_0(Q')}|Q'|$ と書けるから，
+\begin{align*}
+U(P,f)-U(P_0,f)
+&\le\sum_{Q\in\mathcal Q_{\mathrm{bad}}}\sum_{Q'\subset Q}\bigl(M_Q-M_{Q_0(Q')}\bigr)|Q'|\\
+&\le 2B\sum_{Q\in\mathcal Q_{\mathrm{bad}}}|Q|\le 2BC\delta .
+\end{align*}
+同様に $L(P_0,f)-L(P,f)\le 2BC\delta$ である．したがって $\delta<\frac{\varepsilon}{8BC}$ と選べば
+\[
+U(P,f)-L(P,f)\le U(P_0,f)-L(P_0,f)+4BC\delta<\frac\varepsilon2+\frac\varepsilon2=\varepsilon .
+\]
+任意の代表点 $\xi_Q\in Q$ に対し $m_Q\le f(\xi_Q)\le M_Q$ より $L(P,f)\le\sum_Qf(\xi_Q)|Q|\le U(P,f)$ であり，また定義より $L(P,f)\le\int_Rf\le U(P,f)$ なので，$\bigl|\sum_Qf(\xi_Q)|Q|-\int_Rf\bigr|\le U(P,f)-L(P,f)<\varepsilon$ を得る．
 \end{proof}
 
 \subsection{測度零集合と Lebesgue の判定法}
+
+有界関数が矩形上で Riemann 可積分であるための必要十分条件は，不連続点の集合が「小さい」ことである．その精密な定式化として測度零集合を導入する．
 
 \begin{definition}[測度零]\label{def:03-null}
 \index{そくどぜろ@測度零}%
@@ -69,7 +88,7 @@ $S\subset\R^n$ が\textbf{測度零}であるとは
 
 \begin{proposition}[測度零集合の例]\label{prop:03-null-examples}
 \begin{enumerate}
-\item 測度零集合の部分集合と可算和は測度零．特に可算集合は測度零．
+\item 測度零集合の部分集合と可算和は測度零．とくに可算集合は測度零．
 \item $\R^n$ の超平面 $\{x_j=c\}$ の有界部分集合，矩形の境界は測度零．
 \item $K\subset\R^{n-1}$ がコンパクトで $\phi\colon K\to\R$ が連続ならば，グラフ $\{(x,\phi(x))\st x\in K\}\subset\R^n$ は測度零．
 \item 測度零のコンパクト集合は，有限個の開矩形で総体積を任意に小さく覆える．
@@ -78,11 +97,11 @@ $S\subset\R^n$ が\textbf{測度零}であるとは
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $S_k$ を総体積 $<\varepsilon2^{-k}$ の開矩形で覆う．
-\item 厚さ $\varepsilon$ の矩形で覆う．
-\item $K$ を含む矩形 $A$ をとり，$\phi$ の一様連続性から，$\mathrm{mesh}$ が十分小さい分割の各小矩形 $Q$ 上で $\phi$ の振れ幅が $<\varepsilon$．グラフは，$Q\cap K\ne\emptyset$ となる小矩形 $Q$ についての $Q\times[\min_{Q\cap K}\phi,\min_{Q\cap K}\phi+\varepsilon]$ の和に含まれ（$Q\cap K$ はコンパクトなので最小値が存在する），総体積 $\le|A|\varepsilon$．
-\item コンパクト性で有限部分被覆．
-\item 有限個の開矩形で閉矩形 $R$ を覆えば総体積 $\ge|R|$（分割の小矩形の体積の和で比べる）なので，(4) と合わせて矛盾．
+\item 測度零集合 $S$ を覆う開矩形の列は任意の部分集合 $T\subset S$ も覆うので $T$ も測度零．可算和 $S=\bigcup_{k=1}^\infty S_k$ については，任意の $\varepsilon>0$ に対し各 $S_k$ を総体積 $<\varepsilon2^{-k}$ の開矩形の列 $(R_{k,j})_{j\ge1}$ で覆えば，可算族 $\{R_{k,j}\}$ は $S$ を覆い $\sum_{k,j}|R_{k,j}|<\sum_{k=1}^\infty\varepsilon2^{-k}=\varepsilon$．とくに 1 点集合は任意に小さい開立方体で覆えるので，可算集合は測度零．
+\item 有界部分集合を含む $\{x\in\R^n\st x_j=c,\ |x_k|\le M\ (k\ne j)\}$ は，任意の $\eta>0$ に対し開矩形 $\{x\st |x_j-c|<\eta,\ |x_k|<M+1\ (k\ne j)\}$（体積 $2\eta(2M+2)^{n-1}$）で覆える．$\eta$ を小さくとれば体積を $\varepsilon$ 未満にできる．矩形の境界はこのような $2n$ 個の面の有限和なので (1) より測度零．
+\item $K$ を含む閉矩形 $A$ をとる．$\phi$ はコンパクト集合 $K$ 上で一様連続（命題~\ref{prop:03-compact-cont}）なので，任意の $\varepsilon>0$ に対し $\mathrm{mesh}(P)<\delta$ なる $A$ の分割 $P$ をとれば，$Q\cap K\ne\emptyset$ なる各小矩形 $Q\in\mathcal Q(P)$ について $Q\cap K$ 上での $\phi$ の振れ幅が $<\varepsilon$ となる．$Q\cap K$ はコンパクトゆえ最小値 $m_Q\defeq\min_{Q\cap K}\phi$ が存在し，グラフは有限個の閉矩形 $Q\times[m_Q,m_Q+\varepsilon]$（$Q\cap K\ne\emptyset$）の和に含まれる．その総体積は $\sum_{Q\cap K\ne\emptyset}|Q|\varepsilon\le|A|\varepsilon$（補題~\ref{lem:03-volume-additive}）であり，定義~\ref{def:03-null} の注意によりグラフは測度零である．
+\item 任意の $\varepsilon>0$ に対し $K$ を総体積 $<\varepsilon$ の開矩形の列で覆う．$K$ のコンパクト性から有限部分被覆がとれ，その総体積も $<\varepsilon$ である．
+\item 空でない開集合は体積正の閉矩形 $R$ を含む．$R$ が測度零と仮定すると (4) より総体積 $<|R|$ の有限個の開矩形 $R_1,\dots,R_N$ で覆える．各 $R_k$ を $\bar R_k\cap R$ で置き換え，それらの面の超平面の和で $R$ を分割すれば，各小矩形 $Q$ はいずれかの $\bar R_k$ に含まれるので $|R|=\sum_Q|Q|\le\sum_{k=1}^N|\bar R_k\cap R|\le\sum_{k=1}^N|R_k|<|R|$ となり矛盾する．
 \end{enumerate}
 \end{proof}
 
@@ -98,23 +117,27 @@ o(f,x)\defeq\lim_{\delta\to0}\Bigl(\sup_{B(x,\delta)\cap R}f-\inf_{B(x,\delta)\c
 たとえば $[-1,1]$ 上の階段関数 $\1_{[0,1]}$ は $x=0$ で $o(f,0)=1$，それ以外の点で $o(f,x)=0$ であり，Dirichlet 関数 $\1_{\Q\cap[0,1]}$ はすべての $x\in[0,1]$ で $o(f,x)=1$ となる．
 
 \begin{theorem}[Lebesgue の可積分判定]\label{thm:03-lebesgue-criterion}
+\index{Lebesgueのかせきぶんはんてい@Lebesgue の可積分判定}%
 閉矩形 $R$ 上の有界関数 $f$ について
 \[
 f\text{ が Riemann 可積分}\quad\Longleftrightarrow\quad D(f)\defeq\{x\in R\st f\text{ は }x\text{ で不連続}\}\text{ は測度零}.
 \]
 \end{theorem}
 \begin{proof}
-$|f|\le B$ とし，$D_k\defeq\{x\st o(f,x)\ge1/k\}$ とおくと $D(f)=\bigcup_kD_k$．$D_k$ は閉集合（$o(f,x)<1/k$ ならば，$\delta$ を十分小さくとって $B(x,\delta)$ 上の振れ幅が $<1/k$ で，$B(x,\delta)$ の各点 $y$ でも $o(f,y)<1/k$）なので，コンパクトである．
+$|f|\le B$ とし，$D_k\defeq\{x\in R\st o(f,x)\ge1/k\}$ とおくと，$o(f,x)>0\Leftrightarrow\exists k\ge1\ o(f,x)\ge1/k$ より $D(f)=\bigcup_{k=1}^\infty D_k$．各 $D_k$ は閉集合である：実際 $x\in R\setminus D_k$ ならば $o(f,x)<1/k$ ゆえ $\delta>0$ を十分小さくとれば $\sup_{B(x,\delta)\cap R}f-\inf_{B(x,\delta)\cap R}f<1/k$ であり，任意の $y\in B(x,\delta)\cap R$ に対し $B(y,\delta')\subset B(x,\delta)$ となる $\delta'>0$ をとれば $o(f,y)\le\sup_{B(x,\delta)\cap R}f-\inf_{B(x,\delta)\cap R}f<1/k$ すなわち $B(x,\delta)\cap R\subset R\setminus D_k$．よって $D_k$ はコンパクト集合 $R$ の閉部分集合としてコンパクトである．
 
-($\Leftarrow$) $\varepsilon>0$ とし，$1/k<\varepsilon$ となる $k$ をとる．$D_k$ は測度零のコンパクト集合なので，総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_N$ で覆える．$x\in R\setminus\bigcup R_i$ は $o(f,x)<1/k$ なので，開矩形 $S_x\ni x$ で $\sup_{S_x\cap R}f-\inf_{S_x\cap R}f<1/k$ となるものがある．$\{R_i\}\cup\{S_x\}$ はコンパクト集合 $R$ の開被覆なので，Lebesgue 数 $\delta$（補題~\ref{lem:03-lebesgue-number}）をとり，$\mathrm{mesh}(P)<\delta$ の分割をとる．各 $Q\in\mathcal Q(P)$ はある $R_i$ またはある $S_x$ に含まれる．前者の $Q$ の体積の和は，$Q$ たちが内部で交わらないので $\sum_i|R_i\cap R|$ 以下，すなわち $<\varepsilon$（体積の比較は共通細分で行う）．後者では $M_Q-m_Q<1/k$．よって
+($\Leftarrow$) 任意の $\varepsilon>0$ とし，$1/k<\varepsilon$ となる $k$ をとる．$D_k$ は測度零のコンパクト集合なので，命題~\ref{prop:03-null-examples}(4) より総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_N$ で覆える．各 $x\in R\setminus\bigcup_{i=1}^N R_i$ は $o(f,x)<1/k$ なので，開矩形 $S_x\ni x$ で $\sup_{S_x\cap R}f-\inf_{S_x\cap R}f<1/k$ となるものがとれる．$\{R_i\}\cup\{S_x\}$ はコンパクト集合 $R$ の開被覆なので，Lebesgue 数 $\delta>0$（補題~\ref{lem:03-lebesgue-number}）をとり，$\mathrm{mesh}(P)<\delta$ の分割 $P$ をとる．各 $Q\in\mathcal Q(P)$ は直径が $<\delta$ ゆえある $R_i$ またはある $S_x$ に含まれる．ある $R_i$ に含まれる $Q$ では $M_Q-m_Q\le2B$ であり，それらの体積の和は $Q$ たちが内部で交わらないので $\sum_i|R_i\cap R|\le\sum_i|R_i|<\varepsilon$（体積の比較は共通細分で行う）．残りの $Q$ はある $S_x$ に含まれるので $M_Q-m_Q<1/k$ であり，それらの体積の和は $\le|R|$．よって
 \[
 U(P,f)-L(P,f)\le2B\varepsilon+\tfrac1k|R|<(2B+|R|)\varepsilon .
 \]
+$\varepsilon>0$ は任意なので，命題~\ref{prop:03-riemann-basic}(2) より $f$ は可積分である．
 
-($\Rightarrow$) $D_k$ が測度零であることを示せば十分（可算和）．$\varepsilon>0$ をとり，$U(P,f)-L(P,f)<\varepsilon/k$ となる分割 $P$ をとる．$D_k$ の点のうち，ある $Q\in\mathcal Q(P)$ の内部にあるものについて，その $Q$ は $M_Q-m_Q\ge1/k$ を満たす．そのような $Q$ の体積の和を $s$ とすると $s/k\le U-L<\varepsilon/k$，すなわち $s<\varepsilon$．残りの $D_k$ の点は小矩形の境界（有限個の超平面の有界部分）に含まれ，測度零．よって $D_k$ は総体積 $<2\varepsilon$ の開矩形の可算族で覆える（内部の $Q$ たちを少し膨らませた開矩形と，境界の被覆）．
+($\Rightarrow$) 命題~\ref{prop:03-null-examples}(1) より各 $D_k$ が測度零であることを示せば十分．任意の $\varepsilon>0$ に対し，$U(P,f)-L(P,f)<\varepsilon/k$ となる分割 $P$ をとる．$D_k$ の点のうち，ある $Q\in\mathcal Q(P)$ の内部にあるものについて，その $Q$ は $x$ の十分小さい近傍を含むため $M_Q-m_Q\ge o(f,x)\ge1/k$ を満たす．そのような $Q$ の体積の和を $s$ とすると $s/k\le U(P,f)-L(P,f)<\varepsilon/k$，すなわち $s<\varepsilon$．残りの $D_k$ の点は小矩形の境界（有限個の超平面の有界部分）に含まれ，命題~\ref{prop:03-null-examples}(1)(2) より測度零である．よって $D_k$ は，内部の $Q$ たちをわずかに膨らませた開矩形（総体積 $<\varepsilon$）と境界の開矩形被覆（総体積 $<\varepsilon$）の可算和で覆え，その総体積は $<2\varepsilon$ である．
 \end{proof}
 
 \subsection{Jordan 可測集合上の積分}
+
+次に，Lebesgue の判定法（定理~\ref{thm:03-lebesgue-criterion}）を用いて，矩形上の積分をより一般の有界集合へと拡張する．
 
 \begin{definition}[Jordan 可測集合]\label{def:03-jordan}
 \index{Jordanかそく@Jordan 可測}\index{たいせき@体積}%
@@ -125,41 +148,28 @@ U(P,f)-L(P,f)\le2B\varepsilon+\tfrac1k|R|<(2B+|R|)\varepsilon .
 \begin{enumerate}
 \item Jordan 可測集合の有限和・共通部分・差は Jordan 可測．
 \item $E$ が Jordan 可測で $f\colon\bar E\to\R$ が有界かつ連続ならば $\int_Ef$ が存在する．
-\item Jordan 可測な $E$ について，$|E|=0$ $\Leftrightarrow$ $\bar E$ は測度零．$E_1,E_2$ が Jordan 可測で $|E_1\cap E_2|=0$ であり，$f$ が $E_1\cup E_2$ 上で積分可能ならば，$f$ は $E_1$, $E_2$ 上でも積分可能で $\int_{E_1\cup E_2}f=\int_{E_1}f+\int_{E_2}f$．
+\item Jordan 可測な $E$ について，$|E|=0$ $\Leftrightarrow$ $\bar E$ は測度零．$E_1,E_2$ が Jordan 可測で $|E_1\cap E_2|=0$ であり，$f$ が $E_1\cup E_2$ 上で可積分ならば，$f$ は $E_1$, $E_2$ 上でも可積分で $\int_{E_1\cup E_2}f=\int_{E_1}f+\int_{E_2}f$．
 \item $K\subset\R^{n-1}$ が Jordan 可測なコンパクト集合で，$\phi_1\le\phi_2$ が $K$ 上連続ならば，縦線集合 $\{(x,t)\st x\in K,\ \phi_1(x)\le t\le\phi_2(x)\}$ は Jordan 可測．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $\partial(E_1\cup E_2),\partial(E_1\cap E_2),\partial(E_1\setminus E_2)\subset\partial E_1\cup\partial E_2$．
-\item $f\1_E$ の不連続点は $\partial E$ に含まれる．
-\item \emph{前半．} $\int\1_E=0$ ならば任意の $\varepsilon$ について $U(P,\1_E)<\varepsilon$ となる $P$ があり，$\bar E$ は $E$ と交わる小矩形の和に含まれる．逆も同様．
+\item $\partial(E_1\cup E_2)\subset\partial E_1\cup\partial E_2$，$\partial(E_1\cap E_2)\subset\partial E_1\cup\partial E_2$，および $E_1\setminus E_2=E_1\cap E_2^c$ と $\partial(E_2^c)=\partial E_2$ から $\partial(E_1\setminus E_2)\subset\partial E_1\cup\partial E_2$ が成り立つ．右辺は測度零（命題~\ref{prop:03-null-examples}(1)）ゆえ左辺も測度零．
+\item $E$ を含む閉矩形 $R$ 上で，$f\1_E$ は開集合 $E^\circ$ 上では連続関数 $f$ に一致し，開集合 $\R^n\setminus\bar E$ 上では恒等的に $0$ である．したがって $f\1_E$ の不連続点は $R\setminus\bigl(E^\circ\cup(\R^n\setminus\bar E)\bigr)=\partial E$（測度零）に含まれるので，定理~\ref{thm:03-lebesgue-criterion} により可積分である．
+\item \emph{前半．} $E$ を含む閉矩形 $R$ を固定する．
 
-\emph{後半．} $f\1_{E_i}=(f\1_{E_1\cup E_2})\1_{E_i}$ の不連続点は $f\1_{E_1\cup E_2}$ の不連続点と $\partial E_i$ の和に含まれるので，$f$ は $E_i$ 上積分可能．$\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ と，体積 $0$ の集合上の有界関数の積分が $0$ であることから結論．
-\item 境界は二つのグラフ（命題~\ref{prop:03-null-examples}(3)）と $\partial K\times[\min\phi_1,\max\phi_2]$ に含まれ，後者も測度零（$\partial K$ を総体積 $<\varepsilon$ で覆い高さを掛ける）．
+($\Rightarrow$) $|E|=\int_R\1_E=0$ とする．任意の $\varepsilon>0$ に対し $U(P,\1_E)<\varepsilon$ となる分割 $P$ をとる．$\mathcal Q_1\defeq\{Q\in\mathcal Q(P)\st Q\cap E\ne\emptyset\}$ とおくと，各 $Q\in\mathcal Q_1$ で $\sup_Q\1_E=1$ ゆえ $\sum_{Q\in\mathcal Q_1}|Q|=U(P,\1_E)<\varepsilon$．$\mathcal Q_1$ は有限個の閉矩形の集まりなのでその和集合 $F\defeq\bigcup_{Q\in\mathcal Q_1}Q$ は閉集合であり，$E\subset R=\bigcup_{Q\in\mathcal Q(P)}Q$ より $E\subset F$，したがって $\bar E\subset F$ が成り立つ．各 $Q\in\mathcal Q_1$ を少し膨らませた開矩形で覆えば（定義~\ref{def:03-null} の注意），$\bar E$ は測度零である（$\mathcal Q_1=\emptyset$ のときは $E=\bar E=\emptyset$ で自明）．
+
+($\Leftarrow$) 逆に $\bar E$ が測度零とする．$E$ は有界ゆえ $\bar E$ はコンパクトな測度零集合である．任意の $\varepsilon>0$ に対し，命題~\ref{prop:03-null-examples}(4) より $\bar E$ を総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_N$ で覆える．各 $x\in R\setminus\bigcup_{i=1}^NR_i$ は $\bar E$ に属さないから，閉包 $\bar E$（ゆえに $E$）と交わらない開矩形 $S_x\ni x$ がとれる．$\{R_1,\dots,R_N\}\cup\{S_x\}$ はコンパクト集合 $R$ の開被覆なので，Lebesgue 数 $\delta>0$（補題~\ref{lem:03-lebesgue-number}）をとり，$\mathrm{mesh}(P)<\delta$ なる $R$ の分割 $P$ をとる．各 $Q\in\mathcal Q(P)$ はいずれかの $R_i$ または $S_x$ に含まれる．$S_x$ に含まれる $Q$ は $E$ と交わらず $\sup_Q\1_E=0$ であるから，$E$ と交わる $Q$ はすべていずれかの $R_i$ に含まれる．それらは内部で交わらないので体積の和は $\sum_{i=1}^N|R_i\cap R|\le\sum_{i=1}^N|R_i|<\varepsilon$．ゆえに $0\le|E|=\int_R\1_E\le U(P,\1_E)<\varepsilon$ であり，$\varepsilon>0$ は任意なので $|E|=0$．
+
+\emph{後半．} $f\1_{E_i}=(f\1_{E_1\cup E_2})\1_{E_i}$ の不連続点は $f\1_{E_1\cup E_2}$ の不連続点と $\partial E_i$ の和に含まれるので（命題~\ref{prop:03-null-examples}(1) と定理~\ref{thm:03-lebesgue-criterion}），$f$ は $E_i$ 上でも可積分である．また $E_1\cap E_2$ は Jordan 可測で $|E_1\cap E_2|=0$ であり，$|f|\le M$ とすれば $\bigl|\int_{E_1\cap E_2}f\bigr|\le M\int_R\1_{E_1\cap E_2}=M|E_1\cap E_2|=0$．よって $\1_{E_1\cup E_2}=\1_{E_1}+\1_{E_2}-\1_{E_1\cap E_2}$ の両辺に $f$ を掛けて積分すれば結論を得る．
+\item 縦線集合の境界は二つのグラフ $\{(x,\phi_1(x))\st x\in K\}$，$\{(x,\phi_2(x))\st x\in K\}$（命題~\ref{prop:03-null-examples}(3) より測度零）と $\partial K\times[\min_K\phi_1,\max_K\phi_2]$ の和に含まれる．後者も，任意の $\varepsilon>0$ に対し $\partial K$ を総体積 $<\varepsilon$ の開矩形で覆って高さ方向を $(\min_K\phi_1-\frac12,\max_K\phi_2+\frac12)$ ととれば総体積 $<\varepsilon(\max_K\phi_2-\min_K\phi_1+1)$ の開矩形で覆えるので測度零．よって命題~\ref{prop:03-null-examples}(1) より境界は測度零である．
 \end{enumerate}
 \end{proof}
 
 \begin{example}[Jordan 非可測集合の反例]\label{ex:03-non-jordan}
 $E\defeq[0,1]^n\cap\Q^n$ は可算集合であるから測度零である（命題~\ref{prop:03-null-examples}(1)）．しかし有理数の稠密性より $\bar E=[0,1]^n$ かつ $E^\circ=\emptyset$ であるため，境界 $\partial E=\bar E\setminus E^\circ=[0,1]^n$ は体積 $1$ の閉矩形であり測度零ではない（命題~\ref{prop:03-null-examples}(5)）．したがって $E$ は Jordan 可測ではない（「測度零」と「閉包が測度零」すなわち $|E|=0$ の違いに注意）．
 \end{example}
-
-\begin{proposition}[多変数の広義 Riemann 積分と増大列の独立性]\label{prop:03-improper-rn}
-\index{きんじぞうだいれつ@近似増大列}%
-開集合 $U\subset\R^n$ に対し，コンパクトな Jordan 可測集合の列 $K_1\subset K_2\subset\cdots\subset U$ であって「任意のコンパクト集合 $K\subset U$ に対しある $m\ge1$ で $K\subset K_m$」を満たすものを $U$ の\textbf{近似増大列}という（たとえば $U\cap[-m,m]^n$ の内側に含まれる一辺 $2^{-m}$ の格子閉立方体の和をとれば常に存在する）．
-\begin{enumerate}
-\item $U$ 上の非負連続関数 $f\ge0$ に対して，極限 $\int_U f\defeq\lim_{m\to\infty}\int_{K_m}f\in[0,\infty]$ は近似増大列 $(K_m)$ の選び方によらない．
-\item 一般の連続関数 $f\colon U\to\R$ について $f^\pm\defeq\max\{\pm f,0\}$ とおくとき，$\int_U|f|<\infty$ ならば $\int_U f\defeq\int_U f^+-\int_U f^-$ は任意の近似増大列に対して $\lim_{m\to\infty}\int_{K_m}f=\int_U f$ を満たし（\textbf{絶対可積分}），線形性と単調性をもつ．さらに \S\ref{sec:03-7} の $C^1$ 微分同相 $\Phi\colon U\to V$ の下で $\int_V f=\int_U(f\circ\Phi)|\det D\Phi|$ がそのまま成り立つ（$f\ge0$ または絶対可積分の場合）．
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-\begin{enumerate}
-\item $(K_m)$ と $(L_j)$ を $U$ の二つの近似増大列とする．$m$ を固定すると $K_m$ はコンパクトゆえある $j_0$ ですべての $j\ge j_0$ に対し $K_m\subset L_j$ となり，$f\ge0$ より $f\1_{K_m}\le f\1_{L_j}$ ゆえ $\int_{K_m}f\le\int_{L_j}f$．$j\to\infty$ 次いで $m\to\infty$ とすれば $\lim_m\int_{K_m}f\le\lim_j\int_{L_j}f$ であり，対称性から等号が成り立つ．
-\item $0\le f^\pm\le|f|$ より $\int_U|f|<\infty$ ならば $\int_U f^\pm<\infty$ であり，$\int_{K_m}f=\int_{K_m}f^+-\int_{K_m}f^-\to\int_U f^+-\int_U f^-$ は $(K_m)$ によらない．線形性・単調性は各 $K_m$ での性質から極限により従う．
-
-最後に $\Phi\colon U\to V$ が $C^1$ 微分同相ならば，定理~\ref{thm:03-cov-jordan} より $(\Phi(K_m))$ はコンパクト Jordan 可測集合からなる $V$ の近似増大列となり，極限をとって変数変換公式を得る．
-\end{enumerate}
-\end{proof}
 
 \begin{proposition}[多変数積分の平均値の定理]\label{prop:03-int-mvt-rn}
 $E\subset\R^n$ を空でない弧状連結なコンパクト Jordan 可測集合とし，$f\colon E\to\R$ を連続，$g\colon E\to\R$ を非負かつ Jordan 可積分とする．このときある点 $c\in E$ が存在して
@@ -169,14 +179,105 @@ $E\subset\R^n$ を空でない弧状連結なコンパクト Jordan 可測集合
 が成り立つ．
 \end{proposition}
 \begin{proof}
-$\int_E g=0$ ならば $\bigl|\int_E fg\bigr|\le\norm f_\infty\int_E g=0$ より任意の $c\in E$ で等式が成り立つ．$\int_E g>0$ のときは $m\defeq\min_E f$, $M\defeq\max_E f$（命題~\ref{prop:03-compact-cont}(1)）とおくと $m\int_E g\le\int_E fg\le M\int_E g$ ゆえ $\mu\defeq\int_E fg/\int_E g\in[m,M]$ であり，領域上の中間値の定理（命題~\ref{prop:03-connected}）により $f(c)=\mu$ となる $c\in E$ が存在する．
+$f\1_E$ は命題~\ref{prop:03-jordan}(2) より，$g\1_E$ は仮定より可積分であるから，$(fg)\1_E=(f\1_E)(g\1_E)$ も可積分である（命題~\ref{prop:03-riemann-basic}(3)）．$\int_E g=0$ ならば $\bigl|\int_E fg\bigr|\le\norm f_\infty\int_E g=0$ より任意の $c\in E$ で等式が成り立つ．$\int_E g>0$ のときは $m\defeq\min_E f$, $M\defeq\max_E f$（命題~\ref{prop:03-compact-cont}(1)）とおくと $m\int_E g\le\int_E fg\le M\int_E g$ ゆえ $\mu\defeq\int_E fg/\int_E g\in[m,M]$ であり，領域上の中間値の定理（命題~\ref{prop:03-connected}）により $f(c)=\mu$ となる $c\in E$ が存在する．
 \end{proof}
+
+\begin{proposition}[多変数の広義 Riemann 積分と増大列の独立性]\label{prop:03-improper-rn}
+\index{きんじぞうだいれつ@近似増大列}%
+開集合 $U\subset\R^n$ に対し，コンパクトな Jordan 可測集合の列 $K_1\subset K_2\subset\cdots\subset U$ であって「任意のコンパクト集合 $K\subset U$ に対しある $m\ge1$ で $K\subset K_m$」を満たすものを $U$ の\textbf{近似増大列}という（たとえば $U\cap[-m,m]^n$ の内側に含まれる一辺 $2^{-m}$ の格子閉立方体の和をとれば常に存在する）．
+\begin{enumerate}
+\item $U$ 上の非負連続関数 $f\ge0$ に対して，極限 $\int_U f\defeq\lim_{m\to\infty}\int_{K_m}f\in[0,\infty]$ は近似増大列 $(K_m)$ の選び方によらない．
+\item 一般の連続関数 $f\colon U\to\R$ について $f^\pm\defeq\max\{\pm f,0\}$ とおくとき，$\int_U|f|<\infty$ ならば $\int_U f\defeq\int_U f^+-\int_U f^-$ は任意の近似増大列に対して $\lim_{m\to\infty}\int_{K_m}f=\int_U f$ を満たし（\textbf{絶対可積分}），線形性と単調性をもつ．さらに \S\ref{sec:03-7} の $C^1$ 微分同相 $\Phi\colon U\to V$ の下で，連続関数 $f\colon V\to\R$ が $f\ge0$ のとき $\int_V f=\int_U(f\circ\Phi)|\det D\Phi|\in[0,\infty]$ が成り立ち，したがって $f$ が $V$ 上絶対可積分であることと $(f\circ\Phi)|\det D\Phi|$ が $U$ 上絶対可積分であることは同値で，そのとき同じ等式が成り立つ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item $(K_m)$ と $(L_j)$ を $U$ の二つの近似増大列とする．$m$ を固定すると $K_m$ はコンパクトゆえある $j_0$ ですべての $j\ge j_0$ に対し $K_m\subset L_j$ となり，$f\ge0$ より $f\1_{K_m}\le f\1_{L_j}$ ゆえ $\int_{K_m}f\le\int_{L_j}f$．$j\to\infty$ 次いで $m\to\infty$ とすれば $\lim_m\int_{K_m}f\le\lim_j\int_{L_j}f$ であり，対称性から等号が成り立つ．
+\item $0\le f^\pm\le|f|$ より $\int_U|f|<\infty$ ならば $\int_U f^\pm<\infty$ であり，$\int_{K_m}f=\int_{K_m}f^+-\int_{K_m}f^-\to\int_U f^+-\int_U f^-$ は $(K_m)$ によらない．線形性・単調性は各 $K_m$ での性質から極限により従う．
+
+最後に $\Phi\colon U\to V$ が $C^1$ 微分同相ならば，後の定理~\ref{thm:03-cov-jordan}（本命題に依存しない）および $\Phi$ が同相写像であることから，$(\Phi(K_m))$ はコンパクト Jordan 可測集合からなる $V$ の近似増大列となり，各 $m$ で $\int_{\Phi(K_m)}f=\int_{K_m}(f\circ\Phi)|\det D\Phi|$ が成り立つ．$f\ge0$ ならば $m\to\infty$ で $\int_V f=\int_U(f\circ\Phi)|\det D\Phi|\in[0,\infty]$ を得る．一般の連続 $f$ ではこれを $|f|\ge0$ に適用して絶対可積分性の同値性が従い，さらに $f^\pm\ge0$ に適用して差をとれば等式を得る．
+\end{enumerate}
+\end{proof}
+
+\begin{counterexample}[絶対可積分性を欠く広義積分と累次積分の順序交換]\label{cex:03-improper-fubini-fail}
+開集合 $U\defeq(0,1)^2$ 上の連続関数
+\[
+f(x,y)\defeq\frac{x^2-y^2}{(x^2+y^2)^2}
+\]
+を考える．直接微分すると
+\[
+\frac{\partial}{\partial y}\Bigl(\frac{y}{x^2+y^2}\Bigr)=f(x,y),\qquad
+\frac{\partial}{\partial x}\Bigl(\frac{-x}{x^2+y^2}\Bigr)=f(x,y)
+\]
+であるから，任意の $x\in(0,1]$ と $y\in(0,1]$ について $1$ 変数の Riemann 積分が計算でき，二つの累次積分はともに有限値に収束するが一致しない：
+\begin{align*}
+\int_0^1\Bigl(\int_0^1 f(x,y)\,\dd y\Bigr)\dd x
+&=\int_0^1\Bigl[\frac{y}{x^2+y^2}\Bigr]_{y=0}^{y=1}\dd x
+=\int_0^1\frac{\dd x}{1+x^2}=\bigl[\arctan x\bigr]_0^1=\frac\pi4,\\
+\int_0^1\Bigl(\int_0^1 f(x,y)\,\dd x\Bigr)\dd y
+&=\int_0^1\Bigl[\frac{-x}{x^2+y^2}\Bigr]_{x=0}^{x=1}\dd y
+=\int_0^1\frac{-\dd y}{1+y^2}=-\frac\pi4.
+\end{align*}
+同様に，矩形 $R_{a,b}\defeq[a,1]\times[b,1]\subset(0,1]^2$（$a,b\in(0,1)$）上では
+\begin{align*}
+\int_{R_{a,b}}f
+&=\int_a^1\Bigl(\frac1{1+x^2}-\frac{b}{x^2+b^2}\Bigr)\dd x\\
+&=\frac\pi4-\arctan a-\arctan\frac1b+\arctan\frac ab
+\end{align*}
+となるから，極限のとり方によって $\frac\pi4$（$b\to+0$ の後 $a\to+0$），$-\frac\pi4$（$a\to+0$ の後 $b\to+0$），$0$（$a=b\to+0$）と異なる値が得られる．
+
+これが命題~\ref{prop:03-improper-rn}(2) と矛盾しないのは，$f$ が $U$ 上で絶対可積分でない（$\int_U|f|=\infty$）からである．実際，各 $k\ge1$ について互いに素なコンパクト閉矩形 $Q_k\defeq\bigl[2^{-k},\tfrac32\cdot2^{-k}\bigr]\times\bigl[2^{-k-2},2^{-k-1}\bigr]\subset U$（図~\ref{fig:03-improper-fubini-fail}）上では $x^2-y^2\ge\tfrac34\cdot2^{-2k}>0$ かつ $x^2+y^2\le\bigl(\tfrac94+\tfrac14\bigr)2^{-2k}=\tfrac52\cdot2^{-2k}$ ゆえ
+\[
+|f(x,y)|\ge\frac{\frac34\cdot2^{-2k}}{\bigl(\frac52\cdot2^{-2k}\bigr)^2}=\frac3{25}\cdot2^{2k}.
+\]
+面積 $|Q_k|=2^{-k-1}\cdot2^{-k-2}=\tfrac18\cdot2^{-2k}$ より $\int_{Q_k}|f|\ge\tfrac3{200}$ であるから，$K_m\defeq\bigcup_{k=1}^m Q_k$（コンパクトな Jordan 可測集合）に対し $\int_U|f|\ge\int_{K_m}|f|\ge\tfrac3{200}m\xrightarrow{m\to\infty}\infty$ となる．
+\end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=5.2]
+  \fill[blue!10] (0,0) -- (1,0) -- (1,1) -- cycle;
+  \fill[red!10]  (0,0) -- (0,1) -- (1,1) -- cycle;
+
+  \foreach \k in {1,2,3,4,5} {
+    \pgfmathsetmacro{\xmin}{2^(-\k)}
+    \pgfmathsetmacro{\xmax}{1.5*2^(-\k)}
+    \pgfmathsetmacro{\ymin}{2^(-\k-2)}
+    \pgfmathsetmacro{\ymax}{2^(-\k-1)}
+    \fill[blue!45] (\xmin,\ymin) rectangle (\xmax,\ymax);
+    \draw[blue!80!black,thin] (\xmin,\ymin) rectangle (\xmax,\ymax);
+  }
+
+  \draw[dashed,black!65,thick] (0,0) rectangle (1,1);
+  \draw[dashed,black!70,thick] (0,0) -- (1,1);
+  \node[font=\scriptsize,black!75,rotate=45,above] at (0.61,0.61) {$x=y\ (f=0)$};
+
+  \draw[->,black!75] (-0.06,0) -- (1.13,0) node[right,font=\footnotesize] {$x$};
+  \draw[->,black!75] (0,-0.06) -- (0,1.13) node[above,font=\footnotesize] {$y$};
+
+  \node[font=\scriptsize,below left] at (0,0) {$0$};
+  \draw[black!70] (0.5,0) -- (0.5,-0.022) node[below,font=\scriptsize] {$\frac{1}{2}$};
+  \draw[black!70] (1.0,0) -- (1.0,-0.022) node[below,font=\scriptsize] {$1$};
+  \draw[black!70] (0,0.5) -- (-0.022,0.5) node[left,font=\scriptsize] {$\frac{1}{2}$};
+  \draw[black!70] (0,1.0) -- (-0.022,1.0) node[left,font=\scriptsize] {$1$};
+
+  \node[font=\footnotesize,blue!75!black] at (0.80,0.48) {$f>0$};
+  \node[font=\footnotesize,red!75!black] at (0.28,0.72) {$f<0$};
+  \node[font=\footnotesize,black!75] at (0.89,0.92) {$U$};
+
+  \draw[thin,blue!80!black] (0.625,0.25) -- (0.68,0.33) node[above,font=\scriptsize,inner sep=1pt] {$Q_1$};
+  \draw[thin,blue!80!black] (0.3125,0.125) -- (0.355,0.20) node[above,font=\scriptsize,inner sep=1pt] {$Q_2$};
+  \draw[thin,blue!80!black] (0.15625,0.0625) -- (0.195,0.132) node[above,font=\scriptsize,inner sep=0.8pt] {$Q_3$};
+\end{tikzpicture}
+\caption{反例~\ref{cex:03-improper-fubini-fail} の関数 $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ の $U=(0,1)^2$ 上での符号分布（$x>y$ で $f>0$，$x<y$ で $f<0$，対角線 $x=y$ 上で $f=0$）と，互いに素なコンパクト閉矩形列 $Q_k=\bigl[2^{-k},\tfrac32\cdot2^{-k}\bigr]\times\bigl[2^{-k-2},2^{-k-1}\bigr]$（図は $k=1,\dots,5$）．各 $Q_k$ 上で $\int_{Q_k}|f|\ge\tfrac3{200}$ となるため，原点付近に無限個集積する矩形列により $\int_U|f|=\infty$ が従う．}\label{fig:03-improper-fubini-fail}
+\end{figure}
 
 \subsection{Fubini の定理}
 
 $A\times B$ 上で $f$ が Riemann 可積分であっても，特定の $x\in A$ に対する切り口 $y\mapsto f(x,y)$ が $B$ 上で可積分になるとは限らない．そのため一般の Riemann 可積分関数については，内側の積分として下積分 $g(x)$ と上積分 $h(x)$ を用いて定式化する．
 
 \begin{theorem}[Fubini（Riemann 積分版）]\label{thm:03-fubini}
+\index{Fubiniのていり@Fubini の定理}%
 $A\subset\R^n$, $B\subset\R^m$ を閉矩形，$f$ を $A\times B$ 上 Riemann 可積分とする．
 \[
 g(x)\defeq\underline{\int_B}f(x,y)\,\dd y,\qquad h(x)\defeq\overline{\int_B}f(x,y)\,\dd y
@@ -185,22 +286,25 @@ g(x)\defeq\underline{\int_B}f(x,y)\,\dd y,\qquad h(x)\defeq\overline{\int_B}f(x,
 \[
 \int_{A\times B}f=\int_Ag=\int_Ah.
 \]
-特に $f$ が連続ならば
+とくに $f$ が連続ならば
 \[
 \int_{A\times B}f=\int_A\Bigl(\int_Bf(x,y)\,\dd y\Bigr)\dd x=\int_B\Bigl(\int_Af(x,y)\,\dd x\Bigr)\dd y.
 \]
 \end{theorem}
 \begin{proof}
-直積分割 $P=P_A\times P_B$ の小矩形 $Q_A\times Q_B$ について，$x\in Q_A$ ならば
-\[
-L(P_B,f(x,\cdot))=\sum_{Q_B}\inf_{Q_B}f(x,\cdot)\,|Q_B|\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|,
-\]
-よって $\inf_{Q_A}g\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|$．$|Q_A|$ を掛けて和をとると $L(P_A,g)\ge L(P,f)$．同様に $U(P_A,h)\le U(P,f)$．$g\le h$ だから
+直積分割 $P=P_A\times P_B$ の小矩形 $Q_A\times Q_B$ について，任意の $x\in Q_A$ と $y\in Q_B$ で $m_{Q_A\times Q_B}(f)\le f(x,y)$ だから，$m_{Q_A\times Q_B}(f)\le\inf_{y\in Q_B}f(x,y)$ であり，
+\begin{align*}
+g(x)=\underline{\int_B}f(x,y)\,\dd y
+&\ge L(P_B,f(x,\cdot))
+ =\sum_{Q_B}\inf_{Q_B}f(x,\cdot)\,|Q_B|\\
+&\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|.
+\end{align*}
+$x\in Q_A$ は任意ゆえ $\inf_{Q_A}g\ge\sum_{Q_B}m_{Q_A\times Q_B}(f)|Q_B|$．$|Q_A|$ を掛けて $Q_A\in\mathcal Q(P_A)$ で和をとると $L(P_A,g)\ge L(P,f)$．同様に $U(P_A,h)\le U(P,f)$．$g\le h$ だから
 \begin{gather*}
 L(P,f)\le L(P_A,g)\le U(P_A,g)\le U(P_A,h)\le U(P,f),\\
 L(P,f)\le L(P_A,g)\le L(P_A,h)\le U(P_A,h)\le U(P,f).
 \end{gather*}
-$A\times B$ の分割は直積分割の形であり，$U(P,f)-L(P,f)\to0$ となる分割の列をとれば $g,h$ の可積分性と等式が従う．$f$ が連続ならば $f(x,\cdot)$ は可積分で $g=h$．順序の交換は $A,B$ の役割を入れ替える．
+$A\times B$ の分割はすべて直積分割の形であり，$U(P_k,f)-L(P_k,f)\to0$ となる分割の列 $P_k=P_{A,k}\times P_{B,k}$ をとれば $L(P_k,f)\to\int_{A\times B}f$，$U(P_k,f)\to\int_{A\times B}f$．上のはさみうちから $U(P_{A,k},g)-L(P_{A,k},g)\le U(P_k,f)-L(P_k,f)\to0$ かつ $L(P_{A,k},g),U(P_{A,k},g)\to\int_{A\times B}f$ なので，$g$ は $A$ 上可積分で $\int_Ag=\int_{A\times B}f$．$h$ についても同様である．$f$ が連続ならば各 $x\in A$ で $f(x,\cdot)$ は $B$ 上可積分（命題~\ref{prop:03-riemann-basic}(4)）で $g(x)=h(x)=\int_Bf(x,y)\,\dd y$．積分順序の交換は $A,B$ の役割を入れ替えて得る．
 \end{proof}
 
 \begin{corollary}[縦線集合上の累次積分]\label{cor:03-iterated}
@@ -208,15 +312,17 @@ $K\subset\R^{n-1}$ を Jordan 可測なコンパクト集合，$\phi_1\le\phi_2$
 \[
 \int_Ef=\int_K\Bigl(\int_{\phi_1(x)}^{\phi_2(x)}f(x,t)\,\dd t\Bigr)\dd x .
 \]
-特に $|E|=\int_K(\phi_2-\phi_1)$．
+とくに $|E|=\int_K(\phi_2-\phi_1)$．
 \end{corollary}
 \begin{proof}
-$E$ を含む矩形 $A\times[c,d]$ 上で $f\1_E$ に Fubini の定理を適用する．$f\1_E$ は可積分（命題~\ref{prop:03-jordan}(2)(4)）．$x\in K$ について $t\mapsto f(x,t)\1_E(x,t)$ は $[\phi_1(x),\phi_2(x)]$ 上で連続，外で $0$ なので可積分で積分は内側の積分．$x\notin K$ では $0$．
+$E$ を含む閉矩形 $A\times[c,d]$ 上で $f\1_E$ に Fubini の定理（定理~\ref{thm:03-fubini}）を適用する．$f\1_E$ は可積分である（命題~\ref{prop:03-jordan}(2)(4)）．各 $x\in K$ について $t\mapsto f(x,t)\1_E(x,t)$ は $[\phi_1(x),\phi_2(x)]$ 上で連続，外で $0$（不連続点は高々 $t=\phi_1(x),\phi_2(x)$ の 2 点）なので $[c,d]$ 上可積分で，その積分は $\int_{\phi_1(x)}^{\phi_2(x)}f(x,t)\,\dd t$ である．$x\notin K$ では $0$ となるから，定理~\ref{thm:03-fubini} より $\int_Ef=\int_A g=\int_K\bigl(\int_{\phi_1(x)}^{\phi_2(x)}f(x,t)\,\dd t\bigr)\dd x$．
 \end{proof}
 
 \begin{example}
-(1) 単位円板 $D=\{x^2+y^2\le1\}$ の面積は $\int_{-1}^12\sqrt{1-x^2}\,\dd x=\pi$．
-(2) 単位球 $B^3$ の体積は $\int_D2\sqrt{1-x^2-y^2}\,\dd x\,\dd y=\int_{-1}^1\pi(1-z^2)\,\dd z=\frac43\pi$（$z$ 断面の円板の面積を積分）．
+\begin{enumerate}
+\item 単位円板 $D=\{x^2+y^2\le1\}$ の面積は $\int_{-1}^12\sqrt{1-x^2}\,\dd x=\pi$．
+\item 単位球 $B^3$ の体積は $\int_D2\sqrt{1-x^2-y^2}\,\dd x\,\dd y=\int_{-1}^1\pi(1-z^2)\,\dd z=\frac43\pi$（$z$ 断面の円板の面積を積分）．
+\end{enumerate}
 \end{example}
 
 \begin{remark}
@@ -225,23 +331,47 @@ Riemann 積分の範囲では，$f$ が $A\times B$ 上可積分でも $f(x,\cdo
 
 \subsection*{\S\ref{sec:03-6} の演習}
 
-\begin{exercise}\label{ex:03-s6-order}
-$\int_0^1\int_y^1e^{-x^2}\,\dd x\,\dd y$ を積分の順序を交換して計算せよ．
-\end{exercise}
-\begin{solution}
-領域 $\{0\le y\le x\le1\}$ で，$\int_0^1xe^{-x^2}\,\dd x=\frac12(1-e^{-1})$．
-\end{solution}
-
 \begin{exercise}\label{ex:03-s6-cantor}
 $C_0=[0,1]$，$C_{k+1}=\frac13C_k\cup\bigl(\frac23+\frac13C_k\bigr)$（ここで $a+rE\defeq\{a+rx\st x\in E\}$）とおき，$C=\bigcap_kC_k$ を \textbf{Cantor 集合}\index{Cantorしゅうごう@Cantor 集合}という．$C$ は非可算だが測度零であることを示せ．
 \end{exercise}
 \begin{solution}
-$C_k$ は長さ $3^{-k}$ の $2^k$ 個の閉区間の和で，総長は $(2/3)^k\to0$．よって測度零．非可算性：$d=(d_k)_{k\ge1}\in\{0,2\}^{\N_{\ge1}}$ に $\phi(d)=\sup_n\sum_{k=1}^nd_k3^{-k}$ を対応させる．$s_n=\sum_{k\le n}d_k3^{-k}$ について $[s_n,s_n+3^{-n}]$ は $C_n$ を構成する区間の一つで，$s_n\le\phi(d)\le s_n+3^{-n}$ なので $\phi(d)\in C$．最初に異なる添字 $n$ で $d_n=0$, $d'_n=2$ ならば $\phi(d')-\phi(d)\ge2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$ なので $\phi$ は単射（\chref{ch:00} 定理~\ref{thm:00-cardinality-R} の証明と同じ）．$|\{0,2\}^{\N_{\ge1}}|=2^{\aleph_0}$ なので $C$ は非可算．
+$C_k$ は長さ $3^{-k}$ の $2^k$ 個の閉区間の和で，総長は $(2/3)^k\to0$．任意の $\varepsilon>0$ に対し $(2/3)^k<\varepsilon$ なる $k$ をとれば $C\subset C_k$ より（定義~\ref{def:03-null} の注意から）$C$ は測度零．
+
+非可算性：$d=(d_k)_{k\ge1}\in\{0,2\}^{\N_{\ge1}}$ に $\phi(d)=\sup_n\sum_{k=1}^nd_k3^{-k}$ を対応させる．$s_n=\sum_{k\le n}d_k3^{-k}$ について $[s_n,s_n+3^{-n}]$ は $C_n$ を構成する区間の一つであり，$s_n\le\phi(d)\le s_n+\sum_{k=n+1}^\infty2\cdot3^{-k}=s_n+3^{-n}$ なので $\phi(d)\in C_n$（すべての $n$ で），ゆえに $\phi(d)\in C$．異なる $d,d'$ で最初に異なる添字を $n$ とし $d_n=0$, $d'_n=2$ とすれば，等比級数 $\sum_{k=n+1}^\infty2\cdot3^{-k}=\frac{2\cdot3^{-(n+1)}}{1-1/3}=3^{-n}$ より $\phi(d')-\phi(d)\ge2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}=3^{-n}>0$ なので $\phi$ は単射（\chref{ch:00} 定理~\ref{thm:00-cardinality-R} の証明と同じ）．$|\{0,2\}^{\N_{\ge1}}|=2^{\aleph_0}$ なので $C$ は非可算．
+\end{solution}
+
+\begin{exercise}\label{ex:03-s6-order}
+$\int_0^1\int_y^1e^{-x^2}\,\dd x\,\dd y$ を積分の順序を交換して計算せよ．
+\end{exercise}
+\begin{solution}
+積分領域は $\{(x,y)\st 0\le y\le x\le1\}$ であり，被積分関数 $(x,y)\mapsto e^{-x^2}$ は連続であるから，系~\ref{cor:03-iterated} により順序を交換すると
+\begin{align*}
+\int_0^1\Bigl(\int_y^1e^{-x^2}\,\dd x\Bigr)\dd y
+&=\int_0^1\Bigl(\int_0^xe^{-x^2}\,\dd y\Bigr)\dd x
+ =\int_0^1xe^{-x^2}\,\dd x\\
+&=\Bigl[-\tfrac12e^{-x^2}\Bigr]_0^1=\tfrac12(1-e^{-1}).
+\end{align*}
 \end{solution}
 
 \begin{exercise}\label{ex:03-s6-ball-volume}
 $n\ge2$ とし，$\R^n$ の\textbf{単位球}\index{たんいきゅう@単位球} $\bar B^n\defeq\bar B(0,1)=\{x\in\R^n\st\norm x\le1\}$ の体積 $\omega_n$ について（$\omega_1=2$），Fubini の定理から $\omega_n=\omega_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}\dd t$ を導き，$\omega_n=\dfrac{\pi^{n/2}}{\Gamma(n/2+1)}$ を示せ．
 \end{exercise}
 \begin{solution}
-$\bar B^n$ が Jordan 可測であることは帰納法と命題~\ref{prop:03-jordan}(4)（または境界が二つの連続関数のグラフの和で測度零であること）から従う．断面 $\{x_n=t\}$ は半径 $\sqrt{1-t^2}$ の $(n-1)$ 次元球である．一般に $r>0$ と Jordan 可測な $E\subset\R^m$ について相似変換 $rE$ は $|rE|=r^m|E|$ を満たす（後の系~\ref{cor:03-linear-jordan} の特別な場合であるが，直接次のように示せる）：矩形 $A\supset E$ の分割 $P$ を $r$ 倍した分割 $rP$ について，小矩形の体積はすべて $r^m$ 倍になるので $U(rP,\1_{rE})=r^mU(P,\1_E)$, $L(rP,\1_{rE})=r^mL(P,\1_E)$．よって断面の体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$．$\int_{-1}^1(1-t^2)^{(n-1)/2}\dd t=B(\frac12,\frac{n+1}2)=\frac{\Gamma(1/2)\Gamma((n+1)/2)}{\Gamma(n/2+1)}$（\chref{ch:01} 命題~\ref{prop:01-beta}）と $\Gamma(1/2)=\sqrt\pi$ から帰納法．
+$\bar B^n=\{(x',t)\in\bar B^{n-1}\times\R\st -\sqrt{1-\norm{x'}^2}\le t\le\sqrt{1-\norm{x'}^2}\}$ が Jordan 可測であることは，$n=1$（$\bar B^1=[-1,1]$，$\omega_1=2$）を基底とする帰納法と命題~\ref{prop:03-jordan}(4) から従う．$t\in(-1,1)$ における断面 $\{x'\in\R^{n-1}\st (x',t)\in\bar B^n\}$ は半径 $r=\sqrt{1-t^2}>0$ の $(n-1)$ 次元閉球 $r\bar B^{n-1}$ である．一般に $r>0$ と Jordan 可測な $E\subset\R^m$ について相似変換 $rE$ は $|rE|=r^m|E|$ を満たす（後の系~\ref{cor:03-linear-jordan} の特別な場合であるが，直接次のように示せる）：矩形 $A\supset E$ の分割 $P$ を $r$ 倍した分割 $rP$ について，小矩形の体積はすべて $r^m$ 倍になるので $U(rP,\1_{rE})=r^mU(P,\1_E)$，$L(rP,\1_{rE})=r^mL(P,\1_E)$．よって $t\in(-1,1)$ の断面の $(n-1)$ 次元体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ である．また端点 $t=\pm1$（$r=0$）における断面は 1 点 $\{0\}\subset\R^{n-1}$ であり，その $(n-1)$ 次元体積は $0=\omega_{n-1}(1-(\pm1)^2)^{(n-1)/2}$ となる．
+
+したがってすべての $t\in[-1,1]$ で断面は Jordan 可測で体積は $\omega_{n-1}(1-t^2)^{(n-1)/2}$ である．$[-1,1]^{n-1}\times[-1,1]$ 上で $\1_{\bar B^n}$ に Fubini の定理（定理~\ref{thm:03-fubini}）を適用すれば（各 $t$ で切り口が可積分ゆえ $g(t)=h(t)=\omega_{n-1}(1-t^2)^{(n-1)/2}$），
+\[
+\omega_n=\omega_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}\,\dd t
+\]
+を得る．
+
+被積分関数は偶関数ゆえ $s=t^2$（$\dd t=\frac12s^{-1/2}\dd s$）と置換すれば，\chref{ch:01} 命題~\ref{prop:01-beta} と $\Gamma(1/2)=\sqrt\pi$ より
+\begin{align*}
+\int_{-1}^1(1-t^2)^{(n-1)/2}\,\dd t
+&=2\int_0^1(1-t^2)^{(n-1)/2}\,\dd t
+ =\int_0^1s^{-1/2}(1-s)^{(n-1)/2}\,\dd s\\
+&=B\Bigl(\frac12,\frac{n+1}2\Bigr)
+ =\frac{\sqrt\pi\,\Gamma((n+1)/2)}{\Gamma(n/2+1)}.
+\end{align*}
+$n=1$ のときは $\frac{\pi^{1/2}}{\Gamma(3/2)}=\frac{\sqrt\pi}{\frac12\sqrt\pi}=2=\omega_1$．$n\ge2$ で $\omega_{n-1}=\frac{\pi^{(n-1)/2}}{\Gamma((n+1)/2)}$ を仮定すれば，$\omega_n=\frac{\pi^{(n-1)/2}}{\Gamma((n+1)/2)}\cdot\frac{\sqrt\pi\,\Gamma((n+1)/2)}{\Gamma(n/2+1)}=\frac{\pi^{n/2}}{\Gamma(n/2+1)}$ となり，帰納法で示された．
 \end{solution}

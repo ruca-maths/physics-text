@@ -116,3 +116,740 @@
 ## Next Action（最終ビルド検証・Issue `#1933` クローズ・PR 作成）
 1. **ローカル端末で `git push` & `latexmk -lualatex main.tex` 最終ビルド**：目次・表・本文の文字重なり解消とログ指標（`Errors=0, UndefRef=0, UndefCite=0, MissingChar=0, Overfull>=40pt`）を確認する。
 2. **Issue `#1933` クローズ & 最終 PR 作成**：ビルド確認後、残存 Issue `#1933` をクローズし、`review/autonomous-proofread-20261222 -> ruca-logic` の最終 PR を作成する。
+
+## Auto-Review Pipeline（`.gemini/agents/orchestrator.md` 試験実行）
+- **Working Branch**: `auto-review/pipeline` (Base: `ruca-logic`)
+- **Target Batch**: `ch01/s01.tex`（\S 1.1 実数の基本的性質）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build Verification (`lualatex` on `ch01_calculus_one_variable.tex`)**: `exit 0`（エラー 0 件，新設図 `fig:01-sup-eps` を含め `Overfull \hbox >= 40pt` 0 件，静的構文検査 `STATIC_CHECK_OK`）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s02.tex`（\S 1.2 数列の極限）の Agent 2 から開始
+
+### Batch 2: `ch01/s02.tex`–`ch01/s03.tex`（\S 1.2 数列の極限・\S 1.3 級数）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s02.tex`, `ch01/s03.tex`)**: `STATIC_CHECK_OK`（`s02.tex`: `begin/end=79/79, brace_diff=0, $=1210`；`s03.tex`: `begin/end=51/51, brace_diff=0, $=722`；全 5,257 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:01-leibniz` 構文確認済み；※本環境では `lualatex` 実行がツール制約でスキップされたため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s04.tex`（\S 1.4 関数の極限と連続性）の Agent 2 から開始
+
+### Batch 3: `ch01/s04.tex`–`ch01/s05.tex`（\S 1.4 関数の極限と連続性・\S 1.5 微分）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s04.tex`, `ch01/s05.tex`)**: `STATIC_CHECK_OK`（`s04.tex`: `begin/end=72/72, brace_diff=0, $=1292`；`s05.tex`: `begin/end=68/68, brace_diff=0, $=1270`；全 5,261 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:01-mvt` 構文確認済み；※本環境では `lualatex` 実行がツール制約でスキップされたため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s06.tex`（\S 1.6 積分）の Agent 2 から開始
+
+### Batch 4: `ch01/s06.tex`–`ch01/s07.tex`（\S 1.6 Riemann 積分・\S 1.7 関数列と関数項級数）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s06.tex`, `ch01/s07.tex`)**: `STATIC_CHECK_OK`（`s06.tex`: `begin/end=60/60, brace_diff=0, $=842 (even), labels=24, refs=24`；`s07.tex`: `begin/end=69/69, brace_diff=0, $=1092 (even), labels=26, refs=39`；新設図 `fig:01-integral-test`・新設反例 `cex:01-ftc-continuity`・新設例 `ex:01-bernstein-x2` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch01/s08.tex`（\S 1.8 初等関数）の Agent 2 から開始
+
+### Batch 5: `ch01/s08.tex`–`ch01/s09.tex`（\S 1.8 初等関数の厳密な定義・\S 1.9 Gamma 関数と Stirling の公式）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s08.tex`, `ch01/s09.tex`)**: `STATIC_CHECK_OK`（`s08.tex`: `begin/end=60/60, env_errors=[], brace_diff=0, $=1118 (even), labels=24, refs=55`；`s09.tex`: `begin/end=49/49, env_errors=[], brace_diff=0, $=796 (even), labels=21, refs=43`；全 5,270 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:01-euler-polar`・新設例 `ex:01-binomial-sqrt`, `ex:01-euler-polar`, `ex:01-beta-trig`・新設反例 `cex:01-laplace-degenerate` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（参考：`ch01/s10.tex` は `ch01_calculus_one_variable.tex` から `\input` されていない）
+- **次セッション開始地点**: `ch01/s99.tex`（第 1 章 章末演習・文献・自己点検）の Agent 2 から開始（第 1 章完結後、`ch02` へ移行）
+
+### Batch 6: `ch01/s99.tex`（第 1 章 物理的解釈・反例のまとめ・章末演習・文献 — 第 1 章完結）
+- **Open Issues (ch01)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch01/s99.tex`)**: `STATIC_CHECK_OK`（`begin/end=23/23, env_errors=[], brace_diff=0, $=494 (even), local_labels=8, refs=34`；全 5,270 ラベルに対する未定義 `\ref` 0 件；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（第 1 章 `ch01/s00.tex`〜`s09.tex`, `s99.tex` の全公開節が完了）
+- **次セッション開始地点**: `ch02/s00.tex`〜`ch02/s02.tex`（第 2 章 冒頭節群）の Agent 2 から開始
+
+### Batch 7: `ch02/s00.tex`〜`ch02/s02.tex`（第 2 章 導入・線形空間・基底・次元・線形写像・行列・連立一次方程式・双対空間）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s00.tex`, `ch02/s01.tex`, `ch02/s02.tex`)**: `STATIC_CHECK_OK`（`s00.tex`: `begin/end=1/1, env_errors=[], brace_diff=0, $=62 (even), labels=0, refs=7`；`s01.tex`: `begin/end=41/41, env_errors=[], brace_diff=0, $=608 (even), labels=17, refs=20`；`s02.tex`: `begin/end=87/87, env_errors=[], brace_diff=0, $=1054 (even), labels=26, refs=29`；全 5,273 ラベルに対する未定義 `\ref` 0 件；新設命題 `prop:02-matrix-ops`・新設反例 `cex:02-matrix-noncomm`・新設図 `fig:02-first-iso` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s03.tex`〜`ch02/s04.tex`（第 2 章 行列式・固有値と多項式）の Agent 2 から開始
+
+### Batch 8: `ch02/s03.tex`〜`ch02/s04.tex`（\S 2.3 行列式・\S 2.4 固有値・最小多項式・Cayley--Hamilton の定理）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s03.tex`, `ch02/s04.tex`)**: `STATIC_CHECK_OK`（`s03.tex`: `begin/end=62/62, env_errors=[], brace_diff=0, $=816 (even), labels=15, refs=26`；`s04.tex`: `begin/end=68/68, env_errors=[], brace_diff=0, $=1242 (even), labels=23, refs=37`；全 5,279 ラベルに対する未定義 `\ref` 0 件；新設反例 `cex:02-det-nonadditive`, `cex:02-infdim-no-eigen`, `cex:02-noncomm-not-simdiag`・新設例 `ex:02-gershgorin-3x3`・新設図 `fig:02-det-parallelogram`, `fig:02-gershgorin` 構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s05.tex`〜`ch02/s06.tex`（\S 2.5 一般固有空間と Jordan 標準形・\S 2.6 内積空間）の Agent 2 から開始
+
+### Batch 9: `ch02/s05.tex`〜`ch02/s06.tex`（\S 2.5 一般固有空間と Jordan 標準形・\S 2.6 内積空間）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s05.tex`, `ch02/s06.tex`)**: `STATIC_CHECK_OK`（`s05.tex`: `begin/end=40/40, env_errors=[], brace_diff=0, $=762 (even), labels=11, refs=18`；`s06.tex`: `begin/end=45/45, env_errors=[], brace_diff=0, $=772 (even), labels=15, refs=37`；全 5,281 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:02-jordan-chain`, `fig:02-ortho-projection` および新設反例 3 件構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s07.tex`（\S 2.7 内積空間上の作用素とスペクトル定理）の Agent 2 から開始
+
+### Batch 10: `ch02/s07.tex`（\S 2.7 内積空間上の作用素とスペクトル定理）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s07.tex`)**: `STATIC_CHECK_OK`（`s07.tex`: `begin/end=74/74, env_errors=[], brace_diff=0, $=1106 (even), labels=19, refs=45`；全 5,282 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:02-operator-classes`・既存図 `fig:02-svd`・新設反例 2 件・物理コラム 1 件構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s08.tex`〜`ch02/s09.tex`（\S 2.8 双線形形式と二次形式・\S 2.9 トレース・行列のノルム・行列の指数関数）の Agent 2 から開始
+
+### Batch 11: `ch02/s08.tex`〜`ch02/s09.tex`（\S 2.8 双線形形式と二次形式・\S 2.9 トレース・行列のノルム・行列の指数関数）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s08.tex`, `ch02/s09.tex`)**: `STATIC_CHECK_OK`（`s08.tex`: `begin/end=56/56, env_errors=[], brace_diff=0, $=670 (even), labels=13, refs=22`；`s09.tex`: `begin/end=61/61, env_errors=[], brace_diff=0, $=940 (even), labels=19, refs=51`；全 5,283 ラベルに対する未定義 `\ref` 0 件；新設図 `fig:02-trotter`・既存図 `fig:02-quadratic-forms`・新設反例 3 件・物理コラム 2 件構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch02/s10.tex`〜`ch02/s99.tex`（\S 2.10 固有値の変分原理と摂動・第 2 章 章末まとめと演習 — 第 2 章完結）の Agent 2 から開始
+
+### Batch 12: `ch02/s10.tex`〜`ch02/s99.tex`（\S 2.10 固有値の変分原理と摂動・第 2 章 章末まとめと演習 — 第 2 章完結）
+- **Open Issues (ch02)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch02/s10.tex`, `ch02/s99.tex`)**: `STATIC_CHECK_OK`（`s10.tex`: `198 lines, env_errors=[], brace_diff=0, $=even, labels=13, refs=21`；`s99.tex`: `148 lines, env_errors=[], brace_diff=0, $=even, labels=11, refs=28`；全 5,284 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:02-interlacing`・新設具体例 1 件・物理コラム 1 件構文確認済み；※本シェル環境の PATH に `lualatex` がないため、ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **備考**: 本バッチ完了により **第 2 章（`ch02/s00.tex`〜`ch02/s99.tex`）の全節校閲が完了**．
+- **次セッション開始地点**: `ch03/s00.tex`〜`ch03/s01.tex`（第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相，計 268 行）の Agent 2 から開始
+
+### Batch 13: `ch03/s00.tex`〜`ch03/s01.tex`（第 3 章 導入と動機付け・\S 3.1 $\R^n$ のノルムと位相）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`, `ch03/s00.tex`, `ch03/s01.tex`)**: `lualatex` `exit 0`（エラー 0 件，章全体で `Overfull \hbox >= 40pt` 0 件・最大 `17.24pt`），`STATIC_CHECK_OK`（`s00.tex`: `26 lines, begin/end=1/1, env_errs=[], brace_diff=0, $=38 (even), labels=0, refs=14`；`s01.tex`: `489 lines, begin/end=71/71, env_errs=[], brace_diff=0, $=1614 (even), labels=31, refs=63`；全 5,291 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:03-distance-closed`, `fig:03-convex-star-path`・新設反例 5 件・物理的解釈 1 件の構文・描画検証済み）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch03/s02.tex`〜`ch03/s03.tex`（\S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理，計 454 行）の Agent 2 から開始
+
+### Batch 14: `ch03/s02.tex`〜`ch03/s03.tex`（\S 3.2 全微分と偏微分・\S 3.3 高階微分と Taylor の定理）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`, `ch03/s02.tex`, `ch03/s03.tex`)**: `lualatex` `exit 0`（エラー 0 件，ビルド検出の `ch03/s02.tex` 数式はみ出し 3 箇所を Agent 5 で `align*` 折り返し修復後，章全体で `Overfull \hbox >= 40pt` 0 件・最大 `22.65pt`），`STATIC_CHECK_OK`（`s02.tex`: `387 lines, begin/end=56/56, env_errs=[], brace_diff=0, $=918 (even), labels=21, refs=38`；`s03.tex`: `356 lines, begin/end=52/52, env_errs=[], brace_diff=0, $=1004 (even), labels=18, refs=42`；全 5,297 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件；新設図 `fig:03-slit-domain`, `fig:03-peano-sign`・新設反例 3 件・新設例 1 件・物理的解釈 2 件の構文・描画検証済み）
+- **エスカレーション / 差し戻し**: なし（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check → Agent 8 差し戻し 0 回；※最終ビルド検証で検出した `Overfull \hbox >= 40pt` 3 箇所の折り返し整形のため Agent 5 を 1 回修復起動）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch03/s04.tex`（\S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法，344 行）の Agent 2 から開始
+
+### Batch 15: `ch03/s04.tex`（\S 3.4 逆関数定理・陰関数定理・Lagrange の未定乗数法）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt），静的検証 `STATIC_CHECK_OK`（環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: 該当なし
+- **次回開始地点**: `ch03/s05.tex`〜`ch03/s06.tex`（§3.5 積分記号下の微分と線積分・§3.6 $\R^n$ の Riemann 積分と Fubini の定理，計 475 行）の Agent 2 から開始
+
+### Batch 16: `ch03/s05.tex`〜`ch03/s06.tex`（\S 3.5 パラメータを含む積分・曲線・線積分・\S 3.6 $\R^n$ の Riemann 積分と Fubini の定理）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt；初回検出の `ch03/s05.tex` L71 の 51.75pt をディスプレイ数式化で解消），静的検証 `STATIC_CHECK_OK`（両ファイルで環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: `ch03/s06.tex` の `prop:03-improper-rn`(2) 末尾の変数変換公式を将来 `ch03/s07.tex` の `thm:03-cov-jordan` 直後へ移す場合は `ch03/s07.tex:257` の参照も同時更新（現時点では非循環を確認済み）
+- **次回開始地点**: `ch03/s07.tex`（§3.7 変数変換公式，285 行）の Agent 2 から開始（余力に応じ `ch03/s08.tex`・`ch03/s99.tex` は次バッチ以降で分割）
+
+### Batch 17: `ch03/s07.tex`（\S 3.7 変数変換公式）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt；初回検出の `ch03/s07.tex` L213–218 の 66.48pt を `align*` 2 行化で解消），静的検証 `STATIC_CHECK_OK`（環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: 該当なし
+- **次回開始地点**: `ch03/s08.tex`（§3.8 ベクトル解析，383 行）の Agent 2 から開始（章末 `ch03/s99.tex` 150 行は次バッチ以降で処理）
+
+### Batch 18: `ch03/s08.tex`（\S 3.8 ベクトル解析）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **ビルド・静的検証**: `lualatex`（`ch03_calculus_several_variables.tex`）成功（exit 0，エラー 0 件，`Overfull \hbox >= 40pt`: 0 件，最大 22.65pt），静的検証 `STATIC_CHECK_OK`（環境対応・ブレース・`$` 偶奇・重複ラベル・未定義参照・`、` / `。`・`\LNeedRef` いずれも 0 件）
+- **エスカレーション / 差戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案対象 Issue**: 該当なし（Open Issues 0 件）
+- **保留 / 章跨ぎメモ**: `ch03/s99.tex` の `physics` 環境内にある $\dvg E=\rho/\varepsilon_0$（SI 単位系寄り）を，次バッチ（`ch03/s99.tex`）にて `notation_and_conventions.md` §11 の Heaviside--Lorentz 単位系（$c=\varepsilon_0=\mu_0=1$）と統一検討する
+- **次回開始地点**: `ch03/s99.tex`（第 3 章末：物理的解釈・注意と反例，150 行）の Agent 2 から開始（完了後に第 3 章全体完了→第 4 章へ移行）
+
+### Batch 19: `ch03/s99.tex`（第 3 章末：物理的解釈・注意と反例・章末演習・文献 — 第 3 章完結）
+- **Open Issues (ch03)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch03/s99.tex`)**: `STATIC_CHECK_OK`（`187 lines, begin/end=27/27, env_errs=[], brace_diff=0, $=508 (even), local_labels=11, refs=39`；全 5,316 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef` 0 件；新設図 `fig:03-green-3rd`・Heaviside--Lorentz 単位系統一・索引 3 件追加・`ex:03-s99-legendre-multivar` の `enumerate` 化を構文確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（Batch 18 申し送り事項の `physics` 環境における Heaviside--Lorentz 単位系統一は本バッチで解消済み．本バッチ完了により **第 3 章（`ch03/s00.tex`〜`ch03/s08.tex`, `s99.tex`）の全節校閲が完了**）
+- **次セッション開始地点**: `ch04/s00.tex`〜`ch04/s01.tex`（第 4 章 導入・\S 4.1，計 237 行；または `s02.tex` まで含め計 389 行）の Agent 2 から開始
+
+### Batch 20: `ch04/s00.tex`〜`ch04/s02.tex`（第 4 章 導入と動機付け・\S 4.1 複素数と複素平面・\S 4.2 複素微分可能性と正則関数）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s00.tex`, `ch04/s01.tex`, `ch04/s02.tex`)**: `STATIC_CHECK_OK`（`s00.tex`: `25 lines, env_errs=[], brace_diff=0, $=even`；`s01.tex`: `227 lines, env_errs=[], brace_diff=0, $=even`；`s02.tex`: `204 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；新設図 `fig:04-recenter`・新設反例 `cex:04-conformal-fail`・新設例 `ex:04-recenter-geom`・物理コラム 2 件・索引 10 件の構文確認済み；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s03.tex`〜`ch04/s04.tex`（\S 4.3 指数関数・三角関数・対数関数・\S 4.4 複素線積分と Cauchy の定理，計 334 行）の Agent 2 から開始
+
+### Batch 21: `ch04/s03.tex`〜`ch04/s04.tex`（\S 4.3 指数関数・三角関数・対数関数・\S 4.4 複素線積分と Cauchy の定理）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s03.tex`, `ch04/s04.tex`)**: `STATIC_CHECK_OK`（`s03.tex`: `174 lines, env_errs=[], brace_diff=0, $=even`；`s04.tex`: `251 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；`ch04/s04.tex` の誤参照 `\S\ref{sec:03-7}`→`\S\ref{sec:03-5}` 修正・新設図 `fig:04-goursat-subdiv`・新設反例 `cex:04-branch-identities`・新設例 `ex:04-path-dep`・物理コラム 2 件・索引 8 件の構文確認済み；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s05.tex`〜`ch04/s06.tex`（\S 4.5 Cauchy の積分公式とその帰結・\S 4.6 Laurent 展開と留数定理，計 360 行）の Agent 2 から開始
+
+### Batch 22: `ch04/s05.tex`〜`ch04/s06.tex`（\S 4.5 Cauchy の積分公式とその帰結・\S 4.6 Laurent 展開と留数定理）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s05.tex`, `ch04/s06.tex`)**: `STATIC_CHECK_OK`（`s05.tex`: `229 lines, env_errs=[], brace_diff=0, $=even`；`s06.tex`: `197 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；新設図 `fig:04-laurent-annulus`・新設反例 `cex:04-max-unbounded`・物理コラム 2 件・索引 11 件の構文確認済み；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s07.tex`〜`ch04/s08.tex`（\S 4.7 留数による定積分と級数の計算・\S 4.8 偏角原理・Rouché の定理・開写像定理，計 295 行）の Agent 2 から開始
+
+### Batch 23: `ch04/s07.tex`〜`ch04/s08.tex`（\S 4.7 留数による定積分と級数の計算・\S 4.8 偏角原理・Rouché の定理・開写像定理）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s07.tex`, `ch04/s08.tex`)**: `STATIC_CHECK_OK`（`s07.tex`: `231 lines, env_errs=[], brace_diff=0, $=even`；`s08.tex`: `127 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；新設図 `fig:04-keyhole`・物理コラム 2 件・索引 7 件・`thm:04-dirichlet` 極限順序厳密化の構文確認済み；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s09.tex`〜`ch04/s10.tex`（\S 4.9 調和関数・\S 4.10 解析接続と等角写像，計 288 行）の Agent 2 から開始
+
+### Batch 24: `ch04/s09.tex`〜`ch04/s10.tex`（\S 4.9 調和関数・\S 4.10 解析接続と等角写像）
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s09.tex`, `ch04/s10.tex`)**: `STATIC_CHECK_OK`（`s09.tex`: `164 lines, env_errs=[], brace_diff=0, $=even`；`s10.tex`: `227 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；新設図 `fig:04-poisson-mirror`・`fig:04-reflection`，新設反例 `cex:04-reflection-not-real`，物理コラム 2 件，索引 9 件追加，`thm:04-montel` の $U=\C$ 場合分けと `ex:04-s9-conjugate` の定数差 $+C$ を厳密化；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch04/s11.tex`〜`ch04/s12.tex`・`ch04/s99.tex`（\S 4.11 部分分数展開・無限積・Gamma 関数・\S 4.12 積分の漸近評価：Laplace の方法・停留位相法・鞍点法・物理的解釈・注意と反例，計 323 行）の Agent 2 から開始
+
+### Batch 25: `ch04/s11.tex`〜`ch04/s12.tex`・`ch04/s99.tex`（\S 4.11 部分分数展開・無限積・Gamma 関数・\S 4.12 積分の漸近評価・物理的解釈・注意と反例）【ch04 完了】
+- **Open Issues (ch04)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch04/s11.tex`, `ch04/s12.tex`, `ch04/s99.tex`)**: `STATIC_CHECK_OK`（`s11.tex`: `119 lines, env_errs=[], brace_diff=0, $=even`；`s12.tex`: `207 lines, env_errs=[], brace_diff=0, $=even`；`s99.tex`: `60 lines, env_errs=[], brace_diff=0, $=even`；未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`NEEDREF/TODO/FIXME` 0 件；`ex:04-stirling-laplace` の $e^{-t}\to e^{-\lambda t}$ 誤記修正，`ex:04-harmonic-not-real-part` の定数差 $+C$ 厳密化，新設反例 `cex:04-degenerate-saddle`，物理コラム 1 件（次元正則化・松原振動数和），索引 5 件追加，長大数式の `align*` 分割；※本シェル環境では `lualatex` が利用不可のため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s00.tex`〜`ch05/s02.tex`（導入と動機付け・\S 5.1 位相空間と連続写像・\S 5.2 位相の構成と普遍性，計 347 行）の Agent 2 から開始
+
+### Batch 26: `ch05/s00.tex`〜`ch05/s02.tex`（第 5 章 導入と動機付け・\S 5.1 位相空間と連続写像・\S 5.2 位相の構成と普遍性）
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s00.tex`, `ch05/s01.tex`, `ch05/s02.tex`)**: `STATIC_CHECK_OK`（`s00.tex`: `13 lines, begin/end=1/1, env_errs=[], brace_diff=0, $=4 (even), labels=0, refs=8`；`s01.tex`: `196 lines, begin/end=36/36, env_errs=[], brace_diff=0, $=584 (even), labels=14, refs=21`；`s02.tex`: `207 lines, begin/end=39/39, env_errs=[], brace_diff=0, $=418 (even), labels=16, refs=31`；全 5,334 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `def:05-subspace-product`, `def:05-quotient-coproduct`, `cex:05-closure-inf-union`, `cex:05-cont-surj-not-quot`, `fig:05-quotient-universal`・物理コラム 2 件・索引 8 件・`prop:05-neighborhood` と連続写像例の `enumerate` 化・`prop:05-closure`, `prop:05-neighborhood`, `prop:05-base`, `prop:05-continuity`, `prop:05-universal`, `prop:05-product`, `prop:05-quotient-criterion` の証明行間補完・`def:05-base` 準開基の空共通部分規約および添字範囲 $n\in\N_{\ge1}$ 厳密化を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s03.tex`〜`ch05/s05.tex`（計 362 行）の Agent 2 から開始
+
+### Batch 27: `ch05/s03.tex`〜`ch05/s05.tex`（\S 5.3 収束：ネットとフィルター・\S 5.4 分離公理・Urysohn の補題・Tietze の拡張定理・\S 5.5 コンパクト性）
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s03.tex`, `ch05/s04.tex`, `ch05/s05.tex`)**: `STATIC_CHECK_OK`（`s03.tex`: `124 lines, begin/end=28/28, env_errs=[], brace_diff=0, $=404 (even), labels=10, refs=15`；`s04.tex`: `141 lines, begin/end=25/25, env_errs=[], brace_diff=0, $=510 (even), labels=11, refs=16`；`s05.tex`: `172 lines, begin/end=34/34, env_errs=[], brace_diff=0, $=530 (even), labels=13, refs=27`；全 5,340 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `def:05-net`, `def:05-filter`, `def:05-local-compact`, `cex:05-cofinite-const`, `cex:05-box-not-compact`, `fig:05-one-point`・物理コラム 2 件・索引 16 件・`prop:05-net-filter` の添字衝突解消と `enumerate` 化・`ch05/s04.tex` 分離公理例の `enumerate` 化・`thm:05-compact-char` 証明の `itemize` 化・各種証明行間補完・表記統一「特徴づけ」を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s06.tex`・`ch01/s10.tex`・`ch05/s07.tex`（`ch05_topological_spaces.tex` の読み込み順）の Agent 2 から開始
+
+### Batch 28: `ch05/s06.tex`・`ch01/s10.tex`・`ch05/s07.tex`（\S 5.6 連結性と弧状連結性・\S 5.7 距離空間・\S 5.8 距離空間のコンパクト性・完備性・関数空間の近似定理）
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s06.tex`, `ch01/s10.tex`, `ch05/s07.tex`)**: `STATIC_CHECK_OK`（`ch05/s06.tex`: `98 lines, begin/end=18/18, env_errs=[], brace_diff=0, $=288 (even), labels=8, refs=10`；`ch01/s10.tex`: `260 lines, begin/end=37/37, env_errs=[], brace_diff=0, $=656 (even), labels=18, refs=40`；`ch05/s07.tex`: `178 lines, begin/end=34/34, env_errs=[], brace_diff=0, $=610 (even), labels=13, refs=34`；全 5,346 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `cor:05-ivt`, `def:01-metric-open`, `def:01-metric-cont`, `def:05-equicont`, `def:05-func-algebra`, `fig:05-baire-nested`・物理コラム 2 件・索引 12 件・`prop:05-connected` / `thm:05-metric-compact` / `thm:05-baire` / `thm:05-arzela-ascoli` / `thm:05-stone-weierstrass` 証明行間補完と箇条書き構造化・`ch01/s10.tex` 導入文の第 5 章配置整合と `図~\ref{...}` 統一・`prop:01-closed-seq` 添字 $n\in\N_{\ge1}$ 厳密化を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch05/s08.tex`・`ch05/s10.tex`・`ch05/s99.tex`（計 140 行，完了で第 5 章完結；なお `ch05/s09.tex` は `ch05_topological_spaces.tex` から `\input` されていない）の Agent 2 から開始
+
+### Batch 29: `ch05/s08.tex`・`ch05/s10.tex`・`ch05/s99.tex`（\S 5.9 距離化定理と 1 の分割・\S 5.10 写像空間とコンパクト開位相・物理的解釈・注意と反例・章末演習・文献）【ch05 完了】
+- **Open Issues (ch05)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch05/s08.tex`, `ch05/s10.tex`, `ch05/s99.tex`)**: `STATIC_CHECK_OK`（`ch05/s08.tex`: `106 lines, begin/end=14/14, brace_diff=0, $=444 (even), labels=7, refs=16`；`ch05/s10.tex`: `64 lines, begin/end=13/13, brace_diff=0, $=274 (even), labels=7, refs=12`；`ch05/s99.tex`: `46 lines, begin/end=9/9, brace_diff=0, $=118 (even), labels=3, refs=15`；全 5,352 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル `cex:05-non-metrizable`, `def:05-support-locally-finite`, `fig:05-exhaustion-shell`, `ex:05-wave-compact-open`, `cor:05-homotopy-path`, `ex:05-compact-max`・新設 TikZ 図 `fig:05-exhaustion-shell`・新設反例 `cex:05-non-metrizable`・索引 6 件・各種証明行間補完と構造化・`rem:05-counter` の可算補集合表記修正および `cor:05-homotopy-path` の明示参照 `定理~\ref{thm:05-exponential}(2)` を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 5 章（`ch05_topological_spaces.tex` 読み込み対象全節：`ch05/s00`〜`s06`, `ch01/s10`, `ch05/s07`, `s08`, `s10`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch06/s00.tex`〜`ch06/s03.tex`（第 6 章 圏論：導入と \S 6.1〜\S 6.3，計 242 行）の Agent 2 から開始
+
+### Batch 30: `ch06/s00.tex`〜`ch06/s03.tex`（第 6 章 導入と動機付け・\S 6.1 圏・\S 6.2 関手と自然変換・\S 6.3 表現可能関手と米田の補題）
+- **Open Issues (ch06)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch06/s00.tex`, `ch06/s01.tex`, `ch06/s02.tex`, `ch06/s03.tex`)**: `STATIC_CHECK_OK`（`s00.tex`: `13 lines, begin/end=0/0, brace_diff=0, $=8 (even), labels=0, refs=14`；`s01.tex`: `99 lines, begin/end=18/18, brace_diff=0, $=298 (even), labels=11, refs=31`；`s02.tex`: `76 lines, begin/end=15/15, brace_diff=0, $=284 (even), labels=10, refs=13`；`s03.tex`: `75 lines, begin/end=12/12, brace_diff=0, $=212 (even), labels=8, refs=13`；全 5,362 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；`ch06/s03.tex` の引用符崩れ `` `$-$'' ``→「$-$」修正・新設 `tikzcd` 自然性可換図式（`thm:06-yoneda` 証明）・新設ラベル 10 件・索引 9 件・`def:06-mono-epi` タイトルと量化子厳密化・`thm:06-equivalence` / `thm:06-yoneda` / `cor:06-yoneda-embedding` / `prop:06-whisker` および各演習解答の証明行間補完を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch06/s04.tex`〜`ch06/s06.tex`（\S 6.4〜\S 6.6，計 237 行）の Agent 2 から開始
+
+### Batch 31: `ch06/s04.tex`〜`ch06/s06.tex`（\S 6.4 極限と余極限・\S 6.5 随伴関手・\S 6.6 随伴と極限）
+- **Open Issues (ch06)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch06/s04.tex`, `ch06/s05.tex`, `ch06/s06.tex`)**: `STATIC_CHECK_OK`（`s04.tex`: `103 lines, begin/end=22/22, brace_diff=0, $=400 (even), labels=12, refs=13`；`s05.tex`: `84 lines, begin/end=17/17, brace_diff=0, $=232 (even), labels=9, refs=12`；`s06.tex`: `62 lines, begin/end=14/14, brace_diff=0, $=314 (even), labels=8, refs=9`；全 5,369 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設 `tikzcd` 普遍射図式（`thm:06-adjoint-defs`(c)）・新設ラベル 7 件・索引 17 件・`\cat{Vect}_\K` 表記統一・`thm:06-limits-from-products` / `prop:06-pointwise-limit` / `prop:06-mono-pullback` / `thm:06-adjoint-defs` / `thm:06-RAPL` / `lem:06-universal-to-adjoint` / `lem:06-initial` / `thm:06-GAFT` および各演習解答の証明行間補完と箇条書き構造化を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch06/s07.tex`〜`ch06/s09.tex`・`ch06/s99.tex`（\S 6.7〜\S 6.9・物理的解釈・注意と反例・章末演習・文献，計 293 行，完了で第 6 章完結）の Agent 2 から開始
+
+### Batch 32: `ch06/s07.tex`〜`ch06/s09.tex`・`ch06/s99.tex`（\S 6.7 モナドと Kan 拡張・\S 6.8 モノイダル圏と双対・\S 6.9 例：物理で用いる圏・物理的解釈・注意と反例・章末演習・文献）【ch06 完了】
+- **Open Issues (ch06)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Static Verification (`ch06/s07.tex`, `ch06/s08.tex`, `ch06/s09.tex`, `ch06/s99.tex`)**: `STATIC_CHECK_OK`（`s07.tex`: `81 lines, begin/end=16/16, brace_diff=0, $=354 (even), labels=9, refs=12`；`s08.tex`: `93 lines, begin/end=12/12, brace_diff=0, $=204 (even), labels=9, refs=23`；`s09.tex`: `90 lines, begin/end=12/12, brace_diff=0, $=74 (even), labels=8, refs=15`；`s99.tex`: `41 lines, begin/end=6/6, brace_diff=0, $=50 (even), labels=2, refs=6`；全 5,381 ラベルに対する未定義 `\ref` 0 件・重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設 `tikzcd` 左 Kan 拡張図式（`def:06-kan`）・新設ラベル 12 件・索引 9 件・`\cat{Vect}_\K` および「第 1 の／第 2 の」表記統一・`prop:06-monad` / `thm:06-kan` / `cor:06-density` / `prop:06-dual-fd` / `ex:06-end-op` の証明・解答行間補完を確認済み；※本シェル環境の PATH に `lualatex` がないため，ローカル端末での `latexmk` 時に視覚・Overfull 最終確認を推奨）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 6 章（`ch06_category_theory.tex` 全節：`ch06/s00`〜`s09`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch07/s00.tex`〜`ch07/s02.tex`（第 7 章 代数と多重線形代数：導入と \S 7.1〜\S 7.2，計 333 行）の Agent 2 から開始
+
+### Batch 33: `ch07/s00.tex`〜`ch07/s02.tex`（第 7 章 導入と動機付け・\S 7.1 群・群作用・商群・\S 7.2 環・体・加群・代数とその表現）
+- **Open Issues (ch07)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07/s00.tex`, `ch07/s01.tex`, `ch07/s02.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 `tikzcd` 図式 2 点を含む）および `STATIC_CHECK_OK`（`s00.tex`: `9 lines, begin/end=0/0, brace_diff=0, $=8 (even), labels=0, refs=13`；`s01.tex`: `258 lines, begin/end=48/48, brace_diff=0, $=884 (even), labels=25, refs=42`；`s02.tex`: `154 lines, begin/end=32/32, brace_diff=0, $=638 (even), labels=18, refs=24`；全 5,398 ラベルに対する未定義 `\ref` 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 17 件・索引 6 件・新設具体例 2 件 `ex:07-iso-examples`, `ex:07-maschke-s3`・新設 `tikzcd` 図式 2 点 `fig:07-quotient-univ`, `fig:07-intertwiner`・定義/証明/例の箇条書き構造化および `thm:07-lagrange`, `prop:07-orbit-stabilizer`, `cor:07-p-group`, `thm:07-iso`, `thm:07-iso23`, `thm:07-cayley`, `prop:07-semidirect`, `prop:07-pid`, `thm:07-schur`, `thm:07-maschke`, `cor:07-abelian-irrep` 等の行間補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（参考：`ch07/s07.tex` は `ch07_algebra_multilinear.tex` から `\input` されていない）
+- **次セッション開始地点**: `ch07/s03.tex`〜`ch07/s05.tex`（\S 7.3 線形空間と双対空間・\S 7.4 テンソル積とテンソル代数・\S 7.5 双線形形式と半双線形形式，計 282 行）の Agent 2 から開始
+
+### Batch 34: `ch07/s03.tex`〜`ch07/s05.tex`（\S 7.3 線形空間と双対空間・\S 7.4 テンソル積とテンソル代数・\S 7.5 双線形形式と半双線形形式）
+- **Open Issues (ch07)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07/s03.tex`, `ch07/s04.tex`, `ch07/s05.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 `tikzcd` 図式 `fig:07-algebra-universal` を含む）および `STATIC_CHECK_OK`（`s03.tex`: `71 lines, begin/end=18/18, brace_diff=0, $=312 (even), labels=9, refs=28`；`s04.tex`: `160 lines, begin/end=32/32, brace_diff=0, $=794 (even), labels=18, refs=28`；`s05.tex`: `88 lines, begin/end=21/21, brace_diff=0, $=288 (even), labels=13, refs=15`；全 5,418 ラベルに対する未定義 `\ref` 0 件・`ch07` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 20 件・索引 4 件・新設注意 `rem:07-hermite-polarization`（極化恒等式）・新設具体例 2 件 `ex:07-exterior-r3`, `ex:07-sp2-sl2`・新設 `tikzcd` 図式 `fig:07-algebra-universal`・`physics` 環境の節末移設・`prop:07-algebra-universal` / `prop:07-lagrangian` 証明の箇条書き構造化および全主要証明の行間補完を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（`main.tex` で `ch07` は `ch06` より前に配置されているため，`ch07/s04.tex` の「後の \chref{ch:06}」は整合を確認済み）
+- **次セッション開始地点**: `ch07/s06.tex`・`ch07/s99.tex`（\S 7.6 符号数と Lorentz 型の内積空間・物理的解釈・注意と反例・章末演習・文献，計 166 行，完了で第 7 章完結）の Agent 2 から開始
+
+### Batch 35: `ch07/s06.tex`・`ch07/s99.tex`（\S 7.6 符号数と Lorentz 型の内積空間・物理的解釈・注意と反例・章末演習・文献）【ch07 完了】
+- **Open Issues (ch07)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：既存 `fig:07-lorentz-geom` を確認済み・追加不要）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07/s06.tex`, `ch07/s99.tex` + `ch07` 全体)**: `ch07_algebra_multilinear.tex` 全体で `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s06.tex`: `151 lines, begin/end=26/26, brace_diff=0, $=606 (even), labels=13, refs=32`；`s99.tex`: `45 lines, begin/end=8/8, brace_diff=0, $=124 (even), labels=2, refs=14`；全 5,423 ラベルに対する未定義 `\ref` 0 件・`ch07` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；`rem:07-lorentz-perp-counter`(ii) の $n=2$ での符号数修正（負定値 vs $n\ge3$ の不定値）・新設ラベル 5 件（`def:07-lorentz-inner-product`, `ex:07-r11-vectors`, `rem:07-lorentz-perp-counter`, `rem:07-spacelike-cs`, `ex:07-boost-velocity`）・索引 5 件・新設具体例 `ex:07-boost-velocity`・`rem:07-lorentz-perp-counter` の `enumerate` 化と `ex:07-end-S3` 解答の `itemize` 構造化・`thm:07-lorentz-perp` / `cor:07-reverse-CS` / `prop:07-cones` / `thm:07-reverse-triangle` / `prop:07-boost` / `ex:07-s6-null` / `ex:07-end-S3` の証明行間補完・`第 1 式`〜`第 3 式` 等の表記統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 7 章（`ch07_algebra_multilinear.tex` 読み込み対象全節：`ch07/s00`〜`s06`, `s99`）の校閲が完了**）
+- **次セッション開始地点**: `ch08/s00.tex`〜`ch08/s02.tex`（第 8 章 測度と積分：導入と \S 8.1〜\S 8.2，計 249 行）の Agent 2 から開始
+
+### Batch 36: `ch08/s00.tex`〜`ch08/s02.tex`（第 8 章 導入と動機付け・\S 8.1 $\sigma$-代数・測度・外測度・Carathéodory の拡張定理・\S 8.2 Lebesgue 測度と Lebesgue--Stieltjes 測度）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s00.tex`, `ch08/s01.tex`, `ch08/s02.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 `tikzcd` 図式 `fig:08-caratheodory-flow` を含む）および `STATIC_CHECK_OK`（`s00.tex`: `12 lines, begin/end=1/1, brace_diff=0, $=40 (even), labels=0, refs=13`；`s01.tex`: `172 lines, begin/end=26/26, brace_diff=0, $=720 (even), labels=14, refs=14`；`s02.tex`: `107 lines, begin/end=15/15, brace_diff=0, $=520 (even), labels=9, refs=29`；全 5,431 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:08-sigma-measure`, `rem:08-continuity-finite`, `def:08-outer-measure`, `def:08-premeasure`, `rem:08-pi-system-necessary`, `fig:08-caratheodory-flow`, `ex:08-stieltjes-examples`, `rem:08-solovay`）・索引 12 件・新設具体例（`ex:08-dirac`(2) 可算補可算 $\sigma$-代数と $0$-$1$ 確率測度）・新設 `tikzcd` 図式 `fig:08-caratheodory-flow`・`thm:08-caratheodory` の $\emptyset\in\mathcal M$ 補完および `prop:08-continuity` / `lem:08-dynkin` / `thm:08-extension` / `thm:08-lebesgue` / `prop:08-riemann-lebesgue` / `thm:08-stieltjes` / `prop:08-vitali` / 各演習解答の行間補完・`\paragraph{約束．}` および `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s03.tex`〜`ch08/s04.tex`（\S 8.3 可測関数と積分・収束定理・\S 8.4 積測度と Fubini--Tonelli の定理，計 264 行）の Agent 2 から開始
+
+### Batch 37: `ch08/s03.tex`〜`ch08/s04.tex`（\S 8.3 可測関数と積分・収束定理・\S 8.4 積測度と Fubini--Tonelli の定理）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s03.tex`, `ch08/s04.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，`thm:08-fubini` の 0.40pt 超過を `align*` 改行で解消，新設 `tikzcd` 図式 `fig:08-convergence-relations` を含む）および `STATIC_CHECK_OK`（`s03.tex`: `233 lines, begin/end=45/45, brace_diff=0, $=590 (even), labels=20, refs=23`；`s04.tex`: `63 lines, begin/end=11/11, brace_diff=0, $=246 (even), labels=6, refs=11`；全 5,439 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 8 件（`def:08-measurable-func`, `def:08-integral`, `rem:08-mct-decreasing`, `rem:08-fatou-counter`, `def:08-conv-measure`, `rem:08-egorov-finite`, `fig:08-convergence-relations`, `def:08-product-sigma`）・索引 12 件・新設 `tikzcd` 図式 `fig:08-convergence-relations`・`cor:08-parameter` 証明の `enumerate` 化・`thm:08-mct` / `cor:08-linearity` / `lem:08-fatou` / `thm:08-dct` / `prop:08-chebyshev-jensen` / `thm:08-egorov` / `prop:08-convergence-modes` / `thm:08-product` / `thm:08-fubini` / `ex:08-s3-abs-cont` / `ex:08-s4-layer` の証明行間補完・「実戦的」→「実践的」および `\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s05.tex`・`ch08/s06.tex`・`ch08/s09.tex`（\S 8.5 符号付き測度・Radon--Nikodym の定理・Lebesgue 分解・\S 8.6 $L^p$ 空間・\S 8.9 $\R^n$ の Lebesgue 積分の変数変換公式，計 185 行）の Agent 2 から開始
+
+### Batch 38: `ch08/s05.tex`・`ch08/s06.tex`・`ch08/s09.tex`（\S 8.5 符号付き測度・Radon--Nikodym の定理・Lebesgue 分解・\S 8.6 $L^p$ 空間・\S 8.9 $\R^n$ の Lebesgue 積分の変数変換公式）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成：追加不要と判断）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s05.tex`, `ch08/s06.tex`, `ch08/s09.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s05.tex`: `62 lines, begin/end=10/10, brace_diff=0, $=440 (even), labels=7, refs=10`；`s06.tex`: `71 lines, begin/end=14/14, brace_diff=0, $=350 (even), labels=8, refs=15`；`s09.tex`: `66 lines, begin/end=11/11, brace_diff=0, $=274 (even), labels=7, refs=22`；全 5,446 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 7 件（`def:08-signed-measure`, `ex:08-signed-examples`, `rem:08-rn-sigma-finite`, `def:08-lp-space`, `rem:08-esssup`, `ex:08-lp-no-inclusion`, `rem:08-cov-null`）・索引 13 件・`ex:08-s6-holder-eq` の $f\in L^p, g\in L^q$ 仮定明記と解答行間補完・`thm:08-hahn` / `thm:08-radon-nikodym` / `thm:08-holder` / `thm:08-lp-complete` / `prop:08-lp-inclusion` / `lem:08-linear` / `lem:08-null-image` / `cor:08-gauss` / `ex:08-s5-chain` / `ex:08-s9-ball` の証明行間補完・`\emph{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s10.tex`〜`ch08/s11.tex`（\S 8.10 畳み込みと近似・\S 8.11 Lebesgue の微分定理と絶対連続関数，計 283 行）の Agent 2 から開始
+
+### Batch 39: `ch08/s10.tex`〜`ch08/s11.tex`（\S 8.10 畳み込みと近似・\S 8.11 Lebesgue の微分定理と絶対連続関数）
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08/s10.tex`, `ch08/s11.tex`)**: `lualatex exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 TikZ 図 `fig:08-vitali-cover` を含む）および `STATIC_CHECK_OK`（`s10.tex`: `148 lines, begin/end=24/24, brace_diff=0, $=486 (even), labels=13, refs=23`；`s11.tex`: `160 lines, begin/end=25/25, brace_diff=0, $=422 (even), labels=15, refs=22`；全 5,452 ラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 6 件（`rem:08-conv-borel`, `rem:08-pinfty-fails`, `fig:08-vitali-cover`, `def:08-hl-maximal`, `rem:08-ac-meaning`, `ex:08-cantor-not-ac`）・索引 9 件・新設 TikZ 図 `fig:08-vitali-cover`（Vitali 被覆補題の $3B_{i_j}$ 包含図）・`ex:08-s10-steinhaus` 解答の変数変換 $\lambda(A\cap(A-x))$ および `ex:08-s11-maximal-not-L1` の $(0,1]\subset(0,2x)$ 精密化・`lem:08-cc-dense-rn` / `thm:08-young` / `prop:08-translation` / `thm:08-approx-identity` / `prop:08-mollifier` / `thm:08-ftc2` / `cor:08-parts` / 各演習解答の行間補完・`\emph{...．}` 句読点および半角数字表記統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch08/s07.tex`・`ch08/s08.tex`・`ch08/s99.tex`（\S 8.7 Radon 測度と Riesz--Markov--角谷の表現定理・\S 8.8 局所コンパクト群上の抽象 Haar 測度・物理的解釈・注意と反例・章末演習・文献，計 215 行，完了で第 8 章完結）の Agent 2 から開始
+
+### Batch 40: `ch08/s07.tex`・`ch08/s08.tex`・`ch08/s99.tex`（\S 8.7 Radon 測度と Riesz--Markov--角谷の表現定理・\S 8.8 局所コンパクト群上の抽象 Haar 測度・物理的解釈・注意と反例・章末演習・文献）【ch08 完了】
+- **Open Issues (ch08)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08_measure_integration.tex` 全体 + `ch08/s07.tex`, `ch08/s08.tex`, `ch08/s99.tex`)**: `ch08_measure_integration.tex` 全体の `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件）および `STATIC_CHECK_OK`（`s07.tex`: `76 lines, begin/end=13/13, brace_diff=0, $=388 (even), labels=6, refs=10`；`s08.tex`: `85 lines, begin/end=14/14, brace_diff=0, $=402 (even), labels=8, refs=20`；`s99.tex`: `61 lines, begin/end=12/12, brace_diff=0, $=146 (even), labels=5, refs=15`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch08` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；新設ラベル 5 件（`def:08-radon`, `rem:08-modular`, `ex:08-dirichlet-not-L1`, `ex:08-char-func`, `ex:08-so2-haar`）・索引 5 件（`Riesz--Markov--角谷の表現定理`, `左 Haar 測度`, `Haar 測度`, `モジュラー関数`, `ユニモジュラー`）・`s99.tex` に `\addcontentsline{toc}{section}{物理的解釈・注意と反例}` 追加・`ex:08-haar-examples` の `enumerate` 構造化・`lem:08-urysohn-lch` / `thm:08-riesz-markov` / `ex:08-s7-dirac` / `lem:08-group-unif` / `ex:08-s8-affine` / `ex:08-mass-escape` / `ex:08-dirichlet-not-L1` / `ex:08-char-func` / `ex:08-so2-haar` の証明・解答行間補完・`\emph{...．}` / `\textbf{...．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s00.tex`〜`ch09/s02.tex`（導入と動機付け・\S 9.1 ノルム空間・Banach 空間・有界作用素・\S 9.2 Baire の定理の帰結，計 189 行）の Agent 2 から開始
+
+### Batch 41: `ch09/s00.tex`〜`ch09/s02.tex`（導入と動機付け・\S 9.1 ノルム空間・Banach 空間・有界作用素・\S 9.2 Baire の定理の帰結）
+- **Open Issues (ch09)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09/s00.tex`, `ch09/s01.tex`, `ch09/s02.tex`)**: `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，新設 TikZ 図 `fig:09-baire-consequences` を含む）および `STATIC_CHECK_OK`（`s00.tex`: `13 lines, begin/end=1/1, brace_diff=0, $=14 (even), labels=0, refs=12`；`s01.tex`: `130 lines, begin/end=21/21, brace_diff=0, $=562 (even), labels=12, refs=14`；`s02.tex`: `101 lines, begin/end=16/16, brace_diff=0, $=264 (even), labels=10, refs=23`；全リポジトリのラベルに対する未定義 `\ref` 0 件・`ch09` 内重複ラベル 0 件・`、` / `。` 0 件・`\LNeedRef/TODO/FIXME` 0 件；厳密性修正：`prop:09-completion` 証明中のスカラー絶対値誤記 `|a\hat x-b\hat x|` をノルム評価 `\norm{a\hat x-b\hat y}\le |a|\norm{\hat x-\hat y}+|a-b|\norm{\hat y}` に修正・`thm:09-ubp` / `cor:09-pointwise-limit` で終域 $Y$ が一般のノルム空間で成立することを明記；新設ラベル 3 件（`fig:09-baire-consequences`, `rem:09-closed-graph-physics`, `ex:09-fourier-div`）・索引 10 件・新設 TikZ 図 `fig:09-baire-consequences`（Baire の範疇定理から三大基本定理への依存関係図）・`prop:09-bounded` / `thm:09-unit-ball` / `prop:09-quotient` / `thm:09-blt` / `prop:09-neumann` / `ex:09-s1-c0` / `thm:09-ubp` / `thm:09-open-mapping` / `thm:09-closed-graph` / `cor:09-pointwise-limit` / `ex:09-s2-norm-equiv` の証明・解答行間補完・`\paragraph{約束．}` / `\emph{存在．}` / `\emph{一意性．}` 句読点統一を確認済み）
+- **エスカレーション / 差し戻し**: 0 件（Agent 7 → Agent 1 再起動 0 回，Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（抽出時点で Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch09/s03.tex`（\S 9.3 Hahn--Banach の定理と双対空間，170 行）の Agent 2 から開始

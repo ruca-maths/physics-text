@@ -4,6 +4,8 @@
 
 \subsection{微分係数と導関数}
 
+関数の局所的な変化率と線形近似を定量化するのが微分である．まず微分係数と導関数を定義し，Carathéodory の特徴づけを通じて微分の基本公式を統一的に導く．
+
 \begin{definition}[微分可能性]\label{def:01-derivative}
 \index{びぶんかのう@微分可能}\index{びぶんけいすう@微分係数}\index{どうかんすう@導関数}%
 $c\in I$ について，
@@ -22,6 +24,7 @@ $I$ のすべての点で微分可能なとき $f$ は $I$ 上で微分可能で
 合成関数の微分（命題~\ref{prop:01-rules}(4)）を素朴な差分商 $\frac{g(f(x))-g(f(c))}{f(x)-f(c)}\cdot\frac{f(x)-f(c)}{x-c}$ で証明しようとすると，$c$ のいくら近くでも $f(x)=f(c)$ となる点が存在する場合（例：定数関数や振動関数）に $0$ 除算が生じてしまう．次の特徴づけは割り算を回避し，微分法の公式を場合分けなく厳密に証明するための道具である．
 
 \begin{lemma}[Carathéodory の特徴づけ]\label{lem:01-caratheodory}
+\index{Caratheodoryのとくちょうづけ@Carathéodory の特徴づけ}%
 $f$ が $c$ で微分可能であるための必要十分条件は，$c$ で連続な関数 $\varphi\colon I\to\R$ で
 \[
 \forall x\in I\quad f(x)-f(c)=\varphi(x)(x-c)
@@ -81,16 +84,19 @@ $f'$ が微分可能なとき $f''=(f')'$ とし，帰納的に $f^{(n)}=(f^{(n-
 \end{definition}
 
 \begin{proposition}[Leibniz の公式]\label{prop:01-leibniz-rule}
+\index{Leibnizのこうしき@Leibniz の公式}%
 $f,g$ が $n$ 回微分可能ならば
 \[
 (fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}.
 \]
 \end{proposition}
 \begin{proof}
-$n$ についての帰納法と積の微分，$\binom nk+\binom n{k-1}=\binom{n+1}k$．
+$n$ についての帰納法と積の微分，および二項係数の関係式 $\binom nk+\binom n{k-1}=\binom{n+1}k$ により従う．
 \end{proof}
 
 \subsection{平均値の定理}
+
+微分係数は各点での局所的な量であるが，極値での停留条件（Fermat の定理）と Rolle の定理を経由することで，区間全体での関数値の増減や大域的な評価（平均値の定理）へと結びつく．
 
 \begin{definition}[極値]
 \index{きょくだいてん@極大点}\index{きょうぎのきょくだいてん@狭義の極大点}\index{きょくしょうてん@極小点}\index{きょうぎのきょくしょうてん@狭義の極小点}\index{きょくちてん@極値点}%
@@ -98,6 +104,7 @@ $c\in I$ が $f$ の\textbf{極大点}であるとは $\exists\delta>0\ \forall 
 \end{definition}
 
 \begin{proposition}[Fermat]\label{prop:01-extremum}
+\index{Fermatのていり@Fermat の定理}%
 $c$ が $I$ の内点で $f$ の極大点または極小点であり，$f$ が $c$ で微分可能ならば $f'(c)=0$．
 \end{proposition}
 \begin{proof}
@@ -105,13 +112,16 @@ $c$ が $I$ の内点で $f$ の極大点または極小点であり，$f$ が $
 \end{proof}
 
 \begin{theorem}[Rolle の定理]\label{thm:01-rolle}
-$f\in C([a,b])$ が $(a,b)$ で微分可能で $f(a)=f(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=0)$．
+\index{Rolleのていり@Rolle の定理}%
+$a<b$ とし，$f\in C([a,b])$ が $(a,b)$ で微分可能で $f(a)=f(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=0)$．
 \end{theorem}
 \begin{proof}
 最大値・最小値の定理により $f$ は $[a,b]$ で最大値と最小値をとる．両方が端点でとられるならば $f$ は定数で，任意の $c$ で $f'(c)=0$．そうでなければ内点 $c$ で最大または最小となり，Fermat の定理による．
 \end{proof}
 
 \begin{theorem}[平均値の定理]\label{thm:01-mvt}
+\index{へいきんちのていり@平均値の定理}%
+$a<b$ とする．
 \begin{enumerate}
 \item （Lagrange）$f\in C([a,b])$ が $(a,b)$ で微分可能ならば
 \[
@@ -124,11 +134,49 @@ $f\in C([a,b])$ が $(a,b)$ で微分可能で $f(a)=f(b)$ ならば，$\exists 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(2) $h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ とおくと $h(a)=f(b)g(a)-g(b)f(a)=h(b)$．Rolle の定理による．(1) は (2) で $g(x)=x$．
+\begin{itemize}
+\item[(2)] $h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ とおくと $h(a)=f(b)g(a)-g(b)f(a)=h(b)$ となり，Rolle の定理から主張を得る．
+\item[(1)] (2) で $g(x)=x$ とおけばよい．
+\end{itemize}
 \end{proof}
 
+\begin{counterexample}[Rolle の定理・平均値の定理の仮定の必要性]\label{cex:01-mvt}
+$(a,b)$ での微分可能性を $1$ 点でも欠くと結論は成り立たない：$f(x)=|x|$ は $[-1,1]$ 上で連続かつ $f(-1)=f(1)=1$ だが $x=0$ で微分可能でなく，$f'(c)=0$ となる点は存在しない．また端点の連続性を外すと，$f(x)=x$（$0\le x<1$），$f(1)=0$ は $(0,1)$ で微分可能かつ $f(0)=f(1)=0$ だが $f'(x)\equiv 1\ne0$ である．
+\end{counterexample}
+
+Lagrange の平均値の定理の幾何学的意味を図~\ref{fig:01-mvt}に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.05]
+  \draw[->] (-0.3,0) -- (5.5,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,3.2) node[above] {$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  % 曲線 y = f(x)
+  \draw[very thick,black] plot[smooth] coordinates {(0.800,0.700) (1.300,1.249) (1.800,1.660) (2.300,1.956) (2.418,2.012) (2.800,2.160) (3.300,2.294) (3.800,2.380) (4.300,2.441) (4.800,2.500)};
+  \node[above right,font=\small] at (4.35,2.45) {$y=f(x)$};
+  % 割線 (a,f(a)) -- (b,f(b))
+  \draw[dashed,blue!75!black,thick] (0.500,0.565) -- (5.100,2.635);
+  \node[below right,font=\scriptsize,blue!75!black] at (2.85,1.55) {割線（傾き $\dfrac{f(b)-f(a)}{b-a}$）};
+  % 点 c での接線（割線と平行）
+  \draw[red!75!black,thick] (1.100,1.419) -- (3.900,2.679);
+  \node[above left,font=\scriptsize,red!75!black] at (2.35,2.08) {接線（傾き $f'(c)$）};
+  % 垂線と点
+  \draw[dotted,black!60] (0.800,0) -- (0.800,0.700);
+  \draw[dotted,black!60] (2.418,0) -- (2.418,2.012);
+  \draw[dotted,black!60] (4.800,0) -- (4.800,2.500);
+  \fill[blue!75!black] (0.800,0.700) circle (2pt);
+  \fill[blue!75!black] (4.800,2.500) circle (2pt);
+  \fill[red!75!black] (2.418,2.012) circle (2.2pt);
+  \node[below,font=\scriptsize] at (0.800,0) {$a$};
+  \node[below,font=\scriptsize,red!75!black] at (2.418,0) {$c$};
+  \node[below,font=\scriptsize] at (4.800,0) {$b$};
+\end{tikzpicture}
+\caption{Lagrange の平均値の定理（定理~\ref{thm:01-mvt}(1)）の幾何学的解釈．両端点 $(a,f(a))$ と $(b,f(b))$ を結ぶ割線に平行な接線をもつ内点 $c\in(a,b)$ が少なくとも一つ存在する．}\label{fig:01-mvt}
+\end{figure}
+
 \begin{corollary}[導関数の符号と単調性]\label{cor:01-monotone}
-$f\in C(I)$ が $I$ の内部で微分可能とする．
+$f\in C(I)$ が $I$ の内部で微分可能とする（以下，$x$ は $I$ の内点を動く）．
 \begin{enumerate}
 \item $\forall x\ (f'(x)\ge0)\ \Leftrightarrow$ $f$ は単調非減少．
 \item $\forall x\ (f'(x)>0)\ \Rightarrow$ $f$ は狭義単調増加（逆は成り立たない：$x^3$）．
@@ -141,7 +189,8 @@ $x<y$ について平均値の定理から $f(y)-f(x)=f'(c)(y-x)$．(1) の $\Le
 \end{proof}
 
 \begin{theorem}[Darboux の定理]\label{thm:01-darboux}
-$f$ が $[a,b]$ で微分可能（端点では片側）で $f'(a)<\gamma<f'(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=\gamma)$．すなわち導関数は（連続でなくても）中間値の性質をもつ．
+\index{Darbouxのていり@Darboux の定理}%
+$a<b$ とし，$f$ が $[a,b]$ で微分可能（端点では片側）で $f'(a)<\gamma<f'(b)$ ならば，$\exists c\in(a,b)\ (f'(c)=\gamma)$．すなわち導関数は（連続でなくても）中間値の性質をもつ．
 \end{theorem}
 \begin{proof}
 $g(x)=f(x)-\gamma x$ とすると $g'(a)<0<g'(b)$．$g$ は $[a,b]$ で最小値をとる．$g'(a)<0$ から $a$ の右側に $g(a)$ より小さい値があり，$g'(b)>0$ から $b$ の左側に $g(b)$ より小さい値があるので，最小点 $c$ は内点で，$g'(c)=0$．
@@ -153,7 +202,10 @@ $f(x)=x^2\sin(1/x)$（$x\ne0$），$f(0)=0$ は $\R$ 上で微分可能で $f'(0
 
 \subsection{L'Hôpital の定理}
 
+Cauchy の平均値の定理を応用すると，$0/0$ 型や $\infty/\infty$ 型の不定形極限を導関数の比の極限へと帰着させる L'Hôpital の定理が得られる．
+
 \begin{theorem}[L'Hôpital の定理]\label{thm:01-lhopital}
+\index{LHopitalのていり@L'Hôpital の定理}%
 $-\infty\le a<b\le\infty$ とし，$f,g$ は $(a,b)$ で微分可能で $g'(x)\ne0$ とする．$\displaystyle\lim_{x\to a+0}\frac{f'(x)}{g'(x)}=L\in\overline\R$ と仮定し，さらに
 \[
 \text{(i)}\ \lim_{x\to a+0}f(x)=\lim_{x\to a+0}g(x)=0\qquad\text{または}\qquad\text{(ii)}\ \lim_{x\to a+0}|g(x)|=+\infty
@@ -165,9 +217,9 @@ Darboux の定理により $g'$ は定符号（すべての点で $g'>0$ また�
 \[
 \frac{f(x)-f(y)}{g(x)-g(y)}=\frac{f'(t)}{g'(t)}<q\qquad(x<t<y).
 \]
-(i) の場合：$x\to a+0$ として $\frac{f(y)}{g(y)}\le q<r$（$a<y<c$）．
+(i) の場合：$g$ の狭義単調性と $\lim_{x\to a+0}g(x)=0$ から $g(y)\ne0$ であり，$x\to a+0$ として $\frac{f(y)}{g(y)}\le q<r$（$a<y<c$）を得る．
 
-(ii) の場合：$y$ を固定し，$x\to a+0$ で $|g(x)|\to\infty$ なので $a$ に近い $x$ で $g(x)\ne0$，$\frac{g(x)-g(y)}{g(x)}>0$．上の式に $\frac{g(x)-g(y)}{g(x)}$ を掛けて
+(ii) の場合：$y$ を固定し，$x\to a+0$ で $|g(x)|\to\infty$ なので $a$ に十分近い $x$ で $g(x)\ne0$ かつ $\frac{g(x)-g(y)}{g(x)}=1-\frac{g(y)}{g(x)}\to1>0$ となる．よって正の数 $\frac{g(x)-g(y)}{g(x)}$ を上の不等式の両辺に掛けて
 \[
 \frac{f(x)}{g(x)}<q-q\frac{g(y)}{g(x)}+\frac{f(y)}{g(x)}.
 \]
@@ -185,7 +237,10 @@ L'Hôpital の定理は誤用が多いため，次の三点に注意を要する
 
 \subsection{Taylor の定理}
 
+$1$ 次の線形近似を一般化し，高階導関数を用いて関数を多項式で近似するのが Taylor の定理である．ここでは大域的な誤差評価を与える Lagrange の剰余項と，局所的な漸近評価を与える Peano の剰余項を導く．
+
 \begin{theorem}[Taylor の定理]\label{thm:01-taylor}
+\index{Taylorのていり@Taylor の定理}\index{Taylorたこうしき@Taylor 多項式}\index{Lagrangeのじょうよこう@Lagrange の剰余項}%
 $f$ が $I$ 上で $n+1$ 回微分可能とし，$a\in I$ とする．\textbf{Taylor 多項式}を
 \[
 T_n(x)\defeq\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
@@ -200,22 +255,27 @@ $x$ を固定し，$M$ を $f(x)=T_n(x)+M(x-a)^{n+1}$ となるように定め�
 \end{proof}
 
 \begin{corollary}[Peano の剰余項]\label{cor:01-peano}
+\index{Peanoのじょうよこう@Peano の剰余項}%
 $n\ge1$ とし，$f$ が $a$ で $n$ 回微分可能（ある $\delta>0$ について $|x-a|<\delta$ で $n-1$ 回微分可能）ならば
 \[
 \lim_{x\to a}\frac{f(x)-T_n(x)}{(x-a)^n}=0,\qquad\text{すなわち}\quad f(x)=T_n(x)+o\bigl((x-a)^n\bigr).
 \]
 \end{corollary}
 \begin{proof}
-$R=f-T_n$ は $R^{(k)}(a)=0$（$k\le n$）を満たす．$n=1$ ならば主張は微分係数の定義そのものである．$n\ge2$ ならば L'Hôpital の定理を $n-1$ 回適用して $\lim R(x)/(x-a)^n=\lim\frac{R^{(n-1)}(x)}{n!(x-a)}=\frac1{n!}R^{(n)}(a)=0$（最後は微分係数の定義）．
+$R=f-T_n$ は $R^{(k)}(a)=0$（$k\le n$）を満たす．$n=1$ ならば主張は微分係数の定義そのものである．$n\ge2$ のとき，$k=0,\dots,n-2$ に対し $R^{(k)}(a)=0$ かつ $\bigl((x-a)^n\bigr)^{(k)}=\frac{n!}{(n-k)!}(x-a)^{n-k}$ は $0<|x-a|<\delta$ で導関数が $0$ にならないから，片側極限 $x\to a\pm0$ のそれぞれに L'Hôpital の定理（定理~\ref{thm:01-lhopital}）を $n-1$ 回適用でき，$\lim_{x\to a}\frac{R(x)}{(x-a)^n}=\lim_{x\to a}\frac{R^{(n-1)}(x)}{n!(x-a)}=\frac1{n!}R^{(n)}(a)=0$（最後の等号は微分係数の定義）を得る．
 \end{proof}
 
 \begin{remark}[Lagrange 剰余項と Peano 剰余項の使い分け]\label{rem:01-taylor-compare}
-Lagrange の剰余項（定理~\ref{thm:01-taylor}）は $n+1$ 回微分可能性を要する代わりに，有限の $x$ における誤差の具体的な数値上界を与える（大域的・定量的評価）．一方，Peano の剰余項（系~\ref{cor:01-peano}）は点 $a$ での $n$ 回微分可能性という弱い仮定だけで $x\to a$ の局所的な極限計算に使える．たとえば $f(x)=\sqrt{1+x}$（$x\ge 0$）の $a=0$ での $2$ 次 Taylor 多項式は $T_2(x)=1+\frac12 x-\frac18 x^2$ であり，$f'''(\xi)=\frac38(1+\xi)^{-5/2}\le\frac38$（$\xi>0$）から Lagrange 剰余項により
+Lagrange の剰余項（定理~\ref{thm:01-taylor}）は $n+1$ 回微分可能性を要する代わりに，有限の $x$ における誤差の具体的な数値上界を与える（大域的・定量的評価）．一方，Peano の剰余項（系~\ref{cor:01-peano}）は点 $a$ での $n$ 回微分可能性という弱い仮定だけで $x\to a$ の局所的な極限計算に使える．例えば $f(x)=\sqrt{1+x}$（$x\ge 0$）の $a=0$ での $2$ 次 Taylor 多項式は $T_2(x)=1+\frac12 x-\frac18 x^2$ であり，$f'''(\xi)=\frac38(1+\xi)^{-5/2}\le\frac38$（$\xi>0$）から Lagrange 剰余項により
 \[
 \Bigl|\sqrt{1+x}-\Bigl(1+\frac12 x-\frac18 x^2\Bigr)\Bigr|\le\frac{1}{16}x^3\qquad(x\ge 0)
 \]
 という明示的な誤差評価が得られる．
 \end{remark}
+
+\begin{physics}[平衡点まわりの微小振動と Taylor 展開]
+ポテンシャル $V(x)$ の安定な平衡点 $x_0$（$V'(x_0)=0$ かつ $V''(x_0)>0$）の近傍では，Taylor の定理（定理~\ref{thm:01-taylor}）により $V(x)=V(x_0)+\frac12 V''(x_0)(x-x_0)^2+o\bigl((x-x_0)^2\bigr)$ と展開される．この $2$ 次近似が単振動（調和振動子）の普遍性を生み，さらに高次項や Lagrange 剰余項は非線形性（非調和項）の大きさと近似の有効範囲を定量的に評価する根拠を与える．
+\end{physics}
 
 \begin{proposition}[極値の判定]\label{prop:01-extremum-test}
 $f$ が $c$ の近傍で $C^n$ 級（$n\ge2$）で $f'(c)=\dots=f^{(n-1)}(c)=0$, $f^{(n)}(c)\ne0$ とする．$n$ が偶数ならば，$f^{(n)}(c)>0$ のとき $c$ は狭義の極小点，$<0$ のとき狭義の極大点である．$n$ が奇数ならば $c$ は極値点でない．
@@ -225,6 +285,8 @@ Taylor の定理により $f(x)-f(c)=\frac{f^{(n)}(\xi)}{n!}(x-c)^n$ で，$f^{(
 \end{proof}
 
 \subsection{凸関数}
+
+変分問題・不等式評価・解析力学・熱力学に広く現れるのが凸関数である．ここでは凸性の微分による特徴づけと Jensen の不等式を示し，さらに傾きを新たな変数とする Legendre--Fenchel 変換を導入する．
 
 \begin{definition}[凸関数]
 \index{とつ@凸}\index{きょうぎとつ@狭義凸}\index{おう@凹}%
@@ -236,6 +298,7 @@ $f\colon I\to\R$ が\textbf{凸}であるとは
 \end{definition}
 
 \begin{proposition}[凸関数の特徴づけ]\label{prop:01-convex}
+\index{Jensenのふとうしき@Jensen の不等式}%
 \begin{enumerate}
 \item（\textbf{傾きの単調性}）$f$ が凸 $\Leftrightarrow$ $x<y<z$（$\in I$）について
 \[
@@ -257,7 +320,7 @@ $f\colon I\to\R$ が\textbf{凸}であるとは
 
 \emph{接線不等式 $\Rightarrow$ 凸：} $z=(1-t)x+ty$ における接線不等式を $x$ と $y$ に適用し，$(1-t)$ 倍と $t$ 倍を加える．
 \item 系~\ref{cor:01-monotone} と (3)．
-\item $n$ についての帰納法：$t_n<1$ のとき $\sum t_ix_i=(1-t_n)\sum_{i<n}\frac{t_i}{1-t_n}x_i+t_nx_n$．
+\item $n$ についての帰納法による．$t_n=1$ ならば $t_1=\dots=t_{n-1}=0$ で明らか．$t_n<1$ のとき $\sum_{i=1}^n t_ix_i=(1-t_n)\sum_{i=1}^{n-1}\frac{t_i}{1-t_n}x_i+t_nx_n$ に凸性と帰納法の仮定を適用する．
 \end{enumerate}
 \end{proof}
 
@@ -299,11 +362,11 @@ $f$ が $x$ で微分可能とするとき，$f(x)+f^*(p)=px$ ならば $y\mapst
 \[
 (f^*)'(p)=x(p)+p\,x'(p)-f'(x(p))x'(p)=x(p)=(f')^{-1}(p)
 \]
-を得る（ここで $f'(x(p))=p$ を用いた）．$x(p)$ が $C^1$ 級ゆえ $f^*\in C^2(\R)$ かつ $(f^*)''(p)=x'(p)=1/f''(x(p))>0$ である．とくに $\lim_{p\to\pm\infty}(f^*)'(p)=\pm\infty$ ゆえ，平均値の定理（定理~\ref{thm:01-mvt}）より $\lim_{|p|\to\infty}f^*(p)/|p|=+\infty$ となり $f^*$ も超線形増大条件を満たす．したがって $(f^*)^*$ が定まり，任意の $x\in\R$ に対し (1) の等号成立条件から $(f^*)'(p)=x\iff p=f'(x)$ で上限が達成されるため，$(f^*)^*(x)=x f'(x)-f^*(f'(x))=f(x)$ となる．
+を得る（ここで $f'(x(p))=p$ を用いた）．$x(p)$ が $C^1$ 級ゆえ $f^*\in C^2(\R)$ かつ $(f^*)''(p)=x'(p)=1/f''(x(p))>0$ である．とくに $\lim_{p\to\pm\infty}(f^*)'(p)=\pm\infty$ である．任意の $M>0$ に対し $(f^*)'(t)\ge M$（$t\ge p_0$）となる $p_0>0$ を選べば，平均値の定理（定理~\ref{thm:01-mvt}）より $p>p_0$ で $f^*(p)\ge f^*(p_0)+M(p-p_0)$ となり $\lim_{p\to+\infty}f^*(p)/p=+\infty$ を得る（$p\to-\infty$ も同様）．ゆえに $f^*$ も超線形増大条件を満たす．したがって $(f^*)^*$ が定まり，任意の $x\in\R$ に対し (1) の等号成立条件から $(f^*)'(p)=x\iff p=f'(x)$ で上限が達成されるため，$(f^*)^*(x)=x f'(x)-f^*(f'(x))=f(x)$ となる．
 \end{enumerate}
 \end{proof}
 
-凸関数の接線不等式と Legendre--Fenchel 変換の幾何学的意味を図\ref{fig:01-legendre}に示す．
+凸関数の接線不等式と Legendre--Fenchel 変換の幾何学的意味を図~\ref{fig:01-legendre}に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -337,13 +400,24 @@ $f$ が $x$ で微分可能とするとき，$f(x)+f^*(p)=px$ ならば $y\mapst
 \end{enumerate}
 \end{example}
 
+\begin{physics}[解析力学・熱力学における凸性と Legendre 変換]
+速度 $\dot q$ に関して凸な Lagrangian $L(q,\dot q)$ に対する Legendre--Fenchel 変換は正準運動量 $p=\partial L/\partial\dot q$ を独立変数とする Hamiltonian $H(q,p)$ を定め（\chref{ch:33}，\chref{ch:35}），その対合性 $(L^*)^*=L$ が両定式化の等価性を支える．同様に熱力学では，内部エネルギーの凸性（あるいはエントロピーの凹性）が熱力学的安定性を表し，Legendre 変換が Helmholtz 自由エネルギーや Gibbs 自由エネルギーなどの熱力学ポテンシャルを相互に結びつける（\chref{ch:46}）．
+\end{physics}
+
 \subsection*{\S\ref{sec:01-5} の演習}
 
 \begin{exercise}\label{ex:01-s5-deriv}
-(a) $f(x)=|x|^3$ は $C^2$ 級だが 3 回微分可能でないことを示せ．(b) $f(x)=x^2$（$x\in\Q$），$0$（$x\notin\Q$）は $0$ でのみ微分可能であることを示せ．
+次を示せ．
+\begin{enumerate}
+\item[(a)] $f(x)=|x|^3$ は $C^2$ 級だが $3$ 回微分可能でない．
+\item[(b)] $f(x)=x^2$（$x\in\Q$），$0$（$x\notin\Q$）は $0$ でのみ微分可能である．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-(a) $f'(x)=3x|x|$, $f''(x)=6|x|$ で，$f''$ は $0$ で微分可能でない．(b) $|f(h)/h|\le|h|\to0$．$c\ne0$ では $f$ は不連続．
+\begin{enumerate}
+\item[(a)] $f'(x)=3x|x|$，$f''(x)=6|x|$ であり，$f''$ は $0$ で微分可能でない．
+\item[(b)] $x=0$ では $|f(h)/h|\le|h|\to0$ より $f'(0)=0$．$c\ne0$ では $f$ は不連続なので微分可能でない．
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:01-s5-lhopital}

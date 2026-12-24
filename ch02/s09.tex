@@ -4,6 +4,8 @@
 
 \subsection{トレース}
 
+行列式と並び，基底の取り換えに対して不変な最も基本的な線形不変量がトレースである．
+
 \begin{definition}[トレース]\label{def:02-trace}
 \index{とれーす@トレース}%
 $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ と定める．
@@ -24,7 +26,7 @@ $A=(a_{ij})\in M_n$ の\textbf{トレース}を $\tr A\defeq\sum_{j=1}^na_{jj}$ 
 \begin{enumerate}
 \item $\tr(AB)=\sum_i\sum_ja_{ij}b_{ji}=\sum_j\sum_ib_{ji}a_{ij}=\tr(BA)$．
 \item $\tr(P^{-1}(AP))=\tr((AP)P^{-1})$．
-\item 上三角化（定理~\ref{thm:02-upper-tri}）．
+\item 上三角基底（定理~\ref{thm:02-upper-tri}）では表現行列の対角成分が重複を込めて固有値 $\lambda_1,\dots,\lambda_n$ に一致し，トレースと行列式は基底によらないため $\tr T=\sum_{j=1}^n\lambda_j$，$\det T=\prod_{j=1}^n\lambda_j$ を得る．
 \item $\ip{e_j}{Te_j}$ は表現行列の $(j,j)$ 成分．
 \end{enumerate}
 \end{proof}
@@ -41,6 +43,8 @@ $[A,B]\defeq AB-BA$（\textbf{交換子}）について $\tr[A,B]=0$．したが
 \end{remark}
 
 \subsection{行列のノルム}
+
+行列の列や冪級数（Neumann 級数や行列指数関数）の収束を厳密に扱うため，作用素ノルムと有限次元におけるノルムの同値性，さらにスペクトル半径公式を導入する．
 
 \begin{definition}[作用素ノルム]\label{def:02-opnorm}
 \index{さようそのるむ@作用素ノルム}%
@@ -61,10 +65,9 @@ $\K^n$ に標準内積のノルム $\norm x=(\sum|x_j|^2)^{1/2}$ を入れる．
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item (3) Cauchy--Schwarz により $|(Ax)_i|^2\le\sum_j|a_{ij}|^2\norm x^2$ で $\norm{Ax}^2\le\sum_{i,j}|a_{ij}|^2\norm x^2$．$|a_{ij}|=|\ip{e_i}{Ae_j}|\le\norm A$．達成：単位球面 $\{\norm x=1\}$ 上で上限に近づく点列の成分ごとに Bolzano--Weierstrass の定理を繰り返し適用して収束部分列をとり，$x\mapsto\norm{Ax}$ の連続性を用いる．
-\item 三角不等式は $\norm{(A+B)x}\le\norm{Ax}+\norm{Bx}$．$\norm{ABx}\le\norm A\norm{Bx}\le\norm A\norm B\norm x$．
-
-(4) $A=0$ ならば特異値の集合は空で $\norm{A^*}=\norm A=\norm{A^*A}=0=\max(\{0\}\cup\{s_j\})$．$A\ne0$ のとき，$\norm{Ax}^2=\ip x{A^*Ax}$ で，$A^*A\ge0$ は非零なので最大固有値 $s_1^2>0$（$s_1>0$ は最大特異値）をもち，スペクトル分解から $\ip x{A^*Ax}\le s_1^2\norm x^2$（等号は単位固有ベクトル）となる．よって $\norm A=s_1=\max(\{0\}\cup\{s_j\})$．$A^*$ の特異値は $A$ と同じ（$AA^*$ と $A^*A$ の正の固有値 $\mu>0$ は一致：$A^*Av=\mu v$（$v\ne0$）$\Rightarrow$ $\norm{Av}^2=\mu\norm v^2>0$ より $Av\ne0$ で $AA^*(Av)=\mu Av$）なので $\norm{A^*}=\norm A$．また $A^*A$ は自己共役で固有値はすべて非負なので $\norm{A^*A}=s_1^2=\norm A^2$．$\K=\C$ で $A$ が正規（または $\K=\R$ で $A$ が対称）ならば，系~\ref{cor:02-functional-calculus} で $f(z)=z$ とおいて $\norm A=\max\{|\lambda|\st\lambda\in\sigma(A)\}$ を得る．
+\item[(1), (3)] Cauchy--Schwarz により $|(Ax)_i|^2\le\sum_j|a_{ij}|^2\norm x^2$ で $\norm{Ax}^2\le\sum_{i,j}|a_{ij}|^2\norm x^2$．$|a_{ij}|=|\ip{e_i}{Ae_j}|\le\norm A$．達成：単位球面 $\{\norm x=1\}$ 上で上限に近づく点列の成分ごとに Bolzano--Weierstrass の定理を繰り返し適用して収束部分列をとり，$x\mapsto\norm{Ax}$ の連続性を用いる．
+\item[(2)] 三角不等式は $\norm{(A+B)x}\le\norm{Ax}+\norm{Bx}$．$\norm{ABx}\le\norm A\norm{Bx}\le\norm A\norm B\norm x$．
+\item[(4)] $A=0$ ならば特異値の集合は空で $\norm{A^*}=\norm A=\norm{A^*A}=0=\max(\{0\}\cup\{s_j\})$．$A\ne0$ のとき，$\norm{Ax}^2=\ip x{A^*Ax}$ で，$A^*A\ge0$ は非零なので最大固有値 $s_1^2>0$（$s_1>0$ は最大特異値）をもち，スペクトル分解から $\ip x{A^*Ax}\le s_1^2\norm x^2$（等号は単位固有ベクトル）となる．よって $\norm A=s_1=\max(\{0\}\cup\{s_j\})$．$A^*$ の特異値は $A$ と同じ（$AA^*$ と $A^*A$ の正の固有値 $\mu>0$ は一致：$A^*Av=\mu v$（$v\ne0$）$\Rightarrow$ $\norm{Av}^2=\mu\norm v^2>0$ より $Av\ne0$ で $AA^*(Av)=\mu Av$）なので $\norm{A^*}=\norm A$．また $A^*A$ は自己共役で固有値はすべて非負なので $\norm{A^*A}=s_1^2=\norm A^2$．$\K=\C$ で $A$ が正規（または $\K=\R$ で $A$ が対称）ならば，系~\ref{cor:02-functional-calculus} で $f(z)=z$ とおいて $\norm A=\max\{|\lambda|\st\lambda\in\sigma(A)\}$ を得る．
 \end{enumerate}
 \end{proof}
 
@@ -84,6 +87,10 @@ $\K=\R$ または $\C$ 上の有限次元線形空間 $V$ 上の関数 $N\colon 
 $V=\{0\}$ のときは $c=C=1$ で自明なので，以下 $n\defeq\dim V\ge1$ とする．$V$ の基底 $(e_1,\dots,e_n)$ を固定し $\norm x_2\defeq(\sum_{j=1}^n|x_j|^2)^{1/2}$（$x=\sum_j x_j e_j$）とおく．任意のノルム $N$ に対し三角不等式と Cauchy--Schwarz の不等式から $|N(x)-N(y)|\le N(x-y)\le\sum_{j=1}^n|x_j-y_j|N(e_j)\le\bigl(\sum_{j=1}^n N(e_j)^2\bigr)^{1/2}\norm{x-y}_2$ が成り立つため，$N$ は $\norm\cdot_2$ に関して連続である．単位球面 $S\defeq\{x\in V\st\norm x_2=1\}$ は有界閉集合であるから，任意の点列が成分ごとの Bolzano--Weierstrass の定理により収束部分列をもち（極限も $S$ に属する），$N$ は $S$ 上で最大値 $M_N$ と最小値 $m_N>0$（$0\notin S$）をとる（\chref{ch:01} 定理~\ref{thm:01-evt} と同様）．斉次性よりすべての $x\in V$ で $m_N\norm x_2\le N(x)\le M_N\norm x_2$ となるから，二つのノルム $\norm\cdot_a,\norm\cdot_b$ を $\norm\cdot_2$ を介して比べれば $c\defeq m_b/M_a$，$C\defeq M_b/m_a$ が求める定数を与える．
 \end{proof}
 
+\begin{counterexample}[無限次元ではノルムの同値性が成り立たない]
+無限次元実線形空間 $C([0,1];\R)$ 上の二つのノルム $\norm f_\infty\defeq\max_{x\in[0,1]}|f(x)|$ と $\norm f_1\defeq\int_0^1|f(x)|\,\dd x$ について，関数列 $f_k(x)\defeq x^k$（$k\ge 1$）をとると $\norm{f_k}_\infty=1$ である一方 $\norm{f_k}_1=\frac{1}{k+1}\to0$ となる．したがってすべての $f$ に対して $c\norm f_\infty\le\norm f_1$ を満たす正定数 $c>0$ は存在せず，定理~\ref{thm:02-norm-equiv} の有限次元仮定が不可欠であることがわかる．
+\end{counterexample}
+
 \begin{definition}[行列の列の収束]
 \index{しゅうそくする@収束する}%
 $M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ であることをいう．命題~\ref{prop:02-opnorm}(3)（および定理~\ref{thm:02-norm-equiv}）により，これは各成分の収束と同値である．距離 $d(A,B)\defeq\norm{A-B}$ により $M_n$ は完備距離空間（後の \chref{ch:05} 定義~\ref{def:01-metric}，\ref{def:01-metric-conv}）をなす（$\K^{n^2}$ と同じ完備性をもつ）．級数 $\sum A_k$ は $\sum\norm{A_k}<\infty$ ならば（成分ごとに絶対収束して）収束する．
@@ -92,6 +99,7 @@ $M_n$ の列 $A_k$ が $A$ に\textbf{収束する}とは $\norm{A_k-A}\to0$ で
 実数の幾何級数 $(1-r)^{-1}=\sum_{k=0}^\infty r^k$（$|r|<1$；\chref{ch:01} 例~\ref{ex:01-geometric}）を行列へ一般化したのが次の Neumann 級数である．
 
 \begin{proposition}[Neumann 級数]\label{prop:02-neumann}
+\index{Neumannきゅうすう@Neumann 級数}%
 $\norm A<1$ ならば $I-A$ は可逆で
 \[
 (I-A)^{-1}=\sum_{k=0}^\infty A^k,\qquad\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.
@@ -99,7 +107,7 @@ $\norm A<1$ ならば $I-A$ は可逆で
 したがって可逆行列の全体 $\GL(n,\K)$（一般線形群；後の \chref{ch:07} \S\ref{sec:07-1} 参照）は距離空間 $M_n$ の開集合（後の \chref{ch:05} \S\ref{sec:01-9}）で，$A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
-$\norm{A^k}\le\norm A^k$ なので級数は収束し，$(I-A)\sum_{k\le N}A^k=I-A^{N+1}\to I$．同様に右からも．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
+$\norm{A^k}\le\norm A^k$（命題~\ref{prop:02-opnorm}(2)）より $\sum_{k=0}^\infty\norm{A^k}\le\frac{1}{1-\norm A}<\infty$ なので級数 $S\defeq\sum_{k=0}^\infty A^k$ は収束し $\norm S\le\frac{1}{1-\norm A}$ を満たす．部分和について $(I-A)\sum_{k=0}^N A^k=\bigl(\sum_{k=0}^N A^k\bigr)(I-A)=I-A^{N+1}\to I$（$\norm{A^{N+1}}\le\norm A^{N+1}\to0$）より $S=(I-A)^{-1}$ である．$A$ が可逆で $\norm H<\norm{A^{-1}}^{-1}$ ならば $A+H=A(I+A^{-1}H)$ は可逆で，
 \[
 \norm{(A+H)^{-1}-A^{-1}}\le\norm{A^{-1}}\sum_{k\ge1}\norm{A^{-1}H}^k\le\frac{\norm{A^{-1}}^2\norm H}{1-\norm{A^{-1}}\norm H}\to0\quad(H\to0).
 \]
@@ -130,10 +138,11 @@ r(A)\le\norm A_*,\qquad\lim_{k\to\infty}\norm{A^k}_*^{1/k}=r(A)
 実区間 $I\subset\R$ 上の $\C$ 値関数 $f=u+\ii v$（$u,v\colon I\to\R$）の微分を成分ごとに $f'(t)\defeq u'(t)+\ii v'(t)$ と定め，同様に $M_n(\K)$ 値関数 $A(t)=(a_{ij}(t))$ や $\K^m$ 値関数 $x(t)=(x_i(t))$ の微分可能性および導関数 $A'(t)=(a'_{ij}(t))$, $x'(t)=(x'_i(t))$ も成分ごとに定める（$M_n(\K)$ のノルムは成分の最大値と同値なので $\lim_{h\to0}\frac{A(t+h)-A(t)}{h}=A'(t)$ と同値である）．このとき線形性，積の微分法則 $(AB)'=A'B+AB'$，および複素係数冪級数の項別微分（実部と虚部に \chref{ch:01} 定理~\ref{thm:01-power-series} を適用）がそのまま成り立つ．
 
 \begin{theorem}[行列の指数関数]\label{thm:02-exp}
+\index{ぎょうれつのしすうかんすう@行列の指数関数}%
 $A,B\in M_n$ とする．
 \begin{enumerate}
 \item $e^A\defeq\sum_{k=0}^\infty\dfrac{A^k}{k!}$ は収束し，$\norm{e^A}\le e^{\norm A}$．
-\item $AB=BA$ ならば $e^{A+B}=e^Ae^B$．特に $e^A$ は可逆で $(e^A)^{-1}=e^{-A}$，$e^{(s+t)A}=e^{sA}e^{tA}$．
+\item $AB=BA$ ならば $e^{A+B}=e^Ae^B$．とくに $e^A$ は可逆で $(e^A)^{-1}=e^{-A}$，$e^{(s+t)A}=e^{sA}e^{tA}$．
 \item $t\mapsto e^{tA}$ は $\R$ 上で微分可能で $\dfrac{\dd}{\dd t}e^{tA}=Ae^{tA}=e^{tA}A$．
 \item $\det e^A=e^{\tr A}$．
 \item $e^{P^{-1}AP}=P^{-1}e^AP$，$(e^A)^*=e^{A^*}$．$A$ が歪 Hermite（$A^*=-A$）ならば $e^A$ はユニタリ，$A$ が Hermite ならば $e^A$ は正定値．
@@ -160,7 +169,7 @@ x'(t)=Ax(t),\qquad x(0)=x_0
 の $\R$ 上の微分可能な解は $x(t)=e^{tA}x_0$ ただ一つである．
 \end{corollary}
 \begin{proof}
-存在は定理 (3)．一意性：解 $x$ について $y(t)=e^{-tA}x(t)$ は $y'=-Ae^{-tA}x+e^{-tA}Ax=0$（積の微分は成分ごと）なので定数 $y(0)=x_0$．
+存在は定理~\ref{thm:02-exp}(3) から従う．一意性：任意の解 $x$ に対し $y(t)\defeq e^{-tA}x(t)$ とおくと積の微分法（成分ごと）と定理~\ref{thm:02-exp}(3) より $y'(t)=-e^{-tA}Ax(t)+e^{-tA}Ax(t)=0$ となるため，$y$ は各成分が定数であり $e^{-tA}x(t)=y(0)=x_0$，よって $x(t)=e^{tA}x_0$ である．
 \end{proof}
 
 \begin{proposition}[非斉次線形常微分方程式と Duhamel の公式]\label{prop:02-duhamel}
@@ -192,6 +201,7 @@ x(t)=e^{tA}x_0+\int_0^t e^{(t-s)A}f(s)\,\dd s
 一般の非可換な行列では $e^A e^B\ne e^{A+B}$ となる（演習~\ref{ex:02-s9-noncommute}）が，ステップ幅を $1/m$ に細分すると $e^{A/m}e^{B/m}$ と $e^{(A+B)/m}$ のずれは $O(1/m^2)$ に抑えられる．これを $m$ 回繰り返しても累積誤差は $m\cdot O(1/m^2)=O(1/m)\to0$ となるため，極限で $e^{A+B}$ が回復する．
 
 \begin{theorem}[Lie--Trotter の積公式]\label{thm:02-trotter}
+\index{Lie--Trotterのせきこうしき@Lie--Trotter の積公式}%
 任意の $A,B\in M_n$ について
 \[
 e^{A+B}=\lim_{m\to\infty}\bigl(e^{A/m}e^{B/m}\bigr)^m.
@@ -209,7 +219,33 @@ X_m-Y_m=R(B/m)+\frac{AB}{m^2}+\frac AmR(B/m)+R(A/m)e^{B/m}-R\bigl((A+B)/m\bigr)
 $Y_m^m=e^{A+B}$（定理 (2)）．
 \end{proof}
 
+非可換な $A,B$ に対する Lie--Trotter 近似の幾何的イメージを図~\ref{fig:02-trotter} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (Target) at (6.0,3.0);
+  % Smooth target trajectory exp(t(A+B))
+  \draw[very thick, blue!75!black, ->] (O) .. controls (2.2,1.6) and (4.0,2.4) .. (Target)
+    node[above right, font=\small] {$e^{A+B}$};
+  % Coarse m=1 path: e^B then e^A (misses Target)
+  \draw[dashed, thick, gray!80!black, ->] (O) -- (3.8,0.4) node[midway, below, font=\scriptsize] {$e^B$};
+  \draw[dashed, thick, gray!80!black, ->] (3.8,0.4) -- (5.2,3.4) node[midway, right, font=\scriptsize] {$e^A$};
+  \fill[gray!80!black] (5.2,3.4) circle (1.6pt) node[above, font=\scriptsize] {$e^A e^B$（$m=1$）};
+  % Fine m=4 zig-zag path closely tracking Target
+  \draw[thick, red!75!black] (0,0) -- (1.1,0.15) -- (1.45,0.88) -- (2.55,1.05) -- (2.92,1.72) -- (4.02,1.90) -- (4.42,2.48) -- (5.52,2.62) -- (5.85,3.12);
+  \fill[red!75!black] (5.85,3.12) circle (1.6pt);
+  \node[red!75!black, font=\scriptsize, align=left] at (2.25,2.45) {$(e^{A/m}e^{B/m})^m$\\（細分すると誤差 $O(1/m)$）};
+  \fill (O) circle (1.8pt) node[below left, font=\small] {$I$};
+  \fill[blue!75!black] (Target) circle (1.8pt);
+\end{tikzpicture}
+\caption{Lie--Trotter の積公式（定理~\ref{thm:02-trotter}）の概念図．非可換な場合 $m=1$ の $e^Ae^B$ は $e^{A+B}$ からずれるが，$e^{A/m}$ と $e^{B/m}$ を交互に $m$ 回細分して適用すると誤差は $O(1/m)$ で $0$ に収束する．}
+\label{fig:02-trotter}
+\end{figure}
+
 \begin{proposition}[行列の対数]\label{prop:02-log}
+\index{ぎょうれつのたいすう@行列の対数}%
 $\norm{A-I}<1$ ならば $\log A\defeq\sum_{k\ge1}\frac{(-1)^{k+1}}k(A-I)^k$ は収束し $e^{\log A}=A$．
 \end{proposition}
 \begin{proof}
@@ -225,6 +261,10 @@ F'(t)=-(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}+(I+tX)^{-1}X(I+tX)^{-1}e^{L(t)}=0.
 \]
 よって $F$ の各成分は定数で，$F(1)=F(0)=I$，すなわち $e^{\log A}=e^{L(1)}=I+X=A$．
 \end{proof}
+
+\begin{counterexample}[実指数写像は $\det>0$ の実行列全体への全射ではない]
+$A=\mathrm{diag}(-1,-2)\in M_2(\R)$ は $\det A=2>0$ だが，$A=e^X$ となる実行列 $X\in M_2(\R)$ は存在しない．実際，もし $A=e^X$ ならば $X$ の固有値 $\lambda_1,\lambda_2\in\C$ は $\{e^{\lambda_1},e^{\lambda_2}\}=\{-1,-2\}$ を満たす（定理~\ref{thm:02-exp}(4) 証明の上三角化）．実数 $r$ に対し $e^r>0$ なので $\lambda_1,\lambda_2$ はともに非実数であり，実行列の非実固有値は複素共役対 $\lambda_2=\bar\lambda_1$ をなすため $|e^{\lambda_2}|=e^{\Re\lambda_2}=e^{\Re\lambda_1}=|e^{\lambda_1}|$ となるが，これは $|-1|=1\ne 2=|-2|$ に矛盾する．
+\end{counterexample}
 
 \begin{proposition}[Hadamard の補題と交換子 2 次展開]\label{prop:02-hadamard-bch}
 \index{Hadamardのほだい@Hadamard の補題}%
@@ -261,6 +301,10 @@ e^{-tA}e^{-tB} &= I-t(A+B)+\frac{t^2}{2}(A^2+2AB+B^2)+O(t^3)
 となり，$e^{\log(e^{tA}e^{tB})}=e^{tA}e^{tB}$ から第 2 式が従う．
 \end{enumerate}
 \end{proof}
+
+\begin{physics}[時間発展演算子・Trotter 分解と Heisenberg 描像]
+量子力学（\chref{ch:54}）の Schrödinger 方程式 $\ii\hbar\psi'(t)=H\psi(t)$ は，自己共役な Hamiltonian $H$ に対する歪 Hermite 行列 $-\ii H/\hbar$ を用いて系~\ref{cor:02-linear-ode} の解 $\psi(t)=e^{-\ii tH/\hbar}\psi(0)$ を与え，定理~\ref{thm:02-exp}(5) により時間発展演算子 $U(t)=e^{-\ii tH/\hbar}$ のユニタリ性（確率保存）が保証される．さらに $H=T+V$ のような非可換な和に対する Lie--Trotter の積公式（定理~\ref{thm:02-trotter}）は経路積分や量子シミュレーション（Trotter 化）の有限次元原型であり，Hadamard の補題（命題~\ref{prop:02-hadamard-bch}(1)）は Heisenberg 描像における観測量の時間発展 $e^{\ii tH/\hbar}Ae^{-\ii tH/\hbar}$ の交換子展開を与える．
+\end{physics}
 
 \subsection*{\S\ref{sec:02-9} の演習}
 

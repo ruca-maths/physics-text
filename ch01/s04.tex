@@ -4,6 +4,8 @@
 
 \subsection{関数の極限}
 
+数列の極限を実数変数の関数へ拡張するには，変数 $x$ を任意の近さまで近づけられる点（集積点）を定義域の側で特定する必要がある．まず集積点と関数の極限，および漸近挙動を表す Landau の記号を導入する．
+
 \begin{definition}[集積点]
 \index{しゅうせきてん@集積点}\index{こりつてん@孤立点}%
 $c\in\R$ が $D$ の\textbf{集積点}であるとは
@@ -14,7 +16,7 @@ $c\in\R$ が $D$ の\textbf{集積点}であるとは
 \end{definition}
 
 \begin{definition}[関数の極限]\label{def:01-func-limit}
-\index{かんすうのきょくげん@関数の極限}%
+\index{かんすうのきょくげん@関数の極限}\index{かたがわきょくげん@片側極限}%
 $c$ を $D$ の集積点，$L\in\R$ とする．
 \[
 \lim_{x\to c}f(x)=L\quad\defiff\quad\forall\varepsilon>0\ \ \exists\delta>0\ \ \forall x\in D\ \ \bigl(0<|x-c|<\delta\ \Rightarrow\ |f(x)-L|<\varepsilon\bigr).
@@ -74,7 +76,7 @@ $x\to 0$ では $\frac{x^2}{x}=x\to 0$ より $x^2=o(x)$ であり，$x^2+2x\sim
 \item $f_1=o(g),f_2=O(h)$ のとき $|f_2|\le C|h|$（$C>0$ としてよい）なら，任意の $\varepsilon>0$ に $\varepsilon/C$ をとって $|f_1|\le(\varepsilon/C)|g|$ となる近傍で $|f_1 f_2|\le\varepsilon|gh|$．$O\cdot O$ も同様．
 \item 穴あき近傍で $g(x)\ne0$ のもとで $\bigl|\frac{f(x)}{g(x)}-1\bigr|\le\varepsilon\iff|f(x)-g(x)|\le\varepsilon|g(x)|$ であるから三者は同値．
 \item $0<|y-d|<\eta\Rightarrow|f(y)|\le C|g(y)|$ となる $\eta,C$ をとれば，$u(x)\to d$ かつ $u(x)\ne d$ より $0<|x-c|<\delta\Rightarrow 0<|u(x)-d|<\eta$ となる $\delta>0$ があり，$|f(u(x))|\le C|g(u(x))|$ を得る（$o$，$\sim$ も同様）．
-（注意：たとえば $x\to0$ で $x^2=O(x)$ かつ $x=O(x)$ であるが $O(x)=x^2$ とは書けないように，「$=$」はクラスへの帰属を表す非対称な記号である．）
+（注意：例えば $x\to0$ で $x^2=O(x)$ かつ $x=O(x)$ であるが $O(x)=x^2$ とは書けないように，「$=$」はクラスへの帰属を表す非対称な記号である．）
 \end{enumerate}
 \end{proof}
 
@@ -98,15 +100,16 @@ $c$ を $D$ の集積点とする．次は同値である．
 $c$ を $D$ の集積点とし，$\lim_{x\to c}f(x)=L$, $\lim_{x\to c}g(x)=M$ とする．
 \begin{enumerate}
 \item $\lim(f+g)=L+M$，$\lim fg=LM$；$M\ne0$ ならば $\lim f/g=L/M$（$g(x)\ne0$ となる $x$ の集合上で）．
-\item $c$ のある近傍で $f\le g$ ならば $L\le M$．
-\item $f\le h\le g$ で $L=M$ ならば $\lim_{x\to c}h(x)=L$．
+\item $c$ のある穴あき近傍で $f\le g$ ならば $L\le M$．
+\item $c$ のある穴あき近傍で $f\le h\le g$ かつ $L=M$ ならば $\lim_{x\to c}h(x)=L$．
 \item（Cauchy の条件）$\lim_{x\to c}f(x)$ が存在する $\Leftrightarrow$ $\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in D\ \bigl(0<|x-c|,|y-c|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon\bigr)$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)--(3) は命題~\ref{prop:01-seq-limit} と数列の場合（命題~\ref{prop:01-limits}，\ref{prop:01-limit-arith}）．
-
-(4) $\Rightarrow$ は三角不等式．$\Leftarrow$：$x_n\to c$（$x_n\ne c$）について $(f(x_n))$ は Cauchy 列なので収束する．二つの数列 $(x_n),(y_n)$ について極限が一致することは，交互に並べた列 $x_0,y_0,x_1,y_1,\dots$ に同じ議論を適用すれば分かる．命題~\ref{prop:01-seq-limit} による．
+\begin{itemize}
+\item[(1)--(3)] 命題~\ref{prop:01-seq-limit} と数列の場合（命題~\ref{prop:01-limits}，\ref{prop:01-limit-arith}）より直ちに従う．
+\item[(4)] $\Rightarrow$：極限 $L$ が存在すれば，任意の $\varepsilon>0$ に対し $\varepsilon/2$ に対する $\delta>0$ をとることで，三角不等式より $|f(x)-f(y)|\le|f(x)-L|+|f(y)-L|<\varepsilon$ を得る．$\Leftarrow$：$x_n\in D\setminus\{c\}$, $x_n\to c$ とすると，仮定から $(f(x_n))$ は Cauchy 列となり $\R$ の完備性（定理~\ref{thm:01-cauchy}）により収束する．別の列 $(y_n)$ に対しても，交互に並べた列 $x_0,y_0,x_1,y_1,\dots$ が $c$ に収束するため像の列も収束し，二つの部分列 $(f(x_n)),(f(y_n))$ の極限は一致する．よって命題~\ref{prop:01-seq-limit} より $\lim_{x\to c}f(x)$ が存在する．
+\end{itemize}
 \end{proof}
 
 \begin{proposition}[単調関数の片側極限]\label{prop:01-monotone-limit}
@@ -120,6 +123,8 @@ $s=\sup_{x<c}f(x)$ は $f(c)$ を上界にもつので存在する．$\varepsilo
 \end{proof}
 
 \subsection{連続関数}
+
+関数の極限値がその点での関数値に一致するとき，関数はその点で連続であるという．ここでは連続性の定義と四則・合成に関する保存性，および不連続性の典型例を確認する．
 
 \begin{definition}[連続性]\label{def:01-continuity}
 \index{れんぞく@連続}%
@@ -143,9 +148,9 @@ $c$ が $D$ の集積点ならば，$f$ が $c$ で連続であることは $\li
 \begin{proof}
 \begin{enumerate}
 \item 命題~\ref{prop:01-seq-limit} の証明と同じ（$x_n=c$ を許してよい）．
-\item (1) と命題~\ref{prop:01-limit-arith}．$\max\{f,g\}=\frac12(f+g+|f-g|)$．
-\item $\varepsilon$ に対し $g$ の連続性から $\eta$，$f$ の連続性から $\eta$ に対する $\delta$ をとる．
-\item 恒等関数と定数関数は連続で，(2) から．冪根は命題~\ref{prop:01-limit-arith}(3) と (1)．
+\item (1) と命題~\ref{prop:01-limit-arith}による．なお $\max\{f,g\}=\frac12(f+g+|f-g|)$ である．
+\item $\varepsilon$ に対し $g$ の連続性から $\eta$ を，$f$ の連続性から $\eta$ に対する $\delta$ をとればよい．
+\item 恒等関数と定数関数は連続であり，(2) より多項式関数と有理関数の連続性が従う．冪根については命題~\ref{prop:01-limit-arith}(3) と (1) による．
 \end{enumerate}
 \end{proof}
 
@@ -159,7 +164,10 @@ $c$ が $D$ の集積点ならば，$f$ が $c$ で連続であることは $\li
 
 \subsection{中間値の定理}
 
+実数の連続性公理（上限の存在）と関数の連続性が結びつくことで，区間上の連続関数は途切れることなく中間値をとる．これは方程式の実解の存在保証や不動点定理の基礎となる．
+
 \begin{theorem}[中間値の定理]\label{thm:01-ivt}
+\index{ちゅうかんちのていり@中間値の定理}%
 $f\colon[a,b]\to\R$ が連続で，$f(a)<\gamma<f(b)$ または $f(a)>\gamma>f(b)$ ならば
 \[
 \exists c\in(a,b)\ \ \bigl(f(c)=\gamma\bigr).
@@ -176,16 +184,27 @@ $f(c)>\gamma$ と仮定すると $c>a$ で，$\delta>0$ が存在して $|x-c|<\
 \begin{enumerate}
 \item 区間 $I$ 上の連続関数の像 $f(I)$ は区間である．
 \item 奇数次の実係数多項式 $p(x)$ は\textbf{実根}\index{じっこん@実根}（$p(c)=0$ となる $c\in\R$）をもつ．
-\item 連続関数 $f\colon[a,b]\to[a,b]$ は不動点 $f(c)=c$ をもつ．
+\item 連続関数 $f\colon[a,b]\to[a,b]$ は\textbf{不動点}\index{ふどうてん@不動点} $f(c)=c$ をもつ．
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-(1) 命題~\ref{prop:01-interval} と中間値の定理．(2) $p(x)=x^n+\dots$（$n$ 奇数）は $x\to\pm\infty$ で $\pm\infty$ に発散する（$p(x)/x^n\to1$）ので，符号の異なる値をとる．(3) $g(x)=f(x)-x$ は $g(a)\ge0\ge g(b)$．
+\begin{enumerate}
+\item 命題~\ref{prop:01-interval} と中間値の定理による．
+\item 最高次係数 $a_n\ne0$ で割って $p(x)=x^n+\dots$（$n$ 奇数）としてよい．$x\to\pm\infty$ で $p(x)/x^n\to1$ ゆえ $p(x)\to\pm\infty$ となり，符号の異なる $2$ 点が存在するから中間値の定理により実根をもつ．
+\item $g(x)=f(x)-x$ は $g(a)\ge0\ge g(b)$ を満たす．$g(a)=0$ または $g(b)=0$ ならば端点が不動点であり，そうでなければ $g(a)>0>g(b)$ ゆえ中間値の定理から $c\in(a,b)$ で $g(c)=0$ となる．
+\end{enumerate}
 \end{proof}
+
+\begin{counterexample}[中間値の定理の仮定の必要性]\label{cex:01-ivt}
+連続性を欠く関数 $f(x)=-1$（$x<0$），$f(x)=1$（$x\ge0$）は $[-1,1]$ 上で $f(-1)=-1<0<1=f(1)$ だが値 $0$ をとらない．また定義域が区間でない $D=[-1,0)\cup(0,1]$ 上では，$f(x)=x/|x|$ は $D$ 上で連続だが中間値 $0$ をとらない．
+\end{counterexample}
 
 \subsection{最大値・最小値の定理}
 
+有界閉区間上の連続関数は大域的な最大値・最小値を必ず達成する．本小節では Weierstrass の定理とその背景にある Heine--Borel の被覆定理を示し，さらに変分法や熱力学で用いられる半連続性への一般化を与える．
+
 \begin{theorem}[最大値・最小値の定理（Weierstrass）]\label{thm:01-evt}
+\index{さいだいちさいしょうちのていり@最大値・最小値の定理}%
 $f\colon[a,b]\to\R$ が連続ならば，$f$ は有界であり，最大値と最小値をとる：
 \[
 \exists x_*,x^*\in[a,b]\ \ \forall x\in[a,b]\ \ \bigl(f(x_*)\le f(x)\le f(x^*)\bigr).
@@ -236,7 +255,13 @@ $S\defeq\bigl\{x\in[a,b]\st [a,x]\text{ は }\{I_\alpha\}\text{ の有限個で�
 \end{enumerate}
 \end{example}
 
+\begin{physics}[コンパクト性・半連続性と物理系の平衡状態]
+力学におけるポテンシャルエネルギーの最小点や，熱力学における自由エネルギー最小の平衡状態の存在を数学的に保証する基礎が，最大値・最小値の定理（定理~\ref{thm:01-evt}）および下半連続関数の最小値定理（命題~\ref{prop:01-lsc-min}）である．現実の変分問題（\chref{ch:33}）や相転移を伴う熱力学（\chref{ch:46}）では汎関数が連続でなくとも下半連続である場合が多く，有界閉領域（コンパクト集合）上での最小値達成の議論がそのまま指針となる．
+\end{physics}
+
 \subsection{一様連続性}
+
+通常の連続性では許容誤差 $\varepsilon$ に対する $\delta$ が点 $x$ ごとに変わりうるが，積分論や近似理論では領域全体で共通の $\delta$ を選べる性質が不可欠になる．これが一様連続性であり，有界閉区間上では連続性から自動的に従う（Heine--Cantor の定理）．
 
 \begin{definition}[一様連続]\label{def:01-unif-cont}
 \index{いちようれんぞく@一様連続}%
@@ -251,7 +276,7 @@ $f\colon D\to\R$ が\textbf{一様連続}であるとは
 $f(x)=x^2$ は $\R$ 上で連続だが一様連続でない：$\varepsilon=1$ に対しどんな $\delta>0$ をとっても，$x=1/\delta$, $y=x+\delta/2$ で $|f(x)-f(y)|=\delta x+\delta^2/4>1$．一方 $[0,R]$ 上では $|x^2-y^2|\le2R|x-y|$ なので一様連続．$\sqrt x$ は $[0,\infty)$ 上一様連続（$|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$）．
 \end{example}
 
-各点連続性と一様連続性の幾何学的な違いを図\ref{fig:01-unif-cont}に示す．
+各点連続性と一様連続性の幾何学的な違いを図~\ref{fig:01-unif-cont}に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -308,19 +333,26 @@ $\exists L\ge0\ \forall x,y\in D\ \bigl(|f(x)-f(y)|\le L|x-y|\bigr)$ が成り�
 \end{definition}
 
 \begin{theorem}[Heine--Cantor]\label{thm:01-unif-cont}
+\index{Heine-Cantorのていり@Heine--Cantor の定理}%
 有界閉区間上の連続関数は一様連続である．
 \end{theorem}
 \begin{proof}
 一様連続でないとすると，ある $\varepsilon>0$ と，各 $n\ge1$ について $|x_n-y_n|<1/n$ かつ $|f(x_n)-f(y_n)|\ge\varepsilon$ を満たす $x_n,y_n\in[a,b]$ がある．収束部分列 $x_{n_k}\to c\in[a,b]$ をとると $y_{n_k}\to c$ でもあり，連続性から $f(x_{n_k})-f(y_{n_k})\to f(c)-f(c)=0$ となり矛盾．
 \end{proof}
 
+\begin{counterexample}[Heine--Cantor の定理における有界閉区間仮定の必要性]\label{cex:01-heine-cantor}
+有界だが閉でない区間 $(0,1]$ 上の連続関数 $f(x)=1/x$ は一様連続でない：$x_n=\frac1n$，$y_n=\frac1{n+1}$ とおくと $|x_n-y_n|=\frac1{n(n+1)}\to0$ であるが $|f(x_n)-f(y_n)|=1$ となる．また閉だが有界でない $[0,\infty)$ 上の $x^2$ も一様連続でない（先の例）．
+\end{counterexample}
+
 \subsection{単調関数と逆関数}
 
+単調性をもつ関数は不連続点の構造が強く制限され，連続性と合わせることで逆関数の連続性も保証される．
+
 \begin{proposition}[逆関数の連続性]\label{prop:01-inverse-cont}
-$I$ を区間とし，$f\colon I\to\R$ を連続かつ狭義単調増加とする．このとき $J=f(I)$ は区間であり，逆関数 $f^{-1}\colon J\to I$ は連続かつ狭義単調増加である．
+$I$ を区間とし，$f\colon I\to\R$ を連続かつ狭義単調増加とする．このとき $J=f(I)$ は区間であり，逆関数 $f^{-1}\colon J\to I$ は連続かつ狭義単調増加である（狭義単調減少の場合も同様であり，逆関数は連続かつ狭義単調減少となる）．
 \end{proposition}
 \begin{proof}
-$J$ が区間であることは系~\ref{cor:01-ivt}．$f^{-1}$ の狭義単調性は $f$ の狭義単調性から．$d=f(c)\in J$ で連続性を示す．$c$ が $I$ の内点の場合，$\varepsilon>0$ を $[c-\varepsilon,c+\varepsilon]\subset I$ となるようにとり，$\delta=\min\{d-f(c-\varepsilon),f(c+\varepsilon)-d\}>0$ とすると，$|y-d|<\delta$, $y\in J$ ならば $f(c-\varepsilon)<y<f(c+\varepsilon)$ で，単調性から $c-\varepsilon<f^{-1}(y)<c+\varepsilon$．端点の場合も片側だけで同様．
+$J$ が区間であることは系~\ref{cor:01-ivt}．$f^{-1}$ の狭義単調性は $f$ の狭義単調性から．$d=f(c)\in J$ で連続性を示す．$c$ が $I$ の内点の場合，$\varepsilon>0$ を $[c-\varepsilon,c+\varepsilon]\subset I$ となるようにとり，$\delta=\min\{d-f(c-\varepsilon),f(c+\varepsilon)-d\}>0$ とすると，$|y-d|<\delta$, $y\in J$ ならば $f(c-\varepsilon)<y<f(c+\varepsilon)$ で，単調性から $c-\varepsilon<f^{-1}(y)<c+\varepsilon$．左端点 $c\in I$ の場合は $[c,c+\varepsilon]\subset I$ なる $\varepsilon>0$ と $\delta=f(c+\varepsilon)-d>0$ をとれば $d\le y<d+\delta$ で $c\le f^{-1}(y)<c+\varepsilon$ となり同様に連続（右端点も同様）．狭義単調減少の場合は $-f$ に適用すればよい．
 \end{proof}
 
 \begin{proposition}[単調関数の不連続点]\label{prop:01-monotone-disc}
@@ -335,10 +367,19 @@ $J$ が区間であることは系~\ref{cor:01-ivt}．$f^{-1}$ の狭義単調�
 \subsection*{\S\ref{sec:01-4} の演習}
 
 \begin{exercise}\label{ex:01-s4-limits}
-定義に従って示せ：(a) $\lim_{x\to2}\frac{x^2-4}{x-2}=4$；(b) $\lim_{x\to0}\sqrt{|x|}=0$；(c) $\lim_{x\to+\infty}\frac{x}{x+1}=1$．
+定義に従って次の極限を示せ．
+\begin{enumerate}
+\item[(a)] $\lim_{x\to2}\frac{x^2-4}{x-2}=4$．
+\item[(b)] $\lim_{x\to0}\sqrt{|x|}=0$．
+\item[(c)] $\lim_{x\to+\infty}\frac{x}{x+1}=1$．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-(a) $x\ne2$ で値は $x+2$ で，$\delta=\varepsilon$．(b) $\delta=\varepsilon^2$．(c) $|\frac x{x+1}-1|=\frac1{x+1}<\varepsilon$ は $x>1/\varepsilon$ で成り立つ．
+\begin{enumerate}
+\item[(a)] $x\ne2$ で値は $x+2$ であるから，$\delta=\varepsilon$ ととればよい．
+\item[(b)] $\delta=\varepsilon^2$ ととればよい．
+\item[(c)] $\bigl|\frac{x}{x+1}-1\bigr|=\frac{1}{x+1}<\varepsilon$ は $x>1/\varepsilon$（かつ $x>0$）で成り立つ．
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:01-s4-cauchy-functional}

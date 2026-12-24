@@ -4,6 +4,8 @@
 
 \subsection{内積とノルム}
 
+これまでの議論は線形空間の代数構造のみに基づいていたが，ベクトルの長さ・角度・直交性を測る幾何構造を与えるのが内積である．
+
 \begin{definition}[内積]\label{def:02-inner}
 \index{ないせき@内積}\index{ないせきくうかん@内積空間}\index{のるむ@ノルム}\index{ちょっこうする@直交する}%
 $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}\colon V\times V\to\K$ で，任意の $u,v,w\in V$, $a,b\in\K$ について
@@ -25,7 +27,7 @@ $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}
 
 \begin{example}\label{ex:02-inner-examples}
 \begin{enumerate}
-\item （標準内積）$\K^n$ 上の $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（ここで $A=(a_{ij})\in M_{m,n}(\K)$ に対し共役転置 $A^*\defeq\bar A^{\mathsf T}=(\bar a_{ji})\in M_{n,m}(\K)$ とおき，後の \S\ref{sec:02-7} で随伴行列として扱う；特に $x\in\K^n=M_{n,1}(\K)$ に対し $x^*=\bar x^{\mathsf T}$）．
+\item （標準内積）$\K^n$ 上の $\ip xy=\sum_{j=1}^n\bar x_jy_j=x^*y$（ここで $A=(a_{ij})\in M_{m,n}(\K)$ に対し共役転置 $A^*\defeq\bar A^{\mathsf T}=(\bar a_{ji})\in M_{n,m}(\K)$ とおき，後の \S\ref{sec:02-7} で随伴行列として扱う；とくに $x\in\K^n=M_{n,1}(\K)$ に対し $x^*=\bar x^{\mathsf T}$）．
 \item 区間 $[a,b]$ 上の $\K$ 値連続関数の空間 $C([a,b];\K)$ 上の $\ip fg=\int_a^b\overline{f(x)}g(x)\,\dd x$（$\K=\C$ では実部・虚部がともに $C([a,b])$ に属する関数 $f=\Re f+\ii\Im f$ の全体とし，$\int_a^b f(x)\,\dd x\defeq\int_a^b\Re f(x)\,\dd x+\ii\int_a^b\Im f(x)\,\dd x$ と定める）．正定値性は実数値非負連続関数 $|f|^2=(\Re f)^2+(\Im f)^2$ に \chref{ch:01} 演習~\ref{ex:01-s6-zero} を適用して従う．
 \item $M_n(\K)$ 上の $\ip AB=\tr(A^*B)=\sum_{i,j}\bar a_{ij}b_{ij}$（Hilbert--Schmidt 内積；$\tr C\defeq\sum_{i=1}^n c_{ii}$ は対角成分の和で，詳しくは後の \S\ref{sec:02-9} 定義~\ref{def:02-trace} で扱う）．
 \item 正定値 Hermite 行列 $G$（すなわち $G^*=G$ かつ $\forall x\ne0\ x^*Gx>0$；後の \S\ref{sec:02-8} 参照）について $\ip xy_G=x^*Gy$．
@@ -33,6 +35,7 @@ $\K$ 上の線形空間 $V$ の\textbf{内積}とは，写像 $\ip{\cdot}{\cdot}
 \end{example}
 
 \begin{theorem}[Cauchy--Schwarz の不等式と三角不等式]\label{thm:02-cs}
+\index{Cauchy--Schwarzのふとうしき@Cauchy--Schwarz の不等式}\index{さんかくふとうしき@三角不等式}%
 任意の $v,w\in V$ について
 \[
 |\ip vw|\le\norm v\,\norm w\qquad(\text{等号}\ \Leftrightarrow\ v,w\text{ は一次従属}),
@@ -50,6 +53,7 @@ $w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$（$v$ から $w
 \end{proof}
 
 \begin{proposition}[ノルムの恒等式]\label{prop:02-polarization}
+\index{ちゅうせんていり@中線定理}\index{ぶんきょくこうとうしき@分極恒等式}%
 \begin{enumerate}
 \item（Pythagoras）$v\perp w\Rightarrow\norm{v+w}^2=\norm v^2+\norm w^2$．
 \item（中線定理）$\norm{v+w}^2+\norm{v-w}^2=2\norm v^2+2\norm w^2$．
@@ -60,10 +64,19 @@ $w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$（$v$ から $w
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)(2) 展開する．(3) $\norm{v+cw}^2=\norm v^2+\norm w^2+2\Re(c\ip vw)$（$|c|=1$）を $c=1,-1,\ii,-\ii$ について組み合わせる：$\norm{v+w}^2-\norm{v-w}^2=4\Re\ip vw$，$\norm{v+\ii w}^2-\norm{v-\ii w}^2=4\Re(\ii\ip vw)=-4\Im\ip vw$．よって $\ip vw=\frac14\bigl(\norm{v+w}^2-\norm{v-w}^2\bigr)-\frac{\ii}4\bigl(\norm{v+\ii w}^2-\norm{v-\ii w}^2\bigr)$．
+\begin{enumerate}
+\item[(1), (2)] $\norm{v\pm w}^2=\norm v^2\pm 2\Re\ip vw+\norm w^2$ をそのまま展開すれば直ちに得られる．
+\item[(3)] $|c|=1$ に対する $\norm{v+cw}^2=\norm v^2+\norm w^2+2\Re(c\ip vw)$ を $c=1,-1,\ii,-\ii$ について組み合わせると，$\norm{v+w}^2-\norm{v-w}^2=4\Re\ip vw$ および $\norm{v+\ii w}^2-\norm{v-\ii w}^2=4\Re(\ii\ip vw)=-4\Im\ip vw$ を得る．よって $\ip vw=\frac14\bigl(\norm{v+w}^2-\norm{v-w}^2\bigr)-\frac{\ii}4\bigl(\norm{v+\ii w}^2-\norm{v-\ii w}^2\bigr)$ である．
+\end{enumerate}
 \end{proof}
 
+\begin{counterexample}[中線定理を満たさないノルムは内積から誘導されない]
+$\R^2$ 上の関数 $\norm{(x_1,x_2)}_1\defeq |x_1|+|x_2|$ は正定値性・斉次性 $\norm{av}_1=|a|\norm{v}_1$・三角不等式を満たす（ノルムをなす）が，$v=(1,0)$，$w=(0,1)$ に対して $\norm{v+w}_1^2+\norm{v-w}_1^2=2^2+2^2=8$ である一方 $2\norm{v}_1^2+2\norm{w}_1^2=2+2=4\ne 8$ となる．したがって命題~\ref{prop:02-polarization}(2) の中線定理が破れるため，$\norm{\cdot}_1$ は $\R^2$ 上のいかなる内積からも誘導されない．
+\end{counterexample}
+
 \subsection{正規直交基底}
+
+内積空間では，基底ベクトルを互いに直交かつ単位長に選ぶことで，座標展開や内積・ノルムの計算が著しく簡潔になる．
 
 \begin{definition}[正規直交系]
 \index{せいきちょっこうけい@正規直交系}\index{せいきちょっこうきてい@正規直交基底}%
@@ -71,6 +84,7 @@ $e_1,\dots,e_m\in V$ が\textbf{正規直交系}であるとは $\ip{e_j}{e_k}=\
 \end{definition}
 
 \begin{proposition}[正規直交系の性質]\label{prop:02-orthonormal}
+\index{Besselのふとうしき@Bessel の不等式}\index{Parsevalのとうしき@Parseval の等式}%
 $e_1,\dots,e_m$ を正規直交系とする．
 \begin{enumerate}
 \item $e_1,\dots,e_m$ は一次独立である．
@@ -84,30 +98,34 @@ v=\sum_{j=1}^n\ip{e_j}v\,e_j,\\
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $\sum a_je_j=0$ と $e_k$ の内積をとって $a_k=0$．
-\item $u=v-\sum\ip{e_j}ve_j$ は各 $e_k$ と直交し，Pythagoras から $\norm v^2=\norm u^2+\sum|\ip{e_j}v|^2$．
-\item (2) の $u$ は基底のすべてと直交するので $0$．
+\item $\sum_{j=1}^m a_je_j=0$ と $e_k$ の内積をとると，正規直交性より $0=\ip{e_k}{\sum_{j=1}^m a_je_j}=\sum_{j=1}^m a_j\delta_{kj}=a_k$ となる．
+\item $u\defeq v-\sum_{j=1}^m\ip{e_j}ve_j$ とおくと各 $k$ に対し $\ip{e_k}u=\ip{e_k}v-\sum_{j=1}^m\ip{e_j}v\delta_{kj}=0$ であるから，$u$ は $\sum_{j=1}^m\ip{e_j}ve_j$ と直交する．したがって Pythagoras の定理（命題~\ref{prop:02-polarization}(1)）より $\norm v^2=\norm u^2+\norm{\sum_{j=1}^m\ip{e_j}ve_j}^2=\norm u^2+\sum_{j=1}^m|\ip{e_j}v|^2\ge\sum_{j=1}^m|\ip{e_j}v|^2$ を得る．
+\item (2) の $u$ は基底のすべての元 $e_1,\dots,e_n$ と直交するため，任意の $w=\sum_{j=1}^n c_je_j\in V$ に対して $\ip wu=\sum_{j=1}^n\bar c_j\ip{e_j}u=0$ となる．とくに $w=u$ として $\norm u^2=0$ すなわち $u=0$ を得るので，$v=\sum_{j=1}^n\ip{e_j}ve_j$ が従う．内積とノルムの等式はこの展開を $\ip vw$ に代入して正規直交性を用いれば直ちに出る．
 \end{enumerate}
 \end{proof}
 
 物理の Dirac 記法では (3) の第 1 式を $|v\rangle=\sum_j|e_j\rangle\langle e_j|v\rangle$，すなわち $\sum_j|e_j\rangle\langle e_j|=1$（完全性関係）と書く．
 
 \begin{theorem}[Gram--Schmidt の直交化]\label{thm:02-gram-schmidt}
+\index{Gram--Schmidtのちょっこうか@Gram--Schmidt の直交化}%
 一次独立な $v_1,\dots,v_m$ に対し，
 \[
 f_k\defeq v_k-\sum_{j<k}\ip{e_j}{v_k}e_j,\qquad e_k\defeq f_k/\norm{f_k}\qquad(k=1,\dots,m)
 \]
-により正規直交系 $e_1,\dots,e_m$ が定まり，各 $k$ について $\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$．特に有限次元内積空間は正規直交基底をもち，任意の正規直交系は正規直交基底に延長できる．
+により正規直交系 $e_1,\dots,e_m$ が定まり，各 $k$ について $\spn(e_1,\dots,e_k)=\spn(v_1,\dots,v_k)$．とくに有限次元内積空間は正規直交基底をもち，任意の正規直交系は正規直交基底に延長できる．
 \end{theorem}
 \begin{proof}
 $k$ についての帰納法．$e_1,\dots,e_{k-1}$ が $\spn(v_1,\dots,v_{k-1})$ を張る正規直交系とする．$f_k=0$ ならば $v_k\in\spn(v_1,\dots,v_{k-1})$ となり一次独立性に反するので $f_k\ne0$．$i<k$ について $\ip{e_i}{f_k}=\ip{e_i}{v_k}-\ip{e_i}{v_k}=0$．$\spn$ の等式は定義式から．延長：正規直交系を基底に延長し（定理~\ref{thm:02-dimension}），Gram--Schmidt を施す（最初の $m$ 個は変わらない）．
 \end{proof}
 
 \begin{corollary}[QR 分解]\label{cor:02-qr}
+\index{QRぶんかい@QR 分解}%
 可逆な $A\in M_n(\K)$ は，ユニタリ行列 $Q$（$Q^*Q=I$；$\K=\R$ のときは直交行列 $Q^{\mathsf T}Q=I$，詳しくは後の \S\ref{sec:02-7} 定義~\ref{def:02-operator-types}）と対角成分が正の上三角行列 $R$ の積 $A=QR$ にただ一通りに書ける．
 \end{corollary}
 \begin{proof}
-$A$ の列に Gram--Schmidt を施した $e_k$ を列とする $Q$ について，$v_k=\sum_{j\le k}r_{jk}e_j$, $r_{kk}=\norm{f_k}>0$．一意性：$Q_1R_1=Q_2R_2$ ならば $Q_2^*Q_1=R_2R_1^{-1}$ はユニタリかつ対角成分正の上三角で，そのような行列は $I$（列の正規直交性から帰納的に）．
+$A$ の列 $v_1,\dots,v_n$ は可逆性より一次独立なので Gram--Schmidt の直交化（定理~\ref{thm:02-gram-schmidt}）を施し，得られた正規直交基底 $e_1,\dots,e_n$ を列とする行列を $Q$ とおく．すると $Q^*Q=I$ かつ定義式より $v_k=\sum_{j<k}\ip{e_j}{v_k}e_j+\norm{f_k}e_k$ となるから，$r_{jk}\defeq\ip{e_j}{v_k}$（$j<k$），$r_{kk}\defeq\norm{f_k}>0$，$r_{jk}\defeq 0$（$j>k$）で定まる上三角行列 $R=(r_{jk})$ について $A=QR$ が成り立つ．
+
+一意性：$Q_1R_1=Q_2R_2$ ならば $U\defeq Q_2^*Q_1=R_2R_1^{-1}$ はユニタリ行列であり，かつ対角成分が正の上三角行列の積・逆行列として対角成分が正の上三角行列でもある．第 $1$ 列のノルムが $1$ かつ $u_{11}>0$ より $u_{11}=1$，第 $1$ 列と第 $k$ 列（$k>1$）の直交性より $u_{1k}=0$ となる．同様に列 $k=2,\dots,n$ について帰納的に $u_{kk}=1$ かつ $u_{jk}=0$（$j\ne k$）が従うので $U=I$，よって $Q_1=Q_2$ かつ $R_1=R_2$ である．
 \end{proof}
 
 \begin{corollary}[Hadamard の不等式]\label{cor:02-hadamard}
@@ -128,16 +146,19 @@ $C([-1,1])$ の内積 $\ip fg=\int_{-1}^1 f(x)g(x)\,\dd x$ で $1,x,x^2,\dots$ �
 
 \subsection{直交補空間と直交射影}
 
+正規直交基底の応用として，部分空間への直交分解と最良近似（直交射影），および双対空間との標準的同一視（Riesz の表現定理）を確立し，3 次元外積の構成へと進める．
+
 \begin{definition}[直交補空間]
 \index{ちょっこうほくうかん@直交補空間}%
 部分集合 $U\subset V$ について $U^\perp\defeq\{v\in V\st\forall u\in U\ \ip uv=0\}$．$U^\perp$ は部分空間である．
 \end{definition}
 
 \begin{theorem}[直交射影と Riesz の表現定理]\label{thm:02-projection}
+\index{ちょっこうしゃえい@直交射影}\index{Rieszのひょうげんていり@Riesz の表現定理}%
 $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \begin{enumerate}
 \item $V=U\oplus U^\perp$，$(U^\perp)^\perp=U$．
-\item $v=u+u'$（$u\in U$, $u'\in U^\perp$）と分解し $P_Uv\defeq u$ と定めると（\textbf{直交射影}），$U$ の正規直交基底 $e_1,\dots,e_k$ について $P_Uv=\sum_j\ip{e_j}ve_j$ であり，
+\item $v=u+u'$（$u\in U$, $u'\in U^\perp$）と分解し $P_Uv\defeq u$ と定めると（\textbf{直交射影}），$U$ の正規直交基底 $e_1,\dots,e_k$ について $P_Uv=\sum_j\ip{e_j}ve_j$（$U=\{0\}$ のときは $P_{\{0\}}=0$）であり，
 \[
 \norm{v-P_Uv}=\min_{u\in U}\norm{v-u}\qquad(\textbf{最良近似}),
 \]
@@ -146,13 +167,49 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1)(2) $P_Uv\defeq\sum_j\ip{e_j}ve_j$ とおくと $v-P_Uv\perp e_k$ なので $v-P_Uv\in U^\perp$，$U\cap U^\perp=\{0\}$（$\ip uu=0$）．$u\in U$ について Pythagoras から $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2$．$(U^\perp)^\perp\supset U$ で次元が等しい（$\dim U^\perp=n-\dim U$）．
-(3) 正規直交基底 $(e_j)$ について $u\defeq\sum_j\overline{\varphi(e_j)}e_j$ とおくと $\ip uv=\sum_j\varphi(e_j)\ip{e_j}v=\varphi(v)$（第 1 変数の共役線形性）．一意性は $\ip{u-u'}v=0$ を $v=u-u'$ で用いる．
+\begin{enumerate}
+\item[(1), (2)] $U=\{0\}$ のときは $U^\perp=V$，$P_{\{0\}}=0$ として自明に成り立つ．$\dim U=k\ge 1$ のとき，$U$ の正規直交基底 $e_1,\dots,e_k$（定理~\ref{thm:02-gram-schmidt}）をとって $P_Uv\defeq\sum_{j=1}^k\ip{e_j}ve_j\in U$ とおくと，各 $e_i$ に対し $\ip{e_i}{v-P_Uv}=\ip{e_i}v-\ip{e_i}v=0$ なので $v-P_Uv\in U^\perp$ となり $V=U+U^\perp$ を得る．さらに $u\in U\cap U^\perp$ なら $\norm u^2=\ip uu=0$ より $u=0$ だから $V=U\oplus U^\perp$ である．この直和分解より $\dim U^\perp=\dim V-\dim U$ であり，同様に $\dim(U^\perp)^\perp=\dim V-\dim U^\perp=\dim U$ となる．定義から明らかに $U\subset(U^\perp)^\perp$ なので，次元比較により $(U^\perp)^\perp=U$ が従う．また任意の $u\in U$ について $v-P_Uv\in U^\perp$ と $P_Uv-u\in U$ は直交するから，Pythagoras の定理（命題~\ref{prop:02-polarization}(1)）より $\norm{v-u}^2=\norm{v-P_Uv}^2+\norm{P_Uv-u}^2\ge\norm{v-P_Uv}^2$ となり，等号は $u=P_Uv$ のときに限る．
+\item[(3)] $V$ の正規直交基底 $e_1,\dots,e_n$ について $u\defeq\sum_{j=1}^n\overline{\varphi(e_j)}e_j$ とおくと，命題~\ref{prop:02-orthonormal}(3) と内積の第 1 変数の共役線形性より，任意の $v=\sum_{j=1}^n\ip{e_j}ve_j\in V$ に対し $\ip uv=\sum_{j=1}^n\varphi(e_j)\ip{e_j}v=\varphi\bigl(\sum_{j=1}^n\ip{e_j}ve_j\bigr)=\varphi(v)$ となる．一意性は $\ip uv=\ip{u'}v$（$\forall v\in V$）から $\ip{u-u'}{v}=0$ を得て $v=u-u'$ を代入すれば $\norm{u-u'}^2=0$ すなわち $u=u'$ となることから従う．
+\end{enumerate}
 \end{proof}
+
+直交射影 $P_U v$ による直交分解と最良近似の幾何的意味を図~\ref{fig:02-ortho-projection} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \fill[blue!6, draw=blue!45, thick] (-1.0,-0.6) -- (5.2,-0.6) -- (6.8,1.2) -- (0.6,1.2) -- cycle;
+  \node[blue!65!black, font=\small] at (6.0,0.9) {$U$};
+  \coordinate (O) at (0.5,0.0);
+  \coordinate (P) at (3.5,0.0);
+  \coordinate (V) at (3.5,2.7);
+  \coordinate (Upt) at (5.1,0.55);
+  \draw[->, thick] (O) -- (V) node[midway, above left, font=\small] {$v$};
+  \draw[->, thick, blue!75!black] (O) -- (P) node[midway, below, font=\small] {$P_U v$};
+  \draw[->, thick, red!75!black] (P) -- (V) node[midway, left, font=\small] {$v-P_U v\in U^\perp$};
+  \draw[dashed, gray!80!black] (P) -- (Upt);
+  \draw[dashed, thick, green!50!black] (Upt) -- (V) node[midway, above right, font=\small] {$v-u$};
+  \draw (3.25,0.0) -- (3.25,0.25) -- (3.5,0.25);
+  \fill (O) circle (1.5pt) node[below left, font=\small] {$0$};
+  \fill (P) circle (1.5pt);
+  \fill (V) circle (1.5pt);
+  \fill (Upt) circle (1.5pt) node[right, font=\small] {$u$};
+\end{tikzpicture}
+\caption{部分空間 $U$ への直交射影 $P_U v$ と最良近似．$v-P_U v\in U^\perp$ は $P_U v-u\in U$ と直交するため，$\norm{v-u}^2=\norm{v-P_U v}^2+\norm{P_U v-u}^2\ge\norm{v-P_U v}^2$ が成り立つ．}
+\label{fig:02-ortho-projection}
+\end{figure}
 
 \begin{remark}
 Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と\textbf{共役線形}\index{きょうやくせんけい@共役線形}に同一視される（すなわち写像 $\Phi\colon V\to V^*$, $\Phi(u)=\ip u\cdot$ が $\Phi(au+bv)=\bar a\Phi(u)+\bar b\Phi(v)$ を満たす全単射である）：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（\chref{ch:09}）．
 \end{remark}
+
+\begin{counterexample}[無限次元では $V=U\oplus U^\perp$ が一般には成り立たない]
+例~\ref{ex:02-inner-examples}(2) の無限次元実内積空間 $V=C([-1,1];\R)$（$\ip fg=\int_{-1}^1 f(x)g(x)\,\dd x$）において，部分空間 $U\defeq\{f\in V\st f(0)=0\}$ を考える（定数関数 $1\notin U$ ゆえ $U\subsetneq V$）．任意の $g\in U^\perp$ に対し $f(x)\defeq x^2 g(x)$ は $U$ に属するので $0=\ip fg=\int_{-1}^1 x^2 g(x)^2\,\dd x$ を得る．非負連続関数 $x^2 g(x)^2$ に \chref{ch:01} 演習~\ref{ex:01-s6-zero} を適用すればすべての $x\in[-1,1]$ で $x^2 g(x)^2=0$，ゆえに $x\ne 0$ で $g(x)=0$ となり，$g$ の連続性から $g\equiv 0$ である．したがって $U^\perp=\{0\}$ であり，$U\oplus U^\perp=U\subsetneq V$ かつ $(U^\perp)^\perp=V\ne U$ となって定理~\ref{thm:02-projection}(1) の有限次元仮定が本質的であることがわかる．
+\end{counterexample}
+
+\begin{physics}[量子状態の確率振幅・射影測定と Dirac 記法]
+量子力学（\chref{ch:54}）では物理系の純粋状態が単位ベクトル $\psi$（$\norm\psi=1$）で表され，内積 $\ip\varphi\psi$ が遷移確率振幅，$|\ip\varphi\psi|^2$ が遷移確率を与える（Born 則）．Cauchy--Schwarz の不等式（定理~\ref{thm:02-cs}）は確率が $0\le|\ip\varphi\psi|^2\le1$ に収まることを保証し，Parseval の等式（命題~\ref{prop:02-orthonormal}(3)）は正規直交基底に関する確率の総和が $1$ になることを表す．また部分空間 $U$ への直交射影 $P_U$ は理想的な射影測定による状態変化を記述し，Riesz の表現定理が Dirac の ket $\ket{u}$ と bra $\bra{u}=\ip{u}{\cdot}$ の対応に数学的根拠を与える．
+\end{physics}
 
 \begin{proposition}[$\R^3$ の外積と基本恒等式]\label{prop:02-cross-product}
 \index{がいせき@外積}\index{Lagrangeのこうとうしき@Lagrange の恒等式}%
@@ -181,7 +238,7 @@ u\times(v\times w)=\ip uw v-\ip uv w,\qquad
 
 \begin{example}[Householder 鏡映]\label{ex:02-householder}
 \index{Householderきょうえい@Householder 鏡映}%
-内積空間 $V$ の単位ベクトル $u\in V$（$\norm u=1$）に対し，線形作用素 $H_u v\defeq v-2\ip uv u$ を \textbf{Householder 鏡映}という．任意の $v,w\in V$ に対し $\ip{H_u v}{w}=\ip vw-2\overline{\ip uv}\ip uw=\ip vw-2\ip vu\ip uw=\ip{v}{H_u w}$ ゆえ $H_u^*=H_u$ であり，$H_u^2 v=v-2\ip uv u-2\ip{u}{v-2\ip uv u}u=v$ より $H_u^{-1}=H_u=H_u^*$（自己共役かつユニタリ／直交）となる．$u$ を含む正規直交基底では行列表示が $\mathrm{diag}(-1,1,\dots,1)$ となるため $\det H_u=-1$ である．
+内積空間 $V$ の単位ベクトル $u\in V$（$\norm u=1$）に対し，線形作用素 $H_u v\defeq v-2\ip uv u$ を \textbf{Householder 鏡映}という．任意の $v,w\in V$ に対し $\ip{H_u v}{w}=\ip vw-2\overline{\ip uv}\ip uw=\ip vw-2\ip vu\ip uw=\ip{v}{H_u w}$ ゆえ $H_u^*=H_u$ であり，$H_u^2 v=v-2\ip uv u-2\ip{u}{v-2\ip uv u}u=v$ より $H_u^{-1}=H_u=H_u^*$（自己共役かつユニタリ／直交）となる．$V$ が有限次元のとき，$u$ を含む正規直交基底では行列表示が $\mathrm{diag}(-1,1,\dots,1)$ となるため $\det H_u=-1$ である．
 
 また $\K=\R$ で異なるベクトル $x\ne y$ が $\norm x=\norm y$ を満たせば，$u\defeq(x-y)/\norm{x-y}$ とおくことで $2\ip{x-y}{x}=\norm x^2-\norm y^2+\norm{x-y}^2=\norm{x-y}^2$ から $H_u x=x-(x-y)=y$ となる．
 \end{example}

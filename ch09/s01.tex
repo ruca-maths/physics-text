@@ -3,16 +3,16 @@
 本節では，ノルム空間・Banach 空間および有界線形作用素の基本概念を定義し，有限次元との決定的な違い（単位球のコンパクト性）と，商空間・BLT 定理・完備化・Neumann 級数といった基本構成を確立する．
 
 \begin{definition}[ノルム空間・有界作用素]\label{def:09-normed}
-\index{のるむ@ノルム}\index{のるむくうかん@ノルム空間}\index{Banachくうかん@Banach 空間}\index{ゆうかい@有界}\index{そうついくうかん@双対空間}%
-$\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{ノルム}であるとは
+\index{のるむ@ノルム}\index{のるむくうかん@ノルム空間}\index{Banachくうかん@Banach 空間}\index{ゆうかい@有界}\index{さようそのるむ@作用素ノルム}\index{そうついくうかん@双対空間}%
+$\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{ノルム}であるとは，すべての $x,y\in X$ と $a\in\K$ に対し
 \[
 \norm x=0\Leftrightarrow x=0,\qquad\norm{ax}=|a|\norm x,\qquad\norm{x+y}\le\norm x+\norm y
 \]
-が成り立つことをいう．ノルムをもつ線形空間を\textbf{ノルム空間}，$d(x,y)=\norm{x-y}$ について完備なものを \textbf{Banach 空間}という．線形写像 $T\colon X\to Y$ が\textbf{有界}であるとは
+が成り立つことをいう．ノルムをもつ線形空間を\textbf{ノルム空間}，$d(x,y)=\norm{x-y}$ について完備なものを \textbf{Banach 空間}という．線形写像 $T\colon X\to Y$ が\textbf{有界}であるとは，その\textbf{作用素ノルム}
 \[
 \norm T\defeq\sup_{\norm x\le1}\norm{Tx}<\infty
 \]
-となることをいう．有界作用素の全体を $\Bop(X,Y)$，$\Bop(X)=\Bop(X,X)$，$X^*=\Bop(X,\K)$（\textbf{双対空間}）と書く．
+が有限であることをいう．有界作用素の全体を $\Bop(X,Y)$，$\Bop(X)=\Bop(X,X)$，$X^*=\Bop(X,\K)$（\textbf{双対空間}）と書く．
 \end{definition}
 
 \begin{remark}[作用素の有界性と作用素ノルムの同値な表現]\label{rem:09-opnorm}
@@ -24,55 +24,71 @@ $\K$-線形空間 $X$ 上の関数 $\norm\cdot\colon X\to[0,\infty)$ が\textbf{
 \end{remark}
 
 \begin{proposition}\label{prop:09-bounded}
+$X,Y,Z$ をノルム空間とする．
 \begin{enumerate}
-\item 線形写像について，有界 $\Leftrightarrow$ 連続 $\Leftrightarrow$ $0$ で連続．
-\item $Y$ が Banach 空間ならば $\Bop(X,Y)$ は作用素ノルムについて Banach 空間である．特に $X^*$ は常に Banach 空間．
-\item $\norm{ST}\le\norm S\norm T$．
+\item 線形写像 $T\colon X\to Y$ について，有界 $\Leftrightarrow$ 連続 $\Leftrightarrow$ $0$ で連続である．
+\item $Y$ が Banach 空間ならば $\Bop(X,Y)$ は作用素ノルムについて Banach 空間である．特に $X^*$ は常に Banach 空間である．
+\item $T\in\Bop(X,Y)$，$S\in\Bop(Y,Z)$ に対し $ST\in\Bop(X,Z)$ かつ $\norm{ST}\le\norm S\norm T$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $\norm{Tx-Ty}\le\norm T\norm{x-y}$．$0$ で連続なら $\norm x\le\delta\Rightarrow\norm{Tx}\le1$ となる $\delta$ があり $\norm T\le1/\delta$．
-\item Cauchy 列 $T_n$ について $T_nx$ は Cauchy で極限 $Tx$ が存在し，$\norm{T_nx-T_mx}\le\varepsilon\norm x$ ($n,m\ge N$) で $m\to\infty$ として $\norm{T_n-T}\le\varepsilon$．
-\item 定義から従う．
+\item 有界 $\Rightarrow$ 連続は $\norm{Tx-Ty}=\norm{T(x-y)}\le\norm T\norm{x-y}$ から従い，連続 $\Rightarrow$ $0$ で連続は自明である．逆に $T$ が $0$ で連続ならば，$T(0)=0$ よりある $\delta>0$ が存在して $\norm x\le\delta\Rightarrow\norm{Tx}\le 1$ となる．任意の $x\in X$（$\norm x\le 1$）に対して $\norm{\delta x}\le\delta$ ゆえ $\norm{T(\delta x)}\le 1$，すなわち $\norm{Tx}\le 1/\delta$ となり $\norm T\le 1/\delta<\infty$ を得る．
+\item $\{T_n\}$ を $\Bop(X,Y)$ の Cauchy 列とする．任意の $\varepsilon>0$ に対しある $N$ が存在して $n,m\ge N\Rightarrow\norm{T_n-T_m}\le\varepsilon$ である．各 $x\in X$ で $\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$ より $\{T_nx\}$ は $Y$ の Cauchy 列となり，$Y$ の完備性から極限 $Tx\defeq\lim_{n\to\infty}T_nx$ が定まる．極限の線形性から $T\colon X\to Y$ は線形写像であり，$\norm{T_nx-T_mx}\le\varepsilon\norm x$（$n,m\ge N$）で $m\to\infty$ とすると $\norm{T_nx-Tx}\le\varepsilon\norm x$ を得る．したがって $T_n-T\in\Bop(X,Y)$ で $\norm{T_n-T}\le\varepsilon$ となり，$T=T_n-(T_n-T)\in\Bop(X,Y)$ かつ $\norm{T_n-T}\to 0$ である．特に $\K$ は完備なので $X^*=\Bop(X,\K)$ は常に Banach 空間である．
+\item 任意の $x\in X$ に対し $\norm{STx}=\norm{S(Tx)}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$ なので，注意~\ref{rem:09-opnorm} より $ST\in\Bop(X,Z)$ かつ $\norm{ST}\le\norm S\norm T$ である．
 \end{enumerate}
 \end{proof}
 
 \begin{example}\label{ex:09-spaces}
 \index{c0@$c_0$}\index{c00@$c_{00}$}%
-$\ell^p$（$1\le p\le\infty$，数え上げ測度の $L^p$），$L^p(X,\mu)$（\chref{ch:08} 定理~\ref{thm:08-lp-complete}），コンパクト Hausdorff 空間 $K$ 上の連続関数の空間 $C(K)$（上限ノルム），$c_0$（$0$ に収束する数列に上限ノルム $\norm x_\infty\defeq\sup_n|x_n|$ を入れた空間）は Banach 空間である．\textbf{有限台の数列}（有限個の項を除き $0$ である数列）の空間 $c_{00}$ は $\ell^p$（$1\le p<\infty$）や $c_0$ のノルムで完備でない（例えば列 $x^{(n)}\defeq(1,1/2,\dots,1/n,0,0,\dots)\in c_{00}$ は $p>1$ の $\ell^p$ および $c_0$ で Cauchy 列だが，極限 $(1/k)_{k\ge 1}$ は $c_{00}$ に属さない；$\ell^1$ では $x^{(n)}\defeq(1,1/2^2,\dots,1/n^2,0,\dots)$ が同様の反例を与える）．\end{example}
+$\ell^p$（$1\le p\le\infty$，数え上げ測度の $L^p$），$L^p(X,\mu)$（\chref{ch:08} 定理~\ref{thm:08-lp-complete}），コンパクト Hausdorff 空間 $K$ 上の連続関数の空間 $C(K)$（上限ノルム），$c_0$（$0$ に収束する数列に上限ノルム $\norm x_\infty\defeq\sup_n|x_n|$ を入れた空間）は Banach 空間である．\textbf{有限台の数列}（有限個の項を除き $0$ である数列）の空間 $c_{00}$ は $\ell^p$（$1\le p<\infty$）や $c_0$ のノルムで完備でない（例えば列 $x^{(n)}\defeq(1,1/2,\dots,1/n,0,0,\dots)\in c_{00}$ は $p>1$ の $\ell^p$ および $c_0$ で Cauchy 列だが，極限 $(1/k)_{k\ge 1}$ は $c_{00}$ に属さない；$\ell^1$ では $x^{(n)}\defeq(1,1/2^2,\dots,1/n^2,0,\dots)$ が同様の反例を与える）．
+\end{example}
 
 ノルム空間 $X$ の空でない部分集合 $A,B\subset X$ と点 $x\in X$ に対し，\textbf{点と集合の距離}\index{てんとしゅうごうのきょり@点と集合の距離}を $\dist(x,A)\defeq\inf_{a\in A}\norm{x-a}$，\textbf{集合間の距離}\index{しゅうごうかんのきょり@集合間の距離}を $\dist(A,B)\defeq\inf_{a\in A,b\in B}\norm{a-b}$ と定める（$\R^n$ については \chref{ch:03} 命題~\ref{prop:03-distance} 参照；$K$ がコンパクト，$F$ が閉集合で $K\cap F=\emptyset$ ならば，$x\mapsto\dist(x,F)$ の連続性により同様に $\dist(K,F)>0$ である）．
 
 内積をもつ空間では閉部分空間 $M$ に直交する単位ベクトル（$\dist(x,M)=1$）がとれるが，一般のノルム空間には直交性がない．次の Riesz の補題は，「ほぼ直交する」単位ベクトル（$\dist(x,M)\ge\theta$，$0<\theta<1$）ならば常に構成できることを述べ，無限次元空間の単位球がコンパクトでないこと（定理~\ref{thm:09-unit-ball}）の鍵となる．
 
-\begin{lemma}[Riesz の補題]\label{lem:09-riesz-lemma}$M\subsetneq X$ が閉部分空間ならば，任意の $0<\theta<1$ について $\norm x=1$, $\dist(x,M)\ge\theta$ となる $x$ が存在する．
+\begin{lemma}[Riesz の補題]\label{lem:09-riesz-lemma}
+\index{Rieszのほだい@Riesz の補題}%
+$M\subsetneq X$ が閉部分空間ならば，任意の $0<\theta<1$ について $\norm x=1$, $\dist(x,M)\ge\theta$ となる $x\in X$ が存在する．
 \end{lemma}
 \begin{proof}
-$x_0\notin M$ とすると，$M$ は閉なので $d\defeq\dist(x_0,M)>0$ である．$d/\theta>d$ より $m_0\in M$ を $\norm{x_0-m_0}\le d/\theta$ を満たすようにとり，$x\defeq(x_0-m_0)/\norm{x_0-m_0}$ とおく．任意の $m\in M$ に対し $m_0+\norm{x_0-m_0}m\in M$ なので
+$x_0\notin M$ とすると，$M$ は閉なので $d\defeq\dist(x_0,M)>0$ である．$d/\theta>d$ より $m_0\in M$ を $\norm{x_0-m_0}\le d/\theta$ を満たすようにとり（$\norm{x_0-m_0}\ge d>0$），$x\defeq(x_0-m_0)/\norm{x_0-m_0}$ とおく．このとき $\norm x=1$ であり，任意の $m\in M$ に対し $m_0+\norm{x_0-m_0}m\in M$ なので
 \[
 \norm{x-m}=\frac{\norm{x_0-(m_0+\norm{x_0-m_0}m)}}{\norm{x_0-m_0}}\ge\frac{d}{d/\theta}=\theta
 \]
-を得る．よって $\dist(x,M)\ge\theta$．
+を得る．よって $\dist(x,M)\ge\theta$ である．
 \end{proof}
 
-\begin{theorem}\label{thm:09-unit-ball}ノルム空間 $X$ の閉単位球がコンパクトであるための必要十分条件は $\dim X<\infty$ である．また有限次元部分空間は閉である．
+\begin{theorem}[閉単位球のコンパクト性と有限次元性]\label{thm:09-unit-ball}
+ノルム空間 $X$ の閉単位球がコンパクトであるための必要十分条件は $\dim X<\infty$ である．また有限次元部分空間は閉である．
 \end{theorem}
 \begin{proof}
-有限次元ならノルムの同値性（\chref{ch:03} 定理~\ref{thm:03-norm-equiv}；$\K=\C$ の場合は実線形空間とみなして適用する）と Heine--Borel．有限次元部分空間は同じ理由で完備，したがって閉．無限次元なら，Riesz の補題を有限次元（閉）部分空間 $\spn\{x_1,\dots,x_n\}$ に繰り返し適用して，$\norm{x_n-x_m}\ge\frac12$ の単位ベクトル列を得る．
+$\dim X<\infty$ のとき，基底をとって $\K^n$ と線形同型にし，有限次元空間上のノルムの同値性（\chref{ch:03} 定理~\ref{thm:03-norm-equiv}；$\K=\C$ の場合は $2n$ 次元の実線形空間とみなして適用する）を用いると $X$ の位相は Euclid 空間と一致する．したがって閉単位球は有界閉集合としてコンパクトである（Heine--Borel の定理）．同様に任意の有限次元部分空間は完備なので $X$ の閉集合である．
+
+逆に $\dim X=\infty$ とする．任意の単位ベクトル $x_1\in X$ をとり，帰納的に有限次元部分空間 $M_n\defeq\spn\{x_1,\dots,x_n\}$ を考える．$M_n$ は閉部分空間かつ $M_n\subsetneq X$ なので，Riesz の補題（補題~\ref{lem:09-riesz-lemma}，$\theta=1/2$）を適用して $\norm{x_{n+1}}=1$ かつ $\dist(x_{n+1},M_n)\ge\frac12$ となる $x_{n+1}\in X$ を得る．この単位ベクトル列 $\{x_n\}$ は任意の $n>m$ に対し $\norm{x_n-x_m}\ge\frac12$ を満たすので収束部分列をもたず，閉単位球はコンパクトでない．
 \end{proof}
 
-\begin{proposition}[商空間]\label{prop:09-quotient}$M\subset X$ が閉部分空間ならば $\norm{x+M}\defeq\dist(x,M)$ は $X/M$ のノルムであり，$X$ が Banach ならば $X/M$ も Banach である．
+\begin{proposition}[商空間]\label{prop:09-quotient}
+\index{しょうのるむ@商ノルム}%
+$M\subset X$ が閉部分空間ならば $\norm{x+M}\defeq\dist(x,M)$ は $X/M$ のノルム（\textbf{商ノルム}）であり，$X$ が Banach 空間ならば $X/M$ も Banach 空間である．
 \end{proposition}
 \begin{proof}
-$\dist(x,M)=0\Rightarrow x\in\bar M=M$．完備性：$\sum\norm{x_k+M}<\infty$ ならば代表元を $\norm{x_k}<\norm{x_k+M}+2^{-k}$ にとれば $\sum x_k$ が $X$ で収束し，その類が $\sum(x_k+M)$ の極限（\chref{ch:08} 定理~\ref{thm:08-lp-complete} の証明の判定法）．
+$\norm{x+M}$ が代表元によらないことと斉次性 $\norm{a(x+M)}=|a|\norm{x+M}$ は定義から明らかであり，$\dist(x,M)=0$ ならば $M$ の閉性から $x\in\bar M=M$ すなわち $x+M=0$ である．三角不等式は任意の $m_1,m_2\in M$ に対する $\norm{(x+y)-(m_1+m_2)}\le\norm{x-m_1}+\norm{y-m_2}$ の下限をとって得られる．
+
+次に $X$ が完備のとき，$X/M$ の完備性を示す（\chref{ch:08} 定理~\ref{thm:08-lp-complete} の証明で用いた絶対収束級数の判定法による）．$\sum_{k=1}^\infty\norm{x_k+M}<\infty$ とすると，各 $k$ に対し代表元 $y_k\in x_k+M$ を $\norm{y_k}<\norm{x_k+M}+2^{-k}$ となるようにとれる．すると $\sum_{k=1}^\infty\norm{y_k}<\infty$ なので $X$ の完備性から $y\defeq\sum_{k=1}^\infty y_k\in X$ が収束し，
+\[
+\norm[\Big]{(y+M)-\sum_{k=1}^N(x_k+M)}=\norm[\Big]{\sum_{k=N+1}^\infty y_k+M}\le\sum_{k=N+1}^\infty\norm{y_k}\to 0\qquad(N\to\infty)
+\]
+より $\sum_{k=1}^\infty(x_k+M)=y+M$ が $X/M$ で収束する．
 \end{proof}
 
 \begin{theorem}[BLT 定理：有界線形変換の延長]\label{thm:09-blt}
+\index{BLTていり@BLT 定理}%
 $D\subset X$ を稠密な部分空間，$Y$ を Banach 空間，$T\colon D\to Y$ を $\norm{Tx}\le C\norm x$ を満たす線形写像とすると，$T$ は $\norm{\bar T}\le C$ を満たす $\bar T\in\Bop(X,Y)$ に一意に延長される．
 \end{theorem}
 \begin{proof}
-$x\in X$ に $D$ の点列 $x_n\to x$ をとると $\norm{Tx_n-Tx_m}\le C\norm{x_n-x_m}$ で $Tx_n$ は Cauchy，極限 $\bar Tx$ は点列のとり方によらない（二つの点列を交互に並べる）．線形性・評価は極限から，一意性は連続性と稠密性から．
+任意の $x\in X$ に対し，$D$ の稠密性から $x_n\to x$ となる列 $\{x_n\}\subset D$ をとると，$\norm{Tx_n-Tx_m}=\norm{T(x_n-x_m)}\le C\norm{x_n-x_m}$ より $\{Tx_n\}$ は $Y$ の Cauchy 列となり，$Y$ の完備性から極限 $\bar Tx\defeq\lim_{n\to\infty}Tx_n$ が存在する．別の列 $x'_n\to x$ をとっても $\norm{Tx_n-Tx'_n}\le C\norm{x_n-x'_n}\to 0$ なので極限は列のとり方によらず，特に $x\in D$ では定数列 $x_n=x$ をとって $\bar Tx=Tx$ である．線形性は和・スカラー倍の極限から従い，$\norm{\bar Tx}=\lim_{n\to\infty}\norm{Tx_n}\le C\lim_{n\to\infty}\norm{x_n}=C\norm x$ より $\bar T\in\Bop(X,Y)$ かつ $\norm{\bar T}\le C$ を得る．一意性は，二つの連続延長の差が稠密集合 $D$ 上で $0$ であることから従う．
 \end{proof}
 
 線形写像 $T\colon X\to Y$ が\textbf{等長線形写像}\index{とうちょうせんけいしゃぞう@等長線形写像}であるとはすべての $x\in X$ で $\norm{Tx}=\norm x$ を満たすことをいい，全射な等長線形写像をノルム空間の\textbf{等長同型}\index{とうちょうどうけい（のるむくうかん）@等長同型（ノルム空間）}という（距離空間については \chref{ch:05} 定義~\ref{def:05-metric-terms}）．
@@ -81,12 +97,13 @@ $x\in X$ に $D$ の点列 $x_n\to x$ をとると $\norm{Tx_n-Tx_m}\le C\norm{x
 任意のノルム空間 $X$ に対し，Banach 空間 $\hat X$ と等長線形写像 $\iota\colon X\to\hat X$ で $\iota(X)$ が稠密となるものが，等長同型を除いて一意に存在する．
 \end{proposition}
 \begin{proof}
-\emph{存在.} 距離空間としての完備化（\chref{ch:05} 定理~\ref{thm:05-completion}）$\hat X$ において，和 $X\times X\to X$ は一様連続なので（\chref{ch:05} の議論で）一意に連続に延長される．スカラー倍は積空間上では一様連続でないが，各 $a\in\K$ を固定すれば $x\mapsto ax$ は $|a|$-Lipschitz なので $\hat X$ 上へ一意に延長され，$|a\hat x-b\hat x|\le|a-b|\norm{\hat x}$ から $(a,\hat x)\mapsto a\hat x$ は連続である．ノルムも 1-Lipschitz なので延長され，線形空間とノルムの公理は稠密な $X$ 上の等式・不等式の極限として従う．
+\emph{存在．} 距離空間としての完備化（\chref{ch:05} 定理~\ref{thm:05-completion}）$\hat X$ において，和 $X\times X\to X$ は一様連続なので（\chref{ch:05} の議論で）一意に連続に延長される．スカラー倍は積空間上では一様連続でないが，各 $a\in\K$ を固定すれば $x\mapsto ax$ は $|a|$-Lipschitz なので $\hat X$ 上へ一意に延長され，ノルムも 1-Lipschitz なので延長される．このとき $\norm{a\hat x-b\hat y}\le\norm{a\hat x-a\hat y}+\norm{a\hat y-b\hat y}=|a|\norm{\hat x-\hat y}+|a-b|\norm{\hat y}$ より $(a,\hat x)\mapsto a\hat x$ は連続である．線形空間とノルムの公理は稠密な $X$ 上の等式・不等式の極限として従う．
 
-\emph{一意性.} 二つの完備化 $\hat X_1$, $\hat X_2$ について，$X$ 上の恒等写像は稠密部分空間から完備空間への等長線形写像なので，BLT 定理（定理~\ref{thm:09-blt}）で $T\colon\hat X_1\to\hat X_2$, $S\colon\hat X_2\to\hat X_1$ に延長される．等長性は連続性により延長後も保たれ，$ST$, $TS$ は稠密な $X$ 上で恒等写像に一致するので恒等写像である．よって $T$ は等長同型である．
+\emph{一意性．} 二つの完備化 $\hat X_1$, $\hat X_2$ について，$X$ 上の恒等写像は稠密部分空間から完備空間への等長線形写像なので，BLT 定理（定理~\ref{thm:09-blt}）で $T\colon\hat X_1\to\hat X_2$, $S\colon\hat X_2\to\hat X_1$ に延長される．等長性は連続性により延長後も保たれ，$ST$, $TS$ は稠密な $X$ 上で恒等写像に一致するので恒等写像である．よって $T$ は等長同型である．
 \end{proof}
 
 \begin{proposition}[Neumann 級数]\label{prop:09-neumann}
+\index{Neumannきゅうすう@Neumann 級数}%
 $X$ を Banach 空間，$T\in\Bop(X)$ とする．$\norm T<1$ ならば $I-T$ は $\Bop(X)$ で\textbf{可逆}\index{かぎゃく（ゆうかいさようそ）@可逆（有界作用素）}（すなわち $S(I-T)=(I-T)S=I$ となる $S\in\Bop(X)$ が存在する；\chref{ch:02} \S\ref{sec:02-2} の有限次元の場合の拡張）であり，
 \[
 (I-T)^{-1}=\sum_{n=0}^\infty T^n,\qquad \norm{(I-T)^{-1}}\le\frac{1}{1-\norm T}
@@ -94,7 +111,13 @@ $X$ を Banach 空間，$T\in\Bop(X)$ とする．$\norm T<1$ ならば $I-T$ �
 が成り立つ．したがって可逆な作用素の全体は $\Bop(X)$ の開集合であり，写像 $A\mapsto A^{-1}$ は連続である．
 \end{proposition}
 \begin{proof}
-$\sum\norm{T^n}\le\sum\norm T^n<\infty$ なので級数は収束し（命題~\ref{prop:09-bounded}(2)），$(I-T)\sum_{n\le N}T^n=\bigl(\sum_{n\le N}T^n\bigr)(I-T)=I-T^{N+1}\to I$ なので，和は $I-T$ の両側逆である．$A$ 可逆，$\norm{A^{-1}}\norm{B-A}<1$ ならば $B=A(I-A^{-1}(A-B))$ は可逆で，$B^{-1}-A^{-1}=\sum_{n\ge1}(A^{-1}(A-B))^nA^{-1}$ のノルムは $\norm{B-A}\to0$ で $0$ に収束する．
+命題~\ref{prop:09-bounded}(3) より $\norm{T^n}\le\norm T^n$ なので $\sum_{n=0}^\infty\norm{T^n}\le\sum_{n=0}^\infty\norm T^n=\frac{1}{1-\norm T}<\infty$ である．$\Bop(X)$ は Banach 空間（命題~\ref{prop:09-bounded}(2)）なので部分和 $S_N\defeq\sum_{n=0}^N T^n$ は極限 $S=\sum_{n=0}^\infty T^n\in\Bop(X)$ に収束し，$\norm S\le\frac{1}{1-\norm T}$ を満たす．また $(I-T)S_N=S_N(I-T)=I-T^{N+1}$ であり，$\norm{T^{N+1}}\le\norm T^{N+1}\to 0$（$N\to\infty$）より $N\to\infty$ として $(I-T)S=S(I-T)=I$ を得る．
+
+さらに $A\in\Bop(X)$ が可逆で $\norm{B-A}<\norm{A^{-1}}^{-1}$ を満たすとする．$R\defeq A^{-1}(A-B)$ とおけば $\norm R\le\norm{A^{-1}}\norm{B-A}<1$ かつ $B=A(I-R)$ なので，$B$ は可逆で $B^{-1}=(I-R)^{-1}A^{-1}$ である．よって可逆作用素の全体は開集合をなし，
+\[
+\norm{B^{-1}-A^{-1}}=\norm[\Big]{\sum_{n=1}^\infty R^n A^{-1}}\le\frac{\norm R}{1-\norm R}\norm{A^{-1}}\to 0\qquad(\norm{B-A}\to 0)
+\]
+より $A\mapsto A^{-1}$ は連続である．
 \end{proof}
 
 \subsection*{\S\ref{sec:09-1} の演習}
@@ -103,5 +126,5 @@ $\sum\norm{T^n}\le\sum\norm T^n<\infty$ なので級数は収束し（命題~\re
 $c_0$ の双対空間は $\ell^1$ に等長同型であることを示せ．
 \end{exercise}
 \begin{solution}
-$a\in\ell^1$ に $x\mapsto\sum a_nx_n$ を対応させると $\le\norm a_1$．逆に $f\in c_0^*$ について $a_n=f(e_n)$ とし（ここで複素数 $z\in\C$ の\textbf{符号関数}\index{ふごうかんすう@符号関数}を $\sgn z\defeq z/|z|$（$z\ne0$），$\sgn 0\defeq0$ と定める），$x=\sum_{n\le N}\overline{\sgn a_n}\,e_n$ を試すと $\sum_{n\le N}|a_n|\le\norm f$．有限台の列の空間 $c_{00}$ は $c_0$ で稠密．
+$a=(a_n)\in\ell^1$ に対し $\Phi(a)(x)\defeq\sum_{n=1}^\infty a_nx_n$（$x\in c_0$）と定めると，$|\Phi(a)(x)|\le\sum_{n=1}^\infty|a_n||x_n|\le\norm a_1\norm x_\infty$ より $\Phi(a)\in c_0^*$ かつ $\norm{\Phi(a)}\le\norm a_1$ である．逆に任意の $f\in c_0^*$ に対し $a_n\defeq f(e_n)$（$e_n$ は第 $n$ 成分のみ $1$ の標準単位ベクトル）とおき，複素数 $z\in\C$ の\textbf{符号関数}\index{ふごうかんすう@符号関数}を $\sgn z\defeq z/|z|$（$z\ne0$），$\sgn 0\defeq0$ と定める．各 $N\ge 1$ に対し $x^{(N)}\defeq\sum_{n=1}^N\overline{\sgn a_n}\,e_n\in c_0$ を試すと，$\norm{x^{(N)}}_\infty\le 1$ かつ $f(x^{(N)})=\sum_{n=1}^N|a_n|$ より $\sum_{n=1}^N|a_n|\le\norm f$ を得る．$N\to\infty$ として $a\in\ell^1$ かつ $\norm a_1\le\norm f$ である．さらに $f$ と $\Phi(a)$ は有限台の数列の空間 $c_{00}$ 上で一致し，$c_{00}$ は $c_0$ で稠密なので連続性から $f=\Phi(a)$ となる．よって $\norm{\Phi(a)}=\norm a_1$ かつ $\Phi$ は全射であり，$\Phi\colon\ell^1\to c_0^*$ は等長同型である．
 \end{solution}

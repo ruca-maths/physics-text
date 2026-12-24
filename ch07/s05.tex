@@ -2,7 +2,7 @@
 
 実対称双線形形式の基本（直交基底・Sylvester の慣性法則・随伴）は \chref{ch:02} \S\ref{sec:02-8} で既に導入した．本節ではその結果を前提としつつ，テンソル積（\S\ref{sec:07-4}）の普遍性によって双線形形式が空間 $(V\otimes V)^*$ の元とみなされる見方と対応させながら，複素数体・一般の体上の非退化双線形形式，交代（シンプレクティック）形式の標準形，および物理の慣習に沿った半双線形形式・Hermite 形式を体系化する．
 
-\begin{definition}
+\begin{definition}[双線形形式・シンプレクティック形式・半双線形形式]\label{def:07-bilinear-sesquilinear}
 \index{ひたいか@非退化}\index{たいしょう@対称}\index{こうたい@交代}\index{しんぷれくてぃっくけいしき@シンプレクティック形式}\index{はんそうせんけい@半双線形}\index{Hermiteけいしき@Hermite 形式}%
 \begin{itemize}
 \item $\K$ 上の双線形形式 $b\colon V\times V\to\K$ に対し，各 $v\in V$ に線形汎関数 $w\mapsto b(v,w)$ を対応させる線形写像を $b^\flat\colon V\to V^*$, $v\mapsto b(v,\cdot)$（$b$ フラットと読む）と書く．$b^\flat$ が単射のとき\textbf{非退化}という（有限次元なら同型と同値）．
@@ -11,31 +11,46 @@
 \end{itemize}
 \end{definition}
 
-\begin{remark}[線形性の約束]
+\begin{remark}[線形性の約束]\label{rem:07-sesquilinear-convention}
 数学の文献の多くは内積を第 1 変数について線形とする．本書は物理の慣習に従い第 2 変数について線形とする（\chref{ch:02} \S\ref{sec:02-6}）．この違いは，例えば Riesz の表現 $\varphi(w)=\ip v w$ の $v$ が $\varphi$ について共役線形に依存すること，射影 $|v\rangle\langle v|$ の作用 $w\mapsto\ip vwv$ の書き方に現れる．文献を参照する際には必ずどちらの約束かを確認する．
 \end{remark}
+
+\begin{remark}[Hermite 形式の実数値性と極化恒等式]\label{rem:07-hermite-polarization}
+\index{きょくかこうとうしき@極化恒等式}%
+複素線形空間 $V$ 上の半双線形形式 $h$ は，本書の規約（第 1 変数で共役線形・第 2 変数で線形）のもとで極化恒等式
+\[
+h(u,v)=\frac14\sum_{k=0}^3 \ii^{-k}\,h(u+\ii^k v,\,u+\ii^k v)
+\]
+により対角成分 $h(v,v)$ から一意に復元される．したがって $h$ が Hermite 形式であることと，すべての $v\in V$ に対し $h(v,v)\in\R$ であることは同値である．
+\end{remark}
+
+実対称双線形形式が Sylvester の慣性法則により符号数で分類されるのに対し，非退化な交代形式（シンプレクティック形式）は符号数をもたず，ただ一つの標準形をもつ．
 
 \begin{theorem}[シンプレクティック基底]\label{thm:07-symplectic}有限次元の線形空間 $V$ 上のシンプレクティック形式 $\omega$ に対し，基底 $(e_1,\dots,e_n,f_1,\dots,f_n)$ で
 $\omega(e_i,e_j)=\omega(f_i,f_j)=0$, $\omega(e_i,f_j)=\delta_{ij}$ となるものが存在する．特に $\dim V=2n$ は偶数である．
 \end{theorem}
 \begin{proof}
-$\dim V$ についての帰納法．$V\ne0$ なら $e_1\ne0$ をとり，非退化性から $\omega(e_1,f_1)=1$ となる $f_1$ をとる（$\omega(e_1,e_1)=0$ なので $f_1\notin\K e_1$）．$P=\spn\{e_1,f_1\}$ とし，$P^\omega=\{v\st\omega(v,P)=0\}$ とおく．$v\in V$ について $v-\omega(v,f_1)e_1+\omega(v,e_1)f_1\in P^\omega$ であり，$P\cap P^\omega=0$（$ae_1+bf_1\in P^\omega$ なら $\omega(ae_1+bf_1,f_1)=a=0$，同様に $b=0$）なので $V=P\oplus P^\omega$．$\omega|_{P^\omega}$ は非退化（$P^\omega$ の元で $P^\omega$ 全体と直交するものは $V$ 全体と直交する）なので，帰納法の仮定を適用する．
+$\dim V$ についての帰納法で示す．$\dim V=0$ なら空基底で成り立つ．$V\ne0$ なら $e_1\ne0$ をとり，$\omega$ の非退化性から $\omega(e_1,f_1)\ne0$ なる $f_1\in V$ が存在し，スカラー倍して $\omega(e_1,f_1)=1$ とできる（$\omega(e_1,e_1)=0$ なので $f_1\notin\K e_1$ であり，$e_1,f_1$ は一次独立）．$P\defeq\spn\{e_1,f_1\}$ とし，$P^\omega\defeq\{v\in V\st\forall u\in P,\ \omega(v,u)=0\}$ とおく．任意の $v\in V$ に対し $w\defeq v-\omega(v,f_1)e_1+\omega(v,e_1)f_1$ とおくと，$\omega(e_1,e_1)=\omega(f_1,f_1)=0$ および $\omega(f_1,e_1)=-\omega(e_1,f_1)=-1$ より
+\[
+\omega(w,e_1)=\omega(v,e_1)+\omega(v,e_1)(-1)=0,\qquad \omega(w,f_1)=\omega(v,f_1)-\omega(v,f_1)\cdot 1=0
+\]
+となるため $w\in P^\omega$ である．また $ae_1+bf_1\in P\cap P^\omega$ なら $\omega(ae_1+bf_1,f_1)=a=0$ および $\omega(ae_1+bf_1,e_1)=-b=0$ なので $P\cap P^\omega=0$ であり，$V=P\oplus P^\omega$ を得る．さらに $u\in P^\omega$ が $P^\omega$ 全体と直交すれば $P$ とも直交するため $V=P\oplus P^\omega$ 全体と直交し，$\omega$ の非退化性から $u=0$ となる．よって $\omega|_{P^\omega}$ は非退化であり，$\dim P^\omega=\dim V-2$ なので帰納法の仮定を $P^\omega$ に適用してシンプレクティック基底を得る．
 \end{proof}
 
-\begin{remark}
+\begin{remark}[古典力学と Darboux の定理]\label{rem:07-darboux-preview}
 この定理は古典力学の相空間の線形代数的な核心であり，多様体版が Darboux の定理（\chref{ch:34}）である．
 \end{remark}
 
-\begin{definition}[シンプレクティック群・Lagrange 部分空間]
+\begin{definition}[シンプレクティック群・Lagrange 部分空間]\label{def:07-symplectic-group}
 \index{しんぷれくてぃっくぐん@シンプレクティック群}\index{しんぷれくてぃっくちょっこうほくうかん@シンプレクティック直交補空間}\index{Lagrangeぶぶんくうかん@Lagrange 部分空間}%
-$(V,\omega)$ をシンプレクティック空間とする．$\mathrm{Sp}(V,\omega)=\{A\in\GL(V)\st\omega(Av,Aw)=\omega(v,w)\}$ を\textbf{シンプレクティック群}という．部分空間 $W$ の\textbf{シンプレクティック直交補空間}を $W^\omega=\{v\st\omega(v,W)=0\}$ とし，$W=W^\omega$ のとき \textbf{Lagrange 部分空間}という．
+$(V,\omega)$ をシンプレクティック空間とする．$\mathrm{Sp}(V,\omega)\defeq\{A\in\GL(V)\st\forall v,w\in V,\ \omega(Av,Aw)=\omega(v,w)\}$ を\textbf{シンプレクティック群}という．部分空間 $W$ の\textbf{シンプレクティック直交補空間}を $W^\omega=\{v\st\omega(v,W)=0\}$ とし，$W=W^\omega$ のとき \textbf{Lagrange 部分空間}という．
 \end{definition}
 
-\begin{remark}[内積の直交補空間との違い]
+\begin{remark}[内積の直交補空間との違い]\label{rem:07-symplectic-ortho}
 交代形式ではすべての $v\in V$ で $\omega(v,v)=0$ が成り立つため，任意の $1$ 次元部分空間 $\K v$ でさえ $\K v\subset(\K v)^\omega$ となる．したがって内積空間の直交補空間 $W^\perp$ とは異なり，一般に $W\cap W^\omega\ne\{0\}$ であって $V=W\oplus W^\omega$ は成り立たない．自分自身とちょうど一致する極大な等方部分空間が Lagrange 部分空間である．
 \end{remark}
 
-\begin{example}[標準シンプレクティック空間]
+\begin{example}[標準シンプレクティック空間]\label{ex:07-standard-symplectic}
 $\R^2$ 上の符号付き面積 $\omega\bigl((q_1,p_1),(q_2,p_2)\bigr)=q_1p_2-p_1q_2$，および一般の $\R^{2n}$ 上の標準シンプレクティック形式 $\omega\bigl((q,p),(q',p')\bigr)=\sum_{i=1}^n(q_ip'_i-p_iq'_i)$ は最も基本的なシンプレクティック空間を与える．ここで $W_1=\{(q,0)\st q\in\R^n\}$ や $W_2=\{(0,p)\st p\in\R^n\}$ はいずれも $W_i^\omega=W_i$ を満たす Lagrange 部分空間である．
 \end{example}
 
@@ -48,14 +63,18 @@ $\dim V=2n$ のシンプレクティック空間 $(V,\omega)$ について次が
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $W^\omega$ は $\omega^\flat\colon V\cong V^*$ による $W$ の零化空間 $W^0$ の逆像で $\dim W^0=2n-\dim W$（\chref{ch:02} 命題~\ref{prop:02-dual}）．$W\subset(W^\omega)^\omega$ で次元が等しいので $(W^\omega)^\omega=W$．
-
-(2) (1) で $W=W^\omega$ とすれば $2\dim W=2n$．
-
-(3) シンプレクティック基底（定理~\ref{thm:07-symplectic}）で $\omega(v,w)=v^{\mathsf T}Jw$ なので条件が従い，行列式をとると $(\det A)^2\det J=\det J\ne0$ より $\det A=\pm1$．
+\begin{enumerate}[label=(\arabic*)]
+\item $W^\omega=\{v\in V\st \omega^\flat(v)|_W=0\}=(\omega^\flat)^{-1}(W^0)$ であり，$\omega^\flat\colon V\to V^*$ は同型なので $\dim W^\omega=\dim W^0=2n-\dim W$（\chref{ch:02} 命題~\ref{prop:02-dual}）を得る．また任意の $w\in W$ と $u\in W^\omega$ に対し $\omega(w,u)=-\omega(u,w)=0$ なので $W\subset(W^\omega)^\omega$ であり，次元公式を $W^\omega$ に適用すると $\dim(W^\omega)^\omega=2n-\dim W^\omega=\dim W$ となるため $(W^\omega)^\omega=W$ が従う．
+\item (1) で $W=W^\omega$ とおけば $2\dim W=2n$，すなわち $\dim W=n$ である．
+\item シンプレクティック基底（定理~\ref{thm:07-symplectic}）に関する座標表示で $\omega(v,w)=v^{\mathsf T}Jw$ であるから，任意の $v,w$ に対し $\omega(Av,Aw)=v^{\mathsf T}(A^{\mathsf T}JA)w$ が $v^{\mathsf T}Jw$ に等しいことは $A^{\mathsf T}JA=J$ と同値である．両辺の行列式をとると $(\det A)^2\det J=\det J$ であり，$\det J=1\ne0$ なので $(\det A)^2=1$，すなわち $\det A=\pm1$ を得る．
+\end{enumerate}
 \end{proof}
 
-\begin{remark}
+\begin{example}[$n=1$ でのシンプレクティック群 $\mathrm{Sp}(2,\K)=\SL(2,\K)$]\label{ex:07-sp2-sl2}
+$2\times 2$ 行列 $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ と $J=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$ に対し直接計算すると $A^{\mathsf T}JA=(ad-bc)J=(\det A)J$ となる．したがって $A^{\mathsf T}JA=J\Leftrightarrow\det A=1$ であり，$\mathrm{Sp}(2,\K)=\SL(2,\K)$ が成り立つ（$2$ 次元相空間の面積保存線形変換の群）．
+\end{example}
+
+\begin{remark}[シンプレクティック行列の行列式]\label{rem:07-pfaffian-det}
 実際には $\det A=1$ が成り立つ（後の \chref{ch:28} 定義~\ref{def:28-pfaffian} で定義する Pfaffian $\mathrm{Pf}$ を用いた公式 $\mathrm{Pf}(A^{\mathsf T}JA)=\det A\,\mathrm{Pf}(J)$ による）．これは Liouville の定理（相空間の体積保存，\chref{ch:35} \S\ref{sec:35-3}）の線形版である．
 \end{remark}
 
@@ -65,5 +84,5 @@ $\dim V=2n$ のシンプレクティック空間 $(V,\omega)$ について次が
 奇数次元の実線形空間上にシンプレクティック形式は存在しないことを，行列式を用いて直接示せ．
 \end{exercise}
 \begin{solution}
-交代形式の行列 $A$ は $A^{\mathsf T}=-A$ を満たし，$\det A=\det A^{\mathsf T}=(-1)^n\det A$．$n$ 奇数なら $\det A=0$ で非退化でない．
+交代形式の行列 $A$ は $A^{\mathsf T}=-A$ を満たし，$\det A=\det A^{\mathsf T}=(-1)^n\det A$．$n$ が奇数なら $\det A=0$ となり非退化でない．
 \end{solution}

@@ -18,23 +18,39 @@ N(x)=0\Leftrightarrow x=0,\qquad N(ax)=|a|N(x),\qquad N(x+y)\le N(x)+N(y)
 \end{definition}
 
 \begin{example}\label{ex:03-norms}
-$\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$，$\norm x_\infty=\max_j|x_j|$ はノルムであり（$\norm\cdot_2$ の三角不等式は Cauchy--Schwarz，\chref{ch:02} 定理~\ref{thm:02-cs}），
+$\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$，$\norm x_\infty=\max_j|x_j|$ はノルムであり（$\norm\cdot_2$ の三角不等式は Cauchy--Schwarz の不等式，\chref{ch:02} 定理~\ref{thm:02-cs}），
 \[
 \norm x_\infty\le\norm x_2\le\norm x_1\le n\norm x_\infty .
 \]
 \end{example}
 
+これらはいずれも異なる形の単位球を定めるが，有限次元では次の定理により互いに同値であり，定数倍の違いを除いて同じ大きさの評価を与える．
+
 \begin{theorem}[ノルムの同値性]\label{thm:03-norm-equiv}
 有限次元実線形空間上の任意の二つのノルムは同値である．
 \end{theorem}
 \begin{proof}
-基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
-\emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
-
-\emph{連続性．} $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．
-
-\emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}\to x$ を得る．$\norm\cdot_\infty$ の連続性から $\norm x_\infty=1$，$N$ の連続性から $N(x)=m$．$x\ne0$ なので $c\defeq m>0$ で，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+次元 $n=0$ ならば自明ゆえ $n\ge1$ とする．基底により $\R^n$ と同一視し，任意のノルム $N$ が $\norm\cdot_\infty$ と同値であることを示せば十分である（同値性は同値関係）．
+\begin{itemize}
+\item \emph{上からの評価．} $N(x)=N(\sum x_je_j)\le\sum_j|x_j|N(e_j)\le C\norm x_\infty$，$C\defeq\sum_jN(e_j)$．
+\item \emph{Lipschitz 評価．} 三角不等式より $|N(x)-N(y)|\le N(x-y)\le C\norm{x-y}_\infty$．同様に $|\norm x_\infty-\norm y_\infty|\le\norm{x-y}_\infty$．
+\item \emph{下からの評価．} $S=\{x\st\norm x_\infty=1\}$ 上で $N$ が最小値をとることを示す．$m=\inf_SN$ とし，$N(x^{(k)})\to m$ となる $x^{(k)}\in S$ をとる．各座標は $[-1,1]$ に属するので，第 1 座標，第 2 座標，$\dots$ と順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，すべての座標が収束する部分列 $x^{(k_l)}$ とその極限 $x\in\R^n$ を得る．このとき $\norm{x^{(k_l)}-x}_\infty=\max_j|x_j^{(k_l)}-x_j|\to0$ であるから，上の Lipschitz 評価により
+\[
+|\norm{x^{(k_l)}}_\infty-\norm x_\infty|\le\norm{x^{(k_l)}-x}_\infty\to0,\qquad
+|N(x^{(k_l)})-N(x)|\le C\norm{x^{(k_l)}-x}_\infty\to0
+\]
+となり，$\norm x_\infty=1$ および $N(x)=m$ を得る．$x\ne0$ なので $c\defeq m=N(x)>0$ であり，$y\ne0$ について $N(y)=\norm y_\infty N(y/\norm y_\infty)\ge c\norm y_\infty$．
+\end{itemize}
 \end{proof}
+
+\begin{counterexample}[無限次元ではノルムは同値とは限らない]\label{cex:03-norm-equiv-inf}
+閉区間 $[0,1]$ 上の実連続関数全体の線形空間 $C([0,1])$ において，
+\[
+\norm f_\infty\defeq\max_{t\in[0,1]}|f(t)|,\qquad
+\norm f_1\defeq\int_0^1|f(t)|\,\dd t
+\]
+はいずれもノルムである（$f$ の連続性より $\norm f_1=0\Leftrightarrow f=0$）．両者は $\norm f_1\le\norm f_\infty$ を満たすが，逆向きの定数倍評価は成り立たない：関数列 $f_k(t)\defeq t^k$（$k\ge1$）に対して $\norm{f_k}_\infty=1$ である一方，$\norm{f_k}_1=\frac{1}{k+1}\to0$ となるため，$c\norm f_\infty\le\norm f_1$（$\forall f\in C([0,1])$）を満たす $c>0$ は存在しない．よって定理~\ref{thm:03-norm-equiv} の「有限次元」の仮定は外せない．
+\end{counterexample}
 
 したがって $\R^n$ の開集合・収束・連続性・有界性などは，どのノルムを用いても同じである．以下では主に Euclid ノルム $\norm\cdot$ を用いる．
 
@@ -45,9 +61,12 @@ $\R^n$ 上の $\norm x_1=\sum_j|x_j|$，$\norm x_2=\norm x=(\sum_jx_j^2)^{1/2}$�
 $A\subset\R^n$ とする．
 \begin{align*}
 A\text{ が\textbf{開集合}}&\defiff\forall x\in A\ \exists r>0\ \ B(x,r)\subset A,\\
-A\text{ が\textbf{閉集合}}&\defiff\R^n\setminus A\text{ が開集合}.
+A\text{ が\textbf{閉集合}}&\defiff\R^n\setminus A\text{ が開集合},\\
+A^\circ&\defeq\{x\st\exists r>0\ B(x,r)\subset A\}&&\text{（\textbf{内部}）},\\
+\bar A&\defeq\{x\st\forall r>0\ B(x,r)\cap A\ne\emptyset\}&&\text{（\textbf{閉包}）},\\
+\partial A&\defeq\bar A\setminus A^\circ&&\text{（\textbf{境界}）}.
 \end{align*}
-$A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A\defeq\{x\st\forall r>0\ B(x,r)\cap A\ne\emptyset\}$ を\textbf{閉包}，$\partial A\defeq\bar A\setminus A^\circ$ を\textbf{境界}という．$x\in\R^n$ を含む開集合を $x$ の\textbf{開近傍}という．
+$x\in\R^n$ を含む開集合を $x$ の\textbf{開近傍}という．
 \end{definition}
 
 \begin{proposition}[開集合・閉集合の基本性質]\label{prop:03-open-basic}
@@ -55,15 +74,19 @@ $A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A
 \item 開球 $B(x,r)$ は開集合，閉球 $\bar B(x,r)$ は閉集合．
 \item 開集合の任意個の和集合と有限個の共通部分は開集合．閉集合の任意個の共通部分と有限個の和集合は閉集合．
 \item $A^\circ$ は $A$ に含まれる最大の開集合，$\bar A$ は $A$ を含む最小の閉集合．
-\item（閉集合の点列による特徴づけ）$A$ が閉集合 $\Leftrightarrow$ $A$ の点列 $x_k$ が $x\in\R^n$ に収束するならば $x\in A$．また $x\in\bar A\Leftrightarrow A$ の点列で $x$ に収束するものがある．
+\item（閉集合の点列による特徴づけ）$A$ が閉集合 $\Leftrightarrow$ $A$ の点列 $x_k$ が $x\in\R^n$ に収束するならば $x\in A$．また $x\in\bar A\Leftrightarrow A$ の点列で $x$ に収束するものが存在する．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $y\in B(x,r)$ について $B(y,r-\norm{y-x})\subset B(x,r)$（三角不等式）．$y\notin\bar B(x,r)$ について $B(y,\norm{y-x}-r)\cap\bar B(x,r)=\emptyset$．
-\item 和集合は定義から．$U_1,\dots,U_m$ の共通部分の点 $x$ について $B(x,r_i)\subset U_i$ ならば $B(x,\min r_i)$ は共通部分に含まれる．閉集合は補集合をとる（de Morgan）．
-\item $A^\circ$ が開集合であることは (1) の議論から．開集合 $U\subset A$ の点は $A^\circ$ に属する．$\R^n\setminus\bar A=(\R^n\setminus A)^\circ$ から閉包の主張が従う．
-\item $x\in\bar A$ ならば $x_k\in B(x,1/k)\cap A$ をとる．逆に $A$ の点列が $x$ に収束すれば各 $B(x,r)$ は点列の後半を含む．よって「$A$ が閉 $\Leftrightarrow\bar A=A$」と合わせて第一の主張を得る．
+\item $y\in B(x,r)$ について $\delta\defeq r-\norm{y-x}>0$ とおくと，任意の $z\in B(y,\delta)$ は三角不等式より $\norm{z-x}\le\norm{z-y}+\norm{y-x}<\delta+\norm{y-x}=r$ を満たすので $B(y,\delta)\subset B(x,r)$（$r\le0$ のとき $B(x,r)=\emptyset$ は空虚に開）．また $y\notin\bar B(x,r)$ について $\delta\defeq\norm{y-x}-r>0$ とおくと，任意の $z\in B(y,\delta)$ は逆三角不等式より $\norm{z-x}\ge\norm{y-x}-\norm{z-y}>\norm{y-x}-\delta=r$ を満たすので $B(y,\delta)\cap\bar B(x,r)=\emptyset$．よって $\R^n\setminus\bar B(x,r)$ は開集合，すなわち $\bar B(x,r)$ は閉集合．
+\item 開集合族 $\{U_\alpha\}$ の和集合の点 $x$ はある $U_{\alpha_0}$ に属するので，$B(x,r)\subset U_{\alpha_0}\subset\bigcup_\alpha U_\alpha$ なる $r>0$ が存在する．有限個の開集合 $U_1,\dots,U_m$ の共通部分の点 $x$ について，各 $i$ で $B(x,r_i)\subset U_i$ なる $r_i>0$ をとり $r\defeq\min_{1\le i\le m}r_i>0$ とおけば $B(x,r)\subset\bigcap_{i=1}^m U_i$（$m=0$ のとき共通部分は $\R^n$ で開）．閉集合については de Morgan の法則で補集合をとれば開集合の主張に帰着される．
+\item $x\in A^\circ$ とすると $B(x,r)\subset A$ なる $r>0$ がある．(1) より $B(x,r)$ は開集合ゆえ，任意の $y\in B(x,r)$ に対し $B(y,r')\subset B(x,r)\subset A$ なる $r'>0$ が存在し $y\in A^\circ$，すなわち $B(x,r)\subset A^\circ$．よって $A^\circ$ は開集合であり $A^\circ\subset A$．開集合 $U\subset A$ ならば定義より $U\subset A^\circ$ だから，$A^\circ$ は $A$ に含まれる最大の開集合．また
+\[
+\R^n\setminus\bar A=\{x\st\exists r>0\ B(x,r)\cap A=\emptyset\}=\{x\st\exists r>0\ B(x,r)\subset\R^n\setminus A\}=(\R^n\setminus A)^\circ
+\]
+なので，$\R^n\setminus\bar A$ が $\R^n\setminus A$ に含まれる最大の開集合であることから，$\bar A$ は $A$ を含む最小の閉集合である．
+\item まず第二の主張を示す．$x\in\bar A$ ならば各 $k\ge1$ について $x_k\in B(x,1/k)\cap A$ をとると $\norm{x_k-x}<1/k\to0$．逆に $A$ の点列 $x_k$ が $x$ に収束すれば，任意の $r>0$ に対し十分大きい $k$ で $\norm{x_k-x}<r$ すなわち $x_k\in B(x,r)\cap A\ne\emptyset$ となるので $x\in\bar A$．(3) より「$A$ が閉 $\Leftrightarrow\bar A=A$」であり常に $A\subset\bar A$ だから，$A$ が閉 $\Leftrightarrow\bar A\subset A$，すなわち第二の主張と合わせて第一の主張を得る．
 \end{enumerate}
 \end{proof}
 
@@ -73,6 +96,8 @@ $A^\circ\defeq\{x\st\exists r>0\ B(x,r)\subset A\}$ を\textbf{内部}，$\bar A
 \item $\R^2$ の部分集合 $A=[0,1)\times(0,1]$ について，内部は $A^\circ=(0,1)\times(0,1)$，閉包は $\bar A=[0,1]\times[0,1]$，境界 $\partial A=\bar A\setminus A^\circ$ は正方形 $[0,1]^2$ の 4 辺である．
 \end{enumerate}
 \end{example}
+
+開集合・閉集合の概念が整ったところで，次に点列の収束・連続写像・関数の極限を $\R^n$ 上で定式化する．まず孤立点も含めて定義できる連続性を述べ，続けて集積点での極限を定義する．
 
 \begin{definition}[点列の収束と連続写像]\label{def:03-continuity}
 \index{しゅうそくする@収束する}\index{れんぞく@連続}%
@@ -84,6 +109,7 @@ $\R^n$ の点列 $x_k$ が $x$ に\textbf{収束する}とは $\norm{x_k-x}\to0$
 \end{definition}
 
 \begin{definition}[多変数関数の極限]\label{def:03-limit}
+\index{しゅうせきてん@集積点}\index{きょくげん@極限}%
 $A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対し $(B(a,\delta)\setminus\{a\})\cap A\ne\emptyset$ となる点）において，$f\colon A\to\R^m$ が $x\to a$ で $L\in\R^m$ に収束する（$\lim_{x\to a}f(x)=L$）とは，
 \[
 \forall\varepsilon>0\ \exists\delta>0\ \forall x\in A\quad\bigl(0<\norm{x-a}<\delta\Rightarrow\norm{f(x)-L}<\varepsilon\bigr)
@@ -92,14 +118,22 @@ $A\subset\R^n$ の集積点 $a\in\R^n$（すなわち任意の $\delta>0$ に対
 \end{definition}
 
 \begin{example}[経路依存により極限が存在しない例]\label{ex:03-limit-path}
-2 変数関数 $f\colon\R^2\setminus\{(0,0)\}\to\R$ を $f(x,y)\defeq\frac{x^2 y}{x^4+y^2}$ で定める．原点を通る任意の直線 $y=mx$（$m\in\R$）に沿うと $f(x,mx)=\frac{m x^3}{x^4+m^2 x^2}=\frac{mx}{x^2+m^2}\to0$（$x\to0$，$m=0$ なら恒等的に $0$），直線 $x=0$ 上でも $f(0,y)=0$ である．しかし放物線 $y=x^2$（$x\ne0$）に沿って $(x,x^2)\to(0,0)$ とすると $f(x,x^2)=\frac{x^4}{2x^4}=\frac12\ne0$ となる．したがって $\lim_{(x,y)\to(0,0)}f(x,y)$ は存在しない．
+2 変数関数 $f\colon\R^2\setminus\{(0,0)\}\to\R$ を $f(x,y)\defeq\frac{x^2 y}{x^4+y^2}$ で定める．
+\begin{itemize}
+\item 原点を通る任意の直線 $y=mx$（$m\in\R$）に沿うと $f(x,mx)=\frac{m x^3}{x^4+m^2 x^2}=\frac{mx}{x^2+m^2}\to0$（$x\to0$，$m=0$ なら恒等的に $0$），直線 $x=0$ 上でも $f(0,y)=0$ である．
+\item 一方，放物線 $y=x^2$（$x\ne0$）に沿って $(x,x^2)\to(0,0)$ とすると $f(x,x^2)=\frac{x^4}{2x^4}=\frac12\ne0$ となる．
+\end{itemize}
+したがって $\lim_{(x,y)\to(0,0)}f(x,y)$ は存在しない．
 \end{example}
 
 \begin{proposition}[連続写像と開集合]\label{prop:03-cont-open}
 $U\subset\R^n$ を開集合とする．$f\colon U\to\R^m$ が連続 $\Leftrightarrow$ 任意の開集合 $V\subset\R^m$ について $f^{-1}(V)$ は開集合．
 \end{proposition}
 \begin{proof}
-($\Rightarrow$) $a\in f^{-1}(V)$，$B(f(a),\varepsilon)\subset V$ について連続性の $\delta$ を $B(a,\delta)\subset U$ となるようにとれば $B(a,\delta)\subset f^{-1}(V)$．($\Leftarrow$) $V=B(f(a),\varepsilon)$ に適用する．
+\begin{itemize}
+\item[($\Rightarrow$)] 開集合 $V\subset\R^m$ と $a\in f^{-1}(V)$ をとる．$f(a)\in V$ かつ $V$ は開なので $B(f(a),\varepsilon)\subset V$ なる $\varepsilon>0$ がある．$f$ の $a$ での連続性より，任意の $x\in U$ について $\norm{x-a}<\delta_1\Rightarrow\norm{f(x)-f(a)}<\varepsilon$ なる $\delta_1>0$ が存在する．また $U$ は開で $a\in U$ だから $B(a,\delta_2)\subset U$ なる $\delta_2>0$ がある．$\delta\defeq\min(\delta_1,\delta_2)>0$ とおけば，任意の $x\in B(a,\delta)$ は $x\in U$ かつ $f(x)\in B(f(a),\varepsilon)\subset V$ を満たすので $B(a,\delta)\subset f^{-1}(V)$．よって $f^{-1}(V)$ は開集合．
+\item[($\Leftarrow$)] $a\in U$ と $\varepsilon>0$ を任意にとる．命題~\ref{prop:03-open-basic}(1) より $V\defeq B(f(a),\varepsilon)$ は開集合ゆえ，仮定により $f^{-1}(V)$ は $a$ を含む開集合である．したがって $B(a,\delta)\subset f^{-1}(V)$ なる $\delta>0$ が存在し，任意の $x\in U$ について $\norm{x-a}<\delta\Rightarrow f(x)\in V\Leftrightarrow\norm{f(x)-f(a)}<\varepsilon$ が成り立つ．
+\end{itemize}
 \end{proof}
 
 \begin{example}
@@ -107,6 +141,8 @@ $U\subset\R^n$ を開集合とする．$f\colon U\to\R^m$ が連続 $\Leftrighta
 \end{example}
 
 \subsection{コンパクト集合}
+
+1 変数解析（\chref{ch:01}）では，有界閉区間 $[a,b]$ が最大値・最小値の存在や一様連続性の舞台となった．これを $\R^n$ へ一般化した概念がコンパクト性である．
 
 \begin{definition}[コンパクト性]\label{def:03-compact}
 \index{こんぱくと@コンパクト}\index{てんれつこんぱくと@点列コンパクト}%
@@ -123,15 +159,19 @@ $K\subset\R^n$ について次は同値である．
 \end{theorem}
 \begin{proof}
 \begin{itemize}
-\item[(a)$\Rightarrow$(b)] 有界な点列は座標ごとの Bolzano--Weierstrass で収束部分列をもち，閉性から極限は $K$ に属する（命題~\ref{prop:03-open-basic}(4)）．
-\item[(b)$\Rightarrow$(a)] 有界でなければ $\norm{x_k}\ge k$ の点列 $x_k\in K$ は収束部分列をもたない．閉でなければ $K$ の点列で極限 $x\notin K$ をもつものがあり，その部分列の極限も $x\notin K$．
-\item[(a)$\Rightarrow$(c)] $K$ を含む閉立方体 $C_0$ をとり，有限部分被覆がないと仮定する．$C_0$ を各辺の二等分で $2^n$ 個の閉立方体に分けると，そのうち少なくとも一つ $C_1$ について $C_1\cap K$ は有限部分被覆をもたない．繰り返して $C_0\supset C_1\supset\cdots$（辺の長さ $2^{-k}\ell$）を得る．区間縮小法（\chref{ch:01} 定理~\ref{thm:01-nested}）を座標ごとに適用して $p\in\bigcap_kC_k$ をとる．各 $C_k\cap K\ne\emptyset$ なので $p$ に収束する $K$ の点列があり，$p\in K$．$p\in U_\alpha$, $B(p,r)\subset U_\alpha$ とすると，$\sqrt n2^{-k}\ell<r$ となる $k$ で $C_k\subset U_\alpha$ となり矛盾．
-\item[(c)$\Rightarrow$(a)] 開被覆 $\{B(0,k)\}_{k\ge1}$ の有限部分被覆から有界．$x\notin K$ について開被覆 $\{\R^n\setminus\bar B(x,1/k)\}_k$ の有限部分被覆から，ある $k$ で $K\subset\R^n\setminus\bar B(x,1/k)$，すなわち $B(x,1/k)\cap K=\emptyset$．よって $\R^n\setminus K$ は開．
+\item[(a)$\Rightarrow$(b)] 有界な点列 $x^{(k)}\in K$ は各座標が有界ゆえ，第 1 座標から第 $n$ 座標まで順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-bw}）を適用して部分列をとり直すと，全座標が収束する部分列 $x^{(k_l)}$ とその極限 $x\in\R^n$ を得る．すなわち $\norm{x^{(k_l)}-x}\to0$．$K$ は閉集合なので命題~\ref{prop:03-open-basic}(4) より $x\in K$．
+\item[(b)$\Rightarrow$(a)] $K$ が有界でないと仮定すると，各 $k\ge1$ について $\norm{x_k}\ge k$ となる点列 $x_k\in K$ がとれ，これは収束部分列をもたない（収束列は有界）．また $K$ が閉でないとすると命題~\ref{prop:03-open-basic}(4) より $K$ の点列 $x_k$ で極限 $x\notin K$ をもつものが存在するが，その任意の部分列の極限も $x\notin K$ となるので点列コンパクト性に矛盾する．
+\item[(a)$\Rightarrow$(c)] $K=\emptyset$ ならば空被覆が有限部分被覆となるので自明．$K\ne\emptyset$ とする．$K$ は有界ゆえ，一辺 $\ell>0$ の閉立方体 $C_0=\prod_{j=1}^n[a_j,a_j+\ell]$ で $K\subset C_0$ なるものをとる．$K$ の開被覆 $\{U_\alpha\}$ が有限部分被覆をもたないと仮定する．$C_0$ の各辺を二等分して $2^n$ 個の閉小立方体（一辺 $\ell/2$）に分割すると，そのすべてで $K$ との共通部分が有限部分被覆をもてばそれらの和集合が $K$ の有限部分被覆となって矛盾するため，少なくとも一つの小立方体 $C_1$ について $C_1\cap K$ は有限部分被覆をもたない．この操作を繰り返して，辺の長さ $2^{-k}\ell$ の閉立方体の減少列 $C_0\supset C_1\supset\cdots$（各 $C_k\cap K$ は有限部分被覆をもたない）を得る．区間縮小法（\chref{ch:01} 定理~\ref{thm:01-nested}）を各座標に適用して $p\in\bigcap_{k=0}^\infty C_k$ をとる．各 $k$ で $C_k\cap K\ne\emptyset$ である（もし $C_k\cap K=\emptyset$ なら 0 個の開集合で被覆され有限部分被覆をもつことに反する）ので $x_k\in C_k\cap K$ を選ぶ．任意の $y,z\in C_k$ に対し各座標で $|y_j-z_j|\le 2^{-k}\ell$ であるから
+\[
+\norm{y-z}=\Bigl(\sum_{j=1}^n(y_j-z_j)^2\Bigr)^{1/2}\le\sqrt{n}\,2^{-k}\ell
+\]
+が成り立つ．特に $\norm{x_k-p}\le\sqrt{n}\,2^{-k}\ell\to0$ ゆえ $x_k\to p$ であり，$K$ が閉なので命題~\ref{prop:03-open-basic}(4) より $p\in K$．したがって $p\in U_\alpha$ なる開集合 $U_\alpha$ と $B(p,r)\subset U_\alpha$ なる $r>0$ をとれる．$\sqrt{n}\,2^{-k}\ell<r$ となる $k$ を選べば，任意の $y\in C_k$ について $\norm{y-p}\le\sqrt{n}\,2^{-k}\ell<r$ となり $C_k\subset B(p,r)\subset U_\alpha$．よって $C_k\cap K\subset U_\alpha$ は 1 個の開集合で被覆され，有限部分被覆をもたないことに矛盾する．
+\item[(c)$\Rightarrow$(a)] 開被覆 $\{B(0,k)\}_{k\ge1}$ は $\R^n\supset K$ を覆うので有限部分被覆 $\{B(0,k_1),\dots,B(0,k_m)\}$ がとれる．$M\defeq\max_i k_i$（$K=\emptyset$ なら $M=1$）とおけば $K\subset B(0,M)$ より有界．また $x\notin K$ を任意にとると，命題~\ref{prop:03-open-basic}(1) より $U_k\defeq\R^n\setminus\bar B(x,1/k)$ は開集合で $\bigcup_{k=1}^\infty U_k=\R^n\setminus\{x\}\supset K$．有限部分被覆 $\{U_{k_1},\dots,U_{k_m}\}$ から $k\defeq\max_i k_i$ とおけば各 $U_{k_i}\subset U_k$ ゆえ $K\subset U_k=\R^n\setminus\bar B(x,1/k)$，すなわち $B(x,1/k)\cap K=\emptyset$．よって $\R^n\setminus K$ は開集合であり，$K$ は閉集合．
 \end{itemize}
 \end{proof}
 
 \begin{remark}[コンパクト性の意義]
-$\R^n$ では有界閉集合とコンパクト集合が一致するが，「任意の開被覆から有限部分被覆がとれる」という定義は，局所的な評価を有限個の開集合上で張り合わせて大域的な結論（最大値の存在，一様連続性，Lebesgue 数の存在，1 の分割の構成など）へ持ち上げる強力な道具になる．なお無限次元空間では「有界閉」でもコンパクトとは限らない（後の \chref{ch:05} 例~\ref{ex:01-inf-dim-ball}）．
+$\R^n$ では有界閉集合とコンパクト集合が一致するが，「任意の開被覆から有限部分被覆がとれる」という定義は，局所的な評価を有限個の開集合上で貼り合わせて大域的な結論（最大値の存在，一様連続性，Lebesgue 数の存在，1 の分割の構成など）へ持ち上げる強力な道具になる．なお無限次元空間では「有界閉」でもコンパクトとは限らない（後の \chref{ch:05} 例~\ref{ex:01-inf-dim-ball}）．
 \end{remark}
 
 \begin{corollary}[Cantor の共通部分定理（$\R^n$ 版）]\label{cor:03-cantor-intersection}
@@ -142,23 +182,47 @@ $\R^n$ の空でないコンパクト集合の減少列 $K_1\supset K_2\supset K
 各 $m\ge1$ について $x_m\in K_m$ を選ぶと，すべての $m$ で $x_m\in K_1$ である．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）より $K_1$ は点列コンパクトゆえ，収束部分列 $x_{m_k}\to x_*\in K_1$ が存在する．任意の $m\ge1$ に対し $m_k\ge m$ で $x_{m_k}\in K_m$ であり，$K_m$ は閉集合ゆえ $x_*\in K_m$ となる．したがって $x_*\in\bigcap_{m=1}^\infty K_m$．
 \end{proof}
 
+\begin{counterexample}[有界性・閉性のいずれを外しても成り立たない例]\label{cex:03-cantor-noncompact}
+$n\ge1$ とする．
+\begin{enumerate}
+\item \emph{非有界な閉集合列：} $F_m\defeq\{x\in\R^n\st\norm x\ge m\}=\R^n\setminus B(0,m)$（$m\ge1$）は空でない閉集合（$me_1\in F_m$）の減少列であるが，任意の $x\in\R^n$ に対し $m>\norm x$ なら $x\notin F_m$ ゆえ $\bigcap_{m=1}^\infty F_m=\emptyset$．
+\item \emph{閉でない有界集合列：} $A_m\defeq B(0,1/m)\setminus\{0\}$（$m\ge1$）は空でない有界集合（$\frac{1}{2m}e_1\in A_m$）の減少列であるが，$0\notin A_1$ かつ任意の $x\ne0$ に対し $m>1/\norm x$ なら $x\notin A_m$ ゆえ $\bigcap_{m=1}^\infty A_m=\emptyset$．
+\end{enumerate}
+\end{counterexample}
+
 \begin{proposition}[コンパクト集合上の連続関数]\label{prop:03-compact-cont}
 $K\subset\R^n$ をコンパクト，$f\colon K\to\R^m$ を連続とする．
 \begin{enumerate}
-\item $f(K)$ はコンパクト．特に $m=1$ ならば $f$ は最大値と最小値をとる．
+\item $f(K)$ はコンパクト．特に $m=1$ かつ $K\ne\emptyset$ ならば $f$ は最大値と最小値をとる．
 \item $f$ は一様連続：$\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in K\ (\norm{x-y}<\delta\Rightarrow\norm{f(x)-f(y)}<\varepsilon)$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $f(K)$ の点列 $f(x_k)$ について，$x_k$ の収束部分列 $x_{k_l}\to x\in K$ をとると $f(x_{k_l})\to f(x)$．よって点列コンパクト．$m=1$ のとき $\sup f(K)$ は $f(K)$ の点列の極限で，閉性から $f(K)$ に属する．
-\item 否定すると $\varepsilon>0$ と $\norm{x_k-y_k}<1/k$，$\norm{f(x_k)-f(y_k)}\ge\varepsilon$ となる点列がある．部分列で $x_{k_l}\to x$ とすると $y_{k_l}\to x$ で，連続性から $f(x_{k_l})-f(y_{k_l})\to0$ となり矛盾．
+\item 定理~\ref{thm:03-heine-borel} より $f(K)$ が点列コンパクトであることを示せばよい．$f(K)$ の任意の点列 $y_k=f(x_k)$（$x_k\in K$）をとる．$K$ は点列コンパクト（定理~\ref{thm:03-heine-borel}）ゆえ収束部分列 $x_{k_l}\to x\in K$ が存在する．$f$ の $x$ での連続性より $y_{k_l}=f(x_{k_l})\to f(x)\in f(K)$ となるので，$f(K)$ は点列コンパクト，したがってコンパクトである．特に $m=1$ かつ $K\ne\emptyset$ ならば $f(K)$ は空でない有界閉集合（定理~\ref{thm:03-heine-borel}）なので，$M\defeq\sup f(K)\in\R$ が存在する．上限の定義より各 $k\ge1$ で $M-1/k<y_k\le M$ なる $y_k\in f(K)$ がとれて $y_k\to M$ となり，命題~\ref{prop:03-open-basic}(4) より $M\in f(K)$，すなわち $f$ は最大値をとる．最小値 $\inf f(K)$ についても同様である．
+\item 一様連続でないと仮定すると，ある $\varepsilon>0$ が存在して，各 $k\ge1$ に対し $\norm{x_k-y_k}<1/k$ かつ $\norm{f(x_k)-f(y_k)}\ge\varepsilon$ となる点 $x_k,y_k\in K$ がとれる．定理~\ref{thm:03-heine-borel} より $K$ は点列コンパクトゆえ収束部分列 $x_{k_l}\to x\in K$ が存在する．三角不等式より
+\[
+\norm{y_{k_l}-x}\le\norm{y_{k_l}-x_{k_l}}+\norm{x_{k_l}-x}<\frac{1}{k_l}+\norm{x_{k_l}-x}\to0
+\]
+であるから $y_{k_l}\to x$ でもある．$f$ の $x$ での連続性より $f(x_{k_l})\to f(x)$ かつ $f(y_{k_l})\to f(x)$ となり，
+\[
+\norm{f(x_{k_l})-f(y_{k_l})}\le\norm{f(x_{k_l})-f(x)}+\norm{f(x)-f(y_{k_l})}\to0
+\]
+となるが，これは $\norm{f(x_{k_l})-f(y_{k_l})}\ge\varepsilon$ に矛盾する．
 \end{enumerate}
 \end{proof}
+
+\begin{counterexample}[非コンパクト集合上では最大値・最小値や一様連続性が失われる例]\label{cex:03-compact-cont-drop}
+\begin{enumerate}
+\item 有界だが閉でない $(0,1]\subset\R$ 上の連続関数 $f(x)=1/x$ は，最大値をもたず（非有界），一様連続でもない：$x_k=1/k$, $y_k=1/(k+1)$ に対し $|x_k-y_k|=\frac{1}{k(k+1)}\to0$ だが $|f(x_k)-f(y_k)|=1$．
+\item 閉だが非有界な $\R$ 上の連続関数 $g(x)=\frac{1}{1+x^2}$ は有界（$0<g(x)\le1$）だが $\inf_{\R}g=0\notin g(\R)$ ゆえ最小値をもたない．また $h(x)=x^2$ は連続だが一様連続でない：$x_k=k$, $y_k=k+1/k$ に対し $|x_k-y_k|=1/k\to0$ だが $|h(x_k)-h(y_k)|=2+1/k^2\ge2$．
+\end{enumerate}
+\end{counterexample}
 
 コンパクト集合 $K$ の開被覆が与えられたとき，十分小さな部分集合は必ずどれか一つの開集合に丸ごと収まる．この閾値を保証するのが次の補題であり，\S\ref{sec:03-6} の Lebesgue の可積分判定（定理~\ref{thm:03-lebesgue-criterion}）で要となる．
 
 \begin{lemma}[Lebesgue 数]\label{lem:03-lebesgue-number}
+\index{Lebesgueすう@Lebesgue 数}%
 コンパクト集合 $K\subset\R^n$ の開被覆 $\{U_\alpha\}$ に対し，
 \[
 \exists\delta>0\ \ \forall S\subset K\quad\bigl(\operatorname{diam}S<\delta\ \Rightarrow\ \exists\alpha\ \ S\subset U_\alpha\bigr).
@@ -166,35 +230,196 @@ $K\subset\R^n$ をコンパクト，$f\colon K\to\R^m$ を連続とする．
 ここで $\operatorname{diam}S=\sup\{\norm{x-y}\st x,y\in S\}$．この $\delta$ を被覆の \textbf{Lebesgue 数}という．
 \end{lemma}
 \begin{proof}
-否定すると，各 $k$ について直径 $<1/k$ の $S_k\subset K$ でどの $U_\alpha$ にも含まれないものがある．$x_k\in S_k$ をとり，部分列が $x\in K$ に収束するとする．$x\in U_\alpha$, $B(x,2r)\subset U_\alpha$ をとると，$\norm{x_k-x}<r$ かつ $1/k<r$ となる $k$ で $S_k\subset B(x,2r)\subset U_\alpha$ となり矛盾．
+$K=\emptyset$ かつ被覆が空でないなら任意の $\delta>0$ で成り立つ（空集合はどの $U_\alpha$ にも含まれる）．主張を否定すると，各 $k\ge1$ について $\operatorname{diam}S_k<1/k$ の $S_k\subset K$ でどの $U_\alpha$ にも含まれないものが存在する（特に $S_k\ne\emptyset$）．各 $S_k$ から $x_k\in S_k$ をとると，定理~\ref{thm:03-heine-borel} より $K$ は点列コンパクトゆえ収束部分列 $x_{k_l}\to x\in K$ が存在する．$\{U_\alpha\}$ は $K$ の開被覆なので $x\in U_\alpha$ なる $U_\alpha$ と $B(x,2r)\subset U_\alpha$ なる $r>0$ がとれる．$\norm{x_{k_l}-x}<r$ かつ $1/k_l<r$ となる $l$ を選べば，任意の $y\in S_{k_l}$ に対し三角不等式より
+\[
+\norm{y-x}\le\norm{y-x_{k_l}}+\norm{x_{k_l}-x}\le\operatorname{diam}S_{k_l}+\norm{x_{k_l}-x}<\frac{1}{k_l}+r<2r
+\]
+となり $S_{k_l}\subset B(x,2r)\subset U_\alpha$．これは $S_{k_l}$ の選び方に矛盾する．
 \end{proof}
+
+\begin{counterexample}[Lebesgue 数が存在しない開被覆]\label{cex:03-lebesgue-noncompact}
+非コンパクト集合 $K=(0,1)\subset\R$ の開被覆 $U_k\defeq\bigl(\frac{1}{k+1},1\bigr)$（$k\ge1$）は Lebesgue 数をもたない．実際，任意の $\delta>0$ に対し $r\defeq\min(\delta/2,1)>0$ とおいて $S\defeq(0,r)\subset K$ をとると，$\operatorname{diam}S=r<\delta$ であるが，どの $k\ge1$ についても $S$ は $\frac{1}{2}\min\bigl(r,\frac{1}{k+1}\bigr)\notin U_k$ を含むため $S\not\subset U_k$ である．
+\end{counterexample}
 
 \begin{proposition}[点と集合の距離]\label{prop:03-distance}
 $A\subset\R^n$（$A\ne\emptyset$）について $d(x,A)\defeq\inf_{a\in A}\norm{x-a}$ は $|d(x,A)-d(y,A)|\le\norm{x-y}$ を満たす．$K$ がコンパクトで $F$ が閉集合，$K\cap F=\emptyset$ ならば $\inf\{\norm{x-y}\st x\in K,y\in F\}>0$．
 \end{proposition}
 \begin{proof}
-三角不等式から前半．$x\mapsto d(x,F)$ は $K$ 上で連続かつ正（$F$ が閉なので $d(x,F)=0\Leftrightarrow x\in F$）なので，最小値は正．
+\begin{itemize}
+\item \emph{前半．} 任意の $x,y\in\R^n$ と $a\in A$ に対し，三角不等式より $d(x,A)\le\norm{x-a}\le\norm{x-y}+\norm{y-a}$．右辺の $a\in A$ に関する下限をとれば $d(x,A)\le\norm{x-y}+d(y,A)$，すなわち $d(x,A)-d(y,A)\le\norm{x-y}$．$x$ と $y$ を入れ替えた不等式と合わせて $|d(x,A)-d(y,A)|\le\norm{x-y}$ を得る．
+\item \emph{後半．} $K=\emptyset$ または $F=\emptyset$ のときは $\inf\emptyset=+\infty>0$ なので，ともに空でないとする．前半の不等式より $x\mapsto d(x,F)$ は $K$ 上で連続である．また任意の $x\in\R^n$ で $d(x,F)\ge0$ であり，もし $d(x,F)=0$ ならば下限の定義より各 $k\ge1$ で $\norm{x-y_k}<1/k$ なる $y_k\in F$ がとれて $y_k\to x$ となるから，$F$ の閉性（命題~\ref{prop:03-open-basic}(4)）により $x\in F$ となる．$K\cap F=\emptyset$ ゆえ任意の $x\in K$ で $d(x,F)>0$．命題~\ref{prop:03-compact-cont}(1) より $x\mapsto d(x,F)$ はある点 $x_*\in K$ で最小値をとるので，
+\[
+\inf\{\norm{x-y}\st x\in K,\ y\in F\}=\inf_{x\in K}d(x,F)=d(x_*,F)>0.\qedhere
+\]
+\end{itemize}
 \end{proof}
+
+\begin{counterexample}[互いに素な閉集合でも距離が $0$ になり得る例]\label{cex:03-distance-closed}
+$\R^2$ において $F\defeq\{(x,0)\st x\in\R\}$ と $K\defeq\{(x,y)\in\R^2\st xy=1\}$ はともに閉集合（連続関数の零点集合・等位集合）であり，$K\cap F=\emptyset$ を満たす．しかしどちらも非有界（非コンパクト）であり，各 $k\ge1$ に対し $(k,1/k)\in K$，$(k,0)\in F$ の距離は $\norm{(k,1/k)-(k,0)}=1/k\to0$ となるため，$\inf\{\norm{x-y}\st x\in K,\ y\in F\}=0$ である（図~\ref{fig:03-distance-closed}）．
+\end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Axes
+  \draw[->, gray!70] (-3.7,0) -- (4.1,0) node[right, black] {$x$};
+  \draw[->, gray!70] (0,-2.7) -- (0,3.2) node[above, black] {$y$};
+  \node[below left, gray!80, font=\small] at (0,0) {$0$};
+
+  % Closed set F: y = 0
+  \draw[very thick, blue!70!black] (-3.6,0) -- (3.9,0);
+  \node[above, blue!70!black, font=\small] at (-2.3,0.12) {$F\colon y=0$};
+
+  % Closed set K: xy = 1
+  \draw[very thick, red!70!black, domain=0.33:3.6, samples=80, smooth]
+    plot (\x, {1/\x});
+  \draw[very thick, red!70!black, domain=-3.6:-0.39, samples=80, smooth]
+    plot (\x, {1/\x});
+  \node[right, red!70!black, font=\small] at (0.50,2.35) {$K\colon xy=1$};
+
+  % Sample vertical distance segments for k = 1, 2, 3
+  \foreach \k/\ylbl in {1/{1}, 2/{\tfrac{1}{2}}, 3/{\tfrac{1}{3}}} {
+    \draw[dashed, thick, teal!70!black] (\k,0) -- (\k,{1/\k});
+    \fill[blue!70!black] (\k,0) circle (1.6pt);
+    \fill[red!70!black] (\k,{1/\k}) circle (1.6pt);
+    \node[below, font=\small] at (\k,-0.08) {$\k$};
+    \node[above right, font=\scriptsize, inner sep=1.5pt] at (\k,{1/\k}) {$(\k,\ylbl)$};
+  }
+
+  % Asymptotic distance annotation
+  \node[teal!70!black, font=\small, anchor=north west] at (0.95,-1.05)
+    {$\norm{(k,1/k)-(k,0)} = \dfrac{1}{k}\to 0\ \ (k\to\infty)$};
+  \draw[->, thin, teal!70!black, shorten >=3pt] (1.95,-1.00) to[bend left=10] (2.02,-0.52);
+  \draw[thin, teal!70!black, opacity=0.45, dashed] (2.0,-0.50) -- (2.0,0);
+\end{tikzpicture}
+\caption{互いに素な閉集合 $F=\{(x,0)\st x\in\R\}$ と $K=\{(x,y)\in\R^2\st xy=1\}$．ともに非コンパクトであるため距離は $0$ になる（反例~\ref{cex:03-distance-closed}）．}
+\label{fig:03-distance-closed}
+\end{figure}
 
 \subsection{連結性}
 
+1 変数の区間に対応する「ひとつながりの集合」という性質は，中間値の定理や「微分が恒等的に $0$ なら定数」といった大域的結論に不可欠である．まず直観的に分かりやすい弧状連結から導入し，次に位相空間論で標準となる連結性を定義して，開集合上での同値性を示す．
+
 \begin{definition}[弧状連結・領域]
 \index{こじょうれんけつ@弧状連結}\index{みち@道}\index{りょういき@領域}\index{とつ@凸}\index{ほしがた@星形}%
-$A\subset\R^n$ が\textbf{弧状連結}であるとは，任意の $x,y\in A$ に対し連続写像 $\gamma\colon[0,1]\to A$ で $\gamma(0)=x$, $\gamma(1)=y$ となるもの（\textbf{道}）が存在することをいう．弧状連結な開集合を\textbf{領域}という．$A$ が\textbf{凸}であるとは $x,y\in A$, $t\in[0,1]$ ならば $(1-t)x+ty\in A$ であることをいい，\textbf{星形}（点 $p$ に関して）であるとは $x\in A$, $t\in[0,1]$ ならば $p+t(x-p)\in A$ であることをいう．
+$A\subset\R^n$ とする．
+\begin{enumerate}
+\item 任意の $x,y\in A$ に対し連続写像 $\gamma\colon[0,1]\to A$ で $\gamma(0)=x$, $\gamma(1)=y$ となるもの（\textbf{道}）が存在するとき，$A$ は\textbf{弧状連結}であるという．
+\item 弧状連結な開集合を\textbf{領域}という．
+\item 任意の $x,y\in A$, $t\in[0,1]$ について $(1-t)x+ty\in A$ が成り立つとき，$A$ は\textbf{凸}であるという．
+\item 任意の $x\in A$, $t\in[0,1]$ について $p+t(x-p)\in A$ が成り立つとき，$A$ は点 $p$ に関して\textbf{星形}であるという．
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[領域上の中間値の定理]\label{prop:03-connected}
 $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間である．また $U$ が領域ならば，$U$ の任意の 2 点は，座標軸に平行な線分をつないだ折れ線で $U$ 内で結べる．
 \end{proposition}
 \begin{proof}
-前半：$f(x)<c<f(y)$ について $f\circ\gamma$ に 1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）を適用する．
+\begin{itemize}
+\item \emph{前半．} 任意の $u,v\in f(A)$ と $u<c<v$ に対し，$f(x)=u$，$f(y)=v$ となる $x,y\in A$ をとり，$x$ から $y$ への道 $\gamma\colon[0,1]\to A$ を選ぶ．合成写像 $f\circ\gamma\colon[0,1]\to\R$ は連続であり $(f\circ\gamma)(0)=u<c<v=(f\circ\gamma)(1)$ を満たすので，1 変数の中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）により $f(\gamma(t))=c$ となる $t\in(0,1)$ が存在する．よって $c\in f(A)$ となり，$f(A)$ は区間である．
+\item \emph{後半．} $U$ が空なら自明ゆえ $x\in U$ を固定し，$x$ と座標軸に平行な有限本の線分からなる折れ線で $U$ 内で結べる点の集合を $W\subset U$ とする．まず任意の $z\in U$ と $B(z,r)\subset U$ に対し，任意の $y\in B(z,r)$ が $z$ と $B(z,r)$ 内の高々 $n$ 本の軸平行線分で結べることを確かめる：$z^{(0)}\defeq z$，$z^{(m)}\defeq(y_1,\dots,y_m,z_{m+1},\dots,z_n)^{\mathsf T}$（$m=1,\dots,n$）とおくと $z^{(n)}=y$ であり，$z^{(m-1)}$ と $z^{(m)}$ を結ぶ線分は $e_m$ に平行で，線分上の任意の点 $w=(1-s)z^{(m-1)}+sz^{(m)}$（$s\in[0,1]$）は
+\[
+\norm{w-z}^2=\sum_{j=1}^{m-1}(y_j-z_j)^2+s^2(y_m-z_m)^2\le\sum_{j=1}^n(y_j-z_j)^2=\norm{y-z}^2<r^2
+\]
+を満たすので $w\in B(z,r)\subset U$（特に $\norm{z^{(m)}-z}\le\norm{y-z}<r$）．したがって折れ線の連結により，$z\in W$ かつ $B(z,r)\subset U$ ならば $B(z,r)\subset W$ となり，$W$ は開集合である．同様に，$z\in U\setminus W$ かつ $B(z,r)\subset U$ ならば $B(z,r)\subset U\setminus W$ である（もし $y\in B(z,r)\cap W$ があれば，$x$ から $y$ への折れ線と $y$ から $z$ への上記折れ線をつないで $z\in W$ となり矛盾）．よって $U\setminus W$ も開集合である．
 
-後半：$x\in U$ を固定し，$x$ と折れ線で結べる点の集合を $W$ とする．$W$ は開集合である（球 $B(z,r)\subset U$ の点は $z$ と座標軸に平行な高々 $n$ 本の線分で結べる）．$U\setminus W$ も同じ理由で開集合である．$x$ から $y\in U$ への道 $\gamma\colon[0,1]\to U$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in W\}$ とおくと $0\in S$ なので $t_*\defeq\sup S\in[0,1]$ が定まる．もし $\gamma(t_*)\in U\setminus W$ ならば，$U\setminus W$ の開性と $\gamma$ の連続性により $t_*$ の近傍で $\gamma(t)\in U\setminus W$（すなわち $t\notin S$）となり $t_*=\sup S$ に矛盾する．よって $\gamma(t_*)\in W$ であるが，$t_*<1$ ならば $W$ の開性と $\gamma$ の連続性より $t_*$ より少し大きい $t$ も $S$ に属して矛盾する．したがって $t_*=1$，すなわち $y=\gamma(1)\in W$ であり $W=U$ を得る．
+いま任意の $y\in U$ に対し，$x$ から $y$ への道 $\gamma\colon[0,1]\to U$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in W\}$ とおく．$0\in S$（$\gamma(0)=x\in W$）なので $t_*\defeq\sup S\in[0,1]$ が定まる．もし $\gamma(t_*)\in U\setminus W$ ならば，$U\setminus W$ の開性と $\gamma$ の連続性により $t_*$ の近傍で $\gamma(t)\in U\setminus W$（すなわち $t\notin S$）となり $t_*=\sup S$ に矛盾する．よって $\gamma(t_*)\in W$ であるが，$t_*<1$ ならば $W$ の開性と $\gamma$ の連続性より $t_*$ より少し大きい $t\in[0,1]$ も $S$ に属して矛盾する．したがって $t_*=1$，すなわち $y=\gamma(1)\in W$ であり $W=U$ を得る．
+\end{itemize}
 \end{proof}
 
 \begin{remark}[凸・星形・弧状連結の包含関係]\label{rem:03-convex-star-path}
-定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため）．
+定義より「凸 $\Rightarrow$ 星形 $\Rightarrow$ 弧状連結」が成り立つ（任意の 2 点を線分で結べば星形であり，中心 $p$ を経由する 2 本の線分で結べば弧状連結である）．逆はいずれも成り立たない：たとえば L 字型領域 $(-1,1)^2\setminus([0,1)\times[0,1))$ は点 $(-\tfrac12,-\tfrac12)$ に関して星形だが凸ではなく，穴あき平面 $\R^2\setminus\{0\}$ は弧状連結だがどの点に関しても星形ではない（任意の $p\ne0$ に対し点 $-p$ と $p$ を結ぶ線分が原点を通るため；図~\ref{fig:03-convex-star-path}）．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.55, >=Stealth]
+  % ===== Left panel: L-shaped domain =====
+  \begin{scope}[shift={(-2.1,0)}]
+    % Open L-shaped region (-1,1)^2 \setminus ([0,1) x [0,1))
+    \fill[blue!8] (-1,-1) -- (1,-1) -- (1,0) -- (0,0) -- (0,1) -- (-1,1) -- cycle;
+    \draw[dashed, thick, blue!60!black]
+      (-1,-1) -- (1,-1) -- (1,0) -- (0,0) -- (0,1) -- (-1,1) -- cycle;
+
+    % Axes
+    \draw[->, gray!70] (-1.25,0) -- (1.28,0) node[right, black, font=\small] {$x$};
+    \draw[->, gray!70] (0,-1.25) -- (0,1.28) node[above, black, font=\small] {$y$};
+
+    % Ticks
+    \node[below left, font=\scriptsize, gray!80] at (-1,-1) {$-1$};
+    \node[below, font=\scriptsize, gray!80] at (1,-1) {$1$};
+    \node[left, font=\scriptsize, gray!80] at (-1,1) {$1$};
+
+    % Key points
+    \coordinate (P) at (-0.5,-0.5);
+    \coordinate (A) at (-0.5,0.75);
+    \coordinate (B) at (0.75,-0.5);
+
+    % Star-shaped segments from p
+    \draw[thick, teal!70!black] (P) -- (A);
+    \draw[thick, teal!70!black] (P) -- (B);
+
+    % Segment showing non-convexity (passes through removed quadrant)
+    \draw[dashed, thick, red!70!black] (A) -- (B);
+    \fill[red!70!black] (0.125,0.125) circle (0.9pt);
+    \node[above right, red!70!black, font=\scriptsize, inner sep=1pt] at (0.125,0.125) {領域外};
+
+    % Dots & labels
+    \fill[teal!70!black] (P) circle (1.2pt);
+    \node[below left, font=\scriptsize, teal!70!black, inner sep=2pt] at (P) {$p$};
+    \fill[black] (A) circle (1.0pt);
+    \node[left, font=\scriptsize, inner sep=2pt] at (A) {$a$};
+    \fill[black] (B) circle (1.0pt);
+    \node[below, font=\scriptsize, inner sep=2pt] at (B) {$b$};
+
+    \node[below, font=\small] at (0,-1.38) {(a) 星形だが凸でない L 字型領域};
+  \end{scope}
+
+  % ===== Right panel: Punctured plane R^2 \ {0} =====
+  \begin{scope}[shift={(2.1,0)}]
+    % Background representing R^2
+    \fill[blue!8, rounded corners=6pt] (-1.12,-1.12) rectangle (1.12,1.12);
+
+    % Axes
+    \draw[->, gray!70] (-1.28,0) -- (1.28,0) node[right, black, font=\small] {$x$};
+    \draw[->, gray!70] (0,-1.28) -- (0,1.28) node[above, black, font=\small] {$y$};
+
+    % Points p and -p
+    \coordinate (Q) at (0.65,0.38);
+    \coordinate (MQ) at (-0.65,-0.38);
+
+    % Straight segment through the origin (blocked)
+    \draw[dashed, thick, red!70!black] (MQ) -- (Q);
+
+    % Curved path avoiding the origin
+    \draw[thick, teal!70!black, ->]
+      (MQ) .. controls (-0.82,0.55) and (-0.15,0.92) .. (0.05,0.82)
+      .. controls (0.28,0.72) and (0.52,0.58) .. (Q);
+    \node[above, teal!70!black, font=\scriptsize] at (-0.28,0.78) {道 $\gamma$};
+
+    % Hole at origin (drawn on top so line breaks cleanly)
+    \fill[white] (0,0) circle (2.2pt);
+    \draw[thick, red!70!black] (0,0) circle (2.2pt);
+    \node[below right, font=\scriptsize, red!70!black, inner sep=1.5pt] at (0.03,-0.03) {$0$（除外）};
+
+    % Dots & labels
+    \fill[black] (Q) circle (1.1pt);
+    \node[right, font=\scriptsize, inner sep=2pt] at (Q) {$p$};
+    \fill[black] (MQ) circle (1.1pt);
+    \node[below left, font=\scriptsize, inner sep=1.5pt] at (MQ) {$-p$};
+
+    \node[below, font=\small] at (0,-1.38) {(b) 弧状連結だが星形でない穴あき平面};
+  \end{scope}
+\end{tikzpicture}
+\caption{凸・星形・弧状連結の包含関係に対する反例（注意~\ref{rem:03-convex-star-path}）．(a) $p=(-\tfrac12,-\tfrac12)$ から領域内の各点への線分は領域に収まるが，2 点 $a,b$ を結ぶ線分は除去された第 1 象限を通る．(b) どの点 $p\ne0$ についても $-p$ と $p$ を結ぶ線分は原点を通る一方，原点を迂回する道 $\gamma$ は存在する．}
+\label{fig:03-convex-star-path}
+\end{figure}
+
+\begin{physics}
+力学における保存力場や電磁気学の静電場（および電流の外での磁場）のスカラーポテンシャルの存在は，場が定義される領域の形状に敏感である．\S\ref{sec:03-5} で示すように，星形領域上では局所的な積分可能条件 $\partial_j F_i=\partial_i F_j$（3 次元では無回転条件 $\rot F=0$）から大域的なポテンシャルの存在が従う．一方，$\R^2\setminus\{0\}$ のように「穴」をもつ領域（たとえば無限長直線電流のまわりの空間から導線を除いた領域 $\R^3\setminus\{\text{$z$ 軸}\}$ の断面）では，局所的に無回転（$\rot F=0$）でも一周線積分が $0$ にならない場が存在し，大域的なスカラーポテンシャルの存在に対する位相的障害が生じる（一般の多様体上では de Rham コホモロジーによって定式化され，ベクトルポテンシャルの存在障害は高次のコホモロジーに対応する；\chref{ch:18}，\chref{ch:20}）．
+\end{physics}
+
+一方，一般の位相空間（\chref{ch:05}）では，道による連結性よりも「交わらない二つの開集合に分けられない」という次の定義が基本となる．
 
 \begin{definition}[連結性]\label{def:03-connected-def}
 \index{れんけつ@連結}%
@@ -211,12 +436,12 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 \begin{enumerate}
 \item $A$ が弧状連結であり，開集合 $U,V$ が $U\cap A\ne\emptyset$, $V\cap A\ne\emptyset$, $U\cap V\cap A=\emptyset$, $A\subset U\cup V$ を満たすと仮定する．$x\in U\cap A$，$y\in V\cap A$ を結ぶ道 $\gamma\colon[0,1]\to A$ をとり，$S\defeq\{t\in[0,1]\st\gamma(t)\in U\}$ の上限 $t_*\defeq\sup S\in[0,1]$ を考える．$\gamma(t_*)\in A\subset U\cup V$ であるが，$\gamma(t_*)\in U$ なら連続性より $t_*$ の近傍で $\gamma(t)\in U$ となるため $t_*=1$ かつ $y=\gamma(1)\in U\cap V\cap A=\emptyset$ となり矛盾する．また $\gamma(t_*)\in V$ なら $t_*$ の近傍で $\gamma(t)\in V\cap A$（したがって $\gamma(t)\notin U$）となり，$t_*=\sup S$ に矛盾する．よって $A$ は連結である．
 
-閉包について，開集合 $U,V$ が $\bar A$ を分離すれば $U\cap\bar A\ne\emptyset\Rightarrow U\cap A\ne\emptyset$，$V\cap\bar A\ne\emptyset\Rightarrow V\cap A\ne\emptyset$ より $A$ も分離されるため，$\bar A$ は連結である．
-\item 折れ線連結 $\Rightarrow$ 弧状連結 $\Rightarrow$ 連結は自明および (1) から．逆に $U$ を連結な開集合とし，空なら自明ゆえ $x\in U$ を固定して命題~\ref{prop:03-connected} と同様に折れ線で結べる集合 $W\subset U$ と補集合 $V\defeq U\setminus W$ をとると，$W$ と $V$ はともに開集合で $U=W\cup V$, $W\cap V=\emptyset$, $x\in W$ である．連結性から $V=\emptyset$ すなわち $W=U$ を得る．
+閉包について，開集合 $U,V$ が $\bar A$ を分離する（すなわち $U\cap\bar A\ne\emptyset$, $V\cap\bar A\ne\emptyset$, $U\cap V\cap\bar A=\emptyset$, $\bar A\subset U\cup V$）と仮定する．$p\in U\cap\bar A$ をとると，$U$ が開なので $B(p,r)\subset U$ なる $r>0$ があり，$p\in\bar A$ の定義より $B(p,r)\cap A\ne\emptyset$，したがって $U\cap A\ne\emptyset$．同様に $V\cap A\ne\emptyset$．さらに $U\cap V\cap A\subset U\cap V\cap\bar A=\emptyset$ かつ $A\subset\bar A\subset U\cup V$ となり，$A$ の連結性に矛盾する．よって $\bar A$ は連結である．
+\item 折れ線連結 $\Rightarrow$ 弧状連結（折れ線を連続にパラメータ付けすれば道になる）$\Rightarrow$ 連結（(1) より）．逆に $U$ を連結な開集合とし，空なら自明ゆえ $x\in U$ を固定して命題~\ref{prop:03-connected} と同様に折れ線で $x$ と結べる点の集合 $W\subset U$ と補集合 $V\defeq U\setminus W$ をとる．命題~\ref{prop:03-connected} の証明で示した開球内の距離評価 $\norm{w-z}\le\norm{y-z}<r$ により，$W$ と $V$ はともに開集合であり，$U=W\cup V$, $W\cap V=\emptyset$, $x\in W$ である．$U$ の連結性から $V=\emptyset$ すなわち $W=U$ を得る．
 \end{enumerate}
 \end{proof}
 
-一般の閉集合では連結であっても弧状連結とは限らない：演習~\ref{ex:03-s1-closure} の位相幾何学者の正弦曲線 $\bar A$ は，弧状連結な集合 $A$ の閉包ゆえ (1) により連結であるが，弧状連結ではない代表的反例である．
+一般の閉集合では連結であっても弧状連結とは限らない：演習~\ref{ex:03-s1-closure} の位相幾何学者の正弦曲線 $\bar A$ は，弧状連結な集合 $A$ の閉包ゆえ (1) により連結であるが，弧状連結ではない代表的な反例である．
 
 \subsection*{\S\ref{sec:03-1} の演習}
 
@@ -224,19 +449,41 @@ $A$ が弧状連結で $f\colon A\to\R$ が連続ならば $f(A)$ は区間で�
 $A=\{(x,\sin(1/x))\st0<x\le1\}\subset\R^2$ の閉包を求め，$\bar A$ が弧状連結でないことを示せ（位相幾何学者の正弦曲線）．
 \end{exercise}
 \begin{solution}
-$\bar A=A\cup(\{0\}\times[-1,1])$．$(0,0)$ から $(1,\sin1)$ への道 $\gamma=(\gamma_1,\gamma_2)$ があるとすると，$t_0=\sup\{t\st\gamma_1(t)=0\}$ で $\gamma_1(t_0)=0$，$t>t_0$ で $\gamma_1>0$．$t\downarrow t_0$ で $\gamma_1(t)\to0$ なので，各区間 $(t_0,t_0+\delta)$ 上で $\gamma_2=\sin(1/\gamma_1)$ は（中間値の定理により $1/\gamma_1$ が任意に大きな区間を動くので）$\pm1$ をとり，$\gamma_2$ は $t_0$ で連続でない．
+まず $\bar A=A\cup(\{0\}\times[-1,1])$ を示す．
+\begin{itemize}
+\item $A\cup(\{0\}\times[-1,1])\subset\bar A$：$A\subset\bar A$ は明らか．任意の $y\in[-1,1]$ に対し $\sin\theta=y$ となる $\theta\in[-\pi/2,\pi/2]$ をとり，$x_k\defeq\frac{1}{\theta+2\pi k}$ とおく．十分大きい整数 $k$ で $0<x_k\le1$ であり，$(x_k,\sin(1/x_k))=(x_k,y)\in A$ かつ $(x_k,y)\to(0,y)$（$k\to\infty$）なので，命題~\ref{prop:03-open-basic}(4) より $(0,y)\in\bar A$．
+\item $\bar A\subset A\cup(\{0\}\times[-1,1])$：命題~\ref{prop:03-open-basic}(4) より $p=(x,y)\in\bar A$ はある点列 $(x_k,\sin(1/x_k))\in A$ の極限である．$0<x_k\le1$ より $0\le x\le1$，また $|\sin(1/x_k)|\le1$ より $y\in[-1,1]$．$x=0$ なら $p\in\{0\}\times[-1,1]$．$x>0$ なら区間 $(0,1]$ 上で $t\mapsto\sin(1/t)$ が連続なので $y=\lim_{k\to\infty}\sin(1/x_k)=\sin(1/x)$，すなわち $p\in A$．
+\end{itemize}
+
+次に $\bar A$ が弧状連結でないことを示す．$(0,0)$ から $(1,\sin1)$ への連続な道 $\gamma=(\gamma_1,\gamma_2)\colon[0,1]\to\bar A$ が存在すると仮定する．$S\defeq\{t\in[0,1]\st\gamma_1(t)=0\}$ は $0\in S$ より空でなく，$t_0\defeq\sup S\in[0,1]$ が存在する．上限の定義と $\gamma_1$ の連続性より $\gamma_1(t_0)=0$（特に $\gamma_1(1)=1$ ゆえ $t_0<1$）であり，すべての $t\in(t_0,1]$ で $\gamma_1(t)>0$ となる．よって $t\in(t_0,1]$ では $\gamma(t)\in A$，すなわち $\gamma_2(t)=\sin(1/\gamma_1(t))$ である．任意の $\delta\in(0,1-t_0]$ に対し $a\defeq\gamma_1(t_0+\delta)>0$ とおくと，区間 $[t_0,t_0+\delta]$ 上の $\gamma_1$ に中間値の定理（\chref{ch:01} 定理~\ref{thm:01-ivt}）を適用して，任意の $u\in(0,a)$ に対し $\gamma_1(t)=u$ なる $t\in(t_0,t_0+\delta)$ が存在する．したがって $u=\frac{1}{2\pi k+\pi/2},\,\frac{1}{2\pi k+3\pi/2}<a$ となる十分大きな整数 $k$ を選べば，$s_k,s_k'\in(t_0,t_0+\delta)$ で $\gamma_2(s_k)=1$ かつ $\gamma_2(s_k')=-1$ となるものが存在する．よって $|\gamma_2(s_k)-\gamma_2(s_k')|=2$ であり，どの $\delta>0$ をとっても $(t_0,t_0+\delta)$ 上で $|\gamma_2(t)-\gamma_2(t_0)|<1/2$ とはできないため，$\gamma_2$ の $t_0$ での連続性に矛盾する．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s1-normequiv}
 $M_n(\R)$ 上の作用素ノルムと $\norm A_{\mathrm{HS}}=(\sum a_{ij}^2)^{1/2}$ について，$\norm A\le\norm A_{\mathrm{HS}}\le\sqrt n\norm A$ を示せ．
 \end{exercise}
 \begin{solution}
-\chref{ch:02} 演習~\ref{ex:02-s9-trace-ip}．
+任意の $x\in\R^n$ に対し Cauchy--Schwarz の不等式より
+\[
+\norm{Ax}^2=\sum_{i=1}^n\Bigl(\sum_{j=1}^n a_{ij}x_j\Bigr)^2
+\le\sum_{i=1}^n\Bigl(\sum_{j=1}^n a_{ij}^2\Bigr)\Bigl(\sum_{j=1}^n x_j^2\Bigr)
+=\norm A_{\mathrm{HS}}^2\norm x^2
+\]
+であるから $\norm A\le\norm A_{\mathrm{HS}}$．また標準基底 $e_1,\dots,e_n$（$\norm{e_j}=1$）を用いると
+\[
+\norm A_{\mathrm{HS}}^2=\sum_{j=1}^n\sum_{i=1}^n a_{ij}^2=\sum_{j=1}^n\norm{Ae_j}^2
+\le\sum_{j=1}^n\norm A^2\norm{e_j}^2=n\norm A^2
+\]
+であるから $\norm A_{\mathrm{HS}}\le\sqrt n\norm A$（\chref{ch:02} 演習~\ref{ex:02-s9-trace-ip} も参照）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s1-compact-union}
 コンパクト集合の有限和と，コンパクト集合と閉集合の共通部分はコンパクトであることを示せ．また連続写像 $f\colon\R^n\to\R^m$ について，コンパクト集合の逆像はコンパクトとは限らないことを例で示せ．
 \end{exercise}
 \begin{solution}
-有界閉集合の特徴づけから．$f=0$ のとき $f^{-1}(\{0\})=\R^n$．
+Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）により，コンパクト性と有界閉集合は同値である．
+\begin{itemize}
+\item \emph{有限和．} $K_1,\dots,K_m\subset\R^n$ をコンパクト集合とする．$m=0$ ならば空集合はコンパクト．$m\ge1$ のとき各 $K_i$ は閉かつ有界ゆえ，ある $M_i\ge0$ が存在して任意の $x\in K_i$ で $\norm x\le M_i$．命題~\ref{prop:03-open-basic}(2) より有限和 $K\defeq\bigcup_{i=1}^m K_i$ は閉集合であり，$M\defeq\max_{1\le i\le m}M_i$ とおけば任意の $x\in K$ で $\norm x\le M$ となって有界．よって定理~\ref{thm:03-heine-borel} より $K$ はコンパクト．
+\item \emph{閉集合との共通部分．} $K\subset\R^n$ をコンパクト，$F\subset\R^n$ を閉集合とする．$K$ は閉かつ有界であり，命題~\ref{prop:03-open-basic}(2) より $K\cap F$ は閉集合，また $K\cap F\subset K$ ゆえ有界である．よって定理~\ref{thm:03-heine-borel} より $K\cap F$ はコンパクト．
+\item \emph{反例．} $n\ge1$ のとき，定数写像 $f\colon\R^n\to\R^m$，$f(x)=0$ は連続であり，$\{0\}\subset\R^m$ は有界閉集合ゆえコンパクトだが，逆像 $f^{-1}(\{0\})=\R^n$ は非有界のためコンパクトではない（定理~\ref{thm:03-heine-borel}）．
+\end{itemize}
 \end{solution}

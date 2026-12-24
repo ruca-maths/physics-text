@@ -22,6 +22,8 @@
 
 \subsection{有理関数の積分}
 
+まず最も基本的な場合として，実軸全体にわたり $O(x^{-2})$ で減衰する有理関数の広義積分を上半円弧で閉じる方法を示す．
+
 \begin{theorem}[有理関数の積分]\label{thm:04-rational-integral}
 $P,Q$ を多項式，$\deg Q\ge\deg P+2$，$Q$ は実軸上に零点をもたないとする．このとき
 \[
@@ -42,23 +44,29 @@ $|z|\ge R_0$ で $|P(z)/Q(z)|\le C/|z|^2$ となる $R_0, C$ がある（最高�
 
 \subsection{三角関数の積分}
 
+周期 $2\pi$ の三角関数の有理式は，変数変換 $z=e^{\ii t}$ によって単位円周上の複素線積分に直ちに帰着する．
+
 \begin{theorem}[三角関数の有理式の積分]\label{thm:04-trig-integral}
 $R(x,y)=P(x,y)/Q(x,y)$ を 2 変数の有理関数（$P,Q$ は $x,y$ の多項式）で，単位円 $x^2+y^2=1$ 上で $Q(x,y)\ne0$ であるものとすると
-\[
-\int_0^{2\pi}R(\cos t,\sin t)\,\dd t=2\pi\ii\sum_{|a|<1}\Res(F,a),\qquad F(z)\defeq\frac1{\ii z}R\Bigl(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\ii}\Bigr).
-\]
+\begin{gather*}
+\int_0^{2\pi}R(\cos t,\sin t)\,\dd t=2\pi\ii\sum_{|a|<1}\Res(F,a),\\
+F(z)\defeq\frac1{\ii z}R\Bigl(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\ii}\Bigr).
+\end{gather*}
 \end{theorem}
 \begin{proof}
-$z=e^{\ii t}$ とおくと $\cos t=\frac{z+z^{-1}}2$, $\sin t=\frac{z-z^{-1}}{2\ii}$, $\dd z=\ii z\,\dd t$ なので，左辺は $\int_{C_1(0)}F(z)\,\dd z$．$F$ は有理関数で，留数定理を凸領域 $\C$ で適用する．
+$z=e^{\ii t}$ とおくと $\cos t=\frac{z+z^{-1}}2$, $\sin t=\frac{z-z^{-1}}{2\ii}$, $\dd z=\ii z\,\dd t$ なので，左辺は $\int_{C_1(0)}F(z)\,\dd z$ に等しい．$F$ は有理関数なので，凸領域 $\C$ で留数定理を適用する．
 \end{proof}
 
 \begin{example}
-$a>1$ について $\displaystyle\int_0^{2\pi}\frac{\dd t}{a+\cos t}=\int_{C_1(0)}\frac{2\,\dd z}{\ii(z^2+2az+1)}$．単位円内の根は $z_+=-a+\sqrt{a^2-1}$ で留数 $\frac2{\ii(z_+-z_-)}=\frac1{\ii\sqrt{a^2-1}}$．よって $\frac{2\pi}{\sqrt{a^2-1}}$．
+$a>1$ について $\displaystyle\int_0^{2\pi}\frac{\dd t}{a+\cos t}=\int_{C_1(0)}\frac{2\,\dd z}{\ii(z^2+2az+1)}$．単位円内の根は $z_+=-a+\sqrt{a^2-1}$ で留数 $\frac2{\ii(z_+-z_-)}=\frac1{\ii\sqrt{a^2-1}}$．よって積分値は $\frac{2\pi}{\sqrt{a^2-1}}$ である．
 \end{example}
 
 \subsection{Fourier 型の積分}
 
+振動因子 $e^{\ii\lambda x}$ を含む積分では ML 不等式だけでは遠方円弧の評価が不十分な場合があるため，指数減衰を利用する Jordan の補題を導入する．
+
 \begin{lemma}[Jordan]\label{lem:04-jordan}
+\index{じょるだんのほだい@Jordan の補題}%
 $g$ が $C_R^+$ 上連続ならば
 \[
 \Bigl|\int_{C_R^+}e^{\ii z}g(z)\,\dd z\Bigr|\le\pi\max_{C_R^+}|g| .
@@ -91,30 +99,40 @@ $\cos(\lambda z)=\frac12(e^{\ii\lambda z}+e^{-\ii\lambda z})$ をそのまま上
 
 \subsection{実軸上の極と主値}
 
+積分路である実軸上に 1 位の極が存在する場合には，極を半径 $\varepsilon$ の小半円で迂回する極限（Cauchy の主値）を扱う必要がある．
+
 \begin{lemma}[小半円の補題]\label{lem:04-indent}
+\index{しょうはんえんのほだい@小半円の補題}%
 $f$ が $a\in\R$ で 1 位の極をもち，$\gamma_\varepsilon\colon t\mapsto a+\varepsilon e^{\ii t}$（$t\in[\pi,0]$ の向き，すなわち上側を時計回り）とすると
 \[
 \lim_{\varepsilon\to0}\int_{\gamma_\varepsilon}f\,\dd z=-\pi\ii\Res(f,a).
 \]
 \end{lemma}
 \begin{proof}
-$f(z)=\frac c{z-a}+g(z)$（$g$ は $a$ の近傍で正則，$c=\Res(f,a)$）．$\int_{\gamma_\varepsilon}\frac c{z-a}\dd z=c\int_\pi^0\ii\,\dd t=-\pi\ii c$，$|\int_{\gamma_\varepsilon}g|\le\pi\varepsilon\max|g|\to0$．
+$f(z)=\frac c{z-a}+g(z)$（$g$ は $a$ の近傍で正則，$c=\Res(f,a)$）．$\int_{\gamma_\varepsilon}\frac c{z-a}\,\dd z=c\int_\pi^0\ii\,\dd t=-\pi\ii c$，$\bigl|\int_{\gamma_\varepsilon}g\bigr|\le\pi\varepsilon\max|g|\to0$．
 \end{proof}
 
 \begin{theorem}[Dirichlet 積分]\label{thm:04-dirichlet}
+\index{でぃりくれせきぶん@Dirichlet 積分}%
 \[
 \int_0^\infty\frac{\sin x}x\,\dd x\defeq\lim_{R\to\infty}\int_0^R\frac{\sin x}x\,\dd x=\frac\pi2 .
 \]
 \end{theorem}
 \begin{proof}
-$f(z)=e^{\ii z}/z$ と，$[-R,-\varepsilon]$，小半円 $\gamma_\varepsilon$，$[\varepsilon,R]$，大半円 $C_R^+$ をつないだ閉曲線を考える．これは $\C\setminus\{0\}$ 内の零ホモトープな閉曲線（上半平面の点 $\ii$ に関して星形な領域 $\C\setminus\{\ii t\st t\le0\}$ に含まれる）なので積分は $0$．大半円は Jordan の補題で $\le\pi/R\to0$，小半円は補題~\ref{lem:04-indent} で $-\pi\ii$．よって
+$f(z)=e^{\ii z}/z$ と，$[-R,-\varepsilon]$，小半円 $\gamma_\varepsilon$，$[\varepsilon,R]$，大半円 $C_R^+$ をつないだ閉曲線を考える．これは $\C\setminus\{0\}$ 内の零ホモトープな閉曲線（上半平面の点 $\ii$ に関して星形な領域 $\C\setminus\{\ii t\st t\le0\}$ に含まれる）なので積分は $0$ である．実軸部分の和は，実部 $\frac{\cos x}x$ が奇関数で打ち消すため $2\ii\int_\varepsilon^R\frac{\sin x}x\,\dd x$ に等しい．$R>0$ を固定して $\varepsilon\to0$ とすると，$\frac{\sin x}x$ は $0$ で連続に拡張され，小半円は補題~\ref{lem:04-indent} より $-\pi\ii$ に収束するので
 \[
-\lim_{\varepsilon\to0,R\to\infty}\Bigl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Bigr)\frac{e^{\ii x}}x\,\dd x=\pi\ii .
+2\ii\int_0^R\frac{\sin x}x\,\dd x-\pi\ii+\int_{C_R^+}\frac{e^{\ii z}}z\,\dd z=0
 \]
-左辺の被積分関数の実部 $\frac{\cos x}x$ は奇関数で打ち消し，残りは $2\ii\int_\varepsilon^R\frac{\sin x}x\dd x$．$\frac{\sin x}x$ は $0$ で連続に拡張されるので $\varepsilon\to0$ の極限は $\int_0^R$．
+を得る．最後に $R\to\infty$ とすれば大半円の積分は Jordan の補題で $\le\pi/R\to0$ となり，$\lim_{R\to\infty}\int_0^R\frac{\sin x}x\,\dd x=\frac\pi2$ を得る．
 \end{proof}
 
+\begin{physics}[$\ii\varepsilon$ 処方と因果的 Green 関数]
+量子力学や場の量子論の線形応答・散乱理論では，実軸上の極を微小量 $\pm\ii\varepsilon$ だけ上下にずらすことで，Jordan の補題を通じて時間順序（遅延・先進）の因果律を選択する．小半円の補題による $\pm\pi\ii\Res$ の寄与は Sokhotski--Plemelj の公式 $\frac{1}{x\mp\ii 0}=\mathrm{P.V.}\frac{1}{x}\pm\ii\pi\delta(x)$ の虚部（吸収・散逸項）に対応する．
+\end{physics}
+
 \subsection{分枝をもつ被積分関数}
+
+非整数冪 $x^{a-1}$ や対数を含む積分では，分枝の切れ目の上下における値の差を利用して実積分を取り出す．
 
 \begin{theorem}\label{thm:04-mellin}
 $0<a<1$ について
@@ -125,18 +143,45 @@ $0<a<1$ について
 \begin{proof}
 積分域である正の実軸 $[0,\infty)$ を分枝の切れ目に選ぶと，切れ目の上側と下側での $z^{a-1}$ の値の比（$1$ 対 $e^{2\pi\ii a}$）が打ち消し合わずに残り，求める実積分の $(1-e^{2\pi\ii a})$ 倍を取り出せる．そこで $U=\C\setminus[0,\infty)$ 上で $z^{a-1}\defeq\exp((a-1)L(z))$，$L(z)=\log|z|+\ii\theta$（$\theta\in(0,2\pi)$ は偏角）とする（$L$ は $U$ 上の対数の分枝）．
 
-$0<\varepsilon<1<R$, $0<\delta$ について，鍵穴型の閉曲線 $\Gamma$：線分 $[\varepsilon e^{\ii\delta},Re^{\ii\delta}]$，円弧 $Re^{\ii t}$（$t\in[\delta,2\pi-\delta]$），線分 $[Re^{-\ii\delta},\varepsilon e^{-\ii\delta}]$，円弧 $\varepsilon e^{\ii t}$（$t$ を $2\pi-\delta$ から $\delta$ へ）をとる．$\Gamma$ は $U\setminus\{-1\}$ 内の閉曲線で，$f(z)=\frac{z^{a-1}}{1+z}$ は $U\setminus\{-1\}$ 上正則，$n(\Gamma,-1)=1$ である．$U$ は点 $-1$ に関して星形なので $\Gamma$ は $U$ 内で零ホモトープで，留数定理から
+$0<\varepsilon<1<R$, $0<\delta$ について，鍵穴型の閉曲線 $\Gamma$（図~\ref{fig:04-keyhole}）：線分 $[\varepsilon e^{\ii\delta},Re^{\ii\delta}]$，円弧 $Re^{\ii t}$（$t\in[\delta,2\pi-\delta]$），線分 $[Re^{-\ii\delta},\varepsilon e^{-\ii\delta}]$，円弧 $\varepsilon e^{\ii t}$（$t$ を $2\pi-\delta$ から $\delta$ へ）をとる．$\Gamma$ は $U\setminus\{-1\}$ 内の閉曲線で，$f(z)=\frac{z^{a-1}}{1+z}$ は $U\setminus\{-1\}$ 上正則，$n(\Gamma,-1)=1$ である．$U$ は点 $-1$ に関して星形なので $\Gamma$ は $U$ 内で零ホモトープで，留数定理から
 \[
 \int_\Gamma f=2\pi\ii\Res(f,-1)=2\pi\ii e^{(a-1)\ii\pi}=-2\pi\ii e^{\ii\pi a}.
 \]
-大円弧の積分は $|f|\le R^{a-1}/(R-1)$ より $\le2\pi R^a/(R-1)\to0$，小円弧は $\le2\pi\varepsilon^a/(1-\varepsilon)\to0$ である．
-
-$\delta\to0$ のとき，$[\varepsilon,R]$ 上で上側の線分では $z^{a-1}\to x^{a-1}$，下側では $x^{a-1}e^{2\pi\ii(a-1)}$ に一様収束するので，
+まず $\varepsilon,R$ を固定して $\delta\to0$ とすると，$[\varepsilon,R]$ 上で上側の線分では $z^{a-1}\to x^{a-1}$，下側では $x^{a-1}e^{2\pi\ii(a-1)}=x^{a-1}e^{2\pi\ii a}$ に一様収束し，大円弧の積分は $|f|\le R^{a-1}/(R-1)$ より $\le2\pi R^a/(R-1)$，小円弧は $\le2\pi\varepsilon^a/(1-\varepsilon)$ で抑えられる．したがって $\varepsilon\to0,R\to\infty$ として
 \[
-(1-e^{2\pi\ii a})\int_\varepsilon^R\frac{x^{a-1}}{1+x}\,\dd x+o(1)=-2\pi\ii e^{\ii\pi a}.
+(1-e^{2\pi\ii a})\int_0^\infty\frac{x^{a-1}}{1+x}\,\dd x=-2\pi\ii e^{\ii\pi a},
 \]
-$\varepsilon\to0,R\to\infty$ として $\int_0^\infty=\frac{-2\pi\ii e^{\ii\pi a}}{1-e^{2\pi\ii a}}=\frac{2\pi\ii}{e^{\ii\pi a}-e^{-\ii\pi a}}=\frac\pi{\sin\pi a}$．
+すなわち $\int_0^\infty\frac{x^{a-1}}{1+x}\,\dd x=\frac{-2\pi\ii e^{\ii\pi a}}{1-e^{2\pi\ii a}}=\frac{2\pi\ii}{e^{\ii\pi a}-e^{-\ii\pi a}}=\frac\pi{\sin\pi a}$ を得る．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \draw[->,black!45] (-2.7,0) -- (3.0,0) node[right,font=\scriptsize] {$\Re z$};
+  \draw[->,black!45] (0,-2.3) -- (0,2.3) node[above,font=\scriptsize] {$\Im z$};
+  % Branch cut [0, infty)
+  \draw[ultra thick,red!75!black] (0,0) -- (2.8,0);
+  \draw[fill=white,draw=red!75!black,thick] (0,0) circle (2.2pt);
+  % Keyhole contour
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
+    (15:0.55) -- (7:2.05);
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}},mark=at position 0.72 with {\arrow{>}}}]
+    (7:2.05) arc (7:353:2.05);
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
+    (-7:2.05) -- (-15:0.55);
+  \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
+    (345:0.55) arc (345:15:0.55);
+  % Pole at -1
+  \fill[red!75!black] (-1.15,0) circle (2pt) node[below,font=\scriptsize] {$-1$};
+  % Labels
+  \node[font=\scriptsize,blue!75!black] at (130:2.35) {$|z|=R$};
+  \node[font=\scriptsize,blue!75!black] at (135:0.85) {$\varepsilon$};
+  \node[font=\scriptsize,red!75!black] at (1.55,-0.52) {分枝の切れ目 $[0,\infty)$};
+  \node[font=\scriptsize,blue!75!black] at (1.32,0.42) {$\theta\to 0$};
+  \node[font=\scriptsize,blue!75!black] at (2.45,-0.88) {$\theta\to 2\pi$};
+\end{tikzpicture}
+\caption{定理~\ref{thm:04-mellin} で用いる鍵穴型積分路 $\Gamma$．正の実軸 $[0,\infty)$ に置いた分枝の切れ目を避けて一周し，極 $z=-1$ の留数から切れ目上下の差 $(1-e^{2\pi\ii a})\int_0^\infty$ を取り出す．}\label{fig:04-keyhole}
+\end{figure}
 
 \subsection{級数の和}
 
@@ -171,12 +216,16 @@ $\displaystyle\int_{-\infty}^\infty\frac{\sin x}x\,\dd x=\pi$ の証明（定理
 $\displaystyle\int_{-\infty}^\infty e^{-x^2/2}e^{-\ii\xi x}\,\dd x=\sqrt{2\pi}e^{-\xi^2/2}$ を，長方形 $[-R,R]\times[0,-\xi]$（あるいは $[0,\xi]$）の周に沿った $e^{-z^2/2}$ の積分から示せ．
 \end{exercise}
 \begin{solution}
-$\xi>0$ として長方形の頂点 $\pm R$, $\pm R-\ii\xi$ の周で $\int e^{-z^2/2}\dd z=0$．縦の辺は $\le\xi e^{-(R^2-\xi^2)/2}\to0$．下の辺 $z=x-\ii\xi$ で $e^{-z^2/2}=e^{-x^2/2}e^{\ii\xi x}e^{\xi^2/2}$．よって $\int e^{-x^2/2}e^{\ii\xi x}\dd x=e^{-\xi^2/2}\int e^{-x^2/2}\dd x=\sqrt{2\pi}e^{-\xi^2/2}$（\chref{ch:03} 定理~\ref{thm:03-gauss-integral}）．$\xi\mapsto-\xi$．
+$\xi>0$ として長方形の頂点 $\pm R$, $\pm R-\ii\xi$ の周で $\int e^{-z^2/2}\dd z=0$．縦の辺は $\le\xi e^{-(R^2-\xi^2)/2}\to0$．下の辺 $z=x-\ii\xi$ で $e^{-z^2/2}=e^{-x^2/2}e^{\ii\xi x}e^{\xi^2/2}$．よって $\int e^{-x^2/2}e^{\ii\xi x}\dd x=e^{-\xi^2/2}\int e^{-x^2/2}\dd x=\sqrt{2\pi}e^{-\xi^2/2}$（\chref{ch:03} 定理~\ref{thm:03-gauss-integral}）．$\xi<0$ の場合も $\xi\mapsto-\xi$ と置き換えれば同様に従う．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s7-log}
 $\displaystyle\int_0^\infty\frac{\log x}{1+x^2}\,\dd x=0$ を示せ．
 \end{exercise}
 \begin{solution}
-$x\mapsto1/x$ と置換すると符号が反転する．
+$x\to0^+$ で $O(|\log x|)$，$x\to\infty$ で $O(x^{-3/2})$ なので広義積分 $I$ は絶対収束する．$x=1/t$（$\dd x=-t^{-2}\,\dd t$）と置換すると
+\[
+I=\int_\infty^0\frac{\log(1/t)}{1+t^{-2}}\Bigl(-\frac{\dd t}{t^2}\Bigr)=-\int_0^\infty\frac{\log t}{t^2+1}\,\dd t=-I
+\]
+となり，$I=0$ を得る．
 \end{solution}

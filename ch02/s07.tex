@@ -4,6 +4,8 @@
 
 \subsection{随伴作用素}
 
+内積構造が定まると，行列の共役転置を座標に依らない形で一般化した随伴作用素が定義でき，それによって自己共役・正規・ユニタリといった重要な作用素クラスが統一的に特徴づけられる．
+
 \begin{definition}[随伴作用素]\label{def:02-adjoint}
 \index{ずいはん@随伴}%
 $T\in\Hom(V,W)$ の\textbf{随伴} $T^*\in\Hom(W,V)$ を
@@ -23,10 +25,10 @@ $T\in\Hom(V,W)$ の\textbf{随伴} $T^*\in\Hom(W,V)$ を
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 定義式を確かめる．例えば $\ip w{STv}=\ip{S^*w}{Tv}=\ip{T^*S^*w}v$．
+\item 定義式を確かめる．たとえば $\ip w{STv}=\ip{S^*w}{Tv}=\ip{T^*S^*w}v$ である．
 \item $T^*$ の表現行列の $(j,i)$ 成分は $\ip{e_j}{T^*f_i}=\overline{\ip{T^*f_i}{e_j}}=\overline{\ip{f_i}{Te_j}}=\overline{a_{ij}}$．
-\item $w\in\ker T^*\Leftrightarrow\forall v\ \ip{T^*w}v=0\Leftrightarrow\forall v\ \ip w{Tv}=0$．後半は $T^*$ に適用して直交補空間をとる．
-\item (3) から $\ker(T^*-\bar\lambda)=(\im(T-\lambda))^\perp$ で，次元定理．
+\item $w\in\ker T^*\Leftrightarrow\forall v\ \ip{T^*w}v=0\Leftrightarrow\forall v\ \ip w{Tv}=0$ より $\ker T^*=(\im T)^\perp$ である．後半はこれを $T^*$ に適用して $\ker T=(\im T^*)^\perp$ を得，両辺の直交補空間をとれば有限次元性（定理~\ref{thm:02-projection}(1)）より $\im T^*=(\ker T)^\perp$ を得る．
+\item (3) を $T-\lambda\,\id$ に適用すると $\ker(T^*-\bar\lambda\,\id)=(\im(T-\lambda\,\id))^\perp$ となる．有限次元ゆえ次元定理と定理~\ref{thm:02-projection}(1) から $\dim\ker(T^*-\bar\lambda\,\id)=\dim V-\dim\im(T-\lambda\,\id)=\dim\ker(T-\lambda\,\id)$ であり，一方の核が非自明であることと他方の核が非自明であることが同値である．
 \end{enumerate}
 \end{proof}
 
@@ -44,8 +46,27 @@ P\text{ が\textbf{直交射影}}&\defiff P^2=P=P^*
 \end{definition}
 
 \begin{remark}[作用素クラスの包含関係と実空間の反例]
-自己共役作用素（とくに正作用素・直交射影）およびユニタリ作用素はすべて正規作用素である（$T^*=T$ や $T^*=T^{-1}$ は $T$ と可換）．逆に正規だが自己共役でもユニタリでもない例として $\C$ 上の $2\ii\,\id$ や $\R^2$ 上の $\begin{pmatrix}1&-1\\1&1\end{pmatrix}$ がある．なお実内積空間 $\R^2$ の $90^\circ$ 回転 $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ は直交（したがって正規）だが実固有値をもたないため，後のスペクトル定理（定理~\ref{thm:02-spectral}）で $\K=\R$ の条件が正規ではなく自己共役に強まる．
+自己共役作用素（とくに正作用素・直交射影）およびユニタリ作用素はすべて正規作用素である（$T^*=T$ や $T^*=T^{-1}$ は $T$ と可換；包含関係を図~\ref{fig:02-operator-classes} に示す）．逆に正規だが自己共役でもユニタリでもない例として $\C$ 上の $2\ii\,\id$ や $\R^2$ 上の $\begin{pmatrix}1&-1\\1&1\end{pmatrix}$ がある．なお実内積空間 $\R^2$ の $90^\circ$ 回転 $R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ は直交（したがって正規）だが実固有値をもたないため，後のスペクトル定理（定理~\ref{thm:02-spectral}）で $\K=\R$ の条件が正規ではなく自己共役に強まる．
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \draw[fill=gray!6, draw=gray!60, thick, rounded corners=8pt] (-4.6,-1.85) rectangle (4.6,2.1);
+  \node[font=\small\bfseries] at (0,1.72) {正規作用素（$T^*T=TT^*$）};
+  \draw[fill=blue!7, draw=blue!55, thick, rounded corners=6pt] (-4.2,-1.5) rectangle (1.0,1.25);
+  \node[font=\small, blue!70!black] at (-1.9,0.92) {自己共役（$T^*=T$）};
+  \draw[fill=blue!13, draw=blue!65, rounded corners=5pt] (-3.9,-1.28) rectangle (-0.25,0.52);
+  \node[font=\footnotesize, blue!75!black] at (-2.08,0.22) {正（$T\ge 0$）};
+  \draw[fill=blue!22, draw=blue!80, rounded corners=4pt] (-3.6,-1.05) rectangle (-0.55,-0.16);
+  \node[font=\footnotesize, blue!85!black] at (-2.08,-0.6) {直交射影（$P^2=P=P^*$）};
+  \draw[fill=green!10, fill opacity=0.65, draw=green!55!black, thick, rounded corners=6pt] (0.05,-1.5) rectangle (4.2,1.25);
+  \node[font=\small, green!45!black] at (2.55,0.92) {ユニタリ（$U^*U=\id$）};
+  \node[font=\scriptsize, align=center] at (0.52,-0.55) {$\pm\id$ \\ $H_u$};
+\end{tikzpicture}
+\caption{正規作用素の主要な部分クラス（定義~\ref{def:02-operator-types}）の包含関係．自己共役かつユニタリな作用素（例：$\pm\id$ や Householder 鏡映 $H_u$）は両者の共通部分に属する．}
+\label{fig:02-operator-classes}
+\end{figure}
 
 \begin{proposition}[基本的性質]\label{prop:02-selfadjoint-real}
 \begin{enumerate}
@@ -70,8 +91,8 @@ $\K=\R$ で $T$ が自己共役の場合：
 \ip u{Tw}+\ip w{Tu}=\frac12\bigl(\ip{u+w}{T(u+w)}-\ip{u-w}{T(u-w)}\bigr)=0
 \]
 であり，$\ip w{Tu}=\ip{Tw}u=\ip u{Tw}$ なので $2\ip u{Tw}=0$，すなわち $T=0$ となる（$\K=\R$ で自己共役でないと結論は成り立たない：$\R^2$ の $90^\circ$ 回転 $R_{\pi/2}$ はすべての $v\in\R^2$ で $\ip{v}{R_{\pi/2}v}=0$ だが $R_{\pi/2}\ne0$ である）．
-\item $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{(T-T^*)v}$ と (2)．
-\item $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ と (2)（$T^*T-TT^*$ は自己共役）．$T-\lambda$ も正規なので $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$．直交性は (1) と同様．
+\item $\ip v{Tv}-\overline{\ip v{Tv}}=\ip v{Tv}-\ip{Tv}{v}=\ip v{(T-T^*)v}$ であるから，$\forall v\ \ip v{Tv}\in\R\Leftrightarrow\forall v\ \ip v{(T-T^*)v}=0$ となり，(2) より $T=T^*$ と同値である．
+\item $\norm{Tv}^2-\norm{T^*v}^2=\ip v{(T^*T-TT^*)v}$ であり $T^*T-TT^*$ は自己共役なので，(2) より正規性は $\forall v\ \norm{Tv}=\norm{T^*v}$ と同値である．$T-\lambda\,\id$ も正規ゆえ $\norm{(T-\lambda)v}=\norm{(T^*-\bar\lambda)v}$ から $E(\lambda,T)=E(\bar\lambda,T^*)$ を得る．さらに $Tv=\lambda v$, $Tw=\mu w$（$\lambda\ne\mu$）ならば $T^*v=\bar\lambda v$ より $\mu\ip vw=\ip v{Tw}=\ip{T^*v}{w}=\ip{\bar\lambda v}{w}=\lambda\ip vw$ となり，$\ip vw=0$ である．
 \item $\ip{Uv}{Uw}=\ip v{U^*Uw}$．ノルムの保存から内積の保存は分極恒等式．正規直交基底を正規直交基底に写せば $U^*U=\id$ で，系~\ref{cor:02-inj-surj} から $UU^*=\id$．$Uv=\lambda v$ ならば $\norm v=|\lambda|\norm v$．
 \item $P^2=P$ ならば $V=\ker P\oplus\im P$（$v=(v-Pv)+Pv$）で，$P^*=P$ ならば $\ker P=(\im P)^\perp$（命題~\ref{prop:02-adjoint}(3)）．逆は定理~\ref{thm:02-projection} の式から．
 \end{enumerate}
@@ -79,7 +100,10 @@ $\K=\R$ で $T$ が自己共役の場合：
 
 \subsection{スペクトル定理}
 
+\S\ref{sec:02-4} で得た上三角基底に Gram--Schmidt の直交化を施すことで，任意の複素作用素を正規直交基底で上三角化できる（Schur の三角化）．ここから正規作用素・実自己共役作用素の正規直交対角化（スペクトル定理）と，関数計算・Cayley 変換・不確定性不等式・特異値分解などの一連の応用が導かれる．
+
 \begin{theorem}[Schur の三角化]\label{thm:02-schur}
+\index{Schurのさんかくか@Schur の三角化}%
 $\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三角になる\emph{正規直交}基底が存在する．行列で言えば，任意の $A\in M_n(\C)$ について $U^*AU$ が上三角となるユニタリ行列 $U$ が存在する．
 \end{theorem}
 \begin{proof}
@@ -87,6 +111,7 @@ $\K=\C$ ならば，任意の $T\in\End(V)$ について，表現行列が上三
 \end{proof}
 
 \begin{theorem}[有限次元スペクトル定理]\label{thm:02-spectral}
+\index{すぺくとるていり@スペクトル定理}\index{すぺくとるぶんかい@スペクトル分解}%
 \begin{enumerate}
 \item（複素の場合）$\K=\C$ のとき，$T\in\End(V)$ について
 \[
@@ -110,7 +135,12 @@ T=\sum_{\lambda\in\sigma(T)}\lambda P_\lambda,\qquad P_\lambda P_\mu=\delta_{\la
 \end{enumerate}
 \end{proof}
 
+\begin{counterexample}[対角化可能だが正規でない行列は正規直交固有基底をもたない]
+$A=\begin{pmatrix}1&1\\0&2\end{pmatrix}\in M_2(\R)$ は相異なる固有値 $1,2$ をもつため対角化可能であり，固有ベクトルはそれぞれ $v_1=(1,0)^{\mathsf T}$，$v_2=(1,1)^{\mathsf T}$ の定数倍に限られる．しかし $\ip{v_1}{v_2}=1\ne 0$ ゆえ固有空間は直交せず，正規直交固有基底は存在しない．実際 $A^*A=\begin{pmatrix}1&1\\1&5\end{pmatrix}\ne\begin{pmatrix}2&2\\2&4\end{pmatrix}=AA^*$ であり，定理~\ref{thm:02-spectral} における正規性・自己共役性の仮定が本質的であることがわかる．
+\end{counterexample}
+
 \begin{corollary}[関数計算]\label{cor:02-functional-calculus}
+\index{かんすうけいさん@関数計算}%
 $\K=\C$，$V\ne\{0\}$ とする．正規作用素 $T=\sum_{\lambda\in\sigma(T)}\lambda P_\lambda$ と関数 $f\colon\sigma(T)\to\C$ について $f(T)\defeq\sum_{\lambda\in\sigma(T)} f(\lambda)P_\lambda$ と定めると，
 \[
 (fg)(T)=f(T)g(T),\qquad(\bar f)(T)=f(T)^*,\qquad\norm{f(T)}=\max_{\sigma(T)}|f|,
@@ -119,7 +149,7 @@ $\K=\C$，$V\ne\{0\}$ とする．正規作用素 $T=\sum_{\lambda\in\sigma(T)}\
 ここで $\norm S\defeq\sup_{\norm v=1}\norm{Sv}$（作用素ノルム；一般の定義と上限の達成は後の \S\ref{sec:02-9} 定義~\ref{def:02-opnorm}, 命題~\ref{prop:02-opnorm} で示すが，$f(T)$ では固有ベクトルで最大値が達成される）．（$\K=\R$，$V\ne\{0\}$ の場合は $T$ を自己共役作用素，$f\colon\sigma(T)\to\R$ に限れば同様に成り立つ．）
 \end{corollary}
 \begin{proof}
-$P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$, $P_\lambda^*=P_\lambda$ から最初の二つ．多項式は $T^k=\sum\lambda^kP_\lambda$ から．ノルム：$\norm{f(T)v}^2=\sum|f(\lambda)|^2\norm{P_\lambda v}^2\le\max|f|^2\norm v^2$ で，最大値を与える $\lambda$ の固有ベクトルで等号．
+$P_\lambda P_\mu=\delta_{\lambda\mu}P_\lambda$ より $f(T)g(T)=\sum_{\lambda,\mu}f(\lambda)g(\mu)P_\lambda P_\mu=\sum_\lambda f(\lambda)g(\lambda)P_\lambda=(fg)(T)$，また $P_\lambda^*=P_\lambda$ より $f(T)^*=\sum_\lambda\overline{f(\lambda)}P_\lambda^*=(\bar f)(T)$ である．帰納法から $T^k=\sum_\lambda\lambda^kP_\lambda$（$k\ge 0$）ゆえ，多項式 $f$ については代入による定義と一致する．ノルムは直交和分解 $v=\sum_\lambda P_\lambda v$ から $\norm{f(T)v}^2=\sum_\lambda|f(\lambda)|^2\norm{P_\lambda v}^2\le\bigl(\max_{\sigma(T)}|f|\bigr)^2\sum_\lambda\norm{P_\lambda v}^2=\bigl(\max_{\sigma(T)}|f|\bigr)^2\norm v^2$ となり，最大値を達成する固有値 $\lambda_0\in\sigma(T)$ の単位固有ベクトル $v\in E(\lambda_0,T)$ で等号が成立する．
 \end{proof}
 
 \begin{proposition}[Cayley 変換]\label{prop:02-cayley-transform}
@@ -159,6 +189,7 @@ $u\defeq\tilde A\psi$，$v\defeq\tilde B\psi$ とおくと Cauchy--Schwarz の�
 異なる空間の間の線形写像 $T\colon V\to W$ には固有値が定義できず，同じ空間上の作用素でも正規でなければ正規直交固有基底をもたない．しかし入力側 $V$ と出力側 $W$ で別々の正規直交基底を選べば，任意の線形写像を「各軸の非負の拡大率 $s_j$」だけで表せるのが特異値分解である．また極分解 $T=S\sqrt{T^*T}$ は，複素数の極形式 $z=e^{\ii\theta}|z|$（\chref{ch:01} 定理~\ref{thm:01-euler-formula}）における「位相因子（ユニタリ $S$）$\times$ 絶対値（正作用素 $\sqrt{T^*T}$）」の作用素版である．
 
 \begin{theorem}[正作用素の平方根・特異値分解・極分解]\label{thm:02-svd}
+\index{とくいちぶんかい@特異値分解}\index{とくいち@特異値}\index{きょくぶんかい@極分解}%
 \begin{enumerate}
 \item $T\ge0$ ならば $R\ge0$, $R^2=T$ を満たす $R$（$\sqrt T$ と書く）がただ一つ存在する．$T\ge0\Leftrightarrow T=S^*S$ となる $S$ が存在する．
 \item（特異値分解）$T\in\Hom(V,W)$ について，正規直交系 $e_1,\dots,e_r\in V$, $f_1,\dots,f_r\in W$ と $s_1\ge\dots\ge s_r>0$ が存在して
@@ -176,6 +207,10 @@ $s_j$（\textbf{特異値}）は $T^*T$ の正の固有値の平方根で，$r=\
 \item (2) の記号で $e_1,\dots,e_n$ を $T^*T$ の正規直交固有基底とし，$f_1,\dots,f_r$ を正規直交基底 $f_1,\dots,f_n$ に延長して $Se_j\defeq f_j$ でユニタリ $S$ を定める．$\sqrt{T^*T}e_j=s_je_j$（$j\le r$），$0$（$j>r$）で $Te_j=s_jf_j$（$j\le r$），$0$（$j>r$）なので $S\sqrt{T^*T}=T$．可逆ならば $S=T(\sqrt{T^*T})^{-1}$．
 \end{enumerate}
 \end{proof}
+
+\begin{counterexample}[非可逆作用素の極分解におけるユニタリ因子の一意性の破れ]
+非可逆な行列 $T=\begin{pmatrix}1&0\\0&0\end{pmatrix}\in M_2(\R)$ については $T^*T=T$ かつ $\sqrt{T^*T}=T$ であり，直交行列 $S_1=I_2$ と $S_2=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ はどちらも $S_1\sqrt{T^*T}=S_2\sqrt{T^*T}=T$ を満たす．このように $\ker T\ne\{0\}$ のときは核上でのユニタリ作用の選び方に自由度が残り，定理~\ref{thm:02-svd}(3) の一意性には可逆性の仮定が不可欠である．
+\end{counterexample}
 
 2 次元実空間における特異値分解と極分解の幾何学的作用を図~\ref{fig:02-svd} に示す．
 
@@ -271,20 +306,28 @@ $\K=\C$ とし，$\mathcal F$ を互いに可換な正規作用素の族とす�
 
 \subsection{実正規作用素と回転}
 
+実内積空間では直交変換などの正規作用素であっても実固有値をもつとは限らないが，対称部分と歪対称部分への分解により，正規直交基底のもとで $1\times 1$ ブロックと $2\times 2$ 回転・拡大ブロックの直和へ標準化できる．
+
 \begin{theorem}[実正規作用素の標準形]\label{thm:02-real-normal}
-$\K=\R$，$T$ を正規作用素とする．正規直交基底で，$T$ の表現行列が $1\times1$ ブロック $(\lambda)$ と $2\times2$ ブロック $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$（$b>0$）の直和となるものが存在する．特に $T$ が直交変換ならば $\lambda=\pm1$，$a^2+b^2=1$ で，$2\times2$ ブロックは回転行列 $R_\theta$ である．
+$\K=\R$，$T$ を正規作用素とする．正規直交基底で，$T$ の表現行列が $1\times1$ ブロック $(\lambda)$ と $2\times2$ ブロック $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$（$b>0$）の直和となるものが存在する．とくに $T$ が直交変換ならば $\lambda=\pm1$，$a^2+b^2=1$ で，$2\times2$ ブロックは回転行列 $R_\theta$ である．
 \end{theorem}
 \begin{proof}
-$A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$ とおくと $A^*=A$, $B^*=-B$，正規性から $AB=BA$．実スペクトル定理により $V=\bigoplus_aE(a,A)$（直交和）で，各 $E(a,A)$ は $B$ 不変．$E=E(a,A)$ 上で $T=a+B$．$B^2$ は $E$ 上の自己共役作用素で $\ip v{B^2v}=-\norm{Bv}^2\le0$ なので，$E$ は $B^2$ の固有空間 $F=E(-b^2,B^2|_E)$（$b\ge0$）の直交和に分かれ，各 $F$ は $B$ 不変．
-$b=0$ ならば $F$ 上 $B=0$ で $T=a$．$b>0$ ならば単位ベクトル $v\in F$ と $w=Bv/b$ について $\norm w^2=-\ip v{B^2v}/b^2=1$，$\ip vw=\ip v{Bv}/b=0$（$\ip v{Bv}=-\ip{Bv}v=-\ip v{Bv}$），$Bw=-bv$．$\spn(v,w)$ とその $F$ 内の直交補空間は $B$ 不変で，基底 $(v,w)$ について $Tv=av+bw$, $Tw=-bv+aw$．$F$ の次元の帰納法．直交変換では各ブロックが直交行列なので $\lambda^2=1$, $a^2+b^2=1$．
+\emph{対称・歪対称部分への分解．} $A=\frac12(T+T^*)$, $B=\frac12(T-T^*)$ とおくと $A^*=A$, $B^*=-B$，正規性から $AB=BA$．実スペクトル定理により $V=\bigoplus_aE(a,A)$（直交和）で，各 $E(a,A)$ は $B$ 不変．$E=E(a,A)$ 上で $T=a+B$．$B^2$ は $E$ 上の自己共役作用素で $\ip v{B^2v}=-\norm{Bv}^2\le0$ なので，$E$ は $B^2$ の固有空間 $F=E(-b^2,B^2|_E)$（$b\ge0$）の直交和に分かれ，各 $F$ は $B$ 不変．
+
+\emph{ブロックの構成．} $b=0$ ならば $F$ 上 $B=0$ で $T=a$．$b>0$ ならば単位ベクトル $v\in F$ と $w=Bv/b$ について $\norm w^2=-\ip v{B^2v}/b^2=1$，$\ip vw=\ip v{Bv}/b=0$（$\ip v{Bv}=-\ip{Bv}v=-\ip v{Bv}$），$Bw=-bv$．$\spn(v,w)$ は $B$ 不変であり，その $F$ 内の直交補空間に属する任意の $u$ についても $\ip v{Bu}=-\ip{Bv}{u}=-b\ip wu=0$ かつ $\ip w{Bu}=-\ip{Bw}{u}=b\ip vu=0$ ゆえ $B$ 不変である．基底 $(v,w)$ について $Tv=av+bw$, $Tw=-bv+aw$ となるから，$F$ の次元に関する帰納法により主張を得る．直交変換では各ブロックが直交行列なので $\lambda^2=1$, $a^2+b^2=1$ である．
 \end{proof}
 
 \begin{corollary}[Euler の回転定理]\label{cor:02-euler-rotation}
+\index{Eulerのかいてんていり@Euler の回転定理}%
 $R\in\SO(3)$（$R^{\mathsf T}R=I$, $\det R=1$）について，単位ベクトル $n$ と $\theta\in[0,\pi]$ が存在して，$R$ は $n$ を固定し $n^\perp$ 上で角 $\theta$ の回転として作用する．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:02-real-normal} の標準形は，$1\times1$ ブロック三つ（$\pm1$ で積が $1$ なので少なくとも一つは $+1$；残り二つは $(1,1)$ か $(-1,-1)$ で角 $0$ か $\pi$ の回転）か，回転ブロック一つと $1\times1$ ブロック一つ（行列式から $+1$）である．
 \end{proof}
+
+\begin{physics}[量子観測量・同時測定・不確定性と剛体回転]
+量子力学（\chref{ch:54}）では物理的観測量が自己共役作用素 $A$ で表され，有限次元スペクトル定理（定理~\ref{thm:02-spectral}）がその実固有値 $\lambda$ を測定値の候補，直交射影 $P_\lambda$ を状態 $\psi$ で値 $\lambda$ を得る確率 $\norm{P_\lambda\psi}^2$ に対応づける．さらに互いに可換な観測量族は同時対角化（系~\ref{cor:02-commuting-normal}）によって同時測定が可能である一方，非可換な観測量 $A,B$ に対しては Robertson--Schrödinger 不確定性不等式（命題~\ref{prop:02-robertson-uncertainty}）が標準偏差の積の下限を与える．また古典力学における剛体の姿勢変化（回転群 $\SO(3)$，\chref{ch:07}）は，Euler の回転定理（系~\ref{cor:02-euler-rotation}）によりつねに単一の固定軸まわりの回転として表される．
+\end{physics}
 
 \subsection*{\S\ref{sec:02-7} の演習}
 

@@ -1,6 +1,6 @@
 \section{初等関数の厳密な定義}\label{sec:01-8}
 
-高校の教科書では，指数関数 $a^x$ は「有理数での値を連続につないだもの」，三角関数は「単位円周上の点の座標」，$\pi$ は「円周と直径の比」として導入される．しかし「弧の長さ」は積分によってしか定義できず，その積分の計算には三角関数の微分が必要になるという循環がある．本節では冪級数を用いて初等関数を定義し，すべての性質をそこから導く．
+高校の教科書では，指数関数 $a^x$ は「有理数での値を連続につないだもの」，三角関数は「単位円周上の点の座標」，$\pi$ は「円周と直径の比」として導入される．しかし「弧の長さ」は積分によってしか定義できず，その積分の計算には三角関数の微分が必要になるという循環がある．本節では冪級数を用いて初等関数を定義し，指数関数・対数関数と一般の冪・三角関数と円周率・複素指数関数（Euler の公式）の順にすべての性質を循環なく導く．
 
 \subsection{指数関数}
 
@@ -29,12 +29,14 @@
 \exp(x)\exp(y)=\sum_{n=0}^\infty\sum_{j=0}^n\frac{x^j}{j!}\frac{y^{n-j}}{(n-j)!}=\sum_{n=0}^\infty\frac{(x+y)^n}{n!}.
 \]
 \item $\exp(x)\exp(-x)=\exp(0)=1$ から $\exp(x)\ne0$．$x\ge0$ で $\exp(x)\ge1>0$，$x<0$ で $\exp(x)=1/\exp(-x)>0$．$\exp'=\exp>0$ から狭義単調増加（系~\ref{cor:01-monotone}）．$x>0$ で $\exp(x)\ge1+x$ なので上に有界でなく，$\exp(-x)=1/\exp(x)\to0$．中間値の定理により像は $(0,\infty)$．
-\item $\exp(1)=\sum1/k!=e$．(2) から $\exp(n)=e^n$（$n\in\N$），$\exp(1/q)^q=\exp(1)$ と正の冪根の一意性から $\exp(1/q)=e^{1/q}$，したがって $\exp(p/q)=e^{p/q}$．
+\item $\exp(1)=\sum_{k=0}^\infty 1/k!=e$（定理~\ref{thm:01-e}）．(2) の帰納法から任意の $n\in\N$ で $\exp(n)=e^n$，さらに (3) より $\exp(-n)=1/\exp(n)=e^{-n}$ が成り立つ．任意の $q\in\N_{\ge1}$ に対し $\exp(1/q)^q=\exp(1)=e$ かつ $\exp(1/q)>0$ であるから，正の冪根の一意性（定理~\ref{thm:01-roots}）により $\exp(1/q)=e^{1/q}$ を得る．よって任意の $p\in\Z$ に対し $\exp(p/q)=\exp(1/q)^p=e^{p/q}$ である．
 \item $f'=f$, $f(0)=1$ ならば $(f(x)\exp(-x))'=f\exp(-x)-f\exp(-x)=0$ で，$f(x)\exp(-x)=1$．
 \end{enumerate}
 \end{proof}
 
 (4) により $e^x\defeq\exp(x)$（$x\in\R$）と書くことが正当化される．$e^x$ は有理数での値 $e^r$ の連続な延長であり，有理数の稠密性と連続性によってそのような延長はただ一つである．
+
+指数関数がもつ急激な減衰性（$x\to+0$ における $e^{-1/x}$ のあらゆる冪より速い収束）を利用すると，有限区間の外で恒等的に $0$ となる非自明な $C^\infty$ 級関数を構成できる．これは後続の超関数論や多様体論で不可欠な道具となる．
 
 \begin{proposition}[$C^\infty$ 級バンプ関数と滑らかなカットオフ関数の構成]\label{prop:01-bump}
 \index{ばんぷかんすう@バンプ関数}\index{かっとおふかんすう@カットオフ関数}%
@@ -46,13 +48,13 @@
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $x>0$ で $e^{1/x}>\frac{(1/x)^{m+1}}{(m+1)!}$（定義~\ref{def:01-exp}，すべての $m\in\N$）より $0<x^{-m}e^{-1/x}<(m+1)!\,x\to0$（$x\to+0$）である．$x>0$ では帰納法により $\eta^{(k)}(x)=P_k(1/x)e^{-1/x}$（$P_k$ は多項式）と書けるため $\lim_{x\to+0}\eta^{(k)}(x)=0$ であり，$x<0$ では恒等的に $0$ である．$\eta^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から，ある $k$ で $\eta^{(k)}(0)=0$ ならば $\lim_{h\to+0}\frac{\eta^{(k)}(h)-\eta^{(k)}(0)}{h}=\lim_{h\to+0}h^{-1}P_k(1/h)e^{-1/h}=0$ かつ左極限も $0$ ゆえ $\eta^{(k+1)}(0)=0$．よって $\eta\in C^\infty(\R)$．
+\item $x>0$ で $e^{1/x}>\frac{(1/x)^{m+1}}{(m+1)!}$（定義~\ref{def:01-exp}，すべての $m\in\N$）より $0<x^{-m}e^{-1/x}<(m+1)!\,x\to0$（$x\to+0$）である．$x>0$ では帰納法により $\eta^{(k)}(x)=P_k(1/x)e^{-1/x}$（$P_k$ は多項式）と書けるため $\lim_{x\to+0}\eta^{(k)}(x)=0$ であり，$x<0$ では恒等的に $0$ である．$\eta^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から，ある $k$ で $\eta^{(k)}(0)=0$ ならば $\lim_{h\to+0}\frac{\eta^{(k)}(h)-\eta^{(k)}(0)}{h}=\lim_{h\to+0}h^{-1}P_k(1/h)e^{-1/h}=0$ かつ左極限も $0$ ゆえ $\eta^{(k+1)}(0)=0$．よって $\eta\in C^\infty(\R)$ である．
 \item $1-x^2$ と $\eta$ の合成ゆえ $\psi\in C^\infty(\R)$ であり，$1-x^2>0\iff|x|<1$ から直ちに従う．
-\item $a<b$ より任意の $x\in\R$ で $x-a>0$ または $b-x>0$ の少なくとも一方が成り立つため分母 $\eta(x-a)+\eta(b-x)>0$ は常に正であり，$\chi\in C^\infty(\R)$．$x\le a$ で $\eta(x-a)=0$，$x\ge b$ で $\eta(b-x)=0$ となり，$a<x<b$ では両項とも正かつ導関数 $\chi'=\frac{\eta'(x-a)\eta(b-x)+\eta(x-a)\eta'(b-x)}{(\eta(x-a)+\eta(b-x))^2}>0$ である．
+\item $a<b$ より任意の $x\in\R$ で $x-a>0$ または $b-x>0$ の少なくとも一方が成り立つため分母 $\eta(x-a)+\eta(b-x)>0$ は常に正であり，$\chi\in C^\infty(\R)$ である．$x\le a$ で $\eta(x-a)=0$，$x\ge b$ で $\eta(b-x)=0$ となり，$a<x<b$ では両項とも正かつ導関数 $\chi'=\frac{\eta'(x-a)\eta(b-x)+\eta(x-a)\eta'(b-x)}{(\eta(x-a)+\eta(b-x))^2}>0$ である．
 \end{enumerate}
 \end{proof}
 
-構成された $\eta$，バンプ関数 $\psi$，カットオフ関数 $\chi$ のグラフを図\ref{fig:01-bump}に示す．
+構成された $\eta$，バンプ関数 $\psi$，カットオフ関数 $\chi$ のグラフを図~\ref{fig:01-bump} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -122,10 +124,10 @@ y=\log x\quad\Longleftrightarrow\quad x=e^y\qquad(x>0,\ y\in\R).
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 逆関数の微分（命題~\ref{prop:01-inv-diff}）により $\log'(x)=1/\exp(\log x)=1/x$．基本定理．
-\item $e^{\log x+\log y}=xy$ と単射性．
-\item 単調性と像が $\R$ であること．
-\item $\frac1{1+t}=\sum_{k\ge0}(-t)^k$（$|t|<1$）を $0$ から $x$ まで項別積分（定理~\ref{thm:01-power-series}(4)）．$x=1$ では，右辺の級数は Leibniz の判定法で収束し，Abel の極限定理と $\log$ の連続性から．
+\item 逆関数の微分（命題~\ref{prop:01-inv-diff}）により $\log'(x)=1/\exp'(\log x)=1/\exp(\log x)=1/x$ であり，$1/x$ は $(0,\infty)$ 上 $C^\infty$ 級ゆえ $\log$ も $C^\infty$ 級である．$e^0=1,e^1=e$ より $\log1=0,\log e=1$ であり，微積分学の基本定理（定理~\ref{thm:01-ftc}）から $\log x=\log x-\log1=\int_1^x\frac{\dd t}t$ を得る．
+\item 指数法則（定理~\ref{thm:01-exp}(2)）より $e^{\log x+\log y}=e^{\log x}e^{\log y}=xy=e^{\log(xy)}$ であるから，$\exp$ の単射性より $\log(xy)=\log x+\log y$ を得る．$y=1/x$ とおけば $\log(1/x)=-\log x$ が従う．
+\item $\log$ は狭義単調増加で像が $\R$ であるため，任意の $M\in\R$ に対し $x>e^M$ ならば $\log x>M$（よって $\lim_{x\to+\infty}\log x=+\infty$），また $0<x<e^{-M}$ ならば $\log x<-M$（よって $\lim_{x\to+0}\log x=-\infty$）である．
+\item $|t|<1$ で $\frac1{1+t}=\sum_{k=0}^\infty(-t)^k$ を $0$ から $x$（$|x|<1$）まで項別積分（定理~\ref{thm:01-power-series}(4)）すると $\log(1+x)=\sum_{k=1}^\infty\frac{(-1)^{k-1}}kx^k$ を得る．$x=1$ では右辺の級数は Leibniz の判定法（定理~\ref{thm:01-leibniz}）で収束し，Abel の極限定理（定理~\ref{thm:01-abel-limit}）と $\log$ の $x=1$ における連続性から等式が成り立つ．
 \end{enumerate}
 \end{proof}
 
@@ -142,8 +144,14 @@ a^{x+y}=a^xa^y,\quad(a^x)^y=a^{xy},\quad(ab)^x=a^xb^x,\quad\frac{\dd}{\dd x}a^x=
 であり，$x>0$, $\alpha\in\R$ について $\frac{\dd}{\dd x}x^\alpha=\alpha x^{\alpha-1}$ である．$x$ が有理数のとき $a^x$ は定義~\ref{def:01-rational-power} のものと一致する．
 \end{proposition}
 \begin{proof}
-指数法則と $\log$ の加法性から．微分は合成関数の微分．有理数での一致は定理~\ref{thm:01-exp}(4) の証明と同じ（$a^{1/q}$ の $q$ 乗が $a$）．
+指数法則（定理~\ref{thm:01-exp}(2)）と命題~\ref{prop:01-log}(2) より，
+\[
+a^{x+y}=e^{(x+y)\log a}=e^{x\log a}e^{y\log a}=a^xa^y,\qquad (a^x)^y=e^{y\log(e^{x\log a})}=e^{xy\log a}=a^{xy},
+\]
+および $(ab)^x=e^{x(\log a+\log b)}=e^{x\log a}e^{x\log b}=a^xb^x$ を得る．微分は合成関数の微分則より $\frac{\dd}{\dd x}a^x=(e^{x\log a})'=e^{x\log a}\log a=a^x\log a$，および $\frac{\dd}{\dd x}x^\alpha=(e^{\alpha\log x})'=e^{\alpha\log x}\cdot\frac\alpha x=\alpha x^{\alpha-1}$ である．有理数 $r=p/q$（$p\in\Z,\ q\in\N_{\ge1}$）での一致は，$(a^{1/q})^q=a^1=a$ かつ $a^{1/q}>0$ と正の冪根の一意性（定理~\ref{thm:01-roots}）から $a^{1/q}$ が定義~\ref{def:01-rational-power} の $q$ 乗根に一致し，$a^{p/q}=(a^{1/q})^p$ となることで従う．
 \end{proof}
+
+次に，極限評価や漸近解析で頻出する指数・冪・対数の増大度の比較，調和級数の対数的発散を測る Euler の定数，および一般の実数冪に対する冪級数展開（一般二項級数）を確立する．
 
 \begin{proposition}[増大度の比較]\label{prop:01-growth}
 $\alpha>0$, $\beta>0$ について
@@ -152,14 +160,15 @@ $\alpha>0$, $\beta>0$ について
 \]
 \end{proposition}
 \begin{proof}
-$x>0$ で $e^{\beta x}>\frac{(\beta x)^n}{n!}$ なので，$n>\alpha$ をとれば $\frac{x^\alpha}{e^{\beta x}}<\frac{n!}{\beta^n}x^{\alpha-n}\to0$．第 2 式は $x=e^{t}$ とおいて第 1 式に帰着（$\frac{t^\beta}{e^{\alpha t}}$）．第 3 式は $x=1/y$ とおいて第 2 式．
+$x>0$ で $e^{\beta x}>\frac{(\beta x)^n}{n!}$ なので，$n>\alpha$ をとれば $\frac{x^\alpha}{e^{\beta x}}<\frac{n!}{\beta^n}x^{\alpha-n}\to0$ を得る．第 2 式は $x=e^{t}$ と置換すれば第 1 式（$\frac{t^\beta}{e^{\alpha t}}$）に帰着し，第 3 式は $x=1/y$ と置換すれば第 2 式に帰着する．
 \end{proof}
 
 \begin{proposition}[Euler の定数]\label{prop:01-euler-gamma}
-$H_n=\sum_{k=1}^n\frac1k$ について，$\gamma\defeq\lim_{n\to\infty}(H_n-\log n)$ が存在し $0<\gamma<1$．
+\index{Eulerのていすう@Euler の定数}%
+正の整数 $n\ge1$ に対し $H_n\defeq\sum_{k=1}^n\frac1k$ とおくと，$\gamma\defeq\lim_{n\to\infty}(H_n-\log n)$ が存在し $0<\gamma<1$ である．
 \end{proposition}
 \begin{proof}
-$d_n=H_n-\log n$ とすると $d_n-d_{n+1}=\log(n+1)-\log n-\frac1{n+1}=\int_n^{n+1}\bigl(\frac1t-\frac1{n+1}\bigr)\dd t>0$ で，$d_n=\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t+\frac1n>0$．単調減少で下に有界なので収束．$d_1=1$, $d_2=\frac32-\log2<1$ と $d_n\ge\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t\ge\int_1^2(1-\frac1t)\dd t=1-\log2>0$ から $0<\gamma<1$．
+$d_n=H_n-\log n$ とすると $d_n-d_{n+1}=\log(n+1)-\log n-\frac1{n+1}=\int_n^{n+1}\bigl(\frac1t-\frac1{n+1}\bigr)\dd t>0$ であり，$d_n=\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t+\frac1n>0$ となる．単調減少かつ下に有界であるから収束する．$d_1=1$, $d_2=\frac32-\log2<1$ と $d_n\ge\sum_{k=1}^{n-1}\int_k^{k+1}(\frac1k-\frac1t)\dd t\ge\int_1^2(1-\frac1t)\dd t=1-\log2>0$ から $0<\gamma<1$．
 \end{proof}
 
 \begin{theorem}[一般二項級数（Newton の二項定理）]\label{thm:01-binomial-series}
@@ -175,10 +184,24 @@ $c_k\defeq\binom{\alpha}{k}$ とおき，右辺の冪級数を $g(x)\defeq\sum_{
 \[
 (1+x)g'(x)=\sum_{k=0}^\infty(k+1)c_{k+1}x^k+\sum_{k=1}^\infty k c_k x^k=\sum_{k=0}^\infty\alpha c_k x^k=\alpha g(x).
 \]
-よって $h(x)\defeq(1+x)^{-\alpha}g(x)$ を微分すると $h'(x)=(1+x)^{-\alpha-1}\bigl((1+x)g'(x)-\alpha g(x)\bigr)=0$（$|x|<1$），かつ $h(0)=1$ であるから $h\equiv1$ すなわち $g(x)=(1+x)^\alpha$ を得る（この展開は相対論的運動エネルギーの低速展開や単振り子の周期展開，演習~\ref{ex:01-pendulum}・演習~\ref{ex:01-s99-rel-ke} の根拠である）．
+よって $h(x)\defeq(1+x)^{-\alpha}g(x)$ を微分すると $h'(x)=(1+x)^{-\alpha-1}\bigl((1+x)g'(x)-\alpha g(x)\bigr)=0$（$|x|<1$），かつ $h(0)=1$ であるから $h\equiv1$ すなわち $g(x)=(1+x)^\alpha$ を得る．
 \end{proof}
 
+\begin{example}[$(1-x)^{-1/2}$ の展開と収束半径]\label{ex:01-binomial-sqrt}
+定理~\ref{thm:01-binomial-series} で $\alpha=-\frac12$ とし $x$ を $-x$ に置き換えると，$\binom{-1/2}{k}(-1)^k=\frac{(2k-1)!!}{2^k k!}$（ただし $(-1)!!\defeq1$）であるから，$|x|<1$ に対して
+\[
+(1-x)^{-1/2}=\sum_{k=0}^\infty\frac{(2k-1)!!}{2^k k!}x^k=1+\frac12x+\frac38x^2+\frac5{16}x^3+\cdots
+\]
+を得る．$x\to1-0$ で左辺は $+\infty$ に発散するため収束半径はちょうど $R=1$ であり，$|x|<1$ という条件は緩められない．
+\end{example}
+
+\begin{physics}
+一般二項級数は，物理学における摂動展開の基本道具である．たとえば相対論的運動エネルギー $(1-v^2/c^2)^{-1/2}-1$ の低速展開（演習~\ref{ex:01-s99-rel-ke}）や単振り子の大振幅補正（演習~\ref{ex:01-pendulum}）は，収束条件 $|x|<1$ のもとで各項の誤差を精密に制御できる展開として正当化される．
+\end{physics}
+
 \subsection{三角関数}
+
+次に，指数関数と同様に冪級数によって正弦関数と余弦関数を定義し，幾何学的直観に頼ることなく加法定理・円周率 $\pi$・周期性および逆三角関数を解析的に確立する．
 
 \begin{definition}[正弦関数と余弦関数]\label{def:01-trig}
 \index{せいげんかんすう@正弦関数}\index{よげんかんすう@余弦関数}%
@@ -202,16 +225,16 @@ $E=f^2+(f')^2$ とおくと $E'=2f'(f+f'')=0$ で $E\equiv E(0)=0$．
 \item $\sin'=\cos$，$\cos'=-\sin$，$\sin0=0$，$\cos0=1$；$\sin$ は奇関数，$\cos$ は偶関数．
 \item（加法定理）$\sin(x+y)=\sin x\cos y+\cos x\sin y$，$\cos(x+y)=\cos x\cos y-\sin x\sin y$．
 \item $\sin^2x+\cos^2x=1$．特に $|\sin x|\le1$, $|\cos x|\le1$．
-\item $\cos$ は $[0,2]$ でちょうど一つの零点をもつ．それを $\pi/2$ と書くことで\textbf{円周率} $\pi$ を定義する．$\pi\in(2,4)$ である．
+\item $\cos$ は $[0,2]$ でちょうど一つの零点をもつ．それを $\pi/2$ と書くことで\textbf{円周率}\index{えんしゅうりつ@円周率} $\pi$ を定義する．$\pi\in(2,4)$ である．
 \item $\sin(x+\tfrac\pi2)=\cos x$，$\cos(x+\tfrac\pi2)=-\sin x$；$\sin,\cos$ は周期 $2\pi$ をもち，$2\pi$ は最小の正の周期である．
 \item $\{x\st\sin x=0\}=\pi\Z$，$\{x\st\cos x=0\}=\frac\pi2+\pi\Z$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item 項別微分．奇偶性は級数の形から．
-\item $y$ を固定し $f(x)=\sin(x+y)-\sin x\cos y-\cos x\sin y$ とおくと，$f''=-f$, $f(0)=0$, $f'(0)=\cos y-\cos y=0$．補題により $f\equiv0$．$\cos$ の公式は $x$ で微分して得る．
-\item (2) の第 2 式で $y=-x$．
+\item 項別微分により導関数が従い，奇偶性は級数の形から直ちにわかる．
+\item $y$ を固定し $f(x)=\sin(x+y)-\sin x\cos y-\cos x\sin y$ とおくと，$f''=-f$, $f(0)=0$, $f'(0)=\cos y-\cos y=0$ であるから，補題により $f\equiv0$ となる．$\cos$ の公式はこれを $x$ で微分して得る．
+\item (2) の第 2 式に $y=-x$ を代入すれば得られる．
 \item $a_k\defeq\frac{2^{2k}}{(2k)!}$ とおくと $k\ge2$ で $\frac{a_{k+1}}{a_k}=\frac{4}{(2k+1)(2k+2)}\le\frac{4}{5\cdot 6}<1$ と単調減少するため，$a_3-a_4>0$，$a_5-a_6>0$，\ldots\ となり
 \[
 \cos2=\Bigl(1-2+\frac{16}{24}\Bigr)-(a_3-a_4)-(a_5-a_6)-\cdots<-\frac13<0
@@ -228,7 +251,12 @@ $\gamma(t)=(\cos t,\sin t)$ は (3) により単位円周上を動き，速さ�
 
 \begin{definition}[逆三角関数]
 \index{ぎゃくさんかくかんすう@逆三角関数}%
-$\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（導関数 $\cos>0$ が内部で成り立つ）で像は $[-1,1]$ なので，逆関数 $\arcsin\colon[-1,1]\to[-\frac\pi2,\frac\pi2]$ が定まる．同様に $\arccos\colon[-1,1]\to[0,\pi]$，$\tan x=\sin x/\cos x$ の $(-\frac\pi2,\frac\pi2)$ での逆関数 $\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ を定める．
+三角関数を単調な区間へ制限した逆関数として，次の 3 つの\textbf{逆三角関数}を定める．
+\begin{enumerate}
+\item $\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（内部で導関数 $\cos>0$）かつ像が $[-1,1]$ であるため，その逆関数 $\arcsin\colon[-1,1]\to[-\frac\pi2,\frac\pi2]$ を定める．
+\item $\cos$ は $[0,\pi]$ で狭義単調減少（内部で導関数 $-\sin<0$）かつ像が $[-1,1]$ であるため，その逆関数 $\arccos\colon[-1,1]\to[0,\pi]$ を定める．
+\item $\tan x\defeq\sin x/\cos x$ は $(-\frac\pi2,\frac\pi2)$ で狭義単調増加（導関数 $1/\cos^2>0$）かつ像が $\R$ であるため，その逆関数 $\arctan\colon\R\to(-\frac\pi2,\frac\pi2)$ を定める．
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[逆三角関数の微分と級数]\label{prop:01-arctan}
@@ -236,16 +264,18 @@ $\sin$ は $[-\frac\pi2,\frac\pi2]$ で狭義単調増加（導関数 $\cos>0$ �
 \item $\arcsin'(x)=\dfrac1{\sqrt{1-x^2}}$（$|x|<1$），$\arctan'(x)=\dfrac1{1+x^2}$．
 \item $|x|\le1$ について $\arctan x=\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}x^{2k+1}$．特に
 \[
-\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\qquad(\textbf{Leibniz の公式}).
+\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\qquad(\textbf{Leibniz の公式}\index{Leibnizのこうしき@Leibniz の公式}).
 \]
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
 \item 逆関数の微分：$\arcsin'(x)=1/\cos(\arcsin x)=1/\sqrt{1-x^2}$（$\cos\ge0$ の範囲）．$\tan'=1/\cos^2=1+\tan^2$ から $\arctan'(x)=1/(1+x^2)$．
-\item $|x|<1$ で $\frac1{1+t^2}=\sum(-t^2)^k$ を項別積分．$x=1$ では級数は Leibniz の判定法で収束し，Abel の極限定理と $\arctan1=\frac\pi4$（$\sin\frac\pi4=\cos\frac\pi4$ は $\sin(\frac\pi2-x)=\cos x$ と $x=\frac\pi4$ から）による．
+\item $|x|<1$ に対し，幾何級数 $\frac1{1+t^2}=\sum_{k=0}^\infty(-t^2)^k$（$|t|<1$）を $0$ から $x$ まで項別積分（定理~\ref{thm:01-power-series}(4)）すると $\arctan x=\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}x^{2k+1}$ を得る．$x=1$ では右辺の級数は Leibniz の判定法（定理~\ref{thm:01-leibniz}）で収束し，Abel の極限定理（定理~\ref{thm:01-abel-limit}）と $\arctan$ の連続性から等式が成り立つ．また $\sin(\frac\pi2-x)=\cos x$ に $x=\frac\pi4$ を代入して $\sin\frac\pi4=\cos\frac\pi4>0$ を得るため $\tan\frac\pi4=1$，すなわち $\arctan1=\frac\pi4$ となり Leibniz の公式が従う．$x=-1$ でも両辺とも奇関数であることから同じ等式が成り立つ．
 \end{enumerate}
 \end{proof}
+
+指数関数の偶部分・奇部分として定まり，三角関数と双対的な微分・恒等式をもつ双曲線関数もここで定義しておく．
 
 \begin{definition}[双曲線関数]
 \index{そうきょくせんかんすう@双曲線関数}%
@@ -278,9 +308,47 @@ e^{\ii x}=\cos x+\ii\sin x,\qquad |e^{\ii x}|=1,\qquad e^{\ii\pi}+1=0.
 e^{\ii x}=\sum_{m=0}^\infty\frac{(-1)^m x^{2m}}{(2m)!}+\ii\sum_{m=0}^\infty\frac{(-1)^m x^{2m+1}}{(2m+1)!}=\cos x+\ii\sin x
 \]
 を得る．$|e^{\ii x}|^2=\cos^2 x+\sin^2 x=1$（定理~\ref{thm:01-trig}(3)），$\cos\pi=-1$・$\sin\pi=0$ より $e^{\ii\pi}=-1$ であり，成分ごとの微分から $(\cos\omega x)'+\ii(\sin\omega x)'=-\omega\sin\omega x+\ii\omega\cos\omega x=\ii\omega(\cos\omega x+\ii\sin\omega x)=\ii\omega e^{\ii\omega x}$ を得る．
-\item $z=a+b\ii\ne0$（$a,b\in\R$）とおくと $(a/|z|)^2+(b/|z|)^2=1$ であるから，演習~\ref{ex:01-arc}（定理~\ref{thm:01-trig}(5)(6)）により $\cos\theta=a/|z|$ かつ $\sin\theta=b/|z|$ を満たす $\theta\in[0,2\pi)$ がただ一つ存在する．(2) により $z=|z|(\cos\theta+\ii\sin\theta)=|z|e^{\ii\theta}$ である．
+\item $z=a+b\ii\ne0$（$a,b\in\R$）に対し $u\defeq a/|z|$, $v\defeq b/|z|$ とおくと $u^2+v^2=1$ より $u\in[-1,1]$ である．$v\ge0$ のときは $\theta\defeq\arccos u\in[0,\pi]$ とおくと $\cos\theta=u$ かつ定理~\ref{thm:01-trig}(6) より $\sin\theta\ge0$ ゆえ $\sin\theta=\sqrt{1-u^2}=v$ となる．$v<0$ のときは $\theta\defeq 2\pi-\arccos u\in(\pi,2\pi)$ とおくと $\cos\theta=\cos(\arccos u)=u$ かつ $\sin\theta=-\sin(\arccos u)=-\sqrt{1-u^2}=v$ となる．よって (2) より $z=|z|(\cos\theta+\ii\sin\theta)=|z|e^{\ii\theta}$ を得る．一意性は，もし $\theta,\theta'\in[0,2\pi)$ がともに $e^{\ii\theta}=e^{\ii\theta'}$ を満たせば定理~\ref{thm:01-trig}(2) より $\cos(\theta-\theta')=\cos\theta\cos\theta'+\sin\theta\sin\theta'=u^2+v^2=1$ となり，$\theta-\theta'\in(-2\pi,2\pi)$ かつ定理~\ref{thm:01-trig}(6) の証明（$[0,2\pi)$ で $\cos x=1\iff x=0$）と偶関数性から $\theta=\theta'$ となることで従う．
 \end{enumerate}
 \end{proof}
+
+\begin{example}[極形式による冪の計算と加法定理の導出]\label{ex:01-euler-polar}
+$z=1+\ii$ は $|z|=\sqrt2$，$\cos\frac\pi4=\sin\frac\pi4=\frac1{\sqrt2}$ より $z=\sqrt2\,e^{\ii\pi/4}$ と表される．指数法則（定理~\ref{thm:01-euler-formula}(1)）により $(1+\ii)^8=(\sqrt2)^8 e^{2\pi\ii}=16$ が直ちに求まる．また $e^{\ii(x+y)}=e^{\ii x}e^{\ii y}=(\cos x+\ii\sin x)(\cos y+\ii\sin y)$ の実部と虚部を比較すると，三角関数の加法定理（定理~\ref{thm:01-trig}(2)）が代数的計算のみで復元される．
+\end{example}
+
+Euler の公式と極形式の複素平面上の幾何学的対応を図~\ref{fig:01-euler-polar} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \draw[->] (-2.4,0) -- (3.0,0) node[right,font=\scriptsize] {$\Re z$};
+  \draw[->] (0,-2.1) -- (0,2.4) node[above,font=\scriptsize] {$\Im z$};
+  \draw[thick,blue!75!black] (0,0) circle (1.6);
+  \fill[black] (1.6,0) circle (1.4pt) node[below right,font=\scriptsize] {$1$};
+  \fill[black] (-1.6,0) circle (1.4pt) node[below left,font=\scriptsize] {$-1=e^{\ii\pi}$};
+  \fill[black] (0,1.6) circle (1.4pt) node[above left,font=\scriptsize] {$\ii=e^{\ii\pi/2}$};
+  % General point on unit circle: theta = 25 deg, r = 1.6 -> (1.450, 0.676)
+  \draw[->,thick,blue!75!black] (0,0) -- (1.450,0.676);
+  \draw[dotted,gray] (1.450,0) -- (1.450,0.676) -- (0,0.676);
+  \fill[blue!75!black] (1.450,0.676) circle (1.8pt);
+  \node[right,font=\scriptsize,blue!75!black] at (1.52,0.72) {$e^{\ii\theta}=\cos\theta+\ii\sin\theta$};
+  \node[below,font=\scriptsize,blue!75!black] at (1.35,-0.04) {$\cos\theta$};
+  \node[left,font=\scriptsize,blue!75!black] at (-0.04,0.676) {$\sin\theta$};
+  \draw[->,blue!75!black] (0.55,0) arc (0:25:0.55);
+  \node[font=\scriptsize,blue!75!black] at (0.76,0.18) {$\theta$};
+  % Example point z = 1 + i = sqrt(2) e^{i pi/4} -> (1.6, 1.6)
+  \draw[->,thick,red!75!black] (0,0) -- (1.6,1.6);
+  \draw[dashed,red!60!black] (1.6,0) -- (1.6,1.6) -- (0,1.6);
+  \fill[red!75!black] (1.6,1.6) circle (1.8pt);
+  \node[above right,font=\scriptsize,red!75!black] at (1.62,1.62) {$z=1+\ii=\sqrt2\,e^{\ii\pi/4}$};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{複素平面上の単位円 $e^{\ii\theta}=\cos\theta+\ii\sin\theta$（定理~\ref{thm:01-euler-formula}(2)）と極形式 $z=|z|e^{\ii\theta}$ の幾何学的対応（例~\ref{ex:01-euler-polar} の $z=1+\ii=\sqrt2\,e^{\ii\pi/4}$ を併記）．}\label{fig:01-euler-polar}
+\end{figure}
+
+\begin{physics}
+Euler の公式 $e^{\ii\omega t}=\cos(\omega t)+\ii\sin(\omega t)$ と微分則 $\frac{\dd}{\dd t}e^{\ii\omega t}=\ii\omega e^{\ii\omega t}$ により，単振動・電磁波・量子力学の時間発展に現れる振動解の微分演算は単なる $\ii\omega$ 倍の代数演算へ帰着する．また極形式 $z=|z|e^{\ii\theta}$ は，物理量の振幅 $|z|$ と位相 $\theta$ を分離する標準的な表示を与える．
+\end{physics}
 
 \subsection*{\S\ref{sec:01-8} の演習}
 
@@ -288,7 +356,7 @@ e^{\ii x}=\sum_{m=0}^\infty\frac{(-1)^m x^{2m}}{(2m)!}+\ii\sum_{m=0}^\infty\frac
 $\lim_{n\to\infty}\bigl(1+\frac xn\bigr)^n=e^x$（$x\in\R$）を，$\log(1+t)=t+O(t^2)$ を用いて示せ．
 \end{exercise}
 \begin{solution}
-$n\log(1+\frac xn)=x+n\,O(\frac{x^2}{n^2})\to x$（$\log(1+t)-t$ は Taylor の定理で $|t|\le\frac12$ において $\le2t^2$）．$\exp$ の連続性．
+$n\log(1+\frac xn)=x+n\,O(\frac{x^2}{n^2})\to x$（Taylor の定理により $|t|\le\frac12$ で $|\log(1+t)-t|\le2t^2$）．$\exp$ の連続性より従う．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s8-sinx-x}

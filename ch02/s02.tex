@@ -30,8 +30,8 @@ $\K$ 上の線形空間 $V,W$ の間の写像 $T\colon V\to W$ が\textbf{線形
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1)(2) 定義から確かめる．逆写像：$T^{-1}(aw+bw')$ と $aT^{-1}w+bT^{-1}w'$ はともに $T$ で $aw+bw'$ に写るので単射性から一致．
-(3) $T(\sum a_jv_j)\defeq\sum a_jw_j$ は座標の一意性から well-defined で線形．一意性は線形性から．
+(1)(2) 定義から確かめる．逆写像については $T^{-1}(aw+bw')$ と $aT^{-1}w+bT^{-1}w'$ がともに $T$ で $aw+bw'$ に写るので，単射性から一致する．
+(3) $T(\sum a_jv_j)\defeq\sum a_jw_j$ は座標の一意性から well-defined で線形である．一意性は線形性から従う．
 \end{proof}
 
 \subsection{線形写像の行列表示}
@@ -49,14 +49,14 @@ Tv_j=\sum_{i=1}^ma_{ij}w_i\qquad(j=1,\dots,n)
 \begin{enumerate}
 \item $[Tv]_{\mathcal C}=[T]_{\mathcal C\mathcal B}[v]_{\mathcal B}$．
 \item $T\mapsto[T]_{\mathcal C\mathcal B}$ は線形同型 $\Hom(V,W)\cong M_{m,n}(\K)$ であり，$\dim\Hom(V,W)=\dim V\cdot\dim W$．
-\item $S\in\Hom(W,X)$，$\mathcal D$ を $X$ の基底とすると $[ST]_{\mathcal D\mathcal B}=[S]_{\mathcal D\mathcal C}[T]_{\mathcal C\mathcal B}$．ここで行列の積は $(AB)_{ik}=\sum_jA_{ij}B_{jk}$．
+\item $S\in\Hom(W,X)$，$\mathcal D=(x_1,\dots,x_l)$ を $X$ の基底とすると $[ST]_{\mathcal D\mathcal B}=[S]_{\mathcal D\mathcal C}[T]_{\mathcal C\mathcal B}$．ここで行列の積は $(AB)_{ik}=\sum_jA_{ij}B_{jk}$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
 \item $v=\sum_jx_jv_j$ ならば $Tv=\sum_jx_j\sum_ia_{ij}w_i=\sum_i(\sum_ja_{ij}x_j)w_i$．
-\item 線形性は定義から，全単射性は命題~\ref{prop:02-hom}(3)．
-\item $[S]=(b_{ki})$ とすると $STv_j=\sum_ia_{ij}Sw_i=\sum_k(\sum_ib_{ki}a_{ij})x_k$．
+\item 線形性は定義から，全単射性は命題~\ref{prop:02-hom}(3) から従う．
+\item $[S]_{\mathcal D\mathcal C}=(b_{ki})$ とすると $Sw_i=\sum_{k=1}^l b_{ki}x_k$ であるから，$STv_j=\sum_{i=1}^m a_{ij}Sw_i=\sum_{k=1}^l\bigl(\sum_{i=1}^m b_{ki}a_{ij}\bigr)x_k$ となり，第 $(k,j)$ 成分は $\bigl([S]_{\mathcal D\mathcal C}[T]_{\mathcal C\mathcal B}\bigr)_{kj}$ に一致する．
 \end{enumerate}
 \end{proof}
 
@@ -68,6 +68,27 @@ $(i,j)$ 成分が \textbf{Kronecker のデルタ} $\delta_{ij}$（$i=j$ のと�
 正方行列 $P\in M_n(\K)$（または作用素 $T\in\End(V)$）が\textbf{可逆}（正則）であるとは，$PQ=QP=I$（または $TS=ST=\id$）となる $Q\in M_n(\K)$（$S\in\End(V)$）が存在することをいう．このような $Q$（$S$）は存在すればただ一つ定まり，\textbf{逆行列} $P^{-1}$（逆作用素 $T^{-1}$）と書く．
 \end{definition}
 
+\begin{proposition}[逆行列と転置の基本法則]\label{prop:02-matrix-ops}
+\begin{enumerate}
+\item 可逆行列 $P,Q\in M_n(\K)$ について $(P^{-1})^{-1}=P$ および $(PQ)^{-1}=Q^{-1}P^{-1}$ が成り立つ（可逆作用素についても同様）．
+\item 積が定義される行列 $A\in M_{m,n}(\K)$, $B\in M_{n,p}(\K)$ について $(A^{\mathsf T})^{\mathsf T}=A$ および $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ が成り立つ．さらに $P\in M_n(\K)$ が可逆ならば $P^{\mathsf T}$ も可逆で $(P^{\mathsf T})^{-1}=(P^{-1})^{\mathsf T}$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item $PP^{-1}=P^{-1}P=I$ と $(PQ)(Q^{-1}P^{-1})=P(QQ^{-1})P^{-1}=I=(Q^{-1}P^{-1})(PQ)$，および逆行列の一意性による．
+\item $(A^{\mathsf T})^{\mathsf T}=A$ は定義から明らかであり，$\bigl((AB)^{\mathsf T}\bigr)_{ki}=(AB)_{ik}=\sum_{j=1}^n A_{ij}B_{jk}=\sum_{j=1}^n (B^{\mathsf T})_{kj}(A^{\mathsf T})_{ji}=(B^{\mathsf T}A^{\mathsf T})_{ki}$．また $P^{\mathsf T}(P^{-1})^{\mathsf T}=(P^{-1}P)^{\mathsf T}=I^{\mathsf T}=I$ および $(P^{-1})^{\mathsf T}P^{\mathsf T}=(PP^{-1})^{\mathsf T}=I$ より $(P^{\mathsf T})^{-1}=(P^{-1})^{\mathsf T}$ を得る．
+\end{enumerate}
+\end{proof}
+
+\begin{counterexample}[行列積の非可換性と零因子]\label{cex:02-matrix-noncomm}
+スカラーの乗法と異なり，行列の積（$n\ge2$）は一般に可換ではなく，零因子も存在する．実際 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ とすると
+\[
+AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}\ne\begin{pmatrix}0&0\\0&1\end{pmatrix}=BA,\qquad A^2=\begin{pmatrix}0&0\\0&0\end{pmatrix}=0
+\]
+である．したがって $A\ne0$ でも $A^2=0$ となり得て，命題~\ref{prop:02-matrix-ops} で $(PQ)^{-1}=Q^{-1}P^{-1}$ や $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ のように積の順序が反転する点にも注意を要する．
+\end{counterexample}
+
 \begin{proposition}[基底の変換]\label{prop:02-change-basis}
 $\mathcal B,\mathcal B'$ を $V$ の基底とし，\textbf{基底変換行列} $P=[\id]_{\mathcal B\mathcal B'}$（第 $j$ 列は $[v'_j]_{\mathcal B}$）とすると，$P$ は可逆で $[v]_{\mathcal B}=P[v]_{\mathcal B'}$．$T\in\End(V)$ について
 \[
@@ -78,7 +99,7 @@ $\mathcal B,\mathcal B'$ を $V$ の基底とし，\textbf{基底変換行列} $
 定理~\ref{thm:02-matrix-props}(3) を $T=\id\circ T\circ\id$ に適用し，$[\id]_{\mathcal B'\mathcal B}[\id]_{\mathcal B\mathcal B'}=[\id]_{\mathcal B'\mathcal B'}=I$．
 \end{proof}
 
-正方行列 $A,B$ について，可逆な $P$ で $B=P^{-1}AP$ となるとき $A$ と $B$ は\textbf{相似}であるという．同じ作用素の異なる基底に関する表現行列は相似である．
+正方行列 $A,B$ について，可逆な $P$ で $B=P^{-1}AP$ となるとき $A$ と $B$ は\textbf{相似}\index{そうじ@相似}であるという．同じ作用素の異なる基底に関する表現行列は相似である．
 
 \begin{example}[基底変換の手計算例]
 $T\colon\R^2\to\R^2$ を標準基底 $\mathcal B=(e_1,e_2)$ で $[T]_{\mathcal B\mathcal B}=A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$（成分の入れ替え）とする．新基底 $\mathcal B'=(v'_1,v'_2)$ を $v'_1=(1,1)^{\mathsf T}$，$v'_2=(1,-1)^{\mathsf T}$ とすると，基底変換行列は $v'_1,v'_2$ の $\mathcal B$ 座標を縦（列）に並べた $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$（$P^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$）となる．実際 $Tv'_1=v'_1$，$Tv'_2=-v'_2$ より $[T]_{\mathcal B'\mathcal B'}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ であり，$P^{-1}AP=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ と一致する．
@@ -124,7 +145,7 @@ T\text{ が単射}\ \Longleftrightarrow\ T\text{ が全射}\ \Longleftrightarrow
 特に正方行列 $A$ について，$AB=I$ となる $B$ があれば $BA=I$ である．
 \end{corollary}
 \begin{proof}
-次元定理により $\dim\ker T=0\Leftrightarrow\dim\im T=\dim W$．後半：$AB=I$ から $x\mapsto Bx$ は単射で全単射，$A=B^{-1}$．
+次元定理により $\dim\ker T=0\Leftrightarrow\dim\im T=\dim W$．後半：$Bx=0$ ならば $x=Ix=A(Bx)=0$ ゆえ $x\mapsto Bx$ は単射であり，前半より全単射となって逆行列 $B^{-1}$ をもつ．$AB=I$ の右から $B^{-1}$ を掛けて $A=B^{-1}$，よって $BA=BB^{-1}=I$ を得る．
 \end{proof}
 
 \begin{corollary}\label{cor:02-iso-dim}
@@ -153,7 +174,7 @@ PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}
 となる（これを $A$ の\textbf{階数標準形}という）．
 \end{corollary}
 \begin{proof}
-定理~\ref{thm:02-rank-nullity} の証明と同じく，$\ker T$ の基底 $u_{r+1},\dots,u_n$ を $V$ の基底 $\mathcal B'=(v_1,\dots,v_r,u_{r+1},\dots,u_n)$ に延長すると $(Tv_1,\dots,Tv_r)$ は $\im T$ の基底であるから，これを $W$ の基底 $\mathcal C'=(w_1,\dots,w_r,w_{r+1},\dots,w_m)$（$1\le j\le r$ で $w_j=Tv_j$）に延長すれば $[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる．とくに $V=\K^n$，$W=\K^m$，$Tx=Ax$（標準基底 $\mathcal E_n,\mathcal E_m$ に関し $[T]_{\mathcal E_m\mathcal E_n}=A$）として $T=\id_{\K^m}\circ T\circ\id_{\K^n}$ に定理~\ref{thm:02-matrix-props}(3) を適用すれば，可逆行列 $P\defeq[\id_{\K^m}]_{\mathcal C'\mathcal E_m}\in M_m(\K)$，$Q\defeq[\id_{\K^n}]_{\mathcal E_n\mathcal B'}\in M_n(\K)$ により $PAQ=[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ を得る．
+定理~\ref{thm:02-rank-nullity} の証明と同じく，$\ker T$ の基底 $u_{r+1},\dots,u_n$ を $V$ の基底 $\mathcal B'=(v_1,\dots,v_r,u_{r+1},\dots,u_n)$ に延長すると $(Tv_1,\dots,Tv_r)$ は $\im T$ の基底であるから，これを $W$ の基底 $\mathcal C'=(w_1,\dots,w_r,w_{r+1},\dots,w_m)$（$1\le j\le r$ で $w_j=Tv_j$）に延長すれば $[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ となる．特に $V=\K^n$，$W=\K^m$，$Tx=Ax$（標準基底 $\mathcal E_n,\mathcal E_m$ に関し $[T]_{\mathcal E_m\mathcal E_n}=A$）として $T=\id_{\K^m}\circ T\circ\id_{\K^n}$ に定理~\ref{thm:02-matrix-props}(3) を適用すれば，可逆行列 $P\defeq[\id_{\K^m}]_{\mathcal C'\mathcal E_m}\in M_m(\K)$，$Q\defeq[\id_{\K^n}]_{\mathcal E_n\mathcal B'}\in M_n(\K)$ により $PAQ=[T]_{\mathcal C'\mathcal B'}=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ を得る．
 \end{proof}
 
 \begin{remark}
@@ -183,15 +204,43 @@ $T\in\Hom(V,W)$ について
 は well-defined な線形同型写像である．
 \end{theorem}
 \begin{proof}
-$v-v'\in\ker T$ ならば $Tv=Tv'$ なので well-defined．線形性は明らか．$\tilde T(v+\ker T)=0\Leftrightarrow v\in\ker T$ で単射，全射は定義から．
+$v-v'\in\ker T$ ならば $Tv=Tv'$ なので well-defined であり，線形性は明らかである．$\tilde T(v+\ker T)=0\Leftrightarrow v\in\ker T$ ゆえ単射であり，全射性は定義から従う．
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \node (V) at (0, 1.8) {$V$};
+  \node (Im) at (3.2, 1.8) {$\im T$};
+  \node (W) at (5.8, 1.8) {$W$};
+  \node (Q) at (0, 0) {$V/\ker T$};
+  \draw[->] (V) -- node[above] {$T$} (Im);
+  \draw[->] (Im) -- node[above] {\small 包含} (W);
+  \draw[->] (V) -- node[left] {$\pi$（全射）} (Q);
+  \draw[->] (Q) -- node[below right] {$\tilde T$（同型）} (Im);
+\end{tikzpicture}
+\caption{準同型定理（定理~\ref{thm:02-iso}）の可換図式．線形写像 $T\colon V\to W$ は，商空間への全射 $\pi$，線形同型 $\tilde T\colon V/\ker T\xrightarrow{\sim}\im T$，および $\im T\subset W$ の包含写像の合成に分解される．}\label{fig:02-first-iso}
+\end{figure}
 
 \subsection{行列の階数と連立一次方程式}
 
 \begin{definition}[基本変形と簡約階段形]
 \index{ぎょうきほんへんけい@行基本変形}\index{きほんぎょうれつ@基本行列}\index{かんやくかいだんけい@簡約階段形}\index{しゅせいぶん@主成分}%
-次の操作を\textbf{行基本変形}という：(i) 二つの行の入れ替え，(ii) ある行に $0$ でないスカラーを掛ける，(iii) ある行に他の行のスカラー倍を加える．それぞれは単位行列 $I$ に同じ操作を施した\textbf{基本行列} $E$ を左から掛けることに等しく，基本行列は可逆である（逆操作も行基本変形）．
-行列 $R$ が\textbf{簡約階段形}であるとは，(a) 零でない行が零行より上にあり，(b) 各零でない行の最初の零でない成分（\textbf{主成分}）が $1$ で，(c) 主成分の列番号は下の行ほど真に大きく，(d) 主成分を含む列の他の成分はすべて $0$ であることをいう．
+次の三つの操作を\textbf{行基本変形}という：
+\begin{enumerate}
+\item[(i)] 二つの行を入れ替える，
+\item[(ii)] ある行に $0$ でないスカラーを掛ける，
+\item[(iii)] ある行に他の行のスカラー倍を加える．
+\end{enumerate}
+それぞれの操作は，単位行列 $I$ に同じ操作を施した\textbf{基本行列} $E$ を左から掛けることに等しく，基本行列は可逆である（逆操作も行基本変形である）．
+
+また行列 $R$ が\textbf{簡約階段形}であるとは，次の四条件を満たすことをいう：
+\begin{enumerate}
+\item[(a)] 零でない行が零行より上にある，
+\item[(b)] 各零でない行の最初の零でない成分（\textbf{主成分}）が $1$ である，
+\item[(c)] 主成分の列番号は下の行ほど真に大きい，
+\item[(d)] 主成分を含む列の他の成分はすべて $0$ である．
+\end{enumerate}
 \end{definition}
 
 行列 $A\in M_{m,n}(\K)$ に対し，その列ベクトルが $\K^m$ に張る部分空間 $\im(x\mapsto Ax)$ を $A$ の\textbf{列空間}\index{れつくうかん@列空間}，行ベクトル（$A^{\mathsf T}$ の列ベクトル）が $\K^n$ に張る部分空間を $A$ の\textbf{行空間}\index{ぎょうくうかん@行空間}という．また同じ行数をもつ行列 $A\in M_{m,n}(\K)$ と $B\in M_{m,p}(\K)$ を横に並べた $m\times(n+p)$ 行列を $(A\mid B)$ と記し，連立一次方程式 $Ax=b$（$b\in\K^m=M_{m,1}(\K)$）に対する $(A\mid b)$ を\textbf{拡大係数行列}\index{かくだいけいすうぎょうれつ@拡大係数行列}という．
@@ -231,7 +280,7 @@ $A\in M_{m,n}(\K)$, $b\in\K^m$ とする．
 \end{proof}
 
 \begin{example}
-$\begin{cases}x+2y+z=4\\2x+4y+3z=9\\x+2y+2z=5\end{cases}$ の拡大係数行列を掃き出すと $\begin{pmatrix}1&2&0&3\\0&0&1&1\\0&0&0&0\end{pmatrix}$ で，解は $(x,y,z)=(3,0,1)+t(-2,1,0)$（$t\in\K$）．$\rank A=2$, $\dim\ker A=1$．
+$\begin{cases}x+2y+z=4\\2x+4y+3z=9\\x+2y+2z=5\end{cases}$ の拡大係数行列を掃き出すと $\begin{pmatrix}1&2&0&3\\0&0&1&1\\0&0&0&0\end{pmatrix}$ で，解は $(x,y,z)^{\mathsf T}=(3,0,1)^{\mathsf T}+t(-2,1,0)^{\mathsf T}$（$t\in\K$）．$\rank A=2$, $\dim\ker A=1$．
 \end{example}
 
 \subsection{双対空間}
@@ -270,7 +319,7 @@ $V=\K^n$ の標準基底 $(e_1,\dots,e_n)$ に対する双対基底は第 $j$ �
 $V,W$ を有限次元線形空間とする．
 \begin{enumerate}
 \item 部分空間 $U\subset V$ に対し標準同型 $\iota\colon V\to V^{**}$ の下で $(U^0)^0=\iota(U)$ が成り立つ．さらに商写像 $\pi\colon V\to V/U$ による写像 $(V/U)^*\to U^0$，$\bar\varphi\mapsto\bar\varphi\circ\pi$ と制限写像 $\varphi\mapsto\varphi|_U$ から誘導される写像 $V^*/U^0\to U^*$ はいずれも線形同型である（$(V/U)^*\cong U^0$，$U^*\cong V^*/U^0$）．
-\item $T\in\Hom(V,W)$ について $\im T^{\mathsf T}=(\ker T)^0$ が成り立つ．とくに行列 $A\in M_{m,n}(\K)$ と $b\in\K^m$ について，$Ax=b$ が解をもつことは「$A^{\mathsf T}y=0$ を満たす任意の $y\in\K^m$ に対して $y^{\mathsf T}b=0$」であることと同値である（有限次元における Fredholm の択一）．
+\item $T\in\Hom(V,W)$ について $\im T^{\mathsf T}=(\ker T)^0$ が成り立つ．特に行列 $A\in M_{m,n}(\K)$ と $b\in\K^m$ について，$Ax=b$ が解をもつことは「$A^{\mathsf T}y=0$ を満たす任意の $y\in\K^m$ に対して $y^{\mathsf T}b=0$」であることと同値である（有限次元における Fredholm の択一）．
 \item $V$ の二つの基底 $\mathcal B=(v_1,\dots,v_n)$ と $\mathcal B'=(v'_1,\dots,v'_n)$ の基底変換行列を $P=(p_{ij})$（$v'_j=\sum_{i=1}^n p_{ij}v_i$，すなわち $[v]_{\mathcal B}=P[v]_{\mathcal B'}$）とするとき，双対基底 $\mathcal B^*=(\varphi_1,\dots,\varphi_n)$，${\mathcal B'}^*=(\varphi'_1,\dots,\varphi'_n)$ に関して $\varphi\in V^*$ の座標は
 \[
 [\varphi]_{{\mathcal B'}^*}=P^{\mathsf T}[\varphi]_{\mathcal B^*},\qquad
@@ -303,7 +352,7 @@ $V,W$ を有限次元線形空間とする．
 $\rank(AB)\le\min\{\rank A,\rank B\}$ と，$\rank A+\rank B-n\le\rank(AB)$（$A\in M_{m,n}$, $B\in M_{n,p}$；Sylvester の階数不等式）を示せ．
 \end{exercise}
 \begin{solution}
-$\im AB\subset\im A$ と $\dim A(\im B)\le\dim\im B$．後者：$A|_{\im B}$ に次元定理を適用し $\dim\ker(A|_{\im B})\le\dim\ker A=n-\rank A$．
+$\im(AB)\subset\im A$ より $\rank(AB)\le\rank A$，また $\im(AB)=A(\im B)$ への制限 $A|_{\im B}$ に次元定理を適用すると $\rank B=\dim\im B=\dim\ker(A|_{\im B})+\rank(AB)$ となるから $\rank(AB)\le\rank B$ を得る．さらに $\ker(A|_{\im B})=\ker A\cap\im B\subset\ker A$ より $\dim\ker(A|_{\im B})\le\dim\ker A=n-\rank A$ ゆえ $\rank A+\rank B-n\le\rank(AB)$ が従う．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s2-lagrange}

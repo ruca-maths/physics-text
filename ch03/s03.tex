@@ -4,8 +4,10 @@
 
 \subsection{高階偏導関数}
 
+\S\ref{sec:03-2} の $C^1$ 級写像をさらに高階へ拡張するため，偏導関数の反復と多重指数記法を定める．
+
 \begin{definition}[$C^k$ 級・多重指数]
-\index{Ckきゅう@$C^k$ 級}\index{Cinftyきゅう@$C^\infty$ 級}%
+\index{Ckきゅう@$C^k$ 級}\index{Cinftyきゅう@$C^\infty$ 級}\index{たじゅうしすう@多重指数}%
 $f\colon U\to\R$ の偏導関数を繰り返しとった $\partial_{j_1}\partial_{j_2}\cdots\partial_{j_k}f$ を $k$ 階偏導関数という．$k$ 階までのすべての偏導関数が存在して連続なとき $f$ は \textbf{$C^k$ 級}であるといい，すべての $k$ で $C^k$ 級のとき \textbf{$C^\infty$ 級}という．全体を $C^k(U)$, $C^\infty(U)$ と書く．
 多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\N^n$ について
 \[
@@ -22,15 +24,21 @@ $f\colon U\to\R$ について，$\partial_i\partial_jf$ と $\partial_j\partial_
 特に $C^k$ 級関数の $k$ 階以下の偏導関数は微分の順序によらない．
 \end{theorem}
 \begin{proof}
-$i=1$, $j=2$ とし，他の変数を固定して $f=f(x,y)$ とみる．点 $(x,y)$ と小さな $h,k\ne0$ について
+$i=j$ のときは自明である．$i\ne j$ とし，一般性を失わず $i=1$, $j=2$ とする（他の変数を固定して $f=f(x,y)$ とみる）．$U$ は開集合なので，固定した点 $(x,y)$ に対しある $r>0$ を閉矩形 $[x-r,x+r]\times[y-r,y+r]$ が $U$ に含まれるようにとる．$0<|h|,|k|<r$ について
 \[
 \Delta(h,k)\defeq f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)
 \]
-とおく．$u(s)\defeq f(s,y+k)-f(s,y)$ について平均値定理を 2 回用いると
+とおく．$(x,y)$ と $(x+h,y+k)$ が張る閉矩形は $U$ 内に含まれる．まず $u(s)\defeq f(s,y+k)-f(s,y)$ に 1 変数の平均値の定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）を適用し，次いで $t\mapsto\partial_1f(\xi,t)$ にもう一度適用すると，
 \[
-\Delta=u(x+h)-u(x)=h\,u'(\xi)=h\bigl(\partial_1f(\xi,y+k)-\partial_1f(\xi,y)\bigr)=hk\,\partial_2\partial_1f(\xi,\eta)
+\Delta(h,k)=u(x+h)-u(x)=h\,u'(\xi)=h\bigl(\partial_1f(\xi,y+k)-\partial_1f(\xi,y)\bigr)=hk\,\partial_2\partial_1f(\xi,\eta)
 \]
-（$\xi$ は $x$ と $x+h$ の間，$\eta$ は $y$ と $y+k$ の間）．同様に $v(t)\defeq f(x+h,t)-f(x,t)$ を用いて $\Delta=hk\,\partial_1\partial_2f(\xi',\eta')$．$hk$ で割って $h,k\to0$ とすれば，連続性により $\partial_2\partial_1f(x,y)=\partial_1\partial_2f(x,y)$．
+となる $\xi$（$x$ と $x+h$ の間）と $\eta$（$y$ と $y+k$ の間）が存在する．同様に $v(t)\defeq f(x+h,t)-f(x,t)$ および $s\mapsto\partial_2f(s,\eta')$ に平均値の定理を順に適用すると，
+\[
+\Delta(h,k)=v(y+k)-v(y)=k\bigl(\partial_2f(x+h,\eta')-\partial_2f(x,\eta')\bigr)=hk\,\partial_1\partial_2f(\xi',\eta')
+\]
+となる $\xi'$（$x$ と $x+h$ の間）と $\eta'$（$y$ と $y+k$ の間）が存在する．両式を $hk\ne0$ で割って $\partial_2\partial_1f(\xi,\eta)=\partial_1\partial_2f(\xi',\eta')$ を得る．$(h,k)\to(0,0)$ とすると $(\xi,\eta)\to(x,y)$ かつ $(\xi',\eta')\to(x,y)$ であるから，$\partial_2\partial_1f$ と $\partial_1\partial_2f$ の連続性により $\partial_2\partial_1f(x,y)=\partial_1\partial_2f(x,y)$．
+
+最後の主張：$f\in C^k(U)$ であれば $k$ 階以下のすべての偏導関数が存在して連続なので，任意の隣接する 2 つの微分の順序を上の結果により入れ替えることができ，任意の置換はその合成で表せるため順序によらない．
 \end{proof}
 
 \begin{example}[順序を交換できない例]\label{ex:03-schwarz-counter}
@@ -57,12 +65,20 @@ $|\alpha|$ に関する帰納法による．$|\alpha|=0$ は自明．$|\alpha|\l
 を得る．第 1 の和で $\gamma\defeq\beta+e_i$ とおき直して $\gamma\le\alpha+e_i$ ごとに係数をまとめると，$\gamma_i=0$ の項は $\binom{\alpha}{\gamma}=\binom{\alpha+e_i}{\gamma}$，$\gamma_i=\alpha_i+1$ の項は $\binom{\alpha}{\gamma-e_i}=\binom{\alpha+e_i}{\gamma}$，$1\le\gamma_i\le\alpha_i$ の項は Pascal の恒等式より $\binom{\alpha}{\gamma-e_i}+\binom{\alpha}{\gamma}=\binom{\alpha+e_i}{\gamma}$ となるため，主張が従う．
 \end{proof}
 
+2 階偏導関数をまとめた対称行列とそのトレースは，次項以降の Taylor 展開および極値判定で中心的役割を果たす．
+
 \begin{definition}[Hesse 行列]
 \index{Hesseぎょうれつ@Hesse 行列}\index{Laplacian@Laplacian}%
 $f\in C^2(U)$ について $H_f(x)\defeq(\partial_i\partial_jf(x))_{i,j}$ を \textbf{Hesse 行列}という．Schwarz の定理により $H_f(x)$ は対称行列である．$\Delta f\defeq\tr H_f=\sum_j\partial_j^2f$ を \textbf{Laplacian} という．
 \end{definition}
 
+\begin{remark}[Laplacian の符号規約]
+本書では解析学の標準に従い $\Delta\defeq\sum_{j=1}^n\partial_j^2$ と定義する（Fourier 変換の記号では $\widehat{\Delta f}(\xi)=-\norm\xi^2\hat f(\xi)$ に対応する負半定値作用素）．一部の幾何学・物理学文献では $-\sum_{j=1}^n\partial_j^2$ を Laplacian と呼ぶが，本書で正の作用素が必要なときは $-\Delta$ と明記する．
+\end{remark}
+
 \subsection{Taylor の定理}
+
+1 変数関数の高次近似（\chref{ch:01}）を多変数へ拡張するため，2 点を結ぶ線分上への制限によって 1 変数の問題に帰着させる．
 
 \begin{lemma}[直線への制限]\label{lem:03-line-derivative}
 $f\in C^k(U)$, 線分 $[x,x+h]\subset U$ とし，$g(t)=f(x+th)$ とおくと $g\in C^k$ で
@@ -71,7 +87,7 @@ g^{(l)}(t)=\sum_{|\alpha|=l}\frac{l!}{\alpha!}\partial^\alpha f(x+th)\,h^\alpha=
 \]
 \end{lemma}
 \begin{proof}
-連鎖律により $g'(t)=\sum_jh_j\partial_jf(x+th)$．繰り返すと第 2 の式を得る．Schwarz の定理により，$(j_1,\dots,j_l)$ のうち $j$ が $\alpha_j$ 回現れるものはすべて $\partial^\alpha f$ に等しく，その個数は多項係数 $l!/\alpha!$ である．
+$l$ に関する帰納法で $g\in C^l$ と第 2 の式を示す．$l=0$ は $f\in C^k$ と連続写像 $t\mapsto x+th$ の合成から自明．$l\le k$ で $l-1$ まで成り立つと仮定すると，連鎖律により各偏導関数 $\partial_{j_1}\cdots\partial_{j_{l-1}}f(x+th)$ の $t$ 微分は $\sum_{j_l=1}^n\partial_{j_l}\partial_{j_1}\cdots\partial_{j_{l-1}}f(x+th)\,h_{j_l}$ であるから第 2 の式（の $l$ 階版）が従い，右辺は連続関数の有限和なので $g\in C^l$．Schwarz の定理（定理~\ref{thm:03-schwarz}）により，$(j_1,\dots,j_l)$ のうち $j$ が $\alpha_j$ 回現れるものはすべて $\partial^\alpha f$ に等しく，その個数は多項係数 $l!/\alpha!$ であるから第 1 の式を得る．
 \end{proof}
 
 \begin{theorem}[多変数の Taylor の定理]\label{thm:03-taylor}
@@ -87,7 +103,13 @@ R_{k+1}&=(k+1)\sum_{|\alpha|=k+1}\frac{h^\alpha}{\alpha!}\int_0^1(1-t)^k\partial
 特に $R_{k+1}=o(\norm h^k)$（$h\to0$；Peano 型）．
 \end{theorem}
 \begin{proof}
-補題~\ref{lem:03-line-derivative} の $g$ に 1 変数の Taylor の定理（\chref{ch:01} 定理~\ref{thm:01-taylor}，系~\ref{cor:01-taylor-integral}）を $[0,1]$ で適用し，$g^{(l)}(0)/l!=\sum_{|\alpha|=l}\partial^\alpha f(x)h^\alpha/\alpha!$ を代入する．Peano 型：積分型の剰余で $\partial^\alpha f$ を $\partial^\alpha f(x)$ に置き換えた誤差は，$\partial^\alpha f$ の連続性から $o(1)\cdot\norm h^{k+1}$ で，残りは $|\alpha|=k+1$ の項で $O(\norm h^{k+1})$．これは $f\in C^{k+1}$ について $o(\norm h^{k})$ の主張より強い．
+補題~\ref{lem:03-line-derivative} の $g$ に 1 変数の Taylor の定理（\chref{ch:01} 定理~\ref{thm:01-taylor}，系~\ref{cor:01-taylor-integral}）を $[0,1]$ で適用し，$g^{(l)}(0)/l!=\sum_{|\alpha|=l}\partial^\alpha f(x)h^\alpha/\alpha!$ を代入すると Lagrange 型・積分型の剰余公式を得る．
+
+Peano 型：$|h_j|\le\norm h$ より $|\alpha|=k+1$ で $|h^\alpha|\le\norm h^{k+1}$ であり，$\int_0^1(1-t)^k\,\dd t=\frac{1}{k+1}$ に注意すると，積分型の剰余を
+\[
+R_{k+1}(x,h)=\sum_{|\alpha|=k+1}\frac{\partial^\alpha f(x)}{\alpha!}h^\alpha+(k+1)\sum_{|\alpha|=k+1}\frac{h^\alpha}{\alpha!}\int_0^1(1-t)^k\bigl(\partial^\alpha f(x+th)-\partial^\alpha f(x)\bigr)\,\dd t
+\]
+と分けられる．$\partial^\alpha f$ の $x$ における連続性より $\sup_{t\in[0,1]}|\partial^\alpha f(x+th)-\partial^\alpha f(x)|\to0$（$h\to0$）なので第 2 項は $o(\norm h^{k+1})$ であり，第 1 項は $O(\norm h^{k+1})$ である．よって $R_{k+1}=O(\norm h^{k+1})=o(\norm h^k)$．なお同じ分解を $k=1$（$f\in C^2$）に対して行うと，第 1 項が $\sum_{|\alpha|=2}\frac{\partial^\alpha f(x)}{\alpha!}h^\alpha=\frac12 h^{\mathsf T}H_f(x)h$ となり，第 2 項から直ちに $f(x+h)=f(x)+\nabla f(x)\cdot h+\frac12h^{\mathsf T}H_f(x)h+o(\norm h^2)$ が従う．
 \end{proof}
 
 2 次までを行列で書くと
@@ -108,18 +130,29 @@ $n=2$ で $h=(h_1,h_2)$ とすると，多重指数 $\alpha=(2,1)$ に対して 
 
 \subsection{極値}
 
+2 次までの Taylor 展開の最初の応用として，多変数実数値関数の極値問題を調べる．
+
 \begin{definition}[極値・臨界点]
 \index{きょくしょう@極小}\index{きょうぎのきょくしょう@狭義の極小}\index{りんかいてん@臨界点}%
 $f\colon U\to\R$ が $a\in U$ で\textbf{極小}（\textbf{狭義の極小}）であるとは，$\exists r>0\ \forall x\in B(a,r)\setminus\{a\}\ f(x)\ge f(a)$（$>f(a)$）が成り立つことをいう．極大も同様．$Df(a)=0$ となる点 $a$ を\textbf{臨界点}（停留点）という．
 \end{definition}
 
 \begin{proposition}[極値の必要条件]\label{prop:03-critical}
-$f$ が $a$ で微分可能で極値をとれば $\nabla f(a)=0$．$f\in C^2$ で $a$ が極小ならば $H_f(a)$ は半正定値．
+$f\colon U\to\R$ と $a\in U$ について，次が成り立つ：
+\begin{enumerate}
+\item $f$ が $a$ で微分可能で極値をとれば $\nabla f(a)=0$．
+\item $f\in C^2(U)$ で $a$ が極小ならば $H_f(a)$ は半正定値である．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-各 $v$ について $t\mapsto f(a+tv)$ は $t=0$ で極値をとるので，1 変数の結果（\chref{ch:01} 命題~\ref{prop:01-extremum}）から $\nabla f(a)\cdot v=0$．
-
-後半：$\nabla f(a)=0$ と Taylor の定理から $0\le f(a+tv)-f(a)=\frac{t^2}2v^{\mathsf T}H_f(a)v+o(t^2)$．
+\begin{enumerate}
+\item $U$ は開集合なので，任意の $v\in\R^n$ に対し十分小さい $|t|$ で $a+tv\in U$ である．1 変数関数 $t\mapsto f(a+tv)$ は $t=0$ で極値をとり，命題~\ref{prop:03-diff-partial} より $t=0$ での微分係数は $\nabla f(a)\cdot v$ であるから，1 変数の結果（\chref{ch:01} 命題~\ref{prop:01-extremum}）より $\nabla f(a)\cdot v=0$．これがすべての $v\in\R^n$（特に $v=e_j$）で成り立つので $\nabla f(a)=0$．
+\item $f\in C^2(U)$ で $a$ が極小とする．(1) より $\nabla f(a)=0$ であるから，Taylor の定理（定理~\ref{thm:03-taylor}）により十分小さい $t\ne0$ に対し
+\[
+0\le f(a+tv)-f(a)=\frac{t^2}2v^{\mathsf T}H_f(a)v+o(t^2).
+\]
+両辺を $t^2>0$ で割って $t\to0$ とすれば $v^{\mathsf T}H_f(a)v\ge0$ がすべての $v\in\R^n$ について得られるので，$H_f(a)$ は半正定値である．
+\end{enumerate}
 \end{proof}
 
 \begin{remark}[境界点での最大値・最小値]
@@ -130,24 +163,86 @@ $f$ が $a$ で微分可能で極値をとれば $\nabla f(a)=0$．$f\in C^2$ �
 $f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が正定値ならば $f$ は $a$ で狭義の極小をとる．
 \end{proposition}
 \begin{proof}
-$H=H_f(a)$ の最小固有値を $\mu>0$ とすると $h^{\mathsf T}Hh\ge\mu\norm h^2$（\chref{ch:02} 命題~\ref{prop:02-rayleigh}）．2 階偏導関数の連続性により $r>0$ を $\norm{y-a}<r$ で $\norm{H_f(y)-H}<\mu/2$ となるようにとる．$0<\norm h<r$ について Lagrange 型の Taylor の定理（$k=1$）で
+$H=H_f(a)$ の最小固有値を $\mu>0$ とすると $h^{\mathsf T}Hh\ge\mu\norm h^2$（\chref{ch:02} 命題~\ref{prop:02-rayleigh}）．2 階偏導関数の連続性とノルムの同値性（定理~\ref{thm:03-norm-equiv}）により $r>0$ を $B(a,r)\subset U$ かつ $\norm{y-a}<r$ で $\norm{H_f(y)-H}<\mu/2$ となるようにとる．$0<\norm h<r$ について Lagrange 型の Taylor の定理（定理~\ref{thm:03-taylor}, $k=1$）を $\nabla f(a)=0$ の下で適用すると，線分 $(a,a+h)\subset B(a,r)$ 上の点 $\xi$ が存在し，$\norm{\xi-a}<\norm h<r$ より $\norm{H_f(\xi)-H}<\mu/2$ かつ $|h^{\mathsf T}(H_f(\xi)-H)h|\le\norm{H_f(\xi)-H}\norm h^2$ であるから
 \[
-f(a+h)-f(a)=\tfrac12h^{\mathsf T}H_f(\xi)h\ge\tfrac12\bigl(h^{\mathsf T}Hh-\norm{H_f(\xi)-H}\norm h^2\bigr)\ge\tfrac\mu4\norm h^2>0.\qedhere
+f(a+h)-f(a)=\tfrac12h^{\mathsf T}H_f(\xi)h\ge\tfrac12\bigl(h^{\mathsf T}Hh-\norm{H_f(\xi)-H}\norm h^2\bigr)>\tfrac12\bigl(\mu-\tfrac\mu2\bigr)\norm h^2=\tfrac\mu4\norm h^2>0.\qedhere
 \]
 \end{proof}
 
 \begin{proposition}[鞍点]\label{prop:03-saddle}
-$f\in C^2(U)$, $\nabla f(a)=0$ とする．$H_f(a)$ が負定値ならば $f$ は $a$ で狭義の極大をとる．$H_f(a)$ が正の固有値と負の固有値をともにもつ（不定値）ならば，$f$ は $a$ で極値をとらない（$a$ は\textbf{鞍点}）．
+\index{あんてん@鞍点}%
+$f\in C^2(U)$, $\nabla f(a)=0$ とする．このとき次が成り立つ：
+\begin{enumerate}
+\item $H_f(a)$ が負定値ならば $f$ は $a$ で狭義の極大をとる．
+\item $H_f(a)$ が正の固有値と負の固有値をともにもつ（不定値）ならば，$f$ は $a$ で極値をとらない（$a$ は\textbf{鞍点}）．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-前半は $-f$ に命題~\ref{prop:03-extremum} を適用する．後半：$H_f(a)e=\mu e$（$\mu>0$, $\norm e=1$）について Taylor の定理から $f(a+te)-f(a)=\frac{t^2}2e^{\mathsf T}H_f(\xi_t)e$ で，$H_f(\xi_t)\to H_f(a)$（$t\to0$）なので十分小さい $t\ne0$ で $>0$．負の固有値の固有ベクトル方向では $<0$．
+\begin{enumerate}
+\item $\nabla(-f)(a)=0$ かつ $H_{-f}(a)=-H_f(a)$ が正定値なので，$-f$ に命題~\ref{prop:03-extremum} を適用すると $-f$ は $a$ で狭義の極小，すなわち $f$ は $a$ で狭義の極大をとる．
+\item 正の固有値 $\mu>0$ に対する単位固有ベクトル $e$ をとると，十分小さい $t\ne0$ に対し Lagrange 型の Taylor の定理（定理~\ref{thm:03-taylor}, $k=1$）より $f(a+te)-f(a)=\frac{t^2}2e^{\mathsf T}H_f(\xi_t)e$（$\xi_t$ は $a$ と $a+te$ の間）と書ける．$t\to0$ のとき $\xi_t\to a$ であり 2 階偏導関数の連続性から $e^{\mathsf T}H_f(\xi_t)e\to e^{\mathsf T}H_f(a)e=\mu>0$ なので，十分小さい $t\ne0$ で $f(a+te)>f(a)$ となる．同様に負の固有値 $\nu<0$ に対する単位固有ベクトル $e'$ をとれば，十分小さい $t\ne0$ で $f(a+te')<f(a)$ となる．したがって $a$ の任意の近傍内に $f(x)>f(a)$ となる点と $f(x)<f(a)$ となる点がともに存在し，$f$ は $a$ で極値をとらない．
+\end{enumerate}
 \end{proof}
 
 \begin{example}
-$n=2$ では Sylvester の判定法（\chref{ch:02} 定理~\ref{thm:02-sylvester-criterion}）により，臨界点で $f_{xx}>0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極小，$f_{xx}<0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極大，$f_{xx}f_{yy}-f_{xy}^2<0$ ならば鞍点．$=0$ の場合は判定できない：$x^2+y^4$（極小），$x^2-y^4$（鞍点），$x^2$（非狭義の極小）はいずれも原点で Hesse 行列 $\mathrm{diag}(2,0)$．
+$n=2$ では Sylvester の判定法（\chref{ch:02} 定理~\ref{thm:02-sylvester-criterion}）により，臨界点において次が成り立つ：
+\begin{itemize}
+\item $f_{xx}>0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極小である．
+\item $f_{xx}<0$ かつ $f_{xx}f_{yy}-f_{xy}^2>0$ ならば極大である．
+\item $f_{xx}f_{yy}-f_{xy}^2<0$ ならば鞍点である．
+\item $f_{xx}f_{yy}-f_{xy}^2=0$ の場合は判定できない：$x^2+y^4$（極小），$x^2-y^4$（鞍点），$x^2$（非狭義の極小）はいずれも原点で Hesse 行列 $\mathrm{diag}(2,0)$ をもつ．
+\end{itemize}
 \end{example}
 
+\begin{counterexample}[すべての直線上で極小だが極小でない関数]\label{cex:03-peano-surface}
+$f\in C^\infty(\R^2)$ を $f(x,y)=(y-x^2)(y-3x^2)=y^2-4x^2y+3x^4$ と定める（Peano の曲面）．$\nabla f(x,y)=(-8xy+12x^3,\,2y-4x^2)$ より原点は臨界点であり，$H_f(0,0)=\mathrm{diag}(0,2)$ は半正定値（正定値でない）である．原点を通る任意の直線 $(x,y)=(tv_1,tv_2)$（$(v_1,v_2)\ne(0,0)$）上では，$v_2\ne0$ なら $f(tv_1,tv_2)=v_2^2t^2+O(t^3)$，$v_2=0$ なら $f(tv_1,0)=3v_1^4t^4$ となるため，いずれの直線に制限しても $t=0$ は狭義の極小点となる．しかし放物線 $y=2x^2$ 上では $f(x,2x^2)=-x^4<0$（$x\ne0$）であるから，原点は $f$ の極小点ではない（図~\ref{fig:03-peano-sign}）．これは命題~\ref{prop:03-extremum} で $H_f(a)$ の正定値性を半正定値性に弱められないこと，また直線への制限だけでは多変数の極小性を判定できないことを示している．
+\end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,xscale=2.05,yscale=0.90]
+  \begin{scope}
+    \clip (-1.65,-0.68) rectangle (1.65,3.58);
+    % f(x,y) < 0 の帯状領域 x^2 < y < 3x^2
+    \fill[red!14]
+      plot[domain=-1.65:1.65,samples=80] (\x,{\x*\x}) --
+      plot[domain=1.65:-1.65,samples=80] (\x,{3*\x*\x}) -- cycle;
+    % 境界放物線 f = 0
+    \draw[thick,blue!75!black,domain=-1.65:1.65,samples=80] plot (\x,{\x*\x});
+    \draw[thick,blue!75!black,domain=-1.12:1.12,samples=80] plot (\x,{3*\x*\x});
+    % f < 0 を通る放物線 y = 2x^2
+    \draw[thick,dashed,red!75!black,domain=-1.36:1.36,samples=80] plot (\x,{2*\x*\x});
+    % 原点を通る直線 y = mx (m = 1.2)
+    \draw[thick,dashdotted,black!75] (-0.42,-0.50) -- (1.65,1.98);
+  \end{scope}
+  % 座標軸
+  \draw[->,black!65] (-1.75,0) -- (1.82,0) node[right,font=\footnotesize,black] {$x$};
+  \draw[->,black!65] (0,-0.80) -- (0,3.76) node[above,font=\footnotesize,black] {$y$};
+  % 原点
+  \fill[black] (0,0) circle (1.7pt);
+  \node[font=\scriptsize,below right] at (0.04,-0.06) {$(0,0)$};
+  % 符号ラベル
+  \node[font=\scriptsize,black!80] at (0.36,2.25) {$f>0$};
+  \node[font=\scriptsize,black!80] at (0.85,-0.38) {$f>0$};
+  \node[font=\scriptsize,black!80] at (-0.85,-0.38) {$f>0$};
+  \node[font=\scriptsize,red!75!black] at (1.42,2.95) {$f<0$};
+  \node[font=\scriptsize,red!75!black] at (-1.42,2.95) {$f<0$};
+  % 曲線ラベル
+  \node[font=\scriptsize,blue!75!black,above] at (1.09,3.58) {$y=3x^2$};
+  \node[font=\scriptsize,red!75!black,above] at (-1.34,3.58) {$y=2x^2$};
+  \node[font=\scriptsize,blue!75!black,right] at (1.65,2.72) {$y=x^2$};
+  \node[font=\scriptsize,black!80,right] at (1.65,1.98) {$y=mx$};
+\end{tikzpicture}
+\caption{Peano の曲面 $f(x,y)=(y-x^2)(y-3x^2)$（反例~\ref{cex:03-peano-surface}）の $xy$ 平面上の符号図．2 本の放物線 $y=x^2$, $y=3x^2$ に挟まれた領域（網掛け）で $f<0$ となり，放物線 $y=2x^2$ は原点近傍からこの領域へ入る．一方，原点を通る直線 $y=mx$ は十分小さい $|x|>0$ で必ず $f>0$ の領域に留まる．}\label{fig:03-peano-sign}
+\end{figure}
+
+\begin{physics}
+ポテンシャル $V\in C^2(U)$ をもつ力学系（共通の定数質量 $m>0$ をもつ座標系）の平衡点は $\nabla V(a)=0$ で特徴づけられる．平衡点まわりで変位 $h=x-a$ について Taylor 展開すると $V(a+h)=V(a)+\frac12 h^{\mathsf T}H_V(a)h+o(\norm h^2)$ を得る．$H_V(a)$ が正定値であれば $a$ は狭義の極小（安定平衡点）であり，対称行列 $H_V(a)$ の直交対角化（\chref{ch:02}）により 2 次近似系は固有値 $\lambda_j>0$ に対応する固有振動数 $\omega_j=\sqrt{\lambda_j/m}$ の独立な基準振動モードに分解される．一方，$H_V(a)$ が負の固有値をもつ（負定値または不定値）場合は，対応する固有ベクトル方向にエネルギーが下がるため不安定平衡点となる．
+\end{physics}
+
 \subsection{凸関数}
+
+一般には臨界点が極小点・最小点であるとは限らないが，関数が凸であれば 1 階条件だけで大域的最小性が保証される．
 
 \begin{definition}[凸関数]
 \index{とつ@凸}%
@@ -167,25 +262,41 @@ $U$ を凸開集合とする．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-直線への制限 $g(t)=f(x+t(y-x))$ は，$f$ が凸 $\Leftrightarrow$ すべての $x,y$ について $g$ が $[0,1]$ で凸，である．
+$U$ が凸なので任意の $x,y\in U$ と $t\in[0,1]$ について $x+t(y-x)\in U$ であり，直線への制限 $g(t)\defeq f(x+t(y-x))$ が定義される．$f$ が $U$ 上で凸であることと，すべての $x,y\in U$ について $g$ が $[0,1]$ で凸であることは同値である．
 \begin{enumerate}
-\item 1 変数の凸関数の接線の性質（\chref{ch:01} 命題~\ref{prop:01-convex}）を $g$ に適用すると $g(1)\ge g(0)+g'(0)$．逆に，この不等式が成り立てば $z=(1-t)x+ty$ について $f(x)\ge f(z)+\nabla f(z)\cdot(x-z)$, $f(y)\ge f(z)+\nabla f(z)\cdot(y-z)$ を $(1-t)$, $t$ 倍して加える．
-\item $g''(t)=(y-x)^{\mathsf T}H_f(\cdot)(y-x)$ と 1 変数の判定法．
-\item (1) で $\nabla f(x)=0$．
+\item $f$ が凸なら，1 変数の凸関数の接線の性質（\chref{ch:01} 命題~\ref{prop:01-convex}）を $g$ に適用して $g(1)\ge g(0)+g'(0)$，すなわち $f(y)\ge f(x)+\nabla f(x)\cdot(y-x)$．逆にこの不等式が任意の 2 点で成り立つとする．$z\defeq(1-t)x+ty\in U$（$t\in[0,1]$）について
+\[
+f(x)\ge f(z)+\nabla f(z)\cdot(x-z),\qquad f(y)\ge f(z)+\nabla f(z)\cdot(y-z)
+\]
+をそれぞれ $1-t\ge0$, $t\ge0$ 倍して加えると，$(1-t)(x-z)+t(y-z)=0$ より $(1-t)f(x)+tf(y)\ge f(z)$ が得られる．
+\item 補題~\ref{lem:03-line-derivative} より $g''(t)=(y-x)^{\mathsf T}H_f(x+t(y-x))(y-x)$．$H_f$ が $U$ 上で常に半正定値ならばすべての $x,y\in U$ と $t\in[0,1]$ で $g''(t)\ge0$ となり，1 変数の判定法（\chref{ch:01} 命題~\ref{prop:01-convex}）より $g$ は $[0,1]$ で凸，すなわち $f$ は凸．逆に $f$ が凸なら，任意の $x\in U$ と $v\in\R^n$ に対し $x+sv\in U$ となる十分小さな $s>0$ をとって $y=x+sv$ に適用すると，$g(t)=f(x+tsv)$ が $[0,1]$ で凸ゆえ $0\le g''(0)=s^2v^{\mathsf T}H_f(x)v$ となり，$s^2>0$ で割って $v^{\mathsf T}H_f(x)v\ge0$（すなわち $H_f(x)$ は半正定値）を得る．
+\item (1) で $\nabla f(x)=0$ とすれば，すべての $y\in U$ に対し $f(y)\ge f(x)$ となる．
 \end{enumerate}
 \end{proof}
+
+\begin{example}[凸関数の具体例]\label{ex:03-convex-examples}
+\begin{enumerate}
+\item \textbf{半正定値な 2 次形式：}$Q\in M_n(\R)$ を半正定値対称行列，$b\in\R^n$，$c\in\R$ とすると，$f(x)=\frac12x^{\mathsf T}Qx+b\cdot x+c$ は $H_f(x)\equiv Q$ が半正定値であるため，命題~\ref{prop:03-convex}(2) により $\R^n$ 上凸である．よって (3) から臨界点（$Qx+b=0$ の解）は大域的最小点であり，特に $Q$ が正定値ならば $x=-Q^{-1}b$ が唯一の最小点となる．
+\item \textbf{対数和指数関数（log-sum-exp）：}$f\colon\R^n\to\R$ を $f(x)=\log\sum_{k=1}^n e^{x_k}$ とおく．$p_k(x)\defeq e^{x_k}/\sum_{j=1}^n e^{x_j}>0$（$\sum_{k=1}^n p_k=1$）とおくと，$\partial_if=p_i$ かつ $\partial_j\partial_if=\delta_{ij}p_i-p_ip_j$ である．任意の $v\in\R^n$ に対し $\bar v\defeq\sum_{k=1}^n p_kv_k$ とおけば，
+\[
+v^{\mathsf T}H_f(x)v=\sum_{k=1}^n p_kv_k^2-\bar v^2=\sum_{k=1}^n p_k(v_k-\bar v)^2\ge0
+\]
+となるため，$H_f(x)$ は常に半正定値であり $f$ は $\R^n$ 上凸である（統計力学において分配関数の対数として現れる自由エネルギーの凸性に対応する）．
+\end{enumerate}
+\end{example}
 
 \subsection{\texorpdfstring{$\R^n$}{Rn} 上の \texorpdfstring{$C^\infty$}{C∞} 級カットオフ関数と滑らかな 1 の分割}
 
 局所的にしか定義されない関数や評価を滑らかさを保ったまま大域的に貼り合わせるために，指定された領域の内側で $1$・外側で $0$ となる滑らかな重み（カットオフ関数）と，開被覆に従属する滑らかな 1 の分割を構成しておく．
 
 \begin{proposition}[$C^\infty$ 級カットオフ関数とコンパクト集合上の 1 の分割]\label{prop:03-smooth-pou}
+\index{かっとおふかんすう@カットオフ関数}\index{いちのぶんかつ@1 の分割}%
 \begin{enumerate}
 \item \chref{ch:01} 命題~\ref{prop:01-bump} の $\eta\in C^\infty(\R)$（$\eta(t)\defeq e^{-1/t}\ (t>0)$，$\eta(t)\defeq0\ (t\le0)$）を用い，任意の $a\in\R^n$ と $0<r_1<r_2$ に対して
 \[
 \chi(x)\defeq\frac{\eta(r_2^2-\norm{x-a}^2)}{\eta(r_2^2-\norm{x-a}^2)+\eta(\norm{x-a}^2-r_1^2)}\qquad(x\in\R^n)
 \]
-とおくと，$\chi\in C^\infty(\R^n)$ であり，値域は $[0,1]$，$\bar B(a,r_1)$ 上で $\chi\equiv1$，$\R^n\setminus B(a,r_2)$ 上で $\chi\equiv0$ を満たす（滑らかな\textbf{カットオフ関数}；とくに球対称な $C^\infty$ 級バンプ関数）．
+とおくと，$\chi\in C^\infty(\R^n)$ であり，値域は $[0,1]$，$\bar B(a,r_1)$ 上で $\chi\equiv1$，$\R^n\setminus B(a,r_2)$ 上で $\chi\equiv0$ を満たす（滑らかな\textbf{カットオフ関数}；特に球対称な $C^\infty$ 級バンプ関数）．
 \item コンパクト集合 $K\subset\R^n$ とその任意の開被覆 $\{W_\alpha\}_{\alpha\in\Lambda}$ に対して，有限個の関数 $\psi_1,\dots,\psi_N\in C^\infty(\R^n)$ で次を満たすものが存在する（\S\ref{sec:03-7} 補題~\ref{lem:03-partition} の $C^\infty$ 級版）：
 \begin{enumerate}
 \item[(a)] $0\le\psi_k\le1$ かつ $\sum_{k=1}^N\psi_k\le1$（$\R^n$ 全体）；
@@ -199,7 +310,7 @@ $U$ を凸開集合とする．
 \item $x\mapsto r_2^2-\norm{x-a}^2$ および $x\mapsto\norm{x-a}^2-r_1^2$ は $\R^n$ 上の多項式ゆえ $C^\infty$ 級である．$r_1<r_2$ より任意の $x\in\R^n$ で少なくとも一方の引数は正になるため分母は常に正であり，$\chi\in C^\infty(\R^n)$ かつ $0\le\chi\le1$ である．$\norm{x-a}\le r_1$ なら $\eta(\norm{x-a}^2-r_1^2)=0$ ゆえ $\chi(x)=1$，$\norm{x-a}\ge r_2$ なら $\eta(r_2^2-\norm{x-a}^2)=0$ ゆえ $\chi(x)=0$ となる．
 \item 各 $x\in K$ に対し $x\in W_{\alpha_x}$ となる $\alpha_x$ と $\bar B(x,2r_x)\subset W_{\alpha_x}$ を満たす $r_x>0$ を選ぶ．Heine--Borel の定理（定理~\ref{thm:03-heine-borel}）により有限個の開球 $B(x_1,r_{x_1}),\dots,B(x_N,r_{x_N})$ が $K$ を覆う．各 $k=1,\dots,N$ に対し，中心 $x_k$，半径 $r_1=r_{x_k}$，$r_2=2r_{x_k}$ として (1) で構成した関数を $\chi_k\in C^\infty(\R^n)$ とおき，$\psi_1\defeq\chi_1$，$\psi_k\defeq\chi_k\prod_{j=1}^{k-1}(1-\chi_j)$（$k\ge2$）と定める（これは重みの総量 $1$ から順に未配分残量 $\prod_{j=1}^{k-1}(1-\chi_j)$ のうち割合 $\chi_k$ を $k$ 番目に割り当てる手続きである）．
 
-$\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，帰納法により $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^m(1-\chi_j)\ge0$ が成り立つため $\sum_{k=1}^N\psi_k\le1$ である．さらに任意の $x\in K$ はある $B(x_j,r_{x_j})$ に属し $\chi_j(x)=1$ となるため $\prod_{j=1}^N(1-\chi_j(x))=0$ すなわち $\sum_{k=1}^N\psi_k(x)=1$ となり，$\operatorname{supp}\psi_k\subset\operatorname{supp}\chi_k\subset\bar B(x_k,2r_{x_k})\subset W_{\alpha_{x_k}}$ はコンパクトである．
+$\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，$m$ に関する帰納法（$m=1$ は $1-\psi_1=1-\chi_1$，帰納段階は $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^{m-1}(1-\chi_j)-\chi_m\prod_{j=1}^{m-1}(1-\chi_j)=\prod_{j=1}^m(1-\chi_j)$）により $1-\sum_{k=1}^m\psi_k=\prod_{j=1}^m(1-\chi_j)\ge0$ が成り立つため $\sum_{k=1}^N\psi_k\le1$ である．さらに任意の $x\in K$ はある $B(x_j,r_{x_j})$ に属し $\chi_j(x)=1$ となるため $\prod_{j=1}^N(1-\chi_j(x))=0$ すなわち $\sum_{k=1}^N\psi_k(x)=1$ となり，$\operatorname{supp}\psi_k\subset\operatorname{supp}\chi_k\subset\bar B(x_k,2r_{x_k})\subset W_{\alpha_{x_k}}$ はコンパクトである．
 \end{enumerate}
 \end{proof}
 
@@ -209,19 +320,37 @@ $\psi_k\in C^\infty(\R^n)$ で $0\le\psi_k\le1$ であり，帰納法により $
 $f(x,y)=x^3+y^3-3xy$ の臨界点を求め，それぞれ極大・極小・鞍点のいずれかを判定せよ．
 \end{exercise}
 \begin{solution}
-$\nabla f=(3x^2-3y,3y^2-3x)=0$ から $(0,0)$, $(1,1)$．$H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$：原点で $\det=-9<0$ で鞍点，$(1,1)$ で $f_{xx}=6>0$, $\det=27>0$ で極小（値 $-1$）．
+$\nabla f(x,y)=(3x^2-3y,\,3y^2-3x)=0$ より $y=x^2$ かつ $x^4-x=x(x^3-1)=0$．実数解は $x=0,1$ なので，臨界点は $(0,0)$ と $(1,1)$．Hesse 行列は $H_f(x,y)=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$ である．$(0,0)$ では $\det H_f(0,0)=-9<0$ より鞍点，$(1,1)$ では $f_{xx}(1,1)=6>0$ かつ $\det H_f(1,1)=36-9=27>0$ より狭義の極小（極小値 $f(1,1)=-1$）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s3-harmonic}
 $n\ge3$ について $u(x)=\norm x^{2-n}$ が $\R^n\setminus\{0\}$ で $\Delta u=0$ を満たすことを示せ．$n=2$ では $\log\norm x$ について同じことを示せ．
 \end{exercise}
 \begin{solution}
-$f(x)=g(r)$（$r=\norm x$）について $\Delta f=g''(r)+\frac{n-1}rg'(r)$（演習~\ref{ex:03-s2-radial} を 2 回用いる）．$g=r^{2-n}$ で $(2-n)(1-n)r^{-n}+(n-1)(2-n)r^{-n}=0$．$g=\log r$, $n=2$ で $-r^{-2}+r^{-2}=0$．
+$f(x)=g(r)$（$r=\norm x>0$，$g\in C^2(0,\infty)$）について，演習~\ref{ex:03-s2-radial} より $\partial_jf(x)=g'(r)\frac{x_j}{r}$ である．これをさらに $x_j$ で偏微分すると $\partial_jr=x_j/r$ より
+\[
+\partial_j^2f(x)=g''(r)\frac{x_j^2}{r^2}+g'(r)\frac{r-x_j(x_j/r)}{r^2}=g''(r)\frac{x_j^2}{r^2}+g'(r)\frac{r^2-x_j^2}{r^3}.
+\]
+$j=1,\dots,n$ について足し合わせ，$\sum_{j=1}^nx_j^2=r^2$ を用いると
+\[
+\Delta f(x)=g''(r)+\frac{n-1}{r}g'(r).
+\]
+$n\ge3$ で $g(r)=r^{2-n}$ とすると $g'(r)=(2-n)r^{1-n}$，$g''(r)=(2-n)(1-n)r^{-n}$ より $\Delta u=(2-n)(1-n)r^{-n}+(n-1)(2-n)r^{-n}=0$．$n=2$ で $g(r)=\log r$ とすると $g'(r)=r^{-1}$，$g''(r)=-r^{-2}$ より $\Delta(\log\norm x)=-r^{-2}+r^{-2}=0$．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s3-taylor}
 $f(x,y)=e^x\cos y$ の原点における 2 次までの Taylor 展開を求めよ．
 \end{exercise}
 \begin{solution}
-$1+x+\frac12(x^2-y^2)+o(x^2+y^2)$．
+原点での各偏導関数を計算すると，$f(0,0)=1$，
+\[
+f_x(0,0)=\left.e^x\cos y\right|_{(0,0)}=1,\qquad f_y(0,0)=\left.-e^x\sin y\right|_{(0,0)}=0,
+\]
+\[
+f_{xx}(0,0)=\left.e^x\cos y\right|_{(0,0)}=1,\qquad f_{xy}(0,0)=\left.-e^x\sin y\right|_{(0,0)}=0,\qquad f_{yy}(0,0)=\left.-e^x\cos y\right|_{(0,0)}=-1.
+\]
+$f\in C^\infty(\R^2)$ なので，定理~\ref{thm:03-taylor}（2 次展開の行列表示）より
+\[
+f(x,y)=1+x+\tfrac12(x^2-y^2)+o(x^2+y^2)\qquad\bigl((x,y)\to(0,0)\bigr).
+\]
 \end{solution}

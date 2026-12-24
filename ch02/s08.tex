@@ -1,8 +1,10 @@
 \section{双線形形式と二次形式}\label{sec:02-8}
 
-時空の計量，力学系の運動エネルギーと位置エネルギー，Hesse 行列による極値判定など，物理と解析の多くの場面で\emph{内積とは限らない}対称双線形形式が現れる．本節では $\K=\R$ を主に扱う．
+時空の計量，力学系の運動エネルギーと位置エネルギー，Hesse 行列による極値判定など，物理と解析の多くの場面で\emph{内積とは限らない}対称双線形形式が現れる．本節では $V$ を有限次元線形空間とし，主に $\K=\R$ を扱う．
 
 \subsection{双線形形式とその行列}
+
+まず双線形形式・二次形式と根基の定義を与え，基底の取り換えによって表現行列が合同変換 $P^{\mathsf T}BP$ を受けることを確認する．
 
 \begin{definition}[双線形形式]\label{def:02-bilinear}
 \index{そうせんけいけいしき@双線形形式}\index{にじけいしき@二次形式}\index{こんき@根基}\index{ひたいか@非退化}%
@@ -26,6 +28,7 @@ $\R^2$ 上で $q(x,y)=x^2$ に対応する対称形式 $b((x,y),(x',y'))=xx'$ �
 \end{example}
 
 \begin{proposition}[表現行列と合同変換]\label{prop:02-bilinear-matrix}
+\index{ごうどう@合同}%
 $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,k}$ を $b$ の\textbf{表現行列}（Gram 行列）という．
 \begin{enumerate}
 \item $b(v,w)=[v]_{\mathcal B}^{\mathsf T}B\,[w]_{\mathcal B}$．$b$ が対称 $\Leftrightarrow$ $B^{\mathsf T}=B$．
@@ -35,8 +38,8 @@ $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 双線形性で展開．
-\item $[v]_{\mathcal B}=P[v]_{\mathcal B'}$ を代入．
+\item $v=\sum_j x_j v_j$, $w=\sum_k y_k v_k$ に対し双線形性から $b(v,w)=\sum_{j,k}x_j y_k b(v_j,v_k)=[v]_{\mathcal B}^{\mathsf T}B[w]_{\mathcal B}$ である．対称性は任意の $j,k$ で $b(v_j,v_k)=b(v_k,v_j)$ すなわち $B^{\mathsf T}=B$ と同値である．
+\item $[v]_{\mathcal B}=P[v]_{\mathcal B'}$, $[w]_{\mathcal B}=P[w]_{\mathcal B'}$ を (1) に代入すれば $b(v,w)=[v]_{\mathcal B'}^{\mathsf T}(P^{\mathsf T}BP)[w]_{\mathcal B'}$ を得る．
 \item $v\in\operatorname{rad}b\Leftrightarrow[v]^{\mathsf T}B=0\Leftrightarrow B[v]=0$（$B$ 対称の場合；一般には $B^{\mathsf T}[v]=0$）で，$\dim\operatorname{rad}b=n-\rank B$．
 \end{enumerate}
 \end{proof}
@@ -46,6 +49,8 @@ $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,
 \end{remark}
 
 \subsection{対角化と慣性法則}
+
+前小節で見た合同変換のもとで，対称双線形形式が対角化可能であること，正定値形式との同時対角化，および符号数の不変性（Sylvester の慣性法則）を確立し，さらに Hermite 形式と交代双線形形式の標準形まで導く．
 
 \begin{theorem}[対称双線形形式の対角化]\label{thm:02-simultaneous}
 \begin{enumerate}
@@ -69,6 +74,7 @@ a(e_j,e_k)=\delta_{jk},\qquad b(e_j,e_k)=\mu_j\delta_{jk}
 \end{remark}
 
 \begin{theorem}[Sylvester の慣性法則]\label{thm:02-sylvester}
+\index{Sylvesterのかんせいほうそく@Sylvester の慣性法則}\index{ふごうすう@符号数}%
 $V$ を $n$ 次元実線形空間，$b$ を対称双線形形式とする．
 \begin{enumerate}
 \item $b(e_j,e_k)=\epsilon_j\delta_{jk}$, $\epsilon_j\in\{1,-1,0\}$ を満たす基底が存在する．
@@ -92,7 +98,7 @@ $p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）
 実対称行列 $B$ はブロック対角行列 $\mathrm{diag}(I_p,-I_q,0_z)$（$0_z$ は $z$ 次零行列）に合同であり，$(p,q,z)$ は $B$ の正・負・零の固有値の個数（重複を込めて）に等しい．二つの実対称行列が合同 $\Leftrightarrow$ 符号数と階数が等しい．
 \end{corollary}
 \begin{proof}
-定理~\ref{thm:02-simultaneous}(1) の直交対角化では表現行列は固有値の対角行列で，それを正規化したものが標準形．合同は符号数を保ち（慣性法則），符号数が等しければ同じ標準形に合同．
+定理~\ref{thm:02-simultaneous}(1) の直交対角化では表現行列は固有値の対角行列で，それを正規化したものが標準形．合同は符号数を保ち（慣性法則），符号数が等しければ同じ標準形に合同である．
 \end{proof}
 
 \begin{proposition}[Lagrange の平方完成法と Hermite 形式の慣性法則]\label{prop:02-lagrange-hermitian}
@@ -110,6 +116,7 @@ $p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）
 \end{proof}
 
 \begin{theorem}[交代双線形形式の標準形]\label{thm:02-alternating-normal}
+\index{こうたいそうせんけいけいしき@交代双線形形式}%
 任意の体 $\K$ 上の有限次元線形空間 $V$ と交代双線形形式 $\omega\colon V\times V\to\K$ に対し，表現行列が
 \[
 \begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}\oplus 0_z\qquad(2m+z=\dim V,\quad z=\dim\operatorname{rad}\omega)
@@ -132,6 +139,8 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 \end{example}
 
 \subsection{二次曲面と主軸変換}
+
+直交対角化と符号数の応用として，二次曲線の主軸変換と等位面の幾何的分類，ならびに正定値行列の同値条件（Cholesky 分解を含む）をまとめる．
 
 \begin{example}[主軸変換]
 二次曲線 $5x^2-4xy+8y^2=36$ は $B=\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$ の固有値 $4,9$ と正規直交固有ベクトル $\frac1{\sqrt5}(2,1)$, $\frac1{\sqrt5}(-1,2)$ により，回転した座標 $(X,Y)$ で $4X^2+9Y^2=36$，すなわち半径 $3,2$ の楕円となる．一般に $\R^n$ の二次超曲面 $x^{\mathsf T}Bx=1$ の形状は $B$ の符号数で分類され，主軸は $B$ の固有ベクトルである．
@@ -175,6 +184,7 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 \end{figure}
 
 \begin{theorem}[正定値性の判定]\label{thm:02-posdef}
+\index{Choleskyぶんかい@Cholesky 分解}%
 実対称行列 $A\in M_n(\R)$ について次は同値である．
 \begin{enumerate}
 \item[(a)] $A$ は正定値．
@@ -186,12 +196,20 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 \begin{proof}
 \begin{itemize}
 \item[(a)$\Leftrightarrow$(b)] 直交対角化 $A=P^{\mathsf T}DP$ で $x^{\mathsf T}Ax=\sum\mu_jy_j^2$（$y=Px$）．
-\item[(b)$\Rightarrow$(c)] $C=\sqrt D P$．
-\item[(c)$\Rightarrow$(a)] $x^{\mathsf T}Ax=|Cx|^2>0$．
-\item[(c)$\Rightarrow$(d)] $C=QR$（系~\ref{cor:02-qr}）で $C^{\mathsf T}C=R^{\mathsf T}Q^{\mathsf T}QR=R^{\mathsf T}R$．一意性は $R_1^{\mathsf T}R_1=R_2^{\mathsf T}R_2$ から $R_2R_1^{-1}=(R_2^{\mathsf T})^{-1}R_1^{\mathsf T}$ が上三角かつ下三角で対角，対角成分正で $(R_2R_1^{-1})^{\mathsf T}=(R_2R_1^{-1})^{-1}$ から $I$．
+\item[(b)$\Rightarrow$(c)] 固有値がすべて正なので $\sqrt D\defeq\mathrm{diag}(\sqrt{\mu_1},\dots,\sqrt{\mu_n})$ は実可逆対角行列であり，$C\defeq\sqrt D P$ とおけば $C$ は可逆で $C^{\mathsf T}C=P^{\mathsf T}DP=A$ である．
+\item[(c)$\Rightarrow$(a)] 任意の $x\ne0$ に対し $C$ の可逆性より $Cx\ne0$ ゆえ $x^{\mathsf T}Ax=\norm{Cx}^2>0$ である．
+\item[(c)$\Rightarrow$(d)] $C=QR$（系~\ref{cor:02-qr}）で $C^{\mathsf T}C=R^{\mathsf T}Q^{\mathsf T}QR=R^{\mathsf T}R$．一意性は $R_1^{\mathsf T}R_1=R_2^{\mathsf T}R_2$ から $D\defeq R_2R_1^{-1}=(R_2^{\mathsf T})^{-1}R_1^{\mathsf T}$ が上三角かつ下三角すなわち対角行列であり，さらに $D^{\mathsf T}=R_1R_2^{-1}=D^{-1}$ より各対角成分 $d_i>0$ が $d_i^2=1$ を満たすため $D=I$，すなわち $R_1=R_2$ である．
 \item[(d)$\Rightarrow$(c)] は自明．
 \end{itemize}
 \end{proof}
+
+\begin{counterexample}[対角成分がすべて正でも正定値とは限らない]
+実対称行列 $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ は対角成分がすべて正であるが，$\det A=-3<0$（固有値 $3,-1$）であり $x=(1,-1)^{\mathsf T}$ に対して $x^{\mathsf T}Ax=-2<0$ となるため不定値である．一方 $B=\begin{pmatrix}4&2\\2&5\end{pmatrix}$ は $R=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ により $B=R^{\mathsf T}R$ と Cholesky 分解でき，定理~\ref{thm:02-posdef} から正定値である．
+\end{counterexample}
+
+\begin{physics}[基準振動・Minkowski 計量とシンプレクティック構造]
+多自由度力学系の安定平衡点まわりの微小振動では，運動エネルギー $T=\frac12\dot q^{\mathsf T}M\dot q$（正定値質量行列 $M$）とポテンシャル $V=\frac12 q^{\mathsf T}Kq$ が定理~\ref{thm:02-simultaneous}(2) により同時対角化され，互いに独立な調和振動子（基準モード；固有振動数は $\det(K-\omega^2 M)=0$）へ分解される．また相対性理論（\chref{ch:39}）の Minkowski 計量は符号数 $(3,1)$ の非退化対称双線形形式であり，解析力学の相空間（偶数次元 $2m$）を特徴づけるシンプレクティック形式は定理~\ref{thm:02-alternating-normal} の非退化交代双線形形式にほかならない．
+\end{physics}
 
 \subsection*{\S\ref{sec:02-8} の演習}
 

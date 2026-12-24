@@ -20,13 +20,13 @@ F(B)\arrow[r,"\alpha_B"'] & G(B)
 $F$ から $G$ への自然変換の全体を $\mathrm{Nat}(F,G)$ と記す．各成分が同型な自然変換を\textbf{自然同型}といい，このような自然変換が存在するとき $F\cong G$ と書く．$\mathcal C$ が小さいとき，関手 $\mathcal C\to\mathcal D$ と自然変換は\textbf{関手圏} $[\mathcal C,\mathcal D]$ をなす（$[\mathcal C,\mathcal D](F,G)=\mathrm{Nat}(F,G)$）．
 \end{definition}
 
-\begin{definition}[忠実・充満・圏同値]
+\begin{definition}[忠実・充満・圏同値]\label{def:06-ff-equiv}
 \index{ちゅうじつ@忠実}\index{じゅうまん@充満}\index{ほんしつてきぜんしゃ@本質的全射}\index{けんのどうけい@圏の同型}\index{けんどうち@圏同値}%
 $F$ が\textbf{忠実}（\textbf{充満}）であるとは，各 $\mathcal C(A,B)\to\mathcal D(FA,FB)$ が単射（全射）であることをいう．\textbf{本質的全射}とは，任意の $D$ に対し $FA\cong D$ となる $A$ が存在することをいう．
 $F\colon\mathcal C\to\mathcal D$ が\textbf{圏の同型}であるとは，$G\colon\mathcal D\to\mathcal C$ で $GF=\mathrm{Id}_{\mathcal C}$, $FG=\mathrm{Id}_{\mathcal D}$ となるものが存在することをいう．これに対し，$F\colon\mathcal C\to\mathcal D$ が\textbf{圏同値}であるとは，$G\colon\mathcal D\to\mathcal C$ と自然同型 $GF\cong\mathrm{Id}_{\mathcal C}$, $FG\cong\mathrm{Id}_{\mathcal D}$ が存在することをいう．
 \end{definition}
 
-\begin{remark}[忠実・充満の反例と圏同値の動機]
+\begin{remark}[忠実・充満の反例と圏同値の動機]\label{rem:06-ff-counter}
 忘却関手 $U\colon\cat{Top}\to\cat{Set}$ は連続写像を台集合の写像とみなすため忠実だが，不連続な写像を像に含まないため充満ではない．一方，2 本以上の射をもつ圏 $\mathcal C$ から対象 1 個・射 1 個の自明圏 $\mathbf 1$ への定数関手は充満だが忠実でない．また圏の同型は対象の集まりの濃度まで厳密な一致を要求するため強すぎ，例えば $\cat{FinVect}_\K$ と行列の圏 $\cat{Mat}_\K$（反例~\ref{rem:06-counter}(1)）は圏同型ではないが，関手 $n\mapsto\K^n$ によって本質的に同じ圏（圏同値）である．
 \end{remark}
 
@@ -42,26 +42,28 @@ $F\colon\mathcal C\to\mathcal D$ が\textbf{圏の同型}であるとは，$G\co
 関手 $F\colon\mathcal C\to\mathcal D$ が圏同値であるための必要十分条件は，$F$ が充満・忠実・本質的全射であることである（十分性の証明に選択公理を用いる）．
 \end{theorem}
 \begin{proof}
-（必要性）$GF\cong\mathrm{Id}$ による $\eta_A\colon A\to GFA$ を用いると，$f\mapsto F(f)$ の左逆が $g\mapsto\eta_B^{-1}\circ G(g)\circ\eta_A$ で与えられ，$F$ は忠実．対称に $G$ も忠実．$g\colon FA\to FB$ に対し $f\defeq\eta_B^{-1}G(g)\eta_A$ とおくと，自然性から $GF(f)=\eta_Bf\eta_A^{-1}=G(g)$，$G$ の忠実性から $F(f)=g$ で充満．本質的全射は $FGD\cong D$ から．
-
-（十分性）各 $D$ について $\varepsilon_D\colon FA_D\xrightarrow{\cong}D$ となる $A_D$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ はクラスでありうるが，規約により宇宙 $\mathcal U'\ni\mathcal U$ の中の集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)$ を，$F(G(g))=\varepsilon_{D'}^{-1}g\varepsilon_D$ となる唯一の射（充満忠実性）と定める．一意性から $G$ は関手，$\varepsilon\colon FG\Rightarrow\mathrm{Id}$ は自然同型．$\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めれば，充満忠実関手は同型を反映するので $\eta_A$ は同型で，自然性も $F$ の忠実性から従う．
+\begin{itemize}
+\item \emph{必要性：} 自然同型 $\eta\colon\mathrm{Id}_{\mathcal C}\xrightarrow{\cong}GF$ と $\varepsilon\colon FG\xrightarrow{\cong}\mathrm{Id}_{\mathcal D}$ をとる．任意の $f\colon A\to B$ に対し自然性 $\eta_B\circ f=GF(f)\circ\eta_A$ から $f=\eta_B^{-1}\circ GF(f)\circ\eta_A$ となるので，$g\mapsto\eta_B^{-1}\circ G(g)\circ\eta_A$ が $f\mapsto F(f)$ の左逆を与え，$F$ は忠実である．対称に $G$ も忠実である．任意の $g\colon FA\to FB$ に対し $f\defeq\eta_B^{-1}\circ G(g)\circ\eta_A$ とおくと，自然性から $GF(f)=\eta_B\circ f\circ\eta_A^{-1}=G(g)$ となり，$G$ の忠実性から $F(f)=g$ を得る（充満）．本質的全射性は $\varepsilon_D\colon F(GD)\xrightarrow{\cong}D$ から明らかである．
+\item \emph{十分性：} 各 $D\in\Ob\mathcal D$ について $\varepsilon_D\colon F(A_D)\xrightarrow{\cong}D$ となる対象 $A_D\in\Ob\mathcal C$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ はクラスでありうるが，規約により宇宙 $\mathcal U'\ni\mathcal U$ の中の集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)\colon GD\to GD'$ を $F(G(g))=\varepsilon_{D'}^{-1}\circ g\circ\varepsilon_D$ となる唯一の射（充満忠実性により存在かつ一意）と定める．$F(G(\mathrm{id}_D))=\mathrm{id}_{FGD}=F(\mathrm{id}_{GD})$ と $F(G(g'\circ g))=\varepsilon_{D''}^{-1}g'g\varepsilon_D=F(G(g'))F(G(g))=F(G(g')\circ G(g))$ および $F$ の忠実性から $G$ は関手であり，定義式そのものから $\varepsilon\colon FG\Rightarrow\mathrm{Id}_{\mathcal D}$ は自然同型である．また各 $A\in\Ob\mathcal C$ に対し $\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めると，充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）ので $\eta_A$ は同型であり，任意の $f\colon A\to B$ に対し $F(GF(f)\circ\eta_A)=\varepsilon_{FB}^{-1}\circ F(f)\circ\varepsilon_{FA}\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ F(f)=F(\eta_B\circ f)$ となるから $F$ の忠実性より $\eta\colon\mathrm{Id}_{\mathcal C}\Rightarrow GF$ の自然性も従う．
+\end{itemize}
 \end{proof}
 
 \begin{example}[関手の例]\label{ex:06-functors}
 \begin{enumerate}
 \item 忘却関手 $\cat{Grp}\to\cat{Set}$（\chref{ch:07}）．
-\item 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}^\op\to\cat{Vect}$．
+\item 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}_\K^\op\to\cat{Vect}_\K$．
 \item 基本群 $\pi_1$（後の \chref{ch:20}）．
 \item $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$．
-\item 群 $G$（一対象の圏）から $\cat{Vect}$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
+\item 群 $G$（一対象の圏）から $\cat{Vect}_\K$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
 \end{enumerate}
 \end{example}
 
 \begin{proposition}[自然変換の合成]\label{prop:06-whisker}
-自然変換 $\alpha\colon F\Rightarrow G$, $\beta\colon G\Rightarrow H$（$\mathcal C\to\mathcal D$）の\textbf{垂直合成} $(\beta\cdot\alpha)_A=\beta_A\circ\alpha_A$ は自然変換である（$\beta\cdot\alpha$ を $\beta\circ\alpha$ とも書く）．関手 $K\colon\mathcal D\to\mathcal E$, $L\colon\mathcal B\to\mathcal C$ について $(K\alpha)_A=K(\alpha_A)$, $(\alpha L)_B=\alpha_{LB}$ も自然変換である．
+\index{すいちょくごうせい@垂直合成}%
+自然変換 $\alpha\colon F\Rightarrow G$, $\beta\colon G\Rightarrow H$（$\mathcal C\to\mathcal D$）の\textbf{垂直合成} $(\beta\cdot\alpha)_A\defeq\beta_A\circ\alpha_A$ は自然変換 $\beta\cdot\alpha\colon F\Rightarrow H$ である（$\beta\cdot\alpha$ を $\beta\circ\alpha$ とも書く）．関手 $K\colon\mathcal D\to\mathcal E$, $L\colon\mathcal B\to\mathcal C$ について $(K\alpha)_A\defeq K(\alpha_A)$（$KF\Rightarrow KG$），$(\alpha L)_B\defeq\alpha_{LB}$（$FL\Rightarrow GL$）も自然変換である．
 \end{proposition}
 \begin{proof}
-$H(f)\beta_A\alpha_A=\beta_BG(f)\alpha_A=\beta_B\alpha_BF(f)$．他も自然性の四角形に $K$ を施すか，$L(f)$ に適用する．
+任意の $f\colon A\to B$ に対し $H(f)\circ\beta_A\circ\alpha_A=\beta_B\circ G(f)\circ\alpha_A=\beta_B\circ\alpha_B\circ F(f)$ である．また $K\alpha$ は自然性の等式 $G(f)\circ\alpha_A=\alpha_B\circ F(f)$ の両辺に $K$ を施せば得られ，$\alpha L$ は任意の $h\colon B\to B'$ に対し $f=L(h)$ として自然性を適用すれば従う．
 \end{proof}
 
 \subsection*{\S\ref{sec:06-1} の演習}
@@ -70,5 +72,5 @@ $H(f)\beta_A\alpha_A=\beta_BG(f)\alpha_A=\beta_B\alpha_BF(f)$．他も自然性�
 関手は同型を同型に移すことを示せ．充満忠実関手は同型を反映する（$F(f)$ が同型ならば $f$ が同型）ことを示せ．
 \end{exercise}
 \begin{solution}
-前半：$F(g)F(f)=F(gf)=F(\mathrm{id})=\mathrm{id}$．後半：$F(f)^{-1}=F(g)$ となる $g$ が充満性で存在し，$F(gf)=\mathrm{id}=F(\mathrm{id})$ と忠実性から $gf=\mathrm{id}$，同様に $fg=\mathrm{id}$．
+前半：$f\colon A\to B$ の逆射を $g\colon B\to A$ とすると $F(g)F(f)=F(gf)=F(\mathrm{id}_A)=\mathrm{id}_{FA}$，同様に $F(f)F(g)=\mathrm{id}_{FB}$ ゆえ $F(f)$ は同型である．後半：$F(f)^{-1}=F(g)$ となる $g\colon B\to A$ が充満性で存在し，$F(gf)=F(g)F(f)=\mathrm{id}_{FA}=F(\mathrm{id}_A)$ と忠実性から $gf=\mathrm{id}_A$，同様に $fg=\mathrm{id}_B$ を得る．
 \end{solution}

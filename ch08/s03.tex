@@ -4,7 +4,7 @@
 
 \subsection{可測関数と積分の定義}
 
-\begin{definition}[可測関数]
+\begin{definition}[可測関数]\label{def:08-measurable-func}
 \index{かそく@可測}\index{たんかんすう@単関数}%
 \begin{itemize}
 \item $f\colon X\to[-\infty,\infty]$ が\textbf{可測}であるとは
@@ -22,13 +22,13 @@
 \begin{proof}
 $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_{\{f\ge n\}}$ とおく．
 \begin{itemize}
-\item \emph{単調性.} $s_{n+1}$ は各区間 $[(k-1)2^{-n},k2^{-n})$ をさらに半分に分割した下端をとり，$f\ge n$ の領域でも $s_n=n$ に対し $s_{n+1}\ge n$ なので，常に $s_n\le s_{n+1}$ である．
-\item \emph{各点収束.} $f(x)<\infty$ ならば $n>f(x)$ のとき $0\le f(x)-s_n(x)\le 2^{-n}\to0$ であり，$f(x)=\infty$ ならば $s_n(x)=n\to\infty$ である．
-\item \emph{一様収束.} $f\le M$（$M<\infty$）ならば $n\ge M$ においてすべての $x\in X$ で $0\le f(x)-s_n(x)\le 2^{-n}$ が成り立つ．\qedhere
+\item \emph{単調性．} $s_{n+1}$ は各区間 $[(k-1)2^{-n},k2^{-n})$ をさらに半分に分割した下端をとり，$f\ge n$ の領域でも $s_n=n$ に対し $s_{n+1}\ge n$ なので，常に $s_n\le s_{n+1}$ である．
+\item \emph{各点収束．} $f(x)<\infty$ ならば $n>f(x)$ のとき $0\le f(x)-s_n(x)\le 2^{-n}\to0$ であり，$f(x)=\infty$ ならば $s_n(x)=n\to\infty$ である．
+\item \emph{一様収束．} $f\le M$（$M<\infty$）ならば $n\ge M$ においてすべての $x\in X$ で $0\le f(x)-s_n(x)\le 2^{-n}$ が成り立つ．\qedhere
 \end{itemize}
 \end{proof}
 
-\begin{definition}[積分]
+\begin{definition}[積分]\label{def:08-integral}
 \index{かせきぶん@可積分}%
 \begin{itemize}
 \item 単関数 $s=\sum_{j=1}^N a_j\1_{E_j}$ について $\int s\,\dd\mu=\sum_{j=1}^N a_j\mu(E_j)$ と定める（表示によらない：$E_1,\dots,E_N$ から生成される互いに素な最小分割（原子）に書き直せば，測度の有限加法性により $\sum a_j\mu(E_j)$ は各原子上の値 $s(x)$ とその測度の積の和に一致する）．
@@ -80,54 +80,57 @@ $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_
 
 \subsection{基本収束定理}
 
-\begin{theorem}[単調収束定理]\label{thm:08-mct}可測関数の列 $0\le f_1\le f_2\le\cdots$ が $f$ に各点収束するならば $\int f_n\,\dd\mu\to\int f\,\dd\mu$．
+\begin{theorem}[単調収束定理]\label{thm:08-mct}\index{たんちょうしゅうそくていり@単調収束定理}%
+可測関数の列 $0\le f_1\le f_2\le\cdots$ が $f$ に各点収束するならば $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
 \end{theorem}
 \begin{proof}
-$\int f_n$ は増大で $\le\int f$ なので極限 $\alpha\le\int f$ がある．単関数 $0\le s\le f$ と $0<c<1$ について $E_n=\{f_n\ge cs\}$ は増大で和は $X$．$\int f_n\ge\int_{E_n}f_n\ge c\int_{E_n}s$ であり，$E\mapsto\int_Es$ は測度（単関数の積分の定義と可算加法性）なので命題~\ref{prop:08-continuity}(1) により $\int_{E_n}s\to\int s$．よって $\alpha\ge c\int s$．$c\uparrow1$（$c$ を $1$ に下から単調に近づけて），$s$ について上限をとって $\alpha\ge\int f$．
+$\int f_n\,\dd\mu$ は増大で $\le\int f\,\dd\mu$ なので極限 $\alpha\defeq\lim_{n\to\infty}\int f_n\,\dd\mu\le\int f\,\dd\mu$ が存在する．任意の単関数 $0\le s\le f$ と $0<c<1$ に対し $E_n\defeq\{f_n\ge cs\}$ とおくと，$E_1\subset E_2\subset\cdots$ であり，$\bigcup_{n=1}^\infty E_n=X$ である（$f(x)=0$ なら $s(x)=0$ で $x\in E_1$，$f(x)>0$ なら $s(x)<\infty$ ゆえ $cs(x)<f(x)$ で $f_n(x)\to f(x)$ より十分大きい $n$ で $x\in E_n$）．各 $n$ で $\int f_n\,\dd\mu\ge\int_{E_n}f_n\,\dd\mu\ge c\int_{E_n}s\,\dd\mu$ であり，$E\mapsto\int_Es\,\dd\mu$ は測度（単関数の積分の定義と $\mu$ の可算加法性）なので命題~\ref{prop:08-continuity}(1) により $\int_{E_n}s\,\dd\mu\to\int s\,\dd\mu$ である．よって $\alpha\ge c\int s\,\dd\mu$ となり，$c\uparrow1$（$c$ を $1$ に下から単調に近づける），さらに $s$ について上限をとって $\alpha\ge\int f\,\dd\mu$ を得る．
 \end{proof}
 
-\begin{remark}[単調減少列では成り立たない]
+\begin{remark}[単調減少列では成り立たない]\label{rem:08-mct-decreasing}
 単調収束定理は単調減少列にはそのままでは成り立たない．実際，$\R$ 上の $f_n=\1_{[n,\infty)}\downarrow0$ について $\int f_n\,\dd\lambda=\infty\not\to0$ である（ただし $f_1$ が可積分ならば優収束定理~\ref{thm:08-dct} により減少列でも $\int f_n\to\int f$ が成り立つ）．
 \end{remark}
 
 \begin{corollary}\label{cor:08-linearity}
 \begin{enumerate}
 \item 積分は線形である．
-\item 可測な $f_n\ge0$ について $\int\sum f_n=\sum\int f_n$．
+\item 可測な $f_n\ge0$ について $\int\sum_{n=1}^\infty f_n\,\dd\mu=\sum_{n=1}^\infty\int f_n\,\dd\mu$ である．
 \item 可測な $f\ge0$ について $E\mapsto\int_Ef\,\dd\mu$ は測度である．
-\item $\int|f|=0\Leftrightarrow f=0$ a.e.
+\item $\int|f|\,\dd\mu=0\Leftrightarrow f=0$ a.e. である．
 \end{enumerate}
 \end{corollary}
 \begin{proof}
 \begin{enumerate}
-\item 単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} で一般化する．
-\item 部分和に (1) と定理~\ref{thm:08-mct} を適用する．
-\item 互いに素な可算和に (2) を適用する．
-\item $\mu(\{|f|>1/k\})\le k\int|f|$（$\frac1k\1_{\{|f|>1/k\}}\le|f|$ を積分する）より従う．
+\item 非負単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} により一般の非負可測関数へ拡張される．可積分な実数値関数 $f,g$ については $(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$ の両辺を積分して移項すれば加法性が従い，スカラー倍と複素数値の場合も同様である．
+\item 部分和 $S_N=\sum_{n=1}^N f_n$ に (1) と定理~\ref{thm:08-mct} を適用する．
+\item $\int_\emptyset f\,\dd\mu=0$ であり，互いに素な可測集合列 $\{E_n\}$ に対し $f\1_{\bigsqcup_n E_n}=\sum_{n=1}^\infty f\1_{E_n}$ に (2) を適用する．
+\item $f=0$ a.e. なら $0\le s\le|f|$ なる任意の単関数は零集合外で $0$ なので $\int|f|\,\dd\mu=0$．逆に $\int|f|\,\dd\mu=0$ のとき，各 $k\ge1$ で $\frac1k\1_{\{|f|>1/k\}}\le|f|$ を積分して $\mu(\{|f|>1/k\})\le k\int|f|\,\dd\mu=0$ を得るので，$\mu(\{|f|>0\})=\mu\bigl(\bigcup_{k=1}^\infty\{|f|>1/k\}\bigr)=0$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{lemma}[Fatou]\label{lem:08-fatou}可測な $f_n\ge0$ について $\int\liminf f_n\le\liminf\int f_n$．
+\begin{lemma}[Fatou]\label{lem:08-fatou}\index{Fatouのほだい@Fatou の補題}%
+可測な $f_n\ge0$ について $\int\liminf_{n\to\infty} f_n\,\dd\mu\le\liminf_{n\to\infty}\int f_n\,\dd\mu$ である．
 \end{lemma}
 \begin{proof}
-$g_k=\inf_{n\ge k}f_n$ は増大で $\liminf f_n$ に収束し，$\int g_k\le\int f_n$ ($n\ge k$)．定理~\ref{thm:08-mct}．
+$g_k\defeq\inf_{n\ge k}f_n\ge0$ は増大列で $\liminf_{n\to\infty} f_n$ に各点収束し，任意の $n\ge k$ で $g_k\le f_n$ より $\int g_k\,\dd\mu\le\inf_{n\ge k}\int f_n\,\dd\mu$ である．$k\to\infty$ として定理~\ref{thm:08-mct} を適用すれば結論を得る．
 \end{proof}
 
-\begin{remark}[Fatou の補題の厳密不等号と非負仮定]
+\begin{remark}[Fatou の補題の厳密不等号と非負仮定]\label{rem:08-fatou-counter}
 $\R$ 上の $f_n=n\1_{(0,1/n)}$（または $\1_{[n,n+1]}$）は $\liminf f_n=0$ だが $\int f_n\,\dd\lambda=1$ であり，左辺 $0<$ 右辺 $1$ と真の不等号が生じる．また非負仮定 $f_n\ge0$ を外すと，$f_n=-n\1_{(0,1/n)}$ について左辺 $0>\liminf\int f_n\,\dd\lambda=-1$ となり不等号が破綻する．
 \end{remark}
 
-\begin{theorem}[優収束定理]\label{thm:08-dct}可測関数 $f_n$ と可測関数 $f$ について $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\to0$，特に $\int f_n\to\int f$．
+\begin{theorem}[優収束定理]\label{thm:08-dct}\index{ゆうしゅうそくていり@優収束定理}%
+可測関数 $f_n$ と可測関数 $f$ について $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\,\dd\mu\to0$，特に $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
 \end{theorem}
 \begin{proof}
-$|f|\le g$ a.e. なので $f$ は可積分．零集合（可算個の零集合の和）を除けば $f_n\to f$ かつ $|f_n|\le g$ がすべての $n$ で成り立つので，その外で $f_n,f$ を考え（零集合上の値は積分に影響しない），$2g-|f_n-f|\ge0$ に Fatou の補題を適用すると
+$|f|\le g$ a.e. なので $f$ は可積分である．零集合（可算個の零集合の和）を除けば $f_n\to f$ かつ $|f_n|\le g$ がすべての $n$ で成り立つので，その外で $f_n,f$ を考え（零集合上の値は積分に影響しない），$2g-|f_n-f|\ge0$ に Fatou の補題（補題~\ref{lem:08-fatou}）を適用すると
 \begin{align*}
 \int 2g\,\dd\mu
 &=\int\liminf_{n\to\infty}\bigl(2g-|f_n-f|\bigr)\,\dd\mu \\
 &\le\liminf_{n\to\infty}\int\bigl(2g-|f_n-f|\bigr)\,\dd\mu
 =\int 2g\,\dd\mu-\limsup_{n\to\infty}\int|f_n-f|\,\dd\mu.
 \end{align*}
-$g$ が可積分ゆえ $\int 2g\,\dd\mu<\infty$ なので両辺から $\int 2g\,\dd\mu$ を引くことができ，$\limsup\int|f_n-f|\,\dd\mu\le0$ を得る．
+$g$ が可積分ゆえ $\int 2g\,\dd\mu<\infty$ なので両辺から $\int 2g\,\dd\mu$ を引くことができ，$\limsup_{n\to\infty}\int|f_n-f|\,\dd\mu\le0$，すなわち $\int|f_n-f|\,\dd\mu\to0$ を得る．さらに $\bigl|\int f_n\,\dd\mu-\int f\,\dd\mu\bigr|\le\int|f_n-f|\,\dd\mu\to0$ より $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
 \end{proof}
 
 \begin{corollary}[パラメータ付き積分]\label{cor:08-parameter}
@@ -141,27 +144,33 @@ $I\subset\R$ を区間とし，$f(t,x)$（$t\in I$，実数値または複素数
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-(1) 点列 $t_n\to t$ について優収束定理．(2) 実数値の場合，差分商に平均値定理を用い $|\cdot|\le g$ で優収束定理．複素数値の場合は実部と虚部（$|\partial_t\Re f|,|\partial_t\Im f|\le g$）にそれぞれ適用する．
+\begin{enumerate}
+\item 任意の点列 $t_n\to t$（$t_n,t\in I$）に対して $f(t_n,x)\to f(t,x)$ かつ $|f(t_n,x)|\le g(x)$ なので，優収束定理（定理~\ref{thm:08-dct}）により $\int f(t_n,x)\,\dd\mu(x)\to\int f(t,x)\,\dd\mu(x)$ である．
+\item 任意の $h_n\to0$（$h_n\ne0$, $t+h_n\in I$）に対し，実数値の場合は平均値定理より $\bigl|\frac{f(t+h_n,x)-f(t,x)}{h_n}\bigr|\le g(x)$ であり，差分商は各 $x$ で $\partial_t f(t,x)$ に収束する（ゆえに $\partial_t f(t,\cdot)$ も可測）．よって優収束定理（定理~\ref{thm:08-dct}）から微分と積分の交換が従う．複素数値の場合は実部と虚部（$|\partial_t\Re f|,|\partial_t\Im f|\le g$）にそれぞれ適用する．\qedhere
+\end{enumerate}
 \end{proof}
 
 \subsection{積分の不等式}
 
 \begin{proposition}[Chebyshev・Jensen]\label{prop:08-chebyshev-jensen}
+\index{Chebyshevのふとうしき@Chebyshev の不等式}\index{Jensenのふとうしき@Jensen の不等式}%
 \begin{enumerate}
-\item 可測な $f\ge0$ と $t>0$ について $\mu(\{f\ge t\})\le\dfrac1t\displaystyle\int f\,\dd\mu$．
-\item $\mu$ を確率測度，$\varphi\colon\R\to\R$ を凸関数，$f$ を可積分とすると $\varphi\Bigl(\displaystyle\int f\,\dd\mu\Bigr)\le\displaystyle\int\varphi\circ f\,\dd\mu$（右辺は $+\infty$ もありうる）．
+\item 可測な $f\ge0$ と $t>0$ について $\mu(\{f\ge t\})\le\dfrac1t\displaystyle\int f\,\dd\mu$ である．
+\item $\mu$ を確率測度，$\varphi\colon\R\to\R$ を凸関数，$f$ を実数値可積分関数とすると $\varphi\Bigl(\displaystyle\int f\,\dd\mu\Bigr)\le\displaystyle\int\varphi\circ f\,\dd\mu$ である（右辺は $+\infty$ もありうる）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
 \item $t\1_{\{f\ge t\}}\le f$ を積分する．
-\item $m=\int f\,\dd\mu$ とおく．\chref{ch:01} 命題~\ref{prop:01-convex}(1)(2) により $m$ での左右の片側微分係数 $\varphi'_-(m)\le\varphi'_+(m)$ が存在し，任意の $c\in[\varphi'_-(m),\varphi'_+(m)]$ に対して傾きの単調性から支持直線の不等式 $\varphi(x)\ge\varphi(m)+c(x-m)$ が成り立つ．これに $x=f$ を代入して積分すればよい（$\varphi\circ f$ の負部分は $|\varphi(m)|+|c|(|f|+|m|)$ で抑えられるので可積分である）．
+\item $m=\int f\,\dd\mu$ とおく．\chref{ch:01} 命題~\ref{prop:01-convex}(1)(2) により $\varphi$ は連続（よって $\varphi\circ f$ は可測）かつ $m$ での左右の片側微分係数 $\varphi'_-(m)\le\varphi'_+(m)$ が存在し，任意の $c\in[\varphi'_-(m),\varphi'_+(m)]$ に対して傾きの単調性から支持直線の不等式 $\varphi(x)\ge\varphi(m)+c(x-m)$ が成り立つ．これに $x=f$ を代入して積分すればよい（$\varphi\circ f$ の負部分は $|\varphi(m)|+|c|(|f|+|m|)$ で抑えられるので可積分であり，右辺は $(-\infty,\infty]$ の値として定まる）．\qedhere
 \end{enumerate}
 \end{proof}
 
 \subsection{収束の諸概念}
 
-\begin{definition}[測度収束]
+測度論では，各点収束（概収束）のほかに測度収束や $L^p$ 収束といった複数の収束概念が現れる．以下ではこれらを定義し，有限測度のもとで概収束と一様収束を橋渡しする Egorov の定理と，各収束概念の包含関係を確立する．
+
+\begin{definition}[測度収束]\label{def:08-conv-measure}
 \index{そくどしゅうそく@測度収束}%
 実数値または複素数値の可測関数 $f_n,f$ について，$f_n$ が $f$ に\textbf{測度収束}するとは
 \[
@@ -170,18 +179,18 @@ $I\subset\R$ を区間とし，$f(t,x)$（$t\in I$，実数値または複素数
 が成り立つことをいう．
 \end{definition}
 
-\begin{theorem}[Egorov]\label{thm:08-egorov}
+\begin{theorem}[Egorov]\label{thm:08-egorov}\index{Egorovのていり@Egorov の定理}%
 $\mu(X)<\infty$ で，実数値または複素数値の可測関数 $f_n,f$ について $f_n\to f$ a.e. ならば，任意の $\delta>0$ に対し可測集合 $E$ で $\mu(X\setminus E)<\delta$ かつ $E$ 上で $f_n\to f$ 一様となるものが存在する．
 \end{theorem}
 \begin{proof}
-零集合を除いて各点収束するとしてよい．$E_{n,k}=\bigcup_{m\ge n}\{|f_m-f|\ge1/k\}$ は $n$ について減少し，共通部分は空（各点収束）．$\mu(X)<\infty$ なので命題~\ref{prop:08-continuity}(2) により $\mu(E_{n,k})\to0$．$\mu(E_{n_k,k})<\delta2^{-k}$ となる $n_k$ をとり $E=X\setminus\bigcup_kE_{n_k,k}$ とおくと，$E$ 上で $m\ge n_k\Rightarrow|f_m-f|<1/k$．
+零集合を除いて各点収束するとしてよい．$E_{n,k}=\bigcup_{m\ge n}\{|f_m-f|\ge1/k\}$ は $n$ について減少し，共通部分は空（各点収束）である．$\mu(X)<\infty$ なので命題~\ref{prop:08-continuity}(2) により各 $k$ で $\mu(E_{n,k})\to0$（$n\to\infty$）となる．$\mu(E_{n_k,k})<\delta2^{-k}$ となる $n_k$ をとり $E\defeq X\setminus\bigcup_{k=1}^\infty E_{n_k,k}$ とおくと，$\mu(X\setminus E)\le\sum_{k=1}^\infty\mu(E_{n_k,k})<\delta$ であり，$E$ 上では任意の $k\ge1$ に対し $m\ge n_k\Rightarrow|f_m-f|<1/k$ が成り立つので一様収束する．
 \end{proof}
 
-\begin{remark}[Egorov の定理における有限測度仮定]
+\begin{remark}[Egorov の定理における有限測度仮定]\label{rem:08-egorov-finite}
 $\mu(X)<\infty$ の仮定は外せない．$\R$ 上の $f_n=\1_{[n,n+1]}$ はすべての点で $0$ に収束するが，任意の有限測度集合を除いた残りの集合上には依然として $n$ の大きい区間 $[n,n+1]$ が含まれるため一様収束せず，また任意の $n$ で $\lambda(\{|f_n|>1/2\})=1$ ゆえ測度収束もしない（次の命題~\ref{prop:08-convergence-modes}(2) の反例でもある）．
 \end{remark}
 
-\begin{proposition}[収束の関係]\label{prop:08-convergence-modes}
+\begin{proposition}[収束の関係]\label{prop:08-convergence-modes}\index{Borel--Cantelliのほだい@Borel--Cantelli の補題}%
 実数値または複素数値の可測関数 $f_n,f$ について次が成り立つ：
 \begin{enumerate}
 \item ある $1\le p<\infty$ について $\int|f_n-f|^p\,\dd\mu\to0$（後の \S\ref{sec:08-6} の意味での $L^p$ 収束）ならば測度収束する．
@@ -191,11 +200,20 @@ $\mu(X)<\infty$ の仮定は外せない．$\R$ 上の $f_n=\1_{[n,n+1]}$ はす
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item Chebyshev：$\mu(\{|f_n-f|>\varepsilon\})\le\varepsilon^{-p}\int|f_n-f|^p\,\dd\mu$．
-\item Egorov の定理による．
-\item $A_k\defeq\{|f_{n_k}-f|>2^{-k}\}$ が $\mu(A_k)<2^{-k}$ を満たすように部分列をとる．ここで集合列の\textbf{上極限}\index{じょうきょくげん@上極限（集合列の）}を $\limsup A_k\defeq\bigcap_{m=1}^\infty\bigcup_{k\ge m}A_k$ とおくと，$\sum_k\mu(A_k)<\infty$ から $\mu(\limsup A_k)\le\inf_m\sum_{k\ge m}\mu(A_k)=0$ である（\textbf{Borel--Cantelli の補題}）．したがって a.e. の $x$ は有限個の $k$ を除いて $|f_{n_k}(x)-f(x)|\le2^{-k}$ を満たし，$f_{n_k}\to f$ a.e. である．
+\item Chebyshev の不等式（命題~\ref{prop:08-chebyshev-jensen}(1)）より $\mu(\{|f_n-f|>\varepsilon\})\le\varepsilon^{-p}\int|f_n-f|^p\,\dd\mu\to0$ である．
+\item 任意の $\varepsilon,\delta>0$ に対し Egorov の定理（定理~\ref{thm:08-egorov}）で $\mu(X\setminus E)<\delta$ かつ $E$ 上一様収束となる $E$ をとると，十分大きい $n$ で $\{|f_n-f|>\varepsilon\}\subset X\setminus E$ となるため $\limsup_{n\to\infty}\mu(\{|f_n-f|>\varepsilon\})\le\delta$ である．$\delta\downarrow 0$ として従う．
+\item 狭義増大列 $n_1<n_2<\cdots$ を $A_k\defeq\{|f_{n_k}-f|>2^{-k}\}$ が $\mu(A_k)<2^{-k}$ を満たすようにとる．ここで集合列の\textbf{上極限}\index{じょうきょくげん@上極限（集合列の）}を $\limsup A_k\defeq\bigcap_{m=1}^\infty\bigcup_{k\ge m}A_k$ とおくと，$\sum_{k=1}^\infty\mu(A_k)<\infty$ から $\mu(\limsup A_k)\le\inf_m\sum_{k\ge m}\mu(A_k)=0$ である（\textbf{Borel--Cantelli の補題}）．したがって a.e. の $x$ は有限個の $k$ を除いて $|f_{n_k}(x)-f(x)|\le2^{-k}$ を満たし，$f_{n_k}\to f$ a.e. である．\qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=3.4em, row sep=2.4em]
+\text{$L^p$ 収束} \arrow[dr, "\text{(1)}"'] & & \text{a.e. 収束} \arrow[dl, "\text{(2) }\mu(X)<\infty"] \\
+& \text{測度収束} \arrow[ur, bend right=24, "\text{(3) 部分列}"'] &
+\end{tikzcd}
+\caption{収束概念の相互関係（命題~\ref{prop:08-convergence-modes}）．一般には $L^p$ 収束と a.e. 収束の間に直接の包含関係はなく（例~\ref{ex:08-typewriter}），測度収束が両者の中継点となる．}\label{fig:08-convergence-relations}
+\end{figure}
 
 \begin{example}[収束の概念は異なる]\label{ex:08-typewriter}
 $[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイプライター列」）を考える．最初の数項は $f_1=\1_{[0,1]}$, $f_2=\1_{[0,1/2]}$, $f_3=\1_{[1/2,1]}$, $f_4=\1_{[0,1/4]},\dots$ であり，幅 $2^{-k}$ の区間が $[0,1]$ を繰り返し掃引する．この列は $\int|f_n|\,\dd\lambda\to0$ の意味（後の \S\ref{sec:08-6} の $L^1$ 収束）でも測度でも $0$ に収束するが，任意の $x\in[0,1]$ で $f_n(x)$ は $1$ と $0$ を無限回とるためどの点でも収束しない．一方，$n\1_{(0,1/n)}$ は a.e. で $0$ に収束するが $L^1$ で収束しない．
@@ -207,5 +225,9 @@ $[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイ
 可積分な $f$ について，任意の $\varepsilon>0$ に対し $\delta>0$ が存在して $\mu(E)<\delta\Rightarrow\int_E|f|\,\dd\mu<\varepsilon$ となることを示せ（積分の絶対連続性）．
 \end{exercise}
 \begin{solution}
-$f_N=\min(|f|,N)$ について単調収束定理で $\int(|f|-f_N)<\varepsilon/2$ となる $N$ をとり，$\delta=\varepsilon/(2N)$．
+$f_N\defeq\min(|f|,N)$ とおくと $0\le f_N\uparrow|f|$ なので，単調収束定理（定理~\ref{thm:08-mct}）と $\int|f|\,\dd\mu<\infty$ から $\int(|f|-f_N)\,\dd\mu\to0$（$N\to\infty$）である．$\int(|f|-f_N)\,\dd\mu<\varepsilon/2$ となる $N$ をとり $\delta\defeq\varepsilon/(2N)$ とおけば，$\mu(E)<\delta$ なる任意の可測集合 $E$ に対し
+\[
+\int_E|f|\,\dd\mu=\int_E(|f|-f_N)\,\dd\mu+\int_E f_N\,\dd\mu\le\int(|f|-f_N)\,\dd\mu+N\mu(E)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon
+\]
+を得る．
 \end{solution}

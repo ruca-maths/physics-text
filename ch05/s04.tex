@@ -1,7 +1,9 @@
 \section{分離公理・Urysohn の補題・Tietze の拡張定理}\label{sec:05-3}
 
+一般の位相空間には密着空間のように点どうしを区別できない空間も含まれ，極限の一意性や十分多くの連続関数の存在は自動的には成り立たない．本節では点や閉集合を互いに交わらない開集合で分離する度合いを分離公理として整理し，正規空間における連続関数の構成原理である Urysohn の補題と Tietze の拡張定理を証明する．
+
 \begin{definition}[分離公理]\label{def:05-separation}
-\index{T3@T3}\index{T4@T4}%
+\index{ぶんりこうり@分離公理}\index{T1@T1}\index{T2@T2}\index{Hausdorffくうかん@Hausdorff 空間}\index{せいそく@正則}\index{せいき@正規}\index{T3@T3}\index{T4@T4}%
 位相空間 $X$ について次のように定める．
 \begin{align*}
 \text{T1}&\defiff\forall x\ne y\ \exists U\in\mathcal O\ \ (x\in U,\ y\notin U)\quad(\iff\text{一点集合は閉}),\\
@@ -17,25 +19,32 @@ T1 を仮定しない「正則」「正規」だけでは T2（Hausdorff）は�
 \end{remark}
 
 \begin{example}
-(1) 距離空間は T4（補題~\ref{lem:05-normal}）．(2) 無限集合上の補有限位相は T1 だが T2 でない（演習~\ref{ex:05-s1-cofinite}）．(3) 原点を二重化した直線は T1 だが T2 でない．(4) Sorgenfrey 平面（Sorgenfrey 直線の積）は T3 だが正規でない（反対角線 $\{(x,-x)\}$ の有理点と無理点の部分が分離できないことが知られる；本書では用いない）．
+\begin{enumerate}
+\item 距離空間は T4（補題~\ref{lem:05-normal}）．
+\item 無限集合上の補有限位相は T1 だが T2 でない（演習~\ref{ex:05-s1-cofinite}）．
+\item 原点を二重化した直線は T1 だが T2 でない．
+\item Sorgenfrey 平面（Sorgenfrey 直線の積）は T3 だが正規でない（反対角線 $\{(x,-x)\}$ の有理点と無理点の部分が分離できないことが知られる；本書では用いない）．
+\end{enumerate}
 \end{example}
 
 \begin{proposition}[Hausdorff 性とネットの極限の一意性]\label{prop:05-hausdorff-net}
 位相空間 $X$ が Hausdorff であるための必要十分条件は，$X$ のすべてのネットの極限が高々一つであることである．
 \end{proposition}
 \begin{proof}
-($\Rightarrow$) $x\ne y$ ならば交わらない開近傍 $U\ni x, V\ni y$ があるので，ネットが両方に同時に入ることはない．($\Leftarrow$) $x\ne y$ が交わらない近傍をもたないなら，$\mathcal N_x\times\mathcal N_y$（$(U,V)\le(U',V')\defiff U\supset U'$ かつ $V\supset V'$ で有向集合）上で $z_{(U,V)}\in U\cap V$ をとると両方に収束する．
+($\Rightarrow$) $x\ne y$ ならば交わらない開近傍 $U\ni x, V\ni y$ があるので，ネットが両方に同時に入ることはない．($\Leftarrow$) $x\ne y$ が交わらない近傍をもたないなら，$\mathcal N_x\times\mathcal N_y$（$(U,V)\le(U',V')\defiff U\supset U'$ かつ $V\supset V'$ で有向集合）上で各 $(U,V)$ に対し $z_{(U,V)}\in U\cap V$ を選ぶ（選択公理）と，ネット $(z_{(U,V)})$ は $x$ と $y$ の両方に収束する．
 \end{proof}
 
 \begin{lemma}\label{lem:05-normal}$X$ が正規 $\Leftrightarrow$ 閉集合 $A$ と開集合 $U\supset A$ に対し，開集合 $V$ で $A\subset V\subset\bar V\subset U$ となるものが存在する．距離空間は正規である．
 \end{lemma}
 \begin{proof}
-前半は $A$ と $X\setminus U$ に正規性を適用する（逆も同様）．距離空間：交わらない閉集合 $A,B$ の一方が空ならば $\emptyset$ と $X$ を近傍にとればよいので，$A,B\ne\emptyset$ とする．各 $x\in X$ に対し点と集合の距離を $d(x,A)\defeq\inf_{a\in A}d(x,a)$ で定めると，三角不等式から $|d(x,A)-d(y,A)|\le d(x,y)$（定数 $1$ で Lipschitz 連続，すなわち $1$-Lipschitz；\chref{ch:03} 命題~\ref{prop:03-distance} と同様）であり，閉集合 $A$ について $d(x,A)=0\Leftrightarrow x\in A$．よって $\{x\mid d(x,A)<d(x,B)\}$ と $\{x\mid d(x,A)>d(x,B)\}$ が $A,B$ を分離する交わらない開近傍である．
+前半：($\Rightarrow$) 閉集合 $A$ と $X\setminus U$ は交わらないので，正規性により $A\subset V$, $X\setminus U\subset W$, $V\cap W=\emptyset$ となる開集合 $V,W$ をとれば，$\bar V\subset X\setminus W\subset U$．($\Leftarrow$) 交わらない閉集合 $A,B$ に対し開集合 $U\defeq X\setminus B\supset A$ へ条件を適用すれば，$V$ と $X\setminus\bar V$ が $A,B$ を分離する交わらない開集合となる．距離空間：交わらない閉集合 $A,B$ の一方が空ならば $\emptyset$ と $X$ を近傍にとればよいので，$A,B\ne\emptyset$ とする．各 $x\in X$ に対し点と集合の距離を $d(x,A)\defeq\inf_{a\in A}d(x,a)$ で定めると，三角不等式から $|d(x,A)-d(y,A)|\le d(x,y)$（定数 $1$ で Lipschitz 連続，すなわち $1$-Lipschitz；\chref{ch:03} 命題~\ref{prop:03-distance} と同様）であり，閉集合 $A$ について $d(x,A)=0\Leftrightarrow x\in A$．よって $\{x\mid d(x,A)<d(x,B)\}$ と $\{x\mid d(x,A)>d(x,B)\}$ が $A,B$ を分離する交わらない開近傍である．
 \end{proof}
 
 距離空間（たとえば $\R^n$）であれば，交わらない空でない閉集合 $A,B$ を分離する連続関数は $f(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}$ と即座に書ける．次の Urysohn の補題は，距離が一切ない正規空間でも開集合の操作だけから同じ連続関数を構成できることを保証する．
 
-\begin{theorem}[Urysohn の補題]\label{thm:05-urysohn}$X$ が正規，$A,B$ が交わらない閉集合ならば，連続関数 $f\colon X\to[0,1]$ で $f|_A=0$, $f|_B=1$ となるものが存在する．
+\begin{theorem}[Urysohn の補題]\label{thm:05-urysohn}
+\index{Urysohnのほだい@Urysohn の補題}%
+$X$ が正規，$A,B$ が交わらない閉集合ならば，連続関数 $f\colon X\to[0,1]$ で $f|_A=0$, $f|_B=1$ となるものが存在する．
 \end{theorem}
 \begin{proof}
 求める連続関数 $f\colon X\to[0,1]$ ができたとすれば，劣レベル集合 $U_r=\{f<r\}$ は $r<s$ で $\bar U_r\subset U_s$ を満たす入れ子の開集合族になるはずである．証明はこの発想を逆にたどり，二進有理数 $r\in Q$ ごとに補題~\ref{lem:05-normal} で入れ子の開集合族 $\{U_r\}$ を構成し，$f(x)=\inf\{r\in Q\st x\in U_r\}$ で関数を復元する．
@@ -88,13 +97,20 @@ $f(x)>a\Leftrightarrow\exists r>a$, $x\notin\bar U_r$ を示す：($\Leftarrow$)
 \caption{Urysohn の補題（定理~\ref{thm:05-urysohn}）の証明構造．二進有理数 $r\in Q$ に対し $\bar U_r\subset U_s$（$r<s$）を満たす入れ子開集合族を構成し，その境界を等高線として $f|_A=0$, $f|_B=1$ を満たす連続関数 $f$ を得る．}\label{fig:05-urysohn}
 \end{figure}
 
-\begin{theorem}[Tietze の拡張定理]\label{thm:05-tietze}$X$ が正規，$A\subset X$ が閉，$f\colon A\to[-1,1]$ が連続ならば，連続な拡張 $F\colon X\to[-1,1]$ が存在する．
+\begin{counterexample}[T1 空間でも非定数連続関数が存在しない場合]\label{cex:05-cofinite-const}
+無限集合 $X$ に補有限位相を入れると $X$ は T1 空間だが Hausdorff でない．このとき任意の連続関数 $f\colon X\to\R$ は定数関数に限られる．実際，$f(x)\ne f(y)$ とすると $\R$ の Hausdorff 性より $f(x)\in U$, $f(y)\in V$ で $U\cap V=\emptyset$ を満たす開集合が存在し，$f^{-1}(U)$ と $f^{-1}(V)$ は $X$ の空でない交わらない開集合となるが，演習~\ref{ex:05-s1-cofinite} に矛盾する．したがって Urysohn の補題のような連続関数による分離には，T1 よりも強い正規性の仮定が不可欠である．
+\end{counterexample}
+
+\begin{theorem}[Tietze の拡張定理]\label{thm:05-tietze}
+\index{Tietzeのかくちょうていり@Tietze の拡張定理}%
+$X$ が正規，$A\subset X$ が閉，$f\colon A\to[-1,1]$ が連続ならば，連続な拡張 $F\colon X\to[-1,1]$ が存在する．
 \end{theorem}
 \begin{proof}
 証明の方針は，次の主張を用いて $A$ 上の誤差を毎回 $2/3$ 倍以下に縮める連続関数 $h_k$ を順に構成し，その一様収束級数 $F=\sum_{k=0}^\infty h_k$ で拡張を得ることにある．
 
-\emph{主張}：$c>0$ と $|g|\le c$ の連続関数 $g\colon A\to\R$ に対し，$X$ 上の連続関数 $h$ で $|h|\le c/3$, $|g-h|\le2c/3$（$A$ 上）となるものがある．実際 $A_\pm=\{\pm g\ge c/3\}$ は交わらない閉集合なので，Urysohn の補題による $[0,1]$ 値関数 $u$（$A_-$ で $0$，$A_+$ で $1$）から $h=\frac c3(2u-1)$ とすればよい．
-$g_0=f$ に主張を適用して $h_0$，$g_1=f-h_0$（$|g_1|\le2/3$）に適用して $h_1$（$|h_1|\le\frac13\cdot\frac23$）…と続けると，$|f-\sum_{k\le n}h_k|\le(2/3)^{n+1}$ on $A$，$|h_k|\le\frac13(2/3)^k$．一般の集合 $X$ 上でも一様ノルム $\norm g_\infty\defeq\sup_{x\in X}|g(x)|$ による一様収束（$\lim_{n\to\infty}\norm{S_n-F}_\infty=0$）と Weierstrass の M 判定法（\chref{ch:01} 定義~\ref{def:01-uniform}, 定理~\ref{thm:01-M-test}）は同様に成り立ち，各 $x$ における絶対収束極限 $F=\sum_{k=0}^\infty h_k$ に部分和 $S_n=\sum_{k=0}^nh_k$ が一様収束する．位相空間 $X$ 上の連続関数列の一様収束極限も連続である（$x\in X$, $\varepsilon>0$ に対し $\norm{S_N-F}_\infty<\varepsilon/3$ となる $N$ をとり，$S_N$ の連続性から $|S_N(y)-S_N(x)|<\varepsilon/3$ となる近傍 $U\in\mathcal N_x$ をとれば $|F(y)-F(x)|<\varepsilon$；\chref{ch:01} 定理~\ref{thm:01-unif-limit} と同じ議論）．さらに $|F|\le\sum\frac13(2/3)^k=1$，$F|_A=f$．
+\emph{主張}：$c>0$ と $|g|\le c$ の連続関数 $g\colon A\to\R$ に対し，$X$ 上の連続関数 $h$ で $|h|\le c/3$, $|g-h|\le2c/3$（$A$ 上）となるものがある．実際 $A_\pm\defeq\{x\in A\st\pm g(x)\ge c/3\}$ は $A$ の閉部分集合，したがって $X$ の交わらない閉集合なので，Urysohn の補題による $[0,1]$ 値連続関数 $u$（$A_-$ で $0$，$A_+$ で $1$）から $h\defeq\frac c3(2u-1)$ とおけば $|h|\le c/3$ を満たす．$A$ 上では，$x\in A_+$ なら $h(x)=c/3$ より $0\le g(x)-h(x)\le c-c/3=2c/3$，$x\in A_-$ なら $h(x)=-c/3$ より $-2c/3\le g(x)-h(x)\le0$，$|g(x)|<c/3$ なら $|g(x)-h(x)|\le|g(x)|+|h(x)|<2c/3$ となり，いずれの場合も $|g(x)-h(x)|\le2c/3$ が成り立つ．
+
+$g_0=f$ に主張を適用して $h_0$，$g_1=f-h_0$（$|g_1|\le2/3$）に適用して $h_1$（$|h_1|\le\frac13\cdot\frac23$）…と続けると，$|f-\sum_{k\le n}h_k|\le(2/3)^{n+1}$ on $A$，$|h_k|\le\frac13(2/3)^k$．一般の集合 $X$ 上でも一様ノルム $\norm g_\infty\defeq\sup_{x\in X}|g(x)|$ による一様収束（$\lim_{n\to\infty}\norm{S_n-F}_\infty=0$）と Weierstrass の M 判定法（\chref{ch:01} 定義~\ref{def:01-uniform}, 定理~\ref{thm:01-M-test}）は同様に成り立ち，各 $x$ における絶対収束極限 $F=\sum_{k=0}^\infty h_k$ に部分和 $S_n=\sum_{k=0}^nh_k$ が一様収束する．位相空間 $X$ 上の連続関数列の一様収束極限も連続である（$x\in X$, $\varepsilon>0$ に対し $\norm{S_N-F}_\infty<\varepsilon/3$ となる $N$ をとり，$S_N$ の連続性から $|S_N(y)-S_N(x)|<\varepsilon/3$ となる近傍 $U\in\mathcal N_x$ をとれば $|F(y)-F(x)|<\varepsilon$；\chref{ch:01} 定理~\ref{thm:01-unif-limit} と同じ議論）．さらに $|F|\le\sum_{k=0}^\infty\frac13(2/3)^k=1$，$F|_A=f$．
 \end{proof}
 
 \begin{remark}[閉集合仮定の必要性]
@@ -105,7 +121,7 @@ $g_0=f$ に主張を適用して $h_0$，$g_1=f-h_0$（$|g_1|\le2/3$）に適用
 $X$ が正規，$A$ が閉，$f\colon A\to\R$ が連続ならば，連続な拡張 $F\colon X\to\R$ が存在する．
 \end{corollary}
 \begin{proof}
-$\R\cong(-1,1)$（$t\mapsto\frac2\pi\arctan t$）なので $f\colon A\to(-1,1)$ としてよい．Tietze の拡張定理で $F_0\colon X\to[-1,1]$ をとる．$B=F_0^{-1}(\{\pm1\})$ は $A$ と交わらない閉集合なので，Urysohn の補題で $u|_B=0$, $u|_A=1$ をとり $F=uF_0$ とすれば $|F|<1$ で $F|_A=f$．
+$\R\cong(-1,1)$（$t\mapsto\frac2\pi\arctan t$）なので $f\colon A\to(-1,1)$ としてよい．Tietze の拡張定理で連続拡張 $F_0\colon X\to[-1,1]$ をとる．$B\defeq F_0^{-1}(\{\pm1\})$ は閉集合であり，$F_0|_A=f$ の値が $(-1,1)$ に収まるため $A\cap B=\emptyset$ である．Urysohn の補題で $u\colon X\to[0,1]$ を $u|_B=0$, $u|_A=1$ となるようにとり $F\defeq uF_0$ とおけば，$x\in B$ では $F(x)=0$，$x\notin B$ では $|F_0(x)|<1$ かつ $0\le u(x)\le1$ より $|F(x)|<1$ となるため値域は $(-1,1)$ に収まり，かつ $F|_A=f$ を満たす．
 \end{proof}
 
 \subsection*{\S\ref{sec:05-3} の演習}
