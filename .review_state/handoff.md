@@ -1,18 +1,7 @@
-## Agent 1 (Full)
+## Agent 7 (Proofs)
 - `STATUS: OK`
-- 修正した誤り・仮定漏れ:
-  - `ch02/s03.tex`:
-    - `definition[置換群]`, `def:02-alternating`, `def:02-det`, `thm:02-det-props`: $n\ge 1$・有限次元仮定を明示，`thm:02-det-props`(1) に行列積の乗法性 $\det(AB)=\det A\cdot\det B$ を追記，(4) に $n=1$ の規約を明記。
-    - `remark[相似不変性]`: 未定義の `\GL_n(\K)` を `可逆行列 $P\in M_n(\K)$` に修正。
-    - `prop:02-det-examples`(1), `prop:02-schur-sylvester`: ブロックサイズ $1\le k<n$ および $B,C$ のサイズを明示。
-  - `ch02/s04.tex`:
-    - `def:02-eigen` 直後: 略記 $T-\lambda\defeq T-\lambda\,\id$ を明示。
-    - `prop:02-eigen-indep`: 「高々 $\dim V$ 個」に有限次元仮定を明示。
-    - `lem:02-roots`: `$k\ge 1$` を `整数 $k\ge 1$` に明確化。
-    - `thm:02-eigen-exists`, `definition[最小多項式]`, `thm:02-upper-tri`, `def:02-charpoly`, `thm:02-cayley-hamilton`, `thm:02-diagonalizable`, `thm:02-commuting`: 有限次元仮定（および必要な箇所で $\dim V=n\ge 1$）を明示。
-    - `def:02-charpoly`・`remark[幾何的重複度と代数的重複度の不等式]`: $\K=\R,\C$ 両方で代数的重複度が定義されるよう整合させ，$d_g=n$ 境界ケースを補足。
-    - `ex:02-s4-fib` 略解: $n\ge 1$（および $n=0$）の範囲を明示。
-- `FOR_AGENT_7:`
-  - `ch02/s03.tex`: `lem:02-sign`(2)(3)，`thm:02-det`（存在の $A_n\sqcup A_n\tau$ 分解），`thm:02-det-props`(2)(4)，`cor:02-det-row-ops` の行間を補完。
-  - `ch02/s04.tex`: `prop:02-eigen-indep`（直和性），`prop:02-polynomial`(1)（一意性），`thm:02-upper-tri`（$\tilde T$ からの引き戻し），`thm:02-cayley-hamilton`（帰納ステップ），`thm:02-commuting`(3)（$m_{T|_W}\mid m_T$）の行間を補完。
+- 行間を埋めた証明リスト:
+  - `ch02/s03.tex`: `lem:02-sign`(2)(3)（逆転対の全場合分け・$n=1$ 基底と $(\sigma(n)\ n)^2=\id$），`thm:02-det`（存在の $S_n=A_n\sqcup A_n\tau$ 分解），`thm:02-det-props`(2)(3)(4)（$\omega(v_1,\dots,v_n)\ne 0$ の根拠・$\sgn\sigma^{-1}=\sgn\sigma$・$\tilde\sigma\in S_{n-1}$ との全単射対応），`cor:02-det-row-ops`（行基本変形 (1)–(3) の明示的導出）。
+  - `ch02/s04.tex`: `prop:02-eigen-indep`（一次独立性からの矛盾と直和性の証明），`prop:02-polynomial`(1)（除法の基底と次数比較による一意性），`thm:02-upper-tri`（$n=1$ 基底と商空間基底からの引き戻し），`thm:02-cayley-hamilton`（$P_k|_{W_k}=0$ の完全な帰納ステップ），`thm:02-commuting`(3)（$m_{T|_W}\mid m_T$ による制限の対角化可能性）。
+- エスカレーション: なし（命題の仮定漏れ・誤りは検出されず）。
 - `NEW_ISSUE_PROPOSAL:` なし

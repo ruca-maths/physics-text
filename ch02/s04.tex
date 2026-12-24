@@ -35,7 +35,9 @@ $T\in\End(V)$, $\lambda\in\K$ について
 相異なる固有値 $\lambda_1,\dots,\lambda_m$ に属する固有ベクトル $v_1,\dots,v_m$ は一次独立である．したがって $E(\lambda_1,T)+\dots+E(\lambda_m,T)$ は直和であり，とくに $V$ が有限次元ならば $T$ の相異なる固有値は高々 $\dim V$ 個である．
 \end{proposition}
 \begin{proof}
-一次従属と仮定し，補題~\ref{lem:02-dependence} により $v_k=\sum_{j<k}a_jv_j$ となる最小の $k$ をとる（$v_1,\dots,v_{k-1}$ は一次独立）．$T-\lambda_k$ を作用させると $0=\sum_{j<k}a_j(\lambda_j-\lambda_k)v_j$ で，$a_j=0$（$j<k$），$v_k=0$ となり矛盾．
+一次従属と仮定し，補題~\ref{lem:02-dependence} により $v_k=\sum_{j<k}a_jv_j$ となる最小の $k\ge 2$ をとる（最小性より $v_1,\dots,v_{k-1}$ は一次独立）．両辺に $T-\lambda_k$ を作用させると $(T-\lambda_k)v_k=0$ かつ $(T-\lambda_k)v_j=(\lambda_j-\lambda_k)v_j$ より $0=\sum_{j<k}a_j(\lambda_j-\lambda_k)v_j$ を得る．$v_1,\dots,v_{k-1}$ の一次独立性から $a_j(\lambda_j-\lambda_k)=0$（$\forall j<k$）であり，$\lambda_j\ne\lambda_k$ より $a_j=0$，ゆえに $v_k=0$ となり固有ベクトルの定義に反する．
+
+次に $u_1+\dots+u_m=0$（$u_r\in E(\lambda_r,T)$）とする．もし $u_r\ne 0$ となる項が存在すれば，非零な $u_r$ たちは相異なる固有値に属する固有ベクトルなので前半より一次独立となり矛盾する．よって $u_1=\dots=u_m=0$ であり和は直和となる．有限次元では一次独立なベクトルの個数が $\dim V$ 以下であるから，相異なる固有値は高々 $\dim V$ 個である．
 \end{proof}
 
 \subsection{多項式環}
@@ -61,7 +63,7 @@ $\K$ 係数の\textbf{多項式}は，有限個を除き $0$ である係数の�
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $\deg p$ の帰納法：$\deg p\ge\deg q$ ならば $p-(c/d)z^{\deg p-\deg q}q$（$c,d$ は最高次係数）は次数が下がる．一意性は $(s-s')q=r'-r$ の次数比較．
+\item $\deg p$ の帰納法：$\deg p<\deg q$ ならば $s=0$, $r=p$ でよい．$\deg p\ge\deg q$ ならば $p-(c/d)z^{\deg p-\deg q}q$（$c,d$ はそれぞれ $p,q$ の最高次係数）は次数が $\deg p$ より真に小さく，帰納法の仮定が適用できる．一意性：$p=sq+r=s'q+r'$（$\deg r,\deg r'<\deg q$）とすると $(s-s')q=r'-r$．もし $s\ne s'$ ならば $\deg((s-s')q)=\deg(s-s')+\deg q\ge\deg q$ となるが，$\deg(r'-r)\le\max(\deg r,\deg r')<\deg q$ に反する．よって $s=s'$, $r=r'$．
 \item $I$ の $0$ でない元で次数最小のもの $g$（モニックに正規化）をとる．$p\in I$ を $g$ で割った余りは $I$ に属し次数が $\deg g$ 未満なので $0$．
 \item $I=p_1\K[z]+p_2\K[z]=g\K[z]$ とすると $g$ は $p_1,p_2$ を割り切るので定数で $g=1$．後半：$a_kp_1+b_kp_k=1$（$k\ge2$）を掛け合わせると $1=c\,p_1+(\prod_kb_k)p_2\cdots p_m$ の形になる．
 \end{enumerate}
@@ -151,7 +153,7 @@ $\K=\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする�
 を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい（さらに各固有値が対角成分に現れる回数は，次の定義~\ref{def:02-charpoly} で定める代数的重複度に等しい）．
 \end{theorem}
 \begin{proof}
-$\dim V$ の帰納法．固有値 $\lambda$ と固有ベクトル $v_1$ をとり，$U=\spn(v_1)$ とし，$V/U$ 上の誘導作用素 $\tilde T$ に帰納法の仮定を適用して上三角基底 $(v_2+U,\dots,v_n+U)$ を得る．$Tv_k\in\spn(v_1,\dots,v_k)$ となる．任意の $v\in V$ に対し $v+U=\sum_{k=2}^n c_k(v_k+U)$ と書けるため $v-\sum_{k=2}^n c_k v_k\in U=\spn(v_1)$ であり，$(v_1,\dots,v_n)$ は $V$ を張る $n=\dim V$ 個の列ゆえ基底である．上三角行列 $A$ について $\det(A-\mu)=\prod(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\mu$ はある $a_{jj}$．
+$n=\dim V$ に関する帰納法による．$n=1$ のときは任意の非零ベクトル $v_1$ が基底をなし自明である．$n\ge 2$ とし，定理~\ref{thm:02-eigen-exists} により固有値 $\lambda$ と固有ベクトル $v_1$ をとる．$U\defeq\spn(v_1)$ は $T$ 不変なので商空間 $V/U$（次元 $n-1$）上に誘導作用素 $\tilde T$ が定まり，帰納法の仮定から $\tilde T$ に対する上三角基底 $(v_2+U,\dots,v_n+U)$ がとれる．各 $k\ge 2$ に対し $\tilde T(v_k+U)=Tv_k+U\in\spn(v_2+U,\dots,v_k+U)$ であるから，ある $c_2,\dots,c_k\in\C$ について $Tv_k-\sum_{j=2}^k c_j v_j\in U=\spn(v_1)$，すなわち $Tv_k\in\spn(v_1,\dots,v_k)$ となる（$k=1$ では $Tv_1=\lambda v_1\in\spn(v_1)$）．また任意の $v\in V$ に対し $v+U=\sum_{k=2}^n d_k(v_k+U)$ と書けるため $v-\sum_{k=2}^n d_k v_k\in U=\spn(v_1)$ となり，$(v_1,\dots,v_n)$ は $V$ を張る $n=\dim V$ 個の列ゆえ基底である．上三角表現行列 $A$ について $\det(A-\mu I)=\prod_{j=1}^n(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\det(A-\mu I)=0\Leftrightarrow\mu$ はある $a_{jj}$ に等しい．
 \end{proof}
 
 \begin{proposition}[実作用素の不変部分空間と実ブロック上三角化]\label{prop:02-real-upper-tri}
@@ -194,8 +196,9 @@ $\K=\R,\C$ のいずれにおいても，任意の固有値 $\lambda\in\sigma(T)
 $\K=\R$ または $\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．任意の $T\in\End(V)$ は $\chi_T(T)=0$ を満たす．したがって $m_T\mid\chi_T$．
 \end{theorem}
 \begin{proof}
-$\K=\C$：上三角基底 $(v_1,\dots,v_n)$ と対角成分 $\lambda_1,\dots,\lambda_n$ をとる．$(T-\lambda_1)\cdots(T-\lambda_k)$ が $\spn(v_1,\dots,v_k)$ を $0$ に写すことを $k$ の帰納法で示す：$(T-\lambda_k)v_k\in\spn(v_1,\dots,v_{k-1})$ で，$T-\lambda_j$ たちは可換．$k=n$ で $\chi_T(T)=0$．
-$\K=\R$：表現行列を複素行列とみなせば特性多項式は同じなので，$\C^n$ 上の結果を適用する．
+$\K=\C$：定理~\ref{thm:02-upper-tri} より上三角基底 $(v_1,\dots,v_n)$ と対角成分 $\lambda_1,\dots,\lambda_n$ をとる．$P_k\defeq(T-\lambda_1)\cdots(T-\lambda_k)$ が $W_k\defeq\spn(v_1,\dots,v_k)$ を $0$ に写すことを $k$ の帰納法で示す．$k=1$ では $Tv_1=\lambda_1 v_1$ より $P_1 v_1=(T-\lambda_1)v_1=0$．$k\ge 2$ で $P_{k-1}|_{W_{k-1}}=0$ と仮定すると，$j<k$ に対しては $T-\lambda_i$ たちの可換性から $P_k v_j=(T-\lambda_k)P_{k-1}v_j=0$ であり，$v_k$ に対しては上三角性より $Tv_k-\lambda_k v_k\in W_{k-1}$ ゆえ $P_k v_k=P_{k-1}(T-\lambda_k)v_k=0$ となる．よって $P_k|_{W_k}=0$．$k=n$ で $\chi_T(T)=P_n=0$ を得て，命題~\ref{prop:02-minpoly}(1) より $m_T\mid\chi_T$ が従う．
+
+$\K=\R$：基底を固定して $T$ の表現行列 $A\in M_n(\R)$ を $M_n(\C)$ の元とみなせば $\chi_A(z)$ は同じ実係数多項式なので，$\C^n$ 上の結果より $\chi_A(A)=0$，したがって $\chi_T(T)=0$ および $m_T\mid\chi_T$ を得る．
 \end{proof}
 
 \begin{theorem}[対角化可能性]\label{thm:02-diagonalizable}
@@ -233,7 +236,7 @@ $\K=\C$，$V$ を有限次元線形空間とし，$\mathcal F\subset\End(V)$ の
 \begin{enumerate}
 \item $\dim V$ の帰納法．$\mathcal F$ のすべての元がスカラー倍ならば任意の $v\ne0$ でよい．そうでなければスカラー倍でない $S\in\mathcal F$ と固有値 $\lambda$ をとると，$E=E(\lambda,S)$ は $0$ でも $V$ でもなく，$T\in\mathcal F$, $v\in E$ について $S(Tv)=TSv=\lambda Tv$ から $E$ は $T$ 不変．$\{T|_E\}$ に帰納法の仮定を適用する．
 \item (1) の共通固有ベクトル $v_1$ について，$V/\spn(v_1)$ 上の誘導作用素は互いに可換で，定理~\ref{thm:02-upper-tri} の証明と同様に帰納法．
-\item $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので $V=\bigoplus_\lambda E(\lambda,S)$ で，$S$ がスカラー倍でないことから各成分の次元は $\dim V$ より真に小さい．各成分は $\mathcal F$ 不変で（(1) の証明と同じ計算），対角化可能な作用素の不変部分空間への制限は対角化可能（最小多項式が $m_T$ を割り切り重根をもたない）．各成分に帰納法の仮定を適用し，得られた基底を合わせればよい．
+\item $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので定理~\ref{thm:02-diagonalizable}(b) より $V=\bigoplus_\lambda E(\lambda,S)$ であり，$S$ がスカラー倍でないことから各成分 $W=E(\lambda,S)$ は $0<\dim W<\dim V$ を満たす．各成分 $W$ は $\mathcal F$ 不変である（(1) の証明と同じ計算）．さらに任意の $T\in\mathcal F$ について $m_T(T|_W)=m_T(T)|_W=0$ なので，命題~\ref{prop:02-minpoly}(1) より $m_{T|_W}\mid m_T$ となり，$m_T$ が重根をもたないことから $m_{T|_W}$ も重根をもたず，定理~\ref{thm:02-diagonalizable}(d) により $T|_W$ は対角化可能である．各成分 $W$ に帰納法の仮定を適用し，得られた基底を合わせればよい．
 \end{enumerate}
 \end{proof}
 

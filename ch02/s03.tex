@@ -30,8 +30,8 @@ $\sigma\in S_n$ について
 \begin{proof}
 \begin{enumerate}
 \item $\sgn(\sigma\tau)=\prod_{i<j}\frac{\sigma\tau(j)-\sigma\tau(i)}{\tau(j)-\tau(i)}\cdot\prod_{i<j}\frac{\tau(j)-\tau(i)}{j-i}$．第 1 因子は，$\{i,j\}\mapsto\{\tau(i),\tau(j)\}$ が非順序対の全単射で，各因子 $\frac{\sigma(b)-\sigma(a)}{b-a}$ が $a,b$ の入れ替えで不変なので $\sgn\sigma$ に等しい．
-\item $(k\ l)$（$k<l$）について，符号が変わる因子は $(k,l)$ と，$k<m<l$ に対する $(k,m),(m,l)$ の組で，後者は偶数個なので積は $-1$．
-\item $n$ についての帰納法：$\sigma(n)\ne n$ ならば $(\sigma(n)\ n)\sigma$ は $n$ を固定し，$S_{n-1}$ の元として互換の積．(1)(2) から符号の公式．
+\item $\tau=(k\ l)$（$k<l$）に対し，$1\le i<j\le n$ の各対を場合分けする．$\{i,j\}\cap\{k,l\}=\emptyset$ のとき因子は不変である．$m<k$ に対しては $\tau(k)=l>m$ かつ $\tau(l)=k>m$ なので $(m,k),(m,l)$ のいずれも順序が保たれ，$m>l$ に対する $(k,m),(l,m)$ も同様である．一方，$k<m<l$ に対しては $\tau(k)=l>m=\tau(m)$ かつ $\tau(m)=m>k=\tau(l)$ より $(k,m)$ と $(m,l)$ の両方が逆転対となり，組ごとに $(-1)^2=+1$ を寄与する．残る $(k,l)$ は $\tau(k)=l>k=\tau(l)$ より逆転対となるため，全体として $\sgn\tau=-1$ である．
+\item $n$ についての帰納法による．$n=1$ のとき $\sigma=\id$ は $0$ 個の互換の空積であり $\sgn\id=(-1)^0=1$．$n\ge 2$ とし，$\sigma(n)=n$ ならば $\sigma$ は $\{1,\dots,n-1\}$ の置換とみなせて帰納法の仮定が適用できる．$\sigma(n)\ne n$ ならば $\sigma'\defeq(\sigma(n)\ n)\sigma$ は $\sigma'(n)=n$ を満たすので帰納法の仮定より互換の積に書け，左から $(\sigma(n)\ n)$ を掛ければ（$(\sigma(n)\ n)^2=\id$）$\sigma$ も互換の積となる．後半の符号の公式は (1)(2) から $\sgn\sigma=\prod_{i=1}^r\sgn\tau_i=(-1)^r$ として従う．
 \end{enumerate}
 \end{proof}
 
@@ -90,7 +90,7 @@ $\dim V=n$, $(e_1,\dots,e_n)$ を $V$ の基底とする．
 \]
 添字に重複があれば交代性で $0$．重複がなければ $i_k=\sigma(k)$ となる $\sigma\in S_n$ があり，補題~\ref{lem:02-alternating-basic}(2) から $\omega(e_{\sigma(1)},\dots,e_{\sigma(n)})=\sgn\sigma$．
 
-\emph{存在．} 右辺の式で $\omega$ を定義する．多重線形性は明らか．$\omega(e_1,\dots,e_n)$ は $\sigma=\id$ の項のみで $1$．交代性：$v_k=v_l$（$k<l$）とし $\tau=(k\ l)$ とする．$\sigma\mapsto\sigma\tau$ は $S_n$ の全単射で $\sgn(\sigma\tau)=-\sgn\sigma$ であり，$a_{ik}=a_{il}$ から $\prod_ja_{\sigma\tau(j)j}=\prod_ja_{\sigma(j)j}$．よって偶置換の集合 $A_n$ 上の和と $A_n\tau$ 上の和が打ち消し合う．
+\emph{存在．} 右辺の式で $\omega$ を定義する．各変数 $v_j$ に関する成分 $a_{ij}$ がちょうど 1 次ずつ現れるため多重線形性は明らかであり，$\omega(e_1,\dots,e_n)$ は $\sigma=\id$ の項のみが $1$ で他は $0$ となる．交代性：$v_k=v_l$（$k<l$）とし $\tau=(k\ l)$ とおく．偶置換の集合を $A_n\defeq\{\sigma\in S_n\st\sgn\sigma=+1\}$ とすると，補題~\ref{lem:02-sign}(1)(2) より $\sgn(\sigma\tau)=-\sgn\sigma$ であり $\tau^2=\id$ ゆえ，$\sigma\mapsto\sigma\tau$ は $A_n$ から奇置換の集合 $A_n\tau=S_n\setminus A_n$ への全単射を与える（すなわち $S_n=A_n\sqcup A_n\tau$）．さらに $a_{ik}=a_{il}$（$\forall i$）より $\prod_ja_{\sigma\tau(j)j}=\prod_ja_{\sigma(j)j}$ であるから，$S_n$ 上の和において $\sigma\in A_n$ の項と $\sigma\tau\in A_n\tau$ の項が互いに打ち消し合い $\omega(v_1,\dots,v_n)=0$ となる．
 
 $\dim\Lambda^n(V^*)=1$：任意の $\omega'$ は一意性の議論により $\omega'=\omega'(e_1,\dots,e_n)\,\omega$．
 \end{proof}
@@ -136,9 +136,9 @@ $V$ を有限次元線形空間（$\dim V=n\ge 1$）とし，$S,T\in\End(V)$, $A
 \begin{proof}
 \begin{enumerate}
 \item $\omega(STv_1,\dots)=\det S\,\omega(Tv_1,\dots)=\det S\det T\,\omega(v_1,\dots)$．
-\item 可逆ならば (1) から $\det T\det T^{-1}=1$．可逆でなければ $\ker T\ne0$ の元 $v_1\ne0$ を基底 $(v_j)$ に延長すると $\omega(Tv_1,\dots)=0$ で，$\omega(v_1,\dots)\ne0$（補題~\ref{lem:02-alternating-basic} の逆：基底での値が $0$ ならば $\omega=0$）なので $\det T=0$．
-\item 公式で $\sigma\mapsto\sigma^{-1}$ と置き換えると $\prod_ja_{\sigma(j)j}=\prod_ia_{i\sigma^{-1}(i)}$，$\sgn\sigma^{-1}=\sgn\sigma$．
-\item 第 $j$ 列 $\sum_ia_{ij}e_i$ について線形性で展開すると $\det A=\sum_ia_{ij}\det B_i$（$B_i$ は第 $j$ 列を $e_i$ で置き換えた行列）．$B_i$ の第 $j$ 列を隣接列との入れ替え $j-1$ 回で第 1 列に，第 $i$ 行を隣接行との入れ替え $i-1$ 回で第 1 行に移すと（(3) により行の入れ替えでも符号が変わる），第 1 列が $e_1$ で右下が $A_{ij}$ の行列 $C$ を得て，$\det B_i=(-1)^{i+j}\det C$．$C$ の公式で $c_{\sigma(1)1}\ne0$ となるのは $\sigma(1)=1$ のときのみで，その和は $\det A_{ij}$．行に関する展開は (3) による．
+\item 可逆ならば (1) から $\det T\det T^{-1}=\det\id=1$ より $\det T\ne0$ かつ $\det T^{-1}=(\det T)^{-1}$．逆に可逆でなければ $\ker T\ne\{0\}$ ゆえ $v_1\in\ker T\setminus\{0\}$ をとり，$V$ の基底 $(v_1,\dots,v_n)$ に延長する．$Tv_1=0$ より $\omega(Tv_1,\dots,Tv_n)=0$ である一方，定理~\ref{thm:02-det} により任意の交代 $n$ 重線形形式は基底での値で一意に定まるため $\omega\ne0$ から $\omega(v_1,\dots,v_n)\ne0$ である．よって定義~\ref{def:02-det} から $\det T=0$．
+\item 定義~\ref{def:02-det} の和で $\sigma\mapsto\sigma^{-1}$（$S_n$ の全単射）と変数変換すると，$\prod_{j=1}^na_{\sigma(j)j}=\prod_{i=1}^na_{i\sigma^{-1}(i)}$ であり，補題~\ref{lem:02-sign}(1) より $\sgn(\sigma)\sgn(\sigma^{-1})=\sgn(\id)=1$ ゆえ $\sgn\sigma^{-1}=\sgn\sigma$．したがって $\det A=\det A^{\mathsf T}$．
+\item $n=1$ では明らか．$n\ge 2$ とし，第 $j$ 列 $\sum_ia_{ij}e_i$ について線形性で展開すると $\det A=\sum_ia_{ij}\det B_i$（$B_i$ は第 $j$ 列を $e_i$ で置き換えた行列）を得る．$B_i$ の第 $j$ 列を隣接列との入れ替え $j-1$ 回で第 1 列に，第 $i$ 行を隣接行との入れ替え $i-1$ 回で第 1 行に移すと（(3) により行の入れ替えでも符号が変わる），第 1 列が $e_1$ で右下 $(n-1)\times(n-1)$ ブロックが $A_{ij}$ の行列 $C$ を得て，$\det B_i=(-1)^{(i-1)+(j-1)}\det C=(-1)^{i+j}\det C$．$C$ の成分公式で $c_{\sigma(1)1}\ne0$ となるのは $\sigma(1)=1$（$c_{11}=1$）のときに限る．$\sigma(1)=1$ を満たす $\sigma\in S_n$ は $\tilde\sigma(m)\defeq\sigma(m+1)-1$ により $\tilde\sigma\in S_{n-1}$ と全単射に対応し，$\sgn\sigma=\sgn\tilde\sigma$（逆転対の個数が一致）ゆえ $\det C=\sum_{\tilde\sigma\in S_{n-1}}\sgn\tilde\sigma\prod_{m=1}^{n-1}(A_{ij})_{\tilde\sigma(m)m}=\det A_{ij}$ となる．行に関する展開は (3) を $A^{\mathsf T}$ に適用して得る．
 \item $b=\sum_kx_ka_k$（$a_k$ は $A$ の列）を第 $j$ 列に代入すると，交代性により $k\ne j$ の項は消え $\det A^{(j)}=x_j\det A$．
 \end{enumerate}
 \end{proof}
@@ -161,7 +161,7 @@ $V$ を有限次元線形空間（$\dim V=n\ge 1$）とし，$S,T\in\End(V)$, $A
 したがって掃き出し法で上三角行列に変形すれば，行列式は対角成分の積に変形で生じた因子を掛けたものとして計算できる（計算量 $O(n^3)$；成分の公式は $n!$ 項の和である）．
 \end{corollary}
 \begin{proof}
-(3) による行についての交代多重線形性から．
+定理~\ref{thm:02-det-props}(3) により $\det A$ は $A$ の行ベクトルについても交代 $n$ 重線形形式である．したがって，(1) は補題~\ref{lem:02-alternating-basic}(1) から，(2) は多重線形性から直ちに従う．(3) については，第 $k$ 行に第 $l$ 行（$l\ne k$）の $c$ 倍を加えた行列の行列式を第 $k$ 行の線形性で展開すると，$\det A$ に「第 $k$ 行と第 $l$ 行が一致する行列の行列式の $c$ 倍」が加わるが，後者は交代性により $0$ となる．
 \end{proof}
 
 \begin{proposition}[余因子行列]\label{prop:02-adjugate}
