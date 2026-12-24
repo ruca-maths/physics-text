@@ -67,6 +67,10 @@ $w=0$ は自明．$w\ne0$ とし $u=v-\frac{\ip wv}{\norm w^2}w$（$v$ から $w
 (1)(2) 展開する．(3) $\norm{v+cw}^2=\norm v^2+\norm w^2+2\Re(c\ip vw)$（$|c|=1$）を $c=1,-1,\ii,-\ii$ について組み合わせる：$\norm{v+w}^2-\norm{v-w}^2=4\Re\ip vw$，$\norm{v+\ii w}^2-\norm{v-\ii w}^2=4\Re(\ii\ip vw)=-4\Im\ip vw$．よって $\ip vw=\frac14\bigl(\norm{v+w}^2-\norm{v-w}^2\bigr)-\frac{\ii}4\bigl(\norm{v+\ii w}^2-\norm{v-\ii w}^2\bigr)$．
 \end{proof}
 
+\begin{counterexample}[中線定理を満たさないノルムは内積から誘導されない]
+$\R^2$ 上の関数 $\norm{(x_1,x_2)}_1\defeq |x_1|+|x_2|$ は正定値性・斉次性 $\norm{av}_1=|a|\norm{v}_1$・三角不等式を満たす（ノルムをなす）が，$v=(1,0)$，$w=(0,1)$ に対して $\norm{v+w}_1^2+\norm{v-w}_1^2=2^2+2^2=8$ である一方 $2\norm{v}_1^2+2\norm{w}_1^2=2+2=4\ne 8$ となる．したがって命題~\ref{prop:02-polarization}(2) の中線定理が破れるため，$\norm{\cdot}_1$ は $\R^2$ 上のいかなる内積からも誘導されない．
+\end{counterexample}
+
 \subsection{正規直交基底}
 
 内積空間では，基底ベクトルを互いに直交かつ単位長に選ぶことで，座標展開や内積・ノルムの計算が著しく簡潔になる．
@@ -167,6 +171,10 @@ $V$ を有限次元内積空間，$U\subset V$ を部分空間とする．
 \begin{remark}
 Riesz の表現定理により，内積空間 $V$ は双対空間 $V^*$ と\textbf{共役線形}\index{きょうやくせんけい@共役線形}に同一視される（すなわち写像 $\Phi\colon V\to V^*$, $\Phi(u)=\ip u\cdot$ が $\Phi(au+bv)=\bar a\Phi(u)+\bar b\Phi(v)$ を満たす全単射である）：$u\mapsto\ip u\cdot$．物理の bra $\langle u|$ はこの汎関数である．無限次元では，完備性（Hilbert 空間）と有界性の仮定の下で同じ定理が成り立つ（\chref{ch:09}）．
 \end{remark}
+
+\begin{counterexample}[無限次元では $V=U\oplus U^\perp$ が一般には成り立たない]
+例~\ref{ex:02-inner-examples}(2) の無限次元実内積空間 $V=C([-1,1];\R)$（$\ip fg=\int_{-1}^1 f(x)g(x)\,\dd x$）において，部分空間 $U\defeq\{f\in V\st f(0)=0\}$ を考える（定数関数 $1\notin U$ ゆえ $U\subsetneq V$）．任意の $g\in U^\perp$ に対し $f(x)\defeq x^2 g(x)$ は $U$ に属するので $0=\ip fg=\int_{-1}^1 x^2 g(x)^2\,\dd x$ を得る．非負連続関数 $x^2 g(x)^2$ に \chref{ch:01} 演習~\ref{ex:01-s6-zero} を適用すればすべての $x\in[-1,1]$ で $x^2 g(x)^2=0$，ゆえに $x\ne 0$ で $g(x)=0$ となり，$g$ の連続性から $g\equiv 0$ である．したがって $U^\perp=\{0\}$ であり，$U\oplus U^\perp=U\subsetneq V$ かつ $(U^\perp)^\perp=V\ne U$ となって定理~\ref{thm:02-projection}(1) の有限次元仮定が本質的であることがわかる．
+\end{counterexample}
 
 \begin{physics}[量子状態の確率振幅・射影測定と Dirac 記法]
 量子力学（\chref{ch:54}）では物理系の純粋状態が単位ベクトル $\psi$（$\norm\psi=1$）で表され，内積 $\ip\varphi\psi$ が遷移確率振幅，$|\ip\varphi\psi|^2$ が遷移確率を与える（Born 則）．Cauchy--Schwarz の不等式（定理~\ref{thm:02-cs}）は確率が $0\le|\ip\varphi\psi|^2\le1$ に収まることを保証し，Parseval の等式（命題~\ref{prop:02-orthonormal}(3)）は正規直交基底に関する確率の総和が $1$ になることを表す．また部分空間 $U$ への直交射影 $P_U$ は理想的な射影測定による状態変化を記述し，Riesz の表現定理が Dirac の ket $\ket{u}$ と bra $\bra{u}=\ip{u}{\cdot}$ の対応に数学的根拠を与える．
