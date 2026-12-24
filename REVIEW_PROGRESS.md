@@ -1267,3 +1267,15 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch16/s06.tex`（\S 16.6 富田--竹崎のモジュラー理論，194 行；続く Batch 66 の `ch16/s07.tex`〜`ch16/s99.tex` 計 191 行で第 16 章完結予定）の Agent 2 から開始
+
+### Batch 65: `ch16/s06.tex`（\S 16.6 富田--竹崎のモジュラー理論）
+- **Open Issues (ch16)**: 0 件（`gh issue list` 実測確認済み）
+- [x] Agent 2（構成・記述品質）
+- [ ] Agent 3（不足内容の確認・補完）
+- [ ] Agent 1 (Full)（厳密性監査・誤り検証）
+- [ ] Agent 7（証明の行間埋め）
+- [ ] Agent 6（具体例・反例作成）
+- [ ] Agent 4（図の探索・TikZ 作成）
+- [ ] Agent 5（構造化・箇条書き整形）
+- [ ] Agent 8（日本語推敲）
+- [ ] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
