@@ -44,4 +44,16 @@
   - `ch03/s06.tex` `ex:03-s6-ball-volume`: $t=\pm1$（$r=0$）の断面が 1 点（$(n-1)$ 次元体積 $0$）である旨の補足．
 - `NEW_ISSUE_PROPOSAL:` なし（既存ラベルはすべて保持，`active_issues.md` の Open Issues は 0 件）．
 
-
+### Agent 7（証明の行間埋め）
+- `STATUS: OK`
+- 実施内容:
+  - `ch03/s05.tex`:
+    - `thm:03-poincare`: コンパクト線分 $K=\{tx\st t\in[0,1]\}$ と閉集合 $C=\R^n\setminus U$ の最小距離 $\delta>0$（$U=\R^n$ の場合も処理）から $0<r<\delta$ で全 $y\in\bar B(x,r)$・$t\in[0,1]$ に対し $ty\in U$ を示す議論，偏微分・連鎖律・基本定理および $\varphi\in C^2(U)$ の根拠を補完．
+    - `ex:03-s5-frullani`: $\psi(u)=(e^u-1)/u$ を用いた $x=1$ での $C^\infty$ 拡張，$[0,\frac12]$ と $[\frac12,1]$ の区間分割，任意の上界 $T$ を含む $[t_0,T]$ 上での優関数評価（$e>2\Rightarrow 1/\log2>1$）と置換 $y=1/x$ による `thm:03-leibniz-improper` 適用を明示．
+    - その他 `thm:03-leibniz`, `cor:03-leibniz-limits`, `thm:03-leibniz-improper`, `thm:03-arclength`, `prop:03-frenet`, `prop:03-reparam`, `prop:03-scalar-line`, `prop:03-gradient-line`, `thm:03-potential`, `prop:03-homotopy-line`, `ex:03-s5-helix` の飛躍箇所（$\varepsilon$-$\delta$，Cauchy--Schwarz，逆向き曲線，局所定数から定数への議論，微分計算）を補完．
+  - `ch03/s06.tex`:
+    - `prop:03-jordan`(3): 有限個の閉矩形の和が閉集合であることから $\bar E\subset\bigcup_{Q\cap E\ne\emptyset}Q$ が出る論理，および逆方向のコンパクト性・開被覆・Lebesgue 数（`lem:03-lebesgue-number`）による $|E|=0$ の導出を補完．(1)(2)(4) と後半の体積 $0$ 集合上の積分評価も補完．
+    - `ex:03-s6-ball-volume`: $t=\pm1$（$r=0$）の断面が 1 点 $\{0\}$ で $(n-1)$ 次元体積 $0$ である旨，$s=t^2$ による Beta 関数への置換，および $n=1$ 基底と帰納段階の計算を補完．
+    - その他 `lem:03-volume-additive`, `prop:03-riemann-basic`, `prop:03-riemann-sum`（共通細分での $U(P,f)-U(P_0,f)$ 評価・帯状領域評価，`\#P_{0,j}` 記法統一）, `prop:03-null-examples`, `thm:03-lebesgue-criterion`, `thm:03-fubini`, `cor:03-iterated`, `ex:03-s6-cantor`, `ex:03-s6-order` の行間を補完．
+- 既存 `\label{...}` はすべて保持．命題・定義本文への変更なし．
+- `NEW_ISSUE_PROPOSAL:` なし．
