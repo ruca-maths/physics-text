@@ -2250,3 +2250,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：(a) `B10` は本文が手元になく，Chandrasekhar 限界の値があるか確かめていない（値は数値計算で確認）．(b) `R06` \S3.6.5 の Shapiro 遅延の式は，節があることだけを目次で確認．(c) 中性子星の質量の上限 $2$--$3\,M_\odot$ は出典がない
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch43` の Agent 2 から開始
+
+### Batch 112: `ch43/s00.tex`〜`s08.tex`・`s99.tex`（章全体），`ch76/s04.tex` の 1 か所（印刷番号は第 46 章．正規双曲型作用素・Riesz 超関数・Hadamard 係数・エネルギー評価・Cauchy 問題・Green 作用素・因果伝播子・反 de Sitter 時空）【ch43 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch43`）
+- **Open Issues (ch43)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8fbf755（`review/claude-ch42b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch43_wave_equations_lorentzian.tex`)**: 略解込み（20 ページ）・略解なし（18 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch43/s00`: 17 行；`ch43/s01`: 46 行，labels 5；`ch43/s02`: 78 行，labels 8；`ch43/s03`: 81 行，labels 6；`ch43/s04`: 100 行，labels 7；`ch43/s05`: 82 行，labels 6；`ch43/s06`: 45 行，labels 5；`ch43/s07`: 80 行，labels 6；`ch43/s08`: 64 行，labels 3；`ch43/s99`: 93 行，labels 6）．新設ラベル：`def:43-riesz-curved`，`eq:43-riesz-curved`，`lem:43-green-extension`
+- **主な修正**: `prop:43-lorentzian-dirac`：$(D-m)\psi=f$ では質量項の符号が逆（$D^2=-\Box+R/4$ なので $\Box+m^2$ になる）→ $(\ii D-m)\psi=f$．`ch76/s04` の注意も合わせた／`thm:43-symplectic`：$\sigma$ が Cauchy 超曲面によらないことは，一つの時間関数の保存則だけでは出ない → 第 1 の公式と完全系列から導いた．$\sigma=-\Omega_\Sigma$ を明記，複素束で反対称なのは $\Re\sigma$／`thm:43-heat-kernel`：符号を決めていなかった引用を証明に替え，$V^1_x(x)=\frac16R+B$／尾が生じる条件：曲率があるだけでは足りない／`prop:43-hadamard-existence`：$(x,y)$ についての滑らかさ（$s=0$ で特異な方程式）／`thm:43-green` の連続性：引用した定理は別の主張 → 開写像定理による証明／`thm:43-cauchy`：局所解の貼り合わせを一度にまとめ，未来側と過去側の接続を補った／`lem:43-green-extension`：$C^\infty_\pm$ への拡張を補題に／反 de Sitter 時空の注意：境界条件を選ぶ必要があるのは $0\le\nu^2<1$ のときだけ／`thm:43-riesz`(2) の壊れた文，$n=2,3$ の場合／`ex:43-end-ads2-boundary`(2)：主張の範囲が略解の解と合わない／`ex:43-end-kg-huygens-failure`：係数 $c\ne0$／`fig:43-huygens-tail`，`fig:43-domain-dependence`，`fig:43-ads-conformal`／引用：`R19` の定理番号（系 2.4.12・命題 2.5.1，命題 3.4.8，命題 3.2.5・補題 3.2.10，\S3.5），光錐を境界にもつ領域の発散定理は `R22` 定理 3.7.4，対称双曲型系は `R22` 定理 3.7.7，`R11` の誤引用は `prop:41-stable-temporal`
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Breitenlohner--Freedman 1982 と Ishibashi--Wald 2004 は `refs.bib` にも手元にもなく，原文と照合していない（質量による場合分けは本文の式から導いた）
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `rem:14-friedrichs-hyp` が時間に依存する係数の場合に引く `R12` \S2 には該当する定理が見当たらない（`R22` \S3.7 が合う）．`ch14` の番で直す．「光円錐」と「光錐」が章によって混在している
+- **次セッション開始地点**: `ch44` の Agent 2 から開始

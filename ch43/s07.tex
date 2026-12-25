@@ -5,7 +5,22 @@
 $G\defeq G_+-G_-\colon C^\infty_c(M;E)\to C^\infty_{\mathrm{sc}}(M;E)$ を\textbf{因果伝播子}（Pauli--Jordan 関数）という．$\supp Gf\subset J(\supp f)$ なので値は $C^\infty_{\mathrm{sc}}$ に入る．
 \end{definition}
 
-Green 作用素は台が「過去コンパクト」な切断にも拡張される：$C^\infty_{+}$ を，あるコンパクト集合 $K$ について台が $J^+(K)$ に含まれる切断の空間とし，$f\in C^\infty_+$ について $G_+f$ を，$K$ より過去の $\Sigma_{s_0}$ 上でデータ $0$ の $Pu=f$ の解と定める．Cauchy 問題の解は有限時間区間ごとに $f$ のコンパクトな部分にしかよらないので，定理~\ref{thm:43-cauchy} の証明はそのまま適用でき，$PG_+f=f$，$G_+Pf=f$（$f\in C^\infty_+$）．$C^\infty_-$, $G_-$ も同様．
+次の定理の証明では，台がコンパクトでない切断にも $G_\pm$ を使う．
+
+\begin{lemma}[Green 作用素の拡張]\label{lem:43-green-extension}
+$C^\infty_+$（$C^\infty_-$）を，あるコンパクト集合 $K$ について台が $J^+(K)$（$J^-(K)$）に含まれる滑らかな切断の空間とする．
+\begin{enumerate}[label=(\arabic*)]
+\item $G_\pm$ は，$PG_\pm f=f$（$f\in C^\infty_\pm$）を満たす線形写像 $G_\pm\colon C^\infty_\pm\to C^\infty_\pm$ に一意に拡張され，$G_\pm Pf=f$ も成り立つ．
+\item $\chi\in C^\infty(\R)$ が $s\le c$（$s\ge c$）で $0$ ならば，$u\in C^\infty_{\mathrm{sc}}(M;E)$ について $\chi(t)u\in C^\infty_+$（$C^\infty_-$）である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$+$ の場合を示す．
+
+(1) 一意性と $G_+Pf=f$ は補題~\ref{lem:43-past-compact-uniqueness} による．$\supp f\subset J^+(K)$ とし，$\chi_T\in C^\infty(\R)$ を $s\le T$ で $1$，$s\ge T+1$ で $0$ とする．$\chi_T(t)f$ の台はコンパクトである（\chref{ch:41} 系~\ref{cor:41-gh-compact}(2)）．$T<T'$ ならば $G_+((\chi_{T'}-\chi_T)f)$ の台は $\{t\ge T\}$ に含まれるので，$G_+(\chi_Tf)$ は $\{t<T\}$ 上で $T'$ に替えても変わらず，これらをつないで $G_+f$ が定まる．$PG_+f=f$, $\supp G_+f\subset J^+(K)$ も従う．
+
+(2) $\supp u\subset J(K)$ とし，$b>c$ を $K\subset\{t<b\}$ となるようにとる．$L\defeq J(K)\cap t^{-1}([c,b])$ はコンパクトで，$J(K)$ の点 $x$ が $t(x)\ge c$ を満たせば，$x\in L$ であるか，$K$ から $x$ への因果曲線が $\Sigma_b$ と $L$ の点で交わる．よって $\supp(\chi(t)u)\subset J^+(L)$．
+\end{proof}
 
 \begin{theorem}[完全系列]\label{thm:43-exact}
 次の系列は完全である：
@@ -15,19 +30,22 @@ Green 作用素は台が「過去コンパクト」な切断にも拡張され�
 特に $\mathrm{Sol}_{\mathrm{sc}}=\ker(P|_{C^\infty_{\mathrm{sc}}})=G(C^\infty_c)\cong C^\infty_c(M;E)/PC^\infty_c(M;E)$．
 \end{theorem}
 \begin{proof}
-\emph{$P$ の単射性.} $f\in C^\infty_c$, $Pf=0$ ならば $f=G_+Pf=0$．
-\emph{$\ker G=PC^\infty_c$.} $GPf=G_+Pf-G_-Pf=f-f=0$．逆に $Gf=0$ ならば $h\defeq G_+f=G_-f$ の台は $J^+(\supp f)\cap J^-(\supp f)$ に含まれコンパクトで，$Ph=f$．
-\emph{$\ker P=\operatorname{Im}G$.} $PGf=f-f=0$．逆に $u\in C^\infty_{\mathrm{sc}}$, $Pu=0$ とする．$\chi\in C^\infty(\R)$ を $s\le0$ で $0$，$s\ge1$ で $1$ とし，$\chi(t)$ を $M$ 上の関数とみなす．$f\defeq P(\chi u)$ は $t^{-1}([0,1])\cap\supp u$（コンパクト）に台をもつ．$\chi u\in C^\infty_+$ で $P(\chi u)=f$ なので，補題~\ref{lem:43-past-compact-uniqueness} により $G_+f=\chi u$．同様に $-(1-\chi)u\in C^\infty_-$ で $P(-(1-\chi)u)=-Pu+P(\chi u)=f$ なので $G_-f=-(1-\chi)u$．よって $Gf=\chi u+(1-\chi)u=u$．
-\emph{$P$ の全射性.} $f\in C^\infty_{\mathrm{sc}}$ について $\chi f\in C^\infty_+$, $(1-\chi)f\in C^\infty_-$ で，$u\defeq G_+(\chi f)+G_-((1-\chi)f)$ は $Pu=f$ を満たし，台は空間的にコンパクト．
+\emph{$C^\infty_c$ 上の $P$ の単射性.} $f\in C^\infty_c$, $Pf=0$ ならば $f=G_+Pf=0$．
+
+\emph{$\ker G=PC^\infty_c$ であること.} $GPf=G_+Pf-G_-Pf=f-f=0$．逆に $Gf=0$ ならば $h\defeq G_+f=G_-f$ の台は $J^+(\supp f)\cap J^-(\supp f)$ に含まれコンパクトで，$Ph=f$．
+
+\emph{$\ker P=\operatorname{Im}G$ であること.} $PGf=f-f=0$．逆に $u\in C^\infty_{\mathrm{sc}}$, $Pu=0$ とする．$\chi\in C^\infty(\R)$ を $s\le0$ で $0$，$s\ge1$ で $1$ とし，$\chi(t)$ を $M$ 上の関数とみなす．$f\defeq P(\chi u)$ は $t^{-1}([0,1])\cap\supp u$（コンパクト）に台をもつ．補題~\ref{lem:43-green-extension} により $\chi u\in C^\infty_+$ で，$G_+f=G_+P(\chi u)=\chi u$．同様に $-(1-\chi)u\in C^\infty_-$ で $P(-(1-\chi)u)=-Pu+P(\chi u)=f$ なので $G_-f=-(1-\chi)u$．よって $Gf=\chi u+(1-\chi)u=u$．
+
+\emph{$C^\infty_{\mathrm{sc}}$ 上の $P$ の全射性.} $f\in C^\infty_{\mathrm{sc}}$ について，同じ補題から $\chi f\in C^\infty_+$, $(1-\chi)f\in C^\infty_-$ で，$u\defeq G_+(\chi f)+G_-((1-\chi)f)$ は $Pu=f$ を満たし，台は空間的にコンパクト．
 \end{proof}
 
-以下，$E$ は実ベクトル束とし，$P$ は形式的自己随伴とする（補題~\ref{lem:43-weitzenbock} の一意性により，これは $P=\Box^\nabla+B$ において $\nabla$ が計量接続，$B$ が対称であることと同値である；複素 Hermite ベクトル束の場合は $\sigma$ が歪 Hermite 形式となり，実シンプレクティック形式には $\Im\sigma$ 等を用いる）．
+以下，$E$ は実ベクトル束とし，$P$ は形式的自己随伴とする．補題~\ref{lem:43-weitzenbock} の一意性により，これは $P=\Box^\nabla+B$ において $\nabla$ が計量接続，$B$ が対称であることと同値である．以下の $\nabla$ はこの接続とする．$\langle\cdot,\cdot\rangle$ は非退化であれば不定値でもよい（例~\ref{ex:43-examples}(2) では $g^{-1}$）．なお，複素 Hermite ベクトル束の場合は，定理~\ref{thm:43-symplectic} の $\sigma$ は歪 Hermite 形式となり，その実部 $\Re\sigma$ が実シンプレクティック形式を与える．
 
 \begin{lemma}[シンプレクティック流]\label{lem:43-symplectic-current}
 $P=\Box^\nabla+B$（$\nabla$ は計量接続，$B$ は対称）について，$j_\mu(u,v)\defeq\langle u,\nabla_\mu v\rangle-\langle\nabla_\mu u,v\rangle$ とおくと $\nabla^\mu j_\mu=\langle u,Pv\rangle-\langle Pu,v\rangle$．
 \end{lemma}
 \begin{proof}
-$\nabla^\mu j_\mu=\langle\nabla^\mu u,\nabla_\mu v\rangle+\langle u,\Box v\rangle-\langle\Box u,v\rangle-\langle\nabla_\mu u,\nabla^\mu v\rangle=\langle u,\Box v\rangle-\langle\Box u,v\rangle$ で，$B$ が対称なので $\langle u,Bv\rangle-\langle Bu,v\rangle=0$．
+$\nabla^\mu j_\mu=\langle\nabla^\mu u,\nabla_\mu v\rangle+\langle u,\Box^\nabla v\rangle-\langle\Box^\nabla u,v\rangle-\langle\nabla_\mu u,\nabla^\mu v\rangle=\langle u,\Box^\nabla v\rangle-\langle\Box^\nabla u,v\rangle$ で，$B$ が対称なので $\langle u,Bv\rangle-\langle Bu,v\rangle=0$．
 \end{proof}
 
 \begin{theorem}[解空間のシンプレクティック構造]\label{thm:43-symplectic}
@@ -42,20 +60,21 @@ $u,v\in\mathrm{Sol}_{\mathrm{sc}}$ について
 したがって $(C^\infty_c/PC^\infty_c,\ ([f],[h])\mapsto\int\langle f,Gh\rangle)$ と $(\mathrm{Sol}_{\mathrm{sc}},\sigma)$ は $[f]\mapsto Gf$ によりシンプレクティック空間として同型である．
 \end{theorem}
 \begin{proof}
-\emph{$\Sigma$ によらないこと.} $\Sigma_{s_0}$, $\Sigma_{s_1}$ の間の領域で $j(u,v)$ の台はコンパクト（$u,v$ は空間的にコンパクト）で，補題~\ref{lem:43-symplectic-current} から発散は $0$．発散定理（補題~\ref{lem:43-divergence} を $j(u,v)^\sharp$ に適用）から流束 $\int_{\Sigma_s}j(u,v)(n)\,\dd\sigma_s=\sigma(u,v)$ は $s$ によらない．任意の滑らかな空間的 Cauchy 超曲面は Cauchy 時間関数の等位集合として実現できる（\chref{ch:41} 定理~\ref{thm:41-bernal-sanchez}）ので，一般の $\Sigma$ でも同じ値をとる．
-\emph{第 1 の公式.} $\Sigma=\Sigma_s$ を $\supp f$ より未来にとり，$M_-\defeq t^{-1}((-\infty,s])$ とする．$M_-$ 上で $j(u,G_+f)$ の台はコンパクト（$J^+(\supp f)\cap M_-\cap\supp u$）で，$\nabla^\mu j_\mu(u,G_+f)=\langle u,f\rangle$．発散定理（下側の境界はない）から
+\emph{保存則.} $\Sigma_s$ を Cauchy 時間関数 $t$ の等位集合とする．$\Sigma_{s_0}$ と $\Sigma_{s_1}$ の間の領域で $j(u,v)$ の台はコンパクト（$u,v$ は空間的にコンパクト）で，補題~\ref{lem:43-symplectic-current} から発散は $0$．補題~\ref{lem:43-divergence} を $j(u,v)^\sharp$ に適用すると，流束 $\int_{\Sigma_s}j(u,v)(n)\dd\sigma_s=\sigma(u,v)$ は $s$ によらない．
+
+\emph{第 1 の公式.} $\Sigma=\Sigma_s$ を $\supp f$ より未来にとり，$M_-\defeq t^{-1}((-\infty,s])$ とする．$M_-$ 上で $j(u,G_+f)$ の台はコンパクト（$J^+(\supp f)\cap M_-\cap\supp u$ に含まれる）で，$\nabla^\mu j_\mu(u,G_+f)=\langle u,f\rangle$．発散定理（下側の境界を $\supp f$ より過去にとると，そこで $G_+f=0$）から
 \[
-\int_M\langle u,f\rangle\,\mathrm{vol}_g=\int_{M_-}\langle u,f\rangle\,\mathrm{vol}_g=-\int_\Sigma j(u,G_+f)(n)\,\dd\sigma .
+\int_M\langle u,f\rangle\,\mathrm{vol}_g=\int_{M_-}\langle u,f\rangle\,\mathrm{vol}_g=-\int_\Sigma j(u,G_+f)(n)\dd\sigma .
 \]
-$\Sigma$ の近傍では $G_-f=0$（$\supp G_-f\subset J^-(\supp f)$）なので $G_+f=Gf$，右辺は $-\sigma(u,Gf)=\sigma(Gf,u)$．
+$\Sigma$ の近傍では $G_-f=0$（$\supp G_-f\subset J^-(\supp f)$）なので $G_+f=Gf$，右辺は $-\sigma(u,Gf)=\sigma(Gf,u)$．保存則から，この公式は $t$ のすべての等位集合で成り立つ．
+
+\emph{$\Sigma$ によらないこと.} 任意の滑らかな空間的 Cauchy 超曲面は，ある Cauchy 時間関数の等位集合である（\chref{ch:41} 定理~\ref{thm:41-bernal-sanchez}）．$G$ は時間関数の選び方によらないので，第 1 の公式は任意の $\Sigma$ で成り立ち，その左辺は $\Sigma$ によらない．定理~\ref{thm:43-exact} により $\mathrm{Sol}_{\mathrm{sc}}$ の元はすべて $Gf$ と書けるので，$\sigma$ は $\Sigma$ によらない．
+
 \emph{第 2 の公式.} 第 1 の公式で $u=Gh$．
-\emph{非退化性.} $\sigma(u,v)=0$ がすべての $v$ について成り立てば，$v=Gf$ として第 1 の公式から $\int\langle f,u\rangle=\sigma(Gf,u)=-\sigma(u,Gf)=0$ がすべての $f$ で成り立ち，$u=0$．同型は定理~\ref{thm:43-exact} による．
+
+\emph{非退化性.} すべての $v$ について $\sigma(u,v)=0$ ならば，$v=Gf$ として第 1 の公式から $\int\langle f,u\rangle=-\sigma(u,Gf)=0$ がすべての $f$ で成り立ち，$u=0$．同型は定理~\ref{thm:43-exact} による．
 \end{proof}
 
-\begin{remark}
-系~\ref{cor:43-cauchy-data} の Cauchy データ写像のもとで，$\sigma$ は $C^\infty_c(\Sigma)^{\oplus2}$ 上の標準的なシンプレクティック形式 $\int_\Sigma(\langle u_0,v_1\rangle-\langle u_1,v_0\rangle)\dd\sigma$ となる．$\int\langle f,Gh\rangle$ は Peierls 括弧（\chref{ch:38} 定理~\ref{thm:38-peierls}）の線形場での形であり，CCR 代数による量子化（\chref{ch:81}）は $(C^\infty_c/PC^\infty_c,\int\langle f,Gh\rangle)$ から直接構成される．
-\end{remark}
-
-\begin{remark}[完全系列とシンプレクティック形式の物理的意味]\label{rem:43-symplectic-meaning}
-定理~\ref{thm:43-exact} の完全系列は，空間的にコンパクトな任意の自由場解 $u\in\ker P$ がコンパクト台の外源 $f\in C^\infty_c(M)$ から因果伝播子 $u=Gf$ として生成され，しかも $f$ の不定性がちょうど $P(C^\infty_c(M))$（運動方程式で消える仮想源）に限られることを述べている．また定理~\ref{thm:43-symplectic} の共変シンプレクティック形式 $\omega(u,v)$ は，任意の Cauchy 超曲面 $\Sigma$ 上の正準変数 $(q,p)=(u|_\Sigma,\nabla_n u|_\Sigma)$ が定める古典相空間のシンプレクティック構造を切断面 $\Sigma$ の選び方に依らず大域化したものであり，次章以降の共変正準量子化（\chref{ch:81} の CCR 代数構成）および Peierls 括弧（\chref{ch:38} 定理~\ref{thm:38-peierls}）へ直結する．
+\begin{remark}[Cauchy データと Peierls 括弧]\label{rem:43-symplectic-meaning}
+系~\ref{cor:43-cauchy-data} の Cauchy データ写像のもとで，$\sigma$ は $C^\infty_c(\Sigma)^{\oplus2}$ 上の標準的なシンプレクティック形式 $\int_\Sigma(\langle u_0,v_1\rangle-\langle u_1,v_0\rangle)\dd\sigma$ となる．\chref{ch:38} \S\ref{sec:38-4} の $\Omega_\Sigma$ とは $\sigma=-\Omega_\Sigma$ の関係にある．$F_f(u)\defeq\int_M\langle f,u\rangle\,\mathrm{vol}_g$ とおくと，$\int\langle f,Gh\rangle\,\mathrm{vol}_g=\sigma(Gf,Gh)$ は線形場の Peierls 括弧 $\{F_f,F_h\}$ である（\chref{ch:38} 定理~\ref{thm:38-peierls}；そこでは $P$ の符号が逆なので $G$ の符号も逆になるが，括弧は一致する）．
 \end{remark}
