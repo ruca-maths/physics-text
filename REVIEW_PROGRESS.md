@@ -1767,3 +1767,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch61 `fig:61-ab-interference` の閉曲線の向きと位相の符号（ch61 の校閲で扱う）／「配位空間」と「配置空間」が全巻で混在（著者の判断待ち）
 - **次セッション開始地点**: `ch28` の Agent 2 から開始
+
+### Batch 89: `ch28/s00.tex`〜`ch28/s08.tex`・`ch28/s99.tex`（第 28 章 Chern–Weil 準同型・Chern/Pontryagin/Euler 類・分裂原理と Chern 指標・Chern–Simons 形式・U(1) 束の分類・分類空間・Stiefel–Whitney 類とスピン構造・Gauss–Bonnet–Chern と Poincaré–Hopf・物理的解釈・章末演習）【ch28 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch28`）
+- **Open Issues (ch28)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8809e1e（`review/claude-ch27` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch28_characteristic_classes.tex`)**: 略解込み（21 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 15 行；`s01`: 92 行，labels 8；`s02`: 172 行，labels 14；`s03`: 62 行，labels 7；`s04`: 84 行，labels 5；`s05`: 87 行，labels 8；`s06`: 20 行，labels 2；`s07`: 78 行，labels 6；`s08`: 110 行，labels 7；`s99`: 48 行，labels 3）．新設ラベル：`rem:28-chern-axioms`, `ex:28-torus-spin`
+- **主な修正**: `def:28-invariant-polynomial` が $\GL(n,\C)$ で $\C$ 線形に限っておらず `prop:28-diagonal` が成り立たない（$\overline{\operatorname{tr}X}$ が反例）／`def:28-induced-connections`(2) のテンソル積接続を「$C^\infty$ 線形に延長」としていた（Leibniz 則で延長）／`ex:28-s2-direct` の Hopf 束の $-1$ が，引用している立体射影の向きでは $+1$ になる／`thm:28-c1-de-rham` の zigzag が ch21 の de Rham 同型と符号まで一致する理由（二重複体での直接比較では逆符号）／向き付けの仮定漏れ／`cor:28-integrality` を階数の高い束でも使えるように（ch60c が引用）／零点の指数の座標不変性の証明／図のキャプションが $\chi=2-2g$ の根拠を誤って引用／Lorentz 計量の段落を ch25 に合わせた
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
+- **次セッション開始地点**: `ch29` の Agent 2 から開始
