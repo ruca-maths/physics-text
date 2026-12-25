@@ -1431,3 +1431,87 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 導来圏の節の [M25] の引用箇所は 97 頁以降で，確認できていない
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch20`（親ファイルの `\input` 順）の Agent 2 から開始
+
+### Batch 73: `ch20/s00.tex`・`ch20/s01.tex`・`ch20/s99.tex`（第 20 章 導入・ホモトピーと基本群・物理的解釈・反例・章末演習）
+- **実行者**: Claude（ブランチ `review/claude-ch20`）
+- **Open Issues (ch20)**: 0 件（API で実測確認済み）
+- **Base Commit**: 21bd23d（`review/claude-ch19` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch20_algebraic_topology.tex`)**: 略解込み（40 ページ）・略解なし（39 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 10 行；`s01`: 226 行，labels 10；`s99`: 73 行，labels 6）．新設ラベル：`prop:20-free-homotopy`
+- **主な修正**: van Kampen の定理の証明（小矩形は三行以上に分け，中段だけずらす）／`cor:20-vk-simple`(2) の仮定（$A\cap B\ne\emptyset$）と証明／合成と rel $A$ ホモトピーの条件／欠陥の分類（線欠陥は $\pi_1(V)$ の共役類，点欠陥は球面からの写像のホモトピー類）／「高次ホモトピー群は次元より上で消えない」は $S^1$ などで偽／Aharonov--Bohm 効果の磁束の説明と参照先（ch61 → ch60b）／`fig:20-van-kampen` を証明と合うように描き直し（(c) を追加）／系と同じ内容だった `ex:20-s1-sn` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch20 s99 の [M28] の項は，使用箇所（ch20 s09）が ch88 にあるので ch88 s99 へ移すとよい
+- **次セッション開始地点**: Batch 74（下記，完了）
+
+### Batch 74: `ch20/s02.tex`・`ch20/s08.tex`（被覆空間・高次ホモトピー群とファイブレーション）
+- **実行者**: Claude（ブランチ `review/claude-ch20`）
+- **Open Issues (ch20)**: 0 件（API で実測確認済み）
+- **Base Commit**: 21bd23d（`review/claude-ch19` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch20_algebraic_topology.tex`)**: Batch 73 と同じビルドで確認．`STATIC_CHECK_OK`（`s02`: 267 行，labels 17；`s08`: 119 行，labels 7）．新設ラベル：`prop:20-covering-manifold`, `ex:20-nonnormal`
+- **主な修正**: 被覆の分類定理 (2) に「空でない」を補う／持ち上げの判定条件の仮定を (1) だけに／普遍被覆の一意性／局所自明写像のファイバーは $U$ ごとに異なってよいこと／Brouwer の証明の交点の一意性／$\pi_0(E)$ での完全性の理由／定義前に使われていた $\mathbb CP^1$／重複していた `ex:20-s8-circle` を $\pi_k(\mathrm{SU}(n))$ の演習に差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch22 s04・ch27 s05 は `prop:20-covering-manifold`，ch70 s01 の $\pi_2(\mathrm{SU}(n))=0$ は `ex:20-s8-circle` を引ける．(2) ch88 s07 `lem:88-groupoid` は `thm:27-flat-classification` を引ける
+- **次セッション開始地点**: Batch 75（下記，完了）
+
+### Batch 75: `ch20/s03.tex`・`ch20/s06.tex`（特異ホモロジー・向き付けと Poincaré 双対定理）
+- **実行者**: Claude（ブランチ `review/claude-ch20`）
+- **Open Issues (ch20)**: 0 件（API で実測確認済み）
+- **Base Commit**: 21bd23d（`review/claude-ch19` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch20_algebraic_topology.tex`)**: Batch 73 と同じビルドで確認．`STATIC_CHECK_OK`（`s03`: 271 行，labels 15；`s06`: 71 行，labels 7）．新設ラベル：`cor:20-degree-circle`, `prop:20-smooth-orientation`, `prop:20-degree-integral`
+- **主な修正**: 重心細分の補題 (iv) の証明（$m(\sigma)$ の定め方のために $\rho\iota=\mathrm{id}$ が成り立たなかった）／Hurewicz の定理の証明の定値道の符号／Eilenberg--Steenrod の公理だけから胞体ホモロジーが決まるのは有限次元の場合／双対定理の「向き付けられた」の脱落／基本類の定義に向きの指定
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch68 s07・ch70 s02・ch60c s99 は `prop:20-degree-integral`，ch26 s99・ch28 s05 は `cor:20-degree-circle` を引くとよい（今の参照先には該当の主張がない）
+- **次セッション開始地点**: Batch 76（下記，完了）
+
+### Batch 76: `ch20/s04.tex`・`ch20/s05.tex`（胞体複体と胞体ホモロジー・特異コホモロジーと普遍係数定理）【ch20 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch20`）
+- **Open Issues (ch20)**: 0 件（API で実測確認済み）
+- **Base Commit**: 21bd23d（`review/claude-ch19` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch20_algebraic_topology.tex`)**: Batch 73 と同じビルドで確認．`STATIC_CHECK_OK`（`s04`: 180 行，labels 10；`s05`: 148 行，labels 8）．新設ラベル：`prop:20-uct-homology`
+- **主な修正**: 胞体境界公式の符号の約束（生成元と同相の対応が決まっておらず写像度の符号が定まらなかった）／$\mathbb RP^n$ の計算の $k=1$ の扱い／普遍係数定理の自然性の証明／`cor:20-uct-examples`(3) の不要な有限生成の仮定／整列可能定理の参照先／$V\times I$ 上の連続性／$S^2\vee S^4$ のカップ積の理由／はみ出していた式（180pt）／`fig:20-cw-surfaces`(c) の描き直し
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch28 s08 の $2\chi(M)=\chi(\tilde M)$ は閉多様体について根拠を一言足すとよい．(2) ch28 s05・ch64 s99 は `cor:20-uct-examples`(4) を引ける．(3) ch20 は「完全系列」，ch19 は「完全列」で表記が分かれている
+- **次セッション開始地点**: `ch21`（親ファイルの `\input` 順，`ch20/s07.tex` を含む）の Agent 2 から開始
