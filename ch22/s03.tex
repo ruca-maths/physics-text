@@ -1,47 +1,93 @@
 \section{閉部分群定理と等質空間}\label{sec:22-3}
 
+行列成分の連続な方程式で定まる $\GL(n,\K)$ の部分群は，次の定理により，チャートを作らなくても Lie 群であることが分かる．
+
 \begin{theorem}[閉部分群定理（Cartan）]\label{thm:22-closed-subgroup}
 Lie 群 $G$ の閉部分群 $H$ は埋め込まれた部分多様体であり，したがって Lie 群である．その Lie 代数は $\mathfrak h=\{X\in\mathfrak g\mid\exp(tX)\in H\ (\forall t\in\R)\}$ である．
 \end{theorem}
 \begin{proof}
 \emph{(i) $\mathfrak h$ は部分空間.} スカラー倍で閉じることは定義から．$X,Y\in\mathfrak h$ ならば，命題~\ref{prop:22-product-formula} により $\exp(t(X+Y))=\lim(\exp(tX/n)\exp(tY/n))^n$ は $H$ の元の極限で，$H$ は閉なので $H$ に属する．
+
 \emph{(ii) 補題：$Z_n\in\mathfrak g\setminus\{0\}$, $Z_n\to0$, $\exp Z_n\in H$, $Z_n/|Z_n|\to Z$（$\mathfrak g$ に内積を固定）ならば $Z\in\mathfrak h$.} $t\in\R$ について $k_n=\lfloor t/|Z_n|\rfloor$ とおくと $k_n|Z_n|\to t$ で，$\exp(k_nZ_n)=(\exp Z_n)^{k_n}\in H$，$k_nZ_n=k_n|Z_n|\cdot Z_n/|Z_n|\to tZ$．$H$ は閉なので $\exp(tZ)\in H$．
+
 \emph{(iii) スライス.} $\mathfrak g=\mathfrak h\oplus\mathfrak m$ と補空間をとり，$\Phi(Y+W)=\exp(Y)\exp(W)$（$Y\in\mathfrak h$, $W\in\mathfrak m$）とおくと $d\Phi_0=\id$ で，$0$ の近傍から $e$ の近傍への微分同相である．$0$ の近傍 $V_{\mathfrak m}\subset\mathfrak m$ で $\exp(V_{\mathfrak m})\cap H=\{e\}$ となるものがある：そうでなければ $W_n\to0$, $W_n\ne0$ で $\exp W_n\in H$ となる $W_n\in\mathfrak m$ があり，部分列で $W_n/|W_n|\to W\in\mathfrak m$, $|W|=1$．(ii) により $W\in\mathfrak h\cap\mathfrak m=0$，矛盾．
-$\Phi$ が $V_{\mathfrak h}\times V_{\mathfrak m}$（$V_{\mathfrak h}$ は $\mathfrak h$ の $0$ の近傍）上で微分同相となるように近傍を小さくとる．$U=\Phi(V_{\mathfrak h}\times V_{\mathfrak m})$ とすると，$U\cap H=\Phi(V_{\mathfrak h}\times\{0\})$ を示す．$\supset$ は $\exp(\mathfrak h)\subset H$ から．$g=\exp(Y)\exp(W)\in H$ ならば $\exp(W)=\exp(-Y)g\in H$ で，$W\in V_{\mathfrak m}$ なので $W=0$．よって $U\cap H$ は $U$ 内の部分多様体 $\Phi(V_{\mathfrak h}\times0)$ であり，左移動 $L_h$（$h\in H$）で $h$ の近傍に移せば，$H$ は各点でスライスチャートをもつ埋め込まれた部分多様体である．埋め込まれた部分多様体に値をとる滑らかな写像はその部分多様体への写像として滑らか（スライスチャートの最初の $\dim H$ 成分をとればよい）なので，$\mu|_{H\times H}\colon H\times H\to H$ と $\iota|_H\colon H\to H$ は滑らかであり，$H$ は Lie 群となる．Lie 代数：$T_eH=d\Phi(\mathfrak h)=\mathfrak h$．
+
+$\Phi$ が $V_{\mathfrak h}\times V_{\mathfrak m}$（$V_{\mathfrak h}$ は $\mathfrak h$ の $0$ の近傍）上で微分同相となるように近傍を小さくとる．$U=\Phi(V_{\mathfrak h}\times V_{\mathfrak m})$ とすると，$U\cap H=\Phi(V_{\mathfrak h}\times\{0\})$ を示す．$\supset$ は $\exp(\mathfrak h)\subset H$ から．$g=\exp(Y)\exp(W)\in H$ ならば $\exp(W)=\exp(-Y)g\in H$ で，$W\in V_{\mathfrak m}$ なので $W=0$．よって $U\cap H$ は $U$ 内の部分多様体 $\Phi(V_{\mathfrak h}\times0)$ であり，左移動 $L_h$（$h\in H$）で $h$ の近傍に移せば，$H$ の各点でスライスチャートが得られる．よって $H$ は埋め込まれた部分多様体である（\chref{ch:17} 命題~\ref{prop:17-slice}）．
+
+$H$ に値をとる滑らかな写像は $H$ への写像としても滑らか（同章 系~\ref{cor:17-into-submanifold}）なので，$\mu|_{H\times H}\colon H\times H\to H$ と $\iota|_H\colon H\to H$ は滑らかであり，$H$ は Lie 群となる．その Lie 代数は $T_eH=d\Phi(\mathfrak h)=\mathfrak h$．
 \end{proof}
 
-\begin{corollary}\label{cor:22-matrix-groups}
-$\GL(n,\K)$ の閉部分群（\textbf{線形 Lie 群}）は Lie 群で，その Lie 代数は $\{X\in\mathfrak{gl}(n,\K)\mid e^{tX}\in H\ \forall t\}$，括弧は交換子である．また連続な準同型 $\varphi\colon G\to H$（$G,H$ は Lie 群）は滑らかである．
+\begin{corollary}\label{cor:22-matrix-groups}\index{せんけいLieぐん@線形 Lie 群}%
+$\GL(n,\K)$ の閉部分群（\textbf{線形 Lie 群}）は Lie 群で，その Lie 代数は $\{X\in\mathfrak{gl}(n,\K)\mid e^{tX}\in H\ \forall t\}$，括弧は交換子である．
+
+また連続な準同型 $\varphi\colon G\to H$（$G,H$ は Lie 群）は滑らかである．
 \end{corollary}
 \begin{proof}
-前半は定理と定理~\ref{thm:22-exp}(4)，命題~\ref{prop:22-left-invariant}(3)．後半：$\varphi$ のグラフは $G\times H$ の閉部分群で，定理により Lie 部分群 $\Gamma$．射影 $p_1\colon\Gamma\to G$ は全単射な Lie 群準同型で，その微分は単射である（$(0,Y)\in\operatorname{Lie}\Gamma$ ならば $(e,\exp tY)\in\Gamma$ から $\exp tY=\varphi(e)=e$，$Y=0$）．次元を比較するため，$p_1$ の微分が全射であることを示す：$p_1$ は定階数（準同型なので左移動で移り合う）で，階数が $\dim G$ 未満なら像は測度零（\chref{ch:17} 定理~\ref{thm:17-rank} と第二可算性）で全射性に反する．よって $p_1$ は全単射な局所微分同相，すなわち微分同相で，$\varphi=p_2\circ p_1^{-1}$ は滑らか．
+前半は定理と定理~\ref{thm:22-exp}(4)，命題~\ref{prop:22-left-invariant}(3)，および包含写像についての命題~\ref{prop:22-differential}．
+
+後半：$\varphi$ のグラフは $G\times H$ の閉部分群なので，定理により Lie 群である．これを $\Gamma$ とする．射影 $p_1\colon\Gamma\to G$ は全単射な Lie 群準同型で，その微分は単射である（$(0,Y)\in\operatorname{Lie}\Gamma$ ならば $(e,\exp tY)\in\Gamma$ から $\exp tY=\varphi(e)=e$，$Y=0$）．次元を比較するため，$p_1$ の微分が全射であることを示す：$p_1$ は定階数（準同型なので左移動で移り合う）で，階数が $\dim G$ 未満なら像は測度零（\chref{ch:17} 定理~\ref{thm:17-rank} と第二可算性）で全射性に反する．よって $p_1$ は全単射な局所微分同相，すなわち微分同相で，$\varphi=p_2\circ p_1^{-1}$ は滑らか．
 \end{proof}
 
 \begin{theorem}[等質空間]\label{thm:22-homogeneous}
 $H$ を Lie 群 $G$ の閉部分群とする．
 \begin{enumerate}[label=(\arabic*)]
   \item $G/H$ は，射影 $\pi\colon G\to G/H$ が滑らかな沈め込みとなる可微分多様体の構造をただ一つもち，$G$ の左作用 $G\times G/H\to G/H$ は滑らかである．$\dim G/H=\dim G-\dim H$．
-  \item $\pi$ は局所切断をもち（各点の近傍 $U$ と滑らかな $s\colon U\to G$ で $\pi s=\id$），$\pi$ はファイバー $H$ の局所自明な束である．
-  \item Lie 群 $G$ が多様体 $M$ に滑らかかつ推移的に作用するとき，$p\in M$ の固定化部分群 $G_p$ は閉で，$gG_p\mapsto gp$ は微分同相 $G/G_p\cong M$ である．
+  \item $\pi$ は局所切断をもち（各点の近傍 $U$ と滑らかな $s\colon U\to G$ で $\pi s=\id$），$\pi$ はファイバー $H$ の局所自明な束である（$\pi^{-1}(U)\cong U\times H$ がファイバーを保つ微分同相で成り立つ）．
+  \item Lie 群 $G$ が多様体 $M$ に滑らかに作用するとき，$p\in M$ の固定部分群 $G_p$ は閉で，その Lie 代数は $\{X\in\mathfrak g\mid\frac d{dt}\exp(tX)p|_{t=0}=0\}$ であり，$gG_p\mapsto gp$ は単射なはめ込み $G/G_p\to M$ である．作用が推移的ならば，これは微分同相 $G/G_p\cong M$ である．$G$ がコンパクトならば，軌道 $Gp$ は $M$ の閉部分多様体で，この写像は微分同相 $G/G_p\cong Gp$ を与える．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-  \item[(1)(2)] 定理~\ref{thm:22-closed-subgroup} の $\mathfrak m$ をとり，$\Psi(W,Y)=\exp(W)\exp(Y)$（$d\Psi_{(0,0)}=\id$）と $\Phi(Y+W)=\exp(Y)\exp(W)$ がともに $V_{\mathfrak h}\times V_{\mathfrak m}$（それぞれ $V_{\mathfrak m}\times V_{\mathfrak h}$）上で微分同相（したがって $U=\Phi(V_{\mathfrak h}\times V_{\mathfrak m})$ は $U\cap H=\exp(V_{\mathfrak h})$ を満たす）となるように近傍 $V_{\mathfrak h},V_{\mathfrak m}$ をあらかじめ小さく選んでおく．さらに $0$ の開近傍 $V\subset V_{\mathfrak m}$ を $\exp(-V)\exp(V)\subset U$ となるようにとって，$\phi_g\colon V\to G/H$, $W\mapsto g\exp(W)H$ を考える．\emph{単射}：$g\exp(W)H=g\exp(W')H$ ならば $\exp(-W')\exp(W)\in U\cap H=\exp(V_{\mathfrak h})$ なので，ある $Y\in V_{\mathfrak h}$ について $\exp(-W')\exp(W)=\exp(Y)$，すなわち $\Psi(W,0)=\Psi(W',Y)$ となり，$\Psi$ の $V\times V_{\mathfrak h}$ 上の単射性から $W=W'$, $Y=0$．\emph{同相}：$\pi$ は開写像（$\pi^{-1}(\pi(O))=OH$ は開）である．$O_g=g\exp(V)\exp(V_{\mathfrak h})=g\Psi(V\times V_{\mathfrak h})$ は $G$ の開集合で，$\pi|_{O_g}\colon O_g\to\phi_g(V)$ は連続な開全射なので商写像であり，$\phi_g^{-1}\circ\pi|_{O_g}=\mathrm{pr}_1\circ\Psi^{-1}\circ L_{g^{-1}}$ は連続．よって $\phi_g$ は開集合 $\phi_g(V)$ への同相写像．座標変換 $\phi_{g'}^{-1}\phi_g$ の滑らかさ：$\phi_g(W_0)=\phi_{g'}(W'_0)$ ならば $g'^{-1}g\exp(W_0)=\exp(W'_0)h_0$ となる $h_0\in H$ があり，$W=W_0$ で $g'^{-1}g\exp(W)h_0^{-1}=\exp(W'_0)=\Psi(W'_0,0)$ となるので，$W_0$ の十分小さな近傍では $g'^{-1}g\exp(W)h_0^{-1}\in\Psi(V\times V_{\mathfrak h})$ である．$\Psi^{-1}(g'^{-1}g\exp(W)h_0^{-1})=(W',Y)$ とおけば $g\exp(W)H=g'\exp(W')\exp(Y)h_0H=g'\exp(W')H$ より $\phi_{g'}^{-1}(\phi_g(W))=\mathrm{pr}_1\bigl(\Psi^{-1}(g'^{-1}g\exp(W)h_0^{-1})\bigr)$ であり滑らかである．$G/H$ は Hausdorff：$gH\ne g'H$ ならば $g^{-1}g'\notin H$ で，$H$ は閉なので $e$ の近傍 $O$ で $O^{-1}g^{-1}g'O\cap H=\emptyset$ となるものがあり，$\pi(gO)$, $\pi(g'O)$ は交わらない．第二可算性は $G$ から．$s(\phi_g(W))=g\exp(W)$ は局所切断で，$\pi^{-1}(\phi_g(V))\cong\phi_g(V)\times H$, $g\exp(W)h\mapsto(\phi_g(W),h)$ は局所自明化．作用の滑らかさは $\pi$ が局所切断をもつ沈め込みであることから．一意性は，別の多様体構造での商写像 $\pi'\colon G\to(G/H)'$ も沈め込みであることから階数定理（\chref{ch:17} 定理~\ref{thm:17-rank}）により局所切断 $s'$ をもち，恒等写像 $\mathrm{id}\colon G/H\to(G/H)'$ とその逆写像が局所的に $\pi'\circ s$ および $\pi\circ s'$ として滑らかになる（沈め込みの普遍性）ことから従う．
-  \item[(3)] $G_p$ は $g\mapsto gp$ による閉集合 $\{p\}$ の逆像なので閉．$F\colon G/G_p\to M$ は全単射であり，局所切断 $s$ との合成として滑らかである．さらに $F$ は \textbf{$G$-同変}\index{Gどうへん@$G$-同変}（すべての $g\in G$, $x\in G/G_p$ に対し $F(gx)=gF(x)$）なので定階数（各点の微分が左右の作用という微分同相で共役）である．階数が $\dim M$ 未満ならば，階数定理により各点の近傍の像は測度零で，$G/G_p$ は第二可算なので $M=F(G/G_p)$ が測度零となり矛盾．よって $F$ は沈め込み．$\dim G/G_p>\dim M$ ならば階数定理により $F$ のファイバーは正の次元の部分多様体で単射性に反する．よって $F$ は全単射な局所微分同相，すなわち微分同相．
+  \item[(1)] (2) と合わせて示す．定理~\ref{thm:22-closed-subgroup} の $\mathfrak m$ をとり，$\Psi(W,Y)=\exp(W)\exp(Y)$（$d\Psi_{(0,0)}=\id$）と $\Phi(Y+W)=\exp(Y)\exp(W)$ がそれぞれ $V_{\mathfrak m}\times V_{\mathfrak h}$, $V_{\mathfrak h}\times V_{\mathfrak m}$ 上で微分同相で，$\exp(V_{\mathfrak m})\cap H=\{e\}$ となるように，近傍 $V_{\mathfrak h},V_{\mathfrak m}$ をあらかじめ小さく選んでおく．このとき，同定理の証明のとおり，$U=\Phi(V_{\mathfrak h}\times V_{\mathfrak m})$ は $U\cap H=\exp(V_{\mathfrak h})$ を満たす．さらに $0$ の開近傍 $V\subset V_{\mathfrak m}$ を $\exp(-V)\exp(V)\subset U$ となるようにとって，$\phi_g\colon V\to G/H$, $W\mapsto g\exp(W)H$ を考える．
+
+  \emph{単射.} $g\exp(W)H=g\exp(W')H$ ならば $\exp(-W')\exp(W)\in U\cap H=\exp(V_{\mathfrak h})$ なので，ある $Y\in V_{\mathfrak h}$ について $\exp(-W')\exp(W)=\exp(Y)$，すなわち $\Psi(W,0)=\Psi(W',Y)$ となり，$\Psi$ の $V\times V_{\mathfrak h}$ 上の単射性から $W=W'$, $Y=0$．
+
+  \emph{同相.} $\pi$ は開写像である（定理~\ref{thm:05-coset}）．$O_g=g\exp(V)\exp(V_{\mathfrak h})=g\Psi(V\times V_{\mathfrak h})$ は $G$ の開集合で，$\pi|_{O_g}\colon O_g\to\phi_g(V)$ は連続な開全射なので商写像であり，$\phi_g^{-1}\circ\pi|_{O_g}=\mathrm{pr}_1\circ\Psi^{-1}\circ L_{g^{-1}}$ は連続．よって $\phi_g$ は開集合 $\phi_g(V)$ への同相写像である．
+
+  \emph{座標変換 $\phi_{g'}^{-1}\phi_g$ の滑らかさ.} $\phi_g(W_0)=\phi_{g'}(W'_0)$ ならば $g'^{-1}g\exp(W_0)=\exp(W'_0)h_0$ となる $h_0\in H$ があり，$W=W_0$ で $g'^{-1}g\exp(W)h_0^{-1}=\exp(W'_0)=\Psi(W'_0,0)$ となるので，$W_0$ の十分小さな近傍では $g'^{-1}g\exp(W)h_0^{-1}\in\Psi(V\times V_{\mathfrak h})$ である．$\Psi^{-1}(g'^{-1}g\exp(W)h_0^{-1})=(W',Y)$ とおけば $g\exp(W)H=g'\exp(W')\exp(Y)h_0H=g'\exp(W')H$ より
+  \[
+  \phi_{g'}^{-1}(\phi_g(W))=\mathrm{pr}_1\bigl(\Psi^{-1}(g'^{-1}g\exp(W)h_0^{-1})\bigr)
+  \]
+  であり，これは滑らかである．
+
+  \emph{可微分多様体の構造と局所自明化.} $G/H$ は $H$ が閉なので Hausdorff で（定理~\ref{thm:05-coset}），第二可算性は $G$ から従う．$\phi_g^{-1}\circ\pi|_{O_g}=\mathrm{pr}_1\circ\Psi^{-1}\circ L_{g^{-1}}$ は滑らかな沈め込みなので，$\pi$ もそうである．$s(\phi_g(W))=g\exp(W)$ は局所切断で，$\pi^{-1}(\phi_g(V))\cong\phi_g(V)\times H$, $g\exp(W)h\mapsto(\phi_g(W),h)$ は局所自明化である．実際，この写像は $k\mapsto(\pi(k),s(\pi(k))^{-1}k)$ と書け，第 2 成分は \chref{ch:17} 系~\ref{cor:17-into-submanifold} により $H$ への写像として滑らかで，逆写像は $(x,h)\mapsto s(x)h$．
+
+  \emph{作用の滑らかさと一意性.} $\mathrm{id}_G\times\pi$ は全射な沈め込みで，$(g,x)\mapsto\pi(gx)$ は滑らかなので，\chref{ch:17} 系~\ref{cor:17-local-section}(2) により作用は滑らかである．$\pi$ が沈め込みとなる二つの可微分構造の間の恒等写像は，$\pi$ と合成すると滑らかなので，同じ系によりどちらの向きにも滑らかである．よって構造は一意である．
+  \item[(3)] $G_p$ は $g\mapsto gp$ による閉集合 $\{p\}$ の逆像なので閉．$\frac d{dt}\exp(tX)p|_{t=0}=0$ ならば，$\exp((s+t)X)p=\exp(sX)\exp(tX)p$ を $t=0$ で微分すると曲線 $s\mapsto\exp(sX)p$ の速度は常に $0$ なので，$\exp(sX)\in G_p$（$s\in\R$）．逆は明らかなので，Lie 代数は定理~\ref{thm:22-closed-subgroup} により主張のとおりである．
+
+  $F\colon G/G_p\to M$, $gG_p\mapsto gp$ は単射であり，局所切断 $s$ を用いて $x\mapsto s(x)p$ と書けるので滑らかである．さらに $F$ は \textbf{$G$-同変}\index{Gどうへん@$G$-同変}（すべての $g\in G$, $x\in G/G_p$ に対し $F(gx)=gF(x)$）なので定階数（各点の微分が左右の作用という微分同相で共役）である．階数が $\dim G/G_p$ 未満ならば階数定理により $F$ のファイバーは正の次元の部分多様体で単射性に反する．よって $F$ ははめ込みである．
+
+  作用が推移的なとき，階数が $\dim M$ 未満ならば，階数定理により各点の近傍の像は測度零で，$G/G_p$ は第二可算なので $M=F(G/G_p)$ が測度零となり矛盾．よって $F$ は全単射な局所微分同相，すなわち微分同相．
+
+  $G$ がコンパクトのとき，$G/G_p$ もコンパクトなので，$F$ は像 $Gp$ への同相写像で（\chref{ch:05} 命題~\ref{prop:05-compact-basic}(4)），$Gp$ は閉である．よって $F$ は埋め込みである．\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[商群と準同型定理]\label{cor:22-quotient-group}
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ が Lie 群 $G$ の閉正規部分群ならば，$G/N$ は Lie 群で，$\pi\colon G\to G/N$ は Lie 群の準同型である．
+  \item Lie 群の準同型 $\varphi\colon G\to H$ について $\operatorname{Lie}(\ker\varphi)=\ker\varphi_*$．$\varphi$ が全射ならば，$\varphi_*$ も全射で，$\varphi$ は Lie 群の同型 $G/\ker\varphi\cong H$ を誘導する．
+  \item $H$ が連結で $\varphi_*$ が同型ならば，$\varphi$ は全射な被覆写像で，$\ker\varphi$ は離散である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item $G/N$ の積と全射な沈め込み $\pi\times\pi$ の合成は $\pi\circ\mu$ で滑らかなので，積は滑らか（\chref{ch:17} 系~\ref{cor:17-local-section}(2)）．逆元も同様．
+  \item $\varphi(\exp tX)=\exp(t\varphi_*X)$ なので，$\exp(tX)\in\ker\varphi$（$\forall t\in\R$）と $\varphi_*X=0$ は同値である．$\varphi$ が全射ならば，$G$ は $H$ に $(g,h)\mapsto\varphi(g)h$ により推移的に作用し，$e$ の固定部分群は $\ker\varphi$ なので，定理~\ref{thm:22-homogeneous}(3) により準同型 $g\ker\varphi\mapsto\varphi(g)$ は微分同相である．$\varphi$ はこれと沈め込み $\pi$ の合成なので，$\varphi_*$ は全射．
+  \item $\varphi$ は $e$ の近傍で局所微分同相なので，像は $H$ の開部分群であり，$H$ に等しい（命題~\ref{prop:05-topgroup-basic}(3)）．(2) により $\operatorname{Lie}(\ker\varphi)=0$ なので $\ker\varphi$ は離散．$G\to G/\ker\varphi\cong H$ は離散なファイバーをもつ局所自明な束（定理~\ref{thm:22-homogeneous}(2)），すなわち被覆写像である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}\label{ex:22-spheres}
-$n\ge2$ に対し $\SO(n)$ は $S^{n-1}\subset\R^n$ に推移的に作用し，$e_n$ の固定化部分群は $\SO(n-1)$ なので $\SO(n)/\SO(n-1)\cong S^{n-1}$．同様に $\SU(n)/\SU(n-1)\cong S^{2n-1}$，$\Sp(n)/\Sp(n-1)\cong S^{4n-1}$（いずれも $n\ge2$；$\Sp(n)$ は四元数行列の群，後の \S\ref{sec:22-9} で定義する）．
+例~\ref{ex:05-homogeneous}(1) の同相 $\SO(n)/\SO(n-1)\cong S^{n-1}$（$n\ge2$）は，定理~\ref{thm:22-homogeneous}(3) により微分同相である．同様に $\SU(n)/\SU(n-1)\cong S^{2n-1}$，$\Sp(n)/\Sp(n-1)\cong S^{4n-1}$（いずれも $n\ge2$；$\Sp(n)$ は四元数行列の群，後の \S\ref{sec:22-9} で定義する）．
 \end{example}
 
 
 \subsection*{\S\ref{sec:22-3} の演習}
 
 \begin{exercise}\label{ex:22-s3-quotient-sphere}
-$n\ge1$ に対し $\SO(n+1)/\SO(n)\cong S^n$ を，$\SO(n+1)$ の $S^n$ への推移的作用と北極の固定部分群から示せ．
+$\SL(2,\R)$ は上半平面 $U=\{z\in\C\mid\Im z>0\}$ に $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}z=\frac{az+b}{cz+d}$ により推移的に作用し，$\ii$ の固定部分群は $\SO(2)$ であることを示して，微分同相 $\SL(2,\R)/\SO(2)\cong U$ を導け．
 \end{exercise}
 \begin{solution}
-任意の単位ベクトルは Gram--Schmidt で正規直交基底に延長し，行列式を $1$ に調整できるので作用は推移的．$e_{n+1}$ の固定部分群は $\SO(n)\times\{1\}$．定理~\ref{thm:22-homogeneous}．
+$g\begin{psmallmatrix}z\\1\end{psmallmatrix}=(cz+d)\begin{psmallmatrix}gz\\1\end{psmallmatrix}$ と $\Im(gz)=\frac{\Im z}{|cz+d|^2}$ から，$U$ への滑らかな作用である．$x+\ii y\in U$ は $\begin{psmallmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{psmallmatrix}\ii$ に等しいので推移的．$\frac{a\ii+b}{c\ii+d}=\ii$ は $a=d$, $b=-c$ と同値で，$ad-bc=a^2+c^2=1$ から固定部分群は $\SO(2)$．定理~\ref{thm:22-homogeneous}(3)．
 \end{solution}
