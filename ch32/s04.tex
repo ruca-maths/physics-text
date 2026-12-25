@@ -26,27 +26,32 @@ $\dot E=\sum_{a=1}^N m_a\dot{\mathbf x}_a\cdot\ddot{\mathbf x}_a+\sum_{a=1}^N\na
 \end{proof}
 
 \begin{example}\label{ex:32-energy-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 調和振動子の系 $U(\mathbf X)=\frac12\sum_{1\le a<b\le N} k_{ab}|\mathbf x_a-\mathbf x_b|^2$（$k_{ab}\ge0$）は $U\ge0$ なので全時刻で大域的に解ける．
 \item 重力の $N$ 体問題 $U(\mathbf X)=-\sum_{1\le a<b\le N}\frac{Gm_am_b}{|\mathbf x_a-\mathbf x_b|}$（ここで $G>0$ は万有引力定数，$G\approx 6.674\times 10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$）は衝突集合を除いた開集合 $D=\{\mathbf X\in(\R^3)^N\st \mathbf x_a\ne\mathbf x_b\ (\forall a\ne b)\}$ 上で定義され，下に有界でない．解は有限時間で衝突しうる（\S\ref{sec:32-6}）．
-\item 下に有界でないポテンシャルでは，衝突がなくても有限時間で無限遠に達しうる：1 次元（質量 $m=1$）のポテンシャル $U(x)=-x^4$ に対する運動方程式 $\ddot x=4x^3$ は $x(t)=\frac{1}{\sqrt2(t_+-t)}$ の形の解（$E=0$）をもつ（$x(t)=c(t_+-t)^{-1}$ を直接代入して確かめよ）．
+\item 下に有界でないポテンシャルでは，衝突がなくても有限時間で無限遠に達しうる：1 次元（質量 $m=1$）のポテンシャル $U(x)=-x^4$ に対する運動方程式 $\ddot x=4x^3$ は $x(t)=1/(\sqrt2\,(t_+-t))$ の形の解（$E=0$）をもつ（$x(t)=c(t_+-t)^{-1}$ を直接代入して確かめよ）．
 \end{enumerate}
 \end{example}
 
 \begin{theorem}[ビリアル定理]\label{thm:32-virial}
-保存力の系で，$U$ が $k$ 次正斉次（すべての $\lambda>0$ について $\lambda D\subset D$ かつ $U(\lambda\mathbf X)=\lambda^k U(\mathbf X)$）とし，解が $t\ge0$ で有界（$\mathbf X(t),\dot{\mathbf X}(t)$ がともに有界）ならば，運動エネルギー $T$ の長時間平均 $\langle T\rangle\defeq\lim_{\tau\to\infty}\frac1\tau\int_0^\tau T(t)\,\dd t$ が存在するとき，$\langle U\rangle$ も存在して $2\langle T\rangle=k\langle U\rangle$ が成り立つ．
+\index{びりあるていり@ビリアル定理}%
+保存力の系で，$U$ が $k$ 次正斉次（すべての $\lambda>0$ について $\lambda D\subset D$ かつ $U(\lambda\mathbf X)=\lambda^k U(\mathbf X)$）であり，解が $t\ge0$ で有界（$\mathbf X(t),\dot{\mathbf X}(t)$ がともに有界）であるとする．運動エネルギー $T$ の長時間平均 $\langle T\rangle\defeq\lim_{\tau\to\infty}\frac1\tau\int_0^\tau T(t)\,\dd t$ が存在するならば，$\langle U\rangle$ も存在して $2\langle T\rangle=k\langle U\rangle$ が成り立つ．
 \end{theorem}
 \begin{proof}
 $U(\lambda\mathbf X)=\lambda^k U(\mathbf X)$ の両辺を $\lambda$ で微分して $\lambda=1$ とおくと，$\mathbf X\cdot\nabla U(\mathbf X)=kU(\mathbf X)$ を得る（Euler の斉次関数定理）．ここで $G(t)\defeq\sum_{a=1}^N m_a\mathbf x_a(t)\cdot\dot{\mathbf x}_a(t)$ とおくと，
 \[
 \dot G=2T+\sum_{a=1}^N\mathbf x_a\cdot\mathbf F_a=2T-\mathbf X\cdot\nabla U=2T-kU.
 \]
-$\mathbf X,\dot{\mathbf X}$ は有界なので $G$ も有界であり，$\frac1\tau(G(\tau)-G(0))\to 0$（$\tau\to\infty$）．また $E=T+U$ は一定なので $\langle U\rangle=E-\langle T\rangle$ も存在し，$\dot G=2T-kU$ を $[0,\tau]$ で積分して $\tau$ で割り $\tau\to\infty$ とすると $0=2\langle T\rangle-k\langle U\rangle$ を得る．
+$\mathbf X,\dot{\mathbf X}$ は有界なので $G$ も有界であり，$\frac1\tau(G(\tau)-G(0))\to 0$（$\tau\to\infty$）．また $E=T+U$ は一定なので $\langle U\rangle=E-\langle T\rangle$ も存在し，$\dot G=2T-kU$ を $[0,\tau]$ で積分して $\tau$ で割り $\tau\to\infty$ とすると $0=2\langle T\rangle-k\langle U\rangle$ を得る．なお $k\ne-2$ ならば，$\dot G=(k+2)T-kE$ を平均して $\langle T\rangle=\frac{kE}{k+2}$ となり，$\langle T\rangle$ の存在は仮定しなくてよい．
 \end{proof}
 
 \begin{remark}[$1$ 次元保存系の定性解析とビリアル定理の物理的帰結]\label{rem:32-virial-qualitative}
-\begin{enumerate}
-\item \textbf{$1$ 次元保存系の定性解析}：自由度 $1$ の保存系 $\frac12 m\dot x^2+U(x)=E$ では，運動方程式を陽に解かなくとも，ポテンシャル曲線 $U(x)$ とエネルギー水準 $E$ の交点から運動可能領域 $\{x\st U(x)\le E\}$，転回点（$U(x)=E$），平衡点の安定性（$U''(x_0)>0$ で安定，$U''(x_0)<0$ で不安定），および 2 つの転回点 $x_1<x_2$ の間の周期積分 $T(E)=\sqrt{2m}\int_{x_1}^{x_2}\frac{\dd x}{\sqrt{E-U(x)}}$ が直ちに読み取れる．
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{$1$ 次元保存系の定性解析}：自由度 $1$ の保存系 $\frac12 m\dot x^2+U(x)=E$ では，運動方程式を陽に解かなくとも，ポテンシャル曲線 $U(x)$ とエネルギー水準 $E$ の交点から運動可能領域 $\{x\st U(x)\le E\}$，転回点（$U(x)=E$），平衡点の安定性（$U''(x_0)>0$ で安定，$U''(x_0)<0$ で不安定），および 2 つの転回点 $x_1<x_2$（$(x_1,x_2)$ 上で $U<E$，$U'(x_1),U'(x_2)\ne0$）の間を往復する周期
+\[
+T(E)=\sqrt{2m}\int_{x_1}^{x_2}\frac{\dd x}{\sqrt{E-U(x)}}
+\]
+が直ちに読み取れる．
 \item \textbf{ビリアル定理の帰結}：調和振動子（$k=2$）では $2\langle T\rangle=2\langle U\rangle$ すなわち運動・位置エネルギーの等分配 $\langle T\rangle=\langle U\rangle$ が成り立つ．一方，重力 $N$ 体系（$k=-1$）では $2\langle T\rangle=-\langle U\rangle$ より全エネルギーは $E=\langle T\rangle+\langle U\rangle=-\langle T\rangle<0$ となる．したがって恒星や星団のような自己重力系は，放射により全エネルギー $E$ を失うほど平均運動エネルギー $\langle T\rangle=-E$（温度）が上昇する（\textbf{負の比熱}）．
 \end{enumerate}
 \end{remark}
