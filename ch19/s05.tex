@@ -1,24 +1,43 @@
 \section{二重複体とスペクトル系列}\label{sec:19-5}
 
-\begin{definition}
+$\operatorname{Ext}^n_R(M,N)$ が $M$ の射影分解 $P_\bullet$ からも $N$ の入射分解 $I^\bullet$ からも計算できること（命題~\ref{prop:19-balancing}）を示すには，二つの方向に微分をもつ加群の族 $\operatorname{Hom}_R(P_p,I^q)$ を用いる．
+
+\begin{definition}[二重複体]\label{def:19-double-complex}
 \index{にじゅうふくたい@二重複体}\index{ぜんふくたい@全複体}\index{ゆうかい@有界}%
-\textbf{二重複体}とは，加群 $C^{p,q}$ と可換な微分 $d_h\colon C^{p,q}\to C^{p+1,q}$, $d_v\colon C^{p,q}\to C^{p,q+1}$（$d_h^2=d_v^2=0$, $d_hd_v=d_vd_h$）の族をいう．\textbf{全複体}を $\operatorname{Tot}^n=\bigoplus_{p+q=n}C^{p,q}$, $D=d_h+(-1)^pd_v$ で定める（$D^2=0$）．$C^{p,q}=0$（$p<0$ または $q<0$）で各 $n$ について有限個の $(p,q)$ のみが非零のとき\textbf{有界}という．
+\textbf{二重複体}とは，加群 $C^{p,q}$ と可換な微分 $d_h\colon C^{p,q}\to C^{p+1,q}$, $d_v\colon C^{p,q}\to C^{p,q+1}$（$d_h^2=d_v^2=0$, $d_hd_v=d_vd_h$）の族をいう．
+
+\textbf{全複体}を $\operatorname{Tot}^n=\bigoplus_{p+q=n}C^{p,q}$, $D=d_h+(-1)^pd_v$ で定める（$D^2=0$）．
+
+$p<0$ または $q<0$ ならば $C^{p,q}=0$ であるとき\textbf{有界}という（このとき各 $n$ について，$p+q=n$ で $C^{p,q}\ne0$ となる $(p,q)$ は有限個である）．
 \end{definition}
 
-\begin{proposition}[行が完全な二重複体]\label{prop:19-acyclic-rows}有界な二重複体で，各行 $(C^{\bullet,q},d_h)$ が完全ならば，全複体は完全（$H^n(\operatorname{Tot})=0$）である．
+\begin{proposition}[行が完全な二重複体]\label{prop:19-acyclic-rows}
+有界な二重複体で，各行 $(C^{\bullet,q},d_h)$ が完全ならば，全複体は完全（$H^n(\operatorname{Tot})=0$）である．
 \end{proposition}
 \begin{proof}
 $x=\sum_{p+q=n}x^{p,q}$ が $Dx=0$ を満たすとし，$x^{p,q}\ne0$ となる最大の $p$ を $p_0$ とする．最高次の成分は $d_hx^{p_0,q_0}=0$ を満たすので，行の完全性から $x^{p_0,q_0}=d_hy$（$y\in C^{p_0-1,q_0}$）．$x-Dy$ は最大の $p$ が $p_0-1$ 以下で，$D$-閉．有界性からこれを有限回繰り返すと $0$ に達し，$x$ は完全．
 \end{proof}
 
-\begin{definition}[フィルター付き複体]
+行が完全でないときは，全複体を列の番号 $p$ で切り分け，各列のコホモロジーから出発して段階的に $H^n(\operatorname{Tot})$ に近づく．これを，部分複体の減少列をもつ複体について述べる．
+
+\begin{definition}[フィルター付き複体]\label{def:19-filtered}
 \index{ゆうかいな@有界な}\index{ふぃるたーつきふくたい@フィルター付き複体}\index{ふぃるとれーしょん@フィルトレーション}%
-$R$-加群の複体 $(K^\bullet,d)$ と部分複体の減少列（\textbf{フィルトレーション}） $K=F^0K\supset F^1K\supset\cdots$ で，各 $n$ について $F^{n+1}K^n=0$ となるものを（\textbf{有界な}）\textbf{フィルター付き複体}という．$H^n(K)$ のフィルトレーションを $F^pH^n=\operatorname{Im}(H^n(F^pK)\to H^n(K))$ で定める．
-$r\ge-1$ について $A_r^p=\{x\in F^pK\mid dx\in F^{p+r}K\}$（$p\le0$ に対して $F^pK=K$ とする）とおき，$r\ge0$ について
+$R$-加群の複体 $(K^\bullet,d)$ と部分複体の減少列（\textbf{フィルトレーション}） $K=F^0K\supset F^1K\supset\cdots$（$p<0$ では $F^pK\defeq K$ とおく）で，各 $n\in\Z$ について $F^{n+1}K^n=0$ となるもの（したがって $n<0$ では $K^n=0$）を（\textbf{有界な}）\textbf{フィルター付き複体}という．
+
+$H^n(K)$ のフィルトレーションを $F^pH^n=\operatorname{Im}(H^n(F^pK)\to H^n(K))$ で定める．
+\end{definition}
+
+次の $A_r^p$ は，$dx$ が $r$ 段先の $F^{p+r}K$ に入る $x\in F^pK$ の全体である．次数を決めて $r$ を十分大きくすれば，有界性により $dx=0$ となる．
+
+\begin{definition}[スペクトル系列]\label{def:19-spectral}
+\index{すぺくとるけいれつ@スペクトル系列}%
+有界なフィルター付き複体 $K$ と $r\ge-1$ について $A_r^p=\{x\in F^pK\mid dx\in F^{p+r}K\}$ とおき，$r\ge0$ について
 \[
 E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^p\to E_r^{p+r},\ [x]\mapsto[dx]
 \]
-と定める（全次数 $n$ ごとに考え，$E_r^{p,q}$ は全次数 $p+q$ の部分とする．$d$ が全次数を $1$ 上げるので，二重次数では $d_r\colon E_r^{p,q}\to E_r^{p+r,q-r+1}$ となる）．
+と定める．ここでは全次数 $n$ ごとに考え，$E_r^{p,q}$ は全次数 $p+q$ の部分とする．$d$ が全次数を $1$ 上げるので，二重次数では $d_r\colon E_r^{p,q}\to E_r^{p+r,q-r+1}$ となる．
+
+$(E_r,d_r)_{r\ge0}$ を $K$ の\textbf{スペクトル系列}といい，$E_r$ をその第 $r$ ページという．
 \end{definition}
 
 \begin{theorem}[フィルター付き複体のスペクトル系列]\label{thm:19-spectral}
@@ -26,16 +45,26 @@ E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^
   \item $E_r^p$ と $d_r$ は well-defined で $d_r^2=0$，$H(E_r,d_r)\cong E_{r+1}$．
   \item $E_0^p=F^pK/F^{p+1}K$ で $d_0$ は $d$ から誘導される写像，したがって $E_1^p=H(F^pK/F^{p+1}K)$．
   \item（収束）各 $n\ge0$ について，$r\ge n+2$ ならば $E_r^{p,n-p}$ は $r$ によらず一定（これを極限 $E_\infty^{p,n-p}$ と書き，全体を $E_\infty$ で表す）で，$E_\infty^{p,n-p}\cong F^pH^n/F^{p+1}H^n$（なお $n<0$ では $K^n=F^{n+1}K^n=0$ より両辺とも $0$）．
-  \item 有界な二重複体（$C^{p,q}=0$ for $p<0$ or $q<0$）について $F^p\operatorname{Tot}=\bigoplus_{p'\ge p}C^{p',\bullet}$ とすると，$E_1^{p,q}=H^q(C^{p,\bullet},d_v)$，$d_1$ は $d_h$ から誘導され，$E_2^{p,q}=H^p_{d_h}H^q_{d_v}(C)$．
+  \item 有界な二重複体（$p<0$ または $q<0$ で $C^{p,q}=0$）について $F^p\operatorname{Tot}=\bigoplus_{p'\ge p}C^{p',\bullet}$ とすると，$E_1^{p,q}=H^q(C^{p,\bullet},d_v)$，$d_1$ は $d_h$ から誘導され，$E_2^{p,q}=H^p_{d_h}H^q_{d_v}(C)$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-  \item $A_{r-1}^{p-r+1}\subset A_r^{p-r}$, $dA_{r-1}^{p-r+1}\subset A_r^p$（$d^2=0$），$A_{r-1}^{p+1}\subset A_r^p$ なので $E_r^p$ は意味をもつ．$x\in A_r^p$ ならば $dx\in F^{p+r}$, $d(dx)=0$ なので $dx\in A_r^{p+r}$．分母の元の像：$d(dA)=0$，$d(A_{r-1}^{p+1})\subset dA_{r-1}^{(p+r)-r+1}$ は $E_r^{p+r}$ の分母に含まれる．よって $d_r$ は well-defined で，$d_r^2=0$ は $d^2=0$ から．
+  \item \emph{well-definedness.} $A_{r-1}^{p-r+1}\subset A_r^{p-r}$, $dA_{r-1}^{p-r+1}\subset A_r^p$（$d^2=0$），$A_{r-1}^{p+1}\subset A_r^p$ なので $E_r^p$ は意味をもつ．$x\in A_r^p$ ならば $dx\in F^{p+r}$, $d(dx)=0$ なので $dx\in A_r^{p+r}$．分母の元の像については，$d(dA)=0$ であり，$d(A_{r-1}^{p+1})\subset dA_{r-1}^{(p+r)-r+1}$ は $E_r^{p+r}$ の分母に含まれる．よって $d_r$ は well-defined で，$d_r^2=0$ は $d^2=0$ から．
 
-  $D_r^p\defeq dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}$ とおく．\emph{核.} $[x]\in\ker d_r$ ならば $dx=dy+z$（$y\in A_{r-1}^{p+1}$, $z\in A_{r-1}^{p+r+1}\subset F^{p+r+1}$）．$x-y\in F^p$, $d(x-y)=z\in F^{p+r+1}$ なので $x-y\in A_{r+1}^p$ で，$[x]=[x-y]$．よって $\ker d_r=(A_{r+1}^p+D_r^p)/D_r^p$．\emph{像.} $\operatorname{Im}d_r=(dA_r^{p-r}+D_r^p)/D_r^p$ で，$dA_{r-1}^{p-r+1}\subset dA_r^{p-r}$ なので $dA_r^{p-r}+D_r^p=dA_r^{p-r}+A_{r-1}^{p+1}$．したがって全射 $A_{r+1}^p\to\ker d_r/\operatorname{Im}d_r$ の核は $A_{r+1}^p\cap(dA_r^{p-r}+A_{r-1}^{p+1})$ である．これが $dA_r^{p-r}+A_r^{p+1}$ に等しいことを示せばよい．$\supset$ は $dA_r^{p-r}$ が $F^p$ のサイクルからなること，$A_r^{p+1}\subset A_{r+1}^p\cap A_{r-1}^{p+1}$ から．$\subset$：$x=dy+z\in A_{r+1}^p$（$y\in A_r^{p-r}$, $z\in A_{r-1}^{p+1}$）ならば $dz=dx\in F^{p+r+1}$ なので $z\in A_r^{p+1}$．
+  \emph{核.} $D_r^p\defeq dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}$ とおく．$[x]\in\ker d_r$ ならば $dx=dy+z$（$y\in A_{r-1}^{p+1}$, $z\in A_{r-1}^{p+r+1}\subset F^{p+r+1}$）．$x-y\in F^p$, $d(x-y)=z\in F^{p+r+1}$ なので $x-y\in A_{r+1}^p$ で，$[x]=[x-y]$．逆に $x\in A_{r+1}^p$ ならば，$dx\in A_{r-1}^{p+r+1}$ は $E_r^{p+r}$ の分母に含まれるので $d_r[x]=0$．よって $\ker d_r=(A_{r+1}^p+D_r^p)/D_r^p$．
+
+  \emph{像.} $\operatorname{Im}d_r=(dA_r^{p-r}+D_r^p)/D_r^p$ で，$dA_{r-1}^{p-r+1}\subset dA_r^{p-r}$ なので $dA_r^{p-r}+D_r^p=dA_r^{p-r}+A_{r-1}^{p+1}$．
+
+  \emph{$H(E_r,d_r)\cong E_{r+1}$.} 上の二つから，全射 $A_{r+1}^p\to\ker d_r/\operatorname{Im}d_r$ の核は $A_{r+1}^p\cap(dA_r^{p-r}+A_{r-1}^{p+1})$ である．これが $dA_r^{p-r}+A_r^{p+1}$ に等しいことを示せばよい．$\supset$ は $dA_r^{p-r}$ が $F^p$ のサイクルからなること，$A_r^{p+1}\subset A_{r+1}^p\cap A_{r-1}^{p+1}$ から．$\subset$：$x=dy+z\in A_{r+1}^p$（$y\in A_r^{p-r}$, $z\in A_{r-1}^{p+1}$）ならば $dz=dx\in F^{p+r+1}$ なので $z\in A_r^{p+1}$．
   \item $A_0^p=F^p$，$A_{-1}^{p+1}=F^{p+1}$（$d$ は $F^{p+1}$ を $F^{p+1}\subset F^p$ に移す），$dA_{-1}^{p+1}\subset F^{p+1}$ なので $E_0^p=F^p/F^{p+1}$．
-  \item $n<0$ では $n+1\le0$ より $K^n=F^{n+1}K^n=0$ となり両辺とも $0$ である．$n\ge0$ とし $r\ge n+2$ とする．$p<0$ のときは $p+1\le0$ より $F^pK^n=F^{p+1}K^n=K^n$ かつ $(p+1)+(r-1)=p+r$ なので $A_r^p=A_{r-1}^{p+1}$ となり $E_r^{p,n-p}=0$，また $F^pH^n=F^{p+1}H^n=H^n$ より右辺も $0$．$p>n$ のときは $F^pK^n=0$ より $A_r^p=0$ かつ $F^pH^n=0$ なので両辺とも $0$．残る $0\le p\le n$ のとき，$p+r\ge n+2$ ゆえ $F^{p+r}K^{n+1}\subset F^{n+2}K^{n+1}=0$ である．よって $x\in F^pK^n$ について $dx\in F^{p+r}K^{n+1}=0$ は $dx=0$ と同値で，$A_r^p=F^p\cap Z$（$Z$ はサイクル），同様に $(p+1)+(r-1)=p+r\ge n+2$ より $A_{r-1}^{p+1}=F^{p+1}\cap Z$．また $p-r+1\le n-(n+2)+1=-1\le0$ より $F^{p-r+1}K^{n-1}=K^{n-1}$ であり，$A_{r-1}^{p-r+1}=\{y\in K^{n-1}\mid dy\in F^p\}$ から $dA_{r-1}^{p-r+1}=F^p\cap B$（$B$ は境界）．よって $E_r^{p,n-p}=(F^p\cap Z)/(F^p\cap B+F^{p+1}\cap Z)$（$r\ge n+2$ によらない）．一方 $F^pH=(F^p\cap Z+B)/B$ で，全射 $F^p\cap Z\to F^pH/F^{p+1}H$ の核は $(F^p\cap Z)\cap(F^{p+1}\cap Z+B)=F^{p+1}\cap Z+F^p\cap B$（$x=z+b$, $z\in F^{p+1}\cap Z$ ならば $b=x-z\in F^p$）．
+  \item $n<0$ では $n+1\le0$ より $K^n=F^{n+1}K^n=0$ となり両辺とも $0$ である．$n\ge0$ とし $r\ge n+2$ とする．
+
+  \emph{$p<0$ または $p>n$ のとき.} $p<0$ のときは $p+1\le0$ より $F^pK^n=F^{p+1}K^n=K^n$ かつ $(p+1)+(r-1)=p+r$ なので $A_r^p=A_{r-1}^{p+1}$ となり $E_r^{p,n-p}=0$，また $F^pH^n=F^{p+1}H^n=H^n$ より右辺も $0$．$p>n$ のときは $F^pK^n=0$ より $A_r^p=0$ かつ $F^pH^n=0$ なので両辺とも $0$．
+
+  \emph{$0\le p\le n$ のとき.} $p+r\ge n+2$ ゆえ $F^{p+r}K^{n+1}\subset F^{n+2}K^{n+1}=0$ である．よって $x\in F^pK^n$ について $dx\in F^{p+r}K^{n+1}=0$ は $dx=0$ と同値で，$A_r^p=F^p\cap Z$（$Z$ はサイクル），同様に $(p+1)+(r-1)=p+r\ge n+2$ より $A_{r-1}^{p+1}=F^{p+1}\cap Z$．また $p-r+1\le n-(n+2)+1=-1\le0$ より $F^{p-r+1}K^{n-1}=K^{n-1}$ であり，$A_{r-1}^{p-r+1}=\{y\in K^{n-1}\mid dy\in F^p\}$ から $dA_{r-1}^{p-r+1}=F^p\cap B$（$B$ は境界）．よって $E_r^{p,n-p}=(F^p\cap Z)/(F^p\cap B+F^{p+1}\cap Z)$（$r\ge n+2$ によらない）．
+
+  一方 $F^pH=(F^p\cap Z+B)/B$ で，全射 $F^p\cap Z\to F^pH/F^{p+1}H$ の核は $(F^p\cap Z)\cap(F^{p+1}\cap Z+B)=F^{p+1}\cap Z+F^p\cap B$（$x=z+b$, $z\in F^{p+1}\cap Z$ ならば $b=x-z\in F^p$）．
   \item $F^p\operatorname{Tot}/F^{p+1}\operatorname{Tot}=C^{p,\bullet}$ で，$D=d_h+(-1)^pd_v$ の誘導する微分は $(-1)^pd_v$ なので $E_1^{p,q}=H^q(C^{p,\bullet},d_v)$．$d_v$-サイクル $x\in C^{p,q}$ は $Dx=d_hx\in F^{p+1}$ なので $A_1^p$ に属し，$d_1[x]=[Dx]=[d_hx]$．よって $E_2=H(E_1,d_1)=H_{d_h}H_{d_v}$．
 \end{enumerate}
 \end{proof}
@@ -46,7 +75,7 @@ E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.82]
   \begin{scope}[xshift=-5.1cm]
-    \node[font=\small\bfseries] at (1.7,4.40) {$E_0$ ページ ($d_0\colon(0,1)$)};
+    \node[font=\small\bfseries] at (1.7,-1.35) {$E_0$ ページ ($d_0\colon(0,1)$)};
     \draw[->] (-0.3,0) -- (3.55,0) node[right] {\scriptsize $p$};
     \draw[->] (0,-0.3) -- (0,3.45) node[above] {\scriptsize $q$};
     \foreach \p in {0,1,2,3}{
@@ -59,7 +88,7 @@ E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^
     }
   \end{scope}
   \begin{scope}[xshift=0cm]
-    \node[font=\small\bfseries] at (1.7,4.40) {$E_1$ ページ ($d_1\colon(1,0)$)};
+    \node[font=\small\bfseries] at (1.7,-1.35) {$E_1$ ページ ($d_1\colon(1,0)$)};
     \draw[->] (-0.3,0) -- (3.55,0) node[right] {\scriptsize $p$};
     \draw[->] (0,-0.3) -- (0,3.45) node[above] {\scriptsize $q$};
     \foreach \p in {0,1,2,3}{
@@ -74,10 +103,10 @@ E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^
     }
   \end{scope}
   \begin{scope}[xshift=5.1cm]
-    \node[font=\small\bfseries] at (1.7,4.40) {$E_2$ ページ ($d_2\colon(2,-1)$)};
+    \node[font=\small\bfseries] at (1.7,-1.35) {$E_2$ ページ ($d_2\colon(2,-1)$)};
     \draw[->] (-0.3,0) -- (3.55,0) node[right] {\scriptsize $p$};
     \draw[->] (0,-0.3) -- (0,3.45) node[above] {\scriptsize $q$};
-    \draw[dashed,gray!65] (-0.2,2.2) -- (2.2,-0.2) node[below,font=\scriptsize] {$p+q=n$};
+    \draw[dashed,thick,black!55] (-0.35,2.35) -- (2.35,-0.35) node[below,font=\scriptsize,black] {$p+q=n$};
     \foreach \p in {0,1,2,3}{
       \foreach \q in {0,1,2,3}{
         \fill (\p,\q) circle (1.8pt);
@@ -90,24 +119,41 @@ E_r^p=A_r^p\big/\bigl(dA_{r-1}^{p-r+1}+A_{r-1}^{p+1}\bigr),\qquad d_r\colon E_r^
     }
   \end{scope}
 \end{tikzpicture}
-\caption{第 1 象限スペクトル系列（定理~\ref{thm:19-spectral}）の各ページにおける微分 $d_r\colon E_r^{p,q}\to E_r^{p+r,q-r+1}$ の向き．$r=0$（縦），$r=1$（横），$r=2$（$(2,-1)$ 方向）と傾きが変化し，全次数 $p+q=n$ の対角線上で $E_\infty^{p,n-p}$ へ収束する．}\label{fig:19-spectral-sequence}
+\caption{第 1 象限スペクトル系列（定理~\ref{thm:19-spectral}）の各ページにおける微分 $d_r\colon E_r^{p,q}\to E_r^{p+r,q-r+1}$ の向き．$r=0$（縦），$r=1$（横），$r=2$（$(2,-1)$ 方向）と傾きが変わる．破線上に全次数 $n$ の項が並び（図は $n=2$），そこでの $E_\infty^{p,n-p}$ が $H^n$ のフィルトレーションの各商を与える．}\label{fig:19-spectral-sequence}
 \end{figure}
 
 ある $r_0\ge0$ について $r\ge r_0$ に対して $d_r=0$（したがって $E_{r_0}\cong E_\infty$）となるとき，スペクトル系列は $E_{r_0}$ で\textbf{退化}\index{たいか@退化（スペクトル系列の）}するという．
 
-\begin{corollary}
+\begin{example}[$d_2\ne0$ となる二重複体]\label{ex:19-d2}
+整数 $m\ge0$ をとる．$C^{0,1}=\Z a$, $C^{1,1}=\Z b$, $C^{1,0}=\Z c$, $C^{2,0}=\Z e$（ほかは $0$）とし，$d_ha=b$, $d_vc=b$, $d_hc=me$，$d_h,d_v$ のほかの値は $0$ と定めると，有界な二重複体になる．$d_v\colon C^{1,0}\to C^{1,1}$ は同型なので $E_1$ の $p=1$ の列は消え，$E_1=E_2$ の $0$ でない項は $E_2^{0,1}=\Z\cdot[a]$ と $E_2^{2,0}=\Z\cdot[e]$ だけである．$Da=b$ は $F^2$ に入らないが，$Dc=me-b$ なので $D(a+c)=me\in F^2$ となる．よって $a+c\in A_2^0$ が $[a]$ を代表し，$d_2[a]=m[e]$ である．
+
+$m\ge1$ ならば $E_3=E_\infty$ の $0$ でない項は $E_3^{2,0}=\Z/m$ だけ（$m=1$ ではこれも $0$），$m=0$ ならば $E_2=E_\infty$ である．全複体は $D\colon\Z a\oplus\Z c\to\Z b\oplus\Z e$ で，直接の計算でも $H^2(\operatorname{Tot})=(\Z b\oplus\Z e)/(b,\,me-b)\cong\Z/m$，$H^1(\operatorname{Tot})$ は $m\ge1$ で $0$，$m=0$ で $\Z(a+c)$ となって $E_\infty$ と合う．
+\end{example}
+
+\begin{corollary}\label{cor:19-one-row}
 有界な二重複体について，$E_2^{p,q}$ が $q\ne0$ で $0$ ならば $H^n(\operatorname{Tot})\cong E_2^{n,0}=H^n_{d_h}(H^0_{d_v}(C))$．
 \end{corollary}
 \begin{proof}
-$q\ne0$ で $E_2=0$ ならば $r\ge2$ の $d_r$（$q$ を $r-1\ge1$ だけ減らす）はすべて $0$ で $E_\infty=E_2$．定理 (3) によりフィルトレーション $F^pH^n$ の次数化は $p=n$ の項のみで，$H^n=F^0H^n=\cdots=F^nH^n\cong E_2^{n,0}$．
+$q\ne0$ で $E_2=0$ ならば $r\ge2$ の $d_r$（$q$ を $r-1\ge1$ だけ減らす）はすべて $0$ で $E_\infty=E_2$．定理~\ref{thm:19-spectral}(3) によりフィルトレーション $F^pH^n$ の次数化は $p=n$ の項のみで，$H^n=F^0H^n=\cdots=F^nH^n\cong E_2^{n,0}$．
+\end{proof}
+
+\begin{proposition}[$\operatorname{Ext}$ の二通りの計算]\label{prop:19-balancing}
+$P_\bullet\to M$ を射影分解，$N\to I^\bullet$ を入射分解とすると，$H^n(\operatorname{Hom}_R(P_\bullet,N))\cong H^n(\operatorname{Hom}_R(M,I^\bullet))=\operatorname{Ext}^n_R(M,N)$ であり，この同型は $M,N$ について自然である．
+\end{proposition}
+\begin{proof}
+$C^{p,q}=\operatorname{Hom}_R(P_p,I^q)$（$p,q\ge0$，ほかは $0$）は，$P_{p+1}\to P_p$ との合成を $d_h$，$I^q\to I^{q+1}$ との合成を $d_v$ として有界な二重複体である．$P_p$ は射影的なので $0\to\operatorname{Hom}_R(P_p,N)\to C^{p,0}\to C^{p,1}\to\cdots$ は完全で，$E_1^{p,q}$ は $q\ne0$ で $0$，$q=0$ で $\operatorname{Hom}_R(P_p,N)$ である．系~\ref{cor:19-one-row} により $H^n(\operatorname{Tot}C)\cong H^n(\operatorname{Hom}_R(P_\bullet,N))$．
+
+$p$ と $q$ の役割を入れ替えた二重複体の全複体は，$C^{p,q}$ 上で $(-1)^{pq}$ 倍する写像（$D$ を $d_v+(-1)^qd_h$ に移す）により $\operatorname{Tot}C$ と同型である．$I^q$ は入射的なので $0\to\operatorname{Hom}_R(M,I^q)\to C^{0,q}\to C^{1,q}\to\cdots$ は完全で，同じく $H^n(\operatorname{Tot}C)\cong H^n(\operatorname{Hom}_R(M,I^\bullet))$．
+
+$M,N$ の間の射は，比較定理（定理~\ref{thm:19-comparison}）とその双対により分解の間の射に延びて二重複体の射を与える．これは全複体のフィルトレーションを保つので系~\ref{cor:19-one-row} の同型と可換で，自然性が従う．
 \end{proof}
 
 
 \begin{remark}[本書後半での応用：Čech--de Rham 比較と降下方程式]
 本節の二重複体とスペクトル系列は，本書後半で次のように活躍する．
-\begin{enumerate}
-\item \emph{層コホモロジーと Čech コホモロジー（\chref{ch:21} \S\ref{sec:21-5}, \S\ref{sec:21-6}）}：開被覆 $\mathcal U$ 上の Čech 複体と Godement 分解から二重複体 $\check C^p(\mathcal U,C^q(F))$ を構成し，命題~\ref{prop:19-acyclic-rows}（\chref{ch:21} 補題~\ref{lem:21-double-complex}）を通じて Leray の定理（\chref{ch:21} 定理~\ref{thm:21-leray}）を導く．de Rham の定理（\chref{ch:21} 定理~\ref{thm:21-de-rham}）と合わせると，良い開被覆に対して Čech コホモロジーと de Rham コホモロジーの同型が得られる．
-\item \emph{量子異常の降下方程式と BRST--BV 形式（\chref{ch:72} \S\ref{sec:72-3}, \chref{ch:84} \S\ref{sec:84-1}）}：外微分 $\dd$ と BRST 微分 $s$ は $\dd^2=s^2=0$ かつ $s\dd=-\dd s$ を満たし，微分形式の次数とゴースト数による二重複体（符号の規約を除いて）をなす．全微分 $\delta=\dd+s$ の冪零性（\chref{ch:72} 補題~\ref{lem:72-russian}）を用いて Stora--Zumino の降下方程式（\chref{ch:72} 定理~\ref{thm:72-descent}）が解かれる．また \chref{ch:84} の BV 形式では，Koszul--Tate 複体と Chevalley--Eilenberg 複体を合わせた全複体のコホモロジーが物理的観測量の代数を定める．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{層コホモロジーと Čech コホモロジー（\chref{ch:21} \S\ref{sec:21-5}, \S\ref{sec:21-6}）}：開被覆 $\mathcal U$ 上の Čech 複体と Godement 分解から二重複体 $\check C^p(\mathcal U,C^q(F))$ を構成し，命題~\ref{prop:19-acyclic-rows}（\chref{ch:21} 補題~\ref{lem:21-double-complex}）を通じて Leray の定理（\chref{ch:21} 定理~\ref{thm:21-leray}）を導く．de Rham の定理（\chref{ch:21} 定理~\ref{thm:21-de-rham}）と合わせると，良い開被覆（空でない有限共通部分がすべて可縮な開被覆）に対して Čech コホモロジーと de Rham コホモロジーの同型が得られる．
+\item \emph{量子異常の降下方程式と BRST--BV 形式（\chref{ch:72} \S\ref{sec:72-3}, \chref{ch:84} \S\ref{sec:84-1}）}：外微分 $\dd$ と BRST 微分 $s$ は $\dd^2=s^2=0$ かつ $s\dd=-\dd s$ を満たし，微分形式の次数とゴースト数による二重複体（符号の規約を除いて）をなす．全微分 $\delta=\dd+s$ の冪零性（\chref{ch:72} 補題~\ref{lem:72-russian}）を用いて Stora--Zumino の降下方程式（\chref{ch:72} 定理~\ref{thm:72-descent}）が解かれる．また \chref{ch:84} の BV 形式では，Koszul--Tate 複体と Chevalley--Eilenberg 複体を合わせた複体のゴースト数 $0$ のコホモロジーが，古典的な観測量の代数を定める．
 \end{enumerate}
 \end{remark}
 
@@ -115,8 +161,10 @@ $q\ne0$ で $E_2=0$ ならば $r\ge2$ の $d_r$（$q$ を $r-1\ge1$ だけ減ら
 \subsection*{\S\ref{sec:19-5} の演習}
 
 \begin{exercise}\label{ex:19-s5-two-rows}
-有界な二重複体（$C^{p,q}=0$ for $p<0$）が $q=0,1$ の二行のみをもつとき，スペクトル系列が $E_3$ で退化し（$r\ge3$ で $d_r=0$），長完全列 $\cdots\to E_2^{n,0}\to H^n(\operatorname{Tot})\to E_2^{n-1,1}\xrightarrow{d_2}E_2^{n+1,0}\to\cdots$ を与えることを説明せよ．
+有界な二重複体（$p<0$ で $C^{p,q}=0$）が $q=0,1$ の二行のみをもつとき，スペクトル系列が $E_3$ で退化し（$r\ge3$ で $d_r=0$），長完全列 $\cdots\to E_2^{n,0}\to H^n(\operatorname{Tot})\to E_2^{n-1,1}\xrightarrow{d_2}E_2^{n+1,0}\to\cdots$ を与えることを説明せよ．
 \end{exercise}
 \begin{solution}
-$d_r$ は $(p,q)\mapsto(p+r,q-r+1)$ なので，$r\ge3$ では始点か終点が二行の外にあり $0$．$d_2\colon E_2^{n-1,1}\to E_2^{n+1,0}$ の核・余核が $E_\infty$ で，$0\to E_\infty^{n,0}\to H^n\to E_\infty^{n-1,1}\to0$ と組み合わせて長完全列を得る．
+$d_r$ は $(p,q)\mapsto(p+r,q-r+1)$ なので，$r\ge3$ では始点か終点が二行の外にあり $0$．したがって $d_2\colon E_2^{n-1,1}\to E_2^{n+1,0}$ の核は $E_\infty^{n-1,1}$，余核は $E_\infty^{n+1,0}$ である．
+
+また $F^pH^n/F^{p+1}H^n\cong E_\infty^{p,n-p}$ は $p=n-1,n$ 以外で $0$ なので，完全列 $0\to E_\infty^{n,0}\to H^n(\operatorname{Tot})\to E_\infty^{n-1,1}\to0$ がある．これに全射 $E_2^{n,0}\to E_\infty^{n,0}$ と包含 $E_\infty^{n-1,1}\subset E_2^{n-1,1}$ を合成してつなぐと，長完全列を得る．
 \end{solution}
