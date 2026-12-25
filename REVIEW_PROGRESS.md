@@ -1830,3 +1830,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
 - **次セッション開始地点**: `ch30` の Agent 2 から開始
+
+### Batch 92: `ch30/s00.tex`〜`ch30/s06.tex`・`ch30/s99.tex`（第 30 章 多様体上の超関数・波面集合・Hörmander の積定理・引き戻しと押し出し・擬微分作用素と特異性の伝播・スケーリング次数と拡張・物理的解釈・章末演習）【ch30 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch30`）
+- **Open Issues (ch30)**: 0 件（API で実測確認済み）
+- **Base Commit**: a8085d7（`review/claude-ch29` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch30_microlocal_analysis.tex`)**: 略解込み（18 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 20 行，labels 2；`s02`: 116 行，labels 8；`s03`: 139 行，labels 8；`s04`: 59 行，labels 6；`s05`: 105 行，labels 7；`s06`: 116 行，labels 6；`s99`: 49 行，labels 3）．新設ラベル：`prop:30-product-invariance`, `ex:30-feynman-type`
+- **主な修正**: s99 で二点関数の余ベクトル（$\xi_0<0$）を「過去向き」としていた（計量 $(-,+,+,+)$ では $\xi^\sharp$ は未来向き．ch81 と一致）／s04 で Hörmander の条件と $\mathrm{WF}(u\otimes v)\cap N_\Delta=\emptyset$ を同値としていた（十分条件のみ）／条件が破れると積が定義できないと断定していた（$\theta^2=\theta$ が反例）／$\mathcal C_c^\infty$ を保つのは固有台の擬微分作用素だけ／$G_{\mathrm{ret}}$ の波面集合に「余ベクトルが測地線に接する」条件が抜けていた／`thm:30-extension`(2) の $\mathrm{sd}$ を保つ拡張の存在と不定性を本文で証明／積と座標変換の両立の証明を追加／`fig:30-hormander-product` の $\xi+\eta$ が和になっていない，`fig:30-propagation` の余ベクトルが光錐の上にない
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch81 `def:81-musc` の $(x,\xi)\sim(y,\eta)$ にも，$\xi^\sharp$ が光的測地線に接する条件が抜けている（ch81 の校閲で扱う）／ch13 `ex:13-derivatives` の番号の書式
+- **次セッション開始地点**: `ch31` の Agent 2 から開始
