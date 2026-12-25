@@ -11,7 +11,7 @@ $Q$ 上の滑らかなベクトル場 $\xi$（局所流れ $\varphi_s$）の\tex
 が成り立つことをいう（$F\equiv 0$ のとき\textbf{厳密な対称性}といい，定義される範囲で $L\circ T\varphi_s=L$ と同値である）．
 \end{definition}
 
-\S\ref{sec:33-2} の注意（全微分の不定性）により，Lagrangian が厳密に不変（$F\equiv 0$）でなくとも時間全微分 $\frac{\dd F}{\dd t}$ だけずれる変換は作用の停留軌道（運動方程式）を保つ．そのため物理的な対称性にはこの準対称性を含める必要があり，Galilei ブースト（例~\ref{ex:33-noether-examples}(3)）がその代表例である．
+\S\ref{sec:33-2} の注意（全微分の不定性）により，Lagrangian が厳密に不変（$F\equiv 0$）でなくとも，時間全微分 $\frac{\dd F}{\dd t}$ だけずれる変換は作用の停留軌道（運動方程式）を保つ．そのため物理的な対称性にはこの準対称性を含める必要があり，Galilei ブースト（例~\ref{ex:33-noether-examples}(3)）がその代表例である．
 
 \begin{theorem}[Noether の第一定理]\label{thm:33-noether1}
 $\xi$ が自励的 Lagrangian $L$ の準対称性（対応する関数 $F\in C^1(Q)$）ならば，
@@ -21,7 +21,11 @@ J_\xi(q,\dot q)\defeq\mathbb FL(q,\dot q)\bigl(\xi(q)\bigr)-F(q)=\frac{\partial 
 は Euler--Lagrange 方程式の任意の $C^2$ 解に沿って保存する．
 \end{theorem}
 \begin{proof}
-解 $q(t)$ に沿って，$\xi^T(L)=\frac{\partial L}{\partial q^i}\xi^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\xi^i$（$\dot q^j\partial_j\xi^i=\frac{\dd}{\dd t}\xi^i(q(t))$）であり，Euler--Lagrange 方程式 $\frac{\partial L}{\partial q^i}=\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}$ を代入すると $\xi^T(L)=\frac{\dd}{\dd t}\bigl(\frac{\partial L}{\partial\dot q^i}\xi^i\bigr)$ を得る．仮定 $\xi^T(L)=\frac{\dd}{\dd t}F(q(t))$ と比べて $\frac{\dd}{\dd t}J_\xi(q(t),\dot q(t))=0$ である．
+解 $q(t)$ に沿って $\dot q^j\partial_j\xi^i=\frac{\dd}{\dd t}\xi^i(q(t))$ なので，Euler--Lagrange 方程式 $\frac{\partial L}{\partial q^i}=\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}$ を代入すると
+\[
+\xi^T(L)=\frac{\partial L}{\partial q^i}\xi^i+\frac{\partial L}{\partial\dot q^i}\frac{\dd}{\dd t}\xi^i=\frac{\dd}{\dd t}\Bigl(\frac{\partial L}{\partial\dot q^i}\xi^i\Bigr)
+\]
+を得る．仮定 $\xi^T(L)=\frac{\dd}{\dd t}F(q(t))$ と比べて $\frac{\dd}{\dd t}J_\xi(q(t),\dot q(t))=0$ である．
 \end{proof}
 
 \begin{corollary}[Lie 群作用と運動量写像]\label{cor:33-momentum}
@@ -29,22 +33,33 @@ Lie 群 $G$ が $Q$ に滑らかに作用し，自励的な $L\colon TQ\to\R$ �
 \[
 \pair{J(v)}{X}\defeq\mathbb FL(v)\bigl(X_Q(q)\bigr)\qquad(v\in T_qQ,\ X\in\Lie g)
 \]
-（$X_Q\in\mathfrak X(Q)$ は $X\in\Lie g$ が生成する基本ベクトル場）で定めるとき，$J$ は解に沿って保存する．この $J$ を（Lagrange 形式の）\textbf{運動量写像}という（シンプレクティック幾何での一般定義は \chref{ch:36} \S\ref{sec:36-1} で与える）．
+（$X_Q(q)\defeq\frac{\dd}{\dd s}\big|_{s=0}\exp(sX)\cdot q$ は $X\in\Lie g$ が生成する基本ベクトル場）で定めるとき，$J$ は解に沿って保存する．この $J$ を（Lagrange 形式の）\textbf{運動量写像}という（シンプレクティック幾何での一般定義は\chref{ch:36} \S\ref{sec:36-1} で与える）．
 \end{corollary}
+\begin{proof}
+$X_Q$ の流れは $q\mapsto\exp(sX)\cdot q$ で，$L$ はその接持ち上げで不変なので，$X_Q$ は厳密な対称性である．各 $X$ について定理~\ref{thm:33-noether1} を $F\equiv0$ で用いる．
+\end{proof}
 
 \begin{example}\label{ex:33-noether-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{循環座標}：$L$ が座標 $q^1$ を陽に含まなければ $\xi=\partial_{q^1}$ は厳密な対称性であり，正準運動量 $p_1=\partial L/\partial\dot q^1$ が保存する．
 \item \emph{並進と回転}：$N$ 体系の $L=\sum_{a=1}^N\frac12 m_a|\dot{\mathbf x}_a|^2-U(\mathbf X)$ が空間並進（回転）不変ならば全運動量（全角運動量）が保存する（\chref{ch:32} 定理~\ref{thm:32-conservation} の再導出）．
-\item \emph{ブースト}：自由粒子 $L=\frac12 m|\dot{\mathbf x}|^2$ と時間に依存するベクトル場 $\xi(t,\mathbf x)=t\,\mathbf e$（$\mathbf e\in\R^3$ は任意の定ベクトル；Galilei ブースト）について，時間依存版の定理（演習~\ref{ex:33-s6-time-dependent}）を用いると $\xi^T(L)=m\mathbf e\cdot\dot{\mathbf x}=\frac{\dd}{\dd t}(m\mathbf e\cdot\mathbf x)$ なので，$J=m t\,\mathbf e\cdot\dot{\mathbf x}-m\mathbf e\cdot\mathbf x=-\mathbf e\cdot(m\mathbf x-t\mathbf p)$，すなわち $m\mathbf x-t\mathbf p$ が保存する（\chref{ch:32} 演習~\ref{ex:32-s2-poisson}）．
-\item \emph{時間並進とエネルギー}：自励的な $L$ のエネルギー保存（定理~\ref{thm:33-hamilton-equivalence}）は，時間を配位に加えた\textbf{拡大配位空間} $\tilde Q\defeq\R\times Q$ 上の径数付け不変な作用に対する時間並進対称性 $(t,q)\mapsto(t+s,q)$ に Noether の第一定理を適用したものとして導ける．
+\item \emph{ブースト}：自由粒子 $L=\frac12 m|\dot{\mathbf x}|^2$ と時間に依存するベクトル場 $\xi(t,\mathbf x)=t\,\mathbf e$（$\mathbf e\in\R^3$ は任意の定ベクトル；Galilei ブースト）について $\xi^T(L)=m\mathbf e\cdot\dot{\mathbf x}=\frac{\dd}{\dd t}(m\mathbf e\cdot\mathbf x)$ なので，時間依存版の定理（演習~\ref{ex:33-s6-time-dependent}）により
+\[
+J=m t\,\mathbf e\cdot\dot{\mathbf x}-m\mathbf e\cdot\mathbf x=-\mathbf e\cdot(m\mathbf x-t\mathbf p),
+\]
+すなわち $m\mathbf x-t\mathbf p$ が保存する（\chref{ch:32} 演習~\ref{ex:32-s2-poisson}）．
+\item \emph{時間並進とエネルギー}：自励的な $L$ のエネルギー保存（定理~\ref{thm:33-hamilton-equivalence}）は，時間を配位に加えた\textbf{拡大配位空間} $\tilde Q\defeq\R\times Q$ で Noether の第一定理を用いても導ける．$\tilde Q$ 上の Lagrangian $\tilde L(t,q,t^{\prime},q^{\prime})\defeq L(q,q^{\prime}/t^{\prime})\,t^{\prime}$（$t^{\prime}>0$，プライムは曲線の径数による微分）は時間並進 $\xi=\partial_t$ で不変である．$\tilde L$ の作用は曲線 $t\mapsto q$ の $L$ による作用に等しいので，$L$ の停留曲線は，どのように径数付けても $\tilde L$ の停留曲線である．保存量は $\frac{\partial\tilde L}{\partial t^{\prime}}=L-\frac{\partial L}{\partial\dot q^i}\dot q^i=-E$ である．
 \end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:33-6} の演習}
 
 \begin{exercise}\label{ex:33-s6-time-dependent}
-時間に依存する滑らかなベクトル場 $\xi(t,q)$ と $L(t,q,\dot q)$ について，$\xi^T(L)\defeq\frac{\partial L}{\partial q^i}\xi^i+\frac{\partial L}{\partial\dot q^i}\bigl(\partial_t\xi^i+\dot q^j\partial_j\xi^i\bigr)=\frac{\dd}{\dd t}F(t,q)$（$F\in C^1(\R\times Q)$）ならば $\frac{\partial L}{\partial\dot q^i}\xi^i-F$ が Euler--Lagrange 方程式の解に沿って保存することを示せ．
+時間に依存する滑らかなベクトル場 $\xi(t,q)$ と $L(t,q,\dot q)$ について，
+\[
+\xi^T(L)\defeq\frac{\partial L}{\partial q^i}\xi^i+\frac{\partial L}{\partial\dot q^i}\bigl(\partial_t\xi^i+\dot q^j\partial_j\xi^i\bigr)=\frac{\dd}{\dd t}F(t,q)
+\]
+（$F\in C^1(\R\times Q)$）ならば $\frac{\partial L}{\partial\dot q^i}\xi^i-F$ が Euler--Lagrange 方程式の解に沿って保存することを示せ．
 \end{exercise}
 \begin{solution}
 定理~\ref{thm:33-noether1} の証明で $\frac{\dd}{\dd t}\xi^i(t,q(t))=\partial_t\xi^i+\dot q^j\partial_j\xi^i$ とすればよい．

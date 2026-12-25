@@ -1,10 +1,10 @@
 \section{微小振動・基準振動モードと連続体極限}\label{sec:33-9}
 
-有限自由度の粒子力学から無限自由度の古典場の理論（\chref{ch:38}）へ移行する最も基本的な架橋は，安定平衡点近傍の微小振動の同時対角化（基準振動モード）と，結合調和振動子鎖の連続体極限である．
+本節では，安定平衡点近傍の微小振動を同時対角化によって基準振動モードに分解する．続いて結合調和振動子鎖の連続体極限をとり，有限自由度の粒子力学から無限自由度の古典場の理論（\chref{ch:38}）へ移る．
 
 \subsection{微小振動と基準振動モード}
 
-自然型の自励的 Lagrangian $L(q,\dot q)=\frac12 g_{ij}(q)\dot q^i\dot q^j-U(q)$（$g_{ij}(q)$ は正定値対称）を考える．点 $q_0\in Q$ が $U$ の臨界点（$\nabla U(q_0)=0$）であれば定数曲線 $q(t)\equiv q_0$ は運動方程式の解（\textbf{平衡点}）である．局所座標で $q_0=0$，変位を $x=(x^1,\dots,x^n)^\top\in\R^n$ とし，$L$ を平衡点近傍で 2 次まで展開すると
+自然型の自励的 Lagrangian $L(q,\dot q)=\frac12 g_{ij}(q)\dot q^i\dot q^j-U(q)$（$g_{ij}(q)$ は正定値対称）を考える．点 $q_0\in Q$ が $U$ の臨界点（$\nabla U(q_0)=0$）であれば定数曲線 $q(t)\equiv q_0$ は運動方程式の解（\textbf{平衡点}）である．局所座標で $q_0=0$，変位を $x=(x^1,\dots,x^n)^\top\in\R^n$ とし，$L$ を平衡点近傍で 2 次まで展開し，定数 $-U(q_0)$ を除くと
 \begin{equation}\label{eq:33-small-osc}
 L_{\mathrm{quad}}(x,\dot x)=\frac12\dot x^\top M\dot x-\frac12 x^\top K x
 \end{equation}
@@ -12,19 +12,27 @@ L_{\mathrm{quad}}(x,\dot x)=\frac12\dot x^\top M\dot x-\frac12 x^\top K x
 
 \begin{theorem}[基準振動モードへの分解]\label{thm:33-normal-modes}
 $M\in M_n(\R)$ を正定値対称行列，$K\in M_n(\R)$ を対称行列とする．
-\begin{enumerate}
-\item 正則行列 $P\in\GL(n,\R)$ が存在して $P^\top MP=I$ および $P^\top KP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$（$\lambda_k\in\R$）を満たす．特に $K$ が正定値ならばすべての $\lambda_k=\omega_k^2>0$ である．
+\begin{enumerate}[label=(\arabic*)]
+\item 正則行列 $P\in\GL(n,\R)$ が存在して
+\[
+P^\top MP=I,\qquad P^\top KP=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\quad(\lambda_k\in\R)
+\]
+を満たす．$\lambda_k$ は $M^{-1}K$ の固有値である．特に $K$ が正定値ならばすべての $\lambda_k=\omega_k^2>0$ である．
 \item 座標変換 $x=P\eta$（$\eta=(\eta^1,\dots,\eta^n)^\top$ を\textbf{基準座標}という）により，\eqref{eq:33-small-osc} は $n$ 個の独立な 2 次系
 \[
 L_{\mathrm{quad}}=\sum_{k=1}^n\frac12\bigl((\dot\eta^k)^2-\lambda_k(\eta^k)^2\bigr)
 \]
-に分解される．特に $K$ が正定値（安定平衡点）のときは $\lambda_k=\omega_k^2>0$ となって $n$ 個の独立な 1 次元調和振動子に帰着し，一般解は固有振動数 $\omega_k>0$ の\textbf{基準振動モード}の線形重ね合わせ $\eta^k(t)=A_k\cos(\omega_k t+\phi_k)$ で与えられる（一般の対称行列 $K$ では $\lambda_k=0$ が線形モード，$\lambda_k<0$ が指数不安定モードを与える）．
+に分解される．特に $K$ が正定値のときは，$\lambda_k=\omega_k^2>0$ となって $n$ 個の独立な 1 次元調和振動子に帰着し，一般解は固有振動数 $\omega_k>0$ の\textbf{基準振動モード}の線形重ね合わせ $\eta^k(t)=A_k\cos(\omega_k t+\phi_k)$ で与えられる．このとき $q_0$ は，エネルギーを Lyapunov 関数として，安定な平衡点である（\chref{ch:11} 定理~\ref{thm:11-lyapunov}(1)）．一般の対称行列 $K$ では，$\lambda_k=0$ が線形モード，$\lambda_k<0$ が指数不安定モードを与える．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item は二つの対称双線形形式（一方が正定値）の同時対角化（\chref{ch:02} 定理~\ref{thm:02-simultaneous}(2)）そのものである．
-\item $x=P\eta$ を \eqref{eq:33-small-osc} に代入すると $\frac12\dot\eta^\top(P^\top MP)\dot\eta-\frac12\eta^\top(P^\top KP)\eta=\frac12\sum_{k=1}^n((\dot\eta^k)^2-\lambda_k(\eta^k)^2)$ となり，Euler--Lagrange 方程式は $\ddot\eta^k+\lambda_k\eta^k=0$ に分離する．$K>0$ ならば $\lambda_k=\omega_k^2>0$ なので解は単振動である．
+\begin{enumerate}[label=(\arabic*)]
+\item 前半は，二つの対称双線形形式（一方が正定値）の同時対角化（\chref{ch:02} 定理~\ref{thm:02-simultaneous}(2)）である．$P^{-1}M^{-1}=P^\top$ なので $P^{-1}(M^{-1}K)P=P^\top KP$ であり，$\lambda_k$ は $M^{-1}K$ の固有値である．
+\item $x=P\eta$ を \eqref{eq:33-small-osc} に代入すると
+\[
+\frac12\dot\eta^\top(P^\top MP)\dot\eta-\frac12\eta^\top(P^\top KP)\eta=\frac12\sum_{k=1}^n\bigl((\dot\eta^k)^2-\lambda_k(\eta^k)^2\bigr)
+\]
+となり，Euler--Lagrange 方程式は $\ddot\eta^k+\lambda_k\eta^k=0$ に分離する．$K>0$ ならば $\lambda_k=\omega_k^2>0$ なので解は単振動である．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -41,7 +49,7 @@ L_N=\sum_{j=1}^N\left[\frac12 m\dot u_j^2-\frac12\kappa(u_{j+1}-u_j)^2-\frac12 m
 \]
 を得る．
 
-ここで全長 $L_{\mathrm{tot}}=Na$ を固定し，線密度 $\rho\defeq m/a$ および張力 $\tau_0\defeq\kappa a$（伝播速度 $v_s\defeq\sqrt{\tau_0/\rho}=a\sqrt{\kappa/m}$）を一定に保って連続体極限 $a\to 0$（$N\to\infty$）をとる．滑らかな場 $\phi(t,x)$ に対し $u_j(t)=\phi(t,ja)$ とおけば，$\frac{u_{j+1}-u_j}{a}\to\partial_x\phi$ より離散和は Riemann 積分へ収束し，
+ここで全長 $L_{\mathrm{tot}}=Na$ を固定し，線密度 $\rho\defeq m/a$ および張力（縦振動では弾性率）$\tau_0\defeq\kappa a$（伝播速度 $v_s\defeq\sqrt{\tau_0/\rho}=a\sqrt{\kappa/m}$）を一定に保って連続体極限 $a\to 0$（$N\to\infty$）をとる．$x$ について周期 $L_{\mathrm{tot}}$ の滑らかな場 $\phi(t,x)$ を固定し $u_j(t)=\phi(t,ja)$ とおけば，$\frac{u_{j+1}-u_j}{a}\to\partial_x\phi$ より離散和は Riemann 積分へ収束し，
 \begin{align*}
 L_N &= \sum_{j=1}^N a\left[\frac12\rho\,\dot u_j^2-\frac12\tau_0\left(\frac{u_{j+1}-u_j}{a}\right)^2-\frac12\rho\omega_0^2 u_j^2\right] \\
 &\xrightarrow{\ a\to 0\ } \int_0^{L_{\mathrm{tot}}}\left[\frac12\rho(\partial_t\phi)^2-\frac12\tau_0(\partial_x\phi)^2-\frac12\rho\omega_0^2\phi^2\right]\dd x
@@ -50,7 +58,7 @@ L_N &= \sum_{j=1}^N a\left[\frac12\rho\,\dot u_j^2-\frac12\tau_0\left(\frac{u_{j
 \[
 \partial_t^2\phi-v_s^2\partial_x^2\phi+\omega_0^2\phi=0
 \]
-であり，$\omega_0=0$ では 1 次元波動方程式（弦の振動），$\omega_0>0$（および $v_s=c$）では 1+1 次元 \textbf{Klein--Gordon 方程式}である．分散関係も $a\to 0$ で $\omega(k)^2\to\omega_0^2+v_s^2 k^2$ に収束する．
+であり，$\omega_0=0$ では 1 次元波動方程式（弦の振動），$\omega_0>0$（および $v_s=c$）では $1+1$ 次元 \textbf{Klein--Gordon 方程式}である．分散関係も，$k$ を固定して $a\to 0$ とすると $\omega(k)^2\to\omega_0^2+v_s^2 k^2$ に収束する．
 \end{example}
 
 1 次元結合振動子鎖の力学モデルと格子分散関係 $\omega(k)$ の連続体極限を図~\ref{fig:33-harmonic-chain} に示す．
@@ -68,32 +76,32 @@ L_N &= \sum_{j=1}^N a\left[\frac12\rho\,\dot u_j^2-\frac12\tau_0\left(\frac{u_{j
     % Simple zigzag springs between masses
     \draw[thick] (-1.86,0) -- (-1.65,0) -- (-1.55,0.14) -- (-1.35,-0.14) -- (-1.15,0.14) -- (-0.95,-0.14) -- (-0.75,0.14) -- (-0.55,-0.14) -- (-0.45,0) -- (-0.24,0);
     \draw[thick] (0.24,0) -- (0.45,0) -- (0.55,0.14) -- (0.75,-0.14) -- (0.95,0.14) -- (1.15,-0.14) -- (1.35,0.14) -- (1.55,-0.14) -- (1.65,0) -- (1.86,0);
-    \node[below] at (-1.05,-0.18) {\scriptsize ばね $\kappa$（間隔 $a$）};
-    \node[below] at (1.05,-0.18) {\scriptsize ばね $\kappa$};
+    \node[below] at (-1.05,-0.18) {\scriptsize バネ $\kappa$（間隔 $a$）};
+    \node[below] at (1.05,-0.18) {\scriptsize バネ $\kappa$};
   \end{scope}
   % Bottom: Dispersion relation omega(k) on [-pi/a, pi/a]
   \begin{scope}
     \draw[->,gray!70] (-3.4,0) -- (3.6,0) node[right] {\small $k$};
     \draw[->,gray!70] (0,-0.2) -- (0,2.35) node[above] {\small $\omega(k)$};
-    \draw[dashed,gray!60] (-2.6,0) -- (-2.6,2.15);
-    \draw[dashed,gray!60] (2.6,0) -- (2.6,2.15);
+    \draw[dashed,gray!60] (-2.6,0) -- (-2.6,1.9);
+    \draw[dashed,gray!60] (2.6,0) -- (2.6,1.9);
     \node[below] at (-2.6,-0.05) {\scriptsize $-\pi/a$};
     \node[below] at (2.6,-0.05) {\scriptsize $\pi/a$};
     % Acoustic branch (omega_0 = 0): 1.35 * |sin(pi*x/5.2)|
-    \draw[very thick,blue!75!black,smooth] plot[domain=-2.6:2.6,samples=60] (\x, {1.35*abs(sin(deg(3.1416*\x/5.2)))});
+    \draw[very thick,blue!75!black,smooth] plot[domain=-2.6:0,samples=40] (\x, {-1.35*sin(deg(3.1416*\x/5.2))}) -- plot[domain=0:2.6,samples=40] (\x, {1.35*sin(deg(3.1416*\x/5.2))});
     % Optical/KG branch (omega_0 = 0.7): sqrt(0.49 + 1.82*sin^2)
     \draw[very thick,red!75!black,smooth] plot[domain=-2.6:2.6,samples=60] (\x, {sqrt(0.49 + 1.82*sin(deg(3.1416*\x/5.2))*sin(deg(3.1416*\x/5.2)))});
     % Continuum linear limit v_s |k|
-    \draw[dashed,blue!60!black] (-2.4,1.966) -- (0,0) -- (2.4,1.966) node[above right=-2pt] {\scriptsize 連続体極限 $\omega=v_s|k|$};
+    \draw[dashed,blue!60!black] (-2.4,1.957) -- (0,0) -- (2.4,1.957) node[above right=-2pt] {\scriptsize 連続体極限 $\omega=v_s|k|$};
     \node[right,blue!75!black] at (2.65,1.26) {\scriptsize $\omega_0=0$};
     \node[right,red!75!black] at (2.65,1.60) {\scriptsize $\omega_0>0$};
   \end{scope}
 \end{tikzpicture}
-\caption{$1$ 次元結合振動子鎖の力学モデル（上）と分散関係 $\omega(k)$（下；例~\ref{ex:33-harmonic-chain}）：第 $1$ Brillouin ゾーン $[-\pi/a,\pi/a]$ の低波数領域で連続体極限（波動方程式・Klein--Gordon 方程式，破線）へ帰着し，ゾーン端 $k=\pm\pi/a$ で群速度 $\dd\omega/\dd k=0$ となる．}\label{fig:33-harmonic-chain}
+\caption{$1$ 次元結合振動子鎖の力学モデル（上）と分散関係 $\omega(k)$（下；例~\ref{ex:33-harmonic-chain}）：第 $1$ Brillouin ゾーン $[-\pi/a,\pi/a]$ の低波数領域で連続体極限（波動方程式・Klein--Gordon 方程式；破線は $\omega_0=0$ の場合）へ帰着し，ゾーン端 $k=\pm\pi/a$ で群速度 $\dd\omega/\dd k=0$ となる．}\label{fig:33-harmonic-chain}
 \end{figure}
 
-\begin{remark}[場の理論および量子化への架橋]
-例~\ref{ex:33-harmonic-chain} が示すように，古典場の理論（\chref{ch:38}）の Lagrangian 密度 $\mathcal L(\phi,\partial_\mu\phi)$ は，無限自由度（連続体）極限における Lagrange 力学の自然な延長である．さらに第 4 部 \chref{ch:62}（Fock 空間と正準交換関係）では，独立な基準振動モードの無限個の調和振動子を量子化することで，結晶のフォノンや自由ボース場の粒子像が立ち上がる．
+\begin{remark}[場の理論と量子化との関係]
+例~\ref{ex:33-harmonic-chain} が示すように，古典場の理論（\chref{ch:38}）の Lagrangian 密度 $\mathcal L(\phi,\partial_\mu\phi)$ は，無限自由度（連続体）極限における Lagrange 力学の自然な延長である．さらに第 4 部 \chref{ch:62}（Fock 空間と正準交換関係）では，独立な基準振動モードの無限個の調和振動子を量子化することで，結晶のフォノンや自由ボース場の粒子像が得られる．
 \end{remark}
 
 \subsection*{\S\ref{sec:33-9} の演習}

@@ -1893,3 +1893,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN` 1 件（Bertrand の定理の出典 `\cite{C04}` の該当箇所）
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Bertrand の定理の出典 `\cite{C04}` に該当箇所があるかを確かめられていない（NEEDS_HUMAN）／「潮汐テンソル」（ch25）と「潮汐力テンソル」（ch32・ch42）の用語と符号（ch42 の校閲で扱う）
 - **次セッション開始地点**: `ch33` の Agent 2 から開始
+
+### Batch 95: `ch33/s00.tex`〜`ch33/s09.tex`・`ch33/s99.tex`（第 33 章 作用汎関数・第一変分公式と Euler--Lagrange 方程式・Legendre 変換・測地線と Lorentz 力・拘束と d'Alembert の原理・Noether の第一・第二定理・第二変分と共役点・微小振動と連続体極限・物理的解釈・章末演習）【ch33 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch33`）
+- **Open Issues (ch33)**: 0 件（API で実測確認済み）
+- **Base Commit**: 44bf182（`review/claude-ch32` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch33_lagrangian_mechanics_variational.tex`)**: 略解込み（22 ページ）・略解なし（21 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 20 行；`s01`: 57 行，labels 5；`s02`: 63 行，labels 6；`s03`: 91 行，labels 6；`s04`: 46 行，labels 3；`s05`: 137 行，labels 11；`s06`: 66 行，labels 6；`s07`: 58 行，labels 5；`s08`: 86 行，labels 6；`s09`: 114 行，labels 6；`s99`: 61 行，labels 4）．新設ラベル：`ex:33-not-hyperregular`, `ex:33-shift-gauge`
+- **主な修正**: `def:33-nonholonomic` の拘束力の符号が逆，vakonomic と拡大 Lagrangian の同値に拘束の線形化の全射性が抜けていた／`ex:33-skate` の「現実と不一致」の根拠を，円運動が vakonomic 方程式の解でないことの証明に替えた／Liouville・Noether の破れの引用 `C03` に該当の記述がなく，計算できる例に替えた／s00・s02 のブーストの主張（変わるのは運動エネルギーの項，全微分になる条件は 1 次の項）と Landau--Lifshitz の引用キー（`C01`→`B15`）／s07 の「像は部分多様体」に階数一定の仮定，`thm:33-noether2` の非正則性を $(a,b)\not\equiv0$ に／s08 の Jacobi の十分条件に仮定と位相を明記し，確かめられない引用 `C04` を証明の概略に替えた／s08 の区分的 $C^1$ 関数の $H^1$ 近似の作り方／s99 の Helmholtz 条件と乗数問題（Douglas）の混同／図 `fig:33-skate-nonholonomic` (b) を同じ初期条件の解に，`fig:33-harmonic-chain` の $k=0$ の角と破線の傾き
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch11/s05` の `ex:11-s5-resonance` の略解は「共鳴現象は ch33 等参照」とするが，ch33 に共鳴の記述はない（ch11 側の修正が要る）
+- **次セッション開始地点**: `ch34` の Agent 2 から開始
