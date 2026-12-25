@@ -1515,3 +1515,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch28 s08 の $2\chi(M)=\chi(\tilde M)$ は閉多様体について根拠を一言足すとよい．(2) ch28 s05・ch64 s99 は `cor:20-uct-examples`(4) を引ける．(3) ch20 は「完全系列」，ch19 は「完全列」で表記が分かれている
 - **次セッション開始地点**: `ch21`（親ファイルの `\input` 順，`ch20/s07.tex` を含む）の Agent 2 から開始
+
+### Batch 77: `ch21/s00.tex`〜`ch21/s03.tex`（第 21 章 導入・前層と層・層の圏・Grothendieck 位相とサイト）
+- **実行者**: Claude（ブランチ `review/claude-ch21`）
+- **Open Issues (ch21)**: 0 件（API で実測確認済み）
+- **Base Commit**: 17186ff（`review/claude-ch20` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch21_sheaves_and_sheaf_cohomology.tex`)**: 略解込み（22 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 8 行；`s01`: 161 行，labels 7；`s02`: 71 行，labels 6；`s03`: 57 行，labels 4）．新設ラベル：`ex:21-direct-image`
+- **主な修正**: 逆像の茎の証明（「$f^{-1}V$ の形の開集合が共終」は $f$ が定値のとき偽）／滑らかなサイトのファイバー積の理由（横断性の使い方）／微分形式の層を連続写像の層の特別な場合とする書き方／ベクトル束と層の貼り合わせの関係／トポス的量子力学の参照先（ch66 → ch55）／本文の例と同じ内容だった演習 3 件（`ex:21-s1-constant-presheaf`, `ex:21-s2-exp`, `ex:21-s3-topology-site`）を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: Batch 78（下記，完了）
+
+### Batch 78: `ch21/s04.tex`・`ch21/s05.tex`・`ch20/s07.tex`・`ch21/s06.tex`・`ch21/s07.tex`・`ch21/s99.tex`（層コホモロジー・Čech コホモロジーと Leray の定理・微分形式の積分と特異余鎖・de Rham の定理・トポスの初歩・物理的解釈・章末演習）【ch21 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch21`）
+- **Open Issues (ch21)**: 0 件（API で実測確認済み）
+- **Base Commit**: 17186ff（`review/claude-ch20` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch21_sheaves_and_sheaf_cohomology.tex`)**: Batch 77 と同じビルドで確認．`STATIC_CHECK_OK`（`s04`: 128 行，labels 8；`s05`: 59 行，labels 5；`ch20/s07`: 19 行，labels 3；`s06`: 81 行，labels 5；`s07`: 90 行，labels 5；`s99`: 61 行，labels 3）．新設ラベル：`prop:21-constant-singular`, `ex:21-heyting`
+- **主な修正**: 「de Rham の定理の証明は一般の定数層についても成り立つ」は偽（実数値の 1 の分割を使う）なので，任意の係数の命題を立てて証明／Bohr 化トポスの帰属（Döring--Isham → Heunen--Landsman--Spitters．ch66 と一致）／抽象 de Rham 定理の自然性を実際に使う形に／滑らかな特異余鎖が定義の前に使われていた／「de Rham の定理は引用で済ませる」という注意が次節の証明と矛盾／磁気単極子の段落の記号（次数と電荷，未定義の $\theta$）と規格化，第 1 Chern 類の符号／単体の向き／`ex:21-circle` は `ex:21-s5-circle` と重複していたので差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch28 s00・s05 の Čech・層・特異コホモロジーの一致は `thm:21-leray` と `prop:21-constant-singular` で示せる（引用が要るのは良い被覆の存在だけ）
+- **次セッション開始地点**: `ch22`（親ファイルの `\input` 順，`ch05/s09.tex` を含む）の Agent 2 から開始
