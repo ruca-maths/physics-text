@@ -1788,3 +1788,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
 - **次セッション開始地点**: `ch29` の Agent 2 から開始
+
+### Batch 90: `ch29/s00.tex`〜`ch29/s05.tex`（第 29 章（前半）ベクトル束上の微分作用素・Sobolev 空間・楕円型評価と Fredholm 性・Hodge の分解定理・Dirac 型作用素と Weitzenböck の公式）
+- **実行者**: Claude（ブランチ `review/claude-ch29`）
+- **Open Issues (ch29)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8ea4bcb（`review/claude-ch28` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch29_global_analysis_elliptic_dirac.tex`)**: 略解込み（28 ページ）・略解なし（27 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 81 行，labels 8；`s02`: 127 行，labels 8；`s03`: 101 行，labels 8；`s04`: 67 行，labels 7；`s05`: 95 行，labels 9）
+- **主な修正**: `thm:29-bochner` の壊れた参照（`\\ref`）と，$1$ 形式用の $\delta$ の式を $2$ 形式に使っていた点／`lem:29-multiplication` の係数が正方行列に限られていた（後で $r'\times r$ に使う）／`lem:29-interpolation-M` の証明が中間項を消せていなかった（帰納法と移項に）／`lem:29-torus`(3) が引く ch09 の命題の番号／`thm:29-spectral` に本質的自己共役性を追加（ch75 が引用）／Hodge 分解と Poincaré 双対で向きの要否を区別（ch71 が引用）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
+- **次セッション開始地点**: `Batch 91` の `ch29/s06.tex`〜
+
+### Batch 91: `ch29/s06.tex`〜`ch29/s08.tex`・`ch29/s99.tex`（第 29 章（後半）スピン多様体上の Dirac 作用素と Lichnerowicz の公式・熱核と Weyl の漸近公式・複素多様体と Kähler 幾何・物理的解釈・章末演習）【ch29 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch29`）
+- **Open Issues (ch29)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8ea4bcb（`review/claude-ch28` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch29_global_analysis_elliptic_dirac.tex`)**: 略解込み（28 ページ）・略解なし（27 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s06`: 99 行，labels 9；`s07`: 59 行，labels 5；`s08`: 274 行，labels 14；`s99`: 49 行，labels 3）．新設ラベル：`cor:29-twisted-dirac`
+- **主な修正**: $S^\pm$ を ch24 の $\omega_{\C}$ で定めたまま $\operatorname{ind}D^+=\int\hat A$ としており，$n=4,12,\dots$ で符号が逆（ch71 と同じ $\mathrm i^mc(e_1)\cdots c(e_n)$ に）／$\bar\partial^*$ の主表象の式が，複素線形な $\sharp$ では $0$ になる／「$D_E$ の指数」（自己共役なので $0$）を $D_E^+$ の指数に／正のスカラー曲率がゼロモードを禁じるのはねじらない $D$ だけ／`ex:29-s7-torus-weyl` の下からの評価の条件／熱核正則化の注意で行列式が $\zeta_P(0)$ で決まるとしていた（$\zeta_P'(0)$）／ねじれ Dirac 作用素の定義と公式を追加（ch71・ch72 が使う）／熱核の命題の証明／`fig:29-hodge-diamond` に Serre 双対の対称を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
+- **次セッション開始地点**: `ch30` の Agent 2 から開始
