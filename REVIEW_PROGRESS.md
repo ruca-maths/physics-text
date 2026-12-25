@@ -1345,3 +1345,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch17 の「ホロノーム／非ホロノーム」と ch03・ch33・ch38 の「ホロノミック／非ホロノミック」で用語と索引が二通り．(2) ch18 s07 の「Lie 環」と ch22 の「Lie 代数」．(3) ch37 `lem:37-commuting-flows` は完備性を仮定せずに「流れは可換」と言うので，`rem:17-commute-local` の意味と注記するとよい．(4) ch27 s05・ch33 s05・ch35 s07 の「葉」は `thm:17-leaves`，ch22 `prop:22-differential`・ch25 s07 は `prop:17-bracket-props`(4)，ch34 s04 は `cor:17-flow-domain`(2) を引ける
 - **次セッション開始地点**: `ch18/s00.tex`（第 18 章，計 508 行・9 ファイル，親ファイルの `\input` 順）の Agent 2 から開始
+
+### Batch 69: `ch18/s00.tex`〜`ch18/s04.tex`（第 18 章 導入・ベクトル束・テンソル場・微分形式と Cartan の公式・向き・密度と積分）
+- **実行者**: Claude（ブランチ `review/claude-ch18`．各担当は独立したサブエージェントで実行）
+- **Open Issues (ch18)**: 0 件（API で実測確認済み）
+- **Base Commit**: 76efe8f（`review/claude-ch17`．PR #2250 の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch18_vector_bundles_tensors_forms.tex`)**: 略解込み（23 ページ）・略解なし（22 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページを画像で確認．`STATIC_CHECK_OK`（`s00`: 9 行；`s01`: 149 行，labels 8；`s02`: 40 行，labels 3；`s03`: 114 行，labels 8；`s04`: 109 行，labels 8）．新設ラベル：`def:18-subbundle`, `cex:18-subbundle`, `cor:18-lie-flow`, `prop:18-orientable`, `def:18-integral-map`, `ex:18-mobius-density`（`prop:18-d-invariant` に 2 形式の公式を追加）
+- **主な修正**: 外微分の定理の証明（$\chi$ の台の条件，一意性と存在の分離）／s03 の物理の例の未定義の $A$／次数付き括弧の注意の参照先（ch24 → ch71・ch84）／向き付け可能性の命題の証明（連結なチャート，$n=0$）／密度の命題 (1) の $|\omega|$ の定義／擬 Riemann 計量の密度は $\sqrt{|\det g|}$／テンソル場でない例の参照先と演習の略解の条件／`fig:18-vector-bundle`(a) の矢印の始点（底空間 → 全空間）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし．規約文書（Drive）と `01_References/` は未参照
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch34 s02 の「$\mathcal L_X\omega=0$ と流れの不変性」は，`thm:17-lie-derivative` より `cor:18-lie-flow`(1) を引くほうがよい
+- **次セッション開始地点**: Batch 70（下記，完了）
+
+### Batch 70: `ch18/s05.tex`〜`ch18/s07.tex`・`ch18/s99.tex`（境界付き多様体と Stokes の定理・de Rham コホモロジー・ベクトル束に値をもつ微分形式・物理的解釈・反例・章末演習・文献）【ch18 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch18`）
+- **Open Issues (ch18)**: 0 件（API で実測確認済み）
+- **Base Commit**: 76efe8f
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch18_vector_bundles_tensors_forms.tex`)**: Batch 69 と同じビルドで確認．`STATIC_CHECK_OK`（`s05`: 139 行，labels 10；`s06`: 93 行，labels 7；`s07`: 66 行，labels 4；`s99`: 66 行，labels 5）．新設ラベル：`ex:18-boundary`, `cor:18-closed-integral`, `cex:18-homotopy-integral`, `rem:18-corners`, `ex:18-bracket-matrix`
+- **主な修正**: 境界付き多様体の定義（$n=1$ のチャートの向き，境界点の接空間）／古典的な積分定理の系の「拡張」を $C^\infty$ 級に限定／Brouwer の不動点定理の証明の $s(x)$ の式／ホモトピー不変性の証明での $d$ と積分の交換／球面のコホモロジーの計算／行列 Lie 群の Lie 環は $\mathbb R$ 上の Lie 環（$\mathrm U(n)$ の例）／電荷保存の説明（角のある領域，流れ込む電荷）／発散の演習の境界点での定義
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch20 s07 は `rem:18-corners` を引ける．(2) ch18 の「Lie 環（Lie 代数）」と ch22 の「Lie 代数」の用語は著者の判断待ち
+- **次セッション開始地点**: `ch19` 親ファイルの `\input` 順（`ch07/s07.tex` を含む）の Agent 2 から開始
