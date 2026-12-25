@@ -1,6 +1,7 @@
-\section{蛇の補題と長完全系列}\label{sec:19-3}
+\section{蛇の補題と長完全列}\label{sec:19-3}
 
-\begin{lemma}[蛇の補題]\label{lem:19-snake}行が完全な可換図式
+\begin{lemma}[蛇の補題]\label{lem:19-snake}
+行が完全な可換図式
 \[
 \begin{tikzcd}
  & A\arrow[r,"i"]\arrow[d,"\alpha"] & B\arrow[r,"p"]\arrow[d,"\beta"] & C\arrow[r]\arrow[d,"\gamma"] & 0\\
@@ -8,14 +9,23 @@
 \end{tikzcd}
 \]
 に対し，完全列
-$\ker\alpha\to\ker\beta\to\ker\gamma\xrightarrow{\ \partial\ }\operatorname{Coker}\alpha\to\operatorname{Coker}\beta\to\operatorname{Coker}\gamma$
-が存在する．さらに $i$ が単射ならば $\ker\alpha\to\ker\beta$ は単射，$p'$ が全射ならば $\operatorname{Coker}\beta\to\operatorname{Coker}\gamma$ は全射である．ここで $\partial(c)=[a']$，$c=p(b)$, $\beta(b)=i'(a')$．
+\[
+\ker\alpha\to\ker\beta\to\ker\gamma\xrightarrow{\ \partial\ }\operatorname{Coker}\alpha\to\operatorname{Coker}\beta\to\operatorname{Coker}\gamma
+\]
+が存在する．ここで $\partial(c)=[a']$，$c=p(b)$, $\beta(b)=i'(a')$．さらに $i$ が単射ならば $\ker\alpha\to\ker\beta$ は単射，$p'$ が全射ならば $\operatorname{Coker}\beta\to\operatorname{Coker}\gamma$ は全射である．
 \end{lemma}
 \begin{proof}
 \emph{$\partial$ の well-definedness と準同型性.} $c\in\ker\gamma$ について $c=p(b)$ となる $b$ をとると $p'\beta(b)=\gamma(c)=0$ なので $\beta(b)=i'(a')$ となる $a'$ が一意に（$i'$ 単射）ある．$b$ を $b+i(a)$ に替えると $a'$ は $a'+\alpha(a)$ に替わり，$\operatorname{Coker}\alpha$ での類は変わらない．また $c_1=p(b_1)$, $c_2=p(b_2)$ と $r\in R$ に対し $rc_1+c_2=p(rb_1+b_2)$ かつ $\beta(rb_1+b_2)=i'(ra'_1+a'_2)$ なので，$\partial$ は $R$-加群準同型である．
+
 \emph{$\ker\gamma$ での完全性.} $\partial(c)=0$ ならば $a'=\alpha(a)$ で，$b-i(a)\in\ker\beta$ は $c$ に写る．逆に $b\in\ker\beta$ ならば $a'=0$．
+
 \emph{$\operatorname{Coker}\alpha$ での完全性.} $i'(a')=\beta(b)$ なので $\partial(c)$ の像は $\operatorname{Coker}\beta$ で $0$．逆に $i'(a')=\beta(b)$ ならば $c=p(b)$ は $\gamma(c)=p'\beta(b)=0$ を満たし $\partial(c)=[a']$．
-残りの完全性（$\ker\beta$ と $\operatorname{Coker}\beta$）および端の単射性・全射性（$i$ が単射なら $\ker\alpha\to\ker\beta$ は $i$ の制限ゆえ単射，$p'$ が全射なら $B'\twoheadrightarrow C'\twoheadrightarrow\operatorname{Coker}\gamma$ の分解により $\operatorname{Coker}\beta\to\operatorname{Coker}\gamma$ は全射）は行の完全性と準同型の合成から従う．
+
+\emph{$\ker\beta$ での完全性.} 合成は $pi=0$ により $0$．$b\in\ker\beta$ が $p(b)=0$ を満たせば $b=i(a)$ と書け，$i'\alpha(a)=\beta(b)=0$ と $i'$ の単射性から $a\in\ker\alpha$．
+
+\emph{$\operatorname{Coker}\beta$ での完全性.} 合成は $p'i'=0$ により $0$．$[b']\in\operatorname{Coker}\beta$ の像が $0$ ならば $p'(b')=\gamma(c)$ と書け，$c=p(b)$ とすると $p'(b'-\beta(b))=0$ なので $b'-\beta(b)=i'(a')$，すなわち $[b']$ は $[a']$ の像である．
+
+\emph{両端.} $i$ が単射なら $\ker\alpha\to\ker\beta$ は $i$ の制限ゆえ単射，$p'$ が全射なら $B'\twoheadrightarrow C'\twoheadrightarrow\operatorname{Coker}\gamma$ の分解により $\operatorname{Coker}\beta\to\operatorname{Coker}\gamma$ は全射である．
 \end{proof}
 
 蛇の補題の図式追跡と連結準同型 $\partial$ の経路を図~\ref{fig:19-snake-lemma} に示す．
@@ -32,24 +42,44 @@ $\ker\alpha\to\ker\beta\to\ker\gamma\xrightarrow{\ \partial\ }\operatorname{Coke
         |- ([yshift=0.3ex]mid) \tikztonodes
         -| ([xshift=-3.6ex]\tikztotarget.west)
         -- (\tikztotarget.west) },
-      "\partial" description] &
+      "\partial"{description,pos=0.75}] &
 \end{tikzcd}
-\caption{蛇の補題（補題~\ref{lem:19-snake}）の可換図式と連結準同型 $\partial\colon\ker\gamma\to\operatorname{Coker}\alpha$（赤実線の蛇行矢印）による 6 項完全系列．}\label{fig:19-snake-lemma}
+\caption{蛇の補題（補題~\ref{lem:19-snake}）の可換図式と連結準同型 $\partial\colon\ker\gamma\to\operatorname{Coker}\alpha$（赤実線の蛇行矢印）による 6 項完全列．破線は核の包含と余核への射影を表す．}\label{fig:19-snake-lemma}
 \end{figure}
 
-\begin{theorem}[長完全系列]\label{thm:19-long-exact}コチェイン複体の短完全列 $0\to A^\bullet\to B^\bullet\to C^\bullet\to0$ は，自然な長完全列
-$\cdots\to H^n(A)\to H^n(B)\to H^n(C)\xrightarrow{\delta}H^{n+1}(A)\to\cdots$
-を誘導する．自然性：短完全列の射は長完全列の射（$\delta$ と可換な梯子図式）を誘導する．
+\begin{theorem}[長完全列]\label{thm:19-long-exact}
+コチェイン複体の短完全列 $0\to A^\bullet\xrightarrow iB^\bullet\xrightarrow pC^\bullet\to0$ は，自然な長完全列
+\[
+\cdots\to H^n(A)\to H^n(B)\to H^n(C)\xrightarrow{\delta}H^{n+1}(A)\to\cdots
+\]
+を誘導する．ここで $\delta[c]=[a]$，$c=p(b)$, $db=i(a)$．自然性：短完全列の射は長完全列の射（$\delta$ と可換な梯子図式）を誘導する．
 \end{theorem}
 \begin{proof}
-\chref{ch:18} 補題~\ref{lem:18-long-exact} の証明はベクトル空間に限らず加群についてそのまま通用する（あるいは，完全列 $A^n/B^n(A)\to B^n/B^n(B)\to C^n/B^n(C)\to0$ と $0\to Z^{n+1}(A)\to Z^{n+1}(B)\to Z^{n+1}(C)$ の間の誘導微分 $X^n/B^n(X)\to Z^{n+1}(X)$（$X=A,B,C$）に蛇の補題を適用する）．自然性は $\delta$ の構成から．
+\chref{ch:18} 補題~\ref{lem:18-long-exact} の証明はベクトル空間に限らず加群についてそのまま通用する．
+
+あるいは，二つの完全列
+\begin{gather*}
+\operatorname{Coker}d_A^{n-1}\to\operatorname{Coker}d_B^{n-1}\to\operatorname{Coker}d_C^{n-1}\to0,\\
+0\to\ker d_A^{n+1}\to\ker d_B^{n+1}\to\ker d_C^{n+1}
+\end{gather*}
+の間に $d^n$ が誘導する写像に蛇の補題を適用してもよい．$\operatorname{Coker}d_X^{n-1}\to\ker d_X^{n+1}$ の核は $H^n(X)$，余核は $H^{n+1}(X)$ である．自然性は $\delta$ の構成から従う．
 \end{proof}
 
-\begin{lemma}[五項補題]\label{lem:19-five}行が完全な可換図式 $A_1\to A_2\to A_3\to A_4\to A_5$（上段）, $B_1\to\cdots\to B_5$（下段）で，縦の射 $f_1,f_2,f_4,f_5$ が同型ならば $f_3$ も同型である．
+\begin{lemma}[五項補題]\label{lem:19-five}\label{lem:07-five}
+行が完全な可換図式
+\[
+\begin{tikzcd}
+A_1\arrow[r]\arrow[d,"f_1"]&A_2\arrow[r]\arrow[d,"f_2"]&A_3\arrow[r]\arrow[d,"f_3"]&A_4\arrow[r]\arrow[d,"f_4"]&A_5\arrow[d,"f_5"]\\
+B_1\arrow[r]&B_2\arrow[r]&B_3\arrow[r]&B_4\arrow[r]&B_5
+\end{tikzcd}
+\]
+において，$f_1,f_2,f_4,f_5$ が同型ならば $f_3$ も同型である．
 \end{lemma}
 \begin{proof}
 上段の写像を $\alpha_i\colon A_i\to A_{i+1}$，下段を $\beta_i\colon B_i\to B_{i+1}$ とおく．
+
 \emph{単射性（$f_1$ 全射，$f_2,f_4$ 単射を用いる）．} $x\in A_3$ が $f_3(x)=0$ を満たすとする．$f_4(\alpha_3(x))=\beta_3(f_3(x))=0$ であり $f_4$ は単射なので $\alpha_3(x)=0$．上段の完全性により $x=\alpha_2(a_2)$（$a_2\in A_2$）と書ける．すると $\beta_2(f_2(a_2))=f_3(x)=0$ ゆえ下段の完全性から $f_2(a_2)=\beta_1(b_1)$（$b_1\in B_1$）となる．$f_1$ が全射なので $b_1=f_1(a_1)$（$a_1\in A_1$）がとれ，$f_2(\alpha_1(a_1))=\beta_1(f_1(a_1))=f_2(a_2)$．$f_2$ の単射性から $a_2=\alpha_1(a_1)$，したがって $x=\alpha_2(\alpha_1(a_1))=0$．
+
 \emph{全射性（$f_2,f_4$ 全射，$f_5$ 単射を用いる）．} $y\in B_3$ とする．$f_4$ が全射なので $\beta_3(y)=f_4(a_4)$（$a_4\in A_4$）がある．$f_5(\alpha_4(a_4))=\beta_4(\beta_3(y))=0$ であり $f_5$ は単射なので $\alpha_4(a_4)=0$，よって $a_4=\alpha_3(a_3)$（$a_3\in A_3$）がとれる．すると $\beta_3(y-f_3(a_3))=\beta_3(y)-f_4(\alpha_3(a_3))=0$ なので，下段の完全性から $y-f_3(a_3)=\beta_2(b_2)$（$b_2\in B_2$）となる．$f_2$ の全射性により $b_2=f_2(a_2)$（$a_2\in A_2$）とすれば，$f_3(a_3+\alpha_2(a_2))=f_3(a_3)+\beta_2(f_2(a_2))=y$．
 \end{proof}
 

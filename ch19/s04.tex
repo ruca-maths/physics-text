@@ -1,8 +1,12 @@
 \section{射影分解・入射分解と導来関手}\label{sec:19-4}
 
+$\operatorname{Hom}$ や $\otimes$ は短完全列の片側の完全性しか保たない（命題~\ref{prop:19-hom-left-exact}，演習~\ref{ex:19-s1-not-exact}）．この列を完全性の失われた側へ延ばして長完全列にするのが導来関手で，加群を射影分解または入射分解で置き換えて計算する．
+
 \begin{definition}
 \index{しゃえいてき@射影的}\index{にゅうしゃてき@入射的}\index{しゃえいぶんかい@射影分解}\index{にゅうしゃぶんかい@入射分解}%
-加群 $P$ が\textbf{射影的}とは $\operatorname{Hom}(P,-)$ が完全であること（全射 $M\to N$ に沿って $P\to N$ が持ち上がること），$I$ が\textbf{入射的}とは $\operatorname{Hom}(-,I)$ が完全であることをいう．完全列 $\cdots\to P_1\to P_0\to M\to0$（$P_i$ 射影的）を $M$ の\textbf{射影分解}，$0\to M\to I^0\to I^1\to\cdots$（$I^i$ 入射的）を\textbf{入射分解}という．
+加群 $P$ が\textbf{射影的}とは $\operatorname{Hom}(P,-)$ が完全であること（全射 $M\to N$ に沿って $P\to N$ が持ち上がること），$I$ が\textbf{入射的}とは $\operatorname{Hom}(-,I)$ が完全であることをいう．
+
+完全列 $\cdots\to P_1\to P_0\to M\to0$（$P_i$ 射影的）を $M$ の\textbf{射影分解}，$0\to M\to I^0\to I^1\to\cdots$（$I^i$ 入射的）を\textbf{入射分解}という．
 \end{definition}
 
 集合 $S$ で添字付けられた直和 $R^{(S)}\defeq\bigoplus_{s\in S}R$（有限個を除き $0$ である族のなす $R$-加群）と同型な $R$-加群を\textbf{自由加群}\index{じゆうかぐん@自由加群}といい，各 $F_i$ が自由加群である射影分解 $\cdots\to F_1\to F_0\to M\to0$ を\textbf{自由分解}\index{じゆうぶんかい@自由分解}という．
@@ -16,59 +20,117 @@
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
   \item 基底の像を選べば持ち上がる．$M$ の生成系で張られる自由加群 $F_0\to M$ をとり，核について繰り返す．
-  \item \emph{Baer の判定法}：$I$ が入射的 $\Leftrightarrow$ \textbf{左イデアル}\index{ひだりいである@左イデアル}（$R$ の左 $R$-部分加群，すなわち $a\in R,\ x\in J\Rightarrow ax\in J$ を満たす加法部分群）$J\subset R$ からの任意の射 $J\to I$ が $R\to I$ に延びる．（$N\subset M$ と $\phi\colon N\to I$ について，延長の極大なもの $(N',\phi')$ を Zorn の補題でとり，$m\notin N'$ ならば $J=\{r\mid rm\in N'\}$ 上の $r\mapsto\phi'(rm)$ を $R$ に延ばして $N'+Rm$ に延長でき，矛盾．）$\Z$-加群では，$\Q/\Z$ や $\Q$ のように\textbf{可除}\index{かじょ@可除}（任意の $0\ne n\in\Z$ について $nI=I$）なものは Baer の判定法により入射的．任意のアーベル群 $A$ は可除群に埋め込める（$\bigoplus\Z\twoheadrightarrow A$ の核を $K$ として $A\cong\bigl(\bigoplus\Z\bigr)/K\subset\bigl(\bigoplus\Q\bigr)/K$）．$R$-加群 $M$ について，$M\subset I$（$I$ は可除なアーベル群）をとると，$\operatorname{Hom}_\Z(R,I)$（$(r\phi)(s)=\phi(sr)$）は随伴 $\operatorname{Hom}_R(N,\operatorname{Hom}_\Z(R,I))\cong\operatorname{Hom}_\Z(N,I)$ により入射的 $R$-加群で，$m\mapsto(r\mapsto rm)$ は単射 $M\to\operatorname{Hom}_\Z(R,I)$．余核について繰り返す．
+  \item \emph{Baer の判定法.} $I$ が入射的 $\Leftrightarrow$ \textbf{左イデアル}\index{ひだりいである@左イデアル}（$R$ の左 $R$-部分加群，すなわち $a\in R,\ x\in J\Rightarrow ax\in J$ を満たす加法部分群）$J\subset R$ からの任意の射 $J\to I$ が $R\to I$ に延びる．
+
+  $\Leftarrow$ を示す．$N\subset M$ と $\phi\colon N\to I$ について，延長の極大なもの $(N',\phi')$ を Zorn の補題でとる．$m\notin N'$ ならば，$J=\{r\mid rm\in N'\}$ 上の $r\mapsto\phi'(rm)$ を $\psi\colon R\to I$ に延ばし，$x+rm\mapsto\phi'(x)+\psi(r)$（$x\in N'$）とおく．$rm\in N'$ のとき $\psi(r)=\phi'(rm)$ なので，これは矛盾なく定まる $N'+Rm$ への延長で，極大性に反する．
+
+  \emph{アーベル群の埋め込み.} $\Z$-加群では，$\Q/\Z$ や $\Q$ のように\textbf{可除}\index{かじょ@可除}（任意の $0\ne n\in\Z$ について $nI=I$）なものは Baer の判定法により入射的（$n\Z\to I$ による $n$ の像を $ny$ と書けば，$1\mapsto y$ が延長である）．任意のアーベル群 $A$ は可除群に埋め込める（$\bigoplus\Z\twoheadrightarrow A$ の核を $K$ として $A\cong\bigl(\bigoplus\Z\bigr)/K\subset\bigl(\bigoplus\Q\bigr)/K$）．
+
+  \emph{$R$-加群の埋め込み.} $R$-加群 $M$ について，$M\subset I$（$I$ は可除なアーベル群）をとると，$\operatorname{Hom}_\Z(R,I)$（$(r\phi)(s)=\phi(sr)$）は随伴 $\operatorname{Hom}_R(N,\operatorname{Hom}_\Z(R,I))\cong\operatorname{Hom}_\Z(N,I)$ により入射的 $R$-加群で，$m\mapsto(r\mapsto rm)$ は単射 $M\to\operatorname{Hom}_\Z(R,I)$．余核について繰り返す．
 \end{enumerate}
 \end{proof}
 
+短完全列 $0\to A\to B\to C\to0$ は，$C$ が射影的または $A$ が入射的ならば分裂する（命題~\ref{prop:07-splitting}；前者では $\mathrm{id}_C$ を $B\to C$ に沿って持ち上げ，後者では $\mathrm{id}_A$ を $B$ に延長する）．加法関手は有限個の直和とその包含・射影を保つので，分裂する短完全列を分裂する短完全列に写す．
+
 射影分解 $P_\bullet\to M$ に $P_{-1}\defeq M$（$n<-1$ では $P_n=0$）を付け加えた完全な複体 $\cdots\to P_1\to P_0\to M\to0$ を（射影分解の）\textbf{拡大複体}\index{かくだいふくたい@拡大複体}という．
 
-\begin{theorem}[比較定理]\label{thm:19-comparison}$P_\bullet\to M$ を射影分解（の拡大複体），$Q_\bullet\to N$ を完全な複体（$Q_i$ は任意）とする．任意の $f\colon M\to N$ は鎖写像 $f_\bullet\colon P_\bullet\to Q_\bullet$ に持ち上がり，持ち上げはホモトピーを除いて一意である．
+\begin{theorem}[比較定理]\label{thm:19-comparison}
+$P_\bullet\to M$ を射影分解（の拡大複体），$Q_\bullet\to N$ を完全な複体（$Q_i$ は任意）とする．任意の $f\colon M\to N$ は鎖写像 $f_\bullet\colon P_\bullet\to Q_\bullet$ に持ち上がり，持ち上げはホモトピーを除いて一意である．
 \end{theorem}
 \begin{proof}
-$P_0\to M\to N$ を全射 $Q_0\to N$ に沿って持ち上げて $f_0$ を得る．$f_{n-1},f_n$ まで構成されたとき，$f_nd$ の像は $\ker(Q_n\to Q_{n-1})=\operatorname{Im}(Q_{n+1}\to Q_n)$ に入るので，$P_{n+1}$ の射影性から $f_{n+1}$ を得る．一意性：二つの持ち上げの差 $g$ は $M$ 上 $0$ に持ち上がるので，同じ帰納法で $g=dh+hd$ となる $h$ を構成できる（$g_0$ の像は $\ker(Q_0\to N)=\operatorname{Im}d$，$P_0$ の射影性で $h_0$，以下同様）．
+$P_0\to M\to N$ を全射 $Q_0\to N$ に沿って持ち上げて $f_0$ を得る．$f_{n-1},f_n$ まで構成されたとき，$f_nd$ の像は $\ker(Q_n\to Q_{n-1})=\operatorname{Im}(Q_{n+1}\to Q_n)$ に入るので，$P_{n+1}$ の射影性から $f_{n+1}$ を得る．
+
+一意性：二つの持ち上げの差 $g$ は $M$ 上で $0$ なので，同じ帰納法で $g=dh+hd$ となる $h$ を構成できる．$g_0$ の像は $\ker(Q_0\to N)=\operatorname{Im}d$ に入るので，$P_0$ の射影性で $h_0$ を得る．$n\ge1$ では，$h_{n-1}$ まで（$h_{-1}=0$）構成されていれば $d(g_n-h_{n-1}d)=g_{n-1}d-(g_{n-1}-h_{n-2}d)d=0$ なので，$P_n$ の射影性で $dh_n=g_n-h_{n-1}d$ となる $h_n$ を得る．
 \end{proof}
 
+双対的に，$0\to M\to Q^0\to Q^1\to\cdots$ が完全で $N\to I^\bullet$ が入射分解ならば，任意の $f\colon M\to N$ はコチェイン写像 $Q^\bullet\to I^\bullet$ に延び，延長はホモトピーを除いて一意である（$P_n$ の射影性の代わりに $I^n$ の入射性を用いる）．
+
 \begin{definition}[導来関手]
-\index{どうらいかんしゅ@導来関手}%
-右完全な加法関手 $F$，左完全な加法関手 $G$ について
+\index{どうらいかんしゅ@導来関手}\index{Tor@$\operatorname{Tor}$}\index{Ext@$\operatorname{Ext}$}%
+加群の圏の間の右完全な加法関手 $F$，左完全な加法関手 $G$ について
 \[
 L_nF(M)\defeq H_n\bigl(F(P_\bullet)\bigr),\qquad R^nG(M)\defeq H^n\bigl(G(I^\bullet)\bigr)
 \]
-（$P_\bullet\to M$ は射影分解，$M\to I^\bullet$ は入射分解）と定める．特に $\operatorname{Tor}_n^R(M,N)=L_n(-\otimes_RN)(M)$（$M$ は右 $R$-加群，または $R$ は可換），$\operatorname{Ext}^n_R(M,N)=R^n\operatorname{Hom}_R(M,-)(N)$．
+（$P_\bullet\to M$ は射影分解，$M\to I^\bullet$ は入射分解；$F,G$ を施す複体に $M$ の項は含めない）と定める．特に
+\[
+\operatorname{Tor}_n^R(M,N)=L_n(-\otimes_RN)(M),\qquad \operatorname{Ext}^n_R(M,N)=R^n\operatorname{Hom}_R(M,-)(N)
+\]
+と書く（$\operatorname{Tor}$ では $M$ は右 $R$-加群，または $R$ は可換）．
 \end{definition}
 
+層の圏のように，任意の対象が入射対象（$\operatorname{Hom}(-,I)$ が完全な対象 $I$）への単射をもつアーベル圏でも，左完全な加法関手 $G$ の右導来関手 $R^nG$ を同じ式で定める（層の場合に必要な性質は \chref{ch:21} 定理~\ref{thm:21-cohomology} で直接示す）．
+
 \begin{remark}[Ext の balancing]
-$\operatorname{Ext}^n_R(M,N)$ は第 1 変数の射影分解 $P_\bullet\to M$ に反変関手 $\operatorname{Hom}_R(-,N)$ を施した複体のコホモロジー $H^n(\operatorname{Hom}_R(P_\bullet,N))$ とも自然に同型である（二重複体 $\operatorname{Hom}_R(P_p,I^q)$ の全複体を，行と列のそれぞれについて後の \S\ref{sec:19-5} の議論で比較する．\RLabel{引用}\cite{M25}）．以下の計算例（例~\ref{ex:19-tor-ext}，演習~\ref{ex:19-s4-ext-Zm}，\ref{ex:19-end-tor-ext}）ではこの同型を用いる．
+$\operatorname{Ext}^n_R(M,N)$ は第 1 変数の射影分解 $P_\bullet\to M$ に反変関手 $\operatorname{Hom}_R(-,N)$ を施した複体のコホモロジー $H^n(\operatorname{Hom}_R(P_\bullet,N))$ とも自然に同型である（後の \S\ref{sec:19-5} 命題~\ref{prop:19-balancing}）．以下の計算例（例~\ref{ex:19-tor-ext}，演習~\ref{ex:19-s4-ext-Zm}，\ref{ex:19-end-tor-ext}）と \chref{ch:20} の普遍係数定理ではこの同型を用いる．
 \end{remark}
+
+\begin{example}\label{ex:19-injective-resolution}
+$\Z$ は射影的だが入射的でない（$\mathrm{id}_\Z$ は単射 $\Z\xrightarrow2\Z$ に沿って延長できない）．$\Q$ と $\Q/\Z$ は可除なので，$0\to\Z\to\Q\to\Q/\Z\to0$ は $\Z$ の入射分解である．$m\ge1$ に対し，これに $\operatorname{Hom}_\Z(\Z/m,-)$ を施すと，$\operatorname{Hom}_\Z(\Z/m,\Q)=0$ なので
+\[
+\operatorname{Ext}^1_\Z(\Z/m,\Z)=\operatorname{Hom}_\Z(\Z/m,\Q/\Z)\cong\bigl(\tfrac1m\Z\bigr)/\Z\cong\Z/m\qquad(\varphi\mapsto\varphi(1))
+\]
+となり，$\Z/m$ の射影分解による計算（演習~\ref{ex:19-s4-ext-Zm}）と一致する．
+\end{example}
 
 \begin{theorem}[導来関手の基本性質]\label{thm:19-derived}
 \begin{enumerate}[label=(\arabic*)]
   \item $L_nF(M)$ は分解の選び方によらず（標準的な同型を除いて）定まり，$M$ について関手的である．$L_0F=F$．
-  \item 短完全列 $0\to M'\to M\to M''\to0$ は長完全列 $\cdots\to L_nF(M')\to L_nF(M)\to L_nF(M'')\to L_{n-1}F(M')\to\cdots\to F(M'')\to0$ を誘導する．
+  \item 短完全列 $0\to M'\to M\to M''\to0$ は長完全列
+  \[
+  \cdots\to L_nF(M')\to L_nF(M)\to L_nF(M'')\to L_{n-1}F(M')\to\cdots\to F(M'')\to0
+  \]
+  を誘導する．
   \item $M$ が射影的ならば $L_nF(M)=0$（$n\ge1$）．
 \end{enumerate}
 入射分解による右導来関手についても双対的に同じことが成り立つ．
 \end{theorem}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-  \item 二つの射影分解の間には比較定理により互いに逆なホモトピー同値があり，$F$（加法関手）はホモトピーを保つので，命題~\ref{prop:19-homotopy} により $F(P_\bullet)$ と $F(P'_\bullet)$ のホモロジーは標準的に同型．$L_0F(M)=\operatorname{Coker}(F(P_1)\to F(P_0))=F(M)$（右完全性）．
-  \item（\emph{馬蹄形補題}）$M',M''$ の射影分解 $P',P''$ から，$P_n=P'_n\oplus P''_n$ に微分を（$P''_n$ の射影性で持ち上げを順に選んで）入れた $M$ の射影分解で，$0\to P'\to P\to P''\to0$ が各次数で分裂する完全列となるものが作れる．分裂するので $F$ を施しても短完全列で，定理~\ref{thm:19-long-exact} を適用する．
+  \item 二つの射影分解の間には比較定理により互いに逆なホモトピー同値があり，$F$（加法関手）はホモトピーを保つので，命題~\ref{prop:19-homotopy} により $F(P_\bullet)$ と $F(P'_\bullet)$ のホモロジーは標準的に同型．
+
+  同じ理由で，$f\colon M\to N$ の持ち上げ $f_\bullet$ から定まる $L_nF(f)\defeq H_n(F(f_\bullet))$ は持ち上げの選び方によらず，持ち上げの合成は合成の持ち上げなので，$L_nF$ は関手である．
+
+  また，$L_0F(M)=\operatorname{Coker}(F(P_1)\to F(P_0))=F(M)$（右完全性）．
+  \item（\emph{馬蹄形補題}）$M',M''$ の射影分解 $P',P''$ から，$P_n=P'_n\oplus P''_n$ に微分を（$P''_n$ の射影性で持ち上げを順に選んで）入れた $M$ の射影分解で，$0\to P'\to P\to P''\to0$ が各次数で分裂する完全列となるものが作れる．
+
+  実際，$P''_0\to M''$ の $M$ への持ち上げ $\sigma$ と $P'_0\to M'\to M$ から $\varepsilon\colon P'_0\oplus P''_0\to M$ を定めると，蛇の補題により $\varepsilon$ は全射で，核の列 $0\to\ker\varepsilon'\to\ker\varepsilon\to\ker\varepsilon''\to0$（$\varepsilon'\colon P'_0\to M'$, $\varepsilon''\colon P''_0\to M''$）は完全である．この列と全射 $P'_1\to\ker\varepsilon'$, $P''_1\to\ker\varepsilon''$ に同じ操作を繰り返せばよい（射影加群の直和は射影的である）．
+
+  各次数で分裂するので $F$ を施しても短完全列で，定理~\ref{thm:19-long-exact} を適用する．
   \item $0\to M\to M\to0$ を分解にとる．
 \end{enumerate}
 \end{proof}
 
-$R$-加群の短完全列 $0\to A\to E\to C\to0$ を $C$ の $A$ による\textbf{拡大}\index{かくだい@拡大（加群の）}といい，二つの拡大 $0\to A\to E\to C\to0$ と $0\to A\to E'\to C\to0$ の間に両端が $\mathrm{id}_A$，$\mathrm{id}_C$ となる可換な準同型 $E\to E'$ が存在するとき（五項補題によりこれは同型となる），これらは\textbf{同値}\index{かくだいのどうち@拡大の同値}であるという．
+$R$-加群の短完全列 $0\to A\to E\to C\to0$ を $C$ の $A$ による\textbf{拡大}\index{かくだい@拡大（加群の）}といい，二つの拡大 $0\to A\to E\to C\to0$ と $0\to A\to E'\to C\to0$ の間に両端が $\mathrm{id}_A$，$\mathrm{id}_C$ となる可換な準同型 $E\to E'$ が存在するとき（補題~\ref{lem:19-five} によりこれは同型となる），これらは\textbf{同値}\index{かくだいのどうち@拡大の同値}であるという．
 
 \begin{example}\label{ex:19-tor-ext}
-$\Z$-加群と整数 $n\ge1$ について，$0\to\Z\xrightarrow{n}\Z\to\Z/n\to0$ を分解にとると
-$\operatorname{Tor}_1^\Z(\Z/n,A)=\{a\in A\mid na=0\}$, $\operatorname{Ext}^1_\Z(\Z/n,A)=A/nA$，$2$ 次以上はすべて $0$．$\operatorname{Ext}^1$ は拡大 $0\to A\to E\to\Z/n\to0$ の同値類を分類する（\RLabel{引用}\cite{M25}；具体例は演習~\ref{ex:19-end-tor-ext}）．これらは位相空間のホモロジーとコホモロジーの普遍係数定理（\chref{ch:20}）に現れる．\end{example}
+$\Z$-加群 $A$ と整数 $n\ge1$ について，$0\to\Z\xrightarrow{n}\Z\to\Z/n\to0$ を分解にとると
+\[
+\operatorname{Tor}_1^\Z(\Z/n,A)=\{a\in A\mid na=0\},\qquad \operatorname{Ext}^1_\Z(\Z/n,A)=A/nA
+\]
+で，$2$ 次以上はすべて $0$ である．
+
+$\operatorname{Ext}^1$ は拡大 $0\to A\to E\to\Z/n\to0$ の同値類を分類する（\RLabel{引用}\cite{M25}；具体例は演習~\ref{ex:19-end-tor-ext}）．これらは位相空間のホモロジーとコホモロジーの普遍係数定理（\chref{ch:20}）に現れる．
+\end{example}
 
 可換環 $R$ 上でも自由加群 $R^n$（標準基底 $e_1,\dots,e_n$）の\textbf{外積代数}\index{がいせきだいすう@外積代数（環上の）} $\Lambda^\bullet R^n=\bigoplus_{k=0}^n\Lambda^k R^n$ が体上の場合（\chref{ch:07} \S\ref{sec:07-4}）と同様に定まり，$\Lambda^k R^n$ は $e_{i_1}\wedge\cdots\wedge e_{i_k}$（$1\le i_1<\cdots<i_k\le n$）を基底とする自由 $R$-加群である．
 
-\begin{theorem}[Koszul 複体]\label{thm:19-koszul}可換環 $R$ の元 $f_1,\dots,f_n$ が\textbf{正則列}（各 $f_k$ が $R/(f_1,\dots,f_{k-1})$ の零因子でない；\chref{ch:00} 定義~\ref{def:00-ring-field}）ならば，\textbf{Koszul 複体} $K_\bullet=\Lambda^\bullet R^n$, $d(e_{i_1}\wedge\cdots\wedge e_{i_k})=\sum_j(-1)^{j-1}f_{i_j}e_{i_1}\wedge\cdots\widehat{e_{i_j}}\cdots\wedge e_{i_k}$ は $R/(f_1,\dots,f_n)$ の自由分解である：$H_0(K)=R/(f)$, $H_k(K)=0$（$k\ge1$）．
+\begin{theorem}[Koszul 複体]\label{thm:19-koszul}
+可換環 $R$ の元 $f_1,\dots,f_n$ が\textbf{正則列}（各 $k$ について $f_k$ 倍写像 $R/(f_1,\dots,f_{k-1})\to R/(f_1,\dots,f_{k-1})$ が単射）ならば，\textbf{Koszul 複体}\index{Koszulふくたい@Koszul 複体}
+\[
+K_\bullet=\Lambda^\bullet R^n,\qquad d(e_{i_1}\wedge\cdots\wedge e_{i_k})=\sum_j(-1)^{j-1}f_{i_j}e_{i_1}\wedge\cdots\widehat{e_{i_j}}\cdots\wedge e_{i_k}
+\]
+は $R/(f_1,\dots,f_n)$ の自由分解である：$H_0(K)=R/(f)$, $H_k(K)=0$（$k\ge1$）．
 \end{theorem}
 \begin{proof}
-$d^2=0$ は直接計算．$n$ についての帰納法．$K(f_1,\dots,f_n)$ は $K'=K(f_1,\dots,f_{n-1})$ の二つのコピーからなり，短完全列 $0\to K'\to K\to K'[-1]\to0$（$e_n$ を含まない項と含む項；$(K'[-1])_k=K'_{k-1}$，全射は $x+a\wedge e_n\mapsto(-1)^k a$）がある．長完全列の連結準同型は $-f_n$ 倍で，帰納法の仮定（$H_k(K')=0$, $k\ge1$）から $H_k(K)=0$（$k\ge2$），$H_1(K)=\ker(f_n\colon R/(f')\to R/(f'))=0$（正則性），$H_0(K)=\operatorname{Coker}(f_n)=R/(f)$．
+$d^2=0$ は直接計算．後半は $n$ についての帰納法による．
+
+$K(f_1,\dots,f_n)$ は $K'=K(f_1,\dots,f_{n-1})$ の二つのコピーからなり，短完全列 $0\to K'\to K\to K'[-1]\to0$（$e_n$ を含まない項と含む項；$(K'[-1])_k=K'_{k-1}$，全射は $x+a\wedge e_n\mapsto(-1)^k a$）がある．$a\in K'_{k-1}$ について $d(a\wedge e_n)=da\wedge e_n+(-1)^{k-1}f_na$ なので，この全射は微分と可換であり，$da=0$ のとき $a$ の持ち上げ $(-1)^ka\wedge e_n$ の微分は $-f_na$ である．
+
+したがって連結準同型は $-f_n$ 倍で，長完全列は
+\[
+\cdots\to H_k(K')\to H_k(K)\to H_{k-1}(K')\xrightarrow{-f_n}H_{k-1}(K')\to\cdots
+\]
+となり，帰納法の仮定（$H_k(K')=0$, $k\ge1$）から $H_k(K)=0$（$k\ge2$），$H_1(K)=\ker(f_n\colon R/(f')\to R/(f'))=0$（正則性），$H_0(K)=\operatorname{Coker}(f_n)=R/(f)$．
 \end{proof}
 
 
@@ -78,5 +140,7 @@ $d^2=0$ は直接計算．$n$ についての帰納法．$K(f_1,\dots,f_n)$ は 
 $m,n\ge1$ とする．$\operatorname{Ext}^1_\Z(\Z/m,\Z)\cong\Z/m$, $\operatorname{Tor}_1^\Z(\Z/m,\Z/n)\cong\Z/\gcd(m,n)$ を射影分解 $0\to\Z\xrightarrow m\Z\to\Z/m\to0$ から計算せよ．
 \end{exercise}
 \begin{solution}
-$\operatorname{Hom}(-,\Z)$ を施すと $0\to\Z\xrightarrow m\Z\to0$ で $\operatorname{Ext}^1=\Z/m$．$\otimes\Z/n$ を施すと $\Z/n\xrightarrow m\Z/n$ で $\ker=\{x\st mx\in n\Z\}\cong\Z/\gcd(m,n)$．
+$\operatorname{Hom}(-,\Z)$ を施すと $0\to\Z\xrightarrow m\Z\to0$ で $\operatorname{Ext}^1=\Z/m$．
+
+$-\otimes\Z/n$ を施すと $\Z/n\xrightarrow m\Z/n$ で $\ker=\{x\st mx\in n\Z\}\cong\Z/\gcd(m,n)$．
 \end{solution}
