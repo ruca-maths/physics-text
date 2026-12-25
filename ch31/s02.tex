@@ -8,11 +8,11 @@
 \[
 c_{A,B\otimes C}=(\mathrm{id}_B\otimes c_{A,C})\circ(c_{A,B}\otimes\mathrm{id}_C),\qquad c_{A\otimes B,C}=(c_{A,C}\otimes\mathrm{id}_B)\circ(\mathrm{id}_A\otimes c_{B,C})
 \]
-を満たすものをいう．$c_{B,A}\circ c_{A,B}=\mathrm{id}$ が成り立つとき\textbf{対称}という．組紐モノイダル圏の間の\textbf{組紐モノイダル関手}とは，$F(c_{A,B})\circ\phi_{A,B}=\phi_{B,A}\circ c'_{F(A),F(B)}$ を満たすモノイダル関手をいう．
+を満たすものをいう（結合同型を省かずに書くと，第 1 は \chref{ch:06} 定義~\ref{def:06-monoidal} の六角形等式，第 2 は $a_{C,A,B}^{-1}\circ c_{A\otimes B,C}\circ a_{A,B,C}^{-1}=(c_{A,C}\otimes\mathrm{id}_B)\circ a_{A,C,B}^{-1}\circ(\mathrm{id}_A\otimes c_{B,C})$）．$c_{B,A}\circ c_{A,B}=\mathrm{id}$ が成り立つとき\textbf{対称}という．組紐モノイダル圏の間の\textbf{組紐モノイダル関手}とは，$F(c_{A,B})\circ\phi_{A,B}=\phi_{B,A}\circ c'_{F(A),F(B)}$ を満たすモノイダル関手をいう．
 \end{definition}
 
 \begin{example}\label{ex:31-braided-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\cat{Vect}$, $\cat{Rep}(G)$ は $c(v\otimes w)=w\otimes v$ で対称．
 \item 超ベクトル空間（$\Z/2$ 次数付き）の圏は $c(v\otimes w)=(-1)^{|v||w|}w\otimes v$ で対称（フェルミオンの符号）．
 \item アーベル群 $\Gamma$ と，双指標 $\beta\colon\Gamma\times\Gamma\to\C^\times$（各変数について準同型）について，\textbf{$\Gamma$ 次数付きベクトル空間}\index{Γじすうつきべくとるくうかん@$\Gamma$ 次数付きベクトル空間}の圏（対象は直和分解 $V=\bigoplus_{g\in\Gamma}V_g$，射は次数を保つ線形写像 $f(V_g)\subset W_g$，テンソル積は $(V\otimes W)_k\defeq\bigoplus_{g+h=k}V_g\otimes W_h$，単位対象は $I_0=\C$, $I_g=0$（$g\ne0$））に $c(v\otimes w)=\beta(g,h)w\otimes v$（$v\in V_g$, $w\in W_h$）を入れると組紐モノイダル圏で，$\beta(g,h)\beta(h,g)=1$ のとき対称．$\Gamma=\Z$, $\beta(m,n)=e^{\ii\pi\vartheta mn}$ は「統計角 $\pi\vartheta$ の任意粒子」（後の \chref{ch:61} \S\ref{sec:61-6}）のおもちゃのモデルである．
@@ -42,14 +42,24 @@ $n\ge2$ について，生成元 $\sigma_1,\dots,\sigma_{n-1}$ と関係式
 \end{definition}
 
 \begin{corollary}[組紐群の表現]\label{cor:31-braid-representation}
-組紐モノイダル圏の対象 $A$ について，$\sigma_i\mapsto\mathrm{id}_{A^{\otimes(i-1)}}\otimes c_{A,A}\otimes\mathrm{id}_{A^{\otimes(n-i-1)}}$ は準同型 $B_n\to\operatorname{Aut}(A^{\otimes n})$ を定める．圏が対称ならば，これは $\mathfrak S_n$ の表現を経由する．
+組紐モノイダル圏の対象 $A$ について，
+\[
+\sigma_i\mapsto\mathrm{id}_{A^{\otimes(i-1)}}\otimes c_{A,A}\otimes\mathrm{id}_{A^{\otimes(n-i-1)}}
+\]
+は準同型 $B_n\to\operatorname{Aut}(A^{\otimes n})$ を定める．圏が対称ならば，これは $\mathfrak S_n$ の表現を経由する．
 \end{corollary}
 \begin{proof}
 第 1 の関係式は定理~\ref{thm:31-yang-baxter}（$A=B=C$）にテンソル積で恒等射を付けたもの，第 2 は $\otimes$ の関手性．対称ならば $c_{A,A}^2=\mathrm{id}$ であり，対称群 $\mathfrak S_n$ は生成元 $s_i=(i\ i+1)$（$1\le i\le n-1$）と組紐関係式に加えて $s_i^2=1$ を基本関係式とする表示をもつ（$\mathfrak S_n$ の Coxeter 表示；したがって全射 $B_n\to\mathfrak S_n$ の核は $\sigma_i^2$ たちで正規生成される）ので，この表現は $\mathfrak S_n$ を経由する．
+
+Coxeter 表示を示す．表示で定まる群を $W_n$，$s_1,\dots,s_{n-2}$ の生成する部分群を $H$ とすると，$n$ 個の剰余類 $s_j\cdots s_{n-1}H$（$1\le j\le n$；$j=n$ は $H$）の全体は各 $s_i$ の左乗法で保たれる（$i>j$ のときは $s_is_j\cdots s_{n-1}=s_j\cdots s_{n-1}s_{i-1}$，$i\le j$ のときは $s_j^2=1$ と可換性による）．よって $|W_n|\le n|H|$ で，$H$ は $W_{n-1}$ の商なので帰納法で $|W_n|\le n!$ となり，全射 $W_n\to\mathfrak S_n$ は同型である．
 \end{proof}
 
+\begin{remark}[交換を含む一貫性]\label{rem:31-braided-coherence}
+語 $w$ から $w'$ への，$a,l,r,c$ とその逆から作られる形式的な射（変数は相異なる）の評価は，組紐圏ではその射の定める組紐だけで，対称な場合は変数の置換だけで決まる（\RLabel{引用}\cite{M46} \S8.2）．
+\end{remark}
+
 \begin{remark}[量子統計]
-3 次元以上の空間では同種粒子の交換は $\mathfrak S_n$ で記述され，その 1 次元表現（自明・符号）がボース統計・フェルミ統計を与える（後の \chref{ch:61} \S\ref{sec:61-6}）．2 次元空間では配置空間の基本群が $B_n$ で，$\sigma_i\mapsto e^{\ii\vartheta}$ の 1 次元表現（任意の $\vartheta$）や高次元表現（非可換エニオン）が可能になる．後者はモジュラーテンソル圏で記述される（\S\ref{sec:31-6}）．
+3 次元以上の空間では同種粒子の交換は $\mathfrak S_n$ で記述され，その 1 次元表現（自明・符号）がボース統計・フェルミ統計を与える（後の \chref{ch:61} \S\ref{sec:61-6}）．2 次元空間では配置空間の基本群が $B_n$ で，$\sigma_i\mapsto e^{\ii\pi\vartheta}$ の 1 次元表現（任意の $\vartheta$）や高次元表現（非可換エニオン）が可能になる．後者はモジュラーテンソル圏で記述される（\S\ref{sec:31-6}）．
 \end{remark}
 
 \subsection*{\S\ref{sec:31-2} の演習}
@@ -58,5 +68,5 @@ $n\ge2$ について，生成元 $\sigma_1,\dots,\sigma_{n-1}$ と関係式
 $c'_{A,B}\defeq c_{B,A}^{-1}$ も組紐であることを示せ（\textbf{逆組紐}）．対称であることと $c=c'$ は同値である．
 \end{exercise}
 \begin{solution}
-六角形等式の逆をとると，第 1 と第 2 の等式が入れ替わる：例えば第 2 の等式 $c_{B\otimes C,A}=(c_{B,A}\otimes\mathrm{id})(\mathrm{id}\otimes c_{C,A})$ の逆は $c'_{A,B\otimes C}=(\mathrm{id}\otimes c'_{A,C})(c'_{A,B}\otimes\mathrm{id})$．
+六角形等式の逆をとると，第 1 と第 2 の等式が入れ替わる：例えば第 2 の等式 $c_{B\otimes C,A}=(c_{B,A}\otimes\mathrm{id})(\mathrm{id}\otimes c_{C,A})$ の逆は $c'_{A,B\otimes C}=(\mathrm{id}\otimes c'_{A,C})(c'_{A,B}\otimes\mathrm{id})$．$c=c'$ は $c_{B,A}c_{A,B}=\mathrm{id}$ と同じ条件である．
 \end{solution}
