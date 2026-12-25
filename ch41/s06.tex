@@ -4,42 +4,44 @@
 $(M,g)$ が大域的双曲ならば，関係 $\le$ は $M\times M$ の閉集合である．特に $J^\pm(p)$ は閉集合で，$(M,g)$ は因果単純である．
 \end{theorem}
 \begin{proof}
-大域的双曲時空は強因果的である（\RLabel{引用}\cite{R11}；Bernal--Sánchez による，定義~\ref{def:41-ladder} の因果性とコンパクトな因果ダイヤモンドからの導出であり，定理~\ref{thm:41-ladder} は用いない）．$p_n\le q_n$, $p_n\to p$, $q_n\to q$ とする．$p=q$ ならば定義より $p\le q$ である．$p\ne q$ とすると，十分大きな $n$ で $p_n\ne q_n$ となる．$p'\in I^-(p)$, $q'\in I^+(q)$ をとると，$I^+(p')$, $I^-(q')$ は $p$, $q$ の開近傍なので，大きな $n$ で $p'\ll p_n$, $q_n\ll q'$．$p_n$ から $q_n$ への因果曲線は $K\defeq J^+(p')\cap J^-(q')$（コンパクト）に含まれる（$p'\ll p_n\le\cdot\le q_n\ll q'$）．補題~\ref{lem:41-limit-endpoints}(2) から，部分列が $p$ から $q$ への因果曲線に収束し，$p\le q$．
+因果ダイヤモンドはコンパクトなので閉集合である．$q_n\in J^+(p)$, $q_n\to q$ とし，$r\in I^+(q)$ をとる．$I^-(r)$ は $q$ の開近傍なので，大きな $n$ で $q_n$ は閉集合 $J^+(p)\cap J^-(r)$ に属し，$q\in J^+(p)$．よって $J^+(p)$ は閉で，$J^-(p)$ も同様である．
+
+次に $p_n\le q_n$, $p_n\to p$, $q_n\to q$ とする．任意の $r\in I^+(q)$ について，大きな $n$ で $p_n\le q_n\ll r$ なので，$J^-(r)$ が閉であることから $p\in J^-(r)$，すなわち $r\in J^+(p)$．$q\in\overline{I^+(q)}$（命題~\ref{prop:41-push-up}(1)）で $J^+(p)$ は閉なので，$q\in J^+(p)$．
+\end{proof}
+
+\begin{corollary}[コンパクト性]\label{cor:41-gh-compact}
+$(M,g)$ を大域的双曲とし，$K,K'\subset M$ をコンパクト集合とする．
+\begin{enumerate}[label=(\arabic*)]
+\item $J^\pm(K)$ は閉集合で，$J^+(K)\cap J^-(K')$ はコンパクトである．
+\item $\Sigma$ が Cauchy 超曲面ならば，$J^\pm(K)\cap J^\mp(\Sigma)$ と $J^\pm(K)\cap\Sigma$ はコンパクトである（\RLabel{引用}\cite{R19} 系 A.5.4）．とくに，すべての $c\in\R$ について $t^{-1}(c)$ が Cauchy 超曲面である時間関数 $t$（\S\ref{sec:41-7}）について，$J^\pm(K)\cap t^{-1}([a,b])$ はコンパクトである．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) $J^\pm(K)$ が閉であることは，関係 $\le$ が閉で $K$ がコンパクトであることから従う．$K$ は有限個の $I^+(p_i)$，$K'$ は有限個の $I^-(q_j)$ で覆われるので，$J^+(K)\cap J^-(K')$ はコンパクト集合 $\bigcup_{i,j}J^+(p_i)\cap J^-(q_j)$ の閉部分集合である．
+
+(2) 後半：$t(x)\le b$ ならば $x\notin I^+(t^{-1}(b))$ なので，命題~\ref{prop:41-cauchy-split} から $x\in J^-(t^{-1}(b))$．よって $J^+(K)\cap t^{-1}([a,b])$ は $J^+(K)\cap J^-(t^{-1}(b))$ の閉部分集合である．$J^-(K)$ も同様．
 \end{proof}
 
 \begin{theorem}[Geroch の定理]\label{thm:41-geroch}
 時空 $(M,g)$ について次は同値である．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $(M,g)$ は大域的双曲である．
 \item $(M,g)$ は Cauchy 超曲面 $\Sigma$ をもつ．
 \end{enumerate}
-このとき $M$ は $\R\times\Sigma$ と同相である（図~\ref{fig:41-cauchy-domain}）．
+このとき $M$ は $\R\times\Sigma$ と同相である．
 \end{theorem}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=Latex,scale=0.95]
-  \fill[blue!12] (-1.6,0) -- (0,1.6) -- (1.6,0) -- cycle;
-  \fill[orange!12] (-1.6,0) -- (0,-1.6) -- (1.6,0) -- cycle;
-  \draw[thick,blue!75!black] (-1.6,0) -- (0,1.6) -- (1.6,0);
-  \draw[thick,orange!75!black] (-1.6,0) -- (0,-1.6) -- (1.6,0);
-  \draw[very thick] (-3.4,-0.12) .. controls (-2.8,-0.02) and (-2.2,0) .. (-1.6,0) -- (1.6,0) .. controls (2.2,0) and (2.8,0.02) .. (3.4,0.12);
-  \node[right] at (3.45,0.12) {$\Sigma$（Cauchy 超曲面）};
-  \draw[blue!75!black,ultra thick] (-1.6,0) -- (1.6,0);
-  \draw[thin,blue!75!black] (-1.15,-0.04) -- (-1.75,-0.85) node[below left=-2pt] {$S\subset\Sigma$};
-  \node at (-0.13,0.55) {$D^+(S)$};
-  \node at (-0.13,-0.55) {$D^-(S)$};
-  \draw[red!75!black,thick,->] (0.45,-1.45) to[out=80,in=260] (0.60,0) to[out=80,in=255] (0.80,1.45);
-  \fill (0.60,0) circle (1.8pt);
-\end{tikzpicture}
-\caption{Cauchy 超曲面 $\Sigma$ とその部分集合 $S$ の未来・過去依存領域 $D^\pm(S)$（すべての延長不能因果曲線が $\Sigma$ をただ一度よぎる）．}\label{fig:41-cauchy-domain}
-\end{figure}
 \begin{proof}[証明の概略]
 (1)$\Rightarrow$(2)：$M$ 上の有限な Borel 測度 $\mu$ で，開集合に正の値，$(n-1)$ 次元 Lipschitz 部分多様体（とくに $\partial J^\pm(p)$）に $0$ の値をとるもの（$h$ の体積要素に正の可積分関数を掛けたもの）をとり，
 \[
 t(p)\defeq\log\frac{\mu(J^-(p))}{\mu(J^+(p))}
 \]
-とおく（\textbf{Geroch の体積関数}；$I^\pm(p)\subset J^\pm(p)$ は空でない開集合なので $0<\mu(J^\pm(p))\le\mu(M)<\infty$ であり well-defined）．$p\le q$, $p\ne q$ ならば推移性から $J^-(p)\subset J^-(q)$, $J^+(q)\subset J^+(p)$ で，因果性から $q\notin J^-(p)$．大域的双曲時空では定理~\ref{thm:41-gh-closed} より $J^-(p)$ は閉集合なので $W\defeq M\setminus J^-(p)$ は $q$ の開近傍であり，命題~\ref{prop:41-push-up}(1) の過去版から $q\in\overline{I^-(q)}$ なので $W\cap I^-(q)$ は空でない開集合となる．したがって $\mu(J^-(q)\setminus J^-(p))\ge\mu(W\cap I^-(q))>0$ となり，$t$ は未来向き因果曲線に沿って狭義増加である．さらに $\mu(\partial J^\pm(p))=0$ と大域的双曲性を用いると $t$ は連続で，延長不可能な因果曲線に沿って $\pm\infty$ に発散することが示され（\RLabel{引用}\cite{R10}），各等位集合 $t^{-1}(c)$ は Cauchy 超曲面となる．大域的な滑らかな時間的ベクトル場の最大積分曲線（各軌道が $t^{-1}(0)$ あるいは任意の Cauchy 超曲面 $\Sigma$ とただ一度交わり，軌道上で $t$ が $(-\infty,\infty)$ を連続かつ狭義単調に動く）に沿って流すことで $M\cong\R\times\Sigma$．
-(2)$\Rightarrow$(1)：Cauchy 超曲面から因果性と因果ダイヤモンドのコンパクト性を導く（\RLabel{引用}\cite{R10}）．
+とおく（\textbf{Geroch の体積関数}）．$J^\pm(p)$ は空でない開集合 $I^\pm(p)$ を含むので $0<\mu(J^\pm(p))\le\mu(M)<\infty$ であり，$t(p)$ は有限の値をとる．
+
+$p\le q$, $p\ne q$ ならば推移性から $J^-(p)\subset J^-(q)$, $J^+(q)\subset J^+(p)$ で，因果性から $q\notin J^-(p)$．定理~\ref{thm:41-gh-closed} より $J^-(p)$ は閉集合なので，$W\defeq M\setminus J^-(p)$ は $q$ の開近傍である．命題~\ref{prop:41-push-up}(1) の過去版から $q\in\overline{I^-(q)}$ なので，$W\cap I^-(q)$ は空でない開集合である．したがって $\mu(J^-(q)\setminus J^-(p))\ge\mu(W\cap I^-(q))>0$ となり，$t$ は未来向き因果曲線に沿って狭義増加である．
+
+さらに $\mu(\partial J^\pm(p))=0$ と大域的双曲性を用いると $t$ は連続で，延長不可能な因果曲線に沿って $\pm\infty$ に発散することが示され（\RLabel{引用}\cite{R11} 定理 4.6, \cite{R15} 命題 2.4），各等位集合 $t^{-1}(c)$ は Cauchy 超曲面となる．大域的な滑らかな時間的ベクトル場の最大積分曲線は，$t^{-1}(0)$ あるいは任意の Cauchy 超曲面 $\Sigma$ とちょうど 1 回交わり，曲線の上で $t$ は $(-\infty,\infty)$ を連続かつ狭義単調に動く．この曲線に沿って流すと $M\cong\R\times\Sigma$ を得る．
+
+(2)$\Rightarrow$(1)：Cauchy 超曲面から因果性と因果ダイヤモンドのコンパクト性を導く（$D(\Sigma)=M$ による；\RLabel{引用}\cite{R10} 定理 3.45）．
 \end{proof}
 

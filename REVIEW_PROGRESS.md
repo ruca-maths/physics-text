@@ -2166,3 +2166,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Dirac（1938）と Spohn 2004 は `refs.bib` にキーがなく，人名と年で書いたまま
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch41` の Agent 2 から開始
+
+### Batch 108: `ch41/s00.tex`〜`ch41/s08.tex`・`ch41/s99.tex`（印刷番号は第 43 章．時間向き付けと因果曲線・$I^\pm$ と $J^\pm$・因果の梯子・極限曲線定理・Cauchy 超曲面・大域的双曲性・Bernal--Sánchez の分解・Avez--Seifert の定理・章末）【ch41 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch41`）
+- **Open Issues (ch41)**: 0 件（API で実測確認済み）
+- **Base Commit**: d2bf960（`review/claude-ch40b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch41_lorentzian_causality.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 20 行；`s01`: 63 行，labels 8；`s02`: 35 行，labels 3；`s03`: 89 行，labels 6；`s04`: 53 行，labels 4；`s05`: 50 行，labels 4；`s06`: 47 行，labels 4；`s07`: 97 行，labels 7；`s08`: 92 行，labels 6；`s99`: 74 行，labels 6）．新設ラベル：`cor:41-gh-compact`, `ex:41-not-time-orientable`, `cex:41-hyperbola`, `eq:41-length-bound`
+- **主な修正**: `ex:41-end-stably-causal-not-gh` の略解：因果ダイヤモンドは $M$ の閉集合である（「閉でさえない」と書いていた）／s99 のコンパクトな時空の注意：結論が前提から出ていなかったので証明を付けた／`ex:41-ladder`(4)：閉集合を除くと大域的双曲性が失われる，は一般には偽／梯子の逆の反例を (5)(6) で補った／`fig:41-cauchy-domain` の説明文：ちょうど 1 回交わるのは時間的曲線／反 de Sitter 時空の注意を普遍被覆と具体的な点の組で述べた／`lem:41-local` を区分的 $C^1$ 曲線に／`def:41-causal-curve`・強因果的・非年代的の定義の細部／`thm:41-gh-closed`：文献の定義（強因果性を仮定）と本文の定義がずれていたので，本文の定義から直接証明／`lem:41-limit-endpoints` を引用から証明に／`rem:41-adm-bridge`：流れの完備性は Cauchy 時間関数から従う／`fig:41-causal-ladder`（上下の辺の同一視），`fig:41-zigzag-usc`（空間的な線分があった）／引用：`R11` には安定因果性・因果単純性の記述がなく，`R10` に．Cauchy 超曲面が等位集合になる主張は `R19` 定理 1.3.13
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch43/s08` の「時間関数の存在と安定因果性の同値性」は `R11` にない（`prop:41-stable-temporal` を引く）
+- **次セッション開始地点**: `ch42` の Agent 2 から開始
