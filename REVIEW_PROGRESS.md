@@ -1557,3 +1557,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch28 s00・s05 の Čech・層・特異コホモロジーの一致は `thm:21-leray` と `prop:21-constant-singular` で示せる（引用が要るのは良い被覆の存在だけ）
 - **次セッション開始地点**: `ch22`（親ファイルの `\input` 順，`ch05/s09.tex` を含む）の Agent 2 から開始
+
+### Batch 79: `ch22/s00.tex`・`ch05/s09.tex`・`ch22/s01.tex`〜`ch22/s04.tex`（第 22 章 導入・位相群と等質空間・Lie 群と Lie 代数・指数写像・閉部分群定理と等質空間・Lie 群と Lie 代数の対応）
+- **実行者**: Claude（ブランチ `review/claude-ch22`）
+- **Open Issues (ch22)**: 0 件（API で実測確認済み）
+- **Base Commit**: d1a0ac3（`ruca-logic` に取り込み済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch22_lie_groups_lie_algebras.tex`)**: 略解込み（25 ページ）・略解なし（24 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 8 行；`ch05/s09`: 83 行，labels 9；`s01`: 68 行，labels 5；`s02`: 57 行，labels 4；`s03`: 93 行，labels 7；`s04`: 83 行，labels 8）．新設ラベル：`cor:22-quotient-group`, `ex:22-lift-fails`
+- **主な修正**: `thm:22-homogeneous`(1) の証明（$\Psi$ と $\Phi$ の定義域の入れ替わり．$U\cap H=\exp(V_{\mathfrak h})$ には $\exp(V_{\mathfrak m})\cap H=\{e\}$ となる $V_{\mathfrak m}$ の選び方が必要）／同 (3) は推移的な作用に限られていたが，後の章は一般の軌道で使うので，単射なはめ込み・コンパクトな場合の埋め込みを加えて証明／`thm:22-universal-cover` の被覆変換の理由／`cor:22-matrix-groups` が後で定義する「Lie 部分群」を使用／`thm:22-subgroups` の証明を `thm:17-leaves` を使う形に短縮し，一意性を追加／ch05・ch07・ch17・ch20 と重複する定義・証明を参照に置換／演習 `ex:22-s3-quotient-sphere` は本文の例と同じ内容だったので差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch07 `ex:07-actions`(3) の参照先は `def:05-topgroup` が正しい／ch23 s07，ch24 s03・s05 は `cor:22-quotient-group` を引用できる／ch74 `prop:74-orbits` は `thm:22-homogeneous`(3) を引用できる
+- **次セッション開始地点**: Batch 80（下記，完了）
+
+### Batch 80: `ch22/s05.tex`〜`ch22/s09.tex`・`ch22/s99.tex`（Baker–Campbell–Hausdorff の公式・Killing 形式・不変体積形式・半単純 Lie 代数・古典群・物理的解釈・章末演習）【ch22 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch22`）
+- **Open Issues (ch22)**: 0 件（API で実測確認済み）
+- **Base Commit**: d1a0ac3（`ruca-logic` に取り込み済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch22_lie_groups_lie_algebras.tex`)**: Batch 79 と同じビルドで確認．`STATIC_CHECK_OK`（`s05`: 60 行，labels 4；`s06`: 34 行，labels 3；`s07`: 40 行，labels 4；`s08`: 138 行，labels 8；`s09`: 117 行，labels 6；`s99`: 53 行，labels 4）．新設ラベル：`prop:22-perfect`, `ex:22-solvable-affine`
+- **主な修正**: 「物理に現れる Lie 群はすべて線形」は偽（$SL(2,\mathbb R)$ の普遍被覆など）／`thm:22-bch` の反復交換子の定義に 1 次の項が入っていなかった．$Z(0)=X$ と級数の収束の証明を追加／`rem:22-roots` の内積の空間と $A_n$〜$D_n$ の添字の範囲／物理的解釈で基本表現と複素共役表現の左手・右手が本章の規約と逆（向きによらない書き方に）／Yang–Mills 作用のトレースを不変内積に（`def:68-ym-action` と一致）／`rem:22-counter` の参照先／`ex:22-bch-heisenberg` の略解の収束条件／`thm:22-su2-so3` を，それを使う `thm:22-classical-topology` の前へ移動／`thm:22-sl2c` のブーストと極分解の確認を追加／`fig:22-so3-belt` に道の向きを追加，`fig:22-a2-roots` の文字の重なりを解消
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Weyl スピノルの命名が ch39 s07 `rem:39-weyl-spinor`（基本表現を左手型）と ch67 s05 `ex:67-massless-helicity`（右巻き）で食い違う（`NEEDS_HUMAN`：ch39 の校閲で扱う）／固定部分群の用語が ch23・ch36・ch37・ch67〜ch69・ch73・ch74・ch88 で分かれている
+- **次セッション開始地点**: `ch23` の Agent 2 から開始

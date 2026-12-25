@@ -2,7 +2,7 @@
 
 \begin{definition}
 \index{いっけいすうぶぶんぐん@一径数部分群}\index{しすうしゃぞう@指数写像}%
-Lie 群の準同型 $\gamma\colon\R\to G$ を\textbf{一径数部分群}という．$X\in\mathfrak g$ について，左不変場 $X$ の $e$ を通る積分曲線を $\gamma_X$ とし，$\exp X=\gamma_X(1)$ と定める（\textbf{指数写像}）．
+Lie 群の準同型 $\gamma\colon\R\to G$ を\textbf{一径数部分群}という．$X\in\mathfrak g$ について，左不変場 $X$ の $e$ を通る積分曲線を $\gamma_X\colon\R\to G$ とし（命題~\ref{prop:22-left-invariant}(2)），$\exp X=\gamma_X(1)$ と定める（\textbf{指数写像}）．
 \end{definition}
 
 \begin{theorem}\label{thm:22-exp}
@@ -20,9 +20,11 @@ Lie 群の準同型 $\gamma\colon\R\to G$ を\textbf{一径数部分群}とい�
   \item $G\times\mathfrak g$ 上のベクトル場 $V_{(g,X)}=(X_g,0)$ は滑らかで，その流れは $(g\exp(tX),X)$．流れは滑らか（\chref{ch:17} 定理~\ref{thm:17-flow}）なので $\exp$ は滑らか．$d\exp_0(X)=\frac d{dt}\exp(tX)|_0=X$．逆関数定理．
   \item $t\mapsto\varphi(\exp tX)$ は一径数部分群で，$t=0$ での速度は $\varphi_*X$．
   \item $t\mapsto e^{tX}$ は一径数部分群（$e^{(s+t)X}=e^{sX}e^{tX}$）で速度は $X$．
-  \item $e$ の任意の近傍の中に $e$ の開近傍 $W$ をとり $V=W\cap W^{-1}$ とおくと，$V=V^{-1}$ は $e$ の開近傍である．$V$ の生成する部分群 $H=\bigcup_{n\ge1}V^n$ は開集合（各 $V^n$ が開集合）で，その補集合は剰余類 $gH$ の和なので開集合．$G$ は連結なので $H=G$．
+  \item (2) により $\exp(\mathfrak g)$ は $e$ の近傍を含む．連結な位相群は $e$ の任意の近傍で生成される（命題~\ref{prop:05-topgroup-basic}(3)）．\qedhere
 \end{enumerate}
 \end{proof}
+
+$\exp X\exp Y$ は一般に $\exp(X+Y)$ と異なり，その差の主要項は括弧で表される．
 
 \begin{proposition}\label{prop:22-product-formula}
 $X,Y\in\mathfrak g$ について，$t\to0$ で $\exp(tX)\exp(tY)=\exp\bigl(t(X+Y)+O(t^2)\bigr)$，$\exp(tX)\exp(tY)\exp(-tX)\exp(-tY)=\exp\bigl(t^2[X,Y]+O(t^3)\bigr)$．したがって
@@ -32,12 +34,15 @@ $X,Y\in\mathfrak g$ について，$t\to0$ で $\exp(tX)\exp(tY)=\exp\bigl(t(X+Y
 \end{proposition}
 \begin{proof}
 $e$ の近傍で $\log=\exp^{-1}$ を座標として使い，$m(X,Y)=\log(\exp X\exp Y)$（$X,Y$ は $0$ の近傍）とおく．$m$ は滑らかで $m(X,0)=X$, $m(0,Y)=Y$ なので，2 次の Taylor 展開は $m(X,Y)=X+Y+B(X,Y)+O(|X|^3+|Y|^3)$（$B$ は双線形）の形をもつ．$m(sX,tX)=(s+t)X$（一径数部分群）から $B(X,X)=0$．
+
 $c(t)=\exp(tX)\exp(tY)\exp(-tX)\exp(-tY)=\exp(A)\exp(C)$，$A=m(tX,tY)=t(X+Y)+t^2B(X,Y)+O(t^3)$, $C=m(-tX,-tY)=-t(X+Y)+t^2B(X,Y)+O(t^3)$ とすると
 \begin{align*}
 \log c(t)&=A+C+B(A,C)+O(t^3)=t^2\bigl(2B(X,Y)-B(X+Y,X+Y)\bigr)+O(t^3)\\
 &=t^2\bigl(B(X,Y)-B(Y,X)\bigr)+O(t^3).
 \end{align*}
+
 $B(X,Y)-B(Y,X)=[X,Y]$ を示す．線形汎関数 $\lambda$ について $f=\lambda\circ\log$ とおくと，左不変場について $\frac{\partial}{\partial t}f(g\exp tY)|_{t=0}=(Yf)(g)$ なので $\frac{\partial^2}{\partial s\partial t}f(\exp(sX)\exp(tY))|_0=(XYf)(e)$．左辺は $\lambda(B(X,Y))$ に等しい．同様に $\lambda(B(Y,X))=(YXf)(e)$ で，差は $([X,Y]f)(e)=\lambda(d\log_e[X,Y])=\lambda([X,Y])$．
+
 最後の式：$\exp(X/n)\exp(Y/n)=\exp((X+Y)/n+O(n^{-2}))$ の $n$ 乗は $\exp(X+Y+O(n^{-1}))$ で，$\exp$ の連続性から．
 \end{proof}
 
