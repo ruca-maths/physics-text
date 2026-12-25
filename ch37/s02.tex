@@ -1,7 +1,9 @@
 \section{作用角変数}\label{sec:37-2}
 
+前節の作用変数 $\frac{1}{2\pi}\oint\lambda$ は，余接束では $\lambda=\sum_{i=1}^n p_i\,\dd q^i$ ととって計算できる．1 自由度では，これは軌道の囲む面積で与えられる．
+
 \begin{proposition}[1 自由度の作用角変数]\label{prop:37-one-dof}
-$M=\R^2$（$\omega=\dd q\wedge\dd p$），$H(q,p)$ について，エネルギー $E$ の区間 $J$ 上で $H^{-1}(E)$ が $\dd H\ne 0$ の閉曲線 $\gamma_E$ で，$E$ とともに滑らかに動き，$\gamma_E$ の囲む有界領域 $D_E$ の内部で $H<E$ とする（例えば $H=\frac{p^2}{2m}+U(q)$ の極小点のまわり）．$\gamma_E$ の囲む面積を $A(E)$ とすると，作用変数は
+$M\subset\R^2$ を開集合（$\omega=\dd q\wedge\dd p$），$H$ を $M$ 上の滑らかな関数とする．エネルギー $E$ の区間 $J$ 上で $H^{-1}(E)$ が $\dd H\ne 0$ の閉曲線 $\gamma_E$ で，$E$ とともに滑らかに動き，$\gamma_E$ の囲む有界領域 $D_E$ は $M$ に含まれ，その内部で $H<E$ とする（例えば $H=\frac{p^2}{2m}+U(q)$ の極小点のまわり）．$\gamma_E$ の囲む面積を $A(E)$ とすると，作用変数は
 \[
 I(E)=\frac{1}{2\pi}\oint_{\gamma_E}p\,\dd q=\frac{A(E)}{2\pi}
 \]
@@ -18,47 +20,59 @@ $I$ は定理~\ref{thm:37-liouville-arnold}(3) の証明の $\lambda=p\,\dd q$�
 \begin{tikzpicture}[>=Latex,scale=0.92]
   \draw[->,gray!70] (-3.7,0) -- (3.85,0) node[right] {\small $q$};
   \draw[->,gray!70] (0,-2.05) -- (0,2.15) node[above] {\small $p$};
-  % Filled closed orbit inside separatrix (area = 2*pi*I(E))
-  \fill[blue!14] (0,0) ellipse (1.65 and 0.92);
-  \draw[thick,blue!75!black] (0,0) ellipse (1.65 and 0.92);
-  \draw[thick,blue!50!black] (0,0) ellipse (0.75 and 0.36);
-  \node[blue!75!black,fill=blue!14,inner sep=1pt] at (0,-0.60) {\scriptsize 面積 $=2\pi I(E)$};
-  % Separatrix p = +- 1.55 * cos(q/2) on [-pi, pi]
-  \draw[very thick,red!75!black,smooth] plot[domain=-3.1416:3.1416,samples=60] (\x, {1.55*cos(deg(\x/2))});
-  \draw[very thick,red!75!black,smooth] plot[domain=-3.1416:3.1416,samples=60] (\x, {-1.55*cos(deg(\x/2))});
-  % Rotational orbits outside separatrix
-  \draw[thick,green!55!black,smooth] plot[domain=-3.4:3.4,samples=60] (\x, {1.55+0.35*cos(deg(\x))});
-  \draw[thick,green!55!black,smooth] plot[domain=-3.4:3.4,samples=60] (\x, {-1.55-0.35*cos(deg(\x))});
+  % 等位集合 p^2/2-cos q=E を縦に 0.775 倍して描く．閉軌道：k=sin(q_0/2), q=2asin(k sin t), p=2k cos t
+  \begin{scope}[flow/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Latex}}}}}]
+  \draw[thick,blue!75!black,fill=blue!14,flow=0.10] plot[domain=0:360,samples=121,variable=\t] ({rad(2*asin(0.8415*sin(\t)))}, {1.55*0.8415*cos(\t)});
+  \draw[thick,blue!50!black,flow=0.10] plot[domain=0:360,samples=61,variable=\t] ({rad(2*asin(0.27*sin(\t)))}, {1.55*0.27*cos(\t)});
+  \node[blue!75!black,fill=blue!14,inner sep=1pt] at (0,-0.76) {\scriptsize 面積 $=2\pi I(E)$};
+  \node[blue!75!black] at (1.28,0.30) {\scriptsize $\gamma_E$};
+  % セパラトリクス E=1：p=±2cos(q/2)
+  \draw[very thick,red!75!black,flow=0.32] plot[domain=-3.1416:3.1416,samples=61] (\x, {1.55*cos(deg(\x/2))});
+  \draw[very thick,red!75!black,flow=0.32] plot[domain=-3.1416:3.1416,samples=61] ({-\x}, {-1.55*cos(deg(\x/2))});
+  % 回転軌道 E=2
+  \draw[thick,green!55!black,flow=0.32] plot[domain=-3.4:3.4,samples=61] (\x, {0.775*sqrt(4+2*cos(deg(\x)))});
+  \draw[thick,green!55!black,flow=0.32] plot[domain=-3.4:3.4,samples=61] ({-\x}, {-0.775*sqrt(4+2*cos(deg(\x)))});
+  \end{scope}
   \fill[red!75!black] (-3.1416,0) circle (2.2pt) node[below left=1pt] {\scriptsize $-\pi$};
   \fill[red!75!black] (3.1416,0) circle (2.2pt) node[below right=1pt] {\scriptsize $\pi$};
-  \node[right,red!75!black] at (2.30,0.86) {\scriptsize セパラトリクス};
-  \node[right,green!55!black] at (2.2,1.92) {\scriptsize 回転軌道};
+  \node[right,red!75!black] at (2.72,0.68) {\scriptsize セパラトリクス};
+  \node[right,green!55!black] at (2.0,1.75) {\scriptsize 回転軌道};
 \end{tikzpicture}
 \caption{$1$ 自由度系（単振り子）の相空間と作用変数（命題~\ref{prop:37-one-dof}）：閉軌道 $\gamma_E$ が囲む面積が $2\pi I(E)=\oint_{\gamma_E} p\,\dd q$ を与え，セパラトリクス（赤太線）が振動領域と回転領域を隔てる．}\label{fig:37-pendulum-action}
 \end{figure}
 
 \begin{example}\label{ex:37-action-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{調和振動子} $H=\frac{p^2}{2m}+\frac12 m\nu^2 q^2$（$m,\nu>0$, $E>0$）：$\gamma_E$ は半軸 $\sqrt{2mE}$, $\sqrt{2E/(m\nu^2)}$ の楕円で $A=2\pi E/\nu$，$I=E/\nu$，$h(I)=\nu I$．周期はエネルギーによらない．
 \item \emph{単振り子} $H=\frac{p^2}{2}-\cos q$（$-1<E<1$）：$I(E)=\frac{1}{\pi}\int_{-q_0}^{q_0}\sqrt{2(E+\cos q)}\,\dd q$（$q_0\defeq\arccos(-E)$；$\gamma_E$ の $p>0$ の部分と $p<0$ の部分の寄与は等しい）は初等関数で表せない\textbf{完全楕円積分}で与えられ，周期 $T(E)=2\pi I'(E)$ は振動と回転を隔てる鞍点通過軌道 $E=1$（\textbf{セパラトリクス}）で対数的に発散する．
-\item \emph{Kepler 問題}（平面，質量 $\mu>0$，結合定数 $k>0$，$H<0$, $I_1>0$）：作用変数は $I_1=|\mathbf L|$ と動径作用 $I_r$ であり，$H=-\frac{\mu k^2}{2(I_r+I_1)^2}$ である（これらと共役な角変数の組は天体力学で \textbf{Delaunay 変数}と呼ばれる）．$H$ が $I_r+I_1$ のみに依存するので二つの振動数が一致し（\textbf{退化}），すべての有界軌道が閉じる（\chref{ch:32} 定理~\ref{thm:32-kepler}）．
+\item \emph{Kepler 問題}（平面，質量 $\mu>0$，結合定数 $k>0$，$H<0$, $I_1,I_r>0$）：作用変数は $I_1=|\mathbf L|$ と動径作用 $I_r$ であり，$H=-\frac{\mu k^2}{2(I_r+I_1)^2}$ である（$I_r+I_1$, $I_1$ とこれらに共役な角変数の組を，平面問題の \textbf{Delaunay 変数}という）．$H$ が $I_r+I_1$ のみに依存するので二つの振動数が一致し（\textbf{退化}），すべての有界軌道が閉じる（\chref{ch:32} 定理~\ref{thm:32-kepler}）．
 \end{enumerate}
 \end{example}
 \begin{proof}
-(1) 楕円の面積 $\pi ab=\pi\sqrt{2mE}\sqrt{2E/(m\nu^2)}=2\pi E/\nu$．(2) 周期 $T(E)=2\int_{-q_0}^{q_0}\dd q/\sqrt{2(E+\cos q)}$ で，$E\uparrow 1$ のとき $q_0\to\pi$，$q=\pm\pi$ 付近で $E+\cos q\approx-(1-E)+\frac12(q\mp\pi)^2$（$|q|\le q_0$ では $|q\mp\pi|$ はおよそ $\sqrt{2(1-E)}$ 以上）となり，積分は $\log\frac{1}{1-E}$ の程度で発散する．(3) $I_r=\frac{1}{2\pi}\oint p_r\,\dd r$ を $p_r=\sqrt{2\mu(E+k/r)-I_1^2/r^2}$ について計算すると $I_r=-I_1+k\sqrt{\mu/(-2E)}$（留数計算，\RLabel{引用}\cite{C04}）．これを $E$ について解く．
+\begin{enumerate}[label=(\arabic*)]
+\item 楕円の面積 $\pi ab=\pi\sqrt{2mE}\sqrt{2E/(m\nu^2)}=2\pi E/\nu$．
+\item 周期 $T(E)=2\int_{-q_0}^{q_0}\dd q/\sqrt{2(E+\cos q)}$ で，$E\uparrow 1$ のとき $q_0\to\pi$，$q=\pm\pi$ 付近で $E+\cos q\approx-(1-E)+\frac12(q\mp\pi)^2$（$|q|\le q_0$ では $|q\mp\pi|$ はおよそ $\sqrt{2(1-E)}$ 以上）となり，積分は $\log\frac{1}{1-E}$ の程度で発散する．
+\item $I_1$ を固定した $(r,p_r)$ の 1 自由度系 $E=\frac{p_r^2}{2\mu}+\frac{I_1^2}{2\mu r^2}-\frac kr$ に命題~\ref{prop:37-one-dof} を使うと，第三法則（\chref{ch:32} 定理~\ref{thm:32-kepler}）から $\frac{\partial I_r}{\partial E}=\frac{T}{2\pi}=k\sqrt\mu\,(-2E)^{-3/2}$ である．円軌道 $E=-\frac{\mu k^2}{2I_1^2}$ で $I_r=0$ なので，積分して $I_r=-I_1+k\sqrt{\mu/(-2E)}$．これを $E$ について解く．\qedhere
+\end{enumerate}
 \end{proof}
 
-\begin{remark}[Kepler 問題の縮退と軌道の閉鎖性]\label{rem:37-kepler-degeneracy}
-例~\ref{ex:37-action-examples} の Kepler 問題で Hamiltonian が作用変数の和 $I_r+I_\varphi$ のみに依存する（\textbf{縮退}している）ことは，動径振動数と方位角振動数が恒等的に一致すること（$\nu_r=\partial H/\partial I_r=\partial H/\partial I_\varphi=\nu_\varphi$）を意味し，これが楕円軌道が歳差せず完全に閉じる幾何学的理由である．逆に，一般相対論的補正や他惑星の摂動で縮退が解けると $\nu_r\neq\nu_\varphi$ となり，近日点移動が生じる．
+\begin{remark}[Kepler 問題の退化と軌道の閉鎖性]\label{rem:37-kepler-degeneracy}
+例~\ref{ex:37-action-examples}(3) では，動径方向と方位角方向の振動数が恒等的に一致する（$\nu_r=\partial H/\partial I_r=\partial H/\partial I_1=\nu_\varphi$）ので，楕円軌道は歳差しない．一般相対論的補正や他惑星の摂動で退化が解けると $\nu_r\neq\nu_\varphi$ となり，近日点移動が生じる．
 \end{remark}
 
 \begin{definition}[非退化性]\label{def:37-nondegenerate}
 \index{ひたいかせい@非退化性}%
-作用角変数で $H=h(I)$ と書けるとき，振動数写像 $\nu(I)\defeq\nabla h(I)$ の Jacobi 行列 $\nabla^2 h(I)$ が正則であることを（\textbf{Kolmogorov の}）\textbf{非退化性}という．このとき $\nu$ は局所微分同相で，振動数の空間と作用変数の空間が同一視される．
+作用角変数で $H=h(I)$ と書けるとき，振動数写像 $\nu(I)\defeq\nabla h(I)$ の Jacobi 行列 $\nabla^2 h(I)$ が正則であることを（\textbf{Kolmogorov の}）\textbf{非退化性}という．このとき $\nu$ は局所微分同相で，振動数の空間と作用変数の空間が局所的に同一視される．調和振動子の組（$h$ が $I$ の 1 次式）と Kepler 問題（$h$ が $I_r+I_1$ のみの関数）はこの条件を満たさない．
 \end{definition}
 
 \begin{remark}
-非退化な可積分系では，振動数 $\nu(I)$ が\textbf{非共鳴}（すべての $k\in\Z^n\setminus\{0\}$ で $\pair{k}{\nu}\ne 0$）なトーラス上で運動は稠密であり（Kronecker--Weyl の定理：$k\ne 0$ について $\frac1T\int_0^T\ee^{\ii\pair{k}{\theta_0+\nu t}}\,\dd t=\ee^{\ii\pair{k}{\theta_0}}\frac{\ee^{\ii\pair{k}{\nu}T}-1}{\ii\pair{k}{\nu}T}\to 0$ なので，三角多項式の稠密性（\chref{ch:15} 定理~\ref{thm:15-stone-weierstrass}）から連続関数の時間平均は空間平均に収束する．軌道が開集合 $U$ を避けるなら，$U$ に台をもち積分が正の非負連続関数で矛盾），共鳴なトーラスはより低次元のトーラスの非交和に分解（\textbf{葉層化}）される（図~\ref{fig:37-torus}）．非共鳴なトーラスは稠密だが，共鳴なトーラスもまた稠密である．
+非退化な可積分系では，振動数 $\nu(I)$ が\textbf{非共鳴}（すべての $k\in\Z^n\setminus\{0\}$ で $\pair{k}{\nu}\ne 0$）なトーラス上で運動は稠密であり（図~\ref{fig:37-torus}；Kronecker--Weyl の定理），共鳴なトーラスはより低次元のトーラスの非交和に分解（\textbf{葉層化}）される．非共鳴なトーラスは稠密だが，$n\ge 2$ では共鳴なトーラスもまた稠密である．
+
+Kronecker--Weyl の定理は次のように示される．非共鳴ならば，$k\ne 0$ について
+\[
+\frac1T\int_0^T\ee^{\ii\pair{k}{\theta_0+\nu t}}\,\dd t=\ee^{\ii\pair{k}{\theta_0}}\,\frac{\ee^{\ii\pair{k}{\nu}T}-1}{\ii\pair{k}{\nu}T}\to 0\qquad(T\to\infty)
+\]
+なので，三角多項式の稠密性（\chref{ch:15} 定理~\ref{thm:15-stone-weierstrass}）から連続関数の時間平均は空間平均に収束する．軌道が開集合 $U$ を避けるとすると，$U$ に台をもち積分が正の非負連続関数の時間平均が $0$ となり，矛盾する．
 \end{remark}
 
 \begin{figure}[htbp]

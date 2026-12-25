@@ -1,6 +1,6 @@
-\section{無限次元可積分系とソリトン：sine-Gordon と KdV 方程式}\label{sec:37-7}
+\section{無限次元可積分系とソリトン：sine-Gordon と \mbox{KdV 方程式}}\label{sec:37-7}
 
-本章ではここまで有限自由度の完全可積分系（Liouville--Arnold の定理）を論じてきた．一方，連続体や古典場（無限次元 Hamilton 系）の偏微分方程式の中にも，非線形性と分散・ポテンシャルが釣り合うことで形を崩さず安定に伝播する局在波動解\textbf{ソリトン}\index{そりとん@ソリトン}と無限個の保存量をもつ完全可積分なものが存在する．本節では，第 5 部 \chref{ch:68}, \chref{ch:69}（ゲージ場の単極子・インスタントン）の $1$ 次元原型である \textbf{sine-Gordon 方程式}と，\chrange{ch:59}{ch:60}（$1$ 次元 Schrödinger 散乱）と深く結ばれる \textbf{KdV 方程式}の Lax 対を最小限自己完結に扱う．
+本章ではここまで有限自由度の完全可積分系（Liouville--Arnold の定理）を論じてきた．一方，連続体や古典場（無限次元 Hamilton 系）の偏微分方程式の中にも，非線形性と分散・ポテンシャルが釣り合うことで形を崩さず安定に伝播する局在波動解\textbf{ソリトン}\index{そりとん@ソリトン}と無限個の保存量をもつ完全可積分なものが存在する．本節では，第 5 部 \chref{ch:68}, \chref{ch:69}（ゲージ場の単極子・インスタントン）の $1$ 次元原型である \textbf{sine-Gordon 方程式}と，\chrange{ch:59}{ch:60}（$1$ 次元 Schrödinger 散乱）と深く結ばれる \textbf{KdV 方程式}の Lax 対を，必要最小限の範囲で自己完結に扱う．
 
 \subsection{sine-Gordon 方程式と位相的ソリトン（Bogomolny 下界）}
 
@@ -16,43 +16,64 @@ Lagrangian 密度 $\mathcal L=\frac{1}{2}(\partial_t\phi)^2-\frac{1}{2}(\partial
 \[
 E[\phi]\defeq\int_{-\infty}^\infty\Bigl(\frac{1}{2}(\partial_t\phi)^2+\frac{1}{2}(\partial_x\phi)^2+1-\cos\phi\Bigr)\dd x
 \]
-である．有限エネルギー配位では $\lim_{x\to\pm\infty}\phi(t,x)=\phi_\pm\in 2\pi\Z$ が存在し，整数の\textbf{位相的電荷}（巻き付き数）
+である．有限エネルギー配位（$E[\phi]<\infty$ となる $C^1$ 級の $\phi$）では $\lim_{x\to\pm\infty}\phi(t,x)=\phi_\pm\in 2\pi\Z$ が存在する．整数
 \[
 Q\defeq\frac{1}{2\pi}\int_{-\infty}^\infty\partial_x\phi\,\dd x=\frac{\phi_+-\phi_-}{2\pi}\in\Z
 \]
-が連続変形（時間発展を含む）のもとで保存される．
+を\textbf{位相的電荷}（巻き付き数）という．
 \end{definition}
+
+極限 $\phi_\pm$ の存在を示す．
+\[
+W(\phi)\defeq 4\int_0^{\phi/2}\,\lvert\sin\theta\rvert\,\dd\theta,\qquad W'(\phi)=2\Bigl|\sin\frac{\phi}{2}\Bigr|
+\]
+は $\R$ から $\R$ への連続な狭義単調増加の全単射で，$1-\cos\phi=2\sin^2\frac\phi2$ と相加相乗平均の不等式から $\int_{-\infty}^\infty|\partial_xW(\phi)|\,\dd x\le E[\phi]<\infty$ なので，$W(\phi)$，したがって $\phi$ は $x\to\pm\infty$ で収束する．$\int(1-\cos\phi)\,\dd x<\infty$ なので極限は $2\pi\Z$ に属する．$Q$ は整数なので，一様収束の位相で $\phi$ を連続的に変形しても変わらない．時間発展でも保存される：エネルギーが有界ならば $\norm{\phi(t,\cdot)-\phi(s,\cdot)}_{L^2}\le|t-s|\sup_r\norm{\partial_t\phi(r,\cdot)}_{L^2}<\infty$ なので，$\phi(t,\cdot)-\phi(s,\cdot)$ の $x\to\pm\infty$ での極限は $0$ であり，$\phi_\pm$ は $t$ によらない．
 
 静的配位（$\partial_t\phi=0$）の最小エネルギー問題は，平方完成（Bogomolny の方法）によって $2$ 階常微分方程式を $1$ 階方程式へ落とすことで厳密に解ける．
 
 \begin{proposition}[Bogomolny 下界とキンク解]\label{prop:37-sg-bogomolny}
 \index{きんくかい@キンク解}\index{Bogomolnyかかい@Bogomolny 下界}%
 定義~\ref{def:37-sine-gordon} の有限エネルギー配位 $\phi$ について次が成り立つ：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \textbf{Bogomolny 下界}：$E[\phi]\ge 8|Q|$．
-\item 等号は静的（$\partial_t\phi\equiv 0$）かつ $|Q|\le 1$ に限って達成される：具体的には $|Q|=0$ の定数真空解 $\phi\equiv 2\pi k$（$k\in\Z$），または $|Q|=1$ で $\partial_x\phi=\pm 2\bigl|\sin\frac{\phi}{2}\bigr|$（すなわち $k\defeq\min\bigl(\frac{\phi_-}{2\pi},\frac{\phi_+}{2\pi}\bigr)$ が偶数のとき $\partial_x\phi=\pm 2\sin\frac{\phi}{2}$，奇数のとき $\partial_x\phi=\mp 2\sin\frac{\phi}{2}$；符号は $Q=+1$ で正方向，$Q=-1$ で負方向）を満たす静的 1-キンク／反キンク解
+\item 等号が成り立つのは，静的（$\partial_t\phi\equiv 0$）かつ $|Q|\le 1$ の場合に限る．等号を与える配位は，$Q=0$ では定数真空解 $\phi\equiv 2\pi k$（$k\in\Z$），$Q=\pm 1$ では $1$ 階方程式 $\partial_x\phi=\pm 2\bigl|\sin\frac{\phi}{2}\bigr|$ を満たす静的 1-キンク／反キンク解
 \[
 \phi_\pm^{(k)}(x)=2\pi k+4\arctan\bigl(\ee^{\pm(x-x_0)}\bigr)\qquad(k\in\Z,\ x_0\in\R)
 \]
-（$\phi_+^{(0)},\phi_-^{(0)}$ に対する静止エネルギー $E[\phi_\pm^{(k)}]=8$）に限られる．$|Q|\ge 2$ の任意の有限エネルギー $C^1$ 配位では真の不等式 $E[\phi]>8|Q|$ が成り立つ（下限 $8|Q|$ は互いに無限に離れた多キンク列の極限としてのみ到達される）．速度 $|v|<1$ で進行する 1-ソリトン解は Lorentz ブースト $\phi_\pm^{(k)}\bigl(\gamma(x-vt-x_0)\bigr)$（$\gamma=(1-v^2)^{-1/2}$）で得られる．
+（静止エネルギー $E[\phi_\pm^{(k)}]=8$）である．$|Q|\ge 2$ では $E[\phi]>8|Q|$ である（$|Q|$ 個のキンクを互いに遠ざければ，$8|Q|$ にいくらでも近づく）．
+\item $|v|<1$, $\gamma\defeq(1-v^2)^{-1/2}$ とし，$\phi_\pm^{(k)}$ で $x_0=0$ とおいたものを $\varphi$ とする．$\phi(t,x)=\varphi\bigl(\gamma(x-vt-x_0)\bigr)$ は速度 $v$ で進行する sine-Gordon 方程式の解（1-ソリトン解）で，エネルギーは $8\gamma$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $1-\cos\phi=2\sin^2\frac{\phi}{2}$ を用いると，任意の有限エネルギー $C^1$ 配位 $\phi$ に対し
+\begin{enumerate}[label=(\arabic*)]
+\item $1-\cos\phi=2\sin^2\frac{\phi}{2}$ を用いると，任意の有限エネルギー配位 $\phi$ に対し
 \begin{align*}
 E[\phi]
 &\ge\int_{-\infty}^\infty\Bigl(\frac{1}{2}(\partial_x\phi)^2+2\sin^2\frac{\phi}{2}\Bigr)\dd x\\
 &=\int_{-\infty}^\infty\frac{1}{2}\Bigl(|\partial_x\phi|-2\Bigl|\sin\frac{\phi}{2}\Bigr|\Bigr)^2\dd x+2\int_{-\infty}^\infty |\partial_x\phi|\Bigl|\sin\frac{\phi}{2}\Bigr|\,\dd x
 \end{align*}
-が成り立つ．$W(\phi)\defeq 4\int_0^{\phi/2}|\sin\theta|\,\dd\theta$（連続な区分的 $C^1$ 原始関数で，$W'(\phi)=2|\sin\frac{\phi}{2}|$）とおくと，
+が成り立つ．上の $W$ を用いると，
 \[
 2\int_{-\infty}^\infty |\partial_x\phi|\Bigl|\sin\frac{\phi}{2}\Bigr|\,\dd x
 \ge 2\Bigl|\int_{-\infty}^\infty (\partial_x\phi)\Bigl|\sin\frac{\phi}{2}\Bigr|\,\dd x\Bigr|
 =\bigl|W(\phi_+)-W(\phi_-)\bigr|
 \]
-である．各区間 $[2\pi m,2\pi(m+1)]$ 上で $4\int_{m\pi}^{(m+1)\pi}|\sin\theta|\,\dd\theta=4\int_0^\pi\sin\theta\,\dd\theta=8$ ゆえ $W(2\pi k)=8k$（$k\in\Z$）となり，$E[\phi]\ge 8\bigl|\frac{\phi_+-\phi_-}{2\pi}\bigr|=8|Q|$ が従う．
-\item 上の評価から等号 $E[\phi]=8|Q|$ が成り立つのは，(a) $\partial_t\phi\equiv 0$，(b) すべての $x\in\R$ で $|\partial_x\phi|=2|\sin\frac{\phi}{2}|$，かつ (c) $\partial_x\phi$ の符号が（$\sin\frac{\phi}{2}\ne 0$ となる範囲を含め）一定であるときに限る．まず $|Q|=0$ なら $W(\phi_+)=W(\phi_-)$ と $|\partial_x\phi|=2|\sin\frac{\phi}{2}|$ かつ符号一定（すなわち単調）より $\phi\equiv 2\pi k$ である．$|Q|\ge 1$ のとき，$\phi$ は単調であるから $|Q|\ge 2$ とすると連続性（中間値の定理）によりある有限点 $x_*\in\R$ で中間の真空値 $\phi(x_*)=2\pi k$（ただし $\phi_-$ と $\phi_+$ の厳密に間の整数 $k$）を通らなければならない．ところが $\partial_x\phi=\pm 2|\sin\frac{\phi}{2}|$ の右辺は $\phi$ に関して Lipschitz 連続であり $\phi\equiv 2\pi k$ を定数解にもつため，Picard--Lindel\"of の解の一意性（\chref{ch:11} 定理~\ref{thm:11-picard}）から $\phi(x_*)=2\pi k$ を満たす $C^1$ 解は $\phi\equiv 2\pi k$ に限られ，$|Q|\ge 2$ と矛盾する．よって等号は $|Q|\le 1$ でのみ達成される．$|Q|=1$ では $\phi(x)$ は厳密に単調で $(2\pi k,2\pi(k+1))$（$Q=+1$ なら $k=k_-$，$Q=-1$ なら $k=k_+$）に値をとり，$k$ の偶奇に応じて $\sin(\phi/2)$ は恒等的に正（$k$ 偶）または負（$k$ 奇）である．$u\defeq\phi-2\pi k\in(0,2\pi)$ とおけば $1$ 階方程式は $\partial_x u=\pm 2\sin\frac{u}{2}$ となり（微分すれば $\partial_x^2\phi=\sin\phi$ が自動的に従う），変数分離 $\frac{\dd u}{2\sin(u/2)}=\dd\bigl(\log\tan\frac{u}{4}\bigr)=\pm\dd x$ から $u(x)=4\arctan(\ee^{\pm(x-x_0)})$ すなわち $\phi_\pm^{(k)}(x)$ を得る．sine-Gordon 方程式は $1+1$ 次元 Lorentz 不変ゆえ，$\tilde x=\gamma(x-vt)$（$\gamma=(1-v^2)^{-1/2}$）への代入も厳密解となる．
+である．各区間 $[2\pi m,2\pi(m+1)]$ 上で $4\int_{m\pi}^{(m+1)\pi}\,\lvert\sin\theta\rvert\,\dd\theta=4\int_0^\pi\sin\theta\,\dd\theta=8$ ゆえ $W(2\pi k)=8k$（$k\in\Z$）となり，$E[\phi]\ge 8|\phi_+-\phi_-|/(2\pi)=8|Q|$ が従う．
+\item 上の評価から等号 $E[\phi]=8|Q|$ が成り立つのは，(a) $\partial_t\phi\equiv 0$，(b) すべての $x\in\R$ で $|\partial_x\phi|=2\bigl|\sin\frac{\phi}{2}\bigr|$，かつ (c) $\partial_x\phi$ の符号が（$\sin\frac{\phi}{2}\ne 0$ となる範囲を含め）一定であるときに限る．
+\begin{itemize}
+\item $|Q|=0$ のとき，$W(\phi_+)=W(\phi_-)$ と $|\partial_x\phi|=2\bigl|\sin\frac{\phi}{2}\bigr|$ かつ符号一定（すなわち単調）より $\phi\equiv 2\pi k$ である．
+\item $|Q|\ge 2$ とすると，$\phi$ は単調であるから，連続性（中間値の定理）によりある有限点 $x_*\in\R$ で中間の真空値 $\phi(x_*)=2\pi k$（$2\pi k$ は $\phi_-$ と $\phi_+$ の間にあって，どちらとも異なる）を通らなければならない．ところが $\partial_x\phi=\pm 2\bigl|\sin\frac{\phi}{2}\bigr|$ の右辺は $\phi$ に関して Lipschitz 連続であり $\phi\equiv 2\pi k$ を定数解にもつため，Picard--Lindel\"of の解の一意性（\chref{ch:11} 定理~\ref{thm:11-picard}）から $\phi(x_*)=2\pi k$ を満たす $C^1$ 解は $\phi\equiv 2\pi k$ に限られ，$|Q|\ge 2$ と矛盾する．よって等号は $|Q|\le 1$ でのみ達成される．
+\item $|Q|=1$ のとき，同じ一意性から $\phi$ は両端の真空値をとらず，$(2\pi k,2\pi(k+1))$（$2\pi k\defeq\min(\phi_-,\phi_+)$）に値をとる．$u\defeq\phi-2\pi k\in(0,2\pi)$ とおけば $1$ 階方程式は $\partial_x u=\pm 2\sin\frac{u}{2}$ となり（微分すれば $\partial_x^2\phi=\sin\phi$ が自動的に従う），変数分離
+\[
+\frac{\dd u}{2\sin(u/2)}=\dd\Bigl(\log\tan\frac{u}{4}\Bigr)=\pm\dd x
+\]
+から $u(x)=4\arctan(\ee^{\pm(x-x_0)})$ すなわち $\phi_\pm^{(k)}(x)$ を得る．
+\end{itemize}
+\item (2) から $\varphi''=\sin\varphi$ なので，$\partial_t^2\phi-\partial_x^2\phi=\gamma^2(v^2-1)\varphi''=-\sin\phi$ である．$\frac12(\varphi')^2=1-\cos\varphi$ と $\int(\varphi')^2\,\dd\xi=8$ から，エネルギーは
+\[
+\frac1\gamma\int\Bigl(\frac12\gamma^2(v^2+1)+\frac12\Bigr)(\varphi')^2\,\dd\xi=8\gamma
+\]
+である．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -67,7 +88,7 @@ sine-Gordon 模型の周期ポテンシャルとキンク・反キンク解お�
     \draw[->,gray!70] (0,-0.2) -- (0,2.75) node[above] {\small $V(\phi)$};
     % Map 2pi -> x=2.0: V = 0.85*(1 - cos(pi*x))
     \draw[very thick,blue!75!black,smooth] plot[domain=-1.2:3.2,samples=70] (\x, {0.85*(1-cos(deg(3.1416*\x)))});
-    \fill (0,0) circle (2.2pt) node[below] {\scriptsize $0$};
+    \fill (0,0) circle (2.2pt) node[below left] {\scriptsize $0$};
     \fill (2.0,0) circle (2.2pt) node[below] {\scriptsize $2\pi$};
     \draw[->,very thick,red!75!black] (0.06,0.16) .. controls (0.30,2.75) and (1.70,2.75) .. (1.94,0.16);
     \node[red!75!black,right] at (0.08,2.38) {\scriptsize キンク遷移（$Q=+1$）};
@@ -78,13 +99,11 @@ sine-Gordon 模型の周期ポテンシャルとキンク・反キンク解お�
     \draw[->,gray!70] (-2.4,0) -- (2.5,0) node[right] {\small $x-x_0$};
     \draw[->,gray!70] (0,-0.2) -- (0,2.35) node[above] {\small $\phi,\;\mathcal E$};
     \draw[dashed,gray!60] (-2.3,1.8) -- (2.3,1.8) node[right] {\scriptsize $2\pi$};
-    % Energy density 1.2 * sech^2(x)
-    \fill[green!18,smooth] plot coordinates {(-2.3,0) (-2.0,0.08) (-1.5,0.22) (-1.0,0.50) (-0.5,0.94) (0,1.2) (0.5,0.94) (1.0,0.50) (1.5,0.22) (2.0,0.08) (2.3,0)} -- cycle;
-    \draw[thick,green!55!black,smooth] plot coordinates {(-2.3,0.04) (-2.0,0.08) (-1.5,0.22) (-1.0,0.50) (-0.5,0.94) (0,1.2) (0.5,0.94) (1.0,0.50) (1.5,0.22) (2.0,0.08) (2.3,0.04)};
-    % Kink: (1.8/(2pi))*4*atan(exp(x)) = 1.146*atan(exp(x))
-    \draw[very thick,blue!75!black,smooth] plot coordinates {(-2.3,0.11) (-1.8,0.19) (-1.2,0.34) (-0.6,0.57) (0,0.90) (0.6,1.23) (1.2,1.46) (1.8,1.61) (2.3,1.69)};
-    % Antikink
-    \draw[very thick,dashed,red!75!black,smooth] plot coordinates {(-2.3,1.69) (-1.8,1.61) (-1.2,1.46) (-0.6,1.23) (0,0.90) (0.6,0.57) (1.2,0.34) (1.8,0.19) (2.3,0.11)};
+    % 縦軸は 1.8/(2pi) 倍．エネルギー密度 4 sech^2(x)，キンク 4 arctan(e^{±x})
+    \fill[green!18] plot[domain=-2.3:2.3,samples=61] (\x,{1.146/(cosh(\x))^2}) -- (2.3,0) -- (-2.3,0) -- cycle;
+    \draw[thick,green!55!black] plot[domain=-2.3:2.3,samples=61] (\x,{1.146/(cosh(\x))^2});
+    \draw[very thick,blue!75!black] plot[domain=-2.3:2.3,samples=61] (\x,{0.02*atan(exp(\x))});
+    \draw[very thick,dashed,red!75!black] plot[domain=-2.3:2.3,samples=61] (\x,{0.02*atan(exp(-\x))});
     \node[blue!75!black] at (1.95,1.20) {\scriptsize $\phi_+^{(0)}$};
     \node[red!75!black] at (-1.95,1.20) {\scriptsize $\phi_-^{(0)}$};
     \node[green!40!black] at (0.42,0.26) {\scriptsize $\mathcal E(x)$};
@@ -95,7 +114,7 @@ sine-Gordon 模型の周期ポテンシャルとキンク・反キンク解お�
 \end{figure}
 
 \begin{remark}[高次元ゲージ場のソリトンへの原型]
-$E[\phi]\ge 8|Q|$ の導出で用いた「$2$ 次エネルギー汎関数の平方完成＋全微分（位相不変量）」の構造は，後の第 5 部 \chref{ch:68} \S\ref{sec:68-7} の Bogomolny 単極子方程式および \chref{ch:69} \S\ref{sec:69-2} の $4$ 次元自己双対 Yang--Mills インスタントンにおける作用の下界 $S_{\mathrm{YM}}\ge 8\pi^2|k|$ の最も見通しのよい $1$ 次元原型である．
+$E[\phi]\ge 8|Q|$ の導出で用いた「$2$ 次エネルギー汎関数の平方完成＋全微分（位相不変量）」の構造は，後の第 5 部 \chref{ch:68} \S\ref{sec:68-7} の Bogomolny 単極子方程式および \chref{ch:69} \S\ref{sec:69-2} の $4$ 次元自己双対 Yang--Mills インスタントンにおける Yang--Mills 汎関数の下界 $\mathrm{YM}(A)\ge 8\pi^2|k|$ の最も見通しのよい $1$ 次元原型である．
 \end{remark}
 
 \subsection{KdV 方程式・Lax 対とスペクトル不変性}
@@ -122,25 +141,27 @@ KdV ソリトンの振幅・幅・速度の関係および $2$-ソリトン弾�
   \begin{scope}
     \draw[->,gray!70] (-2.6,0) -- (2.7,0) node[right] {\small $x$};
     \draw[->,gray!70] (0,-0.15) -- (0,2.25) node[above] {\small $-u$};
-    \draw[very thick,blue!75!black] plot[domain=-2.4:2.4,samples=80] (\x,{1.8/(cosh(1.65*\x))^2});
-    \draw[->,thick,blue!75!black] (0.45,1.55) -- (1.45,1.55) node[right] {\scriptsize 高速 $4\kappa_1^2$};
-    \draw[very thick,dashed,red!75!black] plot[domain=-2.4:2.4,samples=60] (\x,{0.8/(cosh(1.1*\x))^2});
-    \draw[->,thick,red!75!black] (1.05,0.62) -- (1.50,0.62) node[right] {\scriptsize 低速 $4\kappa_2^2$};
+    % kappa_1=2kappa_2：振幅比 4，幅の比 1/2，速度比 4
+    \draw[very thick,blue!75!black] plot[domain=-2.4:2.4,samples=81] (\x,{1.9/(cosh(1.8*\x))^2});
+    \draw[-{Latex[length=4pt]},thick,blue!75!black] (0.45,1.55) -- (1.85,1.55) node[right] {\scriptsize 高速 $4\kappa_1^2$};
+    \draw[very thick,dashed,red!75!black] plot[domain=-2.4:2.4,samples=61] (\x,{0.475/(cosh(0.9*\x))^2});
+    \draw[-{Latex[length=4pt]},thick,red!75!black] (1.25,0.52) -- (1.60,0.52) node[right] {\scriptsize 低速 $4\kappa_2^2$};
     \node[below] at (0,-0.45) {\small (a) $1$-ソリトンの振幅と速度};
   \end{scope}
   \begin{scope}[xshift=7.4cm]
-    \draw[->,gray!70] (-2.1,0) -- (2.8,0) node[right] {\small $x$};
-    \draw[->,gray!70] (-1.9,-0.15) -- (-1.9,2.25) node[above] {\small $t$};
-    \draw[dashed,blue!75!black] (-0.24,0.9) -- (1.68,2.1);
-    \draw[dashed,red!75!black] (-0.06,0.9) -- (0.42,2.1);
-    \draw[very thick,blue!75!black] (-1.52,0.1) -- (-0.24,0.9) -- (0.69,1.2) -- (2.13,2.1);
-    \draw[very thick,red!75!black] (-0.38,0.1) -- (-0.06,0.9) -- (-0.29,1.2) -- (0.07,2.1);
-    \node[blue!75!black,right] at (1.45,1.35) {\scriptsize 位相ずれ $+\Delta x_1$};
-    \node[red!75!black,left] at (-0.18,1.75) {\scriptsize $-\Delta x_2$};
+    \draw[->,gray!70] (-2.4,0) -- (2.6,0) node[right] {\small $x$};
+    \draw[->,gray!70] (-2.2,-0.15) -- (-2.2,2.25) node[above] {\small $t$};
+    % x_1=1.8t+0.125tanh(4t), x_2=0.45t-0.25tanh(4t)（速度比 4，位相ずれの比 1:2），縦は t+1.1
+    \draw[dashed,blue!75!black] (-0.125,1.1) -- (1.675,2.1);
+    \draw[dashed,red!75!black] (0.25,1.1) -- (0.70,2.1);
+    \draw[very thick,blue!75!black] plot[domain=-1:1,samples=61] ({1.8*\x+0.125*tanh(4*\x)},{\x+1.1});
+    \draw[very thick,red!75!black] plot[domain=-1:1,samples=61] ({0.45*\x-0.25*tanh(4*\x)},{\x+1.1});
+    \draw[-{Latex[length=3pt]},red!75!black] (0.70,2.2) -- (0.20,2.2) node[midway,above] {\scriptsize $-\Delta x_2$};
+    \draw[-{Latex[length=3pt]},blue!75!black] (1.675,2.2) -- (1.925,2.2) node[midway,above] {\scriptsize $+\Delta x_1$};
     \node[below] at (0.3,-0.45) {\small (b) $2$-ソリトン弾性衝突};
   \end{scope}
 \end{tikzpicture}
-\caption{KdV ソリトン（例~\ref{ex:37-kdv-soliton}）：(a) パラメータ $\kappa$ による振幅 $2\kappa^2$・幅 $\kappa^{-1}$・速度 $4\kappa^2$ の対応，(b) 大小 $2$-ソリトンの弾性追い越し衝突と波形保存・位相ずれ．}\label{fig:37-kdv-soliton}
+\caption{KdV ソリトン（例~\ref{ex:37-kdv-soliton}）：(a) パラメータ $\kappa$ による振幅 $2\kappa^2$・幅 $\kappa^{-1}$・速度 $4\kappa^2$ の対応，(b) 大小 $2$-ソリトン（$\kappa_1>\kappa_2$）の弾性追い越し衝突．波形は保たれ，衝突がないときの軌跡（破線）から，速いほうは前へ，遅いほうは後ろへ $\Delta x_j=\kappa_j^{-1}\log\frac{\kappa_1+\kappa_2}{\kappa_1-\kappa_2}$ だけずれる．図は $\kappa_1=2\kappa_2$ の場合．}\label{fig:37-kdv-soliton}
 \end{figure}
 
 \begin{definition}[Lax 対]\label{def:37-lax-pair}
@@ -154,21 +175,26 @@ L(t)\defeq -\partial_x^2+u(t,x),\qquad B(t)\defeq -4\partial_x^3+6u(t,x)\partial
 
 \begin{theorem}[KdV 方程式の Lax 表示・等スペクトル性と無限個の保存則]\label{thm:37-kdv-lax}
 $u(t,\cdot)\in\Sch(\R)$ が滑らかに $t$ に依存するとし，定義~\ref{def:37-lax-pair} の $(L(t),B(t))$ を考える．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 交換子 $[B,L]$ は（微分作用素として $\partial_x^3,\partial_x^2,\partial_x$ の項がすべて相殺して）単なる乗法作用素
 \[
 [B,L]=6uu_x-u_{xxx}
 \]
 に等しい．したがって $L_t=[B,L]$ は KdV 方程式 $u_t-6uu_x+u_{xxx}=0$ と同値である．
-\item （\textbf{等スペクトル変形}\index{とうすぺくとるへんけい@等スペクトル変形}）$u$ が \eqref{eq:37-kdv} を満たすとき，$L(t)$ の離散固有値 $\lambda(t)$（固有関数 $\psi(t,\cdot)\in H^2(\R)$, $\norm{\psi(t)}_{L^2}=1$ が $t$ につき微分可能と仮定する）は時間によらない：$\frac{\dd\lambda}{\dd t}=0$．
-\item \eqref{eq:37-kdv} の解は次の最初の $3$ 個を含む無限系列の保存量（\RLabel{引用}Gardner--Greene--Kruskal--Miura 1967, Lax 1968；\cite{C04} 関連）を保存する：
+\item （\textbf{等スペクトル変形}\index{とうすぺくとるへんけい@等スペクトル変形}）$u$ が \eqref{eq:37-kdv} を満たすとき，$L(t)$ の離散固有値 $\lambda(t)$（固有関数 $\psi(t,\cdot)\in H^2(\R)$, $\norm{\psi(t)}_{L^2}=1$ が $H^2(\R)$ 値関数として $t$ につき微分可能と仮定する）は時間によらない：$\frac{\dd\lambda}{\dd t}=0$．さらに，この微分可能性を仮定しなくても，スペクトル $\sigma(L(t))$ は $t$ によらない．
+\item（無限個の保存量）$u$ の微分多項式 $w_n$ を
 \[
-I_1[u]\defeq\int_{-\infty}^\infty u\,\dd x,\qquad I_2[u]\defeq\int_{-\infty}^\infty u^2\,\dd x,\qquad I_3[u]\defeq\int_{-\infty}^\infty\bigl(u_x^2+2u^3\bigr)\dd x.
+w_0\defeq u,\qquad w_1\defeq-u_x,\qquad w_n\defeq-\partial_xw_{n-1}-\sum_{j=0}^{n-2}w_jw_{n-2-j}\quad(n\ge 2)
 \]
+で定めると，\eqref{eq:37-kdv} の解に沿ってすべての $\int_{-\infty}^\infty w_n\,\dd x$ が保存される．$w_{2m}$ は $u^{m+1}$ の項を $0$ でない係数で含むので，$m=0,1,2,\dots$ について一次独立な保存量を得る．最初の $3$ 個は，$\int w_0\,\dd x$, $-\int w_2\,\dd x$, $\int w_4\,\dd x$ を部分積分した
+\[
+I_1[u]\defeq\int_{-\infty}^\infty u\,\dd x,\qquad I_2[u]\defeq\int_{-\infty}^\infty u^2\,\dd x,\qquad I_3[u]\defeq\int_{-\infty}^\infty\bigl(u_x^2+2u^3\bigr)\dd x
+\]
+である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 任意の $\psi\in C^\infty(\R)$ に対し Leibniz 則で直接展開すると，
 \begin{align*}
 B(L\psi)&=-4(-\psi''+u\psi)'''+6u(-\psi''+u\psi)'+3u_x(-\psi''+u\psi)\\
@@ -177,24 +203,45 @@ L(B\psi)&=-(-4\psi'''+6u\psi'+3u_x\psi)''+u(-4\psi'''+6u\psi'+3u_x\psi)\\
 &=4\psi^{(5)}-10u\psi'''-15u_x\psi''+(6u^2-12u_{xx})\psi'+(3uu_x-3u_{xxx})\psi
 \end{align*}
 となる（$\psi^{(5)},\psi''',\psi'',\psi'$ の係数はすべて一致する）．差をとれば $[B,L]\psi=(6uu_x-u_{xxx})\psi$ であり，$L_t\psi=u_t\psi$ と合わせて $L_t=[B,L]\iff u_t=6uu_x-u_{xxx}$ を得る．
-\item $L(t)\psi(t)=\lambda(t)\psi(t)$ と $\ip{\psi}{\psi}=1$ から $\lambda(t)=\ip{\psi}{L\psi}$ である．$t$ で微分し $L$ の対称性および $\frac{\dd}{\dd t}\ip{\psi}{\psi}=0$ を用いると，
+\item $\psi''=(u-\lambda)\psi$ から $\psi(t)$ はすべての階数の Sobolev 空間に属し，$B\psi\in H^2(\R)$ である．$L(t)\psi(t)=\lambda(t)\psi(t)$ と $\ip{\psi}{\psi}=1$ から $\lambda(t)=\ip{\psi}{L\psi}$ である．$t$ で微分し $L$ の対称性および $\frac{\dd}{\dd t}\ip{\psi}{\psi}=0$ を用いると，
+\begin{align*}
+\dot\lambda&=\ip{\dot\psi}{L\psi}+\ip{\psi}{\dot L\psi}+\ip{\psi}{L\dot\psi}\\
+&=\lambda\bigl(\ip{\dot\psi}{\psi}+\ip{\psi}{\dot\psi}\bigr)+\ip{\psi}{[B,L]\psi}=\ip{\psi}{(BL-LB)\psi}
+\end{align*}
+となる．$\ip{\psi}{BL\psi}=\lambda\ip{\psi}{B\psi}$ かつ $\ip{\psi}{LB\psi}=\ip{L\psi}{B\psi}=\lambda\ip{\psi}{B\psi}$ なので右辺は相殺して $\dot\lambda=0$ である．
+
+後半を示す．$u(-\partial_x^2-z)^{-1}$ は Hilbert--Schmidt 作用素なので $\sigma_{\mathrm{ess}}(L(t))=[0,\infty)$ である（\chref{ch:59} 定理~\ref{thm:59-weyl-resolvent}）．$\lambda<0$ を $L(t_0)$ の固有値とすると，これは単純である（二つの固有関数の Wronski 行列式は定数で，無限遠で $0$ に収束する）．$L(t)$ のレゾルベントは $L^2(\R)$ から $H^2(\R)$ への作用素のノルムで $t$ について微分可能なので，\chref{ch:60b} 定理~\ref{thm:60b-kato-rellich-analytic} と同様に Riesz 射影を用いると，この固有値は $t_0$ の近くで前半の仮定を満たす固有値に延び，前半からそれは $\lambda$ に等しい．よって，$\lambda$ が $L(t)$ の固有値となる $t$ の集合は開集合であり，\chref{ch:12} 演習~\ref{ex:12-s10-bounded} から閉集合でもあるので，すべての $t$ を含む．
+\item 形式的冪級数 $w\defeq\sum_{n\ge 0}\varepsilon^nw_n$ は，漸化式により $u=w+\varepsilon w_x+\varepsilon^2w^2$（\textbf{Gardner 変換}）を満たす．これを代入して展開すると
 \[
-\dot\lambda=\ip{\dot\psi}{L\psi}+\ip{\psi}{\dot L\psi}+\ip{\psi}{L\dot\psi}=\lambda\bigl(\ip{\dot\psi}{\psi}+\ip{\psi}{\dot\psi}\bigr)+\ip{\psi}{[B,L]\psi}=\ip{\psi}{(BL-LB)\psi}
+u_t-6uu_x+u_{xxx}=(1+\varepsilon\partial_x+2\varepsilon^2w)\bigl(w_t-6(w+\varepsilon^2w^2)w_x+w_{xxx}\bigr)
 \]
-となる．$\ip{\psi}{BL\psi}=\lambda\ip{\psi}{B\psi}$ かつ $\ip{\psi}{LB\psi}=\ip{L\psi}{B\psi}=\lambda\ip{\psi}{B\psi}$ なので右辺は相殺して $\dot\lambda=0$ である（実際には $U_t=BU, U(0)=I$ がユニタリ発展を定め $U(t)^*L(t)U(t)=L(0)$ となり，スペクトル全体が保存される）．
-\item $x\to\pm\infty$ で $u$ とその空間微分が急減少することから境界項が消え，
+である．左辺は $0$ で，作用素 $1+\varepsilon\partial_x+2\varepsilon^2w$ は $\varepsilon$ の形式的冪級数に対して可逆なので，$w_t=\partial_x(3w^2+2\varepsilon^2w^3-w_{xx})$ を得る．$\varepsilon^n$ の係数を積分すれば $\frac{\dd}{\dd t}\int w_n\,\dd x=0$ である．$w_{2m}$ の $u^{m+1}$ の係数 $c_m$ は $c_0=1$, $c_m=-\sum_{j=0}^{m-1}c_jc_{m-1-j}$ で定まり，符号は $(-1)^m$ である．$w_{2m}$ の残りの項は導関数を含むので，$u(x)$ を $u(\delta x)$ に替えて $\delta\downarrow 0$ とすると $\delta\int w_{2m}\,\dd x\to c_m\int u^{m+1}\,\dd x$ となる．したがって，$\int w_{2m}\,\dd x$ は一次独立である．
+
+低次の $I_1,I_2,I_3$ の保存は直接にも確かめられる．$x\to\pm\infty$ で $u$ とその空間微分が急減少することから境界項が消え，$u_t=(3u^2-u_{xx})_x$ により
 \begin{align*}
 \frac{\dd}{\dd t}I_1[u]&=\int_{-\infty}^\infty(3u^2-u_{xx})_x\,\dd x=0,\\
 \frac{\dd}{\dd t}I_2[u]&=\int_{-\infty}^\infty 2u(6uu_x-u_{xxx})\,\dd x=\int_{-\infty}^\infty\bigl(4u^3-2uu_{xx}+u_x^2\bigr)_x\,\dd x=0,\\
 \frac{\dd}{\dd t}I_3[u]&=\int_{-\infty}^\infty\bigl(2u_x u_{xt}+6u^2 u_t\bigr)\dd x=2\int_{-\infty}^\infty(3u^2-u_{xx})u_t\,\dd x \\
 &=\int_{-\infty}^\infty\bigl((3u^2-u_{xx})^2\bigr)_x\,\dd x=0
 \end{align*}
-を得る（第 3 式最後の等号では $u_t=(3u^2-u_{xx})_x$ を用いた）．
+を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[KdV 方程式の Hamilton 形式]
+$H[u]\defeq\frac12I_3[u]$ の変分微分 $\frac{\delta H}{\delta u}$ を
+\[
+\frac{\dd}{\dd\epsilon}\Big|_{\epsilon=0}H[u+\epsilon v]=\int\frac{\delta H}{\delta u}\,v\,\dd x
+\]
+で定めると，$\frac{\delta H}{\delta u}=3u^2-u_{xx}$ なので，KdV 方程式は $u_t=\partial_x\frac{\delta H}{\delta u}$ と書ける．これは Poisson 括弧
+\[
+\{F,G\}\defeq\int\frac{\delta F}{\delta u}\,\partial_x\frac{\delta G}{\delta u}\,\dd x
+\]
+による無限自由度の Hamilton 系 $\dot F=\{F,H\}$ である．可積分性にはさらに定理~\ref{thm:37-kdv-lax}(3) の保存量どうしの可換性が要るが，本書では示さない．
+\end{remark}
+
 \begin{remark}[逆散乱法と量子散乱（\chrange{ch:59}{ch:60}）との結合]
-定理~\ref{thm:37-kdv-lax}(2) が示すように，KdV 方程式のもとで時間発展するポテンシャル $u(t,x)$ をもつ Schrödinger 作用素 $L(t)=-\partial_x^2+u(t,x)$ の束縛状態エネルギー $\lambda_k=-\kappa_k^2$ は不変であり，さらに連続スペクトルにおける反射係数 $R(t,k)$（後の \chref{ch:60}）も線形方程式 $\dot R=8\ii k^3 R$ に従って単純に時間発展する（\textbf{逆散乱法}\index{ぎゃくさんらんほう@逆散乱法}）．例~\ref{ex:37-kdv-soliton} の $1$-ソリトン解は反射係数が恒等的に $0$（無反射ポテンシャル）で束縛状態がちょうど $1$ 個の $L(t)$ に対応し，$N$-ソリトン衝突後に各ソリトンが波形・速度を保ったまま（位相シフトのみ受けて）すり抜ける理由も，散乱データの線形時間発展と Gel'fand--Levitan--Marchenko 積分方程式によるポテンシャル再構成に帰着される．
+定理~\ref{thm:37-kdv-lax}(2) により，KdV 方程式の解 $u$ をポテンシャルとする Schrödinger 作用素 $L(t)$ の束縛状態エネルギー $\lambda_k=-\kappa_k^2$ は不変である．連続スペクトルでは，右入射波の反射振幅 $r_R(t,k)$（$x\to+\infty$ で $\ee^{-\ii kx}+r_R\ee^{\ii kx}$；後の \chref{ch:60} \S\ref{sec:60-6}）が，$|x|\to\infty$ で $B$ が $-4\partial_x^3$ に近づくことから，線形方程式 $\dot r_R=8\ii k^3r_R$ に従い，透過振幅は変化しない．例~\ref{ex:37-kdv-soliton} の $1$-ソリトン解は反射振幅が恒等的に $0$（無反射ポテンシャル）で束縛状態がちょうど $1$ 個の $L(t)$ に対応し，$N$-ソリトン衝突後に各ソリトンが波形・速度を保ったまま（位相シフトのみ受けて）すり抜ける理由も，散乱データの線形時間発展と Gel'fand--Levitan--Marchenko 積分方程式によるポテンシャル再構成（\textbf{逆散乱法}\index{ぎゃくさんらんほう@逆散乱法}）に帰着される．
 \end{remark}
 
 \subsection*{\S\ref{sec:37-7} の演習}

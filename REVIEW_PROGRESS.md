@@ -1977,3 +1977,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Sjamaar--Lerman 1991 は書誌だけを確認（論文の本文は未見）／`ch03/s99` の慣性テンソルの参照先は ch36 でなく ch35 `sec:35-8`
 - **次セッション開始地点**: `ch37` の Agent 2 から開始
+
+### Batch 99: `ch37/s00.tex`〜`ch37/s05.tex`（第 37 章（前半）Liouville--Arnold の定理・作用角変数・摂動論と小分母・KAM の定理とその証明）【ch37 前半完了】
+- **実行者**: Claude（ブランチ `review/claude-ch37`）
+- **Open Issues (ch37)**: 0 件（API で実測確認済み）
+- **Base Commit**: d9b6ee8（`review/claude-ch36` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch37_integrable_systems_kam.tex`)**: 略解込み（27 ページ）・略解なし（26 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 6 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 82 行，labels 5；`s02`: 96 行，labels 7；`s03`: 66 行，labels 5；`s04`: 123 行，labels 7；`s05`: 91 行，labels 2）．新設ラベル：なし
+- **主な修正**: `thm:37-liouville-arnold`(3) の周期格子の生成の証明（平行体には基底自身が入る）と直積構造の証明／`prop:37-first-order` が局所的な `thm:34-generating-2` を大域的に使っていたので，定義域を明記し大域性を証明／`prop:37-one-dof` の仮定（振り子と Kepler に使えなかった）／「共鳴トーラスは稠密」「小分母はいくらでも小さい」に $n\ge2$／Poincaré の非存在定理の条件（$\varepsilon$ についても解析的）／`lem:37-kam-step` の $0<\gamma\le1$ と，定理の証明で $\Phi$ が $D(1,s)$ に値をとる理由／残存トーラスの割合の条件／図 `fig:37-pendulum-action`（等位線），`fig:37-kam-poincare`（カオス層）／モノドロミーの引用を原論文（Duistermaat 1980）に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN` 1 件：s03 の Poincaré の定理の引用 `\cite{C04}` の該当箇所（画像 PDF のため確認できない）
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Duistermaat 1980 は書誌だけを確認（本文は未見）／`ch48/s07` の `ce:48-kam` は系 `thm:37-kam` の直後の注意も引くのが正確
+- **次セッション開始地点**: Batch 100
+
+### Batch 100: `ch37/s06.tex`・`ch37/s07.tex`・`ch37/s99.tex`（第 37 章（後半）断熱不変量・Nekhoroshev の定理と Arnold 拡散・双曲カオス・sine-Gordon 方程式と KdV 方程式・物理的解釈・章末演習）【ch37 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch37`）
+- **Open Issues (ch37)**: 0 件（API で実測確認済み）
+- **Base Commit**: d9b6ee8（`review/claude-ch36` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch37_integrable_systems_kam.tex`)**: 略解込み（27 ページ）・略解なし（26 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 6 点を画像で確認．`STATIC_CHECK_OK`（`s06`: 130 行，labels 9；`s07`: 254 行，labels 10；`s99`: 41 行，labels 3）．新設ラベル：なし
+- **主な修正**: `thm:37-nekhoroshev` の定義域と急峻性，引用（`C07` に記述がないので原論文に）／Arnold 拡散の注意に等エネルギー的非退化の仮定と反例／猫写像の「任意の近接軌道が発散」を限定／Poincaré--Birkhoff の定理が与えるもの（不動点 2 個以上）と引用 `C02`，馬蹄の引用 `M10`／sine-Gordon：$\phi_\pm$ の存在の証明，ブースト解のエネルギー $8\gamma$／KdV：証明のない「ユニタリ発展」を等スペクトル性の証明に，主張だけだった無限個の保存量に漸化式と Gardner 変換による証明，反射振幅の向き，Hamilton 形式の注意／s99：太陽系の非摂動系は退化していること，`rem:37-counter` の限定，「小正準」→「微小正準」／図 `fig:37-kdv-soliton`（位相ずれの大小），`fig:37-sg-kink`／節 37-6 と小節の題から「橋渡し」「伏線」を外した
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Nekhoroshev 1977 は本文を見ていない
+- **次セッション開始地点**: `ch37b` の Agent 2 から開始
