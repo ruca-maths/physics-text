@@ -1935,3 +1935,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: C04・N05・B14・B45，Gromov 1985，Kibble 1979，Ashtekar--Schilling 1999 は本文を見ていない（引用は変更なし）／`C02` の年は `refs.bib` では 2008，Drive の版では「revised January 2006」／`ch37` の `prop:37-first-order` は局所的な `thm:34-generating-2` を $T^n\times D$ 上で大域的に使う（ch37 の校閲で扱う）
 - **次セッション開始地点**: `ch35` の Agent 2 から開始
+
+### Batch 97: `ch35/s00.tex`〜`ch35/s08.tex`・`ch35/s99.tex`（第 35 章 Hamilton 系・Poisson 括弧・Liouville の定理と回帰定理・Lagrange 形式との同値性と拘束理論・正準変換の諸定義・Hamilton--Jacobi 理論・Poisson 多様体・Lie--Poisson 構造と剛体・物理的解釈・章末演習）【ch35 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch35`）
+- **Open Issues (ch35)**: 0 件（API で実測確認済み）
+- **Base Commit**: 67162ad（`review/claude-ch34` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch35_hamiltonian_mechanics_poisson.tex`)**: 略解込み（21 ページ）・略解なし（21 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 23 行；`s01`: 45 行，labels 5；`s02`: 74 行，labels 7；`s03`: 91 行，labels 6；`s04`: 87 行，labels 7；`s05`: 64 行，labels 5；`s06`: 89 行，labels 6；`s07`: 74 行，labels 8；`s08`: 133 行，labels 7；`s99`: 59 行，labels 4）．新設ラベル：`ex:35-rotating-frame`
+- **主な修正**: `def:35-dirac-constraints` の第 2 種拘束の定義では行列 $C$ が正則にならない場合があった（反例 $p_1,q^1,p_2+q^1$）．階数一定を仮定し，核の基底で分ける定義に替え，拘束が両立する仮定と Dirac 括弧の定義域を明記／`prop:35-dirac-bracket` の「核をなす」の逆の包含を補い，一般には成り立たない Dirac の予想を命題から外して反例とともに段落へ／s03 の $\mu_E=\dd\mathrm{Vol}/\dd E$ の仮定（等位面の帯のコンパクト性，区間の範囲）／s07・s04・s06 の引用（`C03`・`C10` に該当の記述がない）を `C12` 定理 3.2.5，原論文，`Q10` に／図 `fig:35-rigid-body` の慣性モーメントの順と軸の向き，`fig:35-liouville-filament` の面積と角，`fig:35-hj-wavefront` の直交／葉の特徴づけの証明，(C) と共形シンプレクティックの同値，Casimir の逆を補った／「小正準」を ch48 以降の「微小正準」に統一
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Weinstein 1983・Gotay--Nester--Hinds 1978 は書誌と要旨だけを確認（本文は未見．`refs.bib` に加えるかは著者の判断）／`C04` の該当箇所は未確認／`ch37/s99` に「小正準測度」が残る／`ch38/s07` は「第一類拘束」（本章は「第 1 種拘束」）
+- **次セッション開始地点**: `ch36` の Agent 2 から開始
