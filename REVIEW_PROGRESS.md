@@ -2208,3 +2208,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：(a) Einstein が 1913--1915 年にホール論法から一般共変性を疑ったことは，`refs.bib` に確かめられる文献がなく，引用なしで書いている．(b) `R08` の命題（$\gamma$ が時間的であることも結論に含む）が光的な閉曲線で成り立たないという判断は，自分で作った反例による．(c) Drive の `R21` の PDF は 90 ページで切れている
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42b`（`ch42/s06`）の Kruskal 時空の延長不可能性も `R21` を引いている
 - **次セッション開始地点**: `ch42b` の Agent 2 から開始
+
+### Batch 110: `ch42b/s00.tex`・`ch42/s05.tex`・`ch42/s06.tex`（印刷番号は第 45 章．導入・Newton 極限と線形化重力波・厳密解．`ch42/s05`・`s06`・`s09`・`s10` はこの章に印刷される）
+- **実行者**: Claude（ブランチ `review/claude-ch42b`）
+- **Open Issues (ch42b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 26e2fa7（`review/claude-ch42` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch42b_gr_solutions_gw_cosmology.tex`)**: 略解込み（30 ページ）・略解なし（28 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`ch42b/s00`: 14 行；`ch42/s05`: 232 行，labels 8；`ch42/s06`: 272 行，labels 11）．新設ラベル：なし
+- **主な修正**: `thm:42-newton-limit`：$|2\epsilon\Phi|<1$ では誤差が一様でない．塵の誤差は $O(\epsilon^{3/2})$，Poisson 方程式と同値なのは $00$, $ii$ 成分／`prop:42-linearized-einstein`(2)：調和ゲージの $\xi$ の存在を遅延・先進基本解で短く証明／`prop:42-gw-polarizations`(2)：TT ゲージへの移行の一意性は，同じ波数の平面波の $\xi$ の中での話／四重極公式：源の台が時間方向にもコンパクトだと $\int T^{00}=0$ になる．自己重力のある源への限界／Birkhoff の定理の後の注意：$\dd r$ が光的な場合が抜けていた／`thm:42-kruskal`(1)：$r<2m$ で使えない定理を引いていた．事象の地平面は $\{U=0,\ V>0\}$／Reissner--Nordström の小節を Kruskal の後へ移動，$R=0$ の理由／`thm:42-friedmann` の後の注意：解が延長できる仮定／`ex:42b-flrw-powerlaw`：「放射優勢では初期膨張が緩やか」は逆，平坦スライスは $\mathrm{dS}_4$ の半分だけを覆う／`fig:42-kruskal-uv` の軸は $U,V$ でなく $T,X$，`fig:42-gw-polarizations`／引用：Kruskal の延長不可能性を `R17` \S3.1・`R18` \S2.3 に（`R21` では確かめられない），Newton--Cartan の極限は Künzle, Ehlers と `R08` \S3.2
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: Batch 111（同じ章の後半．同時に実施済み）
+
+### Batch 111: `ch42/s09.tex`・`ch42/s10.tex`・`ch42b/s99.tex`（Schwarzschild 時空の測地線と観測的検証・TOV 方程式と Chandrasekhar 限界・章末）【ch42b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch42b`）
+- **Open Issues (ch42b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 26e2fa7（`review/claude-ch42` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch42b_gr_solutions_gw_cosmology.tex`)**: 略解込み（30 ページ）・略解なし（28 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`ch42/s09`: 226 行，labels 9；`ch42/s10`: 207 行，labels 10；`ch42b/s99`: 100 行，labels 6）．新設ラベル：`cex:42-buchdahl-isotropy`
+- **主な修正**: `thm:42-chandrasekhar`：係数 $C\approx3.10$ が抜けていた（式どおりだと $0.46\,M_\odot$）．陽子質量で $1.44\,M_\odot$，原子質量単位で $5.83\,Y_e^2M_\odot$．Lane--Emden 方程式からの係数の導出／`thm:42-tov`：外部解との接続は $\alpha,\alpha',\beta$ の連続まで（「滑らかに接続」と書いていた），逆向きの証明，中心条件の論理の向き／`prop:42-schwarzschild-eff`(3)：$u'=0$ の点の扱い（動径測地線方程式から導く）／`prop:42-perihelion`：$e=0$ を除外，展開を仮定しない導出／`prop:42-light-deflection`：$\sin\phi$ 項を除く理由，壊れていた Newton 値の説明／`prop:42-redshift-shapiro`(2)：誤差の次数，最近接点の近くの評価，定数項が座標の選び方によること／`prop:42-degenerate-eos`：Fermi 運動量の引用はスピンなしの粒子用／`ex:42b-solar-tests` の桁／`rem:42b-counter`(2)，`ex:42b-end-gw-tidal`，`ex:42b-end-rn-extremal`(1) の仮定／Buchdahl の定理に等方圧力が必要なことの反例／`fig:42-eff-light-deflection`（衝突径数と漸近線），`fig:42-chandrasekhar-energy`（3 曲線の係数）／引用：Chandrasekhar 限界の次元解析を `T13` \S3.6.5 に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：(a) `B10` は本文が手元になく，Chandrasekhar 限界の値があるか確かめていない（値は数値計算で確認）．(b) `R06` \S3.6.5 の Shapiro 遅延の式は，節があることだけを目次で確認．(c) 中性子星の質量の上限 $2$--$3\,M_\odot$ は出典がない
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch43` の Agent 2 から開始
