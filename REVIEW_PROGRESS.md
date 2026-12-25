@@ -2292,3 +2292,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch45/s07` の `thm:45-positive-mass` は $T(n,\partial_i)$ を運動量密度とよび，本章と逆符号（$|j|$ しか使わないので結論は同じ）．`fig:45b-adm-bondi-mass` は $\mathscr I^+$，本文は $\mathcal I^+$
 - **次セッション開始地点**: `ch45` の Agent 2 から開始
+
+### Batch 114: `ch45/s00.tex`〜`s05.tex`・`ch45/s99.tex`（`ch45` に印刷される全節）（印刷番号は第 48 章．Raychaudhuri 方程式・焦点・閉じ込められた面・Penrose と Hawking の特異点定理．`ch45/s06`〜`s08` は `ch45b` に印刷されるので次のバッチ）【ch45 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch45`）
+- **Open Issues (ch45)**: 0 件（API で実測確認済み）
+- **Base Commit**: ad22ce5（`review/claude-ch44` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch45_singularity_theorems_black_holes.tex`)**: 略解込み（14 ページ）・略解なし（12 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch45/s00`: 14 行；`ch45/s01`: 67 行，labels 6；`ch45/s02`: 89 行，labels 8；`ch45/s03`: 55 行，labels 4；`ch45/s04`: 61 行，labels 3；`ch45/s05`: 28 行，labels 3；`ch45/s99`: 110 行，labels 6）．新設ラベル：`cor:45-focal-existence`，`ex:45-focal-sphere`
+- **主な修正**: `thm:45-focal-timelike`，`thm:45-focal-null`：積分曲線が合同の定義域の外へ出る場合が抜けていた／`thm:45-theta-focal`：光的な場合，$S$ から出る光線だけでは開集合上の合同にならない／`cor:45-focal-existence`（新設）：有限時間内の焦点の存在を $\gamma$ 上の行列の方程式から直接示し，Penrose と Hawking の証明の共通部分をまとめた／`thm:45-null-raychaudhuri`：回転項を含む形は引用先にない → 証明を付けた／`thm:45-penrose` の証明：$\theta_0$ が法ベクトルの正規化と大域的な選び方に依存していた，射影が開写像であることの根拠／`thm:45-hawking`：例が使う形（$\Sigma$ から出る未来向き時間的曲線の長さはすべて $3/|\theta_0|$ 以下）に結論を強めた／Hawking--Penrose の定理の仮定（時間的収束条件が抜けていた）と三つの選択肢／`rem:45-counter`：曲率でなくスカラー不変量が有界／`ex:45-end-raychaudhuri-flrw`(2)，`ex:45-end-hawking-lambda-counter`(2)，`ex:45-end-penrose-compact-counter`，`ex:45-end-kruskal-theta` の設問・略解／`fig:45-beyond-focal`（緑の曲線が時間的でなかった），`fig:45-penrose-proof`（$\partial J^+(T)$ が非年代的な面になっていなかった），`fig:45-trapped-surface`／引用の定理番号を明記
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42/s10` と `parts/part2_intro.tex` に「捕捉面」が残る（本章の用語は「閉じ込められた面」）．`ch45/s07` の面積定理は `cor:45-focal-existence`(2) を引くほうが合う
+- **次セッション開始地点**: `ch45b` の Agent 2 から開始
