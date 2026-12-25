@@ -6,10 +6,14 @@ Lie 群 $G$ について，\textbf{主 $G$ 束}とは，多様体 $P$ 上の滑�
 \[
 \varphi\colon\pi^{-1}(U)\to U\times G,\qquad\mathrm{pr}_1\circ\varphi=\pi,\qquad\varphi(pg)=\varphi(p)g
 \]
-（右辺は $(x,h)g=(x,hg)$）が存在するものをいう．二つの主 $G$ 束 $P,P'$ の\textbf{同型}とは，$G$ 同変な微分同相 $F\colon P\to P'$ で $\pi'\circ F=\pi$ となるものをいう．$M\times G$ と同型な主束を\textbf{自明}という．
+（右辺は $(x,h)g=(x,hg)$）が存在するものをいう．二つの主 $G$ 束 $P,P'$ の\textbf{同型}とは，$G$ 同変な微分同相 $F\colon P\to P'$ で $\pi'\circ F=\pi$ となるものをいう．$M\times G$ と同型な主束を\textbf{自明}という．$G$ を $P$ の\textbf{構造群}\index{こうぞうぐん@構造群}という．
 \end{definition}
 
 局所自明化から，$G$ は各ファイバー $P_x$ に\textbf{自由かつ推移的}に作用する（$U\times G$ 上で明らか）．
+
+\begin{counterexample}[自由な作用でも主束とは限らない]\label{ex:26-free-not-principal}
+無理数 $\alpha$ について，$\R$ の $T^2=\R^2/\Z^2$ への作用 $[(x,y)]\,t\defeq[(x+t,y+\alpha t)]$ は滑らかで自由だが，その軌道は $T^2$ で稠密で $T^2$ 全体ではない（\chref{ch:17} 例~\ref{ex:17-torus-leaves}(2)）ので，閉集合でない．主束の軌道はファイバー $\pi^{-1}(x)$ で閉集合なので，この作用を右作用とする主 $\R$ 束 $T^2\to M$ は存在しない．
+\end{counterexample}
 
 \begin{proposition}[局所切断と局所自明化]\label{prop:26-local-section}
 開集合 $U\subset M$ 上の局所自明化 $\varphi$ と局所切断 $s\colon U\to P$ は
@@ -49,9 +53,13 @@ $s_\gamma=s_\beta g_{\beta\gamma}=s_\alpha g_{\alpha\beta}g_{\beta\gamma}$ と�
 \end{theorem}
 \begin{proof}
 $\tau_{\alpha\beta}(x,g)\defeq g_{\alpha\beta}(x)g$ は \eqref{eq:26-cocycle-tau} を満たすので，定理~\ref{thm:26-gluing} によりファイバー $G$ の束 $P=\bigsqcup U_\alpha\times G/\sim$ を得る．右作用 $[(x,h)_\alpha]g\defeq[(x,hg)_\alpha]$ は，左からの掛け算 $\tau_{\alpha\beta}$ と右からの掛け算が可換なので well-defined で，各チャートで滑らか．$\varphi_\alpha$ は同変なので $P$ は主 $G$ 束で，$s_\alpha(x)=[(x,e)_\alpha]$ について $s_\beta(x)=[(x,e)_\beta]=[(x,g_{\alpha\beta}(x))_\alpha]=s_\alpha(x)g_{\alpha\beta}(x)$．
+
+被覆が可算でないときは，可算な部分被覆 $\{U_\beta\}$ について $P$ と $s_\beta$ を作り，残りの $U_\alpha$ では，$U_{\alpha\beta}$ 上で $s_\alpha\defeq s_\beta g_{\beta\alpha}$ とおく．$s_\gamma g_{\gamma\alpha}=s_\beta g_{\beta\gamma}g_{\gamma\alpha}=s_\beta g_{\beta\alpha}$ なので $\beta$ によらず，$s_\alpha$ は $U_\alpha$ 上の局所切断で，変換関数は $g_{\alpha\beta}$ である．
 \end{proof}
 
-主 $G$ 束の局所自明化と変換関数 $g_{\beta\alpha}$ による貼り合わせ構造を図~\ref{fig:26-principal-bundle} に示す．
+主 $G$ 束 $P\to M$ の滑らかな $h\colon N\to M$ による引き戻し $h^*P$（定義~\ref{def:26-pullback}）は，右作用 $(y,p)g=(y,pg)$ について主 $G$ 束であり，$\tilde h\colon h^*P\to P$, $(y,p)\mapsto p$ は $h$ を覆う $G$ 同変写像である．定義~\ref{def:26-pullback} の局所自明化は，$P$ の主束としての局所自明化 $\varphi_\alpha$ から作れば $G$ 同変だからである．$h^{-1}(U_\alpha)$ 上の局所切断 $y\mapsto(y,s_\alpha(h(y)))$ の変換関数は $g_{\alpha\beta}\circ h$ である．
+
+主 $G$ 束の局所自明化と変換関数 $g_{\alpha\beta}$ による貼り合わせ構造を図~\ref{fig:26-principal-bundle} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -59,8 +67,8 @@ $\tau_{\alpha\beta}(x,g)\defeq g_{\alpha\beta}(x)g$ は \eqref{eq:26-cocycle-tau
   % Total space P (top)
   \draw[thick,rounded corners=12pt,fill=gray!6] (-2.6,1.6) rectangle (2.6,3.4);
   \node at (-2.15,3.1) {\small $P$};
-  \draw[thick,blue!75!black] (0,1.75) -- (0,3.25);
-  \node[right,blue!75!black] at (0.05,2.55) {\scriptsize $\pi^{-1}(x)\cong G$};
+  \draw[thick,violet!80!black] (0,1.75) -- (0,3.25);
+  \node[right,violet!80!black] at (0.05,2.55) {\scriptsize $\pi^{-1}(x)\cong G$};
   \draw[->,thick] (0,1.55) -- (0,0.65) node[midway,right] {\small $\pi$};
   % Base space M (middle)
   \draw[thick,rounded corners=10pt,fill=gray!5] (-2.7,-0.45) rectangle (2.7,0.6);
@@ -79,13 +87,13 @@ $\tau_{\alpha\beta}(x,g)\defeq g_{\alpha\beta}(x)g$ は \eqref{eq:26-cocycle-tau
   \draw[thick,red!75!black,fill=red!5] (1.1,-2.5) rectangle (3.5,-1.3);
   \node at (2.3,-1.9) {\small $U_\beta\times G$};
   % Arrows phi_alpha, phi_beta
-  \draw[->,thick,blue!75!black] (-2.6,2.3) .. controls (-3.7,1.6) and (-3.5,-0.3) .. (-2.8,-1.25) node[pos=0.4,left] {\small $\phi_\alpha$};
-  \draw[->,thick,red!75!black] (2.6,2.3) .. controls (3.7,1.6) and (3.5,-0.3) .. (2.8,-1.25) node[pos=0.4,right] {\small $\phi_\beta$};
+  \draw[->,thick,blue!75!black] (-2.6,2.3) .. controls (-3.7,1.6) and (-3.5,-0.3) .. (-2.8,-1.25) node[pos=0.4,left] {\small $\varphi_\alpha$};
+  \draw[->,thick,red!75!black] (2.6,2.3) .. controls (3.7,1.6) and (3.5,-0.3) .. (2.8,-1.25) node[pos=0.4,right] {\small $\varphi_\beta$};
   % Transition map arrow
-  \draw[->,very thick] (-1.05,-1.9) -- (1.05,-1.9) node[midway,above] {\scriptsize $\phi_\beta\circ\phi_\alpha^{-1}$};
-  \node[below] at (0,-2.55) {\scriptsize $(x,g)\mapsto (x,g_{\beta\alpha}(x)g)$};
+  \draw[->,very thick] (1.05,-1.9) -- (-1.05,-1.9) node[midway,above] {\scriptsize $\varphi_\alpha\circ\varphi_\beta^{-1}$};
+  \node[below] at (0,-2.55) {\scriptsize $(x,g)\mapsto (x,g_{\alpha\beta}(x)g)$};
 \end{tikzpicture}
-\caption{主 $G$ 束 $\pi\colon P\to M$ の局所自明化 $\phi_\alpha,\phi_\beta$ と，重なり $U_\alpha\cap U_\beta$ 上の変換関数 $g_{\beta\alpha}\colon U_\alpha\cap U_\beta\to G$（命題~\ref{prop:26-cocycle}・定理~\ref{thm:26-principal-from-cocycle}）．}\label{fig:26-principal-bundle}
+\caption{主 $G$ 束 $\pi\colon P\to M$ の局所自明化 $\varphi_\alpha,\varphi_\beta$ と，重なり $U_\alpha\cap U_\beta$ 上の変換関数 $g_{\alpha\beta}\colon U_\alpha\cap U_\beta\to G$（命題~\ref{prop:26-cocycle}・定理~\ref{thm:26-principal-from-cocycle}）．}\label{fig:26-principal-bundle}
 \end{figure}
 
 \begin{example}[主束の例]\label{ex:26-principal-examples}
@@ -94,12 +102,12 @@ $\tau_{\alpha\beta}(x,g)\defeq g_{\alpha\beta}(x)g$ は \eqref{eq:26-cocycle-tau
 \end{example}
 
 \begin{example}[Hopf 束]\label{ex:26-hopf}
-複素射影空間 $\C P^1=(\C^2\setminus\{0\})/\C^\times$（\chref{ch:20} 例~\ref{ex:20-cw}(3)；$(z_1,z_2)$ の同値類を同次座標（斉次座標）$[z_1:z_2]$ と書く）は，$U_1=\{[z_1:z_2]\st z_1\ne0\}$ 上の $[1:w]\mapsto w\in\C\cong\R^2$ と $U_2=\{[z_1:z_2]\st z_2\ne0\}$ 上の $[u:1]\mapsto u\in\C\cong\R^2$ をチャート（座標変換 $u=1/w$ は $\C^\times$ 上で滑らか）として可微分多様体となり，$[z_1:z_2]\mapsto z_2/z_1\in\hat\C=\C\cup\{\infty\}$（$[0:1]\mapsto\infty$）と立体射影の逆写像 $\sigma^{-1}\colon\hat\C\to S^2$（\chref{ch:04} 命題~\ref{prop:04-stereographic}，\chref{ch:17} 例~\ref{ex:17-manifolds}(2)）の合成により $\C P^1\cong S^2$ と微分同相である．
-$\U(1)$ を $S^3\subset\C^2$ に $(z_1,z_2)\lambda=(z_1\lambda,z_2\lambda)$ で作用させ，$\pi(z_1,z_2)=[z_1:z_2]\in\C P^1$ とする．$U_1,U_2$ 上の局所切断として，同次座標を正規化して $s_1([1:w])=\frac{(1,w)}{\sqrt{1+|w|^2}}$, $s_2([u:1])=\frac{(u,1)}{\sqrt{1+|u|^2}}$ とおくと，$U_{12}$ 上 $u=1/w$ で
+複素射影空間 $\C P^1=(\C^2\setminus\{0\})/\C^\times$（\chref{ch:20} 例~\ref{ex:20-cw}(3)）は，$U_1=\{[z_1:z_2]\st z_1\ne0\}$ 上の $[1:w]\mapsto w\in\C\cong\R^2$ と $U_2=\{[z_1:z_2]\st z_2\ne0\}$ 上の $[u:1]\mapsto u\in\C\cong\R^2$ をチャート（座標変換 $u=1/w$ は $\C^\times$ 上で滑らか）として可微分多様体となる．また，$[z_1:z_2]\mapsto z_2/z_1\in\hat\C=\C\cup\{\infty\}$（$[0:1]\mapsto\infty$）と立体射影の逆写像 $\sigma^{-1}\colon\hat\C\to S^2$（\chref{ch:04} 命題~\ref{prop:04-stereographic}，\chref{ch:17} 例~\ref{ex:17-manifolds}(2)）の合成により $S^2$ と微分同相である．
+$\U(1)$ を $S^3\subset\C^2$ に $(z_1,z_2)\lambda=(z_1\lambda,z_2\lambda)$ で作用させ，$\pi(z_1,z_2)=[z_1:z_2]\in\C P^1$ とする．$U_j$ 上の同変な局所自明化 $z\mapsto([z],z_j/|z_j|)$ により，これは主 $\U(1)$ 束である．対応する $U_1,U_2$ 上の局所切断は $s_1([1:w])=\frac{(1,w)}{\sqrt{1+|w|^2}}$, $s_2([u:1])=\frac{(u,1)}{\sqrt{1+|u|^2}}$ であり，$U_{12}$ 上では $u=1/w$ から
 \[
 s_2=\frac{(1/w,1)}{\sqrt{1+|w|^{-2}}}=\frac{(1,w)}{\sqrt{1+|w|^2}}\cdot\frac{|w|}{w}=s_1\cdot\frac{|w|}w,
 \]
-すなわち $g_{12}([1:w])=|w|/w=e^{-\ii\arg w}$．$\C P^1\cong S^2$ の赤道 $|w|=1$ で $g_{12}$ は $S^1\to\U(1)=S^1$ の写像度 $-1$（\chref{ch:20} \S\ref{sec:20-3} 命題~\ref{prop:20-degree}；向きの取り方により $\pm1$）の写像で，これが Hopf 束の非自明性（後の \chref{ch:28} \S\ref{sec:28-5} 例~\ref{ex:28-s2-direct} で第一 Chern 類による積分値 $-1$ すなわち Chern 数 $-1$ として定式化）と Dirac の単極子の磁荷の量子化（後の \chref{ch:40} \S\ref{sec:40-5}）の起源である．
+すなわち $g_{12}([1:w])=|w|/w=e^{-\ii\arg w}$．$\C P^1$ に複素構造の定める向きを入れ，赤道 $|w|=1$ を円板 $|w|\le1$ の境界として向き付けると，$g_{12}$ は写像度 $-1$（\chref{ch:20} 命題~\ref{prop:20-degree}(2)）の写像 $S^1\to\U(1)=S^1$ である．これが Hopf 束の非自明性（後の \chref{ch:28} 例~\ref{ex:28-s2-direct} で Chern 数 $-1$ として定式化する）と Dirac の単極子の磁荷の量子化（後の \chref{ch:40} \S\ref{sec:40-5}）の起源である．$S^2$ を外向き法線で向き付けると，上の同一視 $\C P^1\cong S^2$ は向きを逆にするので，写像度は $+1$ になる（図~\ref{fig:26-hopf-fibration} の $U_+,U_-$ は $U_2,U_1$ にあたる）．
 \end{example}
 
 Hopf 束の貼り合わせ構造とファイバー円周の絡み合いを図~\ref{fig:26-hopf-fibration} に示す．
@@ -108,8 +116,8 @@ Hopf 束の貼り合わせ構造とファイバー円周の絡み合いを図~\r
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.95]
   \begin{scope}
-    \fill[blue!8] (1.35,0) arc (0:180:1.35) -- cycle;
-    \fill[red!8] (-1.35,0) arc (180:360:1.35) -- cycle;
+    \fill[blue!8] (1.35,0) arc (0:180:1.35) arc (180:360:1.35 and 0.35) -- cycle;
+    \fill[red!8] (-1.35,0) arc (180:360:1.35) arc (360:180:1.35 and 0.35) -- cycle;
     \draw[thick] (0,0) circle (1.35);
     \draw[dashed,gray] (-1.35,0) arc (180:0:1.35 and 0.35);
     \draw[very thick,green!55!black] (-1.35,0) arc (180:360:1.35 and 0.35);
@@ -124,7 +132,7 @@ Hopf 束の貼り合わせ構造とファイバー円周の絡み合いを図~\r
     \draw[white,line width=4pt] (1.3,0) arc (0:180:1.3 and 0.42);
     \draw[very thick,blue!75!black] (1.3,0) arc (0:180:1.3 and 0.42);
     \draw[white,line width=4pt] (0,-1.25) -- (0,1.85);
-    \draw[thick,gray!80] (0,-1.35) -- (0,1.95) node[above] {\scriptsize 無限遠を通るファイバー};
+    \draw[thick,gray!80] (0,-1.35) -- (0,1.95) node[above,black!75] {\scriptsize 無限遠を通るファイバー};
     \draw[white,line width=4pt] (-1.25,-0.115) arc (195:345:1.3 and 0.42);
     \draw[very thick,blue!75!black] (-1.3,0) arc (180:360:1.3 and 0.42);
     \draw[white,line width=4pt] ($(0.55,0.75)+(192:0.85)$) arc (192:243:0.85);
@@ -148,5 +156,5 @@ Hopf 束 $S^3\to S^2$ が自明でないことを，$\pi_1$ を用いて示せ�
 主束の作用は各ファイバー上で自由かつ推移的であることを用いて，$P\to M$ の各ファイバーは $G$ と微分同相で，$M$ は軌道空間 $P/G$ と同相であることを示せ．
 \end{exercise}
 \begin{solution}
-$p\in P_x$ を固定すると $g\mapsto pg$ は $G\to P_x$ の全単射で，局所自明化で見ると $h\mapsto hg$ の形なので微分同相．$\pi$ は $P/G\to M$ の連続全単射を誘導し，$\pi$ は開写像（局所自明化で射影）なので同相．
+$p\in P_x$ を固定すると $g\mapsto pg$ は $G\to P_x$ の全単射で，局所自明化で $p$ が $(x,h_0)$ に対応するとき $g\mapsto h_0g$ と表されるので微分同相．$\pi$ は $P/G\to M$ の連続全単射を誘導し，$\pi$ は開写像（局所自明化で射影）なので同相．
 \end{solution}
