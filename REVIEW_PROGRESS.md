@@ -1641,3 +1641,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 「固定化部分群」を「固定部分群」に統一（ch88・ch36・ch37・ch67〜ch69・ch73・ch74 には別の語が残る）／`def:23-symmetric-space` と表は全巻のどこからも参照されていない
 - **次セッション開始地点**: `ch24` の Agent 2 から開始
+
+### Batch 83: `ch24/s00.tex`〜`ch24/s03.tex`（第 24 章 導入・二次空間と Clifford 代数・実 Clifford 代数の分類と周期性・Clifford 群と Pin 群と Spin 群）
+- **実行者**: Claude（ブランチ `review/claude-ch24`）
+- **Open Issues (ch24)**: 0 件（API で実測確認済み）
+- **Base Commit**: b8f5d23（`review/claude-ch23` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch24_clifford_algebras_spin_groups.tex`)**: 略解込み（27 ページ）・略解なし（25 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 35 行；`s01`: 156 行，labels 12；`s02`: 184 行，labels 12；`s03`: 243 行，labels 15）．新設ラベル：`rem:24-spin-sign`
+- **主な修正**: 導入の「この関係式を公理として」が本章の規約 $v^2=-g(v,v)$ と逆符号であることを明記／`thm:24-connected-cover` に，後の章が使う $\mathrm{Spin}(n)$ の連結性と単連結性を証明つきで追加／計量の符号の反転で Spin 群が変わらないこと（`rem:24-spin-sign`）を証明／$\mathfrak{spin}(V)$ が括弧で閉じることの証明を (1) へ移動／被覆の議論を `cor:22-quotient-group` の引用で短縮／$\Gamma$ が逆元で閉じる理由／`fig:24-two-reflections` の文字の重なりと，図の内容を超える説明文
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: Batch 84（下記，完了）
+
+### Batch 84: `ch24/s04.tex`〜`ch24/s06.tex`・`ch24/s99.tex`（スピノル表現・低次元の例外同型・$\gamma$ 行列・物理的解釈・章末演習）【ch24 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch24`）
+- **Open Issues (ch24)**: 0 件（API で実測確認済み）
+- **Base Commit**: b8f5d23（`review/claude-ch23` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch24_clifford_algebras_spin_groups.tex`)**: Batch 83 と同じビルドで確認．`STATIC_CHECK_OK`（`s04`: 129 行，labels 10；`s05`: 61 行，labels 7；`s06`: 115 行，labels 10；`s99`: 58 行，labels 3）．新設ラベル：`prop:24-chiral-sl2c`
+- **主な修正**: 物理的解釈の「左右の Weyl スピノルは基本表現とその複素共役」が本章の $\gamma^5$ と合わないので，$S^\mp$ で書いた／`rem:24-counter`(2) の根拠が偶部分代数の抽象的な同型だけだった（`rem:24-spin-sign` に）／$\mathrm{Spin}(5)\cong\mathrm{Sp}(2)$, $\mathrm{Spin}(6)\cong SU(4)$ を「本書では用いない」としていた（ch69・ch73 が使う）／`ex:24-s4-euclid4` の略解に，後の章が引用する $c(v)$ と可換な $\kappa$ がなかった／計量 $(+,-,-,-)$ で $\gamma^0$ が Hermite になるのは通常の表示に限る／`prop:24-dirac-adjoint` の $j'=\Lambda j$ の証明／`lem:24-cover-unique` の証明を ch22 の引用で短縮／`prop:24-chiral-sl2c`（カイラル表示での $SL(2,\mathbb C)$ の作用）を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: $SL(2,\mathbb C)$ の基本表現を ch39 は「左手型」，ch67・ch73 は「右巻き」と呼ぶ（`NEEDS_HUMAN`：ch24 は左右の名を付けない）／正定値で $n\equiv4,6\pmod 8$ のとき，ch29 s06 と ch71 s02 で $S^\pm$ の定め方の符号が逆（ch29 の校閲で扱う）／ch66b s01 は標準 Dirac 表示の参照先に本章 §6 を挙げるが，本章にはない
+- **次セッション開始地点**: `ch25` の Agent 2 から開始
