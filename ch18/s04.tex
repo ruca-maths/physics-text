@@ -1,22 +1,62 @@
 \section{向き・密度と多様体上の積分}\label{sec:18-4}
 
+多様体上の積分は，チャートごとの積分を 1 の分割で足し合わせて定める．座標変換の下で $n$ 形式の係数には Jacobi 行列式が掛かるが，変数変換公式（\chref{ch:08} 定理~\ref{thm:08-cov}）に現れるのはその絶対値である．両者が一致するように，Jacobi 行列式が正の座標変換だけを使う．
+
 \begin{definition}
-\index{むきづけられたあとらす@向き付けられたアトラス}\index{むき@向き}\index{むきをたもつちゃーと@向きを保つチャート}\index{むきをたもつびぶんどうそう@向きを保つ微分同相}\index{たいせきけいしき@体積形式}%
+\index{むきづけられたあとらす@向き付けられたアトラス}\index{むき@向き}\index{むきをたもつちゃーと@向きを保つチャート}\index{むきをたもつびぶんどうそう@向きを保つ微分同相}\index{むきづけかのう@向き付け可能}%
 $n\ge 1$ のとき，アトラス $\{(U_\alpha,x_\alpha)\}$ で
 \[
 \det D(x_\beta\circ x_\alpha^{-1})>0\quad\text{on }x_\alpha(U_\alpha\cap U_\beta)\qquad(\forall\alpha,\beta)
 \]
-となるものを\textbf{向き付けられたアトラス}といい，二つの向き付けられたアトラスは和集合が再び向き付けられたアトラスになるとき同値とする．その同値類を\textbf{向き}という（$n=0$ では各点への符号 $\epsilon(p)\in\{\pm1\}$ の割り当てを向きとし，$0$ 形式は関数とする）．向きが定められた $M$ において，その向きを表す向き付けられたアトラスに属するチャートを\textbf{向きを保つチャート}という．向き付けられた $n$ 次元多様体間の微分同相 $F\colon M\to N$ が\textbf{向きを保つ微分同相}であるとは，$M,N$ の任意の向きを保つチャート $(U,x)$, $(V,y)$ について $x(U\cap F^{-1}(V))$ 上で $\det D(y\circ F\circ x^{-1})>0$（$n=0$ では $\epsilon_N\circ F=\epsilon_M$）となることをいう．$n$ 次元多様体が向き付け可能 $\Leftrightarrow$ 至る所 $0$ でない $n$ 形式（\textbf{体積形式}）が存在する．実際，（$\Rightarrow$）向き付けられたアトラス $\{(U_\alpha,x_\alpha)\}$ と従属する 1 の分割 $\psi_\alpha$ に対し $\sum_\alpha\psi_\alpha\,dx_\alpha^1\wedge\cdots\wedge dx_\alpha^n$ をとれば，各点で正係数和の $n$ 形式となり至る所 $0$ でない；（$\Leftarrow$）体積形式 $\mu$ に対し $\mu=\mu_{1\cdots n}dx_\alpha^1\wedge\cdots\wedge dx_\alpha^n$ の係数 $\mu_{1\cdots n}$ が正となるチャートのみ（負のものは第 1 座標の符号を反転して）集めれば向き付けられたアトラスを得る（$n=0$ では $\epsilon=\operatorname{sgn}\mu$）．\end{definition}
+となるものを\textbf{向き付けられたアトラス}といい，二つの向き付けられたアトラスは和集合が再び向き付けられたアトラスになるとき同値とする．その同値類を\textbf{向き}という（$n=0$ では各点への符号 $\epsilon(p)\in\{\pm1\}$ の割り当てを向きとし，$0$ 形式は関数とする）．
+
+向きが定められた $M$ において，その向きを表す向き付けられたアトラスに属するチャートを\textbf{向きを保つチャート}といい，$T_pM$ の基底 $(v_1,\dots,v_n)$ は，向きを保つチャートについて $\det\bigl(dx^i(v_j)\bigr)>0$ であるとき（この符号はチャートによらない）\textbf{正の向き}であるという．
+
+向き付けられた $n$ 次元多様体間の微分同相 $F\colon M\to N$ が\textbf{向きを保つ微分同相}であるとは，$M,N$ の任意の向きを保つチャート $(U,x)$, $(V,y)$ について $x(U\cap F^{-1}(V))$ 上で $\det D(y\circ F\circ x^{-1})>0$（$n=0$ では $\epsilon_N\circ F=\epsilon_M$）となることをいう．
+
+向きが存在する多様体は\textbf{向き付け可能}であるという．
+\end{definition}
+
+階数 $r\ge1$ の実ベクトル束 $E$ の向きも同様に，変換関数の行列式がすべて正である局所自明化の族（$M$ を覆うもの）の同値類として定め，これが存在するとき $E$ は向き付け可能であるという．$TM$ の向きは $M$ の向きにほかならない．
+
+\begin{proposition}[向き付け可能性と体積形式]\label{prop:18-orientable}
+\index{たいせきけいしき@体積形式}%
+$n$ 次元多様体が向き付け可能であるための必要十分条件は，至る所 $0$ でない $n$ 形式（\textbf{体積形式}）が存在することである．
+\end{proposition}
+\begin{proof}
+（$\Rightarrow$）向き付けられたアトラス $\{(U_\alpha,x_\alpha)\}$ と従属する 1 の分割 $\psi_\alpha$ に対し $\sum_\alpha\psi_\alpha\,dx_\alpha^1\wedge\cdots\wedge dx_\alpha^n$ をとれば，チャート $x_\beta$ での係数は $\sum_\alpha\psi_\alpha\det D(x_\alpha\circ x_\beta^{-1})>0$ なので，至る所 $0$ でない（$n=0$ では $\mu=\epsilon$）．
+
+（$\Leftarrow$）体積形式 $\mu$ に対し $\mu=\mu_{1\cdots n}dx_\alpha^1\wedge\cdots\wedge dx_\alpha^n$ の係数 $\mu_{1\cdots n}$ は，定義域が連結なチャートでは一定の符号をもつ．連結なチャートのうちこれが正となるもののみ（負のものは第 1 座標の符号を反転して）集めれば，二つのチャートでの係数の比が座標変換の Jacobi 行列式なので，向き付けられたアトラスを得る（$n=0$ では $\epsilon=\operatorname{sgn}\mu$）．
+\end{proof}
 
 \begin{theorem}[$n$ 形式の積分]\label{thm:18-integral}$M$ を向き付けられた $n$ 次元多様体とする．$n\ge 1$ のとき，コンパクト台の $n$ 形式 $\omega$ について，向きを保つチャート $(U_\alpha,x_\alpha)$ と従属する 1 の分割 $\psi_\alpha$ により
 \[
 \int_M\omega\defeq\sum_\alpha\int_{x_\alpha(U_\alpha)}(\psi_\alpha\omega)_{1\cdots n}\circ x_\alpha^{-1}\,\dd x^1\cdots\dd x^n\qquad(\psi_\alpha\omega=(\psi_\alpha\omega)_{1\cdots n}dx_\alpha^1\wedge\cdots\wedge dx_\alpha^n)
 \]
-と定めると（$n=0$ では向き $\epsilon$ に対し有限和 $\int_Mf\defeq\sum_{p\in M}\epsilon(p)f(p)$），右辺はチャートと 1 の分割の選び方によらない．向きを逆にすると符号が変わり，向き付けられた $n$ 次元多様体の間の向きを保つ微分同相 $F\colon M\to N$ と $N$ 上のコンパクト台 $n$ 形式 $\omega$ について $\int_MF^*\omega=\int_N\omega$．
+と定めると（$n=0$ では向き $\epsilon$ に対し有限和 $\int_Mf\defeq\sum_{p\in M}\epsilon(p)f(p)$），右辺はチャートと 1 の分割の選び方によらない．
+
+向きを逆にすると符号が変わり，向き付けられた $n$ 次元多様体の間の向きを保つ微分同相 $F\colon M\to N$ と $N$ 上のコンパクト台 $n$ 形式 $\omega$ について $\int_MF^*\omega=\int_N\omega$．
 \end{theorem}
 \begin{proof}
-一つのチャート内に台をもつ $\omega$ については，二つの向きを保つチャートでの表示が $\omega_{1\cdots n}^{(y)}=\det(\partial x/\partial y)\,\omega^{(x)}_{1\cdots n}$ と変換され，Jacobian が正なので，変数変換公式（\chref{ch:08} 定理~\ref{thm:08-cov}，$|\det|=\det$）により積分は一致する．一般の場合は二つの 1 の分割 $\psi_\alpha,\psi'_\beta$ について $\sum_\alpha\int\psi_\alpha\omega=\sum_{\alpha,\beta}\int\psi_\alpha\psi'_\beta\omega=\sum_\beta\int\psi'_\beta\omega$（有限和，各項は一つのチャート内に台をもつ）．向きを逆にすると（第 1 座標の符号反転により）$\omega_{1\cdots n}$ の符号が反転して積分の符号が変わる．$F\colon M\to N$ が向きを保つ微分同相ならば，$N$ の向きを保つアトラスと 1 の分割を $F$ で引き戻して $\int_MF^*\omega$ を計算すれば定義の各項が $\int_N\omega$ と一致する（$n=0$ でも各点が 1 対 1 に対応して明らか）．
+一つのチャート内に台をもつ $\omega$ については，二つの向きを保つチャートでの表示が $\omega_{1\cdots n}^{(y)}=\det(\partial x/\partial y)\,\omega^{(x)}_{1\cdots n}$ と変換され，Jacobian が正なので，変数変換公式（\chref{ch:08} 定理~\ref{thm:08-cov}，$|\det|=\det$）により積分は一致する．一般の場合は二つの 1 の分割 $\psi_\alpha,\psi'_\beta$ について $\sum_\alpha\int\psi_\alpha\omega=\sum_{\alpha,\beta}\int\psi_\alpha\psi'_\beta\omega=\sum_\beta\int\psi'_\beta\omega$（有限和，各項は一つのチャート内に台をもつ）．
+
+向きを逆にすると（第 1 座標の符号反転により）$\omega_{1\cdots n}$ の符号が反転して積分の符号が変わる．$F\colon M\to N$ が向きを保つ微分同相ならば，$N$ の向きを保つアトラスと 1 の分割を $F$ で引き戻して $\int_MF^*\omega$ を計算すれば定義の各項が $\int_N\omega$ と一致する（$n=0$ でも各点が 1 対 1 に対応して明らか）．
 \end{proof}
+
+次数が $M$ の次元より低い形式は，部分多様体や曲線の上に引き戻して積分する．
+
+\begin{definition}[写像に沿う積分]\label{def:18-integral-map}
+\index{せんせきぶん@線積分!1けいしきの@1 形式の}%
+向き付けられた $k$ 次元多様体 $\Sigma$ から $M$ への滑らかな写像 $F$ と $\omega\in\Omega^k(M)$ について，$F^*\omega$ がコンパクト台をもつとき，$\int_\Sigma F^*\omega$ を $F$ に沿う $\omega$ の積分という．$\Sigma$ が $M$ の部分多様体で $F$ が包含写像 $\iota$ のときは，$\iota^*\omega$ を $\omega|_\Sigma$，その積分を $\int_\Sigma\omega$ とも書く．滑らかな曲線 $\gamma\colon[a,b]\to M$ と 1 形式 $\alpha$ については
+\[
+\int_\gamma\alpha\defeq\int_a^b\alpha_{\gamma(t)}\bigl(\dot\gamma(t)\bigr)\,\dd t
+\]
+とおき（$\gamma^*\alpha=\alpha(\dot\gamma)\,dt$ の積分），区分的に滑らかな曲線では各区間での和とする．
+\end{definition}
+
+$M\subset\R^n$ が開集合で $\alpha=\sum_jF_j\,dx^j$ のとき，$\int_\gamma\alpha$ は線積分（\chref{ch:03} 定義~\ref{def:03-line-integral}）に一致する．
+
+向きを定めずに積分するには，座標変換の下で係数に Jacobi 行列式の絶対値が掛かる量を使えばよい．
 
 \begin{definition}[密度と密度束]\label{def:18-density}
 \index{みつど@密度}\index{みつどそく@密度束}\index{はんみつどそく@半密度束}%
@@ -24,12 +64,14 @@ $n$ 次元多様体 $M$ のアトラス $\{(U_\alpha,x_\alpha)\}$ と $s\in\R$ �
 \[
 g_{\alpha\beta}\colon U_\alpha\cap U_\beta\to\GL(1,\R)=\R^\times,\qquad g_{\alpha\beta}(p)\defeq\bigl|\det D(x_\beta\circ x_\alpha^{-1})\bigl(x_\alpha(p)\bigr)\bigr|^s
 \]
-は連鎖律と $\det(AB)=\det A\det B$ によりコサイクル条件を満たす（$n=0$ では $g_{\alpha\beta}\equiv1$ とする）．命題~\ref{prop:18-cocycle} によって構成される実直線束を\textbf{$s$-密度束} $|\Lambda|^s M$ といい，特に $s=1$ の場合 $|\Lambda|M\defeq|\Lambda|^1 M$ を\textbf{密度束}，その切断を\textbf{密度}という（$s=1/2$ の $|\Lambda|^{1/2}M$ を\textbf{半密度束}という）．密度 $\mu\in\Gamma(|\Lambda|M)$ は局所座標 $x$ における成分関数 $\mu^{(x)}$ によって表され，座標変換 $y=y(x)$ の下で $\mu^{(y)}=|\det(\partial x/\partial y)|\,\mu^{(x)}$ と変換される（局所枠を $|\dd x^1\wedge\cdots\wedge\dd x^n|$ と書けば $\mu=\mu^{(x)}|\dd x^1\wedge\cdots\wedge\dd x^n|$）．
+は連鎖律と $\det(AB)=\det A\det B$ によりコサイクル条件を満たす（$n=0$ では $g_{\alpha\beta}\equiv1$ とする）．命題~\ref{prop:18-cocycle} によって構成される実直線束を\textbf{$s$-密度束} $|\Lambda|^s M$ といい，特に $s=1$ の場合 $|\Lambda|M\defeq|\Lambda|^1 M$ を\textbf{密度束}，その切断を\textbf{密度}という（$s=1/2$ の $|\Lambda|^{1/2}M$ を\textbf{半密度束}という）．
+
+密度 $\mu\in\Gamma(|\Lambda|M)$ は局所座標 $x$ における成分関数 $\mu^{(x)}$ によって表され，座標変換 $y=y(x)$ の下で $\mu^{(y)}=|\det(\partial x/\partial y)|\,\mu^{(x)}$ と変換される（局所枠を $|\dd x^1\wedge\cdots\wedge\dd x^n|$ と書けば $\mu=\mu^{(x)}|\dd x^1\wedge\cdots\wedge\dd x^n|$）．
 \end{definition}
 
 \begin{proposition}[密度の積分と向き付け可能な場合]\label{prop:18-density}
 \begin{enumerate}[label=(\arabic*)]
-  \item $M$ が向き付け可能で向きが定められているとき，向きを保つチャート間では $\det(\partial x/\partial y)>0$ なので $|\Lambda|M$ と $\Lambda^nT^*M$ は同じ変換関数をもち，向きを保つ座標で $\omega_{1\cdots n}\,dx^1\wedge\cdots\wedge dx^n\mapsto\omega_{1\cdots n}|\dd x^1\wedge\cdots\wedge\dd x^n|$ により同型 $\Lambda^nT^*M\cong|\Lambda|M$ が定まる（非向き付け多様体でも，一般に $|\omega|(v_1,\dots,v_n)\defeq|\omega(v_1,\dots,v_n)|$ は $\Lambda^nT^*M$ から $|\Lambda|M$ への非負な写像を与える）．
+  \item $M$ が向き付け可能で向きが定められているとき，向きを保つチャート間では $\det(\partial x/\partial y)>0$ なので $|\Lambda|M$ と $\Lambda^nT^*M$ は同じ変換関数をもち，向きを保つ座標で $\omega_{1\cdots n}\,dx^1\wedge\cdots\wedge dx^n\mapsto\omega_{1\cdots n}|\dd x^1\wedge\cdots\wedge\dd x^n|$ により同型 $\Lambda^nT^*M\cong|\Lambda|M$ が定まる（$n=0$ では $f\mapsto\epsilon f$）．向きがなくても，$|\omega|\defeq|\omega_{1\cdots n}|\,|\dd x^1\wedge\cdots\wedge\dd x^n|$ は座標によらず定まる．これは一般には連続なだけであるが，$\omega$ が体積形式ならば滑らかな密度である．
   \item 任意の（向き付け可能でないものを含む）多様体 $M$ 上のコンパクト台をもつ密度 $\mu\in\Gamma_c(|\Lambda|M)$ について，
   \[
   \int_M\mu\defeq\sum_\alpha\int_{x_\alpha(U_\alpha)}(\psi_\alpha\mu)^{(x_\alpha)}\circ x_\alpha^{-1}\,\dd x^1\cdots\dd x^n
@@ -40,12 +82,20 @@ g_{\alpha\beta}\colon U_\alpha\cap U_\beta\to\GL(1,\R)=\R^\times,\qquad g_{\alph
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
   \item 変換関数の比較から直接従う．
-  \item 変数変換公式（\chref{ch:08} 定理~\ref{thm:08-cov}）に現れる Jacobian の絶対値 $|\det(\partial x/\partial y)|$ が密度の変換則そのものであるため，定理~\ref{thm:18-integral} と同じ証明によりチャートと 1 の分割によらない．
+  \item 変数変換公式（\chref{ch:08} 定理~\ref{thm:08-cov}）に現れる Jacobian の絶対値 $|\det(\partial x/\partial y)|$ が密度の変換則そのものであるため，定理~\ref{thm:18-integral} と同じ証明によりチャートと 1 の分割によらない．\qedhere
 \end{enumerate}
 \end{proof}
 
+局所座標での成分が正である滑らかな密度（正の密度）は，チャートごとの $|\dd x^1\wedge\cdots\wedge\dd x^n|$ を 1 の分割で足し合わせると得られるので，どの多様体にも存在する．正の密度 $\mu$（例えば体積形式 $\nu$ から作る $|\nu|$）に対し，$f\mapsto\int_Mf\mu$（係数が連続なだけの密度の積分も同じ式で定まる）は $C_c(M)$ 上の正値線形汎関数であり，Riesz--Markov--角谷の定理（\chref{ch:08} 定理~\ref{thm:08-riesz-markov}）により $M$ 上の Radon 測度を定める．チャートの上では，これは Lebesgue 測度に $\mu^{(x)}$ を掛けた測度である．
+
+\begin{example}[Möbius の帯の上の 2 形式と密度]\label{ex:18-mobius-density}
+Möbius の帯 $E$（演習~\ref{ex:18-s1-TS1}）を，$\R^2$ の点 $(t,v)$ と $(t+1,-v)$ を同一視したものとみなし，商写像を $q\colon\R^2\to E$ とする．$\omega\in\Omega^2(E)$ について $q^*\omega=f\,dt\wedge dv$ とおくと，$(t,v)\mapsto(t+1,-v)$ による引き戻しで不変なので $f(t+1,-v)=-f(t,v)$ である．特に $f(1,0)=-f(0,0)$ なので $f$ は零点をもち，命題~\ref{prop:18-orientable} により $E$ は向き付け可能でない．
+
+$\omega$ がコンパクト台をもつとき，$c(t)=\int_\R f(t,v)\,\dd v$ は $c(t+1)=-c(t)$ を満たすので，$\int_a^{a+1}c(t)\,\dd t$ は一般に切り開く位置 $a$ によって変わり，$\int_E\omega$ は定まらない．一方，密度の表示 $g\,|\dd t\wedge\dd v|$ では $g(t+1,-v)=g(t,v)$ なので，$\int_a^{a+1}\!\int_\R g\,\dd v\,\dd t$ は $a$ によらず，$E$ の上の積分を与える．
+\end{example}
+
 \begin{remark}[密度の物理的役割]
-向き付け可能でない多様体（Möbius の帯，$\R P^2$）上でも密度は積分できる．後の \chref{ch:25} \S\ref{sec:25-5} の擬 Riemann 多様体の体積測度や，量子力学の波動関数を複素半密度 $\psi\in\Gamma(|\Lambda|^{1/2}M\otimes\C)$ とみなしたときの $|\psi|^2\in\Gamma(|\Lambda|M)$ は自然に 1-密度の変換則をもつ（\cite{M28}）．
+向き付け可能でない多様体（Möbius の帯，$\R P^2$）上でも密度は積分できる．擬 Riemann 計量 $g$ が定める $\sqrt{|\det(g_{ij})|}\,|\dd x^1\wedge\cdots\wedge\dd x^n|$（向きがあれば，後の \chref{ch:25} \S\ref{sec:25-5} の体積形式 $\mathrm{vol}_g$ に対応する）や，量子力学の波動関数を複素半密度 $\psi\in\Gamma(|\Lambda|^{1/2}M\otimes\C)$ とみなしたときの $|\psi|^2\in\Gamma(|\Lambda|M)$ は自然に 1-密度の変換則をもつ（\cite{M28}）．
 \end{remark}
 
 
@@ -55,5 +105,5 @@ g_{\alpha\beta}\colon U_\alpha\cap U_\beta\to\GL(1,\R)=\R^\times,\qquad g_{\alph
 $\R^{n+1}$ 上の $n$ 形式 $\sigma=\sum_{i=0}^n(-1)^ix^i\,dx^0\wedge\cdots\wedge\widehat{dx^i}\wedge\cdots\wedge dx^n$ の $S^n$ への引き戻しは至る所 $0$ でないことを示し，$S^n$ が向き付け可能であることを結論せよ．
 \end{exercise}
 \begin{solution}
-$p\in S^n$ と $T_pS^n=p^\perp$ の基底 $v_1,\dots,v_n$ について $\sigma_p(v_1,\dots,v_n)=\det(p,v_1,\dots,v_n)$（第 0 列に沿う余因子展開）で，$p\perp v_j$ と $v_j$ の独立性から $\ne0$．
+$p\in S^n$ と $T_pS^n=p^\perp$ の基底 $v_1,\dots,v_n$ について $\sigma_p(v_1,\dots,v_n)=\det(p,v_1,\dots,v_n)$（第 0 列に沿う余因子展開）で，$p\perp v_j$ と $v_j$ の独立性から $\ne0$．よって命題~\ref{prop:18-orientable} により $S^n$ は向き付け可能である．
 \end{solution}

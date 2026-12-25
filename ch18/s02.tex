@@ -5,16 +5,29 @@
 $(k,l)$ 型\textbf{テンソル場}とは $T^{(k,l)}M=TM^{\otimes k}\otimes T^*M^{\otimes l}$ の切断をいう．$\Omega^k(M)=\Gamma(\Lambda^kT^*M)$ の元を \textbf{$k$ 形式}という．
 \end{definition}
 
+チャート $(U,x)$ の上では，$(k,l)$ 型テンソル場は
+\[
+T=\sum T^{i_1\cdots i_k}{}_{j_1\cdots j_l}\,\partial_{i_1}\otimes\cdots\otimes\partial_{i_k}\otimes dx^{j_1}\otimes\cdots\otimes dx^{j_l}
+\]
+と表される．座標を $\tilde x$ に取り替えると，成分は
+\[
+\tilde T^{i_1\cdots i_k}{}_{j_1\cdots j_l}=\sum\frac{\partial\tilde x^{i_1}}{\partial x^{a_1}}\cdots\frac{\partial\tilde x^{i_k}}{\partial x^{a_k}}\,\frac{\partial x^{b_1}}{\partial\tilde x^{j_1}}\cdots\frac{\partial x^{b_l}}{\partial\tilde x^{j_l}}\,T^{a_1\cdots a_k}{}_{b_1\cdots b_l}
+\]
+と変換される（\chref{ch:07} \S\ref{sec:07-4} で $\Lambda=\partial\tilde x/\partial x$ とした場合）．
+
+テンソル場が定める切断の間の写像は，関数倍と可換で，各点での値は切断のその点での値だけで決まる．逆に，関数倍と可換な多重線形写像はテンソル場から定まる．
+
 \begin{lemma}[テンソル性の判定]\label{lem:18-tensoriality}$\K$-ベクトル束 $E_1,\dots,E_k,F$（$\K=\R$ または $\C$）について，写像 $\mathcal T\colon\Gamma(E_1)\times\cdots\times\Gamma(E_k)\to\Gamma(F)$ が $C^\infty(M;\K)$-多重線形であるための必要十分条件は，束準同型 $\tau\colon E_1\otimes\cdots\otimes E_k\to F$ があって $\mathcal T(s_1,\dots,s_k)(p)=\tau_p(s_1(p)\otimes\cdots\otimes s_k(p))$ となることである（実ベクトル束では $C^\infty(M)=C^\infty(M;\R)$ と略記する）．
 \end{lemma}
 \begin{proof}
 十分性は明らか．必要性：$\mathcal T(s_1,\dots)(p)$ が $s_1(p)$ のみに依存することを示せばよい（他の変数も同様，多重線形性から差を考える）．$s_1(p)=0$ とする．$p$ の近傍の局所枠 $e_j$ で $s_1=\sum f^je_j$, $f^j(p)=0$ と書き，$p$ の近傍で $1$，台が局所枠の定義域内にある $\chi$（\chref{ch:17} 系~\ref{cor:17-bump}）をとると，$s_1=\sum_j(\chi f^j)(\chi e_j)+(1-\chi^2)s_1$ は大域的な等式で，
 $\mathcal T(s_1,\dots)(p)=\sum_j(\chi f^j)(p)\mathcal T(\chi e_j,\dots)(p)+(1-\chi^2)(p)\mathcal T(s_1,\dots)(p)=0$．
-各点で $\tau_p$ は線形で，局所枠で表すと滑らか．
+
+$v_i\in(E_i)_p$ に対し $s_i(p)=v_i$ となる切断 $s_i$ は $\chi e_j$ の線形結合で作れるので，$\tau_p(v_1\otimes\cdots\otimes v_k)\defeq\mathcal T(s_1,\dots,s_k)(p)$ は $s_i$ の選び方によらず定まり，$v_i$ について多重線形なので $\tau_p$ は線形写像になる．$E_i$ の局所枠を $e^{(i)}_j$ とすると，$\chi=1$ となる $p$ の近傍の点 $q$ で $\tau_q\bigl(e^{(1)}_{j_1}(q)\otimes\cdots\otimes e^{(k)}_{j_k}(q)\bigr)=\mathcal T(\chi e^{(1)}_{j_1},\dots,\chi e^{(k)}_{j_k})(q)$ であり，右辺は $q$ について滑らかなので $\tau$ は滑らかである．
 \end{proof}
 
 \begin{example}
-Lie 括弧 $(X,Y)\mapsto[X,Y]$ は $\R$-双線形だが $C^\infty(M)$-線形でない（$[X,fY]=f[X,Y]+(Xf)Y$）ので，テンソル場ではない．後の \chref{ch:25} \S\ref{sec:25-2}, \chref{ch:27} \S\ref{sec:27-3}, \S\ref{sec:27-7} で定義する曲率や捩れは，$C^\infty(M)$-線形性を確かめることでテンソル場であることが示される．\end{example}
+Lie 括弧 $(X,Y)\mapsto[X,Y]$ は $\R$-双線形だが $C^\infty(M)$-線形でない（$[X,fY]=f[X,Y]+(Xf)Y$）ので，テンソル場ではない．後の \chref{ch:25} \S\ref{sec:25-2}, \S\ref{sec:25-4}, \chref{ch:27} \S\ref{sec:27-3}, \S\ref{sec:27-7} で定義する捩率や曲率は，$C^\infty(M)$-線形性を確かめることでテンソル場であることが示される．\end{example}
 
 
 \subsection*{\S\ref{sec:18-2} の演習}
@@ -23,5 +36,5 @@ Lie 括弧 $(X,Y)\mapsto[X,Y]$ は $\R$-双線形だが $C^\infty(M)$-線形で�
 $\R^n$ 上の成分ごとの方向微分 $\mathcal T(X,Y)=\nabla^0_XY\defeq\sum_{i=1}^n(XY^i)\partial_i$（$Y=\sum_{i=1}^n Y^i\partial_i$）はテンソル場でないこと，すなわち $Y$ について $C^\infty$-線形でないことを確かめよ．
 \end{exercise}
 \begin{solution}
-$\mathcal T(X,fY)=f\mathcal T(X,Y)+(Xf)Y$ で，$Xf\ne0$ ならば $f\mathcal T(X,Y)$ と異なる．補題~\ref{lem:18-tensoriality} の条件を満たさない．
+$\mathcal T(X,fY)=f\mathcal T(X,Y)+(Xf)Y$ で，$(Xf)Y\ne0$ ならば $f\mathcal T(X,Y)$ と異なる（例えば $X=Y=\partial_1$, $f=x^1$）．補題~\ref{lem:18-tensoriality} の条件を満たさない．
 \end{solution}
