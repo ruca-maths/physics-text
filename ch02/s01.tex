@@ -11,7 +11,7 @@
 &(a+b)+c=a+(b+c),\quad a+b=b+a,\quad a+0=a,\quad\exists(-a)\ (a+(-a)=0),\\
 &(ab)c=a(bc),\quad ab=ba,\quad a1=a,\quad a\ne0\Rightarrow\exists a^{-1}\ (aa^{-1}=1),\quad a(b+c)=ab+ac
 \end{align*}
-が成り立つことをいう．$\Q,\R,\C$ や，\textbf{素数}\index{そすう@素数} $p$（$2$ 以上の整数で $1$ と $p$ 以外に正の約数をもたないもの）について，イデアル $p\Z=\{pk\st k\in\Z\}$ による商環（\chref{ch:00} 定義~\ref{def:00-ring-field}）$\mathbb F_p=\Z/p\Z$ は体である（後の \chref{ch:07} 参照；$[a]\ne0$ の逆元は $p$ と互いに素な $a$ に対する整数の除法から存在し，たとえば $p=2$ では $\mathbb F_2=\{0,1\}$ で $1+1=0$）．
+が成り立つことをいう．$\Q,\R,\C$ は体である．また，\textbf{素数}\index{そすう@素数} $p$（$2$ 以上の整数で $1$ と $p$ 以外に正の約数をもたないもの）について，イデアル $p\Z=\{pk\st k\in\Z\}$ による商環（\chref{ch:00} 定義~\ref{def:00-ring-field}）$\mathbb F_p=\Z/p\Z$ も体である．実際，$[a]\ne0$ のとき，$ka+lp$（$k,l\in\Z$）の形の最小の正の整数 $d$ は $a$ と $p$ の公約数である（$d$ で割った余りは，同じ形で $d$ より小さいから $0$ である）．$p$ は $a$ の約数でないので $d=1$ となり，$ka+lp=1$ から $[k][a]=1$ を得る．たとえば $p=2$ では $\mathbb F_2=\{0,1\}$ で $1+1=0$ である．
 \end{definition}
 
 \begin{definition}[線形空間]\label{def:02-vector-space}
@@ -38,7 +38,7 @@ $0v=(0+0)v=0v+0v$ の両辺に $-(0v)$ を加えて $0v=0$ を得る．$a0=a(0+0
 \end{proof}
 
 \begin{example}\label{ex:02-spaces}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\K^n$（成分ごとの演算），$M_{m,n}(\K)$．
 \item 集合 $S$ 上の $\K$ 値関数の全体 $\K^S$（各点ごとの演算）．
 \item $\K$ 係数の多項式（不定元 $x$ に関する有限和 $\sum_{k=0}^dc_kx^k$, $c_k\in\K$；厳密な構成と次数は後の \S\ref{sec:02-4} で定義する）の全体 $\K[x]$，次数 $n$ 以下の多項式の全体 $\K[x]_{\le n}$．
@@ -75,6 +75,10 @@ $\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空�
 一次結合の和とスカラー倍は一次結合なので部分空間であり，$v_j$ を含む部分空間は一次結合を含む．共通部分についても定義から直ちに確かめられる．
 \end{proof}
 
+\begin{counterexample}[部分空間の和集合の反例]\label{rem:02-union-subspace}
+共通部分と異なり，$V$ の二つの部分空間 $U,W$ の和集合 $U\cup W$ が部分空間となるのは $U\subset W$ または $W\subset U$ のときに限られる．実際，$u\in U\setminus W$ と $w\in W\setminus U$ があれば，$u+w\in U$ からは $w\in U$，$u+w\in W$ からは $u\in W$ が出て矛盾するので，$u+w\notin U\cup W$ である（たとえば $\R^2$ の $x$ 軸 $\spn(e_1)$ と $y$ 軸 $\spn(e_2)$ に対し $e_1+e_2\notin\spn(e_1)\cup\spn(e_2)$）．また原点を通らない直線 $\{(x,1)^{\mathsf T}\st x\in\R\}$ も $0$ を含まないため部分空間ではない．
+\end{counterexample}
+
 \begin{definition}[和と直和]\label{def:02-direct-sum}
 \index{わ@和}\index{ちょくわ@直和}%
 部分空間 $U_1,\dots,U_m$ の\textbf{和}を $U_1+\dots+U_m\defeq\{u_1+\dots+u_m\st u_j\in U_j\}$ と定める．和が\textbf{直和}であるとは
@@ -85,13 +89,16 @@ $\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空�
 \end{definition}
 
 \begin{proposition}[直和の判定]\label{prop:02-direct-sum}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $U_1+\dots+U_m$ が直和 $\Leftrightarrow$ $\bigl(u_1+\dots+u_m=0,\ u_j\in U_j\Rightarrow u_1=\dots=u_m=0\bigr)$．
 \item $U+W$ が直和 $\Leftrightarrow$ $U\cap W=\{0\}$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) $\Rightarrow$：$0=0+\dots+0$ との一意性．$\Leftarrow$：二通りの表示の差をとる．(2) $v\in U\cap W$ ならば $v+(-v)=0$．逆は (1)．
+\begin{enumerate}[label=(\arabic*)]
+\item $\Rightarrow$：$0=0+\dots+0$ との一意性．$\Leftarrow$：二通りの表示の差をとる．
+\item $\Rightarrow$：$v\in U\cap W$ ならば $v+(-v)=0$ で，(1) から $v=0$．$\Leftarrow$：$u+w=0$ ならば $u=-w\in U\cap W=\{0\}$ なので，(1) による．\qedhere
+\end{enumerate}
 \end{proof}
 
 \begin{remark}
@@ -100,12 +107,8 @@ $\spn(v_1,\dots,v_m)$ は $v_1,\dots,v_m$ をすべて含む最小の部分空�
 
 \begin{definition}[外部直和]\label{def:02-ext-direct-sum}
 \index{がいぶちょくわ@外部直和}%
-同じ体 $\K$ 上の線形空間 $V_1,\dots,V_m$ に対し，直積集合 $V_1\times\dots\times V_m$ に成分ごとの和 $(u_1,\dots,u_m)+(v_1,\dots,v_m)\defeq(u_1+v_1,\dots,u_m+v_m)$ とスカラー倍 $a(u_1,\dots,u_m)\defeq(au_1,\dots,au_m)$ を入れた線形空間を\textbf{外部直和}といい，$V_1\oplus\dots\oplus V_m$ と書く．一つの線形空間 $V$ の部分空間 $U_1,\dots,U_m$ が（内部）直和 $U_1\oplus\dots\oplus U_m$ をなすとき，写像 $(u_1,\dots,u_m)\mapsto u_1+\dots+u_m$ は外部直和から内部直和への自然な同型（\S\ref{sec:02-2} 定義~\ref{def:02-linear-map} の意味の線形同型）を与えるため，両者を区別せず同じ記号 $\oplus$ で表す．
+同じ体 $\K$ 上の線形空間 $V_1,\dots,V_m$ に対し，直積集合 $V_1\times\dots\times V_m$ に成分ごとの和 $(u_1,\dots,u_m)+(v_1,\dots,v_m)\defeq(u_1+v_1,\dots,u_m+v_m)$ とスカラー倍 $a(u_1,\dots,u_m)\defeq(au_1,\dots,au_m)$ を入れた線形空間を\textbf{外部直和}といい，$V_1\oplus\dots\oplus V_m$ と書く．一つの線形空間 $V$ の部分空間 $U_1,\dots,U_m$ が（内部）直和 $U_1\oplus\dots\oplus U_m$ をなすとき，写像 $(u_1,\dots,u_m)\mapsto u_1+\dots+u_m$ は外部直和から内部直和への，和とスカラー倍を保つ全単射（定義~\ref{def:02-linear-map} の言葉では同型写像）なので，両者を同じ記号 $\oplus$ で表す．
 \end{definition}
-
-\begin{counterexample}[部分空間の和集合の反例]\label{rem:02-union-subspace}
-$V$ の二つの部分空間 $U,W$ の共通部分 $U\cap W$ は常に部分空間であるが，和集合 $U\cup W$ が部分空間となるのは $U\subset W$ または $W\subset U$ のときに限られる．実際，$u\in U\setminus W$ と $w\in W\setminus U$ が存在すると $u+w\notin U$（$u+w\in U\Rightarrow w\in U$ で矛盾）かつ $u+w\notin W$（$u+w\in W\Rightarrow u\in W$ で矛盾）となる（具体例として $\R^2$ の $x$ 軸 $\spn(e_1)$ と $y$ 軸 $\spn(e_2)$ に対し $e_1+e_2\notin\spn(e_1)\cup\spn(e_2)$）．また原点を通らない直線 $\{(x,1)^{\mathsf T}\st x\in\R\}$ も $0$ を含まないため部分空間ではない．
-\end{counterexample}
 
 \subsection{一次独立と基底}
 
@@ -115,7 +118,7 @@ $v_1,\dots,v_m\in V$ が\textbf{一次独立}であるとは
 \[
 \forall a_1,\dots,a_m\in\K\quad\Bigl(\sum_{j=1}^ma_jv_j=0\ \Rightarrow\ a_1=\dots=a_m=0\Bigr)
 \]
-が成り立つことをいう．一次独立でないとき\textbf{一次従属}という（空の列は一次独立と約束する；これにより零空間 $\{0\}$ の基底を空の列と定められ，後の定理~\ref{thm:02-dimension}(3) の $\dim\{0\}=0$ と例外なく整合する）．
+が成り立つことをいう．一次独立でないとき\textbf{一次従属}という（空の列は一次独立と約束する）．
 \end{definition}
 
 \begin{lemma}[一次従属性の補題]\label{lem:02-dependence}
@@ -129,19 +132,19 @@ $\sum a_kv_k=0$ で $a_k$ の一つは $0$ でない．そのような最大の 
 $V$ が $w_1,\dots,w_n$ で張られ，$u_1,\dots,u_m\in V$ が一次独立ならば $m\le n$．
 \end{lemma}
 \begin{proof}
-$m=0$ のとき $0\le n$ は自明なので $m\ge1$ とする．$u_1,\dots,u_m$ を 1 本ずつ張る列へ加えるたびに $w_1,\dots,w_n$ の中から 1 本を追い出せることを示し，$w$ の本数が尽きないことから $m\le n$ を導く．
+$u_1,\dots,u_m$ を 1 本ずつ張る列へ加えるたびに $w_1,\dots,w_n$ の中から 1 本を追い出せることを示す．
 
-第 $1$ 段では，$u_1,w_1,\dots,w_n$ は $V$ を張り一次従属である（$u_1$ は $w_1,\dots,w_n$ の一次結合）．補題~\ref{lem:02-dependence} により，ある元がそれより前の元の張る空間に属し，$u_1\ne0$（一次独立な列の元）なのでその元はある $w$ である．これを除いて $u_1$ と $n-1$ 個の $w$ からなる張る列を得る．一般に第 $k$ 段（$1\le k\le\min\{m,n\}$）で，$u_1,\dots,u_{k-1}$ と $n-k+1$ 個の $w$ からなる張る列の先頭に $u_k$ を加えた列 $(u_k,u_1,\dots,u_{k-1},\text{残りの }w)$ は一次従属である．$u_k,u_1,\dots,u_{k-1}$ は一次独立なのでいずれもそれより前の $u$ の一次結合にはならず，補題~\ref{lem:02-dependence} により除かれるベクトルは必ず残りの $w$ の一つである．もし $m>n$ ならば第 $n$ 段終了後に $u_1,\dots,u_n$ だけで $V$ を張ることになり，$u_{n+1}\in\spn(u_1,\dots,u_n)$ となって $u_1,\dots,u_m$ の一次独立性に矛盾する．
+第 $k$ 段（$1\le k\le\min\{m,n\}$）では，$u_1,\dots,u_{k-1}$ と $n-k+1$ 個の $w$ からなる張る列（$k=1$ のときは $w_1,\dots,w_n$）の先頭に $u_k$ を加える．$u_k$ は他の元の一次結合なので，列 $(u_k,u_1,\dots,u_{k-1},\text{残りの }w)$ は一次従属であり，補題~\ref{lem:02-dependence} により，ある元がそれより前の元の張る空間に属する．$u_k,u_1,\dots,u_{k-1}$ は一次独立なので，その元は残りの $w$ の一つである．これを除いて，$u_1,\dots,u_k$ と $n-k$ 個の $w$ からなる張る列を得る．もし $m>n$ ならば第 $n$ 段終了後に $u_1,\dots,u_n$ だけで $V$ を張ることになり，$u_{n+1}\in\spn(u_1,\dots,u_n)$ となって $u_1,\dots,u_m$ の一次独立性に矛盾する．
 \end{proof}
 
 \begin{definition}[基底と次元]
 \index{きてい@基底}%
-$V$ の一次独立で $V$ を張るベクトルの列を\textbf{基底}という．
+$V$ の一次独立で $V$ を張るベクトルの列を\textbf{基底}という（$\{0\}$ の基底は空の列である）．
 \end{definition}
 
 \begin{theorem}[基底の存在と次元の一意性]\label{thm:02-dimension}
 有限次元線形空間 $V$ について次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $V$ を張る任意の列から基底を取り出せる．特に $V$ は基底をもつ．
 \item 任意の一次独立な列は基底に延長できる．
 \item すべての基底は同じ個数の元からなる．この個数を $V$ の\textbf{次元}といい $\dim V$ と書く（$\dim\{0\}=0$）．
@@ -150,24 +153,24 @@ $V$ の一次独立で $V$ を張るベクトルの列を\textbf{基底}とい�
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 張る列から，前のベクトルの張る空間に属するものを順に除く．補題~\ref{lem:02-dependence} により残った列は一次独立で，張る空間は変わらない．
 \item $V=\spn(w_1,\dots,w_n)$ とし，一次独立な $u_1,\dots,u_m$ に $w_1,\dots,w_n$ を後ろに付け加えた張る列に (1) の手続きを適用する．$u$ たちは一次独立なので除かれない．
 \item 二つの基底に交換補題を両方向に適用する．
 \item 一次独立な $n$ 個の列は (2) で基底に延長され，(3) により延長は不要である．張る $n$ 個の列は (1) で基底を含み，(3) により全体が基底となる．
-\item 存在は張ること，一意性は一次独立性（差をとる）．
+\item 表示の存在は張ることと，一意性は一次独立性と同値である（二つの表示の差と $0$ の表示をみる）．\qedhere
 \end{enumerate}
 \end{proof}
 
 (5) の $(a_1,\dots,a_n)$ を基底 $\mathcal B=(v_1,\dots,v_n)$ に関する $v$ の\textbf{座標}\index{ざひょう@座標}といい，列ベクトル $[v]_{\mathcal B}\defeq(a_1,\dots,a_n)^{\mathsf T}\in\K^n$ で表す．
 
 \begin{example}
-$\dim\K^n=n$（標準基底），$\dim M_{m,n}(\K)=mn$，$\dim\K[x]_{\le n}=n+1$（基底 $1,x,\dots,x^n$；ここで多項式は係数の列として定義する（\S\ref{sec:02-4}）ので，多項式として $0$ であることはすべての係数が $0$ であることにほかならず，一次独立性はこれから従う）．$\K[x]$ は有限次元でない．$\dim_\R\C=2$，$\dim_\C\C=1$．
+$\dim\K^n=n$（標準基底），$\dim M_{m,n}(\K)=mn$，$\dim\K[x]_{\le n}=n+1$（基底 $1,x,\dots,x^n$；多項式が $0$ であるとはすべての係数が $0$ であることなので，一次独立である）．$\K[x]$ は有限次元でない（任意の $n$ について $1,x,\dots,x^n$ が一次独立なので，補題~\ref{lem:02-exchange} により有限個の元では張られない）．$\dim_\R\C=2$，$\dim_\C\C=1$．
 \end{example}
 
 \begin{proposition}[部分空間の次元]\label{prop:02-subspace-dim}
 $V$ を有限次元とし，$U,W\subset V$ を部分空間とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $U$ は有限次元で $\dim U\le\dim V$；等号 $\Leftrightarrow$ $U=V$．
 \item $U$ には\textbf{補空間} $W'$（$V=U\oplus W'$）が存在する．
 \item（次元公式）$\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$．
@@ -175,11 +178,11 @@ $V$ を有限次元とし，$U,W\subset V$ を部分空間とする．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $U$ の一次独立な列は交換補題により高々 $\dim V$ 個なので，一次独立な列を順に延長する手続きは止まり，その時点で $U$ を張る．等号のとき基底は $V$ の $\dim V$ 個の一次独立な列で，定理~\ref{thm:02-dimension}(4) により $V$ を張る．
-\item $U$ の基底 $u_1,\dots,u_k$ を $V$ の基底 $u_1,\dots,u_k,w_1,\dots,w_l$ に延長し $W'=\spn(w_j)$ とする．
+\begin{enumerate}[label=(\arabic*)]
+\item $U$ の一次独立な列に，その張る空間に属さない $U$ の元を加えても一次独立である（補題~\ref{lem:02-dependence}）．交換補題により個数は高々 $\dim V$ なので，元を加え続ける手続きは止まり，その時点で列は $U$ を張る．等号のとき $U$ の基底は $V$ の $\dim V$ 個の一次独立な列で，定理~\ref{thm:02-dimension}(4) により $V$ を張る．
+\item $U$ の基底 $u_1,\dots,u_k$ を $V$ の基底 $u_1,\dots,u_k,w_1,\dots,w_l$ に延長し $W'=\spn(w_1,\dots,w_l)$ とする．基底による表示の存在と一意性から $V=U\oplus W'$．
 \item $U\cap W$ の基底 $x_1,\dots,x_r$ を $U$ の基底 $x,u_1,\dots,u_s$ と $W$ の基底 $x,w_1,\dots,w_t$ に延長する．$x,u,w$ が $U+W$ の基底であることを示せばよい．張ることは明らか．$\sum a_ix_i+\sum b_ju_j+\sum c_kw_k=0$ ならば $\sum c_kw_k\in U\cap W$ で $\sum c_kw_k=\sum d_ix_i$；$x,w$ の一次独立性から $c=0$，次に $x,u$ の一次独立性から $a=b=0$．
-\item 直和の定義より任意の $v\in V$ は $v=\sum_{j=1}^m u_j$（$u_j\in U_j$）とただ一通りに表され，各 $u_j$ も $U_j$ の基底の一次結合としてただ一通りに表される．したがって各 $U_j$ の基底を並べた列に関して $v$ の一次結合表示が一意に定まり，定理~\ref{thm:02-dimension}(5) よりそれは $V$ の基底であって $\dim V=\sum_{j=1}^m\dim U_j$ を得る．
+\item 直和の定義より任意の $v\in V$ は $v=\sum_{j=1}^m u_j$（$u_j\in U_j$）とただ一通りに表され，各 $u_j$ も $U_j$ の基底の一次結合としてただ一通りに表される．したがって定理~\ref{thm:02-dimension}(5) により，各 $U_j$ の基底を並べた列は $V$ の基底である．\qedhere
 \end{enumerate}
 \end{proof}
 

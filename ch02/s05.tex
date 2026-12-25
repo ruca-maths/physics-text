@@ -11,36 +11,38 @@ G(\lambda,T)\defeq\ker(T-\lambda)^{\dim V}=\{v\in V\st\exists k\in\N\ (T-\lambda
 を\textbf{一般固有空間}という（等号は次の補題による）．$N\in\End(V)$ が\textbf{冪零}であるとは $\exists k\ge 1\ (N^k=0)$ が成り立つことをいう．
 \end{definition}
 
-たとえば $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ では $Ne_1=0$ だが $e_2$ は固有ベクトルでなく $Ne_2=e_1$，$N^2e_2=0$ を満たす．このように $N$ を 1 回作用させると消えなくても有限回で $0$ になるベクトル（鎖 $e_2\mapsto e_1\mapsto 0$）まで含めたのが一般固有空間であり，これによって任意の作用素について空間全体を直和分解できる．
+たとえば $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ では $Ne_1=0$ だが $e_2$ は固有ベクトルでなく $Ne_2=e_1$，$N^2e_2=0$ を満たす．このように $N$ を 1 回作用させただけでは消えなくても，有限回で $0$ になるベクトル（鎖 $e_2\mapsto e_1\mapsto 0$）まで含めたのが一般固有空間であり，これによって任意の作用素について空間全体を直和分解できる．
 
 \begin{lemma}[核の増大列]\label{lem:02-kernel-chain}
 $N\in\End(V)$, $n=\dim V$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\{0\}=\ker N^0\subset\ker N^1\subset\ker N^2\subset\cdots$ であり，ある $k$ で $\ker N^k=\ker N^{k+1}$ となれば以後一定である．
 \item $\ker N^n=\ker N^{n+j}$（$j\ge0$）．
 \item $V=\ker N^n\oplus\im N^n$．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\ker N^k=\ker N^{k+1}$ を仮定する．$N^{k+2}v=0$ ならば $N^{k+1}(Nv)=0$ より $Nv\in\ker N^{k+1}=\ker N^k$，すなわち $N^{k+1}v=0$ となり $\ker N^{k+2}=\ker N^{k+1}$ を得る．これを帰納的に繰り返せばすべての $j\ge 0$ で $\ker N^{k+j}=\ker N^k$ である．
-\item 非負整数列 $\dim\ker N^k$ は単調非減少で $n=\dim V$ で上から抑えられるため，真の増加は高々 $n$ 回しか起こり得ない．したがってある $k\le n$ で $\ker N^k=\ker N^{k+1}$ となり，(1) より $\ker N^n=\ker N^{n+j}$（$j\ge 0$）が従う．
-\item $v\in\ker N^n\cap\im N^n$ とすると $v=N^nu$（$u\in V$）かつ $N^{2n}u=N^nv=0$ なので，(2) より $u\in\ker N^{2n}=\ker N^n$，ゆえに $v=N^nu=0$．したがって $\ker N^n\cap\im N^n=\{0\}$ であり，次元定理より $\dim(\ker N^n+\im N^n)=\dim\ker N^n+\dim\im N^n=\dim V$ となるから $V=\ker N^n\oplus\im N^n$ である．
+\item 非負整数列 $\dim\ker N^k$ は単調非減少で $n=\dim V$ で上から抑えられるため，真の増加は高々 $n$ 回である．したがってある $k\le n$ で $\ker N^k=\ker N^{k+1}$ となり，(1) より $\ker N^n=\ker N^{n+j}$（$j\ge 0$）が従う．
+\item $v\in\ker N^n\cap\im N^n$ とすると $v=N^nu$（$u\in V$）かつ $N^{2n}u=N^nv=0$ なので，(2) より $u\in\ker N^{2n}=\ker N^n$，ゆえに $v=N^nu=0$．したがって $\ker N^n\cap\im N^n=\{0\}$ であり，次元定理より $\dim(\ker N^n+\im N^n)=\dim\ker N^n+\dim\im N^n=\dim V$ となるから $V=\ker N^n\oplus\im N^n$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{theorem}[一般固有空間分解]\label{thm:02-gen-eigen}
-$\lambda_1,\dots,\lambda_m$ を $T\in\End(V)$ の相異なる固有値とすると
+$\lambda_1,\dots,\lambda_m$ を $T\in\End(V)$ の相異なる固有値の全体とすると
 \[
 V=G(\lambda_1,T)\oplus\cdots\oplus G(\lambda_m,T)
 \]
 であり，各 $G(\lambda_j,T)$ は $T$ 不変，$(T-\lambda_j)|_{G(\lambda_j,T)}$ は冪零，$\dim G(\lambda_j,T)$ は $\lambda_j$ の代数的重複度に等しい．
 \end{theorem}
 \begin{proof}
-Cayley--Hamilton の定理（定理~\ref{thm:02-cayley-hamilton}）と $\chi_T=\prod_j(z-\lambda_j)^{d_j}$ に核の分解定理（定理~\ref{thm:02-kernel-decomp}）を適用すると $V=\bigoplus_j W_j$（$W_j\defeq\ker(T-\lambda_j)^{d_j}$）を得る．$d_j\le n$ より $W_j\subset G(\lambda_j,T)$ である．逆に $v\in G(\lambda_j,T)$ を $v=\sum_k v_k$（$v_k\in W_k$）と分解する．$k\ne j$ のとき $W_k$ 上で $(T-\lambda_j)u=0$ ならば $Tu=\lambda_j u$ ゆえ $0=(T-\lambda_k)^{d_k}u=(\lambda_j-\lambda_k)^{d_k}u$ となり，$\lambda_j\ne\lambda_k$ より $u=0$．したがって $T-\lambda_j$ は $W_k$ 上で単射（ゆえに可逆）であり，$(T-\lambda_j)^nv=\sum_k(T-\lambda_j)^nv_k=0$ の各成分から $v_k=0$（$k\ne j$），すなわち $v=v_j\in W_j$ を得る．よって $G(\lambda_j,T)=W_j$．最後に，各 $G(\lambda_j,T)$ の上三角基底をつなげると $V$ の上三角基底になり，$G(\lambda_j,T)$ 上の対角成分はすべて $\lambda_j$（$T|_{G(\lambda_j,T)}$ の固有値は $\lambda_j$ のみ）なので，その個数 $\dim G(\lambda_j,T)$ が代数的重複度 $d_j$ に等しい．
+Cayley--Hamilton の定理（定理~\ref{thm:02-cayley-hamilton}）と $\chi_T=\prod_j(z-\lambda_j)^{d_j}$ に核の分解定理（定理~\ref{thm:02-kernel-decomp}）を適用すると $V=\bigoplus_j W_j$（$W_j\defeq\ker(T-\lambda_j)^{d_j}$）を得る．$d_j\le n$ より $W_j\subset G(\lambda_j,T)$ である．逆に $v\in G(\lambda_j,T)$ を $v=\sum_k v_k$（$v_k\in W_k$）と分解する．$k\ne j$ のとき $W_k$ 上で $(T-\lambda_j)u=0$ ならば $Tu=\lambda_j u$ ゆえ $0=(T-\lambda_k)^{d_k}u=(\lambda_j-\lambda_k)^{d_k}u$ となり，$\lambda_j\ne\lambda_k$ より $u=0$．したがって $T-\lambda_j$ は $W_k$ 上で単射（ゆえに可逆）であり，$(T-\lambda_j)^nv=\sum_k(T-\lambda_j)^nv_k=0$ の各成分から $v_k=0$（$k\ne j$），すなわち $v=v_j\in W_j$ を得る．よって $G(\lambda_j,T)=W_j$．
+
+最後に，各 $G(\lambda_j,T)$ の上三角基底をつなげると $V$ の上三角基底になり，$G(\lambda_j,T)$ 上の対角成分はすべて $\lambda_j$（$T|_{G(\lambda_j,T)}$ の固有値は $\lambda_j$ のみ）なので，その個数 $\dim G(\lambda_j,T)$ が代数的重複度 $d_j$ に等しい．
 \end{proof}
 
-定理~\ref{thm:02-gen-eigen} により任意の作用素の研究は各一般固有空間上の「スカラー倍 $+$ 冪零作用素」へ帰着された．次に，冪零作用素の鎖構造を表す基本単位として Jordan ブロックを定義する．
+定理~\ref{thm:02-gen-eigen} により，任意の作用素は各一般固有空間上で「スカラー倍 $+$ 冪零作用素」になる．冪零作用素の鎖構造を表す基本単位として Jordan ブロックを定義する．
 
 \begin{definition}[Jordan ブロック]
 \index{ぎょうれつのちょくわ@行列の直和}\index{ぶろっくたいかくぎょうれつ@ブロック対角行列}\index{Jordanぶろっく@Jordan ブロック}\index{Jordanぎょうれつ@Jordan 行列}%
@@ -64,7 +66,7 @@ J=J_{k_1}(\mu_1)\oplus\cdots\oplus J_{k_r}(\mu_r)
 であり，したがって $J$ はブロックの並べ替えを除いて $T$ から一意に定まる．
 \end{theorem}
 \begin{proof}
-定理~\ref{thm:02-gen-eigen} により各 $G(\lambda,T)$ 上で考えればよく，冪零作用素 $N$ について「表現行列が $J_k(0)$ の直和になる基底」の存在を示せば十分である．$N$ についての主張を $\dim V$ の帰納法で示す．$\dim V=0$ は自明．
+定理~\ref{thm:02-gen-eigen} により各 $G(\lambda,T)$ 上で考えればよく，冪零作用素 $N$ について「表現行列が $J_k(0)$ の直和になる基底」の存在を示せば十分である．これを $\dim V$ の帰納法で示す．$\dim V=0$ は自明．
 $N$ は冪零なので単射でなく $\dim\im N<\dim V$．$\im N$ は $N$ 不変なので，帰納法の仮定により $\im N$ の基底で，各鎖が
 \[
 N^{m_j}u_j,\ \dots,\ Nu_j,\ u_j\qquad(N^{m_j+1}u_j=0,\ j=1,\dots,r)
@@ -72,13 +74,14 @@ N^{m_j}u_j,\ \dots,\ Nu_j,\ u_j\qquad(N^{m_j+1}u_j=0,\ j=1,\dots,r)
 の形のものがある．$u_j\in\im N$ なので $u_j=Nw_j$ となる $w_j$ をとる．$\im N$ の任意の元 $v=\sum_{j=1}^r\sum_{i=0}^{m_j}c_{j,i}N^i u_j$ に $N$ を作用させると，$N^{m_j+1}u_j=0$ より $Nv=\sum_{j=1}^r\sum_{i=0}^{m_j-1}c_{j,i}N^{i+1}u_j$ となる．$\{N^i u_j\}$ の一次独立性から $Nv=0$ は $i\le m_j-1$ の全係数 $c_{j,i}=0$ と同値であり，ゆえに $\ker N\cap\im N=\spn(N^{m_1}u_1,\dots,N^{m_r}u_r)$ である．そこで $\ker N$ の基底をこれらに $z_1,\dots,z_s$ を加えて延長する．
 
 \emph{主張：$\{N^iw_j\st0\le i\le m_j+1\}\cup\{z_l\}$ は $V$ の基底である．} 個数は $\dim\im N+r+s=\dim\im N+\dim\ker N=\dim V$（$\dim(\ker N\cap\im N)=r$ と次元定理）．一次独立性：一次結合 $=0$ に $N$ を作用させると $\{N^iu_j\}$ の一次結合 $=0$（$z_l$ と $N^{m_j+1}w_j$ は消える）となり，$\im N$ の基底の一次独立性から $N^{m_j+1}w_j$ と $z_l$ 以外の係数が $0$．残る $\sum a_jN^{m_j}u_j+\sum b_lz_l=0$ は $\ker N$ の基底の一次結合なので全係数 $0$．
-この基底について $N$ はサイズ $m_j+2$ の鎖 $r$ 個とサイズ $1$ の鎖 $s$ 個の Jordan ブロック $J(0)$ の直和で表される（各鎖 $N^{m_j+1}w_j,\dots,w_j$ をこの順に並べる）．
 
-\emph{ブロック数の公式．} $(J_k(\lambda)-\lambda)^i=J_k(0)^i$ の核の次元は $\min\{i,k\}$ であり，$\lambda'\ne\lambda$ のブロックでは $(J_k(\lambda')-\lambda)^i$ は可逆．よって $\dim\ker(T-\lambda)^k=\sum_{i:\mu_i=\lambda}\min\{k,k_i\}$ で，差をとると主張を得る．右辺は $T$ だけで決まるので一意性が従う．
+各鎖を $N^{m_j+1}w_j,\dots,w_j$ の順に並べると，この基底に関する $N$ の表現行列は $J_{m_j+2}(0)$（$j=1,\dots,r$）と $s$ 個の $J_1(0)$ の直和になる．
+
+\emph{ブロック数の公式．} $(J_k(\lambda)-\lambda)^i=J_k(0)^i$ の核の次元は $\min\{i,k\}$ であり（$J_k(0)^ie_j=e_{j-i}$，ただし $j\le i$ なら $0$），$\lambda'\ne\lambda$ のブロックでは $(J_k(\lambda')-\lambda)^i$ は可逆．よって $\dim\ker(T-\lambda)^k=\sum_{i:\mu_i=\lambda}\min\{k,k_i\}$ で，差をとると主張を得る．右辺は $T$ だけで決まるので一意性が従う．
 \end{proof}
 
 \begin{remark}[サイズごとのブロック数]
-定理~\ref{thm:02-jordan} の右辺 $c_k\defeq\dim\ker(T-\lambda)^k-\dim\ker(T-\lambda)^{k-1}$ はサイズが $k$ \textbf{以上}の Jordan ブロックの個数であるから，サイズが\textbf{ちょうど $k$} のブロックの個数は差 $c_k-c_{k+1}$ で求まる（節末の具体例では $c_1=2,\,c_2=1,\,c_3=0$ よりサイズ $1$ が $2-1=1$ 個，サイズ $2$ が $1-0=1$ 個となり $J_2(2)\oplus J_1(2)$ を得る）．各 Jordan ブロックに対応する鎖の作用を図~\ref{fig:02-jordan-chain} に示す．
+定理~\ref{thm:02-jordan} の右辺 $c_k\defeq\dim\ker(T-\lambda)^k-{\dim\ker(T-\lambda)^{k-1}}$ はサイズが $k$ \textbf{以上}の Jordan ブロックの個数であるから，サイズが\textbf{ちょうど $k$} のブロックの個数は差 $c_k-c_{k+1}$ で求まる．各 Jordan ブロックに対応する鎖を図~\ref{fig:02-jordan-chain} に示す．
 \end{remark}
 
 \begin{figure}[htbp]
@@ -101,6 +104,10 @@ N^{m_j}u_j,\ \dots,\ Nu_j,\ u_j\qquad(N^{m_j+1}u_j=0,\ j=1,\dots,r)
 \label{fig:02-jordan-chain}
 \end{figure}
 
+\begin{example}
+$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$ は $\chi_A=(z-2)^3$ で，$A-2=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ は階数 $1$，$(A-2)^2=0$．よってサイズ $\ge1$ のブロックは $3-1=2$ 個，サイズ $\ge2$ のブロックは $1$ 個で，Jordan 標準形は $J_2(2)\oplus J_1(2)$．さらに $(A-2)v_2=v_1\ne0$ となるように $v_2=(1,0,0)^{\mathsf T}$ をとれば $v_1=(A-2)v_2=(1,-1,0)^{\mathsf T}$ であり，$v_1$ とともに $\ker(A-2)$ の基底をなす $v_3=(0,0,1)^{\mathsf T}$ をとって $P\defeq(v_1,v_2,v_3)=\begin{pmatrix}1&1&0\\-1&0&0\\0&0&1\end{pmatrix}$ とおけば $P^{-1}AP=J_2(2)\oplus J_1(2)$ となる．
+\end{example}
+
 \begin{corollary}[相似の判定]\label{cor:02-similar}
 $A,B\in M_n(\C)$ が相似 $\Leftrightarrow$ Jordan 標準形が（ブロックの並べ替えを除いて）一致する $\Leftrightarrow$ すべての $\lambda\in\C$, $k\ge1$ について $\rank(A-\lambda)^k=\rank(B-\lambda)^k$．
 \end{corollary}
@@ -118,25 +125,33 @@ $T\in\End(V)$ は，対角化可能な $S$ と冪零な $N$ で $SN=NS$ を満�
 \emph{一意性．} $T=S'+N'$ も条件を満たすとする．$S',N'$ は $T$ と可換なので $S,N$（$T$ の多項式）とも可換である．$S-S'=N'-N$ の左辺は可換な対角化可能作用素の差ゆえ同時対角化（定理~\ref{thm:02-commuting}(3)）により対角化可能である．一方，$N^r=0$, $(N')^s=0$ かつ $NN'=N'N$ より二項展開 $(N'-N)^{r+s}=\sum_{j=0}^{r+s}\binom{r+s}{j}(N')^j(-N)^{r+s-j}=0$（各項で $j\ge s$ または $r+s-j\ge r$）となるため右辺は冪零である．冪零作用素の固有値は $0$ のみ（$Av=\lambda v$, $v\ne0$ なら $0=A^m v=\lambda^m v\Rightarrow\lambda=0$）なので，対角化可能かつ冪零な作用素は $0$ に限る．よって $S'=S$, $N'=N$ である．
 \end{proof}
 
+\begin{counterexample}[対角部分と残りに分けても Jordan 分解とは限らない]\label{cex:02-jordan-chevalley}
+$T=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ を $S'=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ と $N'=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ の和に分けると，$S'$ は対角化可能で $N'$ は冪零だが，$S'N'=N'$, $N'S'=2N'$ なので可換でない．$T$ は相異なる固有値 $1,2$ をもち対角化可能なので，$T$ の Jordan 分解は $S=T$, $N=0$ である．
+\end{counterexample}
+
 \begin{corollary}[最小多項式と転置行列との相似]\label{cor:02-jordan-minpoly-transpose}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $T\in\End(V)$（$\K=\C$）の最小多項式は $m_T(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{r_\lambda}$ で与えられ，各指数 $r_\lambda$ は固有値 $\lambda$ に属する Jordan ブロックの最大サイズに一致する．
 \item 任意の $A\in M_n(\C)$ はその転置行列 $A^{\mathsf T}$ と相似である．
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-\begin{enumerate}
-\item 各一般固有空間 $G(\lambda,T)$ 上では $T-\lambda\,\id$ の表現行列はサイズ $k_i$ の $J_{k_i}(0)$ の直和であり，他の $\mu\ne\lambda$ に対し $T-\mu\,\id$ は $G(\lambda,T)$ 上可逆（$J_{k_i}(\lambda-\mu)$ の対角成分が非零）である．したがって多項式 $p(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{m_\lambda}$ が $p(T)=0$ となることは，すべての $\lambda\in\sigma(T)$ について $(T-\lambda\,\id)^{m_\lambda}|_{G(\lambda,T)}=0$ となること，すなわち $m_\lambda\ge r_\lambda$（$r_\lambda$ は $\lambda$ に関するブロックの最大サイズ）と同値である．最小多項式はモニックな最小次数の消去多項式であるから $m_T(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{r_\lambda}$ を得る．
-\item サイズ $k$ の反転行列 $R\defeq(e_k,e_{k-1},\dots,e_1)\in M_k(\C)$ は $R^2=I_k$ かつ $R J_k(\lambda) R=J_k(\lambda)^{\mathsf T}$ を満たす．したがって任意の Jordan 行列 $J$ は $J^{\mathsf T}$ と相似である．$A=PJP^{-1}$ とすれば $A^{\mathsf T}=(P^{-1})^{\mathsf T}J^{\mathsf T}P^{\mathsf T}$ は $J^{\mathsf T}$ に相似，ゆえに $J$ および $A$ に相似である．
+\begin{enumerate}[label=(\arabic*)]
+\item 各一般固有空間 $G(\lambda,T)$ 上では $T-\lambda\,\id$ の表現行列は $J_{k_i}(0)$ の直和であり，他の固有値 $\mu\ne\lambda$ に対し $T-\mu\,\id$ は $G(\lambda,T)$ 上可逆（$J_{k_i}(\lambda-\mu)$ の対角成分が非零）である．したがって多項式 $p(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{m_\lambda}$ が $p(T)=0$ を満たすことは，すべての $\lambda\in\sigma(T)$ について $(T-\lambda\,\id)^{m_\lambda}|_{G(\lambda,T)}=0$ となること，すなわち $m_\lambda\ge r_\lambda$ と同値である．$m_T$ は $\chi_T$ の約数でこの形に書けるから（定理~\ref{thm:02-cayley-hamilton}）$m_T(z)=\prod_{\lambda\in\sigma(T)}(z-\lambda)^{r_\lambda}$ を得る．
+\item サイズ $k$ の反転行列 $R\defeq(e_k,e_{k-1},\dots,e_1)\in M_k(\C)$ は $R^2=I_k$ かつ $R J_k(\lambda) R=J_k(\lambda)^{\mathsf T}$ を満たす．したがって任意の Jordan 行列 $J$ は $J^{\mathsf T}$ と相似である．$A=PJP^{-1}$ とすれば $A^{\mathsf T}=(P^{-1})^{\mathsf T}J^{\mathsf T}P^{\mathsf T}$ は $J^{\mathsf T}$ に相似，ゆえに $J$ および $A$ に相似である．\qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{counterexample}[特性多項式と最小多項式の一致は相似を保証しない]
+$4$ 次冪零行列 $A\defeq J_2(0)\oplus J_2(0)$ と $B\defeq J_2(0)\oplus J_1(0)\oplus J_1(0)$ は，ともに特性多項式が $\chi_A(z)=\chi_B(z)=z^4$ であり，最大 Jordan ブロックのサイズが $2$ であるから系~\ref{cor:02-jordan-minpoly-transpose}(1) より最小多項式も $m_A(z)=m_B(z)=z^2$ で一致する．しかし $\rank A=2\ne 1=\rank B$（サイズ $2$ のブロック数が $2$ 個と $1$ 個で異なる）ため，系~\ref{cor:02-similar} により $A$ と $B$ は相似でない．なお $n\le 3$ では各固有値の重複度の分割が最大ブロックサイズから一意に決まるため，$n=4$ はこの現象が起こる最小の次数である．
+\end{counterexample}
 
 ここまでは $\K=\C$ で議論したが，実正方行列に対しても共役な非実固有値対をまとめることで，実行列の範囲内で標準形を構成できる．
 
 \begin{proposition}[実 Jordan 標準形]\label{prop:02-real-jordan}
 \index{じつJordanひょうじゅんけい@実 Jordan 標準形}%
-任意の実正方行列 $A\in M_n(\R)$ は実行列による相似変換によって，次の 2 種類の\textbf{実 Jordan ブロック}の直和に相似である：
-\begin{enumerate}
+任意の実正方行列 $A\in M_n(\R)$ は，実行列による相似変換によって次の 2 種類の\textbf{実 Jordan ブロック}の直和に移る：
+\begin{enumerate}[label=(\arabic*)]
 \item 実固有値 $\lambda\in\R$ に対応する通常の Jordan ブロック $J_k(\lambda)$，
 \item 共役な非実固有値対 $a\pm\ii b$（$a,b\in\R$，$b>0$）に対応するサイズ $2k$ の実ブロック
 \[
@@ -151,7 +166,7 @@ C\defeq\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\emph{共役固有値対と実固有値の鎖の対応．} $A$ を $\C^n$ 上の線形作用素とみなすと成分が実数ゆえ $\overline{Az}=A\bar z$ である．したがって $\mu=a+\ii b$（$b>0$）の Jordan 鎖 $w_1,\dots,w_k\in\C^n$（$(A-\mu I)w_1=0$, $(A-\mu I)w_j=w_{j-1}$）があれば複素共役 $\bar w_1,\dots,\bar w_k$ は $\bar\mu=a-\ii b$ の同じサイズ $k$ の Jordan 鎖をなし，定理~\ref{thm:02-jordan} のブロック数の一意性から $\mu$ と $\bar\mu$ には各サイズ $k$ のブロックが同数ずつ対応する（共役対の鎖を選んで対応づけられる）．また実固有値 $\lambda\in\R$ に対しては $(A-\lambda I)^j$ が実行列であるから，$\ker(A-\lambda I)^j$ の増大列から $\R^n$ 内に実数の Jordan 鎖の基底を選ぶことができる．
+\emph{共役固有値対と実固有値の鎖の対応．} $A$ を $\C^n$ 上の線形作用素とみなすと成分が実数ゆえ $\overline{Az}=A\bar z$ である．したがって $\mu=a+\ii b$（$b>0$）の Jordan 鎖 $w_1,\dots,w_k\in\C^n$（$(A-\mu I)w_1=0$, $(A-\mu I)w_j=w_{j-1}$）があれば複素共役 $\bar w_1,\dots,\bar w_k$ は $\bar\mu=a-\ii b$ の Jordan 鎖をなし，$G(\mu,A)$ の Jordan 基底の複素共役は $G(\bar\mu,A)$ の Jordan 基底になる．実固有値 $\lambda\in\R$ については，$A-\lambda I$ は実線形空間 $\ker(A-\lambda I)^n\subset\R^n$ 上で冪零であり，冪零作用素についての定理~\ref{thm:02-jordan} の証明は係数体によらないので，この空間は実ベクトルの Jordan 鎖からなる基底をもつ．$z\in G(\lambda,A)$ の実部・虚部もこの空間に属し，$\R$ 上一次独立な実ベクトルは $\C$ 上でも一次独立である（係数を実部と虚部に分ける）から，これは $G(\lambda,A)$ の $\C$ 上の基底でもある．
 
 \emph{実 $2k\times2k$ ブロックの構成．} $\mu=a+\ii b$（$b>0$）の一つの Jordan 鎖 $w_j=u_j+\ii v_j$（$u_j,v_j\in\R^n$）に対し，$Aw_1=(a+\ii b)(u_1+\ii v_1)$ の虚部・実部を比較すると
 \[
@@ -161,25 +176,17 @@ Av_1=a v_1+b u_1,\qquad Au_1=-b v_1+a u_1
 \[
 Av_j=v_{j-1}+a v_j+b u_j,\qquad Au_j=u_{j-1}-b v_j+a u_j
 \]
-を得る．したがって実ベクトル列 $(v_1,u_1,v_2,u_2,\dots,v_k,u_k)$ 上で $A$ はブロック $J_k^{\R}(a,b)$ を表す．
+を得る．したがって $A$ は実ベクトルの列 $(v_1,u_1,v_2,u_2,\dots,v_k,u_k)$ に関してブロック $J_k^{\R}(a,b)$ で表される．
 
 \emph{$\R^n$ の基底であること．} 実固有値の実 Jordan 鎖とすべての $b>0$ の鎖から得られる実ベクトル組全体（計 $n$ 個）は，$\spn_\C\{v_j,u_j\}=\spn_\C\{w_j,\bar w_j\}$ より $\C^n$ を $\C$ 上で張るので，$\R^n$ の基底をなす．
 \end{proof}
 
-\begin{example}
-$A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$ は $\chi_A=(z-2)^3$ で，$A-2=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ は階数 $1$，$(A-2)^2=0$．よってサイズ $\ge1$ のブロックは $3-1=2$ 個，サイズ $\ge2$ のブロックは $1$ 個で，Jordan 標準形は $J_2(2)\oplus J_1(2)$．さらに $(A-2)v_2=v_1\ne0$ となるように $v_2=(1,0,0)^{\mathsf T}$ をとれば $v_1=(A-2)v_2=(1,-1,0)^{\mathsf T}$ であり，$\ker(A-2)$ を補う $v_3=(0,0,1)^{\mathsf T}$ と合わせて $P\defeq(v_1,v_2,v_3)=\begin{pmatrix}1&1&0\\-1&0&0\\0&0&1\end{pmatrix}$ を作れば，$P^{-1}AP=J_2(2)\oplus J_1(2)$ が具体的に実現される．
-\end{example}
-
-\begin{counterexample}[固有多項式と最小多項式の一致は相似を保証しない]
-$4$ 次冪零行列 $A\defeq J_2(0)\oplus J_2(0)$ と $B\defeq J_2(0)\oplus J_1(0)\oplus J_1(0)$ は，ともに固有多項式が $\chi_A(z)=\chi_B(z)=z^4$ であり，最大 Jordan ブロックのサイズが $2$ であるから系~\ref{cor:02-jordan-minpoly-transpose}(1) より最小多項式も $m_A(z)=m_B(z)=z^2$ で一致する．しかし $\rank A=2\ne 1=\rank B$（サイズ $2$ のブロック数が $2$ 個と $1$ 個で異なる）ため，系~\ref{cor:02-similar} により $A$ と $B$ は相似でない．なお $n\le 3$ では各固有値の重複度の分割が最大ブロックサイズから一意に決まるため，$n=4$ はこの現象が起こる最小の次数である．
-\end{counterexample}
-
 \begin{remark}[Jordan 標準形の不安定性]
-Jordan 標準形は行列の成分に対して連続でない：$\begin{pmatrix}0&1\\\varepsilon&0\end{pmatrix}$ は $\varepsilon\ne0$ で固有値 $\pm\sqrt\varepsilon$ をもち対角化可能だが，$\varepsilon=0$ で $J_2(0)$ になる．固有値の摂動は $\varepsilon$ ではなく $\sqrt\varepsilon$ の大きさをもつ．数値計算や物理の摂動論（縮退した準位）ではこの現象に注意が必要である．
+Jordan 標準形は行列の成分に対して連続でない：$\begin{pmatrix}0&1\\\varepsilon&0\end{pmatrix}$ は $\varepsilon\ne0$ で固有値 $\pm\sqrt\varepsilon$ をもち対角化可能だが，$\varepsilon=0$ で $J_2(0)$ になる．固有値の摂動は $\varepsilon$ ではなく $\sqrt\varepsilon$ の大きさをもつ．
 \end{remark}
 
 \begin{physics}[臨界減衰・永年項と例外点]
-非自明な Jordan ブロック $J_k(\lambda)$（$k\ge 2$）は，定数係数線形常微分方程式 $\dot x=Ax$（\chref{ch:11}）において行列指数関数 $\ee^{t J_k(\lambda)}=\ee^{\lambda t}\sum_{j=0}^{k-1}\frac{t^j}{j!}J_k(0)^j$ を通じて $t^j\ee^{\lambda t}$ 型の解（臨界減衰や共鳴による永年項）を生む．また散逸を伴う非 Hermite 力学系・開放量子系では，パラメータの変化により固有値と固有ベクトルが合体して Jordan ブロックが形成される点（例外点）が現れ，上の注意で見た $\sqrt{\varepsilon}$ 型の鋭敏な摂動応答を示す．
+非自明な Jordan ブロック $J_k(\lambda)$（$k\ge 2$）は，定数係数線形常微分方程式 $\dot x=Ax$（後の \S\ref{sec:02-9}，\chref{ch:11}）に $t^j\ee^{\lambda t}$（$1\le j\le k-1$）型の項を含む解（臨界減衰や共鳴による永年項）を生む．また散逸を伴う非 Hermite 力学系・開放量子系では，パラメータの変化により固有値と固有ベクトルが合体して Jordan ブロックが形成される点（例外点）が現れ，上の注意で見た $\sqrt{\varepsilon}$ 型の鋭敏な摂動応答を示す．
 \end{physics}
 
 \subsection*{\S\ref{sec:02-5} の演習}
@@ -188,12 +195,12 @@ Jordan 標準形は行列の成分に対して連続でない：$\begin{pmatrix}
 $J_k(\lambda)^m=\sum_{j=0}^{\min\{m,k-1\}}\binom mj\lambda^{m-j}J_k(0)^j$（$\lambda^0=1$）を示し，$|\lambda|<1$ ならば $J_k(\lambda)^m\to0$（成分ごと）であることを示せ．
 \end{exercise}
 \begin{solution}
-$\lambda I$ と $J_k(0)$ は可換で $J_k(0)^k=0$ なので二項展開．$\binom mj|\lambda|^{m-j}\le m^j|\lambda|^{m-j}\to0$（\chref{ch:01} 命題~\ref{prop:01-important-limits}(4)）．
+$\lambda I$ と $J_k(0)$ は可換で $J_k(0)^k=0$ なので二項展開．$\lambda=0$ ならば $m\ge k$ で $J_k(0)^m=0$．$0<|\lambda|<1$ ならば各 $j\le k-1$ について $\binom mj|\lambda|^{m-j}\le m^j|\lambda|^{m-j}\to0$（\chref{ch:01} 命題~\ref{prop:01-important-limits}(4)）．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s5-nilpotent}
 $N\in M_n(\C)$ が冪零 $\Leftrightarrow$ $\sigma(N)=\{0\}$ $\Leftrightarrow$ $N^n=0$ を示せ．
 \end{exercise}
 \begin{solution}
-冪零で $Nv=\lambda v$ ならば $\lambda^kv=0$ で $\lambda=0$．$\sigma(N)=\{0\}$ ならば $\chi_N=z^n$ で Cayley--Hamilton．
+$N^k=0$ で $Nv=\lambda v$, $v\ne0$ ならば $\lambda^kv=0$ で $\lambda=0$．固有値は存在する（定理~\ref{thm:02-eigen-exists}）ので $\sigma(N)=\{0\}$．$\sigma(N)=\{0\}$ ならば $\chi_N=z^n$ で Cayley--Hamilton．
 \end{solution}

@@ -4,19 +4,18 @@
 
 \subsection{双線形形式とその行列}
 
-まず双線形形式・二次形式と根基の定義を与え，基底の取り換えによって表現行列が合同変換 $P^{\mathsf T}BP$ を受けることを確認する．
-
 \begin{definition}[双線形形式]\label{def:02-bilinear}
 \index{そうせんけいけいしき@双線形形式}\index{にじけいしき@二次形式}\index{こんき@根基}\index{ひたいか@非退化}%
 $\K$ 上の線形空間 $V$ について，写像 $b\colon V\times V\to\K$ が各変数について線形であるとき\textbf{双線形形式}という．
 \[
 b\text{ が対称}\defiff\forall v,w\ b(v,w)=b(w,v),\qquad b\text{ が交代}\defiff\forall v\ b(v,v)=0.
 \]
+交代ならば，$b(v+w,v+w)=0$ を展開して $b(v,w)=-b(w,v)$（\textbf{歪対称}）である．
 対称双線形形式 $b$ に対し $q(v)\defeq b(v,v)$ を $b$ の定める\textbf{二次形式}という．$\K$ の標数（\chref{ch:00} 定義~\ref{def:00-ring-field}）が $2$ でない（$\mathrm{char}\,\K\ne2$，すなわち $1+1\ne0$）ならば $b$ は\emph{分極}
 \[
 b(v,w)=\tfrac12\bigl(q(v+w)-q(v)-q(w)\bigr)
 \]
-により $q$ から復元される．
+により $q$ から復元される．またこの場合，歪対称な双線形形式 $b$ は，$2b(v,v)=0$ より交代である．
 \[
 \operatorname{rad}b\defeq\{v\in V\st\forall w\in V\ b(v,w)=0\}
 \]
@@ -30,53 +29,56 @@ $\R^2$ 上で $q(x,y)=x^2$ に対応する対称形式 $b((x,y),(x',y'))=xx'$ �
 \begin{proposition}[表現行列と合同変換]\label{prop:02-bilinear-matrix}
 \index{ごうどう@合同}%
 $V$ の基底 $\mathcal B=(v_1,\dots,v_n)$ について $B\defeq(b(v_j,v_k))_{j,k}$ を $b$ の\textbf{表現行列}（Gram 行列）という．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $b(v,w)=[v]_{\mathcal B}^{\mathsf T}B\,[w]_{\mathcal B}$．$b$ が対称 $\Leftrightarrow$ $B^{\mathsf T}=B$．
 \item 別の基底 $\mathcal B'$ と基底変換行列 $P$（命題~\ref{prop:02-change-basis}）について，$\mathcal B'$ に関する表現行列は $P^{\mathsf T}BP$．（行列 $B,B'$ が $B'=P^{\mathsf T}BP$（$P$ 可逆）を満たすとき\textbf{合同}という．）
 \item $b$ が非退化 $\Leftrightarrow$ $\det B\ne0$．$\rank B$ は基底によらない（$b$ の\textbf{階数}）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $v=\sum_j x_j v_j$, $w=\sum_k y_k v_k$ に対し双線形性から $b(v,w)=\sum_{j,k}x_j y_k b(v_j,v_k)=[v]_{\mathcal B}^{\mathsf T}B[w]_{\mathcal B}$ である．対称性は任意の $j,k$ で $b(v_j,v_k)=b(v_k,v_j)$ すなわち $B^{\mathsf T}=B$ と同値である．
+\begin{enumerate}[label=(\arabic*)]
+\item $v=\sum_j x_j v_j$, $w=\sum_k y_k v_k$ とおけば，双線形性から $b(v,w)=\sum_{j,k}x_j y_k b(v_j,v_k)$ であり，右辺は $[v]_{\mathcal B}^{\mathsf T}B[w]_{\mathcal B}$ に等しい．対称性は任意の $j,k$ で $b(v_j,v_k)=b(v_k,v_j)$ すなわち $B^{\mathsf T}=B$ と同値である．
 \item $[v]_{\mathcal B}=P[v]_{\mathcal B'}$, $[w]_{\mathcal B}=P[w]_{\mathcal B'}$ を (1) に代入すれば $b(v,w)=[v]_{\mathcal B'}^{\mathsf T}(P^{\mathsf T}BP)[w]_{\mathcal B'}$ を得る．
-\item $v\in\operatorname{rad}b\Leftrightarrow[v]^{\mathsf T}B=0\Leftrightarrow B[v]=0$（$B$ 対称の場合；一般には $B^{\mathsf T}[v]=0$）で，$\dim\operatorname{rad}b=n-\rank B$．
+\item $v\in\operatorname{rad}b\Leftrightarrow[v]_{\mathcal B}^{\mathsf T}B=0\Leftrightarrow B^{\mathsf T}[v]_{\mathcal B}=0$ なので，$\dim\operatorname{rad}b=n-\rank B^{\mathsf T}=n-\rank B$．左辺は基底によらず，$\operatorname{rad}b=\{0\}\Leftrightarrow\rank B=n\Leftrightarrow\det B\ne0$．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-線形変換の表現行列は基底変換で $P^{-1}AP$（相似）に，双線形形式の表現行列は $P^{\mathsf T}BP$（合同）に変わる．両者は $P$ が直交行列（$P^{-1}=P^{\mathsf T}$）のときに一致する．この違いのため，「双線形形式の固有値」は内積を固定して初めて意味をもつ．たとえば $B=I_2$ を $P=2I_2$ で合同変換すると $P^{\mathsf T}BP=4I_2$ となり固有値は $1$ から $4$ へ変化する（相似なら $P^{-1}I_2P=I_2$ で不変）．したがって一般の基底変換で保存されるのは固有値の大きさではなく，正・負・零の個数（符号数）だけである（定理~\ref{thm:02-sylvester}）．
+線形変換の表現行列は基底変換で $P^{-1}AP$（相似）に，双線形形式の表現行列は $P^{\mathsf T}BP$（合同）に変わる．両者は $P$ が直交行列（$P^{-1}=P^{\mathsf T}$）のときに一致する．この違いのため，「双線形形式の固有値」は内積を固定して初めて意味をもつ．たとえば $B=I_2$ を $P=2I_2$ で合同変換すると $4I_2$ となり，固有値は $1$ から $4$ に変わる．一般の基底変換で保存されるのは，固有値の正・負・零の個数だけである（定理~\ref{thm:02-sylvester}）．
 \end{remark}
 
 \subsection{対角化と慣性法則}
 
-前小節で見た合同変換のもとで，対称双線形形式が対角化可能であること，正定値形式との同時対角化，および符号数の不変性（Sylvester の慣性法則）を確立し，さらに Hermite 形式と交代双線形形式の標準形まで導く．
+\begin{definition}[定値性]
+\index{せいていち@正定値}\index{はんせいていち@半正定値}\index{ふていち@負定値}\index{ふていち@不定値}%
+$\K=\R$ とする．対称双線形形式 $b$ は，すべての $v\ne0$ について $b(v,v)>0$ のとき\textbf{正定値}，$\ge0$ のとき\textbf{半正定値}，$<0$ のとき\textbf{負定値}，正負両方の値をとるとき\textbf{不定値}であるという．実対称行列 $B$ についても，形式 $v^{\mathsf T}Bv$ がこれらの性質を満たすとき同じ語を用いる．$B$ が半正定値であることは，標準内積をもつ $\R^n$ 上の作用素として $B\ge0$（定義~\ref{def:02-operator-types}）であることにほかならない．
+\end{definition}
 
 \begin{theorem}[対称双線形形式の対角化]\label{thm:02-simultaneous}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item（直交対角化）実内積空間 $(V,\ip\cdot\cdot)$ 上の対称双線形形式 $b$ に対し，$b(e_j,e_k)=\mu_j\delta_{jk}$ を満たす正規直交基底 $(e_j)$ が存在する．行列で言えば，任意の実対称行列 $B$ に対し $P^{\mathsf T}BP$ が対角となる直交行列 $P$ が存在する．
-\item（同時対角化）実線形空間 $V$ 上の二つの対称双線形形式 $a,b$ について，$a$ が正定値（$\forall v\ne0\ a(v,v)>0$）ならば，
+\item（同時対角化）実線形空間 $V$ 上の二つの対称双線形形式 $a,b$ について，$a$ が正定値ならば，
 \[
 a(e_j,e_k)=\delta_{jk},\qquad b(e_j,e_k)=\mu_j\delta_{jk}
 \]
-を満たす基底 $(e_j)$ が存在する．$\mu_j$ は表現行列 $A,B$ について $\det(B-\mu A)=0$ の根（重複を込めて）である．
+を満たす基底 $(e_j)$ が存在する．$\mu_j$ は，$a,b$ の表現行列 $A,B$ についての方程式 $\det(B-\mu A)=0$ の根（重複を込めて）である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item Riesz の表現定理により各 $w$ について $b(\cdot,w)=\ip{\cdot}{Tw}$ となる $Tw$ が定まり，$T$ は線形．$\ip v{Tw}=b(v,w)=b(w,v)=\ip w{Tv}=\ip{Tv}w$ から $T$ は自己共役で，実スペクトル定理（定理~\ref{thm:02-spectral}(2)）の正規直交固有基底 $Te_k=\mu_ke_k$ について $b(e_j,e_k)=\mu_k\delta_{jk}$．
-\item $a$ を内積として (1) を適用する．$\mu$ については，$P^{\mathsf T}AP=I$, $P^{\mathsf T}BP=D$ から $\det(B-\mu A)=\det(P)^{-2}\det(D-\mu I)$．
+\item $a$ を内積として (1) を適用する．$\mu$ については，$P^{\mathsf T}AP=I$, $P^{\mathsf T}BP=D$ から $\det(B-\mu A)=\det(P)^{-2}\det(D-\mu I)$．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[同時対角化における正定値性の必要性]
-定理~\ref{thm:02-simultaneous}(2) で一方の形式に課された正定値性は外せない．たとえば不定値な $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ と退化な $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ に対し，もし可逆な $P$ で $P^{\mathsf T}AP=D_1$，$P^{\mathsf T}BP=D_2$ がともに対角ならば $A^{-1}B=PD_1^{-1}D_2P^{-1}$ が対角化可能になるはずだが，$A^{-1}B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ は冪零で対角化不可能（例~\ref{ex:02-eigen-examples}(2)）であり矛盾する．
+定理~\ref{thm:02-simultaneous}(2) で，$a$ が正定値であるという仮定は外せない．たとえば不定値な $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ と退化な $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ に対し，もし可逆な $P$ で $P^{\mathsf T}AP=D_1$，$P^{\mathsf T}BP=D_2$ がともに対角ならば $A^{-1}B=PD_1^{-1}D_2P^{-1}$ が対角化可能になるはずだが，$A^{-1}B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ は冪零で対角化不可能（例~\ref{ex:02-eigen-examples}(2)）であり矛盾する．
 \end{remark}
 
 \begin{theorem}[Sylvester の慣性法則]\label{thm:02-sylvester}
 \index{Sylvesterのかんせいほうそく@Sylvester の慣性法則}\index{ふごうすう@符号数}%
 $V$ を $n$ 次元実線形空間，$b$ を対称双線形形式とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $b(e_j,e_k)=\epsilon_j\delta_{jk}$, $\epsilon_j\in\{1,-1,0\}$ を満たす基底が存在する．
 \item このような基底における $+1$, $-1$, $0$ の個数 $(p,q,z)$ は基底によらず，
 \begin{align*}
@@ -87,31 +89,44 @@ q&=\max\{\dim U\st b|_{U\times U}\text{ は負定値}\},\qquad z=\dim\operatorna
 $(p,q)$ を $b$ の\textbf{符号数}という（本書では時空計量について負の個数を先に書き $(q,p)$ と記すこともある）．
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 任意の内積を一つとり，定理~\ref{thm:02-simultaneous}(1) で対角化した後，$\mu_j\ne0$ の $e_j$ を $|\mu_j|^{-1/2}$ 倍する．
-\item $z$：$v=\sum c_je_j\in\operatorname{rad}b\Leftrightarrow\forall k\ b(v,e_k)=c_k\epsilon_k=0$ なので $\operatorname{rad}b=\spn\{e_j\st\epsilon_j=0\}$．
-$p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）なので最大値 $\ge p$．逆に $b$ が正定値な部分空間 $U$ について，$N=\spn\{e_j\st\epsilon_j\le0\}$ 上では $b(v,v)=-\sum_{\epsilon_j=-1}c_j^2\le0$ なので $U\cap N=\{0\}$，よって $\dim U+(n-p)\le n$．$q$ も同様．右辺は基底によらないので (2) を得る．
+\item $z$：$v=\sum c_je_j\in\operatorname{rad}b\Leftrightarrow\forall k\ b(v,e_k)=c_k\epsilon_k=0$ なので
+\[
+\operatorname{rad}b=\spn\{e_j\st\epsilon_j=0\}.
+\]
+
+$p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）なので最大値 $\ge p$．逆に $b$ が正定値な部分空間 $U$ について，$N=\spn\{e_j\st\epsilon_j\le0\}$ 上では $b(v,v)=-\sum_{\epsilon_j=-1}c_j^2\le0$ なので $U\cap N=\{0\}$，よって $\dim U+(n-p)\le n$．$q$ も同様．右辺は基底によらないので (2) を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{corollary}\label{cor:02-congruence}
-実対称行列 $B$ はブロック対角行列 $\mathrm{diag}(I_p,-I_q,0_z)$（$0_z$ は $z$ 次零行列）に合同であり，$(p,q,z)$ は $B$ の正・負・零の固有値の個数（重複を込めて）に等しい．二つの実対称行列が合同 $\Leftrightarrow$ 符号数と階数が等しい．
+実対称行列 $B$ はブロック対角行列 $\mathrm{diag}(I_p,-I_q,0_z)$（$0_z$ は $z$ 次零行列）に合同であり，$(p,q,z)$ は $B$ の正・負・零の固有値の個数（重複を込めて）に等しい．二つの $n$ 次実対称行列が合同 $\Leftrightarrow$ 符号数が等しい．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:02-simultaneous}(1) の直交対角化では表現行列は固有値の対角行列で，それを正規化したものが標準形．合同は符号数を保ち（慣性法則），符号数が等しければ同じ標準形に合同である．
 \end{proof}
 
+\begin{definition}[Hermite 形式]\label{def:02-hermitian-form}
+\index{Hermiteけいしき@Hermite 形式}%
+$\K=\C$ とする．写像 $h\colon V\times V\to\C$ が第 1 変数について共役線形，第 2 変数について線形，かつ $h(v,u)=\overline{h(u,v)}$ を満たすとき \textbf{Hermite 形式}という．$h(v,v)$ は実数なので，正定値などの語を対称双線形形式と同様に用いる．Hermite 行列 $H$ については形式 $v^*Hv$ による．
+\end{definition}
+
 \begin{proposition}[Lagrange の平方完成法と Hermite 形式の慣性法則]\label{prop:02-lagrange-hermitian}
-\index{Lagrangeのへいほうかんせいほう@Lagrange の平方完成法}\index{Hermiteけいしき@Hermite 形式}%
-\begin{enumerate}
+\index{Lagrangeのへいほうかんせいほう@Lagrange の平方完成法}%
+\begin{enumerate}[label=(\arabic*)]
 \item （\textbf{Lagrange の平方完成法}）$\mathrm{char}\,\K\ne2$ の体 $\K$ 上の有限次元線形空間 $V$ と対称双線形形式 $b\colon V\times V\to\K$ に対し，固有値・内積を用いずに $b$ の表現行列を対角行列にする基底（$b$-直交基底）を構成できる．
-\item （Hermite 形式の慣性法則）$\K=\C$ 上の写像 $h\colon V\times V\to\C$ が第 1 変数について共役線形，第 2 変数について線形，かつ $h(v,u)=\overline{h(u,v)}$ を満たすとき \textbf{Hermite 形式}という．基底変換行列 $P$ の下で表現行列 $H\defeq(h(v_j,v_k))$ は $P^*HP$ と変換され（この関係を\textbf{$*$-合同}という），$H$ は $\mathrm{diag}(I_p,-I_q,0_z)$ に $*$-合同である．$(p,q,z)$ は基底によらない不変量（符号数）である．
+\item （Hermite 形式の慣性法則）Hermite 形式 $h$ について，基底変換行列 $P$ の下で表現行列 $H\defeq(h(v_j,v_k))$ は $P^*HP$ と変換され（この関係を\textbf{$*$-合同}という），$H$ は $\mathrm{diag}(I_p,-I_q,0_z)$ に $*$-合同である．$(p,q,z)$ は基底によらない（$(p,q)$ を $h$ の符号数という）．$H$ が正定値 $\Leftrightarrow$ $H$ の固有値がすべて正．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $\dim V$ に関する帰納法による．$b\equiv0$ ならば任意の基底が $b$-直交である．$b\not\equiv0$ なら $b(v,v)\ne0$ となる $v\in V$ が存在する（すべての $v$ で $b(v,v)=0$ かつ $b(u,w)\ne0$ なら $b(u+w,u+w)=2b(u,w)\ne0$）．$v^\perp\defeq\{x\in V\st b(v,x)=0\}$ とおくと，任意の $x\in V$ が $x=\frac{b(v,x)}{b(v,v)}v+\bigl(x-\frac{b(v,x)}{b(v,v)}v\bigr)$ と一意に分解されるため $V=\spn(v)\oplus v^\perp$ であり，$v^\perp$ に帰納法を適用すればよい（たとえば $\R^3$ 上の $q(x,y,z)=x^2+2xy+2xz+2yz=(x+y+z)^2-y^2-z^2$ は符号数 $(1,2)$ を与える）．
-\item $[v]_{\mathcal B}=P[v]_{\mathcal B'}$ より $h(u,v)=[u]_{\mathcal B}^* H[v]_{\mathcal B}=[u]_{\mathcal B'}^*(P^*HP)[v]_{\mathcal B'}$．$\C^n$ の標準内積に関して Hermite 行列 $H$ はユニタリ対角化可能（定理~\ref{thm:02-spectral}）で固有値は実数（$\mu_j\in\R$）ゆえ，非零固有値に対応する固有ベクトルを $|\mu_j|^{-1/2}$ 倍すれば表現行列が $\mathrm{diag}(I_p,-I_q,0_z)$ となる．$(p,q,z)$ が表現によらないことは $h(v,v)\in\R$ に対して定理~\ref{thm:02-sylvester}(2) と全く同様の次元評価で示される．
+\begin{enumerate}[label=(\arabic*)]
+\item $\dim V$ に関する帰納法による．$b\equiv0$ ならば任意の基底が $b$-直交である．$b\not\equiv0$ なら $b(v,v)\ne0$ となる $v\in V$ が存在する（すべての $v$ で $b(v,v)=0$ かつ $b(u,w)\ne0$ なら $b(u+w,u+w)=2b(u,w)\ne0$）．$v^\perp\defeq\{x\in V\st b(v,x)=0\}$ とおくと，任意の $x\in V$ が
+\[
+x=\frac{b(v,x)}{b(v,v)}v+\Bigl(x-\frac{b(v,x)}{b(v,v)}v\Bigr)
+\]
+と一意に分解されるため $V=\spn(v)\oplus v^\perp$ であり，$v^\perp$ に帰納法を適用すればよい（たとえば $\R^3$ 上の $q(x,y,z)=x^2+2xy+2xz+2yz=(x+y+z)^2-y^2-z^2$ は符号数 $(1,2)$ を与える）．
+\item $[v]_{\mathcal B}=P[v]_{\mathcal B'}$ より $h(u,v)=[u]_{\mathcal B}^* H[v]_{\mathcal B}=[u]_{\mathcal B'}^*(P^*HP)[v]_{\mathcal B'}$．$\C^n$ の標準内積に関して Hermite 行列 $H$ はユニタリ行列で対角化でき（定理~\ref{thm:02-spectral}），固有値 $\mu_j$ は実数なので，非零固有値に対応する固有ベクトルを $|\mu_j|^{-1/2}$ 倍すれば表現行列が $\mathrm{diag}(I_p,-I_q,0_z)$ となる．$(p,q,z)$ が基底によらないことは，$h(v,v)\in\R$ なので定理~\ref{thm:02-sylvester}(2) と同様に次元を比べて示される．正定値性については，その正規直交固有基底での成分を $c_j$ として $h(v,v)=\sum_j\mu_j|c_j|^2$ による．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -121,29 +136,24 @@ $p$：$P_+=\spn\{e_j\st\epsilon_j=1\}$ 上で $b(v,v)=\sum c_j^2>0$（$v\ne0$）
 \[
 \begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}\oplus 0_z\qquad(2m+z=\dim V,\quad z=\dim\operatorname{rad}\omega)
 \]
-となる $V$ の基底が存在する．とくに，非退化な交代双線形形式が存在すれば $\dim V$ は偶数であり，奇数次の実歪対称行列の行列式は $0$ である．また交代双線形形式の合同類は偶数階数 $2m$ のみで完全に分類される．
+となる $V$ の基底が存在する．とくに，非退化な交代双線形形式が存在すれば $\dim V$ は偶数であり，奇数次の実歪対称行列の行列式は $0$ である．また $V$ 上の二つの交代双線形形式の表現行列は，階数 $2m$ が等しいとき，かつそのときに限り合同である．
 \end{theorem}
 \begin{proof}
-補空間 $W$ をとって $V=W\oplus\operatorname{rad}\omega$ と分解すると $\omega|_{W\times W}$ は非退化（$\operatorname{rad}(\omega|_W)=\{0\}$）である．
+補空間 $W$ をとって $V=W\oplus\operatorname{rad}\omega$ と分解すると $\omega|_{W\times W}$ は非退化である（$w\in W$ について $\omega(w,\cdot)$ が $W$ 上で $0$ ならば $V$ 上でも $0$ なので，$w\in W\cap\operatorname{rad}\omega=\{0\}$）．
 
-$\dim W$ の帰納法で $W$ に基底 $(u_1,\dots,u_m,v_1,\dots,v_m)$ で $\omega(u_i,v_j)=\delta_{ij}$，$\omega(u_i,u_j)=\omega(v_i,v_j)=0$ となるものを構成する．$W=\{0\}$ なら $m=0$．$W\ne\{0\}$ なら $u_1\in W\setminus\{0\}$ をとり，非退化性より $\omega(u_1,v)\ne0$ となる $v\in W$ があるので定数倍して $\omega(u_1,v_1)=1$ とおく（$\omega(u_1,u_1)=0$ より $u_1,v_1$ は一次独立）．このとき $H\defeq\spn(u_1,v_1)$ と $H^\perp\defeq\{w\in W\st\omega(u_1,w)=\omega(v_1,w)=0\}$ について，任意の $w\in W$ は $w=\bigl(\omega(w,v_1)u_1-\omega(w,u_1)v_1\bigr)+w'$（$w'\in H^\perp$）と一意に分解されるので $W=H\oplus H^\perp$ であり，$\omega|_{H^\perp\times H^\perp}$ は非退化（$\operatorname{rad}(\omega|_H)=\{0\}$ と直和による）．$H^\perp$ に帰納法の仮定を適用し，最後に $\operatorname{rad}\omega$ の基底を付け加えればよい．
+$\dim W$ に関する帰納法で，$\omega(u_i,v_j)=\delta_{ij}$，$\omega(u_i,u_j)=\omega(v_i,v_j)=0$ となる $W$ の基底 $(u_1,\dots,u_m,v_1,\dots,v_m)$ を構成する．$W=\{0\}$ なら $m=0$．$W\ne\{0\}$ なら $u_1\in W\setminus\{0\}$ をとり，非退化性より $\omega(u_1,v)\ne0$ となる $v\in W$ があるので，それを定数倍して $\omega(u_1,v_1)=1$ となる $v_1$ をとる（$\omega(u_1,u_1)=0$ より $u_1,v_1$ は一次独立）．このとき $H\defeq\spn(u_1,v_1)$ と $H^\perp\defeq\{w\in W\st\omega(u_1,w)=\omega(v_1,w)=0\}$ について，任意の $w\in W$ は $w=\bigl(\omega(w,v_1)u_1-\omega(w,u_1)v_1\bigr)+w'$（$w'\in H^\perp$）と一意に分解されるので $W=H\oplus H^\perp$ であり，$\omega|_{H^\perp\times H^\perp}$ は非退化（$H$ とも $H^\perp$ とも $\omega$ の値が $0$ になる元は $\operatorname{rad}(\omega|_{W\times W})=\{0\}$ に属する）．$H^\perp$ に帰納法の仮定を適用し，最後に $\operatorname{rad}\omega$ の基底を付け加えればよい．
+
+非退化ならば $z=0$ で $\dim V=2m$ である．奇数次の実歪対称行列の定める形式は交代なので $z>0$，よって行列式は $0$（命題~\ref{prop:02-bilinear-matrix}(3)）．合同な行列の階数は等しく，逆に階数が等しければ同じ標準形に合同である．
 \end{proof}
 
-\begin{definition}[定値性]
-\index{せいていち@正定値}\index{はんせいていち@半正定値}\index{ふていち@負定値}\index{ふていち@不定値}%
-実対称双線形形式（または Hermite 形式）$b$ は，すべての $v\ne0$ について $b(v,v)>0$ のとき\textbf{正定値}，$\ge0$ のとき\textbf{半正定値}，$<0$ のとき\textbf{負定値}，正負両方の値をとるとき\textbf{不定値}であるという．実対称行列 $B$（resp.\ Hermite 行列 $H$）は，対応する形式 $v^{\mathsf T}Bv$（resp.\ $v^*Hv$）がこれらの性質を満たすとき同様に呼び，いずれの場合も正定値 $\Leftrightarrow$ 固有値がすべて正（系~\ref{cor:02-congruence} および定理~\ref{thm:02-spectral}・命題~\ref{prop:02-lagrange-hermitian}(2)）．
-\end{definition}
-
 \begin{example}[Minkowski 形式]
-$\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3,1)$．慣性法則により，どのような基底をとっても「負の方向」は 1 次元しかない：これが時間が 1 次元であることの線形代数的表現である（\chref{ch:39}）．
+$\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3,1)$．慣性法則により，どのような基底をとっても「負の方向」は 1 次元しかない．時間が 1 次元であることは，線形代数ではこのように表される（\chref{ch:39}）．
 \end{example}
 
-\subsection{二次曲面と主軸変換}
-
-直交対角化と符号数の応用として，二次曲線の主軸変換と等位面の幾何的分類，ならびに正定値行列の同値条件（Cholesky 分解を含む）をまとめる．
+\subsection{主軸変換と正定値性の判定}
 
 \begin{example}[主軸変換]
-二次曲線 $5x^2-4xy+8y^2=36$ は $B=\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$ の固有値 $4,9$ と正規直交固有ベクトル $\frac1{\sqrt5}(2,1)$, $\frac1{\sqrt5}(-1,2)$ により，回転した座標 $(X,Y)$ で $4X^2+9Y^2=36$，すなわち半径 $3,2$ の楕円となる．一般に $\R^n$ の二次超曲面 $x^{\mathsf T}Bx=1$ の形状は $B$ の符号数で分類され，主軸は $B$ の固有ベクトルである．
+二次曲線 $5x^2-4xy+8y^2=36$ は $B=\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$ の固有値 $4,9$ と正規直交固有ベクトル $\frac1{\sqrt5}(2,1)$, $\frac1{\sqrt5}(-1,2)$ により，回転した座標 $(X,Y)$ で $4X^2+9Y^2=36$，すなわち半軸の長さが $3,2$ の楕円となる．一般に $\R^n$ の二次超曲面 $x^{\mathsf T}Bx=1$ の形状は $B$ の符号数で分類され，主軸は $B$ の固有ベクトルである．
 \end{example}
 
 正定値形式の主軸変換と不定値 Minkowski 形式の等位面の違いを図~\ref{fig:02-quadratic-forms} に示す．
@@ -176,30 +186,30 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
     \node[font=\scriptsize,blue!75!black,fill=white,inner sep=1pt] at (0,1.55) {時間的 ($-c^2$)};
     \draw[very thick,red!75!black,domain=-1.15:1.15,samples=40] plot ({0.85*cosh(\x)},{0.85*sinh(\x)});
     \draw[very thick,red!75!black,domain=-1.15:1.15,samples=40] plot ({-0.85*cosh(\x)},{0.85*sinh(\x)});
-    \node[font=\scriptsize,red!75!black,anchor=west] at (1.05,0.36) {空間的 ($+c^2$)};
+    \node[font=\scriptsize,red!75!black,anchor=west] at (1.1,0.5) {空間的 ($+c^2$)};
     \node[font=\scriptsize] at (0,-2.35) {$-(x^0)^2+(x^1)^2 = 0,\ \pm c^2$};
   \end{scope}
 \end{tikzpicture}
-\caption{二次形式の符号数 $(p,q)$ と等位面の幾何．(左) 正定値形式（主軸変換）の楕円と固有ベクトルによる主軸 $(X,Y)$．(右) 符号数 $(1,1)$ の Minkowski 形式における光円錐および時間的・空間的双曲線．}\label{fig:02-quadratic-forms}
+\caption{二次形式の符号数 $(p,q)$ と等位面の幾何．(左) 正定値形式の等位面である楕円と，固有ベクトルの方向の主軸 $X,Y$．(右) 符号数 $(1,1)$ の Minkowski 形式における光円錐および時間的・空間的双曲線（$c>0$ は定数）．}\label{fig:02-quadratic-forms}
 \end{figure}
 
 \begin{theorem}[正定値性の判定]\label{thm:02-posdef}
 \index{Choleskyぶんかい@Cholesky 分解}%
 実対称行列 $A\in M_n(\R)$ について次は同値である．
-\begin{enumerate}
-\item[(a)] $A$ は正定値．
-\item[(b)] $A$ の固有値はすべて正．
-\item[(c)] 可逆な $C$ により $A=C^{\mathsf T}C$．
-\item[(d)]（Cholesky 分解）対角成分が正の上三角行列 $R$ により $A=R^{\mathsf T}R$（$R$ は一意）．
+\begin{enumerate}[label=(\alph*)]
+\item $A$ は正定値．
+\item $A$ の固有値はすべて正．
+\item 可逆な $C$ により $A=C^{\mathsf T}C$．
+\item（Cholesky 分解）対角成分が正の上三角行列 $R$ により $A=R^{\mathsf T}R$（$R$ は一意）．
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-\begin{itemize}
+\begin{proof}\leavevmode
+\begin{itemize}[leftmargin=4.5em,labelwidth=4em,align=left]
 \item[(a)$\Leftrightarrow$(b)] 直交対角化 $A=P^{\mathsf T}DP$ で $x^{\mathsf T}Ax=\sum\mu_jy_j^2$（$y=Px$）．
 \item[(b)$\Rightarrow$(c)] 固有値がすべて正なので $\sqrt D\defeq\mathrm{diag}(\sqrt{\mu_1},\dots,\sqrt{\mu_n})$ は実可逆対角行列であり，$C\defeq\sqrt D P$ とおけば $C$ は可逆で $C^{\mathsf T}C=P^{\mathsf T}DP=A$ である．
 \item[(c)$\Rightarrow$(a)] 任意の $x\ne0$ に対し $C$ の可逆性より $Cx\ne0$ ゆえ $x^{\mathsf T}Ax=\norm{Cx}^2>0$ である．
 \item[(c)$\Rightarrow$(d)] $C=QR$（系~\ref{cor:02-qr}）で $C^{\mathsf T}C=R^{\mathsf T}Q^{\mathsf T}QR=R^{\mathsf T}R$．一意性は $R_1^{\mathsf T}R_1=R_2^{\mathsf T}R_2$ から $D\defeq R_2R_1^{-1}=(R_2^{\mathsf T})^{-1}R_1^{\mathsf T}$ が上三角かつ下三角すなわち対角行列であり，さらに $D^{\mathsf T}=R_1R_2^{-1}=D^{-1}$ より各対角成分 $d_i>0$ が $d_i^2=1$ を満たすため $D=I$，すなわち $R_1=R_2$ である．
-\item[(d)$\Rightarrow$(c)] は自明．
+\item[(d)$\Rightarrow$(c)] は自明．\qedhere
 \end{itemize}
 \end{proof}
 
@@ -207,8 +217,8 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 実対称行列 $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ は対角成分がすべて正であるが，$\det A=-3<0$（固有値 $3,-1$）であり $x=(1,-1)^{\mathsf T}$ に対して $x^{\mathsf T}Ax=-2<0$ となるため不定値である．一方 $B=\begin{pmatrix}4&2\\2&5\end{pmatrix}$ は $R=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ により $B=R^{\mathsf T}R$ と Cholesky 分解でき，定理~\ref{thm:02-posdef} から正定値である．
 \end{counterexample}
 
-\begin{physics}[基準振動・Minkowski 計量とシンプレクティック構造]
-多自由度力学系の安定平衡点まわりの微小振動では，運動エネルギー $T=\frac12\dot q^{\mathsf T}M\dot q$（正定値質量行列 $M$）とポテンシャル $V=\frac12 q^{\mathsf T}Kq$ が定理~\ref{thm:02-simultaneous}(2) により同時対角化され，互いに独立な調和振動子（基準モード；固有振動数は $\det(K-\omega^2 M)=0$）へ分解される．また相対性理論（\chref{ch:39}）の Minkowski 計量は符号数 $(3,1)$ の非退化対称双線形形式であり，解析力学の相空間（偶数次元 $2m$）を特徴づけるシンプレクティック形式は定理~\ref{thm:02-alternating-normal} の非退化交代双線形形式にほかならない．
+\begin{physics}[基準振動数と相空間の次元]
+定理~\ref{thm:02-simultaneous}(2) の $a,b$ を運動エネルギーとポテンシャルの二次形式（行列 $M,K$）にとると，基準座標が得られる（章末の物理的解釈，\chref{ch:33}）．基準振動の角振動数 $\omega$ は $\det(K-\omega^2M)=0$ から求まる（演習~\ref{ex:02-s8-modes}）．また解析力学の相空間では，シンプレクティック形式が各点で非退化な交代双線形形式を与える（\chref{ch:34}）．相空間が偶数次元なのは定理~\ref{thm:02-alternating-normal} による．
 \end{physics}
 
 \subsection*{\S\ref{sec:02-8} の演習}
@@ -217,18 +227,18 @@ $\R^4$ 上の $\eta(x,y)=-x^0y^0+x^1y^1+x^2y^2+x^3y^3$ は非退化で $(p,q)=(3
 $q(x,y,z)=xy+yz+zx$ の符号数を求めよ．
 \end{exercise}
 \begin{solution}
-行列 $\frac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$ の固有値は $1,-\frac12,-\frac12$ なので $(p,q)=(1,2)$．
+行列 $\frac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$ の固有値は $1$（固有ベクトル $(1,1,1)$），$-\frac12$（$x+y+z=0$ を満たすベクトル，$2$ 次元）なので $(p,q)=(1,2)$．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s8-minkowski}
 $\R^4$ の Minkowski 形式 $\eta$ について，$\eta(v,v)<0$ のベクトル $v$ の直交補空間 $v^\perp=\{w\st\eta(v,w)=0\}$ 上で $\eta$ は正定値であることを示せ．
 \end{exercise}
 \begin{solution}
-$w\in v^\perp$, $w\ne0$, $\eta(w,w)\le0$ と仮定する．$w=cv$ ならば $0=\eta(v,w)=c\,\eta(v,v)$ から $c=0$ なので $v,w$ は一次独立．$x=\alpha v+\beta w$ について $\eta(x,x)=\alpha^2\eta(v,v)+\beta^2\eta(w,w)\le0$．$\dim\spn(v,w)+3>4$ なので $0\ne x\in\spn(v,w)\cap\spn(e_1,e_2,e_3)$ がとれて $\eta(x,x)>0$ と矛盾．
+$w\in v^\perp$, $w\ne0$, $\eta(w,w)\le0$ と仮定する．$w=cv$ ならば $0=\eta(v,w)=c\,\eta(v,v)$ から $c=0$ なので $v,w$ は一次独立．$x=\alpha v+\beta w$ について $\eta(x,x)=\alpha^2\eta(v,v)+\beta^2\eta(w,w)\le0$．一方，$\{x\st x^0=0\}$ は $3$ 次元で $\dim\spn(v,w)+3>4$ なので，$x^0=0$ を満たす $0\ne x\in\spn(v,w)$ がとれて $\eta(x,x)>0$ となり矛盾．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s8-modes}
-$M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, $K=\begin{pmatrix}2&0\\0&1\end{pmatrix}$ について $\det(K-\omega^2M)=0$ の根を求めよ（二重振り子の基準振動数；単位省略）．
+$M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, $K=\begin{pmatrix}2&0\\0&1\end{pmatrix}$ について $\det(K-\omega^2M)=0$ の根を求めよ（質量と長さの等しい二重振り子の基準振動；重力加速度と長さの比を $1$ とする単位）．
 \end{exercise}
 \begin{solution}
 $(2-2\omega^2)(1-\omega^2)-\omega^4=\omega^4-4\omega^2+2=0$ から $\omega^2=2\pm\sqrt2$．$M,K$ は正定値なので両方正．

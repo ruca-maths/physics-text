@@ -2481,3 +2481,108 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch04/s05` が `ex:01-pointwise-not-uniform`(3) を $\sin(nx)/n$ として引く（実際は $\sin(nx)/\sqrt n$）．`ch03/s00` は逆関数定理を縮小写像の原理から証明すると書くが，`ch03/s04` は Cauchy 列を直接作る．`\chref` の後の空白が印刷される
 - **次セッション開始地点**: `ch02` の Agent 2 から開始
+
+### Batch 123: `ch02/s00.tex`〜`s02.tex`（導入・線形空間・線形写像と行列・双対空間．Gemini の Batch 7 の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch02`）
+- **Open Issues (ch02)**: 0 件（API で実測確認済み）
+- **Base Commit**: 536867f（`review/claude-ch01` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch02_linear_algebra.tex`)**: 略解込み（84 ページ）・略解なし（80 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 19 行；`s01`: 214 行，labels 17；`s02`: 385 行，labels 26）．新設ラベル：なし
+- **主な修正**: 無限次元の注意：「$\K[x]$ 上の微分は全射」は標数 $p$ で偽 → $\R[x]$／二重双対の注意：代数的双対では「全射でない」が正しい／`def:02-field`：$\mathbb F_p$ の逆元の存在の証明がなかった／行列の核・像・階数の定義がなかった／`thm:02-matrix-props`(2)：後の系を黙って使っていた／`cor:02-inj-surj`：行列の可逆性の同値条件と証明／`thm:02-rref`：一意性の理由／`fig:02-first-iso`：$V\to\operatorname{im}T$ の矢印を $T$ としていた → 可換図式に描き直し／M20 の用語についての記述が事実と違った
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 124: `ch02/s03.tex`・`ch02/s04.tex`（行列式・固有値と最小多項式．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch02`）
+- **Open Issues (ch02)**: 0 件（API で実測確認済み）
+- **Base Commit**: 536867f（`review/claude-ch01` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch02_linear_algebra.tex`)**: 略解込み（84 ページ）・略解なし（80 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s03`: 327 行，labels 17；`s04`: 357 行，labels 23）．新設ラベル：`prop:02-cauchy-binet`，`rem:02-det-ring`
+- **主な修正**: `cor:02-det-row-ops`：対角成分の積に変形の因子を「掛ける」→「割る」／`def:02-charpoly`：$\K[z]$ 上の行列式の乗法性の根拠がなかった → `rem:02-det-ring`／根・重複度が未定義／`ex:02-eigen-examples`(3) の固有ベクトル／`thm:02-fta`：複素平面での連続性に 1 変数実関数の命題を引いていた／最小多項式と核の分解を使う所の直前へ移動，`prop:02-real-upper-tri` を最小多項式なしで証明／`ex:02-s4-minpoly`：直前の例と同じ → 差し替え／Slater 行列式の参照先（`ch61`）／`prop:02-cauchy-binet`（`ch85` が使う）を証明つきで追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 125: `ch02/s05.tex`・`ch02/s06.tex`（Jordan 標準形・内積空間．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch02`）
+- **Open Issues (ch02)**: 0 件（API で実測確認済み）
+- **Base Commit**: 536867f（`review/claude-ch01` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch02_linear_algebra.tex`)**: 略解込み（84 ページ）・略解なし（80 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 206 行，labels 12；`s06`: 265 行，labels 15）．新設ラベル：`cex:02-jordan-chevalley`
+- **主な修正**: `thm:02-gen-eigen`：「相異なる固有値の全体」でないと偽／`prop:02-real-jordan`：実 Jordan 鎖がとれる根拠と，$\C$ 上の基底にもなる理由／不安定性の注意：Hermite 作用素の縮退では $\sqrt\varepsilon$ の応答は出ない／`cor:02-hadamard`：等号条件を必要十分に／`thm:02-projection`(2)：$P_U^2=P_U=P_U^*$ の証明がなかった／なす角の定義，外積の面積・Jacobi 恒等式（後の章が引く）／`ex:02-s6-gram`：略解が後の節を使っていた／Legendre 多項式の参照先
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 126: `ch02/s07.tex`・`ch02/s08.tex`（スペクトル定理・双線形形式．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch02`）
+- **Open Issues (ch02)**: 0 件（API で実測確認済み）
+- **Base Commit**: 536867f（`review/claude-ch01` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch02_linear_algebra.tex`)**: 略解込み（84 ページ）・略解なし（80 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s07`: 376 行，labels 19；`s08`: 245 行，labels 14）．新設ラベル：`def:02-hermitian-form`
+- **主な修正**: `thm:02-svd`(2)：$r=\operatorname{rank}T$ と特異値の一意性の証明がなかった／定値性の定義が，使う定理より後にあった／命題の中の Hermite 形式の定義を独立／`thm:02-alternating-normal`：非退化性の理由が合っていなかった，「とくに」以下の証明がなかった／`cor:02-svd-apps`(3)：後の節のトレースを使わない証明に／`cor:02-commuting-normal` を関数計算の直後へ／`fig:02-operator-classes`：正かつユニタリな $\mathrm{id}$ が図と合わなかった／擬似逆行列の例を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 127: `ch02/s09.tex`・`ch02/s10.tex`・`ch02/s99.tex`（行列の指数関数・固有値の変分原理と摂動・章末．再校閲）【ch02 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch02`）
+- **Open Issues (ch02)**: 0 件（API で実測確認済み）
+- **Base Commit**: 536867f（`review/claude-ch01` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch02_linear_algebra.tex`)**: 略解込み（84 ページ）・略解なし（80 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s09`: 346 行，labels 19；`s10`: 225 行，labels 13；`s99`: 156 行，labels 11）．新設ラベル：なし
+- **主な修正**: Lie--Trotter の前の文・`rem:02-counter`(3)：「非可換なら $e^Ae^B\ne e^{A+B}$」は偽（$\mathrm{diag}(0,2\pi\ii)$ の例）→「とは限らない」／縮退の注意・`ex:02-s10-degenerate`：$V$ は固有空間を保たない → $PVP$／交換子の注意：トレースの議論だけでは非有界性は出ない（`ch57`）／「ノルム」の定義を使う所の前へ／慣性テンソルが正定値になる条件／二次補正は「つねに引き下げる」→「$0$ 以下」／`thm:02-minmax` 第 2 式の番号の読み替え／文献欄：min-max 原理は M51 でなく M52，M20 に慣性主軸はない
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch85/s06` は Cauchy--Binet の公式を名前だけで使うので `prop:02-cauchy-binet` を，`ch28/s02` は `rem:02-det-ring` を引ける．`ch03`・`ch05`・`ch08` の章末の M20 の説明は要確認（M20 は「線形独立」を使い，慣性主軸はない）
+- **次セッション開始地点**: `ch03` の Agent 2 から開始
