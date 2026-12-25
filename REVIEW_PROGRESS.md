@@ -2271,3 +2271,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Breitenlohner--Freedman 1982 と Ishibashi--Wald 2004 は `refs.bib` にも手元にもなく，原文と照合していない（質量による場合分けは本文の式から導いた）
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `rem:14-friedrichs-hyp` が時間に依存する係数の場合に引く `R12` \S2 には該当する定理が見当たらない（`R22` \S3.7 が合う）．`ch14` の番で直す．「光円錐」と「光錐」が章によって混在している
 - **次セッション開始地点**: `ch44` の Agent 2 から開始
+
+### Batch 113: `ch44/s00.tex`〜`s08.tex`・`s99.tex`（章全体），`ch42/s04b.tex` の参照先 1 か所（印刷番号は第 47 章．3+1 分解・Gauss--Codazzi 方程式と拘束方程式・波動ゲージ・局所存在・ゲージ条件の伝播・極大発展・共形法・宇宙検閲仮説）【ch44 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch44`）
+- **Open Issues (ch44)**: 0 件（API で実測確認済み）
+- **Base Commit**: 9931f52（`review/claude-ch43` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch44_einstein_cauchy_problem.tex`)**: 略解込み（18 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`ch44/s00`: 14 行；`ch44/s01`: 64 行，labels 7；`ch44/s02`: 145 行，labels 10；`ch44/s03`: 54 行，labels 5；`ch44/s04`: 27 行，labels 3；`ch44/s05`: 43 行，labels 4；`ch44/s06`: 22 行，labels 4；`ch44/s07`: 101 行，labels 8；`ch44/s08`: 74 行，labels 5；`ch44/s99`: 87 行，labels 6）．新設ラベル：`rem:44-adm-hyperbolicity`，`rem:44-adm-hamiltonian`，`rem:44-em-well-posed`，`ex:44-brill-lindquist`，`ex:44-flat-torus-cmc`
+- **主な修正**: 拘束方程式は「時間微分を含まない」でなく「計量の 2 階の時間微分を含まない」／$h_{ij}$ に共役な運動量は $K_{ij}$ でなく $\frac{\sqrt{\det h}}{16\pi G}(K^{ij}-(\operatorname{tr}K)h^{ij})$／`prop:44-em-constraints`(1)：運動量密度の符号／`ex:44-minkowski-hyperboloid-data`(2)：双曲面データの極大発展は Minkowski 時空全体でなく $I^+(0)$／`rem:44-adm-hyperbolicity`：拘束方程式で組み替えれば適切になる，は誤り（線形化した拘束を満たす解も微分を 1 階失う）／`thm:44-geometric-uniqueness`：貼り合わせで近傍の幅が $0$ になりえた，解の一意性の根拠／`thm:44-isenberg`：「分類される」だけの主張を必要十分条件に／強宇宙検閲仮説の定義に $\Sigma$ の仮定，Dafermos--Luk の結果の仮定／極大発展の Hausdorff 性の説明／`ex:44-end-schwarzschild-data`：反転は二つの端を入れ替える／s02 の順序を「拘束 → 初期データ → 例 → Einstein--Maxwell → 発展方程式」に，重複する注意をまとめた／`fig:44-adm-lapse-shift`（法線），`fig:44-cosmic-censorship`（Cauchy 地平面の向き）／引用：2005--2013 年の文献から 2015 年以後の結果を引いていた（$L^2$ 曲率，Sbierski，Dafermos--Luk）→ 著者と年に，定理番号を明記
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch45/s07` の `thm:45-positive-mass` は $T(n,\partial_i)$ を運動量密度とよび，本章と逆符号（$|j|$ しか使わないので結論は同じ）．`fig:45b-adm-bondi-mass` は $\mathscr I^+$，本文は $\mathcal I^+$
+- **次セッション開始地点**: `ch45` の Agent 2 から開始
