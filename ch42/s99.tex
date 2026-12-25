@@ -1,17 +1,14 @@
 \section*{物理的解釈・注意と反例}
 
 \begin{physics}
-\textbf{重力は時空の曲率.}
-一般相対論では重力は力ではなく，自由落下は測地線運動であり，潮汐力が曲率（測地線偏差）として現れる．物質は Einstein 方程式を通じて時空を曲げ，時空の曲率が物質の運動を決める．$\nabla\cdot T=0$ は特殊相対論の局所保存則の一般化であるが，曲がった時空では\emph{大域的な}エネルギー保存則は一般に存在しない（Killing ベクトル場がある場合を除く）．
-
-\textbf{観測的検証と厳密解.}
-幾何学化された Einstein 方程式の弱場極限（Newton 理論・重力波），球対称解・FLRW 宇宙論，水星の近日点移動・光の湾曲・重力赤方偏移・Shapiro 遅延などの精密観測検証，ならびに恒星平衡の TOV 限界は次章 \chref{ch:42b} で展開する．
+\textbf{局所保存則と大域的なエネルギー.}
+$\nabla\cdot T=0$ は特殊相対論の局所保存則の一般化であるが，曲がった時空では\emph{大域的な}エネルギー保存則は一般に存在しない．Killing ベクトル場 $\xi$ があれば，$T$ の対称性から $\nabla_\mu(T^{\mu\nu}\xi_\nu)=T^{\mu\nu}\nabla_\mu\xi_\nu=0$ となり，保存カレント $T^{\mu\nu}\xi_\nu$ が得られる．$\xi$ が時間的なら，これがエネルギーの保存を表す．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:42-counter}
-\begin{enumerate}
-\item \emph{Einstein 方程式から $\nabla\cdot T=0$ が出るが，逆は成り立たない.} $\nabla\cdot T=0$ を満たす $T$ と任意の計量の組は一般に Einstein 方程式を満たさない．
-\item \emph{Einstein--Maxwell 系のスカラー曲率.} 4 次元では電磁場のエネルギー運動量テンソルがトレースレス（命題~\ref{prop:42-em-stress-energy}(2)）であるため，強い電磁場が存在しても $\Lambda=0$ の電磁真空解はスカラー曲率 $R=0$ を保つ（一般次元 $n\neq 4$ ではこの共形不変性は破れる；演習~\ref{ex:42-end-em-trace}）．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Einstein 方程式から $\nabla\cdot T=0$ が出るが，逆は成り立たない.} $\nabla\cdot T=0$ を満たす $T$ と任意の計量の組は一般に Einstein 方程式を満たさない．例えば Minkowski 計量 $\eta$ と静止した一様な塵 $T=\rho\,\dd t\otimes\dd t$（$\rho>0$ は定数）では，左辺は $\Lambda\eta$ で，どの $\Lambda$ についても $8\pi G\,T$ に等しくない．
+\item \emph{スカラー曲率が $0$ でも真空とは限らない.} $\Lambda=0$ の電磁真空解では $R=0$ である（命題~\ref{prop:42-em-stress-energy}(2)）が，$F\ne0$ の点では $\operatorname{Ric}=8\pi G\,T^{\mathrm{EM}}\ne0$ である（命題~\ref{prop:42-em-energy-conditions} の証明の $T^{\mathrm{EM}}_{00}>0$）．
 \end{enumerate}
 \end{remark}
 
@@ -21,42 +18,48 @@
 任意の次元 $n\ge 2$ の Lorentz 多様体 $(M,g)$ において，電磁場のエネルギー運動量テンソル $T^{\mathrm{EM}}_{\mu\nu}=F_{\mu\alpha}F_\nu{}^\alpha-\frac14 g_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}$ のトレース $g^{\mu\nu}T^{\mathrm{EM}}_{\mu\nu}$ を計算し，$n=4$ のときに限り恒等的に $0$ となることを確かめよ．
 \end{exercise}
 \begin{solution}
-$g^{\mu\nu}g_{\mu\nu}=n$ を用いて縮約をとると，$g^{\mu\nu}T^{\mathrm{EM}}_{\mu\nu}=F_{\mu\alpha}F^{\mu\alpha}-\frac{n}{4}F_{\alpha\beta}F^{\alpha\beta}=\bigl(1-\frac{n}{4}\bigr)F_{\alpha\beta}F^{\alpha\beta}$ となる．$F\ne 0$ で $F^2\ne 0$ となる一般の電磁場に対し，係数 $1-\frac{n}{4}$ が $0$ となるのは時空次元 $n=4$ のときに限られる（\chref{ch:40} 補題~\ref{lem:40-hodge-conformal} で $\star$ の共形重み $n-2k$ が $k=2$ に対し $n=4$ で消えることと表裏一体の現象である）．
+$g^{\mu\nu}g_{\mu\nu}=n$ を用いて縮約をとると，$g^{\mu\nu}T^{\mathrm{EM}}_{\mu\nu}=F_{\mu\alpha}F^{\mu\alpha}-\frac{n}{4}F_{\alpha\beta}F^{\alpha\beta}=\bigl(1-\frac{n}{4}\bigr)F_{\alpha\beta}F^{\alpha\beta}$ となる．$F_{\alpha\beta}F^{\alpha\beta}\ne0$ となる $F$ があるので，これが恒等的に $0$ となるのは $n=4$ のときに限る（\chref{ch:40} 補題~\ref{lem:40-hodge-conformal} で，$\star$ の共形重み $n-2k$ が $k=2$ に対し $n=4$ で $0$ となることに対応する）．
 \end{solution}
 
 \begin{exercise}\label{ex:42-end-einstein-tensor-uniqueness}
-定理~\ref{thm:42-bianchi-conservation} に関連して，定数 $a,b\in\R$ に対し $E_{\mu\nu}\defeq R_{\mu\nu}+a R g_{\mu\nu}+b g_{\mu\nu}$ とおく．縮約 Bianchi 恒等式 $\nabla^\mu R_{\mu\nu}=\frac12\nabla_\nu R$ を用いて，すべての計量 $g$ で $\nabla^\mu E_{\mu\nu}=0$ が成り立つための必要十分条件が $a=-\frac12$ であることを確かめよ（また $R$ が定数でない計量では $a\neq-\frac12$ で保存則が破れることを注意せよ）．
+定理~\ref{thm:42-bianchi-conservation} に関連して，定数 $a,b\in\R$ に対し $E_{\mu\nu}\defeq R_{\mu\nu}+a R g_{\mu\nu}+b g_{\mu\nu}$ とおく．縮約 Bianchi 恒等式 $\nabla^\mu R_{\mu\nu}=\frac12\nabla_\nu R$ を用いて，すべての計量 $g$ で $\nabla^\mu E_{\mu\nu}=0$ が成り立つための必要十分条件が $a=-\frac12$ であることを確かめよ．
 \end{exercise}
 \begin{solution}
 $\nabla g=0$ により $\nabla^\mu(b g_{\mu\nu})=0$ であり，$\nabla^\mu(a R g_{\mu\nu})=a\nabla_\nu R$ である．縮約 Bianchi 恒等式と合わせると
 \[
 \nabla^\mu E_{\mu\nu}=\nabla^\mu R_{\mu\nu}+a\nabla_\nu R=\Bigl(\frac12+a\Bigr)\nabla_\nu R
 \]
-となる．任意の滑らかな計量（特にスカラー曲率 $R$ が定数でない計量）について右辺が恒等的に $0$ であることは $\frac12+a=0$ すなわち $a=-\frac12$ と同値である（$b$ は任意の定数でよく，これが宇宙項 $\Lambda$ に対応する）．
+となる．スカラー曲率 $R$ が定数でない計量があるので，すべての計量で右辺が $0$ となることは $\frac12+a=0$，すなわち $a=-\frac12$ と同値である（$b$ は任意の定数でよく，これが宇宙項 $\Lambda$ に対応する）．
 \end{solution}
 
 \begin{exercise}\label{ex:42-end-energy-conditions-sep}
-定義~\ref{def:42-energy-conditions} の $4$ つのエネルギー条件（WEC, NEC, SEC, DEC）が真に異なる条件であることを，完全流体 $T=(\rho+p)u^\flat\otimes u^\flat+p g$（$\rho>0$，状態方程式 $p=w\rho$）および命題~\ref{prop:42-fluid-energy} を用いて，具体的な $w\in\R$ の値を挙げて示せ：
-\begin{enumerate}
-\item DEC, WEC, NEC は成り立つが SEC は破れる例（例：宇宙項 $w=-1$ やクインテッセンス $-\frac13>w>-1$）．
+定義~\ref{def:42-energy-conditions} の 4 つのエネルギー条件が互いに異なる条件であることを，完全流体 $T=(\rho+p)u^\flat\otimes u^\flat+p g$（$\rho>0$，状態方程式 $p=w\rho$）および命題~\ref{prop:42-fluid-energy} を用いて，次の例を与える $w\in\R$ の値を具体的に挙げて示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item DEC, WEC, NEC は成り立つが SEC は破れる例（宇宙項 $w=-1$，クインテッセンス $-1<w<-\frac13$ など）．
 \item SEC, WEC, NEC は成り立つが DEC は破れる例（超硬質流体 $w>1$）．
 \item WEC, NEC, SEC, DEC がすべて破れる例（ファントムエネルギー $w<-1$）．
 \end{enumerate}
-さらに，負の宇宙定数 $\Lambda<0$ に相当する真空寄与 $T^{(\Lambda)}=-\frac{\Lambda}{8\pi G}g$（$\rho<0, p=-\rho>0$）では NEC は等号で成り立つが WEC と DEC が破れ，SEC は成り立つことを確かめよ．
+さらに，負の宇宙定数 $\Lambda<0$ の項を物質とみなした $T^{(\Lambda)}=-\frac{\Lambda}{8\pi G}g$（$\rho<0, p=-\rho>0$）では NEC は等号で成り立つが WEC と DEC が破れ，SEC は成り立つことを確かめよ．
 \end{exercise}
 \begin{solution}
 命題~\ref{prop:42-fluid-energy} に $p=w\rho$（$\rho>0$）を代入すると，NEC $\iff 1+w\ge 0$，WEC $\iff 1+w\ge 0$，SEC $\iff w\ge -\frac13$，DEC $\iff |w|\le 1$ となる．
+
 (1) $w=-1$（$\Lambda>0$ に相当）または $w=-\frac12$ をとると，$|w|\le 1$ かつ $1+w\ge 0$ より DEC, WEC, NEC はすべて成り立つが，$1+3w<0$ ゆえ SEC は破れる（宇宙の加速膨張を起こす）．
-(2) $w=2$ をとると，$1+w=3\ge 0$ かつ $1+3w=7\ge 0$ より SEC, WEC, NEC は成り立つが，$|w|=2>1$ ゆえ DEC（エネルギー流の因果性，音速 $\sqrt{\dd p/\dd\rho}=\sqrt{2}>1$）は破れる．
-(3) $w=-2$ をとると，$1+w=-1<0$ ゆえ NEC も WEC も SEC も DEC もすべて破れる．
-最後に $\Lambda<0$ に相当する $T^{(\Lambda)}=-\frac{\Lambda}{8\pi G}g$ は形式的に $\rho=\frac{\Lambda}{8\pi G}<0$，$p=-\rho>0$ の完全流体である．このとき $\rho+p=0$ より NEC は成り立つ（$T^{(\Lambda)}(k,k)=0$）が，$\rho<0$ より WEC と DEC は破れる一方，$\rho+3p=-2\rho>0$ より SEC は成立する（反 de Sitter 時空は SEC を満たすが WEC を満たさない幾何学と等価である）．
+
+(2) $w=2$ をとると，$1+w=3\ge 0$ かつ $1+3w=7\ge 0$ より SEC, WEC, NEC は成り立つが，$|w|=2>1$ ゆえ DEC は破れる（このとき音速 $\sqrt{\dd p/\dd\rho}=\sqrt{2}$ も $1$ を超える）．
+
+(3) $w=-2$ をとると，$1+w=-1<0$ ゆえ NEC, WEC, SEC, DEC はすべて破れる．
+
+最後に，$\Lambda<0$ のときの $T^{(\Lambda)}=-\frac{\Lambda}{8\pi G}g$ は $\rho=\frac{\Lambda}{8\pi G}<0$，$p=-\rho>0$ の完全流体である．このとき $\rho+p=0$ より NEC は成り立つ（$T^{(\Lambda)}(k,k)=0$）が，$\rho<0$ より WEC と DEC は破れる一方，$\rho+3p=-2\rho>0$ より SEC は成り立つ（反 de Sitter 時空の場合にあたる）．
 \end{solution}
 
 \begin{exercise}\label{ex:42-end-ghy-flat-cylinder}
-4 次元平坦 Minkowski 時空 $\R^{1,3}$（計量 $g=-\dd t^2+\dd r^2+r^2(\dd\vartheta^2+\sin^2\vartheta\,\dd\phi^2)$）内の有限円柱領域 $D=[t_1,t_2]\times\overline{B_R(0)}$（$t_1<t_2$，$R>0$）を考える（角を無視し，空間的蓋 $\Sigma_\pm\defeq\{t_\pm\}\times B_R(0)$ と時間的側面 $\Sigma_R\defeq[t_1,t_2]\times\partial B_R(0)$ に分けて評価する）．定義~\ref{def:42-ghy} に従い，$\Sigma_\pm$ および $\Sigma_R$ 上の外向き単位法線 $n$（$\varepsilon=g(n,n)$），第二基本形式 $K_{\mathrm{II}}$，平均曲率 $K$ を計算し，側面 $\Sigma_R$ の Gibbons--Hawking--York 境界項が $\frac{1}{8\pi G}\int_{\Sigma_R}\varepsilon K\,\mathrm{vol}_\gamma=\frac{R(t_2-t_1)}{G}$ となることを示せ．
+4 次元平坦 Minkowski 時空 $\R^{1,3}$（計量 $g=-\dd t^2+\dd r^2+r^2(\dd\vartheta^2+\sin^2\vartheta\,\dd\phi^2)$）内の有限円柱領域 $D=[t_1,t_2]\times\overline{B_R(0)}$（$t_1<t_2$，$R>0$）を考える（角を無視し，空間的蓋 $\Sigma_-\defeq\{t_1\}\times B_R(0)$, $\Sigma_+\defeq\{t_2\}\times B_R(0)$ と時間的側面 $\Sigma_R\defeq[t_1,t_2]\times\partial B_R(0)$ に分けて評価する）．定義~\ref{def:42-ghy} に従い，$\Sigma_\pm$ および $\Sigma_R$ 上の外向き単位法線 $n$（$\varepsilon=g(n,n)$），第二基本形式 $K_{\mathrm{II}}$，平均曲率 $K$ を計算し，側面 $\Sigma_R$ の Gibbons--Hawking--York 境界項が $\frac{1}{8\pi G}\int_{\Sigma_R}\varepsilon K\,\mathrm{vol}_\gamma=\frac{R(t_2-t_1)}{G}$ となることを示せ．
 \end{exercise}
 \begin{solution}
-空間的境界 $\Sigma_+=\{t=t_2\}$（および $\Sigma_-=\{t=t_1\}$）では外向き単位法線は $n=\pm\partial_t$（$\varepsilon=-1$）であり，Minkowski 座標では $\nabla\partial_t=0$ ゆえ $K_{\mathrm{II}}=0$，$K=0$ となる（境界寄与は $0$）．時間的側面 $\Sigma_R=\{r=R\}$ では外向き単位法線は $n=\partial_r$（$\varepsilon=+1$）であり，誘導計量は $\gamma=-\dd t^2+R^2(\dd\vartheta^2+\sin^2\vartheta\,\dd\phi^2)$，体積形式は $\mathrm{vol}_\gamma=R^2\sin\vartheta\,\dd t\wedge\dd\vartheta\wedge\dd\phi$ である．極座標の Christoffel 記号（$\Gamma^\vartheta_{r\vartheta}=\Gamma^\phi_{r\phi}=\frac{1}{r}$，$\Gamma^t_{rt}=0$ 等）あるいは Lie 微分 $K_{\mathrm{II}}=\frac12\mathcal L_{\partial_r}g|_{T\Sigma_R}$ を用いると，
+空間的境界 $\Sigma_+=\{t=t_2\}$（および $\Sigma_-=\{t=t_1\}$）では外向き単位法線は $n=\pm\partial_t$（$\varepsilon=-1$）であり，Minkowski 座標では $\nabla\partial_t=0$ ゆえ $K_{\mathrm{II}}=0$，$K=0$ となる（境界寄与は $0$）．
+
+時間的側面 $\Sigma_R=\{r=R\}$ では外向き単位法線は $n=\partial_r$（$\varepsilon=+1$）であり，誘導計量は $\gamma=-\dd t^2+R^2(\dd\vartheta^2+\sin^2\vartheta\,\dd\phi^2)$，体積要素は $R^2\sin\vartheta\,\dd t\,\dd\vartheta\,\dd\phi$ である．極座標の Christoffel 記号（$\Gamma^\vartheta_{r\vartheta}=\Gamma^\phi_{r\phi}=\frac{1}{r}$，$\Gamma^t_{rt}=0$ 等）あるいは Lie 微分 $K_{\mathrm{II}}=\frac12\mathcal L_{\partial_r}g|_{T\Sigma_R}$ を用いると，
 \[
 K_{\mathrm{II}}(\partial_t,\partial_t)=0,\qquad K_{\mathrm{II}}(\partial_\vartheta,\partial_\vartheta)=R,\qquad K_{\mathrm{II}}(\partial_\phi,\partial_\phi)=R\sin^2\vartheta
 \]
@@ -64,25 +67,26 @@ K_{\mathrm{II}}(\partial_t,\partial_t)=0,\qquad K_{\mathrm{II}}(\partial_\varthe
 \[
 \frac{1}{8\pi G}\int_{\Sigma_R}(+1)\cdot\frac{2}{R}\cdot R^2\sin\vartheta\,\dd t\,\dd\vartheta\,\dd\phi=\frac{1}{8\pi G}\cdot\frac{2}{R}\cdot 4\pi R^2(t_2-t_1)=\frac{R(t_2-t_1)}{G}
 \]
-となる（平坦時空でも $R\to\infty$ で発散するため，漸近的平坦時空の作用を有限にするには背景 Minkowski 境界項の差し引きが必要となる）．
+となる（平坦な時空でも $R\to\infty$ で発散するので，漸近的平坦時空の作用を有限にするには，Minkowski 時空での境界項を差し引く必要がある）．
 \end{solution}
 
 \begin{exercise}\label{ex:42-end-variable-lambda-dust}
 Einstein 方程式 $G_{\mu\nu}+\Lambda(x)g_{\mu\nu}=8\pi G\,T_{\mu\nu}$ において，宇宙定数 $\Lambda$ を時空点に依存する滑らかな関数 $\Lambda\in C^\infty(M)$ に置き換えた方程式を考える．
-\begin{enumerate}
-\item 定理~\ref{thm:42-bianchi-conservation}（$\nabla^\mu G_{\mu\nu}=0$）を用いて，$\nabla^\mu T_{\mu\nu}=\frac{1}{8\pi G}\nabla_\nu\Lambda$ を示せ．とくに真空（$T_{\mu\nu}=0$）かつ $M$ が連結ならば $\Lambda$ は定数でなければならないことを結論せよ．
+\begin{enumerate}[label=(\arabic*)]
+\item 定理~\ref{thm:42-bianchi-conservation}（$\nabla^\mu G_{\mu\nu}=0$）を用いて，$\nabla^\mu T_{\mu\nu}=\frac{1}{8\pi G}\nabla_\nu\Lambda$ を示せ．特に真空（$T_{\mu\nu}=0$）かつ $M$ が連結ならば $\Lambda$ は定数でなければならないことを結論せよ．
 \item 塵 $T=\rho\,u^\flat\otimes u^\flat$（$\rho>0$，$g(u,u)=-1$）がこの方程式を満たすとき，定理~\ref{thm:42-dust-geodesic} と比較して 4 元加速度が $\rho\nabla_u u=\frac{1}{8\pi G}\bigl(\nabla\Lambda+(\nabla_u\Lambda)u\bigr)$ となることを導け．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
 (1) $G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G T_{\mu\nu}$ の両辺に共変発散 $\nabla^\mu$ を作用させると，$\nabla^\mu G_{\mu\nu}=0$（定理~\ref{thm:42-bianchi-conservation}）および $\nabla^\mu(\Lambda g_{\mu\nu})=g_{\mu\nu}\nabla^\mu\Lambda=\nabla_\nu\Lambda$ により $\nabla_\nu\Lambda=8\pi G\,\nabla^\mu T_{\mu\nu}$，すなわち $\nabla^\mu T_{\mu\nu}=\frac{1}{8\pi G}\nabla_\nu\Lambda$ を得る．真空 $T=0$ では $\dd\Lambda=0$ となり，連結多様体 $M$ 上で $\Lambda$ は定数である．
-(2) $T^{\mu\nu}=\rho u^\mu u^\nu$ の発散は $\nabla_\mu(\rho u^\mu)u^\nu+\rho(\nabla_u u)^\nu=\frac{1}{8\pi G}\nabla^\nu\Lambda$ である．命題~\ref{prop:42-fluid-motion} の証明と同様に $u_\nu$ を縮約すると，$g(u,u)=-1$ と $g(u,\nabla_u u)=0$ から $-\nabla_\mu(\rho u^\mu)=\frac{1}{8\pi G}\nabla_u\Lambda$ を得る．これを元の式に戻せば $\rho\nabla_u u=\frac{1}{8\pi G}\bigl(\nabla\Lambda+(\nabla_u\Lambda)u\bigr)$ を得る（有効圧力 $p_{\mathrm{eff}}=-\frac{\Lambda}{8\pi G}$ の勾配の $u$ に直交する射影 $-\bigl(\nabla p_{\mathrm{eff}}+(\nabla_u p_{\mathrm{eff}})u\bigr)$ に等しい）．
+
+(2) $T^{\mu\nu}=\rho u^\mu u^\nu$ の発散は $\nabla_\mu(\rho u^\mu)u^\nu+\rho(\nabla_u u)^\nu=\frac{1}{8\pi G}\nabla^\nu\Lambda$ である．命題~\ref{prop:42-fluid-motion} の証明と同様に $u_\nu$ と縮約すると，$g(u,u)=-1$ と $g(u,\nabla_u u)=0$ から $-\nabla_\mu(\rho u^\mu)=\frac{1}{8\pi G}\nabla_u\Lambda$ を得る．これを元の式に戻せば $\rho\nabla_u u=\frac{1}{8\pi G}\bigl(\nabla\Lambda+(\nabla_u\Lambda)u\bigr)$ となる（右辺は，有効圧力 $p_{\mathrm{eff}}=-\frac{\Lambda}{8\pi G}$ による圧力勾配の項 $-\bigl(\nabla p_{\mathrm{eff}}+(\nabla_u p_{\mathrm{eff}})u\bigr)$ に等しい）．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{R08}（主）：一般相対論の公理の設定，Newton--Cartan 理論との関係，Geroch--Jang の定理（\RLabel{引用}）．
-\item \cite{R21}：Lovelock の定理，Kruskal 時空の延長不可能性，Geroch--Jang の定理と自己力（\RLabel{引用}）．\cite{R06}, \cite{R02}, \cite{R01}, \cite{R03}：一般相対論の標準的な教科書（GHY 境界項や線形化重力波を含む）．\cite{R05}：ADM 形式と GHY 境界項の 3+1 分解．
-\item \cite{R28}：Einstein の原論文とホール論法（\RLabel{引用}）．\cite{R31}, \cite{R30}, \cite{R23}, \cite{R24}, \cite{R25}：歴史と観測的検証．
+\item \cite{R08}（主）：一般相対論の公理の設定，Geroch--Jang の定理と Ehlers--Geroch の定理（\RLabel{引用}）．
+\item \cite{R02}：Lovelock の定理（\RLabel{引用}），GHY 境界項とその 3+1 分解（\S20.5, \S21.2），角の項．\cite{R05}：ADM 形式（\S4.5）．\cite{R06}, \cite{R01}, \cite{R03}, \cite{R21}：一般相対論の標準的な教科書．
+\item \cite{R28}：Einstein の原論文，点一致論法（\RLabel{引用}）．
 \item 併読を勧める標準的な教科書：\cite{B10}, \cite{B12}, \cite{B68}, \cite{B69}, \cite{R32}, \cite{R33}, \cite{R34}, \cite{R35}．
 \end{itemize}

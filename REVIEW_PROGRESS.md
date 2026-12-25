@@ -2187,3 +2187,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch43/s08` の「時間関数の存在と安定因果性の同値性」は `R11` にない（`prop:41-stable-temporal` を引く）
 - **次セッション開始地点**: `ch42` の Agent 2 から開始
+
+### Batch 109: `ch42/s00.tex`〜`ch42/s04.tex`・`ch42/s04b.tex`・`ch42/s07.tex`・`ch42/s08.tex`・`ch42/s99.tex`（印刷番号は第 44 章．一般相対論の公理・物質のエネルギー運動量テンソル・Einstein--Hilbert 作用と GHY 境界項・エネルギー条件・Einstein--Maxwell 系・ホール論法・測地線原理・章末．`ch42/s05`・`s06`・`s09`・`s10` は `ch42b` に印刷されるので次のバッチ）【ch42 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch42`）
+- **Open Issues (ch42)**: 0 件（API で実測確認済み）
+- **Base Commit**: d24f476（`review/claude-ch41` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch42_general_relativity_einstein_equations.tex`)**: 略解込み（18 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 20 行；`s01`: 58 行，labels 5；`s02`: 44 行，labels 4；`s03`: 153 行，labels 6；`s04`: 91 行，labels 7；`s04b`: 64 行，labels 4；`s07`: 43 行，labels 4；`s08`: 38 行，labels 4；`s99`: 92 行，labels 6）．新設ラベル：なし
+- **主な修正**: `rem:42-why-einstein-eq`：潮汐力テンソルとそのトレースの符号／`thm:42-geroch-jang`：任意の曲線について時間的測地線になるという主張は，光的な閉曲線の反例がある．$\gamma$ が時間的であることを仮定し，条件を `R08` のとおり普通の優勢エネルギー条件にした／`prop:42-em-stress-energy`：電流があるとき $T^{\mathrm{EM}}$ だけを源にすると矛盾するので，(1) を $J=0$ に限った．$A\cdot J$ 項のゲージ不変性には $\nabla_\mu J^\mu=0$ が必要／s04b の注意：特異点定理などの仮定のうち満たすのはエネルギー条件だけ／Einstein--Hilbert 作用から $\nabla\cdot G=0$ が出る根拠を `ex:38-gauge-examples`(2) に／`thm:42-ghy-variation`：物質の作用の変分が境界項を生まないという条件，領域と接続が同じ記号 $D$ だった／`thm:42-hole`：$\phi^*g\ne g$ となる $\phi$ の存在を証明／s03 の ADM の注意：時間微分について 1 階／`ex:42-end-ghy-flat-cylinder`：未定義の $t_\pm$，体積形式の符号／束の切断とスピノル場の注意／図 3 点（変位は $sJ$，平均曲率の用語，エネルギー条件の範囲の端）／引用：Lovelock の定理は `R02` \S8.8，Geroch--Jang は `R08` \S2.4，点一致論法は `R28` \S3．`R21` にはこれらの記述が見つからない
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：(a) Einstein が 1913--1915 年にホール論法から一般共変性を疑ったことは，`refs.bib` に確かめられる文献がなく，引用なしで書いている．(b) `R08` の命題（$\gamma$ が時間的であることも結論に含む）が光的な閉曲線で成り立たないという判断は，自分で作った反例による．(c) Drive の `R21` の PDF は 90 ページで切れている
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42b`（`ch42/s06`）の Kruskal 時空の延長不可能性も `R21` を引いている
+- **次セッション開始地点**: `ch42b` の Agent 2 から開始
