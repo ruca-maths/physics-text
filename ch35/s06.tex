@@ -13,47 +13,44 @@ $L$ を $(M,\omega)$ の Lagrange 部分多様体とすると，$X_H$ が $L$ �
 $x\in L$, $v\in T_xL$ について $\omega(X_H,v)=\dd H(v)$．$X_H(x)\in T_xL=(T_xL)^\omega$ は「すべての $v\in T_xL$ について $\omega(X_H,v)=0$」と同値で，これは $\dd H|_{TL}=0$ と同値である．
 \end{proof}
 
-\paragraph{証明の見取り図．}
-$W\in C^\infty(Q)$ の外微分のグラフ $L_W=\dd W(Q)$ は Lagrange 部分多様体であり（\chref{ch:34} 命題~\ref{prop:34-closed-graph}），射影 $\pi|_{L_W}\colon L_W\to Q$ は $\dd W$ を逆にもつ微分同相を与える．補題~\ref{lem:35-tangent-lagrangian} は「$X_H$ が $L_W$ に接すること」と「$H\circ\dd W$ が局所定数であること」を同値に結びつけるため，あとは $L_W$ 上のベクトル場 $X_H|_{L_W}$ を $\pi|_{L_W}$ で押したものが $X^W$ にほかならないことから，積分曲線の対応と $Q$ の連結性より両条件の同値性が直ちに導かれる．
-
 \begin{theorem}[幾何学的 Hamilton--Jacobi 定理]\label{thm:35-hamilton-jacobi}
+\index{Hamilton-Jacobiほうていしき@Hamilton--Jacobi 方程式}%
 $Q$ を連結とする．次は同値である．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $X^W$ の任意の積分曲線 $c(t)$ について，$t\mapsto\dd W(c(t))$ は $X_H$ の積分曲線である．
 \item $W$ は \textbf{Hamilton--Jacobi 方程式} $H\circ\dd W=E$（定数）を満たす．座標では $H\bigl(q,\frac{\partial W}{\partial q}\bigr)=E$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{itemize}
-\item[(2)$\Rightarrow$(1)] 補題~\ref{lem:35-tangent-lagrangian} から $X_H$ は $L_W$ に接する．$\pi|_{L_W}\colon L_W\to Q$ は微分同相（逆は $\dd W$）で，$X_H|_{L_W}$ をこれで写したベクトル場が $X^W$ である．ベクトル場の積分曲線は微分同相で対応するので，$X^W$ の積分曲線 $c$ について $\dd W\circ c$ は $X_H|_{L_W}$ の積分曲線である．
-\item[(1)$\Rightarrow$(2)] 任意の $q\in Q$ について，$q$ を通る $X^W$ の積分曲線 $c$ をとると $\frac{\dd}{\dd t}\dd W(c(t))\big|_{t=0}=X_H(\dd W(q))$ は $TL_W$ に属する．よって $X_H$ は $L_W$ に接し，補題~\ref{lem:35-tangent-lagrangian} と $L_W\cong Q$ の連結性から $H$ は $L_W$ 上で定数である．
-\end{itemize}
+\emph{(2)$\Rightarrow$(1).} 補題~\ref{lem:35-tangent-lagrangian} から $X_H$ は $L_W$ に接する．$\pi|_{L_W}\colon L_W\to Q$ は微分同相（逆は $\dd W$）で，$X_H|_{L_W}$ をこれで写したベクトル場が $X^W$ である．ベクトル場の積分曲線は微分同相で対応するので，$X^W$ の積分曲線 $c$ について $\dd W\circ c$ は $X_H|_{L_W}$ の積分曲線である．
+
+\emph{(1)$\Rightarrow$(2).} 任意の $q\in Q$ について，$q$ を通る $X^W$ の積分曲線 $c$ をとると $\frac{\dd}{\dd t}\dd W(c(t))\big|_{t=0}=X_H(\dd W(q))$ は $TL_W$ に属する．よって $X_H$ は $L_W$ に接し，補題~\ref{lem:35-tangent-lagrangian} と $L_W\cong Q$ の連結性から $H$ は $L_W$ 上で定数である．
 \end{proof}
 
-Hamilton--Jacobi 理論における等作用面（波面）と Hamilton 軌道（光線）の幾何学的双対性を図~\ref{fig:35-hj-wavefront} に示す．
+Hamilton--Jacobi 理論における等作用面（波面）と Hamilton 軌道（光線）の関係を図~\ref{fig:35-hj-wavefront} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.95]
-  \fill[gray!5,rounded corners=10pt] (-3.2,-1.75) rectangle (4.3,1.65);
-  \draw[gray!50,rounded corners=10pt] (-3.2,-1.75) rectangle (4.3,1.65);
-  \node at (3.9,1.3) {\small $Q$};
-  % Wavefronts W(q) = c_1, c_2, c_3
-  \draw[thick,blue!75!black] (-1.6,-1.1) .. controls (-1.1,0) .. (-1.6,1.25);
-  \draw[thick,blue!75!black] (0.0,-1.2) .. controls (0.65,0) .. (0.0,1.35);
-  \draw[thick,blue!75!black] (1.6,-1.15) .. controls (2.3,0) .. (1.6,1.3);
-  \node[below,blue!75!black] at (-1.6,-1.1) {\scriptsize $W=c_1$};
-  \node[below,blue!75!black] at (0.0,-1.18) {\scriptsize $W=c_2$};
-  \node[below,blue!75!black] at (1.6,-1.15) {\scriptsize $W=c_3$};
-  % Orthogonal Hamilton trajectories (rays)
-  \draw[->,very thick,red!75!black] (-2.5,0.65) .. controls (-0.8,0.75) and (0.8,0.85) .. (2.6,1.0);
-  \draw[->,very thick,red!75!black] (-2.5,0.0) -- (2.6,0.0) node[right] {\scriptsize 軌道 $q(t)$};
-  \draw[->,very thick,red!75!black] (-2.5,-0.65) .. controls (-0.8,-0.75) and (0.8,-0.85) .. (2.6,-1.0);
-  % Momentum covector p = dW
-  \draw[->,very thick,green!55!black] (0.32,0.0) -- (1.1,0.0);
-  \node[above,green!55!black] at (1.12,0.06) {\scriptsize $p=\dd W$};
+  \fill[gray!5,rounded corners=10pt] (-3.2,-1.95) rectangle (4.3,1.75);
+  \draw[gray!50,rounded corners=10pt] (-3.2,-1.95) rectangle (4.3,1.75);
+  \node at (3.9,1.4) {\small $Q$};
+  % 自由粒子 W=sqrt(2mE)|q-q_0|, q_0=(-5,0)：波面は q_0 を中心とする円，光線は q_0 から出る半直線
+  \begin{scope}[shift={(-5,0)}]
+    \draw[->,thick,red!75!black] (8.5:2.55) -- (8.5:7.75);
+    \draw[->,thick,red!75!black] (2.5,0) -- (7.7,0) node[right] {\scriptsize 軌道 $q(t)$};
+    \draw[->,thick,red!75!black] (-8.5:2.55) -- (-8.5:7.75);
+    \foreach \r/\k in {3.75/1,5.25/2,6.75/3} {
+      \draw[thick,blue!75!black] (-12:\r) arc[start angle=-12,end angle=12,radius=\r];
+      \node[below,blue!75!black] at (-12:\r) {\scriptsize $W=c_\k$};
+    }
+    \draw[thin,rotate=8.5] (3.9,0) -- (3.9,0.15) -- (3.75,0.15);
+    % Momentum covector p = dW
+    \draw[->,ultra thick,green!55!black] (5.25,0) -- (6.05,0);
+    \node[above,green!55!black] at (6.02,0.06) {\scriptsize $p=\dd W$};
+  \end{scope}
 \end{tikzpicture}
-\caption{Hamilton--Jacobi 理論における波面と光線の双対性（定理~\ref{thm:35-hamilton-jacobi}）：等作用面 $W(q)=\text{const}$（青）に横断（自然計量では直交）して進む Hamilton 軌道（赤）が運動量 $p=\dd W$ に沿って発展する．}\label{fig:35-hj-wavefront}
+\caption{Hamilton--Jacobi 理論における波面と光線（定理~\ref{thm:35-hamilton-jacobi}）：等作用面 $W(q)=\text{const}$（青）と，運動量 $p=\dd W$ をもつ Hamilton 軌道（赤）．$H=\frac12 g^{-1}(p,p)+U(q)$ のとき，両者は計量 $g$ について直交する．図は Euclid 平面の自由粒子について $W(\mathbf q)=\sqrt{2mE}\,|\mathbf q-\mathbf q_0|$ とした場合である（$\mathbf q_0$ は図の左外にある）．}\label{fig:35-hj-wavefront}
 \end{figure}
 
 \begin{theorem}[時間依存の Hamilton--Jacobi 方程式]\label{thm:35-hamilton-jacobi-time}
@@ -66,14 +63,20 @@ $I\subset\R$ を $0\in I$ を含む開区間，$S\in C^\infty(I\times Q)$ が
 \begin{proof}
 点 $x=\dd S_t(q)\in L_t$ で，ファイバー方向の（鉛直）ベクトル $V\defeq\frac{\partial}{\partial t}\dd S_t(q)$ を考える（$T^*_qQ$ の元 $\dd(\partial_t S_t)(q)$ を $T_x(T^*Q)$ の鉛直部分空間の元とみなしたもの）．$Z\defeq X_H(x)-V$ が $T_xL_t$ に属することを示す．$v\in T_xL_t$, $u\defeq\dd\pi(v)$ とすると $v=\dd(\dd S_t)(u)$．鉛直ベクトル $(0,\eta)$ と $(u,\xi)$ について $\omega((0,\eta),(u,\xi))=-\eta(u)$（$\omega=\sum_i\dd q^i\wedge\dd p_i$）なので
 \[
-\omega(Z,v)=\dd H(v)+\dd(\partial_t S_t)(u)=\dd(H\circ\dd S_t)(u)+\dd(\partial_t S_t)(u)=\dd\bigl(H\circ\dd S_t+\partial_t S_t\bigr)(u)=0 .
+\begin{aligned}
+\omega(Z,v)&=\dd H(v)+\dd(\partial_t S_t)(u)=\dd(H\circ\dd S_t)(u)+\dd(\partial_t S_t)(u)\\
+&=\dd\bigl(H\circ\dd S_t+\partial_t S_t\bigr)(u)=0 .
+\end{aligned}
 \]
 $v\in T_xL_t$ は任意なので $Z\in(T_xL_t)^\omega=T_xL_t$ である．
+
 $\gamma(t)=\dd S_t(q(t))$ を微分すると $\dot\gamma=\dd(\dd S_t)(\dot q)+V$．ここで $\dd(\dd S_t)(\dot q)$ は射影が $\dot q=\dd\pi(X_H)$ となる $TL_t$ の唯一の元であり，$Z\in TL_t$ も射影 $\dd\pi(Z)=\dd\pi(X_H)$（$\dd\pi(V)=0$）をもつので両者は等しい．よって $\dot\gamma=Z+V=X_H(\gamma)$ である．
+
+後半を示す．$x\in L_0$ とし，$\varphi^H_s(x)$ が $0\le s\le t$ で定義されるとする．$\pi(x)$ を通る $Y_s$ の積分曲線 $q(s)$ が時刻 $\tau\le t$ で途切れるとすると，前半と積分曲線の一意性から，$s\uparrow\tau$ で $q(s)=\pi(\varphi^H_s(x))\to\pi(\varphi^H_\tau(x))\in Q$ となって延長でき，矛盾する．よって $q(s)$ は $[0,t]$ 上で定義され，前半から $\varphi^H_t(x)=\dd S_t(q(t))\in L_t$ である．$t<0$ でも同様である．
 \end{proof}
 
 \begin{remark}[完全解・焦点・粘性解]
-$n$ 個のパラメータ $P=(P_1,\dots,P_n)$ をもつ解 $S(t,q,P)$ で $\det(\partial^2 S/\partial q\partial P)\ne 0$ のもの（\textbf{完全解}）があれば，$S$ を第 2 種生成関数とする正準変換で新しい Hamiltonian は $K=0$ となり（定理~\ref{thm:35-time-generating}），$(Q,P)$ は定数，運動は陰関数として求まる．Hamilton--Jacobi 方程式は 1 階非線形偏微分方程式であり，解は一般に有限時間で焦点（$L_t$ の $\pi$ への射影が特異になる点）をもち大域的な滑らかな解は存在しない．焦点以降の大域的扱いとしては，比較原理に基づく弱解である\textbf{粘性解}（\RLabel{引用}M.~G.~Crandall and P.-L.~Lions, \emph{Trans.\ Amer.\ Math.\ Soc.} 277 (1983)）や，折り返しをもつ Lagrange 部分多様体 $L_t$ そのもの（射影すると複数枝をもつ\textbf{多価の生成関数}，\RLabel{引用}\cite{C10}）を考える．量子力学との対応は \chref{ch:64} \S\ref{sec:64-9} で扱う．
+$n$ 個のパラメータ $P=(P_1,\dots,P_n)$ をもつ解 $S(t,q,P)$ で $\det(\partial^2 S/\partial q\partial P)\ne 0$ のもの（\index{かんぜんかい@完全解（Hamilton--Jacobi 方程式の）}\textbf{完全解}）があれば，$S$ を第 2 種生成関数とする正準変換で新しい Hamiltonian は $K=0$ となり（定理~\ref{thm:35-time-generating}），$(Q,P)$ は定数，運動は陰関数として求まる．Hamilton--Jacobi 方程式は 1 階非線形偏微分方程式であり，解は一般に有限時間で焦点（$L_t$ の $\pi$ への射影が特異になる点）をもち大域的な滑らかな解は存在しない．焦点以降の大域的扱いとしては，比較原理に基づく弱解である\textbf{粘性解}（\RLabel{引用}M.~G.~Crandall and P.-L.~Lions, \emph{Trans.\ Amer.\ Math.\ Soc.} 277 (1983)）や，折り返しをもつ Lagrange 部分多様体 $L_t$ そのもの（射影すると複数枝をもつ\textbf{多価の生成関数}，\RLabel{引用}\cite{Q10}）を考える．量子力学との対応は\chref{ch:64} \S\ref{sec:64-9} で扱う．
 \end{remark}
 
 \subsection*{\S\ref{sec:35-6} の演習}
