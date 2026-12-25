@@ -1,5 +1,7 @@
 \section{シンプレクティック線形代数}\label{sec:34-1}
 
+\chref{ch:07} \S\ref{sec:07-5} のシンプレクティック線形空間を，以下で接空間に用いる形にまとめる．
+
 \begin{definition}[シンプレクティック線形空間]\label{def:34-symplectic-vs}
 \index{ひたいか@非退化}\index{しんぷれくてぃっくけいしき@シンプレクティック形式}\index{しんぷれくてぃっくせんけいくうかん@シンプレクティック線形空間}\index{しんぷれくてぃっくちょっこうほくうかん@シンプレクティック直交補空間}\index{とうほうてき@等方的}\index{よとうほうてき@余等方的}\index{Lagrangeぶぶんくうかん@Lagrange 部分空間}\index{しんぷれくてぃっくぶぶんくうかん@シンプレクティック部分空間}%
 有限次元実線形空間 $V$ 上の交代双線形形式 $\Omega$ が\textbf{非退化}であるとは，$\Omega^\flat\colon V\to V^*$, $v\mapsto\Omega(v,\cdot)$ が線形同型であることをいう．非退化な交代双線形形式を\textbf{シンプレクティック形式}，組 $(V,\Omega)$ を\textbf{シンプレクティック線形空間}という．部分空間 $W\subset V$ の\textbf{シンプレクティック直交補空間}を
@@ -18,20 +20,25 @@ $\R^{2n}$ 上の $\Omega_0(x,y)\defeq x^\top J_0 y$，$J_0\defeq\begin{psmallmat
 \end{remark}
 
 \begin{lemma}\label{lem:34-dimension}
-$(V,\Omega)$ をシンプレクティック線形空間，$W\subset V$ を部分空間とすると $\dim W+\dim W^\Omega=\dim V$，$(W^\Omega)^\Omega=W$ である．
+$(V,\Omega)$ をシンプレクティック線形空間，$W\subset V$ を部分空間とすると $\dim W+\dim W^\Omega=\dim V$，$(W^\Omega)^\Omega=W$ である．したがって等方部分空間の次元は $\frac12\dim V$ 以下であり，$W$ がシンプレクティック部分空間ならば $V=W\oplus W^\Omega$ で，$W^\Omega$ もシンプレクティック部分空間である．
 \end{lemma}
 \begin{proof}
-$W^\Omega$ は合成 $V\xrightarrow{\Omega^\flat}V^*\to W^*$（制限）の核であり，$\Omega^\flat$ は同型，制限は全射なので $\dim W^\Omega=\dim V-\dim W$．$W\subset(W^\Omega)^\Omega$ は定義から明らかで，次元が等しいので一致する．
+前半は\chref{ch:07} 命題~\ref{prop:07-lagrangian}(1) である．$W\subset W^\Omega$ ならば $2\dim W\le\dim W+\dim W^\Omega=\dim V$．$W\cap W^\Omega=\{0\}$ ならば次元から $V=W\oplus W^\Omega$ で，$W^\Omega\cap(W^\Omega)^\Omega=W^\Omega\cap W=\{0\}$ である．
 \end{proof}
 
 \begin{lemma}\label{lem:34-complement}
 Lagrange 部分空間 $L\subset V$ には，$V=L\oplus L'$ となる Lagrange 部分空間 $L'$ が存在する．
 \end{lemma}
 \begin{proof}
-$L=L^\Omega$ と補題~\ref{lem:34-dimension} から $\dim V=2\dim L$ なので，$n\defeq\dim L$ とおくと $\dim V=2n$．$L\cap W=\{0\}$ となる等方部分空間 $W$ のうち次元が最大のものをとる．$\dim W<n$ と仮定する．$L\cap W=\{0\}$ なので $\dim(L+W)=n+\dim W$ で，$(L+W)^\Omega=L^\Omega\cap W^\Omega=L\cap W^\Omega$ から $\dim(L\cap W^\Omega)=2n-n-\dim W=n-\dim W$（補題~\ref{lem:34-dimension}）．また $W\subset W^\Omega$（等方性）から $W^\Omega\cap(L+W)=(L\cap W^\Omega)+W$（$l+w\in W^\Omega$ ならば $l\in W^\Omega$）なので，$\dim\bigl(W^\Omega\cap(L+W)\bigr)\le(n-\dim W)+\dim W=n<2n-\dim W=\dim W^\Omega$．よって $v\in W^\Omega\setminus(L+W)$ がとれ，$W'\defeq W+\R v$ は等方的（$\Omega(v,v)=0$）かつ $L\cap W'=\{0\}$（$l=w+tv$ ならば $t\ne0$ のとき $v\in L+W$ で矛盾，$t=0$ のとき $l\in L\cap W=\{0\}$）となり，$W$ の極大性に矛盾する．よって $\dim W=n$ で $W=W^\Omega$ である．
+$L=L^\Omega$ と補題~\ref{lem:34-dimension} から $\dim V=2n$（$n\defeq\dim L$）である．$V=L\oplus E_0$ となる部分空間 $E_0$ を一つとり，$L$ の方向にずらして等方的にする．$u\in L$ が $E_0$ と直交すれば，$L$ は等方的なので $u$ は $V$ と直交し，$u=0$ である．よって $L\to E_0^*$, $u\mapsto\Omega(u,\cdot)|_{E_0}$ は単射で，次元がともに $n$ なので同型である．そこで線形写像 $A\colon E_0\to L$ を $\Omega(Ae,e')=-\frac12\Omega(e,e')$（$e,e'\in E_0$）で定めると，$\Omega(e,Ae')=-\Omega(Ae',e)=\frac12\Omega(e',e)=-\frac12\Omega(e,e')$ と $\Omega(Ae,Ae')=0$ から
+\[
+\Omega(e+Ae,e'+Ae')=\Omega(e,e')-\tfrac12\Omega(e,e')-\tfrac12\Omega(e,e')=0 .
+\]
+$L'\defeq\{e+Ae\st e\in E_0\}$ は $V=L\oplus L'$ を満たす $n$ 次元の等方的な部分空間なので，補題~\ref{lem:34-dimension} により Lagrange 部分空間である．
 \end{proof}
 
 \begin{theorem}[シンプレクティック線形空間の標準形]\label{thm:34-linear-normal-form}
+\index{しんぷれくてぃっくきてい@シンプレクティック基底}%
 $(V,\Omega)$ をシンプレクティック線形空間とすると，$\dim V=2n$ は偶数であり，\textbf{シンプレクティック基底} $e_1,\dots,e_n,f_1,\dots,f_n$
 \[
 \Omega(e_i,e_j)=0,\qquad\Omega(f_i,f_j)=0,\qquad\Omega(e_i,f_j)=\delta_{ij}
@@ -39,16 +46,16 @@ $(V,\Omega)$ をシンプレクティック線形空間とすると，$\dim V=2n
 が存在する．したがって $(V,\Omega)\cong(\R^{2n},\Omega_0)$ である．さらに，任意の Lagrange 部分空間 $L$ の基底 $e_1,\dots,e_n$ はシンプレクティック基底に延長できる．また，$2n$ 次元実線形空間 $V$ 上の交代双線形形式 $\Omega$ について，$\Omega$ が非退化であることと $\Omega^{\wedge n}\ne 0$ は同値である．
 \end{theorem}
 \begin{proof}
-$\dim V$ についての帰納法．$V\ne\{0\}$ ならば $e_1\ne0$ をとると，非退化性から $\Omega(e_1,f_1)=1$ となる $f_1$ がある．$U\defeq\spn(e_1,f_1)$ は 2 次元のシンプレクティック部分空間で（$\Omega|_U$ は行列 $\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$），$U\cap U^\Omega=\{0\}$ と補題~\ref{lem:34-dimension} から $V=U\oplus U^\Omega$．$\Omega|_{U^\Omega}$ は非退化（$v\in U^\Omega$ が $U^\Omega$ と直交すれば $V$ と直交）なので帰納法の仮定を適用する．$\dim V$ が奇数ならば $\dim V=1$ で $\Omega=0$ となり矛盾するので，偶数である．
+$\dim V$ が偶数であることとシンプレクティック基底の存在は\chref{ch:07} 定理~\ref{thm:07-symplectic} で示した．この基底を $\R^{2n}$ の標準基底に写す線形同型により $(V,\Omega)\cong(\R^{2n},\Omega_0)$ である．
 
 Lagrange 部分空間の場合：$\dim L=n$（補題~\ref{lem:34-dimension}）．$L$ の補空間となる Lagrange 部分空間 $L'$ をとる（補題~\ref{lem:34-complement}）．$\Omega$ は対 $L\times L'\to\R$ を非退化にする（$v\in L'$ が $L$ と直交すれば $v\in L^\Omega\cap L'=L\cap L'=\{0\}$）．よって $L'$ に $(e_i)$ の双対基底 $f_j$（$\Omega(e_i,f_j)=\delta_{ij}$）があり，$L,L'$ が等方的なので条件を満たす．
 
-最後の同値性：$\Omega$ が非退化ならばシンプレクティック基底の双対基底 $e^i,f^i$ で $\Omega=\sum_{i=1}^n e^i\wedge f^i$ なので $\Omega^{\wedge n}=n!\,e^1\wedge f^1\wedge\cdots\wedge e^n\wedge f^n\ne 0$．逆に $\Omega$ が退化ならば非零の核元 $u\in\ker\Omega^\flat$ が存在し，$\iota_u(\Omega^{\wedge n})=n(\iota_u\Omega)\wedge\Omega^{\wedge(n-1)}=0$ より（$\dim V=2n$ で $u\ne 0$ を含む基底にとれば）$\Omega^{\wedge n}=0$ である．
+最後の同値性：$\Omega$ が非退化ならばシンプレクティック基底の双対基底 $e^i,f^i$ で $\Omega=\sum_{i=1}^n e^i\wedge f^i$ なので $\Omega^{\wedge n}=n!\,e^1\wedge f^1\wedge\cdots\wedge e^n\wedge f^n\ne 0$．逆に $\Omega$ が退化ならば非零の核元 $u\in\ker\Omega^\flat$ が存在し，$\iota_u(\Omega^{\wedge n})=n(\iota_u\Omega)\wedge\Omega^{\wedge(n-1)}=0$ より，$2n$ 形式 $\Omega^{\wedge n}$ は $u$ を含む $V$ の基底の上で $0$ となるので，$\Omega^{\wedge n}=0$ である．
 \end{proof}
 
 \begin{definition}[シンプレクティック群]
 \index{しんぷれくてぃっくぐん@シンプレクティック群}%
-$\Sp(2n,\R)\defeq\{A\in\GL(2n,\R)\st A^\top J_0 A=J_0\}$ を\textbf{シンプレクティック群}という．
+$\Sp(2n,\R)\defeq\{A\in\GL(2n,\R)\st A^\top J_0 A=J_0\}$ を\textbf{シンプレクティック群}という．これは $\Omega_0$ を保つ線形変換の全体である（\chref{ch:07} 命題~\ref{prop:07-lagrangian}(3)）．
 \end{definition}
 
 \begin{proposition}\label{prop:34-sp}
@@ -56,7 +63,9 @@ $A\in\Sp(2n,\R)$ ならば $\det A=1$ で，$A$ の固有値の集合は $\lambd
 \end{proposition}
 \begin{proof}
 \emph{行列式.} $\Omega_0^{\wedge n}=n!\,e^1\wedge f^1\wedge\cdots\wedge e^n\wedge f^n\ne0$ は $\R^{2n}$ の体積形式であり，$A^*\Omega_0=\Omega_0$ から $A^*\Omega_0^{\wedge n}=\Omega_0^{\wedge n}$，すなわち $\det A=1$ である．
+
 \emph{固有値.} $A^\top=J_0 A^{-1}J_0^{-1}$ から $A^\top$ と $A^{-1}$ は相似で，$A$ と $A^\top$ は同じ特性多項式をもつので，$A$ と $A^{-1}$ の固有値の集合は一致する．すなわち固有値の集合は $\lambda\mapsto\lambda^{-1}$ で不変であり，実行列なので複素共役でも不変である．
+
 \emph{Lie 代数.} $A=\ee^{tX}\in\Sp(2n,\R)$ を $t=0$ で微分すると $X^\top J_0+J_0 X=0$．逆にこれが成り立てば $X^\top J_0=-J_0 X$ から $(\ee^{tX})^\top J_0\ee^{tX}=\ee^{tX^\top}J_0\ee^{tX}=J_0\ee^{-tX}\ee^{tX}=J_0$ で $\ee^{tX}\in\Sp(2n,\R)$．$X=J_0 S$ とおくと $X^\top J_0+J_0 X=S^\top J_0^\top J_0+J_0^2 S=S^\top-S$（$J_0^\top J_0=I$, $J_0^2=-I$）．$2n\times 2n$ 対称行列の次元は $n(2n+1)$ である．
 \end{proof}
 

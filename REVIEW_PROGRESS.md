@@ -1914,3 +1914,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch11/s05` の `ex:11-s5-resonance` の略解は「共鳴現象は ch33 等参照」とするが，ch33 に共鳴の記述はない（ch11 側の修正が要る）
 - **次セッション開始地点**: `ch34` の Agent 2 から開始
+
+### Batch 96: `ch34/s00.tex`〜`ch34/s07.tex`・`ch34/s99.tex`（第 34 章 シンプレクティック線形代数・シンプレクティック多様体・余接束の標準形式・Moser の方法と Darboux の定理・Weinstein の近傍定理・生成関数・適合する概複素構造・物理的解釈・章末演習）【ch34 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch34`）
+- **Open Issues (ch34)**: 0 件（API で実測確認済み）
+- **Base Commit**: 9d00bd8（`review/claude-ch33` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch34_symplectic_geometry.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 21 行；`s01`: 79 行，labels 8；`s02`: 44 行，labels 5；`s03`: 100 行，labels 7；`s04`: 88 行，labels 6；`s05`: 77 行，labels 7；`s06`: 70 行，labels 5；`s07`: 77 行，labels 5；`s99`: 50 行，labels 4）．新設ラベル：なし
+- **主な修正**: `thm:34-generating-1`, `thm:34-generating-2` の仮定「$C^2$」では変換が $C^1$ にしかならない（「滑らかな」に）／微分形式の Lie 微分の根拠に，ベクトル場だけを扱う箇所を引いていた（ch18 へ）／時間依存の流れの定義が開区間を仮定するのに，Moser・Darboux・Weinstein の証明では $[0,1]$ でしか与えていなかった／s99 で Kähler 偏極を Lagrange 葉層の一種としていた（ch64 と一致させた）／Gromov の非圧縮性定理を別の定理の名で呼んでいた／図 `fig:34-lagrangian-caustic` の焦点の位置と「多価」になる範囲／Weinstein の Lagrange 近傍定理が後の節の適合する $J$ に依存していたのを解消／Moser の Green 作用素の有界性，生成関数の小ささ，Fubini--Study 形式の証明を補った
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: C04・N05・B14・B45，Gromov 1985，Kibble 1979，Ashtekar--Schilling 1999 は本文を見ていない（引用は変更なし）／`C02` の年は `refs.bib` では 2008，Drive の版では「revised January 2006」／`ch37` の `prop:37-first-order` は局所的な `thm:34-generating-2` を $T^n\times D$ 上で大域的に使う（ch37 の校閲で扱う）
+- **次セッション開始地点**: `ch35` の Agent 2 から開始
