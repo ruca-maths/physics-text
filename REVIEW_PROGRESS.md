@@ -2019,3 +2019,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Nekhoroshev 1977 は本文を見ていない
 - **次セッション開始地点**: `ch37b` の Agent 2 から開始
+
+### Batch 101: `ch37b/s00.tex`・`ch37b/s01.tex`・`ch38/s09.tex`・`ch37b/s99.tex`（印刷番号は第 38 章．連続体の運動学と Cauchy の運動方程式・構成則・非圧縮完全流体と Arnold の定式化・Kelvin の循環定理・物理的解釈・章末演習．`ch38/s09` はこの章に印刷される）【ch37b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch37b`）
+- **Open Issues (ch37b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 989944a（`review/claude-ch37` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch37b_continuum_fluid_mechanics.tex`)**: 略解込み（13 ページ）・略解なし（11 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`ch37b/s00`: 8 行；`ch37b/s01`: 173 行，labels 7；`ch38/s09`: 161 行，labels 7；`ch37b/s99`: 78 行，labels 5）．新設ラベル：`lem:38-exact`，`ex:38-disk-rotation`
+- **主な修正**: `ex:37b-poiseuille-couette` の「Couette 流で $\nu\downarrow0$ に境界層の剥離が生じる」は誤り（線形分布は $\nu$ によらない厳密解）．急に止めた壁面の例に替えた／`thm:38-arnold-euler` (1)⇒(2) の引用 `M16` は PDE の講義ノートで，境界付き多様体の Hodge 分解の記述がない．補題 `lem:38-exact` を証明して置き換え，変分も明示した／Lie--Poisson の対応の表：双対空間の元を渦度と同一視していた，括弧の左右の符号／「$\SO(3)$ と完全に同一の構造」の限定／`lem:37b-reynolds` の証明の引用を時間依存の流れの補題に／`ex:37b-compressible-conservation` の「非圧縮条件を外す」／Navier--Stokes・Navier--Cauchy の構成則の仮定／未解決問題の述べ方（滑らかな大域解の存在；Leray の弱解）／2 次元の主張を $\R^2,\T^2$ に限定／図 2 点（Couette の線が本文の境界条件と違っていた，境界層の曲線，循環の向きと面積分の領域）／略解 2 件（欠けていた恒等式，書きかけの式）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch29/s99` の `rem:29-counter`(3) と文献欄も同じ理由で `M16` が出典にならない（ch29 は変更していない）
+- **次セッション開始地点**: `ch39` の Agent 2 から開始（`main.tex` の順）

@@ -1,20 +1,20 @@
 \section{連続体の運動学と Cauchy の運動方程式}\label{sec:37b-1}
 
-$(M,g)$ を向き付けられた $n$ 次元 Riemann 多様体とし，連続体（流体または弾性体）が時刻 $t\in I\subset\R$ に占める運動を，初期配置から時刻 $t$ の位置への滑らかな微分同相の族 $\eta_t\colon M\to M$（$\eta_{t_0}=\id_M$）で表す．このとき空間座標上の\textbf{Euler 速度場}\index{Eulerそくどば@Euler 速度場}は
+連続体（流体または弾性体）は $M$ 全体を占めるとし，その運動を，時刻 $t_0$ の位置を時刻 $t\in I\subset\R$ の位置へ写す滑らかな微分同相の族 $\eta_t\colon M\to M$（$\eta_{t_0}=\id_M$）で表す．このとき空間座標上の\textbf{Euler 速度場}\index{Eulerそくどば@Euler 速度場}は
 \[
 u_t(x)\defeq\bigl(\partial_t\eta_t\bigr)\bigl(\eta_t^{-1}(x)\bigr)\in\mathfrak X(M)
 \]
-と定義され，各点 $x\in M$ の空間的勾配と時間微分を結ぶ演算子として\textbf{物質微分}\index{ぶっしつびぶん@物質微分} $D_t\defeq\partial_t+\nabla_{u_t}$（スカラー場 $f$ に対しては $D_t f=\partial_t f+u_t(f)$，ベクトル場 $v$ に対しては $D_t v=\partial_t v+\nabla_{u_t}v$）が定まる．流体粒子の運動追跡（\textbf{Lagrange 記述}）から空間固定観測（\textbf{Euler 記述}）への換算を与えるのが次の補題である．
+と定義される．粒子に沿った時間変化率を表す演算子 $D_t\defeq\partial_t+\nabla_{u_t}$ を\textbf{物質微分}\index{ぶっしつびぶん@物質微分}という．スカラー場 $f$ に対しては $D_t f=\partial_t f+u_t(f)$ で，$\frac{\dd}{\dd t}f_t(\eta_t(x))=(D_tf_t)(\eta_t(x))$ が成り立つ．ベクトル場 $v$ に対しては $D_t v=\partial_t v+\nabla_{u_t}v$ である．流体粒子を追う\textbf{Lagrange 記述}から空間の固定点で見る\textbf{Euler 記述}への換算を与えるのが次の補題である．
 
 \begin{lemma}[Reynolds の輸送定理と連続の方程式]\label{lem:37b-reynolds}
 \index{Reynoldsのゆそうていり@Reynolds の輸送定理}\index{れんぞくのほうていしき@連続の方程式}%
 $\eta_t$ を時間依存ベクトル場 $u_t$ の流れとし，$\rho_t\in C^\infty(M)$ を時刻 $t$ の質量密度，$f_t\in C^\infty(M)$ を任意の滑らかな場とする．$\Omega_0\subset M$ を滑らかな境界をもつ任意のコンパクト領域，$\Omega_t\defeq\eta_t(\Omega_0)$ とおくとき次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{Reynolds の輸送定理}：
 \[
 \frac{\dd}{\dd t}\int_{\Omega_t}f_t\,\dd\vol=\int_{\Omega_t}\Bigl(\partial_t f_t+\dvg(f_t u_t)\Bigr)\dd\vol=\int_{\Omega_t}\Bigl(D_t f_t+f_t\,\dvg u_t\Bigr)\dd\vol.
 \]
-\item 任意の $\Omega_0$ に対して質量 $\int_{\Omega_t}\rho_t\,\dd\vol$ が時刻 $t$ によらず保存することと，\textbf{連続の方程式}
+\item 任意の $\Omega_0$ に対して質量 $\int_{\Omega_t}\rho_t\,\dd\vol$ が時刻 $t$ によらないことと，\textbf{連続の方程式}
 \[
 \partial_t\rho_t+\dvg(\rho_t u_t)=0\qquad(\text{すなわち }D_t\rho_t+\rho_t\,\dvg u_t=0)
 \]
@@ -22,17 +22,19 @@ $\eta_t$ を時間依存ベクトル場 $u_t$ の流れとし，$\rho_t\in C^\in
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-\item 積分変数を $\Omega_0$ 上に引き戻すと $\int_{\Omega_t}f_t\,\dd\vol=\int_{\Omega_0}\eta_t^*(f_t\,\dd\vol)$ である．流れ $\eta_t$ の時間微分に関する Cartan の公式（\chref{ch:18} \S\ref{sec:18-3}）と発散の定義 $\mathcal L_{u_t}\vol=(\dvg u_t)\vol$（\chref{ch:25} 命題~\ref{prop:25-divergence}）により
+\begin{enumerate}[label=(\arabic*)]
+\item 積分変数を $\Omega_0$ 上に引き戻すと $\int_{\Omega_t}f_t\,\dd\vol=\int_{\Omega_0}\eta_t^*(f_t\,\dd\vol)$ である．時間依存ベクトル場の流れによる引き戻しの微分（\chref{ch:34} 補題~\ref{lem:34-time-dependent-lie}）と $\mathcal L_{u_t}\vol=(\dvg u_t)\vol$（\chref{ch:25} 命題~\ref{prop:25-divergence}）により
 \[
-\frac{\dd}{\dd t}\bigl(\eta_t^*(f_t\,\dd\vol)\bigr)=\eta_t^*\Bigl((\partial_t f_t)\vol+\mathcal L_{u_t}(f_t\vol)\Bigr)=\eta_t^*\Bigl(\bigl(\partial_t f_t+u_t(f_t)+f_t\dvg u_t\bigr)\vol\Bigr)
+\frac{\dd}{\dd t}\eta_t^*(f_t\vol)=\eta_t^*\bigl((\partial_t f_t)\vol+\mathcal L_{u_t}(f_t\vol)\bigr)=\eta_t^*\Bigl(\bigl(\partial_t f_t+u_t(f_t)+f_t\dvg u_t\bigr)\vol\Bigr)
 \]
 となる．$\dvg(f_t u_t)=u_t(f_t)+f_t\dvg u_t$ ゆえ，変数変換を戻せば第 1 式および第 2 式を得る．
-\item $f_t=\rho_t$ として (1) を用いると $\frac{\dd}{\dd t}\int_{\Omega_t}\rho_t\,\dd\vol=\int_{\Omega_t}(\partial_t\rho_t+\dvg(\rho_t u_t))\,\dd\vol$ であり，連続関数が任意の領域 $\Omega_t$ 上の積分で $0$ になることは被積分関数が恒等的に $0$ であることと同値である．最後の等式は (1) を $f_t$ の代わりに $\rho_t f_t$ に適用し，$D_t(\rho_t f_t)+\rho_t f_t\dvg u_t=(D_t\rho_t+\rho_t\dvg u_t)f_t+\rho_t D_t f_t=\rho_t D_t f_t$ と整理すれば従う．
+\item $f_t=\rho_t$ として (1) を用いると $\frac{\dd}{\dd t}\int_{\Omega_t}\rho_t\,\dd\vol=\int_{\Omega_t}(\partial_t\rho_t+\dvg(\rho_t u_t))\,\dd\vol$ である．$\eta_t$ は微分同相なので $\Omega_t$ は滑らかな境界をもつ任意のコンパクト領域を動き，連続関数の積分がそのすべてで $0$ になることは被積分関数が恒等的に $0$ であることと同値である．最後の等式は (1) を $f_t$ の代わりに $\rho_t f_t$ に適用し，$D_t(\rho_t f_t)+\rho_t f_t\dvg u_t=(D_t\rho_t+\rho_t\dvg u_t)f_t+\rho_t D_t f_t=\rho_t D_t f_t$ と整理すれば従う．\qedhere
 \end{enumerate}
 \end{proof}
 
-連続体の部分領域 $\Omega_t$ に働く力は，体積力（密度 $b_t\in\mathfrak X(M)$）と境界 $\partial\Omega_t$ の面要素（外向き単位法線 $\nu$）を通して隣接部分から受ける表面力からなる．Cauchy の原理により表面力ベクトルが法線 $\nu$ に線形に依存すること（$t_\nu=\sigma(\nu^\flat,\cdot)$，ここで $\sigma$ は $(2,0)$ 型テンソル場）と，任意の領域での角運動量保存（Riemann 計量の平行性から局所直交座標・平坦空間 $\R^n$ で成分ごとに評価できる）を要請すると，$\sigma$ は対称テンソル $\sigma^{ij}=\sigma^{ji}$ となる（\textbf{Cauchy 応力テンソル}\index{Cauchyおうりょくてんそる@Cauchy 応力テンソル}）．
+連続体の部分領域 $\Omega_t$ に働く力は，体積力（単位質量あたり $b_t\in\mathfrak X(M)$）と，境界 $\partial\Omega_t$ の面要素（外向き単位法線 $\nu$）を通して隣接部分から受ける表面力からなる．単位面積あたりの表面力 $t_\nu$ が点・時刻と法線 $\nu$ だけで決まるとすると（Cauchy の原理），運動量の平衡から $t_\nu$ は $\nu$ に線形に依存し（四面体論法），$(2,0)$ 型テンソル場 $\sigma$ により $t_\nu=\sigma(\nu^\flat,\cdot)$ と書ける．さらに $\R^n$ で任意の領域での角運動量の平衡を要請すると $\sigma^{ij}=\sigma^{ji}$ となる．本章ではこれらを仮定として採り，対称な $(2,0)$ 型テンソル場 $\sigma$（\textbf{Cauchy 応力テンソル}\index{Cauchyおうりょくてんそる@Cauchy 応力テンソル}）が与えられているとする．
+
+一般の $(M,g)$ では異なる点のベクトルを足し合わせられないので，運動量の平衡は試験ベクトル場 $v$ との内積を積分した形で述べる．$\R^n$ で $v=c$ が定ベクトル場なら，次の定理の仮定は通常の平衡則 $\frac{\dd}{\dd t}\int_{\Omega_t}\rho u_t\,\dd\vol=\int_{\Omega_t}\rho b_t\,\dd\vol+\int_{\partial\Omega_t}t_\nu\,\dd S$ と $c$ との内積にほかならず，$\nabla v$ を含む 2 項は $v$ が平行でないときの補正である．
 
 \begin{theorem}[Cauchy の運動方程式]\label{thm:37b-cauchy-eom}
 \index{Cauchyのうんどうほうていしき@Cauchy の運動方程式}%
@@ -41,28 +43,45 @@ $\eta_t$ を時間依存ベクトル場 $u_t$ の流れとし，$\rho_t\in C^\in
 &\frac{\dd}{\dd t}\int_{\Omega_t}\rho\,g(u_t,v)\,\dd\vol-\int_{\Omega_t}\rho\,g(u_t,\nabla_{u_t}v)\,\dd\vol \\
 &\quad = \int_{\Omega_t}\rho\,g(b_t,v)\,\dd\vol+\int_{\partial\Omega_t}\sigma(v^\flat,\nu^\flat)\,\dd S-\int_{\Omega_t}\langle\sigma,\nabla v^\flat\rangle\,\dd\vol
 \end{align*}
-が成り立つならば（とくに平坦空間 $\R^n$ または局所平坦な領域で平行な試験場 $v=c$，すなわち $\nabla c=0$ をとれば左辺第 2 項および右辺第 3 項が消えて通常の積分運動量平衡則に帰着する），連続体は次の\textbf{Cauchy の運動方程式}を満たす（ここで $\dd S=\iota_\nu\vol$ は境界の体積形式，$(\dvg\sigma)^i\defeq\nabla_j\sigma^{ji}$，また $\langle\sigma,\nabla v^\flat\rangle\defeq\sigma^{ij}\nabla_i v_j$）：
+（$\dd S=\iota_\nu\vol$ は境界の体積形式，$\langle\sigma,\nabla v^\flat\rangle\defeq\sigma^{ij}\nabla_i v_j$）が成り立つならば，連続体は\textbf{Cauchy の運動方程式}
 \[
-\rho\bigl(\partial_t u_t+\nabla_{u_t}u_t\bigr)=\dvg\sigma+\rho b_t.
+\rho\bigl(\partial_t u_t+\nabla_{u_t}u_t\bigr)=\dvg\sigma+\rho b_t
 \]
+（$(\dvg\sigma)^i\defeq\nabla_j\sigma^{ji}$）を満たす．
 \end{theorem}
 \begin{proof}
-まず左辺第 1 項に補題~\ref{lem:37b-reynolds}(2) を $f_t=g(u_t,v)$ として適用し，計量両立性（$\nabla g=0$）と $v$ が時刻 $t$ に依らないことから $D_t\bigl(g(u_t,v)\bigr)=g(\partial_t u_t+\nabla_{u_t}u_t,v)+g(u_t,\nabla_{u_t}v)$ を用いると，左辺は
+まず左辺第 1 項に補題~\ref{lem:37b-reynolds}(2) を $f_t=g(u_t,v)$ として適用する．計量両立性（$\nabla g=0$）と $v$ が時刻 $t$ によらないことから $D_t\bigl(g(u_t,v)\bigr)=g(\partial_t u_t+\nabla_{u_t}u_t,v)+g(u_t,\nabla_{u_t}v)$ なので，左辺は
 \[
 \frac{\dd}{\dd t}\int_{\Omega_t}\rho\,g(u_t,v)\,\dd\vol-\int_{\Omega_t}\rho\,g(u_t,\nabla_{u_t}v)\,\dd\vol=\int_{\Omega_t}\rho\,g(\partial_t u_t+\nabla_{u_t}u_t,v)\,\dd\vol
 \]
-となる．次に右辺第 2 項の表面積分に Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}・\chref{ch:25} 命題~\ref{prop:25-divergence} の発散定理）を適用するため，ベクトル場 $W$ を $g(W,w)\defeq\sigma(v^\flat,w^\flat)$ で定義すると，$\sigma$ の対称性（$\sigma^{ij}=\sigma^{ji}$）および $\nabla g=0$ より $\dvg W=\nabla_j(\sigma^{ij}v_i)=(\nabla_j\sigma^{ji})v_i+\sigma^{ij}\nabla_j v_i=g(\dvg\sigma,v)+\langle\sigma,\nabla v^\flat\rangle$ である（$\sigma^{ij}\nabla_j v_i=\sigma^{ji}\nabla_j v_i=\sigma^{ij}\nabla_i v_j$）．したがって $\int_{\partial\Omega_t}\sigma(v^\flat,\nu^\flat)\,\dd S=\int_{\partial\Omega_t}g(W,\nu)\,\dd S=\int_{\Omega_t}\bigl(g(\dvg\sigma,v)+\langle\sigma,\nabla v^\flat\rangle\bigr)\dd\vol$ となり，右辺第 3 項と相殺する．以上より任意の $\Omega_t$ と任意の滑らかな試験ベクトル場 $v\in\mathfrak X(M)$ について $\int_{\Omega_t}g\bigl(\rho(\partial_t u_t+\nabla_{u_t}u_t)-\dvg\sigma-\rho b_t,v\bigr)\,\dd\vol=0$ が成り立つので，$\Omega_t$ と $v$ の任意性から Cauchy の運動方程式が従う．
+となる．次に右辺第 2 項の表面積分に Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}・\chref{ch:25} 命題~\ref{prop:25-divergence} の発散定理）を適用する．ベクトル場 $W$ を $g(W,w)\defeq\sigma(v^\flat,w^\flat)$ で定義すると，$\sigma$ の対称性（$\sigma^{ij}=\sigma^{ji}$）および $\nabla g=0$ より
+\[
+\dvg W=\nabla_j(\sigma^{ij}v_i)=(\nabla_j\sigma^{ji})v_i+\sigma^{ij}\nabla_j v_i=g(\dvg\sigma,v)+\langle\sigma,\nabla v^\flat\rangle
+\]
+である（$\sigma^{ij}\nabla_j v_i=\sigma^{ji}\nabla_j v_i=\sigma^{ij}\nabla_i v_j$）．したがって
+\[
+\int_{\partial\Omega_t}\sigma(v^\flat,\nu^\flat)\,\dd S=\int_{\partial\Omega_t}g(W,\nu)\,\dd S=\int_{\Omega_t}\bigl(g(\dvg\sigma,v)+\langle\sigma,\nabla v^\flat\rangle\bigr)\dd\vol
+\]
+となり，右辺第 3 項と相殺する．以上より任意の $\Omega_t$ と任意の滑らかな試験ベクトル場 $v\in\mathfrak X(M)$ について
+\[
+\int_{\Omega_t}g\bigl(\rho(\partial_t u_t+\nabla_{u_t}u_t)-\dvg\sigma-\rho b_t,v\bigr)\,\dd\vol=0
+\]
+が成り立つ．時刻 $t$ を一つ固定し，その時刻の $\rho(\partial_t u_t+\nabla_{u_t}u_t)-\dvg\sigma-\rho b_t$ を $v$ にとれば，$\Omega_t$ の任意性からこのベクトル場は $0$ であり，Cauchy の運動方程式が従う．
 \end{proof}
 
-Cauchy 応力テンソル $\sigma$ に具体的な物質の\textbf{構成則}を与えると，物理学の標準的な偏微分方程式が導かれる：
-\begin{enumerate}
-\item \emph{非圧縮完全流体（Euler 方程式）}：$\sigma=-p\,g^{-1}$（$p$ は圧力関数）とおくと $(\dvg\sigma)^i=-g^{ij}\partial_j p=-(\grad p)^i$ となり，密度一定のとき（単位 $\rho=1$ で）次節の非圧縮 Euler 方程式 $\partial_t u+\nabla_u u=-\grad p$ を得る．
-\item \emph{非圧縮粘性流体（Navier--Stokes 方程式）}：一様な剛体回転では流体粒子間の相対滑りがなく内部摩擦が生じないため，粘性応力は速度勾配の反対称部分（渦度）には依らず対称化勾配（変形速度テンソル）$(\operatorname{Def}u)_{ij}\defeq\frac12(\nabla_i u_j+\nabla_j u_i)$ に対し，粘性率（動的粘性係数）$\mu>0$ を用いて $\sigma=-p\,g^{-1}+2\mu(\operatorname{Def}u)^{\sharp\sharp}$ とおくと，
+Cauchy 応力テンソル $\sigma$ を物質ごとに定める\textbf{構成則}を与えると，次の方程式が導かれる．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{非圧縮完全流体（Euler 方程式）}：$\sigma=-p\,g^{-1}$（$p$ は圧力関数）とおくと $(\dvg\sigma)^i=-g^{ij}\partial_j p=-(\grad p)^i$ となり，密度一定（単位 $\rho=1$）で $b=0$ のとき次節の非圧縮 Euler 方程式 $\partial_t u+\nabla_u u=-\grad p$ を得る．
+\item \emph{非圧縮粘性流体（Navier--Stokes 方程式）}：剛体回転では内部摩擦が生じないので，粘性応力は速度勾配の反対称部分（渦度）によらず，対称化勾配（変形速度テンソル）$(\operatorname{Def}u)_{ij}\defeq\frac12(\nabla_i u_j+\nabla_j u_i)$ に比例すると仮定する．粘性率（動的粘性係数）$\mu>0$ を用いて $\sigma=-p\,g^{-1}+2\mu(\operatorname{Def}u)^{\sharp\sharp}$ とおくと，
 \[
 \rho(\partial_t u+\nabla_u u)=-\grad p+2\mu\dvg(\operatorname{Def}u)+\rho b
 \]
 （$\R^n$ の非圧縮流 $\dvg u=0$ では $2\dvg(\operatorname{Def}u)=\Delta u$）が得られる（\textbf{Navier--Stokes 方程式}\index{Navier--Stokesほうていしき@Navier--Stokes 方程式}）．特に密度 $\rho>0$ が一定の場合，両辺を $\rho$ で割って\textbf{動粘性係数}\index{どうねんせいけいすう@動粘性係数} $\nu\defeq\mu/\rho$ を導入すると $\partial_t u+\nabla_u u=-\frac{1}{\rho}\grad p+2\nu\dvg(\operatorname{Def}u)+b$ となる．
-\item \emph{等方線形弾性体（Navier--Cauchy 方程式）}：微小変位場 $w$ に対するひずみテンソル $\varepsilon\defeq\operatorname{Def}w$ と Lamé 定数 $\lambda,\mu$（強楕円性条件 $\mu>0$, $\lambda+2\mu>0$；例えば 3 次元のひずみエネルギーの正定値性 $\mu>0$, $3\lambda+2\mu>0$ のもとで満たされる）を用いて $\sigma=\lambda(\dvg w)g^{-1}+2\mu\varepsilon^{\sharp\sharp}$ とおくと，$\R^3$ では線形弾性波動系 $\rho\partial_t^2 w=(\lambda+\mu)\grad(\dvg w)+\mu\Delta w+\rho b$ を得る．密度 $\rho>0$ および $\lambda,\mu$ が一定の均質媒質（$b=0$）で平面波 $w=a\,\ee^{\ii(k\cdot x-\omega t)}$（$k\in\R^3\setminus\{0\}$）を代入すると $\rho\omega^2 a=\mu|k|^2 a+(\lambda+\mu)(k\cdot a)k$ となり，振幅 $a$ を $k$ に平行な縦成分と直交する横成分に分解することで，位相速度 $c_P=\sqrt{(\lambda+2\mu)/\rho}$ の縦波（P 波）と $c_S=\sqrt{\mu/\rho}$ の横波（S 波）の 2 種の弾性波が現れる．
+\item \emph{等方線形弾性体（Navier--Cauchy 方程式）}：微小変位場 $w$ に対するひずみテンソル $\varepsilon\defeq\operatorname{Def}w$ と Lamé 定数 $\lambda,\mu$ を用いて $\sigma=\lambda(\dvg w)g^{-1}+2\mu\varepsilon^{\sharp\sharp}$ とおく．ここで強楕円性条件 $\mu>0$, $\lambda+2\mu>0$ を仮定する（例えば 3 次元のひずみエネルギーの正定値性 $\mu>0$, $3\lambda+2\mu>0$ のもとで満たされる）．$w$ の 1 次の項だけを残すと（$u=\partial_tw$，対流項は 2 次，$\rho$ は変形前の密度），$\lambda,\mu$ が一定のとき $\R^3$ で線形弾性波動系
+\[
+\rho\partial_t^2 w=(\lambda+\mu)\grad(\dvg w)+\mu\Delta w+\rho b
+\]
+を得る．$\rho>0$ も一定の均質媒質（$b=0$）で平面波 $w=a\,\ee^{\ii(k\cdot x-\omega t)}$（$k\in\R^3\setminus\{0\}$）を代入すると $\rho\omega^2 a=\mu|k|^2 a+(\lambda+\mu)(k\cdot a)k$ となり，振幅 $a$ を $k$ に平行な縦成分と直交する横成分に分解すると，位相速度 $c_P=\sqrt{(\lambda+2\mu)/\rho}$ の縦波（P 波）と $c_S=\sqrt{\mu/\rho}$ の横波（S 波）の 2 種の弾性波を得る．
 \end{enumerate}
 
 \begin{example}[Poiseuille--Couette 層流の渦度と非粘性極限の特異性]\label{ex:37b-poiseuille-couette}
@@ -71,69 +90,84 @@ $\R^3$ において平行平板 $y=\pm h$（$h>0$）に挟まれた領域 $\Omeg
 \nu U''(y)=\frac{1}{\rho}\partial_x p
 \]
 に帰着する．左辺は $y$ のみ，右辺は $x$ のみに依存するため，圧力勾配は定数 $\partial_x p=-G$ でなければならない．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{Poiseuille 流（両平板静止 $U(\pm h)=0$）}：$\nu U''(y)=-G/\rho$ を境界条件 $U(\pm h)=0$ のもとで積分すると放物型速度分布
 \[
 U_{\mathrm P}(y)=\frac{G}{2\rho\nu}\bigl(h^2-y^2\bigr)
 \]
-を得る．渦度ベクトルは $\boldsymbol\omega=\rot\mathbf u=(0,0,-U_{\mathrm P}'(y))=\bigl(0,0,\frac{G}{\rho\nu}y\bigr)$ であり，壁面 $y=\pm h$ に接するせん断応力は $\sigma_{xy}=\rho\nu U_{\mathrm P}'(\pm h)=\mp Gh$ となって圧力勾配と釣り合う．一定圧力勾配 $G\neq 0$ を保ったまま非粘性極限 $\nu\downarrow 0$ をとると流速 $U_{\mathrm P}$ は発散し（他方 $G\propto\nu$ とすれば任意の非粘性平行流の境界条件と一致しない），粘着境界条件 $u|_{\partial\Omega}=0$ は Euler 方程式の滑り条件 $g(u,\nu)|_{\partial\Omega}=0$（\S\ref{sec:38-9}）と本質的に異なる．
-\item \emph{Couette 流（圧力勾配 $G=0$，平板が逆速度 $U(\pm h)=\pm U_0$ で運動）}：$\nu U''(y)=0$ より線形分布 $U_{\mathrm C}(y)=U_0\frac{y}{h}$ を得る．流速は $\nu$ に依存せず一様な渦度 $\omega_z=-U_0/h$ をもつが，静止壁 $U(-h)=0$, $U(h)=U_0$ との比較でも，$\nu\downarrow 0$ の極限における粘性境界層の剥離（Prandtl 境界層理論の必要性）が生じる．
+を得る．渦度ベクトルは $\boldsymbol\omega=\rot\mathbf u=(0,0,-U_{\mathrm P}'(y))=\bigl(0,0,\frac{G}{\rho\nu}y\bigr)$ であり，壁面 $y=\pm h$ でのせん断応力は $\sigma_{xy}=\rho\nu U_{\mathrm P}'(\pm h)=\mp Gh$ となって圧力勾配と釣り合う．$G\neq 0$ を固定して非粘性極限 $\nu\downarrow 0$ をとると $U_{\mathrm P}$ は発散し，$G\propto\nu$ とすれば $U_{\mathrm P}$ は $\nu$ によらない．一方，圧力一定の Euler 方程式は任意の $U(y)$ を定常解にもち，壁面で課すのは法線成分が $0$ という滑り条件（\S\ref{sec:38-9}）だけで，粘着境界条件 $U(\pm h)=0$ は課さない．
+\item \emph{Couette 流（圧力勾配 $G=0$，平板が互いに逆向きの速度 $U(\pm h)=\pm U_0$ で運動）}：$\nu U''(y)=0$ より線形分布 $U_{\mathrm C}(y)=U_0\frac{y}{h}$ を得る．渦度は一様で $\omega_z=-U_0/h$ である．この解は $\nu$ によらないので，$\nu\downarrow 0$ としても壁際に薄い層は生じない．
+\item \emph{境界層（壁面を急に止めた一様流）}：半空間 $y>0$ を流速 $U_0$ で一様に流れる流体に，時刻 $t>0$ で壁面 $y=0$ の粘着境界条件 $U(t,0)=0$ を課す（圧力勾配は $0$）．方程式は $\partial_tU=\nu\,\partial_y^2U$ となり，その有界な解は
+\[
+U(t,y)=\frac{2U_0}{\sqrt\pi}\int_0^{y/(2\sqrt{\nu t})}\ee^{-s^2}\,\dd s
+\]
+である．$\nu\downarrow 0$ とすると各 $y>0$ で $U\to U_0$（滑り流）となるが，壁面では常に $U=0$ であり，速度は厚さ $\delta\sim\sqrt{\nu t}$ の\textbf{境界層}\index{きょうかいそう@境界層}の中で $0$ から $U_0$ まで変化する．
 \end{enumerate}
 \end{example}
 
-平行平板間の Poiseuille--Couette 層流の速度分布と非粘性極限 $\nu\downarrow 0$ における壁面境界層の特異性を図~\ref{fig:37b-poiseuille-couette} に示す．
+これらの速度分布を図~\ref{fig:37b-poiseuille-couette} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.92]
-  % Left: Poiseuille (parabolic) & Couette (linear)
+  % (a) Poiseuille (parabola) and Couette (line through the origin), plates y=+-1.2
   \begin{scope}
-    \draw[very thick] (-1.6,1.2) -- (1.8,1.2);
-    \draw[very thick] (-1.6,-1.2) -- (1.8,-1.2);
-    \draw[gray!70] (-0.8,-1.2) -- (-0.8,1.2);
-    % Poiseuille parabola U(y) = 1.6*(1 - (y/1.2)^2)
-    \draw[very thick,blue!75!black,smooth] plot[domain=-1.2:1.2,samples=40] ({-0.8 + 1.65*(1 - (\x/1.2)*(\x/1.2))}, \x);
+    \draw[->,gray!70] (0,-1.2) -- (0,1.65) node[left,black] {\scriptsize $y$};
+    \draw[->,gray!70] (-1.6,0) -- (2.9,0) node[right,black] {\scriptsize $U$};
+    \draw[very thick] (-1.7,1.2) -- (2.7,1.2);
+    \draw[very thick] (-1.7,-1.2) -- (2.7,-1.2);
     \foreach \y in {-0.8,-0.4,0,0.4,0.8} {
-      \draw[->,blue!75!black] (-0.8,\y) -- ({-0.8 + 1.65*(1 - (\y/1.2)*(\y/1.2))},\y);
+      \draw[->,blue!75!black] (0,\y) -- ({1.7*(1-(\y/1.2)*(\y/1.2))},\y);
     }
-    % Couette linear profile (dashed red)
-    \draw[thick,dashed,red!75!black] (-0.8,-1.2) -- (1.4,1.2);
-    \node[right,blue!75!black] at (0.85,0) {\scriptsize Poiseuille};
-    \node[above,red!75!black] at (1.35,1.2) {\scriptsize Couette};
-    \node[left] at (-1.6,1.2) {\scriptsize $y=+h$};
-    \node[left] at (-1.6,-1.2) {\scriptsize $y=-h$};
-    \node[below] at (0.1,-1.5) {\small (a) 平行平板間の層流分布};
+    \draw[very thick,blue!75!black] plot[domain=-1.2:1.2,samples=41,smooth] ({1.7*(1-(\x/1.2)*(\x/1.2))},\x);
+    \draw[very thick,dashed,red!75!black] (-1.3,-1.2) -- (1.3,1.2);
+    \node[above left] at (0.05,-0.03) {\scriptsize $0$};
+    \node[right,blue!75!black] at (1.6,0.62) {\scriptsize Poiseuille};
+    \node[left,red!75!black] at (-0.6,-0.4) {\scriptsize Couette};
+    \node[above,red!75!black] at (1.3,1.2) {\scriptsize $U_0$};
+    \node[below,red!75!black] at (-1.3,-1.2) {\scriptsize $-U_0$};
+    \node[left] at (-1.7,1.2) {\scriptsize $y=h$};
+    \node[left] at (-1.7,-1.2) {\scriptsize $y=-h$};
+    \node[below] at (0.4,-1.75) {\small (a) 平行平板間の層流};
   \end{scope}
-  % Right: Boundary layer singularity as nu -> 0
-  \begin{scope}[xshift=5.6cm]
-    \draw[very thick] (-1.5,-1.2) -- (2.1,-1.2) node[right] {\scriptsize 壁面 $y=0$};
-    \draw[->,gray!70] (-1.2,-1.2) -- (-1.2,1.5) node[above] {\scriptsize $y$};
-    % Euler slip profile (constant U_0)
-    \draw[thick,dashed,red!75!black] (1.3,-1.2) -- (1.3,1.35) node[above] {\scriptsize Euler（滑り）};
-    % Viscous boundary layer (sharp transition near y=0, thickness delta ~ sqrt(nu))
-    \draw[very thick,blue!75!black] (-1.2,-1.2) .. controls (0.6,-1.18) and (1.15,-0.9) .. (1.28,-0.45) -- (1.3,1.35);
-    \draw[<->,green!55!black,thick] (-1.45,-1.2) -- (-1.45,-0.55) node[midway,left] {\scriptsize $\delta\sim\sqrt{\nu}$};
-    \node[below] at (0.3,-1.5) {\small (b) 非粘性極限 $\nu\downarrow 0$ の境界層};
+  % (b) U = U_0 erf(y/(2 sqrt(nu t))), sqrt(nu t)=0.35, U_0=1.9;
+  %     erf(x) = 1-(0.34802T-0.09588T^2+0.74786T^3)exp(-x^2), T=1/(1+0.47047x)
+  \begin{scope}[xshift=6.9cm,yshift=-1.2cm,
+      declare function={T(\x)=1/(1+0.47047*\x);
+        E(\x)=1-(0.34802*T(\x)-0.09588*T(\x)*T(\x)+0.74786*T(\x)*T(\x)*T(\x))*exp(-\x*\x);}]
+    \draw[->,gray!70] (0,0) -- (0,2.85) node[left,black] {\scriptsize $y$};
+    \draw[->,gray!70] (0,0) -- (3.3,0) node[right,black] {\scriptsize $U$};
+    \draw[very thick] (-0.4,0) -- (2.9,0);
+    \foreach \y in {0.25,0.6,1.0,1.4,1.8} {
+      \draw[->,blue!75!black] (0,\y) -- ({1.9*E(\y/0.7)},\y);
+    }
+    \draw[very thick,blue!75!black] plot[domain=0:2.1,samples=60,smooth] ({1.9*E(\x/0.7)},\x);
+    \draw[very thick,dashed,red!75!black] (1.9,0) -- (1.9,2.45) node[above] {\scriptsize Euler（滑り）};
+    \node[below,red!75!black] at (1.9,0) {\scriptsize $U_0$};
+    \draw[densely dotted] (1.95,1.26) -- (2.45,1.26);
+    \draw[<->,green!55!black,thick] (2.3,0.02) -- (2.3,1.26) node[midway,right] {\scriptsize $\delta\sim\sqrt{\nu t}$};
+    \node[left] at (-0.4,0) {\scriptsize 壁面 $y=0$};
+    \node[below] at (1.2,-0.55) {\small (b) 急に止めた壁面の境界層};
   \end{scope}
 \end{tikzpicture}
-\caption{平行平板間の Poiseuille 流（放物線分布，青）と Couette 流（線形分布，赤破線）の速度プロファイル（a），および非粘性極限 $\nu\downarrow 0$ で壁面近傍に形成される境界層の特異性（b；例~\ref{ex:37b-poiseuille-couette}）．}\label{fig:37b-poiseuille-couette}
+\caption{例~\ref{ex:37b-poiseuille-couette} の速度分布．(a) 平行平板間の Poiseuille 流（放物線，青の実線）と Couette 流（直線，赤の破線）．(b) 急に止めた壁面の近くにできる厚さ $\sqrt{\nu t}$ 程度の境界層．}\label{fig:37b-poiseuille-couette}
 \end{figure}
 
 \begin{example}[圧縮性順圧流と 1 次元浅水波の保存則]\label{ex:37b-compressible-conservation}
-補題~\ref{lem:37b-reynolds}(2) と定理~\ref{thm:37b-cauchy-eom} において非圧縮条件 $\dvg u=0$ を外し，構成則 $\sigma=-p(\rho)g^{-1}$（圧力が密度のみの関数 $p=p(\rho)$ である\textbf{順圧流体}）および $b=0$ を $\R^n$ 上で課すと，質量保存則と Cauchy の運動方程式は連続体力学の保存則型偏微分方程式系
+補題~\ref{lem:37b-reynolds}(2) と定理~\ref{thm:37b-cauchy-eom} は $\dvg u=0$ を仮定していない．構成則 $\sigma=-p(\rho)g^{-1}$（圧力が密度のみの関数 $p=p(\rho)$ である\textbf{順圧流体}）および $b=0$ を $\R^n$ 上で課すと，質量保存則と Cauchy の運動方程式は保存則型の偏微分方程式系
 \[
 \partial_t\rho+\partial_j(\rho u^j)=0,\qquad \partial_t(\rho u^i)+\partial_j\bigl(\rho u^i u^j+p(\rho)\delta^{ij}\bigr)=0
 \]
-（$\partial_t(\rho u^i)=\rho\partial_t u^i+u^i\partial_t\rho$ と $\partial_j(\rho u^i u^j)=\rho u^j\partial_j u^i+u^i\partial_j(\rho u^j)$ から従う）を与える．とくに $n=1$ で重力加速度 $g_{\mathrm{grav}}>0$ のもとでの浅水波（水深 $h(t,x)>0$，水平速度 $v(t,x)$）は，密度の代わりに水深 $h$，圧力項の代わりに静水圧積分 $p(h)=\frac12 g_{\mathrm{grav}}h^2$ をとった保存則系
+（$\partial_t(\rho u^i)=\rho\partial_t u^i+u^i\partial_t\rho$ と $\partial_j(\rho u^i u^j)=\rho u^j\partial_j u^i+u^i\partial_j(\rho u^j)$ から従う）を与える．特に $n=1$ で重力加速度 $g_{\mathrm{grav}}>0$ のもとでの浅水波（水深 $h(t,x)>0$，水平速度 $v(t,x)$）は，密度の代わりに水深 $h$，圧力項の代わりに静水圧積分 $p(h)=\frac12 g_{\mathrm{grav}}h^2$ をとった保存則系
 \[
 \partial_t h+\partial_x(hv)=0,\qquad \partial_t(hv)+\partial_x\Bigl(hv^2+\frac12 g_{\mathrm{grav}}h^2\Bigr)=0
 \]
-（\textbf{1 次元浅水波方程式}）に従う．滑らかな解（$h>0$）に対しては Riemann 不変量 $R_\pm\defeq v\pm 2\sqrt{g_{\mathrm{grav}}h}$ を用いると $\partial_t R_\pm+\lambda_\pm\partial_x R_\pm=0$（特性速度 $\lambda_\pm=v\pm\sqrt{g_{\mathrm{grav}}h}$）と対角化されるが，特性曲線の交差により一般には有限時間で勾配が発散し跳水（衝撃波，注意~\ref{rem:37b-counter}(1)）を形成する．
+（\textbf{1 次元浅水波方程式}）に従う．滑らかな解（$h>0$）に対しては Riemann 不変量 $R_\pm\defeq v\pm 2\sqrt{g_{\mathrm{grav}}h}$ を用いると $\partial_t R_\pm+\lambda_\pm\partial_x R_\pm=0$（特性速度 $\lambda_\pm=v\pm\sqrt{g_{\mathrm{grav}}h}$）と対角化される．しかし，一般には特性曲線の交差により有限時間で勾配が発散し，跳水（衝撃波，注意~\ref{rem:37b-counter}(1)）が形成される．
 \end{example}
 
 \begin{exercise}\label{ex:37b-s1-bernoulli}
-$\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}）を示せ．
+$\R^3$ 上の定常（$\partial_t u=0$）な非圧縮完全流体の Euler 方程式 $(\mathbf u\cdot\nabla)\mathbf u=-\frac{1}{\rho}\nabla p-\nabla\Phi$（密度 $\rho>0$ 定数，保存的体積力 $\mathbf b=-\nabla\Phi$）について，流線に沿って Bernoulli 量 $\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi$ が一定であること（\textbf{Bernoulli の定理}\index{Bernoulliのていり@Bernoulli の定理}）を示せ．
 \end{exercise}
 \begin{solution}
-Euler 方程式に上記のベクトル恒等式を代入すると $-\mathbf u\times(\rot\mathbf u)=-\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)$ となる．右辺の勾配ベクトルに速度 $\mathbf u$ との内積をとると左辺は $\mathbf u\cdot(\mathbf u\times\rot\mathbf u)=0$ ゆえ $\mathbf u\cdot\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)=0$ である．流線 $\dot\gamma(t)=\mathbf u(\gamma(t))$ に沿った微分 $\frac{\dd}{\dd t}\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)(\gamma(t))$ が $0$ となるため，Bernoulli 量は各流線に沿って保存する．
+ベクトル恒等式 $(\mathbf u\cdot\nabla)\mathbf u=\nabla\bigl(\frac12|\mathbf u|^2\bigr)-\mathbf u\times(\rot\mathbf u)$ を Euler 方程式に代入すると $-\mathbf u\times(\rot\mathbf u)=-\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)$ となる．両辺と $\mathbf u$ の内積をとると，左辺は $\mathbf u\cdot(\mathbf u\times\rot\mathbf u)=0$ ゆえ $\mathbf u\cdot\nabla\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)=0$ である．流線 $\dot\gamma(t)=\mathbf u(\gamma(t))$ に沿った微分 $\frac{\dd}{\dd t}\bigl(\frac12|\mathbf u|^2+\frac{p}{\rho}+\Phi\bigr)(\gamma(t))$ が $0$ となるため，Bernoulli 量は各流線に沿って一定である．
 \end{solution}
