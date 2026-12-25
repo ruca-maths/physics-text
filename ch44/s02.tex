@@ -1,90 +1,97 @@
 \section{Gauss--Codazzi 方程式と拘束方程式}\label{sec:44-2}
 
 \begin{theorem}[Gauss--Codazzi 方程式]\label{thm:44-gauss-codazzi}
+\index{GaussCodazziほうていしき@Gauss--Codazzi 方程式}%
 $\Sigma$ に接するベクトル場 $X,Y,Z,W$ について
 \begin{align*}
 &g(R(X,Y)Z,W)=h(R^\Sigma(X,Y)Z,W)+K(Y,Z)K(X,W)-K(X,Z)K(Y,W),\\
 &g(R(X,Y)Z,n)=-\bigl((D_XK)(Y,Z)-(D_YK)(X,Z)\bigr)
 \end{align*}
-（それぞれ \textbf{Gauss 方程式}，\textbf{Codazzi 方程式}という）．
+が成り立つ（それぞれ \textbf{Gauss 方程式}，\textbf{Codazzi 方程式}という）．
 \end{theorem}
 \begin{proof}
 補題~\ref{lem:44-gauss-weingarten} から $\nabla_X\nabla_YZ=\nabla_X(D_YZ+K(Y,Z)n)=D_XD_YZ+K(X,D_YZ)n+X(K(Y,Z))n+K(Y,Z)S(X)$．$X,Y$ を入れ替えたものを引き，$\nabla_{[X,Y]}Z=D_{[X,Y]}Z+K([X,Y],Z)n$ を引くと，接成分は
 \[
 R^\Sigma(X,Y)Z+K(Y,Z)S(X)-K(X,Z)S(Y),
 \]
-法線成分の係数は $X(K(Y,Z))+K(X,D_YZ)-Y(K(X,Z))-K(Y,D_XZ)-K(D_XY-D_YX,Z)=(D_XK)(Y,Z)-(D_YK)(X,Z)$（$D_XK$ の定義 $(D_XK)(Y,Z)=X(K(Y,Z))-K(D_XY,Z)-K(Y,D_XZ)$ を代入して整理する）．$W$ との内積，$n$ との内積（$g(n,n)=-1$）をとる．
+法線成分の係数は
+\begin{align*}
+&X(K(Y,Z))+K(X,D_YZ)-Y(K(X,Z))-K(Y,D_XZ)-K(D_XY-D_YX,Z)\\
+&\qquad=(D_XK)(Y,Z)-(D_YK)(X,Z)
+\end{align*}
+である（$D_XK$ の定義 $(D_XK)(Y,Z)=X(K(Y,Z))-K(D_XY,Z)-K(Y,D_XZ)$ を代入して整理する）．$W$ との内積，$n$ との内積（$g(n,n)=-1$）をとると二つの式を得る．
 \end{proof}
 
 \begin{theorem}[拘束方程式]\label{thm:44-constraints}
+\index{こうそくほうていしき@拘束方程式}%
 \[
 2G(n,n)=R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2,\qquad G(n,X)=(\operatorname{div}_hK)(X)-X(\operatorname{tr}K)\quad(X\in T\Sigma).
 \]
 したがって Einstein 方程式 $G_{\mu\nu}=8\pi G\,T_{\mu\nu}$ のもとで，初期データ $(h,K)$ は
 \[
-R^\Sigma+(\operatorname{tr}K)^2-|K|^2=16\pi G\,\rho,\qquad D^jK_{ji}-D_i\operatorname{tr}K=8\pi G\,T(n,\partial_i)
+R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=16\pi G\,\rho,\qquad D^jK_{ji}-D_i\operatorname{tr}K=8\pi G\,T(n,\partial_i)
 \]
 （$\rho\defeq T(n,n)$）を満たさなければならない（\textbf{Hamilton 拘束}と\textbf{運動量拘束}）．真空では右辺は $0$ である．
 \end{theorem}
 \begin{proof}
-$e_1,e_2,e_3$ を $T\Sigma$ の正規直交枠とし，$R(X,Y,Z,W)\defeq g(R(X,Y)Z,W)$ と書く．$\operatorname{Ric}(Y,Z)=\sum_iR(e_i,Y,Z,e_i)-R(n,Y,Z,n)$．$R=\sum_i\operatorname{Ric}(e_i,e_i)-\operatorname{Ric}(n,n)$ なので $G(n,n)=\operatorname{Ric}(n,n)+\frac12R=\frac12\bigl(\operatorname{Ric}(n,n)+\sum_j\operatorname{Ric}(e_j,e_j)\bigr)$．対称性 $R(n,e_j,e_j,n)=R(e_j,n,n,e_j)$ から $\sum_jR(n,e_j,e_j,n)=\operatorname{Ric}(n,n)$ なので $\sum_j\operatorname{Ric}(e_j,e_j)=\sum_{i,j}R(e_i,e_j,e_j,e_i)-\operatorname{Ric}(n,n)$．よって $2G(n,n)=\sum_{i,j}R(e_i,e_j,e_j,e_i)$ で，Gauss 方程式から $R^\Sigma+(\operatorname{tr}K)^2-|K|^2$．
-$G(n,X)=\operatorname{Ric}(n,X)=\sum_iR(e_i,n,X,e_i)=\sum_iR(X,e_i,e_i,n)$（$R(n,n,\cdot,\cdot)=0$ と対称性）．Codazzi 方程式から $=-\sum_i\bigl((D_XK)(e_i,e_i)-(D_{e_i}K)(X,e_i)\bigr)=(\operatorname{div}K)(X)-X(\operatorname{tr}K)$．
-\end{proof}
-
-\begin{proposition}[Einstein--Maxwell 系の拘束方程式と 3+1 分解]\label{prop:44-em-constraints}
-\chref{ch:42} \S\ref{sec:42-4b} の電磁真空（$J=0$）Einstein--Maxwell 系に対し，空間的切断面 $\Sigma$（誘導計量 $h$，Levi-Civita 接続 $D$，未来向き単位法線 $n$）上で電磁場 2 形式 $F$ の電場・磁場空間成分を $E_i\defeq F(\partial_i,n)$，$B_i\defeq-(\star F)(\partial_i,n)$ と定義する．このとき次が成り立つ：
-\begin{enumerate}
-\item 電磁場のエネルギー密度および運動量密度はそれぞれ $\rho_{\mathrm{EM}}\defeq T^{\mathrm{EM}}(n,n)=\frac12\bigl(|E|_h^2+|B|_h^2\bigr)$，$T^{\mathrm{EM}}(n,\partial_i)=-(\mathbf E\times_h\mathbf B)_i$（ここで $(\mathbf E\times_h\mathbf B)_i\defeq\epsilon^{\Sigma}_{ijk}E^j B^k$ は $(\Sigma,h)$ の体積形式に関する外積）となる．
-\item Einstein--Maxwell 方程式の $\Sigma$ 上における初期値拘束は，定理~\ref{thm:44-constraints} と Maxwell 方程式の空間引き戻し $\iota^*(\dd F)=0, \iota^*(\dd\star F)=0$ から次の連立拘束系となる：
+$e_1,e_2,e_3$ を $T\Sigma$ の正規直交枠とし，$R(X,Y,Z,W)\defeq g(R(X,Y)Z,W)$ と書く．$\operatorname{Ric}(Y,Z)=\sum_iR(e_i,Y,Z,e_i)-R(n,Y,Z,n)$．$R=\sum_i\operatorname{Ric}(e_i,e_i)-\operatorname{Ric}(n,n)$ なので $G(n,n)=\operatorname{Ric}(n,n)+\frac12R=\frac12\bigl(\operatorname{Ric}(n,n)+\sum_j\operatorname{Ric}(e_j,e_j)\bigr)$．対称性 $R(n,e_j,e_j,n)=R(e_j,n,n,e_j)$ から $\sum_jR(n,e_j,e_j,n)=\operatorname{Ric}(n,n)$ なので
 \[
-R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=8\pi G\bigl(|E|_h^2+|B|_h^2\bigr),\qquad D^jK_{ji}-D_i\operatorname{tr}K=-8\pi G\,(\mathbf E\times_h\mathbf B)_i,
+\sum_j\operatorname{Ric}(e_j,e_j)=\sum_{i,j}R(e_i,e_j,e_j,e_i)-\operatorname{Ric}(n,n).
 \]
-\[
-\operatorname{div}_h E=0,\qquad \operatorname{div}_h B=0.
-\]
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-\begin{enumerate}
-\item $\Sigma$ の一点において $h$-正規直交枠 $\{e_1,e_2,e_3\}$ をとり $e_0\defeq n$ とおくと，$\{e_0,e_1,e_2,e_3\}$ は正規直交基底をなし，$E_i=F_{i0}$，また $B_i=-(\star F)_{i0}=\frac12\epsilon_{ijk}F_{jk}$ である（\chref{ch:40} 命題~\ref{prop:40-maxwell} と同じ代数記号）．したがって \chref{ch:42} 命題~\ref{prop:42-em-energy-conditions} の証明の公式から $\rho_{\mathrm{EM}}=T^{\mathrm{EM}}_{00}=\frac12(|E|_h^2+|B|_h^2)$，および $T^{\mathrm{EM}}(n,\partial_i)=T^{\mathrm{EM}}_{0i}=-(\mathbf E\times_h\mathbf B)_i$ が直ちに従う．
-\item 定理~\ref{thm:44-constraints} の右辺に $\rho=\rho_{\mathrm{EM}}$ と $T(n,\partial_i)$ を代入すれば最初の 2 式を得る．一方，$\Sigma$ 上の体積形式は $\mathrm{vol}_\Sigma=\iota_n\mathrm{vol}_g$（未来向き単位法線 $n$ は $n^\flat(n)=-1$ を満たすため，符号規約 $(-n^\flat)\wedge\mathrm{vol}_\Sigma=\mathrm{vol}_g$ に対応する；\chref{ch:45b} 定義~\ref{def:45-komar} と同じ規約）であり，$(E^\flat)$ の $\Sigma$ 上の Hodge 双対 $*_\Sigma E^\flat$ と $B^\flat$ について $\iota^*(\star F)=\sum_{i<j}\epsilon_{ijk}E_k\,\theta^i\wedge\theta^j=*_\Sigma E^\flat$，および $\iota^*F=*_\Sigma B^\flat$ が成り立つ．ゆえに $\Sigma$ 上への引き戻しに対し $\dd(\iota^*\star F)=\iota^*(\dd\star F)=0$ と $\dd(\iota^*F)=\iota^*(\dd F)=0$ がそれぞれ $(\operatorname{div}_h E)\mathrm{vol}_\Sigma=0$ および $(\operatorname{div}_h B)\mathrm{vol}_\Sigma=0$ を与える（Maxwell の Gauss 拘束の曲がった空間断面版）．
-\end{enumerate}
-\end{proof}
+よって $2G(n,n)=\sum_{i,j}R(e_i,e_j,e_j,e_i)$ で，Gauss 方程式から $R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2$．
 
-\begin{remark}[Einstein--Maxwell 系の Choquet-Bruhat 局所適切性]
-波動ゲージ条件 $W^\mu=0$ と Lorenz ゲージ条件 $\nabla_\mu A^\mu=0$ を併用すると，Einstein--Maxwell 系は $(g_{\mu\nu},A_\mu)$ に関する準線形対角波動方程式系に帰着し，命題~\ref{prop:44-em-constraints}(2) の拘束を満たす初期データ $(\Sigma,h,K,E,B)$ に対して極大大域的双曲発展が一意存在する（\RLabel{引用}\cite{R05}, \cite{R17}；定理~\ref{thm:44-local-existence}, 定理~\ref{thm:44-cbg} の電磁場結合版）．
-\end{remark}
+$G(n,X)=\operatorname{Ric}(n,X)=\sum_iR(e_i,n,X,e_i)=\sum_iR(X,e_i,e_i,n)$（$R(n,n,\cdot,\cdot)=0$ と対称性）．Codazzi 方程式から
+\[
+G(n,X)=-\sum_i\bigl((D_XK)(e_i,e_i)-(D_{e_i}K)(X,e_i)\bigr)=(\operatorname{div}_hK)(X)-X(\operatorname{tr}K).\qedhere
+\]
+\end{proof}
 
 \begin{definition}[初期データと発展]\label{def:44-initial-data}
 \index{しょきでーた@初期データ}\index{はってん@発展}%
 真空の\textbf{初期データ}とは，3 次元多様体 $\Sigma$ 上の Riemann 計量 $h$ と対称 2 テンソル $K$ の組で，真空の拘束方程式を満たすものである．その\textbf{発展}とは，真空 Einstein 方程式の解 $(M,g)$ と埋め込み $\iota\colon\Sigma\to M$ で，$\iota(\Sigma)$ が Cauchy 超曲面であり，$\iota^*g=h$，$\iota(\Sigma)$ の第二基本形式が $K$ となるものをいう．
 \end{definition}
 
-\begin{example}[平坦 Minkowski データと双曲面 CMC スライス]\label{ex:44-minkowski-hyperboloid-data}
-\begin{enumerate}
-\item \emph{平坦データ}：$(\Sigma=\R^3, h=\delta, K=0)$ では $R^\Sigma=0$ かつ $K=0$ より真空の Hamilton 拘束と運動量拘束（定理~\ref{thm:44-constraints}）が自明に満たされ，その極大発展は Minkowski 時空 $\R^{1,3}$ である．
-\item \emph{Minkowski 時空内の双曲面スライス}：$\R^{1,3}$ 内の空間的超曲面 $\Sigma\defeq\{(t,\mathbf x)\in\R^4\st t=\sqrt{1+|\mathbf x|^2}\}$ を考える．位置ベクトル $X=(t,\mathbf x)$ に対し未来向き単位法線は $n=X$（$\eta(X,X)=-1$）であるから，第二基本形式は $K(Y,Z)=\eta(\nabla_Y n,Z)=\eta(Y,Z)=h(Y,Z)$（$Y,Z\in T\Sigma$）すなわち $K=h$ となる．一方 $(\Sigma,h)$ は断面曲率 $-1$ の 3 次元双曲空間 $\mathbb H^3$（\chref{ch:25} 例~\ref{ex:25-space-forms}，$c=-1$）であり，スカラー曲率は $R^\Sigma=3\cdot 2(-1)=-6$ である．このとき $\operatorname{tr}K=3$，$|K|_h^2=3$ ゆえ
-\[
-R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=-6+9-3=0,\qquad D^jK_{ji}-D_i\operatorname{tr}K=D^j h_{ji}-D_i(3)=0
-\]
-となり，非自明な負のスカラー曲率と一定平均曲率（CMC）$\operatorname{tr}K=3$ の組が真空拘束方程式を厳密に満たす．
+\begin{example}[Minkowski 時空の平坦データと双曲面データ]\label{ex:44-minkowski-hyperboloid-data}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{平坦データ}：$\Sigma=\R^3$, $h=\delta$, $K=0$ では，$R^\Sigma=0$, $K=0$ なので真空の拘束方程式（定理~\ref{thm:44-constraints}）は自明に成り立ち，極大発展（定義~\ref{def:44-maximal}）は Minkowski 時空 $\R^{1,3}$ である．
+\item \emph{双曲面データ}：$\R^{1,3}$ 内の空間的超曲面 $\Sigma\defeq\{(t,\mathbf x)\in\R^4\st t=\sqrt{1+|\mathbf x|^2}\}$ を考える．位置ベクトル $X=(t,\mathbf x)$ に対し未来向き単位法線は $n=X$（$\eta(X,X)=-1$）であるから，第二基本形式は $K(Y,Z)=\eta(\nabla_Y n,Z)=\eta(Y,Z)=h(Y,Z)$（$Y,Z\in T\Sigma$）すなわち $K=h$ となる．一方 $(\Sigma,h)$ は断面曲率 $-1$ の 3 次元双曲空間 $\mathbb H^3$（\chref{ch:25} 例~\ref{ex:25-space-forms}，$c=-1$）であり，スカラー曲率は $R^\Sigma=3\cdot 2(-1)=-6$ である．このとき $\operatorname{tr}K=3$，$|K|_h^2=3$ ゆえ
+\begin{gather*}
+R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=-6+9-3=0,\\
+D^jK_{ji}-D_i\operatorname{tr}K=D^j h_{ji}-D_i(3)=0
+\end{gather*}
+となり，拘束方程式が満たされる．平均曲率が一定（CMC）のデータの例である．$\Sigma$ は $\R^{1,3}$ の Cauchy 超曲面ではなく，このデータの極大発展は原点の未来光錐の内部 $I^+(0)$ である．
 \end{enumerate}
 \end{example}
 
-\begin{example}[時刻対称 Brill--Lindquist データと Kasner 異方性真空データ]\label{ex:44-brill-lindquist-kasner}
-\begin{enumerate}
-\item \emph{Brill--Lindquist 多ブラックホール初期データ（$K=0$）}：$\R^3$ から $N$ 個の点 $\mathbf x_1,\dots,\mathbf x_N$ を除いた多様体 $\Sigma\defeq\R^3\setminus\{\mathbf x_1,\dots,\mathbf x_N\}$ 上に，質量パラメータ $m_a>0$ を用いて調和関数 $\phi(\mathbf x)\defeq 1+\sum_{a=1}^N\frac{m_a}{2|\mathbf x-\mathbf x_a|}$ を定め，$h\defeq\phi^4\delta$，$K\defeq 0$ とおく（$N=1$ は \chref{ch:44} 演習~\ref{ex:44-end-schwarzschild-data} の Schwarzschild データ）．$K=0$ ゆえ運動量拘束は自明であり，$\Sigma$ 上で $\Delta_\delta\phi=0$ となるため補題~\ref{lem:44-conformal-scalar} より $R_h=\phi^{-5}(0-8\Delta_\delta\phi)=0$ となって Hamilton 拘束が厳密に満たされる．$\phi$ の漸近展開 $\phi=1+\frac{\sum m_a}{2|\mathbf x|}+O(|\mathbf x|^{-2})$ から，総 ADM 質量（\chref{ch:45b} 命題~\ref{prop:45-schwarzschild-mass} と同様の計算）は $m_{\mathrm{ADM}}=\sum_{a=1}^N m_a$ となり，$N$ 個の瞬間的に静止したブラックホールの重ね合わせ初期データを与える．
-\item \emph{Kasner 異方性真空データ（$K\neq 0$，$R^\Sigma=0$）}：平坦 3 次元トーラス $\Sigma=\T^3$ 上に，時刻 $t_0>0$ と定数指数 $p_1,p_2,p_3\in\R$ に対して $h\defeq\sum_{i=1}^3 t_0^{2p_i}(\dd x^i)^2$，$K\defeq\sum_{i=1}^3\frac{p_i}{t_0}t_0^{2p_i}(\dd x^i)^2$ とおく（すなわち $K_{ij}=\frac{p_i}{t_0}h_{ij}$）．$h$ は平坦ゆえ $R^\Sigma=0$，$K_{ij}$ は空間座標によらないため運動量拘束 $D^j K_{ji}-D_i\operatorname{tr}K=0$ は自動的に成立する．さらに $\operatorname{tr}K=\frac{p_1+p_2+p_3}{t_0}$ かつ $|K|_h^2=\frac{p_1^2+p_2^2+p_3^2}{t_0^2}$ であるから，真空 Hamilton 拘束 $(\operatorname{tr}K)^2-|K|_h^2=0$ は代数条件
+\begin{example}[Kasner データ]\label{ex:44-brill-lindquist-kasner}
+トーラス $\Sigma=\T^3$ 上に，$t_0>0$ と定数 $p_1,p_2,p_3\in\R$ に対して $h\defeq\sum_{i=1}^3 t_0^{2p_i}(\dd x^i)^2$，$K\defeq\sum_{i=1}^3\frac{p_i}{t_0}t_0^{2p_i}(\dd x^i)^2$ とおく．$h$ は平坦なので $R^\Sigma=0$，$K_{ij}$ は定数なので運動量拘束は自動的に成り立つ．$\operatorname{tr}K=\frac{p_1+p_2+p_3}{t_0}$，$|K|_h^2=\frac{p_1^2+p_2^2+p_3^2}{t_0^2}$ であるから，真空の Hamilton 拘束は
 \[
 (p_1+p_2+p_3)^2-(p_1^2+p_2^2+p_3^2)=2(p_1p_2+p_2p_3+p_3p_1)=0
 \]
-と同値である（とくに Kasner 条件 $p_1+p_2+p_3=1,\ p_1^2+p_2^2+p_3^2=1$ を満たすデータでは ADM 発展方程式からも真空解が従う；演習~\ref{ex:44-end-kasner-adm}）．
-\end{enumerate}
+と同値である．$p_1+p_2+p_3=1$, $p_1^2+p_2^2+p_3^2=1$ のときの発展が Kasner 時空である（演習~\ref{ex:44-end-kasner-adm}）．
 \end{example}
+
+\begin{proposition}[Einstein--Maxwell 系の拘束方程式]\label{prop:44-em-constraints}
+\chref{ch:42} \S\ref{sec:42-4b} の電磁真空（$J=0$）Einstein--Maxwell 系に対し，空間的超曲面 $\Sigma$（誘導計量 $h$，Levi-Civita 接続 $D$，未来向き単位法線 $n$）上で，電磁場 2 形式 $F$ の電場と磁場の成分を $E_i\defeq F(\partial_i,n)$，$B_i\defeq-(\star F)(\partial_i,n)$ と定義する．このとき次が成り立つ：
+\begin{enumerate}[label=(\arabic*)]
+\item 電磁場のエネルギー密度は $\rho_{\mathrm{EM}}\defeq T^{\mathrm{EM}}(n,n)=\frac12\bigl(|E|_h^2+|B|_h^2\bigr)$，運動量密度は $-T^{\mathrm{EM}}(n,\partial_i)=(\mathbf E\times_h\mathbf B)_i$ である（$(\mathbf E\times_h\mathbf B)_i\defeq\epsilon^{\Sigma}_{ijk}E^j B^k$ は $(\Sigma,h)$ の体積形式に関する外積）．
+\item $\Sigma$ 上の拘束方程式は次の連立系である：
+\begin{gather*}
+R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=8\pi G\bigl(|E|_h^2+|B|_h^2\bigr),\\
+D^jK_{ji}-D_i\operatorname{tr}K=-8\pi G\,(\mathbf E\times_h\mathbf B)_i,\\
+\operatorname{div}_h E=0,\qquad \operatorname{div}_h B=0.
+\end{gather*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $\Sigma$ の一点で $h$-正規直交枠 $e_1,e_2,e_3$ をとり $e_0\defeq n$ とおくと，$E_i=F_{i0}$，$B_i=-(\star F)_{i0}=\frac12\epsilon_{ijk}F_{jk}$ である（\chref{ch:40} 命題~\ref{prop:40-maxwell} と同じ規約）．したがって \chref{ch:42} 命題~\ref{prop:42-em-energy-conditions} の証明の公式から $T^{\mathrm{EM}}_{00}=\frac12(|E|_h^2+|B|_h^2)$，$T^{\mathrm{EM}}_{0i}=-(\mathbf E\times_h\mathbf B)_i$．
+
+(2) 最初の 2 式は定理~\ref{thm:44-constraints} に (1) を代入したものである．残りは Maxwell 方程式 $\dd F=0$, $\dd\star F=0$ の $\Sigma$ への引き戻しである．$\Sigma$ の体積形式を $\mathrm{vol}_\Sigma=\iota_n\mathrm{vol}_g$ とすると，(1) の枠では $F_{jk}=\epsilon_{ijk}B_i$, $B_i=-(\star F)_{i0}$ である．ここで $F$ を $\star F$ に置き換えると，$\star\star F=-F$ から $(\star F)_{jk}=\epsilon_{ijk}E_i$ となる．したがって $\iota^*(\star F)=*_\Sigma E$，$\iota^*F=*_\Sigma B$（$\iota\colon\Sigma\to M$ は包含写像，$E$, $B$ は $\Sigma$ 上の 1 形式）である．よって $(\operatorname{div}_hE)\,\mathrm{vol}_\Sigma=\dd(*_\Sigma E)=\iota^*(\dd\star F)=0$，同様に $(\operatorname{div}_hB)\,\mathrm{vol}_\Sigma=\iota^*(\dd F)=0$．
+\end{proof}
 
 \begin{proposition}[ADM 発展方程式]\label{prop:44-adm-evolution}
 \index{ADMはってんほうていしき@ADM 発展方程式}%
-座標 $(t,x^i)$ で $g=-N^2\dd t^2+h_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t)$ と表された時空が真空 Einstein 方程式 $\operatorname{Ric}(g)=0$ を満たすとき，$\Sigma_t$ 上の誘導計量 $h_{ij}$ と第二基本形式 $K_{ij}$ は次の \textbf{ADM 発展方程式}を満たす：
+定義~\ref{def:44-lapse-shift} の座標 $(t,x^i)$ で表された時空 $(M,g)$ が真空 Einstein 方程式 $\operatorname{Ric}(g)=0$ を満たすとき，$\Sigma_t$ 上の誘導計量 $h_{ij}$ と第二基本形式 $K_{ij}$ は次の \textbf{ADM 発展方程式}を満たす：
 \begin{align*}
 \partial_t h_{ij}&=2NK_{ij}+(\mathcal L_\beta h)_{ij},\\
 \partial_t K_{ij}&=(\mathcal L_\beta K)_{ij}+D_iD_jN-N\bigl(R^\Sigma_{ij}+(\operatorname{tr}K)K_{ij}-2K_{ik}K^k{}_j\bigr)
@@ -92,7 +99,6 @@ R^\Sigma+(\operatorname{tr}K)^2-|K|_h^2=-6+9-3=0,\qquad D^jK_{ji}-D_i\operatorna
 （ここで $R^\Sigma_{ij}$ は $(\Sigma_t,h)$ の Ricci テンソル，$(\mathcal L_\beta h)_{ij}=D_i\beta_j+D_j\beta_i$，$(\mathcal L_\beta K)_{ij}=\beta^kD_kK_{ij}+K_{kj}D_i\beta^k+K_{ik}D_j\beta^k$，$K^k{}_j\defeq h^{kl}K_{lj}$）．
 \end{proposition}
 \begin{proof}
-以下の計算の見通しとして，第 1 式は $K_{ij}$ の定義そのものであり，第 2 式は (i) Gauss 方程式で空間曲率 $R^\Sigma_{ij}$ を切り出し，(ii) 法線方向の曲率成分 $R(n,\partial_i,\partial_j,n)$ を $\partial_t K_{ij}$ と $D_i D_j N$ で表し，(iii) 真空条件 $\operatorname{Ric}(\partial_i,\partial_j)=0$ を課す 3 段階で導かれる．
 第 1 式は命題~\ref{prop:44-K-lapse-shift} の書き換えである．第 2 式を示すため，$T\Sigma_t$ の $h$-正規直交枠 $e_1,e_2,e_3$ をとると，定理~\ref{thm:44-constraints} の証明と同様に
 \[
 \operatorname{Ric}(\partial_i,\partial_j)=\sum_{a=1}^3R(e_a,\partial_i,\partial_j,e_a)-R(n,\partial_i,\partial_j,n).
@@ -123,16 +129,17 @@ g(\nabla_{[n,\partial_i]}n,\partial_j)=(\partial_i\log N)(\partial_j\log N)+N^{-
 &=g(\nabla_n\nabla_{\partial_i}n,\partial_j)+g\bigl(S(\partial_i),S(\partial_j)+N^{-1}(\partial_j\beta^k)\partial_k\bigr)\\
 &=g(\nabla_n\nabla_{\partial_i}n,\partial_j)+K_{ik}K^k{}_j+N^{-1}K_{ik}\partial_j\beta^k.
 \end{align*}
-$D$ が捩れなしであるため $(\mathcal L_\beta K)_{ij}=\beta^k\partial_kK_{ij}+K_{kj}\partial_i\beta^k+K_{ik}\partial_j\beta^k$ が成り立つことに注意して 3 項をまとめると
+$D$ は捩れなしなので $(\mathcal L_\beta K)_{ij}=\beta^k\partial_kK_{ij}+K_{kj}\partial_i\beta^k+K_{ik}\partial_j\beta^k$ が成り立つ．これを用いて 3 項をまとめると
 \[
 -R(n,\partial_i,\partial_j,n)=\frac1N\bigl(\partial_tK_{ij}-(\mathcal L_\beta K)_{ij}-D_iD_jN\bigr)-K_{ik}K^k{}_j.
 \]
 以上を足し合わせて $\operatorname{Ric}(\partial_i,\partial_j)=0$ とおき，$N$ を掛ければ $\partial_tK_{ij}$ の式を得る．
 \end{proof}
 
-\begin{remark}[ADM 形式の双曲型性と ADM 質量への接続]
-\begin{enumerate}
-\item \emph{波動ゲージへ移行する理由．} 命題~\ref{prop:44-adm-evolution} の ADM 発展方程式では，ラプス $N$ とシフト $\beta$ がゲージ自由度として任意に残る．$N>0$ と $\beta$ を座標の関数として固定しても，$R^\Sigma_{ij}$ の局所座標表示には $-\frac12 h^{kl}\partial_k\partial_l h_{ij}$ に加えて空間微分同相不変性に由来する混合 2 階微分項 $\frac12\bigl(\partial_i(h^{kl}\Gamma^\Sigma_{jkl})+\partial_j(h^{kl}\Gamma^\Sigma_{ikl})\bigr)$ が現れる．このため $(h_{ij},\partial_kh_{ij},K_{ij})$ に関する 1 階系は，主表象がすべての方向で実固有値に対角化可能という意味での\textbf{強双曲型}\index{きょうそうきょくがた@強双曲型}（あるいは \chref{ch:14} \S\ref{sec:14-5} の対称双曲型系）にはならず，弱双曲型にとどまる（\RLabel{引用}\cite{R05}）．局所適切性を直接得るには，運動量拘束を用いて発展系を組み替えるか，あるいは次節（\S\ref{sec:44-3}）の波動ゲージを選んで $\operatorname{Ric}(g)=0$ を対角な主部をもつ準線形波動方程式系へ帰着させる必要がある．
-\item \emph{ADM Hamiltonian と ADM 質量．} \chref{ch:42} \S\ref{sec:42-3}（定義~\ref{def:42-ghy} 後の注意）で触れたように，Gibbons--Hawking--York 境界項を伴う Einstein--Hilbert 作用を 3+1 分解すると正準形式の ADM Hamiltonian が得られる（\RLabel{引用}\cite{R05}）．その空間体積積分部分はラプス $N$ とシフト $\beta^i$ を Lagrange 乗数として Hamilton 拘束と運動量拘束（定理~\ref{thm:44-constraints}）に比例し，漸近的に平坦な空間上で変分原理を整合させるために空間無限遠の境界項が必要となる．拘束方程式を満たす初期データ上では体積積分が消え，この境界項の値が \chref{ch:45b} \S\ref{sec:45-7} で定義される ADM 質量（\chref{ch:45b} 定義~\ref{def:45-adm}）として現れる．
-\end{enumerate}
+\begin{remark}[ADM 発展方程式の双曲型性]\label{rem:44-adm-hyperbolicity}
+$N>0$ と $\beta$ を座標の関数として固定しても，$R^\Sigma_{ij}$ の局所座標表示には $-\frac12 h^{kl}\partial_k\partial_l h_{ij}$ に加えて，空間の微分同相不変性に由来する混合 2 階微分の項 $\frac12\bigl(\partial_i(h^{kl}\Gamma^\Sigma_{jkl})+\partial_j(h^{kl}\Gamma^\Sigma_{ikl})\bigr)$ が現れる．このため $(h_{ij},\partial_kh_{ij},K_{ij})$ に関する 1 階系は，主表象がすべての方向で実固有値をもち一様に対角化可能であるという\textbf{強双曲型}\index{きょうそうきょくがた@強双曲型}の条件を満たさない（したがって \chref{ch:14} \S\ref{sec:14-5} の対称双曲型系でもない）．実際，平坦な計量のまわりで $N=1$, $\beta=0$ として線形化し，空間座標のうち $x^1$ だけに依存する解を考えると，$\partial_th_{12}=2K_{12}$, $\partial_tK_{12}=0$ となる．固有値は実数だが対角化できず（弱双曲型），$\partial_1h_{12}$ が $2t\,\partial_1K_{12}$ だけ増えて微分を 1 階失う．この解は $\partial_1K_{12}\ne0$ のとき運動量拘束を破っているが，$h_{11}$ と $K_{11}$ だけが $0$ でない解 $\partial_th_{11}=2K_{11}$, $\partial_tK_{11}=0$ も同じ形で，こちらは線形化した拘束方程式を満たす．したがって，拘束方程式を加えて発展系を組み替えるだけでは足りず，$N$, $\beta$ の与え方も変える必要がある．
+\end{remark}
+
+\begin{remark}[ADM Hamiltonian と ADM 質量]\label{rem:44-adm-hamiltonian}
+Gibbons--Hawking--York 境界項を伴う Einstein--Hilbert 作用（\chref{ch:42} \S\ref{sec:42-3}）を 3+1 分解すると ADM Hamiltonian が得られる（\RLabel{引用}\cite{R05}）．その体積積分の部分は，$N$ と $\beta^i$ を Lagrange 乗数とする Hamilton 拘束と運動量拘束（定理~\ref{thm:44-constraints}）の線形結合の積分で，拘束方程式の解の上では消える．漸近的に平坦な場合には空間無限遠の境界項が残り，無限遠で $N\to1$, $\beta\to0$ ならばその値が ADM 質量（\chref{ch:45b} 定義~\ref{def:45-adm}）である．
 \end{remark}
