@@ -2313,3 +2313,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42/s10` と `parts/part2_intro.tex` に「捕捉面」が残る（本章の用語は「閉じ込められた面」）．`ch45/s07` の面積定理は `cor:45-focal-existence`(2) を引くほうが合う
 - **次セッション開始地点**: `ch45b` の Agent 2 から開始
+
+### Batch 115: `ch45b/s00.tex`・`ch45/s06.tex`〜`s08.tex`・`ch45b/s99.tex`（`ch45b` に印刷される全節）（印刷番号は第 49 章．Kerr 時空・エルゴ領域と Penrose 過程・一意性定理・ADM／Komar／Bondi 質量・面積定理・四法則・Kerr 安定性問題．第 2 部の終わり）【ch45b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch45b`）
+- **Open Issues (ch45b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 97bddf3（`review/claude-ch45` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch45b_black_holes_geometry_thermodynamics.tex`)**: 略解込み（19 ページ）・略解なし（18 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch45b/s00`: 13 行；`ch45/s06`: 236 行，labels 16；`ch45/s07`: 223 行，labels 19；`ch45/s08`: 18 行，labels 3；`ch45b/s99`: 92 行，labels 6）．新設ラベル：`ex:45b-black-hole-schwarzschild`
+- **主な修正**: `rem:45-area-sketch`：旧説明は論証になっていなかった → 焦点より先の点が $I^+(S)$ に入り，地平面の非年代性に反する形に／`def:45-asymptotically-flat`：「正確な定義は R17」は誤り → 「漸近的に平坦」と「強漸近的に予測可能」に分けて定義し，`thm:45-area` の仮定もこれに合わせた／`thm:45-uniqueness`：R17 定理 3.4・定義 3.3 の仮定に／`thm:45-positive-mass`：$j_i$ の符号／`def:45-adm`：スカラー曲率の可積分性／`thm:45-kerr`：$r=r_-$ が Cauchy 地平面になるのは $0<|a|<m$／`prop:45b-penrose-process`(1) の係数と導出，(2) の仮定／`rem:45b-frame-dragging`：「光速を超え」→ $a\,u^\phi>0$／閉じた時間的曲線は $r<0$ 側／`prop:45-no-local-energy`(1)：旧証明は $g$ 自身で成り立たない／`def:45-killing-horizon`：「零ベクトル」→「光的なベクトル」／`thm:45-bh-laws`(4)：第 3 法則は定理でなく原理（Israel 1986，反例 Kehle--Unger 2025）／`def:45-bondi-bms`・`thm:45-bondi-loss`：引用先 R17 に記述がない → 原論文と規格化を明記し，$u\to-\infty$ の極限に減衰条件／`prob:45-kerr-stability`：書誌を年つきで整理し，根拠のない「検証が進行中」を削除／`ex:45b-hawking-temp-scales`：$M_\odot$ の値と $\kappa$ の単位／`prop:45-komar-schwarzschild`(1) の導出／表面重力の節を s07 から s06 へ移動／$G=1$ に統一，無次元スピンは $\hat a$／`rem:45b-counter` の重複 2 件を差し替え／`fig:45b-kerr-ergosphere`（近似図を式から描き直し，リング特異点は 2 点），`fig:45b-adm-bondi-mass`（$45^\circ$ でない線と $\mathcal I^+$ の外の点），`fig:45b-penrose`／`ch42/s04b`，`ch42/s10`，`parts/part2_intro` の「捕捉面」を「閉じ込められた面」に統一
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 第 1 法則の一般の摂動・Bondi 質量・強漸近的予測可能性を述べた文献が `refs.bib` にない．Wald, The Thermodynamics of Black Holes（Living Rev. Relativity 4 (2001) 6）と Flanagan--Nichols（arXiv:1510.03386）の追加を検討
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch81` の `def:81-killing-horizon`（「零ベクトル」「地平線」）と `ch81/s08` の「零超曲面」
+- **次セッション開始地点**: `ch00` の Agent 2 から開始（著者の指示により，第 2 部のあとは `ch00`〜`ch16`，その後に第 3 部 `ch46`）
