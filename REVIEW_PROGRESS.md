@@ -1599,3 +1599,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Weyl スピノルの命名が ch39 s07 `rem:39-weyl-spinor`（基本表現を左手型）と ch67 s05 `ex:67-massless-helicity`（右巻き）で食い違う（`NEEDS_HUMAN`：ch39 の校閲で扱う）／固定部分群の用語が ch23・ch36・ch37・ch67〜ch69・ch73・ch74・ch88 で分かれている
 - **次セッション開始地点**: `ch23` の Agent 2 から開始
+
+### Batch 81: `ch23/s00.tex`〜`ch23/s04.tex`（第 23 章 導入・表現と Schur の補題・有限群の指標理論・Peter–Weyl の定理・$\mathfrak{sl}(2,\mathbb C)$ と $SU(2)$ の表現）
+- **実行者**: Claude（ブランチ `review/claude-ch23`）
+- **Open Issues (ch23)**: 0 件（API で実測確認済み）
+- **Base Commit**: b717157（`review/claude-ch22` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch23_representation_theory.tex`)**: 略解込み（30 ページ）・略解なし（29 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 16 行；`s01`: 93 行，labels 8；`s02`: 71 行，labels 7；`s03`: 113 行，labels 8；`s04`: 128 行，labels 8）．新設ラベル：`prop:23-isotypic-projection`, `prop:23-product-group`, `prop:23-sl2c-irreps`, `rem:23-su2su2`
+- **主な修正**: `thm:23-schur`(1) を有限次元に限定（無限次元のユニタリ表現の既約性は閉部分空間で定め，非有界な $T$ では $\ker$, $\mathrm{im}$ の論法が使えない）／コンパクト群に Hausdorff を仮定，完全可約性と $SU(2)$ の分類を $\mathbb C$ 上の表現に限定／`ex:23-s2-regular` の略解で $(123)$ と $(132)$ が $A_4$ で共役でない理由／補題 `lem:23-convolution` と Peter–Weyl (1) の一様連続性の左右／Peter–Weyl (3)(4) の重複した論証を一本化／ch07・ch22 と重複する定義と Schur の補題 (1)(2) の証明を参照に置換／後の章が使う等型成分への射影，直積群の既約表現，$SL(2,\mathbb C)$ の有限次元既約表現を証明つきで追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch61 は「同型成分」，本章と ch80 は「等型成分」（ch61 の校閲で「等型成分」にそろえる提案）／対称群の記号が ch07 は $\mathfrak S_n$，本章は $S_n$
+- **次セッション開始地点**: Batch 82（下記，完了）
+
+### Batch 82: `ch23/s05.tex`〜`ch23/s09.tex`・`ch23/s99.tex`（最高ウェイト理論・誘導表現・射影表現と中心拡大・Heisenberg 群・Schur–Weyl 双対性・物理的解釈・章末演習）【ch23 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch23`）
+- **Open Issues (ch23)**: 0 件（API で実測確認済み）
+- **Base Commit**: b717157（`review/claude-ch22` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch23_representation_theory.tex`)**: Batch 81 と同じビルドで確認．`STATIC_CHECK_OK`（`s05`: 243 行，labels 12；`s06`: 69 行，labels 7；`s07`: 89 行，labels 7；`s08`: 44 行，labels 3；`s09`: 47 行，labels 5；`s99`: 53 行，labels 4）．新設ラベル：`ex:23-regular-R`, `ex:23-motion-group`
+- **主な修正**: `thm:23-borel-weil` に $G/T$ の複素構造と $\mathcal L_\lambda$ の規約を明記（逆の複素構造では $\lambda\ne0$ で偽）／`prop:23-borel-weil-su2` の「$\mathbb CP^1$ 上の斉次多項式」と「絶対一様収束」／`prop:23-su3-tensor` の証明の「任意の非零部分空間」（不変が必要），基底とウェイトの記号の衝突／`rem:23-highest-weight` の「本書の証明には用いない」が `prop:23-weyl-dim` の証明と矛盾，`prop:23-weyl-dim` に $\langle\alpha,\rho\rangle>0$ の証明を追加／`rem:23-mackey` の「すべてこの形」に条件を補足／`prop:23-regular` の一様連続性の左右／`ex:23-k2` の $N\ge2$，`rem:23-counter`(2) の「連結」「Lie 群」／参照先（Wigner–Eckart は ch58b，双曲空間は ch67）／対称空間の小節を節末へ移動／`fig:23-su3-weights` の三つの図の縮尺と記号
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 「固定化部分群」を「固定部分群」に統一（ch88・ch36・ch37・ch67〜ch69・ch73・ch74 には別の語が残る）／`def:23-symmetric-space` と表は全巻のどこからも参照されていない
+- **次セッション開始地点**: `ch24` の Agent 2 から開始
