@@ -1,12 +1,12 @@
 \section{Riemann 積分}\label{sec:01-6}
 
-本節では $a<b$ とし，$f\colon[a,b]\to\R$ を有界関数とする．以下，Darboux 和によって Riemann 積分を定義し，可積分条件と Riemann 和による特徴づけ，連続・単調関数の可積分性，積分の基本性質，微積分学の基本定理，および広義積分（Dirichlet・Abel 判定法を含む）を順に確立する．
+本節では $a<b$ とし，$f\colon[a,b]\to\R$ を有界関数とする．Darboux 和によって Riemann 積分を定義し，微積分学の基本定理を証明したのち，広義積分を扱う．
 
 \subsection{Darboux 和と Riemann 積分の定義}
 
 \begin{definition}[分割と Darboux 和]\label{def:01-riemann}
 \index{ぶんかつ@分割}\index{ないぶぶんてん@内部分点}\index{はば@幅}\index{しんぷく@振幅}\index{かだるぶーわ@下 Darboux 和}\index{じょうだるぶーわ@上 Darboux 和}\index{かせきぶん@下積分}\index{じょうせきぶん@上積分}\index{Riemannせきぶんかのう@Riemann 積分可能}%
-有限集合 $P=\{x_0,x_1,\dots,x_n\}$ で $a=x_0<x_1<\dots<x_n=b$ を満たすものを $[a,b]$ の\textbf{分割}といい，$\Delta x_i=x_i-x_{i-1}$，$|P|=\max_i\Delta x_i$（分割の\textbf{幅}）とする．$x_0,\dots,x_n$ を分割の\textbf{分点}，端点 $a,b$ 以外の $x_1,\dots,x_{n-1}$ を\textbf{内部分点}という．
+有限集合 $P=\{x_0,x_1,\dots,x_n\}$ で $a=x_0<x_1<\dots<x_n=b$ を満たすものを $[a,b]$ の\textbf{分割}といい，$\Delta x_i=x_i-x_{i-1}$，$|P|=\max_i\Delta x_i$（分割の\textbf{幅}）とする．$x_0,\dots,x_n$ を分割の\textbf{分点}，端点 $a,b$ 以外の $x_1,\dots,x_{n-1}$ を\textbf{内部分点}という．各小区間 $[x_{i-1},x_i]$ での $f$ の下限と上限を
 \[
 m_i\defeq\inf_{[x_{i-1},x_i]}f,\qquad M_i\defeq\sup_{[x_{i-1},x_i]}f
 \]
@@ -25,7 +25,7 @@ L(f,P)\defeq\sum_{i=1}^nm_i\Delta x_i,\qquad U(f,P)\defeq\sum_{i=1}^nM_i\Delta x
 と書く．$[a,b]$ 上の Riemann 積分可能な関数の全体を $\mathcal R([a,b])$ と書く．
 \end{definition}
 
-記号 $\dd x$ は積分変数を示す記号であり，それ自体は量を表さない（読み替え規則 (ii)）．
+$\dd x$ は積分変数を示す記号であり，それ自体は量を表さない（読み替え規則 (ii)）．
 
 \begin{lemma}[細分]\label{lem:01-refine}
 \index{さいぶん@細分}%
@@ -43,7 +43,7 @@ m_i\Delta x_i\le\inf_{[x_{i-1},y]}f\cdot(y-x_{i-1})+\inf_{[y,x_i]}f\cdot(x_i-y).
 同様に $\sup_{[x_{i-1},y]}f,\sup_{[y,x_i]}f\le M_i$ から $U(f,P')\le U(f,P)$ を得る．一般の場合は一点ずつ加え，$L(f,P')\le U(f,P')$ は各小区間で $m_j'\le M_j'$ であることから従う．任意の $P,Q$ について $L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q)$ であり，$P$ について上限，$Q$ について下限をとると $\underline\int f\le\overline\int f$ を得る．
 \end{proof}
 
-Darboux 上和・下和と細分による単調縮小を図\ref{fig:01-darboux}に示す．
+上・下の Darboux 和と，細分によって両者の差が縮まる様子を図~\ref{fig:01-darboux}に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -89,9 +89,9 @@ Darboux 上和・下和と細分による単調縮小を図\ref{fig:01-darboux}�
     \draw[red!75!black,densely dashed] (0.5,0.990) rectangle (4.500,2.904);
     \draw[black!60,dashed] (2.580,0) -- (2.580,2.904);
     \draw[->] (0,0) -- (5.0,0) node[right] {$x$};
-    \draw[->] (0.2,0) -- (0.2,3.45) node[above] {$y$};
+    \draw[->] (0.2,0) -- (0.2,3.45);
     \draw[very thick,black] plot[smooth] coordinates {(0.500,0.990) (0.580,1.039) (0.660,1.087) (0.740,1.135) (0.820,1.182) (0.900,1.229) (0.980,1.275) (1.060,1.322) (1.140,1.367) (1.220,1.412) (1.300,1.457) (1.380,1.502) (1.460,1.546) (1.540,1.589) (1.620,1.632) (1.700,1.675) (1.780,1.717) (1.860,1.759) (1.940,1.801) (2.020,1.842) (2.100,1.882) (2.180,1.923) (2.260,1.962) (2.340,2.002) (2.420,2.041) (2.500,2.079) (2.580,2.117) (2.660,2.155) (2.740,2.192) (2.820,2.229) (2.900,2.265) (2.980,2.301) (3.060,2.337) (3.140,2.372) (3.220,2.406) (3.300,2.441) (3.380,2.475) (3.460,2.508) (3.540,2.541) (3.620,2.574) (3.700,2.606) (3.780,2.637) (3.860,2.669) (3.940,2.700) (4.020,2.730) (4.100,2.760) (4.180,2.790) (4.260,2.819) (4.340,2.848) (4.420,2.876) (4.500,2.904)};
-    \node[below,font=\scriptsize] at (0.6,0) {$x_{i-1}$};
+    \node[below,font=\scriptsize] at (0.5,0) {$x_{i-1}$};
     \node[below,font=\scriptsize] at (2.580,0) {$y$};
     \node[below,font=\scriptsize] at (4.500,0) {$x_i$};
     \node[left,font=\scriptsize] at (0.2,0.990) {$m_i$};
@@ -112,7 +112,7 @@ f\in\mathcal R([a,b])\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \ \exist
 \begin{proof}
 \begin{itemize}
 \item[$(\Leftarrow)$] $0\le\overline\int f-\underline\int f\le U(f,P)-L(f,P)<\varepsilon$．
-\item[$(\Rightarrow)$] $L(f,P_1)>\int f-\varepsilon/2$, $U(f,P_2)<\int f+\varepsilon/2$ となる分割をとり $P=P_1\cup P_2$ とすれば，補題~\ref{lem:01-refine} により $U(f,P)-L(f,P)<\varepsilon$．
+\item[$(\Rightarrow)$] $L(f,P_1)>\int f-\varepsilon/2$, $U(f,P_2)<\int f+\varepsilon/2$ となる分割をとり $P=P_1\cup P_2$ とすれば，補題~\ref{lem:01-refine} により $U(f,P)-L(f,P)<\varepsilon$．\qedhere
 \end{itemize}
 \end{proof}
 
@@ -126,7 +126,7 @@ f\in\mathcal R([a,b])\quad\Longleftrightarrow\quad\forall\varepsilon>0\ \ \exist
 \begin{proof}
 ($\Leftarrow$) $\varepsilon>0$ に対する $\delta$ と $|P|<\delta$ の分割を一つとる．各 $i$ で $\xi_i$ を $f(\xi_i)>M_i-\varepsilon/(b-a)$ となるようにとれば $U(f,P)<S+\varepsilon<I+2\varepsilon$．同様に $L(f,P)>I-2\varepsilon$．よって $U-L<4\varepsilon$ で可積分，かつ $\int f=I$．
 
-($\Rightarrow$) $|f|\le B$ とし，$\varepsilon>0$ に対し $U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$（分点数 $k+1$）をとる．$\delta=\varepsilon/(2Bk+1)$ とし，$|P|<\delta$ とする．$P$ の小区間のうち $Q$ の内部分点を含まないものの寄与の和は，$P\cup Q$ の対応する小区間の寄与に等しい．$Q$ の内部分点は $k-1$ 個（$\le k$ 個）であり，それらを含む $P$ の開小区間 $(x_{i-1},x_i)$ は高々 $k$ 個である．各そのような小区間では $|f|\le B$ ゆえ $U$ と $L$ の寄与はそれぞれ高々 $2B\Delta x_i<2B\delta$ ずつ変わる．よって
+($\Rightarrow$) $|f|\le B$（$B>0$）とし，$\varepsilon>0$ に対し $U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$（分点数 $k+1$）をとる．$\delta=\varepsilon/(2Bk+1)$ とし，$|P|<\delta$ とする．$P$ の小区間のうち，開区間 $(x_{i-1},x_i)$ が $Q$ の内部分点を含まないものの寄与は，$P$ を $P\cup Q$ に替えても変わらない．$Q$ の内部分点は $k-1$ 個なので，含むものは高々 $k-1$ 個で，その各々で $U$ と $L$ の寄与は（$|f|\le B$ ゆえ）高々 $2B\Delta x_i<2B\delta$ しか変わらない．よって
 \[
 U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\varepsilon,
 \]
@@ -139,24 +139,24 @@ U(f,P)\le U(f,P\cup Q)+2Bk\delta\le U(f,Q)+\varepsilon,\qquad L(f,P)\ge L(f,Q)-\
 
 \begin{theorem}[連続関数・単調関数の可積分性]\label{thm:01-cont-integrable}
 次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $f\in C([a,b])$ ならば $f\in\mathcal R([a,b])$．
 \item $f$ が $[a,b]$ 上で単調ならば $f\in\mathcal R([a,b])$．
 \item 有界な $f$ が有限個の点を除いて連続ならば $f\in\mathcal R([a,b])$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item Heine--Cantor の定理（定理~\ref{thm:01-unif-cont}）により，$\varepsilon>0$ に対し $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$．$|P|<\delta$ ならば最大値・最小値の定理により各小区間で $M_i-m_i<\varepsilon/(b-a)$ で，$U-L<\varepsilon$．
+\begin{enumerate}[label=(\arabic*)]
+\item Heine--Cantor の定理（定理~\ref{thm:01-unif-cont}）により，$\varepsilon>0$ に対し $|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon/(b-a)$ となる $\delta>0$ がある．$|P|<\delta$ ならば最大値・最小値の定理により各小区間で $M_i-m_i<\varepsilon/(b-a)$ で，$U-L<\varepsilon$．
 \item 非減少とし，等分割 $x_i=a+i(b-a)/n$ について $U-L=\frac{b-a}n\sum_i(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))\to0$．
-\item (1) で $k=0$ の場合は既済なので $k\ge1$ とし，$|f|\le B$（$B>0$）ととる．不連続点 $c_1,\dots,c_k$ の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．
+\item $|f|\le B$（$B>0$）とし，不連続点 $c_1,\dots,c_k$（$k\ge1$ としてよい）の各々を長さ $\varepsilon/(4Bk)$ 以下の開区間で覆い，残りの有限個の閉区間で (1) を用いて $U-L<\varepsilon/2$ となる分割をとる．覆った区間の寄与は合計 $2B\cdot\varepsilon/(4B)=\varepsilon/2$ 以下．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}\label{ex:01-integrable-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item Dirichlet 関数 $\chi_\Q$ は $[0,1]$ 上で積分可能でない：どの小区間にも有理数と無理数が含まれる（命題~\ref{prop:01-archimedes}）ので，常に $L=0$, $U=1$．
-\item Thomae 関数（例~\ref{ex:01-continuity-examples}(2)）は $[0,1]$ 上で積分可能で積分は $0$ である：$L(f,P)=0$ は常に成り立つ（無理数はどの小区間にもある）．$0<\varepsilon\le1$ とする．$f\ge\varepsilon$ となる点は有限個（$N$ 個とする；$f(0)=f(1)=1$ なので $N\ge2$）なので，これらの点を含む小区間の長さがすべて $\varepsilon/(2N)$ 以下となる分割 $P$ をとる．各点は高々二つの小区間（分割点に一致するとき）に含まれるので，該当する小区間は高々 $2N$ 個で，その寄与は合計 $2N\cdot1\cdot\varepsilon/(2N)=\varepsilon$ 以下である．他の小区間ではすべての点で $f<\varepsilon$ なので $M_i\le\varepsilon$ で，寄与は合計 $\varepsilon$ 以下．よって $U(f,P)\le2\varepsilon$．
+\item Thomae 関数（例~\ref{ex:01-continuity-examples}(2)）は $[0,1]$ 上で積分可能で積分は $0$ である：$L(f,P)=0$ は常に成り立つ（無理数はどの小区間にもある）．$0<\varepsilon\le1$ とする．$f\ge\varepsilon$ となる点は有限個（$N$ 個とする；$f(0)=f(1)=1$ なので $N\ge2$）なので，これらの点を含む小区間の長さがすべて $\varepsilon/(2N)$ 以下となる分割 $P$ をとる．各点は高々二つの小区間（分点に一致するとき）に含まれるので，該当する小区間は高々 $2N$ 個で，その寄与は合計 $2N\cdot1\cdot\varepsilon/(2N)=\varepsilon$ 以下である．他の小区間ではすべての点で $f<\varepsilon$ なので $M_i\le\varepsilon$ で，寄与は合計 $\varepsilon$ 以下．よって $U(f,P)\le2\varepsilon$．
 \item $\int_0^1x\,\dd x=\frac12$：等分割で $U=\frac1{n^2}\sum_{i=1}^ni=\frac{n+1}{2n}$, $L=\frac{n-1}{2n}$．
 \end{enumerate}
 \end{example}
@@ -169,28 +169,30 @@ Riemann 積分可能であるための必要十分条件は「$f$ が有界で�
 
 \begin{proposition}[積分の基本性質]\label{prop:01-integral-props}
 $f,g\in\mathcal R([a,b])$, $\lambda,\mu\in\R$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item（線形性）$\lambda f+\mu g\in\mathcal R$ で $\int_a^b(\lambda f+\mu g)=\lambda\int_a^bf+\mu\int_a^bg$．
 \item（単調性）$f\le g$ ならば $\int_a^bf\le\int_a^bg$．
 \item（区間についての加法性）$a<c<b$ について，$f\in\mathcal R([a,b])\Leftrightarrow f\in\mathcal R([a,c])\cap\mathcal R([c,b])$ で，$\int_a^bf=\int_a^cf+\int_c^bf$．
 \item $|f|\in\mathcal R$ かつ $\bigl|\int_a^bf\bigr|\le\int_a^b|f|\le(b-a)\sup|f|$．
 \item $fg\in\mathcal R$．また $\phi$ が $f$ の値域を含む閉区間上で連続ならば $\phi\circ f\in\mathcal R$．
 \item（Cauchy--Schwarz の不等式）$\Bigl(\int_a^bfg\Bigr)^2\le\int_a^bf^2\int_a^bg^2$．
+\item $h\colon[a,b]\to\R$ が有限個の点を除いて $f$ に等しいならば，$h\in\mathcal R$ で $\int_a^bh=\int_a^bf$．
 \end{enumerate}
 $a>b$ のとき $\int_a^bf\defeq-\int_b^af$，$\int_a^af\defeq0$ と定めると，(3) の等式は $a,b,c$ の大小によらず成り立つ．
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\sup_J(f+g)\le\sup_Jf+\sup_Jg$, $\inf_J(f+g)\ge\inf_Jf+\inf_Jg$ から $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$．共通の細分で $U-L$ を小さくすれば可積分性と和の公式．$\lambda\ge0$ では $U(\lambda f,P)=\lambda U(f,P)$，$\lambda<0$ では $U(\lambda f,P)=\lambda L(f,P)$．
 \item $L(f,P)\le L(g,P)$．
 \item $P$ に $c$ を加えた細分を考えると $U-L$ は二つの区間の和に分かれる．
 \item $\sup_J|f|-\inf_J|f|\le\sup_Jf-\inf_Jf$（$\bigl||x|-|y|\bigr|\le|x-y|$）で可積分．$-|f|\le f\le|f|$ と (2)．
-\item 後半：$\phi$ が連続である閉区間 $J\supset f([a,b])$ と $[\inf f,\sup f]$ の共通部分 $[c,d]$ は $f([a,b])$ を含む有界閉区間で，$\phi$ は $[c,d]$ 上で一様連続かつ有界（$|\phi|\le K$）である．$\varepsilon>0$ に対し $|s-t|<\delta\Rightarrow|\phi(s)-\phi(t)|<\varepsilon$（$\delta<\varepsilon$）．$U(f,P)-L(f,P)<\delta^2$ となる $P$ をとる．$M_i-m_i<\delta$ の小区間では $\phi\circ f$ の振幅 $\le\varepsilon$ である．一方，$M_i-m_i\ge\delta$ となる添字の集合を $I'$ とすると，
+\item 後半：$\phi$ が連続である閉区間は $f([a,b])$ を含むので $[\inf f,\sup f]$ も含み，その上で $\phi$ は一様連続かつ有界（$|\phi|\le K$）である．$\varepsilon>0$ に対し $|s-t|<\delta\Rightarrow|\phi(s)-\phi(t)|<\varepsilon$ となる $\delta>0$（$\delta<\varepsilon$）をとり，$U(f,P)-L(f,P)<\delta^2$ となる $P$ をとる．$M_i-m_i<\delta$ の小区間では $\phi\circ f$ の振幅 $\le\varepsilon$ である．一方，$M_i-m_i\ge\delta$ となる添字の集合を $I'$ とすると，
 \[
 \delta\sum_{i\in I'}\Delta x_i\le\sum_{i\in I'}(M_i-m_i)\Delta x_i\le U(f,P)-L(f,P)<\delta^2
 \]
 より $\sum_{i\in I'}\Delta x_i<\delta$ である．よって $U(\phi\circ f,P)-L(\phi\circ f,P)\le\varepsilon(b-a)+2K\delta$．前半は $fg=\frac14((f+g)^2-(f-g)^2)$ と $\phi(t)=t^2$．
-\item 任意の $t\in\R$ について $0\le\int(f+tg)^2=\int f^2+2t\int fg+t^2\int g^2$．2 次式の判別式による．
+\item 任意の $t\in\R$ について $0\le\int(f+tg)^2=\int f^2+2t\int fg+t^2\int g^2$．2 次式の判別式による（$\int g^2=0$ のときは，1 次式がすべての $t$ で $0$ 以上なので $\int fg=0$）．
+\item $d=h-f$ は有限個の点を除いて $0$ なので，定理~\ref{thm:01-cont-integrable}(3) により可積分である．どの小区間にも $d=0$ となる点があるので $L(d,P)\le0\le U(d,P)$，したがって $\int_a^bd=0$ であり，(1) による．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -202,16 +204,17 @@ $f\in C([a,b])$, $g\in\mathcal R([a,b])$, $g\ge0$ ならば
 特に $g=1$ として $\int_a^bf=f(c)(b-a)$．
 \end{theorem}
 \begin{proof}
-$m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ ならば任意の $c$．そうでなければ $\int fg/\int g\in[m,M]$ で中間値の定理．
+$m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ ならば $c$ は任意でよい．そうでなければ $\int fg/\int g\in[m,M]$ なので，中間値の定理による．
 \end{proof}
 
 \subsection{微積分学の基本定理}
 
-ここまでは積分を Darboux 和の極限として定義してきたが，次の定理は積分と微分（\S\ref{sec:01-5}）が互いに逆操作であることを確立する．
+次の定理は，積分と微分（\S\ref{sec:01-5}）が互いに逆の操作であることを示す．
 
 \begin{theorem}[微積分学の基本定理]\label{thm:01-ftc}
+\index{びせきぶんがくのきほんていり@微積分学の基本定理}%
 次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $f\in\mathcal R([a,b])$ とし $F(x)\defeq\int_a^xf$ とおくと，$F$ は $[a,b]$ 上 Lipschitz 連続で，$f$ が $c\in[a,b]$ で連続ならば $F$ は $c$ で微分可能で $F'(c)=f(c)$．
 \item $F\in C([a,b])$ が $(a,b)$ で微分可能で $F'\in\mathcal R([a,b])$（$F'$ を端点で任意に定める）ならば
 \[
@@ -220,28 +223,25 @@ $m=\min f$, $M=\max f$ とすると $m\int g\le\int fg\le M\int g$．$\int g=0$ 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $|f|\le B$ ならば $|F(x)-F(y)|=\bigl|\int_y^xf\bigr|\le B|x-y|$．$f$ が $c$ で連続ならば，$\varepsilon>0$ に対する $\delta$ をとって $0<|h|<\delta$ で
 \[
 \Bigl|\frac{F(c+h)-F(c)}h-f(c)\Bigr|=\Bigl|\frac1h\int_c^{c+h}(f(t)-f(c))\,\dd t\Bigr|\le\varepsilon.
 \]
-\item 任意の分割 $P$ に対し，各小区間 $[x_{i-1},x_i]$ 上で $F$ は連続かつ $(x_{i-1},x_i)$ 上で微分可能なので，平均値の定理（定理~\ref{thm:01-mvt}）により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ を満たす $\xi_i\in(x_{i-1},x_i)$ が存在する．よって $F(b)-F(a)=\sum_{i=1}^nF'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$ であり，$P$ について $L$ の上限・$U$ の下限をとり $F'\in\mathcal R([a,b])$ を用いると $F(b)-F(a)=\int_a^bF'$ を得る．
+\item 任意の分割 $P$ に対し，各小区間 $[x_{i-1},x_i]$ 上で $F$ は連続かつ $(x_{i-1},x_i)$ 上で微分可能なので，平均値の定理（定理~\ref{thm:01-mvt}）により $F(x_i)-F(x_{i-1})=F'(\xi_i)\Delta x_i$ を満たす $\xi_i\in(x_{i-1},x_i)$ が存在する．よって $F(b)-F(a)=\sum_{i=1}^nF'(\xi_i)\Delta x_i\in[L(F',P),U(F',P)]$ であり，$P$ について $L$ の上限・$U$ の下限をとり $F'\in\mathcal R([a,b])$ を用いると $F(b)-F(a)=\int_a^bF'$ を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[基本定理の仮定の役割と反例]\label{rem:01-ftc-caution}
+定理~\ref{thm:01-ftc} の仮定について，次の二点に注意する．
 \begin{itemize}
 \item \textbf{(1) における $f$ の連続性}：階段関数 $f(x)\defeq 0$（$x<0$），$1$（$x\ge 0$）は $[-1,1]$ 上単調ゆえ可積分であるが，$F(x)=\int_{-1}^x f=\max\{0,x\}$ は $x=0$ で連続であるものの微分可能ではない（$f$ の不連続点では $F'$ が存在するとは限らない）．
-\item \textbf{(2) における $F'\in\mathcal R([a,b])$ の仮定}：微分可能な関数 $F$ であっても，導関数 $F'$ が有界でない，あるいは有界でも Riemann 積分可能でない場合が存在する（例：Volterra 型関数）．そのため Riemann 積分の枠内では $F'\in\mathcal R([a,b])$ の仮定を外せない．
+\item \textbf{(2) における $F'\in\mathcal R([a,b])$ の仮定}：$F$ が微分可能でも $F'$ は有界とは限らない（例：$F(x)=x^2\sin(1/x^2)$（$x\ne0$），$F(0)=0$ の $[-1,1]$ 上の導関数）．$F'$ が有界でも可積分とは限らない．測度零でなく内点をもたない閉集合 $K\subset[0,1]$ をとり，$K$ 上で $F=0$，$K$ の各補区間では $x^2\sin(1/x)$ を両端から貼り合わせると，$F'$ は有界だが $K$ の各点で不連続な関数ができる（Volterra の関数；可積分でないことは \chref{ch:03} 定理~\ref{thm:03-lebesgue-criterion} による）．
 \end{itemize}
 \end{remark}
 
-\begin{physics}
-微積分学の基本定理（定理~\ref{thm:01-ftc}）は，力学における運動と力の記述の土台である．連続な速度 $v(t)$ から時刻 $t_0$ から $t_1$ までの変位が $x(t_1)-x(t_0)=\int_{t_0}^{t_1}v(t)\,\dd t$ と定まること（(2)），および一次元の保存力 $F(x)=-U'(x)$ がなす仕事が終点と始点のポテンシャルエネルギー差 $U(a)-U(b)$ に等しく経路の細部に依存しないことは，いずれも本定理の直接の帰結である．
-\end{physics}
-
-\begin{counterexample}[基本定理 (2) における端点の連続性]\label{cex:01-ftc-continuity}
-$F\colon[0,1]\to\R$ を $F(x)=0$（$x\in[0,1)$），$F(1)=1$ と定めると，$F$ は開区間 $(0,1)$ で微分可能であり導関数 $F'\equiv 0$ は $[0,1]$ 上で Riemann 積分可能であるが，端点 $x=1$ での連続性が成り立たないため $\int_0^1 F'(x)\,\dd x=0\ne 1=F(1)-F(0)$ となる．
+\begin{counterexample}[基本定理 (2) における端点での連続性]\label{cex:01-ftc-continuity}
+$F\colon[0,1]\to\R$ を $F(x)=0$（$x\in[0,1)$），$F(1)=1$ と定めると，$F$ は開区間 $(0,1)$ で微分可能であり導関数 $F'\equiv 0$ は $[0,1]$ 上で Riemann 積分可能であるが，端点 $x=1$ で連続でないため，$\int_0^1 F'(x)\,\dd x=0\ne 1=F(1)-F(0)$ となる．
 \end{counterexample}
 
 \begin{definition}[原始関数]
@@ -250,8 +250,13 @@ $F\colon[0,1]\to\R$ を $F(x)=0$（$x\in[0,1)$），$F(1)=1$ と定めると，$
 \end{definition}
 
 \begin{corollary}[置換積分と部分積分]\label{cor:01-subst}
-\begin{enumerate}
-\item （部分積分）$f,g\in C^1([a,b])$ ならば $\displaystyle\int_a^bf'g=\bigl[fg\bigr]_a^b-\int_a^bfg'$（$[h]_a^b=h(b)-h(a)$）．
+\index{ちかんせきぶん@置換積分}\index{ぶぶんせきぶん@部分積分}%
+次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item （部分積分）$f,g\in C^1([a,b])$ ならば
+\[
+\int_a^bf'g=\bigl[fg\bigr]_a^b-\int_a^bfg'\qquad\bigl([h]_a^b=h(b)-h(a)\bigr).
+\]
 \item （置換積分）$\varphi\in C^1([\alpha,\beta])$, $f$ が $\varphi([\alpha,\beta])$ 上で連続ならば
 \[
 \int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,\dd x=\int_\alpha^\beta f\bigl(\varphi(t)\bigr)\varphi'(t)\,\dd t.
@@ -259,9 +264,9 @@ $F\colon[0,1]\to\R$ を $F(x)=0$（$x\in[0,1)$），$F(1)=1$ と定めると，$
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $(fg)'=f'g+fg'$ に基本定理 (2) を適用する．
-\item $F(x)=\int_{\varphi(\alpha)}^xf$ とすると $(F\circ\varphi)'=f(\varphi)\varphi'$（合成関数の微分）であり，基本定理 (2) により右辺は $F(\varphi(\beta))-F(\varphi(\alpha))$ となり左辺に等しい．
+\item $\varphi$ が定数ならば両辺とも $0$ である．そうでないとき，区間 $\varphi([\alpha,\beta])$ 上で $F(x)=\int_{\varphi(\alpha)}^xf$ とすると，基本定理 (1) から $F'=f$，したがって $(F\circ\varphi)'=f(\varphi)\varphi'$（合成関数の微分）であり，基本定理 (2) により右辺は $F(\varphi(\beta))-F(\varphi(\alpha))$ となり左辺に等しい．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -272,12 +277,15 @@ f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac1{n!}\int_a^x(x-t)^nf^{(n+1)}
 \]
 \end{corollary}
 \begin{proof}
-$n=0$ は基本定理．$n-1$ の場合の剰余項 $\frac1{(n-1)!}\int_a^x(x-t)^{n-1}f^{(n)}(t)\dd t$ を部分積分（$-\frac{(x-t)^n}{n}$ を $(x-t)^{n-1}$ の原始関数とする）すると $\frac{f^{(n)}(a)}{n!}(x-a)^n+\frac1{n!}\int_a^x(x-t)^nf^{(n+1)}$．
+$n=0$ は基本定理．$n-1$ の場合の剰余項 $\frac1{(n-1)!}\int_a^x(x-t)^{n-1}f^{(n)}(t)\,\dd t$ を部分積分（$-\frac{(x-t)^n}{n}$ を $(x-t)^{n-1}$ の原始関数とする）すると
+\[
+\frac{f^{(n)}(a)}{n!}(x-a)^n+\frac1{n!}\int_a^x(x-t)^nf^{(n+1)}(t)\,\dd t.\qedhere
+\]
 \end{proof}
 
 \subsection{広義積分}
 
-前節までの Riemann 積分は有界閉区間上の有界関数を対象としていたが，物理学では無限区間での積分や特異点をもつ関数の積分が頻繁に現れる．これらを極限として拡張する．
+ここまでの積分は有界閉区間上の有界関数に限られていた．無限区間上の積分や，端点の近くで非有界な関数の積分は，極限によって定める．
 
 \begin{definition}[広義積分]\label{def:01-improper}
 \index{こうぎせきぶんがしゅうそくする@広義積分が収束する}\index{とくい@特異（広義積分の）}\index{ぜったいしゅうそくする@絶対収束する}%
@@ -288,8 +296,11 @@ $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\math
 が存在すれば\textbf{広義積分が収束する}という．左端 $a\ge-\infty$ で $f$ が定義されないか非有界な場合（左端が\textbf{特異}な場合），両端が特異な場合（途中の点で分けて両方が収束するとき）も同様に定める．$\int_a^b|f|$ が収束するとき\textbf{絶対収束する}という．
 \end{definition}
 
+$f\in\mathcal R([a,b])$ ならば，定理~\ref{thm:01-ftc}(1) の連続性により広義積分は通常の積分に一致する．線形性・単調性は極限をとれば広義積分でも成り立ち，置換積分と部分積分は有界閉区間 $[a,c]$ 上で行ってから極限をとる．
+
 \begin{proposition}[広義積分の判定法]\label{prop:01-improper}
-\begin{enumerate}
+(1)--(3) の $f,g$ は，定義~\ref{def:01-improper} のように任意の $c<b$ について $[a,c]$ 上で可積分とする．
+\begin{enumerate}[label=(\arabic*)]
 \item（Cauchy の判定法）$\int_a^bf$ が収束 $\Leftrightarrow$ $\forall\varepsilon>0\ \exists c_0<b\ \forall c,c'\in(c_0,b)\ \bigl|\int_c^{c'}f\bigr|<\varepsilon$．
 \item 絶対収束すれば収束する．
 \item（比較判定法）$0\le f\le g$ で $\int_a^bg<\infty$ ならば $\int_a^bf<\infty$．
@@ -297,15 +308,15 @@ $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\math
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item 関数の極限についての Cauchy の条件（命題~\ref{prop:01-func-limit-props}(4)，$c\to b-0$ を $x\to+\infty$ などに読み替えたもの）．
+\begin{enumerate}[label=(\arabic*)]
+\item $c\mapsto\int_a^cf$ に関数の極限についての Cauchy の条件（命題~\ref{prop:01-func-limit-props}(4)；$b=+\infty$ でも同じ証明が通る）を適用する．
 \item $c\le c'$ に対し $\bigl|\int_c^{c'}f\bigr|\le\int_c^{c'}|f|$（したがって任意の $c,c'$ に対し $\bigl|\int_c^{c'}f\bigr|\le\bigl|\int_c^{c'}|f|\bigr|$）なので，(1) による．
-\item $\int_a^cf$ は $c$ について単調非減少で有界．
-\item $f(k+1)\le\int_k^{k+1}f\le f(k)$ を加える．
+\item $\int_a^cf$ は $c$ について単調非減少で，$\int_a^bg$ 以下なので，極限をもつ（命題~\ref{prop:01-monotone-limit}）．
+\item $f$ は単調なので各 $[1,c]$ 上で可積分である．$f(k+1)\le\int_k^{k+1}f\le f(k)$ を加えると，部分和の有界性と $\int_1^cf$ の有界性が同値になる．$f\ge0$ なのでどちらも単調非減少で，有界性は収束と同値である．\qedhere
 \end{enumerate}
 \end{proof}
 
-積分判定法における単調非増加関数 $f$ と長方形の面積比較を図~\ref{fig:01-integral-test}に示す．
+積分判定法で用いる，$f$ の積分と長方形の面積との比較を図~\ref{fig:01-integral-test}に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -326,29 +337,37 @@ $f\colon[a,b)\to\R$（$b\le+\infty$）が任意の $c<b$ について $f\in\math
     \node[below,font=\scriptsize] at (\k,0) {$\k$};
   }
   \node[font=\scriptsize,blue!75!black] at (1.5,0.72) {$f(2)$};
-  \node[font=\scriptsize,red!75!black] at (1.65,2.74) {$f(1)$};
+  \node[font=\scriptsize,red!75!black] at (1.6,3.27) {$f(1)$};
   \node[font=\scriptsize,black,right] at (5.3,0.58) {$y=f(x)$};
 \end{tikzpicture}
-\caption{単調非増加関数 $f\ge 0$ に対する積分判定法（命題~\ref{prop:01-improper}(4)）の幾何学的比較．各区間 $[k,k+1]$ において $f(k+1)\le\int_k^{k+1}f(x)\,\dd x\le f(k)$ が成り立つ．}\label{fig:01-integral-test}
+\caption{単調非増加関数 $f\ge 0$ に対する積分判定法（命題~\ref{prop:01-improper}(4)）の幾何学的意味．各区間 $[k,k+1]$ において $f(k+1)\le\int_k^{k+1}f(x)\,\dd x\le f(k)$ が成り立つ（青の長方形の面積が $f(k+1)$，赤の部分まで含めた長方形の面積が $f(k)$）．}\label{fig:01-integral-test}
 \end{figure}
 
 \begin{example}\label{ex:01-improper-examples}
-\begin{enumerate}
-\item $\int_1^\infty x^{-p}\dd x<\infty\Leftrightarrow p>1$，$\int_0^1x^{-p}\dd x<\infty\Leftrightarrow p<1$（$p$ 有理数；$p\ne1$ では原始関数 $\frac{x^{1-p}}{1-p}$，$p=1$ は \S\ref{sec:01-8} の対数）．
-\item $\int_0^\infty\frac{\sin x}x\dd x$ は収束するが絶対収束しない（\S\ref{sec:01-8} の後で，部分積分 $\int_1^c\frac{\sin x}x=\bigl[-\frac{\cos x}x\bigr]_1^c-\int_1^c\frac{\cos x}{x^2}$ による）．
+\begin{enumerate}[label=(\arabic*)]
+\item $\int_1^\infty x^{-p}\,\dd x<\infty\Leftrightarrow p>1$，$\int_0^1x^{-p}\,\dd x<\infty\Leftrightarrow p<1$（$p$ 有理数；$p\ne1$ では原始関数 $\frac{x^{1-p}}{1-p}$，$p=1$ は \S\ref{sec:01-8} の対数）．
+\item $\int_0^\infty\frac{\sin x}x\,\dd x$ は収束するが絶対収束しない（三角関数の性質は \S\ref{sec:01-8}）．$x=0$ での値を $1$ とすれば被積分関数は連続であり，収束は部分積分
+\[
+\int_1^c\frac{\sin x}x\,\dd x=\Bigl[-\frac{\cos x}x\Bigr]_1^c-\int_1^c\frac{\cos x}{x^2}\,\dd x
+\]
+による．絶対収束しないのは
+\[
+\int_{(k-1)\pi}^{k\pi}\frac{|\sin x|}x\,\dd x\ge\frac1{k\pi}\int_{(k-1)\pi}^{k\pi}|\sin x|\,\dd x=\frac2{k\pi}\qquad(k\ge1)
+\]
+と調和級数の発散による．
 \end{enumerate}
 \end{example}
 
 \begin{proposition}[広義積分の Dirichlet・Abel 判定法]\label{prop:01-improper-dirichlet}
 $f\in C([a,\infty))$，$g\in C^1([a,\infty))$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （\textbf{Dirichlet 判定法}）$F(x)\defeq\int_a^x f(t)\,\dd t$ が $[a,\infty)$ 上で有界であり，$g$ が単調かつ $\lim_{x\to\infty}g(x)=0$ ならば，$\int_a^\infty f(x)g(x)\,\dd x$ は収束する．
 \item （\textbf{Abel 判定法}）$\int_a^\infty f(x)\,\dd x$ が収束し，$g$ が単調かつ有界ならば，$\int_a^\infty f(x)g(x)\,\dd x$ は収束する．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $|F(x)|\le M$（$x\ge a$）とする．任意の $a\le c<c'$ に対し部分積分（系~\ref{cor:01-subst}）を用いれば
+\begin{enumerate}[label=(\arabic*)]
+\item $|F(x)|\le M$（$x\ge a$）とする．任意の $a\le c<c'$ に対し部分積分（系~\ref{cor:01-subst}）により
 \[
 \int_c^{c'}f(x)g(x)\,\dd x=\bigl[F(x)g(x)\bigr]_c^{c'}-\int_c^{c'}F(x)g'(x)\,\dd x
 \]
@@ -357,11 +376,11 @@ $f\in C([a,\infty))$，$g\in C^1([a,\infty))$ とする．
 \Bigl|\int_c^{c'}f(x)g(x)\,\dd x\Bigr|\le M\bigl(|g(c')|+|g(c)|+|g(c')-g(c)|\bigr)\le 2M\bigl(|g(c')|+|g(c)|\bigr).
 \]
 $g(x)\to0$ より $c,c'\to\infty$ で右辺は $0$ に収束するため，Cauchy の判定法（命題~\ref{prop:01-improper}(1)）により $\int_a^\infty fg$ が収束する．
-\item 単調有界関数 $g$ には極限 $L\defeq\lim_{x\to\infty}g(x)$ が存在し，$F(x)$ は収束することから有界である．よって $g(x)-L$ は単調かつ $0$ へ収束するので (1) により $\int_a^\infty f(g-L)$ が収束し，$\int_a^\infty fg=\int_a^\infty f(g-L)+L\int_a^\infty f$ も収束する．
+\item 単調有界関数 $g$ には極限 $L\defeq\lim_{x\to\infty}g(x)$ が存在し（命題~\ref{prop:01-monotone-limit}），$F$ は連続で $x\to\infty$ の極限をもつので有界である．よって $g(x)-L$ は単調かつ $0$ へ収束するので (1) により $\int_a^\infty f(g-L)$ が収束し，$\int_a^\infty fg=\int_a^\infty f(g-L)+L\int_a^\infty f$ も収束する．\qedhere
 \end{enumerate}
 \end{proof}
 
-Dirichlet 判定法を用いれば，三角関数の導入（\S\ref{sec:01-8}）の後で $\int_1^\infty\frac{\sin x}{x}\,\dd x$ や Fresnel 積分 $\int_0^\infty\sin(x^2)\,\dd x$（置換 $u=x^2$；演習~\ref{ex:01-s99-fresnel}）の収束性が部分積分の符号評価だけで直ちに従う．
+例~\ref{ex:01-improper-examples}(2) の収束は命題~\ref{prop:01-improper-dirichlet}(1) からも従う．Fresnel 積分 $\int_0^\infty\sin(x^2)\,\dd x$ も，置換 $u=x^2$ により同じ命題で扱える（演習~\ref{ex:01-s99-fresnel}）．
 
 \begin{remark}[Cauchy の主値積分]\label{rem:01-cauchy-pv}
 \index{しゅち@主値}%
@@ -369,13 +388,13 @@ Dirichlet 判定法を用いれば，三角関数の導入（\S\ref{sec:01-8}）
 \[
 \mathrm{P.V.}\int_a^b f(x)\,\dd x\defeq\lim_{\varepsilon\to+0}\left(\int_a^{c-\varepsilon}f(x)\,\dd x+\int_{c+\varepsilon}^b f(x)\,\dd x\right)
 \]
-が存在すればこれを \textbf{Cauchy の主値}とよぶ（両端が $\pm\infty$ の場合も $\mathrm{P.V.}\int_{-\infty}^\infty f\defeq\lim_{R\to+\infty}\int_{-R}^R f$ と定める）．たとえば $f(x)=1/x$ は $[-1,1]$ 上で通常の広義積分としては $\int_0^1\frac{\dd x}{x}=+\infty$ のため発散するが，奇関数性より $\mathrm{P.V.}\int_{-1}^1\frac{\dd x}{x}=0$ は収束する．ただし主値は対称極限に依存し，非対称な切り方 $\int_{-1}^{-\varepsilon}\frac{\dd x}{x}+\int_{2\varepsilon}^1\frac{\dd x}{x}=-\log 2\ne0$ では値が異なることに注意を要する（\chref{ch:04} の複素積分，\chref{ch:13} の超関数 $\mathrm{P.V.}\frac1x$，\chref{ch:40}・\chref{ch:60} の Green 関数と分散関係で用いる）．
+が存在すればこれを \textbf{Cauchy の主値}とよぶ（両端が $\pm\infty$ の場合も $\mathrm{P.V.}\int_{-\infty}^\infty f\defeq\lim_{R\to+\infty}\int_{-R}^R f$ と定める）．たとえば $f(x)=1/x$ は $[-1,1]$ 上で通常の広義積分としては $\int_0^1\frac{\dd x}{x}=+\infty$ のため発散するが，奇関数性より $\mathrm{P.V.}\int_{-1}^1\frac{\dd x}{x}=0$ が存在する．ただし主値の値は極限を対称にとることに依存し，非対称に切ると $\int_{-1}^{-\varepsilon}\frac{\dd x}{x}+\int_{2\varepsilon}^1\frac{\dd x}{x}=-\log 2\ne0$（対数は \S\ref{sec:01-8}）となって値が異なる．主値は \chref{ch:04} の複素積分，\chref{ch:13} の超関数 $\mathrm P\frac1x$，\chref{ch:40b} \S\ref{sec:40b-5} の Kramers--Kronig 関係で用いる．
 \end{remark}
 
 \subsection*{\S\ref{sec:01-6} の演習}
 
 \begin{exercise}\label{ex:01-s6-x2}
-Darboux 和を用いて $\int_0^1x^2\dd x=\frac13$ を示せ．
+Darboux 和を用いて $\int_0^1x^2\,\dd x=\frac13$ を示せ．
 \end{exercise}
 \begin{solution}
 等分割で $U=\frac1{n^3}\sum_{i=1}^ni^2=\frac{(n+1)(2n+1)}{6n^2}$, $L=\frac{(n-1)(2n-1)}{6n^2}$ はともに $\frac13$ に収束する．
@@ -385,7 +404,7 @@ Darboux 和を用いて $\int_0^1x^2\dd x=\frac13$ を示せ．
 $f\in C([a,b])$, $f\ge0$, $\int_a^bf=0$ ならば $f\equiv0$ であることを示せ．連続性の仮定は必要か．
 \end{exercise}
 \begin{solution}
-$f(c)>0$ ならば連続性から $c$ を含む長さ $\ell>0$ の区間で $f>f(c)/2$ で，$\int f\ge\ell f(c)/2>0$．連続性は必要（$f=\chi_{\{c\}}$）．
+$f(c)>0$ ならば連続性から $c$ を含む長さ $\ell>0$ の区間で $f>f(c)/2$ で，$\int f\ge\ell f(c)/2>0$．連続性は必要である（反例：$f=\chi_{\{c\}}$）．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s6-riemann-lemma}

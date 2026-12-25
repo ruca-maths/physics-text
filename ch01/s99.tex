@@ -1,6 +1,5 @@
 \section*{物理的解釈・注意と反例}
-
-本章で公理的に構成した 1 変数微積分学の諸定理が，物理学の代表的な概念や近似計算をどのように厳密に裏づけるかを整理し，あわせて極限操作の落とし穴を示す主要反例を一覧する．
+\addcontentsline{toc}{section}{物理的解釈・注意と反例}
 
 \begin{physics}
 \textbf{速度と加速度．}
@@ -11,14 +10,14 @@ x(t+h)-x(t)=\dot x(\xi)\,h\qquad(\xi\text{ は }t\text{ と }t+h\text{ の間})
 あるいは Taylor の定理（定理~\ref{thm:01-taylor}）の $x(t+h)=x(t)+\dot x(t)h+\frac12\ddot x(\xi)h^2$ の略記として読めば，剰余項の評価つきの正確な主張になる．例えば一様な重力場での自由落下 $\ddot x=-g$, $x(0)=x_0$, $\dot x(0)=v_0$ の解が $x(t)=x_0+v_0t-\frac12gt^2$ に限ることは，差 $y$ が $y''=0$, $y(0)=y'(0)=0$ を満たし，系~\ref{cor:01-monotone}(3) を二度用いて $y\equiv0$ となることから従う．
 
 \textbf{積分と仕事．}
-力 $F(x)$ がする仕事 $W=\int_a^bF(x)\,\dd x$ は Riemann 和の極限（定理~\ref{thm:01-riemann-sum}）として定義され，「微小仕事 $F\,\dd x$ の和」という読み方は不等式 $L(F,P)\le W\le U(F,P)$ の略記である．$F=-V'$ のとき $W=V(a)-V(b)$ となるのは微積分学の基本定理（定理~\ref{thm:01-ftc}(2)）による．
+連続な力 $F(x)$ がする仕事 $W=\int_a^bF(x)\,\dd x$ は Riemann 和の極限（定理~\ref{thm:01-riemann-sum}）として定義され，「微小仕事 $F\,\dd x$ の和」という読み方は不等式 $L(F,P)\le W\le U(F,P)$ の略記である．$F=-V'$ のとき $W=V(a)-V(b)$ となるのは微積分学の基本定理（定理~\ref{thm:01-ftc}(2)）による．
 
 \textbf{小振動近似．}
 ポテンシャル $V$ が $C^3$ 級で $V'(x_0)=0$, $V''(x_0)>0$ のとき，物理で用いる調和近似 $V(x)\approx V(x_0)+\frac12V''(x_0)(x-x_0)^2$ は，Taylor の定理により
 \[
 \Bigl|V(x)-V(x_0)-\tfrac12V''(x_0)(x-x_0)^2\Bigr|\le\tfrac16\sup|V'''|\,|x-x_0|^3
 \]
-という主張である．近似が\emph{どの程度}よいかは剰余項が与える．$x_0$ が狭義の極小点であることは命題~\ref{prop:01-extremum-test} による．
+という主張である（$\sup$ は $x_0$ と $x$ の間でとる）．近似の精度はこの評価からわかる．$x_0$ が狭義の極小点であることは命題~\ref{prop:01-extremum-test} による．
 
 \textbf{統計力学と Stirling の公式．}
 $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log N-N$ は，Stirling の公式（定理~\ref{thm:01-stirling}）から
@@ -27,46 +26,59 @@ $N$ 粒子系のエントロピーの計算で使われる $\log N!\approx N\log
 \]
 という誤差つきの主張として正当化される．$\log N!$ に対する相対誤差は $O(1/N)$（$\frac{\frac12\log(2\pi N)}{N\log N}\sim\frac1{2N}$）であり，1 粒子あたりの量 $\frac1N\log N!$ の絶対誤差は $O(\log N/N)$ である．
 
-\textbf{反復法への展望．}
-本章で確立した完備性（Cauchy 列の収束）を一般の距離空間へ拡張した縮小写像の原理（\chref{ch:05} で定式化する）は，Picard の逐次近似による運動方程式の解の存在と一意性（\chref{ch:11}），陰関数定理（\chref{ch:03}），自己無撞着場の方法の収束判定など，物理で用いる反復法の数学的な裏づけを与える．
+\textbf{反復法．}
+反復列が Cauchy 列であることを示せば，完備性により極限が存在する．逆関数定理（\chref{ch:03}）の証明はこの論法により，運動方程式の解の存在と一意性（\chref{ch:11}）の証明は，これを完備距離空間で述べた縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）による．
 \end{physics}
 
 \begin{counterexample}[反例のまとめ]\label{rem:01-counterexamples}
-\begin{enumerate}
-\item \emph{各点収束は連続性を保たない}：$[0,1]$ 上の $x^n$（例~\ref{ex:01-pointwise-not-uniform}(1)）．
-\item \emph{各点収束は積分と交換しない}：$n^2x(1-x^2)^n$（例~\ref{ex:01-pointwise-not-uniform}(2)）．
-\item \emph{一様収束は微分と交換しない}：$\sin(nx)/\sqrt n$（例~\ref{ex:01-pointwise-not-uniform}(3)）．
-\item \emph{導関数は連続とは限らない}：$x^2\sin(1/x)$（例~\ref{ex:01-x2sin}）．それでも導関数は中間値の性質をもつ（定理~\ref{thm:01-darboux}）．
-\item \emph{有界関数は Riemann 積分可能とは限らない}：Dirichlet 関数（例~\ref{ex:01-integrable-examples}(1)）．
-\item \emph{条件収束級数の和は並べ替えで変わる}（定理~\ref{thm:01-riemann-rearr}）．
-\item \emph{$C^\infty$ 級でも Taylor 級数で表せるとは限らない}：$e^{-1/x^2}$（演習~\ref{ex:01-flat}）．
-\item \emph{至る所連続で至る所微分不可能な関数}が存在する（命題~\ref{prop:01-nowhere}）．
-\item \emph{微積分学の基本定理では原始関数の端点連続性が不可欠}（反例~\ref{cex:01-ftc-continuity}）．
-\item \emph{関数等式と $C^\infty$ 級性だけでは Gamma 関数は一意に定まらない}：対数凸性を外した $\Gamma(s)(1+\frac12\sin(2\pi s))$（注意~\ref{rem:01-bohr-mollerup-logconvex}）．
-\item \emph{Laplace の方法で退化臨界点 $\phi''(x_0)=0$ を許すと $\lambda^{-1/2}$ 則が破綻する}：$\phi(x)=x^4$（反例~\ref{cex:01-laplace-degenerate}）．
+本章に現れた反例を，該当箇所とともに挙げる．
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{各点収束は連続性を保たない}：$[0,1]$ 上の $x^n$（例~\ref{ex:01-pointwise-not-uniform}(1)）．
+\item \textbf{各点収束では，極限と積分を交換できるとは限らない}：$n^2x(1-x^2)^n$（例~\ref{ex:01-pointwise-not-uniform}(2)）．
+\item \textbf{一様収束しても，極限と微分を交換できるとは限らない}：$\sin(nx)/\sqrt n$（例~\ref{ex:01-pointwise-not-uniform}(3)）．
+\item \textbf{導関数は連続とは限らない}：$x^2\sin(1/x)$（例~\ref{ex:01-x2sin}）．それでも導関数は中間値の性質をもつ（定理~\ref{thm:01-darboux}）．
+\item \textbf{有界関数は Riemann 積分可能とは限らない}：Dirichlet 関数（例~\ref{ex:01-integrable-examples}(1)）．
+\item \textbf{条件収束級数の和は並べ替えで変わる}（定理~\ref{thm:01-riemann-rearr}）．
+\item \textbf{$C^\infty$ 級でも Taylor 級数で表せるとは限らない}：$e^{-1/x^2}$（演習~\ref{ex:01-flat}）．
+\item \textbf{至る所連続で至る所微分不可能な関数}が存在する（命題~\ref{prop:01-nowhere}）．
+\item \textbf{微積分学の基本定理 (2) では，$F$ の端点での連続性を外せない}（反例~\ref{cex:01-ftc-continuity}）．
+\item \textbf{関数等式と $C^\infty$ 級性だけでは Gamma 関数は一意に定まらない}：対数凸性を外した $\Gamma(s)(1+\frac12\sin(2\pi s))$（注意~\ref{rem:01-bohr-mollerup-logconvex}）．
+\item \textbf{Laplace の方法で退化した臨界点（$\phi''(x_0)=0$）を許すと，$\lambda^{-1/2}$ 則は成り立たない}：$\phi(x)=x^4$（反例~\ref{cex:01-laplace-degenerate}）．
 \end{enumerate}
 \end{counterexample}
 
 \Exercises
 
-ここでは本章の複数節にまたがる総合・応用問題および補足演習を扱う（単節の内容に対応する基礎演習は各節末尾に配置した）．
+本章の複数の節にまたがる演習である（一つの節の内容に対応する演習は各節の末尾にある）．
 
 \begin{exercise}\label{ex:01-flat}
 $f(x)=e^{-1/x^2}$（$x\ne0$），$f(0)=0$ が $C^\infty$ 級で，すべての $k$ について $f^{(k)}(0)=0$ となることを示せ．したがって $f$ の $0$ での Taylor 級数は恒等的に $0$ で，$x\ne0$ で $f(x)$ に一致しない．
 \end{exercise}
 \begin{solution}
-$x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式）が帰納法で成り立つ．命題~\ref{prop:01-growth} から $y^me^{-y^2}\to0$（$|y|\to\infty$）なので $f^{(k)}(x)\to0$（$x\to0$）である．$f^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から成り立ち，ある $k$ で $f^{(k)}(0)=0$ ならば $f^{(k+1)}(0)=\lim_{h\to0}f^{(k)}(h)/h=\lim_{h\to0}P_k(1/h)h^{-1}e^{-1/h^2}=0$ となる．さらに $\lim_{x\to0}f^{(k)}(x)=0=f^{(k)}(0)$ ゆえ $f^{(k)}$ は $x=0$ でも連続であり，$f\in C^\infty(\R)$ である．
+$x\ne0$ で $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$（$P_k$ は多項式，$P_0=1$，$P_{k+1}(y)=2y^3P_k(y)-y^2P_k'(y)$）が帰納法で成り立つ．命題~\ref{prop:01-growth} から $y^me^{-y^2}\to0$（$|y|\to\infty$）なので $f^{(k)}(x)\to0$（$x\to0$）である．$f^{(k)}(0)=0$ を $k$ の帰納法で示す：$k=0$ は定義から成り立ち，ある $k$ で $f^{(k)}(0)=0$ ならば
+\[
+f^{(k+1)}(0)=\lim_{h\to0}\frac{f^{(k)}(h)}h=\lim_{h\to0}P_k(1/h)h^{-1}e^{-1/h^2}=0
+\]
+となる．さらに $\lim_{x\to0}f^{(k)}(x)=0=f^{(k)}(0)$ ゆえ $f^{(k)}$ は $x=0$ でも連続であり，$f\in C^\infty(\R)$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:01-pendulum}
-振幅 $0<\theta_0<\pi$（すなわち $0<k<1$）の単振り子の周期 $T(\theta_0)=4\sqrt{\ell/g}\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}$（$k=\sin(\theta_0/2)$）を $k$ の冪級数に展開し，
+振幅 $0<\theta_0<\pi$（すなわち $0<k<1$）の単振り子の周期
+\[
+T(\theta_0)=4\sqrt{\ell/g}\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}\qquad\bigl(k=\sin(\theta_0/2)\bigr)
+\]
+を $k$ の冪級数に展開し，$\theta_0\to0$ で
 \[
 T(\theta_0)=2\pi\sqrt{\ell/g}\Bigl(1+\frac{\theta_0^2}{16}+O(\theta_0^4)\Bigr)
 \]
 を示せ．項別積分が許される理由を述べよ．
 \end{exercise}
 \begin{solution}
-まず $(1-u)^{-1/2}=\sum_{j=0}^\infty\binom{2j}j4^{-j}u^j$（$|u|<1$）を示す（定理~\ref{thm:01-binomial-series} および例~\ref{ex:01-binomial-sqrt} からも直ちに従うが，直接示すこともできる）．右辺の冪級数を $g(u)$ とすると，係数 $c_j=\binom{2j}j4^{-j}$ は $c_{j+1}/c_j=\frac{2j+1}{2(j+1)}\to1$ を満たすので収束半径は $1$（比判定法）であり，項別微分により $(1-u)g'(u)=\sum_{j=0}^\infty\bigl((j+1)c_{j+1}-jc_j\bigr)u^j=\frac12g(u)$ となる．よって $\bigl((1-u)^{1/2}g(u)\bigr)'=(1-u)^{-1/2}\bigl((1-u)g'(u)-\frac12g(u)\bigr)=0$ で，$g(0)=1$ から $g(u)=(1-u)^{-1/2}$ を得る．これに $u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ で Weierstrass の M 判定法により $[0,\pi/2]$ 上一様収束するため項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から $T(\theta_0)=2\pi\sqrt{\ell/g}\sum_{j=0}^\infty c_j^2 k^{2j}=2\pi\sqrt{\ell/g}(1+\frac{k^2}4+O(k^4))$ を得る．さらに $\sin(\theta_0/2)=\frac{\theta_0}2+O(\theta_0^3)$ より $k^2=\frac{\theta_0^2}4+O(\theta_0^4)$ かつ $O(k^4)=O(\theta_0^4)$ であるから，主張の展開が従う．
+例~\ref{ex:01-binomial-sqrt} により $(1-u)^{-1/2}=\sum_{j=0}^\infty c_ju^j$（$|u|<1$），$c_j=\frac{(2j-1)!!}{2^jj!}=\binom{2j}j4^{-j}$ である．$u=k^2\sin^2\phi$ を代入すると，$|u|\le k^2<1$ なので Weierstrass の M 判定法により $[0,\pi/2]$ 上一様収束するため項別積分できる（系~\ref{cor:01-termwise}）．$\int_0^{\pi/2}\sin^{2j}\phi\,\dd\phi=I_{2j}=\frac\pi2\binom{2j}j4^{-j}$（定理~\ref{thm:01-wallis} の証明）から
+\[
+T(\theta_0)=2\pi\sqrt{\ell/g}\sum_{j=0}^\infty c_j^2 k^{2j}=2\pi\sqrt{\ell/g}\Bigl(1+\frac{k^2}4+O(k^4)\Bigr)
+\]
+を得る．さらに $\sin(\theta_0/2)=\frac{\theta_0}2+O(\theta_0^3)$ より $k^2=\frac{\theta_0^2}4+O(\theta_0^4)$ かつ $O(k^4)=O(\theta_0^4)$ であるから，主張の展開が従う．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s99-bose-zeta}
@@ -74,10 +86,10 @@ $s>1$ のとき，$\frac{1}{e^x-1}=\sum_{n=1}^N e^{-nx}+\frac{e^{-Nx}}{e^x-1}$�
 \[
 \int_0^\infty\frac{x^{s-1}}{e^x-1}\,\dd x=\Gamma(s)\sum_{n=1}^\infty\frac{1}{n^s}
 \]
-を広義 Riemann 積分の範囲で厳密に示せ．
+を広義 Riemann 積分の範囲で示せ．
 \end{exercise}
 \begin{solution}
-まず $(0,1]$ では $0<\frac{x^{s-1}}{e^x-1}\le x^{s-2}$（$e^x\ge 1+x$ による），$[1,\infty)$ では $e^x-1\ge\frac12 e^x$ より左辺の広義積分は収束する（$s>1$ なので $\int_0^1 x^{s-2}\dd x=\frac{1}{s-1}<\infty$）．各 $n\ge1$ について $t=nx$ と置換すると $\int_0^\infty x^{s-1}e^{-nx}\,\dd x=n^{-s}\Gamma(s)$ である．ゆえに任意の $N\ge1$ で
+まず $(0,1]$ では $0<\frac{x^{s-1}}{e^x-1}\le x^{s-2}$（$e^x\ge 1+x$ による），$[1,\infty)$ では $e^x-1\ge\frac12 e^x$ から $\frac{x^{s-1}}{e^x-1}\le2x^{s-1}e^{-x}$ となるので，左辺の広義積分は収束する（$s>1$ なので $\int_0^1 x^{s-2}\,\dd x=\frac{1}{s-1}<\infty$）．各 $n\ge1$ について $t=nx$ と置換すると $\int_0^\infty x^{s-1}e^{-nx}\,\dd x=n^{-s}\Gamma(s)$ である．ゆえに任意の $N\ge1$ で
 \[
 \int_0^\infty\frac{x^{s-1}}{e^x-1}\,\dd x-\Gamma(s)\sum_{n=1}^N n^{-s}=\int_0^\infty\frac{x^{s-1}e^{-Nx}}{e^x-1}\,\dd x
 \]
@@ -89,31 +101,39 @@ $s>1$ のとき，$\frac{1}{e^x-1}=\sum_{n=1}^N e^{-nx}+\frac{e^{-Nx}}{e^x-1}$�
 \[
 K(v)=\frac12 mv^2+\frac38 m\frac{v^4}{c^2}+O\Bigl(\Bigl(\frac{v}{c}\Bigr)^6\Bigr)
 \]
-を剰余項の明示的評価とともに示せ．
+を，剰余項の具体的な評価とともに示せ．
 \end{exercise}
 \begin{solution}
-$u\defeq v^2/c^2\in[0,1)$ とおき，$f(u)\defeq(1-u)^{-1/2}$ に $\alpha=-1/2$ の定理~\ref{thm:01-binomial-series} を適用すると $f(u)=1+\frac12 u+\frac38 u^2+\cdots$ が得られる．誤差評価には 3 次の Taylor の定理（定理~\ref{thm:01-taylor}）を $f(u)$ に適用する：$f^{(3)}(u)=\frac{15}{8}(1-u)^{-7/2}$ ゆえ，$0\le u\le\frac12$ のときある $\xi\in(0,u)$ が存在して
+$u\defeq v^2/c^2\in[0,1)$ とおき，$f(u)\defeq(1-u)^{-1/2}$ に $\alpha=-1/2$ の定理~\ref{thm:01-binomial-series} を適用すると $f(u)=1+\frac12 u+\frac38 u^2+\cdots$ が得られる．誤差評価には 3 次の Taylor の定理（定理~\ref{thm:01-taylor}）を $f(u)$ に適用する：$f^{(3)}(u)=\frac{15}{8}(1-u)^{-7/2}$ ゆえ，$0<u\le\frac12$ のときある $\xi\in(0,u)$ が存在して（$u=0$ では左辺は $0$）
 \[
 \Bigl|f(u)-\Bigl(1+\frac12 u+\frac38 u^2\Bigr)\Bigr|=\frac{|f^{(3)}(\xi)|}{6}u^3\le\frac{5}{16}\cdot 2^{7/2}u^3.
 \]
-したがって $|v|\le c/\sqrt2$ において $|K(v)-\frac12 mv^2-\frac38 m\frac{v^4}{c^2}|\le\frac{5\sqrt2}{2}mc^2\bigl(\frac{v}{c}\bigr)^6$ が成り立ち，$O\bigl((v/c)^6\bigr)$ の評価が確立される．
+したがって $|v|\le c/\sqrt2$ において
+\[
+\Bigl|K(v)-\frac12 mv^2-\frac38 m\frac{v^4}{c^2}\Bigr|\le\frac{5\sqrt2}{2}mc^2\Bigl(\frac{v}{c}\Bigr)^6
+\]
+が成り立つ．これは剰余項が $O\bigl((v/c)^6\bigr)$ であることを示している．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s99-damped-osc}
 減衰振動子の方程式 $x''(t)+2\gamma x'(t)+\omega_0^2 x(t)=0$（$\gamma\ge0$，$\omega_0>0$，$t\in\R$）について，次を示せ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $E(t)\defeq\frac12 x'(t)^2+\frac12\omega_0^2 x(t)^2$ が単調非増加であることを用いて，$t\ge0$ 上での初期値問題（$x(0)=x_0,x'(0)=v_0$）の解の一意性を示せ．
 \item $y(t)\defeq e^{\gamma t}x(t)$ とおくことにより，$\gamma<\omega_0$，$\gamma=\omega_0$，$\gamma>\omega_0$ の各場合における $\R$ 全体での一般解とその一意性を導け．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 線形性より二つの解の差 $u$ も同じ方程式と $u(0)=u'(0)=0$ を満たす．$E(t)=\frac12 u'(t)^2+\frac12\omega_0^2 u(t)^2$ を微分すると $E'(t)=u'(u''+\omega_0^2 u)=-2\gamma(u')^2\le0$ であるから，任意の $t\ge0$ で $0\le E(t)\le E(0)=0$ となり，$t\ge0$ で $u(t)=0$ を得る．
-\item $x(t)=e^{-\gamma t}y(t)$ を代入すると $y''(t)+(\omega_0^2-\gamma^2)y(t)=0$ となる．
-\begin{enumerate}
-\item[(i)] $\gamma<\omega_0$ のとき：$\omega\defeq\sqrt{\omega_0^2-\gamma^2}>0$ とおけば $z(s)\defeq y(s/\omega)$ は $z''+z=0$ を満たす．一般解 $y(t)=A\cos\omega t+B\sin\omega t$ が解であることは明らかであり，同じ初期条件を満たす二つの解の差に補題~\ref{lem:01-harmonic-unique} を適用すれば $\R$ 全体で一意であり，$x(t)=e^{-\gamma t}(A\cos\omega t+B\sin\omega t)$ を得る．
-\item[(ii)] $\gamma=\omega_0$ のとき：$y''=0$ より $y(t)=A+Bt$，すなわち $x(t)=e^{-\gamma t}(A+Bt)$ が唯一の解である．
-\item[(iii)] $\gamma>\omega_0$ のとき：$\alpha\defeq\sqrt{\gamma^2-\omega_0^2}>0$ とおくと $y''-\alpha^2 y=0$ であり，一意性は $(y'-\alpha y)'+\alpha(y'-\alpha y)=0\Rightarrow(e^{\alpha t}(y'-\alpha y))'=0$ から $y(0)=y'(0)=0\Rightarrow y'-\alpha y\equiv0\Rightarrow(e^{-\alpha t}y)'\equiv0\Rightarrow y\equiv0$ で示され，一般解は $x(t)=e^{-\gamma t}(Ae^{\alpha t}+Be^{-\alpha t})$ である．
+\item $x(t)=e^{-\gamma t}y(t)$ を代入すると $y''(t)+(\omega_0^2-\gamma^2)y(t)=0$ となる．どの場合も，下の形の関数が解であることは代入して確かめられ，任意の初期値 $y(0),y'(0)$ に対して定数 $A,B$ がただ一つ定まるので，同じ初期値をもつ解の一意性から一般解が得られる．
+\begin{enumerate}[label=(\roman*)]
+\item $\gamma<\omega_0$ のとき：$\omega\defeq\sqrt{\omega_0^2-\gamma^2}>0$ とおけば $z(s)\defeq y(s/\omega)$ は $z''+z=0$ を満たす．同じ初期値をもつ二つの解の差に補題~\ref{lem:01-harmonic-unique} を適用すれば一意性が従い，$y(t)=A\cos\omega t+B\sin\omega t$，すなわち $x(t)=e^{-\gamma t}(A\cos\omega t+B\sin\omega t)$ を得る．
+\item $\gamma=\omega_0$ のとき：$y''=0$ より $y(t)=A+Bt$，すなわち $x(t)=e^{-\gamma t}(A+Bt)$ が唯一の解である．
+\item $\gamma>\omega_0$ のとき：$\alpha\defeq\sqrt{\gamma^2-\omega_0^2}>0$ とおくと $y''-\alpha^2 y=0$ である．一意性は，$(y'-\alpha y)'+\alpha(y'-\alpha y)=0$，すなわち $(e^{\alpha t}(y'-\alpha y))'=0$ から
+\[
+y(0)=y'(0)=0\ \Rightarrow\ y'-\alpha y\equiv0\ \Rightarrow\ (e^{-\alpha t}y)'\equiv0\ \Rightarrow\ y\equiv0
+\]
+となることで示され，一般解は $x(t)=e^{-\gamma t}(Ae^{\alpha t}+Be^{-\alpha t})$ である．\qedhere
 \end{enumerate}
 \end{enumerate}
 \end{solution}
@@ -122,33 +142,46 @@ $u\defeq v^2/c^2\in[0,1)$ とおき，$f(u)\defeq(1-u)^{-1/2}$ に $\alpha=-1/2$
 Fresnel 積分 $\int_0^\infty\sin(x^2)\,\dd x$ が収束するが絶対収束しない（条件収束する）ことを示せ．
 \end{exercise}
 \begin{solution}
-$\int_0^1\sin(x^2)\,\dd x$ は通常の定積分である．$[1,\infty)$ については $u=x^2$（$x=\sqrt u$，$\dd x=\frac{\dd u}{2\sqrt u}$）と置換すると $\int_1^R\sin(x^2)\,\dd x=\frac12\int_1^{R^2}\frac{\sin u}{\sqrt u}\,\dd u$ となる．$\bigl|\int_1^c\sin u\,\dd u\bigr|=|\cos 1-\cos c|\le2$ かつ $u^{-1/2}\downarrow 0$（$u\to\infty$）なので，広義積分の Dirichlet 判定法（命題~\ref{prop:01-improper-dirichlet}(1)）により $R\to\infty$ で収束する．一方，各 $k\in\N$ に対し $[\sqrt{k\pi},\sqrt{(k+1)\pi}]$ 上で
-\[
-\int_{\sqrt{k\pi}}^{\sqrt{(k+1)\pi}}|\sin(x^2)|\,\dd x=\frac12\int_{k\pi}^{(k+1)\pi}\frac{|\sin u|}{\sqrt u}\,\dd u\ge\frac{1}{2\sqrt{(k+1)\pi}}\int_{k\pi}^{(k+1)\pi}|\sin u|\,\dd u=\frac{1}{\sqrt{(k+1)\pi}}
-\]
-であり，$\sum_{k=0}^\infty\frac{1}{\sqrt{(k+1)\pi}}=\infty$ ゆえ $\int_0^\infty|\sin(x^2)|\,\dd x=\infty$ である．
+$\int_0^1\sin(x^2)\,\dd x$ は通常の定積分である．$[1,\infty)$ については $u=x^2$（$x=\sqrt u$，$\dd x=\frac{\dd u}{2\sqrt u}$）と置換すると $\int_1^R\sin(x^2)\,\dd x=\frac12\int_1^{R^2}\frac{\sin u}{\sqrt u}\,\dd u$ となる．$\bigl|\int_1^c\sin u\,\dd u\bigr|=|\cos 1-\cos c|\le2$ かつ $u^{-1/2}\downarrow 0$（$u\to\infty$）なので，広義積分の Dirichlet 判定法（命題~\ref{prop:01-improper-dirichlet}(1)）により $R\to\infty$ で収束する．一方，各 $k\ge1$ に対し $[\sqrt{k\pi},\sqrt{(k+1)\pi}]$ 上で
+\begin{align*}
+\int_{\sqrt{k\pi}}^{\sqrt{(k+1)\pi}}|\sin(x^2)|\,\dd x&=\frac12\int_{k\pi}^{(k+1)\pi}\frac{|\sin u|}{\sqrt u}\,\dd u\\
+&\ge\frac{1}{2\sqrt{(k+1)\pi}}\int_{k\pi}^{(k+1)\pi}|\sin u|\,\dd u=\frac{1}{\sqrt{(k+1)\pi}}
+\end{align*}
+であり，$\sum_{k=1}^\infty\frac{1}{\sqrt{(k+1)\pi}}=\infty$ ゆえ $\int_0^\infty|\sin(x^2)|\,\dd x=\infty$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s99-pi-irrational}
 （Niven による $\pi$ の無理性の証明）$\pi=a/b$（$a,b\in\N_{\ge1}$）と仮定し，各 $n\in\N$ に対し $f_n(x)\defeq\frac{x^n(a-bx)^n}{n!}$ および $F_n(x)\defeq\sum_{k=0}^n(-1)^k f_n^{(2k)}(x)$ とおく．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $F_n''+F_n=f_n$ および $\int_0^\pi f_n(x)\sin x\,\dd x=F_n(\pi)+F_n(0)$ を示せ．
 \item すべての $n\in\N$ で $F_n(0),F_n(\pi)\in\Z$ であることを示し，一方 $n\to\infty$ で $\int_0^\pi f_n(x)\sin x\,\dd x\to0$ となることから矛盾を導き，$\pi\notin\Q$ を証明せよ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item $f_n$ は高々 $2n$ 次の多項式なので $f_n^{(2n+2)}\equiv0$ である．よって $F_n''+F_n=\sum_{k=0}^n(-1)^k f_n^{(2k+2)}+\sum_{k=0}^n(-1)^k f_n^{(2k)}=f_n(x)+(-1)^n f_n^{(2n+2)}(x)=f_n(x)$ となる．すると $(F_n'\sin x-F_n\cos x)'=(F_n''+F_n)\sin x=f_n(x)\sin x$ となるから，微積分学の基本定理により $\int_0^\pi f_n(x)\sin x\,\dd x=\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi=F_n(\pi)+F_n(0)$ を得る（$\sin\pi=\sin0=0$，$\cos\pi=-1$，$\cos0=1$）．
-\item $x^n(a-bx)^n$ を展開すると $n$ 次以上 $2n$ 次以下の整数係数多項式 $\sum_{m=n}^{2n}c_m x^m$（$c_m\in\Z$）となる．$j<n$ で $f_n^{(j)}(0)=0$，$n\le j\le 2n$ で $f_n^{(j)}(0)=\frac{j!}{n!}c_j\in\Z$（$j\ge n$ より $j!/n!\in\Z$），$j>2n$ で $f_n^{(j)}(0)=0$ ゆえ，すべての $j\in\N$ で $f_n^{(j)}(0)\in\Z$ である．さらに $a-bx=b(\pi-x)$ より $f_n(\pi-x)=f_n(x)$ が成り立つから，連鎖律により $f_n^{(j)}(\pi-x)=(-1)^j f_n^{(j)}(x)$，よって $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ である．
+\begin{enumerate}[label=(\arabic*)]
+\item $f_n$ は高々 $2n$ 次の多項式なので $f_n^{(2n+2)}\equiv0$ である．よって
+\[
+F_n''+F_n=\sum_{k=0}^n(-1)^k f_n^{(2k+2)}+\sum_{k=0}^n(-1)^k f_n^{(2k)}=f_n+(-1)^n f_n^{(2n+2)}=f_n
+\]
+となる．すると $(F_n'\sin x-F_n\cos x)'=(F_n''+F_n)\sin x=f_n(x)\sin x$ となるから，微積分学の基本定理により
+\[
+\int_0^\pi f_n(x)\sin x\,\dd x=\bigl[F_n'(x)\sin x-F_n(x)\cos x\bigr]_0^\pi=F_n(\pi)+F_n(0)
+\]
+を得る（$\sin\pi=\sin0=0$，$\cos\pi=-1$，$\cos0=1$）．
+\item $x^n(a-bx)^n$ を展開すると $n$ 次以上 $2n$ 次以下の整数係数多項式 $\sum_{m=n}^{2n}c_m x^m$（$c_m\in\Z$）となる．$j<n$ と $j>2n$ で $f_n^{(j)}(0)=0$，$n\le j\le 2n$ で $f_n^{(j)}(0)=\frac{j!}{n!}c_j\in\Z$（$j\ge n$ より $j!/n!\in\Z$）ゆえ，すべての $j\in\N$ で $f_n^{(j)}(0)\in\Z$ である．さらに $a-bx=b(\pi-x)$ より $f_n(\pi-x)=f_n(x)$ が成り立つから，連鎖律により $f_n^{(j)}(\pi-x)=(-1)^j f_n^{(j)}(x)$，よって $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ である．
 
-したがって $F_n(0),F_n(\pi)\in\Z$ となり，整数 $F_n(\pi)+F_n(0)=\int_0^\pi f_n(x)\sin x\,\dd x$ を得る．しかし任意の $n\ge1$ と $0<x<\pi=a/b$ に対して $\sin x\in(0,1]$ および $0<x(a-bx)<\pi a$ であるから $0<f_n(x)\sin x<\frac{(\pi a)^n}{n!}$ となり，$0<\int_0^\pi f_n(x)\sin x\,\dd x<\pi\frac{(\pi a)^n}{n!}$ を得る．$\lim_{n\to\infty}\frac{(\pi a)^n}{n!}=0$ より十分大きな $n\ge1$ でこの積分は $(0,1)$ に入り，整数であることに矛盾する．ゆえに $\pi\notin\Q$ である．
+したがって $F_n(0),F_n(\pi)\in\Z$ であり，$F_n(\pi)+F_n(0)=\int_0^\pi f_n(x)\sin x\,\dd x$ は整数である．しかし任意の $n\ge1$ と $0<x<\pi=a/b$ に対して $\sin x\in(0,1]$ および $0<x(a-bx)<\pi a$ であるから $0<f_n(x)\sin x<\frac{(\pi a)^n}{n!}$ となり，
+\[
+0<\int_0^\pi f_n(x)\sin x\,\dd x<\pi\frac{(\pi a)^n}{n!}
+\]
+を得る．$\lim_{n\to\infty}\frac{(\pi a)^n}{n!}=0$（命題~\ref{prop:01-important-limits}(5)）より十分大きな $n\ge1$ でこの積分は $(0,1)$ に入り，整数であることに矛盾する．ゆえに $\pi\notin\Q$ である．\qedhere
 \end{enumerate}
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列（距離空間と縮小写像の原理は \chref{ch:05} へ移設）．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．
-\item \cite{M50}：冪級数・指数関数・三角関数の構成，Gamma 関数（Bohr--Mollerup の定理），Wallis の公式と Stirling の公式．本書の $\pi$ の定義（$\cos$ の最小の正の零点の 2 倍）は同書の方針と同じである．
-\item \cite{M20}：日本語の用語（上限・下限，一様連続，広義積分，収束半径など），物理的な例（自由落下，仕事，振り子の周期）．
+\item \cite{M49}（主）：実数の性質と完備性の同値な言い換え，数列と級数，連続関数，微分，Riemann 積分，関数列．定理~\ref{thm:01-completeness} の (e)$\Rightarrow$(a) の二分法による証明と，Carathéodory の特徴づけによる微分法の公式の証明は本書で整理したものである．
+\item \cite{M50}：冪級数・指数関数・三角関数の構成，至る所微分不可能な連続関数，Weierstrass の近似定理．本書の $\pi$ の定義（$\cos$ の最小の正の零点の 2 倍）は同書の方針と同じである．Gamma 関数（Bohr--Mollerup の定理），Wallis の公式，Stirling の公式は \cite{M49}, \cite{M50} には含まれない．
+\item \cite{M20}：日本語の用語（一様連続，一様収束，広義積分など），物理的な例（一様な重力の下での運動，仕事）．
 \item 併読を勧める標準的な教科書：\cite{B51}, \cite{B25}, \cite{B24}, \cite{M59}．
 \end{itemize}

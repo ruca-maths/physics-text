@@ -1,6 +1,6 @@
 \section{級数}\label{sec:01-3}
 
-本節では，部分和の極限として級数の収束を定義し，正項級数・交代級数・一般級数の収束判定法を確立する．さらに絶対収束と条件収束の本質的な違い（Riemann の再配列定理）を明らかにし，二重級数の和の順序交換と Cauchy 積の定理を証明する．
+本節では，部分和の極限として級数の収束を定義し，正項級数・交代級数・一般の級数の収束判定法を示す．さらに，項の並べ替え（Riemann の再配列定理），二重級数の和の順序交換，Cauchy 積についての定理を証明する．
 
 \subsection{級数の収束}
 
@@ -28,7 +28,8 @@ $r\in\R$ について
 \end{example}
 
 \begin{proposition}[級数の基本性質]\label{prop:01-series-tests}
-\begin{enumerate}
+次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
 \item（Cauchy の判定法）
 \[
 \sum_ka_k\text{ が収束}\ \Longleftrightarrow\ \forall\varepsilon>0\ \exists N\ \forall n>m\ge N\ \ \Bigl|\sum_{k=m+1}^na_k\Bigr|<\varepsilon.
@@ -41,13 +42,13 @@ $r\in\R$ について
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $s_n-s_m=\sum_{k=m+1}^na_k$ なので，部分和の Cauchy 条件（定理~\ref{thm:01-cauchy}）そのもの．
 \item (1) で $n=m+1$．
 \item 部分和に命題~\ref{prop:01-limit-arith} を適用すればよい．
 \item 十分先の部分和が定数だけずれる．
 \item $\bigl|\sum_{k=m+1}^na_k\bigr|\le\sum_{k=m+1}^n|a_k|$ と (1) による．不等式は有限和の三角不等式の極限（命題~\ref{prop:01-limits}(3)）から従う．
-\item 部分和が単調非減少であるから，単調収束定理による．
+\item 部分和が単調非減少であるから，単調収束定理による．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -61,7 +62,7 @@ s_{2^m}=1+\sum_{j=1}^m\sum_{2^{j-1}<k\le2^j}\frac1k\ge1+\sum_{j=1}^m2^{j-1}\cdot
 
 \subsection{正項級数の判定法}
 
-命題~\ref{prop:01-series-tests}(6) により，正項級数の収束は部分和の有界性に帰着される．本小節では，既知の級数との大小比較や項の減衰率によって収束・発散を判定する基本手法を確立する．
+命題~\ref{prop:01-series-tests}(6) により，正項級数の収束は部分和の有界性に帰着される．そこで，収束・発散のわかっている級数と項の大きさを比べる．
 
 \begin{theorem}[比較判定法]\label{thm:01-comparison}
 \index{ひかくはんていほう@比較判定法}\index{きょくげんひかくはんていほう@極限比較判定法}%
@@ -69,7 +70,7 @@ $0\le a_k\le b_k$（$k\ge K$）とする．$\sum b_k<\infty$ ならば $\sum a_k
 また $a_k,b_k>0$ で $\lim_{k}\frac{a_k}{b_k}=c\in(0,\infty)$ ならば，$\sum a_k$ と $\sum b_k$ は同時に収束または発散する（\textbf{極限比較判定法}）．
 \end{theorem}
 \begin{proof}
-前半は命題~\ref{prop:01-series-tests}(6) による．後半は，十分大きな $k$ で $\frac c2b_k\le a_k\le2cb_k$ が成り立つことから前半を適用すればよい．
+前半は命題~\ref{prop:01-series-tests}(4)(6) による．後半は，十分大きな $k$ で $\frac c2b_k\le a_k\le2cb_k$ が成り立つことから前半を適用すればよい．
 \end{proof}
 
 \begin{proposition}[Cauchy の凝集判定法]\label{prop:01-condensation}
@@ -85,37 +86,43 @@ $(a_k)_{k\ge1}$ が単調非増加で $a_k\ge0$ ならば
 \[
 \sum_{k=2^j}^{2^{j+1}-1}a_k\le2^ja_{2^j},\qquad\sum_{k=2^{j-1}+1}^{2^j}a_k\ge2^{j-1}a_{2^j}.
 \]
-前者を $j=0,\dots,m$ で加えると $\sum_{k=1}^{2^{m+1}-1}a_k\le\sum_{j\le m}2^ja_{2^j}$，後者から $\sum_{k=2}^{2^m}a_k\ge\frac12\sum_{j=1}^m2^ja_{2^j}$．部分和の有界性が同値になる．級数 $\sum_{k\ge1}k^{-p}$（\textbf{$p$ 級数}\index{pきゅうすう@$p$ 級数}）では $2^ja_{2^j}=(2^{1-p})^j$ で，幾何級数の収束条件 $2^{1-p}<1\Leftrightarrow p>1$（$p\le0$ では項が $0$ に収束しない）．
+前者を $j=0,\dots,m$ について，後者を $j=1,\dots,m$ について加えると
+\[
+\sum_{k=1}^{2^{m+1}-1}a_k\le\sum_{j=0}^m2^ja_{2^j},\qquad\sum_{k=2}^{2^m}a_k\ge\frac12\sum_{j=1}^m2^ja_{2^j}
+\]
+となり，部分和の有界性が同値になる．
+
+級数 $\sum_{k\ge1}k^{-p}$（\textbf{$p$ 級数}\index{pきゅうすう@$p$ 級数}）では $2^ja_{2^j}=(2^{1-p})^j$ なので，幾何級数の収束条件は $2^{1-p}<1\Leftrightarrow p>1$ である（$p\le0$ では項が $0$ に収束しない）．
 \end{proof}
 
 \begin{theorem}[比判定法（d'Alembert）と根判定法（Cauchy）]\label{thm:01-ratio-root}
 \index{ひはんていほう@比判定法}\index{こんはんていほう@根判定法}%
 $(a_k)$ を数列とする．
-\begin{enumerate}
-\item $\displaystyle\rho\defeq\limsup_{k\to\infty}|a_k|^{1/k}$ とおくと，$\rho<1$ ならば $\sum a_k$ は絶対収束し，$\rho>1$ ならば発散する．
-\item $a_k\ne0$ とし，$\displaystyle\limsup_{k}\Bigl|\frac{a_{k+1}}{a_k}\Bigr|<1$ ならば $\sum a_k$ は絶対収束し，$\displaystyle\liminf_k\Bigl|\frac{a_{k+1}}{a_k}\Bigr|>1$ ならば発散する．
+\begin{enumerate}[label=(\arabic*)]
+\item $\rho\defeq\limsup_{k\to\infty}|a_k|^{1/k}$（$k\ge1$ の列の上極限；$+\infty$ も許す）とおくと，$\rho<1$ ならば $\sum a_k$ は絶対収束し，$\rho>1$ ならば発散する．
+\item $a_k\ne0$ とし，$\limsup_{k\to\infty}|a_{k+1}/a_k|<1$ ならば $\sum a_k$ は絶対収束し，$\liminf_{k\to\infty}|a_{k+1}/a_k|>1$ ならば発散する．
 \end{enumerate}
 $\rho=1$ や比の極限が $1$ の場合には，どちらの結論も起こり得る（$\sum\frac1k$ と $\sum\frac1{k^2}$）．
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $\rho<r<1$ をとると，命題~\ref{prop:01-limsup}(1) により $k\ge K$ で $|a_k|^{1/k}<r$，すなわち $|a_k|<r^k$．幾何級数と比較する．$\rho>1$ ならば無限個の $k$ で $|a_k|>1$ となり $a_k\not\to0$．
-\item $\limsup|a_{k+1}/a_k|<r<1$ ならば $k\ge K$ で $|a_{k+1}|<r|a_k|$，したがって $|a_k|\le|a_K|r^{k-K}$．$\liminf>1$ ならば十分先で $|a_{k+1}|>|a_k|$ で $a_k\not\to0$．
+\begin{enumerate}[label=(\arabic*)]
+\item $\rho<r<1$ をとると，上極限の定義（定義~\ref{def:01-limsup}）により $\sup_{k\ge K}|a_k|^{1/k}<r$ となる $K\ge1$ があり，$k\ge K$ で $|a_k|<r^k$．幾何級数と比較する．$\rho>1$ ならば，どの $n$ についても $\sup_{k\ge n}|a_k|^{1/k}>1$ なので，無限個の $k$ で $|a_k|>1$ となり $a_k\not\to0$．
+\item $\limsup|a_{k+1}/a_k|<r<1$ ならば $k\ge K$ で $|a_{k+1}|<r|a_k|$，したがって $|a_k|\le|a_K|r^{k-K}$．$\liminf>1$ ならば十分先で $|a_{k+1}|>|a_k|>0$ で，$|a_k|$ が増加するので $a_k\not\to0$．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\sum_{k=0}^\infty\frac{x^k}{k!}$ は任意の $x\in\R$ で絶対収束する（比は $|x|/(k+1)\to0$）．
 \item $\sum_{k=0}^\infty k^2x^k$ は $|x|<1$ で絶対収束し，$|x|\ge1$ で発散する．
 \item $\sum_{k=1}^\infty\frac{k!}{k^k}$ は，比 $\bigl(\frac k{k+1}\bigr)^k=1/(1+\frac1k)^k\to1/e<1$（定理~\ref{thm:01-e}）なので収束する．
-\item 根判定法が比判定法より強い例：$a_{2m}\defeq 2^{-m}$，$a_{2m+1}\defeq 3^{-m}$（$m\in\N$）とおくと，比 $a_{k+1}/a_k$ は $(2/3)^m\to0$ と $(3/2)^m/2\to+\infty$ の両方の部分列をもつため比判定法は適用できないが，$\limsup_{k\to\infty}a_k^{1/k}=1/\sqrt{2}<1$ より根判定法から収束が従う．
+\item 根判定法が比判定法より強い例：$a_{2m}\defeq 2^{-m}$，$a_{2m+1}\defeq 3^{-m}$（$m\in\N$）とおくと，比 $a_{k+1}/a_k$ は $(2/3)^m\to0$ と $(3/2)^m/2\to+\infty$ の両方を部分列にもつため比判定法は適用できないが，$\limsup_{k\to\infty}a_k^{1/k}=1/\sqrt{2}<1$ なので根判定法により収束する．
 \end{enumerate}
 \end{example}
 
 \subsection{交代級数と Abel の変形}
 
-符号が変化する級数は，絶対収束しなくても正負の項の打ち消し合いによって収束することがある．ここではその代表である交代級数の判定法と，それを一般化した Abel の総和公式に基づく判定法を示す．
+符号が変化する級数は，絶対収束しなくても正負の項の打ち消し合いによって収束することがある．その代表が交代級数である．
 
 \begin{theorem}[Leibniz の判定法]\label{thm:01-leibniz}
 \index{Leibnizのはんていほう@Leibniz の判定法}\index{こうたいきゅうすう@交代級数}%
@@ -128,7 +135,7 @@ $(b_k)$ が単調非増加で $b_k\to0$ ならば，\textbf{交代級数} $\sum_
 単調非増加と $b_k\to0$ から，命題~\ref{prop:01-limits}(3) によりすべての $k$ で $b_k\ge0$ である．ゆえに $s_{2m+2}-s_{2m}=-b_{2m+1}+b_{2m+2}\le0$，$s_{2m+1}-s_{2m-1}=b_{2m}-b_{2m+1}\ge0$，$s_{2m+1}=s_{2m}-b_{2m+1}\le s_{2m}$．よって $s_1\le s_3\le\cdots\le s_{2m+1}\le s_{2m}\le\cdots\le s_0$ で，偶数番目・奇数番目の部分和はそれぞれ単調で有界，差 $b_{2m+1}\to0$ なので同じ極限 $s$ に収束する．$s$ は $s_n$ と $s_{n+1}$ の間にあるので $|s-s_n|\le|s_{n+1}-s_n|=b_{n+1}$．
 \end{proof}
 
-偶数番目と奇数番目の部分和が交互に極限 $s$ を挟み込む様子を図~\ref{fig:01-leibniz}に示す．
+偶数番目と奇数番目の部分和が交互に極限 $s$ を挟み込む様子を図~\ref{fig:01-leibniz} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -151,27 +158,27 @@ $(b_k)$ が単調非増加で $b_k\to0$ ならば，\textbf{交代級数} $\sum_
   \draw[<->,red!75!black] (4.6,-1.62) -- (7.4,-1.62)
     node[midway,below,font=\scriptsize] {$|s-s_2|\le b_3$};
 \end{tikzpicture}
-\caption{Leibniz の判定法（定理~\ref{thm:01-leibniz}）における部分和の配置．奇数番目 $(s_{2m+1})$ は単調非減少，偶数番目 $(s_{2m})$ は単調非増加に共通の極限 $s$ を挟み込み，打切り誤差は $|s-s_n|\le b_{n+1}$ で押さえられる．}\label{fig:01-leibniz}
+\caption{Leibniz の判定法（定理~\ref{thm:01-leibniz}）における部分和の配置．奇数番目 $(s_{2m+1})$ は単調非減少，偶数番目 $(s_{2m})$ は単調非増加で，共通の極限 $s$ を両側から挟み，打切り誤差は $|s-s_n|\le b_{n+1}$ で押さえられる．}\label{fig:01-leibniz}
 \end{figure}
 
 \begin{example}
-$\sum_{k\ge1}\frac{(-1)^{k-1}}k$ は収束するが絶対収束しない（条件収束）．その和が $\log2$ であることは \S\ref{sec:01-8} で示す．
+$\sum_{k\ge1}\frac{(-1)^{k-1}}k$ は収束するが絶対収束しない（条件収束）．その和が $\log2$ であることは命題~\ref{prop:01-log}(4) で示す．
 \end{example}
 
 \begin{counterexample}[Leibniz の判定法における単調性の必要性]\label{cex:01-leibniz-nonmonotone}
-定理~\ref{thm:01-leibniz} で $(b_k)$ の単調非増加性は外せない．実際，$b_{2m}\defeq\frac{1}{m+1}$，$b_{2m+1}\defeq\frac{1}{(m+1)^2}$（$m\in\N$）とおくと $b_k>0$ かつ $b_k\to0$ であるが，単調ではなく，偶数項までの部分和は
+定理~\ref{thm:01-leibniz} で $(b_k)$ の単調非増加性は外せない．実際，$b_{2m}\defeq\frac{1}{m+1}$，$b_{2m+1}\defeq\frac{1}{(m+1)^2}$（$m\in\N$）とおくと $b_k>0$ かつ $b_k\to0$ であるが，単調ではなく，偶数個の項の部分和は
 \[
 s_{2m+1}=\sum_{j=1}^{m+1}\frac1j-\sum_{j=1}^{m+1}\frac1{j^2}
 \]
 となる．第 1 項は調和級数（例~\ref{ex:01-harmonic}）で $+\infty$ に発散する一方，第 2 項は $p=2$ の $p$ 級数（命題~\ref{prop:01-condensation}）で収束するため，$s_{2m+1}\to+\infty$ となり級数 $\sum_{k=0}^\infty(-1)^kb_k$ は発散する．
 \end{counterexample}
 
-Leibniz の判定法は $a_k=(-1)^k$ の部分和が有界であることを利用していた．これを一般の数列の積 $\sum a_kb_k$ へ拡張する道具が Abel の総和公式（和についての離散的な「部分積分」に相当する恒等式）である．
+交代級数は，$\sum a_kb_k$ で $a_k=(-1)^k$ とした場合であり，$(a_k)$ の部分和は有界である．部分和が有界な一般の $(a_k)$ を扱う道具が，和についての「部分積分」にあたる Abel の総和公式である．
 
 \begin{proposition}[Abel の総和公式と Dirichlet・Abel の判定法]\label{prop:01-abel}
 \index{Abelのそうわこうしき@Abel の総和公式}\index{Dirichletのはんていほう@Dirichlet の判定法}\index{Abelのはんていほう@Abel の判定法}%
 次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （Abel の総和公式）$A_n=\sum_{k=0}^na_k$, $A_{-1}=0$ とすると，$0\le m\le n$ について
 \[
 \sum_{k=m}^na_kb_k=A_nb_n-A_{m-1}b_m-\sum_{k=m}^{n-1}A_k(b_{k+1}-b_k).
@@ -181,24 +188,28 @@ Leibniz の判定法は $a_k=(-1)^k$ の部分和が有界であることを利�
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $a_k=A_k-A_{k-1}$ を代入して整理する：$\sum_{k=m}^n(A_k-A_{k-1})b_k=\sum_{k=m}^nA_kb_k-\sum_{k=m-1}^{n-1}A_kb_{k+1}$．
-\item $|A_k|\le M$ とする．(1) により
+\begin{enumerate}[label=(\arabic*)]
+\item $a_k=A_k-A_{k-1}$ を代入して整理する：
 \[
-\Bigl|\sum_{k=m}^na_kb_k\Bigr|\le M|b_n|+M|b_m|+M\sum_{k=m}^{n-1}|b_{k+1}-b_k|=M(|b_n|+|b_m|+|b_m-b_n|)
+\sum_{k=m}^n(A_k-A_{k-1})b_k=\sum_{k=m}^nA_kb_k-\sum_{k=m-1}^{n-1}A_kb_{k+1}.
 \]
+\item $|A_k|\le M$ とする．(1) により
+\begin{align*}
+\Bigl|\sum_{k=m}^na_kb_k\Bigr|&\le M|b_n|+M|b_m|+M\sum_{k=m}^{n-1}|b_{k+1}-b_k|\\
+&=M(|b_n|+|b_m|+|b_m-b_n|)
+\end{align*}
 （単調性から差の絶対値の和は望遠鏡和となる）．$b_k\to0$ より，Cauchy の判定法から収束が従う．
-\item $b_k\to b$ とすると $b_k-b$ は単調で $0$ に収束し，(2) により $\sum a_k(b_k-b)$ が収束，$\sum a_kb$ も収束．
+\item $b_k\to b$ とすると $b_k-b$ は単調で $0$ に収束し，(2) により $\sum a_k(b_k-b)$ が収束，$\sum a_kb$ も収束．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[Dirichlet の判定法の適用例]\label{ex:01-dirichlet-period4}
-周期 $4$ の数列 $(a_k)=(1,1,-1,-1,1,1,-1,-1,\dots)$ は部分和が $A_n\in\{0,1,2\}$ と有界であり，$b_k=\frac{1}{k+1}$ は単調に $0$ へ収束する．したがって交代級数ではない級数 $1+\frac12-\frac13-\frac14+\frac15+\frac16-\cdots$ の収束が，命題~\ref{prop:01-abel}(2)（Dirichlet の判定法）から直ちに従う．
+$1,1,-1,-1$ を繰り返す周期 $4$ の数列 $(a_k)$ は部分和が $A_n\in\{0,1,2\}$ と有界であり，$b_k=\frac{1}{k+1}$ は単調に $0$ へ収束する．したがって交代級数ではない級数 $1+\frac12-\frac13-\frac14+\frac15+\frac16-\cdots$ の収束が，命題~\ref{prop:01-abel}(2)（Dirichlet の判定法）から直ちに従う．
 \end{example}
 
 \subsection{級数の並べ替え}\label{sec:01-3-rearr}
 
-本節冒頭で述べた通り，無限級数では和の交換律が常に成り立つとは限らない．本小節では，項の並べ替えに対して和が不変であることと絶対収束との決定的な対比を明らかにする．
+絶対収束する級数では，項をどう並べ替えても和は変わらない．条件収束する級数では，並べ替え方によって和が変わる．
 
 \begin{theorem}[絶対収束級数の並べ替え]\label{thm:01-abs-rearr}
 $\sum_ka_k$ が絶対収束すれば，任意の全単射 $\sigma\colon\N\to\N$ について $\sum_ka_{\sigma(k)}$ も絶対収束し，
@@ -219,50 +230,54 @@ $\sum_{k\le n}|a_{\sigma(k)}|\le\sum_k|a_k|$ なので絶対収束する．$s=\s
 $\sum a_k$ が条件収束する実数項級数ならば，任意の $c\in\R$ に対し，全単射 $\sigma\colon\N\to\N$ で $\sum_ka_{\sigma(k)}=c$ となるものが存在する．さらに $\sum_ka_{\sigma(k)}=+\infty$ となる $\sigma$ も存在する．
 \end{theorem}
 \begin{proof}
-$a_k^+=\max\{a_k,0\}$, $a_k^-=\max\{-a_k,0\}$ とおくと $a_k=a_k^+-a_k^-$, $|a_k|=a_k^++a_k^-$．$\sum a_k^+$ と $\sum a_k^-$ の一方だけが有限ならば $\sum|a_k|$ と $\sum a_k$ の一方だけが有限となり矛盾，両方有限ならば絶対収束となり矛盾．よって $\sum a_k^+=\sum a_k^-=+\infty$．非負の項（$a_k\ge0$）を元の順に並べた列を $p_0,p_1,\dots$，負の項（$a_k<0$）を元の順に並べた列を $-q_0,-q_1,\dots$（$q_j>0$）とおくと，$\sum p_j=\sum q_j=+\infty$ かつ $p_j,q_j\to0$ である．
+$a_k^+=\max\{a_k,0\}$, $a_k^-=\max\{-a_k,0\}$ とおくと $a_k=a_k^+-a_k^-$, $|a_k|=a_k^++a_k^-$．$\sum a_k^+$ と $\sum a_k^-$ の一方だけが有限ならば $\sum a_k=\pm\infty$ となり収束に反し，両方有限ならば絶対収束となり矛盾．よって $\sum a_k^+=\sum a_k^-=+\infty$．非負の項（$a_k\ge0$）を元の順に並べた列を $p_0,p_1,\dots$，負の項（$a_k<0$）を元の順に並べた列を $-q_0,-q_1,\dots$（$q_j>0$）とおくと，$\sum p_j=\sum q_j=+\infty$ かつ $p_j,q_j\to0$ である．
 
-次の手順で並べる：非負の項 $p_j$ を順に，部分和がはじめて $c$ を超えるまでとり，次に負の項 $-q_j$ を順に，部分和がはじめて $c$ 以下になるまでとり，これを繰り返す．$\sum p_j=\sum q_j=\infty$ なので各段階は有限回で終わり，すべての項がいつかは使われるので全単射 $\sigma$ が得られる．$t$ 回目の折り返しの直後の部分和と $c$ の差は，最後に加えた項の絶対値以下であり，折り返しの間の部分和は二つの折り返し点の間にある．最後に加えた項は $p_j$ または $q_j$ で $j\to\infty$ なので $0$ に収束し，部分和は $c$ に収束する．
+次の手順で並べる：非負の項 $p_j$ を順に，部分和がはじめて $c$ を超えるまでとり，次に負の項 $-q_j$ を順に，部分和がはじめて $c$ 以下になるまでとり，これを繰り返す（$c<0$ のときは負の項から始める）．$\sum p_j=\sum q_j=\infty$ なので各段階は有限回で終わり，すべての項がいつかは使われるので全単射 $\sigma$ が得られる．$t$ 回目の折り返しの直後の部分和と $c$ の差は，最後に加えた項の絶対値以下であり，折り返しの間の部分和は二つの折り返し点の間にある．最後に加えた項の絶対値は $p_j$ または $q_j$ で，$j\to\infty$ なので $0$ に収束し，部分和は $c$ に収束する．
 
-$+\infty$ の場合：非負の項を部分和が $1$ を超えるまで，負の項を一つ，非負の項を部分和が $2$ を超えるまで，負の項を一つ，… と並べる．
+$+\infty$ の場合：非負の項を部分和が $1$ を超えるまで，負の項を一つ，非負の項を部分和が $2$ を超えるまで，負の項を一つ，… と並べる（各段階で非負の項を少なくとも一つとる）．$t$ 番目の負の項 $-q_{t-1}$ から次の負の項の直前までの部分和は $t-q_{t-1}$ より大きく，$q_j\to0$ なので $+\infty$ に発散する．
 \end{proof}
 
-部分和の折り返し構成を図~\ref{fig:01-riemann-rearr} に示す．
+部分和が折り返しながら $c$ に近づく様子を図~\ref{fig:01-riemann-rearr} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex]
-  \draw[->] (0,0) -- (10.9,0) node[right] {$n$};
+  \draw[->] (0,0) -- (9.9,0) node[right] {$n$};
   \draw[->] (0,-0.2) -- (0,3.8) node[above] {$s_n$};
-  \draw[dashed,red!75!black,thick] (0,2.932) -- (10.5,2.932) node[right,font=\small] {$c$};
+  \foreach \nv in {1,...,9}{
+    \draw (\nv*1.02,-0.06) -- (\nv*1.02,0.06);
+    \node[below,font=\scriptsize] at (\nv*1.02,-0.06) {$\nv$};
+  }
+  \draw[dashed,red!75!black,thick] (0,2.932) -- (9.5,2.932) node[right,font=\small] {$c$};
   \node[left,font=\scriptsize] at (-0.08,0) {$0$};
-  \draw[thick,blue!75!black] plot coordinates {(0.000,0.000) (1.020,2.550) (2.040,3.400) (3.060,2.125) (4.080,2.635) (5.100,2.999) (6.120,2.362) (7.140,2.645) (8.160,2.877) (9.180,3.073) (10.200,2.648)};
-  \foreach \px/\py in {0.000/0.000,1.020/2.550,2.040/3.400,3.060/2.125,4.080/2.635,5.100/2.999,6.120/2.362,7.140/2.645,8.160/2.877,9.180/3.073,10.200/2.648}{
+  \draw[thick,blue!75!black] plot coordinates {(0.000,2.550) (1.020,3.400) (2.040,2.125) (3.060,2.635) (4.080,2.999) (5.100,2.362) (6.120,2.645) (7.140,2.877) (8.160,3.073) (9.180,2.648)};
+  \foreach \px/\py in {0.000/2.550,1.020/3.400,2.040/2.125,3.060/2.635,4.080/2.999,5.100/2.362,6.120/2.645,7.140/2.877,8.160/3.073,9.180/2.648}{
     \fill[blue!75!black] (\px,\py) circle (1.3pt);
   }
-  \fill[red!75!black] (2.040,3.400) circle (2.2pt)
-                      (3.060,2.125) circle (2.2pt)
-                      (5.100,2.999) circle (2.2pt)
-                      (6.120,2.362) circle (2.2pt);
-  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (2.040,2.932) -- (2.040,3.400);
-  \node[above=2pt,font=\scriptsize,red!75!black] at (2.040,3.400) {$s_n-c\le p_{j_1}$};
-  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (3.060,2.125) -- (3.060,2.932);
-  \node[below=2pt,font=\scriptsize,red!75!black] at (3.060,2.125) {$c-s_n\le q_{k_1}$};
-  \draw[red!75!black,thick] (5.100,2.932) -- (5.100,2.999);
-  \node[above=2pt,font=\scriptsize,red!75!black] at (5.100,2.999) {$s_n-c\le p_{j_2}$};
-  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (6.120,2.362) -- (6.120,2.932);
-  \node[below=2pt,font=\scriptsize,red!75!black] at (6.120,2.362) {$c-s_n\le q_{k_2}$};
-  \node[font=\scriptsize,align=left,anchor=west] at (5.6,1.1) {各折り返し誤差 $\le p_j, q_j \to 0$\\$\Longrightarrow\ s_n\to c$};
+  \fill[red!75!black] (1.020,3.400) circle (2.2pt)
+                      (2.040,2.125) circle (2.2pt)
+                      (4.080,2.999) circle (2.2pt)
+                      (5.100,2.362) circle (2.2pt);
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (1.020,2.932) -- (1.020,3.400);
+  \node[above right=1pt,font=\scriptsize,red!75!black] at (1.020,3.400) {$s_n-c\le p_{j_1}$};
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (2.040,2.125) -- (2.040,2.932);
+  \node[below=2pt,font=\scriptsize,red!75!black] at (2.040,2.125) {$c-s_n\le q_{k_1}$};
+  \draw[red!75!black,thick] (4.080,2.932) -- (4.080,2.999);
+  \node[above=2pt,font=\scriptsize,red!75!black] at (4.080,2.999) {$s_n-c\le p_{j_2}$};
+  \draw[<->,>={Latex[length=3pt,width=3pt]},red!75!black,thick] (5.100,2.362) -- (5.100,2.932);
+  \node[below=2pt,font=\scriptsize,red!75!black] at (5.100,2.362) {$c-s_n\le q_{k_2}$};
+  \node[font=\scriptsize,align=left,anchor=west] at (4.6,1.1) {各折り返し誤差 $\le p_j, q_j \to 0$\\$\Longrightarrow\ s_n\to c$};
 \end{tikzpicture}
-\caption{Riemann の再配列定理（定理~\ref{thm:01-riemann-rearr}）における部分和の折り返し構成（調和交代級数 $\sum_{k\ge0}\frac{(-1)^k}{k+1}$ を目標値 $c=1.15$ へ並べ替えた例）．各折り返し点と目標値 $c$ の差は最後に加えた項 $p_j$ または $q_j$ の大きさ以下であり，$p_j,q_j\to0$ により $c$ へ収束する．}\label{fig:01-riemann-rearr}
+\caption{Riemann の再配列定理（定理~\ref{thm:01-riemann-rearr}）における部分和の折り返し（調和交代級数 $\sum_{k\ge0}\frac{(-1)^k}{k+1}$ を目標値 $c=1.15$ へ並べ替えた例）．各折り返し点と目標値 $c$ の差は最後に加えた項 $p_j$ または $q_j$ の大きさ以下であり，$p_j,q_j\to0$ により部分和は $c$ へ収束する．}\label{fig:01-riemann-rearr}
 \end{figure}
 
-\begin{example}
-$1-\frac12+\frac13-\frac14+\cdots=\log2$ を，正の項二つと負の項一つの順に並べ替えた $1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots$ の和は $\frac32\log2$ である（演習~\ref{ex:01-s3-rearr}）．物理で条件収束級数（例えば Madelung 定数を与える格子和）を扱う際には，和の取り方を明示する必要がある．
+\begin{example}\label{ex:01-log2-rearr}
+$1-\frac12+\frac13-\frac14+\cdots=\log2$ を，正の項二つと負の項一つの順に並べ替えた $1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots$ の和は $\frac32\log2$ である（演習~\ref{ex:01-s3-rearr}）．
 \end{example}
 
 \subsection{二重級数と Cauchy 積}
 
-最後に，二つの添字をもつ二重級数における和の順序交換と，二つの級数の積を定める Cauchy 積の収束定理を示す．
+二つの添字をもつ級数では，どちらの添字から先に和をとるかで値が変わることがある（例~\ref{ex:01-double-series-counterexample}）．次の定理は，順序を交換してよいための十分条件を与える．
 
 \begin{theorem}[二重級数]\label{thm:01-double-series}
 $a_{jk}\in\R$（$j,k\in\N$）について $\displaystyle\sum_{j=0}^\infty\sum_{k=0}^\infty|a_{jk}|<\infty$ ならば，以下の級数はすべて絶対収束し，
@@ -272,14 +287,16 @@ $a_{jk}\in\R$（$j,k\in\N$）について $\displaystyle\sum_{j=0}^\infty\sum_{k
 が成り立つ．ここで $\tau\colon\N\to\N^2$ は任意の全単射である．
 \end{theorem}
 \begin{proof}
-$S=\sum_j\sum_k|a_{jk}|$ とおく．有限集合 $F\subset\N^2$ について $\sum_{(j,k)\in F}|a_{jk}|\le S$（$F\subset\{0,\dots,J\}\times\{0,\dots,K\}$ として有限和で上から押さえる）．したがって $\sum_m|a_{\tau(m)}|\le S$ で，$\sigma=\sum_ma_{\tau(m)}$ は絶対収束し，定理~\ref{thm:01-abs-rearr} と同じ議論で $\tau$ によらない．$\varepsilon>0$ に対し，有限集合 $F_0$ を $\sum_{(j,k)\notin F_0}|a_{jk}|<\varepsilon$（すなわち $F_0$ 外の任意の有限部分和が $<\varepsilon$）となるようにとる（$\tau$ の初めの有限個の像）．$F_0\subset\{0,\dots,J\}\times\{0,\dots,K\}$ とすると，$J'\ge J$ について
+$S=\sum_j\sum_k|a_{jk}|$ とおく．有限集合 $F\subset\N^2$ について $\sum_{(j,k)\in F}|a_{jk}|\le S$（$F\subset\{0,\dots,J\}\times\{0,\dots,K\}$ として有限和で上から押さえる）．とくに $\sum_{k\le K}\sum_{j\le J}|a_{jk}|\le S$ で $J\to\infty$，$K\to\infty$ とすると $\sum_k\sum_j|a_{jk}|\le S$ となり，仮定は $j,k$ について対称である．三角不等式により，どちらの順でも内側の和と外側の和は絶対収束する．
+
+また，任意の全単射 $\tau$ について $\sum_m|a_{\tau(m)}|\le S$ なので，$s=\sum_ma_{\tau(m)}$ は絶対収束する．$\varepsilon>0$ に対し，有限集合 $F_0$ を $\sum_{(j,k)\notin F_0}|a_{jk}|<\varepsilon$（すなわち $F_0$ 外の任意の有限部分和が $<\varepsilon$）となるようにとる（$\tau$ の初めの有限個の像とすればよい）．$F_0\subset\{0,\dots,J\}\times\{0,\dots,K\}$ とすると，$J'\ge J$ について
 \[
-\Bigl|\sum_{j=0}^{J'}\sum_{k=0}^\infty a_{jk}-\sum_{F_0}a_{jk}\Bigr|\le\varepsilon,\qquad\Bigl|\sigma-\sum_{F_0}a_{jk}\Bigr|\le\varepsilon.
+\Bigl|\sum_{j=0}^{J'}\sum_{k=0}^\infty a_{jk}-\sum_{F_0}a_{jk}\Bigr|\le\varepsilon,\qquad\Bigl|s-\sum_{F_0}a_{jk}\Bigr|\le\varepsilon.
 \]
-（前者は内側の和を $k\le K'$ の有限和の極限として評価する．）よって累次和は $\sigma$ に等しい．$j,k$ を入れ替えても同様．
+（前者は内側の和を $k\le K'$ の有限和の極限として評価する．）よって $J'\ge J$ で $\bigl|\sum_{j\le J'}\sum_ka_{jk}-s\bigr|\le2\varepsilon$ となり，累次和は $s$ に等しい．$j,k$ を入れ替えても同様．
 \end{proof}
 
-\begin{example}[絶対収束でない二重級数の順序交換の破綻]\label{ex:01-double-series-counterexample}
+\begin{example}[絶対収束しない二重級数で順序交換ができない例]\label{ex:01-double-series-counterexample}
 定理~\ref{thm:01-double-series} において $\sum_j\sum_k|a_{jk}|<\infty$ の仮定は外せない．例えば $j,k\in\N$ に対し，$a_{n,n}\defeq 1$，$a_{n,n+1}\defeq -1$（$n\in\N$），その他の $(j,k)$ では $a_{jk}\defeq 0$ とおく．各行 $j$ の和は $1+(-1)=0$ であるが，列の和は $k=0$ で $a_{0,0}=1$，$k\ge 1$ で $a_{k-1,k}+a_{k,k}=-1+1=0$ となる．したがって
 \[
 \sum_{j=0}^\infty\Bigl(\sum_{k=0}^\infty a_{jk}\Bigr)=0\neq 1=\sum_{k=0}^\infty\Bigl(\sum_{j=0}^\infty a_{jk}\Bigr)
@@ -294,7 +311,7 @@ $S=\sum_j\sum_k|a_{jk}|$ とおく．有限集合 $F\subset\N^2$ について $\
 $\sum_ja_j=A$ が絶対収束し，$\sum_kb_k=B$ が収束するとき，$c_n\defeq\sum_{j=0}^na_jb_{n-j}$ について $\sum_nc_n=AB$．両方が絶対収束するならば $\sum c_n$ も絶対収束する．
 \end{theorem}
 \begin{proof}
-$A_n\defeq\sum_{j=0}^na_j$, $B_n\defeq\sum_{k=0}^nb_k$, $\beta_n\defeq B_n-B\to0$ とおくと，和の順序の並べ替え（有限和）により
+$A_n\defeq\sum_{j=0}^na_j$, $B_n\defeq\sum_{k=0}^nb_k$, $\beta_n\defeq B_n-B\to0$ とおくと，有限和の順序の入れ替えにより
 \[
 \sum_{n=0}^Nc_n=\sum_{j=0}^Na_jB_{N-j}=A_NB+\sum_{j=0}^Na_j\beta_{N-j}.
 \]
@@ -306,20 +323,24 @@ $\sum_j|a_j|<\infty$ より第 2 項は $N\to\infty$ で $0$ に収束し，$A_N
 \end{proof}
 
 \begin{remark}
-両方が条件収束する場合，Cauchy 積は収束するとは限らない：$a_k=b_k=\frac{(-1)^k}{\sqrt{k+1}}$ について $|c_n|=\sum_{j=0}^n\frac1{\sqrt{(j+1)(n-j+1)}}\ge\frac{2(n+1)}{n+2}$（相加相乗平均）で $c_n\not\to0$．
+両方が条件収束する場合，Cauchy 積は収束するとは限らない：$a_k=b_k=(-1)^k/\sqrt{k+1}$ について，相加相乗平均の不等式により
+\[
+|c_n|=\sum_{j=0}^n\frac1{\sqrt{(j+1)(n-j+1)}}\ge\frac{2(n+1)}{n+2}
+\]
+なので $c_n\not\to0$．
 \end{remark}
 
 \begin{remark}[発散級数と漸近級数]\label{rem:01-asymptotic-series}
 \index{ぜんきんきゅうすう@漸近級数}%
-展開パラメータ $g>0$ に関する形式冪級数 $\sum_{k=0}^\infty c_k g^k$ には，通常の意味で収束すること（$g$ を固定して $N\to\infty$ で部分和が極限をもつこと）と，各 $N\in\N$ を固定したとき $g\to+0$ において
+$g>0$ の関数 $f(g)$ を冪級数 $\sum_{k=0}^\infty c_k g^k$ で近似するという言い方には，異なる二つの意味がある．一つは通常の意味の収束で，$g$ を固定して $N\to\infty$ とすると部分和が $f(g)$ に収束することをいう．もう一つは，各 $N\in\N$ を固定したとき
 \[
 \lim_{g\to+0}g^{-N}\Bigl(f(g)-\sum_{k=0}^N c_k g^k\Bigr)=0
 \]
-（\S\ref{sec:01-4} で導入する Landau 記法では $f(g)-\sum_{k=0}^N c_k g^k=o(g^N)$）を満たすこと（\textbf{漸近級数}または漸近展開）という二つの異なる概念がある．量子電磁力学の微細構造定数展開や，後の \S\ref{sec:01-gamma} で得る Stirling の公式の精密化（$\log n!$ の $1/n$ 展開）のように，収束半径が $0$ で $g>0$ を固定すると $N\to\infty$ で発散する級数であっても，有限次数 $N$ で打ち切った漸近級数としては極めて高い精度を与えうる（演習~\ref{ex:01-flat} の $e^{-1/x^2}$ が $x\to 0$ で任意の冪 $x^N$ より速く $0$ へ収束することとも対比される）．
+（\S\ref{sec:01-4} で導入する Landau の記号では $f(g)-\sum_{k=0}^N c_k g^k=o(g^N)$）が成り立つことをいい，このときこの級数を $f$ の\textbf{漸近級数}または漸近展開という．すべての $g>0$ で発散する級数でも漸近級数になることがあり，その場合も $g$ が小さければ有限次数で打ち切った和がよい近似を与える．例えば非調和振動子の基底状態エネルギーの摂動級数がそうである（\chref{ch:60b} 例~\ref{ex:60b-stark-asymptotic}）．
 \end{remark}
 
 \begin{physics}
-絶対収束と条件収束の区別は，物理学における無限和の物理的意味を直接左右する．イオン結晶の静電エネルギーを与える格子和（Madelung 定数）のように条件収束する級数では，Riemann の再配列定理（定理~\ref{thm:01-riemann-rearr}）が示す通り和のとり方で値が変わるため，結晶の巨視的形状や電気的中性条件という物理的境界条件によって部分和のとり方を一意に指定しなければならない．また，場の量子論の摂動展開の多くは収束級数ではなく漸近級数（注意~\ref{rem:01-asymptotic-series}）であり，無限次の和ではなく最適打ち切り次数までの近似として理解される．
+イオン結晶の静電エネルギーを与える格子和（Madelung 定数）は条件収束し，Riemann の再配列定理（定理~\ref{thm:01-riemann-rearr}）が示すとおり和のとり方で値が変わる．そのため，結晶の巨視的形状や電気的中性条件によって部分和のとり方を指定しなければならない．また，場の量子論の摂動展開は一般に収束しないと考えられており（\chref{ch:82} 未解決問題~\ref{prob:82-perturbation-conv}），無限次までの和ではなく，漸近級数（注意~\ref{rem:01-asymptotic-series}）とみて有限次数で打ち切った近似として使う．
 \end{physics}
 
 \subsection*{\S\ref{sec:01-3} の演習}
@@ -337,18 +358,22 @@ $\sum_j|a_j|<\infty$ より第 2 項は $N\to\infty$ で $0$ に収束し，$A_N
 \begin{solution}
 \begin{enumerate}[label=(\alph*)]
 \item 根判定法 $(k/2^k)^{1/k}\to1/2$ で収束．
-\item $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$ の望遠鏡和で和は $1$．
+\item $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$ の望遠鏡和なので，和は $1$．
 \item 比 $\frac{(k+1)^2}{(2k+1)(2k+2)}\to\frac14$ で収束．
 \item Leibniz の判定法で収束（絶対収束しない）．
-\item $p=3/2>1$ の凝集判定法で収束．
+\item $p=3/2$ の $p$ 級数なので収束．\qedhere
 \end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:01-s3-rearr}
-$H_n=\sum_{k=1}^n\frac1k$ について $H_n-\log n$ が収束することを認め（\S\ref{sec:01-8}），$1-\frac12+\frac13-\cdots=\log2$ と，例の並べ替えの和が $\frac32\log2$ であることを示せ．
+$H_n=\sum_{k=1}^n\frac1k$ について $H_n-\log n$ が収束すること（命題~\ref{prop:01-euler-gamma}）を認め，$1-\frac12+\frac13-\cdots=\log2$ と，例~\ref{ex:01-log2-rearr} の並べ替えの和が $\frac32\log2$ であることを示せ．
 \end{exercise}
 \begin{solution}
-$H_n=\log n+\gamma+o(1)$（ここで $o(1)$ は $0$ に収束する列を表す；後の \S\ref{sec:01-4} 定義~\ref{def:01-landau} の Landau 記法）とする．交代級数の $2n$ 項部分和は $H_{2n}-H_n\to\log2$．並べ替えた級数の $3n$ 項部分和は $\sum_{k\le2n}\frac1{2k-1}-\frac12H_n=(H_{4n}-\frac12H_{2n})-\frac12H_n\to\log4-\frac12\log2=\frac32\log2$（他の部分和との差は $0$ に収束する項）．
+$H_n=\log n+\gamma+o(1)$（ここで $o(1)$ は $0$ に収束する列を表す；後の \S\ref{sec:01-4} 定義~\ref{def:01-landau} の Landau の記号）とする．交代級数の $2n$ 項部分和は $H_{2n}-H_n\to\log2$．並べ替えた級数の $3n$ 項部分和は
+\[
+\sum_{k=1}^{2n}\frac1{2k-1}-\frac12H_n=\Bigl(H_{4n}-\frac12H_{2n}\Bigr)-\frac12H_n\to\log4-\frac12\log2=\frac32\log2
+\]
+（他の部分和との差は $0$ に収束する）．
 \end{solution}
 
 \begin{exercise}\label{ex:01-s3-dirichlet}
