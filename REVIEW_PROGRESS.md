@@ -1746,3 +1746,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch28 §28-5 の $\check H^2(\mathfrak U;\mathbb Z)\cong H^2(M;\mathbb Z)$ の符号の約束が書かれておらず，Hopf 束で $c_1$ の値の符号が決まらない（ch28 の校閲で扱う）／ch27 `ex:27-end-monopole` の $-1$ は外向き法線での値（ch27 の校閲で扱う）／ch21 s99 の指数列は $e^{+2\pi\mathrm it}$ で，像は $-c_1$（本文の括弧書きと整合）
 - **次セッション開始地点**: `ch27` の Agent 2 から開始
+
+### Batch 88: `ch27/s00.tex`〜`ch27/s07.tex`・`ch27/s99.tex`（第 27 章 Ehresmann 接続・同伴束上の共変微分・曲率と構造方程式・平行移動とホロノミー・平坦接続・ゲージ変換と接続の空間・枠束と Levi-Civita 接続・物理的解釈・章末演習）【ch27 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch27`）
+- **Open Issues (ch27)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8db502c（`review/claude-ch26` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch27_connections_and_curvature.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 16 行；`s01`: 150 行，labels 13；`s02`: 64 行，labels 6；`s03`: 93 行，labels 9；`s04`: 146 行，labels 12；`s05`: 108 行，labels 9；`s06`: 48 行，labels 4；`s07`: 75 行，labels 6；`s99`: 65 行，labels 3）．新設ラベル：`ex:27-hopf-connection`, `prop:27-pullback`, `ex:27-noninvariant-lift`, `def:27-along-curve`, `rem:27-vector-bundle`
+- **主な修正**: `fig:27-aharonov-bohm` の閉曲線 $\gamma_1*\gamma_2^{-1}$ が負の向きで $e^{-\mathrm i\Phi}$ と符号が逆（$\gamma_2*\gamma_1^{-1}$ に）／辞書の Wilson ループの符号が直後の定義と ch68 に合わない（$\mathcal P\exp(-\oint A)$ に），$h_c^{-1}$ の経路順序の説明／`ex:27-end-monopole` の $A_N,A_S$ の定義域（両半球では共通部分が開集合にならない），$S^2$ の向き，変換関数があいまいだった点／`rem:27-counter`(3) の「一般に」／`thm:27-flat-classification` の単射の証明が滑らかさを示す前に水平切断を使っていた／ch17・ch18・ch26 と重複する証明と表を参照に置換／後の章が使う接続の引き戻しと，ベクトル束の接続との対応を追加／`fig:27-horizontal-lift` の速度ベクトルと水平部分空間
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch61 `fig:61-ab-interference` の閉曲線の向きと位相の符号（ch61 の校閲で扱う）／「配位空間」と「配置空間」が全巻で混在（著者の判断待ち）
+- **次セッション開始地点**: `ch28` の Agent 2 から開始

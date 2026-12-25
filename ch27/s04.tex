@@ -7,35 +7,45 @@
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,scale=0.95]
+\begin{tikzpicture}[>=Latex,scale=0.95,
+  declare function={
+    lift(\x)=1.15+0.2*\x+0.5*cos(56.25*\x);
+    base(\x)=-0.75+0.05*\x+0.2*cos(56.25*\x);
+  }]
   % Base manifold M
   \draw[thick] (-2.8,-0.2) to[out=12,in=168] (2.8,-0.2) -- (3.3,-1.65) to[out=168,in=12] (-2.3,-1.65) -- cycle;
-  \node[below right] at (2.35,-0.75) {$M$};
+  \node at (2.65,-1.1) {$M$};
   % Base curve c(t)
-  \draw[blue!75!black,very thick,->] (-1.6,-0.7) to[out=25,in=165] (1.6,-0.55);
-  \fill (-1.6,-0.7) circle (1.6pt) node[below] {$c(a)$};
-  \fill (1.6,-0.55) circle (1.6pt) node[below] {$c(b)$};
-  \node[blue!75!black,below] at (0,-0.48) {$c$};
-  % Vertical fibers at a and b
-  \draw[thick] (-1.6,0.4) -- (-1.6,2.8);
-  \draw[thick] (1.6,0.5) -- (1.6,2.9);
-  \node[left] at (-1.6,2.5) {$P_{c(a)}$};
-  \node[right] at (1.6,2.6) {$P_{c(b)}$};
-  % Horizontal lift c tilde
-  \draw[red!75!black,very thick,->] (-1.6,1.15) to[out=15,in=190] (1.6,1.65);
-  \fill (-1.6,1.15) circle (1.8pt) node[left] {$p$};
-  \fill (1.6,1.65) circle (1.8pt) node[right] {$\tau_c(p)$};
-  \node[red!75!black,above] at (-0.75,1.32) {$\tilde c_p$};
-  % Second lift for closed loop holonomy idea
-  \draw[dashed,gray] (-1.6,2.0) to[out=15,in=190] (1.6,2.5);
-  % Horizontal & Vertical tangent directions at intermediate point
-  \coordinate (mid) at (0,1.33);
-  \draw[dashed] (0,0.4) -- (0,2.3) node[above] {\small $V$};
-  \draw[->,red!75!black] (mid) -- (0.75,1.48) node[below,yshift=-2pt,xshift=3pt] {\scriptsize $\dot{\tilde c}_p\in H$};
+  \draw[blue!75!black,very thick,->,shorten >=1.5pt] plot[domain=-1.6:1.6,samples=60] (\x,{base(\x)});
+  \fill (-1.6,{base(-1.6)}) circle (1.6pt) node[below] {$c(a)$};
+  \fill (0,{base(0)}) circle (1.6pt) node[below] {$c(t)$};
+  \fill (1.6,{base(1.6)}) circle (1.6pt) node[below] {$c(b)$};
+  \node[blue!75!black] at (-0.8,-0.36) {$c$};
+  % Fibers over c(a), c(t), c(b)
+  \draw[thick] (-1.6,0.35) -- (-1.6,3.0) node[above] {$P_{c(a)}$};
+  \draw[thin] (0,0.35) -- (0,3.0) node[above] {$P_{c(t)}$};
+  \draw[thick] (1.6,0.35) -- (1.6,3.0) node[above] {$P_{c(b)}$};
+  % Tangent space at q = lift of c(t): slope of the lift at x=0 is 0.2
+  \coordinate (q) at (0,{lift(0)});
+  \draw[line width=1.6pt,gray] ($(q)+(0,-0.7)$) -- ($(q)+(0,0.7)$);
+  \draw[line width=1.6pt,gray] ($(q)+(-1.1,-0.22)$) -- ($(q)+(1.1,0.22)$);
+  \node[right,font=\small] at (0.02,1.1) {$V_q$};
+  \node[above,font=\small] at (-1.0,1.44) {$H_q$};
+  % Horizontal lift and its right translate (vertical shift by 1)
+  \draw[red!75!black,very thick,->,shorten >=1.5pt] plot[domain=-1.6:1.6,samples=60] (\x,{lift(\x)});
+  \draw[dashed] plot[domain=-1.6:1.6,samples=60] (\x,{lift(\x)+1});
+  \draw[red!75!black,->] (q) -- ($(q)+(0.95,0.19)$);
+  \node[red!75!black,above,font=\small] at (0.85,1.82) {$\dot{\tilde c}_p(t)$};
+  \node[red!75!black] at (-0.75,0.98) {$\tilde c_p$};
+  \fill (-1.6,{lift(-1.6)}) circle (1.8pt) node[left] {$p$};
+  \fill (q) circle (1.8pt) node[above left=-1pt,font=\small] {$q$};
+  \fill (1.6,{lift(1.6)}) circle (1.8pt) node[right] {$\tau_c(p)$};
+  \fill (-1.6,{lift(-1.6)+1}) circle (1.8pt) node[left] {$pg$};
+  \fill (1.6,{lift(1.6)+1}) circle (1.8pt) node[right] {$\tau_c(p)g$};
   % Projection
-  \draw[->] (-2.5,1.9) -- (-2.5,0.4) node[midway,left] {$\pi$};
+  \draw[->] (-2.6,2.0) -- (-2.6,0.4) node[midway,left] {$\pi$};
 \end{tikzpicture}
-\caption{主 $G$ 束 $\pi\colon P\to M$ における水平分布 $H$・垂直空間 $V$ と曲線 $c$ の水平持ち上げ $\tilde c_p$．}\label{fig:27-horizontal-lift}
+\caption{主 $G$ 束 $\pi\colon P\to M$ における曲線 $c$ の水平持ち上げ $\tilde c_p$．各点 $q=\tilde c_p(t)$ で $T_qP=V_q\oplus H_q$ であり，速度 $\dot{\tilde c}_p(t)$ は $H_q$ に属する．破線は，$\tilde c_p$ を $R_g$ で移した $\tilde c_{pg}$．}\label{fig:27-horizontal-lift}
 \end{figure}
 
 \begin{lemma}[右不変な時間依存ベクトル場]\label{lem:27-right-invariant-ode}
@@ -60,16 +70,36 @@ $\xi\colon[a,b]\to\mathfrak g$ を連続（区分的に連続でもよい）と�
 これが $0$ であることは $\dot g=-(dL_g)\operatorname{Ad}_{g^{-1}}A(\dot c)=-(dR_g)A(\dot c)$ と同値である．補題~\ref{lem:27-right-invariant-ode} により $g(a)$ を与えれば一意な解がある．$R_g$ との可換性は，$H$ が $R_g$ 不変なので $R_g\circ\tilde c_p$ が $pg$ から始まる水平持ち上げであることと一意性から．
 \end{proof}
 
+\begin{counterexample}[$R_g$ 不変でない分布]\label{ex:27-noninvariant-lift}
+定義~\ref{def:27-ehresmann} から $R_g$ 不変性を除くと，水平持ち上げは $[a,b]$ 全体で存在するとは限らない．自明束 $P=\R\times\R\to\R$（$G=\R$, $(x,y)g=(x,y+g)$）で $H_{(x,y)}\defeq\R(\partial_x+y^2\partial_y)$ とおくと，$H$ は滑らかで $TP=V\oplus H$ を満たすが，$R_g$ 不変でない．曲線 $c(t)=t$（$0\le t\le1$）の $(0,1)$ から始まる水平持ち上げは，$\dot y=y^2$, $y(0)=1$ の解 $y(t)=1/(1-t)$ による $(t,y(t))$ で，$t=1$ まで延びない（\chref{ch:11} 例~\ref{ex:11-blowup}）．
+\end{counterexample}
+
 \begin{definition}[平行移動]\label{def:27-parallel-transport}
 \index{へいこういどう@平行移動}%
 $\tau_c\colon P_{c(a)}\to P_{c(b)}$, $\tau_c(p)\defeq\tilde c_p(b)$ を $c$ に沿った\textbf{平行移動}という．定理~\ref{thm:27-horizontal-lift} により $\tau_c(pg)=\tau_c(p)g$ で，$\tau_{c_1*c_2}=\tau_{c_2}\circ\tau_{c_1}$（$c_1$ ののち $c_2$），$\tau_{c^{-1}}=\tau_c^{-1}$．同伴束 $E=P\times_\rho V$ 上には $\tau^E_c[p,v]\defeq[\tau_c(p),v]$ で線形同型 $E_{c(a)}\to E_{c(b)}$ が定まる．
 \end{definition}
 
+\begin{definition}[曲線に沿った共変微分]\label{def:27-along-curve}
+\index{きょうへんびぶん@共変微分!きょくせんにそった@曲線に沿った}%
+$c\colon[a,b]\to M$ に沿った $E$ の区分的に滑らかな切断 $\psi$（$\pi_E\circ\psi=c$ を満たす連続かつ区分的に滑らかな写像 $\psi\colon[a,b]\to E$）は，水平持ち上げ $\tilde c$ を用いて $\psi(t)=[\tilde c(t),v(t)]$ と一意に表せる（$v\colon[a,b]\to V$ は連続かつ区分的に滑らか）．その\textbf{曲線に沿った共変微分}を $\nabla_{\dot c}\psi(t)\defeq[\tilde c(t),\dot v(t)]$（各滑らかな区間で）と定める．$\tilde c$ を $\tilde cg$ に替えると $v$ が $\rho(g)^{-1}v$ に替わるので，これは水平持ち上げの選び方によらない．
+\end{definition}
+
+これは \chref{ch:25} 命題~\ref{prop:25-along-curve} の一般の同伴束への拡張である．
+
 \begin{proposition}[同伴束の平行移動と共変微分]\label{prop:27-parallel-associated}
-$c\colon[a,b]\to M$ に沿った $E$ の区分的に滑らかな切断 $\psi$（$\pi_E\circ\psi=c$ を満たす連続かつ区分的に滑らかな写像 $\psi\colon[a,b]\to E$）は，水平持ち上げ $\tilde c$ を用いて $\psi(t)=[\tilde c(t),v(t)]$ と一意に表せ（$v\colon[a,b]\to V$ は連続かつ区分的に滑らか），その\textbf{曲線に沿った共変微分}\index{きょうへんびぶん@共変微分!きょくせんにそった@曲線に沿った}を $\nabla_{\dot c}\psi(t)\defeq[\tilde c(t),\dot v(t)]$（各滑らかな区間で）と定める（\chref{ch:25} 命題~\ref{prop:25-along-curve} の一般の同伴束への拡張であり，$\psi=\tilde\psi\circ c$ の場合には定理~\ref{thm:27-covariant-derivative} による $\nabla_{\dot c}\tilde\psi\defeq(\nabla\tilde\psi)(\dot c)$ に一致する）．このとき，$\psi(t)=\tau^E_{c|[a,t]}\psi(a)$ $\Leftrightarrow$ $\nabla_{\dot c}\psi=0$．局所切断 $s$ による表示 $\psi(t)=[s(c(t)),\psi_s(t)]$ では $(\nabla_{\dot c}\psi)(t)=[s(c(t)),\,\dot\psi_s(t)+\rho_*(A(\dot c(t)))\psi_s(t)]$ であり，平行条件は $\dot\psi_s+\rho_*(A(\dot c))\psi_s=0$ となる．
+$\psi$ を $c$ に沿った $E$ の区分的に滑らかな切断とする．
+\begin{enumerate}[label=(\arabic*)]
+\item $\psi=\tilde\psi\circ c$（$\tilde\psi\in\Gamma(E)$）ならば，$\nabla_{\dot c}\psi$ は定理~\ref{thm:27-covariant-derivative} による $(\nabla\tilde\psi)(\dot c)$ に一致する．
+\item $\psi(t)=\tau^E_{c|[a,t]}\psi(a)$（$\forall t$）$\Leftrightarrow$ $\nabla_{\dot c}\psi=0$．
+\item 局所切断 $s$ による表示 $\psi(t)=[s(c(t)),\psi_s(t)]$ では $(\nabla_{\dot c}\psi)(t)=[s(c(t)),\,\dot\psi_s(t)+\rho_*(A(\dot c(t)))\psi_s(t)]$ であり，平行条件は $\dot\psi_s+\rho_*(A(\dot c))\psi_s=0$ となる．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-$\tilde c$ を $\tilde cg$ に替えると $v$ が $\rho(g)^{-1}v$ に替わるので $\nabla_{\dot c}\psi$ の定義は水平持ち上げの選び方によらない（また $\tilde\psi\in\Gamma(E)$ に対応する同変写像を $\phi$ とすると $\phi(\tilde c(t))$ の微分は $d\phi(\dot{\tilde c})=(d^\omega\phi)(\dot{\tilde c})$ なので定理~\ref{thm:27-covariant-derivative} と整合する）．定義から $\nabla_{\dot c}\psi=0\Leftrightarrow\dot v=0\Leftrightarrow v$ が定数 $\Leftrightarrow\psi(t)=[\tilde c(t),v(a)]=\tau^E_{c|[a,t]}\psi(a)$．局所的には $\tilde c(t)=s(c(t))g(t)$（$\dot g=-(dR_g)A(\dot c)$）と $\psi_s=\rho(g)v$ を微分して $\dot\psi_s+\rho_*(A(\dot c))\psi_s=\rho(g)\dot v$ を得る．
+\begin{enumerate}[label=(\arabic*)]
+\item $\tilde\psi$ に対応する同変写像を $\phi$ とすると $v(t)=\phi(\tilde c(t))$ で，$\dot{\tilde c}$ は水平なので $\dot v=d\phi(\dot{\tilde c})=(d^\omega\phi)(\dot{\tilde c})$．
+\item $\nabla_{\dot c}\psi=0\Leftrightarrow\dot v=0\Leftrightarrow v$ が定数 $\Leftrightarrow\psi(t)=[\tilde c(t),v(a)]=\tau^E_{c|[a,t]}\psi(a)$．
+\item $\tilde c(t)=s(c(t))g(t)$（$\dot g=-(dR_g)A(\dot c)$）と $\psi_s=\rho(g)v$ を微分して $\dot\psi_s+\rho_*(A(\dot c))\psi_s=\rho(g)\dot v$ を得る．\qedhere
+\end{enumerate}
 \end{proof}
 
 \begin{definition}[ホロノミー群]\label{def:27-holonomy}
@@ -82,17 +112,17 @@ $p\in P$, $x=\pi(p)$ とする．$x$ を基点とする区分的に滑らかな�
 \end{definition}
 
 \begin{proposition}\label{prop:27-holonomy-group}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\operatorname{Hol}_p(\omega)$ は $G$ の部分群で，$\operatorname{Hol}^0_p(\omega)$ はその正規部分群である．
-\item $\operatorname{Hol}_{pg}(\omega)=g^{-1}\operatorname{Hol}_p(\omega)g$．
+\item $h_c(pg)=g^{-1}h_c(p)g$，したがって $\operatorname{Hol}_{pg}(\omega)=g^{-1}\operatorname{Hol}_p(\omega)g$．
 \item $M$ が連結ならば，$p,q\in P$ のホロノミー群は $G$ の中で共役である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\tau_{c_1*c_2}(p)=\tau_{c_2}(ph_{c_1})=\tau_{c_2}(p)h_{c_1}=p\,h_{c_2}h_{c_1}$ なので積で閉じる．$\tau_{c^{-1}}(p)=\tau_c^{-1}(p)=ph_c^{-1}$ なので逆元で閉じ，定値曲線で $e$．零ホモトープな閉曲線の全体は合成・逆・共役 $c*d*c^{-1}$ で閉じるので正規性が従う（$h_{c*d*c^{-1}}=h_c^{-1}h_dh_c$）．
 \item $\tau_c(pg)=\tau_c(p)g=pg\cdot g^{-1}h_c(p)g$．
-\item $\pi(q)$ と $\pi(p)$ を曲線 $\gamma$ で結ぶと $\tau_\gamma(p)$ のホロノミー群は（閉曲線 $c$ を $\gamma^{-1}*c*\gamma$ と対応させて）$\operatorname{Hol}_p$ に等しく，$q=\tau_\gamma(p)g$ なので (2) から共役．
+\item $\pi(p)$ から $\pi(q)$ への曲線 $\gamma$ をとると，$\tau_\gamma(p)$ のホロノミー群は（閉曲線 $c$ を $\gamma^{-1}*c*\gamma$ と対応させて）$\operatorname{Hol}_p$ に等しく，$q=\tau_\gamma(p)g$ なので (2) から共役．\qedhere
 \end{enumerate}
 \end{proof}
 
