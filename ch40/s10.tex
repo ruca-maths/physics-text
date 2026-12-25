@@ -1,47 +1,69 @@
 \section{静電・静磁場の境界値問題と多重極展開}\label{sec:40-10}
 
-前章 \chref{ch:40} で確立した Maxwell 方程式と構成関係を出発点とし，本章ではまず時間依存しない静的極限における \textbf{Poisson 方程式の境界値問題}，\textbf{鏡像法}，および遠方での \textbf{多重極展開}を扱う（時間発展を伴う Minkowski 時空上の Cauchy 問題と放射解は，続く \S\ref{sec:40-6}--\S\ref{sec:40-7} で展開する）．これらは導体・誘電体・原子や分子の相互作用，さらに重力波の四重極公式との比較における基本道具となる．
+場が時間によらなければ，Maxwell 方程式は電場と磁場に分離し，それぞれ楕円型の方程式になる．
 
 \subsection{静電・静磁場の境界条件・Green 関数と鏡像法}
 
-時間微分のない静的極限（$\partial_t=0$）では，\chref{ch:40} 命題~\ref{prop:40-maxwell} の真空（および物質中のマクロ場 $(\mathbf D,\mathbf H)$）の Maxwell 方程式は電場・磁場が分離した楕円型偏微分方程式となる：
+静的極限（$\partial_t=0$）では，\chref{ch:40} 命題~\ref{prop:40-homogeneous}・\ref{prop:40-premetric} の Maxwell 方程式は
 \[
-\operatorname{curl}\mathbf E=\mathbf 0,\quad \operatorname{div}\mathbf D=\rho,\qquad \operatorname{div}\mathbf B=0,\quad \operatorname{curl}\mathbf H=\mathbf j.
+\operatorname{curl}\mathbf E=\mathbf 0,\quad \operatorname{div}\mathbf D=\rho,\qquad \operatorname{div}\mathbf B=0,\quad \operatorname{curl}\mathbf H=\mathbf j
 \]
-単連結領域上で $\operatorname{curl}\mathbf E=\mathbf 0$ は静電ポテンシャル $\mathbf E=-\nabla\varphi$ を与え（\chref{ch:18} Poincaré の補題），真空（$\mathbf D=\mathbf E,\mathbf H=\mathbf B$）では静電ポテンシャルは Poisson 方程式 $-\Delta\varphi=\rho$ に帰着する．一方，$\operatorname{div}\mathbf B=0$ により $\mathbf B=\operatorname{curl}\mathbf A$ と書け，Coulomb ゲージ条件 $\operatorname{div}\mathbf A=0$ を課せばベクトルポテンシャルも $-\Delta\mathbf A=\mathbf j$（$\operatorname{div}\mathbf j=0$ と整合）を満たす．
+となる（物質中では $(\mathbf D,\mathbf H)$ はマクロ場である）．単連結領域上では，$\operatorname{curl}\mathbf E=\mathbf 0$ により $\mathbf E$ の線積分は道によらず，静電ポテンシャル $\varphi$ があって $\mathbf E=-\nabla\varphi$ と書ける．真空（$\mathbf D=\mathbf E,\mathbf H=\mathbf B$）では $\varphi$ は Poisson 方程式 $-\Delta\varphi=\rho$ を満たす．また $\R^3$ 全体では $\operatorname{div}\mathbf B=0$ により $\mathbf B=\operatorname{curl}\mathbf A$ と書け（\chref{ch:18} 系~\ref{cor:18-poincare}），Coulomb ゲージ条件 $\operatorname{div}\mathbf A=0$ を課せばベクトルポテンシャルも $-\Delta\mathbf A=\mathbf j$ を満たす．$\mathbf j\in C_c^\infty(\R^3;\R^3)$ ならば $\mathbf A(\mathbf x)=\frac{1}{4\pi}\int\frac{\mathbf j(\mathbf y)}{|\mathbf x-\mathbf y|}\,\dd^3y$ がその解で，$\operatorname{div}\mathbf j=0$ から $\operatorname{div}\mathbf A=0$ となる．
 
-\begin{proposition}[界面における接続条件と Dirichlet 問題の一意性・Green 関数]\label{prop:40-dirichlet-green}
-\index{せつぞくじょうけん@接続条件}\index{Greenかんすう@Green 関数}%
-\begin{enumerate}
-\item 滑らかな曲面 $\Sigma$ を境に領域 $1$ から領域 $2$ へ向かう単位法線ベクトルを $\mathbf n$ とし，$\Sigma$ 上に面電荷密度 $\sigma$・面電流密度 $\mathbf K$ が分布しているとき，$\dd F=0$ と $\dd H=J$ のガウス型・ストークス型積分形（\chref{ch:18}）を無限小の円筒・矩形閉路に適用すると，界面を跨ぐ跳び $[X]\defeq X_2-X_1$ について次の\textbf{接続条件}が成り立つ：
+導体や誘電体の表面では場が不連続になりうる．まず，表面の両側の場がどう接続するかを調べる．
+
+\begin{proposition}[界面における接続条件]\label{prop:40-interface}
+\index{せつぞくじょうけん@接続条件}%
+滑らかな曲面 $\Sigma$ を境に領域 $1$ から領域 $2$ へ向かう単位法線ベクトルを $\mathbf n$ とし，$\Sigma$ 上に面電荷密度 $\sigma$・面電流密度 $\mathbf K$ が分布し，$\Sigma$ の外の $\rho,\mathbf j$ は有界とする．場が両側からそれぞれ $\Sigma$ まで連続に延びるとき，$\Sigma$ を跨ぐ跳び $[X]\defeq X_2-X_1$ について
 \[
 \mathbf n\cdot[\mathbf D]=\sigma,\qquad \mathbf n\times[\mathbf E]=\mathbf 0,\qquad \mathbf n\cdot[\mathbf B]=0,\qquad \mathbf n\times[\mathbf H]=\mathbf K.
 \]
-とくに完全導体内部では定常状態で $\mathbf E=\mathbf 0$ ゆえ導体表面で $\varphi=\text{定数}$ かつ表面電荷密度は $\sigma=\mathbf n\cdot\mathbf E_{\text{外}}=-\partial_n\varphi$ である．
-\item 有界領域 $\Omega\subset\R^3$（滑らかな境界 $\partial\Omega$）における静電境界値問題 $-\Delta\varphi=\rho$（$\Omega$ 上），$\varphi|_{\partial\Omega}=g$ の $C^2(\overline\Omega)$ 解は存在すれば一意である（\chref{ch:14} \S\ref{sec:14-1} の弱解，および \chref{ch:14} 系~\ref{cor:14-max-uniqueness} の最大値原理による）．$\Omega$ の \textbf{Dirichlet Green 関数} $G_D(\mathbf x,\mathbf y)=\frac{1}{4\pi|\mathbf x-\mathbf y|}+h(\mathbf x,\mathbf y)$（$\Delta_{\mathbf y}h=0$ かつ $\mathbf y\in\partial\Omega$ で $G_D(\mathbf x,\mathbf y)=0$；\chref{ch:13} 定理~\ref{thm:13-laplace} の基本解の調和補正）を用いれば，Green の公式により解は
+\end{proposition}
+\begin{proof}
+$\Sigma$ を挟む厚さ $\varepsilon$ の円筒に Gauss の定理（$\oint\mathbf D\cdot\dd\mathbf S=Q$，$\oint\mathbf B\cdot\dd\mathbf S=0$）を，$\Sigma$ を跨ぐ幅 $\varepsilon$ の長方形に Stokes の定理（$\oint\mathbf E\cdot\dd\mathbf l=0$，$\oint\mathbf H\cdot\dd\mathbf l=I$）を適用し（\chref{ch:18}），$\varepsilon\to 0$ とすると側面と短辺，および $\rho,\mathbf j$ の寄与が消える．残った面・辺を一点に縮めればよい．
+\end{proof}
+
+静電平衡にある導体の内部では $\mathbf E=\mathbf 0$ である．導体を領域 $1$，外の真空を領域 $2$ とすると，命題~\ref{prop:40-interface} から表面で $\mathbf E$ の接線成分は $0$ なので，導体の表面の各連結成分上で $\varphi$ は定数であり，表面電荷密度は $\sigma=\mathbf n\cdot\mathbf E=-\partial_n\varphi$（外側の値）である．したがって導体の電位を与えて外の静電場を求める問題は，境界値を指定した Poisson 方程式の \textbf{Dirichlet 問題}になる．
+
+\begin{proposition}[Dirichlet 問題の一意性と Green 関数]\label{prop:40-dirichlet-green}
+\index{Greenかんすう@Green 関数}%
+$\Omega\subset\R^3$ を滑らかな境界をもつ領域とし，$-\Delta\varphi=\rho$（$\Omega$ 上），$\varphi|_{\partial\Omega}=g$ を考える．
+\begin{enumerate}[label=(\arabic*)]
+\item $\Omega$ が有界ならば，$C^2(\Omega)\cap C(\overline\Omega)$ の解は存在すれば一意である．$\Omega$ が有界でないときは，差が $|\mathbf x|\to\infty$ で $0$ に収束する 2 つの解は一致する．
+\item $\Omega$ は有界とする．各 $\mathbf x\in\Omega$ に対し，$\Delta_{\mathbf y}h(\mathbf x,\mathbf y)=0$ を満たし，\textbf{Dirichlet Green 関数} $G_D(\mathbf x,\mathbf y)=\frac{1}{4\pi|\mathbf x-\mathbf y|}+h(\mathbf x,\mathbf y)$ が $\mathbf y\in\partial\Omega$ で $0$ となる $h(\mathbf x,\cdot)\in C^2(\overline\Omega)$ があれば，$C^2(\overline\Omega)$ の解は
 \[
 \varphi(\mathbf x)=\int_\Omega G_D(\mathbf x,\mathbf y)\rho(\mathbf y)\,\dd^3 y-\oint_{\partial\Omega}\partial_{n_{\mathbf y}}G_D(\mathbf x,\mathbf y)\,g(\mathbf y)\,\dd S(\mathbf y)
 \]
-と一意に表される．
+と表される（$\mathbf n$ は $\Omega$ の外向き法線）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item は閉曲面上の面積分 $\oint\mathbf D\cdot\dd\mathbf S=Q$，閉曲線上の線積分 $\oint\mathbf E\cdot\dd\mathbf l=0$ 等を厚さ $\varepsilon\to 0$ の円板・長方形に適用して得る．
-\item 一意性は 2 解の差 $w=\varphi_1-\varphi_2$ が $\Delta w=0$, $w|_{\partial\Omega}=0$ を満たすので \chref{ch:14} 系~\ref{cor:14-max-uniqueness}（または $\int_\Omega |\nabla w|^2=-\int_\Omega w\Delta w=0$）より $w\equiv 0$．Green 表現は $G_D(\mathbf x,\cdot)-\frac{1}{4\pi|\mathbf x-\cdot|}=h(\mathbf x,\cdot)$ が調和であることから $B(\mathbf x,\varepsilon)$ を除いた領域での第 2 Green 恒等式と $\varepsilon\downarrow 0$ の極限により直ちに従う（\chref{ch:13} 定理~\ref{thm:13-laplace}）．
+\begin{enumerate}[label=(\arabic*)]
+\item 2 解の差 $w$ は $\Delta w=0$, $w|_{\partial\Omega}=0$ を満たす．$\Omega$ が有界ならば \chref{ch:14} 系~\ref{cor:14-max-uniqueness} より $w=0$．有界でないときは，同じ系を $\Omega\cap B(0,R)$ に適用すると，そこで $|w|\le\max_{\overline\Omega,\,|\mathbf y|=R}|w|$ であり，右辺は $R\to\infty$ で $0$ に収束する．
+\item $h(\mathbf x,\cdot)$ は調和なので，$\Omega$ から $B(\mathbf x,\varepsilon)$ を除いた領域で $\varphi$ と $G_D(\mathbf x,\cdot)$ に第 2 Green 恒等式を用いる．球面 $|\mathbf y-\mathbf x|=\varepsilon$ 上では，残った領域の外向き法線は $\mathbf x$ を向くので $\partial_nG_D=\frac1{4\pi\varepsilon^2}+O(1)$，また $G_D=O(\varepsilon^{-1})$ であり，球面の面積は $4\pi\varepsilon^2$ だから，$\varepsilon\downarrow0$ で
+\[
+\int_\Omega G_D\,\rho\,\dd^3y=\oint_{\partial\Omega}g\,\partial_{n_{\mathbf y}}G_D\,\dd S+\varphi(\mathbf x)
+\]
+となる．\qedhere
 \end{enumerate}
 \end{proof}
 
-対称性の高い導体境界では，仮想の\textbf{鏡像電荷}を領域外（導体の内部）に配置することで $G_D$ を陽に構成できる（\textbf{鏡像法}）．\index{きょうぞうほう@鏡像法}
+対称性の高い導体境界では，領域の外（導体の内部）に仮想の\textbf{鏡像電荷}を置いて $G_D$ を具体的に書ける（\textbf{鏡像法}，図~\ref{fig:40-image-method}）．\index{きょうぞうほう@鏡像法}
 
 \begin{example}[鏡像法の典型例：接地導体平面と接地導体球]\label{ex:40-image-method}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{接地平面導体 $z=0$ の上の点電荷.} 領域 $\Omega=\{z>0\}$ 内の点 $\mathbf y_0=(0,0,d)$（$d>0$）に点電荷 $q$ があり，平面 $z=0$ が接地（$\varphi=0$）されているとき，領域外 $\mathbf y'_0=(0,0,-d)$ に鏡像電荷 $q'=-q$ を置いたポテンシャル
 \[
 \varphi(\mathbf x)=\frac{q}{4\pi|\mathbf x-\mathbf y_0|}-\frac{q}{4\pi|\mathbf x-\mathbf y'_0|}
 \]
-は $\Omega\setminus\{\mathbf y_0\}$ で調和かつ $\mathbf y_0$ で正しい $q\,\delta_{\mathbf y_0}$ 特異性をもち，$z=0$ 上で $\varphi=0$ かつ $|\mathbf x|\to\infty$ で $0$ に減衰する．一意性（命題~\ref{prop:40-dirichlet-green}(2) の無限領域版）からこれが唯一の解であり，$z=0$ 上の誘導面電荷密度は $\sigma(x,y)=-\partial_z\varphi(x,y,0)=-\frac{qd}{2\pi(x^2+y^2+d^2)^{3/2}}$，全誘導電荷は $\int_{\R^2}\sigma\,\dd x\,\dd y=-q$ である．
-\item \emph{接地導体球外の点電荷.} 原点中心・半径 $a$ の接地導体球外の点 $\mathbf y_0$（$r_0\defeq|\mathbf y_0|>a$）に点電荷 $q$ を置く．球面 $|\mathbf x|=a$ に関する反転点 $\mathbf y'_0\defeq\frac{a^2}{r_0^2}\mathbf y_0$（Apollonius の球の幾何学的性質により球面上で距離比 $|\mathbf x-\mathbf y'_0|/|\mathbf x-\mathbf y_0|=a/r_0$ が一定となる点）に鏡像電荷 $q'\defeq-\frac{a}{r_0}q$ を配置すると，球面 $|\mathbf x|=a$ 上では
+は $\Omega\setminus\{\mathbf y_0\}$ で調和であり，$\mathbf y_0$ に $q\,\delta_{\mathbf y_0}$ の特異性をもち，$z=0$ 上で $0$，$|\mathbf x|\to\infty$ で $0$ に収束する．
+
+同じ条件を満たす 2 解の差は $\Omega$ 全体で調和なので（Weyl の補題，\chref{ch:14} 演習~\ref{ex:14-weyl}），命題~\ref{prop:40-dirichlet-green}(1) からこれが唯一の解であり，$z=0$ 上の誘導面電荷密度は
+\[
+\sigma(x,y)=-\partial_z\varphi(x,y,0)=-\frac{qd}{2\pi(x^2+y^2+d^2)^{3/2}},
+\]
+全誘導電荷は $\int_{\R^2}\sigma\,\dd x\,\dd y=-q$ である．
+\item \emph{接地導体球外の点電荷.} 原点中心・半径 $a$ の接地導体球外の点 $\mathbf y_0$（$r_0\defeq|\mathbf y_0|>a$）に点電荷 $q$ を置く．球面 $|\mathbf x|=a$ に関する反転点 $\mathbf y'_0\defeq\frac{a^2}{r_0^2}\mathbf y_0$ に鏡像電荷 $q'\defeq-\frac{a}{r_0}q$ を配置すると，球面 $|\mathbf x|=a$ 上では
 \[
 |\mathbf x-\mathbf y'_0|^2=a^2-2\frac{a^2}{r_0^2}\mathbf x\cdot\mathbf y_0+\frac{a^4}{r_0^2}=\frac{a^2}{r_0^2}\bigl(r_0^2-2\mathbf x\cdot\mathbf y_0+a^2\bigr)=\frac{a^2}{r_0^2}|\mathbf x-\mathbf y_0|^2
 \]
@@ -49,7 +71,7 @@
 \[
 \varphi(\mathbf x)=\frac{q}{4\pi|\mathbf x-\mathbf y_0|}+\frac{q'}{4\pi|\mathbf x-\mathbf y'_0|}
 \]
-は $|\mathbf x|=a$ 上で恒等的に $0$ であり，導体球外における一意な静電ポテンシャルを与える．とくに領域 $\Omega=\{|\mathbf x|>a\}$ の Dirichlet Green 関数は $q=1$ とおいた $\varphi$ に等しい．
+は $|\mathbf x|=a$ 上で $0$ であり，導体球の外の唯一の静電ポテンシャルである．特に領域 $\Omega=\{|\mathbf x|>a\}$ の Dirichlet Green 関数（$\Omega$ が有界でないので，無限遠で $0$ に収束することも課す）は，$q=1$ とおいた $\varphi(\mathbf x)=G_D(\mathbf y_0,\mathbf x)$ である．
 \end{enumerate}
 \end{example}
 
@@ -57,8 +79,8 @@
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
   \begin{scope}[shift={(-5.0,0)}]
-    \fill[gray!20] (-1.2,-1.35) rectangle (3.4,0);
-    \draw[very thick] (-1.2,0) -- (3.4,0) node[right] {$z=0$};
+    \fill[gray!20] (-1.2,-1.35) rectangle (3.8,0);
+    \draw[very thick] (-1.2,0) -- (3.8,0) node[right] {$z=0$};
     \fill[red!75!black] (0,0.95) circle (2.4pt) node[right] {$+q\ (0,0,d)$};
     \fill[blue!75!black] (0,-0.95) circle (2.4pt) node[right] {$q'=-q\ (0,0,-d)$};
     \draw[dashed] (0,-0.95) -- (0,0.95);
@@ -68,13 +90,13 @@
     \filldraw[fill=gray!15,draw=black,thick] (0,0) circle (1.15);
     \draw[->] (-1.45,0) -- (2.9,0);
     \fill (0,0) circle (1.5pt) node[below left] {$O$};
-    \fill[blue!75!black] (0.52,0) circle (2.2pt) node[below] {\scriptsize$q'$};
+    \fill[blue!75!black] (0.529,0) circle (2.2pt) node[below] {\scriptsize$q'$};
     \fill[red!75!black] (2.5,0) circle (2.4pt) node[below] {$q\ (r_0)$};
     \coordinate (X) at (60:1.15);
     \fill (X) circle (2pt) node[above] {$\mathbf x$};
-    \draw[thick] (0,0) -- (X) -- (2.5,0);
-    \draw[thick,blue!75!black] (0.52,0) -- (X);
-    \node[below] at (0.5,-1.6) {(b) 接地導体球の鏡像 ($r'_0=a^2/r_0$)};
+    \draw[thick] (0,0) -- (X) node[midway,left] {$a$} -- (2.5,0);
+    \draw[thick,blue!75!black] (0.529,0) -- (X);
+    \node[below] at (0.5,-1.6) {(b) 接地導体球の鏡像 ($|\mathbf y'_0|=a^2/r_0$)};
   \end{scope}
 \end{tikzpicture}
 \caption{鏡像法による Dirichlet Green 関数の構成：接地平面（左）と接地導体球の反転対称性（右）．}\label{fig:40-image-method}
@@ -82,40 +104,57 @@
 
 \subsection{静電多重極展開と磁気双極子モーメント}
 
-局在した電荷・電流分布が遠方に作る静電・静磁場は，調和同次多項式の $S^2$ への制限（球面調和関数；一般論は後の \chref{ch:58b} \S\ref{sec:61-2} も参照）および直交座標テンソルによって体系的に漸近展開される．具体的には，$\R^3$ 上の $\ell$ 次複素同次多項式 $p$ で $\Delta p=0$ を満たすものの $S^2$ への制限空間を $\mathcal Y_\ell\subset L^2(S^2)$ とし，その正規直交基底を $\{Y_{\ell m}\}_{m=-\ell}^\ell$ とする（空間の次元 $\dim\mathcal Y_\ell=2\ell+1$ と基底構成は命題~\ref{prop:40-multipole} の証明内で直接導出する）．
+有界な範囲に分布した電荷が遠方に作るポテンシャルは，$1/|\mathbf x-\mathbf y|$ を $|\mathbf y|/|\mathbf x|$ の冪に展開すれば，$1/|\mathbf x|$ の冪の和に書ける．展開の係数は $\hat{\mathbf x}\cdot\hat{\mathbf y}$ の Legendre 多項式であり，これを $\hat{\mathbf x}$ の関数と $\hat{\mathbf y}$ の関数の積に分けるのが次の補題である（球面調和関数の一般論は後の \chref{ch:58b} \S\ref{sec:61-2}）．
+
+\begin{lemma}[球面調和関数の加法定理]\label{lem:40-addition}
+\index{きゅうめんちょうわかんすう@球面調和関数!かほうていり@加法定理}%
+$\R^3$ 上の $\ell$ 次複素同次多項式の空間を $\mathcal P_\ell$，$\mathcal H_\ell\defeq\{p\in\mathcal P_\ell\st\Delta p=0\}$ とし，$\mathcal H_\ell$ の元の $S^2$ への制限がなす空間を $\mathcal Y_\ell\subset L^2(S^2)$ とする．$\dim\mathcal Y_\ell=2\ell+1$ であり，$\mathcal Y_\ell$ の任意の正規直交基底 $\{Y_{\ell m}\}_{m=-\ell}^\ell$ について
+\[
+P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})=\frac{4\pi}{2\ell+1}\sum_{m=-\ell}^\ell Y_{\ell m}(\hat{\mathbf x})\overline{Y_{\ell m}(\hat{\mathbf y})}\qquad(\hat{\mathbf x},\hat{\mathbf y}\in S^2).
+\]
+\end{lemma}
+\begin{proof}
+$\mathcal P_\ell$ の内積 $\ip{p}{q}_F\defeq \bar p(\partial)q$（単項式は互いに直交する）について $\ip{|x|^2 g}{q}_F=\ip{g}{\Delta q}_F$ なので，$\mathcal P_\ell=\mathcal H_\ell\oplus|x|^2\mathcal P_{\ell-2}$ であり，$\dim\mathcal Y_\ell=\dim\mathcal H_\ell=\binom{\ell+2}{2}-\binom{\ell}{2}=2\ell+1$．
+
+$K(\hat{\mathbf x},\hat{\mathbf y})\defeq\sum_mY_{\ell m}(\hat{\mathbf x})\overline{Y_{\ell m}(\hat{\mathbf y})}$ とおくと，$f\in\mathcal Y_\ell$ について
+\[
+f(\hat{\mathbf y})=\int_{S^2}\overline{K(\hat{\mathbf x},\hat{\mathbf y})}f(\hat{\mathbf x})\,\dd\omega
+\]
+である．この性質をもつ $K(\cdot,\hat{\mathbf y})\in\mathcal Y_\ell$ は一つしかないから，$K$ は基底の選び方によらない．$\Delta$ と $S^2$ の面積要素は回転で不変なので，回転は $\mathcal Y_\ell$ にユニタリに作用して正規直交基底を正規直交基底に移す．よって $K(R\hat{\mathbf x},R\hat{\mathbf y})=K(\hat{\mathbf x},\hat{\mathbf y})$（$R\in\SO(3)$）．
+
+特に $K(\cdot,\mathbf e_3)\in\mathcal Y_\ell$ は $\mathbf e_3$ のまわりの回転で不変なので，$x_1^2+x_2^2$ と $x_3$ の多項式の制限であり，$\hat{\mathbf x}\cdot\mathbf e_3=\cos\theta$ の多項式 $p(\cos\theta)$ に書ける．球座標で $\Delta(r^\ell p(\cos\theta))=0$ は Legendre の微分方程式 $((1-u^2)p')'+\ell(\ell+1)p=0$ となる．最高次の係数を比べると，$0$ でない多項式解の次数は $\ell$ に限る．$P_\ell$ もこの方程式の解で（\chref{ch:12} 命題~\ref{prop:12-rodrigues}），最高次の項を消した差 $p-cP_\ell$ は次数が $\ell$ より低い解なので $0$，すなわち $p=cP_\ell$ である．
+
+$K(\mathbf e_3,\mathbf e_3)=\int_{S^2}|K(\hat{\mathbf x},\mathbf e_3)|^2\,\dd\omega$ と $P_\ell(1)=1$，$\int_{-1}^1P_\ell(u)^2\,\dd u=\frac{2}{2\ell+1}$（\chref{ch:12} 演習~\ref{ex:12-s11-legendre}）から $c=\frac{4\pi}{2\ell+1}c^2$．$c=0$ ならば $\mathcal Y_\ell$ の元はすべて $\mathbf e_3$ で，したがって回転により至る所で $0$ となって矛盾するから，$c=\frac{2\ell+1}{4\pi}$ である．一般の $\hat{\mathbf y}$ へは $R\mathbf e_3=\hat{\mathbf y}$ となる回転で移ればよい．
+\end{proof}
 
 \begin{proposition}[静電多重極展開]\label{prop:40-multipole}
 \index{たじゅうきょくてんかい@多重極展開}\index{でんきそうきょくしもーめんと@電気双極子モーメント}\index{でんきしじゅうきょくてもーめんと@電気四重極モーメント}%
-コンパクト台をもつ電荷密度 $\rho\in C_c^\infty(\R^3)$（$\supp\rho\subset B(0,R)$）が作る静電ポテンシャル $\varphi(\mathbf x)=\frac{1}{4\pi}\int_{\R^3}\frac{\rho(\mathbf y)}{|\mathbf x-\mathbf y|}\,\dd^3 y$ は，$r\defeq|\mathbf x|>R$（$\hat{\mathbf x}\defeq\mathbf x/r$）において一様に収束する次の $2$ 通りの展開をもつ：
-\begin{enumerate}
-\item \emph{球面調和関数展開}：
+コンパクト台をもつ電荷密度 $\rho\in C_c^\infty(\R^3)$（$\supp\rho\subset B(0,R)$）が作る静電ポテンシャル $\varphi(\mathbf x)=\frac{1}{4\pi}\int_{\R^3}\frac{\rho(\mathbf y)}{|\mathbf x-\mathbf y|}\,\dd^3 y$ は，補題~\ref{lem:40-addition} の $Y_{\ell m}$ と $r\defeq|\mathbf x|>R$，$\hat{\mathbf x}\defeq\mathbf x/r$ を用いて次のように展開される：
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{球面調和関数展開}：$r>R$ で一様に収束する級数
 \[
 \varphi(\mathbf x)=\sum_{\ell=0}^\infty\sum_{m=-\ell}^\ell\frac{q_{\ell m}}{2\ell+1}\frac{Y_{\ell m}(\hat{\mathbf x})}{r^{\ell+1}},\qquad q_{\ell m}\defeq\int_{\R^3}|\mathbf y|^\ell\,\overline{Y_{\ell m}(\hat{\mathbf y})}\,\rho(\mathbf y)\,\dd^3 y.
 \]
-\item \emph{直交座標多重極展開}：全電荷 $Q\defeq\int\rho(\mathbf y)\,\dd^3y$，\textbf{電気双極子モーメント} $\mathbf p\defeq\int\mathbf y\,\rho(\mathbf y)\,\dd^3 y$，トレースレス \textbf{電気四重極モーメントテンソル} $Q_{ij}\defeq\int\bigl(3y_i y_j-|\mathbf y|^2\delta_{ij}\bigr)\rho(\mathbf y)\,\dd^3 y$ を用いて
+\item \emph{直交座標多重極展開}：全電荷 $Q\defeq\int\rho(\mathbf y)\,\dd^3y$，\textbf{電気双極子モーメント} $\mathbf p\defeq\int\mathbf y\,\rho(\mathbf y)\,\dd^3 y$，トレースレス \textbf{電気四重極モーメントテンソル} $Q_{ij}\defeq\int\bigl(3y_i y_j-|\mathbf y|^2\delta_{ij}\bigr)\rho(\mathbf y)\,\dd^3 y$ を用いて，$r\to\infty$ で $\hat{\mathbf x}$ について一様に
 \[
 \varphi(\mathbf x)=\frac{1}{4\pi}\biggl(\frac{Q}{r}+\frac{\mathbf p\cdot\hat{\mathbf x}}{r^2}+\frac{1}{2r^3}\sum_{i,j=1}^3 Q_{ij}\hat x_i\hat x_j+O(r^{-4})\biggr).
 \]
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $t\defeq|\mathbf y|/r<1$，$u\defeq\hat{\mathbf x}\cdot\hat{\mathbf y}\in[-1,1]$ とおくと，$\frac{r}{|\mathbf x-\mathbf y|}=(1-2ut+t^2)^{-1/2}=\sum_{\ell=0}^\infty P_\ell(u)t^\ell$ が $|t|\le R/r<1$ で一様に絶対収束する（\chref{ch:12} 例~\ref{ex:12-sl-classical}(2) の Legendre 多項式 $P_\ell$ の母関数）．ここで $\mathcal P_\ell$ を $\R^3$ 上の $\ell$ 次複素同次多項式空間，$\mathcal H_\ell\defeq\{p\in\mathcal P_\ell\st\Delta p=0\}$ とおくと，Fischer 内積 $\ip{p}{q}_F\defeq \bar p(\partial)q$（\chref{ch:02}・\chref{ch:03}）に関し $\ip{|x|^2 r}{q}_F=\ip{r}{\Delta q}_F$ が成り立つため $\mathcal P_\ell=\mathcal H_\ell\oplus|x|^2\mathcal P_{\ell-2}$ となり，$\dim\mathcal Y_\ell=\dim\mathcal H_\ell=\binom{\ell+2}{2}-\binom{\ell}{2}=2\ell+1$ を得る．
-
-$\SO(3)$ は座標の直交変換として $\Delta$ および $S^2$ の面積要素と可換であるから，回転 $(R\cdot Y)(\omega)\defeq Y(R^{-1}\omega)$ は $\mathcal Y_\ell$ 上にユニタリ作用し，再生核 $K_\ell(\hat{\mathbf x},\hat{\mathbf y})\defeq\sum_{m=-\ell}^\ell Y_{\ell m}(\hat{\mathbf x})\overline{Y_{\ell m}(\hat{\mathbf y})}$ は正規直交基底の選び方によらず $\SO(3)$ 不変 $K_\ell(R\hat{\mathbf x},R\hat{\mathbf y})=K_\ell(\hat{\mathbf x},\hat{\mathbf y})$ を満たす．とくに $\hat{\mathbf y}=\mathbf e_3$ と固定し，$\mathbf e_3$ 周りの回転群 $\SO(2)$ の指標 $e^{\ii m\phi}$ で対角化する正規直交基底を $\mathcal Y_\ell$ に選ぶと（\chref{ch:23} 系~\ref{cor:23-abelian}），$m\ne 0$ の基底要素は $\mathbf e_3$ が回転で不変なため $Y_{\ell m}(\mathbf e_3)=0$ となる．一方 $m=0$ の $\SO(2)$ 不変関数 $f\in\mathcal Y_\ell$ は $r^\ell f$ が $(x_1^2+x_2^2)$ と $x_3$ の同次 $\ell$ 次多項式ゆえ $f(\theta,\varphi)=p(\cos\theta)$（$\deg p\le\ell$）と書け，球座標での $\Delta(r^\ell p(\cos\theta))=0$ から $((1-u^2)p'(u))'+\ell(\ell+1)p(u)=0$ を満たすため，Legendre 多項式 $P_\ell(\cos\theta)$ の定数倍に限られる（\chref{ch:12} 命題~\ref{prop:12-rodrigues}・演習~\ref{ex:12-s11-legendre} により $P_\ell$ 自身は $\Delta(r^\ell P_\ell(x_3/r))=0$ かつ $\int_{-1}^1 P_\ell(u)^2\,\dd u=\frac{2}{2\ell+1}$ ゆえ，$Y_{\ell 0}(\hat{\mathbf x})=\sqrt{\frac{2\ell+1}{4\pi}}P_\ell(\cos\theta)$ が唯一の規格化 $m=0$ 基底元となる）．よって $K_\ell(\hat{\mathbf x},\mathbf e_3)=Y_{\ell 0}(\hat{\mathbf x})\overline{Y_{\ell 0}(\mathbf e_3)}=\frac{2\ell+1}{4\pi}P_\ell(\hat{\mathbf x}\cdot\mathbf e_3)$（$P_\ell(1)=1$）であり，$R\mathbf e_3=\hat{\mathbf y}$ なる $R\in\SO(3)$ をとれば $K_\ell(\hat{\mathbf x},\hat{\mathbf y})=K_\ell(R^{-1}\hat{\mathbf x},\mathbf e_3)=\frac{2\ell+1}{4\pi}P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})$ すなわち加法定理
-\[
-P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})=\frac{4\pi}{2\ell+1}\sum_{m=-\ell}^\ell Y_{\ell m}(\hat{\mathbf x})\overline{Y_{\ell m}(\hat{\mathbf y})}
-\]
-が成り立つ．これを $\frac{1}{|\mathbf x-\mathbf y|}=\sum_{\ell=0}^\infty\frac{|\mathbf y|^\ell}{r^{\ell+1}}P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})$ に代入して $\rho(\mathbf y)$ と項別積分すれば (1) を得る．
-\item $P_0(u)=1$，$P_1(u)=u$，$P_2(u)=\frac{1}{2}(3u^2-1)$（\chref{ch:12} 演習~\ref{ex:12-s11-legendre}）を $|\mathbf x-\mathbf y|^{-1}=\sum_{\ell=0}^\infty \frac{|\mathbf y|^\ell}{r^{\ell+1}}P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})$ に代入すると，$\ell=0,1,2$ の項がそれぞれ $\frac{1}{r}$，$\frac{\mathbf y\cdot\hat{\mathbf x}}{r^2}$，$\frac{1}{2r^3}(3(\mathbf y\cdot\hat{\mathbf x})^2-|\mathbf y|^2)=\frac{1}{2r^3}\sum_{i,j}(3y_i y_j-|\mathbf y|^2\delta_{ij})\hat x_i\hat x_j$（$|\hat{\mathbf x}|^2=1$）となる．$r>2R$ で剰余 $\sum_{\ell=3}^\infty$ は $O(r^{-4})$ で一様に抑えられる．
+\begin{enumerate}[label=(\arabic*)]
+\item $R_1\defeq\max_{\mathbf y\in\supp\rho}|\mathbf y|<R$ とする（$\rho=0$ なら自明）．$t\defeq|\mathbf y|/r$，$u\defeq\hat{\mathbf x}\cdot\hat{\mathbf y}$ とおくと，$\frac{r}{|\mathbf x-\mathbf y|}=(1-2ut+t^2)^{-1/2}=\sum_{\ell=0}^\infty P_\ell(u)t^\ell$ である（\chref{ch:12} 例~\ref{ex:12-sl-classical}(2) の Legendre 多項式 $P_\ell$ の母関数）．補題~\ref{lem:40-addition} と Cauchy--Schwarz の不等式から $|P_\ell(u)|\le P_\ell(1)=1$ なので，この級数は $r>R$，$\mathbf y\in\supp\rho$（$t\le R_1/R<1$）で一様に絶対収束する．これに補題~\ref{lem:40-addition} を代入し，$\rho(\mathbf y)$ を掛けて項別積分すれば (1) を得る．
+\item $P_0(u)=1$，$P_1(u)=u$，$P_2(u)=\frac{1}{2}(3u^2-1)$（\chref{ch:12} 演習~\ref{ex:12-s11-legendre}）を $|\mathbf x-\mathbf y|^{-1}=\sum_{\ell=0}^\infty \frac{|\mathbf y|^\ell}{r^{\ell+1}}P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})$ に代入すると，$\ell=0,1,2$ の項がそれぞれ $\frac{1}{r}$，$\frac{\mathbf y\cdot\hat{\mathbf x}}{r^2}$，$\frac{1}{2r^3}(3(\mathbf y\cdot\hat{\mathbf x})^2-|\mathbf y|^2)=\frac{1}{2r^3}\sum_{i,j}(3y_i y_j-|\mathbf y|^2\delta_{ij})\hat x_i\hat x_j$（$|\hat{\mathbf x}|^2=1$）となる．$r>2R$ で剰余 $\sum_{\ell=3}^\infty$ は $O(r^{-4})$ で一様に抑えられる．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[多重極展開の各項の物理的意味]\label{rem:40-multipole-meaning}
-遠方 $r\gg R$ における展開（命題~\ref{prop:40-multipole}(2)）の初項 $Q/r$ は分布を一点に集約した全電荷（単極子）の寄与，第 2 項 $\mathbf p\cdot\hat{\mathbf x}/r^2$ は正負の電荷重心のずれ（電気双極子），第 3 項の四重極テンソル $Q_{ij}$ は球対称からの扁平・伸長の歪みを表す．全電荷が $0$ の中性分子では双極子項が，さらに反転対称な分布では四重極項が遠方場の主寄与となる．
+命題~\ref{prop:40-multipole}(2) の初項 $Q/r$ は全電荷が一点にあるとしたとき（単極子）のポテンシャルであり，第 2 項 $\mathbf p\cdot\hat{\mathbf x}/r^2$ は正負の電荷の重心のずれ（電気双極子）を，第 3 項の四重極テンソル $Q_{ij}$ は球対称からのずれ（扁平・伸長）を表す．全電荷が $0$ の中性分子では双極子の項が，さらに分布が反転対称ならば四重極の項が，遠方の場の主要項となる．
+
+原点を $\mathbf a$ に移すと $\mathbf p$ は $\mathbf p-Q\mathbf a$ に変わるので，$\mathbf p$ が原点の取り方によらないのは $Q=0$ のときに限る．一様な外部電場 $\mathbf E_{\mathrm{ext}}=-\nabla\varphi_{\mathrm{ext}}$ の中に置いた分布のエネルギーは $\int\rho\,\varphi_{\mathrm{ext}}\,\dd^3y=Q\,\varphi_{\mathrm{ext}}(\mathbf 0)-\mathbf p\cdot\mathbf E_{\mathrm{ext}}$ である．
 \end{remark}
 
-同様に，局在した定常電流には磁気単極子が存在せず（$\operatorname{div}\mathbf B=0$），遠方の主寄与は磁気双極子モーメントで与えられる．
+局在した定常電流が遠方に作る磁場には単極子の項がなく（$\operatorname{div}\mathbf B=0$），主要項は磁気双極子モーメントで与えられる．
 
 \begin{proposition}[磁気双極子モーメントと双極子磁場]\label{prop:40-magnetic-dipole}
 \index{じきそうきょくしもーめんと@磁気双極子モーメント}%
@@ -127,32 +166,48 @@ P_\ell(\hat{\mathbf x}\cdot\hat{\mathbf y})=\frac{4\pi}{2\ell+1}\sum_{m=-\ell}^\
 \[
 \mathbf A(\mathbf x)=\frac{\mathbf m\times\mathbf x}{4\pi r^3}+O(r^{-3}),\qquad \mathbf B(\mathbf x)=\frac{1}{4\pi r^3}\Bigl(3(\mathbf m\cdot\hat{\mathbf x})\hat{\mathbf x}-\mathbf m\Bigr)+O(r^{-4})
 \]
-が成り立つ．また，この電流分布が一様な外部磁場 $\mathbf B_{\mathrm{ext}}$ 中にあるときの磁気相互作用エネルギーは $U=-\mathbf m\cdot\mathbf B_{\mathrm{ext}}$（およびトルク $\mathbf N=\mathbf m\times\mathbf B_{\mathrm{ext}}$）である．
+が成り立つ．また，一様な外部磁場 $\mathbf B_{\mathrm{ext}}$ がこの電流に及ぼすトルクは $\mathbf N=\mathbf m\times\mathbf B_{\mathrm{ext}}$ であり，$|\mathbf m|$ を一定に保って向きを変えるときの位置エネルギーは $U=-\mathbf m\cdot\mathbf B_{\mathrm{ext}}$ である．
 \end{proposition}
 \begin{proof}
-$\operatorname{div}\mathbf j=0$ と $\mathbf j$ の台がコンパクトであることから，任意の滑らか関数 $f$ に対し部分積分で $\int(\nabla f\cdot\mathbf j)\,\dd^3y=0$ が成り立つ．$f(\mathbf y)=y_k$ をとれば $\int j_k\,\dd^3y=0$（磁気単極子は $0$）であり，$f(\mathbf y)=y_i y_k$ をとれば $\int(y_i j_k+y_k j_i)\,\dd^3y=0$ となる．よって $\int y_i j_k\,\dd^3y=\frac{1}{2}\int(y_i j_k-y_k j_i)\,\dd^3y=\frac{1}{2}\sum_{l=1}^3\epsilon_{ikl}\int(\mathbf y\times\mathbf j)_l\,\dd^3y=\sum_{l=1}^3\epsilon_{ikl}m_l$ である．$\frac{1}{|\mathbf x-\mathbf y|}=\frac{1}{r}+\frac{\mathbf x\cdot\mathbf y}{r^3}+O(r^{-3})$ を $\mathbf A(\mathbf x)$ に代入すると，$\frac{1}{r}$ の項は $\int\mathbf j=0$ で消え，$k$ 成分の次の主要項は
+$\operatorname{div}\mathbf j=0$ と $\mathbf j$ の台がコンパクトであることから，任意の滑らかな関数 $f$ に対し部分積分で $\int(\nabla f\cdot\mathbf j)\,\dd^3y=0$ が成り立つ．$f(\mathbf y)=y_k$ をとれば $\int j_k\,\dd^3y=0$ であり，$f(\mathbf y)=y_i y_k$ をとれば $\int(y_i j_k+y_k j_i)\,\dd^3y=0$ となる．よって
+\[
+\int y_i j_k\,\dd^3y=\frac{1}{2}\int(y_i j_k-y_k j_i)\,\dd^3y=\frac{1}{2}\sum_{l=1}^3\epsilon_{ikl}\int(\mathbf y\times\mathbf j)_l\,\dd^3y=\sum_{l=1}^3\epsilon_{ikl}m_l
+\]
+である．
+
+$\frac{1}{|\mathbf x-\mathbf y|}=\frac{1}{r}+\frac{\mathbf x\cdot\mathbf y}{r^3}+O(r^{-3})$ を $\mathbf A(\mathbf x)$ に代入すると，$\frac{1}{r}$ の項は $\int\mathbf j=0$ で消え，$k$ 成分の次の主要項は
 \begin{align*}
 A_k(\mathbf x)
 &=\frac{1}{4\pi r^3}\sum_{i=1}^3 x_i\int y_i j_k(\mathbf y)\,\dd^3y+O(r^{-3}) \\
 &=\frac{1}{4\pi r^3}\sum_{i,l=1}^3\epsilon_{kli} m_l x_i+O(r^{-3})
 =\frac{(\mathbf m\times\mathbf x)_k}{4\pi r^3}+O(r^{-3})
 \end{align*}
-（$\epsilon_{ikl}=\epsilon_{kli}$）となる．$|\mathbf x|>0$ で $\partial_b(x_b/r^3)=0$ と $\partial_b(x_a/r^3)=\delta_{ab}/r^3-3x_a x_b/r^5$ を用いて回転をとれば
+（$\epsilon_{ikl}=\epsilon_{kli}$）となる．
+
+$|\mathbf x|>0$ で $\partial_b(x_b/r^3)=0$ と $\partial_b(x_a/r^3)=\delta_{ab}/r^3-3x_a x_b/r^5$ を用いて回転をとれば
 \[
 \Bigl(\operatorname{curl}\frac{\mathbf m\times\mathbf x}{4\pi r^3}\Bigr)_a=\frac{1}{4\pi}\Bigl(m_a\partial_b\frac{x_b}{r^3}-m_b\partial_b\frac{x_a}{r^3}\Bigr)=\frac{1}{4\pi r^3}\Bigl(3(\mathbf m\cdot\hat{\mathbf x})\hat x_a-m_a\Bigr)
 \]
-を得る（剰余項の微分は $O(r^{-4})$）．一様外部磁場 $\mathbf B_{\mathrm{ext}}$ は $\mathbf A_{\mathrm{ext}}(\mathbf y)=\frac{1}{2}\mathbf B_{\mathrm{ext}}\times\mathbf y$ で表せるので，電流と外部ポテンシャルの相互作用エネルギー $-\int\mathbf j\cdot\mathbf A_{\mathrm{ext}}\,\dd^3y=-\frac{1}{2}\int\mathbf j\cdot(\mathbf B_{\mathrm{ext}}\times\mathbf y)\,\dd^3y=-\mathbf m\cdot\mathbf B_{\mathrm{ext}}$ が直ちに従う（また Lorentz 力密度 $\mathbf j\times\mathbf B_{\mathrm{ext}}$ のモーメント積分 $\int \mathbf y\times(\mathbf j\times\mathbf B_{\mathrm{ext}})\,\dd^3y$ からも $\mathbf N=\mathbf m\times\mathbf B_{\mathrm{ext}}$ が得られる）．
+を得る．$|\mathbf x-\mathbf y|^{-1}$ の展開の剰余項は $(\mathbf x,\mathbf y)$ について $-1$ 次同次，$|\mathbf y|<|\mathbf x|$ で滑らかで，$\mathbf y=\mathbf 0$ で 2 次の零点をもつ．$\mathbf x$ で微分すると $-2$ 次同次になるので $O(|\mathbf y|^2r^{-4})$ であり，$\mathbf B$ の剰余項は $O(r^{-4})$ となる．
+
+Lorentz 力の密度は $\mathbf j\times\mathbf B_{\mathrm{ext}}$ なので，トルクは
+\[
+\mathbf N=\int\mathbf y\times(\mathbf j\times\mathbf B_{\mathrm{ext}})\,\dd^3y=\int(\mathbf y\cdot\mathbf B_{\mathrm{ext}})\,\mathbf j\,\dd^3y-\mathbf B_{\mathrm{ext}}\int\mathbf y\cdot\mathbf j\,\dd^3y
+\]
+である．第 2 項は $f=\frac12|\mathbf y|^2$ とすれば $0$ であり，第 1 項は上の $\int y_ij_k\,\dd^3y=\sum_l\epsilon_{ikl}m_l$ から $\mathbf m\times\mathbf B_{\mathrm{ext}}$ に等しい．微小回転 $\delta\boldsymbol\theta$ で $\delta\mathbf m=\delta\boldsymbol\theta\times\mathbf m$ だから，トルクのする仕事は $\mathbf N\cdot\delta\boldsymbol\theta=\mathbf B_{\mathrm{ext}}\cdot\delta\mathbf m=-\delta U$ である．
 \end{proof}
 
 \begin{remark}[SI 単位と他章への接続]
-SI 単位では真空の誘電率・透磁率 $\varepsilon_0,\mu_0$ を用いて $\varphi$ の係数 $\frac{1}{4\pi}\mapsto\frac{1}{4\pi\varepsilon_0}$，$\mathbf A,\mathbf B$ の係数 $\frac{1}{4\pi}\mapsto\frac{\mu_0}{4\pi}$ となる．本節の電気・磁気双極子相互作用は原子の電場・磁場中の結合（\chref{ch:59}・\chref{ch:61} \S\ref{sec:61-4}）に直接用いられ，また四重極モーメント $Q_{ij}$ の時間変化が電磁波の双極子放射・重力波の四重極放射公式（\chref{ch:42b} \S\ref{sec:42-5}）と並行する構造をもつ．
+SI 単位では真空の誘電率・透磁率 $\varepsilon_0,\mu_0$ を用いて $\varphi$ の係数 $\frac{1}{4\pi}\mapsto\frac{1}{4\pi\varepsilon_0}$，$\mathbf A,\mathbf B$ の係数 $\frac{1}{4\pi}\mapsto\frac{\mu_0}{4\pi}$ となる．本節の双極子のエネルギー $-\mathbf p\cdot\mathbf E_{\mathrm{ext}}$，$-\mathbf m\cdot\mathbf B_{\mathrm{ext}}$ は電場・磁場の中の原子（\chref{ch:61} \S\ref{sec:61-4}）で使い，遠方の場を低次の多重極で近似する方法は，重力波の四重極公式（\chref{ch:42b} \S\ref{sec:42-5}）でも使う．
 \end{remark}
 
 \subsection*{\S\ref{sec:40-10} の演習}
 
 \begin{exercise}\label{ex:40-s10-sphere-dipole}
-半径 $a$ の接地導体球（原点中心）を一様な外部電場 $\mathbf E_0=E_0\mathbf e_3$ の中に置いたとき，球外（$r\ge a$）の静電ポテンシャルが $\varphi(r,\theta)=-E_0\bigl(r-\frac{a^3}{r^2}\bigr)\cos\theta$ で与えられることを命題~\ref{prop:40-dirichlet-green} の一意性により示し，誘起された電気双極子モーメント $\mathbf p$ と表面電荷密度 $\sigma(\theta)$ を求めよ．
+半径 $a$ の接地導体球（原点中心）を一様な外部電場 $\mathbf E_0=E_0\mathbf e_3$ の中に置いたとき（$r\to\infty$ で $\varphi+E_0r\cos\theta\to0$ とする），球外（$r\ge a$）の静電ポテンシャルが $\varphi(r,\theta)=-E_0\bigl(r-\frac{a^3}{r^2}\bigr)\cos\theta$ で与えられることを命題~\ref{prop:40-dirichlet-green}(1) の一意性により示し，誘起された電気双極子モーメント $\mathbf p$ と表面電荷密度 $\sigma(\theta)$ を求めよ．
 \end{exercise}
 \begin{solution}
-$r\cos\theta=z$ と $\frac{\cos\theta}{r^2}=-\partial_z(\frac{1}{r})$ はともに $r>0$ で調和関数である（$\Delta(z)=0$, $\Delta(1/r)=0$）．さらに $r=a$ で $\varphi=0$，かつ $r\to\infty$ で $\varphi(\mathbf x)=-E_0 z+O(r^{-2})$ なので一様電場 $\mathbf E_0$ と漸近境界条件が一致し，これが一意解である．双極子項 $\frac{\mathbf p\cdot\hat{\mathbf x}}{4\pi r^2}=\frac{E_0 a^3\cos\theta}{r^2}$ から $\mathbf p=4\pi a^3\mathbf E_0$（SI 単位では $4\pi\varepsilon_0 a^3\mathbf E_0$）を得る．表面電荷密度は $\sigma(\theta)=-\partial_r\varphi|_{r=a}=3E_0\cos\theta$（SI 単位では $3\varepsilon_0 E_0\cos\theta$）であり，全誘導電荷 $\int_{S^2}3E_0\cos\theta\,a^2\dd\Omega=0$，双極子積分 $\int_{S^2}(a\cos\theta)(3E_0\cos\theta)a^2\dd\Omega=4\pi a^3 E_0$ と整合する．
+$r\cos\theta=z$ と $\frac{\cos\theta}{r^2}=-\partial_z(\frac{1}{r})$ はともに $r>0$ で調和関数である（$\Delta(z)=0$, $\Delta(1/r)=0$）．さらに $r=a$ で $\varphi=0$，かつ $r\to\infty$ で $\varphi(\mathbf x)=-E_0 z+O(r^{-2})$ なので無限遠の条件も満たす．よってこれが唯一の解である．
+
+双極子項 $\frac{\mathbf p\cdot\hat{\mathbf x}}{4\pi r^2}=\frac{E_0 a^3\cos\theta}{r^2}$ から $\mathbf p=4\pi a^3\mathbf E_0$（SI 単位では $4\pi\varepsilon_0 a^3\mathbf E_0$）を得る．表面電荷密度は $\sigma(\theta)=-\partial_r\varphi|_{r=a}=3E_0\cos\theta$（SI 単位では $3\varepsilon_0 E_0\cos\theta$）であり，全誘導電荷 $\int_{S^2}3E_0\cos\theta\,a^2\dd\Omega=0$，双極子積分 $\int_{S^2}(a\cos\theta)(3E_0\cos\theta)a^2\dd\Omega=4\pi a^3 E_0$ と整合する．
 \end{solution}

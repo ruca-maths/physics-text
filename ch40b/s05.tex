@@ -1,20 +1,20 @@
 \section{線形分散媒質と Kramers--Kronig 関係}\label{sec:40b-5}
 
-前章 \chref{ch:40} 例~\ref{ex:40-isotropic-medium} では定数誘電率 $\varepsilon$ の線形等方媒質を扱ったが，現実の物質は入射電磁波の振動数に依存する\textbf{分散}とエネルギー散逸（吸収）を示す．この振動数依存性は時間領域における「過去の電場にのみ応答する」という\textbf{因果律}と不可分であり，第 0 部 \chref{ch:04} の複素解析（Cauchy の積分定理）によって屈折率の実部と虚部を結ぶ普遍的恒等式（\textbf{Kramers--Kronig 関係}）が導かれる．
+前章 \chref{ch:40} 例~\ref{ex:40-isotropic-medium} では定数誘電率 $\varepsilon$ の線形等方媒質を扱ったが，現実の物質は入射電磁波の振動数に依存する\textbf{分散}とエネルギー散逸（吸収）を示す．媒質が過去の電場だけに応答するという\textbf{因果律}があれば，Cauchy の積分定理（\chref{ch:04}）によって電気感受率の実部と虚部を結ぶ積分公式（\textbf{Kramers--Kronig 関係}）が導かれる．
 
-一様等方な線形誘電媒質の静止系（$c=1$，Heaviside--Lorentz 単位）において，時刻 $t$ の電束密度 $\mathbf D(t,\mathbf x)$ が過去の電場履歴 $\mathbf E(t-\tau,\mathbf x)$ に対する畳み込み応答
+一様等方な線形誘電媒質の静止系において，時刻 $t$ の電束密度 $\mathbf D(t,\mathbf x)$ が，過去の電場 $\mathbf E(t-\tau,\mathbf x)$ の畳み込みによって
 \[
 \mathbf D(t,\mathbf x)=\mathbf E(t,\mathbf x)+\int_0^\infty G(\tau)\,\mathbf E(t-\tau,\mathbf x)\,\dd\tau
 \]
-（すなわち分極 $\mathbf P=\mathbf D-\mathbf E$ の応答核 $G\in L^1([0,\infty);\R)$ が因果律 $G(\tau)=0\ (\tau<0)$ を満たす\textbf{因果的線形応答}\index{いんがてきせんけいおうとう@因果的線形応答}）で与えられるとする．単色波因子 $e^{-\ii\omega t}$ に合わせた片側 Fourier 変換として，\textbf{複素電気感受率}\index{ふくそでんきかんじゅりつ@複素電気感受率}（electric susceptibility）を
+と表されるとする（\textbf{因果的線形応答}\index{いんがてきせんけいおうとう@因果的線形応答}）．$G\in L^1([0,\infty);\R)$ は分極 $\mathbf P=\mathbf D-\mathbf E$ の応答核で，因果律は $G(\tau)=0\ (\tau<0)$ と表される．単色波因子 $e^{-\ii\omega t}$ に合わせた片側 Fourier 変換として，\textbf{複素電気感受率}\index{ふくそでんきかんじゅりつ@複素電気感受率}（electric susceptibility）を
 \[
 \chi(\omega)\defeq\int_0^\infty G(\tau)\,\ee^{\ii\omega\tau}\,\dd\tau\qquad(\omega\in\R)
 \]
-と定義する（これは \chref{ch:13} のユニタリ空間 Fourier 変換規約 $e^{-\ii\xi\cdot x}$ に対し時間領域の正振動数因子 $e^{-\ii\omega t}$ をとった共役規約であり，これにより因果条件 $G(\tau)=0\ (\tau<0)$ が複素周波数平面の\emph{上半平面}における正則性に対応する）．また複素誘電率は $\varepsilon(\omega)\defeq 1+\chi(\omega)$ である．
+と定義し，複素誘電率を $\varepsilon(\omega)\defeq 1+\chi(\omega)$ とする．指数の符号は \chref{ch:13} の空間変数の Fourier 変換（$e^{-\ii\xi\cdot x}$）と逆である．この符号では，因果律は複素 $\omega$ 平面の\emph{上半平面}における $\chi$ の正則性に対応する．
 
 \begin{proposition}[因果性と上半平面での正則性]\label{prop:40b-analyticity}
 実数値応答核 $G\in L^1([0,\infty);\R)$ に対し，$\mathbb H_+\defeq\{z\in\C\st\Im z>0\}$ およびその閉包 $\overline{\mathbb H_+}=\{\Im z\ge 0\}$ 上で $\chi(z)\defeq\int_0^\infty G(\tau)\,\ee^{\ii z\tau}\,\dd\tau$ は次を満たす：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\chi$ は $\mathbb H_+$ 上で正則であり，$\overline{\mathbb H_+}$ 上で連続かつ有界（$|\chi(z)|\le\|G\|_{L^1}$）である．
 \item 実対称性：任意の $z\in\overline{\mathbb H_+}$ に対し $\chi(-\bar z)=\overline{\chi(z)}$（特に実軸上で $\Re\chi(-\omega)=\Re\chi(\omega)$，$\Im\chi(-\omega)=-\Im\chi(\omega)$）．
 \item 無限遠での減衰：$\overline{\mathbb H_+}$ 内で $|z|\to\infty$ のとき $\chi(z)\to 0$．
@@ -22,62 +22,74 @@
 \end{proposition}
 \begin{proof}
 $z=u+\ii v$（$v=\Im z\ge 0$）とおくと，$\tau\ge 0$ で $|G(\tau)\ee^{\ii z\tau}|=|G(\tau)|\ee^{-v\tau}\le|G(\tau)|\in L^1(0,\infty)$ となるため，$\chi(z)$ は $\overline{\mathbb H_+}$ 全体で絶対収束し有界かつ連続である（Lebesgue の優収束定理，\chref{ch:08} 定理~\ref{thm:08-dct}）．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\mathbb H_+$ 内の任意の閉三角形 $\Delta$ について，Fubini の定理（\chref{ch:08} 定理~\ref{thm:08-fubini}）により $\oint_\Delta\chi(z)\,\dd z=\int_0^\infty G(\tau)\bigl(\oint_\Delta\ee^{\ii z\tau}\,\dd z\bigr)\,\dd\tau=0$ となるので，Morera の定理（\chref{ch:04} \S\ref{sec:04-5}）より $\chi$ は $\mathbb H_+$ 上で正則である．
 \item $G(\tau)\in\R$ より $\overline{\chi(z)}=\int_0^\infty G(\tau)\,\ee^{-\ii\bar z\tau}\,\dd\tau=\int_0^\infty G(\tau)\,\ee^{\ii(-\bar z)\tau}\,\dd\tau=\chi(-\bar z)$．
 \item 任意の $\varepsilon>0$ に対し，$C_c^\infty((0,\infty))$ の $L^1((0,\infty))$ における稠密性（\chref{ch:08} 系~\ref{cor:08-cinfty-dense}；必要なら実部をとる）により，実数値でコンパクト台をもつ滑らかな関数 $G_0\in C_c^\infty((0,\infty))$ で $\|G-G_0\|_{L^1}<\varepsilon/2$ となるものをとる．$z\in\overline{\mathbb H_+}$（$z\neq 0$）に対し部分積分すると，境界項は $G_0(0)=0$ より消えて
 \[
 \Bigl|\int_0^\infty G_0(\tau)\,\ee^{\ii z\tau}\,\dd\tau\Bigr|=\Bigl|\frac{\ii}{z}\int_0^\infty G_0'(\tau)\,\ee^{\ii z\tau}\,\dd\tau\Bigr|\le\frac{\|G_0'\|_{L^1}}{|z|}
 \]
-となるから，$|z|\ge 2\|G_0'\|_{L^1}/\varepsilon$ で $|\chi(z)|\le\|G-G_0\|_{L^1}+\|G_0'\|_{L^1}/|z|<\varepsilon$ となり，$\chi(z)\to 0$（$|z|\to\infty$ in $\overline{\mathbb H_+}$）を得る．
+となるから，$|z|\ge 2\|G_0'\|_{L^1}/\varepsilon$ で $|\chi(z)|\le\|G-G_0\|_{L^1}+\|G_0'\|_{L^1}/|z|<\varepsilon$ となり，$\chi(z)\to 0$（$|z|\to\infty$ in $\overline{\mathbb H_+}$）を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{theorem}[Kramers--Kronig の分散関係]\label{thm:40b-kramers-kronig}
 \index{Kramers-Kronigのぶんさんかんけい@Kramers--Kronig の分散関係}%
-因果的応答核 $G\in L^1([0,\infty);\R)$ がさらに $(1+\tau)G(\tau)\in L^1(0,\infty)$（したがって $\chi\in C^1(\R)$）と，ある定数 $\delta>0, C>0$ に対する無限遠減衰 $|\chi(z)|\le C(1+|z|)^{-\delta}$（$z\in\overline{\mathbb H_+}$）を満たすとする．このとき任意の実角振動数 $\omega\in\R$ において次の積分表示（Cauchy の主値積分 $\operatorname{p.v.}$）が成り立つ：
+因果的応答核 $G\in L^1([0,\infty);\R)$ がさらに $(1+\tau)G(\tau)\in L^1(0,\infty)$（したがって $\chi\in C^1(\R)$）と，ある定数 $\delta>0, C>0$ に対する無限遠減衰 $|\chi(z)|\le C(1+|z|)^{-\delta}$（$z\in\overline{\mathbb H_+}$）を満たすとする．このとき任意の実角振動数 $\omega\in\R$ において次の積分表示（Cauchy の主値積分 $\operatorname{p.v.}$；第 2 式の最右辺は $\omega\ne0$ とする）が成り立つ：
 \begin{align*}
 \Re\chi(\omega)&=\frac{1}{\pi}\operatorname{p.v.}\int_{-\infty}^\infty\frac{\Im\chi(\omega')}{\omega'-\omega}\,\dd\omega'=\frac{2}{\pi}\operatorname{p.v.}\int_0^\infty\frac{\omega'\Im\chi(\omega')}{\omega'^2-\omega^2}\,\dd\omega',\\
 \Im\chi(\omega)&=-\frac{1}{\pi}\operatorname{p.v.}\int_{-\infty}^\infty\frac{\Re\chi(\omega')}{\omega'-\omega}\,\dd\omega'=-\frac{2\omega}{\pi}\operatorname{p.v.}\int_0^\infty\frac{\Re\chi(\omega')}{\omega'^2-\omega^2}\,\dd\omega'.
 \end{align*}
 \end{theorem}
 \begin{proof}
-実数 $\omega\in\R$ と $0<\varepsilon<1<R$（$R>|\omega|+1$）を固定する．上半平面 $\mathbb H_+$ 内で連続かつ正則な関数 $f(z)\defeq\frac{\chi(z)}{z-\omega}$ を考える．実軸上の区間 $[-R,\omega-\varepsilon]$，点 $\omega$ を上側から迂回する小半円 $\gamma_\varepsilon\colon\theta\mapsto\omega+\varepsilon\ee^{\ii(\pi-\theta)}$（$0\le\theta\le\pi$），実軸上の区間 $[\omega+\varepsilon,R]$，および上半平面の大半円 $\Gamma_R\colon\theta\mapsto R\ee^{\ii\theta}$（$0\le\theta\le\pi$）を順に結んで得られる閉道 $\mathcal C_{\varepsilon,R}$ は，任意の小さな $y_0>0$ に対して上に $\ii y_0$ だけ平行移動した $\mathbb H_+$ 内の単一閉曲線 $\mathcal C_{\varepsilon,R}+\ii y_0$ の一様極限である．$\chi$ が $\mathbb H_+$ 上で正則かつ $\overline{\mathbb H_+}$ 上で連続であることから，Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex}）を $\mathcal C_{\varepsilon,R}+\ii y_0$ に適用して $y_0\downarrow 0$ の極限をとると，
+実数 $\omega\in\R$ と $0<\varepsilon<1<R$（$R>|\omega|+1$）を固定する．上半平面 $\mathbb H_+$ 上で正則な関数 $f(z)\defeq\frac{\chi(z)}{z-\omega}$ を考える．実軸上の区間 $[-R,\omega-\varepsilon]$，点 $\omega$ を上側から迂回する小半円 $\gamma_\varepsilon\colon\theta\mapsto\omega+\varepsilon\ee^{\ii(\pi-\theta)}$（$0\le\theta\le\pi$），実軸上の区間 $[\omega+\varepsilon,R]$，および上半平面の大半円 $\Gamma_R\colon\theta\mapsto R\ee^{\ii\theta}$（$0\le\theta\le\pi$）を順に結んだ閉道を $\mathcal C_{\varepsilon,R}$ とする（図~\ref{fig:40b-kramers-kronig}(a)）．これを上に $\ii y_0$（$y_0>0$）だけ平行移動した $\mathbb H_+$ 内の単純閉曲線 $\mathcal C_{\varepsilon,R}+\ii y_0$ は，$y_0\downarrow0$ で $\mathcal C_{\varepsilon,R}$ に一様に収束する．$\chi$ が $\mathbb H_+$ 上で正則かつ $\overline{\mathbb H_+}$ 上で連続であることから，Cauchy の定理（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex}）を $\mathcal C_{\varepsilon,R}+\ii y_0$ に適用して $y_0\downarrow 0$ の極限をとると，
 \[
 0=\int_{-R}^{\omega-\varepsilon}\frac{\chi(\omega')}{\omega'-\omega}\,\dd\omega'+\int_{\omega+\varepsilon}^R\frac{\chi(\omega')}{\omega'-\omega}\,\dd\omega'+\int_{\gamma_\varepsilon}\frac{\chi(z)}{z-\omega}\,\dd z+\int_{\Gamma_R}\frac{\chi(z)}{z-\omega}\,\dd z
 \]
-が成り立つ．まず小半円 $\gamma_\varepsilon$ の寄与は，$\chi\in C^1(\R)$ および $\overline{\mathbb H_+}$ 上での連続性（正確には $z\in\overline{\mathbb H_+}$ で $|\chi(z)-\chi(\omega)|\le\|\tau G\|_{L^1}|z-\omega|$ が $|\ee^{\ii(z-\omega)\tau}-1|\le|z-\omega|\tau$ から直接従う）により
+が成り立つ．
+
+まず，$z\in\overline{\mathbb H_+}$ で $|\ee^{\ii(z-\omega)\tau}-1|\le|z-\omega|\tau$ なので $|\chi(z)-\chi(\omega)|\le\|\tau G\|_{L^1}|z-\omega|$ であり，小半円 $\gamma_\varepsilon$ の寄与は
 \[
 \int_{\gamma_\varepsilon}\frac{\chi(z)}{z-\omega}\,\dd z=-\ii\int_0^\pi\chi(\omega+\varepsilon\ee^{\ii(\pi-\theta)})\,\dd\theta\xrightarrow{\ \varepsilon\downarrow 0\ }-\ii\pi\chi(\omega)
 \]
-となる．次に大半円 $\Gamma_R$ 上では $|z-\omega|\ge R-|\omega|\ge R/2$（$R>2|\omega|$）かつ $|\chi(z)|\le C R^{-\delta}$ ゆえ，$\bigl|\int_{\Gamma_R}\frac{\chi(z)}{z-\omega}\dd z\bigr|\le\pi R\cdot\frac{2CR^{-\delta}}{R}=2\pi CR^{-\delta}\xrightarrow{R\to\infty}0$ である．したがって $\varepsilon\downarrow 0$ ののち $R\to\infty$ の極限をとると
+となる．
+
+次に大半円 $\Gamma_R$ 上では $|z-\omega|\ge R-|\omega|\ge R/2$（$R>2|\omega|$）かつ $|\chi(z)|\le C R^{-\delta}$ ゆえ，$\bigl|\int_{\Gamma_R}\frac{\chi(z)}{z-\omega}\dd z\bigr|\le\pi R\cdot\frac{2CR^{-\delta}}{R}=2\pi CR^{-\delta}\xrightarrow{R\to\infty}0$ である．
+
+したがって $\varepsilon\downarrow 0$ ののち $R\to\infty$ の極限をとると
 \[
 \chi(\omega)=\frac{1}{\ii\pi}\operatorname{p.v.}\int_{-\infty}^\infty\frac{\chi(\omega')}{\omega'-\omega}\,\dd\omega'=-\frac{\ii}{\pi}\operatorname{p.v.}\int_{-\infty}^\infty\frac{\Re\chi(\omega')+\ii\Im\chi(\omega')}{\omega'-\omega}\,\dd\omega'
 \]
-（この主値極限の収束自体は $R\to\infty$ で絶対可積分項 $\omega'^{-\delta-1}$ により保証される）を得る．両辺の実部と虚部を比較すれば第 1 形（両側 Hilbert 変換）の 2 式が直ちに従う．最後に，命題~\ref{prop:40b-analyticity}(2) の偶奇性 $\Re\chi(-\omega')=\Re\chi(\omega')$ および $\Im\chi(-\omega')=-\Im\chi(\omega')$ を用いて負の積分範囲 $[-\infty,0]$ を $\omega'\mapsto-\omega'$ で折り返すと，
-\[
-\frac{\Im\chi(-\omega')}{-\omega'-\omega}+\frac{\Im\chi(\omega')}{\omega'-\omega}=\Im\chi(\omega')\Bigl(\frac{1}{\omega'+\omega}+\frac{1}{\omega'-\omega}\Bigr)=\frac{2\omega'\Im\chi(\omega')}{\omega'^2-\omega^2},
-\]
-\[
-\frac{\Re\chi(-\omega')}{-\omega'-\omega}+\frac{\Re\chi(\omega')}{\omega'-\omega}=\Re\chi(\omega')\Bigl(\frac{-1}{\omega'+\omega}+\frac{1}{\omega'-\omega}\Bigr)=\frac{2\omega\Re\chi(\omega')}{\omega'^2-\omega^2}
-\]
-となり（主値極限 $\lim_{R\to\infty}\int_{-R}^R$ は対称区間なので正負の折り返しがそのまま正当化される），$[0,\infty)$ 上の標準的 Kramers--Kronig 公式を得る．
+を得る（被積分関数は $|\omega'|\to\infty$ で $O(|\omega'|^{-\delta-1})$ なので，$R\to\infty$ の極限は存在する）．両辺の実部と虚部を比較すれば，$(-\infty,\infty)$ 上の積分による 2 式が従う．
+
+最後に，命題~\ref{prop:40b-analyticity}(2) の偶奇性 $\Re\chi(-\omega')=\Re\chi(\omega')$ および $\Im\chi(-\omega')=-\Im\chi(\omega')$ を用いて負の積分範囲 $(-\infty,0]$ を $\omega'\mapsto-\omega'$ で折り返すと，
+\begin{align*}
+\frac{\Im\chi(-\omega')}{-\omega'-\omega}+\frac{\Im\chi(\omega')}{\omega'-\omega}&=\Im\chi(\omega')\Bigl(\frac{1}{\omega'+\omega}+\frac{1}{\omega'-\omega}\Bigr)=\frac{2\omega'\Im\chi(\omega')}{\omega'^2-\omega^2},\\
+\frac{\Re\chi(-\omega')}{-\omega'-\omega}+\frac{\Re\chi(\omega')}{\omega'-\omega}&=\Re\chi(\omega')\Bigl(\frac{-1}{\omega'+\omega}+\frac{1}{\omega'-\omega}\Bigr)=\frac{2\omega\Re\chi(\omega')}{\omega'^2-\omega^2}
+\end{align*}
+となり（主値極限 $\lim_{R\to\infty}\int_{-R}^R$ は対称区間なので正負を折り返せる．$\omega>0$ なら $\omega'=\omega$ で特異なのは左辺の第 2 項だけなので，主値で除く区間も $\omega$ のまわりだけでよい．$\omega<0$ でも同様），$[0,\infty)$ 上の積分による表示を得る．
 \end{proof}
 
 \begin{remark}[吸収と分散の不可分性]\label{rem:40b-kk-meaning}
-定理~\ref{thm:40b-kramers-kronig} は，媒質の微視的模型の詳細に一切よらず因果律だけから，エネルギー吸収スペクトル $\Im\chi(\omega)$ と屈折率の振動数依存性（分散）$\Re\chi(\omega)$ が互いに他方を一意に決定することを意味する．したがって，吸収を伴わずに非自明な分散だけをもつ線形因果媒質は存在しない．
+単色の電場 $\Re(\mathbf E_0\ee^{-\ii\omega t})$ に対する分極は $\Re(\chi(\omega)\mathbf E_0\ee^{-\ii\omega t})$ なので，電場が分極にする仕事率 $\mathbf E\cdot\partial_t\mathbf P$ の時間平均は $\frac12\omega\Im\chi(\omega)|\mathbf E_0|^2$ である．すなわち $\omega>0$ での $\Im\chi(\omega)$ はエネルギーの吸収を表す．定理~\ref{thm:40b-kramers-kronig} の仮定のもとでは，媒質の微視的模型によらず，$\Im\chi$ と分散（$\Re\chi$ の振動数依存性）は互いに他方を一意に決定する．したがって，$\Im\chi$ が恒等的に $0$ で分散だけを示す媒質は存在しない．
+
+直流伝導率 $\sigma>0$ をもつ導体では，$\chi$ が $\omega=0$ に極 $\ii\sigma/\omega$ をもち $G\notin L^1$ なので，定理は $G-\sigma$（感受率は $\chi-\ii\sigma/\omega$）に適用する．
 \end{remark}
 
 \begin{example}[Lorentz 振動子模型と分散・吸収]\label{ex:40b-lorentz-oscillator}
-共鳴角振動数 $\omega_0>0$，減衰定数 $\gamma>0$，プラズマ角振動数 $\omega_{\mathrm p}>0$ をもつ束縛電子の減衰調和振動子方程式 $\ddot{\mathbf r}+\gamma\dot{\mathbf r}+\omega_0^2\mathbf r=-\frac{e}{m}\mathbf E$ のグリーン関数（因果的応答核）は $G(\tau)=\omega_{\mathrm p}^2\frac{\ee^{-\gamma\tau/2}}{\tilde\omega_0}\sin(\tilde\omega_0\tau)\mathbf 1_{\{\tau\ge 0\}}$（$\gamma<2\omega_0$ で $\tilde\omega_0\defeq\sqrt{\omega_0^2-\gamma^2/4}$）で与えられ，複素感受率は
+共鳴角振動数 $\omega_0>0$，減衰定数 $\gamma>0$ の束縛電子（電荷 $-e$，質量 $m$，数密度 $N$）の変位が $\ddot{\mathbf r}+\gamma\dot{\mathbf r}+\omega_0^2\mathbf r=-\frac{e}{m}\mathbf E$ に従うとする．分極は $\mathbf P=-Ne\mathbf r$ なので，\textbf{プラズマ角振動数}\index{ぷらずまかくしんどうすう@プラズマ角振動数}を $\omega_{\mathrm p}\defeq\sqrt{Ne^2/m}$ とおくと，因果的応答核は $G(\tau)=\omega_{\mathrm p}^2\frac{\ee^{-\gamma\tau/2}}{\tilde\omega_0}\sin(\tilde\omega_0\tau)\mathbf 1_{\{\tau\ge 0\}}$（$\gamma<2\omega_0$ で $\tilde\omega_0\defeq\sqrt{\omega_0^2-\gamma^2/4}$）で与えられ，複素感受率は
 \[
 \chi(z)=\frac{\omega_{\mathrm p}^2}{\omega_0^2-z^2-\ii\gamma z}
 \]
-となる．$\chi(z)$ の極は $z_\pm=-\frac{\ii\gamma}{2}\pm\sqrt{\omega_0^2-\frac{\gamma^2}{4}}$ であり，減衰 $\gamma>0$ によりすべて下半平面 $\Im z<0$ に位置するため $\overline{\mathbb H_+}$ 上で正則かつ $|z|\to\infty$ で $O(|z|^{-2})$ に減衰する．実軸上では
+となる．
+
+$\chi(z)$ の極は $z_\pm=-\frac{\ii\gamma}{2}\pm\sqrt{\omega_0^2-\frac{\gamma^2}{4}}$ であり，$\gamma>0$ なのでどちらも下半平面 $\Im z<0$ にある．よって $\chi$ は $\overline{\mathbb H_+}$ 上で正則で，$|z|\to\infty$ で $O(|z|^{-2})$ である．実軸上では
 \[
 \Re\chi(\omega)=\frac{\omega_{\mathrm p}^2(\omega_0^2-\omega^2)}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2},\qquad\Im\chi(\omega)=\frac{\omega_{\mathrm p}^2\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}\ge 0\ (\omega\ge 0)
 \]
-となり，$\Im\chi(\omega)>0$（$\omega>0$）が媒質による電磁波エネルギーの吸収（散逸）を表す（複素誘電率 $\varepsilon(\omega)=1+\chi(\omega)$ から定まる位相速度・屈折率と減衰率の正確な関係は直後の注意を参照；吸収が無視できる透明域 $\Im\varepsilon=0,\ \Re\varepsilon>0$ に限って実屈折率が $\sqrt{\Re\varepsilon}$ となる）．共鳴付近 $|\omega-\omega_0|\lesssim\gamma$ で $\frac{\dd}{\dd\omega}\Re\chi(\omega)<0$（\textbf{異常分散}）が現れて群速度が見かけ上 $c=1$ を超えうるが，$\varepsilon(z)\to 1$（$z\in\overline{\mathbb H_+}, |z|\to\infty$）と上半平面正則性によりステップ波面の先端（信号速度）は常に光速 $c=1$ を超えない（系~\ref{cor:40-finite-speed} の相対論的因果律の分散媒質版；詳細は \RLabel{引用}\cite{B16} 参照）．
+となり，$\Im\chi(\omega)>0$（$\omega>0$）より媒質は電磁波のエネルギーを吸収する．
+
+$\Re\chi$ を $\omega^2$ で微分したものの分子は $\omega_{\mathrm p}^2\bigl((\omega^2-\omega_0^2)^2-\gamma^2\omega_0^2\bigr)$ なので，$\frac{\dd}{\dd\omega}\Re\chi(\omega)<0$（\textbf{異常分散}\index{いじょうぶんさん@異常分散}）となるのは共鳴付近 $|\omega^2-\omega_0^2|<\gamma\omega_0$ である（図~\ref{fig:40b-kramers-kronig}(b)）．ここでは群速度が $c=1$ を超えうるが，信号の先端は $c=1$ を超えない（注意~\ref{rem:40b-counter}(3)）．
 \end{example}
 
 \begin{figure}[htbp]
@@ -87,33 +99,40 @@ $z=u+\ii v$（$v=\Im z\ge 0$）とおくと，$\tau\ge 0$ で $|G(\tau)\ee^{\ii 
     \fill[blue!6] (-2.5,0) rectangle (2.5,2.3);
     \draw[->] (-2.5,0) -- (2.6,0) node[right] {$\Re z$};
     \draw[->] (0,-1.15) -- (0,2.4) node[above] {$\Im z$};
-    \draw[red!75!black,very thick] (-2.0,0) -- (0.35,0) arc (180:0:0.35) -- (2.0,0) arc (0:180:2.0);
+    \draw[red!75!black,very thick,postaction={decorate},decoration={markings,
+      mark=at position 0.125 with {\arrow{Latex}},mark=at position 0.36 with {\arrow{Latex}},
+      mark=at position 0.56 with {\arrow{Latex}},mark=at position 0.84 with {\arrow{Latex}}}]
+      (-2.0,0) -- (0.35,0) arc (180:0:0.35) -- (2.0,0) arc (0:180:2.0);
     \fill (0.7,0) circle (1.8pt) node[below] {$\omega$};
     \node[red!75!black,above] at (0.7,0.35) {\scriptsize$\gamma_\varepsilon$};
     \node[red!75!black,above right] at (1.3,1.45) {$\Gamma_R$};
     \node[blue!75!black] at (-1.05,-0.55) {$\times$};
     \node[blue!75!black] at (1.05,-0.55) {$\times$};
     \node[blue!75!black,right] at (1.1,-0.6) {\scriptsize$z_+$};
-    \node[below] at (0,-1.4) {(a) 積分路 $\mathcal C_{\varepsilon,R}$ と極 $z_\pm\in\mathbb H_-$};
+    \node[blue!75!black,left] at (-1.1,-0.6) {\scriptsize$z_-$};
+    \node[below] at (0,-1.5) {(a) 積分路 $\mathcal C_{\varepsilon,R}$ と極 $z_\pm\in\mathbb H_-$};
   \end{scope}
   \begin{scope}[shift={(2.9,-0.2)}]
+    \fill[gray!20] (1.762,-0.95) rectangle (2.212,2.0);
     \draw[->] (-0.2,0) -- (4.1,0) node[right] {$\omega$};
     \draw[->] (0,-0.95) -- (0,2.1);
-    \draw[dashed,gray] (2.0,-0.95) -- (2.0,2.0) node[above] {$\omega_0$};
-    \draw[red!75!black,thick,domain=0.2:3.8,samples=80] plot (\x,{1.65*(0.45*\x)/((\x*\x-4)^2+0.2*\x*\x)});
+    \draw[densely dotted,gray] (2.0,-0.95) -- (2.0,2.0) node[above] {$\omega_0$};
+    \draw[red!75!black,thick,domain=0:3.8,samples=160] plot (\x,{1.65*(0.45*\x)/((\x*\x-4)^2+0.2*\x*\x)});
     \node[red!75!black,right] at (2.2,1.6) {\scriptsize$\Im\chi(\omega)$ (吸収)};
-    \draw[blue!75!black,thick,domain=0.2:3.8,samples=80] plot (\x,{0.45*(4-\x*\x)/((\x*\x-4)^2+0.2*\x*\x)});
-    \node[blue!75!black,right] at (2.35,-0.55) {\scriptsize$\Re\chi(\omega)$ (異常分散)};
-    \node[below] at (2.0,-1.2) {(b) Lorentz 振動子の分散・吸収曲線};
+    \draw[blue!75!black,thick,dashed,domain=0:3.8,samples=160] plot (\x,{1.65*(4-\x*\x)/((\x*\x-4)^2+0.2*\x*\x)});
+    \node[blue!75!black,right] at (2.45,-0.85) {\scriptsize$\Re\chi(\omega)$ (分散)};
+    \node[below] at (2.0,-1.3) {(b) Lorentz 振動子の分散・吸収曲線};
   \end{scope}
 \end{tikzpicture}
-\caption{Kramers--Kronig 関係の複素積分路（左）と Lorentz 振動子模型の異常分散・吸収スペクトル（右）．}\label{fig:40b-kramers-kronig}
+\caption{Kramers--Kronig 関係の複素積分路（左）と Lorentz 振動子模型の分散・吸収スペクトル（右；灰色の帯は異常分散の範囲 $|\omega^2-\omega_0^2|<\gamma\omega_0$）．}\label{fig:40b-kramers-kronig}
 \end{figure}
 
-\begin{remark}[古典電磁波から幾何光学・量子光学へ]
-正の角振動数 $\omega>0$ に対し複素屈折率 $n(\omega)\defeq\sqrt{\varepsilon(\omega)}=\sqrt{1+\chi(\omega)}\eqdef n_r(\omega)+\ii\kappa(\omega)$（$\omega>0$ で $n_r,\kappa\ge 0$ となる分枝；上半平面で $\sqrt{1}=1$ の分枝に接続する）をとると，線形媒質中の単色平面波 $e^{\ii(\mathbf k\cdot\mathbf x-\omega t)}$ は分散関係 $k^2=\omega^2\varepsilon(\omega)$（進行方向 $z$ に沿う減衰波として $k=\omega(n_r+\ii\kappa)$）を満たす．したがって $n_r^2-\kappa^2=\Re\varepsilon$ および $2n_r\kappa=\Im\varepsilon$ より
+\begin{remark}[複素屈折率と吸収の和則]
+$\omega>0$ で $\Im\chi(\omega)\ge0$ である媒質では，\textbf{複素屈折率}\index{ふくそくっせつりつ@複素屈折率} $n(\omega)\defeq\sqrt{\varepsilon(\omega)}\eqdef n_r(\omega)+\ii\kappa(\omega)$ を $n_r,\kappa\ge 0$ の分枝にとれる．例~\ref{ex:40-plane-wave} の計算で $\mathbf D=\varepsilon(\omega)\mathbf E$，$\mathbf H=\mathbf B$ とすれば，媒質中の横波の単色平面波 $e^{\ii(\mathbf k\cdot\mathbf x-\omega t)}$ は分散関係 $k^2=\omega^2\varepsilon(\omega)$ を満たし，進行方向に減衰する波は $k=\omega(n_r+\ii\kappa)$ をもつ．したがって $n_r^2-\kappa^2=\Re\varepsilon$ および $2n_r\kappa=\Im\varepsilon$ より
 \[
 n_r(\omega)=\sqrt{\frac{|\varepsilon(\omega)|+\Re\varepsilon(\omega)}{2}},\qquad \kappa(\omega)=\sqrt{\frac{|\varepsilon(\omega)|-\Re\varepsilon(\omega)}{2}}
 \]
-が得られ，位相速度は $\omega/\Re k=1/n_r(\omega)$，振幅の空間減衰率は $\Im k=\omega\kappa(\omega)$ で与えられる．すなわち吸収域（$\Im\varepsilon(\omega)>0$）では位相速度・減衰率ともに複素誘電率の実部 $\Re\varepsilon$ と虚部 $\Im\varepsilon$ の双方に依存し，実屈折率が $n_r=\sqrt{\Re\varepsilon}$ に帰着するのは透明域（$\Im\varepsilon=0$ かつ $\Re\varepsilon>0$）に限られる．また高振動数極限 $\omega\to\infty$ で $\chi(\omega)=-\omega_{\mathrm p}^2/\omega^2+O(\omega^{-3})$ となり光線極限（\S\ref{subsec:40-geometric-optics}）へ移行する一方，吸収係数 $\Im\chi(\omega)$ の周波数積分の和則 $\int_0^\infty\omega\Im\chi(\omega)\,\dd\omega=\frac{\pi}{2}\omega_{\mathrm p}^2$（演習~\ref{ex:40b-end-kk-sumrule}）は量子力学における Thomas--Reiche--Kuhn の振動子強度和則（\chref{ch:59}）と直接対応する．
+が得られ，位相速度は $\omega/\Re k=1/n_r(\omega)$，振幅の空間減衰率は $\Im k=\omega\kappa(\omega)$ で与えられる．吸収域（$\Im\varepsilon(\omega)>0$）ではどちらも $\Re\varepsilon$ と $\Im\varepsilon$ の双方に依存し，$n_r=\sqrt{\Re\varepsilon}$ に帰着するのは透明域（$\Im\varepsilon=0$ かつ $\Re\varepsilon>0$）に限られる．
+
+Lorentz 振動子模型では，$\omega\to\infty$ で $\chi(\omega)=-\omega_{\mathrm p}^2/\omega^2+O(\omega^{-3})$ となって媒質の応答は消える．その係数は吸収の和則 $\int_0^\infty\omega\Im\chi(\omega)\,\dd\omega=\frac{\pi}{2}\omega_{\mathrm p}^2$ を定める（演習~\ref{ex:40b-end-kk-sumrule}）．量子力学でこれにあたるのは，振動子強度についての Thomas--Reiche--Kuhn の和則である．
 \end{remark}
