@@ -9,6 +9,8 @@
 とする（径数の取り替えで不変）．固有時で径数付けたとき $u\defeq\dot\gamma$（$\eta(u,u)=-1$）を \textbf{4 元速度}という．
 \end{definition}
 
+物理的には，固有時は世界線に沿って運ばれる時計の経過時間である（加速の影響を受けない理想的な時計を考える）．
+
 \begin{theorem}[時間的直線は最長]\label{thm:39-twin}
 $p\ll q$ とし，$\gamma$ を $p$ から $q$ への時間的世界線とすると
 \[
@@ -17,15 +19,15 @@ $p\ll q$ とし，$\gamma$ を $p$ から $q$ への時間的世界線とする�
 等号は $\gamma$ が（径数を除いて）線分 $[p,q]$ のときに限る．
 \end{theorem}
 \begin{proof}
-$u\defeq(q-p)/\|q-p\|$ とし，$t(s)\defeq-\eta(u,\gamma(s)-p)$（$u$ に沿う「時刻」）とおく．逆 Cauchy--Schwarz 不等式（定理~\ref{thm:39-reverse-cs}）から $\dot t=-\eta(u,\dot\gamma)\ge\|u\|\|\dot\gamma\|=\|\dot\gamma\|$．積分して $\tau(\gamma)\le t(b)-t(a)=-\eta(u,q-p)=\|q-p\|$．等号は，ほとんどすべての $s$ で $\dot\gamma\parallel u$ のときで，このとき $\gamma$ は線分の径数付けである．
+$u\defeq(q-p)/\|q-p\|$ とし，$t(s)\defeq-\eta(u,\gamma(s)-p)$（$u$ に沿う「時刻」）とおく．逆 Cauchy--Schwarz 不等式（定理~\ref{thm:39-reverse-cs}）から $\dot t=-\eta(u,\dot\gamma)\ge\|u\|\|\dot\gamma\|=\|\dot\gamma\|$．積分して $\tau(\gamma)\le t(b)-t(a)=-\eta(u,q-p)=\|q-p\|$．等号は，ほとんどすべての $s$ で $\dot\gamma\parallel u$，すなわち $\dot\gamma=\dot t\,u$ のときで，このとき $\gamma(s)=p+t(s)u$（$\dot t>0$）は線分の径数付けである．
 \end{proof}
 
 \begin{corollary}[双子のパラドックス]\label{cor:39-twin}
-慣性運動をする双子の一方 A（世界線 $[p,q]$）と，別の世界線 $\gamma$ を経て再会する B について，B の経過時間は A の経過時間以下で，B が加速した（$\gamma$ が直線でない）ならば真に短い．
+慣性運動をする双子の一方 A（世界線 $[p,q]$）と，別の世界線 $\gamma$ を経て再会する B について，B の経過時間は A の経過時間以下で，B が加速した（$\gamma$ が直線でない）ならば真に短い（図~\ref{fig:39-minkowski-twin}(b)）．
 \end{corollary}
 
 \begin{proposition}[時間の遅れと長さの収縮]\label{prop:39-dilation}
-慣性系 $S$ に対して速度 $\mathbf v$（$|\mathbf v|<1$）で等速運動する時計の固有時は，$S$ の座標時間 $\Delta t$ について $\Delta\tau=\Delta t\sqrt{1-|\mathbf v|^2}=\Delta t/\gamma$（$\gamma\defeq(1-|\mathbf v|^2)^{-1/2}$）．$S$ に対して速度 $\mathbf v$ で動く慣性系 $S'$ で静止し，$\mathbf v$ に平行な長さ $\ell_0$ の棒の，$S$ の同時刻面での長さは $\ell_0/\gamma$（$\mathbf v$ に垂直な方向の長さは変わらない）．
+慣性系 $S$ に対して速度 $\mathbf v$（$|\mathbf v|<1$）で等速運動する時計の固有時は，$S$ の座標時間 $\Delta t$ について $\Delta\tau=\Delta t\sqrt{1-|\mathbf v|^2}=\Delta t/\gamma$（$\gamma\defeq(1-|\mathbf v|^2)^{-1/2}$）．$S$ に対して速度 $\mathbf v$ で動く慣性系 $S'$ で静止した，$\mathbf v$ に平行な長さ $\ell_0$ の棒を，$S$ の同時刻面で測った長さは $\ell_0/\gamma$ である（$\mathbf v$ に垂直な方向の長さは変わらない）．
 \end{proposition}
 \begin{proof}
 時計の世界線 $\sigma(t)=(t,\mathbf x_0+\mathbf vt)$ で $\|\dot\sigma\|=\sqrt{1-|\mathbf v|^2}$．長さ：$\mathbf v=v\mathbf e_1$ とし，棒の両端の世界線を $S'$ で $x'=0$, $x'=\ell_0$ とする．Lorentz 変換 $x'=\gamma(x-vt)$ から，$S$ の同時刻 $t$ での両端は $x=vt$ と $x=vt+\ell_0/\gamma$．$\mathbf e_1$ 方向のブーストは $x^2,x^3$ を変えないので，$\mathbf v$ に垂直な方向の長さは変わらない．
@@ -33,38 +35,46 @@ $u\defeq(q-p)/\|q-p\|$ とし，$t(s)\defeq-\eta(u,\gamma(s)-p)$（$u$ に沿う
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,scale=0.86]
-  % Left: tilted axes and calibration hyperbola
-  \begin{scope}[shift={(-3.8,0)}]
-    \draw[->] (-0.4,0) -- (3.0,0) node[right] {$x$};
-    \draw[->] (0,-0.4) -- (0,3.2) node[above] {$ct$};
-    \draw[dashed,gray] (0,0) -- (2.7,2.7) node[above right] {$ct=x$};
-    \draw[->,blue!75!black,thick] (0,0) -- (1.45,2.9) node[above] {$ct'$};
-    \draw[->,blue!75!black,thick] (0,0) -- (2.7,1.35) node[right] {$x'$};
-    \draw[red!75!black,thick,domain=-1.1:1.35,samples=40] plot ({sinh(\x)},{cosh(\x)});
-    \draw[red!75!black,thick,domain=-0.38:1.05,samples=40] plot ({cosh(\x)},{sinh(\x)});
-    \fill[blue!75!black] (0.577,1.155) circle (2pt) ;
-    \draw[thin,blue!75!black] (0.53,1.19) -- (-0.55,1.95) node[above] {\scriptsize$\tau'=1$};
-    \fill[blue!75!black] (1.155,0.577) circle (2pt) node[below right=1pt] {\scriptsize$x'=1$};
-    \draw[dotted] (0.577,1.155) -- (0,1.155) node[left] {\scriptsize$\gamma$};
-    \node[below] at (1.2,-0.55) {(a) 同時刻面の傾きと較正双曲線};
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % (a) v=1/2, gamma=1.1547．目盛り 1 の長さは 1.8
+  \begin{scope}[shift={(-4.2,0)}]
+    \draw[->] (-0.4,0) -- (3.6,0) node[right] {$x$};
+    \draw[->] (0,-0.4) -- (0,3.7) node[above] {$t$};
+    \draw[dashed,gray] (0,0) -- (3.45,3.45) node[above] {$t=x$};
+    \draw[->,blue!75!black,thick] (0,0) -- (1.75,3.5) node[above] {$t'$};
+    \draw[->,blue!75!black,thick] (0,0) -- (3.5,1.75) node[right] {$x'$};
+    \draw[red!75!black,thick,domain=-0.2:1.08,samples=40] plot ({1.8*sinh(\x)},{1.8*cosh(\x)});
+    \draw[red!75!black,thick,domain=-0.2:1.08,samples=40] plot ({1.8*cosh(\x)},{1.8*sinh(\x)});
+    % S' の同時刻面 t'=1（双曲線の接線）
+    \draw[blue!75!black,densely dashed] (0,1.559) -- (3.5,3.309) node[right,yshift=-2pt] {\footnotesize$t'=1$};
+    \draw[densely dotted,thick] (1.039,2.078) -- (0,2.078) node[left] {\footnotesize$\gamma$};
+    \node[left] at (0,1.5) {\footnotesize$1/\gamma$};
+    \fill[blue!75!black] (1.039,2.078) circle (2pt);
+    \fill (0,1.559) circle (1.6pt);
+    \fill[blue!75!black] (2.078,1.039) circle (2pt);
+    \node[blue!75!black,right] at (2.12,0.85) {\footnotesize$x'=1$};
+    \node[below] at (1.5,-0.55) {(a) 同時刻面の傾きと較正双曲線};
   \end{scope}
-  % Right: twin paradox
-  \begin{scope}[shift={(3.4,0)}]
-    \draw[->] (-0.4,0) -- (2.6,0) node[right] {$x$};
-    \draw[->] (0,-0.4) -- (0,3.2) node[above] {$ct$};
-    \draw[dashed,gray] (0,0) -- (2.2,2.2);
-    \fill (0,0.3) circle (2pt) node[left] {$p$};
-    \fill (0,2.7) circle (2pt) node[left] {$q$};
-    \draw[blue!75!black,very thick,->] (0,0.3) -- (0,2.7) node[midway,left] {A (慣性)};
-    \draw[red!75!black,thick] (0,0.3) -- (0.95,1.5) -- (0,2.7);
-    \node[red!75!black,right] at (0.95,1.5) {B (加速)};
-    \node[below] at (1.1,-0.55) {(b) 双子のパラドックス $\tau(\gamma)<\|q-p\|$};
+  % (b) B は速さ 0.6 で往復
+  \begin{scope}[shift={(3.3,0)}]
+    \draw[->] (-0.4,0) -- (3.0,0) node[right] {$x$};
+    \draw[->] (0,-0.4) -- (0,3.7) node[above] {$t$};
+    \draw[dashed,gray] (0,0.4) -- (1.8,2.2) node[right] {\footnotesize 光};
+    \draw[blue!75!black,very thick,->] (0,0.4) -- (0,1.95);
+    \draw[blue!75!black,very thick] (0,1.8) -- (0,3.2);
+    \draw[red!75!black,thick,->] (0,0.4) -- (0.504,1.24);
+    \draw[red!75!black,thick,->] (0.42,1.1) -- (0.84,1.8) -- (0.336,2.64);
+    \draw[red!75!black,thick] (0.42,2.5) -- (0,3.2);
+    \fill (0,0.4) circle (2pt) node[left] {$p$};
+    \fill (0,3.2) circle (2pt) node[left] {$q$};
+    \node[blue!75!black,left] at (-0.05,1.8) {A（慣性）};
+    \node[red!75!black,right] at (0.45,2.85) {B（加速）};
+    \node[below] at (1.1,-0.55) {(b) 双子の世界線};
   \end{scope}
 \end{tikzpicture}
-\caption{Minkowski 時空図における同時刻面の傾き・較正双曲線（左）と双子のパラドックス（右）．同時刻超平面 $t'=0$ の傾きにより，双方の慣性系から互いの時計が遅れて見えることが幾何学的に無矛盾となる．}\label{fig:39-minkowski-twin}
+\caption{(a) $S$ に対して速度 $v=\frac12$ で動く慣性系 $S'$ の軸と，較正双曲線 $t^2-x^2=\pm1$．$S'$ の時計 $x'=0$ が $t'=1$ を指す事象の $S$ での時刻は $\gamma$，$S'$ の同時刻面 $t'=1$ が $S$ の時計 $x=0$ と交わる事象の時刻は $1/\gamma$ である．(b) B の固有時は A の固有時 $\|q-p\|$ より短い．}\label{fig:39-minkowski-twin}
 \end{figure}
 
 \begin{remark}
-時間の遅れと長さの収縮は，「動く時計が遅れる」という物理的な機構ではなく，Minkowski 計量と同時刻面の選び方（慣性系の選択）の幾何学的な帰結である．宇宙線のミューオンの寿命の延長や，GPS 衛星の時計の補正（一般相対論の効果と合わせて）として実験的に確かめられている．
+時間の遅れと長さの収縮は，「動く時計が遅れる」という物理的な機構ではなく，Minkowski 計量と同時刻面の選び方（慣性系の選択）の幾何学的な帰結である．遅れは双方から見える：$S$ で静止した時計 $x=0$ は $S'$ の時刻 $t'$ に $t=t'/\gamma$ を指し，$S'$ で静止した時計 $x'=0$ は $S$ の時刻 $t$ に $t'=t/\gamma$ を指す．$S$ は $t$ が一定の面で，$S'$ は $t-vx$ が一定の面で時計を比べており，比べる事象の組が違うので矛盾しない（図~\ref{fig:39-minkowski-twin}(a)）．時間の遅れは，宇宙線のミューオンの寿命の延長や，GPS 衛星の時計の補正（一般相対論の効果と合わせて）によって確かめられている．
 \end{remark}
