@@ -1387,3 +1387,47 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch20 s07 は `rem:18-corners` を引ける．(2) ch18 の「Lie 環（Lie 代数）」と ch22 の「Lie 代数」の用語は著者の判断待ち
 - **次セッション開始地点**: `ch19` 親ファイルの `\input` 順（`ch07/s07.tex` を含む）の Agent 2 から開始
+
+### Batch 71: `ch19/s00.tex`・`ch07/s07.tex`・`ch19/s01.tex`〜`ch19/s04.tex`（印刷順；第 19 章 導入・完全列と分裂・加法圏とアーベル圏・鎖複体・蛇の補題・導来関手）
+- **実行者**: Claude（ブランチ `review/claude-ch19`．各担当は独立したサブエージェントで実行）
+- **Open Issues (ch19)**: 0 件（API で実測確認済み）
+- **Base Commit**: 79bc436（`review/claude-ch18` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch19_homological_algebra.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`ch19/s00`: 10 行；`ch07/s07`: 37 行，labels 3；`s01`: 86 行，labels 5；`s02`: 59 行，labels 3；`s03`: 94 行，labels 7；`s04`: 146 行，labels 8）．新設ラベル：`ex:19-injective-resolution`
+- **主な修正**: 正則列の条件を「$f_k$ 倍写像が単射」に（零因子の定義は $0$ を含まないので $f_k=0$ が許され，Koszul 複体の定理が偽になっていた）／ベクトル束の圏がアーベル圏でない理由／「差は $M$ 上 $0$ に持ち上がる」などの証明の文／ch36 の例は群でなく Lie 環のコホモロジー／非可換環上のテンソル積の右完全性／導来関手の複体に $M$ の項を含めないこと
+- **重複の整理**: 加法圏・アーベル圏の定義は `ch19/s01` に，五項補題は `ch19/s03` に一本化（`lem:07-five` は `lem:19-five` と同じ補題に付けて残した）．例と同じ内容だった `ex:07-s7-split-Z` は $0\to\Z/m\to\Z/mn\to\Z/n\to0$ の分裂条件に差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `Ext^1` が拡大を分類することの引用元 [M25] の該当箇所は確認できていない（97 頁以降を読めていない）．規約文書（Drive）は未参照
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch07 s00 の「完全系列・分裂・加法圏は ch19 冒頭へ接続」と ch07 s99 の [M25] の項は，内容が ch19 にあるので古い．(2) ch19 は「完全列」にそろえた．ch20・ch21 などには「完全系列」も混在する
+- **次セッション開始地点**: Batch 72（下記，完了）
+
+### Batch 72: `ch19/s05.tex`・`ch19/s06.tex`・`ch19/s99.tex`（二重複体とスペクトル系列・導来圏と三角圏・物理的解釈・注意と反例・章末演習・文献）【ch19 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch19`）
+- **Open Issues (ch19)**: 0 件（API で実測確認済み）
+- **Base Commit**: 79bc436
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch19_homological_algebra.tex`)**: Batch 71 と同じビルドで確認．`STATIC_CHECK_OK`（`s05`: 170 行，labels 11；`s06`: 76 行，labels 5；`s99`: 58 行，labels 4）．新設ラベル：`def:19-double-complex`, `def:19-filtered`, `def:19-spectral`, `ex:19-d2`, `cor:19-one-row`, `prop:19-balancing`, `def:19-mapping-cone`
+- **主な修正**: 「拘束が独立でなければ $H_1\ne0$」は一般に偽（$\phi=x^2$）なので冗長な拘束に限定／写像錐の連結準同型の「負号を除く」を削除（証明の計算では負号は出ない）／観測量の代数はゴースト数 $0$ のコホモロジー／BV の複体には負の次数があり収束の条件はそのままでは満たされない／フィルトレーションの添字が負のときの規約／ch88・ch89 に導来圏があるとした参照を ch84・ch90 に／使用文献の [M25] からスペクトル系列を外した（同書は序文でスペクトル系列を使わないと述べている）
+- **証明の追加**: Ext の二通りの計算（`prop:19-balancing`．引用ですませていた）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 導来圏の節の [M25] の引用箇所は 97 頁以降で，確認できていない
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch20`（親ファイルの `\input` 順）の Agent 2 から開始
