@@ -3,29 +3,85 @@
 \begin{definition}
 \index{ぜんそう@前層}\index{せつだん@切断}\index{せいげんしゃぞう@制限写像}\index{そう@層}%
 \textbf{前層} $F$ とは関手 $F\colon\mathrm{Op}(X)^\op\to\cat{Ab}$ をいう：各開集合 $U$ にアーベル群 $F(U)$（\textbf{切断}の群）を，$V\subset U$ に\textbf{制限写像} $F(U)\to F(V)$, $s\mapsto s|_V$ を対応させ，$s|_U=s$, $(s|_V)|_W=s|_W$ を満たす．$F(X)$ を $\Gamma(X,F)$ とも書く．前層の射は自然変換である．
+
 前層 $F$ が\textbf{層}であるとは，任意の開集合 $U$ と開被覆 $U=\bigcup_iU_i$ について次が成り立つことをいう：
 \begin{align*}
 &\text{(S1)（局所性）}&&s,t\in F(U),\ s|_{U_i}=t|_{U_i}\ (\forall i)\ \Longrightarrow\ s=t,\\
 &\text{(S2)（貼り合わせ）}&&s_i\in F(U_i),\ s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}\ (\forall i,j)\\
 &&&\quad\Longrightarrow\ \exists s\in F(U)\ \ s|_{U_i}=s_i\ (\forall i).
 \end{align*}
-すなわち $F(U)\to\prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_i\cap U_j)$ が等化子である．層の圏を $\cat{Sh}(X)$，前層の圏を $\cat{PSh}(X)$ と書く．
+すなわち $F(U)\to\prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_i\cap U_j)$ が等化子である．
+
+前層の圏を $\cat{PSh}(X)$，層のなす充満部分圏を $\cat{Sh}(X)$ と書く．
 \end{definition}
+
+$\emptyset$ の空な被覆に (S1)(S2) を適用すると，層では $F(\emptyset)=0$ である（集合に値をとる層では一点）．
 
 \begin{example}\label{ex:21-sheaves}
 \begin{enumerate}[label=(\arabic*)]
-  \item 位相空間 $Y$ について $U\mapsto C(U,Y)$ は（集合に値をとる）層である：連続写像は局所的に定まり，開被覆上で一致する連続写像は貼り合わされる（貼り合わせた写像は各 $U_i$ 上で連続なので連続）．特に連続関数の層 $\mathcal C_X$，可微分多様体上の滑らかな関数の層 $\mathcal C^\infty_M$，微分 $k$ 形式の層 $\Omega^k_M$，\textbf{複素多様体}\index{ふくそたようたい@複素多様体}（局所座標変換が正則写像である多様体；特に $\C$ の開集合）上の正則関数の層（\chref{ch:04}）は層である．
-  \item \textbf{定数前層}\index{ていすうぜんそう@定数前層}（空でない開集合 $U$ に $A$，$U=\emptyset$ に $0$ を対応させ，空でない開集合間の制限を恒等写像とする前層；$A$ はアーベル群）は一般に層でない：交わらない二つの開集合上の異なる値は貼り合わされない．前層をそれに最も近い層へ移す操作を\textbf{層化}（後の定理~\ref{thm:21-sheafification} で定義する）といい，定数前層の層化 $A_X$ は各点の近傍で定値となる局所定数関数 $U\to A$（\chref{ch:08} \S\ref{sec:08-diff}）の層である（\textbf{定数層}\index{ていすうそう@定数層}）．
+  \item 位相空間 $Y$ について $U\mapsto C(U,Y)$ は（集合に値をとる）層である：連続写像は局所的に定まり，開被覆上で一致する連続写像は貼り合わされる（貼り合わせた写像は各 $U_i$ 上で連続なので連続）．
+
+  連続性や滑らかさは局所的な条件なので，同様に連続関数の層 $\mathcal C_X$，可微分多様体上の滑らかな関数の層 $\mathcal C^\infty_M$，微分 $k$ 形式の層 $\Omega^k_M$，ベクトル束 $E\to M$ の滑らかな切断の層 $U\mapsto\Gamma(E|_U)$，\textbf{複素多様体}\index{ふくそたようたい@複素多様体}（局所座標変換が正則写像である多様体；特に $\C$ の開集合）上の正則関数の層（\chref{ch:04}）は層である．
+  \item \textbf{定数前層}\index{ていすうぜんそう@定数前層}（空でない開集合 $U$ に $A$，$U=\emptyset$ に $0$ を対応させ，空でない開集合間の制限を恒等写像とする前層；$A$ はアーベル群）は一般に層でない：交わらない二つの開集合上の異なる値は貼り合わされない．
+
+  前層をそれに最も近い層へ移す操作を\textbf{層化}（後の定理~\ref{thm:21-sheafification} で定義する）といい，定数前層の層化 $A_X$ は各点の近傍で定値となる局所定数関数 $U\to A$（\chref{ch:08} \S\ref{sec:08-diff}）の層である（\textbf{定数層}\index{ていすうそう@定数層}）．
   \item 点 $x\in X$（一点の包含写像を $i_x\colon\{x\}\hookrightarrow X$ と書く）とアーベル群 $A$ について，$U\ni x$ ならば $A$，そうでなければ $0$ とする層（後の \S\ref{sec:21-2} の順像の記法で $(i_x)_*A$ と書く）を\textbf{摩天楼層}\index{まてんろうそう@摩天楼層}という．
 \end{enumerate}
 \end{example}
+
+各開集合 $U$ に単位的環 $\mathcal R(U)$ を対応させ，制限写像が単位的環準同型である層 $\mathcal R$ を\textbf{環の層}\index{かんのそう@環の層}という．環の層 $\mathcal R$ に対して各 $F(U)$ が $\mathcal R(U)$-加群で制限写像が $(r|_V)(s|_V)=(rs)|_V$（$V\subset U$, $r\in\mathcal R(U)$, $s\in F(U)$）を満たす層 $F$ を \textbf{$\mathcal R$ 加群の層}\index{Rかぐんのそう@$\mathcal R$ 加群の層}という．例えば $\mathcal C^\infty_M$ は環の層，$\Omega^k_M$ とベクトル束の切断の層は $\mathcal C^\infty_M$ 加群の層である．
 
 \begin{definition}[茎と芽]
 \index{くき@茎}\index{め@芽}\index{じゅんきょくげん@順極限}%
 前層 $F$ の点 $x$ における\textbf{茎}を $F_x=\colim_{U\ni x}F(U)$（$x$ の開近傍の逆包含関係による有向集合上の有向余極限，すなわち\textbf{順極限}；\chref{ch:06} 例~\ref{ex:06-limits}(4)）とし，$s\in F(U)$ の $F_x$ における像を $s$ の\textbf{芽} $s_x$ という．すなわち $F_x$ は $x$ の開近傍 $U$ と $s\in F(U)$ の対 $(U,s)$ の，「$x$ のある開近傍で制限が一致する」という同値関係による類の集合である．
 \end{definition}
 
-各開集合 $U$ に単位的環 $\mathcal R(U)$ を対応させ，制限写像が単位的環準同型である層 $\mathcal R$ を\textbf{環の層}\index{かんのそう@環の層}といい，環の層 $\mathcal R$ に対して各 $F(U)$ が $\mathcal R(U)$-加群で制限写像が $(r|_V)(s|_V)=(rs)|_V$（$V\subset U$, $r\in\mathcal R(U)$, $s\in F(U)$）を満たす層 $F$ を \textbf{$\mathcal R$ 加群の層}\index{Rかぐんのそう@$\mathcal R$ 加群の層}という．
+有向集合 $D$ の部分集合 $E$ が，任意の $d\in D$ に対し $d\le e$ となる $e\in E$ をもつとき\textbf{共終}\index{きょうしゅう@共終}であるという．共終部分集合上の順極限はもとの順極限と同型になるので，$F_x$ は $x$ の開近傍からなる近傍基だけを用いて計算できる．
+
+層の貼り合わせ公理と茎・芽の幾何学的イメージを図~\ref{fig:21-sheaf-stalk} に示す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+  \begin{scope}[xshift=-3.6cm]
+    \node[font=\small\bfseries] at (0,-1.65) {(a) 層の貼り合わせ公理};
+    \draw[thick] (-2.3,-0.65) -- (2.3,-0.65) node[right] {\scriptsize $X$};
+    \draw[line width=3pt,blue!60] (-2.0,-0.65) -- (0.6,-0.65);
+    \draw[line width=3pt,red!60,opacity=0.7] (-0.6,-0.65) -- (2.0,-0.65);
+    \node[below,blue!75!black,font=\scriptsize] at (-1.45,-0.72) {$U_i$};
+    \node[below,red!75!black,font=\scriptsize] at (1.45,-0.72) {$U_j$};
+    \node[below,purple!80!black,font=\scriptsize] at (0,-0.72) {$U_i\cap U_j$};
+    \draw[dashed,gray!55] (-0.6,-0.65) -- (-0.6,1.12);
+    \draw[dashed,gray!55] (0.6,-0.65) -- (0.6,1.12);
+    \draw[very thick,blue!75!black] (-2.0,0.45) .. controls (-1.3,1.25) and (-0.9,0.75) .. (-0.6,0.90)
+      .. controls (-0.2,1.10) and (0.2,1.10) .. (0.6,0.95);
+    \draw[very thick,red!75!black,dashed] (-0.6,0.90) .. controls (-0.2,1.10) and (0.2,1.10) .. (0.6,0.95)
+      .. controls (1.1,0.75) and (1.5,1.35) .. (2.0,0.65);
+    \node[above,blue!75!black,font=\scriptsize] at (-1.60,1.02) {$s_i\in F(U_i)$};
+    \node[above,red!75!black,font=\scriptsize] at (1.60,1.10) {$s_j\in F(U_j)$};
+    \node[above,purple!80!black,font=\scriptsize] at (0,1.32) {$s_i=s_j$};
+  \end{scope}
+  \begin{scope}[xshift=3.4cm]
+    \node[font=\small\bfseries] at (0,-1.65) {(b) 茎 $F_x$ と芽 $s_x=t_x$};
+    \draw[thick] (-2.2,-0.65) -- (2.2,-0.65) node[right] {\scriptsize $X$};
+    \draw[line width=2.5pt,gray!45] (-1.7,-0.65) -- (1.7,-0.65);
+    \draw[line width=3pt,blue!65] (-0.75,-0.65) -- (0.75,-0.65);
+    \fill (0,-0.65) circle (2pt) node[below=2.5pt,font=\scriptsize] {$x$};
+    \node[below,blue!75!black,font=\scriptsize] at (0.55,-0.75) {$V$};
+    \node[below,gray!70!black,font=\scriptsize] at (1.55,-0.75) {$U$};
+    \draw[thick,purple!80!black,dashed] (0,-0.65) -- (0,1.85) node[above,font=\scriptsize] {茎 $F_x$};
+    \draw[very thick,blue!75!black] (-1.7,1.45) .. controls (-1.1,1.05) and (-0.9,0.85) .. (-0.75,0.85)
+      -- (0.75,0.85) .. controls (1.0,0.85) and (1.3,1.25) .. (1.7,1.40);
+    \draw[very thick,red!75!black,dashed] (-1.7,0.20) .. controls (-1.1,0.55) and (-0.9,0.85) .. (-0.75,0.85)
+      -- (0.75,0.85) .. controls (1.0,0.85) and (1.3,0.45) .. (1.7,0.25);
+    \fill[purple!80!black] (0,0.85) circle (2.3pt);
+    \node[right,purple!80!black,font=\scriptsize] at (0.05,0.10) {$s_x=t_x$};
+    \node[left,blue!75!black,font=\scriptsize] at (-1.7,1.45) {$s$};
+    \node[left,red!75!black,font=\scriptsize] at (-1.7,0.20) {$t$};
+  \end{scope}
+\end{tikzpicture}
+\caption{層の貼り合わせ公理と茎・芽の幾何学的イメージ．(a) 重複領域 $U_i\cap U_j$ で一致する局所切断 $s_i,s_j$ は $U_i\cup U_j$ 上の切断 $s$ に一意に貼り合わされる．(b) 点 $x$ の十分小さい近傍 $V$ で一致する切断 $s,t$ は茎 $F_x$ の同じ芽 $s_x=t_x$ を定める．$x$ での値が等しいだけでは芽は一致しない．}\label{fig:21-sheaf-stalk}
+\end{figure}
 
 \begin{lemma}\label{lem:21-stalk}
 $F$ を層とする．
@@ -37,9 +93,15 @@ $F$ を層とする．
 \end{lemma}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-  \item[(1)] 各 $x$ の開近傍 $U_x\subset U$ で $s|_{U_x}=t|_{U_x}$ なので (S1) から．
-  \item[(3)] $\varphi(s)_x=\varphi_x(s_x)=\psi_x(s_x)=\psi(s)_x$ と (1)．
-  \item[(2)] $\Leftarrow$ を示す．\emph{単射}：$\varphi(s)=0$ ならば $\varphi_x(s_x)=0$ から $s_x=0$ がすべての $x$ で成り立ち，(1) から $s=0$．\emph{全射}：$t\in G(U)$ について，各 $x$ で $t_x=\varphi_x(\sigma)$ となる芽をとると，$x$ の開近傍 $U_x\subset U$ と $s^x\in F(U_x)$ で $\varphi(s^x)=t|_{U_x}$ となるものがある（芽の一致は開近傍での一致）．$\varphi(s^x)$ と $\varphi(s^y)$ は $U_x\cap U_y$ 上で一致し，単射性から $s^x$ と $s^y$ も一致する．(S2) で貼り合わせた $s$ について $\varphi(s)$ と $t$ は局所的に一致するので等しい．逆射は各 $U$ での逆写像で与えられ，自然である．
+  \item 各 $x$ の開近傍 $U_x\subset U$ で $s|_{U_x}=t|_{U_x}$ なので (S1) から．
+  \item $\Leftarrow$ を示す．
+
+  \emph{単射.} $\varphi(s)=0$ ならば $\varphi_x(s_x)=0$ から $s_x=0$ がすべての $x$ で成り立ち，(1) から $s=0$．
+
+  \emph{全射.} $t\in G(U)$ について，各 $x$ で $t_x=\varphi_x(\sigma)$ となる芽をとると，$x$ の開近傍 $U_x\subset U$ と $s^x\in F(U_x)$ で $\varphi(s^x)=t|_{U_x}$ となるものがある（芽の一致は開近傍での一致）．$\varphi(s^x)$ と $\varphi(s^y)$ は $U_x\cap U_y$ 上で一致し，単射性から $s^x$ と $s^y$ も一致する．(S2) で貼り合わせた $s$ について $\varphi(s)$ と $t$ は局所的に一致するので等しい．
+
+  逆射は各 $U$ での逆写像で与えられ，自然である．
+  \item $\varphi(s)_x=\varphi_x(s_x)=\psi_x(s_x)=\psi(s)_x$ と (1)．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -53,63 +115,31 @@ F^+(U)=\Bigl\{s\colon U\to\bigsqcup_{x\in U}F_x\ \Bigm|\ \begin{array}{l}s(x)\in
 \end{theorem}
 \begin{proof}
 $F^+$ が層であることは，条件が各点の近傍についての局所的な条件であることから明らか（関数の貼り合わせ）．
+
 \emph{茎.} $\theta_x$ は全射：$F^+$ の元の芽は，開近傍 $V$ 上で $y\mapsto t_y$ の形の元の芽，すなわち $\theta(t)_x$．単射：$\theta(t)_x=0$ ならば $x$ の開近傍で $t_y=0$，特に $t_x=0$．
+
 \emph{普遍性.} $s\in F^+(U)$ を，開被覆 $U=\bigcup V_i$ と $t_i\in F(V_i)$ で $s|_{V_i}=\theta(t_i)$ となるもので表す．$V_i\cap V_j$ 上で $t_i,t_j$ の芽はすべて一致するので，$\varphi(t_i)$, $\varphi(t_j)$ の芽も一致し，$G$ は層なので（補題~\ref{lem:21-stalk}(1)）$V_i\cap V_j$ 上で一致する．よって $\varphi(t_i)$ は貼り合わされ，$\tilde\varphi(s)\in G(U)$ が定まる．これは表示によらず（別の表示とも芽が一致する），射であり，$\tilde\varphi\theta=\varphi$．一意性：$\theta(F)$ の元で局所的に表されるので，$\tilde\varphi$ は $\theta(F)$ 上の値で決まる（補題~\ref{lem:21-stalk}(1)）．
 \end{proof}
 
-層の貼り合わせ公理と茎・芽の幾何学的イメージを図~\ref{fig:21-sheaf-stalk} に示す．
+$F$ が層ならば $\theta$ は同型である（補題~\ref{lem:21-stalk}(2)）．補題~\ref{lem:21-stalk} と定理~\ref{thm:21-sheafification} は集合・環・加群に値をとる場合にも同じ証明で成り立つ（単射性は，$0$ になる切断の代わりに像の等しい二つの切断をとって示す）．環の層 $\mathcal R$ について，各 $F(U)$ が $\mathcal R(U)$-加群で制限写像がその作用と両立する前層 $F$ の層化は，$(rs)(x)=r_xs(x)$ により $\mathcal R$ 加群の層となる．
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=Latex,scale=0.92]
-  \begin{scope}[xshift=-3.6cm]
-    \node[font=\small\bfseries] at (0,2.85) {(a) 層の貼り合わせ公理};
-    \draw[thick] (-2.3,-0.65) -- (2.3,-0.65) node[right] {\scriptsize $X$};
-    \draw[line width=3pt,blue!60] (-2.0,-0.65) -- (0.6,-0.65);
-    \draw[line width=3pt,red!60,opacity=0.7] (-0.6,-0.65) -- (2.0,-0.65);
-    \node[below,blue!75!black,font=\scriptsize] at (-1.45,-0.72) {$U_i$};
-    \node[below,red!75!black,font=\scriptsize] at (1.45,-0.72) {$U_j$};
-    \node[below,purple!80!black,font=\scriptsize] at (0,-0.72) {$U_i\cap U_j$};
-    \draw[dashed,gray!55] (-0.6,-0.65) -- (-0.6,1.65);
-    \draw[dashed,gray!55] (0.6,-0.65) -- (0.6,1.65);
-    \draw[very thick,blue!75!black] (-2.0,0.45) .. controls (-1.3,1.25) and (-0.9,0.75) .. (-0.6,0.90)
-      .. controls (-0.2,1.10) and (0.2,1.10) .. (0.6,0.95);
-    \draw[very thick,red!75!black,dashed] (-0.6,0.90) .. controls (-0.2,1.10) and (0.2,1.10) .. (0.6,0.95)
-      .. controls (1.1,0.75) and (1.5,1.35) .. (2.0,0.65);
-    \node[above,blue!75!black,font=\scriptsize] at (-1.60,1.02) {$s_i\in F(U_i)$};
-    \node[above,red!75!black,font=\scriptsize] at (1.60,1.10) {$s_j\in F(U_j)$};
-    \node[above,purple!80!black,font=\scriptsize] at (0,1.32) {$s_i=s_j$};
-  \end{scope}
-  \begin{scope}[xshift=3.4cm]
-    \node[font=\small\bfseries] at (0,2.85) {(b) 茎 $F_x$ と芽 $s_x=t_x$};
-    \draw[thick] (-2.2,-0.65) -- (2.2,-0.65) node[right] {\scriptsize $X$};
-    \draw[line width=2.5pt,gray!45] (-1.7,-0.65) -- (1.7,-0.65);
-    \draw[line width=3pt,blue!65] (-0.75,-0.65) -- (0.75,-0.65);
-    \fill (0,-0.65) circle (2pt) node[below,font=\scriptsize] {$x$};
-    \node[below,blue!75!black,font=\scriptsize] at (0.55,-0.75) {$V$};
-    \node[below,gray!70!black,font=\scriptsize] at (1.55,-0.75) {$U$};
-    \draw[thick,purple!80!black,dashed] (0,-0.65) -- (0,1.85) node[above,font=\scriptsize] {茎 $F_x$};
-    \draw[very thick,blue!75!black] (-1.7,1.45) .. controls (-1.1,1.05) and (-0.9,0.85) .. (-0.75,0.85)
-      -- (0.75,0.85) .. controls (1.0,0.85) and (1.3,1.25) .. (1.7,1.40);
-    \draw[very thick,red!75!black,dashed] (-1.7,0.20) .. controls (-1.1,0.55) and (-0.9,0.85) .. (-0.75,0.85)
-      -- (0.75,0.85) .. controls (1.0,0.85) and (1.3,0.45) .. (1.7,0.25);
-    \fill[purple!80!black] (0,0.85) circle (2.3pt);
-    \node[right,purple!80!black,font=\scriptsize] at (0.02,0.45) {$s_x=t_x$};
-    \node[left,blue!75!black,font=\scriptsize] at (-1.7,1.45) {$s$};
-    \node[left,red!75!black,font=\scriptsize] at (-1.7,0.20) {$t$};
-  \end{scope}
-\end{tikzpicture}
-\caption{層の貼り合わせ公理と茎・芽の幾何学的イメージ（定理~\ref{thm:21-sheafification}）．(a) 重複領域 $U_i\cap U_j$ で一致する局所切断 $s_i,s_j$ は $U_i\cup U_j$ 上の切断 $s$ に一意に貼り合わされる．(b) 点 $x$ の十分小さい近傍 $V$ で一致する切断 $s,t$ は茎 $F_x$ の同じ芽 $s_x=t_x$ を定める．}\label{fig:21-sheaf-stalk}
-\end{figure}
-
-$F$ が層ならば $\theta$ は同型である（補題~\ref{lem:21-stalk}(2)）．以下，前層の茎の議論は層化の茎に移る．
+$\theta\colon F(X)\to F^+(X)$ は一般に全射でない（不連結な $X$ 上の，$A\ne0$ の定数前層など）が，次の場合には全射になる．
 
 \begin{lemma}\label{lem:21-surjective-global}
-$X$ を Hausdorff 空間で，任意の開被覆 $\{U_i\}$ に対し，連続関数 $\phi_i\colon X\to[0,1]$ で $\supp\phi_i\subset U_i$，$\{\supp\phi_i\}$ が局所有限で $\sum_i\phi_i=1$ となるもの（\textbf{1 の分割}）が存在するとする（第二可算な局所コンパクト Hausdorff 空間，特に可微分多様体はこれを満たす；\chref{ch:05} 定理~\ref{thm:05-partition}，\chref{ch:17} 定理~\ref{thm:17-partition}）．前層 $P$ が $P(\emptyset)=0$ と (S2) を満たせば，$\theta\colon P(X)\to P^+(X)$ は全射である．
+$X$ を Hausdorff 空間とし，任意の開被覆 $\{U_i\}$ に対し，連続関数 $\phi_i\colon X\to[0,1]$ で $\supp\phi_i\subset U_i$，$\{\supp\phi_i\}$ が局所有限で $\sum_i\phi_i=1$ となるもの（\textbf{1 の分割}）が存在するとする（第二可算な局所コンパクト Hausdorff 空間，特に可微分多様体はこれを満たす；\chref{ch:05} 定理~\ref{thm:05-partition}，\chref{ch:17} 定理~\ref{thm:17-partition}）．前層 $P$ が $P(\emptyset)=0$ と (S2) を満たせば，$\theta\colon P(X)\to P^+(X)$ は全射である．
 \end{lemma}
 \begin{proof}
 \chref{ch:05} 定理~\ref{thm:05-partition} の可算族 $\psi_k$ については，各 $k$ に台を含む $U_{i(k)}$ を一つ選び $\phi_i=\sum_{i(k)=i}\psi_k$ とおけば上の形になる（局所有限な閉集合族の和は閉）．
-$s\in P^+(X)$ をとる．開被覆 $\{U_i\}$ と $s_i\in P(U_i)$ で $\theta(s_i)=s|_{U_i}$ となるものをとり，1 の分割 $\phi_i$ の台を $V_i=\supp\phi_i$（局所有限な閉被覆，$V_i\subset U_i$）とする．各 $x$ について開近傍 $W_x$ を次のようにとる：(a) $W_x$ は有限個の $V_i$ としか交わらない；(b) $x\in V_i$ ならば $W_x\subset U_i$；(c) $x\notin V_i$ ならば $W_x\cap V_i=\emptyset$（(a) の有限個について，閉集合 $V_i$ の補集合と交わりをとる）；(d) $x\in V_i\cap V_j$ ならば $s_i|_{W_x}=s_j|_{W_x}$（$s_i,s_j$ の芽は $x$ で一致するので，有限個の組についてそれぞれの近傍の共通部分をとる）．$x\in V_i$ となる $i$ を選び $t_x=s_i|_{W_x}$ とおく（(d) により $i$ によらない）．
+
+$s\in P^+(X)$ をとる．開被覆 $\{U_i\}$ と $s_i\in P(U_i)$ で $\theta(s_i)=s|_{U_i}$ となるものをとり，1 の分割 $\phi_i$ の台を $V_i=\supp\phi_i$（局所有限な閉被覆，$V_i\subset U_i$）とする．各 $x$ について開近傍 $W_x$ を次のようにとる：
+\begin{enumerate}[label=(\alph*)]
+  \item $W_x$ は有限個の $V_i$ としか交わらない；
+  \item $x\in V_i$ ならば $W_x\subset U_i$；
+  \item $x\notin V_i$ ならば $W_x\cap V_i=\emptyset$（(a) の有限個について，閉集合 $V_i$ の補集合と交わりをとる）；
+  \item $x\in V_i\cap V_j$ ならば $s_i|_{W_x}=s_j|_{W_x}$（$s_i,s_j$ の芽は $x$ で一致するので，有限個の組についてそれぞれの近傍の共通部分をとる）．
+\end{enumerate}
+$x\in V_i$ となる $i$ を選び $t_x=s_i|_{W_x}$ とおく（(d) により $i$ によらない）．
+
 $W_x\cap W_y=\emptyset$ のときは $P(\emptyset)=0$ より $t_x|_\emptyset=0=t_y|_\emptyset$ であり，$W_x\cap W_y\ni z$ ならば，$z\in V_k$ となる $k$ について (c) から $x,y\in V_k$ で，(d) から $t_x=s_k|_{W_x}$, $t_y=s_k|_{W_y}$ なので $W_x\cap W_y$ 上で一致する．(S2) により $t|_{W_x}=t_x$ となる $t\in P(X)$ があり，$\theta(t)$ と $s$ は各点の芽が一致するので等しい．
 \end{proof}
 
@@ -117,8 +147,15 @@ $W_x\cap W_y=\emptyset$ のときは $P(\emptyset)=0$ より $t_x|_\emptyset=0=t
 \subsection*{\S\ref{sec:21-1} の演習}
 
 \begin{exercise}\label{ex:21-s1-constant-presheaf}
-$X=\R\setminus\{0\}$ 上の定数前層（空でない開集合 $U\mapsto\Z$，$\emptyset\mapsto0$，空でない開集合間の制限は恒等）は層でないことを示し，その層化が局所定数関数の層 $\Z_X$ で $\Z_X(X)=\Z^2$ であることを確かめよ．
+次の前層は層でないことを示し，その層化を求めよ．
+\begin{enumerate}[label=(\arabic*)]
+  \item $\R$ 上の有界連続関数の前層 $B(U)=\{f\in C(U,\R)\mid f\text{ は有界}\}$．
+  \item $S^1$ 上の de Rham コホモロジーの前層 $P(U)=H^1_{\mathrm{dR}}(U)$．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-$U_1=(-\infty,0)$, $U_2=(0,\infty)$ 上の切断 $1,2$ は $U_1\cap U_2=\emptyset$ 上でともに $0$ に制限されるので両立するが，$X$ 上の一つの整数に貼り合わない（(S2) に反する）．層化の切断は局所的に前層の切断で表されるもの，すなわち局所定数関数で，$X$ の二つの連結成分上の値で決まる．
+\begin{enumerate}[label=(\arabic*)]
+  \item (S1) は成り立つが (S2) が成り立たない：$x|_{(-n,n)}$（$n\ge1$）は両立するが，貼り合わせた関数 $x$ は有界でない．連続関数は局所的に有界なので，包含 $B\to\mathcal C_\R$ は茎の同型を与える．よって $B^+\to\mathcal C_\R$ も茎で同型で，補題~\ref{lem:21-stalk}(2) により $B^+\cong\mathcal C_\R$．
+  \item (S1) が成り立たない：$P(S^1)\cong\R$ の元は，開弧 $U$ 上では $P(U)=0$（\chref{ch:18} 系~\ref{cor:18-poincare}）なのですべて $0$ に制限される．開弧は各点の近傍基をなすので茎は $0$，したがって $P^+=0$ である．\qedhere
+\end{enumerate}
 \end{solution}
