@@ -1,10 +1,12 @@
 \section{電荷保存則}\label{sec:40-1}
 
 \begin{axiom}[電荷保存]\label{ax:40-charge}
-電荷と電流は時空 $M$ 上の 3 形式 $J$（\textbf{電流 3 形式}）で記述され，3 次元の向き付けられたコンパクト部分多様体 $\Sigma$（境界付き）を通過する電荷は $\int_\Sigma J$ である．滑らかな境界をもつ任意のコンパクトな 4 次元部分多様体 $\Omega\subset M$ について $\int_{\partial\Omega}J=0$（閉じた 3 次元超曲面から湧き出す正味の電荷はない），同値には
+\index{でんりゅう3けいしき@電流 3 形式}\index{でんかほぞん@電荷保存}%
+電荷と電流は時空 $M$ 上の 3 形式 $J$（\textbf{電流 3 形式}）で記述され，3 次元の向き付けられたコンパクト部分多様体 $\Sigma$（境界付き）を通過する電荷は $\int_\Sigma J$ である．滑らかな境界をもつ任意のコンパクトな 4 次元部分多様体 $\Omega\subset M$ について $\int_{\partial\Omega}J=0$（閉じた 3 次元超曲面から湧き出す正味の電荷はない）が成り立つ．これは
 \[
-\dd J=0 .
+\dd J=0
 \]
+と同値である．
 \end{axiom}
 
 \begin{proof}[同値性]
@@ -12,7 +14,13 @@ Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}）から $\int_{\par
 \end{proof}
 
 \begin{remark}[なぜ電流は 3 形式か]\label{rem:40-why-3form}
-3 次元空間領域 $V$ 内の全電荷は $\int_V J$ で数えられ，2 次元面 $S$ を時間区間 $[t_1,t_2]$ の間に通過する電荷量は $\int_{[t_1,t_2]\times S} J$ で与えられる．計量を用いずに 3 次元超曲面上で積分して電荷量を数える対象は必然的に 3 形式であり，$\dd J=0$ は 4 次元時空領域の境界における電荷の出入り収支（連続の式）の幾何学的表現に他ならない．
+3 次元空間領域 $V$ 内の全電荷は $\int_V J$ で数えられ，2 次元面 $S$ を時間区間 $[t_1,t_2]$ の間に通過する電荷量は，$[t_1,t_2]\times S$ 上の $J$ の積分（の符号を変えたもの）で与えられる．計量を用いずに 3 次元超曲面上で積分して電荷量を数える対象は必然的に 3 形式である．
+
+$\Omega=[t_1,t_2]\times V$ の境界は，積の向きのもとで $\{t_2\}\times V$，$-\{t_1\}\times V$，$-[t_1,t_2]\times\partial V$ からなるので，Stokes の定理（\chref{ch:18} 注意~\ref{rem:18-corners}）により $\int_{\partial\Omega}J=0$ は
+\[
+\int_{\{t_2\}\times V}J-\int_{\{t_1\}\times V}J=\int_{[t_1,t_2]\times\partial V}J
+\]
+と書ける．左辺は $V$ 内の電荷の増加だから，右辺は $\partial V$ を通って流れ込んだ電荷である．
 \end{remark}
 
 \begin{proposition}[成分表示]\label{prop:40-current-components}
@@ -26,7 +34,11 @@ $\dd(\rho\,\dd^3x)=\partial_t\rho\,\dd t\wedge\dd^3x$．$\dd(j^1\dd x^2\wedge\dd
 $M=\R\times\R^3$ において，$J$ の台が空間的にコンパクト（各 $\{t\}\times\R^3$ との共通部分がコンパクトで，$t$ の有界区間では一様に有界）ならば，全電荷 $Q(t)\defeq\int_{\{t\}\times\R^3}J=\int\rho(t,\mathbf x)\dd^3x$ は $t$ によらない．
 \end{corollary}
 \begin{proof}
-任意の有界区間 $[t_1,t_2]$ 上で台を含む十分大きな球 $B_R\subset\R^3$ をとると，命題~\ref{prop:40-current-components} の連続の方程式 $\partial_t\rho+\operatorname{div}\mathbf j=0$ と Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}；Euclid 座標では発散定理 \chref{ch:18} 系~\ref{cor:18-classical}）により，$\frac{\dd}{\dd t}Q(t)=\int_{B_R}\partial_t\rho\,\dd^3x=-\int_{B_R}\dd\bigl(\sum_ij^i\,\dd S_i\bigr)=-\int_{\partial B_R}\sum_ij^i\,\dd S_i=0$（$\partial B_R$ 上で $J=0$）であるから，$Q(t_2)=Q(t_1)$．
+任意の有界区間 $[t_1,t_2]$ 上で台を含む十分大きな球 $B_R\subset\R^3$ をとると，命題~\ref{prop:40-current-components} の連続の方程式 $\partial_t\rho+\operatorname{div}\mathbf j=0$ と Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}；Euclid 座標では発散定理 \chref{ch:18} 系~\ref{cor:18-classical}）により，
+\[
+\frac{\dd}{\dd t}Q(t)=\int_{B_R}\partial_t\rho\,\dd^3x=-\int_{B_R}\dd\Bigl(\sum_ij^i\,\dd S_i\Bigr)=-\int_{\partial B_R}\sum_ij^i\,\dd S_i=0
+\]
+（$\partial B_R$ 上で $J=0$）であるから，$Q(t_2)=Q(t_1)$．
 \end{proof}
 
 \begin{remark}[ねじれ形式]

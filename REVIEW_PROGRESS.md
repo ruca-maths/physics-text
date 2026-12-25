@@ -2103,3 +2103,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42/s04` は Einstein--Hilbert 作用に `thm:38-noether2`（1 階用）を引いているが，`ex:38-gauge-examples`(2) が正確
 - **次セッション開始地点**: `ch40` の Agent 2 から開始
+
+### Batch 105: `ch40/s00.tex`〜`ch40/s05.tex`・`ch40/s08.tex`・`ch40/s99.tex`（印刷番号は第 41 章．電荷保存・磁束保存と Lorentz 力・励起・真空の構成関係・ポテンシャルと Dirac の量子化条件・エネルギー運動量テンソル・物理的解釈・章末演習．`ch40/s06`・`s07`・`s09`・`s10` は `ch40b` に印刷されるので次のバッチ）【ch40 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch40`）
+- **Open Issues (ch40)**: 0 件（API で実測確認済み）
+- **Base Commit**: 344d805（`review/claude-ch38` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch40_axiomatic_electromagnetism.tex`)**: 略解込み（16 ページ）・略解なし（15 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 20 行；`s01`: 46 行，labels 5；`s02`: 71 行，labels 5；`s03`: 93 行，labels 5；`s04`: 102 行，labels 8；`s05`: 73 行，labels 6；`s08`: 143 行，labels 6；`s99`: 79 行，labels 6）．新設ラベル：`def:40-energy-momentum`
+- **主な修正**: `rem:40-why-3form`：面を通過する電荷の符号（積の向き）／s08 の SI 換算の注意：$\mathbf g$ は運動量密度（「運動量流束密度」と書いていた）／s00 の SI 換算に $m$, $\hbar$ などが抜けていた／`ex:40-monopole`：$U_\pm$ の定義と $F$ が軸上で滑らかなこと／`rem:40-dirac-string` の弦の説明をホロノミーで／`prop:40-particle-eom`：運動方程式の採用と，証明できる部分（$g(u,u)$ の保存）を分けた／`ex:40-isotropic-medium`：$J$ は自由電荷によるものと明記し，束縛電荷・電流の式を加えた／`rem:40-counter`(2)：双対不変性は曲がった時空の真空でも成り立つ／`ex:40-end-higher-dim-conformal` の略解（$n=3$ の例だけで一般の $n\ne4$ を結論，Proca の理由）／`ex:40-end-lorentz-invariants` の略解の誤記／引用：Dirac の量子化条件を `G01`，コンパクト台のコホモロジーを `M28` に，`R04` の説明／図 4 点（単極子の $U_+\cap U_-$，放射圧の矢印の長さと法線，光円錐の条件）と本文からの参照
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Kottler, van Dantzig, Bateman, Cunningham の人名と年は，文献が手元になく確かめていない
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `backmatter_reference.tex` の公理一覧が励起を $G=\star F$ と書いており，本章・`ch42` の $H=\star F$ と食い違う
+- **次セッション開始地点**: `ch40b` の Agent 2 から開始
