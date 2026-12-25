@@ -1,16 +1,89 @@
 \section{ベクトル場・流れ・Lie 微分・Lie 括弧}\label{sec:17-7}
 
-\begin{theorem}[流れ]\label{thm:17-flow}$X\in\mathfrak X(M)$ に対し，開集合 $\mathcal D\subset\R\times M$（$\{0\}\times M\subset\mathcal D$）と滑らかな写像 $\varphi\colon\mathcal D\to M$ で，各 $p$ について $t\mapsto\varphi_t(p)$ が $X$ の\textbf{最大積分曲線}（$\frac{\dd}{\dd t}\varphi_t(p)=X_{\varphi_t(p)}$, $\varphi_0(p)=p$，定義域 $\{t\mid(t,p)\in\mathcal D\}$ は最大）となり，$\varphi_t\circ\varphi_s=\varphi_{t+s}$（定義される範囲で）を満たすものがただ一つ存在する．$X$ の\textbf{台}\index{だい@台} $\supp X\defeq\overline{\{p\in M\st X_p\ne0\}}$ がコンパクト（特に $M$ がコンパクト）ならば $\mathcal D=\R\times M$（\textbf{完備}）で，$\{\varphi_t\}_{t\in\R}$ は\textbf{微分同相の一径数群}\index{びぶんどうそうのいちけいすうぐん@微分同相の一径数群}（各 $\varphi_t$ が微分同相で $\varphi_0=\mathrm{id}_M$，$\varphi_t\circ\varphi_s=\varphi_{t+s}$）である．
+$\R^n$ の開集合上のベクトル場の流れは，自励系の解として \chref{ch:11} \S\ref{sec:11-4} で構成した．多様体上のベクトル場 $X$ についても，$\dot\gamma(t)=X_{\gamma(t)}$ を満たす滑らかな曲線 $\gamma$ を $X$ の\textbf{積分曲線}\index{せきぶんきょくせん@積分曲線}といい，各点を通る積分曲線を集めて流れを作る．
+
+\begin{theorem}[流れ]\label{thm:17-flow}\index{さいだいせきぶんきょくせん@最大積分曲線}\index{かんび@完備}%
+$X\in\mathfrak X(M)$ とする．
+\begin{enumerate}[label=(\arabic*)]
+  \item 開集合 $\mathcal D\subset\R\times M$（$\{0\}\times M\subset\mathcal D$）と滑らかな写像 $\varphi\colon\mathcal D\to M$ で，各 $p$ について $t\mapsto\varphi_t(p)$ が $X$ の\textbf{最大積分曲線}（$\frac{\dd}{\dd t}\varphi_t(p)=X_{\varphi_t(p)}$, $\varphi_0(p)=p$，定義域 $\{t\mid(t,p)\in\mathcal D\}$ は最大）となり，$\varphi_t\circ\varphi_s=\varphi_{t+s}$（定義される範囲で）を満たすものがただ一つ存在する．
+  \item $X$ の\textbf{台}\index{だい@台} $\supp X\defeq\overline{\{p\in M\st X_p\ne0\}}$ がコンパクト（特に $M$ がコンパクト）ならば $\mathcal D=\R\times M$（\textbf{完備}）で，$\{\varphi_t\}_{t\in\R}$ は\textbf{微分同相の一径数群}\index{びぶんどうそうのいちけいすうぐん@微分同相の一径数群}（各 $\varphi_t$ が微分同相で $\varphi_0=\mathrm{id}_M$，$\varphi_t\circ\varphi_s=\varphi_{t+s}$）である．
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-チャートの中では，積分曲線は常微分方程式 $\dot x=X(x)$ の解なので，\chref{ch:11} の定理~\ref{thm:11-maximal}, \ref{thm:11-smooth-dependence}, \ref{thm:11-flow} により局所的な存在・一意性・滑らかな依存性・群法則が従う．二つの積分曲線が一致する時刻の集合は，局所一意性により開，Hausdorff 性により閉なので，区間全体で一致する．これより最大積分曲線が一意に定まり，$\mathcal D$ の開性と $\varphi$ の滑らかさは局所的な性質から従う．
-完備性：$X$ の台 $K$ の外では積分曲線は定数．コンパクト性により $\varepsilon>0$ で $(-\varepsilon,\varepsilon)\times M\subset\mathcal D$ となるものがある（$K$ を有限個の $(-\varepsilon_i,\varepsilon_i)\times W_i\subset\mathcal D$ で覆う）．最大積分曲線の定義域の上端 $T_+$ が有限ならば，$s=T_+-\varepsilon/2$ での点から時間 $\varepsilon$ だけ延長でき，最大性に反する（下端 $T_-$ についても同様）．
+\emph{(i) 最大積分曲線.} チャートの中では，積分曲線は常微分方程式 $\dot x=X(x)$ の解なので，\chref{ch:11} の定理~\ref{thm:11-maximal} により局所的に存在して一意である．時刻 $0$ で $p$ を通る二つの積分曲線が一致する時刻の集合は，局所一意性により開，Hausdorff 性により閉なので，共通の定義区間全体で一致する．よって，$p$ を通るすべての積分曲線を貼り合わせたものが最大積分曲線 $t\mapsto\varphi_t(p)$ であり，$\mathcal D$ と $\varphi$ はこれによりただ一つに定まる．
+
+\emph{(ii) 群法則.} $(s,p)\in\mathcal D$ とする．$t\mapsto\varphi_{t+s}(p)$ は $\varphi_s(p)$ を通る積分曲線で，これが延長できれば $t\mapsto\varphi_t(p)$ も延長できるので，最大である．よって $(t,\varphi_s(p))\in\mathcal D$ $\Leftrightarrow$ $(t+s,p)\in\mathcal D$ で，このとき $\varphi_t(\varphi_s(p))=\varphi_{t+s}(p)$．
+
+\emph{(iii) $\mathcal D$ の開性と $\varphi$ の滑らかさ.} チャートの中で定理~\ref{thm:11-smooth-dependence}, \ref{thm:11-flow} を使うと，各 $q\in M$ に対し，開近傍 $W_q$ と $\varepsilon_q>0$ で，$(-\varepsilon_q,\varepsilon_q)\times W_q\subset\mathcal D$ かつその上で $\varphi$ が滑らかとなるものがある．
+
+$(t,p)\in\mathcal D$, $t>0$ とする（$t=0$ のときはこれでよく，$t<0$ のときも同様）．コンパクト集合 $\{\varphi_s(p)\st0\le s\le t\}$ を有限個の $W_q$ で覆い，それらの $\varepsilon_q$ の最小値を $\varepsilon$ とする．$h=t/m<\varepsilon$ となる自然数 $m$ をとり，$p_i=\varphi_{ih}(p)$（$0\le i\le m$）とおくと，$\varphi_h(p_i)=p_{i+1}$ である．上の有限個の $W_q$ のどれかに含まれる $p_m$ の開近傍 $V_m$ から始めて，$i=m-1,\dots,0$ の順に，同じくどれかの $W_q$ に含まれる $p_i$ の開近傍 $V_i$ を，$\varphi_h(V_i)\subset V_{i+1}$ となるようにとる．$\varphi_h$ を $m$ 回合成した写像は $V_0$ 上で滑らかで，(ii) により $\varphi_t$ に等しい．$|s-t|<\varepsilon$, $q\in V_0$ ならば，$\varphi_t(q)\in V_m$ なので (ii) により $(s,q)\in\mathcal D$, $\varphi_s(q)=\varphi_{s-t}(\varphi_t(q))$ であり，右辺は $(s,q)$ について滑らかである．よって $\mathcal D$ は $(t,p)$ の近傍 $(t-\varepsilon,t+\varepsilon)\times V_0$ を含み，その上で $\varphi$ は滑らかである．
+
+\emph{(iv) 完備性.} $X$ の台 $K$ の外では積分曲線は定数．コンパクト性により $\varepsilon>0$ で $(-\varepsilon,\varepsilon)\times M\subset\mathcal D$ となるものがある（$K$ を有限個の $(-\varepsilon_i,\varepsilon_i)\times W_i\subset\mathcal D$ で覆う）．最大積分曲線の定義域の上端 $T_+$ が有限ならば，(ii) により $s=T_+-\varepsilon/2$ での点から時間 $\varepsilon$ だけ延長でき，最大性に反する（下端 $T_-$ についても同様）．このとき各 $\varphi_t$ は，滑らかな $\varphi_{-t}$ を逆写像にもつので微分同相である．
 \end{proof}
 
+\begin{corollary}\label{cor:17-flow-domain}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathcal D_t=\{p\in M\st(t,p)\in\mathcal D\}$ は $M$ の開集合で，$\varphi_t\colon\mathcal D_t\to\mathcal D_{-t}$ は $\varphi_{-t}$ を逆とする微分同相である．
+  \item 最大積分曲線 $\gamma\colon(T_-,T_+)\to M$ で $T_+<\infty$ ならば，任意のコンパクト集合 $K\subset M$ について，$T_+$ に十分近い $t$ で $\gamma(t)\notin K$ となる（$T_->-\infty$ のときも同様）．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathcal D$ が開なので $\mathcal D_t$ も開．$p\in\mathcal D_t$ のとき，$s\mapsto\varphi_{t+s}(p)$ は $\varphi_t(p)$ を通る最大積分曲線で，$s=-t$ でも定義されている．よって $\varphi_t(p)\in\mathcal D_{-t}$, $\varphi_{-t}(\varphi_t(p))=p$．$t$ を $-t$ に替えれば $\varphi_t\circ\varphi_{-t}=\mathrm{id}$．
+  \item $K$ はコンパクトなので，$(-\varepsilon,\varepsilon)\times K\subset\mathcal D$ となる $\varepsilon>0$ がある．$\gamma(t_0)\in K$ となる $t_0>T_+-\varepsilon$ があれば，$\gamma$ は $T_+$ を超えて延長でき，最大性に反する．
+\end{enumerate}
+\end{proof}
+
+\begin{counterexample}[完備でないベクトル場]\label{cex:17-incomplete}
+$\R$ 上の $X=x^2\frac{\dd}{\dd x}$ の台は $\R$ で，コンパクトでない．流れは $\varphi_t(x)=x/(1-tx)$（\chref{ch:11} 例~\ref{ex:11-blowup}），$\mathcal D=\{(t,x)\st tx<1\}$ であり，$X$ は完備でない．$t>0$ のとき $\varphi_t$ は $\mathcal D_t=(-\infty,1/t)$ から $\mathcal D_{-t}=(-1/t,\infty)$ への微分同相で，$\R$ の微分同相ではない．一方，$x\mapsto[1:x]$ により $\R\subset\R P^1$ とみなすと，もう一つのチャート $w=1/x$（演習~\ref{ex:17-s2-rpn}）では $X=-\frac{\dd}{\dd w}$ なので，$X$ は $\R P^1$ 上の滑らかなベクトル場に拡張される．$\R P^1$ はコンパクトなので拡張したものは完備であり，$x>0$ から出た積分曲線は，時刻 $1/x$ に $[0:1]$ を通って負の側に移る．
+\end{counterexample}
+
 \begin{definition}
-\index{Lieかっこ@Lie 括弧}\index{Lieびぶん@Lie 微分}%
-$X,Y\in\mathfrak X(M)$ の \textbf{Lie 括弧}を $[X,Y]f=X(Yf)-Y(Xf)$ で定める．これは導分なので（Leibniz 則の二次の項が打ち消し合う）ベクトル場であり，座標では $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$．$[\cdot,\cdot]$ は双線形・反対称で Jacobi 恒等式を満たし（この構造をもつ線形空間を後の \chref{ch:22} \S\ref{sec:22-1} で Lie 環と定義する），微分同相 $F$ による\textbf{押し出し}\index{おしだし@押し出し} $(F_*X)_{F(p)}\defeq dF_p(X_p)$ について $F_*[X,Y]=[F_*X,F_*Y]$ が成り立つ．
-$X$ の流れを $\varphi_t$ とし，$Y$ の \textbf{Lie 微分}を $(\mathcal L_XY)_p=\frac{\dd}{\dd t}\big|_{t=0}d(\varphi_{-t})_{\varphi_t(p)}Y_{\varphi_t(p)}$ で定める．
+\index{Lieかっこ@Lie 括弧}%
+$X,Y\in\mathfrak X(M)$ の \textbf{Lie 括弧}を $[X,Y]f=X(Yf)-Y(Xf)$ で定める．これは導分なので（Leibniz 則の二次の項が打ち消し合う）ベクトル場であり，座標では $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$．また，微分同相 $F\colon M\to N$ による $X$ の\textbf{押し出し}\index{おしだし@押し出し} $F_*X\in\mathfrak X(N)$ を $(F_*X)_{F(p)}\defeq dF_p(X_p)$ で定める．
+\end{definition}
+
+\begin{proposition}[Lie 括弧の代数的性質]\label{prop:17-bracket-props}
+$X,Y,Z\in\mathfrak X(M)$, $f,g\in C^\infty(M)$ とする．
+\begin{enumerate}[label=(\arabic*)]
+  \item $[\cdot,\cdot]$ は $\R$ 上双線形かつ反対称である．
+  \item（Jacobi 恒等式）$[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$．
+  \item $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$．
+  \item 滑らかな写像 $F\colon M\to N$ と $\tilde X,\tilde Y\in\mathfrak X(N)$ が，すべての $p\in M$ で $dF_p(X_p)=\tilde X_{F(p)}$, $dF_p(Y_p)=\tilde Y_{F(p)}$ を満たすならば，$dF_p([X,Y]_p)=[\tilde X,\tilde Y]_{F(p)}$．特に，$F$ が微分同相ならば $F_*[X,Y]=[F_*X,F_*Y]$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item 定義から従う．
+  \item 関数 $h$ に作用させて展開すると，$[X,[Y,Z]]h=XYZh-XZYh-YZXh+ZYXh$ の巡回和で $12$ 項が打ち消し合う．
+  \item 同様に，$fX(gYh)-gY(fXh)=fg(XY-YX)h+f(Xg)Yh-g(Yf)Xh$．
+  \item 仮定は，すべての $h\in C^\infty(N)$ について $X(h\circ F)=(\tilde Xh)\circ F$（$Y$ についても同様）となることと同値で，これを二度用いると $[X,Y](h\circ F)=([\tilde X,\tilde Y]h)\circ F$．後半は $\tilde X=F_*X$, $\tilde Y=F_*Y$ の場合である．
+\end{enumerate}
+\end{proof}
+
+双線形・反対称で Jacobi 恒等式を満たす括弧をもつ線形空間を，後の \chref{ch:22} \S\ref{sec:22-1} で Lie 代数と定義する．
+
+すべての $p\in M$ で $dF_p(X_p)=\tilde X_{F(p)}$ ならば，$X$ の積分曲線 $\gamma$ について $\frac{\dd}{\dd t}F(\gamma(t))=dF(\dot\gamma(t))=\tilde X_{F(\gamma(t))}$ なので，$F\circ\gamma$ は $\tilde X$ の積分曲線である．特に微分同相 $F\colon M\to N$ について，$F_*X$ の流れは $F\circ\varphi_t\circ F^{-1}$ であり，$M=N$ のとき $F_*X=X$ は，$F$ が $X$ の流れと可換であることと同値である．
+
+\begin{corollary}[部分多様体に接するベクトル場]\label{cor:17-tangent-field}
+$S\subset M$ を部分多様体とし，$X,Y\in\mathfrak X(M)$ が $S$ に\textbf{接する}（すべての $q\in S$ で $X_q,Y_q\in T_qS$）とする．
+\begin{enumerate}[label=(\arabic*)]
+  \item $X|_S,Y|_S\in\mathfrak X(S)$ であり，$[X,Y]$ も $S$ に接して $[X,Y]|_S=[X|_S,Y|_S]$．
+  \item $X|_S$ の積分曲線は $X$ の積分曲線である．$S$ が閉部分多様体ならば，$S$ の点を通る $X$ の最大積分曲線は $S$ に含まれる．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item スライスチャートでは，$X|_S$ の成分は $X^1,\dots,X^k$（$k=\dim S$）の制限なので滑らか．包含写像 $S\to M$ に命題~\ref{prop:17-bracket-props}(4) を適用する．
+  \item 前半は，上に述べたことを包含写像に適用すればよい．後半：最大積分曲線を $\gamma\colon J\to M$ とすると，$\{t\in J\st\gamma(t)\in S\}$ は $S$ が閉なので閉，前半と積分曲線の一意性により開なので，$J$ 全体である．
+\end{enumerate}
+\end{proof}
+
+異なる点での $Y$ の値は別々の接空間に属し，そのままでは差をとれない．$X$ の流れで 1 点 $p$ の接空間に移せば，$X$ に沿う $Y$ の変化率を定めることができる．
+
+\begin{definition}
+\index{Lieびぶん@Lie 微分}%
+$X,Y\in\mathfrak X(M)$ について，$X$ の流れを $\varphi_t$ とし，$Y$ の $X$ による \textbf{Lie 微分}を $(\mathcal L_XY)_p=\frac{\dd}{\dd t}\big|_{t=0}d(\varphi_{-t})_{\varphi_t(p)}Y_{\varphi_t(p)}$ で定める．
 \end{definition}
 
 \begin{theorem}\label{thm:17-lie-derivative}
@@ -22,24 +95,15 @@ $X$ の流れを $\varphi_t$ とし，$Y$ の \textbf{Lie 微分}を $(\mathcal 
 \end{theorem}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-  \item $f(\varphi_t(p))-f(p)=t\,g(t,p)$, $g(t,p)=\int_0^1(Xf)(\varphi_{st}(p))\dd s$（滑らか，$g(0,\cdot)=Xf$）．$\bigl(d\varphi_{-t}Y_{\varphi_t(p)}\bigr)f=Y_{\varphi_t(p)}(f\circ\varphi_{-t})=(Yf)(\varphi_t(p))-t\,(Yg_{-t})(\varphi_t(p))$ なので，$t$ で微分して $t=0$ とすると $X(Yf)(p)-(Yg_0)(p)=[X,Y]f(p)$．
-  \item 群法則から $d\varphi_{-t-s}Y_{\varphi_{t+s}(p)}=d\varphi_{-t}\bigl(d\varphi_{-s}Y_{\varphi_s(\varphi_t(p))}\bigr)$ で，$s$ について微分し (1) を使う．
+  \item $f(\varphi_t(p))-f(p)=t\,g(t,p)$, $g(t,p)=\int_0^1(Xf)(\varphi_{st}(p))\dd s$（滑らか，$g(0,\cdot)=Xf$）．$g_t=g(t,\cdot)$ と書くと，$\bigl(d\varphi_{-t}Y_{\varphi_t(p)}\bigr)f=Y_{\varphi_t(p)}(f\circ\varphi_{-t})=(Yf)(\varphi_t(p))-t\,(Yg_{-t})(\varphi_t(p))$ なので，$t$ で微分して $t=0$ とすると $X(Yf)(p)-(Yg_0)(p)=[X,Y]f(p)$．
+  \item 群法則から $d\varphi_{-t-s}Y_{\varphi_{t+s}(p)}=d\varphi_{-t}\bigl(d\varphi_{-s}Y_{\varphi_s(\varphi_t(p))}\bigr)$ である．$d\varphi_{-t}$ は $s$ によらない線形写像なので，$s=0$ で微分して (1) を使うと，右辺の微分は $d\varphi_{-t}[X,Y]_{\varphi_t(p)}$ となる．
   \item (2) から $[X,Y]=0\Rightarrow(\varphi_t)_*Y=Y$．このとき $s\mapsto\varphi_t(\psi_s(q))$ は $(\varphi_t)_*Y=Y$ の積分曲線なので，一意性から $\varphi_t\circ\psi_s=\psi_s\circ\varphi_t$．逆に流れが可換ならば $(\varphi_t)_*Y=Y$（$s$ で微分）で，(1) から $[X,Y]=0$．
 \end{enumerate}
 \end{proof}
 
-
-\begin{proposition}[Lie 括弧の代数的性質]\label{prop:17-bracket-props}
-$X,Y,Z\in\mathfrak X(M)$, $f,g\in C^\infty(M)$ について
-\begin{gather*}
-[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0,\\
-[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X,\\
-F_*[X,Y]=[F_*X,F_*Y]\quad(F\text{ は微分同相}).
-\end{gather*}
-\end{proposition}
-\begin{proof}
-関数 $h$ に作用させて展開する．Jacobi 恒等式は $[X,[Y,Z]]h=XYZh-XZYh-YZXh+ZYXh$ の巡回和で $12$ 項が打ち消し合う．第 2 式は $fX(gYh)-gY(fXh)=fg(XY-YX)h+f(Xg)Yh-g(Yf)Xh$．第 3 式は $(F_*X)h=X(h\circ F)\circ F^{-1}$ を二度用いる．
-\end{proof}
+\begin{remark}[完備でない場合]\label{rem:17-commute-local}
+$X,Y$ が完備でなくても，$[X,Y]=0$ で，$0$ と $t$ の間のすべての $\tau$ と，$0$ と $s$ の間のすべての $\sigma$ について $\varphi_\tau(\psi_\sigma(p))$ が定義されるならば，$\varphi_t(\psi_s(p))=\psi_s(\varphi_t(p))$ が成り立つ．実際，(2) から $d(\varphi_t)Y_{\psi_\sigma(p)}=Y_{\varphi_t(\psi_\sigma(p))}$ なので，$\sigma\mapsto\varphi_t(\psi_\sigma(p))$ は $\varphi_t(p)$ を通る $Y$ の積分曲線である．両辺が定義されるだけでは等しいとは限らない（$\R^2\setminus\{0\}$ の 2 重被覆に $\partial_x,\partial_y$ を持ち上げると，原点を囲む長方形の頂点から対角の頂点へ辺に沿って進むとき，二通りの順序で終点が異なる）．
+\end{remark}
 
 二つのベクトル場の流れの非可換性と Lie 括弧 $[X,Y]$ の幾何学的関係を図~\ref{fig:17-lie-bracket} に示す．
 
@@ -65,11 +129,11 @@ F_*[X,Y]=[F_*X,F_*Y]\quad(F\text{ は微分同相}).
   \draw[very thick,blue!75!black,->] (P2) to[bend right=8] node[above,font=\scriptsize] {$\varphi_{-\varepsilon}$ ($-X$)} (P3);
   \draw[very thick,green!55!black,->] (P3) to[bend right=8] node[left,font=\scriptsize] {$\psi_{-\varepsilon}$ ($-Y$)} (Q);
   \draw[very thick,red!80!black,->] (P) -- (Q);
-  \node[right,red!80!black,font=\scriptsize,align=left] at (-0.94,-0.21) {$\varepsilon^2[X,Y]_p$\\$\ +O(\varepsilon^3)$};
+  \node[right,red!80!black,font=\scriptsize,align=left] at (-0.80,0.14) {$\varepsilon^2[X,Y]_p$\\$\ +O(\varepsilon^3)$};
   \fill (P) circle (2pt) node[below left,font=\scriptsize] {$p$};
   \fill[red!80!black] (Q) circle (2pt) node[left=2pt,font=\scriptsize] {$q$};
 \end{tikzpicture}
-\caption{二つのベクトル場 $X,Y$ の流れ $\varphi_t,\psi_s$ の非可換性と Lie 括弧 $[X,Y]$ の幾何学的意味（命題~\ref{prop:17-bracket-props}）．微小時間 $\varepsilon$ だけ $X,Y,-X,-Y$ の順に流れを辿ると，始点 $p$ との閉じ残りが $\varepsilon^2[X,Y]_p + O(\varepsilon^3)$ として現れる．}\label{fig:17-lie-bracket}
+\caption{二つのベクトル場 $X,Y$ の流れ $\varphi_t,\psi_s$ の非可換性と Lie 括弧 $[X,Y]$ の幾何学的意味（演習~\ref{ex:17-bracket-motion}）．微小時間 $\varepsilon$ だけ $X,Y,-X,-Y$ の順に流れをたどると，終点 $q$ と始点 $p$ の差が $\varepsilon^2[X,Y]_p + O(\varepsilon^3)$ となる．}\label{fig:17-lie-bracket}
 \end{figure}
 
 \subsection*{\S\ref{sec:17-7} の演習}
@@ -78,5 +142,5 @@ F_*[X,Y]=[F_*X,F_*Y]\quad(F\text{ は微分同相}).
 $\R^3$ の回転のベクトル場 $L_1=x^2\partial_3-x^3\partial_2$ と巡回置換で定まる $L_2,L_3$ について $[L_1,L_2]=-L_3$ を示し，それらの流れを求めよ．
 \end{exercise}
 \begin{solution}
-座標の公式 $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$ で計算すると $[L_1,L_2]=x^2\partial_1-x^1\partial_2=-L_3$．$L_1$ の流れは $x^1$ 軸のまわりの角度 $t$ の回転（$\dot x^2=-x^3$, $\dot x^3=x^2$）．
+座標の公式 $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$ で計算すると $[L_1,L_2]=x^2\partial_1-x^1\partial_2=-L_3$．$L_1$ の流れは $x^1$ 軸のまわりの角度 $t$ の回転（$\dot x^2=-x^3$, $\dot x^3=x^2$）．巡回置換により，$L_2,L_3$ の流れは $x^2$ 軸，$x^3$ 軸のまわりの角度 $t$ の回転．
 \end{solution}
