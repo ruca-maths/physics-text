@@ -1,5 +1,7 @@
 \section{Noether カレントと局所保存則}\label{sec:38-6}
 
+力学の Noether の第一定理（\chref{ch:33} 定理~\ref{thm:33-noether1}）では，連続対称性から保存量が得られた．場の理論で得られるのは，時空の各点で成り立つ連続の方程式 $\partial_\mu J^\mu=0$ であり，保存量はその空間積分である．並進のように時空の点を動かす変換も同じ形で扱えるよう，変換は，場の 1 階導関数にもよる鉛直方向の無限小変化として表す．
+
 \begin{definition}[一般化された対称性]\label{def:38-symmetry}
 \index{いっぱんかべくとるば@一般化ベクトル場}\index{えんちょう@延長}\index{へんぶんてき@変分的}\index{たいしょうせい@対称性}%
 $Q^a(x,u,u_\mu)$ を $J^1E$ 上の関数とし，鉛直な\textbf{一般化ベクトル場} $Q=Q^a\partial_{u^a}$ の\textbf{延長}を
@@ -14,6 +16,7 @@ $Q^a(x,u,u_\mu)$ を $J^1E$ 上の関数とし，鉛直な\textbf{一般化ベ�
 \end{definition}
 
 \begin{theorem}[Noether の第一定理（場の理論）]\label{thm:38-noether1}
+\index{Noetherかれんと@Noether カレント}%
 $Q$ が対称性ならば，\textbf{Noether カレント}
 \[
 J^\mu\defeq\frac{\partial L}{\partial u^a_\mu}Q^a-K^\mu
@@ -33,7 +36,7 @@ D_\mu J^\mu=-\mathcal E_aQ^a
 \end{proof}
 
 \begin{remark}
-一般の大域的双曲 Lorentz 多様体（\chref{ch:41}）においても，定理~\ref{thm:38-noether1} の Noether 電荷 $\int_\Sigma J^\mu\dd^{n-1}x_\mu$ は Cauchy 超曲面 $\Sigma$ の取り方によらない．
+一般の大域的双曲 Lorentz 多様体（\chref{ch:41}）においても，$J^\mu$ の台が空間的にコンパクトならば，定理~\ref{thm:38-noether1} の Noether 電荷 $\int_\Sigma J^\mu\dd^{n-1}x_\mu$ は Cauchy 超曲面 $\Sigma$ の取り方によらない．
 \end{remark}
 
 \begin{definition}[射影可能なベクトル場の特性]
@@ -41,7 +44,14 @@ D_\mu J^\mu=-\mathcal E_aQ^a
 $E$ 上のベクトル場 $X=\xi^\mu(x)\partial_\mu+\eta^a(x,u)\partial_{u^a}$（$\pi$ に射影可能）の\textbf{特性}を $Q_X^a\defeq\eta^a-u^a_\mu\xi^\mu$ と定める．$X$ の流れ $\Phi_s$ は切断を切断に写し（$\phi_s\defeq\Phi_s\circ\phi\circ\varphi_s^{-1}$，$\varphi_s$ は $\xi$ の流れ），その無限小の変化は連鎖律により $\partial_s\phi_s^a|_{s=0}=Q_X^a(j^1\phi)$ で与えられる．
 \end{definition}
 
+$X$ の流れが作用を保つ，すなわち任意の $\phi$ と $U$ について $S_U[\phi_s]=S_{\varphi_s^{-1}(U)}[\phi]$ とする．$s=0$ で微分すると，右辺では領域が $-\xi$ の向きに動くので
+\[
+\int_U\mathrm{pr}\,Q_X(L)\,\dd^nx=-\int_U\partial_\mu(\xi^\mu L)\,\dd^nx
+\]
+となり，$U$ は任意なので $\mathrm{pr}\,Q_X(L)=-D_\mu(\xi^\mu L)$ である．よって $Q_X$ は $K^\mu=-\xi^\mu L$ の対称性である．次の並進と演習~\ref{ex:38-s6-lorentz} の Lorentz 変換はこの例である．
+
 \begin{proposition}[時空の対称性とエネルギー運動量テンソル]\label{prop:38-energy-momentum}
+\index{せいじゅんえねるぎーうんどうりょうてんそる@正準エネルギー運動量テンソル}%
 $L$ が座標 $x^\mu$ に陽に依存しないとき，各 $\nu$ について並進 $X=\partial_\nu$ の特性 $Q^a=-u^a_\nu$ は対称性で，$K^\mu=-\delta^\mu_\nu L$ である．対応する Noether カレントは
 \[
 T^\mu{}_\nu\defeq\frac{\partial L}{\partial u^a_\mu}u^a_\nu-\delta^\mu_\nu L\qquad(\text{\textbf{正準エネルギー運動量テンソル}})
@@ -53,9 +63,9 @@ $L$ は $x$ に陽に依存しないので $\mathrm{pr}\,Q(L)=-\frac{\partial L}
 \end{proof}
 
 \begin{example}\label{ex:38-noether-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{複素スカラー場と電荷.} Minkowski 時空上の複素スカラー場 $L=-\eta^{\mu\nu}\bar u_\mu u_\nu-m^2|u|^2$（切断 $u=\phi$ に対し $u_\mu=\partial_\mu u$）は大域的 $\U(1)$ 位相変換 $u\mapsto\ee^{\ii\alpha}u$ で不変である．生成子 $Q=\ii u\,\partial_u-\ii\bar u\,\partial_{\bar u}$ に対する Noether カレントは $J^\mu=\ii(\bar u\,\partial^\mu u-u\,\partial^\mu\bar u)$ であり，電荷の局所保存則 $\partial_\mu J^\mu=0$ を与える．
-\item \emph{Klein--Gordon 場のエネルギー.} 実 Klein--Gordon 場 $L=\frac12\dot\phi^2-\frac12|\nabla\phi|^2-\frac12m^2\phi^2$ について，$T^0{}_0=\frac12(\dot\phi^2+|\nabla\phi|^2+m^2\phi^2)$ はエネルギー密度であり（添字を上げると $T^{00}=\eta^{00}T^0{}_0=-T^0{}_0$ となるが，物理的エネルギー密度は正値量 $T^0{}_0$ または $-T^{00}$ で表す），空間的にコンパクトな台をもつ解について全エネルギー $\int_{\R^{n-1}}T^0{}_0\,\dd^{n-1}x$ は保存する．
+\item \emph{Klein--Gordon 場のエネルギー.} 実 Klein--Gordon 場 $L=\frac12\dot\phi^2-\frac12|\nabla\phi|^2-\frac12m^2\phi^2$ について，$T^0{}_0=\frac12(\dot\phi^2+|\nabla\phi|^2+m^2\phi^2)$ はエネルギー密度であり（本節の符号では $T^{00}=\eta^{00}T^0{}_0=-T^0{}_0$），空間的にコンパクトな台をもつ解について全エネルギー $\int_{\R^{n-1}}T^0{}_0\,\dd^{n-1}x$ は保存する．
 \end{enumerate}
 \end{example}
 \begin{proof}
@@ -64,20 +74,40 @@ $L$ は $x$ に陽に依存しないので $\mathrm{pr}\,Q(L)=-\frac{\partial L}
 J^\mu=\frac{\partial L}{\partial u_\mu}(\ii u)+\frac{\partial L}{\partial\bar u_\mu}(-\ii\bar u)=\ii(\bar u\,u^\mu-u\,\bar u^\mu),
 \]
 すなわち切断上では $J^\mu=\ii(\bar u\,\partial^\mu u-u\,\partial^\mu\bar u)$．
+
 (2) $\partial L/\partial u_0=\dot\phi$ より $T^0{}_0=\frac{\partial L}{\partial\dot\phi}\dot\phi-L=\frac12(\dot\phi^2+|\nabla\phi|^2+m^2\phi^2)$．
 \end{proof}
 
 \begin{remark}[Belinfante--Rosenfeld テンソルと計量変分]
-正準エネルギー運動量テンソル $T^{\mu\nu}\defeq\eta^{\nu\rho}T^\mu{}_\rho$ は一般に対称（$T^{\mu\nu}=T^{\nu\mu}$）でなく，ゲージ理論ではゲージ不変でもない（演習~\ref{ex:38-end-belinfante-maxwell}）．Lorentz 対称性の Noether カレント（角運動量）を用いた超ポテンシャル補正 $\partial_\lambda B^{\lambda\mu\nu}$（$B^{\lambda\mu\nu}=-B^{\mu\lambda\nu}$）により対称なエネルギー運動量テンソルが得られ，それは作用を一般の計量 $g$ に結合させたときの\textbf{汎関数微分}
+正準エネルギー運動量テンソル $T^{\mu\nu}\defeq\eta^{\nu\rho}T^\mu{}_\rho$ は一般に対称（$T^{\mu\nu}=T^{\nu\mu}$）でなく，ゲージ理論ではゲージ不変でもない（演習~\ref{ex:38-end-belinfante-maxwell}）．対称なものは，作用を一般の計量 $g$ に結合させ，コンパクト台の対称テンソル $h$ について
 \[
-\frac{\dd}{\dd s}\Big|_{s=0}S[g+sh]=\int_M\frac{\delta S}{\delta g_{\mu\nu}}h_{\mu\nu}\,\dd^nx=-\int_M\frac{\delta S}{\delta g^{\mu\nu}}h^{\mu\nu}\,\dd^nx
+\frac{\dd}{\dd s}\Big|_{s=0}S[g+sh]=\int_M\frac{\delta S}{\delta g_{\mu\nu}}h_{\mu\nu}\,\dd^nx=\frac12\int_MT_{\mathrm H}^{\mu\nu}h_{\mu\nu}\,\sqrt{|g|}\,\dd^nx
 \]
-で定義される Hilbert エネルギー運動量テンソル $T^{\mu\nu}\defeq\frac{2}{\sqrt{|g|}}\frac{\delta S}{\delta g_{\mu\nu}}$（すなわち $T_{\mu\nu}\defeq\frac{-2}{\sqrt{|g|}}\frac{\delta S}{\delta g^{\mu\nu}}$；ここで $\delta g^{\mu\nu}=-h^{\mu\nu}$）と（全体符号の規約差を除き）一致する（\LCited{C08}；演習~\ref{ex:38-end-belinfante-maxwell} 参照）．一般相対論（\chref{ch:42} 定義~\ref{def:42-matter-action}）の Einstein 方程式の源となる物質のエネルギー運動量テンソルはこれである．
+で定める Hilbert エネルギー運動量テンソル
+\[
+T_{\mathrm H}^{\mu\nu}=\frac{2}{\sqrt{|g|}}\frac{\delta S}{\delta g_{\mu\nu}},\qquad(T_{\mathrm H})_{\mu\nu}=\frac{-2}{\sqrt{|g|}}\frac{\delta S}{\delta g^{\mu\nu}}
+\]
+として得られる（$\delta S/\delta g_{\mu\nu}$ を\textbf{汎関数微分}という）．一般相対論の Einstein 方程式の源となるのはこれである（\chref{ch:42} 定義~\ref{def:42-matter-action}）．
+
+場がスカラー場や電磁場のようなテンソル場で，$L\,\dd^nx$ が $g$ と場だけから座標によらずに定まり，$g$ の微分を含まなければ，Minkowski 時空上の解に沿って $T_{\mathrm H}^{\mu\nu}=-(T^{\mu\nu}+\partial_\lambda B^{\lambda\mu\nu})$，$B^{\lambda\mu\nu}=-B^{\mu\lambda\nu}$ が成り立つ．実際，ベクトル場 $X$ による Lie 微分を $(\mathcal L_X\phi)^a=X^\nu\partial_\nu\phi^a+\Lambda^{a\rho}{}_\nu(\phi)\,\partial_\rho X^\nu$ と書く．$\eta$ と $\phi$ をともに $X$ に沿って動かすと $L$ は $\partial_\mu(X^\mu L)$ だけ変化するので，解に沿って
+\[
+T_{\mathrm H}^{\mu\nu}\partial_\mu X_\nu+\partial_\mu\Bigl(\frac{\partial L}{\partial u^a_\mu}(\mathcal L_X\phi)^a\Bigr)=\partial_\mu(X^\mu L),
+\]
+すなわち
+\[
+\partial_\mu\bigl(T^\mu{}_\nu X^\nu+B^{\mu\rho}{}_\nu\,\partial_\rho X^\nu\bigr)=-(T_{\mathrm H})^\mu{}_\nu\,\partial_\mu X^\nu,\qquad B^{\mu\rho}{}_\nu\defeq\frac{\partial L}{\partial u^a_\mu}\Lambda^{a\rho}{}_\nu(\phi)
+\]
+である．$X$ は任意なので，$\partial_\mu\partial_\rho X^\nu$ の係数から $B$ の反対称性が，$\partial_\mu X^\nu$ の係数から主張の式が従う（$\partial_\mu T^\mu{}_\nu=0$ を用いた）．電磁場の $B$ は演習~\ref{ex:38-end-belinfante-maxwell} のものになる．一般の場については Belinfante--Rosenfeld の公式として知られる（\LCited{C08} 序論）．
 \end{remark}
 
 \begin{exercise}\label{ex:38-s6-lorentz}
 Minkowski 時空 $(\R^n,\eta)$ 上の実スカラー場 $L=-\frac12\eta^{\mu\nu}u_\mu u_\nu-V(u)$ に対し，無限小 Lorentz 変換 $\xi^\mu=\omega^\mu{}_\nu x^\nu$（$\omega_{\mu\nu}=-\omega_{\nu\mu}$ は定数反対称行列），$\eta^a=0$ が変分的対称性であることを示し，その Noether カレントが角運動量・ブースト密度 $M^{\mu\alpha\beta}=x^\alpha T^{\mu\beta}-x^\beta T^{\mu\alpha}$ の縮約 $\frac12\omega_{\alpha\beta}M^{\mu\alpha\beta}$ で与えられることを示せ．
 \end{exercise}
 \begin{solution}
-特性は $Q=-\omega^\rho{}_\sigma x^\sigma u_\rho$．$L$ は Lorentz スカラーなので $\mathrm{pr}\,Q(L)=-\xi^\mu D_\mu L=-D_\mu(\xi^\mu L)$（$\partial_\mu\xi^\mu=\omega^\mu{}_\mu=0$ を用いた），よって $K^\mu=-\xi^\mu L$．ゆえに Noether カレントは $J^\mu=\frac{\partial L}{\partial u_\mu}(-\xi^\nu u_\nu)+\xi^\mu L=-T^\mu{}_\nu\xi^\nu=-T^{\mu\alpha}\omega_{\alpha\beta}x^\beta=\frac12\omega_{\alpha\beta}(x^\alpha T^{\mu\beta}-x^\beta T^{\mu\alpha})$（$T^{\mu\nu}=-u^\mu u^\nu-\eta^{\mu\nu}L$ の対称性より $\partial_\mu M^{\mu\alpha\beta}=0$）．
+特性は $Q=-\omega^\rho{}_\sigma x^\sigma u_\rho$．$L$ は Lorentz スカラーなので $\mathrm{pr}\,Q(L)=-\xi^\mu D_\mu L=-D_\mu(\xi^\mu L)$（$\partial_\mu\xi^\mu=\omega^\mu{}_\mu=0$ を用いた），よって $K^\mu=-\xi^\mu L$．ゆえに Noether カレントは
+\begin{align*}
+J^\mu&=\frac{\partial L}{\partial u_\mu}(-\xi^\nu u_\nu)+\xi^\mu L=-T^\mu{}_\nu\xi^\nu\\
+&=-T^{\mu\alpha}\omega_{\alpha\beta}x^\beta=\frac12\omega_{\alpha\beta}(x^\alpha T^{\mu\beta}-x^\beta T^{\mu\alpha})
+\end{align*}
+である（$T^{\mu\nu}=-u^\mu u^\nu-\eta^{\mu\nu}L$ の対称性より $\partial_\mu M^{\mu\alpha\beta}=0$）．
 \end{solution}

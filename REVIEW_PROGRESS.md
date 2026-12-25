@@ -2061,3 +2061,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch67/s03` の `thm:67-little-groups` の証明の回転角の向き（$\Lambda(A)$ は角 $-\theta$）／`ch73/s02` の「$(0,\frac12)$ の複素共役は $(\frac12,0)$」は `ch23`・`ch67` の規約と逆の疑い／`ch36/s07`・`ch67/s01` は `prop:39-poincare-h2` を引ける
 - **次セッション開始地点**: `ch38` の Agent 2 から開始（`ch38/s09` は `ch37b` で済み）
+
+### Batch 103: `ch38/s00.tex`〜`ch38/s04.tex`（印刷番号は第 40 章．（前半）ジェット束・Lagrangian 密度と Euler--Lagrange 作用素・多重シンプレクティック形式・共変相空間）【ch38 前半完了】
+- **実行者**: Claude（ブランチ `review/claude-ch38`）
+- **Open Issues (ch38)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2b6ce70（`review/claude-ch39` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch38_classical_field_theory_jets.tex`)**: 略解込み（26 ページ）・略解なし（25 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 107 行，labels 9；`s02`: 111 行，labels 6；`s03`: 63 行，labels 4；`s04`: 78 行，labels 6）．新設ラベル：なし
+- **主な修正**: `ex:38-fields`(1)：$J^1E\cong M\times\R\times T^*M$ は次元が合わない（$\R\times T^*M$）／`def:38-total-derivative`：対称座標の二重の和／`thm:38-euler-lagrange`(2)(3) の近傍の取り方と 1 の分割／s02 の逆問題の注意：引用 `C08` に記述がない．局所完全性と Helmholtz 条件の証明を書き，1 階に限ると偽になる主張に階数の条件を補った／`ex:38-kg-symplectic`：$\int\dd\pi\wedge\dd\phi$ を標準シンプレクティック形式と呼んでいた（逆符号）／$\Omega_{\Sigma_t}$ が閉である理由／`thm:38-symplectic-conservation`(2) の Stokes の使い方と向き／s04 の退化の注意の引用を `N06` に／s03 の注意の Lagrange 2 形式との対応の条件／図 `fig:38-jet-bundle`
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch43/s07` の $\sigma$ は $-\Omega_\Sigma$（末尾の注意では $\omega$ と書いている）
+- **次セッション開始地点**: Batch 104
+
+### Batch 104: `ch38/s05.tex`〜`ch38/s08.tex`・`ch38/s99.tex`（印刷番号は第 40 章．（後半）Peierls 括弧と Green 作用素・Noether の第一定理と第二定理・局所汎関数・物理的解釈・章末演習．`ch38/s09` は `ch37b` で校閲済み）【ch38 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch38`）
+- **Open Issues (ch38)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2b6ce70（`review/claude-ch39` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch38_classical_field_theory_jets.tex`)**: 略解込み（26 ページ）・略解なし（25 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 177 行，labels 7；`s06`: 113 行，labels 6；`s07`: 67 行，labels 5；`s08`: 69 行，labels 6；`s99`: 106 行，labels 5）．新設ラベル：`def:38-peierls`，`ex:38-local-product`
+- **主な修正**: Peierls 括弧が Poisson 括弧として定義され，遅延応答と先進応答の差との一致が示されていなかった．`def:38-peierls` を立て `thm:38-peierls` で一致を証明／s06：Hilbert テンソルと正準テンソルが同じ記号で二重に定義されていた．$T_{\mathrm H}=-(T+\partial B)$ と書き，テンソル場の場合を証明／`thm:38-noether2`：全体で一つの座標を使っていた／Einstein--Hilbert 作用の Noether 恒等式に，1 階の定理が使えないので直接の証明／`prop:38-derivative-distribution`：非コンパクトな台では有限の 1 の分割がとれない／`def:38-local`：一般の $M$ で意味をもつ形に／`thm:38-local-derivative`(2) を $k\ge2$ に（`ch82` が使う形）／`ex:38-end-belinfante-maxwell` の略解の理由，`ex:38-end-peierls-1d` で括弧が意味をもつ理由／用語「第 1 種拘束」「因果伝播子」／図 `fig:38-peierls-causal`（光円錐の接し方）／文献欄を実際の内容に合わせた
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch42/s04` は Einstein--Hilbert 作用に `thm:38-noether2`（1 階用）を引いているが，`ex:38-gauge-examples`(2) が正確
+- **次セッション開始地点**: `ch40` の Agent 2 から開始
