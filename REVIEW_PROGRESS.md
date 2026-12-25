@@ -1725,3 +1725,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 形作用素の符号は本章と ch44・ch45 で逆（各章で宣言済み）／ch29 s05 の `thm:29-weitzenbock` への参照はバックスラッシュが一つ余分で参照にならない（ch29 の校閲で直す）／ch28 s08 は `rem:25-euler` を「連結」なしで引用
 - **次セッション開始地点**: `ch26` の Agent 2 から開始
+
+### Batch 87: `ch26/s00.tex`〜`ch26/s07.tex`・`ch26/s99.tex`（第 26 章 ファイバー束・主束・同伴束・構造群の簡約・スピン構造・ゲージ変換群・束の同型類・物理的解釈・章末演習）【ch26 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch26`）
+- **Open Issues (ch26)**: 0 件（API で実測確認済み）
+- **Base Commit**: aa288cc（`review/claude-ch25` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch26_fiber_bundles_principal_bundles.tex`)**: 略解込み（17 ページ）・略解なし（16 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 27 行；`s01`: 59 行，labels 7；`s02`: 160 行，labels 13；`s03`: 74 行，labels 8；`s04`: 62 行，labels 7；`s05`: 63 行，labels 7；`s06`: 42 行，labels 5；`s07`: 62 行，labels 5；`s99`: 45 行，labels 3）．新設ラベル：`ex:26-free-not-principal`, `ex:26-hopf-sections`
+- **主な修正**: 導入でスピン構造を部分群への簡約に数えていた（二重被覆への持ち上げに）／導入の表の「自明接続 $\omega=0$」（接続形式は $0$ にならない．$A=0$ に）／分類空間を「証明する」としていたが ch28 では引用／`ex:26-hopf` の写像度 $-1$ がどの向きでの値かを明記／`ex:26-s2-free` の略解の写像の向き／可換な場合の注意の指数写像の符号が ch28 の $c_1$ と逆（$e^{-2\pi\mathrm it}$ に），ch28 にない証明への参照／`prop:26-spin-cocycle` の被覆の条件／ch18・ch20・ch28 と重複する証明と定義を参照に置換／後の章が使う主束の引き戻し，同伴束の引き戻し，Lorentz 多様体のスピノル束を追加／`fig:26-principal-bundle` の記号と変換関数の向きを本文に統一
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch28 §28-5 の $\check H^2(\mathfrak U;\mathbb Z)\cong H^2(M;\mathbb Z)$ の符号の約束が書かれておらず，Hopf 束で $c_1$ の値の符号が決まらない（ch28 の校閲で扱う）／ch27 `ex:27-end-monopole` の $-1$ は外向き法線での値（ch27 の校閲で扱う）／ch21 s99 の指数列は $e^{+2\pi\mathrm it}$ で，像は $-c_1$（本文の括弧書きと整合）
+- **次セッション開始地点**: `ch27` の Agent 2 から開始
