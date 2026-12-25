@@ -1872,3 +1872,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch06 s08 の「ブレイド圏」・ch61 s99 の「ブレイド群」と「組紐」の用語のゆれ／ch88 s06・s08 が引く F09 の節番号（ch88 の校閲で扱う）
 - **次セッション開始地点**: `ch32` の Agent 2 から開始
+
+### Batch 94: `ch32/s00.tex`〜`ch32/s07.tex`・`ch32/s99.tex`（第 32 章 Galilei 時空・Galilei 群・質点系と Newton の運動方程式・エネルギー保存・中心力と Kepler 問題と散乱・$N$ 体問題の特異点・Newton–Cartan 時空・物理的解釈・章末演習）【ch32 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch32`）
+- **Open Issues (ch32)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7daec7c（`review/claude-ch31` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch32_newtonian_mechanics_galilean_spacetime.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 115 行，labels 10；`s02`: 54 行，labels 4；`s03`: 63 行，labels 8；`s04`: 66 行，labels 8；`s05`: 225 行，labels 11；`s06`: 45 行，labels 5；`s07`: 64 行，labels 5；`s99`: 53 行，labels 4）．新設ラベル：`cex:32-noncentral`, `ex:32-tidal-point`
+- **主な修正**: 一様な重力場を消す座標変換の符号が逆（`ex:32-s7-uniform` と一致させた）／古典の全断面積が無限大になる理由を $1/r$ の長距離性だけに帰していた（$\alpha/r^n$ でも無限大）／`def:32-scattering` の散乱角の仮定（最大根が単根）と「局所微分同相」の言い方／Bertrand の定理に $\ell\ne0$ と安定な円軌道の仮定が抜けていた／Galilei 不変性だけで保存則が出るように読める文（反例を追加）／`thm:32-kepler` の $e\ge1$ の大域的存在と軌道全体を描くことの証明／`thm:32-xia` の「無限遠に到達」に要る von Zeipel の定理を明記／図 3 点を式どおりに描き直し（`fig:32-galilei-spacetime` のブーストの基準面，`fig:32-kepler-ueff` の (a) と (b) の不一致）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN` 1 件（Bertrand の定理の出典 `\cite{C04}` の該当箇所）
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Bertrand の定理の出典 `\cite{C04}` に該当箇所があるかを確かめられていない（NEEDS_HUMAN）／「潮汐テンソル」（ch25）と「潮汐力テンソル」（ch32・ch42）の用語と符号（ch42 の校閲で扱う）
+- **次セッション開始地点**: `ch33` の Agent 2 から開始
