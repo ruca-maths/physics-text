@@ -1956,3 +1956,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Weinstein 1983・Gotay--Nester--Hinds 1978 は書誌と要旨だけを確認（本文は未見．`refs.bib` に加えるかは著者の判断）／`C04` の該当箇所は未確認／`ch37/s99` に「小正準測度」が残る／`ch38/s07` は「第一類拘束」（本章は「第 1 種拘束」）
 - **次セッション開始地点**: `ch36` の Agent 2 から開始
+
+### Batch 98: `ch36/s00.tex`〜`ch36/s08.tex`・`ch36/s99.tex`（第 36 章 シンプレクティック作用と運動量写像・同変性と Lie 代数コホモロジー・Galilei 群の中心拡大と質量・Hamilton 形式の Noether の定理・余随伴軌道と KKS 形式・簡約定理・例（重心分離，剛体，Kepler 問題）・Poisson 簡約と特異簡約・物理的解釈・章末演習）【ch36 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch36`）
+- **Open Issues (ch36)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2df1f98（`review/claude-ch35` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch36_symmetry_momentum_map_reduction.tex`)**: 略解込み（17 ページ）・略解なし（16 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 16 行；`s01`: 77 行，labels 7；`s02`: 61 行，labels 4；`s03`: 26 行，labels 3；`s04`: 49 行，labels 4；`s05`: 98 行，labels 5；`s06`: 62 行，labels 5；`s07`: 59 行，labels 4；`s08`: 22 行，labels 2；`s99`: 49 行，labels 4）．新設ラベル：なし
+- **主な修正**: `thm:36-cocycle`(4) の証明の符号（$\sigma=+\langle\mu_0,[\cdot,\cdot]\rangle$）／2 体問題の「$\R^3$ は可換なので同変」（可換でも同変とは限らない．$J$ が並進不変だから）／特異簡約の例の角運動量 0 の簡約空間（$T^*\R/\{\pm1\}$ の錐）／中心力の相空間から原点を除いた／`lem:36-generators` の証明の番号のずれ／s07 の部分群の説明（空間反転も除く），s04 の軌道法で半整数スピンは $\SU(2)$ の表現，同変性の障害に要る $G$ の連結性／剛体の簡約形式 $-\omega_{\mathcal O_\mu}$ と軌道簡約の形式を明記／s08 の Gauss 則のゲージ作用の向き／引用：特異簡約を原論文（Sjamaar--Lerman 1991）に，商多様体の定理を `C11` に，$\mathfrak g=[\mathfrak g,\mathfrak g]$ を ch22 に／Kepler の $\{A_i,A_j\}$ の計算を本文に入れた
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Sjamaar--Lerman 1991 は書誌だけを確認（論文の本文は未見）／`ch03/s99` の慣性テンソルの参照先は ch36 でなく ch35 `sec:35-8`
+- **次セッション開始地点**: `ch37` の Agent 2 から開始
