@@ -1,12 +1,14 @@
 \section{遅延解と Liénard--Wiechert ポテンシャル}\label{sec:40-7}
 
+電荷と電流が働き始める前には場がないとき，それらが作る場は，ポテンシャルを使うと \chref{ch:13} の遅延基本解との畳み込みで具体的に書ける．
+
 \subsection{Lorenz ゲージと遅延解}
 
 ポテンシャル $A=-\varphi\,\dd t+\mathbf A\cdot\dd\mathbf x$（$A^\mu=(\varphi,\mathbf A)$）について，\textbf{Lorenz ゲージ条件} $\partial_t\varphi+\operatorname{div}\mathbf A=0$ のもとで，Maxwell 方程式 $\dd\star\dd A=J$ は
 \[
 \Box A^\mu=-J^\mu\qquad(\Box\defeq-\partial_t^2+\Delta,\ J^\mu=(\rho,\mathbf j))
 \]
-と同値である（$\operatorname{div}\mathbf E=-\Delta\varphi-\partial_t\operatorname{div}\mathbf A=-\Delta\varphi+\partial_t^2\varphi=-\Box\varphi$ など）．
+と同値である（$\operatorname{div}\mathbf E=-\Delta\varphi-\partial_t\operatorname{div}\mathbf A=-\Delta\varphi+\partial_t^2\varphi=-\Box\varphi$，$\operatorname{curl}\mathbf B-\partial_t\mathbf E=\nabla(\operatorname{div}\mathbf A+\partial_t\varphi)-\Box\mathbf A=-\Box\mathbf A$）．
 
 \begin{theorem}[遅延解]\label{thm:40-retarded}
 $J^\mu\in C^\infty_c(\R^4)$ が連続の方程式 $\partial_\mu J^\mu=0$ を満たすとする．$E_{\mathrm{ret}}$ を $\Box$ の遅延基本解（\chref{ch:13} 定理~\ref{thm:13-wave}）とし，$A^\mu\defeq-E_{\mathrm{ret}}*J^\mu$ とおくと，$A^\mu$ は滑らかで，Lorenz ゲージ条件と $\Box A^\mu=-J^\mu$ を満たす．$F=\dd A$ は Maxwell 方程式の解で，$\operatorname{supp} A\subset J^+(\operatorname{supp} J)$（$\operatorname{supp} J$ の因果的未来の外では $0$，特に $t<\inf\{y^0\mid y\in\operatorname{supp} J\}$ で $0$）である．具体的には
@@ -15,11 +17,17 @@ A^\mu(t,\mathbf x)=\frac1{4\pi}\int_{\R^3}\frac{J^\mu(t-|\mathbf x-\mathbf y|,\m
 \]
 \end{theorem}
 \begin{proof}
-$E_{\mathrm{ret}}$ はコンパクト台でないが，$J^\mu$ はコンパクト台なので畳み込みは滑らかな関数として定義され（\chref{ch:13}），$\Box(E_{\mathrm{ret}}*J)=(\Box E_{\mathrm{ret}})*J=\delta*J=J$．$\partial_\mu(E_{\mathrm{ret}}*J^\mu)=E_{\mathrm{ret}}*\partial_\mu J^\mu=0$ で Lorenz ゲージ条件が成り立つ．台：$\operatorname{supp}(E_{\mathrm{ret}}*J)\subset\operatorname{supp}E_{\mathrm{ret}}+\operatorname{supp}J$ は $J$ の台の因果的未来に含まれる．具体形は \chref{ch:13} 定理~\ref{thm:13-wave} の $E_{\mathrm{ret}}$ の表示 $\langle E_{\mathrm{ret}},\psi\rangle=-\int\frac{\psi(|\mathbf z|,\mathbf z)}{4\pi|\mathbf z|}\dd^3z$（極座標 $\mathbf z=t\omega$ への書き換え）を $\psi(z)=J(x-z)$ に適用する．
+$E_{\mathrm{ret}}$ はコンパクト台でないが，$J^\mu$ はコンパクト台なので畳み込みは滑らかな関数として定義され（\chref{ch:13}），$\Box(E_{\mathrm{ret}}*J)=(\Box E_{\mathrm{ret}})*J=\delta*J=J$．また $\partial_\mu(E_{\mathrm{ret}}*J^\mu)=E_{\mathrm{ret}}*\partial_\mu J^\mu=0$ で Lorenz ゲージ条件が成り立つ．
+
+台：$\operatorname{supp}(E_{\mathrm{ret}}*J)\subset\operatorname{supp}E_{\mathrm{ret}}+\operatorname{supp}J$ は $J$ の台の因果的未来に含まれる．
+
+具体形は \chref{ch:13} 定理~\ref{thm:13-wave} の $E_{\mathrm{ret}}$ の表示 $\langle E_{\mathrm{ret}},\psi\rangle=-\int\frac{\psi(|\mathbf z|,\mathbf z)}{4\pi|\mathbf z|}\dd^3z$（極座標 $\mathbf z=t\omega$ への書き換え）を $\psi(z)=J(x-z)$ に適用する．
 \end{proof}
 
+各時刻で $\operatorname{supp}F$ は空間的に有界なので，命題~\ref{prop:40-cauchy-inhom} の一意性により，源が働き始める前に場が $0$ である解は（$H^s$ の範囲で）この $F$ に限る．
+
 \begin{remark}[3+1 次元電磁波と強 Huygens の原理]
-定理~\ref{thm:40-retarded} の遅延解 $A^\mu(t,\mathbf x)$ が過去の時刻 $t'=t-|\mathbf x-\mathbf y|$ 上の球面平均にのみ依存し光円錐内部の積分を含まないのは，$3+1$ 次元の波動方程式で強 Huygens の原理（\chref{ch:14} 系~\ref{cor:14-huygens}）が成り立つことによる．もし空間次元が $2$ 次元（平面上の電磁気学）であったなら，電流が停止した後も光円錐内部から $1/t$ で減衰する残響（尾項）が残り続けることになり，明瞭な光・電波信号の伝達は現実の 3 次元空間（および $3$ 以上の奇数次元）特有の幾何学的性質である．また曲率の大きい一般相対論の時空では $3+1$ 次元でも Hadamard 係数 $V^1_x$ による尾項が現れる（後の \chref{ch:43} \S\ref{sec:43-3}）．
+定理~\ref{thm:40-retarded} の遅延解 $A^\mu(t,\mathbf x)$ が過去光円錐 $t'=t-|\mathbf x-\mathbf y|$ 上の $J$ の値だけに依存し，光円錐の内部の積分を含まないのは，$3+1$ 次元の波動方程式で強 Huygens の原理（\chref{ch:14} 系~\ref{cor:14-huygens}）が成り立つことによる．空間が $2$ 次元ならば，電流が止まった後も光円錐の内部に場（尾項）が残る．尾を引かずに信号が伝わるのは，空間次元が $3$ 以上の奇数のときに限られる．曲がった時空では，一般に $3+1$ 次元でも Hadamard 係数 $V^1_x$ による尾項が現れる（後の \chref{ch:43} \S\ref{sec:43-3}）．
 \end{remark}
 
 \subsection{点電荷}
@@ -32,13 +40,25 @@ J^\mu(\psi)\defeq q\int_{-\infty}^\infty u^\mu(\tau)\,\psi(z(\tau))\,\dd\tau\qqu
 
 \begin{lemma}[遅延時刻]\label{lem:40-retarded-time}
 \index{ちえんきょり@遅延距離}%
-各 $x\notin z(\R)$ について，$x-z(\tau)$ が未来向き光的となる $\tau=\tau_r(x)$ がただ一つ存在し，$\tau_r$ は滑らかである．$R(x)\defeq x^0-z^0(\tau_r)=|\mathbf x-\mathbf z(\tau_r)|$，$d_{\mathrm{ret}}(x)\defeq-\eta\bigl(x-z(\tau_r),u(\tau_r)\bigr)>0$（\textbf{遅延距離}）とおく．
+各 $x\notin z(\R)$ について，$x-z(\tau)$ が未来向き光的となる $\tau=\tau_r(x)$ がただ一つ存在し（図~\ref{fig:40-lienard-larmor}(a)），$\tau_r$ は滑らかである．$R(x)\defeq x^0-z^0(\tau_r)=|\mathbf x-\mathbf z(\tau_r)|$，$d_{\mathrm{ret}}(x)\defeq-\eta\bigl(x-z(\tau_r),u(\tau_r)\bigr)>0$（\textbf{遅延距離}）とおく．
 \end{lemma}
 \begin{proof}
-$h(\tau)\defeq x^0-z^0(\tau)-|\mathbf x-\mathbf z(\tau)|$ とおく．一様時間性 $|\dot{\mathbf z}/\dot z^0|\le v_{\max}<1$ と $\dot z^0>0$ から，$\tau_1<\tau_2$ に対し $|\mathbf z(\tau_2)-\mathbf z(\tau_1)|\le v_{\max}(z^0(\tau_2)-z^0(\tau_1))$ ゆえ，三角不等式により $h(\tau_2)-h(\tau_1)=-(z^0(\tau_2)-z^0(\tau_1))-(|\mathbf x-\mathbf z(\tau_2)|-|\mathbf x-\mathbf z(\tau_1)|)\le-(1-v_{\max})(z^0(\tau_2)-z^0(\tau_1))<0$ となり，$h$ は狭義単調減少で，$z^0(\tau)\to\pm\infty$ より $\tau\to\mp\infty$ で $\pm\infty$ に発散する．よって零点 $\tau_r(x)$ がただ一つ存在する．$\tau_r(x)$ では $|\mathbf x-\mathbf z(\tau_r)|=x^0-z^0(\tau_r)$ であり，$x\notin z(\R)$ より $|\mathbf x-\mathbf z(\tau_r)|>0$ なので，$\tau_r(x)$ の近傍で $h$ は滑らかかつ $h'(\tau_r)=-\dot z^0(\tau_r)+\frac{(\mathbf x-\mathbf z(\tau_r))\cdot\dot{\mathbf z}(\tau_r)}{|\mathbf x-\mathbf z(\tau_r)|}\le-\dot z^0(\tau_r)(1-v_{\max})<0$ となる．したがって陰関数定理により $\tau_r$ は $\R^4\setminus z(\R)$ 上滑らかである．$d_{\mathrm{ret}}=u^0R-(\mathbf x-\mathbf z)\cdot\mathbf u=-Rh'(\tau_r)>0$．
+$h(\tau)\defeq x^0-z^0(\tau)-|\mathbf x-\mathbf z(\tau)|$ とおく．一様時間性 $|\dot{\mathbf z}/\dot z^0|\le v_{\max}<1$ と $\dot z^0>0$ から，$\tau_1<\tau_2$ に対し $|\mathbf z(\tau_2)-\mathbf z(\tau_1)|\le v_{\max}(z^0(\tau_2)-z^0(\tau_1))$ ゆえ，三角不等式により
+\begin{align*}
+h(\tau_2)-h(\tau_1)&=-(z^0(\tau_2)-z^0(\tau_1))-(|\mathbf x-\mathbf z(\tau_2)|-|\mathbf x-\mathbf z(\tau_1)|)\\
+&\le-(1-v_{\max})(z^0(\tau_2)-z^0(\tau_1))<0
+\end{align*}
+となり，$h$ は狭義単調減少で，$z^0(\tau)\to\pm\infty$ より $\tau\to\mp\infty$ で $\pm\infty$ に発散する．よって零点 $\tau_r(x)$ がただ一つ存在する．
+
+$\tau_r(x)$ では $|\mathbf x-\mathbf z(\tau_r)|=x^0-z^0(\tau_r)$ であり，$x\notin z(\R)$ より $|\mathbf x-\mathbf z(\tau_r)|>0$ なので，$\tau_r(x)$ の近傍で $h$ は滑らかで，
+\[
+h'(\tau_r)=-\dot z^0(\tau_r)+\frac{(\mathbf x-\mathbf z(\tau_r))\cdot\dot{\mathbf z}(\tau_r)}{|\mathbf x-\mathbf z(\tau_r)|}\le-\dot z^0(\tau_r)(1-v_{\max})<0
+\]
+となる．したがって陰関数定理により $\tau_r$ は $\R^4\setminus z(\R)$ 上滑らかである．$d_{\mathrm{ret}}=u^0R-(\mathbf x-\mathbf z)\cdot\mathbf u=-Rh'(\tau_r)>0$．
 \end{proof}
 
 \begin{theorem}[Liénard--Wiechert ポテンシャル]\label{thm:40-lienard-wiechert}
+\index{Lienard-Wiechertぽてんしゃる@Liénard--Wiechert ポテンシャル}%
 点電荷の電流について
 \[
 A^\mu(x)\defeq\frac{q\,u^\mu(\tau_r(x))}{4\pi d_{\mathrm{ret}}(x)}
@@ -50,22 +70,34 @@ A^\mu(x)\defeq\frac{q\,u^\mu(\tau_r(x))}{4\pi d_{\mathrm{ret}}(x)}
 \[
 -\langle E_{\mathrm{ret}}*J^\mu,\psi\rangle=q\int_{\R}\int_{\R^3}\frac{u^\mu(\tau)\,\psi\bigl(z^0(\tau)+|\mathbf w|,\ \mathbf z(\tau)+\mathbf w\bigr)}{4\pi|\mathbf w|}\,\dd^3w\,\dd\tau .
 \]
-被積分関数は，$\psi$ の台が有界（$\operatorname{supp}\psi\subset[-C,C]\times\bar B(0,C)$ とする）ならば $\tau$ について有界な範囲でのみ $0$ でなく（$z^0(\tau)\le z^0(\tau)+|\mathbf w|\le C$ により $z^0(\tau)$ は上に有界であり，一方 $|\mathbf w|\le|\mathbf z(\tau)|+C$ と一様時間性 $|\mathbf z(\tau)-\mathbf z(0)|\le v_{\max}|z^0(\tau)-z^0(0)|$ から $z^0(\tau)<z^0(0)$ のとき $-C\le z^0(\tau)+|\mathbf w|\le(1-v_{\max})z^0(\tau)+v_{\max}z^0(0)+|\mathbf z(0)|+C$ となって $z^0(\tau)$ は下にも有界，ゆえに $\tau$ は有界，したがって $|\mathbf w|\le|\mathbf z(\tau)|+C$ も有界），$1/|\mathbf w|$ は $\R^3$ で局所可積分なので積分は絶対収束する．
-\emph{2. 変数変換.} 写像 $\Psi\colon(\tau,\mathbf w)\mapsto y=(z^0(\tau)+|\mathbf w|,\mathbf z(\tau)+\mathbf w)$（$\mathbf w\ne0$）は，補題~\ref{lem:40-retarded-time} により $\R^4\setminus z(\R)$ への全単射（逆は $\tau=\tau_r(y)$, $\mathbf w=\mathbf y-\mathbf z(\tau_r)$）で，Jacobi 行列式は
+$\operatorname{supp}\psi\subset[-C,C]\times\bar B(0,C)$ とし，被積分関数が $0$ でない $(\tau,\mathbf w)$ を考える．$z^0(\tau)\le z^0(\tau)+|\mathbf w|\le C$ により $z^0(\tau)$ は上に有界である．一方，$|\mathbf w|\le|\mathbf z(\tau)|+C$ と一様時間性 $|\mathbf z(\tau)-\mathbf z(0)|\le v_{\max}|z^0(\tau)-z^0(0)|$ から，$z^0(\tau)<z^0(0)$ のとき
+\[
+-C\le z^0(\tau)+|\mathbf w|\le(1-v_{\max})z^0(\tau)+v_{\max}z^0(0)+|\mathbf z(0)|+C
+\]
+となって $z^0(\tau)$ は下にも有界である．ゆえに $\tau$ は有界，したがって $|\mathbf w|\le|\mathbf z(\tau)|+C$ も有界であり，$1/|\mathbf w|$ は $\R^3$ で局所可積分なので積分は絶対収束する．
+
+\emph{2. 変数変換.} 写像 $\Psi\colon(\tau,\mathbf w)\mapsto y=(z^0(\tau)+|\mathbf w|,\mathbf z(\tau)+\mathbf w)$（$\mathbf w\ne0$）は，補題~\ref{lem:40-retarded-time} により $\R^4\setminus z(\R)$ への全単射（逆は $\tau=\tau_r(y)$, $\mathbf w=\mathbf y-\mathbf z(\tau_r)$；世界線上の 2 点は時間的に隔たるので，像は $z(\R)$ と交わらない）で，Jacobi 行列式は
 \[
 \det\begin{pmatrix}u^0&\hat{\mathbf w}^\top\\\mathbf u&I_3\end{pmatrix}=u^0-\hat{\mathbf w}\cdot\mathbf u=\frac{d_{\mathrm{ret}}}{R}\qquad(\hat{\mathbf w}=\mathbf w/|\mathbf w|,\ R=|\mathbf w|)
 \]
-（第 1 行から他の行の $\hat w_i$ 倍を引く）．よって $\dd^4y=\frac{d_{\mathrm{ret}}}{R}\dd\tau\,\dd^3w$ で，
+（第 1 行から他の行の $\hat w_i$ 倍を引く）．よって $\dd^4y=\frac{d_{\mathrm{ret}}}{R}\dd\tau\,\dd^3w$ で，$z(\R)$ は零集合だから，
 \[
 -\langle E_{\mathrm{ret}}*J^\mu,\psi\rangle=\int_{\R^4}\frac{q\,u^\mu(\tau_r(y))}{4\pi d_{\mathrm{ret}}(y)}\psi(y)\,\dd^4y=\langle A^\mu,\psi\rangle .
 \]
 $A^\mu$ の局所可積分性は 1 の絶対収束から．
-\emph{3. 方程式.}
+
+\emph{3. 方程式.} $\Box$ は平行移動と可換で $\Box E_{\mathrm{ret}}=\delta$ なので，
 \begin{align*}
 \langle A^\mu,\Box\psi\rangle&=-q\int u^\mu(\tau)\langle E_{\mathrm{ret}},(\Box\psi)(\cdot+z(\tau))\rangle\dd\tau\\
 &=-q\int u^\mu(\tau)\langle\Box E_{\mathrm{ret}},\psi(\cdot+z(\tau))\rangle\dd\tau\\
 &=-q\int u^\mu\psi(z(\tau))\dd\tau=-J^\mu(\psi)
-\end{align*}（$\Box$ は平行移動と可換，$\Box E_{\mathrm{ret}}=\delta$）．Lorenz ゲージ：同様に $\langle\partial_\mu A^\mu,\psi\rangle=q\int\langle E_{\mathrm{ret}},(u^\mu\partial_\mu\psi)(\cdot+z(\tau))\rangle\dd\tau=q\int\langle E_{\mathrm{ret}},\frac{\dd}{\dd\tau}\psi(\cdot+z(\tau))\rangle\dd\tau=0$（$\tau$ についての全微分で，被積分関数は $\tau$ についてコンパクト台）．
+\end{align*}
+である．Lorenz ゲージ条件も同様に
+\[
+\langle\partial_\mu A^\mu,\psi\rangle=q\int\langle E_{\mathrm{ret}},(u^\mu\partial_\mu\psi)(\cdot+z(\tau))\rangle\dd\tau=q\int\Bigl\langle E_{\mathrm{ret}},\frac{\dd}{\dd\tau}\psi(\cdot+z(\tau))\Bigr\rangle\dd\tau=0
+\]
+（$\tau$ についての全微分で，被積分関数は $\tau$ についてコンパクト台）．
+
 \emph{4. 静止電荷.} $z(\tau)=(\tau,0)$ で $\tau_r=x^0-|\mathbf x|$, $u=(1,0)$, $d_{\mathrm{ret}}=R=|\mathbf x|$．
 \end{proof}
 
@@ -77,7 +109,14 @@ F_{\mathrm{vel}}=\frac{q}{4\pi d_{\mathrm{ret}}^3}\,u^\flat\wedge r^\flat,\qquad
 F_{\mathrm{rad}}=\frac{q}{4\pi R\bigl(-\eta(n,u)\bigr)^2}\,w^\flat\wedge n^\flat
 \qquad\Bigl(w^\mu\defeq\dot u^\mu-\frac{\eta(n,\dot u)}{\eta(n,u)}u^\mu\Bigr).
 \]
-ここで $F_{\mathrm{vel}}$ は $O(R^{-2})$ の\textbf{速度場}，$F_{\mathrm{rad}}$ は $O(R^{-1})$ の\textbf{放射場}である．放射場の成分は $\mathbf E_{\mathrm{rad}}=\frac{q}{4\pi R(-\eta(n,u))^2}\bigl(\mathbf n\times(\mathbf n\times\mathbf w)\bigr)$, $\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}$ であり，時刻 $\tau_r$ の瞬間静止系（$u=(1,\mathbf 0)$, $\dot u=(0,\dot{\mathbf v})$）で半径 $R$ の球面 $S_R=\{\mathbf x\mid|\mathbf x-\mathbf z(\tau_r)|=R\}$ を通過するエネルギー流束の $R\to\infty$ 極限は \textbf{Larmor の公式}
+$\tau_r$ を固定して $R\to\infty$ とするとき，$F_{\mathrm{vel}}$ は $O(R^{-2})$ の\textbf{速度場}，$F_{\mathrm{rad}}$ は $O(R^{-1})$ の\textbf{放射場}である．放射場の成分は
+\[
+\mathbf E_{\mathrm{rad}}=\frac{q}{4\pi R\bigl(-\eta(n,u)\bigr)^2}\,\mathbf n\times(\mathbf n\times\mathbf w),\qquad
+\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}
+\]
+である．
+
+時刻 $\tau_r$ の瞬間静止系（$u=(1,\mathbf 0)$, $\dot u=(0,\dot{\mathbf v})$）で，時刻 $z^0(\tau_r)+R$ に半径 $R$ の球面 $S_R=\{\mathbf x\mid|\mathbf x-\mathbf z(\tau_r)|=R\}$（その上の遅延時刻はすべて $\tau_r$）を通過するエネルギー流束の $R\to\infty$ 極限は \textbf{Larmor の公式}
 \[
 P=\lim_{R\to\infty}\int_{S_R}(\mathbf E\times\mathbf B)\cdot\mathbf n\,\dd S=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}
 \]
@@ -86,13 +125,28 @@ P=\lim_{R\to\infty}\int_{S_R}(\mathbf E\times\mathbf B)\cdot\mathbf n\,\dd S=\fr
 \begin{proof}
 光円錐条件 $\eta(r,r)=0$ を $x^\mu$ で微分すると $2\eta_{\alpha\beta}r^\alpha(\delta^\beta_\mu-u^\beta\partial_\mu\tau_r)=0$，よって $\partial_\mu\tau_r=-r_\mu/d_{\mathrm{ret}}$．さらに $d_{\mathrm{ret}}=-\eta(r,u)$ を微分し $\eta(u,u)=-1$ を用いると $\partial_\mu d_{\mathrm{ret}}=-u_\mu+\frac{1+\eta(r,\dot u)}{d_{\mathrm{ret}}}r_\mu$．したがって $A_\nu=\frac{q u_\nu}{4\pi d_{\mathrm{ret}}}$ を微分して反対称化すると（対称項 $u_\mu u_\nu$ は消える），
 \[
-F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu=\frac{q}{4\pi d_{\mathrm{ret}}^3}\Bigl[(r_\nu u_\mu-r_\mu u_\nu)+\bigl(\eta(r,\dot u)(r_\nu u_\mu-r_\mu u_\nu)+d_{\mathrm{ret}}(r_\nu\dot u_\mu-r_\mu\dot u_\nu)\bigr)\Bigr].
+F_{\mu\nu}=\frac{q}{4\pi d_{\mathrm{ret}}^3}\Bigl[(r_\nu u_\mu-r_\mu u_\nu)+\bigl(\eta(r,\dot u)(r_\nu u_\mu-r_\mu u_\nu)+d_{\mathrm{ret}}(r_\nu\dot u_\mu-r_\mu\dot u_\nu)\bigr)\Bigr].
 \]
-$(u^\flat\wedge r^\flat)_{\mu\nu}=u_\mu r_\nu-u_\nu r_\mu$ と $r^\mu=Rn^\mu$, $d_{\mathrm{ret}}=R(-\eta(n,u))$ を代入すれば $F=F_{\mathrm{vel}}+F_{\mathrm{rad}}$ を得る．$\eta(w,n)=0$ より $w^0=\mathbf n\cdot\mathbf w$ であり，$n_0=-1$, $n_i=n^i$ から $(w^\flat\wedge n^\flat)_{i0}=-w_i+(\mathbf n\cdot\mathbf w)n_i=\bigl(\mathbf n\times(\mathbf n\times\mathbf w)\bigr)_i$，$(w^\flat\wedge n^\flat)_{ij}=w_in_j-w_jn_i=-\epsilon_{ijk}(\mathbf n\times\mathbf w)_k$．よって \chref{ch:40} 命題~\ref{prop:40-F-components} より $\mathbf E_{\mathrm{rad}}$ と $\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}$ を得る．特に $\mathbf E_{\mathrm{rad}}\perp\mathbf n$ より $\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}=|\mathbf E_{\mathrm{rad}}|^2\mathbf n$．$F_{\mathrm{vel}}=O(R^{-2})$, $F_{\mathrm{rad}}=O(R^{-1})$ なので，Poynting ベクトル（\chref{ch:40} \S\ref{sec:40-8} 定理~\ref{thm:40-energy-momentum}）は $\mathbf E\times\mathbf B=\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}+O(R^{-3})$ となり，速度場および交差項の積分は $R\to\infty$ で $0$ に収束する．瞬間静止系 $u=(1,\mathbf 0)$, $\dot u=(0,\dot{\mathbf v})$ では $-\eta(n,u)=1$, $\mathbf w=\dot{\mathbf v}$ で $|\mathbf E_{\mathrm{rad}}|^2=\frac{q^2}{16\pi^2 R^2}|\mathbf n\times(\mathbf n\times\dot{\mathbf v})|^2=\frac{q^2|\dot{\mathbf v}|^2\sin^2\theta}{16\pi^2 R^2}$（$\theta$ は $\mathbf n$ と $\dot{\mathbf v}$ のなす角）だから，球面上で積分すると $\int_0^{2\pi}\dd\varphi\int_0^\pi\sin^3\theta\,\dd\theta=\frac{8\pi}{3}$ より $P=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}$ を得る．
+$(u^\flat\wedge r^\flat)_{\mu\nu}=u_\mu r_\nu-u_\nu r_\mu$ と $r^\mu=Rn^\mu$, $d_{\mathrm{ret}}=R(-\eta(n,u))$ を代入すれば $F=F_{\mathrm{vel}}+F_{\mathrm{rad}}$ を得る．
+
+$\eta(w,n)=0$ より $w^0=\mathbf n\cdot\mathbf w$ であり，$n_0=-1$, $n_i=n^i$ から
+\begin{align*}
+(w^\flat\wedge n^\flat)_{i0}&=-w_i+(\mathbf n\cdot\mathbf w)n_i=\bigl(\mathbf n\times(\mathbf n\times\mathbf w)\bigr)_i,\\
+(w^\flat\wedge n^\flat)_{ij}&=w_in_j-w_jn_i=-\epsilon_{ijk}(\mathbf n\times\mathbf w)_k.
+\end{align*}
+よって \chref{ch:40} 命題~\ref{prop:40-F-components} より $\mathbf E_{\mathrm{rad}}$ と $\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}$ を得る．特に $\mathbf E_{\mathrm{rad}}\perp\mathbf n$ より $\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}=|\mathbf E_{\mathrm{rad}}|^2\mathbf n$．
+
+$F_{\mathrm{vel}}=O(R^{-2})$, $F_{\mathrm{rad}}=O(R^{-1})$ なので，Poynting ベクトル（\chref{ch:40} \S\ref{sec:40-8} 定理~\ref{thm:40-energy-momentum}）は $\mathbf E\times\mathbf B=\mathbf E_{\mathrm{rad}}\times\mathbf B_{\mathrm{rad}}+O(R^{-3})$ となり，速度場および交差項の積分は $R\to\infty$ で $0$ に収束する．
+
+瞬間静止系 $u=(1,\mathbf 0)$, $\dot u=(0,\dot{\mathbf v})$ では $-\eta(n,u)=1$, $\mathbf w=\dot{\mathbf v}$ なので，
+\[
+|\mathbf E_{\mathrm{rad}}|^2=\frac{q^2}{16\pi^2 R^2}|\mathbf n\times(\mathbf n\times\dot{\mathbf v})|^2=\frac{q^2|\dot{\mathbf v}|^2\sin^2\theta}{16\pi^2 R^2}
+\]
+（$\theta$ は $\mathbf n$ と $\dot{\mathbf v}$ のなす角，図~\ref{fig:40-lienard-larmor}(b)）である．球面上で積分すると $\int_0^{2\pi}\dd\varphi\int_0^\pi\sin^3\theta\,\dd\theta=\frac{8\pi}{3}$ より $P=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}$ を得る．
 \end{proof}
 
 \begin{remark}[なぜ加速電荷だけがエネルギーを放射するか]\label{rem:40-why-accel-radiates}
-Liénard--Wiechert 場の速度場 $F_{\mathrm{vel}}=O(R^{-2})$ は粒子に束縛された場であり，Poynting 流束が $O(R^{-4})$ のため半径 $R$ の球面上の積分は $4\pi R^2\cdot O(R^{-4})=O(R^{-2})\to 0$ となって無限遠へエネルギーを運ばない（等速運動する電荷は Lorentz ブーストで静止系に移れば静的な Coulomb 場しかもたないため放射しえない）．これに対し，加速度 $\dot u\neq 0$ に比例する放射場 $F_{\mathrm{rad}}=O(R^{-1})$ は Poynting 流束が $O(R^{-2})$ となり球面積 $4\pi R^2$ と相殺して有限のエネルギーを無限遠へ運び去る．
+速度場 $F_{\mathrm{vel}}=O(R^{-2})$ の Poynting 流束は $O(R^{-4})$ で，半径 $R$ の球面上の積分は $O(R^{-2})\to 0$ となり，無限遠へエネルギーを運ばない（等速運動する電荷は Lorentz ブーストで静止系に移れば静的な Coulomb 場しかもたないので，放射しない）．一方，加速度 $\dot u$ に比例する放射場 $F_{\mathrm{rad}}=O(R^{-1})$ の Poynting 流束は $O(R^{-2})$ で，球面積 $4\pi R^2$ と相殺して，有限のエネルギーを無限遠へ運ぶ．
 \end{remark}
 
 \begin{figure}[htbp]
@@ -106,8 +160,8 @@ Liénard--Wiechert 場の速度場 $F_{\mathrm{vel}}=O(R^{-2})$ は粒子に束�
     \draw[red!75!black,thick] (1.15,1.5) -- (-1.25,-0.9);
     \draw[red!75!black,thick] (1.15,1.5) -- (3.55,-0.9);
     \draw[red!75!black,dashed] (1.15,-0.9) ellipse (2.4 and 0.27);
-    \fill[blue!75!black] (-0.9,-0.55) circle (2.2pt) node[left=2pt] {\small$z(\tau_r)$};
-    \draw[->,thick] (-0.9,-0.55) -- (1.1,1.45) node[midway,above left] {\scriptsize$r^\mu$};
+    \fill[blue!75!black] (-0.96,-0.61) circle (2.2pt) node[left=2pt] {\small$z(\tau_r)$};
+    \draw[->,thick] (-0.96,-0.61) -- (1.1,1.45) node[midway,above left] {\scriptsize$r^\mu$};
     \node[below] at (0.8,-1.95) {(a) 過去光円錐との交点 $\tau_r(x)$};
   \end{scope}
   \begin{scope}[shift={(3.4,0)}]
@@ -115,7 +169,8 @@ Liénard--Wiechert 場の速度場 $F_{\mathrm{vel}}=O(R^{-2})$ は粒子に束�
     \draw[blue!75!black,thick,fill=blue!10,domain=0:180,samples=60] plot ({1.55*(sin(\x))^3},{1.55*(sin(\x))^2*cos(\x)});
     \draw[blue!75!black,thick,fill=blue!10,domain=0:180,samples=60] plot ({-1.55*(sin(\x))^3},{1.55*(sin(\x))^2*cos(\x)});
     \draw[->] (0,0) -- (1.4,0.6) node[right] {$\mathbf n$};
-    \draw (0,0.45) arc (90:24:0.45) node[midway,above right] {\scriptsize$\theta$};
+    \draw (0,0.8) arc (90:23.2:0.8);
+    \node at (66:1.02) {\scriptsize$\theta$};
     \node[below] at (0,-1.95) {(b) Larmor 放射分布 $\dd P/\dd\Omega\propto\sin^2\theta$};
   \end{scope}
 \end{tikzpicture}
@@ -123,5 +178,11 @@ Liénard--Wiechert 場の速度場 $F_{\mathrm{vel}}=O(R^{-2})$ は粒子に束�
 \end{figure}
 
 \begin{remark}[相対論的放射と Liénard の公式]
-瞬間静止系では $\eta(\dot u,\dot u)=|\dot{\mathbf v}|^2$ なので，単位固有時あたりの放射エネルギーは Lorentz 不変な形 $P=\frac{q^2}{6\pi}\eta(\dot u,\dot u)$（\textbf{Liénard の公式}；\RLabel{引用}\cite{B15}, \cite{B16}）に一般化される．この係数 $\frac{q^2}{6\pi}$ が \S\ref{sec:40-9} の放射反作用の項に現れる．
+瞬間静止系では $\eta(\dot u,\dot u)=|\dot{\mathbf v}|^2$ なので，$P=\frac{q^2}{6\pi}\eta(\dot u,\dot u)$ は Lorentz 不変である．
+
+一般の慣性系で $S_R$ を通る 4 元運動量の流束の主要項は $|\mathbf E_{\mathrm{rad}}|^2n^\mu$ なので，$|\mathbf n\times(\mathbf n\times\mathbf w)|^2=\eta(w,w)$ と $\partial_0\tau_r=1/(-\eta(n,u))$ から，単位固有時あたりに放射される 4 元運動量は
+\[
+\int_{S^2}\frac{q^2}{16\pi^2}\,\frac{\eta(w,w)}{\bigl(-\eta(n,u)\bigr)^3}\,n^\mu\,\dd\omega(\mathbf n)
+\]
+である．$w$ は $n$ を $n/(-\eta(n,u))$ に替えても変わらず，$\dd\omega(\mathbf n)/(-\eta(n,u))^2$ は瞬間静止系での立体角要素（\chref{ch:39} 例~\ref{ex:39-aberration} の光行差の式を微分する）なので，これは 4 元ベクトルである．瞬間静止系では $\mathbf n\mapsto-\mathbf n$ の対称性から空間成分が $0$ なので，値は $Pu^\mu$ である．時間成分から，$P$ はどの慣性系でも世界線上の時刻 $z^0$ の単位時間あたりの放射エネルギーに等しい（\textbf{Liénard の公式}）．$Pu^\mu$ が \S\ref{sec:40-9} の放射の反作用の項の由来である．
 \end{remark}

@@ -2124,3 +2124,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Kottler, van Dantzig, Bateman, Cunningham の人名と年は，文献が手元になく確かめていない
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `backmatter_reference.tex` の公理一覧が励起を $G=\star F$ と書いており，本章・`ch42` の $H=\star F$ と食い違う
 - **次セッション開始地点**: `ch40b` の Agent 2 から開始
+
+### Batch 106: `ch40b/s00.tex`・`ch40/s10.tex`・`ch40/s06.tex`（印刷番号は第 42 章．導入・静電静磁場の境界値問題と多重極展開・Cauchy 問題と幾何光学．`ch40/s06`・`s07`・`s09`・`s10` はこの章に印刷される）
+- **実行者**: Claude（ブランチ `review/claude-ch40b`）
+- **Open Issues (ch40b)**: 0 件（API で実測確認済み）
+- **Base Commit**: fd8808c（`review/claude-ch40` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch40b_electromagnetic_waves_radiation_media.tex`)**: 略解込み（25 ページ）・略解なし（23 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch40b/s00`: 14 行；`ch40/s10`: 213 行，labels 10；`ch40/s06`: 181 行，labels 8）．新設ラベル：`prop:40-interface`, `lem:40-addition`
+- **主な修正**: s10：接続条件を命題に分け，面以外の $\rho,\mathbf j$ の有界性を仮定に加えた／`prop:40-dirichlet-green`：非有界領域の一意性の証明と，Green 関数の存在の仮定．小球面の計算（根拠に挙げていた `thm:13-laplace` にはこの計算がない）／単連結領域に星形の Poincaré の補題を使っていた／導体内部で $\mathbf E=0$ となるのは静電平衡（「定常状態」と書いていた）／`prop:40-multipole`：一様収束するのは (1) だけで，(2) は $r\to\infty$ の漸近／`prop:40-magnetic-dipole`：$U=-\mathbf m\cdot\mathbf B$ の証明が相互作用エネルギーと混同していたのを，トルクの計算に差し替え／`ex:40-s10-sphere-dipole` に無限遠の条件／`thm:40-cauchy`：評価を $H^s$ ノルムの等式に／注意「拘束と発展」：Noether の第二定理が説明するのは $\operatorname{div}\mathbf E=\rho$ の保存だけ／`prop:40-eikonal` の仮定（$\mathbf E_0\ne0$，剰余の 1 階導関数）と適用範囲／偏光の定義／`fig:40-image-method`（鏡像の位置とラベル）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch60/s04` `thm:60-partial-wave` の証明は加法定理を再証明しており，`lem:40-addition` を引けば短くなる．`ch12/s11` `ex:12-sl-classical`(2) の「\chref{ch:40} の静電多重極展開」は `ch:40b` が正しい
+- **次セッション開始地点**: Batch 107（同じ章の後半．同時に実施済み）
+
+### Batch 107: `ch40/s07.tex`・`ch40/s09.tex`・`ch40b/s05.tex`・`ch40b/s99.tex`（遅延解と Liénard--Wiechert ポテンシャル・点電荷の自己場・分散媒質と Kramers--Kronig 関係・章末）【ch40b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch40b`）
+- **Open Issues (ch40b)**: 0 件（API で実測確認済み）
+- **Base Commit**: fd8808c（`review/claude-ch40` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch40b_electromagnetic_waves_radiation_media.tex`)**: 略解込み（25 ページ）・略解なし（23 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch40/s07`: 188 行，labels 7；`ch40/s09`: 43 行，labels 4；`ch40b/s05`: 138 行，labels 6；`ch40b/s99`: 95 行，labels 6）
+- **主な修正**: s07 Liénard の注意：Lorentz 不変なのは時刻 $z^0$ あたりのエネルギー $P$ で，単位固有時あたりに放射されるのは 4 元運動量 $Pu^\mu$．証明を付けた／2 次元の尾の減衰率（誤り）を削除／遅延解の一意性／s09：「遅延場と先進場の差」→「差の半分」，LAD 方程式の動機，Landau--Lifshitz 方程式の式と，Spohn の結果の述べ方／s05：Kramers--Kronig の第 2 式の片側形は $\omega\ne0$ に限る．結ぶのは電気感受率（「屈折率」と書いていた）．異常分散の範囲 $|\omega^2-\omega_0^2|<\gamma\omega_0$．$\operatorname{Im}\chi\ge0$ の仮定．導体の極の扱い．`ch59` にない TRK 和則への参照を削除／s99：信号の先端の速さを Lorentz 模型で証明，`rem:40b-counter`(4)（応答核が可積分でない例），`ex:40b-end-kk-sumrule` の設問と略解，`ex:40b-end-cyclotron-larmor` の $B_0>0$，`ex:40b-end-eikonal-spherical` の略解（光線に沿って保存）／引用：本文を確かめられない `B15`・`B16` を根拠から外し，`R37`・`M15` に／`fig:40-lienard-larmor`（遅延時刻の点が世界線から外れていた），`fig:40b-kramers-kronig`（$\operatorname{Re}\chi$ の縮尺と異常分散の範囲）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `NEEDS_HUMAN`（軽微）：Dirac（1938）と Spohn 2004 は `refs.bib` にキーがなく，人名と年で書いたまま
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch41` の Agent 2 から開始

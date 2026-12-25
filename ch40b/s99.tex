@@ -1,58 +1,73 @@
 \section*{物理的解釈・注意と反例}
 
 \begin{physics}
-\textbf{Maxwell 方程式の PDE 構造と複素解析的因果律.}
-本章で扱った電磁気学の諸現象は，第 0 部・第 1 部の数学構造が物理において一斉に機能する具体例である：静的極限は楕円型 PDE と調和関数・球面調和関数の多重極展開（\chref{ch:14}, \chref{ch:58b}）に支配され，動的発展は対称双曲型系の有限伝播速度（\chref{ch:14}）に従い，短波長極限では Hamilton--Jacobi 理論と超局所解析の特性曲線（\chref{ch:30}, \chref{ch:35}）が光線を与える．さらに媒質中の応答における Kramers--Kronig 関係は，「未来の場に依存しない」という時間の向きの因果律が，複素周波数平面の上半平面での正則性という純粋に幾何学的条件に翻訳されることを示している．
+\textbf{方程式の型と因果律.}
+静的な場は楕円型の方程式に従い，遠方では調和関数の多重極展開で表される（\chref{ch:14}, \chref{ch:58b}）．時間発展は対称双曲型系で，有限の速さで伝わる（\chref{ch:14}）．短波長極限では，超局所解析と Hamilton--Jacobi 理論の特性曲線が光線になる（\chref{ch:30}, \chref{ch:35}）．媒質の応答では，因果律から感受率の上半平面での正則性が出る（\S\ref{sec:40b-5}）．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:40b-counter}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{拘束を満たさない初期値.} $\operatorname{div}\mathbf E_0\ne0$（$\rho=0$）の初期値から波動方程式で発展させた場は Maxwell 方程式を満たさない（定理~\ref{thm:40-cauchy} の証明の $\partial_t\mathbf X(0)=\nabla\operatorname{div}\mathbf E_0\ne0$）．
-\item \emph{点電荷の場の積は定義できない.} Liénard--Wiechert 場の 2 乗（エネルギー密度）は世界線の近傍で局所可積分でない（命題~\ref{prop:40-coulomb-divergence}）．点電荷の自己力と放射反作用の整合的な定式化は古典電磁気学の未解決問題である（\S\ref{sec:40-9}）．
-\item \emph{異常分散領域における群速度 $>c$ と信号速度.} 例~\ref{ex:40b-lorentz-oscillator} の共鳴吸収帯付近では群速度 $\dd\omega/\dd(\Re k)$ が光速 $c=1$ を超えまたは負になりうるが，波包の先端（不連続波面）の伝播速度は高周波極限 $\lim_{|z|\to\infty,\Im z>0}\varepsilon(z)=1$ で支配されるため光速 $c=1$ 以下に厳密に保たれる（Sommerfeld--Brillouin の先駆波理論；\RLabel{引用}\cite{B16}）．
+\item \emph{点電荷の場の積は定義できない.} Liénard--Wiechert 場の 2 乗（エネルギー密度）は世界線の近傍で局所可積分でない（命題~\ref{prop:40-coulomb-divergence}）．これが自己力の問題（\S\ref{sec:40-9}）の原因である．
+\item \emph{異常分散領域における群速度 $>c$ と信号速度.} 例~\ref{ex:40b-lorentz-oscillator} の共鳴吸収帯付近では群速度 $\dd\omega/\dd(\Re k)$ が光速 $c=1$ を超えたり負になったりしうるが，信号の先端の速さは $1$ を超えない．
+
+実際，この模型で $u\defeq\frac12(|\mathbf E|^2+|\mathbf B|^2)+\frac{Nm}2(|\dot{\mathbf r}|^2+\omega_0^2|\mathbf r|^2)$ とおくと，$\partial_t\mathbf E=\operatorname{curl}\mathbf B+Ne\dot{\mathbf r}$ と振動子の運動方程式から
+\[
+\partial_tu+\operatorname{div}(\mathbf E\times\mathbf B)=-Nm\gamma|\dot{\mathbf r}|^2\le0
+\]
+であり，$|\mathbf E\times\mathbf B|\le u$ なので，\chref{ch:14} 定理~\ref{thm:14-finite-speed} の証明の評価がそのまま成り立つ．よって $\mathbf E,\mathbf B,\mathbf r,\dot{\mathbf r}$ が $t=0$ で球 $B_R$ の外で $0$ である滑らかな解は，$t>0$ で $B_{R+t}$ の外で $0$ である．
+\item \emph{応答核が可積分でないときの Kramers--Kronig 関係.} 束縛も減衰もない電子（例~\ref{ex:40b-lorentz-oscillator} の運動方程式で $\omega_0=\gamma=0$）の応答核は $G(\tau)=\omega_{\mathrm p}^2\tau$ で，$\chi(z)=-\omega_{\mathrm p}^2/z^2$ である．これは $\mathbb H_+$ 上正則で無限遠でも減衰するが，$z=0$ に極をもつので定理~\ref{thm:40b-kramers-kronig} の仮定を満たさない．実際，$\omega\ne0$ で $\Im\chi(\omega)=0$，$\Re\chi(\omega)\ne0$ となり，定理の第 1 式は成り立たない．
 \end{enumerate}
 \end{remark}
 
 \Exercises
 
 \begin{exercise}\label{ex:40b-end-kk-sumrule}
-例~\ref{ex:40b-lorentz-oscillator} の Lorentz 振動子模型 $\chi(z)=\frac{\omega_{\mathrm p}^2}{\omega_0^2-z^2-\ii\gamma z}$（$\gamma>0$）について，定理~\ref{thm:40b-kramers-kronig} の Kramers--Kronig 関係を大複素半円上の留数定理（または $\omega\gg\omega_0,\gamma$ での漸近展開 $\Re\chi(\omega)=-\omega_{\mathrm p}^2/\omega^2+O(\omega^{-4})$ の比較）から直接検証し，さらに\textbf{高周波和則}（$f$-和則）
+例~\ref{ex:40b-lorentz-oscillator} の Lorentz 振動子模型 $\chi(z)=\frac{\omega_{\mathrm p}^2}{\omega_0^2-z^2-\ii\gamma z}$（$\gamma>0$）が定理~\ref{thm:40b-kramers-kronig} の仮定を満たすことを確かめ，さらに\textbf{高周波和則}（$f$-和則）
 \[
 \int_0^\infty\omega'\Im\chi(\omega')\,\dd\omega'=\frac{\pi}{2}\omega_{\mathrm p}^2
 \]
 が減衰定数 $\gamma>0$ によらず成り立つことを示せ．
 \end{exercise}
 \begin{solution}
-上半平面 $\mathbb H_+$ 内で $\chi(z)$ は正則であり，下半平面 $\mathbb H_-$ のみに極 $z_\pm=-\ii\frac{\gamma}{2}\pm\sqrt{\omega_0^2-\frac{\gamma^2}{4}}$ をもつ（臨界減衰 $\gamma=2\omega_0$ では $2$ 位の極 $z=-\ii\omega_0$，それ以外では $2$ つの単純極；特に $\gamma>0$ 全体で $\Im z_\pm<0$）．よって任意の $z_0\in\mathbb H_+$ に対し，$z\chi(z)$ は $\mathbb H_+$ 上正則かつ $|z|\to\infty$ で $z\chi(z)=-\omega_{\mathrm p}^2 z^{-1}+O(z^{-2})$ と振る舞うため，定理~\ref{thm:40b-kramers-kronig} の第 1 式に $\omega\gg\omega_0,\gamma$ を代入すると，$\operatorname{p.v.}\int_0^\infty\frac{\omega'\Im\chi(\omega')}{\omega'^2-\omega^2}\dd\omega'=-\frac{1}{\omega^2}\int_0^\infty\omega'\Im\chi(\omega')\dd\omega'+o(\omega^{-2})$ となる．他方 $\Re\chi(\omega)=-\frac{\omega_{\mathrm p}^2}{\omega^2}+O(\omega^{-4})$ であるから，係数比較により $\frac{2}{\pi}\int_0^\infty\omega'\Im\chi(\omega')\,\dd\omega'=\omega_{\mathrm p}^2$，すなわち $\int_0^\infty\omega'\Im\chi(\omega')\,\dd\omega'=\frac{\pi}{2}\omega_{\mathrm p}^2$ が $\gamma>0$ によらず得られる（また $z\mapsto z\chi(z)$ の $\overline{\mathbb H_+}$ 上の大半円積分で $\operatorname{p.v.}\int_{-\infty}^\infty\omega\chi(\omega)\,\dd\omega$ を見ても，$z\chi(z)+\omega_{\mathrm p}^2/z=O(z^{-2})$ より上半平面大半円の寄与が $-\ii\pi\omega_{\mathrm p}^2$ となるため，Cauchy の定理から $\operatorname{p.v.}\int_{-\infty}^\infty\omega\chi(\omega)\,\dd\omega=+\ii\pi\omega_{\mathrm p}^2$ が得られ，その虚部 $\Im\operatorname{p.v.}\int_{-\infty}^\infty\omega\chi(\omega)\,\dd\omega=2\int_0^\infty\omega\Im\chi(\omega)\,\dd\omega=\pi\omega_{\mathrm p}^2$ から同じ和則が従う）．
+$\chi(z)$ は $\mathbb H_+$ 上正則であり，下半平面 $\mathbb H_-$ だけに極 $z_\pm=-\ii\frac{\gamma}{2}\pm\sqrt{\omega_0^2-\frac{\gamma^2}{4}}$ をもつ（臨界減衰 $\gamma=2\omega_0$ では $2$ 位の極 $z=-\ii\omega_0$，それ以外では $2$ つの単純極）．よって応答核 $G$ は $\ee^{-\ii z_\pm\tau}$（臨界減衰では $\tau\ee^{-\ii z_+\tau}$）の線形結合で指数的に減衰し，$(1+\tau)G\in L^1$ である．また $\chi$ は $\overline{\mathbb H_+}$ 上で連続かつ $|z|\to\infty$ で $O(|z|^{-2})$ なので，$\delta=2$ として定理の仮定を満たす．
+
+$z\chi(z)$ は $\mathbb H_+$ 上正則，$\overline{\mathbb H_+}$ 上連続で，$|z|\to\infty$ で $z\chi(z)=-\omega_{\mathrm p}^2 z^{-1}+O(z^{-2})$ である．上半平面の大半円 $\Gamma_R$ 上の積分は $R\to\infty$ で $-\ii\pi\omega_{\mathrm p}^2$ に収束するから，Cauchy の定理により
+\[
+\lim_{R\to\infty}\int_{-R}^R\omega\chi(\omega)\,\dd\omega=\ii\pi\omega_{\mathrm p}^2 .
+\]
+$\omega\Im\chi(\omega)$ は偶関数なので，虚部をとると $2\int_0^\infty\omega\Im\chi(\omega)\,\dd\omega=\pi\omega_{\mathrm p}^2$ となり，和則が $\gamma>0$ によらず得られる．
 \end{solution}
 
 \begin{exercise}\label{ex:40b-end-constraint-violation}
-定理~\ref{thm:40-cauchy} において初期拘束 $\operatorname{div}\mathbf E_0=0$ を外した反例（注意~\ref{rem:40b-counter}(1)）を明示的に構成せよ：$\psi\in C_c^\infty(\R^3)$（$\Delta\psi\not\equiv 0$）を用いて $\mathbf E_0=\nabla\psi$，$\mathbf B_0=\mathbf 0$ とおき，定理~\ref{thm:40-cauchy} の証明 Step 2 の手順に従って 2 階波動方程式 $\Box\mathbf E=\mathbf 0$（初期値 $(\mathbf E_0,\operatorname{curl}\mathbf B_0)$），$\Box\mathbf B=\mathbf 0$（初期値 $(\mathbf B_0,-\operatorname{curl}\mathbf E_0)$）を解くとき，$\mathbf B(t)\equiv\mathbf 0$ かつ $\partial_t\mathbf E(t)\not\equiv\mathbf 0$ となり，$\partial_t\mathbf E=\operatorname{curl}\mathbf B$ も $\operatorname{div}\mathbf E=0$ も満たされないことを示せ．
+定理~\ref{thm:40-cauchy} において初期拘束 $\operatorname{div}\mathbf E_0=0$ を外した反例（注意~\ref{rem:40b-counter}(1)）を構成する．$\psi\in C_c^\infty(\R^3)$（$\Delta\psi\not\equiv 0$）を用いて $\mathbf E_0=\nabla\psi$，$\mathbf B_0=\mathbf 0$ とおき，定理~\ref{thm:40-cauchy} の証明 2 の手順で波動方程式 $\Box\mathbf E=\mathbf 0$（初期値 $(\mathbf E_0,\operatorname{curl}\mathbf B_0)$），$\Box\mathbf B=\mathbf 0$（初期値 $(\mathbf B_0,-\operatorname{curl}\mathbf E_0)$）を解く．このとき $\mathbf B(t)\equiv\mathbf 0$ かつ $\partial_t\mathbf E(t)\not\equiv\mathbf 0$ となり，$\partial_t\mathbf E=\operatorname{curl}\mathbf B$ も $\operatorname{div}\mathbf E=0$ も満たされないことを示せ．
 \end{exercise}
 \begin{solution}
-初期値は $\mathbf E(0)=\nabla\psi$，$\partial_t\mathbf E(0)=\operatorname{curl}\mathbf 0=\mathbf 0$，および $\mathbf B(0)=\mathbf 0$，$\partial_t\mathbf B(0)=-\operatorname{curl}(\nabla\psi)=\mathbf 0$ である．波動方程式 $\Box\mathbf B=0$ の零初期データの解は一意性により $\mathbf B(t)\equiv\mathbf 0$ である．一方 $\mathbf E(t)$ については $\partial_t^2\mathbf E(0)=\Delta\mathbf E_0=\nabla(\Delta\psi)\not\equiv\mathbf 0$ であるため $\mathbf E(t)$ は時間に依存し，$\partial_t\mathbf E(t)\not\equiv\mathbf 0=\operatorname{curl}\mathbf B(t)$ となる．実際，$a(t)\defeq\operatorname{div}\mathbf E(t)$ は $\Box a=0$，$a(0)=\Delta\psi\not\equiv 0$，$\partial_t a(0)=0$ の非自明解であり，$\mathbf X(t)\defeq\partial_t\mathbf E(t)-\operatorname{curl}\mathbf B(t)=\partial_t\mathbf E(t)$ は $\partial_t\mathbf X(0)=\nabla\operatorname{div}\mathbf E_0=\nabla(\Delta\psi)\neq 0$ をもつため恒等的に $0$ にならない．
+初期値は $\mathbf E(0)=\nabla\psi$，$\partial_t\mathbf E(0)=\operatorname{curl}\mathbf 0=\mathbf 0$，および $\mathbf B(0)=\mathbf 0$，$\partial_t\mathbf B(0)=-\operatorname{curl}(\nabla\psi)=\mathbf 0$ である．波動方程式の解の一意性により $\mathbf B(t)\equiv\mathbf 0$ である．
+
+一方 $\mathbf E(t)$ については $\partial_t^2\mathbf E(0)=\Delta\mathbf E_0=\nabla(\Delta\psi)\not\equiv\mathbf 0$ なので $\partial_t\mathbf E(t)\not\equiv\mathbf 0=\operatorname{curl}\mathbf B(t)$ となる．また $\operatorname{div}\mathbf E(0)=\Delta\psi\not\equiv 0$ なので，$\operatorname{div}\mathbf E=0$ も満たされない．
 \end{solution}
 
 \begin{exercise}\label{ex:40b-end-eikonal-spherical}
-命題~\ref{prop:40-eikonal} の短波長極限において，位相関数 $\Phi(t,\mathbf x)=|\mathbf x|-t$（原点から外向きに広がる球面波，$|\mathbf x|>0$）を考える．$\Phi$ が Eikonal 方程式 $(\partial_t\Phi)^2=|\nabla\Phi|^2$ を満たすことを確かめ，命題~\ref{prop:40-eikonal}(2) の輸送方程式 $\partial_t|\mathbf E_0|^2+\operatorname{div}(\mathbf v|\mathbf E_0|^2)=0$ を球対称な振幅 $|\mathbf E_0(t,\mathbf x)|=A(t,r)$（$r=|\mathbf x|$）について解くことで，波面 $r(t)=r_0+t$ に沿ってエネルギー密度が逆 2 乗則 $|\mathbf E_0(t,r(t)\hat{\mathbf x})|\propto r(t)^{-1}$ に従って減衰することを示せ．
+命題~\ref{prop:40-eikonal} の短波長極限において，位相関数 $\Phi(t,\mathbf x)=|\mathbf x|-t$（原点から外向きに広がる球面波，$|\mathbf x|>0$）を考える．$\Phi$ が Eikonal 方程式 $(\partial_t\Phi)^2=|\nabla\Phi|^2$ を満たすことを確かめよ．また，命題~\ref{prop:40-eikonal}(2) の輸送方程式 $\partial_t|\mathbf E_0|^2+\operatorname{div}(\mathbf v|\mathbf E_0|^2)=0$ を球対称な振幅 $|\mathbf E_0(t,\mathbf x)|=A(t,r)$（$r=|\mathbf x|$）について解いて，光線 $r(t)=r_0+t$ に沿って $|\mathbf E_0(t,r(t)\hat{\mathbf x})|\propto r(t)^{-1}$，すなわちエネルギー密度が逆 2 乗則に従って減衰することを示せ．
 \end{exercise}
 \begin{solution}
 $r=|\mathbf x|>0$ 上で $\Omega=-\partial_t\Phi=1$，$\mathbf k=\nabla\Phi=\frac{\mathbf x}{r}=\hat{\mathbf x}$ なので $\Omega^2=1=|\mathbf k|^2$ となり Eikonal 方程式が満たされる．光線速度は $\mathbf v=\mathbf k/\Omega=\hat{\mathbf x}$ であるから，$\operatorname{div}(\hat{\mathbf x}A^2)=\frac{1}{r^2}\partial_r(r^2 A^2)$（$3$ 次元球座標の発散公式）を用いると，輸送方程式は
 \[
 \partial_t\bigl(r^2 A(t,r)^2\bigr)+\partial_r\bigl(r^2 A(t,r)^2\bigr)=0
 \]
-となる．したがって光線軌道 $r(t)=r_0+t$ に沿って $\frac{\dd}{\dd t}\bigl(r(t)^2 A(t,r(t))^2\bigr)=0$ が成り立ち，波面に沿って $r^2|\mathbf E_0|^2$ が保存する，すなわち $|\mathbf E_0|\propto 1/r$ が導かれる（命題~\ref{prop:40-larmor} の放射場 $F_{\mathrm{rad}}=O(R^{-1})$ と整合する）．
+となる．したがって光線 $r(t)=r_0+t$ に沿って $\frac{\dd}{\dd t}\bigl(r(t)^2 A(t,r(t))^2\bigr)=0$ が成り立つ．すなわち $r^2|\mathbf E_0|^2$ が保存し，$|\mathbf E_0|\propto 1/r$ である（命題~\ref{prop:40-larmor} の放射場 $F_{\mathrm{rad}}=O(R^{-1})$ と整合する）．
 \end{solution}
 
 \begin{exercise}\label{ex:40b-end-cyclotron-larmor}
-質量 $m>0$，電荷 $q\neq 0$ の粒子が，一様静磁場 $\mathbf B_0=B_0\mathbf e_3$（$\mathbf E=\mathbf 0$）の中で非相対論的速度 $|\mathbf v|\ll 1$（$\gamma\approx 1$，$c=1$）で運動しているとする．\chref{ch:40} 命題~\ref{prop:40-particle-eom} より磁場に直交する面内の速さ $v_\perp$ と角振動数（サイクロトロン振動数）$\omega_c=|q|B_0/m$ の円運動を求め，放射による減衰が 1 周期あたり微小（$\frac{q^2\omega_c}{6\pi m}\ll 1$）な近似のもとで，Larmor の公式（命題~\ref{prop:40-larmor}）から横方向運動エネルギー $E_\perp(t)\defeq\frac12 m v_\perp(t)^2$ の時間発展方程式 $\frac{\dd E_\perp}{\dd t}=-P$ を立てて指数関数的減衰則 $E_\perp(t)=E_\perp(0)\ee^{-t/\tau_{\mathrm{rad}}}$ の緩和時間 $\tau_{\mathrm{rad}}$ を求めよ．
+質量 $m>0$，電荷 $q\neq 0$ の粒子が，一様静磁場 $\mathbf B_0=B_0\mathbf e_3$（$B_0>0$，$\mathbf E=\mathbf 0$）の中で非相対論的速度 $|\mathbf v|\ll 1$（$\gamma\approx 1$，$c=1$）で運動しているとする．\chref{ch:40} 命題~\ref{prop:40-particle-eom} を用いて，磁場に直交する面内の運動が，速さ $v_\perp$，角振動数（サイクロトロン振動数）$\omega_c=|q|B_0/m$ の円運動であることを示せ．さらに，放射による減衰が 1 周期あたり微小（$\frac{q^2\omega_c}{6\pi m}\ll 1$）な近似のもとで，Larmor の公式（命題~\ref{prop:40-larmor}）から横方向運動エネルギー $E_\perp(t)\defeq\frac12 m v_\perp(t)^2$ の時間発展方程式 $\frac{\dd E_\perp}{\dd t}=-P$ を立て，指数関数的な減衰則 $E_\perp(t)=E_\perp(0)\ee^{-t/\tau_{\mathrm{rad}}}$ の緩和時間 $\tau_{\mathrm{rad}}$ を求めよ．
 \end{exercise}
 \begin{solution}
-非相対論的極限では $m\frac{\dd\mathbf v}{\dd t}=q\,\mathbf v\times\mathbf B_0$ であり，$v_3$ は一定，$v_\perp=(v_1^2+v_2^2)^{1/2}$ は $1$ 次近似で円運動 $\ddot{\mathbf v}_\perp=-\omega_c^2\mathbf v_\perp$（$\omega_c=|q|B_0/m$）を行うため加速度の大きさは $|\dot{\mathbf v}|=\omega_c v_\perp$ である．命題~\ref{prop:40-larmor} の Larmor 公式より放射仕事率は
+非相対論的極限では $m\frac{\dd\mathbf v}{\dd t}=q\,\mathbf v\times\mathbf B_0$ であり，$v_3$ は一定で，$\mathbf v_\perp=(v_1,v_2)$ は $\ddot{\mathbf v}_\perp=-\omega_c^2\mathbf v_\perp$（$\omega_c=|q|B_0/m$）を満たす円運動をする．加速度の大きさは，$v_\perp=|\mathbf v_\perp|$ として $|\dot{\mathbf v}|=\omega_c v_\perp$ である．放射による減衰は 1 周期の間では無視できるので，命題~\ref{prop:40-larmor} の Larmor の公式より放射の仕事率は
 \[
 P=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}=\frac{q^2\omega_c^2 v_\perp^2}{6\pi}=\frac{q^2\omega_c^2}{3\pi m}E_\perp=\frac{q^4 B_0^2}{3\pi m^3}E_\perp
 \]
-となる．エネルギー収支 $\frac{\dd E_\perp}{\dd t}=-P=-\frac{1}{\tau_{\mathrm{rad}}}E_\perp$ を積分すると $E_\perp(t)=E_\perp(0)\ee^{-t/\tau_{\mathrm{rad}}}$ が得られ，放射減衰時間は $\tau_{\mathrm{rad}}=\frac{3\pi m^3}{q^4 B_0^2}=\frac{3\pi m}{q^2\omega_c^2}$ である．
+となる．エネルギー収支 $\frac{\dd E_\perp}{\dd t}=-P=-\frac{1}{\tau_{\mathrm{rad}}}E_\perp$ を積分すると $E_\perp(t)=E_\perp(0)\ee^{-t/\tau_{\mathrm{rad}}}$ が得られ，緩和時間は $\tau_{\mathrm{rad}}=\frac{3\pi m^3}{q^4 B_0^2}=\frac{3\pi m}{q^2\omega_c^2}$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:40b-end-lad-preacceleration}
@@ -67,11 +82,14 @@ P=\frac{q^2|\dot{\mathbf v}|^2}{6\pi}=\frac{q^2\omega_c^2 v_\perp^2}{6\pi}=\frac
 \[
 \ee^{-\tau_1/\tau_0}\dot\chi(\tau_1)-\ee^{-\tau/\tau_0}\dot\chi(\tau)=-\frac{1}{m\tau_0}\int_\tau^{\tau_1}\ee^{-s/\tau_0}f(s)\,\dd s.
 \]
-$\tau_1\to+\infty$ のとき $\lim_{\tau_1\to+\infty}\dot\chi(\tau_1)=0$ より第 1 項は $0$ に収束し（他方暴走解 $C\ee^{\tau/\tau_0}$ は $\ee^{-\tau_1/\tau_0}\dot\chi(\tau_1)\to C\neq 0$ を与える），整理すれば $\dot\chi(\tau)=\frac{1}{m\tau_0}\int_\tau^\infty\ee^{(\tau-s)/\tau_0}f(s)\,\dd s$ が一意に定まる．さらに $\tau<0$ のとき $\supp f\subset[0,T]$ かつ $(0,T)$ で $f>0$ ゆえ，$\dot\chi(\tau)=\frac{\ee^{\tau/\tau_0}}{m\tau_0}\int_0^T\ee^{-s/\tau_0}f(s)\,\dd s>0$ となり，外力の作用開始 $\tau=0$ より前から加速度が生じる前加速が現れる．
+$\tau_1\to+\infty$ のとき $\lim_{\tau_1\to+\infty}\dot\chi(\tau_1)=0$ より第 1 項は $0$ に収束し（暴走解 $C\ee^{\tau/\tau_0}$ では $C\neq 0$ に収束するので，これが除かれる），整理すれば設問の式が一意に定まる．この式は方程式を満たし，$\tau>T$ で $0$ なので漸近条件も満たす．
+
+さらに $\tau<0$ のとき $\supp f\subset[0,T]$ かつ $(0,T)$ で $f>0$ ゆえ，$\dot\chi(\tau)=\frac{\ee^{\tau/\tau_0}}{m\tau_0}\int_0^T\ee^{-s/\tau_0}f(s)\,\dd s>0$ となり，外力が働き始める $\tau=0$ より前に加速が始まる．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{B15}, \cite{B16}（主）：静電・静磁境界値問題，多重極展開，Liénard--Wiechert 放射と Larmor の公式（\RLabel{引用}），自己力と LAD・Landau--Lifshitz 方程式（\RLabel{引用}），および線形分散媒質・Kramers--Kronig 関係（\RLabel{引用}）．
-\item \cite{M15}：双曲型波動方程式と Cauchy 問題．\cite{B66}：古典電磁気学と放射の標準的教科書．
+\item \cite{R37} 第 9--12 章：遅延ポテンシャル，双極子放射，Liénard--Wiechert の場，放射の反作用．同 第 21 章：調和振動子による光の散乱と屈折率．同 第 22 章：多重極展開．
+\item \cite{M15} 第 11 章：波動方程式と有限伝播速度．
+\item 併読を勧める標準的な教科書：\cite{B15}, \cite{B16}, \cite{B66}．
 \end{itemize}
