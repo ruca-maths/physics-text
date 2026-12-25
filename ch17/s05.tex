@@ -1,39 +1,173 @@
 \section{はめ込み・沈め込み・部分多様体}\label{sec:17-5}
 
+多様体の間の写像の局所的な性質は，チャートを通じて \S\ref{sec:17-1} の定理から得られる．
+
+\begin{theorem}[多様体上の逆関数定理]\label{thm:17-inverse}
+滑らかな $F\colon M\to N$（$\dim M=\dim N$）について，$dF_p$ が同型ならば，$p$ の開近傍 $U$ と $F(p)$ の開近傍 $V$ で $F|_U\colon U\to V$ が微分同相となるものがある．
+\end{theorem}
+\begin{proof}
+チャートで $y\circ F\circ x^{-1}$ を考えると，その Jacobi 行列は可逆（命題~\ref{prop:17-jacobian}）．\chref{ch:03} 定理~\ref{thm:03-inverse} により $x(p)$ のある開近傍から像の開近傍への微分同相となるので，チャートで戻せばよい．
+\end{proof}
+
+$dF_p$ が同型でなくても，単射または全射であれば $p$ の近くで階数は一定であり，階数定理が使える．
+
 \begin{definition}
 \index{はめこみ@はめ込み}\index{しずめこみ@沈め込み}\index{うめこみ@埋め込み}\index{ぶぶんたようたい@（埋め込まれた）部分多様体}\index{へいぶぶんたようたい@閉部分多様体}\index{りんかいてん@臨界点}\index{りんかいち@臨界値}\index{せいそくち@正則値}%
 滑らかな写像 $F\colon M\to N$ と $p\in M$ について
 \[
 \operatorname{rank}dF_p=\dim M\ (\text{はめ込み}),\qquad\operatorname{rank}dF_p=\dim N\ (\text{沈め込み})
 \]
-のとき，$F$ は $p$ で\textbf{はめ込み}（\textbf{沈め込み}）であるといい，すべての $p\in M$ でそうであるとき単に\textbf{はめ込み}（\textbf{沈め込み}）という．単射なはめ込みで像への同相写像となるものを\textbf{埋め込み}という．埋め込みの像を\textbf{（埋め込まれた）部分多様体}といい，$M$ の閉集合でもある部分多様体を\textbf{閉部分多様体}という．$dF_p$ が全射でない点を\textbf{臨界点}，臨界点の像を\textbf{臨界値}，それ以外の値を\textbf{正則値}という．
+のとき，$F$ は $p$ で\textbf{はめ込み}（\textbf{沈め込み}）であるといい，すべての $p\in M$ でそうであるとき単に\textbf{はめ込み}（\textbf{沈め込み}）という．単射はめ込みで像への同相写像となるものを\textbf{埋め込み}という．埋め込みの像を\textbf{（埋め込まれた）部分多様体}といい，$M$ の閉集合でもある部分多様体を\textbf{閉部分多様体}という．$dF_p$ が全射でない点を\textbf{臨界点}，臨界点の像を\textbf{臨界値}，臨界値でない $N$ の点を（$F$ の像に属さないものも含めて）\textbf{正則値}という．
 \end{definition}
 
-\begin{theorem}[正則値定理]\label{thm:17-regular-value}$c\in N$ が $F\colon M^m\to N^n$ の正則値ならば，$F^{-1}(c)$ は空であるか $M$ の $(m-n)$ 次元の部分多様体であり，$p\in F^{-1}(c)$ で $T_pF^{-1}(c)=\ker dF_p$．より一般に，$S\subset M$ が $k$ 次元部分多様体 $\Leftrightarrow$ 各 $p\in S$ にチャート $(U,x)$ で $S\cap U=\{x^{k+1}=\cdots=x^m=0\}$ となるもの（\textbf{スライスチャート}）がある．
+\begin{proposition}[スライスチャート]\label{prop:17-slice}\index{すらいすちゃーと@スライスチャート}%
+$S\subset M^m$ が $k$ 次元部分多様体 $\Leftrightarrow$ 各 $p\in S$ に，$p$ のまわりの $M$ のチャート $(U,x)$ で $S\cap U=\{x^{k+1}=\cdots=x^m=0\}$ となるもの（\textbf{スライスチャート}）がある．
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) $S$ に相対位相を入れると Hausdorff かつ第二可算である．スライスチャートの座標 $(x^1,\dots,x^k)$ は $S\cap U$ から $\R^k$ の開集合への同相写像で，それらの間の座標変換は $M$ の座標変換の制限なので滑らかである．この可微分構造について包含写像は埋め込みである．
+
+($\Rightarrow$) $S$ を像とする埋め込みの定義域の可微分構造を $S$ に移すと，包含写像 $\iota\colon S\to M$ が埋め込みとなる．$\iota$ の階数は一定値 $k$ なので，階数定理（定理~\ref{thm:17-rank}，$r=k$）により，$S$ における $p$ の開近傍 $W$ のチャートと $M$ のチャート $(U_1,x)$ で，$\iota$ が $(x_1,\dots,x_k)\mapsto(x_1,\dots,x_k,0,\dots,0)$ と書けるものがあり，$x(W)=V\times\{0\}$（$V\subset\R^k$ は開）となる．$\iota$ は像への同相写像なので，$M$ の開集合 $O$ で $W=S\cap O$ と書ける．$U=\{q\in U_1\cap O\st(x^1(q),\dots,x^k(q))\in V\}$ とおくと，$S\cap U\subset W$ であり，$q\in U$ が $x^{k+1}(q)=\cdots=x^m(q)=0$ を満たせば $x(q)\in x(W)$ より $q\in W$ なので，$S\cap U=\{x^{k+1}=\cdots=x^m=0\}$（図~\ref{fig:17-slice}）．
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,declare function={f(\u)=0.3*sin(deg(1.1*\u));h(\u)=1.05-0.1*\u;}]
+  \draw[thick,fill=gray!6] (-2.75,0.4) .. controls (-2.7,2.4) and (-1.2,2.1) .. (0,2.15)
+    .. controls (1.4,2.2) and (2.8,2.2) .. (2.75,0.5)
+    .. controls (2.7,-1.4) and (1.2,-1.15) .. (0,-1.2)
+    .. controls (-1.4,-1.25) and (-2.8,-1.2) .. cycle;
+  \node[font=\small] at (2.7,2.05) {$M$};
+  \fill[blue!14] plot[domain=-0.9:0.9,samples=30] (\x,{f(\x)-0.5})
+    -- plot[domain=0.9:-0.9,samples=30] (\x,{f(\x)+0.5}) -- cycle;
+  \draw[thick,blue!75!black] plot[domain=-0.9:0.9,samples=30] (\x,{f(\x)-0.5})
+    -- plot[domain=0.9:-0.9,samples=30] (\x,{f(\x)+0.5}) -- cycle;
+  \draw[dashed,black!75] plot[domain=-1.35:1.35,samples=40] (\x,{f(\x)-0.7})
+    -- plot[domain=1.35:-1.35,samples=40] (\x,{f(\x)+1.4}) -- cycle;
+  \draw[thick,red!75!black] plot[domain=-1.6:1.6,samples=40] (\x,{f(\x)})
+    .. controls (2.3,0.251) and (2.3,1.07) .. (1.6,{f(1.6)+h(1.6)})
+    -- plot[domain=1.6:-1.6,samples=40] (\x,{f(\x)+h(\x)})
+    .. controls (-2.3,1.03) and (-2.3,-0.251) .. cycle;
+  \fill (0,0) circle (1.6pt) node[below right=-1pt,font=\scriptsize] {$p$};
+  \node[blue!75!black,font=\scriptsize] at (0.65,0.52) {$U$};
+  \node[font=\scriptsize] at (1.65,-0.22) {$U_1$};
+  \node[red!75!black,font=\scriptsize] at (2.3,0.75) {$S$};
+  \draw[->,thick] (3.05,0.35) -- node[above,font=\scriptsize] {$x$} (4.15,0.35);
+  \begin{scope}[xshift=6.4cm]
+    \fill[blue!14] (-0.9,-0.5) rectangle (0.9,0.5);
+    \draw[->] (-1.8,0) -- (2.0,0) node[right,font=\scriptsize] {$x^1,\dots,x^k$};
+    \draw[->] (0,-1.1) -- (0,1.9) node[above,font=\scriptsize] {$x^{k+1},\dots,x^m$};
+    \draw[dashed,black!75] (-1.35,-0.7) rectangle (1.35,1.4);
+    \draw[thick,blue!75!black] (-0.9,-0.5) rectangle (0.9,0.5);
+    \draw[very thick,red!75!black] (-1.35,0) -- (1.35,0);
+    \draw[very thick,red!75!black] (-1.35,{h(-1.35)}) -- (1.35,{h(1.35)});
+    \fill (0,0) circle (1.6pt);
+    \node[blue!75!black,font=\scriptsize] at (0.49,0.25) {$x(U)$};
+    \node[right,font=\scriptsize] at (1.35,-0.6) {$x(U_1)$};
+    \draw[thin,black!70] (-0.6,0) -- (-1.2,-0.95) node[below,inner sep=1.5pt,font=\scriptsize,black] {$x(S\cap U)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{スライスチャート（命題~\ref{prop:17-slice}；図は $m=2$, $k=1$）．チャートの定義域 $U_1$ に $S$ の離れた部分が入っていても，$S$ の位相が相対位相なので，$U$ を小さくとって $S\cap U$ を $p$ の近くの部分だけにできる．}\label{fig:17-slice}
+\end{figure}
+
+\begin{corollary}[部分多様体への写像]\label{cor:17-into-submanifold}
+$S\subset M$ を部分多様体，$\iota\colon S\to M$ を包含写像とする．可微分多様体 $P$ からの写像 $F\colon P\to S$ が滑らか $\Leftrightarrow$ $\iota\circ F\colon P\to M$ が滑らか．また，$\iota$ が埋め込みとなる $S$ の可微分構造はただ一つである．
+\end{corollary}
+\begin{proof}
+($\Rightarrow$) 滑らかな写像の合成．
+
+($\Leftarrow$) $S$ の位相は相対位相なので $F$ は連続．命題~\ref{prop:17-slice} の ($\Rightarrow$) の証明で得た，$\iota$ が $(x_1,\dots,x_k)\mapsto(x_1,\dots,x_k,0,\dots,0)$ と書けるチャートについて，$F$ の座標表示は $\iota\circ F$ の座標表示の最初の $k$ 成分なので滑らか．
+
+$\iota$ が埋め込みとなる二つの可微分構造を入れたものをそれぞれ $S$, $S'$ とすると，恒等写像 $S\to S'$ と $S'\to S$ は $\iota$ と合成すると滑らかなので，どちらも滑らかである．よって二つの構造は一致する．
+\end{proof}
+
+\begin{counterexample}[埋め込みの条件]\label{cex:17-embedding}
+埋め込みの定義の二つの条件は，どちらも落とせない．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{はめ込みでない場合}：$\gamma\colon\R\to\R^2$, $\gamma(t)=(t^2,t^3)$ は滑らかな単射で，像 $S=\{y^2=x^3\}$ への同相写像である（逆写像は $(x,y)\mapsto y^{1/3}$）が，$\dot\gamma(0)=0$．$S$ は部分多様体でない（図~\ref{fig:03-lagrange} 右の尖点）．部分多様体だとすると，原点以外で 1 次元なので 1 次元である．$x|_S$ は原点で最小なので $d(x|_S)_0=0$ であり，包含写像ははめ込みなので $d(y|_S)_0\ne0$．よって $y|_S$ は原点の近くで $S$ のチャートとなり，$x=y^{2/3}$ が $y=0$ の近くで滑らかとなって矛盾する．
+\item \emph{像への同相でない場合}：8 の字曲線 $\beta\colon(-\pi,\pi)\to\R^2$, $\beta(t)=(\sin2t,\sin t)$ は単射はめ込みである（図~\ref{fig:17-figure-eight}(a)）．像 $S$ に $\beta$ で $(-\pi,\pi)$ の位相と可微分構造を移すと，包含写像 $\iota\colon S\to\R^2$ は単射はめ込みだが，系~\ref{cor:17-into-submanifold} は成り立たない．$F(s)=(\sin2s,-\sin s)$（$|s|<\pi$）は $S$ に値をとり $\R^2$ への写像としては滑らかだが，$\beta^{-1}(F(s))$ は $s>0$ で $s-\pi$，$s=0$ で $0$，$s<0$ で $s+\pi$ なので，$F$ は $S$ への写像としては連続でもない（図~\ref{fig:17-figure-eight}(b)）．
+\end{enumerate}
+\end{counterexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \begin{scope}
+    \draw[line width=6pt,red!28] plot[domain=-0.62:0.62,samples=30] ({1.9*sin(deg(2*\x))},{-1.7*sin(deg(\x))});
+    \draw[thick,->] plot[domain=-3.02:1.05,samples=90] ({1.9*sin(deg(2*\x))},{1.7*sin(deg(\x))});
+    \draw[thick,->] plot[domain=1.05:3.02,samples=60] ({1.9*sin(deg(2*\x))},{1.7*sin(deg(\x))});
+    \draw[thick,->] plot[domain=-2.2:-1.3,samples=20] ({1.9*sin(deg(2*\x))},{1.7*sin(deg(\x))});
+    \fill (0,0) circle (1.8pt);
+    \draw[thin,black!70] (0,-0.08) -- (0,-0.75) node[below,inner sep=1.5pt,font=\scriptsize,black] {$\beta(0)$};
+    \node[font=\scriptsize] at (-1.3,0.03) {$t\to\pi$};
+    \node[font=\scriptsize] at (1.45,-0.03) {$t\to-\pi$};
+    \node[font=\small] at (2.1,1.55) {$S$};
+    \node[red!75!black,font=\scriptsize] at (-2.15,0.85) {$F$};
+    \node[font=\small] at (0,-2.4) {(a) $S$ と $\beta$ の向き};
+  \end{scope}
+  \begin{scope}[xshift=6.6cm,scale=0.5]
+    \draw[->] (-3.8,0) -- (4.0,0) node[right,font=\scriptsize] {$s$};
+    \draw[->] (0,-3.8) -- (0,4.0) node[above,font=\scriptsize] {$t$};
+    \draw[very thick,red!75!black] (-3.1416,0) -- (0,3.1416);
+    \draw[very thick,red!75!black] (0,-3.1416) -- (3.1416,0);
+    \foreach \a/\b in {-3.1416/0,0/3.1416,0/-3.1416,3.1416/0}
+      \draw[thick,red!75!black,fill=white] (\a,\b) circle (3.6pt);
+    \fill[red!75!black] (0,0) circle (3.6pt);
+    \node[right,font=\scriptsize] at (0.1,3.14) {$\pi$};
+    \node[left,font=\scriptsize] at (-0.1,-3.14) {$-\pi$};
+    \node[below,font=\scriptsize] at (-3.14,-0.1) {$-\pi$};
+    \node[above,font=\scriptsize] at (3.14,0.1) {$\pi$};
+    \node[font=\small] at (0,-4.8) {(b) $t=\beta^{-1}(F(s))$};
+  \end{scope}
+\end{tikzpicture}
+\caption{反例~\ref{cex:17-embedding}(2)．(a) $\beta(t)$ は $t=0$ で原点を通り，$t\to\pm\pi$ でも原点に近づく．太い帯は $s=0$ の近くでの $F(s)$ で，$\beta$ の両端側の枝に沿って原点を通る．(b) $\beta^{-1}\circ F$ は $s=0$ で不連続である．}\label{fig:17-figure-eight}
+\end{figure}
+
+部分多様体 $S\subset M$ の接空間 $T_pS$ は，包含写像の微分（単射）により $T_pM$ の部分空間とみなす．
+
+\begin{theorem}[正則値定理]\label{thm:17-regular-value}$c\in N$ が $F\colon M^m\to N^n$ の正則値ならば，$F^{-1}(c)$ は空であるか $M$ の $(m-n)$ 次元の部分多様体であり，$p\in F^{-1}(c)$ で $T_pF^{-1}(c)=\ker dF_p$．
 \end{theorem}
 \begin{proof}
-$p\in F^{-1}(c)$ のとき，$dF_p$ の全射性は行列式の連続性から $p$ の開近傍上で保たれ，$F$ はその近傍で階数一定値 $n$ の沈め込みとなる．よって定理~\ref{thm:17-rank}（$r=n$，$p,c$ が原点に移る座標で）により局所的に射影 $(x_1,\dots,x_m)\mapsto(x_1,\dots,x_n)$ と書けるので，$F^{-1}(c)$ は局所的に $\{x_1=\dots=x_n=0\}$（座標を付け替えればスライスチャート）．スライスチャートの残りの座標は $S$ のチャートを与え，包含写像は埋め込み．逆に，埋め込み $\iota\colon S^k\to M^m$ は各点の開近傍で階数一定値 $k$ なので，$r=k$ の階数定理で局所的に $(x_1,\dots,x_k)\mapsto(x_1,\dots,x_k,0,\dots,0)$ と書け，$\iota$ が像への同相なので，$p$ の近傍で $S$ はこの像と一致する．$T_pF^{-1}(c)\subset\ker dF_p$ で次元が等しい．
+$p\in F^{-1}(c)$ のとき，$dF_p$ の全射性は行列式の連続性から $p$ の開近傍上で保たれ，$F$ はその近傍で階数一定値 $n$ の沈め込みとなる．よって定理~\ref{thm:17-rank}（$r=n$，$p,c$ が原点に移る座標で）により局所的に射影 $(x_1,\dots,x_m)\mapsto(x_1,\dots,x_n)$ と書けるので，$F^{-1}(c)$ は局所的に $\{x_1=\dots=x_n=0\}$ であり，座標を並べ替えればスライスチャートになる（命題~\ref{prop:17-slice}）．$F$ は $F^{-1}(c)$ 上で定値なので $T_pF^{-1}(c)\subset\ker dF_p$ で，次元が等しい．
 \end{proof}
 
 \begin{example}\label{ex:17-regular-values}
-(1) $S^n=F^{-1}(1)$, $F(x)=|x|^2$（$dF_x=2x^{\mathsf T}\ne0$）．
-(2) $\Or(n)=F^{-1}(I)$, $F(A)=A^{\mathsf T}A$（実対称行列の空間 $\mathrm{Sym}_n\defeq\{S\in M_n(\R)\st S^{\mathsf T}=S\}\cong\R^{n(n+1)/2}$ への写像）：$dF_A(H)=H^{\mathsf T}A+A^{\mathsf T}H$ は $H=\frac12AS$ で任意の $S\in\mathrm{Sym}_n$ に達するので $I$ は正則値．$\dim\Or(n)=n^2-\frac{n(n+1)}2=\frac{n(n-1)}2$．$\SO(3)$（剛体の配置空間）は 3 次元．
-(3)（拘束系）$N$ 個の質点が剛体棒でつながれた系の配置空間は $\{|q_i-q_j|^2=\ell_{ij}^2\}$ の正則値集合として多様体となる——ただし正則値でない配置（特異配置）では多様体にならないことがある（反例~\ref{rem:17-counter}(3)）．
+\begin{enumerate}[label=(\arabic*)]
+\item $S^n=F^{-1}(1)$, $F(x)=|x|^2$（$dF_x=2x^{\mathsf T}\ne0$）．
+\item $\Or(n)=F^{-1}(I)$, $F(A)=A^{\mathsf T}A$（実対称行列の空間 $\mathrm{Sym}_n\defeq\{S\in M_n(\R)\st S^{\mathsf T}=S\}\cong\R^{n(n+1)/2}$ への写像）：$dF_A(H)=H^{\mathsf T}A+A^{\mathsf T}H$ は $H=\frac12AS$ で任意の $S\in\mathrm{Sym}_n$ に達するので $I$ は正則値．$\dim\Or(n)=n^2-\frac{n(n+1)}2=\frac{n(n-1)}2$．$\SO(3)=\{A\in\Or(3)\st\det A>0\}$（一点を固定した剛体の配置空間）は $\Or(3)$ の開集合なので 3 次元の多様体である．
+\item（拘束系）$\R^3$ 内の $N$ 個の質点のうち，いくつかの組 $(i,j)$ が長さ $\ell_{ij}>0$ の棒でつながれた系の配置空間は，写像 $q\mapsto(|q_i-q_j|^2)_{(i,j)}$ による値 $(\ell_{ij}^2)$ の逆像である．この値が正則値ならば，配置空間は空であるか，$3N$ から棒の本数を引いた次元の多様体である．正則値でないときは多様体とは限らない（一般の写像での例が反例~\ref{rem:17-counter}(3)）．$N\ge5$ 個の質点のすべての組をつなぐと，拘束が独立でなくなり，実現される値は正則値にならない．一直線上にない質点からなる剛体の配置空間は，$\R^3\times\SO(3)$ として扱う．
+\end{enumerate}
 \end{example}
 
+\begin{example}[球面上の高さ]\label{ex:17-height}
+$h\colon S^2\to\R$, $h(x)=x_3$ とする（球面振り子の位置エネルギーは $h$ の定数倍である）．$T_xS^2=\{v\in\R^3\st x\cdot v=0\}$ 上で $dh_x(v)=v_3$ なので，$dh_x=0$ となるのは $x=(0,0,\pm1)$ のときに限り，臨界値は $\pm1$ である．$|c|<1$ ならば $c$ は正則値で，$h^{-1}(c)$ は円周（1 次元）である．$|c|>1$ のときも $c$ は正則値で，$h^{-1}(c)=\emptyset$．臨界値の逆像 $h^{-1}(\pm1)$ はそれぞれ 1 点で，多様体ではあるが，次元は $2-1$ でなく，接空間 $\{0\}$ は $\ker dh_x=T_xS^2$ に一致しない．
+\end{example}
 
-\begin{theorem}[多様体上の逆関数定理]\label{thm:17-inverse}
-滑らかな $F\colon M\to N$（$\dim M=\dim N$）について，$dF_p$ が同型ならば，$p$ の開近傍 $U$ と $F(p)$ の開近傍 $V$ で $F|_U\colon U\to V$ が微分同相となるものがある．
-\end{theorem}
+\begin{corollary}[沈め込みの局所切断]\label{cor:17-local-section}\index{きょくしょせつだん@局所切断}%
+$\pi\colon M\to N$ を沈め込みとする．
+\begin{enumerate}[label=(\arabic*)]
+\item 各 $p\in M$ に対し，$\pi(p)$ の開近傍 $V$ と滑らかな $s\colon V\to M$ で $\pi\circ s=\mathrm{id}_V$, $s(\pi(p))=p$ となるもの（$\pi$ の\textbf{局所切断}）がある．
+\item $\pi$ が全射ならば，写像 $f\colon N\to P$（$P$ は可微分多様体）が滑らか $\Leftrightarrow$ $f\circ\pi$ が滑らか．
+\end{enumerate}
+\end{corollary}
 \begin{proof}
-チャートで $y\circ F\circ x^{-1}$ を考えると，その Jacobi 行列は可逆（命題~\ref{prop:17-jacobian}）．\chref{ch:03} 定理~\ref{thm:03-inverse} により局所微分同相で，チャートを戻す．
+\begin{enumerate}[label=(\arabic*)]
+\item 階数定理により，$p$, $\pi(p)$ が原点に移る座標で $\pi$ は射影 $(x_1,\dots,x_m)\mapsto(x_1,\dots,x_n)$ と書ける．この座標で，$0$ に十分近い $y$ について $s(y)=(y,0)$ とおく．
+\item ($\Leftarrow$) 任意の $q\in N$ に対し $\pi(p)=q$ となる $p$ をとると，(1) の $V$ 上で $f=(f\circ\pi)\circ s$．
+\end{enumerate}
 \end{proof}
 
 \subsection*{\S\ref{sec:17-5} の演習}
 
-\begin{exercise}\label{ex:17-s5-On}
-$\Or(n)=\{A\in M_n(\R)\st A^{\mathsf T}A=I\}$ は $\frac{n(n-1)}2$ 次元の部分多様体で，$T_I\Or(n)=\{X\st X^{\mathsf T}+X=0\}$ であることを示せ．
+\begin{exercise}\label{ex:17-s3-extension}
+閉部分多様体 $S\subset M$ 上の滑らかな関数は $M$ 上の滑らかな関数に拡張できることを示せ．
 \end{exercise}
 \begin{solution}
-$F(A)=A^{\mathsf T}A$ を対称行列の空間 $\mathrm{Sym}_n$（$\frac{n(n+1)}2$ 次元）への写像とみる．$dF_A(X)=X^{\mathsf T}A+A^{\mathsf T}X$ で，$A\in\Or(n)$ と $S\in\mathrm{Sym}_n$ について $X=\frac12AS$ とおくと $dF_A(X)=S$．よって $I$ は正則値で，$\dim=n^2-\frac{n(n+1)}2$．接空間は $\ker dF_I$．
+各 $p\in S$ に，像が開直方体となるスライスチャート $U_p$ をとり，$S\cap U_p$ 上で $0$ となる座標 $x^{k+1},\dots,x^m$ によらないものとして $f|_{S\cap U_p}$ を $U_p$ 上の滑らかな関数 $f_p$ に拡張する．$\{U_p\}\cup\{M\setminus S\}$ に従属する 1 の分割 $\{\chi_p,\chi_0\}$ をとり $F=\sum_p\chi_pf_p$（$\chi_pf_p$ は $U_p$ の外で $0$ とする）とおく．$S$ 上で $\sum_p\chi_p=1$ なので $F|_S=f$．
+\end{solution}
+
+\begin{exercise}\label{ex:17-s5-On}
+$A\in\Or(n)$ について $T_A\Or(n)=\{AX\st X\in M_n(\R),\ X^{\mathsf T}+X=0\}$ であることを示せ．特に $T_I\Or(n)$ は歪対称行列の全体である．
+\end{exercise}
+\begin{solution}
+例~\ref{ex:17-regular-values}(2) の $F(A)=A^{\mathsf T}A$ と定理~\ref{thm:17-regular-value} により $T_A\Or(n)=\ker dF_A$．$A$ は可逆なので $H\in M_n(\R)$ は $H=AX$ と書け，$dF_A(AX)=X^{\mathsf T}A^{\mathsf T}A+A^{\mathsf T}AX=X^{\mathsf T}+X$．
 \end{solution}

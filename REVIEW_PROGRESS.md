@@ -1303,3 +1303,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし（本バッチ完了により **第 16 章 `ch16_von_neumann_algebras_modular_theory.tex`（`ch16/s00`〜`s08`, `s99` の全 10 ファイル）の校閲が完了**）
 - **次セッション開始地点**: `ch17/s00.tex`〜`ch17/s05.tex`（第 17 章「可微分多様体」導入と前半，計 243 行；全 502 行のため続く Batch 68 の `ch17/s06.tex`〜`ch17/s99.tex` 計 259 行で第 17 章完結予定）の Agent 2 から開始
+
+### Batch 67: `ch17/s00.tex`〜`ch17/s05.tex`（第 17 章 導入・階数定理・位相多様体と可微分構造・1 の分割・接空間と接束・はめ込み・沈め込み・部分多様体）
+- **実行者**: Claude（ブランチ `review/claude-ch17`．各担当は独立したサブエージェントで実行）
+- **Open Issues (ch17)**: 0 件（API で実測確認済み）
+- **Base Commit**: 146f167
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch17_smooth_manifolds.tex`)**: 略解込み・略解なしの両方で `lualatex` 2 パスビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページを画像で確認．`STATIC_CHECK_OK`（`s00`: 8 行；`s01`: 27 行，labels 3；`s02`: 109 行，labels 8；`s03`: 39 行，labels 5；`s04`: 74 行，labels 5；`s05`: 173 行，labels 13）．新設ラベル：`cex:17-cubic-chart`, `ex:17-s3-below`, `prop:17-slice`, `cor:17-into-submanifold`, `cor:17-local-section`, `cex:17-embedding`, `ex:17-height`, `fig:17-slice`, `fig:17-figure-eight`
+- **主な修正**: `cor:17-bump` の主張が `%` でコメント化され印刷されていなかったのを復元／`rem:17-axioms` の長い直線（最小元を除く，$\omega_1$）／`prop:17-slice` の証明の欠落／`ex:17-regular-values`(3) の拘束の独立性／`thm:17-rank` の定義域／接束の後の「ベクトル場＝導分」の定義と理由／`fig:17-manifold-charts` の重なりの像
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし．規約文書（Drive）と `01_References/` は未参照
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) configuration space の訳語が ch17 は「配置空間」，ch33–ch36 はほぼ「配位空間」．(2) `ch05/s08.tex` の「\S 17-3 では滑らかなバンプ関数を組み合わせる部分のみを扱う」は，ch17 が 1 の分割を作り直しているので文を合わせるとよい．(3) ch22・ch36 は `cor:17-into-submanifold`・`cor:17-local-section` を引ける
+- **次セッション開始地点**: Batch 68（下記，完了）
+
+### Batch 68: `ch17/s07.tex`・`ch17/s08.tex`・`ch17/s06.tex`・`ch17/s99.tex`（印刷順；ベクトル場・流れ・Lie 括弧・Frobenius の定理・Sard と Whitney の定理・物理的解釈・注意と反例・章末演習・文献）【ch17 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch17`）
+- **Open Issues (ch17)**: 0 件（API で実測確認済み）
+- **Base Commit**: 146f167
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch17_smooth_manifolds.tex`)**: Batch 67 と同じビルドで確認（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件，全ページを画像で確認）．`STATIC_CHECK_OK`（`s07`: 146 行，labels 10；`s08`: 122 行，labels 8；`s06`: 87 行，labels 7；`s99`: 70 行，labels 5）．新設ラベル：`cor:17-flow-domain`, `cex:17-incomplete`, `cor:17-tangent-field`, `rem:17-commute-local`, `thm:17-leaves`, `ex:17-torus-leaves`, `ex:17-rolling`, `ex:17-transversal-curve`
+- **主な修正**: s99 の拘束の段落（正則値でなくても多様体になりうる／非ホロノーム拘束の用法／「同値」は局所的）／`rem:17-counter`(2) の主張の限定／`thm:17-whitney`(i) の終域の次元／`thm:17-flow` の証明（$\mathcal D$ の開性と滑らかさ）／`thm:17-frobenius` の局所的な可換性／`ex:17-contact` の積分多様体の非存在の理由／`cor:17-sard-small` の証明／`fig:17-frobenius-contact`(b) の面の傾きと軸の向き
+- **エスカレーション / 差し戻し**: 差し戻し 1 件（`thm:17-flow` の証明 (iii) の $V_m$ の選び方，Diff-Check の指示どおり 1 文を修正済み．ほかは合格）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: (1) ch17 の「ホロノーム／非ホロノーム」と ch03・ch33・ch38 の「ホロノミック／非ホロノミック」で用語と索引が二通り．(2) ch18 s07 の「Lie 環」と ch22 の「Lie 代数」．(3) ch37 `lem:37-commuting-flows` は完備性を仮定せずに「流れは可換」と言うので，`rem:17-commute-local` の意味と注記するとよい．(4) ch27 s05・ch33 s05・ch35 s07 の「葉」は `thm:17-leaves`，ch22 `prop:22-differential`・ch25 s07 は `prop:17-bracket-props`(4)，ch34 s04 は `cor:17-flow-domain`(2) を引ける
+- **次セッション開始地点**: `ch18/s00.tex`（第 18 章，計 508 行・9 ファイル，親ファイルの `\input` 順）の Agent 2 から開始
