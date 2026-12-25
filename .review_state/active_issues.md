@@ -1,2 +1,2 @@
 # Active Issues
-（Batch 84 完了によりクリア済み）
+（Batch 86 完了によりクリア済み）

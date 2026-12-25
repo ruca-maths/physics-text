@@ -2,6 +2,8 @@
 
 \subsection{接続}
 
+ベクトル束の切断の微分は，局所枠によらない形では自然に定まらない（\chref{ch:18} \S\ref{sec:18-7}）．そこで，微分の仕方を構造として与える．
+
 \begin{definition}[ベクトル束の接続]\label{def:25-connection}
 \index{せつぞく@接続}\index{あふぃんせつぞく@アフィン接続}%
 ベクトル束 $E\to M$ の\textbf{接続}（共変微分）とは，$\R$-双線形写像
@@ -16,6 +18,7 @@
 \end{definition}
 
 \begin{lemma}[局所性]\label{lem:25-local}
+\index{Christoffelきごう@Christoffel 記号}%
 $(\nabla_Xs)(p)$ は $X_p$ と，$p$ の近傍での $s$ の値のみで決まる．したがって $\nabla$ は開集合への制限をもち，局所枠 $e_a$ について $\nabla_{\partial_i}e_b=\Gamma^a_{ib}e_a$ と書くと
 \[
 \nabla_Xs=X^i\bigl(\partial_is^a+\Gamma^a_{ib}s^b\bigr)e_a\qquad(s=s^ae_a).
@@ -33,7 +36,10 @@ $s$ が $p$ の近傍 $W$ で $0$ ならば，$p$ の近傍で $1$，台が $W$ 
 T(X,Y)\defeq\nabla_XY-\nabla_YX-[X,Y]
 \]
 で定める．$T$ は $C^\infty$-双線形なので $(1,2)$ 型テンソル場で，$T^k{}_{ij}=\Gamma^k_{ij}-\Gamma^k_{ji}$．$T=0$ のとき\textbf{捩れがない}（対称）という．
-アフィン接続は $T^*M$ とテンソル束に一意に延長される：ここで $T^{(k,l)}M$ の $1$ つの反変成分と $1$ つの共変成分を双対対合 $v\otimes\alpha\mapsto\alpha(v)$ で足し合わせる束準同型 $T^{(k,l)}M\to T^{(k-1,l-1)}M$ をテンソルの\textbf{縮約}\index{しゅくやく@縮約}という（座標では例えば $(1,1)$ 型テンソル $S^i{}_j$ の縮約はトレース $S^i{}_i$ である）．関数については $\nabla_Xf=Xf$，Leibniz 則 $\nabla_X(A\otimes B)=\nabla_XA\otimes B+A\otimes\nabla_XB$ と任意の縮約との可換性（例：$\nabla_X(\alpha(Y))=(\nabla_X\alpha)(Y)+\alpha(\nabla_XY)$）を課すと，1 形式について $(\nabla_X\alpha)(Y)=X(\alpha(Y))-\alpha(\nabla_XY)$，$(0,2)$ テンソルについて
+
+$T^{(k,l)}M$ の反変成分と共変成分を一つずつ選び，双対対合 $v\otimes\alpha\mapsto\alpha(v)$ を施す束準同型 $T^{(k,l)}M\to T^{(k-1,l-1)}M$ をテンソルの\textbf{縮約}\index{しゅくやく@縮約}という（座標では例えば $(1,1)$ 型テンソル $S^i{}_j$ の縮約はトレース $S^i{}_i$ である）．
+
+アフィン接続は，関数について $\nabla_Xf=Xf$ とし，Leibniz 則 $\nabla_X(A\otimes B)=\nabla_XA\otimes B+A\otimes\nabla_XB$ と任意の縮約との可換性（例：$\nabla_X(\alpha(Y))=(\nabla_X\alpha)(Y)+\alpha(\nabla_XY)$）を課すと，$T^*M$ とテンソル束に一意に延長される（テンソル場 $S$ については，$S(\alpha,\dots,Y,\dots)$ の微分を Leibniz 則で展開した式が $\nabla_XS$ を定める）．1 形式について $(\nabla_X\alpha)(Y)=X(\alpha(Y))-\alpha(\nabla_XY)$，$(0,2)$ テンソルについて
 \[
 (\nabla_Xh)(Y,Z)=X\bigl(h(Y,Z)\bigr)-h(\nabla_XY,Z)-h(Y,\nabla_XZ).
 \]
@@ -52,6 +58,7 @@ X\bigl(g(Y,Z)\bigr)=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\qquad(\forall X,Y,Z)
 \end{definition}
 
 \begin{theorem}[擬 Riemann 幾何の基本定理]\label{thm:25-levi-civita}
+\index{Levi-Civitaせつぞく@Levi-Civita 接続}\index{Koszulのこうしき@Koszul の公式}%
 擬 Riemann 多様体 $(M,g)$ 上には，捩れがなく計量と両立するアフィン接続 $\nabla$（\textbf{Levi-Civita 接続}）がただ一つ存在する．それは \textbf{Koszul の公式}
 \begin{equation}\label{eq:25-koszul}
 \begin{aligned}
@@ -72,7 +79,9 @@ Xg(Y,Z)+Yg(Z,X)-Zg(X,Y)&=g(\nabla_XY+\nabla_YX,Z)\\
 &\quad+g(\nabla_XZ-\nabla_ZX,Y)+g(\nabla_YZ-\nabla_ZY,X).
 \end{align*}
 捩れがないことから $\nabla_YX=\nabla_XY-[X,Y]$, $\nabla_XZ-\nabla_ZX=[X,Z]$, $\nabla_YZ-\nabla_ZY=[Y,Z]$ を代入すると \eqref{eq:25-koszul} を得る．$g$ の非退化性により $\nabla_XY$ は \eqref{eq:25-koszul} で決まる．
+
 \emph{存在.} \eqref{eq:25-koszul} の右辺を $K(X,Y,Z)$ とおく．$K$ は $Z$ について $C^\infty$-線形である：$K(X,Y,fZ)-fK(X,Y,Z)$ を計算すると，$X(fg(Y,Z))$ から $(Xf)g(Y,Z)$，$Y(g(fZ,X))$ から $(Yf)g(Z,X)$，$[X,Y]$ の項からは $0$，$-g([Y,fZ],X)$ から $-(Yf)g(Z,X)$，$g([fZ,X],Y)$ から $-(Xf)g(Z,Y)$ が出て，和は $0$．よって $Z\mapsto\frac12K(X,Y,Z)$ は 1 形式で，$\nabla_XY\defeq\bigl(\tfrac12K(X,Y,\cdot)\bigr)^\sharp$ と定める．同様の計算で $K(fX,Y,Z)=fK(X,Y,Z)$，$K(X,fY,Z)=fK(X,Y,Z)+2(Xf)g(Y,Z)$ が確かめられ，$\nabla$ はアフィン接続である．$K(X,Y,Z)-K(Y,X,Z)=2g([X,Y],Z)$ から捩れがなく，$K(X,Y,Z)+K(X,Z,Y)=2Xg(Y,Z)$ から計量と両立する．
+
 \emph{Christoffel 記号.} \eqref{eq:25-koszul} で $X=\partial_i$, $Y=\partial_j$, $Z=\partial_l$ とすると括弧は $0$ で，$2\Gamma^k_{ij}g_{kl}=\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}$．
 \end{proof}
 
@@ -81,6 +90,10 @@ Xg(Y,Z)+Yg(Z,X)-Zg(X,Y)&=g(\nabla_XY+\nabla_YX,Z)\\
 \begin{example}\label{ex:25-polar}
 $\R^2$ の極座標 $g=dr^2+r^2d\theta^2$ について，\eqref{eq:25-christoffel} から $\Gamma^r_{\theta\theta}=-r$, $\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=1/r$，他は $0$．
 \end{example}
+
+\begin{counterexample}[捩れのある計量接続]\label{ex:25-torsion-metric}
+定理~\ref{thm:25-levi-civita} の一意性で，捩れがないという条件は外せない．$\R^2\setminus\{0\}$ の Euclid 計量と正規直交枠 $E_1=\partial_r$, $E_2=\frac1r\partial_\theta$ について，$\nabla'_X(Y^aE_a)\defeq(XY^a)E_a$ とおく．$g(Y,Z)=\sum_aY^aZ^a$ なので $\nabla'$ は計量と両立するが，$\nabla'E_a=0$ なので捩率は $T(E_1,E_2)=-[E_1,E_2]=\frac1rE_2\ne0$ である．
+\end{counterexample}
 
 \subsection{曲線に沿った共変微分と平行移動}
 
@@ -96,7 +109,7 @@ $\R^2$ の極座標 $g=dr^2+r^2d\theta^2$ について，\eqref{eq:25-christoffe
 さらに $\frac{\dd}{\dd t}g(V,W)=g(\frac{DV}{\dd t},W)+g(V,\frac{DW}{\dd t})$．
 \end{proposition}
 \begin{proof}
-座標近傍内では $V=V^j(t)\partial_j|_{c(t)}$ と書け，二つの条件から $\frac{DV}{\dd t}=\dot V^j\partial_j+V^j\nabla_{\dot c}\partial_j$ が従うので一意で，右辺を定義とすれば条件を満たす．座標変換で両立するのは一意性から．最後の式は座標表示と \eqref{eq:25-christoffel} の帰結 $\partial_ig_{jk}=\Gamma^l_{ij}g_{lk}+\Gamma^l_{ik}g_{jl}$（計量両立性の座標表示）から．
+補題~\ref{lem:25-local} の証明と同様に，第 1 の条件と $t$ の隆起関数により，$\frac{DV}{\dd t}(t_0)$ は $t_0$ の近傍での $V$ のみで決まる．座標近傍内では $V=V^j(t)\partial_j|_{c(t)}$ と書け，二つの条件から $\frac{DV}{\dd t}=\dot V^j\partial_j+V^j\nabla_{\dot c}\partial_j$ が従うので一意で，右辺を定義とすれば条件を満たす．座標変換で両立するのは一意性から．最後の式は座標表示と \eqref{eq:25-christoffel} の帰結 $\partial_ig_{jk}=\Gamma^l_{ij}g_{lk}+\Gamma^l_{ik}g_{jl}$（計量両立性の座標表示）から．
 \end{proof}
 
 \begin{theorem}[平行移動]\label{thm:25-parallel}
@@ -106,44 +119,45 @@ $c\colon[a,b]\to M$ を滑らかな曲線（区分的に滑らかでもよい）
 座標近傍内では $\dot V^k=-\Gamma^k_{ij}(c(t))\dot c^iV^j$ は係数が連続な線形常微分方程式で，\chref{ch:11} 定理~\ref{thm:11-linear-space} により区間全体で一意な解をもつ．$[a,b]$ を有限個の座標近傍に入る小区間に分けて順につなげばよい（区分的に滑らかな場合も各区間で同様）．線形性は方程式の線形性から．$V,W$ が平行ならば $\frac{\dd}{\dd t}g(V,W)=0$（命題~\ref{prop:25-along-curve}）なので等長．
 \end{proof}
 
-曲がった空間における平行移動の経路依存性とホロノミーの典型例を図~\ref{fig:25-sphere-parallel} に示す．
+平行移動は曲線のとり方による．球面での例を図~\ref{fig:25-sphere-parallel} に示す．
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,scale=1.15,
-  geo/.style={very thick,blue!70!black,postaction={decorate},decoration={markings,mark=at position 0.30 with {\arrow{>}}}}]
-  \draw[thick] (0,0) circle (1.75);
-  \draw[dashed,gray!70] (-1.75,0) arc (180:0:1.75 and 0.48);
-  \draw[gray!70] (-1.75,0) arc (180:360:1.75 and 0.48);
-  \fill[blue!10] (0,1.75) to[out=-132,in=98] (-0.78,-0.43) to[bend right=12] (0.92,-0.41) to[out=82,in=-45] (0,1.75);
-  \draw[geo] (0,1.75) to[out=-132,in=98] (-0.78,-0.43);
-  \draw[geo] (-0.78,-0.43) to[bend right=12] (0.92,-0.41);
-  \draw[geo] (0.92,-0.41) to[out=82,in=-45] (0,1.75);
-  \draw[->,thick,red!75!black] (-0.664,0.744) -- (-0.855,0.25);
-  \draw[->,thick,red!75!black] (-0.78,-0.43) -- (-0.78,-0.96);
-  \draw[->,thick,red!75!black] (0.08,-0.53) -- (0.08,-1.06);
-  \draw[->,thick,red!75!black] (0.92,-0.41) -- (0.92,-0.94);
-  \draw[->,thick,red!75!black] (0.752,0.768) -- (0.98,0.29);
-  \draw[->,very thick,red!75!black] (0,1.75) -- (-0.40,1.306) node[left] {\scriptsize $v_0$};
-  \draw[->,very thick,red!75!black] (0,1.75) -- (0.42,1.33);
-  \draw[thin,red!75!black] (0.40,1.40) -- (1.05,1.78) node[right] {\scriptsize $P_c(v_0)$};
-  \draw[->,red!70!black] (-0.241,1.482) arc (228:312:0.36);
-  \node[red!70!black] at (0.0,1.17) {\scriptsize $\Delta\varphi$};
-  \fill (0,1.75) circle (1.8pt) node[above] {\small $N$};
-  \fill (-0.78,-0.43) circle (1.6pt) node[below left] {\small $A$};
-  \fill (0.92,-0.41) circle (1.6pt) node[below right] {\small $B$};
+% 仰角 35 度の正射影．余緯度 t，経度 f の点は (sin t sin f, cos35 cos t - sin35 sin t cos f)
+\begin{tikzpicture}[>=Latex,scale=2.25,
+  declare function={px(\t,\f)=sin(\t)*sin(\f);
+    py(\t,\f)=cos(35)*cos(\t)-sin(35)*sin(\t)*cos(\f);
+    % 南向き単位ベクトル（\partial_\theta）の射影の 0.42 倍
+    sx(\t,\f)=0.42*cos(\t)*sin(\f);
+    sy(\t,\f)=0.42*(-cos(35)*sin(\t)-sin(35)*cos(\t)*cos(\f));},
+  geo/.style={very thick,blue!70!black},
+  par/.style={->,thick,red!75!black}]
+  \draw[thick] (0,0) circle (1);
+  \draw[dashed,gray!70] (1,0) arc (0:180:1 and {sin(35)});
+  \fill[blue!10] plot[domain=0:90,samples=40] ({px(\x,-30)},{py(\x,-30)})
+    -- plot[domain=-30:30,samples=40] ({px(90,\x)},{py(90,\x)})
+    -- plot[domain=90:0,samples=40] ({px(\x,30)},{py(\x,30)}) -- cycle;
+  \draw[gray!70] (-1,0) arc (180:360:1 and {sin(35)});
+  \draw[geo] plot[domain=0:90,samples=40] ({px(\x,-30)},{py(\x,-30)});
+  \draw[geo] plot[domain=-30:30,samples=40] ({px(90,\x)},{py(90,\x)});
+  \draw[geo] plot[domain=0:90,samples=40] ({px(\x,30)},{py(\x,30)});
+  \draw[geo,->] ({px(37,-30)},{py(37,-30)}) -- ({px(42,-30)},{py(42,-30)});
+  \draw[geo,->] ({px(90,-17)},{py(90,-17)}) -- ({px(90,-12)},{py(90,-12)});
+  \draw[geo,->] ({px(42,30)},{py(42,30)}) -- ({px(37,30)},{py(37,30)});
+  \foreach \t/\f in {52/-30,90/-30,90/0,90/30,52/30}
+    \draw[par] ({px(\t,\f)},{py(\t,\f)}) -- ++({sx(\t,\f)},{sy(\t,\f)});
+  \draw[par,very thick] (0,{py(0,0)}) -- ++({sx(0,-30)},{sy(0,-30)}) node[left,yshift=2pt,inner sep=1pt] {\small $v_0$};
+  \draw[par,very thick] (0,{py(0,0)}) -- ++({sx(0,30)},{sy(0,30)}) node[right,yshift=2pt,inner sep=1pt] {\small $P_c(v_0)$};
+  \draw[->,red!75!black] plot[domain=-30:30,samples=30] ({px(12,\x)},{py(12,\x)});
+  \node[red!75!black] at (0,0.55) {\small $\Delta\varphi$};
+  \fill (0,{py(0,0)}) circle (0.8pt) node[above,inner sep=2pt] {\footnotesize $N$};
+  \fill ({px(90,-30)},{py(90,-30)}) circle (0.8pt) node[below left,inner sep=2pt] {\small $A$};
+  \fill ({px(90,30)},{py(90,30)}) circle (0.8pt) node[below right,inner sep=2pt] {\small $B$};
 \end{tikzpicture}
-\caption{単位球面 $S^2$ 上の測地線三角形 $N\to A\to B\to N$ に沿った平行移動（定理~\ref{thm:25-parallel}）．各辺の大円に対して一定角度を保ちながら一周すると，北極 $N$ に戻った接ベクトル $P_c(v_0)$ は初期ベクトル $v_0$ から囲む立体角 $\Delta\varphi$ だけ回転する．}\label{fig:25-sphere-parallel}
+\caption{単位球面 $S^2$ 上の大円弧の三角形 $N\to A\to B\to N$（$A,B$ は赤道上の点）に沿った平行移動（定理~\ref{thm:25-parallel}）．$v_0$ は辺 $NA$ に接する．各辺の大円に対して一定角度を保ちながら一周すると，北極 $N$ に戻った接ベクトル $P_c(v_0)$ は初期ベクトル $v_0$ から三角形の面積 $\Delta\varphi$ だけ回転する．}\label{fig:25-sphere-parallel}
 \end{figure}
 
 \subsection*{\S\ref{sec:25-2} の演習}
-
-\begin{exercise}\label{ex:25-s2-difference}
-二つのアフィン接続の差 $A(X,Y)=\nabla'_XY-\nabla_XY$ は $(1,2)$ 型テンソル場であることを示し，$\nabla$ と同じ測地線をもち捩れのない接続は $\nabla$ に限ることを説明せよ（測地線は後の \S\ref{sec:25-3} 定義~\ref{def:25-geodesic} で定義する）．
-\end{exercise}
-\begin{solution}
-$A(X,fY)=fA(X,Y)$（$(Xf)Y$ の項が打ち消す）．同じ測地線をもつことは任意の曲線 $\gamma$ について $\nabla'_{\dot\gamma}\dot\gamma-\nabla_{\dot\gamma}\dot\gamma=0$ すなわち $A(v,v)=0$（$\forall v$）と同値で，$A$ の対称部分が $0$．両方捩れがなければ $A$ は対称なので $A=0$．
-\end{solution}
 
 \begin{exercise}\label{ex:25-s2-sphere-parallel}
 単位球面 $S^2$ の余緯度（極角）$\theta=\theta_0\in(0,\pi)$ の円に沿って接ベクトルを一周（$\varphi$ が $0$ から $2\pi$ まで増加する向きに）平行移動すると，正規直交枠 $(E_1,E_2)=(\partial_\theta,\frac1{\sin\theta}\partial_\varphi)$ に対して角度 $-2\pi\cos\theta_0\equiv2\pi(1-\cos\theta_0)\pmod{2\pi}$ だけ回転することを示せ（$g=d\theta^2+\sin^2\theta\,d\varphi^2$）．

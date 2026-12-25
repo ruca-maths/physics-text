@@ -14,17 +14,17 @@ J''+R(J,\dot\gamma)\dot\gamma=0
 \end{definition}
 
 \begin{proposition}\label{prop:25-jacobi-space}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 任意の $t_0\in[a,b]$ と $v,w\in T_{\gamma(t_0)}M$ に対し，$J(t_0)=v$, $J'(t_0)=w$ を満たす Jacobi 場がただ一つ存在する．Jacobi 場の全体は $2n$ 次元の線形空間である．
 \item $(\alpha+\beta t)\dot\gamma$ は Jacobi 場（\textbf{接 Jacobi 場}）である．
 \item 測地線の 1 径数族（$t\mapsto f(t,s)$ がすべて測地線となる滑らかな $f$）の変分場 $J=\partial_sf|_{s=0}$ は Jacobi 場である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 平行な正規直交枠 $E_i(t)$（定理~\ref{thm:25-parallel}）で $J=J^iE_i$ と書くと，$E_i'=0$ から $\ddot J^i+a^i{}_j(t)J^j=0$，$a^i{}_j=\theta^i(R(E_j,\dot\gamma)\dot\gamma)$（$\theta^i$ は $E_i$ の双対余枠，$\theta^i(E_j)=\delta^i_j$，\S\ref{sec:25-5}）は滑らかな係数の線形方程式で，\chref{ch:11} 定理~\ref{thm:11-linear-space} を 1 階の系 $(J,\dot J)$ に適用する．
 \item $((\alpha+\beta t)\dot\gamma)''=0$ で $R(\dot\gamma,\dot\gamma)=0$．
-\item 定理~\ref{thm:25-killing-jacobi} の証明と同じ計算．
+\item 定理~\ref{thm:25-killing-jacobi} の証明と同じ計算．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -51,47 +51,53 @@ $\gamma(t_0)$（$t_0\ne0$）が $\gamma(0)$ に $\gamma$ に沿って\textbf{共
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Latex,scale=0.92]
-  % k > 0
+% 中央の測地線からの横のずれを 0.42 u(t) で描く（単位は 1/sqrt|k|；k=0 も同じ縮尺）
+\begin{tikzpicture}[>=Latex,scale=1.35,
+  jac/.style={->,blue!75!black,very thick}]
+  % k > 0：単位球面の経線の正射影 (0.42 sin t, cos t)
   \begin{scope}
-    \draw[thick] (0,0) circle (1.35);
-    \draw[dashed,gray] (-1.35,0) arc (180:0:1.35 and 0.35);
-    \draw[gray] (-1.35,0) arc (180:360:1.35 and 0.35);
-    \draw[thick] (0,1.35) to[out=-135,in=135] (0,-1.35);
-    \draw[thick] (0,1.35) to[out=-70,in=70] (0,-1.35);
-    \draw[thick] (0,1.35) to[out=-45,in=45] (0,-1.35);
-    \draw[->,blue!75!black,thick] (-0.55,0.2) -- (0.28,0.2) node[midway,above] {\small $J$};
-    \fill (0,1.35) circle (1.8pt) node[above] {$p$};
-    \fill[red!75!black] (0,-1.35) circle (1.8pt) node[below] {\small 共役点 $q$};
-    \node[below] at (0,-1.85) {\small $k>0$（収束・共役点あり）};
+    \draw[thick] (0,0) circle (1);
+    \draw[gray] (-1,0) -- (1,0);
+    \draw[thick] (0,1) -- (0,-1);
+    \draw[thick] plot[domain=0:180,samples=60] ({0.42*sin(\x)},{cos(\x)});
+    \draw[thick] plot[domain=0:180,samples=60] ({-0.42*sin(\x)},{cos(\x)});
+    \foreach \t in {45,90,135} \draw[jac] (0,{cos(\t)}) -- ({0.42*sin(\t)},{cos(\t)});
+    \node[blue!75!black] at (0.56,0.52) {\small $J$};
+    \node at (-0.2,0.2) {\small $\gamma$};
+    \fill (0,1) circle (1.3pt) node[above] {\small $p$};
+    \fill[red!75!black] (0,-1) circle (1.3pt) node[below] {\small 共役点 $q$};
+    \node[below] at (0,-1.4) {\small $k>0$（収束・共役点あり）};
   \end{scope}
   % k = 0
-  \begin{scope}[xshift=4.6cm]
-    \fill (0,1.2) circle (1.8pt) node[above] {$p$};
-    \draw[thick] (0,1.2) -- (-0.9,-1.2);
-    \draw[thick] (0,1.2) -- (0,-1.2);
-    \draw[thick] (0,1.2) -- (0.9,-1.2);
-    \draw[->,blue!75!black,thick] (-0.45,0) -- (0,0) node[midway,below] {\small $J$};
-    \node[below] at (0,-1.85) {\small $k=0$（線形増大）};
+  \begin{scope}[xshift=3.3cm]
+    \draw[thick] (0,1) -- (0,-0.9) node[below] {\small $\gamma$};
+    \draw[thick] (0,1) -- ({0.42*1.9},-0.9);
+    \draw[thick] (0,1) -- ({-0.42*1.9},-0.9);
+    \foreach \t in {0.6,1.1,1.6} \draw[jac] (0,{1-\t}) -- ({0.42*\t},{1-\t});
+    \node[blue!75!black] at (0.45,0.42) {\small $J$};
+    \fill (0,1) circle (1.3pt) node[above] {\small $p$};
+    \node[below] at (0,-1.4) {\small $k=0$（線形増大）};
   \end{scope}
   % k < 0
-  \begin{scope}[xshift=8.4cm]
-    \fill (0,1.2) circle (1.8pt) node[above] {$p$};
-    \draw[thick] (0,1.2) to[out=-105,in=60] (-1.25,-1.2);
-    \draw[thick] (0,1.2) -- (0,-1.2);
-    \draw[thick] (0,1.2) to[out=-75,in=120] (1.25,-1.2);
-    \draw[->,blue!75!black,thick] (-0.52,0) -- (0,0) node[midway,below] {\small $J$};
-    \node[below] at (0,-1.85) {\small $k<0$（指数発散）};
+  \begin{scope}[xshift=6.6cm]
+    \draw[thick] (0,1) -- (0,-0.9) node[below] {\small $\gamma$};
+    \draw[thick] plot[domain=0:1.9,samples=40] ({0.42*sinh(\x)},{1-\x});
+    \draw[thick] plot[domain=0:1.9,samples=40] ({-0.42*sinh(\x)},{1-\x});
+    \foreach \t in {0.6,1.1,1.6} \draw[jac] (0,{1-\t}) -- ({0.42*sinh(\t)},{1-\t});
+    \node[blue!75!black] at (0.47,0.42) {\small $J$};
+    \fill (0,1) circle (1.3pt) node[above] {\small $p$};
+    \node[below] at (0,-1.4) {\small $k<0$（指数発散）};
   \end{scope}
 \end{tikzpicture}
-\caption{定曲率空間における測地線族と Jacobi 場 $J(t)$（例~\ref{ex:25-jacobi-constant}）：$k>0$ では測地線が収束して共役点 $q$ を生じるのに対し，$k\le 0$ では単調に離れる．}\label{fig:25-jacobi-curvature}
+\caption{定曲率空間における測地線族と，中央の測地線 $\gamma$ に沿った Jacobi 場 $J(t)$（例~\ref{ex:25-jacobi-constant}；$J(0)=0$ で $|J'(0)|$ は共通）：$k>0$ では測地線が収束して共役点 $q$ を生じるのに対し，$k\le 0$ では単調に離れる．横のずれは $|J(t)|$ に比例する．}\label{fig:25-jacobi-curvature}
 \end{figure}
 
 \subsection{第一変分公式と第二変分公式}
 
-区分的に滑らかな曲線 $c\colon[a,b]\to M$（分点 $a=t_0<\cdots<t_m=b$）の\textbf{エネルギー}を $E(c)\defeq\frac12\int_a^bg(\dot c,\dot c)\,\dd t$ とする．$c$ の\textbf{変分}とは連続写像 $f\colon(-\varepsilon,\varepsilon)\times[a,b]\to M$ で $f(0,\cdot)=c$，各 $[t_{i-1},t_i]$ 上で滑らかなものをいい，$V=\partial_sf|_{s=0}$ を\textbf{変分場}という．端点を止める（$f(s,a)=c(a)$, $f(s,b)=c(b)$）とき\textbf{固有変分}という．
+区分的に滑らかな曲線 $c\colon[a,b]\to M$（分点 $a=t_0<\cdots<t_m=b$；$c$ が滑らかな点を分点に加えてもよい）の\textbf{エネルギー}を $E(c)\defeq\frac12\int_a^bg(\dot c,\dot c)\,\dd t$ とする．$c$ の\textbf{変分}とは連続写像 $f\colon(-\varepsilon,\varepsilon)\times[a,b]\to M$ で $f(0,\cdot)=c$，各 $[t_{i-1},t_i]$ 上で滑らかなものをいい，$V=\partial_sf|_{s=0}$ を\textbf{変分場}という．端点を止める（$f(s,a)=c(a)$, $f(s,b)=c(b)$）とき\textbf{固有変分}という．
 
 \begin{theorem}[第一変分公式]\label{thm:25-first-variation}
+\index{へんぶんこうしき@変分公式}%
 $\Delta\dot c(t_i)\defeq\dot c(t_i+)-\dot c(t_i-)$（$0<i<m$）とすると
 \[
 \frac{\dd}{\dd s}\Big|_{s=0}E(f(s,\cdot))=-\int_a^bg\Bigl(V,\frac{D\dot c}{\dd t}\Bigr)\dd t-\sum_{i=1}^{m-1}g\bigl(V(t_i),\Delta\dot c(t_i)\bigr)+g(V,\dot c)\Big|_a^b .
@@ -109,11 +115,13 @@ $\Delta\dot c(t_i)\defeq\dot c(t_i+)-\dot c(t_i-)$（$0<i<m$）とすると
 区分的に滑らかな曲線 $c$ がすべての固有変分について $\frac{\dd}{\dd s}E=0$ を満たす $\Leftrightarrow$ $c$ は（滑らかな）測地線である．
 \end{corollary}
 \begin{proof}
-$\Leftarrow$ は第一変分公式．$\Rightarrow$：分点で $0$ となる関数 $\phi\ge0$（区間の内部で正）を用いて $V=\phi\frac{D\dot c}{\dd t}$ とし，固有変分 $f(s,t)=\exp_{c(t)}(sV(t))$（$[a,b]$ のコンパクト性と $\mathcal E$ の開性から小さい $|s|$ で定義される）に適用すると，$0=-\int\phi\,g(\frac{D\dot c}{\dd t},\frac{D\dot c}{\dd t})\dd t$．これは Riemann 計量なら直ちに $\frac{D\dot c}{\dd t}=0$ を与える．一般の符号では $V=\phi\,\Theta(\frac{D\dot c}{\dd t})$（$\Theta$ は平行な正規直交枠で成分の符号 $\epsilon_i$ を掛ける線形写像）を用いると，$g(\Theta A,A)=\sum_i(A^i)^2$ なので同じ結論を得る．次に $V(t_i)=\Theta(\Delta\dot c(t_i))$ となる $V$ を用いると $\Delta\dot c(t_i)=0$，各区間の測地線が $C^1$ につながるので，測地線の一意性により $c$ は滑らかな測地線．
+$\Leftarrow$ は第一変分公式．$\Rightarrow$：分点で $0$ となる関数 $\phi\ge0$（区間の内部で正）を用いて $V=\phi\frac{D\dot c}{\dd t}$ とし，固有変分 $f(s,t)=\exp_{c(t)}(sV(t))$（$[a,b]$ のコンパクト性と $\mathcal E$ の開性から小さい $|s|$ で定義される）に適用すると，$0=-\int\phi\,g(\frac{D\dot c}{\dd t},\frac{D\dot c}{\dd t})\dd t$．これは Riemann 計量なら直ちに $\frac{D\dot c}{\dd t}=0$ を与える．一般の符号では $V=\phi\,\Theta(\frac{D\dot c}{\dd t})$（$\Theta$ は平行な正規直交枠で成分の符号 $\epsilon_i$ を掛ける線形写像）を用いると，$g(\Theta A,A)=\sum_i(A^i)^2$ なので同じ結論を得る．
+
+次に $V(t_i)=\Theta(\Delta\dot c(t_i))$ となる $V$ を用いると $\Delta\dot c(t_i)=0$，各区間の測地線が $C^1$ につながるので，測地線の一意性により $c$ は滑らかな測地線．
 \end{proof}
 
 \begin{theorem}[第二変分公式]\label{thm:25-second-variation}
-$\gamma$ を測地線，$f$ を $\gamma$ の滑らかな固有変分，$V$ をその変分場とすると
+$\gamma$ を測地線，$f$ を $\gamma$ の固有変分，$V$ をその変分場とすると
 \[
 \frac{\dd^2}{\dd s^2}\Big|_{s=0}E(f(s,\cdot))=\int_a^b\Bigl(g(V',V')-R(V,\dot\gamma,\dot\gamma,V)\Bigr)\dd t .
 \]
@@ -123,11 +131,26 @@ $\gamma$ を測地線，$f$ を $\gamma$ の滑らかな固有変分，$V$ を�
 \[
 \frac{\dd^2E}{\dd s^2}=\int_a^b\Bigl[g\Bigl(\frac{D}{\partial s}\frac{D}{\partial t}\partial_sf,\partial_tf\Bigr)+g\Bigl(\frac{D}{\partial t}\partial_sf,\frac{D}{\partial s}\partial_tf\Bigr)\Bigr]\dd t .
 \]
-補題~\ref{lem:25-curvature-commutator} により $\frac{D}{\partial s}\frac{D}{\partial t}\partial_sf=\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf+R(\partial_sf,\partial_tf)\partial_sf$．$s=0$ で $\partial_tf=\dot\gamma$ は平行なので $g(\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf,\dot\gamma)=\frac{\partial}{\partial t}g(\frac{D}{\partial s}\partial_sf,\dot\gamma)$ で，固有変分では端点で $\partial_sf\equiv0$（$s$ によらない点）なので $\frac{D}{\partial s}\partial_sf=0$，積分は $0$．残りは $g(R(V,\dot\gamma)V,\dot\gamma)=R(V,\dot\gamma,V,\dot\gamma)=-R(V,\dot\gamma,\dot\gamma,V)$ と $g(V',V')$（補題~\ref{lem:25-symmetry}）．
+補題~\ref{lem:25-curvature-commutator} により $\frac{D}{\partial s}\frac{D}{\partial t}\partial_sf=\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf+R(\partial_sf,\partial_tf)\partial_sf$．$s=0$ で $\partial_tf=\dot\gamma$ は平行なので $g(\frac{D}{\partial t}\frac{D}{\partial s}\partial_sf,\dot\gamma)=\frac{\partial}{\partial t}g(\frac{D}{\partial s}\partial_sf,\dot\gamma)$ である．各分点 $t_i$ での $\frac{D}{\partial s}\partial_sf$ は曲線 $s\mapsto f(s,t_i)$ だけで決まるので左右の区間で一致し，$t=a,b$ では $f$ が $s$ によらないので $0$．よってこの項の積分は $0$．残りは $g(R(V,\dot\gamma)V,\dot\gamma)=R(V,\dot\gamma,V,\dot\gamma)=-R(V,\dot\gamma,\dot\gamma,V)$ と $g(V',V')$（補題~\ref{lem:25-symmetry}）．
+\end{proof}
+
+\begin{proposition}[共役点を越えた測地線は最短でない]\label{prop:25-beyond-conjugate}
+$\gamma\colon[0,b]\to M$ を Riemann 多様体の測地線とし，ある $t_0\in(0,b)$ で $\gamma(t_0)$ が $\gamma(0)$ に $\gamma$ に沿って共役であるとする．このとき $\gamma$ の固有変分 $f$ で，十分小さい $s\ne0$ について $f(s,\cdot)$ の長さ $\int_0^b|\partial_tf(s,t)|\,\dd t$ が $\gamma$ の長さより小さいものがある．
+\end{proposition}
+\begin{proof}
+$I(V,W)\defeq\int_0^b\bigl(g(V',W')-R(V,\dot\gamma,\dot\gamma,W)\bigr)\dd t$ は $V,W$ について対称である（定理~\ref{thm:25-curvature-symmetries}）．$J\not\equiv0$ を $J(0)=J(t_0)=0$ となる Jacobi 場とし，$[0,t_0]$ で $V\defeq J$，$[t_0,b]$ で $V\defeq0$ とする．$W(0)=W(b)=0$ となる区分的に滑らかで連続な $W$ について，部分積分と Jacobi 方程式から $I(V,W)=g(J'(t_0),W(t_0))$，特に $I(V,V)=0$．命題~\ref{prop:25-jacobi-space}(1) の一意性から $J'(t_0)\ne0$ なので，$W(t_0)=-J'(t_0)$ となる $W$ をとると，十分小さい $\varepsilon>0$ について
+\[
+I(V+\varepsilon W,V+\varepsilon W)=-2\varepsilon|J'(t_0)|^2+\varepsilon^2I(W,W)<0 .
+\]
+固有変分 $f(s,t)=\exp_{\gamma(t)}\bigl(s(V+\varepsilon W)(t)\bigr)$ では，第一変分は $0$，第二変分は負なので，小さい $s\ne0$ について $E(f(s,\cdot))<E(\gamma)$．Cauchy--Schwarz の不等式により $f(s,\cdot)$ の長さの 2 乗は $2bE(f(s,\cdot))$ 以下で，$\gamma$ の速さは一定なので $\gamma$ の長さの 2 乗は $2bE(\gamma)$ に等しい．よって $f(s,\cdot)$ は $\gamma$ より短い．
 \end{proof}
 
 \begin{remark}[Lorentz 幾何での意味]
-Lorentz 多様体の時間的曲線の固有時 $\tau(c)=\int\sqrt{-g(\dot c,\dot c)}\dd t$（定義~\ref{def:25-geodesic}）については，時間的測地線は（共役点に達するまでは）近傍の時間的曲線の中で固有時を\emph{最大}にする（双子のパラドックス；\chref{ch:07} 定理~\ref{thm:07-reverse-triangle} の逆三角不等式の曲がった時空版）．これは，$V\perp\dot\gamma$（空間的）に対して $g(V',V')\ge0$ より定理~\ref{thm:25-second-variation} の $E''(0)$ 自体は Riemann の場合と同符号である一方，固有時 $\tau(c)=\int\sqrt{-g(\dot c,\dot c)}\dd t$ では根号内の負号により固有時で径数付けた測地線（$g(\dot\gamma,\dot\gamma)=-1$）の変分に対して $\tau''(0)=-E''(0)=-\int\bigl(g(V',V')-R(V,\dot\gamma,\dot\gamma,V)\bigr)\dd t$ となり，Riemann の長さの第二変分と全体として逆符号になることによる．詳しくは \chref{ch:41} で扱う．
+Lorentz 多様体の時間的測地線は，局所的には固有時 $\tau$（定義~\ref{def:25-geodesic}）を\emph{最大}にする（双子のパラドックス；\chref{ch:07} 定理~\ref{thm:07-reverse-triangle} の逆三角不等式の曲がった時空版．\chref{ch:41} 補題~\ref{lem:41-local-maximal}）．固有時で径数付けた $\gamma$ の固有変分で $V\perp\dot\gamma$ となるものについて
+\[
+\tau''(0)=-E''(0)=-\int_a^b\bigl(g(V',V')-R(V,\dot\gamma,\dot\gamma,V)\bigr)\dd t
+\]
+である．$V'$ も $\dot\gamma$ に直交して $g(V',V')\ge0$ となるので，Riemann 多様体の長さの第二変分とは全体として逆符号になる．共役点を越えると最大でなくなる：$J(0)=J(t_0)=0$ となる Jacobi 場は $\dot\gamma$ に直交するので（$g(J,\dot\gamma)$ は $t$ の 1 次関数），$W\perp\dot\gamma$ として命題~\ref{prop:25-beyond-conjugate} の証明を繰り返すと $\tau''(0)>0$ となる変分が得られる．
 \end{remark}
 
 \subsection*{\S\ref{sec:25-8} の演習}
@@ -143,5 +166,5 @@ Jacobi 方程式を平行な正規直交枠 $E_0=\dot\gamma,E_1,\dots,E_{n-1}$ �
 単位球面 $S^2$ の北極から出る測地線の族 $f(t,s)=\exp_N(t(\cos s\,e_1+\sin s\,e_2))$ の変分場が $\sin t\,E(t)$ の形であることを確かめ，$t=\pi$（南極）が共役点であることを確認せよ．
 \end{exercise}
 \begin{solution}
-例~\ref{ex:25-jacobi-constant} で $k=1$．全ての経線が南極に集まるので $J(\pi)=0$．
+$\gamma(t)=\exp_N(te_1)$ に沿う変分場は $J(t)=\partial_sf(t,0)=(d\exp_N)_{te_1}(te_2)$ で，命題~\ref{prop:25-dexp-jacobi} により $J(0)=0$, $J'(0)=e_2$ の Jacobi 場である．$e_2$ を $\gamma$ に沿って平行移動したものを $E$ とすると，例~\ref{ex:25-jacobi-constant}（$k=1$）により $\sin t\,E$ も同じ初期条件を満たす Jacobi 場なので，$J=\sin t\,E$．$J\not\equiv0$ で $J(\pi)=0$ なので，南極は共役点である．
 \end{solution}

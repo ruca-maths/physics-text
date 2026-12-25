@@ -2,7 +2,9 @@
 
 \begin{definition}[等長写像・Killing 場]\label{def:25-killing}
 \index{とうちょうしゃぞう@等長写像}\index{Killingべくとるば@Killing ベクトル場}%
-微分同相 $F\colon(M,g)\to(N,h)$ が $F^*h=g$ を満たすとき\textbf{等長写像}という（各点が開近傍上で像への制限として等長写像を与えるとき\textbf{局所等長}\index{きょくしょとうちょう@局所等長}という）．$(0,2)$ 型テンソル場 $h$ のベクトル場 $X$（局所流れ $\varphi_t$）による\textbf{Lie 微分}を $(\mathcal L_Xh)_p(u,v)\defeq\frac{\dd}{\dd t}\big|_{t=0}(\varphi_t^*h)_p(u,v)$（$(\varphi_t^*h)_p(u,v)\defeq h_{\varphi_t(p)}(d(\varphi_t)_pu,d(\varphi_t)_pv)$）で定め，ベクトル場 $X$ が $\mathcal L_Xg=0$ を満たすとき \textbf{Killing ベクトル場}という．
+微分同相 $F\colon(M,g)\to(N,h)$ が $F^*h=g$ を満たすとき\textbf{等長写像}という（滑らかな写像 $M\to N$ が各点のある開近傍を $N$ の開集合の上へ等長に写すとき\textbf{局所等長}\index{きょくしょとうちょう@局所等長}という）．
+
+$(0,2)$ 型テンソル場 $h$ のベクトル場 $X$（局所流れ $\varphi_t$）による\textbf{Lie 微分}を，微分形式の場合（\chref{ch:18} \S\ref{sec:18-3}）と同じく $\mathcal L_Xh\defeq\frac{\dd}{\dd t}\big|_{t=0}\varphi_t^*h$（$(\varphi_t^*h)_p(u,v)\defeq h_{\varphi_t(p)}(d(\varphi_t)_pu,d(\varphi_t)_pv)$）で定め，ベクトル場 $X$ が $\mathcal L_Xg=0$ を満たすとき \textbf{Killing ベクトル場}という．
 \end{definition}
 
 \begin{proposition}[Killing 方程式]\label{prop:25-killing-eq}
@@ -12,7 +14,11 @@
 したがって $X$ が Killing $\Leftrightarrow$ $\nabla_iX_j+\nabla_jX_i=0$ $\Leftrightarrow$ 各点で $\nabla X$ が $g$ について反対称．また $X$ が Killing $\Leftrightarrow$ その（局所）流れ $\varphi_t$ が等長写像である．
 \end{proposition}
 \begin{proof}
-恒等式 $(g(Y,Z))(\varphi_t(p))=(\varphi_t^*g)_p\bigl(((\varphi_{-t})_*Y)_p,((\varphi_{-t})_*Z)_p\bigr)$ を $t=0$ で微分し，\chref{ch:17} 定理~\ref{thm:17-lie-derivative}（$\frac{\dd}{\dd t}\big|_0(\varphi_{-t})_*Y=[X,Y]$）を用いると，Lie 微分の Leibniz 則 $X(g(Y,Z))=(\mathcal L_Xg)(Y,Z)+g([X,Y],Z)+g(Y,[X,Z])$ を得る．これと計量両立性 $X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ)$ を比べ，$[X,Y]=\nabla_XY-\nabla_YX$ を代入する．流れについて：$\frac{\dd}{\dd t}\varphi_t^*g=\varphi_t^*\mathcal L_Xg$（群法則 $\varphi_{t+h}=\varphi_h\circ\varphi_t$ と Lie 微分の定義）なので，$\mathcal L_Xg=0\Leftrightarrow\varphi_t^*g=g$．
+$(0,2)$ 型テンソル場 $h$ について，恒等式 $h(Y,Z)\circ\varphi_t=(\varphi_t^*h)\bigl((\varphi_{-t})_*Y,(\varphi_{-t})_*Z\bigr)$ を $t=0$ で微分し，\chref{ch:17} 定理~\ref{thm:17-lie-derivative}（$\frac{\dd}{\dd t}\big|_0(\varphi_{-t})_*Y=[X,Y]$）を用いると，Lie 微分の Leibniz 則
+\begin{equation}\label{eq:25-lie-leibniz}
+(\mathcal L_Xh)(Y,Z)=X\bigl(h(Y,Z)\bigr)-h([X,Y],Z)-h(Y,[X,Z])
+\end{equation}
+を得る．$h=g$ とし，計量両立性 $X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ)$ と $[X,Y]=\nabla_XY-\nabla_YX$ を代入する．流れについて：\chref{ch:18} 系~\ref{cor:18-lie-flow}(1) と同じく $\frac{\dd}{\dd t}\varphi_t^*g=\varphi_t^*\mathcal L_Xg$ なので，$\mathcal L_Xg=0\Leftrightarrow\varphi_t^*g=g$．
 \end{proof}
 
 \begin{proposition}[等長写像の不変性]\label{prop:25-isometry-invariance}
@@ -48,13 +54,18 @@ $s=0$ で $\partial_sf=X\circ\gamma=J$．
 $M$ を連結とする．Killing 場 $X$ が一点 $p$ で $X_p=0$, $(\nabla X)_p=0$ を満たせば $X=0$．したがって Killing 場の全体 $\mathfrak{isom}(M,g)$ は次元 $\le\frac{n(n+1)}2$ の Lie 代数である．
 \end{theorem}
 \begin{proof}
-$Z\defeq\{q\in M\st X_q=0,\ (\nabla X)_q=0\}$ は閉集合で $p\in Z$．$q\in Z$ とし，$q$ の正規近傍 $U=\exp_q(\tilde U)$ をとる．$x=\exp_q(v)\in U$ について測地線 $\gamma(t)=\exp_q(tv)$（$0\le t\le1$）に沿って $J=X\circ\gamma$ は Jacobi 方程式を満たし（定理~\ref{thm:25-killing-jacobi}），$J(0)=X_q=0$, $\frac{DJ}{\dd t}(0)=(\nabla_vX)_q=0$．Jacobi 方程式は平行な枠で書けば係数が滑らかな 2 階線形常微分方程式なので（\chref{ch:11} 定理~\ref{thm:11-linear-space}）$J\equiv0$，特に $X_x=0$．よって $U$ 上 $X=0$，したがって $\nabla X=0$ で $U\subset Z$．$Z$ は開かつ閉で，$M$ の連結性から $Z=M$．
-次元：$X\mapsto(X_p,(\nabla X)_p)$ は線形単射で，$(\nabla X)_p$ は $g_p$ について反対称（命題~\ref{prop:25-killing-eq}），すなわち $\mathfrak{so}(T_pM,g_p)$（次元 $\frac{n(n-1)}2$）に属する．$n+\frac{n(n-1)}2=\frac{n(n+1)}2$．Lie 代数であること：命題~\ref{prop:25-killing-eq} の証明で示した Leibniz 則 $(\mathcal L_Xh)(Y,Z)=X(h(Y,Z))-h([X,Y],Z)-h(Y,[X,Z])$ を $\mathcal L_X\mathcal L_Yg$ と $\mathcal L_Y\mathcal L_Xg$ に適用して差し引き，ベクトル場の Jacobi 恒等式 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ を用いると，$(\mathcal L_X\mathcal L_Yg-\mathcal L_Y\mathcal L_Xg)(Z,W)=[X,Y](g(Z,W))-g([[X,Y],Z],W)-g(Z,[[X,Y],W])=(\mathcal L_{[X,Y]}g)(Z,W)$ が直接確かめられる（一般のテンソル場でも同様の Leibniz 則から $\mathcal L_{[X,Y]}=[\mathcal L_X,\mathcal L_Y]$ が成り立つ）．よって $X,Y$ が Killing 場ならば $\mathcal L_{[X,Y]}g=0$．
+\emph{剛性.} $Z\defeq\{q\in M\st X_q=0,\ (\nabla X)_q=0\}$ は閉集合で $p\in Z$．$q\in Z$ とし，$q$ の正規近傍 $U=\exp_q(\tilde U)$ をとる．$x=\exp_q(v)\in U$ について測地線 $\gamma(t)=\exp_q(tv)$（$0\le t\le1$）に沿って $J=X\circ\gamma$ は Jacobi 方程式を満たし（定理~\ref{thm:25-killing-jacobi}），$J(0)=X_q=0$, $\frac{DJ}{\dd t}(0)=(\nabla_vX)_q=0$．Jacobi 方程式は平行な枠で書けば係数が滑らかな 2 階線形常微分方程式なので（\chref{ch:11} 定理~\ref{thm:11-linear-space}）$J\equiv0$，特に $X_x=0$．よって $U$ 上 $X=0$，したがって $\nabla X=0$ で $U\subset Z$．$Z$ は開かつ閉で，$M$ の連結性から $Z=M$．
+
+\emph{次元.} $X\mapsto(X_p,(\nabla X)_p)$ は線形単射で，$(\nabla X)_p$ は $g_p$ について反対称（命題~\ref{prop:25-killing-eq}），すなわち $\mathfrak{so}(T_pM,g_p)$（次元 $\frac{n(n-1)}2$）に属する．$n+\frac{n(n-1)}2=\frac{n(n+1)}2$．
+
+\emph{Lie 代数であること.} \eqref{eq:25-lie-leibniz} を 2 回用いて $\mathcal L_X\mathcal L_Yg$ を展開し，$X,Y$ を入れ替えて引くと，$X,Y$ について対称な項は消える．ベクトル場の Jacobi 恒等式 $[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]$ により，残りは $\mathcal L_X\mathcal L_Yg-\mathcal L_Y\mathcal L_Xg=\mathcal L_{[X,Y]}g$ となる．よって $X,Y$ が Killing 場ならば $\mathcal L_{[X,Y]}g=0$．
 \end{proof}
 
 \begin{example}[最大対称な空間]\label{ex:25-maximal-symmetry}
-(1) Minkowski 空間 $\R^{1,n-1}$：$P_\mu=\partial_\mu$ と $M_{\mu\nu}=x_\mu\partial_\nu-x_\nu\partial_\mu$（$x_\mu=\eta_{\mu\nu}x^\nu$）は Killing 場で，一次独立な $n+\frac{n(n-1)}2$ 個がある．定理~\ref{thm:25-killing-dimension} により Killing 場はこれらの一次結合に限り，その Lie 代数は Poincaré 代数である（\chref{ch:39}, \chref{ch:67}）．
-(2) 球面 $S^n\subset\R^{n+1}$：$\mathfrak{so}(n+1)$ の元 $A$ から定まる $X_x=Ax$ は Killing 場で（$e^{tA}$ が等長），次元 $\frac{n(n+1)}2$ で最大．
+\begin{enumerate}[label=(\arabic*)]
+\item Minkowski 空間 $\R^{1,n-1}$：$P_\mu=\partial_\mu$ と $M_{\mu\nu}=x_\mu\partial_\nu-x_\nu\partial_\mu$（$x_\mu=\eta_{\mu\nu}x^\nu$）は Killing 場で，一次独立な $n+\frac{n(n-1)}2$ 個がある．定理~\ref{thm:25-killing-dimension} により Killing 場はこれらの一次結合に限り，その Lie 代数は Poincaré 代数である（\chref{ch:39}, \chref{ch:67}）．
+\item 球面 $S^n\subset\R^{n+1}$：$\mathfrak{so}(n+1)$ の元 $A$ から定まる $X_x=Ax$ は Killing 場で（$e^{tA}$ が等長），次元 $\frac{n(n+1)}2$ で最大．
+\end{enumerate}
 \end{example}
 
 \subsection*{\S\ref{sec:25-6} の演習}
@@ -70,5 +81,7 @@ $Z\defeq\{q\in M\st X_q=0,\ (\nabla X)_q=0\}$ は閉集合で $p\in Z$．$q\in Z
 上半平面 $\{y>0\}$, $g=\frac{dx^2+dy^2}{y^2}$ の Killing 場が $\partial_x$, $x\partial_x+y\partial_y$, $(x^2-y^2)\partial_x+2xy\partial_y$ の一次結合であることを示せ（$\mathfrak{sl}(2,\R)$ と同型）．
 \end{exercise}
 \begin{solution}
-各々の流れ（平行移動，拡大 $z\mapsto e^tz$，$z\mapsto z/(1-tz)$）は一次分数変換（\chref{ch:04} \S\ref{sec:04-1} 命題~\ref{prop:04-mobius-group}）で $g$ を保つので Killing 場．一次独立な 3 個は最大次元 $\frac{2\cdot3}2=3$ に達する（定理~\ref{thm:25-killing-dimension}）．
+各々の流れ（平行移動，拡大 $z\mapsto e^tz$，$z\mapsto z/(1-tz)$）は，行列式 $1$ の実行列の定める一次分数変換 $w=\frac{az+b}{cz+d}$（\chref{ch:04} \S\ref{sec:04-1}）で，$|dw|=\frac{|dz|}{|cz+d|^2}$，$\Im w=\frac{\Im z}{|cz+d|^2}$ から $g=\frac{|dz|^2}{(\Im z)^2}$ を保つので Killing 場．一次独立な 3 個は最大次元 $\frac{2\cdot3}2=3$ に達する（定理~\ref{thm:25-killing-dimension}）．
+
+また $E=\partial_x$, $H=-2(x\partial_x+y\partial_y)$, $F=-(x^2-y^2)\partial_x-2xy\partial_y$ とおくと $[H,E]=2E$, $[H,F]=-2F$, $[E,F]=H$ で，これは $\mathfrak{sl}(2,\R)$ の標準的な基底の交換関係である．
 \end{solution}

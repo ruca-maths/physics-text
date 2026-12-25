@@ -1683,3 +1683,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: $SL(2,\mathbb C)$ の基本表現を ch39 は「左手型」，ch67・ch73 は「右巻き」と呼ぶ（`NEEDS_HUMAN`：ch24 は左右の名を付けない）／正定値で $n\equiv4,6\pmod 8$ のとき，ch29 s06 と ch71 s02 で $S^\pm$ の定め方の符号が逆（ch29 の校閲で扱う）／ch66b s01 は標準 Dirac 表示の参照先に本章 §6 を挙げるが，本章にはない
 - **次セッション開始地点**: `ch25` の Agent 2 から開始
+
+### Batch 85: `ch25/s00.tex`〜`ch25/s05.tex`（第 25 章 導入・擬 Riemann 計量・Levi-Civita 接続・測地線と指数写像・曲率と Bianchi 恒等式・体積形式と Hodge 作用素と余微分）
+- **実行者**: Claude（ブランチ `review/claude-ch25`）
+- **Open Issues (ch25)**: 0 件（API で実測確認済み）
+- **Base Commit**: 17baee9（`review/claude-ch24` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch25_pseudo_riemannian_geometry.tex`)**: 略解込み（33 ページ）・略解なし（31 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページと図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 21 行；`s01`: 95 行，labels 11；`s02`: 167 行，labels 13；`s03`: 107 行，labels 12；`s04`: 152 行，labels 12；`s05`: 142 行，labels 10）．新設ラベル：`ex:25-torsion-metric`, `prop:25-ricci-identity`
+- **主な修正**: `thm:25-lorentz-existence` の必要性の証明（長方形の周回積分に閉円板用の Cauchy の公式を引用）を，単根の滑らかさと余因子行列による短い証明に替えた／`rem:25-euler` の「連結」と $n\ge2$／de Sitter 空間の $n\ge2$／`prop:25-normal-coords` の「直線で表される」の範囲／測地線の定義前に測地線を使う演習を §3 へ移動／後の章が使う Ricci の恒等式，境界付きの発散定理，$d$ と $\delta$ の共変微分による表示，アフィン径数の定義を追加／`fig:25-sphere-parallel` の投影と，平行移動した向き
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: ch18 s07 は接続の最初の定義を ch27 とするが，本章にある／ch69 s01 は `thm:25-hodge` の負の個数 $r$ を $s$ と書く
+- **次セッション開始地点**: Batch 86（下記，完了）
+
+### Batch 86: `ch25/s06.tex`〜`ch25/s10.tex`・`ch25/s99.tex`（Killing 場・部分多様体と Gauss–Codazzi 方程式・Jacobi 場と変分公式・Hopf–Rinow の定理・Cartan の移動標構法・物理的解釈・章末演習）【ch25 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch25`）
+- **Open Issues (ch25)**: 0 件（API で実測確認済み）
+- **Base Commit**: 17baee9（`review/claude-ch24` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch25_pseudo_riemannian_geometry.tex`)**: Batch 85 と同じビルドで確認．`STATIC_CHECK_OK`（`s06`: 87 行，labels 11；`s07`: 73 行，labels 7；`s08`: 170 行，labels 12；`s09`: 147 行，labels 13；`s10`: 53 行，labels 6；`s99`: 53 行，labels 3）．新設ラベル：`eq:25-lie-leibniz`, `prop:25-beyond-conjugate`, `eq:25-energy-minimizing`, `ex:25-ds-geodesics`
+- **主な修正**: `lem:25-minimizing-geodesic` の証明が，正規球が分点を越えて届くことを示さずに使っていた（エネルギーの最小性と `cor:25-geodesic-critical` による証明に）／ch33・ch45 が本章の内容として引く「共役点を越えた測地線は最短でない」がなかったので `prop:25-beyond-conjugate` を証明つきで追加し，第二変分公式を折れた変分に広げた／Lorentz の注意の「共役点に達するまで固有時を最大にする」は根拠がないので，証明できる形に／`ex:25-space-forms`, `ex:25-s9-sphere-diameter` の $n\ge2$／`lem:25-hr-key` の $p=q$ の場合／引用だけだった $dS_2$ の性質を反例として証明／演習 `ex:25-s7-totally-geodesic` は `ex:25-s3-sphere-geodesics`と同じ内容だったので，双曲空間の測地線に差し替え／`fig:25-jacobi-curvature` を $\sin t$, $t$, $\sinh t$ に比例させて描き直し
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 形作用素の符号は本章と ch44・ch45 で逆（各章で宣言済み）／ch29 s05 の `thm:29-weitzenbock` への参照はバックスラッシュが一つ余分で参照にならない（ch29 の校閲で直す）／ch28 s08 は `rem:25-euler` を「連結」なしで引用
+- **次セッション開始地点**: `ch26` の Agent 2 から開始
