@@ -2040,3 +2040,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch29/s99` の `rem:29-counter`(3) と文献欄も同じ理由で `M16` が出典にならない（ch29 は変更していない）
 - **次セッション開始地点**: `ch39` の Agent 2 から開始（`main.tex` の順）
+
+### Batch 102: `ch39/s00.tex`〜`ch39/s07.tex`・`ch39/s99.tex`（第 39 章 相対性原理と慣性系の変換群・Minkowski 時空・Lorentz 群と Poincaré 群・因果構造・固有時・相対論的質点力学・$\SL(2,\C)$ と天球・物理的解釈・章末演習）【ch39 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch39`）
+- **Open Issues (ch39)**: 0 件（API で実測確認済み）
+- **Base Commit**: d28f2f4（`review/claude-ch37b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch39_minkowski_spacetime_special_relativity.tex`)**: 略解込み（18 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 63 行，labels 3；`s02`: 90 行，labels 7；`s03`: 60 行，labels 5；`s04`: 51 行，labels 5；`s05`: 80 行，labels 6；`s06`: 57 行，labels 6；`s07`: 145 行，labels 8；`s99`: 80 行，labels 6）．新設ラベル：`prop:39-poincare-h2`
+- **主な修正**: `rem:39-weyl-spinor`：$\SL(2,\C)$ の基本表現を左手型としていた．$(\mathbf n\cdot\boldsymbol\sigma)\lambda=\lambda$ なので右手型（`ch24`・`ch67`・`ch73` と一致）／`thm:39-ignatowski`：$\mathcal V$ は公理から $\R$ か $(-c,c)$ に決まること，不変速度の示し方／3+1 次元への帰着の条件と証明／Poincaré 代数の 2 次コホモロジーの引用 `R07` に記述がない．命題を立てて証明／$\SL(2,\C)$ の表現の引用も `R07` にないので `prop:23-sl2c-irreps` に／s04 末の注意（因果構造を保つ線形変換には正の拡大も入る）／`prop:39-spinor-decomp` の逆写像と向き／Terrell--Penrose の主張の範囲／小群の $\theta$ の向き／`rem:39-action-motivation` の前提／演習 `ex:39-end-boost-commutator` の略解の論法／図 3 点（楕円と母線の接し方，未定義の $\tau'$，隠れ線，光行差の円）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch67/s03` の `thm:67-little-groups` の証明の回転角の向き（$\Lambda(A)$ は角 $-\theta$）／`ch73/s02` の「$(0,\frac12)$ の複素共役は $(\frac12,0)$」は `ch23`・`ch67` の規約と逆の疑い／`ch36/s07`・`ch67/s01` は `prop:39-poincare-h2` を引ける
+- **次セッション開始地点**: `ch38` の Agent 2 から開始（`ch38/s09` は `ch37b` で済み）

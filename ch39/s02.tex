@@ -1,5 +1,7 @@
 \section{Minkowski 時空}\label{sec:39-2}
 
+\S\ref{sec:39-1} の Lorentz 変換は $-c^2t'^2+x'^2=-c^2t^2+x^2$ を満たす（代入して確かめられる）．$3+1$ 次元でこれに当たる二次形式 $-c^2t^2+|\mathbf x|^2$ を，座標によらない時空の構造として公理に置く．時間的錐などの線形代数は \chref{ch:07} \S\ref{sec:07-6} で一般次元で扱った．
+
 \begin{definition}[Minkowski 時空]\label{def:39-minkowski}
 \index{Lorentzないせきくうかん@Lorentz 内積空間}\index{Minkowskiじくう@Minkowski 時空}\index{じかんむきづけ@時間向き付け}%
 \textbf{Lorentz 内積空間}とは，4 次元実線形空間 $V$ と符号 $(-,+,+,+)$ の非退化対称双線形形式 $\eta$ の組をいう．\textbf{Minkowski 時空}とは，Lorentz 内積空間 $(V,\eta)$ を並進空間とする 4 次元アフィン空間 $\mathbb M$ と，\textbf{時間向き付け}（後述の時間的錐の一方の選択）の組をいう．
@@ -9,7 +11,7 @@
 重力の効果が無視できるとき，時空は Minkowski 時空である．慣性運動する質点の世界線は時間的な直線であり，光の世界線は光的な直線である．
 \end{axiom}
 
-ベクトル $v\ne0$ は $\eta(v,v)<0$ のとき\textbf{時間的}，$=0$ のとき\textbf{光的}，$>0$ のとき\textbf{空間的}という．$\eta$ の正規直交基底（$\eta(e_\mu,e_\nu)=\eta_{\mu\nu}$）による座標を\textbf{慣性座標}という．
+ベクトル $v\ne0$ は $\eta(v,v)<0$ のとき\textbf{時間的}，$=0$ のとき\textbf{光的}，$>0$ のとき\textbf{空間的}といい，時間的または光的なベクトルを\textbf{因果的}という．$\eta$ の正規直交基底（$\eta(e_\mu,e_\nu)=\eta_{\mu\nu}$）による座標を\textbf{慣性座標}\index{かんせいざひょう@慣性座標}という．
 
 \begin{lemma}[時間的錐]\label{lem:39-cone}
 時間的ベクトルの集合 $\mathcal T$ は二つの連結成分 $\mathcal T_\pm$ をもち，それぞれ凸錐である．$u,w\in\mathcal T$ が同じ成分に属することと $\eta(u,w)<0$ は同値である．
@@ -23,23 +25,25 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.95]
-  % Lightcone lines
-  \draw[thick] (-2.1,2.1) -- (2.1,-2.1);
-  \draw[thick] (2.1,2.1) -- (-2.1,-2.1);
-  % Ellipses for 2+1D look
-  \draw[thick] (0,1.9) ellipse (1.9 and 0.35);
-  \draw[thick,dashed] (-1.9,-1.9) arc (180:0:1.9 and 0.35);
-  \draw[thick] (-1.9,-1.9) arc (180:360:1.9 and 0.35);
-  % Axes
-  \draw[->] (0,-2.35) -- (0,2.55) node[above] {$x^0=ct$};
+  % 円錐 |x|=|x^0|．縁の楕円は半径 1.868, 0.35（1.868^2+0.35^2=1.9^2）で，(±1.836,1.836) で母線に接する
+  \draw[thick] (-1.836,1.836) -- (1.836,-1.836);
+  \draw[thick] (1.836,1.836) -- (-1.836,-1.836);
+  \draw[thick] (0,1.9) ellipse (1.868 and 0.35);
+  \draw[thick,dashed] (0,-1.9) +(169.4:1.868 and 0.35) arc (169.4:10.6:1.868 and 0.35);
+  \draw[thick] (0,-1.9) +(169.4:1.868 and 0.35) arc (169.4:370.6:1.868 and 0.35);
+  % 軸（円錐に隠れる部分は破線）
+  \draw[dashed] (0,-2.25) -- (0,1.55);
+  \draw (0,-2.55) -- (0,-2.25);
+  \draw[->] (0,1.55) -- (0,2.7) node[above] {$x^0=ct$};
   \draw[->] (-2.7,0) -- (2.7,0) node[right] {$\mathbf x$};
-  \fill (0,0) circle (2pt) node[left=5pt,yshift=-6pt] {$O$};
+  \fill (0,0) circle (2pt);
+  \node at (-0.72,-0.27) {$O$};
   \draw[thin,gray] (-0.35,1.05) -- (-1.75,1.05) node[left,black] {$\mathcal T_+$（未来時間的）};
   \draw[thin,gray] (-0.35,-1.05) -- (-1.75,-1.05) node[left,black] {$\mathcal T_-$（過去時間的）};
-  \node[right] at (1.45,1.05) {光円錐 $\eta(v,v)=0$};
-  \node[right] at (1.5,-0.35) {空間的 $\eta(v,v)>0$};
+  \draw[thin,gray] (1.05,1.05) -- (1.75,1.05) node[right,black] {光円錐 $\eta(v,v)=0$};
+  \node[right] at (1.75,-0.75) {空間的 $\eta(v,v)>0$};
 \end{tikzpicture}
-\caption{Minkowski 内積空間の光円錐と時間的錐 $\mathcal T_\pm$．}\label{fig:39-lightcone}
+\caption{Lorentz 内積空間の光円錐と時間的錐 $\mathcal T_\pm$．}\label{fig:39-lightcone}
 \end{figure}
 
 \begin{theorem}[逆 Cauchy--Schwarz 不等式]\label{thm:39-reverse-cs}
@@ -50,11 +54,7 @@ $u$ を時間的，$w$ を任意のベクトルとすると
 等号は $w$ が $u$ の定数倍のときに限る．特に $u,w$ が同じ向きの時間的ベクトルならば $-\eta(u,w)\ge\sqrt{\eta(u,u)\eta(w,w)}$．
 \end{theorem}
 \begin{proof}
-$w=\lambda u+w_\perp$（$\eta(u,w_\perp)=0$）と分解する．$u^\perp$ は $\eta$ について正定値（慣性座標を $u=(u^0,0)$ となるようにとれば $u^\perp=\{(0,\mathbf x)\}$）なので $\eta(w_\perp,w_\perp)\ge0$，等号は $w_\perp=0$ のとき．$\eta(u,w)=\lambda\eta(u,u)$，$\eta(w,w)=\lambda^2\eta(u,u)+\eta(w_\perp,w_\perp)$ から
-\[
-\eta(u,w)^2-\eta(u,u)\eta(w,w)=-\eta(u,u)\eta(w_\perp,w_\perp)\ge0
-\]
-（$\eta(u,u)<0$）．後半は補題~\ref{lem:39-cone} で符号を定める．
+前半は \chref{ch:07} 系~\ref{cor:07-reverse-CS} の 4 次元の場合である：$w=\lambda u+w_\perp$（$\eta(u,w_\perp)=0$）と分解すると，左辺と右辺の差は $-\eta(u,u)\eta(w_\perp,w_\perp)$ で，$\eta(u,u)<0$ と $u^\perp$ 上の $\eta$ の正定値性から $\ge0$，等号は $w_\perp=0$ のときに限る．後半は補題~\ref{lem:39-cone} で符号を定める．
 \end{proof}
 
 \begin{definition}[Lorentz ノルム]
@@ -75,12 +75,16 @@ $-u,-w$ に取り替えて，$u,w$ は未来向きとしてよい．このとき
 \|u+w\|^2=\|u\|^2+\|w\|^2-2\eta(u,w)
 \]
 なので，$-\eta(u,w)\ge\|u\|\|w\|$ とその等号条件を示せばよい．
+
 \emph{ともに時間的な場合.} 定理~\ref{thm:39-reverse-cs} から $-\eta(u,w)\ge\|u\|\|w\|$ で，等号は $w=\lambda u$ のときに限る．このとき $\lambda=\eta(u,w)/\eta(u,u)>0$（補題~\ref{lem:39-cone}）．
+
 \emph{一方が時間的，他方が光的な場合.} $u$ を時間的，$w$ を光的とし，慣性座標を $u=(u^0,\mathbf 0)$ となるようにとると，$-\eta(u,w)=u^0w^0>0=\|u\|\|w\|$ で，等号は成り立たない（このとき $u,w$ は平行でない）．
+
 \emph{ともに光的な場合.} $u^0=|\mathbf u|>0$, $w^0=|\mathbf w|>0$ で，$-\eta(u,w)=u^0w^0-\mathbf u\cdot\mathbf w\ge u^0w^0-|\mathbf u||\mathbf w|=0=\|u\|\|w\|$．等号は $\mathbf u\cdot\mathbf w=|\mathbf u||\mathbf w|$，すなわち Cauchy--Schwarz の等号から $\mathbf w=\lambda\mathbf u$（$\lambda>0$）のときで，このとき $w^0=|\mathbf w|=\lambda u^0$ より $w=\lambda u$．
+
 逆に $w=\lambda u$（$\lambda>0$）ならば $\|u+w\|=(1+\lambda)\|u\|=\|u\|+\|w\|$．
 \end{proof}
 
 \begin{remark}
-Euclid 空間の三角不等式「直線が最短」と逆に，Minkowski 時空では「時間的な直線が最長」である．これは双子のパラドックスの数学的な内容である（\S\ref{sec:39-5}）．
+Euclid 空間の三角不等式「直線が最短」とは逆に，Minkowski 時空では「時間的な直線が最長」である．これが双子のパラドックスの数学的な内容である（\S\ref{sec:39-5}）．
 \end{remark}
