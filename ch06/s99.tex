@@ -3,39 +3,42 @@
 
 \begin{physics}
 \textbf{量子化は関手か．}
-「古典系（シンプレクティック多様体と正準変換）の圏から量子系（Hilbert 空間とユニタリ）の圏への関手」として量子化を定式化できれば，量子化の曖昧さは消えるはずである．しかし Groenewold--van Hove の定理（\chref{ch:64}）は，Poisson 代数のある有限次元部分代数より大きい範囲で，Dirac の要請を満たす量子化が存在しないことを示す．したがって量子化は（素朴な意味での）関手ではありえない．この否定的結果を正確に述べるには，本章の言葉（関手・自然性）が必要になる．
-
-\textbf{局所共変性．}
-代数的場の量子論の一般共変な定式化（\chref{ch:81}）では，場の理論を「大域双曲的時空と等長な因果的埋め込みの圏」から「C$^*$ 環と単射準同型の圏」への関手として定義する．時空の対称性とは，この関手の自然変換としての性質（局所共変性）であり，特定の時空を選ばずに物理法則を述べることが圏論の言葉で可能になる．
+古典系（シンプレクティック多様体と正準変換）の圏から量子系（Hilbert 空間とユニタリ作用素）の圏への関手として量子化を定式化できれば，量子化の曖昧さは消えるはずである．しかし Groenewold--van Hove の定理（\chref{ch:64} 定理~\ref{thm:64-groenewold}）によれば，Poisson 括弧を交換子に移すなどの Dirac の条件をすべて満たす量子化は，4 次以下の多項式の範囲ですでに存在しない．量子化を関手として定式化するには，この条件か圏の射の選び方を変える必要がある（\chref{ch:64} \S\ref{sec:64-8}）．
 \end{physics}
 
 \begin{counterexample}[反例と注意]\label{rem:06-counter}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{同型と圏同値は違う．} 有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ と，対象が $n\in\N$，射 $n\to m$ が $m\times n$ 行列である圏 $\cat{Mat}_\K$ は圏同値（定理~\ref{thm:06-equivalence}：関手 $\cat{Mat}_\K\to\cat{FinVect}_\K$, $n\mapsto\K^n$ は充満忠実で本質的全射）だが，対象の集まりの大きさが違うので同型ではない．
-\item \emph{「自然な同型」の不存在．} 有限次元ベクトル空間 $V$ と $V^*$ は同型だが，すべての $V$ について一斉に選ぶ自然な同型は存在しない（例~\ref{ex:06-double-dual}）．
-\item \emph{極限は存在するとは限らない．} 有限次元ベクトル空間の圏は可算個の積をもたない（$\prod_\N\K$ は無限次元）．
+\item \emph{極限は存在するとは限らない．} 有限次元ベクトル空間の圏は可算個の積をもたない：$\K$ の可算個の積 $P$ があれば，射影との合成により線形同型 $P\cong\Hom(\K,P)\cong\prod_\N\Hom(\K,\K)=\K^\N$ が成り立ち，$P$ は有限次元でない．
 \end{enumerate}
 \end{counterexample}
 
 \Exercises
 
-ここでは本章全体を振り返る補足演習を扱う．
-
 \begin{exercise}\label{ex:06-end-op}
-$(\mathcal C^\op)^\op=\mathcal C$ を確かめ，$\mathcal C$ の始対象は $\mathcal C^\op$ の終対象であることを用いて，終対象の一意性を始対象の一意性から導け（双対原理）．
+$A$ を圏 $\mathcal C$ の対象とする．次を示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$ は，$\mathcal C$ に存在するすべての小さい極限を保存する．
+\item 図式 $D\colon J\to\mathcal C$ が余極限 $(L,\iota)$ をもてば，$\mathcal C(L,A)$ は写像 $(-\circ\iota_j)$ とともに，$j\mapsto\mathcal C(D(j),A)$ で定まる図式 $J^\op\to\cat{Set}$ の極限である．
+\item 関手 $G\colon\mathcal C\to\cat{Set}$ が左随伴をもてば，$G$ は表現可能である．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-反対圏の定義から $\Ob((\mathcal C^\op)^\op)=\Ob\mathcal C$，$((\mathcal C^\op)^\op)(A,B)=\mathcal C^\op(B,A)=\mathcal C(A,B)$ であり，合成も二度の順序逆転で元に戻るため $(\mathcal C^\op)^\op=\mathcal C$ である．また任意の $A$ で $|\mathcal C(A,T)|=|\mathcal C^\op(T,A)|$ なので，$T$ が $\mathcal C$ の終対象であることと $\mathcal C^\op$ の始対象であることは同値である．したがって二つの終対象 $T,T'$ は $\mathcal C^\op$ の始対象として一意な同型（反対圏での同型は元の圏でも同型）で結ばれ，終対象は一意な同型を除いて一意である．
+\begin{enumerate}[label=(\arabic*)]
+\item $(L,\lambda)$ を $D\colon J\to\mathcal C$ の極限とし，$(M,\mu_j\colon M\to\mathcal C(A,D(j)))$ を図式 $\mathcal C(A,D(-))$ 上の錐とする．各 $x\in M$ について $D(u)\circ\mu_j(x)=\mu_k(x)$（$u\colon j\to k$）なので，$(A,\mu_j(x))$ は $D$ 上の錐であり，$\lambda_j\circ h_x=\mu_j(x)$ となる $h_x\colon A\to L$ が一意に存在する．よって $x\mapsto h_x$ は，$(\lambda_j\circ-)$ との合成が $\mu_j$ となるただ一つの写像 $M\to\mathcal C(A,L)$ である．
+\item $(L,\iota)$ は，$D$ を反対圏の間の関手 $J^\op\to\mathcal C^\op$ とみたものの極限である．$\mathcal C^\op(A,-)=\mathcal C(-,A)$ なので，(1) を $\mathcal C^\op$ に適用すればよい（双対原理）．
+\item $F\dashv G$ とすると，$X$ について自然に $G(X)\cong\cat{Set}(\{\ast\},G(X))\cong\mathcal C(F(\{\ast\}),X)$ なので，$G$ は $F(\{\ast\})$ で表現される．\qedhere
+\end{enumerate}
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{M42}（主）：第 1 章（圏・関手・自然変換，圏同値の判定），第 2 章（随伴：単位・余単位・三角等式），第 4 章（表現可能関手と米田の補題），第 5 章（極限と余極限），第 6 章（随伴と極限の関係）．定義の順序は同書に従った．
-\item \cite{M43}：随伴関手の存在定理（一般随伴関手定理），モナド（第 5 章），Kan 拡張と「すべての概念は Kan 拡張である」（第 6 章）．
-\item \cite{M46}：モノイダル圏・一貫性定理・双対対象（\S\ref{sec:06-monoidal}）．
-\item \cite{M45}, \cite{M44}：圏の例（前順序集合・データベース的な例）と，前順序集合の間の随伴（Galois 接続）の例．
-\item \cite{M25}：Grothendieck 宇宙による大きさの規約と，極限の構成．
+\item \cite{M42}（主）：第 1 章（圏・関手・自然変換，圏同値の判定），第 2 章（随伴：単位・余単位・三角等式），第 4 章（表現可能関手と米田の補題），第 5 章（極限と余極限），第 6 章（随伴と極限の関係）．
+\item \cite{M43}：節の順序（圏，米田の補題，極限，随伴，モナド，Kan 拡張），一般随伴関手定理（第 4 章），モナド（第 5 章），Kan 拡張と「すべての概念は Kan 拡張である」（第 6 章）．
+\item \cite{M46} 第 2 章：モノイダル圏・一貫性定理・双対対象（\S\ref{sec:06-monoidal}；本書の右双対を同書は left dual と呼ぶ）．
+\item \cite{M45} 第 4 章：圏の例．\cite{M44} 第 1 章：Galois 接続．
+\item \cite{M25}：宇宙による大きさの規約（第 1 章），極限と余極限（第 2 章）．
 \item \cite{N03}：随伴の諸定義の同値性の整理．
-\item \cite{M03}：ホモトピー圏と基本群の関手性（\S\ref{sec:06-7} の例）．
+\item \cite{M03} 第 2 章：ホモトピー圏と基本群の関手性（\S\ref{sec:06-7} の例）．
 \item 併読を勧める標準的な教科書：\cite{B38}．
 \end{itemize}
