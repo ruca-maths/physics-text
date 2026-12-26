@@ -2943,3 +2943,66 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch30/s05`・`ch43/s06` の「帰納極限位相」は局所凸空間の意味（`ch06/s04` に断りを入れた）
 - **次セッション開始地点**: `ch08` の Agent 2 から開始
+
+### Batch 145: `ch08/s00.tex`〜`s02.tex`（導入・測度の拡張・Lebesgue 測度．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch08`）
+- **Open Issues (ch08)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7121dde（`review/claude-ch06` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08_measure_integration.tex`)**: 略解込み（43 ページ）・略解なし（40 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 6 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 12 行；`s01`: 175 行，labels 15；`s02`: 109 行，labels 9）．新設ラベル：`cex:08-extension-nonunique`
+- **主な修正**: `prop:08-riemann-lebesgue`：階段関数で挟む証明が境界で成り立たず，a.e. の一致にも根拠がなかった → `thm:03-lebesgue-criterion` による証明／`thm:08-lebesgue`：内正則性の等号／「すべての部分集合に体積を割り当てられない」：正規化の条件の抜け／`lem:08-dynkin` の前の説明：差・有限測度の条件／完備化の定義／`rem:08-solovay`：M08 にない内容／`ex:08-s2-cantor` は `ch03` と同じ → 差し替え／`fig:08-caratheodory-flow`：包含の札
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 146: `ch08/s03.tex`〜`s06.tex`（可測関数と積分・Fubini・Radon--Nikodym・$L^p$．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch08`）
+- **Open Issues (ch08)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7121dde（`review/claude-ch06` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08_measure_integration.tex`)**: 略解込み（43 ページ）・略解なし（40 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 6 点を画像で確認．`STATIC_CHECK_OK`（`s03`: 232 行，labels 21；`s04`: 78 行，labels 7；`s05`: 61 行，labels 8；`s06`: 69 行，labels 8）．新設ラベル：`rem:08-improper`，`cor:08-fubini-lebesgue`，`rem:08-complex-measure`
+- **主な修正**: `thm:08-radon-nikodym`：分解の一意性の証明が，絶対連続部分に密度があることを仮定していた／`rem:08-egorov-finite`：根拠が偽／`ex:08-signed-examples`(2)：$\sigma$-有限の仮定／`ex:08-lp-no-inclusion`：題が $\ell^p\subset\ell^q$ に反する → $(0,\infty)$ 上の一般の $p<q$ に／`rem:08-esssup`：原子のある測度／Lebesgue 可測関数の Fubini，広義積分との関係，複素測度の全変動：後の章が使うのに書かれていなかった → 追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 147: `ch08/s09.tex`〜`s11.tex`・`s07.tex`・`s08.tex`・`s99.tex`（変数変換・畳み込み・微分定理・Radon 測度・Haar 測度・章末．再校閲）【ch08 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch08`）
+- **Open Issues (ch08)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7121dde（`review/claude-ch06` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch08_measure_integration.tex`)**: 略解込み（43 ページ）・略解なし（40 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 6 点を画像で確認．`STATIC_CHECK_OK`（`s09`: 74 行，labels 8；`s10`: 155 行，labels 13；`s11`: 161 行，labels 15；`s07`: 103 行，labels 7；`s08`: 106 行，labels 9；`s99`: 66 行，labels 5）．新設ラベル：`cor:08-borel-radon`，`def:08-haar`，`eq:08-cov-open`
+- **主な修正**: `thm:08-cov` の証明を `thm:03-cov` からの拡張に短縮／`thm:08-riesz-markov`：可算加法性の証明の飛躍／第二可算な空間の Borel 測度が Radon であること：根拠なしに使われていた → 系を追加／`rem:08-conv-borel`・`rem:08-cov-null`：Lebesgue 可測な関数に積可測の Fubini を引いていた／`thm:08-maximal`：$K=\emptyset$ の不等号／`rem:08-modular`：$\Delta$ が定まる理由／`fig:08-mollifier`：右の曲線が畳み込みでなくロジスティック関数だった／文献欄：Q01・M20・M08 の内容と節番号／前の章と同じ演習 3 件 → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch10` `lem:10-regular` は `cor:08-borel-radon` と重なる
+- **次セッション開始地点**: `ch09` の Agent 2 から開始（同時に実施済み）

@@ -1,17 +1,11 @@
 \section{\texorpdfstring{$\R^n$}{Rn} の Lebesgue 積分の変数変換公式}\label{sec:08-9}
 
-本節では線形変換に対する体積のスケーリングと $C^1$ 写像による零集合の保存を経て，$\R^n$ の Lebesgue 積分における $C^1$ 微分同相の変数変換公式と Gauss 積分を確立する．
-
-\begin{lemma}[線形変換]\label{lem:08-linear}$T\in\GL(n,\R)$ と Lebesgue 可測集合 $E$ について $\lambda(T(E))=|\det T|\,\lambda(E)$ である．
-\end{lemma}
-\begin{proof}
-$m(E)\defeq\lambda(T(E))$ は平行移動不変な Borel 測度（$T(E+a)=T(E)+Ta$）で $m((0,1]^n)<\infty$ なので，定理~\ref{thm:08-lebesgue} により Borel 集合上で $m=c\lambda$ である．ここで $c=\lambda(T((0,1]^n))=\lambda(T([0,1]^n))$ であり，$T([0,1]^n)$ は Jordan 可測なので命題~\ref{prop:08-riemann-lebesgue} と \chref{ch:03} 系~\ref{cor:03-linear-jordan} により $c=|\det T|$ である．一般の $E\in\mathcal L$ は Borel 集合と Borel 零集合の部分集合の和で表せ（定理~\ref{thm:08-lebesgue}），$T$ は Borel 零集合を零集合に移すため完備性により $T(E)\in\mathcal L$ かつ $\lambda(T(E))=|\det T|\,\lambda(E)$ が従う．
-\end{proof}
+\chref{ch:03} 定理~\ref{thm:03-cov} の変数変換公式は，コンパクト台をもつ連続関数に対するものであった．本節では，単調収束定理と Dynkin の $\pi$-$\lambda$ 定理により，これを Lebesgue 可測関数へ拡張する．
 
 \begin{lemma}\label{lem:08-null-image}$U\subset\R^n$ 開，$\Phi\colon U\to\R^n$ が $C^1$ 級ならば，$\Phi$ は零集合を零集合に移す．
 \end{lemma}
 \begin{proof}
-$U$ を可算個の閉立方体に分け，各立方体 $Q$ 上で $\norm{D\Phi}\le L$ とする．平均値不等式（\chref{ch:03} 定理~\ref{thm:03-mvi}）により，辺 $r$ の立方体 $Q'\subset Q$ の像は辺 $2L\sqrt nr$ の立方体に含まれる．$N\cap Q$ を総体積 $<\varepsilon$ の立方体で覆えば像は総体積 $<(2L\sqrt n)^n\varepsilon$ の立方体で覆われる．$\varepsilon\downarrow 0$ として $\lambda(\Phi(N\cap Q))=0$ であり，可算和をとって $\lambda(\Phi(N))=0$ を得る．
+$U$ は可算個の閉立方体の和なので，零集合 $N\subset U$ と閉立方体 $Q\subset U$ について $\Phi(N\cap Q)$ が零集合であることを示せばよい．$Q$ 上で $\norm{D\Phi}\le L$（$L>0$）とする．辺 $r$ の立方体 $Q'$ について，$Q'\cap Q$ は直径 $\sqrt nr$ 以下の凸集合なので，平均値不等式（\chref{ch:03} 定理~\ref{thm:03-mvi}）により $\Phi(Q'\cap Q)$ は辺 $2L\sqrt nr$ の立方体に含まれる．$N\cap Q$ を総体積 $<\varepsilon$ の可算個の立方体で覆えば（矩形による被覆の各矩形を，総体積をその $2$ 倍以下に保って有限個の小さい立方体で覆えばよい），像は総体積 $<(2L\sqrt n)^n\varepsilon$ の立方体で覆われる．
 \end{proof}
 
 \begin{theorem}[$C^1$ 微分同相による変数変換]\label{thm:08-cov}\index{へんすうへんかんこうしき@変数変換公式}%
@@ -19,48 +13,62 @@ $U,V\subset\R^n$ を開集合，$\Phi\colon U\to V$ を $C^1$ 微分同相とす
 \[
 \int_V f(y)\,\dd y=\int_U f(\Phi(x))\,|\det D\Phi(x)|\,\dd x.
 \]
-また，$f$ が可積分なとき（両辺の一方が絶対収束すれば他方も可積分であり）同じ等式が成り立つ．
+また，$f$ が可積分なときも同じ等式が成り立つ（両辺の一方が絶対収束すれば，他方も絶対収束する）．
 \end{theorem}
 \begin{proof}
-$J(x)\defeq|\det D\Phi(x)|$ とおく．
+$J(x)\defeq|\det D\Phi(x)|$ とおく．$V$ 内にコンパクトな台をもつ連続関数 $f$ についての等式は，\chref{ch:03} 定理~\ref{thm:03-cov} である（命題~\ref{prop:08-riemann-lebesgue} により，両辺の Riemann 積分は Lebesgue 積分に等しい）．
 
-\emph{(i) 閉立方体 $Q\subset U$ について $\lambda(\Phi(Q))\le\int_Q J\,\dd\lambda$．}
-小立方体 $Q_i$ 上で $\Phi$ は線形写像 $D\Phi(x_i)$ に近いので，逆線形写像を合成した $\psi=D\Phi(x_i)^{-1}\circ\Phi$ を考えれば，$\psi$ の微分は単位行列 $I$ に近くなり体積の伸び率を $(1+\sqrt n\varepsilon)^n$ で抑えられる．実際，$Q$ 上で $\norm{D\Phi(x)^{-1}}\le M$ とし，$\varepsilon>0$ に対し $D\Phi$ の一様連続性を用いて $Q$ を辺 $\delta$ の小立方体 $Q_i$（中心 $x_i$）に分割し，$x\in Q_i$ で $\norm{D\Phi(x_i)^{-1}D\Phi(x)-I}\le M\norm{D\Phi(x)-D\Phi(x_i)}\le\varepsilon$ となるようにする．$\psi=D\Phi(x_i)^{-1}\circ\Phi$ について $x\mapsto\psi(x)-x$ の微分のノルムは $Q_i$ 上で $\le\varepsilon$ なので，$\psi(x)-\psi(x_i)=(x-x_i)+\bigl((\psi(x)-x)-(\psi(x_i)-x_i)\bigr)$ に平均値不等式および $\norm{\cdot}_\infty\le\norm{\cdot}_2\le\sqrt n\norm{\cdot}_\infty$ を用いると，$x\in Q_i$ で
+\emph{(i) 開集合 $W\subset V$ の指示関数．} $k\ge1$ について
 \[
-\norm{\psi(x)-\psi(x_i)}_\infty\le\norm{x-x_i}_\infty+\varepsilon\norm{x-x_i}_2\le\frac\delta2(1+\sqrt n\varepsilon).
+f_k(y)\defeq\min\{1,\max\{0,\,k\operatorname{dist}(y,\R^n\setminus W)-1\}\}\cdot\min\{1,\max\{0,\,k-|y|\}\}
 \]
-よって $\psi(Q_i)$ は辺 $\delta(1+\sqrt n\varepsilon)$ の立方体に含まれ，補題~\ref{lem:08-linear} により
-\[
-\lambda(\Phi(Q_i))=J(x_i)\lambda(\psi(Q_i))\le(1+\sqrt n\varepsilon)^n J(x_i)\lambda(Q_i).
-\]
-$i$ について和をとり（$\Phi(Q)\subset\bigcup\Phi(Q_i)$），$\delta\to0$ とすれば Riemann 和は $\int_Q J\,\dd\lambda$ に収束する（$J$ は連続，命題~\ref{prop:08-riemann-lebesgue}）．最後に $\varepsilon\to0$ とする．
+（$W=\R^n$ のときは第 1 因子を $1$ とする）とおく．$f_k$ は連続で，台は $W$ のコンパクト部分集合 $\{y\st\operatorname{dist}(y,\R^n\setminus W)\ge1/k,\ |y|\le k\}$ に含まれ，$k$ について単調に増大して $\1_W$ に収束する．$f_k$ についての等式で $k\to\infty$ とすれば，単調収束定理により
+\begin{equation}\label{eq:08-cov-open}
+\lambda(W)=\int_{\Phi^{-1}(W)}J\,\dd\lambda .
+\end{equation}
 
-\emph{(ii) 可測集合 $E\subset U$ について $\lambda(\Phi(E))\le\int_E J\,\dd\lambda$．}
-開集合 $W\subset U$ は境界のみを共有する可算個の閉二進立方体（$\prod_{j=1}^n[m_j 2^{-k},(m_j+1)2^{-k}]$，$k\in\Z$, $m_j\in\Z$；$W$ に含まれる極大なものをとれば互いに内点を共有しない）の和である．境界の像は零集合（補題~\ref{lem:08-null-image}）なので，(i) から $\lambda(\Phi(W))\le\int_W J\,\dd\lambda$ を得る．次に $E$ が有界で $\bar E\subset U$ の場合，$\bar E\subset W_0$ かつ $\bar W_0\subset U$ がコンパクトとなる開集合 $W_0$ を固定する．外正則性により $E\subset W_k\subset W_0$ を満たす開集合 $W_k$ を $\lambda(W_k\setminus E)\to0$ となるようにとれば（必要に応じて $W_0$ との共通部分に取り替える），$J$ は $\bar W_0$ 上有界なので $\int_{W_k} J\,\dd\lambda\to\int_E J\,\dd\lambda$ となる．一般の $E$ はこのような集合の可算個の互いに素な和として得る（$\Phi(E)$ の可測性は，$\Phi$ が同相写像ゆえ Borel 集合を Borel 集合に，補題~\ref{lem:08-null-image} により零集合を零集合に移すことから従う）．
+\emph{(ii) Borel 可測な $f\ge0$．} $\nu(E)\defeq\int_{\Phi^{-1}(E)}J\,\dd\lambda$ は $\mathcal B(V)$ 上の測度である（系~\ref{cor:08-linearity}(3)）．$V$ の開集合の全体は $\mathcal B(V)$ を生成する $\pi$-系で，$P_k\defeq\{y\in V\st|y|<k\}$ は $V$ に増大し $\lambda(P_k)<\infty$ なので，\eqref{eq:08-cov-open} と補題~\ref{lem:08-dynkin} から $\mathcal B(V)$ 上で $\lambda=\nu$ である．これは $f=\1_E$ についての等式であり，単関数近似と単調収束定理により Borel 可測な $f\ge0$ に拡張される．
 
-\emph{(iii) 一般の関数への拡張と等号の導出．} (ii) は $f=\1_{\Phi(E)}$ についての不等式 $\int_V f\le\int_U(f\circ\Phi)J$ であり，単関数近似と単調収束定理により可測な $f\ge0$ で成り立つ．これを $\Phi^{-1}$ と関数 $(f\circ\Phi)J$ に適用すると，$\Phi\circ\Phi^{-1}=\id$ の微分 $D\Phi(\Phi^{-1}(y))D\Phi^{-1}(y)=I$ の行列式をとって $J(\Phi^{-1}(y))\,|\det D\Phi^{-1}(y)|=1$ を得るから，$\int_U(f\circ\Phi)J\le\int_V f$ となる．よって等号が成り立つ．可積分な場合は正部分・負部分（複素数値なら実部・虚部）に分けて従う．
+\emph{(iii) 一般の場合．} Lebesgue 可測な $f\ge0$ は，ある Borel 零集合 $N\subset V$ の外で Borel 可測な $g\ge0$ に一致する（系~\ref{cor:08-fubini-lebesgue}(2) の証明と同じ）．$\Phi^{-1}(N)$ も零集合（補題~\ref{lem:08-null-image}）なので，$f\circ\Phi$ は $g\circ\Phi$ と a.e. で一致して可測であり，$g$ についての等式から $f$ についての等式を得る．可積分な場合は正部分・負部分（複素数値なら実部・虚部）に分けて従う．
 \end{proof}
 
-\begin{remark}[零集合の除外による適用]\label{rem:08-cov-null}
-物理や解析の応用で極座標・球座標などを用いる際，極座標で除く非負の $x$ 軸 $N=\{(x,0)\st x\ge0\}$ のように特異点や境界の集合 $N$ が測度 $0$ であれば，零集合を除いた開集合 $U'\subset U$，$V'=V\setminus N\subset V$ の間で $C^1$ 微分同相が成り立つだけで $\int_V f=\int_{V'} f$ として定理~\ref{thm:08-cov} を厳密に適用できる．
+\begin{lemma}[線形変換]\label{lem:08-linear}$T\in\GL(n,\R)$ と Lebesgue 可測集合 $E$ について，$T(E)$ は Lebesgue 可測で $\lambda(T(E))=|\det T|\,\lambda(E)$ である．
+\end{lemma}
+\begin{proof}
+$T$ は Borel 集合を Borel 集合に，零集合を零集合に移す（補題~\ref{lem:08-null-image}）ので，$T(E)$ は Lebesgue 可測である．定理~\ref{thm:08-cov} を $\Phi=T$, $f=\1_{T(E)}$ に適用する．
+\end{proof}
+
+\begin{remark}[零集合の除外]\label{rem:08-cov-null}
+零集合を除いても積分は変わらないので，$U,V$ からそれぞれ零集合を除いた開集合の間で $\Phi$ が $C^1$ 微分同相であれば，定理~\ref{thm:08-cov} を使える．たとえば極座標は $(0,\infty)\times(0,2\pi)$ から $\R^2\setminus\{(x,0)\st x\ge0\}$ への $C^\infty$ 微分同相（\chref{ch:03} 例~\ref{ex:03-polar}）で，除いた半直線は零集合なので，Lebesgue 可測な $f\ge0$ または可積分な $f$ について
+\[
+\int_{\R^2}f(x)\,\dd x=\int_0^\infty\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,r\,\dd\theta\,\dd r
+\]
+が成り立つ（系~\ref{cor:08-fubini-lebesgue}(2)）．
 \end{remark}
 
 \begin{corollary}[Gauss 積分]\label{cor:08-gauss}\index{Gaussせきぶん@Gauss 積分}%
-$\int_\R e^{-x^2}\,\dd x=\sqrt\pi$ である．より一般に，正定値実対称行列 $A$ について $\int_{\R^n}e^{-\frac12x\cdot Ax}\,\dd x=(2\pi)^{n/2}(\det A)^{-1/2}$ である．
+Lebesgue 積分として $\int_\R e^{-x^2}\,\dd x=\sqrt\pi$ である．より一般に，正定値実対称行列 $A$ について $\int_{\R^n}e^{-\frac12x\cdot Ax}\,\dd x=(2\pi)^{n/2}(\det A)^{-1/2}$ である．
 \end{corollary}
 \begin{proof}
-Tonelli の定理（定理~\ref{thm:08-fubini}(1)）により $\bigl(\int_\R e^{-x^2}\,\dd x\bigr)^2=\int_{\R^2}e^{-|x|^2}\,\dd x$ である．極座標 $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2$ の零集合の補集合への $C^1$ 微分同相（\chref{ch:03} 例~\ref{ex:03-polar}）なので，定理~\ref{thm:08-cov} と Tonelli の定理で $\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,\dd r\,\dd\theta=\pi$ を得る．一般の場合は直交対角化 $A=O^{\mathsf T}DO$（\chref{ch:02} 定理~\ref{thm:02-spectral}）と線形変数変換 $x=O^{\mathsf T}D^{-1/2}y$（ヤコビアン $(\det A)^{-1/2}$）により $\int_{\R^n}e^{-\frac12|y|^2}\,\dd y=\bigl(\int_\R e^{-t^2/2}\,\dd t\bigr)^n=(2\pi)^{n/2}$ へ帰着する．
+被積分関数は正で連続なので，$[-R,R]^n$ 上で命題~\ref{prop:08-riemann-lebesgue} を用い，単調収束定理により $R\to\infty$ とすれば，左辺は広義 Riemann 積分に等しい．その値は \chref{ch:03} 定理~\ref{thm:03-gauss-integral} と系~\ref{cor:03-gauss-linear}（$b=0$）で求めた．
 \end{proof}
 
 \subsection*{\S\ref{sec:08-9} の演習}
 
 \begin{exercise}\label{ex:08-s9-ball}
-$\R^n$ の単位球の体積 $\omega_n$ が $\omega_n=\pi^{n/2}/\Gamma(\frac n2+1)$ であることを，$\int_{\R^n}e^{-|x|^2}\,\dd x=\pi^{n/2}$ と，$\lambda(\{|x|<r\})=\omega_nr^n$（補題~\ref{lem:08-linear}）を用いて示せ．ここで $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,\dd t$．
+$\R^n$ の単位球の体積を $\omega_n$ とする．Borel 可測な $g\colon[0,\infty)\to[0,\infty]$ について
+\[
+\int_{\R^n}g(|x|)\,\dd x=n\omega_n\int_0^\infty g(r)r^{n-1}\,\dd r
+\]
+であることを示せ（$g$ が連続な場合は \chref{ch:03} 命題~\ref{prop:03-radial-int}(1)）．また，$\R^3$ 上の関数 $\1_{\{|x|<1\}}|x|^{-1}$ と $\1_{\{|x|\ge1\}}|x|^{-1}$ が $L^p(\R^3)$ に属する $p\in[1,\infty]$ をそれぞれ求めよ．
 \end{exercise}
 \begin{solution}
-$e^{-|x|^2}=\int_{|x|^2}^\infty e^{-t}\,\dd t=\int_0^\infty\1_{\{t>|x|^2\}}e^{-t}\,\dd t$ に Tonelli の定理（定理~\ref{thm:08-fubini}(1)）を適用すると，
+Borel 集合 $E\subset[0,\infty)$ について $\mu(E)\defeq\lambda(\{x\st|x|\in E\})$, $\nu(E)\defeq n\omega_n\int_Er^{n-1}\,\dd r$ とおくと，$\mu,\nu$ は $\mathcal B([0,\infty))$ 上の測度である．区間 $[0,b)$（$b>0$）の全体は $\mathcal B([0,\infty))$ を生成する $\pi$-系で，補題~\ref{lem:08-linear} により $\mu([0,b))=\omega_nb^n=\nu([0,b))$ である．よって補題~\ref{lem:08-dynkin}（$P_k=[0,k)$）から $\mu=\nu$ となり，$g=\1_E$ の場合が示された．一般の $g$ には単関数近似と単調収束定理で拡張される．
+
+$p<\infty$ のとき，$3\omega_3=4\pi$ より
 \[
-\int_{\R^n}e^{-|x|^2}\,\dd x=\int_0^\infty e^{-t}\lambda(\{|x|<\sqrt t\})\,\dd t=\int_0^\infty e^{-t}\omega_n t^{n/2}\,\dd t=\omega_n\Gamma\Bigl(\frac n2+1\Bigr)
+\int_{\{|x|<1\}}|x|^{-p}\,\dd x=4\pi\int_0^1r^{2-p}\,\dd r,\qquad
+\int_{\{|x|\ge1\}}|x|^{-p}\,\dd x=4\pi\int_1^\infty r^{2-p}\,\dd r
 \]
-となる．左辺は Tonelli の定理と系~\ref{cor:08-gauss} より $\pi^{n/2}$ なので $\omega_n=\pi^{n/2}/\Gamma(\frac n2+1)$ を得る．
+であり，前者は $p<3$，後者は $p>3$ のときに限り有限である．$p=\infty$ では前者は有界でなく，後者は有界である．よって前者は $1\le p<3$，後者は $3<p\le\infty$ のときに限り $L^p(\R^3)$ に属する．とくに Coulomb ポテンシャル $|x|^{-1}$ は $L^2(\R^3)$ の元と $L^\infty(\R^3)$ の元の和である．
 \end{solution}
