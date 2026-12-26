@@ -1,6 +1,6 @@
 \section{固有値・最小多項式・Cayley--Hamilton の定理}\label{sec:02-4}
 
-本節では，固有値・固有空間と多項式環を準備し，代数学の基本定理から複素作用素の固有値存在・上三角化・Cayley--Hamilton の定理・対角化可能性・同時対角化および Gershgorin の円板定理を導く．
+作用素 $T\in\End(V)$ の働きが最も簡単なのは，$T$ がスカラー倍になる方向（固有ベクトルの方向）である．本節では，多項式に $T$ を代入する方法で，有限次元の複素線形空間にはそのような方向が必ず存在することと，$V$ がそのような方向だけで張られるための条件を示す．
 
 \subsection{固有値と固有ベクトル}
 
@@ -13,7 +13,7 @@ $T\in\End(V)$, $\lambda\in\K$ について
 と定め，このような $v$ を固有値 $\lambda$ に属する\textbf{固有ベクトル}，$E(\lambda,T)\defeq\ker(T-\lambda\,\id)$ を\textbf{固有空間}という．$\dim E(\lambda,T)$ を $\lambda$ の\textbf{幾何的重複度}という．固有値の全体を $\sigma(T)$ と書き，$T$ の\textbf{スペクトル}という．正方行列の固有値は $x\mapsto Ax$ の固有値とする．
 \end{definition}
 
-以下，誤解の恐れがないとき $T-\lambda\,\id$ を単に $T-\lambda$ と略記する．系~\ref{cor:02-inj-surj} により，$V$ が有限次元のとき
+以下，誤解の恐れがないとき $T-\lambda\,\id$ を単に $T-\lambda$ と略記する．系~\ref{cor:02-inj-surj} と定理~\ref{thm:02-det-props}(2) により，$V\ne\{0\}$ が有限次元のとき
 \[
 \lambda\in\sigma(T)\ \Longleftrightarrow\ T-\lambda\text{ が単射でない}\ \Longleftrightarrow\ T-\lambda\text{ が可逆でない}\ \Longleftrightarrow\ \det(T-\lambda)=0.
 \]
@@ -24,64 +24,66 @@ $T\in\End(V)$, $\lambda\in\K$ について
 \end{definition}
 
 \begin{example}\label{ex:02-eigen-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\R^2$ の回転 $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$（$\theta\notin\pi\Z$）は実固有値をもたない（$\det(R_\theta-\lambda)=\lambda^2-2\lambda\cos\theta+1$ の判別式 $4\cos^2\theta-4<0$）．$\C^2$ 上では固有値 $\cos\theta\pm\ii\sin\theta$ をもつ．
 \item $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ の固有値は $0$ のみで，固有空間は $\spn(e_1)$ の 1 次元：固有ベクトルからなる基底をもたない．
-\item 微分作用素 $D$ の $C^\infty(\R)$ 上の固有ベクトルは $e^{\lambda x}$（すべての $\lambda\in\R$）．
+\item $C^\infty(\R)$ 上の微分作用素 $D$ は，すべての $\lambda\in\R$ を固有値にもち，$E(\lambda,D)=\spn(e^{\lambda x})$ である（$f'=\lambda f$ ならば $(e^{-\lambda x}f)'=0$）．
 \end{enumerate}
 \end{example}
 
 \begin{proposition}\label{prop:02-eigen-indep}
-相異なる固有値 $\lambda_1,\dots,\lambda_m$ に属する固有ベクトル $v_1,\dots,v_m$ は一次独立である．したがって $E(\lambda_1,T)+\dots+E(\lambda_m,T)$ は直和であり，とくに $V$ が有限次元ならば $T$ の相異なる固有値は高々 $\dim V$ 個である．
+相異なる固有値 $\lambda_1,\dots,\lambda_m$ に属する固有ベクトル $v_1,\dots,v_m$ は一次独立である．したがって $E(\lambda_1,T)+\dots+E(\lambda_m,T)$ は直和である．とくに $V$ が有限次元ならば，$T$ の相異なる固有値は高々 $\dim V$ 個で，ちょうど $\dim V$ 個あれば固有ベクトルからなる $V$ の基底が存在する．
 \end{proposition}
 \begin{proof}
 一次従属と仮定し，補題~\ref{lem:02-dependence} により $v_k=\sum_{j<k}a_jv_j$ となる最小の $k\ge 2$ をとる（最小性より $v_1,\dots,v_{k-1}$ は一次独立）．両辺に $T-\lambda_k$ を作用させると $(T-\lambda_k)v_k=0$ かつ $(T-\lambda_k)v_j=(\lambda_j-\lambda_k)v_j$ より $0=\sum_{j<k}a_j(\lambda_j-\lambda_k)v_j$ を得る．$v_1,\dots,v_{k-1}$ の一次独立性から $a_j(\lambda_j-\lambda_k)=0$（$\forall j<k$）であり，$\lambda_j\ne\lambda_k$ より $a_j=0$，ゆえに $v_k=0$ となり固有ベクトルの定義に反する．
 
-次に $u_1+\dots+u_m=0$（$u_r\in E(\lambda_r,T)$）とする．もし $u_r\ne 0$ となる項が存在すれば，非零な $u_r$ たちは相異なる固有値に属する固有ベクトルなので前半より一次独立となり矛盾する．よって $u_1=\dots=u_m=0$ であり和は直和となる．有限次元では一次独立なベクトルの個数が $\dim V$ 以下であるから，相異なる固有値は高々 $\dim V$ 個である．
+次に $u_1+\dots+u_m=0$（$u_r\in E(\lambda_r,T)$）とする．$0$ でない $u_r$ があれば，それらは相異なる固有値に属する固有ベクトルなので，前半に反する．よって $u_1=\dots=u_m=0$ であり和は直和となる．有限次元では一次独立なベクトルの個数が $\dim V$ 以下であるから，相異なる固有値は高々 $\dim V$ 個であり，$\dim V$ 個あれば対応する固有ベクトルは基底をなす（定理~\ref{thm:02-dimension}(4)）．
 \end{proof}
 
 \subsection{多項式環}
 
-線形作用素 $T$ の構造を調べる強力な手段は，$T$ を多項式に代入して得られる作用素 $p(T)$ の代数を用いることである．これにより，行列式に頼らずに不変部分空間の構成や空間の直和分解を行うことができる．
+多項式 $p$ に $T$ を代入した作用素 $p(T)$ を使うと，行列式に頼らずに，不変部分空間を構成し，空間を直和に分解できる．
 
 \begin{definition}[多項式と作用素への代入]
-\index{じすう@次数}\index{もにっく@モニック}\index{わりきる@割り切る}\index{やくすう@約数}%
+\index{じすう@次数}\index{もにっく@モニック}\index{わりきる@割り切る}\index{やくすう@約数}\index{こん@根（多項式の）}\index{じゅうふくど@重複度（根の）}\index{じゅうこん@重根}%
 $\K$ 係数の\textbf{多項式}は，有限個を除き $0$ である係数の列 $(c_0,c_1,\dots)$ として定義し，$p(z)=\sum_{k=0}^dc_kz^k$ と書く．多項式の全体 $\K[z]$ は成分ごとの和と積 $(pq)(z)=\sum_m(\sum_{j+k=m}a_jb_k)z^m$ により可換環をなす．
 \begin{itemize}
-\item \textbf{次数とモニック}：$c_d\ne0$ のとき $\deg p\defeq d$ を\textbf{次数}，$c_d$ を最高次係数といい，$c_d=1$ のとき\textbf{モニック}という．零多項式 $0$ については $\deg 0\defeq-\infty$ と約束する（すべての $d\ge0$ に対し $-\infty<d$）．
-\item \textbf{整除}：$g\in\K[z]$ が $f\in\K[z]$ を\textbf{割り切る}（$g$ は $f$ の\textbf{約数}といい $g\mid f$ と書く）とは，$f=hg$ となる $h\in\K[z]$ が存在することをいう．
-\item \textbf{作用素への代入}：$T\in\End(V)$ に対し $p(T)\defeq\sum_kc_kT^k$（$T^0=\id$）と定めると，$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=\id$（非可換を含む環準同型；一般の環は後の \chref{ch:07} \S\ref{sec:07-2} 参照）が成り立ち，とくに $p(T)q(T)=(pq)(T)=q(T)p(T)$ である．
+\item \textbf{次数とモニック}：$c_d\ne0$ のとき $\deg p\defeq d$ を\textbf{次数}，$c_d$ を最高次係数といい，$c_d=1$ のとき\textbf{モニック}という．零多項式 $0$ については $\deg 0\defeq-\infty$ と約束する（すべての $d\ge0$ に対し $-\infty<d$）．体の $0$ でない元の積は $0$ でないので，$p,q\ne0$ ならば $pq\ne0$, $\deg(pq)=\deg p+\deg q$ である．
+\item \textbf{整除}：$g\in\K[z]$ が $f\in\K[z]$ を\textbf{割り切る}（$g$ を $f$ の\textbf{約数}といい $g\mid f$ と書く）とは，$f=hg$ となる $h\in\K[z]$ が存在することをいう．
+\item \textbf{根と重複度}：$\lambda\in\K$ に対し $p(\lambda)\defeq\sum_kc_k\lambda^k$ とおき，$p(\lambda)=0$ となる $\lambda$ を $p$ の\textbf{根}という．$p\ne0$ のとき，$(z-\lambda)^k\mid p$ となる最大の $k$ を根 $\lambda$ の\textbf{重複度}といい，$k\ge2$ のとき $\lambda$ を\textbf{重根}という．
+\item \textbf{作用素への代入}：$T\in\End(V)$ に対し $p(T)\defeq\sum_kc_kT^k$（$T^0=\id$）と定めると，$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=\id$（非可換な環 $\End(V)$ への環準同型；\chref{ch:07} \S\ref{sec:07-2}）が成り立ち，とくに $p(T)q(T)=(pq)(T)=q(T)p(T)$ である．
 \end{itemize}
 \end{definition}
 
-\begin{proposition}[除法・イデアル・Bézout の等式]\label{prop:02-polynomial}
-\begin{enumerate}
+\begin{proposition}[除法・イデアル・Bézout の等式]\label{prop:02-polynomial}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
 \item（除法の原理）$q\ne0$ ならば $p=sq+r$, $\deg r<\deg q$（$r=0$ を含む）となる $s,r\in\K[z]$ がただ一つ存在する．
 \item $\K[z]$ の $0$ でないイデアル（和と $\K[z]$ 倍で閉じた部分集合）$I$ は，あるモニック $g$ により $I=g\K[z]$ と書ける．
 \item $p_1,p_2$ が\textbf{互いに素}（共通の約数が $0$ でない定数のみ）ならば $\exists a_1,a_2\in\K[z]\ (a_1p_1+a_2p_2=1)$．さらに $p_1$ が $p_2,\dots,p_m$ のそれぞれと互いに素ならば，$p_1$ と $p_2\cdots p_m$ も互いに素である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\deg p$ の帰納法：$\deg p<\deg q$ ならば $s=0$, $r=p$ でよい．$\deg p\ge\deg q$ ならば $p-(c/d)z^{\deg p-\deg q}q$（$c,d$ はそれぞれ $p,q$ の最高次係数）は次数が $\deg p$ より真に小さく，帰納法の仮定が適用できる．一意性：$p=sq+r=s'q+r'$（$\deg r,\deg r'<\deg q$）とすると $(s-s')q=r'-r$．もし $s\ne s'$ ならば $\deg((s-s')q)=\deg(s-s')+\deg q\ge\deg q$ となるが，$\deg(r'-r)\le\max(\deg r,\deg r')<\deg q$ に反する．よって $s=s'$, $r=r'$．
 \item $I$ の $0$ でない元で次数最小のもの $g$（モニックに正規化）をとる．$p\in I$ を $g$ で割った余りは $I$ に属し次数が $\deg g$ 未満なので $0$．
-\item $I=p_1\K[z]+p_2\K[z]=g\K[z]$ とすると $g$ は $p_1,p_2$ を割り切るので定数で $g=1$．後半：$a_kp_1+b_kp_k=1$（$k\ge2$）を掛け合わせると $1=c\,p_1+(\prod_kb_k)p_2\cdots p_m$ の形になる．
+\item $I=p_1\K[z]+p_2\K[z]=g\K[z]$ とすると $g$ は $p_1,p_2$ を割り切るので定数で $g=1$．後半：$a_kp_1+b_kp_k=1$（$k\ge2$）を掛け合わせると $1=c\,p_1+(\prod_kb_k)p_2\cdots p_m$ の形になり，共通の約数は $1$ を割り切る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{lemma}[剰余定理と根の個数]\label{lem:02-roots}
-$p\in\K[z]$, $\lambda\in\K$ について $p(\lambda)=0\Leftrightarrow\exists s\ (p(z)=(z-\lambda)s(z))$．次数 $d\ge0$ の多項式 $p\ne0$ は高々 $d$ 個の根をもつ．
+$p\in\K[z]$, $\lambda\in\K$ について $p(\lambda)=0\Leftrightarrow\exists s\ (p(z)=(z-\lambda)s(z))$．次数 $d\ge0$ の多項式 $p\ne0$ は高々 $d$ 個の根をもつ．$p(z)=(z-\lambda)^ks(z)$, $s(\lambda)\ne0$（$k\ge1$）ならば，根 $\lambda$ の重複度は $k$ である．
 
 また $\K=\C$ において，$|u|=1$ の $u\in\C$ はある $\theta\in\R$ について $u=\cos\theta+\ii\sin\theta$ と書け，任意の整数 $k\ge1$ について $u$ は $k$ 乗根 $\cos(\theta/k)+\ii\sin(\theta/k)$ をもつ．
 \end{lemma}
 \begin{proof}
-$p=(z-\lambda)s+r$, $\deg r<1$ で $r=p(\lambda)$．根の個数は次数の帰納法．
-極形式：$u=a+\ii b$, $a^2+b^2=1$ とする．\chref{ch:01} 定理~\ref{thm:01-trig} の証明により $\cos$ は $[0,\pi]$ で $1$ から $-1$ に狭義減少し $\sin\ge0$ である．$b\ge0$ ならば中間値の定理で $\cos\theta=a$ となる $\theta\in[0,\pi]$ をとると $\sin\theta=\sqrt{1-a^2}=b$．$b<0$ ならば $\bar u$ に適用して $\theta$ を $-\theta$ に替える．加法定理から de Moivre の公式 $(\cos\varphi+\ii\sin\varphi)^k=\cos k\varphi+\ii\sin k\varphi$ が帰納法で従い，$\varphi=\theta/k$ とおけばよい．
+$p=(z-\lambda)s+r$, $\deg r<1$ で $r=p(\lambda)$．根の個数は次数の帰納法（$\mu\ne\lambda$ も $p$ の根ならば $(\mu-\lambda)s(\mu)=0$ から $s(\mu)=0$）．重複度は，$(z-\lambda)^ks=(z-\lambda)^{k+1}t$ とすると $(z-\lambda)^k(s-(z-\lambda)t)=0$ から $s=(z-\lambda)t$ となり，$s(\lambda)\ne0$ に反することによる．
+
+後半：定理~\ref{thm:01-euler-formula}(3) により $u=e^{\ii\theta}$（$\theta\in\R$）と書け，指数法則（同 (1)）から $(e^{\ii\theta/k})^k=e^{\ii\theta}=u$．
 \end{proof}
 
 \subsection{代数学の基本定理}
 
-複素線形空間上の任意の作用素が固有値をもつことを自己完結的に示すため，\chref{ch:01} の実数・複素数の完備性を用いて代数学の基本定理を証明しておく．
+複素線形空間上の作用素が固有値をもつことは，代数学の基本定理から従う．ここでは \chref{ch:01} の結果だけを用いてこの定理を証明する．
 
 \begin{theorem}[代数学の基本定理]\label{thm:02-fta}
 \[
@@ -91,13 +93,14 @@ $p=(z-\lambda)s+r$, $\deg r<1$ で $r=p(\lambda)$．根の個数は次数の帰�
 \end{theorem}
 \begin{proof}
 $p(z)=\sum_{k=0}^nc_kz^k$, $c_n\ne0$ とする．
+
 \emph{(i) $|p|$ は $\C$ 上で最小値をとる．} $S\defeq\sum_{k<n}|c_k|$, $R\defeq1+(|c_0|+S)/|c_n|$ とおく．$|z|\ge R\,(\ge1)$ では $|z|^k\le|z|^{n-1}$（$k<n$）なので
 \[
 |p(z)|\ge|c_n||z|^n-S|z|^{n-1}=|z|^{n-1}(|c_n||z|-S)\ge|c_n||z|-S\ge|c_n|+|c_0|\ge|p(0)|.
 \]
-閉円板 $\bar D_R=\{|z|\le R\}$ 上で $m=\inf_{\bar D_R}|p|$ を近似する点列 $z_k=x_k+\ii y_k$ は有界なので，$(x_k)$, $(y_k)$ に順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-completeness}）を適用して収束部分列をとり，その極限 $z_*\in\bar D_R$ で，$|p|$ の連続性（\chref{ch:01} 命題~\ref{prop:01-seq-cont} を実部・虚部に適用）から $|p(z_*)|=m$．$\bar D_R$ の外では $|p|\ge|p(0)|\ge m$ なので，$z_*$ は $\C$ 全体での最小点．
+閉円板 $\bar D_R=\{|z|\le R\}$ 上で $m=\inf_{\bar D_R}|p|$ を近似する点列 $z_k=x_k+\ii y_k$ は有界なので，$(x_k)$, $(y_k)$ に順に Bolzano--Weierstrass の定理（\chref{ch:01} 定理~\ref{thm:01-completeness}）を適用して収束部分列をとり，その極限を $z_*\in\bar D_R$ とする．$p(z_k)$ の実部・虚部は $x_k,y_k$ の実係数多項式なので，\chref{ch:01} 命題~\ref{prop:01-limit-arith} により部分列に沿って $|p(z_k)|\to|p(z_*)|$ であり，$|p(z_*)|=m$．$\bar D_R$ の外では $|p|\ge|p(0)|\ge m$ なので，$z_*$ は $\C$ 全体での最小点．
 
-\emph{(ii) 最小値は $0$ である（d'Alembert の補題）．} $p(z_*)\ne0$ と仮定する．$p(z_*+w)$ を $w$ の多項式として展開すると定数項は $p(z_*)\ne0$ であり，$\deg p\ge1$ ゆえ $w$ の正の冪のうち次数が最小の非零項を $p(z_*)b w^k$（$b\ne0$, $k\ge1$）とおけば，$q(w)\defeq p(z_*+w)/p(z_*)=1+bw^k+w^{k+1}r(w)$（$r$ は多項式）と書ける．補題~\ref{lem:02-roots} により $\zeta^k=-|b|/b$ となる $|\zeta|=1$ の $\zeta$ を選ぶ（$b(t\zeta)^k=-|b|t^k<0$ として実軸負の方向へずらし $|1+bw^k|=1-|b|t^k<1$ を作るためである）．$M\defeq\max_{|w|\le1}|r(w)|$（(i) と同様に存在）とし，$0<t<1$ を $|b|t^k<1$ かつ $tM<|b|$ となるようにとって $w=t\zeta$ とおくと，$bw^k=-|b|t^k$ なので
+\emph{(ii) 最小値は $0$ である（d'Alembert の補題）．} $p(z_*)\ne0$ と仮定する．$p(z_*+w)$ を $w$ の多項式として展開すると定数項は $p(z_*)\ne0$ であり，$\deg p\ge1$ ゆえ $w$ の正の冪のうち次数が最小の非零項を $p(z_*)b w^k$（$b\ne0$, $k\ge1$）とおけば，$q(w)\defeq p(z_*+w)/p(z_*)=1+bw^k+w^{k+1}r(w)$（$r$ は多項式）と書ける．補題~\ref{lem:02-roots} により $\zeta^k=-|b|/b$ となる $|\zeta|=1$ の $\zeta$ を選ぶ．$M\defeq\max_{|w|\le1}|r(w)|$（(i) と同様に存在）とし，$0<t<1$ を $|b|t^k<1$ かつ $tM<|b|$ となるようにとって $w=t\zeta$ とおくと，$bw^k=-|b|t^k$ なので
 \[
 |q(t\zeta)|\le(1-|b|t^k)+t^{k+1}M=1-t^k(|b|-tM)<1,
 \]
@@ -119,78 +122,68 @@ $n=\dim V$, $v\ne0$ とする．$n+1$ 個のベクトル $v,Tv,\dots,T^nv$ は�
 定理~\ref{thm:02-eigen-exists} の有限次元仮定は不可欠である．複素多項式全体のなす無限次元空間 $V=\C[z]$ 上で線形作用素 $(Tp)(z)\defeq z\,p(z)$ を考えると，任意の $\lambda\in\C$ と $p\in\C[z]\setminus\{0\}$ に対し $\deg(Tp)=\deg p+1\ne\deg(\lambda p)$ ゆえ $Tp=\lambda p$ は解をもたず，$\sigma(T)=\emptyset$ である．
 \end{counterexample}
 
-\begin{definition}[最小多項式]
-\index{さいしょうたこうしき@最小多項式}%
-$V$ を有限次元線形空間（$\dim V=n\ge 1$），$T\in\End(V)$ とする．$\dim\End(V)=n^2$ なので $\id,T,\dots,T^{n^2}$ は一次従属であり，$p(T)=0$ を満たすモニック多項式で次数最小のものがただ一つ存在する（二つあれば差が低次の消去多項式の定数倍になる；$\id\ne 0$ より $\deg m_T\ge 1$）．これを $T$ の\textbf{最小多項式} $m_T$ という．
-\end{definition}
-
-\begin{proposition}\label{prop:02-minpoly}
-\begin{enumerate}
-\item $q(T)=0\ \Leftrightarrow\ m_T\mid q$（$m_T$ は $q$ を割り切る）．
-\item $\lambda\in\sigma(T)\ \Leftrightarrow\ m_T(\lambda)=0$．
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-\begin{enumerate}
-\item $q=sm_T+r$（$\deg r<\deg m_T$）と割れば $r(T)=0$ なので最小性から $r=0$ である．
-\item $Tv=\lambda v$（$v\ne0$）ならば $0=m_T(T)v=m_T(\lambda)v$ より $m_T(\lambda)=0$ である．逆に $m_T(\lambda)=0$ ならば $m_T(z)=(z-\lambda)s(z)$ と書け，$\deg s<\deg m_T$ から $s(T)\ne0$ ゆえ，$s(T)w\ne0$ となる $w\in V$ について $(T-\lambda)s(T)w=0$ となり $\lambda\in\sigma(T)$ である．
-\end{enumerate}
-\end{proof}
-
-次の分解定理は，多項式の因数分解から空間 $V$ の $T$ 不変な直和分解を取り出す基本道具であり，直後の対角化判定（定理~\ref{thm:02-diagonalizable}）の鍵となる．
-
-\begin{theorem}[核の分解]\label{thm:02-kernel-decomp}
-$\K$ を任意の体，$T\in\End(V)$，$p=p_1\cdots p_m$ で $p_j$ は対ごとに互いに素，$p(T)=0$ とする．このとき
-\[
-V=\ker p_1(T)\oplus\cdots\oplus\ker p_m(T)
-\]
-であり，各成分は $T$ 不変である．
-\end{theorem}
-\begin{proof}
-$m=2$：$a_1p_1+a_2p_2=1$ をとる．$v=a_1(T)p_1(T)v+a_2(T)p_2(T)v$ の第 1 項は $p_2(T)$ で消える（$p_2(T)a_1(T)p_1(T)=a_1(T)p(T)=0$）ので $\ker p_2(T)$ に，第 2 項は $\ker p_1(T)$ に属する．$v\in\ker p_1(T)\cap\ker p_2(T)$ ならば同じ式から $v=0$．
-一般の場合は $m$ の帰納法：$p_1$ と $q=p_2\cdots p_m$ は互いに素なので $V=\ker p_1(T)\oplus W$, $W=\ker q(T)$．$W$ は $T$ 不変で $q(T|_W)=0$ なので帰納法の仮定から $W=\bigoplus_{j\ge2}\ker p_j(T|_W)$ で，$p_j\mid q$ から $\ker p_j(T)\subset W$，$\ker p_j(T|_W)=\ker p_j(T)$．不変性は $T$ と $p_j(T)$ の可換性による．
-\end{proof}
-
 \begin{theorem}[上三角化]\label{thm:02-upper-tri}
 $\K=\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．任意の $T\in\End(V)$ について，表現行列が上三角になる基底 $(v_1,\dots,v_n)$，すなわち
 \[
 \forall k\quad T\bigl(\spn(v_1,\dots,v_k)\bigr)\subset\spn(v_1,\dots,v_k)
 \]
-を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい（さらに各固有値が対角成分に現れる回数は，次の定義~\ref{def:02-charpoly} で定める代数的重複度に等しい）．
+を満たす基底が存在する．このとき対角成分の集合は $T$ の固有値の全体 $\sigma(T)$ に等しい．
 \end{theorem}
 \begin{proof}
-$n=\dim V$ に関する帰納法による．$n=1$ のときは任意の非零ベクトル $v_1$ が基底をなし自明である．$n\ge 2$ とし，定理~\ref{thm:02-eigen-exists} により固有値 $\lambda$ と固有ベクトル $v_1$ をとる．$U\defeq\spn(v_1)$ は $T$ 不変なので商空間 $V/U$（次元 $n-1$）上に誘導作用素 $\tilde T$ が定まり，帰納法の仮定から $\tilde T$ に対する上三角基底 $(v_2+U,\dots,v_n+U)$ がとれる．各 $k\ge 2$ に対し $\tilde T(v_k+U)=Tv_k+U\in\spn(v_2+U,\dots,v_k+U)$ であるから，ある $c_2,\dots,c_k\in\C$ について $Tv_k-\sum_{j=2}^k c_j v_j\in U=\spn(v_1)$，すなわち $Tv_k\in\spn(v_1,\dots,v_k)$ となる（$k=1$ では $Tv_1=\lambda v_1\in\spn(v_1)$）．また任意の $v\in V$ に対し $v+U=\sum_{k=2}^n d_k(v_k+U)$ と書けるため $v-\sum_{k=2}^n d_k v_k\in U=\spn(v_1)$ となり，$(v_1,\dots,v_n)$ は $V$ を張る $n=\dim V$ 個の列ゆえ基底である．上三角表現行列 $A$ について $\det(A-\mu I)=\prod_{j=1}^n(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)\Leftrightarrow\det(A-\mu I)=0\Leftrightarrow\mu$ はある $a_{jj}$ に等しい．
+$n$ に関する帰納法による．$n=1$ のときは自明である．$n\ge 2$ とし，定理~\ref{thm:02-eigen-exists} により固有値 $\lambda$ と固有ベクトル $v_1$ をとる．$U\defeq\spn(v_1)$ は $T$ 不変なので商空間 $V/U$（次元 $n-1$）上に誘導作用素 $\tilde T$ が定まり，帰納法の仮定から $\tilde T$ に対する上三角基底 $(v_2+U,\dots,v_n+U)$ がとれる．各 $k\ge 2$ に対し $Tv_k+U\in\spn(v_2+U,\dots,v_k+U)$ であるから，ある $c_2,\dots,c_k\in\C$ について $Tv_k-\sum_{j=2}^k c_j v_j\in U=\spn(v_1)$，すなわち $Tv_k\in\spn(v_1,\dots,v_k)$ となる（$k=1$ では $Tv_1=\lambda v_1$）．任意の $v\in V$ についても同様に $v\in\spn(v_1,\dots,v_n)$ となるので，$V$ を張る $n$ 個の列 $(v_1,\dots,v_n)$ は基底である．
+
+上三角の表現行列 $A$ について $\det(A-\mu I)=\prod_{j=1}^n(a_{jj}-\mu)$ なので，$\mu\in\sigma(T)$ は $\mu$ がある $a_{jj}$ に等しいことと同値である．
 \end{proof}
 
 \begin{proposition}[実作用素の不変部分空間と実ブロック上三角化]\label{prop:02-real-upper-tri}
 $\K=\R$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 任意の定数でない実係数モニック多項式 $p\in\R[z]$ は，実 1 次因子 $(z-\lambda)$（$\lambda\in\R$）および判別式 $b^2-4c<0$ を満たす実 2 次因子 $(z^2+bz+c)$ の積に分解される．
 \item 有限次元実線形空間 $V\ne\{0\}$ 上の任意の線形作用素 $T\in\End(V)$ は，1 次元または 2 次元の $T$ 不変部分空間をもつ．
-\item 任意の $T\in\End(V)$ に対し，表現行列が対角ブロック $1\times1$ および $2\times2$ からなる\textbf{実ブロック上三角行列}となる $V$ の基底が存在する．とくに $\dim V$ が奇数のとき，$T$ は必ず実固有値をもつ．
+\item 任意の $T\in\End(V)$ に対し，表現行列が，対角ブロックがすべて $1\times1$ または $2\times2$ の\textbf{実ブロック上三角行列}となる $V$ の基底が存在する．とくに $\dim V$ が奇数のとき，$T$ は必ず実固有値をもつ．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item 次数の帰納法による．代数学の基本定理（定理~\ref{thm:02-fta}）より $p$ は $\C$ に根 $\mu$ をもつ．$\mu\in\R$ ならば因数定理より $\R[z]$ で $p(z)=(z-\mu)q(z)$（$q\in\R[z]$）と分解される．$\mu=\alpha+\ii\beta\notin\R$（$\beta\ne0$）ならば $p(\bar\mu)=\overline{p(\mu)}=0$ かつ $\mu\ne\bar\mu$ ゆえ，$\C[z]$ において $r(z)\defeq(z-\mu)(z-\bar\mu)=z^2-2\alpha z+(\alpha^2+\beta^2)\in\R[z]$（判別式 $-4\beta^2<0$）が $p(z)$ を割り切る．$\R[z]$ における除法 $p(z)=r(z)q(z)+s(z)$（$\deg s<2$）は $\C[z]$ での一意性から $s=0$ となるので，$q\in\R[z]$ に帰納法を適用できる．
-\item 最小多項式 $m_T\in\R[z]$ に (1) を適用して 1 次または 2 次の実因子 $q(z)$ をとり $m_T(z)=q(z)h(z)$ と書くと，$\deg h<\deg m_T$ ゆえ $h(T)v\ne0$ なる $v\in V$ が存在する．$w\defeq h(T)v\ne0$ に対し $q(T)w=m_T(T)v=0$ であるから，$q(z)=z-\lambda$ なら $\spn(w)$ が 1 次元，$q(z)=z^2+bz+c$ なら $T^2w=-bTw-cw$ より $\spn(w,Tw)$ が 1 次元または 2 次元の $T$ 不変部分空間となる．
-\item $\dim V$ に関する帰納法による．(2) の 1 次元または 2 次元の $T$ 不変部分空間 $U$ の基底をとり，商空間 $V/U$ 上の誘導作用素 $\tilde T(v+U)\defeq Tv+U$ に帰納法の仮定を適用して代表元を付け加えれば，ブロック上三角な表現行列を得る．とくに $\dim V$ が奇数のときは対角ブロックに必ず少なくとも一つの $1\times1$ ブロック $(\lambda)$ が現れ，命題~\ref{prop:02-det-examples}(1) より $\det(T-\lambda\,\id)=0$ となるため $\lambda$ は実固有値である．
+\begin{enumerate}[label=(\arabic*)]
+\item 次数の帰納法による．代数学の基本定理（定理~\ref{thm:02-fta}）より $p$ は $\C$ に根 $\mu$ をもつ．$\mu\in\R$ ならば補題~\ref{lem:02-roots} より $\R[z]$ で $p(z)=(z-\mu)q(z)$（$q\in\R[z]$）と分解される．$\mu=\alpha+\ii\beta\notin\R$（$\beta\ne0$）ならば $p(\bar\mu)=\overline{p(\mu)}=0$ かつ $\mu\ne\bar\mu$ ゆえ，$\C[z]$ において $r(z)\defeq(z-\mu)(z-\bar\mu)=z^2-2\alpha z+(\alpha^2+\beta^2)\in\R[z]$（判別式 $-4\beta^2<0$）が $p(z)$ を割り切る．$\R[z]$ における除法 $p(z)=r(z)q(z)+s(z)$（$\deg s<2$）は $\C[z]$ での一意性から $s=0$ となるので，$q\in\R[z]$ に帰納法を適用できる．
+\item 定理~\ref{thm:02-eigen-exists} の証明と同様に，$v\ne0$ に対し $p(T)v=0$ となる定数でない $p\in\R[z]$ がある．$p$ を定数倍してモニックとし，(1) により $p=q_1\cdots q_m$（$q_j$ は 1 次または 2 次の実因子）と書くと，$q_1(T)\cdots q_m(T)v=0$ なので，ある $q=q_j$ について $q(T)$ は単射でない．$w\in\ker q(T)\setminus\{0\}$ をとると，$q(z)=z-\lambda$ なら $\spn(w)$ が 1 次元，$q(z)=z^2+bz+c$ なら $T^2w=-bTw-cw$ より $\spn(w,Tw)$ が 1 次元または 2 次元の $T$ 不変部分空間となる．
+\item $\dim V$ に関する帰納法による．(2) の 1 次元または 2 次元の $T$ 不変部分空間 $U$ の基底をとり，$V/U$ 上の誘導作用素 $\tilde T$ に帰納法の仮定を適用して代表元を付け加えれば，ブロック上三角な表現行列を得る．$\dim V$ が奇数のときは少なくとも一つの $1\times1$ ブロック $(\lambda)$ が現れ，命題~\ref{prop:02-det-examples}(1) を繰り返し用いて $\det(T-\lambda\,\id)=0$ となるため $\lambda$ は実固有値である．\qedhere
 \end{enumerate}
 \end{proof}
 
-上三角化によって固有値の存在と構造が明らかになったところで，固有値を代数的に特徴づける特性多項式を導入し，Cayley--Hamilton の定理および対角化可能性の判定へ進む．
+\subsection{最小多項式と特性多項式}
+
+固有値を根にもつ多項式として，$T$ を代入すると $0$ になる最小次数のもの（最小多項式）と，$\det(z\,\id-T)$（特性多項式）の二つがある．Cayley--Hamilton の定理は，前者が後者を割り切ることを述べる．
+
+\begin{definition}[最小多項式]
+\index{さいしょうたこうしき@最小多項式}%
+$V$ を有限次元線形空間（$\dim V=n\ge 1$），$T\in\End(V)$ とする．$\dim\End(V)=n^2$ なので $\id,T,\dots,T^{n^2}$ は一次従属であり，$p(T)=0$ を満たすモニック多項式で次数最小のものがただ一つ存在する（二つあれば，その差は次数がより小さく $T$ を代入すると $0$ になるので，最小性から $0$ である；$\id\ne 0$ より $\deg m_T\ge 1$）．これを $T$ の\textbf{最小多項式} $m_T$ という．
+\end{definition}
+
+\begin{proposition}\label{prop:02-minpoly}
+\begin{enumerate}[label=(\arabic*)]
+\item $q(T)=0\ \Leftrightarrow\ m_T\mid q$（$m_T$ は $q$ を割り切る）．
+\item $\lambda\in\sigma(T)\ \Leftrightarrow\ m_T(\lambda)=0$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item $q=sm_T+r$（$\deg r<\deg m_T$）と割れば $r(T)=0$ なので最小性から $r=0$ である．
+\item $Tv=\lambda v$（$v\ne0$）ならば $0=m_T(T)v=m_T(\lambda)v$ より $m_T(\lambda)=0$ である．逆に $m_T(\lambda)=0$ ならば $m_T(z)=(z-\lambda)s(z)$ と書け，$\deg s<\deg m_T$ から $s(T)\ne0$ ゆえ，$s(T)w\ne0$ となる $w\in V$ について $(T-\lambda)s(T)w=0$ となり $\lambda\in\sigma(T)$ である．\qedhere
+\end{enumerate}
+\end{proof}
 
 \begin{definition}[特性多項式]\label{def:02-charpoly}
 \index{とくせいたこうしき@特性多項式}\index{だいすうてきじゅうふくど@代数的重複度}%
-有限次元線形空間 $V$（$\dim V=n\ge 1$）上の $T\in\End(V)$ に対し，$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について $zI-A$ の成分を多項式環 $\K[z]$ の元とみなし，行列式の成分の公式（定義~\ref{def:02-det}）を $\K[z]$ の中で計算したものである（成分の公式は和と積しか用いないので可換環 $\K[z]$ 上でも意味をもち，基底変換で変わらないことも同じ計算で示される）．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
+有限次元線形空間 $V$（$\dim V=n\ge 1$）上の $T\in\End(V)$ に対し，$\chi_T(z)\defeq\det(z\,\id-T)$ を $T$ の\textbf{特性多項式}という．ここで右辺は，表現行列 $A$ について，可換環 $\K[z]$ の元を成分とする行列 $zI-A$ の行列式（注意~\ref{rem:02-det-ring}）であり，$zI-P^{-1}AP=P^{-1}(zI-A)P$ と乗法性から基底の選び方によらない．成分の公式から $\chi_T$ は次数 $n$ のモニック多項式で
 \[
 \chi_T(z)=z^n-(\tr T)z^{n-1}+\dots+(-1)^n\det T
 \]
-（$\tr T$ は表現行列の対角成分の和；後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．固有値 $\lambda\in\sigma(T)$ が $\chi_T(z)$ の根としてもつ重複度（$(z-\lambda)^k\mid\chi_T(z)$ を満たす最大の $k$）を $\lambda$ の\textbf{代数的重複度}という．とくに $\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，代数的重複度は対角成分に $\lambda$ が現れる回数に一致する．
+（$\sigma\ne\id$ の項は $n-2$ 次以下である；$\tr T$ は表現行列の対角成分の和，後の \S\ref{sec:02-9} 定義~\ref{def:02-trace}）．$\chi_T(\lambda)=\det(\lambda\,\id-T)$ なので，$\chi_T$ の $\K$ における根の全体は $\sigma(T)$ である．$\chi_T$ の根としての固有値 $\lambda$ の重複度を，$\lambda$ の\textbf{代数的重複度}という．とくに $\K=\C$ では上三角基底について $\chi_T(z)=\prod_j(z-a_{jj})$ であり，代数的重複度は対角成分に $\lambda$ が現れる回数に一致する．
 \end{definition}
 
 \begin{remark}[幾何的重複度と代数的重複度の不等式]
-$\K=\R,\C$ のいずれにおいても，任意の固有値 $\lambda\in\sigma(T)$ に対し，幾何的重複度 $d_g\defeq\dim E(\lambda,T)$ と代数的重複度 $d_a$ の間には常に
+任意の固有値 $\lambda\in\sigma(T)$ に対し，幾何的重複度 $d_g\defeq\dim E(\lambda,T)$ と代数的重複度 $d_a$ の間には常に
 \[
 1 \le d_g \le d_a
 \]
@@ -202,9 +195,26 @@ $\K=\R,\C$ のいずれにおいても，任意の固有値 $\lambda\in\sigma(T)
 $\K=\R$ または $\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする．任意の $T\in\End(V)$ は $\chi_T(T)=0$ を満たす．したがって $m_T\mid\chi_T$．
 \end{theorem}
 \begin{proof}
-$\K=\C$：定理~\ref{thm:02-upper-tri} より上三角基底 $(v_1,\dots,v_n)$ と対角成分 $\lambda_1,\dots,\lambda_n$ をとる．$P_k\defeq(T-\lambda_1)\cdots(T-\lambda_k)$ が $W_k\defeq\spn(v_1,\dots,v_k)$ を $0$ に写すことを $k$ の帰納法で示す．$k=1$ では $Tv_1=\lambda_1 v_1$ より $P_1 v_1=(T-\lambda_1)v_1=0$．$k\ge 2$ で $P_{k-1}|_{W_{k-1}}=0$ と仮定すると，$j<k$ に対しては $T-\lambda_i$ たちの可換性から $P_k v_j=(T-\lambda_k)P_{k-1}v_j=0$ であり，$v_k$ に対しては上三角性より $Tv_k-\lambda_k v_k\in W_{k-1}$ ゆえ $P_k v_k=P_{k-1}(T-\lambda_k)v_k=0$ となる．よって $P_k|_{W_k}=0$．$k=n$ で $\chi_T(T)=P_n=0$ を得て，命題~\ref{prop:02-minpoly}(1) より $m_T\mid\chi_T$ が従う．
+$\K=\C$：定理~\ref{thm:02-upper-tri} より上三角基底 $(v_1,\dots,v_n)$ と対角成分 $\lambda_1,\dots,\lambda_n$ をとる．$P_k\defeq(T-\lambda_1)\cdots(T-\lambda_k)$ が $W_k\defeq\spn(v_1,\dots,v_k)$ を $0$ に写すことを $k$ の帰納法で示す．$k=1$ では $Tv_1=\lambda_1 v_1$ より $P_1 v_1=(T-\lambda_1)v_1=0$．$k\ge 2$ で $P_{k-1}|_{W_{k-1}}=0$ と仮定すると，$j<k$ に対しては $T-\lambda_i$ たちの可換性から $P_k v_j=(T-\lambda_k)P_{k-1}v_j=0$ であり，$v_k$ に対しては上三角性より $Tv_k-\lambda_k v_k\in W_{k-1}$ ゆえ $P_k v_k=P_{k-1}(T-\lambda_k)v_k=0$ となる．よって $P_k|_{W_k}=0$．$k=n$ で $\chi_T(T)=P_n=0$ を得る．
 
-$\K=\R$：基底を固定して $T$ の表現行列 $A\in M_n(\R)$ を $M_n(\C)$ の元とみなせば $\chi_A(z)$ は同じ実係数多項式なので，$\C^n$ 上の結果より $\chi_A(A)=0$，したがって $\chi_T(T)=0$ および $m_T\mid\chi_T$ を得る．
+$\K=\R$：基底を固定して $T$ の表現行列 $A\in M_n(\R)$ を $M_n(\C)$ の元とみなせば $\chi_A(z)$ は同じ実係数多項式なので，$\C^n$ 上の結果より $\chi_A(A)=0$，したがって $\chi_T(T)=0$ を得る．どちらの場合も，$m_T\mid\chi_T$ は命題~\ref{prop:02-minpoly}(1) による．
+\end{proof}
+
+\subsection{対角化可能性}
+
+次の定理は，$p(T)=0$ となる多項式 $p$ の因数分解から $V$ の直和分解を与えるもので，対角化可能性の判定（定理~\ref{thm:02-diagonalizable}）と一般固有空間分解（定理~\ref{thm:02-gen-eigen}）に用いる．
+
+\begin{theorem}[核の分解]\label{thm:02-kernel-decomp}
+$\K$ を任意の体，$T\in\End(V)$，$p=p_1\cdots p_m$ で $p_j$ は対ごとに互いに素，$p(T)=0$ とする．このとき
+\[
+V=\ker p_1(T)\oplus\cdots\oplus\ker p_m(T)
+\]
+であり，各成分は $T$ 不変である．
+\end{theorem}
+\begin{proof}
+$m=2$：命題~\ref{prop:02-polynomial}(3) により $a_1p_1+a_2p_2=1$ をとる．$v=a_1(T)p_1(T)v+a_2(T)p_2(T)v$ の第 1 項は $p_2(T)$ で消える（$p_2(T)a_1(T)p_1(T)=a_1(T)p(T)=0$）ので $\ker p_2(T)$ に，第 2 項は $\ker p_1(T)$ に属する．$v\in\ker p_1(T)\cap\ker p_2(T)$ ならば同じ式から $v=0$．
+
+一般の場合は $m$ の帰納法：$p_1$ と $q=p_2\cdots p_m$ は互いに素（同命題）なので $V=\ker p_1(T)\oplus W$, $W=\ker q(T)$．$W$ は $T$ 不変で $q(T|_W)=0$ なので帰納法の仮定から $W=\bigoplus_{j\ge2}\ker p_j(T|_W)$ で，$p_j\mid q$ から $\ker p_j(T)\subset W$，$\ker p_j(T|_W)=\ker p_j(T)$．不変性は $T$ と $p_j(T)$ の可換性による．
 \end{proof}
 
 \begin{theorem}[対角化可能性]\label{thm:02-diagonalizable}
@@ -217,32 +227,36 @@ $\K=\C$ とし，$V$ を有限次元線形空間（$\dim V=n\ge 1$）とする�
 \item[(d)] $m_T$ は重根をもたない．
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-\begin{itemize}
+\begin{proof}\leavevmode
+\begin{itemize}[leftmargin=4.8em]
 \item[(a)$\Leftrightarrow$(b)] 命題~\ref{prop:02-eigen-indep}．
 \item[(b)$\Leftrightarrow$(c)] (b) ならば固有ベクトルの基底で $\chi_T=\prod(z-\lambda)^{\dim E(\lambda)}$．逆に (c) ならば $\sum\dim E(\lambda)=\deg\chi_T=n$ で直和は $V$．
 \item[(a)$\Rightarrow$(d)] 相異なる固有値について $\prod_\lambda(T-\lambda)$ は各固有ベクトルを $0$ に写すので $0$，$m_T$ はこれを割り切る．
-\item[(d)$\Rightarrow$(b)] $m_T=\prod_{j=1}^m(z-\lambda_j)$（相異なる）に核の分解定理を適用し，$\ker(T-\lambda_j)=E(\lambda_j,T)$．
+\item[(d)$\Rightarrow$(b)] $m_T=\prod_{j=1}^m(z-\lambda_j)$（$\lambda_j$ は相異なり，命題~\ref{prop:02-minpoly}(2) により $\sigma(T)$ の全体）に定理~\ref{thm:02-kernel-decomp} を適用する．$\ker(T-\lambda_j)=E(\lambda_j,T)$ である．\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{example}[特性多項式と最小多項式の対比]
-同じ特性多項式 $\chi(z)=(z-2)^2(z-3)$ をもつ二つの行列 $A_1=\mathrm{diag}(2,2,3)$ と $A_2=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$ を比べる．$A_1$ は $(A_1-2I)(A_1-3I)=0$ なので $m_{A_1}(z)=(z-2)(z-3)$（重根なし，幾何的重複度 $2=$ 代数的重複度 $2$）で対角化可能である．一方 $A_2$ は $(A_2-2I)(A_2-3I)\ne0$ なので $m_{A_2}(z)=(z-2)^2(z-3)$（重根あり，幾何的重複度 $1<$ 代数的重複度 $2$）で対角化できない．
+同じ特性多項式 $\chi(z)=(z-2)^2(z-3)$ をもつ二つの行列
+\begin{gather*}
+A_1=\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix},\qquad A_2=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}
+\end{gather*}
+を比べる．$A_1$ は $(A_1-2I)(A_1-3I)=0$ なので $m_{A_1}(z)=(z-2)(z-3)$（重根なし，幾何的重複度 $2=$ 代数的重複度 $2$）で対角化可能である．一方 $A_2$ は $(A_2-2I)(A_2-3I)\ne0$ なので $m_{A_2}(z)=(z-2)^2(z-3)$（重根あり，幾何的重複度 $1<$ 代数的重複度 $2$）で対角化できない．
 \end{example}
 
 \begin{theorem}[可換な作用素の同時三角化・同時対角化]\label{thm:02-commuting}
 $\K=\C$，$V$ を有限次元線形空間とし，$\mathcal F\subset\End(V)$ の元は互いに可換とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $V\ne\{0\}$ ならば，$\mathcal F$ のすべての元に共通の固有ベクトルが存在する．
 \item $\mathcal F$ のすべての元の表現行列を同時に上三角にする基底が存在する．
 \item $\mathcal F$ の各元が対角化可能ならば，同時に対角化する基底が存在する．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\dim V$ の帰納法．$\mathcal F$ のすべての元がスカラー倍ならば任意の $v\ne0$ でよい．そうでなければスカラー倍でない $S\in\mathcal F$ と固有値 $\lambda$ をとると，$E=E(\lambda,S)$ は $0$ でも $V$ でもなく，$T\in\mathcal F$, $v\in E$ について $S(Tv)=TSv=\lambda Tv$ から $E$ は $T$ 不変．$\{T|_E\}$ に帰納法の仮定を適用する．
 \item (1) の共通固有ベクトル $v_1$ について，$V/\spn(v_1)$ 上の誘導作用素は互いに可換で，定理~\ref{thm:02-upper-tri} の証明と同様に帰納法．
-\item $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので定理~\ref{thm:02-diagonalizable}(b) より $V=\bigoplus_\lambda E(\lambda,S)$ であり，$S$ がスカラー倍でないことから各成分 $W=E(\lambda,S)$ は $0<\dim W<\dim V$ を満たす．各成分 $W$ は $\mathcal F$ 不変である（(1) の証明と同じ計算）．さらに任意の $T\in\mathcal F$ について $m_T(T|_W)=m_T(T)|_W=0$ なので，命題~\ref{prop:02-minpoly}(1) より $m_{T|_W}\mid m_T$ となり，$m_T$ が重根をもたないことから $m_{T|_W}$ も重根をもたず，定理~\ref{thm:02-diagonalizable}(d) により $T|_W$ は対角化可能である．各成分 $W$ に帰納法の仮定を適用し，得られた基底を合わせればよい．
+\item $\dim V$ の帰納法．$\mathcal F$ の元がすべてスカラー倍ならば任意の基底で同時に対角化される．そうでなければスカラー倍でない $S\in\mathcal F$ をとる．$S$ は対角化可能なので定理~\ref{thm:02-diagonalizable}(b) より $V=\bigoplus_\lambda E(\lambda,S)$ であり，$S$ がスカラー倍でないことから各成分 $W=E(\lambda,S)$ は $0<\dim W<\dim V$ を満たす．各成分 $W$ は $\mathcal F$ 不変である（(1) の証明と同じ計算）．任意の $T\in\mathcal F$ について $m_T(T|_W)=m_T(T)|_W=0$ なので，命題~\ref{prop:02-minpoly}(1) より $m_{T|_W}\mid m_T$ である．$m_T$ は重根をもたないので $m_{T|_W}$ も重根をもたず，定理~\ref{thm:02-diagonalizable}(d) により $T|_W$ は対角化可能である．各成分 $W$ に帰納法の仮定を適用し，得られた基底を合わせればよい．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -252,14 +266,16 @@ $\K=\C$，$V$ を有限次元線形空間とし，$\mathcal F\subset\End(V)$ の
 \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
 \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 \]
-はいずれも相異なる固有値 $+1,-1$ をもつため単独では対角化可能である．しかし $\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\ne\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\sigma_z\sigma_x$ と非可換であり，$\sigma_z$ の固有空間 $\spn(e_1),\spn(e_2)$ はいずれも $\sigma_x$ により互いに移り合う（$\sigma_x e_1=e_2,\ \sigma_x e_2=e_1$）ため共通固有ベクトルをもたず，同時対角化できない．
+はいずれも相異なる固有値 $+1,-1$ をもつため単独では対角化可能である．しかし $\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\ne\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\sigma_z\sigma_x$ である．対角行列どうしは可換なので，$\sigma_x$ と $\sigma_z$ は同時対角化できない．$\sigma_z$ の固有空間 $\spn(e_1),\spn(e_2)$ は $\sigma_x$ で互いに移り合う（$\sigma_x e_1=e_2,\ \sigma_x e_2=e_1$）ので，共通の固有ベクトルもない．
 \end{counterexample}
 
-\begin{physics}[基準振動と可換観測量の同時測定]
-固有値分解は古典力学では連成振動子の基準振動解析（\chref{ch:33}）に現れ，運動方程式の係数行列を対角化することで結合した自由度が独立な振動モードへ分離される．さらに量子力学（\chref{ch:54}）では物理量が線形作用素で表され，その固有値が測定可能な値に対応する．定理~\ref{thm:02-commuting}(3) は，互いに可換な（$ST=TS$ を満たす）対角化可能作用素の族が共通の固有基底をもつことを保証しており，可換な物理量は同時に確定値をとる状態（同時固有状態）を構成できるという量子論の原理の有限次元版である．
+\begin{physics}[基準振動と同時固有状態]
+古典力学の連成振動子では，運動方程式の係数行列を対角化すると，結合した自由度が独立な基準振動に分かれる（\chref{ch:33}）．量子力学（\chref{ch:54}）では観測量が線形作用素で表され，その固有値が測定可能な値に対応する．互いに可換な観測量に，同時に確定値をとる状態（同時固有状態）からなる基底があることは，有限次元では，観測量を表す自己共役作用素が対角化可能であること（定理~\ref{thm:02-spectral}）と定理~\ref{thm:02-commuting}(3) による．
 \end{physics}
 
-一般の行列に対して固有値を厳密に求めることは高次代数方程式を解くことに相当するが，行列成分の大きさのみから固有値の存在範囲を直ちに評価できるのが次の定理である．
+\subsection{固有値の存在範囲}
+
+固有値を求めるには $n$ 次方程式を解かなければならないが，固有値の存在範囲だけなら，次の定理により行列成分の大きさから直ちに評価できる．
 
 \begin{theorem}[Gershgorin の円板定理]\label{thm:02-gershgorin}
 \index{Gershgorinのえんばんていり@Gershgorin の円板定理}\index{きょうぎゆうたいかくぎょうれつ@狭義優対角行列}%
@@ -278,13 +294,17 @@ $\lambda\in\sigma(A)$ に対する固有ベクトル $x=(x_1,\dots,x_n)^{\mathsf
 \end{proof}
 
 \begin{example}[Gershgorin の円板による固有値の局在化]\label{ex:02-gershgorin-3x3}
-行列 $A=\begin{pmatrix}4&1&0\\0&1&\frac12\\\frac12&0&-3\end{pmatrix}\in M_3(\C)$ の各行に対応する Gershgorin の円板は
+行列
+\[
+A=\begin{pmatrix}4&1&0\\0&1&\frac12\\\frac12&0&-3\end{pmatrix}\in M_3(\C)
+\]
+の各行に対応する Gershgorin の円板は
 \[
 D_1=\{z\in\C\st|z-4|\le1\},\quad
-D_2=\Bigl\{z\in\C\st|z-1|\le\tfrac12\Bigr\},\quad
-D_3=\Bigl\{z\in\C\st|z+3|\le\tfrac12\Bigr\}
+D_2=\bigl\{z\in\C\st|z-1|\le\tfrac12\bigr\},\quad
+D_3=\bigl\{z\in\C\st|z+3|\le\tfrac12\bigr\}
 \]
-である（図~\ref{fig:02-gershgorin}）．$A$ のすべての固有値は $D_1\cup D_2\cup D_3$ に含まれ，いずれの円板も原点 $0$ を含まない（$|a_{11}|=4>1$, $|a_{22}|=1>\tfrac12$, $|a_{33}|=3>\tfrac12$）ので，$A$ は狭義優対角行列であり，特性多項式を解くことなく可逆であることがわかる．
+である（図~\ref{fig:02-gershgorin}）．$A$ のすべての固有値は $D_1\cup D_2\cup D_3$ に含まれ，いずれの円板も原点 $0$ を含まない（$|a_{11}|=4>1$, $|a_{22}|=1>\tfrac12$, $|a_{33}|=3>\tfrac12$）ので，$A$ は狭義優対角行列であり，固有値を求めなくても可逆であることがわかる．
 \end{example}
 
 \begin{figure}[htbp]
@@ -313,7 +333,7 @@ D_3=\Bigl\{z\in\C\st|z+3|\le\tfrac12\Bigr\}
   \node[red!75!black, font=\small, below left] at (0,-0.05) {$0$};
   \node[red!75!black, font=\small] at (0,-1.45) {$0\notin D_1\cup D_2\cup D_3\ \Rightarrow\ A$ は可逆};
 \end{tikzpicture}
-\caption{例~\ref{ex:02-gershgorin-3x3} における Gershgorin の円板 $D_1,D_2,D_3$ の複素平面上の配置．すべての固有値は斜線部の和集合に含まれ，原点 $0$ を避けるため可逆性が直ちに判定できる．}\label{fig:02-gershgorin}
+\caption{例~\ref{ex:02-gershgorin-3x3} における Gershgorin の円板 $D_1,D_2,D_3$ の複素平面上の配置．すべての固有値は円板の和集合に含まれ，和集合は原点 $0$ を含まない．}\label{fig:02-gershgorin}
 \end{figure}
 
 \subsection*{\S\ref{sec:02-4} の演習}
@@ -322,12 +342,16 @@ D_3=\Bigl\{z\in\C\st|z+3|\le\tfrac12\Bigr\}
 $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ を対角化して $A^n$ を求め，Fibonacci 数 $F_n$（$F_0=0$, $F_1=1$, $F_{n+1}=F_n+F_{n-1}$）の一般項を導け．
 \end{exercise}
 \begin{solution}
-$\chi_A=z^2-z-1$ の根 $\phi=\frac{1+\sqrt5}2$, $\psi=\frac{1-\sqrt5}2$．帰納法により $n\ge 1$ で $A^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ であり，固有分解から $F_n=\frac{\phi^n-\psi^n}{\sqrt5}$（$n=0$ でも成立）．
+$\chi_A=z^2-z-1$ の根は $\phi=\frac{1+\sqrt5}2$, $\psi=\frac{1-\sqrt5}2$ で，固有ベクトルは $(\phi,1)^{\mathsf T}$, $(\psi,1)^{\mathsf T}$ である．よって
+\[
+A^n=P\begin{pmatrix}\phi^n&0\\0&\psi^n\end{pmatrix}P^{-1},\quad P=\begin{pmatrix}\phi&\psi\\1&1\end{pmatrix},\quad P^{-1}=\frac1{\sqrt5}\begin{pmatrix}1&-\psi\\-1&\phi\end{pmatrix}.
+\]
+漸化式から $(F_{n+1},F_n)^{\mathsf T}=A^n(1,0)^{\mathsf T}$（$n\ge0$）なので，$A^n$ の $(2,1)$ 成分として $F_n=\frac{\phi^n-\psi^n}{\sqrt5}$ を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s4-minpoly}
-$A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}$ の特性多項式と最小多項式を求め，対角化可能でないことを確かめよ．
+$A\in M_n(\C)$ が $A^3=A$ を満たせば対角化可能であることを示せ．$A^3=A^2$ を満たす $A$ はどうか．
 \end{exercise}
 \begin{solution}
-$\chi_A=(z-2)^2(z-3)$．$(A-2)(A-3)\ne0$（$(1,2)$ 成分 $-1$）なので $m_A=\chi_A$ は重根をもつ．
+$m_A$ は $z^3-z=z(z-1)(z+1)$ を割り切るので重根をもたず，$A$ は対角化可能である．$A^3=A^2$ からは $m_A\mid z^2(z-1)$ しか従わない．実際 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ は $A^3=A^2=0$ を満たすが対角化可能でない．
 \end{solution}

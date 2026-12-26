@@ -4,24 +4,28 @@
 \[
 \lambda_1(T)\ge\lambda_2(T)\ge\dots\ge\lambda_n(T)
 \]
-と並べる．量子力学のエネルギー準位の変分法による評価（\chref{ch:59} \S\ref{sec:59-2}）の有限次元の原型であり，以下では Rayleigh 商と Courant--Fischer の min-max 原理から Weyl の不等式・Cauchy の交錯定理・Sylvester の判定法を経て，固有値の一次・二次摂動論および Hellmann--Feynman の定理までを導く．
+と並べる．以下の変分原理は，量子力学でエネルギー準位を評価する変分法（\chref{ch:59} \S\ref{sec:59-2}）の有限次元の原型である．
 
 \begin{definition}[Rayleigh 商]
 \index{Rayleighしょう@Rayleigh 商}%
-$v\ne0$ について $R_T(v)\defeq\dfrac{\ip v{Tv}}{\ip vv}\in\R$ を \textbf{Rayleigh 商}という．
+$v\ne0$ について
+\[
+R_T(v)\defeq\frac{\ip v{Tv}}{\ip vv}\in\R
+\]
+を \textbf{Rayleigh 商}という．
 \end{definition}
 
 \begin{proposition}[Rayleigh の原理]\label{prop:02-rayleigh}
 \[
-\lambda_1(T)=\max_{v\ne0}R_T(v),\qquad\lambda_n(T)=\min_{v\ne0}R_T(v),
+\lambda_1(T)=\max_{v\ne0}R_T(v),\qquad\lambda_n(T)=\min_{v\ne0}R_T(v)
 \]
-最大値（最小値）を与える $v$ は $\lambda_1$（$\lambda_n$）の固有ベクトルに限る．
+であり，最大値（最小値）を与える $v$ は $\lambda_1$（$\lambda_n$）の固有ベクトルに限る．
 \end{proposition}
 \begin{proof}
 正規直交固有基底 $Te_j=\lambda_je_j$ をとり，$v=\sum c_je_j$ について $w_j\defeq|c_j|^2/\sum_i|c_i|^2\ge0$（$\sum_j w_j=1$）とおくと，$R_T(v)=\sum_j w_j\lambda_j$ は $\lambda_j$ の\textbf{凸結合}\index{とつけつごう@凸結合}（非負で和が $1$ の重みによる一次結合）である．よって $\lambda_n\le R_T(v)\le\lambda_1$ であり，上側の等号は $\lambda_j<\lambda_1$ の $c_j$ がすべて $0$ のとき，下側の等号は $\lambda_j>\lambda_n$ の $c_j$ がすべて $0$ のときに限る．
 \end{proof}
 
-第 2 固有値 $\lambda_2$ は本来 $e_1^\perp$ 上での Rayleigh 商の最大値だが，固有ベクトル $e_1$ を知らずに $\lambda_k$ を特徴づけたい．任意の $k$ 次元部分空間 $U$ は必ず下位固有空間 $\spn(e_k,\dots,e_n)$ と非零ベクトルで交わるため $U$ 上での最小値は $\lambda_k$ を超えられず，一方 $U=\spn(e_1,\dots,e_k)$ を選べば最小値はちょうど $\lambda_k$ に達する．これが次の min-max 原理の仕組みである．
+第 2 固有値 $\lambda_2$ は，$\lambda_1$ の固有ベクトル $e_1$ に直交する部分空間 $e_1^\perp$ 上での Rayleigh 商の最大値である．次の定理は，固有ベクトルを使わずに $\lambda_k$ を特徴づける．
 
 \begin{theorem}[Courant--Fischer の min-max 原理]\label{thm:02-minmax}
 \index{Courant--Fischerのmin-maxげんり@Courant--Fischer の min-max 原理}%
@@ -29,14 +33,19 @@ $k=1,\dots,n$ について
 \[
 \lambda_k(T)=\max_{\substack{U\subset V\\\dim U=k}}\ \min_{\substack{v\in U\\\norm v=1}}\ip v{Tv}=\min_{\substack{U\subset V\\\dim U=n-k+1}}\ \max_{\substack{v\in U\\\norm v=1}}\ip v{Tv}.
 \]
-（内側の最小・最大は有限次元単位球面上の連続関数なので達成され，外側の最大・最小も達成される．）
+（内側の最小・最大は，有限次元空間の単位球面上の連続関数についてのものなので達成され，外側の最大・最小も達成される．）
 \end{theorem}
 \begin{proof}
 正規直交固有基底 $Te_j=\lambda_je_j$ をとり，$v=\sum c_je_j$ について $\ip v{Tv}=\sum_j\lambda_j|c_j|^2$．
-$U_k=\spn(e_1,\dots,e_k)$ 上の単位ベクトルについて $\ip v{Tv}\ge\lambda_k\sum|c_j|^2=\lambda_k$ で，$v=e_k$ で等号．よって左の $\max\ge\lambda_k$．任意の $k$ 次元部分空間 $U$ は $W=\spn(e_k,\dots,e_n)$（$n-k+1$ 次元）と $0$ でない共通元をもつ（$\dim U+\dim W=n+1>n$ と命題~\ref{prop:02-subspace-dim} の次元公式；演習~\ref{ex:02-s1-intersection}）．その単位ベクトル $v\in W$ について $\ip v{Tv}=\sum_{j\ge k}\lambda_j|c_j|^2\le\lambda_k$．よって $U$ 上の $\min\le\lambda_k$．第 1 式を得る．第 2 式は $-T$ に適用する（$\lambda_k(-T)=-\lambda_{n-k+1}(T)$）．
+
+$U_k=\spn(e_1,\dots,e_k)$ 上の単位ベクトルについて $\ip v{Tv}\ge\lambda_k\sum|c_j|^2=\lambda_k$ で，$v=e_k$ で等号．よって左の $\max\ge\lambda_k$．
+
+任意の $k$ 次元部分空間 $U$ は $W=\spn(e_k,\dots,e_n)$（$n-k+1$ 次元）と $0$ でない共通元をもつ（$\dim U+\dim W=n+1>n$ と命題~\ref{prop:02-subspace-dim} の次元公式；演習~\ref{ex:02-s1-intersection}）．その単位ベクトル $v\in W$ について $\ip v{Tv}=\sum_{j\ge k}\lambda_j|c_j|^2\le\lambda_k$．よって $U$ 上の $\min\le\lambda_k$ であり，第 1 式を得る．
+
+第 2 式は，第 1 式を $-T$ と番号 $n-k+1$ に適用し，$\lambda_k(T)=-\lambda_{n-k+1}(-T)$ を用いて符号を戻せばよい（$\max$ と $\min$ が入れ替わる）．
 \end{proof}
 
-Courant--Fischer の min-max 原理から，自己共役作用素の摂動に対する固有値の安定性（Weyl の不等式）と部分行列の固有値の交錯（Cauchy の交錯定理・Sylvester の判定法）が直ちに導かれる．
+min-max 原理から，作用素を少し動かしたときの固有値の動きの評価と，部分行列の固有値との大小関係が得られる．
 
 \begin{corollary}[Weyl の不等式]\label{cor:02-weyl}
 \index{Weylのふとうしき@Weyl の不等式}%
@@ -47,29 +56,37 @@ Courant--Fischer の min-max 原理から，自己共役作用素の摂動に対
 さらに $S-T\ge0$ ならば $\lambda_k(S)\ge\lambda_k(T)$（単調性）．
 \end{corollary}
 \begin{proof}
-単位ベクトル $v$ について $\ip v{Sv}-\ip v{Tv}=\ip v{(S-T)v}\le\norm v\norm{(S-T)v}\le\norm{S-T}$（Cauchy--Schwarz の不等式と作用素ノルムの定義），すなわち $\ip v{Sv}\le\ip v{Tv}+\norm{S-T}$ である．任意の $k$ 次元部分空間 $U$ 上で最小値をとり，さらに $U$ について最大値をとれば定理~\ref{thm:02-minmax} より $\lambda_k(S)\le\lambda_k(T)+\norm{S-T}$ を得る．$S$ と $T$ を入れ替えて逆向きの不等式も従う．単調性も $S-T\ge0$ より $\ip v{Sv}\ge\ip v{Tv}$ から同様に得られる．
+単位ベクトル $v$ について $\ip v{Sv}-\ip v{Tv}=\ip v{(S-T)v}\le\norm v\norm{(S-T)v}\le\norm{S-T}$（Cauchy--Schwarz の不等式と作用素ノルムの定義），すなわち $\ip v{Sv}\le\ip v{Tv}+\norm{S-T}$ である．任意の $k$ 次元部分空間 $U$ 上で最小値をとり，さらに $U$ について最大値をとれば定理~\ref{thm:02-minmax} より $\lambda_k(S)\le\lambda_k(T)+\norm{S-T}$ を得る．$S$ と $T$ を入れ替えれば逆向きの不等式も従う．$S-T\ge0$ ならば $\ip v{Sv}\ge\ip v{Tv}$ なので，単調性も同様に得られる．
 \end{proof}
 
-\begin{proposition}[一般形 Weyl の不等式]\label{prop:02-weyl-general}
-$V$ を $n$ 次元内積空間，$S,T\in\End(V)$ を自己共役とする．$i,j\ge1$ が $i+j-1\le n$ を満たすとき，
+\begin{proposition}[Weyl の不等式の一般形]\label{prop:02-weyl-general}
+$S,T\in\End(V)$ を自己共役とする．$i,j\ge1$ が $i+j-1\le n$ を満たすとき，
 \[
 \lambda_{i+j-1}(S+T)\le\lambda_i(S)+\lambda_j(T)
 \]
-が成り立つ（とくに $j=1$ と $(S,T)\mapsto(T,S-T)$ の適用から系~\ref{cor:02-weyl} が従う）．
+が成り立つ（とくに $j=1$ とし，$S,T$ の代わりに $T,S-T$ をとれば，系~\ref{cor:02-weyl} が従う）．
 \end{proposition}
 \begin{proof}
-$S,T$ の正規直交固有基底において大きい方から $i-1$ 個および $j-1$ 個の固有ベクトルが張る部分空間の直交補空間をそれぞれ $U_1,U_2$ とすると，$\dim U_1=n-i+1$，$\dim U_2=n-j+1$ であり，任意の単位ベクトル $v\in U_1$ で $\ip v{Sv}\le\lambda_i(S)$，任意の単位ベクトル $v\in U_2$ で $\ip v{Tv}\le\lambda_j(T)$ が成り立つ．$k\defeq i+j-1\le n$ とおけば $\dim(U_1\cap U_2)\ge(n-i+1)+(n-j+1)-n=n-k+1$ ゆえ，$\dim U=n-k+1$ なる部分空間 $U\subset U_1\cap U_2$ をとれる．この $U$ 上の任意の単位ベクトル $v$ について $\ip v{(S+T)v}=\ip v{Sv}+\ip v{Tv}\le\lambda_i(S)+\lambda_j(T)$ となるから，Courant--Fischer の min-max 原理（定理~\ref{thm:02-minmax}）の最小値側により $\lambda_{i+j-1}(S+T)\le\max_{v\in U,\norm v=1}\ip v{(S+T)v}\le\lambda_i(S)+\lambda_j(T)$ を得る．
+$S$ の正規直交固有基底のうち固有値の大きい方から $i-1$ 個が張る部分空間の直交補空間を $U_1$，$T$ の正規直交固有基底のうち固有値の大きい方から $j-1$ 個が張る部分空間の直交補空間を $U_2$ とすると，$\dim U_1=n-i+1$，$\dim U_2=n-j+1$ であり，任意の単位ベクトル $v\in U_1$ で $\ip v{Sv}\le\lambda_i(S)$，任意の単位ベクトル $v\in U_2$ で $\ip v{Tv}\le\lambda_j(T)$ が成り立つ．$k\defeq i+j-1\le n$ とおけば $\dim(U_1\cap U_2)\ge(n-i+1)+(n-j+1)-n=n-k+1$ ゆえ，$\dim U=n-k+1$ なる部分空間 $U\subset U_1\cap U_2$ をとれる．この $U$ 上の任意の単位ベクトル $v$ について $\ip v{(S+T)v}=\ip v{Sv}+\ip v{Tv}\le\lambda_i(S)+\lambda_j(T)$ となるから，定理~\ref{thm:02-minmax} の第 2 式により $\lambda_{i+j-1}(S+T)\le\max_{v\in U,\norm v=1}\ip v{(S+T)v}\le\lambda_i(S)+\lambda_j(T)$ を得る．
 \end{proof}
 
 \begin{corollary}[Cauchy の交錯定理]\label{cor:02-interlacing}
 \index{Cauchyのこうさくていり@Cauchy の交錯定理}%
-$A$ を $n$ 次 Hermite 行列，$B$ をその左上 $(n-1)$ 次部分とすると
+$n\ge2$ とし，$A$ を $n$ 次 Hermite 行列，$B$ をその左上 $(n-1)$ 次部分行列とすると
 \[
 \lambda_1(A)\ge\lambda_1(B)\ge\lambda_2(A)\ge\lambda_2(B)\ge\dots\ge\lambda_{n-1}(B)\ge\lambda_n(A).
 \]
 \end{corollary}
 \begin{proof}
-$W=\spn(e_1,\dots,e_{n-1})$（次元 $n-1$）の部分空間は $\K^n$ の部分空間でもあり，$B$ の二次形式は $A$ の $W$ への制限である．定理~\ref{thm:02-minmax} の第 1 式より $\lambda_k(B)=\max_{U\subset W,\,\dim U=k}\min_{v\in U,\,\norm v=1}\ip v{Av}\le\lambda_k(A)$ を得る．同様に第 2 式を次元 $n-1$ の空間 $W$ に適用すると $(n-1)-k+1=n-(k+1)+1$ ゆえ $\lambda_k(B)=\min_{U\subset W,\,\dim U=n-k}\max_{v\in U,\,\norm v=1}\ip v{Av}\ge\min_{U\subset\K^n,\,\dim U=n-k}\max_{v\in U,\,\norm v=1}\ip v{Av}=\lambda_{k+1}(A)$ が従う．
+$W=\spn(e_1,\dots,e_{n-1})$（次元 $n-1$）の部分空間は $\K^n$ の部分空間でもあり，$B$ の二次形式は $A$ の二次形式の $W$ への制限である．定理~\ref{thm:02-minmax} の第 1 式より
+\[
+\lambda_k(B)=\max_{\substack{U\subset W\\\dim U=k}}\ \min_{\substack{v\in U\\\norm v=1}}\ip v{Av}\le\lambda_k(A)
+\]
+を得る．同様に第 2 式を次元 $n-1$ の空間 $W$ に適用すると，$(n-1)-k+1=n-(k+1)+1$ ゆえ
+\[
+\lambda_k(B)=\min_{\substack{U\subset W\\\dim U=n-k}}\ \max_{\substack{v\in U\\\norm v=1}}\ip v{Av}\ge\min_{\substack{U\subset\K^n\\\dim U=n-k}}\ \max_{\substack{v\in U\\\norm v=1}}\ip v{Av}=\lambda_{k+1}(A)
+\]
+が従う．
 \end{proof}
 
 \begin{theorem}[Sylvester の判定法]\label{thm:02-sylvester-criterion}
@@ -79,11 +96,15 @@ Hermite 行列 $A\in M_n$ が正定値 $\Leftrightarrow$ すべての首座小�
 \begin{proof}
 ($\Rightarrow$) $A^{(k)}$ は $\spn(e_1,\dots,e_k)$ に制限した形式の行列で正定値なので，固有値はすべて正で行列式（固有値の積）は正．
 
-($\Leftarrow$) $n$ の帰納法．帰納法の仮定から $A^{(n-1)}$ は正定値．交錯定理により $\lambda_{n-1}(A)\ge\lambda_{n-1}(A^{(n-1)})>0$ なので $\lambda_1,\dots,\lambda_{n-1}>0$．$\det A=\prod\lambda_j>0$ から $\lambda_n>0$．
+($\Leftarrow$) $n$ の帰納法．$n=1$ は明らか．$n\ge2$ のとき，帰納法の仮定から $A^{(n-1)}$ は正定値．交錯定理により $\lambda_{n-1}(A)\ge\lambda_{n-1}(A^{(n-1)})>0$ なので $\lambda_1,\dots,\lambda_{n-1}>0$．$\det A=\prod\lambda_j>0$ から $\lambda_n>0$．
 \end{proof}
 
 \begin{example}[交錯定理と Sylvester の判定法の具体例]
-実対称行列 $A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$ の首座小行列式は $\det A^{(1)}=2>0$，$\det A^{(2)}=3>0$，$\det A^{(3)}=4>0$ であり，定理~\ref{thm:02-sylvester-criterion} により $A$ は正定値である．また $A^{(2)}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ の固有値は $3,1$ であるのに対し，$A$ の固有値は $2+\sqrt2,\,2,\,2-\sqrt2$ であり，系~\ref{cor:02-interlacing} の交錯関係 $2+\sqrt2>3>2>1>2-\sqrt2$ が具体的に成り立つ（図~\ref{fig:02-interlacing}）．
+実対称行列
+\[
+A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}
+\]
+の首座小行列式は $\det A^{(1)}=2>0$，$\det A^{(2)}=3>0$，$\det A^{(3)}=4>0$ であり，定理~\ref{thm:02-sylvester-criterion} により $A$ は正定値である．また $A^{(2)}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ の固有値は $3,1$ であるのに対し，$A$ の固有値は $2+\sqrt2,\,2,\,2-\sqrt2$ であり，系~\ref{cor:02-interlacing} の交錯関係 $2+\sqrt2>3>2>1>2-\sqrt2$ が確かめられる（図~\ref{fig:02-interlacing}）．
 \end{example}
 
 \begin{figure}[htbp]
@@ -110,15 +131,15 @@ Hermite 行列 $A\in M_n$ が正定値 $\Leftrightarrow$ すべての首座小�
   }
   \node[left, font=\footnotesize, red!75!black] at (0.3,-0.95) {$A^{(2)}$：};
 \end{tikzpicture}
-\caption{Cauchy の交錯定理（系~\ref{cor:02-interlacing}）の具体例．$3$ 次実対称行列 $A$ の固有値 $2\pm\sqrt2,\,2$（青丸）のあいだに左上 $2$ 次部分行列 $A^{(2)}$ の固有値 $1,\,3$（赤四角）が交互に配置される．}
+\caption{Cauchy の交錯定理（系~\ref{cor:02-interlacing}）の具体例．$3$ 次実対称行列 $A$ の固有値 $2\pm\sqrt2,\,2$（青丸）のあいだに左上 $2$ 次部分行列 $A^{(2)}$ の固有値 $1,\,3$（赤四角）が一つずつ入る．}
 \label{fig:02-interlacing}
 \end{figure}
 
-\begin{remark}[半正定値性に対する反例]
-半正定値性に対して「すべての首座小行列式が $\ge0$」という条件は十分ではない．たとえば $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ は首座小行列式が $\det A^{(1)}=0$，$\det A^{(2)}=0$ といずれも非負だが，固有値 $-1$ をもち半正定値でない（半正定値であるには左上だけでなく\textbf{すべての}主小行列式が非負である必要がある）．
+\begin{remark}[半正定値性の判定]
+「すべての首座小行列式が $\ge0$」は，半正定値であるための十分条件ではない．たとえば $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ は首座小行列式が $\det A^{(1)}=0$，$\det A^{(2)}=0$ といずれも非負だが，固有値 $-1$ をもち半正定値でない（半正定値であるには，左上だけでなく，同じ番号の行と列を選んで得られる小行列式（主小行列式）が\textbf{すべて}非負である必要がある）．
 \end{remark}
 
-ここからはパラメータ $\varepsilon$ を含む摂動 $H_0+\varepsilon V$ に対し，単純固有値と固有ベクトルの漸近展開（一次・二次摂動公式）およびパラメータ微分（Hellmann--Feynman の定理）を導出する．
+Weyl の不等式から，摂動 $H_0+\varepsilon V$ の固有値の動きは $O(\varepsilon)$ である．次に，単純な固有値について $\varepsilon$ の 1 次と 2 次の係数を求める．以下では摂動論の慣用に従い，$V$ は空間ではなく摂動の作用素を表す．
 
 \begin{theorem}[固有値の一次摂動]\label{thm:02-perturbation}
 $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1），$\psi$ を単位固有ベクトルとし，$V$ を自己共役とする．十分小さい $|\varepsilon|$ について $H_0+\varepsilon V$ は $\lambda$ の近くにただ一つの固有値 $\lambda(\varepsilon)$ をもち，
@@ -127,9 +148,9 @@ $H_0$ を自己共役，$\lambda$ をその\emph{単純}固有値（重複度 1�
 \]
 \end{theorem}
 \begin{proof}
-空間の次元 $n$ が $1$ ならば $H_0+\varepsilon V=\lambda+\varepsilon\ip\psi{V\psi}$ で主張は明らかなので，$n\ge2$ とする．$H_0$ が $\lambda$ 以外の固有値をもたなければ $H_0=\lambda I$ と $\lambda$ の単純性から $n=1$ となるので，$\lambda$ 以外の固有値があり，$\delta>0$ を $\lambda$ と他の固有値の距離とする．Weyl の不等式から $|\varepsilon|\norm V<\delta/2$ ならば $H_\varepsilon=H_0+\varepsilon V$ の固有値で $(\lambda-\delta/2,\lambda+\delta/2)$ にあるものは $\lambda_k(H_\varepsilon)$（$\lambda=\lambda_k(H_0)$ と同じ番号）ただ一つである．これを $\lambda(\varepsilon)$，単位固有ベクトルを $\psi_\varepsilon$ とする．
+空間の次元 $n$ が $1$ ならば $H_0+\varepsilon V=\lambda+\varepsilon\ip\psi{V\psi}$ で主張は明らかなので，$n\ge2$ とする．$\lambda$ は単純なので $H_0$ は他の固有値をもつ．$\delta>0$ を $\lambda$ と他の固有値の距離とする．Weyl の不等式から $|\varepsilon|\norm V<\delta/2$ ならば $H_\varepsilon=H_0+\varepsilon V$ の固有値で $(\lambda-\delta/2,\lambda+\delta/2)$ にあるものは $\lambda_k(H_\varepsilon)$（$\lambda=\lambda_k(H_0)$ と同じ番号）ただ一つである（$j\ne k$ では $|\lambda_j(H_\varepsilon)-\lambda|>\delta-\delta/2$）．これを $\lambda(\varepsilon)$，単位固有ベクトルを $\psi_\varepsilon$ とする．
 
-$Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\lambda(\varepsilon)$ は可逆で逆の作用素ノルムは $2/\delta$ 以下（$\psi^\perp$ 上の固有値は $\lambda(\varepsilon)$ から $\delta/2$ 以上離れる）である．$(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ に $Q$ を作用させると $\norm{Q\psi_\varepsilon}\le2|\varepsilon|\norm V/\delta=O(\varepsilon)$ を得る．位相を選んで $c\defeq\ip\psi{\psi_\varepsilon}\ge0$ とおくと，直交分解 $\psi_\varepsilon=c\psi+Q\psi_\varepsilon$ と $\norm{\psi_\varepsilon}=1$ より $c^2+\norm{Q\psi_\varepsilon}^2=1$ であるから，
+$Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\lambda(\varepsilon)$ は可逆で，その逆の作用素ノルムは $2/\delta$ 以下（$H_0$ の $\psi^\perp$ 上の固有値は $\lambda(\varepsilon)$ から $\delta/2$ 以上離れる）である．$(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ に $Q$（$H_0$ と可換）を作用させると $\norm{Q\psi_\varepsilon}\le2|\varepsilon|\norm V/\delta=O(\varepsilon)$ を得る．位相を選んで $c\defeq\ip\psi{\psi_\varepsilon}\ge0$ とおくと，直交分解 $\psi_\varepsilon=c\psi+Q\psi_\varepsilon$ と $\norm{\psi_\varepsilon}=1$ より $c^2+\norm{Q\psi_\varepsilon}^2=1$ であるから，
 \[
 1-c=\frac{1-c^2}{1+c}\le\norm{Q\psi_\varepsilon}^2=O(\varepsilon^2)
 \]
@@ -141,24 +162,34 @@ $Q$ を $\psi^\perp$ への直交射影とすると，$\psi^\perp$ 上で $H_0-\
 \begin{proposition}[単純固有値の二次摂動公式]\label{prop:02-perturbation-2nd}
 定理~\ref{thm:02-perturbation} の設定において，$H_0$ の正規直交固有基底 $H_0\psi_j=\lambda_j\psi_j$（$j=1,\dots,n$，$\lambda=\lambda_k$，$\psi=\psi_k$）をとり，固有値 $\lambda(\varepsilon)$ に属する $H_0+\varepsilon V$ の単位固有ベクトル $\psi_\varepsilon$ を $\ip\psi{\psi_\varepsilon}\ge0$ となるように選ぶと，$\varepsilon\to0$ において固有ベクトルの 1 次展開と固有値の 2 次展開
 \[
-\psi_\varepsilon=\psi-\varepsilon\sum_{j\ne k}\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}\psi_j+O(\varepsilon^2),\qquad
-\lambda(\varepsilon)=\lambda+\varepsilon\ip\psi{V\psi}+\varepsilon^2\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^3)
+\begin{aligned}
+\psi_\varepsilon&=\psi+\varepsilon\sum_{j\ne k}\frac{\ip{\psi_j}{V\psi}}{\lambda-\lambda_j}\psi_j+O(\varepsilon^2),\\
+\lambda(\varepsilon)&=\lambda+\varepsilon\ip\psi{V\psi}+\varepsilon^2\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^3)
+\end{aligned}
 \]
-が成り立つ．とくに最小固有値（基底状態 $k=n$）に対する 2 次の補正はつねに $\le0$ であり，最大固有値（$k=1$）に対する 2 次の補正はつねに $\ge0$ である．
+が成り立つ．とくに 2 次の補正は，最小固有値（基底状態，$k=n$）ではつねに $\le0$，最大固有値（$k=1$）ではつねに $\ge0$ である．
 \end{proposition}
 \begin{proof}
-$n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ かつ $\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，$\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda_j-\lambda}+O(\varepsilon^2)$ を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ より $Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ および $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$ の展開が従う．
+$n=1$ なら和が空となり自明であるから $n\ge2$ とする．定理~\ref{thm:02-perturbation} の証明の記号 $c(\varepsilon)\defeq\ip\psi{\psi_\varepsilon}=1+O(\varepsilon^2)$，$\norm{\psi_\varepsilon-\psi}=O(\varepsilon)$，$|\lambda(\varepsilon)-\lambda|\le|\varepsilon|\norm V$，および固有方程式 $(H_0-\lambda(\varepsilon))\psi_\varepsilon=-\varepsilon V\psi_\varepsilon$ を用いる．各 $j\ne k$ に対し $\psi_j$ との内積をとると $(\lambda_j-\lambda(\varepsilon))\ip{\psi_j}{\psi_\varepsilon}=-\varepsilon\ip{\psi_j}{V\psi_\varepsilon}$ である．$|\lambda_j-\lambda(\varepsilon)|\ge\delta/2$ より $\frac{1}{\lambda_j-\lambda(\varepsilon)}=\frac{1}{\lambda_j-\lambda}+O(\varepsilon)$ であり，$\ip{\psi_j}{V\psi_\varepsilon}=\ip{\psi_j}{V\psi}+O(\varepsilon)$ であるから，
+\[
+\ip{\psi_j}{\psi_\varepsilon}=\varepsilon\frac{\ip{\psi_j}{V\psi}}{\lambda-\lambda_j}+O(\varepsilon^2)
+\]
+を得る．これと $c(\varepsilon)=1+O(\varepsilon^2)$ を $\psi_\varepsilon=c(\varepsilon)\psi+Q\psi_\varepsilon$，$Q\psi_\varepsilon=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\psi_j$ に代入すれば，$\psi_\varepsilon$ の 1 次展開が得られる．
 
 さらに $\bigl(\lambda(\varepsilon)-\lambda\bigr)c(\varepsilon)=\varepsilon\ip\psi{V\psi_\varepsilon}=\varepsilon c(\varepsilon)\ip\psi{V\psi}+\varepsilon\ip\psi{V Q\psi_\varepsilon}$ に上を代入し，$V^*=V$ より $\ip\psi{V\psi_j}=\overline{\ip{\psi_j}{V\psi}}$ に注意すると
 \[
-\ip\psi{V Q\psi_\varepsilon}=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\ip\psi{V\psi_j}=-\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda_j-\lambda}+O(\varepsilon^2)=\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^2)
+\ip\psi{V Q\psi_\varepsilon}=\sum_{j\ne k}\ip{\psi_j}{\psi_\varepsilon}\ip\psi{V\psi_j}=\varepsilon\sum_{j\ne k}\frac{|\ip{\psi_j}{V\psi}|^2}{\lambda-\lambda_j}+O(\varepsilon^2)
 \]
 となり，両辺を $c(\varepsilon)=1+O(\varepsilon^2)$ で割れば $\lambda(\varepsilon)$ の 2 次展開が得られる．符号は $\lambda_n-\lambda_j<0$，$\lambda_1-\lambda_j>0$ による．
 \end{proof}
 
+\begin{remark}
+縮退した固有値（重複度 $\ge2$）では，固有空間への直交射影を $P$ として，1 次の補正は $PVP$ を固有空間に制限した作用素の固有値で与えられる（例は演習~\ref{ex:02-s10-degenerate}，一般論は \chref{ch:60b} 命題~\ref{prop:60b-rs-series}(3)）．非 Hermite な摂動では固有値は $\varepsilon$ について Lipschitz 連続とは限らない（\S\ref{sec:02-5} の注意）．
+\end{remark}
+
 \begin{proposition}[Hellmann--Feynman の定理（有限次元版）]\label{prop:02-hellmann-feynman}
 \index{Hellmann-Feynmanのていり@Hellmann--Feynman の定理}%
-開区間 $I\subset\R$ 上の自己共役作用素族 $H(t)\in\End(V)$（表現行列の成分が $t$ について微分可能）について，固有値 $\lambda(t)\in\R$ と単位固有ベクトル $\psi(t)\in V$（$H(t)\psi(t)=\lambda(t)\psi(t)$，$\norm{\psi(t)}=1$）が点 $t\in I$ で微分可能ならば，
+開区間 $I\subset\R$ 上の自己共役作用素の族 $H(t)$（表現行列の成分が $t$ について微分可能）について，固有値 $\lambda(t)$ と単位固有ベクトル $\psi(t)$（$H(t)\psi(t)=\lambda(t)\psi(t)$，$\norm{\psi(t)}=1$）が点 $t\in I$ で微分可能ならば，
 \[
 \lambda'(t)=\ip{\psi(t)}{H'(t)\psi(t)}
 \]
@@ -173,12 +204,8 @@ $\lambda(t)=\ip{\psi(t)}{H(t)\psi(t)}$ を $t$ で微分すると（正規直交
 となる．$\ip{\psi(t)}{\psi(t)}=1$ を微分すれば $\ip{\psi'(t)}{\psi(t)}+\ip{\psi(t)}{\psi'(t)}=0$ であるから $\lambda'(t)=\ip{\psi(t)}{H'(t)\psi(t)}$．
 \end{proof}
 
-\begin{remark}
-縮退した固有値（重複度 $\ge2$）では，一次の補正は $V$ を固有空間に制限した行列の固有値で与えられる（演習~\ref{ex:02-s10-degenerate}）．非 Hermite な摂動では固有値は $\varepsilon$ について Lipschitz 連続とは限らない（\S\ref{sec:02-5} の注意）．
-\end{remark}
-
-\begin{physics}[変分法・二次摂動の準位反発と分子間力]
-量子力学の近似解法（\chref{ch:59}）において，Rayleigh の原理（命題~\ref{prop:02-rayleigh}）は任意の試行波動関数 $\psi$ に対するエネルギー期待値 $R_H(\psi)$ が基底状態エネルギーの上界を与えること（Ritz の変分原理）の根拠となる．また二次摂動公式（命題~\ref{prop:02-perturbation-2nd}）は，非縮退な基底状態のエネルギーが 2 次補正によってつねに引き下げられること，および近接する 2 準位が摂動によって互いに押し広げられること（準位反発；章末演習~\ref{ex:02-s99-level-repulsion}）を示す．さらに Hellmann--Feynman の定理（命題~\ref{prop:02-hellmann-feynman}）は，原子核座標 $t$ をパラメータとする電子 Hamiltonian $H(t)$ において，原子核に働く力 $-\lambda'(t)$ がハミルトニアン微分の期待値 $-\ip{\psi(t)}{H'(t)\psi(t)}$ で直接計算できることを保証する．
+\begin{physics}[変分法・準位反発・原子核に働く力]
+量子力学の近似解法（\chref{ch:59}）において，Rayleigh の原理（命題~\ref{prop:02-rayleigh}）は任意の試行波動関数 $\psi$ に対するエネルギー期待値 $R_H(\psi)$ が基底状態エネルギーの上界を与えること（Ritz の変分原理）の根拠となる．また二次摂動公式（命題~\ref{prop:02-perturbation-2nd}）は，非縮退な基底状態のエネルギーへの 2 次補正が $0$ 以下であること，および近接する 2 準位が互いに及ぼす 2 次補正が両者の間隔を広げる向きに働くこと（準位反発；章末演習~\ref{ex:02-s99-level-repulsion}）を示す．さらに，原子核の位置 $t$ を固定したときの Hamiltonian を $H(t)$ とすると，Hellmann--Feynman の定理（命題~\ref{prop:02-hellmann-feynman}）により，原子核に働く力 $-\lambda'(t)$ は期待値 $-\ip{\psi(t)}{H'(t)\psi(t)}$ で計算できる．
 \end{physics}
 
 \subsection*{\S\ref{sec:02-10} の演習}
@@ -187,12 +214,12 @@ $\lambda(t)=\ip{\psi(t)}{H(t)\psi(t)}$ を $t$ で微分すると（正規直交
 $L_n=(2\delta_{ij}-\delta_{|i-j|,1})_{i,j=1}^n$（一次元格子の離散 Laplacian）の固有値が $2-2\cos\frac{k\pi}{n+1}$（$k=1,\dots,n$）であることを示し，正定値性を Sylvester の判定法でも確かめよ．
 \end{exercise}
 \begin{solution}
-$v_j=\sin\frac{jk\pi}{n+1}$ について $-v_{j-1}+2v_j-v_{j+1}=(2-2\cos\frac{k\pi}{n+1})v_j$（加法定理；$v_0=v_{n+1}=0$）．首座小行列式 $D_k$ は，隣接成分が $-1$ でも第 1 列での展開から同じ漸化式 $D_k=2D_{k-1}-D_{k-2}$ を満たす（あるいは $\mathrm{diag}((-1)^j)$ による相似で演習~\ref{ex:02-s3-compute} の行列に移る）ので，$D_k=k+1>0$．
+$v_j=\sin\frac{jk\pi}{n+1}$ について $-v_{j-1}+2v_j-v_{j+1}=(2-2\cos\frac{k\pi}{n+1})v_j$（加法定理から $v_{j-1}+v_{j+1}=2\cos\frac{k\pi}{n+1}\,v_j$；$v_0=v_{n+1}=0$）で，$v_1\ne0$ である．$\cos$ は $[0,\pi]$ で狭義単調減少なので，$k=1,\dots,n$ について得られる $n$ 個の固有値は相異なり，これですべてである．首座小行列式 $D_k$ は，隣接成分が $-1$ でも第 1 列での展開から同じ漸化式 $D_k=2D_{k-1}-D_{k-2}$ を満たす（あるいは $\mathrm{diag}((-1)^j)$ による相似で演習~\ref{ex:02-s3-compute} の行列に移る）ので，$D_1=2$, $D_2=3$ から $D_k=k+1>0$．
 \end{solution}
 
 \begin{exercise}\label{ex:02-s10-degenerate}
-$H_0=\mathrm{diag}(0,0,1)$, $V=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}$ について $H_0+\varepsilon V$ の $0$ 付近の固有値を求め，縮退した固有値の一次摂動が $V$ の固有空間への制限の固有値 $\pm1$ で与えられることを確かめよ．
+$H_0=\mathrm{diag}(0,0,1)$, $V=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}$ について $H_0+\varepsilon V$ の $0$ 付近の固有値を求め，縮退した固有値の一次摂動が，$V$ から固有空間 $\spn(e_1,e_2)$ の部分を取り出した行列の固有値 $\pm1$ で与えられることを確かめよ．
 \end{exercise}
 \begin{solution}
-左上 $2\times2$ ブロック $\varepsilon\begin{pmatrix}0&1\\1&0\end{pmatrix}$ の固有値 $\pm\varepsilon$．
+左上 $2\times2$ ブロック $\varepsilon\begin{pmatrix}0&1\\1&0\end{pmatrix}$ の固有値は $\pm\varepsilon$ である（残りの固有値は $1$）．$V$ の同じ $2\times2$ ブロックの固有値は $\pm1$ なので，1 次の補正 $\varepsilon\cdot(\pm1)$ と一致する．
 \end{solution}
