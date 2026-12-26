@@ -2586,3 +2586,129 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch85/s06` は Cauchy--Binet の公式を名前だけで使うので `prop:02-cauchy-binet` を，`ch28/s02` は `rem:02-det-ring` を引ける．`ch03`・`ch05`・`ch08` の章末の M20 の説明は要確認（M20 は「線形独立」を使い，慣性主軸はない）
 - **次セッション開始地点**: `ch03` の Agent 2 から開始
+
+### Batch 128: `ch03/s00.tex`・`s01.tex`・`s99.tex`（導入・$\R^n$ の位相・章末．Gemini の Batch 13・19 の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 26 行；`s01`: 458 行，labels 31；`s99`: 237 行，labels 11）．新設ラベル：なし
+- **主な修正**: `s00`：「逆関数定理を縮小写像の原理から証明」は `s04` と合わない／連結性：同じ折れ線の議論が二つの命題にあった → `prop:03-connected`（`prop:03-conn-path`）一つに／「有界」の定義がなかった／章末：慣性テンソル・Aharonov--Bohm 効果の参照先，$\operatorname{rot}F=0$ と保存力の仮定，拘束力と乗数，平衡点は極値点とは限らない／`ex:03-s99-green-3rd`：くり抜き領域での発散定理の根拠／M20 の用語についての記述が事実と違った／`ex:03-counter-iterated`・`ex:03-s99-cutoff`：本文と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 129: `ch03/s02.tex`・`ch03/s03.tex`（全微分・高階微分と極値．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s02`: 354 行，labels 21；`s03`: 370 行，labels 19）．新設ラベル：`cor:03-Ck-compose`
+- **主な修正**: $C^k$ 級写像の合成（`s04` が使う）が述べられていなかった／`prop:03-multi-leibniz`：$fg\in C^k$ の証明／`thm:03-taylor`：Peano 型を主張に入れて証明と合わせた／狭義凸の定義と Hesse 行列による判定（`ch09`・`ch47` が使う）／鞍点の定義が例 $x^2-y^4$ に合わなかった／`ex:03-convex-examples`(2)：自由エネルギーは凸ではない（符号）／最急方向・等位集合の仮定／不安定性の注意の「負定値または不定値」
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 130: `ch03/s04.tex`（逆関数定理・陰関数定理・Lagrange．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s04`: 548 行，labels 26）．新設ラベル：`ex:03-implicit-eigen`．削除したラベル：`fig:03-legendre`（`fig:01-legendre` と同じ図で，ほかから参照なし）
+- **主な修正**: 冒頭の「$f'(a)\ne0$ なら狭義単調」に $C^1$ の仮定／`fig:03-implicit` の説明の $x$ と $y$ が逆／`rem:03-figure-eight`：部分多様体でないことの論証が不足／`thm:03-rank-theorem`：近傍のとり方，(1)(2) は階数一定の仮定なしで成り立つ／`cor:03-open-map`：$C^k$ 微分同相の主張／拘束系の釣合いは極値条件ではなく微分が $0$／`fig:03-lagrange`：等高線が接するための条件，曲線の係数／単純固有値の滑らかさの例を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 131: `ch03/s05.tex`・`ch03/s06.tex`（線積分・Riemann 積分と Fubini．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 403 行，labels 20；`s06`: 391 行，labels 20）．新設ラベル：`cor:03-leibniz-params`
+- **主な修正**: 積分記号下の微分：`ch01` と同じ証明を引用に替え，多変数のパラメータの系を追加（`s08`・`ch18` が使う）／`prop:03-frenet`：弧長表示が $C^3$ 級である理由／`def:03-jordan`：矩形のとり方によらない理由，「不連続点は $\partial E$」→「$\partial E$ に含まれる」／`prop:03-improper-rn`：Jordan 可測集合上の積分との一致 (3)，近似増大列の存在の証明／`prop:03-int-mvt-rn`：中間値の定理の引用先／反例 `cex:03-improper-fubini-fail` を Fubini の定理の後へ／`fig:03-homotopy-line` の説明の論理
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 132: `ch03/s07.tex`（変数変換公式．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s07`: 520 行，labels 21）．新設ラベル：なし
+- **主な修正**: 本文を約 25% 短縮（1 の分割の補題は `s03` の引用に，同じ計算の例を統合）／`cor:03-lowdim-null`：部分多様体の場合の証明がなかった／`prop:03-radial-int`：球の Jordan 可測性を示す前に体積を使っていた／$D_R$，$B_R$ が未定義／`cor:03-linear-jordan`：平行体の体積を追加（`ch02/s03` の案内もこれに合わせた）／Liouville の定理の参照先／`fig:03-jacobian-coords`：$r\Delta\theta$ の位置，`fig:03-cov-jacobian-geom`：像が接していなかった／`ex:03-gauss`：`ch01` の系と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 133: `ch03/s08.tex`（ベクトル解析．再校閲）【ch03 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch03`）
+- **Open Issues (ch03)**: 0 件（API で実測確認済み）
+- **Base Commit**: 84da13b（`review/claude-ch02` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch03_calculus_several_variables.tex`)**: 略解込み（103 ページ）・略解なし（92 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 13 点を画像で確認．`STATIC_CHECK_OK`（`s08`: 757 行，labels 23）．新設ラベル：なし
+- **主な修正**: 基本領域：四面体は条件を満たすのに「当てはまらない」としていた／`thm:03-green`：円板・楕円が仮定に合わないのに使われていた → 仮定を広げて証明／`prop:03-vector-identities`：$C^1$ と $C^2$ の仮定／`prop:03-gluing-div`(3)：くり抜き領域の証明の根拠がなかった → カットオフ関数で証明／`prop:03-surface-reparam`：球座標どうしの比較に使える形に／`thm:03-harmonic`(1)：Neumann の一意性は直方体と球に限定／`prop:03-green-identities`：点を除いた領域での等式を明記／`ex:03-s8-flux`：本文と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch04/s09` 冒頭の「一般の次元」は「3 次元」が正確．`ch03`〜`ch08` 章末の M20 の説明は順に確認する．`s99` の「標準的な教科書」にある B24（Lieb--Loss）は多変数の微分積分の本ではないかもしれない（著者の判断）
+- **次セッション開始地点**: `ch04` の Agent 2 から開始
