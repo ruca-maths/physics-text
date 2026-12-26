@@ -1,21 +1,19 @@
 \section{環・体・加群・代数とその表現}\label{sec:07-2}
 
-本節では，環・イデアル・整域と体上の多項式環を整備したのち，左加群・$\K$-代数およびその表現を導入し，Schur の補題・Maschke の定理・可換群の既約表現の分類を証明する．
-
 \subsection{環とイデアル}
 
 群では演算が一つであったが，多項式や行列・作用素のように加法と乗法の二つの演算を備えた構造を扱うには，環とイデアルの言葉が必要になる．
 
 \begin{definition}[環・イデアル]\label{def:07-ring}
-\index{かん@環}\index{かかんかん@可換環}\index{たい@体}\index{かんじゅんどうけい@環準同型}\index{いである@（両側）イデアル}\index{じょうよかん@剰余環}%
+\index{かん@環}\index{かんじゅんどうけい@環準同型}\index{いである@（両側）イデアル}\index{じょうよかん@剰余環}%
 \begin{itemize}
-\item \textbf{環・可換環・体}：\textbf{環} $R$ は加法について可換群で，結合的な乗法と乗法単位元 $1$ をもち分配法則 $a(b+c)=ab+ac$, $(a+b)c=ac+bc$ を満たすものをいう．乗法が可換（$ab=ba$）な環を\textbf{可換環}といい（\chref{ch:00} 定義~\ref{def:00-ring-field}），可換環で $1\ne0$ かつ $0$ 以外の元が乗法逆元をもつものを\textbf{体}という．
+\item \textbf{環}：加法について可換群で，結合的な乗法と乗法単位元 $1$ をもち，分配法則 $a(b+c)=ab+ac$, $(a+b)c=ac+bc$ を満たすものを\textbf{環}という．乗法が可換なものが \chref{ch:00} 定義~\ref{def:00-ring-field} の可換環であり，体も同定義のとおりとする．
 \item \textbf{（両側）イデアル・剰余環}：加法群 $(R,+)$ の部分群 $I\subset R$ が
 \[
 a\in R,\ x\in I\ \Longrightarrow\ ax\in I,\ xa\in I
 \]
-を満たすとき\textbf{（両側）イデアル}といい，このとき $R/I$ は $(a+I)(b+I)=ab+I$ で環になる（\textbf{剰余環}）．実際，代表元を取り替えた積 $(a+x)(b+y)=ab+(ay+xb+xy)$（$x,y\in I$）が再び $ab+I$ に収まるために，任意の $R$ の元を左右から掛けても $I$ に吸収されるという条件がちょうど必要になる．
-\item \textbf{環準同型・同型}：環の間の写像 $\phi\colon R\to S$ が $\phi(a+b)=\phi(a)+\phi(b)$，$\phi(ab)=\phi(a)\phi(b)$，$\phi(1_R)=1_S$ を満たすとき\textbf{環準同型}といい，全単射な環準同型を環の\textbf{同型}（$R\cong S$）という．
+を満たすとき\textbf{（両側）イデアル}といい，このとき $R/I$ は $(a+I)(b+I)=ab+I$ で環になる（\textbf{剰余環}；可換環では \chref{ch:00} の商環）．実際，代表元を取り替えた積は $(a+x)(b+y)=ab+(ay+xb+xy)\in ab+I$（$x,y\in I$）である．
+\item \textbf{環準同型・同型}：環の間の写像 $\phi\colon R\to S$ が $\phi(a+b)=\phi(a)+\phi(b)$，$\phi(ab)=\phi(a)\phi(b)$，$\phi(1_R)=1_S$ を満たすとき\textbf{環準同型}といい，全単射な環準同型を環の\textbf{同型}（$R\cong S$）という．核 $\ker\phi$ は両側イデアルであり，両側イデアル $I\subset\ker\phi$ について定理~\ref{thm:07-iso} の写像 $R/I\to S$, $a+I\mapsto\phi(a)$ は積と $1$ も保つので環準同型である．とくに $R/\ker\phi\cong\phi(R)$ が環として成り立つ．
 \end{itemize}
 \end{definition}
 
@@ -23,7 +21,7 @@ a\in R,\ x\in I\ \Longrightarrow\ ax\in I,\ xa\in I
 \index{せいいき@整域}\index{れいいんし@零因子}\index{たんこういである@単項イデアル}\index{たんこういであるせいいき@単項イデアル整域}\index{きやくたこうしき@既約多項式}%
 \begin{itemize}
 \item \textbf{整域}：$1\ne0$ かつ零因子をもたない（$ab=0\Rightarrow a=0$ または $b=0$）可換環を\textbf{整域}という．
-\item \textbf{単項イデアル・単項イデアル整域}：可換環 $R$ の元 $a_1,\dots,a_k$ が生成する（それらを含む最小の）イデアル $a_1R+\dots+a_kR$ を $(a_1,\dots,a_k)$ と書き，特に $1$ 元で生成されるイデアル $(a)=aR$ を\textbf{単項イデアル}という．すべてのイデアルが単項イデアルである整域を\textbf{単項イデアル整域}という．
+\item \textbf{単項イデアル・単項イデアル整域}：可換環 $R$ の元 $a_1,\dots,a_k$ が生成する（それらを含む最小の）イデアル $a_1R+\dots+a_kR$ を $(a_1,\dots,a_k)$ と書き，とくに $1$ 元で生成されるイデアル $(a)=aR$ を\textbf{単項イデアル}という．すべてのイデアルが単項イデアルである整域を\textbf{単項イデアル整域}という．例えば $\Z$ がそうである（$0$ でないイデアルは，それに属する最小の正の整数 $n$ で割った余りを考えると $n\Z$ に等しい）．
 \item \textbf{既約多項式}：体 $\K$ 上の多項式 $m\in\K[x]$（$\deg m\ge1$）が $m=gh$（$g,h\in\K[x]$）と分解されるならば必ず $\deg g=0$ または $\deg h=0$（定数）となるとき，$m$ を\textbf{既約}（\textbf{既約多項式}）という．
 \end{itemize}
 \end{definition}
@@ -32,26 +30,26 @@ a\in R,\ x\in I\ \Longrightarrow\ ax\in I,\ xa\in I
 体 $\K$ 上の多項式環 $\K[x]$ の任意のイデアル $I\ne0$ は，ただ一つのモニック多項式 $m$ により $I=m\K[x]$ と書ける（単項イデアル整域）．$m$ が既約ならば $\K[x]/(m)$ は体である．
 \end{proposition}
 \begin{proof}
-$\K[x]$ は体 $\K$ 上の多項式環なので，非零元の最高次係数の積が $0$ にならず整域である（また $I=0$ は $0$ で生成される単項イデアルである）．$I\ne0$ に対し，$I$ の $0$ でない元のうち次数が最小のものを一つ選び，その最高次係数の逆元を掛けることで次数最小のモニック多項式 $m\in I$ を得る．任意の $f\in I$ を $m$ で割って $f=qm+r$（$r=0$ または $\deg r<\deg m$，\chref{ch:02} 命題~\ref{prop:02-polynomial}(1)）と書くと $r=f-qm\in I$ となる．$r\ne0$ ならば $m$ の次数最小性に反するので $r=0$，すなわち $f=qm\in m\K[x]$ となり $I=m\K[x]$ を得る．一意性について，$I=m_1\K[x]=m_2\K[x]$ を満たす二つのモニック多項式 $m_1,m_2$ は互いに割り切るため $m_1=cm_2$（$c\in\K\setminus\{0\}$）と書け，最高次係数の比較より $c=1$，すなわち $m_1=m_2$ である．
+$0$ でない多項式の積は $0$ でないので，$\K[x]$ は整域である．$I=m\K[x]$ となるモニック多項式 $m$ の存在は \chref{ch:02} 命題~\ref{prop:02-polynomial}(2) による．$m_1\K[x]=m_2\K[x]$（$m_1,m_2$ はモニック）ならば，$m_1,m_2$ は互いに割り切るので定数倍の違いしかなく，最高次係数の比較より $m_1=m_2$ である．
 
-後半を示す．$m$ が既約ならば $\deg m\ge1$ なので $1\notin(m)$ であり，$\K[x]/(m)$ において $1\ne0$ である．$f\notin(m)$ とすると，前半よりイデアル $(f,m)$ はあるモニック多項式 $d$ により $(f,m)=(d)$ と書ける．$m\in(d)$ より $d\mid m$ であり，$m$ の既約性から $\deg d=0$ または $\deg(m/d)=0$（すなわち $(d)=(m)$）であるが，$f\in(d)\setminus(m)$ より $(d)\ne(m)$ なので $\deg d=0$，よってモニック性から $d=1$ である．したがって $1\in(f,m)$ となり，$1=af+bm$ を満たす $a,b\in\K[x]$ が存在し，$(a+(m))(f+(m))=1+(m)$ を得る．
+$m$ を既約とする．$\deg m\ge1$ より $1\notin(m)$ なので，$\K[x]/(m)$ において $1\ne0$ である．$f\notin(m)$ とすると，$f$ と $m$ の共通の約数は，$m$ の既約性から定数または $m$ の定数倍であるが，後者は $m\nmid f$ に反する．よって $f$ と $m$ は互いに素で，同命題 (3) より $af+bm=1$ となる $a,b\in\K[x]$ が存在し，$(a+(m))(f+(m))=1+(m)$ である．
 \end{proof}
 
 \begin{example}\label{ex:07-poly-quotient}
-$\R[x]/(x^2+1)\cong\C$（$x\mapsto\ii$）．行列 $A$ の最小多項式は $\{f\st f(A)=0\}$ というイデアルの生成元である（\chref{ch:02} \S\ref{sec:02-4}）．一方，$m$ が既約でない場合，例えば $m(x)=x^2-1$ のとき $\R[x]/(x^2-1)$ では $(x-1+(m))(x+1+(m))=0$（いずれも非零元）となって零因子が現れるため，体（さらには整域）にならない．
+$\R[x]/(x^2+1)\cong\C$（$x\mapsto\ii$）．行列 $A$ の最小多項式は $\{f\st f(A)=0\}$ というイデアルのモニックな生成元である（\chref{ch:02} \S\ref{sec:02-4}）．一方，$m$ が既約でない場合，例えば $m(x)=x^2-1$ のとき $\R[x]/(x^2-1)$ では $(x-1+(m))(x+1+(m))=0$（いずれも非零元）となって零因子が現れるため，体（さらには整域）にならない．
 \end{example}
 
 \subsection{加群と代数}
 
-抽象的な群や代数を線形空間上の線形作用素として具体的に実現し，線形代数の道具を適用できるようにする仕組みが表現であり，表現同士の構造を保つ線形写像が絡作用素である．
+抽象的な群や代数を線形空間上の線形作用素として具体的に実現し，線形代数の道具を適用できるようにする仕組みが表現であり，二つの表現の間の，作用と両立する線形写像が絡作用素である．
 
 \begin{definition}[加群・代数・表現]\label{def:07-module-algebra-rep}
-\index{ひだりあーるかぐん@左 $R$ 加群}\index{けーだいすう@（結合的）$\K$-代数}\index{だいすうじゅんどうけい@代数準同型}\index{ひょうげん@表現}\index{ぶぶんひょうげん@部分表現}\index{きやく@既約}\index{らくさようそ@絡作用素}\index{ひょうげんのどうけい@表現の同型}\index{ゆにたりひょうげん@ユニタリ表現}\index{じめいひょうげん@自明表現}%
+\index{ひだりあーるかぐん@左 $R$ 加群}\index{ぶぶんかぐん@部分加群}\index{かぐんのじゅんどうけい@加群の準同型}\index{けーだいすう@（結合的）$\K$-代数}\index{だいすうじゅんどうけい@代数準同型}\index{ひょうげん@表現}\index{ぶぶんひょうげん@部分表現}\index{きやく@既約}\index{らくさようそ@絡作用素}\index{ひょうげんのどうけい@表現の同型}\index{ゆにたりひょうげん@ユニタリ表現}\index{じめいひょうげん@自明表現}%
 \begin{itemize}
-\item \textbf{左 $R$ 加群}：可換群 $M$ と作用 $R\times M\to M$ の組で，任意の $a,b\in R$, $m,m'\in M$ に対し $a(m+m')=am+am'$, $(a+b)m=am+bm$, $(ab)m=a(bm)$, $1m=m$ を満たすものをいう．体上の加群は線形空間である．
+\item \textbf{左 $R$ 加群}：可換群 $M$ と作用 $R\times M\to M$ の組で，任意の $a,b\in R$, $m,m'\in M$ に対し $a(m+m')=am+am'$, $(a+b)m=am+bm$, $(ab)m=a(bm)$, $1m=m$ を満たすものをいう．体上の加群は線形空間である．$R$ の作用で閉じた部分群を\textbf{部分加群}，$f(am)=af(m)$ を満たす加法群の準同型 $f$ を\textbf{加群の準同型}といい，直和と商は線形空間の場合と同様に定める．
 \item \textbf{（結合的）$\K$-代数}：$\K$-線形空間 $A$ で，双線形写像（各変数について線形な写像）$A\times A\to A$ による結合的な積と単位元 $1_A$ をもつものをいう．二つの $\K$-代数 $A,B$ の間の線形写像 $\phi\colon A\to B$ で $\phi(ab)=\phi(a)\phi(b)$ かつ $\phi(1_A)=1_B$ を満たすものを\textbf{代数準同型}という．
-\item \textbf{表現・部分表現・既約}：$\K$-線形空間 $V$ に対し，代数の\textbf{表現}とは代数準同型 $\rho\colon A\to\End(V)$ をいい，群の表現とは群準同型 $\rho\colon G\to\GL(V)$ をいう（ここで $\GL(V)$ は $V$ 上の可逆な線形作用素全体のなす群）．$\rho$ で不変な部分空間を\textbf{部分表現}といい，$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を\textbf{既約}という．
-\item \textbf{絡作用素・同型・ユニタリ表現・自明表現}：表現の間の\textbf{絡作用素}とは $T\rho_1(a)=\rho_2(a)T\ (\forall a)$（群表現では $T\rho_1(g)=\rho_2(g)T$）を満たす線形写像 $T$ をいい（図~\ref{fig:07-intertwiner}），全単射な絡作用素を\textbf{表現の同型}という．内積空間 $V$ 上の群表現 $\rho$ で，各 $\rho(g)$ がユニタリ作用素（\chref{ch:02} 定義~\ref{def:02-operator-types}）であるものを\textbf{ユニタリ表現}，すべての $g\in G$ に $\id_V$ を対応させる表現（特に $V=\K$ の 1 次元表現）を\textbf{自明表現}という．
+\item \textbf{表現・部分表現・既約}：$\K$-線形空間 $V$ に対し，代数の\textbf{表現}とは代数準同型 $\rho\colon A\to\End(V)$ をいい，群の表現とは群準同型 $\rho\colon G\to\GL(V)$ をいう（ここで $\GL(V)$ は $V$ 上の可逆な線形作用素全体のなす群）．$A$ の表現は，$av\defeq\rho(a)v$ により左 $A$ 加群と同じものである．$\rho$ で不変な部分空間を\textbf{部分表現}といい，$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を\textbf{既約}という．
+\item \textbf{絡作用素・同型・ユニタリ表現・自明表現}：表現の間の\textbf{絡作用素}とは $T\rho_1(a)=\rho_2(a)T\ (\forall a)$（群表現では $T\rho_1(g)=\rho_2(g)T$）を満たす線形写像 $T$ をいい（図~\ref{fig:07-intertwiner}），全単射な絡作用素を\textbf{表現の同型}という．有限次元内積空間 $V$ 上の群表現 $\rho$ で，各 $\rho(g)$ がユニタリ作用素（\chref{ch:02} 定義~\ref{def:02-operator-types}）であるものを\textbf{ユニタリ表現}，すべての $g\in G$ に $\id_V$ を対応させる表現（とくに $V=\K$ の 1 次元表現）を\textbf{自明表現}という．
 \end{itemize}
 \end{definition}
 
@@ -61,49 +59,49 @@ $\R[x]/(x^2+1)\cong\C$（$x\mapsto\ii$）．行列 $A$ の最小多項式は $\{
 V_1 \arrow[r,"T"] \arrow[d,"\rho_1(a)"'] & V_2 \arrow[d,"\rho_2(a)"] \\
 V_1 \arrow[r,"T"'] & V_2
 \end{tikzcd}
-\caption{表現の間の絡作用素 $T\colon V_1\to V_2$ の可換図式（定義~\ref{def:07-module-algebra-rep}）：任意の作用元 $a$（群表現では $g\in G$）に対し $T\circ\rho_1(a)=\rho_2(a)\circ T$ が成り立つ．}
+\caption{表現の間の絡作用素 $T\colon V_1\to V_2$ の可換図式（定義~\ref{def:07-module-algebra-rep}）：任意の $a\in A$（群表現では $g\in G$）に対し $T\circ\rho_1(a)=\rho_2(a)\circ T$ が成り立つ．}
 \label{fig:07-intertwiner}
 \end{figure}
 
 \begin{example}\label{ex:07-algebras}
 \index{ぐんだいすう@群代数}\index{しげんすうしゃたい@四元数斜体}\index{しゃたい@斜体}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 自己準同型代数 $\End(V)$ および行列代数 $M_n(\K)$．
 \item \textbf{群代数} $\K[G]$（$G$ の元の形式的な有限一次結合 $\sum_{g\in G}c_g g$ の空間に積 $(\sum a_g g)(\sum b_h h)=\sum_{g,h}a_g b_h(gh)$ を入れた $\K$-代数）：$G$ の表現と $\K[G]$ の表現は一対一に対応する．
-\item \textbf{四元数斜体} $\mathbb H=\{a+b\mathrm i+c\mathrm j+d\mathrm k\st a,b,c,d\in\R\}$（$\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1$，したがって $\mathrm{ij}=-\mathrm{ji}=\mathrm k$ 等）は非可換な $\R$-代数である．共役 $\bar q\defeq a-b\mathrm i-c\mathrm j-d\mathrm k$ と\textbf{ノルム} $|q|\defeq\sqrt{a^2+b^2+c^2+d^2}$ について $q\bar q=|q|^2$ であり（演習~\ref{ex:07-s2-quaternion}），ノルム $1$ の元（単位四元数）$\{q\in\mathbb H\st q\bar q=1\}$ のなす乗法群は $\SU(2)$ に同型である（後の \chref{ch:22}）．
+\item \textbf{四元数斜体} $\mathbb H=\{a+b\mathrm i+c\mathrm j+d\mathrm k\st a,b,c,d\in\R\}$（\chref{ch:00} 注意~\ref{rem:00-quaternions}）は非可換な $\R$-代数であり，\textbf{斜体}（$1\ne0$ かつ $0$ 以外のすべての元が乗法逆元をもつ環）である（演習~\ref{ex:07-s2-quaternion}）．
 \end{enumerate}
 \end{example}
 
 \begin{theorem}[Schur の補題]\label{thm:07-schur}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 既約表現の間の絡作用素は $0$ または同型である．
 \item $\K=\C$ で $V$ が有限次元の既約表現ならば，$V$ からそれ自身への絡作用素はスカラー倍 $\lambda\,\mathrm{id}$ に限る．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
-\item $T\colon V_1\to V_2$ を既約表現 $(\rho_1,V_1)$, $(\rho_2,V_2)$ の間の絡作用素とする．任意の $v\in\ker T$ と任意の作用元 $a$ に対し $T(\rho_1(a)v)=\rho_2(a)Tv=0$ より $\rho_1(a)v\in\ker T$ なので $\ker T$ は $V_1$ の部分表現である．同様に任意の $w=Tv\in\im T$ に対し $\rho_2(a)w=\rho_2(a)Tv=T(\rho_1(a)v)\in\im T$ なので $\im T$ は $V_2$ の部分表現である（群表現でも全く同様）．既約性から $\ker T\in\{0,V_1\}$ かつ $\im T\in\{0,V_2\}$ である．$T\ne 0$ ならば $\ker T\ne V_1$ かつ $\im T\ne 0$ なので $\ker T=0$ かつ $\im T=V_2$ となり，$T$ は全単射，すなわち表現の同型である．
-\item 既約性より $V\ne0$ かつ有限次元なので，$T$ は $\C$ 上に固有値 $\lambda$ をもつ（\chref{ch:02} 定理~\ref{thm:02-eigen-exists}）．$T-\lambda\,\mathrm{id}_V$ は絡作用素であって $\ker(T-\lambda\,\mathrm{id}_V)\ne0$（単射でない）ため，(1) により $T-\lambda\,\mathrm{id}_V=0$，すなわち $T=\lambda\,\mathrm{id}_V$ である．
+\item $T\colon V_1\to V_2$ を代数 $A$ の既約表現 $(\rho_1,V_1)$, $(\rho_2,V_2)$ の間の絡作用素とする．任意の $v\in\ker T$ と $a\in A$ に対し $T(\rho_1(a)v)=\rho_2(a)Tv=0$ より $\rho_1(a)v\in\ker T$ なので $\ker T$ は $V_1$ の部分表現である．同様に任意の $w=Tv\in\im T$ に対し $\rho_2(a)w=\rho_2(a)Tv=T(\rho_1(a)v)\in\im T$ なので $\im T$ は $V_2$ の部分表現である（群表現でも全く同様）．既約性から $\ker T\in\{0,V_1\}$ かつ $\im T\in\{0,V_2\}$ である．$T\ne 0$ ならば $\ker T\ne V_1$ かつ $\im T\ne 0$ なので $\ker T=0$ かつ $\im T=V_2$ となり，$T$ は全単射，すなわち表現の同型である．
+\item 既約性より $V\ne0$ かつ有限次元なので，$T$ は $\C$ 上に固有値 $\lambda$ をもつ（\chref{ch:02} 定理~\ref{thm:02-eigen-exists}）．$T-\lambda\,\mathrm{id}_V$ は絡作用素であって $\ker(T-\lambda\,\mathrm{id}_V)\ne0$（単射でない）ため，(1) により $T-\lambda\,\mathrm{id}_V=0$，すなわち $T=\lambda\,\mathrm{id}_V$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[$\K=\R$ での反例]\label{rem:07-schur-real}
-定理~\ref{thm:07-schur}(2) では $\K=\C$（固有値の存在）が本質的である．例えば $\SO(2)$（または $\Z/4\Z$）の $\R^2$ 上の通常の回転表現は，$\R$ 上の $1$ 次元不変部分空間をもたないため既約であるが，$90^\circ$ 回転行列 $J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ はすべての回転と可換であり，スカラー倍でない絡作用素を与える．
+定理~\ref{thm:07-schur}(2) は $\K=\R$ では成り立たない．例えば $\SO(2)$（または $\Z/4\Z$）の $\R^2$ 上の通常の回転表現は，$\R$ 上の $1$ 次元不変部分空間をもたないため既約であるが，$90^\circ$ 回転行列 $J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ はすべての回転と可換であり，スカラー倍でない絡作用素を与える．
 \end{remark}
 
 \begin{remark}[物理における Schur の補題]\label{rem:07-schur-physics}
-Schur の補題は，量子力学で「対称性と可換な観測量は既約な部分空間上でスカラー」（縮退の分類，\chref{ch:56}），および代数的場の量子論で「既約表現の可換子環は自明」（\chref{ch:63}）として繰り返し用いられる．無限次元への拡張にはスペクトル定理が必要になる（\chref{ch:12}）．
+Schur の補題は，量子力学で「対称性と可換な観測量は，それが保つ有限次元の既約な部分空間の上でスカラー」（縮退の分類，\chref{ch:56}），および代数的場の量子論で「既約表現の可換子環は自明」（\chref{ch:63}）として繰り返し用いられる．無限次元への拡張にはスペクトル定理が必要になる（\chref{ch:12}）．
 \end{remark}
 
 \subsection{有限群の表現の完全可約性}
 
-既約表現は表現論の基本的な構成要素である．一般の表現がいつ既約表現の直和へ分解できるか（\textbf{完全可約性}\index{かんぜんかやく@完全可約}）は中心的な問題であり，有限群の有限次元複素表現では平均化によって常に成り立つ．
+表現が既約表現の直和に分解できることを\textbf{完全可約性}\index{かんぜんかやく@完全可約}という．有限群の有限次元複素表現は常に完全可約であり，これは内積を群について平均することで示される．
 
 \begin{theorem}[Maschke]\label{thm:07-maschke}
 有限群 $G$ の有限次元複素表現 $(\rho,V)$ について，任意の部分表現 $W$ は補部分表現 $W'$（$V=W\oplus W'$）をもつ．したがって $V$ は既約表現の直和に分解する．
 \end{theorem}
 \begin{proof}
-$V$ は有限次元複素線形空間なので基底をとることにより内積 $\ip{\cdot}{\cdot}_0$ を一つ定められる．
+$V$ の基底をとって内積 $\ip{\cdot}{\cdot}_0$ を一つ定める．
 \[
 \ip uv\defeq\frac1{|G|}\sum_{g\in G}\ip{\rho(g)u}{\rho(g)v}_0
 \]
@@ -119,11 +117,11 @@ $W'=W^\perp$（内積 $\ip{\cdot}{\cdot}$ に関する直交補空間）とお�
 \end{proof}
 
 \begin{example}[$\mathfrak S_3$ の置換表現の完全可約分解]\label{ex:07-maschke-s3}
-対称群 $\mathfrak S_3$ を標準基底の添字置換 $\rho(\sigma)e_j\defeq e_{\sigma(j)}$ により $\C^3$ に作用させると，$\C^3$ の標準内積は $\mathfrak S_3$ 不変である．部分空間 $W\defeq\C(1,1,1)$ は $1$ 次元の自明な部分表現であり，その直交補空間 $W^\perp=\{(z_1,z_2,z_3)\in\C^3\st z_1+z_2+z_3=0\}$ も $2$ 次元の部分表現となって $\C^3=W\oplus W^\perp$ と分解する．実際，$3$-巡回置換 $(123)$ の $W^\perp$ 上での固有ベクトルは $\omega\defeq e^{2\pi\ii/3}$ を用いて $(1,\omega,\omega^2)$（固有値 $\omega^2$）と $(1,\omega^2,\omega)$（固有値 $\omega$）の $2$ 本に限るが，互換 $(12)$ はこの二つの固有空間を互いに入れ替えるため $W^\perp$ は $1$ 次元部分表現をもたず既約である（後の系~\ref{cor:07-abelian-irrep} と対照的に，非可換群は $2$ 次元以上の既約表現をもつ）．
+対称群 $\mathfrak S_3$ を標準基底の添字置換 $\rho(\sigma)e_j\defeq e_{\sigma(j)}$ により $\C^3$ に作用させると，$\C^3$ の標準内積は $\mathfrak S_3$ 不変である．部分空間 $W\defeq\C(1,1,1)$ は $1$ 次元の自明な部分表現であり，その直交補空間 $W^\perp=\{(z_1,z_2,z_3)\in\C^3\st z_1+z_2+z_3=0\}$ も $2$ 次元の部分表現となって $\C^3=W\oplus W^\perp$ と分解する．実際，$3$ 巡回置換 $(123)$ の $W^\perp$ 上での固有ベクトルは $\omega\defeq e^{2\pi\ii/3}$ を用いて $(1,\omega,\omega^2)$（固有値 $\omega^2$）と $(1,\omega^2,\omega)$（固有値 $\omega$）の定数倍に限るが，互換 $(12)$ はこの二つの固有空間を互いに入れ替えるため $W^\perp$ は $1$ 次元部分表現をもたず既約である（可換群ではこのような既約表現は現れない；後の系~\ref{cor:07-abelian-irrep}）．
 \end{example}
 
 \begin{remark}[無限群での反例]\label{rem:07-maschke-infinite}
-定理~\ref{thm:07-maschke} では $G$ が有限群であること（有限和による平均化が可能であること）が本質的である．無限群 $(\Z,+)$ の $\C^2$ 上の表現 $\rho(n)=\begin{psmallmatrix}1&n\\0&1\end{psmallmatrix}$ において，$W=\C e_1$ は部分表現であるが，$\rho(1)$ の固有空間は $W$ のみなので $W$ 以外の $1$ 次元部分表現は存在せず，補部分表現をもたない．
+定理~\ref{thm:07-maschke} は無限群では一般に成り立たない．無限群 $(\Z,+)$ の $\C^2$ 上の表現 $\rho(n)=\begin{psmallmatrix}1&n\\0&1\end{psmallmatrix}$ において，$W=\C e_1$ は部分表現であるが，$\rho(1)$ の固有空間は $W$ のみなので $W$ 以外の $1$ 次元部分表現は存在せず，補部分表現をもたない．
 \end{remark}
 
 \begin{corollary}[可換群の既約表現]\label{cor:07-abelian-irrep}
@@ -134,16 +132,16 @@ $G$ が可換なので任意の $g,h\in G$ に対し $\rho(g)\rho(h)=\rho(gh)=\r
 \end{proof}
 
 \begin{example}\label{ex:07-abelian-irreps}
-$\Z/n\Z$ の有限次元複素既約表現は同型を除いて $k\mapsto e^{2\pi\ii km/n}$（$m=0,\dots,n-1$）に限る．$\U(1)$ の有限次元複素連続既約表現は $e^{\ii\theta}\mapsto e^{\ii m\theta}$（$m\in\Z$）であり，量子力学の角運動量 $L_z$ の整数固有値（\chref{ch:61}）の起源である．
+$\Z/n\Z$ の有限次元複素既約表現は，系~\ref{cor:07-abelian-irrep} により $1$ 次元で，$\rho(1)^n=\rho(n)=1$ なので，$k\mapsto e^{2\pi\ii km/n}$（$m=0,\dots,n-1$）に限る．$\U(1)$ の有限次元複素連続既約表現は $e^{\ii\theta}\mapsto e^{\ii m\theta}$（$m\in\Z$）に限る．実際，これも $1$ 次元なので，$\chi(t)\defeq\rho(e^{\ii t})$ は $\chi(0)=1$, $\chi(s+t)=\chi(s)\chi(t)$ を満たす連続関数 $\R\to\C$ である．$c\defeq\int_0^\delta\chi(s)\,\dd s\ne0$ となる $\delta>0$ をとると，$c\,\chi(t)=\int_t^{t+\delta}\chi(s)\,\dd s$ より $\chi$ は微分可能で，$\chi'(t)=a\chi(t)$（$a\defeq\chi'(0)$），したがって $\chi(t)=e^{at}$ となり，$\chi(2\pi)=1$ から $a=\ii m$（$m\in\Z$）である．整数 $m$ は，量子力学の軌道角運動量 $L_3$ の整数固有値（\chref{ch:61}）に対応する．
 \end{example}
 
 \subsection*{\S\ref{sec:07-2} の演習}
 
 \begin{exercise}\label{ex:07-s2-unitary}
-有限群の有限次元複素表現は，適当な内積についてユニタリ表現であることを示せ．
+$\rho(1)=R\defeq\begin{psmallmatrix}1&1\\0&-1\end{psmallmatrix}$ は $\Z/2\Z$ の $\C^2$ 上の表現を定め，$W=\C e_1$ は部分表現であるが，標準内積に関する $W$ の直交補空間は部分表現でないことを示せ．次に，定理~\ref{thm:07-maschke} の証明のとおりに標準内積を平均した内積を求め，それによって $W$ の補部分表現を求めよ．
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:07-maschke} の証明で構成した平均化内積 $\ip uv\defeq\frac{1}{|G|}\sum_{g\in G}\ip{\rho(g)u}{\rho(g)v}_0$ をとると，任意の $h\in G$ と $u,v\in V$ に対し $\ip{\rho(h)u}{\rho(h)v}=\ip uv$ が成り立つため，各 $\rho(h)$ はユニタリ作用素である．
+$R^2=I$ なので表現であり，$Re_1=e_1$ より $W$ は部分表現である．標準内積では $W^\perp=\C e_2$ だが，$Re_2=e_1-e_2\notin\C e_2$ である．平均した内積は $\ip uv=\frac12(u^*v+u^*R^*Rv)=u^*Bv$，$B=\frac12(I+R^*R)=\begin{psmallmatrix}1&1/2\\1/2&3/2\end{psmallmatrix}$ である．$v=(v_1,v_2)$ について $\ip{e_1}v=v_1+\frac12v_2$ なので，この内積に関する $W$ の直交補空間は $W'=\C(1,-2)$ であり，$R(1,-2)^{\mathsf T}=-(1,-2)^{\mathsf T}$ より部分表現である．
 \end{solution}
 
 \begin{exercise}\label{ex:07-s2-quaternion}
