@@ -1,18 +1,19 @@
 \section{可測関数と積分・収束定理}\label{sec:08-3}
 
-本節では可測関数と Lebesgue 積分を定義し，極限と積分の交換を保証する基本収束定理，積分の基本不等式，および収束の諸概念の関係を確立する．Riemann 積分が定義域を小矩形に分割したのに対し，Lebesgue 積分では関数の値域を細かく刻み，各値域に対応する逆像 $\{a\le f<b\}$ の測度に値を掛けて足し合わせる．そのため逆像が可測集合となる関数（可測関数）を定義し，有限個の値しかとらない階段状の関数（単関数）で下から近似して積分を定める．
+Riemann 積分が定義域を小矩形に分割したのに対し，Lebesgue 積分では関数の値域を細かく刻み，各値域に対応する逆像 $\{a\le f<b\}$ の測度に値を掛けて足し合わせる（図~\ref{fig:08-lebesgue-vs-riemann}）．そのため逆像が可測集合となる関数（可測関数）を定義し，有限個の値しかとらない単関数で下から近似して積分を定める．
 
 \subsection{可測関数と積分の定義}
 
 \begin{definition}[可測関数]\label{def:08-measurable-func}
-\index{かそく@可測}\index{たんかんすう@単関数}%
+\index{かそく@可測}\index{かそくしゃぞう@可測写像}\index{Borelかそくかんすう@Borel 可測関数}\index{たんかんすう@単関数}\leavevmode
 \begin{itemize}
 \item $f\colon X\to[-\infty,\infty]$ が\textbf{可測}であるとは
 \[
 \forall a\in\R\qquad\{x\in X\st f(x)>a\}\in\mathcal M
 \]
-となることをいう（同値に，$[-\infty,\infty]$ の順序位相から定まる Borel $\sigma$-代数——すなわち $(a,\infty]$（$a\in\R$）および $\{\pm\infty\}$ が生成する $\sigma$-代数——の任意の元の逆像が可測）．複素数値関数は実部と虚部が可測なとき可測という．
-\item 可測関数の和・積（実数値または複素数値の場合，あるいは $\infty-\infty$, $0\cdot\infty$ が生じない場合）・各点の $\sup,\inf,\limsup,\liminf$ は可測である（$\{\sup f_n>a\}=\bigcup\{f_n>a\}$ など）．
+となることをいう（これは，$[-\infty,\infty]$ の順序位相から定まる Borel $\sigma$-代数，すなわち $(a,\infty]$（$a\in\R$）が生成する $\sigma$-代数の任意の元の逆像が可測であることと同値である．逆像が可測となる集合の全体は $\sigma$-代数だからである）．複素数値関数は実部と虚部が可測なとき可測という．一般に，可測空間の間の写像 $f\colon(X,\mathcal M)\to(Y,\mathcal N)$ は，すべての $B\in\mathcal N$ について $f^{-1}(B)\in\mathcal M$ となるとき\textbf{可測写像}という．
+\item $\R^n$ 上の関数は，$\mathcal M=\mathcal B(\R^n)$ について可測なとき \textbf{Borel 可測}，$\mathcal M=\mathcal L$ について可測なとき \textbf{Lebesgue 可測}という（$\R^n$ の Borel 集合・Lebesgue 可測集合の上の関数も同様）．連続関数は Borel 可測であり，可測な $f\colon X\to\R$ と Borel 可測な $\varphi\colon\R\to\R$ の合成 $\varphi\circ f$ は可測である．
+\item 可測関数の可算列の各点の $\sup,\inf,\limsup,\liminf$ は可測である（$\{\sup f_n>a\}=\bigcup\{f_n>a\}$ など）．和（$\infty-\infty$ が生じない場合）と積（$0\cdot\infty=0$ とする）も可測である（$\{f+g>a\}=\bigcup_{q\in\Q}\{f>q\}\cap\{g>a-q\}$，積は，有限値なら $4fg=(f+g)^2-(f-g)^2$，一般には値を $[-n,n]$ に切り詰めた関数の積の極限）．
 \item $\sum_{j=1}^Na_j\1_{E_j}$（$a_j\in[0,\infty)$, $E_j$ 可測）の形の関数を\textbf{単関数}という．
 \end{itemize}
 \end{definition}
@@ -29,20 +30,18 @@ $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_
 \end{proof}
 
 \begin{definition}[積分]\label{def:08-integral}
-\index{かせきぶん@可積分}%
+\index{かせきぶん@可積分}\leavevmode
 \begin{itemize}
-\item 単関数 $s=\sum_{j=1}^N a_j\1_{E_j}$ について $\int s\,\dd\mu=\sum_{j=1}^N a_j\mu(E_j)$ と定める（表示によらない：$E_1,\dots,E_N$ から生成される互いに素な最小分割（原子）に書き直せば，測度の有限加法性により $\sum a_j\mu(E_j)$ は各原子上の値 $s(x)$ とその測度の積の和に一致する）．
+\item 単関数 $s=\sum_{j=1}^N a_j\1_{E_j}$ について $\int s\,\dd\mu=\sum_{j=1}^N a_j\mu(E_j)$（$0\cdot\infty=0$ とする）と定める（表示によらない：$E_1,\dots,E_N$ から生成される互いに素な最小分割（原子）に書き直せば，測度の有限加法性により $\sum a_j\mu(E_j)$ は各原子上の値 $s(x)$ とその測度の積の和に一致する）．
 \item 可測な $f\ge0$ について
 \[
 \int f\,\dd\mu\defeq\sup\Bigl\{\int s\,\dd\mu\st0\le s\le f,\ s\text{ 単関数}\Bigr\}
 \]
-と定める．
+と定める．$f$ が単関数のときは前の定義と一致する（共通の原子の上で値を比べれば，$s\le f$ から $\int s\,\dd\mu\le\int f\,\dd\mu$ が従う）．
 \item 可測な実数値 $f$ は $\int|f|\,\dd\mu<\infty$ のとき\textbf{可積分}といい，$\int f=\int f^+-\int f^-$（$f^\pm=\max(\pm f,0)$）と定める．複素数値も実部・虚部に分けて定める．
-\item 可測集合 $E\in\mathcal M$ 上の積分を $\int_E f\,\dd\mu\defeq\int_X f\1_E\,\dd\mu$ と定める．
+\item 可測集合 $E\in\mathcal M$ 上の積分を $\int_E f\,\dd\mu\defeq\int_X f\1_E\,\dd\mu$ と定める（$f$ は $E$ 上で定義されていればよく，$E$ の外では $0$ とおく）．$\R^n$ 上の Lebesgue 測度による積分は $\int_E f(x)\,\dd x$，$n=1$, $E=(a,b)$ のときは $\int_a^bf(x)\,\dd x$ とも書く．
 \end{itemize}
 \end{definition}
-
-定義域分割（Riemann 積分）と値域分割による単関数近似（Lebesgue 積分）の対比を図~\ref{fig:08-lebesgue-vs-riemann} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -50,13 +49,13 @@ $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_
   \begin{scope}
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
-    \foreach \i/\h in {0/1.78, 1/2.63, 2/2.36, 3/1.66, 4/1.39, 5/1.31, 6/1.13, 7/1.41}{
-      \fill[blue!15,draw=blue!60!black] (0.35+\i*0.48,0) rectangle (0.35+\i*0.48+0.48,\h);
+    \foreach \i/\h in {0/1.77, 1/2.62, 2/2.38, 3/1.68, 4/1.39, 5/1.32, 6/1.14, 7/1.36}{
+      \fill[blue!15,draw=blue!60!black] (0.35+\i*0.475,0) rectangle (0.35+\i*0.475+0.475,\h);
     }
     \draw[very thick,blue!80!black,domain=0.35:4.15,samples=60] plot (\x,{1.7+0.75*sin(deg(1.9*(\x-0.6)))+0.35*cos(deg(3.2*(\x-1.0)))});
     \node[font=\footnotesize] at (2.2,-1.0) {(左) Riemann 積分（定義域の縦分割）};
   \end{scope}
-  \begin{scope}[xshift=6.2cm]
+  \begin{scope}[xshift=7.0cm]
     \draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
     \foreach \y in {0.6,1.2,1.8,2.4}{
@@ -64,18 +63,17 @@ $s_n\defeq\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\1_{\{(k-1)2^{-n}\le f<k2^{-n}\}}+n\1_
     }
     \fill[red!12] (0,1.8) rectangle (4.3,2.4);
     \node[left,font=\scriptsize,red!75!black] at (0,2.1) {$[y_{k-1},y_k)$};
-    \draw[line width=2.8pt,red!75!black] (0.60,0) -- (0.877,0);
-    \draw[line width=2.8pt,red!75!black] (1.524,0) -- (1.921,0);
-    \draw[dotted,red!65!black] (0.60,0) -- (0.60,1.8) (0.877,0) -- (0.877,1.8) (1.524,0) -- (1.524,1.8) (1.921,0) -- (1.921,1.8);
     \fill[red!22] (0.60,0) rectangle (0.877,1.8);
     \fill[red!22] (1.524,0) rectangle (1.921,1.8);
+    \draw[densely dotted,red!65!black] (0.60,0) -- (0.60,1.8) (0.877,0) -- (0.877,2.4) (1.524,0) -- (1.524,2.4) (1.921,0) -- (1.921,1.8);
+    \draw[line width=2.8pt,red!75!black] (0.60,0) -- (0.877,0) (1.524,0) -- (1.921,0);
     \node[below,font=\scriptsize,red!75!black] at (0.74,-0.06) {$E_k^{(1)}$};
     \node[below,font=\scriptsize,red!75!black] at (1.74,-0.06) {$E_k^{(2)}$};
     \draw[very thick,blue!80!black,domain=0.35:4.15,samples=60] plot (\x,{1.7+0.75*sin(deg(1.9*(\x-0.6)))+0.35*cos(deg(3.2*(\x-1.0)))});
     \node[font=\footnotesize] at (2.2,-1.0) {(右) Lebesgue 積分（値域の水平分割と $E_k$）};
   \end{scope}
 \end{tikzpicture}
-\caption{Riemann 積分と Lebesgue 積分の近似構造の対比．(左) 定義域の分割による縦の短冊近似．(右) 補題~\ref{lem:08-simple-approx} における値域の水平分割と逆像可測集合 $E_k$ による単関数近似 $s_n$．}\label{fig:08-lebesgue-vs-riemann}
+\caption{Riemann 積分と Lebesgue 積分の近似の対比．(左) 定義域の分割による短冊．(右) 値域の分割と逆像 $E_k=E_k^{(1)}\sqcup E_k^{(2)}$ による単関数近似（補題~\ref{lem:08-simple-approx}）．}\label{fig:08-lebesgue-vs-riemann}
 \end{figure}
 
 \subsection{基本収束定理}
@@ -88,22 +86,22 @@ $\int f_n\,\dd\mu$ は増大で $\le\int f\,\dd\mu$ なので極限 $\alpha\defe
 \end{proof}
 
 \begin{remark}[単調減少列では成り立たない]\label{rem:08-mct-decreasing}
-単調収束定理は単調減少列にはそのままでは成り立たない．実際，$\R$ 上の $f_n=\1_{[n,\infty)}\downarrow0$ について $\int f_n\,\dd\lambda=\infty\not\to0$ である（ただし $f_1$ が可積分ならば優収束定理~\ref{thm:08-dct} により減少列でも $\int f_n\to\int f$ が成り立つ）．
+$\R$ 上の $f_n=\1_{[n,\infty)}\downarrow0$ について $\int f_n\,\dd\lambda=\infty\not\to0$ である．非負の減少列でも，$f_1$ が可積分ならば，優収束定理（定理~\ref{thm:08-dct}）により $\int f_n\to\int f$ が成り立つ．
 \end{remark}
 
 \begin{corollary}\label{cor:08-linearity}
-\begin{enumerate}
-\item 積分は線形である．
+\begin{enumerate}[label=(\arabic*)]
+\item 積分は線形であり，可積分な $f$ について $\bigl|\int f\,\dd\mu\bigr|\le\int|f|\,\dd\mu$ である．
 \item 可測な $f_n\ge0$ について $\int\sum_{n=1}^\infty f_n\,\dd\mu=\sum_{n=1}^\infty\int f_n\,\dd\mu$ である．
-\item 可測な $f\ge0$ について $E\mapsto\int_Ef\,\dd\mu$ は測度である．
+\item 可測な $f\ge0$ について $E\mapsto\int_Ef\,\dd\mu$ は測度である．これを $f\mu$ と書くと，可測な $g\ge0$ について $\int g\,\dd(f\mu)=\int gf\,\dd\mu$ である．
 \item $\int|f|\,\dd\mu=0\Leftrightarrow f=0$ a.e. である．
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-\begin{enumerate}
-\item 非負単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} により一般の非負可測関数へ拡張される．可積分な実数値関数 $f,g$ については $(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$ の両辺を積分して移項すれば加法性が従い，スカラー倍と複素数値の場合も同様である．
+\begin{enumerate}[label=(\arabic*)]
+\item 非負単関数で成り立ち，補題~\ref{lem:08-simple-approx} と定理~\ref{thm:08-mct} により一般の非負可測関数へ拡張される．可積分な実数値関数 $f,g$ については $(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$ の両辺を積分して移項すれば加法性が従い，スカラー倍と複素数値の場合も同様である．不等式は，$\bigl|\int f\,\dd\mu\bigr|=c\int f\,\dd\mu$ となる定数 $c$（$|c|=1$）をとれば，$\int cf\,\dd\mu=\int\Re(cf)\,\dd\mu\le\int|f|\,\dd\mu$ から従う．
 \item 部分和 $S_N=\sum_{n=1}^N f_n$ に (1) と定理~\ref{thm:08-mct} を適用する．
-\item $\int_\emptyset f\,\dd\mu=0$ であり，互いに素な可測集合列 $\{E_n\}$ に対し $f\1_{\bigsqcup_n E_n}=\sum_{n=1}^\infty f\1_{E_n}$ に (2) を適用する．
+\item $\int_\emptyset f\,\dd\mu=0$ であり，互いに素な可測集合列 $\{E_n\}$ に対し $f\1_{\bigsqcup_n E_n}=\sum_{n=1}^\infty f\1_{E_n}$ に (2) を適用する．後半は，$g=\1_E$ のときは定義であり，線形性，補題~\ref{lem:08-simple-approx}，定理~\ref{thm:08-mct} により一般の $g\ge0$ へ拡張される．
 \item $f=0$ a.e. なら $0\le s\le|f|$ なる任意の単関数は零集合外で $0$ なので $\int|f|\,\dd\mu=0$．逆に $\int|f|\,\dd\mu=0$ のとき，各 $k\ge1$ で $\frac1k\1_{\{|f|>1/k\}}\le|f|$ を積分して $\mu(\{|f|>1/k\})\le k\int|f|\,\dd\mu=0$ を得るので，$\mu(\{|f|>0\})=\mu\bigl(\bigcup_{k=1}^\infty\{|f|>1/k\}\bigr)=0$ である．\qedhere
 \end{enumerate}
 \end{proof}
@@ -116,26 +114,27 @@ $g_k\defeq\inf_{n\ge k}f_n\ge0$ は増大列で $\liminf_{n\to\infty} f_n$ に�
 \end{proof}
 
 \begin{remark}[Fatou の補題の厳密不等号と非負仮定]\label{rem:08-fatou-counter}
-$\R$ 上の $f_n=n\1_{(0,1/n)}$（または $\1_{[n,n+1]}$）は $\liminf f_n=0$ だが $\int f_n\,\dd\lambda=1$ であり，左辺 $0<$ 右辺 $1$ と真の不等号が生じる．また非負仮定 $f_n\ge0$ を外すと，$f_n=-n\1_{(0,1/n)}$ について左辺 $0>\liminf\int f_n\,\dd\lambda=-1$ となり不等号が破綻する．
+$\R$ 上の $f_n=n\1_{(0,1/n)}$（または $\1_{[n,n+1]}$）では，$\liminf f_n=0$ だが $\int f_n\,\dd\lambda=1$ であり，真の不等号となる．$f_n=-n\1_{(0,1/n)}$ では左辺 $0$，右辺 $-1$ となるので，仮定 $f_n\ge0$ は外せない．
 \end{remark}
 
 \begin{theorem}[優収束定理]\label{thm:08-dct}\index{ゆうしゅうそくていり@優収束定理}%
-可測関数 $f_n$ と可測関数 $f$ について $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\,\dd\mu\to0$，特に $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
+可測関数 $f_n$ と可測関数 $f$ について $f_n\to f$（a.e.）で，可積分な $g$ について $|f_n|\le g$ ならば，$f$ は可積分で $\int|f_n-f|\,\dd\mu\to0$，とくに $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
 \end{theorem}
 \begin{proof}
 $|f|\le g$ a.e. なので $f$ は可積分である．零集合（可算個の零集合の和）を除けば $f_n\to f$ かつ $|f_n|\le g$ がすべての $n$ で成り立つので，その外で $f_n,f$ を考え（零集合上の値は積分に影響しない），$2g-|f_n-f|\ge0$ に Fatou の補題（補題~\ref{lem:08-fatou}）を適用すると
-\begin{align*}
-\int 2g\,\dd\mu
-&=\int\liminf_{n\to\infty}\bigl(2g-|f_n-f|\bigr)\,\dd\mu \\
-&\le\liminf_{n\to\infty}\int\bigl(2g-|f_n-f|\bigr)\,\dd\mu
-=\int 2g\,\dd\mu-\limsup_{n\to\infty}\int|f_n-f|\,\dd\mu.
-\end{align*}
-$g$ が可積分ゆえ $\int 2g\,\dd\mu<\infty$ なので両辺から $\int 2g\,\dd\mu$ を引くことができ，$\limsup_{n\to\infty}\int|f_n-f|\,\dd\mu\le0$，すなわち $\int|f_n-f|\,\dd\mu\to0$ を得る．さらに $\bigl|\int f_n\,\dd\mu-\int f\,\dd\mu\bigr|\le\int|f_n-f|\,\dd\mu\to0$ より $\int f_n\,\dd\mu\to\int f\,\dd\mu$ である．
+\[
+\int 2g\,\dd\mu\le\liminf_{n\to\infty}\int\bigl(2g-|f_n-f|\bigr)\,\dd\mu=\int 2g\,\dd\mu-\limsup_{n\to\infty}\int|f_n-f|\,\dd\mu.
+\]
+$\int 2g\,\dd\mu<\infty$ を両辺から引いて $\int|f_n-f|\,\dd\mu\to0$ を得る．後半は $\bigl|\int f_n\,\dd\mu-\int f\,\dd\mu\bigr|\le\int|f_n-f|\,\dd\mu$（系~\ref{cor:08-linearity}(1)）による．
 \end{proof}
+
+\begin{remark}[広義 Riemann 積分との関係]\label{rem:08-improper}
+開区間 $(a,b)$（$-\infty\le a<b\le\infty$）に含まれるどの有界閉区間上でも Riemann 可積分な関数 $f$ について，広義積分が絶対収束することと，$f$ が $(a,b)$ 上で Lebesgue 可積分であることは同値であり，このとき二つの積分は等しい．実際，$a_n\downarrow a$, $b_n\uparrow b$ とし，$[a_n,b_n]$ 上では命題~\ref{prop:08-riemann-lebesgue} を用い，$|f|\1_{[a_n,b_n]}$ に単調収束定理，$f\1_{[a_n,b_n]}$ に優収束定理を適用すればよい．
+\end{remark}
 
 \begin{corollary}[パラメータ付き積分]\label{cor:08-parameter}
 $I\subset\R$ を区間とし，$f(t,x)$（$t\in I$，実数値または複素数値）が各 $t\in I$ について $x$ の可積分関数であるとする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 各 $x$ について $t\mapsto f(t,x)$ が連続であり，ある可積分関数 $g$ について $|f(t,x)|\le g(x)$ が成り立つならば，$t\mapsto\int f(t,x)\,\dd\mu(x)$ は $I$ 上で連続である．
 \item 各 $x$ について $t\mapsto f(t,x)$ が微分可能であり，ある可積分関数 $g$ について $|\partial_t f(t,x)|\le g(x)$ が成り立つならば，
 \[
@@ -144,31 +143,31 @@ $I\subset\R$ を区間とし，$f(t,x)$（$t\in I$，実数値または複素数
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-\begin{enumerate}
-\item 任意の点列 $t_n\to t$（$t_n,t\in I$）に対して $f(t_n,x)\to f(t,x)$ かつ $|f(t_n,x)|\le g(x)$ なので，優収束定理（定理~\ref{thm:08-dct}）により $\int f(t_n,x)\,\dd\mu(x)\to\int f(t,x)\,\dd\mu(x)$ である．
-\item 任意の $h_n\to0$（$h_n\ne0$, $t+h_n\in I$）に対し，実数値の場合は平均値定理より $\bigl|\frac{f(t+h_n,x)-f(t,x)}{h_n}\bigr|\le g(x)$ であり，差分商は各 $x$ で $\partial_t f(t,x)$ に収束する（ゆえに $\partial_t f(t,\cdot)$ も可測）．よって優収束定理（定理~\ref{thm:08-dct}）から微分と積分の交換が従う．複素数値の場合は実部と虚部（$|\partial_t\Re f|,|\partial_t\Im f|\le g$）にそれぞれ適用する．\qedhere
+\begin{enumerate}[label=(\arabic*)]
+\item 任意の点列 $t_n\to t$（$t_n,t\in I$）に対して $f(t_n,x)\to f(t,x)$ かつ $|f(t_n,x)|\le g(x)$ なので，優収束定理により $\int f(t_n,x)\,\dd\mu(x)\to\int f(t,x)\,\dd\mu(x)$ である．
+\item 任意の $h_n\to0$（$h_n\ne0$, $t+h_n\in I$）に対し，実数値の場合は平均値定理より $\bigl|\frac{f(t+h_n,x)-f(t,x)}{h_n}\bigr|\le g(x)$ であり，差分商は各 $x$ で $\partial_t f(t,x)$ に収束する（ゆえに $\partial_t f(t,\cdot)$ も可測）．よって優収束定理から微分と積分の交換が従う．複素数値の場合は実部と虚部（$|\partial_t\Re f|,|\partial_t\Im f|\le g$）にそれぞれ適用する．\qedhere
 \end{enumerate}
 \end{proof}
 
 \subsection{積分の不等式}
 
 \begin{proposition}[Chebyshev・Jensen]\label{prop:08-chebyshev-jensen}
-\index{Chebyshevのふとうしき@Chebyshev の不等式}\index{Jensenのふとうしき@Jensen の不等式}%
-\begin{enumerate}
-\item 可測な $f\ge0$ と $t>0$ について $\mu(\{f\ge t\})\le\dfrac1t\displaystyle\int f\,\dd\mu$ である．
-\item $\mu$ を確率測度，$\varphi\colon\R\to\R$ を凸関数，$f$ を実数値可積分関数とすると $\varphi\Bigl(\displaystyle\int f\,\dd\mu\Bigr)\le\displaystyle\int\varphi\circ f\,\dd\mu$ である（右辺は $+\infty$ もありうる）．
+\index{Chebyshevのふとうしき@Chebyshev の不等式}\index{Jensenのふとうしき@Jensen の不等式}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item 可測な $f\ge0$ と $t>0$ について $\mu(\{f\ge t\})\le\frac1t\int f\,\dd\mu$ である．
+\item $\mu$ を確率測度，$\varphi\colon\R\to\R$ を凸関数，$f$ を実数値可積分関数とすると $\varphi\bigl(\int f\,\dd\mu\bigr)\le\int\varphi\circ f\,\dd\mu$ である（右辺は $+\infty$ もありうる）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $t\1_{\{f\ge t\}}\le f$ を積分する．
-\item $m=\int f\,\dd\mu$ とおく．\chref{ch:01} 命題~\ref{prop:01-convex}(1)(2) により $\varphi$ は連続（よって $\varphi\circ f$ は可測）かつ $m$ での左右の片側微分係数 $\varphi'_-(m)\le\varphi'_+(m)$ が存在し，任意の $c\in[\varphi'_-(m),\varphi'_+(m)]$ に対して傾きの単調性から支持直線の不等式 $\varphi(x)\ge\varphi(m)+c(x-m)$ が成り立つ．これに $x=f$ を代入して積分すればよい（$\varphi\circ f$ の負部分は $|\varphi(m)|+|c|(|f|+|m|)$ で抑えられるので可積分であり，右辺は $(-\infty,\infty]$ の値として定まる）．\qedhere
+\item $m=\int f\,\dd\mu$ とおく．\chref{ch:01} 命題~\ref{prop:01-convex}(1)(2) により $\varphi$ は連続（よって $\varphi\circ f$ は可測）で，$c\defeq\varphi'_+(m)$（右微分係数）が存在し，傾きの単調性から $\varphi(x)\ge\varphi(m)+c(x-m)$（$x\in\R$）が成り立つ．これに $x=f$ を代入して積分すればよい（$\varphi\circ f$ の負部分は可積分関数 $|\varphi(m)|+|c||f-m|$ で抑えられるので，右辺は $(-\infty,\infty]$ の値として定まる）．\qedhere
 \end{enumerate}
 \end{proof}
 
 \subsection{収束の諸概念}
 
-測度論では，各点収束（概収束）のほかに測度収束や $L^p$ 収束といった複数の収束概念が現れる．以下ではこれらを定義し，有限測度のもとで概収束と一様収束を橋渡しする Egorov の定理と，各収束概念の包含関係を確立する．
+a.e. 収束（概収束）のほかに，次の測度収束と，$L^p$ 収束（$\int|f_n-f|^p\,\dd\mu\to0$；\S\ref{sec:08-6}）を考える．
 
 \begin{definition}[測度収束]\label{def:08-conv-measure}
 \index{そくどしゅうそく@測度収束}%
@@ -187,19 +186,19 @@ $\mu(X)<\infty$ で，実数値または複素数値の可測関数 $f_n,f$ に�
 \end{proof}
 
 \begin{remark}[Egorov の定理における有限測度仮定]\label{rem:08-egorov-finite}
-$\mu(X)<\infty$ の仮定は外せない．$\R$ 上の $f_n=\1_{[n,n+1]}$ はすべての点で $0$ に収束するが，任意の有限測度集合を除いた残りの集合上には依然として $n$ の大きい区間 $[n,n+1]$ が含まれるため一様収束せず，また任意の $n$ で $\lambda(\{|f_n|>1/2\})=1$ ゆえ測度収束もしない（次の命題~\ref{prop:08-convergence-modes}(2) の反例でもある）．
+$\mu(X)<\infty$ の仮定は外せない．$\R$ 上の $f_n=\1_{[n,n+1]}$ はすべての点で $0$ に収束する．しかし $\lambda(F)<1$ なる集合 $F$ を除いても，どの $n$ でも $[n,n+1]\setminus F\ne\emptyset$ なので $\R\setminus F$ 上で一様収束しない．また $\lambda(\{|f_n|>1/2\})=1$ なので測度収束もせず，命題~\ref{prop:08-convergence-modes}(2) でも有限性は外せない．
 \end{remark}
 
 \begin{proposition}[収束の関係]\label{prop:08-convergence-modes}\index{Borel--Cantelliのほだい@Borel--Cantelli の補題}%
 実数値または複素数値の可測関数 $f_n,f$ について次が成り立つ：
-\begin{enumerate}
-\item ある $1\le p<\infty$ について $\int|f_n-f|^p\,\dd\mu\to0$（後の \S\ref{sec:08-6} の意味での $L^p$ 収束）ならば測度収束する．
+\begin{enumerate}[label=(\arabic*)]
+\item ある $1\le p<\infty$ について $\int|f_n-f|^p\,\dd\mu\to0$ ならば測度収束する．
 \item $\mu(X)<\infty$ で $f_n\to f$ a.e. ならば測度収束する．
 \item 測度収束する列は a.e. 収束する部分列をもつ．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item Chebyshev の不等式（命題~\ref{prop:08-chebyshev-jensen}(1)）より $\mu(\{|f_n-f|>\varepsilon\})\le\varepsilon^{-p}\int|f_n-f|^p\,\dd\mu\to0$ である．
 \item 任意の $\varepsilon,\delta>0$ に対し Egorov の定理（定理~\ref{thm:08-egorov}）で $\mu(X\setminus E)<\delta$ かつ $E$ 上一様収束となる $E$ をとると，十分大きい $n$ で $\{|f_n-f|>\varepsilon\}\subset X\setminus E$ となるため $\limsup_{n\to\infty}\mu(\{|f_n-f|>\varepsilon\})\le\delta$ である．$\delta\downarrow 0$ として従う．
 \item 狭義増大列 $n_1<n_2<\cdots$ を $A_k\defeq\{|f_{n_k}-f|>2^{-k}\}$ が $\mu(A_k)<2^{-k}$ を満たすようにとる．ここで集合列の\textbf{上極限}\index{じょうきょくげん@上極限（集合列の）}を $\limsup A_k\defeq\bigcap_{m=1}^\infty\bigcup_{k\ge m}A_k$ とおくと，$\sum_{k=1}^\infty\mu(A_k)<\infty$ から $\mu(\limsup A_k)\le\inf_m\sum_{k\ge m}\mu(A_k)=0$ である（\textbf{Borel--Cantelli の補題}）．したがって a.e. の $x$ は有限個の $k$ を除いて $|f_{n_k}(x)-f(x)|\le2^{-k}$ を満たし，$f_{n_k}\to f$ a.e. である．\qedhere
@@ -212,11 +211,11 @@ $\mu(X)<\infty$ の仮定は外せない．$\R$ 上の $f_n=\1_{[n,n+1]}$ はす
 \text{$L^p$ 収束} \arrow[dr, "\text{(1)}"'] & & \text{a.e. 収束} \arrow[dl, "\text{(2) }\mu(X)<\infty"'{pos=0.35}] \\
 & \text{測度収束} \arrow[ur, bend right=40, "\text{(3) 部分列}"'] &
 \end{tikzcd}
-\caption{収束概念の相互関係（命題~\ref{prop:08-convergence-modes}）．一般には $L^p$ 収束と a.e. 収束の間に直接の包含関係はなく（例~\ref{ex:08-typewriter}），測度収束が両者の中継点となる．}\label{fig:08-convergence-relations}
+\caption{収束概念の相互関係（命題~\ref{prop:08-convergence-modes}）．$L^p$ 収束と a.e. 収束は，一般にはどちらも他方を導かない（例~\ref{ex:08-typewriter}）．}\label{fig:08-convergence-relations}
 \end{figure}
 
-\begin{example}[収束の概念は異なる]\label{ex:08-typewriter}
-$[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイプライター列」）を考える．最初の数項は $f_1=\1_{[0,1]}$, $f_2=\1_{[0,1/2]}$, $f_3=\1_{[1/2,1]}$, $f_4=\1_{[0,1/4]},\dots$ であり，幅 $2^{-k}$ の区間が $[0,1]$ を繰り返し掃引する．この列は $\int|f_n|\,\dd\lambda\to0$ の意味（後の \S\ref{sec:08-6} の $L^1$ 収束）でも測度でも $0$ に収束するが，任意の $x\in[0,1]$ で $f_n(x)$ は $1$ と $0$ を無限回とるためどの点でも収束しない．一方，$n\1_{(0,1/n)}$ は a.e. で $0$ に収束するが $L^1$ で収束しない．
+\begin{example}[$L^p$ 収束と a.e. 収束]\label{ex:08-typewriter}
+$[0,1]$ 上で $f_{2^k+j}=\1_{[j2^{-k},(j+1)2^{-k}]}$（$0\le j<2^k$；「タイプライター列」）を考える．幅 $2^{-k}$ の区間が $[0,1]$ を繰り返し掃引し，$\int f_n\,\dd\lambda\to0$ なので $L^1$ でも測度でも $0$ に収束するが，どの $x\in[0,1]$ でも $f_n(x)$ は $1$ と $0$ を無限回とるので収束しない．逆に，注意~\ref{rem:08-fatou-counter} の $n\1_{(0,1/n)}$ は各点で $0$ に収束するが，$L^1$ では収束しない．
 \end{example}
 
 \subsection*{\S\ref{sec:08-3} の演習}

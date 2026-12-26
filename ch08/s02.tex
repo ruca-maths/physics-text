@@ -1,6 +1,6 @@
 \section{Lebesgue 測度と Lebesgue--Stieltjes 測度}\label{sec:08-2}
 
-$\R^n$ の\textbf{半開矩形} $R=\prod_{j=1}^n(a_j,b_j]$ の体積を $|R|=\prod_{j=1}^n(b_j-a_j)$ とする．開矩形や閉矩形では分割や差集合をとるとき端点の重複・欠落が生じるのに対し，半開区間 $(a,b]$ は $(a,c]\sqcup(c,b]=(a,b]$ のように分割・差集合でも再び半開区間の有限個の互いに素な和になるため，半開矩形の有限個の互いに素な和の全体 $\mathcal E$ は自然に集合環をなす（$\R^n$ 自身を含まないので代数ではない）．$\mathcal E$ 上の体積 $|\cdot|$ は \chref{ch:03} の Riemann 積分 $|E|=\int\1_E$ により矛盾なく定まり，有限加法的である．
+$\R^n$ の\textbf{半開矩形} $R=\prod_{j=1}^n(a_j,b_j]$（$a_j\le b_j$）の体積を $|R|=\prod_{j=1}^n(b_j-a_j)$ とする．半開区間は $(a,b]=(a,c]\sqcup(c,b]$ のように端点の重複も欠落もなく分割でき，二つの半開矩形の共通部分は半開矩形，差は有限個の半開矩形の互いに素な和になる．したがって，半開矩形の有限個の互いに素な和の全体 $\mathcal E$ は集合環をなす（$\R^n$ 自身を含まないので代数ではない）．$\mathcal E$ 上の体積 $|\cdot|$ は \chref{ch:03} の Riemann 積分 $|E|=\int\1_E$ により矛盾なく定まり，有限加法的である．
 
 \begin{theorem}[Lebesgue 測度]\label{thm:08-lebesgue}
 \index{Lebesgueそくど@Lebesgue 測度}\index{Lebesgueかそくしゅうごう@Lebesgue 可測集合}\index{せいそくせい@正則性（測度の）}%
@@ -8,24 +8,26 @@ $|\cdot|$ は $\mathcal E$ 上の前測度である．その拡張として，$\
 \[
 \lambda(E)=\inf\{\lambda(U)\st U\supset E\text{ 開}\}=\sup\{\lambda(K)\st K\subset E\text{ コンパクト}\}\qquad(E\in\mathcal L)
 \]
-（\textbf{正則性}）を満たす．さらに，平行移動で不変で単位立方体 $(0,1]^n$ の測度 $c<\infty$ をもつ $\mathcal B(\R^n)$ 上の測度は $c\lambda$ に限る．
+（\textbf{正則性}）を満たす．さらに，平行移動で不変で，単位立方体 $(0,1]^n$ の測度 $c$ が有限である $\mathcal B(\R^n)$ 上の測度は $c\lambda$ に限る．
 \end{theorem}
 \begin{proof}
-\emph{前測度であること．} $\mathcal E$ の元は半開矩形の有限個の互いに素な和なので，$|\cdot|$ の有限加法性により，互いに素な半開矩形の可算和 $R=\bigsqcup_{k=1}^\infty R_k$（$R$ も半開矩形，$R\ne\emptyset$）について $|R|=\sum_{k=1}^\infty|R_k|$ を示せば十分である．$\sum_{k=1}^N|R_k|\le|R|$ は有限加法性と単調性から従うので $N\to\infty$ で $\sum_{k=1}^\infty|R_k|\le|R|$ を得る．逆向きを示すため任意の $\varepsilon>0$ をとる．$R=\prod_{j=1}^n(a_j,b_j]$ の内側にわずかに縮めた閉矩形 $K=\prod_{j=1}^n[a_j+\delta,b_j]\subset R$ で $|K|\ge|R|-\varepsilon$ となるもの，および各 $R_k$ を含む開矩形 $U_k$ で $|U_k|\le|R_k|+\varepsilon2^{-k}$ となるものをとる．$K$ はコンパクトなので有限個の $U_1,\dots,U_N$ で覆われ，Riemann 積分の単調性・線形性（$\1_K\le\sum_{k=1}^N\1_{U_k}$）から $|R|-\varepsilon\le|K|\le\sum_{k=1}^N|U_k|\le\sum_{k=1}^\infty|R_k|+\varepsilon$ を得る．$\varepsilon\downarrow 0$ として $|R|\le\sum_{k=1}^\infty|R_k|$ が従う．
+\emph{前測度であること．} 互いに素な半開矩形の可算和 $R=\bigsqcup_{k=1}^\infty R_k$（$R$ も半開矩形，$R\ne\emptyset$）について $|R|=\sum_{k=1}^\infty|R_k|$ を示せば十分である．実際，$\mathcal E$ の元の互いに素な和 $E=\bigsqcup_{j=1}^\infty E_j\in\mathcal E$ において，$E=\bigsqcup_iR^i$, $E_j=\bigsqcup_lR_{j,l}$ と有限個の半開矩形に分けると，各 $R^i$ は半開矩形 $R^i\cap R_{j,l}$ の可算和なので，$|\cdot|$ の有限加法性と合わせて $|E|=\sum_i\sum_{j,l}|R^i\cap R_{j,l}|=\sum_{j=1}^\infty|E_j|$ となる．$\sum_{k=1}^N|R_k|\le|R|$ は有限加法性と単調性から従うので $N\to\infty$ で $\sum_{k=1}^\infty|R_k|\le|R|$ を得る．逆向きを示すため任意の $\varepsilon>0$ をとる．$R=\prod_{j=1}^n(a_j,b_j]$ の内側にわずかに縮めた閉矩形 $K=\prod_{j=1}^n[a_j+\delta,b_j]\subset R$ で $|K|\ge|R|-\varepsilon$ となるもの，および各 $R_k$ を含む開矩形 $U_k$ で $|U_k|\le|R_k|+\varepsilon2^{-k}$ となるものをとる．$K$ はコンパクトなので有限個の $U_1,\dots,U_N$ で覆われ，Riemann 積分の単調性・線形性（$\1_K\le\sum_{k=1}^N\1_{U_k}$）から $|R|-\varepsilon\le|K|\le\sum_{k=1}^N|U_k|\le\sum_{k=1}^\infty|R_k|+\varepsilon$ を得る．$\varepsilon\downarrow 0$ として $|R|\le\sum_{k=1}^\infty|R_k|$ が従う．
 
-\emph{拡張と一意性．} 定理~\ref{thm:08-extension} による．$\mathcal E$ は $\sigma$-有限（$\R^n=\bigcup_{k=1}^\infty(-k,k]^n$）であり，$\sigma(\mathcal E)=\mathcal B(\R^n)$（開集合は有理端点の半開矩形の可算和）である．
+\emph{拡張と一意性．} 定理~\ref{thm:08-extension} による（$|\cdot|$ から作った外測度の $\mathcal L$ への制限も $\lambda$ と書く）．$\mathcal E$ は $\sigma$-有限（$\R^n=\bigcup_{k=1}^\infty(-k,k]^n$）であり，$\sigma(\mathcal E)=\mathcal B(\R^n)$（開集合は有理端点の半開矩形の可算和）である．
 
-\emph{完備化．} $\mathcal L$ は完備（定理~\ref{thm:08-caratheodory}）で $\mathcal B(\R^n)$ を含むので，$\mathcal B(\R^n)$ の完備化を含む．逆を示す．$E\in\mathcal L$, $\lambda(E)<\infty$ のとき，各 $k\ge1$ に対し外測度の定義（被覆する各半開矩形をわずかに大きい開矩形に取り替える）から $E\subset U_k$（$U_k$ 開）で $\lambda(U_k)<\lambda(E)+1/k$ となるものをとり，$G\defeq\bigcap_{k=1}^\infty U_k$ とおく．すると $G$ は開集合の可算共通部分，すなわち \textbf{$G_\delta$ 集合}\index{Gdeltaしゅうごう@$G_\delta$ 集合}（特に Borel 集合）であり，$\lambda(E)\le\lambda(G)\le\lambda(U_k)<\lambda(E)+1/k$ より $\lambda(G)=\lambda(E)<\infty$，したがって $\lambda(G\setminus E)=\lambda(G)-\lambda(E)=0$ である．同じことを $G\setminus E\in\mathcal L$ に適用して，$G\setminus E\subset G'$, $G'$ は Borel 集合で $\lambda(G')=0$ となるものをとる．すると $E=(G\setminus G')\cup(E\cap G')$ で，$G\setminus G'$ は Borel 集合，$E\cap G'$ は Borel 零集合 $G'$ の部分集合なので，$E$ は完備化に属する．一般の $E\in\mathcal L$ は $E\cap(-k,k]^n$（$k\in\N$）の可算和であり，完備化は $\sigma$-代数なので $E$ も完備化に属する．
+\emph{正則性．} 外正則性は，外測度の定義で被覆する各半開矩形をわずかに大きい開矩形に取り替えればよい．内正則性については，まず有界な $E\in\mathcal L$ に対して $E$ を含む閉矩形 $R$ をとり，開集合 $U\supset R\setminus E$ を $\lambda(U)<\lambda(R\setminus E)+\varepsilon$ となるようにとると，$K\defeq R\setminus U\subset E$ は有界閉集合ゆえコンパクトで，$\lambda(E\setminus K)=\lambda(E\cap U)\le\lambda\bigl(U\setminus(R\setminus E)\bigr)<\varepsilon$ となる．一般の $E\in\mathcal L$ には $E\cap[-k,k]^n\uparrow E$ と命題~\ref{prop:08-continuity}(1) を適用すればよい．
 
-\emph{正則性．} 外正則性は $\mu^*$ の定義で各半開矩形をわずかに大きい開矩形に取り替えればよい．内正則性については，まず有界な $E\in\mathcal L$ に対して $E$ を含む閉矩形 $R$ をとり，$R\setminus E$ を外正則性により開集合 $U\supset R\setminus E$（$\lambda(U)<\lambda(R\setminus E)+\varepsilon$）で近似すると，$K\defeq R\setminus U\subset E$ は有界閉集合ゆえコンパクトで $\lambda(E\setminus K)=\lambda(E\cap U)=\lambda\bigl(U\setminus(R\setminus E)\bigr)<\varepsilon$ となる．一般の $E\in\mathcal L$ には $E_k\defeq E\cap[-k,k]^n\uparrow E$ と命題~\ref{prop:08-continuity}(1) を適用すればよい．
+\emph{完備化．} $\mathcal L$ は完備（定理~\ref{thm:08-caratheodory}）で $\mathcal B(\R^n)$ を含むので，$\mathcal B(\R^n)$ の完備化を含む．逆を示す．$E\in\mathcal L$, $\lambda(E)<\infty$ のとき，開集合 $U_k\supset E$ を $\lambda(U_k)<\lambda(E)+1/k$ となるようにとり，$G\defeq\bigcap_{k=1}^\infty U_k$ とおく．$G$ は開集合の可算共通部分，すなわち \textbf{$G_\delta$ 集合}\index{Gdeltaしゅうごう@$G_\delta$ 集合}（とくに Borel 集合）で，$\lambda(G)=\lambda(E)<\infty$，したがって $\lambda(G\setminus E)=0$ である．同じことを $G\setminus E\in\mathcal L$ に適用して，$G\setminus E\subset G'$, $\lambda(G')=0$ となる Borel 集合 $G'$ をとる．すると $E=(G\setminus G')\cup(E\cap G')$ で，$G\setminus G'$ は Borel 集合，$E\cap G'$ は Borel 零集合 $G'$ の部分集合なので，$E$ は完備化に属する．一般の $E\in\mathcal L$ は $E\cap(-k,k]^n$（$k\in\N$）の可算和なので，やはり完備化に属する．
 
-\emph{平行移動不変性と一意性．} 任意の $a\in\R^n$ に対し $E\mapsto\lambda(E+a)$ は半開矩形上で $\lambda$ と一致するので補題~\ref{lem:08-dynkin} により $\mathcal B(\R^n)$ 上で等しく，完備化より $\mathcal L$ 上でも平行移動不変である．後半：平行移動不変な Borel 測度 $m$ について，$(0,1]^n$ は辺 $2^{-k}$ の $2^{nk}$ 個の合同な二進半開立方体の互いに素な和なので，それぞれの $m$ は $c2^{-nk}$ である．平行移動不変性からすべての二進半開立方体（辺 $2^{-k}$，頂点が $2^{-k}\Z^n$ の点）について $m=c\lambda$ である．端点が二進有理数の半開矩形 $\prod_{j=1}^n(a_j,b_j]$（$a_j,b_j\in2^{-k}\Z$ となる $k$ がある）と $\emptyset$ の全体 $\mathcal P$ は $\pi$-系で，各元は二進半開立方体の有限個の互いに素な和なので $\mathcal P$ 上で $m=c\lambda$ である．$P_N=(-N,N]^n\in\mathcal P$ は増大列で $m(P_N)=c(2N)^n<\infty$，$\bigcup_{N=1}^\infty P_N=\R^n$，$\sigma(\mathcal P)=\mathcal B(\R^n)$（開集合はこの形の半開矩形の可算和）なので，補題~\ref{lem:08-dynkin} により $m=c\lambda$ である．
+\emph{平行移動不変性と一意性．} 任意の $a\in\R^n$ に対し $E\mapsto\lambda(E+a)$ は半開矩形上で $\lambda$ と一致するので補題~\ref{lem:08-dynkin} により $\mathcal B(\R^n)$ 上で等しく，完備化より $\mathcal L$ 上でも平行移動不変である．後半：平行移動不変な Borel 測度 $m$ について，$(0,1]^n$ は辺 $2^{-k}$ の $2^{nk}$ 個の合同な二進半開立方体の互いに素な和なので，それぞれの $m$ は $c2^{-nk}$ である．平行移動不変性からすべての二進半開立方体（辺 $2^{-k}$，頂点が $2^{-k}\Z^n$ の点）について $m=c\lambda$ である．端点が二進有理数の半開矩形 $\prod_{j=1}^n(a_j,b_j]$（$a_j,b_j\in2^{-k}\Z$ となる $k$ がある）の全体 $\mathcal P$ は $\pi$-系で，各元は二進半開立方体の有限個の互いに素な和なので $\mathcal P$ 上で $m=c\lambda$ である．$P_N=(-N,N]^n\in\mathcal P$ は増大列で $m(P_N)=c(2N)^n<\infty$，$\bigcup_{N=1}^\infty P_N=\R^n$，$\sigma(\mathcal P)=\mathcal B(\R^n)$（開集合はこの形の半開矩形の可算和）なので，補題~\ref{lem:08-dynkin} により $m=c\lambda$ である．
 \end{proof}
 
-\begin{proposition}[Riemann 積分との関係]\label{prop:08-riemann-lebesgue}Jordan 可測集合 $E$（\chref{ch:03} \S\ref{sec:03-6}）は Lebesgue 可測であり，$\lambda(E)$ は Jordan 体積に等しい．矩形上の Riemann 可積分関数は Lebesgue 可測で（可測関数と Lebesgue 積分は後の \S\ref{sec:08-3} で定義），二つの積分は一致する．
+\begin{proposition}[Riemann 積分との関係]\label{prop:08-riemann-lebesgue}$S\subset\R^n$ が \chref{ch:03} 定義~\ref{def:03-null} の意味で測度零であることは，$S\in\mathcal L$ かつ $\lambda(S)=0$ であることと同値である．Jordan 可測集合 $E$（同 \S\ref{sec:03-6}）は Lebesgue 可測であり，$\lambda(E)$ は Jordan 体積に等しい．矩形上の Riemann 可積分関数は Lebesgue 可測で（可測関数と Lebesgue 積分は後の \S\ref{sec:08-3} で定義する），二つの積分は一致する．
 \end{proposition}
 \begin{proof}
-分割 $P$ の小矩形のうち $E$ に含まれるものの和 $A_P$ と，$E$ と交わるものの和 $B_P$ は閉集合（特に Borel 集合）で $A_P\subset E\subset B_P$ を満たす．小矩形は境界（零集合）を除いて互いに素なので $\lambda(A_P)=L(P,\1_E)$, $\lambda(B_P)=U(P,\1_E)$ である．$U(P_k,\1_E)-L(P_k,\1_E)\to 0$ なる分割列 $\{P_k\}$ をとって $A\defeq\bigcup_{k=1}^\infty A_{P_k}$, $B\defeq\bigcap_{k=1}^\infty B_{P_k}$ とおけば，$A,B\in\mathcal B(\R^n)$ かつ $A\subset E\subset B$ であり $\lambda(B\setminus A)=0$ となるので，完備性より $E\in\mathcal L$ で $\lambda(E)$ は Jordan 体積に一致する．関数についても同様に，\textbf{階段関数}\index{かいだんかんすう@階段関数}（小矩形の指示関数の有限一次結合；\S\ref{sec:08-3} の単関数の例）$g_k=\sum m_Q\1_Q\le f\le\sum M_Q\1_Q=h_k$ で挟み，それらの a.e. 極限（$\sup_k g_k=\inf_k h_k$ a.e.）として $f$ の可測性（Lebesgue 測度の完備性を用いる）と積分の一致が従う．
+被覆する半開矩形をわずかに大きい開矩形に取り替えれば，測度零とは，$\lambda$ を与える外測度 $\mu^*$ について $\mu^*(S)=0$ のことだと分かる．このとき完備性により $S\in\mathcal L$ である．とくに矩形の境界は零集合である．$E$ が Jordan 可測ならば，$E$ は内部 $E^\circ$（開集合）と零集合 $\partial E$ の部分集合の和なので $E\in\mathcal L$ である．$E$ を含む閉矩形の分割 $P$ について，$E$ に含まれる小矩形の和と $E$ と交わる小矩形の和で $E$ を挟めば $L(P,\1_E)\le\lambda(E)\le U(P,\1_E)$ となり，$\lambda(E)$ は Jordan 体積に等しい．
+
+閉矩形 $R$ 上の $f$ が Riemann 可積分ならば，不連続点の全体 $D$ は零集合である（\chref{ch:03} 定理~\ref{thm:03-lebesgue-criterion}）．$f$ は $R\setminus D$ 上で連続なので，各 $a\in\R$ について $\{f>a\}$ は $R\setminus D$ とある開集合との共通部分に零集合を加えたものであり，$f$ は可測である．$R$ の分割 $P$ について，\textbf{階段関数}\index{かいだんかんすう@階段関数}（小矩形の指示関数の有限一次結合）$\sum_Qm_Q\1_{Q^\circ}$ と $\sum_QM_Q\1_{Q^\circ}$ は小矩形の境界（零集合）の外で $f$ を挟むので，$L(P,f)\le\int_Rf\,\dd\lambda\le U(P,f)$ であり，二つの積分は一致する．
 \end{proof}
 
 1 次元 $\R$ 上では，半開区間の長さ $b-a$ を一般の単調非減少・右連続関数 $F$ の増分 $F(b)-F(a)$ に置き換えることで，Lebesgue 測度だけでなく離散測度や特異連続測度も統一的に構成できる．
@@ -34,32 +36,30 @@ $|\cdot|$ は $\mathcal E$ 上の前測度である．その拡張として，$\
 $F\colon\R\to\R$ が単調非減少かつ右連続（\chref{ch:01} \S\ref{sec:01-4}）ならば，$\mathcal B(\R)$ 上の測度 $\mu_F$ で $\mu_F((a,b])=F(b)-F(a)$（$a\le b$）となるものがただ一つ存在する．逆に，有界集合上で有限な $\mathcal B(\R)$ 上の測度はすべてこの形である（$F(x)=\mu((0,x])$（$x\ge0$），$-\mu((x,0])$（$x<0$））．
 \end{theorem}
 \begin{proof}
-定理~\ref{thm:08-lebesgue} の前測度の証明と同様に，$(a,b]=\bigsqcup_{k=1}^\infty(a_k,b_k]$ に対し右連続性を用いて $a'>a$ を $F(a')<F(a)+\varepsilon$ となるように，$b'_k>b_k$ を $F(b'_k)<F(b_k)+\varepsilon2^{-k}$ となるようにとる．コンパクト集合 $[a',b]\subset\bigcup_{k=1}^\infty(a_k,b'_k)$ は有限個の $(a_k,b'_k)$（$k=1,\dots,N$）で覆われるため $(a',b]\subset\bigcup_{k=1}^N(a_k,b'_k]$ となり，集合環 $\mathcal E$ 上の有限劣加法性から
+体積の代わりに用いる $F(b)-F(a)$ は，分点での値が相殺するので $\mathcal E$ 上に矛盾なく定まり，有限加法的である．あとは定理~\ref{thm:08-lebesgue} の前測度の証明と同様に，$(a,b]=\bigsqcup_{k=1}^\infty(a_k,b_k]$（$a<b$）に対し右連続性を用いて $a'\in(a,b]$ を $F(a')<F(a)+\varepsilon$ となるように，$b'_k>b_k$ を $F(b'_k)<F(b_k)+\varepsilon2^{-k}$ となるようにとる．コンパクト集合 $[a',b]\subset\bigcup_{k=1}^\infty(a_k,b'_k)$ は有限個の $(a_k,b'_k)$（$k=1,\dots,N$）で覆われるため $(a',b]\subset\bigcup_{k=1}^N(a_k,b'_k]$ となり，集合環 $\mathcal E$ 上の有限劣加法性から
 \[
 F(b)-F(a)-\varepsilon<F(b)-F(a')\le\sum_{k=1}^N\bigl(F(b'_k)-F(a_k)\bigr)\le\sum_{k=1}^\infty\bigl(F(b_k)-F(a_k)\bigr)+\varepsilon.
 \]
 $\varepsilon\downarrow 0$ として前測度であることが従い，定理~\ref{thm:08-extension} により拡張の存在と一意性を得る．逆に有界集合上で有限な測度 $\mu$ から定義された $F$ は，場合分けによりすべての $a\le b$ で $F(b)-F(a)=\mu((a,b])$ を満たし，$x_n\downarrow x$ のとき $(x,x_n]\downarrow\emptyset$ と $\mu((x,x_1])<\infty$ から測度の連続性（命題~\ref{prop:08-continuity}(2)）により右連続である．よって一意性から $\mu=\mu_F$ である．
 \end{proof}
 
-なお，半開区間 $(a,b+1/n]\downarrow(a,b]$ に測度の連続性（命題~\ref{prop:08-continuity}(2)）を適用すると $\mu_F((a,b])=\lim_{n\to\infty}(F(b+1/n)-F(a))$ となり，右連続性の仮定はこの等式が $F(b)-F(a)$ と一致するためにちょうど必要である．同様に $(a-1/n,a]\downarrow\{a\}$ から $\mu_F(\{a\})=F(a)-\lim_{n\to\infty}F(a-1/n)=F(a)-F(a-0)$ を得るので，$F$ の不連続点における跳びの大きさがそのまま一点の質量（点測度）を与える．
+$(a-1/n,a]\downarrow\{a\}$ に命題~\ref{prop:08-continuity}(2) を適用すると $\mu_F(\{a\})=F(a)-\lim_{x\uparrow a}F(x)$ を得るので，不連続点での $F$ の跳びの大きさがその点の質量である．
 
 \begin{example}[Lebesgue--Stieltjes 測度の典型例]\label{ex:08-stieltjes-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{点質量．} $F=\1_{[0,\infty)}$ とすれば $\mu_F=\delta_0$ である．
 \item \emph{滑らかな分布関数．} $F$ が $C^1$ 級ならば $\mu_F(E)=\int_E F'\,\dd\lambda$ である（後の \S\ref{sec:08-3}）．
-\item \emph{Cantor 関数と特異連続測度．} Cantor 集合 $C$（\chref{ch:03} 演習~\ref{ex:03-s6-cantor}）の各元 $x=\sum_{k=1}^\infty d_k 3^{-k}$（$d_k\in\{0,2\}$）に対し $F(x)=\sum_{k=1}^\infty (d_k/2)2^{-k}$ と定める．これを $[0,1]\setminus C$ の各開区間上では両端点での共通値に等しい定数，$x<0$ で $0$，$x>1$ で $1$ と延長して得られる関数を \textbf{Cantor 関数}\index{Cantorかんすう@Cantor 関数}という．$F$ は連続かつ単調非減少で $F'=0$ a.e. だが $\mu_F\ne0$ であり，$\mu_F$ は Cantor 集合 $C$（Lebesgue 測度 $0$）に集中する（補集合 $\R\setminus C$ の各開区間で $F$ は定数ゆえ $\mu_F(\R\setminus C)=0$；後の \S\ref{sec:08-5} 参照）．
+\item \emph{Cantor 関数と特異連続測度．} Cantor 集合 $C$（\chref{ch:03} 演習~\ref{ex:03-s6-cantor}）の各元 $x=\sum_{k=1}^\infty d_k 3^{-k}$（$d_k\in\{0,2\}$）に対し $F(x)=\sum_{k=1}^\infty (d_k/2)2^{-k}$ と定める．これを $[0,1]\setminus C$ の各開区間上では両端点での共通値に等しい定数，$x<0$ で $0$，$x>1$ で $1$ と延長して得られる関数を \textbf{Cantor 関数}\index{Cantorかんすう@Cantor 関数}という．$F$ は単調非減少で $F(C)=[0,1]$（二進展開）なので連続であり，$\R\setminus C$ の各開区間で定数なので $\mu_F(\R\setminus C)=0$ である．すなわち $\mu_F$ は，一点の測度がすべて $0$ でありながら，Lebesgue 測度 $0$ の集合 $C$ に集中する（\textbf{特異連続}測度，図~\ref{fig:08-cantor-function}）．$F'=0$ a.e. だが $\mu_F\ne0$ である．
 \end{enumerate}
-なお，量子力学のスペクトル測度（後の \chref{ch:12} \S\ref{sec:12-9}）では，可算集合に集中する\textbf{純点}測度，Lebesgue 測度に関して\textbf{絶対連続}な測度（後の \S\ref{sec:08-5}），および一点の測度が $0$ で Lebesgue 測度と互いに特異な\textbf{特異連続}測度の三種類がすべて現れうる．
+量子力学のスペクトル測度には，可算集合に集中する\textbf{純点}測度，Lebesgue 測度に関して\textbf{絶対連続}な測度（後の \S\ref{sec:08-5}），特異連続測度の三種類がすべて現れうる（後の \chref{ch:12} \S\ref{sec:12-9}）．
 \end{example}
-
-Cantor 関数のグラフと Cantor 集合の構成との対応を図~\ref{fig:08-cantor-function} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=1.0]
   \draw[->] (-0.2,0) -- (4.85,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,3.6) node[above] {$F(x)$};
-  \draw[dashed,gray!45] (4.4,0) -- (4.4,3.2) -- (0,3.2);
+  \draw[dotted,gray!45] (4.4,0) -- (4.4,3.2);
   \foreach \x in {0.4889, 0.9778, 1.4667, 2.9333, 3.4222, 3.9111, 4.4}{
     \draw (\x,0.06) -- (\x,-0.06);
   }
@@ -79,12 +79,12 @@ Cantor 関数のグラフと Cantor 集合の構成との対応を図~\ref{fig:0
   \draw[line width=2.2pt,gray!60!black] (0,-1.00) -- (1.4667,-1.00) (2.9333,-1.00) -- (4.4,-1.00);
   \node[left,font=\scriptsize,gray!70!black] at (-0.1,-1.35) {$C_2$};
   \draw[line width=2.2pt,gray!60!black] (0,-1.35) -- (0.4889,-1.35) (0.9778,-1.35) -- (1.4667,-1.35) (2.9333,-1.35) -- (3.4222,-1.35) (3.9111,-1.35) -- (4.4,-1.35);
-  \node[right,font=\scriptsize,gray!60!black] at (4.55,-1.00) {Cantor 集合 $C$};
+  \node[right,font=\scriptsize,gray!60!black] at (4.55,-1.00) {$C=\bigcap_{k=0}^\infty C_k$};
 \end{tikzpicture}
-\caption{Cantor 関数（悪魔の階段）の近似構成：測度 $1$ の除去区間上で局所定数（$F'=0$ a.e.）でありながら，測度 $0$ の Cantor 集合上で連続に $0$ から $1$ へ増加し，特異連続な Lebesgue--Stieltjes 測度 $\mu_F$ を定める．}\label{fig:08-cantor-function}
+\caption{Cantor 関数（悪魔の階段）$F$ の折れ線近似と，Cantor 集合 $C$ の構成の最初の三段階．$F$ は長さの合計が $1$ の除去区間の上で局所的に定数であり，測度 $0$ の Cantor 集合の上だけで $0$ から $1$ まで連続に増加する．}\label{fig:08-cantor-function}
 \end{figure}
 
-最後に，\S\ref{sec:08-1} の冒頭で予告したとおり，Lebesgue 測度を $\R$ のすべての部分集合 $2^{\R}$ へ拡張することは不可能であることを示す．
+最後に，Lebesgue 可測でない集合の例を挙げる．次の命題の証明は，区間 $[0,1]$ に値 $1$ を与える平行移動不変で可算加法的な測度を，$\R$ のすべての部分集合に対しては定められないことも示している．
 
 \begin{proposition}[Vitali の非可測集合]\label{prop:08-vitali}\index{Vitaliのひかそくしゅうごう@Vitali の非可測集合}%
 （選択公理を仮定すると）Lebesgue 可測でない $V\subset[0,1]$ が存在する．
@@ -94,14 +94,16 @@ $[0,1]$ 上の同値関係 $x\sim y\Leftrightarrow x-y\in\Q$ の各同値類か�
 \end{proof}
 
 \begin{remark}\label{rem:08-solovay}
-Solovay の定理によれば，（到達不能基数の存在と無矛盾な）ZF + 従属選択公理（可算回の選択を逐次行う弱い選択原理）のモデルで $\R$ のすべての部分集合が Lebesgue 可測となるものがある．したがって非可測集合の存在は選択公理の（ある程度強い形の）帰結であって，ZF だけからは証明できない（\RLabel{引用}\cite{M08} の注意による．本書の証明には用いない）．物理の議論で非可測集合が現れることはない．
+Solovay の定理によれば，選択公理を仮定しない集合論のモデルで，$\R$ のすべての部分集合が Lebesgue 可測となるものがある（\RLabel{引用}\cite{M08} \S1.2.3．モデルの構成には到達不能基数の存在の無矛盾性を仮定する）．したがって，非可測集合の存在は選択公理を使わずには証明できない．
 \end{remark}
 
 \subsection*{\S\ref{sec:08-2} の演習}
 
 \begin{exercise}\label{ex:08-s2-cantor}
-Cantor 集合 $C$ は非可算で Lebesgue 測度 $0$ であることを示せ．
+$K_0=[0,1]$ とし，$k\ge1$ について，$K_{k-1}$ をなす $2^{k-1}$ 個の閉区間のそれぞれから中央の長さ $4^{-k}$ の開区間を除いたものを $K_k$ とする．$K=\bigcap_{k=0}^\infty K_k$ は内点をもたない閉集合で，$\lambda(K)=\frac12$ であることを示せ．また，$\1_K$ と a.e. で等しい有界関数は，どれも $[0,1]$ 上で Riemann 可積分でないことを示せ．
 \end{exercise}
 \begin{solution}
-第 $k$ 段階で残る集合 $C_k$ は長さ $3^{-k}$ の互いに素な $2^k$ 個の閉区間の和なので $\lambda(C_k)=(2/3)^k$ である．$C_0\supset C_1\supset\cdots$ かつ $\lambda(C_0)=1<\infty$ より，測度の連続性（命題~\ref{prop:08-continuity}(2)）から $\lambda(C)=\lim_{k\to\infty}(2/3)^k=0$ を得る．非可算性は三進展開で $0,2$ のみを用いる数の全体と $\{0,1\}^\N$ の全単射（\chref{ch:05} 演習~\ref{ex:05-cantor-product}）から従う．
+$K_k$ をなす $2^k$ 個の閉区間の長さは等しく，$2^{-k}\bigl(1-\sum_{j=1}^k2^{j-1}4^{-j}\bigr)$ である．$\sum_{j=1}^\infty2^{j-1}4^{-j}=\sum_{j=1}^\infty2^{-j-1}=\frac12$ なので，この長さは $2^{-k-1}$ より大きく $2^{-k}$ 以下で，$4^{-(k+1)}$ より大きいから次の開区間を除ける．$K$ は閉集合の共通部分なので閉集合であり，除いた開区間は互いに素なので $\lambda(K)=1-\frac12=\frac12$ である．
+
+$K_k$ をなす区間の一つを $J$ とする．以後の操作はどの区間でも同じなので，$2^k$ 個の $J\cap K$ は互いの平行移動であり，$\lambda(J\cap K)=2^{-k-1}>0$ である．また，$J$ から次に除く開区間は $J\setminus K$ に含まれるので，$\lambda(J\setminus K)>0$ である．$x\in K$ の任意の近傍は，$k$ を大きくとれば，$x$ を含むこのような $J$ を含む．よって $K$ は内点をもたない．さらに，$g=\1_K$ a.e. ならば $g$ は $x$ の任意の近傍で値 $0$ と $1$ をともにとるので，$x$ で不連続である．したがって $g$ の不連続点の全体は $K$ を含み，測度零でない（命題~\ref{prop:08-riemann-lebesgue}）ので，$g$ は Riemann 可積分でない（\chref{ch:03} 定理~\ref{thm:03-lebesgue-criterion}）．
 \end{solution}

@@ -1,6 +1,6 @@
 \section{積測度と Fubini--Tonelli の定理}\label{sec:08-4}
 
-本節では二つの $\sigma$-有限な測度空間の直積上に積測度を構成し，多重積分を反復積分に帰着させ積分順序の交換を正当化する Fubini--Tonelli の定理を確立する．
+二つの $\sigma$-有限な測度空間の直積上に積測度を構成し，多重積分を反復積分に帰着させる Fubini--Tonelli の定理を証明する．
 
 \begin{definition}[積 $\sigma$-代数と切り口]\label{def:08-product-sigma}
 \index{せきσだいすう@積 $\sigma$-代数}\index{きりくち@切り口}%
@@ -25,7 +25,7 @@ $\sigma$-有限の場合は増大列 $X_k\uparrow X$, $Y_k\uparrow Y$（$\mu(X_k
 \begin{theorem}[Fubini--Tonelli]\label{thm:08-fubini}
 \index{Fubini--Tonelliのていり@Fubini--Tonelli の定理}\index{Tonelliのていり@Tonelli の定理}\index{Fubiniのていり@Fubini の定理}%
 $(X,\mathcal M,\mu)$, $(Y,\mathcal N,\nu)$ を $\sigma$-有限な測度空間とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{（Tonelli）} $f\colon X\times Y\to[0,\infty]$ が $\mathcal M\otimes\mathcal N$-可測ならば，$x\mapsto\int_Y f(x,y)\,\dd\nu(y)$ と $y\mapsto\int_X f(x,y)\,\dd\mu(x)$ は可測であり，
 \begin{align*}
 \int_{X\times Y}f\,\dd(\mu\otimes\nu)
@@ -38,14 +38,28 @@ $(X,\mathcal M,\mu)$, $(Y,\mathcal N,\nu)$ を $\sigma$-有限な測度空間と
 \begin{proof}
 \emph{Tonelli．} $f=\1_E$ の場合は定理~\ref{thm:08-product} である．線形性で単関数に，単関数近似（補題~\ref{lem:08-simple-approx}）と単調収束定理（定理~\ref{thm:08-mct}）で一般の $f\ge0$ に拡張する．
 
-\emph{Fubini．} $|f|$ および $f^\pm$（複素数値なら実部・虚部）に Tonelli を適用すると反復積分は有限であるから，$N\defeq\bigl\{x\in X\st\int_Y|f(x,y)|\,\dd\nu(y)=\infty\bigr\}\in\mathcal M$ は $\mu$-零集合であり，a.e. $x$ で $f(x,\cdot)$ は可積分となる．$x\notin N$ では $\int_Y f(x,y)\,\dd\nu(y)=\int_Y f^+(x,y)\,\dd\nu(y)-\int_Y f^-(x,y)\,\dd\nu(y)$（複素数値なら実部・虚部ごと）は可測関数の差である．$N$ 上で内側の積分を $0$ と定めれば $x\mapsto\int_Y f(x,y)\,\dd\nu(y)$ は $\mathcal M$-可測で，等式は $f^\pm$ の等式の差から従う．
+\emph{Fubini．} 複素数値の場合は実部と虚部に分ければよいので，$f$ は実数値とする．$|f|$ に Tonelli を適用すると反復積分は有限であるから，$N\defeq\bigl\{x\in X\st\int_Y|f(x,y)|\,\dd\nu(y)=\infty\bigr\}\in\mathcal M$ は $\mu$-零集合であり，$x\notin N$ で $f(x,\cdot)$ は可積分である．$N$ 上で内側の積分を $0$ と定めれば，$x\mapsto\int_Y f(x,y)\,\dd\nu(y)$ は，$X\setminus N$ 上で $f^\pm$ の内側の積分（有限）の差なので $\mathcal M$-可測であり，等式は $f^\pm$ に対する Tonelli の等式の差から従う．$y$ についても同様である．
 \end{proof}
 
-\begin{remark}[Fubini--Tonelli の仮定と実践手順]\label{rem:08-fubini-counter}
-\begin{enumerate}
-\item \emph{可積分性が外せない反例．} $[0,1]^2$ 上の $f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ について，$\frac{\partial}{\partial y}\!\left(\frac{y}{x^2+y^2}\right)=\frac{x^2-y^2}{(x^2+y^2)^2}$ より $\int_0^1 f(x,y)\,\dd y=\frac{1}{x^2+1}$，ゆえに $\int_0^1\int_0^1 f\,\dd y\,\dd x=\int_0^1\frac{\dd x}{x^2+1}=\frac\pi4$ となる一方，対称性から $\int_0^1\int_0^1 f\,\dd x\,\dd y=-\frac\pi4$ となる．これは $f$ が可積分でない（$|f|$ の積分が $\infty$）ためである．
-\item \emph{$\sigma$-有限性が外せない反例．} $X=Y=[0,1]$ 上で $\mu=\lambda$（Lebesgue 測度），$\nu=\#$（数え上げ測度；非可算集合上ゆえ $\sigma$-有限でない）とし，対角集合 $D=\{(x,x)\st x\in[0,1]\}$ の指示関数 $f=\1_D\ge0$ をとる．各 $x$ で $\int_Y f(x,y)\,\dd\#(y)=1$ ゆえ $\int_X\bigl(\int_Y f\,\dd\#\bigr)\,\dd\lambda=1$ だが，各 $y$ で $\int_X f(x,y)\,\dd\lambda(x)=\lambda(\{y\})=0$ ゆえ $\int_Y\bigl(\int_X f\,\dd\lambda\bigr)\,\dd\#=0$ となり，非負関数でも Tonelli の定理が破綻する．
-\item \emph{実践的な二段階手順．} 物理や解析の計算で積分順序を交換する際は，まず非負関数 $|f|$ に Tonelli の定理を適用して片方の反復積分 $\int_X\bigl(\int_Y|f|\,\dd\nu\bigr)\,\dd\mu<\infty$ を確かめ，それにより $f\in L^1(\mu\otimes\nu)$ を保証してから Fubini の定理で元の $f$ の積分順序を交換すればよい．
+\begin{corollary}[Lebesgue 測度の場合]\label{cor:08-fubini-lebesgue}
+$\R^k$ の Lebesgue 測度を $\lambda_k$ と書き，$\R^{m+n}=\R^m\times\R^n$ とみなす．
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathcal B(\R^{m+n})=\mathcal B(\R^m)\otimes\mathcal B(\R^n)$ であり，この上で $\lambda_{m+n}=\lambda_m\otimes\lambda_n$ である．
+\item $f$ が $\R^{m+n}$ 上の Lebesgue 可測な非負関数または可積分関数ならば，a.e. $x$ について $f(x,\cdot)$ は Lebesgue 可測（$f$ が可積分ならば可積分）で，a.e. で定まる関数 $x\mapsto\int_{\R^n}f(x,y)\,\dd y$ も同様であり，定理~\ref{thm:08-fubini} の等式が成り立つ（$x,y$ を入れ替えても同じ）．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathcal B(\R^{m+n})$ を生成する半開矩形は Borel 集合の直積なので，$\subset$ が成り立つ．$A\times B$（$A\in\mathcal B(\R^m)$, $B\in\mathcal B(\R^n)$）は，連続な射影による $A$, $B$ の逆像の共通部分なので Borel 集合であり，$\supset$ が成り立つ．$\lambda_m\otimes\lambda_n$ は半開矩形の体積を与えるので，定理~\ref{thm:08-lebesgue} の一意性により $\lambda_{m+n}$ に等しい．
+\item 正部分・負部分（複素数値なら実部・虚部）に分けて，$f\ge0$ としてよい．$f$ に収束する単関数の列（補題~\ref{lem:08-simple-approx}）に現れる可算個の Lebesgue 可測集合は，定理~\ref{thm:08-lebesgue} により，それぞれ Borel 集合と Borel 零集合の部分集合の和である．これらの Borel 零集合の和を $N$ とすると，$g\defeq f\1_{\R^{m+n}\setminus N}$ は Borel 可測である．(1) と定理~\ref{thm:08-product} から $\int\lambda_n(N_x)\,\dd x=\lambda_{m+n}(N)=0$ なので，a.e. $x$ について $N_x$ は零集合で，$f(x,\cdot)=g(x,\cdot)$ a.e. である．$g$ に定理~\ref{thm:08-fubini} を適用すればよい．\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Fubini--Tonelli の仮定と使い方]\label{rem:08-fubini-counter}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{可積分性は外せない．} $(0,1)^2$ 上の $f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}$ の二つの反復積分は $\frac\pi4$ と $-\frac\pi4$ である（\chref{ch:03} 反例~\ref{cex:03-improper-fubini-fail}）．$|f|$ の積分は $\infty$ である．
+\item \emph{$\sigma$-有限性は外せない．} $X=Y=[0,1]$ 上で $\mu=\lambda$（Lebesgue 測度），$\nu=\#$（数え上げ測度；非可算集合上なので $\sigma$-有限でない）とし，対角集合 $D=\{(x,x)\st x\in[0,1]\}$ の指示関数 $f=\1_D$ をとる（$D$ は閉集合なので，系~\ref{cor:08-fubini-lebesgue}(1) により積可測である）．各 $x$ で $\int_Y f(x,y)\,\dd\#(y)=1$ ゆえ $\int_X\bigl(\int_Y f\,\dd\#\bigr)\,\dd\lambda=1$ だが，各 $y$ で $\int_X f(x,y)\,\dd\lambda(x)=\lambda(\{y\})=0$ ゆえ $\int_Y\bigl(\int_X f\,\dd\lambda\bigr)\,\dd\#=0$ となる．
+\item \emph{使い方．} 積分順序を交換するには，まず $|f|$ の片方の反復積分が有限であることを確かめる．Tonelli の定理により $f$ は $\mu\otimes\nu$ について可積分となるので，$f$ に Fubini の定理を適用できる．
 \end{enumerate}
 \end{remark}
 
@@ -56,8 +70,9 @@ $(X,\mathcal M,\mu)$, $(Y,\mathcal N,\nu)$ を $\sigma$-有限な測度空間と
 \end{exercise}
 \begin{solution}
 $E\defeq\{(x,t)\in X\times(0,\infty)\st t<f(x)\}$ とおくと，$E=\bigcup_{q\in\Q\cap(0,\infty)}\bigl(\{f>q\}\times(0,q)\bigr)\in\mathcal M\otimes\mathcal B((0,\infty))$ なので $\1_E$ は積可測である．$(X,\mu)$ と $((0,\infty),\lambda)$ はともに $\sigma$-有限なので，Tonelli の定理（定理~\ref{thm:08-fubini}(1)）により
-\[
-\int_X f(x)\,\dd\mu(x)=\int_X\Bigl(\int_0^\infty\1_E(x,t)\,\dd t\Bigr)\dd\mu(x)=\int_0^\infty\Bigl(\int_X\1_E(x,t)\,\dd\mu(x)\Bigr)\dd t=\int_0^\infty\mu(\{f>t\})\,\dd t
-\]
+\begin{align*}
+\int_X f(x)\,\dd\mu(x)&=\int_X\Bigl(\int_0^\infty\1_E(x,t)\,\dd t\Bigr)\dd\mu(x)\\
+&=\int_0^\infty\Bigl(\int_X\1_E(x,t)\,\dd\mu(x)\Bigr)\dd t=\int_0^\infty\mu(\{f>t\})\,\dd t
+\end{align*}
 を得る．
 \end{solution}

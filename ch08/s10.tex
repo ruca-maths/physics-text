@@ -1,18 +1,18 @@
 \section{畳み込みと近似}\label{sec:08-conv}
 
-本節では $\R^n$ 上の畳み込みを導入し，近似単位元と軟化子を用いて $L^p$ 関数を滑らかな関数で近似する手法を確立する．畳み込みは $f$ の各点での値を核 $g$ で重み付けして移動平均（平滑化）する操作であり，滑らかな山型関数（軟化子）と畳み込むことで不連続な $L^p$ 関数を $C^\infty$ 級に滑らかにしつつ $L^p$ で近似できる（後の超関数や偏微分方程式論の基本技法となる）．以下 $\R^n$ 上の Lebesgue 測度を $\dd x$ と書き，$L^p=L^p(\R^n)$ とする．$f$ が\textbf{局所可積分}\index{きょくしょかせきぶん@局所可積分}（$f\in L^1_{\mathrm{loc}}$）とは，任意のコンパクト集合 $K$ について $\int_K|f|<\infty$ となることをいう．開集合 $U\subset\R^n$ に対し，台 $\supp\psi=\overline{\{x\in U\st\psi(x)\ne0\}}$ が $U$ 内のコンパクト集合となる $C^\infty$ 級関数（\chref{ch:03} \S\ref{sec:03-3}）の全体を $C_c^\infty(U)$ と書く．
+本節では畳み込みを定義し，$L^p$ 関数を $C^\infty$ 級関数で近似する．$f*g$ は $f$ の値を $g$ を重みとして移動平均したもので，$g$ がコンパクト台の $C^\infty$ 級関数ならば，$f$ が不連続でも $f*g$ は $C^\infty$ 級になる（命題~\ref{prop:08-mollifier}）．以下 $\R^n$ 上の Lebesgue 測度を $\dd x$ と書き，$L^p=L^p(\R^n)$ とする．$f$ が\textbf{局所可積分}\index{きょくしょかせきぶん@局所可積分}（$f\in L^1_{\mathrm{loc}}$）とは，任意のコンパクト集合 $K$ について $\int_K|f|<\infty$ となることをいう．開集合 $U\subset\R^n$ に対し，台 $\supp\psi=\overline{\{x\in U\st\psi(x)\ne0\}}$ が $U$ 内のコンパクト集合となる $C^\infty$ 級関数（\chref{ch:03} \S\ref{sec:03-3}）の全体を $C_c^\infty(U)$ と書く．
 
-まず，次以降の議論で用いる連続関数の $L^p$ 稠密性を Lebesgue 測度の正則性から直接示しておく（一般の Radon 測度への拡張は後の \S\ref{sec:08-7} 系~\ref{cor:08-cc-dense} で与える）．
+出発点は次の稠密性である（一般の Radon 測度については \S\ref{sec:08-7} 系~\ref{cor:08-cc-dense}）．
 
 \begin{lemma}[$C_c(U)$ の $L^p(U)$ 稠密性]\label{lem:08-cc-dense-rn}
-開集合 $U\subset\R^n$ と $1\le p<\infty$ に対し，コンパクト台の連続関数の空間 $C_c(U)$ は $L^p(U)$ で稠密である．特に $C_c(\R^n)$ は $L^p(\R^n)$ で稠密である．
+開集合 $U\subset\R^n$ と $1\le p<\infty$ に対し，コンパクト台の連続関数の空間 $C_c(U)$ は $L^p(U)$ で稠密である．
 \end{lemma}
 \begin{proof}
-補題~\ref{lem:08-simple-approx} と優収束定理により，測度有限な可測集合 $E\subset U$ の指示関数の有限一次結合（単関数）が $L^p(U)$ で稠密であるから，各 $\1_E$（$\lambda(E)<\infty$）を $C_c(U)$ の元で $L^p$ 近似すればよい．$\varepsilon>0$ に対し，Lebesgue 測度の正則性（定理~\ref{thm:08-lebesgue}）からコンパクト集合 $K$ と開集合 $V$ を $K\subset E\subset V\subset U$ かつ $\lambda(V\setminus K)<\varepsilon$ となるようにとる．$K=\emptyset$ ならば $f\equiv0\in C_c(U)$ として $\norm{\1_E-f}_p^p=\lambda(E)\le\lambda(V)<\varepsilon$ である．$K\ne\emptyset$ のとき，$0<r<\operatorname{dist}(K,V^c)$（$V=\R^n$ のときは $r=1$）をとって $V'\defeq\{x\in\R^n\st\operatorname{dist}(x,K)<r\}$ とおけば，$K\subset V'\subset\overline{V'}\subset V\subset U$ かつ $\overline{V'}$ は有界閉すなわちコンパクトである．このとき
+補題~\ref{lem:08-simple-approx} と優収束定理により，測度有限な可測集合 $E\subset U$ の指示関数の有限一次結合（単関数）が $L^p(U)$ で稠密であるから，各 $\1_E$（$\lambda(E)<\infty$）を $C_c(U)$ の元で $L^p$ 近似すればよい．$\varepsilon>0$ に対し，Lebesgue 測度の正則性（定理~\ref{thm:08-lebesgue}）からコンパクト集合 $K$ と開集合 $V$ を $K\subset E\subset V\subset U$ かつ $\lambda(V\setminus K)<\varepsilon$ となるようにとる．$K=\emptyset$ ならば $f\equiv0$ とする．$K\ne\emptyset$ ならば，$K$ の閉 $r$-近傍が $V$ に含まれるように $r>0$ をとり（\chref{ch:03} 命題~\ref{prop:03-distance}），
 \[
-f(x)\defeq\frac{\operatorname{dist}(x,V'^c)}{\operatorname{dist}(x,K)+\operatorname{dist}(x,V'^c)}
+f(x)\defeq\max\Bigl\{0,\,1-\frac{\operatorname{dist}(x,K)}r\Bigr\}
 \]
-は $K\cap V'^c=\emptyset$ ゆえ分母が正で連続であり，$0\le f\le1$, $f|_K=1$, $\supp f\subset\overline{V'}\subset V\subset U$ を満たすので $f\in C_c(U)$ であり，$\norm{\1_E-f}_p^p\le\lambda(V\setminus K)<\varepsilon$ を得る．
+とおく．$f$ は連続で $0\le f\le1$, $f|_K=1$ であり，台は閉 $r$-近傍（コンパクト）に含まれるので $f\in C_c(U)$ である．いずれの場合も $|\1_E-f|\le\1_{V\setminus K}$ なので $\norm{\1_E-f}_p^p\le\lambda(V\setminus K)<\varepsilon$ となる．
 \end{proof}
 
 \begin{definition}[畳み込み]\label{def:08-convolution}
@@ -25,7 +25,7 @@ f(x)\defeq\frac{\operatorname{dist}(x,V'^c)}{\operatorname{dist}(x,K)+\operatorn
 \end{definition}
 
 \begin{remark}\label{rem:08-conv-borel}
-Lebesgue 可測関数は Borel 可測関数と a.e. で一致する（単関数近似と定理~\ref{thm:08-lebesgue} の完備化の記述による）ので，$f,g$ は Borel 可測としてよい．すると $(x,y)\mapsto f(x-y)g(y)$ は $\mathcal B(\R^n)\otimes\mathcal B(\R^n)$-可測で（$(x,y)\mapsto x-y$ は連続），$f$ を零集合 $N$ 上で変えても $\{(x,y)\st x-y\in N\}$ は Tonelli により $\R^{2n}$ の零集合なので，以下の積分は代表のとり方によらない．
+$f,g$ を零集合の上で変えても，各 $x$ について $y\mapsto f(x-y)g(y)$ は零集合の上でしか変わらないので，$f*g$ は変わらない．Lebesgue 可測関数は Borel 可測関数と a.e. で一致する（系~\ref{cor:08-fubini-lebesgue}(2) の証明と同じ）ので，以下 $f,g$ は Borel 可測としてよい．このとき $(x,y)\mapsto f(x-y)g(y)$ は $\R^{2n}$ 上の Borel 可測関数であり，系~\ref{cor:08-fubini-lebesgue}(1) により定理~\ref{thm:08-fubini} を適用できる．
 \end{remark}
 
 \begin{theorem}[Young の不等式]\label{thm:08-young}\index{Youngのふとうしき@Young の不等式（畳み込み）}%
@@ -36,7 +36,7 @@ $f\in L^1$, $g\in L^p$（$1\le p\le\infty$）ならば，$f*g(x)$ は a.e. $x$ �
 また $f*g=g*f$ であり，$f,g,h\in L^1$ について $(f*g)*h=f*(g*h)$ である．
 \end{theorem}
 \begin{proof}
-$p=\infty$ は $|f*g(x)|\le\norm g_\infty\int|f(x-y)|\,\dd y=\norm f_1\norm g_\infty$（平行移動・反転不変性）である．$1\le p<\infty$ とし，$q$ を共役指数とする．Hölder の不等式を測度 $|f(x-y)|\,\dd y$ について用いると
+$p=\infty$ の場合は $|f*g(x)|\le\norm g_\infty\int|f(x-y)|\,\dd y=\norm f_1\norm g_\infty$（平行移動・反転不変性）から従う．$1\le p<\infty$ とし，$q$ を共役指数とする．Hölder の不等式を測度 $|f(x-y)|\,\dd y$ について用いると
 \[
 \int|f(x-y)||g(y)|\,\dd y\le\Bigl(\int|f(x-y)|\,\dd y\Bigr)^{1/q}\Bigl(\int|f(x-y)||g(y)|^p\,\dd y\Bigr)^{1/p}
 \]
@@ -44,7 +44,7 @@ $p=\infty$ は $|f*g(x)|\le\norm g_\infty\int|f(x-y)|\,\dd y=\norm f_1\norm g_\i
 \[
 \int\Bigl(\int|f(x-y)||g(y)|\,\dd y\Bigr)^p\,\dd x\le\norm f_1^{p/q}\iint|f(x-y)|\,\dd x\,|g(y)|^p\,\dd y=\norm f_1^{p}\norm g_p^p .
 \]
-左辺が有限なので内側の積分は a.e. 有限で，不等式が従う．交換則は変数変換 $y\mapsto x-y$（定理~\ref{thm:08-cov} の線形の場合），結合則は Fubini の定理（三重積分が $\norm f_1\norm g_1\norm h_1<\infty$ で絶対収束する）から従う．
+左辺が有限なので内側の積分は a.e. 有限で，不等式が従う（$f*g$ の可測性は，$f(x-y)g(y)$ を正部分・負部分に分けて Tonelli の定理を用いればよい）．交換則は変数変換 $y\mapsto x-y$（定理~\ref{thm:08-cov} の線形の場合），結合則は Fubini の定理（三重積分が $\norm f_1\norm g_1\norm h_1<\infty$ で絶対収束する）から従う．
 \end{proof}
 
 \begin{proposition}[平行移動の連続性]\label{prop:08-translation}
@@ -72,44 +72,51 @@ $\varphi\in L^1$, $\int\varphi=1$ とし，$\varphi_\varepsilon(x)\defeq\varepsi
 $\rho(x)\defeq c\exp\bigl(-1/(1-|x|^2)\bigr)$（$|x|<1$），$0$（$|x|\ge1$）は $C_c^\infty(\R^n)$ に属し，$c>0$ を $\int\rho=1$ となるように選べる．$f\in L^1_{\mathrm{loc}}$, $\psi\in C_c^\infty$ ならば $\psi*f\in C^\infty$ で，任意の多重指数 $\alpha$ について $\partial^\alpha(\psi*f)=(\partial^\alpha\psi)*f$ である．
 \end{proposition}
 \begin{proof}
-$e(t)=e^{-1/t}$（$t>0$），$0$（$t\le0$）は $C^\infty$ 級である：$t>0$ で $e^{(k)}(t)=P_k(1/t)e^{-1/t}$（$P_k$ は多項式）であり，$s^me^{-s}\to0$（$s\to\infty$）から各導関数は $t\downarrow0$ で $0$ に収束するので，平均値定理を用いて帰納的に $t=0$ でも微分可能かつ導関数 $0$ となる．よって $\rho=c\,e(1-|x|^2)$ は合成で $C_c^\infty$ 級であり，$\rho\ge0$ かつ $\rho(0)>0$ より $c>0$ を $\int\rho=1$ に選べる．
+\chref{ch:01} 命題~\ref{prop:01-bump} の $\eta\in C^\infty(\R)$（$\eta(t)=e^{-1/t}$（$t>0$），$0$（$t\le0$））により $\rho(x)=c\,\eta(1-|x|^2)$ なので，$\rho\in C_c^\infty(\R^n)$ である．$\eta(1-|x|^2)$ は非負の連続関数で原点で正なので積分は正であり，$c$ が定まる．
 
-次に $\psi*f(x)=\int\psi(x-y)f(y)\,\dd y$ の滑らかさを示す．$x$ が有界集合 $B$ を動くとき，被積分関数はコンパクト集合 $K\defeq\bar B-\supp\psi=\{b-z\st b\in\bar B,\ z\in\supp\psi\}$ 上の $y$ でのみ $0$ でない．したがって任意の多重指数 $\alpha$ について
+$\psi*f(x)=\int\psi(x-y)f(y)\,\dd y$ において，$x$ が有界集合 $B$ を動くとき，被積分関数はコンパクト集合 $K\defeq\{b-z\st b\in\bar B,\ z\in\supp\psi\}$ 上の $y$ でのみ $0$ でない．したがって任意の多重指数 $\alpha$ について
 \[
 |\partial_x^\alpha\psi(x-y)f(y)|\le\bigl(\sup|\partial^\alpha\psi|\bigr)\,|f(y)|\1_K(y)
 \]
-であり，右辺は $f\in L^1_{\mathrm{loc}}$ より可積分である．よって系~\ref{cor:08-parameter}(2) を繰り返し適用すれば結論を得る．
+であり，右辺は $f\in L^1_{\mathrm{loc}}$ より可積分である．よって系~\ref{cor:08-parameter}(2) を各変数について繰り返し適用し，各偏導関数の（$x$ についての）連続性には同じ評価と優収束定理（定理~\ref{thm:08-dct}）を用いればよい．
 \end{proof}
 
-軟化子族 $\rho_\varepsilon$ の挙動と畳み込みによる不連続関数の平滑化の様子を図~\ref{fig:08-mollifier} に示す．
+$\rho_\varepsilon$ と，それによる不連続関数の平滑化を図~\ref{fig:08-mollifier} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.92]
   \begin{scope}
     \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
-    \draw[->] (0,-0.2) -- (0,3.4) node[above] {$\rho_\varepsilon(x)$};
-    \draw[thick,blue!75!black,domain=-0.97:0.97,samples=50] plot (\x,{0.80*exp(1-1/(1-\x*\x))});
-    \draw[thick,teal!75!black,domain=-0.48:0.48,samples=40] plot (\x,{1.60*exp(1-1/(1-(\x/0.5)*(\x/0.5)))});
-    \draw[thick,red!75!black,domain=-0.24:0.24,samples=36] plot (\x,{3.20*exp(1-1/(1-(\x/0.25)*(\x/0.25)))});
+    \draw[->] (0,-0.2) -- (0,3.8) node[above] {$\rho_\varepsilon(x)$};
+    \draw[thick,densely dashed,blue!75!black,domain=-0.97:0.97,samples=51] plot (\x,{0.829*exp(1-1/(1-\x*\x))});
+    \draw[thick,teal!75!black,domain=-0.485:0.485,samples=51] plot (\x,{1.657*exp(1-1/(1-(\x/0.5)*(\x/0.5)))});
+    \draw[thick,densely dashdotted,red!75!black,domain=-0.2425:0.2425,samples=51] plot (\x,{3.314*exp(1-1/(1-(\x/0.25)*(\x/0.25)))});
+    \draw (-1,0.06) -- (-1,-0.06) node[below,font=\scriptsize] {$-1$};
+    \draw (1,0.06) -- (1,-0.06) node[below,font=\scriptsize] {$1$};
     \node[font=\scriptsize,blue!75!black,right] at (0.8,0.45) {$\varepsilon=1$};
     \node[font=\scriptsize,teal!75!black,right] at (0.4,1.35) {$\varepsilon=\frac12$};
     \node[font=\scriptsize,red!75!black,right] at (0.18,2.55) {$\varepsilon=\frac14$};
-    \node[font=\footnotesize] at (0,-0.65) {(左) 軟化子族 $\rho_\varepsilon$（面積 $1$）};
+    \node[font=\footnotesize] at (0,-1.0) {(左) 軟化子 $\rho_\varepsilon$};
   \end{scope}
   \begin{scope}[xshift=6.4cm]
-    \draw[->] (-2.3,0) -- (2.4,0) node[right] {$x$};
-    \draw[->] (0,-0.2) -- (0,2.7) node[above] {$y$};
-    \draw[dashed,thick,black] (-2.1,0) -- (-1.1,0) -- (-1.1,2.0) -- (1.1,2.0) -- (1.1,0) -- (2.1,0);
-    \draw[thick,blue!75!black] (-2.100,0.003) -- (-2.034,0.005) -- (-1.969,0.008) -- (-1.903,0.012) -- (-1.838,0.018) -- (-1.772,0.027) -- (-1.706,0.040) -- (-1.641,0.061) -- (-1.575,0.091) -- (-1.509,0.136) -- (-1.444,0.200) -- (-1.378,0.289) -- (-1.313,0.408) -- (-1.247,0.562) -- (-1.181,0.746) -- (-1.116,0.950) -- (-1.050,1.159) -- (-0.984,1.354) -- (-0.919,1.523) -- (-0.853,1.658) -- (-0.788,1.762) -- (-0.722,1.837) -- (-0.656,1.890) -- (-0.591,1.926) -- (-0.525,1.951) -- (-0.459,1.967) -- (-0.394,1.978) -- (-0.328,1.986) -- (-0.262,1.990) -- (-0.197,1.993) -- (-0.131,1.995) -- (-0.066,1.996) -- (0.000,1.996) -- (0.066,1.996) -- (0.131,1.995) -- (0.197,1.993) -- (0.263,1.990) -- (0.328,1.986) -- (0.394,1.978) -- (0.459,1.967) -- (0.525,1.951) -- (0.591,1.926) -- (0.656,1.890) -- (0.722,1.837) -- (0.788,1.762) -- (0.853,1.658) -- (0.919,1.523) -- (0.984,1.354) -- (1.050,1.159) -- (1.116,0.950) -- (1.181,0.746) -- (1.247,0.562) -- (1.313,0.408) -- (1.378,0.289) -- (1.444,0.200) -- (1.509,0.136) -- (1.575,0.091) -- (1.641,0.061) -- (1.706,0.040) -- (1.772,0.027) -- (1.837,0.018) -- (1.903,0.012) -- (1.969,0.008) -- (2.034,0.005) -- (2.100,0.003);
-    \draw[thick,red!75!black] (-2.100,0.000) -- (-2.034,0.000) -- (-1.969,0.000) -- (-1.903,0.000) -- (-1.838,0.000) -- (-1.772,0.000) -- (-1.706,0.000) -- (-1.641,0.000) -- (-1.575,0.001) -- (-1.509,0.002) -- (-1.444,0.006) -- (-1.378,0.018) -- (-1.313,0.053) -- (-1.247,0.152) -- (-1.181,0.402) -- (-1.116,0.868) -- (-1.050,1.401) -- (-0.984,1.754) -- (-0.919,1.912) -- (-0.853,1.970) -- (-0.788,1.990) -- (-0.722,1.997) -- (-0.656,1.999) -- (-0.591,2.000) -- (-0.525,2.000) -- (-0.459,2.000) -- (-0.394,2.000) -- (-0.328,2.000) -- (-0.262,2.000) -- (-0.197,2.000) -- (-0.131,2.000) -- (-0.066,2.000) -- (0.000,2.000) -- (0.066,2.000) -- (0.131,2.000) -- (0.197,2.000) -- (0.263,2.000) -- (0.328,2.000) -- (0.394,2.000) -- (0.459,2.000) -- (0.525,2.000) -- (0.591,2.000) -- (0.656,1.999) -- (0.722,1.997) -- (0.788,1.990) -- (0.853,1.970) -- (0.919,1.912) -- (0.984,1.754) -- (1.050,1.401) -- (1.116,0.868) -- (1.181,0.402) -- (1.247,0.152) -- (1.313,0.053) -- (1.378,0.018) -- (1.444,0.006) -- (1.509,0.002) -- (1.575,0.001) -- (1.641,0.000) -- (1.706,0.000) -- (1.772,0.000) -- (1.837,0.000) -- (1.903,0.000) -- (1.969,0.000) -- (2.034,0.000) -- (2.100,0.000);
-    \node[font=\scriptsize,black,above right] at (1.1,2.0) {$f=\1_{[-1,1]}$};
-    \node[font=\scriptsize,blue!75!black,right] at (1.35,0.65) {$\rho_{\varepsilon_1}*f$};
-    \node[font=\scriptsize,red!75!black,right] at (1.18,1.35) {$\rho_{\varepsilon_2}*f$};
-    \node[font=\footnotesize] at (0,-0.65) {(右) 畳み込み $\rho_\varepsilon*f$ による平滑化};
+    \begin{scope}[x=1.3cm,y=2.2cm]
+      \draw[->] (-2,0) -- (2.1,0) node[right] {$x$};
+      \draw[->] (0,-0.1) -- (0,1.45) node[above] {$y$};
+      \draw[dashed,thick,black] (-1.8,0) -- (-1,0) -- (-1,1) -- (1,1) -- (1,0) -- (1.8,0);
+      \draw[thick,teal!75!black] plot coordinates {(-1.8,0) (-1.5,0) (-1.4,0.007) (-1.35,0.030) (-1.3,0.069) (-1.25,0.123) (-1.2,0.187) (-1.15,0.259) (-1.1,0.337) (-1.05,0.417) (-1,0.5) (-0.95,0.583) (-0.9,0.663) (-0.85,0.741) (-0.8,0.813) (-0.75,0.877) (-0.7,0.931) (-0.65,0.970) (-0.6,0.993) (-0.5,1) (0.5,1) (0.6,0.993) (0.65,0.970) (0.7,0.931) (0.75,0.877) (0.8,0.813) (0.85,0.741) (0.9,0.663) (0.95,0.583) (1,0.5) (1.05,0.417) (1.1,0.337) (1.15,0.259) (1.2,0.187) (1.25,0.123) (1.3,0.069) (1.35,0.030) (1.4,0.007) (1.5,0) (1.8,0)};
+      \draw[thick,densely dashdotted,red!75!black] plot coordinates {(-1.8,0) (-1.25,0) (-1.2,0.007) (-1.175,0.030) (-1.15,0.069) (-1.125,0.123) (-1.1,0.187) (-1.075,0.259) (-1.05,0.337) (-1.025,0.417) (-1,0.5) (-0.975,0.583) (-0.95,0.663) (-0.925,0.741) (-0.9,0.813) (-0.875,0.877) (-0.85,0.931) (-0.825,0.970) (-0.8,0.993) (-0.75,1) (0.75,1) (0.8,0.993) (0.825,0.970) (0.85,0.931) (0.875,0.877) (0.9,0.813) (0.925,0.741) (0.95,0.663) (0.975,0.583) (1,0.5) (1.025,0.417) (1.05,0.337) (1.075,0.259) (1.1,0.187) (1.125,0.123) (1.15,0.069) (1.175,0.030) (1.2,0.007) (1.25,0) (1.8,0)};
+      \draw (-1,0.03) -- (-1,-0.03) node[below,font=\scriptsize] {$-1$};
+      \draw (1,0.03) -- (1,-0.03) node[below,font=\scriptsize] {$1$};
+      \node[font=\scriptsize,above left=-1pt] at (0,1) {$1$};
+      \node[font=\scriptsize,black,above right] at (0.95,1.0) {$f=\1_{[-1,1]}$};
+      \draw[thin,red!75!black] (0.93,0.73) -- (1.3,0.8) node[right=-1pt,font=\scriptsize] {$\varepsilon=\frac14$};
+      \draw[thin,teal!75!black] (1.17,0.23) -- (1.4,0.38) node[right=-1pt,font=\scriptsize] {$\varepsilon=\frac12$};
+    \end{scope}
+    \node[font=\footnotesize] at (0,-1.0) {(右) 畳み込み $\rho_\varepsilon*f$};
   \end{scope}
 \end{tikzpicture}
-\caption{軟化子による畳み込み平滑化（命題~\ref{prop:08-mollifier}）．(左) 面積 $1$ を保ちながら原点へ集中する軟化子族 $\rho_\varepsilon$．(右) 不連続な指示関数 $f$（破線）に対する畳み込み $\rho_\varepsilon*f$ の平滑化と $\varepsilon\to 0$ での収束．}\label{fig:08-mollifier}
+\caption{軟化子による平滑化（$n=1$，命題~\ref{prop:08-mollifier}）．(左) $\varepsilon\to0$ で面積 $1$ のまま原点へ集中する $\rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon)$．(右) $f=\1_{[-1,1]}$（破線）と $\rho_\varepsilon*f$．$\rho_\varepsilon*f$ は滑らかで，$x=\pm1$ から距離 $\varepsilon$ 以上離れた点では $f$ に一致する．}\label{fig:08-mollifier}
 \end{figure}
 
 \begin{corollary}[$C_c^\infty$ の稠密性]\label{cor:08-cinfty-dense}
@@ -120,7 +127,7 @@ $g\in C_c(U)$ について $\rho_\varepsilon*g\in C^\infty$ で，台は $\supp 
 \end{proof}
 
 \begin{remark}[$p=\infty$ では成り立たない]\label{rem:08-pinfty-fails}
-命題~\ref{prop:08-translation}・定理~\ref{thm:08-approx-identity}・系~\ref{cor:08-cinfty-dense} のいずれも $p=\infty$ では成り立たない．実際，$f=\1_{[0,\infty)}\in L^\infty(\R)$ に対して任意の $h\ne0$ で $\tau_h f-f$ は幅 $|h|$ の区間上で $\pm1$ をとるため $\norm{\tau_h f-f}_\infty=1\not\to0$ である．また $C_c^\infty(\R)$ の関数の $L^\infty$ 極限は（a.e. で修正すれば）連続かつ無限遠で $0$ になる関数に限るため，$f$ を $C_c^\infty(\R)$ で $L^\infty$ 近似することはできない．
+命題~\ref{prop:08-translation}・定理~\ref{thm:08-approx-identity}・系~\ref{cor:08-cinfty-dense} のいずれも $p=\infty$ では成り立たない．実際，$f=\1_{[0,\infty)}\in L^\infty(\R)$ と $h\ne0$ について $\norm{\tau_hf-f}_\infty=1$ である．また $C_c^\infty(\R)$ の関数も，$\varphi\in L^1$ との畳み込み $\varphi_\varepsilon*f$ も連続（後者は $|\varphi_\varepsilon*f(x+h)-\varphi_\varepsilon*f(x)|\le\norm{\tau_{-h}\varphi_\varepsilon-\varphi_\varepsilon}_1\norm f_\infty$ による）であり，連続関数の $L^\infty$ 極限は連続関数に a.e. で一致するので，$f$ には収束しない．
 \end{remark}
 
 \begin{physics}
@@ -144,5 +151,5 @@ $A'\defeq A\cap[-N,N]$ を $0<\lambda(A')<\infty$ となるようにとれば $A
 \[
 (\1_A*\1_{-A})(x)=\int_\R\1_A(x-y)\1_{-A}(y)\,\dd y=\int_\R\1_A(x+z)\1_A(z)\,\dd z=\lambda\bigl(A\cap(A-x)\bigr)
 \]
-は連続関数で，$x=0$ で値 $\lambda(A)>0$ をとる．よって $0$ の近傍で $\lambda(A\cap(A-x))>0$，特に $A\cap(A-x)\ne\emptyset$ となり，$z\in A$ かつ $x+z\in A$ より $x=(x+z)-z\in A-A$ を得る．
+は連続関数で，$x=0$ で値 $\lambda(A)>0$ をとる．よって $0$ の近傍で $\lambda(A\cap(A-x))>0$，とくに $A\cap(A-x)\ne\emptyset$ となり，$z\in A$ かつ $x+z\in A$ より $x=(x+z)-z\in A-A$ を得る．
 \end{solution}

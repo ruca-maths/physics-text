@@ -1,6 +1,6 @@
 \section{\texorpdfstring{$L^p$}{Lp} 空間}\label{sec:08-6}
 
-本節では可測関数の $p$ 乗可積分空間 $L^p(X,\mu)$ を定義し，Hölder・Minkowski の不等式，および $L^p$ 空間の完備性（Riesz--Fischer の定理）と包含・補間関係を確立する．
+$p$ 乗可積分関数の空間 $L^p(X,\mu)$ を定義し，Hölder・Minkowski の不等式と完備性（Riesz--Fischer の定理），$L^p$ の間の包含と補間を示す．
 
 \begin{definition}[$L^p$ 空間と共役指数]\label{def:08-lp-space}
 \index{Lpくうかん@$L^p$ 空間}\index{ほんしつてきじょうげん@本質的上限}\index{きょうやくしすう@共役指数}%
@@ -9,11 +9,11 @@
 \norm f_p&\defeq\Bigl(\int_X |f|^p\,\dd\mu\Bigr)^{1/p}\quad(1\le p<\infty),\\
 \norm f_\infty&\defeq\esssup|f|\defeq\inf\{c\in[0,\infty]\st |f|\le c\text{ a.e.}\}
 \end{align*}
-と定める（$\esssup|f|$ を $|f|$ の\textbf{本質的上限}という）．$\norm f_p<\infty$ を満たす可測関数のうち，a.e. で等しいものを同一視した同値類の全体を $L^p(X,\mu)$ と書く．$1/p+1/q=1$ を満たす $q\in[1,\infty]$ を $p$ の\textbf{共役指数}という（$p=1$ なら $q=\infty$，$p=\infty$ なら $q=1$）．
+と定める（$\esssup|f|$ を $|f|$ の\textbf{本質的上限}という）．$\norm f_p<\infty$ を満たす可測関数のうち，a.e. で等しいものを同一視した同値類の全体を $L^p(X,\mu)$ と書く．Lebesgue 可測集合 $E\subset\R^n$ 上で Lebesgue 測度を考えるときは $L^p(E)$ と書く．$1/p+1/q=1$ を満たす $q\in[1,\infty]$ を $p$ の\textbf{共役指数}という（$p=1$ なら $q=\infty$，$p=\infty$ なら $q=1$）．
 \end{definition}
 
 \begin{remark}[同値類と $\esssup$ について]\label{rem:08-esssup}
-$\norm f_p=0\Leftrightarrow f=0\text{ a.e.}$（系~\ref{cor:08-linearity}(4)）であるため，ノルムの正定値性（$\norm f_p=0\Rightarrow f=0$）を成り立たせるには a.e. で一致する関数を同一視する必要がある（したがって $L^p$ の元には一点 $x_0$ での値自体は定まらない）．また $\R$ 上の $f=\1_{\{0\}}$ は $\sup|f|=1$ だが $\esssup|f|=0$ であり，$\esssup$ は「零集合上の飛び値を無視した上限」である．
+$\{|f|>\norm f_\infty\}=\bigcup_n\{|f|>\norm f_\infty+1/n\}$ は零集合なので，$|f|\le\norm f_\infty$ a.e. である．$\R$ 上の $f=\1_{\{0\}}$ は $\sup|f|=1$ だが $\esssup|f|=0$ である．また $\norm f_p=0\Leftrightarrow f=0$ a.e.（$p<\infty$ では系~\ref{cor:08-linearity}(4)）なので，$\norm{\,\cdot\,}_p$ をノルムにするには a.e. で等しい関数を同一視する必要がある．したがって，$L^p$ の元には測度 $0$ の点での値は定まらない．
 \end{remark}
 
 \begin{theorem}[Hölder・Minkowski]\label{thm:08-holder}
@@ -22,50 +22,48 @@ $1\le p\le\infty$ とし，$q$ をその共役指数とする．可測関数 $f,
 \[
 \norm{fg}_1\le\norm f_p\norm g_q,\qquad \norm{f+g}_p\le\norm f_p+\norm g_p.
 \]
-したがって $L^p$ はノルム空間である（$\norm f_p=0\Leftrightarrow f=0$ a.e.，$\norm{af}_p=|a|\norm f_p$，$a\in\K$ かつ三角不等式；実空間でのノルムの定義は \chref{ch:03} 定義~\ref{def:03-norm}，複素空間を含む一般のノルム空間は次章 \chref{ch:09} 定義~\ref{def:09-normed} で定義する）．
+したがって $\norm{\,\cdot\,}_p$ は $L^p$ のノルムである（\chref{ch:03} 定義~\ref{def:03-norm}；$\K=\C$ の場合を含む一般のノルム空間は \chref{ch:09} 定義~\ref{def:09-normed}）．
 \end{theorem}
 \begin{proof}
-\emph{Hölder．} $p=1$（$q=\infty$）のときは $|fg|\le\norm g_\infty|f|$ a.e. を積分すればよく，$p=\infty$ も同様である．$1<p<\infty$ とする．Young の不等式 $ab\le a^p/p+b^q/q$（$a,b\ge0$）は，$a=0$ または $b=0$ なら明らかで，$a,b>0$ なら $\log$ の凹性（$\log''<0$，\chref{ch:01}）から $\log(\frac{a^p}p+\frac{b^q}q)\ge\frac1p\log a^p+\frac1q\log b^q=\log(ab)$ より従う．$\norm f_p=0$ なら $f=0$ a.e. で $fg=0$ a.e. なので不等式は自明であり，$\norm g_q=0$ も同様である．どちらも正でどちらかが $\infty$ なら右辺は $\infty$ で自明である．残る場合は $|f|/\norm f_p$, $|g|/\norm g_q$ に Young の不等式を適用して積分すれば $\norm{fg}_1/(\norm f_p\norm g_q)\le\frac1p+\frac1q=1$，すなわち $\norm{fg}_1\le\norm f_p\norm g_q$ を得る．
+\emph{Hölder．} $p=1$（$q=\infty$）のときは $|fg|\le\norm g_\infty|f|$ a.e. を積分すればよく，$p=\infty$ も同様である．$1<p<\infty$ とする．$\norm f_p=0$ または $\norm g_q=0$ なら $fg=0$ a.e. で，どちらも正で一方が $\infty$ なら右辺は $\infty$ で，いずれも自明である．残る場合は $|f|/\norm f_p$, $|g|/\norm g_q$ に Young の不等式 $ab\le\frac{a^p}p+\frac{b^q}q$（$a,b\ge0$；\chref{ch:01} 演習~\ref{ex:01-s5-convex}）を適用して積分すれば，$\norm{fg}_1/(\norm f_p\norm g_q)\le\frac1p+\frac1q=1$ を得る．
 
 \emph{Minkowski．} 右辺が $\infty$ なら自明なので $f,g\in L^p$ とする．$p=1$ は $|f+g|\le|f|+|g|$ を積分し，$p=\infty$ は $|f+g|\le\norm f_\infty+\norm g_\infty$ a.e. から従う．$1<p<\infty$ のとき，$|f+g|^p\le2^p(|f|^p+|g|^p)$ から $\norm{f+g}_p<\infty$ であり，$\norm{f+g}_p=0$ なら自明である．そうでなければ $|f+g|^p\le|f||f+g|^{p-1}+|g||f+g|^{p-1}$ に Hölder の不等式を適用して $\norm{f+g}_p^p\le(\norm f_p+\norm g_p)\norm{|f+g|^{p-1}}_q$ を得，$(p-1)q=p$ より $\norm{|f+g|^{p-1}}_q=\norm{f+g}_p^{p-1}>0$ で両辺を割ればよい．
 \end{proof}
 
 \begin{theorem}[Riesz--Fischer：$L^p$ の完備性]\label{thm:08-lp-complete}
 \index{Riesz--Fischerのていり@Riesz--Fischer の定理}%
-$1\le p\le\infty$ について $L^p$ は完備なノルム空間，すなわち Banach 空間（次章 \chref{ch:09} 定義~\ref{def:09-normed}）である．$L^p$ で収束する列は a.e. 収束する部分列をもつ．
+$1\le p\le\infty$ について $L^p$ は完備なノルム空間，すなわち Banach 空間（\chref{ch:09} 定義~\ref{def:09-normed}）である．$L^p$ で収束する列は a.e. 収束する部分列をもつ（列自身は a.e. 収束するとは限らない；例~\ref{ex:08-typewriter}）．
 \end{theorem}
 \begin{proof}
-\emph{$p<\infty$ の場合．} Cauchy 列 $(g_n)$ から $\norm{g_{n_{k+1}}-g_{n_k}}_p<2^{-k}$ なる部分列を選び $f_k\defeq g_{n_{k+1}}-g_{n_k}$ とおけば，$g_{n_m}=g_{n_1}+\sum_{k=1}^{m-1}f_k$ であり，部分列 $(g_{n_m})$ が $g\in L^p$ に収束すれば $\norm{g_n-g}_p\le\norm{g_n-g_{n_m}}_p+\norm{g_{n_m}-g}_p$ より元の Cauchy 列 $(g_n)$ 自身も同じ $g$ に収束する．したがって $\sum_{k=1}^\infty\norm{f_k}_p<\infty$ を満たす列 $(f_k)$ に対して級数 $\sum_{k=1}^\infty f_k$ が $L^p$ で収束することを示せばよい．部分和 $G_N\defeq\sum_{k=1}^N|f_k|$ は Minkowski の不等式より $\norm{G_N}_p\le\sum_{k=1}^\infty\norm{f_k}_p<\infty$ を満たすので，$G\defeq\sum_{k=1}^\infty|f_k|$ は単調収束定理により $\norm G_p\le\sum_{k=1}^\infty\norm{f_k}_p<\infty$，したがって a.e. 有限である．よって $\sum_{k=1}^\infty f_k$ は a.e. 絶対収束し，その和 $F$ について $|F-\sum_{k\le n}f_k|^p\le(2G)^p$ が成り立つので，優収束定理により $\norm{F-\sum_{k\le n}f_k}_p\to0$ である．
+\emph{$p<\infty$ の場合．} Cauchy 列 $(g_n)$ から $\norm{g_{n_{k+1}}-g_{n_k}}_p<2^{-k}$ なる部分列を選び $f_k\defeq g_{n_{k+1}}-g_{n_k}$ とおく．部分列が収束する Cauchy 列は同じ極限に収束するから，$g_{n_m}=g_{n_1}+\sum_{k=1}^{m-1}f_k$ が $L^p$ で収束することを示せばよい．$G\defeq\sum_{k=1}^\infty|f_k|$ は，Minkowski の不等式と単調収束定理により $\norm G_p\le\sum_{k=1}^\infty\norm{f_k}_p<\infty$ を満たすので，a.e. 有限である．よって $\sum_{k=1}^\infty f_k$ は a.e. 絶対収束し，その和 $F$ について $|F-\sum_{k\le n}f_k|^p\le G^p$ が成り立つので，優収束定理により $\norm{F-\sum_{k\le n}f_k}_p\to0$ である．
 
-\emph{$p=\infty$ の場合．} Cauchy 列 $(g_n)$ に対し，各 $m,n$ についての零集合 $A_m\defeq\{|g_m|>\norm{g_m}_\infty\}$ および $B_{m,n}\defeq\{|g_m-g_n|>\norm{g_m-g_n}_\infty\}$ の可算和 $N\defeq\bigl(\bigcup_m A_m\bigr)\cup\bigl(\bigcup_{m,n}B_{m,n}\bigr)$ は零集合である．$X\setminus N$ 上で $(g_n)$ は通常の意味で一様 Cauchy 列となるため一様極限 $g$（$N$ 上では $0$ とおく）へ $L^\infty$ 収束する．
+\emph{$p=\infty$ の場合．} Cauchy 列 $(g_n)$ に対し，$N\defeq\bigcup_{m,n}\{|g_m-g_n|>\norm{g_m-g_n}_\infty\}$ は零集合である．$(g_n)$ は $X\setminus N$ 上で一様 Cauchy 列なので，ある $g$（$N$ 上では $0$ とおく）に一様収束する．よって $\norm{g_n-g}_\infty\to0$ であり，$g=g_n-(g_n-g)$ から $g\in L^\infty$ も従う．
 
-\emph{後半．} $L^p$ 収束する列に対して上の構成で選んだ部分列（$p=\infty$ では $X\setminus N$ 上の一様収束列そのもの）が a.e. 収束する．
+\emph{後半．} $p<\infty$ では命題~\ref{prop:08-convergence-modes}(1)(3) による．$\norm{g_n-g}_\infty\to0$ ならば，零集合 $\bigcup_n\{|g_n-g|>\norm{g_n-g}_\infty\}$ の外で列自身が収束する．
 \end{proof}
 
-なお，$L^p$ 収束する列全体は必ずしも a.e. 収束しない（例~\ref{ex:08-typewriter} のタイプライター列）ため，定理~\ref{thm:08-lp-complete} の後半で「部分列をとる」ことが本質的である．
-
-\begin{proposition}[$L^p$ の包含と補間]\label{prop:08-lp-inclusion}
-\begin{enumerate}
+\begin{proposition}[$L^p$ の包含と補間]\label{prop:08-lp-inclusion}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
 \item $\mu(X)<\infty$, $1\le p<q\le\infty$ ならば $\norm f_p\le\mu(X)^{1/p-1/q}\norm f_q$，したがって $L^q\subset L^p$ である．
 \item $1\le p<r<q\le\infty$, $\theta\in(0,1)$, $\frac1r=\frac\theta p+\frac{1-\theta}q$ ならば $\norm f_r\le\norm f_p^\theta\norm f_q^{1-\theta}$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $q<\infty$ なら $|f|^p\cdot1$ に指数 $q/p$ とその共役指数 $q/(q-p)$ の Hölder の不等式を適用し，両辺の $1/p$ 乗をとる．$q=\infty$ なら $|f|^p\le\norm f_\infty^p$ a.e. を積分して $\norm f_p^p\le\mu(X)\norm f_\infty^p$ を得る．
 \item $q<\infty$ なら $|f|^r=|f|^{\theta r}|f|^{(1-\theta)r}$ に指数 $\frac p{\theta r}$, $\frac q{(1-\theta)r}$ の Hölder の不等式（共役指数であることは $\frac{\theta r}{p}+\frac{(1-\theta)r}{q}=1$ から）を適用し，$1/r$ 乗をとる．$q=\infty$ なら $\theta=p/r$ であり，$|f|^r\le|f|^p\norm f_\infty^{r-p}$ a.e. を積分して $\norm f_r^r\le\norm f_p^p\norm f_\infty^{r-p}$，すなわち $\norm f_r\le\norm f_p^\theta\norm f_\infty^{1-\theta}$ を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{example}[無限測度空間では $L^p$ に包含関係はない]\label{ex:08-lp-no-inclusion}
-$(0,\infty)$ 上の Lebesgue 測度に対し，$f(x)=x^{-1/2}\1_{(0,1)}(x)$ は $\int_0^1 x^{-1/2}\,\dd x=2<\infty$ かつ $\int_0^1 x^{-1}\,\dd x=\infty$ ゆえ $f\in L^1\setminus L^2$ である．一方，$g(x)=x^{-1}\1_{[1,\infty)}(x)$ は $\int_1^\infty x^{-2}\,\dd x=1<\infty$ かつ $\int_1^\infty x^{-1}\,\dd x=\infty$ ゆえ $g\in L^2\setminus L^1$ である．
+\begin{example}[$(0,\infty)$ 上の $L^p$ に包含関係はない]\label{ex:08-lp-no-inclusion}
+$1\le p<q\le\infty$ とし，$p<r<q$ となる $r$ をとる．$(0,\infty)$ 上の Lebesgue 測度に対し，$f(x)=x^{-1/r}\1_{(0,1)}(x)$ は，$\int_0^1x^{-p/r}\,\dd x<\infty$ であり，$\int_0^1x^{-q/r}\,\dd x=\infty$（$q=\infty$ ならば $f$ は本質的に有界でない）なので $f\in L^p\setminus L^q$ である．一方，$g(x)=x^{-1/r}\1_{[1,\infty)}(x)$ は，$\int_1^\infty x^{-q/r}\,\dd x<\infty$（$q=\infty$ ならば $g\le1$）であり，$\int_1^\infty x^{-p/r}\,\dd x=\infty$ なので $g\in L^q\setminus L^p$ である．
 \end{example}
 
 \subsection*{\S\ref{sec:08-6} の演習}
 
 \begin{exercise}\label{ex:08-s6-holder-eq}
-$1<p<\infty$，$f\in L^p$, $g\in L^q$（$1/p+1/q=1$）について，Hölder の不等式の等号条件は $|f|^p$ と $|g|^q$ が a.e. で比例することであることを示せ．
+$1<p<\infty$，$f\in L^p$, $g\in L^q$（$1/p+1/q=1$）について，Hölder の不等式の等号が成り立つのは，$|f|^p$ と $|g|^q$ が a.e. で比例するとき，かつそのときに限ることを示せ．
 \end{exercise}
 \begin{solution}
-$\norm f_p=0$ または $\norm g_q=0$ のときは $|f|^p=0$ a.e. または $|g|^q=0$ a.e. で等号・比例ともに自明に成り立つ．$\norm f_p,\norm g_q>0$ とし $\tilde f\defeq|f|/\norm f_p$, $\tilde g\defeq|g|/\norm g_q$ とおくと，Young の不等式 $\frac{\tilde f^p}{p}+\frac{\tilde g^q}{q}-\tilde f\tilde g\ge0$ の積分が $0$ であることと Hölder の等号は同値である．系~\ref{cor:08-linearity}(4) よりこれは a.e. で $\frac{\tilde f^p}{p}+\frac{\tilde g^q}{q}=\tilde f\tilde g$ と同値であり，$\log''(x)=-1/x^2<0$ による $\log$ の狭義凹性（\chref{ch:01} \S\ref{sec:01-5}, \S\ref{sec:01-8}）から Young の不等式の等号は $\tilde f^p=\tilde g^q$ のときに限る．よって $|f|^p/\norm f_p^p=|g|^q/\norm g_q^q$ a.e. を得る．
+$\norm f_p=0$ または $\norm g_q=0$ のときは，等号も比例も自明に成り立つ．$\norm f_p,\norm g_q>0$ とし $\tilde f\defeq|f|/\norm f_p$, $\tilde g\defeq|g|/\norm g_q$ とおくと，Young の不等式 $\frac{\tilde f^p}{p}+\frac{\tilde g^q}{q}-\tilde f\tilde g\ge0$ の積分が $0$ であることと Hölder の等号は同値である．系~\ref{cor:08-linearity}(4) よりこれは a.e. で $\frac{\tilde f^p}{p}+\frac{\tilde g^q}{q}=\tilde f\tilde g$ と同値であり，Young の不等式の等号は $\tilde f^p=\tilde g^q$ のとき，かつそのときに限る（\chref{ch:01} 演習~\ref{ex:01-s5-convex} の解で，$b>0$ なら最小値 $0$ をとるのは $t=ab^{-q/p}=1$ だけである．$b=0$ なら $a=0$ に限る）．よって等号条件は $|f|^p/\norm f_p^p=|g|^q/\norm g_q^q$ a.e. である．両辺の積分はともに $1$ なので，これは $|f|^p$ と $|g|^q$ が a.e. で比例することと同値である．
 \end{solution}
