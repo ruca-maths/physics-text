@@ -1,21 +1,21 @@
 \section{Laurent 展開と留数定理}\label{sec:04-6}
 
-本節では，特異点を含む円環領域上の正則関数を負冪を含む Laurent 級数へ展開し，孤立特異点を除去可能特異点・極・真性特異点に分類する．さらにその展開係数 $c_{-1}$ としての留数を導入し，複素積分計算の要となる留数定理と具体的な留数計算法を確立する．
+本節では，円環上の正則関数を負冪も含む Laurent 級数に展開し，それを用いて孤立特異点を分類する．さらに展開係数 $c_{-1}$ として留数を導入し，留数定理と留数の計算法を示す．
 
 \subsection{Laurent 展開}
 
+円板上の正則関数は非負冪の Taylor 級数に展開されたが，中心 $a$ に特異点をもつ関数（たとえば $1/(z-a)$ や $e^{1/(z-a)}$）は $a$ のまわりの円環で正則であっても Taylor 展開できない．負冪の項まで許すことで，任意の円環上の正則関数が一意に展開される．
+
 両側無限級数 $\sum_{n=-\infty}^\infty a_n$ が収束するとは，二つの級数 $\sum_{n=0}^\infty a_n$ と $\sum_{m=1}^\infty a_{-m}$ がともに収束することをいい，その和を $\sum_{n=0}^\infty a_n+\sum_{m=1}^\infty a_{-m}$ と定める（絶対収束とは $\sum_{n=0}^\infty|a_n|<\infty$ かつ $\sum_{m=1}^\infty|a_{-m}|<\infty$ のこととする）．
 
-円板上の正則関数は非負冪の Taylor 級数に展開されたが，中心 $a$ に特異点をもつ関数（例えば $1/(z-a)$ や $e^{1/(z-a)}$）は $a$ のまわりの円環領域で正則であっても Taylor 展開できない．負冪の項まで許すことで，任意の円環上の正則関数が一意に展開される．
-
 \begin{theorem}[Laurent 展開]\label{thm:04-laurent}
-\index{ろーらんてんかい@Laurent 展開}\index{えんかん@円環}%
+\index{Laurentてんかい@Laurent 展開}\index{えんかん@円環}%
 $0\le r_1<r_2\le\infty$ とし，$f$ が\textbf{円環} $A=\{z\st r_1<|z-a|<r_2\}$ 上正則ならば
 \begin{gather*}
 f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n,\\
 c_n=\frac1{2\pi\ii}\int_{C_\rho(a)}\frac{f(w)}{(w-a)^{n+1}}\,\dd w\qquad(r_1<\rho<r_2\text{ は任意})
 \end{gather*}
-が $A$ 上で広義一様に絶対収束する（$\sum_{n\ge0}$ と $\sum_{n<0}$ がそれぞれ収束する）．この展開は一意である．
+が $A$ 上で広義一様に絶対収束する．この展開は一意である．
 \end{theorem}
 \begin{proof}
 $a=0$ とし，$z\in A$，$r_1<\rho_1<|z|<\rho_2<r_2$ をとる（図~\ref{fig:04-laurent-annulus}）．
@@ -26,9 +26,11 @@ g(w)=\frac{f(w)-f(z)}{w-z}\ (w\ne z),\qquad g(z)=f'(z)
 \[
 2\pi\ii f(z)=\int_{C_{\rho_2}}\frac{f(w)}{w-z}\,\dd w-\int_{C_{\rho_1}}\frac{f(w)}{w-z}\,\dd w .
 \]
-第 1 項で $\frac1{w-z}=\sum_{n\ge0}\frac{z^n}{w^{n+1}}$（$|z|<|w|=\rho_2$），第 2 項で $-\frac1{w-z}=\sum_{n\ge1}\frac{w^{n-1}}{z^n}$（$|w|=\rho_1<|z|$）と展開して項別積分する（各円周上で一様収束）．係数の積分が $\rho$ によらないことはホモトピー不変性から従う．また任意のコンパクト部分集合は閉円環 $s_1\le|z|\le s_2$（$r_1<s_1<s_2<r_2$）に含まれ，$r_1<\rho<s_1<s_2<\rho'<r_2$ をとれば ML 不等式から $|c_n|\le M_{\rho'}(\rho')^{-n}$（$n\ge0$），$|c_{-m}|\le M_\rho\rho^m$（$m\ge1$）となるので，M 判定法により広義一様絶対収束する．
+第 1 項で $\frac1{w-z}=\sum_{n\ge0}\frac{z^n}{w^{n+1}}$（$|z|<|w|=\rho_2$），第 2 項で $-\frac1{w-z}=\sum_{n\ge1}\frac{w^{n-1}}{z^n}$（$|w|=\rho_1<|z|$）と展開して項別積分する（各円周上で一様収束）．係数の積分が $\rho$ によらないことはホモトピー不変性から従う．
 
-\emph{一意性：}$f=\sum d_n(z-a)^n$ が $C_\rho(a)$ 上一様収束するならば，$(z-a)^{-m-1}$ を掛けて項別積分すると例~\ref{ex:04-circle} から $d_m=c_m$ を得る．
+また任意のコンパクト部分集合は閉円環 $s_1\le|z|\le s_2$（$r_1<s_1<s_2<r_2$）に含まれ，$r_1<\rho<s_1<s_2<\rho'<r_2$ をとれば，$M_\rho=\max_{C_\rho(0)}|f|$ とおくと ML 不等式から $|c_n|\le M_{\rho'}(\rho')^{-n}$（$n\ge0$），$|c_{-m}|\le M_\rho\rho^m$（$m\ge1$）となるので，M 判定法により広義一様絶対収束する．
+
+\emph{一意性：}$A$ 上で $f=\sum d_n(z-a)^n$ ならば，非負冪の部分は $z-a$ の，負冪の部分は $(z-a)^{-1}$ の冪級数なので，$C_\rho(a)$ 上で一様収束する．$(z-a)^{-m-1}$ を掛けて項別積分すると例~\ref{ex:04-circle} から $d_m=c_m$ を得る．
 \end{proof}
 
 \begin{figure}[htbp]
@@ -56,18 +58,18 @@ g(w)=\frac{f(w)-f(z)}{w-z}\ (w\ne z),\qquad g(z)=f'(z)
 \end{figure}
 
 \begin{example}
-$f(z)=\dfrac1{z(z-1)}$ は $0<|z|<1$ で $-\frac1z\cdot\frac1{1-z}=-\sum_{n\ge-1}z^n$，$|z|>1$ で $\frac1{z^2}\cdot\frac1{1-1/z}=\sum_{n\ge2}z^{-n}$．同じ関数でも円環ごとに展開が異なる．
+$f(z)=\frac1{z(z-1)}$ は $0<|z|<1$ で $-\frac1z\cdot\frac1{1-z}=-\sum_{n\ge-1}z^n$，$|z|>1$ で $\frac1{z^2}\cdot\frac1{1-1/z}=\sum_{n\ge2}z^{-n}$．同じ関数でも円環ごとに展開が異なる．
 \end{example}
 
 \subsection{孤立特異点の分類}
 
-Laurent 展開の負冪部分（主要部）の形によって，孤立特異点の局所的な振る舞いは三つの型に完全に分類される．
+Laurent 展開の負冪部分（主要部）の形によって，孤立特異点は三つの型に分類される．
 
 \begin{definition}[孤立特異点・主要部・留数]\label{def:04-singularity}
 \index{こりつとくいてん@孤立特異点}\index{しゅようぶ@主要部}\index{じょきょかのうとくいてん@除去可能特異点}\index{mいのきょく@$m$ 位の極}\index{しんせいとくいてん@真性特異点}\index{りゅうすう@留数}\index{ゆうりけいかんすう@有理型関数}%
 $f$ が $0<|z-a|<r$ で正則なとき，$a$ を $f$ の\textbf{孤立特異点}という．Laurent 展開 $f=\sum c_n(z-a)^n$ の負冪の部分 $\sum_{n<0}c_n(z-a)^n$ を\textbf{主要部}という．
 \begin{itemize}
-\item 主要部が $0$ のとき\textbf{除去可能特異点}，
+\item 主要部が $0$ のとき\textbf{除去可能特異点}（$f(a)\defeq c_0$ と定めれば $f$ は $a$ でも正則になる），
 \item 主要部が有限個の項からなり $c_{-m}\ne0$, $c_n=0\ (n<-m)$ のとき \textbf{$m$ 位の極}，
 \item 主要部が無限個の $0$ でない項をもつとき\textbf{真性特異点}
 \end{itemize}
@@ -75,31 +77,31 @@ $f$ が $0<|z-a|<r$ で正則なとき，$a$ を $f$ の\textbf{孤立特異点}
 \end{definition}
 
 \begin{remark}[孤立特異点でない特異点]
-すべての特異点が孤立特異点とは限らない．例えば $f(z)=1/\sin(\pi/z)$ は $z=1/n$（$n\in\Z\setminus\{0\}$）に極をもつため，$z=0$ は極の集積点であり孤立特異点ではない．また $\operatorname{Log}z$ の分岐点 $z=0$ も，その任意の穴あき近傍で一価正則でないため孤立特異点ではない．
+すべての特異点が孤立特異点とは限らない．たとえば $f(z)=1/\sin(\pi/z)$ は $z=1/n$（$n\in\Z\setminus\{0\}$）に極をもつため，$z=0$ は極の集積点であり孤立特異点ではない．また $\operatorname{Log}z$ は，分枝の切れ目があるため $0$ のどの穴あき近傍でも正則でなく，$z=0$ は孤立特異点ではない．
 \end{remark}
 
 \begin{proposition}[特異点の特徴づけ]\label{prop:04-singularities}
 $a$ を $f$ の孤立特異点とする．
-\begin{enumerate}
-\item（Riemann の除去可能特異点定理\index{りーまんのじょきょかのうとくいてんていり@Riemann の除去可能特異点定理}）$f$ が $a$ の近傍で有界ならば $a$ は除去可能である．
+\begin{enumerate}[label=(\arabic*)]
+\item（Riemann の除去可能特異点定理\index{Riemannのじょきょかのうとくいてんていり@Riemann の除去可能特異点定理}）$f$ が $a$ の近傍で有界ならば $a$ は除去可能である．
 \item $a$ が $m$ 位の極 $\Leftrightarrow$ $f(z)=(z-a)^{-m}g(z)$（$g$ は $a$ の近傍で正則，$g(a)\ne0$）$\Leftrightarrow$ $|f(z)|\to\infty$（$z\to a$）で $1/f$ が $a$ で $m$ 位の零点をもつ．
-\item（Casorati--Weierstrass\index{かぞらてぃわいえるしゅとらすのていり@Casorati--Weierstrass の定理}）$a$ が真性特異点ならば，任意の $r>0$ について $f(\{0<|z-a|<r\})$ は $\C$ で稠密である．
+\item（Casorati--Weierstrass\index{Casorati--Weierstrassのていり@Casorati--Weierstrass の定理}）$a$ が真性特異点ならば，任意の $r>0$ について ${f(\{0<|z-a|<r\})}$ は $\C$ で稠密である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $|f|\le M$ ならば Laurent 係数の評価で $|c_n|\le M\rho^{-n}$，$\rho\to0$ とすれば $n<0$ について $c_n=0$．
 \item 第 1 の同値は Laurent 展開の定義から従う．
 
-後半：$|f|\to\infty$ ならば $1/f$ は $a$ の近くで有界となり (1) により除去可能で，$a$ での極限値は $0$（$f$ は有限値をとるので $1/f\not\equiv0$）．$1/f=(z-a)^mh$（$h(a)\ne0$）ならば $f=(z-a)^{-m}/h$ となる．
+後半：$f=(z-a)^{-m}g$ ならば $1/f=(z-a)^m/g$ なので $\Rightarrow$ が成り立つ．逆に $|f|\to\infty$ ならば $1/f$ は $a$ の近くで有界となり (1) により除去可能で，$a$ での極限値は $0$（$f$ は有限値をとるので $1/f\not\equiv0$）．$1/f=(z-a)^mh$（$h(a)\ne0$）ならば $f=(z-a)^{-m}/h$ となる．
 \item 結論を否定すると，$w\in\C$, $\varepsilon,r>0$ が存在して $0<|z-a|<r$ で $|f(z)-w|\ge\varepsilon$ となる．すると $g=1/(f-w)$ は有界かつ $g\not\equiv 0$ で (1) により除去可能である．
 
-$g(a)\ne0$ ならば $f=w+1/g$ は $a$ で除去可能，$g(a)=0$ ならば $g$ は $a$ で有限位数の零点をもつので (2) により $f=w+1/g$ は $a$ で極をもつ．いずれも $a$ が真性特異点であることに反する．
+$g(a)\ne0$ ならば $f=w+1/g$ は $a$ で除去可能，$g(a)=0$ ならば $g$ は $a$ で有限位数の零点をもつので (2) により $f=w+1/g$ は $a$ で極をもつ．いずれも $a$ が真性特異点であることに反する．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}
-$\frac{\sin z}z$ は $0$ で除去可能，$\frac1{\sin z}$ は $\pi\Z$ の各点で 1 位の極，$e^{1/z}$ は $0$ で真性特異点（$z=1/(x+2\pi\ii k)$ で $e^x$ をとる）．
+$\frac{\sin z}z$ は $0$ で除去可能，$\frac1{\sin z}$ は $\pi\Z$ の各点で 1 位の極，$e^{1/z}$ は $0$ で真性特異点（任意の $x\in\C$ について，$0$ に収束する点列 $z_k=1/(x+2\pi\ii k)$ で値 $e^x$ をとる）．
 \end{example}
 
 \begin{definition}[無限遠点における挙動]
@@ -107,19 +109,17 @@ $f$ が $|z|>R$ で正則なとき，$g(w)=f(1/w)$ の $w=0$ での特異点の�
 \end{definition}
 
 \begin{remark}[無限遠点での留数の符号と注意点]
-変数変換 $z=1/w$ により $\dd z=-w^{-2}\,\dd w$ かつ $\C$ での反時計回り $C_\rho(0)$ は Riemann 球面上で $\infty$ のまわりを時計回りに回るため，負号が付いて $\Res(f,\infty)=-\Res(w^{-2}f(1/w),0)$ となる．したがって $f$ が $\infty$ で正則であっても $\Res(f,\infty)$ は $0$ とは限らない（例えば $f(z)=1/z$ は $g(w)=w$ で $\infty$ において正則だが $\Res(1/z,\infty)=-1$ である）．
+定義の負号は，反時計回りの $C_\rho(0)$ が $\infty$ のまわりを時計回りに回ることによる．変数変換 $z=1/w$ では，$\dd z=-w^{-2}\,\dd w$ の負号と，$C_\rho(0)$ が時計回りの円 $-C_{1/\rho}(0)$ に写ることとが打ち消し合い，$\int_{C_\rho(0)}f\,\dd z=\int_{C_{1/\rho}(0)}w^{-2}f(1/w)\,\dd w$，すなわち $\Res(f,\infty)=-\Res(w^{-2}f(1/w),0)$ となる．したがって $f$ が $\infty$ で正則であっても $\Res(f,\infty)$ は $0$ とは限らない（たとえば $f(z)=1/z$ は $g(w)=w$ で $\infty$ において正則だが $\Res(1/z,\infty)=-1$ である）．
 \end{remark}
 
 \begin{proposition}\label{prop:04-rational}
 $\hat\C$ 上で極以外の特異点をもたない（$\infty$ を含めて）有理型関数は有理関数である．
 \end{proposition}
 \begin{proof}
-極は $\hat\C$ のコンパクト性から有限個 $a_1,\dots,a_k\in\C$（および必要に応じて $\infty$）に限られる．各 $a_j$ での主要部 $P_j(z)$（$(z-a_j)^{-1}$ の定数項のない多項式）および $\infty$ での主要部 $P_\infty(z)$（$z$ の多項式）を引いた $h=f-\sum_{j=1}^kP_j-P_\infty$ は各 $a_j$ と $\infty$ で除去可能なので整関数かつ $\infty$ の近傍で有界，ゆえに $\C$ 全体で有界となる．Liouville の定理により $h$ は定数となり，$f$ は有理関数である．
+極は集積しない（集積点は正則点でも孤立特異点でもない）ので，$\hat\C$ のコンパクト性から有限個 $a_1,\dots,a_k\in\C$（および必要に応じて $\infty$）に限られる．各 $a_j$ での主要部 $P_j(z)$（$(z-a_j)^{-1}$ の定数項のない多項式）および $\infty$ での主要部 $P_\infty(z)$（$z$ の多項式）を引いた $h=f-\sum_{j=1}^kP_j-P_\infty$ は各 $a_j$ と $\infty$ で除去可能なので整関数かつ $\infty$ の近傍で有界，ゆえに $\C$ 全体で有界となる．Liouville の定理により $h$ は定数となり，$f$ は有理関数である．
 \end{proof}
 
 \subsection{留数定理}
-
-複数の孤立特異点を囲む閉曲線に沿った複素線積分は，各特異点の主要部のうち $(z-a_j)^{-1}$ の項のみが寄与して留数の和に帰着する．
 
 \begin{theorem}[留数定理]\label{thm:04-residue}
 \index{りゅうすうていり@留数定理}%
@@ -129,47 +129,51 @@ $U$ を開集合，$a_1,\dots,a_m\in U$ を相異なる点，$f$ を $U\setminus
 \]
 \end{theorem}
 \begin{proof}
-$a_j$ での主要部 $P_j(z)=\sum_{n<0}c^{(j)}_n(z-a_j)^n$ は $\C\setminus\{a_j\}$ で広義一様収束し正則（Laurent 展開の負冪の部分は $w=1/(z-a_j)$ の整関数）．$g=f-\sum_jP_j$ は各 $a_j$ で除去可能なので $U$ 上正則に拡張され，定理~\ref{thm:04-cauchy-homotopy} により $\int_\gamma g=0$．$P_j$ の $(z-a_j)^n$（$n\le-2$）の項は原始関数をもつので積分 $0$，$n=-1$ の項が $2\pi\ii\,n(\gamma,a_j)\Res(f,a_j)$ を与える（広義一様収束による項別積分）．
+$a_j$ での主要部 $P_j(z)=\sum_{n<0}c^{(j)}_n(z-a_j)^n$ は $\C\setminus\{a_j\}$ で広義一様収束し正則（Laurent 展開は $a_j$ のいくらでも近くで収束するので，その負冪の部分は収束半径 $\infty$ の $w=1/(z-a_j)$ の冪級数である）．$g=f-\sum_jP_j$ は各 $a_j$ で除去可能なので $U$ 上正則に拡張され，定理~\ref{thm:04-cauchy-homotopy} により $\int_\gamma g=0$．$P_j$ の $(z-a_j)^n$（$n\le-2$）の項は原始関数をもつので積分 $0$，$n=-1$ の項が $2\pi\ii\,n(\gamma,a_j)\Res(f,a_j)$ を与える（広義一様収束による項別積分）．
 \end{proof}
 
 \begin{corollary}
 $f$ が $\C$ 上で有限個の点を除いて正則ならば，$\sum_j\Res(f,a_j)+\Res(f,\infty)=0$．
 \end{corollary}
 \begin{proof}
-すべての $a_j$ を含む大円 $C_\rho(0)$ に留数定理を適用する（$\C$ は凸なので零ホモトープであり，補題~\ref{lem:04-winding}(3) より $n(C_\rho(0),a_j)=1$）．
+すべての $a_j$ を内部に含む円 $C_\rho(0)$ に留数定理を適用する（$\C$ は凸なので零ホモトープであり，補題~\ref{lem:04-winding}(3) より $n(C_\rho(0),a_j)=1$）．
 \end{proof}
 
 \begin{physics}[Green 関数・散乱行列の極と留数]
-量子力学や場の量子論では，エネルギー・運動量空間の Green 関数（伝播関数）や散乱行列の解析構造が物理状態を直接支配する．実軸上の極は束縛状態や安定粒子のエネルギー固有値に対応し，下半平面の極 $E_0-\ii\Gamma/2$ は寿命 $\hbar/\Gamma$ をもつ共鳴状態（不安定粒子）を表す．各極の留数は遷移振幅や波動関数のくりこみ定数を与える．
+量子力学や場の量子論では，エネルギーの関数としての Green 関数（伝播関数）や散乱行列の実軸上の極は束縛状態や安定粒子のエネルギーに対応し，解析接続して下半平面に現れる極 $E_0-\ii\Gamma/2$ は寿命 $\hbar/\Gamma$ をもつ共鳴状態（不安定粒子）を表す．各極の留数は遷移振幅や波動関数のくりこみ定数を与える．
 \end{physics}
 
 \subsection{留数の計算}
 
-留数定理を具体的な積分計算へ応用するため，極における留数を微分と極限によって効率よく求める公式をまとめておく．
+極における留数は，Laurent 展開を求めなくても微分と極限で計算できる．
 
 \begin{proposition}[留数の計算法]\label{prop:04-residue-calc}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $m\ge1$ とし，$a$ が $f$ の除去可能特異点または高々 $m$ 位の極ならば
 \[
 \Res(f,a)=\frac1{(m-1)!}\lim_{z\to a}\frac{\dd^{m-1}}{\dd z^{m-1}}\bigl((z-a)^mf(z)\bigr).
 \]
-特に 1 位の極では $\Res(f,a)=\lim_{z\to a}(z-a)f(z)$．
+とくに 1 位の極では $\Res(f,a)=\lim_{z\to a}(z-a)f(z)$．
 \item $g,h$ が $a$ で正則で $h(a)=0\ne h'(a)$ ならば $\Res(g/h,a)=g(a)/h'(a)$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $f=\sum_{n\ge-m}c_n(z-a)^n$ ならば $(z-a)^mf=\sum_{k\ge0}c_{k-m}(z-a)^k$ は $a$ で除去可能で，その $(z-a)^{m-1}$ の係数 $c_{-1}$ は $\frac1{(m-1)!}\frac{\dd^{m-1}}{\dd z^{m-1}}((z-a)^mf)$ の $a$ での値（極限）に等しい．
-\item $h(z)=(z-a)h_1(z)$, $h_1(a)=h'(a)\ne0$ なので $g/h$ は高々 1 位の極をもち，留数は $\lim(z-a)g/h=g(a)/h'(a)$．
+\begin{enumerate}[label=(\arabic*)]
+\item $f=\sum_{n\ge-m}c_n(z-a)^n$ ならば $(z-a)^mf=\sum_{k\ge0}c_{k-m}(z-a)^k$ は $a$ で除去可能で，その $(z-a)^{m-1}$ の係数 $c_{-1}$ は
+\[
+\frac1{(m-1)!}\frac{\dd^{m-1}}{\dd z^{m-1}}\bigl((z-a)^mf(z)\bigr)
+\]
+の $a$ での値（極限）に等しい．
+\item $h(z)=(z-a)h_1(z)$, $h_1(a)=h'(a)\ne0$ なので $g/h$ は高々 1 位の極をもち，留数は $\lim(z-a)g/h=g(a)/h'(a)$．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[真性特異点の留数]
-命題~\ref{prop:04-residue-calc} は極にのみ適用できる．真性特異点の留数は，Laurent 展開を直接書き下して $(z-a)^{-1}$ の係数 $c_{-1}$ を読み取ることで求める（演習~\ref{ex:04-s6-essential} 参照）．
+命題~\ref{prop:04-residue-calc} は真性特異点には使えない．その留数は，Laurent 展開の $(z-a)^{-1}$ の係数を直接読み取って求める（演習~\ref{ex:04-s6-essential}）．
 \end{remark}
 
 \begin{example}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\Res\bigl(\frac{e^z}{z^3},0\bigr)=\frac12$（Laurent 展開の $z^{-1}$ の係数）．
 \item $\Res\bigl(\frac1{z^4+1},e^{\ii\pi/4}\bigr)=\frac1{4e^{3\ii\pi/4}}=-\frac{e^{\ii\pi/4}}4$．
 \item $\Res(\pi\cot\pi z,n)=\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$（$n\in\Z$）．

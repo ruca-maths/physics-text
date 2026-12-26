@@ -1,49 +1,33 @@
 \section{複素数と複素平面}\label{sec:04-1}
 
-本節では複素関数論の舞台となる複素平面 $\C$ の代数・極形式・数列と級数の収束，開集合の連結性を整理したのち，無限遠点を加えた Riemann 球面 $\hat\C$ とその上の一次分数変換（Möbius 変換）の基本性質を確立する．
+本節では，複素数の極形式，数列と級数の収束，開集合の連結性について前の章の結果をまとめ，無限遠点を加えた Riemann 球面 $\hat\C$ とその上の一次分数変換（Möbius 変換）の基本性質を示す．
 
-\subsection{複素数の代数と極形式}
+\subsection{極形式と冪根}
 
-$\C$ の構成（$\R^2$ に積 $(a,b)(c,d)=(ac-bd,ad+bc)$ を入れた体）と $|z|$，複素共役 $\bar z$ は \chref{ch:00} \S\ref{sec:00-5} による．$z=x+\ii y$（$x,y\in\R$）について $\Re z=x$, $\Im z=y$．
-
-\begin{proposition}[絶対値と共役]\label{prop:04-abs}
-任意の $z,w\in\C$ について
-\begin{gather*}
-\overline{z+w}=\bar z+\bar w,\quad\overline{zw}=\bar z\bar w,\quad|z|^2=z\bar z,\quad|zw|=|z||w|,\\
-|z+w|\le|z|+|w|,\quad\bigl||z|-|w|\bigr|\le|z-w|,
-\end{gather*}
-$|\Re z|,|\Im z|\le|z|\le|\Re z|+|\Im z|$．$z\ne0$ ならば $z^{-1}=\bar z/|z|^2$．$|z-w|$ は $\R^2$ の Euclid 距離に一致する．
-\end{proposition}
-\begin{proof}
-定義から計算する．三角不等式：$|z+w|^2=|z|^2+2\Re(z\bar w)+|w|^2\le(|z|+|w|)^2$．
-\end{proof}
+複素数体 $\C$，絶対値 $|z|$，複素共役 $\bar z$ とその基本性質（三角不等式など）は \chref{ch:00} 命題~\ref{prop:00-C}，系~\ref{cor:00-C-norm} による．$z=x+\ii y$（$x,y\in\R$）について $\Re z=x$, $\Im z=y$ と書く．$|z-w|$ は $\R^2$ の Euclid 距離である．$e^{\ii\theta}=\cos\theta+\ii\sin\theta$（$\theta\in\R$）と指数法則は \chref{ch:01} 定理~\ref{thm:01-euler-formula} で示した．
 
 \begin{definition}[偏角と極形式]
 \index{へんかく@偏角}\index{しゅち@主値}%
-\chref{ch:02} 補題~\ref{lem:02-roots} により，$z\ne0$ は
-\[
-z=|z|(\cos\theta+\ii\sin\theta)\qquad(\theta\in\R)
-\]
-と書ける．このような $\theta$ を $z$ の\textbf{偏角}といい，$\arg z$ と書く．偏角は $2\pi$ の整数倍を除いて一意に定まる（$\cos\theta=\cos\theta'$, $\sin\theta=\sin\theta'\Leftrightarrow\theta-\theta'\in2\pi\Z$；\chref{ch:01} 定理~\ref{thm:01-trig}）．$(-\pi,\pi]$ に属する偏角を\textbf{主値}といい $\operatorname{Arg}z$ と書く．
+$z\ne0$ は $z=|z|e^{\ii\theta}$（$\theta\in\R$）と書ける（\chref{ch:01} 定理~\ref{thm:01-euler-formula}(3)）．このような $\theta$ を $z$ の\textbf{偏角}といい，$\arg z$ と書く．偏角は $2\pi$ の整数倍を除いて一意に定まる（同定理）．$(-\pi,\pi]$ に属する偏角を\textbf{主値}といい $\operatorname{Arg}z$ と書く．
 \end{definition}
 
 \begin{proposition}[de Moivre の公式と冪根]\label{prop:04-roots}
-\index{de Moivreのこうしき@de Moivre の公式}%
-\begin{enumerate}
-\item $(\cos\alpha+\ii\sin\alpha)(\cos\beta+\ii\sin\beta)=\cos(\alpha+\beta)+\ii\sin(\alpha+\beta)$．したがって $\arg(zw)\equiv\arg z+\arg w\pmod{2\pi}$，$n\in\Z$ について $(\cos\theta+\ii\sin\theta)^n=\cos n\theta+\ii\sin n\theta$（$n<0$ は $(\cos\theta+\ii\sin\theta)^{-1}=\cos(-\theta)+\ii\sin(-\theta)$ から）．
-\item $w\ne0$, $n\ge1$ について，$z^n=w$ の解はちょうど $n$ 個あり，$w=r(\cos\theta+\ii\sin\theta)$ のとき
+\index{de Moivreのこうしき@de Moivre の公式}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item $\arg(zw)\equiv\arg z+\arg w\pmod{2\pi}$（$z,w\ne0$）．また $n\in\Z$ について $(\cos\theta+\ii\sin\theta)^n=\cos n\theta+\ii\sin n\theta$．
+\item $w=re^{\ii\theta}\ne0$（$r=|w|$），$n\ge1$ について，$z^n=w$ の解はちょうど $n$ 個あり，
 \[
-z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qquad(k=0,1,\dots,n-1).
+z_k=r^{1/n}e^{\ii(\theta+2\pi k)/n}\qquad(k=0,1,\dots,n-1)
 \]
-特に 1 の $n$ 乗根は $\zeta^k$（$\zeta=\cos\frac{2\pi}n+\ii\sin\frac{2\pi}n$, $k=0,\dots,n-1$）で，$m\in\Z$ について $\sum_{k=0}^{n-1}\zeta^{km}=n$（$n\mid m$），$0$（$n\nmid m$）である（ここで整数 $n,m$ について $n\mid m$ は $m$ が $n$ で割り切れること，$n\nmid m$ は割り切れないことを表す）．
+である．とくに 1 の $n$ 乗根は $\zeta^k$（$\zeta=e^{2\pi\ii/n}$, $k=0,\dots,n-1$）で，$m\in\Z$ が $n$ で割り切れるとき $\sum_{k=0}^{n-1}\zeta^{km}=n$，割り切れないとき $\sum_{k=0}^{n-1}\zeta^{km}=0$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item 加法定理（\chref{ch:01} 定理~\ref{thm:01-trig}）．
-\item $z_k^n=w$ は (1) から従う．偏角 $\frac{\theta+2\pi k}n$ は長さ $2\pi$ の半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属し差が $2\pi\Z$ に属さないため $z_k$ は相異なり，$z^n-w$ の根は高々 $n$ 個（\chref{ch:02} 補題~\ref{lem:02-roots}）であるからこれで尽くされる．
+\begin{enumerate}[label=(\arabic*)]
+\item 指数法則 $e^{\ii\alpha}e^{\ii\beta}=e^{\ii(\alpha+\beta)}$ による．
+\item $z_k^n=w$ は指数法則から従う．$z_k$ の偏角 $\frac{\theta+2\pi k}n$ は半開区間 $[\frac\theta n,\frac\theta n+2\pi)$ に属するので $z_k$ は相異なり，$z^n-w$ の根は高々 $n$ 個（\chref{ch:02} 補題~\ref{lem:02-roots}）であるからこれで尽くされる．
 
-最後の和は $n\mid m$ のとき $\zeta^m=1$ より $n$，$n\nmid m$ のとき $\zeta^m\ne1$ より有限等比和 $\frac{1-\zeta^{mn}}{1-\zeta^m}=0$ となる．
+最後の和は，$m$ が $n$ で割り切れるとき $\zeta^m=1$ より $n$，割り切れないとき $\zeta^m\ne1$ より $\frac{1-\zeta^{mn}}{1-\zeta^m}=0$ となる．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -51,12 +35,12 @@ z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qq
 
 \begin{definition}[複素数列と複素級数]
 \index{ふくそすうれつ@複素数列}\index{ふくそきゅうすう@複素級数}\index{ぜったいしゅうそく@絶対収束}\index{Cauchyせき@Cauchy 積}%
-複素数列 $(z_n)$ に対する極限 $z_n\to z$（$|z_n-z|\to0$）と Cauchy 列は $\C=\R^2$ の距離空間としての定義（後の \chref{ch:05} 定義~\ref{def:01-metric-conv}，\chref{ch:03} 定義~\ref{def:03-continuity}）による．複素級数 $\sum_{k=0}^\infty z_k$ の部分和 $s_n=\sum_{k=0}^n z_k$ が $s\in\C$ に収束するとき $\sum_{k=0}^\infty z_k=s$ と書き，級数は\textbf{収束する}という．$\sum_{k=0}^\infty|z_k|<\infty$ のとき級数は\textbf{絶対収束する}という．二つの複素級数 $\sum_{j=0}^\infty z_j$, $\sum_{k=0}^\infty w_k$ に対し，$c_n\defeq\sum_{j=0}^n z_jw_{n-j}$ による級数 $\sum_{n=0}^\infty c_n$ をその \textbf{Cauchy 積}という（実数級数については \chref{ch:01} \S\ref{sec:01-3} 参照）．
+複素数列の極限 $z_n\to z$（$|z_n-z|\to0$）と Cauchy 列は，実数列の定義の絶対値を $\C$ の絶対値に読み替えて定める．複素級数 $\sum_{k=0}^\infty z_k$ の部分和 $s_n=\sum_{k=0}^n z_k$ が $s\in\C$ に収束するとき $\sum_{k=0}^\infty z_k=s$ と書き，級数は\textbf{収束する}という．$\sum_{k=0}^\infty|z_k|<\infty$ のとき級数は\textbf{絶対収束する}という．二つの複素級数 $\sum_{j=0}^\infty z_j$, $\sum_{k=0}^\infty w_k$ に対し，$c_n\defeq\sum_{j=0}^n z_jw_{n-j}$ による級数 $\sum_{n=0}^\infty c_n$ をその \textbf{Cauchy 積}という．
 \end{definition}
 
-\begin{proposition}[複素数列の収束]\label{prop:04-complex-seq}
+\begin{proposition}[複素数列の収束]\label{prop:04-complex-seq}\label{prop:04-abs}
 複素数列 $z_n$ について
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $z_n\to z$ $\Leftrightarrow$ $\Re z_n\to\Re z$ かつ $\Im z_n\to\Im z$．
 \item（完備性）$z_n$ が Cauchy 列ならば収束する．
 \item（Bolzano--Weierstrass）有界な複素数列は収束部分列をもつ．
@@ -64,29 +48,26 @@ z_k=r^{1/n}\Bigl(\cos\frac{\theta+2\pi k}n+\ii\sin\frac{\theta+2\pi k}n\Bigr)\qq
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item[(1)--(3)] 実部・虚部に分けて \chref{ch:01} の結果（定理~\ref{thm:01-completeness}）を適用する．
-\item[(4)] \chref{ch:01} 定理~\ref{thm:01-abs-rearr}・\ref{thm:01-cauchy-product} の証明は絶対値の性質のみを用いるので，そのまま複素数に通用する．また比判定法・根判定法（\chref{ch:01} 定理~\ref{thm:01-ratio-root}）も絶対値 $|z_n|$ に対して適用でき（$\limsup|z_n|^{1/n}>1$ 等では $z_n\not\to0$ ゆえ発散），複素二重級数の和の順序交換（\chref{ch:01} 定理~\ref{thm:01-double-series}）も実部・虚部に分けて同様に成り立つ．
-\end{enumerate}
+(1) は $|\Re z|,|\Im z|\le|z|\le|\Re z|+|\Im z|$ による．(2)，(3) は実部・虚部に \chref{ch:01} 定理~\ref{thm:01-completeness} を適用する．
+
+(4)：$\bigl|\sum_{k=m}^nz_k\bigr|\le\sum_{k=m}^n|z_k|$ より部分和は Cauchy 列であり，(2) により収束する．並べ替えと Cauchy 積については，\chref{ch:01} 定理~\ref{thm:01-abs-rearr}・\ref{thm:01-cauchy-product} の証明が絶対値の性質のみを用いるので，そのまま複素数に通用する．また比判定法・根判定法（\chref{ch:01} 定理~\ref{thm:01-ratio-root}）も絶対値 $|z_n|$ に適用でき（$\limsup|z_n|^{1/n}>1$ 等では $z_n\not\to0$ ゆえ発散），複素二重級数の和の順序交換（\chref{ch:01} 定理~\ref{thm:01-double-series}）も実部・虚部に分けて同様に成り立つ．
 \end{proof}
 
 \begin{definition}[複素関数の極限と連続性]
 \index{いちようしゅうそく@一様収束}\index{こうぎいちようしゅうそく@広義一様収束}%
-$A\subset\C$ 上の $f\colon A\to\C$ について，極限 $\lim_{z\to a}f(z)$ と連続性は \chref{ch:03} 定義~\ref{def:03-continuity} と同じく定める．関数列 $f_n\colon A\to\C$ が $f$ に\textbf{一様収束}するとは $\sup_A|f_n-f|\to0$，\textbf{広義一様収束}するとは $A$ の各コンパクト部分集合上で一様収束することをいう．一様収束極限は連続であり，Weierstrass の M 判定法が成り立つ（\chref{ch:01} 定理~\ref{thm:01-unif-limit}・\ref{thm:01-M-test} と同じ証明）．
+$A\subset\C$ 上の $f\colon A\to\C$ について，極限 $\lim_{z\to a}f(z)$ と連続性は \chref{ch:03} 定義~\ref{def:03-limit}，\ref{def:03-continuity} による（和・積・商の極限の法則は，実部と虚部に分ければ従う）．関数列 $f_n\colon A\to\C$ が $f$ に\textbf{一様収束}するとは $\sup_A|f_n-f|\to0$，\textbf{広義一様収束}するとは $A$ の各コンパクト部分集合上で一様収束することをいう．一様収束極限は連続であり，Weierstrass の M 判定法が成り立つ（\chref{ch:01} 定理~\ref{thm:01-unif-limit}・\ref{thm:01-M-test} と同じ証明）．
 \end{definition}
 
 \begin{proposition}[開集合の連結性]\label{prop:04-connected}
 開集合 $U\subset\C$ について，$U$ が連結 $\Leftrightarrow$ $U$ が弧状連結．さらにこのとき，$U$ の任意の 2 点は $U$ 内の折れ線（有限個の線分をつないだ曲線）で結べる．
 \end{proposition}
 \begin{proof}
-($\Leftarrow$) $U=V_1\sqcup V_2$（空でない開集合）とし $p\in V_1$, $q\in V_2$ を道 $\gamma$ で結ぶ．$t_0=\sup\{t\st\gamma([0,t])\subset V_1\}$ とすると，$\gamma(t_0)$ が $V_1$ に属しても $V_2$ に属しても開性と連続性に矛盾する．
-
-($\Rightarrow$) $p\in U$ と折れ線で結べる点の集合を $W$ とする．任意の $z\in W$ に対し $D(z,r)\subset U$ なる $r>0$ をとると，$D(z,r)$ の任意の点は $z$ と $U$ 内の線分で結べるため $p$ とも折れ線で結べ，$D(z,r)\subset W$ となる（よって $W$ は開）．同様に $z\in U\setminus W$ に対し $D(z,r)\subset U$ をとると，$D(z,r)$ の点が $W$ に属せば $z$ も $W$ に属して矛盾するため $D(z,r)\subset U\setminus W$ である（よって $U\setminus W$ も開）．$p\in W$ なので $U$ の連結性から $W=U$ を得る．
+\chref{ch:03} 命題~\ref{prop:03-connected}(2) の $n=2$ の場合である．
 \end{proof}
 
 \subsection{Riemann 球面}
 
-実直線 $\R$ には $+\infty$ と $-\infty$ の二つの無限遠端があるが，複素平面 $\C$ では任意の方向に $|z|\to\infty$ となる点列を単一の無限遠点 $\infty$ へ集約すると幾何学的に見通しがよい．単位球面 $S^2\subset\R^3$ の北極 $N=(0,0,1)$ と球面上の点 $x=(x_1,x_2,x_3)\ne N$ を結ぶ直線が赤道面 $\{x_3=0\}\cong\C$ と交わる点を求めると $(1-t)N+tx$ の第 3 成分が $0$ すなわち $t=1/(1-x_3)$ となり，交点は $(x_1/(1-x_3),x_2/(1-x_3),0)$ となる．これが以下の立体射影の式である．
+$\C$ では，$|z|\to\infty$ となる点列がどの方向に遠ざかっても一つの無限遠点 $\infty$ に近づくとみなすと見通しがよい．単位球面 $S^2\subset\R^3$ の北極 $N=(0,0,1)$ と点 $x\ne N$ を結ぶ直線 $(1-t)N+tx$ は，$t=1/(1-x_3)$ のとき，すなわち点 $(x_1/(1-x_3),x_2/(1-x_3),0)$ で赤道面 $\{x_3=0\}\cong\C$ と交わる（図~\ref{fig:04-stereographic}）．
 
 \begin{definition}[Riemann 球面]
 \index{Riemannきゅうめん@Riemann 球面}%
@@ -102,18 +83,20 @@ $\sigma$ は全単射で，逆写像は
 \[
 \sigma^{-1}(z)=\Bigl(\frac{2\Re z}{|z|^2+1},\frac{2\Im z}{|z|^2+1},\frac{|z|^2-1}{|z|^2+1}\Bigr).
 \]
-$\hat\C$ の点列 $z_n\in\C$ について $z_n\to\infty$ $\Leftrightarrow$ $|z_n|\to\infty$．球面上の弦の距離は $\chi(z,w)=\dfrac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$，$\chi(z,\infty)=\dfrac2{\sqrt{1+|z|^2}}$．$\hat\C$ はコンパクトである．
+$\sigma$ と $\sigma^{-1}$ は連続なので，$\hat\C$ の位相は $\C$ 上では普通の位相に一致する．また点列 $z_n\in\C$ について $z_n\to\infty$ $\Leftrightarrow$ $|z_n|\to\infty$．球面上の弦の距離は
+\[
+\chi(z,w)=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}},\qquad\chi(z,\infty)=\frac2{\sqrt{1+|z|^2}}.
+\]
+$\hat\C$ はコンパクトである．
 \end{proposition}
 \begin{proof}
-$x=\sigma^{-1}(z)$ が $S^2$ 上にあり $\sigma(x)=z$ となることを直接確かめる．$\sigma(x)$ から $x$ を求めると，$|\sigma(x)|^2=\frac{1+x_3}{1-x_3}$ から $x_3$ が定まり，単射性を得る．弦の距離は $x=\sigma^{-1}(z)$, $y=\sigma^{-1}(w)\in S^2$ に対し
+$x$ を右辺の点とすると，$(2|z|)^2+(|z|^2-1)^2=(|z|^2+1)^2$ と $1-x_3=\frac2{|z|^2+1}$ から $x\in S^2\setminus\{N\}$, $\sigma(x)=z$ である．$\sigma(x)$ から $x$ を求めると，$|\sigma(x)|^2=\frac{1+x_3}{1-x_3}$ から $x_3$ が定まり，単射性を得る．弦の距離は $x=\sigma^{-1}(z)$, $y=\sigma^{-1}(w)\in S^2$ に対し
 \begin{align*}
 \norm{x-y}^2&=2-2(x\cdot y)=2-\frac{8\Re(z\bar w)+2(|z|^2-1)(|w|^2-1)}{(|z|^2+1)(|w|^2+1)}\\
 &=\frac{4|z-w|^2}{(1+|z|^2)(1+|w|^2)}
 \end{align*}
-となるため $\chi(z,w)=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$ を得る（$\chi(z,\infty)=\sqrt{2-2x_3}=\frac{2}{\sqrt{1+|z|^2}}$ も同様）．コンパクト性は $S^2$ が $\R^3$ の有界閉集合であること（\chref{ch:03} 定理~\ref{thm:03-heine-borel}）による．
+となる．同様に $\chi(z,\infty)=\sqrt{2-2x_3}=\frac{2}{\sqrt{1+|z|^2}}$ であり，$z_n\to\infty$ は $\chi(z_n,\infty)\to0$，すなわち $|z_n|\to\infty$ と同値である．コンパクト性は $S^2$ が $\R^3$ の有界閉集合であること（\chref{ch:03} 定理~\ref{thm:03-heine-borel}）による．
 \end{proof}
-
-立体射影 $\sigma$ の幾何学的対応を図~\ref{fig:04-stereographic} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -133,15 +116,16 @@ $x=\sigma^{-1}(z)$ が $S^2$ 上にあり $\sigma(x)=z$ となることを直接
   \coordinate (Z) at (2.40,0.0);
   \draw[dashed,thick,red!75!black] (N) -- (P);
   \draw[thick,red!75!black] (P) -- (Z);
-  \fill[red!75!black] (P) circle (2pt) node[above right,font=\footnotesize] {$P\in S^2$};
-  \fill[red!75!black] (Z) circle (2pt) node[below right,font=\footnotesize] {$z=\sigma(P)\in\C$};
+  \fill[red!75!black] (P) circle (2pt) node[above right,yshift=3pt,font=\footnotesize] {$P\in S^2$};
+  \fill[red!75!black] (Z) circle (2pt);
+  \node[font=\footnotesize,red!75!black] at (3.15,-0.32) {$z=\sigma(P)\in\C$};
 \end{tikzpicture}
 \caption{Riemann 球面 $S^2$ と複素平面 $\C$ の間の立体射影（命題~\ref{prop:04-stereographic}）．北極 $N$ が無限遠点 $\infty$ に対応し，赤道が単位円 $|z|=1$ に対応する．}\label{fig:04-stereographic}
 \end{figure}
 
 \subsection{一次分数変換}
 
-Riemann 球面 $\hat\C$ の最も基本的な変換群は，複素数の四則演算で書ける一次分数変換（Möbius 変換）である．これらは一般化された円と複比を保ち，後の \S\ref{sec:04-10} で $\hat\C$ や単位円板 $\mathbb D$ の等角自己同型群を与える．
+次の一次分数変換は $\hat\C$ の全単射で，円（直線を含む）を円に写し，複比を保つ．\S\ref{sec:04-10} では，単位円板 $\mathbb D$ の等角自己同型がすべてこの形であることを示す．
 
 \begin{definition}[一次分数変換]
 \index{いちじぶんすうへんかん@一次分数変換}\index{Mobiusへんかん@Möbius 変換}%
@@ -152,19 +136,23 @@ T(z)=\frac{az+b}{cz+d}
 を $\hat\C$ の写像として（$c\ne0$ のとき $T(-d/c)=\infty$, $T(\infty)=a/c$；$c=0$ のとき $T(\infty)=\infty$ と約束して）定め，\textbf{一次分数変換}（Möbius 変換）という．
 \end{definition}
 
-条件 $ad-bc\ne0$ は $T$ が定数写像に退化しないための必要十分条件である（$ad-bc=0$ かつ $(c,d)\ne(0,0)$ ならば分子と分母が比例し $T$ は定数になる）．
+$ad-bc=0$，$(c,d)\ne(0,0)$ ならば，$(a,b)$ は $(c,d)$ の定数倍なので $T$ は定数になる．
 
 可逆な複素数の乗法群を $\C^\times\defeq\C\setminus\{0\}$，行列式 $1$ の $2\times2$ 複素行列の全体を $\SL(2,\C)\defeq\{A\in\GL(2,\C)\st\det A=1\}$ と書く（$\GL(2,\C)$ は \chref{ch:02} 命題~\ref{prop:02-neumann}；一般の群・正規部分群・商群・同型 $\cong$ の定義は後の \chref{ch:07} \S\ref{sec:07-1} 参照）．
 
 \begin{proposition}[一次分数変換の群]\label{prop:04-mobius-group}
 行列 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\GL(2,\C)$ の定める一次分数変換を $T_A$ と書くと
 \[
-T_A\circ T_B=T_{AB},\qquad T_A=\id\ \Leftrightarrow\ A\in\C^\times I .
+T_A\circ T_B=T_{AB},\qquad T_A=\id\ \Leftrightarrow\ A\in\C^\times I
 \]
-したがって一次分数変換は $\hat\C$ の全単射（逆写像は $T_{A^{-1}}$）であり，合成について群 $\GL(2,\C)/\C^\times\cong\SL(2,\C)/\{\pm I\}$ をなす（$\C^\times$ はスカラー行列 $\C^\times I$ と同一視する；$T_A=T_B\Leftrightarrow B^{-1}A\in\C^\times I$ であり，スカラー倍して行列式 $1$ の代表元をとると $\pm I$ 倍を除いて一意に定まる）．
+であり，$T_A\colon\hat\C\to\hat\C$ は連続である．したがって一次分数変換は $\hat\C$ の全単射で，逆写像 $T_{A^{-1}}$ も連続であり，その全体は合成について群 $\GL(2,\C)/\C^\times\cong\SL(2,\C)/\{\pm I\}$ をなす（$\C^\times$ はスカラー行列 $\C^\times I$ と同一視する；$T_A=T_B\Leftrightarrow B^{-1}A\in\C^\times I$ であり，スカラー倍して行列式 $1$ の代表元をとると $\pm I$ 倍を除いて一意に定まる）．
 \end{proposition}
 \begin{proof}
-$T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ ならば $cz^2+(d-a)z-b=0$ が全 $z$ で成り立ち $b=c=0$, $a=d$．また任意の $A\in\GL(2,\C)$ に対し $\lambda^2=\det A$ となる $\lambda\in\C^\times$ をとれば（\chref{ch:02} 補題~\ref{lem:02-roots}）$\lambda^{-1}A\in\SL(2,\C)$ かつ $T_{\lambda^{-1}A}=T_A$ であり，$\pm I$ 以外のスカラー倍は行列式を変える．
+\emph{連続性：}$c\ne0$ のとき，$z\to-d/c$ で分母は $0$，分子は $-(ad-bc)/c\ne0$ に収束するので $T_A(z)\to\infty$ であり，$z\to\infty$ で $T_A(z)\to a/c$ である．$c=0$ のとき，$z\to\infty$ で $T_A(z)=(az+b)/d\to\infty$ である．他の点での連続性は明らかである．
+
+\emph{合成：}$B=\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix}$ とし，$T_A(T_B(z))$ の分子分母に $c'z+d'$ を掛けると，有限個の $z$ を除いて $T_{AB}(z)$ に等しいことがわかる．両辺は $\hat\C$ 上連続なので，除いた点でも一致する．
+
+$T_A=\id$ ならば $cz^2+(d-a)z-b=0$ が全 $z$ で成り立ち $b=c=0$, $a=d$．また任意の $A\in\GL(2,\C)$ に対し $\lambda^2=\det A$ となる $\lambda\in\C^\times$ をとれば（命題~\ref{prop:04-roots}(2)）$\lambda^{-1}A\in\SL(2,\C)$ かつ $T_{\lambda^{-1}A}=T_A$ であり，$\pm I$ 以外のスカラー倍は行列式を変える．
 \end{proof}
 
 \begin{physics}
@@ -179,7 +167,9 @@ $T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ な�
 \[
 \alpha|z|^2+\beta z+\bar\beta\bar z+\gamma=0\qquad(\alpha,\gamma\in\R,\ |\beta|^2>\alpha\gamma)
 \]
-の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c=0$ のときは $T(z)=\frac adz+\frac bd$，$c\ne0$ のときは $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動 $z\mapsto z+b_0$（$b_0\in\C$）・回転拡大 $z\mapsto\lambda z$（$\lambda\in\C^\times$）・反転 $z\mapsto1/z$ の合成である．前二者が方程式の形を保つことは直接確かめられる．$w=1/z$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．
+の解集合として書ける（$\alpha=0$ が直線，$\alpha\ne0$ のとき中心 $-\bar\beta/\alpha$，半径 $\sqrt{|\beta|^2-\alpha\gamma}/|\alpha|$ の円）．$c=0$ のときは $T(z)=\frac adz+\frac bd$，$c\ne0$ のときは $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$ なので，$T$ は平行移動 $z\mapsto z+b_0$（$b_0\in\C$）・回転拡大 $z\mapsto\lambda z$（$\lambda\in\C^\times$）・反転 $z\mapsto1/z$ の合成である．前二者は相似変換なので，円を円に，直線を直線に写す．
+
+反転 $w=1/z$ については，$z=1/w$ を代入して $|w|^2$ を掛けると $\gamma|w|^2+\bar\beta w+\beta\bar w+\alpha=0$ となり，同じ形である．また，元の図形が $0$ を通ることと像が直線であること（$\gamma=0$），元の図形が直線であることと像が $0$ を通ること（$\alpha=0$）はそれぞれ同値なので，$0$ と $\infty$ の対応も正しい．
 \end{proof}
 
 \begin{example}[反転による直線から円への写像]
@@ -195,28 +185,30 @@ $T_A(T_B(z))$ を計算し分子分母に $c'z+d'$ を掛ける．$T_A=\id$ な�
 （$\infty$ を含むときは極限で定める）は一次分数変換で不変である．
 \end{proposition}
 \begin{proof}
-$S_z(u)\defeq(u,z_1,z_2,z_3)$ は $z_1,z_2,z_3$ を $0,1,\infty$ に写す一次分数変換である．$0,1,\infty$ を固定する一次分数変換は恒等写像に限る（$T(\infty)=\infty$ から $c=0$，$T(0)=0$ から $b=0$，$T(1)=1$ から $a=d$）．よって存在と一意性は $T=S_w^{-1}\circ S_z$ から従う．不変性については，任意の一次分数変換 $T$ に対し $S_z\circ T^{-1}$ が $T(z_1),T(z_2),T(z_3)$ を $0,1,\infty$ に写す一次分数変換となるため，一意性から $(T(z),T(z_1),T(z_2),T(z_3))=(S_z\circ T^{-1})(T(z))=S_z(z)=(z,z_1,z_2,z_3)$ を得る．
+$S(u)\defeq(u,z_1,z_2,z_3)$ は $z_1,z_2,z_3$ を $0,1,\infty$ に写す一次分数変換である（係数の行列式は $(z_2-z_3)(z_2-z_1)(z_1-z_3)\ne0$；$z_j$ の一つが $\infty$ のときも同様）．同様に $w_1,w_2,w_3$ を $0,1,\infty$ に写す $S'$ をとれば，$T=S'^{-1}\circ S$ が条件を満たす．逆に $T$ が条件を満たせば，$S'\circ T\circ S^{-1}$ は $0,1,\infty$ を固定する．そのような一次分数変換 $\frac{az+b}{cz+d}$ は恒等写像に限る（$\infty,0,1$ の像から順に $c=0$, $b=0$, $a=d$）ので，$T=S'^{-1}\circ S$ である．
+
+\emph{不変性：}一次分数変換 $T$ に対し $S\circ T^{-1}$ は $T(z_1),T(z_2),T(z_3)$ を $0,1,\infty$ に写すので，一意性から $(u,T(z_1),T(z_2),T(z_3))=S(T^{-1}(u))$．$u=T(z)$ とおけばよい．
 \end{proof}
 
 \begin{example}[Cayley 変換]
 \index{Cayleyへんかん@Cayley 変換}%
-$C(z)=\dfrac{z-\ii}{z+\ii}$ は上半平面 $\mathbb H=\{\Im z>0\}$ を単位円板 $\mathbb D$ に全単射に写す（$|z-\ii|<|z+\ii|\Leftrightarrow\Im z>0$）．実軸は単位円周（から $1$ を除いたもの）に写る．
+$C(z)=\frac{z-\ii}{z+\ii}$ は上半平面 $\mathbb H=\{\Im z>0\}$ を単位円板 $\mathbb D$ に全単射に写す（$|z-\ii|<|z+\ii|\Leftrightarrow\Im z>0$）．実軸は単位円周（から $1$ を除いたもの）に写る．
 \end{example}
 
 \subsection*{\S\ref{sec:04-1} の演習}
 
 \begin{exercise}\label{ex:04-s1-parallelogram}
-$|z+w|^2+|z-w|^2=2(|z|^2+|w|^2)$ を示し，幾何学的意味を述べよ．
+相異なる 4 点 $z,z_1,z_2,z_3\in\hat\C$ が一つの一般化された円の上にあることと，複比 $(z,z_1,z_2,z_3)$ が実数であることとは同値である．これを示せ．
 \end{exercise}
 \begin{solution}
-展開すると交差項 $\pm2\Re(z\bar w)$ が打ち消す．平行四辺形の対角線の長さの 2 乗和は 4 辺の長さの 2 乗和に等しい（中線定理）．
+$S(u)=(u,z_1,z_2,z_3)$ は $z_1,z_2,z_3$ を $0,1,\infty$ に写す一次分数変換である（命題~\ref{prop:04-cross-ratio} の証明）．$S$ と $S^{-1}$ は一般化された円を一般化された円に写し（命題~\ref{prop:04-circles}），$0,1,\infty$ を通る一般化された円は $\R\cup\{\infty\}$ だけなので，$z_1,z_2,z_3$ を通る一般化された円は $S^{-1}(\R\cup\{\infty\})$ だけである．$z\ne z_3$ より $S(z)\ne\infty$ なので，$z$ がこの上にあることは $S(z)\in\R$ と同値である．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s1-roots}
 $z^4=-16$ の解をすべて求めよ．
 \end{exercise}
 \begin{solution}
-$-16=16(\cos\pi+\ii\sin\pi)$ なので $z=2(\cos\frac{\pi+2\pi k}4+\ii\sin\frac{\pi+2\pi k}4)$，すなわち $\pm\sqrt2\pm\ii\sqrt2$．
+$-16=16e^{\ii\pi}$ なので $z=2e^{\ii(\pi+2\pi k)/4}$（$k=0,1,2,3$），すなわち $\pm\sqrt2\pm\ii\sqrt2$．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s1-mobius}

@@ -1,67 +1,94 @@
 \section{積分の漸近評価：Laplace の方法・停留位相法・鞍点法}\label{sec:04-asymptotics}
 
-物理学では，分配関数の熱力学的極限（$N\to\infty$），大偏差原理の Laplace 漸近評価，散乱振幅の長時間挙動（$t\to\infty$），経路積分や WKB 近似の半古典極限（$\hbar\to 0$）など，大きなパラメータ $\lambda\to+\infty$ を含む積分の主要漸近挙動を求める問題が繰り返し現れる．本節では，大きなパラメータ $\lambda\to+\infty$ を含む積分の主要漸近評価を与える次の 3 手法を厳密に証明する．
+大きなパラメータ $\lambda\to+\infty$ を含む積分の主要な漸近挙動は，分配関数の熱力学的極限や大偏差原理（\chref{ch:49}），WKB 近似などの半古典極限 $\hbar\to0$（\chref{ch:64}）などで必要になる．本節では次の三つの方法を扱う．
 \begin{itemize}
-\item \textbf{Laplace の方法}：実指数積分 $\int g(x)e^{\lambda\phi(x)}\,\dd x$（$\phi$ 実数値）に対し，大域的最大点 $x_0$ の近傍のみが支配的となる．
+\item \textbf{Laplace の方法}：実指数積分 $\int g(x)e^{\lambda\phi(x)}\,\dd x$（$\phi$ 実数値）に対し，$\phi$ の最大点 $x_0$ の近傍の寄与が支配的となる．
 \item \textbf{停留位相法}：振動積分 $\int g(x)e^{\ii\lambda\phi(x)}\,\dd x$（$\phi$ 実数値）に対し，高速振動の相殺により臨界点 $\nabla\phi(x_0)=0$ の寄与が残る．
 \item \textbf{鞍点法（最急降下法）}：複素積分 $\int_\gamma g(z)e^{\lambda\phi(z)}\,\dd z$（$\phi$ 正則）に対し，積分路を鞍点を通る最急降下路へ変形して Laplace の方法へ帰着する．
 \end{itemize}
 
-\begin{definition}[漸近展開の記法]\label{def:04-asymptotic}
-\index{ぜんきんてんかい@漸近展開}%
-$\lambda\to+\infty$ において，関数 $I(\lambda), J(\lambda)$ が $\lim_{\lambda\to+\infty}I(\lambda)/J(\lambda)=1$ を満たすとき $I(\lambda)\sim J(\lambda)$（$\lambda\to+\infty$）と書く．また $g(\lambda)=O(h(\lambda))$（十分大きい $\lambda\ge\lambda_0$ に対し $|g(\lambda)|\le C|h(\lambda)|$），$g(\lambda)=o(h(\lambda))$（$g(\lambda)/h(\lambda)\to 0$）は標準的な Landau の記号（\chref{ch:01} 定義~\ref{def:01-landau}）とする．
+\begin{definition}[漸近評価の記号]\label{def:04-asymptotic}
+$\lambda\to+\infty$ のときの記号 $\sim$，$O$，$o$ は \chref{ch:01} 定義~\ref{def:01-landau} のとおりとし，複素数値関数についても同じ記号を用いる（$O$，$o$ では絶対値を比べる）．
 \end{definition}
 
 \subsection{Laplace の方法（実指数積分）}
 
-まず実数値の位相関数 $\phi$ をもつ指数型積分について，$\lambda\to+\infty$ の極限で積分が大域的最大点の近傍の Gauss 積分に局在化することを証明する．
+1 次元の場合の主項は \chref{ch:01} 定理~\ref{thm:01-laplace-method} で求めた（そこでは指数を $-\lambda\phi$ と書き，$\phi$ の最小点を考えた）．ここでは多変数に拡張し，剰余の大きさも評価する．
 
 \begin{theorem}[Laplace の方法]\label{thm:04-laplace-method}
 \index{Laplaceのほうほう@Laplace の方法}%
-$U\subset\R^n$ を有界開集合（あるいは閉区間 $[a,b]\subset\R$ で内点 $x_0\in(a,b)$ の場合も含む）とし，$\phi\in C^3(\overline{U};\R)$，$g\in C(\overline{U};\C)$ とする．$\phi$ は $U$ の唯一の内点 $x_0\in U$ で厳密な大域的最大値をとり（すなわち $\forall x\in\overline{U}\setminus\{x_0\},\ \phi(x)<\phi(x_0)$），かつ Hesse 行列 $H_\phi(x_0)\defeq\bigl(\partial_i\partial_j\phi(x_0)\bigr)_{1\le i,j\le n}$ が負定値であるとする（$n=1$ では $\phi'(x_0)=0$ かつ $\phi''(x_0)<0$）．このとき
+$U\subset\R^n$ を有界開集合とし，$\phi\in C(\overline{U};\R)$，$g\in C(\overline{U};\C)$ とする．点 $x_0\in U$ で $\phi(x)<\phi(x_0)$（$x\in\overline{U}\setminus\{x_0\}$）が成り立ち，$\phi$ は $x_0$ の近傍で $C^3$ 級で，Hesse 行列 $H_\phi(x_0)\defeq\bigl(\partial_i\partial_j\phi(x_0)\bigr)_{1\le i,j\le n}$ は負定値であるとする．このとき
 \[
 I(\lambda)\defeq\int_U g(x)e^{\lambda\phi(x)}\,\dd x
 \]
-は $\lambda\to+\infty$ で次の漸近形をもつ：
+（\chref{ch:03} 命題~\ref{prop:03-improper-rn} の意味の積分）は $\lambda\to+\infty$ で次の漸近形をもつ：
 \[
 I(\lambda)=e^{\lambda\phi(x_0)}\left(\frac{2\pi}{\lambda}\right)^{n/2}\bigl|\det H_\phi(x_0)\bigr|^{-1/2}\bigl(g(x_0)+o(1)\bigr)
 \]
-（$g(x_0)\ne 0$ ならば $I(\lambda)\sim g(x_0)\,e^{\lambda\phi(x_0)}\bigl(\frac{2\pi}{\lambda}\bigr)^{n/2}|\det H_\phi(x_0)|^{-1/2}$）．さらに $\phi\in C^4(\overline{U};\R)$（少なくとも $x_0$ の近傍で $C^4$ 級）かつ $g\in C^2(\overline{U};\C)$ のとき，括弧内の剰余項 $o(1)$ は $O(\lambda^{-1})$（とくに $g(x_0)\ne 0$ のとき全体では主項の $1+O(\lambda^{-1})$ 倍）となる．
+（$g(x_0)\ne 0$ ならば $I(\lambda)\sim g(x_0)\,e^{\lambda\phi(x_0)}\bigl(\frac{2\pi}{\lambda}\bigr)^{n/2}|\det H_\phi(x_0)|^{-1/2}$）．さらに $x_0$ の近傍で $\phi$ が $C^4$ 級，$g$ が $C^2$ 級ならば，括弧内の $o(1)$ は $O(\lambda^{-1})$ である．
 \end{theorem}
 \begin{proof}
-$e^{-\lambda\phi(x_0)}I(\lambda)$ を考えることで一般性を失わず $\phi(x_0)=0$ と仮定できる．$A\defeq -H_\phi(x_0)$ は実対称正定値行列であり，$\phi$ の $x_0$ での Taylor 展開（\chref{ch:03} 定理~\ref{thm:03-taylor}）により，$x_0$ の十分小さい開球 $B_\delta\defeq B(x_0,\delta)\subset U$ 上で $\nabla\phi(x_0)=0$ から
+$e^{-\lambda\phi(x_0)}$ を掛けて $\phi(x_0)=0$ としてよい．$A\defeq -H_\phi(x_0)$ は実対称正定値行列であり，$\nabla\phi(x_0)=0$ と Taylor の定理（\chref{ch:03} 定理~\ref{thm:03-taylor}）により，$x_0$ を中心とする小さい開球 $B_\delta\defeq B(x_0,\delta)$ 上で
 \[
 \phi(x)=-\frac12\ip{y}{Ay}+R(y),\qquad y\defeq x-x_0,\quad |R(y)|\le M|y|^3
 \]
-が成り立つ．正定値性より $\ip{y}{Ay}\ge c_0|y|^2$（$c_0>0$ は $A$ の最小固有値）であるから，$\delta>0$ を $M\delta\le c_0/4$ かつ $\overline{B_\delta}\subset U$（閉区間 $[a,b]$ の場合は $\overline{B_\delta}\subset(a,b)$）となるように固定する．
+が成り立つ．$A$ の最小固有値を $c_0>0$ とすると $\ip{y}{Ay}\ge c_0|y|^2$ であり，$\delta>0$ を $M\delta\le c_0/4$ かつ $\overline{B_\delta}\subset U$ となるように固定する．
 
-積分域を $B_\delta$ と $U\setminus B_\delta$ に分割する．$K\defeq\overline{U}\setminus B_\delta$ はコンパクトであり，$\phi$ は $K$ 上で連続かつ $\phi<0$ を満たすので，$\eta\defeq -\max_{x\in K}\phi(x)>0$ である．ゆえに外側からの寄与は
+$K\defeq\overline{U}\setminus B_\delta$ はコンパクトで，$K$ 上 $\phi<0$ なので，$\eta\defeq -\max_K\phi>0$ である．ゆえに
 \[
 \left|\int_{U\setminus B_\delta}g(x)e^{\lambda\phi(x)}\,\dd x\right|\le\mathrm{Vol}(U)\norm{g}_\infty\,e^{-\lambda\eta}=o(\lambda^{-n/2}).
 \]
-次に内側 $B_\delta$ 上の積分を $y=\lambda^{-1/2}u$ と変数変換すると（$|u|<\delta\sqrt\lambda$，$\dd y=\lambda^{-n/2}\dd u$），$\lambda\phi(x_0+\lambda^{-1/2}u)=-\frac12\ip{u}{Au}+\lambda R(\lambda^{-1/2}u)$ となり，$|u|<\delta\sqrt\lambda$ では $|\lambda R(\lambda^{-1/2}u)|\le M\lambda^{-1/2}|u|^3\le M\delta|u|^2\le\frac{c_0}{4}|u|^2$ である．したがって $|u|<\delta\sqrt\lambda$ 上で
+$B_\delta$ 上の積分では $y=\lambda^{-1/2}u$（$|u|<\delta\sqrt\lambda$，$\dd y=\lambda^{-n/2}\dd u$）と変換すると，$\lambda\phi(x_0+\lambda^{-1/2}u)=-\frac12\ip{u}{Au}+\lambda R(\lambda^{-1/2}u)$ であり，
 \[
-\bigl|g(x_0+\lambda^{-1/2}u)e^{\lambda\phi(x_0+\lambda^{-1/2}u)}\bigr|\le\norm{g}_\infty\,e^{-\frac{c_0}{4}|u|^2},\qquad
-\bigl|g(x_0)e^{-\frac12\ip{u}{Au}}\bigr|\le|g(x_0)|e^{-\frac{c_0}{2}|u|^2}
+|\lambda R(\lambda^{-1/2}u)|\le M\lambda^{-1/2}|u|^3\le M\delta|u|^2\le\frac{c_0}{4}|u|^2
 \]
-が成り立つ．広義 Riemann 積分の収束（\chref{ch:03} 命題~\ref{prop:03-improper-rn}，系~\ref{cor:03-gauss-linear}）より，任意の $\varepsilon>0$ に対し $(\norm{g}_\infty+|g(x_0)|)\int_{|u|>R}e^{-\frac{c_0}{4}|u|^2}\,\dd u<\varepsilon$ となる $R>0$ を固定できる．$\delta\sqrt\lambda>R$ となる $\lambda$ について積分域を $|u|\le R$ と $R<|u|<\delta\sqrt\lambda$ に分けると，外側の寄与と $|u|>R$ 上の Gauss 積分の寄与の和は $\varepsilon$ 未満で抑えられる．一方，コンパクト閉球 $|u|\le R$ 上では $g$ の連続性と $|\lambda R(\lambda^{-1/2}u)|\le M R^3\lambda^{-1/2}\to 0$ より $g(x_0+\lambda^{-1/2}u)e^{\lambda\phi(x_0+\lambda^{-1/2}u)}\to g(x_0)e^{-\frac12\ip{u}{Au}}$ が一様収束するから（\chref{ch:01} 定理~\ref{thm:01-unif-integral} の多変数版と同様，一様差と球体積の積で評価できる），十分大きい $\lambda$ で $|u|\le R$ 上の積分差も $\varepsilon$ 未満となる．再び \chref{ch:03} 系~\ref{cor:03-gauss-linear} を用いれば
+となる．したがって $F_\lambda(u)\defeq g(x_0+\lambda^{-1/2}u)e^{\lambda\phi(x_0+\lambda^{-1/2}u)}$ と $F(u)\defeq g(x_0)e^{-\frac12\ip{u}{Au}}$ はともに $\norm{g}_\infty\,e^{-\frac{c_0}{4}|u|^2}$ で抑えられる．$\varepsilon>0$ に対し $2\norm{g}_\infty\int_{|u|>\rho}e^{-\frac{c_0}{4}|u|^2}\,\dd u<\varepsilon$ となる $\rho>0$ をとる（\chref{ch:03} 命題~\ref{prop:03-improper-rn}，系~\ref{cor:03-gauss-linear}）．$|u|\le\rho$ 上では $g$ の連続性と $|\lambda R(\lambda^{-1/2}u)|\le M\rho^3\lambda^{-1/2}\to 0$ により $F_\lambda\to F$ が一様に成り立つので，十分大きい $\lambda$ で $\int_{|u|<\delta\sqrt\lambda}F_\lambda$ と $\int_{\R^n}F$ の差は $2\varepsilon$ 未満となる．よって系~\ref{cor:03-gauss-linear} から
 \[
-\lambda^{n/2}\int_{B_\delta}g(x)e^{\lambda\phi(x)}\,\dd x\xrightarrow{\lambda\to+\infty} g(x_0)\int_{\R^n}e^{-\frac12\ip{u}{Au}}\,\dd u=g(x_0)(2\pi)^{n/2}|\det H_\phi(x_0)|^{-1/2}.
+\lambda^{n/2}\int_{B_\delta}g(x)e^{\lambda\phi(x)}\,\dd x\xrightarrow{\lambda\to+\infty} \int_{\R^n}F(u)\,\dd u=g(x_0)(2\pi)^{n/2}|\det H_\phi(x_0)|^{-1/2}
 \]
-これは主張の前半を与える．さらに $\phi\in C^4$（少なくとも $x_0$ の近傍で $C^4$ 級）かつ $g\in C^2$ のときは，$\delta>0$ を $x_0$ の $C^4$ 近傍内に十分小さく取り直した上で，$\phi$ の 4 次 Taylor 展開から $R(y)=P_3(y)+R_4(y)$（$P_3(y)\defeq\frac{1}{6}D^3\phi(x_0)[y,y,y]$ は 3 次同次奇多項式，$|R_4(y)|\le M_4|y|^4$）と分解できる．$|w|\le\frac{c_0}{4}|u|^2$ なる $w=\lambda R(\lambda^{-1/2}u)$ に対して $|e^w-1-w|\le\frac{w^2}{2}e^{|w|}\le\frac{M^2}{2}\lambda^{-1}|u|^6 e^{\frac{c_0}{4}|u|^2}$ であり，$g(x_0+\lambda^{-1/2}u)=g(x_0)+\lambda^{-1/2}\nabla g(x_0)\cdot u+O(\lambda^{-1}|u|^2)$ と乗じると，
+となり，前半を得る．
+
+\emph{剰余の評価．}$\phi$ が $C^4$ 級，$g$ が $C^2$ 級となる範囲に $\delta$ を小さくとり直す．Taylor の定理から $R(y)=P_3(y)+R_4(y)$（$P_3$ は 3 次の同次多項式，$|R_4(y)|\le M_4|y|^4$）と書ける．$w=\lambda R(\lambda^{-1/2}u)$ に対し
 \[
-g(x_0+\lambda^{-1/2}u)e^{\lambda R(\lambda^{-1/2}u)}=g(x_0)+\lambda^{-1/2}\bigl(g(x_0)P_3(u)+\nabla g(x_0)\cdot u\bigr)+E(\lambda,u)
+|e^w-1-w|\le\frac{w^2}{2}e^{|w|}\le\frac{M^2}{2}\lambda^{-1}|u|^6 e^{\frac{c_0}{4}|u|^2}
 \]
-を得る（ここで $|u|<\delta\sqrt\lambda$ より $\lambda^{-1/2}|u|<\delta$ を用いると $|E(\lambda,u)|\le C\lambda^{-1}(|u|^2+|u|^4+|u|^6)e^{\frac{c_0}{4}|u|^2}$）．対称領域 $|u|<\delta\sqrt\lambda$ 上で $g(x_0)P_3(u)+\nabla g(x_0)\cdot u$ は奇関数，$e^{-\frac12\ip{u}{Au}}$ は偶関数であるため $\lambda^{-1/2}$ の項の積分は厳密に $0$ となる．残る $E(\lambda,u)e^{-\frac12\ip{u}{Au}}$ の積分は $\lambda^{-1}C\int_{\R^n}(|u|^2+|u|^4+|u|^6)e^{-\frac{c_0}{4}|u|^2}\,\dd u=O(\lambda^{-1})$ で抑えられ（\chref{ch:03} 命題~\ref{prop:03-radial-int}(1) より広義可積分），また $|u|\ge\delta\sqrt\lambda$ の裾と $U\setminus B_\delta$ の寄与もともに $O(e^{-c\lambda})=O(\lambda^{-1})$ であるため，括弧内の剰余が $O(\lambda^{-1})$ となる．
+であり，$g(x_0+\lambda^{-1/2}u)=g(x_0)+\lambda^{-1/2}\nabla g(x_0)\cdot u+O(\lambda^{-1}|u|^2)$ を掛けると，$\lambda^{-1/2}|u|<\delta$ により
+\begin{gather*}
+g(x_0+\lambda^{-1/2}u)e^{w}=g(x_0)+\lambda^{-1/2}\bigl(g(x_0)P_3(u)+\nabla g(x_0)\cdot u\bigr)+E(\lambda,u),\\
+|E(\lambda,u)|\le C\lambda^{-1}(|u|^2+|u|^4+|u|^6)e^{\frac{c_0}{4}|u|^2}
+\end{gather*}
+を得る．これに $e^{-\frac12\ip{u}{Au}}$ を掛けて $|u|<\delta\sqrt\lambda$ 上で積分すると，$\lambda^{-1/2}$ の項は奇関数なので積分が $0$ となり，$E$ の項は $C\lambda^{-1}\int_{\R^n}(|u|^2+|u|^4+|u|^6)e^{-\frac{c_0}{4}|u|^2}\,\dd u=O(\lambda^{-1})$ で抑えられる．$|u|\ge\delta\sqrt\lambda$ での Gauss 積分の裾と $U\setminus B_\delta$ の寄与は $\lambda$ について指数的に小さい．
 \end{proof}
 
 \subsection{停留位相法（振動積分）}
 
-実指数積分では最大点の近傍が支配的であったが，純虚指数 $e^{\ii\lambda\phi(x)}$ をもつ振動積分では，位相関数 $\phi$ が定常でない領域では高速振動による相殺が起こり，臨界点 $\nabla\phi(x_0)=0$ の寄与だけが残る．
+振動積分では，$\nabla\phi\ne0$ の領域からの寄与は高速振動によって打ち消し合い，臨界点 $\nabla\phi(x_0)=0$ の寄与だけが残る．
+
+開集合 $U\subset\R^n$ に対し，台 $\operatorname{supp}(g)\defeq\overline{\{x\st g(x)\ne0\}}$ が $U$ に含まれるコンパクト集合となる $C^\infty$ 級関数 $g\colon U\to\C$ の全体を $C_c^\infty(U;\C)$ と書く．カットオフ関数（\chref{ch:03} 命題~\ref{prop:03-smooth-pou}(1)）はその例である．また，非退化臨界点の近くで位相を二次式に直すため，次の補題を用いる．
+
+\begin{lemma}[Morse の補題]\label{lem:04-morse}
+\index{Morseのほだい@Morse の補題}%
+$U\subset\R^n$ を開集合，$\phi\in C^\infty(U;\R)$ とし，$x_0\in U$ で $\nabla\phi(x_0)=0$, $\det H_\phi(x_0)\ne0$ とする．$H_\phi(x_0)$ の正の固有値の個数を $n_+$ とする．このとき，$0\in\R^n$ の近傍から $x_0$ の近傍への $C^\infty$ 微分同相 $y\mapsto x(y)$ で，$x(0)=x_0$, $|\det Dx(0)|=|\det H_\phi(x_0)|^{-1/2}$ かつ
+\[
+\phi(x(y))=\phi(x_0)+\frac12\Bigl(\sum_{j=1}^{n_+}y_j^2-\sum_{j=n_++1}^ny_j^2\Bigr)
+\]
+を満たすものが存在する．
+\end{lemma}
+\begin{proof}
+$x_0=0$, $\phi(0)=0$ としてよい．$H\defeq H_\phi(0)$ とおく．$0$ の近くの $x$ について，$t\mapsto\phi(tx)$ に積分形の剰余項をもつ Taylor の定理（\chref{ch:01} 系~\ref{cor:01-taylor-integral}）を適用すると
+\[
+\phi(x)=\frac12\ip{x}{B(x)x},\qquad B(x)\defeq2\int_0^1(1-t)H_\phi(tx)\,\dd t
+\]
+となる．$B(x)$ は対称行列で，$x$ について $C^\infty$ 級であり（\chref{ch:03} 系~\ref{cor:03-leibniz-params}），$B(0)=H$ である．
+
+$n$ 次実対称行列の空間を $\mathcal S$，$E\defeq\{S\in M_n(\R)\st HS\in\mathcal S\}$ とし，$F\colon E\to\mathcal S$, $F(S)\defeq S^{\mathsf T}HS$ とおく．$F(I)=H$ であり，$F$ の $I$ での微分は $T\mapsto T^{\mathsf T}H+HT=(HT)^{\mathsf T}+HT=2HT$ である．$H$ は可逆なので，これは $E$ から $\mathcal S$ への線形同型である（逆写像は $A\mapsto\frac12H^{-1}A$）．よって逆関数定理（\chref{ch:03} 定理~\ref{thm:03-inverse}）により，$0$ の近くで $C^\infty$ 級の $S(x)\in E$ で，$S(0)=I$, $S(x)^{\mathsf T}HS(x)=B(x)$ となるものがある．$u(x)\defeq S(x)x$ とおくと，$\phi(x)=\frac12\ip{u(x)}{Hu(x)}$, $Du(0)=I$ である．
+
+直交行列 $Q$ で $QHQ^{\mathsf T}=\mathrm{diag}(\mu_1,\dots,\mu_n)$（はじめの $n_+$ 個が正，残りが負）とし（\chref{ch:02} 定理~\ref{thm:02-spectral}），$y_j(x)\defeq|\mu_j|^{1/2}(Qu(x))_j$ とおくと，$\phi(x)=\frac12\sum_j\sgn(\mu_j)\,y_j(x)^2$, $|\det Dy(0)|=\prod_j|\mu_j|^{1/2}=|\det H|^{1/2}$ である．逆関数定理により $x\mapsto y(x)$ は $0$ の近くで $C^\infty$ 級の逆写像をもち，これが求めるものである．
+\end{proof}
 
 \begin{theorem}[非停留・停留位相法]\label{thm:04-stationary-phase}
-\index{ていりゅういそうほう@停留位相法}%
-\begin{enumerate}
+\index{ていりゅういそうほう@停留位相法}\leavevmode
+\begin{enumerate}[label=(\arabic*),beginpenalty=10000]
 \item （\textbf{非停留位相の原理}）$\phi\in C^\infty(U;\R)$，$g\in C_c^\infty(U;\C)$ とし，$\operatorname{supp}(g)$ 上で $\nabla\phi(x)\ne 0$ とする．このとき任意の整数 $N\ge 0$ に対し定数 $C_N>0$ が存在して
 \[
 \left|\int_U g(x)e^{\ii\lambda\phi(x)}\,\dd x\right|\le C_N\,\lambda^{-N}\qquad(\forall\lambda\ge 1).
@@ -72,7 +99,7 @@ g(x_0+\lambda^{-1/2}u)e^{\lambda R(\lambda^{-1/2}u)}=g(x_0)+\lambda^{-1/2}\bigl(
 &=e^{\ii\lambda\phi(x_0)+\ii\frac\pi 4\sgn\phi''(x_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(x_0)|}}\,g(x_0)\\
 &\qquad+O(\lambda^{-3/2}).
 \end{align*}
-\item （\textbf{多次元停留位相の公式}）$g\in C_c^\infty(U;\C)$，$\phi\in C^\infty(U;\R)$ が $\operatorname{supp}(g)$ 上でただ一つの非退化臨界点 $x_0\in U$（$\nabla\phi(x_0)=0$，$\det H_\phi(x_0)\ne 0$，正の固有値数と負の固有値数の差を符号数 $\sgn H_\phi(x_0)\defeq n_+-n_-$ とする）をもつとき，
+\item （\textbf{多次元停留位相の公式}）$g\in C_c^\infty(U;\C)$，$\phi\in C^\infty(U;\R)$ が $\operatorname{supp}(g)$ 上でただ一つの非退化臨界点 $x_0\in U$（$\nabla\phi(x_0)=0$，$\det H_\phi(x_0)\ne 0$，正の固有値の個数 $n_+$ と負の固有値の個数 $n_-$ の差を符号数 $\sgn H_\phi(x_0)\defeq n_+-n_-$ とする）をもつとき，
 \begin{align*}
 \int_U g(x)e^{\ii\lambda\phi(x)}\,\dd x
 &=e^{\ii\lambda\phi(x_0)+\ii\frac\pi 4\sgn H_\phi(x_0)}\left(\frac{2\pi}{\lambda}\right)^{n/2}\\
@@ -80,60 +107,70 @@ g(x_0+\lambda^{-1/2}u)e^{\lambda R(\lambda^{-1/2}u)}=g(x_0)+\lambda^{-1/2}\bigl(
 \end{align*}
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-\begin{enumerate}
-\item 1 次元では $\frac{1}{\ii\lambda\phi'(x)}\frac{\dd}{\dd x}(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ を用いた部分積分の反復で $\lambda^{-1}$ の因子が次々に現れる．これを多次元に一般化するため微分作用素 $L\defeq\frac{1}{\ii\lambda|\nabla\phi|^2}\sum_{j=1}^n(\partial_j\phi)\partial_j$ を考えると $L(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ が成り立つ．$\operatorname{supp}(g)$ はコンパクトかつ $|\nabla\phi|>0$ なので，転置作用素 $L^{\mathsf T}h=-\frac{1}{\ii\lambda}\sum_{j=1}^n\partial_j\bigl(\frac{\partial_j\phi}{|\nabla\phi|^2}h\bigr)$ を部分積分によって $N$ 回適用すれば（境界項は $g\in C_c^\infty$ より消える），
+\begin{proof}\leavevmode
+\begin{enumerate}[label=(\arabic*),listparindent=1em,beginpenalty=10000]
+\item 微分作用素 $L\defeq\frac{1}{\ii\lambda|\nabla\phi|^2}\sum_{j=1}^n(\partial_j\phi)\partial_j$ について $L(e^{\ii\lambda\phi})=e^{\ii\lambda\phi}$ が成り立つ．$\operatorname{supp}(g)$ はコンパクトで，その上で $|\nabla\phi|>0$ なので，$L^{\mathsf T}h\defeq-\frac{1}{\ii\lambda}\sum_{j=1}^n\partial_j\bigl(\frac{\partial_j\phi}{|\nabla\phi|^2}h\bigr)$ として部分積分を $N$ 回繰り返せば（境界項は $g\in C_c^\infty$ より消える），
 \[
 \int_U g(x)e^{\ii\lambda\phi(x)}\,\dd x=\int_U (L^{\mathsf T})^N g(x)\,e^{\ii\lambda\phi(x)}\,\dd x=O(\lambda^{-N})
 \]
 を得る．
-\item まず Fresnel 積分 $\int_{-\infty}^\infty e^{\pm\ii s^2/2}\,\dd s=\sqrt{2\pi}\,e^{\pm\ii\pi/4}$ を確認する（広義 Riemann 積分として Cauchy の積分定理を扇形領域 $0\le\arg z\le\pi/4$ に適用し，$z=re^{\pm\ii\pi/4}$ 上の Gauss 積分に帰着する；演習~\ref{ex:04-fresnel} 参照）．
+\item (3) の $n=1$ の場合である．
+\item \emph{(a) 位相が二次式の場合．}$\sigma_1,\dots,\sigma_n\in\{\pm1\}$ と $m\in C_c^\infty(\R^n)$ に対し
+\begin{equation}\label{eq:04-quadratic-phase}
+\begin{split}
+J_m(\lambda)&\defeq\int_{\R^n}m(y)e^{\frac{\ii\lambda}2\sum_j\sigma_jy_j^2}\,\dd y\\
+&=\Bigl(\frac{2\pi}\lambda\Bigr)^{n/2}e^{\ii\frac\pi4\sum_j\sigma_j}\,m(0)+O(\lambda^{-n/2-1})
+\end{split}
+\end{equation}
+を示す．まず，演習~\ref{ex:04-fresnel} の Fresnel 積分から $\int_{-\infty}^\infty e^{\pm\ii\lambda s^2/2}\,\dd s=\sqrt{\frac{2\pi}\lambda}\,e^{\pm\ii\pi/4}$ である．$0$ の近傍で $1$ に等しい $\chi_0\in C_c^\infty(\R)$ を固定すると，
+\begin{equation}\label{eq:04-fresnel-cutoff}
+\int_\R\chi_0(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\sqrt{\frac{2\pi}{\lambda}}\,e^{\pm\ii\pi/4}+O(\lambda^{-2})
+\end{equation}
+となる．実際，差 $\int_\R(1-\chi_0(s))e^{\pm\ii\lambda s^2/2}\,\dd s$ は，$1-\chi_0$ が $0$ の近傍で $0$ なので，$e^{\pm\ii\lambda s^2/2}=\frac{1}{\pm\ii\lambda s}\frac{\dd}{\dd s}e^{\pm\ii\lambda s^2/2}$ による 2 回の部分積分で $\lambda^{-2}$ と可積分関数（$|s|\to\infty$ で $O(|s|^{-4})$）の積分との積に帰着する．
 
-次に原点近傍で $1$ に等しいカットオフ関数 $\chi_0\in C_c^\infty(\R)$ を固定すると，任意の $m\in C_c^\infty(\R)$ に対し $m(s)=m(0)\chi_0(s)+s\,h_m(s)$（$h_m(s)\defeq\frac{m(s)-m(0)\chi_0(s)}{s}\in C_c^\infty(\R)$）と分解できる．
+\eqref{eq:04-quadratic-phase} を $n$ に関する帰納法で示す（$n=0$ では $J_m=m(0)$ とみなす）．$y=(y_1,y')$ と書き，
 \[
-\int_\R\chi_0(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\int_\R e^{\pm\ii\lambda s^2/2}\,\dd s-\int_\R(1-\chi_0(s))e^{\pm\ii\lambda s^2/2}\,\dd s
+m(y)=\chi_0(y_1)\,m(0,y')+y_1h(y),\qquad h\in C_c^\infty(\R^n)
 \]
-の第 1 項は $\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}$ であり，第 2 項は $|s|\ge 1$ 上で $\frac{1}{\pm\ii\lambda s}\frac{\dd}{\dd s}(e^{\pm\ii\lambda s^2/2})=e^{\pm\ii\lambda s^2/2}$ を用いた 2 回の部分積分（$1-\chi_0$ は $|s|$ 大で定数 $1$ ゆえ広義積分の境界項は消え，被積分関数は $O(|s|^{-3})$ で広義可積分）により $O(\lambda^{-2})$ である．
+と分解する（$k(y)\defeq m(y)-\chi_0(y_1)m(0,y')$ は $y_1=0$ で $0$ なので，$h(y)=\int_0^1\partial_1k(ty_1,y')\,\dd t$ とすればよい）．第 1 項に \eqref{eq:04-fresnel-cutoff} を用い，第 2 項を $y_1$ について部分積分すると，
+\[
+J_m(\lambda)=\Bigl(\sqrt{\tfrac{2\pi}\lambda}\,e^{\ii\sigma_1\pi/4}+O(\lambda^{-2})\Bigr)J_{m(0,\cdot)}(\lambda)-\frac1{\ii\sigma_1\lambda}J_{\partial_1h}(\lambda)
+\]
+となる．$J_{m(0,\cdot)}$ は $n-1$ 変数の積分なので，帰納法の仮定により第 1 項は \eqref{eq:04-quadratic-phase} の右辺に等しく，とくに $J_m=O(\lambda^{-n/2})+O(\lambda^{-1})J_{\partial_1h}$ である．$J_{\partial_1h}=O(1)$ から始めてこの関係を繰り返し用いると，すべての $m$ について $J_m=O(\lambda^{-n/2})$ を得る．これを $J_{\partial_1h}$ に用いれば第 2 項は $O(\lambda^{-n/2-1})$ となる．
 
-一方，部分積分により $\int_\R s\,h_m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\mp\frac{1}{\ii\lambda}\int_\R h_m'(s)e^{\pm\ii\lambda s^2/2}\,\dd s$ となるため，任意の $m\in C_c^\infty(\R)$ に対して $J_m(\lambda)\defeq\int_\R m(s)e^{\pm\ii\lambda s^2/2}\,\dd s=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}m(0)+O(\lambda^{-1})=O(\lambda^{-1/2})$ が成り立つ．これを $m=h_k'\in C_c^\infty(\R)$ に適用して $J_{h_k'}(\lambda)=O(\lambda^{-1/2})$ を得た上で $k\in C_c^\infty(\R)$ に戻せば，
-\begin{align*}
-I(\lambda)=J_k(\lambda)&=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-2})\mp\frac{1}{\ii\lambda}J_{h_k'}(\lambda)\\
-&=\sqrt{\frac{2\pi}{\lambda}}e^{\pm\ii\pi/4}k(0)+O(\lambda^{-3/2})
-\end{align*}
-を得る．
-
-次に一般的な $\phi$ について，$\phi(x_0)=0$ と正規化し $\sigma\defeq\sgn\phi''(x_0)\in\{\pm1\}$ とおく．Taylor の定理（積分形剰余項）により $x_0$ の近傍 $(x_0-\delta,x_0+\delta)$ 上で $\phi(x)=\frac12\sigma(x-x_0)^2\psi(x)$（$\psi(x)\defeq 2\sigma\int_0^1(1-t)\phi''(x_0+t(x-x_0))\dd t>0$，$\psi(x_0)=|\phi''(x_0)|$）と書ける．したがって座標変換 $s(x)\defeq(x-x_0)\sqrt{\psi(x)}$ を定めると $s(x_0)=0$，$s'(x_0)=\sqrt{|\phi''(x_0)|}>0$ となり，1 次元の逆関数定理により十分小さい $\delta>0$ 上で $s$ は微分同相で $\phi(x)=\frac12\sigma s^2$ を満たす．$1=\chi(x)+(1-\chi(x))$（$\chi\in C_c^\infty((x_0-\delta,x_0+\delta))$ は $x_0$ の近くで $1$）と分解すると，$(1-\chi)g$ の寄与は (1) より $O(\lambda^{-N})$ であり，$\chi g$ の積分は変数変換 $s=s(x)$ により $\int_\R k(s)e^{\ii\lambda\sigma s^2/2}\dd s$（$k(s)\defeq(\chi g)(x(s))\,x'(s)\in C_c^\infty$，$k(0)=g(x_0)/s'(x_0)=g(x_0)|\phi''(x_0)|^{-1/2}$）に帰着する．よって上の二次相の結果から主張の漸近公式と剰余評価 $O(\lambda^{-3/2})$ を得る．
-\item $x_0$ の十分小さい近傍で非退化臨界点の標準形（Morse の補題：\RLabel{引用}\cite{B27,M15} の陰関数定理による 2 次形式の対角化）により，$\phi(x(y))=\phi(x_0)+\frac12\bigl(\sum_{j=1}^{n_+}y_j^2-\sum_{j=n_++1}^n y_j^2\bigr)$ かつ $|\det D x(0)|=|\det H_\phi(x_0)|^{-1/2}$ を満たす局所微分同相 $y\mapsto x(y)$ が存在する．(1) により局所化したのち，各座標 $y_j$ ごとに (2) の 1 次元計算（Fubini により $\int\cdots\int$ あるいは 1 次元停留位相法の反復適用）を行えば，各正固有値から $e^{+\ii\pi/4}(2\pi/\lambda)^{1/2}$，各負固有値から $e^{-\ii\pi/4}(2\pi/\lambda)^{1/2}$ が生じ，合計で $e^{\ii\frac\pi 4(n_+-n_-)}(2\pi/\lambda)^{n/2}|\det H_\phi(x_0)|^{-1/2}g(x_0)+O(\lambda^{-n/2-1})$ を得る．
+\emph{(b) 一般の場合．}補題~\ref{lem:04-morse} の微分同相 $y\mapsto x(y)$ をとり，$\chi\in C_c^\infty(U)$ を，台がその像に含まれ，$x_0$ の近くで $1$ に等しいカットオフ関数とする．$(1-\chi)g$ の寄与は (1) により $O(\lambda^{-N})$ である．$\chi g$ の積分は，変数変換により $e^{\ii\lambda\phi(x_0)}J_m(\lambda)$ に等しい．ここで $m(y)\defeq(\chi g)(x(y))\,|\det Dx(y)|$（$0$ の近傍の外では $0$ とする）は $C_c^\infty(\R^n)$ に属し，$\sigma_j=1$（$j\le n_+$），$\sigma_j=-1$（$j>n_+$）である．$m(0)=g(x_0)|\det H_\phi(x_0)|^{-1/2}$, $\sum_j\sigma_j=\sgn H_\phi(x_0)$ なので，\eqref{eq:04-quadratic-phase} から主張を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \subsection{鞍点法（最急降下法）}
 
-被積分関数が複素領域 $U\subset\C$ 上で正則なとき，積分路 $\gamma$ を Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）で変形し，正則関数 $\phi(z)=u+\ii v$ については Cauchy--Riemann 方程式から $\nabla u\cdot\nabla v=u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$ が成り立つため，位相一定線（$\Im\phi=v=\text{定数}$）はつねに $\Re\phi=u$ の勾配方向（最急上昇・最急降下方向）に一致する．したがって積分路を鞍点 $\phi'(z_0)=0$ を通り $\Im\phi$ が一定かつ $\Re\phi$ が減少する曲線（\textbf{最急降下路}）の上に乗せれば，振動を完全に除いたまま複素積分を直接 Laplace の方法に帰着できる．
+正則関数 $\phi=u+\ii v$ では，Cauchy--Riemann 方程式から $\nabla u\cdot\nabla v=0$ なので，$\Im\phi$ が一定の曲線は $\Re\phi$ の勾配の方向に進む．そこで，$\phi'(z_0)=0$ となる点 $z_0$ を通り，$\Im\phi$ が一定で，$\Re\phi$ が $z_0$ から離れるにつれて減少する曲線（\textbf{最急降下路}）に積分路を変形すれば，被積分関数の振動が除かれ，Laplace の方法に帰着できる．
 
 \begin{proposition}[鞍点法・最急降下法]\label{prop:04-saddle-point}
 \index{あんてんほう@鞍点法}\index{さいきゅうこうかろ@最急降下路}%
-$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，区分的 $C^1$ 曲線 $\gamma\colon[a,b]\to\Omega$ の端点では $\Re\phi(\gamma(a)),\Re\phi(\gamma(b))<\Re\phi(z_0)$ とする．$\gamma$ は端点固定のホモトピーによって，$z_0=\tilde\gamma(t_0)\in\Omega$（$t_0\in(a,b)$）を通り $t_0$ の近傍では $C^3$ 級（例えば最急降下路の解析的パラメータ化）である区分的 $C^1$ 曲線 $\tilde\gamma$ に変形でき，
-\begin{enumerate}
-\item $\phi'(z_0)=0$ かつ $\phi''(z_0)\ne 0$（単純\textbf{鞍点}），
-\item $t\ne t_0$ のとき $\Re\phi(\tilde\gamma(t))<\Re\phi(z_0)$ かつ $\tilde\gamma'(t_0)\ne 0$，および $z_0$ の近傍で最急降下条件 $\Im\phi(\tilde\gamma(t))=\Im\phi(z_0)$
+$\Omega\subset\C$ を単連結領域，$g,\phi\colon\Omega\to\C$ を正則関数，$\gamma\colon[a,b]\to\Omega$ を区分的 $C^1$ 曲線とし，$z_0\in\Omega$ は $\phi'(z_0)=0$，$\phi''(z_0)\ne0$ を満たす点（単純\textbf{鞍点}）とする．$\gamma$ と始点・終点が等しい区分的 $C^1$ 曲線 $\tilde\gamma\colon[a,b]\to\Omega$ と $t_0\in(a,b)$ で，次を満たすものがあるとする．
+\begin{enumerate}[label=(\arabic*)]
+\item $\tilde\gamma(t_0)=z_0$ であり，$t_0$ の近傍で $\tilde\gamma$ は $C^3$ 級，$\Im\phi(\tilde\gamma(t))$ は定数で，$\tilde\gamma'(t_0)\ne0$ である．
+\item $t\ne t_0$ のとき $\Re\phi(\tilde\gamma(t))<\Re\phi(z_0)$ である．
 \end{enumerate}
-が満たされるとする．$\phi''(z_0)=r_0e^{\ii\theta_0}$（$r_0>0$），かつ $\tilde\gamma'(t_0)$ の向きが定まる接線方向（$\phi''(z_0)(\tilde\gamma'(t_0))^2<0$ を満たす符号）を $e^{\ii\alpha}$（すなわち $\alpha=\frac{\pi-\theta_0}{2}$ または $\frac{\pi-\theta_0}{2}+\pi$）と書く．このとき $\lambda\to+\infty$ で
+$\phi''(z_0)=|\phi''(z_0)|e^{\ii\theta_0}$，$\tilde\gamma'(t_0)=|\tilde\gamma'(t_0)|e^{\ii\alpha}$ とおくと，$\phi''(z_0)\tilde\gamma'(t_0)^2<0$，すなわち $\alpha\equiv\frac{\pi-\theta_0}{2}\pmod\pi$ であり，$\lambda\to+\infty$ で
 \[
 \int_\gamma g(z)e^{\lambda\phi(z)}\,\dd z=e^{\lambda\phi(z_0)+\ii\alpha}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|}}\,\bigl(g(z_0)+o(1)\bigr)
 \]
 が成り立つ．
 \end{proposition}
 \begin{proof}
-Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）により $\int_\gamma g e^{\lambda\phi}\dd z=\int_{\tilde\gamma} g e^{\lambda\phi}\dd z$ である．曲線 $\tilde\gamma(t)$ に沿って $f(t)\defeq\phi(\tilde\gamma(t))$ とおくと，$\Im f$ は $t_0$ の近傍で定数 $\Im\phi(z_0)$ であるため，$t\in(t_0-\delta,t_0+\delta)$ 上で $e^{\lambda f(t)}=e^{\ii\lambda\Im\phi(z_0)}e^{\lambda\Re\phi(\tilde\gamma(t))}$ となり，位相因子が定数として積分の外にくくり出される．また $f'(t_0)=\phi'(z_0)\tilde\gamma'(t_0)=0$，および $f''(t_0)=\phi''(z_0)(\tilde\gamma'(t_0))^2<0$ であるから，$|f''(t_0)|=|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2$ が成り立つ．一方 $\tilde\gamma$ の $(t_0-\delta,t_0+\delta)$ 外側では $\Re\phi(\tilde\gamma(t))\le\Re\phi(z_0)-\eta$（$\eta>0$）ゆえ $O(e^{\lambda(\Re\phi(z_0)-\eta)})$ である．したがって $t\in(t_0-\delta,t_0+\delta)$ 上の積分に 1 次元の Laplace の方法（定理~\ref{thm:04-laplace-method}）を被積分関数 $g(\tilde\gamma(t))\tilde\gamma'(t)$ に対して適用すれば，
+$ge^{\lambda\phi}$ は $\Omega$ 上に原始関数をもつので（定理~\ref{thm:04-cauchy-homotopy}），$\int_\gamma g e^{\lambda\phi}\,\dd z=\int_{\tilde\gamma} g e^{\lambda\phi}\,\dd z$ である．$f(t)\defeq\phi(\tilde\gamma(t))$ とおくと，$f'(t_0)=\phi'(z_0)\tilde\gamma'(t_0)=0$，$f''(t_0)=\phi''(z_0)\tilde\gamma'(t_0)^2\ne0$ である．$t_0$ の近傍で $\Im f$ は定数で，$\Re f$ は $t_0$ で最大となるから，$f''(t_0)$ は実数で $f''(t_0)<0$ である．
+
+$[t_0-\delta,t_0+\delta]$ 上で $\tilde\gamma$ が $C^3$ 級，$\Im f$ が定数となる $\delta>0$ をとる．この区間の外では $\Re f\le\Re\phi(z_0)-\eta$（$\eta>0$）なので，寄与は $O(e^{\lambda(\Re\phi(z_0)-\eta)})$ である．区間内では $e^{\lambda f(t)}=e^{\ii\lambda\Im\phi(z_0)}e^{\lambda\Re f(t)}$ なので，定理~\ref{thm:04-laplace-method}（$n=1$）により
 \begin{align*}
-&\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda\Re f(t)}\,\dd t\\
-&\quad=e^{\lambda\Re\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,\bigl(g(z_0)\tilde\gamma'(t_0)+o(1)\bigr)
+&\int_{t_0-\delta}^{t_0+\delta}g(\tilde\gamma(t))\tilde\gamma'(t)e^{\lambda f(t)}\,\dd t\\
+&\quad=e^{\lambda\phi(z_0)}\sqrt{\frac{2\pi}{\lambda|\phi''(z_0)|\,|\tilde\gamma'(t_0)|^2}}\,\bigl(g(z_0)\tilde\gamma'(t_0)+o(1)\bigr)
 \end{align*}
-となり，$\tilde\gamma'(t_0)/|\tilde\gamma'(t_0)|=e^{\ii\alpha}$ と $e^{\lambda\Re\phi(z_0)+\ii\lambda\Im\phi(z_0)}=e^{\lambda\phi(z_0)}$ を合わせて主張の漸近式を得る．
+となり，$\tilde\gamma'(t_0)/|\tilde\gamma'(t_0)|=e^{\ii\alpha}$ から主張を得る．
 \end{proof}
 
-鞍点 $z_0$ 近傍の山・谷領域と最急降下路への経路変形を図~\ref{fig:04-saddle-point} に示す．
+鞍点の近傍の様子と積分路の変形を図~\ref{fig:04-saddle-point} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -164,46 +201,49 @@ Cauchy の積分定理（定理~\ref{thm:04-cauchy-homotopy}）により $\int_\
   \draw[ultra thick,blue!75!black] (-4.7,-2.55) -- (-4.1,-2.55) node[right,font=\scriptsize] {最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）};
   \draw[thick,dashed] (1.0,-2.55) -- (1.6,-2.55) node[right,font=\scriptsize] {元の積分路 $\gamma$};
 \end{tikzpicture}
-\caption{鞍点法・最急降下法（命題~\ref{prop:04-saddle-point}）における複素平面上の地形と経路変形．鞍点 $z_0$ 周りの谷領域（$\Re\phi<\Re\phi(z_0)$）と山領域（$\Re\phi>\Re\phi(z_0)$），および元の積分路 $\gamma$ から最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）へのホモトピー変形．}\label{fig:04-saddle-point}
+\caption{命題~\ref{prop:04-saddle-point} の鞍点 $z_0$ のまわりの谷（$\Re\phi<\Re\phi(z_0)$）と山（$\Re\phi>\Re\phi(z_0)$），および元の積分路 $\gamma$ から最急降下路 $\tilde\gamma$（$\Im\phi=\text{定数}$）への変形．}\label{fig:04-saddle-point}
 \end{figure}
 
 \begin{example}[最急降下方向 $\alpha$ の決定]
 $\phi(z)=\frac{\ii}{2}z^2$ では鞍点 $z_0=0$ で $\phi''(0)=\ii=e^{\ii\pi/2}$（$\theta_0=\pi/2$）である．$z=re^{\ii\alpha}$ とおくと $\phi(z)=\frac{r^2}{2}(-\sin 2\alpha+\ii\cos 2\alpha)$ となり，最急降下条件 $\Im\phi=0$ かつ $\Re\phi<0$ は $\sin 2\alpha=1$ すなわち $\alpha=\frac{\pi}{4}$（または $\frac{5\pi}{4}$）で満たされる．命題~\ref{prop:04-saddle-point} の公式 $\alpha=\frac{\pi-\theta_0}{2}=\frac{\pi}{4}$ と一致し，係数 $e^{\ii\pi/4}\sqrt{2\pi/\lambda}$ は Fresnel 積分の漸近形を与える．
 \end{example}
 
-\begin{example}[Gamma 関数の積分表示と Stirling の公式の再導出]\label{ex:04-stirling-laplace}
-$\lambda>0$ に対し $\Gamma(\lambda+1)=\int_0^\infty s^\lambda e^{-s}\,\dd s$ において変数変換 $s=\lambda t$ を行うと，
+\begin{example}[実変数の Stirling の公式]\label{ex:04-stirling-laplace}
+\chref{ch:01} \S\ref{sec:01-gamma} の Stirling の公式（$n!$ の評価）は，実数 $\lambda\to+\infty$ について
 \[
-\Gamma(\lambda+1)=\lambda^{\lambda+1}\int_0^\infty e^{\lambda(\log t-t)}\,\dd t
+\Gamma(\lambda+1)=\sqrt{2\pi\lambda}\left(\frac{\lambda}{e}\right)^\lambda\bigl(1+O(\lambda^{-1})\bigr)
 \]
-を得る．$\phi(t)\defeq\log t-t$（$t>0$）は $\phi'(t)=\frac{1}{t}-1$，$\phi''(t)=-\frac{1}{t^2}$ をもつため，$t_0=1$ が唯一の大域的最大点（$\phi(1)=-1$, $\phi''(1)=-1<0$）である．左右の裾はそれぞれ次のように抑えられる：$[0,1/4]$ 上では $\int_0^{1/4}t^\lambda e^{-\lambda t}\,\dd t\le\frac{1}{4}\cdot 4^{-\lambda}=o(\lambda^{-1/2}e^{-\lambda})$（$1/4<1/e$），また $[2,\infty)$ 上では $t\ge 2$ で $\phi'(t)\le-\frac{1}{2}$ より $\phi(t)\le\log 2-2-\frac{t-2}{2}=\log 2-1-\frac{t}{2}$ が成り立つため $\int_2^\infty e^{\lambda\phi(t)}\,\dd t\le(2/e)^\lambda\int_2^\infty e^{-\lambda t/2}\,\dd t=\frac{2}{\lambda}(2/e^2)^\lambda=o(\lambda^{-1/2}e^{-\lambda})$（$2/e^2<1/e$）．よって $[1/4,2]$ に Laplace の方法（定理~\ref{thm:04-laplace-method}，$g(t)\equiv 1$）を適用すれば
-\[
-\int_0^\infty e^{\lambda(\log t-t)}\,\dd t=e^{-\lambda}\sqrt{\frac{2\pi}{\lambda}}(1+o(1)),\qquad
-\Gamma(\lambda+1)\sim\sqrt{2\pi\lambda}\left(\frac{\lambda}{e}\right)^\lambda
-\]
-として Stirling の公式（\chref{ch:01} \S\ref{sec:01-gamma}）の精密な主項が直ちに復元される．さらに統計力学の Varadhan の補題（\chref{ch:49}--\chref{ch:50}），量子散乱の波束の分散（\chref{ch:60}），および経路積分の半古典近似 $\hbar\to 0$（$\lambda=1/\hbar$；\chref{ch:64}）はすべて本節の定理の直接応用・一般化である．
+の形で成り立つ．置換 $s=\lambda t$ により $\Gamma(\lambda+1)=\int_0^\infty s^\lambda e^{-s}\,\dd s=\lambda^{\lambda+1}\int_0^\infty e^{\lambda\phi(t)}\,\dd t$（$\phi(t)\defeq\log t-t$）であり，$\phi$ は $t=1$ のみで最大値 $-1$ をとり $\phi''(1)=-1$ である．$[\frac12,2]$ 上の積分は定理~\ref{thm:04-laplace-method} により $e^{-\lambda}\sqrt{2\pi/\lambda}\,(1+O(\lambda^{-1}))$ となる．残りは，$t\le\frac12$ で $\phi(t)\le\phi(\frac12)<-1$，$t\ge2$ で $\phi(t)\le\phi(2)-\frac{t-2}2$，$\phi(2)<-1$ なので，$e^{-\lambda}$ に比べて指数的に小さい．
 \end{example}
 
 \begin{counterexample}[退化臨界点での漸近冪の変化]\label{cex:04-degenerate-saddle}
-定理~\ref{thm:04-laplace-method} や命題~\ref{prop:04-saddle-point} の非退化条件 $\phi''(x_0)\ne 0$ が破れると，標準的な $\lambda^{-1/2}$ の冪則は成り立たない．例えば $\phi(x)=-x^4$（$\phi''(0)=0$）に対する $\int_{-1}^1 e^{-\lambda x^4}\,\dd x$ では変数変換 $u=\lambda^{1/4}x$ により
+臨界点が退化していると $\lambda^{-1/2}$ の冪則は成り立たない．Laplace の方法では $\phi(x)=-x^4$ のとき $\lambda^{-1/4}$ となる（\chref{ch:01} 反例~\ref{cex:01-laplace-degenerate}）．振動積分でも，たとえば
 \[
-\int_{-1}^1 e^{-\lambda x^4}\,\dd x=\lambda^{-1/4}\int_{-\lambda^{1/4}}^{\lambda^{1/4}}e^{-u^4}\,\dd u\sim\frac{\Gamma(1/4)}{2}\,\lambda^{-1/4}
+\int_{-\infty}^\infty e^{\ii\lambda x^3}\,\dd x=\lambda^{-1/3}\int_{-\infty}^\infty e^{\ii u^3}\,\dd u=\sqrt3\,\Gamma\Bigl(\frac43\Bigr)\lambda^{-1/3}
 \]
-となり，減衰が $\lambda^{-1/2}$ より緩やかになる（振動積分での退化臨界点は光学の焦線や Airy 関数に対応する）．
+となる（値は演習~\ref{ex:04-fresnel} と同様に，$[0,\infty)$ 上の積分路を半直線 $\arg z=\frac\pi6$ に移して得られる）．
 \end{counterexample}
 
 \subsection*{\S\ref{sec:04-asymptotics} の演習}
 
 \begin{exercise}\label{ex:04-s12-bessel}
-第 1 種 Bessel 関数の積分表示 $J_0(\lambda)=\frac{1}{\pi}\int_0^\pi\cos(\lambda\cos\theta)\,\dd\theta=\frac{1}{\pi}\Re\int_0^\pi e^{\ii\lambda\cos\theta}\,\dd\theta$ に停留位相法（定理~\ref{thm:04-stationary-phase}；端点 $\theta=0,\pi$ への半分の寄与に注意）を適用し，$\lambda\to+\infty$ での主漸近項 $J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos\bigl(\lambda-\frac\pi 4\bigr)+O(\lambda^{-3/2})$ を導け．
+第 1 種 Bessel 関数の積分表示
+\[
+J_0(\lambda)=\frac{1}{\pi}\int_0^\pi\cos(\lambda\cos\theta)\,\dd\theta=\frac{1}{\pi}\Re\int_0^\pi e^{\ii\lambda\cos\theta}\,\dd\theta
+\]
+に停留位相法（定理~\ref{thm:04-stationary-phase}）を適用し，$\lambda\to+\infty$ での主漸近項
+\[
+J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos\Bigl(\lambda-\frac\pi 4\Bigr)+O(\lambda^{-3/2})
+\]
+を導け．
 \end{exercise}
 \begin{solution}
-被積分関数 $e^{\ii\lambda\cos\theta}$ は偶・$2\pi$ 周期なので $J_0(\lambda)=\frac{1}{2\pi}\Re\int_{-\pi/2}^{3\pi/2}e^{\ii\lambda\cos\theta}\,\dd\theta$ と書ける．区間 $(-\frac\pi 2,\frac{3\pi}{2})$ の内部で $\phi(\theta)=\cos\theta$ の臨界点は $\theta_1=0$（$\phi(0)=1$, $\phi''(0)=-1<0$）と $\theta_2=\pi$（$\phi(\pi)=-1$, $\phi''(\pi)=1>0$）の 2 点のみである（1 の分割により各臨界点の近傍とそれ以外に分けられる）．定理~\ref{thm:04-stationary-phase}(2) よりそれぞれの寄与は $\sqrt{\frac{2\pi}{\lambda}}e^{\ii(\lambda-\pi/4)}$ と $\sqrt{\frac{2\pi}{\lambda}}e^{-\ii(\lambda-\pi/4)}$（実部 $\Re$ をとるとともに $\sqrt{\frac{2\pi}{\lambda}}\cos(\lambda-\frac\pi 4)$）であるから，和をとって $2\pi$ で割ると $J_0(\lambda)=\sqrt{\frac{2}{\pi\lambda}}\cos(\lambda-\frac\pi 4)+O(\lambda^{-3/2})$ を得る．
+$e^{\ii\lambda\cos\theta}$ は $\theta$ について偶関数で周期 $2\pi$ をもつので，$J_0(\lambda)=\frac{1}{2\pi}\Re\int_{-\pi/2}^{3\pi/2}e^{\ii\lambda\cos\theta}\,\dd\theta$ である．$\phi(\theta)=\cos\theta$ の臨界点は，この区間では $0$（$\phi(0)=1$, $\phi''(0)=-1$）と $\pi$（$\phi(\pi)=-1$, $\phi''(\pi)=1$）のみである．$0$ と $\pi$ の近傍でそれぞれ $1$ に等しく，台が $(-\frac\pi2,\frac{3\pi}2)$ に含まれ，互いに交わらない $\chi_1,\chi_2\in C_c^\infty$ をとる．$1-\chi_1-\chi_2$ を掛けた積分は，周期性により部分積分の境界項が打ち消し合うので，定理~\ref{thm:04-stationary-phase}(1) と同じく $O(\lambda^{-N})$ である．$\chi_1,\chi_2$ を掛けた積分は，同定理 (2) により $\sqrt{\frac{2\pi}{\lambda}}e^{\ii(\lambda-\pi/4)}+O(\lambda^{-3/2})$ と $\sqrt{\frac{2\pi}{\lambda}}e^{-\ii(\lambda-\pi/4)}+O(\lambda^{-3/2})$ である．実部の和を $2\pi$ で割って結論を得る．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s12-laplace-1d}
 $\lambda\to+\infty$ のとき $I(\lambda)=\int_{-1}^1(1+x^2)e^{-\lambda x^2(1+x^2)}\,\dd x$ の主漸近項を求めよ．
 \end{exercise}
 \begin{solution}
-$\phi(x)=-x^2-x^4$ は $[-1,1]$ の唯一の内点 $x_0=0$ で大域的最大値 $\phi(0)=0$ をとり，$\phi''(0)=-2<0$ である．$g(x)=1+x^2$ は $g(0)=1$ を満たすため，定理~\ref{thm:04-laplace-method} より $I(\lambda)=\sqrt{\frac{2\pi}{2\lambda}}(1+O(\lambda^{-1}))=\sqrt{\frac{\pi}{\lambda}}(1+O(\lambda^{-1}))$ を得る．
+$\phi(x)=-x^2-x^4$ は $[-1,1]$ 上で，内点 $x_0=0$ のみで最大値 $\phi(0)=0$ をとり，$\phi''(0)=-2<0$ である．$g(x)=1+x^2$ は $g(0)=1$ を満たすため，定理~\ref{thm:04-laplace-method} より $I(\lambda)=\sqrt{\frac{2\pi}{2\lambda}}(1+O(\lambda^{-1}))=\sqrt{\frac{\pi}{\lambda}}(1+O(\lambda^{-1}))$ を得る．
 \end{solution}

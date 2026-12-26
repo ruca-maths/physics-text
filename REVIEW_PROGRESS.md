@@ -2712,3 +2712,87 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch04/s09` 冒頭の「一般の次元」は「3 次元」が正確．`ch03`〜`ch08` 章末の M20 の説明は順に確認する．`s99` の「標準的な教科書」にある B24（Lieb--Loss）は多変数の微分積分の本ではないかもしれない（著者の判断）
 - **次セッション開始地点**: `ch04` の Agent 2 から開始
+
+### Batch 134: `ch04/s00.tex`〜`s03.tex`（導入・複素平面・正則関数・初等関数．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch04`）
+- **Open Issues (ch04)**: 0 件（API で実測確認済み）
+- **Base Commit**: b271648（`review/claude-ch03` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch04_complex_analysis.tex`)**: 略解込み（65 ページ）・略解なし（61 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 25 行；`s01`: 219 行，labels 13；`s02`: 204 行，labels 15；`s03`: 170 行，labels 10）．新設ラベル：なし（`prop:04-abs` は `prop:04-complex-seq` に併記）
+- **主な修正**: `ch00`・`ch01`・`ch03` と同じ定義・証明を参照に替えて短縮／`prop:04-mobius-group`：分母の零点と $\infty$ での合成の法則が示されていなかった → 連続性から／`prop:04-stereographic`：$z_n\to\infty$ の特徴づけの証明がなかった／Wirtinger 微分の注意：$f'=\partial_zf$ には実微分可能性が要る／`thm:04-power-series`：$\abs z=r$ を許していた／等角性の証明が使う $(f\circ\gamma)'=f'(\gamma)\gamma'$ を補った／`ex:04-s1-parallelogram`・`ex:04-s2-radius`：前の章と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 135: `ch04/s04.tex`〜`s06.tex`（Cauchy の定理・積分公式・留数定理．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch04`）
+- **Open Issues (ch04)**: 0 件（API で実測確認済み）
+- **Base Commit**: b271648（`review/claude-ch03` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch04_complex_analysis.tex`)**: 略解込み（65 ページ）・略解なし（61 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s04`: 259 行，labels 13；`s05`: 243 行，labels 15；`s06`: 201 行，labels 10）．新設ラベル：なし
+- **主な修正**: `lem:04-winding`(4)：半直線を一度だけ横切る閉曲線の回転数（`s07`・`ch12/s06` が根拠なしに使っていた）／無限遠点の留数の注意：負号の説明が誤り／「実解析との対比」：$\sin(nx)/n$ → $\sin(nx)/\sqrt n$／恒等式の延長の原理：正則な領域の仮定／Earnshaw：「定数でないかぎり」／$1/(1+z^2)$ の収束半径の根拠／Laurent 展開の一意性：収束だけから従うことを明記
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 136: `ch04/s07.tex`〜`s09.tex`（留数による積分・偏角原理・調和関数．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch04`）
+- **Open Issues (ch04)**: 0 件（API で実測確認済み）
+- **Base Commit**: b271648（`review/claude-ch03` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch04_complex_analysis.tex`)**: 略解込み（65 ページ）・略解なし（61 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s07`: 239 行，labels 15；`s08`: 129 行，labels 9；`s09`: 168 行，labels 8）．新設ラベル：なし
+- **主な修正**: `ex:04-s7-gauss-fourier`：略解が $e^{+\ii\xi x}$ の積分を示していた／級数の和：核関数は「遠方で有界」ではない，正方形が全特異点を含む条件／`thm:04-argument`：有理型関数に一致の定理を直接使っていた／Nyquist の解説：不安定極の数／`thm:04-dirichlet-problem`：調和性の証明の根拠がなかった／最大値原理は `ch03` の引用に／`fig:04-keyhole`：線分の向き，`fig:04-poisson-mirror`／Dirichlet 問題の例を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 137: `ch04/s10.tex`〜`s12.tex`・`s99.tex`（解析接続・無限積と Gamma・漸近評価・章末．再校閲）【ch04 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch04`）
+- **Open Issues (ch04)**: 0 件（API で実測確認済み）
+- **Base Commit**: b271648（`review/claude-ch03` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch04_complex_analysis.tex`)**: 略解込み（65 ページ）・略解なし（61 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 10 点を画像で確認．`STATIC_CHECK_OK`（`s10`: 227 行，labels 16；`s11`: 137 行，labels 10；`s12`: 249 行，labels 13；`s99`: 58 行，labels 4）．新設ラベル：`lem:04-morse`，`eq:04-quadratic-phase`，`eq:04-fresnel-cutoff`
+- **主な修正**: `thm:04-stationary-phase`(3)：$n\ge2$ の剰余の評価が証明になっていなかった → 帰納法で証明／Morse の補題を証明つきで追加（市販書の引用に頼っていた）／曲線に沿う解析接続の定義がなかった／`ex:04-s10-log-continuation`：$\abs{s-t}<1/4$ → $1/6$／Riemann の写像定理の証明：「原点での拡大率」／`ex:04-fresnel`：弧の積分の符号／$\Gamma$ に零点がないこと：正の整数の場合／Joukowski 変換の像の理由／`ch01` と重なる Laplace・Stirling・倍角公式を整理／文献欄：M54・M55 にない内容を訂正／`ex:04-s11-gamma-half`（`ch54`・`ch81` が使う式に）・`ex:04-harmonic-not-real-part` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch14/s99` の「平均値の性質」は `ch03`・`ch04` では「平均値性質」
+- **次セッション開始地点**: `ch05` の Agent 2 から開始

@@ -1,13 +1,13 @@
 \section{留数による定積分と級数の計算}\label{sec:04-7}
 
-本節では，留数定理による実積分の計算を，必要な評価とともに定理として述べる．$C_R^+$ は上半円弧 $t\mapsto Re^{\ii t}$（$t\in[0,\pi]$）を表す（積分路の模式図を図~\ref{fig:04-contour} に示す）．
+本節では，留数定理による実積分の計算を，必要な評価とともに定理として述べる．$C_R^+$ は上半円弧 $t\mapsto Re^{\ii t}$（$t\in[0,\pi]$）を表す（図~\ref{fig:04-contour}）．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=1.05]
   \draw[->] (-3.0,0) -- (3.0,0) node[right] {$\Re z$};
   \draw[->] (0,-0.45) -- (0,2.75) node[above] {$\Im z$};
-  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.52 with {\arrow{>}}}]
+  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.75 with {\arrow{>}}}]
     (-2.2,0) -- (2.2,0);
   \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}},mark=at position 0.78 with {\arrow{>}}}]
     (2.2,0) arc (0:180:2.2) node[pos=0.27,above right=1pt] {$C_R^+$};
@@ -22,8 +22,6 @@
 
 \subsection{有理関数の積分}
 
-まず最も基本的な場合として，実軸全体にわたり $O(x^{-2})$ で減衰する有理関数の広義積分を上半円弧で閉じる方法を示す．
-
 \begin{theorem}[有理関数の積分]\label{thm:04-rational-integral}
 $P,Q$ を多項式，$\deg Q\ge\deg P+2$，$Q$ は実軸上に零点をもたないとする．このとき
 \[
@@ -32,19 +30,19 @@ $P,Q$ を多項式，$\deg Q\ge\deg P+2$，$Q$ は実軸上に零点をもたな
 （和は上半平面にある $Q$ の零点 $a$ について）．
 \end{theorem}
 \begin{proof}
-$|z|\ge R_0$ で $|P(z)/Q(z)|\le C/|z|^2$ となる $R_0, C$ がある（最高次の比較）．$R>R_0$ で上半平面の零点をすべて含むように $R$ をとり，閉曲線 $\gamma_R=[-R,R]+C_R^+$ に留数定理を適用する（$\gamma_R$ は $\C$ 内で零ホモトープで，内部の極の回転数は $1$，外部は $0$；補題~\ref{lem:04-winding}）．$C_R^+$ 上の積分は ML 不等式で $\le\pi R\cdot C/R^2\to0$．$\int_{-R}^R$ は $R\to\infty$ で広義積分に収束する（被積分関数は $O(x^{-2})$）．
+$|z|\ge R_0$ で $|P(z)/Q(z)|\le C/|z|^2$ となる $R_0, C$ がある（最高次の比較）．$R>R_0$ を，上半平面の零点がすべて $|z|<R$ に入るようにとり，閉曲線 $\gamma_R=[-R,R]+C_R^+$ に留数定理を適用する（$\gamma_R$ は $\C$ 内で零ホモトープで，回転数は上半平面の零点では $1$，下半平面の零点では $0$ である；前者は真上への半直線と補題~\ref{lem:04-winding}(4)，後者は同補題 (2) による）．$C_R^+$ 上の積分は ML 不等式で $\le\pi R\cdot C/R^2\to0$．$\int_{-R}^R$ は $R\to\infty$ で広義積分に収束する（被積分関数は $O(x^{-2})$）．
 \end{proof}
 
-\begin{example}\label{ex:04-integrals}
-\begin{enumerate}
+\begin{example}\label{ex:04-integrals}\leavevmode
+\begin{enumerate}[label=(\arabic*),topsep=6pt,itemsep=6pt,beginpenalty=10000]
 \item $\displaystyle\int_{-\infty}^\infty\frac{\dd x}{1+x^2}=2\pi\ii\cdot\frac1{2\ii}=\pi$．
-\item $\displaystyle\int_{-\infty}^\infty\frac{\dd x}{1+x^4}=2\pi\ii\Bigl(-\frac{e^{\ii\pi/4}}4-\frac{e^{3\ii\pi/4}}4\Bigr)=\frac\pi{\sqrt2}$．
+\item $\displaystyle\int_{-\infty}^\infty\frac{\dd x}{1+x^4}=2\pi\ii\Bigl(-\frac{e^{\ii\pi/4}}4-\frac{e^{3\ii\pi/4}}4\Bigr)=\frac\pi{\sqrt2}$（極 $a^4=-1$ での留数は $\frac1{4a^3}=-\frac a4$）．
 \end{enumerate}
 \end{example}
 
 \subsection{三角関数の積分}
 
-周期 $2\pi$ の三角関数の有理式は，変数変換 $z=e^{\ii t}$ によって単位円周上の複素線積分に直ちに帰着する．
+周期 $2\pi$ の三角関数の有理式は，変数変換 $z=e^{\ii t}$ によって単位円周上の複素線積分に帰着する．
 
 \begin{theorem}[三角関数の有理式の積分]\label{thm:04-trig-integral}
 $R(x,y)=P(x,y)/Q(x,y)$ を 2 変数の有理関数（$P,Q$ は $x,y$ の多項式）で，単位円 $x^2+y^2=1$ 上で $Q(x,y)\ne0$ であるものとすると
@@ -54,19 +52,23 @@ F(z)\defeq\frac1{\ii z}R\Bigl(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\ii}\Bigr).
 \end{gather*}
 \end{theorem}
 \begin{proof}
-$z=e^{\ii t}$ とおくと $\cos t=\frac{z+z^{-1}}2$, $\sin t=\frac{z-z^{-1}}{2\ii}$, $\dd z=\ii z\,\dd t$ なので，左辺は $\int_{C_1(0)}F(z)\,\dd z$ に等しい．$F$ は有理関数なので，凸領域 $\C$ で留数定理を適用する．
+$z=e^{\ii t}$ とおくと $\cos t=\frac{z+z^{-1}}2$, $\sin t=\frac{z-z^{-1}}{2\ii}$, $\dd z=\ii z\,\dd t$ なので，左辺は $\int_{C_1(0)}F(z)\,\dd z$ に等しい．$F$ は単位円周上に極をもたない有理関数なので，凸領域 $\C$ で留数定理を適用する．
 \end{proof}
 
 \begin{example}
-$a>1$ について $\displaystyle\int_0^{2\pi}\frac{\dd t}{a+\cos t}=\int_{C_1(0)}\frac{2\,\dd z}{\ii(z^2+2az+1)}$．単位円内の根は $z_+=-a+\sqrt{a^2-1}$ で留数 $\frac2{\ii(z_+-z_-)}=\frac1{\ii\sqrt{a^2-1}}$．よって積分値は $\frac{2\pi}{\sqrt{a^2-1}}$ である．
+$a>1$ について
+\[
+\int_0^{2\pi}\frac{\dd t}{a+\cos t}=\int_{C_1(0)}\frac{2\,\dd z}{\ii(z^2+2az+1)}.
+\]
+単位円内の根は $z_+=-a+\sqrt{a^2-1}$ で留数 $\frac2{\ii(z_+-z_-)}=\frac1{\ii\sqrt{a^2-1}}$．よって積分値は $\frac{2\pi}{\sqrt{a^2-1}}$ である．
 \end{example}
 
 \subsection{Fourier 型の積分}
 
-振動因子 $e^{\ii\lambda x}$ を含む積分では ML 不等式だけでは遠方円弧の評価が不十分な場合があるため，指数減衰を利用する Jordan の補題を導入する．
+$f(x)e^{\ii\lambda x}$ の積分で $f$ が $1/|z|$ 程度にしか減衰しないとき，ML 不等式だけでは大円弧の積分が $0$ に近づくことを示せない．そこで $e^{\ii z}$ の上半平面での指数減衰を用いる．
 
 \begin{lemma}[Jordan]\label{lem:04-jordan}
-\index{じょるだんのほだい@Jordan の補題}%
+\index{Jordanのほだい@Jordan の補題}%
 $g$ が $C_R^+$ 上連続ならば
 \[
 \Bigl|\int_{C_R^+}e^{\ii z}g(z)\,\dd z\Bigr|\le\pi\max_{C_R^+}|g| .
@@ -86,20 +88,24 @@ $f$ が閉上半平面 $\{\Im z\ge0\}$ を含む開集合上で，上半平面�
 \]
 \end{theorem}
 \begin{proof}
-閉曲線 $[-R,R]+C_R^+$ に留数定理を適用し，円弧の積分を Jordan の補題（$z\mapsto\lambda z$ と変数変換して）で $\le\frac\pi\lambda\max_{C_R^+}|f|\to0$ と評価する．
+閉曲線 $[-R,R]+C_R^+$（凸集合である閉上半平面の中で零ホモトープ）に留数定理を適用し，円弧の積分を Jordan の補題（$z\mapsto\lambda z$ と変数変換して）で $\le\frac\pi\lambda\max_{C_R^+}|f|\to0$ と評価する．
 \end{proof}
 
 \begin{example}[Fourier 型積分の計算]
-定理~\ref{thm:04-fourier-integral} で $f(z)=1/(1+z^2)$, $\lambda=1$ とおくと，$\Res(e^{\ii z}/(1+z^2),\ii)=e^{-1}/(2\ii)$ なので $\int_{-\infty}^\infty\frac{e^{\ii x}}{1+x^2}\,\dd x=2\pi\ii\cdot\frac{e^{-1}}{2\ii}=\frac\pi e$．実部をとって $\displaystyle\int_{-\infty}^\infty\frac{\cos x}{1+x^2}\,\dd x=\frac\pi e$ を得る．
+定理~\ref{thm:04-fourier-integral} で $f(z)=1/(1+z^2)$, $\lambda=1$ とおくと，$\Res(e^{\ii z}/(1+z^2),\ii)=e^{-1}/(2\ii)$ なので $\int_{-\infty}^\infty\frac{e^{\ii x}}{1+x^2}\,\dd x=2\pi\ii\cdot\frac{e^{-1}}{2\ii}=\frac\pi e$．実部をとって
+\[
+\int_{-\infty}^\infty\frac{\cos x}{1+x^2}\,\dd x=\frac\pi e
+\]
+を得る．
 \end{example}
 
 \begin{remark}[$\cos(\lambda z)$ ではなく $e^{\ii\lambda z}$ を用いる理由と $\lambda<0$ の場合]
-$\cos(\lambda z)=\frac12(e^{\ii\lambda z}+e^{-\ii\lambda z})$ をそのまま上半平面に延長すると，$e^{-\ii\lambda z}$ が $\Im z>0$ で指数的に増大して Jordan の補題が使えない．そのため $\cos(\lambda x)=\Re e^{\ii\lambda x}$ として $e^{\ii\lambda z}$ に置き換えてから実部をとる．また $\lambda<0$ のときは $|e^{\ii\lambda z}|=e^{-\lambda\Im z}$ が\emph{下半平面} $\Im z<0$ で減衰するため，下半円弧 $C_R^-$ で閉じて（時計回りなので符号が反転し）$-2\pi\ii\sum_{\Im a<0}\Res(f(z)e^{\ii\lambda z},a)$ を得る．
+$\cos(\lambda z)=\frac12(e^{\ii\lambda z}+e^{-\ii\lambda z})$ をそのまま上半平面に延長すると，$e^{-\ii\lambda z}$ が $\Im z>0$ で指数的に増大して Jordan の補題が使えない．そのため，実軸上で実数値をとる $f$ では，$\cos(\lambda x)=\Re e^{\ii\lambda x}$ により $e^{\ii\lambda z}$ を用いた積分の実部をとる．また $\lambda<0$ のときは $|e^{\ii\lambda z}|=e^{-\lambda\Im z}$ が\emph{下半平面} $\Im z<0$ で減衰するため，$f$ が下半平面で同様の仮定を満たせば，下半円弧で閉じて（時計回りなので符号が反転し）$-2\pi\ii\sum_{\Im a<0}\Res(f(z)e^{\ii\lambda z},a)$ を得る．
 \end{remark}
 
 \subsection{実軸上の極と主値}
 
-積分路である実軸上に 1 位の極が存在する場合には，極を半径 $\varepsilon$ の小半円で迂回する極限（Cauchy の主値）を扱う必要がある．
+実軸上に 1 位の極があるときは，極を半径 $\varepsilon$ の小半円で迂回し，$\varepsilon\to0$ の極限をとる（実軸に沿う部分の極限は Cauchy の主値である；\chref{ch:01} 注意~\ref{rem:01-cauchy-pv}）．
 
 \begin{lemma}[小半円の補題]\label{lem:04-indent}
 \index{しょうはんえんのほだい@小半円の補題}%
@@ -113,7 +119,7 @@ $f(z)=\frac c{z-a}+g(z)$（$g$ は $a$ の近傍で正則，$c=\Res(f,a)$）．$
 \end{proof}
 
 \begin{theorem}[Dirichlet 積分]\label{thm:04-dirichlet}
-\index{でぃりくれせきぶん@Dirichlet 積分}%
+\index{Dirichletせきぶん@Dirichlet 積分}%
 \[
 \int_0^\infty\frac{\sin x}x\,\dd x\defeq\lim_{R\to\infty}\int_0^R\frac{\sin x}x\,\dd x=\frac\pi2 .
 \]
@@ -127,12 +133,10 @@ $f(z)=e^{\ii z}/z$ と，$[-R,-\varepsilon]$，小半円 $\gamma_\varepsilon$，
 \end{proof}
 
 \begin{physics}[$\ii\varepsilon$ 処方と因果的 Green 関数]
-量子力学や場の量子論の線形応答・散乱理論では，実軸上の極を微小量 $\pm\ii\varepsilon$ だけ上下にずらすことで，Jordan の補題を通じて時間順序（遅延・先進）の因果律を選択する．小半円の補題による $\pm\pi\ii\Res$ の寄与は Sokhotski--Plemelj の公式 $\frac{1}{x\mp\ii 0}=\mathrm{P.V.}\frac{1}{x}\pm\ii\pi\delta(x)$ の虚部（吸収・散逸項）に対応する．
+線形応答や散乱の理論では，実軸上の極を $\pm\ii\varepsilon$ だけ上下にずらす．どちらにずらすかで，$\lambda$ の符号に応じて閉じる側の半平面に極が入るかどうかが変わり，遅延と先進の Green 関数が区別される．小半円の寄与 $\pm\pi\ii\Res$ は，Sokhotski--Plemelj の公式 $\frac{1}{x\mp\ii 0}=\mathrm{P.V.}\frac{1}{x}\pm\ii\pi\delta(x)$（\chref{ch:13} 例~\ref{ex:13-derivatives}(3)）の $\delta$ の項（吸収・散逸の項）に対応する．
 \end{physics}
 
 \subsection{分枝をもつ被積分関数}
-
-非整数冪 $x^{a-1}$ や対数を含む積分では，分枝の切れ目の上下における値の差を利用して実積分を取り出す．
 
 \begin{theorem}\label{thm:04-mellin}
 $0<a<1$ について
@@ -141,17 +145,21 @@ $0<a<1$ について
 \]
 \end{theorem}
 \begin{proof}
-積分域である正の実軸 $[0,\infty)$ を分枝の切れ目に選ぶと，切れ目の上側と下側での $z^{a-1}$ の値の比（$1$ 対 $e^{2\pi\ii a}$）が打ち消し合わずに残り，求める実積分の $(1-e^{2\pi\ii a})$ 倍を取り出せる．そこで $U=\C\setminus[0,\infty)$ 上で $z^{a-1}\defeq\exp((a-1)L(z))$，$L(z)=\log|z|+\ii\theta$（$\theta\in(0,2\pi)$ は偏角）とする（$L$ は $U$ 上の対数の分枝）．
+積分域である $[0,\infty)$ を分枝の切れ目に選ぶと，下側での $z^{a-1}$ の値は上側での値の $e^{2\pi\ii a}$ 倍になるので，両側の積分は打ち消し合わず，求める積分の $(1-e^{2\pi\ii a})$ 倍が残る．そこで $U=\C\setminus[0,\infty)$ 上で $z^{a-1}\defeq\exp((a-1)L(z))$，$L(z)=\log|z|+\ii\theta$（$\theta\in(0,2\pi)$ は偏角）とする（$L$ は $U$ 上の対数の分枝）．
 
-$0<\varepsilon<1<R$, $0<\delta$ について，鍵穴型の閉曲線 $\Gamma$（図~\ref{fig:04-keyhole}）：線分 $[\varepsilon e^{\ii\delta},Re^{\ii\delta}]$，円弧 $Re^{\ii t}$（$t\in[\delta,2\pi-\delta]$），線分 $[Re^{-\ii\delta},\varepsilon e^{-\ii\delta}]$，円弧 $\varepsilon e^{\ii t}$（$t$ を $2\pi-\delta$ から $\delta$ へ）をとる．$\Gamma$ は $U\setminus\{-1\}$ 内の閉曲線で，$f(z)=\frac{z^{a-1}}{1+z}$ は $U\setminus\{-1\}$ 上正則，$n(\Gamma,-1)=1$ である．$U$ は点 $-1$ に関して星形なので $\Gamma$ は $U$ 内で零ホモトープで，留数定理から
+$0<\varepsilon<1<R$, $0<\delta<\pi$ について，鍵穴型の閉曲線 $\Gamma$（図~\ref{fig:04-keyhole}）：線分 $[\varepsilon e^{\ii\delta},Re^{\ii\delta}]$，円弧 $Re^{\ii t}$（$t\in[\delta,2\pi-\delta]$），線分 $[Re^{-\ii\delta},\varepsilon e^{-\ii\delta}]$，円弧 $\varepsilon e^{\ii t}$（$t$ を $2\pi-\delta$ から $\delta$ へ）をとる．$\Gamma$ は $U\setminus\{-1\}$ 内の閉曲線で，$f(z)=\frac{z^{a-1}}{1+z}$ は $U\setminus\{-1\}$ 上正則，$n(\Gamma,-1)=1$ である（$-1$ から左へ出る半直線は大円弧と一度だけ交わる；補題~\ref{lem:04-winding}(4)）．$U$ は点 $-1$ に関して星形なので $\Gamma$ は $U$ 内で零ホモトープで，留数定理から
 \[
 \int_\Gamma f=2\pi\ii\Res(f,-1)=2\pi\ii e^{(a-1)\ii\pi}=-2\pi\ii e^{\ii\pi a}.
 \]
-まず $\varepsilon,R$ を固定して $\delta\to0$ とすると，$[\varepsilon,R]$ 上で上側の線分では $z^{a-1}\to x^{a-1}$，下側では $x^{a-1}e^{2\pi\ii(a-1)}=x^{a-1}e^{2\pi\ii a}$ に一様収束し，大円弧の積分は $|f|\le R^{a-1}/(R-1)$ より $\le2\pi R^a/(R-1)$，小円弧は $\le2\pi\varepsilon^a/(1-\varepsilon)$ で抑えられる．したがって $\varepsilon\to0,R\to\infty$ として
+まず $\varepsilon,R$ を固定して $\delta\to0$ とすると，$[\varepsilon,R]$ 上で上側の線分では $z^{a-1}\to x^{a-1}$，下側では $x^{a-1}e^{2\pi\ii(a-1)}=x^{a-1}e^{2\pi\ii a}$ に一様収束する．$\delta$ によらず，大円弧の積分は $|f|\le R^{a-1}/(R-1)$ より $\le2\pi R^a/(R-1)$，小円弧は $\le2\pi\varepsilon^a/(1-\varepsilon)$ で抑えられる．したがって $\varepsilon\to0,R\to\infty$ として
 \[
 (1-e^{2\pi\ii a})\int_0^\infty\frac{x^{a-1}}{1+x}\,\dd x=-2\pi\ii e^{\ii\pi a},
 \]
-すなわち $\int_0^\infty\frac{x^{a-1}}{1+x}\,\dd x=\frac{-2\pi\ii e^{\ii\pi a}}{1-e^{2\pi\ii a}}=\frac{2\pi\ii}{e^{\ii\pi a}-e^{-\ii\pi a}}=\frac\pi{\sin\pi a}$ を得る．
+すなわち
+\[
+\int_0^\infty\frac{x^{a-1}}{1+x}\,\dd x=\frac{-2\pi\ii e^{\ii\pi a}}{1-e^{2\pi\ii a}}=\frac{2\pi\ii}{e^{\ii\pi a}-e^{-\ii\pi a}}=\frac\pi{\sin\pi a}
+\]
+を得る．
 \end{proof}
 
 \begin{figure}[htbp]
@@ -164,28 +172,28 @@ $0<\varepsilon<1<R$, $0<\delta$ について，鍵穴型の閉曲線 $\Gamma$（
   \draw[fill=white,draw=red!75!black,thick] (0,0) circle (2.2pt);
   % Keyhole contour
   \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
-    (27:0.55) -- (7:2.05);
+    (14:0.62) -- (14:2.05);
   \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}},mark=at position 0.72 with {\arrow{>}}}]
-    (7:2.05) arc (7:353:2.05);
+    (14:2.05) arc (14:346:2.05);
   \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
-    (-7:2.05) -- (-27:0.55);
+    (-14:2.05) -- (-14:0.62);
   \draw[thick,blue!75!black,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}]
-    (333:0.55) arc (333:27:0.55);
+    (346:0.62) arc (346:14:0.62);
   % Pole at -1
   \fill[red!75!black] (-1.15,0) circle (2pt) node[below,font=\scriptsize] {$-1$};
   % Labels
   \node[font=\scriptsize,blue!75!black,anchor=east] at (-1.70,1.40) {$|z|=R$};
-  \node[font=\scriptsize,blue!75!black] at (135:0.85) {$\varepsilon$};
+  \node[font=\scriptsize,blue!75!black] at (-0.92,0.68) {$|z|=\varepsilon$};
   \node[font=\scriptsize,red!75!black,anchor=west] at (2.20,-0.42) {分枝の切れ目 $[0,\infty)$};
-  \node[font=\scriptsize,blue!75!black] at (1.32,0.50) {$\theta\to 0$};
-  \node[font=\scriptsize,blue!75!black] at (1.32,-0.52) {$\theta\to 2\pi$};
+  \node[font=\scriptsize,blue!75!black] at (1.15,0.62) {$\theta=\delta$};
+  \node[font=\scriptsize,blue!75!black] at (1.0,-0.74) {$\theta=2\pi-\delta$};
 \end{tikzpicture}
-\caption{定理~\ref{thm:04-mellin} で用いる鍵穴型積分路 $\Gamma$．正の実軸 $[0,\infty)$ に置いた分枝の切れ目を避けて一周し，極 $z=-1$ の留数から切れ目上下の差 $(1-e^{2\pi\ii a})\int_0^\infty$ を取り出す．}\label{fig:04-keyhole}
+\caption{定理~\ref{thm:04-mellin} で用いる鍵穴型積分路 $\Gamma$．分枝の切れ目 $[0,\infty)$ を避けて一周し，極 $-1$ を囲む．二つの線分は $\delta\to0$ で切れ目の上下から $[\varepsilon,R]$ に近づく．}\label{fig:04-keyhole}
 \end{figure}
 
 \subsection{級数の和}
 
-整数点 $n\in\Z$ での関数値の和 $\sum_{n=-\infty}^\infty f(n)$ を留数の和として取り出すには，各 $n\in\Z$ に留数 $1$ の 1 位の極をもち遠方で有界に保たれる核関数を掛ければよい．$\pi\cot(\pi z)$ がまさにこの性質を満たす（交代級数 $\sum(-1)^n f(n)$ には同様に各 $n\in\Z$ で留数 $(-1)^n$ をもつ $\pi/\sin(\pi z)$ を用いる）．
+和 $\sum_{n=-\infty}^\infty f(n)$ を留数の和として取り出すには，各 $n\in\Z$ に留数 $1$ の 1 位の極をもち，整数点の間を通る大きな閉曲線の上で一様に有界な関数を $f$ に掛ければよい．$\pi\cot(\pi z)$ がこの性質をもつ（交代級数 $\sum(-1)^n f(n)$ には，各 $n\in\Z$ で留数 $(-1)^n$ をもつ $\pi/\sin(\pi z)$ を用いる）．
 
 \begin{theorem}[留数による級数の和]\label{thm:04-series-sum}
 $f$ が有限個の点 $a_1,\dots,a_k\notin\Z$ を除いて正則で，$|z|\ge R_0$ で $|f(z)|\le C/|z|^2$ ならば
@@ -194,13 +202,13 @@ $f$ が有限個の点 $a_1,\dots,a_k\notin\Z$ を除いて正則で，$|z|\ge R
 \]
 \end{theorem}
 \begin{proof}
-$N$ を大きな整数とし，正方形 $Q_N$（頂点 $(N+\frac12)(\pm1\pm\ii)$）の境界に留数定理を適用する．\S\ref{sec:04-6} 命題~\ref{prop:04-residue-calc}(2) により $\Res(\pi\cot\pi z,n)=1$ であるから，$\pi\cot(\pi z)\,f(z)$ の留数は各整数 $n$ で $f(n)$，各 $a_j$ で $\Res(\pi\cot(\pi z)f,a_j)$ となる．
+整数 $N\ge R_0$ を，正方形 $Q_N$（頂点 $(N+\frac12)(\pm1\pm\ii)$）の内部にすべての $a_j$ が入るようにとり，境界 $\partial Q_N$ に留数定理を適用する（$Q_N$ より少し大きい開正方形の中の極は $a_j$ と $|n|\le N$ の整数だけで，その回転数は $1$ である；補題~\ref{lem:04-winding}(4)）．命題~\ref{prop:04-residue-calc}(2) により $\Res(\pi\cot\pi z,n)=1$ であるから，$\pi\cot(\pi z)\,f(z)$ の留数は各整数 $n$ で $f(n)$，各 $a_j$ で $\Res(\pi\cot(\pi z)f,a_j)$ となる．
 
 $\partial Q_N$ 上で $|\cot\pi z|\le B\defeq\frac{1+e^{-\pi}}{1-e^{-\pi}}$ が成り立つ：縦の辺 $z=\pm(N+\frac12)+\ii y$ では $\cot\pi z=-\tan(\ii\pi y)$ ゆえ $|\cot\pi z|=|\tanh\pi y|\le1$，横の辺 $|\Im z|=N+\frac12\ge\frac12$ では $|\cot\pi z|=\bigl|\frac{e^{2\pi\ii z}+1}{e^{2\pi\ii z}-1}\bigr|\le\frac{1+e^{-\pi}}{1-e^{-\pi}}$（$\Im z<0$ では分子分母を $e^{2\pi\ii z}$ で割る）．よって $\partial Q_N$ 上の積分は $\le4(2N+1)\cdot\pi B\cdot C/N^2\to0$ となり，主張を得る．
 \end{proof}
 
 \begin{example}
-$f(z)=\frac1{z^2+a^2}$（$a>0$）について $\sum_{n\in\Z}\frac1{n^2+a^2}=\frac\pi a\coth\pi a$．$a\to0$ の極限から（$n=0$ の項を除いて）$\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$ も得られる（演習~\ref{ex:04-basel}）．
+$f(z)=\frac1{z^2+a^2}$（$a>0$）について $\sum_{n\in\Z}\frac1{n^2+a^2}=\frac\pi a\coth\pi a$．$n=0$ の項を除いて $a\to0$ とすれば $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$ も得られる（別の導き方は演習~\ref{ex:04-basel}）．
 \end{example}
 
 \subsection*{\S\ref{sec:04-7} の演習}
@@ -209,14 +217,14 @@ $f(z)=\frac1{z^2+a^2}$（$a>0$）について $\sum_{n\in\Z}\frac1{n^2+a^2}=\fra
 $\displaystyle\int_{-\infty}^\infty\frac{\sin x}x\,\dd x=\pi$ の証明（定理~\ref{thm:04-dirichlet}）で，閉曲線を大半円だけで閉じて原点の極を避けなかった場合や，Jordan の補題を用いずに ML 不等式だけで大半円を評価した場合に何が問題になるかを説明せよ．
 \end{exercise}
 \begin{solution}
-原点は実軸上の極なので閉曲線上に特異点があり，留数定理を適用できない（小半円の寄与 $-\pi\ii$ がちょうど答えを与える）．ML 不等式では $|e^{\ii z}/z|\le1/R$ と長さ $\pi R$ の積 $\pi$ しか得られず $0$ に収束しない．$|e^{\ii z}|=e^{-R\sin t}$ が円弧の大部分で指数的に小さいことを用いる Jordan の補題が必要である．また $\int_0^\infty\frac{\sin x}x\dd x$ は絶対収束しない広義積分である．
+原点は実軸上の極なので閉曲線上に特異点があり，留数定理を適用できない（小半円の寄与 $-\pi\ii$ がちょうど答えを与える）．ML 不等式では $|e^{\ii z}/z|\le1/R$ と長さ $\pi R$ の積 $\pi$ しか得られず $0$ に収束しない．$|e^{\ii z}|=e^{-R\sin t}$ が円弧の大部分で指数的に小さいことを用いる Jordan の補題が必要である．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s7-gauss-fourier}
-$\displaystyle\int_{-\infty}^\infty e^{-x^2/2}e^{-\ii\xi x}\,\dd x=\sqrt{2\pi}e^{-\xi^2/2}$ を，長方形 $[-R,R]\times[0,-\xi]$（あるいは $[0,\xi]$）の周に沿った $e^{-z^2/2}$ の積分から示せ．
+$\displaystyle\int_{-\infty}^\infty e^{-x^2/2}e^{-\ii\xi x}\,\dd x=\sqrt{2\pi}e^{-\xi^2/2}$（$\xi\in\R$）を，$\pm R$, $\pm R+\ii\xi$ を頂点とする長方形の周に沿った $e^{-z^2/2}$ の積分から示せ．
 \end{exercise}
 \begin{solution}
-$\xi>0$ として長方形の頂点 $\pm R$, $\pm R-\ii\xi$ の周で $\int e^{-z^2/2}\dd z=0$．縦の辺は $\le\xi e^{-(R^2-\xi^2)/2}\to0$．下の辺 $z=x-\ii\xi$ で $e^{-z^2/2}=e^{-x^2/2}e^{\ii\xi x}e^{\xi^2/2}$．よって $\int e^{-x^2/2}e^{\ii\xi x}\dd x=e^{-\xi^2/2}\int e^{-x^2/2}\dd x=\sqrt{2\pi}e^{-\xi^2/2}$（\chref{ch:03} 定理~\ref{thm:03-gauss-integral}）．$\xi<0$ の場合も $\xi\mapsto-\xi$ と置き換えれば同様に従う．
+$\xi\ne0$ としてよい．Cauchy の定理により，長方形の周に沿った $e^{-z^2/2}$ の積分は $0$ である．縦の辺の積分は絶対値が $|\xi|e^{-(R^2-\xi^2)/2}$ 以下なので，$R\to\infty$ で $0$ に収束する．辺 $z=x+\ii\xi$ の上では $e^{-z^2/2}=e^{-x^2/2}e^{-\ii\xi x}e^{\xi^2/2}$ である．よって $e^{\xi^2/2}\int_{-\infty}^\infty e^{-x^2/2}e^{-\ii\xi x}\,\dd x=\int_{-\infty}^\infty e^{-x^2/2}\,\dd x=\sqrt{2\pi}$（\chref{ch:03} 定理~\ref{thm:03-gauss-integral}）．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s7-log}

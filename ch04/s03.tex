@@ -1,18 +1,16 @@
 \section{指数関数・三角関数・対数関数}\label{sec:04-3}
 
-本節では冪級数により複素指数関数・三角関数・双曲線関数を定義してその基本性質（Euler の公式，周期性，零点）を導いたのち，指数関数の逆関数としての対数の分枝および冪関数の主値を厳密に構成する．
+本節では，三角関数・双曲線関数を複素変数へ拡張して周期と零点を調べ，指数関数の逆関数としての対数の分枝と，それによる冪関数を定義する．
 
 \subsection{指数関数と三角関数}
 
-実変数で導入した初等関数（\chref{ch:01} \S\ref{sec:01-8}）を，冪級数によって複素平面全体に拡張する．
-
 \begin{definition}[複素指数関数・三角関数・双曲線関数]\label{def:04-elementary}
 \index{ふくそしすうかんすう@複素指数関数}\index{そうきょくせんかんすう@双曲線関数}%
-$z\in\C$ について
+複素指数関数 $\exp z=e^z=\sum_{k=0}^\infty\frac{z^k}{k!}$ は \chref{ch:01} 定義~\ref{def:01-complex-exp} で定めた．三角関数と双曲線関数も，実変数の場合（\chref{ch:01} \S\ref{sec:01-8}）と同じ式で複素変数へ拡張する．$z\in\C$ について
 \[
-\exp z\defeq\sum_{k=0}^\infty\frac{z^k}{k!},\qquad\cos z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},\qquad\sin z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}
+\cos z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},\qquad\sin z\defeq\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}
 \]
-と定める（収束半径はいずれも $\infty$；$e^z\defeq\exp z$ とも書く）．さらに双曲線関数と正接・余接類を
+と定める（収束半径はともに $\infty$）．さらに双曲線関数と正接・余接類を
 \begin{gather*}
 \cosh z\defeq\frac{e^z+e^{-z}}2,\qquad\sinh z\defeq\frac{e^z-e^{-z}}2,\\[2pt]
 \tan z\defeq\frac{\sin z}{\cos z},\qquad\cot z\defeq\frac{\cos z}{\sin z},\qquad\tanh z\defeq\frac{\sinh z}{\cosh z},\qquad\coth z\defeq\frac{\cosh z}{\sinh z}
@@ -20,32 +18,32 @@ $z\in\C$ について
 と定める（それぞれ分母が $0$ でない点上で定義される）．
 \end{definition}
 
-\begin{proposition}[複素指数関数]\label{prop:04-exp}
-\begin{enumerate}
+\begin{proposition}[複素指数関数]\label{prop:04-exp}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
 \item $\exp$ は整関数で $\exp'=\exp$，$\exp(z+w)=\exp z\exp w$，$\exp z\ne0$．
-\item（Euler の公式\index{おいらーのこうしき@Euler の公式}）$e^{\ii z}=\cos z+\ii\sin z$，$\cos z=\frac12(e^{\ii z}+e^{-\ii z})$, $\sin z=\frac1{2\ii}(e^{\ii z}-e^{-\ii z})$．特に $x,y\in\R$ について $e^{x+\ii y}=e^x(\cos y+\ii\sin y)$，$|e^z|=e^{\Re z}$．
+\item（Euler の公式\index{Eulerのこうしき@Euler の公式}）$e^{\ii z}=\cos z+\ii\sin z$，$\cos z=\frac12(e^{\ii z}+e^{-\ii z})$, $\sin z=\frac1{2\ii}(e^{\ii z}-e^{-\ii z})$．とくに $x,y\in\R$ について $e^{x+\ii y}=e^x(\cos y+\ii\sin y)$，$|e^z|=e^{\Re z}$．また $\cos\ii z=\cosh z$, $\sin\ii z=\ii\sinh z$．
 \item $\exp\colon\C\to\C\setminus\{0\}$ は全射で，$\exp z=1\Leftrightarrow z\in2\pi\ii\Z$．したがって $\exp$ は周期 $2\pi\ii$ をもつ．
-\item $\cos,\sin$ は整関数で，$\cos^2+\sin^2=1$，加法定理が $\C$ 上で成り立ち，零点はそれぞれ $\frac\pi2+\pi\Z$, $\pi\Z$ のみ．
+\item $\cos,\sin$ は整関数で，$\cos'=-\sin$，$\sin'=\cos$，$\cos^2+\sin^2=1$，加法定理が $\C$ 上で成り立ち，零点はそれぞれ $\frac\pi2+\pi\Z$, $\pi\Z$ のみ．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item 冪級数の項別微分（定理~\ref{thm:04-power-series}）より $\exp$ は整関数で $\exp'=\exp$ である．加法公式は \chref{ch:01} 定理~\ref{thm:01-exp} と同じく Cauchy 積（命題~\ref{prop:04-complex-seq}(4)）により従い，$\exp z\exp(-z)=\exp 0=1$ より $\exp z\ne0$ を得る．
-\item 級数を偶数次と奇数次の項に分ければ直ちに従う．
-\item $w\ne0$ について $w=|w|(\cos\theta+\ii\sin\theta)$ と書き，$e^x=|w|$ となる $x\in\R$（\chref{ch:01} \S\ref{sec:01-8}）をとれば $e^{x+\ii\theta}=w$ となる（全射性）．
+\begin{enumerate}[label=(\arabic*)]
+\item 冪級数の項別微分（定理~\ref{thm:04-power-series}）より $\exp$ は整関数で $\exp'=\exp$ である．加法公式は \chref{ch:01} 定理~\ref{thm:01-euler-formula}(1) であり，$\exp z\exp(-z)=1$ より $\exp z\ne0$．
+\item 第 1 式は級数を偶数次と奇数次の項に分ければよい．残りは第 1 式と，$\cos$ が偶関数，$\sin$ が奇関数であること，および (1) から従う．
+\item $w\ne0$ を $w=|w|e^{\ii\theta}$ と書き，$e^x=|w|$ となる $x\in\R$ をとれば $e^{x+\ii\theta}=w$．
 
-また $e^{x+\ii y}=1$ ならば $|e^{x+\ii y}|=e^x=1$ より $x=0$，さらに $\cos y=1$, $\sin y=0$ より $y\in2\pi\Z$ を得る（\chref{ch:01} 定理~\ref{thm:01-trig}）．
-\item (2) の式と (1) から加法定理と $\cos^2+\sin^2=1$ が従う．また $\sin z=0\Leftrightarrow e^{\ii z}=e^{-\ii z}\Leftrightarrow e^{2\ii z}=1\Leftrightarrow z\in\pi\Z$（(3)），$\cos z=0\Leftrightarrow e^{2\ii z}=-1=e^{\ii\pi}\Leftrightarrow z\in\frac\pi2+\pi\Z$ である．
+また $e^{x+\ii y}=1$（$x,y\in\R$）ならば，絶対値から $x=0$，さらに $\cos y=1$, $\sin y=0$ より $y\in2\pi\Z$ である（\chref{ch:01} 定理~\ref{thm:01-trig}）．逆は明らかである．
+\item (2) の式と (1) から，導関数の公式，加法定理，$\cos^2+\sin^2=1$ が従う．また $\sin z=0\Leftrightarrow e^{\ii z}=e^{-\ii z}\Leftrightarrow e^{2\ii z}=1\Leftrightarrow z\in\pi\Z$（(3)），$\cos z=0\Leftrightarrow e^{2\ii z}=-1=e^{\ii\pi}\Leftrightarrow z\in\frac\pi2+\pi\Z$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-$\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ は非有界である（後の定理~\ref{thm:04-liouville}（Liouville の定理）によれば，有界な整関数は定数に限られる）．
+$\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ は非有界である（有界な整関数は定数に限る：定理~\ref{thm:04-liouville}）．
 \end{remark}
 
 \subsection{対数の分枝}
 
-指数関数 $\exp\colon\C\to\C\setminus\{0\}$ は周期 $2\pi\ii$ をもち単射でないため，逆関数を定めるには定義域を制限して連続な分枝を選ぶ必要がある．
+$\exp\colon\C\to\C\setminus\{0\}$ は周期 $2\pi\ii$ をもち単射でないので，逆関数は定義域を制限し，連続になるように値を選んで定める．
 
 \begin{definition}[対数の分枝]
 \index{たいすうのぶんし@対数の分枝}%
@@ -57,7 +55,7 @@ $\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ �
 \end{definition}
 
 \begin{proposition}[対数の分枝の性質]\label{prop:04-log}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 対数の分枝 $L$ は正則で $L'(z)=1/z$．
 \item 領域 $U$ 上の二つの分枝の差は定数 $2\pi\ii k$（$k\in\Z$）である．
 \item （主枝）$U=\C\setminus(-\infty,0]$ 上で
@@ -69,24 +67,22 @@ $\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ �
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $w=L(z)$, $w_0=L(z_0)$ について $z\to z_0$ のとき $w\to w_0$（連続性），$w\ne w_0$（$\exp$ の像が異なる）で
 \[
 \frac{L(z)-L(z_0)}{z-z_0}=\frac{w-w_0}{\exp w-\exp w_0}\to\frac1{\exp w_0}=\frac1{z_0}.
 \]
 \item 差 $L_1-L_2$ は $2\pi\ii\Z$ に値をとる連続関数なので，各値の逆像は開かつ閉であり，連結性から定数である．
-\item \emph{$\operatorname{Arg}$ の連続性：}$z=x+\ii y\in U$ について $\operatorname{Arg}z=2\arctan\frac y{|z|+x}$（半角の公式 $\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}$；$z\notin(-\infty,0]$ より $|z|+x>0$）であり，右辺は $U$ 上連続で $\exp(\operatorname{Log}z)=|z|e^{\ii\operatorname{Arg}z}=z$ を満たす．
+\item \emph{$\operatorname{Arg}$ の連続性：}$z=x+\ii y\in U$ について $\operatorname{Arg}z=2\arctan\frac y{|z|+x}$（半角の公式 $\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}$；$z\notin(-\infty,0]$ より $|z|+x>0$）であり，右辺は $U$ 上連続なので $\operatorname{Log}$ も連続で，$\exp(\operatorname{Log}z)=|z|e^{\ii\operatorname{Arg}z}=z$ を満たす．逆に $|\Im w|<\pi$ ならば $e^w\in U$, $\operatorname{Log}e^w=w$ なので，$\operatorname{Log}$ は $U$ から $\{|\Im w|<\pi\}$ への全単射である．
 
 \emph{冪級数展開：}$|z|<1$ ならば $\Re(1+z)>0$ なので $1+z\in U$ であり，$\operatorname{Log}(1+z)$ は $D(0,1)$ 上正則となる．右辺 $S(z)$ も $D(0,1)$ 上正則で $S'(z)=\sum_{k\ge1}(-z)^{k-1}=\frac1{1+z}=(\operatorname{Log}(1+z))'$，$S(0)=0=\operatorname{Log}1$ である．$D(0,1)$ は連結なので命題~\ref{prop:04-holo-basic}(1) により一致する．
-\item 分枝 $L$ があれば，$g(t)=L(\cos t+\ii\sin t)-\ii t$ は $[0,2\pi]$ 上の連続関数で，$\exp g(t)=1$ から $2\pi\ii\Z$ に値をとる（命題~\ref{prop:04-exp}(3)）．$g(t)/(2\pi\ii)$ は整数値の連続関数なので中間値の定理により定数であり，$g(0)=g(2\pi)$ から $L(1)=L(1)-2\pi\ii$ となって矛盾する．
+\item 分枝 $L$ があれば，$g(t)=L(\cos t+\ii\sin t)-\ii t$ は $[0,2\pi]$ 上の連続関数で，$\exp g(t)=1$ から $2\pi\ii\Z$ に値をとる（命題~\ref{prop:04-exp}(3)）．$g(t)/(2\pi\ii)$ は整数値の連続関数なので中間値の定理により定数であり，$g(0)=g(2\pi)$ から $L(1)=L(1)-2\pi\ii$ となって矛盾する．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[主枝の切れ目に沿う跳び]
-主枝 $\operatorname{Log}z$ の定義域から除かれた半直線 $(-\infty,0]$ を\textbf{分枝の切れ目}\index{ぶんしのきれめ@分枝の切れ目}（branch cut）という．負の実数 $-r$（$r>0$）に上側（$\Im z>0$）から近づくと $\operatorname{Log}z\to\log r+\ii\pi$，下側（$\Im z<0$）から近づくと $\operatorname{Log}z\to\log r-\ii\pi$ となり，切れ目をまたいで $2\pi\ii$ の不連続な跳びが生じる．これが $\C\setminus\{0\}$ 全体に連続な分枝をとれない幾何学的理由である．
+主枝 $\operatorname{Log}z$ の定義域から除かれた半直線 $(-\infty,0]$ を\textbf{分枝の切れ目}\index{ぶんしのきれめ@分枝の切れ目}（branch cut）という．負の実数 $-r$（$r>0$）に上側（$\Im z>0$）から近づくと $\operatorname{Log}z\to\log r+\ii\pi$，下側（$\Im z<0$）から近づくと $\operatorname{Log}z\to\log r-\ii\pi$ となり，切れ目の上下で値が $2\pi\ii$ だけ異なる（図~\ref{fig:04-log-branch}）．
 \end{remark}
-
-主枝における分枝の切れ目と帯状領域への写像の対応を図~\ref{fig:04-log-branch} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -103,40 +99,40 @@ $\R$ 上では $|\sin x|\le1$ だが，$\C$ 上では $\sin(\ii y)=\ii\sinh y$ �
     \draw[->,thick,blue!75!black] (-163:1.45) arc (-163:163:1.45);
     \node[font=\scriptsize,blue!75!black] [anchor=west] at (1.15,1.25) {$\Delta\arg z=2\pi$};
   \end{scope}
-  \draw[->,thick] (2.75,0.1) -- (3.85,0.1) node[midway,above,font=\footnotesize] {$\operatorname{Log}$};
-  \begin{scope}[shift={(6.8,0)}]
+  \draw[->,thick] (2.95,0) -- (4.05,0) node[midway,above,font=\footnotesize] {$\operatorname{Log}$};
+  \begin{scope}[shift={(6.95,0)}]
     \node[font=\small\bfseries] at (0,2.85) {(右) $w$ 平面（主枝の像）};
-    \fill[blue!10] (-2.2,-1.1) rectangle (2.2,1.1);
-    \draw[->,black!45] (-2.3,0) -- (2.3,0) node[right,font=\scriptsize] {$\Re w$};
+    \fill[blue!10] (-2.2,-1.1) rectangle (2.65,1.1);
+    \draw[->,black!45] (-2.3,0) -- (2.8,0) node[right,font=\scriptsize] {$\Re w$};
     \draw[->,black!45] (0,-1.8) -- (0,1.9) node[above,font=\scriptsize] {$\Im w$};
-    \draw[dashed,thick,red!75!black] (-2.2,1.1) -- (2.2,1.1) node[right,font=\scriptsize] {$+\pi$};
-    \draw[dashed,thick,red!75!black] (-2.2,-1.1) -- (2.2,-1.1) node[right,font=\scriptsize] {$-\pi$};
-    \node[font=\scriptsize,blue!75!black] at (1.2,0.5) {$-\pi<\Im w<\pi$};
-    \draw[<->,thick,red!75!black] (-1.3,-1.05) -- (-1.3,1.05) node[pos=0.25,right,font=\scriptsize] {$2\pi\ii$ の跳び};
+    \draw[dashed,thick,red!75!black] (-2.2,1.1) -- (2.65,1.1) node[right,font=\scriptsize] {$+\pi$};
+    \draw[dashed,thick,red!75!black] (-2.2,-1.1) -- (2.65,-1.1) node[right,font=\scriptsize] {$-\pi$};
+    \node[font=\scriptsize,blue!75!black] at (1.34,0.5) {$-\pi<\Im w<\pi$};
+    \draw[<->,thick,red!75!black] (-1.95,-1.05) -- (-1.95,1.05) node[pos=0.25,right,font=\scriptsize] {$2\pi\ii$ の跳び};
   \end{scope}
 \end{tikzpicture}
-\caption{対数関数の主枝 $\operatorname{Log}z=\log|z|+\ii\operatorname{Arg}z$（命題~\ref{prop:04-log}）．分枝の切れ目 $(-\infty,0]$ の上下で虚部が $+\pi$ から $-\pi$ へ $2\pi$ だけ跳躍し，$\C\setminus(-\infty,0]$ を帯状領域 $\{-\pi<\Im w<\pi\}$ へ双正則に写す．}\label{fig:04-log-branch}
+\caption{対数関数の主枝 $\operatorname{Log}z=\log|z|+\ii\operatorname{Arg}z$（命題~\ref{prop:04-log}）．$\C\setminus(-\infty,0]$ を帯状領域 $\{-\pi<\Im w<\pi\}$ へ全単射に写し，分枝の切れ目 $(-\infty,0]$ の上下で虚部は $\pi$ と $-\pi$ に近づく．}\label{fig:04-log-branch}
 \end{figure}
 
 \begin{definition}[冪関数]
 \index{しゅち@主値}%
-$U$ 上の対数の分枝 $L$ を一つ選び，$\alpha\in\C$ について $z^\alpha\defeq\exp(\alpha L(z))$ と\emph{定義}する．$\operatorname{Log}$ を用いたものを\textbf{主値}という．$z^\alpha$ は $U$ 上正則で $(z^\alpha)'=\alpha z^{\alpha-1}$（同じ分枝）．
+$U$ 上の対数の分枝 $L$ を一つ選び，$\alpha\in\C$ について $z^\alpha\defeq\exp(\alpha L(z))$ と\emph{定義}する．$\operatorname{Log}$ を用いたものを\textbf{主値}という．同じ分枝については $z^{\alpha+\beta}=z^\alpha z^\beta$ が成り立ち，$\alpha\in\Z$ ならば $z^\alpha$ は分枝によらず通常の整数冪に一致する．また $z^\alpha$ は $U$ 上正則で $(z^\alpha)'=\alpha z^{\alpha-1}$（同じ分枝）．
 \end{definition}
 
 \begin{remark}
-本書では「多価関数」を用いない．$\sqrt z$ や $\log z$ は常に，分枝を固定した一価関数として定義域を明示して用いる．分枝の切れ目（branch cut）は，物理的な選択（例えば散乱振幅の物理的なシート）を反映する\emph{定義の一部}である．
+本書では「多価関数」を用いない．$\sqrt z$ や $\log z$ は常に，分枝を固定した一価関数として定義域を明示して用いる．分枝の切れ目は\emph{定義の一部}である．
 \end{remark}
 
 \begin{counterexample}[主枝における対数・冪法則の不成立]\label{cex:04-branch-identities}
-実数の対数・冪法則は，複素主枝では一般には成り立たない．
-\begin{enumerate}
+正の実数に対する対数・冪の法則は，主枝では一般には成り立たない．
+\begin{enumerate}[label=(\arabic*)]
 \item $z=w=e^{3\pi\ii/4}$ とすると，$zw=e^{3\pi\ii/2}=e^{-\pi\ii/2}$ より $\operatorname{Log}(zw)=-\frac{\pi\ii}2$ であるのに対し，$\operatorname{Log}z+\operatorname{Log}w=\frac{3\pi\ii}2$ となり $2\pi\ii$ だけ異なる．同様に主値の平方根でも $\sqrt{zw}=e^{-\pi\ii/4}$ である一方，$\sqrt{z}\sqrt{w}=e^{3\pi\ii/8}\cdot e^{3\pi\ii/8}=e^{3\pi\ii/4}=-\sqrt{zw}$ となる．
 \item $\operatorname{Log}(e^{2\pi\ii})=\operatorname{Log}1=0\ne 2\pi\ii$ であり，また主値では $((-1)^2)^{1/2}=1^{1/2}=1\ne -1$ となって $(z^\alpha)^\beta=z^{\alpha\beta}$ も一般には崩れる．
 \end{enumerate}
 \end{counterexample}
 
-\begin{physics}[散乱振幅の分枝の切れ目と複素位相]
-量子散乱理論では，散乱振幅を複素エネルギー平面へ解析接続するとき，連続スペクトル（閾値以上の実軸）に沿って分枝の切れ目が現れ，上側と下側の極限の差が不連続性（光学定理を通じた断面積）を与える．また波動・量子力学では $e^{\ii(\boldsymbol{k}\cdot\boldsymbol{x}-\omega t)}$ のように振動を複素指数関数で表すことで，微分操作が代数的な積に還元される．
+\begin{physics}[散乱振幅の分枝の切れ目]
+量子力学の散乱理論では，散乱振幅を複素エネルギー平面へ解析接続するとき，連続スペクトル（閾値以上の実軸）に沿って分枝の切れ目をとる．切れ目の上下の極限の差は，光学定理を通じて断面積と結びつく．
 \end{physics}
 
 \begin{proposition}[二項級数]\label{prop:04-binomial}
@@ -147,7 +143,7 @@ $\alpha\in\C$, $|z|<1$ について，主値で
 \]
 \end{proposition}
 \begin{proof}
-右辺 $B(z)$ は $\alpha\in\Z_{\ge 0}$ のとき多項式であり，$\alpha\notin\Z_{\ge 0}$ のとき隣り合う項の比の絶対値が $\bigl|\frac{\alpha-k}{k+1}z\bigr|\to|z|$ となるので収束半径は $1$ である．恒等式 $(k+1)\binom\alpha{k+1}+k\binom\alpha k=\alpha\binom\alpha k$（$k\ge0$）から係数比較により $(1+z)B'(z)=\alpha B(z)$ が成り立つ．$|z|<1$ で $1+z\in\C\setminus(-\infty,0]$ なので $g(z)=B(z)(1+z)^{-\alpha}$ は $D(0,1)$ 上正則であり，$g'(z)=((1+z)B'(z)-\alpha B(z))(1+z)^{-\alpha-1}=0$，かつ $g(0)=1$ である．$D(0,1)$ の連結性（命題~\ref{prop:04-holo-basic}(1)）より $g(z)\equiv 1$，すなわち $B(z)=(1+z)^\alpha$ を得る．
+右辺を $B(z)$ とおく．実数の場合（\chref{ch:01} 定理~\ref{thm:01-binomial-series}）と同じ計算により，$B$ の級数は $|z|<1$ で収束し，$(1+z)B'(z)=\alpha B(z)$ を満たす．$|z|<1$ では $1+z\in\C\setminus(-\infty,0]$ なので $g(z)=B(z)(1+z)^{-\alpha}$ は $D(0,1)$ 上正則で，$g'(z)=((1+z)B'(z)-\alpha B(z))(1+z)^{-\alpha-1}=0$, $g(0)=1$．よって $g\equiv1$（命題~\ref{prop:04-holo-basic}(1)），すなわち $B(z)=(1+z)^\alpha$．
 \end{proof}
 
 \subsection*{\S\ref{sec:04-3} の演習}
