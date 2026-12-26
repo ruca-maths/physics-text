@@ -11,39 +11,42 @@ W(K,U)\defeq\{f\in C(X,Y)\st f(K)\subset U\}\qquad(K\subset X\text{ コンパク
 を準開基とする位相を入れたものを\textbf{コンパクト開位相}という．
 \end{definition}
 
-$C(X,Y)$ 上の位相として，$K$ を一点集合 $\{x\}$ に限った $W(\{x\},U)$ だけから生成すると各点収束位相（積位相の制限）となり弱すぎて評価写像が連続にならない場合がある．一方，$K$ を任意のコンパクト集合に広げた $W(K,U)$ を準開基にとると，距離空間ではコンパクト一様収束（広義一様収束）に一致し（命題~\ref{prop:05-compact-open-metric}），距離のない一般の位相空間でも自然な関数空間の位相が得られる．
+$K$ を一点集合 $\{x\}$ に限り，$W(\{x\},U)$ だけを準開基とすると，各点収束の位相（積位相の制限）になる．これは弱く，評価写像が連続にならない場合がある．コンパクト開位相は，$Y$ が距離空間のときはコンパクト一様収束（広義一様収束）の位相に一致し（命題~\ref{prop:05-compact-open-metric}），$Y$ に距離がなくても定義できる．
 
 \begin{proposition}[距離空間への写像]\label{prop:05-compact-open-metric}
 $(Y,d)$ が距離空間ならば，$C(X,Y)$ のコンパクト開位相は\textbf{コンパクト一様収束の位相}\index{こんぱくといちようしゅうそく@コンパクト一様収束}（$f$ の近傍基 $\{g\st\sup_K d(f,g)<\varepsilon\}$，$K$ コンパクト，$\varepsilon>0$）に一致する．
 \end{proposition}
 \begin{proof}
+$N(f;K,\varepsilon)\defeq\{g\st\sup_Kd(f,g)<\varepsilon\}$ とおく（$K=\emptyset$ では $\sup_K=0$ とする）．$N(f;K_1\cup K_2,\min\{\varepsilon_1,\varepsilon_2\})\subset N(f;K_1,\varepsilon_1)\cap N(f;K_2,\varepsilon_2)$ なので，「各 $f\in O$ についてある $N(f;K,\varepsilon)\subset O$」を満たす集合 $O$ の全体は位相である．$g\in N(f;K,\varepsilon)$ ならば，$\varepsilon'\defeq\varepsilon-\sup_Kd(f,g)>0$ について三角不等式から $N(g;K,\varepsilon')\subset N(f;K,\varepsilon)$ なので，$N(f;K,\varepsilon)$ は開集合であり，これらは $f$ の近傍基をなす．この位相をコンパクト開位相と比べる．
 \begin{itemize}
-\item \emph{$W(K,U)$ がコンパクト一様収束位相で開であること：} $K=\emptyset$ または $Y\setminus U=\emptyset$ ならば $W(K,U)=C(X,Y)$ は開なので，$K\ne\emptyset$ かつ $Y\setminus U\ne\emptyset$ とする．距離空間 $(Y,d)$ における 2 集合間の距離を $d(A,B)\defeq\inf\{d(a,b)\st a\in A,\ b\in B\}$ と定める．$f\in W(K,U)$ について $f(K)$ はコンパクトで開集合 $U$ に含まれるので，各 $y\in f(K)$ に対し $B(y,2r_y)\subset U$ となる $r_y>0$ をとり，$f(K)$ を有限個の $B(y_i,r_{y_i})$ で覆って $\varepsilon\defeq\min_i r_{y_i}>0$ とおけば，$d(f(K),Y\setminus U)\ge\varepsilon>0$ が成り立つ（\chref{ch:03} 命題~\ref{prop:03-distance} と同様）．よって $\sup_{x\in K}d(f(x),g(x))<\varepsilon$ ならば，すべての $x\in K$ で $d(f(x),g(x))<\varepsilon\le d(f(K),Y\setminus U)$ より $g(x)\in U$ となり，$g\in W(K,U)$ である．準開基の元がすべて開なので，コンパクト開位相のすべての開集合はコンパクト一様収束位相でも開である．
+\item \emph{$W(K,U)$ がコンパクト一様収束位相で開であること：} $K=\emptyset$ ならば $W(K,U)=C(X,Y)$ は開なので，$K\ne\emptyset$ とする．$f\in W(K,U)$ について $f(K)$ はコンパクトで $U$ に含まれるので，各 $y\in f(K)$ に対し $B(y,2r_y)\subset U$ となる $r_y>0$ をとり，$f(K)$ を有限個の $B(y_i,r_{y_i})$ で覆って $\varepsilon\defeq\min_i r_{y_i}$ とおく．$\sup_{x\in K}d(f(x),g(x))<\varepsilon$ ならば，各 $x\in K$ について $f(x)\in B(y_i,r_{y_i})$ となる $i$ をとると $g(x)\in B(y_i,2r_{y_i})\subset U$ なので，$g\in W(K,U)$ である．準開基の元がすべて開なので，コンパクト開位相のすべての開集合はコンパクト一様収束位相でも開である．
 \item \emph{一様近傍がコンパクト開位相の開集合を含むこと：} $f\in C(X,Y)$，コンパクト集合 $K\subset X$（$K=\emptyset$ では自明なので $K\ne\emptyset$ とする），$\varepsilon>0$ について，各 $x\in K$ に $V_x\defeq f^{-1}(B(f(x),\varepsilon/4))$ と $K_x\defeq K\cap f^{-1}(\bar B(f(x),\varepsilon/4))$ をとる（$K_x$ は $K$ の閉部分集合なのでコンパクト）．$K$ を有限個の $V_{x_1},\dots,V_{x_N}$ で覆い，$K_i\defeq K_{x_i}$, $U_i\defeq B(f(x_i),\varepsilon/2)$ とおくと，$V_{x_i}\cap K\subset K_i$ より $K=\bigcup_{i=1}^N K_i$ であり，$f(K_i)\subset\bar B(f(x_i),\varepsilon/4)\subset U_i$，すなわち $f\in\bigcap_{i=1}^N W(K_i,U_i)$ である．$g$ がこの開近傍に属すれば，任意の $x\in K_i$ について
 \[
 d(g(x),f(x))\le d(g(x),f(x_i))+d(f(x_i),f(x))<\frac{\varepsilon}{2}+\frac{\varepsilon}{4}=\frac{3}{4}\varepsilon
 \]
-となるので，$\sup_{x\in K}d(f(x),g(x))\le\frac{3}{4}\varepsilon<\varepsilon$ が従う．
+となるので，$\sup_{x\in K}d(f(x),g(x))\le\frac{3}{4}\varepsilon<\varepsilon$ が従う．よって，コンパクト一様収束位相の開集合はコンパクト開位相でも開である．\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{theorem}[評価写像と指数法則]\label{thm:05-exponential}
 \index{ひょうかしゃぞう@評価写像}\index{しすうほうそく@指数法則}%
 $Y$ を局所コンパクト Hausdorff 空間とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 評価写像 $\mathrm{ev}\colon C(Y,Z)\times Y\to Z$, $(f,y)\mapsto f(y)$ は連続である．
 \item 写像 $F\colon X\times Y\to Z$ が連続 $\Leftrightarrow$ $\hat F\colon X\to C(Y,Z)$, $\hat F(x)=F(x,\cdot)$ が連続．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $(f,y)\in C(Y,Z)\times Y$ とし，$f(y)\in V$（開）とする．$f^{-1}(V)$ は $y$ の開近傍なので，命題~\ref{prop:05-lch-regular} によりコンパクトな近傍 $K$ で $K\subset f^{-1}(V)$ となるものが存在する．このとき $W(K,V)\times K^\circ$ は $(f,y)$ の開近傍であり，任意の $(g,y')\in W(K,V)\times K^\circ$ に対し $y'\in K$ かつ $g(K)\subset V$ ゆえ $\mathrm{ev}(g,y')=g(y')\in V$ となる．
-\item ($\Leftarrow$) $\hat F$ が連続ならば $\hat F\times\id_Y\colon X\times Y\to C(Y,Z)\times Y$ も連続（命題~\ref{prop:05-universal}）なので，合成 $F=\mathrm{ev}\circ(\hat F\times\id_Y)$ は (1) より連続である．($\Rightarrow$) 準開基の元 $W(K,U)$（$K\subset Y$ コンパクト，$U\subset Z$ 開）の逆像が $X$ で開であることを示せばよい．$\hat F(x)\in W(K,U)$ とすると $\{x\}\times K\subset F^{-1}(U)$（開）であるから，管の補題（演習~\ref{ex:05-s5-tube}，$K$ コンパクト）により $x$ の開近傍 $N$ で $N\times K\subset F^{-1}(U)$，すなわち $\hat F(N)\subset W(K,U)$ となるものが存在する．（この向きには $Y$ の局所コンパクト性は不要である．）
+\item ($\Leftarrow$) $\hat F$ が連続ならば $\hat F\times\id_Y\colon X\times Y\to C(Y,Z)\times Y$ も連続（命題~\ref{prop:05-universal}）なので，合成 $F=\mathrm{ev}\circ(\hat F\times\id_Y)$ は (1) より連続である．($\Rightarrow$) 準開基の元 $W(K,U)$（$K\subset Y$ コンパクト，$U\subset Z$ 開）の逆像が $X$ で開であることを示せばよい．$\hat F(x)\in W(K,U)$ とすると $\{x\}\times K\subset F^{-1}(U)$（開）であるから，管の補題（演習~\ref{ex:05-s5-tube}，$K$ コンパクト）により $x$ の開近傍 $N$ で $N\times K\subset F^{-1}(U)$，すなわち $\hat F(N)\subset W(K,U)$ となるものが存在する．（この向きには $Y$ の局所コンパクト性は不要である．）\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[波形の時間発展と局所コンパクト性の役割]\label{ex:05-wave-compact-open}
-$X=Y=Z=\R$ で $F(t,y)=\sin(y-t)$ を考えると，各時刻 $t\in\R$ に対して空間上の波形 $y\mapsto\sin(y-t)$ を対応させる写像 $\hat F\colon\R\to C(\R,\R)$ が得られる．定理~\ref{thm:05-exponential}(2) は「2 変数関数 $F(t,y)$ が連続であること」と「波形 $\hat F(t)$ がコンパクト開位相のもとで時刻 $t$ について連続に変化すること」が同値であることを保証する．なお (1) の証明で $y\in K^\circ\subset K\subset f^{-1}(V)$ となるコンパクト近傍 $K$ をとるために $Y$ の局所コンパクト Hausdorff 性を用いており，実際 $Y=\Q$ のように局所コンパクトでない空間では評価写像が連続にならないことがある．
+$X=Y=Z=\R$ で $F(t,y)=\sin(y-t)$ を考えると，各時刻 $t\in\R$ に対して空間上の波形 $y\mapsto\sin(y-t)$ を対応させる写像 $\hat F\colon\R\to C(\R,\R)$ が得られる．定理~\ref{thm:05-exponential}(2) は「2 変数関数 $F(t,y)$ が連続であること」と「波形 $\hat F(t)$ がコンパクト開位相のもとで時刻 $t$ について連続に変化すること」が同値であることを述べている．
+
+$Y$ の局所コンパクト性は，(1) の証明でコンパクト近傍 $K\subset f^{-1}(V)$ をとるために用いた．この仮定は外せない．$Y=\Q$ のとき，評価写像 $\mathrm{ev}\colon C(\Q,\R)\times\Q\to\R$ は，零関数と点 $0$ の組で連続でない．実際，この組の任意の近傍は，ある空でないコンパクト集合 $K\subset\Q$ と $0$ の近傍 $N\subset\Q$ について $\{g\st g|_K=0\}\times N$ を含む．$K$ は $\Q$ で内点をもたない（\S\ref{sec:05-4}）ので $y'\in N\setminus K$ がとれ，$g(y)\defeq d(y,K)/d(y',K)$ は連続で，$g|_K=0$, $\mathrm{ev}(g,y')=1$ となる．
 \end{example}
 
 \begin{corollary}[ホモトピーの二通りの見方]\label{cor:05-homotopy-path}

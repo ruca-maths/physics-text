@@ -2796,3 +2796,66 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch14/s99` の「平均値の性質」は `ch03`・`ch04` では「平均値性質」
 - **次セッション開始地点**: `ch05` の Agent 2 から開始
+
+### Batch 138: `ch05/s00.tex`〜`s02.tex`（導入・位相空間と連続写像・位相の構成．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch05`）
+- **Open Issues (ch05)**: 0 件（API で実測確認済み）
+- **Base Commit**: acdcd57（`review/claude-ch04` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch05_topological_spaces.tex`)**: 略解込み（46 ページ）・略解なし（44 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 9 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 13 行；`s01`: 206 行，labels 15；`s02`: 227 行，labels 17）．新設ラベル：`prop:05-subspace`
+- **主な修正**: `s00`：節の順と逆の説明／「近傍系」が未定義だった → `def:05-closure`／開基の例：半直線の族が開基でない理由／`prop:05-closure`：数式が版面の外で切れていた／`prop:05-product`(2)：球と立方体の比較／箱位相：「真に強い」は一般に，各 $U_i$ は開／部分空間の性質（貼り合わせの補題，第二可算性の遺伝）を後の章が使うのに書かれていなかった → `prop:05-subspace`／商写像の判定を例より前へ移し，同相の誘導と開集合への制限を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 139: `ch05/s03.tex`〜`s06.tex`（収束・分離公理・コンパクト性・連結性．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch05`）
+- **Open Issues (ch05)**: 0 件（API で実測確認済み）
+- **Base Commit**: acdcd57（`review/claude-ch04` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch05_topological_spaces.tex`)**: 略解込み（46 ページ）・略解なし（44 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 9 点を画像で確認．`STATIC_CHECK_OK`（`s03`: 122 行，labels 10；`s04`: 156 行，labels 12；`s05`: 184 行，labels 13；`s06`: 94 行，labels 8）．新設ラベル：`prop:05-hausdorff-product`
+- **主な修正**: `ex:05-s5-tube`：「選択公理なしに」という問いに，略解が選択公理を使っていた／`prop:05-one-point`：$(\R^n)^+\cong S^n$ の証明がなかった／`def:05-local-compact`：$X^+$ の位相の確認の抜け／$\Q$ が局所コンパクトでない理由／「多様体はコンパクトでない」は誤り／熱力学的極限：領域の形の条件／`ex:05-s3-principal`・`ex:05-s3-subnet`・`ex:05-s4-equalizer`：問いと略解の食い違い／$\mathrm{GL}(n,\R)$ の連結成分：示していない主張／Hausdorff 性の遺伝を追加／`fig:05-urysohn`：$U_{1/2}$ と $U_{3/4}$ が接していた
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 140: `ch01/s10.tex`・`ch05/s07.tex`・`s08.tex`・`s10.tex`・`s99.tex`（距離空間・関数空間・距離化・写像空間・章末．再校閲）【ch05 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch05`）
+- **Open Issues (ch05)**: 0 件（API で実測確認済み）
+- **Base Commit**: acdcd57（`review/claude-ch04` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch05_topological_spaces.tex`)**: 略解込み（46 ページ）・略解なし（44 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 9 点を画像で確認．`STATIC_CHECK_OK`（`ch01/s10`: 245 行，labels 17；`ch05/s07`: 222 行，labels 17；`ch05/s08`: 114 行，labels 8；`ch05/s10`: 67 行，labels 7；`ch05/s99`: 41 行，labels 3）．新設ラベル：`lem:05-uniform-extension`，`cor:05-stone-weierstrass-lc`，`rem:05-ascoli-metric`，`ex:05-s8-compact-metrizable`
+- **主な修正**: 完備化の定理が二つあった → 一つに（ラベルは両方残す）／距離空間での開集合・収束・連続の再定義を一般論への参照に／一意性の証明に要る `lem:05-uniform-extension`／`thm:05-partition`：$K_m\subset K_{m+1}^\circ$ には部分列を選ぶ必要／Stone--Weierstrass の例：「正則関数」は開円板で／`s99`：非 Hausdorff の原因は作用が固有でないこと，ゲージ軌道空間の特異点とは別／文献欄：M04・M33・M20 にない内容，M05 は「露語版」／`fig:01-c01-counterexamples`：極限関数の $x=1/2$ での値，`fig:01-contraction-newton`：$x_1$ の位置／`ex:05-compact-max` は `ch03` と同じ内容 → 下半連続関数の最小値に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch17/s02`・`ch09/s01` は `prop:05-hausdorff-product`・`prop:05-subspace`・`lem:05-uniform-extension` を引くようにした
+- **次セッション開始地点**: `ch07` の Agent 2 から開始
