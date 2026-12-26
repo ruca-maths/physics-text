@@ -2901,3 +2901,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `appA` `prop:00-cardinal-exp` の項目番号を (1) の形に
 - **次セッション開始地点**: `ch06` の Agent 2 から開始（同時に実施済み）
+
+### Batch 143: `ch06/s00.tex`〜`s04.tex`（導入・圏・関手・米田の補題・極限．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch06`）
+- **Open Issues (ch06)**: 0 件（API で実測確認済み）
+- **Base Commit**: 0426573（`review/claude-ch07` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch06_category_theory.tex`)**: 略解込み（25 ページ）・略解なし（22 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図・図式を画像で確認．`STATIC_CHECK_OK`（`s00`: 12 行；`s01`: 100 行，labels 11；`s02`: 76 行，labels 10；`s03`: 71 行，labels 8；`s04`: 104 行，labels 12）．新設ラベル：なし
+- **主な修正**: `rem:06-ff-counter`：充満だが忠実でない例が反例つきで偽 → 差し替え／`ex:06-double-dual`：$V\cong V^*$ が自然でない理由 → 計算で示した／関手圏の合成が未定義のまま使われていた → `prop:06-whisker` を前へ／部分圏の条件の抜け／`rem:06-yoneda-small`：$U$-小さいの使い方／`ex:06-limits`：等化子・余等化子・押し出しの同値関係，$\cat{Top}$・$\cat{Ab}$ の余極限，係数体／`prop:06-limit-unique`：未定義の「錐の射」
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 144: `ch06/s05.tex`〜`s09.tex`・`s99.tex`（随伴・モナドと Kan 拡張・モノイダル圏・物理の例・章末．再校閲）【ch06 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch06`）
+- **Open Issues (ch06)**: 0 件（API で実測確認済み）
+- **Base Commit**: 0426573（`review/claude-ch07` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch06_category_theory.tex`)**: 略解込み（25 ページ）・略解なし（22 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図・図式を画像で確認．`STATIC_CHECK_OK`（`s05`: 100 行，labels 10；`s06`: 67 行，labels 9；`s07`: 75 行，labels 8；`s08`: 98 行，labels 9；`s09`: 94 行，labels 8；`s99`: 44 行，labels 2）．新設ラベル：`ex:06-gaft-free-group`
+- **主な修正**: `ex:06-adjunctions`(1)：「Clifford 代数も左随伴」は誤り → 削除／`ex:06-hilb`：Wigner の対称性には反ユニタリも含まれる／`ex:06-loc`：行き先の圏，射の条件を `ch81` に／「時空の対称性は自然変換」は誤り／`rem:06-counter`(2)：無限次元が従わない書き方／`thm:06-adjoint-defs`：三つの構成が互いに逆であること／`rem:06-all-kan`：引用先の章／モノイダル関手の単位の始域／文献欄：章の順は M43，M46 の双対の左右／`fig:06-bord2`：用語と合成の順／`ex:06-end-op`・`ex:06-s7-adjoint-unique` は本文と同じ内容 → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch30/s05`・`ch43/s06` の「帰納極限位相」は局所凸空間の意味（`ch06/s04` に断りを入れた）
+- **次セッション開始地点**: `ch08` の Agent 2 から開始

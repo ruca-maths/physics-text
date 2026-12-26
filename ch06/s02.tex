@@ -4,7 +4,7 @@
 
 \begin{definition}[関手]\label{def:06-functor}
 \index{かんしゅ@関手}\index{きょうへん@共変}\index{はんぺんかんしゅ@反変関手}\index{こうとうかんしゅ@恒等関手}\index{かんしゅのごうせい@関手の合成}%
-\textbf{関手} $F\colon\mathcal C\to\mathcal D$ は対象と射の対応で $F(g\circ f)=F(g)\circ F(f)$, $F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たすものをいう（\textbf{共変}）．$\mathcal C^\op\to\mathcal D$ の関手を $\mathcal C$ から $\mathcal D$ への\textbf{反変関手}という．すなわち反変関手 $F$ は各射 $f\colon A\to B$ に逆向きの射 $F(f)\colon F(B)\to F(A)$ を対応させ，$F(g\circ f)=F(f)\circ F(g)$，$F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たす（例：\chref{ch:02} 命題~\ref{prop:02-dual} の転置 $f\mapsto f^{\mathsf T}$ は $(g\circ f)^{\mathsf T}=f^{\mathsf T}\circ g^{\mathsf T}$ を満たす）．
+\textbf{関手} $F\colon\mathcal C\to\mathcal D$ は対象と射の対応で $F(g\circ f)=F(g)\circ F(f)$, $F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たすものをいう（\textbf{共変}）．関手 $\mathcal C^\op\to\mathcal D$ を $\mathcal C$ から $\mathcal D$ への\textbf{反変関手}という．すなわち反変関手 $F$ は各射 $f\colon A\to B$ に逆向きの射 $F(f)\colon F(B)\to F(A)$ を対応させ，$F(g\circ f)=F(f)\circ F(g)$，$F(\mathrm{id}_A)=\mathrm{id}_{F(A)}$ を満たす（例：\chref{ch:02} 命題~\ref{prop:02-dual} の転置 $f\mapsto f^{\mathsf T}$ は $(g\circ f)^{\mathsf T}=f^{\mathsf T}\circ g^{\mathsf T}$ を満たす）．
 対象と射をそのまま自分自身に移す関手を\textbf{恒等関手} $\mathrm{Id}_{\mathcal C}\colon\mathcal C\to\mathcal C$ といい，関手 $F\colon\mathcal C\to\mathcal D$ と $G\colon\mathcal D\to\mathcal E$ に対し $(GF)(A)\defeq G(F(A))$, $(GF)(f)\defeq G(F(f))$ で定まる関手を\textbf{関手の合成} $GF$（または $G\circ F$）という．
 \end{definition}
 
@@ -17,26 +17,44 @@ F(A)\arrow[r,"\alpha_A"]\arrow[d,"F(f)"'] & G(A)\arrow[d,"G(f)"]\\
 F(B)\arrow[r,"\alpha_B"'] & G(B)
 \end{tikzcd}
 \]
-$F$ から $G$ への自然変換の全体を $\mathrm{Nat}(F,G)$ と記す．各成分が同型な自然変換を\textbf{自然同型}といい，このような自然変換が存在するとき $F\cong G$ と書く．$\mathcal C$ が小さいとき，関手 $\mathcal C\to\mathcal D$ と自然変換は\textbf{関手圏} $[\mathcal C,\mathcal D]$ をなす（$[\mathcal C,\mathcal D](F,G)=\mathrm{Nat}(F,G)$）．
+$F$ から $G$ への自然変換の全体を $\mathrm{Nat}(F,G)$ と記す．各成分が同型な自然変換を\textbf{自然同型}といい（このとき逆射の族 $(\alpha_A^{-1})_A$ も自然変換である），自然同型 $F\Rightarrow G$ が存在するとき $F\cong G$ と書く．$\mathcal C$ が小さいとき，関手 $\mathcal C\to\mathcal D$ を対象，自然変換を射とし，成分ごとの合成（命題~\ref{prop:06-whisker} の垂直合成）を合成とする圏を\textbf{関手圏} $[\mathcal C,\mathcal D]$ という（$[\mathcal C,\mathcal D](F,G)=\mathrm{Nat}(F,G)$）．
 \end{definition}
 
-\begin{definition}[忠実・充満・圏同値]\label{def:06-ff-equiv}
-\index{ちゅうじつ@忠実}\index{じゅうまん@充満}\index{ほんしつてきぜんしゃ@本質的全射}\index{けんのどうけい@圏の同型}\index{けんどうち@圏同値}%
-$F$ が\textbf{忠実}（\textbf{充満}）であるとは，各 $\mathcal C(A,B)\to\mathcal D(FA,FB)$ が単射（全射）であることをいう．\textbf{本質的全射}とは，任意の $D$ に対し $FA\cong D$ となる $A$ が存在することをいう．
-$F\colon\mathcal C\to\mathcal D$ が\textbf{圏の同型}であるとは，$G\colon\mathcal D\to\mathcal C$ で $GF=\mathrm{Id}_{\mathcal C}$, $FG=\mathrm{Id}_{\mathcal D}$ となるものが存在することをいう．これに対し，$F\colon\mathcal C\to\mathcal D$ が\textbf{圏同値}であるとは，$G\colon\mathcal D\to\mathcal C$ と自然同型 $GF\cong\mathrm{Id}_{\mathcal C}$, $FG\cong\mathrm{Id}_{\mathcal D}$ が存在することをいう．
-\end{definition}
+\begin{proposition}[自然変換の合成]\label{prop:06-whisker}
+\index{すいちょくごうせい@垂直合成}%
+自然変換 $\alpha\colon F\Rightarrow G$, $\beta\colon G\Rightarrow H$（$\mathcal C\to\mathcal D$）の\textbf{垂直合成} $(\beta\cdot\alpha)_A\defeq\beta_A\circ\alpha_A$ は自然変換 $\beta\cdot\alpha\colon F\Rightarrow H$ である（$\beta\cdot\alpha$ を $\beta\circ\alpha$ とも書く）．関手 $K\colon\mathcal D\to\mathcal E$, $L\colon\mathcal B\to\mathcal C$ について $(K\alpha)_A\defeq K(\alpha_A)$（$KF\Rightarrow KG$），$(\alpha L)_B\defeq\alpha_{LB}$（$FL\Rightarrow GL$）も自然変換である．
+\end{proposition}
+\begin{proof}
+任意の $f\colon A\to B$ に対し $H(f)\circ\beta_A\circ\alpha_A=\beta_B\circ G(f)\circ\alpha_A=\beta_B\circ\alpha_B\circ F(f)$ である．また $K\alpha$ の自然性は，等式 $G(f)\circ\alpha_A=\alpha_B\circ F(f)$ の両辺に $K$ を施せば得られ，$\alpha L$ の自然性は，任意の $h\colon B\to B'$ に対し $f=L(h)$ として $\alpha$ の自然性を用いれば従う．
+\end{proof}
 
-\begin{remark}[忠実・充満の反例と圏同値の動機]\label{rem:06-ff-counter}
-忘却関手 $U\colon\cat{Top}\to\cat{Set}$ は連続写像を台集合の写像とみなすため忠実だが，不連続な写像を像に含まないため充満ではない．一方，2 本以上の射をもつ圏 $\mathcal C$ から対象 1 個・射 1 個の自明圏 $\mathbf 1$ への定数関手は充満だが忠実でない．また圏の同型は対象の集まりの濃度まで厳密な一致を要求するため強すぎ，例えば $\cat{FinVect}_\K$ と行列の圏 $\cat{Mat}_\K$（反例~\ref{rem:06-counter}(1)）は圏同型ではないが，関手 $n\mapsto\K^n$ によって本質的に同じ圏（圏同値）である．
-\end{remark}
+\begin{example}[関手の例]\label{ex:06-functors}
+\begin{enumerate}[label=(\arabic*)]
+\item 忘却関手 $\cat{Grp}\to\cat{Set}$（\chref{ch:07}）．
+\item 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}_\K^\op\to\cat{Vect}_\K$．
+\item 基本群 $\pi_1$（基点付き空間の圏から $\cat{Grp}$ への関手；後の \chref{ch:20}）．
+\item $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$, $X\mapsto\mathcal C(A,X)$（射 $f\colon X\to Y$ は $h\mapsto f\circ h$ に移る）．
+\item 群 $G$（一対象の圏）から $\cat{Vect}_\K$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
+\end{enumerate}
+\end{example}
 
 \begin{example}[二重双対]\label{ex:06-double-dual}
 有限次元ベクトル空間の圏 $\cat{FinVect}_\K$ において，$\mathrm{ev}_V\colon V\to V^{**}$, $v\mapsto(\varphi\mapsto\varphi(v))$ は恒等関手から二重双対関手への自然同型である（\chref{ch:02} \S\ref{sec:02-2}）．実際，任意の線形写像 $f\colon V\to W$ と $v\in V$, $\psi\in W^*$ に対し，
 \[
 \bigl((f^{**}\circ\mathrm{ev}_V)(v)\bigr)(\psi)=\mathrm{ev}_V(v)(f^{\mathsf T}\psi)=(f^{\mathsf T}\psi)(v)=\psi(f(v))=\bigl(\mathrm{ev}_W(f(v))\bigr)(\psi)
 \]
-となるため自然性の可換図式 $f^{**}\circ\mathrm{ev}_V=\mathrm{ev}_W\circ f$ が成り立つ．一方，$V\cong V^*$ は基底の選択に依存し，自然変換にはならない（$V\mapsto V^*$ は反変なので，そもそも同じ型の関手でない）．「自然な」という日常語の数学的意味がここにある．
+なので $f^{**}\circ\mathrm{ev}_V=\mathrm{ev}_W\circ f$ が成り立つ．一方，$V\mapsto V^*$ は反変なので，恒等関手から $V\mapsto V^*$ への自然変換は考えられない．同型 $f\colon V\to W$ だけに限って，同型 $\alpha_V\colon V\to V^*$ の族に $f^{\mathsf T}\circ\alpha_W\circ f=\alpha_V$ を要求しても，$V=W=\K$, $f=\lambda\,\mathrm{id}_\K$ とすると $\lambda^2=1$ となるので，$\lambda^2\ne1$ となる $\lambda\in\K^\times$ があれば（$\K=\R,\C$ など）このような族は存在しない．
 \end{example}
+
+\begin{definition}[忠実・充満・圏同値]\label{def:06-ff-equiv}
+\index{ちゅうじつ@忠実}\index{じゅうまん@充満}\index{ほんしつてきぜんしゃ@本質的全射}\index{けんのどうけい@圏の同型}\index{けんどうち@圏同値}%
+関手 $F\colon\mathcal C\to\mathcal D$ が\textbf{忠実}（\textbf{充満}）であるとは，各 $\mathcal C(A,B)\to\mathcal D(FA,FB)$ が単射（全射）であることをいう．\textbf{本質的全射}とは，任意の $D\in\Ob\mathcal D$ に対し $FA\cong D$ となる $A\in\Ob\mathcal C$ が存在することをいう．
+$F$ が\textbf{圏の同型}であるとは，$G\colon\mathcal D\to\mathcal C$ で $GF=\mathrm{Id}_{\mathcal C}$, $FG=\mathrm{Id}_{\mathcal D}$ となるものが存在することをいう．これに対し，$F$ が\textbf{圏同値}であるとは，$G\colon\mathcal D\to\mathcal C$ と自然同型 $GF\cong\mathrm{Id}_{\mathcal C}$, $FG\cong\mathrm{Id}_{\mathcal D}$ が存在することをいう．
+\end{definition}
+
+\begin{remark}[忠実・充満の反例と圏同値の動機]\label{rem:06-ff-counter}
+忘却関手 $U\colon\cat{Top}\to\cat{Set}$ は連続写像を台集合の写像とみなすため忠実だが，不連続な写像を像に含まないため充満ではない．一方，自明でない群 $G$（一対象の圏）から，対象と射を一つずつもつ圏 $\mathbf 1$ への関手は充満だが忠実でない．また圏の同型は対象の集まりの間の全単射を要求するので強すぎることが多い．例えば $\cat{FinVect}_\K$ と行列の圏は，圏同値だが同型でない（反例~\ref{rem:06-counter}(1)）．
+\end{remark}
 
 \begin{theorem}[圏同値の判定]\label{thm:06-equivalence}
 関手 $F\colon\mathcal C\to\mathcal D$ が圏同値であるための必要十分条件は，$F$ が充満・忠実・本質的全射であることである（十分性の証明に選択公理を用いる）．
@@ -44,26 +62,8 @@ $F\colon\mathcal C\to\mathcal D$ が\textbf{圏の同型}であるとは，$G\co
 \begin{proof}
 \begin{itemize}
 \item \emph{必要性：} 自然同型 $\eta\colon\mathrm{Id}_{\mathcal C}\xrightarrow{\cong}GF$ と $\varepsilon\colon FG\xrightarrow{\cong}\mathrm{Id}_{\mathcal D}$ をとる．任意の $f\colon A\to B$ に対し自然性 $\eta_B\circ f=GF(f)\circ\eta_A$ から $f=\eta_B^{-1}\circ GF(f)\circ\eta_A$ となるので，$g\mapsto\eta_B^{-1}\circ G(g)\circ\eta_A$ が $f\mapsto F(f)$ の左逆を与え，$F$ は忠実である．対称に $G$ も忠実である．任意の $g\colon FA\to FB$ に対し $f\defeq\eta_B^{-1}\circ G(g)\circ\eta_A$ とおくと，自然性から $GF(f)=\eta_B\circ f\circ\eta_A^{-1}=G(g)$ となり，$G$ の忠実性から $F(f)=g$ を得る（充満）．本質的全射性は $\varepsilon_D\colon F(GD)\xrightarrow{\cong}D$ から明らかである．
-\item \emph{十分性：} 各 $D\in\Ob\mathcal D$ について $\varepsilon_D\colon F(A_D)\xrightarrow{\cong}D$ となる対象 $A_D\in\Ob\mathcal C$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ はクラスでありうるが，規約により宇宙 $\mathcal U'\ni\mathcal U$ の中の集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)\colon GD\to GD'$ を $F(G(g))=\varepsilon_{D'}^{-1}\circ g\circ\varepsilon_D$ となる唯一の射（充満忠実性により存在かつ一意）と定める．$F(G(\mathrm{id}_D))=\mathrm{id}_{FGD}=F(\mathrm{id}_{GD})$ と $F(G(g'\circ g))=\varepsilon_{D''}^{-1}g'g\varepsilon_D=F(G(g'))F(G(g))=F(G(g')\circ G(g))$ および $F$ の忠実性から $G$ は関手であり，定義式そのものから $\varepsilon\colon FG\Rightarrow\mathrm{Id}_{\mathcal D}$ は自然同型である．また各 $A\in\Ob\mathcal C$ に対し $\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めると，充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）ので $\eta_A$ は同型であり，任意の $f\colon A\to B$ に対し $F(GF(f)\circ\eta_A)=\varepsilon_{FB}^{-1}\circ F(f)\circ\varepsilon_{FA}\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ F(f)=F(\eta_B\circ f)$ となるから $F$ の忠実性より $\eta\colon\mathrm{Id}_{\mathcal C}\Rightarrow GF$ の自然性も従う．
+\item \emph{十分性：} 各 $D\in\Ob\mathcal D$ について $\varepsilon_D\colon F(A_D)\xrightarrow{\cong}D$ となる対象 $A_D\in\Ob\mathcal C$ と同型 $\varepsilon_D$ を選ぶ（選択公理：$\Ob\mathcal D$ は小さいとは限らないが，規約により，より大きな宇宙 $\mathcal U'$ に属する集合として扱える）．$GD\defeq A_D$ とし，$g\colon D\to D'$ について $G(g)\colon GD\to GD'$ を $F(G(g))=\varepsilon_{D'}^{-1}\circ g\circ\varepsilon_D$ となる唯一の射（充満忠実性により存在かつ一意）と定める．$F(G(\mathrm{id}_D))=\mathrm{id}_{FGD}=F(\mathrm{id}_{GD})$ と $F(G(g'\circ g))=\varepsilon_{D''}^{-1}g'g\varepsilon_D=F(G(g'))F(G(g))=F(G(g')\circ G(g))$ および $F$ の忠実性から $G$ は関手であり，定義式そのものから $\varepsilon\colon FG\Rightarrow\mathrm{Id}_{\mathcal D}$ は自然同型である．また各 $A\in\Ob\mathcal C$ に対し $\eta_A\colon A\to GFA$ を $F(\eta_A)=\varepsilon_{FA}^{-1}$ となる唯一の射と定めると，充満忠実関手は同型を反映する（演習~\ref{ex:06-s1-iso}）ので $\eta_A$ は同型であり，任意の $f\colon A\to B$ に対し $F(GF(f)\circ\eta_A)=\varepsilon_{FB}^{-1}\circ F(f)\circ\varepsilon_{FA}\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ F(f)=F(\eta_B\circ f)$ となるから $F$ の忠実性より $\eta\colon\mathrm{Id}_{\mathcal C}\Rightarrow GF$ の自然性も従う．\qedhere
 \end{itemize}
-\end{proof}
-
-\begin{example}[関手の例]\label{ex:06-functors}
-\begin{enumerate}
-\item 忘却関手 $\cat{Grp}\to\cat{Set}$（\chref{ch:07}）．
-\item 双対 $V\mapsto V^*$ は反変関手 $\cat{Vect}_\K^\op\to\cat{Vect}_\K$．
-\item 基本群 $\pi_1$（後の \chref{ch:20}）．
-\item $\mathcal C(A,-)\colon\mathcal C\to\cat{Set}$．
-\item 群 $G$（一対象の圏）から $\cat{Vect}_\K$ への関手は $G$ の線形表現にほかならず，表現の間の自然変換は絡作用素（\chref{ch:07} \S\ref{sec:07-2}，後の \chref{ch:23} \S\ref{sec:23-1}）である．
-\end{enumerate}
-\end{example}
-
-\begin{proposition}[自然変換の合成]\label{prop:06-whisker}
-\index{すいちょくごうせい@垂直合成}%
-自然変換 $\alpha\colon F\Rightarrow G$, $\beta\colon G\Rightarrow H$（$\mathcal C\to\mathcal D$）の\textbf{垂直合成} $(\beta\cdot\alpha)_A\defeq\beta_A\circ\alpha_A$ は自然変換 $\beta\cdot\alpha\colon F\Rightarrow H$ である（$\beta\cdot\alpha$ を $\beta\circ\alpha$ とも書く）．関手 $K\colon\mathcal D\to\mathcal E$, $L\colon\mathcal B\to\mathcal C$ について $(K\alpha)_A\defeq K(\alpha_A)$（$KF\Rightarrow KG$），$(\alpha L)_B\defeq\alpha_{LB}$（$FL\Rightarrow GL$）も自然変換である．
-\end{proposition}
-\begin{proof}
-任意の $f\colon A\to B$ に対し $H(f)\circ\beta_A\circ\alpha_A=\beta_B\circ G(f)\circ\alpha_A=\beta_B\circ\alpha_B\circ F(f)$ である．また $K\alpha$ は自然性の等式 $G(f)\circ\alpha_A=\alpha_B\circ F(f)$ の両辺に $K$ を施せば得られ，$\alpha L$ は任意の $h\colon B\to B'$ に対し $f=L(h)$ として自然性を適用すれば従う．
 \end{proof}
 
 \subsection*{\S\ref{sec:06-1} の演習}
