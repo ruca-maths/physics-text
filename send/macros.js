@@ -45,7 +45,7 @@ window.BOOK_MACROS = {
 "\\comm": "[ #1,#2 ]",
 "\\dd": "\\mathop{}\\!\\mathrm{d}",
 "\\defeq": "\\coloneqq",
-"\\defiff": "\\mathrel{:\\!\\Longleftrightarrow}",
+"\\defiff": "\\mathrel{:\\Longleftrightarrow}",
 "\\diam": "\\operatorname{diam}",
 "\\dist": "\\operatorname{dist}",
 "\\dvg": "\\operatorname{div}",
