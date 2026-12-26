@@ -4,64 +4,51 @@
 \[
 \int_Vf(y)\,\dd y=\int_Uf(\Phi(x))\,|\det D\Phi(x)|\,\dd x
 \]
-を証明することである．$|\det D\Phi(x)|$ は，$x$ の近くの微小な立方体が $\Phi$ によって何倍の体積の領域（ほぼ平行体；\chref{ch:02} \S\ref{sec:02-3}）に写るかを表す．本節では，まず線形変換と平行移動の場合を示し，局所化の道具として 1 の分割を準備したうえで，一般の $C^1$ 微分同相に対して\emph{コンパクトな台をもつ連続関数} $f$（$\operatorname{supp}f\defeq\overline{\{f\ne0\}}$ がコンパクト）\index{こんぱくとだい@コンパクト台}\index{だい@台}の変数変換公式を証明する．その後，結果を Jordan 可測集合へ拡張し，極座標・円柱座標・球座標や Gauss 積分へ応用する．$\R^n$ 上のコンパクト台をもつ連続関数の全体を $C_c(\R^n)$ と書き，$\int_{\R^n}f$ は台を含む任意の閉矩形上の積分とする．
+を証明することである．$|\det D\Phi(x)|$ は，$x$ の近くの微小な立方体が $\Phi$ によって何倍の体積の領域（ほぼ平行体；\chref{ch:02} \S\ref{sec:02-3}）に写るかを表す．まず\emph{コンパクトな台をもつ連続関数} $f$（$\operatorname{supp}f\defeq\overline{\{f\ne0\}}$ がコンパクト）\index{こんぱくとだい@コンパクト台}\index{だい@台}について，線形変換，一般の $C^1$ 微分同相の順に公式を証明し，その後 Jordan 可測集合上の積分へ拡張する．$\R^n$ 上のコンパクト台をもつ連続関数の全体を $C_c(\R^n)$ と書き，$\int_{\R^n}f$ は台を含む任意の閉矩形上の積分とする．
 
 \subsection{線形変換}
-
-最も基本的な場合として，アフィン変換 $x\mapsto Tx+b$ による変数変換から出発する．
 
 \begin{theorem}[線形同型による変数変換]\label{thm:03-linear-cov}
 $T\in\GL(n,\R)$, $b\in\R^n$, $f\in C_c(\R^n)$ について
 \[
 \int_{\R^n}f(y)\,\dd y=|\det T|\int_{\R^n}f(Tx+b)\,\dd x .
 \]
-Jordan 可測集合の像の体積については系~\ref{cor:03-linear-jordan} で述べる．
 \end{theorem}
 \begin{proof}
-\emph{平行移動．} まず $T=I_n$ の場合を示す．$f\in C_c(\R^n)$ に対し $g(x)\defeq f(x+b)$ もコンパクト台をもつ連続関数である．$R>0$ を十分大きくとり，$\operatorname{supp}f$ と $\operatorname{supp}g$ がともに $[-R,R]^n$ に含まれるようにする．$R'\defeq R+\max_{1\le k\le n}|b_k|$ とおけば，$[-R',R']^n$ も両方の台を含む．第 $k$ 座標方向で $[-R,R]$ の外で $0$ となる任意の連続関数 $h$ と $b_k\in\R$ に対し，1 変数の置換積分（\chref{ch:01} 系~\ref{cor:01-subst}）により
+\emph{平行移動．} まず $T=I_n$ の場合を示す．$\operatorname{supp}f\subset[-R,R]^n$ となる $R>0$ をとり，$R'\defeq R+\max_{1\le k\le n}|b_k|$ とおく．$[-R,R]$ の外で $0$ となる連続関数 $h\colon\R\to\R$ に対し，1 変数の置換積分（\chref{ch:01} 系~\ref{cor:01-subst}）により
 \[
-\int_{-R'}^{R'}h(x_k+b_k)\,\dd x_k=\int_{-R'+b_k}^{R'+b_k}h(y_k)\,\dd y_k=\int_{-R'}^{R'}h(y_k)\,\dd y_k
+\int_{-R'}^{R'}h(t+b_k)\,\dd t=\int_{-R'+b_k}^{R'+b_k}h(s)\,\dd s=\int_{-R'}^{R'}h(s)\,\dd s
 \]
-が成り立つ（$[-R,R]\subset[-R'+b_k,R'+b_k]\cap[-R',R']$ なので端の区間では被積分関数が $0$ である）．よって Fubini の定理で 1 変数ずつ順に平行移動を適用すれば $\int_{\R^n}f(x+b)\,\dd x=\int_{\R^n}f(y)\,\dd y$ を得る．一般の $T$ については $g(y)\defeq f(y+b)\in C_c(\R^n)$ に $b=0$ の場合を適用すれば
-\begin{align*}
-\int_{\R^n}f(y)\,\dd y
-&=\int_{\R^n}g(y)\,\dd y
-=|\det T|\int_{\R^n}g(Tx)\,\dd x\\
-&=|\det T|\int_{\R^n}f(Tx+b)\,\dd x
-\end{align*}
+である（右の二つの積分区間はともに $[-R,R]$ を含む）．Fubini の定理により座標ごとにこれを適用すれば $\int_{\R^n}f(x+b)\,\dd x=\int_{\R^n}f(y)\,\dd y$ を得る．一般の $T$ については，$g(y)\defeq f(y+b)$ に $b=0$ の場合を適用すれば
+\[
+\int_{\R^n}f(y)\,\dd y=\int_{\R^n}g(y)\,\dd y=|\det T|\int_{\R^n}g(Tx)\,\dd x=|\det T|\int_{\R^n}f(Tx+b)\,\dd x
+\]
 となるので，以下 $b=0$ とする．
 
-\emph{基本行列への分解．} $T=I_n$ なら主張は自明である．$T_1,T_2\in\GL(n,\R)$ について主張が成り立つとき，$h(z)\defeq f(T_1z)$ も $C_c(\R^n)$ に属する（$\operatorname{supp}h=T_1^{-1}(\operatorname{supp}f)$ がコンパクト）から，
+\emph{基本行列への分解．} $T_1,T_2\in\GL(n,\R)$ について主張が成り立つとき，$h(z)\defeq f(T_1z)$ も $C_c(\R^n)$ に属する（$\operatorname{supp}h=T_1^{-1}(\operatorname{supp}f)$ がコンパクト）から，
 \begin{align*}
 \int_{\R^n}f(y)\,\dd y
 &=|\det T_1|\int_{\R^n}h(z)\,\dd z\\
 &=|\det T_1|\,|\det T_2|\int_{\R^n}h(T_2x)\,\dd x
 =|\det(T_1T_2)|\int_{\R^n}f(T_1T_2x)\,\dd x
 \end{align*}
-となり $T_1T_2$ についても成り立つ．可逆行列は基本行列の有限積である（\chref{ch:02} 系~\ref{cor:02-linear-systems}(3)）から，積の個数に関する帰納法により，次の 3 種の基本行列 $E$ について示せばよい（$R>0$ は $\operatorname{supp}f$ と $\operatorname{supp}(f\circ E)$ をともに $[-R,R]^n$ に含むようにとる）：
+となり $T_1T_2$ についても成り立つ．可逆行列は基本行列の有限積である（\chref{ch:02} 系~\ref{cor:02-linear-systems}(3)）から，次の 3 種の基本行列 $E$ について示せばよい．$R>0$ は $\operatorname{supp}f\subset[-R,R]^n$ となるようにとる．
 \begin{enumerate}
 \item[(a)] 二つの座標の入れ替え（$i\ne j$）：$|\det E|=1$．$[-R,R]^n$ 上で Fubini の定理により $x_i$ と $x_j$ の積分順序を交換すれば両辺が一致する．
-\item[(b)] 一つの座標の $c\ne0$ 倍（$x_j\mapsto cx_j$）：$|\det E|=|c|$．$\operatorname{supp}f\subset[-R,R]^n$ となる $R>0$ をとり，$x_j\in[-R/|c|,R/|c|]$，その他の座標は $[-R,R]$ を動く直方体上で積分する．$x_j$ について最初に積分し 1 変数の置換積分 $y_j=cx_j$（\chref{ch:01} 系~\ref{cor:01-subst}）を適用すると，
-\begin{align*}
-c>0\text{ のとき：}\quad
-&\int_{-R/c}^{R/c}f(\dots,cx_j,\dots)\,\dd x_j
-=c^{-1}\int_{-R}^Rf(\dots,y_j,\dots)\,\dd y_j,\\
-c<0\text{ のとき：}\quad
-&\int_{-R/|c|}^{R/|c|}f(\dots,cx_j,\dots)\,\dd x_j
-=c^{-1}\int_R^{-R}f(\dots,y_j,\dots)\,\dd y_j\\
-&\qquad =|c|^{-1}\int_{-R}^Rf(\dots,y_j,\dots)\,\dd y_j
-\end{align*}
-となる．残りの変数で積分して $|c|$ を掛ければ主張を得る．
-\item[(c)] $x_i\mapsto x_i+ax_j$（$i\ne j$）：$\det E=1$．$\operatorname{supp}f\subset[-R,R]^n$ となる $R>0$ をとり，$R'\defeq R+|a|R$ とおく．$x_i\in[-R',R']$，その他の座標は $[-R,R]$ を動く直方体は $\operatorname{supp}f$ と $\operatorname{supp}(f\circ E)$ をともに含み，その他の座標を固定して $x_i$ について最初に積分すれば 1 変数の平行移動不変性から同じ値になる．Fubini の定理で残りの変数について積分すれば主張を得る．
+\item[(b)] 一つの座標の $c\ne0$ 倍（$x_j\mapsto cx_j$）：$|\det E|=|c|$．$x_j$ について最初に積分し，1 変数の置換積分 $y_j=cx_j$ を適用すると
+\[
+\int_{-R/|c|}^{R/|c|}f(\dots,cx_j,\dots)\,\dd x_j=|c|^{-1}\int_{-R}^Rf(\dots,y_j,\dots)\,\dd y_j
+\]
+となる（$c<0$ では積分区間の向きが反転し，$c^{-1}$ の符号と打ち消し合う）．残りの変数で積分して $|c|$ を掛ければよい．
+\item[(c)] $x_i\mapsto x_i+ax_j$（$i\ne j$）：$\det E=1$．$x_i$ が $[-R-|a|R,R+|a|R]$ を，その他の座標が $[-R,R]$ を動く閉矩形は $\operatorname{supp}f$ と $\operatorname{supp}(f\circ E)$ をともに含む．$x_i$ について最初に積分すれば，1 変数の平行移動不変性から両者の積分は一致する．残りの変数で積分すればよい．\qedhere
 \end{enumerate}
 \end{proof}
 
-\subsection{1 の分割}
+\subsection{\texorpdfstring{$C^1$}{C1} 微分同相による変数変換}
 
-一般の $C^1$ 微分同相に対する変数変換公式は，各点の近傍で局所的に分解して証明する．そのために，コンパクト台をもつ関数を有限個の開集合上に台をもつ関数へ分解する道具を用意する．
+一般の $C^1$ 微分同相に対する公式は，次の 1 の分割で局所化して証明する．
 
 \begin{lemma}[連続な 1 の分割]\label{lem:03-partition}
-\index{いちのぶんかつ@1 の分割}%
 $K\subset\R^n$ をコンパクト集合，$\{W_\alpha\}$ を $K$ の開被覆とする．このとき有限個の連続関数 $\psi_1,\dots,\psi_N\colon\R^n\to[0,1]$ と添字 $\alpha_1,\dots,\alpha_N$ で
 \[
 \operatorname{supp}\psi_k\text{ はコンパクトで }\subset W_{\alpha_k},\qquad\forall x\in K\quad\sum_{k=1}^N\psi_k(x)=1
@@ -69,16 +56,8 @@ $K\subset\R^n$ をコンパクト集合，$\{W_\alpha\}$ を $K$ の開被覆と
 を満たすものが存在する．
 \end{lemma}
 \begin{proof}
-$K=\emptyset$ のときは $N=0$（空和）としてよいので，$K\ne\emptyset$ とする．各 $y\in K$ に対し $y\in W_{\alpha(y)}$ となる添字 $\alpha(y)$ を選び，$W_{\alpha(y)}$ が開集合であることから $B(y,4r_y)\subset W_{\alpha(y)}$（したがって $\bar B(y,3r_y)\subset W_{\alpha(y)}$）となる $r_y>0$ をとる．$\{B(y,r_y)\}_{y\in K}$ は $K$ の開被覆なので，コンパクト性より有限部分被覆 $B(y_1,r_1),\dots,B(y_N,r_N)$（$r_k\defeq r_{y_k}$，$\alpha_k\defeq\alpha(y_k)$）がとれる．
-
-$\varphi_k(z)\defeq\max\{0,2r_k-\norm{z-y_k}\}$ とおくと，$\varphi_k\colon\R^n\to[0,\infty)$ は連続で，$\{z\st\varphi_k(z)\ne0\}=B(y_k,2r_k)$ だから $\operatorname{supp}\varphi_k=\bar B(y_k,2r_k)$ はコンパクトかつ $\bar B(y_k,3r_k)\subset W_{\alpha_k}$ に含まれる．各 $x\in K$ はある $B(y_k,r_k)$ に属し $\varphi_k(x)=2r_k-\norm{x-y_k}>r_k>0$ となるので，$\Phi\defeq\sum_{k=1}^N\varphi_k$ は非空コンパクト集合 $K$ 上で連続かつ正値であり，最小値 $m\defeq\min_{x\in K}\Phi(x)>0$ をとる（命題~\ref{prop:03-compact-cont}）．
-
-$\psi_k(z)\defeq\varphi_k(z)/\max\{\Phi(z),m\}$ とおくと，分母は $\R^n$ 上で連続かつ $\ge m>0$ なので $\psi_k$ は連続である．また $0\le\varphi_k(z)\le\Phi(z)\le\max\{\Phi(z),m\}$ より $\psi_k\colon\R^n\to[0,1]$，$\{z\st\psi_k(z)\ne0\}=\{z\st\varphi_k(z)\ne0\}$ より $\operatorname{supp}\psi_k=\bar B(y_k,2r_k)$ はコンパクトで $W_{\alpha_k}$ に含まれる．さらに $x\in K$ では $\Phi(x)\ge m$ なので $\max\{\Phi(x),m\}=\Phi(x)$ となり，$\sum_{k=1}^N\psi_k(x)=\sum_{k=1}^N\varphi_k(x)/\Phi(x)=1$ が成り立つ．
+命題~\ref{prop:03-smooth-pou}(2) の $\psi_k$ は $C^\infty$ 級なので，とくに連続である．
 \end{proof}
-
-\subsection{\texorpdfstring{$C^1$}{C1} 微分同相による変数変換}
-
-定理~\ref{thm:03-linear-cov} および補題~\ref{lem:03-partition} を用いて，本節の主定理を証明する．
 
 \begin{theorem}[$C^1$ 微分同相による変数変換]\label{thm:03-cov}
 \index{へんすうへんかんこうしき@変数変換公式}%
@@ -86,16 +65,22 @@ $U,V\subset\R^n$ を開集合，$\Phi\colon U\to V$ を $C^1$ 微分同相，$f\
 \[
 \int_{\R^n}f(y)\,\dd y=\int_{\R^n}f(\Phi(x))\,|\det D\Phi(x)|\,\dd x .
 \]
-（右辺の被積分関数は $U$ の外で $0$ とする．その台は $\Phi^{-1}(\operatorname{supp}f)$ でコンパクトなので，右辺は連続関数のコンパクト台上の積分である．）
+（右辺の被積分関数は $U$ の外で $0$ とする．）
 \end{theorem}
 \begin{proof}
-次元 $n$ に関する帰納法で示す．証明の骨格は，1 の分割で局所化したのち，各点の近くで $\Phi$ を「第 $n$ 座標だけを動かす変換 $G$」と「第 $n$ 座標を固定して残り $n-1$ 座標を動かす変換 $H$」の合成 $\Phi|_W=H\circ G|_W$ に分解し，$n=1$ の場合と $(n-1)$ 次元の帰納法の仮定へ帰着させることである．「$C^1$ 微分同相 $\Phi\colon U\to V$ について，$V$ 内にコンパクトな台をもつ任意の $f\in C_c(\R^n)$ に対し公式が成り立つ」ことを $\mathrm{CV}(\Phi)$ と書く．なお $\Phi^{-1}\colon V\to U$ が連続なので $\Phi^{-1}(\operatorname{supp}f)\subset U$ はコンパクトであり，$U$ の外で $0$ とおいた $(f\circ\Phi)|\det D\Phi|$ は開集合 $\R^n\setminus\Phi^{-1}(\operatorname{supp}f)$ 上で恒等的に $0$ となる．したがって $\R^n$ 上連続で，その台 $\Phi^{-1}(\operatorname{supp}f)$ はコンパクトである（また $U$ 上で $\det D\Phi(x)\ne0$ が成り立つ）．
+まず，$U$ の外で $0$ とおいた $(f\circ\Phi)|\det D\Phi|$ が $C_c(\R^n)$ に属することを確かめる．$\Phi^{-1}\colon V\to U$ は連続なので $C\defeq\Phi^{-1}(\operatorname{supp}f)$ は $U$ のコンパクト部分集合である．この関数は開集合 $U$ 上で連続，開集合 $\R^n\setminus C$ 上で $0$ であり，$U$ と $\R^n\setminus C$ は $\R^n$ を覆うから，$\R^n$ 上連続で台は $C$ に含まれる．
 
-\emph{(a) 合成．} $\mathrm{CV}(\Phi)$（$\Phi\colon U\to V$）と $\mathrm{CV}(\Psi)$（$\Psi\colon V\to W$）が成り立つとする．$f\in C_c(\R^n)$ で $\operatorname{supp}f\subset W$ のとき，$g(y)\defeq f(\Psi(y))|\det D\Psi(y)|$（$y\in V$），$g(y)\defeq0$（$y\notin V$）とおくと，上の注意より $g\in C_c(\R^n)$ で $\operatorname{supp}g=\Psi^{-1}(\operatorname{supp}f)\subset V$ である．$\mathrm{CV}(\Psi)$ および $\mathrm{CV}(\Phi)$ を順に適用すると
+「$V$ 内にコンパクトな台をもつ任意の $f\in C_c(\R^n)$ に対し公式が成り立つ」ことを $\mathrm{CV}(\Phi)$ と書き，次元 $n$ に関する帰納法で示す．1 の分割で局所化したのち，各点の近くで $\Phi$ を「第 $n$ 座標だけを動かす変換 $G$」と「第 $n$ 座標を固定して残り $n-1$ 座標を動かす変換 $H$」の合成 $H\circ G$ に分解し，$n=1$ の場合と $n-1$ 次元の場合へ帰着させる．
+
+\emph{(a) 合成．} $\mathrm{CV}(\Phi)$（$\Phi\colon U\to V$）と $\mathrm{CV}(\Psi)$（$\Psi\colon V\to W$）が成り立つとする．$f\in C_c(\R^n)$ で $\operatorname{supp}f\subset W$ のとき，$g(y)\defeq f(\Psi(y))|\det D\Psi(y)|$（$y\in V$），$g(y)\defeq0$（$y\notin V$）とおくと，上で確かめたことから $g\in C_c(\R^n)$ で $\operatorname{supp}g\subset\Psi^{-1}(\operatorname{supp}f)\subset V$ である．$\mathrm{CV}(\Psi)$ および $\mathrm{CV}(\Phi)$ を順に適用すると
 \[
 \int_{\R^n}f(z)\,\dd z=\int_{\R^n}g(y)\,\dd y=\int_{\R^n}g(\Phi(x))\,|\det D\Phi(x)|\,\dd x.
 \]
-$x\in U$ では連鎖律 $D(\Psi\circ\Phi)(x)=D\Psi(\Phi(x))D\Phi(x)$ と行列式の乗法性から $g(\Phi(x))|\det D\Phi(x)|=f((\Psi\circ\Phi)(x))|\det D(\Psi\circ\Phi)(x)|$ であり，$x\notin U$ では両辺 $0$ である．よって $\mathrm{CV}(\Psi\circ\Phi)$ が成り立つ．
+$x\in U$ では連鎖律 $D(\Psi\circ\Phi)(x)=D\Psi(\Phi(x))D\Phi(x)$ と行列式の乗法性から
+\[
+g(\Phi(x))\,|\det D\Phi(x)|=f((\Psi\circ\Phi)(x))\,|\det D(\Psi\circ\Phi)(x)|
+\]
+であり，$x\notin U$ では両辺 $0$ である．よって $\mathrm{CV}(\Psi\circ\Phi)$ が成り立つ．
 
 \emph{(b) 局所化．} 各 $x\in U$ に開近傍 $W_x\subset U$ があって $\mathrm{CV}(\Phi|_{W_x}\colon W_x\to\Phi(W_x))$ が成り立つとする．$\Phi(W_x)$ は開集合（系~\ref{cor:03-open-map}）で $V=\Phi(U)$ を覆うので，$f\in C_c(\R^n)$（$\operatorname{supp}f\subset V$）に対し補題~\ref{lem:03-partition} をコンパクト集合 $\operatorname{supp}f$ と開被覆 $\{\Phi(W_x)\}_{x\in U}$ に適用する．得られる $\psi_k\colon\R^n\to[0,1]$ と $x_k\in U$（$k=1,\dots,N$）について $f_k\defeq f\psi_k$ とおくと，$f=\sum_{k=1}^Nf_k$（$\operatorname{supp}f$ の外では両辺 $0$），各 $f_k\in C_c(\R^n)$ は $\operatorname{supp}f_k\subset\operatorname{supp}\psi_k\subset\Phi(W_{x_k})$ を満たす．$\mathrm{CV}(\Phi|_{W_{x_k}})$ により
 \[
@@ -103,27 +88,13 @@ $x\in U$ では連鎖律 $D(\Psi\circ\Phi)(x)=D\Psi(\Phi(x))D\Phi(x)$ と行列�
 \]
 （右辺は $W_{x_k}$ の外で $0$ であり，$U$ の外で $0$ 延長したものと一致する）が成り立ち，$k=1,\dots,N$ で和をとって積分の線形性を用いれば $\mathrm{CV}(\Phi)$ を得る．
 
-\emph{(c) 線形写像・平行移動・座標の置換．} $\Phi(x)=Tx+b$（$T\in\GL(n,\R)$，$b\in\R^n$）のとき $D\Phi(x)=T$ は定数なので，定理~\ref{thm:03-linear-cov} により $\mathrm{CV}(\Phi)$ が成り立つ．とくに座標の置換 $L$ とその逆 $L^{-1}$ について $\mathrm{CV}(L)$ と $\mathrm{CV}(L^{-1})$ が成り立つ．
+\emph{(c) 線形写像・座標の置換．} $\Phi(x)=Tx+b$（$T\in\GL(n,\R)$，$b\in\R^n$）のとき，定理~\ref{thm:03-linear-cov} により $\mathrm{CV}(\Phi)$ が成り立つ．とくに座標の置換について成り立つ．
 
-\emph{(d) $n=1$．} (b) により各点の開区間近傍 $I\subset U$ への制限について $\mathrm{CV}(\Phi|_I)$ を示せばよい．$\Phi$ は $C^1$ 微分同相なので $I$ 上で $\Phi'(t)\ne0$ であり，$\Phi'$ の連続性と中間値の定理から $\Phi'$ の符号は $I$ 上で一定（すべて正またはすべて負）である．したがって $\Phi$ は $I$ 上で狭義単調であり，像 $\Phi(I)$ は開区間である（系~\ref{cor:03-open-map} と中間値の定理）．$f\in C_c(\R)$ で $\operatorname{supp}f\subset\Phi(I)$ とする．$f\equiv0$ なら両辺 $0$ である．$f\not\equiv0$ のとき，コンパクト集合 $\operatorname{supp}f\subset\Phi(I)$ を含む閉区間 $[\alpha,\beta]\subset\Phi(I)$ をとり，$a\defeq\Phi^{-1}(\alpha)$，$b\defeq\Phi^{-1}(\beta)\in I$ とおく．1 変数の置換積分（\chref{ch:01} 系~\ref{cor:01-subst}）により：
-\begin{itemize}
-\item $\Phi'>0$ のとき $a\le b$ かつ $\Phi([a,b])=[\alpha,\beta]$ なので
-\begin{align*}
-\int_\R f(y)\,\dd y
-&=\int_\alpha^\beta f(y)\,\dd y\\
-&=\int_a^b f(\Phi(t))\Phi'(t)\,\dd t
-=\int_\R f(\Phi(t))|\Phi'(t)|\,\dd t .
-\end{align*}
-\item $\Phi'<0$ のとき $b\le a$ かつ $\Phi([b,a])=[\alpha,\beta]$ なので
-\begin{align*}
-\int_\R f(y)\,\dd y
-&=\int_\alpha^\beta f(y)\,\dd y
-=\int_a^b f(\Phi(t))\Phi'(t)\,\dd t\\
-&=\int_b^a f(\Phi(t))(-\Phi'(t))\,\dd t
-=\int_\R f(\Phi(t))|\Phi'(t)|\,\dd t .
-\end{align*}
-\end{itemize}
-（いずれの場合も $\operatorname{supp}(f\circ\Phi)\subset\Phi^{-1}([\alpha,\beta])$ が積分区間に一致する．）
+\emph{(d) $n=1$．} (b) により $U$ が開区間の場合を示せばよい．$\Phi'\ne0$ と $\Phi'$ の連続性から $\Phi'$ の符号は一定であり，$\Phi$ は狭義単調で $V=\Phi(U)$ も開区間である．$\operatorname{supp}f$ を含む閉区間 $[\alpha,\beta]\subset V$ をとり，$a\defeq\Phi^{-1}(\alpha)$，$b\defeq\Phi^{-1}(\beta)$ とおく．1 変数の置換積分（\chref{ch:01} 系~\ref{cor:01-subst}）により
+\[
+\int_\R f(y)\,\dd y=\int_\alpha^\beta f(y)\,\dd y=\int_a^bf(\Phi(t))\Phi'(t)\,\dd t=\int_\R f(\Phi(t))\,|\Phi'(t)|\,\dd t
+\]
+である．最後の等号は，$\Phi'>0$ ならば $a\le b$ なので明らかであり，$\Phi'<0$ ならば $b\le a$ なので，積分区間の向きを入れ替えて生じる符号が $\Phi'$ の符号と打ち消し合う．
 
 \emph{(e) $n-1$ から $n$ へ．} $a\in U$ を固定し，(b) により $a$ のある開近傍 $W_a\subset U$ で $\mathrm{CV}(\Phi|_{W_a})$ を示せばよい．$D\Phi(a)$ は可逆なので第 $n$ 行は $0$ でなく，$\partial_j\Phi_n(a)\ne0$ となる $j$ がある．$j\ne n$ なら第 $j$ 座標と第 $n$ 座標を入れ替える線形同型 $L$（$j=n$ なら $L=\operatorname{id}$）を用いて $\widetilde\Phi\defeq\Phi\circ L$ を考えると，$\partial_n\widetilde\Phi_n(L^{-1}(a))=\partial_j\Phi_n(a)\ne0$ であり，$\Phi=\widetilde\Phi\circ L^{-1}$ なので (a)(c) より，$L^{-1}(a)$ のある開近傍 $W$ 上で $\mathrm{CV}(\widetilde\Phi|_W)$ を示せば $\mathrm{CV}(\Phi|_{L(W)})$ が従う．よって最初から $\partial_n\Phi_n(a)\ne0$ と仮定してよい．
 
@@ -133,20 +104,22 @@ $\mathrm{CV}(G|_W)$：$f\in C_c(\R^n)$ で $\operatorname{supp}f\subset G(W)$ �
 \[
 \int_\R f(x',s)\,\dd s=\int_If(x',\Phi_n(x',t))\,|\partial_n\Phi_n(x',t)|\,\dd t
 \]
-が成り立つ．$x'\notin W'$ のときは $s\mapsto f(x',s)$ も $t\mapsto f(x',G_n(x',t))$ も恒等的に $0$ なので両辺 $0$ である．$|\det DG(x',t)|=|\partial_n\Phi_n(x',t)|$ に注意し，$\operatorname{supp}f$ と $(G|_W)^{-1}(\operatorname{supp}f)$ を含む十分大きい閉矩形上で Fubini の定理を用いて $x'$ について積分すると $\mathrm{CV}(G|_W)$ を得る．
+が成り立つ．$x'\notin W'$ のときは両辺の被積分関数が恒等的に $0$ である．$|\det DG(x',t)|=|\partial_n\Phi_n(x',t)|$ に注意し，$\operatorname{supp}f$ と $(G|_W)^{-1}(\operatorname{supp}f)$ を含む十分大きい閉矩形上で Fubini の定理を用いて $x'$ について積分すると $\mathrm{CV}(G|_W)$ を得る．
 
 $\mathrm{CV}(H)$：$y=(y',y_n)\in G(W)$ について $x=(G|_W)^{-1}(y)$ は $x'=y'$ かつ $\Phi_n(x)=y_n$ を満たすので，$H(y)=(h(y),y_n)$ の形である．その Jacobi 行列は
 \[
 DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'}h\ne0
 \]
-である（\chref{ch:02} 命題~\ref{prop:02-det-examples}(1)）．各 $y_n\in\R$ を固定し，切り口 $G(W)_{y_n}\defeq\{y'\in\R^{n-1}\st(y',y_n)\in G(W)\}$，$\Phi(W)_{y_n}\defeq\{z'\in\R^{n-1}\st(z',y_n)\in\Phi(W)\}$ を考えると，これらは $\R^{n-1}$ の開集合である．$H$ が第 $n$ 座標を保つ全単射 $G(W)\to\Phi(W)$ であることから，$G(W)_{y_n}=\emptyset$ と $\Phi(W)_{y_n}=\emptyset$ は同値（このとき以下の両辺は $0$）であり，非空のときは $y'\mapsto h(y',y_n)$ が $G(W)_{y_n}$ から $\Phi(W)_{y_n}$ への $C^1$ 全単射で導関数 $D_{y'}h(y',y_n)$ が各点で可逆ゆえ，系~\ref{cor:03-open-map} により $C^1$ 微分同相である．$f\in C_c(\R^n)$ が $\operatorname{supp}f\subset\Phi(W)$ を満たせば，各 $y_n\in\R$ について $z'\mapsto f(z',y_n)$ は $\Phi(W)_{y_n}$ 内にコンパクトな台をもつので，$(n-1)$ 次元の帰納法の仮定から
+である（\chref{ch:02} 命題~\ref{prop:02-det-examples}(1)）．各 $y_n\in\R$ を固定し，切り口 $G(W)_{y_n}\defeq\{y'\in\R^{n-1}\st(y',y_n)\in G(W)\}$，$\Phi(W)_{y_n}\defeq\{z'\in\R^{n-1}\st(z',y_n)\in\Phi(W)\}$ を考えると，これらは $\R^{n-1}$ の開集合である．$H$ が第 $n$ 座標を保つ全単射 $G(W)\to\Phi(W)$ であることから，$G(W)_{y_n}=\emptyset$ と $\Phi(W)_{y_n}=\emptyset$ は同値（このとき以下の両辺は $0$）であり，非空のときは $y'\mapsto h(y',y_n)$ が $G(W)_{y_n}$ から $\Phi(W)_{y_n}$ への $C^1$ 全単射で導関数 $D_{y'}h(y',y_n)$ が各点で可逆ゆえ，系~\ref{cor:03-open-map} により $C^1$ 微分同相である．
+
+$f\in C_c(\R^n)$ が $\operatorname{supp}f\subset\Phi(W)$ を満たせば，各 $y_n\in\R$ について $z'\mapsto f(z',y_n)$ は $\Phi(W)_{y_n}$ 内にコンパクトな台をもつので，$(n-1)$ 次元の帰納法の仮定から
 \[
 \int_{\R^{n-1}}f(z',y_n)\,\dd z'=\int_{\R^{n-1}}f(h(y',y_n),y_n)\,|\det D_{y'}h(y',y_n)|\,\dd y'
 \]
 が成り立つ．$|\det D_{y'}h(y',y_n)|=|\det DH(y',y_n)|$ であり，$\operatorname{supp}f$ と $H^{-1}(\operatorname{supp}f)$ を含む十分大きい閉矩形上で $y_n$ について積分し Fubini の定理を用いれば $\mathrm{CV}(H)$ を得る．以上で帰納法が完成する．
 \end{proof}
 
-定理~\ref{thm:03-cov} の幾何学的意味（コンパクト台 $\Phi^{-1}(\operatorname{supp}f)\subset U$ と $\operatorname{supp}f\subset V$ の対応，および小矩形 $Q$ の像の体積比）を図~\ref{fig:03-cov-jacobian-geom} に示す．
+定理~\ref{thm:03-cov} の幾何学的意味を図~\ref{fig:03-cov-jacobian-geom} に示す．
 
 \begin{figure}[htbp]
 \centering
@@ -159,15 +132,15 @@ DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'
     \node[font=\scriptsize,black!75] at (0.55,2.22) {$U$};
     % support Phi^-1(supp f)
     \draw[fill=orange!12,draw=orange!70!black,dashed,thin] plot[smooth cycle,tension=0.75]
-      coordinates {(0.55,0.85) (1.5,0.62) (2.4,0.95) (2.3,2.05) (1.1,2.18)};
+      coordinates {(0.42,0.85) (1.5,0.62) (2.45,0.95) (2.4,2.05) (1.0,2.18)};
     \node[font=\scriptsize,orange!70!black] at (1.5,0.32) {$\Phi^{-1}(\operatorname{supp}f)$};
     % small cube Q around x
-    \fill[blue!22] (1.15,1.15) rectangle (1.8,1.8);
-    \draw[thick,blue!75!black] (1.15,1.15) rectangle (1.8,1.8);
-    \fill[blue!80!black] (1.15,1.15) circle (1.5pt) node[below left,font=\scriptsize] {$x$};
-    \node[font=\scriptsize,blue!75!black] at (1.48,1.47) {$Q$};
-    \draw[->,blue!75!black,thick] (1.15,1.15) -- (1.8,1.15) node[midway,below,font=\scriptsize] {$he_1$};
-    \draw[->,blue!75!black,thick] (1.15,1.15) -- (1.15,1.8) node[midway,left,font=\scriptsize] {$he_2$};
+    \fill[blue!22] (1.4,1.15) rectangle (2.05,1.8);
+    \draw[thick,blue!75!black] (1.4,1.15) rectangle (2.05,1.8);
+    \fill[blue!80!black] (1.4,1.15) circle (1.5pt) node[below left,font=\scriptsize] {$x$};
+    \node[font=\scriptsize,blue!75!black] at (1.73,1.47) {$Q$};
+    \draw[->,blue!75!black,thick] (1.4,1.15) -- (2.05,1.15) node[midway,below,font=\scriptsize] {$he_1$};
+    \draw[->,blue!75!black,thick] (1.4,1.15) -- (1.4,1.8) node[midway,left,font=\scriptsize] {$he_2$};
   \end{scope}
 
   % Arrow Phi
@@ -189,15 +162,18 @@ DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'
     \coordinate (Y1) at (2.15,1.3);
     \coordinate (Y2) at (1.52,1.88);
     \coordinate (Y12) at ($(Y1)+(Y2)-(Y0)$);
-    \coordinate (YC) at ($(Y12)+(0.08,0.06)$);
-    \fill[blue!18] (Y0) to[bend right=8] (Y1) to[bend left=10] (YC) to[bend right=8] (Y2) to[bend left=8] cycle;
-    \draw[thick,blue!75!black] (Y0) to[bend right=8] (Y1) to[bend left=10] (YC) to[bend right=8] (Y2) to[bend left=8] cycle;
+    % Phi(x+h(s,t)) = Y0 + s(0.90,0.18) + t(0.27,0.76) + s^2(-0.04,0.14) + t^2(0.16,-0.02) + st(0.02,0.04)
+    \draw[thick,draw=blue!75!black,fill=blue!18]
+      plot[domain=0:1,samples=20] ({1.25+0.90*\x-0.04*\x*\x},{1.12+0.18*\x+0.14*\x*\x}) --
+      plot[domain=0:1,samples=20] ({2.11+0.29*\x+0.16*\x*\x},{1.44+0.80*\x-0.02*\x*\x}) --
+      plot[domain=1:0,samples=20] ({1.68+0.92*\x-0.04*\x*\x},{1.86+0.22*\x+0.14*\x*\x}) --
+      plot[domain=1:0,samples=20] ({1.25+0.27*\x+0.16*\x*\x},{1.12+0.76*\x-0.02*\x*\x}) -- cycle;
     % Linearized parallelogram Phi(x) + DPhi(x)(Q-x)
     \draw[dashed,red!75!black,thick] (Y0) -- (Y1) -- (Y12) -- (Y2) -- cycle;
     \draw[->,red!75!black,thick] (Y0) -- (Y1);
     \draw[->,red!75!black,thick] (Y0) -- (Y2);
-    \fill[blue!80!black] (Y0) circle (1.5pt) node[below left,font=\scriptsize] {$\Phi(x)$};
-    \draw[thin,blue!75!black] (2.36,1.75) -- (3.75,1.75) node[right,font=\scriptsize] {$\Phi(Q)$};
+    \fill[blue!80!black] (Y0) circle (1.5pt) node[below,font=\scriptsize] {$\Phi(x)$};
+    \draw[thin,blue!75!black] (2.29,1.835) -- (3.75,1.835) node[right,font=\scriptsize] {$\Phi(Q)$};
     \draw[thin,red!75!black] (1.75,1.21) -- (2.05,1.00) -- (3.75,1.00) node[right,font=\scriptsize] {$D\Phi(x)(he_1)$};
     \draw[thin,red!75!black] (1.50,1.95) -- (1.90,2.50) -- (3.75,2.50) node[right,font=\scriptsize] {$D\Phi(x)(he_2)$};
     \node[font=\scriptsize,black!80] at (1.85,-0.42) {体積比 $\displaystyle\frac{|\Phi(Q)|}{|Q|}\longrightarrow|\det D\Phi(x)|\ (h\to 0)$};
@@ -206,57 +182,49 @@ DH=\begin{pmatrix}D_{y'}h&\partial_nh\\0&1\end{pmatrix},\qquad\det DH=\det D_{y'
 \caption{$C^1$ 微分同相 $\Phi\colon U\to V$ による小矩形 $Q$ の像 $\Phi(Q)$（実線）と，点 $\Phi(x)$ における線形化像 $\Phi(x)+D\Phi(x)(Q-x)$（破線の平行体）．体積の拡大率は $|\det D\Phi(x)|$ で与えられる．}\label{fig:03-cov-jacobian-geom}
 \end{figure}
 
-\begin{counterexample}[単射性・絶対値の仮定の必然性]\label{cex:03-cov-hypotheses}
-定理~\ref{thm:03-cov} において，$\Phi$ の単射性（微分同相性）や $|\det D\Phi(x)|$ の絶対値を落とすと等式は成り立たない．
-\begin{enumerate}
-\item \emph{単射性を落とした場合（$2$ 対 $1$ 被覆）：} $n=1$，$U=(-1,1)\setminus\{0\}$，$V=(0,1)$，$\Phi(x)\defeq x^2$ とおく．$\Phi\colon U\to V$ は $C^\infty$ 級の全射かつ各点で $\Phi'(x)=2x\ne0$ であるが，単射ではない（各 $y\in V$ が $x=\pm\sqrt y$ の $2$ 点を原像にもつ）．$f\in C_c(\R)$ を $\operatorname{supp}f\subset(0,1)$，$f\ge0$，$f\not\equiv0$ とすると，コンパクト集合 $\operatorname{supp}f\subset(0,1)$ に対し $\Phi^{-1}(\operatorname{supp}f)\subset U$ もコンパクトであるから，$U$ の外で $0$ 延長した $f(\Phi(x))|\Phi'(x)|$ は $C_c(\R)$ に属する．ここで $y=x^2$ と置換すると，$(-1,0)$ では $|\Phi'(x)|=-2x$ かつ積分区間が $y\colon 1\to 0$ へ反転し，$(0,1)$ では $|\Phi'(x)|=2x$ かつ $y\colon 0\to 1$ となるため（\chref{ch:01} 系~\ref{cor:01-subst}），
-\begin{align*}
-\int_\R f(\Phi(x))\,|\Phi'(x)|\,\dd x
-&=\int_{-1}^0 f(x^2)(-2x)\,\dd x+\int_0^1 f(x^2)(2x)\,\dd x\\
-&=2\int_0^1 f(y)\,\dd y
-=2\int_\R f(y)\,\dd y
-\end{align*}
-となる．$f$ は連続かつ非負で $f\not\equiv0$ ゆえ $\int_\R f(y)\,\dd y>0$ であり，上の左辺 $\int_\R f(\Phi(x))\,|\Phi'(x)|\,\dd x$ は $\int_\R f(y)\,\dd y$ と一致しない．同様に $2$ 次元極座標写像 $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ でも，$\theta$ の範囲を $(0,4\pi)$ に広げると開円板から原点と正の $x$ 軸を除いた領域を $2$ 重に覆い，右辺の積分値は左辺の $2$ 倍になる．
-\item \emph{絶対値を落とした場合（向き反転変換）：} $U=V=\R^n$ 上の鏡映 $\Phi(x_1,x_2,\dots,x_n)\defeq(-x_1,x_2,\dots,x_n)$ は $C^\infty$ 微分同相で，Jacobi 行列は $\operatorname{diag}(-1,1,\dots,1)$ すなわち $\det D\Phi(x)=-1$（定数）である．$f\in C_c(\R^n)$ を $f\ge0$，$f\not\equiv0$ とすると $\int_{\R^n}f(y)\,\dd y>0$ であるが，定理~\ref{thm:03-cov} から
+\begin{counterexample}[単射性と絶対値の必要性]\label{cex:03-cov-hypotheses}
+定理~\ref{thm:03-cov} において，$\Phi$ の単射性や $|\det D\Phi(x)|$ の絶対値を落とすと等式は成り立たない．以下 $f\ge0$，$f\not\equiv0$ とする（したがって $\int f>0$ である）．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{単射性：} $\Phi(x)\defeq x^2$ は $U=(-1,1)\setminus\{0\}$ から $V=(0,1)$ への $C^\infty$ 級の全射で，各点で $\Phi'(x)=2x\ne0$ であるが，2 対 1 である．$\operatorname{supp}f\subset V$ とし，$(-1,0)$ と $(0,1)$ のそれぞれで定理~\ref{thm:03-cov} を適用して加えると
 \[
-\int_{\R^n}f(\Phi(x))\,\det D\Phi(x)\,\dd x
-=-\int_{\R^n}f(\Phi(x))\,|\det D\Phi(x)|\,\dd x
-=-\int_{\R^n}f(y)\,\dd y<0
+\int_\R f(\Phi(x))\,|\Phi'(x)|\,\dd x=2\int_\R f(y)\,\dd y\ne\int_\R f(y)\,\dd y .
 \]
-となり，定理~\ref{thm:03-cov} の左辺 $\int_{\R^n}f(y)\,\dd y$ と符号が反転する．
+\item \emph{絶対値：} $\R^n$ の鏡映 $\Phi(x_1,x_2,\dots,x_n)\defeq(-x_1,x_2,\dots,x_n)$ は $C^\infty$ 微分同相で $\det D\Phi(x)=-1$ である．定理~\ref{thm:03-cov} から
+\[
+\int_{\R^n}f(\Phi(x))\,\det D\Phi(x)\,\dd x=-\int_{\R^n}f(y)\,\dd y
+\]
+となり，符号が反転する．
 \end{enumerate}
 \end{counterexample}
 
 \subsection{Jordan 可測集合への拡張}
 
-定理~\ref{thm:03-cov} を Jordan 可測集合 $E$ 上の積分へ拡張するには，まず像 $\Phi(E)$ が再び Jordan 可測であること，すなわちその境界 $\partial\Phi(E)=\Phi(\partial E)$ が測度零であることを確認する必要がある．その準備として，$C^1$ 写像が測度零のコンパクト集合を測度零集合へ写すことを示す．
+定理~\ref{thm:03-cov} を Jordan 可測集合 $E$ 上の積分へ拡張するには，像 $\Phi(E)$ が再び Jordan 可測であること，すなわち境界 $\partial\Phi(E)$ が測度零であることが必要である．そのために，$C^1$ 写像が測度零のコンパクト集合を測度零集合へ写すことを示す．
+
+以下，空でない集合 $A\subset\R^n$ と $\delta>0$ に対し，$\{x\in\R^n\st d(x,A)<\delta\}$ を $A$ の\textbf{$\delta$-近傍}\index{δきんぼう@$\delta$-近傍}，$\{x\in\R^n\st d(x,A)\le\delta\}$ を $A$ の\textbf{閉 $\delta$-近傍}という（$d(x,A)$ は命題~\ref{prop:03-distance}）．$A$ がコンパクトならば閉 $\delta$-近傍もコンパクトであり，さらに $A$ が開集合 $U$ に含まれるならば，$\delta$ を十分小さくとれば閉 $\delta$-近傍も $U$ に含まれる（命題~\ref{prop:03-distance}）．
 
 \begin{lemma}[$C^1$ 写像による測度零集合の像]\label{lem:03-null-image}
 $U\subset\R^n$ を開集合，$\Phi\colon U\to\R^n$ を $C^1$ 級，$S\subset U$ を測度零のコンパクト集合とすると，$\Phi(S)$ は測度零である．
 \end{lemma}
 \begin{proof}
-非空集合 $A\subset\R^n$ と $\delta>0$ に対し，\textbf{$\delta$-近傍}\index{δきんぼう@$\delta$-近傍}を $\{x\in\R^n\st d(x,A)<\delta\}$，\textbf{閉 $\delta$-近傍}を $\{x\in\R^n\st d(x,A)\le\delta\}$ と書く（$d(x,A)$ は命題~\ref{prop:03-distance}）．$S=\emptyset$ ならば $\Phi(S)=\emptyset$ は自明に測度零なので，$S\ne\emptyset$ とする．命題~\ref{prop:03-distance} により $\delta>0$ を十分小さくとれば $S$ の閉 $\delta$-近傍 $K\defeq\{x\in\R^n\st d(x,S)\le\delta\}$ は $K\subset U$ を満たすコンパクト集合であり，開集合 $\{x\in\R^n\st d(x,S)<\delta\}$ は $S$ と $K^\circ$ の間に含まれる（$S\subset\{d(\cdot,S)<\delta\}\subset K^\circ$）．$\Phi$ が $C^1$ 級ゆえ $M\defeq\max_{x\in K}\norm{D\Phi(x)}$ が定まる（$\norm{\cdot}$ は作用素ノルム）．
+$S\ne\emptyset$ としてよい．$\delta>0$ を，$S$ の閉 $\delta$-近傍 $K$ が $U$ に含まれるようにとり，$M>0$ を $K$ 上で $\norm{D\Phi}\le M$ となるようにとる．
 
-任意の $\varepsilon>0$ をとる．$S$ は測度零なので，総体積 $\sum_{j=1}^m|R_j|<\varepsilon$ を満たす有限個の開矩形 $R_j=\prod_{k=1}^n(a_{jk},b_{jk})$ で覆われる．$h>0$ をとり，各格子点 $p\in\Z^n$ に対する閉立方体 $G_p\defeq h(p+[0,1]^n)$ を考え，各 $j=1,\dots,m$ について $\mathcal Q_j\defeq\{G_p\st G_p\cap S\cap R_j\ne\emptyset\}$ とおく．$\mathcal Q_j$ は有限集合であり，各 $G_p\in\mathcal Q_j$ は $R_j$ と交わるから $\prod_{k=1}^n[a_{jk}-h,b_{jk}+h]$ に含まれ，互いに内部を共有しないので $\sum_{G_p\in\mathcal Q_j}|G_p|\le\prod_{k=1}^n(b_{jk}-a_{jk}+2h)$ が成り立つ．さらに $\eta>0$ をとり，各 $G_p$（中心 $c_p$，辺長 $h$）を同じ中心で辺長 $\ell\defeq(1+\eta)h$ の開立方体 $C_p$ に膨らませると，$G_p\subset C_p$ かつ $|C_p|=(1+\eta)^n|G_p|$ である．よって
-\[
-\sum_{j=1}^m\sum_{G_p\in\mathcal Q_j}|C_p|\le(1+\eta)^n\sum_{j=1}^m\prod_{k=1}^n(b_{jk}-a_{jk}+2h)
-\]
-である．$h,\eta\to+0$ で右辺は $\sum_{j=1}^m|R_j|<\varepsilon$ に収束するから，$h>0$ と $\eta>0$ を十分小さくとれば，この総和が $<\varepsilon$ かつ $\sqrt n\,\ell=\sqrt n\,(1+\eta)h<\delta$ となる．すると $\mathcal Q\defeq\bigcup_{j=1}^m\mathcal Q_j$ に対応する有限個の開立方体 $\{C_i\}_{i=1}^L$ は $S$ を覆い，総体積は $\sum_{i=1}^L|C_i|<\varepsilon$ である．さらに各 $C_i$ はある点 $s\in S$ を含むため，任意の $x\in C_i$ で $d(x,S)\le\norm{x-s}<\operatorname{diam}(C_i)=\sqrt n\,\ell<\delta$ となり，$C_i\subset K^\circ$ が保証される．
+$\varepsilon>0$ を任意にとる．$S$ を総体積 $\sum_{j=1}^m|R_j|<\varepsilon$ の有限個の開矩形 $R_j=\prod_{k=1}^n(a_{jk},b_{jk})$ で覆う（命題~\ref{prop:03-null-examples}(4)）．$h>0$ に対し，格子立方体 $h(p+[0,1]^n)$（$p\in\Z^n$）のうち $S\cap R_j$ と交わるものは $\prod_{k=1}^n[a_{jk}-h,b_{jk}+h]$ に含まれ，互いに内部を共有しないので，その体積の和は $\prod_{k=1}^n(b_{jk}-a_{jk}+2h)$ 以下である．$j$ について加えた $\sum_{j=1}^m\prod_{k=1}^n(b_{jk}-a_{jk}+2h)$ は $h\to+0$ で $\sum_{j=1}^m|R_j|<\varepsilon$ に収束するから，$h$ を小さくとって，この和が $\varepsilon$ より小さく，かつ $\sqrt n\,h<\delta$ となるようにする．$S$ と交わる格子立方体の全体を $C_1,\dots,C_L$ とすると，これらは $S$ を覆い，$\sum_{i=1}^L|C_i|<\varepsilon$ である．
 
-各開立方体 $C_i$（辺長 $\ell$・中心 $c_i$）は凸かつ $K$ に含まれ，任意の $x\in C_i$ で $\norm{x-c_i}<\frac{\sqrt n}{2}\ell<\sqrt n\,\ell$ である．よって平均値不等式から $\norm{\Phi(x)-\Phi(c_i)}\le M\norm{x-c_i}<(M+1)\sqrt n\,\ell$ となり（$M=0$ の場合も厳密不等号が成り立つ），各成分についても $|\Phi_k(x)-\Phi_k(c_i)|<(M+1)\sqrt n\,\ell$ が成り立つ．したがって像 $\Phi(C_i)$ は $\Phi(c_i)$ を中心とする辺長 $2(M+1)\sqrt n\,\ell$ の開立方体に含まれる．これら有限個の開立方体は $\Phi(S)$ を覆い，その総体積は
+各 $C_i$ は $S$ の点を含み，直径 $\sqrt n\,h<\delta$ をもつので $C_i\subset K$ である．$C_i$ は凸なので，中心を $c_i$ とすると平均値不等式（定理~\ref{thm:03-mvi}）により，$x\in C_i$ に対し $\norm{\Phi(x)-\Phi(c_i)}\le M\norm{x-c_i}\le\frac12M\sqrt n\,h$ となる．したがって $\Phi(C_i)$ は $\Phi(c_i)$ を中心とする辺長 $M\sqrt n\,h$ の閉立方体に含まれる．これら $L$ 個の閉立方体は $\Phi(S)$ を覆い，その総体積は
 \[
-\sum_{i=1}^L\bigl(2(M+1)\sqrt n\,\ell\bigr)^n=(2(M+1)\sqrt n)^n\sum_{i=1}^L|C_i|<(2(M+1)\sqrt n)^n\varepsilon
+\sum_{i=1}^L(M\sqrt n\,h)^n=(M\sqrt n)^n\sum_{i=1}^L|C_i|<(M\sqrt n)^n\varepsilon
 \]
-である．$M$ は $\varepsilon$ によらず $\varepsilon>0$ は任意なので，$\Phi(S)$ は測度零である．
+である．$M$ は $\varepsilon$ によらないので，$\Phi(S)$ は測度零である（閉矩形で覆ってもよいことは定義~\ref{def:03-null} による）．
 \end{proof}
 
 \begin{corollary}[低次元からの $C^1$ 像の測度零性]\label{cor:03-lowdim-null}
-$k<n$ とし，開集合 $U\subset\R^k$ 上の $C^1$ 写像 $f\colon U\to\R^n$ をとると，像 $f(U)$ は $\R^n$ で測度零である（とくに曲線・曲面・低次元部分多様体は $\R^n$ における測度零集合であり，さらにコンパクトであれば Jordan 可測で体積 $0$ である）．
+$k<n$ とし，$f\colon U\to\R^n$ を開集合 $U\subset\R^k$ 上の $C^1$ 写像とすると，像 $f(U)$ は $\R^n$ で測度零である．とくに $\R^n$ の $n$ 次元未満の $C^1$ 部分多様体は測度零であり，コンパクトならば Jordan 可測で体積 $0$ である．
 \end{corollary}
 \begin{proof}
-$U=\emptyset$ ならば $f(U)=\emptyset$ は自明に測度零なので $U\ne\emptyset$ とする．各点 $x\in U$ について $\bar B(x,r)\subset U$ となる $r>0$ をとり，有理数の稠密性から $\norm{x-q}<r/4$ を満たす $q\in\Q^k$ と，各 $j$ で $|x_j-q_j|<s/2$ かつ $\frac{\sqrt k}{2}s<3r/4$ を満たす $s\in\Q_{>0}$ を選ぶ．すると閉立方体 $K(q,s)\defeq\prod_{j=1}^k[q_j-s/2,q_j+s/2]$ は $x\in K(q,s)^\circ$ を満たし，任意の $z\in K(q,s)$ について $\norm{z-x}\le\norm{z-q}+\norm{q-x}\le\frac{\sqrt k}{2}s+\frac r4<r$ より $K(q,s)\subset\bar B(x,r)\subset U$ である．$\Q^k\times\Q_{>0}$ は可算なので，$U$ に含まれる有理中心・有理辺長の閉立方体の全体は可算列 $\{K_j\}_{j\ge1}$ で並べられ，$U=\bigcup_{j=1}^\infty K_j$ となる．
+$U$ に含まれる格子立方体 $2^{-m}(p+[0,1]^k)$（$m\ge1$，$p\in\Z^k$）は可算個であり，その和集合は $U$ である（$x\in U$ を含む辺長 $2^{-m}$ の格子立方体は，直径が $\sqrt k\,2^{-m}$ なので，$m$ が大きければ $U$ に含まれる）．よって命題~\ref{prop:03-null-examples}(1) により，このような各立方体 $Q$ について $f(Q)$ が測度零であることを示せばよい．$U\times\R^{n-k}$ 上の $C^1$ 写像 $\tilde f(x,y)\defeq f(x)$ について $f(Q)=\tilde f(Q\times\{0\})$ であり，$Q\times\{0\}$ は $\R^n$ の超平面に含まれるコンパクト集合なので測度零である（命題~\ref{prop:03-null-examples}(2)）．よって補題~\ref{lem:03-null-image} により $f(Q)$ は測度零である．
 
-開集合 $U\times\R^{n-k}\subset\R^n$ 上に $\tilde f(x,y)\defeq f(x)$（$(x,y)\in U\times\R^{n-k}$）と定めると，$\tilde f$ の $x$ に関する偏導関数は $f$ の偏導関数，$y$ に関する偏導関数は $0$ でいずれも連続なので $\tilde f$ は $C^1$ 級である．各 $K_j\times\{0\}\subset U\times\R^{n-k}$ はコンパクト集合であり，$n-k\ge1$ より $\R^n$ の超平面 $\{y_1=0\}$ に含まれるから測度零である（命題~\ref{prop:03-null-examples}(2)）．補題~\ref{lem:03-null-image} より $f(K_j)=\tilde f(K_j\times\{0\})$ は $\R^n$ で測度零，したがって可算和 $f(U)=\bigcup_{j=1}^\infty f(K_j)$ も測度零である（命題~\ref{prop:03-null-examples}(1)）．
+部分多様体 $M$ は，各点の近くで $C^1$ 関数のグラフである（命題~\ref{prop:03-submanifold}(1)）．中心の座標と半径が有理数の開球は可算個なので，$M$ は可算個のこのような局所片で覆われ，測度零である．$M$ がコンパクトならば $\partial M\subset M$ も測度零なので $M$ は Jordan 可測で，$|M|=0$ である（命題~\ref{prop:03-jordan}(3)）．
 \end{proof}
 
 \begin{theorem}[Jordan 可測集合上の変数変換]\label{thm:03-cov-jordan}
@@ -266,72 +234,56 @@ $\Phi\colon U\to V$ を $C^1$ 微分同相，$E\subset U$ を Jordan 可測で $
 \]
 \end{theorem}
 \begin{proof}
-$E=\emptyset$ ならば $\Phi(\emptyset)=\emptyset$ は Jordan 可測で両辺は $0$ なので，$E\ne\emptyset$ とする．$\bar E\subset U$ は $\R^n$ の有界閉集合（$E$ が Jordan 可測で有界）ゆえコンパクトであり，任意の点列が $\bar E$ 内に収束部分列をもつ．$\Phi$ の連続性から $\Phi(\bar E)$ は $\R^n$ でコンパクト，したがって有界かつ閉集合となる．よって $\overline{\Phi(E)}\subset\Phi(\bar E)$ であり，逆に $x\in\bar E$ に収束する $E$ の点列の像が $\Phi(x)$ へ収束することから $\Phi(\bar E)\subset\overline{\Phi(E)}$，すなわち $\Phi(\bar E)=\overline{\Phi(E)}$ を得る．
+$E\ne\emptyset$ としてよい．
 
-また $E^\circ$ は $\R^n$ で開であり $\Phi^{-1}\colon V\to U$ は連続かつ $V$ は開集合なので，$\Phi(E^\circ)=(\Phi^{-1})^{-1}(E^\circ)$ は $\R^n$ で開であり $\Phi(E^\circ)\subset\Phi(E)^\circ$．同様に $\Phi(E)^\circ\subset V$ は開集合で $\Phi$ が連続ゆえ $\Phi^{-1}(\Phi(E)^\circ)$ は $U$（したがって $\R^n$）で開かつ $\Phi^{-1}(\Phi(E)^\circ)\subset\Phi^{-1}(\Phi(E))=E$，よって $\Phi^{-1}(\Phi(E)^\circ)\subset E^\circ$ となるため $\Phi(E^\circ)=\Phi(E)^\circ$ を得る．$\Phi$ の単射性から
+\emph{$\Phi(E)$ の可測性．} $\bar E$ は有界閉集合なのでコンパクトであり，$\Phi(\bar E)$ もコンパクト，とくに閉集合である．よって $\overline{\Phi(E)}\subset\Phi(\bar E)\subset V$ である．また $\Phi^{-1}$ が連続なので $\Phi(E^\circ)$ は開集合であり，$\Phi(E^\circ)\subset\Phi(E)^\circ$ となる．$\Phi$ は単射だから
 \[
-\partial\Phi(E)=\overline{\Phi(E)}\setminus\Phi(E)^\circ=\Phi(\bar E)\setminus\Phi(E^\circ)=\Phi(\bar E\setminus E^\circ)=\Phi(\partial E)
+\partial\Phi(E)\subset\Phi(\bar E)\setminus\Phi(E^\circ)=\Phi(\partial E)
 \]
-が成り立つ．$\partial E\subset\bar E\subset U$ はコンパクトで測度零（$E$ が Jordan 可測）ゆえ，補題~\ref{lem:03-null-image} により $\partial\Phi(E)=\Phi(\partial E)$ は測度零であり，$\Phi(E)\subset\Phi(\bar E)$ は有界なので $\Phi(E)$ は Jordan 可測である．
+である．$\partial E\subset U$ は測度零のコンパクト集合なので，補題~\ref{lem:03-null-image} により $\partial\Phi(E)$ は測度零である．$\Phi(E)$ は有界なので Jordan 可測である．
 
-$f=f^+-f^-$（$f^\pm\defeq\max\{\pm f,0\}\ge0$ は $V$ 上連続）と分解し積分の線形性を用いれば，$f\ge0$ と仮定してよい（なお $f^\pm$ はコンパクト集合 $\Phi(\bar E)$ 上連続ゆえ $\Phi(E)$ 上可積分であり，$(f^\pm\circ\Phi)|\det D\Phi|$ も $\bar E$ 上連続ゆえ $E$ 上可積分である）．
+\emph{等式．} $F(x)\defeq f(\Phi(x))\,|\det D\Phi(x)|$（$x\in U$）とおく．$F$ は $\bar E$ 上，$f$ は $\Phi(\bar E)$ 上で連続なので，両辺の積分は存在する（命題~\ref{prop:03-jordan}(2)）．$E$ は空でなく有界であり，$\R^n$ は連結（命題~\ref{prop:03-conn-path}(1)）なので，$\partial E\ne\emptyset$ である（$\partial E=\emptyset$ ならば $\R^n$ は空でない開集合 $E^\circ$ と $\R^n\setminus\bar E$ に分かれる）．$\delta_0>0$ を $\partial E$ の閉 $\delta_0$-近傍 $K$ が $U$ に含まれるようにとり，$M\defeq\max_K|F|$ とおく．
 
-$\delta>0$ について
+$\varepsilon>0$ を任意にとり，$\partial E$ を総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_m$ で覆う（命題~\ref{prop:03-null-examples}(4)）．$0<2\delta\le\delta_0$ を，$\partial E$ の閉 $2\delta$-近傍が $\bigcup_jR_j$ に含まれるようにとり，
 \[
-\chi_\delta(x)\defeq\max\{0,1-d(x,\bar E)/\delta\},\qquad\psi_\delta(x)\defeq\min\{1,d(x,\R^n\setminus E^\circ)/\delta\}
+\theta(x)\defeq\min\{1,\max\{0,\,2-d(x,\partial E)/\delta\}\},\qquad\psi\defeq(1-\theta)\1_E
 \]
-とおく（$E^\circ=\emptyset$ のときは $\psi_\delta\equiv0$ とする．また $E$ は有界ゆえ $\R^n\setminus E^\circ\ne\emptyset$ である）．命題~\ref{prop:03-distance} より $\chi_\delta,\psi_\delta$ は $\R^n$ 上連続で，$0\le\psi_\delta\le\1_{E^\circ}\le\1_E\le\1_{\bar E}\le\chi_\delta\le1$ を満たす．
+とおく．$\theta\colon\R^n\to[0,1]$ は連続で，$\operatorname{supp}\theta$ は $\partial E$ の閉 $2\delta$-近傍に含まれ，$\partial E$ の $\delta$-近傍では $\theta=1$ である．$\psi$ も $\R^n$ 上連続である．実際，$\psi$ は $\partial E$ の $\delta$-近傍で $0$ であり，$\R^n\setminus\partial E=E^\circ\cup(\R^n\setminus\bar E)$ 上では $\1_E$ が局所的に定数である．また $\operatorname{supp}\psi\subset\bar E$ である．
 
-ここで $\partial E$ の閉 $\delta$-近傍を $N_\delta\defeq\{x\in\R^n\st d(x,\partial E)\le\delta\}$ とおくと（$E$ は非空有界ゆえ $\partial E\ne\emptyset$），$\operatorname{supp}(\chi_\delta-\psi_\delta)\subset N_\delta$ が成り立つ．実際，$N_\delta$ は閉集合なので，$\chi_\delta(x)-\psi_\delta(x)>0$ なる任意の $x\in\R^n$ について $x\in N_\delta$ を示せばよい：
-\begin{itemize}
-\item $E^\circ=\emptyset$ のとき，$\psi_\delta\equiv0$ かつ $\bar E=\bar E\setminus E^\circ=\partial E$ であるから，$\chi_\delta(x)>0\iff d(x,\bar E)<\delta\iff d(x,\partial E)<\delta$ であり $x\in N_\delta$．
-\item $E^\circ\ne\emptyset$ のとき，$\chi_\delta(x)-\psi_\delta(x)>0$ は $\chi_\delta(x)>0$（すなわち $d(x,\bar E)<\delta$）かつ $\psi_\delta(x)<1$（すなわち $d(x,\R^n\setminus E^\circ)<\delta$）を含意する．よって $\norm{x-p}<\delta$ なる $p\in\bar E$ と $\norm{x-q}<\delta$ なる $q\in\R^n\setminus E^\circ$ がとれる．$t_*\defeq\sup\{t\in[0,1]\st (1-t)p+tq\in\bar E\}$ とおき $w\defeq(1-t_*)p+t_*q$ とすると，$\bar E$ が閉集合ゆえ $w\in\bar E$ である．一方，$t_*=1$ なら $w=q\notin E^\circ$ であり，$t_*<1$ なら任意の $t\in(t_*,1]$ について $(1-t)p+tq\notin\bar E\supset E^\circ$ なので $t\to t_*^+$ として $w\in\overline{\R^n\setminus E^\circ}=\R^n\setminus E^\circ$ を得る．したがって $w\in\bar E\setminus E^\circ=\partial E$ であり，凸性から $\norm{x-w}\le(1-t_*)\norm{x-p}+t_*\norm{x-q}<\delta$，よって $d(x,\partial E)\le\norm{x-w}<\delta$ となり $x\in N_\delta$．
-\end{itemize}
-
-コンパクト集合 $\bar E\subset U$ に対し，命題~\ref{prop:03-distance} により $\delta_0>0$ を十分小さくとれば，閉 $\delta_0$-近傍 $\bar E_{\delta_0}\defeq\{x\in\R^n\st d(x,\bar E)\le\delta_0\}$ は $U$ のコンパクト部分集合となる．任意の $\delta\in(0,\delta_0]$ について，$\operatorname{supp}\chi_\delta\subset\bar E_\delta\subset\bar E_{\delta_0}\subset U$，および $\operatorname{supp}\psi_\delta\subset\bar E\subset\bar E_{\delta_0}\subset U$ はいずれもコンパクトであり，$\partial E\subset\bar E$ より $N_\delta\subset N_{\delta_0}\subset\bar E_{\delta_0}\subset U$ もコンパクトである．
-
-任意の $\varepsilon>0$ に対し，$\partial E$ は測度零なので総体積 $<\varepsilon$ の有限個の開矩形 $R_1,\dots,R_m$ で覆える．その和 $W\defeq\bigcup_{j=1}^m R_j$ は $\partial E$ を含む開集合なので，命題~\ref{prop:03-distance} により $\delta\in(0,\delta_0]$ を十分小さくとれば $N_\delta\subset W$ となる．$0\le\chi_\delta-\psi_\delta\le1$ と $\operatorname{supp}(\chi_\delta-\psi_\delta)\subset N_\delta\subset W$ から
+$f\cdot(\psi\circ\Phi^{-1})$ と $|f|\cdot(\theta\circ\Phi^{-1})$ は，$V$ の外で $0$ とおけば，$V$ 内にコンパクトな台をもつ連続関数である．定理~\ref{thm:03-cov} により
 \[
-\int_{\R^n}(\chi_\delta-\psi_\delta)\,\dd x\le\sum_{j=1}^m|R_j|<\varepsilon
+\int_{\R^n}f\cdot(\psi\circ\Phi^{-1})=\int_{\R^n}F\psi,\qquad\int_{\R^n}|f|\cdot(\theta\circ\Phi^{-1})=\int_{\R^n}|F|\theta
 \]
-が成り立つ．$F(x)\defeq f(\Phi(x))|\det D\Phi(x)|\ge0$（$x\in U$）とおく（$U$ の外では $F\chi_\delta,F\psi_\delta$ は $0$ 延長され，$C_c(\R^n)$ に属する）．$\psi_\delta\le\1_E\le\chi_\delta$ と $F\ge0$ から
-\begin{align*}
-\int_{\R^n}F\psi_\delta&\le\int_EF\le\int_{\R^n}F\chi_\delta,\\
-\int_{\R^n}F(\chi_\delta-\psi_\delta)&\le\Bigl(\max_{N_\delta}F\Bigr)\int_{\R^n}(\chi_\delta-\psi_\delta)\le\varepsilon\max_{N_{\delta_0}}F .
-\end{align*}
-一方，$g_\delta\defeq f\cdot(\chi_\delta\circ\Phi^{-1})$，$h_\delta\defeq f\cdot(\psi_\delta\circ\Phi^{-1})$（$V$ の外で $0$）はそれぞれ $\Phi(\operatorname{supp}\chi_\delta)\subset V$，$\Phi(\operatorname{supp}\psi_\delta)\subset V$ 内にコンパクトな台をもつ $C_c(\R^n)$ の元である．定理~\ref{thm:03-cov} を $g_\delta,h_\delta$ に適用すると $\int_{\R^n}F\chi_\delta=\int_{\R^n}g_\delta$，$\int_{\R^n}F\psi_\delta=\int_{\R^n}h_\delta$ であり，$f\ge0$ と $h_\delta\le f\1_{\Phi(E)}\le g_\delta$（$V$ 上で $\1_E\circ\Phi^{-1}=\1_{\Phi(E)}$）から
+である．$\1_E-\psi=\theta\1_E$ であり，$V$ 上で $\1_{\Phi(E)}=\1_E\circ\Phi^{-1}$ だから，$\int_EF$ と $\int_{\R^n}F\psi$ の差，$\int_{\Phi(E)}f$ と $\int_{\R^n}f\cdot(\psi\circ\Phi^{-1})$ の差は，いずれも絶対値が $\int_{\R^n}|F|\theta$ 以下である．したがって
 \[
-\int_{\R^n}F\psi_\delta\le\int_{\Phi(E)}f\le\int_{\R^n}F\chi_\delta
+\Bigl|\int_{\Phi(E)}f-\int_EF\Bigr|\le2\int_{\R^n}|F|\theta\le2M\sum_{j=1}^m|R_j|\le2M\varepsilon
 \]
-を得る．よって $\int_EF$ と $\int_{\Phi(E)}f$ はともに長さ $\le\varepsilon\max_{N_{\delta_0}}F$ の閉区間 $\bigl[\int_{\R^n}F\psi_\delta,\int_{\R^n}F\chi_\delta\bigr]$ に属し，$\bigl|\int_{\Phi(E)}f-\int_EF\bigr|\le\varepsilon\max_{N_{\delta_0}}F$ である．$\delta_0$（したがって $\max_{N_{\delta_0}}F$）は $\varepsilon$ によらないので，$\varepsilon\to+0$ として求める等式を得る．
+となる．$M$ は $\varepsilon$ によらないので，求める等式を得る．
 \end{proof}
 
 \begin{corollary}\label{cor:03-linear-jordan}
-$T\in\GL(n,\R)$, $b\in\R^n$ とする．Jordan 可測集合 $E$ について $T(E)+b$ は Jordan 可測で $|T(E)+b|=|\det T|\,|E|$．
+$T\in\GL(n,\R)$, $b\in\R^n$ とする．Jordan 可測集合 $E$ について $T(E)+b$ は Jordan 可測で $|T(E)+b|=|\det T|\,|E|$．とくに，一次独立な $a_1,\dots,a_n\in\R^n$ の張る平行体 $\{\sum_jt_ja_j\st0\le t_j\le1\}$ の体積は $|\det(a_1,\dots,a_n)|$ である．
 \end{corollary}
 \begin{proof}
-$E$ は有界なので $\bar E\subset\R^n$ はコンパクトである．$\Phi(x)\defeq Tx+b$ は逆写像 $y\mapsto T^{-1}(y-b)$ をもつ $\R^n$ 上の $C^1$ 微分同相であり $D\Phi(x)=T$ である．よって定理~\ref{thm:03-cov-jordan} を $U=V=\R^n$，$f\equiv1$ に適用すれば，$T(E)+b=\Phi(E)$ は Jordan 可測で $|T(E)+b|=\int_{\Phi(E)}1\,\dd y=\int_E|\det T|\,\dd x=|\det T|\,|E|$ を得る．
+定理~\ref{thm:03-cov-jordan} を $U=V=\R^n$，$\Phi(x)=Tx+b$，$f\equiv1$ に適用する．後半は $E=[0,1]^n$，$T=(a_1,\dots,a_n)$，$b=0$ の場合である．
 \end{proof}
 
-\begin{remark}[Riemann 積分版の限界と Lebesgue 積分への動機]\label{rem:03-cov-lebesgue}
-定理~\ref{thm:03-cov-jordan} では，領域 $E$ が Jordan 可測（$\partial E$ が測度零）であること，および閉包 $\bar E$ が $U$ に含まれるコンパクト集合であることを仮定している．また，次小節の極座標・球座標や Gauss 積分のように $\det D\Phi=0$ となる点や非有界領域を含む場合は，そのつど特異点・境界を除いたコンパクトな近似領域で定理を適用し，極限をとる操作（およびその極限の正当化）が必要となる．Riemann 積分では極限と積分の交換に強い仮定を要するため，より広い可測集合・可積分関数に対して単調収束定理や一般の変数変換公式が成り立つ Lebesgue 積分（\chref{ch:08}）が不可欠になる．
+\begin{remark}[退化する変換・非有界領域]\label{rem:03-cov-lebesgue}
+定理~\ref{thm:03-cov-jordan} は $\bar E\subset U$ を仮定するので，次小節の極座標のように境界で退化する変換や，Gauss 積分のような非有界領域には，コンパクトな近似領域で適用してから極限をとる．$V$ 上の連続関数 $f$ が非負または絶対可積分ならば，$U$, $V$ 全体で公式が成り立つ（命題~\ref{prop:03-improper-rn}(2)）．Lebesgue 積分（\chref{ch:08}）では，測度零集合を除いた開集合上で公式を直接使うことができ，極限と積分の交換も単調収束定理などで扱える．
 \end{remark}
 
 \subsection{座標変換の例と Gauss 積分}
 
-定理~\ref{thm:03-cov-jordan} を代表的な曲線座標（極座標・円柱座標・球座標）に適用し，続いてその応用として Gauss 積分および $n$ 次元動径積分公式を導く．
-
 \begin{example}[極座標]\label{ex:03-polar}
 \index{きょくざひょう@極座標}%
-$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2\setminus\{(x,0)\st x\ge0\}$ への $C^\infty$ 微分同相で $\det D\Phi=r$．$0<\varepsilon<R$, $0<\eta<\pi$ と $D_R$ 上の連続関数 $f$ について，$\varepsilon<R/2$ として $E=[\varepsilon,R-\varepsilon]\times[\eta,2\pi-\eta]$ に，開円板から半直線を除いた開集合 $V=D_R^\circ\setminus\{(x,0)\st x\ge0\}$ 上で定理~\ref{thm:03-cov-jordan} を適用し，$\varepsilon,\eta\to0$ とすると（$D_R$ と $\Phi(E)$ の差の体積 $\to0$ で，$f$ は $D_R$ 上有界）
-\[
-\int_{D_R}f=\int_0^R\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,r\,\dd\theta\,\dd r .
-\]
-\end{example}
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から $\R^2\setminus\{(x,0)\st x\ge0\}$ への $C^\infty$ 微分同相で $\det D\Phi=r$．$r=0$ では $\det D\Phi=0$ となり，$\theta=0$ と $\theta=2\pi$ の像は重なるので，原点と半直線 $\{(x,0)\st x\ge0\}$ を除いて考える．
 
-\begin{remark}[特異点・半直線の除外]
-極座標では $r=0$ で $\det D\Phi=0$ かつ偏角 $\theta$ が定まらず，$\theta=0,2\pi$ で半直線 $\{(x,0)\st x\ge0\}$ が重複するため，$\R^2$ 全体では微分同相にならない．しかし原点や半直線（後述の球座標では半平面）は測度零の集合であり積分の値を変えないため，それらを除いた開集合上で定理~\ref{thm:03-cov-jordan} を適用して極限をとることで円板・球全体の積分公式が得られる．
-\end{remark}
+円板 $D_R\defeq\{(x,y)\in\R^2\st x^2+y^2\le R^2\}$ 上の連続関数 $f$ をとる．$0<\varepsilon<R/2$, $0<\eta<\pi/2$ に対し，$U=(0,R)\times(0,2\pi)$，$E=[\varepsilon,R-\varepsilon]\times[\eta,2\pi-\eta]$ として定理~\ref{thm:03-cov-jordan} を適用する．$D_R\setminus\Phi(E)$ は，半径 $\varepsilon$ の円板，幅 $\varepsilon$ の円環 $\{R-\varepsilon\le\norm x\le R\}$，矩形 $\{|x|\le R,\ |y|\le R\sin\eta\}$ の和に含まれる．円板の面積は半径の 2 乗に比例する（系~\ref{cor:03-linear-jordan}）ので，$D_R\setminus\Phi(E)$ の面積は $\varepsilon,\eta\to+0$ で $0$ に収束する．$f$ は有界なので，極限をとって
+\[
+\int_{D_R}f=\int_0^R\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,r\,\dd\theta\,\dd r
+\]
+を得る．
+\end{example}
 
 \begin{example}[円柱座標]\label{ex:03-cylindrical}
 \index{えんちゅうざひょう@円柱座標}%
@@ -344,27 +296,27 @@ $\Phi(r,\theta,z)=(r\cos\theta,r\sin\theta,z)$ は $(0,\infty)\times(0,2\pi)\tim
 
 \begin{example}[球座標]
 \index{きゅうざひょう@球座標}%
-$\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ について $\det D\Phi=r^2\sin\theta$（演習~\ref{ex:03-s7-spherical}）．$(0,\infty)\times(0,\pi)\times(0,2\pi)$ 上で微分同相（像は $\R^3$ から半平面 $\{y=0,x\ge0\}$ を除いた集合）であり，例~\ref{ex:03-polar} と同様に（$r\in[\varepsilon,R-\varepsilon]$ に制限して開集合上で定理を適用し極限をとる）球 $B_R$ 上の連続関数 $f$ について
+$\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ について $\det D\Phi=r^2\sin\theta$（演習~\ref{ex:03-s7-spherical}）．$(0,\infty)\times(0,\pi)\times(0,2\pi)$ 上で微分同相（像は $\R^3$ から半平面 $\{y=0,x\ge0\}$ を除いた集合）であり，例~\ref{ex:03-polar} と同様に（除く部分は，原点の小球，外側の薄い球殻，$z$ 軸のまわりの細い円柱，薄い板 $\{|y|\le\delta\}$ で覆う），球 $B_R\defeq\bar B(0,R)\subset\R^3$ 上の連続関数 $f$ について
 \[
 \int_{B_R}f=\int_0^R\int_0^\pi\int_0^{2\pi}f(\Phi(r,\theta,\phi))\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r .
 \]
 とくに $|B_R|=\frac43\pi R^3$．
 \end{example}
 
-極座標および球座標における Jacobian\index{Jacobian@Jacobian} $|\det D\Phi|$ の幾何学的意味（有限な幅 $\Delta r,\Delta\theta,\Delta\phi$ をもつ矩形の像の体積比）を図~\ref{fig:03-jacobian-coords} に示す．ここで $r\,\dd\theta\,\dd r$ や $r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r$ は「無限小体積要素」ではなく，あくまで変数変換公式における Jacobian と積分記号の一部として解釈する．
+極座標と球座標における $|\det D\Phi|$ の幾何学的意味を図~\ref{fig:03-jacobian-coords} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
   \begin{scope}[shift={(0,0)}]
     \node[font=\small\bfseries] at (1.8,2.65) {(左) 極座標 $\Phi(r,\theta)$};
-    \draw[->,black!50] (-0.2,-0.5) -- (1.5,-0.5) node[right,font=\scriptsize] {$r$};
+    \draw[->,black!50] (-0.2,-0.5) -- (1.6,-0.5) node[right,font=\scriptsize] {$r$};
     \draw[->,black!50] (0,-0.7) -- (0,1.6) node[above,font=\scriptsize] {$\theta$};
-    \fill[blue!18] (0.45,0.35) rectangle (1.05,1.05);
-    \draw[thick,blue!75!black] (0.45,0.35) rectangle (1.05,1.05);
-    \node[font=\scriptsize,blue!75!black] at (0.75,0.12) {$\Delta r$};
-    \node[font=\scriptsize,blue!75!black] at (-0.25,0.7) {$\Delta\theta$};
-    \draw[->,thick] (1.35,0.7) -- (2.15,0.7) node[midway,above,font=\scriptsize] {$\Phi$};
+    \fill[blue!18] (0.75,0.35) rectangle (1.35,1.05);
+    \draw[thick,blue!75!black] (0.75,0.35) rectangle (1.35,1.05);
+    \node[font=\scriptsize,blue!75!black] at (1.05,0.12) {$\Delta r$};
+    \node[font=\scriptsize,blue!75!black] at (0.42,0.7) {$\Delta\theta$};
+    \draw[->,thick] (1.6,0.7) -- (2.3,0.7) node[midway,above,font=\scriptsize] {$\Phi$};
     \begin{scope}[shift={(2.6,-0.5)}]
       \draw[->,black!50] (-0.3,0) -- (2.4,0) node[right,font=\scriptsize] {$x$};
       \draw[->,black!50] (0,-0.3) -- (0,2.2) node[above,font=\scriptsize] {$y$};
@@ -404,13 +356,13 @@ $\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ 
     % Non-overlapping edge labels
     \node[font=\scriptsize,blue!75!black,above left=1pt] at ($(P1)!0.55!(P2)$) {$\Delta r$};
     \node[font=\scriptsize,blue!75!black,above right=0pt] at ($(P2)!0.45!(Q2)$) {$r\sin\theta\,\Delta\phi$};
-    \node[font=\scriptsize,blue!75!black,below right=0pt] at ($(P3)!0.65!(P4)$) {$r\Delta\theta$};
+    \node[font=\scriptsize,blue!75!black,right=1pt] at ($(Q2)!0.5!(Q3)$) {$r\Delta\theta$};
   \end{scope}
 \end{tikzpicture}
-\caption{変数変換の Jacobian の幾何学的解釈．(左) 極座標写像 $\Phi(r,\theta)$ による矩形から扇形（面積比 $r$）への変換．(右) 球座標における直方体の像の 3 辺（体積比 $r^2\sin\theta$）の構成．}\label{fig:03-jacobian-coords}
+\caption{$|\det D\Phi|$ の幾何学的意味．(左) 極座標では，2 辺 $\Delta r,\Delta\theta$ の小さな矩形の像は，2 辺がほぼ $\Delta r,r\Delta\theta$ の図形で，面積比はほぼ $r$ である．(右) 球座標では，3 辺 $\Delta r,\Delta\theta,\Delta\phi$ の小さな直方体の像の 3 辺はほぼ $\Delta r,r\Delta\theta,r\sin\theta\,\Delta\phi$ で，体積比はほぼ $r^2\sin\theta$ である．}\label{fig:03-jacobian-coords}
 \end{figure}
 
-次に，例~\ref{ex:03-polar} の代表的な応用として Gauss 積分とその一般化を示す．
+1 次元の Gauss 積分の値は，\chref{ch:01} 系~\ref{cor:01-gauss-1d} では Gamma 関数から求めた．極座標を用いると，次のように直接計算できる．
 
 \begin{theorem}[Gauss 積分]\label{thm:03-gauss-integral}
 \index{Gaussせきぶん@Gauss 積分}%
@@ -420,23 +372,15 @@ $\Phi(r,\theta,\phi)=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta)$ 
 \end{gather*}
 \end{theorem}
 \begin{proof}
-$R>0$ に対し $I(R)\defeq\int_{-R}^R e^{-x^2}\,\dd x$ とおくと，Fubini の定理から
+$I(R)\defeq\int_{-R}^R e^{-x^2}\,\dd x$ とおくと，Fubini の定理から $\int_{[-R,R]^n}e^{-\norm x^2}\,\dd x=I(R)^n$ である．$n=2$ のとき，$D_R\subset[-R,R]^2\subset D_{\sqrt2\,R}$ で被積分関数は正であり，例~\ref{ex:03-polar} により
 \[
-\int_{[-R,R]^2}e^{-(x^2+y^2)}\,\dd x\,\dd y=\Bigl(\int_{-R}^R e^{-x^2}\,\dd x\Bigr)\Bigl(\int_{-R}^R e^{-y^2}\,\dd y\Bigr)=I(R)^2.
+\int_{D_\rho}e^{-\norm x^2}\,\dd x=\int_0^\rho\int_0^{2\pi}e^{-r^2}r\,\dd\theta\,\dd r=\pi(1-e^{-\rho^2})\qquad(\rho>0)
 \]
-被積分関数は正であり，$D_R\subset[-R,R]^2\subset D_{\sqrt2\,R}$（$(x,y)\in[-R,R]^2$ ならば $x^2+y^2\le 2R^2$）である．任意の $\rho>0$ について例~\ref{ex:03-polar} により
-\begin{align*}
-\int_{D_\rho}e^{-\norm x^2}\,\dd x
-&=\int_0^\rho\int_0^{2\pi}e^{-r^2}r\,\dd\theta\,\dd r\\
-&=2\pi\Bigl[-\frac12 e^{-r^2}\Bigr]_0^\rho=\pi(1-e^{-\rho^2})
-\end{align*}
-であるから，積分の単調性より
-\begin{align*}
-\pi(1-e^{-R^2})
-&=\int_{D_R}e^{-\norm x^2}\,\dd x\le I(R)^2\\
-&\le\int_{D_{\sqrt2\,R}}e^{-\norm x^2}\,\dd x=\pi(1-e^{-2R^2})
-\end{align*}
-を得る．$R\to\infty$ で両端が $\pi$ へ収束するため，はさみうちの原理から $I(R)^2\to\pi$ となり，$I(R)>0$ より $I(R)\to\sqrt\pi$，すなわち $\int_{-\infty}^\infty e^{-x^2}\,\dd x=\sqrt\pi$ である．一般の $n\ge1$ 次元では Fubini の定理より $\int_{[-R,R]^n}e^{-\norm x^2}\,\dd x=\prod_{j=1}^n\int_{-R}^R e^{-x_j^2}\,\dd x_j=I(R)^n\to\pi^{n/2}$ となる．
+であるから，
+\[
+\pi(1-e^{-R^2})\le I(R)^2\le\pi(1-e^{-2R^2})
+\]
+を得る．$I(R)>0$ なので，$R\to\infty$ として $I(R)\to\sqrt\pi$，したがって $I(R)^n\to\pi^{n/2}$ となる．
 \end{proof}
 
 \begin{corollary}[1 次項付き一般化 Gauss 積分]\label{cor:03-gauss-linear}
@@ -447,17 +391,11 @@ $R>0$ に対し $I(R)\defeq\int_{-R}^R e^{-x^2}\,\dd x$ とおくと，Fubini �
 が成り立つ．
 \end{corollary}
 \begin{proof}
-正定値実対称行列 $A$ は可逆であり，$x_0\defeq A^{-1}b$ とおいて展開すると，$A^{\mathsf T}=A$ および $Ax_0=b$ から
+$x_0\defeq A^{-1}b$ とおくと，$A^{\mathsf T}=A$ と $Ax_0=b$ から
 \[
--\tfrac12(x-x_0)^{\mathsf T}A(x-x_0)+\tfrac12 b^{\mathsf T}A^{-1}b=-\tfrac12 x^{\mathsf T}Ax+b\cdot x
+-\tfrac12x^{\mathsf T}Ax+b\cdot x=-\tfrac12(x-x_0)^{\mathsf T}A(x-x_0)+\tfrac12b^{\mathsf T}A^{-1}b
 \]
-を得る（平方完成）．Cholesky 分解 $A=C^{\mathsf T}C$（\chref{ch:02} 定理~\ref{thm:02-posdef}，$C\in\GL(n,\R)$，$\det A=(\det C)^2$ ゆえ $|\det C|=(\det A)^{1/2}$）を用いてアフィン $C^1$ 微分同相 $\Phi\colon\R^n\to\R^n$，$\Phi(y)\defeq x_0+\sqrt2\,C^{-1}y$ を定義する．すると $|\det D\Phi(y)|=2^{n/2}|\det C|^{-1}=2^{n/2}(\det A)^{-1/2}$ であり，
-\begin{align*}
-\tfrac12(\Phi(y)-x_0)^{\mathsf T}A(\Phi(y)-x_0)
-&=\tfrac12(\sqrt2\,C^{-1}y)^{\mathsf T}(C^{\mathsf T}C)(\sqrt2\,C^{-1}y)\\
-&=y^{\mathsf T}y=\norm y^2
-\end{align*}
-が成り立つ．被積分関数は非負連続なので命題~\ref{prop:03-improper-rn}(2) により $\Phi$ で変数変換でき，定数因子 $e^{\frac12 b^{\mathsf T}A^{-1}b}$ を外に出して定理~\ref{thm:03-gauss-integral} を適用すれば
+である（平方完成）．$A=C^{\mathsf T}C$（$C\in\GL(n,\R)$；\chref{ch:02} 定理~\ref{thm:02-posdef}）と書くと $|\det C|=(\det A)^{1/2}$ である．$\R^n$ の $C^1$ 微分同相 $\Phi(y)\defeq x_0+\sqrt2\,C^{-1}y$ について $|\det D\Phi(y)|=2^{n/2}(\det A)^{-1/2}$，$\frac12(\Phi(y)-x_0)^{\mathsf T}A(\Phi(y)-x_0)=\norm y^2$ である．被積分関数は正で連続なので，命題~\ref{prop:03-improper-rn}(2) と定理~\ref{thm:03-gauss-integral} により
 \begin{align*}
 \int_{\R^n}e^{-\frac12 x^{\mathsf T}Ax+b\cdot x}\,\dd x
 &=2^{n/2}(\det A)^{-1/2}e^{\frac12 b^{\mathsf T}A^{-1}b}\int_{\R^n}e^{-\norm y^2}\,\dd y\\
@@ -466,95 +404,62 @@ $R>0$ に対し $I(R)\defeq\int_{-R}^R e^{-x^2}\,\dd x$ とおくと，Fubini �
 を得る．
 \end{proof}
 
-最後に，一般次元での動径方向のみの関数の積分公式と $\norm x^{-\alpha}$ の可積分性判定を与える．
+$\norm x$ だけの関数の積分は 1 変数の積分に帰着する．
 
 \begin{proposition}[$n$ 次元動径積分公式と $\norm x^{-\alpha}$ の可積分性]\label{prop:03-radial-int}
 \index{どうけいせきぶんこうしき@動径積分公式}%
 $\omega_n\defeq|\bar B(0,1)|$（$\R^n$ の単位球の体積）とおく．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $0\le a<b$ と連続関数 $g\colon[a,b]\to\R$ に対し，球殻 $A_{a,b}\defeq\{x\in\R^n\st a\le\norm x\le b\}$ 上で
 \[
 \int_{A_{a,b}}g(\norm x)\,\dd x=n\omega_n\int_a^b g(r)r^{n-1}\,\dd r,\qquad
 n\omega_n=\frac{2\pi^{n/2}}{\Gamma(n/2)}
 \]
 が成り立つ（\chref{ch:01} 定義~\ref{def:01-gamma} の Gamma 関数を用いる）．
-\item 広義 Riemann 積分（命題~\ref{prop:03-improper-rn}）の意味で，任意の実数 $\alpha\in\R$ と $R>0$ に対し
+\item $\alpha\in\R$, $R>0$ とする．広義 Riemann 積分（命題~\ref{prop:03-improper-rn}）の意味で
 \begin{align*}
-\int_{B(0,R)\setminus\{0\}}\norm x^{-\alpha}\,\dd x<\infty&\ \Longleftrightarrow\ \alpha<n,\\
-\int_{\R^n\setminus\bar B(0,R)}\norm x^{-\alpha}\,\dd x<\infty&\ \Longleftrightarrow\ \alpha>n.
+\int_{B(0,R)\setminus\{0\}}\,\norm x^{-\alpha}\,\dd x&=\begin{cases}\dfrac{n\omega_n}{n-\alpha}R^{n-\alpha}&(\alpha<n)\\[1ex]\infty&(\alpha\ge n),\end{cases}\\[1ex]
+\int_{\R^n\setminus\bar B(0,R)}\,\norm x^{-\alpha}\,\dd x&=\begin{cases}\dfrac{n\omega_n}{\alpha-n}R^{n-\alpha}&(\alpha>n)\\[1ex]\infty&(\alpha\le n).\end{cases}
 \end{align*}
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $r>0$ に対する拡大 $x\mapsto rx$ と系~\ref{cor:03-linear-jordan} より $|\bar B(0,r)|=\omega_n r^n$ である（$r=0$ でも $|\bar B(0,0)|=|\{0\}|=0=\omega_n\cdot 0^n$）．各 $r>0$ と $0<\varepsilon<r$ について $\partial B(0,r)\subset\bar B(0,r+\varepsilon)\setminus\bar B(0,r-\varepsilon)$ の体積は $\omega_n\bigl((r+\varepsilon)^n-(r-\varepsilon)^n\bigr)\to0$（$\varepsilon\to+0$）であるから，$\partial B(0,r)$ は測度零である（$\partial B(0,0)=\{0\}$ も測度零）．よって任意の $0\le r_1<r_2$ に対し球殻 $A_{r_1,r_2}$ は Jordan 可測で，その体積は
+\begin{enumerate}[label=(\arabic*)]
+\item 球面 $\partial B(0,r)$（$r>0$）は系~\ref{cor:03-lowdim-null} により測度零なので，球と球殻は Jordan 可測である．拡大 $x\mapsto rx$ と系~\ref{cor:03-linear-jordan} により $|\bar B(0,r)|=\omega_nr^n$（$r\ge0$）だから，$0\le r_1<r_2$ に対し
 \[
-|A_{r_1,r_2}|=|\bar B(0,r_2)|-|\bar B(0,r_1)|=\omega_n(r_2^n-r_1^n)=n\omega_n\int_{r_1}^{r_2}r^{n-1}\,\dd r
+|A_{r_1,r_2}|=\omega_n(r_2^n-r_1^n)=n\omega_n\int_{r_1}^{r_2}r^{n-1}\,\dd r
 \]
-となる（$r_1=0$ のとき $A_{0,r_2}=\bar B(0,r_2)$ としてそのまま成り立つ）．
+となる．$[a,b]$ の分割 $a=r_0<r_1<\dots<r_N=b$ をとり，$A_j\defeq A_{r_{j-1},r_j}$ とおき，$[r_{j-1},r_j]$ における $g$ の最小値と最大値を $m_j,M_j$ とする．隣り合う $A_j$ の共通部分は測度零なので，示すべき等式の両辺はともに $\sum_jm_j|A_j|$ 以上 $\sum_jM_j|A_j|$ 以下である．$g$ は $[a,b]$ 上で一様連続なので，分割を細かくすれば $\sum_j(M_j-m_j)|A_j|$ はいくらでも小さくなり，両辺は一致する．
 
-任意の $0\le a<b$（$a=0$ の場合も含む）と分割 $a=r_0<r_1<\dots<r_N=b$ に対し，$A_{a,b}=\bigcup_{j=1}^N A_{r_{j-1},r_j}$ で隣接する球殻の共通部分 $\partial B(0,r_j)$ は測度零（非隣接は空）なので，積分の有限加法性により $\int_{A_{a,b}}g(\norm x)\,\dd x=\sum_{j=1}^N\int_{A_{r_{j-1},r_j}}g(\norm x)\,\dd x$ が成り立つ．$m_j\defeq\min_{[r_{j-1},r_j]}g$，$M_j\defeq\max_{[r_{j-1},r_j]}g$ とおけば，
-\begin{align*}
-\sum_{j=1}^N m_j|A_{r_{j-1},r_j}|&\le\int_{A_{a,b}}g(\norm x)\,\dd x\le\sum_{j=1}^N M_j|A_{r_{j-1},r_j}|,\\
-n\omega_n\sum_{j=1}^N m_j\int_{r_{j-1}}^{r_j}r^{n-1}\,\dd r&\le n\omega_n\int_a^b g(r)r^{n-1}\,\dd r\le n\omega_n\sum_{j=1}^N M_j\int_{r_{j-1}}^{r_j}r^{n-1}\,\dd r
-\end{align*}
-が成り立ち，二つの積分は同じ下和・上和で挟まれる．上和と下和の差は $\sum_{j=1}^N(M_j-m_j)|A_{r_{j-1},r_j}|\le\bigl(\max_{1\le j\le N}(M_j-m_j)\bigr)|A_{a,b}|$ である．$g$ は $[a,b]$ 上で一様連続なので，任意の $\varepsilon>0$ に対し分割を十分細かくすれば $\max_j(M_j-m_j)<\varepsilon$ とでき，したがって両積分の差は $\varepsilon|A_{a,b}|$ 以下となる．$\varepsilon>0$ は任意ゆえ，$a=0$ の場合を含めて $a\to+0$ 極限なしに直接等式を得る．
-
-さらに $a=0$，$b=R$，$g(r)=e^{-r^2}$ を適用して $t=r^2$（$\dd r=\frac12 t^{-1/2}\dd t$）と置換すると，
-\begin{align*}
+次に，$a=0$，$b=R$，$g(r)=e^{-r^2}$ として $t=r^2$ と置換すると
+\[
 \int_{\bar B(0,R)}e^{-\norm x^2}\,\dd x
-&=n\omega_n\int_0^R e^{-r^2}r^{n-1}\,\dd r\\
-&=\frac{n\omega_n}{2}\int_0^{R^2}e^{-t}t^{n/2-1}\,\dd t
-\end{align*}
-である．被積分関数は非負連続で $\bar B(0,R)\subset[-R,R]^n\subset\bar B(0,\sqrt n\,R)$ なので，命題~\ref{prop:03-improper-rn} と定理~\ref{thm:03-gauss-integral} から $R\to\infty$ で左辺は $\pi^{n/2}$，右辺は $\frac{n\omega_n}{2}\Gamma(n/2)$（$n/2>0$ ゆえ収束）へ収束する．したがって $n\omega_n=\frac{2\pi^{n/2}}{\Gamma(n/2)}$ を得る．
-\item 原点付近については，十分大きい整数 $m$（$m>2/R$ とすれば $0<1/m<R-1/m<R$）に対しコンパクトな Jordan 可測集合の増大列 $K_m\defeq\{x\in\R^n\st 1/m\le\norm x\le R-1/m\}$ をとると，$K_m$ は $B(0,R)\setminus\{0\}$ を尽くす（任意のコンパクト部分集合 $K\subset B(0,R)\setminus\{0\}$ は $\min_K\norm x>0$ かつ $\max_K\norm x<R$ よりある $K_m$ に含まれる）．被積分関数 $\norm x^{-\alpha}$ は正値連続なので，命題~\ref{prop:03-improper-rn} と (1) により
+=n\omega_n\int_0^R e^{-r^2}r^{n-1}\,\dd r
+=\frac{n\omega_n}{2}\int_0^{R^2}e^{-t}t^{n/2-1}\,\dd t
+\]
+である（$n=1$ では右端は広義積分であり，$[\varepsilon,R]$ 上で置換して $\varepsilon\to+0$ とする）．$R\to\infty$ とすると，左辺は命題~\ref{prop:03-improper-rn} と定理~\ref{thm:03-gauss-integral} により $\pi^{n/2}$ に，右辺は $\frac{n\omega_n}{2}\Gamma(n/2)$ に収束するので，$n\omega_n=\frac{2\pi^{n/2}}{\Gamma(n/2)}$ を得る．
+\item 十分大きい整数 $m$ に対する球殻の列 $A_{1/m,\,R-1/m}$ と $A_{R+1/m,\,m}$ は，それぞれ $B(0,R)\setminus\{0\}$ と $\R^n\setminus\bar B(0,R)$ の近似増大列である．よって命題~\ref{prop:03-improper-rn} と (1) により
 \begin{align*}
-\int_{B(0,R)\setminus\{0\}}\norm x^{-\alpha}\,\dd x
-&=\lim_{m\to\infty}\int_{K_m}\norm x^{-\alpha}\,\dd x\\
-&=n\omega_n\lim_{m\to\infty}\int_{1/m}^{R-1/m}r^{n-1-\alpha}\,\dd r
+\int_{B(0,R)\setminus\{0\}}\,\norm x^{-\alpha}\,\dd x&=n\omega_n\lim_{m\to\infty}\int_{1/m}^{R-1/m}r^{n-1-\alpha}\,\dd r,\\
+\int_{\R^n\setminus\bar B(0,R)}\,\norm x^{-\alpha}\,\dd x&=n\omega_n\lim_{m\to\infty}\int_{R+1/m}^mr^{n-1-\alpha}\,\dd r
 \end{align*}
-である．$r^{n-1-\alpha}$ は $(0,R]$ 上連続なので上端 $R-1/m\to R$ に特異性はなく，\chref{ch:01} 例~\ref{ex:01-improper-examples}(1) よりこの極限が有限である条件は $n-1-\alpha>-1\iff\alpha<n$ である．
-
-無限遠についても，十分大きい整数 $m$（$m>R+1$ とすれば $R<R+1/m<m$）に対し $L_m\defeq\{x\in\R^n\st R+1/m\le\norm x\le m\}$ をとると，$L_m$ は $\R^n\setminus\bar B(0,R)$ を尽くすコンパクトな Jordan 可測集合の増大列であり，
-\begin{align*}
-\int_{\R^n\setminus\bar B(0,R)}\norm x^{-\alpha}\,\dd x
-&=\lim_{m\to\infty}\int_{L_m}\norm x^{-\alpha}\,\dd x\\
-&=n\omega_n\lim_{m\to\infty}\int_{R+1/m}^m r^{n-1-\alpha}\,\dd r
-\end{align*}
-となる．下端 $R+1/m\to R>0$ は正則なので，\chref{ch:01} 例~\ref{ex:01-improper-examples}(1) より有限性の条件は $n-1-\alpha<-1\iff\alpha>n$ である．
+である．被積分関数の原始関数は，$\alpha\ne n$ のとき $\frac{r^{n-\alpha}}{n-\alpha}$，$\alpha=n$ のとき $\log r$ なので，極限を計算して結論を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{example}[臨界指数 $\alpha=n$ と動径積分の明示計算]\label{ex:03-radial-critical}
-$R>0$ と $\alpha\in\R$ に対し，命題~\ref{prop:03-radial-int}(2) の近似増大列 $K_m=\{1/m\le\norm x\le R-1/m\}$（$m>2/R$），$L_m=\{R+1/m\le\norm x\le m\}$（$m>R+1$）上で積分を直接計算すると，臨界指数 $\alpha=n$ を境とする収束・発散の切り替わりが明瞭になる．
-\begin{itemize}
-\item \emph{原点付近 $B(0,R)\setminus\{0\}$：} $\alpha<n$ のとき $n-\alpha>0$ より $(1/m)^{n-\alpha}\to0$ となり，
-\begin{align*}
-\int_{B(0,R)\setminus\{0\}}\norm x^{-\alpha}\,\dd x
-&=n\omega_n\lim_{m\to\infty}\Bigl[\frac{r^{n-\alpha}}{n-\alpha}\Bigr]_{1/m}^{R-1/m}\\
-&=\frac{n\omega_n}{n-\alpha}R^{n-\alpha}<\infty .
-\end{align*}
-一方，臨界指数 $\alpha=n$ では $\int_{K_m}\norm x^{-n}\,\dd x=n\omega_n\bigl(\log(R-1/m)+\log m\bigr)\to+\infty$（対数発散），$\alpha>n$ では $\int_{K_m}\norm x^{-\alpha}\,\dd x=\frac{n\omega_n}{\alpha-n}\bigl(m^{\alpha-n}-(R-1/m)^{n-\alpha}\bigr)\to+\infty$（冪発散）となる．
-\item \emph{無限遠 $\R^n\setminus\bar B(0,R)$：} $\alpha>n$ のとき $n-\alpha<0$ より $m^{n-\alpha}\to0$ となり，
-\begin{align*}
-\int_{\R^n\setminus\bar B(0,R)}\norm x^{-\alpha}\,\dd x
-&=n\omega_n\lim_{m\to\infty}\Bigl[\frac{r^{n-\alpha}}{n-\alpha}\Bigr]_{R+1/m}^m\\
-&=\frac{n\omega_n}{\alpha-n}R^{n-\alpha}<\infty .
-\end{align*}
-一方，$\alpha=n$ では $\int_{L_m}\norm x^{-n}\,\dd x=n\omega_n\bigl(\log m-\log(R+1/m)\bigr)\to+\infty$（対数発散），$\alpha<n$ では $\int_{L_m}\norm x^{-\alpha}\,\dd x=\frac{n\omega_n}{n-\alpha}\bigl(m^{n-\alpha}-(R+1/m)^{n-\alpha}\bigr)\to+\infty$（冪発散）となる．
-\end{itemize}
-とくに $n=3$（$3\omega_3=4\pi$）では，力場型の $\alpha=2$ で $\int_{B(0,R)\setminus\{0\}}\norm x^{-2}\,\dd x=4\pi R$（有限）かつ遠方は発散し，短距離型の $\alpha=4$ では原点付近が発散かつ $\int_{\R^3\setminus\bar B(0,R)}\norm x^{-4}\,\dd x=4\pi/R$（有限），臨界値 $\alpha=3$ では双方で対数発散する．
+\begin{example}[$n=3$ の場合]\label{ex:03-radial-critical}
+$3\omega_3=4\pi$ である．$\alpha=2$ では $\int_{B(0,R)\setminus\{0\}}\,\norm x^{-2}\,\dd x=4\pi R$ であるが，無限遠では発散する．$\alpha=4$ では原点付近で発散するが，$\int_{\R^3\setminus\bar B(0,R)}\,\norm x^{-4}\,\dd x=4\pi/R$ である．臨界値 $\alpha=3$ では，$4\pi\int\frac{\dd r}{r}$ が原点付近でも無限遠でも対数的に発散する．
 \end{example}
 
 \begin{physics}
 \textbf{分配関数と Maxwell--Boltzmann 分布．}
-Boltzmann 定数 $k_{\mathrm B}=1$，逆温度 $\beta=1/T>0$ の下で，正定値実対称行列 $K,M\in M_N(\R)$ で表される 2 次形式の Hamiltonian $H(q,p)=\frac12 q^{\mathsf T}Kq+\frac12 p^{\mathsf T}M^{-1}p$ の古典分配関数 $Z(\beta)=\int_{\R^{2N}}e^{-\beta H(q,p)}\,\dd q\,\dd p$ は，系~\ref{cor:03-gauss-linear}（$b=0$）によりただちに $(2\pi/\beta)^N(\det K)^{-1/2}(\det M)^{1/2}$ と評価される（\chref{ch:50}）．また，3 次元理想気体（質量 $m>0$）の速度 $v\in\R^3$ に関する Maxwell--Boltzmann 分布 $f(v)=\bigl(\frac{\beta m}{2\pi}\bigr)^{3/2}e^{-\beta m\norm v^2/2}$ に命題~\ref{prop:03-radial-int}(1)（$n=3$, $3\omega_3=4\pi$）を適用すると，速さ $s=\norm v$ の確率密度 $4\pi\bigl(\frac{\beta m}{2\pi}\bigr)^{3/2}s^2e^{-\beta ms^2/2}$ と平均運動エネルギー $\frac12 m\int_{\R^3}\norm v^2 f(v)\,\dd v=\frac32 T$（エネルギー等分配則）が得られる．
+Boltzmann 定数 $k_{\mathrm B}=1$，逆温度 $\beta=1/T>0$ の下で，正定値実対称行列 $K,M\in M_N(\R)$ で表される二次形式の Hamiltonian $H(q,p)=\frac12 q^{\mathsf T}Kq+\frac12 p^{\mathsf T}M^{-1}p$ の古典分配関数 $Z(\beta)=\int_{\R^{2N}}e^{-\beta H(q,p)}\,\dd q\,\dd p$ は，系~\ref{cor:03-gauss-linear}（$b=0$）により $(2\pi/\beta)^N(\det K)^{-1/2}(\det M)^{1/2}$ となる（\chref{ch:50}）．また，3 次元理想気体（質量 $m>0$）の速度 $v\in\R^3$ に関する Maxwell--Boltzmann 分布 $f(v)=\bigl(\frac{\beta m}{2\pi}\bigr)^{3/2}e^{-\beta m\norm v^2/2}$ に命題~\ref{prop:03-radial-int}(1)（$n=3$, $3\omega_3=4\pi$）を適用すると，速さ $s=\norm v$ の確率密度 $4\pi\bigl(\frac{\beta m}{2\pi}\bigr)^{3/2}s^2e^{-\beta ms^2/2}$ と平均運動エネルギー $\frac12 m\int_{\R^3}\,\norm v^2 f(v)\,\dd v=\frac32 T$（エネルギー等分配則）が得られる．
 
 \textbf{球対称ポテンシャルと遠方・原点の可積分性．}
-3 次元の Newton 重力・Coulomb 静電ポテンシャル $V(x)\propto\norm x^{-1}$ およびその力 $\norm{\nabla V(x)}\propto\norm x^{-2}$ は，命題~\ref{prop:03-radial-int}(2)（$n=3$）により原点付近（$\alpha=1,2<3$）では広義可積分であるが，無限遠（$\alpha=1,2\not>3$）では可積分でない．この遠方での非可積分性が長距離力の遮蔽・境界条件の慎重な扱いを要請する背景にある（\chref{ch:40}）．
+3 次元の Newton 重力・Coulomb 静電ポテンシャル $V(x)\propto\norm x^{-1}$ およびその力の大きさ $\norm{\nabla V(x)}\propto\norm x^{-2}$ は，命題~\ref{prop:03-radial-int}(2)（$n=3$）により原点付近では広義可積分であるが，無限遠では可積分でない．
 
 \textbf{体積保存変換と Liouville の定理．}
-定理~\ref{thm:03-cov-jordan} において $|\det D\Phi(x)|=1$ が成り立つ $C^1$ 微分同相は Jordan 可測集合の体積を保存する．Hamilton 力学における正準変換や時間発展流は位相空間上の体積を保存する（Liouville の定理；\chref{ch:33}, \chref{ch:48}, \chref{ch:50}）．
+定理~\ref{thm:03-cov-jordan} により，$|\det D\Phi(x)|=1$ を満たす $C^1$ 微分同相は，閉包が定義域に含まれる Jordan 可測集合の体積を保存する．Hamilton 力学の時間発展は相空間のこのような変換であり，体積を保存する（Liouville の定理；\chref{ch:35} 定理~\ref{thm:35-liouville}）．
 \end{physics}
 
 \subsection*{\S\ref{sec:03-7} の演習}
@@ -567,25 +472,32 @@ Boltzmann 定数 $k_{\mathrm B}=1$，逆温度 $\beta=1/T>0$ の下で，正定�
 \[
 D\Phi=\begin{pmatrix}\sin\theta\cos\phi&r\cos\theta\cos\phi&-r\sin\theta\sin\phi\\ \sin\theta\sin\phi&r\cos\theta\sin\phi&r\sin\theta\cos\phi\\ \cos\theta&-r\sin\theta&0\end{pmatrix}
 \]
-を第 3 行で余因子展開すると，各 $2\times2$ 小行列式が $\cos^2\phi+\sin^2\phi=1$ よりそれぞれ $r^2\sin\theta\cos\theta$，$r\sin^2\theta$ となるので，
-\begin{align*}
-\det D\Phi
-&=\cos\theta\bigl(r^2\sin\theta\cos\theta(\cos^2\phi+\sin^2\phi)\bigr)
--(-r\sin\theta)\bigl(r\sin^2\theta(\cos^2\phi+\sin^2\phi)\bigr)\\
-&=r^2\sin\theta(\cos^2\theta+\sin^2\theta)=r^2\sin\theta
-\end{align*}
+を第 3 行で余因子展開する．$\cos\theta$ と $-r\sin\theta$ に対する $2\times2$ 小行列式は，$\cos^2\phi+\sin^2\phi=1$ よりそれぞれ $r^2\sin\theta\cos\theta$，$r\sin^2\theta$ なので，
+\[
+\det D\Phi=\cos\theta\cdot r^2\sin\theta\cos\theta-(-r\sin\theta)\cdot r\sin^2\theta=r^2\sin\theta
+\]
 を得る（$r>0$，$\theta\in(0,\pi)$ では $r^2\sin\theta>0$ ゆえ $|\det D\Phi|=r^2\sin\theta$）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-gauss}
-\chref{ch:01} の $\Gamma(1/2)=\sqrt\pi$（\chref{ch:01} 系~\ref{cor:01-gauss-1d}）から，置換 $x=\sqrt t$ により $\int_\R e^{-x^2}\dd x=\sqrt\pi$ を再導出せよ．
+$A$ を $n$ 次正定値実対称行列とする．系~\ref{cor:03-gauss-linear} の証明と同じ変数変換を用いて
+\[
+\int_{\R^n}x_ix_j\,e^{-\frac12x^{\mathsf T}Ax}\,\dd x=(A^{-1})_{ij}\,(2\pi)^{n/2}(\det A)^{-1/2}\qquad(1\le i,j\le n)
+\]
+を示せ．また，$e^{-\frac12x^{\mathsf T}Ax}$ を重みとする $\frac12x^{\mathsf T}Ax$ の平均が，$A$ によらず $\frac n2$ であることを導け．
 \end{exercise}
 \begin{solution}
-$0<\varepsilon<R$ について $t\mapsto\sqrt t$ は $[\varepsilon^2,R^2]$ から $[\varepsilon,R]$ への $C^1$ 微分同相で導関数は $\frac12 t^{-1/2}$ であるから，1 変数の置換積分（\chref{ch:01} 系~\ref{cor:01-subst}）により
+$A=C^{\mathsf T}C$（$C\in\GL(n,\R)$）と書き，$B=(b_{ij})\defeq C^{-1}$ とおく．$x=\sqrt2\,By$ と変換すると，$x_ix_j=2\sum_{k,l}b_{ik}b_{jl}\,y_ky_l$ である．Fubini の定理と \chref{ch:01} 系~\ref{cor:01-gauss-moments} により，$y_ky_l\,e^{-\norm y^2}$ は絶対可積分で，その積分は $k\ne l$ ならば $0$，$k=l$ ならば $\frac12\pi^{n/2}$ である．よって命題~\ref{prop:03-improper-rn}(2) により
+\begin{align*}
+\int_{\R^n}x_ix_j\,e^{-\frac12x^{\mathsf T}Ax}\,\dd x
+&=2^{n/2}(\det A)^{-1/2}\cdot2\sum_{k=1}^nb_{ik}b_{jk}\cdot\tfrac12\pi^{n/2}\\
+&=(2\pi)^{n/2}(\det A)^{-1/2}(BB^{\mathsf T})_{ij}
+\end{align*}
+となり，$BB^{\mathsf T}=(C^{\mathsf T}C)^{-1}=A^{-1}$ から前半を得る．両辺に $\frac12A_{ij}$ を掛けて $i,j$ について加えると，$\sum_{i,j}A_{ij}(A^{-1})_{ij}=\tr(AA^{-1})=n$ なので，
 \[
-\int_\varepsilon^R e^{-x^2}\,\dd x=\frac12\int_{\varepsilon^2}^{R^2}t^{-1/2}e^{-t}\,\dd t
+\int_{\R^n}\tfrac12x^{\mathsf T}Ax\;e^{-\frac12x^{\mathsf T}Ax}\,\dd x=\tfrac n2\,(2\pi)^{n/2}(\det A)^{-1/2}=\tfrac n2\int_{\R^n}e^{-\frac12x^{\mathsf T}Ax}\,\dd x
 \]
-が成り立つ．$e^{-x^2}$ は $[0,R]$ 上連続なので $\varepsilon\to+0$，$R\to\infty$ とすれば $\int_0^\infty e^{-x^2}\,\dd x=\frac12\Gamma(1/2)=\frac{\sqrt\pi}{2}$ を得る．さらに $e^{-x^2}$ は偶関数なので $\int_{-R}^R e^{-x^2}\,\dd x=2\int_0^R e^{-x^2}\,\dd x\to\sqrt\pi$（$R\to\infty$）となる．
+となる（調和振動子系の古典的なエネルギー等分配則に当たる）．
 \end{solution}
 
 \begin{exercise}\label{ex:03-s7-gaussian-matrix}
@@ -593,7 +505,7 @@ $A$ を $n$ 次正定値実対称行列とするとき，系~\ref{cor:03-gauss-l
 \[
 \int_{\R^n}e^{-x^{\mathsf T}Ax}\,\dd x=\pi^{n/2}(\det A)^{-1/2}
 \]
-を，Cholesky 分解ではなく $A$ の直交対角化（\chref{ch:02} 定理~\ref{thm:02-spectral}）を用いて直接示せ（$\int_{\R^n}$ は命題~\ref{prop:03-improper-rn} の広義積分，すなわち非負関数ゆえ任意の近似増大列の極限としてよい）．
+を，分解 $A=C^{\mathsf T}C$ ではなく $A$ の直交対角化（\chref{ch:02} 定理~\ref{thm:02-spectral}）を用いて直接示せ（$\int_{\R^n}$ は命題~\ref{prop:03-improper-rn} の広義積分であり，被積分関数が正なので，どの近似増大列の極限としてもよい）．
 \end{exercise}
 \begin{solution}
 実対称行列 $A$ に対し直交行列 $Q$（$Q^{\mathsf T}Q=I_n$，$|\det Q|=1$）が存在して $A=Q\Lambda Q^{\mathsf T}$，$\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ と対角化できる（\chref{ch:02} 定理~\ref{thm:02-spectral}）．$Q$ の第 $j$ 列を $v_j\ne0$ とすれば正定値性から $\lambda_j=v_j^{\mathsf T}Av_j>0$ である．変数変換 $x=Qy$（$\R^n$ 上の $C^1$ 微分同相，$|\det Q|=1$）を命題~\ref{prop:03-improper-rn}(2) に適用すると，$x^{\mathsf T}Ax=y^{\mathsf T}Q^{\mathsf T}(Q\Lambda Q^{\mathsf T})Qy=y^{\mathsf T}\Lambda y=\sum_{j=1}^n\lambda_jy_j^2$ となる．立方体近似 $[-R,R]^n$ と Fubini の定理により
@@ -604,5 +516,5 @@ $A$ を $n$ 次正定値実対称行列とするとき，系~\ref{cor:03-gauss-l
 =\pi^{n/2}\Bigl(\prod_{j=1}^n\lambda_j\Bigr)^{-1/2}
 =\pi^{n/2}(\det A)^{-1/2}
 \end{align*}
-を得る．ここで各 1 次元積分は $t_j=\sqrt{\lambda_j}\,y_j$ の置換により $\lambda_j^{-1/2}\int_{-\sqrt{\lambda_j}\,R}^{\sqrt{\lambda_j}\,R}e^{-t_j^2}\,\dd t_j\to\sqrt{\pi/\lambda_j}$（$R\to\infty$，定理~\ref{thm:03-gauss-integral}）と計算し，最後に $\det A=\det(Q\Lambda Q^{\mathsf T})=\det\Lambda=\prod_{j=1}^n\lambda_j$ を用いた．これは系~\ref{cor:03-gauss-linear} で $b=0$，$A$ を $2A$ に置き換えた式 $(2\pi)^{n/2}(\det(2A))^{-1/2}=\pi^{n/2}(\det A)^{-1/2}$ と一致する．
+を得る．ここで各 1 次元積分は $t_j=\sqrt{\lambda_j}\,y_j$ の置換により $\lambda_j^{-1/2}\int_{-\sqrt{\lambda_j}\,R}^{\sqrt{\lambda_j}\,R}e^{-t_j^2}\,\dd t_j\to\sqrt{\pi/\lambda_j}$（$R\to\infty$，定理~\ref{thm:03-gauss-integral}）と計算し，最後に $\det A=\det(Q\Lambda Q^{\mathsf T})=\det\Lambda=\prod_{j=1}^n\lambda_j$ を用いた．
 \end{solution}

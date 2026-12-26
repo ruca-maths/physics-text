@@ -15,39 +15,43 @@ $f\colon U\to\R^m$, $a\in U$ とする．線形写像 $A\in\Hom(\R^n,\R^m)$ で
 を満たすものが存在するとき，$f$ は $a$ で\textbf{（全）微分可能}であるといい，$A$ を $f$ の $a$ における\textbf{微分}（全微分，\textbf{Fréchet 微分}）と呼んで $Df(a)$ と書く．$U$ の各点で微分可能なとき $f$ は $U$ 上微分可能であるという．
 \end{definition}
 
-同値に $f(a+h)=f(a)+Ah+r(h)$（$\norm{r(h)}/\norm h\to0$）とも言い換えられる．すなわち $f$ は $a$ の近くで\emph{アフィン写像} $h\mapsto f(a)+Ah$ により 1 次の精度で近似される．
+条件は $f(a+h)=f(a)+Ah+r(h)$（$\norm{r(h)}/\norm h\to0$）と同値であり，$f$ は $a$ の近くで\emph{アフィン写像} $h\mapsto f(a)+Ah$ により 1 次の精度で近似される．行列の空間 $M_n(\R)$ など，有限次元実線形空間の間の写像についても，基底により $\R^n$ と同一視して同じ定義を用いる．ノルムはすべて同値なので（定理~\ref{thm:03-norm-equiv}），微分可能性も $Df(a)$ もノルムのとり方によらない．
 
 \begin{proposition}[微分の一意性と連続性]\label{prop:03-diff-unique}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $Df(a)$ は存在すれば一意である．
 \item $f$ が $a$ で微分可能ならば $a$ で連続である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $A,B\in\Hom(\R^n,\R^m)$ がともに定義~\ref{def:03-differential} の条件を満たすとすると，三角不等式より
+\begin{enumerate}[label=(\arabic*)]
+\item $A,B\in\Hom(\R^n,\R^m)$ がともに定義~\ref{def:03-differential} の条件を満たすとすると，三角不等式より $h\to0$ のとき
 \[
-\frac{\norm{(A-B)h}}{\norm h}\le\frac{\norm{f(a+h)-f(a)-Bh}}{\norm h}+\frac{\norm{f(a+h)-f(a)-Ah}}{\norm h}\to0\qquad(h\to0).
+\frac{\norm{(A-B)h}}{\norm h}\le\frac{\norm{f(a+h)-f(a)-Bh}}{\norm h}+\frac{\norm{f(a+h)-f(a)-Ah}}{\norm h}\to0.
 \]
 任意の単位ベクトル $e\in\R^n$ と $t\ne0$ に対し $h=te$ を代入すると $\norm{(A-B)(te)}/\norm{te}=\norm{(A-B)e}$ なので，$t\to0$ の極限をとって $(A-B)e=0$．線形性より任意の $v\in\R^n$ について $(A-B)v=0$ すなわち $A=B$．
-\item $A=Df(a)$，$r(h)\defeq f(a+h)-f(a)-Ah$ とおくと，$\norm{r(h)}=\frac{\norm{r(h)}}{\norm h}\norm h\to0$（$h\to0$）であり，
+\item $A=Df(a)$，$r(h)\defeq f(a+h)-f(a)-Ah$ とおくと，$\norm{r(h)}=\bigl(\norm{r(h)}/\norm h\bigr)\norm h\to0$（$h\to0$）であり，
 \[
 \norm{f(a+h)-f(a)}=\norm{Ah+r(h)}\le\norm A\norm h+\norm{r(h)}\to0\qquad(h\to0)
 \]
-となって $f$ は $a$ で連続である．
+となって $f$ は $a$ で連続である．\qedhere
 \end{enumerate}
 \end{proof}
 
-実際の計算や全微分可能性の検証に備え，各方向への 1 変数微分から定まる方向微分・偏微分およびその行列表現を導入する．
+$Df(a)$ の表現行列は，各方向への 1 変数の微分から計算できる．
 
 \begin{definition}[方向微分・偏微分・Jacobi 行列]\label{def:03-partial}
-\index{ほうこうびぶん@方向微分}\index{へんびぶん@偏微分}\index{Jacobiぎょうれつ@Jacobi 行列}\index{Jacobian@Jacobian}\index{こうばい@勾配}%
+\index{ほうこうびぶん@方向微分}\index{へんびぶん@偏微分}\index{Jacobiぎょうれつ@Jacobi 行列}\index{Jacobian@Jacobian}\index{こうばい@勾配}\leavevmode
 \begin{itemize}
 \item $v\in\R^n$ について
 \[
 \partial_vf(a)\defeq\lim_{t\to0}\frac{f(a+tv)-f(a)}t
 \]
-が存在するとき，これを $v$ 方向の\textbf{方向微分}といい，特に $v=e_j$ のとき $\partial_jf(a)=\dfrac{\partial f}{\partial x_j}(a)$ と書いて\textbf{偏微分}という．
+が存在するとき，これを $v$ 方向の\textbf{方向微分}といい，とくに $v=e_j$ のとき
+\[
+\partial_jf(a)=\frac{\partial f}{\partial x_j}(a)
+\]
+と書いて\textbf{偏微分}という．
 \item $f=(f_1,\dots,f_m)$ のすべての偏微分が存在するとき，$m\times n$ 行列
 \[
 J_f(a)\defeq\Bigl(\frac{\partial f_i}{\partial x_j}(a)\Bigr)_{i,j}
@@ -58,102 +62,43 @@ J_f(a)\defeq\Bigl(\frac{\partial f_i}{\partial x_j}(a)\Bigr)_{i,j}
 \end{definition}
 
 \begin{proposition}[微分と偏微分]\label{prop:03-diff-partial}
-$f$ が $a$ で微分可能ならば，すべての方向微分が存在して $\partial_vf(a)=Df(a)v$．特に $Df(a)$ の表現行列は Jacobi 行列 $J_f(a)$ であり，$m=1$ のとき
+$f$ が $a$ で微分可能ならば，すべての方向微分が存在して $\partial_vf(a)=Df(a)v$．とくに $Df(a)$ の表現行列は Jacobi 行列 $J_f(a)$ であり，$m=1$ のとき
 \[
 Df(a)h=\nabla f(a)\cdot h=\sum_{j=1}^n\frac{\partial f}{\partial x_j}(a)h_j .
 \]
 \end{proposition}
 \begin{proof}
-$r(h)\defeq f(a+h)-f(a)-Df(a)h$ とおくと $\norm{r(h)}/\norm h\to0$（$h\to0$）である．任意の $v\in\R^n$ について，$v=0$ のときは任意の $t\ne0$ に対し $(f(a+tv)-f(a))/t=0$ であるから $\partial_0f(a)=0=Df(a)0$ が成り立つ．$v\ne0$ のときは，十分小さい $t\ne0$（$a+tv\in U$）に対し
+$r(h)\defeq f(a+h)-f(a)-Df(a)h$ とおくと $\norm{r(h)}/\norm h\to0$（$h\to0$）である．$v=0$ のときは $\partial_0f(a)=0=Df(a)0$ である．$v\ne0$ のときは，十分小さい $t\ne0$（$a+tv\in U$）に対し
 \[
-\norm{\frac{f(a+tv)-f(a)}t-Df(a)v}=\frac{\norm{r(tv)}}{|t|}=\norm v\,\frac{\norm{r(tv)}}{\norm{tv}}\to0\qquad(t\to0)
+\norm[\Big]{\frac{f(a+tv)-f(a)}t-Df(a)v}=\frac{\norm{r(tv)}}{|t|}=\norm v\,\frac{\norm{r(tv)}}{\norm{tv}}\to0\qquad(t\to0)
 \]
-となり，$\partial_vf(a)=Df(a)v$ が従う．特に $v=e_j$ とおくと $Df(a)$ の表現行列の第 $j$ 列は $\partial_jf(a)=(\partial_jf_1(a),\dots,\partial_jf_m(a))^{\mathsf T}$ であるから，表現行列は $J_f(a)$ である．$m=1$ のときは線形性より $Df(a)h=\sum_{j=1}^nh_j\,Df(a)e_j=\sum_{j=1}^n\partial_jf(a)h_j=\nabla f(a)\cdot h$ を得る．
+となり，$\partial_vf(a)=Df(a)v$ が従う．とくに $v=e_j$ とおくと $Df(a)$ の表現行列の第 $j$ 列は $\partial_jf(a)=(\partial_jf_1(a),\dots,\partial_jf_m(a))^{\mathsf T}$ であるから，表現行列は $J_f(a)$ である．$m=1$ の式はその特別な場合である．
 \end{proof}
 
 \begin{remark}[勾配の幾何学的意味]
-$m=1$ で $\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\partial_vf(a)=\nabla f(a)\cdot v\le\norm{\nabla f(a)}$（Cauchy--Schwarz）で，等号は $v=\nabla f(a)/\norm{\nabla f(a)}$ のとき成り立つ．すなわち勾配は $f$ が最も急に増加する方向を向き，その大きさは最大増加率である．また $\nabla f(a)$ は等位集合 $\{f=f(a)\}$ に直交する（\S\ref{sec:03-4}）．
+$m=1$ で $f$ が $a$ で微分可能，$\nabla f(a)\ne0$ のとき，単位ベクトル $v$ について $\partial_vf(a)=\nabla f(a)\cdot v\le\norm{\nabla f(a)}$（Cauchy--Schwarz）で，等号は $v=\nabla f(a)/\norm{\nabla f(a)}$ のとき成り立つ．すなわち勾配は $f$ が最も急に増加する方向を向き，その大きさは最大増加率である．また $f$ が $C^1$ 級ならば $\nabla f(a)$ は等位集合 $\{f=f(a)\}$ に直交する（\S\ref{sec:03-4}）．
 \end{remark}
 
 \begin{example}\label{ex:03-diff-examples}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 線形写像 $f(x)=Ax$ は $Df(a)=A$（剰余は $0$）．アフィン写像も同様．
 \item $f(x)=x^{\mathsf T}Bx$（$B$ 対称）は $f(a+h)=f(a)+2a^{\mathsf T}Bh+h^{\mathsf T}Bh$ で $|h^{\mathsf T}Bh|\le\norm B\norm h^2$ なので $Df(a)h=2a^{\mathsf T}Bh$，$\nabla f(a)=2Ba$．
-\item $f(x)=\norm x$ は $x\ne0$ で $\nabla f(x)=x/\norm x$，$x=0$ で微分可能でない（$\partial_{e_1}$ が存在しない）．
+\item $f(x)=\norm x$ は，$x\ne0$ では $\partial_jf(x)=x_j/\norm x$ が連続なので微分可能で（後の定理~\ref{thm:03-C1-criterion}），$\nabla f(x)=x/\norm x$ である．$x=0$ では微分可能でない（$\partial_{e_1}$ が存在しない）．
 \item $\det\colon M_n(\R)\to\R$ は $I$ で $D\det(I)H=\tr H$（成分の公式で $\det(I+H)=1+\tr H+O(\norm H^2)$）．
-\item $\GL(n,\R)\ni X\mapsto X^{-1}$ は $D(X^{-1})H=-X^{-1}HX^{-1}$（Neumann 級数 \chref{ch:02} 命題~\ref{prop:02-neumann} から $(X+H)^{-1}=X^{-1}-X^{-1}HX^{-1}+O(\norm H^2)$）．
+\item $f\colon\GL(n,\R)\to M_n(\R)$, $f(X)=X^{-1}$ は $Df(X)H=-X^{-1}HX^{-1}$（Neumann 級数 \chref{ch:02} 命題~\ref{prop:02-neumann} から $(X+H)^{-1}=X^{-1}-X^{-1}HX^{-1}+O(\norm H^2)$）．
 \end{enumerate}
 \end{example}
 
-\begin{example}[偏微分可能だが微分可能でない関数]\label{ex:03-partial-not-diff}
-\begin{enumerate}
-\item $f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．
-\item $g(x,y)=\dfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$ は原点で連続かつすべての方向微分（$v\ne0$ で $\partial_vg(0)=v_1^2v_2/\norm v^2$，$\partial_0g(0)=0$）をもつが，これは $v$ について線形でないので全微分可能でない．
+\begin{example}[偏微分可能だが微分可能でない関数]\label{ex:03-partial-not-diff}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item $f(x,y)=xy/(x^2+y^2)$（$(x,y)\ne0$），$f(0,0)=0$ は原点で $\partial_1f=\partial_2f=0$ だが，直線 $y=x$ 上で $f=1/2$ なので原点で連続でなく，したがって微分可能でない．
+\item $g(x,y)=x^2y/(x^2+y^2)$, $g(0,0)=0$ は原点で連続かつすべての方向微分（$v\ne0$ で $\partial_vg(0)=v_1^2v_2/\norm v^2$，$\partial_0g(0)=0$）をもつが，これは $v$ について線形でないので全微分可能でない．
 \end{enumerate}
 \end{example}
 
 \subsection{微分の計算規則}
 
-1 変数の場合と同様に，全微分についても線形性・積の法則・双線形写像の微分および連鎖律が成り立つ．これらを順に確立する．
-
-\begin{proposition}[線形性と積の微分]\label{prop:03-diff-rules}
-$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a\in U$ で微分可能であり，$\alpha,\beta\in\R$ とすると，次が成り立つ：
-\begin{enumerate}
-\item $\alpha f+\beta g$ は $a$ で微分可能であり，$D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a)$．
-\item $\varphi f$ は $a$ で微分可能であり，$D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h$．
-\item $f\cdot g$ は $a$ で微分可能であり，$D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h)$．
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-$r_f(h)\defeq f(a+h)-f(a)-Df(a)h$，$r_g(h)\defeq g(a+h)-g(a)-Dg(a)h$，$r_\varphi(h)\defeq\varphi(a+h)-\varphi(a)-D\varphi(a)h$ とおく．
-\begin{enumerate}
-\item 剰余項は $\alpha r_f(h)+\beta r_g(h)$ であり，
-\[
-\frac{\norm{\alpha r_f(h)+\beta r_g(h)}}{\norm h}\le|\alpha|\frac{\norm{r_f(h)}}{\norm h}+|\beta|\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
-\]
-から直ちに従う．
-\item 積 $\varphi f$ については，
-\[
-\varphi(a+h)f(a+h)-\varphi(a)f(a)=(\varphi(a+h)-\varphi(a))f(a+h)+\varphi(a)(f(a+h)-f(a))
-\]
-に $\varphi(a+h)-\varphi(a)=D\varphi(a)h+r_\varphi(h)$，$f(a+h)-f(a)=Df(a)h+r_f(h)$ を代入して整理すると，剰余項
-\[
-R_{\varphi f}(h)\defeq\varphi(a+h)f(a+h)-\varphi(a)f(a)-(D\varphi(a)h)f(a)-\varphi(a)Df(a)h
-\]
-は
-\[
-R_{\varphi f}(h)=(D\varphi(a)h)\bigl(f(a+h)-f(a)\bigr)+r_\varphi(h)f(a+h)+\varphi(a)r_f(h)
-\]
-と表される．よって
-\[
-\frac{\norm{R_{\varphi f}(h)}}{\norm h}\le\norm{D\varphi(a)}\,\norm{f(a+h)-f(a)}+\frac{|r_\varphi(h)|}{\norm h}\norm{f(a+h)}+|\varphi(a)|\frac{\norm{r_f(h)}}{\norm h}.
-\]
-命題~\ref{prop:03-diff-unique}(2) により $f$ は $a$ で連続だから $\norm{f(a+h)-f(a)}\to0$ かつ $\norm{f(a+h)}\to\norm{f(a)}$（$h\to0$）であり，仮定より $|r_\varphi(h)|/\norm h\to0$，$\norm{r_f(h)}/\norm h\to0$ なので右辺は $0$ に収束する．
-\item 内積 $f\cdot g$ についても同様に，剰余項
-\[
-R_{f\cdot g}(h)\defeq(Df(a)h)\cdot\bigl(g(a+h)-g(a)\bigr)+r_f(h)\cdot g(a+h)+f(a)\cdot r_g(h)
-\]
-に Cauchy--Schwarz の不等式を適用すれば，
-\begin{align*}
-\frac{|R_{f\cdot g}(h)|}{\norm h}
-&\le\norm{Df(a)}\,\norm{g(a+h)-g(a)}+\frac{\norm{r_f(h)}}{\norm h}\norm{g(a+h)}\\
-&\quad+\norm{f(a)}\frac{\norm{r_g(h)}}{\norm h}\to0\qquad(h\to0)
-\end{align*}
-を得る．
-\end{enumerate}
-いずれの主要部も $h$ について線形であるから主張が従う．
-\end{proof}
-
-\begin{proposition}[双線形写像の微分]\label{prop:03-bilinear-diff}
-双線形写像 $B\colon\R^n\times\R^m\to\R^p$ は任意の点 $(a,b)\in\R^n\times\R^m$ で全微分可能であり，
-\[
-DB(a,b)(h,k)=B(h,b)+B(a,k)\qquad\bigl((h,k)\in\R^n\times\R^m\bigr)
-\]
-が成り立つ．たとえば内積 $B(x,y)=x\cdot y$，外積 $B(x,y)=x\times y$（\S\ref{sec:03-8}，\chref{ch:02}），行列積 $B(X,Y)=XY$（特に $f(X)=X^2$ に対し $Df(X)H=XH+HX$）はいずれも全微分可能である．
-\end{proposition}
-\begin{proof}
-標準基底 $(e_i)_{i=1}^n$，$(f_j)_{j=1}^m$ に対し $C\defeq\bigl(\sum_{i,j}\norm{B(e_i,f_j)}^2\bigr)^{1/2}$ とおくと，Cauchy--Schwarz の不等式より $\norm{B(h,k)}\le\sum_{i,j}|h_i||k_j|\norm{B(e_i,f_j)}\le C\norm h\norm k\le\frac{C}{2}\norm{(h,k)}^2$ が成り立つ．よって $B(a+h,b+k)-B(a,b)-\bigl(B(h,b)+B(a,k)\bigr)=B(h,k)=o(\norm{(h,k)})$ となり，線形写像 $(h,k)\mapsto B(h,b)+B(a,k)$ が全微分を与える．
-\end{proof}
+まず合成写像の微分（連鎖律）を示し，線形性と積の微分法をそこから導く．
 
 \begin{theorem}[連鎖律]\label{thm:03-chain}
 \index{れんさりつ@連鎖律}%
@@ -163,7 +108,7 @@ D(f\circ g)(a)=Df(g(a))\,Dg(a)\qquad\Bigl(\text{成分で }\frac{\partial(f\circ
 \]
 \end{theorem}
 \begin{proof}
-$A=Dg(a)$，$B=Df(g(a))$，$k(h)\defeq g(a+h)-g(a)=Ah+r_g(h)$ とおく．$\norm{r_g(h)}/\norm h\to0$（$h\to0$）であるから，$h$ が十分小さいとき $g(a+h)\in V$（$V$ は開集合で $g$ は $a$ で連続）かつ $\norm{r_g(h)}\le\norm h$ となり，$\norm{k(h)}\le(\norm A+1)\norm h$ が成り立つ．
+$A=Dg(a)$，$B=Df(g(a))$，$k(h)\defeq g(a+h)-g(a)=Ah+r_g(h)$ とおく．$\norm{r_g(h)}/\norm h\to0$（$h\to0$）であるから，$h$ が十分小さいとき $g(a+h)\in V$（$V$ は開集合で $g$ は $a$ で連続）かつ $\norm{r_g(h)}\le\norm h$ となり，$\norm{k(h)}\le(\norm A+1)\norm h$ が成り立つ．また
 \[
 f(g(a+h))-f(g(a))-BAh=\bigl[f(g(a)+k(h))-f(g(a))-Bk(h)\bigr]+B\,r_g(h).
 \]
@@ -181,7 +126,7 @@ $h\to0$ のとき $k(h)\to0$ より $\psi(k(h))\to0$ であり，$\norm{r_g(h)}/
 \end{proof}
 
 \begin{example}[極座標での偏微分]
-$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．連鎖律を行列積で表すと
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，微分可能な $f\colon\R^2\to\R$ に対し $F=f\circ\Phi$ とおく．連鎖律を行列積で表すと
 \[
 \begin{pmatrix}\partial_r F&\partial_\theta F\end{pmatrix}
 =\begin{pmatrix}\partial_x f&\partial_y f\end{pmatrix}J_\Phi(r,\theta)
@@ -196,8 +141,31 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．�
 \end{example}
 
 \begin{counterexample}[偏微分可能性だけでは連鎖律が成り立たない]\label{cex:03-chain-partial}
-定理~\ref{thm:03-chain} において外側の写像 $f$ に全微分可能性を課さず，偏微分可能性（さらには連続性と全方向微分可能性）だけを仮定すると連鎖律は破綻する．例~\ref{ex:03-partial-not-diff}(2) の関数 $g(x,y)=\dfrac{x^2y}{x^2+y^2}$（$g(0,0)=0$）は原点で連続かつ $\nabla g(0,0)=(0,0)$ である．$C^\infty$ 級写像 $\gamma\colon\R\to\R^2$ を $\gamma(t)=(t,t)$ とすると $\gamma(0)=(0,0)$，$\gamma'(0)=(1,1)$ であり，連鎖律を形式的に当てはめると $\nabla g(0,0)\cdot\gamma'(0)=0$ となる．しかし合成関数は $t\ne0$ で $(g\circ\gamma)(t)=\dfrac{t^3}{2t^2}=\dfrac{t}{2}$，$(g\circ\gamma)(0)=0$ であるから $(g\circ\gamma)'(0)=\dfrac12\ne0$ となり，連鎖律の等式は成立しない．
+定理~\ref{thm:03-chain} の外側の写像 $f$ について，全微分可能性を連続性と全方向微分可能性に弱めると，連鎖律は成り立たない．例~\ref{ex:03-partial-not-diff}(2) の $g$ は原点で連続で $\nabla g(0,0)=(0,0)$ なので，$\gamma(t)=(t,t)$ に連鎖律を形式的に当てはめると $\nabla g(0,0)\cdot\gamma'(0)=0$ となる．しかし $(g\circ\gamma)(t)=t/2$ であるから $(g\circ\gamma)'(0)=\frac12\ne0$ である．
 \end{counterexample}
+
+\begin{proposition}[双線形写像の微分]\label{prop:03-bilinear-diff}
+双線形写像 $B\colon\R^n\times\R^m\to\R^p$ は任意の点 $(a,b)\in\R^n\times\R^m$ で全微分可能であり，
+\[
+DB(a,b)(h,k)=B(h,b)+B(a,k)\qquad\bigl((h,k)\in\R^n\times\R^m\bigr)
+\]
+が成り立つ．たとえば内積 $B(x,y)=x\cdot y$，外積 $B(x,y)=x\times y$（\chref{ch:02}），行列積 $B(X,Y)=XY$（とくに $f(X)=X^2$ に対し $Df(X)H=XH+HX$）はいずれも全微分可能である．
+\end{proposition}
+\begin{proof}
+標準基底 $(e_i)_{i=1}^n$，$(f_j)_{j=1}^m$ に対し $C\defeq\bigl(\sum_{i,j}\norm{B(e_i,f_j)}^2\bigr)^{1/2}$ とおくと，Cauchy--Schwarz の不等式より $\norm{B(h,k)}\le\sum_{i,j}|h_i||k_j|\norm{B(e_i,f_j)}\le C\norm h\norm k\le\frac{C}{2}\norm{(h,k)}^2$ が成り立つ．よって $B(a+h,b+k)-B(a,b)-\bigl(B(h,b)+B(a,k)\bigr)=B(h,k)=o(\norm{(h,k)})$ となり，線形写像 $(h,k)\mapsto B(h,b)+B(a,k)$ が全微分を与える．
+\end{proof}
+
+\begin{proposition}[線形性と積の微分]\label{prop:03-diff-rules}
+$f,g\colon U\to\R^m$, $\varphi\colon U\to\R$ が $a\in U$ で微分可能であり，$\alpha,\beta\in\R$ とすると，次が成り立つ：
+\begin{enumerate}[label=(\arabic*)]
+\item $\alpha f+\beta g$ は $a$ で微分可能であり，$D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a)$．
+\item $\varphi f$ は $a$ で微分可能であり，$D(\varphi f)(a)h=(D\varphi(a)h)f(a)+\varphi(a)Df(a)h$．
+\item $f\cdot g$ は $a$ で微分可能であり，$D(f\cdot g)(a)h=(Df(a)h)\cdot g(a)+f(a)\cdot(Dg(a)h)$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+写像 $x\mapsto(f(x),g(x))$ は $a$ で微分可能で，その微分は $h\mapsto(Df(a)h,Dg(a)h)$ である（剰余項のノルムの 2 乗は，$f,g$ の剰余項のノルムの 2 乗の和である）．$x\mapsto(\varphi(x),f(x))$ についても同様である．(1) はこれに線形写像 $(y,z)\mapsto\alpha y+\beta z$ を，(2), (3) は双線形写像 $(s,y)\mapsto sy$, $(y,z)\mapsto y\cdot z$ を合成したものなので，連鎖律（定理~\ref{thm:03-chain}）と例~\ref{ex:03-diff-examples}(1)，命題~\ref{prop:03-bilinear-diff} から従う．
+\end{proof}
 
 \begin{physics}
 開区間 $I\subset\R$ 上の微分可能な軌道 $\gamma\colon I\to U\subset\R^3$ に沿ってスカラーポテンシャル $V\in C^1(U)$ を評価すると，連鎖律（定理~\ref{thm:03-chain}）により
@@ -209,7 +177,7 @@ $\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$ とし，$F=f\circ\Phi$ とおく．�
 
 \subsection{\texorpdfstring{$C^1$}{C1} 級写像}
 
-例~\ref{ex:03-partial-not-diff} が示すように，偏微分の存在だけでは全微分可能性は従わない．応用上もっとも扱いやすい十分条件は，導関数の連続性を課す $C^1$ 級の条件である．
+例~\ref{ex:03-partial-not-diff} が示すように，偏微分の存在だけでは全微分可能性は従わない．扱いやすい十分条件は，導関数の連続性である．
 
 \begin{definition}[$C^1$ 級]
 \index{C1きゅう@$C^1$ 級}%
@@ -229,7 +197,6 @@ f(a+h)-f(a)=\sum_{j=1}^n\bigl(f(y_j)-f(y_{j-1})\bigr)=\sum_{j=1}^nh_j\,\partial_
 したがって $|h_j|\le\norm h$ より
 \[
 \Bigl|f(a+h)-f(a)-\sum_{j=1}^n\partial_jf(a)h_j\Bigr|
-\le\sum_{j=1}^n|h_j|\,|\partial_jf(\xi_j)-\partial_jf(a)|
 \le\norm h\sum_{j=1}^n|\partial_jf(\xi_j)-\partial_jf(a)|.
 \]
 $\xi_j-a$ は第 $1,\dots,j-1$ 成分が $h_1,\dots,h_{j-1}$，第 $j$ 成分が $0$ と $h_j$ の間の数，それ以降が $0$ であるから $\norm{\xi_j-a}\le\norm h$．よって $h\to0$ のとき $\xi_j\to a$ となり，各 $\partial_jf$ の $a$ における連続性から $\sum_{j=1}^n|\partial_jf(\xi_j)-\partial_jf(a)|\to0$．すなわち $f$ は $a$ で微分可能で $Df(a)h=\sum_{j=1}^n\partial_jf(a)h_j$．
@@ -238,11 +205,11 @@ $\xi_j-a$ は第 $1,\dots,j-1$ 成分が $h_1,\dots,h_{j-1}$，第 $j$ 成分が
 \end{proof}
 
 \begin{remark}[1 点での全微分可能性の十分条件]\label{rem:03-diff-at-point}
-定理~\ref{thm:03-C1-criterion} の証明において，最初の項 $f(y_1)-f(y_0)=f(a+h_1 e_1)-f(a)$ には平均値の定理を用いる必要がなく，$\partial_1 f(a)$ が点 $a$ だけで存在すれば $f(a+h_1 e_1)-f(a)-\partial_1 f(a)h_1=o(|h_1|)$ が従う．したがって $m=1$ の関数 $f\colon U\to\R$ については，$a$ の近傍で $n-1$ 個の偏導関数が存在して $a$ で連続であり，残り 1 個の偏導関数が $a$ で存在するだけで，$f$ は $a$ において全微分可能である．
+定理~\ref{thm:03-C1-criterion} の証明において，最初の項 $f(y_1)-f(y_0)=f(a+h_1 e_1)-f(a)$ には平均値の定理を用いる必要がなく，$\partial_1 f(a)$ が点 $a$ だけで存在すれば $f(a+h_1 e_1)-f(a)-\partial_1 f(a)h_1=o(|h_1|)$ が従う．したがって $m=1$ の関数 $f\colon U\to\R$ については，$a$ の近傍で $n-1$ 個の偏導関数が存在して $a$ で連続であり，残り 1 個の偏導関数が $a$ で存在すれば（座標を並べ替えてそれを第 1 成分とすればよいので），$f$ は $a$ において全微分可能である．
 \end{remark}
 
 \begin{remark}[正則性概念の包含関係]\label{rem:03-diff-hierarchy}
-多変数関数における主要な正則性概念の間には，次の厳密な包含関係がある：
+これまでに現れた条件の間には，次の関係がある：
 \[
 C^1\text{ 級}\implies\text{全微分可能}\implies
 \begin{cases}
@@ -250,10 +217,10 @@ C^1\text{ 級}\implies\text{全微分可能}\implies
 \text{全方向微分可能}\implies\text{偏微分可能}.
 \end{cases}
 \]
-逆はいずれも一般には成り立たない：全微分可能だが $C^1$ 級でない例として 1 変数の $x^2\sin(1/x)$（\chref{ch:01} 例~\ref{ex:01-x2sin}），連続かつ全方向微分可能だが全微分可能でない例および偏微分可能だが連続でない例として例~\ref{ex:03-partial-not-diff} がある．
+逆はいずれも一般には成り立たない：全微分可能だが $C^1$ 級でない例として 1 変数の $x^2\sin(1/x)$（\chref{ch:01} 例~\ref{ex:01-x2sin}），連続かつ全方向微分可能だが全微分可能でない例として例~\ref{ex:03-partial-not-diff}(2) の $g$，偏微分可能だが連続でも全方向微分可能でもない例として同 (1) の $f$（$f(t,t)/t=1/(2t)$ は $t\to0$ で収束しない）がある．
 \end{remark}
 
-以下，微分を用いて関数の大域的な変化量や Lipschitz 連続性を制御するため，多変数版の平均値の定理（等式型・不等式型）を導く．
+次に，1 変数の平均値の定理を多変数へ拡張する．実数値関数では等式が，ベクトル値関数では不等式が成り立つ．
 
 \begin{proposition}[実数値関数の等式型平均値の定理]\label{prop:03-mvt-scalar}
 $f\colon U\to\R$ が線分 $[x,y]\subset U$ 上の各点で微分可能ならば，ある $\theta\in(0,1)$ が存在して
@@ -268,17 +235,17 @@ f(y)-f(x)=\nabla f\bigl(x+\theta(y-x)\bigr)\cdot(y-x)
 
 \begin{theorem}[平均値不等式]\label{thm:03-mvi}
 $f\colon U\to\R^m$ が微分可能であるとする．このとき次が成り立つ：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 線分 $[x,y]=\{x+t(y-x)\st t\in[0,1]\}\subset U$ ならば
 \[
 \norm{f(y)-f(x)}\le\sup_{z\in[x,y]}\norm{Df(z)}\cdot\norm{y-x}.
 \]
-\item 特に $U$ が凸で $\norm{Df}\le M$ ならば，$f$ は $U$ 上 $M$-Lipschitz である．
+\item とくに $U$ が凸で $\norm{Df}\le M$ ならば，$f$ は $U$ 上 $M$-Lipschitz である．
 \item $U$ が領域で $Df\equiv0$ ならば，$f$ は定数である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $u\defeq f(y)-f(x)$ とし，$\varphi(t)\defeq u\cdot f(x+t(y-x))$（$t\in[0,1]$）とおく．$f$ は線分 $[x,y]\subset U$ 上で微分可能ゆえ $\varphi$ は $[0,1]$ 上で連続かつ微分可能であり，連鎖律（定理~\ref{thm:03-chain}）より $\varphi'(t)=u\cdot Df(x+t(y-x))(y-x)$．1 変数の平均値の定理（\chref{ch:01} 定理~\ref{thm:01-mvt}）により $\tau\in(0,1)$ が存在し，$z\defeq x+\tau(y-x)\in[x,y]$ とおくと，Cauchy--Schwarz の不等式と作用素ノルムの定義から
 \begin{align*}
 \norm u^2
@@ -287,17 +254,17 @@ $f\colon U\to\R^m$ が微分可能であるとする．このとき次が成り�
 \end{align*}
 $u=0$ のとき主張は自明であり，$u\ne0$ のときは両辺を $\norm u>0$ で割って $\norm{f(y)-f(x)}\le\norm{Df(z)}\,\norm{y-x}\le\sup_{w\in[x,y]}\norm{Df(w)}\cdot\norm{y-x}$ を得る．
 \item $U$ が凸で $\norm{Df}\le M$ のときは，任意の $x,y\in U$ に対して $[x,y]\subset U$ であるから (1) の不等式より直ちに $\norm{f(y)-f(x)}\le M\norm{y-x}$ となる．
-\item $U$ は領域（特に空でない）なので 1 点 $x_0\in U$ をとり $c\defeq f(x_0)$，$S\defeq\{x\in U\st f(x)=c\}$ とおく．$S$ は $x_0\in S$ より空でなく，$f$ の連続性（命題~\ref{prop:03-diff-unique}(2)）より $U$ において閉である．また任意の $x\in S$ に対し $B(x,r)\subset U$ をとれば，任意の $y\in B(x,r)$ について $[x,y]\subset B(x,r)\subset U$ なので (1) の不等式と $Df\equiv0$ から $\norm{f(y)-f(x)}\le0$ すなわち $y\in S$ となり，$S$ は $U$ において開でもある．領域の連結性（命題~\ref{prop:03-connected}）から $S=U$，すなわち $f\equiv c$．
+\item $U$ の任意の 2 点は $U$ 内の折れ線で結べる（命題~\ref{prop:03-connected}(2)）．折れ線の各線分に (1) を適用すると，$Df\equiv0$ より両端での $f$ の値は等しい．よって $f$ は定数である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-$m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」という等式型の平均値定理は成り立たない：$f(t)=(\cos t,\sin t)$ は $f(2\pi)-f(0)=0$ だが $f'(t)\ne0$．
+$m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」という等式型の平均値の定理は成り立たない：$f(t)=(\cos t,\sin t)$ は $f(2\pi)-f(0)=0$ だが $f'(t)\ne0$．
 \end{remark}
 
 \begin{counterexample}[平均値不等式における連結性・凸性の必要性]\label{cex:03-mvi-domain}
 定理~\ref{thm:03-mvi} において定義域 $U$ の幾何学的仮定を外すと主張は成り立たない：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \textbf{連結性の必要性：}非連結な開集合 $U=(-\infty,0)\cup(0,\infty)$ 上で $f(x)=\sgn(x)$（$x>0$ で $1$，$x<0$ で $-1$）とおくと，$f$ は $U$ 上で微分可能かつ $f'\equiv0$ であるが定数ではない．
 \item \textbf{凸性の必要性：}非凸な領域 $V=\{(x,y)\in\R^2\st x^2+y^2>1\}\setminus\{(x,0)\st x\le-1\}$（単位閉円板と負の実軸を除いた平面）上で，極角を与える関数
 \[
@@ -307,7 +274,7 @@ $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」とい�
 \[
 \nabla\theta(x,y)=\left(\frac{-y}{x^2+y^2},\,\frac{x}{x^2+y^2}\right)
 \]
-となるので，$V$ 全域で $\norm{D\theta(x,y)}=\norm{\nabla\theta(x,y)}=1/r<1$ が成り立つ．しかし $p_\eps=(-2,\eps)$，$q_\eps=(-2,-\eps)$（$0<\eps<1$）に対しては，$\norm{p_\eps-q_\eps}=2\eps\to0$（$\eps\to0^+$）である一方，$p_\eps$ で $x+r=\eps^2/(2+\sqrt{4+\eps^2})\to0^+$ より $\theta(p_\eps)\to\pi$，$\theta(q_\eps)=-\theta(p_\eps)\to-\pi$ となるため $|\theta(p_\eps)-\theta(q_\eps)|\to2\pi$．よって $\norm{D\theta}\le1$ にもかかわらず，$\theta$ はいかなる定数 $M>0$ についても $V$ 上で $M$-Lipschitz ではない（図~\ref{fig:03-slit-domain}）．
+となるので，$V$ 全域で $\norm{D\theta(x,y)}=\norm{\nabla\theta(x,y)}=1/r<1$ が成り立つ．しかし $p_\eps=(-2,\eps)$，$q_\eps=(-2,-\eps)$（$0<\eps<1$）に対しては，$\norm{p_\eps-q_\eps}=2\eps\to0$（$\eps\to0^+$）である一方，$p_\eps$ で $x+r=\eps^2/(2+\sqrt{4+\eps^2})\to0^+$ より $\theta(p_\eps)\to\pi$，$\theta(q_\eps)=-\theta(p_\eps)\to-\pi$ となるため $|\theta(p_\eps)-\theta(q_\eps)|\to2\pi$．よって $\theta$ は，いかなる定数 $M>0$ についても $V$ 上で $M$-Lipschitz ではない（図~\ref{fig:03-slit-domain}）．
 \end{enumerate}
 \end{counterexample}
 
@@ -315,9 +282,9 @@ $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」とい�
 \centering
 \begin{tikzpicture}[>=Latex,scale=1.02]
   % 領域 V の背景塗り
-  \fill[blue!8] (-3.5,-2.4) rectangle (3.35,2.4);
+  \fill[blue!8] (-3.9,-2.4) rectangle (3.35,2.4);
   % 座標軸
-  \draw[->,black!60] (-3.65,0) -- (3.6,0) node[right,font=\footnotesize,black] {$x$};
+  \draw[->,black!60] (-4.05,0) -- (3.6,0) node[right,font=\footnotesize,black] {$x$};
   \draw[->,black!60] (0,-2.55) -- (0,2.7) node[above,font=\footnotesize,black] {$y$};
   % 除外される単位閉円板
   \fill[white] (0,0) circle (1);
@@ -326,11 +293,11 @@ $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」とい�
   \fill[black!70] (0,0) circle (1.3pt) node[above right,font=\scriptsize] {$O$};
   \node[font=\scriptsize,black!70,below right] at (1.0,-0.04) {$1$};
   % 除外される負の実軸上のスリット
-  \draw[line width=3.4pt,white] (-3.5,0) -- (-1,0);
-  \draw[very thick,dashed,red!75!black] (-3.5,0) -- (-1,0);
+  \draw[line width=3.4pt,white] (-3.9,0) -- (-1,0);
+  \draw[very thick,dashed,red!75!black] (-3.9,0) -- (-1,0);
   \fill[white,draw=red!75!black,thick] (-1,0) circle (1.8pt);
   \node[font=\scriptsize,red!75!black,below left] at (-1.02,-0.08) {$-1$};
-  \node[font=\scriptsize,red!75!black,above] at (-2.95,0.12) {スリット};
+  \node[font=\scriptsize,red!75!black,above] at (-3.15,0.12) {スリット};
   % 領域 V ラベル
   \node[font=\footnotesize,blue!75!black] at (2.95,2.0) {$V$};
   % 近接 2 点 p_\eps, q_\eps とスリットをまたぐ線分
@@ -348,7 +315,7 @@ $m\ge2$ では「$f(y)-f(x)=Df(z)(y-x)$ となる $z$ が存在する」とい�
   \draw[->,thick,blue!70!black] (167.0:2.05) arc (167.0:-167.0:2.05);
   \node[font=\scriptsize,blue!70!black,right] at (1.62,1.55) {$\Delta\theta\approx -2\pi$};
 \end{tikzpicture}
-\caption{反例~\ref{cex:03-mvi-domain}(2) の非凸スリット領域 $V=\{(x,y)\in\R^2\st x^2+y^2>1\}\setminus\{(x,0)\st x\le-1\}$．近接 2 点 $p_\eps=(-2,\eps)$, $q_\eps=(-2,-\eps)$ を結ぶ線分は除外スリットを横切るため $V$ 内に含まれず，$V$ 内を迂回する間に極角 $\theta$ は約 $2\pi$ 変化する．}\label{fig:03-slit-domain}
+\caption{反例~\ref{cex:03-mvi-domain}(2) の領域 $V$．近接 2 点 $p_\eps$, $q_\eps$ を結ぶ線分はスリットを横切るため $V$ に含まれず，$V$ 内を迂回する間に極角 $\theta$ は約 $2\pi$ 変化する．}\label{fig:03-slit-domain}
 \end{figure}
 
 \subsection*{\S\ref{sec:03-2} の演習}
@@ -359,7 +326,7 @@ $\det\colon M_n(\R)\to\R$ の $X\in\GL(n,\R)$ における微分が $D\det(X)H=\
 \begin{solution}
 $X\in\GL(n,\R)$ と $H\in M_n(\R)$ について $\det(X+H)=\det\bigl(X(I+X^{-1}H)\bigr)=\det X\cdot\det(I+X^{-1}H)$ である．例~\ref{ex:03-diff-examples}(4) を $X^{-1}H$ に適用すると
 \[
-\det(X+H)=\det X\bigl(1+\tr(X^{-1}H)+O(\norm{X^{-1}H}^2)\bigr)=\det X+\det X\cdot\tr(X^{-1}H)+O(\norm H^2)
+\det(X+H)=\det X+\det X\cdot\tr(X^{-1}H)+O(\norm H^2)
 \]
 （$\norm{X^{-1}H}\le\norm{X^{-1}}\norm H$ を用いた）．$H\mapsto\det X\cdot\tr(X^{-1}H)$ は線形写像であり $O(\norm H^2)=o(\norm H)$ なので，$D\det(X)H=\det X\cdot\tr(X^{-1}H)$ を得る．
 \end{solution}
@@ -379,7 +346,7 @@ $\R^n\setminus\{0\}$ 上で $r(x)\defeq\norm x$ とおくと，$r$ は微分可�
 \[
 Df(x)h=g'(r(x))\,Dr(x)h=g'(\norm x)\frac{x}{\norm x}\cdot h
 \]
-となるので $\nabla f(x)=g'(\norm x)\dfrac{x}{\norm x}$．$V(x)=-GMm/\norm x$ は $g(r)=-GMm\,r^{-1}$ に相当し $g'(r)=GMm\,r^{-2}$ だから，
+となるので $\nabla f(x)=g'(\norm x)\,x/\norm x$．$V(x)=-GMm/\norm x$ は $g(r)=-GMm\,r^{-1}$ に相当し $g'(r)=GMm\,r^{-2}$ だから，
 \[
 -\nabla V(x)=-GMm\frac{x}{\norm x^3}
 \]
