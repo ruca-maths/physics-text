@@ -1,13 +1,13 @@
 \section{Cauchy の積分公式とその帰結}\label{sec:04-5}
 
-本節では Cauchy の積分定理から Cauchy の積分公式を導き，正則関数の解析性（無限回微分可能性と Taylor 展開），Liouville の定理，一致の定理，最大値原理，そして Morera・Weierstrass の定理まで，複素解析の剛性を表す基本定理群を一気に確立する．
+本節では Cauchy の積分定理から Cauchy の積分公式を導き，正則関数の解析性（無限回微分可能性と Taylor 展開），Liouville の定理，一致の定理，最大値原理，Morera・Weierstrass の定理を示す．
 
 \subsection{Cauchy の積分公式}
 
-Cauchy の積分定理を特異核 $1/(w-z)$ に適用すると，円板内部の関数値が境界上の値のみから再現されるという強力な公式が得られる．
+Cauchy の積分定理から，正則関数の円板内部での値が円周上の値だけで決まることがわかる．
 
 \begin{theorem}[Cauchy の積分公式]\label{thm:04-cauchy-formula}
-\index{こーしーのせきぶんこうしき@Cauchy の積分公式}%
+\index{Cauchyのせきぶんこうしき@Cauchy の積分公式}%
 $f$ が開集合 $U$ 上正則で，閉円板 $\bar D(a,r)\subset U$ ならば
 \[
 \forall z\in D(a,r)\quad f(z)=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{w-z}\,\dd w .
@@ -16,7 +16,7 @@ $f$ が開集合 $U$ 上正則で，閉円板 $\bar D(a,r)\subset U$ ならば
 \begin{proof}
 $\bar D(a,r)\subset D(a,r')\subset U$ となる $r'>r$ をとる（$U=\C$ ならば任意の $r'>r$，$U\ne\C$ ならば $\bar D(a,r)$ と $\C\setminus U$ の距離が正なのでとれる；\chref{ch:03} 命題~\ref{prop:03-distance}）．
 \[
-g(w)=\begin{cases}\dfrac{f(w)-f(z)}{w-z}&(w\ne z),\\f'(z)&(w=z)\end{cases}
+g(w)=\begin{cases}\dfrac{f(w)-f(z)}{w-z}&(w\ne z),\\[8pt]f'(z)&(w=z)\end{cases}
 \]
 は $D(a,r')$ 上連続で $z$ 以外で正則なので，定理~\ref{thm:04-cauchy-convex} により $\int_{C_r(a)}g=0$ である．したがって $\int_{C_r(a)}\frac{f(w)}{w-z}\,\dd w=f(z)\int_{C_r(a)}\frac{\dd w}{w-z}=2\pi\ii f(z)$ を得る（補題~\ref{lem:04-winding}(3)）．
 \end{proof}
@@ -28,11 +28,14 @@ f(z)=\sum_{n=0}^\infty c_n(z-a)^n\qquad(|z-a|<r),\\
 c_n=\frac{f^{(n)}(a)}{n!}=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-a)^{n+1}}\,\dd w .
 \end{gather*}
 したがって
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 正則関数は解析的で，無限回複素微分可能であり，導関数もすべて正則である．
 \item $a$ での Taylor 級数の収束半径は $\operatorname{dist}(a,\C\setminus U)$ 以上である（$U=\C$ のときは $\operatorname{dist}(a,\emptyset)=+\infty$ と約束する）．
-\item（Cauchy の評価\index{こーしーのひょうか@Cauchy の評価}）$|f|\le M$ が $C_r(a)$ 上で成り立てば $|f^{(n)}(a)|\le\dfrac{n!\,M}{r^n}$．
-\item（導関数の積分公式）$|z-a|<r$ について $f^{(n)}(z)=\dfrac{n!}{2\pi\ii}\displaystyle\int_{C_r(a)}\frac{f(w)}{(w-z)^{n+1}}\,\dd w$．
+\item（Cauchy の評価\index{Cauchyのひょうか@Cauchy の評価}）$|f|\le M$ が $C_r(a)$ 上で成り立てば $|f^{(n)}(a)|\le\dfrac{n!\,M}{r^n}$．
+\item（導関数の積分公式）$|z-a|<r$ について
+\[
+f^{(n)}(z)=\frac{n!}{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-z)^{n+1}}\,\dd w .
+\]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -41,16 +44,24 @@ $|z-a|<r=|w-a|$ では
 \frac1{w-z}=\frac1{(w-a)-(z-a)}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}}
 \]
 が $w\in C_r(a)$ について一様収束する（M 判定法，比 $|z-a|/r<1$）．Cauchy の積分公式に代入して項別積分し（命題~\ref{prop:04-contour-basic}(4)），定理~\ref{thm:04-power-series}(3) を用いると展開式と $c_n=f^{(n)}(a)/n!$ を得る．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 上の展開と冪級数の項別微分可能性（定理~\ref{thm:04-power-series}）から従う．
 \item $r<\operatorname{dist}(a,\C\setminus U)$ が任意であることから従う．
 \item ML 不等式により $|c_n|\le\frac1{2\pi}\cdot 2\pi r\cdot M/r^{n+1}=M/r^n$ を得て，$f^{(n)}(a)=n!\,c_n$ より従う．
-\item $z_0\in D(a,r)$ を固定する．$|z-z_0|<r-|z_0-a|$ と $w\in C_r(a)$ について $|w-z_0|\ge r-|z_0-a|>|z-z_0|$ なので，$\frac1{w-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(w-z_0)^{n+1}}$ は $w\in C_r(a)$ について一様収束する．Cauchy の積分公式（$|z-a|<r$）に代入して項別積分すると $f(z)=\sum_nd_n(z-z_0)^n$，$d_n=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-z_0)^{n+1}}\,\dd w$ となり，定理~\ref{thm:04-power-series}(3) から $f^{(n)}(z_0)=n!\,d_n$ を得る．
+\item $z_0\in D(a,r)$ を固定する．$|z-z_0|<r-|z_0-a|$ と $w\in C_r(a)$ について $|w-z_0|\ge r-|z_0-a|>|z-z_0|$ なので，
+\[
+\frac1{w-z}=\sum_{n\ge0}\frac{(z-z_0)^n}{(w-z_0)^{n+1}}
+\]
+は $w\in C_r(a)$ について一様収束する．Cauchy の積分公式（$|z-a|<r$）に代入して項別積分すると
+\[
+f(z)=\sum_{n\ge0}d_n(z-z_0)^n,\qquad d_n=\frac1{2\pi\ii}\int_{C_r(a)}\frac{f(w)}{(w-z_0)^{n+1}}\,\dd w
+\]
+となり，定理~\ref{thm:04-power-series}(3) から $f^{(n)}(z_0)=n!\,d_n$ を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[収束半径と複素特異点]
-$f(z)=1/(1+z^2)$ は $U=\C\setminus\{\pm\ii\}$ 上正則である．定理~\ref{thm:04-analytic}(2) により，$a\in\R$ での Taylor 級数の収束半径は少なくとも $\operatorname{dist}(a,\{\pm\ii\})=\sqrt{a^2+1}$ である（実際，$a=0$ で $1/(1+z^2)=\sum_{n=0}^\infty(-1)^nz^{2n}$ の収束半径はちょうど $1$ となる）．実軸上では至る所滑らかであっても，収束半径は複素平面内の特異点までの距離で決まる．
+$f(z)=1/(1+z^2)$ は $U=\C\setminus\{\pm\ii\}$ 上正則である．定理~\ref{thm:04-analytic}(2) により，$a\in\R$ での Taylor 級数の収束半径は $\operatorname{dist}(a,\{\pm\ii\})=\sqrt{a^2+1}$ 以上である．これより大きければ和が $\pm\ii$ の近くで有界になり，$|f(z)|\to\infty$（$z\to\pm\ii$）に反するので，収束半径はちょうど $\sqrt{a^2+1}$ である．実軸上では至る所滑らかであっても，収束半径は複素平面内の特異点までの距離で決まる．
 \end{example}
 
 \begin{corollary}\label{cor:04-real-imag-smooth}
@@ -59,10 +70,10 @@ $f(z)=1/(1+z^2)$ は $U=\C\setminus\{\pm\ii\}$ 上正則である．定理~\ref{
 
 \subsection{Liouville の定理と代数学の基本定理}
 
-Cauchy の評価（定理~\ref{thm:04-analytic}(3)）を複素平面全体に適用すると，整関数の大域的な増大度に対する強い制約が導かれる．
+Cauchy の評価（定理~\ref{thm:04-analytic}(3)）で円板の半径を限りなく大きくすると，増大の遅い整関数は多項式に限られることがわかる．
 
 \begin{theorem}[Liouville]\label{thm:04-liouville}
-\index{りうゔぃるのていり@Liouville の定理}%
+\index{Liouvilleのていり@Liouville の定理}%
 有界な整関数は定数である．
 \end{theorem}
 \begin{proof}
@@ -85,7 +96,7 @@ Cauchy の評価で $k>n$ について $|f^{(k)}(0)|\le k!C(1+r)^n/r^k\to0$（$r
 
 \subsection{一致の定理}
 
-正則関数は各点の近傍で冪級数に展開されるため，局所的な振る舞いが領域全体を一意に決定する．
+正則関数は各点の近傍で冪級数に展開されるため，局所的な振る舞いが領域全体での値を一意に決める．
 
 \begin{definition}[零点の位数]
 \index{いすう@位数}\index{たんじゅんれいてん@単純零点}%
@@ -95,15 +106,15 @@ $f$ が $a$ の近傍で正則で $f(a)=0$，$f\not\equiv0$（$a$ の近傍で�
 \begin{theorem}[一致の定理]\label{thm:04-identity}
 \index{いっちのていり@一致の定理}%
 $U$ を領域，$f\in\mathcal O(U)$ とする．次は同値である．
-\begin{enumerate}
-\item[(a)] $f\equiv0$．
-\item[(b)] ある $a\in U$ で $f^{(n)}(a)=0$（すべての $n\ge0$）．
-\item[(c)] $f$ の零点の集合 $Z(f)$ が $U$ 内に集積点をもつ．
+\begin{enumerate}[label=(\alph*)]
+\item $f\equiv0$．
+\item ある $a\in U$ で $f^{(n)}(a)=0$（すべての $n\ge0$）．
+\item $f$ の零点の集合 $Z(f)$ が $U$ 内に集積点をもつ．
 \end{enumerate}
-特に，二つの正則関数が $U$ の空でない開集合上（あるいは $U$ 内に集積点をもつ集合上）で一致すれば，$U$ 全体で一致する．また $f\not\equiv0$ ならば零点は孤立し，各コンパクト集合内に有限個しかない．
+とくに，二つの正則関数が $U$ の空でない開集合上（あるいは $U$ 内に集積点をもつ集合上）で一致すれば，$U$ 全体で一致する．また $f\not\equiv0$ ならば零点は孤立し，各コンパクト集合内に有限個しかない．
 \end{theorem}
-\begin{proof}
-\begin{itemize}
+\begin{proof}\leavevmode
+\begin{itemize}[leftmargin=4.6em]
 \item[(a)$\Rightarrow$(c)] は自明．
 \item[(c)$\Rightarrow$(b)] $Z(f)$ の集積点 $a\in U$ をとる．連続性から $f(a)=0$．$a$ で (b) が成り立たないとすると，$a$ は有限位数 $m$ の零点で $f=(z-a)^mg$, $g(a)\ne0$．$g$ の連続性から $a$ の近傍で $a$ 以外に零点がなく，集積点であることに反する．
 \item[(b)$\Rightarrow$(a)] $A=\{a\in U\st\forall n\ f^{(n)}(a)=0\}$ とおく．$U\setminus A=\bigcup_n\{a\in U\st f^{(n)}(a)\ne0\}$ は（各 $f^{(n)}$ の連続性から）開集合であり，$A$ も開集合である（$a\in A$ ならば冪級数展開（定理~\ref{thm:04-analytic}）により $a$ の近傍で $f\equiv0$）．$A\ne\emptyset$ で $U$ は連結なので $A=U$．
@@ -112,20 +123,23 @@ $U$ を領域，$f\in\mathcal O(U)$ とする．次は同値である．
 最後の主張については，零点が非孤立ならば (c) が成り立ち $f\equiv0$ となる．またコンパクト集合内に無限個の零点があれば Bolzano--Weierstrass の定理によりそのコンパクト集合（ゆえに $U$）内に集積点をもつのでやはり $f\equiv0$ となる．
 \end{proof}
 
-\begin{remark}[集積点が領域 $U$ に属することの重要性]
-定理~\ref{thm:04-identity}(c) で集積点が $U$ の\emph{内部}に属する仮定は不可欠である．例えば $f(z)=\sin(\pi/z)$ は穴あき円板 $U=\mathbb D\setminus\{0\}$ 上正則で，零点列 $z_n=1/n$（$n\ge2$）をもつが，その集積点 $0$ は $U$ に属さず $f\not\equiv0$ である．
+\begin{remark}[集積点が $U$ に属するという仮定]
+定理~\ref{thm:04-identity}(c) で，集積点が $U$ に属するという仮定は不可欠である．たとえば $f(z)=\sin(\pi/z)$ は穴あき円板 $U=\mathbb D\setminus\{0\}$ 上正則で，零点列 $z_n=1/n$（$n\ge2$）をもつが，その集積点 $0$ は $U$ に属さず $f\not\equiv0$ である．
 \end{remark}
 
 \begin{example}
-$\sin^2z+\cos^2z=1$ は $\R$ 上で成り立つので，一致の定理により $\C$ 上で成り立つ．一般に実解析的な恒等式は複素領域に延長される（\emph{恒等式の延長の原理}）．
+$\sin^2z+\cos^2z=1$ は $\R$ 上で成り立つので，一致の定理により $\C$ 上で成り立つ．一般に，$\R$ を含む領域で両辺が正則な恒等式は，$\R$ 上で成り立てばその領域全体で成り立つ（\emph{恒等式の延長の原理}）．
 \end{example}
 
 \subsection{最大値原理}
 
-積分公式を中心点で評価すると円周上の平均値に等しいことがわかり，そこから絶対値が内部で極大をとれないという最大値原理が従う．
+積分公式によれば，円板の中心での値は円周上の値の平均に等しい．ここから最大値原理が従う．
 
-\begin{proposition}[平均値の性質]\label{prop:04-mean-value}
-$f$ が $\bar D(a,r)$ の近傍で正則ならば $f(a)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(a+re^{\ii t})\,\dd t$．
+\begin{proposition}[平均値性質]\label{prop:04-mean-value}
+$f$ が $\bar D(a,r)$ の近傍で正則ならば
+\[
+f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+re^{\ii t})\,\dd t.
+\]
 \end{proposition}
 \begin{proof}
 Cauchy の積分公式で $z=a$，$w=a+re^{\ii t}$, $\dd w=\ii re^{\ii t}\,\dd t$ とおく．
@@ -134,21 +148,21 @@ Cauchy の積分公式で $z=a$，$w=a+re^{\ii t}$, $\dd w=\ii re^{\ii t}\,\dd t
 \begin{theorem}[最大値原理]\label{thm:04-maximum}
 \index{さいだいちげんり@最大値原理}%
 $U$ を領域，$f\in\mathcal O(U)$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $|f|$ が $U$ の点で最大値をとれば $f$ は定数である．
 \item $U$ が有界で $f$ が $\bar U$ 上連続ならば $\max_{\bar U}|f|=\max_{\partial U}|f|$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $|f(a)|=M=\sup_U|f|$ とし，$\bar D(a,r)\subset U$ とする．平均値の性質から
+\begin{enumerate}[label=(\arabic*)]
+\item $|f(a)|=M=\sup_U|f|$ とし，$\bar D(a,r)\subset U$ とする．平均値性質から
 \[
 M=|f(a)|\le\frac1{2\pi}\int_0^{2\pi}|f(a+re^{\ii t})|\,\dd t\le M
 \]
 となり，連続関数 $M-|f(a+re^{\ii t})|\ge0$ の積分が $0$ なので円周上で $|f|=M$ である（\chref{ch:01} 演習~\ref{ex:01-s6-zero}）．
 
 $r$ は任意なので $a$ の近傍で $|f|=M$ となり，命題~\ref{prop:04-holo-basic}(2) により $a$ の近傍で $f$ は定数，一致の定理により $U$ 全体で定数となる．
-\item $\bar U$ はコンパクトなので $|f|$ は最大値をとる．それが内点ならば (1) により $f$ は $U$ 上で定数であり，連続性から $\bar U$ 全体（特に $\partial U$）でも同じ値をとる．
+\item $\bar U$ はコンパクトなので $|f|$ は最大値をとる．それが内点ならば (1) により $f$ は $U$ 上で定数であり，連続性から $\bar U$ 全体（とくに $\partial U$）でも同じ値をとる．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -168,37 +182,37 @@ $1/f$ に最大値原理を適用する．
 \end{counterexample}
 
 \begin{physics}[Earnshaw の定理と静電ポテンシャル]
-電荷のない領域の静電ポテンシャル $\phi$ は調和関数であり，2 次元では正則関数の実部として表される．平均値の性質から $\phi$ は領域内部で極大値も極小値もとれず，したがって静電場のみによって点電荷を安定に閉じ込めることはできない（Earnshaw の定理）．
+電荷のない領域の静電ポテンシャル $\phi$ は調和関数であり，2 次元では局所的に正則関数の実部として表される（\S\ref{sec:04-9}）．平均値性質（3 次元では \chref{ch:03} 定理~\ref{thm:03-harmonic}）から，$\phi$ が領域内のある点で極大値か極小値をとれば，$\phi$ はその点の近傍で定数である．したがって静電場のみによって点電荷を安定に閉じ込めることはできない（Earnshaw の定理）．
 \end{physics}
 
 \subsection{Morera の定理と正則関数列}
 
-最後に，Goursat の定理の逆にあたる Morera の定理と，正則関数列の広義一様収束が正則性および高階導関数を保つという Weierstrass の定理を示す．
+Goursat の定理の逆も成り立ち，これを使うと正則性が広義一様収束で保たれることがわかる．
 
 \begin{theorem}[Morera・Weierstrass]\label{thm:04-morera}
-\index{もれらのていり@Morera の定理}\index{わいえるしゅとらすのていり@Weierstrass の定理}%
-\begin{enumerate}
+\index{Moreraのていり@Morera の定理}\index{Weierstrassのていり@Weierstrass の定理}%
+\begin{enumerate}[label=(\arabic*)]
 \item（Morera）開集合 $U$ 上連続な $f$ が，$U$ に含まれる任意の閉三角形 $\Delta$ について $\int_{\partial\Delta}f\,\dd z=0$ を満たすならば，$f$ は正則である．
 \item（Weierstrass）$U$ 上の正則関数列 $f_n$ が $f$ に広義一様収束すれば，$f$ は正則で，各 $k$ について $f_n^{(k)}\to f^{(k)}$ も広義一様に成り立つ．
 \item 正則関数の級数 $\sum f_n$ が広義一様収束すれば，和は正則で項別微分できる．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 各円板 $D\subset U$ 上で定理~\ref{thm:04-cauchy-convex} の証明の $F(z)=\int_{[z_0,z]}f$ が原始関数になる（仮定は Goursat の定理の結論そのもの）．$F$ は正則なので $F'=f$ も正則（定理~\ref{thm:04-analytic}(1)）．
-\item 三角形上の積分は一様収束により極限と交換して $0$ となるので，(1) により $f$ は正則である．
+\item $f$ は連続であり，三角形上の積分は一様収束により極限と交換して $0$ となるので，(1) により $f$ は正則である．
 
 \emph{導関数の収束：}$\bar D(a,2r)\subset U$ とすると，$|z-a|\le r$ と $w\in C_{2r}(a)$ について $|w-z|\ge 2r-r=r$ なので，導関数の積分公式から
 \[
 |f_n^{(k)}(z)-f^{(k)}(z)|\le\frac{k!}{2\pi}\cdot2\pi(2r)\cdot\frac{\max_{C_{2r}(a)}|f_n-f|}{r^{k+1}}\to0
 \]
 が $\bar D(a,r)$ 上一様に成り立つ．任意のコンパクト集合はこのような閉円板の有限個で覆える．
-\item 部分和に (2) を適用する．
+\item 部分和に (2) を適用する．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}[実解析との対比]
-実関数列では一様収束しても微分可能性や導関数の収束は保たれない（例えば \chref{ch:01} 例~\ref{ex:01-pointwise-not-uniform}(3) の $f_n(x)=\frac1n\sin(nx)$ は $0$ に一様収束するが $f_n'(x)=\cos(nx)$ は収束しない）．正則関数列では Cauchy の積分公式により導関数が関数値そのものの積分で制御されるため，広義一様収束だけで正則性とすべての階数の導関数の収束が自動的に従う．
+実関数列では一様収束しても微分可能性や導関数の収束は保たれない（たとえば \chref{ch:01} 例~\ref{ex:01-pointwise-not-uniform}(3) の $f_n(x)=\frac{\sin(nx)}{\sqrt n}$ は $0$ に一様収束するが，$f_n'(x)=\sqrt n\cos(nx)$ は $0$ に収束しない）．正則関数列では，導関数が関数値そのものの積分で抑えられるため，このようなことは起こらない．
 \end{remark}
 
 \begin{example}[Riemann のゼータ関数]

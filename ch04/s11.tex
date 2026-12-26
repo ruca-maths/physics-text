@@ -1,6 +1,6 @@
 \section{部分分数展開・無限積・Gamma 関数}\label{sec:04-11}
 
-本節では Liouville の定理と一致の定理の応用として，$\pi\cot\pi z$ の部分分数展開と $\sin\pi z$ の無限積表示を導く．さらに実変数の Gamma 関数を全複素平面の有理型関数へ解析接続し，相補公式・Weierstrass 積表示・Legendre の倍数公式を証明する．
+本節では Liouville の定理と一致の定理の応用として，$\pi\cot\pi z$ の部分分数展開と $\sin\pi z$ の無限積表示を導く．さらに \chref{ch:01} の Gamma 関数を複素平面上の有理型関数へ解析接続し，相補公式と Weierstrass の積表示を証明する．
 
 \begin{theorem}[$\pi\cot\pi z$ の部分分数展開]\label{thm:04-cot}
 \index{ぶぶんぶんすうてんかい@部分分数展開}%
@@ -13,9 +13,13 @@ $z\in\C\setminus\Z$ について
 \begin{proof}
 $|z|\le R$, $n\ge2R$ ならば $|2z/(z^2-n^2)|\le2R/(n^2-R^2)\le4R/n^2$ なので M 判定法により広義一様に絶対収束し，右辺 $S(z)$ は $\C\setminus\Z$ 上正則である（定理~\ref{thm:04-morera}(2)）．$S(z)=\lim_N\sum_{|n|\le N}\frac1{z-n}$ なので $S(z+1)-S(z)=\lim_N\bigl(\frac1{z+1+N}-\frac1{z-N}\bigr)=0$ となり，$S$ は周期 $1$ をもつ．また $S$ は奇関数である．
 
-$\pi\cot\pi z$ も周期 $1$ の奇関数で，整数 $n$ で 1 位の極をもち留数は $1$ である（$\sin\pi z$ の零点は $\Z$ ちょうどで単純，留数は命題~\ref{prop:04-residue-calc}(2) から $\pi\cos\pi n/(\pi\cos\pi n)=1$）．$S$ も $n$ で留数 $1$ の 1 位の極をもつ．よって $D=\pi\cot\pi z-S$ は整関数に拡張される．
+$\pi\cot\pi z$ も周期 $1$ の奇関数で，整数 $n$ で 1 位の極をもち留数は $1$ である（$\sin\pi z$ の零点は整数だけで，いずれも単純である；留数は命題~\ref{prop:04-residue-calc}(2) から $\pi\cos\pi n/(\pi\cos\pi n)=1$）．$S$ も，$0$ で留数 $1$ の 1 位の極をもち（$|z|<1$ で $S(z)-\frac1z$ は正則），周期性により各 $n$ で同じである．よって $D=\pi\cot\pi z-S$ は整関数に拡張される．
 
-\emph{$D$ の有界性：}帯 $|\Re z|\le\frac12$ を考える．$|\Im z|\ge1$ では $|\cot\pi z|=\bigl|\frac{e^{2\pi\ii z}+1}{e^{2\pi\ii z}-1}\bigr|\le\frac{1+e^{-2\pi}}{1-e^{-2\pi}}$ である（$\Im z\le-1$ では分子分母を $e^{2\pi\ii z}$ で割る）．$z=x+\ii y$, $|x|\le\frac12$, $|y|\ge1$ について $|z^2-n^2|\ge\Re(n^2-z^2)=n^2+y^2-x^2\ge y^2+n^2-\frac14\ge\frac12(y^2+n^2)$, $|2z|\le3|y|$ かつ $|1/z|\le1$ なので，$|S(z)-1/z|\le\sum_{n=1}^\infty\frac{6|y|}{y^2+n^2}\le6|y|\int_0^\infty\frac{\dd t}{y^2+t^2}=3\pi$ を得る．残りのコンパクト集合 $\{|x|\le\frac12,|y|\le1\}$ 上では $D$ は連続なので有界である．周期性から $D$ は $\C$ 上有界となり，Liouville の定理（定理~\ref{thm:04-liouville}）により定数，奇関数なので $D=0$ を得る．
+\emph{$D$ の有界性：}帯 $|\Re z|\le\frac12$ を考える．$|\Im z|\ge1$ では $|\cot\pi z|=\bigl|\frac{e^{2\pi\ii z}+1}{e^{2\pi\ii z}-1}\bigr|\le\frac{1+e^{-2\pi}}{1-e^{-2\pi}}$ である（$\Im z\le-1$ では分子分母を $e^{2\pi\ii z}$ で割る）．$z=x+\ii y$, $|x|\le\frac12$, $|y|\ge1$ について $|z^2-n^2|\ge\Re(n^2-z^2)=n^2+y^2-x^2\ge y^2+n^2-\frac14\ge\frac12(y^2+n^2)$, $|2z|\le3|y|$ かつ $|1/z|\le1$ なので，
+\[
+\Bigl|S(z)-\frac1z\Bigr|\le\sum_{n=1}^\infty\frac{6|y|}{y^2+n^2}\le6|y|\int_0^\infty\frac{\dd t}{y^2+t^2}=3\pi
+\]
+を得る．残りのコンパクト集合 $\{|x|\le\frac12,|y|\le1\}$ 上では $D$ は連続なので有界である．周期性から $D$ は $\C$ 上有界となり，Liouville の定理（定理~\ref{thm:04-liouville}）により定数，奇関数なので $D=0$ を得る．
 \end{proof}
 
 \begin{definition}[無限積]\label{def:04-infinite-product}
@@ -24,48 +28,50 @@ $\pi\cot\pi z$ も周期 $1$ の奇関数で，整数 $n$ で 1 位の極をも�
 \end{definition}
 
 \begin{remark}[無限積が $0$ に収束する退化例]
-すべての因子が $0$ でなくても部分積が $0$ に収束することがある．例えば $a_n=1-\frac1n$（$n\ge2$）では各 $a_n\ne0$ だが $P_N=\prod_{n=2}^N\frac{n-1}{n}=\frac1N\to0$ となる．このため無限積で零点の位置を因子から読み取るには，上のように残りの部分積が非零極限をもつことの確認が不可欠である．
+すべての因子が $0$ でなくても部分積が $0$ に収束することがある．たとえば $a_n=1-\frac1n$（$n\ge2$）では $\prod_{n=2}^N\frac{n-1}{n}=\frac1N\to0$ となる．
 \end{remark}
 
 \begin{theorem}[正弦関数の無限積表示]\label{thm:04-sine-product}
 $\displaystyle\sin\pi z=\pi z\prod_{n=1}^\infty\Bigl(1-\frac{z^2}{n^2}\Bigr)$（右辺の部分積は $\C$ 上で広義一様に収束する）．
 \end{theorem}
 \begin{proof}
-$P_N(z)=\pi z\prod_{n\le N}(1-z^2/n^2)$ とする．$|z|\le R$ で $|P_N|\le\pi R\prod(1+R^2/n^2)\le\pi R\exp(R^2\sum n^{-2})\eqdef B$，$|P_{N+1}-P_N|=|P_N||z|^2/(N+1)^2\le BR^2/(N+1)^2$ なので，$P_N$ は広義一様に整関数 $P$ に収束する．$z\notin\Z$ ならば $P(z)\ne0$：$|w|\le\frac12$ で $|1-w|\ge e^{-2|w|}$ なので，$n_0>2|z|$ について $\prod_{n>n_0}|1-z^2/n^2|\ge\exp(-2|z|^2\sum_{n>n_0}n^{-2})>0$ となる．
+$P_N(z)=\pi z\prod_{n\le N}(1-z^2/n^2)$ とする．$|z|\le R$ で $|P_N|\le\pi R\prod(1+R^2/n^2)\le\pi R\exp(R^2\sum n^{-2})\eqdef B$，$|P_{N+1}-P_N|=|P_N||z|^2/(N+1)^2\le BR^2/(N+1)^2$ なので，$P_N$ は広義一様に整関数 $P$ に収束する．$z\notin\Z$ ならば $P(z)\ne0$：$|w|\le\frac12$ で $|1-w|\ge1-|w|\ge e^{-2|w|}$（$1-x-e^{-2x}$ は $x$ の凹関数で，$x=0,\frac12$ で $\ge0$）なので，$n_0>2|z|$ について $\prod_{n>n_0}|1-z^2/n^2|\ge\exp(-2|z|^2\sum_{n>n_0}n^{-2})>0$ となる．
 
 $\C\setminus\Z$ 上で $P_N'/P_N=\frac1z+\sum_{n\le N}\frac{2z}{z^2-n^2}\to\pi\cot\pi z$（定理~\ref{thm:04-cot}）であり，Weierstrass の定理（定理~\ref{thm:04-morera}(2)）により $P_N'\to P'$ なので $P'/P=\pi\cot\pi z=(\sin\pi z)'/\sin\pi z$ となる．よって $h=P/\sin\pi z$ は連結な開集合 $\C\setminus\Z$ 上で $h'=0$，すなわち定数である．$z\to0$ で $P(z)/z\to\pi$, $\sin\pi z/z\to\pi$ なので $h=1$ を得る．
 \end{proof}
 
-続いて，\chref{ch:01} で実変数について導入した Gamma 関数を全複素平面の有理型関数へ解析接続し，正弦関数の無限積表示と結びつけて相補公式と Weierstrass 積表示を導く．
-
 \begin{theorem}[複素 Gamma 関数]\label{thm:04-gamma}
-\index{Gamma かんすう@Gamma 関数}\index{そうほこうしき@相補公式}%
-\begin{enumerate}
+\index{Gammaかんすう@Gamma 関数}\index{そうほこうしき@相補公式}\leavevmode
+\begin{enumerate}[label=(\arabic*),beginpenalty=10000]
 \item $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,\dd t$（$t^{z-1}=e^{(z-1)\log t}$）は $\Re z>0$ で絶対収束して正則であり，$\Gamma(z+1)=z\Gamma(z)$ を満たす．
 \item $\Gamma$ は $\C$ 上の有理型関数に一意に拡張され，極は $0,-1,-2,\dots$ でいずれも 1 位，$\Res(\Gamma,-k)=(-1)^k/k!$ である．
-\item（相補公式）$\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$（$z\notin\Z$）．特に $\Gamma$ は零点をもたず，$1/\Gamma$ は整関数である．
+\item（相補公式）$\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$（$z\notin\Z$）．とくに $\Gamma$ は零点をもたず，$1/\Gamma$ は整関数である．
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-\begin{enumerate}
+\begin{proof}\leavevmode
+\begin{enumerate}[label=(\arabic*),listparindent=1em,beginpenalty=10000]
 \item $|t^{z-1}|=t^{\Re z-1}$ より $\Re z>0$ で絶対収束する．$\Gamma_n(z)=\int_{1/n}^nt^{z-1}e^{-t}\,\dd t$ は $z$ について連続で，閉三角形 $\Delta$ について境界のパラメータ表示と $t$ の積分の順序を Fubini の定理（\chref{ch:03} 定理~\ref{thm:03-fubini} を実部・虚部に適用）で交換すると $\int_{\partial\Delta}\Gamma_n=\int_{1/n}^ne^{-t}\int_{\partial\Delta}t^{z-1}\,\dd z\,\dd t=0$．Morera の定理により $\Gamma_n$ は整関数である．
 
 $0<a\le\Re z\le b$ で $|\Gamma(z)-\Gamma_n(z)|\le\int_0^{1/n}t^{a-1}\,\dd t+\int_n^\infty t^{b-1}e^{-t}\,\dd t\to0$ なので，Weierstrass の定理により $\Gamma$ は $\Re z>0$ で正則となる．関数等式は実数の場合（\chref{ch:01} 命題~\ref{prop:01-gamma}）と同じ部分積分による．
-\item $\Re z>-n$ で $\Gamma_{(n)}(z)\defeq\Gamma(z+n)/(z(z+1)\cdots(z+n-1))$ と定めると，関数等式から $\Re z>0$ では $\Gamma$ と一致し，$n<m$ のとき $\Gamma_{(m)}=\Gamma_{(n)}$（$\Re z>-n$ で，一致の定理）．$-k$ の近くで $\Gamma(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k)}$ であり，$(z+k)\Gamma(z)\to\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}$ を得る．
+\item $\Re z>-n$ で $\Gamma_{(n)}(z)\defeq\Gamma(z+n)/(z(z+1)\cdots(z+n-1))$ と定めると，関数等式から $\Re z>0$ では $\Gamma$ と一致し，$n<m$ のとき $\Gamma_{(m)}=\Gamma_{(n)}$（$\Re z>-n$ で，一致の定理）．$-k$ の近くで $\Gamma(z)=\frac{\Gamma(z+k+1)}{z(z+1)\cdots(z+k)}$ であり，
+\[
+(z+k)\Gamma(z)\to\frac{\Gamma(1)}{(-k)(-k+1)\cdots(-1)}=\frac{(-1)^k}{k!}
+\]
+を得る．
 \item $0<x<1$ では \chref{ch:01} 定理~\ref{thm:01-bohr-mollerup} の Gauss の公式と定理~\ref{thm:04-sine-product} から
 \begin{align*}
 \Gamma(x)\Gamma(1-x)
 &=\lim_{n\to\infty}\frac{(n!)^2n}{x\prod_{k=1}^n(k+x)\prod_{k=1}^{n+1}(k-x)} \\
 &=\lim_{n\to\infty}\frac{n}{n+1-x}\cdot\frac{1}{x\prod_{k=1}^n(1-x^2/k^2)}=\frac{\pi}{\sin\pi x}.
 \end{align*}
-両辺は $\C\setminus\Z$ 上正則で $(0,1)$ 上一致するので，一致の定理により $\C\setminus\Z$ 上一致する．右辺は $0$ にならないので $\Gamma(z)\ne0$ であり，$1/\Gamma$ の極での値を $0$ と定めれば整関数となる．
+両辺は $\C\setminus\Z$ 上正則で $(0,1)$ 上一致するので，一致の定理により $\C\setminus\Z$ 上一致する．右辺は $0$ にならず，正の整数では $\Gamma(n)=(n-1)!\ne0$ なので，$\Gamma$ は零点をもたない．$\Gamma$ の極での $1/\Gamma$ の値を $0$ と定めれば，$1/\Gamma$ は整関数となる．\qedhere
 \end{enumerate}
 \end{proof}
 
-$1/\Gamma(z)$ は非正整数 $0,-1,-2,\dots$ に単純零点をもつ整関数であるが，素朴な積 $\prod_{n=1}^\infty(1+z/n)$ は調和級数 $\sum 1/n$ の発散のため収束しない．そこで各因子に収束因子 $e^{-z/n}$ を掛けて $(1+z/n)e^{-z/n}=1+O(z^2/n^2)$ とすることで絶対・広義一様収束が達成される．
+$1/\Gamma(z)$ は非正整数 $0,-1,-2,\dots$ に単純零点をもつ整関数であるが，積 $\prod_{n=1}^\infty(1+z/n)$ は，$z>0$ で部分積が $z\sum_{n\le N}\frac1n$ 以上となり発散する．そこで各因子に $e^{-z/n}$ を掛けて $(1+z/n)e^{-z/n}=1+O(1/n^2)$ とする．
 
 \begin{theorem}[$1/\Gamma$ の Weierstrass 積表示]\label{thm:04-weierstrass-gamma}
-\index{Weierstrass せきひょうじ@Weierstrass 積表示}%
+\index{Weierstrassせきひょうじ@Weierstrass 積表示}%
 Euler の定数を $\gamma=\lim_{n\to\infty}(\sum_{k=1}^n\frac1k-\log n)$（\chref{ch:01} 命題~\ref{prop:01-euler-gamma}）とすると，$z\in\C$ について
 \[
 \frac1{\Gamma(z)}=ze^{\gamma z}\prod_{n=1}^\infty\Bigl(1+\frac zn\Bigr)e^{-z/n}
@@ -73,7 +79,7 @@ Euler の定数を $\gamma=\lim_{n\to\infty}(\sum_{k=1}^n\frac1k-\log n)$（\chr
 が成り立ち，右辺の積は $\C$ 上で広義一様に収束する．
 \end{theorem}
 \begin{proof}
-$E(w)=(1+w)e^{-w}$ について，$|w|\le\frac12$ で $|E(w)-1|\le|w|^2$ が成り立つ（$E(w)=1-\sum_{k\ge2}\frac{k-1}{k!}(-w)^k$ と係数の評価による）．$|z|\le R$ で $n\ge2R$ ならば $|E(z/n)-1|\le R^2/n^2$ である．部分積 $Q_N=\prod_{n\le N}E(z/n)$ について $|Q_{N+1}-Q_N|=|Q_N||E(z/(N+1))-1|$ であり，$|Q_N|$ は一様有界（$\prod(1+R^2/n^2)$ と有限個の因子による評価）なので広義一様収束し，極限は整関数となる（定理~\ref{thm:04-morera}(2)）．
+$E(w)=(1+w)e^{-w}$ について，$|w|\le\frac12$ で $|E(w)-1|\le|w|^2$ が成り立つ（$E(w)=1-\sum_{k\ge2}\frac{k-1}{k!}(-w)^k$ と $\sum_{k\ge2}\frac{k-1}{k!}=\sum_{k\ge2}\bigl(\frac1{(k-1)!}-\frac1{k!}\bigr)=1$ による）．$|z|\le R$ で $n\ge2R$ ならば $|E(z/n)-1|\le R^2/n^2$ である．部分積 $Q_N=\prod_{n\le N}E(z/n)$ について $|Q_{N+1}-Q_N|=|Q_N||E(z/(N+1))-1|$ であり，$|Q_N|$ は一様有界（$\prod(1+R^2/n^2)$ と有限個の因子による評価）なので広義一様収束し，極限は整関数となる（定理~\ref{thm:04-morera}(2)）．
 
 $x>0$ について，Gauss の公式（\chref{ch:01} 定理~\ref{thm:01-bohr-mollerup}）$\Gamma(x)=\lim_n\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$ から
 \begin{align*}
@@ -83,16 +89,16 @@ $x>0$ について，Gauss の公式（\chref{ch:01} 定理~\ref{thm:01-bohr-mol
 となり，右辺は与えられた積に等しい．両辺は整関数（$1/\Gamma$ が整関数であることは定理~\ref{thm:04-gamma}(3)）で $(0,\infty)$ 上一致するので，一致の定理により $\C$ 上一致する．
 \end{proof}
 
-\begin{corollary}[Legendre の倍数公式]\label{cor:04-duplication}
-\index{Legendre のばいすうこうしき@Legendre の倍数公式}%
+\begin{corollary}[Legendre の倍角公式]\label{cor:04-duplication}
+\index{Legendreのばいかくこうしき@Legendre の倍角公式}%
 $z\notin\{0,-\frac12,-1,-\frac32,\dots\}$ について $\Gamma(z)\Gamma(z+\tfrac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)$ である．
 \end{corollary}
 \begin{proof}
-定理~\ref{thm:04-gamma}(3) に $z=\frac12$ を代入すると $\Gamma(\frac12)^2=\pi$ であり，$\Gamma(\frac12)>0$ より $\Gamma(\frac12)=\sqrt\pi$ を得る．$x>0$ で $\phi(x)=\frac{2^{x-1}\Gamma(x/2)\Gamma((x+1)/2)}{\sqrt\pi}$ とおくと，$\phi(1)=\frac{\Gamma(1/2)\Gamma(1)}{\sqrt\pi}=1$，$\phi(x+1)=\frac{2^x\Gamma((x+1)/2)\cdot\frac x2\Gamma(x/2)}{\sqrt\pi}=x\phi(x)$ であり，$\log\Gamma$ の凸性から $\log\phi$ も凸である．よって Bohr--Mollerup の定理（\chref{ch:01} 定理~\ref{thm:01-bohr-mollerup}）から $\phi=\Gamma$ が従う．$x=2z$ とおき，一致の定理で複素領域へ延長すれば結論を得る．
+$z>0$ では \chref{ch:01} 命題~\ref{prop:01-legendre-dup} である．両辺は $\C$ から $\{0,-\frac12,-1,\dots\}$ を除いた領域で正則なので，一致の定理により全体で一致する．
 \end{proof}
 
 \begin{physics}
-\textbf{次元正則化と松原振動数和．} 場の量子論のループ計算で用いられる次元正則化では，時空次元を $d=4-2\varepsilon$ と複素数に解析接続したとき，紫外発散が $\Gamma(\varepsilon)=\frac1\varepsilon-\gamma+O(\varepsilon)$ の 1 位の極として現れ，定理~\ref{thm:04-gamma}(2) の留数構造と Euler 定数 $\gamma$ が繰り込み計算を支配する．また有限温度の統計力学・場の量子論における松原振動数和は，$\pi\cot\pi z$ の部分分数展開（定理~\ref{thm:04-cot}）を重み関数とする複素積分への書き換えによって解析的に評価される．
+\textbf{次元正則化と松原振動数和．} 場の量子論の次元正則化（\chref{ch:83}）では，時空の次元を $d=4-2\varepsilon$ と複素数に解析接続すると，ループ積分の紫外発散が $\Gamma(\varepsilon)=\frac1\varepsilon-\gamma+O(\varepsilon)$（定理~\ref{thm:04-weierstrass-gamma} から $1/\Gamma(\varepsilon)=\varepsilon+\gamma\varepsilon^2+O(\varepsilon^3)$）の 1 位の極として現れる．また有限温度の場の量子論における松原振動数についての和は，$\pi\cot\pi z$ を掛けた複素積分に書き換えて（定理~\ref{thm:04-series-sum}）計算される．
 \end{physics}
 
 \subsection*{\S\ref{sec:04-11} の演習}
@@ -101,7 +107,11 @@ $z\notin\{0,-\frac12,-1,-\frac32,\dots\}$ について $\Gamma(z)\Gamma(z+\tfrac
 定理~\ref{thm:04-cot} の両辺を $z=0$ のまわりで展開して比較し，$\sum_{n\ge1}1/n^2=\pi^2/6$ を示せ．
 \end{exercise}
 \begin{solution}
-$\pi z\cot\pi z=\frac{1-\pi^2z^2/2+O(z^4)}{1-\pi^2z^2/6+O(z^4)}=1-\frac{\pi^2z^2}3+O(z^4)$．一方 $z$ 倍した右辺は $1+\sum_n\frac{2z^2}{z^2-n^2}=1-2z^2\sum_n\frac1{n^2}+O(z^4)$（$|z|\le\frac12$ で $\frac1{n^2-z^2}-\frac1{n^2}=\frac{z^2}{n^2(n^2-z^2)}$ の和は $O(z^2)$ で一様）．$z^2$ の係数を比べる．
+左辺の $z$ 倍は
+\[
+\pi z\cot\pi z=\frac{1-\pi^2z^2/2+O(z^4)}{1-\pi^2z^2/6+O(z^4)}=1-\frac{\pi^2z^2}3+O(z^4)
+\]
+である．一方，右辺の $z$ 倍は $1+\sum_n\frac{2z^2}{z^2-n^2}=1-2z^2\sum_n\frac1{n^2}+O(z^4)$（$|z|\le\frac12$ で $\frac1{n^2-z^2}-\frac1{n^2}=\frac{z^2}{n^2(n^2-z^2)}$ の和は $O(z^2)$ で一様）．$z^2$ の係数を比べる．
 \end{solution}
 
 \begin{exercise}\label{ex:04-s11-wallis}
@@ -112,8 +122,16 @@ $\pi z\cot\pi z=\frac{1-\pi^2z^2/2+O(z^4)}{1-\pi^2z^2/6+O(z^4)}=1-\frac{\pi^2z^2
 \end{solution}
 
 \begin{exercise}\label{ex:04-s11-gamma-half}
-相補公式から $\Gamma(\frac12)=\sqrt\pi$ を，倍数公式から $n\in\N$ について $\Gamma(n+\frac12)=\frac{(2n)!}{4^nn!}\sqrt\pi$ を導け．
+相補公式から，$y\in\R$ について $|\Gamma(\frac12+\ii y)|^2=\dfrac\pi{\cosh\pi y}$ を，$y\in\R\setminus\{0\}$ について
+\[
+|\Gamma(\ii y)|^2=\frac\pi{y\sinh\pi y},\qquad|\Gamma(1+\ii y)|^2=\frac{\pi y}{\sinh\pi y}
+\]
+を示せ．
 \end{exercise}
 \begin{solution}
-$\Gamma(\frac12)^2=\pi/\sin\frac\pi2=\pi$ かつ $\Gamma(\frac12)>0$ より $\Gamma(\frac12)=\sqrt\pi$ である（$n=0$ の場合もこれで示される）．$n\ge1$ について倍数公式で $z=n$ とおくと $\Gamma(n)\Gamma(n+\frac12)=2^{1-2n}\sqrt\pi\,\Gamma(2n)=2^{1-2n}\sqrt\pi\,(2n-1)!$ であり，$\Gamma(n)=(n-1)!$ から $\Gamma(n+\frac12)=\frac{2^{1-2n}(2n-1)!}{(n-1)!}\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi$ を得る．
+$\overline{\Gamma(\bar z)}$ と $\Gamma(z)$ は極を除いて正則で，$(0,\infty)$ 上で一致するので，一致の定理により $\overline{\Gamma(z)}=\Gamma(\bar z)$ である．相補公式で $z=\frac12+\ii y$ とおくと，$1-z=\bar z$ なので
+\[
+\Bigl|\Gamma\Bigl(\frac12+\ii y\Bigr)\Bigr|^2=\frac\pi{\sin(\frac\pi2+\ii\pi y)}=\frac\pi{\cos\ii\pi y}=\frac\pi{\cosh\pi y}
+\]
+となる．$z=\ii y$ とおくと，$\Gamma(1-\ii y)=-\ii y\Gamma(-\ii y)=-\ii y\,\overline{\Gamma(\ii y)}$ と $\sin\ii\pi y=\ii\sinh\pi y$ から $-\ii y|\Gamma(\ii y)|^2=\frac\pi{\ii\sinh\pi y}$，すなわち第 2 式を得る．第 3 式は $\Gamma(1+\ii y)=\ii y\Gamma(\ii y)$ による．
 \end{solution}
