@@ -2376,3 +2376,108 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 併読の `B51`（杉浦『解析入門』）は現物で確かめていない．Buckingham 1914 は `refs.bib` に項目がない（本文は著者と年だけ．証明は本文で完結）
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `backmatter_reference.tex` の計量符号の行に `ch70` と第 0 部がない．`\chref` の後に空白が印刷される（「第 5 章 の」）
 - **次セッション開始地点**: `ch01` の Agent 2 から開始
+
+### Batch 118: `ch01/s00.tex`〜`s02.tex`（導入・実数の基本的性質・数列の極限．Gemini の Batch 1〜2 の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch01`）
+- **Open Issues (ch01)**: 0 件（API で実測確認済み）
+- **Base Commit**: a298c2c（`review/claude-ch00` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch01_calculus_one_variable.tex`)**: 略解込み（101 ページ）・略解なし（95 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 17 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 30 行；`s01`: 596 行，labels 35；`s02`: 515 行，labels 30）．新設ラベル：なし
+- **主な修正**: `thm:01-e`(3)：`s03` で定義する無限級数を使っていた → 有限和の評価に／`thm:01-completeness` の後の注意・`ex:01-s2-nonarch`：`ch00` の収束の定義（有理数の $\epsilon$）では $\R(t)$ で $1/n\to0$ となり矛盾 → 「$\epsilon$ は $F$ の正の元全体」と明記／`prop:01-limsup`(1)：「ある $N$」と「すべての $N$」の混同／`def:01-limsup`・拡張実数：非有界な場合の約束，演算の約束／`ex:01-s1-sup-inf`(c) の略解の理由／集積値の同値条件の証明／`cex:01-nested-intervals` を区間縮小法の直後へ／`ex:01-s1-sqrt2-Q`：`ch00` の `ex:00-2` と同じ → 差し替え／`fig:01-completeness-cycle`：Archimedes 性の仮定
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 119: `ch01/s03.tex`・`ch01/s04.tex`（級数・関数の極限と連続性．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch01`）
+- **Open Issues (ch01)**: 0 件（API で実測確認済み）
+- **Base Commit**: a298c2c（`review/claude-ch00` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch01_calculus_one_variable.tex`)**: 略解込み（101 ページ）・略解なし（95 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 17 点を画像で確認．`STATIC_CHECK_OK`（`s03`: 384 行，labels 25；`s04`: 468 行，labels 32）．新設ラベル：`ex:01-log2-rearr`，`def:01-monotone-func`
+- **主な修正**: `thm:01-riemann-rearr` の証明：偽の途中の主張（「$\sum|a_k|$ と $\sum a_k$ の一方だけが有限」）／`thm:01-ratio-root`：上極限が $+\infty$ の場合／`thm:01-double-series`：入れ替えの根拠と累次和の絶対収束／関数の単調・有界の定義がなかった（`def:01-monotone-func`）／`prop:01-monotone-limit`：端点と $x\to\pm\infty$／Landau の記号を極限の性質の後へ，Heine--Borel を半連続の後へ／`def:01-semicont`：同値の証明／`ex:01-s4-fixed-point`：場合分けの漏れ／案内の誤り（変分の直接法は `ch09`，$\log n!$ の展開は `s09` にない）／`fig:01-riemann-rearr`：部分和の番号が本文と一つずれていた
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 120: `ch01/s05.tex`・`ch01/s06.tex`（微分・Riemann 積分．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch01`）
+- **Open Issues (ch01)**: 0 件（API で実測確認済み）
+- **Base Commit**: a298c2c（`review/claude-ch00` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch01_calculus_one_variable.tex`)**: 略解込み（101 ページ）・略解なし（95 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 17 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 465 行，labels 29；`s06`: 415 行，labels 24）．新設ラベル：`rem:01-strict-convex`
+- **主な修正**: `prop:01-improper`：各 $[a,c]$ での可積分性の仮定がなく，比較判定法が偽だった／`thm:01-riemann-sum`：小区間の場合分けの漏れ／`cor:01-subst`(2)：$\varphi$ が定数の場合／`thm:01-darboux`：逆向きの場合／`cex:01-mvt`：「1 点でも欠くと成り立たない」は言いすぎ／狭義凸の事実（`ch50`・`ch52` が使う）を追加／`prop:01-integral-props`(7)／`rem:01-ftc-caution`：名前だけだった Volterra の関数を説明／`ex:01-s5-convex`・`ex:01-s5-lhopital` の問と略解／案内の誤り（多変数の Legendre 変換は `ch03`，熱力学ポテンシャルは `ch47`，主値は `ch40b`）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 121: `ch01/s07.tex`・`ch01/s99.tex`（関数列と関数項級数・章末．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch01`）
+- **Open Issues (ch01)**: 0 件（API で実測確認済み）
+- **Base Commit**: a298c2c（`review/claude-ch00` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch01_calculus_one_variable.tex`)**: 略解込み（101 ページ）・略解なし（95 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 17 点を画像で確認．`STATIC_CHECK_OK`（`s07`: 479 行，labels 27；`s99`: 187 行，labels 8）．新設ラベル：`cex:01-improper-unif`
+- **主な修正**: `thm:01-leibniz-integral`：(2) の不等号，(3) の $\Phi'$ の連続性の証明が抜けていた／広義積分の一様収束の定義がなかった／冪級数の再展開を `ch01` の中で証明／極限操作の交換の導入文（微分には $f_n'$ の一様収束が要る）／`ex:01-s7-diff`，`ex:01-s99-fresnel`，`ex:01-s99-rel-ke`，`ex:01-s99-damped-osc` の略解／文献欄：`M50` にない内容（Gamma 関数，Stirling）と `M20` にない語を訂正／`fig:01-nowhere-diff`：「$S_5$」の曲線は実際には $S_4$
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 122: `ch01/s08.tex`・`ch01/s09.tex`（初等関数の厳密な定義・Gamma 関数と Stirling の公式．再校閲）【ch01 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch01`）
+- **Open Issues (ch01)**: 0 件（API で実測確認済み）
+- **Base Commit**: a298c2c（`review/claude-ch00` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch01_calculus_one_variable.tex`)**: 略解込み（101 ページ）・略解なし（95 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 17 点を画像で確認．`STATIC_CHECK_OK`（`s08`: 449 行，labels 25；`s09`: 472 行，labels 21）．新設ラベル：`def:01-complex-exp`
+- **主な修正**: `thm:01-euler-formula`(2)：根拠に引いていた並べ替え定理は使えない → 実部と虚部に分ける／`prop:01-power`：整数乗との一致／`ex:01-binomial-sqrt`：「$|x|<1$ は緩められない」は $x=-1$ で誤り／`ex:01-s8-sinx-x`：狭義の不等式が出ない略解／`prop:01-beta`：収束の理由／「弧の長さは積分でしか定義できない」は `ch03` の定義と合わない／`ex:01-arc`：`thm:01-euler-formula`(3) と同じ → Dirichlet 核の恒等式に差し替え（`ch13` が使う）／`fig:01-laplace`：上からの 2 次式が $\phi$ を下回っていた，`fig:01-gamma-bm`
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch04/s05` が `ex:01-pointwise-not-uniform`(3) を $\sin(nx)/n$ として引く（実際は $\sin(nx)/\sqrt n$）．`ch03/s00` は逆関数定理を縮小写像の原理から証明すると書くが，`ch03/s04` は Cauchy 列を直接作る．`\chref` の後の空白が印刷される
+- **次セッション開始地点**: `ch02` の Agent 2 から開始
