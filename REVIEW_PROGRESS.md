@@ -3006,3 +3006,66 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch10` `lem:10-regular` は `cor:08-borel-radon` と重なる
 - **次セッション開始地点**: `ch09` の Agent 2 から開始（同時に実施済み）
+
+### Batch 148: `ch09/s00.tex`〜`s03.tex`（導入・Banach 空間・Baire の帰結・Hahn--Banach．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch09`）
+- **Open Issues (ch09)**: 0 件（API で実測確認済み）
+- **Base Commit**: 329a123（`review/claude-ch08` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09_banach_hilbert.tex`)**: 略解込み（44 ページ）・略解なし（41 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 5 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 13 行；`s01`: 124 行，labels 12；`s02`: 101 行，labels 10；`s03`: 188 行，labels 15）．新設ラベル：なし
+- **主な修正**: Riesz の補題の前：「直交する単位ベクトルがとれる」は不完備な空間で偽／`prop:09-completion`：ノルムの正定値性は極限からは出ない／`ex:09-fourier-div`：引用先にない漸近式 → 下からの評価を示した／`ex:09-reflexive-examples`：$L^1,L^\infty$ の非反射性は測度による，$p=\infty$ の双対の反例／弱 * 位相の距離化可能性：証明がなかった（後の章が使う）／BLT・完備化・Neumann 級数は `ch02`・`ch05` の引用に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 149: `ch09/s04.tex`〜`s07.tex`（Hilbert 空間・テンソル積・コンパクト作用素・トレース．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch09`）
+- **Open Issues (ch09)**: 0 件（API で実測確認済み）
+- **Base Commit**: 329a123（`review/claude-ch08` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09_banach_hilbert.tex`)**: 略解込み（44 ページ）・略解なし（41 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 5 点を画像で確認．`STATIC_CHECK_OK`（`s04`: 198 行，labels 18；`s05`: 40 行，labels 6；`s06`: 97 行，labels 10；`s07`: 117 行，labels 9）．新設ラベル：`rem:09-onb-cardinality`，`rem:09-two-spaces`
+- **主な修正**: `rem:09-alg-tensor-incomplete`：もつれた状態は代数的テンソル積の元 → 訂正／`thm:09-projection`：実の場合に使えない $t$ のとり方／`thm:09-onb`(2)：Cauchy ネットを使う議論／コンパクト作用素の説明：対角化は自己共役の場合，択一は $I-K$ について／`prop:09-hs`(3)：不要な可分性，積分作用素との対応／`rem:09-hamel-vs-onb`：非可分の場合の理由／Hilbert--Schmidt 作用素の積，正作用素のトレース判定，基底の濃度：後の章が使うのに書かれていなかった → 追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 150: `ch09/s08.tex`〜`s11.tex`・`s99.tex`（局所凸空間・作用素位相・凸解析・変分法の直接法・章末．再校閲）【ch09 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch09`）
+- **Open Issues (ch09)**: 0 件（API で実測確認済み）
+- **Base Commit**: 329a123（`review/claude-ch08` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch09_banach_hilbert.tex`)**: 略解込み（44 ページ）・略解なし（41 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 5 点を画像で確認．`STATIC_CHECK_OK`（`s08`: 48 行，labels 7；`s09`: 67 行，labels 7；`s10`: 178 行，labels 16；`s11`: 137 行，labels 14；`s99`: 55 行，labels 4）．新設ラベル：`prop:09-lf`，`lem:09-reflexive-bounded`，`cex:09-direct-nonreflexive`，`eq:09-epi-separation`
+- **主な修正**: 市販書の引用に頼っていた Eberlein--\v{S}mulian を，章内で証明できる補題に／LF 位相での点列の収束：`ch09` と `ch13` が互いに任せ合い，証明がなかった → `prop:09-lf`／二重共役の終域／`prop:09-frechet-basic`(2)：仮定から出ない連続性／シフトの例：弱極限が $0$ であること／章末：非有界作用素と閉グラフ定理の関係には対称性が要る／文献欄：Q05・M11 の節と内容，M20／`fig:09-subdifferential`：未定義の $p_\pm$／前の章・本文と同じ演習 2 件 → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch50/s08` の凸関数の連続性の参照先を `prop:01-convex`(2) に，`ch55/s05` に `thm:09-trace`(6) を，`ch25/s02` の「双対対合」を「双対ペアリング」に．`ch13/s01` の `def:13-test-spaces` は `prop:09-lf`(2) を引ける
+- **次セッション開始地点**: `ch10` の Agent 2 から開始

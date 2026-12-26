@@ -1,6 +1,6 @@
 \section{コンパクト作用素と Fredholm の択一定理}\label{sec:09-6}
 
-無限次元空間の有界作用素は一般に固有値を一つももたないことがあるが，有限次元作用素で一様近似できる「コンパクト作用素」に対しては，有限次元の対角化定理や「単射 $\Leftrightarrow$ 全射」という性質が美しい形で蘇る．本節ではコンパクト作用素のスペクトル定理と Fredholm の択一定理を証明する．
+無限次元空間の有界作用素は，自己共役であっても固有値を一つももたないことがある（たとえば $L^2([0,1])$ 上の $x$ を掛ける作用素）．Hilbert 空間上のコンパクト作用素は有限階作用素のノルム極限であり，自己共役なコンパクト作用素には有限次元の対角化定理が，$I-K$（$K$ はコンパクト）の形の作用素には「単射 $\Leftrightarrow$ 全射」が拡張される．
 
 \begin{definition}[コンパクト作用素と有限階作用素]\label{def:09-compact}
 \index{こんぱくと@コンパクト}\index{ゆうげんかい@有限階}%
@@ -8,15 +8,17 @@ $T\in\Bop(X,Y)$ が\textbf{コンパクト}であるとは，単位球の像の�
 \end{definition}
 
 \begin{proposition}\label{prop:09-compact-ideal}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $Y$ が Banach 空間ならば $\Kop(X,Y)$ は $\Bop(X,Y)$ の閉部分空間であり，$\Kop(\Hil)$ は $\Bop(\Hil)$ の両側閉イデアルである．
 \item Hilbert 空間では，コンパクト作用素は有限階作用素のノルム極限であり，$T\in\Kop(\Hil)$ ならば $T^*\in\Kop(\Hil)$ である．
+\item コンパクト作用素は弱収束する点列をノルム収束する点列に写す：$T\in\Kop(X,Y)$, $x_n\rightharpoonup x$ ならば $\norm{Tx_n-Tx}\to0$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\Kop(X,Y)$ が線形部分空間であることは定義から明らかである．閉性を示すため，$T_n\in\Kop(X,Y)$ かつ $\norm{T_n-T}\to 0$ とする．任意の $\varepsilon>0$ に対し $\norm{T_n-T}<\varepsilon$ となる $n$ を選ぶと，$T_n(\text{単位球})$ の有限 $\varepsilon$-網の中心は $T(\text{単位球})$ の有限 $2\varepsilon$-網を与えるので，$T(\text{単位球})$ は全有界である．$Y$ は完備ゆえその閉包は完備かつ全有界であり，\chref{ch:05} 定理~\ref{thm:05-metric-compact} によりコンパクトとなる．両側イデアル性は，任意の $S\in\Bop(\Hil)$ が有界列を有界列に，収束列を収束列に写すことから従う．
-\item $K\defeq\overline{T(B)}$（$B$ は閉単位球）はコンパクトなので，任意の $\varepsilon>0$ に対し有限個の点 $y_1,\dots,y_m$ からなる $\varepsilon$-網（\chref{ch:05} 定義~\ref{def:05-metric-terms}）をもつ．$P$ を $\spn\{y_1,\dots,y_m\}$ への直交射影とすれば，各 $x\in B$ について $\norm{Tx-PTx}\le\norm{Tx-y_j}<\varepsilon$（最も近い $y_j$ を選ぶ）となるから $\norm{T-PT}\le\varepsilon$ である．$PT$ は有限階なので，コンパクト作用素は有限階作用素のノルム極限である．また有限階作用素 $Fx=\sum_{j=1}^m\ip{u_j}x v_j$ の随伴 $F^*y=\sum_{j=1}^m\ip{v_j}y u_j$ は有限階であり，$\norm{T^*-(PT)^*}=\norm{T-PT}\le\varepsilon$ と (1) の閉性から $T^*\in\Kop(\Hil)$ である．
+\item $K\defeq\overline{T(B)}$（$B$ は閉単位球）はコンパクトなので，任意の $\varepsilon>0$ に対し有限個の点 $y_1,\dots,y_m$ からなる $\varepsilon$-網（\chref{ch:05} 定義~\ref{def:05-metric-terms}）をもつ．$P$ を $\spn\{y_1,\dots,y_m\}$ への直交射影とすれば，各 $x\in B$ について $\norm{Tx-PTx}\le\norm{Tx-y_j}<\varepsilon$（最も近い $y_j$ を選ぶ）となるから $\norm{T-PT}\le\varepsilon$ である．$PT$ は有限階なので，コンパクト作用素は有限階作用素のノルム極限である．また有限階作用素 $Fx=\sum_{j=1}^m\ip{u_j}x v_j$（$\{v_j\}$ は $\im F$ の正規直交基底，$u_j=F^*v_j$）の随伴 $F^*y=\sum_{j=1}^m\ip{v_j}y u_j$ は有限階であり，$\norm{T^*-(PT)^*}=\norm{T-PT}\le\varepsilon$ と (1) の閉性から $T^*\in\Kop(\Hil)$ である．
+\item 各 $g\in Y^*$ について $g\circ T\in X^*$ なので $Tx_n\rightharpoonup Tx$ である．ノルム収束しなければ，ある $\varepsilon>0$ と部分列について $\norm{Tx_{n_j}-Tx}\ge\varepsilon$ となる．$\{x_n\}$ は有界（命題~\ref{prop:09-weak-conv}(1)）なので，$\{Tx_{n_j}\}$ はノルム収束する部分列をもち，その極限は弱極限の一意性により $Tx$ となって矛盾する．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -51,13 +53,13 @@ Tx=\sum_n\lambda_n\ip{e_n}xe_n\qquad(x\in\Hil)
 \end{proof}
 
 \begin{remark}[自己共役性の必要性]\label{rem:09-compact-non-sa}
-コンパクト作用素であっても自己共役でなければ固有値を一つももたないことがある．例えば $\ell^2$ 上の重み付き右シフト $K(x_1,x_2,\dots)\defeq(0,x_1,x_2/2,x_3/3,\dots)$ は有限階作用素でノルム近似できるためコンパクトだが，任意の $\lambda\in\C$ に対し $Kx=\lambda x$ は $x=0$ のみしか解をもたない．
+コンパクト作用素であっても自己共役でなければ固有値を一つももたないことがある．たとえば $\ell^2$ 上の重み付き右シフト $K(x_1,x_2,\dots)\defeq(0,x_1,x_2/2,x_3/3,\dots)$ は有限階作用素でノルム近似できるためコンパクトだが，任意の $\lambda\in\C$ に対し $Kx=\lambda x$ は $x=0$ しか解をもたない．
 \end{remark}
 
 \begin{theorem}[Fredholm の択一定理]\label{thm:09-fredholm}
 \index{Fredholmのたくいつていり@Fredholm の択一定理}%
 $K\in\Kop(\Hil)$, $A=I-K$ とすると次が成り立つ：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\ker A$ は有限次元，$\im A$ は閉で $\im A=(\ker A^*)^\perp$；
 \item $A$ が単射 $\Leftrightarrow$ $A$ が全射；
 \item $\dim\ker A=\dim\ker A^*$．
@@ -67,14 +69,14 @@ $K\in\Kop(\Hil)$, $A=I-K$ とすると次が成り立つ：
 \begin{proof}
 (1) $\ker A$ の閉単位球上で $K=I$ なので単位球がコンパクトとなり，定理~\ref{thm:09-unit-ball} により $\ker A$ は有限次元である．値域の閉性を示すため $Ax_n\to y$ とする．各 $x_n$ を $(\ker A)^\perp$ への射影に置き換えて $x_n\perp\ker A$ としてよい．もし部分列で $\norm{x_n}\to\infty$ ならば $z_n\defeq x_n/\norm{x_n}$ について $Az_n\to0$ であり，コンパクト性から $Kz_{n_j}\to w$ となる部分列をとると $z_{n_j}=Az_{n_j}+Kz_{n_j}\to w$，$Aw=0$，$w\perp\ker A$，$\norm w=1$ となり矛盾する．よって $\{x_n\}$ は有界で，$Kx_{n_j}\to v$ となる部分列をとれば $x_{n_j}\to y+v\eqdef x$, $Ax=y$ を得て $\im A$ は閉である．閉値域と定理~\ref{thm:09-projection}・系~\ref{cor:09-adjoint} から $\im A=(\im A)^{\perp\perp}=(\ker A^*)^\perp$ である．
 
-(2) 単射で $\Hil_1\defeq\im A\ne\Hil$ と仮定する．$A^k=I-K_k$（$K_k$ コンパクト）なので (1) より $\Hil_k\defeq A^k\Hil$ は閉で，単射性から $\Hil_{k+1}\subsetneq\Hil_k$ である．単位ベクトル $x_k\in\Hil_k\ominus\Hil_{k+1}$ をとると，$k<l$ で $Kx_k-Kx_l=x_k-(Ax_k+x_l-Ax_l)$ となり，括弧内は $\Hil_{k+1}$ に属するので Pythagoras の定理より $\norm{Kx_k-Kx_l}\ge\norm{x_k}=1$ となってコンパクト性に反する．逆に $A$ が全射ならば $\ker A^*=(\im A)^\perp=\{0\}$ であり，$A^*=I-K^*$（$K^*\in\Kop(\Hil)$）に前半を適用して $A^*$ は全射，よって $\ker A=(\im A^*)^\perp=\{0\}$ で $A$ は単射である．
+(2) 単射で $\Hil_1\defeq\im A\ne\Hil$ と仮定する．$A^k=I-K_k$（$K_k$ コンパクト）なので (1) より $\Hil_k\defeq A^k\Hil$ は閉で，$\Hil_{k+1}\subsetneq\Hil_k$ である（$A^{k+1}\Hil=A^k\Hil$ ならば，各 $x\in\Hil$ について $A^kx=A^{k+1}y$ となる $y$ があり，$A^k$ の単射性から $x=Ay\in\im A$ となる）．単位ベクトル $x_k\in\Hil_k\ominus\Hil_{k+1}$ をとると，$k<l$ で $Kx_k-Kx_l=x_k-(Ax_k+x_l-Ax_l)$ となり，括弧内は $\Hil_{k+1}$ に属するので Pythagoras の定理より $\norm{Kx_k-Kx_l}\ge\norm{x_k}=1$ となってコンパクト性に反する．逆に $A$ が全射ならば $\ker A^*=(\im A)^\perp=\{0\}$ であり，$A^*=I-K^*$（$K^*\in\Kop(\Hil)$）に前半を適用して $A^*$ は全射，よって $\ker A=(\im A^*)^\perp=\{0\}$ で $A$ は単射である．
 
 (3) $n\defeq\dim\ker A<m\defeq\dim\ker A^*$ と仮定し，単射線形写像 $V\colon\ker A\to\ker A^*$ をとって $K'\defeq K+VP$（$P$ は $\ker A$ への直交射影，$VP$ は有限階）とおく．$(I-K')x=0$ ならば $Ax=VPx\in\im A\cap\ker A^*=\{0\}$ なので $Ax=0$（すなわち $x\in\ker A$, $Px=x$）かつ $VPx=0$ となり，$V$ の単射性から $x=0$ を得る．よって $I-K'$ は単射であり，(2) により全射である．しかし $y\in\ker A^*\ominus\im V$, $y\ne0$ をとるとすべての $x\in\Hil$ で $\ip y{(I-K')x}=\ip{A^*y}x-\ip y{VPx}=0$ となり全射性に矛盾する．よって $n\ge m$ であり，$K^*$ に同じ議論を適用して $m\ge n$ を得る．
 \end{proof}
 
 \begin{definition}[Fredholm 作用素]\label{def:09-fredholm-op}
 \index{Fredholmさようそ@Fredholm 作用素}\index{しすう@指数}%
-$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\coker T=\Hil_2/\im T$ が有限次元であることをいい，$\operatorname{ind}T=\dim\ker T-\dim\coker T$ を\textbf{指数}という（このとき $\im T$ は自動的に閉である：$\im T$ の有限次元の代数的補空間 $F$ をとり $(\ker T)^\perp\oplus F\to\Hil_2$, $(x,f)\mapsto Tx+f$ に逆写像定理を適用すればよい）．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で不変であること，およびそのホモトピー不変性は後の \chref{ch:71} \S\ref{sec:71-1} で証明し，Atiyah--Singer の指数定理（\chref{ch:71} \S\ref{sec:71-3}）の出発点とする．
+$T\in\Bop(\Hil_1,\Hil_2)$ が \textbf{Fredholm} であるとは，$\ker T$, $\coker T=\Hil_2/\im T$ が有限次元であることをいい，$\operatorname{ind}T=\dim\ker T-\dim\coker T$ を\textbf{指数}という（このとき $\im T$ は自動的に閉である：$\im T$ の有限次元の代数的補空間 $F$ をとり $(\ker T)^\perp\oplus F\to\Hil_2$, $(x,f)\mapsto Tx+f$ に逆写像定理を適用すればよい）．定理~\ref{thm:09-fredholm} は $I-K$ が指数 $0$ の Fredholm 作用素であることを述べる．指数がコンパクト摂動と小さい摂動で変わらないことは，後の \chref{ch:71} \S\ref{sec:71-1} で証明する．
 \end{definition}
 
 \begin{theorem}[Riesz--Schauder]\label{thm:09-riesz-schauder}

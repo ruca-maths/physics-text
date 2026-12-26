@@ -1,17 +1,12 @@
 \section{Hilbert 空間}\label{sec:09-4}
 
-Banach 空間に内積（直交性）が加わると，幾何学的構造が格段に豊かになる．本節では，中線定理から従う射影定理・Riesz の表現定理・随伴作用素を出発点に，正規直交基底と弱収束の理論，さらにその代表的応用である古典 Fourier 級数（\S\ref{subsec:09-fourier-series}）を確立する．
+本節では，中線定理から射影定理を導き，それを用いて Riesz の表現定理と随伴作用素を得る．続いて正規直交基底と弱収束を扱い，応用として古典 Fourier 級数（\S\ref{subsec:09-fourier-series}）を述べる．
 
 \subsection{内積・射影定理・随伴作用素}
 
-\begin{definition}[Hilbert 空間・中線定理・直交補空間]\label{def:09-hilbert}
-\index{Hilbertくうかん@Hilbert 空間}\index{ちゅうせんていり@中線定理}\index{ぶんきょくこうとうしき@分極恒等式}\index{ちょっこうほくうかん@直交補空間}%
-内積空間（\chref{ch:02} 定義~\ref{def:02-inner}，次元は任意）で，ノルム $\norm x=\ip xx^{1/2}$ について完備なものを \textbf{Hilbert 空間}という．Cauchy--Schwarz の不等式と三角不等式は \chref{ch:02} 定理~\ref{thm:02-cs} と同じ証明で成り立ち，次の\textbf{中線定理}と\textbf{分極恒等式}（$\K=\C$）が成り立つ：
-\[
-\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2,\qquad
-\ip xy=\frac14\sum_{k=0}^3\ii^{k}\norm{\ii^kx+y}^2.
-\]
-任意の部分集合 $S\subset\Hil$ の\textbf{直交補空間} $S^\perp\defeq\{y\in\Hil\st\forall s\in S\ \ip sy=0\}$（\chref{ch:02} \S\ref{sec:02-6}）は内積の連続性により閉部分空間である．
+\begin{definition}[Hilbert 空間・直交補空間]\label{def:09-hilbert}
+\index{Hilbertくうかん@Hilbert 空間}\index{ちょっこうほくうかん@直交補空間}%
+内積空間（\chref{ch:02} 定義~\ref{def:02-inner}，次元は任意）で，ノルム $\norm x=\ip xx^{1/2}$ について完備なものを \textbf{Hilbert 空間}という．\chref{ch:02} 定理~\ref{thm:02-cs}（Cauchy--Schwarz の不等式・三角不等式）と命題~\ref{prop:02-polarization}（Pythagoras の定理・中線定理・分極恒等式）の証明は次元によらないので，そのまま用いる．任意の部分集合 $S\subset\Hil$ の\textbf{直交補空間} $S^\perp\defeq\{y\in\Hil\st\forall s\in S\ \ip sy=0\}$（\chref{ch:02} \S\ref{sec:02-6}）は，内積の連続性（Cauchy--Schwarz の不等式による）から閉部分空間である．
 \end{definition}
 
 \begin{theorem}[射影定理]\label{thm:09-projection}
@@ -26,7 +21,7 @@ $d\defeq\inf_{c\in C}\norm{x-c}$ とおき，$\norm{x-c_n}\to d$ となる列 $\
 \end{align*}
 となる．よって $\{c_n\}$ は Cauchy 列であり，$C$ の閉性と $\Hil$ の完備性から極限 $c\in C$ が存在して $\norm{x-c}=d$ を満たす．別の最小点 $c'\in C$ があれば $c_1=c, c_2=c'$ に同じ不等式を適用して $\norm{c-c'}^2\le 0$ となり一意性も従う．
 
-$C=M$ が閉部分空間のとき，任意の $m\in M$, $t\in\K$ に対し $Px+tm\in M$ なので $\norm{x-Px-tm}^2\ge\norm{x-Px}^2$ を展開すると $-2\Re(\bar t\,\ip m{x-Px})+|t|^2\norm m^2\ge0$ を得る．$t=\varepsilon e^{\ii\theta}$（$\varepsilon>0$）とおいて $\varepsilon$ で割り $\varepsilon\downarrow 0$ とすれば，任意の $\theta$ で $\Re(e^{-\ii\theta}\ip m{x-Px})\le0$ となり $\ip m{x-Px}=0$ を得る．逆に $y\in M$ かつ $x-y\perp M$ ならば任意の $m\in M$ で $\norm{x-m}^2=\norm{x-y}^2+\norm{y-m}^2\ge\norm{x-y}^2$（Pythagoras の定理）より $y=Px$ である．この特徴づけから $P$ の線形性，$\Hil=M\oplus M^\perp$，$P^2=P$，$\norm{Px}^2\le\norm{Px}^2+\norm{x-Px}^2=\norm x^2$（ゆえに $\norm P\le 1$），および $\ip y{Px}=\ip{Py+(y-Py)}{Px}=\ip{Py}{Px}=\ip{Py}x$ が従う．さらに $M\subset M^{\perp\perp}$ は自明であり，$x\in M^{\perp\perp}$ ならば $x-Px\in M^\perp$ より $\norm{x-Px}^2=\ip{x-Px}x-\ip{x-Px}{Px}=0$ となって $x=Px\in M$ を得る．
+$C=M$ が閉部分空間のとき，任意の $m\in M$, $t\in\K$ に対し $Px+tm\in M$ なので $\norm{x-Px-tm}^2\ge\norm{x-Px}^2$ を展開すると $-2\Re(\bar t\,\ip m{x-Px})+|t|^2\norm m^2\ge0$ を得る．$t=\varepsilon\ip m{x-Px}$（$\varepsilon>0$）とおいて $\varepsilon$ で割り $\varepsilon\downarrow 0$ とすれば，$-2|\ip m{x-Px}|^2\ge0$ より $\ip m{x-Px}=0$ を得る．逆に $y\in M$ かつ $x-y\perp M$ ならば任意の $m\in M$ で $\norm{x-m}^2=\norm{x-y}^2+\norm{y-m}^2\ge\norm{x-y}^2$（Pythagoras の定理）より $y=Px$ である．この特徴づけから $P$ の線形性，$\Hil=M\oplus M^\perp$，$P^2=P$，$\norm{Px}^2\le\norm{Px}^2+\norm{x-Px}^2=\norm x^2$（ゆえに $\norm P\le 1$），および $\ip y{Px}=\ip{Py+(y-Py)}{Px}=\ip{Py}{Px}=\ip{Py}x$ が従う．さらに $M\subset M^{\perp\perp}$ は自明であり，$x\in M^{\perp\perp}$ ならば $x-Px\in M^\perp$ より $\norm{x-Px}^2=\ip{x-Px}x-\ip{x-Px}{Px}=0$ となって $x=Px\in M$ を得る．
 \end{proof}
 
 閉凸集合への最短距離点および閉部分空間への直交射影の幾何を図~\ref{fig:09-projection} に示す．
@@ -75,7 +70,7 @@ $C=M$ が閉部分空間のとき，任意の $m\in M$, $t\in\K$ に対し $Px+t
 閉部分空間 $N\subset M$ に対し，\textbf{直交差}\index{ちょっこうさ@直交差}を $M\ominus N\defeq M\cap N^\perp$ と定める（定理~\ref{thm:09-projection} より $M=N\oplus(M\ominus N)$）．
 
 \begin{remark}[射影定理における閉性・凸性の必要性]\label{rem:09-projection-caution}
-閉性や凸性を落とすと最近点の存在・一意性は崩れる．例えば $\R^2$ で，開円板 $C=B((2,0),1)$（非閉）には原点からの最近点が存在せず，単位円周 $C=S^1$（非凸）では原点からの最近点が無数に存在する．
+閉性や凸性を落とすと最近点の存在・一意性は崩れる．たとえば $\R^2$ で，開円板 $C=B((2,0),1)$（非閉）には原点からの最近点が存在せず，単位円周 $C=S^1$（非凸）では原点からの最近点が無数に存在する．
 \end{remark}
 
 \begin{theorem}[Riesz の表現定理]\label{thm:09-riesz}
@@ -88,10 +83,10 @@ $f=0$ なら $y=0$ でよい．$f\ne0$ とすると $M\defeq\ker f$ は真の閉
 
 \begin{corollary}[随伴作用素]\label{cor:09-adjoint}
 \index{ずいはんさようそ@随伴作用素}\index{Cスターとうしき@C$^*$ 等式}%
-$T\in\Bop(\Hil_1,\Hil_2)$ に対し $\ip y{Tx}=\ip{T^*y}x$（すべての $x\in\Hil_1,y\in\Hil_2$）を満たす $T^*\in\Bop(\Hil_2,\Hil_1)$（\textbf{随伴作用素}）が一意に存在し，$T^{**}=T$, $\norm{T^*}=\norm T$, $\norm{T^*T}=\norm T^2$（\textbf{C$^*$ 等式}）, $\ker T^*=(\im T)^\perp$ が成り立つ（\chref{ch:02} \S\ref{sec:02-2} にならい値域を $\im T$ と記す；$\operatorname{Ran}T$ とも書く）．
+$T\in\Bop(\Hil_1,\Hil_2)$ に対し $\ip y{Tx}=\ip{T^*y}x$（すべての $x\in\Hil_1,y\in\Hil_2$）を満たす $T^*\in\Bop(\Hil_2,\Hil_1)$（\textbf{随伴作用素}）が一意に存在する．$T\mapsto T^*$ は共役線形で，$(ST)^*=T^*S^*$（$S\in\Bop(\Hil_2,\Hil_3)$）, $T^{**}=T$, $\norm{T^*}=\norm T$, $\norm{T^*T}=\norm T^2$（\textbf{C$^*$ 等式}）, $\ker T^*=(\im T)^\perp$ が成り立つ（\chref{ch:02} \S\ref{sec:02-2} にならい値域を $\im T$ と記す；$\operatorname{Ran}T$ とも書く）．
 \end{corollary}
 \begin{proof}
-各 $y\in\Hil_2$ に対し $x\mapsto\ip y{Tx}$ はノルム $\norm T\norm y$ 以下の有界線形汎関数なので，Riesz の表現定理（定理~\ref{thm:09-riesz}）により $\ip y{Tx}=\ip{T^*y}x$ かつ $\norm{T^*y}\le\norm T\norm y$ となる $T^*y\in\Hil_1$ が一意に定まる．一意性から $T^*$ は線形であり $\norm{T^*}\le\norm T$ である．また $\ip{T^{**}x}y=\ip x{T^*y}=\overline{\ip{T^*y}x}=\overline{\ip y{Tx}}=\ip{Tx}y$ より $T^{**}=T$ であり，$\norm T=\norm{T^{**}}\le\norm{T^*}\le\norm T$ から $\norm{T^*}=\norm T$ を得る．さらに $\norm T^2=\sup_{\norm x=1}\norm{Tx}^2=\sup_{\norm x=1}\ip x{T^*Tx}\le\norm{T^*T}\le\norm{T^*}\norm T=\norm T^2$ から C$^*$ 等式が従い，$y\in\ker T^*\Leftrightarrow\forall x\ \ip{T^*y}x=0\Leftrightarrow\forall x\ \ip y{Tx}=0\Leftrightarrow y\in(\im T)^\perp$ である．
+各 $y\in\Hil_2$ に対し $x\mapsto\ip y{Tx}$ はノルム $\norm T\norm y$ 以下の有界線形汎関数なので，Riesz の表現定理（定理~\ref{thm:09-riesz}）により $\ip y{Tx}=\ip{T^*y}x$ かつ $\norm{T^*y}\le\norm T\norm y$ となる $T^*y\in\Hil_1$ が一意に定まる．一意性から $T^*$ は線形であり $\norm{T^*}\le\norm T$ である．ノルムを含まない性質は，有限次元の場合（\chref{ch:02} 命題~\ref{prop:02-adjoint}(1), (3)）と同じく定義式から直ちに従う．$T^{**}=T$ により $\norm T=\norm{T^{**}}\le\norm{T^*}\le\norm T$ から $\norm{T^*}=\norm T$ を得る．さらに $\norm T^2=\sup_{\norm x=1}\norm{Tx}^2=\sup_{\norm x=1}\ip x{T^*Tx}\le\norm{T^*T}\le\norm{T^*}\norm T=\norm T^2$ から C$^*$ 等式が従う．
 \end{proof}
 
 \begin{definition}[作用素の型とユニタリ同値]\label{def:09-operator-types}
@@ -110,7 +105,7 @@ $T\in\Bop(\Hil)$ が\textbf{自己共役}であるとは $T^*=T$ をいい，さ
 
 \begin{theorem}[正規直交基底]\label{thm:09-onb}
 \index{Besselのふとうしき@Bessel の不等式}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 任意の Hilbert 空間は正規直交基底をもつ（Zorn の補題）．
 \item 正規直交系 $\{e_\alpha\}$ について \textbf{Bessel の不等式} $\sum_\alpha|\ip{e_\alpha}x|^2\le\norm x^2$ が成り立ち，次は同値である：
 \begin{enumerate}[label=(\alph*)]
@@ -123,23 +118,29 @@ $T\in\Bop(\Hil)$ が\textbf{自己共役}であるとは $T^*=T$ をいい，さ
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 正規直交系の全体を包含関係で順序づけると鎖の和が上界となるため，Zorn の補題（\appref{app:A} 定理~\ref{thm:00-choice}）により極大正規直交系 $E$ が存在する．$\spn E$ が稠密でなければ $\overline{\spn E}^\perp\ne\{0\}$（定理~\ref{thm:09-projection}）の単位ベクトルを $E$ に加えられ，極大性に反する．
-\item \emph{Bessel の不等式．} 任意の有限部分集合 $F\subset A$ に対し $0\le\norm{x-\sum_{\alpha\in F}\ip{e_\alpha}xe_\alpha}^2=\norm x^2-\sum_{\alpha\in F}|\ip{e_\alpha}x|^2$ であり，$F$ について上限をとって得る．
-(a)$\Rightarrow$(b)：$x\perp\spn\{e_\alpha\}$ なら内積の連続性から $x\perp\overline{\spn\{e_\alpha\}}=\Hil$ ゆえ $x=0$．
-(b)$\Rightarrow$(c)：Bessel の不等式から $\ip{e_\alpha}x\ne 0$ となる $\alpha$ は高々可算個で，$\norm{\sum_{\alpha\in F_2\setminus F_1}\ip{e_\alpha}xe_\alpha}^2=\sum_{\alpha\in F_2\setminus F_1}|\ip{e_\alpha}x|^2$ より部分和のネットは Cauchy ネットとなる．極限 $y\defeq\sum_\alpha\ip{e_\alpha}xe_\alpha$ について $\ip{e_\beta}{x-y}=0$（$\forall\beta$）なので (b) より $x=y$ である．
-(c)$\Rightarrow$(d)：部分和のノルム 2 乗 $\sum_{\alpha\in F}|\ip{e_\alpha}x|^2$ の極限をとって得る．
-(d)$\Rightarrow$(a)：$x\perp\spn\{e_\alpha\}$ ならば (d) より $\norm x^2=0$ ゆえ $x=0$ となり，$\overline{\spn\{e_\alpha\}}^\perp=\{0\}$ から $\overline{\spn\{e_\alpha\}}=\Hil$ を得る．
-\item 可分なら稠密列 $\{y_k\}$ から，それ以前の元の一次結合で表される元を除いて一次独立な部分列（張る空間は同じ）を選び，Gram--Schmidt の直交化を施す．得られる高々可算な正規直交系の張る空間は稠密なので基底である．逆は基底の元の有理係数（$\K=\C$ なら $\Q+\ii\Q$ 係数）有限一次結合が可算稠密集合を与えることから従う．可分無限次元ならば可算基底 $\{e_n\}_{n\ge 1}$ をとり，$U\colon\Hil\to\ell^2(\N)$, $Ux\defeq(\ip{e_n}x)_n$ とおくと Parseval の等式により等長であり，任意の $(c_n)\in\ell^2(\N)$ に対し $\norm{\sum_{n=m+1}^N c_ne_n}^2=\sum_{n=m+1}^N|c_n|^2\to 0$ より $\sum_{n=1}^\infty c_ne_n\in\Hil$ が収束して $U$ は全射となる．よって $U$ はユニタリ作用素である．
+\item \emph{Bessel の不等式．} 有限部分集合 $F\subset A$ についての不等式（\chref{ch:02} 命題~\ref{prop:02-orthonormal}(2)）で，$F$ について上限をとる．
+\begin{itemize}[leftmargin=4.6em]
+\item[(a)$\Rightarrow$(b)] $x\perp\spn\{e_\alpha\}$ なら内積の連続性から $x\perp\overline{\spn\{e_\alpha\}}=\Hil$ ゆえ $x=0$．
+\item[(b)$\Rightarrow$(c)] Bessel の不等式から $\ip{e_\alpha}x\ne 0$ となる $\alpha$ は高々可算個で，$\norm{\sum_{\alpha\in F_2\setminus F_1}\ip{e_\alpha}xe_\alpha}^2=\sum_{\alpha\in F_2\setminus F_1}|\ip{e_\alpha}x|^2$ より，各 $n$ に対し有限集合 $G_n$ を，$G_n\subset F$ であるすべての有限集合 $F$ について $\norm{\sum_{\alpha\in F}\ip{e_\alpha}xe_\alpha-\sum_{\alpha\in G_n}\ip{e_\alpha}xe_\alpha}\le1/n$ となるようにとれる．$G_1\subset G_2\subset\cdots$ としてよく，$G_n$ 上の部分和は Cauchy 列なので収束し，その極限は部分和のネットの極限でもある．極限 $y\defeq\sum_\alpha\ip{e_\alpha}xe_\alpha$ について $\ip{e_\beta}{x-y}=0$（$\forall\beta$）なので (b) より $x=y$ である．
+\item[(c)$\Rightarrow$(d)] 部分和のノルム 2 乗 $\sum_{\alpha\in F}|\ip{e_\alpha}x|^2$ の極限をとって得る．
+\item[(d)$\Rightarrow$(a)] $x\perp\spn\{e_\alpha\}$ ならば (d) より $\norm x^2=0$ ゆえ $x=0$ となり，$\overline{\spn\{e_\alpha\}}^\perp=\{0\}$ から $\overline{\spn\{e_\alpha\}}=\Hil$ を得る．
+\end{itemize}
+\item 可分なら稠密列 $\{y_k\}$ から，それ以前の元の一次結合で表される元を除いて一次独立な部分列（張る空間は同じ）を選び，Gram--Schmidt の直交化を施す．得られる高々可算な正規直交系の張る空間は稠密なので基底である．逆は基底の元の有理係数（$\K=\C$ なら $\Q+\ii\Q$ 係数）有限一次結合が可算稠密集合を与えることから従う．可分無限次元ならば可算基底 $\{e_n\}_{n\ge 1}$ をとり，$U\colon\Hil\to\ell^2(\N)$, $Ux\defeq(\ip{e_n}x)_n$ とおくと Parseval の等式により等長であり，任意の $(c_n)\in\ell^2(\N)$ に対し $\norm{\sum_{n=m+1}^N c_ne_n}^2=\sum_{n=m+1}^N|c_n|^2\to 0$ より $\sum_{n=1}^\infty c_ne_n\in\Hil$ が収束して $U$ は全射となる．よって $U$ はユニタリ作用素である．\qedhere
 \end{enumerate}
 \end{proof}
 
+\begin{remark}[正規直交基底の濃度]\label{rem:09-onb-cardinality}
+正規直交基底の濃度は基底によらない．実際，$E,E'$ を基底とする．一方が有限ならば $\dim\Hil<\infty$ で，どちらの濃度も $\dim\Hil$ に等しい．ともに無限ならば，各 $e\in E$ について $\ip{e'}e\ne0$ となる $e'\in E'$ は高々可算個で（Bessel の不等式），定理~\ref{thm:09-onb}(2)(b) により $E'$ はこれらで覆われるので $|E'|\le|E|\cdot\aleph_0=|E|$ であり，対称性から $|E|=|E'|$ となる．また，正規直交基底の濃度が等しい二つの Hilbert 空間は，基底を基底に写すユニタリ作用素によりユニタリ同値である．
+\end{remark}
+
 \begin{remark}[Hamel 基底と正規直交基底の違い]\label{rem:09-hamel-vs-onb}
-線形代数の基底（\chref{ch:02}，有限一次結合で全空間を張る Hamel 基底）と異なり，無限次元 Hilbert 空間の正規直交基底は位相的な極限を含む無限級数展開 $x=\sum_\alpha\ip{e_\alpha}xe_\alpha$ を許す．Baire の範疇定理により，無限次元 Banach 空間の Hamel 基底は必ず非可算であるが，可分な無限次元 Hilbert 空間は可算な正規直交基底をもつ．
+正規直交基底による展開は一般に無限級数であり，無限次元では，有限一次結合だけで全空間を張る Hamel 基底（\chref{ch:07} \S\ref{sec:07-3}）にはならない（正規直交基底から相異なる $e_1,e_2,\dots$ をとると，$\sum_{n=1}^\infty\frac1ne_n$ は基底の元の有限一次結合でない）．なお，無限次元 Banach 空間の Hamel 基底は必ず非可算である（可算ならば，全空間が，内点をもたない閉集合である有限次元部分空間の可算和となり，Baire の範疇定理に反する）．
 \end{remark}
 
 \begin{example}\label{ex:09-onb-examples}
-$\{e^{\ii nx}/\sqrt{2\pi}\}_{n\in\Z}$ は $L^2([0,2\pi])$ の正規直交基底である（完全性は直後の \S\ref{subsec:09-fourier-series} 定理~\ref{thm:09-fourier-series}，一様収束・各点収束は \chref{ch:13} \S\ref{sec:13-4} で証明する）．$L^2(\R^n)$ は可分である（有理端点の矩形の指示関数の $\Q+\ii\Q$ 係数一次結合が稠密：\chref{ch:08} 系~\ref{cor:08-cc-dense} の証明）．
+$L^2(\R^n)$ は可分であり，可算な正規直交基底をもつ．実際，$C_c(\R^n)$ は $L^2(\R^n)$ で稠密であり（\chref{ch:08} 系~\ref{cor:08-cc-dense}），$C_c(\R^n)$ の元は一様連続なので，台を含む一つの矩形の上で，有理端点の矩形の指示関数の $\Q+\ii\Q$ 係数（$\K=\R$ なら $\Q$ 係数）有限一次結合により一様に近似できる．可測集合 $E\subset\R^n$ の $L^2(E)$ も，$L^2(\R^n)$ の部分距離空間とみなせるので可分である．
 \end{example}
 
 \begin{theorem}[有界点列の弱収束部分列]\label{thm:09-weak-compact}
@@ -158,13 +159,13 @@ $\norm{x_n-x}^2=\norm{x_n}^2-2\Re\ip x{x_n}+\norm x^2\to\norm x^2-2\norm x^2+\no
 
 \subsection{古典 Fourier 級数と \texorpdfstring{$L^2(S^1)$}{L2(S1)} の正規直交基底}\label{subsec:09-fourier-series}
 
-定理~\ref{thm:09-onb} の代表的応用として，物理の波動・熱・量子井戸で最も基本的な単位円周 $S^1\cong\R/(2\pi\Z)$ 上の \textbf{Fourier 級数}を確立する．
+定理~\ref{thm:09-onb} を単位円周 $S^1\cong\R/(2\pi\Z)$ 上の関数に適用すると，\textbf{Fourier 級数}が得られる．
 
 \begin{theorem}[古典 Fourier 級数と Parseval 等式・滑らかさと減衰]\label{thm:09-fourier-series}
 \index{Fourierきゅうすう@Fourier 級数}\index{Fourierけいすう@Fourier 係数}\index{Parsevalのとうしき@Parseval の等式}%
-単位円周 $S^1\cong[0,2\pi]/(0\sim 2\pi)$ 上の測度空間 $L^2(S^1)\defeq L^2([0,2\pi],\dd x)$ において，$e_n(x)\defeq(2\pi)^{-1/2}e^{\ii nx}$（$n\in\Z$）とおく．このとき次が成り立つ：
-\begin{enumerate}
-\item $\{e_n\}_{n\in\Z}$ は $L^2(S^1)$ の完全正規直交基底である．したがって任意の $f\in L^2(S^1)$ に対し \textbf{Fourier 係数}
+$\K=\C$ とし，$L^2(S^1)\defeq L^2([0,2\pi],\dd x)$ において $e_n(x)\defeq(2\pi)^{-1/2}e^{\ii nx}$（$n\in\Z$）とおく．このとき次が成り立つ：
+\begin{enumerate}[label=(\arabic*)]
+\item $\{e_n\}_{n\in\Z}$ は $L^2(S^1)$ の正規直交基底である．したがって任意の $f\in L^2(S^1)$ に対し \textbf{Fourier 係数}
 \[
 c_n(f)\defeq\ip{e_n}{f}=\frac{1}{\sqrt{2\pi}}\int_0^{2\pi}f(x)e^{-\ii nx}\,\dd x
 \]
@@ -173,21 +174,17 @@ c_n(f)\defeq\ip{e_n}{f}=\frac{1}{\sqrt{2\pi}}\int_0^{2\pi}f(x)e^{-\ii nx}\,\dd x
 \norm{f}_{L^2}^2=\sum_{n\in\Z}|c_n(f)|^2
 \]
 が成り立つ．
-\item $f\in C^k(S^1)$（$2\pi$-周期的かつ $k$ 回連続微分可能な関数，$k\ge 1$）ならば，任意の $n\in\Z$ に対し $c_n(f^{(k)})=(\ii n)^k c_n(f)$ が成り立ち，したがって $|c_n(f)|\le|n|^{-k}\norm{f^{(k)}}_{L^2}=O(|n|^{-k})$（$|n|\to\infty$）と減衰する（とくに $k\ge 1$ なら $\sum_{n\in\Z}|c_n(f)|<\infty$ で Fourier 級数は $f$ に一様収束する；\chref{ch:13} 定理~\ref{thm:13-fourier-series}, 定理~\ref{thm:13-dirichlet-pointwise} も参照）．
+\item $f\in C^k(S^1)$（$2\pi$-周期的かつ $k$ 回連続微分可能な関数，$k\ge 1$）ならば，$c_n(f^{(k)})=(\ii n)^k c_n(f)$（$n\in\Z$）が成り立ち，したがって $|c_n(f)|\le|n|^{-k}\norm{f^{(k)}}_{L^2}$（$n\ne0$）と減衰する．また $\sum_{n\in\Z}|c_n(f)|<\infty$ で，Fourier 級数は $f$ に一様収束する（各点収束については後の \chref{ch:13} 定理~\ref{thm:13-dirichlet-pointwise}）．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $m,n\in\Z$ に対し $\ip{e_m}{e_n}=\frac{1}{2\pi}\int_0^{2\pi}e^{\ii(n-m)x}\,\dd x=\delta_{mn}$ なので $\{e_n\}_{n\in\Z}$ は正規直交系である．完全性を示すため，三角多項式の全体 $\mathcal A\defeq\spn\{e_n\st n\in\Z\}\subset C(S^1;\C)$ をとる．$\mathcal A$ は定数関数 $1=\sqrt{2\pi}e_0$ を含み，$e^{\ii x}\in\mathcal A$ が円周 $S^1$ の点を分離し，複素共役 $\overline{e_n}=e_{-n}\in\mathcal A$ かつ積 $e_m e_n=(2\pi)^{-1/2}e_{m+n}\in\mathcal A$ で閉じる部分環をなす．したがって Stone--Weierstrass の定理（\chref{ch:05} 定理~\ref{thm:05-stone-weierstrass}(2)）により $\mathcal A$ は $C(S^1;\C)$ において一様ノルム（ゆえに $L^2([0,2\pi])$ ノルム）で稠密である．さらに，$C(S^1;\C)$ を $f(0)=f(2\pi)$ を満たす $[0,2\pi]$ 上の連続関数（$2\pi$-周期連続関数）と同一視すると，$C(S^1;\C)$ は $L^2([0,2\pi])$ で稠密である（$[0,2\pi]$ 上の任意の $L^2$ 関数は \chref{ch:08} 系~\ref{cor:08-cc-dense} により端点 $0,2\pi$ の近傍で $0$ となる $C_c((0,2\pi))\subset C(S^1;\C)$ の元で $L^2$ 近似できる）．よって $\overline{\spn\{e_n\st n\in\Z\}}=L^2(S^1)$ となり，$\{e_n\}_{n\in\Z}$ は正規直交基底である．$L^2$ 収束と Parseval の等式は定理~\ref{thm:09-onb}(2) による．
-\item $f\in C^k(S^1)$ は $2\pi$-周期的であるから，部分積分を $k$ 回行う際に各境界項 $[f^{(j)}(x)e^{-\ii nx}]_0^{2\pi}=0$ がすべて消える．よって
-\[
-c_n(f^{(k)})=\frac{1}{\sqrt{2\pi}}\int_0^{2\pi}f^{(k)}(x)e^{-\ii nx}\,\dd x=(\ii n)^k c_n(f)
-\]
-を得る．$n\ne 0$ に対し Bessel の不等式（あるいは Parseval の等式）より $|c_n(f)|=|n|^{-k}|c_n(f^{(k)})|\le|n|^{-k}\norm{f^{(k)}}_{L^2}$ である．$k\ge 1$ のときは Cauchy--Schwarz の不等式より
+\begin{enumerate}[label=(\arabic*)]
+\item $m,n\in\Z$ に対し $\ip{e_m}{e_n}=\frac{1}{2\pi}\int_0^{2\pi}e^{\ii(n-m)x}\,\dd x=\delta_{mn}$ なので $\{e_n\}_{n\in\Z}$ は正規直交系である．三角多項式の全体 $\spn\{e_n\st n\in\Z\}$ は，定数関数を含み，$e^{\ii x}$ により $S^1$ の点を分離し，積と複素共役で閉じるので，Stone--Weierstrass の定理（\chref{ch:05} 定理~\ref{thm:05-stone-weierstrass}(2)）により $C(S^1;\C)$ において一様ノルムで，したがって $L^2$ ノルムでも稠密である．また $C_c((0,2\pi))\subset C(S^1;\C)$ は $L^2([0,2\pi])$ で稠密である（\chref{ch:08} 系~\ref{cor:08-cc-dense}）．よって $\overline{\spn\{e_n\st n\in\Z\}}=L^2(S^1)$ となり，$\{e_n\}_{n\in\Z}$ は正規直交基底である．$L^2$ 収束と Parseval の等式は定理~\ref{thm:09-onb}(2) による．
+\item 部分積分を $k$ 回行うと，周期性により境界項 $[f^{(j)}(x)e^{-\ii nx}]_0^{2\pi}$ が消えて $c_n(f^{(k)})=(\ii n)^k c_n(f)$ を得る．$n\ne 0$ ならば $|c_n(f)|=|n|^{-k}|\ip{e_n}{f^{(k)}}|\le|n|^{-k}\norm{f^{(k)}}_{L^2}$ である．また $k\ge1$ なので，Cauchy--Schwarz の不等式と Bessel の不等式より
 \[
 \sum_{n\ne 0}|c_n(f)|\le\Bigl(\sum_{n\ne 0}n^{-2}\Bigr)^{1/2}\Bigl(\sum_{n\ne 0}|c_n(f')|^2\Bigr)^{1/2}<\infty
 \]
-が従うため，Weierstrass の M 判定法（\chref{ch:01}）により Fourier 級数は一様収束し，$L^2$ 極限 $f$（および連続性）と一致する．
+が従う．Weierstrass の M 判定法（\chref{ch:01} 定理~\ref{thm:01-M-test}）により Fourier 級数はある連続関数に一様収束し，これは $L^2$ 極限 $f$ とほとんどいたるところ等しいので，$f$ の連続性から $f$ に一致する．\qedhere
 \end{enumerate}
 \end{proof}
 
