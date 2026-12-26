@@ -1,44 +1,41 @@
 \section{双線形形式と半双線形形式}\label{sec:07-5}
 
-実対称双線形形式の基本（直交基底・Sylvester の慣性法則・随伴）は \chref{ch:02} \S\ref{sec:02-8} で既に導入した．本節ではその結果を前提としつつ，テンソル積（\S\ref{sec:07-4}）の普遍性によって双線形形式が空間 $(V\otimes V)^*$ の元とみなされる見方と対応させながら，複素数体・一般の体上の非退化双線形形式，交代（シンプレクティック）形式の標準形，および物理の慣習に沿った半双線形形式・Hermite 形式を体系化する．
+実対称双線形形式の対角化と慣性法則は \chref{ch:02} \S\ref{sec:02-8} で示した．本節では，交代形式と半双線形形式を扱う．なお，テンソル積の普遍性（\S\ref{sec:07-4}）により，$V$ 上の双線形形式は $(V\otimes V)^*$ の元（$V$ が有限次元なら $V^*\otimes V^*$ の元）と同じものである．
 
 \begin{definition}[双線形形式・シンプレクティック形式・半双線形形式]\label{def:07-bilinear-sesquilinear}
-\index{ひたいか@非退化}\index{たいしょう@対称}\index{こうたい@交代}\index{しんぷれくてぃっくけいしき@シンプレクティック形式}\index{はんそうせんけい@半双線形}\index{Hermiteけいしき@Hermite 形式}%
+\index{しんぷれくてぃっくけいしき@シンプレクティック形式}\index{はんそうせんけい@半双線形}%
+双線形形式が対称・交代・非退化であることの意味は，$V$ が無限次元のときも \chref{ch:02} 定義~\ref{def:02-bilinear} と同じとする．
 \begin{itemize}
-\item $\K$ 上の双線形形式 $b\colon V\times V\to\K$ に対し，各 $v\in V$ に線形汎関数 $w\mapsto b(v,w)$ を対応させる線形写像を $b^\flat\colon V\to V^*$, $v\mapsto b(v,\cdot)$（$b$ フラットと読む）と書く．$b^\flat$ が単射のとき\textbf{非退化}という（有限次元なら同型と同値）．
-\item $b(v,w)=b(w,v)$ のとき\textbf{対称}，$b(v,v)=0$ が任意の $v$ で成り立つとき\textbf{交代}（このとき $b(v,w)=-b(w,v)$）という．非退化な交代形式を\textbf{シンプレクティック形式}という．
-\item $\K=\C$ のとき，$h\colon V\times V\to\C$ が\textbf{半双線形}であるとは，\emph{第 1 変数について共役線形，第 2 変数について線形}であることをいう．$h(v,w)=\overline{h(w,v)}$ のとき \textbf{Hermite 形式}という（複素線形空間 $\C^n$ 上の対称双線形形式 $b(z,w)=\sum z_i w_i$ では $v=(1,\ii)\ne 0$ に対し $b(v,v)=1+\ii^2=0$ となり正定値にならないため，標準 Hermite 内積 $h(z,w)=\sum\bar z_i w_i$ のように一方を共役線形にする必要がある）．
+\item $\K$ 上の双線形形式 $b\colon V\times V\to\K$ に対し，各 $v\in V$ に線形汎関数 $w\mapsto b(v,w)$ を対応させる線形写像を $b^\flat\colon V\to V^*$, $v\mapsto b(v,\cdot)$（$b$ フラットと読む）と書く．$b$ が非退化であることは $b^\flat$ が単射であること（有限次元なら同型であること）と同値である．
+\item 非退化な交代形式を\textbf{シンプレクティック形式}といい，有限次元線形空間 $V$ とその上のシンプレクティック形式 $\omega$ の組 $(V,\omega)$ を\textbf{シンプレクティック空間}という．
+\item $\K=\C$ のとき，$h\colon V\times V\to\C$ が\textbf{半双線形}であるとは，\emph{第 1 変数について共役線形，第 2 変数について線形}であることをいう．さらに $h(v,w)=\overline{h(w,v)}$ を満たすものが Hermite 形式（\chref{ch:02} 定義~\ref{def:02-hermitian-form}）である．
 \end{itemize}
 \end{definition}
 
 \begin{remark}[線形性の約束]\label{rem:07-sesquilinear-convention}
-数学の文献の多くは内積を第 1 変数について線形とする．本書は物理の慣習に従い第 2 変数について線形とする（\chref{ch:02} \S\ref{sec:02-6}）．この違いは，例えば Riesz の表現 $\varphi(w)=\ip v w$ の $v$ が $\varphi$ について共役線形に依存すること，射影 $|v\rangle\langle v|$ の作用 $w\mapsto\ip vwv$ の書き方に現れる．文献を参照する際には必ずどちらの約束かを確認する．
+どちらの変数を共役線形とするかは，内積の約束（\chref{ch:02} \S\ref{sec:02-6}）と同じである．数学の文献の多くは第 1 変数について線形とするので，変数の順序が逆になる．
 \end{remark}
 
-\begin{remark}[Hermite 形式の実数値性と極化恒等式]\label{rem:07-hermite-polarization}
-\index{きょくかこうとうしき@極化恒等式}%
-複素線形空間 $V$ 上の半双線形形式 $h$ は，本書の規約（第 1 変数で共役線形・第 2 変数で線形）のもとで極化恒等式
+\begin{remark}[Hermite 形式の実数値性と分極恒等式]\label{rem:07-hermite-polarization}
+\index{ぶんきょくこうとうしき@分極恒等式}%
+内積の分極恒等式（\chref{ch:02} 命題~\ref{prop:02-polarization}(3)）と同様に，複素線形空間 $V$ 上の半双線形形式 $h$ は
 \[
 h(u,v)=\frac14\sum_{k=0}^3 \ii^{-k}\,h(u+\ii^k v,\,u+\ii^k v)
 \]
-により対角成分 $h(v,v)$ から一意に復元される．したがって $h$ が Hermite 形式であることと，すべての $v\in V$ に対し $h(v,v)\in\R$ であることは同値である．
+により対角成分 $h(v,v)$ から一意に復元される．$(v,w)\mapsto\overline{h(w,v)}$ も半双線形で，その対角成分は $\overline{h(v,v)}$ なので，$h$ が Hermite 形式であることと，すべての $v\in V$ に対し $h(v,v)\in\R$ であることは同値である．
 \end{remark}
 
 実対称双線形形式が Sylvester の慣性法則により符号数で分類されるのに対し，非退化な交代形式（シンプレクティック形式）は符号数をもたず，ただ一つの標準形をもつ．
 
 \begin{theorem}[シンプレクティック基底]\label{thm:07-symplectic}有限次元の線形空間 $V$ 上のシンプレクティック形式 $\omega$ に対し，基底 $(e_1,\dots,e_n,f_1,\dots,f_n)$ で
-$\omega(e_i,e_j)=\omega(f_i,f_j)=0$, $\omega(e_i,f_j)=\delta_{ij}$ となるものが存在する．特に $\dim V=2n$ は偶数である．
+$\omega(e_i,e_j)=\omega(f_i,f_j)=0$, $\omega(e_i,f_j)=\delta_{ij}$ となるものが存在する．とくに $\dim V=2n$ は偶数である．
 \end{theorem}
 \begin{proof}
-$\dim V$ についての帰納法で示す．$\dim V=0$ なら空基底で成り立つ．$V\ne0$ なら $e_1\ne0$ をとり，$\omega$ の非退化性から $\omega(e_1,f_1)\ne0$ なる $f_1\in V$ が存在し，スカラー倍して $\omega(e_1,f_1)=1$ とできる（$\omega(e_1,e_1)=0$ なので $f_1\notin\K e_1$ であり，$e_1,f_1$ は一次独立）．$P\defeq\spn\{e_1,f_1\}$ とし，$P^\omega\defeq\{v\in V\st\forall u\in P,\ \omega(v,u)=0\}$ とおく．任意の $v\in V$ に対し $w\defeq v-\omega(v,f_1)e_1+\omega(v,e_1)f_1$ とおくと，$\omega(e_1,e_1)=\omega(f_1,f_1)=0$ および $\omega(f_1,e_1)=-\omega(e_1,f_1)=-1$ より
-\[
-\omega(w,e_1)=\omega(v,e_1)+\omega(v,e_1)(-1)=0,\qquad \omega(w,f_1)=\omega(v,f_1)-\omega(v,f_1)\cdot 1=0
-\]
-となるため $w\in P^\omega$ である．また $ae_1+bf_1\in P\cap P^\omega$ なら $\omega(ae_1+bf_1,f_1)=a=0$ および $\omega(ae_1+bf_1,e_1)=-b=0$ なので $P\cap P^\omega=0$ であり，$V=P\oplus P^\omega$ を得る．さらに $u\in P^\omega$ が $P^\omega$ 全体と直交すれば $P$ とも直交するため $V=P\oplus P^\omega$ 全体と直交し，$\omega$ の非退化性から $u=0$ となる．よって $\omega|_{P^\omega}$ は非退化であり，$\dim P^\omega=\dim V-2$ なので帰納法の仮定を $P^\omega$ に適用してシンプレクティック基底を得る．
+$\omega$ は非退化なので $\operatorname{rad}\omega=\{0\}$ であり，\chref{ch:02} 定理~\ref{thm:02-alternating-normal} から従う．
 \end{proof}
 
 \begin{remark}[古典力学と Darboux の定理]\label{rem:07-darboux-preview}
-この定理は古典力学の相空間の線形代数的な核心であり，多様体版が Darboux の定理（\chref{ch:34}）である．
+この定理の多様体版が，古典力学の相空間についての Darboux の定理（\chref{ch:34}）である．
 \end{remark}
 
 \begin{definition}[シンプレクティック群・Lagrange 部分空間]\label{def:07-symplectic-group}
@@ -47,26 +44,26 @@ $(V,\omega)$ をシンプレクティック空間とする．$\mathrm{Sp}(V,\ome
 \end{definition}
 
 \begin{remark}[内積の直交補空間との違い]\label{rem:07-symplectic-ortho}
-交代形式ではすべての $v\in V$ で $\omega(v,v)=0$ が成り立つため，任意の $1$ 次元部分空間 $\K v$ でさえ $\K v\subset(\K v)^\omega$ となる．したがって内積空間の直交補空間 $W^\perp$ とは異なり，一般に $W\cap W^\omega\ne\{0\}$ であって $V=W\oplus W^\omega$ は成り立たない．自分自身とちょうど一致する極大な等方部分空間が Lagrange 部分空間である．
+交代形式ではすべての $v\in V$ で $\omega(v,v)=0$ が成り立つため，任意の $1$ 次元部分空間 $\K v$ でさえ $\K v\subset(\K v)^\omega$ となる．したがって内積空間の直交補空間 $W^\perp$ とは異なり，$V=W\oplus W^\omega$ は一般には成り立たない．
 \end{remark}
 
 \begin{example}[標準シンプレクティック空間]\label{ex:07-standard-symplectic}
-$\R^2$ 上の符号付き面積 $\omega\bigl((q_1,p_1),(q_2,p_2)\bigr)=q_1p_2-p_1q_2$，および一般の $\R^{2n}$ 上の標準シンプレクティック形式 $\omega\bigl((q,p),(q',p')\bigr)=\sum_{i=1}^n(q_ip'_i-p_iq'_i)$ は最も基本的なシンプレクティック空間を与える．ここで $W_1=\{(q,0)\st q\in\R^n\}$ や $W_2=\{(0,p)\st p\in\R^n\}$ はいずれも $W_i^\omega=W_i$ を満たす Lagrange 部分空間である．
+$\R^{2n}$ 上の $\omega\bigl((q,p),(q',p')\bigr)=\sum_{i=1}^n(q_ip'_i-p_iq'_i)$ を標準シンプレクティック形式という．$n=1$ のときは平行四辺形の符号付き面積である．$W_1=\{(q,0)\st q\in\R^n\}$ や $W_2=\{(0,p)\st p\in\R^n\}$ はいずれも $W_i^\omega=W_i$ を満たす Lagrange 部分空間である．
 \end{example}
 
 \begin{proposition}\label{prop:07-lagrangian}
 $\dim V=2n$ のシンプレクティック空間 $(V,\omega)$ について次が成り立つ．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\dim W+\dim W^\omega=2n$，$(W^\omega)^\omega=W$．
 \item Lagrange 部分空間の次元は $n$ である．
-\item シンプレクティック基底（定理~\ref{thm:07-symplectic}）に関する表現行列で書くと $A\in\mathrm{Sp}(V,\omega)\Leftrightarrow A^{\mathsf T}JA=J$（$J=\begin{psmallmatrix}0&I_n\\-I_n&0\end{psmallmatrix}$，$I_n$ は $n$ 次単位行列）であり，特に $\det A=\pm1$（実際には次の注意のとおり $\det A=1$）．この条件を満たす $2n$ 次正方行列の群を $\mathrm{Sp}(2n,\K)$（$\K=\R$ のとき $\mathrm{Sp}(2n,\R)$）と書く．
+\item シンプレクティック基底（定理~\ref{thm:07-symplectic}）に関する表現行列で書くと $A\in\mathrm{Sp}(V,\omega)\Leftrightarrow A^{\mathsf T}JA=J$（$J=\begin{psmallmatrix}0&I_n\\-I_n&0\end{psmallmatrix}$，$I_n$ は $n$ 次単位行列）であり，とくに $\det A=\pm1$（実際には $\det A=1$；注意~\ref{rem:07-pfaffian-det}）．この条件を満たす $2n$ 次正方行列の群を $\mathrm{Sp}(2n,\K)$（$\K=\R$ のとき $\mathrm{Sp}(2n,\R)$）と書く．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
 \item $W^\omega=\{v\in V\st \omega^\flat(v)|_W=0\}=(\omega^\flat)^{-1}(W^0)$ であり，$\omega^\flat\colon V\to V^*$ は同型なので $\dim W^\omega=\dim W^0=2n-\dim W$（\chref{ch:02} 命題~\ref{prop:02-dual}）を得る．また任意の $w\in W$ と $u\in W^\omega$ に対し $\omega(w,u)=-\omega(u,w)=0$ なので $W\subset(W^\omega)^\omega$ であり，次元公式を $W^\omega$ に適用すると $\dim(W^\omega)^\omega=2n-\dim W^\omega=\dim W$ となるため $(W^\omega)^\omega=W$ が従う．
 \item (1) で $W=W^\omega$ とおけば $2\dim W=2n$，すなわち $\dim W=n$ である．
-\item シンプレクティック基底（定理~\ref{thm:07-symplectic}）に関する座標表示で $\omega(v,w)=v^{\mathsf T}Jw$ であるから，任意の $v,w$ に対し $\omega(Av,Aw)=v^{\mathsf T}(A^{\mathsf T}JA)w$ が $v^{\mathsf T}Jw$ に等しいことは $A^{\mathsf T}JA=J$ と同値である．両辺の行列式をとると $(\det A)^2\det J=\det J$ であり，$\det J=1\ne0$ なので $(\det A)^2=1$，すなわち $\det A=\pm1$ を得る．
+\item シンプレクティック基底に関する座標表示で $\omega(v,w)=v^{\mathsf T}Jw$ であるから，任意の $v,w$ に対し $\omega(Av,Aw)=v^{\mathsf T}(A^{\mathsf T}JA)w$ が $v^{\mathsf T}Jw$ に等しいことは $A^{\mathsf T}JA=J$ と同値である．両辺の行列式をとると $(\det A)^2\det J=\det J$ であり，$\det J=1\ne0$ なので $(\det A)^2=1$，すなわち $\det A=\pm1$ を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -75,14 +72,21 @@ $2\times 2$ 行列 $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ と $J=\be
 \end{example}
 
 \begin{remark}[シンプレクティック行列の行列式]\label{rem:07-pfaffian-det}
-実際には $\det A=1$ が成り立つ（後の \chref{ch:28} 定義~\ref{def:28-pfaffian} で定義する Pfaffian $\mathrm{Pf}$ を用いた公式 $\mathrm{Pf}(A^{\mathsf T}JA)=\det A\,\mathrm{Pf}(J)$ による）．これは Liouville の定理（相空間の体積保存，\chref{ch:35} \S\ref{sec:35-3}）の線形版である．
+命題~\ref{prop:07-lagrangian}(3) の $A$ については $\det A=1$ が成り立つ．$\K$ の標数が $0$ のとき，これは定理~\ref{thm:07-exterior} から次のように示される．$(e_i^*,f_i^*)$ をシンプレクティック基底の双対基底とし，$\varpi\defeq\sum_{i=1}^ne_i^*\wedge f_i^*\in\Lambda^2(V^*)$ とおく．命題~\ref{prop:07-alternating-forms} の同型は $\varpi$ を $\omega$ に移し，$\omega(Av,Aw)=\omega(v,w)$ なので，転置 $A^{\mathsf T}\in\End(V^*)$ の引き起こす代数準同型 $\Lambda(A^{\mathsf T})$（注意~\ref{rem:07-det-functor}）は $\varpi$ を固定する．したがって $\varpi^{\wedge n}=n!\,e_1^*\wedge f_1^*\wedge\cdots\wedge e_n^*\wedge f_n^*\ne0$ も固定するが，$\Lambda^{2n}(V^*)$ への作用は $\det A$ 倍なので $\det A=1$ である．$\K=\R$ のとき，これは Liouville の定理（相空間の体積保存，\chref{ch:35} \S\ref{sec:35-3}）の線形版である．
 \end{remark}
 
 \subsection*{\S\ref{sec:07-5} の演習}
 
 \begin{exercise}\label{ex:07-s5-odd}
-奇数次元の実線形空間上にシンプレクティック形式は存在しないことを，行列式を用いて直接示せ．
+$\C^n$ の標準内積を $\ip z{z'}=\sum_i\overline{z_i}z'_i$ とし，$z=q+\ii p$（$q,p\in\R^n$）により $\C^n$ を実線形空間 $\R^{2n}$ と同一視する．
+\begin{enumerate}[label=(\arabic*)]
+\item $\Im\ip z{z'}$ は例~\ref{ex:07-standard-symplectic} の標準シンプレクティック形式 $\omega$ であることを示せ．
+\item 複素線形写像 $A\colon\C^n\to\C^n$ が $\omega$ を保つことと，$A$ がユニタリであることは同値であることを示せ．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-交代形式の行列 $A$ は $A^{\mathsf T}=-A$ を満たし，$\det A=\det A^{\mathsf T}=(-1)^n\det A$．$n$ が奇数なら $\det A=0$ となり非退化でない．
+\begin{enumerate}[label=(\arabic*)]
+\item $\overline{(q_i+\ii p_i)}(q'_i+\ii p'_i)=(q_iq'_i+p_ip'_i)+\ii(q_ip'_i-p_iq'_i)$ の虚部の和をとればよい．
+\item $A$ がユニタリならば内積を保つので，その虚部 $\omega$ も保つ．逆に $\ip z{\ii z'}=\ii\ip z{z'}$ の虚部は $\Re\ip z{z'}$ なので，$\ip z{z'}=\omega(z,\ii z')+\ii\,\omega(z,z')$ である．$A$ は $\ii$ 倍と可換なので，$\omega$ を保てば内積も保ち，ユニタリである．\qedhere
+\end{enumerate}
 \end{solution}

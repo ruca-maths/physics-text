@@ -2859,3 +2859,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch17/s02`・`ch09/s01` は `prop:05-hausdorff-product`・`prop:05-subspace`・`lem:05-uniform-extension` を引くようにした
 - **次セッション開始地点**: `ch07` の Agent 2 から開始
+
+### Batch 141: `ch07/s00.tex`〜`s02.tex`（導入・群と群作用・環と加群と表現．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch07`）
+- **Open Issues (ch07)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8353e55（`review/claude-ch05` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07_algebra_multilinear.tex`)**: 略解込み（31 ページ）・略解なし（29 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図・図式を画像で確認．`STATIC_CHECK_OK`（`s00`: 9 行；`s01`: 256 行，labels 25；`s02`: 152 行，labels 18）．新設ラベル：なし
+- **主な修正**: 半直積の動機：回転と並進の合成の順が逆／`rem:07-schur-physics`：同型な既約成分が重なると偽 → 条件を追加／`ex:07-maschke-s3`：「非可換群は 2 次元以上の既約表現をもつ」は無限群では一般に偽／`ex:07-s1-tetra`：「原点を中心とする」正四面体／$\mathfrak A_4$ に位数 6 の部分群がないこと，$\mathrm U(1)$ の既約表現の分類，環の準同型定理：根拠や記述がなかった／`prop:07-pid` は `ch02` の引用に／`ex:07-s2-unitary` は Maschke の証明と同じ内容 → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch24/s02` の単位四元数の参照先を `rem:00-quaternions` に
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 142: `ch07/s03.tex`〜`s06.tex`・`s99.tex`（双対空間・テンソル積・双線形形式・Lorentz 型内積・章末．再校閲）【ch07 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch07`）
+- **Open Issues (ch07)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8353e55（`review/claude-ch05` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch07_algebra_multilinear.tex`)**: 略解込み（31 ページ）・略解なし（29 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図・図式を画像で確認．`STATIC_CHECK_OK`（`s03`: 69 行，labels 9；`s04`: 188 行，labels 20；`s05`: 92 行，labels 13；`s06`: 146 行，labels 13；`s99`: 41 行，labels 2）．新設ラベル：`prop:07-alternating-forms`，`prop:07-symmetrization`
+- **主な修正**: $\Lambda^k(V^*)$ と交代形式の同型，対称・反対称テンソルとの同型：後の章が使うのに証明がなかった → 命題を追加／`rem:07-pfaffian-det`：$\R$ 上の `ch28` の結果を一般の体で使っていた → 標数 0 で証明／`thm:07-symplectic` は `ch02` の標準形から／双子のパラドックス：等号の除外／章末「対称性と表現」：群の有限性と固有空間の有限次元性の抜け／`rem:07-poly-dual`，`ex:07-s3-RQ`：濃度の根拠／`ex:07-end-S3`：問題文に答えが書いてあった／文献欄：M20・M25 は該当なし，M21・M22・M24 の章と内容／`fig:07-lorentz-geom`：説明のない記号／`ex:07-s5-odd` は `ch02` と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `appA` `prop:00-cardinal-exp` の項目番号を (1) の形に
+- **次セッション開始地点**: `ch06` の Agent 2 から開始（同時に実施済み）
