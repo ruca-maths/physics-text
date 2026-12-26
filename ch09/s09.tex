@@ -1,26 +1,27 @@
 \section{作用素位相}\label{sec:09-9}
 
-Hilbert 空間上の有界作用素環 $\Bop(\Hil)$ では，目的に応じて以下の 4 種類の位相を使い分ける：ノルム位相は C$^*$ 環の一般論（後の \chref{ch:15}）に，強位相（特に強連続性）は量子力学の時間発展を与える Stone の定理（後の \chref{ch:12} \S\ref{sec:12-8}）に，弱位相および $\sigma$-弱位相は von Neumann 環と二重可換子定理（後の \chref{ch:16} \S\ref{sec:16-1}）や正規状態・量子統計力学（後の \chref{ch:16} \S\ref{sec:16-4}, \chref{ch:52}, \chref{ch:63}）に直結する．
+$\Bop(\Hil)$ には，ノルム位相のほかに，各点収束や行列要素の収束にもとづく弱い位相を入れる．強位相は量子力学の時間発展を与える Stone の定理（後の \chref{ch:12} \S\ref{sec:12-8}）に，弱位相と $\sigma$-弱位相は von Neumann 環の理論（後の \chref{ch:16}）に用いる．
 
 \begin{definition}[作用素位相]\label{def:09-operator-topologies}
 \index{のるむいそう@ノルム位相}\index{きょういそう@強位相}\index{じゃくいそう@弱位相}\index{σじゃくいそう@$\sigma$-弱位相}%
-$\Bop(\Hil)$ 上に次の 4 種類の位相を考える（ネットの収束で記す）：
+$\Bop(\Hil)$ 上に次の 4 種類の位相を考える（ネットの収束で記す）．あとの三つは，それぞれセミノルム $\norm{Tx}$, $|\ip y{Tx}|$, $|\Tr(\rho T)|$ の族が定める局所凸位相（定義~\ref{def:09-lcs}）である．
 \begin{itemize}
 \item \textbf{ノルム位相：} $\norm{T_\alpha-T}\to0$；
-\item \textbf{強位相：} すべての $x\in\Hil$ に対し $\norm{(T_\alpha-T)x}\to0$；
-\item \textbf{弱位相：} すべての $x,y\in\Hil$ に対し $\ip y{(T_\alpha-T)x}\to0$；
+\item \textbf{強位相}（強作用素位相，SOT）\textbf{：} すべての $x\in\Hil$ に対し $\norm{(T_\alpha-T)x}\to0$；
+\item \textbf{弱位相}（弱作用素位相，WOT；Banach 空間 $\Bop(\Hil)$ の弱位相（定義~\ref{def:09-weak-top}）とは異なる）\textbf{：} すべての $x,y\in\Hil$ に対し $\ip y{(T_\alpha-T)x}\to0$；
 \item \textbf{$\sigma$-弱位相：} すべての $\rho\in\mathcal L^1(\Hil)$ に対し $\Tr(\rho(T_\alpha-T))\to0$．
 \end{itemize}
 \end{definition}
 
 \begin{proposition}\label{prop:09-operator-topologies}
-ノルム位相 $\supset$ 強位相 $\supset$ 弱位相，ノルム位相 $\supset$ $\sigma$-弱位相 $\supset$ 弱位相（$\supset$ は「より強い」；図~\ref{fig:09-operator-topologies}）．$\sigma$-弱位相は，定理~\ref{thm:09-duality}(1) による $\Bop(\Hil)=\mathcal L^1(\Hil)^*$ の弱$^*$位相であり，したがって $\Bop(\Hil)$ の閉単位球は $\sigma$-弱位相でコンパクト（Banach--Alaoglu），そこで弱位相と一致する．
+ノルム位相 $\supset$ 強位相 $\supset$ 弱位相，ノルム位相 $\supset$ $\sigma$-弱位相 $\supset$ 弱位相（$\supset$ は「より強い」；図~\ref{fig:09-operator-topologies}）が成り立つ．$\sigma$-弱位相は，定理~\ref{thm:09-duality}(1) による $\Bop(\Hil)=\mathcal L^1(\Hil)^*$ の弱$^*$位相であり，したがって $\Bop(\Hil)$ の閉単位球は $\sigma$-弱位相でコンパクトである（Banach--Alaoglu）．また，閉単位球上で $\sigma$-弱位相は弱位相と一致する．
 \end{proposition}
 \begin{proof}
 包含関係は $|\ip y{Sx}|\le\norm y\norm{Sx}\le\norm y\norm S\norm x$，$|\Tr(\rho S)|\le\norm\rho_1\norm S$，および $\ip y{Sx}=\Tr(\ket x\bra yS)$ から従う．閉単位球 $B_1$ 上での一致を示すため，$T_\alpha,T\in B_1$ が $T_\alpha\to T$（弱位相）を満たすとする．任意の $\rho\in\mathcal L^1(\Hil)$ と $\varepsilon>0$ に対し有限階作用素 $\rho_0$ を $\norm{\rho-\rho_0}_1<\varepsilon$ となるようにとれば（定理~\ref{thm:09-trace}(4)），
-\[
-|\Tr(\rho(T_\alpha-T))|\le|\Tr((\rho-\rho_0)(T_\alpha-T))|+|\Tr(\rho_0(T_\alpha-T))|\le 2\varepsilon+|\Tr(\rho_0(T_\alpha-T))|
-\]
+\begin{align*}
+|\Tr(\rho(T_\alpha-T))|&\le|\Tr((\rho-\rho_0)(T_\alpha-T))|+|\Tr(\rho_0(T_\alpha-T))|\\
+&\le 2\varepsilon+|\Tr(\rho_0(T_\alpha-T))|
+\end{align*}
 であり，$\rho_0$ は階数 $1$ 作用素の有限和ゆえ $|\Tr(\rho_0(T_\alpha-T))|\to 0$ である．よって $B_1$ 上で弱位相と $\sigma$-弱位相は一致する．
 \end{proof}
 
@@ -44,17 +45,17 @@ $\Bop(\Hil)$ 上に次の 4 種類の位相を考える（ネットの収束で�
 \label{fig:09-operator-topologies}
 \end{figure}
 
-\begin{remark}[強位相と $\sigma$-弱位相の比較不能性]\label{rem:09-sot-vs-sigma-weak}
-無限次元 Hilbert 空間では，強位相と $\sigma$-弱位相の間に包含関係はない．実際，下の例~\ref{ex:09-shift-topologies} の右シフト列 $S^n$ は閉単位球上で弱位相 $0$ に収束するため $\sigma$-弱位相でも $0$ に収束するが，強位相では収束しない．逆に，正規直交列 $\{e_k\}_{k\ge 1}$ をとって $\rho\defeq\sum_{k=1}^\infty 2^{-k}\ket{e_k}\bra{e_k}\in\mathcal L^1(\Hil)$ とおき，各有限次元部分空間 $F\subset\Hil$ に対し単位ベクトル $u_F\in F^\perp\cap\overline{\spn\{e_k\}}$ を選んで $T_F\defeq\ip{u_F}{\rho u_F}^{-1}\ket{u_F}\bra{u_F}$ と定めると（$\ip{u_F}{\rho u_F}>0$），包含で順序づけたネット $\{T_F\}$ は任意の $x\in\Hil$ で最終的に $T_Fx=0$ となり強位相で $0$ に収束するが，$\Tr(\rho T_F)=1\not\to 0$ より $\sigma$-弱位相では $0$ に収束しない．
-\end{remark}
-
 \begin{example}\label{ex:09-shift-topologies}
 $\ell^2$ 上の右シフト $S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ とその随伴（左シフト）$S^*(x_1,x_2,\dots)=(x_2,x_3,\dots)$ を考える．任意の $x=(x_k)\in\ell^2$ に対し
 \[
 \norm{(S^*)^n x}^2=\sum_{k=n+1}^\infty|x_k|^2\to 0\qquad(n\to\infty)
 \]
-なので $(S^*)^n\to0$ は強位相で成り立つ．一方 $\norm{S^n x}=\norm x$ なので $S^n$ は強位相では収束しないが，任意の $x,y\in\ell^2$ に対し $|\ip y{S^n x}|=|\ip{(S^*)^n y}x|\le\norm{(S^*)^n y}\norm x\to 0$ より弱位相（さらに有界なので $\sigma$-弱位相）で $0$ に収束する．また $\norm{S^n}=\norm{(S^*)^n}=1$ なので，ノルム位相ではどちらも $0$ に収束しない．
+なので，強位相で $(S^*)^n\to0$ である．したがって任意の $x,y\in\ell^2$ に対し $|\ip y{S^n x}|=|\ip{(S^*)^n y}x|\le\norm{(S^*)^n y}\norm x\to 0$，すなわち弱位相で $S^n\to0$ である．$\norm{S^n}=1$ なので，命題~\ref{prop:09-operator-topologies} により $\sigma$-弱位相でも $S^n\to0$ となる．一方 $\norm{S^n x}=\norm x$ なので，$S^n$ は強位相では収束しない（収束すれば極限は弱極限の $0$ に等しいはずである）．また $\norm{S^n}=\norm{(S^*)^n}=1$ なので，ノルム位相ではどちらも $0$ に収束しない．
 \end{example}
+
+\begin{remark}[強位相と $\sigma$-弱位相の比較不能性]\label{rem:09-sot-vs-sigma-weak}
+$\Hil$ が無限次元ならば，強位相と $\sigma$-弱位相の間に包含関係はない．例~\ref{ex:09-shift-topologies} の $S^n$ は $\sigma$-弱位相で $0$ に収束するが，強位相では収束しない（$\Hil$ が可分でなければ，$\ell^2$ と同一視した閉部分空間の上で $S$ とし，その直交補空間の上で $0$ とする）．逆に，正規直交列 $\{e_k\}_{k\ge 1}$ をとって $\rho\defeq\sum_{k=1}^\infty 2^{-k}\ket{e_k}\bra{e_k}\in\mathcal L^1(\Hil)$ とおき，各有限次元部分空間 $F\subset\Hil$ に対し単位ベクトル $u_F\in F^\perp\cap\overline{\spn\{e_k\}}$ を選んで $T_F\defeq\ip{u_F}{\rho u_F}^{-1}\ket{u_F}\bra{u_F}$ と定める（$\ip{u_F}{\rho u_F}>0$）．包含で順序づけたネット $\{T_F\}$ は，$x\in F$ ならば $T_Fx=0$ なので強位相で $0$ に収束するが，$\Tr(\rho T_F)=1$ なので $\sigma$-弱位相では $0$ に収束しない．
+\end{remark}
 
 \subsection*{\S\ref{sec:09-9} の演習}
 
