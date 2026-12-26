@@ -2334,3 +2334,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 第 1 法則の一般の摂動・Bondi 質量・強漸近的予測可能性を述べた文献が `refs.bib` にない．Wald, The Thermodynamics of Black Holes（Living Rev. Relativity 4 (2001) 6）と Flanagan--Nichols（arXiv:1510.03386）の追加を検討
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch81` の `def:81-killing-horizon`（「零ベクトル」「地平線」）と `ch81/s08` の「零超曲面」
 - **次セッション開始地点**: `ch00` の Agent 2 から開始（著者の指示により，第 2 部のあとは `ch00`〜`ch16`，その後に第 3 部 `ch46`）
+
+### Batch 116: `frontmatter_preface.tex`・`parts/part0_intro.tex`・`ch00/s00.tex`〜`s02.tex`（まえがき・第 0A 部の導入・導入と動機付け・物理理論の数学的構造・本書の記述の規則．著者の指示により，第 2 部のあと本の初めに戻った）
+- **実行者**: Claude（ブランチ `review/claude-ch00`）
+- **Open Issues (ch00)**: 0 件（API で実測確認済み）
+- **Base Commit**: a475da9（`review/claude-ch45b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch00_introduction_and_foundations.tex`)**: 略解込み（25 ページ）・略解なし（23 ページ）とまえがき・部の導入（9 ページ）の `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページを画像で確認．`STATIC_CHECK_OK`（`./frontmatter_preface`: 283 行；`parts/part0_intro`: 66 行；`ch00/s00`: 35 行；`ch00/s01`: 119 行，labels 11；`ch00/s02`: 124 行，labels 9）．新設ラベル：なし
+- **主な修正**: まえがき：三層の参照先が違う節，「第 0〜6 部は省略のない完全な証明」と【概略】ラベルの案内が実態・`def:00-rigor-labels` と合わない → 「証明の範囲」の節に／まえがき・導入の章の案内を，実際に使われている章と照合して訂正（第 8 部の `ch66`，`ch23` の Tannaka 双対，Newton 極限は `ch42b`，単位の表の `ch45b` など）／導入：「Peano の定理の証明が Banach 空間を使う」は誤り，対照表の反例 2 件／`ex:00-newton`：「引力」「角運動量が $0$ でない」の仮定／`ex:00-qm-qft`：4 次元の相互作用する場の理論はまだ一つも構成されていない／`s02`：公理の環境の中に【仮説】がある場合の説明，存在しない環境名，番号は印刷番号であること，「1.」と印刷される規則を「(1)」と引いていた／飾りの文と重複した表を整理，表を複数ページにまたがる形に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 証明で後の章を使う箇所が `ch37/s07`（→ `ch59`, `ch60b`），`ch38/s07`（→ `ch42`），`ch42/s10`（→ `ch52`，本文に断りあり）にある．`【概略】` が `ch33/s08`・`ch42/s10` に残る．`README` の略解の既定の説明が `preamble` と逆
+- **次セッション開始地点**: Batch 117（親ファイル．同時に実施済み）
+
+### Batch 117: `ch00_introduction_and_foundations.tex`（親ファイルに直接書かれた節）（数の体系・背景知識の範囲と記法の約束・物理量の次元と Buckingham の $\pi$ 定理・章末演習）【ch00 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch00`）
+- **Open Issues (ch00)**: 0 件（API で実測確認済み）
+- **Base Commit**: a475da9（`review/claude-ch45b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch00_introduction_and_foundations.tex`)**: 略解込み（25 ページ）・略解なし（23 ページ）とまえがき・部の導入（9 ページ）の `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），全ページを画像で確認．`STATIC_CHECK_OK`（`./ch00_introduction_and_foundations`: 536 行，labels 34）．新設ラベル：`fig:00-parts`
+- **主な修正**: `prop:00-Z`：順序が代表によらないことの証明が抜けていた，積の説明／`thm:00-existR`：不要な（可算選択を断りなく使う）段を削除，二分法の列が Cauchy 列である理由，符号の定まり方／`thm:00-uniqueR`：全射と乗法の詳細／`thm:00-cardinality-R`：非可算性の根拠，無限級数を使わない形／`def:00-cauchy-seq`：有理数の $\epsilon$ でよい理由と極限の一意性／`thm:00-buckingham`：$F$ の定義域，$n=r$ の場合，基底の取り替え，正則な小行列の選び方／`ex:00-buckingham-physics`：周期が離心率によらないという仮定，「数係数を除いて」／`ex:00-2`・`ex:00-3`・`ex:00-C-H-norm` の略解／記法の表：計量の符号の章の漏れ，曲率・Clifford・Laplacian の行を追加，無次元パラメータの章／実数の構成の引用を `M57` 第 6 章に（`M49`・`M20` には構成がない）／`prop:00-real-completeness`：`ch01` と同じ証明の重複 → ラベルを残して案内に／`fig:00-parts`（物理の部の前提関係）を新設／`preamble`：`\defiff` のコロンと矢印の重なり
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 併読の `B51`（杉浦『解析入門』）は現物で確かめていない．Buckingham 1914 は `refs.bib` に項目がない（本文は著者と年だけ．証明は本文で完結）
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `backmatter_reference.tex` の計量符号の行に `ch70` と第 0 部がない．`\chref` の後に空白が印刷される（「第 5 章 の」）
+- **次セッション開始地点**: `ch01` の Agent 2 から開始
