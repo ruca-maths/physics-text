@@ -1,6 +1,6 @@
 \section{連結性}\label{sec:05-5}
 
-空間が「ひとつながり」であるという直観を位相だけで定式化したのが連結性であり，任意の $2$ 点を連続な道で結べるという幾何学的性質が弧状連結性である．本節では連結性の基本性質，中間値の定理の一般化，および連結だが弧状連結でない代表的反例を扱う．
+\chref{ch:03} で $\R^n$ の部分集合について述べた連結性と弧状連結性を，一般の位相空間に広げる．
 
 \begin{definition}[連結性]\label{def:05-connected}
 \index{れんけつ@連結}\index{こじょうれんけつ@弧状連結}\index{きょくしょれんけつ@局所連結}\index{きょくしょこじょうれんけつ@局所弧状連結}\index{れんけつせいぶん@連結成分}%
@@ -13,72 +13,68 @@ X\text{ が\textbf{弧状連結}}&\defiff\forall x,y\in X\ \exists\gamma\colon[0
 各点の任意の近傍が連結な（弧状連結な）近傍を含むとき\textbf{局所連結}（\textbf{局所弧状連結}）という．$x$ を含む連結部分集合全体の和を $x$ の\textbf{連結成分}という．
 \end{definition}
 
-部分集合 $A\subset X$ が連結であるとは，$A$ に部分空間位相を入れた空間が連結であることをいう（たとえば $\R$ の部分集合 $A=[0,1]\cup[2,3]$ において，$[0,1]$ は $\R$ で開ではないが $A$ の部分空間位相では $(-1,3/2)\cap A=[0,1]$ より開かつ閉であるため $A$ は連結でない）．
+部分集合 $A\subset X$ が連結であるとは，$A$ に部分空間位相を入れた空間が連結であることをいう（$X=\R^n$ のときは \chref{ch:03} 定義~\ref{def:03-connected-def} と一致する）．たとえば $A=[0,1]\cup[2,3]\subset\R$ は，$[0,1]=(-1,3/2)\cap A$ が $A$ で開かつ閉なので，連結でない．
 
 \begin{proposition}[連結性の基本性質]\label{prop:05-connected}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\R$ の部分集合が連結 $\Leftrightarrow$ 区間．
 \item 連結集合の連続像は連結．
 \item 弧状連結ならば連結．
 \item 共通点をもつ連結集合の族の和は連結．$A$ が連結で $A\subset B\subset\bar A$ ならば $B$ は連結．
 \item 連結成分は連結な閉集合で，$X$ は連結成分の互いに素な和集合に分割される（位相的な直和とは限らない）．
-\item 連結かつ局所弧状連結ならば弧状連結．特に連結な開集合 $U\subset\R^n$ は弧状連結．
+\item 連結かつ局所弧状連結ならば弧状連結（\chref{ch:03} 命題~\ref{prop:03-conn-path}(2) の一般化）．
 \item 有限個の連結空間の積は連結．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item 区間でない $A$ は $a<c<b$, $a,b\in A$, $c\notin A$ をもち，$A\cap(-\infty,c)$, $A\cap(c,\infty)$ で分割される．逆に区間 $I$ と，$I$ の開かつ閉な部分集合 $A\ni a$ について，$b\in I$, $b>a$ とし $s=\sup\{t\in[a,b]\st[a,t]\subset A\}$ とおく．$A$ は閉なので $s\in A$，$s<b$ ならば $A$ が開であることから $[s,s+\delta)\subset A$ となり $s$ の定義に反する．よって $[a,b]\subset A$．$b<a$ も同様で $A=I$．
+\begin{enumerate}[label=(\arabic*)]
+\item 区間でない $A$ は $a<c<b$, $a,b\in A$, $c\notin A$ をもち（\chref{ch:01} 命題~\ref{prop:01-interval}），$A\cap(-\infty,c)$, $A\cap(c,\infty)$ で分割される．逆に区間 $I$ と，$I$ の開かつ閉な部分集合 $A\ni a$ について，$b\in I$, $b>a$ とし $s=\sup\{t\in[a,b]\st[a,t]\subset A\}$ とおく．$A$ は閉なので $s\in A$，$s<b$ ならば $A$ が開であることから $[s,s+\delta)\subset A$ となり $s$ の定義に反する．よって $[a,b]\subset A$．$b<a$ も同様で $A=I$．
 \item 像の開かつ閉な部分集合の逆像は開かつ閉である．
 \item 開かつ閉な集合 $A\ni x$ と $y\in X$ を結ぶ道 $\gamma$ について，$\gamma^{-1}(A)$ は $[0,1]$ の開かつ閉な集合で $0$ を含むので (1) より全体と一致し，$y=\gamma(1)\in A$．
-\item 和 $\bigcup A_\lambda$ の開かつ閉な部分集合 $W$ について，$W\cap A_\lambda$ は $A_\lambda$ で開かつ閉なので $\emptyset$ か $A_\lambda$ である；共通点 $p$ が $W$ に属するかで全体が決まる．後半：$B$ の開かつ閉な $W$ について $W\cap A$ は $\emptyset$ か $A$；$W\cap A=\emptyset$ ならば $B\setminus W$ は $A$ を含む $B$ の閉集合で，$B\subset\bar A$ から $B\setminus W=B$．
+\item 和 $\bigcup A_\lambda$ の開かつ閉な部分集合 $W$ について，$W\cap A_\lambda$ は $A_\lambda$ で開かつ閉なので $\emptyset$ か $A_\lambda$ である；共通点 $p$ が $W$ に属するかで全体が決まる．後半：$B$ の開かつ閉な $W$ について $W\cap A$ は $\emptyset$ か $A$；$W\cap A=\emptyset$ ならば $B\setminus W$ は $A$ を含む $B$ の閉集合で，$B\subset\bar A$ から $B\setminus W=B$，すなわち $W=\emptyset$．$W\cap A=A$ ならば，$W$ を $B\setminus W$ に替えた同じ議論で $W=B$．
 \item (4) から連結成分は連結で，その閉包も連結なので極大性より閉である．また「共通の連結部分集合に属する」は同値関係であり，連結成分はその同値類を与える．
-\item 2 つの道 $\gamma_1,\gamma_2\colon[0,1]\to X$（$\gamma_1(1)=\gamma_2(0)$）の連結 $\gamma(t)=\gamma_1(2t)$（$0\le t\le1/2$），$\gamma_2(2t-1)$（$1/2\le t\le1$）は閉集合 $[0,1/2],[1/2,1]$ 上で連続かつ境界で一致するため連続である．よって「道で結べる」は同値関係であり，局所弧状連結性から各同値類（弧状連結成分）は開集合となる．したがって $x$ と道で結べる点の集合は開かつ閉（補集合も他の同値類の和で開）となり，連結性より $X$ 全体に一致する．
-\item 二つの積について示せば，有限個の場合は帰納法で従う（$X$ または $Y$ が空なら自明なので非空とする）．$(x_1,y_1),(x_2,y_2)\in X\times Y$ について，$X\times\{y_1\}\cong X$ と $\{x_2\}\times Y\cong Y$ は連結で共通点 $(x_2,y_1)$ をもつので和は連結である．任意の 2 点が一つの連結集合に含まれるので $X\times Y$ は連結となる（(4) を固定点を含む連結集合の族に適用する）．
+\item 二つの道 $\gamma_1,\gamma_2\colon[0,1]\to X$（$\gamma_1(1)=\gamma_2(0)$）の連結 $\gamma(t)=\gamma_1(2t)$（$0\le t\le1/2$），$\gamma_2(2t-1)$（$1/2\le t\le1$）は，貼り合わせの補題（命題~\ref{prop:05-subspace}(3)）により連続である．よって「道で結べる」は同値関係であり，局所弧状連結性から各同値類（弧状連結成分）は開集合となる．したがって $x$ と道で結べる点の集合は開かつ閉（補集合も他の同値類の和で開）となり，連結性より $X$ 全体に一致する．
+\item 二つの積について示せば，有限個の場合は帰納法で従う（$X$ または $Y$ が空なら自明なので非空とする）．$(x_1,y_1),(x_2,y_2)\in X\times Y$ について，$X\times\{y_1\}\cong X$ と $\{x_2\}\times Y\cong Y$ は連結で共通点 $(x_2,y_1)$ をもつので和は連結である．任意の 2 点が一つの連結集合に含まれるので $X\times Y$ は連結となる（(4) を固定点を含む連結集合の族に適用する）．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[連結成分が位相的直和にならない例と局所連結性の役割]
-\begin{itemize}
-\item \textbf{連結成分が開集合とは限らない例}：有理数空間 $\Q$ の連結成分は各一点集合 $\{q\}$ である（演習~\ref{ex:05-s6-components}）が，一点集合は $\Q$ の開集合ではない．もし $\Q$ が連結成分の位相的直和 $\bigsqcup_{q\in\Q}\{q\}$ と同相なら $\Q$ は離散空間になってしまうため，連結成分への分割は一般には位相的直和と一致しない．
-\item \textbf{局所連結性の役割}：一方，空間 $X$ が\textbf{局所連結}であれば，各点 $x$ の連結成分 $C$ は $x$ の連結な近傍を含むため開集合となり，したがって $X$ は連結成分の位相的直和 $\bigsqcup C_\lambda$ と同相になる．
-\end{itemize}
+\begin{remark}[連結成分への分割と直和]
+$\Q$ の連結成分は一点集合である（演習~\ref{ex:05-s6-components}）が，$\Q$ は離散空間でないので，$\Q$ は連結成分の直和空間とは同相でない．一方，$X$ が局所連結ならば，連結成分はその各点の連結な近傍を含むので開集合であり，$X$ は連結成分の直和空間と同相になる．
 \end{remark}
 
 \begin{example}[連結だが弧状連結でない空間]\label{ex:05-sine-curve}
 \index{いそうきかがくしゃのせいげんきょくせん@位相幾何学者の正弦曲線}%
-$S=\{(x,\sin(1/x))\st0<x\le1\}$ の閉包 $\bar S=S\cup(\{0\}\times[-1,1])$（\textbf{位相幾何学者の正弦曲線}）は，$S$ が連結（$(0,1]$ の連続像）なので命題~\ref{prop:05-connected}(4) により連結だが，弧状連結でない（\chref{ch:03} 演習~\ref{ex:03-s1-closure}）．
+$S=\{(x,\sin(1/x))\st0<x\le1\}$ の閉包 $\bar S=S\cup(\{0\}\times[-1,1])$（\textbf{位相幾何学者の正弦曲線}）は，$S$ が連結（$(0,1]$ の連続像）なので命題~\ref{prop:05-connected}(4) により連結だが，弧状連結でない（\chref{ch:03} 演習~\ref{ex:03-s1-closure}；図~\ref{fig:05-sine-curve}）．
 \end{example}
-
-位相幾何学者の正弦曲線 $\bar S$ の概形を図~\ref{fig:05-sine-curve} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.95]
   \draw[->] (-0.4,0) -- (5.8,0) node[right,font=\footnotesize] {$x$};
   \draw[->] (0,-1.85) -- (0,1.95) node[above,font=\footnotesize] {$y$};
-  \draw[thick,blue!75!black,domain=1:48,samples=400] plot ({5/\x},{1.35*sin(deg(\x))});
+  \draw[thick,line join=round,blue!75!black] plot[domain=1:5,samples=160] ({5/\x},{1.35*sin(deg(\x))})
+    -- plot[domain=5:48,samples=600] ({5/\x},{1.35*sin(deg(\x))});
   \draw[ultra thick,red!75!black] (0,-1.35) -- (0,1.35);
   \fill[red!75!black] (0,1.35) circle (2pt) node[left,font=\scriptsize] {$(0,1)$};
   \fill[red!75!black] (0,-1.35) circle (2pt) node[left,font=\scriptsize] {$(0,-1)$};
-  \fill[red!75!black] (0,0) circle (2pt) node[below left,font=\scriptsize] {$p=(0,0)$};
+  \fill[red!75!black] (0,0) circle (2pt) node[below left,font=\scriptsize] {$(0,0)$};
   \fill[blue!75!black] (5,{1.35*sin(deg(1))}) circle (2pt) node[right,font=\scriptsize] {$(1,\sin 1)$};
   \node[font=\footnotesize,blue!75!black] at (3.2,1.6) {$S=\{(x,\sin(1/x))\mid 0<x\le 1\}$};
   \node[font=\scriptsize,red!75!black,align=left,anchor=north west] at (0.1,-1.5) {集積線分 $\{0\}\times[-1,1]$\\（$x\downarrow 0$ で無限振動）};
 \end{tikzpicture}
-\caption{位相幾何学者の正弦曲線 $\bar S = S\cup(\{0\}\times[-1,1])$（例~\ref{ex:05-sine-curve}）．$S$ の閉包ゆえ連結だが，$x\downarrow 0$ での無限振動により縦線分 $\{0\}\times[-1,1]$ と $S$ を連続な道で結べず弧状連結ではない．}\label{fig:05-sine-curve}
+\caption{位相幾何学者の正弦曲線 $\bar S = S\cup(\{0\}\times[-1,1])$（例~\ref{ex:05-sine-curve}）．$x\downarrow0$ で無限に振動するので，縦線分 $\{0\}\times[-1,1]$ の点と $S$ の点を結ぶ道はない．}\label{fig:05-sine-curve}
 \end{figure}
 
 \begin{corollary}[中間値の定理]\label{cor:05-ivt}
-連結空間 $X$ 上の連続関数 $f\colon X\to\R$ について $f(X)$ は区間である．
+連結空間 $X$ 上の連続関数 $f\colon X\to\R$ について $f(X)$ は区間である（命題~\ref{prop:05-connected}(1)(2)）．
 \end{corollary}
 
 \begin{example}[位相不変量としての連結性]
 $\R$ と $\R^2$ は同相でない：$\R\setminus\{0\}$ は連結でないが，$\R^2\setminus\{p\}$ は弧状連結．同様に $[0,1]$ と $S^1$ は同相でない（$[0,1]\setminus\{\frac12\}$ は連結でないが，$S^1$ からどの 1 点を除いても連結）．
 \end{example}
 
-\begin{physics}[対称群の連結成分とトポロジカルな分類]
-対称群や配位空間の連結成分は，連続変形では移り合えない離散的な自由度を分類する．たとえば $\GL(n,\R)$ は行列式の符号により二つの連結成分に分かれ（演習~\ref{ex:05-s6-GL}），相対論的時空の Lorentz 群 $\mathrm{O}(1,3)$ は空間反転と時間反転の有無に対応して四つの連結成分に分かれる（\chref{ch:22}, \chref{ch:39}）．
+\begin{physics}[対称性群の連結成分とトポロジカルな分類]
+対称性群や配位空間の連結成分は，連続変形では移り合えない離散的な自由度を分類する．たとえば $\GL(n,\R)$ では行列式の符号の異なる行列は連続に移り合えず（演習~\ref{ex:05-s6-GL}），Lorentz 群 $\Or(1,3)$ は空間反転と時間反転の有無に対応して四つの連結成分に分かれる（\chref{ch:39} 定理~\ref{thm:39-components}）．
 \end{physics}
 
 \subsection*{\S\ref{sec:05-5} の演習}

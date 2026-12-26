@@ -2,9 +2,11 @@
 
 \subsection{始位相と終位相}
 
+与えられた写像の族がすべて連続になるように集合 $X$ の位相を定めるとき，$X$ から出る写像の族に対しては最小の位相を，$X$ へ入る写像の族に対しては最大の位相をとる．
+
 \begin{definition}[始位相・終位相]\label{def:05-initial-final}
 \index{しいそう@始位相}\index{しゅういそう@終位相}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 集合 $X$ と位相空間 $Y_i$ への写像族 $f_i\colon X\to Y_i$（$i\in I$）について，すべての $f_i$ を連続にする最小の位相，すなわち
 \[
 \mathcal S=\{f_i^{-1}(V)\st i\in I,\ V\subset Y_i\text{ は開}\}
@@ -18,10 +20,10 @@
 \end{enumerate}
 \end{definition}
 
-始位相では $f_i$ を連続にするために必要最小限の開集合だけを入れることで，$X$ へ\emph{入ってくる}写像 $h\colon Z\to X$ の連続性が成分 $f_i\circ h$ だけで判定できる（命題~\ref{prop:05-universal}(1)）．逆に終位相では $g_i$ の連続性を壊さない範囲で最大限の開集合を入れることで，$X$ から\emph{出ていく}写像 $h\colon X\to Z$ の連続性が $h\circ g_i$ だけで判定できる（同 (2)）．
+(2) の $\mathcal O$ が位相であることは，逆像 $g_i^{-1}$ が和と共通部分を保つことによる．すべての $g_i$ を連続にする位相の開集合は $\mathcal O$ に属するので，$\mathcal O$ はそのような位相のうち最大である．
 
 \begin{proposition}[普遍性]\label{prop:05-universal}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 始位相について，任意の位相空間 $Z$ と写像 $h\colon Z\to X$ に対し
 \[
 h\text{ が連続}\iff\forall i\quad f_i\circ h\text{ が連続}.
@@ -33,61 +35,76 @@ h\text{ が連続}\iff\forall i\quad h\circ g_i\text{ が連続}.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item ($\Rightarrow$) 連続写像の合成は連続（命題~\ref{prop:05-continuity}）なので $f_i\circ h$ はすべて連続．($\Leftarrow$) 任意の $i\in I$ と開集合 $V\subset Y_i$ に対し $h^{-1}(f_i^{-1}(V))=(f_i\circ h)^{-1}(V)$ は $Z$ で開である．$f_i^{-1}(V)$ の全体は $X$ の始位相の準開基なので，命題~\ref{prop:05-continuity}(e) より $h$ は連続である．
-\item ($\Rightarrow$) 連続写像の合成は連続なので $h\circ g_i$ はすべて連続．($\Leftarrow$) 任意の開集合 $W\subset Z$ と $i\in I$ に対し $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ は $Y_i$ で開である．したがって終位相の定義により $h^{-1}(W)$ は $X$ で開となり，$h$ は連続である．
+\item ($\Rightarrow$) 連続写像の合成は連続なので $h\circ g_i$ はすべて連続．($\Leftarrow$) 任意の開集合 $W\subset Z$ と $i\in I$ に対し $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ は $Y_i$ で開である．したがって終位相の定義により $h^{-1}(W)$ は $X$ で開となり，$h$ は連続である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \subsection{部分空間と積空間}
 
-始位相の最も代表的な二つの例が，部分集合に位相を制限する部分空間と，空間の族を束ねる積空間である．
+始位相の代表的な例は，部分空間と積空間である．
 
 \begin{definition}[部分空間・積空間]\label{def:05-subspace-product}
-\index{ぶぶんくうかん@部分空間}\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}\index{せききんぼう@積近傍}%
-\begin{enumerate}
+\index{ぶぶんくうかん@部分空間}\index{ぶぶんくうかんいそう@部分空間位相}\index{せきくうかん@積空間}\index{せきいそう@積位相}\index{せききんぼう@積近傍}\index{そうたいいそう@相対位相}%
+\begin{enumerate}[label=(\arabic*)]
 \item $A\subset X$ について，包含写像 $\iota\colon A\to X$ による始位相 $\mathcal O_A=\{U\cap A\st U\in\mathcal O\}$ を\textbf{部分空間位相}（相対位相）という．
-\item 位相空間の族 $(X_i)_{i\in I}$ の直積 $\prod_iX_i$ に射影 $p_i$ による始位相を入れたものを\textbf{積空間}といい，その位相を\textbf{積位相}という．開基は
+\item 位相空間の族 $(X_i)_{i\in I}$ の直積 $\prod_iX_i$ に射影 $p_i$ による始位相を入れたものを\textbf{積空間}といい，その位相を\textbf{積位相}という．開基は，$p_i^{-1}(V)$（$V\subset X_i$ は開）の形の集合の有限個の共通部分の全体，すなわち
 \[
-\Bigl\{\prod_iU_i\st U_i\subset X_i\text{ は開},\ \text{有限個の }i\text{ を除いて }U_i=X_i\Bigr\}.
+\Bigl\{\prod_iU_i\st U_i\subset X_i\text{ は開},\ \text{有限個の }i\text{ を除いて }U_i=X_i\Bigr\}
 \]
-二つの空間の積 $X\times Y$ の点 $(x,y)$ について，$U\in\mathcal N_x$ と $V\in\mathcal N_y$ の直積 $U\times V$ を\textbf{積近傍}という．
+である．二つの空間の積 $X\times Y$ の点 $(x,y)$ について，$U\in\mathcal N_x$ と $V\in\mathcal N_y$ の直積 $U\times V$ を\textbf{積近傍}という．
 \end{enumerate}
 \end{definition}
 
-\begin{remark}[相対開集合と積位相の有限条件]
-\begin{itemize}
-\item \textbf{相対開集合の注意}：$\R$ の部分空間 $A=[0,1]$ において，$[0,1/2)=(-1,1/2)\cap[0,1]$ は $A$ の開集合（相対開集合）であるが，$\R$ の開集合ではない．
-\item \textbf{積位相の有限条件}：準開基の元 $p_i^{-1}(V_i)$ は第 $i$ 座標だけを制限し他の座標は $X_j$ 全体のままにする集合であり，その\emph{有限個}の共通部分をとるため開基では有限個の座標だけが制限される．
-\end{itemize}
+\begin{remark}[相対開集合]
+$\R$ の部分空間 $A=[0,1]$ において，$[0,1/2)=(-1,1/2)\cap[0,1]$ は $A$ の開集合（相対開集合）であるが，$\R$ の開集合ではない．
 \end{remark}
 
 \begin{proposition}[積空間の性質]\label{prop:05-product}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 写像 $h=(h_i)\colon Z\to\prod X_i$ が連続 $\Leftrightarrow$ 各成分 $h_i$ が連続．
 \item $\R^n=\R\times\dots\times\R$ の積位相は Euclid 位相に一致する．
 \item 射影 $p_i$ は開写像である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 命題~\ref{prop:05-universal}(1) に $f_i=p_i$ として適用すればよい．
-\item 開立方体 $\prod_{j=1}^n(x_j-r,x_j+r)=\{y\in\R^n\st\norm{y-x}_\infty<r\}$（積位相の開基の元）は Euclid 開球に含まれ，逆も成り立つ（\chref{ch:03} 定理~\ref{thm:03-norm-equiv}）．
-\item 任意の開集合 $U\subset\prod_j X_j$ は開基の元 $B_\lambda=\prod_j U_{\lambda,j}$ の和 $U=\bigcup_\lambda B_\lambda$ と書け，$p_i(U)=\bigcup_\lambda p_i(B_\lambda)$．各 $B_\lambda$ について，空なら $p_i(B_\lambda)=\emptyset$，非空なら $p_i(B_\lambda)=U_{\lambda,i}$ でありいずれも開なので，$p_i(U)$ は (O2) により開である．
+\item 開立方体 $\prod_{j=1}^n(x_j-r,x_j+r)=\{y\in\R^n\st\norm{y-x}_\infty<r\}$（$r>0$）の全体は，積位相での $x$ の近傍基である．ノルムの同値性（\chref{ch:03} 定理~\ref{thm:03-norm-equiv}）により，中心 $x$ の任意の開立方体は中心 $x$ のある開球を含み，逆も成り立つので，各点の近傍系が一致する．
+\item 任意の開集合 $U\subset\prod_j X_j$ は開基の元 $B_\lambda=\prod_j U_{\lambda,j}$ の和 $U=\bigcup_\lambda B_\lambda$ と書け，$p_i(U)=\bigcup_\lambda p_i(B_\lambda)$．各 $B_\lambda$ について，空なら $p_i(B_\lambda)=\emptyset$，非空なら $p_i(B_\lambda)=U_{\lambda,i}$ でありいずれも開なので，$p_i(U)$ は (O2) により開である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}
-\textbf{箱位相}\index{はこいそう@箱位相}（すべての $\prod U_i$ を開基とする位相）は無限積では積位相より真に強く，(1) が成り立たない：$\R^{\N_{\ge1}}$ に箱位相を入れると $t\mapsto(t,t,\dots)$ は各成分が連続だが連続でない（$\prod_{n\ge1}(-1/n,1/n)$ の逆像は $\{0\}$）．
+\textbf{箱位相}\index{はこいそう@箱位相}（開集合 $U_i\subset X_i$ の積 $\prod_iU_i$ の全体を開基とする位相）は，無限積では一般に積位相より真に強く，命題~\ref{prop:05-product}(1) が成り立たない：$\R^{\N_{\ge1}}$ に箱位相を入れると $t\mapsto(t,t,\dots)$ は各成分が連続だが連続でない（$\prod_{n\ge1}(-1/n,1/n)$ の逆像は $\{0\}$）．
 \end{remark}
+
+\begin{proposition}[部分空間の性質]\label{prop:05-subspace}
+\index{はりあわせのほだい@貼り合わせの補題}%
+\begin{enumerate}[label=(\arabic*)]
+\item $A\subset B\subset X$ のとき，$A$ の部分空間位相は，$X$ から定めても部分空間 $B$ から定めても同じである．また $A_i\subset X_i$ のとき，$\prod_iA_i$ の積位相は $\prod_iX_i$ からの部分空間位相に一致する．
+\item 連続写像 $f\colon X\to Y$ の部分空間への制限は連続である．$f(X)\subset B\subset Y$ のとき，$f$ が $Y$ への写像として連続であることと，$B$ への写像として連続であることは同値である．
+\item（\textbf{貼り合わせの補題}）$X$ が開集合の族 $(A_\lambda)$ の和，または有限個の閉集合 $A_\lambda$ の和であるとき，写像 $f\colon X\to Y$ は，すべての制限 $f|_{A_\lambda}$ が連続ならば連続である．
+\item 第二可算空間の部分空間，および有限個の第二可算空間の積は第二可算である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item 前半は $(U\cap B)\cap A=U\cap A$ による．後半は，$p_i^{-1}(V)\cap\prod_jA_j$（$V\subset X_i$ は開）の全体がどちらの位相の準開基でもあることによる．実際，これは射影 $\prod_jA_j\to A_i$ による $V\cap A_i$ の逆像である．また，位相空間 $X$ の開集合は準開基 $\mathcal S$ の元の有限個の共通部分の和なので，それと $A\subset X$ との交わりをとれば，$\{S\cap A\st S\in\mathcal S\}$ は部分空間 $A$ の準開基である．
+\item 制限は包含写像との合成である．後半は命題~\ref{prop:05-universal}(1) による．
+\item $A_\lambda$ が $X$ で開（閉）ならば，部分空間 $A_\lambda$ の開（閉）集合は $X$ でも開（閉）である．よって $f^{-1}(W)=\bigcup_\lambda(f|_{A_\lambda})^{-1}(W)$ は，$A_\lambda$ が開集合のときは $W\subset Y$ が開ならば開，$A_\lambda$ が有限個の閉集合のときは $W$ が閉ならば閉である．
+\item $X,Y$ の可算開基 $\mathcal B,\mathcal B'$ に対し，$\{B\cap A\st B\in\mathcal B\}$ は $A\subset X$ の，$\{B\times B'\st{B\in\mathcal B},\ B'\in\mathcal B'\}$ は $X\times Y$ の可算開基である．\qedhere
+\end{enumerate}
+\end{proof}
 
 \subsection{商空間}
 
-終位相の最も代表的な例が，同値関係による同一視を行う商空間と，空間の族を互いに交わらないよう並べる直和空間である．
+終位相の代表的な例は，同値な点を同一視する商空間と，空間の族を互いに交わらないように並べる直和空間である．
 
 \begin{definition}[商空間・直和]\label{def:05-quotient-coproduct}
 \index{しょうくうかん@商空間}\index{しょうしゃぞう@商写像}\index{ちょくわくうかん@直和空間}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 位相空間 $Y$ 上の同値関係 $\sim$ について，射影 $q\colon Y\to Y/{\sim}$ による終位相
 \[
 U\subset Y/{\sim}\text{ が開}\iff q^{-1}(U)\text{ が }Y\text{ で開}
@@ -101,10 +118,8 @@ U\subset Y/{\sim}\text{ が開}\iff q^{-1}(U)\text{ が }Y\text{ で開}
 $q\colon Y\to Y/{\sim}$ を商写像，$f\colon Y\to Z$ を連続写像で $y\sim y'\Rightarrow f(y)=f(y')$ を満たすものとすると，連続写像 $\bar f\colon Y/{\sim}\to Z$ で $f=\bar f\circ q$ を満たすものがただ一つ存在する．
 \end{proposition}
 \begin{proof}
-$\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-universal}(2)．
+$\bar f([y])=f(y)$ は well-defined で一意（図~\ref{fig:05-quotient-universal}）．連続性は命題~\ref{prop:05-universal}(2)．
 \end{proof}
-
-この普遍性は図~\ref{fig:05-quotient-universal} の可換図式で表される．
 
 \begin{figure}[htbp]
 \centering
@@ -112,31 +127,48 @@ $\bar f([y])=f(y)$ は well-defined で一意．連続性は命題~\ref{prop:05-
 Y \arrow[r, "q"] \arrow[dr, "f"'] & Y/{\sim} \arrow[d, dashed, "\exists!\,\bar f"] \\
 & Z
 \end{tikzcd}
-\caption{商空間の普遍性（命題~\ref{prop:05-quotient}）．同値関係と両立する任意の連続写像 $f\colon Y\to Z$ は，商写像 $q\colon Y\to Y/{\sim}$ を通じてただ一つの連続写像 $\bar f\colon Y/{\sim}\to Z$ に分解される．}\label{fig:05-quotient-universal}
+\caption{商空間の普遍性（命題~\ref{prop:05-quotient}）．}\label{fig:05-quotient-universal}
 \end{figure}
+
+\begin{proposition}[商写像の判定]\label{prop:05-quotient-criterion}
+\begin{enumerate}[label=(\arabic*)]
+\item 連続な全射 $q\colon Y\to X$ が開写像または閉写像ならば商写像である．
+\item 商写像 $q\colon Y\to X$ は，同値関係 $y\sim y'\defiff q(y)=q(y')$ による商空間からの同相写像 $Y/{\sim}\to X$ を誘導する．
+\item 商写像 $q\colon Y\to X$ と開集合 $V\subset X$ について，制限 $q^{-1}(V)\to V$ も商写像である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item $q$ は連続なので $U\subset X$ が開ならば $q^{-1}(U)$ は開である．逆に $q^{-1}(U)$ が開であると仮定する．$q$ が開写像ならば全射性より $U=q(q^{-1}(U))$ は開である．$q$ が閉写像ならば $q^{-1}(X\setminus U)=Y\setminus q^{-1}(U)$ が閉なので $X\setminus U=q(q^{-1}(X\setminus U))$ は閉，すなわち $U$ は開である．
+\item 射影を $\pi\colon Y\to Y/{\sim}$ とする．誘導される全単射 $\bar q\colon Y/{\sim}\to X$ は連続である（命題~\ref{prop:05-quotient}）．開集合 $U\subset Y/{\sim}$ に対し $q^{-1}(\bar q(U))=\pi^{-1}(U)$ は開なので，$\bar q(U)$ は開である．
+\item 制限は連続な全射である．$U\subset V$ について $q^{-1}(U)$ が $q^{-1}(V)$ で開ならば，$q^{-1}(V)$ は $Y$ で開なので $q^{-1}(U)$ は $Y$ で開，よって $U$ は $X$ で開である．\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{counterexample}[連続全射は商写像とは限らない]\label{cex:05-cont-surj-not-quot}
+例~\ref{ex:05-continuous-maps}(4) の連続全単射 $f\colon[0,2\pi)\to S^1$ は商写像ではない．$V\defeq f([0,\pi))$ は $S^1$ で開でないが，$f^{-1}(V)=[0,\pi)$ は $[0,2\pi)$ で開である．
+\end{counterexample}
 
 \begin{example}\label{ex:05-quotients}
 \index{とーらす@トーラス}\index{じつしゃえいくうかん@実射影空間}\index{たんいきゅうめん@単位球面}\index{へいたんいきゅう@閉単位球}%
 以下では $n\ge1$ に対し $S^n\defeq\{x\in\R^{n+1}\st\norm x=1\}$ を\textbf{$n$ 次元単位球面}，$D^n\defeq\{x\in\R^n\st\norm x\le1\}$ を\textbf{$n$ 次元閉単位球}，その境界を $\partial D^n\defeq S^{n-1}$（$S^0=\{\pm1\}$）とする．
-\begin{enumerate}
-\item $[0,1]/(0\sim1)\cong S^1$：$g\colon[0,1]\to S^1$, $g(t)=e^{2\pi\ii t}$ は連続全射であり，任意の閉集合 $F\subset[0,1]$ は $\R$ の有界閉集合ゆえコンパクト（\chref{ch:03} 定理~\ref{thm:03-heine-borel}），よって像 $g(F)$ も $\R^2$ でコンパクト（\chref{ch:03} 命題~\ref{prop:03-compact-cont}(1)）すなわち閉である．したがって誘導される連続全単射 $\bar g\colon[0,1]/(0\sim1)\to S^1$（命題~\ref{prop:05-quotient}）は閉写像（$F$ が閉ならば $q^{-1}(F)$ が閉で $\bar g(F)=g(q^{-1}(F))$ が閉）ゆえ同相写像である（後の \S\ref{sec:05-4} 命題~\ref{prop:05-compact-basic}(4) からも直ちに従う）．
-\item \textbf{トーラス} $T^2\defeq\R^2/\Z^2$（同値関係 $(x,y)\sim(x',y')\defiff(x-x',y-y')\in\Z^2$）は $S^1\times S^1$ に同相である（$p\colon\R^2\to S^1\times S^1$, $(x,y)\mapsto(e^{2\pi\ii x},e^{2\pi\ii y})$ は開写像かつ連続全射で商写像（後の命題~\ref{prop:05-quotient-criterion}）であり，同じ同値関係を誘導する）．
-\item \textbf{実射影空間} $\R P^n\defeq(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\in\R\setminus\{0\})\cong S^n/(x\sim-x)$．幾何学的には $\R^{n+1}$ 内の原点を通る直線全体の空間であり，各直線が単位球面 $S^n$ と対蹠点 $\{x,-x\}$ で交わることから $S^n/(x\sim-x)$ と同一視される．
-\item 空でない部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$（同値関係 $y\sim y'\defiff y=y'$ または $y,y'\in A$）：$D^n/\partial D^n\cong S^n$（$x\in D^n$ を $(2\sqrt{1-\norm x^2}\,x,\,2\norm x^2-1)\in S^n$ に写す連続全射は (1) と同様の閉写像論法により $D^n/\partial D^n\to S^n$ の同相写像を誘導する）．
+\begin{enumerate}[label=(\arabic*)]
+\item $[0,1]/(0\sim1)\cong S^1$：連続全射 $g\colon[0,1]\to S^1$, $g(t)=e^{2\pi\ii t}$ は閉写像である．実際，閉集合 $F\subset[0,1]$ は $\R$ の有界閉集合なのでコンパクトであり（\chref{ch:03} 定理~\ref{thm:03-heine-borel}），像 $g(F)$ もコンパクト（\chref{ch:03} 命題~\ref{prop:03-compact-cont}(1)），よって閉である．$g(t)=g(t')$ は $t=t'$ または $\{t,t'\}=\{0,1\}$ と同値なので，命題~\ref{prop:05-quotient-criterion} により主張を得る．
+\item \textbf{トーラス} $T^2\defeq\R^2/\Z^2$（同値関係 $(x,y)\sim(x',y')\defiff(x-x',y-y')\in\Z^2$）は $S^1\times S^1$ に同相である．$e(t)\defeq e^{2\pi\ii t}$ は開写像である（開集合 $U\subset\R$ について $S^1\setminus e(U)=g([0,1]\setminus(U+\Z))$ は (1) により閉）．よって $p\colon\R^2\to S^1\times S^1$, $p(x,y)=(e(x),e(y))$ も開写像であり，命題~\ref{prop:05-quotient-criterion} を適用できる．
+\item \textbf{実射影空間} $\R P^n\defeq(\R^{n+1}\setminus\{0\})/(x\sim\lambda x,\ \lambda\in\R\setminus\{0\})\cong S^n/(x\sim-x)$．原点を通る直線全体の空間であり，各直線は $S^n$ と対蹠点 $\pm x$ で交わる．写像 $x\mapsto x/\norm x$ と包含写像 $S^n\to\R^{n+1}\setminus\{0\}$ が，互いに逆の連続写像を誘導する（命題~\ref{prop:05-quotient}）．
+\item 空でない部分集合 $A\subset Y$ を一点につぶした空間 $Y/A$（同値関係 $y\sim y'\defiff y=y'$ または $y,y'\in A$）：$D^n/\partial D^n\cong S^n$．連続写像 $D^n\to S^n$, $x\mapsto(2\sqrt{1-\norm x^2}\,x,\,2\norm x^2-1)$ は，$\partial D^n$ を点 $(0,1)$ に写し，$D^n\setminus\partial D^n$ を $S^n\setminus\{(0,1)\}$ に全単射に写す（逆写像は $(u,s)\mapsto u/\sqrt{2(1-s)}$）．これは (1) と同様に閉写像なので，命題~\ref{prop:05-quotient-criterion} により主張を得る．
 \end{enumerate}
 \end{example}
 
 \begin{remark}[商空間は Hausdorff とは限らない]\label{rem:05-two-origins}
-$Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}\index{げんてんをにじゅうかしたちょくせん@原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ は交わらない近傍をもたない（すなわち後の \S\ref{sec:05-3} の意味で Hausdorff でない）．点列 $((1/n,0))_{n\ge1}$ の像は両方に収束する．
+$Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textbf{原点を二重化した直線}\index{げんてんをにじゅうかしたちょくせん@原点を二重化した直線}）は，局所的に $\R$ と同相だが，二つの原点 $[(0,0)]$, $[(0,1)]$ の近傍はどちらも，ある $\varepsilon>0$ について $0<|t|<\varepsilon$ の点の像をすべて含むので，必ず交わる（後の \S\ref{sec:05-3} の意味で Hausdorff でない）．点列 $((1/n,0))_{n\ge1}$ の像は両方に収束する（図~\ref{fig:05-quotient-two-origins} 右）．
 \end{remark}
-
-商空間の貼り合わせと原点を二重化した直線の近傍構造を図~\ref{fig:05-quotient-two-origins} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
   \begin{scope}[shift={(0,0)}]
-    \node[font=\small\bfseries] at (1.5,2.2) {(左) 商空間 $[0,1]/\{0\sim 1\}\cong S^1$};
+    \node[font=\small\bfseries] at (1.5,2.2) {(左) 商空間 $[0,1]/(0\sim1)\cong S^1$};
     \draw[very thick,blue!75!black] (-0.2,0.5) -- (1.4,0.5);
     \fill[red!75!black] (-0.2,0.5) circle (2.2pt) node[below,font=\scriptsize] {$0$};
     \fill[red!75!black] (1.4,0.5) circle (2.2pt) node[below,font=\scriptsize] {$1$};
@@ -154,32 +186,20 @@ $Y=\R\times\{0,1\}$ で $(t,0)\sim(t,1)$（$t\ne0$）とした商空間（\textb
     \draw[very thick,red!75!black] (-0.75,0.38) -- (-0.1,0.38) (0.1,0.38) -- (0.9,0.38);
     \node[font=\scriptsize,blue!75!black] at (1.35,0.85) {$U$};
     \node[font=\scriptsize,red!75!black] at (1.15,0.15) {$V$};
-    \foreach \xx in {0.8,0.45,0.28,0.18}{
+    \foreach \xx in {0.8,0.533,0.4,0.32,0.267}{
       \fill[black!75] (\xx,0.5) circle (1.3pt);
     }
-    \node[font=\scriptsize] at (0.45,-1.0) {$1/n \in U\cap V\ne\emptyset$};
+    \node[font=\scriptsize] at (0.45,-1.0) {$1/n\in U\cap V$（$n$ は十分大）};
   \end{scope}
 \end{tikzpicture}
-\caption{商空間の構成と非 Hausdorff 反例．(左) 端点の同一視による $S^1$ の構成．(右) 原点を二重化した直線（注意~\ref{rem:05-two-origins}）：二つの原点 $0_+, 0_-$ の任意の開近傍は $(-\varepsilon,0)\cup(0,\varepsilon)$ 上で必ず交わり，点列 $1/n$ は両方に収束する．}\label{fig:05-quotient-two-origins}
+\caption{商空間の例．(左) 端点の同一視による $S^1$（例~\ref{ex:05-quotients}(1)）．(右) 原点を二重化した直線（注意~\ref{rem:05-two-origins}）と，二つの原点の近傍 $U,V$．}\label{fig:05-quotient-two-origins}
 \end{figure}
 
-\begin{proposition}[商写像の判定]\label{prop:05-quotient-criterion}
-連続な全射 $q\colon Y\to X$ が開写像または閉写像ならば商写像である．
-\end{proposition}
-\begin{proof}
-$q$ は連続なので $U\subset X$ が開ならば $q^{-1}(U)$ は開である．逆に $q^{-1}(U)$ が開であると仮定する．$q$ が開写像ならば全射性より $U=q(q^{-1}(U))$ は開である．$q$ が閉写像ならば $q^{-1}(X\setminus U)=Y\setminus q^{-1}(U)$ が閉であり，全射性より $X\setminus U=q(q^{-1}(X\setminus U))$ が閉となるため $U$ は開である．したがっていずれの場合も $q$ は商写像である．
-\end{proof}
-
-\begin{counterexample}[連続全射は商写像とは限らない]\label{cex:05-cont-surj-not-quot}
-\S\ref{sec:05-1} で見た連続全単射 $f\colon[0,2\pi)\to S^1$, $t\mapsto e^{\ii t}$ は商写像ではない．実際，$V\defeq f([0,\pi))\subset S^1$ に対し $f^{-1}(V)=[0,\pi)$ は $[0,2\pi)$ の部分空間位相で開であるが，$V$ は $S^1$ で開ではない（$1=e^{\ii 0}\in V$ の任意の $\varepsilon$-近傍は $t$ が $2\pi$ に近い点の像を含む）．
-\end{counterexample}
-
-\begin{physics}[周期境界条件・配向空間・ゲージ軌道空間]
-積空間と商空間は物理系の配位空間を構成する基本操作である．
+\begin{physics}[周期境界条件と配向空間]
+積空間と商空間は，物理系の配位空間として現れる．
 \begin{itemize}
-\item 空間 $d$ 次元の周期境界条件を課した箱の配位空間は $d$ 次元トーラス $T^d=(S^1)^d\cong\R^d/\Z^d$ として得られる．
-\item ネマティック液晶の分子配向のように頭尾を区別しない単位ベクトルは，対蹠点を同一視した実射影平面 $\R P^2=S^2/(x\sim-x)$ を配位空間とする．
-\item ゲージ理論では，ゲージ変換群で同一視した軌道空間が商空間として現れるが，軌道の閉包が別の軌道と交わるような場合には商位相が Hausdorff にならないことがあり，分離公理（\S\ref{sec:05-3}）の確認が不可欠となる．
+\item 周期境界条件を課した $d$ 次元の箱の中の一粒子の配位空間は，$d$ 次元トーラス $T^d=(S^1)^d\cong\R^d/\Z^d$ である．
+\item ネマティック液晶の分子配向のように頭尾を区別しない単位ベクトルの配位空間は，対蹠点を同一視した実射影平面 $\R P^2=S^2/(x\sim-x)$ である．
 \end{itemize}
 \end{physics}
 
@@ -203,5 +223,5 @@ $x\mapsto(x,f(x))$ は連続（成分が連続）で，逆は射影 $p_1|_{\Gamm
 $\R P^1\cong S^1$ を示せ．
 \end{exercise}
 \begin{solution}
-例~\ref{ex:05-quotients}(3) より $\R P^1\cong S^1/(z\sim-z)$（ここで $S^1\subset\C\cong\R^2$）．連続写像 $g\colon S^1\to S^1$, $z\mapsto z^2$ は $z\sim-z$ と両立するので連続全単射 $\bar g\colon S^1/(z\sim-z)\to S^1$ を誘導する（命題~\ref{prop:05-quotient}）．$S^1$ は $\R^2$ の有界閉集合なので任意の閉部分集合 $F\subset S^1$ はコンパクト（\chref{ch:03} 定理~\ref{thm:03-heine-borel}），よって像 $g(F)$ もコンパクトゆえ閉である（\chref{ch:03} 命題~\ref{prop:03-compact-cont}(1)）．したがって $\bar g$ は閉写像であり同相写像となる（後の \S\ref{sec:05-4} 命題~\ref{prop:05-compact-basic}(4) からも従う）．
+例~\ref{ex:05-quotients}(3) より $\R P^1\cong S^1/(z\sim-z)$（$S^1\subset\C\cong\R^2$）．連続全射 $S^1\to S^1$, $z\mapsto z^2$ は，$S^1$ が $\R^2$ の有界閉集合なので例~\ref{ex:05-quotients}(1) と同様に閉写像であり，$z^2=w^2\Leftrightarrow z=\pm w$ なので，命題~\ref{prop:05-quotient-criterion} により主張を得る．
 \end{solution}

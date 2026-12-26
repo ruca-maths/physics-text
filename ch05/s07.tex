@@ -1,12 +1,12 @@
-\section{距離空間}\label{sec:05-7}
+\section{完備距離空間と連続関数の空間}\label{sec:05-7}
 
-前節で導入した距離空間の一般論をさらに進め，距離構造に固有の四つの基本定理——コンパクト性の点列・全有界特徴づけ，完備化（Kuratowski 埋め込み），Baire の範疇定理，および連続関数空間に対する Arzelà--Ascoli の定理と Stone--Weierstrass の定理——を確立する．
+本節の前半では，距離空間のコンパクト性を点列と完備性で特徴づけ，完備化と Baire の範疇定理を扱う．後半では，コンパクト空間上の連続関数の空間について，Arzelà--Ascoli の定理と Stone--Weierstrass の定理を証明する．
 
 \subsection{距離空間のコンパクト性}
 
-\begin{definition}[閉球・$\varepsilon$-網・全有界・等長写像・一様連続]\label{def:05-metric-terms}
-\index{へいきゅう@閉球}\index{εもう@$\varepsilon$-網}\index{ぜんゆうかい@全有界}\index{とうちょうしゃぞう@等長写像}\index{とうちょうどうけい@等長同型}\index{いちようれんぞく@一様連続}%
-距離空間 $(X,d)$ において，開球 $B(x,\varepsilon)=\{y\in X\st d(x,y)<\varepsilon\}$（\S\ref{sec:01-9}）を\textbf{$\varepsilon$-球}ともいい，$\bar B(x,r)\defeq\{y\in X\st d(x,y)\le r\}$ を\textbf{閉球}という（$y\mapsto d(x,y)$ の連続性により閉集合である）．$X$ の部分集合 $S$ が\textbf{$\varepsilon$-網}であるとは，任意の $x\in X$ に対し $d(x,s)<\varepsilon$ となる $s\in S$ が存在すること（すなわち $X=\bigcup_{s\in S}B(s,\varepsilon)$）をいう．任意の $\varepsilon>0$ に対し有限集合である $\varepsilon$-網（同値に有限個の $\varepsilon$-球による被覆）をもつとき，$X$ は\textbf{全有界}であるという．
+\begin{definition}[$\varepsilon$-網・全有界・等長写像・一様連続]\label{def:05-metric-terms}
+\index{εもう@$\varepsilon$-網}\index{ぜんゆうかい@全有界}\index{とうちょうしゃぞう@等長写像}\index{とうちょうどうけい@等長同型}\index{いちようれんぞく@一様連続}%
+距離空間 $(X,d)$ の開球 $B(x,\varepsilon)$ を\textbf{$\varepsilon$-球}ともいう．$X$ の部分集合 $S$ が\textbf{$\varepsilon$-網}であるとは，任意の $x\in X$ に対し $d(x,s)<\varepsilon$ となる $s\in S$ が存在すること（すなわち $X=\bigcup_{s\in S}B(s,\varepsilon)$）をいう．任意の $\varepsilon>0$ に対し有限集合である $\varepsilon$-網（同値に有限個の $\varepsilon$-球による被覆）をもつとき，$X$ は\textbf{全有界}であるという．
 
 また距離空間の間の写像 $f\colon(X,d_X)\to(Y,d_Y)$ が $d_Y(f(x),f(y))=d_X(x,y)$（$\forall x,y\in X$）を満たすとき\textbf{等長写像}といい，全射な等長写像（逆写像も等長）を\textbf{等長同型}という．さらに
 \[
@@ -23,33 +23,60 @@
 \item $X$ は完備かつ全有界である．
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-\begin{itemize}
-\item[(a)$\Rightarrow$(b)] 収束部分列をもたない点列 $(x_n)$ が存在するとすると，各点 $x\in X$ に対し高々有限個の項しか含まない開球 $B(x,r_x)$ がとれる．コンパクト性から有限個で $X$ を覆えば全体で有限個の項しか含めず矛盾する．
+\begin{proof}\leavevmode
+\begin{itemize}[leftmargin=4.8em]
+\item[(a)$\Rightarrow$(b)] 収束部分列をもたない点列 $(x_n)$ が存在するとすると，各点 $x\in X$ に対し高々有限個の項しか含まない開球 $B(x,r_x)$ がとれる（すべての $B(x,1/k)$ が無限個の項を含めば，$x_{n_k}\in B(x,1/k)$, $n_1<n_2<\cdots$ と選んで $x$ に収束する部分列を得る）．コンパクト性から $X$ はその有限個で覆われ，$X$ 全体が有限個の項しか含まないことになって矛盾する．
 \item[(b)$\Rightarrow$(c)] Cauchy 列は収束部分列をもつためその極限に収束し，$X$ は完備である．また全有界でないとすると，ある $\varepsilon>0$ に対し帰納的に $d(x_n,x_k)\ge\varepsilon$（$k<n$）となる点列 $(x_n)$ がとれ，これは収束部分列をもたず矛盾する．
-\item[(c)$\Rightarrow$(b)] 点列 $(x_n)$ に対し，全有界性から有限個の $1$-球の少なくとも一つ $B_1$ が無限個の添字の集合 $I_1\subset\N$ に対する項を含む．同様に $I_1$ の中で有限個の $(1/2)$-球の一つ $B_2$ が無限部分集合 $I_2\subset I_1$ を含み，これを繰り返して $I_1\supset I_2\supset\cdots$ を得る．$n_1<n_2<\cdots$ を $n_k\in I_k$ となるよう選べば，$j,l\ge k\Rightarrow x_{n_j},x_{n_l}\in B_k\Rightarrow d(x_{n_j},x_{n_l})<2/k$ となり $(x_{n_k})$ は Cauchy 部分列である．完備性よりこれは収束する．
-\item[(b)$\Rightarrow$(a)] $X$ の開被覆 $\{U_\lambda\}$ に対し Lebesgue 数 $\delta>0$（\chref{ch:03} 補題~\ref{lem:03-lebesgue-number} と同じ証明により点列コンパクト性から存在）をとる．既に示した (b)$\Rightarrow$(c) による全有界性から $X$ を有限個の $(\delta/3)$-球で覆えば，各球の直径は $\le2\delta/3<\delta$ なので被覆の一つの開集合に含まれ，有限部分被覆を得る．
+\item[(c)$\Rightarrow$(b)] 点列 $(x_n)$ に対し，全有界性から $X$ は有限個の $1$-球で覆われるので，その一つ $B_1$ と無限集合 $I_1\subset\N$ があって，$n\in I_1$ ならば $x_n\in B_1$ となる．同様に，$X$ を覆う有限個の $(1/2)$-球の一つ $B_2$ と無限集合 $I_2\subset I_1$ があって，$n\in I_2$ ならば $x_n\in B_2$ となる．これを繰り返して $(1/k)$-球 $B_k$ と無限集合の列 $I_1\supset I_2\supset\cdots$ を得る．$n_1<n_2<\cdots$ を $n_k\in I_k$ となるよう選べば，$j,l\ge k\Rightarrow x_{n_j},x_{n_l}\in B_k\Rightarrow d(x_{n_j},x_{n_l})<2/k$ となり $(x_{n_k})$ は Cauchy 部分列である．完備性よりこれは収束する．
+\item[(b)$\Rightarrow$(a)] $X$ の開被覆 $\{U_\lambda\}$ に対し Lebesgue 数 $\delta>0$（\chref{ch:03} 補題~\ref{lem:03-lebesgue-number} と同じ証明により点列コンパクト性から存在）をとる．すでに示した (b)$\Rightarrow$(c) による全有界性から $X$ を有限個の $(\delta/3)$-球で覆えば，各球の直径は $\le2\delta/3<\delta$ なので被覆の一つの開集合に含まれ，有限部分被覆を得る．\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{remark}[有界性と全有界性の違い]
-全有界性は通常の有界性（$\operatorname{diam}X<\infty$）より真に強い．たとえば無限集合 $X$ に離散距離 $d(x,y)=1$（$x\ne y$）を入れた空間は完備かつ直径 $1$ で有界だが，$\varepsilon=1/2$ に対する開球は一点集合のみなので有限個で覆えず全有界でない．同様に，\S\ref{sec:01-9} の例~\ref{ex:01-inf-dim-ball} の $(C([0,1]),\norm{\cdot}_\infty)$ の閉単位球も完備かつ有界だが全有界でなく，したがってコンパクトではない．
+全有界性は通常の有界性（$\operatorname{diam}X<\infty$）より真に強い．たとえば無限集合 $X$ に離散距離 $d(x,y)=1$（$x\ne y$）を入れた空間は完備かつ直径 $1$ で有界だが，$\varepsilon=1/2$ に対する開球は一点集合のみなので有限個で覆えず全有界でない．同様に，例~\ref{ex:01-inf-dim-ball} の $(C([0,1]),\norm{\cdot}_\infty)$ の閉単位球も完備かつ有界だが全有界でなく，したがってコンパクトではない．
 \end{remark}
 
 \subsection{完備化}
 
-距離空間の完備化の存在と一意性は前節の定理~\ref{thm:01-completion} で Cauchy 列の同値類として構成した．ここでは商集合を用いず，有界連続関数の完備空間 $C_b(X)$ へ $X$ を等長埋め込みして閉包をとる別証明（\textbf{Kuratowski 埋め込み}\index{Kuratowskiうめこみ@Kuratowski 埋め込み}）を与える（この手法は，後の関数解析でノルム空間を二重双対へ等長埋め込みして完備化する議論の原型である）．
+\begin{lemma}[一様連続写像の拡張]\label{lem:05-uniform-extension}
+$A$ を距離空間 $X$ の稠密な部分集合，$Y$ を完備距離空間とする．一様連続写像 $f\colon A\to Y$ を拡張する連続写像 $F\colon X\to Y$ がただ一つ存在し，$F$ は一様連続である．$f$ が等長写像ならば $F$ も等長写像である．
+\end{lemma}
+\begin{proof}
+$x\in X$ に収束する $A$ の点列 $(a_n)$ をとる．$(a_n)$ は Cauchy 列なので，$f$ の一様連続性から $(f(a_n))$ も Cauchy 列であり，$Y$ で収束する．$b_n\to x$（$b_n\in A$）ならば $d_X(a_n,b_n)\to0$ より $d_Y(f(a_n),f(b_n))\to0$ なので，極限は点列のとり方によらない．これを $F(x)$ とおく（$x\in A$ では定数列をとって $F(x)=f(x)$）．連続な拡張は $\lim f(a_n)$ を値にもつほかないので，一意である．
 
-\begin{theorem}[完備化]\label{thm:05-completion}任意の距離空間 $(X,d)$ について，完備距離空間 $\hat X$ と等長写像 $\iota\colon X\to\hat X$ で $\iota(X)$ が稠密なものが存在し，等長同型を除いて一意である．
+$\varepsilon>0$ に対する $f$ の一様連続性の $\delta$ をとる．$d_X(x,y)<\delta$，$a_n\to x$，$b_n\to y$（$a_n,b_n\in A$）ならば，十分大きい $n$ で $d_X(a_n,b_n)<\delta$，したがって $d_Y(f(a_n),f(b_n))<\varepsilon$ なので，$n\to\infty$ として $d_Y(F(x),F(y))\le\varepsilon$．$f$ が等長ならば，$d_Y(f(a_n),f(b_n))=d_X(a_n,b_n)$ で $n\to\infty$ とすればよい．
+\end{proof}
+
+次の完備化の構成は，\chref{ch:00} 定理~\ref{thm:00-existR} で $\Q$ の Cauchy 列の同値類から $\R$ を構成した手順を，一般の距離空間で行うものである．
+
+\begin{theorem}[距離空間の完備化]\label{thm:01-completion}\label{thm:05-completion}
+\index{かんびか@完備化}%
+任意の距離空間 $(X,d)$ に対し，完備距離空間 $(\widehat X,\hat d)$ と等長写像 $\iota\colon X\to\widehat X$ で，$\iota(X)$ が $\widehat X$ で稠密なもの（\textbf{完備化}）が存在する．完備化は等長同型を除いて一意である．すなわち，$\iota'\colon X\to\widehat X'$ も完備化ならば，$\Phi\circ\iota=\iota'$ となる等長同型 $\Phi\colon\widehat X\to\widehat X'$ がただ一つ存在する．
 \end{theorem}
 \begin{proof}
-$X=\emptyset$ ならば自明なので，$X\ne\emptyset$ とし $x_0\in X$ を固定する．$X$ 上の有界連続関数（$\norm g_\infty\defeq\sup_{x\in X}|g(x)|<\infty$）の全体 $C_b(X)$ は上限ノルムによる距離 $d_\infty(g,h)\defeq\norm{g-h}_\infty$ について完備である（例~\ref{ex:01-metrics}(3) と同様に，一様 Cauchy 列は一様収束し，極限の連続性は定理~\ref{thm:05-tietze} の証明と同じ論法による）．$\iota(x)\defeq d(x,\cdot)-d(x_0,\cdot)$ は（三角不等式により）有界連続で，$\|\iota(x)-\iota(y)\|_\infty=\sup_z|d(x,z)-d(y,z)|=d(x,y)$（$z=y$ で上限が達成される）．$\hat X\defeq\overline{\iota(X)}$ は完備空間の閉集合なので完備（命題~\ref{prop:01-closed-seq}）．
-一意性：$\iota\colon X\to\hat X$, $\iota'\colon X\to\hat X'$ について，$\iota'\circ\iota^{-1}$ は稠密集合上の等長写像なので一様連続であり，Cauchy 列の極限を対応させることで $\hat X$ 全体に等長に拡張され，逆も同様（したがって等長同型 $\hat X\to\hat X'$ を与える）．
+$X=\emptyset$ なら $\widehat X=\emptyset$ とする．以下 $X\ne\emptyset$ とする．
+
+\emph{距離空間の構成．} $X$ の Cauchy 列全体の集合を $\mathcal C$ とする．$(x_n),(y_n)\in\mathcal C$ について，$|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ より $(d(x_n,y_n))$ は $\R$ の Cauchy 列なので収束する．$(x_n)\sim(y_n)\defiff\lim_{n\to\infty}d(x_n,y_n)=0$ は $\mathcal C$ 上の同値関係であり，三角不等式から
+\[
+\hat d([(x_n)],[(y_n)])\defeq\lim_{n\to\infty}d(x_n,y_n)
+\]
+は代表のとり方によらず，商集合 $\widehat X\defeq\mathcal C/{\sim}$ 上の距離となる．
+
+\emph{等長写像と稠密性．} $\iota(x)\defeq[(x,x,\dots)]$ は等長写像である．$\xi=[(x_n)]\in\widehat X$ と $\varepsilon>0$ に対し，$m,n\ge N\Rightarrow d(x_m,x_n)<\varepsilon$ となる $N$ をとれば，$n\ge N$ で $\hat d(\iota(x_n),\xi)=\lim_{m\to\infty}d(x_n,x_m)\le\varepsilon$．よって $\iota(x_n)\to\xi$ であり，$\iota(X)$ は稠密である．
+
+\emph{完備性．} $(\xi_k)_{k\ge1}$ を $\widehat X$ の Cauchy 列とする．稠密性により $\hat d(\iota(y_k),\xi_k)<1/k$ となる $y_k\in X$ をとると，$d(y_j,y_k)=\hat d(\iota(y_j),\iota(y_k))\le1/j+\hat d(\xi_j,\xi_k)+1/k$ より $(y_k)\in\mathcal C$ である．$\eta\defeq[(y_k)]\in\widehat X$ とおくと，$\hat d(\xi_k,\eta)\le1/k+\hat d(\iota(y_k),\eta)\to0$．
+
+\emph{一意性．} 補題~\ref{lem:05-uniform-extension} により，$\iota(X)$ 上の等長写像 $\iota(x)\mapsto\iota'(x)$ は等長写像 $\Phi\colon\widehat X\to\widehat X'$ に，$\iota'(X)$ 上の等長写像 $\iota'(x)\mapsto\iota(x)$ は等長写像 $\Psi\colon\widehat X'\to\widehat X$ に，それぞれただ一通りに拡張される．$\Psi\circ\Phi$ と $\id$ は $\iota(X)$ 上で一致するので，拡張の一意性から $\Psi\circ\Phi=\id$．同様に $\Phi\circ\Psi=\id$ なので，$\Phi$ は等長同型である．
 \end{proof}
+
+\begin{remark}[Kuratowski 埋め込み]
+\index{Kuratowskiうめこみ@Kuratowski 埋め込み}%
+完備化は，完備な関数空間の中で閉包をとっても得られる．$X\ne\emptyset$ とし，$x_0\in X$ を固定して $\iota(x)\defeq d(x,\cdot)-d(x_0,\cdot)$ とおくと，三角不等式により $\iota(x)\in C_b(X)$（例~\ref{ex:01-metrics}(3)）であり，$\norm{\iota(x)-\iota(y)}_\infty=\sup_{z\in X}|d(x,z)-d(y,z)|=d(x,y)$（$z=y$ で上限に達する）．$C_b(X)$ は完備なので，$\overline{\iota(X)}$ は $X$ の完備化である（命題~\ref{prop:01-closed-seq}）．
+\end{remark}
 
 \subsection{Baire の範疇定理}
 
-完備距離空間が「どれほど大きいか」を位相的に特徴づけ，後の関数解析における開写像定理や一様有界性原理（\chref{ch:09}）の土台となるのが Baire の範疇定理である．
+空でない完備距離空間は，内点をもたない閉集合を可算個集めても覆い尽くせない．これを述べる次の定理は，\chref{ch:09} の一様有界性原理と開写像定理の証明で用いる．
 
 \begin{theorem}[Baire の範疇定理]\label{thm:05-baire}
 \index{Baireのはんちゅうていり@Baire の範疇定理}\index{そしゅうごう@疎集合}%
@@ -80,17 +107,17 @@ $U_n$（$n\in\N_{\ge1}$）を稠密開集合，$W$ を空でない開集合と�
 完備距離空間 $X\ne\emptyset$ が閉集合の可算和 $X=\bigcup_nF_n$ ならば，ある $F_n$ は内点をもつ．
 \end{corollary}
 
-\begin{remark}[Baire 範疇定理の直観と完備性の必要性]
-疎集合は「隙間だらけの薄い集合」であり，Baire の範疇定理は「完備距離空間は，薄い集合を可算個集めても覆い尽くせないほど大きい」ことを述べている．完備性の仮定は外せない：たとえば有理数空間 $\Q=\bigcup_{q\in\Q}\{q\}$ は内点をもたない閉集合（一点集合）の可算和であるが，完備でないため系~\ref{cor:05-baire-nowhere} が成り立たない（また開集合 $U_q=\Q\setminus\{q\}$ は各々稠密だが $\bigcap_{q\in\Q}U_q=\emptyset$ である）．
+\begin{remark}[完備性の必要性]
+完備性の仮定は外せない．$\Q=\bigcup_{q\in\Q}\{q\}$ は内点をもたない閉集合の可算和である．
 \end{remark}
 
 \subsection{Arzelà--Ascoli の定理}
 
-無限次元の関数空間 $C(K)$ では有界閉集合がコンパクトとは限らない（例~\ref{ex:01-inf-dim-ball}）．次の Arzelà--Ascoli の定理は，$C(K)$ の部分集合が相対コンパクト（閉包がコンパクト）になるための必要十分条件を与える．
+無限次元の関数空間 $C(K)$ では有界閉集合がコンパクトとは限らない（例~\ref{ex:01-inf-dim-ball}）．次の Arzelà--Ascoli の定理は，$C(K)$ の部分集合が\textbf{相対コンパクト}\index{そうたいこんぱくと@相対コンパクト}（閉包がコンパクト）になるための必要十分条件を与える．
 
 \begin{definition}[同程度連続・一様有界]\label{def:05-equicont}
 \index{どうていどれんぞく@同程度連続}\index{いちようゆうかい@一様有界}%
-コンパクト距離空間 $K$ 上の連続関数の全体 $C(K)=C(K;\K)$（$\K=\R$ または $\C$）に上限ノルム $\norm f_\infty\defeq\max_{x\in K}|f(x)|$ を入れる．部分集合 $\mathcal F\subset C(K)$ が\textbf{一様有界}であるとは $\exists M\ge0\ \forall f\in\mathcal F\ \forall x\in K\ |f(x)|\le M$ が成り立つことをいい，\textbf{同程度連続}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在して，すべての $f\in\mathcal F$ と $d(x,y)<\delta$ について $|f(x)-f(y)|<\varepsilon$ となることをいう．
+$K$ をコンパクト距離空間とし，$K$ 上の $\K$ 値連続関数（$\K=\R$ または $\C$）の全体 $C(K)=C(K;\K)$ に上限ノルム $\norm f_\infty=\max_{x\in K}|f(x)|$ を入れる（例~\ref{ex:01-metrics}(3)）．部分集合 $\mathcal F\subset C(K)$ が\textbf{一様有界}であるとは $\exists M\ge0\ \forall f\in\mathcal F$ $\forall{x\in K}\ |f(x)|\le M$ が成り立つことをいい，\textbf{同程度連続}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在して，すべての $f\in\mathcal F$ と $d(x,y)<\delta$ について $|f(x)-f(y)|<\varepsilon$ となることをいう．
 \end{definition}
 
 \begin{theorem}[Arzelà--Ascoli]\label{thm:05-arzela-ascoli}
@@ -98,14 +125,18 @@ $U_n$（$n\in\N_{\ge1}$）を稠密開集合，$W$ を空でない開集合と�
 コンパクト距離空間 $K$ について，$\mathcal F\subset C(K)$（上限ノルム）の閉包がコンパクトであるための必要十分条件は，$\mathcal F$ が一様有界かつ同程度連続であることである．
 \end{theorem}
 \begin{proof}
-($\Leftarrow$) $K=\emptyset$ ならば $C(K)$ は一点なので自明．$K\ne\emptyset$ とする．$\mathcal F$ が $|f|\le M$ で一様有界，かつ同程度連続（$\varepsilon$ に対する $\delta$）ならば，一様収束の極限をとって $\bar{\mathcal F}$ も $|f|\le M$ で一様有界，かつ同じ $\delta$ で $|f(x)-f(y)|\le\varepsilon$ となる．$C(K)$ は完備で $\bar{\mathcal F}$ は閉なので，定理~\ref{thm:05-metric-compact} により $\bar{\mathcal F}$ の任意の点列が一様収束部分列をもつことを示せばよい．$K$ は全有界なので可算稠密集合 $\{q_m\}$ をもつ（各 $1/k$-網の和）．$f_n\in\bar{\mathcal F}$ の点列について，一様有界性と Bolzano--Weierstrass により $f_n(q_1)$ が収束する部分列，さらにその中で $f_n(q_2)$ が収束する部分列…をとり，対角線部分列 $g_k$ を得ると，各 $q_m$ で $g_k(q_m)$ が収束する．
-$\varepsilon>0$ に対し同程度連続性の $\delta$ をとり，有限個の $q_{m_1},\dots,q_{m_N}$ で $K$ を $\delta$-球で覆う．$k,l$ が大きければ各 $q_{m_j}$ で $|g_k-g_l|<\varepsilon$ となり，任意の $x$ について近くの $q_{m_j}$ を経由して $|g_k(x)-g_l(x)|<3\varepsilon$．よって一様 Cauchy で，極限は $C(K)$ に属する．
+($\Leftarrow$) $K=\emptyset$ ならば $C(K)$ は一点なので自明．$K\ne\emptyset$ とする．$\mathcal F$ が $|f|\le M$ で一様有界，かつ同程度連続（$\varepsilon$ に対する $\delta$）ならば，一様収束の極限をとって $\bar{\mathcal F}$ も $|f|\le M$ で一様有界，かつ同じ $\delta$ で $|f(x)-f(y)|\le\varepsilon$ となる．定理~\ref{thm:05-metric-compact} により，$\bar{\mathcal F}$ の任意の点列が $\bar{\mathcal F}$ で収束する部分列をもつことを示せばよい．$K$ は全有界なので可算稠密集合 $\{q_m\}$ をもつ（各 $1/k$-網の和）．$f_n\in\bar{\mathcal F}$ の点列について，一様有界性と Bolzano--Weierstrass により $f_n(q_1)$ が収束する部分列，さらにその中で $f_n(q_2)$ が収束する部分列…をとり，対角線部分列 $g_k$ を得ると，各 $q_m$ で $g_k(q_m)$ が収束する．
+$\varepsilon>0$ に対し同程度連続性の $\delta$ をとり，有限個の $q_{m_1},\dots,q_{m_N}$ で $K$ を $\delta$-球で覆う．$k,l$ が大きければ各 $q_{m_j}$ で $|g_k-g_l|<\varepsilon$ となり，任意の $x$ について近くの $q_{m_j}$ を経由して $|g_k(x)-g_l(x)|<3\varepsilon$．よって $(g_k)$ は Cauchy 列であり，$C(K)$ は完備で $\bar{\mathcal F}$ は閉なので，$\bar{\mathcal F}$ の元に収束する．
 
-($\Rightarrow$) $\bar{\mathcal F}$ は全有界なので有限個の $\varepsilon$-網 $f_1,\dots,f_n$ をもつ．コンパクト距離空間上の連続関数 $f_j$ は一様連続である（任意の $x\in K$ に $B(x,2r_x)$ 上で $|f_j(y)-f_j(x)|<\varepsilon/2$ となる $r_x>0$ をとり，有限個 $B(x_i,r_{x_i})$ で $K$ を覆って $\delta_j=\min_i r_{x_i}$ とおけばよい；\chref{ch:03} 命題~\ref{prop:03-compact-cont}(2) と同様）．各 $f_j$ の一様連続性の $\delta_j$ の最小値 $\delta$ をとれば，$f\in\mathcal F$ についてある $j$ で $\norm{f-f_j}_\infty<\varepsilon$ ゆえ $|f(x)-f(y)|\le2\varepsilon+|f_j(x)-f_j(y)|<3\varepsilon$．一様有界性も $M\defeq\varepsilon+\max_{1\le j\le n}\norm{f_j}_\infty$ とおけば $\norm f_\infty\le M$ より従う．
+($\Rightarrow$) $\bar{\mathcal F}$ は全有界なので有限な $\varepsilon$-網 $\{f_1,\dots,f_n\}$ をもつ．コンパクト距離空間上の連続関数 $f_j$ は一様連続である（\chref{ch:03} 命題~\ref{prop:03-compact-cont}(2) の証明は点列コンパクト性だけを用いているので，そのまま成り立つ）．各 $f_j$ の一様連続性の $\delta_j$ の最小値 $\delta$ をとれば，$f\in\mathcal F$ についてある $j$ で $\norm{f-f_j}_\infty<\varepsilon$ ゆえ $|f(x)-f(y)|\le2\varepsilon+|f_j(x)-f_j(y)|<3\varepsilon$．一様有界性も $M\defeq\varepsilon+\max_{1\le j\le n}\norm{f_j}_\infty$ とおけば $\norm f_\infty\le M$ より従う．
 \end{proof}
 
-\begin{remark}[同程度連続性の直観と 2 条件の必要性]
-同程度連続性は，族 $\mathcal F$ のすべての関数が\emph{共通の} $\delta$ で一斉に穏やかに変化することを要請する（典型例は一様 Lipschitz 族 $|f(x)-f(y)|\le L\,d(x,y)$ や，$[a,b]$ 上で $|f'|\le M$ を満たす $C^1$ 関数族）．定理~\ref{thm:05-arzela-ascoli} の 2 条件はいずれも外せない：
+\begin{remark}[距離空間に値をとる写像の場合]\label{rem:05-ascoli-metric}
+($\Leftarrow$) の証明は，$C$ を距離空間 $(Y,\rho)$ のコンパクト集合とし，$|f(x)-f(y)|$ を $\rho(f(x),f(y))$ に替えれば，$C$ に値をとる同程度連続な写像の列 $f_n\colon K\to C$ にもそのまま使え，$(f_n)$ は一様収束する部分列をもつ．定義域がコンパクト集合の増大列 $K_1\subset K_2\subset\cdots$ の和で，各 $K_j$ 上で $(f_n)$ がこの仮定（$C$ と $\delta$ は $j$ によってよい）を満たすならば，$K_1,K_2,\dots$ の順に部分列をとり，その対角線部分列をとれば，すべての $K_j$ 上で一様収束する部分列が得られる．
+\end{remark}
+
+\begin{remark}[同程度連続な族の例と 2 条件の必要性]
+同程度連続性は，$\mathcal F$ のすべての関数に\emph{共通の} $\delta$ がとれることを要請する（典型例は一様 Lipschitz 族 $|f(x)-f(y)|\le L\,d(x,y)$ や，$[a,b]$ 上で $|f'|\le M$ を満たす $C^1$ 関数族）．定理~\ref{thm:05-arzela-ascoli} の 2 条件はいずれも外せない：
 \begin{itemize}
 \item \textbf{同程度連続性を外す反例}：$[0,1]$ 上の $f_n(x)=\sin(nx)$ や $f_n(x)=x^n$ は一様有界だが同程度連続でなく，一様収束する部分列をもたない．
 \item \textbf{一様有界性を外す反例}：定数関数列 $f_n(x)=n$ は同程度連続だが一様有界でなく，収束部分列をもたない．
@@ -118,47 +149,60 @@ $\varepsilon>0$ に対し同程度連続性の $\delta$ をとり，有限個の
 
 \begin{definition}[関数環]\label{def:05-func-algebra}
 \index{ぶぶんかん@部分環}\index{てんをぶんりする@点を分離する}%
-$\K=\R$ または $\C$ とし，コンパクト Hausdorff 空間 $K$ 上の $\K$ 値連続関数の全体 $C(K;\K)$（各点ごとの和とスカラー倍により一般には無限次元の $\K$ 線形空間をなす；\chref{ch:02} 定義~\ref{def:02-vector-space}）に上限ノルム $\norm f_\infty=\max_K|f|$ を入れる（複素線形空間上のノルムも \chref{ch:03} 定義~\ref{def:03-norm} の $a\in\R$ を $a\in\C$ に代えて同様に定められ，$d(f,g)=\norm{f-g}_\infty$ は距離をなす）．線形部分空間 $\mathcal A\subset C(K;\K)$ が\textbf{部分環}であるとは積で閉じること（$f,g\in\mathcal A\Rightarrow fg\in\mathcal A$）をいい，\textbf{点を分離する}とは $\forall x\ne y\ \exists f\in\mathcal A\ f(x)\ne f(y)$ が成り立つことをいう．
+$K$ をコンパクト Hausdorff 空間とし，$C(K;\K)$（$\K=\R$ または $\C$）に上限ノルムを入れる（例~\ref{ex:01-metrics}(3)）．線形部分空間 $\mathcal A\subset C(K;\K)$ が\textbf{部分環}であるとは積で閉じること（$f,g\in\mathcal A\Rightarrow fg\in\mathcal A$）をいい，\textbf{点を分離する}とは $\forall x\ne y\ \exists f\in\mathcal A\ f(x)\ne f(y)$ が成り立つことをいう．
 \end{definition}
 
 \begin{theorem}[Stone--Weierstrass]\label{thm:05-stone-weierstrass}
 \index{StoneWeierstrassのていり@Stone--Weierstrass の定理}%
 $K$ をコンパクト Hausdorff 空間とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\mathcal A\subset C(K;\R)$ が定数関数を含み点を分離する部分環ならば，$\mathcal A$ は $C(K;\R)$ で稠密である．
 \item $\mathcal A\subset C(K;\C)$ が定数関数を含み点を分離し，複素共役で閉じた部分環ならば，$\mathcal A$ は $C(K;\C)$ で稠密である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $\bar{\mathcal A}$（閉包）も同じ性質をもつ部分環なので，$\mathcal A$ は閉と仮定して $\mathcal A=C(K;\R)$ を示す．
+\begin{enumerate}[label=(\arabic*)]
+\item $f_n\to f$, $g_n\to g$（一様収束）ならば $\norm{f_ng_n-fg}_\infty\le\norm{f_n}_\infty\norm{g_n-g}_\infty+\norm{f_n-f}_\infty\norm g_\infty\to0$ なので，$\bar{\mathcal A}$（閉包）も同じ性質をもつ部分環である．よって $\mathcal A$ は閉と仮定して $\mathcal A=C(K;\R)$ を示す．
 \begin{itemize}
 \item[(i)] \textbf{$f\in\mathcal A\Rightarrow|f|\in\mathcal A$}：$\norm f_\infty\le1$ としてよい．Weierstrass の近似定理（\chref{ch:01} 定理~\ref{thm:01-weierstrass-approx}）により多項式 $p_n$ で $\sup_{[-1,1]}|p_n(t)-|t||\to0$ となるものをとる（$p_n-p_n(0)$ に置き換えて $p_n(0)=0$ としてもよい）．$p_n(f)\in\mathcal A$ が $|f|$ へ一様収束するので $|f|\in\mathcal A$．
 \item[(ii)] \textbf{束演算}：$\max\{f,g\}=\frac12(f+g+|f-g|)$, $\min\{f,g\}=\frac12(f+g-|f-g|)\in\mathcal A$．
 \item[(iii)] \textbf{2 点での補間}：$x\ne y$, $a,b\in\R$ について $h\in\mathcal A$, $h(x)=a$, $h(y)=b$ がある：$g(x)\ne g(y)$ となる $g\in\mathcal A$ をとり $h\defeq a+(b-a)\frac{g-g(x)}{g(y)-g(x)}$ とおけばよい．
-\item[(iv)] \textbf{近似の構成}：$f\in C(K;\R)$, $\varepsilon>0$ とする．$x\in K$ を固定し，各 $y\in K$ について $h_y\in\mathcal A$, $h_y(x)=f(x)$, $h_y(y)=f(y)$ をとる（$y=x$ は定数関数）．$\{h_y<f+\varepsilon\}$ は $y$ を含む開集合で，コンパクト性から有限個 $y_1,\dots,y_m$ で $K$ を覆い $g_x\defeq\min_j h_{y_j}\in\mathcal A$ とおくと $g_x<f+\varepsilon$ かつ $g_x(x)=f(x)$．次に $\{g_x>f-\varepsilon\}$ は $x$ を含む開集合なので有限個 $x_1,\dots,x_r$ で覆い $g\defeq\max_i g_{x_i}\in\mathcal A$ とおくと $f-\varepsilon<g<f+\varepsilon$．$\mathcal A$ は閉なので $f\in\mathcal A$．
+\item[(iv)] \textbf{近似の構成}：$f\in C(K;\R)$, $\varepsilon>0$ とする．$x\in K$ を固定し，各 $y\in K$ について $h_y\in\mathcal A$, $h_y(x)=f(x)$, $h_y(y)=f(y)$ をとる（$y=x$ のときは定数関数でよい）．$\{h_y<f+\varepsilon\}$ は $y$ を含む開集合で，コンパクト性から有限個の $y_1,\dots,y_m$ に対するもので $K$ を覆い，$g_x\defeq\min_j h_{y_j}\in\mathcal A$ とおくと $g_x<f+\varepsilon$ かつ $g_x(x)=f(x)$．次に $\{g_x>f-\varepsilon\}$ は $x$ を含む開集合なので，同様に有限個の $x_1,\dots,x_r$ に対するもので $K$ を覆い，$g\defeq\max_i g_{x_i}\in\mathcal A$ とおくと $f-\varepsilon<g<f+\varepsilon$．$\mathcal A$ は閉なので $f\in\mathcal A$．
 \end{itemize}
-\item $f\in\mathcal A$ ならば $\Re f=\frac12(f+\bar f)$, $\Im f=\frac{1}{2\ii}(f-\bar f)\in\mathcal A$．$\mathcal A_\R\defeq\mathcal A\cap C(K;\R)$ は (1) の条件を満たす（点の分離は $\Re f$ または $\Im f$ で得られる）ので $C(K;\R)$ で稠密となり，任意の $f=u+\ii v\in C(K;\C)$ を実部・虚部ごとに近似できる．
+\item $f\in\mathcal A$ ならば $\Re f=\frac12(f+\bar f)$, $\Im f=\frac{1}{2\ii}(f-\bar f)\in\mathcal A$．$\mathcal A_\R\defeq\mathcal A\cap C(K;\R)$ は (1) の条件を満たす（点の分離は $\Re f$ または $\Im f$ で得られる）ので $C(K;\R)$ で稠密となり，任意の $f=u+\ii v\in C(K;\C)$ を実部・虚部ごとに近似できる．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}
 \begin{enumerate}
-\item $[a,b]$ 上の多項式．
-\item $S^1$ 上の\textbf{三角多項式}\index{さんかくたこうしき@三角多項式}（$e^{\ii\theta}\in S^1$ に対し $\sum_{|n|\le N}c_ne^{\ii n\theta}$, $c_n\in\C$ の形の関数）の全体（$e^{\ii\theta}$ は点を分離し，共役は $e^{-\ii\theta}$）．これは Fourier 級数の理論（\chref{ch:13}）の出発点である．
-\item $\{z\mapsto p(z)\}$（複素多項式）は $\bar{\mathbb D}$ 上で共役で閉じておらず，一様閉包は正則関数に限られる（\chref{ch:04} 定理~\ref{thm:04-morera}(2)）．
+\item $[a,b]$ 上の多項式の全体は，定理~\ref{thm:05-stone-weierstrass} の仮定を満たす．
+\item $S^1$ 上の\textbf{三角多項式}\index{さんかくたこうしき@三角多項式}（$e^{\ii\theta}\in S^1$ に対し $\sum_{|n|\le N}c_ne^{\ii n\theta}$, $c_n\in\C$ の形の関数）の全体も仮定を満たす（$e^{\ii\theta}$ は点を分離し，その共役は $e^{-\ii\theta}$ である）．これは Fourier 級数の理論（\chref{ch:13}）の出発点である．
+\item $\{z\mapsto p(z)\}$（複素多項式）は $\bar{\mathbb D}$ 上で共役で閉じておらず，一様閉包の元は $\mathbb D$ で正則な関数に限られる（\chref{ch:04} 定理~\ref{thm:04-morera}(2)）．
 \end{enumerate}
 \end{example}
 
-\begin{remark}[定数関数・点分離の仮定の必要性]
+\begin{remark}[定数関数・点分離の仮定の必要性]\leavevmode
 \begin{itemize}
-\item \textbf{定数関数を含まない反例}：$K=[0,1]$ 上で $f(0)=0$ を満たす多項式の全体 $\mathcal A=\{p\in\R[x]\st p(0)=0\}$ は点を分離する部分環だが定数関数 $1$ を含まない．$\mathcal A$ の任意の元の極限も $x=0$ で $0$ となるため，定数関数 $1$ を一様近似できず稠密ではない．
-\item \textbf{点を分離しない反例}：$K=[-1,1]$ 上で偶関数の多項式全体 $\mathcal A=\{p(x^2)\st p\in\R[t]\}$ は定数関数を含む部分環だが，$x$ と $-x$（$x\ne0$）の値が常に一致するため点を分離しない．その極限もすべて偶関数になるため，奇関数 $f(x)=x$ を近似できない．
+\item \textbf{定数関数を含まない反例}：$K=[0,1]$ 上で $f(0)=0$ を満たす多項式の全体 $\mathcal A=\{p\in\R[x]\st p(0)=0\}$ は点を分離する部分環だが定数関数 $1$ を含まない．$\mathcal A$ の元の一様極限も $x=0$ で $0$ となるため，定数関数 $1$ を一様近似できず稠密ではない．
+\item \textbf{点を分離しない反例}：$K=[-1,1]$ 上で，偶関数である多項式の全体 $\mathcal A=\{p(x^2)\st p\in\R[t]\}$ は定数関数を含む部分環だが，$x$ と $-x$（$x\ne0$）の値が常に一致するため点を分離しない．その極限もすべて偶関数になるため，奇関数 $f(x)=x$ を近似できない．
 \end{itemize}
 \end{remark}
 
+\begin{corollary}[局所コンパクト版と $C(K)$ の可分性]\label{cor:05-stone-weierstrass-lc}
+\begin{enumerate}[label=(\arabic*)]
+\item $X$ を局所コンパクト Hausdorff 空間とし，任意の $\varepsilon>0$ について $\{x\in X\st|f(x)|\ge\varepsilon\}$ がコンパクトとなる $\K$ 値連続関数 $f$ の全体を $C_0(X;\K)$ とする．部分環 $\mathcal A\subset C_0(X;\K)$ が点を分離し，どの点 $x\in X$ についても $f(x)\ne0$ となる $f\in\mathcal A$ をもち，$\K=\C$ のときは複素共役で閉じていれば，$\mathcal A$ は上限ノルムについて $C_0(X;\K)$ で稠密である．
+\item $K$ がコンパクト距離空間ならば，$C(K;\K)$ は可分である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item $f\in C_0(X;\K)$ は $f(\infty)\defeq0$ により一点コンパクト化 $X^+$（コンパクト Hausdorff：命題~\ref{prop:05-one-point}）上の連続関数に延びる（$\infty$ の開近傍 $X^+\setminus\{|f|\ge\varepsilon\}$ 上で $|f|<\varepsilon$）．$\mathcal A$ の元と定数関数の和の全体は $C(X^+;\K)$ の部分環で，$X$ の 2 点も，$x\in X$ と $\infty$ も分離する．よって定理~\ref{thm:05-stone-weierstrass} により，$f\in C_0(X;\K)$ と $\varepsilon>0$ に対し $\norm{f-(g+c)}_\infty<\varepsilon$ となる $g\in\mathcal A$ と定数 $c$ がある．$\infty$ での値から $|c|<\varepsilon$ なので，$\norm{f-g}_\infty<2\varepsilon$ である．
+\item $K\ne\emptyset$ とし，$\{q_m\}$ を $K$ の可算稠密集合とする．関数 $d(\cdot,q_m)$ の全体は点を分離する（$x\ne y$ のとき，$d(x,q_m)<\frac12d(x,y)$ ならば $d(y,q_m)>d(x,q_m)$）ので，これらの $\K$ 係数多項式の全体は定理~\ref{thm:05-stone-weierstrass} により稠密である．係数を $\Q$（$\K=\C$ のときは $\Q+\ii\Q$）に限っても稠密で，その全体は可算である．\qedhere
+\end{enumerate}
+\end{proof}
+
 \begin{physics}[関数空間のコンパクト性と近似定理の物理的役割]
-変分法や偏微分方程式の解の存在証明では，近似解の列から収束部分列を取り出すために Arzelà--Ascoli の定理が本質的な役割を果たす（\chref{ch:11}, \chref{ch:14}）．また Stone--Weierstrass の定理は，三角多項式や直交多項式による連続観測量の一様近似（Fourier 解析や量子力学の基底展開，\chref{ch:13}）に厳密な裏付けを与える．
+変分法や偏微分方程式の解の存在証明では，近似解の列から収束部分列を取り出すために Arzelà--Ascoli の定理を用いる（\chref{ch:11}, \chref{ch:14}）．また Stone--Weierstrass の定理は，三角多項式や直交多項式による連続観測量の一様近似（Fourier 解析や量子力学の基底展開，\chref{ch:13}）の根拠となる．
 \end{physics}
 
 \subsection*{\S\ref{sec:05-7} の演習}

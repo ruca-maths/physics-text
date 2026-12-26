@@ -1,11 +1,11 @@
 \section{収束：ネットとフィルター}\label{sec:05-2}
 
-$\R^n$ や一般の第一可算空間では，閉包も連続性も点列の収束だけで完全に特徴づけられる（命題~\ref{prop:05-first-countable}）．しかし一般の位相空間では，点列が $1$ 点も収束しないのに閉包に属する点が生じ得る（章末の反例~\ref{rem:05-counter}(1) の可算補集合位相）．これを解消するため，添字集合を自然数 $\N$ から一般の有向集合 $D$ へ拡張したのがネットであり，その収束を「十分先の項を含む集合族」の側から言い換えたものがフィルターである．
+$\R^n$ や一般の第一可算空間では，閉包も連続性も点列の収束だけで完全に特徴づけられる（命題~\ref{prop:05-first-countable}）．しかし一般の位相空間では，部分集合 $A$ のどの点列の極限にもならない点が $\bar A$ に属することがある（章末の反例~\ref{rem:05-counter}(1) の可算補集合位相）．これを解消するため，添字集合を自然数 $\N$ から一般の有向集合 $D$ へ拡張したのがネットであり，その収束を「十分先の項を含む集合族」の側から言い換えたものがフィルターである．
 
 \subsection{ネット}
 
 \begin{definition}[有向集合とネット]\label{def:05-net}
-\index{ぜんじゅんじょ@前順序}\index{ゆうこうしゅうごう@有向集合}\index{ねっと@ネット}\index{しゅうそく@収束}\index{しゅうせきてん@集積点}\index{ぶぶんねっと@部分ネット}%
+\index{ぜんじゅんじょ@前順序}\index{ゆうこうしゅうごう@有向集合}\index{ねっと@ネット}\index{しゅうそく@収束}\index{しゅうせきてん@集積点}\index{ぶぶんねっと@部分ネット}\leavevmode
 \begin{itemize}
 \item 集合 $D$ 上の反射的かつ推移的な関係 $\le$ を\textbf{前順序}という（反対称性は仮定しない）．空でない前順序集合 $(D,\le)$ で任意の二元 $d_1,d_2\in D$ が上界（$d_1\le d_3$ かつ $d_2\le d_3$ となる $d_3\in D$）をもつものを\textbf{有向集合}といい，写像 $x\colon D\to X$, $d\mapsto x_d$ を\textbf{ネット}という．
 \item ネットの\textbf{収束}と\textbf{集積点}を次で定める：
@@ -13,32 +13,38 @@ $\R^n$ や一般の第一可算空間では，閉包も連続性も点列の収�
 x_d\to x&\defiff\forall U\in\mathcal N_x\ \exists d_0\in D\ \forall d\ge d_0\quad x_d\in U,\\
 x\text{ が }(x_d)\text{ の集積点}&\defiff\forall U\in\mathcal N_x\ \forall d_0\in D\ \exists d\ge d_0\quad x_d\in U.
 \end{align*}
-\item ネット $(y_e)_{e\in E}$ が $(x_d)$ の\textbf{部分ネット}であるとは，写像 $\varphi\colon E\to D$ で $y_e=x_{\varphi(e)}$ かつ「任意の $d$ に対し $e_0$ が存在し $e\ge e_0\Rightarrow\varphi(e)\ge d$」となるものが存在することをいう．
+\item ネット $(y_e)_{e\in E}$ が $(x_d)$ の\textbf{部分ネット}であるとは，写像 $\varphi\colon E\to D$ で $y_e=x_{\varphi(e)}$ かつ「任意の $d$ に対し $e_0$ が存在し $e\ge e_0\Rightarrow\varphi(e)\ge d$」となるものが存在することをいう（$\varphi$ の単調性は要求しない）．
 \end{itemize}
 \end{definition}
 
-部分ネットの条件 $\forall d\ \exists e_0\ \forall e\ge e_0\ (\varphi(e)\ge d)$（共終性）は，$e$ を十分先に進めれば $\varphi(e)$ が $D$ のどんな元 $d$ よりも先に留まり続けることを意味し，$\varphi$ が単調であることは要求しない（演習~\ref{ex:05-s3-subnet}）．
+\begin{example}
+\begin{enumerate}[label=(\arabic*)]
+\item 点列は $\N$ 上のネットである．
+\item Riemann 積分：$[a,b]$ の分割（と代表点）の全体を細分で順序づけた有向集合上のネット「Riemann 和」の極限が積分である．
+\item $x$ の近傍系 $\mathcal N_x$ は逆包含 $N\le M\defiff N\supset M$ で有向集合になる．
+\end{enumerate}
+\end{example}
 
 \begin{theorem}[ネットによる特徴づけ]\label{thm:05-nets}位相空間 $X$ について：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $x\in\bar A$ $\Leftrightarrow$ $A$ のネットで $x$ に収束するものが存在する．
-\item $f\colon X\to Y$ が $x$ で連続（$f(x)$ の任意の近傍の逆像が $x$ の近傍）$\Leftrightarrow$ $x_d\to x$ となる任意のネットについて $f(x_d)\to f(x)$．
+\item $f\colon X\to Y$ が $x$ で連続 $\Leftrightarrow$ $x_d\to x$ となる任意のネットについて $f(x_d)\to f(x)$．
 \item $x$ がネット $(x_d)$ の集積点 $\Leftrightarrow$ $x$ に収束する部分ネットが存在する．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item ($\Rightarrow$) $x$ の近傍全体 $\mathcal N_x$ を逆包含で有向集合とし，各 $U$ について $x_U\in U\cap A$ を選ぶ（選択公理）．($\Leftarrow$) $x\notin\bar A$ ならば $X\setminus\bar A$ は $A$ と交わらない $x$ の近傍で，$A$ のネットはそこに入らない．
 \item ($\Rightarrow$) は定義から．($\Leftarrow$) 連続でないとすると，$f(x)$ の近傍 $V$ で，すべての $U\in\mathcal N_x$ について $x_U\in U$, $f(x_U)\notin V$ となるものがあり，$x_U\to x$ だが $f(x_U)\not\to f(x)$．
-\item ($\Rightarrow$) $E=\{(d,U)\in D\times\mathcal N_x\mid x_d\in U\}$ に $(d,U)\le(d',U')\Leftrightarrow d\le d',\ U\supset U'$ を入れる．$(d_1,U_1),(d_2,U_2)\in E$ に対し $d_3\ge d_1,d_2$ をとり，集積点の定義から $x_d\in U_1\cap U_2$ となる $d\ge d_3$ があるので $E$ は有向である．$\varphi(d,U)=d$ とすれば部分ネットで，$x$ に収束する．($\Leftarrow$) は定義から．
+\item ($\Rightarrow$) $E=\{(d,U)\in D\times\mathcal N_x\mid x_d\in U\}$ に $(d,U)\le(d',U')\Leftrightarrow d\le d',\ U\supset U'$ を入れる．$(d_1,U_1),(d_2,U_2)\in E$ に対し $d_3\ge d_1,d_2$ をとり，集積点の定義から $x_d\in U_1\cap U_2$ となる $d\ge d_3$ があるので，$(d,U_1\cap U_2)$ が上界となり $E$ は有向である．$\varphi(d,U)=d$ とすると，$(d,U)\ge(d_0,X)$ ならば $d\ge d_0$ なので部分ネットである．また $U_0\in\mathcal N_x$ に対し $x_{d_0}\in U_0$ となる $d_0$ をとれば，$(d,U)\ge(d_0,U_0)$ のとき $x_d\in U\subset U_0$ なので，$x$ に収束する．($\Leftarrow$) 部分ネット $x_{\varphi(e)}\to x$ と $U\in\mathcal N_x$, $d_0\in D$ に対し，$e$ を十分先にとれば $x_{\varphi(e)}\in U$ と $\varphi(e)\ge d_0$ がともに成り立つ．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{proposition}[積空間におけるネットの収束]\label{prop:05-product-net}
-積空間 $\prod_iX_i$ のネット $(x_d)$ について，$x_d\to x\Leftrightarrow\forall i\ \ p_i(x_d)\to p_i(x)$（各座標の収束）．
+積空間 $\prod_iX_i$ のネット $(x_d)$ について，$x_d\to x\Leftrightarrow\forall i\ \ p_i(x_d)\to p_i(x)$（各座標の収束）．一般に，写像族 $f_i\colon X\to Y_i$ による始位相（定義~\ref{def:05-initial-final}）では $x_d\to x\Leftrightarrow\forall i\ \ f_i(x_d)\to f_i(x)$．
 \end{proposition}
 \begin{proof}
-($\Rightarrow$) 各射影 $p_i$ は連続（\S\ref{sec:05-6}）なので定理~\ref{thm:05-nets}(2) による．($\Leftarrow$) $x$ の積位相の開基の元は有限個の座標 $i_1,\dots,i_m$ の開近傍 $U_{i_k}\ni p_{i_k}(x)$（他の座標は $X_i$ 全体）の積で与えられる．各 $k$ に対し $d\ge d_k\Rightarrow p_{i_k}(x_d)\in U_{i_k}$ となる $d_k$ をとり，有向性から $d_0\ge d_1,\dots,d_m$ をとれば，$d\ge d_0$ で $x_d$ はその開基の元に入る．
+($\Rightarrow$) 各射影 $p_i$ は連続（\S\ref{sec:05-6}）なので定理~\ref{thm:05-nets}(2) による．($\Leftarrow$) $x$ の積位相の開基の元は有限個の座標 $i_1,\dots,i_m$ の開近傍 $U_{i_k}\ni p_{i_k}(x)$（他の座標は $X_i$ 全体）の積で与えられる．各 $k$ に対し $d\ge d_k\Rightarrow p_{i_k}(x_d)\in U_{i_k}$ となる $d_k$ をとり，有向性から $d_0\ge d_1,\dots,d_m$ をとれば，$d\ge d_0$ で $x_d$ はその開基の元に入る．始位相の場合も，$p_i$ を $f_i$ に替えた同じ議論による．
 \end{proof}
 
 \begin{proposition}[点列で十分な場合]\label{prop:05-first-countable}第一可算空間では，定理~\ref{thm:05-nets}(1)(2) のネットを点列に置き換えてよい．
@@ -47,20 +53,12 @@ x\text{ が }(x_d)\text{ の集積点}&\defiff\forall U\in\mathcal N_x\ \forall 
 $x$ の可算な近傍基を（有限個なら重複を許して）$\{B_n\}_{n\ge1}$ と並べ，$U_n\defeq B_1\cap\dots\cap B_n$ とおくと，$U_1\supset U_2\supset\cdots$ も $x$ の近傍基である．ネットの代わりに $x_n\in U_n\cap A$（(2) では $x_n\in U_n$ で $f(x_n)\notin V$）をとれば，$x_n\to x$ となる．
 \end{proof}
 
-\begin{example}
-\begin{enumerate}
-\item 点列は $\N$ 上のネットである．
-\item Riemann 積分：$[a,b]$ の分割（と代表点）の全体を細分で順序づけた有向集合上のネット「Riemann 和」の極限が積分である．
-\item $x$ の近傍系 $\mathcal N_x$ は逆包含 $N\le M\defiff N\supset M$ で有向集合になる．
-\end{enumerate}
-\end{example}
-
 \subsection{フィルター}
 
-ネットによる収束は点列の直接的な拡張として直観的だが，部分ネットの構成や積空間・コンパクト性の議論では添字集合の取り直しが煩雑になる．これを「十分先の項を含む部分集合族」の包含関係だけで扱う双対的な定式化がフィルターである．
+部分ネットをとる議論では，そのたびに添字集合を取り直さなければならない．フィルターを使えば，部分集合族の包含関係だけで済む．
 
 \begin{definition}[フィルター]\label{def:05-filter}
-\index{ふぃるたー@フィルター}\index{ちょうふぃるたー@超フィルター}\index{しゅうそくする@収束する}\index{ぞうふぃるたー@像フィルター}%
+\index{ふぃるたー@フィルター}\index{ちょうふぃるたー@超フィルター}\index{しゅうそくする@収束する}\index{ぞうふぃるたー@像フィルター}\leavevmode
 \begin{itemize}
 \item $X$ の部分集合族 $\mathcal F$ が\textbf{フィルター}であるとは
 \[
@@ -72,39 +70,39 @@ $x$ の可算な近傍基を（有限個なら重複を許して）$\{B_n\}_{n\g
 \end{itemize}
 \end{definition}
 
-フィルターとは「空間の中で十分大きい（あるいはある点に十分近い）部分集合の集まり」を公理化したものである．典型例は，点 $x$ の近傍系 $\mathcal N_x$（命題~\ref{prop:05-neighborhood} の (N1)--(N3) よりフィルター），および無限集合 $X$ 上の補有限集合の全体 $\{A\subset X\st X\setminus A\text{ は有限}\}$ である．
+フィルターとは「空間の中で十分大きい（あるいはある点に十分近い）部分集合の集まり」を公理化したものである．典型例は，点 $x$ の近傍系 $\mathcal N_x$（命題~\ref{prop:05-neighborhood} の (N1)--(N3) よりフィルター），および無限集合 $X$ 上の\textbf{補有限集合}\index{ほゆうげんしゅうごう@補有限集合}の全体 $\{A\subset X\st X\setminus A\text{ は有限}\}$ である．
 
 \begin{lemma}\label{lem:05-ultrafilter}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （選択公理）任意のフィルターは超フィルターに含まれる．
 \item フィルター $\mathcal U$ が超フィルター $\Leftrightarrow$ 任意の $A\subset X$ について $A\in\mathcal U$ または $X\setminus A\in\mathcal U$．
 \item 超フィルターの像は超フィルターである．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\mathcal F$ を含むフィルター全体を包含で順序づけると，空でない鎖の和は再びフィルターとなるので Zorn の補題（\appref{app:A} 定理~\ref{thm:00-choice}）により極大元が存在する．
 \item ($\Leftarrow$) $\mathcal U\subsetneq\mathcal V$ ならば $A\in\mathcal V\setminus\mathcal U$ について $X\setminus A\in\mathcal U\subset\mathcal V$ で $\emptyset=A\cap(X\setminus A)\in\mathcal V$ となり矛盾．($\Rightarrow$) $A\notin\mathcal U$ かつ $X\setminus A\notin\mathcal U$ とする．すべての $U\in\mathcal U$ が $A$ と交わるなら $\{B\mid B\supset U\cap A,\ U\in\mathcal U\}$ は $\mathcal U$ を真に含むフィルターで矛盾．よってある $U\in\mathcal U$ で $U\subset X\setminus A$ となり，$X\setminus A\in\mathcal U$ で矛盾．
-\item 逆像 $f^{-1}$ は空集合・全体集合・共通部分・包含を保つので，$f_*\mathcal U$ はフィルターである．さらに任意の $B\subset Y$ に対し，$f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ へ (2) を適用すれば $B\in f_*\mathcal U$ または $Y\setminus B\in f_*\mathcal U$ となるため，$f_*\mathcal U$ は超フィルターである．
+\item 逆像 $f^{-1}$ は空集合・全体集合・共通部分・包含を保つので，$f_*\mathcal U$ はフィルターである．さらに任意の $B\subset Y$ に対し，$f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ へ (2) を適用すれば $B\in f_*\mathcal U$ または $Y\setminus B\in f_*\mathcal U$ となるため，$f_*\mathcal U$ は超フィルターである．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{proposition}[ネットとフィルターの対応]\label{prop:05-net-filter}
 \index{まったんふぃるたー@末端フィルター}%
-\begin{enumerate}
-\item ネット $(x_d)_{d\in D}$ に対し $\mathcal F\defeq\{A\subset X\st\exists d_0\in D\ \forall d\ge d_0\ (x_d\in A)\}$（\textbf{末端フィルター}）はフィルターであり，任意の $x\in X$ について $x_d\to x\Leftrightarrow\mathcal F\to x$．
+\begin{enumerate}[label=(\arabic*)]
+\item ネット $(x_d)_{d\in D}$ に対し $\mathcal F\defeq\{A\subset X\st{\exists d_0\in D}\ {\forall d\ge d_0}\ (x_d\in A)\}$（\textbf{末端フィルター}）はフィルターであり，任意の $x\in X$ について $x_d\to x\Leftrightarrow\mathcal F\to x$．
 \item フィルター $\mathcal F$ に対し $D\defeq\{(y,A)\st y\in A\in\mathcal F\}$ に $(y,A)\le(z,B)\defiff A\supset B$ を入れ，ネットを $x_{(y,A)}\defeq y$ とおくと，$D$ は有向集合であり，任意の $x\in X$ について $x_d\to x\Leftrightarrow\mathcal F\to x$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $D\ne\emptyset$ より $\emptyset\notin\mathcal F$ かつ $X\in\mathcal F$．$A,B\in\mathcal F$ に対し $d\ge d_1\Rightarrow x_d\in A$, $d\ge d_2\Rightarrow x_d\in B$ とすると，有向性から $d_0\ge d_1,d_2$ をとれば $d\ge d_0\Rightarrow x_d\in A\cap B$ より $A\cap B\in\mathcal F$．上閉性も明らかである．また $x_d\to x\Leftrightarrow\forall N\in\mathcal N_x\ (N\in\mathcal F)\Leftrightarrow\mathcal N_x\subset\mathcal F\Leftrightarrow\mathcal F\to x$．
-\item $X\in\mathcal F$ かつ $\emptyset\notin\mathcal F$ より $X\ne\emptyset$ なので $D\ne\emptyset$．また $(y,A),(z,B)\in D$ に対し $A\cap B\in\mathcal F$ は非空なので $w\in A\cap B$ をとれば $(w,A\cap B)\in D$ が上界となり，$D$ は有向集合である．$\mathcal F\to x$ ならば任意の近傍 $N\in\mathcal N_x\subset\mathcal F$ は非空なので $y_0\in N$ をとれ，$(y,A)\ge(y_0,N)$ なる元は $y\in A\subset N$ を満たすため $x_d\to x$．逆に $x_d\to x$ ならば，任意の近傍 $N\in\mathcal N_x$ に対し $(y_0,A_0)\in D$ が存在し $A\subset A_0$ かつ $y\in A$ ならば $y\in N$ となる．特に $A=A_0$ とすれば任意の $y\in A_0$ で $y\in N$，すなわち $A_0\subset N$ となり $N\in\mathcal F$，よって $\mathcal F\to x$．
+\begin{enumerate}[label=(\arabic*)]
+\item $D\ne\emptyset$ より $\emptyset\notin\mathcal F$ かつ $X\in\mathcal F$．$A,B\in\mathcal F$ に対し $d\ge d_1\Rightarrow x_d\in A$, $d\ge d_2\Rightarrow x_d\in B$ とすると，有向性から $d_0\ge d_1,d_2$ をとれば $d\ge d_0\Rightarrow x_d\in A\cap B$ より $A\cap B\in\mathcal F$．$A\in\mathcal F$, $A\subset B$ ならば $B\in\mathcal F$ であることは明らかである．また $x_d\to x\Leftrightarrow\forall N\in\mathcal N_x\ (N\in\mathcal F)\Leftrightarrow\mathcal N_x\subset\mathcal F\Leftrightarrow\mathcal F\to x$．
+\item $X\in\mathcal F$ かつ $\emptyset\notin\mathcal F$ より $X\ne\emptyset$ なので $D\ne\emptyset$．また $(y,A),(z,B)\in D$ に対し $A\cap B\in\mathcal F$ は非空なので $w\in A\cap B$ をとれば $(w,A\cap B)\in D$ が上界となり，$D$ は有向集合である．$\mathcal F\to x$ ならば任意の近傍 $N\in\mathcal N_x\subset\mathcal F$ は非空なので $y_0\in N$ がとれ，$(y,A)\ge(y_0,N)$ なる元は $y\in A\subset N$ を満たすため $x_d\to x$．逆に $x_d\to x$ ならば，任意の近傍 $N\in\mathcal N_x$ に対し $(y_0,A_0)\in D$ が存在し $A\subset A_0$ かつ $y\in A$ ならば $y\in N$ となる．とくに $A=A_0$ とすれば任意の $y\in A_0$ で $y\in N$，すなわち $A_0\subset N$ となり $N\in\mathcal F$，よって $\mathcal F\to x$．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{physics}[熱力学的極限とネット]
-統計力学では，有限格子領域 $\Lambda\subset\Z^d$ を包含関係で順序づけた有向集合上で自由エネルギー密度や相関関数を定義し，体積無限大の極限（熱力学的極限）をとる．また無限自由度系の観測量全体のなす作用素環（\chref{ch:15}）では，状態空間の弱 $*$ 位相が一般には第一可算にならないため，平衡状態や極限状態の構成に点列ではなくネットやフィルターによる収束が不可欠となる（\chref{ch:50}）．
+統計力学では，有限格子領域 $\Lambda\subset\Z^d$ を包含関係で順序づけた有向集合を添字として，有限系での局所的な観測量の期待値のネットを考え，その極限または集積点として無限系の状態を定める．自由エネルギー密度では，領域の境界の割合が $0$ に近づく列に限って極限をとる（\chref{ch:50} \S\ref{sec:50-3}）．
 \end{physics}
 
 \subsection*{\S\ref{sec:05-2} の演習}
@@ -113,12 +111,12 @@ $x$ の可算な近傍基を（有限個なら重複を許して）$\{B_n\}_{n\g
 点列の部分列は部分ネットであるが，点列の部分ネットは部分列とは限らないことを例で示せ．
 \end{exercise}
 \begin{solution}
-\textbf{天井関数}\index{てんじょうかんすう@天井関数} $\lceil t\rceil\defeq\min\{n\in\Z\st n\ge t\}$ を用いて $\varphi\colon(\R_{>0},\le)\to\N$, $t\mapsto\lceil t\rceil$ を定めると，これは部分ネットの条件を満たし，$(x_{\lceil t\rceil})_{t>0}$ は部分列ではない．
+部分列 $(x_{n_k})_{k\in\N}$ では $n_k\ge k$ なので，$\varphi(k)=n_k$ が部分ネットの条件を満たす．後半：\textbf{天井関数}\index{てんじょうかんすう@天井関数} $\lceil t\rceil\defeq\min\{n\in\Z\st n\ge t\}$ を用いて $\varphi\colon(\R_{>0},\le)\to\N$, $t\mapsto\lceil t\rceil$ を定めると，これは部分ネットの条件を満たし，$(x_{\lceil t\rceil})_{t>0}$ は部分列ではない．
 \end{solution}
 
 \begin{exercise}\label{ex:05-s3-principal}
-$x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}\index{たんこうちょうふぃるたー@単項超フィルター}），無限集合上の非単項超フィルターの存在には選択公理（補題~\ref{lem:05-ultrafilter}(1)）が要ることを説明せよ．
+$x\in X$ について $\{A\st x\in A\}$ は超フィルターであることを示し（\textbf{単項超フィルター}\index{たんこうちょうふぃるたー@単項超フィルター}），無限集合上に非単項超フィルターが存在することを，選択公理（補題~\ref{lem:05-ultrafilter}(1)）を用いて示せ．
 \end{exercise}
 \begin{solution}
-補題~\ref{lem:05-ultrafilter}(2) を確かめる．\textbf{補有限集合}\index{ほゆうげんしゅうごう@補有限集合}（補集合 $X\setminus A$ が有限である部分集合 $A\subset X$）の全体 $\{A\subset X\st X\setminus A\text{ は有限}\}$ は，無限集合 $X$ 上で単項超フィルターに含まれないフィルターであり，それを含む超フィルターの存在に Zorn の補題（補題~\ref{lem:05-ultrafilter}(1)）を用いる．
+前半は補題~\ref{lem:05-ultrafilter}(2) を確かめる．無限集合 $X$ 上の補有限集合の全体はフィルターなので，それを含む超フィルター $\mathcal U$ が存在する（同 (1)）．各 $x\in X$ で $X\setminus\{x\}\in\mathcal U$ なので，$\mathcal U$ は単項でない．
 \end{solution}
