@@ -1,6 +1,6 @@
 \section{富田--竹崎のモジュラー理論}\label{sec:16-6}
 
-von Neumann 環 $M$ に巡回的かつ分離的なベクトル $\Omega$（物理的には忠実な正規状態の GNS 巡回ベクトル）が与えられると，共役線形な随伴写像 $x\Omega\mapsto x^*\Omega$ の極分解 $S=J\Delta^{1/2}$ からモジュラー共役 $J$ とモジュラー作用素 $\Delta$ が定まる．本節では，非有界閉作用素の極分解と Sakai 型の Radon--Nikodym 補題および帯領域の積分表示を用いて，富田--竹崎の主定理（$JMJ=M'$ およびモジュラー自己同型群 $\Delta^{\ii t}M\Delta^{-\ii t}=M$）を自己完結に証明し，有限次元 Gibbs 状態におけるモジュラー群が Heisenberg 時間発展に一致することを確かめる．
+von Neumann 環 $M$ に巡回的かつ分離的なベクトル $\Omega$（忠実な正規状態の GNS 巡回ベクトルはこれを満たす；命題~\ref{prop:16-normal-gns}）が与えられると，共役線形な写像 $x\Omega\mapsto x^*\Omega$ の閉包の極分解 $S=J\Delta^{1/2}$ からモジュラー共役 $J$ とモジュラー作用素 $\Delta$ が定まる．本節では富田--竹崎の定理（$JMJ=M'$ および $\Delta^{\ii t}M\Delta^{-\ii t}=M$）を証明し，有限次元の Gibbs 状態ではモジュラー群が Heisenberg 時間発展になることを確かめる．
 
 \begin{definition}[巡回的ベクトルと分離的ベクトル]\label{def:16-cyclic-separating}
 \index{じゅんかいてき@巡回的}\index{ぶんりてき@分離的}%
@@ -12,52 +12,48 @@ $\Omega\in\Hil$ が $M$ について\textbf{巡回的}とは $M\Omega$ が稠密
 \begin{proof}
 \begin{itemize}
 \item[$(\Rightarrow)$] $x'\in M'$, $x'\Omega=0$ ならば任意の $x\in M$ に対し $x'x\Omega=xx'\Omega=0$ であり，$M\Omega$ の稠密性から $x'=0$．
-\item[$(\Leftarrow)$] $\overline{M\Omega}$ への射影 $P$ は $M'$ に属し $(I-P)\Omega=0$ なので，分離性から $I-P=0$，すなわち $\overline{M\Omega}=\Hil$．
+\item[$(\Leftarrow)$] $\overline{M\Omega}$ への射影 $P$ は $M'$ に属し $(I-P)\Omega=0$ なので，分離性から $I-P=0$，すなわち $\overline{M\Omega}=\Hil$．\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{counterexample}[巡回的だが分離的でないベクトル]\label{cex:16-cyclic-not-separating}
-$\Hil=\C^2$，$M=M_2(\C)$ とし $\Omega=(1,0)^{\mathsf T}\in\Hil$ をとる．任意の $(v_1,v_2)^{\mathsf T}\in\Hil$ に対し $x=\begin{pmatrix}v_1&0\\v_2&0\end{pmatrix}\in M$ が $x\Omega=(v_1,v_2)^{\mathsf T}$ を満たすので，$\Omega$ は $M$ について巡回的である．一方，$y=\begin{pmatrix}0&1\\0&0\end{pmatrix}\ne0$ は $y\Omega=0$ を満たすため $\Omega$ は分離的ではない（実際 $M'=\C I$ より $M'\Omega=\C\Omega\subsetneq\Hil$ であり，補題~\ref{lem:16-cyclic-separating} と整合する）．逆に $M=\C I$ では $\Omega$ は分離的だが巡回的ではない．Tomita 作用素 $S_0(x\Omega)=x^*\Omega$ が well-defined かつ可閉であるためには両条件が必要である．
+$\Hil=\C^2$，$M=M_2(\C)$，$\Omega=(1,0)^{\mathsf T}$ とする．行列 $x\in M$ の第 1 列が $x\Omega$ なので $M\Omega=\Hil$ であり，$\Omega$ は $M$ について巡回的である．一方，$y=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)\ne0$ は $y\Omega=0$ を満たすので，$\Omega$ は分離的でない（$M'=\C I$ について巡回的でないことに対応する；補題~\ref{lem:16-cyclic-separating}）．逆に $M=\C I$ では $\Omega$ は分離的だが巡回的でない．前者では $y\Omega=0$, $y^*\Omega=(0,1)^{\mathsf T}\ne0$ なので，次に考える $S_0x\Omega=x^*\Omega$ は well-defined でなく，後者では $S_0$ は稠密に定義されない．
 \end{counterexample}
 
 \begin{lemma}[閉作用素の極分解]\label{lem:16-closed-polar}
 $\Hil,\mathcal K$ を Hilbert 空間，$T\colon\Hil\supset D(T)\to\mathcal K$ を稠密に定義された閉作用素とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $T^*T$ は正の自己共役作用素で，$D(T^*T)$ は $T$ の芯（グラフノルムについて $D(T)$ で稠密）である．
 \item $|T|\defeq(T^*T)^{1/2}$ について $D(|T|)=D(T)$, $\norm{|T|\psi}=\norm{T\psi}$．
 \item $\overline{\operatorname{Ran}|T|}$ 上で等長，その直交補空間上で $0$ となる部分等長作用素 $V$ で $T=V|T|$ となるものがただ一つ存在する．さらに，正の自己共役作用素 $P$ と，$\overline{\operatorname{Ran}P}$ 上で等長でその直交補空間上で $0$ となる $U$ について $T=UP$ ならば $P=|T|$, $U=V$．
 \item $W_1,W_2$ をそれぞれ $\Hil,\mathcal K$ のユニタリとし $W_2TW_1^*=T$ ならば，$W_1|T|W_1^*=|T|$，$W_1f(|T|)W_1^*=f(|T|)$（$f$ は有界 Borel 関数），$W_2VW_1^*=V$．
 \end{enumerate}
-共役線形な稠密定義閉作用素 $T\colon\Hil\supset D(T)\to\Hil$（随伴は $\ip\varphi{T\psi}=\ip\psi{T^*\varphi}$ で定める）についても，$\mathcal K$ を共役 Hilbert 空間 $\bar\Hil$（同じ集合に，スカラー倍 $c\cdot\xi=\bar c\xi$ と内積 $\ip\xi\eta_-=\ip\eta\xi$ を入れたもの）とみれば $T$ は線形となり，その線形な随伴は上の $T^*$ に一致するので，(1)--(4) がそのまま成り立つ（$V$ は共役線形，(4) で $\Hil$ 上のユニタリ $W_2$ は $\bar\Hil$ 上のユニタリでもある；またグラフ $\Gamma(T)\subset\Hil\oplus\bar\Hil$ を用いて可閉性・閉包・芯の概念も \chref{ch:12} \S\ref{sec:12-1} の線形の場合と同様に定まる）．
+共役線形な稠密定義閉作用素 $T\colon\Hil\supset D(T)\to\Hil$（随伴は $\ip\varphi{T\psi}=\ip\psi{T^*\varphi}$ で定める）は，共役 Hilbert 空間 $\bar\Hil$（$\Hil$ と同じ集合に，スカラー倍 $c\cdot\xi=\bar c\xi$ と内積 $\ip\xi\eta_-=\ip\eta\xi$ を入れたもの）への線形作用素とみなせ，その随伴は上の $T^*$ に一致するので，(1)--(4) が成り立つ（$V$ は共役線形で，$\Hil$ 上のユニタリ $W_2$ は $\bar\Hil$ 上のユニタリでもある）．可閉性・閉包・芯も，この見方で \chref{ch:12} \S\ref{sec:12-1} のとおりに定める．
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-\item $(a,b)\in\Hil\oplus\mathcal K$ がグラフ $\Gamma(T)$ に直交する $\Leftrightarrow$ すべての $\psi\in D(T)$ で $\ip a\psi+\ip b{T\psi}=0$ $\Leftrightarrow$ $b\in D(T^*)$, $T^*b=-a$．よって $\Gamma(T)^\perp=\{(-T^*k,k)\st k\in D(T^*)\}$．$\Gamma(T)$ は閉なので，$h\in\Hil$ について $(h,0)=(\psi,T\psi)+(-T^*k,k)$ と分解でき，$k=-T\psi\in D(T^*)$, $h=\psi+T^*T\psi$．すなわち $1+T^*T$ は $D(T^*T)$ から $\Hil$ への全射である．$\psi,\varphi\in D(T^*T)$ について $\ip\varphi{T^*T\psi}=\ip{T\varphi}{T\psi}$ なので $T^*T$ は対称で正，$\ip\psi{(1+T^*T)\psi}=\norm\psi^2+\norm{T\psi}^2$ から $1+T^*T$ は単射．$D(T^*T)$ が稠密であること：$g\perp D(T^*T)$ とし $g=(1+T^*T)\psi_0$ と書くと $0=\ip{\psi_0}g=\norm{\psi_0}^2+\norm{T\psi_0}^2$ で $g=0$．
-
-自己共役性：$A=T^*T$ とし $v\in D(A^*)$ とする．$(1+A)u=(1+A^*)v$ となる $u\in D(A)$ をとると，$A\subset A^*$ からすべての $w\in D(A)$ について $\ip{(1+A)w}{v-u}=\ip w{(1+A^*)(v-u)}=0$ で，$1+A$ は全射なので $v=u\in D(A)$．
-
-芯であること：$g\in D(T)$ が $D(T^*T)$ とグラフ内積で直交すれば，$0=\ip g\psi+\ip{Tg}{T\psi}=\ip g{(1+T^*T)\psi}$（$\psi\in D(T^*T)$）で，全射性から $g=0$．
-\item $\psi\in D(T^*T)$ について $\norm{|T|\psi}^2=\ip\psi{T^*T\psi}=\norm{T\psi}^2$．$D(T^*T)$ は $|T|$ の芯でもある（スペクトル定理（\chref{ch:12} 定理~\ref{thm:12-spectral}）により，$\psi\in D(|T|)$ に対し $\psi_n=\1_{[0,n]}(T^*T)\psi\in D(T^*T)$ は $\psi_n\to\psi$, $|T|\psi_n\to|T|\psi$ を満たす）．$D(T^*T)$ 上で $T$ と $|T|$ のグラフノルムは一致し，両者の閉包をとれば $D(T)=D(|T|)$ とノルムの等式を得る．
+\begin{enumerate}[label=(\arabic*)]
+\item $T$ は閉なので，$s(\varphi,\psi)=\ip{T\varphi}{T\psi}$ は $D(T)$ 上の閉形式である（\chref{ch:12} 注意~\ref{rem:12-closed-form}，$c=0$）．対応する自己共役作用素を $A\ge0$ とする．$\psi\in D(A)$ ならば，すべての $\varphi\in D(T)$ で $\ip{T\varphi}{T\psi}=\ip\varphi{A\psi}$ なので $T\psi\in D(T^*)$, $T^*T\psi=A\psi$，すなわち $A\subset T^*T$．$T^*T$ は対称で，自己共役作用素は真の対称拡張をもたないので $A=T^*T$．同じ注意により，$D(A)$ はグラフノルムについて $D(T)$ で稠密である．
+\item $\psi\in D(T^*T)$ について $\norm{|T|\psi}^2=\ip\psi{T^*T\psi}=\norm{T\psi}^2$．$T^*T$ の形式定義域は (1) により $D(T)$ であり，同じ注意により $D((T^*T)^{1/2})=D(|T|)$ でもある．$D(T^*T)$ はそこで稠密なので，ノルムの等式は $D(T)=D(|T|)$ 全体で成り立つ．
 \item $V|T|\psi\defeq T\psi$ は (2) により $\operatorname{Ran}|T|$ 上の等長写像として well-defined で，閉包に延長し，直交補空間上で $0$ とおけばよい．一意性：$T=UP$ ならば $T^*=PU^*$（$U$ は有界）で，$U^*U$ は $\overline{\operatorname{Ran}P}$ への射影なので $U^*UP=P$，したがって $T^*T=P^2$（定義域も $D(P^2)$ に一致する）．正の自己共役作用素 $P$ は関数計算により $P=(P^2)^{1/2}$ を満たすので $P=|T|$，$U$ は $\operatorname{Ran}P$ 上で $U(P\psi)=T\psi$ により定まる．
-\item $W_2TW_1^*=(W_2VW_1^*)(W_1|T|W_1^*)$ で，$W_1|T|W_1^*$ は正の自己共役，$W_2VW_1^*$ はその値域の閉包上で等長でその補空間上で $0$．(3) の一意性から主張を得る．$f(|T|)$ については，ユニタリ同値な自己共役作用素のスペクトル射影がユニタリで移り合うことから従う．
+\item $W_2TW_1^*=(W_2VW_1^*)(W_1|T|W_1^*)$ で，$W_1|T|W_1^*$ は正の自己共役，$W_2VW_1^*$ はその値域の閉包上で等長でその補空間上で $0$．(3) の一意性から主張を得る．$f(|T|)$ については，ユニタリ同値な自己共役作用素のスペクトル射影がユニタリで移り合うことから従う．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{proposition}[Tomita 作用素]\label{prop:16-tomita}\index{Tomitaさようそ@Tomita 作用素}%
 $\Omega$ を $M$ について巡回的かつ分離的とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $S_0x\Omega=x^*\Omega$（$x\in M$）は well-defined な共役線形作用素で可閉である．同様に $F_0x'\Omega=x'^*\Omega$（$x'\in M'$）も可閉で，$F_0\subset S_0^*$．
 \item $S_0$ の閉包 $S$ は単射で $S=S^{-1}$ を満たし，極分解 $S=J\Delta^{1/2}$ をもつ．ここで $\Delta=S^*S$ は正の\textbf{非特異}\index{ひとくい@非特異}（$\ker\Delta=0$）な自己共役作用素（\textbf{モジュラー作用素}\index{もじゅらーさようそ@モジュラー作用素}），$J$ は $J^2=I$ を満たす反ユニタリ（\textbf{モジュラー共役}\index{もじゅらーきょうやく@モジュラー共役}）で，$J\Delta J=\Delta^{-1}$．
 \item $J\Delta^{\ii t}J=\Delta^{\ii t}$（$t\in\R$），$S^*=\Delta^{1/2}J=J\Delta^{-1/2}$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*),listparindent=1em]
 \item 分離性から well-defined．$\ip{x'\Omega}{S_0x\Omega}=\ip{x'\Omega}{x^*\Omega}=\ip{xx'\Omega}\Omega=\ip{x'x\Omega}\Omega=\ip{x\Omega}{F_0x'\Omega}$ なので $F_0\subset S_0^*$．$F_0$ の定義域 $M'\Omega$ は補題~\ref{lem:16-cyclic-separating} により稠密なので，$S_0^*$ は稠密に定義され，\chref{ch:12} 命題~\ref{prop:12-adjoint} と同様に $S_0$ は可閉．$M$ と $M'$ の役割を交換すれば $F_0$ についても同様．
-\item $S_0$ は $M\Omega$ からそれ自身への全単射で $S_0^2=1$ なので，$S_0$ のグラフは成分の入れ替え $(\xi,\eta)\mapsto(\eta,\xi)$ で不変である．閉包をとってもこの不変性は保たれるので，$(\psi,S\psi)\in\Gamma(S)$ ならば $(S\psi,\psi)\in\Gamma(S)$，すなわち $S\psi\in D(S)$, $S^2\psi=\psi$．よって $S$ は単射で $S^{-1}=S$，特に $\operatorname{Ran}S=D(S)$ は稠密．補題~\ref{lem:16-closed-polar} により $S=J\Delta^{1/2}$, $\Delta=S^*S$ であり，$\norm{\Delta^{1/2}\psi}=\norm{S\psi}$ から $\Delta^{1/2}$ は単射，その値域は稠密（自己共役作用素の値域の直交補空間は核）．$J$ は $\overline{\operatorname{Ran}\Delta^{1/2}}=\Hil$ 上で等長で値域は $\overline{\operatorname{Ran}S}=\Hil$ なので反ユニタリ．
+\item $S_0$ は $M\Omega$ からそれ自身への全単射で $S_0^2=1$ なので，$S_0$ のグラフは成分の入れ替え $(\xi,\eta)\mapsto(\eta,\xi)$ で不変である．閉包をとってもこの不変性は保たれるので，$(\psi,S\psi)\in\Gamma(S)$ ならば $(S\psi,\psi)\in\Gamma(S)$，すなわち $S\psi\in D(S)$, $S^2\psi=\psi$．よって $S$ は単射で $S^{-1}=S$，とくに $\operatorname{Ran}S=D(S)$ は稠密．補題~\ref{lem:16-closed-polar} により $S=J\Delta^{1/2}$, $\Delta=S^*S$ であり，$\norm{\Delta^{1/2}\psi}=\norm{S\psi}$ から $\Delta^{1/2}$ は単射，その値域は稠密（自己共役作用素の値域の直交補空間は核）．$J$ は $\overline{\operatorname{Ran}\Delta^{1/2}}=\Hil$ 上で等長で値域は $\overline{\operatorname{Ran}S}=\Hil$ なので反ユニタリ．
 
 $S=S^{-1}$ から $J\Delta^{1/2}=\Delta^{-1/2}J^{-1}=J^{-1}(J\Delta^{-1/2}J^{-1})$．$J\Delta^{-1/2}J^{-1}$ は正の自己共役作用素で，$J^{-1}$ は反ユニタリなので，極分解の一意性（補題~\ref{lem:16-closed-polar}(3)）から $J=J^{-1}$, $\Delta^{1/2}=J\Delta^{-1/2}J$．したがって $J^2=I$, $J\Delta J=\Delta^{-1}$．
-\item 反ユニタリ $J$ と自己共役作用素 $A$ について，$JAJ$ は自己共役で，そのスペクトル射影は $JP_A(\cdot)J$，したがって有界 Borel 関数 $f$ について $Jf(A)J=\bar f(JAJ)$（単関数で確かめ，極限をとる；$J$ の共役線形性から係数が共役になる）．$f(\lambda)=\lambda^{\ii t}$ とすると $J\Delta^{\ii t}J=\overline{(\cdot)^{\ii t}}(\Delta^{-1})=(\Delta^{-1})^{-\ii t}=\Delta^{\ii t}$．$S^*$ については，$\ip\varphi{J\Delta^{1/2}\psi}=\ip{\Delta^{1/2}\psi}{J\varphi}$ が $\psi$ について有界 $\Leftrightarrow$ $J\varphi\in D(\Delta^{1/2})$ であり，そのとき $=\ip\psi{\Delta^{1/2}J\varphi}$ なので $S^*=\Delta^{1/2}J=J(J\Delta^{1/2}J)=J\Delta^{-1/2}$．
+\item 反ユニタリ $J$ と自己共役作用素 $A$ について，$JAJ$ は自己共役で，そのスペクトル射影は $JP_A(\cdot)J$，したがって有界 Borel 関数 $f$ について $Jf(A)J=\bar f(JAJ)$（単関数で確かめ，極限をとる；$J$ の共役線形性から係数が共役になる）．$f(\lambda)=\lambda^{\ii t}$ とすると $J\Delta^{\ii t}J=\overline{(\cdot)^{\ii t}}(\Delta^{-1})=(\Delta^{-1})^{-\ii t}=\Delta^{\ii t}$．$S^*$ については，$\ip\varphi{J\Delta^{1/2}\psi}=\ip{\Delta^{1/2}\psi}{J\varphi}$ が $\psi$ について有界 $\Leftrightarrow$ $J\varphi\in D(\Delta^{1/2})$ であり，そのとき $=\ip\psi{\Delta^{1/2}J\varphi}$ なので $S^*=\Delta^{1/2}J=J(J\Delta^{1/2}J)=J\Delta^{-1/2}$．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -65,10 +61,14 @@ $S=S^{-1}$ から $J\Delta^{1/2}=\Delta^{-1/2}J^{-1}=J^{-1}(J\Delta^{-1/2}J^{-1}
 $J\Omega=\Omega$, $\Delta\Omega=\Omega$，したがって $\Delta^{\ii t}\Omega=\Omega$．
 \end{corollary}
 \begin{proof}
-$S\Omega=\Omega$ かつ $\Omega=F_0\Omega$ なので $\Omega\in D(S^*)$, $S^*\Omega=\Omega$．よって $J\Delta^{1/2}\Omega=\Omega=J\Delta^{-1/2}\Omega$，すなわち $\Delta^{1/2}\Omega=\Delta^{-1/2}\Omega$．スペクトル測度 $\mu_\Omega$ について $\int|\lambda^{1/2}-\lambda^{-1/2}|^2\,\dd\mu_\Omega=0$ なので $\mu_\Omega$ は $\{1\}$ に集中し，$f(\Delta)\Omega=f(1)\Omega$．$J\Omega=J\Delta^{1/2}\Omega=S\Omega=\Omega$．
+$S\Omega=\Omega$ かつ $\Omega=F_0\Omega$ なので $\Omega\in D(S^*)$, $S^*\Omega=\Omega$．よって $J\Delta^{1/2}\Omega=\Omega=J\Delta^{-1/2}\Omega$，すなわち $\Delta^{1/2}\Omega=\Delta^{-1/2}\Omega$．スペクトル測度 $\mu_\Omega$ について
+\[
+\int|\lambda^{1/2}-\lambda^{-1/2}|^2\,\dd\mu_\Omega=0
+\]
+なので $\mu_\Omega$ は $\{1\}$ に集中し，$f(\Delta)\Omega=f(1)\Omega$．$J\Omega=J\Delta^{1/2}\Omega=S\Omega=\Omega$．
 \end{proof}
 
-以下，$\Omega$ は $M$ について巡回的かつ分離的な単位ベクトル（$\norm\Omega=1$）とし，状態 $\omega=\ip\Omega{\cdot\,\Omega}$，$F_0$ の閉包を $F$ と書く．補題~\ref{lem:16-cyclic-separating} により $\Omega$ は $M'$ についても巡回的かつ分離的である．
+以下，$\Omega$ は $M$ について巡回的かつ分離的な単位ベクトルとし，$\omega=\ip\Omega{\cdot\,\Omega}$ とおく．$F_0$ の閉包を $F$ と書く．証明の方針は次のとおりである．$b'\in M'$ と $\lambda>0$ に対し，$(\lambda S+\lambda^{-1}F)a\Omega=b'\Omega$ となる $a\in M$ を見つけ（補題~\ref{lem:16-resolvent}），$a$ を $\Delta^{\ii t}Jb'J\Delta^{-\ii t}$ の $t$ についての積分で表す（命題~\ref{prop:16-integral}）．$\lambda$ を動かすと，Fourier 変換の単射性から $\Delta^{\ii t}Jb'J\Delta^{-\ii t}\in M$ が得られる．
 
 \begin{proposition}[竹崎]\label{prop:16-S-star}
 $S^*=F$．したがって $F=J\Delta^{-1/2}$ であり，$(M',\Omega)$ のモジュラー作用素は $\Delta^{-1}$，モジュラー共役は $J$ である．
@@ -93,7 +93,8 @@ $M$ を von Neumann 環，$\Omega\in\Hil$，$\omega=\ip\Omega{\cdot\,\Omega}$，
 となるものが存在する．
 \end{lemma}
 \begin{proof}
-$|\varphi(x)|=|\varphi(I^*x)|\le\norm x\norm\Omega^2$ なので $\varphi\in M^*$（$M$ はノルム空間）．$a\in M$ について $\theta_a(x)=\lambda\omega(ax)+\lambda^{-1}\omega(xa)$ とおき，$M_{1/2}=\{a\in M\st\norm a\le\frac12\}$，$Q=\{\theta_a\st a\in M_{1/2}\}\subset M^*$ とする．$\Bop(\Hil)$ の閉球は $\sigma$-弱コンパクトで（\chref{ch:09} 命題~\ref{prop:09-operator-topologies}），$\sigma$-弱位相は弱位相より強いので弱コンパクト；$M=M''$ は弱閉なので $M_{1/2}$ は弱位相でコンパクトである．各 $x$ について $\theta_a(x)=\lambda\ip\Omega{ax\Omega}+\lambda^{-1}\ip{x^*\Omega}{a\Omega}$ は $a$ について弱連続なので，$Q$ は弱 * コンパクトな凸集合である．
+$|\varphi(x)|=|\varphi(I^*x)|\le\norm x\norm\Omega^2$ なので $\varphi\in M^*$．$a\in M$ について $\theta_a(x)=\lambda\omega(ax)+\lambda^{-1}\omega(xa)$ とおき，$M_{1/2}=\{a\in M\st\norm a\le\frac12\}$，$Q=\{\theta_a\st a\in M_{1/2}\}\subset M^*$ とする．$\Bop(\Hil)$ の閉球は弱位相でコンパクトで（\chref{ch:09} 命題~\ref{prop:09-operator-topologies}），$M=M''$ は弱閉なので，$M_{1/2}$ は弱コンパクトである．各 $x$ について $\theta_a(x)=\lambda\ip\Omega{ax\Omega}+\lambda^{-1}\ip{x^*\Omega}{a\Omega}$ は $a$ について弱連続なので，$Q$ は弱 * コンパクトな凸集合である．
+
 $\varphi\notin Q$ と仮定すると，\chref{ch:15} 補題~\ref{lem:15-separation} により $h\in M$ で $\Re\varphi(h)>D\defeq\sup_{a\in M_{1/2}}\Re\theta_a(h)$ となるものがある．$h=u|h|$ を極分解（補題~\ref{lem:16-polar}，$u,|h|\in M$）とすると，$u^*h=u^*u|h|=|h|$, $hu^*=u|h|u^*$ なので，$a=\frac12u^*$ について
 \[
 \theta_a(h)=\tfrac12\bigl(\lambda\,\omega(|h|)+\lambda^{-1}\omega(u|h|u^*)\bigr)\ge\omega(|h|)^{1/2}\omega(u|h|u^*)^{1/2}
@@ -130,18 +131,20 @@ $b'\in M'$, $\lambda>0$ とし，$a$ を補題~\ref{lem:16-resolvent} のもの�
 \]
 \end{lemma}
 \begin{proof}
-$\alpha=J\zeta$, $\beta=J\eta$ とおく．$J\mathcal D=\mathcal D$ で（$J\Delta^{\pm1/2}J=\Delta^{\mp1/2}$），$\Delta^{1/2}\zeta=JS\zeta=JSJ\alpha=F\alpha$（$JSJ=\Delta^{1/2}J=F$），同様に $\Delta^{-1/2}\eta=S\beta$, $\Delta^{-1/2}\zeta=S\alpha$, $\Delta^{1/2}\eta=F\beta$．また $\ip\zeta{Jb'J\eta}=\ip{b'\beta}\alpha$（反ユニタリ性）．よって示すべき式は
+$\alpha=J\zeta$, $\beta=J\eta$ とおく．$J\Delta^{\pm1/2}J=\Delta^{\mp1/2}$ から $J\mathcal D=\mathcal D$, $FJ=J\Delta^{-1/2}J=\Delta^{1/2}$, $SJ=\Delta^{-1/2}$（$\mathcal D$ 上）なので，$\Delta^{1/2}\zeta=F\alpha$, $\Delta^{-1/2}\zeta=S\alpha$, $\Delta^{1/2}\eta=F\beta$, $\Delta^{-1/2}\eta=S\beta$．また $\ip\zeta{Jb'J\eta}=\ip{b'\beta}\alpha$（反ユニタリ性）．よって示すべき式は
 \[
 \lambda\ip{F\alpha}{aS\beta}+\lambda^{-1}\ip{S\alpha}{aF\beta}=\ip{b'\beta}\alpha\qquad(\alpha,\beta\in\mathcal D)
 \]
 である．両辺は $(\alpha,S\alpha,F\alpha)$, $(\beta,S\beta,F\beta)$ について連続なので，補題~\ref{lem:16-core} により $\alpha=x\Omega$, $\beta=y\Omega$（$x,y\in M$, $x\Omega,y\Omega\in D(F)$）の場合に示せばよい．$F^*=S$ であり，共役線形作用素の随伴の定義 $\ip\varphi{F\psi}=\ip\psi{S\varphi}$（$\psi\in D(F)$, $\varphi\in D(S)$）を用いると，
+\begin{align*}
+\ip{F\alpha}{aS\beta}&=\overline{\ip{ay^*\Omega}{Fx\Omega}}=\overline{\ip{x\Omega}{S(ay^*\Omega)}}=\overline{\ip{x\Omega}{ya^*\Omega}}=\ip{a^*\Omega}{y^*x\Omega},\\
+\ip{S\alpha}{aF\beta}&=\ip{a^*x^*\Omega}{Fy\Omega}=\ip{y\Omega}{S(a^*x^*\Omega)}=\ip{y\Omega}{xa\Omega}=\ip{x^*y\Omega}{a\Omega}.
+\end{align*}
+$w=y^*x$ とおくと，$a\Omega\in D(F)$ から
 \[
-\ip{F\alpha}{aS\beta}=\overline{\ip{ay^*\Omega}{Fx\Omega}}=\overline{\ip{x\Omega}{S(ay^*\Omega)}}=\overline{\ip{x\Omega}{ya^*\Omega}}=\ip{a^*\Omega}{y^*x\Omega},
+\ip{x^*y\Omega}{a\Omega}=\ip{Sw\Omega}{a\Omega}=\overline{\ip{a\Omega}{Sw\Omega}}=\overline{\ip{w\Omega}{Fa\Omega}}=\ip{Fa\Omega}{w\Omega}.
 \]
-\[
-\ip{S\alpha}{aF\beta}=\ip{a^*x^*\Omega}{Fy\Omega}=\ip{y\Omega}{S(a^*x^*\Omega)}=\ip{y\Omega}{xa\Omega}=\ip{x^*y\Omega}{a\Omega}.
-\]
-$w=y^*x$ とおくと，$a\Omega\in D(F)$ から $\ip{x^*y\Omega}{a\Omega}=\ip{Sw\Omega}{a\Omega}=\overline{\ip{a\Omega}{Sw\Omega}}=\overline{\ip{w\Omega}{Fa\Omega}}=\ip{Fa\Omega}{w\Omega}$．したがって左辺は $\ip{(\lambda S+\lambda^{-1}F)a\Omega}{w\Omega}=\ip{b'\Omega}{y^*x\Omega}=\ip{b'y\Omega}{x\Omega}=\ip{b'\beta}\alpha$．
+したがって左辺は $\ip{(\lambda S+\lambda^{-1}F)a\Omega}{w\Omega}=\ip{b'\Omega}{y^*x\Omega}=\ip{b'y\Omega}{x\Omega}=\ip{b'\beta}\alpha$．
 \end{proof}
 
 \begin{lemma}\label{lem:16-strip}
@@ -151,7 +154,11 @@ f(0)=\int_{-\infty}^\infty\frac{f(\frac12+\ii t)+f(-\frac12+\ii t)}{2\cosh\pi t}
 \]
 \end{lemma}
 \begin{proof}
-$f(z)/\sin\pi z$ は帯の中で $z=0$ にのみ極をもち，留数は $f(0)/\pi$．頂点 $\pm\frac12\pm\ii R$ の長方形の周に留数定理（\chref{ch:04} 定理~\ref{thm:04-residue}）を適用する．$\sin\pi(\frac12+\ii t)=\cosh\pi t$, $\sin\pi(-\frac12+\ii t)=-\cosh\pi t$ なので，右辺（上向き）と左辺（下向き）の寄与の和は $\ii\int_{-R}^R\frac{f(\frac12+\ii t)+f(-\frac12+\ii t)}{\cosh\pi t}\,\dd t$．上下の辺では $|\sin\pi(x\pm\ii R)|\ge\sinh\pi R$ なので寄与は $\to0$．よって $2\pi\ii\cdot f(0)/\pi$ は右辺の $2\ii$ 倍に等しい．
+$f(z)/\sin\pi z$ は帯の中で $z=0$ にのみ極をもち，留数は $f(0)/\pi$．頂点 $\pm\frac12\pm\ii R$ の長方形の周に留数定理（\chref{ch:04} 定理~\ref{thm:04-residue}）を適用する．$\sin\pi(\frac12+\ii t)=\cosh\pi t$, $\sin\pi(-\frac12+\ii t)=-\cosh\pi t$ なので，右辺（上向き）と左辺（下向き）の寄与の和は
+\[
+\ii\int_{-R}^R\frac{f(\frac12+\ii t)+f(-\frac12+\ii t)}{\cosh\pi t}\,\dd t.
+\]
+上下の辺では $|\sin\pi(x\pm\ii R)|\ge\sinh\pi R$ なので寄与は $\to0$．留数定理による値 $2\ii f(0)$ と比べて $2\ii$ で割ればよい．
 \end{proof}
 
 \begin{proposition}\label{prop:16-integral}
@@ -165,7 +172,7 @@ $\Hil_0=\bigcup_{0<c<d<\infty}\1_{[c,d]}(\Delta)\Hil$ は稠密で（$\ker\Delta
 \[
 f(z)=\lambda^{2z}\ip{\Delta^{\bar z}\zeta}{a\Delta^{-z}\eta}
 \]
-は整関数で，帯 $|\Re z|\le\frac12$ の上で有界である（第 1 成分は $\bar z$ について正則，すなわち $z$ について\textbf{反正則}\index{はんせいそく@反正則}であり，内積の第 1 成分の共役線形性により $f$ は $z$ について正則；また $z=\sigma+\ii t$ に対し $\Delta^{\ii t}$ はユニタリなので $\norm{\Delta^{\bar z}\zeta}=\norm{\Delta^\sigma\zeta}$, $\norm{\Delta^{-z}\eta}=\norm{\Delta^{-\sigma}\eta}$ は $|\sigma|\le\frac12$ で一様有界）．$f(0)=\ip\zeta{a\eta}$．$\zeta_t=\Delta^{-\ii t}\zeta$, $\eta_t=\Delta^{-\ii t}\eta\in\Hil_0$ とおくと
+は整関数である（内積は第 1 変数について共役線形なので，$z$ について\textbf{反正則}\index{はんせいそく@反正則}な，すなわち $\bar z$ について正則な $\Delta^{\bar z}\zeta$ との内積は $z$ について正則）．$\Delta^{\ii t}$ はユニタリなので $\norm{\Delta^{\bar z}\zeta}$, $\norm{\Delta^{-z}\eta}$ は $\Re z$ だけで定まり，$f$ は帯 $|\Re z|\le\frac12$ の上で有界である．$f(0)=\ip\zeta{a\eta}$．$\zeta_t=\Delta^{-\ii t}\zeta$, $\eta_t=\Delta^{-\ii t}\eta\in\Hil_0$ とおくと
 \begin{align*}
 f(\tfrac12+\ii t)+f(-\tfrac12+\ii t)&=\lambda^{2\ii t}\bigl(\lambda\ip{\Delta^{1/2}\zeta_t}{a\Delta^{-1/2}\eta_t}+\lambda^{-1}\ip{\Delta^{-1/2}\zeta_t}{a\Delta^{1/2}\eta_t}\bigr)\\
 &=\lambda^{2\ii t}\ip{\zeta}{\Delta^{\ii t}Jb'J\Delta^{-\ii t}\eta}
@@ -174,7 +181,7 @@ f(\tfrac12+\ii t)+f(-\tfrac12+\ii t)&=\lambda^{2\ii t}\bigl(\lambda\ip{\Delta^{1
 \end{proof}
 
 \begin{theorem}[富田--竹崎]\label{thm:16-tomita-takesaki}\index{とみた-たけさきのていり@富田--竹崎の定理}%
-$JMJ=M'$ であり，すべての $t\in\R$ について $\Delta^{\ii t}M\Delta^{-\ii t}=M$．したがって $\sigma_t^\omega(x)\defeq\Delta^{\ii t}x\Delta^{-\ii t}$ は $M$ の $*$-自己同型の一径数群で，各 $x$ について $t\mapsto\sigma_t^\omega(x)$ は強連続，各 $t$ について $\sigma_t^\omega$ は $\sigma$-弱連続である（\textbf{モジュラー自己同型群}\index{もじゅらーじこどうけいぐん@モジュラー自己同型群}）．また $\Delta^{\ii t}M'\Delta^{-\ii t}=M'$（図~\ref{fig:16-tomita-takesaki}）．
+$JMJ=M'$ であり，すべての $t\in\R$ について $\Delta^{\ii t}M\Delta^{-\ii t}=M$．したがって $\sigma_t^\omega(x)\defeq\Delta^{\ii t}x\Delta^{-\ii t}$ は $M$ の $*$-自己同型の一径数群で，各 $x$ について $t\mapsto\sigma_t^\omega(x)$ は強連続（ノルムが一定なので $\sigma$-弱連続でもある），各 $t$ について $\sigma_t^\omega$ は $\sigma$-弱連続である（\textbf{モジュラー自己同型群}\index{もじゅらーじこどうけいぐん@モジュラー自己同型群}）．また $\Delta^{\ii t}M'\Delta^{-\ii t}=M'$（図~\ref{fig:16-tomita-takesaki}）．
 \end{theorem}
 
 \begin{figure}[htbp]
@@ -186,12 +193,11 @@ $JMJ=M'$ であり，すべての $t\in\R$ について $\Delta^{\ii t}M\Delta^{
 ]
   \node[box] (M) at (-2.9, 0) {von Neumann 環 $M$};
   \node[box] (Mp) at (2.9, 0) {可換子 $M'$};
-  \draw[arr] (M.east) to[bend left=18] node[above] {$x\mapsto JxJ$} (Mp.west);
-  \draw[arr] (Mp.west) to[bend left=18] node[below] {$x'\mapsto Jx'J$} (M.east);
-  \draw[arr] ([xshift=5mm]M.north) to[out=70, in=110, looseness=3] node[above] {$\sigma_t^\omega(x)=\Delta^{\ii t}x\Delta^{-\ii t}$} ([xshift=-5mm]M.north);
-  \draw[arr] ([xshift=5mm]Mp.north) to[out=70, in=110, looseness=3] node[above] {$\Delta^{\ii t}x'\Delta^{-\ii t}$} ([xshift=-5mm]Mp.north);
+  \draw[arr, <->] (M.east) -- node[above] {$J(\cdot)J$} (Mp.west);
+  \draw[arr] ([xshift=5mm]M.north) to[out=70, in=110, looseness=3] node[above] {$\sigma_t^\omega=\Delta^{\ii t}(\cdot)\Delta^{-\ii t}$} ([xshift=-5mm]M.north);
+  \draw[arr] ([xshift=5mm]Mp.north) to[out=70, in=110, looseness=3] node[above] {$\Delta^{\ii t}(\cdot)\Delta^{-\ii t}$} ([xshift=-5mm]Mp.north);
 \end{tikzpicture}
-\caption{富田--竹崎の定理（定理~\ref{thm:16-tomita-takesaki}）：モジュラー共役 $J$ は $M$ と $M'$ を反線形に入れ替え，モジュラー群 $\Delta^{\ii t}(\cdot)\Delta^{-\ii t}$ はそれぞれを保つ．}\label{fig:16-tomita-takesaki}
+\caption{富田--竹崎の定理（定理~\ref{thm:16-tomita-takesaki}）．反線形な写像 $J(\cdot)J$ は $M$ と $M'$ を入れ替え，$\Delta^{\ii t}(\cdot)\Delta^{-\ii t}$ はそれぞれを保つ．}\label{fig:16-tomita-takesaki}
 \end{figure}
 \begin{proof}
 $b'\in M'$ を固定し，$X(t)=\Delta^{\ii t}Jb'J\Delta^{-\ii t}$ とおく．$u'\in M'$ をユニタリとし，$\zeta,\eta\in\Hil$ について $k(t)=\bigl(\ip\zeta{X(t)\eta}-\ip{u'^*\zeta}{X(t)u'^*\eta}\bigr)/(2\cosh\pi t)$ とおく．$k$ は連続で可積分である．各 $\lambda>0$ について補題~\ref{lem:16-resolvent} の $a=a_\lambda$ は $M$ に属するので $u'a u'^*=a$ であり，命題~\ref{prop:16-integral} を $(\zeta,\eta)$ と $(u'^*\zeta,u'^*\eta)$ に適用して差をとると，$\lambda=e^{s/2}$ として
@@ -205,16 +211,22 @@ $t=0$ として $JM'J\subset M$ を得る．$(M',\Omega)$ に同じ議論を適�
 最後に，$\sigma_t^\omega$ はユニタリによる共役なので $*$-自己同型であり，$\sigma$-弱連続である（\chref{ch:09} 命題~\ref{prop:09-operator-topologies} の $\sigma$-弱位相はトレースクラスとの対で定まり，$\Tr(\rho\,UxU^*)=\Tr(U^*\rho U\,x)$）．強連続性は $t\mapsto\Delta^{\ii t}$ の強連続性（\chref{ch:12} 定理~\ref{thm:12-stone}）から従う．
 \end{proof}
 
+von Neumann 環 $M$ 上の忠実な正規状態 $\omega$ については，命題~\ref{prop:16-normal-gns} により $\pi_\omega(M)$ は von Neumann 環で，GNS 巡回ベクトル $\Omega_\omega$ は分離的でもある．そこで $\omega$ のモジュラー自己同型群を，これらに定理~\ref{thm:16-tomita-takesaki} を適用して $\sigma_t^\omega(x)=\pi_\omega^{-1}\bigl(\Delta^{\ii t}\pi_\omega(x)\Delta^{-\ii t}\bigr)$ と定める．$*$-同型は増大ネットの上限を保つので，注意~\ref{thm:16-normal-general} により $\pi_\omega$ と $\pi_\omega^{-1}$ は $\sigma$-弱連続であり，$\sigma^\omega$ は $M$ 上でも定理~\ref{thm:16-tomita-takesaki} の意味で $\sigma$-弱連続である．
+
 \begin{example}[有限次元：Gibbs 状態のモジュラー群]\label{ex:16-finite-modular}
 $M=M_n(\C)$ を Hilbert--Schmidt 内積 $\ip\xi\eta=\Tr(\xi^*\eta)$ をもつ $\Hil=M_n(\C)$ 上に左乗法で作用させる．$\rho>0$ を可逆な密度行列，$\Omega=\rho^{1/2}$，$\omega(x)=\ip\Omega{x\Omega}=\Tr(\rho x)$ とする．このとき
-$\Delta\xi=\rho\xi\rho^{-1}$, $J\xi=\xi^*$, $\sigma_t^\omega(x)=\rho^{\ii t}x\rho^{-\ii t}$, $JMJ=\{$右乗法$\}=M'$．
-特に $\rho=e^{-\beta H}/\Tr e^{-\beta H}$（Gibbs 状態）ならば $\sigma_t^\omega=\alpha_{-\beta t}$，ここで $\alpha_t(x)=e^{\ii tH}xe^{-\ii tH}$ は Heisenberg 描像の時間発展（$U(t)=e^{-\ii tH}$）である．\end{example}
+\begin{align*}
+\Delta\xi&=\rho\xi\rho^{-1},&J\xi&=\xi^*,\\
+\sigma_t^\omega(x)&=\rho^{\ii t}x\rho^{-\ii t},&JMJ&=\{\text{右乗法}\}=M'.
+\end{align*}
+とくに $\rho=e^{-\beta H}/\Tr e^{-\beta H}$（Gibbs 状態）ならば $\sigma_t^\omega=\alpha_{-\beta t}$，ここで $\alpha_t(x)=e^{\ii tH}xe^{-\ii tH}$ は Heisenberg 描像の時間発展（$U(t)=e^{-\ii tH}$）である．
+\end{example}
 \begin{proof}
-$x\rho^{1/2}=0\Rightarrow x=0$ と $M\Omega=\Hil$ から $\Omega$ は巡回的かつ分離的．$J$ は反ユニタリ（$\ip{J\xi}{J\eta}=\Tr(\xi\eta^*)=\ip\eta\xi$）で $J^2=I$．$\Delta$ は対称（$\ip\eta{\Delta\xi}=\Tr(\eta^*\rho\xi\rho^{-1})=\Tr((\rho\eta\rho^{-1})^*\xi)=\ip{\Delta\eta}\xi$）かつ正の自己共役作用素（$\ip\xi{\Delta\xi}=\norm{\rho^{1/2}\xi\rho^{-1/2}}_{\mathrm{HS}}^2$；ここで $\norm\eta_{\mathrm{HS}}^2\defeq\ip\eta\eta=\Tr(\eta^*\eta)$ は Hilbert--Schmidt ノルム）であり，$\Delta^{1/2}\xi=\rho^{1/2}\xi\rho^{-1/2}$ である．$J\Delta^{1/2}(x\rho^{1/2})=J(\rho^{1/2}x)=x^*\rho^{1/2}$ なので $S=J\Delta^{1/2}$ で，$S^*S=\Delta^{1/2}J^2\Delta^{1/2}=\Delta$ から極分解の一意性により $\Delta,J$ が定まる．$\Delta^{\ii t}x\Delta^{-\ii t}\xi=\rho^{\ii t}x\rho^{-\ii t}\xi$．$JxJ\xi=\xi x^*$ は右乗法である．
+$\rho^{1/2}$ は可逆なので $\Omega$ は巡回的かつ分離的である．$J\xi=\xi^*$ は反ユニタリ（$\ip{J\xi}{J\eta}=\Tr(\xi\eta^*)=\ip\eta\xi$）で，$\Delta\xi=\rho\xi\rho^{-1}$ は $\ip\xi{\Delta\xi}=\Tr\bigl((\rho^{1/2}\xi\rho^{-1/2})^*\rho^{1/2}\xi\rho^{-1/2}\bigr)>0$（$\xi\ne0$）なので正の自己共役作用素である．同様に $\xi\mapsto\rho^{1/2}\xi\rho^{-1/2}$ も正で，その 2 乗は $\Delta$ なので $\Delta^{1/2}$ に等しい．$J\Delta^{1/2}(x\rho^{1/2})=J(\rho^{1/2}x)=x^*\rho^{1/2}$ から $S=J\Delta^{1/2}$ であり，極分解の一意性によりこの $\Delta,J$ がモジュラー作用素とモジュラー共役である．$\Delta^{\ii t}x\Delta^{-\ii t}\xi=\rho^{\ii t}x\rho^{-\ii t}\xi$ であり，$JxJ\xi=\xi x^*$ は右乗法である．
 \end{proof}
 
 \begin{physics}
-富田--竹崎の定理は，ハミルトニアンを外部から与えなくても，非可換な観測量代数 $M$ と忠実な正規状態 $\omega$ だけから自然な一径数時間発展 $\sigma_t^\omega$ が内在的に定まることを示している（次節 \S\ref{sec:16-7} の KMS 条件および \chref{ch:52} 参照）．さらに代数的場の量子論（\chref{ch:79}）では，真空ベクトルが局所観測量代数に対して巡回的かつ分離的である（Reeh--Schlieder の定理）ため，Rindler くさび領域のモジュラー群が Lorentz ブーストと一致し，モジュラー共役 $J$ が PCT 対称性と結びつく（Bisognano--Wichmann の定理；Unruh 効果の作用素環的基盤）．
+富田--竹崎の定理は，Hamiltonian を外から与えなくても，観測量の代数 $M$ と忠実な正規状態 $\omega$ だけから時間発展 $\sigma_t^\omega$ が定まることを示す．代数的場の量子論（\chref{ch:79}）では，真空ベクトルが局所観測量の代数について巡回的かつ分離的なので（Reeh--Schlieder の定理），この理論を適用できる．Rindler くさび領域ではモジュラー群は Lorentz ブーストであり，モジュラー共役 $J$ は PCT 対称性と結びつく（Bisognano--Wichmann の定理）．
 \end{physics}
 
 

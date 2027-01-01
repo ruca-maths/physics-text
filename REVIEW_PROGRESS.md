@@ -3321,3 +3321,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch16` の Agent 2 から開始
+
+### Batch 163: `ch16/s00.tex`〜`s05.tex`（導入・二重可換子定理・Kaplansky・射影の比較と型・正規状態・接合積．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch16`）
+- **Open Issues (ch16)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8d9951c（`review/claude-ch15` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch16_von_neumann_algebras_modular_theory.tex`)**: 略解込み（28 ページ）・略解なし（27 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 53 行，labels 6；`s02`: 38 行，labels 4；`s03`: 100 行，labels 12；`s04`: 57 行，labels 6；`s05`: 65 行，labels 5）．新設ラベル：`prop:16-infinite-projection`，`prop:16-normal-gns`．削除：`fig:16-factor-types`，`fig:16-crossed-covariance`（定義の再掲で，どこからも引かれていない）
+- **主な修正**: `rem:16-group-measure`：「2 点を分離する可測集合」の仮定が抜けていた／`ch16/s04` の物理の説明：正規でない状態はすべて有限階射影で $0$，は誤り／`thm:16-normal-general`：「本書では使わない」は誤り（`ch79/s05` が使う）．M14 にない Sakai の定理を削った／`ch16/s05`：`ch52`・`ch63` についての誤った記述／非有界作用素のスペクトル射影，I 型因子の可換子の形，無限射影，忠実な正規状態の GNS 表現：後の章が使うのに書かれていなかった → 追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 164: `ch16/s06.tex`〜`s08.tex`・`s99.tex`（富田--竹崎の理論・KMS 条件・Jones 指数・章末．再校閲）【ch16 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch16`）
+- **Open Issues (ch16)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8d9951c（`review/claude-ch15` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch16_von_neumann_algebras_modular_theory.tex`)**: 略解込み（28 ページ）・略解なし（27 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s06`: 240 行，labels 18；`s07`: 129 行，labels 8；`s08`: 79 行，labels 7；`s99`: 60 行，labels 5）
+- **主な修正**: `cex:16-cyclic-not-separating`：「分離的でなければ $S_0$ は定まらない」は一般に偽／`fig:16-jones-spectrum`：$3.820$ は $4\cos^2(\pi/n)$ の値でない／`def:16-subfactor-jones`：可分性の仮定／基本構成 $M_1=(JNJ)'$ の等号，条件付き期待値の正規性：証明を追加／KMS の符号：F43 の $\beta$ との対応を注記／`ex:16-two-level-kms` の略解：$e^{-\beta E}$ の意味／`ex:16-icc` の略解，Reeh--Schlieder とブーストの説明／典拠：Jones の指数定理は M14 になく F25 定理 2.11，II$_1$ 型因子のトレースは Q02 命題 C.149・C.152／文献欄：N09・M13・F44 の内容／`ex:16-s7-two-level`・`ex:16-s8-index-finite`・`ex:16-finite-modular-kms` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch56/s05`・`ch57/s03` のスペクトル射影の参照先を `cor:16-spectral-projections`(3) に．`ch87` の Kosaki 指数は F37 でなく F25 §2.4 にある．指数定理の III 型への拡張の典拠は，F25・F26・F37 に見つからなかった
+- **次セッション開始地点**: `ch46` の Agent 2 から開始
