@@ -1,8 +1,12 @@
 \section{Markov 連鎖}\label{sec:10-6}
 
 \begin{definition}[Markov 連鎖と定常分布]\label{def:10-markov}
-\index{すいいぎょうれつ@推移行列}\index{Markovれんさ@Markov 連鎖}\index{かくりつべくとる@確率ベクトル}\index{ていじょうぶんぷ@定常分布}%
-空でない有限集合 $S$ 上の\textbf{推移行列} $P=(P(x,y))$（$P(x,y)\ge0$, $\sum_yP(x,y)=1$）と初期分布 $\mu$ に対し，確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の過程で $\mathbb P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)$ を満たす確率過程を \textbf{Markov 連鎖}という（存在は Kolmogorov の拡張定理による）．$v(x)\ge0$, $\sum_{x\in S}v(x)=1$ を満たす $v\in\R^S$ を\textbf{確率ベクトル}といい，$\pi P=\pi$ を満たす確率ベクトル $\pi$ を\textbf{定常分布}という．
+\index{すいいぎょうれつ@推移行列}\index{Markovれんさ@Markov 連鎖}\index{かくりつべくとる@確率ベクトル}\index{ていじょうぶんぷ@定常分布}\index{かくりつぎょうれつ@確率行列}\index{Markovせい@Markov 性}%
+空でない有限集合 $S$ 上の\textbf{推移行列}（\textbf{確率行列}）$P=(P(x,y))$（$P(x,y)\ge0$, $\sum_yP(x,y)=1$）と初期分布 $\mu$ に対し，確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の確率過程 $(X_n)_{n\in\N}$ で，すべての $n$ と $x_0,\dots,x_n\in S$ について
+\[
+\mathbb P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)
+\]
+を満たすものを \textbf{Markov 連鎖}という（存在は Kolmogorov の拡張定理による）．条件の確率が正ならば $\mathbb P(X_{n+1}=y\mid X_0=x_0,\dots,X_n=x_n)=P(x_n,y)$ であり，次の状態の分布は現在の状態だけで決まる（\textbf{Markov 性}）．$X_n$ の分布は行ベクトルと行列の積 $\mu P^n$ である．推移行列が歩ごとに異なる場合も，積を $\mu(x_0)P_1(x_0,x_1)\cdots P_n(x_{n-1},x_n)$ に替えて同様に定める．$v(x)\ge0$, $\sum_{x\in S}v(x)=1$ を満たす $v\in\R^S$ を\textbf{確率ベクトル}といい，$\pi P=\pi$ を満たす確率ベクトル $\pi$ を\textbf{定常分布}という．
 \end{definition}
 
 \begin{theorem}[Markov 連鎖の収束定理]\label{thm:10-markov}
@@ -12,11 +16,11 @@
 \]
 \end{theorem}
 \begin{proof}
-任意の $x_0\in S$ に対し $c\le\sum_y P^m(x_0,y)=1$ であり，$c=1$ なら $P^m(x,y)$ は $x$ に依らない確率ベクトル $\pi(y)$ に等しく，主張は自明である．$0<c<1$ とする．確率ベクトル $\nu(y)\defeq\min_xP^m(x,y)/c$ と推移行列 $R(x,y)\defeq(P^m(x,y)-c\,\nu(y))/(1-c)$ を定めると $P^m(x,y)=c\,\nu(y)+(1-c)R(x,y)$ が成り立つ．成分の和 $\sum_{x\in S}\eta(x)=0$ を満たすベクトル $\eta\in\R^S$ について $\eta P^m=(1-c)\eta R$ であり，
+$\kappa(y)\defeq\min_{x\in S}P^m(x,y)$ とおくと $P^m(x,y)-\kappa(y)\ge0$, $\sum_{y\in S}(P^m(x,y)-\kappa(y))=1-c$ であり，とくに $0<c\le1$ である．$\sum_{x\in S}\eta(x)=0$ を満たす $\eta\in\R^S$ について $(\eta P^m)(y)=\sum_{x\in S}\eta(x)(P^m(x,y)-\kappa(y))$ なので
 \[
-\norm{\eta R}_1=\sum_{y\in S}\Bigl|\sum_{x\in S}\eta(x)R(x,y)\Bigr|\le\sum_{x\in S}|\eta(x)|\sum_{y\in S}R(x,y)=\norm\eta_1
+\norm{\eta P^m}_1\le\sum_{x\in S}|\eta(x)|\sum_{y\in S}\bigl(P^m(x,y)-\kappa(y)\bigr)=(1-c)\norm\eta_1
 \]
-なので，確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小率 $1-c$ の縮小写像である．縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つ存在し，$(\pi P)P^m=(\pi P^m)P=\pi P$ より $\pi P$ も $P^m$ の不動点なので一意性から $\pi P=\pi$ である．さらに $n=qm+r$（$q=\lfloor n/m\rfloor,\ 0\le r<m$）と書くと，$\norm{\mu P^r-\pi}_1\le\norm{\mu P^r}_1+\norm\pi_1=2$ と縮小の反復から $\norm{\mu P^n-\pi}_1=\norm{(\mu P^r-\pi)P^{qm}}_1\le2(1-c)^q$ を得る．
+となる．よって確率ベクトルの集合（$\ell^1$ ノルムで完備）上で $\mu\mapsto\mu P^m$ は縮小率 $1-c$ の縮小写像である．縮小写像の原理（\chref{ch:05} 定理~\ref{thm:01-contraction}）により不動点 $\pi$ がただ一つ存在し，$(\pi P)P^m=(\pi P^m)P=\pi P$ より $\pi P$ も $P^m$ の不動点なので一意性から $\pi P=\pi$ である．逆に定常分布は $P^m$ の不動点なので，定常分布は $\pi$ に限る．さらに $n=qm+r$（$q=\lfloor n/m\rfloor,\ 0\le r<m$）と書くと，$\norm{\mu P^r-\pi}_1\le\norm{\mu P^r}_1+\norm\pi_1=2$ と縮小の反復から $\norm{\mu P^n-\pi}_1=\norm{(\mu P^r-\pi)P^{qm}}_1\le2(1-c)^q$ を得る．
 \end{proof}
 
 \begin{definition}[既約性と周期]\label{def:10-irreducible}
@@ -28,7 +32,7 @@
 正の整数の集合 $T$ が加法で閉じていて最大公約数が $1$ ならば，ある $N$ 以上のすべての整数は $T$ に属する．
 \end{lemma}
 \begin{proof}
-$T$ の有限部分集合の最大公約数は単調に減少する正整数なので，ある有限集合 $\{t_1,\dots,t_r\}\subset T$ で $\gcd=1$ となる．$\Z$ のイデアル $\sum_{i=1}^r t_i\Z$ は（除法の原理から）その最小の正元で生成され，それは各 $t_i$ を割り切るので $1$ である．よって $1=\sum_{i=1}^r a_it_i$（$a_i\in\Z$）と書ける．$p\defeq\sum_{a_i>0}a_it_i$, $q\defeq\sum_{a_i<0}|a_i|t_i$ とおくと $p-q=1$ で，$p\in T$，$q\in T\cup\{0\}$ である．$q=0$ ならば $1\in T$ で $T=\{1,2,\dots\}$．$q\ge1$ のとき，任意の整数 $n\ge q(q-1)$ を $n=aq+r$（$0\le r<q$）と書くと $a\ge q-1\ge r$ なので $n=(a-r)q+rp$ であり，$n\ge1$ より $a-r$ と $r$ は同時に $0$ でないため $n\in T$ となる．
+$T$ の有限部分集合を大きくしていくと，最大公約数は増加しない正整数なので，ある有限集合 $\{t_1,\dots,t_s\}\subset T$ で $\gcd=1$ となる．$\Z$ のイデアル $\sum_{i=1}^s t_i\Z$ は一つの正整数で生成され（\chref{ch:07} 定義~\ref{def:07-domain-pid}），それは各 $t_i$ を割り切るので $1$ である．よって $1=\sum_{i=1}^s a_it_i$（$a_i\in\Z$）と書ける．$p\defeq\sum_{a_i>0}a_it_i$, $q\defeq\sum_{a_i<0}|a_i|t_i$ とおくと $p-q=1$ で，$p\in T$，$q\in T\cup\{0\}$ である．$q=0$ ならば $1\in T$ で $T=\{1,2,\dots\}$．$q\ge1$ のとき，任意の整数 $n\ge q(q-1)$ を $n=aq+r$（$0\le r<q$）と書くと $a\ge q-1\ge r$ なので $n=(a-r)q+rp$ であり，$n\ge1$ より $a-r$ と $r$ は同時に $0$ でないため $n\in T$ となる．
 \end{proof}
 
 \begin{proposition}\label{prop:10-primitive}
@@ -38,8 +42,16 @@ $T$ の有限部分集合の最大公約数は単調に減少する正整数な�
 $T_x\defeq\{n\ge1\st P^n(x,x)>0\}$ は $P^{n+n'}(x,x)\ge P^n(x,x)P^{n'}(x,x)$ により加法で閉じ，最大公約数は $1$ なので，補題~\ref{lem:10-numerical-semigroup} によりある $N_x$ 以上のすべての $n$ で $P^n(x,x)>0$ となる．既約性から $P^{n_{xy}}(x,y)>0$ となる $n_{xy}$ をとると，$n\ge N_x+n_{xy}$ で $P^n(x,y)\ge P^{n-n_{xy}}(x,x)P^{n_{xy}}(x,y)>0$．$m\defeq\max_{x,y\in S}(N_x+n_{xy})$ とすればよい．
 \end{proof}
 
+\begin{corollary}[既約な推移行列の定常分布]\label{cor:10-irreducible-stationary}
+有限状態の推移行列 $P$ が既約ならば，定常分布 $\pi$ はただ一つ存在し，すべての $x\in S$ で $\pi(x)>0$ である．
+\end{corollary}
+\begin{proof}
+推移行列 $Q\defeq\frac12(I+P)$ は，$Q^n(x,y)\ge2^{-n}P^n(x,y)$ により既約で，$Q(x,x)\ge\frac12$ により非周期的である．$\pi Q=\pi$ と $\pi P=\pi$ は同値なので，命題~\ref{prop:10-primitive} と定理~\ref{thm:10-markov} を $Q$ に適用すると存在と一意性を得る．$Q^m$ の成分がすべて正ならば $\pi(y)=\sum_{x\in S}\pi(x)Q^m(x,y)>0$ である．
+\end{proof}
+非周期性がなければ $\mu P^n$ は収束するとは限らない（$P=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ では，$(1,0)P^n$ は $(1,0)$ と $(0,1)$ を交互にとる）．
+
 \begin{remark}\label{rem:10-metropolis}
-統計力学の Monte Carlo 法（Metropolis 法）は，Gibbs 分布（後の \chref{ch:50}）を定常分布とする既約かつ非周期的な Markov 連鎖を作り，定理~\ref{thm:10-markov} と命題~\ref{prop:10-primitive} に頼って Gibbs 分布からの標本を得る方法である．
+統計力学の Monte Carlo 法（Metropolis 法）は，Gibbs 分布（後の \chref{ch:50}）を定常分布とする既約かつ非周期的な Markov 連鎖を作り，定理~\ref{thm:10-markov} と命題~\ref{prop:10-primitive} に頼って Gibbs 分布からの標本を得る方法である（演習~\ref{ex:10-s6-detailed}）．
 \end{remark}
 
 \subsection*{\S\ref{sec:10-6} の演習}
@@ -69,12 +81,12 @@ $\pi=(\pi_1,\pi_2)$ に対し $\pi P=\pi$ を解くと $p\pi_1=q\pi_2$ かつ $\
 
 \begin{exercise}\label{ex:10-s6-detailed}
 \index{しょうさいつりあい@詳細つり合い}%
-$\pi(x)P(x,y)=\pi(y)P(y,x)$（\textbf{詳細つり合い}）を満たす確率ベクトル $\pi$ は定常分布であることを示し，すべての $x\in S$ で $\pi(x)>0$ とし，$Q$ を対称な推移行列とするとき，Metropolis 法の推移行列 $P(x,y)=Q(x,y)\min(1,\pi(y)/\pi(x))$（$x\ne y$），$P(x,x)=1-\sum_{y\ne x}P(x,y)$ が詳細つり合いを満たすことを確かめよ．
+$\pi(x)P(x,y)=\pi(y)P(y,x)$（\textbf{詳細つり合い}）を満たす確率ベクトル $\pi$ は定常分布であることを示せ．また，すべての $x\in S$ で $\pi(x)>0$ とし，$Q$ を対称な推移行列とするとき，Metropolis 法の推移行列 $P(x,y)=Q(x,y)\min(1,\pi(y)/\pi(x))$（$x\ne y$），$P(x,x)=1-\sum_{y\ne x}P(x,y)$ が詳細つり合いを満たすことを確かめよ．
 \end{exercise}
 \begin{solution}
-詳細つり合いから $\sum_{x\in S}\pi(x)P(x,y)=\sum_{x\in S}\pi(y)P(y,x)=\pi(y)\sum_{x\in S}P(y,x)=\pi(y)$ となり，$\pi P=\pi$ である．また $P(x,y)\ge0$（$x\ne y$）かつ $\sum_{y\ne x}P(x,y)\le\sum_{y\ne x}Q(x,y)\le1$ より $P(x,x)\ge0$ なので $P$ は推移行列であり，$x\ne y$ に対し
+詳細つり合いを $x$ について足すと $\sum_{x\in S}\pi(x)P(x,y)=\pi(y)\sum_{x\in S}P(y,x)=\pi(y)$ となり，$\pi P=\pi$ である．また $P(x,y)\ge0$（$x\ne y$）かつ $\sum_{y\ne x}P(x,y)\le\sum_{y\ne x}Q(x,y)\le1$ より $P(x,x)\ge0$ なので $P$ は推移行列である．$x\ne y$ に対し
 \[
 \pi(x)P(x,y)=\pi(x)Q(x,y)\min\Bigl(1,\frac{\pi(y)}{\pi(x)}\Bigr)=Q(x,y)\min\bigl(\pi(x),\pi(y)\bigr)
 \]
-は $Q$ の対称性より $x,y$ について対称である（$x=y$ では自明）．よって $P$ は詳細つり合いを満たす．
+は $Q$ の対称性より $x,y$ について対称である（$x=y$ では自明）．
 \end{solution}

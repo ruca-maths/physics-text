@@ -9,8 +9,14 @@ X_n\to X\ \text{（\textbf{確率収束}）}&\defiff\forall\varepsilon>0\quad\ma
 X_n\to X\ \text{（$L^p$ 収束，$p\ge1$）}&\defiff\mathbb E[|X_n-X|^p]\to0,\\
 X_n\Rightarrow X\ \text{（\textbf{分布収束}）}&\defiff\forall g\in C_b(\R^d)\quad\mathbb E[g(X_n)]\to\mathbb E[g(X)].
 \end{align*}
-概収束 $\Rightarrow$ 確率収束 $\Rightarrow$ 分布収束，$L^p$ 収束 $\Rightarrow$ 確率収束が成り立つ（図~\ref{fig:10-convergence-modes}；前二者のうち概収束・$L^p$ 収束から確率収束へは \chref{ch:08} 命題~\ref{prop:08-convergence-modes}．確率収束から分布収束へは，$g\in C_b(\R^d)$ と $\varepsilon>0$ に対し $\mathbb P(|X|>R)<\varepsilon$ となる $R>0$ をとり，$g$ が閉球 $\bar B(0,R+1)$ 上で一様連続であることから $|x|,|y|\le R+1$, $|x-y|<\delta$（$0<\delta<1$）$\Rightarrow|g(x)-g(y)|<\varepsilon$ となる $\delta$ をとると，$|\mathbb E[g(X_n)]-\mathbb E[g(X)]|\le\varepsilon+2\norm g_\infty\bigl(\mathbb P(|X_n-X|\ge\delta)+\mathbb P(|X|>R)\bigr)$ なので $\limsup_{n\to\infty}|\mathbb E[g(X_n)]-\mathbb E[g(X)]|\le\varepsilon(1+2\norm g_\infty)$ となることによる）．
 \end{definition}
+
+\begin{proposition}\label{prop:10-convergence-relations}
+概収束 $\Rightarrow$ 確率収束 $\Rightarrow$ 分布収束，$L^p$ 収束 $\Rightarrow$ 確率収束が成り立つ（図~\ref{fig:10-convergence-modes}）．
+\end{proposition}
+\begin{proof}
+確率収束への含意は，\chref{ch:08} 命題~\ref{prop:08-convergence-modes}(1)(2) を $|X_n-X|$ に適用すればよい．$X_n\to X$（確率収束）で，ある $g\in C_b(\R^d)$ について $\mathbb E[g(X_n)]\not\to\mathbb E[g(X)]$ とすると，部分列 $(n_k)$ と $\varepsilon>0$ で $|\mathbb E[g(X_{n_k})]-\mathbb E[g(X)]|\ge\varepsilon$（すべての $k$）となるものがある．$(X_{n_k})$ は $X$ に概収束する部分列をもつ（同命題 (3)）ので，優収束定理によりその部分列に沿って $\mathbb E[g(X_{n_k})]\to\mathbb E[g(X)]$ となり，矛盾する．
+\end{proof}
 
 \begin{figure}[htbp]
 \centering
@@ -27,7 +33,7 @@ X_n\Rightarrow X\ \text{（\textbf{分布収束}）}&\defiff\forall g\in C_b(\R^
   \draw[arr] (lp.east) -- (pr.south west);
   \draw[arr] (pr.east) -- (di.west);
 \end{tikzpicture}
-\caption{確率変数列の収束概念の包含関係．一般には逆向きはいずれも成り立たず，概収束と $L^p$ 収束の間にも直接の包含関係はない．}\label{fig:10-convergence-modes}
+\caption{確率変数列の収束概念の含意関係．逆向きはいずれも一般には成り立たず，概収束と $L^p$ 収束の間にもどちら向きの含意もない（\chref{ch:08} 例~\ref{ex:08-typewriter}；$\mathbb P(X=\pm1)=\frac12$, $X_n=-X$ なら，分布収束するが確率収束しない）．}\label{fig:10-convergence-modes}
 \end{figure}
 
 \begin{theorem}[Kolmogorov の 0-1 法則]\label{thm:10-zero-one}
@@ -35,24 +41,24 @@ X_n\Rightarrow X\ \text{（\textbf{分布収束}）}&\defiff\forall g\in C_b(\R^
 $X_1,X_2,\dots$ が独立ならば，\textbf{末尾 $\sigma$-代数} $\mathcal T=\bigcap_{n=1}^\infty\sigma(X_n,X_{n+1},\dots)$ の任意の元 $A$（\textbf{末尾事象}）について $\mathbb P(A)\in\{0,1\}$．
 \end{theorem}
 \begin{proof}
-各 $n\ge 1$ について，筒集合の $\pi$-系に命題~\ref{prop:10-independence}(1) を適用すると $\sigma(X_1,\dots,X_n)$ と $\sigma(X_{n+1},\dots)$ は独立である．$A\in\mathcal T\subset\sigma(X_{n+1},\dots)$ なので $A$ は $\sigma(X_1,\dots,X_n)$ と独立であり，したがって $\pi$-系 $\bigcup_{n=1}^\infty\sigma(X_1,\dots,X_n)$ と独立となる．再び命題~\ref{prop:10-independence}(1) により $A$ は $\sigma(X_1,X_2,\dots)$ と独立だが，$A\in\sigma(X_1,X_2,\dots)$ ゆえ自分自身と独立である．よって $\mathbb P(A)=\mathbb P(A\cap A)=\mathbb P(A)^2$ となり，$\mathbb P(A)\in\{0,1\}$．
+各 $n\ge 1$ について，命題~\ref{prop:10-independence}(1) により $\sigma(X_1,\dots,X_n)$ と $\sigma(X_{n+1},X_{n+2},\dots)$ は独立である．$A\in\mathcal T\subset\sigma(X_{n+1},\dots)$ なので $A$ は $\sigma(X_1,\dots,X_n)$ と独立であり，したがって $\pi$-系 $\bigcup_{n=1}^\infty\sigma(X_1,\dots,X_n)$ と独立となる．再び命題~\ref{prop:10-independence}(1) により $A$ は $\sigma(X_1,X_2,\dots)$ と独立だが，$A\in\sigma(X_1,X_2,\dots)$ ゆえ自分自身と独立である．よって $\mathbb P(A)=\mathbb P(A\cap A)=\mathbb P(A)^2$ となり，$\mathbb P(A)\in\{0,1\}$．
 \end{proof}
 
 \begin{theorem}[大数の弱法則]\label{thm:10-wlln}
 \index{たいすうのじゃくほうそく@大数の弱法則}%
-実数値の $X_n\in L^2$ が対ごとに無相関（$j\ne k$ について $\mathbb E[X_jX_k]=\mathbb E[X_j]\mathbb E[X_k]$）で $\mathbb E[X_n]=\mu$, $\mathrm{Var}(X_n)\le C$ ならば，$S_n=X_1+\cdots+X_n$ について $S_n/n\to\mu$（$L^2$ かつ確率収束）．
+実数値の $X_n\in L^2$ が対ごとに無相関で $\mathbb E[X_n]=\mu$, $\mathrm{Var}(X_n)\le C$ ならば，$S_n=X_1+\cdots+X_n$ について $S_n/n\to\mu$（$L^2$ かつ確率収束）．
 \end{theorem}
 \begin{proof}
 $Y_k\defeq X_k-\mu$ とおくと対ごとの無相関性より $j\ne k$ で $\mathbb E[Y_jY_k]=0$ であるから，
 \[
 \mathbb E\Bigl[\Bigl(\frac{S_n}{n}-\mu\Bigr)^2\Bigr]=\frac{1}{n^2}\sum_{k=1}^n\mathrm{Var}(X_k)\le\frac{C}{n}\xrightarrow{n\to\infty}0
 \]
-となり $L^2$ 収束が従う．さらに任意の $\varepsilon>0$ に対し Chebyshev の不等式（命題~\ref{prop:10-inequalities}，$p=2$）から $\mathbb P(|S_n/n-\mu|\ge\varepsilon)\le C/(n\varepsilon^2)\to0$ となるので確率収束する．
+となり，$L^2$ 収束，したがって確率収束が従う．
 \end{proof}
 
 \begin{theorem}[大数の強法則（Etemadi）]\label{thm:10-slln}
 \index{たいすうのきょうほうそく@大数の強法則}%
-$X_1,X_2,\dots$ が同分布で，どの二つも独立（対ごとに独立），$\mathbb E[|X_1|]<\infty$ ならば $S_n/n\to\mathbb E[X_1]$（a.s.）．ここで $S_n=X_1+\cdots+X_n$．
+実数値の $X_1,X_2,\dots$ が同分布で対ごとに独立，$\mathbb E[|X_1|]<\infty$ ならば $S_n/n\to\mathbb E[X_1]$（a.s.）．ここで $S_n=X_1+\cdots+X_n$．
 \end{theorem}
 \begin{proof}
 $X_n=X_n^+-X_n^-$ に分けて $X_n\ge0$ としてよい．$\mu\defeq\mathbb E[X_1]$ とおく．
@@ -68,11 +74,11 @@ $X_n=X_n^+-X_n^-$ に分けて $X_n\ge0$ としてよい．$\mu\defeq\mathbb E[X
 \sum_{k=1}^\infty\frac{\mathrm{Var}(Y_k)}{k^2}
 &\le\sum_{k=1}^\infty\frac{\mathbb E[X_1^2\1_{\{X_1\le k\}}]}{k^2}
 =\mathbb E\Bigl[X_1^2\sum_{k\ge\max(X_1,1)}\frac{1}{k^2}\Bigr]\\
-&\le\mathbb E\Bigl[X_1^2\cdot\frac{2}{\max(X_1,1)}\Bigr]\le 2\mathbb E[X_1]+2<\infty
+&\le\mathbb E\Bigl[X_1^2\cdot\frac{2}{\max(X_1,1)}\Bigr]\le 2\mathbb E[X_1]<\infty
 \end{align*}
 （整数 $m\ge1$ に対し $\sum_{k=m}^\infty k^{-2}\le m^{-2}+\int_m^\infty t^{-2}\,\dd t\le 2/m$ を用いた）．
 
-\emph{(iii) 部分列．} $\alpha>1$, $k(n)\defeq\lfloor\alpha^n\rfloor$ とする．任意の $\varepsilon>0$ に対し，Chebyshev の不等式と対ごとの独立性（$\mathrm{Var}(T_m)=\sum_{j=1}^m\mathrm{Var}(Y_j)$）から
+\emph{(iii) 部分列．} $\alpha>1$, $k(n)\defeq\lfloor\alpha^n\rfloor$ とする．任意の $\varepsilon>0$ に対し，Chebyshev の不等式（命題~\ref{prop:10-inequalities}）と対ごとの独立性（命題~\ref{prop:10-independence}(3)）から
 \begin{align*}
 \sum_{n=1}^\infty\mathbb P\bigl(|T_{k(n)}-\mathbb E[T_{k(n)}]|>\varepsilon k(n)\bigr)
 &\le\varepsilon^{-2}\sum_{n=1}^\infty\sum_{m=1}^{k(n)}\frac{\mathrm{Var}(Y_m)}{k(n)^2}\\
@@ -98,9 +104,9 @@ $k(n+1)/k(n)\to\alpha$ より，固定した $\alpha>1$ に対し確率 $1$ で 
 独立な $X_n$ について $\{\sum X_n\text{ が収束}\}$ と $\{\limsup S_n/n\le c\}$（$S_n=X_1+\cdots+X_n$）は末尾事象であることを確かめよ．
 \end{exercise}
 \begin{solution}
-任意の $N\ge1$ に対し，級数 $\sum_{k=1}^\infty X_k$ の収束性は先頭 $N-1$ 項に依らず $\sum_{k=N}^\infty X_k$ の収束性と一致するから，$\{\sum_{k=1}^\infty X_k\text{ が収束}\}=\{\sum_{k=N}^\infty X_k\text{ が収束}\}\in\sigma(X_N,X_{N+1},\dots)$ である．また
+任意の $N\ge1$ に対し，級数の収束性は先頭の $N-1$ 項によらないから，
 \[
-\frac{S_n}{n}=\frac{1}{n}\sum_{k=1}^{N-1}X_k+\frac{1}{n}\sum_{k=N}^n X_k
+\Bigl\{\sum_{k=1}^\infty X_k\text{ が収束}\Bigr\}=\Bigl\{\sum_{k=N}^\infty X_k\text{ が収束}\Bigr\}\in\sigma(X_N,X_{N+1},\dots)
 \]
-において第 1 項は $n\to\infty$ で $0$ に収束するため，$\limsup_{n\to\infty}S_n/n=\limsup_{n\to\infty}\frac{1}{n}\sum_{k=N}^n X_k$ となり，事象 $\{\limsup S_n/n\le c\}$ もすべての $N\ge1$ で $\sigma(X_N,X_{N+1},\dots)$ に属する．したがって両者とも末尾 $\sigma$-代数 $\mathcal T$ に属する末尾事象である．
+である．また $\frac1n\sum_{k=1}^{N-1}X_k\to0$ なので $\limsup_nS_n/n=\limsup_n\frac1n\sum_{k=N}^nX_k$ であり，$\{\limsup S_n/n\le c\}$ も $\sigma(X_N,X_{N+1},\dots)$ に属する．$N$ は任意なので，両者とも末尾事象である．
 \end{solution}

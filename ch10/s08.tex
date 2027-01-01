@@ -1,6 +1,6 @@
 \section{無限次元の Gauss 測度}\label{sec:10-8}
 
-本節は\textbf{発展節}であり，基礎的な確率論のみを要する場合は初回通読で飛ばしてよい．ここで構成する無限次元 Gauss 測度（Bochner--Minlos の定理と Cameron--Martin の定理）は，後の \chref{ch:78} \S\ref{sec:78-4}（Euclid 自由場の構成，定理~\ref{thm:78-gaussian}）および \chref{ch:85} \S\ref{sec:85-1}（構成的場の量子論）で直接用いられるほか，後の \chref{ch:62} \S\ref{sec:62-3} のボソン Fock 空間と Segal 場の確率論的実現にも繋がる．
+本節は\textbf{発展節}であり，初回は飛ばしてよい．ここで構成する無限次元の Gauss 測度は，後の \chref{ch:78} \S\ref{sec:78-4}（Euclid 自由場）と \chref{ch:85}（構成的場の量子論）で用いる．
 
 \begin{definition}[Gauss Hilbert 空間]\label{def:10-gauss-hilbert}
 \index{ちゅうしんかがうす@中心化 Gauss}\index{GaussHilbertくうかん@Gauss Hilbert 空間}\index{とうせいきかてい@等正規過程}%
@@ -8,20 +8,20 @@
 \end{definition}
 
 \begin{proposition}\label{prop:10-isonormal}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 中心化 Gauss 確率変数の $L^2$ 極限は中心化 Gauss である．
 \item 任意の実 Hilbert 空間 $H$ 上に等正規過程が存在する．$W(h_1),\dots,W(h_n)$ は共分散行列 $(\ip{h_i}{h_j})$ の同時 Gauss 分布をもち，直交する $h,k$ について $W(h),W(k)$ は独立である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\sigma_n^2=\mathbb E[X_n^2]\to\mathbb E[X^2]\eqdef\sigma^2$ であり，$L^2$ 収束は分布収束を導くので，任意の $t\in\R$ で $\mathbb E[e^{\ii tX}]=\lim_{n\to\infty}e^{-\sigma_n^2t^2/2}=e^{-\sigma^2t^2/2}$．
-\item 有限集合 $F\subset H$ について，半正定値行列 $C_F=(\ip hk)_{h,k\in F}$ に対し $C_F^{1/2}Z$（$Z$ は標準正規ベクトル，\chref{ch:02} 定理~\ref{thm:02-svd}(1) の平方根）は共分散行列 $C_F$ の Gauss ベクトルで，その分布は整合的である．Kolmogorov の拡張定理（定理~\ref{thm:10-kolmogorov}）により $\R^H$ 上の過程 $(W(h))_{h\in H}$ を得る．共分散から $\mathbb E[(W(ah+bk)-aW(h)-bW(k))^2]=\norm{ah+bk-(ah+bk)}^2=0$ が従うので線形性が a.s. で成り立つ．独立性は Gauss ベクトルの特性関数が積に分解することと一意性定理（定理~\ref{thm:10-uniqueness}）による．\qedhere
+\item 有限集合 $F\subset H$ について $C_F\defeq(\ip hk)_{h,k\in F}$ は半正定値であり，$F'\subset F$ ならば $N(0,C_F)$ の $\R^{F'}$ への像は $N(0,C_{F'})$ である（系~\ref{cor:10-gauss-vector}(2)）．よって Kolmogorov の拡張定理（定理~\ref{thm:10-kolmogorov}）により $\R^H$ 上の過程 $(W(h))_{h\in H}$ を得る．共分散から $\mathbb E[(W(ah+bk)-aW(h)-bW(k))^2]=\norm{ah+bk-(ah+bk)}^2=0$ が従うので，$W$ は線形かつ等長であり，その像は完備ゆえ閉である．後半は，$W(h_1),\dots,W(h_n)$ の一次結合がすべて中心化 Gauss であることと系~\ref{cor:10-gauss-vector}(2) による．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}\label{rem:10-isonormal-no-hilbert}
-$H$ が無限次元のとき，$W$ を「$H$ に値をとる確率変数 $\omega$ との内積 $W(h)=\ip\omega h$」として実現することはできない：正規直交基底 $e_k$ について $\sum_kW(e_k)^2=\infty$ a.s.（大数の強法則）．Gauss 自由場（後の \chref{ch:78} \S\ref{sec:78-4}, \cite{F46}）ではこのため，場はより大きな空間（超関数の空間）に値をとる確率変数として実現される．その一般的な道具が次の Minlos の定理である．
+$H$ が無限次元のとき，$W$ を「$H$ に値をとる確率変数 $\omega$ との内積 $W(h)=\ip\omega h$」として実現することはできない：正規直交基底 $e_k$ について $\sum_kW(e_k)^2=\infty$ a.s.（大数の強法則）．Gauss 自由場（後の \chref{ch:78} \S\ref{sec:78-4}, \cite{F46}）ではこのため，場はより大きな空間（超関数の空間）に値をとる確率変数として実現される．その道具が Minlos の定理（定理~\ref{thm:10-minlos}）である．
 \end{remark}
 
 \begin{theorem}[Bochner]\label{thm:10-bochner}
@@ -41,12 +41,12 @@ $\varphi\colon\R^d\to\C$ が連続で $\varphi(0)=1$ かつ\textbf{正定値}（
 
 \begin{definition}[急減少数列の空間]\label{def:10-rapid-seq}
 \index{きゅうげんしょうすうれつのくうかん@急減少数列の空間}\index{つつしぐまだいすう@筒 $\sigma$-代数}%
-実数列の空間 $\mathfrak s=\{f=(f_k)_{k\ge1}\st\norm f_m^2\defeq\sum_k(1+k)^{2m}f_k^2<\infty\ \forall m\in\N\}$ にセミノルム $\norm\cdot_m$ で Fréchet 空間の構造を入れる（\chref{ch:09} \S\ref{sec:09-8}）．その連続線形汎関数の空間 $\mathfrak s'$ は $\bigcup_m\{\omega\st\sum_k(1+k)^{-2m}\omega_k^2<\infty\}$（多項式増大の数列）と，$\pair\omega f=\sum\omega_kf_k$ により同一視される．$\mathfrak s'$ には写像 $\omega\mapsto\pair\omega f$ をすべて可測にする $\sigma$-代数（\textbf{筒 $\sigma$-代数}）を入れる．（同一視は \chref{ch:09} 命題~\ref{prop:09-lcs-continuity} の評価式から．）
+実数列の空間 $\mathfrak s=\{f=(f_k)_{k\ge1}\st\norm f_m^2\defeq\sum_k(1+k)^{2m}f_k^2<\infty\ \forall m\in\N\}$ にセミノルム $\norm\cdot_m$ で Fréchet 空間の構造を入れる（\chref{ch:09} \S\ref{sec:09-8}）．その連続線形汎関数の空間 $\mathfrak s'$ は $\bigcup_m\{\omega\st\sum_k(1+k)^{-2m}\omega_k^2<\infty\}$（多項式増大の数列）と，$\pair\omega f=\sum_k\omega_kf_k$ により同一視される（\chref{ch:09} 命題~\ref{prop:09-lcs-continuity} の評価式による）．$\mathfrak s'$ には写像 $\omega\mapsto\pair\omega f$ をすべて可測にする $\sigma$-代数（\textbf{筒 $\sigma$-代数}）を入れる．
 \end{definition}
 
 \begin{theorem}[Minlos]\label{thm:10-minlos}
 \index{Minlosのていり@Minlos の定理}\index{とくせいはんかんすう@特性汎関数}%
-$\mathcal C\colon\mathfrak s\to\C$（実数列の空間 $\mathfrak s$ 上）が連続，正定値，$\mathcal C(0)=1$ ならば，$\mathfrak s'$ 上の確率測度 $\mu$ で，その\textbf{特性汎関数}が $\int_{\mathfrak s'}e^{\ii\pair\omega f}\,\dd\mu(\omega)=\mathcal C(f)$（$f\in\mathfrak s$）となるものがただ一つ存在する．
+$\mathcal C\colon\mathfrak s\to\C$ が連続，正定値（任意の $f_1,\dots,f_n\in\mathfrak s$, $c_1,\dots,c_n\in\C$ について $\sum_{j,k}c_j\bar c_k\mathcal C(f_j-f_k)\ge0$），$\mathcal C(0)=1$ ならば，$\mathfrak s'$ 上の確率測度 $\mu$ で，その\textbf{特性汎関数}が $\int_{\mathfrak s'}e^{\ii\pair\omega f}\,\dd\mu(\omega)=\mathcal C(f)$（$f\in\mathfrak s$）となるものがただ一つ存在する．
 \end{theorem}
 \begin{proof}
 $e_k$ を $k$ 番目の単位数列とする．各 $n$ について $t\mapsto\mathcal C(\sum_{k\le n}t_ke_k)$ は $\R^n$ 上で Bochner の定理（定理~\ref{thm:10-bochner}）の仮定を満たし，得られる測度は整合的なので，Kolmogorov の拡張定理（定理~\ref{thm:10-kolmogorov}）により $\R^{\{1,2,\dots\}}$ 上の確率測度 $\mathbb P$ で，座標 $X_k$ について $\mathbb E[e^{\ii\sum_{k\le n}t_kX_k}]=\mathcal C(\sum_{k\le n}t_ke_k)$ となるものが存在する．
@@ -57,7 +57,7 @@ $\varepsilon>0$ に対し，連続性により $m\in\N$, $\delta>0$ があって
 &=\mathbb E_g\Bigl[1-\Re\mathcal C\Bigl(\lambda\sum_{k=1}^n(1+k)^{-(m+1)}g_ke_k\Bigr)\Bigr]\\
 &\le\varepsilon+\frac{2\lambda^2}{\delta^2}\sum_{k=1}^\infty(1+k)^{-2}.
 \end{align*}
-（ここで $\mathbb E_g\bigl[\norm{\sum_{k=1}^n(1+k)^{-(m+1)}g_ke_k}_m^2\bigr]=\sum_{k=1}^n(1+k)^{2m}(1+k)^{-2(m+1)}\mathbb E[g_k^2]=\sum_{k=1}^n(1+k)^{-2}$ を用いた．）$n\to\infty$（単調収束定理），次に $\lambda\to0$（優収束定理）とすると $\mathbb P(S=\infty)\le\varepsilon$．$\mathfrak s'$ の定義から $\{\omega\notin\mathfrak s'\}\subset\{S=\infty\}$ なので $\mathbb P(\omega\notin\mathfrak s')\le\varepsilon$ がすべての $\varepsilon>0$ で成り立ち（$m$ は $\varepsilon$ に依存してよい），$\mathbb P(\mathfrak s')=1$．$\mathbb P$ を $\mathfrak s'$ に制限したものを $\mu$ とする．
+（ここで $\mathbb E_g\bigl[\norm{\sum_{k=1}^n(1+k)^{-(m+1)}g_ke_k}_m^2\bigr]=\sum_{k=1}^n(1+k)^{-2}$ を用いた．）$n\to\infty$（単調収束定理），次に $\lambda\to0$（優収束定理）とすると $\mathbb P(S=\infty)\le\varepsilon$．$\mathfrak s'$ の定義から $\{\omega\notin\mathfrak s'\}\subset\{S=\infty\}$ なので $\mathbb P(\omega\notin\mathfrak s')\le\varepsilon$ がすべての $\varepsilon>0$ で成り立ち（$m$ は $\varepsilon$ に依存してよい），$\mathbb P(\mathfrak s')=1$．$\mathbb P$ を $\mathfrak s'$ に制限したものを $\mu$ とする．
 
 特性汎関数の等式は，$f\in\mathfrak s$ について $\sum_{k\le n}f_kX_k\to\pair\omega f$（$\omega\in\mathfrak s'$）より優収束定理と $\mathcal C$ の連続性から従う．一意性は特性汎関数が有限次元分布を決め（定理~\ref{thm:10-uniqueness}），筒集合が $\pi$-系をなすこと（Dynkin の定理）による．
 \end{proof}
@@ -70,34 +70,37 @@ $B$ を $\mathfrak s$ 上の連続な半正定値対称双線形形式とする�
 \end{proof}
 
 \begin{remark}\label{rem:10-schwartz-minlos}
-Schwartz 空間 $\Sch(\R^n)$ は Hermite 関数による展開で $\mathfrak s$ と同型な Fréchet 空間であり（後の \chref{ch:13} 定理~\ref{thm:13-hermite} で証明する），したがって Minlos の定理は緩増加超関数の空間 $\Sch'(\R^n)$（後の \chref{ch:13} \S\ref{sec:13-4}）上の測度を与える．Euclid 自由場の測度は $B(f,g)=\ip f{(-\Delta+m^2)^{-1}g}_{L^2}$ に対する $\mu_B$ である（後の \chref{ch:78} 定理~\ref{thm:78-gaussian}）．一般の核型空間（\cite{F15}, \cite{F46} 参照）に対する Minlos の定理も同じ方針で証明される．
+（実数値関数からなる）Schwartz 空間 $\Sch(\R^n)$ は Hermite 関数による展開で $\mathfrak s$ と同型な Fréchet 空間であり（後の \chref{ch:13} 定理~\ref{thm:13-hermite} で証明する），したがって Minlos の定理は緩増加超関数の空間 $\Sch'(\R^n)$（後の \chref{ch:13} \S\ref{sec:13-4}）上の測度を与える．Euclid 自由場の測度は $B(f,g)=\ip f{(-\Delta+m^2)^{-1}g}_{L^2}$ に対する $\mu_B$ である（後の \chref{ch:78} 定理~\ref{thm:78-gaussian}）．
 \end{remark}
 
 \begin{theorem}[Cameron--Martin（積 Gauss 測度の場合）]\label{thm:10-cameron-martin}
 \index{Cameron--Martinのていり@Cameron--Martin の定理}%
 $\mu=\bigotimes_kN(0,\sigma_k^2)$ を $\R^\N$ 上の測度（$\sigma_k>0$），$a\in\R^\N$ とし，$\mu_a$ を平行移動 $x\mapsto x+a$ による像測度とする．
-\begin{enumerate}
-\item $\sum_ka_k^2/\sigma_k^2<\infty$ ならば $\mu_a\ll\mu$ で，$\frac{\dd\mu_a}{\dd\mu}=\lim_n\exp\bigl(\sum_{k\le n}(\frac{a_kx_k}{\sigma_k^2}-\frac{a_k^2}{2\sigma_k^2})\bigr)$（$L^2(\mu)$ 収束）．
+\begin{enumerate}[label=(\arabic*)]
+\item $\sum_ka_k^2/\sigma_k^2<\infty$ ならば $\mu_a\ll\mu$ で，
+\[
+\frac{\dd\mu_a}{\dd\mu}(x)=\lim_{n\to\infty}\exp\Bigl(\sum_{k\le n}\Bigl(\frac{a_kx_k}{\sigma_k^2}-\frac{a_k^2}{2\sigma_k^2}\Bigr)\Bigr)\qquad(L^2(\mu)\text{ 収束}).
+\]
 \item $\sum_ka_k^2/\sigma_k^2=\infty$ ならば $\mu_a\perp\mu$．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $D_n$ を右辺の $n$ 番目の関数とすると，$D_n$ は最初の $n$ 座標の上で $\mu_a$ の $\mu$ に関する密度であり（1 次元の正規密度の比），座標のフィルトレーションに関してマルチンゲールである．さらに $\mathbb E[D_n^2]=\exp\bigl(\sum_{k\le n}a_k^2/\sigma_k^2\bigr)$ は $n$ に関し有界なので，定理~\ref{thm:10-doob}(3) により $D_n\to D$（$L^2$ 収束）．筒集合 $A$（最初の $n_0$ 座標で決まる）について $n\ge n_0$ で $\mu_a(A)=\mathbb E[D_n\1_A]\to\mathbb E[D\1_A]$ であり，Dynkin の定理により $\mu_a=D\mu$ を得る．
 \item $s_n\defeq\bigl(\sum_{k\le n}a_k^2/\sigma_k^2\bigr)^{1/2}$ は $n\to\infty$ で $\infty$ に発散するので，$s_n>0$ となる $n$ について $Z_n\defeq s_n^{-1}\sum_{k\le n}a_kx_k/\sigma_k^2$ とおくと，$\mu$ の下で $Z_n\sim N(0,1)$，$\mu_a$ の下で $Z_n\sim N(s_n,1)$ である．$A_n\defeq\{Z_n>s_n/2\}$ について $\mu(A_n)\to0$, $\mu_a(A_n)\to1$．$\mu(A_{n_j})<2^{-j}$ となる部分列をとり $A\defeq\limsup A_{n_j}$ とすると，Borel--Cantelli の補題により $\mu(A)=0$，一方 $\mu_a(A)\ge\limsup_{j\to\infty}\mu_a(A_{n_j})=1$（\chref{ch:08} 命題~\ref{prop:08-continuity}）となるから $\mu_a\perp\mu$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{remark}\label{rem:10-cameron-martin}
-\index{Cameron-Martinくうかん@Cameron--Martin 空間}%
-等正規過程の言葉では，Gauss 測度を平行移動しても絶対連続性が保たれる方向の全体（\textbf{Cameron--Martin 空間}）は，もとの Hilbert 空間 $H$ そのものであり，測度が集中する空間（「測度の台」；$\mathfrak s'$ のような大きな空間）よりずっと小さい．後の \chref{ch:78} で扱う Gauss 自由場では Cameron--Martin 空間は Sobolev 空間 $H^1$（後の \chref{ch:14} \S\ref{sec:13-7}）であり（\cite{F46}），場の配位を滑らかな関数だけずらす変換は測度を絶対連続に変えるが，場を「典型的な配位」だけずらす変換は測度を特異にする．
+\index{Cameron--Martinくうかん@Cameron--Martin 空間}%
+定理~\ref{thm:10-cameron-martin} の $\mu$ について，平行移動しても絶対連続性が保たれる方向の全体 $\{a\in\R^\N\st\sum_ka_k^2/\sigma_k^2<\infty\}$ を \textbf{Cameron--Martin 空間}という．これは内積 $\sum_ka_kb_k/\sigma_k^2$ で Hilbert 空間になるが，大数の強法則により $\mu$-a.s.\ で $\sum_kx_k^2/\sigma_k^2=\infty$ なので，$\mu$ に関しては零集合である．後の \chref{ch:78} で扱う Gauss 自由場では Cameron--Martin 空間は Sobolev 空間 $H^1$（後の \chref{ch:14} \S\ref{sec:13-7}）である．実際，注意~\ref{rem:10-schwartz-minlos} の $B$ を内積として Hermite 関数の列を正規直交化した $f_k\in\Sch$ をとると，$\pair\phi{f_k}$ は独立な標準正規変数で，$\sum_k\pair g{f_k}^2<\infty$ は $g\in H^1$ と同値である．場を $H^1$ の関数だけずらした測度はもとの測度に関して絶対連続だが，「典型的な配位」だけずらした測度は特異である．
 \end{remark}
 
 \subsection*{\S\ref{sec:10-8} の演習}
 
 \begin{exercise}\label{ex:10-no-lebesgue}
-無限次元可分 Hilbert 空間 $H$ 上に，平行移動不変で，空でない開集合に正の有限な測度を与える Borel 測度は存在しないことを示せ．
+無限次元可分 Hilbert 空間 $H$ 上に，平行移動不変で，空でない有界な開集合に正の有限な測度を与える Borel 測度は存在しないことを示せ．
 \end{exercise}
 \begin{solution}
-正規直交基底 $(e_k)_{k\in\N}$ をとる．開球 $B(\frac12e_k,\frac14)$（$k\in\N$）は，$j\ne k$ で $\norm{\frac12e_j-\frac12e_k}=\frac{\sqrt 2}{2}>\frac12$ より互いに素であり，$x\in B(\frac12e_k,\frac14)$ なら $\norm x<\frac34<1$ よりすべて $B(0,1)$ に含まれる．さらにこれらは平行移動で互いに移り合うので同じ測度 $c>0$ をもつ．よって $\mu(B(0,1))\ge\sum_{k\in\N}c=\infty$ となり，開球の測度が有限であることに矛盾する．
+正規直交基底 $(e_k)_{k\in\N}$ をとる．開球 $B(\frac12e_k,\frac14)$（$k\in\N$）は，$j\ne k$ で $\norm{\frac12e_j-\frac12e_k}=\frac{\sqrt 2}{2}>\frac12$ より互いに素であり，$x\in B(\frac12e_k,\frac14)$ なら $\norm x<\frac34<1$ よりすべて $B(0,1)$ に含まれる．さらにこれらは平行移動で互いに移り合うので同じ測度 $c>0$ をもつ．よって $\mu(B(0,1))\ge\sum_{k\in\N}c=\infty$ となり矛盾する．
 \end{solution}

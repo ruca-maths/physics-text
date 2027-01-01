@@ -3069,3 +3069,66 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch50/s08` の凸関数の連続性の参照先を `prop:01-convex`(2) に，`ch55/s05` に `thm:09-trace`(6) を，`ch25/s02` の「双対対合」を「双対ペアリング」に．`ch13/s01` の `def:13-test-spaces` は `prop:09-lf`(2) を引ける
 - **次セッション開始地点**: `ch10` の Agent 2 から開始
+
+### Batch 151: `ch10/s00.tex`〜`s04.tex`（導入・独立性・Kolmogorov の拡張定理・大数の法則・中心極限定理．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch10`）
+- **Open Issues (ch10)**: 0 件（API で実測確認済み）
+- **Base Commit**: 33b80b4（`ruca-logic` に取り込み済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10_probability.tex`)**: 略解込み（37 ページ）・略解なし（34 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 4 行；`s01`: 95 行，labels 7；`s02`: 49 行，labels 7；`s03`: 112 行，labels 9；`s04`: 133 行，labels 11）．新設ラベル：`prop:10-convergence-relations`，`cor:10-gauss-vector`，`rem:10-portmanteau`
+- **主な修正**: `thm:10-lindeberg` の証明：収束するのは左辺／`ex:10-lindeberg-examples`：一様有界の定数が確率変数になっていた／`thm:10-levy`：上限の評価，全質量 1 と有界連続関数への拡張／`thm:10-slln`：実数値の仮定／`ex:10-s2-coin`：二進区間の全体は $\pi$-系でない／Gauss ベクトルの基本性質と Wick の公式：`ch78` などが使うのに書かれていなかった → 証明つきで追加／Chebyshev・Jensen・有限 Borel 測度の正則性は `ch08` の引用に
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 152: `ch10/s05.tex`〜`s07.tex`（条件付き期待値とマルチンゲール・Markov 連鎖・Brown 運動．再校閲）
+- **実行者**: Claude（ブランチ `review/claude-ch10`）
+- **Open Issues (ch10)**: 0 件（API で実測確認済み）
+- **Base Commit**: 33b80b4（`ruca-logic` に取り込み済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10_probability.tex`)**: 略解込み（37 ページ）・略解なし（34 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 142 行，labels 14；`s06`: 92 行，labels 11；`s07`: 148 行，labels 10）．新設ラベル：`rem:10-cond-elementary`，`cor:10-irreducible-stationary`
+- **主な修正**: `thm:10-cond-exp`・`prop:10-cond-exp-props`：可積分・実数値の仮定と a.s. の断り／`thm:10-levy-upward`：フィルトレーションの仮定／`thm:10-markov`：$X_n$ の分布が $\mu P^n$ であること，定常分布の一意性の理由／`rem:10-bm-kolmogorov`：連続性の根拠の説明が誤り／`rem:10-bm-semigroup`：参照先の節／既約な連鎖の定常分布，Brown 運動の Markov 性，独立な変数を含む条件付き期待値：後の章が使うのに書かれていなかった → 追加／`fig:10-levy-ciesielski`：青線は $X_6$／`ex:10-s5-best` は定理の言い直し → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 153: `ch10/s07b.tex`・`s08.tex`・`s99.tex`（Itô 積分と確率微分方程式・無限次元の Gauss 測度・章末．再校閲）【ch10 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch10`）
+- **Open Issues (ch10)**: 0 件（API で実測確認済み）
+- **Base Commit**: 33b80b4（`ruca-logic` に取り込み済み）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch10_probability.tex`)**: 略解込み（37 ページ）・略解なし（34 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s07b`: 261 行，labels 13；`s08`: 106 行，labels 12；`s99`: 42 行，labels 2）．新設ラベル：`def:10-stopping-time`，`lem:10-ito-stopping`
+- **主な修正**: `thm:10-ito-formula`：一般の場合の根拠に引いた M09 にその内容がない → 章内で証明／`thm:10-ito-integral`(2)：切断 $H\mathbf 1_{|H|\le M}$ は左連続性を壊す／`thm:10-sde-existence`：定数，極限が方程式を満たす理由，一意性／`def:10-local-ito`：連続局所マルチンゲールの定義／`ex:10-ornstein-uhlenbeck`：分散の係数／`rem:10-cameron-martin`：任意の正規直交基底では偽／`ex:10-no-lebesgue`：「有界な」の抜け／文献：F46・F15 に Minlos の定理と Cameron--Martin 空間の記述がない
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch78/s04` の Wick の公式の参照先を `cor:10-gauss-vector`(3) に．`ch08/s04` の索引の読みを統一．`ch53/s04` `cor:53-convergence` は `thm:10-markov` から証明できる
+- **次セッション開始地点**: `ch11` の Agent 2 から開始（同時に実施済み）
