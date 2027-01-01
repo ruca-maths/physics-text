@@ -3405,3 +3405,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch47` の Agent 2 から開始
+
+### Batch 167: `ch47/s00.tex`〜`s04.tex`（導入・接触構造・Darboux と Gray の定理・Legendre 部分多様体・シンプレクティック化．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch47`）
+- **Open Issues (ch47)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7676814（`review/claude-ch46` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch47_contact_geometry_thermodynamics.tex`)**: 略解込み（19 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 21 行；`s01`: 44 行，labels 7；`s02`: 44 行，labels 4；`s03`: 85 行，labels 6；`s04`: 61 行，labels 5）．削除：`fig:47-standard-contact`（`ch17` の図と同じ内容で，どこからも引かれていない）
+- **主な修正**: `ch47/s00`：Legendre 特異点で退化するのは射影であって接空間ではない．単相領域の条件は「Hesse 行列が正定値」／`thm:47-darboux`：`ch34` と同じ Moser の方法の繰り返し → `ch34` の Darboux の定理による短い証明／`prop:47-reeb`：$\mathrm d\alpha$ の核が 1 次元である理由／`prop:47-maxwell-stability`：座標になる範囲の書き方，凹性から出るのは半負定値まで／`lem:47-moser`：未定義の $M$／接触 Hamilton の符号の選び方を注記
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 168: `ch47/s05.tex`・`s06.tex`・`s99.tex`（接触 Hamilton 力学と散逸系・Legendre 変換の幾何学・章末．再校閲）【ch47 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch47`）
+- **Open Issues (ch47)**: 0 件（API で実測確認済み）
+- **Base Commit**: 7676814（`review/claude-ch46` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch47_contact_geometry_thermodynamics.tex`)**: 略解込み（19 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 58 行，labels 5；`s06`: 209 行，labels 11；`s99`: 109 行，labels 6）．新設ラベル：`rem:47-herglotz`，`rem:47-potential-fenchel`
+- **主な修正**: `ex:47-vdw`：尖点の条件 $\partial_T\partial_VP\ne0$，3 葉になる圧力の範囲，等面積則の導き方／`fig:47-vdw-maxwell`：van der Waals の式に合わない概形だった → $T=0.85T_c$ で計算して描き直した／`fig:47-legendre-square`：変換の符号と矢印の向き／`hyp:47-contact-dissipation`：T12 に緩和モデルの記述はない → 方程式で直接示した／Herglotz の変分原理：根拠がなかった → 計算を付けた／空洞放射：付加定数は第三法則で選ぶ／大ポテンシャルの別名「Landau 自由エネルギー」：`ch74` の用法と衝突 → 削除／`rem:47-counter`：具体的な反例／文献欄：シンプレクティック化は T11 でなく C02 命題 11.2／`ex:47-end-counter-noncontact` を自由膨張と Joule--Thomson 効果に差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ex:47-end-counter-noncontact` はラベル名と内容が合わない（他章からの参照はない）
+- **次セッション開始地点**: `ch48` の Agent 2 から開始

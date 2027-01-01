@@ -1,5 +1,21 @@
 \section{接触 Hamilton 力学と散逸系}\label{sec:47-5}
 
+\begin{proposition}[Legendre 部分多様体の保存]\label{prop:47-legendre-preserved}
+接触 Hamilton ベクトル場の流れ $\phi_t$ は（定義される範囲で）Legendre 部分多様体を Legendre 部分多様体に写す．$H$ が Legendre 部分多様体 $L$ 上で $0$ ならば $X_H$ は $L$ に接し，$L$ の点を通る $X_H|_L$ の積分曲線は $X_H$ の積分曲線である．とくに $X_H|_L$ が完備（たとえば $L$ がコンパクト）ならば，すべての $t\in\R$ について $\phi_t(L)=L$ である．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:47-contact-hamiltonian} より $\phi_t^*\alpha=\lambda_t\alpha$（$\lambda_t>0$）であり，$\phi_t$ は微分同相なので，$\alpha|_L=0$ ならば $\alpha|_{\phi_t(L)}=0$ で，次元は $n$ のままである．
+
+後半：$x\in L$, $v\in T_xL$ とする．$\alpha(X_H(x))=-H(x)=0$ から $X_H(x)\in\ker\alpha_x$ であり，$\dd H(v)=0$, $\alpha(v)=0$ から $\dd\alpha(X_H(x),v)=\dd H(v)-(RH)(x)\alpha(v)=0$ である．$T_xL$ は $(\ker\alpha_x,\dd\alpha_x)$ の $n$ 次元の等方部分空間，すなわち Lagrange 部分空間なので（\chref{ch:34} 補題~\ref{lem:34-dimension}），$X_H(x)\in T_xL$．よって $X_H|_L$ は $L$ 上のベクトル場であり，積分曲線についての主張は常微分方程式の解の一意性から従う．完備ならばすべての $t\in\R$ で $\phi_t(L)\subset L$ で，$-t$ に適用して $\phi_t(L)=L$ を得る．
+\end{proof}
+
+\begin{remark}
+\index{じゅんせいてきかてい@準静的過程}%
+熱力学的位相空間で，平衡状態の多様体 $L_U$ 上で $0$ となる $H$ の流れは，$L_U$ 上の状態を $L_U$ 上で動かす．これは平衡状態だけを通る理想化された変化，すなわち\textbf{準静的過程}を表す（\chref{ch:46} \S\ref{sec:46-8} の注意も参照）．
+\end{remark}
+
+$RH\ne0$ のとき，$H$ も接触体積 $\alpha\wedge(\dd\alpha)^n$ も一般には保存されない（命題~\ref{prop:47-contact-hamiltonian}，演習~\ref{ex:47-end-contact-liouville}）．これを使うと，摩擦のある系を記述できる．
+
 \begin{example}[減衰振動子]\label{ex:47-damped}
 $\R^3$（座標 $(z,q,p)$，$\alpha_0=\dd z-p\,\dd q$）上で
 \[
@@ -9,28 +25,34 @@ H(z,q,p)\defeq\frac{p^2}{2m}+\frac k2q^2+\gamma z\qquad(m>0,\ k>0,\ \gamma>0)
 \[
 \dot q=\frac pm,\qquad\dot p=-kq-\gamma p,\qquad\dot z=\frac{p^2}{2m}-\frac k2q^2-\gamma z
 \]
-となり，$(q,p)$ は減衰振動子 $m\ddot q+m\gamma\dot q+kq=0$ に従う．また $\dot H=-\gamma H$ なので $H(t)=H(0)e^{-\gamma t}$．
+となり，$q$ は減衰振動子の方程式 $m\ddot q+m\gamma\dot q+kq=0$ に従う．また $\dot H=-\gamma H$ なので $H(t)=H(0)e^{-\gamma t}$．
 \end{example}
 \begin{proof}
 $H_p=p/m$, $H_q=kq$, $H_z=\gamma$ を代入．$\dot H=-H\cdot RH=-\gamma H$（命題~\ref{prop:47-contact-hamiltonian}）．
 \end{proof}
 
-\begin{hypothesis}[散逸系の接触 Hamilton 記述]\label{hyp:47-contact-dissipation}
-例~\ref{ex:47-damped} のように，ある種の散逸系は接触 Hamilton 系として書ける（作用積分の代わりに微分方程式 $\dot z=L(q,\dot q,z)$ の終端値を停留化する \textbf{Herglotz の変分原理}〔\chref{ch:33} の変分原理の拡張〕から得られる一般化 Euler--Lagrange 方程式と同値）．しかし，
-\begin{enumerate}
-\item 与えられた散逸方程式を接触 Hamilton 系として書く方法は一意でなく，変数 $z$ の物理的意味（作用，エントロピー，散逸したエネルギーなど）はモデルに依存する．
-\item 一般の非平衡熱力学（平衡近傍の線形不可逆過程における輸送係数行列の対称性を述べる \textbf{Onsager の相反関係}，可逆な Hamilton 構造と不可逆な散逸計量を組み合わせる \textbf{GENERIC 形式}など）を接触 Hamilton 力学でどこまで記述できるかは確立していない．
-\end{enumerate}
-したがって本書では，散逸系の接触 Hamilton 記述を\LHyp（モデル化の選択）として位置づける（\RLabel{引用}\cite{T12}）．数学的に確立しているのは，命題~\ref{prop:47-contact-hamiltonian} の接触変換としての性質と，定理~\ref{thm:47-symplectization-lift} の斉次 Hamilton 系との対応である．
-\end{hypothesis}
-
-\begin{proposition}[Legendre 部分多様体の保存]\label{prop:47-legendre-preserved}
-接触 Hamilton ベクトル場の流れ $\phi_t$ は（定義される範囲で）Legendre 部分多様体を Legendre 部分多様体に写す．$H$ が Legendre 部分多様体 $L$ 上で $0$ ならば，$X_H$ は $L$ に接し，$L$ の各点を通る積分曲線は $L$ 内での最大存在区間の間 $L$ にとどまる．さらに $L$ が $M$ の閉部分多様体であり $X_H|_L$ が完備（特に $L$ がコンパクト）ならば，すべての $t\in\R$ について $\phi_t(L)=L$ である．
-\end{proposition}
-\begin{proof}
-命題~\ref{prop:47-contact-hamiltonian} より $\phi_t^*\alpha=\lambda_t\alpha$（$\lambda_t>0$）である．$\phi_t$ は定義域上の微分同相なので次元 $n$ を保ち，$\alpha|_L=0$ ならば $\alpha|_{\phi_t(L)}=0$ となる．後半：$x\in L$ で，$L$ に接する $v\in T_xL$ について $\dd\alpha(X_H(x),v)=\dd H(v)-(RH)(x)\alpha(v)=0$（$H|_L=0$ から $\dd H(v)=0$ かつ $\alpha(v)=0$），また $\alpha(X_H(x))=-H(x)=0$ なので $X_H(x)\in\ker\alpha_x$ で，$T_xL$ と $X_H(x)$ の張る空間は $\dd\alpha_x|_{\ker\alpha_x}$ について等方的．$T_xL$ は $\ker\alpha_x$ の極大等方部分空間，すなわち Lagrange 部分空間（\chref{ch:34} 定義~\ref{def:34-symplectic-vs}；等方部分空間の最大次元 $n$ を達成し，\chref{ch:34} 補題~\ref{lem:34-dimension}）なので $X_H(x)\in T_xL$．よって $X_H$ は $L$ に接し，常微分方程式の解の一意性から $L$ の点を出発する積分曲線は $L$ 内の最大存在区間で $L$ にとどまる．$L$ が閉部分多様体で $X_H|_L$ が完備ならば全 $t\in\R$ で $\phi_t(L)\subset L$ が成り立ち，$-t$ に適用して $\phi_t(L)=L$ を得る．
-\end{proof}
-
-\begin{remark}
-命題~\ref{prop:47-legendre-preserved} は，熱力学的位相空間で平衡状態の多様体 $L_U$ 上で $0$ となる接触 Hamilton 関数が，平衡状態の間の\textbf{準静的過程}（各時刻で平衡多様体 $L_U$ 上にとどまる理想化された可逆な状態変化；\chref{ch:46} \S\ref{sec:46-8} の注意も参照）を生成することを示す．平衡状態の多様体への緩和を接触 Hamilton 流で記述するモデルがある（Mrugała, Bravetti ら；\RLabel{引用}\cite{T12}）．なお，接触 Hamilton 力学は巨視的な緩和・散逸過程を現象論的・幾何学的に表現する枠組みであり，微視的力学からの Boltzmann 方程式・$H$ 定理は後の \chref{ch:53}（\S\ref{sec:53-2}），確率過程からの非平衡 Markov 過程・ゆらぎの定理・線形応答と揺動散逸関係は \chref{ch:53b}（\S\ref{sec:53-4}--\S\ref{sec:53-6}）で扱う．
+\begin{remark}[$z$ と Herglotz の変分原理]\label{rem:47-herglotz}
+\index{Herglotzのへんぶんげんり@Herglotz の変分原理}%
+$L(q,\dot q,z)$ について $p=\partial_{\dot q}L$ が $\dot q$ について解けるとき，$H(z,q,p)\defeq p\dot q-L$ は $\partial_qH=-\partial_qL$, $\partial_zH=-\partial_zL$ を満たすので，接触 Hamilton 方程式は
+\[
+\dot z=L,\qquad\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}+\frac{\partial L}{\partial\dot q}\frac{\partial L}{\partial z}
+\]
+と同値である（例~\ref{ex:47-damped} では $L=\frac m2\dot q^2-\frac k2q^2-\gamma z$）．第 2 式は，$q$ の両端と $z(t_0)$ を固定して，$\dot z=L(q,\dot q,z)$ の解の終端値 $z(t_1)$ を停留にする条件である（\textbf{Herglotz の変分原理}）．実際，$\zeta\defeq\delta z$ は $\dot\zeta=\partial_qL\,\delta q+\partial_{\dot q}L\,\delta\dot q+\partial_zL\,\zeta$, $\zeta(t_0)=0$ を満たすので，$\mu(t)\defeq\exp\bigl(-\int_{t_0}^t\partial_zL\,\dd s\bigr)$ を掛けて積分し，部分積分すると
+\[
+\mu(t_1)\,\zeta(t_1)=\int_{t_0}^{t_1}\mu\Bigl(\frac{\partial L}{\partial q}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}+\frac{\partial L}{\partial\dot q}\frac{\partial L}{\partial z}\Bigr)\delta q\,\dd t .
+\]
+$L$ が $z$ によらなければ $z(t_1)-z(t_0)$ は通常の作用である．
 \end{remark}
+
+\begin{hypothesis}[散逸系の接触 Hamilton 記述]\label{hyp:47-contact-dissipation}
+例~\ref{ex:47-damped} のように，ある種の散逸系は接触 Hamilton 系として書ける（\RLabel{引用}\cite{T12}）．平衡への緩和を表すこともできる：$f\in C^\infty(\R^n)$, $\gamma>0$ に対し，$H\defeq\gamma(z-f(q))$ の接触 Hamilton 方程式は
+\[
+\dot q_i=0,\qquad\dot p_i=-\gamma\bigl(p_i-\partial_if(q)\bigr),\qquad\dot z=-\gamma\bigl(z-f(q)\bigr)
+\]
+なので，どの状態も $q$ を保ったまま Legendre 部分多様体 $j^1f(\R^n)$（命題~\ref{prop:47-one-jet}）へ指数的に近づく．しかし，
+\begin{enumerate}[label=(\arabic*)]
+\item 与えられた散逸方程式を接触 Hamilton 系として書く方法は一意でなく，変数 $z$ の物理的意味（作用，エントロピー，散逸したエネルギーなど）はモデルに依存する．
+\item 非平衡熱力学の既存の枠組み（輸送係数行列の対称性を述べる \textbf{Onsager の相反関係}，可逆な Hamilton 構造と不可逆な散逸計量を組み合わせる \textbf{GENERIC 形式}など）との関係には，本書では立ち入らない．
+\end{enumerate}
+したがって本書では，散逸系の接触 Hamilton 記述を\LHyp（モデル化の選択）として位置づける．微視的な力学や確率過程から不可逆性を導く議論は\chref{ch:53}，\chref{ch:53b}で扱う．
+\end{hypothesis}

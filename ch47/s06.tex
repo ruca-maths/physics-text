@@ -1,140 +1,209 @@
 \section{熱力学ポテンシャルの Legendre 変換の幾何学}\label{sec:47-6}
 
+エントロピーは直接には測れず，実験で制御しやすいのは温度や圧力である．$S$ や $V$ の代わりに $T$ や $P$ を独立変数にとることは，熱力学的位相空間では次の座標変換になる．
+
 \begin{proposition}[Legendre 変換は厳密接触変換]\label{prop:47-legendre-transform}
-$\R^{2n+1}$ 上の写像 $\Phi(z,q,p)\defeq(z-\sum_ip_iq_i,\ p,\ -q)$ は $\Phi^*\alpha_0=\alpha_0$ を満たす厳密接触同相写像である．部分的な変換 $\Phi_I$（$I\subset\{1,\dots,n\}$ に対し $z\mapsto z-\sum_{i\in I}p_iq_i$ とし，$i\in I$ では $(q_i,p_i)\mapsto(p_i,-q_i)$，$i\notin I$ では $(q_i,p_i)\mapsto(q_i,p_i)$ とおくもの）も同様である．
+$I\subset\{1,\dots,n\}$ に対し，$\R^{2n+1}$ 上の写像 $\Phi_I\colon(z,q,p)\mapsto(z',q',p')$ を
+\[
+z'\defeq z-\sum_{i\in I}p_iq_i,\qquad(q'_i,p'_i)\defeq\begin{cases}(p_i,-q_i)&(i\in I)\\(q_i,p_i)&(i\notin I)\end{cases}
+\]
+で定めると，$\Phi_I$ は $\Phi_I^*\alpha_0=\alpha_0$ を満たす厳密接触同相写像である．とくに $I=\{1,\dots,n\}$ のとき $\Phi(z,q,p)=(z-\sum_ip_iq_i,\ p,\ -q)$ である．
 \end{proposition}
 \begin{proof}
-$\Phi^*\alpha_0=\dd(z-\sum p_iq_i)-\sum(-q_i)\dd p_i=\dd z-\sum p_i\dd q_i-\sum q_i\dd p_i+\sum q_i\dd p_i=\alpha_0$．逆写像は $(z',q',p')\mapsto(z'-\sum q'_ip'_i,-p',q')$ で滑らか．$\Phi_I$ についても $\Phi_I^*\alpha_0=\dd(z-\sum_{i\in I}p_iq_i)-\sum_{i\in I}(-q_i)\dd p_i-\sum_{i\notin I}p_i\dd q_i=\alpha_0$ であり，逆写像も $z'=z-\sum_{i\in I}p_iq_i$ と $(q'_i,p'_i)$ について同様に滑らかに定まる．
+$\Phi_I^*\alpha_0=\dd\bigl(z-\sum_{i\in I}p_iq_i\bigr)+\sum_{i\in I}q_i\dd p_i-\sum_{i\notin I}p_i\dd q_i=\dd z-\sum_ip_i\dd q_i=\alpha_0$．逆写像は，$i\in I$ で $(q_i,p_i)=(-p'_i,q'_i)$，$i\notin I$ で $(q_i,p_i)=(q'_i,p'_i)$，$z=z'-\sum_{i\in I}q'_ip'_i$ で与えられ，滑らかである．
 \end{proof}
 
 \begin{theorem}[熱力学ポテンシャル]\label{thm:47-potentials}
 \index{Helmholtzのじゆうえねるぎー@Helmholtz の自由エネルギー}\index{えんたるぴー@エンタルピー}\index{Gibbsのじゆうえねるぎー@Gibbs の自由エネルギー}%
-仕事座標が 1 変数（$m=1$）の単純系（一般の $m$ では $PV$ を $\sum_{k=1}^m P_kV_k$ に置き換える）における基本関係式 $U=U(S,V)$ を考える．写像 $(S,V)\mapsto(T,V)=\bigl(\partial_SU(S,V),V\bigr)$ が像の開集合への微分同相であるとき（各 $V$ について $S\mapsto T=\partial_SU(S,V)$ が開区間への微分同相であるとき），Legendre 部分多様体 $L_U$ は $(T,V)$ でグラフとなり，\textbf{Helmholtz の自由エネルギー}
-\[
-F(T,V)\defeq U-TS\quad(S=S(T,V))
-\]
-について $\partial_TF=-S$, $\partial_VF=-P$．同様に，$(S,V)\mapsto(S,P)=\bigl(S,-\partial_VU(S,V)\bigr)$ が像の開集合への微分同相ならば（各 $S$ について $V\mapsto P=-\partial_VU(S,V)$ が開区間への微分同相ならば）\textbf{エンタルピー} $H(S,P)\defeq U+PV$（\S\ref{sec:47-4}--\S\ref{sec:47-5} の接触 Hamiltonian とは別記号で，熱力学の慣例に従う）で記述され，$\partial_SH=T$, $\partial_PH=V$．また，同時写像 $(S,V)\mapsto(T,P)=\bigl(\partial_SU,-\partial_VU\bigr)$ が像の開集合への微分同相ならば \textbf{Gibbs の自由エネルギー} $G(T,P)\defeq U-TS+PV$ で記述され，$\partial_TG=-S$, $\partial_PG=V$．さらに $T=\partial_SU>0$ のもとで $\partial_S^2U>0$（各 $V$ を固定したときの $\partial_U^2S<0$ と同値であり，$S(U,V)$ の Hesse 行列が負定値ならば成り立つ）のとき $\partial_T^2F<0$ であり，各 $V$ で $T$ の変域が区間ならば $F$ は $T$ について狭義凹である．
+仕事座標が 1 変数（$m=1$）の単純系の基本関係式 $U=U(S,V)$ を考え，$T=\partial_SU>0$, $P=-\partial_VU$ とおく（一般の $m$ では $PV$ を $\sum_{k=1}^mP_kV_k$ に置き換える）．次の各項で，挙げた写像が像の開集合への微分同相ならば，Legendre 部分多様体 $L_U$ は新しい変数についてグラフとなり，ポテンシャルの偏微分は次のようになる．
+\begin{enumerate}[label=(\arabic*)]
+\item $(S,V)\mapsto(T,V)$：\textbf{Helmholtz の自由エネルギー} $F(T,V)\defeq U-TS$ について $\partial_TF=-S$, $\partial_VF=-P$．
+\item $(S,V)\mapsto(S,P)$：\textbf{エンタルピー} $H(S,P)\defeq U+PV$ について $\partial_SH=T$, $\partial_PH=V$（$H$ は熱力学の慣例の記号で，\S\ref{sec:47-4}--\S\ref{sec:47-5} の接触 Hamiltonian とは別のものである）．
+\item $(S,V)\mapsto(T,P)$：\textbf{Gibbs の自由エネルギー} $G(T,P)\defeq U-TS+PV$ について $\partial_TG=-S$, $\partial_PG=V$．
+\end{enumerate}
+(1) の仮定は，各 $V$ について $S\mapsto\partial_SU(S,V)$ が開区間への微分同相ならば満たされる（(2) も同様）．また (1) で $\partial_S^2U>0$（各 $V$ を固定したときの $\partial_U^2S<0$ と同値であり，$S(U,V)$ の Hesse 行列が負定値ならば成り立つ）のとき $\partial_T^2F<0$ であり，各 $V$ で $T$ の変域が区間ならば $F$ は $T$ について狭義凹である．
 \end{theorem}
 \begin{proof}
-$\theta=\dd U-T\dd S+P\dd V=\dd(U-TS)+S\dd T+P\dd V$．$L_U$ 上で $\theta=0$ なので $\dd F=-S\dd T-P\dd V$．$L_U$ が $(T,V)$ でグラフであること（$(S,V)\mapsto(T,V)$ が開集合への微分同相であること）から，$F$ は $(T,V)$ の関数として $\partial_TF=-S$, $\partial_VF=-P$．$H$, $G$ も同様である（$\theta=\dd(U+PV)-T\dd S-V\dd P=\dd(U-TS+PV)+S\dd T-V\dd P$；幾何学的には $F,H,G$ は命題~\ref{prop:47-legendre-transform} の部分 Legendre 変換 $\Phi_{\{1\}}$, $\Phi_{\{2\}}$, $\Phi_{\{1,2\}}$ で $L_U$ を写した像の生成関数にほかならない，命題~\ref{prop:47-one-jet}；また各座標組での 2 階混合偏微分の対称性が命題~\ref{prop:47-maxwell-stability}(1) の Maxwell の関係式を与え，例えば $\partial_P\partial_TG=\partial_T\partial_PG$ から $\partial_PS=-\partial_TV$ を得る）．凹性：$\partial_T^2F=-\partial_TS=-(\partial_ST)^{-1}=-(\partial_S^2U)^{-1}<0$．また，逆関数 $U(S,V)$ の 2 階微分の関係 $\partial_S^2U=-\partial_U^2S/(\partial_US)^3$ と $\partial_US=1/T>0$ から，各 $V$ を固定して $\partial_S^2U>0\iff\partial_U^2S<0$ である．
+接触形式は
+\begin{align*}
+\theta&=\dd(U-TS)+S\,\dd T+P\,\dd V\\
+&=\dd(U+PV)-T\,\dd S-V\,\dd P\\
+&=\dd(U-TS+PV)+S\,\dd T-V\,\dd P
+\end{align*}
+と書き直せる．$L_U$ 上で $\theta=0$ なので，仮定のもとで $F,H,G$ をそれぞれの変数の関数とみれば (1)--(3) を得る（$F,H,G$ は，$\Phi_{\{1\}},\Phi_{\{2\}},\Phi_{\{1,2\}}$ で $L_U$ を写した像に命題~\ref{prop:47-one-jet} を適用して得られる関数にほかならない．ただし $\Phi_{\{2\}},\Phi_{\{1,2\}}$ での変数は $P$ でなく $-P$ である；図~\ref{fig:47-legendre-square}）．
+
+十分条件：各 $V$ で $S\mapsto T$ が単射なので $(S,V)\mapsto(T,V)$ も単射であり，Jacobian $\partial_S^2U$ は $0$ でない．凹性：$\partial_T^2F=-(\partial_TS)_V=-(\partial_S^2U)^{-1}<0$．命題~\ref{prop:47-maxwell-stability}(2) の等式で $\delta V=0$ とすると $\partial_S^2U=-T^3\,\partial_U^2S$ であり，括弧内の同値が従う．
 \end{proof}
 
-\begin{proposition}[化学ポテンシャルを含む大ポテンシャル $\Omega(T,V,\mu)$]\label{prop:47-grand-potential}
-\index{だいぽてんしゃる@大ポテンシャル}%
-物質量 $N$ を含めたエネルギー基本関係式 $U=U(S,V,N)$（\chref{ch:46} 定義~\ref{def:46-chemical-potential}，接触形式 $\theta_{\mathrm{ext}}\defeq\dd U-T\,\dd S+P\,\dd V-\mu\,\dd N$）に対し，$(S,V,N)\mapsto(T,V,\mu)=\bigl(\partial_S U,V,\partial_N U\bigr)$ が像の開集合への微分同相である範囲で，$S,N$ について部分 Legendre 変換した\textbf{大ポテンシャル}（Landau 自由エネルギー）
+\begin{remark}[Fenchel 共役との関係]\label{rem:47-potential-fenchel}
+$S$ の変域が区間で $\partial_S^2U>0$ ならば，$\partial_SU=T$ となる $S$ で $U(S,V)-TS$ は最小となるので，
 \[
-\Omega(T,V,\mu)\defeq U-TS-\mu N=F(T,V,N)-\mu N
+F(T,V)=\min_S\bigl(U(S,V)-TS\bigr),
 \]
-は $\dd\Omega=-S\,\dd T-P\,\dd V-N\,\dd\mu$，すなわち $\partial_T\Omega=-S$，$\partial_V\Omega=-P$，$\partial_\mu\Omega=-N$ を満たす．さらに \chref{ch:46} 命題~\ref{prop:46-gibbs-duhem}(1) の Euler 関係式により $\Omega(T,V,\mu)=-P(T,\mu)V$ である．
-\end{proposition}
-\begin{proof}
-$L_U$ 上では $\dd U=T\,\dd S-P\,\dd V+\mu\,\dd N$ なので，$\dd(U-TS-\mu N)=-S\,\dd T-P\,\dd V-N\,\dd\mu$ が直ちに従う（命題~\ref{prop:47-legendre-transform} の部分変換 $\Phi_{\{1,3\}}$ にあたる）．また \chref{ch:46} 命題~\ref{prop:46-gibbs-duhem}(1) より $U=TS-PV+\mu N$ ゆえ $\Omega=U-TS-\mu N=-PV$ である．
-\end{proof}
-
-\begin{remark}[熱力学ポテンシャルの実験的使い分けと極値原理]\label{rem:47-potential-choice}
-複数の熱力学ポテンシャルを導入する物理的理由は，実験室で制御する独立変数（自然変数）に応じて平衡条件が最小化原理として簡潔に書ける点にある：
-\begin{itemize}
-\item 孤立系（$U,V,N$ 固定）：エントロピー $S(U,V,N)$ が最大（エネルギー表示では $S,V,N$ 固定で $U$ 最小）；
-\item 等温・定積系（熱浴に接触，$T,V,N$ 固定）：Helmholtz 自由エネルギー $F(T,V,N)$ が最小；
-\item 等温・定圧系（大気圧下の化学反応・相転移，$T,P,N$ 固定）：Gibbs 自由エネルギー $G(T,P,N)$ が最小；
-\item 開放系（熱浴と粒子溜に接触，$T,V,\mu$ 固定）：大ポテンシャル $\Omega(T,V,\mu)$ が最小．
-\end{itemize}
+すなわち $T\mapsto-F(T,V)$ は $S\mapsto U(S,V)$ の Fenchel 共役（\chref{ch:09} 定義~\ref{def:09-convex-conjugate}）である．同様に，$\mathrm{Hess}\,U$ が正定値ならば $\partial_V^2F=-(\partial_VP)_T=\frac1{V\kappa_T}>0$（命題~\ref{prop:47-maxwell-stability}(2)）なので，$T$ を固定したときの $V$ の変域が区間ならば $F$ は $V$ について凸で，$G(T,P)=\min_V\bigl(F(T,V)+PV\bigr)$ となる．
 \end{remark}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0, >=stealth, node distance=2.6cm]
-  \node[draw, rounded corners, fill=blue!8, align=center, font=\footnotesize] (U) at (0,2.2) {$U(S,V)$\\$\dd U=T\dd S-P\dd V$};
-  \node[draw, rounded corners, fill=green!8, align=center, font=\footnotesize] (F) at (5.9,2.2) {$F(T,V)=U-TS$\\$\dd F=-S\dd T-P\dd V$};
+\begin{tikzpicture}[>=stealth]
+  \node[draw, rounded corners, fill=blue!8, align=center, font=\footnotesize] (U) at (0,2.3) {$U(S,V)$\\$\dd U=T\dd S-P\dd V$};
+  \node[draw, rounded corners, fill=green!8, align=center, font=\footnotesize] (F) at (6.9,2.3) {$F(T,V)=U-TS$\\$\dd F=-S\dd T-P\dd V$};
   \node[draw, rounded corners, fill=orange!10, align=center, font=\footnotesize] (H) at (0,0) {$H(S,P)=U+PV$\\$\dd H=T\dd S+V\dd P$};
-  \node[draw, rounded corners, fill=red!8, align=center, font=\footnotesize] (G) at (5.9,0) {$G(T,P)=U-TS+PV$\\$\dd G=-S\dd T+V\dd P$};
-  \draw[<->, thick] (U) -- (F) node[midway, above, font=\scriptsize] {$\Phi_{\{1\}}\ (S\leftrightarrow T)$};
-  \draw[<->, thick] (U) -- (H) node[midway, right, font=\scriptsize] {$\Phi_{\{2\}}\ (V\leftrightarrow P)$};
-  \draw[<->, thick] (F) -- (G) node[midway, left, font=\scriptsize] {$\Phi_{\{2\}}\ (V\leftrightarrow P)$};
-  \draw[<->, thick] (H) -- (G) node[midway, below, font=\scriptsize] {$\Phi_{\{1\}}\ (S\leftrightarrow T)$};
+  \node[draw, rounded corners, fill=red!8, align=center, font=\footnotesize] (G) at (6.9,0) {$G(T,P)=U-TS+PV$\\$\dd G=-S\dd T+V\dd P$};
+  \draw[->, thick] (U) -- (F) node[midway, above, font=\scriptsize] {$\Phi_{\{1\}}$} node[midway, below, font=\scriptsize] {$(S,T)\mapsto(T,-S)$};
+  \draw[->, thick] (U) -- (H) node[midway, left, font=\scriptsize] {$\Phi_{\{2\}}$} node[midway, right, font=\scriptsize] {$(V,-P)\mapsto(-P,-V)$};
+  \draw[->, thick] (F) -- (G) node[midway, left, font=\scriptsize] {$\Phi_{\{2\}}$} node[midway, right, font=\scriptsize] {$(V,-P)\mapsto(-P,-V)$};
+  \draw[->, thick] (H) -- (G) node[midway, above, font=\scriptsize] {$\Phi_{\{1\}}$} node[midway, below, font=\scriptsize] {$(S,T)\mapsto(T,-S)$};
 \end{tikzpicture}
-\caption{4 つの熱力学ポテンシャル $U,F,H,G$ を結ぶ部分 Legendre 変換（厳密接触変換 $\Phi_I$）の可換図式．さらに物質量 $N$ を含めて $(S,N)$ について変換すると大ポテンシャル $\Omega(T,V,\mu)$ を得る．}\label{fig:47-legendre-square}
+\caption{熱力学ポテンシャル $U,F,H,G$ と部分 Legendre 変換 $\Phi_I$．$\Phi_{\{1,2\}}$ は $U$ から $G$ への合成である．}\label{fig:47-legendre-square}
 \end{figure}
 
 \begin{example}[理想気体の自由エネルギー]\label{ex:47-ideal-gas-F}
-1 モルの単原子理想気体（\chref{ch:46} 例~\ref{ex:46-ideal-gas-entropy}；ここで $R$ は気体定数であり Reeb ベクトル場とは別記号）で $F(T,V)=\frac32RT-RT\log\bigl(T^{3/2}V\bigr)+cT$（$c$ は定数）．
+1 モルの単原子理想気体（\chref{ch:46} 例~\ref{ex:46-ideal-gas-entropy}；$R$ は気体定数で，Reeb ベクトル場ではない）では
+\[
+F(T,V)=\frac32RT-RT\log\bigl(T^{3/2}V\bigr)+cT\qquad(c\text{ は定数}).
+\]
 \end{example}
 \begin{proof}
 $S=R(\frac32\log U+\log V)+s_0$, $U=\frac32RT$ から $S=R(\frac32\log T+\log V)+s_0'$（$s_0'\defeq s_0+\frac32R\log(\frac32R)$）．$F=U-TS=\frac32RT-RT(\frac32\log T+\log V)-s_0'T$ であり，$c\defeq-s_0'$ とおけば主張の式を得る．確認：$\partial_VF=-\frac{RT}V=-P$．
 \end{proof}
 
+\begin{proposition}[化学ポテンシャルを含む大ポテンシャル $\Omega(T,V,\mu)$]\label{prop:47-grand-potential}
+\index{だいぽてんしゃる@大ポテンシャル}%
+物質量 $N$ を含めたエネルギー基本関係式 $U=U(S,V,N)$（\chref{ch:46} 定義~\ref{def:46-chemical-potential}）に対し，$(S,V,N)\mapsto(T,V,\mu)=\bigl(\partial_S U,V,\partial_N U\bigr)$ が像の開集合への微分同相である範囲で，$S,N$ について部分 Legendre 変換した\textbf{大ポテンシャル}
+\[
+\Omega(T,V,\mu)\defeq U-TS-\mu N=F(T,V,N)-\mu N
+\]
+は $\partial_T\Omega=-S$，$\partial_V\Omega=-P$，$\partial_\mu\Omega=-N$ を満たし，$\Omega(T,V,\mu)=-P(T,\mu)V$ である．
+\end{proposition}
+\begin{proof}
+$\dd U=T\,\dd S-P\,\dd V+\mu\,\dd N$ から $\dd(U-TS-\mu N)=-S\,\dd T-P\,\dd V-N\,\dd\mu$．また\chref{ch:46} 命題~\ref{prop:46-gibbs-duhem}(1) の Euler の関係式 $U=TS-PV+\mu N$ から $\Omega=-PV$ である．$T,P,\mu$ は，$1$ 次斉次な $U$ の偏微分なので $(S,V,N)\mapsto(\lambda S,\lambda V,\lambda N)$ で変わらない．$(T,V,\mu)$ は状態を定めるので $P(T,\lambda V,\mu)=P(T,V,\mu)$（$\lambda>0$），すなわち $P$ は $(T,\mu)$ だけの関数である．
+\end{proof}
+
+\begin{remark}[熱力学ポテンシャルの使い分けと極値原理]\label{rem:47-potential-choice}
+内部の拘束（仕切りの位置，相や反応物の割合など）を外したとき，系は，固定した変数に応じて次の量が最大または最小になる状態へ移る：
+\begin{itemize}
+\item 孤立系（$U,V,N$ 固定）：エントロピー $S$ が最大；
+\item 等温・定積（熱浴に接触，$T,V,N$ 固定）：$F$ が最小；
+\item 等温・定圧（大気圧下の化学反応・相転移など，$T,P,N$ 固定）：$G$ が最小；
+\item 開放系（熱浴と粒子溜に接触，$T,V,\mu$ 固定）：$\Omega$ が最小．
+\end{itemize}
+あとの三つは，系と環境を合わせた全エントロピーが断熱過程で減らないこと（\chref{ch:46} 定義~\ref{def:46-entropy-principle}，命題~\ref{prop:46-multiplicative}）から従う．系の変化 $\Delta U,\Delta V,\Delta N$ に対し，$T,P,\mu$ が一定とみなせる大きな環境のエントロピーは $-(\Delta U+P\Delta V-\mu\Delta N)/T$ だけ変わる．変化の前後で系の温度（$G$ では圧力，$\Omega$ では化学ポテンシャルも）が環境と等しければ，全エントロピーの変化は，$F,G,\Omega$ のうち対応するものの変化の $-1/T$ 倍になる．仕事を取り出す等温過程では，取り出せる仕事は $-\Delta F$ 以下である（\chref{ch:46} 演習~\ref{ex:46-end-maximum-work}）．
+\end{remark}
+
 \begin{example}[van der Waals 気体：Legendre 射影の特異点と Maxwell の等面積則]\label{ex:47-vdw}
-\index{Maxwellのとうめんせきそく@Maxwell の等面積則}%
+\index{Maxwellのとうめんせきそく@Maxwell の等面積則}\index{vanderWaalsきたい@van der Waals 気体}\index{すぴのーだる@スピノーダル}%
 $1$ モルの van der Waals 気体（$a,b>0$，$V>b$，$T>0$）は Helmholtz の自由エネルギー
 \[
 F(T,V)=-RT\log(V-b)-\frac aV-\frac32RT\log T+cT
 \]
-で定義される（$R$ は気体定数，$c$ は定数）．このとき $P(T,V)=-\partial_VF=\frac{RT}{V-b}-\frac a{V^2}$ であり，$S=-\partial_TF$，$U=F+TS$ によって $(\mathcal T,\theta)$ 内の $2$ 次元 Legendre 部分多様体 $L$ が定まる（$\partial_TS=\frac{3R}{2T}>0$ より $(S,V)$ でも局所グラフとなる）．
-\begin{enumerate}
-\item Legendre 射影 $\pi\colon L\to(T,P)$，$(T,V)\mapsto\bigl(T,P(T,V)\bigr)$ の臨界点集合（\textbf{スピノーダル}，Jacobian $(\partial_VP)_T=-\partial_V^2F=0$ の集合）は $T=h(V)\defeq\frac{2a(V-b)^2}{RV^3}$ で与えられ，$V_c\defeq 3b$，$T_c\defeq h(3b)=\frac{8a}{27Rb}$，$P_c\defeq P(T_c,V_c)=\frac{a}{27b^2}$ で $(\partial_VP)_T=(\partial_V^2P)_T=0$ かつ $(\partial_V^3P)_T<0$ となる（尖点；臨界点）．$T>T_c$ では $(\partial_VP)_T<0$ で $\pi$ は開集合 $\{(T,P)\st T>T_c,\ P>0\}$ への大域微分同相となるが，$0<T<T_c$ では $b<V_-(T)<3b<V_+(T)$ なる 2 つの折り目（$\partial_V^2P\ne0$）が現れ，$L$ の像は $(T,P)$ 平面上で $3$ 葉に折り返す．
-\item $0<T<T_c$ のとき，区間 $(V_-,V_+)$ では $\partial_V^2F=-(\partial_VP)_T<0$ となり $V\mapsto F(T,V)$ は凸でない．$P>0$ に対し Legendre--Fenchel 変換 $G(T,P)\defeq\inf_{V>b}\bigl(F(T,V)+PV\bigr)$（後の \chref{ch:49} \S\ref{sec:49-2} 参照）をとると，$P_+\defeq P(T,V_+)>0$ と $P_-\defeq P(T,V_-)$ に対し，一意的な共存圧力 $P_{\mathrm{eq}}(T)\in(\max(0,P_-),P_+)$ と共存体積 $V_l(T)<V_-(T)<V_+(T)<V_g(T)$ が定まり，共通接線の条件（$P(T,V_l)=P(T,V_g)=P_{\mathrm{eq}}$ かつ $G$ の一致）から \textbf{Maxwell の等面積則}
+で定義される（$R$ は気体定数，$c$ は定数）．$b$ は分子の大きさのために使えない体積を，$a$ は分子間の引力を表し，$a=b=0$ とすると例~\ref{ex:47-ideal-gas-F} になる（定数 $c$ は $\frac32R$ だけずれる）．このとき $P(T,V)=-\partial_VF=\frac{RT}{V-b}-\frac a{V^2}$ であり，$S=-\partial_TF$，$U=F+TS$ によって $(\mathcal T,\theta)$ 内の $2$ 次元 Legendre 部分多様体 $L$ が定まる（$\partial_TS=\frac{3R}{2T}>0$ より $(S,V)$ でも局所グラフとなる）．
+\begin{enumerate}[label=(\arabic*)]
+\item Legendre 射影 $\pi\colon L\to(T,P)$，$(T,V)\mapsto\bigl(T,P(T,V)\bigr)$ の臨界点集合（\textbf{スピノーダル}，Jacobian $(\partial_VP)_T=-\partial_V^2F=0$ の集合）は
+\[
+T=h(V)\defeq\frac{2a(V-b)^2}{RV^3}
+\]
+で与えられる．
+\[
+V_c\defeq 3b,\qquad T_c\defeq h(3b)=\frac{8a}{27Rb},\qquad P_c\defeq P(T_c,V_c)=\frac{a}{27b^2}
+\]
+とおくと，$(T_c,V_c)$ では $(\partial_VP)_T=(\partial_V^2P)_T=0$，$(\partial_V^3P)_T<0$，$\partial_T\partial_VP\ne0$ となる（尖点；臨界点）．$T>T_c$ の部分では $(\partial_VP)_T<0$ で，$\pi$ はこの部分から開集合 $\{(T,P)\st T>T_c,\ P>0\}$ への微分同相である．$0<T<T_c$ では $b<V_-(T)<3b<V_+(T)$ なる二つの折り目（$\partial_V^2P\ne0$）が現れる．
+\item $0<T<T_c$ とし，$P_\pm\defeq P(T,V_\pm(T))$ とおく．区間 $(V_-,V_+)$ では $\partial_V^2F=-(\partial_VP)_T<0$ なので，$V\mapsto F(T,V)$ は凸でなく，安定性の条件 $\kappa_T>0$（命題~\ref{prop:47-maxwell-stability}(2)）が破れる．$P_-<P_+$，$P_+>0$ であり，$\max(0,P_-)<P<P_+$ ならば $P(T,V)=P$ は三つの解をもち（$L$ の像は 3 葉に重なる），$V<V_-$ の解 $V_l$ を液相，$V>V_+$ の解 $V_g$ を気相とよぶ．このとき，ある $P_{\mathrm{eq}}(T)\in(\max(0,P_-),P_+)$ がただ一つあって，Legendre--Fenchel 変換
+\[
+G(T,P)\defeq\inf_{V>b}\bigl(F(T,V)+PV\bigr)\qquad(P>0)
+\]
+の下限は，$P>P_{\mathrm{eq}}$ では液相だけで，$P<P_{\mathrm{eq}}$ では気相だけで，$P=P_{\mathrm{eq}}$ では両方でとられる．$P=P_{\mathrm{eq}}$ での解 $V_l(T)<V_g(T)$ について \textbf{Maxwell の等面積則}
 \[
 \int_{V_l(T)}^{V_g(T)}\bigl(P(T,V)-P_{\mathrm{eq}}(T)\bigr)\,\dd V=0
 \]
-が成り立つ．共存曲線 $P=P_{\mathrm{eq}}(T)$ 上で $G(T,P)$ は連続であるが $\partial_PG=V$ が $V_l$ から $V_g$ へ不連続に跳躍する（\textbf{1 次相転移}）．
+が成り立つ（図~\ref{fig:47-vdw-maxwell}(b)）．$G(T,\cdot)$ は連続であるが，$\partial_PG=V$ は $P=P_{\mathrm{eq}}(T)$ で $V_g(T)$ から $V_l(T)$ へ跳ぶ（\textbf{1 次相転移}）．
 \end{enumerate}
 \end{example}
 \begin{proof}
-(1) $\partial_VP(T,V)=-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}=\frac{R(h(V)-T)}{(V-b)^2}$ の符号は $h(V)-T$ と一致する．$h'(V)=\frac{2a(V-b)(3b-V)}{RV^4}$ より $h$ は $(b,3b]$ で狭義単調増加（$h(b)=0$，$h(3b)=T_c$），$[3b,\infty)$ で狭義単調減少（$\lim_{V\to\infty}h(V)=0$）である．$T=T_c$ では $2a(V-b)^2-RT_cV^3=-\frac{2a}{27b}(V-3b)^2(4V-3b)$ となるため（$4V-3b>b>0$），$V=3b$ が唯一の零点かつ $(\partial_VP)_T=(\partial_V^2P)_T=0$，$(\partial_V^3P)_T=-\frac{a}{81b^5}<0$ を満たす．$T>T_c$ では $h(V)-T<0$ より $(\partial_VP)_T<0$ であり，$\lim_{V\downarrow b}P=+\infty$，$\lim_{V\to\infty}P=0$ なので $(T,V)\mapsto(T,P)$ は $\{(T,P)\st T>T_c,\ P>0\}$ への微分同相である．$0<T<T_c$ では $h(V)=T$ の解が $b<V_-<3b<V_+$ の 2 つあり，そこで $h'(V_\pm)\ne0$ から $\partial_V^2P(T,V_\pm)\ne0$ である．
-
-(2) $P_+=P(T,V_+)=\frac{2a(V_+-b)}{V_+^3}-\frac{a}{V_+^2}=\frac{a(V_+-2b)}{V_+^3}>0$（$V_+>3b$ より）．$P>0$ では $F(T,V)+PV$ が $V\downarrow b$ および $V\to\infty$ で $+\infty$ に発散するため，最小値は $\partial_V(F+PV)=P-P(T,V)=0$ かつ $\partial_V^2F=-(\partial_VP)_T\ge0$ を満たす臨界点のみでとられる．$P\in(\max(0,P_-),P_+)$ に対し，液相枝 $(b,V_-)$ と気相枝 $(V_+,\infty)$ にそれぞれ一意的な解 $V_l(P)<V_-<V_+<V_g(P)$ があり，$G_\alpha(P)\defeq F(T,V_\alpha(P))+PV_\alpha(P)$（$\alpha\in\{l,g\}$）とおくと $\frac{\dd G_\alpha}{\dd P}=V_\alpha(P)$ である．$P\uparrow P_+$ の極限では $P(T,V)<P_+$（$V\in(V_1,V_+)$，ただし $V_1<V_-$ は $P(T,V_1)=P_+$）なので $G_g(P_+)-G_l(P_+)=\int_{V_1}^{V_+}(P_+-P(T,V))\,\dd V>0$．一方 $P_->0$ のときは $P\downarrow P_-$ で同様に $G_g(P_-)-G_l(P_-)<0$，$P_-\le0$ のときは $P\downarrow0$ で $G_g(P)\to-\infty$ 一方 $G_l(P)$ は有界なので $G_g(P)-G_l(P)<0$．$\frac{\dd}{\dd P}(G_g-G_l)=V_g-V_l>0$（狭義単調増加）により $G_g=G_l$ となる一意の $P_{\mathrm{eq}}(T)>0$ が定まる．このとき $G(T,P)=\min(G_l(P),G_g(P))$ で，$G_l(P_{\mathrm{eq}})=G_g(P_{\mathrm{eq}})$ は $F(T,V_g)-F(T,V_l)=-P_{\mathrm{eq}}(V_g-V_l)$ すなわち $\int_{V_l}^{V_g}(P(T,V)-P_{\mathrm{eq}})\,\dd V=0$ と同値である．
+\begin{enumerate}[label=(\arabic*)]
+\item 微分すると
+\begin{align*}
+\partial_VP(T,V)&=-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}=\frac{R\,(h(V)-T)}{(V-b)^2},\\
+h'(V)&=\frac{2a(V-b)(3b-V)}{RV^4}
+\end{align*}
+である．よって $h$ は $(b,3b]$ で $0$ から $T_c$ まで狭義単調増加，$[3b,\infty)$ で $T_c$ から $0$ まで狭義単調減少である．$h(3b)=T_c$, $h'(3b)=0$, $h''(3b)=-\frac{4a}{81Rb^3}$ から，$(T_c,V_c)$ で $(\partial_VP)_T=(\partial_V^2P)_T=0$ であり，
+\[
+(\partial_V^3P)_T=\frac{Rh''(3b)}{4b^2}=-\frac a{81b^5}<0,\qquad\partial_T\partial_VP=-\frac R{4b^2}\ne0
+\]
+となる．$T>T_c$ では $(\partial_VP)_T<0$ であり，$V\downarrow b$ で $P\to+\infty$，$V\to\infty$ で $P\to0$ なので，$\pi$ は $\{T>T_c,\ P>0\}$ への微分同相である．$0<T<T_c$ では $h(V)=T$ の解が $b<V_-<3b<V_+$ の二つあり，$h'(V_\pm)\ne0$ から $\partial_V^2P(T,V_\pm)\ne0$ である．
+\item (1) の符号から，$P(T,\cdot)$ は $(b,V_-]$ で $+\infty$ から $P_-$ まで減少，$[V_-,V_+]$ で $P_+$ まで増加，$[V_+,\infty)$ で $0$ まで減少する（いずれも狭義）．よって $P_-<P_+$，$P_+>0$ であり，解は三つである．$P>0$ では $F(T,V)+PV$ は $V\downarrow b$ と $V\to\infty$ で $+\infty$ に発散するので，下限は極小点でとられる．$V$ による微分は $P-P(T,V)$ なので，極小点は，$P\ge P_+$ では液相側の解 $V_l(P)$ だけ，$0<P\le P_-$ では気相側の解 $V_g(P)$ だけ，その間では $V_l(P)$ と $V_g(P)$ の二つである．二つあるとき $G_\alpha(P)\defeq F(T,V_\alpha(P))+PV_\alpha(P)$（$\alpha\in\{l,g\}$）とおくと，$\partial_VF=-P(T,V)$ から
+\[
+\frac{\dd G_\alpha}{\dd P}=V_\alpha(P),\qquad G_g-G_l=\int_{V_l(P)}^{V_g(P)}\bigl(P-P(T,V)\bigr)\,\dd V
+\]
+なので，$G_g-G_l$ は $P$ について狭義単調増加である．
+\begin{itemize}
+\item $P\uparrow P_+$ のとき，$V_1<V_-$ を $P(T,V_1)=P_+$ となる点とすると，$G_g-G_l\to\int_{V_1}^{V_+}\bigl(P_+-P(T,V)\bigr)\,\dd V>0$．
+\item $P_->0$ で $P\downarrow P_-$ のとき，同様に $G_g-G_l$ の極限は負である．$P_-\le0$ で $P\downarrow0$ のとき，$V_g\to\infty$，$PV_g\to RT$ から $G_g\to-\infty$ で，$G_l$ は有界なので $G_g-G_l\to-\infty$．
+\end{itemize}
+よって $G_g=G_l$ となる $P_{\mathrm{eq}}$ がただ一つあり，下限の位置は主張のとおりである．上の積分の式で $P=P_{\mathrm{eq}}$ とすれば等面積則となる．$G(T,\cdot)$ は $P$ の 1 次関数の下限なので凹であり，したがって連続である．\qedhere
+\end{enumerate}
 \end{proof}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.9, >=stealth]
-  \begin{scope}[shift={(-3.5,0)}]
-    \draw[->] (0,0) -- (3.9,0) node[right, font=\footnotesize] {$V$};
-    \draw[->] (0,0) -- (0,2.9) node[above, font=\footnotesize] {$F(T,V)$};
-    \draw[very thick, blue!75!black] plot coordinates {(0.500,2.682) (0.553,2.548) (0.607,2.430) (0.660,2.328) (0.713,2.240) (0.767,2.164) (0.820,2.100) (0.873,2.046) (0.927,2.000) (0.980,1.962) (1.033,1.931) (1.087,1.905) (1.140,1.884) (1.193,1.867) (1.247,1.852) (1.300,1.839) (1.353,1.828) (1.407,1.817) (1.460,1.806) (1.513,1.794) (1.567,1.781) (1.620,1.767) (1.673,1.751) (1.727,1.732) (1.780,1.711) (1.833,1.687) (1.887,1.660) (1.940,1.630) (1.993,1.597) (2.047,1.561) (2.100,1.522) (2.153,1.480) (2.207,1.436) (2.260,1.389) (2.313,1.340) (2.367,1.289) (2.420,1.237) (2.473,1.185) (2.527,1.131) (2.580,1.079) (2.633,1.027) (2.687,0.977) (2.740,0.929) (2.793,0.885) (2.847,0.845) (2.900,0.810) (2.953,0.781) (3.007,0.756) (3.060,0.736) (3.113,0.718) (3.167,0.702) (3.220,0.689) (3.273,0.676) (3.327,0.665) (3.380,0.654) (3.433,0.644) (3.487,0.634) (3.540,0.625) (3.593,0.616) (3.647,0.607) (3.700,0.598)};
-    \draw[very thick, red!75!black, dashed] (0.60,2.19) -- (3.35,0.54);
-    \fill[red!80!black] (1.0,1.95) circle (1.8pt) (2.9,0.81) circle (1.8pt);
-    \draw[dotted, thick] (1.0,0) node[below, font=\scriptsize] {$V_l$} -- (1.0,1.95);
-    \draw[dotted, thick] (2.9,0) node[below, font=\scriptsize] {$V_g$} -- (2.9,0.81);
-    \draw[thin, red!75!black] (1.45,1.66) -- (2.05,2.35) node[above, xshift=8pt, font=\scriptsize] {共通接線（傾き $-P_{\mathrm{eq}}$）};
-    \node[font=\footnotesize] at (1.8,-0.8) {自由エネルギーの凸包絡 $F^{**}$};
+\begin{tikzpicture}[>=stealth]
+  % T=0.85T_c, v=V/V_c, P/P_c=6.8/(3v-1)-3/v^2, F/(P_cV_c)=-(6.8/3)log(3v-1)-3/v+定数
+  % P_eq=0.5045, V_l=0.5534, V_g=3.1276, V_-=0.6717, V_+=1.7209
+  \begin{scope}[x=1.2cm, y=1.55cm]
+    \draw[->] (0,0) -- (4.35,0) node[right, font=\footnotesize] {$V$};
+    \draw[->] (0,0) -- (0,2.65) node[above, font=\footnotesize] {$F(T,V)$};
+    \draw[thin, red!75!black, dashed] (0.1,2.25) -- (0.5534,2.021);
+    \draw[dotted, thick] (0.5534,0) node[below, font=\scriptsize] {$V_l$} -- (0.5534,2.021);
+    \draw[dotted, thick] (3.1276,0) node[below, font=\scriptsize] {$V_g$} -- (3.1276,0.722);
+    \draw[very thick, blue!75!black] plot[domain=0.42:0.7,samples=30] (\x,{6.5-2.26667*ln(3*\x-1)-3/\x}) -- plot[domain=0.7:4.2,samples=70] (\x,{6.5-2.26667*ln(3*\x-1)-3/\x});
+    \draw[very thick, red!75!black] (0.5534,2.021) -- (3.1276,0.722);
+    \fill[red!80!black] (0.5534,2.021) circle (1.8pt) (3.1276,0.722) circle (1.8pt);
+    \node[font=\footnotesize] at (2.1,-0.55) {(a) 自由エネルギー};
   \end{scope}
-  \begin{scope}[shift={(2.5,0)}]
-    \fill[orange!30] (1.0,1.14) -- plot coordinates {(1.000,1.140) (1.040,0.987) (1.079,0.854) (1.119,0.739) (1.158,0.642) (1.198,0.562) (1.238,0.499) (1.277,0.450) (1.317,0.416) (1.356,0.395) (1.396,0.388) (1.435,0.392) (1.475,0.407) (1.515,0.432) (1.554,0.467) (1.594,0.510) (1.633,0.561) (1.673,0.618) (1.712,0.682) (1.752,0.750) (1.792,0.823) (1.831,0.899) (1.871,0.978) (1.910,1.059) (1.950,1.140)} -- cycle;
-    \fill[green!25] (1.95,1.14) -- plot coordinates {(1.950,1.140) (1.990,1.221) (2.029,1.302) (2.069,1.381) (2.108,1.457) (2.148,1.530) (2.188,1.598) (2.227,1.662) (2.267,1.719) (2.306,1.770) (2.346,1.813) (2.385,1.848) (2.425,1.873) (2.465,1.888) (2.504,1.892) (2.544,1.885) (2.583,1.864) (2.623,1.830) (2.662,1.781) (2.702,1.718) (2.742,1.638) (2.781,1.541) (2.821,1.426) (2.860,1.293) (2.900,1.140)} -- cycle;
-    \draw[->] (0,0) -- (3.9,0) node[right, font=\footnotesize] {$V$};
-    \draw[->] (0,0) -- (0,2.9) node[above, font=\footnotesize] {$P$};
-    \draw[very thick, blue!75!black] plot coordinates {(0.730,2.770) (0.779,2.388) (0.829,2.045) (0.878,1.740) (0.928,1.471) (0.978,1.236) (1.027,1.034) (1.077,0.862) (1.126,0.720) (1.175,0.606) (1.225,0.517) (1.274,0.453) (1.324,0.411) (1.373,0.391) (1.423,0.389) (1.473,0.406) (1.522,0.438) (1.571,0.485) (1.621,0.544) (1.671,0.615) (1.720,0.694) (1.770,0.782) (1.819,0.876) (1.869,0.974) (1.918,1.074) (1.968,1.176) (2.017,1.277) (2.067,1.376) (2.116,1.471) (2.166,1.561) (2.215,1.643) (2.264,1.716) (2.314,1.779) (2.364,1.830) (2.413,1.866) (2.463,1.888) (2.512,1.892) (2.561,1.877) (2.611,1.842) (2.660,1.784) (2.710,1.703) (2.760,1.596) (2.809,1.462) (2.859,1.300) (2.908,1.108) (2.958,0.933) (3.007,0.796) (3.057,0.688) (3.106,0.602) (3.155,0.535) (3.205,0.482) (3.255,0.440) (3.304,0.407) (3.353,0.381) (3.403,0.361) (3.453,0.345) (3.502,0.332) (3.552,0.322) (3.601,0.314) (3.651,0.308) (3.700,0.303)};
-    \draw[very thick, red!75!black] (1.0,1.14) -- (2.9,1.14);
-    \draw[dashed, red!75!black] (0,1.14) node[left, font=\scriptsize] {$P_{\mathrm{eq}}$} -- (1.0,1.14);
-    \draw[dotted, thick] (1.0,0) node[below, font=\scriptsize] {$V_l$} -- (1.0,1.14);
-    \draw[dotted, thick] (2.9,0) node[below, font=\scriptsize] {$V_g$} -- (2.9,1.14);
-    \node[font=\scriptsize] at (1.42,0.82) {$A_-$};
-    \node[font=\scriptsize] at (2.48,1.46) {$A_+$};
-    \node[font=\footnotesize] at (1.8,-0.8) {Maxwell の等面積則（$A_-=A_+$）};
+  \begin{scope}[shift={(7.0,0)}, x=1.2cm, y=4.1cm]
+    \fill[orange!30] plot[domain=0.5534:1.1453,samples=50] (\x,{6.8/(3*\x-1)-3/\x^2}) -- cycle;
+    \fill[green!25] plot[domain=1.1453:3.1276,samples=50] (\x,{6.8/(3*\x-1)-3/\x^2}) -- cycle;
+    \draw[->] (0,0) -- (4.35,0) node[right, font=\footnotesize] {$V$};
+    \draw[->] (0,0) -- (0,1.0) node[above, font=\footnotesize] {$P$};
+    \draw[dotted, thick] (0.5534,0) node[below, font=\scriptsize] {$V_l$} -- (0.5534,0.5045);
+    \draw[dotted, thick] (3.1276,0) node[below, font=\scriptsize] {$V_g$} -- (3.1276,0.5045);
+    \draw[dashed, red!75!black] (0,0.5045) node[left, font=\scriptsize] {$P_{\mathrm{eq}}$} -- (0.5534,0.5045);
+    \draw[very thick, blue!75!black] plot[domain=0.526:0.8,samples=50] (\x,{6.8/(3*\x-1)-3/\x^2}) -- plot[domain=0.8:4.2,samples=70] (\x,{6.8/(3*\x-1)-3/\x^2});
+    \draw[very thick, red!75!black] (0.5534,0.5045) -- (3.1276,0.5045);
+    \node[font=\scriptsize] at (0.80,0.435) {$A_-$};
+    \node[font=\scriptsize] at (1.85,0.56) {$A_+$};
+    \filldraw[fill=white, draw=black] (0.6717,0.0496) circle (1.8pt) (1.7209,0.6206) circle (1.8pt);
+    \node[font=\footnotesize] at (2.1,-0.208) {(b) 等温線};
   \end{scope}
 \end{tikzpicture}
-\caption{van der Waals 気体（$T<T_c$）における自由エネルギー $F(T,V)$ の非凸領域と共通接線による凸包絡（左），および $(V,P)$ 等温線上の Maxwell 等面積則とスピノーダル領域（右）．}\label{fig:47-vdw-maxwell}
+\caption{van der Waals 気体（$T=0.85\,T_c$）．(a) $F(T,\cdot)$ と共通接線（傾き $-P_{\mathrm{eq}}$）．(b) 等温線と等面積則（$A_-=A_+$）．白丸はスピノーダル $V_\pm$ である．}\label{fig:47-vdw-maxwell}
 \end{figure}
 
-\begin{remark}[凸包絡・Clausius--Clapeyron 方程式と統計力学の相転移理論との接続]
-例~\ref{ex:47-vdw} は，熱力学的な 1 次相転移が Legendre 射影の非単射性および自由エネルギーの凸包絡（凸化；\chref{ch:49} \S\ref{sec:49-2} の二重 Legendre--Fenchel 変換 $F^{**}(T,V)$ において区間 $[V_l(T),V_g(T)]$ が傾き $-P_{\mathrm{eq}}(T)$ の直線部分として置換されること）と $G(T,P)$ の折れ目として幾何学的に特徴づけられることを示す．さらに共存曲線 $P=P_{\mathrm{eq}}(T)$ は $G_l(T,P_{\mathrm{eq}}(T))=G_g(T,P_{\mathrm{eq}}(T))$ を満たすため，$\partial_T G_\alpha=-S_\alpha$, $\partial_P G_\alpha=V_\alpha$ を用いて $T$ で全微分すれば，\chref{ch:46} 定理~\ref{thm:46-clausius-clapeyron} の Clausius--Clapeyron 方程式
+\begin{remark}[凸包絡と Clausius--Clapeyron 方程式]
+例~\ref{ex:47-vdw}(2) により，$V\le V_l(T)$ と $V\ge V_g(T)$ の各点では，圧力 $P(T,V)$ のときの下限がとられるので，そこでの $F(T,\cdot)$ の接線は $F$ のグラフの上に出ず，$V_l$ と $V_g$ での接線は一致する．よって $F(T,\cdot)$ の凸包絡 $F^{**}(T,\cdot)$（Fenchel 二重共役；\chref{ch:09} \S\ref{sec:09-convex}）は，$[V_l(T),V_g(T)]$ では傾き $-P_{\mathrm{eq}}(T)$ の共通接線の線分に，その外では $F$ に等しい（図~\ref{fig:47-vdw-maxwell}(a)）．この線分が，液相と気相の共存状態を表す．$V_l<V<V_-$ と $V_+<V<V_g$ の一様な状態は，$\kappa_T>0$ であるが $F>F^{**}$ であり，\textbf{準安定状態}\index{じゅんあんていじょうたい@準安定状態}（過熱液体，過冷却気体）とよばれる．
+
+$\partial_P(G_g-G_l)=V_g-V_l\ne0$ と陰関数定理により $P_{\mathrm{eq}}$ は滑らかである．共存曲線 $P=P_{\mathrm{eq}}(T)$ 上の等式 $G_l=G_g$ を $T$ で微分し，$\partial_TG_\alpha=-S_\alpha$, $\partial_PG_\alpha=V_\alpha$ を用いると，\chref{ch:46} 定理~\ref{thm:46-clausius-clapeyron}(2) の方程式
 \[
-\frac{\dd P_{\mathrm{eq}}}{\dd T}=\frac{S_g(T)-S_l(T)}{V_g(T)-V_l(T)}=\frac{L(T)}{T\bigl(V_g(T)-V_l(T)\bigr)}
+\frac{\dd P_{\mathrm{eq}}}{\dd T}=\frac{S_g-S_l}{V_g-V_l}
 \]
-が厳密に従う（ここで $L(T)=T(S_g-S_l)>0$ は気化潜熱）．統計力学では，相転移は熱力学的極限における Gibbs 測度の非一意性および自由エネルギーの非解析性として定式化される（後の \chref{ch:50} 定義~\ref{def:50-phase-transition}・\S\ref{sec:50-6} の注意，および具体的な格子模型での証明について \chref{ch:51} 参照）．
+を得る．この気体では $S_g-S_l=R\log\frac{V_g-b}{V_l-b}>0$ なので，傾きは正である．統計力学での相転移の定義は\chref{ch:50} 定義~\ref{def:50-phase-transition}，具体的な格子模型での証明は\chref{ch:51}で扱う．
 \end{remark}
 
 \begin{example}[空洞放射の熱力学と Stefan--Boltzmann 則]\label{ex:47-stefan-boltzmann}
 \index{Stefan-Boltzmannそく@Stefan--Boltzmann 則}%
-体積 $V$ の空洞内に温度 $T>0$ で熱平衡にある電磁放射（黒体放射）を考える．光子数は保存しない（$\mu=0$）ため状態空間は $(T,V)$ で記述され，等方電磁場の Maxwell 応力テンソル（\chref{ch:40} 命題~\ref{prop:40-maxwell-stress}）から放射圧はエネルギー密度 $u(T)>0$（温度のみに依存）を用いて $P(T)=\frac13 u(T)$，内部エネルギーは $U(T,V)=u(T)V$ で与えられる．すると定理~\ref{thm:47-potentials} の Helmholtz 自由エネルギー $F(T,V)$ に対する Maxwell の関係式 $(\partial_V S)_T=(\partial_T P)_V$ より
+\chref{ch:46} 例~\ref{ex:46-photon-gas-entropy} で仮定した光子気体の基本関係式は，電磁気学と Maxwell の関係式から導ける．体積 $V$ の空洞内で，電磁放射が温度 $T>0$ の熱平衡にあるとする．光子数は保存しないので，状態は $(T,V)$ で決まる．エネルギー密度 $u(T)>0$ は温度だけに依存し（空洞の形や壁の材質にもよるならば，同じ温度の二つの空洞の間に正味の放射が流れ，第二法則に反する），$U(T,V)=u(T)V$ である．Maxwell 応力テンソル（\chref{ch:40} 命題~\ref{prop:40-maxwell-stress}）を等方的な放射について平均すると，放射圧は $P(T)=\frac13u(T)$ となる．$\dd U=T\,\dd S-P\,\dd V$ と Maxwell の関係式 $(\partial_V S)_T=(\partial_T P)_V$（命題~\ref{prop:47-maxwell-stability}(1)）より
 \[
-u(T)=\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial S}{\partial V}\right)_T-P=T\frac{\dd P}{\dd T}-P=\frac13 T u'(T)-\frac13 u(T)
+u(T)=\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial S}{\partial V}\right)_T-P=T\frac{\dd P}{\dd T}-P=\frac13 T u'(T)-\frac13 u(T),
 \]
-を得る．すなわち $\frac{u'(T)}{u(T)}=\frac{4}{T}$ であるから，ある普遍定数 $a>0$（放射定数）に対して
+すなわち $\frac{u'(T)}{u(T)}=\frac{4}{T}$ である．よって，ある定数 $a>0$（放射定数）により
 \[
 u(T)=aT^4,\qquad S(T,V)=\frac{4}{3}aT^3V,\qquad F(T,V)=U-TS=-\frac{1}{3}aT^4V
 \]
-が純粋に熱力学と電磁気学だけから従う（なお極限 $T\downarrow 0$ で $S\to 0$ は \chref{ch:46} 第三法則と整合する）．さらに空洞壁面の小孔から単位面積・単位時間あたりに放射されるエネルギー束（全放射束）は $j=\frac{1}{4\pi}\int_{\cos\theta>0}c\,u(T)\cos\theta\,\dd\Omega=\frac{c}{4}u(T)=\sigma_{\mathrm{SB}}T^4$（$\sigma_{\mathrm{SB}}\defeq\frac{ca}{4}$）となる（\textbf{Stefan--Boltzmann 則}；微視的定数 $a=\frac{\pi^2 k_{\mathrm B}^4}{15\hbar^3 c^3}$ の導出は \chref{ch:52} \S\ref{subsec:52-blackbody} 参照）．
-\end{example}
+となる．ここで $S$ の付加定数は，$T\downarrow0$ で $S\to0$（\chref{ch:46} 公理~\ref{ax:46-third-law}）となるように選んだ．
 
+空洞の壁の小孔から単位面積・単位時間あたりに放射されるエネルギーは
+\[
+j=\frac{1}{4\pi}\int_{\cos\theta>0}c\,u(T)\cos\theta\,\dd\Omega=\frac{c}{4}u(T)=\sigma_{\mathrm{SB}}T^4\qquad\Bigl(\sigma_{\mathrm{SB}}\defeq\frac{ca}{4}\Bigr)
+\]
+である（\textbf{Stefan--Boltzmann 則}）．$a$ の値は熱力学からは決まらない（微視的な値 $a=\frac{\pi^2 k_{\mathrm B}^4}{15\hbar^3 c^3}$ の導出は\chref{ch:52} \S\ref{subsec:52-blackbody}）．
+\end{example}
