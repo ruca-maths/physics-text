@@ -3237,3 +3237,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch68/s06` の参照先を `ex:13-end-heat-semigroup` に，`ch60c/s01` のトーラス上の Rellich の定理を `lem:29-torus`(3) に，`ch66b/s02` の `thm:13-rellich` の章を `ch14` に．`ch37/s02`・`ch48/s04` の Stone--Weierstrass の参照先は `ch05` がよい
 - **次セッション開始地点**: `ch14` の Agent 2 から開始
+
+### Batch 159: `ch14/s00.tex`・`ch13/s07.tex`・`ch14/s01.tex`〜`s03.tex`（最大値原理・作用素半群を含む）（導入・Sobolev 空間・Dirichlet 問題・内部正則性・最大値原理・半群．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch14`）
+- **Open Issues (ch14)**: 0 件（API で実測確認済み）
+- **Base Commit**: 6ba8fa4（`review/claude-ch13` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch14_pde_functional_analytic.tex`)**: 略解込み（25 ページ）・略解なし（24 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 6 行；`ch13/s07`: 62 行，labels 7；`s01`: 71 行，labels 9；`s02`: 48 行，labels 5；`s03`: 91 行，labels 7）．新設ラベル：`rem:14-dirichlet-principle`，`ex:14-selfadjoint-semigroup`
+- **主な修正**: `ch14/s00`：主張の言いすぎ／`lem:14-difference`(1)：範囲／`rem:14-weyl-lemma`：仮定と，境界までの正則性の典拠（M16 §4.12）／`ex:14-earnshaw`：「狭義の極値」／`lem:14-generator`(4)：証明の不足／`thm:14-hille-yosida`：行列の指数関数の主張の使い方／Dirichlet の原理：後の章が使うのに書かれていなかった → 追加／`ex:14-s3-heat-max` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 160: `ch14` の残りの節（放物型・波動方程式・対称双曲系・準線形方程式・章末．再校閲）【ch14 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch14`）
+- **Open Issues (ch14)**: 0 件（API で実測確認済み）
+- **Base Commit**: 6ba8fa4（`review/claude-ch13` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch14_pde_functional_analytic.tex`)**: 略解込み（25 ページ）・略解なし（24 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s02b`: 36 行，labels 5；`s03b`: 92 行，labels 6；`s04`: 210 行，labels 12；`s05`: 86 行，labels 8；`s06`: 41 行，labels 4；`s99`: 71 行，labels 5）
+- **主な修正**: `thm:14-parabolic-max`：実数値の仮定／`thm:14-finite-speed`：台の主張／`thm:14-kirchhoff`：減衰しない初期値に d'Alembert の公式を使っていた．逆の証明を追加／`cor:14-huygens`：Klein--Gordon の主張に証明を付け，典拠を M10 から M32 §2.3 に／`rem:14-friedrichs-hyp`：R12 §2 → R22 §3.7／`thm:14-quasilinear`：文献の対応（R26，R17 定理 4.1，R12 §2.3）／`ex:14-s5-maxwell-div`・`rem:14-counter`(1)：計算と言い方／`ex:14-weyl`：開集合上の主張に／`fig:14-parabolic-cylinder`：縁 $\partial\Omega\times\{T\}$ は $\Gamma_T$ に含まれる／`fig:14-wave-cone`：寸法／`fig:14-descent-huygens`：球面上の点と波形を計算し直した／文献欄：M15 に Hadamard の例はない，M16 の節番号
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `thm:14-quasilinear` の形（一階系，実数の $s$，爆発の条件）をそのまま述べる文献が `refs.bib` にない．主張は標準的な結果と合い，ほかの証明には使われない
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch15` の Agent 2 から開始
