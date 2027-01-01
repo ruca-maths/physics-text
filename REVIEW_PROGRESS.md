@@ -3363,3 +3363,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch56/s05`・`ch57/s03` のスペクトル射影の参照先を `cor:16-spectral-projections`(3) に．`ch87` の Kosaki 指数は F37 でなく F25 §2.4 にある．指数定理の III 型への拡張の典拠は，F25・F26・F37 に見つからなかった
 - **次セッション開始地点**: `ch46` の Agent 2 から開始
+
+### Batch 165: `parts/part3_intro.tex`・`ch46/s00.tex`〜`s05.tex`（第 3 部の導入・断熱到達可能性・エントロピーの構成・単純系．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch46`）
+- **Open Issues (ch46)**: 0 件（API で実測確認済み）
+- **Base Commit**: bb8ae67（`review/claude-ch16` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch46_axiomatic_thermodynamics.tex`)**: 略解込み（21 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`parts/part3_intro`: 34 行；`s00`: 12 行；`s01`: 19 行，labels 4；`s02`: 63 行，labels 8；`s03`: 35 行，labels 3；`s04`: 72 行，labels 8；`s05`: 56 行，labels 6）．新設ラベル：`rem:46-CH-status`，`rem:46-extension`
+- **主な修正**: `thm:46-simple-CH`：単純系の公理から出るのは同じ系の 2 状態の比較だけで，多重縮尺コピーの比較仮説には熱的接触の公理が要る（T01 定理 3.7・4.8）／`lem:46-sup-attained`：$\lambda=1$ で議論が合わない／`ch46/s00`：温度は $S$ のエネルギー微分の逆数．第一法則の中身を補った／`ch46/s04`：基準の外への拡張を証明つきに（`rem:46-extension`）／`part3_intro` の表：熱の非可積分性，相転移と有限系の零点，可積分系とエルゴード性の説明／`fig:46-forward-sector`：断熱線の式で描き直した
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `backmatter_reference.tex` の比較仮説の説明を直した
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 166: `ch46/s06.tex`〜`s09.tex`・`s99.tex`（熱平衡と温度・混合と化学反応・Carathéodory・第三法則と相平衡・章末．再校閲）【ch46 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch46`）
+- **Open Issues (ch46)**: 0 件（API で実測確認済み）
+- **Base Commit**: bb8ae67（`review/claude-ch16` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch46_axiomatic_thermodynamics.tex`)**: 略解込み（21 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s06`: 160 行，labels 12；`s07`: 30 行，labels 3；`s08`: 35 行，labels 4；`s09`: 163 行，labels 9；`s99`: 83 行，labels 6）．新設ラベル：`cor:46-clausius`，`ex:46-mixing-entropy`
+- **主な修正**: `thm:46-constants`：T01 の公理 M と，定理 2.5 の結論の取り違え／`prop:46-third-law-consequences`(2)：結論を仮定に入れていた．(3)：仮定の抜け／`thm:46-clausius-clapeyron`(2)(3)：一般の位置の仮定と微分可能性．証明を直した／`prop:46-multiplicative`：比較仮説の扱い／T01 が第三法則を公理とするという記述 → 削除（記述なし）／Clausius の不等式，理想気体の混合エントロピー：なかったので追加／`thm:46-caratheodory-integrability`：引用だけ → 証明／図 3 点：式から描き直し，$T_H$ と $T_h$ の不一致／`ex:46-end-counter-ch`・`ex:46-end-clausius-clapeyron`(1) を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch47` の Agent 2 から開始
