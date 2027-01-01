@@ -3279,3 +3279,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: `thm:14-quasilinear` の形（一階系，実数の $s$，爆発の条件）をそのまま述べる文献が `refs.bib` にない．主張は標準的な結果と合い，ほかの証明には使われない
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch15` の Agent 2 から開始
+
+### Batch 161: `ch15/s00.tex`〜`s05.tex`（導入・Banach 環・Gelfand 理論・可換 Gelfand--Naimark・Gelfand 双対・関数計算と正元．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch15`）
+- **Open Issues (ch15)**: 0 件（API で実測確認済み）
+- **Base Commit**: e9d7195（`review/claude-ch14` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch15_banach_and_c_star_algebras.tex`)**: 略解込み（24 ページ）・略解なし（22 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 78 行，labels 9；`s02`: 58 行，labels 7；`s03`: 65 行，labels 7；`s04`: 46 行，labels 5；`s05`: 109 行，labels 10）
+- **主な修正**: `thm:15-gelfand`(1)：極大イデアルの商の証明／`ch15/s00`：読む順の案内（`ch17`〜`ch28` は先に印刷される．`ch61` より前の章も引用する）／`rem:15-unitization`：Q04 の近似単位元は増大ネットと述べていない → 削除／$\mathcal B(\mathcal H)$ の閉 $*$-部分環での正元と正作用素の一致，C* ノルムの一意性，$C_0(X)$ の単位化：後の章が使うのに書かれていなかった → 追加／`ex:15-s2-CX`・`ex:15-s5-sqrt` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 162: `ch15/s06.tex`〜`s08.tex`・`s99.tex`（状態と GNS 表現・Gelfand--Naimark の定理・テンソル積と普遍 C* 環・章末．再校閲）【ch15 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch15`）
+- **Open Issues (ch15)**: 0 件（API で実測確認済み）
+- **Base Commit**: e9d7195（`review/claude-ch14` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch15_banach_and_c_star_algebras.tex`)**: 略解込み（24 ページ）・略解なし（22 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s06`: 143 行，labels 11；`s07`: 83 行，labels 8；`s08`: 116 行，labels 10；`s99`: 70 行，labels 6）．新設ラベル：`rem:15-gns-uniqueness`，`rem:15-inductive-limit`
+- **主な修正**: `cex:15-gns-nonfaithful`・`ex:15-universal`(1)：主張の誤り／`thm:15-krein-milman`：複素ノルム空間の仮定／`thm:15-universal`：関係式が成り立つ理由，$\pi$ の存在と一意性／GNS 表現の共変性，帰納極限と積状態：後の章が使うのに書かれていなかった → 追加／`rem:15-counter`(1)・章末の物理の説明：言いすぎ（「異なる状態の表現は同値でない」など）／`fig:15-state-space-bloch`：$\ket{\pm}$ の定義と分解／最小テンソル積の典拠：本文のない B04 から Q02 付録 C.13 に／文献欄：Q04・F03 の内容／`ex:15-s6-cs`・`ex:15-s7-Mn` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch16` の Agent 2 から開始
