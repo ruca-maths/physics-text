@@ -2,23 +2,36 @@
 
 \begin{definition}[剛体球系と Boltzmann--Grad スケーリング]\label{def:53-hard-spheres}
 \index{Boltzmann-Gradきょくげん@Boltzmann--Grad 極限}%
-直径 $\varepsilon>0$ の $N$ 個の剛体球の許容位相空間は $\{Z_N\in\R^{6N}\st|x_i-x_j|>\varepsilon\ (i\ne j)\}$ で，球は直線運動し，接触した瞬間に定義~\ref{def:53-collision} の規則（$\omega=(x_i-x_j)/\varepsilon$）で速度を変える（3 体以上の同時衝突や接線衝突を起こす初期条件は測度 $0$ であり，それ以外では運動が大域的に定まる；Alexander の定理，\RLabel{引用}\cite{T08}）．\textbf{Boltzmann--Grad 極限}とは $N\to\infty$, $\varepsilon\to0$, $N\varepsilon^2=\ell^{-1}$（平均自由行程の逆数）を一定に保つ極限である．
+直径 $\varepsilon>0$ の $N$ 個の剛体球の許容位相空間は $\{Z_N\in\R^{6N}\st|x_i-x_j|>\varepsilon\ (i\ne j)\}$ で，球は直線運動し，接触した瞬間に定義~\ref{def:53-collision} の規則（$\omega=(x_j-x_i)/\varepsilon$）で速度を変える．3 体以上の同時衝突，接線衝突，有限時間内の無限回の衝突のいずれかを起こす初期条件の全体は測度 $0$ であり，それ以外では運動が大域的に定まる（Alexander の定理，\RLabel{引用}\cite{T08} 命題 4.1.1）．\textbf{Boltzmann--Grad 極限}とは $N\to\infty$, $\varepsilon\to0$, $N\varepsilon^2=\ell^{-1}$（$\ell$ は定数倍を除いて平均自由行程）を一定に保つ極限である．
 \end{definition}
 
 \begin{theorem}[Lanford の定理]\label{thm:53-lanford}
-\RLabel{引用}\cite{T08}（Lanford 1975；Gallagher--Saint-Raymond--Texier 2013 の完全な証明）．$f^0$ を $\R^3\times\R^3$ 上の確率密度で，ある $\beta_0>0$, $\mu_0$ について $f^0(x,v)\le e^{-\mu_0-\beta_0|v|^2/2}$ を満たす連続関数とする．各 $N$ について初期分布を「$f^0$ の直積を剛体球の許容位相空間に制限して正規化したもの」とすると，$\beta_0,\mu_0$ のみによる $T>0$ があって，$0\le t\le T$ で各 $s$ について
+\index{Lanfordのていり@Lanford の定理}%
+\RLabel{引用}\cite{T08} 定理 6, 8（Lanford 1975；Gallagher--Saint-Raymond--Texier 2013 の完全な証明）．$f^0$ を $\R^3\times\R^3$ 上の確率密度で，ある $\beta_0>0$, $\mu_0$ について $f^0(x,v)\le e^{-\mu_0-\beta_0|v|^2/2}$ を満たす連続関数とする．$N\varepsilon^2=1$ とし，初期分布を「$f^0$ の直積を剛体球の許容位相空間に制限して正規化したもの」とすると，$\beta_0,\mu_0$ のみによる $T>0$ があって，各 $s$ と $\varphi\in C_c(\R^{3s})$ について，$N\to\infty$ で
 \[
-f_N^{(s)}(t)\longrightarrow f(t)^{\otimes s}\qquad(\text{Boltzmann--Grad 極限，衝突前の配置の上で局所一様に})
+\int_{\R^{3s}}\varphi(v_1,\dots,v_s)\Bigl(f_N^{(s)}(t,z_1,\dots,z_s)-\prod_{i=1}^sf(t,z_i)\Bigr)\dd v_1\cdots\dd v_s\longrightarrow0
 \]
-が成り立つ．ここで $f$ は初期値 $f^0$ の Boltzmann 方程式（$N\varepsilon^2=1$）の解である．
+が，$0\le t\le T$ と，$\{(x_1,\dots,x_s)\st x_i\ne x_j\ (i\ne j)\}$ の各コンパクト集合の上で一様に成り立つ．ここで $f$ は，初期値 $f^0$ の Boltzmann 方程式（定義~\ref{def:53-boltzmann}）の $[0,T]$ 上の解（特性線に沿って積分した形の解）である．また，$N$ と $t\in[0,T]$ によらない $C_s,\beta>0$ があって，$f_N^{(s)}(t)\le C_se^{-\beta\sum_{i\le s}|v_i|^2/2}$ である．
 \end{theorem}
 
 \begin{remark}[証明の構造と時間の制限]
-証明は，剛体球系の BBGKY 階層（境界での衝突を含む）と Boltzmann 階層（Boltzmann 方程式から $f^{\otimes s}$ が満たす階層）の解を，Duhamel 展開により衝突の系列についての級数として表し，項ごとに比較する．級数の収束は $s$ 粒子項の大きさが $C^st^s$ 程度であることから短時間 $T$ に限られ，$T$ は平均自由時間の数分の一程度である．項ごとの比較では，「再衝突」（同じ粒子が再び出会う）の寄与が極限で消えることを示すのが核心で，ここで分子的混沌が\textbf{導かれる}（初期時刻にのみ独立性を仮定する）．
+剛体球系の BBGKY 階層では，定理~\ref{thm:53-bbgky} の右辺の代わりに，接触面での境界項
+\[
+(N-s)\varepsilon^2\sum_{i=1}^s\int_{\R^3}\int_{S^2}(v_{s+1}-v_i)\cdot\omega\,f_N^{(s+1)}(t,z_1,\dots,z_s,x_i+\varepsilon\omega,v_{s+1})\,\dd\omega\,\dd v_{s+1}
+\]
+が現れる（\RLabel{引用}\cite{T08} 4.3 節）．$(v_{s+1}-v_i)\cdot\omega<0$ の部分は衝突直前の配置で，損失項を与える．$>0$ の部分は衝突直後の配置で，衝突前の速度で書き直すと獲得項を与える．形式的に $\varepsilon\to0$ とした階層を Boltzmann 階層といい，Boltzmann 方程式の解 $f$ の直積 $f^{\otimes s}$ はこれを満たす．
+
+証明は，二つの階層の解を Duhamel 展開により衝突の系列についての級数として表し，項ごとに比較する．$k$ 回の衝突を含む項は $(Ct)^k$ の程度なので，級数の収束は短時間 $T$ に限られ，$T$ は平均自由時間の数分の一程度である．項ごとの比較では，「再衝突」（同じ粒子が再び出会う）の寄与が極限で消えることを示すのが核心である．独立性は初期時刻にしか仮定しないので，分子的混沌はここで\textbf{導かれる}．
 \end{remark}
 
-\textbf{【未解決】}主文献 \cite{T08} の時点では，Boltzmann 方程式の解が存在する時間全体にわたる導出は（平衡の近くの摂動や真空の近くを除いて）未解決である．2024 年に Deng--Hani--Ma は，Boltzmann 方程式の解が存在する限りの時間について剛体球系からの導出を主張する論文を発表した（\RLabel{引用}，Deng--Hani--Ma 2024 のプレプリント；査読・検証の進展に注意）．
+主文献 \cite{T08} の時点では，長時間にわたる導出は，真空に近い初期値の場合（Illner--Pulvirenti）を除いて未解決であった．その後 Deng--Hani--Ma は，$\R^d$（$d\ge2$）の剛体球系（粒子数は大正準集団に従う）から Boltzmann 方程式を，速度について Gauss 型に減衰する正則な解が存在する時間全体にわたって導出した（\RLabel{引用}Y.~Deng, Z.~Hani and X.~Ma, arXiv:2408.07818；\emph{Ann.\ of Math.} 掲載決定）．一方，一般の大きさの初期値に対する正則な解の大域的な存在は\textbf{【未解決】}であり，平衡に近い初期値の大域解（Ukai）と，弱い意味の解である繰り込み解の大域的な存在（DiPerna--Lions）が知られている（\RLabel{引用}\cite{T08} 2.3 節）．
 
 \begin{remark}[Loschmidt の反論への答え]
-Lanford の定理の極限は時間反転について対称でない：初期時刻では衝突前の独立性を仮定し，衝突後の粒子は相関をもつ．時間を反転した初期条件（衝突後の相関をもつ状態）は Lanford の定理の仮定を満たさない．不可逆性は，初期分布についての（確率的に典型的な）仮定から生じる．
+定理~\ref{thm:53-lanford} は周辺分布の収束であるが，個々の微小状態についての主張を含む．$\varphi\in C_c(\R^3\times\R^3)$ について
+\[
+\mathbb E\Bigl[\Bigl(\frac1N\sum_{i=1}^N\varphi(z_i(t))-\int_{\R^6}\varphi f(t)\,\dd z\Bigr)^2\Bigr]\longrightarrow0
+\]
+である（平方を展開し，$\varphi$ を積 $a(x)b(v)$ の有限和で一様に近似して $s=1,2$ の収束を使う．対角線 $x_1=x_2$ の近くの寄与は $f_N^{(2)}$ の一様な評価から小さい）．したがって，初期分布について $1$ に近い確率で，$N$ 粒子の経験分布は Boltzmann 方程式の解 $f(t)$ に近い．
+
+Lanford の定理の極限は時間反転について対称でない：初期時刻では衝突前の独立性を仮定し，衝突後の粒子は相関をもつ．時間を反転した初期条件（衝突後の相関をもつ状態）はこの仮定を満たさない．不可逆性は，初期分布についてのこの仮定から生じる．
 \end{remark}

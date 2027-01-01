@@ -1,70 +1,91 @@
 \section*{物理的解釈・注意と反例}
 
 \begin{physics}
-\textbf{ゆらぎの定理と散逸・揺動の普遍性.}
-本章で確立されたゆらぎの定理（定理~\ref{thm:53-fluctuation}）は，エントロピー生成が負になる事象も有限時間・有限系では起こりうるものの，その確率が指数的に抑えられることを定量的に述べ，小さな系（生体分子モーターやコロイド粒子）の実験で直接検証されている．さらに線形応答理論（定理~\ref{thm:53-fdt}）は，平衡からわずかに外れたときの散逸係数（輸送係数）が平衡状態の自然な時間相関関数だけで決まるという普遍的対応を与える．
+\textbf{ゆらぎと散逸.}
+小さな系では，エントロピー生成が負になる経路も有限時間では現れる．ゆらぎの定理（定理~\ref{thm:53-fluctuation}）は，エントロピー生成が $-s$ となる確率が，$s$ となる確率の $e^{-s}$ 倍であると述べ，生体分子モーターやコロイド粒子の実験で検証されている．線形応答（定理~\ref{thm:53-fdt}）では，平衡からわずかに外した系の応答が，外場をかけていない平衡状態の時間相関を測るだけで分かる．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:53b-counter}
-\begin{enumerate}
-\item \emph{詳細つり合いのない定常状態でのエントロピー生成.} 詳細つり合いを破る非平衡定常状態では，経路エントロピー生成 $S_n$ は平均的に時間とともに増大し続ける：$\mathbb E[S_n]/n\to\sigma>0$（正のエントロピー生成率；演習~\ref{ex:53-end-ring}）．
-\item \emph{過減衰 Langevin 近似の限界.} \S\ref{sec:53-8} の過減衰方程式は摩擦係数 $\gamma\to\infty$ で運動量自由度を消去した極限であり，短時間（弾道領域 $t\lesssim m/\gamma$）の運動や慣性効果・Kramers の問題には完全相空間 $(q,p)$ 上の運動学的 Fokker--Planck（Kramers）方程式が必要となる．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{詳細つり合いのない定常状態ではエントロピー生成が続く.} 定義~\ref{def:53-path-entropy} の定常 Markov 連鎖では
+\[
+\mathbb E[S_n]=n\sigma,\qquad\sigma\defeq\sum_{x,y}\pi(x)P(x,y)\log\frac{\pi(x)P(x,y)}{\pi(y)P(y,x)}
+\]
+であり，相対エントロピーの非負性から $\sigma\ge0$，等号は詳細つり合いのときに限る（演習~\ref{ex:53-end-ring}）．
+\item \emph{過減衰近似の限界.} \S\ref{sec:53-8} の方程式は $m/\gamma\to0$ の極限で速度の自由度を消去したものである（外力のない場合の誤差は演習~\ref{ex:53-s8-ornstein-uhlenbeck}）．短い時間（$t\lesssim m/\gamma$）の運動や慣性の効果を扱うには，相空間 $(q,p)$ 上の Fokker--Planck 方程式（Kramers 方程式）が必要になる．
 \end{enumerate}
 \end{remark}
 
 \Exercises
 
 \begin{exercise}\label{ex:53-end-two-state}
-2 状態 $\{0,1\}$ の Markov 連鎖で $w(0,1)=a$, $w(1,0)=b$（$a,b>0$）とする．定常分布を求め，$p_t(1)$ の時間発展を解き，指数的に $\pi$ に収束することを確かめよ．
-\end{exercise}
-\begin{solution}
-$\pi=(\frac b{a+b},\frac a{a+b})$（詳細つり合い $\pi(0)a=\pi(1)b$ も満たす）．$\frac{\dd}{\dd t}p_t(1)=ap_t(0)-bp_t(1)=a-(a+b)p_t(1)$ から $p_t(1)=\frac a{a+b}+\bigl(p_0(1)-\frac a{a+b}\bigr)e^{-(a+b)t}$．
-\end{solution}
-
-\begin{exercise}\label{ex:53-end-ring}
-状態 $\Z/3\Z$ 上で $w(x,x+1)=p$, $w(x,x-1)=q$（$p,q>0$, $p\ne q$）とする．定常分布が一様分布であることを示し，詳細つり合いが成り立たないこと，および対応する離散時間の跳躍連鎖（$P(x,x+1)=\frac{p}{p+q}$, $P(x,x-1)=\frac{q}{p+q}$）で経路 $0\to1\to2\to0$ のエントロピー生成が $3\log(p/q)$ であることを確かめよ．
-\end{exercise}
-\begin{solution}
-一様分布 $\pi=\frac13$ について $\sum_{x\ne y}\pi(x)w(x,y)=\frac13(p+q)=\pi(y)\lambda(y)$ なので定常．$\pi(x)w(x,x+1)=\frac p3\ne\frac q3=\pi(x+1)w(x+1,x)$．跳躍連鎖では $\frac{P(x,x+1)}{P(x+1,x)}=\frac{p}{q}$ なので，経路 $0\to1\to2\to0$ のエントロピー生成は $\sum\log\frac{P(x,x+1)}{P(x+1,x)}=3\log\frac pq$ で，境界項 $\log\frac{\pi(0)}{\pi(0)}=0$．1 段あたり $\log\frac pq$ である．
-\end{solution}
-
-\begin{exercise}\label{ex:53-end-linear-response-two-state}
-$2$ 状態 $X=\{0,1\}$ 上の対称 Markov 連鎖（$w(0,1)=w(1,0)=a>0$，$E(0)=E(1)=0$，定常分布 $\pi=(\frac12,\frac12)$）と観測量 $A(x)\defeq 2x-1\in\{-1,+1\}$ について，揺動散逸関係（定理~\ref{thm:53-fdt}，系~\ref{cor:53-static-fdt}）を厳密解と直接比較して確かめよ．
-\begin{enumerate}
-\item 平衡相関関数 $C_{AA}(t)\defeq\langle A,e^{tL}A\rangle_\pi$ と応答関数 $R_{AA}(t)\defeq-\beta\frac{\dd}{\dd t}C_{AA}(t)$（$t>0$）を計算せよ．
-\item 定数外場 $h(t)\equiv h\in\R$（$t\ge0$）による摂動遷移率 $w_h(0,1)=ae^{\beta h}$, $w_h(1,0)=ae^{-\beta h}$（定義~\ref{def:53-perturbation}）と初期分布 $p_0=\pi$ に対する厳密な確率分布 $p_t$ を演習~\ref{ex:53-end-two-state} の結果から求め，$\mathbb E_{p_t}[A]-\mathbb E_\pi[A]=\tanh(\beta h)\bigl(1-e^{-2at\cosh(\beta h)}\bigr)$ となること，および $h\to0$ の 1 次近似が $\int_0^t R_{AA}(t-s)h\,\dd s=\beta h(1-e^{-2at})$ に一致し，$t\to\infty$ で静的な揺動散逸関係（系~\ref{cor:53-static-fdt}）を再現することを確かめよ．
+2 状態 $\{0,1\}$（$E(0)=0$，$E(1)=\Delta>0$）の系が，逆温度 $\beta_1,\beta_2>0$ の二つの熱浴に同時に接している．熱浴 $i$ による遷移率 $a_i\defeq w^{(i)}(0,1)>0$，$b_i\defeq w^{(i)}(1,0)>0$ は逆温度 $\beta_i$ の Gibbs 分布について詳細つり合い $a_i=b_ie^{-\beta_i\Delta}$ を満たすとし，系の遷移率を $a\defeq w(0,1)=a_1+a_2$，$b\defeq w(1,0)=b_1+b_2$ とする．
+\begin{enumerate}[label=(\arabic*)]
+\item 定常分布 $\pi$ と $p_t(1)$ を $a,b$ で表せ．
+\item 定常状態で単位時間に熱浴 $i$ から系へ流れ込む熱の期待値 $q_i\defeq\Delta\bigl(\pi(0)a_i-\pi(1)b_i\bigr)$ について，$q_1+q_2=0$ と
+\[
+q_1=\frac{\Delta\,b_1b_2}{a+b}\bigl(e^{-\beta_1\Delta}-e^{-\beta_2\Delta}\bigr)
+\]
+を示し，二つの熱浴のエントロピーの増加率 $-\beta_1q_1-\beta_2q_2$ が，$\beta_1\ne\beta_2$ ならば正であることを確かめよ．
+\item $\beta_1\ne\beta_2$ でも $w$ は $\pi$ について詳細つり合いを満たすことを示せ．(2) の熱流が $w$ だけからは分からないのはなぜか．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item 生成作用素 $L=\begin{pmatrix}-a&a\\a&-a\end{pmatrix}$ をベクトル $A=\binom{-1}{1}$ に作用させると $LA=-2aA$ なので $e^{tL}A=e^{-2at}A$ である．したがって $C_{AA}(t)=\langle A,e^{-2at}A\rangle_\pi=e^{-2at}\sum_{x\in\{0,1\}}\frac12 A(x)^2=e^{-2at}$（$t\ge0$），および $R_{AA}(t)=-\beta\frac{\dd}{\dd t}C_{AA}(t)=2\beta a\,e^{-2at}$（$t>0$）を得る．
-\item $A(1)-A(0)=2$ ゆえ $w_h(0,1)=ae^{\beta h}$，$w_h(1,0)=ae^{-\beta h}$ である．演習~\ref{ex:53-end-two-state} に $p_0(1)=\frac12$ を適用すると，$a'+b'=2a\cosh(\beta h)$，$\frac{a'}{a'+b'}=\frac{e^{\beta h}}{e^{\beta h}+e^{-\beta h}}=\frac{1+\tanh(\beta h)}{2}$ より
+\begin{enumerate}[label=(\arabic*)]
+\item 例~\ref{ex:53-two-state-markov} と同じ計算で，$\pi=(\frac b{a+b},\frac a{a+b})$，$p_t(1)=\frac a{a+b}+\bigl(p_0(1)-\frac a{a+b}\bigr)e^{-(a+b)t}$．
+\item $q_1+q_2=\Delta(\pi(0)a-\pi(1)b)=0$．また $\pi(0)a_1-\pi(1)b_1=\frac{ba_1-ab_1}{a+b}=\frac{b_2a_1-a_2b_1}{a+b}$ に $a_i=b_ie^{-\beta_i\Delta}$ を代入すると $q_1$ の式になる．$-\beta_1q_1-\beta_2q_2=(\beta_2-\beta_1)q_1$ であり，$q_1$ の符号は $\beta_2-\beta_1$ の符号に等しい（熱は高温側から低温側へ流れる）．
+\item $\pi(0)a=\pi(1)b$ である．$w$ は遷移がどちらの熱浴によるかを区別しないので，$w$ についての確率流は $0$ だが，熱浴ごとに見ると $\pi(0)a_i\ne\pi(1)b_i$ である．\qedhere
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:53-end-ring}
+状態 $\Z/3\Z$ 上で $w(x,x+1)=p$, $w(x,x-1)=q$（$p,q>0$, $p\ne q$）とする．定常分布が一様分布であることを示し，詳細つり合いが成り立たないこと，および対応する離散時間の跳躍連鎖（$P(x,x+1)=\frac{p}{p+q}$, $P(x,x-1)=\frac{q}{p+q}$）で経路 $0\to1\to2\to0$ のエントロピー生成が $3\log(p/q)$ であることを確かめよ．また注意~\ref{rem:53b-counter}(1) の $\sigma$ を求めよ．
+\end{exercise}
+\begin{solution}
+一様分布 $\pi=\frac13$ について $\sum_{x\ne y}\pi(x)w(x,y)=\frac13(p+q)=\pi(y)\lambda(y)$ なので定常．$\pi(x)w(x,x+1)=\frac p3\ne\frac q3=\pi(x+1)w(x+1,x)$．跳躍連鎖では $\frac{P(x,x+1)}{P(x+1,x)}=\frac{p}{q}$ なので，経路 $0\to1\to2\to0$ のエントロピー生成は $3\log\frac pq$ である（境界項は $0$）．$\pi$ は一様なので，$\sigma=\frac p{p+q}\log\frac pq+\frac q{p+q}\log\frac qp=\frac{p-q}{p+q}\log\frac pq>0$．
+\end{solution}
+
+\begin{exercise}\label{ex:53-end-linear-response-two-state}
+2 状態 $X=\{0,1\}$ 上の対称 Markov 連鎖（$w(0,1)=w(1,0)=a>0$，$E\equiv0$）と観測量 $A(x)\defeq 2x-1$ について，揺動散逸関係を厳密解と比べて確かめよ．
+\begin{enumerate}[label=(\arabic*)]
+\item 定理~\ref{thm:53-fdt} の $C_{AA}(t)$ と $R_{AA}(t)$ を計算せよ．
+\item 定数外場 $h(t)\equiv h\in\R$（$t\ge0$）による摂動遷移率 $w_h(0,1)=ae^{\beta h}$, $w_h(1,0)=ae^{-\beta h}$（定義~\ref{def:53-perturbation}）と初期分布 $p_0=\pi$ について，演習~\ref{ex:53-end-two-state}(1) から
+\[
+\mathbb E_{p_t}[A]-\mathbb E_\pi[A]=\tanh(\beta h)\bigl(1-e^{-2at\cosh(\beta h)}\bigr)
+\]
+を示し，その $h$ の 1 次の項が $\int_0^t R_{AA}(t-s)h\,\dd s$ に等しいことと，$t\to\infty$ で系~\ref{cor:53-static-fdt} が得られることを確かめよ．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}[label=(\arabic*)]
+\item 生成作用素 $L=\bigl(\begin{smallmatrix}-a&a\\a&-a\end{smallmatrix}\bigr)$ をベクトル $A=\binom{-1}{1}$ に作用させると $LA=-2aA$ なので，$C_{AA}(t)=\langle A,e^{-2at}A\rangle_\pi=e^{-2at}$，$R_{AA}(t)=2\beta a\,e^{-2at}$ である．
+\item 演習~\ref{ex:53-end-two-state}(1) の $a,b$ を $ae^{\beta h},ae^{-\beta h}$ とすると，和は $2a\cosh(\beta h)$，$\pi_h(1)=\frac{1+\tanh(\beta h)}{2}$ なので，$p_0(1)=\frac12$ から
 \[
 p_t(1)=\frac{1+\tanh(\beta h)}{2}-\frac{\tanh(\beta h)}{2}e^{-2at\cosh(\beta h)}
 \]
-となる．$\mathbb E_\pi[A]=0$ かつ $\mathbb E_{p_t}[A]=2p_t(1)-1$ なので，$\mathbb E_{p_t}[A]-\mathbb E_\pi[A]=\tanh(\beta h)\bigl(1-e^{-2at\cosh(\beta h)}\bigr)$ を得る．$\tanh(\beta h)=\beta h+O(h^3)$ かつ $\cosh(\beta h)=1+O(h^2)$ を代入すると，任意の有界区間上の $t\ge0$ で一様に $\mathbb E_{p_t}[A]-\mathbb E_\pi[A]=\beta h(1-e^{-2at})+O(h^3)$ となり，これは $\int_0^t R_{AA}(t-s)h\,\dd s=h\int_0^t 2\beta a\,e^{-2au}\,\dd u=\beta h(1-e^{-2at})$ と $1$ 次まで完全に一致する．さらに $t\to\infty$ で $\frac{\dd}{\dd h}\mathbb E_{\pi_h}[A]\big|_{h=0}=\beta=\beta\bigl(\mathbb E_\pi[A^2]-(\mathbb E_\pi[A])^2\bigr)$ となり，系~\ref{cor:53-static-fdt} も確かめられる．
+となる．$\mathbb E_\pi[A]=0$ かつ $\mathbb E_{p_t}[A]=2p_t(1)-1$ なので，求める式を得る．$\tanh(\beta h)=\beta h+O(h^3)$ と $\cosh(\beta h)=1+O(h^2)$ から，$t$ の有界区間上で一様に $\mathbb E_{p_t}[A]-\mathbb E_\pi[A]=\beta h(1-e^{-2at})+O(h^3)$ となり，これは $\int_0^t R_{AA}(t-s)h\,\dd s=\beta h(1-e^{-2at})$ と $1$ 次まで一致する．$t\to\infty$ では $\mathbb E_{\pi_h}[A]=\tanh(\beta h)$ で，$h=0$ での微分は $\beta=\beta\bigl(\mathbb E_\pi[A^2]-\mathbb E_\pi[A]^2\bigr)$ である．\qedhere
 \end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:53-end-counter-jarzynski-fluctuation}
-定理~\ref{thm:53-jarzynski}（Jarzynski 等式）および定理~\ref{thm:53-fluctuation}（有限時間のゆらぎの定理）において，それぞれ以下の仮定を落とすと結論が破れることを反例で示せ．
-\begin{enumerate}
-\item \emph{初期平衡分布の仮定を落とす反例（Jarzynski 等式）.} $X=\{0,1\}$，$n=1$ 段階とし，$E_0(0)=0, E_0(1)=E>0$，$E_1(0)=E_1(1)=0$，$\beta>0$ とおく．初期分布を平衡分布 $\pi_0$ ではなく確定的状態 $X_0=1$ としたとき，$\mathbb E[e^{-\beta W}]>Z_1/Z_0$ かつ $\mathbb E[W]<\Delta F$ となり定理~\ref{thm:53-jarzynski} が破れることを示せ（逆に $X_0=0$ なら $\mathbb E[e^{-\beta W}]<Z_1/Z_0$）．
-\item \emph{可逆支持条件「$P(x,y)>0\iff P(y,x)>0$」を落とす反例（ゆらぎの定理）.} $\Z/3\Z$ 上の一方向決定論的シフト $P(x,x+1)=1$（$x\in\Z/3\Z$）は既約で定常分布 $\pi=(\frac13,\frac13,\frac13)$ をもつが，$P(x,y)>0\iff P(y,x)>0$ を満たさず，正の確率をもつ経路 $\gamma=(x_0,\dots,x_n)$ に対して逆向き経路 $\hat\gamma$ の確率が $\mathbb P(\hat\gamma)=0$ となって定理~\ref{thm:53-fluctuation} が破れる（形式的に $S_n=+\infty$ とみなせば $\mathbb E[e^{-S_n}]=0\ne1$）ことを示せ．
+定理~\ref{thm:53-jarzynski}（Jarzynski 等式）および定理~\ref{thm:53-fluctuation}（有限時間のゆらぎの定理）で，次の仮定を落とすと結論が破れることを示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{初期平衡分布の仮定を落とす反例（Jarzynski 等式）.} $X=\{0,1\}$，$n=1$ 段階とし，$E_0(0)=0$，$E_0(1)=E>0$，$E_1(0)=E_1(1)=0$，$\beta>0$ とおく．初期分布を $\pi_0$ でなく $X_0=1$（確定的）とすると，$\mathbb E[e^{-\beta W}]>Z_1/Z_0$ かつ $\mathbb E[W]<\Delta F$ となることを示せ（$X_0=0$ なら $\mathbb E[e^{-\beta W}]<Z_1/Z_0$）．
+\item \emph{可逆支持条件「$P(x,y)>0\iff P(y,x)>0$」を落とす反例（ゆらぎの定理）.} $\Z/3\Z$ 上の一方向決定論的シフト $P(x,x+1)=1$（$x\in\Z/3\Z$）では，確率が正の経路 $\gamma$ について常に $\mathbb P(\hat\gamma)=0$ であり，$S_n=+\infty$ とみなすと $\mathbb E[e^{-S_n}]=0\ne1$ となることを示せ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item $Z_0=1+e^{-\beta E}$，$Z_1=2$ なので $e^{-\beta\Delta F}=\frac{Z_1}{Z_0}=\frac{2}{1+e^{-\beta E}}\in(1,2)$，$\Delta F=-\beta^{-1}\log\frac{2}{1+e^{-\beta E}}<0$ である．初期状態を $X_0=1$ に固定すると $W=E_1(1)-E_0(1)=-E$（確定的）ゆえ $\mathbb E[e^{-\beta W}]=e^{\beta E}$．$E>0$ から $e^{\beta E}>1$ なので $e^{\beta E}(1+e^{-\beta E})=e^{\beta E}+1>2$，すなわち $\mathbb E[e^{-\beta W}]=e^{\beta E}>\frac{2}{1+e^{-\beta E}}=e^{-\beta\Delta F}$ となり，対数をとって $-\beta$ で割れば $\mathbb E[W]=-E<\Delta F$ も成り立つ．逆に $X_0=0$ に固定すると $W=0$ ゆえ $\mathbb E[e^{-\beta W}]=1<\frac{2}{1+e^{-\beta E}}$ となる．
-\item $P(0,1)=1>0$ に対し $P(1,0)=0$ なので定義~\ref{def:53-path-entropy} の双方向条件が破れる．一様分布 $\pi$ は $\pi P=\pi$ を満たす唯一の定常分布（$P$ は既約）であり，$\mathbb P(\gamma)>0$ となる任意の長さ $n\ge1$ の経路 $\gamma=(x_0,x_0+1,\dots,x_0+n)$ に対し逆向き経路 $\hat\gamma$ は連続する遷移 $x_0+1\to x_0$ を含み $\mathbb P(\hat\gamma)=0$ となる．よって $\gamma\mapsto\hat\gamma$ は $\mathbb P>0$ の経路集合上の全単射にならず，$S_n(\gamma)=\log\frac{\mathbb P(\gamma)}{\mathbb P(\hat\gamma)}=+\infty$ となって定理~\ref{thm:53-fluctuation} の $\mathbb P(S_n=-s)=e^{-s}\mathbb P(S_n=s)$ や $\mathbb E[e^{-S_n}]=1$ は成り立たない．
+\begin{enumerate}[label=(\arabic*)]
+\item $Z_0=1+e^{-\beta E}$，$Z_1=2$ なので $e^{-\beta\Delta F}=\frac{2}{1+e^{-\beta E}}>1$ である．$X_0=1$ ならば $W=-E$（確定的）で，$e^{\beta E}(1+e^{-\beta E})=e^{\beta E}+1>2$ から $\mathbb E[e^{-\beta W}]=e^{\beta E}>e^{-\beta\Delta F}$，したがって $\mathbb E[W]=-E<\Delta F$ である．$X_0=0$ ならば $W=0$ で $\mathbb E[e^{-\beta W}]=1<e^{-\beta\Delta F}$ である．
+\item $P$ は既約で，定常分布は一様分布である．$\mathbb P(\gamma)>0$ となる経路は $\gamma=(x_0,x_0+1,\dots,x_0+n)$（$n\ge1$）に限り，$\hat\gamma$ は遷移 $x_0+1\to x_0$ を含むので $\mathbb P(\hat\gamma)=0$ である．よって確率 $1$ で $S_n=+\infty$ とみなすことになり，$\mathbb E[e^{-S_n}]=0\ne1$ である（有限の $s$ についての等式は両辺が $0$ で，破れない）．\qedhere
 \end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:53-end-dirichlet-spectral-gap}
-補題~\ref{lem:53-dirichlet}（Dirichlet 形式）を拡張し，$\pi(x)>0$ について詳細つり合い（定義~\ref{def:53-detailed-balance}）を満たす有限状態空間 $X$ 上の既約な連続時間 Markov 連鎖の指数的収束（系~\ref{cor:53-convergence} の可逆版，および系~\ref{cor:53-static-fdt} の証明で用いたスペクトルギャップ）を直接証明せよ．
-\begin{enumerate}
+有限集合 $X$（$|X|\ge2$）上の既約な連続時間 Markov 連鎖が $\pi$ について詳細つり合い（定義~\ref{def:53-detailed-balance}）を満たすとき，系~\ref{cor:53-convergence} の収束の速さを，補題~\ref{lem:53-dirichlet}（Dirichlet 形式）から求めよ．
+\begin{enumerate}[label=(\arabic*)]
 \item 補題~\ref{lem:53-dirichlet} を用いて $\ker L=\spn\{\1\}$ であることを示し，$-L$ が $\ell^2(\pi)$ 上で実固有値 $0=\lambda_0<\lambda_1\le\dots\le\lambda_{|X|-1}$ をもち，とくにスペクトルギャップ $\gamma\defeq\lambda_1>0$ について $\langle g,-Lg\rangle_\pi\ge\gamma\|g\|_{\ell^2(\pi)}^2$（$\sum_x\pi(x)g(x)=0$ なるすべての $g$）が成り立つことを示せ．
-\item 任意の初期分布 $p_0$ に対するマスター方程式の解 $p_t=p_0e^{tL}$ について，$h_t(x)\defeq p_t(x)/\pi(x)$ が後ろ向き方程式 $\frac{\dd}{\dd t}h_t=Lh_t$ を満たすことを詳細つり合いから導き，$\chi^2$ 分散 $\operatorname{Var}_\pi(h_t)\defeq\|h_t-1\|_{\ell^2(\pi)}^2=\sum_x\pi(x)\bigl(\frac{p_t(x)}{\pi(x)}-1\bigr)^2$ が $\frac{\dd}{\dd t}\operatorname{Var}_\pi(h_t)\le-2\gamma\operatorname{Var}_\pi(h_t)$ を満たすこと，したがって全変動距離について
+\item 任意の初期分布 $p_0$ に対するマスター方程式の解 $p_t=p_0e^{tL}$ について，$h_t(x)\defeq p_t(x)/\pi(x)$ が $\frac{\dd}{\dd t}h_t=Lh_t$ を満たすことを詳細つり合いから導き，$\operatorname{Var}_\pi(h_t)\defeq\|h_t-1\|_{\ell^2(\pi)}^2$ が $\frac{\dd}{\dd t}\operatorname{Var}_\pi(h_t)\le-2\gamma\operatorname{Var}_\pi(h_t)$ を満たすこと，したがって全変動距離について
 \[
 \|p_t-\pi\|_{\mathrm{TV}}\defeq\frac12\sum_{x\in X}|p_t(x)-\pi(x)|\le\frac12 e^{-\gamma t}\sqrt{\operatorname{Var}_\pi(h_0)}\qquad(t\ge0)
 \]
@@ -72,27 +93,51 @@ p_t(1)=\frac{1+\tanh(\beta h)}{2}-\frac{\tanh(\beta h)}{2}e^{-2at\cosh(\beta h)}
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item 補題~\ref{lem:53-dirichlet} より $-L$ は $\ell^2(\pi)$ 上の自己共役非負作用素であり，$\langle f,-Lf\rangle_\pi=\frac12\sum_{x\ne y}\pi(x)w(x,y)(f(y)-f(x))^2\ge0$ である．$Lf=0$ とすると上式が $0$ になり，命題~\ref{prop:53-stationary} からすべての $x$ で $\pi(x)>0$ なので $w(x,y)>0$ なる任意の対 $(x,y)$ で $f(x)=f(y)$ となる．既約性から任意の 2 点は $w>0$ の鎖で結ばれるため $f$ は定数関数である（逆に $L\1=0$）．よって $\ker L=\spn\{\1\}$（$1$ 次元）であり，有限次元実 Hilbert 空間 $\ell^2(\pi)$ のスペクトル定理から $-L$ の固有値は $0=\lambda_0<\lambda_1\le\dots\le\lambda_{|X|-1}$ となる．$1$ の直交補空間 $\{g\st\langle g,1\rangle_\pi=\sum_x\pi(x)g(x)=0\}$ 上では $-L$ の固有値が $\lambda_1,\dots,\lambda_{|X|-1}$ に属するので，正規直交固有基底による展開から $\langle g,-Lg\rangle_\pi\ge\gamma\|g\|_{\ell^2(\pi)}^2$（$\gamma=\lambda_1>0$）が成り立つ．
-\item 詳細つり合い $\pi(x)w(x,y)=\pi(y)w(y,x)$ をマスター方程式（定義~\ref{def:53-markov}）に代入して $\pi(y)>0$ で割ると，
+\begin{enumerate}[label=(\arabic*)]
+\item 補題~\ref{lem:53-dirichlet} より $-L$ は自己共役で，$\langle f,-Lf\rangle_\pi=\frac12\sum_{x\ne y}\pi(x)w(x,y)(f(y)-f(x))^2\ge0$ である．$Lf=0$ ならばこれは $0$ であり，$\pi>0$（命題~\ref{prop:53-stationary}）なので，$w(x,y)>0$ ならば $f(x)=f(y)$，したがって既約性から $f$ は定数である（逆に $L\1=0$）．よって固有値 $0$ の重複度は $1$ である．$\sum_x\pi(x)g(x)=\langle\1,g\rangle_\pi=0$ ならば，$g$ は $\lambda_1,\dots,\lambda_{|X|-1}$ の固有ベクトルからなる正規直交系で展開できるので，$\langle g,-Lg\rangle_\pi\ge\gamma\|g\|_{\ell^2(\pi)}^2$ が成り立つ．
+\item 詳細つり合いから $\frac{p_t(x)w(x,y)}{\pi(y)}=h_t(x)w(y,x)$ なので，マスター方程式（定義~\ref{def:53-markov}）を $\pi(y)>0$ で割ると
 \[
-\frac{\dd}{\dd t}h_t(y)=\sum_{x\ne y}\Bigl(\frac{p_t(x)}{\pi(x)}\frac{\pi(x)w(x,y)}{\pi(y)}-\frac{p_t(y)}{\pi(y)}w(y,x)\Bigr)=\sum_{x\ne y}w(y,x)\bigl(h_t(x)-h_t(y)\bigr)=(Lh_t)(y)
+\frac{\dd}{\dd t}h_t(y)=\sum_{x\ne y}w(y,x)\bigl(h_t(x)-h_t(y)\bigr)=(Lh_t)(y)
 \]
-を得る．$L\1=0$ より $g_t\defeq h_t-1$ も $\frac{\dd}{\dd t}g_t=Lg_t$ を満たし，さらに $\sum_x\pi(x)g_t(x)=\sum_x p_t(x)-1=0$ であるから (1) を $g_t$ に適用でき，
+を得る．$L\1=0$ より $g_t\defeq h_t-1$ も $\frac{\dd}{\dd t}g_t=Lg_t$ を満たし，$\sum_x\pi(x)g_t(x)=\sum_x p_t(x)-1=0$ なので，(1) から
 \[
-\frac{\dd}{\dd t}\operatorname{Var}_\pi(h_t)=\frac{\dd}{\dd t}\langle g_t,g_t\rangle_\pi=2\langle g_t,Lg_t\rangle_\pi\le-2\gamma\langle g_t,g_t\rangle_\pi=-2\gamma\operatorname{Var}_\pi(h_t)
+\frac{\dd}{\dd t}\operatorname{Var}_\pi(h_t)=2\langle g_t,Lg_t\rangle_\pi\le-2\gamma\operatorname{Var}_\pi(h_t)
 \]
-が従う．Grönwall の不等式（または $\frac{\dd}{\dd t}(e^{2\gamma t}\operatorname{Var}_\pi(h_t))\le0$）より $\operatorname{Var}_\pi(h_t)\le e^{-2\gamma t}\operatorname{Var}_\pi(h_0)$．最後に Cauchy--Schwarz の不等式から
+となり，$\operatorname{Var}_\pi(h_t)\le e^{-2\gamma t}\operatorname{Var}_\pi(h_0)$ である．Cauchy--Schwarz の不等式と $\sum_x\pi(x)=1$ から
 \[
-\|p_t-\pi\|_{\mathrm{TV}}=\frac12\sum_{x\in X}\pi(x)|h_t(x)-1|\le\frac12\Bigl(\sum_{x\in X}\pi(x)(h_t(x)-1)^2\Bigr)^{1/2}=\frac12\sqrt{\operatorname{Var}_\pi(h_t)}\le\frac12 e^{-\gamma t}\sqrt{\operatorname{Var}_\pi(h_0)}
+\|p_t-\pi\|_{\mathrm{TV}}=\frac12\sum_{x\in X}\pi(x)|h_t(x)-1|\le\frac12\sqrt{\operatorname{Var}_\pi(h_t)}\le\frac12 e^{-\gamma t}\sqrt{\operatorname{Var}_\pi(h_0)}
 \]
-を得る（連続空間版の対称性は命題~\ref{prop:53-fp-dirichlet} に現れる）．
+を得る．\qedhere
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}\label{ex:53-s8-ornstein-uhlenbeck}
+外力のない 1 次元の Brown 粒子について，慣性項を残した Langevin 方程式
+\[
+\dd X_t=v_t\,\dd t,\qquad m\,\dd v_t=-\gamma v_t\,\dd t+\sqrt{2\gamma\beta^{-1}}\,\dd B_t,\qquad X_0=0
+\]
+を考える（$m,\gamma,\beta>0$）．$\tau\defeq m/\gamma$，$\mu\defeq\gamma^{-1}$，$D\defeq\mu\beta^{-1}$ とおき，$v_0$ は $B$ と独立で $v_t$ の定常分布に従うとする．
+\begin{enumerate}[label=(\arabic*)]
+\item 速度 $v_t$ は Ornstein--Uhlenbeck 過程（\chref{ch:10} 例~\ref{ex:10-ornstein-uhlenbeck}）である．その定常分布が Maxwell 分布 $N(0,(\beta m)^{-1})$ であることと，$\mathbb E[v_sv_t]=\frac1{\beta m}e^{-|t-s|/\tau}$ を示せ．
+\item $\mathbb E[X_t^2]=2D\bigl(t-\tau(1-e^{-t/\tau})\bigr)$ を示し，$t\ll\tau$ と $t\gg\tau$ での振る舞いを述べよ．また $\int_0^\infty\mathbb E[v_0v_t]\,\dd t=D$ を確かめよ．
+\item 過減衰の方程式の解 $\sqrt{2D}\,B_t$ との差について $\mathbb E\bigl[(X_t-\sqrt{2D}\,B_t)^2\bigr]=2D\tau(1-e^{-t/\tau})$ を示せ（$m\to0$ で $t\ge0$ について一様に $0$ に収束する）．
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}[label=(\arabic*)]
+\item \chref{ch:10} の例で $\gamma,D$ を $\frac1\tau,\frac{\gamma}{\beta m^2}$ に替えると，定常分布の分散は $\frac{\gamma\tau}{\beta m^2}=\frac1{\beta m}$ である．$s\le t$ のとき $v_t=e^{-(t-s)/\tau}v_s+(\text{$v_s$ と独立で平均 $0$ の項})$ なので，$\mathbb E[v_sv_t]=e^{-(t-s)/\tau}\mathbb E[v_s^2]$．
+\item $X_t=\int_0^tv_s\,\dd s$ と $\frac\tau{\beta m}=\frac1{\beta\gamma}=D$ から
+\[
+\mathbb E[X_t^2]=\frac2{\beta m}\int_0^t\!\!\int_0^{s}e^{-(s-r)/\tau}\,\dd r\,\dd s=2D\bigl(t-\tau(1-e^{-t/\tau})\bigr).
+\]
+$t\ll\tau$ では $\mathbb E[X_t^2]\approx\frac{t^2}{\beta m}=\mathbb E[v_0^2]\,t^2$ で等速運動と同じであり，$t\gg\tau$ では $\mathbb E[X_t^2]\approx2Dt$ で拡散になる．$\int_0^\infty\mathbb E[v_0v_t]\,\dd t=\frac\tau{\beta m}=D$ は拡散係数の Green--久保公式である．
+\item 速度の方程式を積分すると $m(v_t-v_0)=-\gamma X_t+\sqrt{2\gamma\beta^{-1}}\,B_t$，すなわち $X_t-\sqrt{2D}\,B_t=-\tau(v_t-v_0)$ である．(1) から $\mathbb E[(v_t-v_0)^2]=\frac2{\beta m}(1-e^{-t/\tau})$ であり，$\frac{\tau^2}{\beta m}=D\tau$ を用いる．\qedhere
 \end{enumerate}
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{T15}（主）：Markov 過程の非平衡統計力学，平衡への収束，Gallavotti--Cohen，線形応答（\RLabel{引用}）．
-\item \cite{T07}：ゆらぎの定理・Jarzynski 等式．
-\item 併読を勧める標準的な教科書：\cite{B20}, \cite{B63}, \cite{B83}．
+\item \cite{T15}（主）：離散時間 Markov 連鎖による熱力学第二法則，Jarzynski 等式，線形応答，ゆらぎの定理．
+\item \cite{T07}：古典調和鎖のゆらぎの定理と線形応答（第 1 章），Green--久保公式と Onsager の相反関係（第 5 章）（\RLabel{引用}）．
+\item 平衡統計力学の標準的な教科書と演習書：\cite{B20}, \cite{B63}, \cite{B83}．
 \end{itemize}
