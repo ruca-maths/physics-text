@@ -10,7 +10,9 @@ $L^2(\R^n)$ 上の $H_0\defeq\mathcal F^{-1}M_{|\xi|^2}\mathcal F$（$\Dom(H_0)=
 $H_0$ は自己共役で $H_0\ge0$，$\sigma(H_0)=[0,\infty)$ であり，固有値をもたない．$C_c^\infty(\R^n)$ は $H_0$ の芯である．
 \end{proposition}
 \begin{proof}
-Fourier 変換はユニタリ（\chref{ch:13} 定理~\ref{thm:13-plancherel}）で，$H_0$ は実数値関数 $|\xi|^2$ の乗法作用素にユニタリ同値なので自己共役，スペクトルは本質的値域 $[0,\infty)$，$\{|\xi|^2=\lambda\}$ は測度 $0$ なので固有値はない（\chref{ch:54} 命題~\ref{prop:54-no-eigenvector} と同様）．芯：$\psi\in H^2$ について，$\mathcal S$ の元で $H^2$ ノルムで近似でき（$\hat\psi$ を $C_c^\infty$ で $(1+|\xi|^2)$ 重み付き $L^2$ で近似），$\mathcal S$ の元は $C_c^\infty$ の元で $H^2$ ノルムで近似できる（切断関数を掛ける）．グラフノルムは $H^2$ ノルムと同値．
+Fourier 変換はユニタリ（\chref{ch:13} 定理~\ref{thm:13-plancherel}）で，$H_0$ は実数値関数 $|\xi|^2$ の乗法作用素にユニタリ同値なので自己共役，スペクトルは本質的値域 $[0,\infty)$（\chref{ch:12} 演習~\ref{ex:12-s5-mult-spec}），$\{|\xi|^2=\lambda\}$ は測度 $0$ なので固有値はない（\chref{ch:54} 命題~\ref{prop:54-no-eigenvector} と同様）．
+
+次に芯について示す．$H_0$ のグラフノルムは $H^2$ ノルムと同値なので，$H^2$ ノルムで近似すればよい．$\psi\in H^2$ は $\mathcal S$ の元で近似でき（$\hat\psi$ を，重み $(1+|\xi|^2)$ つきの $L^2$ ノルムで $C_c^\infty$ の元で近似する），$\mathcal S$ の元は切断関数を掛けて $C_c^\infty$ の元で近似できる．
 \end{proof}
 
 \begin{theorem}[自由 Schrödinger 群の積分核]\label{thm:58-free-kernel}
@@ -19,7 +21,7 @@ $t\ne0$，$\psi\in L^1\cap L^2(\R^n)$ について
 \[
 (e^{-\ii tH_0}\psi)(x)=\frac1{(4\pi\ii t)^{n/2}}\int_{\R^n}e^{\ii|x-y|^2/4t}\psi(y)\,\dd y\qquad(\text{a.e. }x)
 \]
-（$(\ii t)^{n/2}$ は主枝）．特に\textbf{分散評価} $\norm{e^{-\ii tH_0}\psi}_\infty\le(4\pi|t|)^{-n/2}\norm\psi_1$ が成り立つ．
+（$(\ii t)^{n/2}$ は主枝）．とくに\textbf{分散評価} $\norm{e^{-\ii tH_0}\psi}_\infty\le(4\pi|t|)^{-n/2}\norm\psi_1$ が成り立つ．
 \end{theorem}
 \begin{proof}
 $\epsilon>0$ について $z\defeq\epsilon+\ii t$ とおくと，$e^{-zH_0}=\mathcal F^{-1}M_{e^{-z|\xi|^2}}\mathcal F$ で，$e^{-z|\xi|^2}$ の逆 Fourier 変換は Gauss 積分（$\operatorname{Re}z>0$ で解析接続）により $(2z)^{-n/2}e^{-|x|^2/4z}$ である．したがって畳み込みの Fourier 変換の公式 $\mathcal F^{-1}(\hat f\hat g)=(2\pi)^{-n/2}(f*g)$（\chref{ch:13} 定理~\ref{thm:13-fourier-S}(3)；$L^1$ 関数と $L^1\cap L^2$ 関数の畳み込みについて成り立つ）により，$\psi\in L^1\cap L^2$ について
@@ -30,30 +32,35 @@ $\epsilon\to0$ のとき，左辺は $L^2$ で $e^{-\ii tH_0}\psi$ に収束し�
 \end{proof}
 
 \begin{remark}
-分散評価は，波束が時間とともに広がり，局所的な確率が $|t|^{-n/2}$ で減衰することを表す．これは散乱理論（\chref{ch:60}）での漸近的な自由運動の基礎である．
+分散評価により，$\psi\in L^1\cap L^2$ のとき，時刻 $t$ に粒子を有界集合 $B$ に見いだす確率は $|B|(4\pi|t|)^{-n}\norm\psi_1^2$ 以下である（$|B|$ は $B$ の体積）．波束は広がり（図~\ref{fig:58-free-dispersion}），粒子はどの有界集合からもいずれ離れる．この評価は散乱理論（後の \chref{ch:60}）で用いる．
+
+一方，$0\ne\psi\in L^2$ の台が有界でも，$t\ne0$ では波動関数が $0$ になる開集合はない．積分核の式から，$(e^{-\ii tH_0}\psi)(x)$ は $e^{\ii|y|^2/4t}\psi(y)$ の Fourier 変換の点 $x/2t$ での値に $0$ でない因子を掛けたもので，台が有界な関数の Fourier 変換は整関数に延びるからである．非相対論的量子力学では，伝播の速さに上限がない．
 \end{remark}
+
+\begin{physics}
+\textbf{通常の単位に戻す．}
+質量 $m$ の自由粒子の Hamiltonian $-\frac{\hbar^2}{2m}\Delta$ の時間発展は $e^{-\ii(\hbar t/2m)H_0}$ なので，本節の $t$ を $\frac{\hbar t}{2m}$ と読めばよい．初期の幅が $s/\sqrt2$ の Gauss 波束の幅は，時刻 $t$ に $\frac s{\sqrt2}\sqrt{1+(\hbar t/ms^2)^2}$ となる（演習~\ref{ex:58-end-free-dispersion}）．広がり始める時間 $ms^2/\hbar$ は，$s=10^{-10}\,\mathrm m$ の電子では約 $9\times10^{-17}\,\mathrm s$，$s=10^{-6}\,\mathrm m$，$m=1\,\mathrm g$ の物体では約 $9\times10^{18}\,\mathrm s$（約 $3\times10^{11}$ 年）である．
+\end{physics}
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.92]
   \draw[->] (-4.2,0) -- (4.4,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,3.1) node[above] {$\abs{\psi(x,t)}^2$};
-  % t=0 (sigma = 0.55)
+  % t=0
   \draw[very thick,blue!75!black,domain=-3.8:3.8,samples=100] plot (\x,{2.5*exp(-\x*\x/0.35)});
-  \node[blue!75!black,font=\scriptsize,right] at (0.35,2.45) {$t=0$（幅 $\sigma_0$）};
-  % t=t1 (sigma = 1.1)
+  \node[blue!75!black,font=\scriptsize,right] at (0.35,2.45) {$t=0$（標準偏差 $\sigma_0$）};
+  % 標準偏差は sigma_0*sqrt(1+t^2/sigma_0^4)；t_1 = sqrt(3) sigma_0^2
+  % t=t1
   \draw[thick,red!75!black,dashed,domain=-3.8:3.8,samples=100] plot (\x,{1.25*exp(-\x*\x/1.4)});
   \node[red!75!black,font=\scriptsize,right] at (1.1,1.15) {$t=t_1$};
-  % t=t2 (sigma = 2.0)
-  \draw[thick,green!55!black,dotted,domain=-3.8:3.8,samples=100] plot (\x,{0.65*exp(-\x*\x/4.6)});
-  \node[green!55!black,font=\scriptsize,right] at (2.1,0.52) {$t=t_2>t_1$};
-  % 減衰矢印と注記
-  \draw[->,thick,gray!80!black] (-0.4,2.35) -- (-0.4,0.8) node[midway,left,font=\scriptsize,align=right] {ピーク減衰\\$\propto(1+t^2)^{-1/2}$};
-  \draw[<->,thick,gray!80!black] (-2.2,-0.45) -- (2.2,-0.45) node[midway,below,font=\scriptsize] {幅の広がり $\Delta x(t)\sim t$（面積 $\int\abs{\psi(x,t)}^2\dd x=1$ 保存）};
+  % t=2t1
+  \draw[very thick,green!55!black,dotted,domain=-3.8:3.8,samples=100] plot (\x,{0.693*exp(-\x*\x/4.55)});
+  \node[green!55!black,font=\scriptsize,right] at (2.1,0.52) {$t=2t_1$};
+  % 最大値と標準偏差
+  \draw[->,thick,gray!80!black] (-1.0,2.35) -- (-1.0,0.85) node[midway,left,font=\scriptsize,align=right] {最大値は\\$(1+t^2/\sigma_0^4)^{-1/2}$ 倍};
+  \draw[thin,densely dotted,gray] (-1.508,0.42) -- (-1.508,-0.45) (1.508,0.42) -- (1.508,-0.45);
+  \draw[<->,thick,gray!80!black] (-1.508,-0.45) -- (1.508,-0.45) node[midway,below,font=\scriptsize] {標準偏差 $\Delta x(t)=\sigma_0\sqrt{1+t^2/\sigma_0^4}$ の 2 倍（$t=2t_1$）};
 \end{tikzpicture}
-\caption{自由 Schr\"odinger 群 $e^{-\ii tH_0}$ による 1 次元 Gauss 波束の確率密度 $\abs{\psi(x,t)}^2$ の時間発展（定理~\ref{thm:58-free-kernel}）．ユニタリ性により全面積 $\int\abs{\psi(x,t)}^2\dd x=1$ は保存されるが，波束の幅は時間とともに広がり，最大振幅 $\norm{e^{-\ii tH_0}\psi}_\infty$ は $|t|^{-1/2}$（$n$ 次元では $|t|^{-n/2}$）で減衰する．}\label{fig:58-free-dispersion}
+\caption{自由 Schrödinger 群 $e^{-\ii tH_0}$ による 1 次元 Gauss 波束の確率密度 $\abs{\psi(x,t)}^2$ の時間発展（定理~\ref{thm:58-free-kernel}）．ユニタリ性により面積 $\int\abs{\psi(x,t)}^2\dd x=1$ は保たれるが，波束の標準偏差は広がり，$|\psi(x,t)|^2$ の最大値は，$|t|$ が大きいとき $|t|^{-1}$（$n$ 次元では $|t|^{-n}$）に比例して減衰する（演習~\ref{ex:58-end-free-dispersion}；$\sigma_0=s/\sqrt2$）．}\label{fig:58-free-dispersion}
 \end{figure}
-
-
-\begin{remark}[自由系から相互作用系へ：なぜ自己共役性の証明が要るのか]
-自由 Hamiltonian $H_0$ は $H^2(\R^n)$ 上で自己共役であり，一意な時間発展 $e^{-\ii tH_0}$ を定める．しかしポテンシャル $V$ を加えた $H_0+V$ でも同じことが成り立つとは限らない．後の \S\ref{sec:58-5}（命題~\ref{prop:58-half-line}，定理~\ref{thm:58-robin} およびその注意）で詳しく見るように，半直線上の $-\frac{\dd^2}{\dd x^2}$（$C_c^\infty(0,\infty)$ 上）は対称かつ非負であるにもかかわらず無限個の自己共役拡張 $H_\alpha$ をもち，境界条件 $\alpha$ ごとに異なる時間発展 $e^{-\ii tH_\alpha}$ と（$\alpha<0$ のとき）束縛状態 $e^{\alpha x}$ を生む．さらに 3 次元の引力ポテンシャル $-\Delta-c/|x|^2$ はすべての $c>0$ で $C_c^\infty(\R^3\setminus0)$ 上本質的に自己共役でなく，$c>\frac14$ では下に有界ですらなく「原点への落下」が起こる．では，原子・分子の Coulomb ポテンシャル $-Z/|x|$ の場合はどうか．次の \S\ref{sec:58-2} と \S\ref{sec:58-3} では，Sobolev 型の評価と Kato--Rellich の定理により，特異点での人為的な境界条件なしに $-\Delta-Z/|x|$ が $H^2$ 上で自己共役かつ下に有界となることを示す．
-\end{remark}

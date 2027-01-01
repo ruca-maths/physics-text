@@ -3636,3 +3636,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch60c/s02`，`ch62/s01`・`s03` の調和振動子の参照先を §6 に．`backmatter_reference`，`part4_intro`・`part4_summary` の「時間演算子」を「時間作用素」に．`ch65/s07` の Pauli の定理にも「Weyl の関係式を満たす」が要る
 - **次セッション開始地点**: `ch58`（Batch 180）へ
+
+### Batch 180: `ch58/s00.tex`〜`s07.tex`・`s99.tex`（Schrödinger 作用素 I．Gemini の後の再校閲（著者の指示））【ch58 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch58`）
+- **Open Issues (ch58)**: 0 件（API で実測確認済み）
+- **Base Commit**: a6332b6（`review/claude-ch57` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch58_schrodinger_operators_self_adjointness.tex`)**: 略解込み（16 ページ）・略解なし（14 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 13 行；`s01`: 66 行，labels 5；`s02`: 45 行，labels 4；`s03`: 43 行，labels 5；`s04`: 41 行，labels 4；`s05`: 107 行，labels 5；`s06`: 37 行，labels 2；`s07`: 90 行，labels 4；`s99`: 93 行，labels 6）．新設ラベル：`rem:58-identical`，`cor:58-feynman-kac-coulomb`
+- **主な修正**: `ch58/s01` の注意：局所的な確率の減衰は $|t|^{-n}$（$|t|^{-n/2}$ は振幅）／`rem:58-counter`：3 次元の $\delta$ は形式有界でさえない．$n\le3$ が必要なことの反例を追加／`ex:58-end-inverse-square`：切断関数の定義が意味をなしていなかった／$\delta$ ポテンシャルの定義域と 3 次元の点相互作用：Q06 に記述がない → 証明と導出に替えた／`thm:58-robin`：「すべての拡張」を直接証明／Trotter の積公式（$A+B$ が本質的自己共役の場合）の典拠 Q01 → Q13 定理 18.1／非有界なポテンシャルの Feynman--Kac の公式：Q01・M09 にない → Coulomb の場合を証明し，加藤クラスは Broderix--Hundertmark--Leschke（2000）を示した／同種粒子の部分空間への制限，形式の芯，固有値がただ一つであること：後の章が使うのに書かれていなかった → 追加／`ex:58-end-trotter-matrix`，`ex:58-end-delta-bound` を差し替え／図 3 点：熱核と Schrödinger 核の大きさ，波束の面積，Brown 運動の道
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Cameron（1960）は書誌だけ確認．市販書 B01〜B58 は未確認
+- **次セッション開始地点**: `ch58b` の Agent 2 から開始

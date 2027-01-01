@@ -2,57 +2,55 @@
 
 \begin{theorem}[Feynman--Kac の公式]\label{thm:58-feynman-kac}
 \index{Feynman-Kacのこうしき@Feynman--Kac の公式}%
-$V\colon\R^n\to\R$ を有界連続関数，$H\defeq-\frac12\Delta+V$（$\Dom(H)=H^2$）とし，$(B_t)$ を $\R^n$ の標準 Brown 運動（\chref{ch:10} 定理~\ref{thm:10-bm}）とする．$\psi\in L^2(\R^n)$, $t>0$ について，ほとんどすべての $x$ で
+$V\colon\R^n\to\R$ を有界連続関数，$H\defeq-\frac12\Delta+V$（$\Dom(H)=H^2$）とし，$(B_t)$ を $\R^n$ の標準 Brown 運動（\chref{ch:10} 命題~\ref{prop:10-bm-semigroup}）とする．$\psi\in L^2(\R^n)$, $t>0$ について，ほとんどすべての $x$ で
 \[
 (e^{-tH}\psi)(x)=\mathbb E\Bigl[\exp\Bigl(-\int_0^tV(x+B_s)\,\dd s\Bigr)\psi(x+B_t)\Bigr].
 \]
 \end{theorem}
 \begin{proof}
-\emph{(i) Trotter の積公式.} $A\defeq-\frac12\Delta\ge0$，$V$ は有界なので $H$ は $\Dom(A)$ 上で自己共役で（Kato--Rellich），\S\ref{sec:58-6} の注意の半群版により $e^{-tH}\psi=\lim_n(e^{-tA/n}e^{-tV/n})^n\psi$（$L^2$ 収束）．
-\emph{(ii) 有限次元の表示.} $e^{-sA}$ は熱核 $p_s(y)=(2\pi s)^{-n/2}e^{-|y|^2/2s}$ との畳み込みであり（\chref{ch:13} 定理~\ref{thm:13-heat}，$\theta\defeq\frac12$ のスケールで），$p_s$ は $B_s$ の分布の密度である．Brown 運動の増分の独立性から，$s_k\defeq kt/n$ について
+\emph{(i) Trotter の積公式.} $A\defeq-\frac12\Delta\ge0$，$V$ は有界なので $H$ は $\Dom(A)$ 上で自己共役で（Kato--Rellich），\S\ref{sec:58-6} の注意の半群版により $e^{-tH}\psi=\lim_{N\to\infty}(e^{-tA/N}e^{-tV/N})^N\psi$（$L^2$ 収束）．
+
+\emph{(ii) 有限次元の表示.} $e^{-sA}$ は $p_s(y)=(2\pi s)^{-n/2}e^{-|y|^2/2s}$ との畳み込みであり（定理~\ref{thm:58-free-kernel} の証明の式で $z=\frac s2$），$p_s$ は $B_s$ の分布の密度である．Brown 運動の増分の独立性から，$s_k\defeq kt/N$ について
 \[
-\bigl((e^{-tA/n}e^{-tV/n})^n\psi\bigr)(x)=\mathbb E\Bigl[\exp\Bigl(-\frac tn\sum_{k=1}^{n}V(x+B_{s_k})\Bigr)\psi(x+B_t)\Bigr]
+\bigl((e^{-tA/N}e^{-tV/N})^N\psi\bigr)(x)=\mathbb E\Bigl[\exp\Bigl(-\frac tN\sum_{k=1}^{N}V(x+B_{s_k})\Bigr)\psi(x+B_t)\Bigr]
 \]
-（左辺の $n$ 重の畳み込み積分を，$(B_{s_1},\dots,B_{s_n})$ の同時密度 $\prod_kp_{t/n}(y_k-y_{k-1})$ の積分として書き直す；$\psi\in L^2$ について右辺は a.e.\ $x$ で絶対収束する）．
-\emph{(iii) 極限.} Brown 運動の道は連続なので，各道について Riemann 和 $\frac tn\sum_kV(x+B_{s_k})\to\int_0^tV(x+B_s)\dd s$．指数因子は $e^{t\norm V_\infty}$ で押さえられる．$\psi\in L^2\cap L^\infty$ ならば，優収束定理により右辺は各 $x$ で Feynman--Kac の式に収束する．左辺は $L^2$ で $e^{-tH}\psi$ に収束するので，部分列で a.e.\ 収束し，両者は a.e.\ で一致する．一般の $\psi\in L^2$ へは，両辺が $\psi$ について $L^2$ 連続であること（右辺は $|\cdot|\le e^{t\norm V_\infty}(p_t*|\psi|)(x)$ で押さえられる）から拡張される．
+（左辺の $N$ 重の畳み込み積分を，$(B_{s_1},\dots,B_{s_N})$ の同時密度 $\prod_kp_{t/N}(y_k-y_{k-1})$ の積分として書き直す；$\psi\in L^2$ について右辺は a.e.\ $x$ で絶対収束する）．
+
+\emph{(iii) 極限.} Brown 運動の道は連続なので，各道について Riemann 和 $\frac tN\sum_kV(x+B_{s_k})\to\int_0^tV(x+B_s)\dd s$．指数因子は $e^{t\norm V_\infty}$ で押さえられる．$\psi\in L^2\cap L^\infty$ ならば，優収束定理により右辺は各 $x$ で Feynman--Kac の式に収束する．左辺は $L^2$ で $e^{-tH}\psi$ に収束するので，部分列で a.e.\ 収束し，両者は a.e.\ で一致する．一般の $\psi\in L^2$ へは，両辺が $\psi$ について $L^2$ 連続であること（右辺は $|\cdot|\le e^{t\norm V_\infty}(p_t*|\psi|)(x)$ で押さえられる）から拡張される．
+\end{proof}
+
+\begin{corollary}[Coulomb ポテンシャルの場合]\label{cor:58-feynman-kac-coulomb}
+$m_i=1$ とした定義~\ref{def:58-atomic} の原子・分子の Hamiltonian $H=-\frac12\Delta+V$ についても，定理~\ref{thm:58-feynman-kac} の公式が成り立つ（一般の $m_i$ では $x_i$ を $\sqrt{m_i}\,x_i$ に替えればよい）．
+\end{corollary}
+\begin{proof}
+$V$ の正の項の和を $V_+$，負の項の和を $-V_-$ とし，$k,l\in[0,\infty]$ について
+\[
+V_{k,l}\defeq\min(V_+,k)-\min(V_-,l),\qquad H_{k,l}\defeq-\tfrac12\Delta+V_{k,l}
+\]
+とおく．$k,l<\infty$ ならば $V_{k,l}$ は有界連続で，$H_{k,l}$ について公式が成り立つ．$|V_{k,l}|\le V_++V_-$ で，右辺は $-\frac12\Delta$-限界 $0$ をもつ（補題~\ref{lem:58-partial}）ので，$H_{k,l}$ は $H^2$ 上で自己共役で，$k,l$ によらない下界をもつ（Kato--Rellich の定理の証明で得られる下界は，相対有界性の定数だけで決まる）．$\phi\in H^2$ について，$e^{-(t-s)H_{k,l}}e^{-sH}\phi$ を $s$ で微分して積分すると
+\[
+e^{-tH}\phi-e^{-tH_{k,l}}\phi=\int_0^te^{-(t-s)H_{k,l}}(V_{k,l}-V)e^{-sH}\phi\,\dd s
+\]
+であり，$|V_{k,l}-V|\le V_++V_-$ で，$e^{-sH}\phi$ の $H^2$ ノルムは $s\in[0,t]$ について有界なので，優収束定理により右辺は $k,l\to\infty$ で $0$ に収束する．$\norm{e^{-tH_{k,l}}}$ は一様に有界なので，$e^{-tH_{k,l}}\to e^{-tH}$（強収束）である．$l<\infty$ を固定して $k\to\infty$ とするときの $e^{-tH_{k,l}}\to e^{-tH_{\infty,l}}$ も同様である．
+
+確率の側では，$\psi\ge0$ としてよい．$V$ の各項は，全射線形写像 $\ell\colon\R^{3N}\to\R^3$ により $c/|\ell(x)-a|$ の形に書ける．$\ell(B_s)$ は，非退化な Gauss 変数 $Z$ の $\sqrt s$ 倍と同じ分布をもち，$Z$ の密度は有界だから $\sup_{a'\in\R^3}\mathbb E|a'+\sqrt sZ|^{-1}\le Cs^{-1/2}$ なので，すべての $x$ で $\int_0^tV_\pm(x+B_s)\dd s$ は確率 $1$ で有限である．まず $k\to\infty$ とすると，期待値の中は $e^{lt}\psi(x+B_t)$ で押さえられ，優収束定理が使える．次に $l\to\infty$ とすると，期待値の中は単調に増加し，単調収束定理が使える．どちらの段でも左辺は $L^2$ で収束し，部分列が a.e.\ で収束するので，公式は極限に移る．
 \end{proof}
 
 \begin{remark}[虚時間の経路積分]
 定理~\ref{thm:58-feynman-kac} は，形式的な経路積分
 \[
-e^{-tH}(x,y)``="\int_{\omega(0)=x,\,\omega(t)=y}e^{-\int_0^t(\frac12|\dot\omega|^2+V(\omega))\dd s}\mathcal D\omega
+e^{-tH}(x,y)\mathrel{\text{``$=$''}}\int_{\omega(0)=x,\,\omega(t)=y}e^{-\int_0^t(\frac12|\dot\omega|^2+V(\omega))\dd s}\mathcal D\omega
 \]
-の厳密な意味を，Wiener 測度（$e^{-\int\frac12|\dot\omega|^2}\mathcal D\omega$ に当たる）の積分として与える．Coulomb ポテンシャルなどの非有界なポテンシャルについても，適当な条件（加藤クラス）のもとで成り立つ（\RLabel{引用}\cite{M09}, \cite{Q01}）．
+の厳密な意味を，Wiener 測度（$e^{-\int\frac12|\dot\omega|^2}\mathcal D\omega$ に当たる）の積分として与える．公式は，負の部分が加藤クラス，正の部分が局所的に加藤クラスに属するポテンシャルまで成り立つ（\RLabel{引用} K.~Broderix, D.~Hundertmark, H.~Leschke, \textit{Rev.\ Math.\ Phys.}\ \textbf{12} (2000), 181--225, Proposition 2.9；加藤クラスの定義は \cite{Q13} 式 (9.32)）．
 \end{remark}
 
 \begin{heuristic}[実時間の Feynman 経路積分]
-実時間の時間発展 $e^{-\ii tH}$ について同様の公式を測度の積分として与えることはできない：$e^{\ii\int\frac12|\dot\omega|^2}\mathcal D\omega$ に当たる複素測度で，有限次元の周辺分布が自由 Schrödinger 核（定理~\ref{thm:58-free-kernel}）になる可算加法的なものは存在しない（Cameron 1960）．その理由は，自由 Schrödinger 核 $K_s(y)=(4\pi\ii s)^{-n/2}e^{\ii|y|^2/4s}$（$H_0=-\Delta$ の場合；$-\frac12\Delta$ では $s\mapsto s/2$ により $(2\pi\ii s)^{-n/2}e^{\ii|y|^2/2s}$ に変わる）が $|K_s(y)|=(4\pi|s|)^{-n/2}$ となって $y\in\R^n$ について可積分でなく（全変動が無限大），さらに正則化 $z=(\epsilon+\ii t)/N$（$\epsilon>0$）を入れても，各段階の核 $(4\pi z)^{-n/2}e^{-|y|^2/4z}$ の $L^1(\R^n)$ ノルムが $(1+t^2/\epsilon^2)^{n/4}>1$ となるため，$N$ 分割の同時分布の全変動が $(1+t^2/\epsilon^2)^{Nn/4}\to\infty$（$N\to\infty$）と発散することにある．実時間の経路積分は，Trotter の積公式による時間分割の極限（作用素の強極限として意味をもつ），振動積分としての定義，虚時間からの解析接続などで部分的に正当化されるが，本書では一般には発見的な方法として位置づける．
-\end{heuristic}
+実時間の時間発展 $e^{-\ii tH}$ について同様の公式を測度の積分として与えることはできない：$e^{\ii\int\frac12|\dot\omega|^2}\mathcal D\omega$ に当たる，有限次元の周辺分布が自由 Schrödinger 核になる可算加法的な複素測度は存在しない（R.~H.~Cameron, \textit{J.\ Math.\ and Phys.}\ \textbf{39} (1960), 126--140）．
 
-\begin{remark}[Trotter 積公式・虚時間 Feynman--Kac・実時間経路積分の三段構造]
-経路積分をめぐる数学的地位は，次の三段階に分けて整理できる．
-\begin{enumerate}
-\item \emph{有限分割と作用素の強極限（Trotter 積公式）：} $N$ 段階の時間分割積 $(e^{-\ii tH_0/N}e^{-\ii tV/N})^N$ は有限の $N$ では実時間でも厳密なユニタリ作用素であり（正則化 $\epsilon>0$ や適切な稠密部分空間上では $N$ 重の反復積分として表せる），$N\to\infty$ の極限を Hilbert 空間上の\emph{作用素の強極限}としてとれば，実時間でも虚時間でも厳密に成立する（定理~\ref{thm:58-trotter}）．
-\item \emph{虚時間の経路測度（Feynman--Kac 公式）：} 虚時間では熱核 $p_s(y)=(2\pi s)^{-n/2}e^{-|y|^2/2s}$ が正値で全変動 $1$ を保つため，$N\to\infty$ の極限でも連続経路の空間上の可算加法的確率測度（Wiener 測度）が存在する（定理~\ref{thm:58-feynman-kac}）．
-\item \emph{実時間の経路測度の崩壊（Cameron の定理）：} 同じ $N\to\infty$ の極限を\emph{経路空間上の可算加法的な複素測度の積分}としてとろうとすると，実時間では全変動の発散により測度としては破綻する．
-\end{enumerate}
-両者の対比を以下にまとめる．
-\begin{center}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}}
-\hline
-虚時間（Feynman--Kac 公式） & 実時間（Feynman 経路積分） \\
-\hline
-縮小半群 $e^{-tH}$ を扱う & ユニタリ群 $e^{-\ii tH}$ を扱う \\
-Trotter 積公式（作用素の強極限）が成立 & Trotter 積公式（作用素の強極限）が成立 \\
-熱核 $p_s(y)=(2\pi s)^{-n/2}e^{-|y|^2/2s}>0$ は正値で非振動 & 自由核 $K_s(y)=(4\pi\ii s)^{-n/2}e^{\ii|y|^2/4s}$ は複素値で激しく振動 \\
-1 段階核の全変動は $\int_{\R^n}p_s(y)\,\dd y=1$ & 1 段階核の絶対値積分 $\int_{\R^n}|K_s(y)|\,\dd y=\infty$ が発散 \\
-$N$ 分割の全変動は $1$ に保たれる & 正則化しても $N$ 分割の全変動が $(1+t^2/\epsilon^2)^{Nn/4}\to\infty$ \\
-経路空間上の可算加法的測度（Wiener 測度）が存在し，定理~\ref{thm:58-feynman-kac} が厳密に成立 & 経路空間上の可算加法的複素測度は存在せず（Cameron の定理），本書では\LHeur{}と位置づける \\
-\hline
-\end{tabular}
-\end{center}
-要するに，$N\to\infty$ の極限を\emph{作用素の強極限}としてとる限り実時間も虚時間も厳密である一方，\emph{経路空間上の測度}へ持ち上げようとした瞬間に，虚時間だけが Wiener 測度として生き残り，実時間は測度として崩壊する．
-\end{remark}
+複素測度の全変動は有限で，周辺分布の全変動はそれを超えない．ところが，自由 Schrödinger 核 $K_s(y)=(2\pi\ii s)^{-n/2}e^{\ii|y|^2/2s}$（定理~\ref{thm:58-free-kernel} で $t=\frac s2$）は絶対値が一定で，$\R^n$ 上で可積分でない（図~\ref{fig:58-feynman-kac-vs-realtime}）．$e^{\frac12(\epsilon+\ii t)\Delta}$（$\epsilon>0$）に替えて核を可積分にしても，$N$ 分割の各段の核の $L^1(\R^n)$ ノルムは $(1+t^2/\epsilon^2)^{n/4}>1$ なので，同時分布の全変動 $(1+t^2/\epsilon^2)^{Nn/4}$ は $N\to\infty$ で発散する．
+
+一方，Trotter の積公式による時間分割の極限は，実時間でも作用素の強極限として意味をもつ．実時間の経路積分は，ほかに振動積分としての定義，虚時間からの解析接続などで部分的に正当化されるが，本書では一般には発見的な方法として扱う．
+\end{heuristic}
 
 \begin{figure}[htbp]
 \centering
@@ -61,28 +59,32 @@ $N$ 分割の全変動は $1$ に保たれる & 正則化しても $N$ 分割の
   \begin{scope}
     \draw[->] (0,-1.3) -- (4.3,-1.3) node[right] {$s$};
     \draw[->] (0,-1.3) -- (0,1.8) node[above] {位置};
-    \foreach \k/\x in {1/0.9,2/1.8,3/2.7,n/3.6}
-      \draw[dotted,gray] (\x,-1.3) node[below,font=\scriptsize] {$s_{\k}$} -- (\x,1.5);
+    \foreach \x/\t in {0.9/{s_1},1.8/{s_2},3.6/{s_N=t}}
+      \draw[dotted,gray!80!black] (\x,-1.3) node[below,font=\scriptsize,text=black] {$\t$} -- (\x,1.5);
+    \node[below,font=\scriptsize] at (2.7,-1.35) {$\cdots$};
     \fill (0,0.1) circle (2pt) node[left,font=\scriptsize] {$x$};
-    % 3本の折れ線 Brown 運動経路
-    \draw[thick,blue!75!black] (0,0.1) -- (0.45,0.45) -- (0.9,0.2) -- (1.35,0.85) -- (1.8,0.6) -- (2.25,1.1) -- (2.7,0.75) -- (3.15,1.25) -- (3.6,0.95);
-    \draw[thick,red!75!black] (0,0.1) -- (0.45,-0.25) -- (0.9,0.15) -- (1.35,-0.35) -- (1.8,-0.1) -- (2.25,-0.55) -- (2.7,-0.2) -- (3.15,-0.65) -- (3.6,-0.4);
-    \draw[thick,green!55!black] (0,0.1) -- (0.45,0.05) -- (0.9,-0.4) -- (1.35,-0.05) -- (1.8,0.35) -- (2.25,0.1) -- (2.7,0.45) -- (3.15,0.2) -- (3.6,0.3);
+    % 乱数（各歩 Gauss 分布）で作った 3 本の道
+    \draw[semithick,blue!75!black] plot coordinates {(0,0.1) (0.1,0.14) (0.2,0.33) (0.3,0.22) (0.4,0.29) (0.5,0.1) (0.6,-0.01) (0.7,0.17) (0.8,0.46) (0.9,0.35) (1,0.43) (1.1,0.29) (1.2,0.41) (1.3,0.52) (1.4,0.6) (1.5,0.42) (1.6,0.04) (1.7,0.58) (1.8,0.59) (1.9,0.8) (2,0.83) (2.1,0.88) (2.2,0.69) (2.3,0.88) (2.4,0.74) (2.5,0.85) (2.6,1.01) (2.7,0.8) (2.8,0.97) (2.9,0.97) (3,0.94) (3.1,0.8) (3.2,0.94) (3.3,0.87) (3.4,0.63) (3.5,0.87) (3.6,1.09)};
+    \draw[semithick,green!55!black] plot coordinates {(0,0.1) (0.1,-0.18) (0.2,0.05) (0.3,0.19) (0.4,0.26) (0.5,0.12) (0.6,-0.04) (0.7,0) (0.8,0.05) (0.9,0.11) (1,0.15) (1.1,0.09) (1.2,0.12) (1.3,-0.02) (1.4,0.03) (1.5,0.33) (1.6,0.08) (1.7,-0.03) (1.8,0.08) (1.9,0.09) (2,0.27) (2.1,0.17) (2.2,-0.16) (2.3,0.04) (2.4,0.19) (2.5,0.08) (2.6,0.13) (2.7,0.15) (2.8,-0.12) (2.9,0.14) (3,-0.09) (3.1,0.1) (3.2,0.22) (3.3,0.5) (3.4,0.34) (3.5,0.23) (3.6,0.34)};
+    \draw[semithick,red!75!black] plot coordinates {(0,0.1) (0.1,0.27) (0.2,0.13) (0.3,0.09) (0.4,0.16) (0.5,-0.05) (0.6,-0.15) (0.7,-0.25) (0.8,-0.15) (0.9,-0.16) (1,-0.23) (1.1,-0.22) (1.2,-0.34) (1.3,-0.36) (1.4,-0.45) (1.5,-0.34) (1.6,-0.24) (1.7,-0.16) (1.8,-0.37) (1.9,0.03) (2,-0.35) (2.1,-0.28) (2.2,-0.53) (2.3,-0.46) (2.4,-0.58) (2.5,-0.43) (2.6,-0.49) (2.7,-0.42) (2.8,-0.62) (2.9,-0.69) (3,-0.39) (3.1,-0.4) (3.2,-0.64) (3.3,-0.84) (3.4,-0.79) (3.5,-0.68) (3.6,-0.67)};
+    \foreach \p in {(0.9,0.35),(1.8,0.59),(3.6,1.09)} \fill[blue!75!black] \p circle (1.6pt);
+    \foreach \p in {(0.9,0.11),(1.8,0.08),(3.6,0.34)} \fill[green!55!black] \p circle (1.6pt);
+    \foreach \p in {(0.9,-0.16),(1.8,-0.37),(3.6,-0.67)} \fill[red!75!black] \p circle (1.6pt);
     \node[right,font=\scriptsize,align=left] at (3.65,0.3) {$\psi(x+B_t)$\\重み $e^{-\int V\dd s}$};
-    \node[below,font=\small] at (2.1,-1.85) {(a) 虚時間の Brown 運動経路};
+    \node[below,font=\small] at (2.1,-1.85) {(a) Brown 運動の道 $x+B_s$};
   \end{scope}
-  % (b) 虚時間熱核 vs 実時間振動核
+  % (b) 熱核と自由 Schrödinger 核（s=1/4）
   \begin{scope}[xshift=8.4cm,yshift=0.1cm]
     \draw[->] (-2.4,0) -- (2.5,0) node[right] {$y$};
-    \draw[->] (0,-1.3) -- (0,1.75) node[above] {伝播核};
-    % 虚時間熱核 p_s(y)
-    \draw[very thick,blue!75!black,domain=-2.3:2.3,samples=80] plot (\x,{1.35*exp(-\x*\x/0.7)});
-    \node[blue!75!black,font=\scriptsize,above right] at (0.35,1.15) {$p_s(y)>0$（$\int p_s=1$）};
-    % 実時間自由核の実部
-    \draw[thick,red!75!black,domain=-2.3:2.3,samples=160] plot (\x,{0.65*cos(deg(2.2*\x*\x - 0.785))});
-    \node[red!75!black,font=\scriptsize,below] at (1.75,-0.75) {$\operatorname{Re}K_s(y)$（非減衰振動）};
-    \node[below,font=\small] at (0,-1.95) {(b) 熱核 vs 実時間自由核};
+    \draw[->] (0,-1.3) -- (0,1.75) node[above] {積分核};
+    % 熱核 p_s(y)
+    \draw[very thick,blue!75!black,domain=-2.3:2.3,samples=80] plot (\x,{1.1*exp(-\x*\x/0.5)});
+    \node[blue!75!black,font=\scriptsize,above right] at (0.1,1.12) {$p_s(y)>0$（$\int p_s=1$）};
+    % 自由 Schrödinger 核の実部
+    \draw[thick,red!75!black,densely dashed,domain=-2.3:2.3,samples=160] plot (\x,{1.1*cos(deg(2*\x*\x - 0.785))});
+    \node[red!75!black,font=\scriptsize,below] at (1.7,-1.18) {$\operatorname{Re}K_s(y)$（減衰しない）};
+    \node[below,font=\small] at (0,-1.95) {(b) 熱核と自由 Schrödinger 核};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) Feynman--Kac の公式（定理~\ref{thm:58-feynman-kac}）：時間分割 $s_k=kt/n$ 上の Brown 運動経路にポテンシャル重み $\exp(-\int_0^t V(x+B_s)\dd s)$ を掛けて期待値をとる．(b) 虚時間熱核 $p_s(y)$（正値・全変動 $1$）と実時間自由核 $\operatorname{Re}K_s(y)$（振幅一定で激しく振動し $L^1$ 発散；Cameron の定理の直観）．}\label{fig:58-feynman-kac-vs-realtime}
+\caption{(a) Feynman--Kac の公式（定理~\ref{thm:58-feynman-kac}）：$x$ から出る Brown 運動の道ごとに，終点での値 $\psi(x+B_t)$ に重み $\exp(-\int_0^t V(x+B_s)\dd s)$ を掛けて期待値をとる．点は，証明で使う分割 $s_k=kt/N$ での位置．(b) 熱核 $p_s(y)$ と自由 Schrödinger 核の実部 $\operatorname{Re}K_s(y)$（$n=1$，$s$ は共通）：$p_s$ は正で積分が $1$ であるが，$|K_s(y)|$ は一定値 $p_s(0)$ で，可積分でない．}\label{fig:58-feynman-kac-vs-realtime}
 \end{figure}
