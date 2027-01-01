@@ -1,13 +1,13 @@
 \section{Itô 積分・確率微分方程式と生成作用素}\label{sec:10-sde}
 
-前節で構成した Brown 運動 $B_t$ の見本道はほとんど確実にいたるところ微分不可能であり，有限の 1 次変分をもたないが，有限の\textbf{二次変動} $\langle B\rangle_t=t$ をもつ（命題~\ref{prop:10-nowhere-diff}, 命題~\ref{prop:10-qv}）．そのため $\int_0^T H_s\,\dd B_s$ は通常の Riemann--Stieltjes 積分としては定義できないが，予測可能（適合）な被積分過程に対する $L^2$ 等長写像として厳密に構成でき（\textbf{Itô 積分}），その連鎖律である \textbf{Itô の公式}を通じて確率微分方程式（SDE）と非平衡拡散過程（Fokker--Planck 方程式；後の \chref{ch:53b} \S\ref{sec:53-8}）の数学的基礎が得られる．
+Brown 運動 $B_t$ の見本道はほとんど確実にいたるところ微分不可能であり（命題~\ref{prop:10-nowhere-diff}），有限の 1 次変分をもたないので，$\int_0^T H_s\,\dd B_s$ は Riemann--Stieltjes 積分としては定義できない．本節ではこれを適合過程に対する $L^2$ 等長写像として定義し（\textbf{Itô 積分}），連鎖律にあたる \textbf{Itô の公式}，確率微分方程式（SDE）の解の存在と一意性，確率密度の従う Fokker--Planck 方程式を導く．連鎖律に 2 階の項が加わるのは，二次変動が $0$ でなく $t$ であること（命題~\ref{prop:10-qv}）による．
 
 \begin{definition}[フィルトレーション・適合過程・単適合過程]\label{def:10-filtration-adapted}
 \index{ふぃるとれーしょん@フィルトレーション}\index{てきごうかてい@適合過程}\index{たんてきごうかてい@単適合過程}%
-確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の非減少部分 $\sigma$-代数族 $(\mathcal F_t)_{t\ge 0}$（$0\le s\le t\Rightarrow\mathcal F_s\subset\mathcal F_t\subset\mathcal F$）を\textbf{フィルトレーション}という．以下，標準 Brown 運動 $B=(B_t)_{t\ge 0}$（実数値，あるいは独立な $m$ 成分をもつ $m$ 次元）に対し，各時刻 $t\ge 0$ で $B_t$ が $\mathcal F_t$-可測であり，かつ増分 $B_{t+h}-B_t$（$h>0$）が $\mathcal F_t$ と独立となるフィルトレーション（たとえば $B$ の自然フィルトレーション $\mathcal F_t^B\defeq\sigma(B_s\st 0\le s\le t)$ に零集合を完備化したもの）を固定する．
-\begin{enumerate}
-\item 各 $t\ge 0$ で $H_t$ が $\mathcal F_t$-可測である確率過程 $(H_t)_{t\ge 0}$ を（$\mathcal F_t$-）\textbf{適合過程}という．
-\item 区間 $[0,T]$（$T>0$）上の確率過程 $H_t(\omega)$ が\textbf{単適合過程}（elementary adapted process）であるとは，分割 $0=t_0<t_1<\dots<t_n=T$ と各 $k\in\{0,\dots,n-1\}$ に対する有界な $\mathcal F_{t_k}$-可測確率変数 $\xi_k$ を用いて
+確率空間 $(\Omega,\mathcal F,\mathbb P)$ 上の部分 $\sigma$-代数の族 $(\mathcal F_t)_{t\ge 0}$ で $0\le s\le t\Rightarrow\mathcal F_s\subset\mathcal F_t\subset\mathcal F$ を満たすものを\textbf{フィルトレーション}という．以下，標準 Brown 運動 $B=(B_t)_{t\ge 0}$（実数値，あるいは独立な $m$ 成分をもつ $m$ 次元）に対し，$\mathcal F_0$ が $\mathcal F$ の零集合をすべて含み，各 $t\ge 0$ で $B_t$ が $\mathcal F_t$-可測，増分 $B_{t+h}-B_t$（$h>0$）が $\mathcal F_t$ と独立となるフィルトレーションを固定する（たとえば $\sigma(B_s\st 0\le s\le t)$ に零集合を付け加えたもの．$B$ と独立な確率変数 $X_0$ を初期値に使うときは，$\sigma(X_0,B_s\st 0\le s\le t)$ に零集合を付け加えればよい）．
+\begin{enumerate}[label=(\arabic*)]
+\item 各 $t\ge 0$ で $H_t$ が $\mathcal F_t$-可測である確率過程 $(H_t)_{t\ge 0}$ を（$\mathcal F_t$-）\textbf{適合過程}という．可積分な適合過程 $(M_t)$ が $s<t$ について $\mathbb E[M_t\mid\mathcal F_s]=M_s$ a.s.\ を満たすとき，$(\mathcal F_t)$-\textbf{マルチンゲール}という（定義~\ref{def:10-martingale} の連続時間版）．
+\item 区間 $[0,T]$（$T>0$）上の確率過程 $H_t(\omega)$ が\textbf{単適合過程}であるとは，分割 $0=t_0<t_1<\dots<t_n=T$ と各 $k\in\{0,\dots,n-1\}$ に対する有界な $\mathcal F_{t_k}$-可測確率変数 $\xi_k$ を用いて
 \[
 H_t(\omega)=\sum_{k=0}^{n-1}\xi_k(\omega)\,\1_{(t_k,t_{k+1}]}(t)\qquad(t\in(0,T])
 \]
@@ -22,23 +22,23 @@ $T>0$ を固定する．単適合過程 $H=\sum_{k=0}^{n-1}\xi_k\1_{(t_k,t_{k+1}
 I_T(H)\defeq\sum_{k=0}^{n-1}\xi_k\,(B_{t_{k+1}}-B_{t_k})
 \]
 と定めると，次が成り立つ：
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （線形性と \textbf{Itô の等長性}）$I_T\colon\mathcal E_T\to L^2(\Omega,\mathcal F_T,\mathbb P)$ は線形であり，
 \[
 \mathbb E\bigl[I_T(H)\bigr]=0,\qquad
 \mathbb E\bigl[I_T(H)^2\bigr]=\mathbb E\left[\int_0^T H_s^2\,\dd s\right]=\norm{H}_{L^2(\Omega\times[0,T])}^2
 \]
 が成り立つ．
-\item （$L^2$ 拡張と不定積分）$\mathcal E_T$ の $L^2(\Omega\times[0,T],\dd\mathbb P\otimes\dd t)$ における閉包を $\mathcal L^2_{\mathrm{ad}}([0,T])$ と書くと（特にすべての適合かつ平均二乗連続あるいは見本道が連続・左連続な $L^2$ 適合過程，より一般には予測可能な $L^2$ 過程は $\mathcal L^2_{\mathrm{ad}}([0,T])$ に属する，\RLabel{引用}\cite{M09}），$I_T$ は等長線形写像
+\item （$L^2$ 拡張と不定積分）$\mathcal E_T$ の $L^2(\Omega\times[0,T],\dd\mathbb P\otimes\dd t)$ における閉包を $\mathcal L^2_{\mathrm{ad}}([0,T])$ と書くと（見本道が左連続（とくに連続）で適合な $L^2(\Omega\times[0,T])$ の過程はすべてこれに属する），$I_T$ は等長線形写像
 \[
 \int_0^T H_s\,\dd B_s\defeq\widetilde{I_T}(H)\in L^2(\Omega,\mathcal F_T,\mathbb P)
 \]
-へ一意に延長される．さらに $M_t\defeq\int_0^t H_s\,\dd B_s\defeq\int_0^T H_s\1_{[0,t]}(s)\,\dd B_s$（$0\le t\le T$）は $(\mathcal F_t)$-マルチンゲールであり，連続な見本道をもつ変形（\textbf{Itô 過程}）を選ぶことができる．
+へ一意に延長される．さらに $M_t\defeq\int_0^t H_s\,\dd B_s\defeq\int_0^T H_s\1_{[0,t]}(s)\,\dd B_s$（$0\le t\le T$）は $(\mathcal F_t)$-マルチンゲールであり，連続な見本道をもつ変形を選ぶことができる．$B$ が $m$ 次元のときは各成分 $B^\alpha$ による積分を考える．$\alpha\ne\beta$ ならば，$H,K\in\mathcal L^2_{\mathrm{ad}}([0,T])$ について $\mathbb E\bigl[\int_0^T H_s\,\dd B_s^\alpha\int_0^T K_s\,\dd B_s^\beta\bigr]=0$ である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $I_T(H)$ が分割の細分に依らず well-defined であること，および線形性は和の分解から明らかである．各 $k$ について $\Delta B_k\defeq B_{t_{k+1}}-B_{t_k}$ は $\mathcal F_{t_k}$ と独立で平均 $0$・分散 $\Delta t_k\defeq t_{k+1}-t_k$ をもつ．よって $\mathbb E[\xi_k\Delta B_k]=\mathbb E[\xi_k]\mathbb E[\Delta B_k]=0$（独立性と有界性）．また $j<k$ のとき $\xi_j\xi_k\Delta B_j$ は $\mathcal F_{t_k}$-可測で $\Delta B_k$ と独立であるため，
+\begin{enumerate}[label=(\arabic*)]
+\item $I_T(H)$ が分割の細分によらず well-defined であること，および線形性は和の分解から明らかである．各 $k$ について $\Delta B_k\defeq B_{t_{k+1}}-B_{t_k}$ は $\mathcal F_{t_k}$ と独立で平均 $0$・分散 $\Delta t_k\defeq t_{k+1}-t_k$ をもつ．よって $\mathbb E[\xi_k\Delta B_k]=\mathbb E[\xi_k]\mathbb E[\Delta B_k]=0$（独立性と有界性）．また $j<k$ のとき $\xi_j\xi_k\Delta B_j$ は $\mathcal F_{t_k}$-可測で $\Delta B_k$ と独立であるため，
 \[
 \mathbb E\bigl[\xi_j\Delta B_j\cdot\xi_k\Delta B_k\bigr]=\mathbb E\bigl[\xi_j\xi_k\Delta B_j\bigr]\,\mathbb E[\Delta B_k]=0
 \]
@@ -46,61 +46,80 @@ I_T(H)\defeq\sum_{k=0}^{n-1}\xi_k\,(B_{t_{k+1}}-B_{t_k})
 \[
 \mathbb E\bigl[I_T(H)^2\bigr]=\sum_{k=0}^{n-1}\mathbb E[\xi_k^2]\Delta t_k=\mathbb E\left[\sum_{k=0}^{n-1}\xi_k^2\Delta t_k\right]=\mathbb E\left[\int_0^T H_s^2\,\dd s\right].
 \]
-\item $L^2(\Omega)$ は完備（\chref{ch:08}・\chref{ch:09}）であるため，稠密部分空間 $\mathcal E_T\subset\mathcal L^2_{\mathrm{ad}}([0,T])$ 上の有界（等長）線形写像 $I_T$ は閉包 $\mathcal L^2_{\mathrm{ad}}([0,T])$ 全体へ一意に等長拡張される．実際，連続または左連続で適合かつ $\mathbb E[\int_0^T H_s^2\dd s]<\infty$ を満たす有界過程 $H$ に対しては，単適合近似 $H^{(n)}_t\defeq\sum_{k=0}^{2^n-1}H_{kT2^{-n}}\1_{(kT2^{-n},(k+1)T2^{-n}]}(t)$ が各 $(\omega,t)$ で $H_t(\omega)$ に収束するため，有界収束定理より $\norm{H^{(n)}-H}_{L^2(\Omega\times[0,T])}\to 0$ となる（一般の有界でない過程は切り落とし $H\1_{\{|H|\le M\}}$ による）．
+\item $L^2(\Omega)$ は完備なので，$\mathcal E_T$ 上の等長線形写像 $I_T$ は閉包 $\mathcal L^2_{\mathrm{ad}}([0,T])$ へ一意に等長拡張される．$H$ を適合で見本道が左連続な $L^2(\Omega\times[0,T])$ の過程とする．$H$ が有界ならば，単適合近似 $H^{(n)}_t\defeq\sum_{k=0}^{2^n-1}H_{kT2^{-n}}\1_{(kT2^{-n},(k+1)T2^{-n}]}(t)$ が各 $\omega$ と $t\in(0,T]$ で $H_t(\omega)$ に収束するので，有界収束定理より $\norm{H^{(n)}-H}_{L^2(\Omega\times[0,T])}\to 0$ となる．一般の $H$ は，左連続で適合な切断 $\max(-M,\min(M,H))$ で $L^2$ 近似される（優収束定理，$M\to\infty$）．
 
-$H\in\mathcal E_T$ に対し $M_t^{(H)}\defeq\int_0^t H_s\,\dd B_s$ は各 $t$ の区分線形補間において $B_t$ の連続性から連続な見本道をもち，$s<t$ で $\mathbb E[M_t^{(H)}-M_s^{(H)}\mid\mathcal F_s]=0$（各分割区間で $\xi_k\Delta B_k$ の条件付き期待値が $0$）ゆえ連続マルチンゲールである．一般の $H\in\mathcal L^2_{\mathrm{ad}}([0,T])$ に対しては，$\norm{H^{(n)}-H}_{L^2}\le 2^{-n-1}$ となる単適合列 $H^{(n)}\in\mathcal E_T$ を選ぶと $\norm{H^{(n+1)}-H^{(n)}}_{L^2}\le 2^{-n-2}+2^{-n-1}<2^{-n}$ であり，差の連続マルチンゲール $M^{(n+1)}-M^{(n)}$ を有限二進分点 $D_m\defeq\{k2^{-m}T\st 0\le k\le 2^m\}$ 上に制限して離散時間の Doob の最大不等式（定理~\ref{thm:10-doob}(2)，非負劣マルチンゲール $(M^{(n+1)}_q-M^{(n)}_q)^2$ に適用）を使うと，
+$H=\sum_k\xi_k\1_{(t_k,t_{k+1}]}\in\mathcal E_T$ に対し $M_t^{(H)}\defeq\int_0^t H_s\,\dd B_s=\sum_k\xi_k(B_{t\wedge t_{k+1}}-B_{t\wedge t_k})$ は連続な見本道をもつ．$s<t$ に対し，$s,t$ を分点に加えると $t_k\ge s$ なる各 $k$ で $\mathbb E[\xi_k\Delta B_k\mid\mathcal F_s]=\mathbb E\bigl[\xi_k\mathbb E[\Delta B_k\mid\mathcal F_{t_k}]\bigm|\mathcal F_s\bigr]=0$ なので，$M^{(H)}$ は連続マルチンゲールである．一般の $H\in\mathcal L^2_{\mathrm{ad}}([0,T])$ に対しては，$\norm{H^{(n)}-H}_{L^2}\le 2^{-n-1}$ となる単適合列 $H^{(n)}\in\mathcal E_T$ を選ぶと $\norm{H^{(n+1)}-H^{(n)}}_{L^2}\le 2^{-n-2}+2^{-n-1}<2^{-n}$ である．差の連続マルチンゲール $M^{(n+1)}-M^{(n)}$ を二進分点 $D_m\defeq\{k2^{-m}T\st 0\le k\le 2^m\}$ 上に制限して離散時間の Doob の最大不等式（定理~\ref{thm:10-doob}(2)，非負劣マルチンゲール $(M^{(n+1)}_q-M^{(n)}_q)^2$ に適用）を使うと，
 \begin{align*}
 \mathbb P\Bigl(\max_{q\in D_m}\bigl|M^{(n+1)}_q-M^{(n)}_q\bigr|\ge n^{-2}\Bigr)
 &\le n^4\mathbb E\bigl[\bigl(M^{(n+1)}_T-M^{(n)}_T\bigr)^2\bigr] \\
 &= n^4\norm{H^{(n+1)}-H^{(n)}}_{L^2}^2 \le n^4 4^{-n}.
 \end{align*}
-連続性により $m\to\infty$ で $\sup_{t\in[0,T]}|M^{(n+1)}_t-M^{(n)}_t|$ に対しても同じ上界 $n^4 4^{-n}$ が成立し，$\sum_n n^4 4^{-n}<\infty$ より Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）から a.s.\ で $M^{(n)}_t$ は $[0,T]$ 上一様収束する．一様収束極限 $M_t$ は a.s.\ 連続であり，各時刻で $M^{(n)}_t\to\int_0^t H_s\,\dd B_s$（$L^2$ 収束），さらに $L^2$ 収束は条件付き期待値（$L^2$ 直交射影，命題~\ref{prop:10-cond-exp-props}）を保つためマルチンゲール性も引き継がれる．\qedhere
+連続性により $m\to\infty$ で $\sup_{t\in[0,T]}|M^{(n+1)}_t-M^{(n)}_t|$ に対しても同じ上界 $n^4 4^{-n}$ が成立し，$\sum_n n^4 4^{-n}<\infty$ より Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）から a.s.\ で $M^{(n)}_t$ は $[0,T]$ 上一様収束する．一様収束極限 $M_t$ は a.s.\ 連続であり，各時刻で $M^{(n)}_t\to\int_0^t H_s\,\dd B_s$（$L^2$ 収束）である．条件付き期待値は $L^2$ の直交射影（定理~\ref{thm:10-cond-exp}）で $L^2$ 収束を保つので，マルチンゲール性も極限に引き継がれる．
+
+$\alpha\ne\beta$ のときの直交性は，$H,K\in\mathcal E_T$ を共通の分割で表せば (1) と同じ計算から従い（対角項も $\mathbb E[\Delta B_k^\alpha\Delta B_k^\beta]=0$ により消える），一般には $L^2$ 極限をとればよい．\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{definition}[停止時刻と局所 Itô 積分]\label{def:10-local-ito}
-\index{きょくしょItoせきぶん@局所 Itô 積分}\index{きょくしょまるちんげーる@局所マルチンゲール}%
-連続時間の確率変数 $\tau\colon\Omega\to[0,\infty]$ が任意の $t\ge 0$ に対し $\{\tau\le t\}\in\mathcal F_t$ を満たすとき（連続時間の）\textbf{停止時刻}という（例：連続適合過程 $Y_t$ と $R>0$ に対し $\tau_R\defeq\inf\{t\ge 0\st |Y_t|\ge R\}$ は $\{\tau_R\le t\}=\bigcap_{k=1}^\infty\bigcup_{q\in[0,t]\cap\Q}\{|Y_q|>R-1/k\}\in\mathcal F_t$ ゆえ停止時刻である）．
+\begin{definition}[停止時刻]\label{def:10-stopping-time}
+\index{ていしじこく@停止時刻}%
+$\tau\colon\Omega\to[0,\infty]$ がすべての $t\ge 0$ に対し $\{\tau\le t\}\in\mathcal F_t$ を満たすとき（連続時間の）\textbf{停止時刻}という．たとえば連続適合過程 $Y_t$ と $R>0$ に対し $\tau_R\defeq\inf\{t\ge 0\st |Y_t|\ge R\}$（$\inf\emptyset\defeq\infty$）は，$\{\tau_R\le t\}=\bigcap_{k=1}^\infty\bigcup_{q\in[0,t]\cap\Q}\{|Y_q|>R-1/k\}\in\mathcal F_t$ なので停止時刻である．
+\end{definition}
 
-定理~\ref{thm:10-ito-integral}(2) の不定積分 $M_t\defeq\int_0^t K_s\,\dd B_s$（$K\in\mathcal L^2_{\mathrm{ad}}([0,T])$）と任意の停止時刻 $\tau$ に対し，二進近似 $\tau^{(m)}\defeq\min\{k2^{-m}T\st k2^{-m}T\ge\tau\wedge T\}$ をとると各 $m$ で $M_{t\wedge\tau^{(m)}}=\int_0^t K_s\1_{\{s\le\tau^{(m)}\}}\,\dd B_s$ が成り立ち，$m\to\infty$ で右辺は $\int_0^t K_s\1_{\{s\le\tau\}}\,\dd B_s$ へ $L^2$ 収束（優収束定理と Itô の等長性），左辺は連続性により $M_{t\wedge\tau}$ へ a.s.\ 収束するため，局所性
+\begin{lemma}[Itô 積分の局所性]\label{lem:10-ito-stopping}
+$K\in\mathcal L^2_{\mathrm{ad}}([0,T])$, $M_t\defeq\int_0^t K_s\,\dd B_s$（連続な変形）とし，$\tau$ を停止時刻とすると，$s\mapsto K_s\1_{\{s\le\tau\}}$ は $\mathcal L^2_{\mathrm{ad}}([0,T])$ に属し
 \[
-\int_0^t K_s\1_{\{s\le\tau\}}\,\dd B_s = M_{t\wedge\tau}\quad\text{a.s.}\qquad(0\le t\le T)
+\int_0^t K_s\1_{\{s\le\tau\}}\,\dd B_s = M_{t\wedge\tau}\quad\text{a.s.}\qquad(0\le t\le T).
 \]
-が成立する．そこで，左連続（とくに連続）適合かつ $\int_0^T H_s^2\,\dd s<\infty$ a.s.\ を満たす過程 $H$ に対し，非減少停止時刻列 $\tau_R\defeq\inf\bigl\{t\in[0,T]\st \int_0^t H_s^2\,\dd s\ge R\bigr\}$（$\inf\emptyset\defeq\infty$）をとると，$s\mapsto H_s\1_{\{s\le\tau_R\}}$ は左連続適合かつ $\mathbb E\bigl[\int_0^T H_s^2\1_{\{s\le\tau_R\}}\,\dd s\bigr]\le R<\infty$ より $\mathcal L^2_{\mathrm{ad}}([0,T])$ に属し，上の局所性から $R<R'$ に対し $M_t^{(R)}\defeq\int_0^t H_s\1_{\{s\le\tau_R\}}\,\dd B_s$ は $\{t\le\tau_R\}$ 上で a.s.\ $M_t^{(R')}$ と一致する．$\mathbb P(\tau_R=\infty)\to 1$（$R\to\infty$）ゆえ，各 $t\in[0,T]$ に対し $\{t\le\tau_R\}$ 上で $\int_0^t H_s\,\dd B_s\defeq M_t^{(R)}$ とおくことにより\textbf{局所 Itô 積分} $\bigl(\int_0^t H_s\,\dd B_s\bigr)_{0\le t\le T}$ が a.s.\ 連続な見本道をもつ適合過程（\textbf{連続局所マルチンゲール}）として一意に定まる（一般に $\tilde\tau_R\uparrow\infty$ a.s.\ かつ $H\1_{\{\cdot\le\tilde\tau_R\}}\in\mathcal L^2_{\mathrm{ad}}([0,T])$ なる任意の停止時刻列を用いても $\tau_R\wedge\tilde\tau_R$ 上で一致する）．
+\end{lemma}
+\begin{proof}
+$\tau$ が $[0,T]$ の有限個の値 $s_1,\dots,s_N$ だけをとるとき，$K\in\mathcal E_T$ ならば，$t$ と $s_j$ を分点に加えると $K\1_{\{\cdot\le\tau\}}$ の $(t_k,t_{k+1}]$ 上の値は $\xi_k\1_{\{\tau>t_k\}}$（$\mathcal F_{t_k}$-可測）であり，等式は和の書き換えである．一般の $K$ には $\mathcal E_T$ の元で近似すればよい（右辺は $\mathbb E[|M_{t\wedge\tau}|^2]\le\sum_j\mathbb E[|M_{t\wedge s_j}|^2]$ により $L^2$ 収束する）．一般の $\tau$ には $\tau^{(m)}\defeq\min\{k2^{-m}T\st k2^{-m}T\ge\tau\wedge T\}$ をとる．これは有限個の値をとる停止時刻で，$m\to\infty$ で $\tau\wedge T$ に減少する．等式の左辺は優収束定理と Itô の等長性により $L^2$ 収束し，右辺は $M$ の連続性により a.s.\ 収束する．
+\end{proof}
+
+\begin{definition}[局所 Itô 積分]\label{def:10-local-ito}
+\index{きょくしょItoせきぶん@局所 Itô 積分}\index{きょくしょまるちんげーる@局所マルチンゲール}%
+$H$ を見本道が左連続な適合過程で $\int_0^T H_s^2\,\dd s<\infty$ a.s.\ を満たすものとする．$H$ は $[0,t]\times\Omega$ 上 $\mathcal B([0,t])\otimes\mathcal F_t$-可測なので（定理~\ref{thm:10-ito-integral}(2) の証明の $H^{(n)}$ による近似），$\int_0^t H_s^2\,\dd s$ は適合過程である．停止時刻 $\tau_R\defeq\inf\bigl\{t\in[0,T]\st \int_0^t H_s^2\,\dd s\ge R\bigr\}$ について $H\1_{\{\cdot\le\tau_R\}}$ は左連続適合で $\mathbb E\bigl[\int_0^T H_s^2\1_{\{s\le\tau_R\}}\,\dd s\bigr]\le R$ なので $\mathcal L^2_{\mathrm{ad}}([0,T])$ に属し，補題~\ref{lem:10-ito-stopping} により $M_t^{(R)}\defeq\int_0^t H_s\1_{\{s\le\tau_R\}}\,\dd B_s$ は $R<R'$ のとき $\{t\le\tau_R\}$ 上で $M_t^{(R')}$ と a.s.\ 一致する．$\mathbb P(\tau_R=\infty)\to 1$（$R\to\infty$）なので，$\{t\le\tau_R\}$ 上で $\int_0^t H_s\,\dd B_s\defeq M_t^{(R)}$ とおくことにより，連続な見本道をもつ適合過程が定まる．これを\textbf{局所 Itô 積分}という．それ自身はマルチンゲールとは限らないが，$\tau_R$ で止めたものは $M^{(R)}$ に等しくマルチンゲールである（このような過程を\textbf{連続局所マルチンゲール}という）．$\tau_R$ の代わりに，$\tilde\tau_R\uparrow\infty$ a.s.\ かつ $H\1_{\{\cdot\le\tilde\tau_R\}}\in\mathcal L^2_{\mathrm{ad}}([0,T])$ を満たす停止時刻の列を用いても，補題~\ref{lem:10-ito-stopping} により同じ過程を得る．
 \end{definition}
 
 \begin{theorem}[Itô の公式]\label{thm:10-ito-formula}
-\index{Itoのこうしき@Itô の公式}%
-$B_t=(B_t^{(1)},\dots,B_t^{(m)})$ を独立な $m$ 次元標準 Brown 運動とし，$d$ 次元 Itô 過程 $X_t=(X_t^1,\dots,X_t^d)$ が
+\index{Itoのこうしき@Itô の公式}\index{Itoかてい@Itô 過程}%
+$B_t=(B_t^{(1)},\dots,B_t^{(m)})$ を独立な $m$ 次元標準 Brown 運動とし，$d$ 次元過程 $X_t=(X_t^1,\dots,X_t^d)$ が
 \[
 X_t^i=X_0^i+\int_0^t b_s^i\,\dd s+\sum_{\alpha=1}^m\int_0^t \sigma_s^{i\alpha}\,\dd B_s^\alpha\qquad(i=1,\dots,d)
 \]
-（略記：$\dd X_t=b_t\,\dd t+\sigma_t\,\dd B_t$；$b_s^i,\sigma_s^{i\alpha}$ は連続適合で $L^2$ 可積分とする）で与えられるとする．任意の関数 $f\in C^{1,2}([0,T]\times\R^d;\R)$（$t$ に関し $1$ 回，$x$ に関し $2$ 回連続微分可能）に対し，次が a.s.\ で成り立つ（右辺の確率積分は定義~\ref{def:10-local-ito} の局所 Itô 積分として定める；特に $\sigma_s^{i\alpha}\partial_i f(s,X_s)\in\mathcal L^2_{\mathrm{ad}}([0,T])$ のときは定理~\ref{thm:10-ito-integral} の積分と一致する）：
+（略記：$\dd X_t=b_t\,\dd t+\sigma_t\,\dd B_t$；$X_0$ は $\mathcal F_0$-可測，$b_s^i,\sigma_s^{i\alpha}$ は連続適合で $L^2$ 可積分とする）で与えられるとする（この形の過程を \textbf{Itô 過程}という）．任意の関数 $f\in C^{1,2}([0,T]\times\R^d;\R)$（$t$ に関し $1$ 回，$x$ に関し $2$ 回連続微分可能）に対し，次が a.s.\ で成り立つ（右辺の確率積分は定義~\ref{def:10-local-ito} の局所 Itô 積分であり，$\sigma_s^{i\alpha}\partial_i f(s,X_s)\in\mathcal L^2_{\mathrm{ad}}([0,T])$ ならば定理~\ref{thm:10-ito-integral} の積分と一致する）：
 \begin{align*}
-f(t,X_t)-f(0,X_0) &= \int_0^t\Bigl(\partial_s f(s,X_s)+\sum_{i=1}^d b_s^i\partial_i f(s,X_s)+\frac12\sum_{i,j=1}^d a_s^{ij}\partial_i\partial_j f(s,X_s)\Bigr)\dd s \\
-&\quad + \sum_{i=1}^d\sum_{\alpha=1}^m\int_0^t\sigma_s^{i\alpha}\partial_i f(s,X_s)\,\dd B_s^\alpha
+f(t,X_t)-f(0,X_0) &= \int_0^t\Bigl(\partial_s f(s,X_s)+\sum_{i=1}^d b_s^i\partial_i f(s,X_s)+\frac12\sum_{i,j=1}^d a_s^{ij}\partial_i\partial_j f(s,X_s)\Bigr)\,\dd s \\
+&\quad + \sum_{i=1}^d\sum_{\alpha=1}^m\int_0^t\sigma_s^{i\alpha}\partial_i f(s,X_s)\,\dd B_s^\alpha.
 \end{align*}
-ここで $a_s^{ij}\defeq\sum_{\alpha=1}^m\sigma_s^{i\alpha}\sigma_s^{j\alpha}=\bigl(\sigma_s\sigma_s^{\mathsf T}\bigr)_{ij}$ である（簡明に $d=m=1$, $X_t=B_t$ では $\dd f(t,B_t)=(\partial_t f+\frac12\partial_x^2 f)\dd t+\partial_x f\,\dd B_t$）．
+ここで $a_s^{ij}\defeq\sum_{\alpha=1}^m\sigma_s^{i\alpha}\sigma_s^{j\alpha}=\bigl(\sigma_s\sigma_s^{\mathsf T}\bigr)_{ij}$ である．とくに $d=m=1$, $X_t=B_t$ では $\dd f(t,B_t)=(\partial_t f+\frac12\partial_x^2 f)\,\dd t+\partial_x f\,\dd B_t$．
 \end{theorem}
 \begin{proof}
-見通しを良くするためまず $d=m=1$, $X_t=B_t$ の場合を証明し（$b,\sigma$ の一般の場合への拡張も同じ分割議論に従う），まず $f\in C_b^{1,2}([0,T]\times\R)$（偏導関数がすべて有界かつ一様連続）を仮定する．時刻区間 $[0,t]$ の等分割 $\Pi_n$: $0=t_0<t_1<\dots<t_n=t$（幅 $\delta_n=t/n$）をとる．Taylor の定理（\chref{ch:03} 定理~\ref{thm:03-taylor}）により各 $k$ で $\Delta B_k\defeq B_{t_{k+1}}-B_{t_k}$ に対し
+両辺は $t$ について連続なので，$t\in(0,T]$ を固定して等式が a.s.\ で成り立つことを示せばよい．
+
+\emph{(i) 有界な場合への帰着．} $R>0$ に対し停止時刻 $\tau_R\defeq\inf\{s\in[0,T]\st|X_s|+|b_s|+\norm{\sigma_s}_{\mathrm{HS}}\ge R\}$ をとり，
+\[
+b_s^{(R)}\defeq b_s\1_{\{0<s\le\tau_R\}},\qquad \sigma_s^{(R)}\defeq\sigma_s\1_{\{0<s\le\tau_R\}},\qquad X_s^{(R)}\defeq X_{s\wedge\tau_R}\1_{\{\tau_R>0\}}
+\]
+とおく．これらは適合で $(0,T]$ 上左連続であり，大きさは $R$ 以下である．補題~\ref{lem:10-ito-stopping} により $\dd X_s^{(R)}=b_s^{(R)}\,\dd s+\sigma_s^{(R)}\,\dd B_s$ である（$\{\tau_R=0\}$ 上では，$X^{(R)}$ も右辺の積分も $0$ である）．$\{t\le\tau_R\}$ 上では，$X^{(R)}$ に対する等式の各項は $X$ に対するものと一致する（確率積分は，定義~\ref{def:10-local-ito} で $\tilde\tau_R=\tau_R$ としたものである）．$\mathbb P(\tau_R=\infty)\to1$（$R\to\infty$）なので，$X,b,\sigma$ の代わりに $X^{(R)},b^{(R)},\sigma^{(R)}$ について示せばよい．以下 $(R)$ を省く．$f$ とその偏導関数は $[0,T]\times\{|x|\le R\}$ 上でだけ用い，そこでは有界かつ一様連続である．$C$ は $n,k$ によらない定数を表す．
+
+\emph{(ii) 増分の評価．} $\delta\defeq t/n$, $t_k\defeq k\delta$ とし，$A_s^i\defeq\int_0^sb_u^i\,\dd u$, $M_s^i\defeq\sum_\alpha\int_0^s\sigma_u^{i\alpha}\,\dd B_u^\alpha$, $X^i$ の $[t_k,t_{k+1}]$ での増分を $\Delta_kA^i,\Delta_kM^i,\Delta_kX^i$ と書く．$|\Delta_kA|\le R\delta$ である．有界な $\mathcal F_{t_k}$-可測変数 $\xi$ と $K\in\mathcal L^2_{\mathrm{ad}}([0,T])$ について，$[t_k,t_{k+1}]$ 上の確率積分から $\xi$ をくくり出せる（$K\in\mathcal E_T$ では明らかで，一般には $L^2$ 極限をとる）．$\xi=\1_F$（$F\in\mathcal F_{t_k}$）とし，Itô の等長性と異なる成分の直交性（定理~\ref{thm:10-ito-integral}）を用いると，$D_k^{ij}\defeq\Delta_kM^i\,\Delta_kM^j-\int_{t_k}^{t_{k+1}}a_s^{ij}\,\dd s$ について $\mathbb E[D_k^{ij}\mid\mathcal F_{t_k}]=0$ であり，$\mathbb E[|\Delta_kM|^2]\le R^2\delta$ である．さらに $\mathbb E[|\Delta_kM|^4]\le C\delta^2$ である：$|H|\le R$ の単適合過程 $H=\sum_j\xi_j\1_{(s_j,s_{j+1}]}$ について $N_j\defeq\int_{s_0}^{s_j}H_s\,\dd B_s^\alpha$ とおくと，
+\begin{gather*}
+\mathbb E[N_{j+1}^4]=\mathbb E[N_j^4]+6\,\mathbb E[N_j^2\xi_j^2](s_{j+1}-s_j)+3\,\mathbb E[\xi_j^4](s_{j+1}-s_j)^2,\\
+\mathbb E[N_j^2]\le R^2(s_j-s_0)
+\end{gather*}
+なので，帰納法により $\mathbb E[N_j^4]\le3R^4(s_j-s_0)^2$ となる．$\sigma^{i\alpha}$ は $R$ で抑えられる単適合過程で近似し（定理~\ref{thm:10-ito-integral}(2) の証明），Fatou の補題を用いる．
+
+\emph{(iii) Taylor 展開．} Taylor の定理（\chref{ch:03} 定理~\ref{thm:03-taylor}）により
 \begin{align*}
-f(t_{k+1},B_{t_{k+1}})-f(t_k,B_{t_k}) &= \partial_t f(t_k+\theta_k\delta_n,B_{t_{k+1}})\delta_n + \partial_x f(t_k,B_{t_k})\Delta B_k \\
-&\quad + \frac12\partial_x^2 f(t_k,B_{t_k}+\tilde\theta_k\Delta B_k)(\Delta B_k)^2
+f(t,X_t)-f(0,X_0)&=\sum_k\bigl(f(t_{k+1},X_{t_{k+1}})-f(t_k,X_{t_{k+1}})\bigr)+\sum_{k,i}\partial_if(t_k,X_{t_k})\,\Delta_kX^i\\
+&\quad+\frac12\sum_{k,i,j}\partial_i\partial_jf(t_k,X_{t_k})\,\Delta_kX^i\,\Delta_kX^j+r_n
 \end{align*}
-（$\theta_k,\tilde\theta_k\in(0,1)$）が成り立ち，$k=0,\dots,n-1$ で和をとると左辺は $f(t,B_t)-f(0,B_0)$ となる．右辺の各項を $n\to\infty$ で評価する：
+である．ここで $|r_n|\le\omega_n\sum_k|\Delta_kX|^2$ であり，$\omega_n$ は有界な確率変数で，$\partial_i\partial_jf$ と $X$ の見本道の一様連続性により a.s.\ $0$ に収束する．$n\to\infty$ のとき，右辺の各項は次のように確率収束する．
 \begin{itemize}
-\item 時間微分項は $\partial_t f$ と $B$ の連続性より a.s.\ で Riemann 和として $\int_0^t\partial_s f(s,B_s)\,\dd s$ に収束する．
-\item Itô 積分項 $\sum_k\partial_x f(t_k,B_{t_k})\Delta B_k=I_t\bigl(\sum_k\partial_x f(t_k,B_{t_k})\1_{(t_k,t_{k+1}]}\bigr)$ は，$\partial_x f(s,B_s)$ の有界性と連続性から $L^2(\Omega\times[0,t])$ 収束によって定理~\ref{thm:10-ito-integral} の積分 $\int_0^t\partial_x f(s,B_s)\,\dd B_s$ に $L^2$ 収束する．
-\item 2 階微分項は $S_n\defeq\frac12\sum_k\partial_x^2 f(t_k,B_{t_k})(\Delta B_k)^2$ とおくと，$\partial_x^2 f$ の一様連続性と $B$ の一様連続性から $|\sum_k(\partial_x^2 f(t_k,B_{t_k}+\tilde\theta_k\Delta B_k)-\partial_x^2 f(t_k,B_{t_k}))(\Delta B_k)^2|\le(\max_k\omega_k)\sum_k(\Delta B_k)^2\to 0$（確率収束；命題~\ref{prop:10-qv} の $\sum(\Delta B_k)^2\to t$ と $\max_k\omega_k\to 0$ a.s.）．一方 $R_n\defeq S_n-\frac12\sum_k\partial_x^2 f(t_k,B_{t_k})\delta_n=\frac12\sum_k\partial_x^2 f(t_k,B_{t_k})\bigl((\Delta B_k)^2-\delta_n\bigr)$ については，$k<l$ に対し $\mathcal F_{t_l}$-条件付き期待値で $\mathbb E[(\Delta B_l)^2-\delta_n\mid\mathcal F_{t_l}]=0$ となるため直交項が消え，
-\begin{align*}
-\mathbb E[R_n^2]
-&=\frac14\sum_{k=0}^{n-1}\mathbb E\bigl[\partial_x^2 f(t_k,B_{t_k})^2\bigr]\mathrm{Var}\bigl((\Delta B_k)^2\bigr)\\
-&\le\frac{\norm{\partial_x^2 f}_\infty^2}{2}\sum_{k=0}^{n-1}\delta_n^2=\frac{t^2\norm{\partial_x^2 f}_\infty^2}{2n}\longrightarrow 0.
-\end{align*}
-$\frac12\sum_k\partial_x^2 f(t_k,B_{t_k})\delta_n\to\frac12\int_0^t\partial_x^2 f(s,B_s)\,\dd s$ a.s.\ と合わせて，$n\to\infty$ で主張が従う（部分列をとれば a.s.\ 一致）．一般の $f\in C^{1,2}([0,T]\times\R)$ に対しては，各 $R\in\N_{\ge 1}$ について $[-R,R]$ 上で $1$ に等しい切り落とし関数 $\chi_R\in C_c^\infty(\R)$ をとり，$f_R(t,x)\defeq\chi_R(x)f(t,x)\in C_b^{1,2}([0,T]\times\R)$ に上の結果を適用する．停止時刻 $\tau_R\defeq\inf\{s\ge 0\st |B_s|\ge R\}$ 上で $f_R(s,B_s)=f(s,B_s)$ および各偏導関数が一致するため，定義~\ref{def:10-local-ito} の局所性により $\{t\le\tau_R\}$ 上で a.s.\ $\int_0^t\partial_x f_R(s,B_s)\,\dd B_s$ は局所 Itô 積分 $\int_0^t\partial_x f(s,B_s)\,\dd B_s$ と一致し，$\tau_R\to\infty$ a.s.（$R\to\infty$）より一般の場合の Itô の公式が a.s.\ 従う．
+\item 第 1 の和は $\sum_k\int_{t_k}^{t_{k+1}}\partial_sf(s,X_{t_{k+1}})\,\dd s$ であり，$\int_0^t\partial_sf(s,X_s)\,\dd s$ に収束する．
+\item 第 2 の和では，$g_s\defeq\partial_if(t_k,X_{t_k})$（$t_k<s\le t_{k+1}$）とおくと，(ii) により $i$ の項は $\int_0^tg_sb_s^i\,\dd s+\sum_\alpha\int_0^tg_s\sigma_s^{i\alpha}\,\dd B_s^\alpha$ である．$g_s$ は $n$ によらず有界で $\partial_if(s,X_s)$ に各点収束するので，有界収束定理と Itô の等長性により，$g_s$ を $\partial_if(s,X_s)$ に替えたものに $L^2$ 収束する．
+\item $\mathbb E[\sum_k|\Delta_kX|^2]\le C$ なので $r_n\to0$ である．第 3 の和で $\Delta_kX$ を $\Delta_kM$ に替えたときの差は $C\sum_k(\delta|\Delta_kM|+\delta^2)$ 以下で，$L^1$ で $0$ に収束する．$h_k\defeq\partial_i\partial_jf(t_k,X_{t_k})$ とおくと，(ii) により $h_kD_k^{ij}$（$0\le k<n$）は互いに直交し，$\mathbb E\bigl[(\sum_kh_kD_k^{ij})^2\bigr]=\sum_k\mathbb E[h_k^2(D_k^{ij})^2]\le Cn\delta^2\to0$ である．残る $\sum_kh_k\int_{t_k}^{t_{k+1}}a_s^{ij}\,\dd s$ は $\int_0^ta_s^{ij}\partial_i\partial_jf(s,X_s)\,\dd s$ に収束する．\qedhere
 \end{itemize}
-一般次元 $X_t$ についても，$\Delta X_k^i=\int_{t_k}^{t_{k+1}}b_s^i\,\dd s+\sum_\alpha\int_{t_k}^{t_{k+1}}\sigma_s^{i\alpha}\,\dd B_s^\alpha$ を 2 階 Taylor 展開へ代入し，定数係数・単適合近似により交差二次変分の $L^2$ 極限 $\sum_k\Delta B_k^\alpha\Delta B_k^\beta\to\delta_{\alpha\beta}t$（異なる成分の独立性より $\alpha\ne\beta$ で $\mathbb E[(\Delta B_k^\alpha\Delta B_k^\beta)^2]=\delta_n^2$）および $\dd t\,\dd B$, $(\dd t)^2$ 項の消滅（$\sum_k\delta_n^{3/2}\to 0$）を用いれば，まったく同じ直交分解で $\frac12\sum_{i,j,\alpha}\int_0^t\sigma_s^{i\alpha}\sigma_s^{j\alpha}\partial_i\partial_j f(s,X_s)\,\dd s$ が導かれる（詳細は \RLabel{引用}\cite{M09}）．
 \end{proof}
 
 \begin{theorem}[Lipschitz 確率微分方程式の解の存在と一意性]\label{thm:10-sde-existence}
@@ -109,7 +128,7 @@ $\frac12\sum_k\partial_x^2 f(t_k,B_{t_k})\delta_n\to\frac12\int_0^t\partial_x^2 
 \[
 |b(x)-b(y)|+\norm{\sigma(x)-\sigma(y)}_{\mathrm{HS}}\le K|x-y|\qquad(\forall x,y\in\R^d)
 \]
-を満たすとする（特に線形増大 $|b(x)|+\norm{\sigma(x)}_{\mathrm{HS}}\le C(1+|x|)$ が従う）．任意の $\mathcal F_0$-可測な初期値 $X_0\in L^2(\Omega;\R^d)$ と $T>0$ に対し，積分方程式
+を満たすとする（とくに線形増大 $|b(x)|+\norm{\sigma(x)}_{\mathrm{HS}}\le C(1+|x|)$ が従う）．任意の $\mathcal F_0$-可測な初期値 $X_0\in L^2(\Omega;\R^d)$ と $T>0$ に対し，積分方程式
 \[
 X_t=X_0+\int_0^t b(X_s)\,\dd s+\int_0^t\sigma(X_s)\,\dd B_s\qquad(0\le t\le T)
 \]
@@ -120,40 +139,48 @@ $X_t^{(0)}\equiv X_0$ とおき，Picard の逐次近似
 \[
 X_t^{(n+1)}\defeq X_0+\int_0^t b\bigl(X_s^{(n)}\bigr)\,\dd s+\int_0^t\sigma\bigl(X_s^{(n)}\bigr)\,\dd B_s\qquad(0\le t\le T,\ n\ge 0)
 \]
-を定める．帰納的に各 $X^{(n)}$ は連続適合で $\sup_{0\le t\le T}\mathbb E[|X_t^{(n)}|^2]<\infty$ である．$n=0$ では $|X_t^{(1)}-X_t^{(0)}|^2\le 2t\int_0^t|b(X_0)|^2\,\dd s+2\bigl|\int_0^t\sigma(X_0)\,\dd B_s\bigr|^2$（不等式 $|u+v|^2\le 2|u|^2+2|v|^2$ と Cauchy--Schwarz）に対し Itô の等長性（定理~\ref{thm:10-ito-integral}(1)）と線形増大条件を用いれば，$\mathbb E[|X_t^{(1)}-X_t^{(0)}|^2]\le C_1\defeq 2(T^2+T)C^2(1+\mathbb E[|X_0|^2])<\infty$（$\forall t\in[0,T]$）を得る．
+を定める．帰納的に各 $X^{(n)}$ は連続適合で $\sup_{0\le t\le T}\mathbb E[|X_t^{(n)}|^2]<\infty$ である．$n=0$ では $|X_t^{(1)}-X_t^{(0)}|^2\le 2t\int_0^t|b(X_0)|^2\,\dd s+2\bigl|\int_0^t\sigma(X_0)\,\dd B_s\bigr|^2$ に対し Itô の等長性（定理~\ref{thm:10-ito-integral}(1)）と線形増大条件を用いれば，$\mathbb E[|X_t^{(1)}-X_t^{(0)}|^2]\le C_1\defeq 4(T^2+T)C^2(1+\mathbb E[|X_0|^2])<\infty$（$\forall t\in[0,T]$）を得る．
 
-つぎに $n\ge 1$ について差を評価すると，同じく Cauchy--Schwarz・Itô 等長性・Lipschitz 条件より
+次に $n\ge 1$ について差を評価すると，同じく Cauchy--Schwarz の不等式・Itô の等長性・Lipschitz 条件より
 \begin{align*}
 \mathbb E\bigl[|X_t^{(n+1)}-X_t^{(n)}|^2\bigr]
-&\le 2t\int_0^t\mathbb E\bigl[|b(X_s^{(n)})-b(X_s^{(n-1)})|^2\bigr]\dd s \\
-&\quad + 2\int_0^t\mathbb E\bigl[\norm{\sigma(X_s^{(n)})-\sigma(X_s^{(n-1)})}_{\mathrm{HS}}^2\bigr]\dd s \\
-&\le C_2\int_0^t\mathbb E\bigl[|X_s^{(n)}-X_s^{(n-1)}|^2\bigr]\dd s
+&\le 2t\int_0^t\mathbb E\bigl[|b(X_s^{(n)})-b(X_s^{(n-1)})|^2\bigr]\,\dd s \\
+&\quad + 2\int_0^t\mathbb E\bigl[\norm{\sigma(X_s^{(n)})-\sigma(X_s^{(n-1)})}_{\mathrm{HS}}^2\bigr]\,\dd s \\
+&\le C_2\int_0^t\mathbb E\bigl[|X_s^{(n)}-X_s^{(n-1)}|^2\bigr]\,\dd s
 \end{align*}
 （$C_2\defeq 2(T+1)K^2$）が成り立つ．$n$ に関する帰納法により，すべての $t\in[0,T]$ と $n\ge 0$ に対し
 \[
 \mathbb E\bigl[|X_t^{(n+1)}-X_t^{(n)}|^2\bigr]\le C_1\frac{(C_2 t)^n}{n!}
 \]
-を得る（$\int_0^t\frac{s^n}{n!}\,\dd s=\frac{t^{n+1}}{(n+1)!}$）．さらに $n\ge 1$ に対する連続見本道上の一様差について，$\sup_{0\le t\le T}|X_t^{(n+1)}-X_t^{(n)}|>2^{-n}$ をドリフト項 $\sup_{[0,T]}|\int_0^t(b(X_s^{(n)})-b(X_s^{(n-1)}))\,\dd s|>2^{-n-1}$ と確率積分項 $\sup_{[0,T]}|M_t^{(n)}|>2^{-n-1}$（$M_t^{(n)}\defeq\int_0^t(\sigma(X_s^{(n)})-\sigma(X_s^{(n-1)}))\,\dd B_s$）の和事象で抑える．前者には Cauchy--Schwarz と Markov 不等式，後者には非負劣マルチンゲール $|M_t^{(n)}|^2$ への弱 $L^1$ Doob 不等式（定理~\ref{thm:10-doob}(2)；有限格子近似による連続化は定理~\ref{thm:10-ito-integral}(2) の証明と同じ）および Itô 等長性を適用すると
+を得る．さらに $n\ge 1$ とすると，事象 $\sup_{0\le t\le T}|X_t^{(n+1)}-X_t^{(n)}|>2^{-n}$ は，ドリフト項の事象 $\sup_{[0,T]}|\int_0^t(b(X_s^{(n)})-b(X_s^{(n-1)}))\,\dd s|>2^{-n-1}$ と確率積分項の事象 $\sup_{[0,T]}|M_t^{(n)}|>2^{-n-1}$（$M_t^{(n)}\defeq\int_0^t(\sigma(X_s^{(n)})-\sigma(X_s^{(n-1)}))\,\dd B_s$）の和事象に含まれる．前者には Cauchy--Schwarz の不等式と Markov の不等式を，後者には非負劣マルチンゲール $|M_t^{(n)}|^2$ に対する Doob の最大不等式（定理~\ref{thm:10-doob}(2)；連続時間への移行は定理~\ref{thm:10-ito-integral}(2) の証明と同じ）と Itô の等長性を適用すると
 \begin{align*}
 \mathbb P\Bigl(\sup_{0\le t\le T}|X_t^{(n+1)}-X_t^{(n)}|>\frac{1}{2^n}\Bigr)
-&\le 4^{n+1}(T+1)K^2\int_0^T\mathbb E\bigl[|X_s^{(n)}-X_s^{(n-1)}|^2\bigr]\dd s\\
+&\le 4^{n+1}(T+1)K^2\int_0^T\mathbb E\bigl[|X_s^{(n)}-X_s^{(n-1)}|^2\bigr]\,\dd s\\
 &\le 2C_1\frac{(4 C_2 T)^n}{n!}
 \end{align*}
-となり（$C_2=2(T+1)K^2$ と上の $n-1$ での評価の積分を用いた），$\sum_{n=1}^\infty\frac{(4C_2T)^n}{n!}<\infty$ から Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）により $(X^{(n)})$ は a.s.\ $[0,T]$ 上一様収束し，連続極限 $X_t$ は $L^2$ 収束極限と一致して SDE を満たす．
+となり（上の $n-1$ での評価を積分した），$\sum_{n=1}^\infty\frac{(4C_2T)^n}{n!}<\infty$ から Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}）により $(X^{(n)})$ は a.s.\ $[0,T]$ 上一様収束し，連続極限 $X_t$ は $L^2$ 極限と一致する．$\sup_{t\le T}\mathbb E[|X_t^{(n)}-X_t|^2]\to0$ なので，Lipschitz 条件と Itô の等長性により逐次近似の式の両辺で $L^2$ 極限をとることができ，$X_t$ は SDE を満たす．
 
-一意性：$X_t,\tilde X_t$ が同じ初期値 $X_0$ の二つの $L^2$ 連続強解ならば，$\phi(t)\defeq\mathbb E[|X_t-\tilde X_t|^2]\le C_2\int_0^t\phi(s)\,\dd s$ を満たし，反復代入により任意の $n\ge 1$ で $\phi(t)\le (\sup_{[0,T]}\phi)\frac{(C_2T)^n}{n!}\to 0$（$n\to\infty$）となる．よって各 $t$ で $X_t=\tilde X_t$ a.s.\ であり，両者の見本道が連続ゆえ $\mathbb P(\forall t\in[0,T],\,X_t=\tilde X_t)=1$．
+一意性：$X_t,\tilde X_t$ が同じ初期値 $X_0$ の二つの $L^2$ 連続強解ならば，$\phi(t)\defeq\mathbb E[|X_t-\tilde X_t|^2]\le C_2\int_0^t\phi(s)\,\dd s$ を満たし，$\int_0^T\phi\,\dd s<\infty$ なので有界であり，反復代入により任意の $n\ge 1$ で $\phi(t)\le (\sup_{[0,T]}\phi)\frac{(C_2T)^n}{n!}\to 0$（$n\to\infty$）となる．よって各 $t$ で $X_t=\tilde X_t$ a.s.\ であり，両者の見本道が連続ゆえ $\mathbb P(\forall t\in[0,T],\,X_t=\tilde X_t)=1$．
 \end{proof}
 
 \begin{proposition}[拡散過程の無限小生成作用素と Fokker--Planck 方程式]\label{prop:10-generator-fp}
-\index{むげんしょうせいせいさようそ@無限小生成作用素}\index{Fokker-Planckほうていしき@Fokker--Planck 方程式}%
+\index{むげんしょうせいせいさようそ@無限小生成作用素}\index{Fokker-Planckほうていしき@Fokker--Planck 方程式}\index{Kolmogorovまえむきほうていしき@Kolmogorov 前向き方程式}\index{Dynkinのこうしき@Dynkin の公式}%
 定理~\ref{thm:10-sde-existence} の SDE $\dd X_t=b(X_t)\,\dd t+\sigma(X_t)\,\dd B_t$（初期値 $X_0=x\in\R^d$ の解を $X_t^x$ と書く）および拡散行列 $a(x)\defeq\sigma(x)\sigma(x)^{\mathsf T}$ に対し，二階微分作用素（\textbf{無限小生成作用素}）を
 \[
 (Lf)(x)\defeq\sum_{i=1}^d b^i(x)\partial_i f(x)+\frac12\sum_{i,j=1}^d a^{ij}(x)\partial_i\partial_j f(x)\qquad(f\in C_c^2(\R^d))
 \]
-と定める（$b=0, \sigma=I_d$ が命題~\ref{prop:10-bm-semigroup} の $L=\frac12\Delta$）．このとき次が成り立つ：
-\begin{enumerate}
-\item （\textbf{Dynkin の公式と生成作用素}）任意の $f\in C_c^2(\R^d)$ と $t\ge 0$ に対し，$M_t^f\defeq f(X_t^x)-f(x)-\int_0^t(Lf)(X_s^x)\,\dd s=\sum_{i,\alpha}\int_0^t\sigma^{i\alpha}\partial_i f(X_s^x)\,\dd B_s^\alpha$ はマルチンゲールであり，$\lim_{t\downarrow 0}\frac{\mathbb E[f(X_t^x)]-f(x)}{t}=(Lf)(x)$ が成り立つ．
-\item （\textbf{Fokker--Planck 方程式}）$b,\sigma$ が滑らかで $X_t$ がすべての $(t,x)\in(0,T]\times\R^d$ で滑らかかつ急減衰な確率密度 $\rho(t,x)$ をもつとき（すなわち $\mathbb E[f(X_t)]=\int_{\R^d}f(x)\rho(t,x)\,\dd x$，$\forall f\in C_c^2(\R^d)$），$\rho$ は $L$ の形式 $L^2$-随伴作用素 $L^*$ に関する偏微分方程式（\textbf{Kolmogorov 前向き方程式}または \textbf{Fokker--Planck 方程式}）
+と定める（$b=0, \sigma=I_d$ が命題~\ref{prop:10-bm-semigroup} の $L=\frac12\Delta$）．
+\begin{enumerate}[label=(\arabic*)]
+\item （\textbf{Dynkin の公式と生成作用素}）任意の $f\in C_c^2(\R^d)$ と $t\ge 0$ に対し，
+\[
+M_t^f\defeq f(X_t^x)-f(x)-\int_0^t(Lf)(X_s^x)\,\dd s=\sum_{i,\alpha}\int_0^t(\sigma^{i\alpha}\partial_i f)(X_s^x)\,\dd B_s^\alpha
+\]
+はマルチンゲールであり，
+\[
+\lim_{t\downarrow 0}\frac{\mathbb E[f(X_t^x)]-f(x)}{t}=(Lf)(x)
+\]
+が成り立つ．
+\item （\textbf{Fokker--Planck 方程式}）$b,\sigma$ が滑らかで，解 $X_t$（初期値は定数でなくてもよい）が $(0,T]\times\R^d$ 上で滑らかな確率密度 $\rho(t,x)$ をもつとき，$\rho$ は $L$ の形式 $L^2$-随伴作用素 $L^*$ に関する偏微分方程式（\textbf{Kolmogorov 前向き方程式}または \textbf{Fokker--Planck 方程式}）
 \[
 \partial_t\rho(t,x)=(L^*\rho)(t,x)\defeq-\sum_{i=1}^d\partial_i\bigl(b^i(x)\rho(t,x)\bigr)+\frac12\sum_{i,j=1}^d\partial_i\partial_j\bigl(a^{ij}(x)\rho(t,x)\bigr)
 \]
@@ -161,53 +188,51 @@ X_t^{(n+1)}\defeq X_0+\int_0^t b\bigl(X_s^{(n)}\bigr)\,\dd s+\int_0^t\sigma\bigl
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item Itô の公式（定理~\ref{thm:10-ito-formula}）を時間非依存関数 $f\in C_c^2(\R^d)$ に適用すると直ちに $f(X_t^x)-f(x)-\int_0^t(Lf)(X_s^x)\,\dd s=\sum_{i,\alpha}\int_0^t\sigma^{i\alpha}(X_s^x)\partial_i f(X_s^x)\,\dd B_s^\alpha$ を得る．$\partial_i f$ はコンパクト台で連続，$|\sigma(X_s^x)|\le C(1+|X_s^x|)\in L^2$ ゆえ被積分過程は $\mathcal L^2_{\mathrm{ad}}([0,t])$ に属し，定理~\ref{thm:10-ito-integral}(2) より右辺は期待値 $0$ のマルチンゲールである．したがって $\mathbb E[f(X_t^x)]-f(x)=\int_0^t\mathbb E[(Lf)(X_s^x)]\,\dd s$ となり，$X_s^x$ の連続性と $Lf$ の有界連続性から優収束定理により $t\downarrow 0$ で $\frac1t\int_0^t\mathbb E[(Lf)(X_s^x)]\,\dd s\to (Lf)(x)$ を得る．
-\item 任意の $f\in C_c^\infty(\R^d)$ に対し (1) の期待値等式 $\frac{\dd}{\dd t}\mathbb E[f(X_t)]=\mathbb E[(Lf)(X_t)]$ を確率密度 $\rho(t,x)$ を用いて書き換えると，
+\begin{enumerate}[label=(\arabic*)]
+\item Itô の公式（定理~\ref{thm:10-ito-formula}）を $f$ に適用すると $M_t^f$ の等式を得る．$\sigma^{i\alpha}\partial_i f$ は有界連続なので被積分過程は $\mathcal L^2_{\mathrm{ad}}([0,t])$ に属し，定理~\ref{thm:10-ito-integral}(2) より右辺は期待値 $0$ のマルチンゲールである．したがって $\mathbb E[f(X_t^x)]-f(x)=\int_0^t\mathbb E[(Lf)(X_s^x)]\,\dd s$ となり，$X_s^x$ の連続性と $Lf$ の有界連続性から優収束定理により $t\downarrow 0$ で $\frac1t\int_0^t\mathbb E[(Lf)(X_s^x)]\,\dd s\to (Lf)(x)$ を得る．
+\item (1) の証明は初期値が $X_0\in L^2$ でもそのまま成り立つ．任意の $f\in C_c^\infty(\R^d)$ に対し期待値等式 $\frac{\dd}{\dd t}\mathbb E[f(X_t)]=\mathbb E[(Lf)(X_t)]$ を確率密度 $\rho(t,x)$ を用いて書き換えると，
 \begin{align*}
 \int_{\R^d}f(x)\,\partial_t\rho(t,x)\,\dd x &= \frac{\dd}{\dd t}\int_{\R^d}f(x)\rho(t,x)\,\dd x \\
 &= \int_{\R^d}(Lf)(x)\rho(t,x)\,\dd x = \int_{\R^d}f(x)(L^*\rho)(t,x)\,\dd x
 \end{align*}
-（最後の等号は $f\in C_c^\infty$ に対する部分積分；境界項は消える）．$f\in C_c^\infty(\R^d)$ が任意であることから，連続関数 $\partial_t\rho-L^*\rho$ はいたるところ $0$ でなければならない．\qedhere
+（最後の等号は部分積分；$f$ の台はコンパクトなので境界項はない）．$f\in C_c^\infty(\R^d)$ が任意であることから，連続関数 $\partial_t\rho-L^*\rho$ はいたるところ $0$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[Ornstein--Uhlenbeck 過程と平衡分布への緩和]\label{ex:10-ornstein-uhlenbeck}
-\index{Ornstein--Uhlenbeckかてい@Ornstein--Uhlenbeck 過程}%
+\index{Ornstein-Uhlenbeckかてい@Ornstein--Uhlenbeck 過程}%
 摩擦係数 $\gamma>0$ と拡散定数 $D>0$ をもつ 1 次元線形 SDE（Langevin 方程式）
 \[
 \dd X_t=-\gamma X_t\,\dd t+\sqrt{2D}\,\dd B_t
 \]
-に対し，積分因子を掛けて $f(t,x)\defeq e^{\gamma t}x$ に Itô の公式（定理~\ref{thm:10-ito-formula}）を適用すると，$\dd(e^{\gamma t}X_t)=\gamma e^{\gamma t}X_t\,\dd t+e^{\gamma t}(-\gamma X_t\,\dd t+\sqrt{2D}\,\dd B_t)=\sqrt{2D}\,e^{\gamma t}\,\dd B_t$ となるから，厳密解
+に対し，$f(t,x)\defeq e^{\gamma t}x$ に Itô の公式（定理~\ref{thm:10-ito-formula}）を適用すると，$\dd(e^{\gamma t}X_t)=\gamma e^{\gamma t}X_t\,\dd t+e^{\gamma t}(-\gamma X_t\,\dd t+\sqrt{2D}\,\dd B_t)=\sqrt{2D}\,e^{\gamma t}\,\dd B_t$ となるから，解
 \[
 X_t=e^{-\gamma t}X_0+\sqrt{2D}\int_0^t e^{-\gamma(t-s)}\,\dd B_s
 \]
-が得られる．$X_0$ が定数 $x_0$ のとき，確率積分は平均 $0$・分散 $\frac{D}{\gamma}(1-e^{-2\gamma t})$（Itô の等長性より $2D\int_0^t e^{-2\gamma(t-s)}\,\dd s$）の Gauss 分布に従い，$t\to\infty$ で不変定常分布 $\rho_\infty(x)=\sqrt{\frac{\gamma}{2\pi D}}\exp\bigl(-\frac{\gamma x^2}{2D}\bigr)$（対応する Fokker--Planck 方程式 $\partial_t\rho=\partial_x(\gamma x\rho)+D\partial_x^2\rho=0$ の解）に収束する．この枠組みは，非平衡統計力学における過減衰 Langevin 動力学と緩和（後の \chref{ch:53b} \S\ref{sec:53-8}），および虚時間量子力学の Feynman--Kac 公式（後の \chref{ch:58} \S\ref{sec:58-7}）へ直接接続する．
+が得られる．$X_0$ が定数 $x_0$ のとき，$X_t$ は平均 $e^{-\gamma t}x_0$・分散 $\frac{D}{\gamma}(1-e^{-2\gamma t})$（Itô の等長性より $2D\int_0^t e^{-2\gamma(t-s)}\,\dd s$）の Gauss 分布に従う（被積分関数を決定論的な階段関数で近似すれば Gauss 変数の $L^2$ 極限になる）．この分布は $t\to\infty$ で定常分布 $\rho_\infty(x)=\sqrt{\frac{\gamma}{2\pi D}}\exp\bigl(-\frac{\gamma x^2}{2D}\bigr)$（対応する Fokker--Planck 方程式 $\partial_t\rho=\partial_x(\gamma x\rho)+D\partial_x^2\rho=0$ の解）に収束する（図~\ref{fig:10-ou-process}）．調和ポテンシャル中の過減衰粒子としての扱いは後の \chref{ch:53b} 例~\ref{ex:53-ou-fdt-convergence} にある．
 \end{example}
-
-Ornstein--Uhlenbeck 過程の標本経路と確率密度の平衡分布への緩和を図~\ref{fig:10-ou-process} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.9]
   \begin{scope}
-    \draw[->] (-0.2,0) -- (5.6,0) node[right] {$t$};
     \draw[->] (0,-1.3) -- (0,2.5) node[above] {$X_t$};
     \fill[blue!10] plot[domain=0:3.5,samples=50] (\x*1.5,{0.95*(1.8*exp(-\x)+0.5*sqrt(1-exp(-2*\x)))})
       -- plot[domain=3.5:0,samples=50] (\x*1.5,{0.95*(1.8*exp(-\x)-0.5*sqrt(1-exp(-2*\x)))}) -- cycle;
+    \draw[->] (-0.2,0) -- (5.6,0) node[right] {$t$};
     \draw[thin,gray!65] (0.000,1.710) -- (0.075,1.652) -- (0.150,1.466) -- (0.225,1.320) -- (0.300,1.405) -- (0.375,1.563) -- (0.450,1.541) -- (0.525,1.610) -- (0.600,1.671) -- (0.675,1.278) -- (0.750,1.348) -- (0.825,1.266) -- (0.900,0.986) -- (0.975,0.618) -- (1.050,0.252) -- (1.125,0.164) -- (1.200,0.256) -- (1.275,0.376) -- (1.350,0.532) -- (1.425,0.679) -- (1.500,0.746) -- (1.575,0.981) -- (1.650,0.892) -- (1.725,0.884) -- (1.800,0.843) -- (1.875,0.541) -- (1.950,0.549) -- (2.025,0.332) -- (2.100,0.271) -- (2.175,0.274) -- (2.250,0.412) -- (2.325,0.262) -- (2.400,0.385) -- (2.475,0.406) -- (2.550,0.237) -- (2.625,0.138) -- (2.700,0.384) -- (2.775,0.441) -- (2.850,0.353) -- (2.925,0.336) -- (3.000,0.266) -- (3.075,0.316) -- (3.150,0.506) -- (3.225,0.418) -- (3.300,0.260) -- (3.375,0.087) -- (3.450,0.170) -- (3.525,0.321) -- (3.600,0.213) -- (3.675,0.340) -- (3.750,0.458) -- (3.825,0.181) -- (3.900,0.031) -- (3.975,0.228) -- (4.050,0.474) -- (4.125,0.513) -- (4.200,0.337) -- (4.275,0.269) -- (4.350,0.405) -- (4.425,0.341) -- (4.500,0.166) -- (4.575,-0.008) -- (4.650,-0.036) -- (4.725,0.142) -- (4.800,0.285) -- (4.875,0.313) -- (4.950,0.306) -- (5.025,0.269) -- (5.100,0.176) -- (5.175,0.401) -- (5.250,0.389);
     \draw[thin,teal!60] (0.000,1.710) -- (0.075,1.921) -- (0.150,1.563) -- (0.225,1.424) -- (0.300,1.237) -- (0.375,1.363) -- (0.450,1.163) -- (0.525,1.051) -- (0.600,0.755) -- (0.675,1.008) -- (0.750,1.038) -- (0.825,1.074) -- (0.900,0.846) -- (0.975,0.902) -- (1.050,0.888) -- (1.125,0.947) -- (1.200,0.632) -- (1.275,0.833) -- (1.350,0.688) -- (1.425,0.859) -- (1.500,0.750) -- (1.575,0.609) -- (1.650,0.811) -- (1.725,0.642) -- (1.800,0.651) -- (1.875,0.753) -- (1.950,1.078) -- (2.025,0.914) -- (2.100,1.009) -- (2.175,0.963) -- (2.250,0.851) -- (2.325,0.886) -- (2.400,0.963) -- (2.475,1.057) -- (2.550,1.061) -- (2.625,0.955) -- (2.700,0.902) -- (2.775,0.965) -- (2.850,0.781) -- (2.925,0.676) -- (3.000,0.640) -- (3.075,0.724) -- (3.150,0.677) -- (3.225,0.764) -- (3.300,0.774) -- (3.375,0.490) -- (3.450,0.587) -- (3.525,0.357) -- (3.600,0.135) -- (3.675,0.246) -- (3.750,0.165) -- (3.825,0.126) -- (3.900,-0.096) -- (3.975,-0.314) -- (4.050,-0.526) -- (4.125,-0.578) -- (4.200,-0.285) -- (4.275,-0.331) -- (4.350,-0.137) -- (4.425,-0.431) -- (4.500,-0.289) -- (4.575,-0.178) -- (4.650,-0.292) -- (4.725,-0.252) -- (4.800,-0.280) -- (4.875,-0.392) -- (4.950,-0.316) -- (5.025,-0.414) -- (5.100,-0.733) -- (5.175,-0.808) -- (5.250,-1.081);
     \draw[thin,red!55] (0.000,1.710) -- (0.075,1.643) -- (0.150,1.343) -- (0.225,1.156) -- (0.300,0.955) -- (0.375,0.633) -- (0.450,0.445) -- (0.525,0.288) -- (0.600,0.510) -- (0.675,0.070) -- (0.750,-0.084) -- (0.825,-0.108) -- (0.900,0.081) -- (0.975,0.002) -- (1.050,-0.112) -- (1.125,0.247) -- (1.200,0.196) -- (1.275,0.305) -- (1.350,0.171) -- (1.425,-0.089) -- (1.500,-0.043) -- (1.575,0.235) -- (1.650,0.426) -- (1.725,0.314) -- (1.800,0.319) -- (1.875,0.339) -- (1.950,0.202) -- (2.025,0.166) -- (2.100,0.057) -- (2.175,-0.002) -- (2.250,0.062) -- (2.325,-0.125) -- (2.400,-0.193) -- (2.475,-0.119) -- (2.550,-0.101) -- (2.625,0.003) -- (2.700,0.349) -- (2.775,0.469) -- (2.850,0.535) -- (2.925,0.660) -- (3.000,0.732) -- (3.075,0.527) -- (3.150,0.489) -- (3.225,0.543) -- (3.300,0.485) -- (3.375,0.495) -- (3.450,0.446) -- (3.525,0.399) -- (3.600,0.223) -- (3.675,0.438) -- (3.750,0.410) -- (3.825,0.394) -- (3.900,0.290) -- (3.975,0.266) -- (4.050,0.135) -- (4.125,0.002) -- (4.200,0.013) -- (4.275,-0.123) -- (4.350,0.169) -- (4.425,0.404) -- (4.500,0.206) -- (4.575,0.262) -- (4.650,0.145) -- (4.725,-0.004) -- (4.800,-0.153) -- (4.875,-0.091) -- (4.950,-0.028) -- (5.025,0.005) -- (5.100,0.038) -- (5.175,0.060) -- (5.250,0.166);
     \draw[very thick,blue!80!black,domain=0:3.5,samples=50] plot (\x*1.5,{0.95*1.8*exp(-\x)});
     \fill (0,1.71) circle (1.6pt) node[left,font=\scriptsize] {$x_0$};
     \draw[thin,blue!80!black] (0.70,1.07) -- (1.45,1.75) node[right,font=\scriptsize] {平均 $x_0 e^{-\gamma t}$};
-    \node[font=\footnotesize] at (2.6,-1.65) {(左) 標本経路と平均・$\pm\sigma(t)$ 包絡帯};
+    \node[font=\footnotesize] at (2.6,-1.65) {(左) 見本道と，平均 $\pm\sigma(t)$ の帯};
   \end{scope}
   \begin{scope}[xshift=8.15cm]
     \draw[->] (-2.0,0) -- (3.0,0) node[right] {$x$};
     \draw[->] (0,-0.2) -- (0,2.6) node[above] {$\rho(t,x)$};
-    \draw[thick,red!75!black,domain=0.4:2.5,samples=50] plot (\x,{2.2*exp(-(\x-1.47)*(\x-1.47)/(2*0.287*0.287))});
-    \draw[thick,teal!75!black,domain=-0.8:2.4,samples=50] plot (\x,{1.45*exp(-(\x-0.81)*(\x-0.81)/(2*0.447*0.447))});
+    \draw[thick,red!75!black,domain=0.4:2.5,samples=50] plot (\x,{2.18*exp(-(\x-1.47)*(\x-1.47)/(2*0.287*0.287))});
+    \draw[thick,teal!75!black,domain=-0.8:2.4,samples=50] plot (\x,{1.40*exp(-(\x-0.81)*(\x-0.81)/(2*0.447*0.447))});
     \draw[very thick,blue!80!black,domain=-1.7:1.7,samples=50] plot (\x,{1.25*exp(-\x*\x/(2*0.5*0.5))});
     \node[font=\scriptsize,red!75!black,above] at (1.55,2.2) {$t$ 小};
     \node[font=\scriptsize,teal!75!black,above left] at (0.80,1.40) {$t$ 中};
@@ -215,25 +240,22 @@ Ornstein--Uhlenbeck 過程の標本経路と確率密度の平衡分布への緩
     \node[font=\footnotesize] at (0.5,-1.65) {(右) 平衡 Gauss 分布 $\rho_\infty$ への緩和};
   \end{scope}
 \end{tikzpicture}
-\caption{Ornstein--Uhlenbeck 過程（例~\ref{ex:10-ornstein-uhlenbeck}）の時間発展と平衡緩和．(左) 初期点 $x_0$ からの標本経路束と平均 $x_0 e^{-\gamma t}$・標準偏差包絡帯．(右) Fokker--Planck 方程式に従う確率密度 $\rho(t,x)$ の平衡 Gauss 分布 $\rho_\infty$ への緩和．}\label{fig:10-ou-process}
+\caption{Ornstein--Uhlenbeck 過程（例~\ref{ex:10-ornstein-uhlenbeck}）．(左) 初期点 $x_0$ からの三つの見本道と平均 $x_0 e^{-\gamma t}$．帯は平均との差が標準偏差 $\sigma(t)=\sqrt{\frac D\gamma(1-e^{-2\gamma t})}$ 以下の範囲．(右) Fokker--Planck 方程式に従う確率密度 $\rho(t,x)$ の平衡 Gauss 分布 $\rho_\infty$ への緩和．}\label{fig:10-ou-process}
 \end{figure}
 
 \subsection*{\S\ref{sec:10-sde} の演習}
 
 \begin{exercise}\label{ex:10-s7b-exponential-martingale}
-1 次元 Brown 運動 $B_t$ と実数 $\theta\in\R$ に対し，$Z_t\defeq\exp(\theta B_t-\frac12\theta^2 t)$ が Itô の公式（定理~\ref{thm:10-ito-formula}）により $\dd Z_t=\theta Z_t\,\dd B_t$ を満たし，したがって指数マルチンゲールであることを確かめよ．さらに $\int_0^t B_s\,\dd B_s=\frac12(B_t^2-t)$ を示せ．
+\index{しすうまるちんげーる@指数マルチンゲール}%
+1 次元 Brown 運動 $B_t$ と実数 $\theta\in\R$ に対し，$Z_t\defeq\exp(\theta B_t-\frac12\theta^2 t)$ が Itô の公式（定理~\ref{thm:10-ito-formula}）により $\dd Z_t=\theta Z_t\,\dd B_t$ を満たし，したがってマルチンゲールであること（\textbf{指数マルチンゲール}）を確かめよ．さらに $\int_0^t B_s\,\dd B_s=\frac12(B_t^2-t)$ を示せ．
 \end{exercise}
 \begin{solution}
-$f(t,x)=\exp(\theta x-\frac12\theta^2 t)$ について $\partial_t f=-\frac12\theta^2 f$，$\partial_x f=\theta f$，$\partial_x^2 f=\theta^2 f$ である．Itô の公式より $\dd f(t,B_t)=(\partial_t f+\frac12\partial_x^2 f)\,\dd t+\partial_x f\,\dd B_t=\theta Z_t\,\dd B_t$（ドリフト項が相殺する）となり，$Z_t=1+\theta\int_0^t Z_s\,\dd B_s$ は定理~\ref{thm:10-ito-integral}(2) よりマルチンゲールである（なお $\mathbb E[\int_0^T Z_s^2\,\dd s]=\int_0^T e^{\theta^2 s}\,\dd s<\infty$）．後半は $g(x)=\frac12 x^2$（$g'=x$, $g''=1$）に Itô の公式を適用すれば $\frac12 B_t^2=\int_0^t B_s\,\dd B_s+\frac12 t$ となり直ちに従う（通常の微積分の法則 $\frac12 B_t^2$ から $-\frac12 t$ の Itô 補正が現れる典型例である）．
+$f(t,x)=\exp(\theta x-\frac12\theta^2 t)$ について $\partial_t f=-\frac12\theta^2 f$，$\partial_x f=\theta f$，$\partial_x^2 f=\theta^2 f$ である．Itô の公式より $\dd Z_t=\theta Z_t\,\dd B_t$ となり，$Z_t=1+\theta\int_0^t Z_s\,\dd B_s$ は定理~\ref{thm:10-ito-integral}(2) よりマルチンゲールである（なお $\mathbb E[\int_0^T Z_s^2\,\dd s]=\int_0^T e^{\theta^2 s}\,\dd s<\infty$）．後半は $g(x)=\frac12 x^2$（$g'=x$, $g''=1$）に Itô の公式を適用すれば $\frac12 B_t^2=\int_0^t B_s\,\dd B_s+\frac12 t$ となることから従う．
 \end{solution}
 
 \begin{exercise}\label{ex:10-s7b-geometric-bm}
-幾何 Brown 運動 $\dd S_t=\mu S_t\,\dd t+\sigma S_t\,\dd B_t$（$\mu\in\R$, $\sigma>0$, $S_0>0$）の厳密解が $S_t=S_0\exp\bigl((\mu-\frac12\sigma^2)t+\sigma B_t\bigr)$ であることを定理~\ref{thm:10-ito-formula} および一意性定理（定理~\ref{thm:10-sde-existence}）から示せ．
+幾何 Brown 運動 $\dd S_t=\mu S_t\,\dd t+\sigma S_t\,\dd B_t$（$\mu\in\R$, $\sigma>0$, $S_0>0$）の解が $S_t=S_0\exp\bigl((\mu-\frac12\sigma^2)t+\sigma B_t\bigr)$ であることを定理~\ref{thm:10-ito-formula} および一意性定理（定理~\ref{thm:10-sde-existence}）から示せ．
 \end{exercise}
 \begin{solution}
-与えられた過程 $X_t\defeq S_0\exp\bigl((\mu-\frac12\sigma^2)t+\sigma B_t\bigr)$ に対し，$h(t,x)\defeq S_0\exp\bigl((\mu-\frac12\sigma^2)t+\sigma x\bigr)$ に Itô の公式を適用すると，$\partial_t h=(\mu-\frac12\sigma^2)h$，$\partial_x h=\sigma h$，$\partial_x^2 h=\sigma^2 h$ ゆえ
-\[
-\dd X_t=\Bigl(\mu-\frac12\sigma^2+\frac12\sigma^2\Bigr)X_t\,\dd t+\sigma X_t\,\dd B_t=\mu X_t\,\dd t+\sigma X_t\,\dd B_t
-\]
-となり，SDE を満たす．また $\mathbb E[X_t^2]=S_0^2 e^{(2\mu+\sigma^2)t}$ より $X_t$ は $L^2$ 連続適合過程であり，係数 $b(x)=\mu x$, $\sigma(x)=\sigma x$ は大域 Lipschitz 条件を満たすため，定理~\ref{thm:10-sde-existence} の一意性よりこれが唯一の強解である．
+$h(t,x)\defeq S_0\exp\bigl((\mu-\frac12\sigma^2)t+\sigma x\bigr)$ とおくと，$\partial_t h+\frac12\partial_x^2 h=\mu h$，$\partial_x h=\sigma h$ なので，Itô の公式により $X_t\defeq h(t,B_t)$ は $\dd X_t=\mu X_t\,\dd t+\sigma X_t\,\dd B_t$ を満たす．また $\mathbb E[X_t^2]=S_0^2 e^{(2\mu+\sigma^2)t}$ より $X_t$ は $L^2$ 連続適合過程であり，係数 $\mu x$, $\sigma x$ は Lipschitz 連続なので，定理~\ref{thm:10-sde-existence} によりこれが唯一の強解である．
 \end{solution}

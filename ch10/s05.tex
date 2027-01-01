@@ -1,27 +1,35 @@
 \section{条件付き期待値とマルチンゲール}\label{sec:10-5}
 
 \begin{theorem}[条件付き期待値]\label{thm:10-cond-exp}\index{じょうけんつききたいち@条件付き期待値}%
-$X\in L^1(\Omega,\mathcal F,\mathbb P)$ と部分 $\sigma$-代数 $\mathcal G\subset\mathcal F$ に対し，$\mathcal G$-可測な可積分関数 $Y$ で，すべての $A\in\mathcal G$ について $\mathbb E[Y\1_A]=\mathbb E[X\1_A]$ となるものが a.s. の意味で一意に存在する．これを $\mathbb E[X\mid\mathcal G]$ と書き，$X$ の $\mathcal G$ に関する\textbf{条件付き期待値}という．$X\in L^2$ ならば $\mathbb E[X\mid\mathcal G]$ は閉部分空間 $L^2(\Omega,\mathcal G,\mathbb P)$ への直交射影である．
+実数値の $X\in L^1(\Omega,\mathcal F,\mathbb P)$ と部分 $\sigma$-代数 $\mathcal G\subset\mathcal F$ に対し，$\mathcal G$-可測な可積分関数 $Y$ で，すべての $A\in\mathcal G$ について $\mathbb E[Y\1_A]=\mathbb E[X\1_A]$ となるものが a.s. の意味で一意に存在する．これを $\mathbb E[X\mid\mathcal G]$ と書き，$X$ の $\mathcal G$ に関する\textbf{条件付き期待値}という．$X\in L^2$ ならば $\mathbb E[X\mid\mathcal G]$ は閉部分空間 $L^2(\Omega,\mathcal G,\mathbb P)$ への直交射影である．複素数値や $\R^d$ 値の $X$ については成分ごとに定める．
 \end{theorem}
 \begin{proof}
-$\nu(A)\defeq\mathbb E[X\1_A]$（$A\in\mathcal G$）は $\mathbb P|_{\mathcal G}$ に絶対連続な有限符号付き測度なので，Jordan 分解の各成分に Radon--Nikodym の定理（\chref{ch:08} 定理~\ref{thm:08-radon-nikodym}）を適用して $\mathcal G$-可測な密度 $Y\in L^1$ を得る．一意性については，二つの候補の差 $Z$ に対し $A=\{Z>0\}\in\mathcal G$ とおくと $\mathbb E[Z\1_A]=0$ から $Z\le0$ a.s. であり，対称に $Z\ge0$ a.s.，ゆえに $Z=0$ a.s. である．$X\in L^2$ の場合，直交射影 $Y$ は任意の $A\in\mathcal G$ に対し $X-Y\perp\1_A$ を満たす（\chref{ch:09} 定理~\ref{thm:09-projection}）ため $\mathbb E[Y\1_A]=\mathbb E[X\1_A]$ が成り立ち，一意性から $Y=\mathbb E[X\mid\mathcal G]$ となる．
+$\nu(A)\defeq\mathbb E[X\1_A]$（$A\in\mathcal G$）は，$X\ge0$ ならば $\mathbb P|_{\mathcal G}$ に絶対連続な有限測度なので，Radon--Nikodym の定理（\chref{ch:08} 定理~\ref{thm:08-radon-nikodym}）により $\mathcal G$-可測な密度 $Y\in L^1$ をもつ．一般の $X$ については $X^+$, $X^-$ に対する密度の差をとればよい．一意性については，二つの候補の差 $Z$ に対し $A=\{Z>0\}\in\mathcal G$ とおくと $\mathbb E[Z\1_A]=0$ から $Z\le0$ a.s. であり，対称に $Z\ge0$ a.s.，ゆえに $Z=0$ a.s. である．$X\in L^2$ の場合，直交射影 $Y$ は任意の $A\in\mathcal G$ に対し $X-Y\perp\1_A$ を満たす（\chref{ch:09} 定理~\ref{thm:09-projection}）ため $\mathbb E[Y\1_A]=\mathbb E[X\1_A]$ が成り立ち，一意性から $Y=\mathbb E[X\mid\mathcal G]$ となる．
 \end{proof}
 
+\begin{remark}[初等的な条件付き確率]\label{rem:10-cond-elementary}
+\index{じょうけんつきかくりつ@条件付き確率}%
+$\mathbb P(B)>0$ のとき，$\mathbb P(A\mid B)\defeq\mathbb P(A\cap B)/\mathbb P(B)$ を $B$ のもとでの $A$ の\textbf{条件付き確率}という．$\mathcal G$ が $\Omega$ の高々可算個の事象への分割 $\{B_i\}$ で生成されるとき，$\mathbb E[X\mid\mathcal G]$ は，$\mathbb P(B_i)>0$ である各 $B_i$ の上で定数 $\mathbb E[X\1_{B_i}]/\mathbb P(B_i)$ に等しい．
+\end{remark}
+
 \begin{proposition}\label{prop:10-cond-exp-props}
-\begin{enumerate}
+(1)--(6) の $X$ は可積分な実数値確率変数，$Z$ は実数値とする．等式・不等式は a.s. の意味である．
+\begin{enumerate}[label=(\arabic*)]
 \item 線形・正値・$\mathbb E[\mathbb E[X\mid\mathcal G]]=\mathbb E[X]$．
 \item $Z$ が $\mathcal G$-可測で $ZX$ が可積分なら $\mathbb E[ZX\mid\mathcal G]=Z\mathbb E[X\mid\mathcal G]$．
 \item $\mathcal H\subset\mathcal G$ ならば $\mathbb E[\mathbb E[X\mid\mathcal G]\mid\mathcal H]=\mathbb E[X\mid\mathcal H]$（塔性）．
 \item $X$ が $\mathcal G$ と独立なら $\mathbb E[X\mid\mathcal G]=\mathbb E[X]$．
 \item $|\mathbb E[X\mid\mathcal G]|\le \mathbb E[|X|\mid\mathcal G]$．
-\item （条件付き Jensen）$X$ が実数値，$\varphi\colon\R\to\R$ が凸で $\varphi(X)$ が可積分ならば $\varphi(\mathbb E[X\mid\mathcal G])\le \mathbb E[\varphi(X)\mid\mathcal G]$ a.s.
+\item （条件付き Jensen）$\varphi\colon\R\to\R$ が凸で $\varphi(X)$ が可積分ならば $\varphi(\mathbb E[X\mid\mathcal G])\le \mathbb E[\varphi(X)\mid\mathcal G]$．
+\item $X$ が $\mathcal G$-可測な $\R^k$ 値，$Y$ が $\mathcal G$ と独立な $\R^l$ 値の確率変数で，$f\colon\R^k\times\R^l\to\R$ が有界可測ならば，$g(x)\defeq\mathbb E[f(x,Y)]$ について $\mathbb E[f(X,Y)\mid\mathcal G]=g(X)$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 いずれも条件付き期待値の定義等式を確かめて一意性を用いる（(1), (3), (4) は定義から直ちに確かめられ，(5) は $-|X|\le X\le |X|$ と (1) の正値性・線形性から従う）．
-\begin{enumerate}
-\item[(2)] $Z$ が有界なら $Z=\1_B$（$B\in\mathcal G$）の場合 $\mathbb E[\1_B X\1_A]=\mathbb E[X\1_{A\cap B}]=\mathbb E[\mathbb E[X\mid\mathcal G]\1_{A\cap B}]=\mathbb E[\1_B\mathbb E[X\mid\mathcal G]\1_A]$ から，単関数近似と優収束定理で従う．一般の場合は $Z=Z^+-Z^-$, $X=X^+-X^-$ に分け（$|ZX|$ が可積分なので各 $Z^\pm X^\pm$ も可積分），$Z,X\ge0$ としてよい．$Y\defeq\mathbb E[X\mid\mathcal G]\ge0$ とし，$Z_n\defeq\min(Z,n)$ に有界な場合を適用すると $\mathbb E[Z_nX\1_A]=\mathbb E[Z_nY\1_A]$（$A\in\mathcal G$）．単調収束定理で $\mathbb E[ZX\1_A]=\mathbb E[ZY\1_A]$ であり，$A=\Omega$ とすれば $ZY$ は可積分である．よって $ZY=\mathbb E[ZX\mid\mathcal G]$．
-\item[(6)] 凸関数 $\varphi\colon\R\to\R$ は連続であり，各有理数 $q\in\Q$ における支持直線 $\ell_q(x)=\varphi(q)+c_q(x-q)$ の上限に等しい：$\varphi(x)=\sup_{q\in\Q}\ell_q(x)$．(1) より $\ell_q(\mathbb E[X\mid\mathcal G])=\mathbb E[\ell_q(X)\mid\mathcal G]\le\mathbb E[\varphi(X)\mid\mathcal G]$ a.s. が各 $q\in\Q$ で成り立つから，可算個の零集合を除いて $q\in\Q$ について上限をとればよい．\qedhere
+\begin{enumerate}[label=(\arabic*)]
+\item[(2)] $Z=\1_B$（$B\in\mathcal G$）の場合は $\mathbb E[X\1_{A\cap B}]=\mathbb E[\mathbb E[X\mid\mathcal G]\1_{A\cap B}]$（$A\in\mathcal G$）であり，$Z$ が有界な場合は単関数近似と優収束定理で従う．一般の場合は $Z=Z^+-Z^-$, $X=X^+-X^-$ に分け（$|ZX|$ が可積分なので各 $Z^\pm X^\pm$ も可積分），$Z,X\ge0$ としてよい．$Y\defeq\mathbb E[X\mid\mathcal G]\ge0$ とし，$Z_n\defeq\min(Z,n)$ に有界な場合を適用すると $\mathbb E[Z_nX\1_A]=\mathbb E[Z_nY\1_A]$（$A\in\mathcal G$）．単調収束定理で $\mathbb E[ZX\1_A]=\mathbb E[ZY\1_A]$ であり，$A=\Omega$ とすれば $ZY$ は可積分である．よって $ZY=\mathbb E[ZX\mid\mathcal G]$．
+\item[(6)] 凸関数 $\varphi$ は連続で，各 $q\in\Q$ で支持直線 $\ell_q(x)=\varphi(q)+c_q(x-q)\le\varphi(x)$ をもつ．$\varphi(q)-\varphi(q-1)\le c_q\le\varphi(q+1)-\varphi(q)$ なので $c_q$ は $q$ の有界な範囲で有界であり，$q\to x$ のとき $\ell_q(x)\to\varphi(x)$，ゆえに $\varphi(x)=\sup_{q\in\Q}\ell_q(x)$ である．(1) より $\ell_q(\mathbb E[X\mid\mathcal G])=\mathbb E[\ell_q(X)\mid\mathcal G]\le\mathbb E[\varphi(X)\mid\mathcal G]$ a.s. が各 $q\in\Q$ で成り立つから，可算個の零集合を除いて $q\in\Q$ について上限をとればよい．
+\item[(7)] $A\in\mathcal G$ とし，$(X,\1_A)$ の分布を $\nu$ とする．$(X,\1_A)$ は $\mathcal G$-可測なので $Y$ と独立であり，命題~\ref{prop:10-independence}(2) と Fubini の定理から $\mathbb E[f(X,Y)\1_A]=\int\mathbb E[f(x,Y)]\,a\,\dd\nu(x,a)=\mathbb E[g(X)\1_A]$ となる．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -36,21 +44,20 @@ $\sigma$-代数の増大列（\textbf{フィルトレーション}）$\mathcal F
 
 \begin{theorem}[任意抽出定理と Doob の最大不等式]\label{thm:10-doob}
 \index{にんいちゅうしゅつていり@任意抽出定理}\index{Doobのさいだいふとうしき@Doob の最大不等式}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $X_n$ がマルチンゲールで $\tau\le N$ が有界な停止時刻ならば $\mathbb E[X_\tau]=\mathbb E[X_0]$．
-\item $X_n$ が非負劣マルチンゲールで $\lambda>0$ ならば $\lambda \mathbb P(\max_{k\le n}X_k\ge\lambda)\le \mathbb E[X_n\1_{\{\max_{k\le n}X_k\ge\lambda\}}]\le \mathbb E[X_n]$．
+\item $X_n$ が非負劣マルチンゲールで $\lambda>0$ ならば
+\[
+\lambda\,\mathbb P\Bigl(\max_{k\le n}X_k\ge\lambda\Bigr)\le\mathbb E\bigl[X_n\1_{\{\max_{k\le n}X_k\ge\lambda\}}\bigr]\le\mathbb E[X_n].
+\]
 \item $X_n$ がマルチンゲールで $\sup_n\mathbb E[X_n^2]<\infty$ ならば，$X_n$ は a.s. かつ $L^2$ で収束する．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $X_\tau=X_0+\sum_{k=0}^{N-1}(X_{k+1}-X_k)\1_{\{\tau>k\}}$ と書け，$\{\tau>k\}=\Omega\setminus\bigcup_{j=0}^k\{\tau=j\}\in\mathcal F_k$ なので，命題~\ref{prop:10-cond-exp-props}(2) より $\mathbb E[(X_{k+1}-X_k)\1_{\{\tau>k\}}]=\mathbb E\bigl[\1_{\{\tau>k\}}\mathbb E[X_{k+1}-X_k\mid\mathcal F_k]\bigr]=0$．両辺の期待値をとれば $\mathbb E[X_\tau]=\mathbb E[X_0]$．
+\begin{enumerate}[label=(\arabic*)]
+\item $X_\tau=X_0+\sum_{k=0}^{N-1}(X_{k+1}-X_k)\1_{\{\tau>k\}}$ と書け，$\{\tau>k\}=\Omega\setminus\bigcup_{j=0}^k\{\tau=j\}\in\mathcal F_k$ なので，命題~\ref{prop:10-cond-exp-props}(2) より $\mathbb E[(X_{k+1}-X_k)\1_{\{\tau>k\}}]=\mathbb E\bigl[\1_{\{\tau>k\}}\mathbb E[X_{k+1}-X_k\mid\mathcal F_k]\bigr]=0$．よって $\mathbb E[X_\tau]=\mathbb E[X_0]$．
 \item $A_k\defeq\{X_k\ge\lambda,\ X_j<\lambda\ (j<k)\}\in\mathcal F_k$ は互いに素で和が $\{\max_{k\le n}X_k\ge\lambda\}$ に等しい．劣マルチンゲール性と塔性から $\lambda \mathbb P(A_k)\le\mathbb E[X_k\1_{A_k}]\le\mathbb E[X_n\1_{A_k}]$ であり，$k=0,\dots,n$ について和をとれば所望の不等式を得る．
-\item 増分 $D_k\defeq X_k-X_{k-1}$ は $L^2$ で直交する（$k<l$ に対し $\mathbb E[D_kD_l]=\mathbb E[D_k\mathbb E[D_l\mid\mathcal F_{l-1}]]=0$）ので $\mathbb E[X_n^2]=\mathbb E[X_0^2]+\sum_{k=1}^n\mathbb E[D_k^2]$ は有界であり，したがって $\sum_{k=1}^\infty\mathbb E[D_k^2]<\infty$．よって $X_n$ は $L^2$-Cauchy 列で極限 $X_\infty\in L^2$ をもつ．さらに $k\mapsto(X_{m+k}-X_m)^2$ は非負劣マルチンゲール（命題~\ref{prop:10-cond-exp-props}(6)）なので，(2) により
-\[
-\mathbb P\Bigl(\max_{k\le K}|X_{m+k}-X_m|\ge\varepsilon\Bigr)\le\varepsilon^{-2}\sum_{k=m+1}^{m+K}\mathbb E[D_k^2].
-\]
-事象 $\{\sup_{k\ge1}|X_{m+k}-X_m|>\varepsilon\}$ は増大列 $\{\max_{k\le K}|X_{m+k}-X_m|\ge\varepsilon\}$（$K\to\infty$）の和に含まれるため，
+\item 増分 $D_k\defeq X_k-X_{k-1}$ は $L^2$ で直交する（$k<l$ に対し $\mathbb E[D_kD_l]=\mathbb E[D_k\mathbb E[D_l\mid\mathcal F_{l-1}]]=0$）ので $\mathbb E[X_n^2]=\mathbb E[X_0^2]+\sum_{k=1}^n\mathbb E[D_k^2]$ は有界であり，したがって $\sum_{k=1}^\infty\mathbb E[D_k^2]<\infty$．よって $X_n$ は $L^2$-Cauchy 列で極限 $X_\infty\in L^2$ をもつ．さらに $k\mapsto(X_{m+k}-X_m)^2$ は非負劣マルチンゲール（命題~\ref{prop:10-cond-exp-props}(6)）なので，(2) により $\mathbb P(\max_{k\le K}|X_{m+k}-X_m|>\varepsilon)\le\varepsilon^{-2}\sum_{k=m+1}^{m+K}\mathbb E[D_k^2]$ であり，$K\to\infty$ として
 \[
 \mathbb P\Bigl(\sup_{k\ge1}|X_{m+k}-X_m|>\varepsilon\Bigr)\le\varepsilon^{-2}\sum_{k>m}\mathbb E[D_k^2]\xrightarrow{m\to\infty}0.
 \]
@@ -60,13 +67,13 @@ $\varepsilon=1/j$（$j\in\N_{\ge1}$）についてまとめれば $X_n$ は a.s.
 
 \begin{theorem}[上渡回数不等式とマルチンゲール収束定理]\label{thm:10-upcrossing}
 \index{Doobのうわわたりかいすうふとうしき@Doob の上渡回数不等式}\index{まるちんげーるしゅうそくていり@マルチンゲール収束定理}%
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （Doob の上渡回数不等式）$X_n$ を劣マルチンゲール，$a<b$ とし，$U_N$ を $X_0,\dots,X_N$ が区間 $[a,b]$ を下から上へ横切る回数（$X_i\le a$ となった後に $X_j\ge b$ となる，互いに重ならない組 $i<j$ の最大個数）とすると $(b-a)\mathbb E[U_N]\le \mathbb E[(X_N-a)^+]$．
 \item （Doob）$\sup_n\mathbb E[|X_n|]<\infty$ の劣マルチンゲールは a.s. 有限な極限に収束する．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $Y_n\defeq(X_n-a)^+$ は劣マルチンゲールである（$x\mapsto(x-a)^+$ は凸で非減少なので，条件付き Jensen の不等式（命題~\ref{prop:10-cond-exp-props}(6)）から $\mathbb E[Y_{n+1}\mid\mathcal F_n]\ge(\mathbb E[X_{n+1}\mid\mathcal F_n]-a)^+\ge Y_n$）．$X$ の $[a,b]$ の上渡回数は $Y$ の $[0,b-a]$ の上渡回数に等しい．停止時刻（$\min\emptyset=\infty$ とする）を $\tau_1\defeq\min\{n\st Y_n=0\}$, $\sigma_1\defeq\min\{n>\tau_1\st Y_n\ge b-a\}$, $\tau_2\defeq\min\{n>\sigma_1\st Y_n=0\}$, \dots と定め，$H_k\defeq1$（ある $i$ で $\tau_i<k\le\sigma_i$），$H_k\defeq0$（それ以外）とおく．$\{H_k=1\}$ は $X_0,\dots,X_{k-1}$ で決まるので $\mathcal F_{k-1}$-可測である．
 $\sum_{k=1}^NH_k(Y_k-Y_{k-1})$ は，完了した各上渡りで $Y_{\sigma_i}-Y_{\tau_i}\ge b-a$，未完了の最後の区間で $Y_N-Y_{\tau_i}=Y_N\ge0$ を寄与するので $(b-a)U_N$ 以上である．一方 $\mathbb E[(1-H_k)(Y_k-Y_{k-1})]=\mathbb E[(1-H_k)\mathbb E[Y_k-Y_{k-1}\mid\mathcal F_{k-1}]]\ge0$ なので，
 \begin{align*}
@@ -89,47 +96,47 @@ $\sum_{k=1}^NH_k(Y_k-Y_{k-1})$ は，完了した各上渡りで $Y_{\sigma_i}-Y
 \end{definition}
 
 \begin{proposition}\label{prop:10-ui}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item （Vitali）$X_n\to X$（確率収束）で $\{X_n\}$ が一様可積分ならば $X\in L^1$ かつ $\mathbb E[|X_n-X|]\to0$．
 \item $X\in L^1$ ならば $\{\mathbb E[X\mid\mathcal G]\st\mathcal G\subset\mathcal F\text{ は部分 }\sigma\text{-代数}\}$ は一様可積分である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item 一様可積分性から $\sup_n\mathbb E[|X_n|]<\infty$ であり，確率収束列のもつ a.s. 収束部分列（\chref{ch:08} 命題~\ref{prop:08-convergence-modes}）と Fatou の補題により $X\in L^1$ を得る．切断 $\phi_M(x)\defeq\max(-M,\min(M,x))$ について $|\phi_M(x)-x|\le|x|\1_{\{|x|>M\}}$ なので，
 \[
 \mathbb E[|X_n-X|]\le\mathbb E\bigl[|\phi_M(X_n)-\phi_M(X)|\bigr]+\mathbb E\bigl[|X_n|\1_{\{|X_n|>M\}}\bigr]+\mathbb E\bigl[|X|\1_{\{|X|>M\}}\bigr].
 \]
-$\phi_M$ は $1$-Lipschitz ゆえ $\phi_M(X_n)\to\phi_M(X)$（確率収束）であり，第 1 項は有界収束定理（定数 $M$ を優関数とする \chref{ch:08} 定理~\ref{thm:08-dct}；確率収束版は任意の部分列が a.s. 収束する部分列をもつことから従う）で $0$ に収束し，残りの 2 項は $M$ を大きくとれば $n$ に関し一様に小さくできる．
+第 2 項と第 3 項は，$M$ を大きくとれば $n$ に関し一様に小さくできる．その $M$ を固定すると，$|\phi_M(X_n)-\phi_M(X)|\le\min(|X_n-X|,2M)$ より，第 1 項は任意の $\varepsilon>0$ について $\varepsilon+2M\mathbb P(|X_n-X|>\varepsilon)$ 以下なので，$0$ に収束する．
 \item $Y\defeq\mathbb E[X\mid\mathcal G]$ について $|Y|\le\mathbb E[|X|\mid\mathcal G]$ なので $\mathbb P(|Y|>M)\le\mathbb E[|X|]/M$ であり，$\{|Y|>M\}\in\mathcal G$ から $\mathbb E[|Y|\1_{\{|Y|>M\}}]\le\mathbb E[|X|\1_{\{|Y|>M\}}]$．積分の絶対連続性（\chref{ch:08} 演習~\ref{ex:08-s3-abs-cont}）により右辺は $M\to\infty$ で $\mathcal G$ に関し一様に $0$ に収束する．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{theorem}[Lévy の上向き定理]\label{thm:10-levy-upward}
 \index{Lévyのうわむきていり@Lévy の上向き定理}%
-$X\in L^1$, $\mathcal F_\infty=\sigma(\bigcup_n\mathcal F_n)$ ならば，$\mathbb E[X\mid\mathcal F_n]\to \mathbb E[X\mid\mathcal F_\infty]$（a.s. かつ $L^1$）．
+$X\in L^1$ とフィルトレーション $(\mathcal F_n)$ について，$\mathcal F_\infty=\sigma(\bigcup_n\mathcal F_n)$ とおくと $\mathbb E[X\mid\mathcal F_n]\to \mathbb E[X\mid\mathcal F_\infty]$（a.s. かつ $L^1$）．
 \end{theorem}
 \begin{proof}
 $X_n\defeq\mathbb E[X\mid\mathcal F_n]$ は塔性によりマルチンゲールで，$\mathbb E[|X_n|]\le \mathbb E[|X|]$ なので定理~\ref{thm:10-upcrossing}(2) によりある $X_\infty$ に a.s. 収束し，命題~\ref{prop:10-ui} により $X_\infty$ に $L^1$ 収束する．$A\in\mathcal F_m$ について $n\ge m$ で $\mathbb E[X_n\1_A]=\mathbb E[X\1_A]$，極限で $\mathbb E[X_\infty\1_A]=\mathbb E[X\1_A]$．このような $A$ の全体 $\bigcup_m\mathcal F_m$ は $\pi$-系で，等式を満たす $A$ の全体は $\lambda$-系なので Dynkin の定理（\chref{ch:08} 補題~\ref{lem:08-dynkin}）により $\mathcal F_\infty$ 全体で成り立つ．$X_\infty$ は $\mathcal F_\infty$-可測なので $X_\infty=\mathbb E[X\mid\mathcal F_\infty]$ である．
 \end{proof}
 
-\begin{corollary}[0-1 法則の別証明]\label{cor:10-zero-one-martingale}
-\index{じょうけんつきかくりつ@条件付き確率}%
-$A\in\mathcal F_\infty$ ならば $\mathbb P(A\mid\mathcal F_n)\to\1_A$ a.s.（$\mathbb P(A\mid\mathcal F_n)\defeq \mathbb E[\1_A\mid\mathcal F_n]$ を\textbf{条件付き確率}という）．特に $X_1,X_2,\dots$ が独立で $\mathcal F_n=\sigma(X_1,\dots,X_n)$ のとき，末尾 $\sigma$-代数（定理~\ref{thm:10-zero-one}）の元 $A$ は各 $\mathcal F_n$ と独立なので $\mathbb P(A\mid\mathcal F_n)=\mathbb P(A)$（命題~\ref{prop:10-cond-exp-props}(4)）であり，$\mathbb P(A)=\1_A$ a.s.，すなわち $\mathbb P(A)\in\{0,1\}$（Kolmogorov の 0-1 法則）．
+\begin{corollary}[Lévy の 0-1 法則]\label{cor:10-zero-one-martingale}
+\index{Lévyの0-1ほうそく@Lévy の 0-1 法則}%
+$A\in\mathcal F_\infty$ ならば $\mathbb P(A\mid\mathcal F_n)\to\1_A$ a.s.（$\mathbb P(A\mid\mathcal F_n)\defeq \mathbb E[\1_A\mid\mathcal F_n]$ も\textbf{条件付き確率}という）．$A$ が独立列 $X_1,X_2,\dots$ の末尾事象で $\mathcal F_n=\sigma(X_1,\dots,X_n)$ ならば左辺は定数 $\mathbb P(A)$ なので，Kolmogorov の 0-1 法則（定理~\ref{thm:10-zero-one}）が再び得られる．
 \end{corollary}
 
 \subsection*{\S\ref{sec:10-5} の演習}
 
 \begin{exercise}\label{ex:10-s5-best}
-$X\in L^2$ について $\mathbb E[(X-\mathbb E[X\mid\mathcal G])^2]\le \mathbb E[(X-Z)^2]$ が任意の $\mathcal G$-可測な $Z\in L^2$ で成り立つことを示せ（最良予測）．
+$\xi_1,\xi_2,\dots$ を独立で $\mathbb P(\xi_k=0)=\mathbb P(\xi_k=2)=\frac12$ とし，$X_0=1$, $X_n=\xi_1\cdots\xi_n$ とおく．$X_n$ はマルチンゲールで $0$ に概収束するが，$L^1$ 収束しないことを示せ．また，$\tau=\min\{n\st X_n=0\}$ について $\mathbb E[X_\tau]\ne\mathbb E[X_0]$ であることを確かめよ（定理~\ref{thm:10-doob}(1) の有界性は外せない）．
 \end{exercise}
 \begin{solution}
-$Y\defeq\mathbb E[X\mid\mathcal G]$ とおくと，定理~\ref{thm:10-cond-exp} により $Y$ は $L^2(\Omega,\mathcal G,\mathbb P)$ への直交射影であり，$X-Y\perp Y-Z$ である．したがって Pythagoras の定理（あるいは \chref{ch:09} 定理~\ref{thm:09-projection} の最小性）より $\mathbb E[(X-Z)^2]=\mathbb E[(X-Y)^2]+\mathbb E[(Y-Z)^2]\ge\mathbb E[(X-Y)^2]$ が成り立つ．
+$\mathcal F_n=\sigma(\xi_1,\dots,\xi_n)$ とすると，命題~\ref{prop:10-cond-exp-props}(2)(4) から $\mathbb E[X_{n+1}\mid\mathcal F_n]=X_n\mathbb E[\xi_{n+1}]=X_n$ である．$\mathbb P(\tau>n)=\mathbb P(X_n\ne0)=2^{-n}$ なので a.s. $\tau<\infty$ であり，$n\ge\tau$ で $X_n=0$ だから $X_n\to0$．しかし $\mathbb E[|X_n|]=1$ なので $L^1$ 収束しない（命題~\ref{prop:10-ui}(1) により，$\{X_n\}$ は一様可積分でない）．また $\mathbb E[X_\tau]=0\ne1=\mathbb E[X_0]$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:10-s5-gambler}
-整数 $0<a<N$ について，対称単純ランダムウォーク $S_n=a+\sum_{k=1}^n\xi_k$（$\xi_k$ は $\mathbb P(\xi_k=1)=\mathbb P(\xi_k=-1)=\frac12$ を満たす独立同分布列）が $0$ または $N$ に到達する時刻 $\tau$ について $\mathbb P(S_\tau=N)=a/N$ を示せ．
+整数 $0<a<N$ について，対称単純ランダムウォーク $S_n=a+\sum_{k=1}^n\xi_k$（$\xi_k$ は $\mathbb P(\xi_k=1)=\mathbb P(\xi_k=-1)=\frac12$ を満たす独立同分布列）が $0$ または $N$ に初めて到達する時刻 $\tau$ について $\mathbb P(S_\tau=N)=a/N$ を示せ．
 \end{exercise}
 \begin{solution}
-時刻を長さ $N$ の互いに素なブロックに分けると，各ブロック内で $N$ 回連続して $\xi_k=1$ となる事象は独立かつ確率 $2^{-N}>0$ をもつため，第 2 Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}(2)）により a.s. 有限回以内に $0$ または $N$ に到達し，$\tau<\infty$ a.s. である．$n\wedge\tau\defeq\min(n,\tau)$ は有界な停止時刻ゆえ定理~\ref{thm:10-doob}(1) から $\mathbb E[S_{n\wedge\tau}]=a$．$|S_{n\wedge\tau}|\le N$ かつ $S_{n\wedge\tau}\to S_\tau$（a.s.）なので有界収束定理（\chref{ch:08} 定理~\ref{thm:08-dct}）より $\mathbb E[S_\tau]=a$．$S_\tau\in\{0,N\}$ ゆえ $N\mathbb P(S_\tau=N)=a$，すなわち $\mathbb P(S_\tau=N)=a/N$．
+時刻を長さ $N$ の互いに素なブロックに分けると，各ブロック内で $N$ 回連続して $\xi_k=1$ となる事象は独立かつ確率 $2^{-N}>0$ をもつため，Borel--Cantelli の補題（補題~\ref{lem:10-borel-cantelli}(2)）により a.s. 有限時間内に $0$ または $N$ に到達し，$\tau<\infty$ a.s. である．$n\wedge\tau\defeq\min(n,\tau)$ は有界な停止時刻ゆえ定理~\ref{thm:10-doob}(1) から $\mathbb E[S_{n\wedge\tau}]=a$．$|S_{n\wedge\tau}|\le N$ かつ $S_{n\wedge\tau}\to S_\tau$（a.s.）なので有界収束定理（\chref{ch:08} 定理~\ref{thm:08-dct}）より $\mathbb E[S_\tau]=a$．$S_\tau\in\{0,N\}$ ゆえ $\mathbb P(S_\tau=N)=a/N$．
 \end{solution}

@@ -2,7 +2,11 @@
 
 \begin{definition}[特性関数と弱収束]\label{def:10-char-func}
 \index{とくせいかんすう@特性関数}\index{じゃくしゅうそく@弱収束}%
-$\R^d$ 上の確率測度 $\mu$ の\textbf{特性関数}を $\varphi_\mu(t)\defeq\int_{\R^d} e^{\ii t\cdot x}\,\dd\mu(x)$（$t\in\R^d$）と定める．$|e^{\ii h\cdot x}-1|\le 2$ と優収束定理により $|\varphi_\mu(t+h)-\varphi_\mu(t)|\le\int|e^{\ii h\cdot x}-1|\,\dd\mu(x)\to0$（$h\to0$）なので，$\varphi_\mu$ は一様連続であり，$|\varphi_\mu|\le1$, $\varphi_\mu(0)=1$ を満たす．$\mu_n\Rightarrow\mu$ で\textbf{弱収束}（任意の $g\in C_b(\R^d)$ に対し $\int g\,\dd\mu_n\to\int g\,\dd\mu$）を表す．
+$\R^d$ 上の確率測度 $\mu$ の\textbf{特性関数}を
+\[
+\varphi_\mu(t)\defeq\int_{\R^d} e^{\ii t\cdot x}\,\dd\mu(x)\qquad(t\in\R^d)
+\]
+と定める．$|e^{\ii h\cdot x}-1|\le 2$ と優収束定理により $|\varphi_\mu(t+h)-\varphi_\mu(t)|\le\int|e^{\ii h\cdot x}-1|\,\dd\mu(x)\to0$（$h\to0$）なので，$\varphi_\mu$ は一様連続であり，$|\varphi_\mu|\le1$, $\varphi_\mu(0)=1$ を満たす．$\mu_n\Rightarrow\mu$ で\textbf{弱収束}（任意の $g\in C_b(\R^d)$ に対し $\int g\,\dd\mu_n\to\int g\,\dd\mu$）を表す．確率変数の分布収束 $X_n\Rightarrow X$ は $\mu_{X_n}\Rightarrow\mu_X$ と同じことである．
 \end{definition}
 
 \begin{lemma}[Gauss 関数の Fourier 変換]\label{lem:10-gauss-ft}
@@ -17,11 +21,11 @@ g'(t)=\int_\R\ii xe^{\ii tx}e^{-x^2/2}\,\dd x=\int_\R\ii e^{\ii tx}\bigl(-e^{-x^
 \end{proof}
 
 \begin{theorem}[一意性と平滑化公式]\label{thm:10-uniqueness}\index{そくどのたたみこみ@測度の畳み込み}%
-$\mu$ を $\R^d$ 上の確率測度，$\sigma>0$ とし，$N(0,\sigma^2I)$ を平均 $0$・共分散行列 $\sigma^2I$ の正規分布とする．\textbf{測度の畳み込み} $(\mu*N(0,\sigma^2I))(B)\defeq\iint\1_B(x+y)\,\dd\mu(x)\,\dd N(0,\sigma^2I)(y)$ は密度
+$\mu$ を $\R^d$ 上の確率測度，$\sigma>0$ とする．\textbf{測度の畳み込み} $(\mu*N(0,\sigma^2I))(B)\defeq\iint\1_B(x+y)\,\dd\mu(x)\,\dd N(0,\sigma^2I)(y)$ は密度
 \[
 f_\sigma(x)=(2\pi)^{-d}\int_{\R^d}\varphi_\mu(t)e^{-\ii t\cdot x}e^{-\sigma^2|t|^2/2}\,\dd t
 \]
-をもつ．特に特性関数は分布を一意に決める．
+をもつ．とくに，特性関数は分布を一意に決める．
 \end{theorem}
 \begin{proof}
 Fubini の定理により $\mu*N(0,\sigma^2I)$ の密度は $\int_{\R^d}(2\pi\sigma^2)^{-d/2}e^{-|x-y|^2/(2\sigma^2)}\,\dd\mu(y)$ である．補題~\ref{lem:10-gauss-ft} に変数変換 $t\mapsto\sigma t$ を施すと
@@ -35,6 +39,26 @@ Fubini の定理により $\mu*N(0,\sigma^2I)$ の密度は $\int_{\R^d}(2\pi\si
 （優収束定理）となるから，$\varphi_\mu$ はすべての $g\in C_c(\R^d)$ に対する積分 $\int g\,\dd\mu$ を一意に決める．$\R^d$ 上の確率測度は Radon 測度なので（補題~\ref{lem:10-regular}），Riesz--Markov--角谷の定理の一意性（\chref{ch:08} 定理~\ref{thm:08-riesz-markov}）により $\mu$ は一意に決まる．
 \end{proof}
 
+\begin{corollary}[独立性の判定と Gauss ベクトル]\label{cor:10-gauss-vector}
+\index{Wickのこうしき@Wick の公式}\index{Isserlisのていり@Isserlis の定理}%
+\begin{enumerate}[label=(\arabic*)]
+\item $\R^{d_k}$ 値の $X_k$（$k=1,\dots,n$）が独立であることと，$\mathbb E\bigl[e^{\ii\sum_kt_k\cdot X_k}\bigr]=\prod_k\mathbb E[e^{\ii t_k\cdot X_k}]$（$t_k\in\R^{d_k}$ は任意）は同値である．
+\item $X\sim N(m,C)$ であることと，すべての $t\in\R^d$ で $\mathbb E[e^{\ii t\cdot X}]=e^{\ii t\cdot m-t^{\mathsf T}Ct/2}$ であることは同値である．このとき $X$ の平均は $m$，共分散行列は $C$ であり，$\mathbb E[e^{t\cdot X}]=e^{t\cdot m+t^{\mathsf T}Ct/2}$ が成り立つ．Gauss ベクトルの線形像は Gauss ベクトルであり，成分が対ごとに無相関ならば独立である．
+\item（\textbf{Wick の公式}，\textbf{Isserlis の定理}）$(X_1,\dots,X_n)$ が平均 $0$ の Gauss ベクトルならば，$\mathbb E[X_1\cdots X_n]$ は $n$ が奇数のとき $0$，偶数のとき $\sum_{\pi}\prod_{\{i,j\}\in\pi}\mathbb E[X_iX_j]$ に等しい（$\pi$ は $\{1,\dots,n\}$ を $2$ 元集合に分ける分割の全体を動く）．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item 右辺は積測度 $\mu_{X_1}\otimes\cdots\otimes\mu_{X_n}$ の特性関数なので，定理~\ref{thm:10-uniqueness} と命題~\ref{prop:10-independence}(2) から従う．
+\item $X=m+C^{1/2}Z$（$Z\sim\gamma_d$）について，$a=C^{1/2}t$ とおくと $|a|^2=t^{\mathsf T}Ct$ なので，補題~\ref{lem:10-gauss-ft} から特性関数の式が，$a\cdot z-\frac12|z|^2=\frac12|a|^2-\frac12|z-a|^2$ から $\mathbb E[e^{t\cdot X}]$ の式が得られる．逆は定理~\ref{thm:10-uniqueness} による．平均と共分散は $\mathbb E[Z]=0$, $\mathbb E[ZZ^{\mathsf T}]=I$ から，線形像については $\mathbb E[e^{\ii s\cdot AX}]=\mathbb E[e^{\ii(A^{\mathsf T}s)\cdot X}]$ から従う．$C$ が対角ならば特性関数は成分ごとの積になるので，(1) を適用すればよい．
+\item $X=AZ$（$Z\sim\gamma_n$, $A=C^{1/2}$）としてよい．多項式 $h$ について，部分積分により $\mathbb E[Z_lh(Z)]=\mathbb E[(\partial_lh)(Z)]$ である．$h(z)=\prod_{i=2}^n(Az)_i$ とし，$A_{1l}$ を掛けて $l$ について和をとると，$AA^{\mathsf T}=C$ より
+\[
+\mathbb E[X_1X_2\cdots X_n]=\sum_{j=2}^n\mathbb E[X_1X_j]\,\mathbb E\Bigl[\prod_{i\ne1,j}X_i\Bigr]
+\]
+となるので，$n$ についての帰納法による．\qedhere
+\end{enumerate}
+\end{proof}
+
 \begin{theorem}[Lévy の連続性定理]\label{thm:10-levy}
 \index{Lévyのれんぞくせいていり@Lévy の連続性定理}\index{きんみつ@緊密}%
 $\R^d$ 上の確率測度 $\mu_n$ について，$\varphi_{\mu_n}(t)\to\varphi(t)$ がすべての $t$ で成り立ち，$\varphi$ が $0$ で連続ならば，$\varphi=\varphi_\mu$ となる確率測度 $\mu$ があって $\mu_n\Rightarrow\mu$．逆に $\mu_n\Rightarrow\mu$ ならば特性関数は各点収束する．
@@ -44,24 +68,29 @@ $\R^d$ 上の確率測度 $\mu_n$ について，$\varphi_{\mu_n}(t)\to\varphi(t
 \[
 \frac1u\int_{-u}^u\bigl(1-\varphi_{\mu_n}(t)\bigr)\,\dd t=2\int_\R\Bigl(1-\frac{\sin ux}{ux}\Bigr)\,\dd\mu_n(x)\ge\mu_n(\{|x|>2/u\}).
 \]
-$\varphi(0)=\lim_{n\to\infty}\varphi_{\mu_n}(0)=1$ かつ $\varphi$ は $0$ で連続なので，任意の $\varepsilon>0$ に対し $\frac1u\int_{-u}^u|1-\varphi(t)|\,\dd t<\varepsilon/2$ となる $u>0$ をとる．$|1-\varphi_{\mu_n}|\le2$ ゆえ優収束定理により $\frac1u\int_{-u}^u(1-\varphi_{\mu_n})\,\dd t\to\frac1u\int_{-u}^u(1-\varphi)\,\dd t$ であり，ある $N$ があって $n\ge N$ で $\mu_n(\{|x|>2/u\})<\varepsilon$．有限個の $n<N$ についてはそれぞれ $\mu_n(\{|x|>R\})\to0$（$R\to\infty$）なので，$R\ge2/u$ を十分大きくとれば $\sup_n\mu_n(\{|x|>R\})<\varepsilon$（\textbf{緊密}）を得る．一般の $d$ 次元では各座標の周辺分布に $\varepsilon/d$ で適用し，$\mu_n(\{|x|>\sqrt d\,R_0\})\le\sum_{j=1}^d\mu_n(\{|x_j|>R_0\})<\varepsilon$ とすればよい．
+$\varphi(0)=\lim_{n\to\infty}\varphi_{\mu_n}(0)=1$ かつ $\varphi$ は $0$ で連続なので，任意の $\varepsilon>0$ に対し $\frac1u\int_{-u}^u|1-\varphi(t)|\,\dd t<\varepsilon/2$ となる $u>0$ をとる．$|1-\varphi_{\mu_n}|\le2$ ゆえ優収束定理により上の式の左辺は $\frac1u\int_{-u}^u(1-\varphi)\,\dd t$ に収束するので，ある $N$ があって $n\ge N$ で $\mu_n(\{|x|>2/u\})<\varepsilon$．有限個の $n<N$ についてはそれぞれ $\mu_n(\{|x|>R\})\to0$（$R\to\infty$）なので，$R\ge2/u$ を十分大きくとれば $\sup_n\mu_n(\{|x|>R\})\le\varepsilon$（\textbf{緊密}）を得る．一般の $d$ 次元では各座標の周辺分布に $\varepsilon/d$ で適用し，$\mu_n(\{|x|>\sqrt d\,R_0\})\le\sum_{j=1}^d\mu_n(\{|x_j|>R_0\})\le\varepsilon$ とすればよい．
 
-\emph{(ii) 部分列の収束．} $C_c(\R^d)$ の上限ノルムに関する可算稠密集合 $\{g_j\}$ をとり（有理係数の区分的線形関数など），対角線論法により $\int g_j\,\dd\mu_{n_k}$ がすべての $j$ で収束する部分列をとる．極限は $C_c(\R^d)$ 上の正値線形汎関数に一意に延び，Riesz--Markov--角谷の定理により $\mu(\R^d)\le1$ なる Borel 測度 $\mu$ を与える．緊密性から $\mu(\R^d)=1$ であり，有界連続な $g$ を緊密なコンパクト集合上で $C_c(\R^d)$ の関数で近似すれば $\int g\,\dd\mu_{n_k}\to\int g\,\dd\mu$（すなわち $\mu_{n_k}\Rightarrow\mu$）が従う．
+\emph{(ii) 部分列の収束．} 一点コンパクト化 $S^d$ 上の連続関数の空間が可分なので（\chref{ch:05} 系~\ref{cor:05-stone-weierstrass-lc}(2)），$C_c(\R^d)$ も上限ノルムについて可分である．可算稠密集合 $\{g_j\}$ をとり，対角線論法により $\int g_j\,\dd\mu_{n_k}$ がすべての $j$ で収束する部分列をとると，$|\int(g-g_j)\,\dd\mu_{n_k}|\le\norm{g-g_j}_\infty$ なので $\int g\,\dd\mu_{n_k}$ はすべての $g\in C_c(\R^d)$ で収束する．極限は正値線形汎関数なので，Riesz--Markov--角谷の定理により $\int g\,\dd\mu$（$\mu$ は $\mu(\R^d)\le1$ なる Radon 測度）と書ける．
+$\varepsilon>0$ に対し (i) の $R$ をとり，$|x|\le R$ で $1$ に等しい $\chi\in C_c(\R^d)$, $0\le\chi\le1$ をとる．$\int\chi\,\dd\mu=\lim_k\int\chi\,\dd\mu_{n_k}\ge1-\varepsilon$ なので $\mu(\R^d)=1$ である．$g\in C_b(\R^d)$ については，$\int|g-\chi g|\,\dd\nu\le\varepsilon\norm g_\infty$ が $\nu=\mu_{n_k},\mu$ で成り立ち，$\chi g\in C_c(\R^d)$ なので，$\int g\,\dd\mu_{n_k}\to\int g\,\dd\mu$，すなわち $\mu_{n_k}\Rightarrow\mu$ である．
 
 \emph{(iii) 全体の弱収束と逆．} $\mu_{n_k}\Rightarrow\mu$ から $\varphi_\mu(t)=\lim_{k\to\infty}\varphi_{\mu_{n_k}}(t)=\varphi(t)$ を得る．同じ議論を $(\mu_n)$ の任意の部分列に適用すると，どの部分列もさらに弱収束する部分列をもち，その極限は一意性定理（定理~\ref{thm:10-uniqueness}）によりすべて同じ $\mu$ に一致するから，列全体が $\mu$ に弱収束する．逆は $x\mapsto e^{\ii t\cdot x}$ が有界連続であることから直ちに従う．
 \end{proof}
 
 \begin{theorem}[中心極限定理（Lindeberg--Lévy）]\label{thm:10-clt}
 \index{ちゅうしんきょくげんていり@中心極限定理}%
-$X_1,X_2,\dots$ を独立同分布，$\mathbb E[X_1]=0$, $\mathbb E[X_1^2]=\sigma^2<\infty$ とすると，$S_n=X_1+\cdots+X_n$ について $S_n/\sqrt n$ の分布は正規分布 $N(0,\sigma^2)$ に弱収束する（$\sigma=0$ のとき $N(0,0)=\delta_0$ と解釈する）．
+$X_1,X_2,\dots$ を独立同分布，$\mathbb E[X_1]=0$, $\mathbb E[X_1^2]=\sigma^2<\infty$ とすると，$S_n=X_1+\cdots+X_n$ について $S_n/\sqrt n$ の分布は正規分布 $N(0,\sigma^2)$ に弱収束する．
 \end{theorem}
 \begin{proof}
-$\varphi(t)\defeq\mathbb E[e^{\ii tX_1}]$ は 2 回微分可能であり（\chref{ch:08} 系~\ref{cor:08-parameter}；$|x|,|x|^2$ が優関数），$\varphi(0)=1$, $\varphi'(0)=\ii\mathbb E[X_1]=0$, $\varphi''(0)=-\mathbb E[X_1^2]=-\sigma^2$ より $\varphi(t)=1-\frac{\sigma^2t^2}2+o(t^2)$（$t\to0$）となる．独立同分布性から $\mathbb E[e^{\ii tS_n/\sqrt n}]=\varphi(t/\sqrt n)^n$ である．複素数 $|a_k|,|b_k|\le1$ に対する不等式 $|\prod_{k=1}^n a_k-\prod_{k=1}^n b_k|\le\sum_{k=1}^n|a_k-b_k|$ を $a_k=\varphi(t/\sqrt n)$，$b_k=1-\frac{\sigma^2t^2}{2n}$（$n\ge\sigma^2t^2/2$ で $|b_k|\le1$）に適用すると，
+$\varphi(t)\defeq\mathbb E[e^{\ii tX_1}]$ は 2 回微分可能であり（\chref{ch:08} 系~\ref{cor:08-parameter}；$|x|,|x|^2$ が優関数），$\varphi(0)=1$, $\varphi'(0)=\ii\mathbb E[X_1]=0$, $\varphi''(0)=-\mathbb E[X_1^2]=-\sigma^2$ より $\varphi(t)=1-\frac{\sigma^2t^2}2+o(t^2)$（$t\to0$）となる．命題~\ref{prop:10-independence}(3) から $\mathbb E[e^{\ii tS_n/\sqrt n}]=\varphi(t/\sqrt n)^n$ である．複素数 $|a_k|,|b_k|\le1$ に対する不等式 $|\prod_{k=1}^n a_k-\prod_{k=1}^n b_k|\le\sum_{k=1}^n|a_k-b_k|$（$a_k$ を一つずつ $b_k$ に替えればわかる）を $a_k=\varphi(t/\sqrt n)$，$b_k=1-\frac{\sigma^2t^2}{2n}$（$n\ge\sigma^2t^2/2$ で $|b_k|\le1$）に適用すると，
 \[
 \Bigl|\varphi\Bigl(\frac{t}{\sqrt n}\Bigr)^n-\Bigl(1-\frac{\sigma^2t^2}{2n}\Bigr)^n\Bigr|\le n\Bigl|\varphi\Bigl(\frac{t}{\sqrt n}\Bigr)-\Bigl(1-\frac{\sigma^2t^2}{2n}\Bigr)\Bigr|=n\cdot o\Bigl(\frac{1}{n}\Bigr)\xrightarrow{n\to\infty}0.
 \]
 $\bigl(1-\frac{\sigma^2t^2}{2n}\bigr)^n\to e^{-\sigma^2t^2/2}$ より $\mathbb E[e^{\ii tS_n/\sqrt n}]\to e^{-\sigma^2t^2/2}$ であり，Lévy の連続性定理（定理~\ref{thm:10-levy}）と補題~\ref{lem:10-gauss-ft} から結論を得る．
 \end{proof}
+
+\begin{remark}[弱収束と集合の確率]\label{rem:10-portmanteau}
+$\mu_n\Rightarrow\mu$ で，Borel 集合 $B$ が $\mu(\partial B)=0$ を満たすならば，$\mu_n(B)\to\mu(B)$ である．実際，空でない閉集合 $F$ について $\max(0,1-k\dist(x,F))\in C_b(\R^d)$ は $k\to\infty$ で $\1_F$ に減少するので $\limsup_n\mu_n(F)\le\mu(F)$ であり，これを $\overline B$ と $\R^d\setminus\interior B$ に適用すればよい．とくに定理~\ref{thm:10-clt} で $\sigma>0$ ならば，$\mathbb P(a\le S_n/\sqrt n\le b)\to N(0,\sigma^2)([a,b])$ である．
+\end{remark}
 
 \begin{theorem}[Lindeberg の中心極限定理]\label{thm:10-lindeberg}
 \index{Lindebergじょうけん@Lindeberg 条件}%
@@ -78,7 +107,7 @@ $\sigma_{n,j}^2\defeq\mathbb E[X_{n,j}^2]$ とおく．任意の $\varepsilon>0$
 &\le\mathbb E\Bigl[\min\Bigl(\frac{|t|^3|X_{n,j}|^3}6,\,t^2X_{n,j}^2\Bigr)\Bigr]\\
 &\le\frac{|t|^3\varepsilon}6\sigma_{n,j}^2+t^2\mathbb E\bigl[X_{n,j}^2\1_{\{|X_{n,j}|>\varepsilon\}}\bigr].
 \end{align*}
-$j$ について和をとると $\sum_j\bigl|\varphi_{n,j}(t)-\bigl(1-\frac{t^2\sigma_{n,j}^2}2\bigr)\bigr|\le\frac{|t|^3\varepsilon}6+o(1)$ であり，$\varepsilon>0$ は任意なので右辺は $n\to\infty$ で $0$ に収束する．十分大きい $n$ ではすべての $j$ で $|1-t^2\sigma_{n,j}^2/2|\le1$ となるから，不等式 $|\prod a_j-\prod b_j|\le\sum|a_j-b_j|$ と $|e^{-a}-(1-a)|\le a^2$（$0\le a\le1$）を用いて
+$j$ について和をとると $\sum_j\bigl|\varphi_{n,j}(t)-\bigl(1-\frac{t^2\sigma_{n,j}^2}2\bigr)\bigr|\le\frac{|t|^3\varepsilon}6+o(1)$ であり，$\varepsilon>0$ は任意なので左辺は $n\to\infty$ で $0$ に収束する．十分大きい $n$ ではすべての $j$ で $|1-t^2\sigma_{n,j}^2/2|\le1$ となるから，定理~\ref{thm:10-clt} の証明で用いた積の差の不等式と $|e^{-a}-(1-a)|\le a^2$（$0\le a\le1$）を用いて
 \begin{align*}
 \Bigl|\prod_{j=1}^{k_n}\varphi_{n,j}(t)-\prod_{j=1}^{k_n}\Bigl(1-\frac{t^2\sigma_{n,j}^2}2\Bigr)\Bigr|&\to0,\\
 \Bigl|\prod_{j=1}^{k_n}e^{-t^2\sigma_{n,j}^2/2}-\prod_{j=1}^{k_n}\Bigl(1-\frac{t^2\sigma_{n,j}^2}2\Bigr)\Bigr|&\le\frac{t^4}4\sum_{j=1}^{k_n}\sigma_{n,j}^4\le\frac{t^4}4\max_j\sigma_{n,j}^2\to0.
@@ -87,7 +116,7 @@ $\sum_j\sigma_{n,j}^2=1$ より $\prod_j e^{-t^2\sigma_{n,j}^2/2}=e^{-t^2/2}$ �
 \end{proof}
 
 \begin{example}\label{ex:10-lindeberg-examples}
-独立同分布で $\sigma>0$ の場合（$X_{n,j}=X_j/(\sigma\sqrt n)$）は Lindeberg 条件が優収束定理で成り立ち，定理~\ref{thm:10-clt} を含む（$\sigma=0$ なら $S_n=0$ a.s. で自明）．また一様有界な独立列 $X_j$ で $s_n^2=\sum_{j\le n}\mathrm{Var}(X_j)\to\infty$ ならば，正規化した $X_{n,j}=(X_j-\mathbb E[X_j])/s_n$ は Lindeberg 条件を満たす（$|X_{n,j}|\le2\sup_k|X_k|/s_n\to0$ なので，十分大きい $n$ で $\1_{\{|X_{n,j}|>\varepsilon\}}=0$）．
+独立同分布で $\sigma>0$ の場合（$X_{n,j}=X_j/(\sigma\sqrt n)$）は Lindeberg 条件が優収束定理で成り立ち，定理~\ref{thm:10-clt} を含む（$\sigma=0$ なら $S_n=0$ a.s. で自明）．また $|X_j|\le M$（$M$ は定数）を満たす独立列で $s_n^2=\sum_{j\le n}\mathrm{Var}(X_j)\to\infty$ ならば，正規化した $X_{n,j}=(X_j-\mathbb E[X_j])/s_n$ は Lindeberg 条件を満たす（$|X_{n,j}|\le2M/s_n\to0$ なので，十分大きい $n$ で $\1_{\{|X_{n,j}|>\varepsilon\}}=0$）．
 \end{example}
 
 \subsection*{\S\ref{sec:10-4} の演習}
