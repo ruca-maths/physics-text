@@ -16,9 +16,9 @@ $f\in L^1(\mu)$ について $S_nf\defeq\sum_{k=0}^{n-1}f\circ T^k$（$S_0f=0$�
 （第 2 の不等号：$F_N^+$ は $\{F_N>0\}$ の外で $0$，$F_N^+\circ T\ge0$；最後の等号は測度保存性）．
 \end{proof}
 
-\begin{definition}[不変 $\sigma$ 代数]
-\index{ふへんしぐまだいすう@不変 $\sigma$ 代数}%
-$\mathcal I\defeq\{A\in\mathcal F\st T^{-1}A=A\}$ を\textbf{不変 $\sigma$ 代数}とし，$\mathbb E[f\mid\mathcal I]$ を $\mathcal I$ に関する条件付き期待値（Radon--Nikodym の定理 \chref{ch:08} 定理~\ref{thm:08-radon-nikodym} による；$\mathcal I$-可測で，すべての $A\in\mathcal I$ について $\int_A\mathbb E[f\mid\mathcal I]=\int_Af$）とする．
+\begin{definition}[不変 $\sigma$ 代数とエルゴード性]\label{def:48-ergodic}
+\index{ふへんしぐまだいすう@不変 $\sigma$ 代数}\index{えるごーどてき@エルゴード的}%
+$\mathcal I\defeq\{A\in\mathcal F\st T^{-1}A=A\}$ を\textbf{不変 $\sigma$ 代数}という（測度保存流では，すべての $t$ について $\phi_t^{-1}A=A$ となる $A\in\mathcal F$ の全体を $\mathcal I$ とする）．すべての $A\in\mathcal I$ について $\mu(A)\in\{0,1\}$ であるとき，$T$（または流れ）は\textbf{エルゴード的}であるという．
 \end{definition}
 
 \begin{theorem}[Birkhoff の個別エルゴード定理]\label{thm:48-birkhoff}
@@ -26,20 +26,41 @@ $\mathcal I\defeq\{A\in\mathcal F\st T^{-1}A=A\}$ を\textbf{不変 $\sigma$ 代
 \[
 \lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}f(T^kx)=\bar f(x)
 \]
-が存在し，$\bar f=\mathbb E[f\mid\mathcal I]$ である．収束は $L^1(\mu)$ でも成り立つ．
+が存在し，$\bar f=\mathbb E[f\mid\mathcal I]$（条件付き期待値，\chref{ch:10} 定理~\ref{thm:10-cond-exp}）である．収束は $L^1(\mu)$ でも成り立つ．
 \end{theorem}
 \begin{proof}
-\emph{1. a.e.\ 収束.} 実部と虚部に分け，零集合上で値を $0$ に取り替えることで $f$ は有限値の実数値関数としてよい．$f^*\defeq\limsup_{n\to\infty}A_nf$, $f_*\defeq\liminf_{n\to\infty}A_nf$ とすると，各点 $x\in X$ で $A_nf(Tx)=\frac{n+1}nA_{n+1}f(x)-\frac fn(x)$（$|f(x)|<\infty$）から $f^*\circ T=f^*$, $f_*\circ T=f_*$．有理数 $a<b$ について $E\defeq\{f_*<a<b<f^*\}$ は不変集合である．$g\defeq(f-b)\mathbf 1_E$ に最大エルゴード定理を適用する．$E$ は不変なので $S_kg=\mathbf 1_ES_k(f-b)$ で，$E$ の各点では $f^*>b$ からある $k$ で $S_k(f-b)>0$．よって $\{F_N(g)>0\}\uparrow E$（$N\to\infty$）．補題~\ref{lem:48-maximal} と優収束定理から $\int_E(f-b)\dd\mu\ge0$．同様に $(a-f)\mathbf 1_E$ に適用すると（$E$ の各点で $f_*<a$）$\int_E(a-f)\dd\mu\ge0$．足すと $(a-b)\mu(E)\ge0$ で $\mu(E)=0$．有理数の組は可算なので $f_*=f^*$ a.e. したがって $|f^*|=\liminf_{n\to\infty}|A_nf|$ a.e.\ であり，Fatou の補題（\chref{ch:08} 補題~\ref{lem:08-fatou}）と $\|A_nf\|_1\le\|f\|_1$ から $\int_X|f^*|\,\dd\mu\le\liminf_{n\to\infty}\int_X|A_nf|\,\dd\mu\le\|f\|_1<\infty$ となるため $|f^*|<\infty$ a.e.\ である．よって $\bar f\defeq f^*\mathbf 1_{\{|f^*|<\infty\}}$ とおけば $\mu$-a.e.\ で $A_nf\to\bar f$ となる．
-\emph{2. $L^1$ 収束.} $f$ が有界ならば $|A_nf|\le\|f\|_\infty$ で，優収束定理から $A_nf\to\bar f$ in $L^1$．一般の $f$ と $\epsilon>0$ について，有界な $g$ を $\|f-g\|_1<\epsilon$ ととる．$\|A_nh\|_1\le\|h\|_1$（測度保存性）から $\|A_nf-A_mf\|_1\le2\epsilon+\|A_ng-A_mg\|_1$ で，$(A_nf)$ は $L^1$ の Cauchy 列．その $L^1$ 極限は a.e.\ 極限 $\bar f$ に一致する（部分列が a.e.\ 収束）．
-\emph{3. 条件付き期待値.} 上の定義によりすべての $x\in X$ で $\bar f(Tx)=\bar f(x)$ かつ $|\bar f(x)|<\infty$ なので，$\bar f$ は $\mathcal I$-可測である．$A\in\mathcal I$ について $\int_Af\circ T^k=\int_{T^{-k}A}f\circ T^k=\int_Af$（測度保存性）なので $\int_AA_nf=\int_Af$．$L^1$ 収束から $\int_A\bar f=\int_Af$（元の複素数値関数についても実部・虚部を合わせれば同じ結論を得る）．
+\emph{1. a.e.\ 収束.} 実部と虚部に分け，零集合上で値を $0$ に取り替えることで $f$ は有限値の実数値関数としてよい．$f^*\defeq\limsup_{n\to\infty}A_nf$, $f_*\defeq\liminf_{n\to\infty}A_nf$ とすると，各点 $x\in X$ で $A_nf(Tx)=\frac{n+1}nA_{n+1}f(x)-\frac fn(x)$（$|f(x)|<\infty$）から $f^*\circ T=f^*$, $f_*\circ T=f_*$．有理数 $a<b$ について $E\defeq\{f_*<a<b<f^*\}$ は不変集合である．$g\defeq(f-b)\mathbf 1_E$ に最大エルゴード定理を適用する．$E$ は不変なので $S_kg=\mathbf 1_ES_k(f-b)$ で，$E$ の各点では $f^*>b$ からある $k$ で $S_k(f-b)>0$．よって $\{F_N(g)>0\}\uparrow E$（$N\to\infty$）．補題~\ref{lem:48-maximal} と優収束定理から $\int_E(f-b)\dd\mu\ge0$．同様に $(a-f)\mathbf 1_E$ に適用すると（$E$ の各点で $f_*<a$）$\int_E(a-f)\dd\mu\ge0$．足すと $(a-b)\mu(E)\ge0$ で $\mu(E)=0$．有理数の組は可算なので $f_*=f^*$ a.e.
+
+したがって $|f^*|=\liminf_{n\to\infty}|A_nf|$ a.e.\ であり，Fatou の補題（\chref{ch:08} 補題~\ref{lem:08-fatou}）と $\|A_nf\|_1\le\|f\|_1$ から $\int_X|f^*|\,\dd\mu\le\liminf_{n\to\infty}\int_X|A_nf|\,\dd\mu\le\|f\|_1<\infty$ となるため $|f^*|<\infty$ a.e.\ である．よって $\bar f\defeq f^*\mathbf 1_{\{|f^*|<\infty\}}$ とおけば $\mu$-a.e.\ で $A_nf\to\bar f$ となる．
+
+\emph{2. $L^1$ 収束.} $f$ が有界ならば $|A_nf|\le\|f\|_\infty$ で，優収束定理から $L^1$ で $A_nf\to\bar f$．一般の $f$ と $\epsilon>0$ について，有界な $g$ を $\|f-g\|_1<\epsilon$ ととる．$\|A_nh\|_1\le\|h\|_1$（測度保存性）から $\|A_nf-A_mf\|_1\le2\epsilon+\|A_ng-A_mg\|_1$ で，$(A_nf)$ は $L^1$ の Cauchy 列．その $L^1$ 極限は a.e.\ 極限 $\bar f$ に一致する（部分列が a.e.\ 収束）．
+
+\emph{3. 条件付き期待値.} 上の定義によりすべての $x\in X$ で $\bar f(Tx)=\bar f(x)$ かつ $|\bar f(x)|<\infty$ なので，$\bar f$ は $\mathcal I$-可測である．$A\in\mathcal I$ について $\int_Af\circ T^k=\int_{T^{-k}A}f\circ T^k=\int_Af$（測度保存性）なので $\int_AA_nf=\int_Af$．$L^1$ 収束から $\int_A\bar f=\int_Af$．
 \end{proof}
 
 \begin{corollary}[時間平均と集団平均]\label{cor:48-time-ensemble}
-$T$ が\textbf{エルゴード的}（$A\in\mathcal I$ ならば $\mu(A)\in\{0,1\}$）ならば，すべての $f\in L^1(\mu)$ について a.e.\ の $x$ で
+$T$ がエルゴード的ならば，すべての $f\in L^1(\mu)$ について a.e.\ の $x$ で
 \[
 \lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}f(T^kx)=\int_Xf\,\dd\mu .
 \]
 \end{corollary}
 \begin{proof}
-$\mathcal I$ が自明なので $\mathcal I$-可測関数は a.e.\ 定数で，$\mathbb E[f\mid\mathcal I]=\int f\dd\mu$．
+$\mathcal I$ の元の測度は $0$ か $1$ なので $\mathcal I$-可測関数は a.e.\ 定数で，$\mathbb E[f\mid\mathcal I]=\int f\dd\mu$．
+\end{proof}
+
+\begin{corollary}[流れの個別エルゴード定理]\label{cor:48-birkhoff-flow}
+測度保存流 $\{\phi_t\}$ と $f\in L^1(\mu)$ について，$\mu$-a.e.\ の $x$ で
+\[
+\lim_{S\to\infty}\frac1S\int_0^Sf(\phi_t(x))\,\dd t=\mathbb E[f\mid\mathcal I](x)
+\]
+であり，収束は $L^1(\mu)$ でも成り立つ．とくに流れがエルゴード的ならば，極限は a.e.\ で $\int_Xf\,\dd\mu$ に等しい．
+\end{corollary}
+\begin{proof}
+$T\defeq\phi_1$，$F(x)\defeq\int_0^1f(\phi_t(x))\,\dd t$，$G(x)\defeq\int_0^1|f(\phi_t(x))|\,\dd t$ とおく．Fubini の定理（\chref{ch:08} 定理~\ref{thm:08-fubini}）と不変性から，a.e.\ の $x$ で $t\mapsto f(\phi_t(x))$ は有界区間上で可積分であり，$F,G\in L^1(\mu)$ である．$n\le S<n+1$ とすると
+\[
+\Bigl|\int_0^Sf(\phi_t(x))\,\dd t-\sum_{k=0}^{n-1}F(T^kx)\Bigr|\le G(T^nx).
+\]
+定理~\ref{thm:48-birkhoff} から $\frac1nG\circ T^n=\frac{n+1}nA_{n+1}G-A_nG\to0$ a.e.\ で，$\frac1n\|G\circ T^n\|_1=\frac1n\|G\|_1\to0$ でもあるので，$F$ に定理~\ref{thm:48-birkhoff} を適用すれば，$\frac1S\int_0^Sf(\phi_t(x))\,\dd t$ は a.e.\ かつ $L^1$ で収束する．
+
+$t\mapsto f(\phi_t(x))$ が有界区間上で可積分で，かつ有限な極限が存在する点 $x$ の全体は，流れで不変な可測集合であり（$S$ について連続なので，可測性は有理数の $S$ で判定できる），極限の値も $x$ を $\phi_s(x)$ に替えて変わらない．実際，時間平均の差は $\frac1S\int_S^{S+s}f(\phi_t(x))\,\dd t-\frac1S\int_0^sf(\phi_t(x))\,\dd t$ で，第 1 項も，時刻 $S+s$ までと $S$ までの平均が同じ有限の極限をもつので $0$ に収束する．よって，この集合の外で $0$ とおいた極限 $\bar f$ は $\mathcal I$-可測である．$\int_A\bar f=\int_Af$（$A\in\mathcal I$）は定理~\ref{thm:48-birkhoff} と同様に $L^1$ 収束から従う．エルゴード的な場合は系~\ref{cor:48-time-ensemble} と同じである．
 \end{proof}

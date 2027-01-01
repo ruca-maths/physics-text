@@ -3447,3 +3447,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ex:47-end-counter-noncontact` はラベル名と内容が合わない（他章からの参照はない）
 - **次セッション開始地点**: `ch48` の Agent 2 から開始
+
+### Batch 169: `ch48/s00.tex`〜`s07.tex`・`s99.tex`（エルゴード理論．Gemini の後の再校閲（著者の指示））【ch48 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch48`）
+- **Open Issues (ch48)**: 0 件（API で実測確認済み）
+- **Base Commit**: 38f997e（`review/claude-ch47` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch48_ergodic_theory.tex`)**: 略解込み（15 ページ）・略解なし（14 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 29 行，labels 4；`s02`: 33 行，labels 4；`s03`: 66 行，labels 6；`s04`: 90 行，labels 7；`s05`: 106 行，labels 9；`s06`: 70 行，labels 6；`s07`: 32 行，labels 3；`s99`: 93 行，labels 6）．新設ラベル：`def:48-ergodic`，`cor:48-birkhoff-flow`，`rem:48-extremal`
+- **主な修正**: `ce:48-kam`：KAM 定理から出るのは「正の測度の $E$」についてで，典型的なエネルギー面ではない．不変集合の議論の根拠を軌道の稠密性に替え，仮定（解析性，コンパクト性，正則値）を補った／`prob:48-ergodic`：剛体球と滑らかなポテンシャルの混同／`rem:48-mixing-intuition`：混合の説明の極限は $\mu(B)$．倍角写像の像が細く広がるという説明／$U_t$ の強連続性：不要な仮定 → 証明／流れの個別エルゴード定理，不変測度の極値分解：後の章と部の導入が使うのに書かれていなかった → 追加／`thm:48-microcanonical`(2)：仮定と証明を一つにまとめた／`ch48/s07`：T14・T13 に記述のない結果（Sinai，Simányi，Markus--Meyer，Pesin）→ 原論文の書誌を示した．「平衡値の近くにとどまる」は回帰定理と合わない／図 3 点：弧の長さ，回転の分点，エネルギー殻を式から描き直した／`ex:48-end-arnold-cat` を調和振動子の問題に差し替え（猫写像は `ch37` と重複）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch35/s03` の不可逆性の説明の参照先を `ch53` §7 に．`ex:48-end-arnold-cat` はラベル名と内容が合わない（他章からの参照はない）
+- **次セッション開始地点**: `ch49` の Agent 2 から開始
