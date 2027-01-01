@@ -1,9 +1,10 @@
 \section{ランダムクラスター表現と Edwards--Sokal 結合}\label{sec:51-3}
 
-$G=(V,E)$ を有限グラフ，$p\in(0,1)$，$q>0$ とする．$\omega\in\{0,1\}^E$ について，$\omega_e=1$ の辺（\textbf{開いた辺}）で生成される部分グラフの連結成分（孤立点を含む）の数を $k(\omega)$，開いた辺の数を $o(\omega)$ とする．
+Potts 模型のスピンの相関は，辺をランダムに開閉した部分グラフで $2$ 点がつながる確率に書き直せる．$G=(V,E)$ を有限グラフ（多重辺があってもよい），$p\in(0,1)$，$q>0$ とする．$\omega\in\{0,1\}^E$ について，$\omega_e=1$ の辺（\textbf{開いた辺}）で生成される部分グラフの連結成分（孤立点を含む）の数を $k(\omega)$，開いた辺の数を $o(\omega)$ とする．
 
 \begin{definition}[ランダムクラスター測度]\label{def:51-fk}
 \index{らんだむくらすたーそくど@ランダムクラスター測度}%
+$\{0,1\}^E$ 上の確率測度
 \[
 \phi_{p,q}(\omega)\defeq\frac1{Z_{\mathrm{RC}}}p^{o(\omega)}(1-p)^{|E|-o(\omega)}q^{k(\omega)}
 \]
@@ -15,8 +16,8 @@ $q\ge2$ を整数，$\beta>0$，$p\defeq1-e^{-\beta}\in(0,1)$ とする．$\{1,\
 \[
 \psi(\sigma,\omega)\defeq\frac1{Z}\prod_{e=\{x,y\}\in E}\bigl((1-p)\mathbf 1_{\omega_e=0}+p\,\mathbf 1_{\omega_e=1}\mathbf 1_{\sigma_x=\sigma_y}\bigr)
 \]
-について：
-\begin{enumerate}
+について（図~\ref{fig:51-edwards-sokal}）：
+\begin{enumerate}[label=(\arabic*)]
 \item $\sigma$ の周辺分布は Potts 測度 $\pi(\sigma)\propto\exp(\beta\sum_{\{x,y\}\in E}\delta_{\sigma_x\sigma_y})$．
 \item $\omega$ の周辺分布はランダムクラスター測度 $\phi_{p,q}$．
 \item $\omega$ を与えたときの $\sigma$ の条件付き分布は，$\omega$ の各連結成分上で $\sigma$ が定数で，その値が成分ごとに独立に $\{1,\dots,q\}$ から一様に選ばれる分布である．
@@ -24,11 +25,11 @@ $q\ge2$ を整数，$\beta>0$，$p\defeq1-e^{-\beta}\in(0,1)$ とする．$\{1,\
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\omega$ について和をとると，各辺の因子は $(1-p)+p\mathbf 1_{\sigma_x=\sigma_y}=e^{-\beta}+(1-e^{-\beta})\delta_{\sigma_x\sigma_y}=e^{-\beta}e^{\beta\delta_{\sigma_x\sigma_y}}$（$\delta=0,1$ で確かめる）．よって $\sum_\omega\psi\propto\exp(\beta\sum\delta_{\sigma_x\sigma_y})$．
 \item $\omega$ を固定すると，$\psi(\sigma,\omega)\ne0$ は開いた辺の両端で $\sigma$ が等しいこと，すなわち $\sigma$ が各成分上で定数であることと同値で，そのとき $\psi\propto p^{o(\omega)}(1-p)^{|E|-o(\omega)}$．そのような $\sigma$ の数は $q^{k(\omega)}$．
 \item (2) の計算から，$\omega$ を固定したとき許される $\sigma$ は等確率．
-\item $\sigma$ を固定すると $\psi$ は辺ごとの因子の積で，各因子は (4) の分布に比例する．
+\item $\sigma$ を固定すると $\psi$ は辺ごとの因子の積で，各因子は (4) の分布に比例する．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -37,7 +38,7 @@ $q\ge2$ 状態の Potts 模型（$\beta>0$，$p=1-e^{-\beta}$）について，$
 \[
 \pi(\sigma_x=\sigma_y)-\frac1q=\Bigl(1-\frac1q\Bigr)\phi_{p,q}(x\leftrightarrow y)
 \]
-（$x\leftrightarrow y$ は $x$ と $y$ が開いた辺の道で結ばれる事象）．特に Ising 模型（$q=2$，Ising の逆温度 $\beta_{\mathrm I}=\beta/2$）では $\langle\sigma_x\sigma_y\rangle=\phi_{p,2}(x\leftrightarrow y)$．
+（$x\leftrightarrow y$ は $x$ と $y$ が開いた辺の道で結ばれる事象）．とくに Ising 模型（$q=2$，Ising の逆温度 $\beta_{\mathrm I}=\beta/2$）では $\langle\sigma_x\sigma_y\rangle=\phi_{p,2}(x\leftrightarrow y)$．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:51-edwards-sokal}(3) から，$x\leftrightarrow y$ ならば $\sigma_x=\sigma_y$，そうでなければ $\sigma_x$, $\sigma_y$ は独立一様で $\mathbb P(\sigma_x=\sigma_y)=\frac1q$．よって $\pi(\sigma_x=\sigma_y)=\phi(x\leftrightarrow y)+\frac1q(1-\phi(x\leftrightarrow y))$．Ising では $\sigma_x\sigma_y=2\delta_{\sigma_x\sigma_y}-1$．
@@ -50,7 +51,7 @@ $q\ge2$ 状態の Potts 模型（$\beta>0$，$p=1-e^{-\beta}$）について，$
   \begin{scope}
     \draw[gray!35] (0,0) grid (2,2);
     \foreach \x/\y in {0/0,1/0,0/1,1/1,2/2}{\fill[blue!75!black] (\x,\y) circle (3.2pt);}
-    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\fill[red!75!black] (\x,\y) circle (3.2pt);}
+    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\draw[red!75!black,thick,fill=white] (\x,\y) circle (2.9pt);}
     \node[font=\footnotesize] at (1,-0.55) {(a) スピン配置 $\sigma$};
   \end{scope}
   \draw[->,thick] (2.35,1.0) -- (4.45,1.0) node[midway,above,font=\scriptsize,align=center]{同色辺を\\確率 $p$ で開く};
@@ -60,23 +61,23 @@ $q\ge2$ 状態の Potts 模型（$\beta>0$，$p=1-e^{-\beta}$）について，$
     \draw[very thick,blue!75!black] (0,0)--(1,0)--(1,1)--(0,1);
     \draw[very thick,red!75!black] (2,0)--(2,1) (0,2)--(1,2);
     \foreach \x/\y in {0/0,1/0,0/1,1/1,2/2}{\fill[blue!75!black] (\x,\y) circle (3.2pt);}
-    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\fill[red!75!black] (\x,\y) circle (3.2pt);}
+    \foreach \x/\y in {2/0,2/1,0/2,1/2}{\draw[red!75!black,thick,fill=white] (\x,\y) circle (2.9pt);}
     \node[font=\footnotesize] at (1,-0.55) {(b) 同時配置 $(\sigma,\omega)$};
   \end{scope}
-  \draw[->,thick] (7.15,1.2) -- (9.25,1.2) node[midway,above,font=\scriptsize]{色を忘却};
+  \draw[->,thick] (7.15,1.2) -- (9.25,1.2) node[midway,above,font=\scriptsize]{色を忘れる};
   \draw[->,thick,teal!75!black] (9.25,0.80) -- (7.15,0.80) node[midway,below,font=\scriptsize,align=center]{成分ごとに\\独立着色};
   % Right: random-cluster omega
   \begin{scope}[shift={(9.6,0)}]
     \draw[gray!25,dashed] (0,0) grid (2,2);
     \draw[very thick] (0,0)--(1,0)--(1,1)--(0,1) (2,0)--(2,1) (0,2)--(1,2);
     \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\fill (\x,\y) circle (2.4pt);}}
-    \node[font=\footnotesize] at (1,-0.55) {(c) クラスター配置 $\omega$};
+    \node[font=\footnotesize] at (1,-0.55) {(c) 辺の配置 $\omega$};
   \end{scope}
 \end{tikzpicture}
-\caption{Edwards--Sokal 結合（定理~\ref{thm:51-edwards-sokal}）：スピン配置 $\sigma$ とランダムクラスター配置 $\omega$ の双方向対応．同色スピン間のみ確率 $p=1-e^{-\beta}$ で辺を開き，逆に各連結成分ごとに独立一様に $q$ 色を割り当てることで $\langle\sigma_x\sigma_y\rangle=\phi_{p,2}(x\leftrightarrow y)$ が得られる．}
+\caption{Edwards--Sokal 結合（定理~\ref{thm:51-edwards-sokal}）：同色のスピンを結ぶ辺だけを確率 $p=1-e^{-\beta}$ で開くと $\sigma$ から $\omega$ が，連結成分ごとに独立一様に色を塗ると $\omega$ から $\sigma$ が得られる（$q=2$ の例）．}
 \label{fig:51-edwards-sokal}
 \end{figure}
 
 \begin{remark}
-系~\ref{cor:51-fk-correlation} により，スピン模型の長距離秩序はランダムクラスター模型の無限クラスターの存在（パーコレーション）と同値になる（図~\ref{fig:51-edwards-sokal}）．ランダムクラスター測度は（$q\ge1$ で）FKG 格子条件を満たし，$p$ について単調であるので，臨界点 $p_c(q)$ が定義される（\RLabel{引用}\cite{T06}）．
+最近接 Ising 模型の $+$ 境界条件の分布 $\mu_n^+$ では，$\Lambda_n$ の外のサイトを $1$ 頂点 $\partial$ にまとめたグラフに系~\ref{cor:51-fk-correlation} を適用すると，$\mu_n^+(\sigma_0)=\langle\sigma_0\sigma_\partial\rangle=\phi_{p,2}(0\leftrightarrow\partial)$（$p=1-e^{-2\beta J}$）となる．つまり，低温で磁化が残ることは，原点の属する連結成分が $n\to\infty$ でも正の確率で境界に届くこと（パーコレーション）と同じである．ランダムクラスター測度は $q\ge1$ で FKG 不等式を満たし，$p$ について単調なので，臨界点 $p_c(q)$ が定義される（\RLabel{引用}\cite{T06} 定理 1.6，\S 1.3.2）．
 \end{remark}

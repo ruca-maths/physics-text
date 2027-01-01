@@ -1,53 +1,59 @@
 \section{2 次元 Ising 模型の臨界温度}\label{sec:51-5}
 
+正方格子の Ising 模型（$J=1$，外場 $0$）では，分配関数の低温展開（輪郭の和，\S\ref{sec:51-2}）と高温展開（各辺で $e^{\beta\sigma_x\sigma_y}=\cosh\beta\,(1+\sigma_x\sigma_y\tanh\beta)$ と展開して得られる，閉じた辺の集合の和）が同じ形をもつ．双対格子も正方格子なので，逆温度 $\beta$ の分配関数は，$\tanh\beta^*=e^{-2\beta}$ で定まる逆温度 $\beta^*$ の分配関数と結びつく（\textbf{Kramers--Wannier の双対性}；証明は演習~\ref{ex:51-end-kramers-wannier-duality}）．
+
 \begin{proposition}[Kramers--Wannier の自己双対点]\label{prop:51-self-dual}
-$\beta>0$ について $\beta^*>0$ を $\tanh\beta^*=e^{-2\beta}$ で定めると，$\beta\mapsto\beta^*$ は $(0,\infty)$ 上の減少する対合（$(\beta^*)^*=\beta$）で，その唯一の不動点は
+$\beta>0$ について $\beta^*>0$ を $\tanh\beta^*=e^{-2\beta}$ で定めると，$\beta\mapsto\beta^*$ は $(0,\infty)$ 上の減少する対合（$(\beta^*)^*=\beta$；図~\ref{fig:51-kw-magnetization}(a)）で，ただ一つの不動点は
 \[
 \beta_{\mathrm{sd}}=\frac12\log(1+\sqrt2)\qquad(\sinh2\beta_{\mathrm{sd}}=1)
 \]
 である．
 \end{proposition}
 \begin{proof}
-$\tanh\beta^*=e^{-2\beta}$ は $\sinh2\beta\sinh2\beta^*=1$ と同値である：$\tanh b=e^{-2a}$ ならば $\sinh2b=\frac{2\tanh b}{1-\tanh^2b}=\frac{2e^{-2a}}{1-e^{-4a}}=\frac1{\sinh2a}$．この関係は対称なので対合．減少性は明らか．不動点は $\sinh^22\beta=1$，$e^{2\beta}-e^{-2\beta}=2$ から $e^{2\beta}=1+\sqrt2$．
+$\tanh\beta^*=e^{-2\beta}$ は $\sinh2\beta\sinh2\beta^*=1$ と同値である：$\tanh b=e^{-2a}$ ならば $\sinh2b=\frac{2\tanh b}{1-\tanh^2b}=\frac{2e^{-2a}}{1-e^{-4a}}=\frac1{\sinh2a}$ であり，$a$ を固定したとき $\sinh2b=\frac1{\sinh2a}$ の解 $b$ はただ一つなので，逆も成り立つ．この関係は対称なので対合．減少性は明らか．不動点は $\sinh^22\beta=1$，$e^{2\beta}-e^{-2\beta}=2$ から $e^{2\beta}=1+\sqrt2$．
 \end{proof}
 
 \begin{theorem}[2 次元 Ising 模型の臨界温度]\label{thm:51-2d-critical}
-\RLabel{引用}\cite{T06}（Onsager 1944，Yang 1952；ランダムクラスター表現による現代的な証明は Beffara--Duminil-Copin 2012）．$J=1$ の 2 次元最近接 Ising 模型の臨界逆温度は $\beta_c=\beta_{\mathrm{sd}}=\frac12\log(1+\sqrt2)$ である．さらに自発磁化は $m^*(\beta)=\bigl(1-\sinh^{-4}2\beta\bigr)^{1/8}$（$\beta>\beta_c$）．
+$J=1$ の 2 次元最近接 Ising 模型の臨界逆温度は $\beta_c=\beta_{\mathrm{sd}}=\frac12\log(1+\sqrt2)$ である（Onsager 1944；ランダムクラスター表現による証明は Beffara--Duminil-Copin 2012，\RLabel{引用}\cite{T06} 系 2.16）．さらに自発磁化は $m^*(\beta)=\bigl(1-\sinh^{-4}2\beta\bigr)^{1/8}$（$\beta>\beta_c$）である（\RLabel{引用}Yang 1952；図~\ref{fig:51-kw-magnetization}(b)）．
 \end{theorem}
 
 \begin{remark}[自己双対性の議論]
-Kramers--Wannier の双対性は，低温展開（輪郭の和，\S\ref{sec:51-2}）と高温展開（$e^{\beta\sigma_x\sigma_y}=\cosh\beta(1+\sigma_x\sigma_y\tanh\beta)$ による閉じた辺の集合の和）を比較し，正方格子の双対格子が再び正方格子であることから，分配関数について $Z(\beta)$ と $Z(\beta^*)$ の間の関係を与える．臨界点が一つだけなら，それは自己双対点に一致するはずである．この議論を厳密にするには「臨界点が一つ」であることの証明が必要で，それがランダムクラスター模型の鋭い相転移と自己双対性の組合せ（Beffara--Duminil-Copin）である（図~\ref{fig:51-kw-magnetization}）．
+双対性だけからわかるのは，圧力が実解析的でない $\beta$ が一つしかなければ，それは自己双対点に一致するということである．自発磁化で定めた $\beta_c$ が自己双対点であることは，ランダムクラスター模型の鋭い相転移と自己双対性を組み合わせて証明される（Beffara--Duminil-Copin）．
 \end{remark}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=stealth,scale=0.9]
-  % Left: Kramers-Wannier duality involution sinh(2 beta) sinh(2 beta*) = 1
-  % beta* = -0.5 * ln(tanh(beta)) = 0.5 * ln((e^{2beta}+1)/(e^{2beta}-1))
-  \begin{scope}
-    \draw[->] (0,0) -- (2.9,0) node[right,font=\small]{$\beta$};
-    \draw[->] (0,0) -- (0,2.7) node[above,font=\small]{$\beta^*$};
-    \draw[dashed,gray] (0,0) -- (2.3,2.3);
-    \draw[thick,blue!75!black,domain=0.07:2.55,samples=70]
+  % (a) beta* = (1/2) log((e^{2beta}+1)/(e^{2beta}-1))
+  \begin{scope}[scale=1.3]
+    \draw[->] (0,0) -- (2.2,0) node[right,font=\small]{$\beta$};
+    \draw[->] (0,0) -- (0,1.9) node[above,font=\small]{$\beta^*$};
+    \draw[dashed,gray] (0,0) -- (1.6,1.6);
+    \draw[thick,blue!75!black,domain=0.035:1.95,samples=90]
       plot (\x,{0.5*ln((exp(2*\x)+1)/(exp(2*\x)-1))});
-    \fill[red!75!black] (0.4407,0.4407) circle (2.2pt);
-    \node[red!75!black,right,font=\scriptsize] at (0.62,0.46) {$\beta_{\mathrm{sd}}\approx 0.441$};
-    \node[font=\footnotesize] at (1.45,-0.80) {(a) $\sinh(2\beta)\sinh(2\beta^*)=1$};
+    \draw[thin,dotted] (0.4407,0.4407) -- (0.4407,0);
+    \fill[red!75!black] (0.4407,0.4407) circle (1.7pt);
+    \node[red!75!black,below,font=\scriptsize] at (0.4407,0) {$\beta_{\mathrm{sd}}$};
   \end{scope}
-  % Right: Spontaneous magnetization m*(beta) comparison
-  \begin{scope}[shift={(4.9,0)}]
-    \draw[->] (0,0) -- (3.6,0) node[right,font=\small]{$\beta/\beta_c$};
-    \draw[->] (0,0) -- (0,2.5) node[above,font=\small]{$m^*(\beta)$};
-    \draw[dashed,gray] (0,2.0) node[left,font=\footnotesize]{$1$} -- (3.3,2.0);
-    \draw[thick,blue!75!black] (0,0) -- (1.0,0);
-    \node[below,font=\footnotesize] at (1.0,0) {$1$};
-    \draw[very thick,blue!75!black] (1.0,0) .. controls (1.03,1.42) and (1.35,1.90) .. (3.3,1.99);
-    \node[blue!75!black,font=\scriptsize,above] at (2.15,2.02) {2D Ising ($\hat\beta=1/8$)};
-    \draw[thick,red!75!black,dashed] (1.0,0) .. controls (1.28,1.02) and (1.95,1.62) .. (3.3,1.86);
-    \node[red!75!black,font=\scriptsize,below right] at (1.65,1.35) {平均場 ($\hat\beta=1/2$)};
-    \node[font=\footnotesize] at (1.75,-0.80) {(b) 自発磁化の立ち上がり比較};
+  \node[font=\footnotesize] at (1.45,-0.95) {(a) 双対写像 $\beta\mapsto\beta^*$};
+  % (b) 横軸 beta/beta_c．m を媒介変数にする：
+  %   2 次元 Ising: s=sinh(2beta)=(1-m^8)^{-1/4}, beta/beta_c=log(s+sqrt(s^2+1))/log(1+sqrt2)（m>0.94 は式のまま）
+  %   平均場:       beta/beta_c=artanh(m)/m
+  \begin{scope}[shift={(5.6,0)},x=2.0cm,y=2.1cm]
+    \draw[->] (0,0) -- (2.5,0) node[right,font=\small]{$\beta/\beta_c$};
+    \draw[->] (0,0) -- (0,1.22) node[above,font=\small]{$m^*$};
+    \draw[dashed,gray] (0,1) node[left,font=\footnotesize]{$1$} -- (2.3,1);
+    \foreach \t in {1,2}{\draw (\t,0) -- ++(0,-2pt) node[below,font=\footnotesize]{$\t$};}
+    \draw[very thick,blue!75!black] (0,0) -- (1,0)
+      -- plot[domain=0:0.94,samples=80] ({ln((1-\x^8)^(-0.25)+sqrt((1-\x^8)^(-0.5)+1))/ln(1+sqrt(2))},\x)
+      -- plot[domain=1.21:2.27,samples=50] (\x,{(1-(sinh(0.88137*\x))^(-4))^0.125});
+    \draw[thick,red!75!black,dashed,domain=0.02:0.9773,samples=90]
+      plot ({0.5*ln((1+\x)/(1-\x))/\x},\x);
+    \node[blue!75!black,font=\scriptsize,left] at (0.97,0.60) {2 次元 Ising};
+    \node[red!75!black,font=\scriptsize,right] at (1.22,0.52) {平均場};
   \end{scope}
+  \node[font=\footnotesize] at (8.0,-0.95) {(b) 自発磁化};
 \end{tikzpicture}
-\caption{Kramers--Wannier 双対写像の自己双対点 $\beta_{\mathrm{sd}}=\frac12\log(1+\sqrt2)$（左）と 2 次元 Ising 模型の自発磁化曲線 $m^*(\beta)=(1-\sinh^{-4}2\beta)^{1/8}$ の平均場曲線との比較（右）．}
+\caption{(a) Kramers--Wannier の双対写像．対角線との交点が自己双対点 $\beta_{\mathrm{sd}}=\frac12\log(1+\sqrt2)\approx0.441$ である．(b) 2 次元 Ising 模型の自発磁化 $(1-\sinh^{-4}2\beta)^{1/8}$（実線）と平均場模型（定理~\ref{thm:51-curie-weiss}）の自発磁化（破線）．横軸の $\beta_c$ はそれぞれの模型の値をとる．}
 \label{fig:51-kw-magnetization}
 \end{figure}

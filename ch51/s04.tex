@@ -1,25 +1,47 @@
 \section{臨界点の性質：鋭い相転移}\label{sec:51-4}
 
+$+$ 境界条件は境界条件のうち最も大きく，$-$ 境界条件は最も小さい．このことから，Gibbs 測度が一意かどうかは原点の磁化だけで判定できる．
+
+\begin{proposition}[$\pm$ 境界条件の極限と Gibbs 測度の一意性]\label{prop:51-plus-minus}
+$\Z^d$ 上の最近接強磁性 Ising 模型（$\beta>0$，一様外場 $h\in\R$）の $\pm$ 境界条件の有限体積 Gibbs 分布を $\mu_n^\pm$ とする．
+\begin{enumerate}[label=(\arabic*)]
+\item $\mu_n^\pm$ は並進不変な Gibbs 測度 $\mu^\pm$ に弱収束する．どの Gibbs 測度 $\mu$ と，有限個のスピンの増加関数 $f$ についても $\mu^-(f)\le\mu(f)\le\mu^+(f)$ である．
+\item Gibbs 測度がただ一つであることと $\mu^+(\sigma_0)=\mu^-(\sigma_0)$ は同値である．とくに $h=0$ では，これは $\mu^+(\sigma_0)=0$ と同値である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 有限集合 $\Lambda$ の外を $\tau$ に固定した分布 $\gamma_\Lambda(\cdot)(\tau)$ は，$\Lambda$ 上の模型の外場を $h_x=\beta h+\beta J\sum_{y\notin\Lambda,\,|x-y|=1}\tau_y$ としたものである．FKG 不等式（定理~\ref{thm:51-fkg}，命題~\ref{prop:51-ising-fkg}）から，$\Lambda$ 上の増加関数 $f$ について $\partial_{h_x}\langle f\rangle=\langle f\sigma_x\rangle-\langle f\rangle\langle\sigma_x\rangle\ge0$ なので，$\gamma_\Lambda(f)(\tau)$ は $\tau$ について増加し，
+\[
+\gamma_\Lambda(f)(-)\le\gamma_\Lambda(f)(\tau)\le\gamma_\Lambda(f)(+)
+\]
+である．$\Lambda\subset\Lambda'$ のとき，整合性 $\gamma_{\Lambda'}\gamma_\Lambda=\gamma_{\Lambda'}$（\chref{ch:50} 補題~\ref{lem:50-consistency}）から $\gamma_{\Lambda'}(f)(+)\le\gamma_\Lambda(f)(+)$ となる．よって $\mu_n^+(f)$ は $n$ について減少し，収束する．有限集合 $A$ 上の関数は $f_B\defeq\prod_{x\in B}\frac{1+\sigma_x}2$（$B\subset A$）の一次結合で，$f_B$ は増加関数であり，有限個のスピンの関数は $C(\Omega)$ で稠密なので，$\mu_n^+$ は弱収束する．極限 $\mu^+$ は Gibbs 測度であり（\chref{ch:50} 定理~\ref{thm:50-existence}），立方体 $\Lambda_n$ を平行移動しても，前後の大きさの $\Lambda_m$ ではさめば極限は変わらないので，並進不変である．Gibbs 測度 $\mu$ については $\mu(f)=\int\gamma_{\Lambda_n}(f)\,\dd\mu\le\mu_n^+(f)\to\mu^+(f)$．$-$ 境界条件も同様である．
+
+(2) 一意ならば $\mu^+=\mu^-$ である．逆に $\mu^+(\sigma_0)=\mu^-(\sigma_0)$ とする．有限集合 $A$ について $g\defeq\frac12\sum_{x\in A}\sigma_x-f_A$ は増加関数である（一つの $\sigma_x$ を $-1$ から $+1$ に変えると，第 1 項は $1$ 増え，$f_A$ の増加は $1$ 以下）．よって (1) の $\mu^-(g)\le\mu^+(g)$ と並進不変性から
+\[
+0\le\mu^+(f_A)-\mu^-(f_A)\le\frac12\sum_{x\in A}\bigl(\mu^+(\sigma_x)-\mu^-(\sigma_x)\bigr)=0
+\]
+となり，$\mu^+=\mu^-$ である．(1) から，どの Gibbs 測度もこれに等しい．$h=0$ では反転対称性から $\mu^-(\sigma_0)=-\mu^+(\sigma_0)$ である．
+\end{proof}
+
 \begin{definition}[臨界逆温度と自発磁化]\label{def:51-critical}
 \index{じはつじか@自発磁化}\index{りんかいぎゃくおんど@臨界逆温度}%
-$d\ge2$ の最近接 Ising 模型（外場 $0$）について，$m^*(\beta)\defeq\lim_n\mu_n^+(\sigma_0)$（\textbf{自発磁化}；Griffiths 不等式により $n$ について単調減少なので極限が存在する）とし，
+$d\ge2$ の最近接 Ising 模型（外場 $0$）について，$m^*(\beta)\defeq\mu^+(\sigma_0)=\lim_n\mu_n^+(\sigma_0)$ を\textbf{自発磁化}といい，
 \[
 \beta_c\defeq\inf\{\beta\st m^*(\beta)>0\}
 \]
-を\textbf{臨界逆温度}という．Griffiths 不等式から $m^*$ は $\beta$ について単調増加（$\beta J$ についての単調性）で，Peierls の定理から $\beta_c<\infty$，Dobrushin の一意性定理（\chref{ch:50} 定理~\ref{thm:50-dobrushin}）から $\beta_c>0$．
+を\textbf{臨界逆温度}という．
 \end{definition}
-\begin{proof}[単調性の証明]
-$\Lambda_n\subset\Lambda_{n+1}$ について，$\mu_n^+$ は $\Lambda_{n+1}$ の模型で $\Lambda_{n+1}\setminus\Lambda_n$ の境界サイトに無限大の外場を加えたもの（極限）とみなせ，Griffiths 不等式から $\mu_{n+1}^+(\sigma_0)\le\mu_n^+(\sigma_0)$．$\beta$ についても同様に $\mu_n^+(\sigma_0)$ は結合定数 $\beta J$ と境界の外場 $\beta J\cdot\#$ について単調増加．
-\end{proof}
+
+$\mu_n^+(\sigma_0)$ は，Griffiths 不等式により結合定数 $\beta J$ と境界の外場 $\beta J\cdot\#\{y\notin\Lambda_n\st|x-y|=1\}$ について増加するので，$m^*$ は $\beta$ について増加する．したがって命題~\ref{prop:51-plus-minus}(2) から，$\beta<\beta_c$ では Gibbs 測度は一意で，$\beta>\beta_c$ では相転移が起こる（\chref{ch:50} 定義~\ref{def:50-phase-transition}）．Peierls の定理（定理~\ref{thm:51-peierls}）から $\beta_c<\infty$ であり，高温での一意性（\chref{ch:50} 命題~\ref{prop:50-dobrushin-estimate}）から $\beta_c>0$ である．
 
 \begin{theorem}[鋭い相転移]\label{thm:51-sharp}
-\RLabel{引用}\cite{T06}（Aizenman--Barsky--Fernández 1987；Duminil-Copin--Tassion 2016 による簡潔な証明）．$d\ge2$ の最近接 Ising 模型について：
-\begin{enumerate}
+\RLabel{引用}\cite{T06} 定理 2.12（$q=2$ の場合；Ising 模型では Aizenman--Barsky--Fernández 1987 が最初に証明した）．$d\ge2$ の最近接 Ising 模型について：
+\begin{enumerate}[label=(\arabic*)]
 \item $\beta<\beta_c$ ならば，相関は指数的に減衰する：$c,C>0$ があって $\langle\sigma_0\sigma_x\rangle\le Ce^{-c|x|}$（一意な Gibbs 測度について）．
-\item $\beta>\beta_c$ ならば $m^*(\beta)\ge\sqrt{\frac{\beta^2-\beta_c^2}{\beta^2}}$（平均場の下界；特に $\beta_c<\beta<2\beta_c$ で $m^*(\beta)\ge c\,(\beta-\beta_c)^{1/2}$ となる定数 $c>0$ がある）．
+\item 任意の $\beta_1>\beta_c$ について $c>0$ があって，$\beta_c<\beta\le\beta_1$ ならば $m^*(\beta)\ge c\,(\beta-\beta_c)$．
 \end{enumerate}
 \end{theorem}
 
 \begin{remark}
-定理~\ref{thm:51-sharp} の (1) は，高温相全体で（Dobrushin の条件が成り立つ高温だけでなく臨界点まで）相関が速く減衰することを主張し，「中間相」が存在しないことを示す．臨界点 $\beta=\beta_c$ での振る舞いは別問題で，$d=2$ と $d\ge4$ では $m^*(\beta_c)=0$（相転移は連続）が知られている（\RLabel{引用}\cite{T06}）．$d=3$ でも $m^*(\beta_c)=0$ は Aizenman--Duminil-Copin--Sidoravicius（2015）により示された．
+定理~\ref{thm:51-sharp}(1) により，相関は，Dobrushin の条件が成り立つ高温に限らず $\beta<\beta_c$ の全体で指数的に減衰し，「中間相」は存在しない．(2) については，より強い平均場の下界 $m^*(\beta)\ge\sqrt{1-\beta_c^2/\beta^2}$ が知られている（\RLabel{引用}Duminil-Copin--Tassion 2016）．臨界点での振る舞いは別の問題で，$m^*(\beta_c)=0$（相転移は連続で，$\beta_c$ でも Gibbs 測度は一意）であることが示されている（\RLabel{引用}\cite{T06}；$d=2$ は命題 4.1，$d\ge3$ は定理 4.4，$d=3$ を含む証明は Aizenman--Duminil-Copin--Sidoravicius 2015）．
 \end{remark}
