@@ -6,7 +6,7 @@
 H^1(\Omega)\defeq\{u\in L^2(\Omega)\st\partial_ju\in L^2(\Omega)\ (1\le j\le n)\},\\
 \ip uv_{H^1}\defeq\ip uv+\sum_{j=1}^n\ip{\partial_ju}{\partial_jv}
 \end{gather*}
-（微分は超関数の意味，\chref{ch:13}）．$C_c^\infty(\Omega)$ の $H^1(\Omega)$ における閉包を $H^1_0(\Omega)$ と書く（「境界で $0$」の弱い定式化）．
+（微分は超関数の意味，\chref{ch:13}）．$C_c^\infty(\Omega)$ の $H^1(\Omega)$ における閉包は，元を $\Omega$ の外で $0$ に延長すれば定義~\ref{def:13-H10} の $H^1_0(\Omega)$ にほかならない．$u\in H^1_0(\Omega)$ は「境界で $0$」という条件の弱い形である（区間の場合は \chref{ch:12} 演習~\ref{ex:12-s4-dirichlet}）．
 \end{definition}
 
 \begin{proposition}\label{prop:14-H1}
@@ -42,24 +42,29 @@ $\Omega$ を有界開集合，$a^{ij}\in L^\infty(\Omega)$（実数値）が一�
 \[
 \sum_{i,j}\int_\Omega a^{ij}\,\overline{\partial_iv}\,\partial_ju\,\dd x+\int_\Omega c\,\bar vu\,\dd x=\int_\Omega\bar vf\,\dd x\qquad(\forall v\in H^1_0(\Omega))
 \]
-を満たす $u\in H^1_0(\Omega)$（境界値問題 $-\sum\partial_i(a^{ij}\partial_ju)+cu=f$ に境界条件 $u|_{\partial\Omega}=0$ の弱定式化 $u\in H^1_0(\Omega)$ を課した \textbf{Dirichlet 問題}\index{Dirichletもんだい@Dirichlet 問題}の\textbf{弱解}\index{じゃくかい@弱解}）がただ一つ存在し，$\norm u_{H^1}\le C\norm f_{L^2}$．
+を満たす $u\in H^1_0(\Omega)$（\textbf{Dirichlet 問題}\index{Dirichletもんだい@Dirichlet 問題} $-\sum\partial_i(a^{ij}\partial_ju)+cu=f$，$u|_{\partial\Omega}=0$ の\textbf{弱解}\index{じゃくかい@弱解}）がただ一つ存在し，$\norm u_{H^1}\le C\norm f_{L^2}$．
 \end{theorem}
 \begin{proof}
-左辺を $a(v,u)$ とおくと有界性は Cauchy--Schwarz の不等式から明らかである．$\xi=\eta+\ii\zeta$（$\eta,\zeta\in\R^n$）について，$a^{ij}$ が実数値なので $\Re\sum a^{ij}\bar\xi_i\xi_j=\sum a^{ij}(\eta_i\eta_j+\zeta_i\zeta_j)\ge\theta|\xi|^2$（虚部に入る項 $\ii\sum a^{ij}(\eta_i\zeta_j-\zeta_i\eta_j)$ は純虚数）である．よって $\Re a(u,u)\ge\theta\norm{\nabla u}_{L^2}^2\ge\frac{\theta}{1+4R^2}\norm u_{H^1}^2$（補題~\ref{lem:14-poincare}，$\Omega$ は有界なのである幅 $2R$ の帯に含まれる）．右辺 $v\mapsto\ip vf_{L^2}$ は $H^1_0(\Omega)$ 上の有界共役線形汎関数なので，定理~\ref{thm:14-lax-milgram} を適用する．
+左辺を $a(v,u)$ とおくと有界性は Cauchy--Schwarz の不等式から明らかである．$\xi=\eta+\ii\zeta$（$\eta,\zeta\in\R^n$）について，$a^{ij}$ が実数値なので $\Re\sum a^{ij}\bar\xi_i\xi_j=\sum a^{ij}(\eta_i\eta_j+\zeta_i\zeta_j)\ge\theta|\xi|^2$ である．よって $\Re a(u,u)\ge\theta\norm{\nabla u}_{L^2}^2\ge\frac{\theta}{1+4R^2}\norm u_{H^1}^2$（補題~\ref{lem:14-poincare}，$\Omega$ は有界なので，幅 $2R$ のある帯に含まれる）．右辺 $v\mapsto\ip vf_{L^2}$ は $H^1_0(\Omega)$ 上の有界共役線形汎関数なので，定理~\ref{thm:14-lax-milgram} を適用する．
 \end{proof}
 
+\begin{remark}[Dirichlet 原理]\label{rem:14-dirichlet-principle}
+\index{Dirichletげんり@Dirichlet 原理}%
+$a^{ij}=a^{ji}$ ならば，定理の左辺を $a(v,u)$ と書くとき，弱解 $u$ は $H^1_0(\Omega)$ 上で $J(v)\defeq\frac12a(v,v)-\Re\ip vf$ を最小にするただ一つの元である．実際，$a(u,w)=\overline{a(w,u)}$ なので $J(u+w)-J(u)=\frac12a(w,w)>0$（$w\ne0$）である．
+\end{remark}
+
 \begin{corollary}[有界領域の Dirichlet Laplacian]\label{cor:14-dirichlet-laplacian}
-\index{Dirichlet Laplacian@Dirichlet Laplacian}%
+\index{DirichletLaplacian@Dirichlet Laplacian}%
 $R>0$ とし，$\Omega\subset\{x\st|x_1|<R\}$ を空でない有界開集合とする．$C_c^\infty(\Omega)$ 上の $-\Delta$ の Friedrichs 拡張（\chref{ch:12} 定理~\ref{thm:12-friedrichs}）$-\Delta_D$ は，形式定義域 $H^1_0(\Omega)$ をもつ自己共役作用素で，$-\Delta_D\ge(4R^2)^{-1}$．さらに $-\Delta_D$ のレゾルベントはコンパクトであり，固有値 $0<\lambda_1\le\lambda_2\le\cdots\to\infty$（多重度込み）と，固有関数からなる $L^2(\Omega)$ の正規直交基底をもつ．
 \end{corollary}
 \begin{proof}
-$\ip\varphi{-\Delta\varphi}+\norm\varphi^2=\norm\varphi^2_{H^1}$ なので形式ノルムによる完備化は $H^1_0(\Omega)$ である．下界は補題~\ref{lem:14-poincare} による．$(-\Delta_D+1)^{-1}$ は \chref{ch:12} 定理~\ref{thm:12-friedrichs} の証明の $B$ にあたり，$L^2(\Omega)\to H^1_0(\Omega)$ の有界作用素である．Rellich の定理（定理~\ref{thm:13-rellich}）によりこれは $L^2(\Omega)$ 上のコンパクトな自己共役作用素で，単射かつ $L^2(\Omega)\ne\{0\}$ なので \chref{ch:09} 定理~\ref{thm:09-compact-spectral} を適用すると，$(-\Delta_D+1)^{-1}$ の固有値 $\mu_k\downarrow0$ と固有関数の正規直交基底を得る（核は $\{0\}$ なので固有関数は基底をなし，$L^2(\Omega)$ は無限次元なので固有値は無限個である）．$-\Delta_D$ の固有値は $\lambda_k=\mu_k^{-1}-1\ge(4R^2)^{-1}>0$ で $\lambda_k\to\infty$．
+$\ip\varphi{-\Delta\varphi}+\norm\varphi^2=\norm\varphi^2_{H^1}$ なので形式ノルムによる完備化は $H^1_0(\Omega)$ である．下界は補題~\ref{lem:14-poincare} による．$(-\Delta_D+1)^{-1}$ は \chref{ch:12} 定理~\ref{thm:12-friedrichs} の証明の $B$ にあたり，$L^2(\Omega)\to H^1_0(\Omega)$ の有界作用素である．Rellich の定理（定理~\ref{thm:13-rellich}）によりこれは $L^2(\Omega)$ 上のコンパクトな正の自己共役作用素である．核は $\{0\}$ で $L^2(\Omega)$ は無限次元なので，\chref{ch:09} 定理~\ref{thm:09-compact-spectral} により固有値 $\mu_k\downarrow0$ と固有関数の正規直交基底を得る．$-\Delta_D$ の固有値は $\lambda_k=\mu_k^{-1}-1\ge(4R^2)^{-1}>0$ で $\lambda_k\to\infty$．
 \end{proof}
 
 \subsection*{\S\ref{sec:14-1} の演習}
 
 \begin{exercise}\label{ex:14-s1-neumann}
-$\Omega$ を有界開集合とすると，$f\in L^2(\Omega)$ に対し $\int_\Omega(\overline{\nabla v}\cdot\nabla u+\bar vu)=\int_\Omega\bar vf$（$\forall v\in H^1(\Omega)$）を満たす $u\in H^1(\Omega)$ がただ一つ存在することを示せ（$-\Delta u+u=f$ に斉次境界条件 $\partial_\nu u|_{\partial\Omega}=0$ を課す \textbf{Neumann 問題}\index{Neumannもんだい@Neumann 問題}の弱解：形式的な部分積分 $\int_\Omega\overline{\nabla v}\cdot\nabla u=-\int_\Omega\bar v\Delta u+\int_{\partial\Omega}\bar v\,\partial_\nu u$ で境界上の値が自由な試験関数 $v\in H^1(\Omega)$ をとる定式化）．
+$\Omega$ を有界開集合とすると，$f\in L^2(\Omega)$ に対し $\int_\Omega(\overline{\nabla v}\cdot\nabla u+\bar vu)=\int_\Omega\bar vf$（$\forall v\in H^1(\Omega)$）を満たす $u\in H^1(\Omega)$ がただ一つ存在することを示せ（$-\Delta u+u=f$ に斉次境界条件 $\partial_\nu u|_{\partial\Omega}=0$ を課す \textbf{Neumann 問題}\index{Neumannもんだい@Neumann 問題}の弱解である：試験関数 $v\in H^1(\Omega)$ の境界上の値は自由なので，形式的な部分積分 $\int_\Omega\overline{\nabla v}\cdot\nabla u=-\int_\Omega\bar v\Delta u+\int_{\partial\Omega}\bar v\,\partial_\nu u$ から境界条件が出る）．
 \end{exercise}
 \begin{solution}
 左辺は $H^1(\Omega)$ の内積そのものであり，右辺は $H^1(\Omega)$ 上の有界共役線形汎関数である．よって Riesz の表現定理（あるいは Lax--Milgram の定理~\ref{thm:14-lax-milgram}，$\alpha=M=1$）から一意存在が従う．
