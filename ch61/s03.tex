@@ -1,7 +1,9 @@
 \section{角運動量の合成と Clebsch--Gordan 分解}\label{sec:61-3}
 
+二つの角運動量の合成は，表現のテンソル積 $D^j\otimes D^k$ の既約分解である．この分解は指標を用いて \chref{ch:23} 定理~\ref{thm:23-su2}(4) で示した．ここでは $J_3$ の固有値（重み）を数えて同じ分解を導き，既約成分の基底を具体的に求める．
+
 \begin{lemma}[重みによる表現の決定]\label{lem:61-weights}
-$\SU(2)$ の有限次元ユニタリ表現 $V$ について，$n_V(m)\defeq\dim\ker(J_3-m)$（重み $m$ の重複度）とおく．$V\cong\bigoplus_jc_jD^j$ ならば $c_j=n_V(j)-n_V(j+1)$．特に，重みの重複度が等しい二つの表現は同値である．
+$\SU(2)$ の有限次元ユニタリ表現 $V$ について，$n_V(m)\defeq\dim\ker(J_3-m)$（重み $m$ の重複度）とおく．$V\cong\bigoplus_jc_jD^j$ ならば $c_j=n_V(j)-n_V(j+1)$．とくに，重みの重複度が等しい二つの表現は同値である．
 \end{lemma}
 \begin{proof}
 定理~\ref{thm:61-ladder} により $D^j$ の重みは $-j,\dots,j$ でそれぞれ重複度 $1$ なので，$n_V(m)=\sum_{j\ge|m|,\ j-m\in\Z}c_j$．$m\ge0$ について $n_V(m)-n_V(m+1)=c_m$．
@@ -14,130 +16,117 @@ D^j\otimes D^k\cong D^{|j-k|}\oplus D^{|j-k|+1}\oplus\cdots\oplus D^{j+k}.
 \]
 \end{theorem}
 \begin{proof}
-$D^j\otimes D^k$ の $J_3=J_3^{(1)}\otimes1+1\otimes J_3^{(2)}$ の重み $M$ の固有空間は $\{\ket{j,m}\otimes\ket{k,n}\st m+n=M\}$ で張られ，その次元は
-\[
-n(M)=\#\{(m,n)\st|m|\le j,\ |n|\le k,\ m+n=M\}
-\]
-である．$j\ge k$ としてよい．$M\ge0$, $M-(j+k)\in\Z$ について，$n$ は $\max(-k,M-j)\le n\le\min(k,M+j)=k$ を動くので，$n(M)=k-\max(-k,M-j)+1$，すなわち $M\le j-k$ ならば $2k+1$，$j-k\le M\le j+k$ ならば $j+k-M+1$．よって $n(M)-n(M+1)$ は $j-k\le M\le j+k$ で $1$，$M<j-k$ で $0$．補題~\ref{lem:61-weights} から結論が従う．
+$j\ge k$ としてよい．$J_3=J_3^{(1)}\otimes1+1\otimes J_3^{(2)}$ の重み $M$ の固有空間は $m+n=M$ である $\ket{j,m}\otimes\ket{k,n}$ で張られる．$M\ge0$, $M-(j+k)\in\Z$ のとき $n$ は $\max(-k,M-j)\le n\le k$ を動くので，重複度 $n(M)$ は $M\le j-k$ ならば $2k+1$，$j-k\le M\le j+k$ ならば $j+k-M+1$ である（図~\ref{fig:61-cg-e1}(a)）．よって $n(M)-n(M+1)$ は $j-k\le M\le j+k$ で $1$，$0\le M<j-k$ で $0$ であり，補題~\ref{lem:61-weights} から結論が従う．
 \end{proof}
 
 \begin{definition}[Clebsch--Gordan 係数]\label{def:61-cg-coeff}
 \index{Clebsch-Gordanけいすう@Clebsch--Gordan 係数}%
-定理~\ref{thm:61-clebsch-gordan} の同型により，$D^l$ 成分の標準基底 $\ket{l,M}$（定理~\ref{thm:61-ladder} の意味で）を
+$D^j\otimes D^k$ の $D^l$ 成分の標準基底 $\ket{l,M}$（定理~\ref{thm:61-ladder}）を
 \[
 \ket{l,M}=\sum_{m+n=M}\langle j,m;k,n|l,M\rangle\,\ket{j,m}\otimes\ket{k,n}
 \]
-と展開した係数を \textbf{Clebsch--Gordan 係数}という．位相は $\langle j,j;k,l-j|l,l\rangle>0$ で固定する（Condon--Shortley の規約）．係数は実数で，$\{\ket{l,M}\}$ は $D^j\otimes D^k$ の正規直交基底である．
+と展開した係数を \textbf{Clebsch--Gordan 係数}という．位相は $\langle j,j;k,l-j|l,l\rangle>0$ で固定する（Condon--Shortley の規約）．すべての $l,M$ についての $\ket{l,M}$ は $D^j\otimes D^k$ の正規直交基底である．
 \end{definition}
-
-\begin{example}[2 つのスピン $\frac12$]\label{ex:61-two-spins}
-$D^{1/2}\otimes D^{1/2}\cong D^0\oplus D^1$．$\uparrow\defeq\ket{\frac12,\frac12}$，$\downarrow\defeq\ket{\frac12,-\frac12}$ と書くと，最高重みベクトル $\ket{1,1}=\uparrow\uparrow$ に $J_-=J_-^{(1)}+J_-^{(2)}$ を作用させて
+位相の規約が意味をもち，係数が実数になることを確かめる．$\ket{l,l}=\sum_mc_m\ket{j,m}\otimes\ket{k,l-m}$（$\max(-j,l-k)\le m\le j$）とおき，$J_+\ket{l,l}=0$ の $\ket{j,m+1}\otimes\ket{k,l-m}$ の係数をとると
 \[
-\ket{1,0}=\tfrac1{\sqrt2}(\uparrow\downarrow+\downarrow\uparrow),\qquad\ket{1,-1}=\downarrow\downarrow,\qquad\ket{0,0}=\tfrac1{\sqrt2}(\uparrow\downarrow-\downarrow\uparrow)
+\sqrt{(j-m)(j+m+1)}\,c_m+\sqrt{(k+l-m)(k-l+m+1)}\,c_{m+1}=0
 \]
-（$\ket{0,0}$ は $\ket{1,0}$ に直交する重み $0$ のベクトル）．三重項は交換について対称，一重項は反対称である．$\boldsymbol S^{(1)}\cdot\boldsymbol S^{(2)}=\frac12(\boldsymbol J^2-\frac32)$ は三重項上で $\frac14$，一重項上で $-\frac34$ である．これは化学結合（Heitler--London）や磁性の交換相互作用の起源である．
+で，和の範囲の $m<j$ では，$|j-k|\le l$ により根号の中はどちらも正である．よってすべての $c_m$ は $c_j$ の $0$ でない実数倍であり，$c_j\ne0$ なので，$c_j>0$ にとれば $c_m$ は実数になる．$J_-$ の行列要素は実数なので，$\ket{l,M}$（$M<l$）の係数も実数である．
+
+\begin{example}[二つのスピン $\frac12$]\label{ex:61-two-spins}
+$D^{1/2}\otimes D^{1/2}\cong D^0\oplus D^1$．${\uparrow}\defeq\ket{\frac12,\frac12}$，${\downarrow}\defeq\ket{\frac12,-\frac12}$ と書くと，最高重みベクトル $\ket{1,1}={\uparrow\uparrow}$ に $J_-=J_-^{(1)}+J_-^{(2)}$ を作用させて
+\[
+\ket{1,0}=\tfrac1{\sqrt2}(\uparrow\downarrow+\downarrow\uparrow),\qquad\ket{1,-1}={\downarrow\downarrow},\qquad\ket{0,0}=\tfrac1{\sqrt2}(\uparrow\downarrow-\downarrow\uparrow)
+\]
+を得る（$\ket{0,0}$ は $\ket{1,0}$ に直交する重み $0$ のベクトル）．三重項は交換について対称，一重項は反対称である．$\boldsymbol S^{(1)}\cdot\boldsymbol S^{(2)}=\frac12(\boldsymbol J^2-\frac32)$ は三重項上で $\frac14$，一重項上で $-\frac34$ である．二つの電子の状態は交換について反対称なので，スピン部分が一重項か三重項かで空間部分の対称性が決まり，スピンによらない Coulomb 斥力のもとでも二つの準位のエネルギーに差が生じる．この差は $\boldsymbol S^{(1)}\cdot\boldsymbol S^{(2)}$ に比例する項で表せる（交換相互作用；後の \chref{ch:61} 例~\ref{ex:61-he-exchange}）．
+\end{example}
+
+\begin{example}[軌道角運動量とスピン $\frac12$ の合成]\label{ex:61-spin-orbit}
+$\mathcal Y_l\otimes\C^2\cong D^l\otimes D^{1/2}$ は，$l\ge1$ ならば $j=l\pm\frac12$ の成分の直和，$l=0$ ならば $j=\frac12$ の成分だけである．$\boldsymbol L\cdot\boldsymbol S=\frac12(\boldsymbol J^2-\boldsymbol L^2-\boldsymbol S^2)$ は $j=l+\frac12$ で $\frac l2$，$j=l-\frac12$ で $-\frac{l+1}2$ なので，$\boldsymbol\sigma\cdot\boldsymbol L+\mathbf 1=2\boldsymbol L\cdot\boldsymbol S+\mathbf 1$ の固有値は $\pm(j+\frac12)$（複号は $j=l\pm\frac12$ の順）である．これは微細構造（後の \chref{ch:61} 命題~\ref{prop:61-fine-structure}）と Dirac 作用素の部分波分解（\chref{ch:66b}）で使う．
 \end{example}
 
 \begin{definition}[既約球面テンソル演算子]\label{def:61-spherical-tensor}
 \index{きやくきゅうめんてんそるえんざんし@既約球面テンソル演算子}%
-$\SU(2)$ のユニタリ表現 $U$（生成子 $J_1,J_2,J_3$，$J_\pm\defeq J_1\pm\ii J_2$）を担う Hilbert 空間 $\Hil$ 上で，階数 $k\in\frac12\N$ の\textbf{既約球面テンソル演算子}とは，$2k+1$ 個の線形作用素の族 $\{T^{(k)}_q\}_{q=-k}^k$ であって，共通不変稠密定義域上で回転共変性
+$\SU(2)$ のユニタリ表現 $U$（生成子 $J_1,J_2,J_3$）を担う Hilbert 空間 $\Hil$ 上で，階数 $k\in\frac12\N$ の\textbf{既約球面テンソル演算子}とは，稠密な部分空間 $\mathcal D\subset\Hil$（$U(g)\mathcal D=\mathcal D$）を共通の定義域とする $2k+1$ 個の線形作用素の族 $\{T^{(k)}_q\}_{q=-k}^k$ であって，$\mathcal D$ 上で回転共変性
 \[
 U(g)T^{(k)}_q U(g)^{-1}=\sum_{q'=-k}^k D^{(k)}_{q'q}(g)\,T^{(k)}_{q'}\qquad(\forall g\in\SU(2))
 \]
-（微分形 $[J_3,T^{(k)}_q]=qT^{(k)}_q$，$[J_\pm,T^{(k)}_q]=\sqrt{(k\mp q)(k\pm q+1)}\,T^{(k)}_{q\pm 1}$）を満たすものをいう．
+を満たすものをいう（$D^{(k)}_{q'q}$ は $D^k$ の標準基底に関する行列成分）．$\mathcal D$ に含まれる有限次元の不変部分空間の上では，これは微分形 $[J_3,T^{(k)}_q]=qT^{(k)}_q$，$[J_\pm,T^{(k)}_q]=\sqrt{(k\mp q)(k\pm q+1)}\,T^{(k)}_{q\pm 1}$ と同値である．
 \end{definition}
 
-\begin{example}[球面テンソル演算子の基本例]
-\begin{enumerate}
-\item 階数 $k=0$（スカラー）：回転不変な作用素 $S$（$[J_a,S]=0$）は $T^{(0)}_0=S$．
+\begin{example}[球面テンソル演算子の基本例]\label{ex:61-tensor-operators}
+\begin{enumerate}[label=(\arabic*)]
+\item 階数 $k=0$（スカラー）：回転不変な作用素 $S$（$[J_a,S]=0$）について $T^{(0)}_0=S$ とする．
 \item 階数 $k=1$（ベクトル演算子）：$[J_a,V_b]=\ii\epsilon_{abc}V_c$ を満たす $\boldsymbol V=(V_1,V_2,V_3)$ に対し，球面成分
 \[
 V^{(1)}_{\pm 1}\defeq\mp\frac{1}{\sqrt 2}(V_1\pm\ii V_2),\qquad V^{(1)}_0\defeq V_3
 \]
-は $[J_3,V^{(1)}_q]=qV^{(1)}_q$ かつ $[J_+,V^{(1)}_{-1}]=\sqrt2\,V^{(1)}_0$，$[J_+,V^{(1)}_0]=\sqrt2\,V^{(1)}_{+1}$ を満たす（位置 $\boldsymbol Q$，運動量 $\boldsymbol P$，角運動量 $\boldsymbol J$ など）．
-\item 階数 $k=2$（電気四重極テンソル）：球面調和関数を用いて $Q^{(2)}_q\defeq r^2\sqrt{\frac{4\pi}{5}}\,Y_{2q}(\omega)$ とおくと，$Q^{(2)}$ は階数 $2$ の既約球面テンソル演算子である．
+は $[J_3,V^{(1)}_q]=qV^{(1)}_q$ かつ $[J_+,V^{(1)}_{-1}]=\sqrt2\,V^{(1)}_0$，$[J_+,V^{(1)}_0]=\sqrt2\,V^{(1)}_{+1}$ を満たす．位置 $\boldsymbol x$，運動量 $\boldsymbol p$，軌道角運動量 $\boldsymbol L$，スピン $\boldsymbol S$，全角運動量 $\boldsymbol J=\boldsymbol L+\boldsymbol S$ は，$\boldsymbol J$ についてのベクトル演算子である．
+\item 関数の乗法作用素：$Y_{kq}$ は $D^k$ の標準基底なので，$L^2(\R^3)$ 上で $r^k\sqrt{\frac{4\pi}{2k+1}}\,Y_{kq}(\omega)$ を掛ける作用素は階数 $k$ の既約球面テンソル演算子である．$k=1$ では例~\ref{ex:61-y1-parity} により位置 $\boldsymbol x$ の球面成分 $x^{(1)}_q$ になる．$k=2$ のものを $Q^{(2)}_q$ と書く（電気四重極テンソル）．
 \end{enumerate}
 \end{example}
 
 \begin{theorem}[Wigner--Eckart の定理]\label{thm:61-wigner-eckart}
 \index{Wigner-Eckartのていり@Wigner--Eckart の定理}\index{せんたくそく@選択則}%
-$\SU(2)$ のユニタリ表現 $\Hil$ の既約分解において，$j,j'$ 型の既約部分空間の正規直交基底を $\{|\alpha,j,m\rangle\}_{m=-j}^j$，$\{|\alpha',j',m'\rangle\}_{m'=-j'}^{j'}$ とする（$\alpha,\alpha'$ は多重度を区別する量子数）．階数 $k$ の既約球面テンソル演算子 $T^{(k)}_q$ の行列要素は
+$\SU(2)$ のユニタリ表現 $\Hil$ の既約分解において，$D^j$, $D^{j'}$ と同値な既約部分空間の標準基底を $\{|\alpha,j,m\rangle\}_{m=-j}^j$，$\{|\alpha',j',m'\rangle\}_{m'=-j'}^{j'}$ とする（$\alpha,\alpha'$ は同値な成分を区別する量子数）．階数 $k$ の既約球面テンソル演算子 $T^{(k)}_q$ の定義域 $\mathcal D$ が $|\alpha,j,m\rangle$ を含むならば，行列要素は
 \[
 \langle\alpha',j',m'|T^{(k)}_q|\alpha,j,m\rangle=\langle j,m;k,q|j',m'\rangle\,\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle
 \]
-と，Clebsch--Gordan 係数と $m,m',q$ によらない換算行列要素 $\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\in\C$ の積に分解される．特に $|j-k|\le j'\le j+k$ かつ $m'=m+q$ でなければ行列要素は $0$ である（\textbf{選択則}）．
+のように，Clebsch--Gordan 係数と，$m,m',q$ によらない換算行列要素 $\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\in\C$ との積に分解される．とくに $|j-k|\le j'\le j+k$ かつ $m'=m+q$ でなければ行列要素は $0$ である（\textbf{選択則}）．
 \end{theorem}
 \begin{proof}
-$V_{\alpha,j}\defeq\spn\{|\alpha,j,m\rangle\st\abs{m}\le j\}\cong D^j$ とし，抽象表現 $D^k$ の標準基底を $\{|k,q\rangle\}_{q=-k}^k$ とおく．線形写像 $\Phi\colon V_{\alpha,j}\otimes D^k\to\Hil$ を
+$V\defeq\spn\{|\alpha,j,m\rangle\}$，$V'\defeq\spn\{|\alpha',j',m'\rangle\}$ とし，$D^k$ の標準基底を $|k,q\rangle$ と書く．線形写像 $\Phi\colon V\otimes D^k\to\Hil$ を $\Phi(|\alpha,j,m\rangle\otimes|k,q\rangle)\defeq T^{(k)}_q|\alpha,j,m\rangle$ で定める．$v\in V$ について，共変性から
 \[
-\Phi\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)\defeq T^{(k)}_q|\alpha,j,m\rangle
+U(g)T^{(k)}_qv=\sum_{q'}D^{(k)}_{q'q}(g)\,T^{(k)}_{q'}U(g)v=\Phi\bigl(U(g)v\otimes D^k(g)|k,q\rangle\bigr)
 \]
-で定める．$T^{(k)}$ の共変性より，任意の $a\in\{1,2,3\}$ に対して
-\begin{align*}
-J_a\Phi\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)
-&= [J_a,T^{(k)}_q]|\alpha,j,m\rangle+T^{(k)}_q(J_a|\alpha,j,m\rangle) \\
-&= \Phi\Bigl(\bigl(J_a^{(j)}\otimes I+I\otimes J_a^{(k)}\bigr)\bigl(|\alpha,j,m\rangle\otimes|k,q\rangle\bigr)\Bigr)
-\end{align*}
-が成り立つため，$\Phi$ は $\SU(2)$ 絡み合い写像である．$V_{\alpha',j'}\defeq\spn\{|\alpha',j',m'\rangle\}$ への直交射影 $\Pi_{\alpha',j'}\colon\Hil\to V_{\alpha',j'}$ も $\SU(2)$ と可換であるから，合成 $\Psi\defeq\Pi_{\alpha',j'}\circ\Phi\colon V_{\alpha,j}\otimes D^k\to V_{\alpha',j'}$ は $\SU(2)$ 絡み合い写像となる．
+なので，$\Phi$ は絡作用素である．$V'$ への直交射影 $\Pi$ も表現と可換なので，$\Psi\defeq\Pi\Phi\colon V\otimes D^k\to V'$ は絡作用素である．
 
-定理~\ref{thm:61-clebsch-gordan}（Clebsch--Gordan 分解）により $V_{\alpha,j}\otimes D^k=\bigoplus_{J=\abs{j-k}}^{j+k}W_J$（$W_J\cong D^J$）と直交直和分解され，各 $W_J$ の標準基底は $|J,M\rangle_{\mathrm{CG}}=\sum_{m,q}\langle j,m;k,q|J,M\rangle\,|\alpha,j,m\rangle\otimes|k,q\rangle$ で与えられる（定義~\ref{def:61-cg-coeff}）．Schur の補題（\chref{ch:23} 定理~\ref{thm:23-schur}）を制限 $\Psi|_{W_J}\colon W_J\to V_{\alpha',j'}$ に適用すると：
-\begin{enumerate}
-\item $J\neq j'$ のときは $D^J\not\cong D^{j'}$ より $\Psi|_{W_J}=0$．
-\item $J=j'$（$\abs{j-k}\le j'\le j+k$ のときに限り現れる）では，$W_{j'}$ と $V_{\alpha',j'}$ が同じ既約表現 $D^{j'}$ を担うため，$\Psi\bigl(|j',M\rangle_{\mathrm{CG}}\bigr)=c\,|\alpha',j',M\rangle$ を満たす定数 $c=\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\in\C$（$M$ に無関係）が一意に存在する．
-\end{enumerate}
-逆変換 $|\alpha,j,m\rangle\otimes|k,q\rangle=\sum_{J=\abs{j-k}}^{j+k}\sum_{M=-J}^J\overline{\langle j,m;k,q|J,M\rangle}\,|J,M\rangle_{\mathrm{CG}}$ に $\Psi$ を施し，$\langle\alpha',j',m'|$ と内積をとると（標準の Condon--Shortley 位相規約のもとで Clebsch--Gordan 係数は実数であるから），
+$V\otimes D^k=\bigoplus_{J=|j-k|}^{j+k}W_J$（$W_J\cong D^J$，定理~\ref{thm:61-clebsch-gordan}）とし，$W_J$ の標準基底を $|J,M\rangle$（定義~\ref{def:61-cg-coeff}）とする．Schur の補題（\chref{ch:23} 定理~\ref{thm:23-schur}）により，$J\ne j'$ ならば $\Psi|_{W_J}=0$ であり，$J=j'$ ならば $M$ によらない定数 $c$ について $\Psi|j',M\rangle=c\,|\alpha',j',M\rangle$ である．$\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle\defeq c$ とおく（$W_{j'}$ が現れないときは $0$ とする）．Clebsch--Gordan 係数は実数なので
 \[
-\langle\alpha',j',m'|T^{(k)}_q|\alpha,j,m\rangle
-=\bigl\langle\alpha',j',m'\,\big|\,\Psi(|\alpha,j,m\rangle\otimes|k,q\rangle)\bigr\rangle
-=\langle j,m;k,q|j',m'\rangle\,\langle\alpha',j'\|T^{(k)}\|\alpha,j\rangle
+|\alpha,j,m\rangle\otimes|k,q\rangle=\sum_{J,M}\langle j,m;k,q|J,M\rangle\,|J,M\rangle
 \]
-を得る．選択則 $\abs{j-k}\le j'\le j+k$ と $m'=m+q$ は Clebsch--Gordan 係数の非零条件（定義~\ref{def:61-cg-coeff}）そのものである（\RLabel{引用}\cite{M23}, \cite{Q03}）．
+であり，$\Psi$ を施して $|\alpha',j',m'\rangle$ との内積をとれば主張の等式を得る．選択則は Clebsch--Gordan 係数が $0$ でないための条件である．
 \end{proof}
+換算行列要素の規格化は文献によって異なり，右辺に因子 $1/\sqrt{2j'+1}$ を付けて定義することもある．
 
-\begin{corollary}[射影定理とスピン $1/2$ 粒子の電気四重極モーメント消滅]\label{cor:61-projection-theorem}
+\begin{corollary}[射影定理とスピン $1/2$ 粒子の電気四重極モーメントの消滅]\label{cor:61-projection-theorem}
 \index{しゃえいていり@射影定理}%
-定理~\ref{thm:61-wigner-eckart} の設定のもとで次が成り立つ：
-\begin{enumerate}
-\item （射影定理）$j>0$ とし，$\boldsymbol V$ を任意のベクトル演算子（$k=1$）とする．同一の既約多重項 $V_{\alpha,j}$ 内での行列要素は角運動量 $\boldsymbol J$ に比例する：
+定理~\ref{thm:61-wigner-eckart} の設定のもとで次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item （射影定理）$j>0$ とし，$\boldsymbol V$ を任意のベクトル演算子（$k=1$）とする．同じ既約部分空間 $V_{\alpha,j}\defeq\spn\{|\alpha,j,m\rangle\}$ の中での行列要素は角運動量 $\boldsymbol J$ に比例する：
 \[
-\langle\alpha,j,m'|\boldsymbol V|\alpha,j,m\rangle=\frac{\langle\alpha,j,m|\boldsymbol J\cdot\boldsymbol V|\alpha,j,m\rangle}{\hbar^2 j(j+1)}\,\langle\alpha,j,m'|\boldsymbol J|\alpha,j,m\rangle.
+\langle\alpha,j,m'|\boldsymbol V|\alpha,j,m\rangle=\frac{\langle\alpha,j,m|\boldsymbol J\cdot\boldsymbol V|\alpha,j,m\rangle}{j(j+1)}\,\langle\alpha,j,m'|\boldsymbol J|\alpha,j,m\rangle.
 \]
-（$\hbar=1$ のときは分母の $\hbar^2$ を省く．）
-\item $j=0$ または $j=1/2$ の状態では，任意の階数 $2$ の球面テンソル演算子 $T^{(2)}_q$ の対角行列要素 $\langle\alpha,j,m'|T^{(2)}_q|\alpha,j,m\rangle$ は恒等的に $0$ である．特にスピン $1/2$ の粒子（電子・陽子・中性子や核スピン $1/2$ の原子核など）は静的電気四重極モーメントをもち得ない．
+（通常の単位では分母は $\hbar^2j(j+1)$ である．）
+\item $j=0$ または $j=1/2$ の状態では，任意の階数 $2$ の球面テンソル演算子 $T^{(2)}_q$ の対角行列要素 $\langle\alpha,j,m'|T^{(2)}_q|\alpha,j,m\rangle$ は $0$ である．とくにスピン $1/2$ の粒子（電子・陽子・中性子や核スピン $1/2$ の原子核）は静的な電気四重極モーメントをもたない．
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-\begin{enumerate}
-\item $\boldsymbol V$ と $\boldsymbol J$ はともに階数 $1$ の球面テンソル演算子であるから，定理~\ref{thm:61-wigner-eckart} により両者の $V_{\alpha,j}$ 内行列要素の Clebsch--Gordan 係数部分は共通であり，$\langle\alpha,j,m'|V^{(1)}_q|\alpha,j,m\rangle=c\,\langle\alpha,j,m'|J^{(1)}_q|\alpha,j,m\rangle$ を満たす $m,m',q$ に独立な定数 $c\in\C$ が存在する（ただし $j>0$ より $\boldsymbol J$ の換算行列要素は非零）．任意の成分方向 $a\in\{1,2,3\}$ で線形結合に戻すと $\langle\alpha,j,m'|V_a|\alpha,j,m\rangle=c\,\langle\alpha,j,m'|J_a|\alpha,j,m\rangle$ である．一方，$V_{\alpha,j}$ は $\boldsymbol J$ の作用で閉じているため，$\Pi_{\alpha,j}$ で射影した計算から
+\begin{enumerate}[label=(\arabic*)]
+\item $\boldsymbol V$ と $\boldsymbol J$ はともに階数 $1$ なので，定理~\ref{thm:61-wigner-eckart} の Clebsch--Gordan 係数は共通である．$j>0$ では $\boldsymbol J$ の換算行列要素は $0$ でないから，$m,m',q$ によらない $c\in\C$ があって $\langle\alpha,j,m'|V_a|\alpha,j,m\rangle=c\,\langle\alpha,j,m'|J_a|\alpha,j,m\rangle$（$a=1,2,3$）である．$J_a$ は $V_{\alpha,j}$ を保つので，
 \begin{align*}
 \langle\alpha,j,m|\boldsymbol J\cdot\boldsymbol V|\alpha,j,m\rangle
-&= \sum_{a=1}^3\sum_{m''=-j}^j\langle\alpha,j,m|J_a|\alpha,j,m''\rangle\langle\alpha,j,m''|V_a|\alpha,j,m\rangle \\
-&= c\langle\alpha,j,m|\boldsymbol J^2|\alpha,j,m\rangle = c\,\hbar^2 j(j+1)
+&=\sum_{a,m''}\langle\alpha,j,m|J_a|\alpha,j,m''\rangle\langle\alpha,j,m''|V_a|\alpha,j,m\rangle \\
+&=c\,\langle\alpha,j,m|J^2|\alpha,j,m\rangle=c\,j(j+1).
 \end{align*}
-となり，$c$ が求まる（$\boldsymbol J\cdot\boldsymbol V$ はスカラーなので $m$ にも依存しない）．
-\item 選択則より $j'=j$ かつ $k=2$ が非零となるには $\abs{j-2}\le j\le j+2$ すなわち $j\ge 1$ が必要であり，$j\in\{0,1/2\}$ では必ず $0$ となる．
+\item $j'=j$, $k=2$ の選択則 $\abs{j-2}\le j$ から $j\ge1$ が必要である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[電気双極子遷移の Wigner--Eckart 選択則]\label{ex:61-e1-selection}
-中心力場中のスピンレス粒子（基底状態・励起状態 $\ket{n,l,m}=R_{nl}(r)Y_{lm}(\omega)\in L^2((0,\infty),r^2\dd r)\otimes\mathcal Y_l$）における電気双極子演算子 $\boldsymbol d=q\boldsymbol x$ を考える．前の例（$k=1$）と例~\ref{ex:61-y1-parity} より，位置演算子 $\boldsymbol x$ の球面成分は
-\[
-x^{(1)}_{\pm 1}=\mp\frac{1}{\sqrt 2}(x_1\pm\ii x_2)=r\sqrt{\frac{4\pi}{3}}\,Y_{1,\pm 1}(\omega),\qquad
-x^{(1)}_0=x_3=r\sqrt{\frac{4\pi}{3}}\,Y_{1,0}(\omega)
-\]
-と表される階数 $k=1$ の既約球面テンソル演算子である．定理~\ref{thm:61-wigner-eckart}（Wigner--Eckart の定理）を適用すると
+中心力場の中のスピンをもたない粒子の束縛状態 $\ket{n,l,m}=R_{nl}(r)Y_{lm}(\omega)$（$rR_{nl}Y_{lm}\in L^2(\R^3)$ とする）の間の，電気双極子演算子 $\boldsymbol d=q_{\mathrm e}\boldsymbol x$（$q_{\mathrm e}$ は電荷）の行列要素を考える．$\boldsymbol x$ の球面成分 $x^{(1)}_q$ は階数 $1$ なので（例~\ref{ex:61-tensor-operators}），定理~\ref{thm:61-wigner-eckart} により
 \[
 \langle n',l',m'\vert x^{(1)}_q\vert n,l,m\rangle=\langle l,m;1,q\vert l',m'\rangle\,\langle n',l'\|x^{(1)}\|n,l\rangle
 \]
-となり，直ちに選択則 $\abs{l-1}\le l'\le l+1$（$l'=0\leftarrow l=0$ は禁止）および $\Delta m\defeq m'-m=q\in\{0,\pm 1\}$（直線偏光 $\pi$ 遷移が $q=0$，左右円偏光 $\sigma^\pm$ 遷移が $q=\pm 1$）が導かれる．さらに空間反転 $\Pi\colon\boldsymbol x\mapsto-\boldsymbol x$ のもとで $\Pi x^{(1)}_q\Pi^{-1}=-x^{(1)}_q$ かつ例~\ref{ex:61-y1-parity} より $\Pi\ket{n,l,m}=(-1)^l\ket{n,l,m}$ であるため，
+であり，$\abs{l-1}\le l'\le l+1$ かつ $m'-m=q\in\{0,\pm1\}$ でなければ $0$ である．$q=0$ は $z$ 軸方向の直線偏光（$\pi$ 遷移），$q=\pm1$ は $z$ 軸まわりの円偏光（$\sigma^\pm$ 遷移）にあたる．さらに，空間反転 $\Pi$ について $\Pi x^{(1)}_q\Pi^{-1}=-x^{(1)}_q$，$\Pi\ket{n,l,m}=(-1)^l\ket{n,l,m}$（例~\ref{ex:61-y1-parity}）なので
 \[
 \langle n',l',m'\vert x^{(1)}_q\vert n,l,m\rangle=(-1)^{l'+l+1}\langle n',l',m'\vert x^{(1)}_q\vert n,l,m\rangle
 \]
-が成り立つ．よって $l'=l$ のときは $(-1)^{2l+1}=-1$ により換算行列要素 $\langle n',l\|x^{(1)}\|n,l\rangle=0$ が強制され（パリティ選択則 / Laporte 則），電気双極子遷移の厳密な選択則
+であり，$l'=l$ の行列要素は $0$ である（パリティの選択則）．よって電気双極子遷移の選択則は
 \[
 \Delta l=l'-l=\pm 1,\qquad \Delta m=m'-m\in\{0,\pm 1\}
 \]
-が得られる（ただしスピン軌道結合を含む全角運動量 $\boldsymbol J=\boldsymbol L+\boldsymbol S$ では同一 $j$ 内に異パリティの軌道が混在しうるため $\Delta j\in\{0,\pm 1\}$，$0\not\to 0$ が許される）．
+となる（図~\ref{fig:61-cg-e1}(b)）．スピン軌道相互作用があるときは，全角運動量 $\boldsymbol J=\boldsymbol L+\boldsymbol S$ について $\Delta j\in\{0,\pm1\}$（$j=j'=0$ は除く）とパリティの変化が条件になる．
 \end{example}
 
 \begin{figure}[htbp]
@@ -145,40 +134,48 @@ x^{(1)}_0=x_3=r\sqrt{\frac{4\pi}{3}}\,Y_{1,0}(\omega)
 \begin{tikzpicture}[>=Latex,scale=0.90]
   % (a) 重み格子 D^1 x D^{1/2}
   \begin{scope}
-    \draw[->] (-1.6,0) -- (1.8,0) node[right] {$m$};
-    \draw[->] (0,-1.1) -- (0,1.25) node[above] {$n$};
-    \foreach \m in {-1,0,1}{
-      \foreach \n in {-0.5,0.5}{
-        \fill[blue!75!black] (\m,\n) circle (2.2pt);
+    \begin{scope}[x=1.5cm,y=1.5cm]
+      \draw[->] (-1.45,0) -- (1.8,0) node[right] {$m$};
+      \draw[->] (0,-0.85) -- (0,1.05) node[above] {$n$};
+      % 対角線 m+n = M と，その上の点の数 n(M)
+      \foreach \M/\a/\t/\k in {-1.5/-1.3/{-\tfrac32}/1, -0.5/-1.3/{-\tfrac12}/2, 0.5/-0.3/{\tfrac12}/2, 1.5/0.7/{\tfrac32}/1}{
+        \draw[dashed,red!75!black] (\a,\M-\a) -- (\M+0.9,-0.9);
+        \node[red!75!black,font=\scriptsize] at (\M+0.9,-1.08) {$\t$};
+        \node[red!75!black,font=\scriptsize] at (\M+0.9,-1.35) {$\k$};
       }
-    }
-    % 対角線 m+n = M
-    \draw[dashed,red!75!black] (0.7,0.8) -- (1.3,0.2);
-    \node[red!75!black,right,font=\scriptsize] at (1.10,0.58) {$M=\tfrac32\ (n=1)$};
-    \draw[dashed,red!75!black] (-0.3,0.8) -- (1.3,-0.8) node[right,font=\scriptsize] {$M=\tfrac12\ (n=2)$};
-    \draw[dashed,red!75!black] (-1.3,0.8) -- (0.3,-0.8);
-    \node[red!75!black,font=\scriptsize] at (0.80,-1.05) {$M=-\tfrac12$};
-    \draw[dashed,red!75!black] (-1.3,-0.2) -- (-0.7,-0.8);
-    \node[below,font=\small,align=center] at (0.3,-1.35) {(a) $D^1\otimes D^{1/2}$ の重み格子};
+      \node[left,red!75!black,font=\scriptsize] at (-0.95,-1.08) {$M$};
+      \node[left,red!75!black,font=\scriptsize] at (-0.95,-1.35) {$n(M)$};
+      \foreach \m in {-1,0,1}{
+        \foreach \n in {-0.5,0.5}{
+          \fill[blue!75!black] (\m,\n) circle (2.2pt);
+        }
+      }
+      \foreach \m in {-1,1}{
+        \draw (\m,0.04) -- (\m,-0.04) node[below,font=\scriptsize,inner sep=1.5pt] {$\m$};
+      }
+      \node[above right,font=\scriptsize,inner sep=2pt] at (0.02,0.5) {$\tfrac12$};
+      \node[above right,font=\scriptsize,inner sep=2pt] at (0.02,-0.5) {$-\tfrac12$};
+    \end{scope}
+    \node[below,font=\small] at (0.6,-2.6) {(a) $D^1\otimes D^{1/2}$ の重み格子};
   \end{scope}
-  % (b) E1 選択則 (l=0 <-> l=1)
-  \begin{scope}[xshift=7.8cm,yshift=-0.75cm]
+  % (b) E1 選択則 (l=0 -> l'=1)
+  \begin{scope}[xshift=9.0cm,yshift=-1.1cm]
     % l=0 (m=0)
     \draw[very thick] (-0.45,0) -- (0.45,0);
     \node[left,font=\scriptsize] at (-0.55,0) {$l=0\ (+)$};
     \node[below,font=\scriptsize] at (0,0) {$m=0$};
     % l=1 (m=-1,0,+1)
-    \foreach \x/\m in {-2.1/-1, 0/0, 2.1/+1}{
-      \draw[very thick] (\x-0.4,1.75) -- (\x+0.4,1.75);
-      \node[above,font=\scriptsize] at (\x,1.78) {$m=\m$};
+    \foreach \x/\m in {-2.35/-1, 0/0, 2.35/+1}{
+      \draw[very thick] (\x-0.4,2.1) -- (\x+0.4,2.1);
+      \node[above,font=\scriptsize] at (\x,2.13) {$m'=\m$};
     }
-    \node[left,font=\scriptsize] at (-2.65,1.75) {$l=1\ (-)$};
-    % 許容遷移
-    \draw[<->,very thick,blue!75!black] (0,0.08) -- (0,1.67) node[pos=0.72,right,font=\scriptsize] {$\pi\ (q=0)$};
-    \draw[<->,very thick,red!75!black] (-0.15,0.08) -- (-2.0,1.67) node[midway,left,font=\scriptsize] {$\sigma^-$};
-    \draw[<->,very thick,red!75!black] (0.15,0.08) -- (2.0,1.67) node[midway,right,font=\scriptsize] {$\sigma^+$};
-    \node[below,font=\small] at (0,-0.6) {(b) E1 選択則（$\Delta l=\pm 1$, $\Delta m=q$）};
+    \node[left,font=\scriptsize] at (-2.85,2.1) {$l'=1\ (-)$};
+    % 許容遷移 (q = m'-m)
+    \draw[->,very thick,blue!75!black] (0,0.08) -- (0,2.02) node[pos=0.84,right,font=\scriptsize] {$\pi\ (q=0)$};
+    \draw[->,very thick,red!75!black] (-0.15,0.08) -- (-2.3,2.02) node[pos=0.45,below left,font=\scriptsize] {$\sigma^-\ (q=-1)$};
+    \draw[->,very thick,red!75!black] (0.15,0.08) -- (2.3,2.02) node[pos=0.45,below right,font=\scriptsize] {$\sigma^+\ (q=+1)$};
+    \node[below,font=\small] at (0,-1.5) {(b) 電気双極子遷移 $l=0\to l'=1$};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) $D^1\otimes D^{1/2}\cong D^{3/2}\oplus D^{1/2}$ の重み格子 $(m,n)$ と対角線 $m+n=M$ による重複度 $n(M)$ の計算（定理~\ref{thm:61-clebsch-gordan}）．(b) Wigner--Eckart の定理とパリティによる電気双極子遷移の選択則（例~\ref{ex:61-e1-selection}）．}\label{fig:61-cg-e1}
+\caption{(a) $D^1\otimes D^{1/2}\cong D^{3/2}\oplus D^{1/2}$ の重み $(m,n)$．重複度 $n(M)$ は破線 $m+n=M$ の上の点の数である（定理~\ref{thm:61-clebsch-gordan}）．(b) 電気双極子遷移の選択則（例~\ref{ex:61-e1-selection}）．$q=m'-m$ で，$l,l'$ の後の括弧内はパリティである．}\label{fig:61-cg-e1}
 \end{figure}
