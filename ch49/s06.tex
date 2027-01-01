@@ -2,22 +2,26 @@
 
 \begin{definition}[模型の設定]\label{def:49-ensemble-setting}
 \index{じぜんそくど@事前測度}\index{1りゅうしあたりのえねるぎー@1 粒子あたりのエネルギー}\index{びしょうせいじゅんえんとろぴー@微小正準エントロピー}\index{せいじゅんしゅうだん@正準集団}\index{じゆうえんとろぴー@自由エントロピー}\index{じゆうえねるぎー@自由エネルギー}%
-各 $n$ について確率空間 $(\Omega_n,P_n)$（\textbf{事前測度}，例えば $n$ 個のスピンの一様分布）と，有界な可測関数 $h_n\colon\Omega_n\to[-M,M]$（\textbf{1 粒子あたりのエネルギー}）が与えられ，$h_n$ の分布が良いレート関数 $I$ の LDP を満たすとする．
-\begin{enumerate}
+各 $n$ について確率空間 $(\Omega_n,P_n)$（\textbf{事前測度}，たとえば $n$ 個のスピンの一様分布）と，有界な可測関数 $h_n\colon\Omega_n\to[-M,M]$（\textbf{1 粒子あたりのエネルギー}）が与えられ，$h_n$ の分布が良いレート関数 $I$ の LDP を満たすとする．
+\begin{enumerate}[label=(\arabic*)]
 \item \textbf{微小正準エントロピー}を $s(u)\defeq-I(u)$ とする（事前測度の全質量を $1$ に正規化した規約で，Boltzmann のエントロピー $\frac1n\log\#\{h_n\approx u\}$ から定数を引いたもの）．
-\item \textbf{正準集団}を $P_{n,\beta}(\dd\omega)\defeq e^{-n\beta h_n(\omega)}P_n(\dd\omega)/Z_n(\beta)$（$Z_n(\beta)\defeq\int_{\Omega_n}e^{-n\beta h_n(\omega)}\,P_n(\dd\omega)$），\textbf{自由エントロピー}（Massieu ポテンシャル／スケーリングされたキュムラント母関数）を $\varphi(\beta)\defeq\lim_n\frac1n\log Z_n(\beta)$ とする（$\beta\in\R$ は逆温度；ここでの $\varphi(\beta)$ は \chref{ch:50} の無次元化圧力 $p(\beta)$ や Massieu 関数 $-\beta f(\beta)$ に相当し，$\beta>0$ のときの Helmholtz の自由エネルギー密度とは $f(\beta)=-\beta^{-1}\varphi(\beta)$ で結ばれる（\chref{ch:47}，\chref{ch:50}））．
+\item \textbf{正準集団}を
+\[
+P_{n,\beta}(\dd\omega)\defeq\frac{e^{-n\beta h_n(\omega)}}{Z_n(\beta)}\,P_n(\dd\omega),\qquad Z_n(\beta)\defeq\int_{\Omega_n}e^{-n\beta h_n(\omega)}\,P_n(\dd\omega)
+\]
+とし，\textbf{自由エントロピー}（Massieu 関数）を $\varphi(\beta)\defeq\lim_n\frac1n\log Z_n(\beta)$ とする（$\beta\in\R$ は逆温度．極限の存在は命題~\ref{prop:49-free-energy}）．$\beta>0$ のとき $f(\beta)\defeq-\beta^{-1}\varphi(\beta)$ が 1 粒子あたりの Helmholtz の\textbf{自由エネルギー}に当たる．事前測度を正規化しない \chref{ch:50} の無次元化圧力 $p(\beta)$ とは，$s$ と同じ定数だけ異なる．
 \end{enumerate}
 \end{definition}
 
 \begin{proposition}[自由エントロピーとエントロピー]\label{prop:49-free-energy}
-$\varphi(\beta)$ は存在して $\varphi(\beta)=\sup_u\bigl(s(u)-\beta u\bigr)$ であり，$\varphi$ は凸である．正準集団のもとで $h_n$ の分布は，レート関数
+極限 $\varphi(\beta)$ は存在して $\varphi(\beta)=\sup_u\bigl(s(u)-\beta u\bigr)$ であり，$\varphi$ は凸である．正準集団のもとで $h_n$ の分布は，レート関数
 \[
 I_\beta(u)\defeq\beta u-s(u)+\varphi(\beta)
 \]
 の LDP を満たす．
 \end{proposition}
 \begin{proof}
-$h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上；$\mu_n$ の台は $[-M,M]$ に含まれる）に Varadhan の補題（定理~\ref{thm:49-varadhan}）を適用すると $\varphi(\beta)=\sup_u(-\beta u-I(u))$．アフィン関数の上限なので凸．後半は系~\ref{cor:49-tilted-ldp}．
+補題~\ref{lem:49-restriction} により $h_n$ の分布 $\mu_n$ を $[-M,M]$ 上の測度とみてよい．これと $[-M,M]$ 上の有界連続関数 $x\mapsto-\beta x$ に Varadhan の補題（定理~\ref{thm:49-varadhan}）を適用すると $\varphi(\beta)=\sup_u(-\beta u-I(u))$．アフィン関数の上限なので凸．後半は系~\ref{cor:49-tilted-ldp}．
 \end{proof}
 
 \begin{definition}[熱力学的同等性]\label{def:49-equivalence}
@@ -26,15 +30,18 @@ $h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上�
 \end{definition}
 
 \begin{theorem}[アンサンブルの同等性と非同等性]\label{thm:49-equivalence}
-\begin{enumerate}
-\item $u$ が\textbf{ある} $\beta$ の正準集団の $I_\beta$ の零点ならば，$s(u)=s^{**}(u)$（$s^{**}$ は $s$ の凹包，$-s^{**}=(-s)^{**}$）である．したがって $s(u)<s^{**}(u)$ となる $u$（エントロピーが凹でない点）は，どの正準集団とも同等でない（\textbf{アンサンブルの非同等性}）．
-\item ある $\beta\in\R$ について $s(v)<s(u)+\beta(v-u)$（すべての $v\ne u$）が成り立つならば（例えば $s$ が有効定義域 $\{s>-\infty\}$ 上で狭義凹で $u$ がその内点ならば，支持直線を与える任意の傾き $\beta$—特に $s$ が $u$ で微分可能ならば $\beta=s'(u)$—がこれを満たす），$u$ は逆温度 $\beta$ の正準集団と同等である．このとき $s(u)=\inf_{\beta'\in\R}(\beta'u+\varphi(\beta'))$（エントロピーは自由エントロピーの Legendre 変換）．
+\index{おうほう@凹包}\index{あんさんぶるのひどうとうせい@アンサンブルの非同等性}%
+\begin{enumerate}[label=(\arabic*)]
+\item $u$ が\textbf{ある} $\beta$ の正準集団の $I_\beta$ の零点ならば，$s(u)=s^{**}(u)$である．ここで $s^{**}$ は $s$ の\textbf{凹包}，すなわち $s$ 以上の上半連続な凹関数のうち最小のものである．したがって $s(u)<s^{**}(u)$ となる $u$ は，どの正準集団とも同等でない（\textbf{アンサンブルの非同等性}）．
+\item ある $\beta\in\R$ について $s(v)<s(u)+\beta(v-u)$（すべての $v\ne u$）が成り立つならば（たとえば $s$ が有効定義域 $\{s>-\infty\}$ 上で狭義凹で $u$ がその内点ならば，支持直線を与える任意の傾き $\beta$ がこれを満たし，とくに $s$ が $u$ で微分可能ならば $\beta=s'(u)$ である），$u$ は逆温度 $\beta$ の正準集団と同等である．このとき $s(u)=\inf_{\beta'\in\R}(\beta'u+\varphi(\beta'))$（エントロピーは自由エントロピーの Legendre 変換）．
+\item $\varphi$ が $\beta$ で微分可能ならば，$u=-\varphi'(\beta)$ は逆温度 $\beta$ の正準集団と同等である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $I_\beta(u)=0$ は $\beta v-s(v)\ge\beta u-s(u)$（すべての $v$），すなわち $s(v)\le s(u)+\beta(v-u)$ を意味する．右辺は $s$ を上から押さえるアフィン関数なので，凹包の定義（$s$ 以上の凹関数の下限；アフィン関数の下限としても特徴づけられる）から $s^{**}(u)\le s(u)+\beta(u-u)=s(u)$．$s\le s^{**}$ は常に成り立つので等号．
-\item 仮定から $v\mapsto\beta v-s(v)$ は $u$ で唯一の最小値をとり，$\varphi(\beta)=s(u)-\beta u$，$I_\beta(u)=0$，$I_\beta(v)>0$（$v\ne u$）．Legendre 変換：任意の $\beta'$ について $\varphi(\beta')\ge s(u)-\beta'u$ なので $\beta'u+\varphi(\beta')\ge s(u)$，$\beta'=\beta$ で等号．
+\begin{enumerate}[label=(\arabic*)]
+\item $I_\beta(u)=0$ は $\beta v-s(v)\ge\beta u-s(u)$（すべての $v$），すなわち $s(v)\le s(u)+\beta(v-u)$ を意味する．右辺は $v$ のアフィン関数で $s$ 以上なので，$s^{**}$ 以上でもある．$v=u$ とすると $s^{**}(u)\le s(u)$．$s\le s^{**}$ は常に成り立つので等号．
+\item 仮定から $v\mapsto\beta v-s(v)$ は $u$ だけで最小値をとり，$\varphi(\beta)=s(u)-\beta u$，$I_\beta(u)=0$，$I_\beta(v)>0$（$v\ne u$）．Legendre 変換：任意の $\beta'$ について $\varphi(\beta')\ge s(u)-\beta'u$ なので $\beta'u+\varphi(\beta')\ge s(u)$，$\beta'=\beta$ で等号．
+\item $I_\beta$ は良いレート関数（系~\ref{cor:49-tilted-ldp}）で $\inf I_\beta=0$ なので，零点をもつ．$v$ を零点とすると $\varphi(\beta)=s(v)-\beta v$ で，すべての $\beta'$ について $\varphi(\beta')\ge s(v)-\beta'v=\varphi(\beta)-(\beta'-\beta)v$．$\varphi$ が $\beta$ で微分可能ならば $v=-\varphi'(\beta)$ となり，零点は一つだけである．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -50,7 +57,7 @@ $h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上�
       plot (\x, {2.0 - 0.55*(\x-2.1)*(\x-2.1)});
     % Supporting line at u0 = 1.45: s(1.45)=1.768, slope = -1.1*(1.45-2.1)=0.715
     % Line: y = 1.768 + 0.715*(x - 1.45) = 0.731 + 0.715*x
-    \draw[orange!85!black,thick,domain=0.1:2.85]
+    \draw[orange!85!black,thick,domain=0:2.85]
       plot (\x, {0.731 + 0.715*\x});
     \fill[blue!85!black] (1.45,1.768) circle (2.0pt);
     \draw[dotted] (1.45,0) -- (1.45,1.768);
@@ -72,34 +79,33 @@ $h_n$ の分布 $\mu_n$ と有界連続関数 $x\mapsto-\beta x$（$[-M,M]$ 上�
   \begin{scope}[xshift=6.2cm]
     \draw[->] (-0.2,0) -- (4.3,0) node[right] {$u$};
     \draw[->] (0,-0.2) -- (0,2.85) node[above] {$s(u)$};
-    % Shaded non-equivalent region (u1, u2) = (1.1, 3.0)
-    \fill[red!12] (1.1,0) rectangle (3.0,2.35);
-    % Non-concave s(u): double hump with common tangent at u1=1.1 (y=1.65) and u2=3.0 (y=2.22), slope beta_c=0.3
-    % Construct via smooth cubic/bezier
-    \draw[blue!85!black,very thick]
-      (0.35,0.65) .. controls (0.65,1.35) and (0.88,1.58) .. (1.1,1.65)
-      .. controls (1.55,1.78) and (1.75,1.32) .. (2.05,1.32)
-      .. controls (2.35,1.32) and (2.60,2.08) .. (3.0,2.22)
-      .. controls (3.32,2.33) and (3.62,1.95) .. (3.9,1.15);
-    % Concave hull s**(u) common tangent segment from (1.1,1.65) to (3.0,2.22)
-    \draw[orange!85!black,very thick,dashed] (0.55,1.485) -- (3.55,2.385);
-    \fill[orange!85!black] (1.1,1.65) circle (2.0pt) (3.0,2.22) circle (2.0pt);
-    \draw[dotted] (1.1,0) -- (1.1,1.65) (3.0,0) -- (3.0,2.22);
-    \node[below] at (1.1,0) {$u_1$};
-    \node[below] at (3.0,0) {$u_2$};
+    % s(u) = l(u) - 0.45(u-1)^2(u-3.1)^2, l(u) = 1.62+0.3(u-1)：l は u_1=1, u_2=3.1 で s に接する
+    \fill[red!12] (1.0,0) -- (1.0,1.62) -- (3.1,2.25) -- (3.1,0) -- cycle;
+    \draw[blue!85!black,very thick,domain=0.45:3.68,samples=80]
+      plot (\x, {1.62+0.3*(\x-1)-0.45*((\x-1)*(\x-3.1))^2});
+    % Concave hull s**(u) on [u_1,u_2]
+    \draw[orange!85!black,very thick,dashed] (1.0,1.62) -- (3.1,2.25);
+    \fill[orange!85!black] (1.0,1.62) circle (2.0pt) (3.1,2.25) circle (2.0pt);
+    \draw[dotted] (1.0,0) -- (1.0,1.62) (3.1,0) -- (3.1,2.25);
+    \node[below] at (1.0,0) {$u_1$};
+    \node[below] at (3.1,0) {$u_2$};
     \node[orange!80!black,above,font=\scriptsize] at (2.10,2.36) {凹包 $s^{**}(u)$（傾き $\beta_c$）};
     \node[blue!85!black,below,font=\scriptsize] at (2.05,1.05) {$s<s^{**}$};
-    \draw[thin,red!75!black] (2.70,0.55) -- (3.40,0.62);
-    \node[red!75!black,font=\scriptsize,align=left,right] at (3.36,0.62) {非同等領域\\（負の比熱 $s''>0$）};
+    \draw[thin,red!75!black] (2.80,0.55) -- (3.40,0.62);
+    \node[red!75!black,font=\scriptsize,align=left,right] at (3.36,0.62) {非同等領域\\（$s''>0$ の所で負の比熱）};
     \node[font=\small,align=center] at (2.05,-1.05) {(b) 非凹な $s(u)$\\（アンサンブル非同等）};
   \end{scope}
 \end{tikzpicture}
-\caption{アンサンブルの同等性と非同等性の幾何学的特徴づけ（定理~\ref{thm:49-equivalence}）．(a) $s(u)$ が狭義凹であれば，各内点 $u$ で傾き $\beta$ の支持直線 $y=\beta v+\varphi(\beta)$ が唯一の接点 $u$ をもち，垂直距離 $I_\beta(v)=\beta v+\varphi(\beta)-s(v)$ が正準レート関数となる．(b) $s(u)$ に凸なくぼみ（$s''(u)>0$）があると，共通接線からなる凹包 $s^{**}(u)$ より真に下にある区間 $(u_1,u_2)$ はどの傾き $\beta$ の支持直線でも接することができず，正準集団と非同等となる．}
+\caption{アンサンブルの同等性と非同等性（定理~\ref{thm:49-equivalence}）．$s$ と $\varphi$ は同じ定数だけずらして描いた．(a) 傾き $\beta$ の支持直線は $u$ だけで $s$ に接し，直線と $s$ の垂直距離が正準集団のレート関数 $I_\beta(v)=\beta v+\varphi(\beta)-s(v)$ である．(b) 区間 $(u_1,u_2)$ では $s$ が凹包 $s^{**}$（共通接線）より真に下にあり，どの支持直線もそこでは $s$ に接しない．}
 \label{fig:49-ensemble-equivalence}
 \end{figure}
 
 \begin{remark}
-短距離相互作用をもつ系では，部分系への分割の議論により $s$ は自動的に凹になり（\chref{ch:50} の熱力学的極限），アンサンブルは同等である（図~\ref{fig:49-ensemble-equivalence}(a)）．これに対し長距離相互作用をもつ系（自己重力系，平均場模型，プラズマ）では $s$ が凹でないことがあり（図~\ref{fig:49-ensemble-equivalence}(b)），$s''(u)>0$ となる非同等領域では微小正準比熱 $C_{\mathrm{mc}}=-k\beta^2/s''(u)$ が負になる．正準集団では比熱が $C=k\beta^2\operatorname{Var}(H)\ge0$ と常に非負に制約されるため，負の比熱をもつエネルギー状態は正準集団では決して実現されない（\RLabel{引用}\cite{T03}, \cite{T04}）．なお，この凹包 $s^{**}$ の構成は，\chref{ch:47} 例~\ref{ex:47-vdw} における van der Waals 気体の自由エネルギーの凸包（Maxwell の共通接線構成）の双対版に相当する．相転移点 $\beta_c$ では $\varphi$ が微分可能でなく，Gärtner--Ellis の定理の仮定が破れる（\S\ref{sec:49-3} の注意）．
+短距離相互作用をもつ系では，部分系への分割の議論により $s$ は凹になり（\chref{ch:50} の熱力学的極限；\RLabel{引用}\cite{T03}（V.F 節）），定理~\ref{thm:49-equivalence}(1) の非同等性は起こらない．ただし 1 次相転移では $s$ が直線部分をもち，その傾き $\beta_c$ では $I_{\beta_c}$ の零点が区間になるので，定義~\ref{def:49-equivalence} の意味の同等性は直線部分で破れる．
+
+長距離相互作用をもつ系では $s$ が凹でないことがある（図~\ref{fig:49-ensemble-equivalence}(b)）．自己重力系，平均場の Potts 模型，プラズマの一部の模型がその例である（\RLabel{引用}\cite{T03}（V.E 節））．$s''(u)>0$ となる $u$ では微小正準比熱 $C_{\mathrm{mc}}=-k\beta^2/s''(u)$（$\beta=s'(u)$）が負になる．正準集団の比熱は $k\beta^2\operatorname{Var}(H)\ge0$ なので，負の比熱は正準集団では現れない．$s$ を $s^{**}$ に置き換える操作は，van der Waals 気体の自由エネルギーの凸包（Maxwell の構成；\chref{ch:47} 例~\ref{ex:47-vdw}）と同じものである．
+
+$s(u_0)<s^{**}(u_0)$ ならば，$u_0$ での $s^{**}$ の支持直線は $u_0$ の両側で $s$ に接する（片側だけなら，直線を少し回して，$s$ 以上のまま $u_0$ での値を $s^{**}(u_0)$ より小さくできる）．よって $s$ が凹でないか直線部分をもつと，対応する傾き $\beta_c$ で $I_{\beta_c}$ の零点が二つ以上あるので，$\varphi$ は $\beta_c$ で微分可能でなく（定理~\ref{thm:49-equivalence}(3)），Gärtner--Ellis の定理は使えない．
 \end{remark}
 
 \begin{example}[独立なスピン]\label{ex:49-spins}

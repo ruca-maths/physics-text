@@ -6,10 +6,10 @@
 \[
 H(\nu\mid\rho)\defeq\begin{cases}\displaystyle\int\log\frac{\dd\nu}{\dd\rho}\,\dd\nu&\nu\ll\rho,\\\infty&\text{それ以外}\end{cases}
 \]
-を\textbf{相対エントロピー}（Kullback--Leibler 情報量）という．$\nu\ll\rho$ のとき $f\defeq\frac{\dd\nu}{\dd\rho}$ とおくと $t\log t\ge-e^{-1}$（$t\ge0$，$0\log0\defeq0$）より $f\log f$ は下に有界なので $\int\log f\,\dd\nu=\int f\log f\,\dd\rho$ は well-defined である．狭義凸関数 $t\mapsto t\log t$ に対する Jensen の不等式から $H(\nu\mid\rho)\ge0$ で，等号は $\nu=\rho$ のときに限る．
+を\textbf{相対エントロピー}（Kullback--Leibler 情報量）という．$\nu\ll\rho$ のとき $f\defeq\frac{\dd\nu}{\dd\rho}$ とおくと $t\log t\ge-e^{-1}$（$t\ge0$，$0\log0\defeq0$）なので，$\int\log f\,\dd\nu=\int f\log f\,\dd\rho$ は $(-\infty,\infty]$ の値として定まる．$t\log t$ は凸なので $\nu\mapsto H(\nu\mid\rho)$ も凸である．狭義凸関数 $t\mapsto t\log t$ に対する Jensen の不等式から $H(\nu\mid\rho)\ge0$ で，等号は $\nu=\rho$ のときに限る．
 \end{definition}
 
-相対エントロピー $H(\nu\mid\rho)$ は，事前分布 $\rho$ のもとで非典型的な経験分布 $\nu$ が観測される確率の指数減衰率（$\mathbb P(L_n\approx\nu)\asymp e^{-n H(\nu\mid\rho)}$）を測る情報論的コストであり，統計力学では平衡状態からの自由エネルギー差（あるいはエントロピー減少量）に対応する．
+本節で示すように，分布 $\rho$ の独立な標本の経験分布 $L_n$ が $\nu$ に近い確率は $e^{-nH(\nu\mid\rho)}$ の速さで減衰する．$\rho$ が逆温度 $\beta$ の Gibbs 分布のとき，$H(\nu\mid\rho)$ は $\nu$ と $\rho$ の自由エネルギーの差の $\beta$ 倍である．
 
 \begin{lemma}[変分公式（有限集合）]\label{lem:49-variational-finite}
 有限集合 $A$ 上の確率ベクトル $\rho$（すべての $a\in A$ で $\rho_a>0$）と $\nu\in\R^A$ について
@@ -18,26 +18,29 @@ H(\nu\mid\rho)\defeq\begin{cases}\displaystyle\int\log\frac{\dd\nu}{\dd\rho}\,\d
 \]
 \end{lemma}
 \begin{proof}
-$\nu$ が確率ベクトルのとき，Jensen の不等式（$\log$ の凹性）から，$\nu_a>0$ となる $a$ について
+$\nu$ が確率ベクトルのとき，Jensen の不等式（$\log$ の凹性）から
 \[
 \log\sum_a\rho_ae^{\lambda_a}\ge\log\sum_{\nu_a>0}\nu_a\frac{\rho_ae^{\lambda_a}}{\nu_a}\ge\sum_{\nu_a>0}\nu_a\Bigl(\lambda_a+\log\frac{\rho_a}{\nu_a}\Bigr)=\sum_a\nu_a\lambda_a-H(\nu\mid\rho),
 \]
-よって左辺 $\le H(\nu\mid\rho)$．$\lambda_a=\log\frac{\nu_a}{\rho_a}$（$\nu_a>0$），$\lambda_a=-M$（$\nu_a=0$）とおき $M\to\infty$ とすると等号に近づく．$\nu$ が確率ベクトルでないとき：ある $a$ で $\nu_a<0$ ならば他の成分を $0$ に固定して $\lambda_a\to-\infty$ とすれば上式 $\to\infty$，$\sum\nu_a\ne1$ ならば $\lambda=(t)_{a\in A}$ とおくと上式は $t(\sum\nu_a-1)$ となり $\sum\nu_a-1$ の符号に応じて $t\to\pm\infty$ とすれば $\to\infty$．
+よって左辺 $\le H(\nu\mid\rho)$．$\lambda_a=\log\frac{\nu_a}{\rho_a}$（$\nu_a>0$），$\lambda_a=-M$（$\nu_a=0$）とおき $M\to\infty$ とすると等号に近づく．
+
+$\nu$ が確率ベクトルでないとき：ある $a$ で $\nu_a<0$ ならば他の成分を $0$ に固定して $\lambda_a\to-\infty$ とすれば上式 $\to\infty$，$\sum\nu_a\ne1$ ならば $\lambda=(t)_{a\in A}$ とおくと上式は $t(\sum\nu_a-1)$ で，$t\to\pm\infty$（符号は $\sum\nu_a-1$ に合わせる）とすれば $\to\infty$．
 \end{proof}
 
 \begin{theorem}[Sanov の定理（有限集合）]\label{thm:49-sanov-finite}
-$X_1,X_2,\dots$ を有限集合 $A$ に値をとる独立同分布な確率変数（分布 $\rho$，すべての $a\in A$ で $\rho_a>0$）とする．\textbf{経験測度} $L_n\defeq\frac1n\sum_{i=1}^n\delta_{X_i}$（単体 $\mathcal P(A)\subset\R^A$ に値をとる確率変数とみなす；$\R^A$ 上の LDP としては $\mathcal P(A)$ の外でレート関数を $\infty$ と延長したもの）は，良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
+\index{Sanovのていり@Sanov の定理}\index{けいけんそくど@経験測度}%
+$X_1,X_2,\dots$ を有限集合 $A$ に値をとる独立同分布な確率変数（分布 $\rho$，すべての $a\in A$ で $\rho_a>0$）とする．\textbf{経験測度} $L_n\defeq\frac1n\sum_{i=1}^n\delta_{X_i}$は，単体 $\mathcal P(A)\subset\R^A$ 上で良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
 \end{theorem}
 \begin{proof}
-$Y_i\defeq(\mathbf 1_{X_i=a})_{a\in A}\in\R^A$ は独立同分布で有界，$L_n=\frac1n\sum Y_i$．$\Lambda(\lambda)=\log\mathbb E\,e^{\langle\lambda,Y_1\rangle}=\log\sum_a\rho_ae^{\lambda_a}$ は至る所有限．Cramér の定理（定理~\ref{thm:49-cramer}）と補題~\ref{lem:49-variational-finite} による．
+$Y_i\defeq(\mathbf 1_{X_i=a})_{a\in A}\in\R^A$ は独立同分布で有界，$L_n=\frac1n\sum Y_i$．$\Lambda(\lambda)=\log\mathbb E\,e^{\langle\lambda,Y_1\rangle}=\log\sum_a\rho_ae^{\lambda_a}$ は至る所有限．Cramér の定理（定理~\ref{thm:49-cramer}）と補題~\ref{lem:49-variational-finite} から，$L_n$ は $\R^A$ 上で，$\mathcal P(A)$ 上 $H(\cdot\mid\rho)$，その外で $\infty$ となるレート関数の LDP を満たす．$\mathcal P(A)$ は閉集合で $L_n\in\mathcal P(A)$ なので，補題~\ref{lem:49-restriction} から $\mathcal P(A)$ 上の LDP が従う．
 \end{proof}
 
 \begin{theorem}[Sanov の定理（一般）]\label{thm:49-sanov}
-\RLabel{引用}\cite{T05}, \cite{T03}．Polish 空間 $S$ 上の独立同分布な確率変数（分布 $\rho$）の経験測度 $L_n$ は，$S$ 上の確率測度の空間（弱位相）上で良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
+\RLabel{引用}\cite{T05}（第 1 節）．Polish 空間 $S$ 上の独立同分布な確率変数（分布 $\rho$）の経験測度 $L_n$ は，$S$ 上の確率測度の空間（弱収束の位相について Polish 空間）の上で良いレート関数 $H(\cdot\mid\rho)$ の LDP を満たす．
 \end{theorem}
 
 \begin{corollary}[条件付き極限定理（Gibbs の条件付け）]\label{cor:49-gibbs-conditioning}
-有限集合 $A$ 上の確率分布 $\rho$ がすべての $a\in A$ で $\rho_a>0$ を満たすとする．$f\colon A\to\R$ と $c\in(\min f,\max f)$ について，条件 $\frac1n\sum_{i=1}^n f(X_i)\ge c$ のもとでの $X_1$ の分布は，$c>\mathbb E_\rho f$ のとき $n\to\infty$ で傾けた分布 $\rho^\beta_a\defeq\rho_ae^{\beta f(a)}/\sum_b\rho_be^{\beta f(b)}$（$\beta>0$ は $\mathbb E_{\rho^\beta}f=c$ で定まる）に収束する．
+有限集合 $A$ 上の確率分布 $\rho$ がすべての $a\in A$ で $\rho_a>0$ を満たすとする．$f\colon A\to\R$ と $\mathbb E_\rho f<c<\max f$ について，条件 $\frac1n\sum_{i=1}^n f(X_i)\ge c$ のもとでの $X_1$ の分布は，$n\to\infty$ で傾けた分布 $\rho^\beta_a\defeq\rho_ae^{\beta f(a)}/\sum_b\rho_be^{\beta f(b)}$（$\beta>0$ は $\mathbb E_{\rho^\beta}f=c$ で定まる）に収束する．
 \end{corollary}
 \begin{proof}
 $g(\beta)\defeq\mathbb E_{\rho^\beta}f$ は $g'(\beta)=\operatorname{Var}_{\rho^\beta}(f)>0$（$f$ は定数でなく $\rho^\beta_a>0$），$g(0)=\mathbb E_\rho f<c$，$\lim_{\beta\to\infty}g(\beta)=\max f>c$ なので，$\mathbb E_{\rho^\beta}f=c$ を満たす $\beta>0$ が一意に存在する．$C\defeq\{\nu\in\mathcal P(A)\st\sum_a\nu_af(a)\ge c\}$ とおくと，$\beta>0$ より任意の $\nu\in C$ について
@@ -45,11 +48,17 @@ $g(\beta)\defeq\mathbb E_{\rho^\beta}f$ は $g'(\beta)=\operatorname{Var}_{\rho^
 H(\nu\mid\rho) &= H(\nu\mid\rho^\beta)+\beta\sum_a\nu_af(a)-\log\sum_b\rho_be^{\beta f(b)} \\
 &\ge H(\nu\mid\rho^\beta)+\beta c-\log\sum_b\rho_be^{\beta f(b)}=H(\nu\mid\rho^\beta)+H(\rho^\beta\mid\rho).
 \end{align*}
-よって $\rho^\beta$ は $C$ 上の $H(\cdot\mid\rho)$ の唯一の最小点である．また $a^*\in A$ を $f(a^*)=\max f>c$ となるようにとれば，$\nu_t\defeq(1-t)\rho^\beta+t\delta_{a^*}$（$0<t\le1$）は $\mathcal P(A)$ における $C$ の内部 $C^\circ\defeq\{\nu\in\mathcal P(A)\st\sum_a\nu_af(a)>c\}$ に属し，$H(\cdot\mid\rho)$ は $\mathcal P(A)$ 上で連続ゆえ $t\to0$ で $H(\nu_t\mid\rho)\to H(\rho^\beta\mid\rho)$．したがって $\inf_{C^\circ}H(\cdot\mid\rho)=H(\rho^\beta\mid\rho)$ であり，定理~\ref{thm:49-sanov-finite} から $\liminf\frac1n\log\mathbb P(L_n\in C)\ge\liminf\frac1n\log\mathbb P(L_n\in C^\circ)\ge-H(\rho^\beta\mid\rho)>-\infty$（特に十分大きな $n$ で $\mathbb P(L_n\in C)>0$）．任意の $\delta>0$ に対しコンパクト集合 $F_\delta\defeq C\setminus B(\rho^\beta,\delta)$ 上で $H(\cdot\mid\rho)$ の連続性から $\alpha_\delta\defeq\inf_{F_\delta}H(\cdot\mid\rho)>H(\rho^\beta\mid\rho)$（$F_\delta=\emptyset$ なら $\mathbb P(L_n\in F_\delta)=0$）なので，定理~\ref{thm:49-sanov-finite} より $\limsup\frac1n\log\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\le-\alpha_\delta+H(\rho^\beta\mid\rho)<0$，すなわち $\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\to0$．交換可能性から $\mathbb P(X_1=a\mid L_n\in C)=\mathbb E[L_n(\{a\})\mid L_n\in C]$ であり，$|L_n(\{a\})-\rho^\beta_a|\le\delta+\1_{\{L_n\notin B(\rho^\beta,\delta)\}}$ より $\lim_{n\to\infty}\mathbb P(X_1=a\mid L_n\in C)=\rho^\beta_a$ を得る．
+よって $\rho^\beta$ は $C$ 上の $H(\cdot\mid\rho)$ の唯一の最小点である．
+
+また $a^*\in A$ を $f(a^*)=\max f>c$ となるようにとれば，$\nu_t\defeq(1-t)\rho^\beta+t\delta_{a^*}$（$0<t\le1$）は $\mathcal P(A)$ における $C$ の内部 $C^\circ\defeq\{\nu\in\mathcal P(A)\st\sum_a\nu_af(a)>c\}$ に属し，$H(\cdot\mid\rho)$ は $\mathcal P(A)$ 上で連続なので $t\to0$ で $H(\nu_t\mid\rho)\to H(\rho^\beta\mid\rho)$．したがって $\inf_{C^\circ}H(\cdot\mid\rho)=H(\rho^\beta\mid\rho)$ であり，定理~\ref{thm:49-sanov-finite} から $\liminf\frac1n\log\mathbb P(L_n\in C)\ge\liminf\frac1n\log\mathbb P(L_n\in C^\circ)\ge-H(\rho^\beta\mid\rho)>-\infty$（とくに十分大きな $n$ で $\mathbb P(L_n\in C)>0$）．
+
+任意の $\delta>0$ に対しコンパクト集合 $F_\delta\defeq C\setminus B(\rho^\beta,\delta)$ 上で $H(\cdot\mid\rho)$ の連続性と最小点の一意性から $\alpha_\delta\defeq\inf_{F_\delta}H(\cdot\mid\rho)>H(\rho^\beta\mid\rho)$（$F_\delta=\emptyset$ なら $\mathbb P(L_n\in F_\delta)=0$）なので，定理~\ref{thm:49-sanov-finite} より $\limsup\frac1n\log\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\le-\alpha_\delta+H(\rho^\beta\mid\rho)<0$，すなわち $\mathbb P(L_n\notin B(\rho^\beta,\delta)\mid L_n\in C)\to0$．
+
+交換可能性から $\mathbb P(X_1=a\mid L_n\in C)=\mathbb E[L_n(\{a\})\mid L_n\in C]$ であり，$|L_n(\{a\})-\rho^\beta_a|\le\delta+\1_{\{L_n\notin B(\rho^\beta,\delta)\}}$ より $\lim_{n\to\infty}{\mathbb P(X_1=a\mid L_n\in C)}=\rho^\beta_a$ を得る．
 \end{proof}
 
 \begin{remark}[Gibbs の条件付け原理の物理的意味]
-系~\ref{cor:49-gibbs-conditioning} は，全体の経験平均（エネルギーなど）を制約した微小正準的な条件付けのもとで，有限個の部分系の分布が自動的に指数型分布（Boltzmann 因子 $e^{-\beta H}$ をもつ正準 Gibbs 分布）へ収束する機構を示している（$\beta$ は逆温度に，$f$ は $-$エネルギーに対応）．統計力学でしばしば形式的に用いられる「エネルギー制約のもとでのエントロピー最大化（Lagrange 未定乗数法）」に，Sanov の定理を通じた厳密な確率論的根拠を与える結果である（図~\ref{fig:49-sanov-iprojection}）．
+系~\ref{cor:49-gibbs-conditioning} で $\rho$ を一様分布，$f$ を 1 粒子のエネルギーの符号を変えたものとすると，系は，粒子のエネルギーの平均が $\rho$ による平均より低いある値以下であるという微小正準的な条件のもとで，1 粒子の分布が逆温度 $\beta$ の正準分布に収束することを表す．エネルギーの制約のもとでエントロピーを最大にする分布を Lagrange の未定乗数法で求める手続きは，制約集合の上で $H(\cdot\mid\rho)$ を最小にすること（図~\ref{fig:49-sanov-iprojection}）として正当化される．
 \end{remark}
 
 \begin{figure}[htbp]
@@ -58,47 +67,42 @@ H(\nu\mid\rho) &= H(\nu\mid\rho^\beta)+\beta\sum_a\nu_af(a)-\log\sum_b\rho_be^{\
   % Probability simplex P({1,2,3})
   \coordinate (D1) at (0,0);
   \coordinate (D2) at (5.6,0);
-  \coordinate (D3) at (2.8,4.6);
-  \draw[thick] (D1) -- (D2) -- (D3) -- cycle;
+  \coordinate (D3) at (2.8,4.85);
   \node[below left] at (D1) {$\delta_1$};
   \node[below right] at (D2) {$\delta_2$};
   \node[above] at (D3) {$\delta_3$};
 
-  % Constraint half-space C = {E_nu[f] >= c} clipped inside simplex
+  % rho=(0.45,0.25,0.30), f=(0,1,0.8), c=0.7 の計算値：beta=1.160,
+  % rho^beta=(0.224,0.397,0.378) -> (3.285,1.834), H(rho^beta|rho)=0.1157
+  % C = {nu_2+0.8nu_3 >= 0.7}：境界は (3.92,0) と (2.45,4.244) を結ぶ線分
+  \fill[orange!18] (3.92,0) -- (D2) -- (D3) -- (2.45,4.244) -- cycle;
   \begin{scope}
-    \clip (D1) -- (D2) -- (D3) -- cycle;
-    \fill[orange!18] (4.35,-0.15) -- (6.0,-0.15) -- (6.0,4.95) -- (2.15,4.95) -- cycle;
-    % Level curves of H(nu | rho) around prior rho = (2.25, 1.55)
-    \draw[blue!45,dashed] (2.25,1.55) ellipse [x radius=0.48, y radius=0.42, rotate=18];
-    \draw[blue!65,dashed] (2.25,1.55) ellipse [x radius=0.87, y radius=0.73, rotate=18];
-    \draw[blue!85!black,thick] (2.25,1.55) ellipse [x radius=1.256, y radius=1.05, rotate=18];
-    % Constraint boundary line tangent at I-projection rho^beta = (3.44, 2.02)
-    \draw[orange!80!black,very thick] (4.35,-0.15) -- (2.15,4.95);
-    % Open ball B(rho^beta, delta)
-    \fill[teal!20,fill opacity=0.75] (3.416,2.014) circle (0.58);
-    \draw[teal!75!black,thick] (3.416,2.014) circle (0.58);
+    \clip (3.92,0) -- (D2) -- (D3) -- (2.45,4.244) -- cycle;
+    \fill[teal!20] (3.285,1.834) circle (0.6);
   \end{scope}
-
-  % Redraw simplex border cleanly
+  % H(nu|rho) の等高線：値は H(rho^beta|rho) の 0.15, 0.5, 1 倍
+  \draw[blue!65,dashed] plot[smooth cycle] coordinates {(2.666,1.455) (2.653,1.605) (2.583,1.743) (2.464,1.842) (2.315,1.879) (2.170,1.852) (2.050,1.784) (1.955,1.694) (1.882,1.585) (1.833,1.455) (1.827,1.305) (1.894,1.164) (2.023,1.079) (2.169,1.054) (2.308,1.071) (2.433,1.121) (2.542,1.202) (2.625,1.315)};
+  \draw[blue!65,dashed] plot[smooth cycle] coordinates {(3.024,1.455) (2.988,1.727) (2.860,1.975) (2.650,2.164) (2.379,2.240) (2.112,2.182) (1.900,2.044) (1.739,1.876) (1.613,1.683) (1.519,1.455) (1.493,1.183) (1.610,0.926) (1.852,0.784) (2.115,0.745) (2.361,0.771) (2.590,0.848) (2.799,0.986) (2.957,1.194)};
+  \draw[blue!85!black,thick] plot[smooth cycle] coordinates {(3.351,1.455) (3.334,1.648) (3.284,1.835) (3.207,2.014) (3.104,2.180) (2.975,2.331) (2.818,2.456) (2.636,2.543) (2.438,2.577) (2.240,2.552) (2.059,2.480) (1.903,2.380) (1.771,2.267) (1.659,2.148) (1.561,2.025) (1.473,1.898) (1.393,1.763) (1.321,1.617) (1.258,1.455) (1.211,1.274) (1.198,1.076) (1.242,0.879) (1.356,0.713) (1.521,0.599) (1.707,0.531) (1.892,0.498) (2.069,0.487) (2.240,0.494) (2.406,0.516) (2.568,0.553) (2.729,0.608) (2.887,0.684) (3.037,0.786) (3.169,0.919) (3.270,1.080) (3.331,1.263)};
+  \draw[orange!80!black,very thick] (3.92,0) -- (2.45,4.244);
+  \draw[teal!75!black,thick] (3.285,1.834) circle (0.6);
   \draw[thick] (D1) -- (D2) -- (D3) -- cycle;
 
   % Key points
-  \fill[blue!85!black] (2.25,1.55) circle (2.2pt);
-  \node[blue!85!black,below left,font=\small] at (2.25,1.50) {$\rho$};
-  \fill[red!80!black] (3.416,2.014) circle (2.3pt);
-  \node[red!80!black,above right,font=\small] at (3.47,2.05) {$\rho^\beta$};
+  \fill[blue!85!black] (2.24,1.455) circle (2.2pt);
+  \node[blue!85!black,left,font=\small] at (2.24,1.455) {$\rho$};
+  \fill[red!80!black] (3.285,1.834) circle (2.3pt);
+  \node[red!80!black,right,font=\small] at (3.32,1.90) {$\rho^\beta$};
 
   % Labels and callouts
   \node[orange!75!black,font=\scriptsize,right,align=left] at (5.55,1.45) {制約集合 $C$\\$\{\mathbb E_\nu[f]\ge c\}$};
-  \node[teal!70!black,font=\scriptsize,right] at (4.55,2.55) {$B(\rho^\beta,\delta)$};
+  \node[teal!70!black,font=\scriptsize,right] at (4.75,2.55) {$B(\rho^\beta,\delta)$};
   \draw[->,orange!75!black] (5.52,1.35) -- (4.65,0.95);
-  \draw[->,teal!70!black] (4.52,2.52) -- (3.95,2.22);
+  \draw[->,teal!70!black] (4.72,2.50) -- (3.86,2.06);
   \node[blue!80!black,font=\scriptsize,left,align=right] at (0.65,2.65) {等高線\\$H(\nu\mid\rho)=\text{const}$};
-  \draw[->,blue!80!black] (0.68,2.52) -- (1.45,2.30);
-  \node[orange!75!black,font=\scriptsize,right,align=left] at (4.45,3.70) {除外領域\\$F_\delta=C\setminus B(\rho^\beta,\delta)$};
-  \draw[->,orange!75!black] (4.42,3.62) -- (3.25,3.25);
+  \draw[->,blue!80!black] (0.68,2.52) -- (1.55,2.07);
   \node[font=\scriptsize,below] at (2.8,-0.15) {確率単体 $\mathcal P(\{1,2,3\})$};
 \end{tikzpicture}
-\caption{Sanov の定理と Gibbs の条件付け原理（系~\ref{cor:49-gibbs-conditioning}）の幾何学的描像．事前分布 $\rho$ からの相対エントロピー $H(\nu\mid\rho)$ の等高線が制約集合 $C=\{\mathbb E_\nu[f]\ge c\}$ の境界に初めて接する点 $\rho^\beta$（I-射影）が最小値を与える．$F_\delta=C\setminus B(\rho^\beta,\delta)$ 上では $H$ が厳密に大きいため，条件付けのもとで経験分布 $L_n$ は $\rho^\beta$ の近傍 $B(\rho^\beta,\delta)$ へ指数的に集中する．}
+\caption{Gibbs の条件付け（系~\ref{cor:49-gibbs-conditioning}）．等高線は $\rho=(0.45,0.25,0.30)$，$f=(0,1,0.8)$，$c=0.7$ のときの $H(\nu\mid\rho)$ のもので，値を上げていくと $\rho^\beta$ で初めて $C$ に触れる．条件 $L_n\in C$ のもとで，$L_n$ は $B(\rho^\beta,\delta)$ に集中する．}
 \label{fig:49-sanov-iprojection}
 \end{figure}

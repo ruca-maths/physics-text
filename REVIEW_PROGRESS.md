@@ -3468,3 +3468,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch35/s03` の不可逆性の説明の参照先を `ch53` §7 に．`ex:48-end-arnold-cat` はラベル名と内容が合わない（他章からの参照はない）
 - **次セッション開始地点**: `ch49` の Agent 2 から開始
+
+### Batch 170: `ch49/s00.tex`〜`s06.tex`・`s99.tex`（大偏差原理．Gemini の後の再校閲（著者の指示））【ch49 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch49`）
+- **Open Issues (ch49)**: 0 件（API で実測確認済み）
+- **Base Commit**: 875ab97（`review/claude-ch48` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch49_large_deviations.tex`)**: 略解込み（15 ページ）・略解なし（14 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 54 行，labels 5；`s02`: 28 行，labels 3；`s03`: 136 行，labels 5；`s04`: 51 行，labels 5；`s05`: 108 行，labels 7；`s06`: 116 行，labels 7；`s99`: 109 行，labels 6）．新設ラベル：`lem:49-restriction`
+- **主な修正**: Cramér の定理：後の Gärtner--Ellis の定理に依存していた → その後へ移した／`ch49/s06` の注意：$s$ が凹でも直線部分があればアンサンブルは同等でない／$\varphi(\beta)$ と `ch50` の $p(\beta)$ の定数の差／`thm:49-equivalence`(3)：後の章が使うのに書かれていなかった → 追加／`lem:49-restriction`：Sanov の定理が断りなく使っていた → 追加／Gärtner--Ellis の後の注意：「$n$ について一様に有界」の仮定／`rem:49-counter`：Cauchy 分布では $\Lambda^*\equiv0$ の大偏差原理は成り立つ／`ex:49-end-nonconcave-ensemble`：非同等な $u$ の範囲／一般の Sanov の定理と負の比熱の典拠：T05 第 1 節，T03 V.E 節に／図 3 点：正規近似の高さ，等高線，共通接線を式から描き直した
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: `ch50` の Agent 2 から開始
