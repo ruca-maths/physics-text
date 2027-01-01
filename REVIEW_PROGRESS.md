@@ -3132,3 +3132,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch78/s04` の Wick の公式の参照先を `cor:10-gauss-vector`(3) に．`ch08/s04` の索引の読みを統一．`ch53/s04` `cor:53-convergence` は `thm:10-markov` から証明できる
 - **次セッション開始地点**: `ch11` の Agent 2 から開始（同時に実施済み）
+
+### Batch 154: `ch11/s00.tex`〜`s07.tex`・`s99.tex`（常微分方程式．Gemini の後の再校閲（著者の指示））【ch11 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch11`）
+- **Open Issues (ch11)**: 0 件（API で実測確認済み）
+- **Base Commit**: 77d5414（`review/claude-ch10` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch11_ode_flows.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 5 行；`s01`: 76 行，labels 8；`s02`: 35 行，labels 5；`s03`: 46 行，labels 4；`s04`: 111 行，labels 7；`s05`: 117 行，labels 11；`s06`: 161 行，labels 11；`s07`: 73 行，labels 7；`s99`: 61 行，labels 5）．新設ラベル：`cor:11-holomorphic`
+- **主な修正**: `thm:11-smooth-dependence`：$C^1$ 級では拡大系が局所 Lipschitz とはかぎらず，連続依存性の定理を使えない → 直接の証明に／`ex:11-osc-bound`：実数値の仮定／`thm:11-lyapunov`：Lyapunov 関数の定義／`thm:11-peano`：極限移行の理由／`thm:11-linear`：単位行列と区間が同じ記号／多体問題の説明：最大解は延長できない／$c_0$ での Peano の反例：典拠なし → 短い証明／正則なベクトル場の解の正則性，時間に依存する場合の流れ：後の章が使うのに書かれていなかった → 追加／大域存在の三度の議論を `cor:11-global` に，行列の指数関数・対数は `ch02` の引用に／`fig:11-lyapunov`：軌道に沿って $V$ が増えていた／`fig:11-damped-pendulum`：等位線の切れ目／文献欄：M20 の内容，M10 の章・節，M61 の分野／前の章と同じ演習 2 件 → 差し替え，`ex:11-pendulum` は本文の例と重なる部分を変更
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch37/s04` の参照先を `cor:11-holomorphic` に
+- **次セッション開始地点**: `ch12` の Agent 2 から開始（同時に実施済み）
