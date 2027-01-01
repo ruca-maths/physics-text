@@ -3573,3 +3573,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch52/s07` が Crooks の関係の典拠に挙げる T07 には Crooks の名がない．`part1`・`part2`・`part4_summary` の表も同じ列幅．T15 と van Kampen の論文の本文，B83 は未確認
 - **次セッション開始地点**: `ch54` の Agent 2 から開始
+
+### Batch 177: `parts/part4_intro.tex`・`ch54/s00.tex`〜`s08.tex`・`s99.tex`（量子論の公理系と第 4 部の導入．Gemini の後の再校閲（著者の指示））【ch54 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch54`）
+- **Open Issues (ch54)**: 0 件（API で実測確認済み）
+- **Base Commit**: 6d7e4b8（`review/claude-ch53` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch54_quantum_postulates.tex`)**: 略解込み（22 ページ）・略解なし（21 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`parts/part4_intro`: 29 行；`s00`: 14 行；`s01`: 69 行，labels 5；`s02`: 44 行，labels 5；`s03`: 86 行，labels 8；`s04`: 34 行，labels 4；`s05`: 248 行，labels 11；`s06`: 79 行，labels 6；`s07`: 90 行，labels 7；`s08`: 72 行，labels 4；`s99`: 92 行，labels 6）．新設ラベル：`prop:54-no-signalling`，`ex:54-superposition`
+- **主な修正**: `thm:54-nuclear`：Q05 に核型スペクトル定理はない → 仮定を明示し，`ch12` の乗法作用素表示から証明／`def:54-instrument`：小澤の定理の向きと典拠（原論文）．一般の Naimark の定理は Q19 第 II 章定理 5.1／`thm:54-landau-zener`：$c_2(-\infty)=0$ の証明，放物柱関数の典拠（DLMF）／`prop:54-larmor-rabi`：完全反転は共鳴のときだけ．磁気モーメントは $\pm\mu_B$／$[Q,P]=\ii\hbar$ と合わない区間の例／時間に依存する $H(t)$ は公理 Q4 の外／「ユニタリ発展に関数核はない」は誤り／非鋭い測定の $\eta$ の意味／合成系での非有界な観測量と no-signalling：後の章が使うのに書かれていなかった → 追加／`part4_intro`：意味の通らない文を書き直し／`ex:54-end-gaussian`，`ex:54-end-bloch-purity` を差し替え／図 4 点：Bloch 球の投影，Naimark の入力，正四面体の頂点
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch57/s05` の等号の確認を，差し替えた演習に頼らない形にした．`ch65/s03` の小澤の定理も Q19 を引いている．小澤，Zener の原論文の本文，B17〜B61 は未確認
+- **次セッション開始地点**: `ch56`（Batch 178）へ

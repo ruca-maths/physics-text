@@ -1,12 +1,15 @@
 \section{合成系：テンソル積と部分トレース}\label{sec:54-6}
 
 \begin{axiom}[Q5：合成系]\label{ax:54-composite}
-Hilbert 空間 $\Hil_A$, $\Hil_B$ で記述される二つの系の合成系は，テンソル積 $\Hil_A\otimes\Hil_B$ で記述される．系 A の観測量 $X$ は合成系では $X\otimes\mathbf 1$ で表される．
+Hilbert 空間 $\Hil_A$, $\Hil_B$ で記述される二つの系の合成系は，テンソル積 $\Hil_A\otimes\Hil_B$ で記述される．系 A の観測量 $X$ は合成系では $X\otimes\mathbf 1$ で，系 B の観測量 $Y$ は $\mathbf 1\otimes Y$ で表される．
 \end{axiom}
 
-以下の定理の証明の鍵は，階数 $1$ 作用素を Hilbert--Schmidt 作用素の積に分解してトレースノルムを評価し，一般の $\rho\in\mathcal L^1(\Hil_A\otimes\Hil_B)$ へ Schmidt 分解で拡張することにある．
+$X\otimes\mathbf 1$ は，$X$ が非有界のときは射影値測度 $\Delta\mapsto P^X(\Delta)\otimes\mathbf 1$ に対応する自己共役作用素とする（\chref{ch:12} 系~\ref{cor:12-pvm}）．$\phi\in\Dom(X)$ ならば $(X\otimes\mathbf 1)(\phi\otimes\chi)=X\phi\otimes\chi$ である．$\mathbf 1\otimes Y$ も同様である．二つのスペクトル射影は可換なので，$X\otimes\mathbf 1$ と $\mathbf 1\otimes Y$ は両立する（定理~\ref{thm:54-compatible}）．
+
+合成系の状態 $\rho$ で系 A の観測量 $X$ だけを測定すると，結果が $\Delta$ に入る確率は $\Tr\bigl(\rho(P^X(\Delta)\otimes\mathbf 1)\bigr)$ である．次の定理により，これは $\Hil_A$ 上の一つの密度作用素で表される．
 
 \begin{theorem}[部分トレースの存在と一意性]\label{thm:54-partial-trace}
+\index{ぶぶんとれーす@部分トレース}\index{しゅくやくみつどさようそ@縮約密度作用素}%
 $\rho\in\mathcal L^1(\Hil_A\otimes\Hil_B)$ について，$\sigma\in\mathcal L^1(\Hil_A)$ で
 \[
 \Tr_{\Hil_A}(\sigma X)=\Tr_{\Hil_A\otimes\Hil_B}\bigl(\rho(X\otimes\mathbf 1)\bigr)\qquad(\text{すべての }X\in\Bop(\Hil_A))
@@ -15,42 +18,61 @@ $\rho\in\mathcal L^1(\Hil_A\otimes\Hil_B)$ について，$\sigma\in\mathcal L^1
 \end{theorem}
 \begin{proof}
 \emph{一意性.} $\Tr(\sigma X)=0$ がすべての $X$ で成り立てば，$X=\ket v\bra u$ として $\ip u{\sigma v}=0$，$\sigma=0$．
-\emph{階数 1 の場合.} $\Hil_B$ の正規直交基底 $\{e_k\}$ を固定し，$\phi,\psi\in\Hil_A\otimes\Hil_B$ を $\phi=\sum_k\phi_k\otimes e_k$, $\psi=\sum_k\psi_k\otimes e_k$（$\phi_k,\psi_k\in\Hil_A$, $\sum\norm{\phi_k}^2=\norm\phi^2$）と展開する．$\ell^2$ から $\Hil_A$ への作用素 $F c\defeq\sum_kc_k\phi_k$, $G c\defeq\sum_kc_k\psi_k$ は Hilbert--Schmidt で $\norm F_2=\norm\phi$, $\norm G_2=\norm\psi$（\chref{ch:09} 命題~\ref{prop:09-hs}：$\norm F_2^2=\sum_k\norm{Fe_k}^2$）．$T_{\phi,\psi}\defeq FG^*=\sum_k\ket{\phi_k}\bra{\psi_k}$ とおくと，\chref{ch:09} 定理~\ref{thm:09-trace}(2) と Cauchy--Schwarz の不等式から，任意の正規直交系 $\{u_j\},\{v_j\}$ について
-\[
-\sum_j|\ip{u_j}{FG^*v_j}|\le\sum_j\norm{F^*u_j}\norm{G^*v_j}\le\norm{F^*}_2\norm{G^*}_2=\norm\phi\norm\psi,
-\]
-すなわち $\norm{T_{\phi,\psi}}_1\le\norm\phi\norm\psi$．さらに $X\in\Bop(\Hil_A)$ について
+
+\emph{階数 1 の場合.} $\Hil_B$ の正規直交基底 $\{e_k\}$ を固定し，$\phi,\psi\in\Hil_A\otimes\Hil_B$ を $\phi=\sum_k\phi_k\otimes e_k$, $\psi=\sum_k\psi_k\otimes e_k$（$\phi_k,\psi_k\in\Hil_A$, $\sum\norm{\phi_k}^2=\norm\phi^2$）と展開する．$\sum_k\norm{\ket{\phi_k}\bra{\psi_k}}_1=\sum_k\norm{\phi_k}\norm{\psi_k}\le\norm\phi\norm\psi$ なので，$T_{\phi,\psi}\defeq\sum_k\ket{\phi_k}\bra{\psi_k}$ は $\mathcal L^1(\Hil_A)$ で絶対収束し，$\norm{T_{\phi,\psi}}_1\le\norm\phi\norm\psi$ である．$X\in\Bop(\Hil_A)$ について，項ごとにトレースをとると
 \[
 \Tr(T_{\phi,\psi}X)=\sum_k\ip{\psi_k}{X\phi_k}=\ip\psi{(X\otimes\mathbf 1)\phi}=\Tr\bigl(\ket\phi\bra\psi(X\otimes\mathbf 1)\bigr).
 \]
+
 \emph{一般の場合.} Schmidt 分解（\chref{ch:09} 命題~\ref{prop:09-schmidt}）により $\rho=\sum_ns_n\ket{\phi_n}\bra{\psi_n}$（$s_n>0$, $\sum s_n=\norm\rho_1$，$\phi_n,\psi_n$ は正規直交系）．$\sigma\defeq\sum_ns_nT_{\phi_n,\psi_n}$ は $\mathcal L^1(\Hil_A)$ で絶対収束し $\norm\sigma_1\le\sum s_n=\norm\rho_1$．$X$ を掛けたトレースは $\mathcal L^1$ 上の連続線形汎関数なので，項ごとの等式から $\Tr(\sigma X)=\Tr(\rho(X\otimes\mathbf 1))$．
+
 \emph{状態の保存.} $\rho\ge0$ ならば $X=\ket u\bra u$ として $\ip u{\sigma u}=\Tr(\rho(\ket u\bra u\otimes\mathbf 1))\ge0$，$X=\mathbf 1$ として $\Tr\sigma=\Tr\rho=1$．
 \end{proof}
 
-\begin{proposition}[純粋状態の Schmidt 分解]\label{prop:54-schmidt}
-単位ベクトル $\Psi\in\Hil_A\otimes\Hil_B$ について，正規直交系 $\{a_n\}\subset\Hil_A$, $\{b_n\}\subset\Hil_B$ と $\lambda_n>0$, $\sum\lambda_n^2=1$ があって $\Psi=\sum_n\lambda_na_n\otimes b_n$．このとき $\Tr_B\ket\Psi\bra\Psi=\sum_n\lambda_n^2\ket{a_n}\bra{a_n}$ で，縮約状態が純粋であることと $\Psi$ が積 $a\otimes b$ であることは同値である．
+$X=\ket v\bra u$（$\norm u=1$ としてよい）とし，右辺のトレースを，$u$ を含む $\Hil_A$ の正規直交基底と $\Hil_B$ の正規直交基底 $\{e_k\}$ のテンソル積で計算すると，$\ip u{(\Tr_B\rho)v}=\sum_k\ip{u\otimes e_k}{\rho(v\otimes e_k)}$ を得る．
+
+\begin{proposition}[系 B の操作は系 A の縮約状態を変えない]\label{prop:54-no-signalling}
+\index{no-signalling@no-signalling}%
+$\rho\in\mathcal S(\Hil_A\otimes\Hil_B)$ とし，$K_1,\dots,K_m\in\Bop(\Hil_B)$ が $\sum_iK_i^*K_i=\mathbf 1$ を満たすとする．$\rho'\defeq\sum_i(\mathbf 1\otimes K_i)\rho(\mathbf 1\otimes K_i)^*$ は状態で，$\Tr_B\rho'=\Tr_B\rho$ である．
 \end{proposition}
 \begin{proof}
-$\Psi=\sum_k\Psi_k\otimes e_k$ と展開し，$F\colon\ell^2\to\Hil_A$, $Fc=\sum c_k\Psi_k$（Hilbert--Schmidt）の Schmidt 分解 $F=\sum_n\lambda_n\ket{a_n}\bra{c^{(n)}}$（$c^{(n)}$ は $\ell^2$ の正規直交系）をとる．$\Psi_k=Fe_k=\sum_n\lambda_n\overline{c^{(n)}_k}a_n$ なので $\Psi=\sum_n\lambda_na_n\otimes b_n$，$b_n\defeq\sum_k\overline{c^{(n)}_k}e_k$（正規直交）．$\sum\lambda_n^2=\norm F_2^2=\norm\Psi^2=1$．縮約状態は定理~\ref{thm:54-partial-trace} の証明から $FF^*=\sum\lambda_n^2\ket{a_n}\bra{a_n}$．これが階数 $1$ であることは $\lambda_n$ が一つだけであること，すなわち $\Psi=a_1\otimes b_1$ と同値．
+$\rho'\ge0$ である．$X\in\Bop(\Hil_A)$ について，トレースの巡回性（\chref{ch:09} 定理~\ref{thm:09-trace}(3)）から $\Tr(\rho'(X\otimes\mathbf 1))=\sum_i\Tr(\rho(X\otimes K_i^*K_i))=\Tr(\rho(X\otimes\mathbf 1))$．とくに $\Tr\rho'=1$ である．
+\end{proof}
+
+$\rho'$ は，$K_i$ がユニタリ作用素一つならば系 B だけが時間発展した後の状態を，和が $\mathbf 1$ の直交射影ならば系 B で測定（結果は有限個，\S\ref{sec:54-7} の Lüders 則）をして結果を問わないときの状態を表す．したがって，もつれた状態を使っても，系 B での操作によって系 A へ信号を送ることはできない（\textbf{no-signalling}）．
+
+\begin{proposition}[純粋状態の Schmidt 分解]\label{prop:54-schmidt}
+単位ベクトル $\Psi\in\Hil_A\otimes\Hil_B$ は，正規直交系 $\{a_n\}\subset\Hil_A$, $\{b_n\}\subset\Hil_B$ と $\lambda_n>0$, $\sum\lambda_n^2=1$ により $\Psi=\sum_n\lambda_na_n\otimes b_n$ と書ける．このとき $\Tr_B\ket\Psi\bra\Psi=\sum_n\lambda_n^2\ket{a_n}\bra{a_n}$ で，縮約状態が純粋であることと $\Psi$ が積 $a\otimes b$ であることは同値である．
+\end{proposition}
+\begin{proof}
+$\Psi=\sum_k\Psi_k\otimes e_k$ と展開し，$F\colon\ell^2\to\Hil_A$, $Fc=\sum c_k\Psi_k$（Hilbert--Schmidt）の Schmidt 分解 $F=\sum_n\lambda_n\ket{a_n}\bra{c^{(n)}}$（$c^{(n)}$ は $\ell^2$ の正規直交系）をとる．$\Psi_k=Fe_k=\sum_n\lambda_n\overline{c^{(n)}_k}a_n$ なので $\Psi=\sum_n\lambda_na_n\otimes b_n$，$b_n\defeq\sum_k\overline{c^{(n)}_k}e_k$（正規直交）．$\sum\lambda_n^2=\norm F_2^2=\norm\Psi^2=1$．
+
+縮約状態は，定理~\ref{thm:54-partial-trace} の証明で $\{b_n\}$ を含む基底を使うと $\sum\lambda_n^2\ket{a_n}\bra{a_n}$．これが階数 $1$ ならば $\lambda_n$ は一つだけで，$\Psi=a_1\otimes b_1$．逆に $\Psi=a\otimes b$（$\norm a=\norm b=1$）ならば縮約状態は $\ket a\bra a$．
 \end{proof}
 
 \begin{definition}[もつれ]\label{def:54-entanglement}
 \index{ぶんりかのう@分離可能}\index{もつれたじょうたい@もつれた状態}%
-合成系の状態が\textbf{分離可能}であるとは，積状態 $\rho_A\otimes\rho_B$ の凸結合のトレースノルム閉包に属することをいい，そうでない状態を\textbf{もつれた状態}という．純粋状態 $\Psi$ については，もつれていないことと積であることが同値である（純粋状態が状態空間の端点であることと命題~\ref{prop:54-schmidt} による；\RLabel{引用}\cite{Q05}）．例えば Bell 状態 $\frac1{\sqrt2}(\ket{00}+\ket{11})$ はもつれており，その縮約状態は $\frac12\mathbf 1$ である．
+合成系の状態が\textbf{分離可能}であるとは，積状態 $\rho_A\otimes\rho_B$ の凸結合のトレースノルム閉包に属することをいい，そうでない状態を\textbf{もつれた状態}（エンタングルした状態）という．
 \end{definition}
 
+純粋状態 $\Psi$ がもつれていないことは，$\Psi$ が積 $a\otimes b$ であることと同値である．実際，命題~\ref{prop:54-schmidt} の分解で $\lambda_1$ を最大とすると，単位ベクトル $a,b$ について
+\[
+|\ip\Psi{a\otimes b}|\le\sum_n\lambda_n|\ip{a_n}a|\,|\ip{b_n}b|\le\lambda_1
+\]
+である．積状態は純粋な積状態の（無限個も許す）凸結合なので（定理~\ref{thm:54-extreme}），分離可能な $\rho$ は $\ip\Psi{\rho\Psi}\le\lambda_1^2$ を満たす．$\rho=\ket\Psi\bra\Psi$ が分離可能ならば $1\le\lambda_1^2$ となり，$\Psi=a_1\otimes b_1$ である．たとえば Bell 状態 $\frac1{\sqrt2}(\ket{00}+\ket{11})$（$\ket{jk}\defeq\ket j\otimes\ket k$）はもつれており，その縮約状態は $\frac12\mathbf 1$ である．
+
 \begin{remark}[公理 Q1--Q5 と古典力学の対応]
-第 1 部（\chrange{ch:34}{ch:35}）の古典力学の定式化と，本章の量子力学の公理 Q1--Q5 を対照すると次のようになる．
+対応は次の表のとおりである．
 \begin{center}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
 \hline
-項目 & 古典力学（第 1 部，\chrange{ch:34}{ch:35}） & 量子力学（公理 Q1--Q5，\chref{ch:54}） \\
+項目 & 古典力学（第 1 部，\chrange{ch:34}{ch:35}） & 量子力学（本章，公理 Q1--Q5） \\
 \hline
 状態（Q1） & シンプレクティック多様体 $(M,\omega)$ の点 $x\in M$（混合状態は $M$ 上の確率測度 $\mu$） & 可分複素 Hilbert 空間 $\Hil$ 上の密度作用素 $\rho\in\mathcal S(\Hil)$（純粋状態は $\ket\psi\bra\psi$） \\
 観測量（Q2） & 滑らかな関数 $f\in C^\infty(M)$（可換な Poisson 代数） & 自己共役作用素 $A$，または $\R$ 上の射影値測度 $P^A$（非可換） \\
 測定確率（Q3） & 確定値 $f(x)$（混合状態 $\mu$ では分布 $f_*\mu$，期待値 $\int_M f\,\dd\mu$） & Born 則 $\mu^A_\rho(\Delta)=\Tr(\rho P^A(\Delta))$，期待値 $\ip\psi{A\psi}$（$\psi\in\Dom(A)$） \\
 時間発展（Q4） & Hamiltonian $H\in C^\infty(M)$ による Hamilton 流 $\varphi^H_t$（$\frac{\dd}{\dd t}(f\circ\varphi^H_t)=\{f,H\}\circ\varphi^H_t$） & Hamiltonian $H$ によるユニタリ群 $U(t)=e^{-\ii tH/\hbar}$（$\rho_t=U(t)\rho U(t)^*$，$A_t=U(t)^*AU(t)$） \\
-合成系（Q5） & 直積 $(M_A\times M_B,\,\pi_A^*\omega_A+\pi_B^*\omega_B)$（周辺化による部分系の記述） & テンソル積 $\Hil_A\otimes\Hil_B$（部分トレース $\Tr_B\rho$ による縮約状態；もつれが存在） \\
+合成系（Q5） & 直積 $(M_A\times M_B,\,\pi_A^*\omega_A+\pi_B^*\omega_B)$（周辺化による部分系の記述） & テンソル積 $\Hil_A\otimes\Hil_B$（部分トレース $\Tr_B\rho$ による縮約状態；もつれた状態がある） \\
 \hline
 \end{tabular}
 \end{center}

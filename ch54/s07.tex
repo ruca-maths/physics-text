@@ -5,19 +5,22 @@
 可測空間 $(X,\mathcal B)$ 上の\textbf{正作用素値測度}（POVM）とは，写像 $E\colon\mathcal B\to\Bop(\Hil)$ で，各 $E(\Delta)\ge0$，$E(X)=\mathbf 1$，互いに素な $\Delta_n$ について $E(\bigcup\Delta_n)=\sum E(\Delta_n)$（弱収束）を満たすものをいう．状態 $\rho$ での結果の分布は $\Delta\mapsto\Tr(\rho E(\Delta))$ である．射影値測度は POVM の特別な場合である．
 \end{definition}
 
-\begin{example}[非鋭い測定]
-$\C^2$ 上で $E_\pm\defeq\frac12(\mathbf 1\pm\eta\sigma_3)$（$0<\eta<1$）は射影でない POVM で，検出効率 $\eta$ の不完全なスピン測定を表す．また，Bloch 球上の 4 つの正四面体の頂点 $n_j$ について $E_j\defeq\frac14(\mathbf 1+n_j\cdot\sigma)$ は POVM で，この 1 種類の測定の確率分布 $\{\Tr(\rho E_j)\}_{j=1}^4$（同一に準備された多数のコピーに対する統計）から状態 $\rho$ を一意に復元できる情報完全な測定（SIC-POVM）である（$\sum_jn_j=0$ から $\sum E_j=\mathbf 1$ であり，$n_j$ が $\R^3$ を張ることから確率 $\frac14(1+n_j\cdot r)$ が Bloch ベクトル $r$ を決める）．
+\begin{example}[鋭くない測定]
+$\C^2$ 上で $E_\pm\defeq\frac12(\mathbf 1\pm\eta\sigma_3)$（$0<\eta<1$）は射影でない POVM で，$\sigma_3$ の測定結果の符号を確率 $\frac12(1-\eta)$ で取り違える装置を表す．
+
+また，Bloch 球に内接する正四面体の頂点 $\boldsymbol n_1,\dots,\boldsymbol n_4$ について $E_j\defeq\frac14(\mathbf 1+\boldsymbol n_j\cdot\boldsymbol\sigma)$ とおくと，$\sum_j\boldsymbol n_j=0$ から $\sum_jE_j=\mathbf 1$ であり，$\{E_j\}$ は POVM である（SIC-POVM）．$\boldsymbol n_j$ は $\R^3$ を張るので，確率 $\Tr(\rho E_j)=\frac14(1+\boldsymbol n_j\cdot\boldsymbol r)$ から Bloch ベクトル $\boldsymbol r$ が決まる．すなわち，この 1 種類の測定の統計だけで状態 $\rho$ を復元できる（\textbf{情報完全}な測定）．
 \end{example}
 
 \begin{theorem}[Naimark の拡大定理（有限個の結果）]\label{thm:54-naimark}
-$\Hil$ 上の POVM $E_1,\dots,E_m\ge0$, $\sum_iE_i=\mathbf 1$ について，Hilbert 空間 $\mathcal K\defeq\Hil\otimes\C^m$，等長作用素 $V\colon\Hil\to\mathcal K$ と $\mathcal K$ 上の直交射影 $P_1,\dots,P_m$（$\sum P_i=\mathbf 1$）があって $E_i=V^*P_iV$．
+\index{Naimarkのかくだいていり@Naimark の拡大定理}%
+$\Hil$ 上の POVM $E_1,\dots,E_m\ge0$, $\sum_iE_i=\mathbf 1$ について，Hilbert 空間 $\mathcal K\defeq\Hil\otimes\C^m$，等長作用素 $V\colon\Hil\to\mathcal K$ と $\mathcal K$ 上の直交射影 $P_1,\dots,P_m$（$\sum P_i=\mathbf 1$）が存在して，$E_i=V^*P_iV$ となる．
 \end{theorem}
 \begin{proof}
-$V\psi\defeq\sum_iE_i^{1/2}\psi\otimes e_i$，$P_i\defeq\mathbf 1\otimes\ket{e_i}\bra{e_i}$ とする（$E_i^{1/2}$ は関数計算による正の平方根）．$\norm{V\psi}^2=\sum_i\norm{E_i^{1/2}\psi}^2=\sum_i\ip\psi{E_i\psi}=\norm\psi^2$ で等長．$\ip{V\phi}{P_iV\psi}=\ip{E_i^{1/2}\phi}{E_i^{1/2}\psi}=\ip\phi{E_i\psi}$．
+$V\psi\defeq\sum_iE_i^{1/2}\psi\otimes e_i$，$P_i\defeq\mathbf 1\otimes\ket{e_i}\bra{e_i}$ とする（$E_i^{1/2}$ は関数計算による正の平方根）．$\norm{V\psi}^2=\sum_i\norm{E_i^{1/2}\psi}^2=\sum_i\ip\psi{E_i\psi}=\norm\psi^2$ なので $V$ は等長である．$\ip{V\phi}{P_iV\psi}=\ip{E_i^{1/2}\phi}{E_i^{1/2}\psi}=\ip\phi{E_i\psi}$．
 \end{proof}
 
 \begin{remark}
-Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）を合わせた大きな系の射影測定」として実現できることを示す（図~\ref{fig:54-povm-naimark}）．一般の可測空間上の POVM についても同様の拡大が成り立つ（\RLabel{引用}\cite{Q05}）．
+Naimark の定理は，一般化された測定が系と補助系（$\C^m$）を合わせた大きな系の射影測定として実現できることを示す（図~\ref{fig:54-povm-naimark}）．一般の可測空間上の POVM についても同様の拡大が成り立つ（\RLabel{引用}\cite{Q19} 第 II 章定理 5.1）．
 \end{remark}
 
 \begin{figure}[htbp]
@@ -28,40 +31,45 @@ Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）
     \draw[thick,gray!70] (0,0) circle (1.45);
     \draw[dashed,gray!55] (-1.45,0) arc (180:0:1.45 and 0.36);
     \draw[gray!55] (-1.45,0) arc (180:360:1.45 and 0.36);
-    \coordinate (n1) at (0,1.45);
-    \coordinate (n2) at (-1.18,-0.60);
-    \coordinate (n3) at (1.12,-0.70);
-    \coordinate (n4) at (0.18,-0.24);
+    % orthographic projection, sin(elevation)=0.248; azimuth n2,n3,n4 = 200,320,80 deg
+    \coordinate (n1) at (0,1.405);
+    \coordinate (n2) at (-1.285,-0.584);
+    \coordinate (n3) at (1.047,-0.686);
+    \coordinate (n4) at (0.237,-0.134);
     \draw[thick,blue!75!black] (n1)--(n2)--(n3)--cycle;
     \draw[thick,blue!75!black,dashed] (n1)--(n4) (n2)--(n4) (n3)--(n4);
-    \fill[red!75!black] (n1) circle (2pt) node[above,font=\scriptsize] {$n_1$};
-    \fill[red!75!black] (n2) circle (2pt) node[below left,font=\scriptsize] {$n_2$};
-    \fill[red!75!black] (n3) circle (2pt) node[below right,font=\scriptsize] {$n_3$};
-    \fill[red!75!black] (n4) circle (2pt) node[right,font=\scriptsize] {$n_4$};
+    \fill[red!75!black] (n1) circle (2pt) node[above,font=\scriptsize] {$\boldsymbol n_1$};
+    \fill[red!75!black] (n2) circle (2pt) node[below left,font=\scriptsize] {$\boldsymbol n_2$};
+    \fill[red!75!black] (n3) circle (2pt) node[below right,font=\scriptsize] {$\boldsymbol n_3$};
+    \fill[red!75!black] (n4) circle (2pt) node[above left=-1pt,font=\scriptsize] {$\boldsymbol n_4$};
     \node[below,font=\small] at (0,-1.82) {(a) SIC-POVM（正四面体）};
   \end{scope}
   % (b) Naimark dilation
   \begin{scope}[xshift=4.2cm,yshift=0cm]
-    \node[font=\small] (in1) at (0,0.62) {$\psi\in\Hil$};
-    \node[font=\small] (in2) at (0,-0.62) {補助系 $\C^m$};
-    \node[draw,thick,fill=blue!7,minimum width=1.55cm,minimum height=1.75cm,align=center] (V) at (2.25,0) {$V$\\[-2pt]{\scriptsize 等長拡大}};
-    \draw[thick,->] (in1.east) -- (1.47,0.62);
-    \draw[thick,dashed,->] (in2.east) -- (1.47,-0.62);
-    \draw[thick,->] (3.03,0.62) -- (5.05,0.62) node[right,font=\small] {$\Hil$};
-    \node[draw,thick,fill=red!8,minimum width=1.45cm,minimum height=0.75cm,font=\scriptsize] (M) at (4.45,-0.62) {$P_i=\ket{e_i}\bra{e_i}$};
-    \draw[thick,->] (3.03,-0.62) -- (M.west);
-    \draw[thick,->] (M.east) -- ++(0.75,0) node[right,font=\scriptsize] {結果 $i$};
-    \node[below,font=\scriptsize] at (2.85,-1.28) {$E_i = V^*(\mathbf 1\otimes\ket{e_i}\bra{e_i})V$};
-    \node[below,font=\small] at (2.85,-1.82) {(b) Naimark の拡大定理};
+    \node[font=\small] (in1) at (0,0) {$\psi\in\Hil$};
+    \node[draw,thick,fill=blue!7,minimum width=1.2cm,minimum height=1.75cm] (V) at (1.9,0) {$V$};
+    \draw[thick,->] (in1.east) -- (V.west);
+    \draw[thick,->] (V.east |- 0,0.62) -- node[above,font=\small,pos=0.15] {$\Hil$} (6.2,0.62);
+    \node[draw,thick,fill=red!8,minimum width=1.45cm,minimum height=0.75cm,font=\scriptsize] (M) at (4.45,-0.62) {$\ket{e_i}\bra{e_i}$};
+    \draw[thick,->] (V.east |- 0,-0.62) -- node[above,font=\small,pos=0.42] {$\C^m$} (M.west);
+    \draw[thick,->] (M.east) -- (6.2,-0.62) node[right,font=\scriptsize] {結果 $i$};
+    \node[below,font=\scriptsize] at (2.85,-1.22) {$E_i=V^*P_iV,\quad P_i=\mathbf 1\otimes\ket{e_i}\bra{e_i}$};
+    \node[below,font=\small] at (2.85,-1.82){(b) Naimark の拡大定理};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) $\C^2$ の Bloch 球に内接する正四面体の 4 頂点が定める情報完全な SIC-POVM $E_j=\frac14(\mathbf 1+n_j\cdot\sigma)$．(b) Naimark の拡大定理（定理~\ref{thm:54-naimark}）：POVM $\{E_i\}$ は等長作用素 $V\colon\Hil\to\Hil\otimes\C^m$ と補助系上の射影測定 $\{P_i\}$ として実現される．}
+\caption{(a) $\C^2$ の Bloch 球に内接する正四面体の 4 頂点が定める情報完全な SIC-POVM $E_j=\frac14(\mathbf 1+\boldsymbol n_j\cdot\boldsymbol\sigma)$．(b) Naimark の拡大定理（定理~\ref{thm:54-naimark}）：POVM $\{E_i\}$ の測定は，等長作用素 $V\colon\Hil\to\Hil\otimes\C^m$ の後に補助系 $\C^m$ で基底 $\{e_i\}$ の射影測定を行うことで実現される．}
 \label{fig:54-povm-naimark}
 \end{figure}
 
+POVM は結果の確率だけを定める．測定の後の状態も含めて測定を記述するのが次の概念である．完全正値性は，測定に関わらない補助系 $\C^n$ を付け加えても正値性が保たれるという要請である．
+
 \begin{definition}[量子機器と Lüders 則]\label{def:54-instrument}
 \index{かんぜんせいち@完全正値}\index{りょうしきき@量子機器}\index{Ludersそく@Lüders 則}%
-線形写像 $\mathcal T\colon\mathcal L^1(\Hil)\to\mathcal L^1(\Hil)$ が\textbf{完全正値}であるとは，任意の $n\ge1$ と $\C^n$ の正規直交基底 $\{e_j\}_{j=1}^n$ に対し，$\mathcal L^1(\Hil\otimes\C^n)$ 上の写像 $(\mathcal T\otimes\id_n)\bigl(\sum_{j,k=1}^n X_{jk}\otimes\ket{e_j}\bra{e_k}\bigr)\defeq\sum_{j,k=1}^n\mathcal T(X_{jk})\otimes\ket{e_j}\bra{e_k}$（$X_{jk}\in\mathcal L^1(\Hil)$）が正値性を保つこと（$X\ge0\implies(\mathcal T\otimes\id_n)(X)\ge0$）をいう（基底の取り方によらない）．有限または可算個の結果 $i\in I$ をもつ\textbf{量子機器}とは，完全正値な線形写像 $\mathcal I_i\colon\mathcal L^1(\Hil)\to\mathcal L^1(\Hil)$ の族で，すべての $\rho\in\mathcal L^1(\Hil)$ について $\sum_{i\in I}\Tr\mathcal I_i(\rho)=\Tr\rho$（絶対収束）を満たすものであり，状態 $\rho\in\mathcal S(\Hil)$ で結果 $i$ を得る確率は $\Tr\mathcal I_i(\rho)$，そのときの測定後の状態は（$\Tr\mathcal I_i(\rho)>0$ のとき）$\mathcal I_i(\rho)/\Tr\mathcal I_i(\rho)$ である．離散スペクトルの観測量 $A=\sum_{i\in I}a_iP_i$（$\{P_i\}_{i\in I}$ は互いに直交する射影で $\sum_{i\in I}P_i=\mathbf 1$（強収束））について
+線形写像 $\mathcal T\colon\mathcal L^1(\Hil)\to\mathcal L^1(\Hil)$ が\textbf{完全正値}であるとは，任意の $n\ge1$ について，$\mathcal L^1(\Hil\otimes\C^n)$ の元を $\mathcal L^1(\Hil)$ の元の $n\times n$ 行列 $[X_{jk}]$ とみなし，$(\mathcal T\otimes\id_n)[X_{jk}]\defeq[\mathcal T(X_{jk})]$ とするとき，$X\ge0$ ならば $(\mathcal T\otimes\id_n)(X)\ge0$ であることをいう．
+
+有限または可算個の結果 $i\in I$ をもつ\textbf{量子機器}とは，完全正値写像 $\mathcal I_i\colon\mathcal L^1(\Hil)\to\mathcal L^1(\Hil)$ の族で，すべての $\rho\in\mathcal L^1(\Hil)$ について $\sum_{i\in I}\Tr\mathcal I_i(\rho)=\Tr\rho$（絶対収束）を満たすものである．状態 $\rho\in\mathcal S(\Hil)$ で結果 $i$ を得る確率は $\Tr\mathcal I_i(\rho)$ であり，そのときの測定後の状態は $\mathcal I_i(\rho)/\Tr\mathcal I_i(\rho)$ である．
+
+とくに離散スペクトルの観測量 $A=\sum_{i\in I}a_iP_i$（$a_i$ は互いに異なり，$P_i$ は固有射影で $\sum_{i\in I}P_i=\mathbf 1$）について
 \[
 \mathcal I_i(\rho)\defeq P_i\rho P_i\qquad(\rho\in\mathcal L^1(\Hil))
 \]
@@ -69,24 +77,14 @@ Naimark の定理は，一般化された測定が「系と補助系（$\C^m$）
 \end{definition}
 
 \begin{proposition}[Lüders 則の再現性]\label{prop:54-repeatable}
-状態 $\rho\in\mathcal S(\Hil)$ に対する Lüders 則による測定で確率 $\Tr(\rho P_i)>0$ となる結果 $i$ を得た直後に同じ観測量を測定すると，確率 $1$ で同じ結果 $i$ を得る．また，Lüders 則の機器 $\{\mathcal I_i\}_{i\in I}$ は量子機器の公理を満たす．
+Lüders 則の $\{\mathcal I_i\}_{i\in I}$ は量子機器である．状態 $\rho$ でこの測定を行って確率 $\Tr(\rho P_i)>0$ の結果 $i$ を得た直後に同じ観測量を測定すると，確率 $1$ で同じ結果 $i$ を得る．
 \end{proposition}
 \begin{proof}
-$\Tr(P_i\rho P_i)=\Tr(\rho P_i)>0$（\chref{ch:09} 定理~\ref{thm:09-trace}(3) と $P_i^2=P_i$）なので測定後の状態 $\rho_i\defeq P_i\rho P_i/\Tr(P_i\rho P_i)\in\mathcal S(\Hil)$ は定義され，$P_jP_i=\delta_{ij}P_i$ から
-\[
-\Tr(\rho_iP_j)=\frac{\Tr(P_jP_i\rho P_i)}{\Tr(P_i\rho P_i)}=\delta_{ij}.
-\]
-次に任意の $\rho\in\mathcal L^1(\Hil)$ について，$\mathcal I_i(\rho)=P_i\rho P_i\in\mathcal L^1(\Hil)$ は線形であり，$\Tr\mathcal I_i(\rho)=\Tr(\rho P_i)$．Schmidt 分解 $\rho=\sum_n s_n\ket{\phi_n}\bra{\psi_n}$（$s_n>0$，$\sum_ns_n=\norm\rho_1<\infty$，$\{\phi_n\},\{\psi_n\}$ は正規直交系；\chref{ch:09} 命題~\ref{prop:09-schmidt}）をとると，$\Tr(\rho P_i)=\sum_n s_n\ip{\psi_n}{P_i\phi_n}$ である．$P_i$ の直交性と $\sum_{i\in I}P_i=\mathbf 1$（強収束）から
-\[
-\sum_{i\in I}\bigl|\ip{\psi_n}{P_i\phi_n}\bigr|\le\sum_{i\in I}\norm{P_i\psi_n}\norm{P_i\phi_n}\le\Bigl(\sum_{i\in I}\norm{P_i\psi_n}^2\Bigr)^{1/2}\Bigl(\sum_{i\in I}\norm{P_i\phi_n}^2\Bigr)^{1/2}=\norm{\psi_n}\norm{\phi_n}=1
-\]
-なので，二重級数 $\sum_{i,n}s_n|\ip{\psi_n}{P_i\phi_n}|\le\norm\rho_1<\infty$ は絶対収束し，和の順序交換により
-\[
-\sum_{i\in I}\Tr\mathcal I_i(\rho)=\sum_n s_n\sum_{i\in I}\ip{\psi_n}{P_i\phi_n}=\sum_n s_n\ip{\psi_n}{\phi_n}=\Tr\rho.
-\]
-最後に，任意の $n\ge1$ と $X=\sum_{j,k=1}^n X_{jk}\otimes\ket{e_j}\bra{e_k}\in\mathcal L^1(\Hil\otimes\C^n)$（$X\ge0$）について，$(\mathcal I_i\otimes\id_n)(X)=\sum_{j,k=1}^n(P_i X_{jk}P_i)\otimes\ket{e_j}\bra{e_k}=(P_i\otimes\mathbf 1_n)X(P_i\otimes\mathbf 1_n)^*$（$P_i^*=P_i$）となる．任意の $\Phi\in\Hil\otimes\C^n$ に対して $\ip\Phi{(P_i\otimes\mathbf 1_n)X(P_i\otimes\mathbf 1_n)^*\Phi}=\ip{(P_i\otimes\mathbf 1_n)\Phi}{X(P_i\otimes\mathbf 1_n)\Phi}\ge0$ なので $(\mathcal I_i\otimes\id_n)(X)\ge0$ であり，$\mathcal I_i$ は完全正値である．
+$\Tr\mathcal I_i(\rho)=\Tr(\rho P_i)$（\chref{ch:09} 定理~\ref{thm:09-trace}(3) と $P_i^2=P_i$）なので，$\rho\in\mathcal S(\Hil)$ ならば $\sum_i\Tr\mathcal I_i(\rho)=1$ である（命題~\ref{prop:54-born}）．$\mathcal L^1(\Hil)$ の元は四つの正のトレースクラス作用素の線形結合なので，$\sum_i\Tr\mathcal I_i(\rho)=\Tr\rho$ はすべての $\rho\in\mathcal L^1(\Hil)$ で絶対収束して成り立つ．完全正値性は，$X\ge0$ ならば $(\mathcal I_i\otimes\id_n)(X)=(P_i\otimes\mathbf 1_n)X(P_i\otimes\mathbf 1_n)\ge0$ であることによる．
+
+測定後の状態を $\rho_i\defeq P_i\rho P_i/\Tr(\rho P_i)$ とすると，$P_jP_i=\delta_{ij}P_i$ から $\Tr(\rho_iP_j)=\delta_{ij}$ である．
 \end{proof}
 
 \begin{problem}[量子測定問題]\label{prob:54-measurement}
-Lüders 則は Schrödinger 方程式（ユニタリな時間発展）とは異なる非線形・確率的な状態変化であり，両者の関係（\textbf{測定問題}）は量子論の解釈の問題として本書の範囲外とする．ただし，測定装置を量子系として扱い，系と装置の相互作用をユニタリに記述したうえで装置の指針を射影測定すると，系の状態変化は量子機器として表される（小澤の定理，\RLabel{引用}\cite{Q05}）．一般の完全正値写像と Kraus 表現，および任意の量子機器のこの測定過程としての構成については後の \chref{ch:65}（\S\ref{sec:65-1}--\S\ref{sec:65-3}）で扱う．
+Lüders 則は，Schrödinger 方程式によるユニタリな時間発展とは異なる，非線形で確率的な状態変化である．両者の関係（\textbf{測定問題}）は量子論の解釈の問題として本書の範囲外とする．ただし，測定装置も量子系として扱い，系と装置のユニタリな相互作用の後で装置の指針を射影測定すると，系の状態変化は量子機器で表される．逆に任意の量子機器はこの形に実現できる（小澤の定理；\RLabel{引用}M.~Ozawa, \emph{J.\ Math.\ Phys.} 25 (1984), 79--87．\chref{ch:65} \S\ref{sec:65-3} も参照）．
 \end{problem}
