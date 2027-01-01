@@ -1,20 +1,33 @@
 \section{畳み込みと正則化}\label{sec:13-3}
 
 \begin{definition}[超関数と試験関数の畳み込み]\label{def:13-dist-conv}
+\index{たたみこみ（ちょうかんすう）@畳み込み（超関数）}%
 $u\in\mathcal D'(\R^n)$，$\varphi\in C_c^\infty(\R^n)$ について $(u*\varphi)(x)\defeq\pair u{\varphi(x-\cdot)}$ と定める．
 \end{definition}
 
 \begin{proposition}\label{prop:13-convolution}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $u*\varphi\in C^\infty(\R^n)$ であり，$\partial^\alpha(u*\varphi)=(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$ が成り立つ．
 \item $u*\rho_\varepsilon\to u$（$\mathcal D'(\R^n)$ で）．したがって $C_c^\infty(\R^n)$ は $\mathcal D'(\R^n)$ で弱 * 位相（\chref{ch:09} \S\ref{sec:09-3}）に関して稠密（\textbf{弱 * 稠密}\index{じゃくすたーちゅうみつ@弱 * 稠密}）である．
 \item $\supp(u*\varphi)\subset\supp u+\supp\varphi$．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $x_k\to x$ ならば $\varphi(x_k-\cdot)\to\varphi(x-\cdot)$（$\mathcal D(\R^n)$ で）なので，$u$ の連続性から $u*\varphi$ は連続である．差分商 $\frac{\varphi(x+he_j-\cdot)-\varphi(x-\cdot)}h\to(\partial_j\varphi)(x-\cdot)$ も $\mathcal D(\R^n)$ で収束するので，$u$ の連続性から $\partial_j(u*\varphi)=u*\partial_j\varphi$ となり，これも連続である．帰納法により $u*\varphi\in C^\infty(\R^n)$．また $\pair{\partial_j u}{\varphi(x-\cdot)}=-\pair u{\partial_{y_j}(\varphi(x-y))}=\pair u{(\partial_j\varphi)(x-\cdot)}$ から $(\partial^\alpha u)*\varphi=u*\partial^\alpha\varphi$ を得る．
-\item $\check\rho(x)\defeq\rho(-x)$ とおくと，Riemann 和による $\mathcal D(\R^n)$ での近似により $u$ と積分を交換して $\pair{u*\rho_\varepsilon}\varphi=\pair u{\check\rho_\varepsilon*\varphi}$ を得る．補題~\ref{lem:13-bump}(2) より $\check\rho_\varepsilon*\varphi\to\varphi$（$\mathcal D(\R^n)$ で）ゆえ $u*\rho_\varepsilon\to u$（$\mathcal D'(\R^n)$ で）．さらに $\bar B(0,1)$ の近傍で $1$ となる $\tilde\chi\in C_c^\infty(\R^n)$ をとり $\chi_R(x)=\tilde\chi(x/R)$ とおけば，$\chi_R(u*\rho_\varepsilon)\in C_c^\infty(\R^n)$ は $R\to\infty$，$\varepsilon\downarrow0$ で $u$ に弱 * 収束する．
-\item $x\notin\supp u+\supp\varphi$ ならば $\supp\varphi(x-\cdot)=x-\supp\varphi$ は $\supp u$ と交わらないので $(u*\varphi)(x)=0$．$\supp u$ は閉，$\supp\varphi$ はコンパクトなので $\supp u+\supp\varphi$ は閉集合であり（$a_k+b_k\to c$ ならば $b_k$ の収束部分列をとる），右辺は閉包をとらずに台を含む．
+\item $\check\rho(x)\defeq\rho(-x)$ とおく．Riemann 和 $\sum_{j\in\Z^n}h^n\varphi(hj)\rho_\varepsilon(hj-\cdot)$ は $h\downarrow0$ で $\check\rho_\varepsilon*\varphi$ に $\mathcal D(\R^n)$ で収束する（一様連続性による）ので，$\pair{u*\rho_\varepsilon}\varphi=\pair u{\check\rho_\varepsilon*\varphi}$ を得る．補題~\ref{lem:13-bump}(2) より $\check\rho_\varepsilon*\varphi\to\varphi$（$\mathcal D(\R^n)$ で）ゆえ $u*\rho_\varepsilon\to u$（$\mathcal D'(\R^n)$ で）．さらに定義~\ref{def:13-test-spaces} の $\tilde\chi$ により $\chi_R(x)=\tilde\chi(x/R)$ とおけば，$\chi_R(u*\rho_\varepsilon)\in C_c^\infty(\R^n)$ は $R\to\infty$，$\varepsilon\downarrow0$ で $u$ に弱 * 収束する．
+\item $x\notin\supp u+\supp\varphi$ ならば $\supp\varphi(x-\cdot)=x-\supp\varphi$ は $\supp u$ と交わらないので $(u*\varphi)(x)=0$．$\supp u$ は閉，$\supp\varphi$ はコンパクトなので $\supp u+\supp\varphi$ は閉集合であり（$a_k+b_k\to c$ ならば $b_k$ の収束部分列をとる），右辺は閉包をとらずに台を含む．\qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{proposition}[テンソル積]\label{prop:13-tensor}
+\index{てんそるせき（ちょうかんすう）@テンソル積（超関数）}%
+$X\subset\R^m$，$Y\subset\R^n$ を開集合，$u\in\mathcal D'(X)$，$v\in\mathcal D'(Y)$ とする．$\pair{u\otimes v}{\varphi\otimes\psi}=\pair u\varphi\pair v\psi$（$(\varphi\otimes\psi)(x,y)=\varphi(x)\psi(y)$）となる $u\otimes v\in\mathcal D'(X\times Y)$ がただ一つ存在し，$\pair{u\otimes v}\chi=\pair u{\pair v{\chi(x,\cdot)}}=\pair v{\pair u{\chi(\cdot,y)}}$ である（$v=1$ ならば $u$ と積分の交換）．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:13-convolution}(1) と同様に，$\pair v{\chi(x,\cdot)}$ は $x$ の $C_c^\infty$ 関数で，微分は $v$ の中で行えるので，$\pair u{\pair v{\chi(x,\cdot)}}$ は超関数を定める．順序を替えた式も同様で，両者は $\varphi\otimes\psi$ の上で一致する．$\chi$ を軟化子の積 $\rho_\varepsilon\otimes\rho'_\varepsilon$ で軟化し，同命題 (2) の証明のように Riemann 和で近似すれば，$\varphi\otimes\psi$ の一次結合は $\mathcal D(X\times Y)$ で稠密であり，一意性も従う．
+\end{proof}
+
+\begin{remark}[超関数どうしの畳み込み]\label{rem:13-conv-general}
+$\{(x,y)\in\supp u\times\supp v\st x+y\in\supp\varphi\}$ がどの $\varphi\in C_c^\infty(\R^n)$ についてもコンパクトならば（一方の台がコンパクト，両方の台が錐 $\{x_1\ge|(x_2,\dots,x_n)|\}$ に含まれる，など），その近傍で $1$ となる $\kappa\in C_c^\infty(\R^{2n})$ により $\pair{u*v}\varphi\defeq\pair{u\otimes v}{\kappa(x,y)\varphi(x+y)}$ と定める（$\kappa$ によらず，定義~\ref{def:13-dist-conv} を拡張する）．$u*v=v*u$，$u*\delta_0=u$，$\partial^\alpha(u*v)=(\partial^\alpha u)*v$ である．
+\end{remark}

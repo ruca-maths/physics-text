@@ -3195,3 +3195,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch54/s03` の射影値測度の対応の参照先を `cor:12-pvm` に，`ch62/s03` の Nelson の定理の根拠を Q01（記述なし）から `thm:56-nelson`(1) に．`ch13/s02` の「`lem:12-herglotz` の証明 (iv)」は (4)．`ch59/s01` の冒頭は同じ説明が二度ある
 - **次セッション開始地点**: `ch13` の Agent 2 から開始
+
+### Batch 157: `ch13/s00.tex`〜`s04.tex`（導入・試験関数と超関数・畳み込み・Fourier 変換．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch13`）
+- **Open Issues (ch13)**: 0 件（API で実測確認済み）
+- **Base Commit**: 9664155（`review/claude-ch12` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch13_distributions_fourier_sobolev.tex`)**: 略解込み・略解なし（ともに 18 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 6 行；`s01`: 36 行，labels 4；`s02`: 95 行，labels 9；`s03`: 33 行，labels 5；`s04`: 215 行，labels 17）．新設ラベル：`prop:13-tensor`，`rem:13-conv-general`
+- **主な修正**: `lem:13-bump`(2)：一様収束の証明がなかった／`thm:13-fourier-S`：$\mathcal F\mathcal F^{-1}=\mathrm{id}$ が抜けていた／`thm:13-dirichlet-pointwise`：のこぎり波に使えない仮定の書き方／`thm:13-fourier-series`：(1)(2) を分け Fejér 和で証明／`thm:13-hermite`(2)：複素列と収束の意味／特異台・$\mathcal E'(U)$ の対応：定義の不足／`def:13-tempered`：$L^2$ の包含／`thm:13-uncertainty`：言い方と $\hbar=1$／`ex:13-s4-pv`：$P(1/x)\in\mathcal S'$ の理由／`fig:13-uncertainty`：幅のラベル／`ex:13-s1-not-analytic` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 158: `ch13/s05.tex`・`s06.tex`・`s08.tex`・`s99.tex`（Paley--Wiener・核定理・基本解・章末．再校閲（`s07` は ch14 の中で印刷されるので ch14 のバッチで扱う））【ch13 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch13`）
+- **Open Issues (ch13)**: 0 件（API で実測確認済み）
+- **Base Commit**: 9664155（`review/claude-ch12` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch13_distributions_fourier_sobolev.tex`)**: 略解込み・略解なし（ともに 18 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s05`: 51 行，labels 4；`s06`: 52 行，labels 5；`s08`: 116 行，labels 8；`s99`: 37 行，labels 2）．新設ラベル：`lem:13-separate-continuity`
+- **主な修正**: `thm:13-paley-wiener`・`thm:13-pws`：延長の連続性と積分の交換／`thm:13-kernel`：半ノルムが未定義．仮定を，`ch77` が使う「変数ごとの連続性」に弱めた／`rem:13-kernel-D'`：証明を追加／`thm:13-heat`：境界項の極限／`prop:13-kg`：$E_{\mathrm{ret}}\in\mathcal S'$／章末：二点関数の特異性は光円錐上，Klein--Gordon の Fourier 変換の定数／`fig:13-fundamental-sols`：曲線，記号，円錐の傾き／文献欄：F03 に Malgrange--Ehrenpreis の定理はない → M15 §7.1，F22 付録 A に核定理はない，M16・M17 を削った／`ex:13-end-heat-semigroup` を Liouville の定理に差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch68/s06` の参照先を `ex:13-end-heat-semigroup` に，`ch60c/s01` のトーラス上の Rellich の定理を `lem:29-torus`(3) に，`ch66b/s02` の `thm:13-rellich` の章を `ch14` に．`ch37/s02`・`ch48/s04` の Stone--Weierstrass の参照先は `ch05` がよい
+- **次セッション開始地点**: `ch14` の Agent 2 から開始
