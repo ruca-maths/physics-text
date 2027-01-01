@@ -2,72 +2,70 @@
 
 \begin{definition}[平衡点と安定性]\label{def:11-stability}
 \index{へいこうてん@平衡点}\index{Lyapunovあんてい@Lyapunov 安定}\index{ぜんきんあんてい@漸近安定}\index{ふあんてい@不安定}%
-開集合 $U\subset\R^n$ 上の自律系 $x'=F(x)$（$F$ は局所 Lipschitz，流れを $\varphi_t$ とする）について，$F(x_*)=0$ となる $x_*\in U$ を\textbf{平衡点}という．
+開集合 $U\subset\R^n$ 上の自励系 $x'=F(x)$（$F$ は局所 Lipschitz，流れを $\varphi_t$ とする）について，$F(x_*)=0$ となる $x_*\in U$ を\textbf{平衡点}という．
 \begin{itemize}
 \item $x_*$ が \textbf{Lyapunov 安定}であるとは，任意の $\varepsilon>0$ に対し $\delta>0$ があって $\norm{x-x_*}<\delta$ ならば $t\ge0$ で $\varphi_t(x)$ が定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ となることをいう．
 \item さらに，ある $\delta_0>0$ に対し $\norm{x-x_*}<\delta_0$ ならば $\varphi_t(x)\to x_*$（$t\to\infty$）が成り立つとき，Lyapunov 安定性と合わせて\textbf{漸近安定}という．
-\item Lyapunov 安定でないとき $x_*$ は\textbf{不安定}であるという（すなわち，ある $\varepsilon>0$ に対し任意の $\delta>0$ で $\norm{x-x_*}<\delta$ かつ，ある $t\ge0$ で $\varphi_t(x)$ が未定義となるか $\norm{\varphi_t(x)-x_*}\ge\varepsilon$ となる点 $x$ が存在する）．
+\item Lyapunov 安定でないとき $x_*$ は\textbf{不安定}であるという．
 \end{itemize}
 \end{definition}
 
 \begin{theorem}[Lyapunov の安定性定理]\label{thm:11-lyapunov}
 \index{Lyapunovのあんていせいていり@Lyapunov の安定性定理}\index{Lyapunovかんすう@Lyapunov 関数}%
-$x_*$ を平衡点（$F(x_*)=0$）とし，$V$ を $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$（$x\in N\setminus\{x_*\}$）とする（このような関数を \textbf{Lyapunov 関数}という）．
-\begin{enumerate}
-\item $N$ 上で $\dot V\defeq\nabla V\cdot F\le0$ ならば $x_*$ は Lyapunov 安定である．
+$x_*$ を平衡点とする．$V$ は $x_*$ の近傍 $N$ 上の $C^1$ 関数で，$V(x_*)=0$, $V(x)>0$（$x\in N\setminus\{x_*\}$）を満たすとし，$\dot V\defeq\nabla V\cdot F$ とおく．
+\begin{enumerate}[label=(\arabic*)]
+\item $N$ 上で $\dot V\le0$ ならば（このとき $V$ を \textbf{Lyapunov 関数}という），$x_*$ は Lyapunov 安定である．
 \item $N\setminus\{x_*\}$ 上で $\dot V<0$ ならば $x_*$ は漸近安定である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item 十分小さい $\varepsilon>0$（$\bar B(x_*,\varepsilon)\subset N$ となるもの）について示せば十分である．球面 $\norm{x-x_*}=\varepsilon$ はコンパクトで $x_*$ を含まないので $m\defeq\min_{\norm{x-x_*}=\varepsilon}V>0$．$V$ の連続性と $V(x_*)=0$ から $\delta\in(0,\varepsilon]$ を選べば $\norm{x-x_*}<\delta\Rightarrow V(x)<m$ となる．$\frac{\dd}{\dd t}V(\varphi_t(x))=\dot V(\varphi_t(x))\le0$ なので軌道は球面 $\norm{\cdot-x_*}=\varepsilon$ に達せず，コンパクト集合 $\bar B(x_*,\varepsilon)\subset U$ に留まるから，定理~\ref{thm:11-maximal} により $t\ge0$ 全体で定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ が成り立つ．
-\item (1) で定めた $\delta>0$ に対し $\norm{x-x_*}<\delta$ とすると，$V(\varphi_t(x))$ は単調非増加かつ下に有界（$\ge0$）なので極限 $c\defeq\lim_{t\to\infty}V(\varphi_t(x))\ge0$ をもつ．$c>0$ と仮定すると軌道はコンパクト集合 $\{y\in\bar B(x_*,\varepsilon)\st V(y)\ge c\}$（$x_*$ を含まない）に留まり，そこで連続関数 $\dot V<0$ は最大値 $-\eta<0$ をとるので $V(\varphi_t(x))\le V(x)-\eta t\to-\infty$ となり矛盾する．よって $c=0$．もし $\varphi_t(x)\not\to x_*$ ならば $\norm{\varphi_{t_k}(x)-x_*}\ge\eta'>0$, $t_k\to\infty$ となる列があり，コンパクト集合 $\bar B(x_*,\varepsilon)$ の中で収束部分列の極限 $y\ne x_*$ をもつが，連続性から $V(y)=c=0$ となって $V$ の正値性に反する．ゆえに $\varphi_t(x)\to x_*$ である．
+\begin{enumerate}[label=(\arabic*)]
+\item 十分小さい $\varepsilon>0$（$\bar B(x_*,\varepsilon)\subset N$ となるもの）について示せばよい．球面 $\norm{x-x_*}=\varepsilon$ はコンパクトで $x_*$ を含まないので $m\defeq\min_{\norm{x-x_*}=\varepsilon}V>0$．$V$ の連続性と $V(x_*)=0$ から $\delta\in(0,\varepsilon]$ を選べば $\norm{x-x_*}<\delta\Rightarrow V(x)<m$ となる．$\frac{\dd}{\dd t}V(\varphi_t(x))=\dot V(\varphi_t(x))\le0$ なので軌道は球面 $\norm{\cdot-x_*}=\varepsilon$ に達せず，コンパクト集合 $\bar B(x_*,\varepsilon)\subset U$ に留まるから，定理~\ref{thm:11-maximal} により $t\ge0$ 全体で定義され $\norm{\varphi_t(x)-x_*}<\varepsilon$ が成り立つ．
+\item (1) で定めた $\delta>0$ に対し $\norm{x-x_*}<\delta$ とすると，$V(\varphi_t(x))$ は単調非増加かつ下に有界（$\ge0$）なので極限 $c\defeq\lim_{t\to\infty}V(\varphi_t(x))\ge0$ をもつ．$c>0$ と仮定すると軌道はコンパクト集合 $\{y\in\bar B(x_*,\varepsilon)\st V(y)\ge c\}$（$x_*$ を含まない）に留まり，そこで連続関数 $\dot V<0$ は最大値 $-\eta<0$ をとるので $V(\varphi_t(x))\le V(x)-\eta t\to-\infty$ となり矛盾する．よって $c=0$．もし $\varphi_t(x)\not\to x_*$ ならば $\norm{\varphi_{t_k}(x)-x_*}\ge\eta'>0$, $t_k\to\infty$ となる列があり，コンパクト集合 $\bar B(x_*,\varepsilon)$ の中で収束部分列の極限 $y\ne x_*$ をもつが，連続性から $V(y)=c=0$ となって $V$ の正値性に反する．ゆえに $\varphi_t(x)\to x_*$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
-特に $\dot V=\nabla V\cdot F\equiv0$（すなわち，すべての解に沿って $V(\varphi_t(x))$ が一定）を満たす $C^1$ 関数 $V$ を流れの\textbf{保存量}\index{ほぞんりょう@保存量}（\textbf{第一積分}\index{だいいちせきぶん@第一積分}）といい，孤立した極小点で定理~\ref{thm:11-lyapunov}(1) を適用できる．
+$\dot V=\nabla V\cdot F\equiv0$（すなわち，すべての解に沿って $V(\varphi_t(x))$ が一定）を満たす $C^1$ 関数 $V$ を流れの\textbf{保存量}\index{ほぞんりょう@保存量}（\textbf{第一積分}\index{だいいちせきぶん@第一積分}）という．その孤立した極小点には定理~\ref{thm:11-lyapunov}(1) を適用できる．
 
-Lyapunov 安定性定理の証明における $\varepsilon$--$\delta$ 球と等位集合 $\{V<m\}$ の包含関係を図~\ref{fig:11-lyapunov} に示す．
+Lyapunov 安定性定理の証明における二つの球と集合 $\{V<m\}$ の包含関係を図~\ref{fig:11-lyapunov} に示す．
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=1.0]
   \draw[dashed,thick,gray!70!black] (0,0) circle (2.40);
   \node[font=\scriptsize,gray!60!black,anchor=south east] at (130:2.42) {$B(x_*,\varepsilon)$};
-  \fill[blue!8] (0,0) ellipse (2.25 and 1.48);
-  \draw[thick,blue!75!black] (0,0) ellipse (2.25 and 1.48);
+  \fill[blue!8] (0,0) ellipse (2.40 and 1.48);
+  \draw[thick,blue!75!black] (0,0) ellipse (2.40 and 1.48);
   \node[font=\scriptsize,blue!75!black,above] at (-0.45,1.50) {$\{V=m\}$};
   \draw[dashed,thick,teal!75!black] (0,0) circle (1.05);
   \draw[thin,teal!75!black] (-40:1.05) -- (-40:2.65) node[right,font=\scriptsize] {$B(x_*,\delta)$};
-  \draw[thin,blue!50!black] (0,0) ellipse (1.45 and 0.92);
-  \coordinate (P) at (1.50,1.103);
-  \draw[->,thick,orange!85!black] (P) -- ($(P)+(0.47,0.80)$) node[above right=-1pt,font=\scriptsize] {$\nabla V$};
-  \draw[->,thick,red!75!black] (P) -- ($(P)+(-0.75,0.20)$) node[above,font=\scriptsize] {$F$};
+  \coordinate (P) at (1.50,1.155);
+  \draw[->,thick,orange!85!black] (P) -- ($(P)+(0.407,0.825)$) node[above right=-1pt,font=\scriptsize] {$\nabla V$};
+  \draw[->,thick,red!75!black] (P) -- ($(P)+(-0.72,0.10)$) node[left=-1pt,font=\scriptsize] {$F$};
   \fill (P) circle (1.6pt);
   \node[font=\scriptsize,red!75!black,anchor=west] at (2.45,1.10) {$\nabla V\cdot F\le 0$};
-  \draw[very thick,red!75!black,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{Latex}},mark=at position 0.72 with {\arrow{Latex}}}]
-    (-0.7,0.45) .. controls (-1.35,0.2) and (-1.15,-0.75) .. (-0.3,-0.65)
-    .. controls (0.45,-0.55) and (0.5,0.25) .. (0.08,0.12);
-  \fill[black] (0,0) circle (1.8pt) node[below left,font=\scriptsize] {$x_*$};
+  \draw[very thick,red!75!black,postaction={decorate},decoration={markings,mark=at position 0.25 with {\arrow{Latex}},mark=at position 0.72 with {\arrow{Latex}}},domain=0:400,samples=80]
+    plot ({1.632*exp(-0.00314*\x)*cos(95+\x)},{1.006*exp(-0.00314*\x)*sin(95+\x)});
+  \fill[black] (0,0) circle (1.8pt) node[below right=-2pt,font=\scriptsize] {$x_*$};
 \end{tikzpicture}
-\caption{Lyapunov 安定性定理（定理~\ref{thm:11-lyapunov}）の幾何学的証明：$B(x_*,\delta)\subset\{V<m\}\subset B(x_*,\varepsilon)$ の包含関係と，等位面上で内向きを向くベクトル場（$\nabla V\cdot F\le 0$）による軌道の閉じ込め．}\label{fig:11-lyapunov}
+\caption{Lyapunov 安定性定理（定理~\ref{thm:11-lyapunov}）の幾何学的証明：$\bar B(x_*,\varepsilon)$ の中で考えた包含関係 $B(x_*,\delta)\subset\{V<m\}\subset B(x_*,\varepsilon)$ と，等位面上で外を向かないベクトル場（$\nabla V\cdot F\le 0$）による軌道の閉じ込め．}\label{fig:11-lyapunov}
 \end{figure}
 
 \begin{theorem}[線形化による安定性]\label{thm:11-linearization}
 $F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ のすべての固有値の実部が負ならば，$x_*$ は漸近安定であり，近傍の解は指数的に $x_*$ に近づく．
 \end{theorem}
 \begin{proof}
-平行移動により $x_*=0$ としてよい．命題~\ref{prop:11-exp-bound} によりある $C,\alpha>0$ で $\norm{e^{sA}}\le Ce^{-\alpha s}$（$s\ge0$）であり，$\norm{e^{sA^{\mathsf T}}}=\norm{(e^{sA})^{\mathsf T}}=\norm{e^{sA}}$ から $\norm{e^{sA^{\mathsf T}}e^{sA}}\le C^2e^{-2\alpha s}$ が可積分である．よって $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\,\dd s$ は絶対収束して対称行列を定め，$x\ne0$ に対し $x\cdot Qx=\int_0^\infty\norm{e^{sA}x}^2\,\dd s>0$ なので正定値である．また $\frac{\dd}{\dd s}(e^{sA^{\mathsf T}}e^{sA})=A^{\mathsf T}e^{sA^{\mathsf T}}e^{sA}+e^{sA^{\mathsf T}}e^{sA}A$ を $0$ から $\infty$ まで積分して $A^{\mathsf T}Q+QA=-I$ を得る．
+平行移動により $x_*=0$ としてよい．命題~\ref{prop:11-exp-bound} によりある $C,\alpha>0$ で $\norm{e^{sA}}\le Ce^{-\alpha s}$（$s\ge0$）であり，$\norm{e^{sA^{\mathsf T}}}=\norm{(e^{sA})^{\mathsf T}}=\norm{e^{sA}}$ から $\norm{e^{sA^{\mathsf T}}e^{sA}}\le C^2e^{-2\alpha s}$ であり，右辺は可積分である．よって $Q\defeq\int_0^\infty e^{sA^{\mathsf T}}e^{sA}\,\dd s$ は絶対収束して対称行列を定め，$x\ne0$ に対し $x\cdot Qx=\int_0^\infty\norm{e^{sA}x}^2\,\dd s>0$ なので正定値である．また $\frac{\dd}{\dd s}(e^{sA^{\mathsf T}}e^{sA})=A^{\mathsf T}e^{sA^{\mathsf T}}e^{sA}+e^{sA^{\mathsf T}}e^{sA}A$ を $0$ から $\infty$ まで積分して $A^{\mathsf T}Q+QA=-I$ を得る．
 
 $V(x)=x\cdot Qx$ とおくと，$F(x)=Ax+r(x)$（$\norm{r(x)}=o(\norm x)$）について
 \[
 \dot V(x)=x\cdot(A^{\mathsf T}Q+QA)x+2Qx\cdot r(x)=-\norm x^2+2Qx\cdot r(x)\le-\tfrac12\norm x^2
 \]
-が $\norm x$ が十分小さいときに成り立つ．$V(x)\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$ となり，定理~\ref{thm:11-lyapunov} により $0$ は漸近安定で，近傍の軌道に沿って $V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$ である．$Q$ は正定値なので最小固有値 $q>0$ について $q\norm x^2\le V(x)$ であり，$\norm{\varphi_t(x)}\le(V(x)/q)^{1/2}e^{-t/(4\norm Q)}$ と指数的に減衰する．
+が，$x$ が $0$ に十分近ければ成り立つ．$V(x)\le\norm Q\norm x^2$ なので $\dot V\le-V/(2\norm Q)$ となり，定理~\ref{thm:11-lyapunov} により $0$ は漸近安定で，近傍の軌道に沿って $V(\varphi_t(x))\le e^{-t/(2\norm Q)}V(x)$ である．$Q$ は正定値なので最小固有値 $q>0$ について $q\norm x^2\le V(x)$ であり，$\norm{\varphi_t(x)}\le(V(x)/q)^{1/2}e^{-t/(4\norm Q)}$ と指数的に減衰する．
 \end{proof}
 
 \begin{theorem}[線形化による不安定性]\label{thm:11-instability}
-$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ が実部正の固有値をもてば，$x_*$ は不安定である：ある $\varepsilon>0$ があって，$x_*$ のどんなに近くにも，そこから出た解が $\bar B(x_*,\varepsilon)$ の外に出る初期値がある．
+$F\in C^1$, $F(x_*)=0$ で，$A=DF(x_*)$ が実部正の固有値をもてば，$x_*$ は不安定である：ある $\varepsilon>0$ があって，$x_*$ のどんなに近くにも，解が $\bar B(x_*,\varepsilon)$ の外に出るような初期値がある．
 \end{theorem}
 \begin{proof}
 $x_*=0$ とする．$\rho>0$ を実部正の固有値の実部の最小値とする．特性多項式を，実部正の根（重複込み）に対応する因子 $p_1$ と残りの因子 $p_2$ に分けると，複素共役な根は組で現れるので $p_1,p_2$ は実係数で，共通の根をもたないので互いに素である．Cayley--Hamilton の定理と核の分解（\chref{ch:02} 定理~\ref{thm:02-cayley-hamilton}, \ref{thm:02-kernel-decomp}）により $\R^n=E_1\oplus E_2$（$E_i=\ker p_i(A)$，$A$ 不変）で，$A_i=A|_{E_i}$ の固有値は $A_1$ では実部 $\ge\rho$，$A_2$ では実部 $\le0$ である．基底を選んで $\R^n=E_1\times E_2$, $x=(x_1,x_2)$ と同一視する（$E_2=\{0\}$ のときは以下の $x_2,Q_2$ の項を除けばよい）．
@@ -108,15 +106,15 @@ $\varphi_t(x)$（$t\ge0$）がコンパクト集合 $K\subset U$ に含まれる
 \end{lemma}
 \begin{proof}
 \begin{itemize}
-\item \emph{空でないコンパクト性}: $\omega(x)=\bigcap_{T\ge0}\overline{\{\varphi_t(x)\st t\ge T\}}$ はコンパクト集合 $K$ の空でない閉部分集合の減少族の共通部分なので，有限交叉性により空でないコンパクト集合である．
-\item \emph{不変性}: $y=\lim_{k\to\infty}\varphi_{t_k}(x)\in\omega(x)$（$t_k\to\infty$）とし，$y$ の最大解の定義区間を $J$ とする．$s\in J$ ならば $(s,y)\in\mathcal D$ で $\mathcal D$ は開なので，$k$ が十分大きければ $(s,\varphi_{t_k}(x))\in\mathcal D$ かつ $t_k+s\ge0$ であり，流れの連続性と群の性質（定理~\ref{thm:11-flow}）から $\varphi_s(y)=\lim_{k\to\infty}\varphi_s(\varphi_{t_k}(x))=\lim_{k\to\infty}\varphi_{t_k+s}(x)\in\omega(x)$．よって $y$ の軌道は $J$ 上でコンパクト集合 $\omega(x)\subset K$ に留まり，定理~\ref{thm:11-maximal} により $J=\R$．すなわち $\varphi_s(y)\in\omega(x)$ がすべての $s\in\R$ で成り立つ．
-\item \emph{距離の収束}: そうでなければ $\operatorname{dist}(\varphi_{t_k}(x),\omega(x))\ge\varepsilon>0$ となる列 $t_k\to\infty$ があり，コンパクト集合 $K$ 内でとった収束部分列の極限は $\omega(x)$ に属するので矛盾する．
+\item \emph{空でなくコンパクトであること}：$\omega(x)=\bigcap_{T\ge0}\overline{\{\varphi_t(x)\st t\ge T\}}$ はコンパクト集合 $K$ の空でない閉部分集合の減少族の共通部分なので，有限交叉性により空でないコンパクト集合である．
+\item \emph{不変性}：$y=\lim_{k\to\infty}\varphi_{t_k}(x)\in\omega(x)$（$t_k\to\infty$）とし，$y$ の最大解の定義区間を $J$ とする．$s\in J$ ならば $(s,y)\in\mathcal D$ で $\mathcal D$ は開なので，$k$ が十分大きければ $(s,\varphi_{t_k}(x))\in\mathcal D$ かつ $t_k+s\ge0$ であり，流れの連続性と群の性質（定理~\ref{thm:11-flow}）から $\varphi_s(y)=\lim_{k\to\infty}\varphi_s(\varphi_{t_k}(x))=\lim_{k\to\infty}\varphi_{t_k+s}(x)\in\omega(x)$．よって $y$ の軌道は $J$ 上でコンパクト集合 $\omega(x)\subset K$ に留まり，定理~\ref{thm:11-maximal} により $J=\R$．すなわち $\varphi_s(y)\in\omega(x)$ がすべての $s\in\R$ で成り立つ．
+\item \emph{距離の収束}：そうでなければ $\operatorname{dist}(\varphi_{t_k}(x),\omega(x))\ge\varepsilon>0$ となる列 $t_k\to\infty$ があり，コンパクト集合 $K$ 内でとった収束部分列の極限は $\omega(x)$ に属するので矛盾する．\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{theorem}[LaSalle の不変原理]\label{thm:11-lasalle}
 \index{LaSalleのふへんげんり@LaSalle の不変原理}%
-$K\subset U$ をコンパクトで正の不変（$x\in K\Rightarrow\varphi_t(x)\in K$, $t\ge0$）な集合，$V$ を $K$ の近傍上の $C^1$ 関数で $K$ 上で $\dot V=\nabla V\cdot F\le0$ とする．$E=\{x\in K\st\dot V(x)=0\}$ に含まれる最大の不変集合を $M$ とすると，$K$ から出発するすべての解は $t\to\infty$ で $M$ に近づく（すなわち $\operatorname{dist}(\varphi_t(x),M)\to0$）．
+$K\subset U$ をコンパクトで正の不変な集合，$V$ を $K$ の近傍上の $C^1$ 関数で $K$ 上で $\dot V=\nabla V\cdot F\le0$ とする．$E=\{x\in K\st\dot V(x)=0\}$ に含まれる最大の不変集合を $M$ とすると，$K$ から出発するすべての解は $t\to\infty$ で $M$ に近づく（すなわち $\operatorname{dist}(\varphi_t(x),M)\to0$）．
 \end{theorem}
 \begin{proof}
 $x\in K$ について $V(\varphi_t(x))$ は単調非増加で下に有界（$K$ はコンパクト）なので極限 $c$ をもつ．$V$ の連続性から $\omega(x)$ 上で $V=c$ である．$\omega(x)$ は不変（補題~\ref{lem:11-omega}）なので，$y\in\omega(x)$ についてすべての $t\in\R$ で $V(\varphi_t(y))=c$ が成り立ち，$t=0$ で微分して $\dot V(y)=0$ を得る．よって $\omega(x)$ は $E$ に含まれる不変集合であり $\omega(x)\subset M$（不変集合の和は不変なので最大の $M$ が存在する）．したがって $\operatorname{dist}(\varphi_t(x),M)\le\operatorname{dist}(\varphi_t(x),\omega(x))\to0$（補題~\ref{lem:11-omega}）．
@@ -137,20 +135,20 @@ $\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$；単振り子に減�
   \draw (3.61,0.06) -- (3.61,-0.06) node[below,xshift=6pt,font=\scriptsize] {$\pi$};
   \draw[thick,dashed,gray!70!black,domain=-3.14:3.14,samples=60] plot ({\x*1.15},{2.1*cos(deg(\x/2))});
   \draw[thick,dashed,gray!70!black,domain=-3.14:3.14,samples=60] plot ({\x*1.15},{-2.1*cos(deg(\x/2))});
-  \draw[thin,dashed,gray!55,domain=-1.75:1.75,samples=50] plot ({\x*1.15},{1.05*sqrt(max(0,2*(0.2+cos(deg(\x)))))});
-  \draw[thin,dashed,gray!55,domain=-1.75:1.75,samples=50] plot ({\x*1.15},{-1.05*sqrt(max(0,2*(0.2+cos(deg(\x)))))});
+  % V=1.2：sin(θ/2)=k sin s, v=2k cos s (k^2=0.6)
+  \draw[thin,dashed,gray!80,domain=0:360,samples=100] plot ({2.3*rad(asin(0.7746*sin(\x)))},{1.05*1.5492*cos(\x)});
   \draw[thick,red!65!black] (-2.9,0) -- (2.9,0);
-  \foreach \x/\dy in {-2.1/0.45, -1.2/0.38, 1.2/-0.38, 2.1/-0.45}{
+  \foreach \x/\dy in {-2.4/0.40, -1.6/0.45, 1.6/-0.45, 2.4/-0.40}{
     \draw[->,thick,red!75!black] (\x,0) -- (\x,\dy);
   }
-  \draw[thin,red!75!black] (-2.1,0.52) -- (-2.6,1.45);
+  \draw[thin,red!75!black] (-2.4,0.47) -- (-2.7,1.45);
   \node[font=\scriptsize,red!75!black,above] at (-3.0,1.42) {$\dot v=-\sin\theta\ne0$};
   \draw[very thick,blue!80!black,postaction={decorate},decoration={markings,mark=at position 0.14 with {\arrow{Latex}},mark=at position 0.42 with {\arrow{Latex}}}] (2.702,0.473) -- (2.749,0.384) -- (2.787,0.302) -- (2.816,0.225) -- (2.836,0.152) -- (2.849,0.083) -- (2.855,0.016) -- (2.853,-0.047) -- (2.844,-0.109) -- (2.829,-0.170) -- (2.807,-0.230) -- (2.779,-0.289) -- (2.744,-0.349) -- (2.702,-0.409) -- (2.654,-0.470) -- (2.599,-0.532) -- (2.537,-0.595) -- (2.469,-0.659) -- (2.393,-0.725) -- (2.310,-0.792) -- (2.220,-0.859) -- (2.122,-0.928) -- (2.016,-0.996) -- (1.903,-1.064) -- (1.783,-1.131) -- (1.656,-1.195) -- (1.522,-1.255) -- (1.381,-1.310) -- (1.235,-1.359) -- (1.084,-1.399) -- (0.929,-1.430) -- (0.771,-1.450) -- (0.612,-1.459) -- (0.452,-1.455) -- (0.293,-1.437) -- (0.138,-1.407) -- (-0.014,-1.364) -- (-0.161,-1.309) -- (-0.301,-1.244) -- (-0.433,-1.168) -- (-0.556,-1.085) -- (-0.670,-0.995) -- (-0.774,-0.900) -- (-0.867,-0.802) -- (-0.950,-0.701) -- (-1.021,-0.599) -- (-1.081,-0.496) -- (-1.130,-0.395) -- (-1.167,-0.294) -- (-1.194,-0.196) -- (-1.210,-0.100) -- (-1.216,-0.007) -- (-1.212,0.084) -- (-1.198,0.170) -- (-1.175,0.253) -- (-1.143,0.331) -- (-1.102,0.405) -- (-1.054,0.475) -- (-0.998,0.539) -- (-0.936,0.597) -- (-0.868,0.649) -- (-0.794,0.695) -- (-0.716,0.734) -- (-0.634,0.766) -- (-0.548,0.791) -- (-0.461,0.807) -- (-0.372,0.816) -- (-0.282,0.817) -- (-0.193,0.810) -- (-0.105,0.795) -- (-0.019,0.773) -- (0.064,0.745) -- (0.144,0.710) -- (0.219,0.669) -- (0.290,0.623) -- (0.356,0.573) -- (0.416,0.520) -- (0.470,0.463) -- (0.517,0.404) -- (0.558,0.344) -- (0.592,0.282) -- (0.620,0.221) -- (0.641,0.159) -- (0.655,0.099) -- (0.662,0.039) -- (0.663,-0.018) -- (0.658,-0.074) -- (0.647,-0.127) -- (0.631,-0.177) -- (0.609,-0.224) -- (0.582,-0.267) -- (0.550,-0.307) -- (0.515,-0.342) -- (0.475,-0.374) -- (0.433,-0.400) -- (0.388,-0.423) -- (0.341,-0.440) -- (0.292,-0.453) -- (0.241,-0.461) -- (0.191,-0.465) -- (0.140,-0.463) -- (0.089,-0.458) -- (0.040,-0.448) -- (-0.009,-0.434) -- (-0.055,-0.416) -- (-0.100,-0.395) -- (-0.141,-0.370) -- (-0.181,-0.343) -- (-0.217,-0.314) -- (-0.249,-0.282) -- (-0.278,-0.249) -- (-0.304,-0.214) -- (-0.325,-0.179) -- (-0.343,-0.143) -- (-0.357,-0.108) -- (-0.366,-0.072) -- (-0.372,-0.037) -- (-0.375,-0.003) -- (-0.373,0.030) -- (-0.368,0.062) -- (-0.359,0.092) -- (-0.348,0.120) -- (-0.333,0.146) -- (-0.316,0.170) -- (-0.296,0.191) -- (-0.274,0.210) -- (-0.250,0.226) -- (-0.225,0.239) -- (-0.198,0.250) -- (-0.170,0.258) -- (-0.141,0.263) -- (-0.112,0.265) -- (-0.083,0.265) -- (-0.055,0.262) -- (-0.026,0.257) -- (0.002,0.249) -- (0.028,0.239) -- (0.054,0.227) -- (0.078,0.213) -- (0.100,0.198) -- (0.121,0.181) -- (0.140,0.163) -- (0.157,0.144) -- (0.172,0.125) -- (0.184,0.104) -- (0.195,0.084) -- (0.203,0.063) -- (0.208,0.043) -- (0.212,0.022) -- (0.213,0.003) -- (0.213,-0.016) -- (0.210,-0.035) -- (0.205,-0.052) -- (0.198,-0.068) -- (0.190,-0.083) -- (0.180,-0.097) -- (0.169,-0.109) -- (0.156,-0.120) -- (0.143,-0.129) -- (0.128,-0.137) -- (0.113,-0.143);
-  \draw[thin,black!70] (0,0) -- (1.28,-0.62) node[right=-2pt,font=\scriptsize,black] {$(0,0)$};
+  \draw[thin,black!70] (0,0) -- (0.65,-0.84) node[right=-2pt,font=\scriptsize,black] {$(0,0)$};
   \fill[black] (0,0) circle (2pt);
-  \node[font=\scriptsize,gray!60!black,above right] at (1.5,1.5) {$V=2$（セパラトリクス）};
+  \node[font=\scriptsize,gray!60!black,above right] at (1.65,1.52) {$V=2$（セパラトリクス）};
 \end{tikzpicture}
-\caption{減衰振り子の位相空間 $(\theta,v)$ と LaSalle の不変原理（定理~\ref{thm:11-lasalle}）．軌道（青実線）はエネルギー等位線 $V=\text{const}$（破線）を内側へ横切り，$v=0$ 上（$\theta\ne0$）でも $\dot v=-\sin\theta\ne0$ により押し出されて原点 $(0,0)$ へ漸近収束する．}\label{fig:11-damped-pendulum}
+\caption{減衰振り子の位相空間 $(\theta,v)$ と LaSalle の不変原理（定理~\ref{thm:11-lasalle}）．軌道（青実線）はエネルギー等位線 $V=\text{const}$（破線）を内側へ横切り，$v=0$ 上（$\theta\ne0$）でも $\dot v=-\sin\theta\ne0$ により押し出されて原点 $(0,0)$ に収束する．}\label{fig:11-damped-pendulum}
 \end{figure}
 
 \subsection*{\S\ref{sec:11-5} の演習}
@@ -159,5 +157,5 @@ $\dot\theta=v$, $\dot v=-\sin\theta-\gamma v$（$\gamma>0$；単振り子に減�
 状態空間 $\{x>0,\ y>0\}$ 上の Lotka--Volterra 方程式 $x'=x(a-by)$, $y'=y(-c+dx)$（$a,b,c,d>0$）について $V=dx-c\log x+by-a\log y$ が保存量であることを示し，平衡点 $(c/d,a/b)$ が Lyapunov 安定であることを示せ．
 \end{exercise}
 \begin{solution}
-$\dot V=(d-c/x)x(a-by)+(b-a/y)y(-c+dx)=(dx-c)(a-by)+(by-a)(-c+dx)=0$ なので $V$ は保存量である．また $\partial_x V=d-c/x$, $\partial_x^2 V=c/x^2>0$ および $\partial_y V=b-a/y$, $\partial_y^2 V=a/y^2>0$ より，$V$ は各変数について狭義凸で $(c/d,a/b)$ で唯一の最小値をとる．よって $\tilde V\defeq V-V(c/d,a/b)$ に定理~\ref{thm:11-lyapunov}(1) を適用して Lyapunov 安定性を得る．
+$\dot V=(d-c/x)x(a-by)+(b-a/y)y(-c+dx)=(dx-c)(a-by)+{(by-a)(-c+dx)}=\nobreak0$ なので $V$ は保存量である．また $\partial_x V=d-c/x$, $\partial_x^2 V=c/x^2>0$ および $\partial_y V=b-a/y$, $\partial_y^2 V=a/y^2>0$ より，$V$ は各変数について狭義凸で $(c/d,a/b)$ で唯一の最小値をとる．よって $\tilde V\defeq V-V(c/d,a/b)$ に定理~\ref{thm:11-lyapunov}(1) を適用して Lyapunov 安定性を得る．
 \end{solution}

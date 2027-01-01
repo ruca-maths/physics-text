@@ -1,17 +1,17 @@
 \section{Picard--Lindelöf の定理}\label{sec:11-1}
 
 \begin{definition}[局所 Lipschitz 性・初期値問題]\label{def:11-ivp}
-\index{きょくしょりぷしっつ@局所 Lipschitz}\index{かい@解}%
+\index{きょくしょりぷしっつ@局所 Lipschitz}\index{しょきちもんだい@初期値問題}\index{かい@解}%
 $U\subset\R\times X$ を開集合，$f\colon U\to X$ を連続とする．$f$ が\textbf{局所 Lipschitz}（第 2 変数について）であるとは
 \[
 \forall(t_0,x_0)\in U\ \exists V\ni(t_0,x_0)\text{ 近傍}\ \exists L\ \ \forall(t,x),(t,y)\in V\quad\norm{f(t,x)-f(t,y)}\le L\norm{x-y}
 \]
-が成り立つことをいう．特に $X=\R^n$ のとき，$C^1$ 級（\chref{ch:03} \S\ref{sec:03-2}）の $f$ は局所 Lipschitz である（平均値不等式，\chref{ch:03} 定理~\ref{thm:03-mvi}）．
+が成り立つことをいう．とくに $X=\R^n$ のとき，$C^1$ 級（\chref{ch:03} \S\ref{sec:03-2}）の $f$ は局所 Lipschitz である（平均値不等式，\chref{ch:03} 定理~\ref{thm:03-mvi}）．
 初期値問題 $x'=f(t,x)$, $x(t_0)=x_0$ の\textbf{解}とは，区間 $I\ni t_0$ 上の $C^1$ 関数 $x$ で $x(t_0)=x_0$ かつ $(t,x(t))\in U$, $x'(t)=f(t,x(t))$（$t\in I$）を満たすものをいう．微積分学の基本定理により，これは連続関数 $x$ が積分方程式
 \[
 x(t)=x_0+\int_{t_0}^tf(s,x(s))\,\dd s\qquad(t\in I)
 \]
-を満たすことと同値である．
+を満たすことと同値である．$X=\R^n$ で $f$ が $C^k$ 級（$k\ge1$）ならば，$x'=f(t,x)$ の右辺を順に微分すれば，解が $C^{k+1}$ 級であることがわかる．
 \end{definition}
 
 \begin{theorem}[Picard--Lindelöf]\label{thm:11-picard}
@@ -36,7 +36,11 @@ $(\Phi x)(t)\defeq x_0+\int_{t_0}^tf(s,x(s))\,\dd s$ は $\norm{(\Phi x)(t)-x_0}
 連続な $u\ge0$ が $u(t)\le\alpha+\int_{t_0}^t\beta u(s)\,\dd s$（$t\ge t_0$, $\alpha,\beta\ge0$ 定数）を満たせば $u(t)\le\alpha e^{\beta(t-t_0)}$．
 \end{lemma}
 \begin{proof}
-$w(t)\defeq\alpha+\beta\int_{t_0}^tu(s)\,\dd s$ とおくと $w'(t)=\beta u(t)\le\beta w(t)$ であるから，$\frac{\dd}{\dd t}\bigl(e^{-\beta(t-t_0)}w(t)\bigr)=e^{-\beta(t-t_0)}(w'(t)-\beta w(t))\le0$．したがって $e^{-\beta(t-t_0)}w(t)\le w(t_0)=\alpha$ となり，$u(t)\le w(t)\le\alpha e^{\beta(t-t_0)}$．
+$w(t)\defeq\alpha+\beta\int_{t_0}^tu(s)\,\dd s$ とおくと $w'(t)=\beta u(t)\le\beta w(t)$ であるから，
+\[
+\frac{\dd}{\dd t}\bigl(e^{-\beta(t-t_0)}w(t)\bigr)=e^{-\beta(t-t_0)}\bigl(w'(t)-\beta w(t)\bigr)\le0.
+\]
+したがって $e^{-\beta(t-t_0)}w(t)\le w(t_0)=\alpha$ となり，$u(t)\le w(t)\le\alpha e^{\beta(t-t_0)}$．
 \end{proof}
 
 \begin{corollary}[一意性と連続依存性]\label{cor:11-unique}
@@ -45,7 +49,7 @@ $f$ が局所 Lipschitz ならば，同じ初期値をもつ二つの解は共�
 \begin{proof}
 後半は，$t\ge t_0$ では $\norm{x(t)-y(t)}\le\norm{x_0-y_0}+L\int_{t_0}^t\norm{x(s)-y(s)}\,\dd s$ に Gronwall の補題（補題~\ref{lem:11-gronwall}）を適用して得られる．$t<t_0$ では $\tilde x(s)\defeq x(t_0-s)$, $\tilde y(s)\defeq y(t_0-s)$ が $\tilde x'=-f(t_0-s,\tilde x)$（右辺の Lipschitz 定数は同じ $L$）を満たすので，$s=t_0-t>0$ について同じ評価を得る．
 
-前半については，共通の定義区間 $I\ni t_0$ 上で $E\defeq\{t\in I\st x(t)=y(t)\}$ とおくと，$t_0\in E$ で空でなく，連続性から $E$ は $I$ で閉である．また任意の $t_1\in E$ の近傍で局所 Lipschitz 性と後半を初期値 $x(t_1)=y(t_1)$ に適用すれば $E$ は $I$ で開である．区間 $I$ の連結性により $E=I$ となる．
+前半については，共通の定義区間 $I\ni t_0$ 上で $E\defeq\{t\in I\st x(t)=y(t)\}$ とおくと，$t_0\in E$ で空でなく，連続性から $E$ は $I$ で閉である．また任意の $t_1\in E$ の近傍では，局所 Lipschitz 性により後半を初期値 $x(t_1)=y(t_1)$ に適用できるので，$E$ は $I$ で開である．区間 $I$ の連結性により $E=I$ となる．
 \end{proof}
 
 \begin{example}[一意性が破れる例]\label{ex:11-nonunique}
@@ -59,18 +63,14 @@ $X=\R^n$ で $f$ が連続ならば（Lipschitz 性を仮定せず），$R\subse
 \begin{proof}
 $\pi_1\colon\R\to[t_0-a,t_0+a]$ を最も近い点への射影，$\pi_2\colon\R^n\to\bar B(x_0,b)$ を最も近い点への射影（どちらも $1$-Lipschitz）とし，$\tilde f(t,x)\defeq f(\pi_1(t),\pi_2(x))$ とおくと，$\tilde f$ は $\R\times\R^n$ 上の有界連続関数で $R$ 上 $f$ に一致し，$\norm{\tilde f}\le M$ である．$\tilde f$ はコンパクト集合 $R$ 上の一様連続関数と $1$-Lipschitz 写像の合成なので一様連続である．
 
-台が半径 $1/k$ の球に含まれる軟化子 $\rho_k\ge0$（$\int\rho_k=1$，\chref{ch:08} \S\ref{sec:08-conv}）で $x$ 変数について畳み込んだ $f_k(t,x)\defeq\int\tilde f(t,x-y)\rho_k(y)\,\dd y$ は，$D_xf_k=\int\tilde f(t,x-y)\,D\rho_k(y)\,\dd y$（$D_x$ は $x\in\R^n$ についての偏微分，\chref{ch:03} \S\ref{sec:03-4}）が有界なので $x$ について Lipschitz であり，一様連続性から $\sup\norm{\tilde f-f_k}\to0$，また $\norm{f_k}\le M$．$f_k$ の解 $x_k$（定理~\ref{thm:11-picard}）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli の定理（\chref{ch:05} 定理~\ref{thm:05-arzela-ascoli}）により $[t_0-T,t_0+T]$ 上一様収束する部分列 $x_{k_j}\to x$ をもつ．一様収束から $\norm{f_{k_j}(s,x_{k_j}(s))-\tilde f(s,x(s))}\to0$ も一様であり，積分方程式で極限をとれば $x$ は $\tilde f$ の解となる．さらに $\norm{x(t)-x_0}\le M|t-t_0|\le b$ よりグラフは $R$ に留まるので $f$ の解である．
+台が半径 $1/k$ の球に含まれる軟化子 $\rho_k\ge0$（$\int\rho_k=1$，\chref{ch:08} \S\ref{sec:08-conv}）で $x$ 変数について畳み込んだ $f_k(t,x)\defeq\int\tilde f(t,x-y)\rho_k(y)\,\dd y$ は，$D_xf_k=\int\tilde f(t,x-y)\,D\rho_k(y)\,\dd y$（$D_x$ は $x\in\R^n$ についての偏微分，\chref{ch:03} \S\ref{sec:03-4}）が有界なので $x$ について Lipschitz である．また $\norm{f_k}\le M$ であり，一様連続性から $\sup\norm{\tilde f-f_k}\to0$ である．$f_k$ の解 $x_k$（定理~\ref{thm:11-picard}）は一様有界・同程度連続（$\norm{x_k'}\le M$）なので，Arzelà--Ascoli の定理（\chref{ch:05} 定理~\ref{thm:05-arzela-ascoli}, 注意~\ref{rem:05-ascoli-metric}）により $[t_0-T,t_0+T]$ 上一様収束する部分列 $x_{k_j}\to x$ をもつ．$\sup\norm{\tilde f-f_k}\to0$ と $\tilde f$ の一様連続性から $\norm{f_{k_j}(s,x_{k_j}(s))-\tilde f(s,x(s))}\to0$ が $s$ について一様に成り立ち，積分方程式で極限をとれば $x$ は $\tilde f$ の解となる．さらに $\norm{x(t)-x_0}\le M|t-t_0|\le b$ よりグラフは $R$ に留まるので $f$ の解である．
 \end{proof}
 
 \subsection*{\S\ref{sec:11-1} の演習}
 
 \begin{exercise}\label{ex:11-s1-picard-iter}
-$x'=x$, $x(0)=1$ の Picard 反復 $x_{k+1}(t)=1+\int_0^tx_k(s)\,\dd s$, $x_0(t)=1$ を計算し，$x_k(t)=\sum_{j=0}^k t^j/j!$ を示せ．
+$x'=x^2$, $x(0)=1$ について，定理~\ref{thm:11-picard} の $T$ は $a,b$ をどう選んでも $\frac14$ を超えないことを示し，解 $x(t)=\frac1{1-t}$ の定義区間 $(-\infty,1)$ と比べよ．
 \end{exercise}
 \begin{solution}
-$k=0$ のとき $x_0(t)=1=\sum_{j=0}^0 t^j/j!$ で成り立つ．$k$ で成り立つと仮定すると，
-\[
-x_{k+1}(t)=1+\int_0^t\sum_{j=0}^k\frac{s^j}{j!}\,\dd s=1+\sum_{j=0}^k\frac{t^{j+1}}{(j+1)!}=\sum_{j=0}^{k+1}\frac{t^j}{j!}
-\]
-となり，帰納法によりすべての $k\in\N$ で成り立つ．
+$|x-1|\le b$ における $x^2$ の最大値は $(1+b)^2$ なので $M\ge(1+b)^2$ であり，$(1+b)^2-4b=(1-b)^2\ge0$ から $T\le\frac b{(1+b)^2}\le\frac14$（等号は $a\ge\frac14$, $b=1$, $M=4$）．定理の区間は解の定義区間の一部でしかない．
 \end{solution}
