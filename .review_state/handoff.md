@@ -1,2 +1,2 @@
 # Handoff State
-（Batch 181・第 62 章完了によりクリア済み．次バッチ: Batch 182 `ch59` の Agent 2 から開始）
+（Batch 183・第 63 章完了によりクリア済み．次バッチ: Batch 184 `ch60` の Agent 2 から開始）
