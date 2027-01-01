@@ -2,7 +2,7 @@
 
 \begin{definition}[Weyl 系]\label{def:57-weyl-system}
 \index{Weylのかんけいしき@Weyl の関係式}\index{Weylけい@Weyl 系}\index{しんぷれくてぃっくけいしき@シンプレクティック形式}%
-Hilbert 空間 $\Hil$ 上の強連続な 1 パラメータユニタリ群 $U(a)$, $V(b)$（$a,b\in\R$）が
+Hilbert 空間 $\Hil$ 上の強連続な一径数ユニタリ群 $U(a)$, $V(b)$（$a,b\in\R$）が
 \[
 U(a)V(b)=e^{\ii ab}V(b)U(a)\qquad(a,b\in\R)
 \]
@@ -21,21 +21,44 @@ Weyl の関係式から $V(b)U(a')=e^{-\ii a'b}U(a')V(b)$ なので
 \[
 W(z)W(z')=e^{-\ii(ab+a'b')/2-\ii a'b}U(a+a')V(b+b').
 \]
-$W(z+z')=e^{-\ii(a+a')(b+b')/2}U(a+a')V(b+b')$ との位相の差は $-\frac{ab+a'b'}2-a'b+\frac{(a+a')(b+b')}2=\frac{ab'-a'b}2$．$z'=-z$ とおくと $W(z)W(-z)=W(0)=\mathbf 1$ で $W(-z)=W(z)^{-1}=W(z)^*$．強連続性は $U,V$ の強連続性と一様有界性から．
+$W(z+z')=e^{-\ii(a+a')(b+b')/2}U(a+a')V(b+b')$ との位相の差は
+\[
+-\frac{ab+a'b'}2-a'b+\frac{(a+a')(b+b')}2=\frac{ab'-a'b}2=\frac{\sigma(z,z')}2 .
+\]
+$z'=-z$ とおくと $W(z)W(-z)=W(0)=\mathbf 1$ で $W(-z)=W(z)^{-1}=W(z)^*$．強連続性は $U,V$ の強連続性と一様有界性から．
 \end{proof}
 
 \begin{definition}[Heisenberg 群]\label{def:57-heisenberg-group}
 \index{Heisenbergぐん@Heisenberg 群}%
-$\R^2\times\R$ に積 $(z,s)(z',s')\defeq(z+z',s+s'+\frac12\sigma(z,z'))$ を入れた Lie 群を \textbf{Heisenberg 群} $H_1$ という．補題~\ref{lem:57-weyl-product} は，$(z,s)\mapsto e^{\ii s}W(z)$ が $H_1$ の強連続ユニタリ表現で，中心 $\{(0,s)\}$ が $e^{\ii s}$ で作用することを意味する．すなわち Weyl 系は，$\R^2$（位相空間の平行移動の群）の射影ユニタリ表現である（\chref{ch:56}）．特に 3 次元の空間並進 $T(a)$ と Galilei ブースト $B(v)$（\chref{ch:56} 命題~\ref{prop:56-free-particle}・注意~\ref{rem:56-weyl-bridge}）に対し $U(a)\defeq T(-a)$，$V(b)\defeq B(\hbar b/m)$（$\hbar=1$ の規約では $V(b)=B(b/m)$）とおけば，$T(a)B(v)=e^{-\ii mv\cdot a/\hbar}B(v)T(a)$ が 3 自由度版の Weyl の関係式 $U(a)V(b)=e^{\ii a\cdot b}V(b)U(a)$ に一致するため，質量 $m>0$ を固定した Galilei 並進・ブースト群の射影表現の分類は本章の Stone--von Neumann の定理に直接帰着する．
+$\R^2\times\R$ に積 $(z,s)(z',s')\defeq(z+z',s+s'+\frac12\sigma(z,z'))$ を入れた Lie 群（\chref{ch:23} \S\ref{sec:23-8} の $\mathrm H_n$ の $n=1$ の場合）を \textbf{Heisenberg 群} $H_1$ という．
 \end{definition}
 
-\begin{remark}[\chref{ch:23} との役割分担]\label{rem:57-heisenberg-role}
-一般次元 $n$ の Heisenberg 群 $\mathrm{H}_n$ の Lie 群構造および $L^2(\R^n)$ 上の Schrödinger 表現の既約性は \chref{ch:23} \S\ref{sec:23-8}（定理~\ref{thm:23-schrodinger}；そこでは $\pi(a,b,c)=e^{\ii c}e^{\ii a\cdot b/2}M_bT_a=e^{\ii c}e^{-\ii a\cdot b/2}T_aM_b$ として表現が与えられている）で一般論として導入した．本章ではその 1 自由度の物理的実現として Weyl 系と正準交換関係の対応（命題~\ref{prop:57-weyl-ccr}），および中心が $e^{\ii s}$ で作用する任意の既約表現が Schrödinger 表現に限るという一意性（Stone--von Neumann の定理，定理~\ref{thm:57-stone-von-neumann}）を証明する．
+\begin{remark}[射影表現としての Weyl 系]\label{rem:57-heisenberg-role}
+補題~\ref{lem:57-weyl-product} は，$(z,s)\mapsto e^{\ii s}W(z)$ が $H_1$ の強連続ユニタリ表現で，中心 $\{(0,s)\}$ が $e^{\ii s}$ で作用することを意味する．すなわち Weyl 系は，$\R^2$（位相空間の平行移動の群）の射影ユニタリ表現である（\chref{ch:56}）．\chref{ch:23} 定理~\ref{thm:23-schrodinger} の Schrödinger 表現はこの型の既約表現の例である．この型の既約表現がユニタリ同値を除いてこれだけであることを，次節で証明する．
+
+前章の空間並進 $T(a)$ とブースト $B(v)$ についても，質量 $m>0$ を固定して $U(a)\defeq T(-a)$，$V(b)\defeq B(\hbar b/m)$ とおくと，3 自由度の Weyl の関係式 $U(a)V(b)=e^{\ii a\cdot b}V(b)U(a)$ が成り立つ（\chref{ch:56} 命題~\ref{prop:56-free-particle}・注意~\ref{rem:56-weyl-bridge}）．ただし，並進とブーストのなす部分群の既約な射影表現がこの形に帰着するのは，並進とブーストの群交換子が上の位相で，さらに並進どうし，ブーストどうしの群交換子が $\mathbf 1$ のときである．
 \end{remark}
 
 \begin{proposition}[Weyl の関係式から CCR へ]\label{prop:57-weyl-ccr}
-$U(a)=e^{\ii aP}$, $V(b)=e^{\ii bQ}$（$P,Q$ は自己共役，Stone の定理）が Weyl の関係式を満たすならば，$\psi\in\Dom(QP)\cap\Dom(PQ)$ について $(QP-PQ)\psi=\ii\psi$．
+$U(a)=e^{\ii aP}$, $V(b)=e^{\ii bQ}$（$P,Q$ は自己共役，Stone の定理）が Weyl の関係式を満たすならば，次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item すべての $b\in\R$ で $V(b)^*PV(b)=P+b$．
+\item $\psi\in\Dom(Q)\cap\Dom(P)$ について $\operatorname{Im}\ip{Q\psi}{P\psi}=\frac12\norm\psi^2$．
+\item $\psi\in\Dom(QP)\cap\Dom(PQ)$ について $(QP-PQ)\psi=\ii\psi$．
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Weyl の関係式を $V(b)^*U(a)V(b)=e^{\ii ab}U(a)$ と書き，両辺を $a=0$ で強微分すると（$\psi\in\Dom(P)$ について）$V(b)^*PV(b)\psi=(P+b)\psi$，すなわち $PV(b)\psi=V(b)(P+b)\psi$（$V(b)\Dom(P)=\Dom(P)$ も従う）．$\psi\in\Dom(PQ)\cap\Dom(QP)$ について，左辺を $b$ で $0$ において微分すると $P\,\ii Q\psi$（$P$ は閉作用素で，$\frac1b(V(b)\psi-\psi)\to\ii Q\psi$ かつ $P\frac1b(V(b)\psi-\psi)=\frac1b(V(b)(P+b)\psi-P\psi)\to\ii QP\psi+\psi$）．よって $\ii PQ\psi=\ii QP\psi+\psi$，すなわち $(QP-PQ)\psi=\ii\psi$．
+\begin{enumerate}[label=(\arabic*)]
+\item Weyl の関係式を $V(b)^*U(a)V(b)=e^{\ii ab}U(a)$ と書いて両辺の $a$ についての生成子を比べると，$V(b)^*PV(b)=P+b$ を得る．
+\item (1) により，$\psi\in\Dom(P)$ ならば $V(b)\psi\in\Dom(P)$ で $PV(b)\psi=V(b)(P+b)\psi$ である．$\psi\in\Dom(Q)\cap\Dom(P)$ について，これと $\psi$ の内積をとると
+\[
+\ip{P\psi}{V(b)\psi}=\ip{V(-b)\psi}{P\psi}+b\ip\psi{V(b)\psi}
+\]
+となり，両辺を $b=0$ で微分して $\ii\ip{P\psi}{Q\psi}=\ii\ip{Q\psi}{P\psi}+\norm\psi^2$，すなわち $2\operatorname{Im}\ip{Q\psi}{P\psi}=\norm\psi^2$ を得る．
+\item $b\to0$ のとき $\frac1b(V(b)\psi-\psi)\to\ii Q\psi$ で，
+\[
+P\,\frac{V(b)\psi-\psi}b=\frac{V(b)P\psi-P\psi}b+V(b)\psi\to\ii QP\psi+\psi .
+\]
+$P$ は閉作用素なので $\ii PQ\psi=\ii QP\psi+\psi$，すなわち $(QP-PQ)\psi=\ii\psi$．\qedhere
+\end{enumerate}
 \end{proof}
