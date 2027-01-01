@@ -1,176 +1,162 @@
 \section{量子断熱定理と Berry 位相}\label{sec:60b-3}
 
-系を支配する Hamiltonian $H(s)$ が無次元化パラメータ $s\in[0,1]$ に滑らかに依存し，実際の時刻 $t=Ts$ として極めて長い時間尺度 $T\to\infty$ にわたり変化するとき，あるスペクトル帯に属する状態は他のエネルギー準位への遷移を起こさず瞬時のスペクトル部分空間に追随する．これが\textbf{量子断熱定理}\index{りょうしだんねつていり@量子断熱定理}であり，その際に波動関数に蓄積する幾何学的位相が\textbf{Berry 位相}である（Kato 1950, Berry 1984, Avron--Seiler--Yaffe 1987；\RLabel{引用}\cite{B02}, \cite{C03}）．
+Hamiltonian $H(s)$ が無次元のパラメータ $s\in[0,1]$ に滑らかに依存し，時刻 $t=Ts$ とともに変わるとする．時間尺度 $T$ が十分長ければ，孤立した固有値の固有状態は，ほかの準位へほとんど遷移せず，各瞬間の固有空間に追随する（\textbf{量子断熱定理}\index{りょうしだんねつていり@量子断熱定理}；Kato 1950，Avron--Seiler--Yaffe 1987）．1 周してもとの Hamiltonian に戻ったとき，状態には，エネルギーの時間積分による位相のほかに，道の形だけで決まる位相が残る．これが\textbf{Berry 位相}（Berry 1984）である（経緯は \cite{Q13} 17 節）．
 
 \begin{definition}[断熱時間発展と一様ギャップ条件]\label{def:60b-adiabatic-evolution}
-$s\in[0,1]$ に対し $H(s)$ が $\Hil$ 上共通の定義域 $\mathcal D=\Dom(H(s))$ をもつ自己共役作用素の族であり，時間尺度 $T>0$ を固定した強連続ユニタリ時間発展 $U_T(s)$（$s\in[0,1]$，$U_T(0)=\mathbf 1$）が $U_T(s)\mathcal D\subset\mathcal D$ を保ち，スケール変換した Schr\"odinger 方程式
+$H(s)$（$s\in[0,1]$）を，共通の定義域 $\mathcal D$ をもつ $\Hil$ 上の自己共役作用素の族とする．$T>0$ に対し，強連続なユニタリ作用素の族 $U_T(s)$（$U_T(0)=\mathbf 1$）が $U_T(s)\mathcal D\subset\mathcal D$ と
 \[
 \ii\hbar\,\partial_s U_T(s)\psi=T H(s) U_T(s)\psi\qquad(\psi\in\mathcal D)
 \]
-を満たすとする（存在の十分条件は Kato の非自律発展定理；\RLabel{引用}\cite{B01} 第 II 巻 \S X.12, Theorem X.70）．また $E\in C([0,1];\R)$ は各 $s\in[0,1]$ における $H(s)$ の孤立固有値（重複度一定，対応する直交射影を $P(s)$，$P_\perp(s)\defeq\mathbf 1-P(s)$ と記す；$\Ran P(s)\subset\mathcal D$）であり，\textbf{一様スペクトルギャップ条件}
+を満たすとする（たとえば，すべての $\psi\in\mathcal D$ について $s\mapsto H(s)\psi$ が $C^1$ 級ならば，ただ一つ存在する；\RLabel{引用}Kato，\emph{J.\ Math.\ Soc.\ Japan} 5 (1953), 208--234）．$E\in C([0,1];\R)$ とし，$E(s)$ は $H(s)$ の孤立固有値で，\textbf{一様スペクトルギャップ条件}
 \[
-\inf_{s\in[0,1]}\operatorname{dist}\bigl(E(s),\,\sigma(H(s))\setminus\{E(s)\}\bigr)\ge g>0
+\operatorname{dist}\bigl(E(s),\,\sigma(H(s))\setminus\{E(s)\}\bigr)\ge g>0\qquad(s\in[0,1])
 \]
-およびノルム連続的微分可能性 $P\in C^2([0,1];\Bop(\Hil))$ と，簡約レゾルベント $S(s)\defeq (H(s)-E(s))^{-1}P_\perp(s)$ がノルム $C^1$ 級（たとえば $R(\ii,s)=(H(s)-\ii)^{-1}$ がノルム $C^2$ 級かつ有界な $\dot H(s)R(\ii,s)$ をもつ場合）であることを仮定する．
+を満たすとする．固有空間への直交射影を $P(s)$，$P_\perp(s)\defeq\mathbf 1-P(s)$，簡約レゾルベントを $S(s)\defeq (H(s)-E(s))^{-1}P_\perp(s)$ と書き，作用素ノルムについて $P$ は $C^2$ 級，$S$ は $C^1$ 級であるとする．どちらも，$s\mapsto(H(s)-\ii)^{-1}$ がノルムについて $C^2$ 級ならば成り立つ（定理~\ref{thm:60b-kato-rellich-analytic} のように，$E(s)$ を囲む円周上のレゾルベントの積分で表せばよい）．
 \end{definition}
 
-\begin{lemma}[Kato の断熱絡み発展作用素]\label{lem:60b-kato-intertwining}
-$P\in C^1([0,1];\Bop(\Hil))$ が自己共役射影の族（$P(s)^2=P(s)=P(s)^*$）であり，Kato の生成子 $K(s)\defeq[\dot P(s),\,P(s)]$（ドットは $\partial_s$）を定めるとき，次が成り立つ：
-\begin{enumerate}
+\begin{lemma}[Kato の絡み作用素]\label{lem:60b-kato-intertwining}
+$P\in C^1([0,1];\Bop(\Hil))$ を直交射影の族とし，$K(s)\defeq[\dot P(s),\,P(s)]$（ドットは $\partial_s$）とおく．
+\begin{enumerate}[label=(\arabic*)]
 \item $P(s)\dot P(s)P(s)=0$，$P_\perp(s)\dot P(s)P_\perp(s)=0$ であり，$\dot P(s)=P_\perp(s)\dot P(s)P(s)+P(s)\dot P(s)P_\perp(s)$．また $K(s)^*=-K(s)$，$[K(s),P(s)]=\dot P(s)$，$P(s)K(s)P(s)=0$，および $K(s)P(s)=\dot P(s)P(s)$．
-\item 微分方程式 $\partial_s W(s)=K(s)W(s)$（$W(0)=\mathbf 1$）の一意解 $W(s)$ は各 $s\in[0,1]$ でユニタリであり，厳密な絡み関係（intertwining）
-\[
-W(s)P(0)=P(s)W(s)
-\]
-を満たす．
+\item 微分方程式 $\partial_s W(s)=K(s)W(s)$（$W(0)=\mathbf 1$）の一意解 $W(s)$ はユニタリで，$W(s)P(0)=P(s)W(s)$ を満たす．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-\item $P^2=P$ の微分 $\dot P=\dot P P+P\dot P$ の両側から $P$ を掛けると $P\dot P P=2P\dot P P$ より $P\dot P P=0$．同様に $P_\perp^2=P_\perp$ から $P_\perp\dot P P_\perp=0$．$K^*=[\dot P,P]^*=[P,\dot P]=-K$ である．また $P\dot P P=0$ より
+\begin{enumerate}[label=(\arabic*)]
+\item $P^2=P$ の微分 $\dot P=\dot P P+P\dot P$ の両側から $P$ を掛けると $P\dot P P=2P\dot P P$ となるので，$P\dot P P=0$ である．$P_\perp$ についても同様である．$K^*=[P,\dot P]=-K$ であり，$P\dot P P=0$ から $KP=\dot P P$, $PK=-P\dot P$ なので，$[K,P]=\dot PP+P\dot P=\dot P$, $PKP=P\dot PP=0$ を得る．
+\item $K$ はノルム連続で $K(s)^*=-K(s)$ なので，命題~\ref{prop:60b-dyson} と同じ逐次代入により，一意解 $W(s)$ が存在してユニタリである．さらに
 \[
-[K,P]=(\dot P P-P\dot P)P-P(\dot P P-P\dot P)=\dot P P+P\dot P=\dot P,\qquad K P=\dot P P-P\dot P P=\dot P P,
+\partial_s\bigl(W^*PW\bigr)=W^*\bigl(K^*P+\dot P+PK\bigr)W=W^*\bigl(\dot P-[K,P]\bigr)W=0
 \]
-および $P K P=P(\dot P P)P=0$ を得る．
-\item $K\in C([0,1];\Bop(\Hil))$ はノルム有界で反自己共役（$K(s)^*=-K(s)$）ゆえ，命題~\ref{prop:60b-dyson} と同様に逐次代入（Peano--Baker 級数）が一意のユニタリ解 $W(s)$ を与える．$\partial_s\bigl(W(s)^*P(s)W(s)\bigr)=W(s)^*\bigl(K(s)^*P(s)+\dot P(s)+P(s)K(s)\bigr)W(s)=W(s)^*\bigl(\dot P(s)-[K(s),P(s)]\bigr)W(s)=0$ となるため，$W(s)^*P(s)W(s)=P(0)$ すなわち $W(s)P(0)=P(s)W(s)$ が従う．
+なので，$W(s)^*P(s)W(s)=P(0)$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{theorem}[量子断熱定理（Kato / Avron--Seiler--Yaffe の評価）]\label{thm:60b-adiabatic}
-定義~\ref{def:60b-adiabatic-evolution} の仮定のもとで，補題~\ref{lem:60b-kato-intertwining} の Kato 絡み発展作用素 $W(s)$ を用いて，固有部分空間 $\Ran P(0)$ 上の\textbf{断熱発展作用素} $U_{\mathrm{ad}}(s)\colon\Ran P(0)\to\Ran P(s)$ を
+定義~\ref{def:60b-adiabatic-evolution} の仮定のもとで，補題~\ref{lem:60b-kato-intertwining} の $W(s)$ を使って
 \[
 U_{\mathrm{ad}}(s)\defeq\exp\Bigl(-\frac{\ii T}{\hbar}\int_0^s E(u)\,\dd u\Bigr)W(s)\qquad(s\in[0,1])
 \]
-と定義する（以下，$U_{\mathrm{ad}}(s)P(0)$ として $\Ran P(0)$ 上の作用に注目する）．このとき：
-\begin{enumerate}
-\item $U_{\mathrm{ad}}(s)$ は各 $s\in[0,1]$ でユニタリかつ厳密な部分空間保存則 $U_{\mathrm{ad}}(s)P(0)=P(s)U_{\mathrm{ad}}(s)$ を満たし，$\Ran U_{\mathrm{ad}}(s)P(0)=\Ran P(s)\subset\mathcal D$ 上で断熱発展方程式
+とおく（\textbf{断熱発展作用素}）．
+\begin{enumerate}[label=(\arabic*)]
+\item $U_{\mathrm{ad}}(s)$ はユニタリで，$U_{\mathrm{ad}}(s)P(0)=P(s)U_{\mathrm{ad}}(s)$ と
 \[
 \ii\hbar\,\partial_s\bigl(U_{\mathrm{ad}}(s)P(0)\bigr)=\bigl(T H(s)+\ii\hbar K(s)\bigr)U_{\mathrm{ad}}(s)P(0)
 \]
-をノルム微分可能な形で満たす（ここで $K(s)=[\dot P(s),P(s)]$）．
-\item 断熱極限 $T\to\infty$ において，$s\in[0,1]$ に関し一様に
-\[
-\norm{\bigl(U_T(s)-U_{\mathrm{ad}}(s)\bigr)P(0)}\le\frac{C}{T}=O(T^{-1})
-\]
-が成り立つ（ここで $C\defeq \hbar\bigl(2\sup_{s\in[0,1]}\norm{Y(s)}+\int_0^1(\norm{\dot Y(u)}+\norm{Y(u)K(u)})\,\dd u\bigr)$，$Y(s)\defeq S(s)\dot P(s)P(s)$）．特に任意の $\psi_0\in\Ran P(0)$ に対し，他の準位への遷移確率は $\norm{P_\perp(s)U_T(s)\psi_0}^2=O(T^{-2})$ で抑えられる．
+を満たす．
+\item $Y(s)\defeq S(s)\dot P(s)P(s)$ とおくと，すべての $s\in[0,1]$ について
+\begin{gather*}
+\norm{\bigl(U_T(s)-U_{\mathrm{ad}}(s)\bigr)P(0)}\le\frac{C}{T},\\
+C\defeq \hbar\Bigl(2\sup_{s\in[0,1]}\norm{Y(s)}+\int_0^1\bigl(\norm{\dot Y(u)}+\norm{Y(u)K(u)}\bigr)\,\dd u\Bigr)
+\end{gather*}
+が成り立つ．とくに，規格化された $\psi_0\in\Ran P(0)$ から出発した状態が固有空間 $\Ran P(s)$ の外に見いだされる確率は $\norm{P_\perp(s)U_T(s)\psi_0}^2\le C^2/T^2$ である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $E\in C([0,1];\R)$ と補題~\ref{lem:60b-kato-intertwining}(2) により $U_{\mathrm{ad}}(s)$ はユニタリかつ $U_{\mathrm{ad}}(s)P(0)=P(s)U_{\mathrm{ad}}(s)$ を満たす．$\Ran P(s)\subset\mathcal D$ および $H(s)P(s)=E(s)P(s)$ より，$U_{\mathrm{ad}}(s)P(0)$ を $s$ で微分すれば
+\begin{enumerate}[label=(\arabic*)]
+\item 初めの二つの主張は補題~\ref{lem:60b-kato-intertwining}(2) による．$U_{\mathrm{ad}}(s)P(0)$ を微分すると，$H(s)$ を $E(s)$ に替えた式が得られる．$\Ran U_{\mathrm{ad}}(s)P(0)=\Ran P(s)\subset\mathcal D$ 上で $H(s)=E(s)$ なので，主張の式になる．
+\item $\Omega(s)\defeq U_T(s)^*U_{\mathrm{ad}}(s)P(0)$ とおくと，$\norm{(U_T(s)-U_{\mathrm{ad}}(s))P(0)}=\norm{\Omega(s)-P(0)}$ である．$\phi\in\mathcal D$, $\psi\in\Hil$ について $\braket{\phi}{\Omega(s)\psi}=\braket{U_T(s)\phi}{U_{\mathrm{ad}}(s)P(0)\psi}$ を微分すると，$H(s)$ の対称性により $T$ に比例する項が打ち消し合い，
 \[
-\ii\hbar\,\partial_s\bigl(U_{\mathrm{ad}}(s)P(0)\bigr)=\bigl(T E(s)+\ii\hbar K(s)\bigr)U_{\mathrm{ad}}(s)P(0)=\bigl(T H(s)+\ii\hbar K(s)\bigr)U_{\mathrm{ad}}(s)P(0)
+\partial_s\braket{\phi}{\Omega(s)\psi}=\braket{\phi}{U_T(s)^*K(s)P(s)U_{\mathrm{ad}}(s)P(0)\psi}
 \]
-が直接得られる（固有空間 $\Ran P(s)$ 上では $H(s)$ がスカラー $E(s)$ に帰着するため，$\Ran P_\perp(s)$ 上での非有界生成子の存在論を経ずに成立する）．
-\item $U_T(s)$ のユニタリ性より $\norm{(U_T(s)-U_{\mathrm{ad}}(s))P(0)}=\norm{(\mathbf 1-U_T(s)^*U_{\mathrm{ad}}(s))P(0)}$ である．$\Omega(s)\defeq U_T(s)^*U_{\mathrm{ad}}(s)P(0)$ を考える．任意の $\phi\in\mathcal D$ に対し $U_T(s)\phi\in\mathcal D$ かつ $U_{\mathrm{ad}}(s)P(0)\psi\in\Ran P(s)\subset\mathcal D$ ゆえ，内積 $\braket{\phi}{\Omega(s)\psi}=\braket{U_T(s)\phi}{U_{\mathrm{ad}}(s)P(0)\psi}$ を $s$ で微分すると $H(s)$ の自己共役性から $O(T)$ 項が相殺し，
+となる．補題~\ref{lem:60b-kato-intertwining}(1) より $KP=\dot PP=P_\perp\dot PP$ なので，$(H-E)S=P_\perp$ から
 \[
-\partial_s\braket{\phi}{\Omega(s)\psi}=\braket{U_T(s)\phi}{K(s)P(s)U_{\mathrm{ad}}(s)P(0)\psi}=\braket{\phi}{U_T(s)^*K(s)P(s)U_{\mathrm{ad}}(s)P(0)\psi}
+\bigl(H(s)-E(s)\bigr)Y(s)=K(s)P(s)
 \]
-となる（$\mathcal D$ の稠密性より $\partial_s\Omega(s)=U_T(s)^*K(s)P(s)U_{\mathrm{ad}}(s)P(0)$ が強微分として成り立つ）．補題~\ref{lem:60b-kato-intertwining}(1) より $K(s)P(s)=\dot P(s)P(s)=P_\perp(s)\dot P(s)P(s)$ である．ここで $Y(s)\defeq S(s)\dot P(s)P(s)$ とおくと，$S(s)P(s)=0$ と $(H(s)-E(s))S(s)=P_\perp(s)$，および $H(s)P(s)=E(s)P(s)$ より交換子恒等式
-\begin{align*}
-H(s)Y(s)-Y(s)H(s)
-&=(H(s)-E(s))S(s)\dot P(s)P(s)+E(s)Y(s)-S(s)\dot P(s)P(s)E(s)\\
-&=P_\perp(s)\dot P(s)P(s)=K(s)P(s)
-\end{align*}
-が $\Ran P(s)$ 上で成り立つ（$\Ran Y(s)\subset\mathcal D$ かつ $\norm{S(s)}\le g^{-1}$）．同様に $\phi\in\mathcal D$ との内積を通じて $-\frac{\ii\hbar}{T}U_T(s)^*Y(s)U_{\mathrm{ad}}(s)P(0)$ を微分すると，$\partial_s U_T^*$ と $\partial_s(U_{\mathrm{ad}}P(0))$ の $O(T)$ 項が $(-\frac{\ii\hbar}{T})(\frac{\ii T}{\hbar})=+1$ として正確に $H(s)Y(s)-Y(s)H(s)=K(s)P(s)$ を再現する：
-\begin{align*}
-\partial_s\Bigl(-\frac{\ii\hbar}{T}U_T(s)^*Y(s)U_{\mathrm{ad}}(s)P(0)\Bigr)
-&=U_T(s)^*\bigl(H(s)Y(s)-Y(s)H(s)\bigr)U_{\mathrm{ad}}(s)P(0)\\
-&\quad -\frac{\ii\hbar}{T}U_T(s)^*\bigl(\dot Y(s)+Y(s)K(s)\bigr)U_{\mathrm{ad}}(s)P(0).
-\end{align*}
-右辺第 1 項が $\partial_s\Omega(s)$ に等しいため，移項して両辺を $0$ から $s$ まで積分すれば
-\begin{align*}
+である（$\Ran Y(s)\subset\mathcal D$）．そこで，$U_T(s)^*Y(s)U_{\mathrm{ad}}(s)P(0)$ を，同じく $\phi\in\mathcal D$ との内積をとって微分すると
+\[
+\partial_s\bigl(U_T^*YU_{\mathrm{ad}}P(0)\bigr)
+=\frac{\ii T}{\hbar}U_T^*(H-E)YU_{\mathrm{ad}}P(0)+U_T^*(\dot Y+YK)U_{\mathrm{ad}}P(0)
+\]
+となり，右辺第 1 項は $\frac{\ii T}{\hbar}\partial_s\Omega$ である．よって，積分して
+\[
 \Omega(s)-P(0)
-&=\Bigl[-\frac{\ii\hbar}{T}U_T(u)^*Y(u)U_{\mathrm{ad}}(u)P(0)\Bigr]_0^s\\
-&\quad +\frac{\ii\hbar}{T}\int_0^s U_T(u)^*\bigl(\dot Y(u)+Y(u)K(u)\bigr)U_{\mathrm{ad}}(u)P(0)\,\dd u
-\end{align*}
-を得る（$\dot S,\dot P,\ddot P$ の一様有界性から $\dot Y=\dot S\dot P P+S\ddot P P+S\dot P\dot P$ も有界）．各ユニタリ作用素と射影のノルムは $1$ 以下なので三角不等式より $\norm{\Omega(s)-P(0)}\le C/T$ を得る．最後に $\norm{P_\perp(s)U_T(s)\psi_0}=\norm{P_\perp(s)(U_T(s)-U_{\mathrm{ad}}(s))\psi_0}\le (C/T)\norm{\psi_0}$ ゆえ遷移確率は $O(T^{-2})$ である．
+=-\frac{\ii\hbar}{T}\Bigl[U_T^*YU_{\mathrm{ad}}P(0)\Bigr]_0^s
++\frac{\ii\hbar}{T}\int_0^s U_T^*(\dot Y+YK)U_{\mathrm{ad}}P(0)\,\dd u
+\]
+を得る．$\dot Y=\dot S\dot P P+S\ddot P P+S\dot P\dot P$ は仮定により有界なので，$\norm{\Omega(s)-P(0)}\le C/T$ である．最後に，$P_\perp(s)U_{\mathrm{ad}}(s)\psi_0=0$ なので $\norm{P_\perp(s)U_T(s)\psi_0}=\norm{P_\perp(s)(U_T(s)-U_{\mathrm{ad}}(s))\psi_0}\le C/T$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
-次に，定理~\ref{thm:60b-adiabatic} の幾何学的平行移動因子 $W(s)$ を \chref{ch:27} の主束接続として定式化し，非可換あるいは $\U(1)$ ホロノミーとして\textbf{Berry 位相}を抽出する．
+$s\mapsto H(s)\psi$（$\psi\in\mathcal D$）が $C^1$ 級ならば，$(H-E)P=0$ を微分して $S$ を掛けると $\dot PP=-S\dot HP$ となるので，$Y=-S^2\dot HP$，$\norm{Y}\le\norm{\dot HP}/g^2$ である．したがって，断熱的であるための目安は $T\gg\hbar\norm{\dot HP}/g^2$ である．さらに $P$ が $C^3$ 級，$S$ が $C^2$ 級で $\dot P(0)=0$ ならば，
+\[
+P_\perp(s)U_T(s)P(0)=\frac{\ii\hbar}{T}Y(s)U_{\mathrm{ad}}(s)P(0)+O(T^{-2})
+\]
+が成り立ち，ほかの準位の混ざり方が 1 次まで定まる．実際，証明の最後の積分のうち，$P_\perp(\dot Y+YK)$ の部分は，同じ部分積分をもう一度行えば $O(T^{-1})$ である．残りの $P\dot Y=-\dot PY$ の部分は $\Ran P(u)$ に値をとり，時刻 $u$ から始まる発展に (2) を使えば，$P_\perp(s)$ を掛けたとき $O(T^{-1})$ になる．この式は \chref{ch:60c} の TKNN 公式で使う．
+
+補題~\ref{lem:60b-kato-intertwining}(1) の $PKP=0$ により，$\psi\in\Ran P(0)$ について $P(s)\,\partial_s\bigl(W(s)\psi\bigr)=0$ である．すなわち $W(s)$ は，固有空間 $\Ran P(s)$ のなす束の，射影で定まる接続に関する平行移動である．以下，固有値が単純な場合に，この接続とそのホロノミー（\chref{ch:27} \S\ref{sec:27-4}）を調べる．
 
 \begin{definition}[Berry 接続・Berry 曲率と固有直線束]\label{def:60b-berry-connection}
 \index{Berryせつぞく@Berry 接続}\index{Berryきょくりつ@Berry 曲率}%
-有限次元または無限次元の Hilbert 空間 $\Hil$ 上の Hamiltonian 族 $x\mapsto H(x)$ が有限次元パラメータ多様体 $M$ 上で滑らかに変化し，各 $x\in M$ で $H(x)$ の孤立単純固有値 $E(x)$（固有空間 $L_x\defeq\Ran P(x)\subset\Hil$，$\dim L_x=1$）が存在するとする．このときファイバー $L_x$ が $M$ 上に張る滑らかな複素直線束 $L\to M$（\chref{ch:18} \S\ref{sec:18-1}；$\Hil$ の内積から誘導される Hermite 計量をもつ）を\textbf{固有直線束}という．開集合 $U\subset M$ 上で滑らかな局所正規化切断 $\ket{\psi(x)}\in L_x$（$\norm{\psi(x)}=1$）を選ぶと，
+多様体 $M$ の点 $x$ に依存する Hamiltonian $H(x)$ が孤立した単純固有値 $E(x)$ をもち，固有空間 $L_x$ への直交射影 $P(x)$ が，作用素ノルムについて $x$ の滑らかな関数であるとする．$L_x$ を集めて得られる複素直線束 $L\to M$（$\Hil$ の内積から定まる Hermite 計量をもつ）を\textbf{固有直線束}という．開集合 $U\subset M$ 上の，規格化された滑らかな切断 $\ket{\psi(x)}\in L_x$ について
 \[
-\mathcal A\defeq\ii\braket{\psi(x)}{\dd\psi(x)}\in\Omega^1(U;\R),\qquad
-\mathcal F\defeq\dd\mathcal A=\ii\braket{\dd\psi(x)}{\wedge\dd\psi(x)}\in\Omega^2(M;\R)
+\mathcal A\defeq\ii\braket{\psi}{\dd\psi}\in\Omega^1(U;\R),\qquad
+\mathcal F\defeq\dd\mathcal A=\ii\braket{\dd\psi}{\wedge\dd\psi}\in\Omega^2(U;\R)
 \]
-をそれぞれ\textbf{Berry 接続}（1 形式）および\textbf{Berry 曲率}（2 形式）という（内積は第 1 変数について反線形，第 2 変数について線形であることに注意）．
+を，それぞれ\textbf{Berry 接続}，\textbf{Berry 曲率}という．
 \end{definition}
 
-\begin{theorem}[Berry 位相のゲージ不変性と Chern 形式表示]\label{thm:60b-berry-phase}
+\chref{ch:59} 命題~\ref{prop:59-born-oppenheimer} の $\boldsymbol A_n$ は，核の配置を $x$ としたときの Berry 接続である．
+
+\begin{theorem}[Berry 位相]\label{thm:60b-berry-phase}
 \index{Berryいそう@Berry 位相}%
-定義~\ref{def:60b-berry-connection} の設定のもとで次が成り立つ：
-\begin{enumerate}
-\item $\mathcal A$ が実数値をとることは $\dd\braket{\psi}{\psi}=0$ から従う．局所ゲージ変換 $\ket{\psi'(x)}=e^{\ii\chi(x)}\ket{\psi(x)}$（$\chi\in C^\infty(U;\R)$）のもとで $\mathcal A'=\mathcal A-\dd\chi$ と変換し，$-\ii\mathcal A$ は同伴 $\U(1)$ 主束上のユニタリ接続形式（直交射影接続 $\nabla\psi\defeq P\,\dd\psi=-\ii\mathcal A\otimes\psi$；\chref{ch:27} \S\ref{sec:27-1}）を定める．
-\item 曲率 2 形式 $\mathcal F$ はゲージ変換で不変な $M$ 上の大域的閉 2 形式であり，射影作用素 $P(x)=\ket{\psi(x)}\bra{\psi(x)}$ のみを用いて
+定義~\ref{def:60b-berry-connection} の設定のもとで次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathcal A$ は実数値であり，切断を $\ket{\psi'}=e^{\ii\chi}\ket{\psi}$（$\chi\in C^\infty(U;\R)$）に替えると $\mathcal A'=\mathcal A-\dd\chi$ となる．$L$ 上の接続 $\nabla\psi\defeq P\,\dd\psi$ は Hermite 計量と両立し，$\nabla\psi=-\ii\mathcal A\otimes\psi$，すなわちその局所的な接続形式は $-\ii\mathcal A$ である．
+\item $\mathcal F$ は切断のとり方によらず，$M$ 全体で定義された閉 2 形式で，
 \[
 \mathcal F=\ii\Tr\bigl(P\,\dd P\wedge\dd P\bigr)
 \]
-と表される．さらに \chref{ch:28} 定義~\ref{def:28-chern} の第 1 Chern 形式 $c_1(\nabla)=\frac{\ii}{2\pi}R^\nabla$ とは $R^\nabla=-\ii\mathcal F$ を通じて $c_1(\nabla)=\frac{1}{2\pi}\mathcal F$ で結ばれる．
-\item $M$ 内の閉曲線 $C\colon[0,1]\to M$（$C(0)=C(1)$）に沿って系を断熱的に 1 周させると（定義~\ref{def:60b-adiabatic-evolution} の $H(s)=H(C(s))$），定理~\ref{thm:60b-adiabatic} の断熱状態 $U_{\mathrm{ad}}(1)\ket{\psi(C(0))}$ は時刻 $t=T$ において
+と表される．$\nabla$ の曲率は $R^\nabla=-\ii\mathcal F$，第 1 Chern 形式（\chref{ch:28} 定義~\ref{def:28-chern}）は $c_1(\nabla)=\frac{\ii}{2\pi}R^\nabla=\frac{1}{2\pi}\mathcal F$ である．
+\item $C\colon[0,1]\to M$ を滑らかな閉曲線とし，$H(s)=H(C(s))$ が定義~\ref{def:60b-adiabatic-evolution} の仮定を満たすとする．定理~\ref{thm:60b-adiabatic} の断熱発展は，$\psi_0\in L_{C(0)}$ について
 \[
-U_{\mathrm{ad}}(1)\ket{\psi(C(0))}=\exp\Bigl(-\frac{\ii T}{\hbar}\int_0^1 E(C(s))\,\dd s+\ii\gamma_{\mathrm B}(C)\Bigr)\ket{\psi(C(0))}
+U_{\mathrm{ad}}(1)\psi_0=\exp\Bigl(-\frac{\ii T}{\hbar}\int_0^1 E(C(s))\,\dd s+\ii\gamma_{\mathrm B}(C)\Bigr)\psi_0
 \]
-となる．ここで力学的位相に加えて現れる\textbf{Berry 位相} $\gamma_{\mathrm B}(C)\pmod{2\pi}$ はホロノミー（\chref{ch:27} 定義~\ref{def:27-holonomy}）として与えられ，$C=\partial\Sigma$ が向きづけられた 2 次元曲面 $\Sigma\subset M$ の境界であるときは Stokes の定理により
+となる．ここで $e^{\ii\gamma_{\mathrm B}(C)}$ は $\nabla$ の $C$ に沿うホロノミーである．$\gamma_{\mathrm B}(C)\in\R/2\pi\Z$ を\textbf{Berry 位相}といい，$C$ が切断 $\psi$ の定義域に含まれるとき，また $C$ がコンパクトな向き付けられた曲面 $\Sigma\subset M$ の境界であるとき，それぞれ
 \[
-\gamma_{\mathrm B}(C)=\oint_C\mathcal A=\int_\Sigma\mathcal F\pmod{2\pi}
+\gamma_{\mathrm B}(C)=\oint_C\mathcal A,\qquad\gamma_{\mathrm B}(C)=\int_\Sigma\mathcal F\pmod{2\pi}
 \]
-となる．
+で与えられる．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $\braket{\psi}{\psi}=1$ の外微分は $\braket{\dd\psi}{\psi}+\braket{\psi}{\dd\psi}=0$ なので $\braket{\psi}{\dd\psi}$ は純虚数であり，$\mathcal A=\ii\braket{\psi}{\dd\psi}$ は実値 1 形式である．また $\ket{\psi'}=e^{\ii\chi}\ket{\psi}$ に対し $\braket{\psi'}{\dd\psi'}=\braket{\psi}{\dd\psi}+\ii\dd\chi$ ゆえ $\mathcal A'=\mathcal A-\dd\chi$．直交射影接続 $\nabla s\defeq P\,\dd s$ を局所ユニタリ切断 $\psi$ に施すと $\nabla\psi=\ket{\psi}\braket{\psi}{\dd\psi}=(-\ii\mathcal A)\otimes\psi$ となり，接続行列 $A=-\ii\mathcal A\in\ii\Omega^1(U;\R)$ は \chref{ch:28} 命題~\ref{prop:28-chern-real} の Hermite 計量両立条件 $\overline{A}=-A$ を満たす．
-\item $\mathcal F=\dd\mathcal A$（$\dd^2\chi=0$ よりゲージ不変）を $P=\ket{\psi}\bra{\psi}$ で表す．$\dd P=\ket{\dd\psi}\bra{\psi}+\ket{\psi}\bra{\dd\psi}$ より $P\,\dd P=\ket{\psi}\bigl(\braket{\psi}{\dd\psi}\bra{\psi}+\bra{\dd\psi}\bigr)$ なので，$\braket{\psi}{\psi}=1$ を用いて展開すると $4$ 項が生じる：
-\begin{align*}
-P\,\dd P\wedge\dd P
-&=\ket{\psi}\Bigl(\braket{\psi}{\dd\psi}\wedge\braket{\psi}{\dd\psi}\bra{\psi}+\braket{\psi}{\dd\psi}\wedge\bra{\dd\psi}\\
-&\qquad\quad +\braket{\dd\psi}{\wedge\dd\psi}\bra{\psi}+\braket{\dd\psi}{\psi}\wedge\bra{\dd\psi}\Bigr).
-\end{align*}
-ここで 1 形式の楔積の反可換性より $\braket{\psi}{\dd\psi}\wedge\braket{\psi}{\dd\psi}=0$ であり，さらに $\braket{\psi}{\dd\psi}+\braket{\dd\psi}{\psi}=0$ によって $\bra{\dd\psi}$ を含む第 2 項と第 4 項が恒等的に相殺するため，作用素等式 $P\,\dd P\wedge\dd P=\ket{\psi}\braket{\dd\psi}{\wedge\dd\psi}\bra{\psi}$ が成り立つ．トレースをとれば直ちに
+\begin{enumerate}[label=(\arabic*)]
+\item $\braket{\psi}{\psi}=1$ の外微分により $\braket{\psi}{\dd\psi}$ は純虚数である．$\braket{\psi'}{\dd\psi'}=\braket{\psi}{\dd\psi}+\ii\dd\chi$ から $\mathcal A'=\mathcal A-\dd\chi$ を得る．$\nabla\psi=\ket{\psi}\braket{\psi}{\dd\psi}=-\ii\mathcal A\otimes\psi$ であり，$-\ii\mathcal A$ が純虚数値なので $\nabla$ は計量と両立する．
+\item $\dd\mathcal A'=\dd\mathcal A$ なので $\mathcal F$ は切断によらない．射影による表示は各点 $x_0$ で示せばよく，$\dd\chi(x_0)=\mathcal A(x_0)$ となる $\chi$ で切断を取り替えて，$x_0$ で $\braket{\psi}{\dd\psi}=0$ としてよい．このとき $x_0$ で，$\dd P=\ket{\dd\psi}\bra{\psi}+\ket{\psi}\bra{\dd\psi}$ と $\braket{\dd\psi}{\psi}=0$ から
 \[
-\Tr(P\,\dd P\wedge\dd P)=\braket{\dd\psi}{\wedge\dd\psi}=-\ii\mathcal F\quad\Longrightarrow\quad\mathcal F=\ii\Tr(P\,\dd P\wedge\dd P).
+P\,\dd P=\ket{\psi}\bra{\dd\psi},\qquad P\,\dd P\wedge\dd P=\ket{\psi}\braket{\dd\psi}{\wedge\dd\psi}\bra{\psi}
 \]
-なお，第 1 変数が反線形ゆえ $\dd(\braket{\psi}{\dd\psi})=\braket{\dd\psi}{\wedge\dd\psi}$ であり（展開 $\sum_a \dd(\bar\psi_a\,\dd\psi_a)=\sum_a \dd\bar\psi_a\wedge\dd\psi_a$），符号も正確に一致する．曲率形式は $R^\nabla=\dd A=\dd(-\ii\mathcal A)=-\ii\mathcal F$ なので $c_1(\nabla)=\frac{\ii}{2\pi}R^\nabla=\frac{1}{2\pi}\mathcal F$ となる．
-\item 定理~\ref{thm:60b-adiabatic}(1) より $\Ran P(0)$ 上では
-\[
-U_{\mathrm{ad}}(s)\ket{\psi(C(0))}=\exp\biggl(-\frac{\ii T}{\hbar}\int_0^s E(C(u))\,\dd u\biggr)W(s)\ket{\psi(C(0))}
-\]
-である．まず $W(s)\ket{\psi(C(0))}$ が局所パッチ内で $e^{\ii\gamma(s)}\ket{\psi(C(s))}$ と表されること（$W(s)P(0)=P(s)W(s)$）を用い，両辺を $s$ で微分して $\braket{\psi(C(s))}{\cdot}$ をとると，$\partial_s W(s)=K(s)W(s)$ と補題~\ref{lem:60b-kato-intertwining}(1) の $P(s)K(s)P(s)=0$ から
-\begin{align*}
-\ii\dot\gamma(s)+\braket{\psi(C(s))}{\partial_s\psi(C(s))} &= \braket{\psi(C(s))}{K(s)\psi(C(s))}=0 \\
-\Longrightarrow\quad \dot\gamma(s) &= \ii\braket{\psi(C(s))}{\partial_s\psi(C(s))}=(C^*\mathcal A)_s.
-\end{align*}
-（パッチの境界を跨ぐ場合も接続 $A=-\ii\mathcal A$ による水平持ち上げすなわちホロノミーとして貼り合わされる．）したがって 1 周後 $s=1$ で $\gamma_{\mathrm B}(C)=\gamma(1)=\oint_C\mathcal A\pmod{2\pi}$ となり，Stokes の定理（\chref{ch:18} 定理~\ref{thm:18-stokes}）により曲率の面積分 $\int_\Sigma\mathcal F$ に等しい．
+となり，トレースは $\braket{\dd\psi}{\wedge\dd\psi}=-\ii\mathcal F$ である．直線束では $R^\nabla=\dd(-\ii\mathcal A)=-\ii\mathcal F$ である．
+\item $W(s)\psi_0\in L_{C(s)}$ と，定義~\ref{def:60b-berry-connection} の前に見た $P(s)\,\partial_s(W(s)\psi_0)=0$ から，$W(s)\psi_0$ は $C$ に沿って平行である（\chref{ch:27} 命題~\ref{prop:27-parallel-associated}(2)）．よって $W(1)$ は $L_{C(0)}$ 上でホロノミーを掛ける作用素であり，$U_{\mathrm{ad}}(1)$ の式が従う．接続形式が $-\ii\mathcal A$ なので，ホロノミーは，$C$ が $\psi$ の定義域に含まれるとき $\exp\bigl(\ii\oint_C\mathcal A\bigr)$ である（\chref{ch:27} 演習~\ref{ex:27-s4-u1-holonomy}）．$C=\partial\Sigma$ のときは，$\Sigma$ を，それぞれある切断の定義域に含まれる小片に分けて，各小片に Stokes の定理を適用する．小片の共通の辺からの寄与は打ち消し合うので，$C$ に沿うホロノミーは $\exp\bigl(\ii\int_\Sigma\mathcal F\bigr)$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{example}[磁場中のスピン $\frac12$ 系の Berry 曲率と第 1 Chern 数]\label{ex:60b-spin-half-monopole}
 \index{だいいちちゃーんすう@第 1 Chern 数}%
-パラメータ空間 $M=\R^3\setminus\{0\}$ 上で磁場 $\boldsymbol B=(B_1,B_2,B_3)$（大きさ $B=\abs{\boldsymbol B}>0$，方向単位ベクトル $\hat{\boldsymbol n}=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$）に結合したスピン $\frac12$ Hamiltonian
+磁場 $\boldsymbol B=B\hat{\boldsymbol n}\in M=\R^3\setminus\{0\}$（$B>0$，$\hat{\boldsymbol n}=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$）の中のスピン $\frac12$ の Hamiltonian を
 \[
 H(\boldsymbol B)=-\mu\boldsymbol B\cdot\boldsymbol\sigma=-\mu B\begin{pmatrix}\cos\theta&\sin\theta\,e^{-\ii\varphi}\\\sin\theta\,e^{\ii\varphi}&-\cos\theta\end{pmatrix}\qquad(\mu>0)
 \]
-の基底状態（固有値 $E_-(\boldsymbol B)=-\mu B$，すなわち $\hat{\boldsymbol n}\cdot\boldsymbol\sigma$ の $+1$ 固有空間；複素射影直線 $\C P^1\cong S^2$ 上の自明でない普遍直線束 $\mathcal O(-1)$ と同型）を考える．北半球を含む開集合 $U_{\mathrm N}=S^2\setminus\{\theta=\pi\}$ 上で滑らかな正規化固有ベクトルを
+とする．基底状態（固有値 $E_-=-\mu B$）は $\hat{\boldsymbol n}\cdot\boldsymbol\sigma$ の固有値 $+1$ の固有ベクトルである．南極を除いた $U_{\mathrm N}=S^2\setminus\{\theta=\pi\}$ 上の切断
 \[
 \ket{\psi_{\mathrm N}(\theta,\varphi)}=\begin{pmatrix}\cos(\theta/2)\\ e^{\ii\varphi}\sin(\theta/2)\end{pmatrix}
 \]
-ととると（$\theta\to\pi$ で第 2 成分の位相 $e^{\ii\varphi}$ が多価となり大域切断が存在しない），Berry 接続は
+について
 \[
-\mathcal A_{\mathrm N}=\ii\braket{\psi_{\mathrm N}}{\dd\psi_{\mathrm N}}=\ii\Bigl(\frac12(-\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}+\sin\tfrac{\theta}{2}\cos\tfrac{\theta}{2})\dd\theta+\ii\sin^2\tfrac{\theta}{2}\,\dd\varphi\Bigr)=-\frac{1-\cos\theta}{2}\,\dd\varphi
+\mathcal A_{\mathrm N}=-\sin^2\tfrac{\theta}{2}\,\dd\varphi=-\frac{1-\cos\theta}{2}\,\dd\varphi,\qquad
+\mathcal F=-\frac12\sin\theta\,\dd\theta\wedge\dd\varphi=-\frac12\,\dd\Omega
 \]
-となる（南極を含む $U_{\mathrm S}=S^2\setminus\{\theta=0\}$ 上のゲージ $\ket{\psi_{\mathrm S}}=e^{-\ii\varphi}\ket{\psi_{\mathrm N}}$ では $\mathcal A_{\mathrm S}=\mathcal A_{\mathrm N}+\dd\varphi=\frac{1+\cos\theta}{2}\,\dd\varphi$ と正則；Wu--Yang の貼り合わせ）．したがって Berry 曲率は $S^2$ 全体で滑らかに
+となる（$\dd\Omega$ は単位球面の立体角要素）．北極を除いた $U_{\mathrm S}=S^2\setminus\{\theta=0\}$ 上では $\ket{\psi_{\mathrm S}}=e^{-\ii\varphi}\ket{\psi_{\mathrm N}}$ をとり，$\mathcal A_{\mathrm S}=\mathcal A_{\mathrm N}+\dd\varphi=\frac{1+\cos\theta}{2}\,\dd\varphi$ である．$\mathcal F$ は，縮退点 $\boldsymbol B=0$ に置いた磁気単極子の磁場と同じ形をしている（図~\ref{fig:60b-berry-monopole}）．したがって，$C\subset S^2$ が囲む立体角を $\Omega(C)$ とすると
 \[
-\mathcal F=\dd\mathcal A_{\mathrm N}=-\frac12\sin\theta\,\dd\theta\wedge\dd\varphi=-\frac12\,\dd\Omega
+\gamma_{\mathrm B}(C)=-\frac12\Omega(C)\pmod{2\pi}
 \]
-（$\dd\Omega=\sin\theta\,\dd\theta\wedge\dd\varphi$ は単位球面上の立体角要素；曲率 $\mathcal F$ が原点 $B=0$ に置かれた仮想的磁気単極子の磁場に等しい）となる．ゆえに閉曲線 $C\subset S^2$ が張る立体角を $\Omega(C)$ とすると $\gamma_{\mathrm B}(C)=-\frac12\Omega(C)\pmod{2\pi}$（励起状態 $E_+=+\mu B$ では符号反転し $+\frac12\Omega(C)$）であり，球面 $S^2$ 全体にわたる基底状態固有直線束 $L_-$ の第 1 Chern 数は
+であり，励起状態（$E_+=\mu B$）では符号が反対になる．この位相は，らせん状の磁場の中に中性子を通し，そのスピンの回転を測る実験で確かめられた（Bitter--Dubbers，\emph{Phys.\ Rev.\ Lett.}\ 59 (1987), 251）．
+
+基底状態の固有直線束 $L_-\to S^2$ は $\C P^1\cong S^2$ の tautological 直線束（\chref{ch:28} 演習~\ref{ex:28-s2-tautological}）で，接続形式 $-\ii\mathcal A_{\mathrm N}$, $-\ii\mathcal A_{\mathrm S}$ は \chref{ch:27} 演習~\ref{ex:27-end-monopole} の Hopf 束の接続である．第 1 Chern 数は
 \[
-c_1(L_-)=\int_{S^2}c_1(\nabla)=\frac{1}{2\pi}\int_{S^2}\mathcal F=-\frac{4\pi}{4\pi}=-1
+c_1(L_-)=\frac{1}{2\pi}\int_{S^2}\mathcal F=-1
 \]
-（励起状態束 $L_+$ は $c_1(L_+)=+1$，和 $c_1(L_-\oplus L_+)=c_1(S^2\times\C^2)=0$）という非自明な整数位相不変量をとる（直交射影 $P_-=\frac12(\mathbf 1+\hat{\boldsymbol n}\cdot\boldsymbol\sigma)$ から $\mathcal F=\ii\Tr(P_-\dd P_-\wedge\dd P_-)$ でも同じ値が直接得られる；図~\ref{fig:60b-berry-monopole}）．
+で，$S^2$ 全体で定義された規格化切断は存在しない．励起状態の束では $c_1(L_+)=+1$ であり，$L_-\oplus L_+=S^2\times\C^2$ と合っている．
 \end{example}
 
 \begin{figure}[htbp]
@@ -179,32 +165,32 @@ c_1(L_-)=\int_{S^2}c_1(\nabla)=\frac{1}{2\pi}\int_{S^2}\mathcal F=-\frac{4\pi}{4
   % パラメータ球面 S^2
   \fill[blue!5] (0,0) circle (2.2);
   \draw[thick,black] (0,0) circle (2.2);
-  % 赤道楕円（U_N と U_S の重なり）
+  % 赤道（斜め上から見た図；楕円の比 0.2818=sin 16.4°）
   \draw[gray!65,dashed] (2.2,0) arc (0:180:2.2 and 0.62);
   \draw[gray!75!black] (-2.2,0) arc (180:360:2.2 and 0.62);
-  % 球冠 Σ（閉曲線 C の内部）
-  \fill[blue!22,opacity=0.75] (0,1.45) ellipse (1.15 and 0.34);
-  \draw[very thick,blue!75!black] (0,1.45) ellipse (1.15 and 0.34);
-  \draw[->,very thick,blue!75!black] (0.15,1.11) -- (0.35,1.12);
-  \draw[thin,blue!75!black] (-0.85,1.70) -- (-1.55,2.32) node[above left=-2pt,font=\footnotesize] {$C=\partial\Sigma$};
-  % 原点 B=0 から球冠への立体角錐
-  \draw[blue!60!black,dashed] (0,0) -- (-1.15,1.45);
-  \draw[blue!60!black,dashed] (0,0) -- (1.15,1.45);
-  % 原点磁気単極子 B=0 と放射状 Berry 曲率磁束線
-  \foreach \ang in {25, 60, 120, 155, 205, 240, 300, 335} {
-    \draw[->,red!65!black,thin] (\ang:0.22) -- (\ang:2.55);
+  % 球冠 Σ：C は緯線 theta=40°（楕円の中心の高さ 1.617，半径 1.414, 0.3985；球面の手前に見えるのは -200.5° から 20.5° まで）
+  \fill[blue!22] (-1.324,1.757) arc[start angle=-200.5,end angle=20.5,x radius=1.414,y radius=0.3985] arc[start angle=53,end angle=127,radius=2.2];
+  \draw[thick,black] (53:2.2) arc[start angle=53,end angle=127,radius=2.2];
+  \draw[blue!75!black,densely dashed] (1.324,1.757) arc[start angle=20.5,end angle=159.5,x radius=1.414,y radius=0.3985];
+  \draw[very thick,blue!75!black] (-1.324,1.757) arc[start angle=-200.5,end angle=20.5,x radius=1.414,y radius=0.3985];
+  \draw[->,very thick,blue!75!black] (-0.05,1.2185) -- (0.15,1.2205);
+  \draw[thin,blue!75!black] (-1.25,1.43) -- (-2.0,2.05) node[above left=-2pt,font=\footnotesize] {$C=\partial\Sigma$};
+  \node[blue!75!black,font=\footnotesize] at (0.5,1.66) {$\Sigma$};
+  % 原点から C を見る円錐（楕円への接線）
+  \draw[blue!60!black,dashed] (0,0) -- (-1.370,1.519);
+  \draw[blue!60!black,dashed] (0,0) -- (1.370,1.519);
+  % Berry 曲率の向き（磁荷 -1/2 なので内向き）
+  \foreach \ang in {22, 158, 202, 240, 300, 338} {
+    \draw[->,red!65!black] (\ang:2.75) -- (\ang:1.45);
+    \draw[red!65!black] (\ang:1.5) -- (\ang:0.15);
   }
   \fill[red!75!black] (0,0) circle (2.6pt);
   % 座標軸
   \draw[->,gray!70!black] (0,-2.6) -- (0,2.75) node[above] {$B_3$};
   \draw[->,gray!70!black] (-2.75,0) -- (2.95,0) node[right] {$B_2$};
-  % 注記（右側に配置して重なり回避）
-  \node[blue!75!black,font=\scriptsize,fill=blue!5,inner sep=0.8pt] at (0,0.88) {$\Omega(C)$};
-  \node[right,red!75!black,font=\footnotesize,align=left] at (3.55,1.95) {原点 $\boldsymbol B=0$（縮退点）\\仮想磁気単極子（磁荷 $-\tfrac12$）\\$\mathcal F=-\tfrac12\,\dd\Omega$};
-  \node[right,blue!75!black,font=\footnotesize,align=left] at (3.55,0.50) {$\gamma_{\mathrm B}(C)=\oint_C\mathcal A=\int_\Sigma\mathcal F=-\tfrac12\Omega(C)$\\$c_1(L_-)=\frac{1}{2\pi}\int_{S^2}\mathcal F=-1$};
-  \node[right,gray!45!black,font=\scriptsize,align=left] at (3.55,-0.95) {Wu--Yang 貼り合わせ（赤道付近）\\$U_{\mathrm N}\cap U_{\mathrm S}$ で $\ket{\psi_{\mathrm S}}=e^{-\ii\varphi}\ket{\psi_{\mathrm N}}$};
-  \node[left,font=\scriptsize] at (-2.25,1.15) {$U_{\mathrm N}$};
-  \node[left,font=\scriptsize] at (-2.25,-1.15) {$U_{\mathrm S}$};
+  \node[blue!75!black,font=\scriptsize,fill=blue!5,inner sep=0.8pt] at (0,0.82) {$\Omega(C)$};
+  \draw[densely dotted] (0.1,-0.1) -- (2.55,-1.8) node[right,font=\footnotesize,align=left] {縮退点 $\boldsymbol B=0$\\（磁荷 $-\tfrac12$）};
+  \node[right,red!65!black,font=\footnotesize] at (22:2.8) {$\mathcal F=-\tfrac12\,\dd\Omega$};
 \end{tikzpicture}
-\caption{磁場中スピン $\frac12$ 系の Berry 曲率と立体角（例~\ref{ex:60b-spin-half-monopole}）．磁場パラメータ空間 $\R^3\setminus\{0\}$ の原点 $\boldsymbol B=0$（縮退点）に置かれた仮想磁気単極子から放射状に Berry 曲率 $\mathcal F=-\frac12\dd\Omega$ が湧き出し，単位球面 $S^2$ 上の断熱閉曲線 $C=\partial\Sigma$ が張る立体角 $\Omega(C)$ が Berry 位相 $\gamma_{\mathrm B}(C)=-\frac12\Omega(C)$ を決定する．}\label{fig:60b-berry-monopole}
+\caption{スピン $\frac12$ の基底状態の Berry 曲率（例~\ref{ex:60b-spin-half-monopole}）．符号が負なので，磁場に見立てた $\mathcal F$（矢印）は縮退点へ向かう．Berry 位相は，$C$ の張る立体角 $\Omega(C)$ の $-\frac12$ 倍である．}\label{fig:60b-berry-monopole}
 \end{figure}
