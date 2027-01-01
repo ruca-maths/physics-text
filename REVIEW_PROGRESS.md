@@ -3153,3 +3153,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch37/s04` の参照先を `cor:11-holomorphic` に
 - **次セッション開始地点**: `ch12` の Agent 2 から開始（同時に実施済み）
+
+### Batch 155: `ch12/s00.tex`〜`s06.tex`（導入・閉作用素・自己共役性・拡張理論・二次形式・スペクトル・スペクトル定理．Gemini の後の再校閲（著者の指示））
+- **実行者**: Claude（ブランチ `review/claude-ch12`）
+- **Open Issues (ch12)**: 0 件（API で実測確認済み）
+- **Base Commit**: 061c8a5（`review/claude-ch11` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch12_unbounded_spectral.tex`)**: 略解込み（30 ページ）・略解なし（28 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 6 行；`s01`: 46 行，labels 4；`s02`: 46 行，labels 5；`s03`: 95 行，labels 5；`s04`: 51 行，labels 6；`s05`: 45 行，labels 5；`s06`: 88 行，labels 5）．新設ラベル：`rem:12-closed-form`，`cor:12-resolvent-norm`
+- **主な修正**: `lem:12-herglotz`：Cauchy の定理を使う領域に積分路が入っていなかった／`prop:12-resolvent`：閉作用素の仮定，$\sigma(A)=\emptyset$ の場合／`def:12-deficiency`：閉でない対称作用素に使われるのに定義がなかった／`thm:12-von-neumann`(2)(3)：形式の種類，$B^*$ の定義域／`ex:12-s4-dirichlet`：完全性の根拠が `ch13` への前方参照／閉形式の表現定理，レゾルベントのノルム：後の章が使うのに書かれていなかった → 追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
+- **次セッション開始地点**: 次のバッチ（同じ章．同時に実施済み）
+
+### Batch 156: `ch12/s07.tex`〜`s10.tex`・`ch56/s06.tex`・`ch12/s11.tex`・`s99.tex`（関数計算・Stone の定理・スペクトル型・摂動論・Nelson の定理・Sturm--Liouville・章末．再校閲）【ch12 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch12`）
+- **Open Issues (ch12)**: 0 件（API で実測確認済み）
+- **Base Commit**: 061c8a5（`review/claude-ch11` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch12_unbounded_spectral.tex`)**: 略解込み（30 ページ）・略解なし（28 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s07`: 63 行，labels 6；`s08`: 48 行，labels 4；`s09`: 71 行，labels 5；`s10`: 113 行，labels 8；`ch56/s06`: 41 行，labels 5；`s11`: 194 行，labels 9；`s99`: 64 行，labels 5）．新設ラベル：`lem:12-commute`，`cor:12-pvm`
+- **主な修正**: `fig:12-hydrogen-spectrum`：Coulomb ポテンシャルはコンパクトでないのに `thm:12-weyl` を根拠にしていた／`thm:12-functional-calculus`(4)(5)：互いを引き合う証明／`thm:12-joint`：非有界な関数の積分が未定義／$\sigma_{\mathrm{pp}},\sigma_{\mathrm{ac}},\sigma_{\mathrm{sc}}$：未定義／`thm:12-kato-rellich`：下界の根拠／`thm:12-sl-spectral`：後の章の結果を先取りした下からの評価 → 直接の証明／`prop:12-rodrigues`：実数性／章末：時間発展が一意でないのは本質的自己共役でない場合／`thm:56-nelson`(1)：引用だけ → 証明／Legendre の母関数と漸化式：`ch40` が使うのに証明がなかった／`fig:12-spectral-types`：固有値の位置が $-1/n^2$ の比でない／文献欄：M12・M13・Q05・Q06 の内容と節番号／`ex:12-stone-ode` は定理の証明と同じ → 差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch54/s03` の射影値測度の対応の参照先を `cor:12-pvm` に，`ch62/s03` の Nelson の定理の根拠を Q01（記述なし）から `thm:56-nelson`(1) に．`ch13/s02` の「`lem:12-herglotz` の証明 (iv)」は (4)．`ch59/s01` の冒頭は同じ説明が二度ある
+- **次セッション開始地点**: `ch13` の Agent 2 から開始

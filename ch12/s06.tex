@@ -2,7 +2,7 @@
 
 \subsection{Herglotz 関数}
 
-$\R$ 上の\textbf{複素測度}\index{ふくそそくど@複素測度}とは，有限符号付き Borel 測度 $\nu_1,\nu_2$（\chref{ch:08} \S\ref{sec:08-5}）により $\nu=\nu_1+\ii\nu_2$ と表される $\C$ 値の可算加法的集合関数をいう（積分は $\int f\,\dd\nu\defeq\int f\,\dd\nu_1+\ii\int f\,\dd\nu_2$）．
+自己共役作用素のレゾルベントの行列要素 $\ip\psi{R_A(z)\psi}$ は，上半平面で虚部が非負の正則関数（Herglotz 関数）である．次の補題は，このような関数から $\R$ 上の測度を取り出す．
 
 \begin{lemma}[Herglotz 表現]\label{lem:12-herglotz}
 \index{Herglotzひょうげん@Herglotz 表現}\index{Stieltjesのはんてんこうしき@Stieltjes の反転公式}%
@@ -10,18 +10,38 @@ $F$ が上半平面 $\C_+=\{\Im z>0\}$ 上で正則で，$\Im F\ge0$, $|F(z)|\le
 \[
 F(z)=\int_\R\frac{\dd\mu(\lambda)}{\lambda-z}\qquad(z\in\C_+)
 \]
-となるものがただ一つ存在する．さらに $\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda\to\mu$（$\varepsilon\downarrow0$，$C_c(\R)$ の関数に対して）が成り立つ（\textbf{Stieltjes の反転公式}）．また複素測度 $\nu$ についてその\textbf{Stieltjes 変換}\index{Stieltjesへんかん@Stieltjes 変換} $G(z)=\int_\R\frac{\dd\nu(\lambda)}{\lambda-z}$ が $\C\setminus\R$ で恒等的に $0$ ならば $\nu=0$ である．
+となるものがただ一つ存在する．さらに $\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda\to\mu$（$\varepsilon\downarrow0$，$C_c(\R)$ の関数に対して）が成り立つ（\textbf{Stieltjes の反転公式}）．また $\R$ 上の複素測度 $\nu$（\chref{ch:08} 注意~\ref{rem:08-complex-measure}）について，その\textbf{Stieltjes 変換}\index{Stieltjesへんかん@Stieltjes 変換} $G(z)=\int_\R\frac{\dd\nu(\lambda)}{\lambda-z}$ が $\C\setminus\R$ で恒等的に $0$ ならば $\nu=0$ である．
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-\item $\varepsilon>0$ を固定し $F_\varepsilon(z)=F(z+\ii\varepsilon)$ とおく（$\Im z>-\varepsilon$ で正則で，$|F_\varepsilon(z)|\le M/(\Im z+\varepsilon)$ なので閉上半平面 $\Im z\ge0$ 上で $|F_\varepsilon|\le M/\varepsilon$）．$z\in\C_+$ について，上半円板 $\{|w|<R,\ \Im w>0\}$（凸）の境界に沿って Cauchy の積分公式（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex} を $(F_\varepsilon(w)-F_\varepsilon(z))/(w-z)$ に適用し，回転数が $1$ であること（\chref{ch:04} 補題~\ref{lem:04-winding}）を用いる）を $F_\varepsilon(w)/(w-z)$ に，Cauchy の定理を $F_\varepsilon(w)/(w-\bar z)$ に適用して差をとると，$\frac1{w-z}-\frac1{w-\bar z}=\frac{2\ii\Im z}{(w-z)(w-\bar z)}$ は円弧上で $O(R^{-2})$ なので $R\to\infty$ で円弧の寄与は消え，
+\begin{enumerate}[label=(\arabic*)]
+\item $\varepsilon>0$ を固定し $F_\varepsilon(z)=F(z+\ii\varepsilon)$ とおく（$\Im z>-\varepsilon$ で正則で，$|F_\varepsilon(z)|\le M/(\Im z+\varepsilon)$ なので閉上半平面 $\Im z\ge0$ 上で $|F_\varepsilon|\le M/\varepsilon$）．$z\in\C_+$ とし，凸領域 $\Im w>-\min(\varepsilon,\Im z)$ の中で，上半円板 $\{|w|<R,\ \Im w>0\}$（$R>|z|$）の境界に沿って積分する．$F_\varepsilon(w)/(w-z)$ には Cauchy の積分公式を（\chref{ch:04} 定理~\ref{thm:04-cauchy-convex} を $(F_\varepsilon(w)-F_\varepsilon(z))/(w-z)$ に適用し，回転数が $1$ であること（\chref{ch:04} 補題~\ref{lem:04-winding}）を用いる），$F_\varepsilon(w)/(w-\bar z)$ には Cauchy の定理を適用して差をとると，
+\[
+\frac1{w-z}-\frac1{w-\bar z}=\frac{2\ii\Im z}{(w-z)(w-\bar z)}
+\]
+は円弧上で $O(R^{-2})$ なので $R\to\infty$ で円弧の寄与は消え，
 \[
 F_\varepsilon(z)=\frac1\pi\int_\R F_\varepsilon(\lambda)\frac{\Im z}{|\lambda-z|^2}\,\dd\lambda
 \]
-を得る．虚部をとり $\dd\mu_\varepsilon=\frac1\pi\Im F_\varepsilon(\lambda)\,\dd\lambda\ge0$ とおけば $\Im F_\varepsilon(z)=\int_\R\frac{\Im z}{|\lambda-z|^2}\,\dd\mu_\varepsilon(\lambda)$ である．
-\item $z=\ii y$（$y>0$）として $y\Im F_\varepsilon(\ii y)=\int_\R\frac{y^2}{\lambda^2+y^2}\,\dd\mu_\varepsilon(\lambda)\uparrow\mu_\varepsilon(\R)$（$y\to\infty$，単調収束定理）であり左辺は $\le M$ なので $\mu_\varepsilon(\R)\le M$ である．$G_\varepsilon(z)\defeq\int_\R\frac{\dd\mu_\varepsilon(\lambda)}{\lambda-z}$ は $\C_+$ で正則（\chref{ch:04} 定理~\ref{thm:04-morera} と積分記号下の微分）で $\Im G_\varepsilon=\Im F_\varepsilon$ である．正則関数の差 $F_\varepsilon-G_\varepsilon$ は実数値なので Cauchy--Riemann 方程式（\chref{ch:04} 定理~\ref{thm:04-CR}）により定数であり，$z=\ii y\to\ii\infty$ で両者とも $0$ に近づくので $F_\varepsilon=G_\varepsilon$ を得る．
-\item $\{\mu_\varepsilon\}$ は全質量が $M$ 以下なので，\chref{ch:10} 定理~\ref{thm:10-levy} の証明 (2) と同じく（$C_c(\R)$ の可算稠密集合と Riesz--Markov--角谷の定理），$\varepsilon_k\to0$ の部分列が $C_c(\R)$ の関数に対して測度 $\mu$（$\mu(\R)\le M$）に収束する．質量が一様に有界なので，$0$ に収束する連続関数 $\lambda\mapsto(\lambda-z)^{-1}$ についても $C_c(\R)$ による一様近似で積分が収束し，$F(z)=\lim_{k\to\infty}F_{\varepsilon_k}(z)=\int_\R\frac{\dd\mu(\lambda)}{\lambda-z}$ を得る．
-\item \emph{反転公式と一意性}：$F(z)=\int_\R\frac{\dd\mu(t)}{t-z}$ ならば $\frac1\pi\Im F(\lambda+\ii\varepsilon)=\int_\R P_\varepsilon(\lambda-t)\,\dd\mu(t)$（$P_\varepsilon(s)=\frac1\pi\frac{\varepsilon}{s^2+\varepsilon^2}$ は Poisson 核）である．$g\in C_c(\R)$ について Fubini の定理により $\int_\R g(\lambda)\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda=\int_\R(g*P_\varepsilon)\,\dd\mu\to\int_\R g\,\dd\mu$（$P_\varepsilon$ は総積分 $1$ の近似単位元で $g*P_\varepsilon\to g$ が一様収束し，優収束定理を適用できる）．複素測度 $\nu$ についても同様に $\frac1{2\pi\ii}(G(\lambda+\ii\varepsilon)-G(\lambda-\ii\varepsilon))\,\dd\lambda\to\nu$ なので，$G\equiv0$ ならば $\nu=0$ である．
+を得る．虚部をとり $\dd\mu_\varepsilon=\frac1\pi\Im F_\varepsilon(\lambda)\,\dd\lambda\ge0$ とおけば
+\[
+\Im F_\varepsilon(z)=\int_\R\frac{\Im z}{|\lambda-z|^2}\,\dd\mu_\varepsilon(\lambda)
+\]
+である．
+\item $z=\ii y$（$y>0$）とすると，単調収束定理により
+\[
+y\Im F_\varepsilon(\ii y)=\int_\R\frac{y^2}{\lambda^2+y^2}\,\dd\mu_\varepsilon(\lambda)\uparrow\mu_\varepsilon(\R)\qquad(y\to\infty)
+\]
+であり左辺は $\le M$ なので $\mu_\varepsilon(\R)\le M$ である．$G_\varepsilon(z)\defeq\int_\R\frac{\dd\mu_\varepsilon(\lambda)}{\lambda-z}$ は $\C_+$ で正則（\chref{ch:04} 定理~\ref{thm:04-morera} と積分記号下の微分）で $\Im G_\varepsilon=\Im F_\varepsilon$ である．正則関数の差 $F_\varepsilon-G_\varepsilon$ は実数値なので Cauchy--Riemann 方程式（\chref{ch:04} 定理~\ref{thm:04-CR}）により定数であり，$z=\ii y\to\ii\infty$ で両者とも $0$ に近づくので $F_\varepsilon=G_\varepsilon$ を得る．
+\item $\{\mu_\varepsilon\}$ は全質量が $M$ 以下なので，\chref{ch:10} 定理~\ref{thm:10-levy} の証明 (ii) と同じく（$C_c(\R)$ の可算稠密集合と Riesz--Markov--角谷の定理），ある列 $\varepsilon_k\to0$ に沿って $\mu_{\varepsilon_k}$ が $C_c(\R)$ の関数に対して測度 $\mu$（$\mu(\R)\le M$）に収束する．質量が一様に有界なので，無限遠で $0$ に収束する連続関数 $\lambda\mapsto(\lambda-z)^{-1}$ についても $C_c(\R)$ による一様近似で積分が収束し，$F(z)=\lim_{k\to\infty}F_{\varepsilon_k}(z)=\int_\R\frac{\dd\mu(\lambda)}{\lambda-z}$ を得る．
+\item \emph{反転公式と一意性}：$F(z)=\int_\R\frac{\dd\mu(t)}{t-z}$ ならば
+\[
+\frac1\pi\Im F(\lambda+\ii\varepsilon)=\int_\R P_\varepsilon(\lambda-t)\,\dd\mu(t),\qquad P_\varepsilon(s)=\frac1\pi\frac{\varepsilon}{s^2+\varepsilon^2}
+\]
+である（$P_\varepsilon$ は上半平面の Poisson 核）．$g\in C_c(\R)$ について Fubini の定理により
+\[
+\int_\R g(\lambda)\frac1\pi\Im F(\lambda+\ii\varepsilon)\,\dd\lambda=\int_\R(g*P_\varepsilon)\,\dd\mu\to\int_\R g\,\dd\mu
+\]
+となる（$g$ は一様連続で $P_\varepsilon$ は近似単位元なので $g*P_\varepsilon\to g$ は一様収束する）．複素測度 $\nu$ についても同様に $\frac1{2\pi\ii}(G(\lambda+\ii\varepsilon)-G(\lambda-\ii\varepsilon))\,\dd\lambda\to\nu$ なので，$G\equiv0$ ならば $\nu=0$ である．\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -38,21 +58,31 @@ $A$ を自己共役作用素とする．$\psi\in\Hil$ について $F_\psi(z)\de
 自己共役作用素 $A$ と閉部分空間 $\mathcal M\subset\Hil$（直交射影を $P_{\mathcal M}$ とする）について，$P_{\mathcal M}\Dom(A)\subset\Dom(A)$ かつ $A(\Dom(A)\cap\mathcal M)\subset\mathcal M$（同値に，すべての $z\in\C\setminus\R$ で $P_{\mathcal M}R_A(z)=R_A(z)P_{\mathcal M}$）が成り立つとき，$\mathcal M$ は $A$ を\textbf{簡約する}という（このとき $A|_{\mathcal M}$ は $\Dom(A)\cap\mathcal M$ 上で $\mathcal M$ の自己共役作用素になる）．また，$\psi\in\Hil$ に対し $\Hil_\psi\defeq\overline{\spn}\{R_A(z)\psi\st z\in\C\setminus\R\}$ を $A$（のレゾルベント）に関する\textbf{巡回部分空間}という．
 \end{definition}
 
-\paragraph{証明の見取り図．}
-まず各 $\psi\in\Hil$ に対しレゾルベント行列要素 $F_\psi(z)=\ip\psi{R_A(z)\psi}$ へ Herglotz 表現（補題~\ref{lem:12-herglotz}）を適用してスペクトル測度 $\mu_\psi$ を得る．次に巡回部分空間 $\Hil_\psi$ 上でレゾルベント方程式から写像 $R_A(z)\psi\mapsto(\lambda-z)^{-1}$ の等長性を導き，Stieltjes 変換の一意性（補題~\ref{lem:12-herglotz}）により像の稠密性を示して $A|_{\Hil_\psi}$ を $L^2(\R,\mu_\psi)$ 上の乗法作用素 $M_\lambda$ へ移す．最後に Zorn の補題で互いに直交する巡回部分空間の極大族による直和分解 $\Hil=\bigoplus_j\Hil_{\psi_j}$ をとり，成分ごとのユニタリ同値を貼り合わせる．
+同値性と制限の自己共役性を確かめる．前者の条件の下では，$\Dom(A)\cap\mathcal M=P_{\mathcal M}\Dom(A)$ は $\mathcal M$ で稠密なので，$A$ の対称性から $A(\Dom(A)\cap\mathcal M^\perp)\subset\mathcal M^\perp$ である．よって $\Dom(A)$ 上で $P_{\mathcal M}A=AP_{\mathcal M}$ であり，$P_{\mathcal M}$ は $R_A(z)$ と可換である．逆に可換ならば，$\Dom(A)=\operatorname{Ran}R_A(z)$ と $AR_A(z)=I+zR_A(z)$ から，$P_{\mathcal M}\Dom(A)\subset\Dom(A)$ かつ $\Dom(A)$ 上で $P_{\mathcal M}A=AP_{\mathcal M}$ となる．このとき $R_A(\pm\ii)\mathcal M\subset\mathcal M$ なので $\operatorname{Ran}(A|_{\mathcal M}\pm\ii)=\mathcal M$ であり，$A|_{\mathcal M}$ は自己共役である（定理~\ref{thm:12-basic-criterion}）．
 
 \begin{theorem}[スペクトル定理（乗法作用素型）]\label{thm:12-spectral}
 \index{すぺくとるていり@スペクトル定理}%
 自己共役作用素 $A$ に対し，測度空間 $(X,\mu)$，実数値可測関数 $a$ とユニタリ $U\colon\Hil\to L^2(X,\mu)$ が存在して $UAU^{-1}=M_a$（例~\ref{ex:12-multiplication}）となる．$\Hil$ が可分ならば $\mu$ は $\sigma$-有限にとれる．
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item \emph{巡回部分空間}：$\psi\ne0$ を固定し，$\Hil_\psi=\overline{\spn}\{R(z)\psi\st z\in\C\setminus\R\}$ とおく．レゾルベント方程式から $\bar z\ne w$ について
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{巡回部分空間}：$\psi\ne0$ を固定する．レゾルベント方程式から $\bar z\ne w$ について
 \[
 \ip{R(z)\psi}{R(w)\psi}=\ip\psi{R(\bar z)R(w)\psi}=\frac{F_\psi(\bar z)-F_\psi(w)}{\bar z-w}=\int_\R\frac{\dd\mu_\psi(\lambda)}{(\lambda-\bar z)(\lambda-w)}
 \]
-が成り立つ（$F_\psi(\bar z)=\overline{F_\psi(z)}$ により $\C_-$ にも Herglotz 表現が延びる；$w=\bar z$ の場合は両辺の $w$ に関する連続性——左辺は $R(w)$ のノルム連続性，右辺は優収束定理——により極限で成り立つ）．よって $U_\psi R(z)\psi\defeq(\lambda-z)^{-1}$ は等長写像 $\Hil_\psi\to L^2(\R,\mu_\psi)$ に延長される．像は稠密である：$g\in L^2(\mu_\psi)$ がすべての $(\lambda-z)^{-1}$ と直交すれば，複素測度 $\bar g\,\dd\mu_\psi$ の Stieltjes 変換が $\C\setminus\R$ で $0$ となり，補題~\ref{lem:12-herglotz} により $g=0$（a.e.）である．ゆえに $U_\psi$ はユニタリである．
-\item \emph{$A$ は乗法作用素になる}：レゾルベント方程式から $U_\psi R(z)R(w)\psi=(\lambda-z)^{-1}(\lambda-w)^{-1}$（$z\ne w$；$z=w$ は連続性による）であり，連続性により $U_\psi R(z)\varphi=(\lambda-z)^{-1}U_\psi\varphi$（$\varphi\in\Hil_\psi$）を得る．$\Hil_\psi$ はすべての $R(z)$ で不変であり，$R(z)^*=R(\bar z)$ により $\Hil_\psi^\perp$ もすべての $R(z)$ で不変なので $P_{\Hil_\psi}R(z)=R(z)P_{\Hil_\psi}$ である．よって $\Hil_\psi$ は $A$ を簡約し（$A$ の $\Hil_\psi$ への制限は $\Hil_\psi$ 上の自己共役作用素 $A_\psi$，$\Dom(A_\psi)=R(z)\Hil_\psi$），$U_\psi R_{A_\psi}(z)U_\psi^{-1}=R_{M_\lambda}(z)$ となる．$A_\psi=z+R_{A_\psi}(z)^{-1}$ なので $U_\psi A_\psi U_\psi^{-1}=M_\lambda$ を得る．
-\item \emph{直和分解}：Zorn の補題により，互いに直交する巡回部分空間の極大族 $\{\Hil_{\psi_j}\}$ をとる．$\Hil'=(\bigoplus_j\Hil_{\psi_j})^\perp\ne\{0\}$（直和は \chref{ch:09} \S\ref{sec:09-5}）ならば，$\Hil'$ は $R(z)$ で不変（$R(z)^*=R(\bar z)$ が直和を不変にするため）であり，非零元 $\psi\in\Hil'$ の巡回部分空間を加えて極大性に反する．よって $\Hil=\bigoplus_j\Hil_{\psi_j}$ である．$X=\bigsqcup_j\R$（第 $j$ 成分を $\R_j$ と書き，$E\subset X$ が可測とは各 $\R_j$ との交わり $E\cap\R_j$ が Borel 集合であることをいう），$\mu(E)=\sum_j\mu_{\psi_j}(E\cap\R_j)$（\chref{ch:09} \S\ref{sec:09-4} の非可算和），$a(\lambda,j)=\lambda$, $U=\bigoplus_j U_{\psi_j}$ とおくと，各 $\Hil_{\psi_j}$ 上で $UR_A(z)U^{-1}=R_{M_a}(z)$ なので全空間で成り立ち，(2) と同様に $UAU^{-1}=M_a$ を得る．$\Hil$ が可分なら族は高々可算であり $\mu$ は $\sigma$-有限である．
+が成り立つ（$F_\psi(\bar z)=\overline{F_\psi(z)}$ により $\C_-$ にも Herglotz 表現が延びる；$w=\bar z$ の場合は，$R(w)$ のノルム連続性と優収束定理により極限をとる）．よって $U_\psi R(z)\psi\defeq(\lambda-z)^{-1}$ は等長写像 $\Hil_\psi\to L^2(\R,\mu_\psi)$ に延長される．像は稠密である：$g\in L^2(\mu_\psi)$ がすべての $(\lambda-z)^{-1}$ と直交すれば，複素測度 $\bar g\,\dd\mu_\psi$ の Stieltjes 変換が $\C\setminus\R$ で $0$ となり，補題~\ref{lem:12-herglotz} により $g=0$（a.e.）である．ゆえに $U_\psi$ はユニタリである．
+\item \emph{$A$ は乗法作用素になる}：レゾルベント方程式から $U_\psi R(z)R(w)\psi=(\lambda-z)^{-1}(\lambda-w)^{-1}$（$z\ne w$；$z=w$ は連続性による）であり，連続性により $U_\psi R(z)\varphi=(\lambda-z)^{-1}U_\psi\varphi$（$\varphi\in\Hil_\psi$）を得る．$\Hil_\psi$ はすべての $R(z)$ で不変であり，$R(z)^*=R(\bar z)$ により $\Hil_\psi^\perp$ もすべての $R(z)$ で不変なので $P_{\Hil_\psi}R(z)=R(z)P_{\Hil_\psi}$ である．よって $\Hil_\psi$ は $A$ を簡約し，$A_\psi\defeq A|_{\Hil_\psi}$ について $U_\psi R_{A_\psi}(z)U_\psi^{-1}=R_{M_\lambda}(z)$ となる．$A_\psi=z+R_{A_\psi}(z)^{-1}$ なので $U_\psi A_\psi U_\psi^{-1}=M_\lambda$ を得る．
+\item \emph{直和分解}：Zorn の補題により，互いに直交する巡回部分空間の極大族 $\{\Hil_{\psi_j}\}$ をとる．$\Hil'=(\bigoplus_j\Hil_{\psi_j})^\perp\ne\{0\}$（直和は \chref{ch:09} \S\ref{sec:09-5}）ならば，$\Hil'$ は $R(z)$ で不変（$R(z)^*=R(\bar z)$ が直和を不変にするため）であり，非零元 $\psi\in\Hil'$ の巡回部分空間を加えて極大性に反する．よって $\Hil=\bigoplus_j\Hil_{\psi_j}$ である．$X=\bigsqcup_j\R$（第 $j$ 成分を $\R_j$ と書き，$E\subset X$ が可測とは各 $\R_j$ との交わり $E\cap\R_j$ が Borel 集合であることをいう），$\mu(E)=\sum_j\mu_{\psi_j}(E\cap\R_j)$（\chref{ch:09} \S\ref{sec:09-4} の非可算和），$a(\lambda,j)=\lambda$, $U=\bigoplus_j U_{\psi_j}$ とおくと，各 $\Hil_{\psi_j}$ 上で $UR_A(z)U^{-1}=R_{M_a}(z)$ なので全空間で成り立ち，(2) と同様に $UAU^{-1}=M_a$ を得る．$\Hil$ が可分なら族は高々可算であり $\mu$ は $\sigma$-有限である．\qedhere
 \end{enumerate}
+\end{proof}
+
+\begin{corollary}[レゾルベントのノルム]\label{cor:12-resolvent-norm}
+$A$ を $\Hil\ne\{0\}$ 上の自己共役作用素とする．定理~\ref{thm:12-spectral} の表示において，任意の $\psi\in L^2(X,\mu)$ は $\{x\in X\st a(x)\notin\sigma(A)\}$ 上でほとんど至るところ $0$ である．したがって $\norm{R_A(z)}=1/\operatorname{dist}(z,\sigma(A))$（$z\in\rho(A)$）である．
+\end{corollary}
+\begin{proof}
+$\lambda\in\rho(A)\cap\R$ について $\delta\defeq1/\norm{R_A(\lambda)}$, $\phi\defeq\1_{\{|a-\lambda|<\delta\}}\psi\in\Dom(M_a)$ とおく．$\phi\ne0$ ならば $\norm{(M_a-\lambda)\phi}<\delta\norm\phi$ であり，$\norm\phi\le\delta^{-1}\norm{(M_a-\lambda)\phi}$ に反する．よって $\{|a-\lambda|<\delta\}$ 上で $\psi=0$（a.e.）である．$\rho(A)\cap\R$ は可算個のこのような区間 $(\lambda-\delta,\lambda+\delta)$ で覆われるので，前半を得る．後半は，
+\[
+\norm{(M_a-z)^{-1}\psi}^2=\int_X\frac{|\psi|^2}{|a-z|^2}\,\dd\mu\le\operatorname{dist}(z,\sigma(A))^{-2}\norm\psi^2
+\]
+と命題~\ref{prop:12-resolvent}(2) による．
 \end{proof}

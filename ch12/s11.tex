@@ -1,6 +1,6 @@
 \section{Sturm--Liouville 問題と古典直交多項式}\label{sec:12-11}
 
-前節までの抽象スペクトル理論は，微分作用素の具体的な固有値問題において真価を発揮する．本節では，量子力学の厳密解（調和振動子・水素原子・角運動量・球面波散乱）に共通して現れる \textbf{Sturm--Liouville 問題}を重み付き $L^2$ 空間上の自己共役作用素として定式化し，正則問題の離散スペクトルと完全直交基底の存在を証明した上で，古典直交多項式と球 Bessel 関数の構造を統一的に整理する．
+量子力学の厳密解（調和振動子・水素原子・角運動量・球面波散乱）には，\textbf{Sturm--Liouville 問題}が共通して現れる．本節ではこれを重み付き $L^2$ 空間上の自己共役作用素として定式化し，正則問題のスペクトルが離散的で固有関数が完全直交系をなすことを証明したのち，古典直交多項式と球 Bessel 関数をまとめる．
 
 \subsection{正則 Sturm--Liouville 作用素と離散スペクトル}
 
@@ -12,7 +12,7 @@ p(x)>0,\qquad w(x)>0\qquad(\forall x\in[a,b])
 \[
 \Hil_w\defeq L^2(I,w\,\dd x),\qquad \ip uv_w\defeq\int_a^b \overline{u(x)}\,v(x)\,w(x)\,\dd x
 \]
-を考える（内積は本書の規約どおり第 1 変数について共役線形，第 2 変数について線形である）．
+を考える．
 
 \begin{definition}[正則 Sturm--Liouville 作用素]\label{def:12-sturm-liouville}
 \index{Sturm--Liouvilleさようそ@Sturm--Liouville 作用素}\index{ぶんりけいきょうかいじょうけん@分離型境界条件}%
@@ -27,7 +27,7 @@ p(x)>0,\qquad w(x)>0\qquad(\forall x\in[a,b])
 を考える．$L_0 u\defeq\tau u$ の定義域を $\Dom(L_0)\defeq\{u\in C^2([a,b])\st u\text{ は \eqref{eq:12-sl-bc} を満たす}\}$ とおくとき，$L_0$（およびその閉包・自己共役拡張 $L$）を\textbf{正則 Sturm--Liouville 作用素}という．
 \end{definition}
 
-$C_c^\infty((a,b))\subset\Dom(L_0)$ であり $C_c^\infty((a,b))$ は $\Hil_w$ で稠密なので（\chref{ch:09}・\chref{ch:13}），$\Dom(L_0)$ は $\Hil_w$ で稠密である．
+$C_c^\infty((a,b))\subset\Dom(L_0)$ であり $C_c^\infty((a,b))$ は $\Hil_w$ で稠密なので（\chref{ch:08} 系~\ref{cor:08-cc-dense}，命題~\ref{prop:08-mollifier}），$\Dom(L_0)$ は $\Hil_w$ で稠密である．
 
 \begin{lemma}[Lagrange の恒等式と Green の公式]\label{lem:12-sl-green}
 \index{Lagrangeのこうとうしき@Lagrange の恒等式}%
@@ -39,90 +39,118 @@ w\bigl(\overline{v}\,\tau u-\overline{\tau v}\,u\bigr)=-\frac{\dd}{\dd x}\Bigl(p
 \[
 \ip{v}{L_0 u}_w=\ip{L_0 v}{u}_w\qquad(\forall u,v\in\Dom(L_0)).
 \]
-さらに $L_0 u=\lambda u$，$L_0 v=\mu v$ かつ $\lambda\ne\mu$ ならば $\lambda,\mu\in\R$ であり，$\ip{v}{u}_w=0$ である．
+したがって $L_0$ の固有値は実数であり，異なる固有値の固有関数は $\Hil_w$ で直交する．
 \end{lemma}
 \begin{proof}
 右辺を展開すると
 \[
 -\frac{\dd}{\dd x}\bigl(p\overline{v}u'-p\overline{v}'u\bigr)=-\overline{v}'pu'-\overline{v}(pu')'+(p\overline{v}')'u+p\overline{v}'u'=w\overline{v}\tau u-w\overline{\tau v}\,u
 \]
-（$q$ は実数値で $\overline{v}qu-\overline{qv}\,u=0$）．両辺を $[a,b]$ で積分すると $\ip{v}{\tau u}_w-\ip{\tau v}{u}_w=-\bigl[p(\overline{v}u'-\overline{v}'u)\bigr]_a^b$ を得る．$u,v\in\Dom(L_0)$ は $x=a$ で $\alpha_1\overline{v}(a)+\alpha_2 p(a)\overline{v}'(a)=0$ と $\alpha_1 u(a)+\alpha_2 p(a)u'(a)=0$ をともに満たし，$(\alpha_1,\alpha_2)\ne(0,0)$ なので $2\times 2$ 行列式 $\overline{v}(a)p(a)u'(a)-p(a)\overline{v}'(a)u(a)=0$ である．$x=b$ でも同様ゆえ境界項は $0$ であり，$\ip{v}{L_0 u}_w=\ip{L_0 v}{u}_w$ が従う．対称作用素の固有値は実数であり，$(\lambda-\mu)\ip{v}{u}_w=\ip{v}{L_0 u}_w-\ip{L_0 v}{u}_w=0$ から $\lambda\ne\mu$ で直交性が従う．
+（$q$ は実数値で $\overline{v}qu-\overline{qv}\,u=0$）．両辺を $[a,b]$ で積分すると $\ip{v}{\tau u}_w-\ip{\tau v}{u}_w=-\bigl[p(\overline{v}u'-\overline{v}'u)\bigr]_a^b$ を得る．$u,v\in\Dom(L_0)$ は $x=a$ で $\alpha_1\overline{v}(a)+\alpha_2 p(a)\overline{v}'(a)=0$ と $\alpha_1 u(a)+\alpha_2 p(a)u'(a)=0$ をともに満たし，$(\alpha_1,\alpha_2)\ne(0,0)$ なので $2\times 2$ 行列式 $\overline{v}(a)p(a)u'(a)-p(a)\overline{v}'(a)u(a)=0$ である．$x=b$ でも同様なので，$L_0$ は対称である．固有値については，$L_0u=\lambda u$, $L_0v=\mu v$ ならば $(\lambda-\overline\mu)\ip{v}{u}_w=\ip{v}{L_0 u}_w-\ip{L_0 v}{u}_w=0$ である．$v=u\ne0$ として $\lambda\in\R$ を，$\lambda\ne\mu$ として直交性を得る．
 \end{proof}
 
 \begin{theorem}[正則 Sturm--Liouville 作用素のスペクトル定理]\label{thm:12-sl-spectral}
 $L_0$ の閉包 $L\defeq\overline{L_0}$ は $\Hil_w$ 上の自己共役作用素であり，次が成り立つ：
-\begin{enumerate}
-\item ある実数 $\lambda_0\in\R$ について $(L+\lambda_0)^{-1}$ は $\Hil_w$ 上の有界自己共役なコンパクト作用素（Hilbert--Schmidt 作用素）である．したがって $L$ のスペクトル $\sigma(L)$ はすべて固有値からなり，重複度を含まない単調増加列 $\mu_0<\mu_1<\mu_2<\cdots\to+\infty$ として $\sigma(L)=\{\mu_n\}_{n=0}^\infty$ と書ける．
+\begin{enumerate}[label=(\arabic*)]
+\item ある実数 $\lambda_0\in\R$ について $(L+\lambda_0)^{-1}$ は $\Hil_w$ 上の有界自己共役なコンパクト作用素（Hilbert--Schmidt 作用素）である．したがって $L$ のスペクトル $\sigma(L)$ はすべて固有値からなり，狭義単調増加列 $\mu_0<\mu_1<\mu_2<\cdots\to+\infty$ として $\sigma(L)=\{\mu_n\}_{n=0}^\infty$ と書ける．
 \item 各固有値 $\mu_n$ は単純（固有空間の次元は $1$）である．
-\item 各固有値 $\mu_n$ に対応する規格化固有関数 $\varphi_n\in\Dom(L_0)\subset C^2([a,b])$ は，$\Hil_w$ の完全正規直交基底 $\{\varphi_n\}_{n=0}^\infty$ をなす．
+\item 各固有値 $\mu_n$ に対応する正規化された固有関数 $\varphi_n\in\Dom(L_0)\subset C^2([a,b])$ は，$\Hil_w$ の正規直交基底 $\{\varphi_n\}_{n=0}^\infty$ をなす．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\emph{第 1 段階（Wronskian とレゾルベント点 $\lambda_0$ の存在）}：
-$\lambda\in\R$ に対し，2 階線形常微分方程式 $-(pu')'+(q-\lambda w)u=0$ を考える．\chref{ch:11} \S\ref{sec:11-linear} の存在・一意性定理により，初期条件
+\emph{第 1 段階（下からの評価と Wronskian）}：
+$u\in\Dom(L_0)$ について，部分積分により
 \[
-u_a(a;\lambda)=-\alpha_2,\quad p(a)u_a'(a;\lambda)=\alpha_1,\qquad u_b(b;\lambda)=-\beta_2,\quad p(b)u_b'(b;\lambda)=\beta_1
+\ip{u}{L_0 u}_w=\int_a^b\bigl(p|u'|^2+q|u|^2\bigr)\,\dd x-\bigl[p\,\overline u\,u'\bigr]_a^b
 \]
-を満たす実数値 $C^2$ 解 $u_a(\cdot;\lambda)$，$u_b(\cdot;\lambda)$ が $[a,b]$ 上にただ一つ存在する．両者とも恒等的には $0$ でなく，$u_a$ は $x=a$ の境界条件，$u_b$ は $x=b$ の境界条件を満たす．補題~\ref{lem:12-sl-green} により，それらの変形 Wronskian $W(\lambda)\defeq p(x)\bigl(u_a(x;\lambda)u_b'(x;\lambda)-u_a'(x;\lambda)u_b(x;\lambda)\bigr)$ は $x\in[a,b]$ によらない実定数である．$W(\lambda)=0$ となるのは $u_a(\cdot;\lambda)$ と $u_b(\cdot;\lambda)$ が線形従属すなわち $\lambda$ が $L_0$ の固有値であるときに限る．もしすべての $\lambda\in\R$ で $W(\lambda)=0$ ならば，補題~\ref{lem:12-sl-green} により非可算個の正規直交系が $\Hil_w$ に存在することになり，$\Hil_w=L^2(I,w\,\dd x)$ の可分性（\chref{ch:09}）に反する．よって $W(\lambda_*)\ne 0$ となる $\lambda_*\in\R$ が存在し，$\lambda_0\defeq-\lambda_*$ とおける．
+である．\eqref{eq:12-sl-bc} により，端点 $c\in\{a,b\}$ では $u(c)=0$ であるか，$p(c)u'(c)$ が $u(c)$ の（$u$ によらない）実定数倍であるから，境界項の絶対値はある定数 $\kappa\ge0$ により $\kappa(|u(a)|^2+|u(b)|^2)$ で抑えられる．また $x\in[a,b]$, $\varepsilon>0$ について
+\[
+|u(c)|^2\le|u(x)|^2+2\int_a^b|u||u'|\,\dd y\le|u(x)|^2+\varepsilon\int_a^b|u'|^2\,\dd y+\frac1\varepsilon\int_a^b|u|^2\,\dd y
+\]
+であり，$x$ について平均すると $|u(c)|^2\le\varepsilon\int_a^b|u'|^2\,\dd y+\bigl(\frac1\varepsilon+\frac1{b-a}\bigr)\int_a^b|u|^2\,\dd y$ となる．$2\kappa\varepsilon\le\min p$ となる $\varepsilon$ をとれば，$\min w>0$ なので，ある定数 $C\ge0$ について $\ip{u}{L_0 u}_w\ge-C\norm{u}_w^2$（$u\in\Dom(L_0)$）が成り立つ．とくに $L_0$ の固有値は $-C$ 以上である．
+
+$\lambda_0\defeq C+1$ とおき，2 階線形常微分方程式 $-(pu')'+(q+\lambda_0 w)u=0$ の実数値 $C^2$ 級の解 $u_a,u_b$ を，初期条件
+\[
+u_a(a)=-\alpha_2,\quad p(a)u_a'(a)=\alpha_1,\qquad u_b(b)=-\beta_2,\quad p(b)u_b'(b)=\beta_1
+\]
+により定める（$(u,pu')$ についての 1 階線形系に \chref{ch:11} 定理~\ref{thm:11-linear-space} を適用する）．どちらも恒等的には $0$ でなく，$u_a$ は $x=a$ の，$u_b$ は $x=b$ の境界条件を満たす．Lagrange の恒等式（補題~\ref{lem:12-sl-green}）により $W\defeq p(u_au_b'-u_a'u_b)$ は $x$ によらない定数である．$W=0$ ならば $u_a$ と $u_b$ は線形従属となり，$u_a$ が両端の境界条件を満たすので $-\lambda_0<-C$ が $L_0$ の固有値となって矛盾する．よって $W\ne0$ である．
 
 \emph{第 2 段階（Green 核とコンパクト逆作用素）}：
 \index{Greenかく@Green 核}%
-$u_a\defeq u_a(\cdot;-\lambda_0)$，$u_b\defeq u_b(\cdot;-\lambda_0)$，$W\defeq W(-\lambda_0)\ne 0$ とおき，連続対称核 $G\in C([a,b]\times[a,b];\R)$ を
+連続対称核 $G\in C([a,b]\times[a,b];\R)$ を
 \[
 G(x,y)\defeq-\frac{1}{W}\begin{cases} u_a(x)u_b(y) & (x\le y),\\ u_a(y)u_b(x) & (x>y) \end{cases}
 \]
-で定め，$\Hil_w$ 上の積分作用素 $(Kf)(x)\defeq\int_a^b G(x,y)f(y)w(y)\,\dd y$ を定義する．$G$ は実連続核で $G(x,y)=G(y,x)$ かつ $\int_a^b\int_a^b |G(x,y)|^2 w(x)w(y)\,\dd x\,\dd y<\infty$ なので，$K$ は $\Hil_w$ 上の有界自己共役な Hilbert--Schmidt 作用素であり，とくにコンパクト作用素である（\chref{ch:09} \S\ref{sec:09-6}）．
-$f\in C([a,b])$ に対し，$u=Kf$ を明示式
+で定め，$\Hil_w$ 上の積分作用素 $(Kf)(x)\defeq\int_a^b G(x,y)f(y)w(y)\,\dd y$ を定義する．$G$ は $[a,b]^2$ 上の実数値連続関数で $G(x,y)=G(y,x)$ なので，$K$ は自己共役な Hilbert--Schmidt 作用素であり，とくにコンパクトである（\chref{ch:09} 命題~\ref{prop:09-hs}）．
+$f\in C([a,b])$ に対し，$u=Kf$ の明示式
 \[
 u(x)=-\frac{u_b(x)}{W}\int_a^x u_a(y)f(y)w(y)\,\dd y-\frac{u_a(x)}{W}\int_x^b u_b(y)f(y)w(y)\,\dd y
 \]
-から微分すると $u\in C^2([a,b])$ であり，
+を微分すると $u\in C^2([a,b])$ であり，
 \[
 p(x)u'(x)=-\frac{p(x)u_b'(x)}{W}\int_a^x u_a(y)f(y)w(y)\,\dd y-\frac{p(x)u_a'(x)}{W}\int_x^b u_b(y)f(y)w(y)\,\dd y
 \]
-（$\int_a^x$ と $\int_x^b$ の微分から出る端点の項は $u_a u_b-u_b u_a=0$ で相殺する），さらに微分して $p(u_a u_b'-u_a'u_b)=W$ を用いれば $-(pu')'+(q+\lambda_0 w)u=wf$ すなわち $(\tau+\lambda_0)u=f$ を得る．境界条件も $x=a$ では $u(a),p(a)u'(a)$ が $u_a(a),p(a)u_a'(a)$ の定数倍，$x=b$ では $u_b(b),p(b)u_b'(b)$ の定数倍となることから直ちに満たされる．逆に任意の $u\in\Dom(L_0)$ に対し，$f=(L_0+\lambda_0)u\in C([a,b])$ とおくと $v\defeq u-Kf\in\Dom(L_0)$ は $(\tau+\lambda_0)v=0$ を満たすので $W(-\lambda_0)\ne 0$ より $v=0$，すなわち $K(L_0+\lambda_0)u=u$ である．
+（$\int_a^x$ と $\int_x^b$ の微分から出る端点の項は $u_a u_b-u_b u_a=0$ で相殺する），さらに微分して $p(u_a u_b'-u_a'u_b)=W$ を用いれば $-(pu')'+(q+\lambda_0 w)u=wf$ すなわち $(\tau+\lambda_0)u=f$ を得る．$(u,pu')$ は $x=a$ で $(u_a,pu_a')$ の，$x=b$ で $(u_b,pu_b')$ の定数倍なので，境界条件も満たされる．逆に任意の $u\in\Dom(L_0)$ に対し，$f=(L_0+\lambda_0)u\in C([a,b])$ とおくと $v\defeq u-Kf\in\Dom(L_0)$ は $(\tau+\lambda_0)v=0$ を満たし，$-\lambda_0$ は $L_0$ の固有値でないので $v=0$，すなわち $K(L_0+\lambda_0)u=u$ である．
 
 \emph{第 3 段階（$\ker K=\{0\}$ と $L=\overline{L_0}$ の自己共役性）}：
-$Kf=0$（$f\in\Hil_w$）ならば，任意の $u\in\Dom(L_0)$ に対し $g\defeq (L_0+\lambda_0)u\in C([a,b])$ は $Kg=u$ を満たすので，$\ip{f}{u}_w=\ip{f}{Kg}_w=\ip{Kf}{g}_w=0$．$\Dom(L_0)$ は $\Hil_w$ で稠密なので $f=0$，すなわち $\ker K=\{0\}$ であり，$K\colon\Hil_w\to\operatorname{Ran}(K)$ は全単射である．したがって作用素 $\widetilde L\defeq K^{-1}-\lambda_0 I$（定義域 $\Dom(\widetilde L)\defeq\operatorname{Ran}(K)$）が定まる．$\widetilde L$ が自己共役であることを確かめよう：$v\in\Dom((\widetilde L)^*)=\Dom((K^{-1})^*)$ ならば，ある $z\in\Hil_w$ が存在してすべての $u=Kh\in\operatorname{Ran}(K)$（$h\in\Hil_w$）に対し $\ip{h}{v}_w=\ip{K^{-1}u}{v}_w=\ip{u}{z}_w=\ip{Kh}{z}_w=\ip{h}{Kz}_w$ が成り立ち，$v=Kz\in\Dom(\widetilde L)$ かつ $(\widetilde L)^*v=z-\lambda_0 v=\widetilde L v$ を得る．また $K(L_0+\lambda_0)\subset I$ より $L_0\subset\widetilde L$ であり，しかも任意の $f\in\Hil_w$ に対し $f_n\in C([a,b])$ を $f_n\to f$（$\Hil_w$）ととれば $u_n=Kf_n\in\Dom(L_0)$ は $u_n\to Kf$ かつ $L_0 u_n=f_n-\lambda_0 u_n\to f-\lambda_0 Kf=\widetilde L(Kf)$ と収束するので，$\Dom(L_0)$ は $\widetilde L$ の芯である．ゆえに閉包 $L=\overline{L_0}=\widetilde L$ は自己共役で $(L+\lambda_0)^{-1}=K$ を満たす．
+$Kf=0$（$f\in\Hil_w$）ならば，任意の $u\in\Dom(L_0)$ に対し $g\defeq (L_0+\lambda_0)u\in C([a,b])$ は $Kg=u$ を満たすので，$\ip{f}{u}_w=\ip{f}{Kg}_w=\ip{Kf}{g}_w=0$．$\Dom(L_0)$ は $\Hil_w$ で稠密なので $f=0$，すなわち $\ker K=\{0\}$ である．単射な自己共役作用素の逆は自己共役なので（定理~\ref{thm:12-friedrichs} の証明 (2)），$\widetilde L\defeq K^{-1}-\lambda_0 I$（$\Dom(\widetilde L)=\operatorname{Ran}K$）は自己共役である．また $K(L_0+\lambda_0)\subset I$ より $L_0\subset\widetilde L$ であり，しかも任意の $f\in\Hil_w$ に対し $f_n\in C([a,b])$ を $f_n\to f$（$\Hil_w$）ととれば $u_n=Kf_n\in\Dom(L_0)$ は $u_n\to Kf$ かつ $L_0 u_n=f_n-\lambda_0 u_n\to f-\lambda_0 Kf=\widetilde L(Kf)$ と収束するので，$\Dom(L_0)$ は $\widetilde L$ の芯である．ゆえに閉包 $L=\overline{L_0}=\widetilde L$ は自己共役で $(L+\lambda_0)^{-1}=K$ を満たす．
 
 \emph{第 4 段階（スペクトルの離散性・単純性・完全性）}：
-$K$ は $\ker K=\{0\}$ のコンパクト自己共役作用素なので，\chref{ch:09} 定理~\ref{thm:09-compact-spectral} により $0$ でない実固有値の列 $\{\nu_n\}_{n=0}^\infty$（$\nu_n\to 0$）と対応する正規直交固有関数系 $\{\varphi_n\}_{n=0}^\infty$（$\overline{\spn}\{\varphi_n\}=\operatorname{Ran}(K)^\perp{}^\perp=(\ker K)^\perp=\Hil_w$）が存在する．各 $\varphi_n$ について $K\varphi_n=\nu_n\varphi_n$ であり，$G$ の連続性と $\varphi_n\in L^2\subset L^1$ から $K\varphi_n\in C([a,b])$ となるため，$\varphi_n=\nu_n^{-1}K\varphi_n\in C([a,b])$ となり，第 2 段階から $\varphi_n\in\Dom(L_0)\subset C^2([a,b])$ かつ $L_0\varphi_n=\mu_n\varphi_n$（$\mu_n\defeq\nu_n^{-1}-\lambda_0$）を満たす．$L\varphi=\mu\varphi$ の非零解 $\varphi\in\Dom(L)$ も同様に $\varphi=(\mu+\lambda_0)K\varphi\in\Dom(L_0)$ ゆえ，各固有空間は $x=a$ の境界条件を満たす 1 次元の解空間 $u_a(\cdot;\mu)$ の部分空間となり次元は $1$（単純）である．最後に，$\mu_n$ が下から有界であることを示す：$\tau u$ に対し 2 次形式 $\ip{u}{L_0 u}_w=\int_a^b(p|u'|^2+q|u|^2)\,\dd x-\bigl[p\bar u u'\bigr]_a^b$ を評価する．境界項について，例えば $\alpha_2\ne 0$ のときは $\bigl|(\alpha_1/\alpha_2)|u(a)|^2\bigr|$ となり，1 次元の補間不等式 $|u(c)|^2\le \varepsilon\int_a^b p|u'|^2\dd x+C_\varepsilon\int_a^b w|u|^2\dd x$（$\forall\varepsilon>0$，$u(c)^2$ を積分と微分で表し Young の不等式を適用；\chref{ch:13}・\chref{ch:14} のトレース評価の 1 次元版）により，$L_0$ は下に有界である（$\ip{u}{L_0 u}_w\ge -C\norm{u}_w^2$）．よって $\mu_n\ge -C$ であり，$\nu_n\to 0$ から $\mu_n\to+\infty$ となるため昇順に $\mu_0<\mu_1<\cdots\to+\infty$ と並べられる（\chref{ch:12} 定理~\ref{thm:12-functional-calculus} によりレゾルベント集合外のスペクトルは $\sigma(K)\setminus\{0\}$ の逆像に一致し，すべて固有値である）．
+$K$ は単射なコンパクト自己共役作用素なので，\chref{ch:09} 定理~\ref{thm:09-compact-spectral} により，$0$ でない実固有値 $\nu_n\to0$ に対応する固有ベクトルからなる正規直交基底 $\{\varphi_n\}_{n=0}^\infty$ をもつ．$G$ の連続性により $K$ の像は連続関数からなるので，$\varphi_n=\nu_n^{-1}K\varphi_n\in C([a,b])$ であり，第 2 段階から $\varphi_n=K(\nu_n^{-1}\varphi_n)\in\Dom(L_0)$，$L_0\varphi_n=\mu_n\varphi_n$（$\mu_n\defeq\nu_n^{-1}-\lambda_0$）を得る．第 1 段階により $\mu_n\ge-C$ なので $\nu_n>0$ であり，$\mu_n\to+\infty$ である．
+
+$L$ の固有値 $\mu$ の固有空間は $\mu_n=\mu$ となる有限個の $\varphi_n$ で張られ，$x=a$ の境界条件を満たす $-(pu')'+(q-\mu w)u=0$ の解からなる．そのような解は，初期値 $(u(a),p(a)u'(a))$ が一つの直線上にあるので 1 次元の空間をなす．よって固有値は単純で，$\mu_n$ は互いに異なり，番号をつけ替えて $\mu_0<\mu_1<\cdots$ とできる．$\{\varphi_n\}$ による展開で $L$ は $\ell^2$ 上の $\mu_n$ を掛ける作用素に移るので，$\sigma(L)$ は $\{\mu_n\}$ の閉包（演習~\ref{ex:12-s5-mult-spec}），すなわち $\{\mu_n\}$ 自身である．
 \end{proof}
 
 \begin{remark}[特異 Sturm--Liouville 問題と Friedrichs 拡張]\label{rem:12-sl-singular}
-端点で $p(x)\to 0$ となる場合や区間 $I$ が非有界（$\R$ や $(0,\infty)$）である場合を\textbf{特異 Sturm--Liouville 問題}\index{とくいSturm--Liouvilleもんだい@特異 Sturm--Liouville 問題}という（\RLabel{引用}\cite{M10}, \cite{M12}）．物理に現れる主要な特殊関数（Hermite・Legendre・Laguerre・Bessel）はすべて特異問題であるが，第 4 段階のように 2 次形式が下に有界であれば Friedrichs 拡張（定理~\ref{thm:12-friedrichs}）により自己共役作用素が定まり，端点の分類（Weyl の極限点・極限円理論，\chref{ch:59} \S\ref{sec:59-3}）を通じて自己共役性と固有関数展開が基礎づけられる．
+端点で $p(x)\to 0$ となる場合や区間 $I$ が非有界である場合を\textbf{特異 Sturm--Liouville 問題}\index{とくいSturm--Liouvilleもんだい@特異 Sturm--Liouville 問題}という（\RLabel{引用}\cite{Q01} \S9.1, \S9.2）．以下で扱う Hermite・Legendre・Laguerre・球 Bessel はすべて特異問題である．第 1 段階のような下からの評価があれば Friedrichs 拡張（定理~\ref{thm:12-friedrichs}）により自己共役作用素が一つ定まるが，端点で境界条件が必要かどうかは端点ごとに調べなければならない（Weyl の極限点・極限円の分類，後の \chref{ch:59} \S\ref{sec:59-3}）．
 \end{remark}
 
-\subsection{古典直交多項式と球 Bessel 関数の統一整理}
+\subsection{古典直交多項式と球 Bessel 関数}
 
-多くの物理的 Sturm--Liouville 問題は，重み関数 $w$ に伴う \textbf{Rodrigues 公式}によって多項式解（あるいは特殊関数）を生成する．
+重み $w$ が下の Pearson 方程式を満たすとき，Sturm--Liouville 型の作用素の多項式の固有関数を $w$ の高階微分で書き表せる（\textbf{Rodrigues の公式}）．
 
 \begin{proposition}[Rodrigues 型作用素と 3 項漸化式]\label{prop:12-rodrigues}
-\index{ちょっこうたこうしき@直交多項式}\index{Rodriguesのこうしき@Rodrigues の公式}\index{さんこうぜんかしき@3 項漸化式}%
-\begin{enumerate}
-\item 開区間 $I=(a,b)$ 上の正の滑らかな重み $w$ と多項式 $s(x)$（$\deg s\le 2$）に対し，全次数のモーメントが可積分（$x^k\in L^1(I,w\,\dd x)$，$k\ge 0$）であり，Pearson 方程式 $(sw)'=\tau_1 w$（$\deg\tau_1\le 1$）および任意の $k\ge 0$ に対する境界条件 $\lim_{x\to a^+,b^-} x^k w(x)s(x)=0$ が成り立つとする．このとき多項式列 $P_n(x)\defeq\frac{1}{c_n w(x)}\frac{\dd^n}{\dd x^n}\bigl(w(x)s(x)^n\bigr)$（$c_n\ne 0$ は規格化定数）が $\deg P_n=n$ を満たすならば，$\{P_n\}_{n=0}^\infty$ は $L^2(I,w\,\dd x)$ で直交系をなし，各 $P_n$ は Sturm--Liouville 型固有値方程式 $-\frac{1}{w}(ws P_n')'=\lambda_n P_n$（$\lambda_n=-n\tau_1'-\frac{1}{2}n(n-1)s''$）を満たす．
-\item より一般に，$I\subset\R$ 上の非自明な正値測度 $\mu$（全次数 $x^k\in L^1(\mu)$）に関して $\{P_n\}_{n=0}^\infty$ が $\deg P_n=n$ の実直交多項式列（$\ip{P_m}{P_n}_{L^2(\mu)}=h_n\delta_{mn}$，$h_n>0$）であるならば，ある実数列 $(a_n,b_n,c_n)$（$a_n\ne 0$，$c_n=a_{n-1}h_n/h_{n-1}$）が存在して次の \textbf{3 項漸化式}が成り立つ：
+\index{ちょっこうたこうしき@直交多項式}\index{Rodriguesのこうしき@Rodrigues の公式}\index{さんこうぜんかしき@3 項漸化式}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item 開区間 $I=(a,b)$ 上の正の滑らかな重み $w$ と実係数の多項式 $s(x)$（$\deg s\le 2$）に対し，すべての次数のモーメントが有限（$x^k\in L^1(I,w\,\dd x)$，$k\ge 0$）であり，Pearson 方程式 $(sw)'=\tau_1 w$（$\deg\tau_1\le 1$）および任意の $k\ge 0$ に対する境界条件 $\lim_{x\to a^+,b^-} x^k w(x)s(x)=0$ が成り立つとする．このとき多項式列
+\[
+P_n(x)\defeq\frac{1}{c_n w(x)}\frac{\dd^n}{\dd x^n}\bigl(w(x)s(x)^n\bigr)\qquad(\text{$c_n\ne 0$ は実の正規化定数})
+\]
+が $\deg P_n=n$ を満たすならば，$\{P_n\}_{n=0}^\infty$ は $L^2(I,w\,\dd x)$ で直交系をなし，各 $P_n$ は Sturm--Liouville 型固有値方程式
+\[
+-\frac{1}{w}(ws P_n')'=\lambda_n P_n,\qquad\lambda_n=-n\tau_1'-\frac{1}{2}n(n-1)s''
+\]
+を満たす．
+\item より一般に，$I\subset\R$ 上の非自明な正値測度 $\mu$（すべての $k\ge0$ で $x^k\in L^1(\mu)$）に関して $\{P_n\}_{n=0}^\infty$ が $\deg P_n=n$ の実直交多項式列（$\ip{P_m}{P_n}_{L^2(\mu)}=h_n\delta_{mn}$，$h_n>0$）であるならば，ある実数列 $(a_n,b_n,c_n)$（$a_n\ne 0$；$n\ge1$ で $c_n=a_{n-1}h_n/h_{n-1}$）が存在して次の \textbf{3 項漸化式}が成り立つ：
 \[
 xP_n(x)=a_n P_{n+1}(x)+b_n P_n(x)+c_n P_{n-1}(x)\qquad(n\ge 0,\ P_{-1}\defeq 0).
 \]
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item Pearson 方程式 $(ws)'=\tau_1 w$ を用いると，任意の $n\ge 1$ および $0\le r\le n$ に対して
 \[
 \frac{\dd^r}{\dd x^r}\bigl(w(x)s(x)^n\bigr)=w(x)s(x)^{n-r}Q_{n,r}(x)
 \]
-となる多項式 $Q_{n,r}(x)$ が存在することが $r$ に関する帰納法で示される（$r=0$ では $Q_{n,0}=1$；帰納段階では $\frac{\dd}{\dd x}(ws^{n-r}Q_{n,r})=(ws)'s^{n-r-1}Q_{n,r}+ws^{n-r-1}((n-r-1)s'Q_{n,r}+sQ_{n,r}')=ws^{n-r-1}(\tau_1 Q_{n,r}+(n-r-1)s'Q_{n,r}+sQ_{n,r}')$）．したがって $0\le r\le n-1$ のとき $n-r\ge 1$ ゆえ，仮定の境界条件 $\lim_{x\to a^+,b^-}x^k w(x)s(x)=0$ から任意の多項式 $R(x)$ に対して $\lim_{x\to a^+,b^-}R(x)\frac{\dd^r}{\dd x^r}(w(x)s(x)^n)=0$ が成り立つ．これより $m<n$ について $n$ 回の部分積分の境界項がすべて消え，$P_m^{(n)}\equiv 0$ とあわせて
+となる多項式 $Q_{n,r}(x)$ が存在することが $r$ に関する帰納法で示される（$r=0$ では $Q_{n,0}=1$；帰納段階では $\frac{\dd}{\dd x}(ws\cdot s^{n-r-1}Q_{n,r})=ws^{n-r-1}(\tau_1 Q_{n,r}+(n-r-1)s'Q_{n,r}+sQ_{n,r}')$）．したがって $0\le r\le n-1$ のとき $n-r\ge 1$ ゆえ，仮定の境界条件 $\lim_{x\to a^+,b^-}x^k w(x)s(x)=0$ から任意の多項式 $R(x)$ に対して $\lim_{x\to a^+,b^-}R(x)\frac{\dd^r}{\dd x^r}(w(x)s(x)^n)=0$ が成り立つ．これより $m<n$ について $n$ 回の部分積分の境界項がすべて消え，$P_m^{(n)}\equiv 0$ とあわせて
 \[
 \int_a^b P_m(x)P_n(x)w(x)\,\dd x=\frac{(-1)^n}{c_n}\int_a^b P_m^{(n)}(x)w(x)s(x)^n\,\dd x=0
 \]
-を得る（モーメント可積分性より $P_n\in L^2(I,w\,\dd x)$）．次に微分作用素 $\tau u\defeq-\frac{1}{w}(ws u')'=-s u''-\tau_1 u'$ を多項式に施すと $\deg s\le 2,\ \deg\tau_1\le 1$ ゆえ $\deg(\tau u)\le\deg u$ であり，任意の多項式 $u,v$ について境界条件から $\ip{v}{\tau u}_w=-\int_a^b v(ws u')'\dd x=\int_a^b ws v' u'\dd x=\ip{\tau v}{u}_w$（対称性）が成り立つ．$m<n$ に対し $\deg(\tau P_m)\le m<n$ なので $\ip{P_m}{\tau P_n}_w=\ip{\tau P_m}{P_n}_w=0$．直交性により次数 $\le n$ で $P_0,\dots,P_{n-1}$ に直交する多項式は $P_n$ の定数倍に限られるので $\tau P_n=\lambda_n P_n$ であり，最高次 $x^n$ の係数を比較すれば $\lambda_n=-n\tau_1'-\frac{1}{2}n(n-1)s''$ を得る．
-\item $xP_n(x)$ は次数 $n+1$ の多項式なので，基底 $P_0,\dots,P_{n+1}$ の線形結合 $xP_n=\sum_{k=0}^{n+1} \gamma_{nk} P_k$ と一意に表せる．ここで $k<n-1$ ならば $\deg(xP_k)=k+1<n$ なので直交性により $h_k\gamma_{nk}=\ip{P_k}{xP_n}_{L^2(\mu)}=\ip{xP_k}{P_n}_{L^2(\mu)}=0$．よって $\gamma_{nk}=0$（$k<n-1$）となり，$a_n\defeq\gamma_{n,n+1}$（最高次係数比より非零），$b_n\defeq\gamma_{nn}$，$c_n\defeq\gamma_{n,n-1}=h_{n-1}^{-1}\ip{P_{n-1}}{xP_n}_{L^2(\mu)}=h_{n-1}^{-1}\ip{xP_{n-1}}{P_n}_{L^2(\mu)}=a_{n-1}h_n/h_{n-1}$ を得る．
+を得る（モーメントが有限なので $P_n\in L^2(I,w\,\dd x)$）．次に微分作用素 $\tau u\defeq-\frac{1}{w}(ws u')'=-s u''-\tau_1 u'$ を多項式に施すと $\deg s\le 2,\ \deg\tau_1\le 1$ ゆえ $\deg(\tau u)\le\deg u$ であり，任意の多項式 $u,v$ について境界条件から
+\[
+\ip{v}{\tau u}_w=-\int_a^b v(ws u')'\,\dd x=\int_a^b ws v' u'\,\dd x=\ip{\tau v}{u}_w
+\]
+（対称性）が成り立つ．$m<n$ に対し $\deg(\tau P_m)\le m<n$ なので $\ip{P_m}{\tau P_n}_w=\ip{\tau P_m}{P_n}_w=0$．直交性により次数 $\le n$ で $P_0,\dots,P_{n-1}$ に直交する多項式は $P_n$ の定数倍に限られるので $\tau P_n=\lambda_n P_n$ であり，最高次 $x^n$ の係数を比較すれば $\lambda_n=-n\tau_1'-\frac{1}{2}n(n-1)s''$ を得る．
+\item $xP_n(x)$ は次数 $n+1$ の多項式なので，基底 $P_0,\dots,P_{n+1}$ の一次結合 $xP_n=\sum_{k=0}^{n+1} \gamma_{nk} P_k$ と一意に表せる．ここで $k<n-1$ ならば $\deg(xP_k)=k+1<n$ なので直交性により $h_k\gamma_{nk}=\ip{P_k}{xP_n}_{L^2(\mu)}=\ip{xP_k}{P_n}_{L^2(\mu)}=0$．よって $\gamma_{nk}=0$（$k<n-1$）となり，$a_n\defeq\gamma_{n,n+1}$（最高次の係数の比なので $0$ でない），$b_n\defeq\gamma_{nn}$，
+\[
+c_n\defeq\gamma_{n,n-1}=h_{n-1}^{-1}\ip{P_{n-1}}{xP_n}_{L^2(\mu)}=h_{n-1}^{-1}\ip{xP_{n-1}}{P_n}_{L^2(\mu)}=a_{n-1}h_n/h_{n-1}
+\]
+を得る．\qedhere
 \end{enumerate}
 \end{proof}
 
-物理本編で繰り返し登場する古典直交多項式および球 Bessel 関数を次の表にまとめる．\index{きゅうBesselかんすう@球 Bessel 関数}
+本書で使う古典直交多項式と球 Bessel 関数を次の表にまとめる（$\alpha>-1$, $z=kr$）．\index{きゅうBesselかんすう@球 Bessel 関数}
 
 \begin{center}
 \footnotesize
@@ -132,19 +160,23 @@ xP_n(x)=a_n P_{n+1}(x)+b_n P_n(x)+c_n P_{n-1}(x)\qquad(n\ge 0,\ P_{-1}\defeq 0).
 \hline
 名称 & 区間・重み $(I,w)$ & $(p,q)$ と固有値 & Rodrigues / Rayleigh 公式 & 本書での出現 \\
 \hline
-Hermite $H_n(x)$ & $(\R,\ee^{-x^2})$ & $(\ee^{-x^2},0)$, $2n$ & $(-1)^n \ee^{x^2}\frac{\dd^n}{\dd x^n}\ee^{-x^2}$ & \chref{ch:13} \S\ref{sec:13-4}, \chref{ch:57} \\
-Legendre $P_\ell(x)$ & $([-1,1],1)$ & $(1-x^2,0)$, $\ell(\ell+1)$ & $\frac{1}{2^\ell\ell!}\frac{\dd^\ell}{\dd x^\ell}(x^2-1)^\ell$ & \chref{ch:40}, \chref{ch:58b} \S\ref{sec:61-2} \\
-Laguerre $L_n^{(\alpha)}(x)$ & $((0,\infty),x^\alpha\ee^{-x})$ & $(x^{\alpha+1}\ee^{-x},0)$, $n$ & $\frac{x^{-\alpha}\ee^x}{n!}\frac{\dd^n}{\dd x^n}(\ee^{-x}x^{n+\alpha})$ & \chref{ch:59} \S\ref{sec:59-4} \\
+Hermite $H_n(x)$ & $(\R,e^{-x^2})$ & $(e^{-x^2},0)$, $2n$ & $(-1)^n e^{x^2}\frac{\dd^n}{\dd x^n}e^{-x^2}$ & \chref{ch:13} \S\ref{sec:13-4}, \chref{ch:57} \\
+Legendre $P_\ell(x)$ & $([-1,1],1)$ & $(1-x^2,0)$, $\ell(\ell+1)$ & $\frac{1}{2^\ell\ell!}\frac{\dd^\ell}{\dd x^\ell}(x^2-1)^\ell$ & \chref{ch:40b}, \chref{ch:58b} \S\ref{sec:61-2} \\
+Laguerre $L_n^{(\alpha)}(x)$ & $((0,\infty),x^\alpha e^{-x})$ & $(x^{\alpha+1}e^{-x},0)$, $n$ & $\frac{x^{-\alpha}e^x}{n!}\frac{\dd^n}{\dd x^n}(e^{-x}x^{n+\alpha})$ & \chref{ch:59} \S\ref{sec:59-4} \\
 球 Bessel $j_\ell(kr)$ & $((0,\infty),r^2)$ & $(r^2,\ell(\ell+1))$, $k^2$ & $(-z)^\ell\bigl(\frac{1}{z}\frac{\dd}{\dd z}\bigr)^\ell\frac{\sin z}{z}$ & \chref{ch:60} \\
 \hline
 \end{tabular}
 \end{center}
 
-\begin{example}[具体計算：3 項漸化式と物理への接続]\label{ex:12-sl-classical}
-\begin{enumerate}
-\item \emph{Hermite 多項式と 1 次元調和振動子}：$u_n(x)=H_n(x)\ee^{-x^2/2}$ とおくと $-u_n''+x^2 u_n=(2n+1)u_n$ であり，正規化定数 $(\sqrt{\pi}\,2^n n!)^{-1/2}$ を掛けると \chref{ch:13} 定理~\ref{thm:13-hermite} の正規直交基底 $h_n$（\chref{ch:57} の調和振動子固有状態）に一致する．母関数は $\sum_{n=0}^\infty H_n(x)\frac{t^n}{n!}=\ee^{2tx-t^2}$，3 項漸化式は $H_{n+1}(x)=2xH_n(x)-2nH_{n-1}(x)$ である．
-\item \emph{Legendre 多項式と 3 次元 Laplacian の球対称分解}：$P_\ell(x)$ は母関数 $(1-2xt+t^2)^{-1/2}=\sum_{\ell=0}^\infty P_\ell(x)t^\ell$（$|t|<1$）と 3 項漸化式 $(\ell+1)P_{\ell+1}(x)=(2\ell+1)xP_\ell(x)-\ell P_{\ell-1}(x)$ を満たし（後の \chref{ch:40} の静電多重極展開の基礎），$L^2(S^2)$ 上の球面調和関数 $Y_{\ell m}$（\chref{ch:58b} \S\ref{sec:61-2}）の帯球成分を与える．
-\item \emph{球 Bessel 関数}：自由 Schrödinger 作用素 $-\Delta u=k^2 u$（$k>0$）を球座標で変数分離し動径部分 $R_\ell(r)$ をとると，$-(r^2 R_\ell')'+\ell(\ell+1)R_\ell=k^2 r^2 R_\ell$ すなわち $z=kr$ について特異 Sturm--Liouville 方程式を得る．原点で正則な解 $j_\ell(kr)$ は Rayleigh の公式 $j_\ell(z)=(-z)^\ell(\frac{1}{z}\frac{\dd}{\dd z})^\ell\frac{\sin z}{z}$ で与えられる（$\ell=0$ で $j_0(z)=\frac{\sin z}{z}$；$z\to\infty$ で $j_\ell(z)\sim\frac{\sin(z-\ell\pi/2)}{z}$ となり \chref{ch:60} の部分波散乱における位相のずれの基礎となる）．
+\begin{example}[Hermite 多項式・Legendre 多項式・球 Bessel 関数]\label{ex:12-sl-classical}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Hermite 多項式と 1 次元調和振動子}：$u_n(x)=H_n(x)e^{-x^2/2}$ とおくと $-u_n''+x^2 u_n=(2n+1)u_n$ であり，正規化定数 $(\sqrt{\pi}\,2^n n!)^{-1/2}$ を掛けると \chref{ch:13} 定理~\ref{thm:13-hermite} の正規直交基底 $h_n$（\chref{ch:57} の調和振動子固有状態）に一致する．母関数は $\sum_{n=0}^\infty H_n(x)\frac{t^n}{n!}=e^{2tx-t^2}$（$e^{-(x-t)^2}$ の $t$ についての Taylor 展開），3 項漸化式は，これを $t$ で微分して得られる $H_{n+1}(x)=2xH_n(x)-2nH_{n-1}(x)$ である．
+\item \emph{Legendre 多項式と 3 次元 Laplacian の球対称分解}：$P_\ell(x)$ は母関数 $(1-2xt+t^2)^{-1/2}=\sum_{\ell=0}^\infty P_\ell(x)t^\ell$（$|x|\le1$, $|t|<1$）と 3 項漸化式 $(\ell+1)P_{\ell+1}(x)=(2\ell+1)xP_\ell(x)-\ell P_{\ell-1}(x)$ を満たし（後の \chref{ch:40b} の静電多重極展開（命題~\ref{prop:40-multipole}）で使う），$L^2(S^2)$ 上の球面調和関数 $Y_{\ell m}$（\chref{ch:58b} \S\ref{sec:61-2}）の帯球成分を与える．母関数は，$|t|$ が小さければ，Rodrigues の公式と Cauchy の積分公式（$C$ は円 $|\zeta-x|=1$）から
+\[
+2\pi\ii\sum_{\ell=0}^\infty P_\ell(x)t^\ell=\sum_{\ell=0}^\infty t^\ell\oint_C\frac{(\zeta^2-1)^\ell}{2^\ell(\zeta-x)^{\ell+1}}\,\dd\zeta=\oint_C\frac{\dd\zeta}{\zeta-x-\frac t2(\zeta^2-1)}=\frac{2\pi\ii}{1-t\zeta_0}
+\]
+となって得られる（$\zeta_0=(1-\sqrt{1-2xt+t^2})/t$ は円内のただ一つの極）．$|x|\le1$ ならば $1-2xt+t^2$ の零点は $|t|=1$ 上にあるので，展開は $|t|<1$ で成り立つ．$x=1$ とおけば $P_\ell(1)=1$ である．漸化式は，母関数 $g$ の満たす $(1-2xt+t^2)\partial_tg=(x-t)g$ の係数の比較による．
+\item \emph{球 Bessel 関数}：自由 Schrödinger 作用素 $-\Delta u=k^2 u$（$k>0$）を球座標で変数分離し動径部分 $R_\ell(r)$ をとると，$-(r^2 R_\ell')'+\ell(\ell+1)R_\ell=k^2 r^2 R_\ell$ となる．原点で正則な解が表の $j_\ell(kr)$ であり，$j_0(z)=\frac{\sin z}{z}$，$z\to\infty$ で $j_\ell(z)=\frac{\sin(z-\ell\pi/2)}{z}+O(z^{-2})$ である．この位相が後の \chref{ch:60} の部分波散乱における位相のずれの基準になる．
 \end{enumerate}
 \end{example}
 
