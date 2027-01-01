@@ -3489,3 +3489,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: 該当なし
 - **次セッション開始地点**: `ch50` の Agent 2 から開始
+
+### Batch 171・172: `ch50/s00.tex`〜`s08.tex`・`s99.tex`（古典平衡統計力学．Gemini の後の再校閲（著者の指示））【ch50 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch50`）
+- **Open Issues (ch50)**: 0 件（API で実測確認済み）
+- **Base Commit**: beae290（`review/claude-ch49` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch50_gibbs_measures_thermodynamic_limit.tex`)**: 略解込み（21 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 136 行，labels 10；`s02`: 41 行，labels 5；`s03`: 41 行，labels 3；`s04`: 88 行，labels 6；`s05`: 59 行，labels 6；`s06`: 103 行，labels 6；`s07`: 80 行，labels 5；`s08`: 52 行，labels 2；`s99`: 95 行，labels 6）．新設ラベル：`prop:50-1d-unique`
+- **主な修正**: `prop:50-thermo-recovery`：支持直線の傾きは $+\beta$．$s_{\mathrm{mc}}$ の定義と双対公式を直し，証明を付けた／`ex:50-ideal-gas`：Gibbs のパラドックスで減るのは $Nk\log2$／$S=k\log\Omega$ の次元／`prop:50-ensemble-equivalence`：主張を密度の水準に限り，証明し直した／`prop:50-grand-canonical`(2)：仮定を補い，臨界点の話を分けた／`hyp:50-gibbs-state`：変分原理が言えるのは並進不変な測度だけ／`prop:50-dobrushin-estimate`：和は $D$／`thm:50-existence`：$\Z^d$ 全体に増大する立方体の列／`rem:50-counter`(2)：反強磁性の例と Dobrushin の界面状態／T06 を根拠にしていた極値分解，Dobrushin の一意性，変分原理，van Hove の極限：本文に該当する記述がない → すべて証明した／Dulong--Petit の法則，並進不変な Gibbs 測度，1 次元での一意性：後の章が使うのに書かれていなかった → 追加／`ex:50-end-transfer`（`ch51` と重複）を Potts 鎖の問題に，`ex:50-end-independent` を重力中の気体の問題に差し替え／図 2 点：配置で整合性を示す図に描き直し，圧力の傾きの大小（GKS に反していた）を直した
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: B20〜B22，B63 の内容と，Dobrushin（1973）の本文は未確認（書誌だけ確認）
+- **次セッション開始地点**: `ch51`（Batch 173）へ

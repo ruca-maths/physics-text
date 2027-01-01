@@ -2,29 +2,21 @@
 
 \begin{definition}[エントロピー密度とエネルギー密度]\label{def:50-entropy-density}
 \index{えんとろぴーみつど@エントロピー密度}\index{えねるぎーみつど@エネルギー密度}%
-並進不変な確率測度 $\nu$ について
+並進不変な確率測度 $\nu$ と有限集合 $\Lambda$ について $S_\Lambda(\nu)\defeq-\sum_{\sigma_\Lambda}\nu(\sigma_\Lambda)\log\nu(\sigma_\Lambda)$ とおく．
 \[
-s(\nu)\defeq\lim_{n\to\infty}\frac1{|C_n|}\Bigl(-\sum_{\sigma_{C_n}}\nu(\sigma_{C_n})\log\nu(\sigma_{C_n})\Bigr),\qquad e_\Phi(\nu)\defeq\int\sum_{A\ni0}\frac{\Phi_A}{|A|}\,\dd\nu
+s(\nu)\defeq\lim_{n\to\infty}\frac{S_{C_n}(\nu)}{|C_n|},\qquad e_\Phi(\nu)\defeq\int\sum_{A\ni0}\frac{\Phi_A}{|A|}\,\dd\nu
 \]
-をそれぞれ\textbf{エントロピー密度}，\textbf{エネルギー密度}という（$s(\nu)$ の極限の存在は直後の補題~\ref{lem:50-entropy-density} による；$d=1$ では \chref{ch:48} 補題~\ref{lem:48-fekete} の Fekete の補題に帰着する）．
+をそれぞれ\textbf{エントロピー密度}，\textbf{エネルギー密度}という（$s(\nu)$ の極限は補題~\ref{lem:50-entropy-density} により存在する）．
 \end{definition}
 
 \begin{lemma}[エントロピー密度の存在]\label{lem:50-entropy-density}
-$S_\Lambda(\nu)\defeq-\sum_{\sigma_\Lambda}\nu(\sigma_\Lambda)\log\nu(\sigma_\Lambda)$ は劣加法的（$S_{\Lambda_1\cup\Lambda_2}\le S_{\Lambda_1}+S_{\Lambda_2}$，互いに交わらない）で並進不変であり，立方体について $\frac{S_{C_n}}{n^d}$ は収束する．
+$S_\Lambda(\nu)$ は並進不変かつ劣加法的（互いに交わらない $\Lambda_1,\Lambda_2$ について $S_{\Lambda_1\cup\Lambda_2}\le S_{\Lambda_1}+S_{\Lambda_2}$）であり，$\lim_{n\to\infty}\frac{S_{C_n}(\nu)}{|C_n|}=\inf_{m\ge1}\frac{S_{C_m}(\nu)}{|C_m|}$ が成り立つ．
 \end{lemma}
 \begin{proof}
-劣加法性は \chref{ch:48} 補題~\ref{lem:48-subadditive}（分割の結びのエントロピー）と同じ Jensen の不等式による．$a_n\defeq S_{C_n}$ について，$C_{km}$ を $k^d$ 個の $C_m$ の平行移動に分けて $a_{km}\le k^da_m$，さらに $C_n\subset C_{\lceil n/m\rceil m}$ と単調性（$S_\Lambda\le S_{\Lambda'}$，$\Lambda\subset\Lambda'$：周辺化でエントロピーは増えない）から $\frac{a_n}{n^d}\le\frac{\lceil n/m\rceil^dm^d}{n^d}\frac{a_m}{m^d}$．$\limsup\frac{a_n}{n^d}\le\frac{a_m}{m^d}$ がすべての $m$ で成り立つので，$\limsup\le\inf_m\frac{a_m}{m^d}\le\liminf$．
+劣加法性は \chref{ch:48} 補題~\ref{lem:48-subadditive}（分割の結びのエントロピー）と同じ Jensen の不等式による．極限の存在は Fekete の補題（\chref{ch:48} 補題~\ref{lem:48-fekete}）と同様である．$a_n\defeq S_{C_n}$ とし，$C_{km}$ を $k^d$ 個の $C_m$ の平行移動に分けて $a_{km}\le k^da_m$，さらに $C_n\subset C_{\lceil n/m\rceil m}$ と単調性（$S_\Lambda\le S_{\Lambda'}$，$\Lambda\subset\Lambda'$：周辺化でエントロピーは増えない）から $\frac{a_n}{n^d}\le\frac{\lceil n/m\rceil^dm^d}{n^d}\frac{a_m}{m^d}$．よって $\limsup\frac{a_n}{n^d}\le\inf_m\frac{a_m}{m^d}\le\liminf\frac{a_n}{n^d}$．
 \end{proof}
 
-\begin{theorem}[Gibbs の変分原理]\label{thm:50-variational}
-\RLabel{引用}\cite{T06}（Lanford--Robinson 1968）．$\Phi\in\mathcal B$ について
-\[
-p(\beta)=\sup_\nu\bigl(s(\nu)-\beta e_\Phi(\nu)\bigr)
-\]
-（上限は並進不変な確率測度全体について）であり，上限を達成する $\nu$ は並進不変な Gibbs 測度と一致する．
-\end{theorem}
-
-\begin{proposition}[変分原理の不等式の半分]\label{prop:50-variational-half}
+\begin{proposition}[有限体積の変分原理]\label{prop:50-variational-half}
 任意の有限集合 $\Lambda$ と $\Omega_0^\Lambda$ 上の確率分布 $q$ について
 \[
 -\sum_{\sigma_\Lambda}q(\sigma_\Lambda)\log q(\sigma_\Lambda)-\beta\sum_{\sigma_\Lambda}q(\sigma_\Lambda)H_\Lambda(\sigma_\Lambda)\le\log Z_\Lambda,
@@ -32,15 +24,57 @@ p(\beta)=\sup_\nu\bigl(s(\nu)-\beta e_\Phi(\nu)\bigr)
 等号は $q$ が有限体積の Gibbs 分布 $Z_\Lambda^{-1}e^{-\beta H_\Lambda}$ のときに限る．
 \end{proposition}
 \begin{proof}
-$g\defeq Z_\Lambda^{-1}e^{-\beta H_\Lambda}$ について，左辺 $-\log Z_\Lambda=-\sum q\log\frac qg=-H(q\mid g)\le0$（相対エントロピーの非負性，\chref{ch:49} 定義~\ref{def:49-relative-entropy}）．
+$g\defeq Z_\Lambda^{-1}e^{-\beta H_\Lambda}$ について，左辺から右辺を引くと $-\sum q\log\frac qg=-H(q\mid g)\le0$ であり，等号は $q=g$ のときに限る（相対エントロピーの非負性，\chref{ch:49} 定義~\ref{def:49-relative-entropy}）．
+\end{proof}
+
+\begin{theorem}[Gibbs の変分原理]\label{thm:50-variational}
+\index{Gibbsのへんぶんげんり@Gibbs の変分原理}%
+$\Phi\in\mathcal B$ と $\beta\in\R$ について
+\[
+p(\beta)=\max_\nu\bigl(s(\nu)-\beta e_\Phi(\nu)\bigr)
+\]
+（最大値は並進不変な確率測度全体についてとる）であり，最大値を達成する $\nu$ の全体は，並進不変な Gibbs 測度の全体と一致する．
+\end{theorem}
+\begin{proof}
+$\nu$ を並進不変な確率測度，$\mu\in\mathcal G(\beta\Phi)$ を並進不変な Gibbs 測度（命題~\ref{prop:50-convex}）とし，有限集合 $\Lambda$ への制限の相対エントロピーを $h_\Lambda\defeq H(\nu|_\Lambda\mid\mu|_\Lambda)$ とする．
+
+\emph{段階 1（$h_{C_n}$ の極限）.} $|H_\Lambda^\tau-H_\Lambda|\le\overline W_\Lambda$ なので，$\mu(\sigma_\Lambda)=\int(Z_\Lambda^\tau)^{-1}e^{-\beta H_\Lambda^\tau(\sigma_\Lambda)}\,\mu(\dd\tau)$ と $Z_\Lambda^{-1}e^{-\beta H_\Lambda(\sigma_\Lambda)}$ の比は $e^{\pm2|\beta|\overline W_\Lambda}$ の範囲にある．また並進不変性から $|\Lambda|e_\Phi(\nu)=\sum_{x\in\Lambda}\sum_{A\ni x}\frac{\nu(\Phi_A)}{|A|}$ であり，$A\subset\Lambda$ の項は $|A|$ 回現れるので，これと $\nu(H_\Lambda)=\sum_{A\subset\Lambda}\nu(\Phi_A)$ の差は $\overline W_\Lambda$ 以下である．よって $h_\Lambda=-S_\Lambda(\nu)-\sum_{\sigma_\Lambda}\nu(\sigma_\Lambda)\log\mu(\sigma_\Lambda)$ と $\log Z_\Lambda-S_\Lambda(\nu)+\beta|\Lambda|e_\Phi(\nu)$ の差は $3|\beta|\overline W_\Lambda$ 以下であり，補題~\ref{lem:50-boundary} から
+\[
+\lim_{n\to\infty}\frac{h_{C_n}}{|C_n|}=p(\beta)-\bigl(s(\nu)-\beta e_\Phi(\nu)\bigr).
+\]
+$h_{C_n}\ge0$ なので $s(\nu)-\beta e_\Phi(\nu)\le p(\beta)$ であり，$\nu=\mu$ のときは $h_{C_n}=0$ なので等号が成り立つ．
+
+\emph{段階 2（準備）.} 逆に，$\nu$ が最大値を達成するとする．段階 1 から $h_{C_n}=o(|C_n|)$．有限集合 $V$ への制限の密度を $g_V(\sigma_V)\defeq\nu(\sigma_V)/\mu(\sigma_V)$ と書く．$V'\subset V$ について，$g_{V'}=\mathbb E_\mu[g_V\mid\mathcal F_{V'}]$ なので $h_{V'}=\int g_V\log g_{V'}\,\dd\mu$ である．$x\log x-x+1\ge(\sqrt x-1)^2$（$x\ge0$；$y=\sqrt x$ とすると両辺の差は $2y(y\log y-y+1)\ge0$）で $x=g_V/g_{V'}$ とし，$g_{V'}$ を掛けて積分すると，$\int(g_V-g_{V'})\,\dd\mu=0$ から
+\[
+h_V-h_{V'}=\int g_V\log\frac{g_V}{g_{V'}}\,\dd\mu\ge\int\bigl(\sqrt{g_V}-\sqrt{g_{V'}}\bigr)^2\dd\mu\ge0
+\]
+であり，$\int(\sqrt{g_V}+\sqrt{g_{V'}})^2\dd\mu\le4$ と Cauchy--Schwarz の不等式から $\int|g_V-g_{V'}|\,\dd\mu\le2\sqrt{h_V-h_{V'}}$．
+
+\emph{段階 3（$\nu$ は Gibbs 測度）.} 立方体 $\Delta$ と局所関数 $f$ を固定し，$D$ を，$\Delta$ と $f$ の依存するサイトを含む一辺 $m$ の立方体とする．$C_{km}$ を $D$ の平行移動 $D_i=D+a_i$（$i=1,\dots,k^d$）に分け，$V_i\defeq D_1\cup\dots\cup D_i$, $\Delta_i\defeq\Delta+a_i$ とおく．$V_{i-1}\subset V_i\setminus\Delta_i$ なので，段階 2 から
+\[
+\sum_{i=1}^{k^d}\bigl(h_{V_i}-h_{V_i\setminus\Delta_i}\bigr)\le\sum_{i=1}^{k^d}\bigl(h_{V_i}-h_{V_{i-1}}\bigr)=h_{C_{km}}=o(k^d)\qquad(k\to\infty).
+\]
+よって任意の $\varepsilon>0$ に対し，ある $k,i$ で $h_{V_i}-h_{V_i\setminus\Delta_i}\le\varepsilon$．並進不変性から，$V\defeq V_i-a_i\supset D$, $V'\defeq V\setminus\Delta$ について $h_V-h_{V'}\le\varepsilon$ である．ここで
+\[
+\nu(f)=\mu(g_Vf),\qquad\mu(g_{V'}f)=\mu\bigl(g_{V'}\mathbb E_\mu[f\mid\mathcal F_{V'}]\bigr)=\nu\bigl(\mathbb E_\mu[f\mid\mathcal F_{V'}]\bigr)
+\]
+である．$V'\subset\Delta^c$ と DLR 方程式から $\mathbb E_\mu[f\mid\mathcal F_{V'}]=\mathbb E_\mu[\gamma_\Delta f\mid\mathcal F_{V'}]$ で，これと $\gamma_\Delta f$ の差は $\eta_D\defeq\sup\{|\gamma_\Delta f(\tau)-\gamma_\Delta f(\tau')|\st\tau=\tau'\text{ on }D\setminus\Delta\}$ 以下である．したがって
+\[
+|\nu(f)-\nu(\gamma_\Delta f)|\le2\sqrt\varepsilon\,\|f\|_\infty+\eta_D .
+\]
+$\gamma_\Delta f$ は $\Delta$ の配置によらない連続関数なので（補題~\ref{lem:50-consistency}(2)），$\varepsilon\to0$，続いて $D\uparrow\Z^d$ とすると $\eta_D\to0$ で，$\nu\gamma_\Delta=\nu$．任意の有限集合 $\Lambda$ は立方体 $\Delta$ に含まれ，$\nu\gamma_\Lambda=\nu\gamma_\Delta\gamma_\Lambda=\nu\gamma_\Delta=\nu$．
 \end{proof}
 
 \begin{remark}
-命題~\ref{prop:50-variational-half} を $q=\nu|_{C_n}$ に適用し $|C_n|$ で割って極限をとれば，定理~\ref{thm:50-variational} の不等式 $s(\nu)-\beta e_\Phi(\nu)\le p(\beta)$ が得られる（境界項は補題~\ref{lem:50-boundary} で $o(|C_n|)$）．$\beta>0$ では $-\beta^{-1}$ 倍して $f(\beta)=-\beta^{-1}p(\beta)=\inf_\nu\bigl(e_\Phi(\nu)-\beta^{-1}s(\nu)\bigr)$ と書き換えられるので，変分原理は，熱力学の「自由エネルギー最小の原理」（\chref{ch:46}）の統計力学的な形であり，平衡状態（Gibbs 測度）を熱力学的安定性によって特徴づける．
+$\beta>0$ では $f(\beta)=\min_\nu\bigl(e_\Phi(\nu)-\beta^{-1}s(\nu)\bigr)$ と書き換えられ，変分原理は熱力学の「自由エネルギー最小の原理」（\chref{ch:46}）の統計力学での形である．
 
-さらに \chref{ch:49} の大偏差原理（Sanov の定理 \S\ref{sec:49-5} と Varadhan の補題 定理~\ref{thm:49-varadhan}）との接続も直接的である：単一サイト上の一様確率測度 $\rho_0(\sigma_0)\defeq|\Omega_0|^{-1}$ の無限直積測度 $\rho\defeq\rho_0^{\otimes\Z^d}$ に対する比相対エントロピー密度 $h(\nu\mid\rho)\defeq\lim_{n\to\infty}\frac1{|C_n|}H(\nu|_{C_n}\mid\rho|_{C_n})$ をとると，$h(\nu\mid\rho)=\log|\Omega_0|-s(\nu)$ が成り立つ．したがって定理~\ref{thm:50-variational} は
+一様な直積測度 $\rho$ に対する相対エントロピー密度
 \[
-p(\beta)-\log|\Omega_0|=\sup_\nu\bigl(-\beta e_\Phi(\nu)-h(\nu\mid\rho)\bigr)
+h(\nu\mid\rho)\defeq\lim_{n\to\infty}\frac1{|C_n|}H(\nu|_{C_n}\mid\rho|_{C_n})=\log|\Omega_0|-s(\nu)
 \]
-と書き直され，並進不変な経験確率場（Level-3 大偏差原理）のレート関数 $h(\nu\mid\rho)$ に対して自由エネルギーが Legendre 変換で与えられることを示している（\RLabel{引用}\cite{T06}；\chref{ch:48} \S\ref{sec:48-7} から \chref{ch:49} を経て本章に至る基礎付け三部作の到達点である）．
+を使うと，定理~\ref{thm:50-variational} は
+\[
+p(\beta)-\log|\Omega_0|=\max_\nu\bigl(-\beta e_\Phi(\nu)-h(\nu\mid\rho)\bigr)
+\]
+となり，Varadhan の補題（\chref{ch:49} 定理~\ref{thm:49-varadhan}）と同じ形になる（$h(\cdot\mid\rho)$ がレート関数に当たる）．
 \end{remark}
