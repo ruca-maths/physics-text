@@ -3783,3 +3783,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch00`・`ch07`・`ch18`・`ch23`・`ch54`・`ch63`・`ch64`・`ch67` の古い章参照（スピン表現は `ch58b`，Aharonov--Bohm 効果は `ch60b`）を直した．Fu--Kane--Mele，Kohmoto，Schulz-Baldes ほかは要旨まで．市販書 B01・B15・B85・B86・B88 は未確認
 - **次セッション開始地点**: `ch61`（Batch 187）へ
+
+### Batch 187: `ch61/s00.tex`・`s04.tex`〜`s06.tex`・`s99.tex`（スピン・原子微細構造と同種粒子．Gemini の後の再校閲（著者の指示））【ch61 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch61`）
+- **Open Issues (ch61)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2464cac（`review/claude-ch60c` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch61_angular_momentum_spin_identical_particles.tex`)**: 略解込み（14 ページ）・略解なし（13 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 8 行；`s04`: 195 行，labels 9；`s05`: 104 行，labels 8；`s06`: 40 行，labels 4；`s99`: 113 行，labels 7）．新設ラベル：`fig:61-zeeman-2p`
+- **主な修正**: `prop:61-fine-structure`：$l$ の縮退を扱っていなかった → 固有空間での対角化に．摂動が相対有界でなく 1 次の計算は形式的なこと，$\langle p^4\rangle$ の意味を明記／`prop:61-hartree-fock`：証明の置換が逆，ポテンシャルの仮定の抜け，Lagrange 乗数の存在を仮定していた → 直接の変分で証明／`thm:61-fundamental-group`：典拠 M21 に組紐群はない → $d=2$ は M46 と原論文，$d\ge3$ は証明／`prop:61-superselection`・`prop:61-projections`：$N\ge2$ の条件と積の順／「ブレイド群」を「組紐群」に／`ex:61-end-lande-check`（2P 準位の Zeeman 効果），`ex:61-end-braid-b3`（二つのエニオン）を差し替え／図 2P 準位の Zeeman 分裂を追加
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `part4_summary` は Lamb シフトと $g-2$ を `ch76`〜`ch83` の内容とするが，`ch83` に計算はない．Leinaas--Myrheim 1977，Fox--Neuwirth 1962，Fadell--Neuwirth 1962，Lieb--Simon 1977 の本文は未確認
+- **次セッション開始地点**: `ch62` の Agent 2 から開始
