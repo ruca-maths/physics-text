@@ -3615,3 +3615,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch23/s07`・`s99` の Bargmann の定理の典拠を直した．`ch23/s99`，`ch32/s02`，`ch36/s07` の超選択則に「Galilei 群を対称性の群とする」を補った．`ch67/s01`・`s99` も Bargmann の定理に Q03 を引いている．Bargmann と Wigner の原論文の本文，市販書は未確認
 - **次セッション開始地点**: `ch57` の Agent 2 から開始
+
+### Batch 179: `ch57/s00.tex`〜`s08.tex`・`s99.tex`（正準交換関係と Stone--von Neumann の定理．Gemini の後の再校閲（著者の指示））【ch57 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch57`）
+- **Open Issues (ch57)**: 0 件（API で実測確認済み）
+- **Base Commit**: ffbd2a0（`review/claude-ch56` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch57_ccr_stone_von_neumann.tex`)**: 略解込み（20 ページ）・略解なし（19 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 25 行；`s01`: 20 行，labels 2；`s02`: 64 行，labels 6；`s03`: 79 行，labels 5；`s04`: 29 行，labels 3；`s05`: 128 行，labels 6；`s06`: 124 行，labels 10；`s07`: 179 行，labels 8；`s08`: 28 行，labels 3；`s99`: 107 行，labels 6）．新設ラベル：`rem:57-weyl-exponential`，`rem:57-oscillator-core`
+- **主な修正**: `ch57/s02`：射影表現が Weyl の関係式に帰着するには，並進どうし・ブーストどうしの群交換子が 1 という条件が要る／`thm:57-mandelstam-tamm`(1)：期待値の微分可能性が出ない仮定だった → 仮定を替えて証明し直した／Pauli の定理：不在が言えるのは Weyl の関係式を満たすとき．CCR だけを満たす有界な自己共役 $T$ の例を補った／`thm:57-nelson`：CCR の版は Q05 にない → `ch12` の例から作って証明／`thm:57-heisenberg`：$\Dom(Q)\cap\Dom(P)$ に広げ，等号の逆を直接示した／`ch57/s08` の Haag の定理の説明／von Neumann の射影による証明の典拠（Q05 にはない）／多自由度の一意性定理，$e^{\ii(aP+bQ)}$，$e^{-\ii tH}$ が $\mathcal S$ を保つこと：後の章が使うのに書かれていなかった → 追加／`ex:57-end-h1`，`ex:57-end-coherent-time`，`ex:57-end-pauli-counter` を差し替え／図 3 点：速度限界の曲線の曲率，Hermite 関数の縮尺，往復の幅
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch60c/s02`，`ch62/s01`・`s03` の調和振動子の参照先を §6 に．`backmatter_reference`，`part4_intro`・`part4_summary` の「時間演算子」を「時間作用素」に．`ch65/s07` の Pauli の定理にも「Weyl の関係式を満たす」が要る
+- **次セッション開始地点**: `ch58`（Batch 180）へ

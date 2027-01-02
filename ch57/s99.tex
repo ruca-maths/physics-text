@@ -2,84 +2,106 @@
 
 \begin{physics}
 \textbf{行列力学と波動力学の同値性.}
-Heisenberg の行列力学は調和振動子の固有基底 $\{h_n\}$（あるいは Bargmann--Fock の単項式 $u_n$）での CCR の表現であり，Schrödinger の波動力学は位置表示 $L^2(\R)$ での表現である．Stone--von Neumann の定理は，Weyl の関係式を満たす既約な表現がユニタリ同値を除いて一つしかないことを保証し，両者が同じ物理を記述することを数学的に確立した．調和振動子のエネルギー準位 $\hbar\omega(n+\frac12)$ と零点エネルギー $\frac12\hbar\omega$ は CCR の代数的帰結であり，場の量子論の Fock 空間（\chref{ch:62}）の出発点となる．
+Heisenberg の行列力学は調和振動子の固有基底 $\{h_n\}$（あるいは Bargmann--Fock の単項式 $u_n$）での CCR の表現であり，Schrödinger の波動力学は位置表示 $L^2(\R)$ での表現である．Weyl の関係式を満たす既約な表現はユニタリ同値を除いて一つなので（定理~\ref{thm:57-stone-von-neumann}），測定値の分布や期待値など，両者の予言は一致する．調和振動子の代数的な扱いは，場の量子論の Fock 空間（\chref{ch:62}）の出発点になる．
 \end{physics}
 
-\begin{remark}[注意と反例]\label{rem:57-counter}
-\begin{enumerate}
-\item \emph{有界作用素では CCR は実現できない}（定理~\ref{thm:57-wielandt-wintner}）．
-\item \emph{CCR だけでは表現は一意でない}（Nelson の反例，周期境界条件の運動量）．
-\item \emph{無限自由度では Stone--von Neumann の定理は成り立たない}（\S\ref{sec:57-8}）．
+\begin{remark}[本章の代表的な反例]\label{rem:57-counter}
+\begin{enumerate}[label=(\arabic*)]
+\item 有界作用素は CCR を満たさない（定理~\ref{thm:57-wielandt-wintner}）．
+\item CCR だけでは表現は一意でない：共通の不変な稠密定義域と本質的自己共役性を課しても（定理~\ref{thm:57-nelson}），円周上の運動量のように別の境界条件を課しても（\S\ref{sec:57-5}），Weyl の関係式が成り立たないことがある．
+\item 無限自由度では Stone--von Neumann の定理は成り立たない（\S\ref{sec:57-8}）．
 \end{enumerate}
 \end{remark}
 
 \Exercises
 
 \begin{exercise}\label{ex:57-end-h1}
-$h_1(x)=\sqrt2\pi^{-1/4}xe^{-x^2/2}$ を定義から求め，$Hh_1=\frac32h_1$ を直接確かめよ．
+位相空間 $\R^2$ の線形変換 $g\in\SL(2,\R)$ について次を示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item $L^2(\R)$ 上のユニタリ作用素 $\mu(g)$ で，すべての $z$ で $\mu(g)W_S(z)\mu(g)^{-1}=W_S(gz)$ となるものが，位相因子を除いてただ一つ存在する．
+\item $g=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ のとき，$\mu(g)$ は Fourier 変換 $\mathcal F$ と $e^{-\ii\pi H/2}$（$H$ は調和振動子）の両方で与えられ，$e^{-\ii\pi H/2}=e^{-\ii\pi/4}\mathcal F$ である．したがって，1/4 周期後の位置の分布は，はじめの運動量の分布に等しい．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-$a^\dagger h_0=\frac1{\sqrt2}(x-\frac{\dd}{\dd x})\pi^{-1/4}e^{-x^2/2}=\frac1{\sqrt2}\pi^{-1/4}2xe^{-x^2/2}=\sqrt2\pi^{-1/4}xe^{-x^2/2}$．$h_1''=\sqrt2\pi^{-1/4}(x^3-3x)e^{-x^2/2}$ なので $\frac12(-h_1''+x^2h_1)=\frac12\sqrt2\pi^{-1/4}\cdot3xe^{-x^2/2}=\frac32h_1$．
+\begin{enumerate}[label=(\arabic*)]
+\item $\det g=1$ から $\sigma(gz,gz')=\sigma(z,z')$ なので，$W'(z)\defeq W_S(gz)$ は補題~\ref{lem:57-weyl-product} の積の式を満たす．よって $U'(a)\defeq W'(a,0)$, $V'(b)\defeq W'(0,b)$ は Weyl の関係式を満たし，その Weyl 系は $W'$ である．作用素の集合 $\{W'(z)\}$ は $\{W_S(z)\}$ に等しいので $W'$ は既約で，定理~\ref{thm:57-stone-von-neumann} により $TW'(z)T^{-1}=W_S(z)$ となるユニタリ作用素 $T$ がある．$\mu(g)\defeq T^{-1}$ とする．二つあれば，$\mu_1^{-1}\mu_2$ はすべての $W_S(z)$ と可換である．そのスペクトル射影も可換なので，命題~\ref{prop:57-irreducible} により $0$ か $\mathbf 1$ で，$\mu_1^{-1}\mu_2$ はスカラーである．
+\item $\mathcal FU_S(a)\mathcal F^{-1}=V_S(a)$, $\mathcal FV_S(b)\mathcal F^{-1}=U_S(-b)$ から
+\[
+\mathcal FW_S(a,b)\mathcal F^{-1}=e^{-\ii ab/2}V_S(a)U_S(-b)=e^{\ii ab/2}U_S(-b)V_S(a)=W_S(-b,a).
+\]
+一方，命題~\ref{prop:57-coherent-dynamics} で $t=\frac\pi2$ とすると $e^{-\ii\pi H/2}W_S(z)h_0=e^{-\ii\pi/4}W_S(gz)h_0$ である．これと補題~\ref{lem:57-weyl-product} から，$e^{-\ii\pi H/2}W_S(z)$ と $W_S(gz)e^{-\ii\pi H/2}$ は各 $W_S(z')h_0$ 上で一致する．既約性からこれらは稠密な部分空間を張るので，$e^{-\ii\pi H/2}$ も条件を満たす．(1) により二つは位相因子だけ違い，$\mathcal Fh_0=h_0$, $e^{-\ii\pi H/2}h_0=e^{-\ii\pi/4}h_0$ からその値が決まる．絶対値をとると $|(e^{-\ii\pi H/2}\psi)(x)|^2=|\hat\psi(x)|^2$．\qedhere
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:57-end-coherent-time}
-$H_{\mathcal F}\defeq BHB^{-1}$ について，時間発展作用素 $e^{-\ii tH_{\mathcal F}}$ が正則関数 $f\in\mathcal F$ に $(e^{-\ii tH_{\mathcal F}}f)(z)=e^{-\ii t/2}f(e^{-\ii t}z)$ として作用することを示し，これから命題~\ref{prop:57-coherent-dynamics} の時間発展公式を直接導け．また，$(q_0(t),p_0(t))$ が古典調和振動子の Hamilton 方程式 $\dot q_0=p_0$，$\dot p_0=-q_0$（Ehrenfest の定理）を満たすことを確かめよ．
+基底状態 $h_0$ にある調和振動子 $H$ に，時刻 $0$ から一様な力 $f\in\R$ を加え，Hamiltonian を $H_f\defeq H-fQ$（$\mathcal S(\R)$ 上）に変える．次を示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item $(V\psi)(x)\defeq\psi(x-f)$ とすると，$\mathcal S(\R)$ 上で $VHV^{-1}=H_f+\frac{f^2}2$ である．したがって $H_f$ の固有値は $n+\frac12-\frac{f^2}2$，固有関数は $Vh_n$ である．
+\item $H_f$ のエネルギーを測定して $n+\frac12-\frac{f^2}2$ を得る確率は，平均 $\frac{f^2}2$ の Poisson 分布 $e^{-f^2/2}\frac{(f^2/2)^n}{n!}$ である（分子の電子状態が急に変わって原子核の平衡位置がずれるときの，振動準位ごとの吸収強度の近似になる）．
+\item 時刻 $t$ の状態は，位相因子を除いて $(\langle Q\rangle,\langle P\rangle)=(f(1-\cos t),f\sin t)$ のコヒーレント状態で，$h_0$ にとどまっている確率は $e^{-f^2(1-\cos t)}$ である．
+\end{enumerate}
 \end{exercise}
 \begin{solution}
-定理~\ref{thm:57-oscillator} と定理~\ref{thm:57-bargmann} から $H_{\mathcal F}u_n=(n+\frac12)u_n$ であり，基底 $u_n(z)=z^n/\sqrt{n!}$ に対し $e^{-\ii tH_{\mathcal F}}u_n=e^{-\ii t/2}e^{-\ii nt}u_n=e^{-\ii t/2}u_n(e^{-\ii t}\cdot)$ が成り立つ．$f=\sum_{n=0}^\infty c_nu_n\in\mathcal F$ について点評価が連続（命題~\ref{prop:57-coherent} (1)）なので $(e^{-\ii tH_{\mathcal F}}f)(z)=e^{-\ii t/2}\sum_{n=0}^\infty c_nu_n(e^{-\ii t}z)=e^{-\ii t/2}f(e^{-\ii t}z)$．これを $e_w(z)=e^{\bar wz}$ に適用すると $e^{-\ii t/2}e^{\bar we^{-\ii t}z}=e^{-\ii t/2}e_{we^{\ii t}}(z)$ を得る．また $q_0(t)=q_0\cos t+p_0\sin t$，$p_0(t)=-q_0\sin t+p_0\cos t$ を $t$ で微分すると $\dot q_0=-q_0\sin t+p_0\cos t=p_0$，$\dot p_0=-q_0\cos t-p_0\sin t=-q_0$ であり，$\mathcal S(\R)$ 上の交換関係 $[H,Q]=-\ii P$，$[H,P]=\ii Q$ による $\frac{\dd}{\dd t}\langle Q\rangle_t=\ii\langle[H,Q]\rangle_t=\langle P\rangle_t$，$\frac{\dd}{\dd t}\langle P\rangle_t=\ii\langle[H,P]\rangle_t=-\langle Q\rangle_t$ に一致する．
+\begin{enumerate}[label=(\arabic*)]
+\item $VQV^{-1}=Q-f$, $VPV^{-1}=P$ なので $VHV^{-1}=\frac12(P^2+(Q-f)^2)=H-fQ+\frac{f^2}2$．
+\item $(V^{-1}h_0)(x)=h_0(x+f)$ は命題~\ref{prop:57-coherent-dynamics} の $(q_0,p_0)=(-f,0)$，$|w|^2=\frac{f^2}2$ のコヒーレント状態である．確率は $|\ip{Vh_n}{h_0}|^2=|\ip{h_n}{V^{-1}h_0}|^2$ なので，定義~\ref{def:57-coherent} で計算した分布になる．
+\item $e^{-\ii tH_f}h_0=e^{\ii tf^2/2}Ve^{-\ii tH}V^{-1}h_0$．命題~\ref{prop:57-coherent-dynamics}(2) により $e^{-\ii tH}V^{-1}h_0$ の中心は $(-f\cos t,f\sin t)$ で，$V$ は位置を $f$ だけずらすので，中心は $(f(1-\cos t),f\sin t)$ となる．これを $(q,p)$ とすると，命題~\ref{prop:57-projection-vacuum} から確率は $|\ip{h_0}{W_S(-q,p)h_0}|^2=e^{-(q^2+p^2)/2}=e^{-f^2(1-\cos t)}$．\qedhere
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:57-end-coherent-overlap}
-Bargmann--Fock 空間 $\mathcal F$ 上のコヒーレント状態 $\psi_w=e^{-|w|^2/2}e_w$（定義~\ref{def:57-coherent}，$w\in\C$）について次を示せ．
-\begin{enumerate}
-\item 任意の $w,w'\in\C$ に対し，内積 $\ip{\psi_w}{\psi_{w'}}_{\mathcal F}=\exp\bigl(-\frac12|w|^2-\frac12|w'|^2+w\bar w'\bigr)$ および遷移確率 $\abs{\ip{\psi_w}{\psi_{w'}}_{\mathcal F}}^2=e^{-|w-w'|^2}$ が成り立つ．
-\item 相異なる 2 つのコヒーレント状態は決して直交しない（過剰完全性）が，それにもかかわらず $\{B^{-1}\psi_w\st w\in\C\}$ の線形包が $L^2(\R)$ で稠密であることを，命題~\ref{prop:57-coherent}(1)（再生核）から直接示せ．
+コヒーレント状態 $\psi_w$（定義~\ref{def:57-coherent}）について次を示せ．
+\begin{enumerate}[label=(\arabic*)]
+\item $w,w'\in\C$ について $\ip{\psi_w}{\psi_{w'}}_{\mathcal F}=\exp\bigl(-\frac12|w|^2-\frac12|w'|^2+w\bar w'\bigr)$ であり，$\abs{\ip{\psi_w}{\psi_{w'}}_{\mathcal F}}^2=e^{-|w-w'|^2}$ である．したがって，二つのコヒーレント状態は決して直交しない．
+\item $S\subset\C$ が集積点をもつ（たとえば線分である）ならば，$\{\psi_w\st w\in S\}$ の線形包はすでに $\mathcal F$ で稠密である．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) 命題~\ref{prop:57-coherent}(1) により $\ip{e_w}{e_{w'}}_{\mathcal F}=e_{w'}(w)=e^{\bar w' w}=e^{w\bar w'}$ であるから，
-\[
-\ip{\psi_w}{\psi_{w'}}_{\mathcal F}=e^{-(|w|^2+|w'|^2)/2}\ip{e_w}{e_{w'}}_{\mathcal F}=\exp\Bigl(-\frac12|w|^2-\frac12|w'|^2+w\bar w'\Bigr)
-\]
-を得る．絶対値の 2 乗をとると $2\operatorname{Re}(w\bar w')=w\bar w'+\bar w w'$ ゆえ $\abs{\ip{\psi_w}{\psi_{w'}}_{\mathcal F}}^2=e^{-|w|^2-|w'|^2+w\bar w'+\bar w w'}=e^{-|w-w'|^2}$ となる．
-(2) 任意の $w,w'\in\C$ で $e^{-|w-w'|^2}>0$ なのでコヒーレント状態どうしは直交しない．一方 $f\in\mathcal F$ がすべての $w\in\C$ で $\psi_w$ と直交するならば，すべての $w\in\C$ で $0=\ip{\psi_w}{f}_{\mathcal F}=e^{-|w|^2/2}f(w)$ すなわち $f\equiv 0$ となる．よって $\spn\{\psi_w\st w\in\C\}$ は $\mathcal F$ で稠密であり，ユニタリな Bargmann 変換 $B$（定理~\ref{thm:57-bargmann}）により $\spn\{B^{-1}\psi_w\st w\in\C\}$ は $L^2(\R)$ で稠密である（命題~\ref{prop:57-coherent}(3) の完全性とも整合する）．
+\begin{enumerate}[label=(\arabic*)]
+\item 命題~\ref{prop:57-coherent}(1) により $\ip{e_w}{e_{w'}}_{\mathcal F}=e_{w'}(w)=e^{w\bar w'}$．これに $e^{-(|w|^2+|w'|^2)/2}$ を掛け，絶対値の 2 乗をとればよい．
+\item $f\in\mathcal F$ がすべての $\psi_w$（$w\in S$）と直交すれば，$0=\ip{\psi_w}{f}_{\mathcal F}=e^{-|w|^2/2}f(w)$ から $f$ は $S$ 上で $0$ である．$f$ は正則なので，一致の定理により $f\equiv0$．\qedhere
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:57-end-pauli-counter}
-Pauli の定理（定理~\ref{thm:57-pauli-time}）における Weyl 型交換関係および自己共役性の役割を次の反例・対比によって確かめよ．
-\begin{enumerate}
-\item 半直線 $L^2(0,\infty)$ 上で位置作用素 $H\defeq Q$（$(Q\psi)(x)=x\psi(x)$，$\Dom(Q)=\{u\in L^2\st xu\in L^2\}$）は自己共役かつ下に有界（$\sigma(H)=[0,\infty)$）である．これに対し $D\defeq C_c^\infty(0,\infty)$ 上で $T_0\psi\defeq -\ii\psi'$ とおくと，$D$ は $H,T_0$ で不変な稠密部分空間であり，$D$ 上で $[H,T_0]\psi=\ii\psi$（形式的 CCR）が成り立つことを確かめよ．さらに，この例が定理~\ref{thm:57-pauli-time} に反しない理由を $T_0$ の自己共役拡大の非存在（\chref{ch:54} 注意~\ref{rem:54-counter}(2)）から説明せよ．
-\item 全直線 $L^2(\R)$ 上で $H=Q$ と $T=P=-\ii\frac{\dd}{\dd x}$（ともに自己共役）をとる場合，両者は Weyl の関係式 $e^{\ii tH}e^{\ii ET}e^{-\ii tH}=e^{-\ii Et}e^{\ii ET}$ を満たし，定理~\ref{thm:57-pauli-time} の結論通り $\sigma(H)=\R$（下に非有界）となることを，波動関数への作用から直接確かめよ．
+質量 $m$ の古典的な自由粒子が原点を通る時刻は $-mq/p$ である．運動量表示の $L^2(\R,\dd p)$（$Q=\ii\frac{\dd}{\dd p}$，$H=\frac{p^2}{2m}$，$\hbar=1$）で，これに対応する $T\defeq-\frac m2(QP^{-1}+P^{-1}Q)$ を $D\defeq C_c^\infty(\R\setminus\{0\})$ 上で考える．
+\begin{enumerate}[label=(\arabic*)]
+\item $p=\pm\sqrt{2mE}$ とし，$u_\pm(E)\defeq(m/|p|)^{1/2}\phi(p)$ とおく．$\phi\mapsto(u_+,u_-)$ は $L^2(0,\infty)\oplus L^2(0,\infty)$ へのユニタリ作用素で，$H$ を $E$ 倍に，$T$ を $C_c^\infty(0,\infty)^2$ 上の $-\ii\frac{\dd}{\dd E}$ に移すことを示せ．したがって $T$ は対称で，$D$ 上で $[H,T]=\ii\mathbf 1$ である．
+\item $T$ は自己共役拡張をもたないことを示せ．
+\item $\hat u_\pm(t)\defeq(2\pi)^{-1/2}\int_0^\infty e^{-\ii Et}u_\pm(E)\,\dd E$ とすると，$\varrho_\phi(t)\defeq|\hat u_+(t)|^2+|\hat u_-(t)|^2$ は，$\norm\phi=1$ のとき $\R$ 上の確率密度で，$\varrho_{e^{-\ii sH}\phi}(t)=\varrho_\phi(t+s)$ を満たすことを示せ．これは到達時刻の共変な POVM の例である．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) $\psi\in C_c^\infty(0,\infty)$ に対し $Q\psi, T_0\psi\in C_c^\infty(0,\infty)=D$ である．部分積分により $\ip{\phi}{T_0\psi}=\ip{T_0\phi}{\psi}$ なので $T_0$ は対称であり，
+\begin{enumerate}[label=(\arabic*)]
+\item $\dd p=\pm\frac m{|p|}\dd E$ なのでノルムは保たれる．$\phi=(|p|/m)^{1/2}u_\pm(E)$ から
 \[
-[H,T_0]\psi(x)=x(-\ii\psi'(x))-(-\ii)(x\psi(x))'= -\ii x\psi'(x)+\ii\psi(x)+\ii x\psi'(x)=\ii\psi(x)
+\phi'=\Bigl(\frac{|p|}m\Bigr)^{1/2}\Bigl(\frac{u_\pm}{2p}+\frac pmu_\pm'\Bigr),\qquad T\phi=-\ii m\Bigl(\frac{\phi'}p-\frac\phi{2p^2}\Bigr)=\Bigl(\frac{|p|}m\Bigr)^{1/2}(-\ii u_\pm').
 \]
-となる．しかし $T_0$ の不足指数は $(1,0)$（$T_0^*u=\ii u\implies u(x)=ce^{-x}\in L^2(0,\infty)$，一方 $T_0^*u=-\ii u\implies u(x)=ce^x\notin L^2(0,\infty)$）であるため，$T_0$ は自己共役拡大を一切もたず，ユニタリ群 $e^{\ii ET}$ を構成できない．よって定理~\ref{thm:57-pauli-time}（$H,T$ ともに自己共役で Weyl 関係式を満たす）の仮定を満たさず矛盾しない．
-(2) $(e^{\ii ET}\psi)(x)=\psi(x+E)$ および $(e^{\ii tH}\psi)(x)=e^{\ii tx}\psi(x)$ より，
-\[
-(e^{\ii tH}e^{\ii ET}e^{-\ii tH}\psi)(x)=e^{\ii tx}e^{-\ii t(x+E)}\psi(x+E)=e^{-\ii Et}(e^{\ii ET}\psi)(x)
-\]
-となり Weyl 型交換関係が成り立つ．このとき $\sigma(H)=\sigma(Q)=\R$ であり，下に非有界かつ固有値をもたないという定理~\ref{thm:57-pauli-time} の帰結と完全に一致する．
+$-\ii\frac{\dd}{\dd E}$ は $C_c^\infty(0,\infty)$ 上で対称で，$E(-\ii u')+\ii(Eu)'=\ii u$ である．
+\item $T^*v=\pm\ii v$ の解は，各成分で $ce^{\mp E}$ である．したがって不足指数は $(2,0)$ で，自己共役拡張はない（\chref{ch:12} 演習~\ref{ex:12-half-line}）．
+\item $u_\pm$ を $E<0$ で $0$ として $\R$ に延ばすと，Plancherel の定理から $\int\varrho_\phi\,\dd t=\norm{u_+}^2+\norm{u_-}^2=1$．$e^{-\ii sH}$ は $u_\pm$ に $e^{-\ii sE}$ を掛けるので，$\hat u_\pm(t)$ は $\hat u_\pm(t+s)$ に変わる（時間 $s$ だけ待つと，到達までの時間が $s$ だけ減る）．\qedhere
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:57-end-mandelstam-tamm}
-量子速度限界（定理~\ref{thm:57-mandelstam-tamm}(2)）について次を計算・検証せよ．
-\begin{enumerate}
-\item 2 準位系 $H=\frac{\hbar\omega}{2}\sigma_3$（$\omega>0$，$E_0=-\frac{\hbar\omega}{2}$）の初期状態 $\psi=\frac{1}{\sqrt2}(\ket{0}+\ket{1})$（$\sigma_3\ket{0}=\ket{0}$，$\sigma_3\ket{1}=-\ket{1}$）と，調和振動子 $H_{\mathrm{osc}}=\hbar\omega(N+\frac12)$（$E_0=\frac12\hbar\omega$）の重ね合わせ $\phi=\frac{1}{\sqrt2}(h_0+h_1)$ について，それぞれ $\Delta H$，$\langle H\rangle-E_0$，および直交状態へ到達する最小時間 $t_\perp$ を求め，Mandelstam--Tamm 下界 $\frac{\pi\hbar}{2\Delta H}$ と Margolus--Levitin 下界 $\frac{\pi\hbar}{2(\langle H\rangle-E_0)}$ の両方の等号が達成されることを確かめよ．
-\item 一方，$H=\frac{\hbar\omega}{2}\sigma_3$ の初期状態 $\psi'=\frac{\sqrt3}{2}\ket{0}+\frac12\ket{1}$ に対しては $\abs{\ip{\psi'}{\psi'(t)}}\ge\frac12>0$ がすべての $t\in\R$ で成り立ち，直交状態に決して到達しないこと（および遷移振幅の下界 $\cos(\min\{\Delta H_{\psi'}t/\hbar,\pi/2\})$ が保たれること）を確かめよ．
+量子速度限界（定理~\ref{thm:57-mandelstam-tamm}(2)）について，次の問いに答えよ．
+\begin{enumerate}[label=(\arabic*)]
+\item 2 準位系 $H=\frac{\hbar\omega}{2}\sigma_3$（$\omega>0$，$E_0=-\frac{\hbar\omega}{2}$）の初期状態 $\psi=\frac{1}{\sqrt2}(\ket{0}+\ket{1})$（$\sigma_3\ket{0}=\ket{0}$，$\sigma_3\ket{1}=-\ket{1}$）について，$\Delta H_\psi$，$\langle H\rangle_\psi-E_0$ と直交する状態に初めて達する時刻 $t_\perp$ を求め，Mandelstam--Tamm と Margolus--Levitin の二つの下界で等号が成り立つことを確かめよ．
+\item 同じ系の初期状態 $\psi'=\frac{\sqrt3}{2}\ket{0}+\frac12\ket{1}$ は，直交する状態に決して達しない．すべての $t$ で $\abs{\ip{\psi'}{\psi'(t)}}\ge\frac12$ であることと，下界 $\cos(\Delta H_{\psi'}t/\hbar)$ が成り立つことを直接確かめよ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) $\psi(t)=e^{-\ii tH/\hbar}\psi=\frac{1}{\sqrt2}(e^{-\ii\omega t/2}\ket{0}+e^{\ii\omega t/2}\ket{1})$ より $\ip{\psi}{\psi(t)}=\cos(\omega t/2)$ なので，最初の直交時刻は $t_\perp=\frac{\pi}{\omega}$ である．$\langle H\rangle_\psi=0$，$\langle H^2\rangle_\psi=\frac{\hbar^2\omega^2}{4}$ より $\Delta H_\psi=\frac{\hbar\omega}{2}$ かつ $\langle H\rangle_\psi-E_0=\frac{\hbar\omega}{2}$ であり，両下界はともに $\frac{\pi\hbar}{2(\hbar\omega/2)}=\frac{\pi}{\omega}=t_\perp$ に一致する．同様に $\phi(t)=\frac{1}{\sqrt2}(e^{-\ii\omega t/2}h_0+e^{-3\ii\omega t/2}h_1)$ に対し $\abs{\ip{\phi}{\phi(t)}}=\abs{\cos(\omega t/2)}$ より $t_\perp=\frac{\pi}{\omega}$ であり，$\langle H_{\mathrm{osc}}\rangle_\phi=\hbar\omega$，$\Delta H_{\mathrm{osc},\phi}=\frac12\hbar\omega$，$\langle H_{\mathrm{osc}}\rangle_\phi-E_0=\frac12\hbar\omega$ から再び両下界の等号が成り立つ．
-(2) $\psi'(t)=\frac{\sqrt3}{2}e^{-\ii\omega t/2}\ket{0}+\frac12 e^{\ii\omega t/2}\ket{1}$ より $\ip{\psi'}{\psi'(t)}=\frac34 e^{-\ii\omega t/2}+\frac14 e^{\ii\omega t/2}$ なので，逆三角不等式から $\abs{\ip{\psi'}{\psi'(t)}}\ge\frac34-\frac14=\frac12>0$ となり，どの時刻でも直交しない．また $\abs{\ip{\psi'}{\psi'(t)}}^2=\frac{5}{8}+\frac{3}{8}\cos(\omega t)=1-\frac34\sin^2(\omega t/2)$，一方 $\Delta H_{\psi'}=\frac{\sqrt3}{4}\hbar\omega$ なので $\cos^2(\frac{\Delta H_{\psi'}}{\hbar}t)=\cos^2(\frac{\sqrt3}{4}\omega t)=1-\sin^2(\frac{\sqrt3}{4}\omega t)$ であり，$0\le\frac{\Delta H_{\psi'}}{\hbar}t\le\frac{\pi}{2}$ では定理~\ref{thm:57-mandelstam-tamm}(2) の下界と整合している．
+\begin{enumerate}[label=(\arabic*)]
+\item $\ip{\psi}{\psi(t)}=\frac12(e^{-\ii\omega t/2}+e^{\ii\omega t/2})=\cos(\omega t/2)$ なので $t_\perp=\frac{\pi}{\omega}$．$\langle H\rangle_\psi=0$，$\langle H^2\rangle_\psi=\frac{\hbar^2\omega^2}{4}$ より $\Delta H_\psi=\langle H\rangle_\psi-E_0=\frac{\hbar\omega}{2}$ で，二つの下界はともに $\frac{\pi}{\omega}=t_\perp$ に一致する．
+\item $\ip{\psi'}{\psi'(t)}=\frac34 e^{-\ii\omega t/2}+\frac14 e^{\ii\omega t/2}$ なので，逆三角不等式から $\abs{\ip{\psi'}{\psi'(t)}}\ge\frac34-\frac14=\frac12$．また $\abs{\ip{\psi'}{\psi'(t)}}^2=1-\frac34\sin^2(\omega t/2)$，$\Delta H_{\psi'}=\frac{\sqrt3}{4}\hbar\omega$ である．$0\le c\le1$，$0\le x\le\pi$ で $\sin(cx)\ge c\sin x$（$\sin$ の凹性）なので，$c=\frac{\sqrt3}2$，$x=\frac{\omega t}2$（$\frac{\Delta H_{\psi'}}{\hbar}t\le\frac\pi2$ の範囲で $x\le\frac\pi{\sqrt3}<\pi$）として $\sin^2(\frac{\sqrt3}4\omega t)\ge\frac34\sin^2\frac{\omega t}2$ となり，この範囲で下界が成り立つ．\qedhere
+\end{enumerate}
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{N12}, \cite{Q03}（主）：Weyl 系，Heisenberg 群，Stone--von Neumann の定理．
-\item \cite{Q05}：von Neumann の射影による証明，Nelson の反例（\RLabel{引用}）．\cite{Q01}：Schrödinger 作用素，調和振動子．\cite{M12}, \cite{Q08}：補足．
+\item \cite{Q03}（主）：第 13 章（Heisenberg 群，Schrödinger 表現，Stone--von Neumann の定理の主張），第 22, 23 章（調和振動子，Bargmann--Fock 表現，コヒーレント状態，Bargmann 変換）．
+\item \cite{Q05}：\S2.1（調和振動子の本質的自己共役性），\S2.6（可換な作用素についての Nelson の例），\S3.6.6（自己共役作用素についての Stone--von Neumann の定理，時間作用素の非存在）．
+\item \cite{Q01}：\S8.1（不確定性関係），\S8.3（調和振動子）．\cite{M12}：例 4.2.19（調和振動子のスペクトル）．\cite{Q08}：\S2.1（CCR の表現としての正準量子化），\S6（Bargmann 変換）．\cite{N12}：局所コンパクト可換群への一般化（Mackey）と文献．
+\item 原論文：J.~von Neumann, \emph{Math.\ Ann.} 104 (1931), 570--578（定理~\ref{thm:57-stone-von-neumann}）．
 \item 併読を勧める標準的な教科書：\cite{B01}, \cite{B36}, \cite{B17}, \cite{B57}, \cite{B58}．
 \end{itemize}

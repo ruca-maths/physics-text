@@ -1,5 +1,7 @@
 \section{Bargmann--Fock 表現とコヒーレント状態}\label{sec:57-7}
 
+Hermite 関数 $h_n$ を単項式 $z^n/\sqrt{n!}$ に写すと，$a$ は微分，$a^\dagger$ は $z$ 倍になる．この表示では，$a$ の固有ベクトルが指数関数になる．
+
 \begin{definition}[Bargmann--Fock 空間]\label{def:57-fock}
 \index{Bargmann-Fockくうかん@Bargmann--Fock 空間}%
 $\C$ 上の正則関数 $f$ で
@@ -13,89 +15,114 @@ $\C$ 上の正則関数 $f$ で
 $u_n(z)\defeq z^n/\sqrt{n!}$ は $\mathcal F$ の正規直交基底であり，$f=\sum_nc_nz^n\in\mathcal F$ について $\norm f^2_{\mathcal F}=\sum_n n!|c_n|^2$．$\mathcal F$ は Hilbert 空間である．
 \end{proposition}
 \begin{proof}
-極座標で $\frac1\pi\int z^m\bar z^ne^{-|z|^2}\dd A=\frac1\pi\int_0^\infty\int_0^{2\pi}r^{m+n}e^{\ii(m-n)\theta}e^{-r^2}r\,\dd\theta\,\dd r=\delta_{mn}\int_0^\infty2r^{2n+1}e^{-r^2}\dd r=\delta_{mn}n!$．正則関数 $f=\sum c_nz^n$（$\C$ 全体で収束）について，各半径 $r$ の円周上で Parseval の等式 $\frac1{2\pi}\int_0^{2\pi}|f(re^{\ii\theta})|^2\dd\theta=\sum|c_n|^2r^{2n}$ が成り立つので，$r$ について $2re^{-r^2}\dd r$ で積分し単調収束定理を用いると $\norm f^2=\sum n!|c_n|^2$．よって $\{u_n\}$ は完全で，$\mathcal F\cong\ell^2$（完備）．
+極座標で
+\begin{align*}
+\frac1\pi\int z^m\bar z^ne^{-|z|^2}\dd A&=\frac1\pi\int_0^\infty\!\!\int_0^{2\pi}r^{m+n}e^{\ii(m-n)\theta}e^{-r^2}r\,\dd\theta\,\dd r\\
+&=\delta_{mn}\int_0^\infty2r^{2n+1}e^{-r^2}\dd r=\delta_{mn}n!
+\end{align*}
+なので，$\{u_n\}$ は正規直交系である．正則関数 $f=\sum c_nz^n$（$\C$ 全体で収束）について，各半径 $r$ の円周上で Parseval の等式
+\[
+\frac1{2\pi}\int_0^{2\pi}|f(re^{\ii\theta})|^2\dd\theta=\sum_n|c_n|^2r^{2n}
+\]
+が成り立つので，$r$ について $2re^{-r^2}\dd r$ で積分し単調収束定理を用いると $\norm f^2=\sum n!|c_n|^2$．とくに Taylor 展開の部分和は $f$ に $\mathcal F$ で収束し，$\{u_n\}$ は完全である．
+
+逆に $(d_n)\in\ell^2$ ならば，$\sum_nd_nu_n(z)$ は Cauchy--Schwarz の不等式により $\C$ 上で広義一様収束して正則関数を定め，そのノルムは有限である．よって $\mathcal F\cong\ell^2$ で，$\mathcal F$ は完備である．
 \end{proof}
 
 \begin{theorem}[Bargmann 変換]\label{thm:57-bargmann}
-$Bh_n\defeq u_n$ で定まるユニタリ作用素 $B\colon L^2(\R)\to\mathcal F$ について，$\mathcal S$ 上（$B\mathcal S$ 上）で
+$Bh_n\defeq u_n$ で定まるユニタリ作用素 $B\colon L^2(\R)\to\mathcal F$ について，$B\mathcal S(\R)$ 上で
 \[
 BaB^{-1}=\frac{\dd}{\dd z},\qquad Ba^\dagger B^{-1}=z\cdot,\qquad BNB^{-1}=z\frac{\dd}{\dd z}.
 \]
 \end{theorem}
 \begin{proof}
-$B$ は正規直交基底 $\{h_n\}$（命題~\ref{prop:57-hermite-complete}）を正規直交基底 $\{u_n\}$（命題~\ref{prop:57-fock-basis}）に写すのでユニタリである．$\frac{\dd}{\dd z}u_n=\sqrt nu_{n-1}$（$n\ge1$，$\frac{\dd}{\dd z}u_0=0$）および $zu_n=\sqrt{n+1}\,u_{n+1}$ は補題~\ref{lem:57-ladder} の $a,a^\dagger$ の作用と一致する．一般の $\psi\in\mathcal S(\R)$ について $c_n\defeq\ip{h_n}{\psi}$ とおくと，$f\defeq B\psi=\sum_{n=0}^\infty c_nu_n\in\mathcal F$ の $\C$ 上での Taylor 展開は命題~\ref{prop:57-fock-basis} より $f(z)=\sum_{n=0}^\infty\frac{c_n}{\sqrt{n!}}z^n$（$\sum_{n=0}^\infty|c_n|^2<\infty$ なので収束半径は $\infty$）である．項別微分と $z$ 倍により，$\C$ 上の各点で
+$B$ は正規直交基底を正規直交基底に写すので（命題~\ref{prop:57-hermite-complete}, \ref{prop:57-fock-basis}）ユニタリである．$\psi\in\mathcal S(\R)$ について $c_n\defeq\ip{h_n}{\psi}$，$f\defeq B\psi$ とおく．命題~\ref{prop:57-fock-basis} により，$\mathcal F$ の元の $u_n$ による展開は Taylor 展開そのものなので，$f(z)=\sum_n\frac{c_n}{\sqrt{n!}}z^n$ であり，項別微分と $z$ 倍により
 \[
-\frac{\dd f}{\dd z}(z)=\sum_{n=0}^\infty\sqrt{n+1}\,c_{n+1}u_n(z),\quad zf(z)=\sum_{n=1}^\infty\sqrt n\,c_{n-1}u_n(z),\quad z\frac{\dd f}{\dd z}(z)=\sum_{n=0}^\infty nc_nu_n(z).
+\frac{\dd f}{\dd z}=\sum_{n=0}^\infty\sqrt{n+1}\,c_{n+1}u_n,\qquad zf=\sum_{n=1}^\infty\sqrt n\,c_{n-1}u_n,\qquad z\frac{\dd f}{\dd z}=\sum_{n=0}^\infty nc_nu_n
 \]
-一方，$\psi\in\mathcal S(\R)$ に対して $a\psi,a^\dagger\psi,N\psi\in\mathcal S(\R)\subset L^2(\R)$ であり（命題~\ref{prop:57-QP}），$h_n\in\mathcal S(\R)$ と $\ip{h_n}{a\psi}=\ip{a^\dagger h_n}{\psi}=\sqrt{n+1}\,c_{n+1}$，$\ip{h_n}{a^\dagger\psi}=\ip{ah_n}{\psi}=\sqrt n\,c_{n-1}$（$n\ge1$，$n=0$ では $0$），$\ip{h_n}{N\psi}=\ip{Nh_n}{\psi}=nc_n$ から，
-\[
-B(a\psi)=\sum_{n=0}^\infty\sqrt{n+1}\,c_{n+1}u_n,\qquad B(a^\dagger\psi)=\sum_{n=1}^\infty\sqrt n\,c_{n-1}u_n,\qquad B(N\psi)=\sum_{n=0}^\infty nc_nu_n
-\]
-が $\mathcal F$ で収束する．命題~\ref{prop:57-fock-basis} により $\mathcal F$ での基底展開 $g=\sum_{n=0}^\infty d_nu_n$ は $\C$ 上で各点値 $g(z)=\sum_{n=0}^\infty d_nu_n(z)$ と一致するので，これらは $\C$ 上の関数としてそれぞれ $\frac{\dd f}{\dd z}$, $zf$, $z\frac{\dd f}{\dd z}$ に等しい．よって $\frac{\dd f}{\dd z},zf,z\frac{\dd f}{\dd z}\in\mathcal F$ であり，$BaB^{-1}f=\frac{\dd f}{\dd z}$，$Ba^\dagger B^{-1}f=zf$，$BNB^{-1}f=z\frac{\dd f}{\dd z}$ が成り立つ．
+が $\C$ 上の各点で成り立つ．一方，$a\psi,a^\dagger\psi,N\psi\in\mathcal S(\R)$ で，補題~\ref{lem:57-ladder} から $\ip{h_n}{a\psi}=\ip{a^\dagger h_n}{\psi}=\sqrt{n+1}\,c_{n+1}$，$\ip{h_n}{a^\dagger\psi}=\ip{ah_n}{\psi}=\sqrt n\,c_{n-1}$（$n=0$ では $0$），$\ip{h_n}{N\psi}=nc_n$ である．よって $B(a\psi)$, $B(a^\dagger\psi)$, $B(N\psi)$ は上の三つの関数と同じ Taylor 係数をもち，それぞれに等しい．
 \end{proof}
 
 \begin{definition}[コヒーレント状態]\label{def:57-coherent}
 \index{こひーれんとじょうたい@コヒーレント状態}%
-$w\in\C$ について $e_w(z)\defeq e^{\bar wz}=\sum_n\frac{\bar w^n}{\sqrt{n!}}u_n(z)$ とし，$\psi_w\defeq e^{-|w|^2/2}e_w$（単位ベクトル）を\textbf{コヒーレント状態}という．
+$w\in\C$ について $e_w(z)\defeq e^{\bar wz}=\sum_n\frac{\bar w^n}{\sqrt{n!}}u_n(z)$ とし，$\psi_w\defeq e^{-|w|^2/2}e_w$（単位ベクトル）を\textbf{コヒーレント状態}という（物理では $a\ket\alpha=\alpha\ket\alpha$ を満たす状態として $\ket\alpha$ と書く．$\alpha=\bar w$ である）．この状態で数作用素 $N$ を測定すると，値 $n$ を得る確率は $|\ip{u_n}{\psi_w}|^2=e^{-|w|^2}\frac{|w|^{2n}}{n!}$ で，平均 $|w|^2$ の Poisson 分布になる．
 \end{definition}
 
 \begin{proposition}[コヒーレント状態の性質]\label{prop:57-coherent}
-\begin{enumerate}
-\item（再生核）$f\in\mathcal F$ について $f(w)=\ip{e_w}f_{\mathcal F}$．特に $|f(w)|\le e^{|w|^2/2}\norm f$．
+次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item（再生核）$f\in\mathcal F$ について $f(w)=\ip{e_w}f_{\mathcal F}$．とくに $|f(w)|\le e^{|w|^2/2}\norm f$．
 \item（固有ベクトル）$\psi_w$ は消滅作用素の固有ベクトルである：$\frac{\dd}{\dd z}e_w=\bar we_w$．
 \item（完全性）$\frac1\pi\int_\C\ket{\psi_w}\bra{\psi_w}\dd A(w)=\mathbf 1$（弱積分）．
-\item（最小不確定性）$B^{-1}\psi_w$ は $\Delta Q=\Delta P=\frac1{\sqrt2}$ を満たし，Heisenberg の不等式の等号を達成する．
+\item（最小不確定性）$B^{-1}\psi_w$ では $\Delta Q=\Delta P=\frac1{\sqrt2}$ で，Heisenberg の不確定性関係の等号が成り立つ．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $f=\sum c_n\sqrt{n!}u_n$ について $\ip{e_w}f=\sum_n\frac{w^n}{\sqrt{n!}}c_n\sqrt{n!}=f(w)$．評価は Cauchy--Schwarz と $\norm{e_w}^2=e^{|w|^2}$．
 \item 項別微分．
 \item $\frac1\pi\int|\ip{\psi_w}f|^2\dd A(w)=\frac1\pi\int e^{-|w|^2}|f(w)|^2\dd A(w)=\norm f^2$（(1) より $\ip{\psi_w}f=e^{-|w|^2/2}f(w)$），偏極により主張．
-\item $\psi_w$ は $a$ の固有値 $\bar w$ の固有ベクトルなので（$B^{-1}$ で移して）$\langle a\rangle=\bar w$，$\langle a^\dagger a\rangle=|w|^2$，$\langle a^2\rangle=\bar w^2$．$Q=\frac1{\sqrt2}(a+a^\dagger)$ から $\langle Q^2\rangle-\langle Q\rangle^2=\frac12(\langle a^2+a^{\dagger2}+2a^\dagger a+1\rangle-\langle a+a^\dagger\rangle^2)=\frac12$．$P$ も同様．（$\psi_w$ は解析ベクトルの級数で，期待値の計算は $u_n$ 展開で正当化される．）
+\item $\psi_w$ は $a$ の固有値 $\bar w$ の固有ベクトルなので（$B^{-1}$ で移して）$\langle a\rangle=\bar w$，$\langle a^\dagger a\rangle=|w|^2$，$\langle a^2\rangle=\bar w^2$．$Q=\frac1{\sqrt2}(a+a^\dagger)$ から
+\[
+\langle Q^2\rangle-\langle Q\rangle^2=\tfrac12\bigl(\langle a^2+a^{\dagger2}+2a^\dagger a+1\rangle-\langle a+a^\dagger\rangle^2\bigr)=\tfrac12 .
+\]
+$P$ も同様．（$\psi_w$ の $u_n$ についての係数は急減少なので $B^{-1}\psi_w\in\mathcal S(\R)$ であり（\chref{ch:13} 定理~\ref{thm:13-hermite}(2)），$\mathcal S$ 上の関係式が使える．）\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{proposition}[コヒーレント状態の実空間表示と時間発展]\label{prop:57-coherent-dynamics}
 $w\in\C$ に対し $q_0\defeq\sqrt2\operatorname{Re}w$，$p_0\defeq-\sqrt2\operatorname{Im}w$（すなわち $\bar w=\frac{q_0+\ii p_0}{\sqrt2}$）とおき，$H$ を定理~\ref{thm:57-oscillator} の調和振動子 Hamiltonian（$\mathcal S(\R)$ 上で $N+\frac12$）とする．
-\begin{enumerate}
-\item（実空間の Gauss 波束表示）Bargmann 変換の逆像 $(B^{-1}\psi_w)(x)$ は，中心 $(q_0,p_0)$ の最小不確定 Gauss 波束であり，Weyl 系による真空 $h_0$ の並進に一致する：
+\begin{enumerate}[label=(\arabic*)]
+\item（実空間の Gauss 波束表示）Bargmann 変換の逆像 $(B^{-1}\psi_w)(x)$ は，中心 $(q_0,p_0)$ の最小不確定 Gauss 波束であり，基底状態 $h_0$ を Weyl 系で並進したものに一致する：
 \[
 (B^{-1}\psi_w)(x)=\bigl(W_S(-q_0,p_0)h_0\bigr)(x)=\pi^{-1/4}\exp\Bigl(-\frac{(x-q_0)^2}{2}+\ii p_0\Bigl(x-\frac{q_0}{2}\Bigr)\Bigr).
 \]
-特に確率密度は $|(B^{-1}\psi_w)(x)|^2=\pi^{-1/2}e^{-(x-q_0)^2}$，期待値は $\langle Q\rangle=q_0$，$\langle P\rangle=p_0$ である．
+とくに確率密度は $|(B^{-1}\psi_w)(x)|^2=\pi^{-1/2}e^{-(x-q_0)^2}$，期待値は $\langle Q\rangle=q_0$，$\langle P\rangle=p_0$ である．
 \item（調和振動子による時間発展）任意の $t\in\R$ について
 \[
 e^{-\ii tH}(B^{-1}\psi_w)=e^{-\ii t/2}\,B^{-1}\psi_{we^{\ii t}}
 \]
-が成り立つ．したがって時間発展した状態も常に最小不確定 Gauss 波束の形（$\Delta Q=\Delta P=\frac1{\sqrt2}$）を保ち，その中心 $(q_0(t),p_0(t))$ は $\sqrt2\,\bar we^{-\ii t}=q_0(t)+\ii p_0(t)$ で与えられる位相空間内の古典的円軌道
+が成り立つ．したがって時間発展した状態も常に最小不確定 Gauss 波束の形（$\Delta Q=\Delta P=\frac1{\sqrt2}$）を保ち，その中心 $(q_0(t),p_0(t))$ は $\sqrt2\,\bar we^{-\ii t}=q_0(t)+\ii p_0(t)$ で与えられ，位相空間の古典的な円軌道
 \[
 q_0(t)=q_0\cos t+p_0\sin t,\qquad p_0(t)=-q_0\sin t+p_0\cos t
 \]
-を描く．
+を描く（図~\ref{fig:57-coherent-dynamics}）．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\begin{enumerate}
-\item $\tilde\phi_w(x)\defeq\bigl(W_S(-q_0,p_0)h_0\bigr)(x)=\pi^{-1/4}e^{-(x-q_0)^2/2+\ii p_0(x-q_0/2)}$ とおくと，$\tilde\phi_w\in\mathcal S(\R)$ であり，
+\begin{enumerate}[label=(\arabic*)]
+\item $\tilde\phi_w\defeq W_S(-q_0,p_0)h_0$ とおくと $\tilde\phi_w(x)=\pi^{-1/4}e^{-(x-q_0)^2/2+\ii p_0(x-q_0/2)}$ で，
 \[
 (a\tilde\phi_w)(x)=\frac1{\sqrt2}\Bigl(x+\frac{\dd}{\dd x}\Bigr)\tilde\phi_w(x)=\frac1{\sqrt2}\bigl(x-(x-q_0)+\ii p_0\bigr)\tilde\phi_w(x)=\bar w\,\tilde\phi_w(x).
 \]
-$h_n=(n!)^{-1/2}(a^\dagger)^nh_0$ および $\mathcal S(\R)$ 上の $\ip{\eta}{a^\dagger\xi}=\ip{a\eta}{\xi}$ を $n$ 回用いると，
+$h_n=(n!)^{-1/2}(a^\dagger)^nh_0$ なので
 \[
 \ip{h_n}{\tilde\phi_w}=\frac1{\sqrt{n!}}\ip{h_0}{a^n\tilde\phi_w}=\frac{\bar w^n}{\sqrt{n!}}\ip{h_0}{\tilde\phi_w}.
 \]
-命題~\ref{prop:57-projection-vacuum} より $\ip{h_0}{\tilde\phi_w}=\ip{h_0}{W_S(-q_0,p_0)h_0}=e^{-(q_0^2+p_0^2)/4}=e^{-|w|^2/2}$ である．一方 $B$ はユニタリなので $\ip{h_n}{B^{-1}\psi_w}=\ip{u_n}{\psi_w}_{\mathcal F}=e^{-|w|^2/2}\frac{\bar w^n}{\sqrt{n!}}$．正規直交基底 $\{h_n\}$ の完全性（命題~\ref{prop:57-hermite-complete}）から $B^{-1}\psi_w=\tilde\phi_w$ を得る．さらに $Q=\frac1{\sqrt2}(a+a^\dagger)$, $P=\frac1{\ii\sqrt2}(a-a^\dagger)$ と $\ip{\tilde\phi_w}{a\tilde\phi_w}=\bar w$ から $\langle Q\rangle=\frac{\bar w+w}{\sqrt2}=q_0$，$\langle P\rangle=\frac{\bar w-w}{\ii\sqrt2}=p_0$．
-\item 定理~\ref{thm:57-oscillator} とスペクトル定理より $e^{-\ii tH}h_n=e^{-\ii t(n+1/2)}h_n$．$e^{-\ii tH}$ のユニタリ性と $B^{-1}\psi_w=e^{-|w|^2/2}\sum_{n=0}^\infty\frac{\bar w^n}{\sqrt{n!}}h_n$ の $L^2$ 収束から
+命題~\ref{prop:57-projection-vacuum} より $\ip{h_0}{\tilde\phi_w}=e^{-(q_0^2+p_0^2)/4}=e^{-|w|^2/2}$ である．一方 $B$ はユニタリなので $\ip{h_n}{B^{-1}\psi_w}=\ip{u_n}{\psi_w}_{\mathcal F}=e^{-|w|^2/2}\frac{\bar w^n}{\sqrt{n!}}$．よって $B^{-1}\psi_w=\tilde\phi_w$．さらに $Q=\frac1{\sqrt2}(a+a^\dagger)$, $P=\frac1{\ii\sqrt2}(a-a^\dagger)$ と $\ip{\tilde\phi_w}{a\tilde\phi_w}=\bar w$ から $\langle Q\rangle=\frac{\bar w+w}{\sqrt2}=q_0$，$\langle P\rangle=\frac{\bar w-w}{\ii\sqrt2}=p_0$．
+\item 定理~\ref{thm:57-oscillator} より $e^{-\ii tH}h_n=e^{-\ii t(n+1/2)}h_n$．$e^{-\ii tH}$ のユニタリ性と $B^{-1}\psi_w=e^{-|w|^2/2}\sum_{n=0}^\infty\frac{\bar w^n}{\sqrt{n!}}h_n$ の $L^2$ 収束から
 \begin{align*}
 e^{-\ii tH}(B^{-1}\psi_w)
 &=e^{-|w|^2/2}\sum_{n=0}^\infty\frac{\bar w^n}{\sqrt{n!}}e^{-\ii t(n+1/2)}h_n \\
 &=e^{-\ii t/2}\,e^{-|w|^2/2}\sum_{n=0}^\infty\frac{(\overline{we^{\ii t}})^n}{\sqrt{n!}}h_n
 =e^{-\ii t/2}\,B^{-1}\psi_{we^{\ii t}}.
 \end{align*}
-大域位相 $e^{-\ii t/2}$ を除いてこれは時刻 $t$ におけるパラメータ $w(t)=we^{\ii t}$ のコヒーレント状態なので，命題~\ref{prop:57-coherent} (4) と (1) により形を崩さず最小不確定性を保ち，$\langle Q\rangle_t+\ii\langle P\rangle_t=\sqrt2\,\overline{w(t)}=(q_0+\ii p_0)e^{-\ii t}=(q_0\cos t+p_0\sin t)+\ii(-q_0\sin t+p_0\cos t)$ を満たす．
+位相 $e^{-\ii t/2}$ を除いて，これは $w(t)=we^{\ii t}$ のコヒーレント状態なので，命題~\ref{prop:57-coherent}(4) と上の (1) により最小不確定性を保ち，
+\begin{align*}
+\langle Q\rangle_t+\ii\langle P\rangle_t&=\sqrt2\,\overline{w(t)}=(q_0+\ii p_0)e^{-\ii t}\\
+&=(q_0\cos t+p_0\sin t)+\ii(-q_0\sin t+p_0\cos t)
+\end{align*}
+を満たす．\qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[Bargmann 変換の積分核]
+\index{Bargmannへんかん@Bargmann 変換}%
+命題~\ref{prop:57-coherent}(1) と命題~\ref{prop:57-coherent-dynamics}(1) から，$\psi\in L^2(\R)$ について
+\[
+(B\psi)(w)=\ip{B^{-1}e_w}\psi=\pi^{-1/4}\int_\R e^{-\frac{x^2}2+\sqrt2\,wx-\frac{w^2}2}\psi(x)\,\dd x .
+\]
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
@@ -107,7 +134,7 @@ e^{-\ii tH}(B^{-1}\psi_w)
     % 真空 h0
     \fill[gray!18] (0,0) circle (0.42);
     \draw[dashed,gray] (0,0) circle (0.42);
-    \node[font=\scriptsize,gray!80!black] at (0,-0.62) {$h_0$};
+    \node[font=\scriptsize,gray!80!black] at (-0.62,-0.50) {$h_0$};
     % 古典円軌道
     \draw[thick,dashed,blue!75!black] (0,0) circle (1.55);
     % t=0 (1.55, 0)
@@ -122,26 +149,31 @@ e^{-\ii tH}(B^{-1}\psi_w)
     \node[font=\scriptsize,right] at (0.38,-2.0) {$t=\tfrac\pi2$};
     % 並進と回転矢印
     \draw[->,thick] (0,0) -- (1.12,0) node[pos=0.66,above,font=\scriptsize] {$W_S$};
-    \draw[->,very thick,red!75!black] (1.55,-0.55) arc (-20:-70:1.55);
+    \draw[->,very thick,red!75!black] (-20:1.55) arc (-20:-70:1.55);
     \node[below,font=\small] at (0,-2.5) {(a) 位相空間上の円軌道（幅一定）};
   \end{scope}
   % (b) 実空間 Gauss 波束
   \begin{scope}[xshift=6.8cm,yshift=-1.4cm]
     \draw[->] (-2.6,0) -- (2.7,0) node[right] {$x$};
-    \draw[->] (0,-0.2) -- (0,3.2) node[above] {$V(x),\ \abs{\psi}^2$};
-    \draw[thick,gray!70,domain=-2.4:2.4,samples=60] plot (\x,{0.45*\x*\x});
-    % t=0: center x=+1.4
-    \draw[very thick,blue!75!black,domain=-0.2:2.5,samples=60] plot (\x,{1.35*exp(-(\x-1.4)^2/0.32)});
-    \node[blue!75!black,font=\scriptsize,above] at (1.4,1.38) {$t=0$};
-    % t=pi/2: center x=0
-    \draw[very thick,red!75!black,dashed,domain=-1.5:1.5,samples=60] plot (\x,{1.35*exp(-(\x)^2/0.32)});
-    \node[red!75!black,font=\scriptsize,above] at (0.47,1.36) {$t=\tfrac\pi2$};
-    % t=pi: center x=-1.4
-    \draw[very thick,green!55!black,dotted,domain=-2.5:0.2,samples=60] plot (\x,{1.35*exp(-(\x+1.4)^2/0.32)});
-    \node[green!55!black,font=\scriptsize,above] at (-1.4,1.38) {$t=\pi$};
-    \draw[<->,thick] (-1.2,2.1) -- (1.2,2.1) node[midway,above=2pt,fill=white,inner sep=1pt,font=\scriptsize] {$q_0(t)=q_0\cos t$};
-    \node[below,font=\small] at (0,-1.1) {(b) 実空間 Gauss 波束の非拡散振動};
+    \draw[->] (0,-0.1) -- (0,2.5) node[above] {$\abs{\psi}^2$};
+    \draw[thick,gray!70,domain=-2.3:2.3,samples=60] plot (\x,{0.36*\x*\x});
+    \node[gray!80!black,font=\scriptsize,right] at (2.3,1.9) {$V(x)$};
+    % 長さの縮尺は (a) と共通（標準偏差 0.42，q_0 = 1.55）
+    % t=0
+    \draw[very thick,blue!75!black,domain=-0.2:2.6,samples=70] plot (\x,{1.35*exp(-(\x-1.55)^2/0.353)});
+    \node[blue!75!black,font=\scriptsize,above] at (1.45,1.42) {$t=0$};
+    % t=pi/2
+    \draw[very thick,red!75!black,dashed,domain=-1.5:1.5,samples=70] plot (\x,{1.35*exp(-(\x)^2/0.353)});
+    \node[red!75!black,font=\scriptsize,above] at (0.47,1.42) {$t=\tfrac\pi2$};
+    % t=pi
+    \draw[very thick,green!55!black,dotted,domain=-2.6:0.2,samples=70] plot (\x,{1.35*exp(-(\x+1.55)^2/0.353)});
+    \node[green!55!black,font=\scriptsize,above] at (-1.45,1.42) {$t=\pi$};
+    % 中心の往復
+    \draw (1.55,0.07) -- (1.55,-0.07) node[below,font=\scriptsize] {$q_0$};
+    \draw (-1.55,0.07) -- (-1.55,-0.07) node[below,font=\scriptsize] {$-q_0$};
+    \draw[<->,thick] (-1.55,-0.55) -- (1.55,-0.55) node[midway,below,font=\scriptsize] {中心 $q_0(t)=q_0\cos t$};
+    \node[below,font=\small] at (0,-1.1) {(b) 波束は幅を変えずに往復する};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) コヒーレント状態は最小不確定性円盤（$\Delta Q=\Delta P=\frac1{\sqrt2}$）を保ったまま位相空間内の古典的円軌道を描く（命題~\ref{prop:57-coherent-dynamics}）．(b) 実空間では Gauss 波束が幅を広げずに中心 $q_0(t)$ に沿って往復振動する．}\label{fig:57-coherent-dynamics}
+\caption{調和振動子のコヒーレント状態の時間発展（$p_0=0$ の場合；命題~\ref{prop:57-coherent-dynamics}）．(a) 基底状態 $h_0$ を $W_S(-q_0,0)$ で並進した状態は，不確定性（円盤の半径 $\Delta Q=\Delta P=\frac1{\sqrt2}$）を保ったまま古典的な円軌道を描く．(b) 実空間では，Gauss 波束が幅を変えずにポテンシャル $V(x)=\frac12x^2$ の中を往復する．}\label{fig:57-coherent-dynamics}
 \end{figure}

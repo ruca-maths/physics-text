@@ -1,82 +1,91 @@
 \section{不確定性関係と定義域の条件}\label{sec:57-5}
 
 \begin{theorem}[Heisenberg の不確定性関係]\label{thm:57-heisenberg}
-$\psi\in\mathcal S(\R)$，$\norm\psi=1$ について $\Delta_\psi Q\cdot\Delta_\psi P\ge\frac12$（$\hbar$ を戻すと $\frac\hbar2$）．等号は $\psi(x)=ce^{-\alpha(x-x_0)^2+\ii p_0x}$（$\alpha>0$）のときに限る．
+$L^2(\R)$ 上の $Q,P$ と $\psi\in\Dom(Q)\cap\Dom(P)$，$\norm\psi=1$ について $\Delta_\psi Q\cdot\Delta_\psi P\ge\frac12$（$\hbar$ を戻すと $\frac\hbar2$）．等号が成り立つのは，$\psi(x)=ce^{-\alpha(x-x_0)^2+\ii p_0x}$（$\alpha>0$）のとき，かつそのときに限る．
 \end{theorem}
 \begin{proof}
-不等式は \chref{ch:54} 定理~\ref{thm:54-robertson} を $\mathcal S\subset\Dom(QP)\cap\Dom(PQ)$ と $[Q,P]=\ii$ に適用したもの．等号：その証明で Cauchy--Schwarz の等号と $\operatorname{Re}\ip{Q_0\psi}{P_0\psi}=0$ が必要で，$P_0\psi=\ii\lambda Q_0\psi$（$\lambda\in\R$）となる．すなわち $-\ii\psi'-p_0\psi=\ii\lambda(x-x_0)\psi$ で，$\psi=ce^{-\lambda(x-x_0)^2/2+\ii p_0x}$．$L^2$ に属するには $\lambda>0$．逆にこの形ならば $\langle Q\rangle=x_0$, $\langle P\rangle=p_0$, $P_0\psi=\ii\lambda Q_0\psi$ なので，Cauchy--Schwarz の等号と $\operatorname{Re}\ip{Q_0\psi}{P_0\psi}=0$ が成り立ち，$\Delta_\psi Q\,\Delta_\psi P=\frac12$ となる．
+$x_0\defeq\langle Q\rangle_\psi$, $p_0\defeq\langle P\rangle_\psi$，$Q_0\defeq Q-x_0$，$P_0\defeq P-p_0$ とおく．$\ip{Q_0\psi}{P_0\psi}=\ip{Q\psi}{P\psi}-x_0p_0$ なので，命題~\ref{prop:57-weyl-ccr} と Cauchy--Schwarz の不等式から
+\[
+\tfrac12=\operatorname{Im}\ip{Q_0\psi}{P_0\psi}\le\norm{Q_0\psi}\norm{P_0\psi}=\Delta_\psi Q\cdot\Delta_\psi P .
+\]
+
+等号が成り立てば，Cauchy--Schwarz の等号と $\operatorname{Re}\ip{Q_0\psi}{P_0\psi}=0$ から，$P_0\psi=\ii\lambda Q_0\psi$（$\lambda\in\R$）となる．すなわち $-\ii\psi'-p_0\psi=\ii\lambda(x-x_0)\psi$ で，$\psi=ce^{-\lambda(x-x_0)^2/2+\ii p_0x}$．$L^2$ に属するには $\lambda>0$．逆に $\psi=ce^{-\alpha(x-x_0)^2+\ii p_0x}$（$\alpha>0$）ならば，$\langle Q\rangle_\psi=x_0$ と $(P-p_0)\psi=2\ii\alpha(x-x_0)\psi$ から $\langle P\rangle_\psi=p_0$，$P_0\psi=2\ii\alpha Q_0\psi$ となり，等号が成り立つ．
 \end{proof}
 
-\begin{example}[定義域の条件を外した反例]
-$L^2(0,2\pi)$ 上の周期境界条件の運動量 $P_{\mathrm{per}}=-\ii\frac{\dd}{\dd x}$（$\Dom=\{\psi\in H^1\st\psi(0)=\psi(2\pi)\}$，自己共役）と $Q=x$ について，$\psi=(2\pi)^{-1/2}$ は $P_{\mathrm{per}}\psi=0$ で $\Delta P=0$，$\Delta Q=\pi/\sqrt3$ で $\Delta Q\Delta P=0<\frac12$．$Q\psi\notin\Dom(P_{\mathrm{per}})$（$x\psi$ は周期的でない）ので $\psi\notin\Dom(P_{\mathrm{per}}Q)$ であり，定理の仮定を満たさない．この $P_{\mathrm{per}}$ と $Q$ は Weyl の関係式を満たさず（$e^{\ii aP_{\mathrm{per}}}$ は円周上の回転），Stone--von Neumann の定理の外にある．
+\chref{ch:54} 定理~\ref{thm:54-robertson} を使うには $\psi\in\Dom(QP)\cap\Dom(PQ)$ が要るが，Weyl の関係式を満たす $Q,P$ では $\Delta_\psi Q$, $\Delta_\psi P$ がともに有限でありさえすればよい．そうでない組では，この形の不等式は成り立たないことがある．
+
+\begin{example}[円周上の運動量]
+\chref{ch:54} \S\ref{sec:54-3} で見たように，$L^2(0,2\pi)$ 上の $Q=x$ と，周期境界条件の運動量 $P_{\mathrm{per}}=-\ii\frac{\dd}{\dd x}$（$\Dom=\{\psi\in H^1\st\psi(0)=\psi(2\pi)\}$，自己共役）については，定数関数 $\psi=(2\pi)^{-1/2}$ で $\Delta P=0$，$\Delta Q=\pi/\sqrt3$ となり，不等式は成り立たない（$Q\psi\notin\Dom(P_{\mathrm{per}})$）．この組は Weyl の関係式も満たさない：$e^{\ii aP_{\mathrm{per}}}$ は円周の回転で $e^{2\pi\ii P_{\mathrm{per}}}=\mathbf 1$ なので，もし満たせば，すべての $b$ で $e^{2\pi\ii b}=1$ となり矛盾する．
 \end{example}
 
 \subsection{時間・エネルギー不確定性関係と Pauli の定理}\label{subsec:57-time-energy}
 
-本小節では時間とエネルギーの次元および物理的意味を見やすくするため，一時的に $\hbar$ を明示して記す．位置 $Q$ と運動量 $P$ の対称性にもかかわらず，量子力学には $[H,T]=\ii\hbar I$ を満たす自己共役な「時間演算子」$T$ は一般には存在しない．その本質的障害が Stone--von Neumann の定理（定理~\ref{thm:57-stone-von-neumann}）と同源の\textbf{Pauli の定理}である．
+この小節では $\hbar$ を省略しない．位置と運動量のように，時間とエネルギーの不確定性関係を作用素の交換関係から導くには，$[H,T]=\ii\hbar\mathbf 1$ を満たす自己共役な「時間作用素」$T$ が要る．しかし $H$ が下に有界ならば，Weyl 形でこれを満たす $T$ は存在しない（図~\ref{fig:57-pauli-qsl}(a)）．
 
-\begin{theorem}[Pauli の定理：自己共役時間演算子の非存在]\label{thm:57-pauli-time}
+\begin{theorem}[Pauli の定理：自己共役な時間作用素の非存在]\label{thm:57-pauli-time}
 \index{Pauliのていり@Pauli の定理}%
-$\Hil\neq\{0\}$ 上の自己共役作用素 $H$， $T$ が Weyl 型正準交換関係
+$\Hil\neq\{0\}$ 上の自己共役作用素 $H$, $T$ が Weyl の関係式
 \[
 e^{\ii t H/\hbar}e^{\ii E T/\hbar}e^{-\ii t H/\hbar}=e^{-\ii E t/\hbar}e^{\ii E T/\hbar}\qquad(\forall t,E\in\R)
 \]
-を満たすならば，$\sigma(H)=\R$（特に $H$ は下にも上にも有界でなく，離散固有値をもたない）が成り立つ．特に，安定な系すなわち下に有界な Hamiltonian $H$（$\inf\sigma(H)>-\infty$）に対しては，Weyl の意味での正準共役な自己共役時間演算子 $T$ は存在しない．
+を満たすならば，$\sigma(H)=\R$ である（とくに $H$ は下にも上にも有界でなく，離散固有値をもたない）．したがって，下に有界な Hamiltonian $H$（$\inf\sigma(H)>-\infty$）に対しては，この関係式を満たす自己共役な時間作用素 $T$ は存在しない．
 \end{theorem}
 \begin{proof}
-Weyl 関係式において $E$ を $-E$ に置き換えて移項すると，すべての $t,E\in\R$ に対して
+関係式の両辺に左から $e^{-\ii ET/\hbar}$，右から $e^{\ii tH/\hbar}$ を掛け，$E$ を $-E$ に替えると
 \[
-e^{\ii E T/\hbar}e^{\ii t H/\hbar}e^{-\ii E T/\hbar}=e^{\ii t(H+EI)/\hbar}
+e^{\ii E T/\hbar}e^{\ii t H/\hbar}e^{-\ii E T/\hbar}=e^{\ii t(H+E)/\hbar}\qquad(t,E\in\R)
 \]
-が成り立つ．$t=0$ における強微分（Stone の定理）により，$e^{\ii ET/\hbar}\Dom(H)=\Dom(H)$ かつ
-\[
-e^{\ii E T/\hbar} H e^{-\ii E T/\hbar} = H + EI\qquad(\forall E\in\R)
-\]
-を得る．スペクトルのユニタリ不変性から，任意の $E\in\R$ について $\sigma(H)=\sigma(H+EI)=\sigma(H)+E$ となる．$\Hil\neq\{0\}$ の自己共役作用素は $\sigma(H)\neq\emptyset$ を満たすので，$\lambda_0\in\sigma(H)$ を 1 つとれば任意の $\lambda\in\R$ が $\lambda_0+(\lambda-\lambda_0)\in\sigma(H)$ となり，$\sigma(H)=\R$ が従う（さらに $\Hil$ が可分ならば定理~\ref{thm:57-stone-von-neumann} により $(H,T)$ は Schr\"odinger 表現の直和にユニタリ同値であり，絶対連続スペクトル $\R$ のみをもつ）．
+となり，生成子を比べて（Stone の定理）$e^{\ii E T/\hbar} H e^{-\ii E T/\hbar} = H + E$ を得る．スペクトルはユニタリ変換で変わらないので，すべての $E\in\R$ で $\sigma(H)=\sigma(H)+E$ である．$\Hil\neq\{0\}$ 上の自己共役作用素のスペクトルは空でないので $\sigma(H)=\R$．（さらに $\Hil$ が可分ならば，定理~\ref{thm:57-stone-von-neumann} により $(H,T)$ は Schrödinger 表現の直和とユニタリ同値で，$H$ は絶対連続スペクトルだけをもつ．）
 \end{proof}
 
-\begin{remark}[時間観測と POVM]
-定理~\ref{thm:57-pauli-time} は「到達時刻」などの時間測定が射影値測度（PVM）としての自己共役作用素ではなく，一般化された測定すなわち POVM（\chref{ch:54} \S\ref{sec:54-7} 定義~\ref{def:54-povm}）として記述されるべきことを意味する．また形式的な微分関係 $[H,T]=\ii\hbar I$ であっても Weyl 関係式を満たさない限り反例を構成し得るが，真の物理的エネルギーの下限 $\inf\sigma(H)>-\infty$ と時間並進共変性 $e^{\ii tH/\hbar}T e^{-\ii tH/\hbar}=T-tI$（あるいは符号を反転した $e^{-\ii tH/\hbar}T e^{\ii tH/\hbar}=T+tI$）は本質的に両立しない．
+\begin{remark}[時間の測定と，定理の仮定]
+定理の関係式は，時間並進に対する共変性 $e^{\ii tH/\hbar}Te^{-\ii tH/\hbar}=T-t\mathbf 1$（$t\in\R$）と同値である．したがって，下に有界な $H$ をもつ系で到達時刻のような量の共変な測定を考えるときは，射影値測度でなく POVM（\chref{ch:54} 定義~\ref{def:54-povm}）を用いることになる．
+
+一方，稠密な部分空間の上で $[H,T]=\ii\hbar\mathbf 1$ となるだけの自己共役作用素 $T$ は，$H$ が下に有界でも存在しうる．$\hbar=1$ とし，$\ell^2(\Z_{\ge0})$ 上で
+\[
+(Hc)_n\defeq nc_n,\qquad(Tc)_n\defeq\ii\sum_{m\ne n}\frac{c_m}{m-n}
+\]
+とおくと，$T$ は有界な自己共役作用素である（$L^2(0,2\pi)$ 上の $\pi-\theta$ の乗法を，$e^{\ii n\theta}$（$n\ge0$）の張る閉部分空間に圧縮したもの）．$c$ が有限列で $\sum_mc_m=0$ ならば，$(Tc)_n=O(n^{-2})$ なので $Tc\in\Dom(H)$ で，$([H,T]c)_n=-\ii\sum_{m\ne n}c_m=\ii c_n$ となる．このような $c$ の全体は $\ell^2(\Z_{\ge0})$ で稠密である．
 \end{remark}
 
-時間演算子 $T$ が存在しなくとも，状態の時間変化の速さとエネルギー分散の間には厳密な不確定性関係が成り立つ．
+時間作用素がなくても，状態が変化する速さはエネルギーの標準偏差で抑えられる（図~\ref{fig:57-pauli-qsl}(b)）．
 
 \begin{theorem}[Mandelstam--Tamm 不等式と量子速度限界]\label{thm:57-mandelstam-tamm}
 \index{Mandelstam-Tammふとうしき@Mandelstam--Tamm 不等式}\index{りょうしそくどげんかい@量子速度限界}%
-$H$ を自己共役作用素とし，$\psi\in\Dom(H)$，$\norm{\psi}=1$，$\psi(t)\defeq e^{-\ii tH/\hbar}\psi$ とおく．エネルギー分散を $\Delta H_\psi\defeq\norm{(H-\langle H\rangle_\psi)\psi}$ とする．
-\begin{enumerate}
-\item 自己共役観測量 $A$ が各時刻 $t$ で $\psi(t)\in\Dom(HA)\cap\Dom(AH)$ を満たすとき，期待値 $\langle A\rangle_{\psi(t)}$ と分散 $\Delta A_{\psi(t)}\defeq\norm{(A-\langle A\rangle_{\psi(t)})\psi(t)}$ について
+$H$ を自己共役作用素とし，$\psi\in\Dom(H)$，$\norm{\psi}=1$，$\psi(t)\defeq e^{-\ii tH/\hbar}\psi$，$\Delta H_\psi\defeq\norm{(H-\langle H\rangle_\psi)\psi}$ とおく．
+\begin{enumerate}[label=(\arabic*)]
+\item 自己共役作用素 $A$ について，すべての $t$ で $\psi(t)\in\Dom(A)$ であり，$\norm{A\psi(t)}$ が $t$ について局所有界ならば（$A$ が有界なら常に成り立つ），$\langle A\rangle_{\psi(t)}$ は $t$ で微分可能で，
 \[
-\left|\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}\right| \le \frac{2}{\hbar}\,\Delta H_\psi\,\Delta A_{\psi(t)}
+\left|\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}\right| \le \frac{2}{\hbar}\,\Delta H_\psi\,\Delta A_{\psi(t)},\qquad\Delta A_{\psi(t)}\defeq\norm{(A-\langle A\rangle_{\psi(t)})\psi(t)}
 \]
-が成り立つ．したがって変化の特性時間 $\tau_A\defeq\Delta A_{\psi(t)}/\abs{\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}}$（分母が非零のとき）に対して $\Delta H_\psi\cdot\tau_A\ge\frac{\hbar}{2}$ が成立する．
-\item （量子速度限界）時刻 $t\ge 0$ において遷移振幅は $\abs{\langle\psi|\psi(t)\rangle}\ge\cos\!\left(\min\!\left\{\frac{\Delta H_\psi}{\hbar}t,\frac{\pi}{2}\right\}\right)$ を満たし，直交状態へ到達する最小時間 $t_\perp$（$\langle\psi|\psi(t_\perp)\rangle=0$）は
+が成り立つ．したがって，期待値が標準偏差の分だけ変わるのにかかる時間の目安 $\tau_A\defeq\Delta A_{\psi(t)}/\abs{\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}}$（分母が $0$ でないとき）について $\Delta H_\psi\cdot\tau_A\ge\frac{\hbar}{2}$ である．
+\item （量子速度限界）$0\le t\le\frac{\pi\hbar}{2\Delta H_\psi}$（$\Delta H_\psi=0$ ならすべての $t\ge0$）で $\abs{\ip\psi{\psi(t)}}\ge\cos\frac{\Delta H_\psi t}{\hbar}$ である．したがって，$\ip\psi{\psi(t_\perp)}=0$ となる時刻 $t_\perp>0$ は
 \[
 t_\perp \ge \frac{\pi\hbar}{2\,\Delta H_\psi}
 \]
-で下から抑えられる．さらに $H\ge E_0 I$ と下に有界ならば \textbf{Margolus--Levitin の下界} $t_\perp\ge\frac{\pi\hbar}{2(\langle H\rangle_\psi-E_0)}$ も成り立つ．
+を満たす．さらに $H\ge E_0$ ならば，\textbf{Margolus--Levitin の下界} $t_\perp\ge\frac{\pi\hbar}{2(\langle H\rangle_\psi-E_0)}$ も成り立つ．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item $\psi(t)=e^{-\ii tH/\hbar}\psi$ より $\frac{\dd}{\dd t}\psi(t)=-\frac{\ii}{\hbar}H\psi(t)$ であるから，
-\begin{align*}
-\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}
-&= \left\langle -\frac{\ii}{\hbar}H\psi(t)\,\middle|\,A\psi(t)\right\rangle + \left\langle \psi(t)\,\middle|\,-\frac{\ii}{\hbar}AH\psi(t)\right\rangle \\
-&= \frac{\ii}{\hbar}\bigl(\langle\tilde H\psi(t)|\tilde A\psi(t)\rangle-\langle\tilde A\psi(t)|\tilde H\psi(t)\rangle\bigr) \\
-&= -\frac{2}{\hbar}\operatorname{Im}\langle\tilde H\psi(t)|\tilde A\psi(t)\rangle
-\end{align*}
-を得る（ここで $\tilde H\defeq H-\langle H\rangle_\psi I$，$\tilde A\defeq A-\langle A\rangle_{\psi(t)}I$ とおき，エネルギー期待値の時間不変性 $\langle H\rangle_{\psi(t)}=\langle H\rangle_\psi$ と $U(t)$ が $\tilde H$ と可換であることから $\norm{\tilde H\psi(t)}=\Delta H_\psi$ を用いた）．Cauchy--Schwarz の不等式より $\abs{\frac{\dd}{\dd t}\langle A\rangle_{\psi(t)}}\le\frac{2}{\hbar}\Delta H_\psi\,\Delta A_{\psi(t)}$ が従う．
-\item 有界射影作用素 $A=P_\psi\defeq\ket{\psi}\bra{\psi}$ をとると，$\psi\in\Dom(H)$ かつ $P_\psi\Hil=\C\psi\subset\Dom(H)$ ゆえ $P_\psi\psi(t)\in\Dom(H)$ および $\psi(t)\in\Dom(HP_\psi)\cap\Dom(P_\psi H)$ が成り立つ．$p(t)\defeq\langle P_\psi\rangle_{\psi(t)}=\abs{\langle\psi|\psi(t)\rangle}^2$ とおけば $\Delta(P_\psi)_{\psi(t)}=\sqrt{p(t)(1-p(t))}$ なので，(1) より $\abs{\dot p(t)}\le\frac{2}{\hbar}\Delta H_\psi\sqrt{p(t)(1-p(t))}$．角度 $\theta(t)\defeq\arccos\sqrt{p(t)}\in[0,\pi/2]$ を導入すると $\dot p(t)=-2\sqrt{p(1-p)}\,\dot\theta(t)$ となるため，$p(t)\in(0,1)$ なる区間では $\abs{\dot\theta(t)}\le\frac{\Delta H_\psi}{\hbar}$ が成り立つ．$\theta(0)=0$ から積分して $\theta(t)\le\frac{\Delta H_\psi}{\hbar}t$（ただし右辺 $\le\pi/2$），すなわち $\sqrt{p(t)}=\cos\theta(t)\ge\cos(\Delta H_\psi\,t/\hbar)$ を得る．特に $\langle\psi|\psi(t_\perp)\rangle=0$ すなわち $\theta(t_\perp)=\pi/2$ には $t_\perp\ge\frac{\pi\hbar}{2\,\Delta H_\psi}$ が必要である．
+\begin{enumerate}[label=(\arabic*)]
+\item $h\to0$ のとき $\frac{\psi(t+h)-\psi(t)}h\to-\frac\ii\hbar H\psi(t)$（強収束）である．また $A\psi(t+h)$ は有界で，$\phi\in\Dom(A)$ について $\ip\phi{A\psi(t+h)}=\ip{A\phi}{\psi(t+h)}\to\ip\phi{A\psi(t)}$ となるので，$A\psi(t)$ に弱収束する．したがって
+\[
+\tfrac1h\bigl(\langle A\rangle_{\psi(t+h)}-\langle A\rangle_{\psi(t)}\bigr)=\ip*{\tfrac{\psi(t+h)-\psi(t)}h}{A\psi(t+h)}+\ip*{A\psi(t)}{\tfrac{\psi(t+h)-\psi(t)}h}
+\]
+は $2\operatorname{Re}\ip{-\frac\ii\hbar H\psi(t)}{A\psi(t)}=-\frac2\hbar\operatorname{Im}\ip{H\psi(t)}{A\psi(t)}$ に収束する．$\tilde H\defeq H-\langle H\rangle_\psi$，$\tilde A\defeq A-\langle A\rangle_{\psi(t)}$ に替えても虚部は変わらず，$e^{-\ii tH/\hbar}$ は $H$ と可換なので $\norm{\tilde H\psi(t)}=\Delta H_\psi$ である．Cauchy--Schwarz の不等式から主張を得る．
+\item $A=\ket{\psi}\bra{\psi}$ とすると $p(t)\defeq\langle A\rangle_{\psi(t)}=\abs{\ip\psi{\psi(t)}}^2$，$\Delta A_{\psi(t)}=\sqrt{p(t)(1-p(t))}$ なので，(1) より $\abs{\dot p}\le\frac{2}{\hbar}\Delta H_\psi\sqrt{p(1-p)}$．$\theta(t)\defeq\arccos\sqrt{p(t)}\in[0,\pi/2]$ とおくと $\dot p=-2\sqrt{p(1-p)}\,\dot\theta$ なので，$0<\theta(t)<\pi/2$ である限り $\abs{\dot\theta(t)}\le\frac{\Delta H_\psi}{\hbar}$ である．$\theta$ は連続で $\theta(0)=0$ なので，$\theta$ が初めて $\pi/2$ に達する時刻までは，平均値の定理を $\theta$ が最後に $0$ になった時刻から使って $\theta(t)\le\frac{\Delta H_\psi}{\hbar}t$ を得る．よって $\pi/2$ に達するのは $t\ge\frac{\pi\hbar}{2\Delta H_\psi}$ に限り，前半が成り立つ．
 
-また $H\ge E_0I$ のとき，$H$ のスペクトル測度を $\mu_\psi$ として，すべての $x\ge 0$ で成り立つ初等的不等式 $1-\cos x\le\frac{2}{\pi}(x+\sin x)$（実際 $f(x)=\frac{2}{\pi}(x+\sin x)-(1-\cos x)$ は $x\in(0,2\pi)$ で唯一の極大値を経て $x=\pi$ で最小値 $f(\pi)=0$ に接し，$x\ge 2\pi$ では $f(x)\ge\frac{2}{\pi}(2\pi-1)-2>0$）を $x=(E-E_0)t_\perp/\hbar\ge 0$ に適用して積分する．$\langle\psi|\psi(t_\perp)\rangle=0$ より $\operatorname{Re}(e^{\ii E_0 t_\perp/\hbar}\langle\psi|\psi(t_\perp)\rangle)=\operatorname{Im}(e^{\ii E_0 t_\perp/\hbar}\langle\psi|\psi(t_\perp)\rangle)=0$ なので
+$H\ge E_0$ のとき，$\psi$ についての $H$ のスペクトル測度を $\mu_\psi$ とする．まず，$x\ge0$ で $\cos x\ge1-\frac{2}{\pi}(x+\sin x)$ が成り立つ．実際，$f(x)\defeq\cos x-1+\frac{2}{\pi}(x+\sin x)$ について $f'(x)=(1+\cos x)(\frac2\pi-\tan\frac x2)$ なので，$f$ は $[0,\pi]$ で増加してから減少し，$[\pi,2\pi]$ で増加する．$f(0)=f(\pi)=0$ なので $[0,2\pi]$ で $f\ge0$ であり，$x\ge 2\pi$ では $f(x)\ge\frac{2}{\pi}(2\pi-1)-2>0$ である．
+
+$\int e^{-\ii(E-E_0)t_\perp/\hbar}\dd\mu_\psi(E)=e^{\ii E_0t_\perp/\hbar}\ip\psi{\psi(t_\perp)}=0$ の実部と虚部から，$x=(E-E_0)t_\perp/\hbar$ として不等式を積分すると
 \[
 0=\int_{[E_0,\infty)}\cos\frac{(E-E_0)t_\perp}{\hbar}\,\dd\mu_\psi(E)
-\ge 1-\frac{2}{\pi\hbar}(\langle H\rangle_\psi-E_0)t_\perp
+\ge 1-\frac{2}{\pi\hbar}(\langle H\rangle_\psi-E_0)t_\perp .\qedhere
 \]
-となり，Margolus--Levitin の下界が従う（\RLabel{引用}Mandelstam--Tamm 1945, Margolus--Levitin 1998；量子推定論における定式化は \chref{ch:65} 参照）．
 \end{enumerate}
 \end{proof}
+
+不等式 (1), (2) は L.~I.~Mandelstam と I.~E.~Tamm（\emph{J.\ Phys.\ (USSR)} 9 (1945), 249--254），最後の下界は N.~Margolus と L.~B.~Levitin（\emph{Physica D} 120 (1998), 188--195）による．推定理論による見方は \chref{ch:65} で扱う．
 
 \begin{figure}[htbp]
 \centering
@@ -99,21 +108,21 @@ t_\perp \ge \frac{\pi\hbar}{2\,\Delta H_\psi}
   % (b) Mandelstam-Tamm 量子速度限界
   \begin{scope}[xshift=5.6cm,yshift=-1.10cm]
     \draw[->] (0,0) -- (4.7,0) node[right] {$t$};
-    \draw[->] (0,0) -- (0,2.5) node[above] {$\abs{\langle\psi|\psi(t)\rangle}$};
+    \draw[->] (0,0) -- (0,2.5) node[above] {$\abs{\ip\psi{\psi(t)}}$};
     \node[left,font=\small] at (0,2.1) {$1$};
     % 禁止領域 (cos 下側)
     \fill[red!10] (0,0) -- plot[domain=0:2.2,samples=60] (\x,{2.1*cos(deg(\x*1.5708/2.2))}) -- (2.2,0) -- cycle;
-    \draw[very thick,red!75!black,domain=0:2.2,samples=60] plot (\x,{2.1*cos(deg(\x*1.5708/2.2))});
+    \draw[very thick,red!75!black,dashed,domain=0:2.2,samples=60] plot (\x,{2.1*cos(deg(\x*1.5708/2.2))});
     % 実際の生存振幅
-    \draw[very thick,blue!75!black,domain=0:3.2,samples=70] plot (\x,{2.1*cos(deg(\x*1.5708/3.2))^1.4});
+    \draw[very thick,blue!75!black,domain=0:3.111,samples=70] plot (\x,{2.1*cos(deg(\x*1.5708/3.1113))^2});
     \fill[red!75!black] (2.2,0) circle (1.8pt) node[below,font=\scriptsize] {$\frac{\pi\hbar}{2\Delta H_\psi}$};
-    \fill[blue!75!black] (3.2,0) circle (1.8pt) node[below,font=\scriptsize] {$t_\perp$};
+    \fill[blue!75!black] (3.111,0) circle (1.8pt) node[below,font=\scriptsize] {$t_\perp$};
     \node[red!75!black,font=\scriptsize] at (0.85,0.75) {禁止領域};
-    \node[blue!75!black,font=\scriptsize,right] at (1.85,1.35) {$\abs{\langle\psi|\psi(t)\rangle}$};
+    \node[blue!75!black,font=\scriptsize,right] at (1.85,1.35) {$\abs{\ip\psi{\psi(t)}}$};
     \draw[thin,red!75!black] (1.87,0.49) -- (3.05,0.80);
     \node[red!75!black,font=\scriptsize,right] at (3.02,0.82) {$\cos\frac{\Delta H_\psi t}{\hbar}$};
     \node[below,font=\small] at (2.3,-0.95) {(b) Mandelstam--Tamm 量子速度限界};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) Pauli の定理（定理~\ref{thm:57-pauli-time}）：時間演算子 $T$ の存在はスペクトルの任意並進不変性 $\sigma(H)+E=\sigma(H)$ を強制し，下に有界な Hamiltonian と矛盾する．(b) Mandelstam--Tamm 不等式（定理~\ref{thm:57-mandelstam-tamm}）：生存振幅 $\abs{\langle\psi|\psi(t)\rangle}$ は $\cos(\Delta H_\psi t/\hbar)$ で下から抑えられ，直交到達時間 $t_\perp$ に下界を与える．}\label{fig:57-pauli-qsl}
+\caption{(a) Pauli の定理（定理~\ref{thm:57-pauli-time}）：Weyl の関係式を満たす時間作用素 $T$ があれば，すべての $E\in\R$ で $\sigma(H)+E=\sigma(H)$ となり，下に有界な Hamiltonian と矛盾する．(b) Mandelstam--Tamm 不等式（定理~\ref{thm:57-mandelstam-tamm}）：生存振幅 $\abs{\ip\psi{\psi(t)}}$ は $\cos(\Delta H_\psi t/\hbar)$ で下から抑えられる（実線は $\cos^2\frac{\Delta H_\psi t}{\sqrt2\,\hbar}$ となる 3 準位系の例）．}\label{fig:57-pauli-qsl}
 \end{figure}
