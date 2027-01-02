@@ -1,90 +1,93 @@
 \section*{物理的解釈・注意と反例}
 
 \begin{physics}
-\textbf{自己共役性は物理の予言能力そのもの.}
-Hamiltonian が自己共役であれば，任意の初期状態から時間発展が一意に定まり，確率が保存される．Kato の定理は，原子・分子の量子力学が数学的に整合した理論であることを保証する最初の大定理である．逆に，自己共役拡張が複数ある系（境界のある系，点相互作用，強い引力ポテンシャル）では，物理的な境界条件を追加して指定しなければ時間発展が定まらない．
+\textbf{Hamiltonian の式と境界条件.}
+Coulomb 力で相互作用する電子と原子核の系では，Hamiltonian の式だけで時間発展が一意に決まり，衝突点での条件を別に与える必要はない（定理~\ref{thm:58-kato}）．これに対し，壁での境界条件や点相互作用の強さは，壁や短距離力の性質を表すパラメータで，反射の位相や散乱長の測定で決める．
 \end{physics}
 
-\begin{remark}[注意と反例]\label{rem:58-counter}
-\begin{enumerate}
-\item \emph{対称でも自己共役とは限らない.} 半直線上の $-\frac{\dd^2}{\dd x^2}$（$C_c^\infty(0,\infty)$ 上）は無限個の自己共役拡張をもつ（定理~\ref{thm:58-robin}）．
-\item \emph{$\delta$ は乗法作用素でない.} $\alpha\delta$ は二次形式としてのみ意味をもつ（例~\ref{ex:58-delta}）．3 次元では $\delta$ は $-\Delta$ に関して形式限界 $0$ でなく，点相互作用は自己共役拡張として定義しなければならない．
-\item \emph{実時間の経路積分は測度の積分ではない}（Cameron の定理）．
+\begin{remark}[本章の代表的な反例]\label{rem:58-counter}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{命題~\ref{prop:58-l2-linf} は高い次元では成り立たない.} $\R^5$ 上の $V=-|x|^{-9/4}$ は $L^2+L^\infty$ に属するが，$0\ne\psi\in C_c^\infty(\R^5)$，$\psi_\lambda(x)\defeq\lambda^{5/2}\psi(\lambda x)$ とすると，$\norm{\psi_\lambda}=\norm\psi$ のまま $\lambda\to\infty$ で
+\[
+\ip{\psi_\lambda}{(-\Delta+V)\psi_\lambda}=\lambda^2\norm{\nabla\psi}^2-\lambda^{9/4}\int_{\R^5}\frac{|\psi|^2}{|x|^{9/4}}\,\dd x\to-\infty
+\]
+となり，$-\Delta+V$ は下に有界でない．
+\item \emph{$\delta$ ポテンシャルの扱いは次元による.} 1 次元では $\alpha\delta$ は二次形式として意味をもつ（例~\ref{ex:58-delta}）．3 次元では形式有界でさえない：$\psi\in C_c^\infty(\R^3)$，$\psi(0)\ne0$ について $\psi_\lambda(x)\defeq\psi(\lambda x)$ とすると，$\lambda\to\infty$ で $\norm{\nabla\psi_\lambda}^2+\norm{\psi_\lambda}^2\to0$ だが $\psi_\lambda(0)=\psi(0)$ である．点相互作用は自己共役拡張として定義しなければならない．
 \end{enumerate}
 \end{remark}
 
 \Exercises
 
 \begin{exercise}\label{ex:58-end-robin-bound}
-定理~\ref{thm:58-robin} の $H_\alpha$ について，$\alpha<0$ ならば $e^{\alpha x}$ が固有値 $-\alpha^2$ の固有関数であり，$\alpha\ge0$ ならば $H_\alpha\ge0$ であることを示せ．
+定理~\ref{thm:58-robin} の $H_\alpha$（$\alpha\in\R$）について，$\ip\psi{H_\alpha\psi}=\norm{\psi'-\alpha\psi}^2-\alpha^2\norm\psi^2$（$\psi\in\Dom(H_\alpha)$）を示せ．これから，$\alpha<0$ のとき $H_\alpha$ の最低エネルギーは $-\alpha^2$ で，それを与える状態は $e^{\alpha x}$ の定数倍に限ることを導け．$\alpha\ge0$ ならばどうか．
 \end{exercise}
 \begin{solution}
-$\psi=e^{\alpha x}$（$\alpha<0$ で $L^2$）は $\psi'(0)=\alpha=\alpha\psi(0)$ を満たし，$-\psi''=-\alpha^2\psi$．$\alpha\ge0$ では部分積分により $\ip\psi{H_\alpha\psi}=\norm{\psi'}^2+\overline{\psi(0)}\psi'(0)=\norm{\psi'}^2+\alpha|\psi(0)|^2\ge0$．
+部分積分と境界条件から $\ip\psi{H_\alpha\psi}=\norm{\psi'}^2+\alpha|\psi(0)|^2$ で，$\alpha\ge0$ ならば $H_\alpha\ge0$ である．また
+\[
+\norm{\psi'-\alpha\psi}^2=\norm{\psi'}^2-\alpha\int_0^\infty(|\psi|^2)'\dd x+\alpha^2\norm\psi^2=\norm{\psi'}^2+\alpha|\psi(0)|^2+\alpha^2\norm\psi^2 .
+\]
+下界 $-\alpha^2$ の等号は $\psi'=\alpha\psi$，すなわち $\psi=ce^{\alpha x}$ のときに限り，$\alpha<0$ ならばこれは $\Dom(H_\alpha)$ に属する．$\alpha\ge0$ ならば，$\ip\psi{H_\alpha\psi}=0$ となるのは $\psi=0$ だけで，$\phi\in C_c^\infty(0,\infty)$ を $\phi(x/R)$ と引き伸ばすとエネルギーの期待値は $R^{-2}$ に比例して $0$ に近づく．よって下限は $0$ で，それを与える状態はない．
 \end{solution}
 
 \begin{exercise}\label{ex:58-end-trotter-matrix}
-$2\times2$ 行列 $A=\sigma_1$, $B=\sigma_3$ について，$(e^{\ii tA/n}e^{\ii tB/n})^n\to e^{\ii t(A+B)}$ を確かめよ（誤差が $O(1/n)$ であることを示せ）．
+$A,B$ を Hermite 行列，$C\defeq A+B$，$T_s\defeq e^{\ii sA}e^{\ii sB}$，$S_s\defeq e^{\ii sA/2}e^{\ii sB}e^{\ii sA/2}$ とし，$t\in\R$ を固定する．$\norm{S_{t/n}^n-e^{\ii tC}}=O(n^{-2})$ を示せ．また $T_s=e^{\ii sA/2}S_se^{-\ii sA/2}$ から $n(T_{t/n}^n-e^{\ii tC})\to\frac{\ii t}2[A,e^{\ii tC}]$ を導き，$A=\sigma_1$, $B=\sigma_3$ のときの極限を求めよ．
 \end{exercise}
 \begin{solution}
-$e^{\ii sA}e^{\ii sB}=e^{\ii s(A+B)-\frac{s^2}2[A,B]+O(s^3)}$（Baker--Campbell--Hausdorff）．$s=t/n$ として $n$ 乗すると，望遠鏡和の評価により誤差は $n\cdot O(s^2)=O(t^2/n)$．
+指数関数を展開すると $S_s=\mathbf 1+\ii sC-\frac{s^2}2C^2+O(s^3)=e^{\ii sC}+O(s^3)$．$S_s$ と $e^{\ii sC}$ はユニタリなので，望遠鏡和により $s=t/n$ での誤差は $n\cdot O(s^3)=O(n^{-2})$ である．よって $T_s^n=e^{\ii sA/2}S_s^ne^{-\ii sA/2}=e^{\ii tC}+\frac{\ii s}2[A,e^{\ii tC}]+O(n^{-2})$．
+
+$C=\sigma_1+\sigma_3$ では $C^2=2$ から $e^{\ii tC}=\cos(\sqrt2t)+\frac\ii{\sqrt2}\sin(\sqrt2t)C$ で，$[\sigma_1,C]=-2\ii\sigma_2$ なので，極限は $\frac{\ii t}{\sqrt2}\sin(\sqrt2t)\,\sigma_2$ である．一般に $0$ でないので，$T_s^n$ の誤差の次数 $n^{-1}$ は改善できない．
 \end{solution}
 
 \begin{exercise}\label{ex:58-end-delta-bound}
-例~\ref{ex:58-delta} の 1 次元 $\delta$ ポテンシャル $H_\alpha=-\frac{\dd^2}{\dd x^2}+\alpha\delta$（$\alpha\in\R$）について次を示せ．
-\begin{enumerate}
-\item $\alpha<0$ のとき，$\psi_\kappa(x)\defeq\sqrt{\kappa}\,e^{-\kappa|x|}$（$\kappa\defeq-\alpha/2>0$）は $\norm{\psi_\kappa}_{L^2}=1$ であり，$\Dom(H_\alpha)$ に属して固有方程式 $H_\alpha\psi_\kappa=-\kappa^2\psi_\kappa$ を満たす．
-\item 任意の $\psi\in H^1(\R)$ について $|\psi(0)|^2\le\norm{\psi}\norm{\psi'}$ を導き，二次形式 $\mathfrak h_\alpha(\psi,\psi)\defeq\norm{\psi'}^2+\alpha|\psi(0)|^2$ が $\alpha\ge 0$ のとき $\mathfrak h_\alpha\ge 0$，$\alpha<0$ のとき $\mathfrak h_\alpha(\psi,\psi)\ge-\frac{\alpha^2}{4}\norm{\psi}^2$ を満たすことを示せ（よって $-\kappa^2=-\frac{\alpha^2}{4}$ は $H_\alpha$ の厳密な基底エネルギーである）．
-\end{enumerate}
+二つの引力中心をもつ $H=-\frac{\dd^2}{\dd x^2}+\alpha\delta(x-\frac a2)+\alpha\delta(x+\frac a2)$（$\alpha<0$，$a>0$）を，例~\ref{ex:58-delta} と同じく KLMN の定理で定義する（$x_0=\pm\frac a2$ での条件は $\psi'(x_0+)-\psi'(x_0-)=\alpha\psi(x_0)$）．$-\kappa^2$（$\kappa>0$）が固有値であるのは，$2\kappa=|\alpha|(1+e^{-\kappa a})$（偶の固有関数）または $2\kappa=|\alpha|(1-e^{-\kappa a})$（奇の固有関数）のときに限ることを示せ．また，二つの方程式の正の解の数を調べ，偶の状態のエネルギーが $-\frac{\alpha^2}4$ より低いことを示せ．
 \end{exercise}
 \begin{solution}
-(1) $\norm{\psi_\kappa}^2=2\kappa\int_0^\infty e^{-2\kappa x}\dd x=1$ である．$\psi_\kappa$ は原点で連続，$\psi_\kappa\in H^1(\R)\cap H^2(\R\setminus\{0\})$ であり，$\psi_\kappa'(0^+)-\psi_\kappa'(0^-)=-\kappa^{3/2}-\kappa^{3/2}=-2\kappa\sqrt{\kappa}=\alpha\psi_\kappa(0)$ を満たすため $\psi_\kappa\in\Dom(H_\alpha)$ である．$x\ne 0$ 上で $-\psi_\kappa''=-\kappa^2\psi_\kappa$ なので $H_\alpha\psi_\kappa=-\kappa^2\psi_\kappa$ となる．
-(2) $\psi\in H^1(\R)$ は遠方で $0$ に収束するので $|\psi(0)|^2=-\int_0^\infty(|\psi|^2)'\dd x=-2\operatorname{Re}\int_0^\infty\bar\psi\psi'\dd x\le 2\norm{\psi}_{L^2(0,\infty)}\norm{\psi'}_{L^2(0,\infty)}$，同様に $(-\infty,0)$ でも $|\psi(0)|^2\le 2\norm{\psi}_{L^2(-\infty,0)}\norm{\psi'}_{L^2(-\infty,0)}$ が成り立つ．両辺を足して Cauchy--Schwarz の不等式を用いると
-\[
-2|\psi(0)|^2\le 2\bigl(\norm{\psi}_{L^2(0,\infty)}^2+\norm{\psi}_{L^2(-\infty,0)}^2\bigr)^{1/2}\bigl(\norm{\psi'}_{L^2(0,\infty)}^2+\norm{\psi'}_{L^2(-\infty,0)}^2\bigr)^{1/2}=2\norm{\psi}\norm{\psi'},
-\]
-すなわち $|\psi(0)|^2\le\norm{\psi}\norm{\psi'}$ を得る．$\alpha\ge 0$ なら $\mathfrak h_\alpha(\psi,\psi)\ge 0$ は明らか．$\alpha<0$ なら $\mathfrak h_\alpha(\psi,\psi)\ge\norm{\psi'}^2-|\alpha|\norm{\psi}\norm{\psi'}=\bigl(\norm{\psi'}-\frac{|\alpha|}{2}\norm{\psi}\bigr)^2-\frac{\alpha^2}{4}\norm{\psi}^2\ge-\frac{\alpha^2}{4}\norm{\psi}^2$ である．
+$x\ne\pm\frac a2$ で $\psi''=\kappa^2\psi$ を満たす連続な $L^2$ 関数は，$\pm\frac a2$ での値で決まるので，$\psi=c_1e^{-\kappa|x-a/2|}+c_2e^{-\kappa|x+a/2|}$ と書ける．$\pm\frac a2$ での条件は $2\kappa c_1=|\alpha|(c_1+c_2e^{-\kappa a})$，$2\kappa c_2=|\alpha|(c_2+c_1e^{-\kappa a})$ で，和と差をとれば $c_1=\pm c_2$ と二つの式を得る．
+
+$f_\pm(\kappa)\defeq2\kappa-|\alpha|(1\pm e^{-\kappa a})$ とおく．$f_+$ は狭義単調増加で $f_+(\frac{|\alpha|}2)<0$ なので，零点はただ一つで $\frac{|\alpha|}2$ より大きい．$f_-$ は狭義凸で $f_-(0)=0$，$f_-'(0)=2-|\alpha|a$ なので，正の零点は $|\alpha|a>2$ のときだけ，ただ一つある．電子が二つの中心に広がると，中心が一つのとき（例~\ref{ex:58-delta}）よりエネルギーが下がる．化学結合の簡単な模型である．
 \end{solution}
 
 \begin{exercise}\label{ex:58-end-inverse-square}
-$\R^3$ 上の逆二乗ポテンシャル $V_\gamma(x)\defeq\gamma/|x|^2$（$\gamma\in\R$）を考える．
-\begin{enumerate}
-\item $\gamma\ne 0$ のとき $V_\gamma\notin L^2(\R^3)+L^\infty(\R^3)$（したがって命題~\ref{prop:58-l2-linf} は直接適用できない）ことを示せ．
-\item 3 次元の Hardy の不等式 $\int_{\R^3}\frac{|\psi(x)|^2}{|x|^2}\dd x\le 4\int_{\R^3}|\nabla\psi(x)|^2\dd x$（$\psi\in H^1(\R^3)$，\chref{ch:59} 定理~\ref{thm:59-hardy}）を用いて，$-\frac14<\gamma<0$ のとき二次形式 $\mathfrak q_\gamma(\psi,\psi)\defeq\gamma\int_{\R^3}\frac{|\psi|^2}{|x|^2}\dd x$ が $H_0=-\Delta$ に対し形式限界 $a=4|\gamma|<1$ をもち KLMN の定理（定理~\ref{thm:58-klmn}）が適用できること，また $\gamma\ge 0$ のときは $\mathfrak a\le\mathfrak a+\mathfrak q_\gamma\le(1+4\gamma)\mathfrak a$ により $\mathfrak a+\mathfrak q_\gamma$ が $H^1(\R^3)$ 上の非負閉形式となり閉形式の表現定理（Friedrichs 拡張）が適用できること，したがってすべての $\gamma>-\frac14$ で形式定義域 $Q(H_\gamma)=H^1(\R^3)$ をもつ非負自己共役作用素 $H_\gamma$ が定まることを示せ．
-\item 一方，$\gamma<-\frac14$ のときは $C_c^\infty(\R^3\setminus\{0\})$ 上の二次形式 $\mathfrak h_\gamma(\psi,\psi)\defeq\int_{\R^3}\bigl(|\nabla\psi|^2+\gamma\frac{|\psi|^2}{|x|^2}\bigr)\dd x$ が下に非有界となり，KLMN の定理が適用できないことを次のように確かめよ：球対称試験関数 $\varphi_n(x)=|x|^{-1}u_n(|x|)$（$u_n(r)\defeq r^{1/2}\eta_n(r)$，$\eta_n\in C_c^\infty(0,\infty)$ は $[1/n,n]$ 上で $1$，$[1/(2n),2n]$ に台をもち，$[1/(2n),1/n]$ と $[n,2n]$ でそれぞれ定数関数 $\eta_1(nr)$ と $\eta_1(r/n)$ の形で定義）の比 $\norm{\nabla\varphi_n}^2/\int\frac{|\varphi_n|^2}{|x|^2}\dd x$ が $n\to\infty$ で $\frac14$ に収束することを示し，負のエネルギーをもつ $\varphi_n$ のスケール変換 $\psi_\lambda(x)\defeq\lambda^{3/2}\varphi_n(\lambda x)$（$\lambda\to\infty$）により $\mathfrak h_\gamma(\psi_\lambda,\psi_\lambda)\to -\infty$ となることを導け．
+$\R^3$ 上の逆二乗ポテンシャル $\gamma/|x|^2$（$0\ne\gamma\in\R$）は，原点の近くで 2 乗可積分でないので，命題~\ref{prop:58-l2-linf} を使えない．
+\begin{enumerate}[label=(\arabic*)]
+\item 3 次元の Hardy の不等式 $\int_{\R^3}\frac{|\psi(x)|^2}{|x|^2}\dd x\le 4\int_{\R^3}|\nabla\psi(x)|^2\dd x$（$\psi\in H^1(\R^3)$，後の \chref{ch:59} 定理~\ref{thm:59-hardy}）を認めて，$\gamma>-\frac14$ ならば，二次形式 $\mathfrak h_\gamma(\psi,\psi)\defeq\int_{\R^3}\bigl(|\nabla\psi|^2+\gamma\frac{|\psi|^2}{|x|^2}\bigr)\dd x$ から，形式定義域 $H^1(\R^3)$ をもつ非負自己共役作用素 $H_\gamma$ が定まることを示せ（$-\frac14<\gamma<0$ では定理~\ref{thm:58-klmn}，$\gamma\ge0$ では \chref{ch:12} 注意~\ref{rem:12-closed-form} を用いる）．
+\item $\gamma<-\frac14$ ならば，$\mathfrak h_\gamma$ は $C_c^\infty(\R^3\setminus\{0\})$ 上で下に有界でないことを，次の順に示せ．$1$ の近くで $\chi=1$ となる実数値の $\chi\in C_c^\infty((\frac12,2))$ をとり，$\eta_n(r)$ を，$r\le\frac1n$ で $\chi(nr)$，$\frac1n\le r\le n$ で $1$，$r\ge n$ で $\chi(r/n)$ とし，$\varphi_n(x)\defeq|x|^{-1/2}\eta_n(|x|)$ とおく．$\norm{\nabla\varphi_n}^2/\int\frac{|\varphi_n|^2}{|x|^2}\dd x\to\frac14$（$n\to\infty$）を示し，次に $\psi_\lambda(x)\defeq\lambda^{3/2}\varphi_n(\lambda x)$ について $\lambda\to\infty$ とせよ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) $V_\gamma\in L^2(\R^3)+L^\infty(\R^3)$ ならば単位球 $B_1$ 上で $V_\gamma\in L^2(B_1)$ となるはずだが，$\int_{B_1}|x|^{-4}\dd x=4\pi\int_0^1 r^{-2}\dd r=\infty$ より不可能である．
-(2) Hardy の不等式より $|\mathfrak q_\gamma(\psi,\psi)|\le 4|\gamma|\norm{\nabla\psi}^2=4|\gamma|\mathfrak a(\psi,\psi)$ が成り立つ．$-\frac14<\gamma<0$ のときは形式限界 $a=4|\gamma|<1$（$b=0$）かつ $\mathfrak a+\mathfrak q_\gamma\ge(1-4|\gamma|)\mathfrak a\ge 0$ であるため，KLMN の定理（定理~\ref{thm:58-klmn}）により $Q(H_\gamma)=H^1(\R^3)$ をもつ非負自己共役作用素 $H_\gamma$ が定まる（なお $\gamma\ge\frac14$ では (3) の最良定数 $4$ より形式限界 $<1$ は成り立たない）．一方，$\gamma\ge 0$ のときは $\mathfrak q_\gamma\ge 0$ かつ $\mathfrak a\le\mathfrak a+\mathfrak q_\gamma\le(1+4\gamma)\mathfrak a$ により $\mathfrak a+\mathfrak q_\gamma$ の形式ノルムは $H^1(\R^3)$ ノルムと同値で非負閉形式となるから，閉形式の表現定理（Friedrichs 拡張）により同じく $Q(H_\gamma)=H^1(\R^3)$ をもつ非負自己共役作用素 $H_\gamma$ が定まる．
-(3) 球対称関数 $\varphi_n(r)=r^{-1}u_n(r)$（$u_n\in C_c^\infty(0,\infty)$）について部分積分より $\int_{\R^3}|\nabla\varphi_n|^2\dd x=4\pi\int_0^\infty |u_n'(r)|^2\dd r$，また $\int_{\R^3}\frac{|\varphi_n|^2}{|x|^2}\dd x=4\pi\int_0^\infty\frac{|u_n(r)|^2}{r^2}\dd r$ である．$u_n(r)=r^{1/2}\eta_n(r)$ を代入すると $u_n'=\frac12 r^{-1/2}\eta_n+r^{1/2}\eta_n'$ であり，交差項 $\int_0^\infty \eta_n\eta_n'\dd r=\frac12[\eta_n^2]_0^\infty=0$ が消えるため，
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathfrak a(\psi,\psi)\defeq\norm{\nabla\psi}^2$ とする．$-\frac14<\gamma<0$ では，Hardy の不等式により摂動項の絶対値は $4|\gamma|\mathfrak a(\psi,\psi)$ 以下で，$4|\gamma|<1$ なので KLMN の定理が使え，$\mathfrak h_\gamma\ge(1-4|\gamma|)\mathfrak a\ge0$ である．$\gamma\ge0$ では $\mathfrak a\le\mathfrak h_\gamma\le(1+4\gamma)\mathfrak a$ なので，$\mathfrak h_\gamma(\psi,\psi)+\norm\psi^2$ のノルムは $H^1(\R^3)$ のノルムと同値で，$\mathfrak h_\gamma$ は非負の閉形式である．
+\item $u_n(r)\defeq r^{1/2}\eta_n(r)$ とおくと $\varphi_n=u_n(|x|)/|x|$ で，部分積分により
 \[
-\int_0^\infty |u_n'(r)|^2\dd r=\frac14\int_0^\infty\frac{\eta_n(r)^2}{r}\dd r+\int_0^\infty r|\eta_n'(r)|^2\dd r.
+\int|\nabla\varphi_n|^2\dd x=4\pi\int_0^\infty|u_n'|^2\dd r,\quad\int\frac{|\varphi_n|^2}{|x|^2}\dd x=4\pi\int_0^\infty\frac{\eta_n^2}r\dd r
 \]
-$\int_0^\infty r|\eta_n'(r)|^2\dd r$ は伸縮 $r\mapsto c r$ で不変なため $n$ によらない定数 $C<\infty$ であり，一方 $\int_0^\infty\frac{|u_n(r)|^2}{r^2}\dd r=\int_0^\infty\frac{\eta_n(r)^2}{r}\dd r\ge\int_{1/n}^n\frac{\dd r}{r}=2\log n\to\infty$ である．よって $\norm{\nabla\varphi_n}^2/\int\frac{|\varphi_n|^2}{|x|^2}\dd x\to\frac14$（$n\to\infty$）となる．$\gamma<-\frac14$ ならば十分大きい $n$ で $\mathfrak h_\gamma(\varphi_n,\varphi_n)<0$ が得られ，$\psi_\lambda(x)=\lambda^{3/2}\varphi_n(\lambda x)$（$\norm{\psi_\lambda}=\norm{\varphi_n}$）に対し $\mathfrak h_\gamma(\psi_\lambda,\psi_\lambda)=\lambda^2\mathfrak h_\gamma(\varphi_n,\varphi_n)\to -\infty$（$\lambda\to\infty$）となる．
+である．$u_n'=\frac12r^{-1/2}\eta_n+r^{1/2}\eta_n'$ の交差項の積分は $\int_0^\infty\eta_n\eta_n'\dd r=0$ なので
+\[
+\int_0^\infty|u_n'|^2\dd r=\frac14\int_0^\infty\frac{\eta_n^2}r\dd r+\int_0^\infty r|\eta_n'|^2\dd r .
+\]
+$\int_0^\infty r|\eta_n'|^2\dd r$ は伸縮 $r\mapsto cr$ で不変なので $n$ によらず，$\int_0^\infty\frac{\eta_n^2}r\dd r\ge\int_{1/n}^n\frac{\dd r}r=2\log n\to\infty$ だから，比は $\frac14$ に収束する．$\gamma<-\frac14$ ならば十分大きい $n$ で $\mathfrak h_\gamma(\varphi_n,\varphi_n)<0$ となり，$\norm{\psi_\lambda}=\norm{\varphi_n}$ かつ $\mathfrak h_\gamma(\psi_\lambda,\psi_\lambda)=\lambda^2\mathfrak h_\gamma(\varphi_n,\varphi_n)\to-\infty$（$\lambda\to\infty$）．\qedhere
+\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:58-end-free-dispersion}
-定理~\ref{thm:58-free-kernel} の積分核（$n=1$，$H_0=-\frac{\dd^2}{\dd x^2}$）を用いて，初期 Gauss 波束 $\psi_0(x)\defeq(\pi s^2)^{-1/4}e^{-x^2/(2s^2)}$（$s>0$）の時間発展 $(e^{-\ii tH_0}\psi_0)(x)$ を直接計算せよ．さらに波束の幅（位置の標準偏差）が $\Delta_t Q=\frac{s}{\sqrt2}\sqrt{1+\frac{4t^2}{s^4}}$ となり，$\norm{e^{-\ii tH_0}\psi_0}_\infty=\pi^{-1/4}(s^2+4t^2/s^2)^{-1/4}$ が分散評価（$n=1$）の漸近 $\sim(4\pi|t|)^{-1/2}\norm{\psi_0}_1$ と整合することを確かめよ．
+$n=1$ とし，Gauss 波束 $\psi_0(x)\defeq(\pi s^2)^{-1/4}e^{-x^2/2s^2}$（$s>0$）の時間発展 $\psi_t\defeq e^{-\ii tH_0}\psi_0$ を求め，位置の標準偏差が $\Delta_tQ=\frac s{\sqrt2}\sqrt{1+\frac{4t^2}{s^4}}$ となることを示せ．これを $(\Delta_tQ)^2=(\Delta_0Q)^2+(2t\,\Delta_0P)^2$ と書き直し，意味を述べよ．また，$|t|\to\infty$ で $\norm{\psi_t}_\infty$ は分散評価（定理~\ref{thm:58-free-kernel}）の上界に漸近することを確かめよ．
 \end{exercise}
 \begin{solution}
-$t\ne 0$ に対し定理~\ref{thm:58-free-kernel} を適用すると
+$\hat\psi_t(\xi)=e^{-\ii t\xi^2}\hat\psi_0(\xi)=(s^2/\pi)^{1/4}e^{-(s^2+2\ii t)\xi^2/2}$ で，$e^{-z\xi^2/2}$（$\operatorname{Re}z>0$）の逆 Fourier 変換は $z^{-1/2}e^{-x^2/2z}$ だから
 \[
-(e^{-\ii tH_0}\psi_0)(x)=\frac{(\pi s^2)^{-1/4}}{\sqrt{4\pi\ii t}}\int_\R\exp\Bigl(-A y^2-\frac{\ii x}{2t}y+\frac{\ii x^2}{4t}\Bigr)\dd y,\qquad A\defeq\frac{1}{2s^2}-\frac{\ii}{4t}=\frac{s^2+2\ii t}{4\ii ts^2}.
+\psi_t(x)=(\pi s^2)^{-1/4}\Bigl(1+\frac{2\ii t}{s^2}\Bigr)^{-1/2}\exp\Bigl(-\frac{x^2}{2(s^2+2\ii t)}\Bigr).
 \]
-$\operatorname{Re}A=\frac{1}{2s^2}>0$ なので Gauss 積分 $\int_\R e^{-Ay^2+By}\dd y=\sqrt{\frac{\pi}{A}}e^{B^2/(4A)}$（$B=-\frac{\ii x}{2t}$）を実行すると，指数部は
+$s_t\defeq s\sqrt{1+4t^2/s^4}$ とおくと $|\psi_t(x)|^2=(\pi s_t^2)^{-1/2}e^{-x^2/s_t^2}$ なので，$\Delta_tQ=s_t/\sqrt2$．$\Delta_0P=\frac1{\sqrt2s}$ から $\frac{s_t^2}2=\frac{s^2}2+\frac{2t^2}{s^2}=(\Delta_0Q)^2+(2t\,\Delta_0P)^2$．$2m=1$ では速度は $2P$ なので，第 2 項は初めの速度のばらつきによる広がりである．
+
+また $\norm{\psi_0}_1=(4\pi)^{1/4}s^{1/2}$ から，$|t|\to\infty$ で
 \[
-\frac{-x^2/(4t^2)}{4\cdot(s^2+2\ii t)/(4\ii t s^2)}+\frac{\ii x^2}{4t}=\frac{\ii x^2}{4t}\left(-\frac{s^2}{s^2+2\ii t}+1\right)=-\frac{x^2}{2(s^2+2\ii t)}
+\norm{\psi_t}_\infty=(\pi s_t^2)^{-1/4}\sim(4\pi t^2/s^2)^{-1/4}=(4\pi|t|)^{-1/2}\norm{\psi_0}_1 .\qedhere
 \]
-となり，前因子は $(4\ii t A)^{-1/2}=(1+\frac{2\ii t}{s^2})^{-1/2}$ ゆえ
-\[
-(e^{-\ii tH_0}\psi_0)(x)=(\pi s^2)^{-1/4}\Bigl(1+\frac{2\ii t}{s^2}\Bigr)^{-1/2}\exp\Bigl(-\frac{x^2}{2(s^2+2\ii t)}\Bigr)
-\]
-を得る．$s_t\defeq s\sqrt{1+4t^2/s^4}$ とおけば $\operatorname{Re}\frac{1}{s^2+2\ii t}=\frac{s^2}{s^4+4t^2}=\frac{1}{s_t^2}$ なので確率密度は $|(e^{-\ii tH_0}\psi_0)(x)|^2=(\pi s_t^2)^{-1/2}e^{-x^2/s_t^2}$ となり，平均 $0$，分散 $s_t^2/2$ から $\Delta_t Q=s_t/\sqrt2=\frac{s}{\sqrt2}\sqrt{1+4t^2/s^4}$ である．また $\norm{e^{-\ii tH_0}\psi_0}_\infty=(\pi s_t^2)^{-1/4}=\pi^{-1/4}(s^2+4t^2/s^2)^{-1/4}$ であり，$\norm{\psi_0}_1=(\pi s^2)^{-1/4}\sqrt{2\pi}s=(4\pi)^{1/4}s^{1/2}$ を用いた分散評価 $(4\pi|t|)^{-1/2}\norm{\psi_0}_1=(4\pi)^{-1/4}s^{1/2}|t|^{-1/2}$ が $|t|\to\infty$ の主要漸近形 $(\pi\cdot 4t^2/s^2)^{-1/4}$ と完全に一致する．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{Q01}（主）：自由 Schrödinger 作用素，Kato--Rellich，Kato の定理，KLMN，Trotter，Feynman--Kac（加藤クラス）．
-\item \cite{Q13}：加藤の仕事．\cite{Q06}：自己共役拡張と点相互作用（\RLabel{引用}）．\cite{M19}, \cite{M12}：自己共役作用素．\cite{M09}：Brown 運動と Feynman--Kac（\RLabel{引用}）．
+\item \cite{Q01}（主）：自由 Schrödinger 作用素（7.2--7.3 節），Trotter の積公式（5.3 節），Kato--Rellich（6.1 節）と KLMN（6.5 節），1 粒子（10.1 節）と多粒子（11.1 節）の自己共役性．
+\item \cite{Q13}：Kato の定理とその後の発展（7 節），加藤クラス（9 節），Trotter の積公式（18 節）．\cite{Q06}：半直線と区間の自己共役拡張（6 節）．\cite{M19}：Kato--Rellich と Coulomb ポテンシャル（5.5 節）．\cite{M12}：二次形式，Friedrichs 拡張，Hardy の不等式（第 3 章）．\cite{M09}：有界連続な場合の Feynman--Kac の公式の，熱方程式による証明（9.4 節）．
 \item 併読を勧める標準的な教科書：\cite{B01}, \cite{B02}, \cite{B47}, \cite{B57}, \cite{B58}．
 \end{itemize}
