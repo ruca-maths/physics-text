@@ -3531,3 +3531,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Yang（1952），Duminil-Copin--Tassion（2016）は書誌だけ確認．B21, B22, B48, B65 の内容は未確認．`ex:51-end-counter-fkg` はラベル名と内容が合わない（他章からの参照はない）．`ch74/s00` は本章の表を「統一対照表」と呼ぶ
 - **次セッション開始地点**: `ch53` の Agent 2 から開始
+
+### Batch 175: `ch53/s00.tex`〜`s03.tex`・`s07.tex`・`s99.tex`（非平衡統計力学 I．Gemini の後の再校閲（著者の指示））【ch53 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch53`）
+- **Open Issues (ch53)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2542413（`review/claude-ch51` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch53_kinetic_theory_nonequilibrium.tex`)**: 略解込み（15 ページ）・略解なし（14 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 19 行；`s01`: 55 行，labels 4；`s02`: 201 行，labels 10；`s03`: 37 行，labels 3；`s07`: 60 行，labels 5；`s99`: 113 行，labels 6）
+- **主な修正**: `prop:53-maxwellian`：T08 に衝突不変量の特徴づけの証明はない → 本文で証明／`prop:53-euler-ce`(3)：意味の通らない証明を計算に替え，線形化衝突作用素の核を証明し，可解性は Hilbert 1912・Grad 1963 を示した．(2) は H 定理の証明を経由／`thm:53-h-theorem`：減衰の仮定／`thm:53-lanford`：収束の意味（速度は試験関数で平均，$x_i\ne x_j$ で局所一様）と一様評価を T08 定理 6・8 に合わせた／$k$ 回の衝突を含む項が $(Ct)^k$／経験分布の収束を証明／長時間の導出は Deng--Hani--Ma（Ann. of Math. 受理）を引用し，【未解決】は大きい初期値の大域正則解に／`hyp:53-past-hypothesis`：「その巨視状態の中で典型的」／$S_B$ と $H$ の関係，体積比較の根拠／`ex:53-end-vlasov-conservation`(1)：仮定／図 2 点：(a) と (b) を同じ衝突にそろえ，中心間のベクトルを $\varepsilon\omega$ に／`ex:53-end-local-maxwellian`，`ex:53-end-counter-bbgky-typicality` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch91/s04`・`s05` の未解決問題の記述を長時間導出の受理に合わせた．`ex:53-s8-ornstein-uhlenbeck` を `ch53b/s99` へ移した．Hilbert，Grad の原論文の本文と B20, B63, B83 の内容は未確認
+- **次セッション開始地点**: `ch53b`（Batch 176）へ
+
+### Batch 176: `ch53b/s00.tex`・`ch53/s04.tex`〜`s06.tex`・`ch53/s08.tex`・`ch53b/s99.tex`・`parts/part3_summary.tex`（非平衡統計力学 II と第 3 部のまとめ．Gemini の後の再校閲（著者の指示））【ch53b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch53b`）
+- **Open Issues (ch53b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2542413（`review/claude-ch51` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch53b_stochastic_thermodynamics_linear_response.tex`)**: 略解込み（17 ページ）・略解なし（15 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 11 行；`ch53/s04`: 72 行，labels 8；`ch53/s05`: 129 行，labels 7；`ch53/s06`: 127 行，labels 8；`ch53/s08`: 121 行，labels 7；`s99`: 143 行，labels 7；`parts/part3_summary`: 35 行）．新設ラベル：`rem:53-dissipation`，`eq:53-uniformization`
+- **主な修正**: `def:53-path-entropy`：熱に外力の仕事が含まれず，エントロピー生成が恒等的に 0 だった／`cor:53-convergence`：引用 → 一様化と `ch10` の定理で証明／`cor:53-gallavotti-cohen`：不要な仮定を除き，大偏差原理の仮定が常に成り立つことを Perron--Frobenius と Gärtner--Ellis で証明／Anosov 系の結果と van Kampen の批判は T15 にない → 原論文と，抜けていた仮定を示した／`thm:53-onsager-casimir` の後の，詳細つり合いのない場合の応答関数の主張：根拠がないので削除／`thm:53-fp-entropy`：$\pi_\beta$ の仮定／`ex:53-end-counter-jarzynski-fluctuation`(2) の略解／因果性と散逸の注意 → 追加／`part3_summary`：証明していない結果の言い方，表の幅／図 2 点：面積の等しい密度，レート関数の対称性／`ex:53-end-two-state`，`ex:53-s8-ornstein-uhlenbeck` を差し替え
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch52/s07` が Crooks の関係の典拠に挙げる T07 には Crooks の名がない．`part1`・`part2`・`part4_summary` の表も同じ列幅．T15 と van Kampen の論文の本文，B83 は未確認
+- **次セッション開始地点**: `ch54` の Agent 2 から開始

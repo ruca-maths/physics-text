@@ -1,2 +1,2 @@
 # Active Issues
-（Batch 173・174 完了によりクリア済み）
+（Batch 176 完了によりクリア済み）

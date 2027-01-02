@@ -1,6 +1,6 @@
 \section{Markov 過程による非平衡模型}\label{sec:53-4}
 
-本節以降，$X$ を有限集合とする．
+本節から \S\ref{sec:53-6} まで，$X$ を空でない有限集合とする．
 
 \begin{definition}[連続時間 Markov 連鎖]\label{def:53-markov}
 \index{せんいりつ@遷移率}\index{せいせいさようそ@生成作用素}\index{ますたーほうていしき@マスター方程式}\index{ていじょうぶんぷ@定常分布}%
@@ -15,52 +15,58 @@
 定常分布は存在する．$w$ が\textbf{既約}（任意の $x,y$ について $x=x_0,x_1,\dots,x_k=y$ で $w(x_{i-1},x_i)>0$ となる列がある）ならば，定常分布は一意で，すべての $x$ で $\pi(x)>0$ である．
 \end{proposition}
 \begin{proof}
-\emph{存在.} $e^{tL}$ は確率行列（成分が非負で行和 $1$）である：$\lambda_{\max}\defeq\max_x\lambda(x)$ とおき，単位行列を $I$，全成分が $1$ の列ベクトルを $\mathbf 1$ とすると，$L+\lambda_{\max}I$ は非負行列なので $e^{tL}=e^{-t\lambda_{\max}}e^{t(L+\lambda_{\max}I)}$ は非負，$L\mathbf 1=0$ から $e^{tL}\mathbf 1=\mathbf 1$ ゆえ行和 $1$．確率分布の集合 $\Delta$ はコンパクト凸集合で，$\bar p_T\defeq\frac1T\int_0^Tp_0e^{tL}\dd t\in\Delta$ の集積点 $\pi$ をとると，$\bar p_TL=\frac1T(p_0e^{TL}-p_0)\to0$ から $\pi L=0$．
-\emph{正値性.} $\pi(x)=0$ となる $x$ があるとする．$0=(\pi L)(x)=\sum_{y\ne x}\pi(y)w(y,x)-\pi(x)\lambda(x)=\sum_{y\ne x}\pi(y)w(y,x)$ から，$w(y,x)>0$ ならば $\pi(y)=0$．既約性から $x$ に到達するすべての状態（すなわちすべての状態）で $\pi=0$ となり矛盾．
-\emph{一意性.} 定常分布 $\pi_1\ne\pi_2$ があれば，$\pi_1-\pi_2$ は和 $0$ の $L$ の左零ベクトルで，$t\in\R$ について $\pi_1+t(\pi_1-\pi_2)$ も（確率分布である限り）定常分布である．$t$ を大きくして，ある成分が初めて $0$ になる点をとると，正値性に反する．
+$\Lambda>\max_x\lambda(x)$ をとり，$P\defeq I+\Lambda^{-1}L$ とおく．$P$ は対角成分が正の推移行列（\chref{ch:10} 定義~\ref{def:10-markov}）で，
+\begin{equation}\label{eq:53-uniformization}
+e^{tL}=e^{-\Lambda t}\sum_{n=0}^\infty\frac{(\Lambda t)^n}{n!}P^n\qquad(t\ge0)
+\end{equation}
+なので，$e^{tL}$ も推移行列である．$\pi L=0$ は $\pi P=\pi$ と同値である．確率ベクトル $\mu$ について $\mu_n\defeq\frac1n\sum_{k=0}^{n-1}\mu P^k$ とおくと $\mu_nP-\mu_n=\frac1n(\mu P^n-\mu)\to0$ なので，（確率ベクトルの集合はコンパクトだから）$\mu_n$ の集積点が定常分布になる．$w$ が既約ならば $P$ も既約なので，一意性と正値性は \chref{ch:10} 系~\ref{cor:10-irreducible-stationary} から従う．
+\end{proof}
+
+\begin{corollary}[定常分布への収束]\label{cor:53-convergence}
+$w$ が既約ならば，定数 $C,c>0$ があって，任意の初期分布について $\sum_x|p_t(x)-\pi(x)|\le Ce^{-ct}$（$t\ge0$）が成り立つ．とくに $p_t\to\pi$（$t\to\infty$）である．また $t>0$ ではすべての $x$ で $p_t(x)>0$ である．
+\end{corollary}
+\begin{proof}
+$P$ は既約で対角成分が正なので非周期的であり，\chref{ch:10} 命題~\ref{prop:10-primitive} によりある $m$ について $P^m$ の成分はすべて正である．よって \eqref{eq:53-uniformization} から $t>0$ で $p_t=p_0e^{tL}>0$ である．また \chref{ch:10} 定理~\ref{thm:10-markov} により，$C>0$ と $r\in(0,1)$ があって，任意の初期分布について $\sum_x|(p_0P^n)(x)-\pi(x)|\le Cr^n$ となる．\eqref{eq:53-uniformization} から
+\[
+\sum_x|p_t(x)-\pi(x)|\le e^{-\Lambda t}\sum_{n=0}^\infty\frac{(\Lambda t)^n}{n!}Cr^n=Ce^{-\Lambda(1-r)t}.\qedhere
+\]
 \end{proof}
 
 \begin{definition}[詳細つり合い]\label{def:53-detailed-balance}
 \index{しょうさいつりあい@詳細つり合い}%
-確率分布 $\pi$ について $\pi(x)w(x,y)=\pi(y)w(y,x)$（すべての $x\ne y$）が成り立つとき，$w$ は $\pi$ について\textbf{詳細つり合い}（可逆性）を満たすという．このとき $\pi$ は定常分布である（マスター方程式の右辺の各項が $0$）．$\pi(x)\propto e^{-\beta E(x)}$ について詳細つり合いを満たす Markov 連鎖は，温度 $\beta^{-1}$ の熱浴に接した系の模型であり，例えば $w(x,y)=c(x,y)e^{-\beta(E(y)-E(x))/2}$（$c$ は対称）がその例である．
+確率分布 $\pi$ について $\pi(x)w(x,y)=\pi(y)w(y,x)$（すべての $x\ne y$）が成り立つとき，$w$ は $\pi$ について\textbf{詳細つり合い}（可逆性）を満たすという．このとき $\pi$ は定常分布である（マスター方程式の右辺の各項が $0$）．$\pi(x)\propto e^{-\beta E(x)}$ について詳細つり合いを満たす Markov 連鎖は，温度 $\beta^{-1}$ の熱浴に接した系の模型であり，たとえば $w(x,y)=c(x,y)e^{-\beta(E(y)-E(x))/2}$（$c$ は対称）がこれにあたる．
 \end{definition}
 
 \begin{theorem}[相対エントロピーの単調減少]\label{thm:53-relative-entropy-decay}
-$\pi$ を定常分布で $\pi>0$ とし，$p_t$ をマスター方程式の解で $p_t>0$ とする．相対エントロピー $D(p_t\|\pi)\defeq\sum_xp_t(x)\log\frac{p_t(x)}{\pi(x)}$（\chref{ch:49} 定義~\ref{def:49-relative-entropy}）について
+$\pi$ を定常分布で $\pi>0$ とし，$p_t$ をマスター方程式の解で $p_t>0$ とする（既約ならば $t>0$ で成り立つ；系~\ref{cor:53-convergence}）．相対エントロピー $H(p_t\mid\pi)=\sum_xp_t(x)\log\frac{p_t(x)}{\pi(x)}$（\chref{ch:49} 定義~\ref{def:49-relative-entropy}）について
 \[
-\frac{\dd}{\dd t}D(p_t\,\|\,\pi)\le0 .
+\frac{\dd}{\dd t}H(p_t\mid\pi)\le0 .
 \]
 \end{theorem}
 \begin{proof}
-$r\defeq p_t/\pi$ とおく．$\sum_y\frac{\dd p_t(y)}{\dd t}=0$ に注意すると
+$r\defeq p_t/\pi$ とおく．$\sum_y\frac{\dd p_t(y)}{\dd t}=0$ なので
 \begin{align*}
-\frac{\dd}{\dd t}D&=\sum_y\frac{\dd p_t(y)}{\dd t}\log r(y)\\
+\frac{\dd}{\dd t}H(p_t\mid\pi)&=\sum_y\frac{\dd p_t(y)}{\dd t}\log r(y)\\
 &=\sum_{x\ne y}p_t(x)w(x,y)\bigl(\log r(y)-\log r(x)\bigr)\\
 &=\sum_{x\ne y}\pi(x)w(x,y)\,r(x)\log\frac{r(y)}{r(x)} .
 \end{align*}
 $\log u\le u-1$ から $r(x)\log\frac{r(y)}{r(x)}\le r(y)-r(x)$．よって
 \begin{align*}
-\frac{\dd}{\dd t}D&\le\sum_y r(y)\sum_{x\ne y}\pi(x)w(x,y)-\sum_x\pi(x)r(x)\lambda(x)\\
+\frac{\dd}{\dd t}H(p_t\mid\pi)&\le\sum_y r(y)\sum_{x\ne y}\pi(x)w(x,y)-\sum_x\pi(x)r(x)\lambda(x)\\
 &=\sum_yr(y)\pi(y)\lambda(y)-\sum_x\pi(x)r(x)\lambda(x)=0,
 \end{align*}
 ここで定常性 $\sum_{x\ne y}\pi(x)w(x,y)=\pi(y)\lambda(y)$ を用いた．
 \end{proof}
 
-\begin{corollary}[定常分布への収束]\label{cor:53-convergence}
-既約ならば，任意の初期分布について $p_t\to\pi$（$t\to\infty$）．
-\end{corollary}
-\begin{proof}
-\RLabel{引用}\cite{T15}．（Perron--Frobenius の定理により $L$ の $0$ 以外の固有値の実部は負であることから従う．）
-\end{proof}
-
 \begin{remark}[非平衡定常状態]
-詳細つり合いを満たさない定常分布は\textbf{非平衡定常状態}であり，定常的な確率流 $J(x,y)\defeq\pi(x)w(x,y)-\pi(y)w(y,x)\ne0$ が存在する（例えば二つの異なる温度の熱浴に接した系）．定理~\ref{thm:53-relative-entropy-decay} は詳細つり合いを仮定せずに成り立ち，非平衡定常状態への緩和も記述する．
+\index{ひへいこうていじょうじょうたい@非平衡定常状態}%
+定常分布 $\pi$ について詳細つり合いが成り立たないとき，定常状態を\textbf{非平衡定常状態}という．このときある $x\ne y$ で確率流 $J(x,y)\defeq\pi(x)w(x,y)-\pi(y)w(y,x)$ が $0$ でない．定理~\ref{thm:53-relative-entropy-decay} は詳細つり合いを仮定しないので，非平衡定常状態への緩和にも使える．
 \end{remark}
 
-\begin{example}[2 状態 Markov 連鎖の緩和と相対エントロピー減衰]\label{ex:53-two-state-markov}
-状態空間 $X=\{0,1\}$ にエネルギー $E(0)=0$，$E(1)=\Delta>0$ を与え，遷移率を $w(0,1)=\gamma e^{-\beta\Delta/2}$，$w(1,0)=\gamma e^{\beta\Delta/2}$（$\gamma>0$）と定めると，Gibbs 分布 $\pi(0)=(1+e^{-\beta\Delta})^{-1}$，$\pi(1)=e^{-\beta\Delta}(1+e^{-\beta\Delta})^{-1}$ について詳細つり合い $\pi(0)w(0,1)=\pi(1)w(1,0)$ が成り立つ．マスター方程式の解は緩和率 $\lambda\defeq w(0,1)+w(1,0)=2\gamma\cosh(\beta\Delta/2)$ を用いて
+\begin{example}[2 状態 Markov 連鎖の緩和]\label{ex:53-two-state-markov}
+$X=\{0,1\}$ にエネルギー $E(0)=0$，$E(1)=\Delta>0$ を与え，$w(0,1)=\gamma e^{-\beta\Delta/2}$，$w(1,0)=\gamma e^{\beta\Delta/2}$（$\gamma>0$）とすると，Gibbs 分布 $\pi(1)=1-\pi(0)=(1+e^{\beta\Delta})^{-1}$ について詳細つり合いが成り立つ．$p_t(0)=1-p_t(1)$ を代入するとマスター方程式は $\frac{\dd}{\dd t}p_t(1)=w(0,1)-\lambda p_t(1)$，$\lambda\defeq w(0,1)+w(1,0)=2\gamma\cosh(\beta\Delta/2)$ となり，
 \[
 p_t(1)-\pi(1)=\bigl(p_0(1)-\pi(1)\bigr)e^{-\lambda t}
 \]
-と明示的に解け，任意の初期分布から指数的に $\pi$ へ収束する（系~\ref{cor:53-convergence}）．また相対エントロピー $D(p_t\,\|\,\pi)$ も $\frac{\dd}{\dd t}D(p_t\,\|\,\pi)\le 0$（定理~\ref{thm:53-relative-entropy-decay}）に従って $0$ へ単調減少する．なお，連続状態空間 $\R$ 上の過減衰 Langevin 過程に対する Jarzynski 等式および Ornstein--Uhlenbeck 過程の総合例は，必要な理論が揃う \S\ref{sec:53-5}（例~\ref{ex:53-moving-trap-jarzynski}）および \S\ref{sec:53-8}（例~\ref{ex:53-ou-fdt-convergence}）で扱う．
+である．緩和の速さ $\lambda$ は初期分布によらない．
 \end{example}

@@ -1,12 +1,16 @@
 \section{線形応答と揺動散逸関係}\label{sec:53-6}
 
-本節では \S\ref{sec:53-4} の連続時間 Markov 連鎖の枠組みに戻り，$w$ が $\pi(x)\propto e^{-\beta E(x)}$ について詳細つり合いを満たす既約な Markov 連鎖とし，$\ell^2(\pi)$ の内積を $\langle f,g\rangle_\pi\defeq\sum_x\pi(x)f(x)g(x)$ とする．
+連続時間の Markov 連鎖（\S\ref{sec:53-4}）に戻る．$w$ を $\pi(x)\propto e^{-\beta E(x)}$ について詳細つり合いを満たす既約な遷移率とし，$\ell^2(\pi)$ の内積を $\langle f,g\rangle_\pi\defeq\sum_x\pi(x)f(x)g(x)$ とする．
 
 \begin{lemma}[Dirichlet 形式]\label{lem:53-dirichlet}
-$\langle f,Lg\rangle_\pi=-\frac12\sum_{x\ne y}\pi(x)w(x,y)\bigl(f(y)-f(x)\bigr)\bigl(g(y)-g(x)\bigr)$．特に $L$ は $\ell^2(\pi)$ 上で自己共役かつ非正である．
+すべての $f,g\colon X\to\R$ について
+\[
+\langle f,Lg\rangle_\pi=-\frac12\sum_{x\ne y}\pi(x)w(x,y)\bigl(f(y)-f(x)\bigr)\bigl(g(y)-g(x)\bigr).
+\]
+とくに $L$ は $\ell^2(\pi)$ 上で自己共役かつ非正である．
 \end{lemma}
 \begin{proof}
-$\langle f,Lg\rangle_\pi=\sum_{x\ne y}\pi(x)w(x,y)f(x)(g(y)-g(x))$．$x$ と $y$ を入れ替え，$\pi(x)w(x,y)=\pi(y)w(y,x)$ を用いると $=-\sum_{x\ne y}\pi(x)w(x,y)f(y)(g(y)-g(x))$．二つの表示を平均する．
+$\langle f,Lg\rangle_\pi=\sum_{x\ne y}\pi(x)w(x,y)f(x)(g(y)-g(x))$．$x$ と $y$ を入れ替え，$\pi(x)w(x,y)=\pi(y)w(y,x)$ を用いると，これは $-\sum_{x\ne y}\pi(x)w(x,y)f(y)(g(y)-g(x))$ に等しい．二つの表示を平均して主張を得る．
 \end{proof}
 
 \begin{definition}[外場による摂動]\label{def:53-perturbation}
@@ -18,6 +22,7 @@ w_{h(t)}(x,y)\defeq w(x,y)\,e^{\beta h(t)(A(y)-A(x))/2}
 \end{definition}
 
 \begin{theorem}[揺動散逸関係]\label{thm:53-fdt}
+\index{ようどうさんいつかんけい@揺動散逸関係}\index{おうとうかんすう@応答関数}%
 初期分布を $\pi$ とし，摂動された時間発展の分布を $p_t$ とする．観測量 $B$ について
 \[
 \mathbb E_{p_t}[B]-\mathbb E_\pi[B]=\int_0^tR_{BA}(t-s)h(s)\,\dd s+O\bigl(\|h\|_\infty^2\bigr)\qquad(t\text{ は有界区間内}),
@@ -29,7 +34,7 @@ R_{BA}(t)=-\beta\frac{\dd}{\dd t}C_{AB}(t)\quad(t>0)
 と表される．
 \end{theorem}
 \begin{proof}
-$h$ は有界可測なので，$p_t$ は積分方程式 $p_t=\pi+\int_0^tp_sL_{h(s)}\,\dd s$ の一意な絶対連続解（ほとんど至る所で $\frac{\dd}{\dd t}p_t=p_tL_{h(t)}$）として定まる．よって $s\mapsto p_se^{(t-s)L}$ も絶対連続で，ほとんど至る所 $\frac{\dd}{\dd s}\bigl(p_se^{(t-s)L}\bigr)=p_s(L_{h(s)}-L)e^{(t-s)L}$ を満たす．これを $0$ から $t$ まで積分し（\chref{ch:08} 定理~\ref{thm:08-ftc2}），$\pi e^{tL}=\pi$ を用いると（Duhamel の公式）
+$L_{h(s)}$ は $s$ について可測で有界なので，$p_t$ は積分方程式 $p_t=\pi+\int_0^tp_sL_{h(s)}\,\dd s$ の一意な絶対連続解（ほとんどいたるところ $\frac{\dd}{\dd t}p_t=p_tL_{h(t)}$）として逐次近似で定まり，有界区間上で有界である．よって $s\mapsto p_se^{(t-s)L}$ も絶対連続で，ほとんどいたるところ $\frac{\dd}{\dd s}\bigl(p_se^{(t-s)L}\bigr)=p_s(L_{h(s)}-L)e^{(t-s)L}$ を満たす．これを $0$ から $t$ まで積分し（\chref{ch:08} 定理~\ref{thm:08-ftc2}），$\pi e^{tL}=\pi$ を用いると（Duhamel の公式）
 \[
 p_t-\pi=\int_0^tp_s\bigl(L_{h(s)}-L\bigr)e^{(t-s)L}\dd s .
 \]
@@ -37,75 +42,86 @@ $L_h-L=hL'+O(h^2)$（行列ノルムで，$h$ が有界の範囲で一様）と 
 \[
 p_tB-\pi B=\int_0^th(s)\,\pi L'e^{(t-s)L}B\,\dd s+O(\|h\|_\infty^2).
 \]
-$\pi L'g=\sum_x\pi(x)(L'g)(x)=\frac\beta2\sum_{x\ne y}\pi(x)w(x,y)(A(y)-A(x))(g(y)-g(x))=-\beta\langle A,Lg\rangle_\pi$（補題~\ref{lem:53-dirichlet}）．$g=e^{uL}B$ とおくと $R_{BA}(u)=-\beta\langle A,Le^{uL}B\rangle_\pi=-\beta\frac{\dd}{\dd u}C_{AB}(u)$．
+補題~\ref{lem:53-dirichlet} から
+\[
+\pi L'g=\frac\beta2\sum_{x\ne y}\pi(x)w(x,y)\bigl(A(y)-A(x)\bigr)\bigl(g(y)-g(x)\bigr)=-\beta\langle A,Lg\rangle_\pi .
+\]
+$g=e^{uL}B$ とおくと $R_{BA}(u)=-\beta\langle A,Le^{uL}B\rangle_\pi=-\beta\frac{\dd}{\dd u}C_{AB}(u)$．
 \end{proof}
 
 \begin{corollary}[静的な揺動散逸関係]\label{cor:53-static-fdt}
 $\frac{\dd}{\dd h}\mathbb E_{\pi_h}[B]\big|_{h=0}=\beta\bigl(\mathbb E_\pi[AB]-\mathbb E_\pi[A]\mathbb E_\pi[B]\bigr)$．
 \end{corollary}
 \begin{proof}
-$\mathbb E_{\pi_h}[B]=\frac{\sum\pi Be^{\beta hA}}{\sum\pi e^{\beta hA}}$ を $h=0$ で微分する．（なお，定理~\ref{thm:53-fdt} で $h$ を定数とし $t\to\infty$ として $\int_0^\infty R_{BA}=\beta(C_{AB}(0)-C_{AB}(\infty))$，$C_{AB}(\infty)=\mathbb E_\pi A\,\mathbb E_\pi B$（系~\ref{cor:53-convergence}）を導く別導出では，既約有限 Markov 連鎖の生成作用素 $L$ が $0$ 以外の固有値にスペクトルギャップ（補題~\ref{lem:53-dirichlet} より $\ell^2(\pi)$ 上で自己共役非正で $0$ は単固有値）をもつため $\sum_x\nu(x)=0$ を満たす $\nu$ 上で $\|e^{uL}\|$ が指数減衰し，これを用いて定理~\ref{thm:53-fdt} の誤差 $O(h^2)$ が $t\ge0$ について一様であることを示すことで $t\to\infty$ と $h\to0$ の極限交換が正当化される．）
+$\mathbb E_{\pi_h}[B]=\frac{\sum\pi Be^{\beta hA}}{\sum\pi e^{\beta hA}}$ を $h=0$ で微分する．
 \end{proof}
+系~\ref{cor:53-static-fdt} の右辺は動的な応答の積分 $\int_0^\infty R_{BA}(t)\,\dd t=\beta(C_{AB}(0)-\lim_{t\to\infty}C_{AB}(t))$ に等しい（系~\ref{cor:53-convergence} から $C_{AB}(t)\to\mathbb E_\pi[A]\,\mathbb E_\pi[B]$）．
 
-\begin{remark}
-定理~\ref{thm:53-fdt} は，外場に対する応答（散逸）が平衡状態のゆらぎ（相関関数）で決まるという\textbf{揺動散逸関係}であり，Einstein の関係（拡散係数と移動度），Nyquist の定理（熱雑音と電気抵抗），久保公式（輸送係数の Green--久保公式）の原型である．連続状態空間 $\R^d$ では，Brown 運動の生成作用素 $\frac12\Delta$（\chref{ch:10} \S\ref{sec:10-7}）に外力・ポテンシャル勾配を加えた過減衰 Langevin 方程式および対応する Fokker--Planck 方程式がこの役割を担い，Gibbs 測度 $\propto e^{-\beta V(x)}$ の定常性から Einstein の関係式 $D=\mu\beta^{-1}$（$D$ は拡散係数，$\mu$ は移動度）が得られる（これについては後の \S\ref{sec:53-8} で偏微分方程式として厳密に証明する）．また，補題~\ref{lem:53-dirichlet} により $L$ は $\ell^2(\pi)$ 上で自己共役なので $C_{AB}(t)=\langle A,e^{tL}B\rangle_\pi=\langle B,e^{tL}A\rangle_\pi=C_{BA}(t)$ が成り立ち，応答関数の対称性 $R_{BA}(t)=R_{AB}(t)$（平衡近傍の線形散逸における Onsager の相反関係の有限状態 Markov 版）が従う．巨視的・現象論的な熱力学では，平衡状態の多様体（Legendre 部分多様体；\chref{ch:47} 定理~\ref{thm:47-equilibrium-legendre}）への緩和や散逸を接触 Hamilton 力学でモデル化する試みがある（\chref{ch:47} \S\ref{sec:47-5}，【仮説】）が，その背後にある線形応答とエントロピー生成（\S\ref{sec:53-5}）を微視的・確率的に与えるのが本節と前節である．一方，Hamilton 力学系や量子系での久保公式の導出では，摂動の 1 次の項が熱力学的極限で一様に正当化されるかという問題（van Kampen の批判）が残り，一般には未解決である（\RLabel{引用}\cite{T15}）．
+\begin{remark}[因果性と散逸]\label{rem:53-dissipation}
+定理~\ref{thm:53-fdt} の右辺には，時刻 $t$ より前の外場だけが入る．$R_{BA}$ とその導関数は指数的に減衰する（系~\ref{cor:53-convergence}）ので，$\chi_{BA}(\omega)\defeq\int_0^\infty R_{BA}(t)e^{\ii\omega t}\,\dd t$ は Kramers--Kronig の分散関係（\chref{ch:40b} 定理~\ref{thm:40b-kramers-kronig}）を満たす．
+
+外場を $h(t)=h_0\cos\omega t$（$\omega>0$）とすると，$h_0$ の 1 次の範囲で，$A$ の期待値の平衡値からの差は，時間がたつと $\Re(\chi_{AA}(\omega)h_0e^{-\ii\omega t})$ に近づく．エネルギーは $E-h(t)A$ なので外場が系にする仕事率の期待値は $-\dot h(t)\,\mathbb E_{p_t}[A]$ であり，その 1 周期の平均は $\frac12\omega\Im\chi_{AA}(\omega)h_0^2$ である．定理~\ref{thm:53-fdt} と部分積分から
+\[
+\Im\chi_{AA}(\omega)=\beta\omega\int_0^\infty\bigl(C_{AA}(t)-\mathbb E_\pi[A]^2\bigr)\cos\omega t\,\dd t\ge0
+\]
+となる（$C_{AA}(t)-\mathbb E_\pi[A]^2$ は，$-L$ の正の固有値 $\lambda$ についての $e^{-\lambda t}$ の非負係数の和であり，$\int_0^\infty e^{-\lambda t}\cos\omega t\,\dd t=\frac\lambda{\lambda^2+\omega^2}$）．系が外場から吸収して熱浴に散逸するエネルギーが，外場のない平衡状態のゆらぎ（時間相関）で決まる．これが\textbf{揺動散逸関係}という名前の意味である．Einstein の関係式（拡散係数と移動度；\S\ref{sec:53-8}），Nyquist の定理（熱雑音と電気抵抗），輸送係数の久保公式は同じ形をしている．
+
+Hamilton 力学系や量子系での久保公式の導出では，外場を $0$ にする極限と，熱力学的極限・長時間極限とを交換できるかという問題（van Kampen の批判，\textit{Phys.\ Norv.}\ \textbf{5} (1971), 279）が残る．極限の交換を仮定すれば Green--久保公式と Onsager の相反関係が従う（\RLabel{引用}\cite{T07} \S 5.7）が，仮定が確かめられているのは特別な模型に限られ，一般には未解決である．
 \end{remark}
 
 \subsection{Onsager--Casimir の相反定理と Green--久保公式}
 
-上の注意で述べた $\tau=\id$ の場合の自己共役性に代わり，粒子の運動量反転や磁場反転を含む一般の微視的時間反転対称性のもとで，輸送係数行列の普遍的対称性（\textbf{Onsager--Casimir の相反定理}）が成立する．
+補題~\ref{lem:53-dirichlet} により $e^{tL}$ は $\ell^2(\pi)$ 上で自己共役なので，$C_{AB}(t)=C_{BA}(t)$，したがって $R_{BA}(t)=R_{AB}(t)$ である．運動量や磁場のように時間反転で符号を変える量がある場合は，詳細つり合いを次の形に一般化すると，これに対応する対称性が得られる．
 
 \begin{theorem}[Onsager--Casimir の相反定理と Green--久保公式]\label{thm:53-onsager-casimir}
 \index{Onsagerのそうはんていり@Onsager の相反定理}\index{Green--Kuboこうしき@Green--久保公式}%
-外部パラメータ（例えば一様磁場）$\mathbf B\in\R^3$ に依存する有限状態上の既約な連続時間 Markov 連鎖族（生成作用素 $L_{\mathbf B}$，遷移率 $w_{\mathbf B}(x,y)$，一意定常分布 $\pi_{\mathbf B}(x)>0$）と状態空間の対合写像（時間反転）$\tau\colon X\to X$（$\tau^2=\id_X$）を考え，ユニタリ対合を $(Tf)(x)\defeq f(\tau x)$ とおく．任意の $x,y\in X$（$x\ne y$）について時間反転を伴う\textbf{一般化詳細つり合い条件}
+有限集合 $X$ 上の既約な連続時間 Markov 連鎖の族（遷移率 $w_{\mathbf B}$，生成作用素 $L_{\mathbf B}$，定常分布 $\pi_{\mathbf B}$）が外部パラメータ $\mathbf B\in\R^3$（たとえば一様磁場）に依存するとする．写像 $\tau\colon X\to X$（時間反転，$\tau^2=\id_X$）があって，すべての $x\ne y$ と $\mathbf B$ について\textbf{一般化された詳細つり合い}
 \[
 \pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x),\qquad \pi_{\mathbf B}(x)\,w_{\mathbf B}(x,y)=\pi_{-\mathbf B}(\tau y)\,w_{-\mathbf B}(\tau y,\tau x)
 \]
-が成り立つとする．時間反転パリティ $\varepsilon_i\in\{\pm 1\}$（$T A_i=\varepsilon_i A_i$）をもつ実観測量の組 $\{A_i\}$ に対し，揺らぎ $\tilde A_i^{\mathbf B}\defeq A_i-\mathbb E_{\pi_{\mathbf B}}[A_i]$ の時間相関 $C_{ij}(t;\mathbf B)\defeq\ip{\tilde A_i^{\mathbf B}}{\ee^{tL_{\mathbf B}}\tilde A_j^{\mathbf B}}_{\pi_{\mathbf B}}$（$t\ge 0$）と \textbf{Green--久保輸送係数行列}
+が成り立つとし，$(Tf)(x)\defeq f(\tau x)$ とおく．実数値の観測量 $A_1,\dots,A_m$ は時間反転のパリティ $\varepsilon_i\in\{\pm1\}$ をもつ（$TA_i=\varepsilon_iA_i$）とする．$\tilde A_i^{\mathbf B}\defeq A_i-\mathbb E_{\pi_{\mathbf B}}[A_i]$ の時間相関を $C_{ij}(t;\mathbf B)\defeq\ip{\tilde A_i^{\mathbf B}}{e^{tL_{\mathbf B}}\tilde A_j^{\mathbf B}}_{\pi_{\mathbf B}}$（$t\ge0$）とし，\textbf{Green--久保公式}
 \[
 L_{ij}(\mathbf B)\defeq\int_0^\infty C_{ij}(t;\mathbf B)\,\dd t
 \]
-について次が成り立つ：
-\begin{enumerate}
-\item \emph{時間反転随伴関係}：$\ell^2(\pi_{\mathbf B})$ と $\ell^2(\pi_{-\mathbf B})$ の内積に関して $(L_{\mathbf B})^*_{\pi_{\mathbf B}}=T L_{-\mathbf B} T$ かつ $(\ee^{t L_{\mathbf B}})^*_{\pi_{\mathbf B}}=T\ee^{t L_{-\mathbf B}}T$ である．
-\item \emph{Onsager--Casimir の相反関係}：
+で輸送係数を定める（系~\ref{cor:53-convergence} により $C_{ij}$ は指数的に減衰し，積分は収束する）．このとき次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item $\ell^2(\pi_{\mathbf B})$ での随伴は $(L_{\mathbf B})^*=TL_{-\mathbf B}T$，$(e^{tL_{\mathbf B}})^*=Te^{tL_{-\mathbf B}}T$ である．
+\item （\textbf{Onsager--Casimir の相反関係}）
 \[
 C_{ij}(t;\mathbf B)=\varepsilon_i\varepsilon_j\,C_{ji}(t;-\mathbf B),\qquad L_{ij}(\mathbf B)=\varepsilon_i\varepsilon_j\,L_{ji}(-\mathbf B).
 \]
-とくに $\mathbf B=\mathbf 0$ かつ共通パリティ $\varepsilon_i=\varepsilon_j$ のとき輸送係数行列は対称（$L_{ij}(\mathbf 0)=L_{ji}(\mathbf 0)$，\textbf{Onsager の相反定理}）であり，さらに任意の $c\in\R^m$ に対し $\sum_{i,j}c_i c_j L_{ij}(\mathbf 0)\ge 0$（熱力学第 2 法則のエントロピー生成非負性）を満たす．
+とくに $\varepsilon_i=\varepsilon_j$ ならば $L_{ij}(\mathbf 0)=L_{ji}(\mathbf 0)$ である（\textbf{Onsager の相反定理}）．
+\item すべての $c\in\R^m$ と $\mathbf B$ について $\sum_{i,j}c_ic_jL_{ij}(\mathbf B)\ge0$ である．
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\begin{enumerate}
-\item 任意の $f,g\in\R^X$ に対し，$\pi_{-\mathbf B}$ が $w_{-\mathbf B}$ の定常分布であることから各 $x'\in X$ で $\sum_{y'\ne x'}\pi_{-\mathbf B}(y')w_{-\mathbf B}(y',x')=\pi_{-\mathbf B}(x')\sum_{y'\ne x'}w_{-\mathbf B}(x',y')$ である．一般化詳細つり合い条件を用いて変数置換 $x'=\tau y, y'=\tau x$ を行うと，
-\begin{align*}
-\ip{f}{L_{\mathbf B}g}_{\pi_{\mathbf B}}
-&=\sum_{x\ne y}\pi_{\mathbf B}(x)w_{\mathbf B}(x,y)f(x)g(y)
- -\sum_x\pi_{\mathbf B}(x)\Bigl(\sum_{y\ne x}w_{\mathbf B}(x,y)\Bigr)f(x)g(x)\\
-&=\sum_{x'\ne y'}\pi_{-\mathbf B}(x')w_{-\mathbf B}(x',y')(Tg)(x')(Tf)(y')\\
-&\qquad -\sum_{x'}\Bigl(\sum_{y'\ne x'}\pi_{-\mathbf B}(y')w_{-\mathbf B}(y',x')\Bigr)(Tg)(x')(Tf)(x')\\
-&=\ip{Tg}{L_{-\mathbf B}(Tf)}_{\pi_{-\mathbf B}}=\ip{L_{-\mathbf B}(Tf)}{Tg}_{\pi_{-\mathbf B}}=\ip{T L_{-\mathbf B}T f}{g}_{\pi_{\mathbf B}}
-\end{align*}
-を得る（最後の等号は $\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x)$ と実内積の対称性による）．よって $\ell^2(\pi_{\mathbf B})$ から見た随伴は $T L_{-\mathbf B}T$ であり，$T^2=\id$ より指数関数 $\ee^{tL_{\mathbf B}}$ についても $(\ee^{t L_{\mathbf B}})^*_{\pi_{\mathbf B}}=T\ee^{t L_{-\mathbf B}}T$ が成り立つ（$\mathbf B$ を $-\mathbf B$ に替えた共役関係は $\ip{f}{\ee^{t L_{\mathbf B}} g}_{\pi_{\mathbf B}}=\ip{T\ee^{t L_{-\mathbf B}}Tf}{g}_{\pi_{\mathbf B}}=\ip{\ee^{t L_{-\mathbf B}}Tf}{Tg}_{\pi_{-\mathbf B}}$ である）．
-\item $\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x)$ と $T A_i=\varepsilon_i A_i$ から $\mathbb E_{\pi_{\mathbf B}}[A_i]=\varepsilon_i\mathbb E_{\pi_{-\mathbf B}}[A_i]$ であり，$T$ は定数を不変に保つため $T\tilde A_i^{\mathbf B}=\varepsilon_i A_i-\varepsilon_i\mathbb E_{\pi_{-\mathbf B}}[A_i]=\varepsilon_i\tilde A_i^{-\mathbf B}$ である（$|\varepsilon_i|=1$）．上の関係式を $f=\tilde A_i^{\mathbf B}$, $g=\tilde A_j^{\mathbf B}$ に適用すると，既約 Markov 連鎖のスペクトルギャップにより $t\to\infty$ で $C_{ij}(t;\mathbf B)$ は指数減衰して $\int_0^\infty$ が収束し，
+\begin{enumerate}[label=(\arabic*)]
+\item 随伴 $(L_{\mathbf B})^*$ の行列成分は $\pi_{\mathbf B}(y)L_{\mathbf B}(y,x)/\pi_{\mathbf B}(x)$ である．$x\ne y$ ならば，仮定からこれは $\pi_{-\mathbf B}(\tau x)w_{-\mathbf B}(\tau x,\tau y)/\pi_{-\mathbf B}(\tau x)=w_{-\mathbf B}(\tau x,\tau y)$，すなわち $TL_{-\mathbf B}T$ の成分に等しい．$\pi_{\mathbf B}$ の定常性から $(L_{\mathbf B})^*\mathbf 1=0$ であり，$TL_{-\mathbf B}T\mathbf 1=0$ でもある（ともに行和が $0$）ので，対角成分も等しい．$T^2=\id$ から指数関数についての主張も従う．
+\item $\pi_{\mathbf B}(x)=\pi_{-\mathbf B}(\tau x)$ から $\ip{Tf}{Tg}_{\pi_{\mathbf B}}=\ip fg_{\pi_{-\mathbf B}}$ であり，$\mathbb E_{\pi_{\mathbf B}}[A_i]=\varepsilon_i\mathbb E_{\pi_{-\mathbf B}}[A_i]$，したがって $T\tilde A_i^{\mathbf B}=\varepsilon_i\tilde A_i^{-\mathbf B}$ である．(1) を用いて
 \begin{align*}
 C_{ij}(t;\mathbf B)
-&=\ip{\tilde A_i^{\mathbf B}}{\ee^{tL_{\mathbf B}}\tilde A_j^{\mathbf B}}_{\pi_{\mathbf B}}
- =\ip{\ee^{t L_{-\mathbf B}}(T\tilde A_i^{\mathbf B})}{T\tilde A_j^{\mathbf B}}_{\pi_{-\mathbf B}}\\
-&=\varepsilon_i\varepsilon_j\ip{\tilde A_j^{-\mathbf B}}{\ee^{t L_{-\mathbf B}}\tilde A_i^{-\mathbf B}}_{\pi_{-\mathbf B}}
- =\varepsilon_i\varepsilon_j\,C_{ji}(t;-\mathbf B)
+&=\ip{Te^{tL_{-\mathbf B}}T\tilde A_i^{\mathbf B}}{\tilde A_j^{\mathbf B}}_{\pi_{\mathbf B}}
+ =\ip{e^{tL_{-\mathbf B}}T\tilde A_i^{\mathbf B}}{T\tilde A_j^{\mathbf B}}_{\pi_{-\mathbf B}}\\
+&=\varepsilon_i\varepsilon_j\ip{\tilde A_j^{-\mathbf B}}{e^{tL_{-\mathbf B}}\tilde A_i^{-\mathbf B}}_{\pi_{-\mathbf B}}
+ =\varepsilon_i\varepsilon_j\,C_{ji}(t;-\mathbf B).
 \end{align*}
-が得られる．$t\in[0,\infty)$ で積分すれば $L_{ij}(\mathbf B)=\varepsilon_i\varepsilon_j L_{ji}(-\mathbf B)$ が従う（定理~\ref{thm:53-fdt} により応答関数についても $R_{ji}(t;\mathbf B)=\varepsilon_i\varepsilon_j R_{ij}(t;-\mathbf B)$）．最後に $\mathbf B=\mathbf 0$, $\varepsilon_i=\varepsilon_j\eqdef\varepsilon$ とおき $F(t)\defeq\sum_i c_i\tilde A_i^{\mathbf 0}(X_t)$ と定めると定常過程の相関 $C_{FF}(t)=C_{FF}(-t)$（実際 $C_{ij}(0)=C_{ji}(0)$ と反復対称性）により，任意の $T_0>0$ で
+$t$ について積分すれば $L_{ij}$ の関係が得られる．
+\item 定常過程 $X_t$（$X_0\sim\pi_{\mathbf B}$）について $F_t\defeq\sum_ic_i\tilde A_i^{\mathbf B}(X_t)$ とおくと，$s\le t$ で $\mathbb E[F_sF_t]=\sum_{i,j}c_ic_jC_{ij}(t-s;\mathbf B)$ なので，
 \[
-0\le\frac{1}{2T_0}\mathbb E_{\pi_{\mathbf 0}}\biggl[\Bigl(\int_0^{T_0} F(t)\,\dd t\Bigr)^2\biggr]=\sum_{i,j}c_i c_j\int_0^{T_0}\Bigl(1-\frac{t}{T_0}\Bigr)C_{ij}(t;\mathbf 0)\,\dd t\xrightarrow{T_0\to\infty}\sum_{i,j}c_i c_j L_{ij}(\mathbf 0)
+0\le\frac1{2\theta}\mathbb E\biggl[\Bigl(\int_0^\theta F_t\,\dd t\Bigr)^2\biggr]=\sum_{i,j}c_ic_j\int_0^\theta\Bigl(1-\frac t\theta\Bigr)C_{ij}(t;\mathbf B)\,\dd t\xrightarrow{\theta\to\infty}\sum_{i,j}c_ic_jL_{ij}(\mathbf B)
 \]
-となる（優収束定理による極限）．よって $L(\mathbf 0)$ は半正定値である．
+である（極限は優収束定理）．\qedhere
 \end{enumerate}
 \end{proof}
+(3) は，熱力学的な力 $c_j$ による流れ $J_i=\sum_jL_{ij}c_j$ のエントロピー生成 $\sum_ic_iJ_i$ が負にならないことを表す．
 
-\begin{example}[熱電効果と磁場中 Hall 伝導度の相反性]\label{ex:53-onsager-thermoelectric}
-\begin{enumerate}
-\item \emph{熱電効果の Thomson 関係.} 電流密度 $J_e$（$\varepsilon_e=-1$）と熱流束 $J_q$（$\varepsilon_q=-1$）はともに時間反転奇であり $\mathbf B=\mathbf 0$ ゆえ定理~\ref{thm:53-onsager-casimir}(2) から $L_{eq}=L_{qe}$ が成り立つ．これから電気伝導・Seebeck 係数 $S$・Peltier 係数 $\Pi$ を結びつける第 $2$ Thomson 関係 $\Pi=TS$ が現象論的仮定なしに導かれる．
-\item \emph{磁場中の伝導度テンソル.} 外部磁場 $\mathbf B$ のもとでの電気伝導度テンソル $\sigma_{\alpha\beta}(\mathbf B)$ は電流成分の同じパリティにより $\sigma_{\alpha\beta}(\mathbf B)=\sigma_{\beta\alpha}(-\mathbf B)$ を満たし，Hall 成分 $(\sigma_{xy}-\sigma_{yx})/2$ は $\mathbf B$ の奇関数として現れる．
+\begin{example}[熱電効果と磁場中の伝導度]\label{ex:53-onsager-thermoelectric}
+\begin{enumerate}[label=(\arabic*)]
+\item 電流密度 $J_e$ と熱流束 $J_q$ はともに時間反転で符号を変えるので，$\mathbf B=\mathbf 0$ では $L_{eq}=L_{qe}$ である．温度 $T$，電位 $\phi$ の系で
+\[
+J_e=L_{ee}\Bigl(-\frac{\nabla\phi}T\Bigr)+L_{eq}\nabla\frac1T,\qquad J_q=L_{qe}\Bigl(-\frac{\nabla\phi}T\Bigr)+L_{qq}\nabla\frac1T
+\]
+と書くと，Seebeck 係数（$J_e=0$ のときの $-\nabla\phi=S\nabla T$）は $S=L_{eq}/(TL_{ee})$，Peltier 係数（$\nabla T=0$ のときの $J_q=\Pi J_e$）は $\Pi=L_{qe}/L_{ee}$ なので，Thomson の関係式 $\Pi=TS$ が得られる．
+\item 磁場中の電気伝導度テンソルは，電流の各成分のパリティが等しいので $\sigma_{\alpha\beta}(\mathbf B)=\sigma_{\beta\alpha}(-\mathbf B)$ を満たす．したがって Hall 成分 $(\sigma_{xy}-\sigma_{yx})/2$ は $\mathbf B$ の奇関数である．
 \end{enumerate}
 \end{example}
