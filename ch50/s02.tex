@@ -1,18 +1,18 @@
 \section{格子系の相互作用と Hamiltonian}\label{sec:50-2}
 
-前節では $\R^3$ 内の連続古典気体の有限系を定式化したが，以下では無限系の熱力学的極限や Gibbs 測度の厳密理論の標準的舞台として，離散格子上のスピン系 $\Omega_0^{\Z^d}$ に移行する．連続系では有界領域 $\Lambda\subset\R^3$ 内の粒子数 $N$ に上限がないため，無限体積の配置空間（$\R^3$ 内の局所的に有限な点配置の空間，いわゆる点過程の空間）はコンパクトにならず，さらに粒子の集積による崩壊や遠方相互作用の発散を防ぐために Ruelle の安定性（$U_N\ge-BN$）と調節性の条件（後の \S\ref{sec:50-3} の注意）および局所粒子数の評価が追加で必要になる．これに対し，空間を格子 $\Z^d$ に離散化して各サイトの状態集合 $\Omega_0$ を有限集合に制限すれば，配置空間 $\Omega=\Omega_0^{\Z^d}$ がコンパクトとなり，有限体積あたりの状態数と相互作用エネルギーも有界に保たれるため，相転移と平衡状態の本質を最小限の技術的仮定で抽出できる（なお $\Omega_0=\{0,1\}$ を占有・空席とみなせば格子気体もこの枠組みに入る）．
+前節の連続気体では粒子数に上限がなく，無限体積の点配置の空間はコンパクトでないので，Ruelle の二つの条件（定義~\ref{def:50-ruelle-stability}）のほかに局所的な粒子数の評価も要る．以下では，各サイトの状態が有限個の格子系を扱う．配置空間がコンパクトで，単位体積あたりのエネルギーも有界に保たれるので，熱力学的極限と相転移を少ない仮定で論じることができる．
 
 \begin{definition}[配置空間]\label{def:50-configuration}
 \index{1さいとのじょうたいくうかん@1 サイトの状態空間}%
-$\Omega_0$ を有限集合（\textbf{1 サイトの状態空間}，例えば Ising 模型では $\{-1,1\}$）とし，$\Omega\defeq\Omega_0^{\Z^d}$ に直積位相と Borel $\sigma$ 代数 $\mathcal F$ を入れる．$\Lambda\subset\Z^d$ について $\sigma_\Lambda\defeq(\sigma_x)_{x\in\Lambda}$，$\mathcal F_\Lambda$ を $\sigma_\Lambda$ で生成される $\sigma$ 代数，$\Lambda\Subset\Z^d$ は $\Lambda$ が有限集合であることを表す．$\sigma_\Lambda\tau_{\Lambda^c}$ は $\Lambda$ 上で $\sigma$，$\Lambda^c$ 上で $\tau$ に一致する配置を表す．
+$\Omega_0$ を有限集合（\textbf{1 サイトの状態空間}，たとえば Ising 模型では $\{-1,1\}$）とし，$\Omega\defeq\Omega_0^{\Z^d}$ に直積位相と Borel $\sigma$ 代数 $\mathcal F$ を入れる．$\Lambda\subset\Z^d$ について $\sigma_\Lambda\defeq(\sigma_x)_{x\in\Lambda}$，$\mathcal F_\Lambda$ を $\sigma_\Lambda$ で生成される $\sigma$ 代数，$\Lambda\Subset\Z^d$ は $\Lambda$ が有限集合であることを表す．$\sigma_\Lambda\tau_{\Lambda^c}$ は $\Lambda$ 上で $\sigma$，$\Lambda^c$ 上で $\tau$ に一致する配置を表す．
 \end{definition}
 
-$\Omega$ は Tychonoff の定理（\chref{ch:05} 定理~\ref{thm:05-tychonoff}）によりコンパクトで，$d(\sigma,\tau)\defeq\sum_x2^{-|x|}\mathbf 1_{\sigma_x\ne\tau_x}$ で距離付け可能である．$\mathcal F_\Lambda$-可測な関数（$\Lambda$ が有限）を\textbf{局所関数}といい，局所関数は連続である．
+$\Omega$ はコンパクトで（Tychonoff の定理，\chref{ch:05} 定理~\ref{thm:05-tychonoff}），$d(\sigma,\tau)\defeq\sum_x2^{-|x|}\mathbf 1_{\sigma_x\ne\tau_x}$ で距離付け可能である．$\mathcal F_\Lambda$-可測な関数（$\Lambda$ が有限）を\textbf{局所関数}といい，局所関数は連続である．
 
 \begin{definition}[相互作用ポテンシャル]\label{def:50-interaction}
 \index{そうごさよう@相互作用}\index{へいしんふへん@並進不変}\index{ぜったいそうわかのう@絶対総和可能}\index{じゆうきょうかいじょうけん@自由境界条件}\index{きょうかいじょうけんたう@境界条件 $\tau$}%
 \textbf{相互作用}とは，空でない有限集合 $A\Subset\Z^d$ ごとに $\mathcal F_A$-可測な関数 $\Phi_A\colon\Omega\to\R$ を与えたものである（$A=\emptyset$ については $\Phi_\emptyset\equiv0$ と規約する）．$\Phi$ が
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item \textbf{並進不変}：$\Phi_{A+x}(\sigma)=\Phi_A(\theta_x\sigma)$（$(\theta_x\sigma)_y\defeq\sigma_{y+x}$），
 \item \textbf{絶対総和可能}：$\|\Phi\|\defeq\sum_{A\ni0}\|\Phi_A\|_\infty<\infty$
 \end{enumerate}
@@ -20,11 +20,13 @@ $\Omega$ は Tychonoff の定理（\chref{ch:05} 定理~\ref{thm:05-tychonoff}�
 \[
 H_\Lambda(\sigma)\defeq\sum_{A\subset\Lambda}\Phi_A(\sigma),\qquad H_\Lambda^\tau(\sigma_\Lambda)\defeq\sum_{A\cap\Lambda\ne\emptyset}\Phi_A(\sigma_\Lambda\tau_{\Lambda^c})
 \]
-をそれぞれ\textbf{自由境界条件}，\textbf{境界条件 $\tau$} の Hamiltonian という（後者の和は $\sum_{x\in\Lambda}\sum_{A\ni x}\|\Phi_A\|\le|\Lambda|\|\Phi\|$ で絶対収束する）．
+をそれぞれ\textbf{自由境界条件}，\textbf{境界条件 $\tau$} の Hamiltonian という．後者の和が絶対収束することは，$\sum_{x\in\Lambda}\sum_{A\ni x}\|\Phi_A\|_\infty\le|\Lambda|\|\Phi\|$ からわかる．
 \end{definition}
 
 \begin{example}[Ising 模型]\label{ex:50-ising}
-$\Omega_0=\{-1,1\}$，$\Phi_{\{x\}}=-h\sigma_x$，$\Phi_{\{x,y\}}=-J\sigma_x\sigma_y$（$|x-y|=1$），それ以外 $0$．$\|\Phi\|=|h|+2d|J|$（$0$ を含む最近接対は $2d$ 個）．
+$\Omega_0=\{-1,1\}$，$\Phi_{\{x\}}=-h\sigma_x$，$\Phi_{\{x,y\}}=-J\sigma_x\sigma_y$（$|x-y|=1$），それ以外の $\Phi_A$ は $0$ とする．$\|\Phi\|=|h|+2d|J|$ である（$0$ を含む最近接対は $2d$ 個）．
+
+各サイトに粒子があるとき $n_x=1$，ないとき $n_x=0$ とし，最近接の粒子対にエネルギー $-\varepsilon$ を与える\textbf{格子気体}\index{こうしきたい@格子気体}の大正準集団もこの形になる．実際 $\sigma_x=2n_x-1$ とおくと，有限集合 $\Lambda$ の外の配置を固定したとき，$-\varepsilon\sum n_xn_y-\mu\sum n_x$ は（$\Lambda$ の各サイトが $2d$ 個の対に入るので）定数を除いて $J=\frac\varepsilon4$, $h=\frac{\mu+d\varepsilon}2$ の Ising 模型の Hamiltonian に等しい．
 \end{example}
 
 \begin{lemma}[境界項の評価]\label{lem:50-boundary}
@@ -35,5 +37,5 @@ $\Phi\in\mathcal B$ と有限集合 $\Lambda$ について，$\Lambda$ と $\Lam
 （したがって $\frac{\|W_{C_n}\|_\infty}{|C_n|}\to0$）が成り立つ．
 \end{lemma}
 \begin{proof}
-$\epsilon_R\defeq\sum_{A\ni0,\,A\not\subset B_R}\|\Phi_A\|_\infty$（$B_R\defeq\{|x|_\infty\le R\}$）は総和可能性から $R\to\infty$ で $0$ に収束する．$\overline W_\Lambda\le\sum_{x\in\Lambda}\sum_{A\ni x,A\not\subset\Lambda}\|\Phi_A\|_\infty$．$x$ から $\Lambda^c$ までの距離が $R$ より大きければ，並進不変性から内側の和は $\le\epsilon_R$．そうでない $x$（$C_n$ では高々 $2dRn^{d-1}$ 個）については $\le\|\Phi\|$．よって $\frac{\overline W_{C_n}}{n^d}\le\epsilon_R+\frac{2dR\|\Phi\|}n$．$n\to\infty$，次に $R\to\infty$．
+$\epsilon_R\defeq\sum_{A\ni0,\,A\not\subset B_R}\|\Phi_A\|_\infty$（$B_R\defeq\{|x|_\infty\le R\}$）は総和可能性から $R\to\infty$ で $0$ に収束する．$\overline W_\Lambda\le\sum_{x\in\Lambda}\sum_{A\ni x,A\not\subset\Lambda}\|\Phi_A\|_\infty$．$x$ から $\Lambda^c$ までの距離が $R$ より大きければ，並進不変性から内側の和は $\le\epsilon_R$．そうでない $x$（$C_n$ では高々 $2dRn^{d-1}$ 個）については $\le\|\Phi\|$．よって $\frac{\overline W_{C_n}}{n^d}\le\epsilon_R+\frac{2dR\|\Phi\|}n$．$n\to\infty$，次に $R\to\infty$ とすればよい．
 \end{proof}

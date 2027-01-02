@@ -1,8 +1,10 @@
 \section{Gibbs 測度と DLR 条件}\label{sec:50-4}
 
+無限系では $\frac1Ze^{-\beta H}$ が意味をもたないので，有限領域の外の配置を固定したときの内側の分布を指定し，それを条件付き分布にもつ測度を平衡状態とする．
+
 \begin{definition}[Gibbs 指定]\label{def:50-specification}
 \index{Gibbsしてい@Gibbs 指定}%
-$\Phi\in\mathcal B$，$\beta>0$，有限集合 $\Lambda$ について，$\Omega$ 上の確率核
+$\Phi\in\mathcal B$，$\beta\in\R$（温度をもつ系では $\beta>0$），有限集合 $\Lambda$ について，$\Omega$ 上の確率核
 \[
 \gamma_\Lambda(f)(\tau)\defeq\frac1{Z_\Lambda^\tau}\sum_{\sigma_\Lambda\in\Omega_0^\Lambda}e^{-\beta H_\Lambda^\tau(\sigma_\Lambda)}f(\sigma_\Lambda\tau_{\Lambda^c}),\qquad Z_\Lambda^\tau\defeq\sum_{\sigma_\Lambda}e^{-\beta H_\Lambda^\tau(\sigma_\Lambda)}
 \]
@@ -10,65 +12,22 @@ $\Phi\in\mathcal B$，$\beta>0$，有限集合 $\Lambda$ について，$\Omega$
 \end{definition}
 
 \begin{lemma}[整合性と準局所性]\label{lem:50-consistency}
-\begin{enumerate}
-\item $\Lambda\subset\Delta$ について $\gamma_\Delta\gamma_\Lambda=\gamma_\Delta$（$\gamma_\Delta(\gamma_\Lambda f)=\gamma_\Delta f$）．
+\begin{enumerate}[label=(\arabic*)]
+\item $\Lambda\subset\Delta$ について $\gamma_\Delta\gamma_\Lambda=\gamma_\Delta$（$\gamma_\Delta(\gamma_\Lambda f)=\gamma_\Delta f$；図~\ref{fig:50-dlr-consistency}）．
 \item $f$ が連続ならば $\gamma_\Lambda f$ も連続である．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
-\item $\xi\defeq\sigma_{\Delta\setminus\Lambda}\tau_{\Delta^c}$ と書くと $H_\Delta^\tau(\sigma_\Delta)=H_\Lambda^\xi(\sigma_\Lambda)+K(\sigma_{\Delta\setminus\Lambda},\tau)$，ここで $K$ は $\Delta$ と交わり $\Lambda$ と交わらない $A$ の和で $\sigma_\Lambda$ によらない．$\gamma_\Lambda f(\sigma_{\Delta\setminus\Lambda}\tau)$ は $\sigma_\Lambda$ によらないので
+\begin{enumerate}[label=(\arabic*)]
+\item $\xi\defeq\sigma_{\Delta\setminus\Lambda}\tau_{\Delta^c}$ と書くと $H_\Delta^\tau(\sigma_\Delta)=H_\Lambda^\xi(\sigma_\Lambda)+K(\sigma_{\Delta\setminus\Lambda},\tau)$，ここで $K$ は $\Delta$ と交わり $\Lambda$ と交わらない $A$ についての $\Phi_A$ の和で $\sigma_\Lambda$ によらない．$\gamma_\Lambda f(\sigma_{\Delta\setminus\Lambda}\tau)$ は $\sigma_\Lambda$ によらないので
 \begin{align*}
-Z_\Delta^\tau\,\gamma_\Delta(\gamma_\Lambda f)(\tau)&=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}\sum_{\sigma_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma_\Lambda)}\,\gamma_\Lambda f(\xi)=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}\sum_{\sigma'_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma'_\Lambda)}f(\sigma'_\Lambda\xi)\\
-&=\sum_{\sigma_\Delta}e^{-\beta H_\Delta^\tau(\sigma_\Delta)}f(\sigma_\Delta\tau_{\Delta^c})=Z_\Delta^\tau\,\gamma_\Delta f(\tau)
+Z_\Delta^\tau\,\gamma_\Delta(\gamma_\Lambda f)(\tau)&=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}Z_\Lambda^\xi\,\gamma_\Lambda f(\xi)
+=\sum_{\sigma_{\Delta\setminus\Lambda}}e^{-\beta K}\sum_{\sigma_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma_\Lambda)}f(\sigma_\Lambda\xi)\\
+&=\sum_{\sigma_\Delta}e^{-\beta H_\Delta^\tau(\sigma_\Delta)}f(\sigma_\Delta\tau_{\Delta^c})=Z_\Delta^\tau\,\gamma_\Delta f(\tau).
 \end{align*}
-（第 2 の等号で $Z_\Lambda^\xi\gamma_\Lambda f(\xi)=\sum_{\sigma'_\Lambda}e^{-\beta H_\Lambda^\xi(\sigma'_\Lambda)}f(\sigma'_\Lambda\xi)$ を用いた）．
-\item $\tau\mapsto H_\Lambda^\tau(\sigma_\Lambda)$ は連続である：$\sum_{A\cap\Lambda\ne\emptyset}\|\Phi_A\|<\infty$ から，有限個の $A$ の和で一様に近似され，各 $\Phi_A$ は局所関数で連続．$f$ の連続性とあわせて，$\gamma_\Lambda f$ は連続関数の有限和と商．
+\item $\tau\mapsto H_\Lambda^\tau(\sigma_\Lambda)$ は連続である：$\sum_{A\cap\Lambda\ne\emptyset}\|\Phi_A\|<\infty$ から，有限個の $A$ の和で一様に近似され，各 $\Phi_A$ は局所関数で連続．$f$ の連続性とあわせて，$\gamma_\Lambda f$ は連続関数の有限和と商．\qedhere
 \end{enumerate}
 \end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=0.88,>=stealth]
-  % Background infinite lattice Z^d
-  \draw[step=0.55,gray!28,very thin] (-0.4,-0.4) grid (6.45,4.25);
-  \node[gray!75!black,font=\small] at (5.95,3.88) {$\mathbb Z^d$};
-
-  % Outer region Delta
-  \fill[blue!10,fill opacity=0.85] (0.85,0.45) rectangle (4.70,3.60);
-  \draw[blue!75!black,very thick] (0.85,0.45) rectangle (4.70,3.60);
-  \node[blue!80!black,font=\small] at (4.28,3.28) {$\Delta$};
-
-  % Inner region Lambda
-  \fill[orange!22,fill opacity=0.9] (1.65,1.15) rectangle (3.55,2.75);
-  \draw[orange!85!black,very thick] (1.65,1.15) rectangle (3.55,2.75);
-  \node[orange!80!black,font=\small] at (2.60,2.30) {$\Lambda$};
-  \node[orange!80!black,font=\scriptsize] at (2.60,1.62) {$\sigma_\Lambda$};
-
-  % Ring Delta  Lambda
-  \node[blue!80!black,font=\scriptsize,align=center] at (2.35,3.17) {$\Delta\setminus\Lambda$ 上の $\sigma_{\Delta\setminus\Lambda}$};
-
-  % Exterior boundary configuration tau_{Delta^c}
-  \node[black!80,font=\scriptsize,align=left] at (5.78,1.95) {外部配置\\$\tau_{\Delta^c}$};
-  \draw[->,thick,blue!75!black] (5.05,1.95) -- (4.72,1.95);
-  % Conditioning arrow from DeltaLambda into Lambda
-  \draw[->,thick,orange!85!black] (3.95,1.95) -- (3.58,1.95);
-
-  % Equations box on the right
-  \node[draw,rounded corners=3pt,fill=gray!6,align=left,font=\scriptsize,inner sep=6pt] at (9.65,2.05) {%
-    \textbf{整合性条件（補題~\ref{lem:50-consistency}）}\\[3pt]
-    $\Lambda\subset\Delta\Subset\mathbb Z^d$ に対し\\
-    $\gamma_\Delta\gamma_\Lambda = \gamma_\Delta$\\[6pt]
-    \textbf{DLR 方程式（定義~\ref{def:50-gibbs}）}\\[3pt]
-    すべての $\Lambda\Subset\mathbb Z^d$ に対し\\
-    $\mu\gamma_\Lambda = \mu$\\[4pt]
-    （$\Lambda$ 内部を $\gamma_\Lambda(\cdot\mid\tau_{\Lambda^c})$ で\\
-    再サンプリングしても不変）
-  };
-\end{tikzpicture}
-\caption{Gibbs 指定の整合性条件 $\gamma_\Delta\gamma_\Lambda=\gamma_\Delta$ と DLR 方程式 $\mu\gamma_\Lambda=\mu$ の幾何学的意味．外部配置 $\tau_{\Delta^c}$ を固定して大きな有限領域 $\Delta$ 上の配置を $\gamma_\Delta$ で生成した後，さらに部分領域 $\Lambda\subset\Delta$ の内部だけを境界条件 $\sigma_{\Delta\setminus\Lambda}\tau_{\Delta^c}$ のもとで $\gamma_\Lambda$ により再サンプリングしても，分布は $\gamma_\Delta$ に一致する．}
-\label{fig:50-dlr-consistency}
-\end{figure}
 
 \begin{definition}[Gibbs 測度（DLR 条件）]\label{def:50-gibbs}
 \index{Gibbsそくど@Gibbs 測度}\index{DLRほうていしき@DLR 方程式}%
@@ -82,6 +41,48 @@ $\Omega$ 上の確率測度 $\mu$ が相互作用 $\Phi$，逆温度 $\beta$ の
 DLR 方程式から期待値をとれば $\mu\gamma_\Lambda=\mu$．逆に $\mu\gamma_\Lambda=\mu$ ならば，$\mathcal F_{\Lambda^c}$-可測な有界関数 $g$ について $\gamma_\Lambda(fg)=g\gamma_\Lambda f$（$\gamma_\Lambda$ は $\Lambda^c$ の配置を固定する）なので $\int fg\,\dd\mu=\int\gamma_\Lambda(fg)\dd\mu=\int g\,\gamma_\Lambda f\,\dd\mu$，すなわち $\gamma_\Lambda f$ は $f$ の条件付き期待値である．
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.48cm,y=0.48cm,>=stealth]
+  % 黒丸 = +1, 白丸 = -1．行は下から上へ並べる．Delta = {1..6}x{1..4}, Lambda = {2,3,4}x{2,3}
+  \tikzset{
+    dlrregions/.pic={
+      \fill[blue!8] (0.5,0.5) rectangle (6.5,4.5);
+      \fill[orange!25] (1.5,1.5) rectangle (4.5,3.5);
+      \draw[blue!75!black,thick] (0.5,0.5) rectangle (6.5,4.5);
+      \draw[orange!85!black,very thick] (1.5,1.5) rectangle (4.5,3.5);
+      \draw[thin,blue!75!black] (6.5,3.5) -- (7.5,3.5) node[right,inner sep=2pt,font=\footnotesize] {$\Delta$};
+      \draw[thin,orange!85!black] (4.5,2.5) -- (7.5,2.5) node[right,inner sep=2pt,font=\footnotesize] {$\Lambda$};
+      \node[gray!80!black,right,inner sep=2pt,font=\footnotesize] at (7.4,1.0) {$\tau$};
+      % 外の配置 tau
+      \foreach \row [count=\j from 0] in {{1,1,0,1,0,0,1,1},{0,2,2,2,2,2,2,1},{1,2,2,2,2,2,2,0},{1,2,2,2,2,2,2,1},{0,2,2,2,2,2,2,1},{1,0,0,1,1,0,1,0}}
+        \foreach \s [count=\i from 0] in \row {
+          \ifnum\s=1 \fill[gray] (\i,\j) circle (1.7pt); \fi
+          \ifnum\s=0 \draw[gray,fill=white] (\i,\j) circle (1.7pt); \fi
+        }
+      % Delta \ Lambda の配置
+      \foreach \row [count=\j from 1] in {{1,0,1,1,0,1},{0,2,2,2,1,1},{1,2,2,2,0,1},{1,1,0,1,1,0}}
+        \foreach \s [count=\i from 1] in \row {
+          \ifnum\s=1 \fill (\i,\j) circle (1.9pt); \fi
+          \ifnum\s=0 \draw[fill=white] (\i,\j) circle (1.9pt); \fi
+        }
+    }}
+  \path (0,0) pic {dlrregions};
+  \foreach \i/\j in {2/2,4/2,3/3}{\fill (\i,\j) circle (1.9pt);}
+  \foreach \i/\j in {3/2,2/3,4/3}{\draw[fill=white] (\i,\j) circle (1.9pt);}
+  \node[font=\footnotesize] at (3.5,-1.1) {$\gamma_\Delta$ で選んだ配置};
+  \draw[->,thick] (9.2,2.5) -- (13.6,2.5) node[midway,above,font=\footnotesize,align=center] {$\Lambda$ の中だけ\\$\gamma_\Lambda$ で選び直す};
+  \begin{scope}[shift={(14.8,0)}]
+    \path (0,0) pic {dlrregions};
+    \foreach \i/\j in {3/2,4/2,2/3}{\fill (\i,\j) circle (1.9pt);}
+    \foreach \i/\j in {2/2,3/3,4/3}{\draw[fill=white] (\i,\j) circle (1.9pt);}
+    \node[font=\footnotesize] at (3.5,-1.1) {$\gamma_\Delta\gamma_\Lambda$ で選んだ配置};
+  \end{scope}
+\end{tikzpicture}
+\caption{Gibbs 指定の整合性 $\gamma_\Delta\gamma_\Lambda=\gamma_\Delta$（黒丸は $+1$，白丸は $-1$，$\Delta$ の外の灰色は固定した配置 $\tau$）．$\Lambda$ の中を選び直すと配置は変わるが，分布は変わらない．DLR 方程式 $\mu\gamma_\Lambda=\mu$ は，$\mu$ について同じことを要求する．}
+\label{fig:50-dlr-consistency}
+\end{figure}
+
 \begin{hypothesis}[平衡状態 = Gibbs 測度]\label{hyp:50-gibbs-state}
-無限系の熱平衡状態が Gibbs 測度で記述されることは，統計力学の基本的な\LHyp である．その根拠は，有限系の正準分布の自然な拡張であること，Gibbs の変分原理（\S\ref{sec:50-7}）により熱力学的な安定性（自由エネルギーの最小化）と同値であること，および微小正準集団からの導出（\chref{ch:49} 系~\ref{cor:49-gibbs-conditioning} の一般化）である．動力学から Gibbs 測度への収束を一般に示すことは未解決の問題である（\chref{ch:48} \S\ref{sec:48-7}）．
+無限系の熱平衡状態が Gibbs 測度で記述されることは，統計力学の基本的な\LHyp である．その根拠は，Gibbs 測度が有限系の正準分布の自然な拡張であること，並進不変な測度については，Gibbs 測度であることが変分原理（\S\ref{sec:50-7}）により熱力学的な安定性（自由エネルギーの最小化）と同値であること，および微小正準集団から導かれること（\chref{ch:49} 系~\ref{cor:49-gibbs-conditioning} の一般化）である．動力学から Gibbs 測度への収束を一般に示すことは未解決の問題である（\chref{ch:48} \S\ref{sec:48-7}）．
 \end{hypothesis}
