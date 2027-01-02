@@ -3762,3 +3762,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch60c/s03` の 1 次の展開は $\dot P(0)=0$ でないと振動項が残る．`ch61` の微細構造の摂動は相対有界でない．Kato 1953，Ruijsenaars 1983，Aharonov--Bohm 1959，Bitter--Dubbers 1987，外村ら 1986 の本文は未確認
 - **次セッション開始地点**: `ch60c` の Agent 2 から開始
+
+### Batch 186: `ch60c/s00.tex`〜`s03.tex`・`s99.tex`（周期系・バンド理論とトポロジカル相．Gemini の後の再校閲（著者の指示））【ch60c 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch60c`）
+- **Open Issues (ch60c)**: 0 件（API で実測確認済み）
+- **Base Commit**: 2a81916（`review/claude-ch60b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch60c_bloch_bands_topological_phases.tex`)**: 略解込み（16 ページ）・略解なし（15 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 9 行；`s01`: 145 行，labels 7；`s02`: 99 行，labels 3；`s03`: 133 行，labels 5；`s99`: 112 行，labels 6）．新設ラベル：`prop:60c-absolutely-continuous`，`eq:60c-tknn-first-order`
+- **主な修正**: `thm:60c-bloch-floquet`：全射性の証明が途切れ，(2) の可換性の根拠も誤り → Fourier 係数で証明／`thm:60c-band-spectrum`(2)：閉であることの理由，多変数の実解析性／`thm:60c-tknn`：貼り合わせの条件と滑らかさの仮定を明記し，縮退があっても使える 1 次の展開で証明し直した（符号は格子模型で確認）／`ch60c/s02`：$C_c^\infty$ 上の本質的自己共役性の証明を追加．有理磁束のファイバーは捻った境界条件／`ex:60c-nearly-free`：スペクトルのギャップであることの証明／`rem:60c-counter`：3 次元の $\mathbb Z_2$ 不変量の典拠（Fu--Kane--Mele 2007），乱れのある系の典拠（Bellissard ほか 1994）／TKNN と Chern 数の同定は Kohmoto 1985／図：軌道の面積のラベル，逆向きの軌道，端状態の位置
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch00`・`ch07`・`ch18`・`ch23`・`ch54`・`ch63`・`ch64`・`ch67` の古い章参照（スピン表現は `ch58b`，Aharonov--Bohm 効果は `ch60b`）を直した．Fu--Kane--Mele，Kohmoto，Schulz-Baldes ほかは要旨まで．市販書 B01・B15・B85・B86・B88 は未確認
+- **次セッション開始地点**: `ch61`（Batch 187）へ
