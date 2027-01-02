@@ -3678,3 +3678,45 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch61` の残り（第 67 章）は未校閲．`ch61/s99` の `ex:61-end-lande-check` は公式への代入だけ．市販書 B17・B36・B57・B58 は未確認
 - **次セッション開始地点**: `ch59`（Batch 182・183）へ
+
+### Batch 182: `ch59/s00.tex`〜`s05.tex`（Schrödinger 作用素 II（前半）．Gemini の後の再校閲（著者の指示））【ch59 前半完了】
+- **実行者**: Claude（ブランチ `review/claude-ch59`）
+- **Open Issues (ch59)**: 0 件（API で実測確認済み）
+- **Base Commit**: a30eee6（`review/claude-ch58b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch59_schrodinger_operators_spectrum.tex`)**: 略解込み（28 ページ）・略解なし（27 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 18 行；`s01`: 53 行，labels 5；`s02`: 47 行，labels 3；`s03`: 54 行，labels 6；`s04`: 175 行，labels 11；`s05`: 50 行，labels 4）．新設ラベル：`prop:59-virial`，`eq:59-green`
+- **主な修正**: `thm:59-ground-state`：多電子原子や二重井戸に使うのに仮定が足りなかった → 一つの仮定にまとめて証明／`ch59/s04`：$E\ge0$ の絶対連続の典拠（Q01 定理 9.38 → 定理 10.8），$E\ge0$ に固有値がないこと（ビリアル定理）を追加．微細構造は $2s_{1/2}$ と $2p_{1/2}$ の縮退を解かない．単位に $e^2=1$ を明記／`thm:59-deficiency`：Q01 の引用二つ → 境界形式による証明／`fig:59-hydrogen-spectrum`：準位図と重複 → 一つにまとめた（ラベルは併記）
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: なし
+- **次セッション開始地点**: Batch 183 へ
+
+### Batch 183: `ch59/s06.tex`〜`s09.tex`・`s99.tex`（Schrödinger 作用素 II（後半）と章末．Gemini の後の再校閲（著者の指示））【ch59 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch59`）
+- **Open Issues (ch59)**: 0 件（API で実測確認済み）
+- **Base Commit**: a30eee6（`review/claude-ch58b` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch59_schrodinger_operators_spectrum.tex`)**: 同上．`STATIC_CHECK_OK`（`s06`: 155 行，labels 7；`s07`: 46 行，labels 4；`s08`: 177 行，labels 10；`s09`: 170 行，labels 5；`s99`: 112 行，labels 6）．新設ラベル：`lem:59-baxter`，`thm:59-zhislin`，`rem:59-hvz-fermion`，`subsec:59-thomas-fermi`
+- **主な修正**: `thm:59-stability-matter`・`thm:59-lieb-thirring`(1)：Q01 に載っていない引用だった → 明示的な定数つきで証明／Zhislin の定理（反対称な場合も）を証明／一般の HVZ と von Neumann--Wigner の典拠 Q01 → Q13／`ch59/s09`：核の運動の大きさ（$\kappa^4$ は係数，振動は $\kappa^2$），$R$ についての滑らかさの仮定，$\mathrm H_2^+$ の結合の説明を直した／`ex:59-end-ground` を 2 電子原子の変分計算に差し替え／図：HVZ の分割の角度，$\mathrm H_2^+$ のエネルギー曲線
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Lieb--Simon 1977，Teller 1962，Lieb 1979，Dyson 1967，Conlon--Lieb--Yau 1988，Spohn--Teufel 2001 の本文は未確認（書誌と要旨だけ）．市販書 B23 も未確認
+- **次セッション開始地点**: `ch60` の Agent 2 から開始

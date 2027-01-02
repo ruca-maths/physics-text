@@ -1,153 +1,170 @@
 \section{Born--Oppenheimer 近似と分子結合}\label{sec:59-9}
 
-\chref{ch:58} 定理~\ref{thm:58-kato} により原子・分子の Hamiltonian の自己共役性が保証され，前節では核と電子の系が崩壊しないこと（物質の安定性）を示した．本節では，原子核と電子の質量比が非常に大きいことから生じる断熱分離（\textbf{Born--Oppenheimer 近似}）を定式化し，量子力学がいかにして共有結合（水素分子イオン $\mathrm{H}_2^+$）を生み出すかを厳密な変分計算で示す．
+原子核の質量は電子の 1800 倍以上なので，原子核の運動は遅く，電子はそのときどきの核の配置での定常状態をたどる．本節では，この分離（\textbf{Born--Oppenheimer 近似}）を定式化し，共有結合が生じることを水素分子イオン $\mathrm{H}_2^+$ の変分計算で示す．
 
 \subsection{断熱ポテンシャル曲面と Berry 接続}
 
-$M$ 個の原子核（質量 $M_1,\dots,M_M$，座標 $R=(R_1,\dots,R_M)\in\R^{3M}$，原子番号 $Z_1,\dots,Z_M$）と $N$ 個の電子（質量 $m_e\ll M_k$，座標 $x=(x_1,\dots,x_N)\in\R^{3N}$）からなる分子系（\chref{ch:58} \S\ref{sec:58-3} 定義~\ref{def:58-atomic}）の全 Hamiltonian を原子核運動エネルギーと固定核電子 Hamiltonian に分解する：
-\begin{equation}\label{eq:59-mol-ham}
-H_{\mathrm{mol}}=\sum_{k=1}^M\left(-\frac{\hbar^2}{2M_k}\Delta_{R_k}\right)+H_{\mathrm{el}}(R),
-\end{equation}
-ここで $H_{\mathrm{el}}(R)$ は各固定核配置 $R\in\R^{3M}\setminus\Sigma_{\mathrm{nuc}}$（$\Sigma_{\mathrm{nuc}}\defeq\{R\st \exists k\neq l,\,R_k=R_l\}$）に対して電子的 Hilbert 空間 $\Hil_{\mathrm{el}}=\bigwedge^N(L^2(\R^3)\otimes\C^2)$ 上に作用する自己共役作用素
-\begin{align*}
-H_{\mathrm{el}}(R) &\defeq \sum_{i=1}^N\left(-\frac{\hbar^2}{2m_e}\Delta_{x_i}-\sum_{k=1}^M\frac{Z_ke^2}{4\pi\varepsilon_0\abs{x_i-R_k}}\right) \\
-&\quad + \sum_{1\le i<j\le N}\frac{e^2}{4\pi\varepsilon_0\abs{x_i-x_j}} + \sum_{1\le k<l\le M}\frac{Z_kZ_le^2}{4\pi\varepsilon_0\abs{R_k-R_l}}
-\end{align*}
-である（以下 $4\pi\varepsilon_0=1$ の規約を用いる）．典型核質量 $M_0$ に対して無次元小パラメータ $\kappa\defeq(m_e/M_0)^{1/4}\ll 1$（原子核の振動振幅の電子軌道半径に対する比）をとると，核運動エネルギーは $\kappa^4$ のオーダーとなる．
+$K$ 個の原子核（質量 $M_1,\dots,M_K$，座標 $R=(R_1,\dots,R_K)\in\R^{3K}$，原子番号 $Z_1,\dots,Z_K$）と $N$ 個の電子（質量 $m_e\ll M_k$，座標 $x=(x_1,\dots,x_N)\in\R^{3N}$）からなる分子の Hamiltonian を，核の運動エネルギーと核を固定した電子の Hamiltonian に分ける（Gauss 単位）：
+\begin{align}
+H_{\mathrm{mol}}&=\sum_{k=1}^K\left(-\frac{\hbar^2}{2M_k}\Delta_{R_k}\right)+H_{\mathrm{el}}(R),\label{eq:59-mol-ham}\\
+H_{\mathrm{el}}(R) &\defeq \sum_{i=1}^N\left(-\frac{\hbar^2}{2m_e}\Delta_{x_i}-\sum_{k=1}^K\frac{Z_ke^2}{\abs{x_i-R_k}}\right)\notag\\
+&\quad + \sum_{1\le i<j\le N}\frac{e^2}{\abs{x_i-x_j}} + \sum_{1\le k<l\le K}\frac{Z_kZ_le^2}{\abs{R_k-R_l}} .\notag
+\end{align}
+$H_{\mathrm{el}}(R)$ は，核の衝突 $\Sigma_{\mathrm{nuc}}\defeq\{R\st \exists k\neq l,\,R_k=R_l\}$ を除く各 $R\in\R^{3K}\setminus\Sigma_{\mathrm{nuc}}$ について，$\Hil_{\mathrm{el}}=\bigwedge^N(L^2(\R^3)\otimes\C^2)$ 上の自己共役作用素である（\chref{ch:58} 定理~\ref{thm:58-kato}，注意~\ref{rem:58-identical}）．典型的な核質量 $M_0$ について $\kappa\defeq(m_e/M_0)^{1/4}$ とおくと（陽子では約 $0.15$），原子単位で核の $\Delta_{R_k}$ の係数は $\kappa^4$ のオーダーであり，平衡位置のまわりの振動は，振幅が $\kappa$，エネルギーが $\kappa^2$ のオーダーである．
 
 \begin{proposition}[Born--Oppenheimer 断熱有効 Hamiltonian]\label{prop:59-born-oppenheimer}
 \index{Born-Oppenheimerきんじ@Born--Oppenheimer 近似}\index{たんねつぽてんしゃるきょくめん@断熱ポテンシャル曲面}%
-領域 $U\subset\R^{3M}\setminus\Sigma_{\mathrm{nuc}}$ 上で，$H_{\mathrm{el}}(R)$ の孤立かつ滑らかに変化する非縮退離散固有値 $E_n(R)$（\textbf{断熱ポテンシャル曲面}）と規格化された滑らかな固有状態 $\Phi_n(R)\in\Hil_{\mathrm{el}}$（$\norm{\Phi_n(R)}_{\Hil_{\mathrm{el}}}=1$）が選べるとし，直交射影を $P_n(R)\defeq\ket{\Phi_n(R)}\bra{\Phi_n(R)}$ とおく．分子波動関数を単一断熱状態 $\Psi(x,R)=\chi_n(R)\Phi_n(x;R)$ に制限して $P_n(R)$ で射影すると，核波動関数 $\chi_n\in H^2(U)$ に作用する有効 Hamiltonian は
+開集合 $U\subset\R^{3K}\setminus\Sigma_{\mathrm{nuc}}$ の各点で $E_n(R)$ が $H_{\mathrm{el}}(R)$ の非縮退な孤立固有値であり（\textbf{断熱ポテンシャル曲面}），規格化された固有状態 $\Phi_n(R)\in\Hil_{\mathrm{el}}$ を $R$ の $\Hil_{\mathrm{el}}$ 値の $C^2$ 級関数にとれるとする．$P_n(R)\defeq\ket{\Phi_n(R)}\bra{\Phi_n(R)}$ とおくと，$\chi\in C_c^\infty(U)$ について $P_nH_{\mathrm{mol}}(\chi\Phi_n)=(H_{\mathrm{BO}}^{(n)}\chi)\Phi_n$，
 \[
-H_{\mathrm{BO}}^{(n)}=\sum_{k=1}^M\frac{1}{2M_k}\bigl(-\ii\hbar\nabla_{R_k}-\hbar\boldsymbol A_n^{(k)}(R)\bigr)^2+E_n(R)+V_{\mathrm{BH}}^{(n)}(R)
+H_{\mathrm{BO}}^{(n)}=\sum_{k=1}^K\frac{1}{2M_k}\bigl(-\ii\hbar\nabla_{R_k}-\hbar\boldsymbol A_n^{(k)}(R)\bigr)^2+E_n(R)+V_{\mathrm{BH}}^{(n)}(R)
 \]
-と厳密に表される．ここで
+が成り立つ．ここで
 \begin{align*}
 \boldsymbol A_n^{(k)}(R) &\defeq \ii\langle\Phi_n(R)\mid\nabla_{R_k}\Phi_n(R)\rangle_{\Hil_{\mathrm{el}}}\in\R^3, \\
-V_{\mathrm{BH}}^{(n)}(R) &\defeq \sum_{k=1}^M\frac{\hbar^2}{2M_k}\bigl\langle\nabla_{R_k}\Phi_n(R)\,\big|\,(I-P_n(R))\,\big|\,\nabla_{R_k}\Phi_n(R)\bigr\rangle_{\Hil_{\mathrm{el}}}
+V_{\mathrm{BH}}^{(n)}(R) &\defeq \sum_{k=1}^K\frac{\hbar^2}{2M_k}\norm{(1-P_n(R))\nabla_{R_k}\Phi_n(R)}_{\Hil_{\mathrm{el}}}^2
 \end{align*}
-はそれぞれ核パラメータ空間上の \textbf{Berry 接続}（断熱ゲージ場）と非負の Born--Huang 対角補正である．
+はそれぞれ核の配置の空間上の \textbf{Berry 接続}と Born--Huang の対角補正である．
 \end{proposition}
 \begin{proof}
-$\langle\Phi_n|\Phi_n\rangle=1$ を $R_k$ で微分して $\langle\nabla_{R_k}\Phi_n|\Phi_n\rangle+\langle\Phi_n|\nabla_{R_k}\Phi_n\rangle=0$ より $\boldsymbol A_n^{(k)}(R)$ は実ベクトル値である．任意の滑らかな $\chi_n(R)$ に対し，$\Psi=\chi_n\Phi_n$ に $\Delta_{R_k}$ を作用させて $\Phi_n(R)$ との $\Hil_{\mathrm{el}}$ 内積をとると，
-\begin{align*}
-\langle\Phi_n\mid(-\hbar^2\Delta_{R_k})(\chi_n\Phi_n)\rangle_{\Hil_{\mathrm{el}}}
-&=(-\hbar^2\Delta_{R_k}\chi_n)-2\hbar(-\ii\hbar\nabla_{R_k}\chi_n)\cdot\boldsymbol A_n^{(k)} \\
-&\quad+\chi_n\langle\Phi_n\mid-\hbar^2\Delta_{R_k}\Phi_n\rangle_{\Hil_{\mathrm{el}}}.
-\end{align*}
-一方，$\boldsymbol A_n^{(k)}=\ii\langle\Phi_n|\nabla_{R_k}\Phi_n\rangle$ を微分すれば $\ii\nabla_{R_k}\cdot\boldsymbol A_n^{(k)}=-\norm{\nabla_{R_k}\Phi_n}_{\Hil_{\mathrm{el}}}^2-\langle\Phi_n|\Delta_{R_k}\Phi_n\rangle_{\Hil_{\mathrm{el}}}$ となり，$\abs{\boldsymbol A_n^{(k)}}^2=\langle\nabla_{R_k}\Phi_n|P_n|\nabla_{R_k}\Phi_n\rangle_{\Hil_{\mathrm{el}}}$ と合わせて
+$k,n$ を省き，$\nabla=\nabla_{R_k}$，$D\defeq-\ii\hbar\nabla-\hbar\boldsymbol A$ と書く．$\langle\Phi|\Phi\rangle=1$ を微分すると $\langle\Phi|\nabla\Phi\rangle$ は純虚数なので，$\boldsymbol A$ は実である．$w\defeq(1-P)\nabla\Phi$ とおくと $\nabla\Phi=-\ii\boldsymbol A\Phi+w$ なので
 \[
-\langle\Phi_n\mid-\hbar^2\Delta_{R_k}\Phi_n\rangle_{\Hil_{\mathrm{el}}}=\ii\hbar^2(\nabla_{R_k}\cdot\boldsymbol A_n^{(k)})+\hbar^2\abs{\boldsymbol A_n^{(k)}}^2+\hbar^2\langle\nabla_{R_k}\Phi_n\mid(I-P_n)\mid\nabla_{R_k}\Phi_n\rangle_{\Hil_{\mathrm{el}}}
+-\ii\hbar\nabla(\chi\Phi)=(D\chi)\Phi-\ii\hbar\chi w .
 \]
-を得る．さらに $(-\ii\hbar\nabla_{R_k}-\hbar\boldsymbol A_n^{(k)})^2\chi_n=-\hbar^2\Delta_{R_k}\chi_n-2\hbar\boldsymbol A_n^{(k)}\cdot(-\ii\hbar\nabla_{R_k}\chi_n)+\ii\hbar^2(\nabla_{R_k}\cdot\boldsymbol A_n^{(k)})\chi_n+\hbar^2\abs{\boldsymbol A_n^{(k)}}^2\chi_n$ であるから，すべての $k$ について $\frac{1}{2M_k}$ 倍して和をとれば所望の恒等式が成り立つ．
+もう一度 $-\ii\hbar\nabla\cdot$ を作用させ，$\Phi$ との内積をとる．第 1 項からは同じ計算で $D^2\chi$ が出る（$\langle\Phi|w\rangle=0$）．第 2 項からは $-\hbar^2\chi\langle\Phi|\nabla\cdot w\rangle$ が出て，$\langle\Phi|w\rangle=0$ を微分した $\langle\Phi|\nabla\cdot w\rangle=-\langle\nabla\Phi|w\rangle=-\norm w^2$ により $\hbar^2\norm w^2\chi$ に等しい．よって $\langle\Phi|-\hbar^2\Delta(\chi\Phi)\rangle=D^2\chi+\hbar^2\norm w^2\chi$ である．$\frac1{2M_k}$ を掛けて $k$ について和をとり，$H_{\mathrm{el}}\Phi=E\Phi$ を加える．
 \end{proof}
 
-\begin{remark}[非断熱結合と円錐交差における分子 Aharonov--Bohm 効果]
-異なる電子準位間の断熱的分離が正当化される条件は，Hellmann--Feynman 型結合項 $\frac{\hbar\langle\Phi_m|\nabla_{R_k}H_{\mathrm{el}}|\Phi_n\rangle}{E_n(R)-E_m(R)}$ と核速度の積が準位間隙 $|E_n(R)-E_m(R)|$ に比べて十分小さいことである（準位が接近するときは \chref{ch:54} \S\ref{sec:54-5} 定理~\ref{thm:54-landau-zener} の Landau--Zener 遷移や状態間遷移が効く）．2 つの断熱ポテンシャル曲面 $E_n(R)=E_m(R)$ が孤立した部分多様体で交差する点（\textbf{円錐交差}）を周回する核運動では，$\boldsymbol A_n^{(k)}$ の線積分 $\oint\boldsymbol A_n\cdot\dd R=\pm\pi$ が分子 Aharonov--Bohm 効果としての符号反転（幾何学的位相）を引き起こす．一方，$\kappa^4$ に比例する対角補正 $V_{\mathrm{BH}}^{(n)}$ と $\boldsymbol A_n^{(k)}$ を省略し，核を断熱ポテンシャル $E_n(R)$ 上の運動として扱う水準が狭義の Born--Oppenheimer 近似である．
+仮定を $C^2$ 級としたのは，$1s$ 軌道 $e^{-|x-R|}$ が $H^3$ に属さず，$R$ について $L^2$ の値で 2 回しか微分できないからである．
+
+\begin{remark}[近似が成り立つ条件と円錐交差]
+$\boldsymbol A_n^{(k)}$ と $V_{\mathrm{BH}}^{(n)}$ も省き，核がポテンシャル $E_n(R)$ の中を動くとするのが狭義の Born--Oppenheimer 近似である．$V_{\mathrm{BH}}^{(n)}$ は $\kappa^4$ のオーダーで，磁場がなければ $\Phi_n$ を実数値にとった領域で $\boldsymbol A_n^{(k)}=0$ である．
+
+ほかの準位への遷移を無視できるのは，非断熱結合
+\[
+\langle\Phi_m|\nabla_{R_k}\Phi_n\rangle=\frac{\langle\Phi_m|\nabla_{R_k}H_{\mathrm{el}}|\Phi_n\rangle}{E_n(R)-E_m(R)}\qquad(m\ne n)
+\]
+と核の速度の積に $\hbar$ を掛けた値が，準位の間隔 $|E_n(R)-E_m(R)|$ に比べて十分小さいときである．相互作用が滑らかで（点状の原子核の Coulomb 力は除く）曲面が孤立していれば，核の運動の時間尺度で有限の時間のあいだ，準位の間の遷移による誤差は $O(\kappa^2)$ である（\RLabel{引用}H.~Spohn--S.~Teufel, \emph{Comm.\ Math.\ Phys.} 224 (2001)）．準位が接近する所では \chref{ch:54} \S\ref{sec:54-5} 定理~\ref{thm:54-landau-zener} の Landau--Zener 遷移が起こる．
+
+二つの曲面が錐状に交わる所 $E_n(R)=E_m(R)$（\textbf{円錐交差}）を核の配置が 1 周すると，実数値にとった $\Phi_n$ は符号を変える．このとき 1 価にとり直した $\Phi_n$ では $\oint\boldsymbol A_n\cdot\dd R\equiv\pi\pmod{2\pi}$ であり，この位相が核の運動に現れる（分子 Aharonov--Bohm 効果；Berry 位相は後の \chref{ch:60b} \S\ref{sec:60b-3}）．
 \end{remark}
 
 \subsection{共有結合の起源：水素分子イオン $\mathrm{H}_2^+$}
 
-最も単純な分子である水素分子イオン $\mathrm{H}_2^+$（2 つの陽子 $A,B$ と 1 個の電子）を原子単位（$\hbar=m_e=e=4\pi\varepsilon_0=1$，距離の単位は Bohr 半径 $a_0$，エネルギーの単位は Hartree $E_{\mathrm h}=\frac{m_e e^4}{(4\pi\varepsilon_0)^2\hbar^2}$）で解析する．核間距離を $R\defeq\abs{R_A-R_B}>0$ とおくと，電子 Hamiltonian は
+$\mathrm{H}_2^+$ は二つの陽子 $A,B$ と 1 個の電子からなる．原子単位（$\hbar=m_e=e=1$；長さは Bohr 半径 $a_0$，エネルギーは Hartree $E_{\mathrm h}=m_ee^4/\hbar^2$ を単位とし，$-\Delta$ に係数 $\frac12$ が付く）で，核間距離を $R\defeq\abs{R_A-R_B}>0$ とおくと，電子の Hamiltonian は
 \[
 H_{\mathrm{el}}(R)=-\frac{1}{2}\Delta_x-\frac{1}{r_A}-\frac{1}{r_B}+\frac{1}{R},\qquad r_A\defeq\abs{x-R_A},\quad r_B\defeq\abs{x-R_B}
 \]
-となる．それぞれの陽子に束縛された水素原子 $1s$ 基底状態 $\phi_A(x)\defeq\frac{1}{\sqrt{\pi}}e^{-r_A}$，$\phi_B(x)\defeq\frac{1}{\sqrt{\pi}}e^{-r_B}$（いずれも $\bigl(-\frac12\Delta-\frac{1}{r_\alpha}\bigr)\phi_\alpha=E_{1s}\phi_\alpha$，$E_{1s}=-\frac12$，$(\alpha=A,B)$ を満たす）の線形結合（LCAO 試行関数）により，共有結合による束縛状態の出現が厳密に証明される．
+である．各陽子に束縛された水素原子の基底状態
+\[
+\phi_\alpha(x)\defeq\frac{1}{\sqrt{\pi}}e^{-r_\alpha}\quad(\alpha=A,B),\qquad\Bigl(-\frac12\Delta-\frac{1}{r_\alpha}\Bigr)\phi_\alpha=E_{1s}\phi_\alpha,\quad E_{1s}=-\frac12
+\]
+の線形結合（LCAO）を試行関数とする．
 
-\begin{proposition}[$\mathrm{H}_2^+$ の変分結合定理]\label{prop:59-h2plus}
+\begin{proposition}[$\mathrm{H}_2^+$ の変分エネルギーと結合]\label{prop:59-h2plus}
 \index{きょうゆうけつごう@共有結合}\index{すいそぶんしいおん@水素分子イオン $\mathrm{H}_2^+$}%
-偶対称（結合性）状態 $\psi_+\defeq\frac{\phi_A+\phi_B}{\sqrt{2(1+S(R))}}$ および奇対称（反結合性）状態 $\psi_-\defeq\frac{\phi_A-\phi_B}{\sqrt{2(1-S(R))}}$ のエネルギー期待値 $E_\pm(R)\defeq\langle\psi_\pm,H_{\mathrm{el}}(R)\psi_\pm\rangle$ は次で与えられる：
+重なり積分 $S$，Coulomb 積分 $J$，交換積分（共鳴積分）$K$ は
+\begin{align*}
+S(R)&\defeq\langle\phi_A,\phi_B\rangle=e^{-R}\Bigl(1+R+\frac{R^2}{3}\Bigr),\\
+J(R)&\defeq\langle\phi_A,-r_B^{-1}\phi_A\rangle=-\frac{1}{R}+e^{-2R}\Bigl(1+\frac{1}{R}\Bigr),\\
+K(R)&\defeq\langle\phi_A,-r_B^{-1}\phi_B\rangle=-e^{-R}(1+R)
+\end{align*}
+であり，$\psi_\pm\defeq(\phi_A\pm\phi_B)/\sqrt{2(1\pm S(R))}$（$+$ が結合性，$-$ が反結合性）のエネルギー期待値 $E_\pm(R)\defeq\langle\psi_\pm,H_{\mathrm{el}}(R)\psi_\pm\rangle$ は
 \[
-E_\pm(R)=E_{1s}+\frac{1}{R}+\frac{J(R)\pm K(R)}{1\pm S(R)},
+E_\pm(R)=E_{1s}+\frac{1}{R}+\frac{J(R)\pm K(R)}{1\pm S(R)}
 \]
-ここで重なり積分 $S(R)\defeq\langle\phi_A,\phi_B\rangle$，Coulomb 積分 $J(R)\defeq\langle\phi_A,-r_B^{-1}\phi_A\rangle$，交換（共鳴）積分 $K(R)\defeq\langle\phi_A,-r_B^{-1}\phi_B\rangle$ は厳密に
-\[
-S(R)=e^{-R}\left(1+R+\frac{R^2}{3}\right),\qquad J(R)=-\frac{1}{R}+e^{-2R}\left(1+\frac{1}{R}\right),\qquad K(R)=-e^{-R}(1+R)
-\]
-と計算される．その結果：
-\begin{enumerate}
-\item 結合性状態には $E_+(R)<E_{1s}$ を満たす核間距離が存在し（例として $R=2$ で $E_+(2)-E_{1s}<0$），min--max 原理（定理~\ref{thm:59-minmax}）により $H_{\mathrm{el}}(R)$ の基底断熱ポテンシャル $E_0(R)\le E_+(R)<E_{1s}$ は分離原子 $\mathrm{H}(1s)+\mathrm{H}^+$ よりエネルギーの低い安定な分子結合状態を与える．
-\item 反結合性状態はすべての $R>0$ について $E_-(R)>E_{1s}$ であり，解離的（斥力的）である．
+である．したがって次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
+\item $E_+(R)<E_{1s}$ となる $R$ がある（たとえば $R=2$）．基底エネルギー $E_0(R)\defeq\inf\sigma(H_{\mathrm{el}}(R))$ はその $R$ で，分離した $\mathrm{H}(1s)+\mathrm{H}^+$ のエネルギー $E_{1s}$ より低く，$E_0(R)$ は有限の核間距離で最小になる．
+\item すべての $R>0$ について $E_-(R)>E_{1s}$ である．
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-2 つの焦点を $R_A,R_B$ とする長球面座標 $\xi\defeq\frac{r_A+r_B}{R}\in[1,\infty)$，$\eta\defeq\frac{r_A-r_B}{R}\in[-1,1]$，$\varphi\in[0,2\pi)$ を導入すると，$r_A=\frac{R}{2}(\xi+\eta)$，$r_B=\frac{R}{2}(\xi-\eta)$ かつ体積要素は $\dd^3 x=\frac{R^3}{8}(\xi^2-\eta^2)\dd\xi\,\dd\eta\,\dd\varphi$ である．これらを用いて $3$ つの積分を直接実行する：
+二つの焦点を $R_A,R_B$ とする回転楕円体座標 $\xi\defeq\frac{r_A+r_B}{R}\in[1,\infty)$，$\eta\defeq\frac{r_A-r_B}{R}\in[-1,1]$，$\varphi\in[0,2\pi)$ では，$r_A=\frac{R}{2}(\xi+\eta)$，$r_B=\frac{R}{2}(\xi-\eta)$ で，体積要素は $\dd^3 x=\frac{R^3}{8}(\xi^2-\eta^2)\dd\xi\,\dd\eta\,\dd\varphi$ である．よって
 \begin{align*}
-S(R)&=\frac{1}{\pi}\cdot 2\pi\frac{R^3}{8}\int_1^\infty\dd\xi\int_{-1}^1\dd\eta\,(\xi^2-\eta^2)e^{-R\xi} \\
-&=\frac{R^3}{2}\int_1^\infty\left(\xi^2-\frac13\right)e^{-R\xi}\,\dd\xi
-=e^{-R}\left(1+R+\frac{R^2}{3}\right),\\
-J(R)&=-\frac{1}{\pi}\cdot 2\pi\frac{R^3}{8}\cdot\frac{2}{R}\int_1^\infty\dd\xi\int_{-1}^1\dd\eta\,(\xi+\eta)e^{-R(\xi+\eta)} \\
-&=-\frac{1}{R}+e^{-2R}\left(1+\frac{1}{R}\right),\\
-K(R)&=-\frac{1}{\pi}\cdot 2\pi\frac{R^3}{8}\cdot\frac{2}{R}\int_1^\infty\dd\xi\int_{-1}^1\dd\eta\,(\xi+\eta)e^{-R\xi} \\
-&=-R^2\int_1^\infty\xi e^{-R\xi}\,\dd\xi=-e^{-R}(1+R).
+S(R)&=\frac{R^3}4\int_1^\infty\!\dd\xi\int_{-1}^1\!\dd\eta\,(\xi^2-\eta^2)e^{-R\xi}
+=\frac{R^3}{2}\int_1^\infty\Bigl(\xi^2-\frac13\Bigr)e^{-R\xi}\,\dd\xi,\\
+J(R)&=-\frac{R^2}2\int_1^\infty\!\dd\xi\int_{-1}^1\!\dd\eta\,(\xi+\eta)e^{-R(\xi+\eta)},\\
+K(R)&=-\frac{R^2}2\int_1^\infty\!\dd\xi\int_{-1}^1\!\dd\eta\,(\xi+\eta)e^{-R\xi}=-R^2\int_1^\infty\xi e^{-R\xi}\,\dd\xi
 \end{align*}
-ここで $J(R)$ では $\int_{-1}^1(\xi+\eta)e^{-R\eta}\dd\eta=\xi\frac{e^R-e^{-R}}{R}+\frac{e^R-e^{-R}}{R^2}-\frac{e^R+e^{-R}}{R}$ を $e^{-R\xi}$ で積分して得た．また $\bigl(-\frac12\Delta-\frac1{r_A}-\frac1{r_B}\bigr)\phi_A=\bigl(E_{1s}-\frac{1}{r_B}\bigr)\phi_A$ および $A\leftrightarrow B$ の対称性より $\langle\phi_A,H_{\mathrm{el}}\phi_A\rangle=\langle\phi_B,H_{\mathrm{el}}\phi_B\rangle=E_{1s}+\frac{1}{R}+J(R)$，$\langle\phi_A,H_{\mathrm{el}}\phi_B\rangle=\bigl(E_{1s}+\frac{1}{R}\bigr)S(R)+K(R)$ となるため，$\psi_\pm$ に対する期待値公式が従う．
-\begin{enumerate}
-\item 結合性状態については
+であり，$J(R)$ では
+\[
+\int_{-1}^1(\xi+\eta)e^{-R\eta}\,\dd\eta=\xi\,\frac{e^R-e^{-R}}{R}+\frac{e^R-e^{-R}}{R^2}-\frac{e^R+e^{-R}}{R}
+\]
+を用いると，主張の値を得る．$H_{\mathrm{el}}\phi_A=\bigl(E_{1s}+\frac1R-\frac{1}{r_B}\bigr)\phi_A$ と $A\leftrightarrow B$ の対称性から $\langle\phi_A,H_{\mathrm{el}}\phi_A\rangle=\langle\phi_B,H_{\mathrm{el}}\phi_B\rangle=E_{1s}+\frac{1}{R}+J$，$\langle\phi_A,H_{\mathrm{el}}\phi_B\rangle=\bigl(E_{1s}+\frac{1}{R}\bigr)S+K$ となり，$E_\pm$ の式が従う．
+\begin{enumerate}[label=(\arabic*)]
+\item 代入して整理すると
 \[
 E_+(R)-E_{1s}=\frac{1}{R}+\frac{J(R)+K(R)}{1+S(R)}
 =\frac{e^{-R}}{1+S(R)}\left[e^{-R}\left(1+\frac{1}{R}\right)+\frac{1}{R}-\frac{2}{3}R\right]
 \]
-である．$R=2$ では $e^2>6$ より $\frac32 e^{-2}<\frac14<\frac56$ となるので，括弧内は $\frac32 e^{-2}+\frac12-\frac43=\frac32 e^{-2}-\frac56<0$ であり，$E_+(2)-E_{1s}<0$ が成り立つ．一方，定理~\ref{thm:59-minmax}（Rayleigh--Ritz 変分原理）より任意の $R>0$ で $E_0(R)=\inf\sigma(H_{\mathrm{el}}(R))\le E_+(R)$ が成り立つので，$E_+(R)<E_{1s}$ を満たす $R$（例えば $R=2$）に対して $E_0(R)\le E_+(R)<E_{1s}$ を得る（$\mathrm{H}+\mathrm{H}^+$ の解離閾値 $-\frac12$ 未満の束縛状態の存在；さらに $R\to 0$ では核間反発 $1/R\to+\infty$ で発散し $R\to\infty$ で $-\frac12$ へ漸近するため，断熱ポテンシャル曲面 $E_0(R)$ は有限の平衡核間距離で極小をもつ）．
-\item 反結合性状態については
+で，$R=2$ では括弧内は $\frac32 e^{-2}-\frac56<0$ である．定理~\ref{thm:59-minmax} により $E_0(R)\le E_+(R)$ なので，$E_0(2)<E_{1s}$ である．最小値をとることは次の三つから従う．伸縮 $x=Ry$ により $R^2E_0(R)-R$ は $R$ の 1 次関数の族の下限なので凹で，したがって $E_0$ は連続である．$-\frac12\Delta-\frac1{r_A}-\frac1{r_B}=\frac12\sum_{\alpha=A,B}\bigl(-\frac12\Delta-\frac2{r_\alpha}\bigr)\ge-2$ なので $E_0(R)\ge\frac1R-2\to\infty$（$R\to0$）である．$A$ から離れた領域と $B$ から離れた領域に分割して補題~\ref{lem:59-ims} を用いると，各領域で一方の引力は $O(R^{-1})$，局在化の誤差は $O(R^{-2})$ なので，$E_0(R)\ge E_{1s}-O(R^{-1})$（$R\to\infty$）である．
+\item 同様に
 \[
 E_-(R)-E_{1s}=\frac{e^{-R}}{R(1-S(R))}\,g(R),\qquad g(R)\defeq e^{-R}(1+R)-1+\frac{2}{3}R^2
 \]
-と書ける．$g(0)=0$ かつ $g'(R)=R\bigl(\frac{4}{3}-e^{-R}\bigr)>0$（$\forall R>0$）であるから $g(R)>0$ であり，すべての $R>0$ で $E_-(R)>E_{1s}$ が従う．
+で，$g(0)=0$，$g'(R)=R\bigl(\frac{4}{3}-e^{-R}\bigr)>0$（$R>0$）なので $g(R)>0$ である．\qedhere
 \end{enumerate}
 \end{proof}
+
+\begin{remark}[共有結合の機構と数値]
+古典的な静電エネルギー $\frac{1}{R}+J(R)=e^{-2R}(1+\frac{1}{R})$ はすべての $R>0$ で正（斥力）であり，結合を生むのは干渉項 $K(R)<0$ である（図~\ref{fig:59-h2plus-bonding}）．$\phi_A$ と $\phi_B$ は陽子の間で強め合い，電子は両方の陽子に広がる．この結合が\textbf{共有結合}である．
+
+$E_+(R)$ の最小は $R\approx2.49\,a_0$（$1.32$~Å）にあり，深さは $E_{1s}-E_+\approx0.065\,E_{\mathrm h}\approx1.8$~eV である．軌道の指数も変分して $e^{-\zeta r_\alpha}$ とすると，$\zeta\approx1.24$，$R\approx2.00\,a_0$，$2.35$~eV となり，$E_0(R)$ の値（回転楕円体座標で変数を分離して数値的に解くと $2.00\,a_0$，$2.79$~eV）に近づく．$E_0(R)$ の平衡距離 $R_{\mathrm e}$ では，命題~\ref{prop:59-virial} と同じ伸縮により（伸縮した基底状態の，核間距離 $R_{\mathrm e}/s$ でのエネルギーが $s=1$ で最小になる），運動エネルギーの期待値は $-E_0(R_{\mathrm e})>\frac12$ であり，電子の広がりによる運動エネルギーの低下だけで結合を説明することはできない．
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Latex,scale=0.88]
-  % (a) 断熱ポテンシャル曲線 E_±(R) - E_{1s}
+  % (a) E_±(R) - E_{1s}（命題の式；横 0.95/a_0，縦 5/E_h）
   \begin{scope}[xshift=0cm]
-    \draw[->] (-0.1,0) -- (5.9,0) node[right] {$R/a_0$};
-    \draw[->] (0,-1.25) -- (0,2.45) node[above] {$E(R)-E_{1s}$};
-    \node[below,font=\small] at (2.9,-1.7) {(a) 断熱ポテンシャル曲線};
-    % 解離閾値 E = E_{1s}
-    \node[font=\scriptsize,gray!50!black] at (4.45,-0.42) {解離閾値 $\mathrm{H}(1s)+\mathrm{H}^+$};
-    % 結合性曲線 E_+ - E_{1s}: 0.8/R^2 - 1.4/R + ... (R_eq ~ 2.5 で負の極小)
-    \draw[thick,blue!75!black,domain=0.85:5.5,samples=80] plot (\x,{2.2*exp(-1.1*\x)-1.35*exp(-0.52*\x)});
-    \fill[blue!75!black] (2.5,-0.23) circle (1.6pt);
-    \draw[->,blue!75!black] (2.5,-0.9) -- (2.5,-0.28);
-    \node[below,blue!75!black,font=\scriptsize] at (2.8,-0.88) {安定な共有結合 $E_+(R)<E_{1s}$};
-    % 反結合性曲線 E_- - E_{1s}: 正の単調減少
-    \draw[thick,red!75!black,domain=0.85:5.5,samples=70] plot (\x,{2.8*exp(-0.62*\x)});
-    \node[red!75!black,font=\footnotesize] at (3.35,1.05) {$E_-(R)$（反結合性）};
-    % 古典静電曲線 1/R + J(R) = e^{-2R}(1+1/R) > 0
-    \draw[thick,gray!70!black,dashed,domain=0.72:5.5,samples=70] plot (\x,{2.2*exp(-1.25*\x)*(1+0.6/\x)});
-    \draw[thin,gray!55!black] (1.15,0.80) -- (1.62,1.72);
-    \node[gray!55!black,font=\scriptsize,right] at (1.55,1.85) {$\frac1R+J(R)>0$（古典静電）};
+    \draw[->] (-0.1,0) -- (6.1,0) node[right] {$R/a_0$};
+    \draw[->] (0,-0.5) -- (0,4.0) node[above] {$(E-E_{1s})/E_{\mathrm h}$};
+    \foreach \y in {0.2,0.4,0.6}{\draw (0.07,5*\y) -- (-0.07,5*\y) node[left,font=\scriptsize] {$\y$};}
+    \foreach \R in {2,4,6}{
+      \draw (0.95*\R,0.07) -- (0.95*\R,-0.07);
+      \node[below,font=\scriptsize] at (0.95*\R,-0.32) {$\R$};
+    }
+    \node[below,font=\small] at (2.9,-1.7) {(a) 核間距離とエネルギー};
+    % 静電エネルギー 1/R + J(R) = e^{-2R}(1+1/R)
+    \draw[thick,gray!60!black,dashed,domain=0.7:6,samples=90] plot ({0.95*\x},{5*exp(-2*\x)*(1+1/\x)});
+    \draw[thin,gray!60!black] (0.69,3.03) -- (0.95,3.38);
+    \node[gray!60!black,font=\scriptsize,right] at (0.87,3.55) {$\frac1R+J(R)$（静電エネルギー）};
+    % 反結合性 E_-
+    \draw[thick,red!75!black,domain=1.46:6,samples=70] plot ({0.95*\x},{5*exp(-\x)*(exp(-\x)*(1+\x)-1+2*\x*\x/3)/(\x*(1-exp(-\x)*(1+\x+\x*\x/3)))});
+    \node[red!75!black,font=\footnotesize,right] at (2.1,1.7) {$E_-(R)$（反結合性）};
+    % 結合性 E_+；最小は (2.493,-0.0648)
+    \draw[very thick,blue!75!black,domain=0.7:6,samples=90] plot ({0.95*\x},{5*exp(-\x)*(exp(-\x)*(1+1/\x)+1/\x-2*\x/3)/(1+exp(-\x)*(1+\x+\x*\x/3))});
+    \fill[blue!75!black] (2.368,-0.324) circle (1.8pt);
+    \draw[thin,blue!75!black] (2.40,-0.42) -- (2.65,-0.85);
+    \node[below,blue!75!black,font=\scriptsize,align=center] at (3.0,-0.8) {$E_+(R)$（結合性）の最小：$R\approx2.49\,a_0$};
   \end{scope}
-  % (b) 核間軸上の波動関数 ψ_+, ψ_-
-  \begin{scope}[xshift=7.3cm]
-    \node[below,font=\small] at (2.7,-1.7) {(b) 核間軸上の軌道断面};
-    % 上段：結合性軌道 ψ_+
-    \begin{scope}[yshift=0.95cm]
+  % (b) 核間軸上の ψ_±（R=2.49；横の 1 が 1 a_0，縦は 1.25\sqrt\pi ψ，
+  %     係数 1.25/\sqrt{2(1±S)} = 0.7315, 1.2028）
+  \begin{scope}[xshift=8.5cm]
+    \node[below,font=\small] at (2.7,-1.7) {(b) 核間軸上の $\psi_\pm$（$R=2.49\,a_0$）};
+    \begin{scope}[yshift=2.4cm]
       \draw[->] (-0.1,0) -- (5.5,0) node[right] {$z$};
-      \fill[black] (1.6,0) circle (1.8pt) node[below,font=\scriptsize] {$R_A$};
-      \fill[black] (3.8,0) circle (1.8pt) node[below,font=\scriptsize] {$R_B$};
-      \draw[gray!65,dashed,domain=0.1:5.2,samples=60] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))});
-      \draw[gray!65,dashed,domain=0.1:5.2,samples=60] plot (\x,{0.65*exp(-0.85*abs(\x-3.8))});
-      \draw[thick,blue!75!black,domain=0.1:5.2,samples=80] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))+0.65*exp(-0.85*abs(\x-3.8))});
-      \node[blue!75!black,font=\footnotesize] at (2.7,1.02) {$\psi_+$（建設的干渉）};
+      \foreach \a/\b in {0/1.5,1.5/3.99,3.99/5.3}{
+        \draw[gray!70!black,dashed,domain=\a:\b,samples=30] plot (\x,{0.7315*exp(-abs(\x-1.5))});
+        \draw[gray!70!black,dashed,domain=\a:\b,samples=30] plot (\x,{0.7315*exp(-abs(\x-3.99))});
+        \draw[thick,blue!75!black,domain=\a:\b,samples=30] plot (\x,{0.7315*(exp(-abs(\x-1.5))+exp(-abs(\x-3.99)))});
+      }
+      \fill[black] (1.5,0) circle (1.8pt) node[below,font=\scriptsize] {$R_A$};
+      \fill[black] (3.99,0) circle (1.8pt) node[below,font=\scriptsize] {$R_B$};
+      \node[blue!75!black,font=\footnotesize] at (2.745,0.95) {$\psi_+$};
     \end{scope}
-    % 下段：反結合性軌道 ψ_-
-    \begin{scope}[yshift=-0.45cm]
+    \begin{scope}[yshift=0.25cm]
       \draw[->] (-0.1,0) -- (5.5,0) node[right] {$z$};
-      \fill[black] (1.6,0) circle (1.8pt) node[below,font=\scriptsize] {$R_A$};
-      \fill[black] (3.8,0) circle (1.8pt) node[above,font=\scriptsize] {$R_B$};
-      \draw[thick,red!75!black,domain=0.1:5.2,samples=80] plot (\x,{0.65*exp(-0.85*abs(\x-1.6))-0.65*exp(-0.85*abs(\x-3.8))});
-      \fill[red!75!black] (2.7,0) circle (1.6pt);
-      \node[above right,red!75!black,font=\scriptsize] at (2.7,0.05) {節};
-      \node[red!75!black,font=\footnotesize] at (3.9,-0.85) {$\psi_-$（破壊的干渉）};
+      \foreach \a/\b in {0/1.5,1.5/3.99,3.99/5.3}{
+        \draw[gray!70!black,dashed,domain=\a:\b,samples=30] plot (\x,{1.2028*exp(-abs(\x-1.5))});
+        \draw[gray!70!black,dashed,domain=\a:\b,samples=30] plot (\x,{-1.2028*exp(-abs(\x-3.99))});
+        \draw[thick,red!75!black,domain=\a:\b,samples=30] plot (\x,{1.2028*(exp(-abs(\x-1.5))-exp(-abs(\x-3.99)))});
+      }
+      \fill[black] (1.5,0) circle (1.8pt) node[below=3pt,font=\scriptsize] {$R_A$};
+      \fill[black] (3.99,0) circle (1.8pt) node[above=3pt,font=\scriptsize] {$R_B$};
+      \fill[red!75!black] (2.745,0) circle (1.8pt);
+      \node[red!75!black,font=\footnotesize] at (2.55,0.95) {$\psi_-$};
     \end{scope}
   \end{scope}
 \end{tikzpicture}
-\caption{水素分子イオン $\mathrm{H}_2^+$ の共有結合機構（命題~\ref{prop:59-h2plus}）．(a) 結合性 $E_+(R)$・反結合性 $E_-(R)$ の断熱ポテンシャル曲線と交換項を省いた古典静電曲線 $E_{1s}+\frac1R+J(R)$．(b) 核間軸上の結合性軌道 $\psi_+$（中点での建設的干渉）と反結合性軌道 $\psi_-$（中点の節）．}\label{fig:59-h2plus-bonding}
+\caption{$\mathrm{H}_2^+$ の共有結合（命題~\ref{prop:59-h2plus}）．(a) $E_\pm(R)$ と，$K,S$ を省いた静電エネルギー $E_{1s}+\frac1R+J(R)$．横軸の高さが，分離した $\mathrm H(1s)+\mathrm H^+$ のエネルギー $E_{1s}$ である．(b) 破線は $\phi_A$ の項と $\pm\phi_B$ の項，実線はその和 $\psi_\pm$．$\psi_-$ は中点（丸印）に節をもつ．}\label{fig:59-h2plus-bonding}
 \end{figure}
-
-\begin{remark}[共有結合の量子力学的機構：運動エネルギーの低下と交換干渉]
-命題~\ref{prop:59-h2plus} の式で交換項 $K(R)$ を無視した古典静電的エネルギー期待値 $\frac{1}{R}+J(R)=e^{-2R}(1+\frac{1}{R})>0$ はすべての $R>0$ で正（斥力）であり，純粋に静電的な引き合いだけでは $\mathrm{H}_2^+$ は結合しない（図~\ref{fig:59-h2plus-bonding}(a)）．$\psi_+=\frac{\phi_A+\phi_B}{\sqrt{2(1+S)}}$ は両陽子間の中点領域で建設的干渉を起こして電子を非局在化させ（図~\ref{fig:59-h2plus-bonding}(b)），運動エネルギー（勾配 $\nabla\psi_+$）の低下と負の交換積分 $K(R)<0$ によって $E_+(R)<E_{1s}$ を実現する．これが量子力学に固有の\textbf{共有結合}（covalent bond）の機構である．なお原子軌道指数 $\zeta$ を変分パラメータとした最適化（および H$_2$ 分子の Heitler--London 理論）でも同一の交換干渉機構が結合を支配する．
-\end{remark}
