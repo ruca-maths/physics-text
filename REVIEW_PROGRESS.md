@@ -3594,3 +3594,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch57/s05` の等号の確認を，差し替えた演習に頼らない形にした．`ch65/s03` の小澤の定理も Q19 を引いている．小澤，Zener の原論文の本文，B17〜B61 は未確認
 - **次セッション開始地点**: `ch56`（Batch 178）へ
+
+### Batch 178: `ch56/s00.tex`〜`s05.tex`・`s07.tex`・`s08.tex`・`s99.tex`（量子力学における対称性．Gemini の後の再校閲（著者の指示））【ch56 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch56`）
+- **Open Issues (ch56)**: 0 件（API で実測確認済み）
+- **Base Commit**: 52c9c09（`review/claude-ch54` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch56_quantum_symmetries_wigner.tex`)**: 略解込み（13 ページ）・略解なし（12 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 2 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 13 行；`s01`: 31 行，labels 5；`s02`: 25 行，labels 2；`s03`: 32 行，labels 5；`s04`: 42 行，labels 5；`s05`: 35 行，labels 4；`s07`: 98 行，labels 7；`s08`: 84 行，labels 5；`s99`: 83 行，labels 6）．新設ラベル：`rem:56-observables`
+- **主な修正**: `cor:56-mass-superselection`：「重ね合わせは観測できない」を，(1) 直和の上に射影表現がないこと，(2) 恒等変換が観測量を変えないと要求すれば混合状態と区別できないこと，に分けて証明．Bargmann 群を対称性の群とすれば排除されない／`rem:56-weyl-bridge`：並進どうし・ブーストどうしの群交換子が 1 という条件と 3 自由度への拡張／`thm:56-kadison`：引用 → 証明／Bargmann の定理の典拠：Q03 には書かれていない → Q05 定理 135，Q02 定理 5.59／運動量・角運動量の保存：循環した根拠 → $C_c^\infty$ 上の本質的自己共役性から／`def:56-galilei`：空間反転を含まない連結な部分群／反例：本文の言い直し → 全射でない写像と，強可換でない例／自由粒子の上の Galilei 群全体の表現，対称性と縮退：後の章が使うのに書かれていなかった → 追加／`ex:56-end-su2-rotation`，`ex:56-end-kramers`，`ex:56-end-noether-time-reversal`，`ex:56-end-analytic-counter` を差し替え／図 2 点：位相の向き，未定義の記号
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch23/s07`・`s99` の Bargmann の定理の典拠を直した．`ch23/s99`，`ch32/s02`，`ch36/s07` の超選択則に「Galilei 群を対称性の群とする」を補った．`ch67/s01`・`s99` も Bargmann の定理に Q03 を引いている．Bargmann と Wigner の原論文の本文，市販書は未確認
+- **次セッション開始地点**: `ch57` の Agent 2 から開始

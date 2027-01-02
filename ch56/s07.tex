@@ -1,8 +1,8 @@
 \section{Galilei 群の射影表現と質量の超選択則}\label{sec:56-7}
 
-\begin{definition}[Galilei 群]\label{def:56-galilei}
-\index{Galileiぐん@Galilei 群}\index{かかん@可換}%
-\textbf{Galilei 群}は，時空 $\R\times\R^3$ の変換 $(t,x)\mapsto(t+b,Rx+vt+a)$（$R\in\SO(3)$, $v,a\in\R^3$, $b\in\R$）全体のなす 10 次元 Lie 群である．以下，空間並進 $\tau_a\colon x\mapsto x+a$ と Galilei ブースト $\beta_v\colon(t,x)\mapsto(t,x+vt)$ に注目する．$\tau_a$ と $\beta_v$ は Galilei 群の中で\textbf{可換}である．
+\begin{definition}[空間並進と Galilei ブースト]\label{def:56-galilei}
+\index{Galileiぐん@Galilei 群}%
+本章では，Galilei 変換の群のうち，空間反転を含まない連結な部分群を Galilei 群とよぶ．その元 $(t,x)\mapsto(t+b,Rx+vt+a)$（$R\in\SO(3)$, $v,a\in\R^3$, $b\in\R$；\chref{ch:32} 定理~\ref{thm:32-galilei-transformations}）のうち，空間並進を $\tau_a\colon(t,x)\mapsto(t,x+a)$，Galilei ブーストを $\beta_v\colon(t,x)\mapsto(t,x+vt)$ と書く．$\tau_a$ と $\beta_v$ は可換で，$\{\tau_a\beta_v\}\cong\R^6$ は部分群をなす．
 \end{definition}
 
 \begin{proposition}[自由粒子の表現]\label{prop:56-free-particle}
@@ -10,29 +10,47 @@ $L^2(\R^3)$ 上で，質量 $m>0$ の自由粒子の時刻 $0$ における並�
 \[
 (T(a)\psi)(x)\defeq\psi(x-a),\qquad(B(v)\psi)(x)\defeq e^{\ii mv\cdot x/\hbar}\psi(x)
 \]
-で表す．ここでブーストに平面波因子 $e^{\ii mv\cdot x/\hbar}$ が現れるのは，運動量 $p$ の平面波 $e^{\ii p\cdot x/\hbar}$ に $B(v)$ を掛けると $e^{\ii(p+mv)\cdot x/\hbar}$ となり速度が $v$ だけ増すためである（運動量作用素 $P=-\ii\hbar\nabla$ の厳密な定義域と $B(v)PB(v)^{-1}=P-mv$ は次章 \chref{ch:57} で扱う）．このとき
+で表す．このとき
 \[
 T(a)B(v)=e^{-\ii mv\cdot a/\hbar}\,B(v)T(a)
 \]
-が成り立つ（両辺を $\psi(x)$ へ直接作用させて位相因子 $e^{-\ii mv\cdot a/\hbar}$ が生じることを確かめよ）．
+が成り立つ．
 \end{proposition}
+\begin{proof}
+$(T(a)B(v)\psi)(x)=e^{\ii mv\cdot(x-a)/\hbar}\psi(x-a)=e^{-\ii mv\cdot a/\hbar}(B(v)T(a)\psi)(x)$．
+\end{proof}
+
+$B(v)$ は運動量 $p$ の平面波 $e^{\ii p\cdot x/\hbar}$ を $e^{\ii(p+mv)\cdot x/\hbar}$ に写し，速度を $v$ だけ増す．これは古典論の作用 $(q,p)\mapsto(q+a,p+mv)$（\chref{ch:36} \S\ref{sec:36-7}）に対応する．
+
+さらに，Galilei 群の元 $(t,x)\mapsto(t+b,Rx+vt+a)$ に $[e^{\ii bH/\hbar}T(a)B(v)U(R)]$（$H=P^2/2m$, $(U(R)\psi)(x)=\psi(R^{-1}x)$；時間並進は解 $\psi(t)$ を $\psi(t-b)$ に写す）を対応させると，Galilei 群全体の射影ユニタリ表現になる．実際，$H$ は $T(a),U(R)$ と可換で，$U(R)T(a)U(R)^{-1}=T(Ra)$，$U(R)B(v)U(R)^{-1}=B(Rv)$，
+\[
+B(v)e^{\ii bH/\hbar}B(v)^{-1}=e^{\ii b(P-mv)^2/2m\hbar}=e^{\ii bmv^2/2\hbar}e^{\ii bH/\hbar}T(bv)
+\]
+となり，これらは位相因子を除いて群の関係式と一致する．
 
 \begin{theorem}[Bargmann：Galilei 群の射影表現の非自明性]\label{thm:56-galilei-nontrivial}
-$T,B$ を命題~\ref{prop:56-free-particle} のものとすると，$g\mapsto[\,\cdot\,]$ で定まる部分群 $\{\tau_a\beta_v\}\cong\R^6$ の射影表現は，真のユニタリ表現に持ち上がらない．より一般に，Galilei 群の射影ユニタリ表現について，可換な $\tau_a$ と $\beta_v$ の代表の群交換子
+Galilei 群，またはその部分群 $\{\tau_a\beta_v\}$ の射影ユニタリ表現について，$\tau_a$ と $\beta_v$ の代表の群交換子
 \[
 C(a,v)\defeq U(\tau_a)U(\beta_v)U(\tau_a)^{-1}U(\beta_v)^{-1}
 \]
-は代表のとり方によらないスカラーであり，それが $1$ でなければ真の表現に持ち上がらない．
+は代表のとり方によらないスカラーであり，恒等的に $1$ でなければ射影表現は真のユニタリ表現に持ち上がらない．とくに，命題~\ref{prop:56-free-particle} の $T,B$ による $\tau_a\beta_v\mapsto[T(a)B(v)]$ は持ち上がらない．
 \end{theorem}
 \begin{proof}
 代表を $c\,U(\tau_a)$, $c'\,U(\beta_v)$（$|c|=|c'|=1$）に替えても $C(a,v)$ は変わらない（位相因子が打ち消し合う）．$\tau_a\beta_v\tau_a^{-1}\beta_v^{-1}=e$ なので $[C(a,v)]=[\mathbf 1]$，$C(a,v)$ はスカラーである．真の表現 $U$ に持ち上がるならば $C(a,v)=U(e)=\mathbf 1$．自由粒子の場合，命題~\ref{prop:56-free-particle} から $C(a,v)=e^{-\ii mv\cdot a/\hbar}\ne1$（$mv\cdot a\notin2\pi\hbar\Z$ のとき）．
 \end{proof}
 
 \begin{corollary}[質量の超選択則]\label{cor:56-mass-superselection}
-質量 $m_1\ne m_2$ の二つの系の状態 $\psi_1,\psi_2$ の重ね合わせ $\psi=\alpha\psi_1+\beta\psi_2$（$\alpha\beta\ne0$）は，Galilei 対称性のもとで物理的な純粋状態として一貫して扱えない．
+$m_1\ne m_2$ とし，$0$ でない Hilbert 空間 $\Hil_1,\Hil_2$ はそれぞれ Galilei 群の射影ユニタリ表現 $\bar U_1,\bar U_2$ をもち，$\bar U_j$ の群交換子（定理~\ref{thm:56-galilei-nontrivial}）は $C_j(a,v)=e^{-\ii m_jv\cdot a/\hbar}\mathbf 1$ であるとする．
+\begin{enumerate}[label=(\arabic*)]
+\item Galilei 群の $\Hil_1\oplus\Hil_2$ 上の射影ユニタリ表現で，$\Hil_1$ と $\Hil_2$ を保ち，それぞれへの制限が $\bar U_1,\bar U_2$ となるものは存在しない．
+\item 恒等変換 $\tau_a\beta_v\tau_a^{-1}\beta_v^{-1}=e$ を表す $C_1(a,v)\oplus C_2(a,v)$ が観測量を変えないことを要求する．すなわち，観測量は，すべてのスペクトル射影がこれらと可換な自己共役作用素に限るとする．このとき，単位ベクトル $\psi_j\in\Hil_j$ の重ね合わせ $\psi=\alpha\psi_1+\beta\psi_2$（$|\alpha|^2+|\beta|^2=1$）と混合状態 $|\alpha|^2P_{\psi_1}+|\beta|^2P_{\psi_2}$ では，すべての観測量の分布が一致する（\textbf{超選択則}）．
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-群の元 $\tau_a\beta_v\tau_a^{-1}\beta_v^{-1}=e$ は，各成分にスカラー $e^{-\ii m_jv\cdot a/\hbar}$ で作用するので，$\psi$ を $\alpha e^{-\ii m_1v\cdot a/\hbar}\psi_1+\beta e^{-\ii m_2v\cdot a/\hbar}\psi_2$ に写す．$m_1\ne m_2$ ならば，$v\cdot a$ を選んで相対位相を任意に変えられ，射線が変わる（$\psi_1\perp\psi_2$ ならば $\tau$ の値が変わる）．恒等変換が射線を変えることは，$\psi$ を Galilei 対称性をもつ系の状態とみなすことと矛盾する．したがって異なる質量の状態の相対位相は観測できず，重ね合わせは混合状態 $|\alpha|^2P_{\psi_1}+|\beta|^2P_{\psi_2}$ と区別できない（\textbf{超選択則}；図~\ref{fig:56-galilei-superselection}）．
+\begin{enumerate}[label=(\arabic*)]
+\item 存在したとすると，$\tau_a,\beta_v$ の代表は $\Hil_1,\Hil_2$ 上の代表の直和で，その群交換子は $C_1(a,v)\oplus C_2(a,v)$ である．定理~\ref{thm:56-galilei-nontrivial} によりこれはスカラーのはずだが，$(m_1-m_2)v\cdot a\notin2\pi\hbar\Z$ のときスカラーでない（図~\ref{fig:56-galilei-superselection}）．
+\item $(m_1-m_2)v\cdot a=\pi\hbar$ となる $a,v$ をとると，$C_1(a,v)\oplus C_2(a,v)$ は $\mathbf 1\oplus(-\mathbf 1)$ の定数倍である．これと可換な射影 $E$ は $E_1\oplus E_2$ の形なので，$\ip\psi{E\psi}=|\alpha|^2\ip{\psi_1}{E\psi_1}+|\beta|^2\ip{\psi_2}{E\psi_2}$．\qedhere
+\end{enumerate}
 \end{proof}
 
 \begin{figure}[htbp]
@@ -41,13 +59,14 @@ C(a,v)\defeq U(\tau_a)U(\beta_v)U(\tau_a)^{-1}U(\beta_v)^{-1}
   % (a) Closed loop in (a, v)
   \begin{scope}
     \draw[->] (-0.3,0) -- (4.5,0) node[right] {並進 $a$};
-    \draw[->] (0,-0.3) -- (0,2.7) node[above] {ブースト $v$};
-    \fill[blue!10] (1.2,0.5) rectangle (3.8,2.1);
-    \draw[very thick,blue!75!black,->] (1.2,0.5) -- (3.8,0.5) node[midway,above,font=\scriptsize] {$T(a)$};
-    \draw[very thick,blue!75!black,->] (3.8,0.5) -- (3.8,2.1) node[midway,right,font=\scriptsize] {$B(v)$};
-    \draw[very thick,blue!75!black,->] (3.8,2.1) -- (1.2,2.1) node[midway,above,font=\scriptsize] {$T(a)^{-1}$};
-    \draw[very thick,blue!75!black,->] (1.2,2.1) -- (1.2,0.5) node[midway,left,font=\scriptsize] {$B(v)^{-1}$};
-    \node[align=center,font=\scriptsize] at (2.5,1.48) {古典では $e$\\[2pt]位相 $e^{-\ii mv\cdot a/\hbar}$};
+    \draw[->] (0,-0.3) -- (0,2.9) node[above] {ブースト $v$};
+    \fill[blue!10] (1.2,0.8) rectangle (3.8,2.4);
+    \draw[very thick,blue!75!black,->] (3.8,2.4) -- (3.8,0.8) node[midway,right,font=\scriptsize] {$B(v)^{-1}$};
+    \draw[very thick,blue!75!black,->] (3.8,0.8) -- (1.2,0.8) node[midway,below,font=\scriptsize] {$T(a)^{-1}$};
+    \draw[very thick,blue!75!black,->] (1.2,0.8) -- (1.2,2.4) node[midway,left,font=\scriptsize] {$B(v)$};
+    \draw[very thick,blue!75!black,->] (1.2,2.4) -- (3.8,2.4) node[midway,above,font=\scriptsize] {$T(a)$};
+    \fill (3.8,2.4) circle (2.5pt);
+    \node[align=center,font=\scriptsize] at (2.5,1.6) {群の元 $e$\\[2pt]位相 $e^{-\ii mv\cdot a/\hbar}$};
     \node[below,font=\small] at (2.0,-0.55) {(a) 並進・ブーストの閉ループ};
   \end{scope}
   % (b) Relative phase shift (superselection)
@@ -55,25 +74,25 @@ C(a,v)\defeq U(\tau_a)U(\beta_v)U(\tau_a)^{-1}U(\beta_v)^{-1}
     \draw[thick,gray!70] (0,0) circle (1.15);
     \draw[->] (-1.4,0) -- (1.5,0);
     \draw[->] (0,-1.4) -- (0,1.45);
-    \draw[very thick,blue!75!black,->] (0,0) -- (40:1.15) node[above right,font=\scriptsize] {$e^{-\ii m_1 v\cdot a/\hbar}$};
-    \draw[very thick,red!75!black,->] (0,0) -- (115:1.15) node[above left,font=\scriptsize] {$e^{-\ii m_2 v\cdot a/\hbar}$};
-    \draw[<->,thick,orange!85!black] (40:0.50) arc (40:115:0.50);
-    \node[orange!85!black,font=\scriptsize] at (65:0.93) {$\Delta\theta\ne0$};
-    \node[below,font=\small] at (0,-1.8) {(b) $m_1\ne m_2$ の相対位相ずれ};
+    \draw[very thick,blue!75!black,->] (0,0) -- (15:1.15) node[right,font=\scriptsize] {$e^{-\ii m_1 v\cdot a/\hbar}$};
+    \draw[very thick,red!75!black,->] (0,0) -- (72:1.15) node[above right,font=\scriptsize] {$e^{-\ii m_2 v\cdot a/\hbar}$};
+    \draw[->,thick] (15:0.48) arc (15:72:0.48);
+    \node[font=\scriptsize] at (43:0.78) {$\Delta\theta$};
+    \node[below,font=\small] at (0.3,-1.8) {(b) $m_1\ne m_2$ の相対位相};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) Galilei 群で可換な並進とブーストの閉ループが量子表現では質量依存の位相 $e^{-\ii mv\cdot a/\hbar}$ を生む（定理~\ref{thm:56-galilei-nontrivial}）．(b) 異なる質量 $m_1\ne m_2$ の重ね合わせでは恒等変換により相対位相 $\Delta\theta=(m_1-m_2)v\cdot a/\hbar$ が変化して射線が保たれず，超選択則が従う（系~\ref{cor:56-mass-superselection}）．}
+\caption{(a) 黒丸から始めて $B(v)^{-1},T(a)^{-1},B(v),T(a)$ の順に施すと $C(a,v)=e^{-\ii mv\cdot a/\hbar}$ になる（定理~\ref{thm:56-galilei-nontrivial}）．(b) 質量 $m_1,m_2$ の成分の相対位相は $\Delta\theta=(m_1-m_2)v\cdot a/\hbar$ だけずれる（系~\ref{cor:56-mass-superselection}）．}
 \label{fig:56-galilei-superselection}
 \end{figure}
 
 \begin{remark}
-Galilei 群の Lie 代数は $H^2\ne0$ をもち（質量が中心電荷），その 1 次元中心拡大（Bargmann 群）の真のユニタリ表現が非相対論的量子力学の粒子を記述する（\RLabel{引用}\cite{Q03}, \cite{C14}）．Poincaré 群では $H^2=0$（単連結被覆について）であり，相対論では質量は中心電荷ではなく Casimir 作用素 $P^\mu P_\mu$ の値になる（\chref{ch:67}）．
+Galilei 群の Lie 代数は $H^2\ne0$ をもち（\chref{ch:36} \S\ref{sec:36-7}），その 1 次元中心拡大に対応する群（Bargmann 群）の真のユニタリ表現が非相対論的量子力学の粒子を記述する（\RLabel{引用}\cite{Q02}（\S7.6））．系~\ref{cor:56-mass-superselection} は Galilei 群そのものを対称性の群とすることの帰結である．Bargmann 群ならば，質量の異なる粒子の表現の直和も真の表現なので，表現論だけからは重ね合わせは排除されない．Poincaré 群では，$H^2=0$ であり（\RLabel{引用}\cite{Q02}（補題 7.10）），質量は中心電荷ではなく Casimir 作用素 $P^\mu P_\mu$ の値で決まる（\chref{ch:67}）．
 \end{remark}
 
 \begin{remark}[Weyl の関係式への接続]\label{rem:56-weyl-bridge}
-命題~\ref{prop:56-free-particle} の交換関係 $T(a)B(v)=e^{-\ii mv\cdot a/\hbar}\,B(v)T(a)$（$a,v\in\R^3$）は，質量 $m>0$ を固定して $U(a)\defeq T(-a)$，$V(b)\defeq B(\hbar b/m)$（$a,b\in\R^3$）とおけば
+命題~\ref{prop:56-free-particle} で $U(a)\defeq T(-a)$，$V(b)\defeq B(\hbar b/m)$（$a,b\in\R^3$）とおくと
 \[
 U(a)V(b)=e^{\ii a\cdot b}\,V(b)U(a)
 \]
-となり，次章（\chref{ch:57} \S\ref{sec:57-2} 定義~\ref{def:57-weyl-system}）で導入する Weyl の関係式（の $3$ 自由度版）そのものである．したがって，質量 $m>0$ を固定した Galilei 群の部分群 $\{\tau_a\beta_v\}$ の強連続な射影表現の分類は，\chref{ch:57} の Stone--von Neumann の定理（\chref{ch:57} 定理~\ref{thm:57-stone-von-neumann}）によって既約表現が $3$ 次元の Schrödinger 表現（\chref{ch:57} 定義~\ref{def:57-schrodinger-rep}）にユニタリ同値を除いて一意に決定されることに直結する．
+となる．これは次章で導入する Weyl の関係式（\chref{ch:57} 定義~\ref{def:57-weyl-system}）の 3 自由度版である．部分群 $\{\tau_a\beta_v\}$ の既約な射影表現で，$C(a,v)=e^{-\ii mv\cdot a/\hbar}\mathbf 1$ であり，並進どうし，ブーストどうしの群交換子が $\mathbf 1$ であるものを考える．各座標軸の並進とブーストを命題~\ref{prop:56-one-parameter} で持ち上げると Weyl の関係式を満たすので，Stone--von Neumann の定理（\chref{ch:57} 定理~\ref{thm:57-stone-von-neumann} とその 3 自由度への拡張）により，このような射影表現はユニタリ同値を除いて $T,B$ によるものただ一つである．
 \end{remark}
