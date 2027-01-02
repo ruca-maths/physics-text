@@ -3804,3 +3804,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `part4_summary` は Lamb シフトと $g-2$ を `ch76`〜`ch83` の内容とするが，`ch83` に計算はない．Leinaas--Myrheim 1977，Fox--Neuwirth 1962，Fadell--Neuwirth 1962，Lieb--Simon 1977 の本文は未確認
 - **次セッション開始地点**: `ch62` の Agent 2 から開始
+
+### Batch 188: `ch62/s00.tex`〜`s07.tex`・`s99.tex`（多体系・Fock 空間・CCR/CAR 代数．Gemini の後の再校閲（著者の指示））【ch62 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch62`）
+- **Open Issues (ch62)**: 0 件（API で実測確認済み）
+- **Base Commit**: 37c25a5（`review/claude-ch61` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch62_fock_space_ccr_car.tex`)**: 略解込み（23 ページ）・略解なし（21 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 1 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 11 行；`s01`: 48 行，labels 4；`s02`: 121 行，labels 6；`s03`: 66 行，labels 6；`s04`: 41 行，labels 6；`s05`: 56 行，labels 5；`s06`: 287 行，labels 11；`s07`: 85 行，labels 5；`s99`: 118 行，labels 7）．新設ラベル：`prop:62-fock-irreducible`
+- **主な修正**: XY 模型のギャップ：$2\lvert\lvert h\rvert-1\rvert$ は $\lvert h\rvert<1-\gamma^2$ で誤り → 場合分け．準粒子数の偶奇の制約も明記／CCR の Fock 表現の既約性：証明がなかった → `prop:62-fock-irreducible`／Shale の定理：典拠 R19 に記述がない → 必要性を証明し，十分性は Q03 §39.2 と原論文／Weyl 代数・正則表現・準自由状態の定義を一般のシンプレクティック空間に広げた（`ch81` が使う）／導入：有限自由度での一意性に強連続性の仮定が抜けていた／`prop:62-bcs`：状態密度は 1 スピンあたり．典拠 T06 は Ising 模型の講義録だったので外した／`ex:62-end-van-hove-dressing` の略解：基底状態がないことの理由が誤り／`ch62/s06` を一般論・応用の順に並べ替え，実験値との比較を加えた／`ex:62-end-number`（2 粒子干渉）を差し替え，`rem:62-counter` を CAR の同値でない表現に／図：線種とラベル
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch76/s02`・`ch78/s04` の粒子数作用素の参照先を `thm:62-gamma`(4) に直した．`ch74/s06` も BCS を T06 から引いている．`ch76/s06` の既約性は `prop:62-fock-irreducible` を引ける．Shale，Shale--Stinespring，Araki--Woods，Manuceau，Slawny の原論文の本文は未確認
+- **次セッション開始地点**: `ch55`（印刷では第 69 章）の Agent 2 から開始
