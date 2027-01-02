@@ -3741,3 +3741,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch77/s07` の，削った対照表への参照を消した．Dereziński--Gérard，Pearson 1975，Levinson 1949，Dollard 1964 の本文は未確認
 - **次セッション開始地点**: `ch60b`（Batch 185）へ
+
+### Batch 185: `ch60b/s00.tex`〜`s03.tex`・`ch61/s07.tex`・`ch60b/s99.tex`（摂動論・断熱発展と幾何学的位相．Gemini の後の再校閲（著者の指示））【ch60b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch60b`）
+- **Open Issues (ch60b)**: 0 件（API で実測確認済み）
+- **Base Commit**: aa11c6c（`review/claude-ch60` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch60b_perturbation_adiabatic_berry_phase.tex`)**: 略解込み（19 ページ）・略解なし（17 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch61/s07.tex` を含む）
+- **主な修正**: `ex:60b-end-adiabatic-counter`(2)：磁束が整数でなくても Friedrichs 拡張は自由な作用素とユニタリ同値 → 不足指数の比較に直し，`thm:61-ab-integer` に証明を付けた／`prop:60b-dyson`：循環した定義／黄金律の注意：$t\to\infty$ の指数減衰は，$H$ が下に有界なら成り立たない／`prop:60b-rs-series`(3)：1 次の固有値が重複しても使える形に／断熱の目安とほかの準位の混合の 1 次の式を追加（`ch60c` が使う）／Aharonov--Bohm 効果の典拠：Q01 にない → 原論文と，断面積・不足指数の導出／Chern 数，ホロノミー，Landau--Zener は `ch27`・`ch28`・`ch54` の参照に替えた／`ex:60b-end-spin-monopole-proj` を差し替え／図：Berry 曲率の矢印が逆，積分路の半径．`fig:61-ab-interference` は `ch27` の図と重複し符号も逆 → 削除
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch60c/s03` の 1 次の展開は $\dot P(0)=0$ でないと振動項が残る．`ch61` の微細構造の摂動は相対有界でない．Kato 1953，Ruijsenaars 1983，Aharonov--Bohm 1959，Bitter--Dubbers 1987，外村ら 1986 の本文は未確認
+- **次セッション開始地点**: `ch60c` の Agent 2 から開始
