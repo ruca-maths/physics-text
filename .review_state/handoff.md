@@ -1,2 +1,2 @@
 # Handoff State
-（Batch 164・第 16 章完了によりクリア済み．次バッチ: Batch 165 `ch46` の Agent 2 から開始）
+（Batch 166・第 46 章完了によりクリア済み．次バッチ: Batch 167 `ch47` の Agent 2 から開始）
