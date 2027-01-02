@@ -1,6 +1,6 @@
-\section{Legendre--Fenchel 変換と Cramér の定理}\label{sec:49-2}
+\section{Legendre--Fenchel 変換}\label{sec:49-2}
 
-一般の Banach 空間上の Legendre--Fenchel 変換と Fenchel--Moreau の双対定理は \chref{ch:09} \S\ref{sec:09-convex}（定理~\ref{thm:09-fenchel-moreau}）で確立済みであり，本節ではその $\R^d$ 版を確率論の対数モーメント母関数に適用する．
+Banach 空間上の Fenchel 共役と Fenchel--Moreau の定理は \chref{ch:09} \S\ref{sec:09-convex}（定理~\ref{thm:09-fenchel-moreau}）で述べた．本節では，対数モーメント母関数に使う $\R^d$ 上の性質を補う．
 
 \begin{definition}[Legendre--Fenchel 変換]\label{def:49-legendre-fenchel}
 \index{Legendre-Fenchelへんかん@Legendre--Fenchel 変換}%
@@ -13,102 +13,16 @@ $\Lambda\colon\R^d\to(-\infty,\infty]$ について
 
 \begin{lemma}[基本性質]\label{lem:49-fenchel}
 $\Lambda$ が至る所有限な凸関数で $\Lambda(0)=0$ とする．
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item $\Lambda^*$ は凸，下半連続で $\Lambda^*\ge0$．
-\item $\Lambda$ が $\eta$ で微分可能ならば，$y\defeq\nabla\Lambda(\eta)$ について $\Lambda^*(y)=\langle\eta,y\rangle-\Lambda(\eta)$ で，$y$ は $\lambda\mapsto\langle\lambda,z\rangle-\Lambda(\lambda)$ の最大値を $\eta$ でとる唯一の $z$ である．
+\item $\Lambda$ が $\eta$ で微分可能ならば，$y\defeq\nabla\Lambda(\eta)$ について $\Lambda^*(y)=\langle\eta,y\rangle-\Lambda(\eta)$ で，$\lambda\mapsto\langle\lambda,z\rangle-\Lambda(\lambda)$ が $\eta$ で最大値をとるような $z$ は $y$ だけである．
 \item $\Lambda^*$ は良いレート関数である（等位集合はコンパクト）．
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
 \item アフィン関数 $x\mapsto\langle\lambda,x\rangle-\Lambda(\lambda)$ の上限なので凸かつ下半連続．$\lambda=0$ で $\Lambda^*\ge0$．
 \item 凸関数 $\lambda\mapsto\Lambda(\lambda)-\langle\lambda,y\rangle$ は $\eta$ で勾配 $0$ なので最小値をとる（凸関数の臨界点は最小点）．したがって $\Lambda^*(y)=\langle\eta,y\rangle-\Lambda(\eta)$．逆に $\langle\lambda,z\rangle-\Lambda(\lambda)$ が $\eta$ で最大ならば $z=\nabla\Lambda(\eta)=y$．
-\item $t>0$（例えば $t=1$）をとる．$|\lambda|=t$ ならば $|\lambda^i|\le t$ より $d\lambda^i e_i$ は $\pm dt e_i$ の凸結合であり，$\lambda=\frac1d\sum_{i=1}^d d\lambda^i e_i$ と $\Lambda$ の凸性から $\Lambda(\lambda)\le M_t\defeq\max_{i,\pm}\Lambda(\pm dt e_i)<\infty$（また $0=\Lambda(0)\le\frac12\Lambda(dt e_i)+\frac12\Lambda(-dt e_i)$ より $M_t\ge0$）．$x\ne0$ について $\lambda=t\frac x{|x|}$ を選べば $\Lambda^*(x)\ge t|x|-M_t$．よって $\Lambda^*(x)\le\alpha$ ならば $|x|\le(\alpha+M_t)/t$（$x=0$ でも $\alpha\ge0$, $M_t\ge0$ より成立）で等位集合は有界，(1) から閉．
+\item $M\defeq\max_{i,\pm}\Lambda(\pm de_i)<\infty$ とおく．$|\lambda|\le1$ ならば，$d\lambda^ie_i$ は $\pm de_i$ の凸結合で $\lambda=\frac1d\sum_{i=1}^dd\lambda^ie_i$ なので，$\Lambda$ の凸性から $\Lambda(\lambda)\le M$（$\lambda=0$ とすると $M\ge0$）．$x\ne0$ について $\lambda=\frac x{|x|}$ を選べば $\Lambda^*(x)\ge|x|-M$ で，$x=0$ でも成り立つ．よって等位集合 $\{\Lambda^*\le\alpha\}$ は有界で，(1) から閉である．\qedhere
 \end{enumerate}
 \end{proof}
-
-\begin{theorem}[Cramér の定理]\label{thm:49-cramer}
-$X_1,X_2,\dots$ を $\R^d$ 値の独立同分布な確率変数とし，対数モーメント母関数 $\Lambda(\lambda)\defeq\log\mathbb E\,e^{\langle\lambda,X_1\rangle}$ がすべての $\lambda\in\R^d$ で有限であるとする．このとき $\bar X_n\defeq\frac1n\sum_{i=1}^nX_i$ の分布 $\mu_n$ は，良いレート関数 $\Lambda^*$ をもつ LDP を満たす．
-\end{theorem}
-\begin{proof}
-$\Lambda$ は凸（Hölder の不等式）である．任意の $\lambda_0\in\R^d$ と $\delta>0$ に対し，$|\lambda-\lambda_0|\le\delta$ で $|X_1|e^{\langle\lambda,X_1\rangle}\le e^{\langle\lambda_0,X_1\rangle+(\delta+1)|X_1|}$ が成り立ち，$|x|\le\sum_{i=1}^d|x^i|=\max_{\sigma\in\{\pm1\}^d}\langle\sigma,x\rangle$ より $|X_1|e^{\langle\lambda,X_1\rangle}\le\sum_{\sigma\in\{\pm1\}^d}e^{\langle\lambda_0+(\delta+1)\sigma,X_1\rangle}$ となる．右辺は $\lambda$ によらず，$\Lambda$ が至る所有限であることより可積分であるから，優収束定理により $\mathbb E\,e^{\langle\lambda,X_1\rangle}$ の各偏導関数が存在して連続であり，$\Lambda$ は $\R^d$ 上で全微分可能である．独立性から $\frac1n\log\mathbb E\,e^{n\langle\lambda,\bar X_n\rangle}=\Lambda(\lambda)$．よって Gärtner--Ellis の定理（定理~\ref{thm:49-gartner-ellis}）の仮定が成り立つ．
-\end{proof}
-
-\begin{example}\label{ex:49-cramer-examples}
-\begin{enumerate}
-\item 公平な硬貨（$X_i\in\{0,1\}$，確率 $\frac12$）：$\Lambda(\lambda)=\log\frac{1+e^\lambda}2$，$\Lambda^*(x)=x\log x+(1-x)\log(1-x)+\log2$（$x\in[0,1]$），$[0,1]$ の外で $\infty$．
-\item 標準正規分布：$\Lambda(\lambda)=\frac{|\lambda|^2}2$，$\Lambda^*(x)=\frac{|x|^2}2$．
-\end{enumerate}
-\end{example}
-\begin{proof}
-(1) $x\in(0,1)$ で $\frac{\dd}{\dd\lambda}(\lambda x-\Lambda(\lambda))=x-\frac{e^\lambda}{1+e^\lambda}=0$ から $e^\lambda=\frac x{1-x}$．代入して $x\log\frac x{1-x}-\log\frac{1}{2(1-x)}=x\log x+(1-x)\log(1-x)+\log2$．$x=0$ では $\lambda x-\Lambda(\lambda)=-\log\frac{1+e^\lambda}{2}$ が $\lambda$ について単調減少なので $\lambda\to-\infty$ で上限 $\log2$，$x=1$ では $\lambda-\Lambda(\lambda)=\log\frac{2}{1+e^{-\lambda}}$ が単調増加なので $\lambda\to\infty$ で上限 $\log2$（$0\log 0\defeq0$ として一致）．$x>1$ では $\lambda\to\infty$ で $\lambda x-\Lambda(\lambda)\ge\lambda(x-1)\to\infty$，$x<0$ では $\lambda\to-\infty$ で $\Lambda(\lambda)\to-\log2$ より $\lambda x-\Lambda(\lambda)\to\infty$．(2) 最大は $\lambda=x$．
-\end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=0.92,>=stealth]
-  % Left panel (a): Concentration of sample mean and rare tail F
-  \begin{scope}
-    \draw[->] (-0.2,0) -- (4.4,0) node[right] {$x$};
-    \draw[->] (0,-0.2) -- (0,2.85) node[above] {密度};
-    % Shaded rare event tail F = [a,1]
-    \fill[red!14] (3.0,0) rectangle (4.0,2.10);
-    \draw[red!70!black,dashed] (3.0,0) -- (3.0,2.10);
-    \node[red!70!black,below] at (3.0,0) {$a$};
-    \node[red!70!black,font=\scriptsize,align=center] at (3.5,2.47) {稀な事象\\$F=[a,1]$};
-    % n1 < n2 < n3 bell curves centered at x=2 (p=1/2)
-    \draw[blue!40,thick,domain=0.15:3.85,samples=70]
-      plot (\x, {0.85*exp(-1.1*(\x-2)^2)});
-    \draw[blue!70,thick,domain=0.45:3.55,samples=70]
-      plot (\x, {1.55*exp(-3.6*(\x-2)^2)});
-    \draw[blue!95!black,very thick,domain=0.95:3.05,samples=70]
-      plot (\x, {2.35*exp(-9.5*(\x-2)^2)});
-    \node[blue!45!black,font=\scriptsize] at (0.85,0.65) {$n_1$};
-    \node[blue!75!black,font=\scriptsize] at (1.15,1.25) {$n_2$};
-    \node[blue!95!black,font=\scriptsize] at (1.42,2.22) {$n_3$};
-    % CLT width bracket
-    \draw[<->,thick,teal!75!black] (1.62,1.15) -- (2.38,1.15);
-    \draw[thin,teal!75!black] (0.95,1.68) -- (1.70,1.18);
-    \node[teal!75!black,font=\scriptsize] at (0.74,1.82) {$O(n^{-1/2})$};
-    \draw[dotted] (2.0,0) -- (2.0,2.55);
-    \node[below] at (0,0) {$0$};
-    \node[below] at (2.0,0) {$\tfrac12$};
-    \node[below] at (4.0,0) {$1$};
-    \node[font=\small,align=center] at (2.0,-1.25) {(a) 標本平均 $\bar X_n$ の集中\\と稀な裾 $F$};
-  \end{scope}
-
-  % Right panel (b): Exact Cramér rate function vs CLT quadratic approx
-  \begin{scope}[xshift=6.3cm]
-    \draw[->] (-0.45,0) -- (4.55,0) node[right] {$x$};
-    \draw[->] (0,-0.2) -- (0,2.85) node[above] {$\Lambda^*(x)$};
-    % Vertical boundaries at x=0 and x=1
-    \draw[gray,dashed] (0,2.08) -- (4.0,2.08);
-    \draw[gray,dashed] (4.0,0) -- (4.0,2.55);
-    \node[left,font=\scriptsize] at (0,2.08) {$\log 2$};
-    % Outside [0,1]: +infty
-    \node[gray!80!black,font=\scriptsize] at (-0.28,1.4) {$+\infty$};
-    \node[gray!80!black,font=\scriptsize] at (4.35,1.4) {$+\infty$};
-    % CLT quadratic approximation 2(x-1/2)^2 (scaled by y*3)
-    \draw[orange!85!black,dashed,thick,domain=0.05:0.95,samples=60]
-      plot ({4*\x}, {3.0*(2*(\x-0.5)*(\x-0.5))});
-    % Exact rate function x ln x + (1-x) ln(1-x) + ln 2 (scaled by y*3)
-    \draw[blue!85!black,very thick,domain=0.008:0.992,samples=80]
-      plot ({4*\x}, {3.0*(\x*ln(\x)+(1-\x)*ln(1-\x)+ln(2))});
-    \fill[blue!85!black] (0,2.08) circle (1.8pt) (4.0,2.08) circle (1.8pt) (2.0,0) circle (1.8pt);
-    % Highlight point x=a=0.75 -> Lambda*(0.75) = 0.75 ln(1.5)+0.25 ln(0.5) = 0.1308 -> y = 0.392
-    \draw[red!70!black,dotted,thick] (3.0,0) -- (3.0,0.392) -- (0,0.392);
-    \fill[red!70!black] (3.0,0.392) circle (1.8pt);
-    \node[red!70!black,below] at (3.0,0) {$a$};
-    \node[red!70!black,font=\scriptsize,right] at (3.02,0.17) {$\Lambda^*(a)$};
-    % Legend labels
-    \node[blue!85!black,font=\scriptsize,right] at (0.35,2.42) {厳密レート関数 $\Lambda^*(x)$};
-    \node[orange!85!black,font=\scriptsize,align=center] at (2.0,1.35) {CLT 2 次近似\\$2(x-\tfrac12)^2$};
-    \node[below] at (0,0) {$0$};
-    \node[below] at (2.0,0) {$\tfrac12$};
-    \node[below] at (4.0,0) {$1$};
-    \node[font=\small,align=center] at (2.0,-1.25) {(b) レート関数 $\Lambda^*(x)$ と\\CLT 近似の比較};
-  \end{scope}
-\end{tikzpicture}
-\caption{公正なコイン投げ（例~\ref{ex:49-cramer-examples}(1)）に対する標本平均の集中と Cram\'er のレート関数．(a) $n_1<n_2<n_3$ と増大すると分布は $x=\frac12$ の $O(n^{-1/2})$ 近傍（中心極限定理の領域）へ集中し，稀な事象 $F=[a,1]$ の確率は $e^{-n\Lambda^*(a)}$ で指数減衰する．(b) 厳密なレート関数 $\Lambda^*(x)=x\log(2x)+(1-x)\log(2(1-x))$（$[0,1]$ 外では $+\infty$）は $x=\frac12$ 付近で CLT の 2 次近似 $2(x-\frac12)^2$ に接するが，大偏差領域ではより急峻に立ち上がる．}
-\label{fig:49-cramer-coin}
-\end{figure}

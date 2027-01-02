@@ -1,11 +1,11 @@
 \section{大偏差原理とレート関数}\label{sec:49-1}
 
-大偏差理論の直観をつかむため，最も簡単な例として公正なコイン投げ $X_1,\dots,X_n\in\{0,1\}$（各 $1/2$）の標本平均 $\bar X_n=\frac1n\sum_{i=1}^n X_i$ を考えよう．大数の法則は $\bar X_n\to\frac12$ を，中心極限定理は典型揺らぎ $\bar X_n-\frac12=O(n^{-1/2})$ が Gauss 分布に従うことを教える．これに対し，大偏差原理は $\bar X_n\approx p$（$p\ne\frac12$）という $O(1)$ の稀な揺らぎの確率を指数スケールで精密に評価する：Stirling の公式（$\log m!=m\log m-m+O(\log m)$）から
+最も簡単な例として，公平な硬貨投げ $X_1,\dots,X_n\in\{0,1\}$（各 $1/2$）の標本平均 $\bar X_n=\frac1n\sum_{i=1}^n X_i$ を考える．大数の法則は $\bar X_n\to\frac12$ を，中心極限定理は典型的なゆらぎ $\bar X_n-\frac12=O(n^{-1/2})$ が Gauss 分布で近似されることを示す．これに対し，$\bar X_n\approx p$（$p\ne\frac12$）という $O(1)$ の稀なゆらぎの確率は，Stirling の公式（$\log m!=m\log m-m+O(\log m)$）から
 \[
-\mathbb P\!\left(\bar X_n=\frac{k}{n}\right)=2^{-n}\binom{n}{k}\asymp\exp\bigl(-nI(p)\bigr),\qquad
+\mathbb P\!\left(\bar X_n=\frac{k}{n}\right)=2^{-n}\binom{n}{k}=e^{-n(I(p)+o(1))},\qquad
 I(p)\defeq p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr)
 \]
-（$k/n\to p\in(0,1)$）となる．ここで $I(p)\ge0$ は $p=\frac12$ で唯一の零点 $0$ をもち（大数の法則），$p=\frac12$ の近傍での 2 次展開 $I(p)\approx 2(p-\frac12)^2$ は中心極限定理の Gauss 指数 $\exp(-2n(p-\frac12)^2)$ に一致する．以下の定義は，この「指数的減衰率 $I$」を一般の距離空間上の確率測度列へ抽象化したものである．
+（$k/n\to p\in(0,1)$）となる．$I(p)\ge0$ は $p=\frac12$ だけで $0$ になり（大数の法則），$p=\frac12$ の近傍での 2 次展開 $I(p)\approx 2(p-\frac12)^2$ は中心極限定理の Gauss 指数 $\exp(-2n(p-\frac12)^2)$ に一致する．この指数的減衰率 $I$ を，一般の距離空間上の確率測度の列について定義する．
 
 以下 $\mathcal X$ は距離空間，$\mu_n$ は $\mathcal X$ 上の Borel 確率測度の列とする．
 
@@ -19,13 +19,20 @@ I(p)\defeq p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr)
 \end{definition}
 
 \begin{proposition}[レート関数の一意性]\label{prop:49-rate-unique}
-LDP のレート関数は一意である（$\mathcal X$ が Polish 空間または局所コンパクト距離空間—より一般に各 $\mu_n$ が緊密—のとき，弱い LDP についても成り立つ，\RLabel{引用}\cite{B41}）．さらに $\mathcal X$ の各点 $x$ について
+LDP のレート関数は一意である（$\mathcal X$ が局所コンパクトならば，弱い LDP のレート関数も一意である）．さらに $\mathcal X$ の各点 $x$ について
 \[
 -I(x)=\lim_{\delta\to0}\liminf_{n\to\infty}\frac1n\log\mu_n(B(x,\delta))=\lim_{\delta\to0}\limsup_{n\to\infty}\frac1n\log\mu_n(B(x,\delta)).
 \]
 \end{proposition}
 \begin{proof}
-開球について下からの評価から $\liminf\frac1n\log\mu_n(B(x,\delta))\ge-\inf_{B(x,\delta)}I\ge-I(x)$．閉球について上からの評価から $\limsup\frac1n\log\mu_n(B(x,\delta))\le\limsup\frac1n\log\mu_n(\bar B(x,\delta))\le-\inf_{\bar B(x,\delta)}I$ で，$I$ の下半連続性から $\inf_{\bar B(x,\delta)}I\to I(x)$（$\delta\to0$）．よって二つの極限はともに $-I(x)$ に等しく，$I$ は $\mu_n$ のみから決まる．
+開球について下からの評価から $\liminf\frac1n\log\mu_n(B(x,\delta))\ge-\inf_{B(x,\delta)}I\ge-I(x)$．閉球について上からの評価から $\limsup\frac1n\log\mu_n(B(x,\delta))\le\limsup\frac1n\log\mu_n(\bar B(x,\delta))\le-\inf_{\bar B(x,\delta)}I$ で，$I$ の下半連続性から $\inf_{\bar B(x,\delta)}I\to I(x)$（$\delta\to0$）．よって二つの極限はともに $-I(x)$ に等しく，$I$ は $\mu_n$ のみから決まる．$\mathcal X$ が局所コンパクトならば，小さい $\delta$ について $\bar B(x,\delta)$ はコンパクトなので，弱い LDP で足りる．
+\end{proof}
+
+\begin{lemma}[閉部分集合への制限]\label{lem:49-restriction}
+$E\subset\mathcal X$ を閉集合とし，すべての $n$ で $\mu_n(E)=1$ とする．$\mu_n$ が $\mathcal X$ 上でレート関数 $I$ の LDP を満たすことは，$E$ の外で $I=\infty$ であり，かつ $\mu_n$ が $E$ 上でレート関数 $I|_E$ の LDP を満たすことと同値である．
+\end{lemma}
+\begin{proof}
+$\mathcal X$ 上の LDP が成り立てば，開集合 $E^c$ についての下からの評価から $-\inf_{E^c}I\le-\infty$，すなわち $E^c$ 上で $I=\infty$ である．$I=\infty$（$E^c$ 上）のもとでは，任意の $A\subset\mathcal X$ について $\mu_n(A)=\mu_n(A\cap E)$，$\inf_AI=\inf_{A\cap E}I$ である．$E$ の閉集合（開集合）は $\mathcal X$ の閉集合（開集合）と $E$ の共通部分なので，二つの LDP は同じ不等式からなる．$\{I\le\alpha\}$（$\alpha<\infty$）は $E$ に含まれ，$E$ は閉なので，$I$ と $I|_E$ の下半連続性も同値である．
 \end{proof}
 
 \begin{definition}[指数的緊密性]
@@ -37,5 +44,11 @@ $\mu_n$ が\textbf{指数的に緊密}であるとは，すべての $\alpha<\in
 $\mu_n$ が指数的に緊密で，レート関数 $I$ の弱い LDP を満たすならば，$\mu_n$ は LDP を満たし，$I$ は良いレート関数である．
 \end{proposition}
 \begin{proof}
-閉集合 $F$ について $\mu_n(F)\le\mu_n(F\cap K_\alpha)+\mu_n(K_\alpha^c)$ で，$F\cap K_\alpha$ はコンパクト．$\limsup\frac1n\log(a_n+b_n)=\max(\limsup\frac1n\log a_n,\limsup\frac1n\log b_n)$ から $\limsup\frac1n\log\mu_n(F)\le\max(-\inf_FI,-\alpha)$．$\alpha\to\infty$．良さ：$G=K_\alpha^c$（開）に下からの評価を適用すると $-\inf_{K_\alpha^c}I\le\limsup\frac1n\log\mu_n(K_\alpha^c)<-\alpha$ なので $\{I\le\alpha\}\subset K_\alpha$．$\{I\le\alpha\}$ は閉（下半連続性）なのでコンパクト．
+閉集合 $F$ について $\mu_n(F)\le\mu_n(F\cap K_\alpha)+\mu_n(K_\alpha^c)$ で，$F\cap K_\alpha$ はコンパクト．一般に
+\[
+\limsup_{n\to\infty}\frac1n\log(a_n+b_n)=\max\Bigl(\limsup_{n\to\infty}\frac1n\log a_n,\ \limsup_{n\to\infty}\frac1n\log b_n\Bigr)
+\]
+なので $\limsup\frac1n\log\mu_n(F)\le\max(-\inf_FI,-\alpha)$．$\alpha\to\infty$．
+
+良さ：$G=K_\alpha^c$（開）に下からの評価を適用すると $-\inf_{K_\alpha^c}I\le\limsup\frac1n\log\mu_n(K_\alpha^c)<-\alpha$ なので $\{I\le\alpha\}\subset K_\alpha$．$\{I\le\alpha\}$ は閉（下半連続性）なのでコンパクト．
 \end{proof}
