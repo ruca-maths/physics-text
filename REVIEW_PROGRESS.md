@@ -3657,3 +3657,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Cameron（1960）は書誌だけ確認．市販書 B01〜B58 は未確認
 - **次セッション開始地点**: `ch58b` の Agent 2 から開始
+
+### Batch 181: `ch58b/s00.tex`・`ch61/s01.tex`〜`s03.tex`・`ch58b/s99.tex`（角運動量と球面テンソル演算子．Gemini の後の再校閲（著者の指示））【ch58b 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch58b`）
+- **Open Issues (ch58b)**: 0 件（API で実測確認済み）
+- **Base Commit**: 5c56d19（`review/claude-ch58` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch58b_angular_momentum_tensor_operators.tex`)**: 略解込み（13 ページ）・略解なし（11 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 3 点を画像で確認．`STATIC_CHECK_OK`（`ch58b/s00.tex`，`ch61/s01.tex`〜`s03.tex`，`ch58b/s99.tex`）．新設ラベル：`prop:61-legendre`，`ex:61-spin-orbit`，`ex:61-tensor-operators`
+- **主な修正**: `def:61-spherical-tensor`・`thm:61-wigner-eckart`：定義域の条件が抜けていた → 有限変換の共変性から証明し直した／$Y_{lm}$ の一般の定義と位相の規約を明記し，Legendre 関数による表示を証明／`def:61-cg-coeff`：係数が実数で，位相を決める係数が 0 でないことの証明を追加／`ex:61-two-spins`：$\boldsymbol S_1\cdot\boldsymbol S_2$ の値を交換相互作用の「起源」としていた／`ex:61-end-tensor-counter` の略解／`rem:58b-counter`：本文の言い直し → 1 価でない関数の例に／文献欄：Q03・M22・M23 に Wigner--Eckart の定理はない → Q23 第 3 章／`ex:61-end-projection-theorem-check` を重陽子の磁気モーメントの問題に差し替え／図：$Y_{1,\pm1}$ の符号，反転の矢印，遷移の向き
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch61` の残り（第 67 章）は未校閲．`ch61/s99` の `ex:61-end-lande-check` は公式への代入だけ．市販書 B17・B36・B57・B58 は未確認
+- **次セッション開始地点**: `ch59`（Batch 182・183）へ
