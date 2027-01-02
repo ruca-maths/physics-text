@@ -2,30 +2,17 @@
 
 \begin{physics}
 \textbf{散乱実験の数学.}
-加速器実験で測られる断面積は S 行列の成分の絶対値の 2 乗である．波動作用素は「遠い過去・未来の自由粒子」と「相互作用する系の状態」の対応を与え，漸近完全性は「すべての状態は束縛状態か散乱状態のいずれか（またはその重ね合わせ）」という，物理学者が暗黙に仮定している事実を定理にする．Enss の証明は，「散乱状態は RAGE の定理により有界領域から去り，去った後は外向きか内向きかに分かれ，外向き部分は自由運動に漸近し，内向き部分は過去に遡ると消える」という直観的な描像をそのまま証明にしたものである．場の量子論の散乱理論（Haag--Ruelle 理論，後の \chref{ch:77} \S\ref{sec:77-7}）はこの考え方を相対論的な場に拡張する．
+散乱実験で測られる微分断面積は，$S(E)-\mathbf 1$ の積分核の絶対値の 2 乗の $4\pi^2/E$ 倍である（定義~\ref{def:60-cross-section}）．波動作用素は「遠い過去・未来の自由粒子」と「相互作用する系の状態」の対応を与え，漸近完全性は「すべての状態は束縛状態か散乱状態のいずれか（またはその重ね合わせ）」という，物理でふつう暗黙に仮定される事実を，定理として述べたものである．相対論的な場の量子論では，$H_0$ による自由な時間発展との比較が使えないので，波動作用素の構成を改める必要がある（Haag--Ruelle の理論，後の \chref{ch:77} \S\ref{sec:77-7}）．
 \end{physics}
 
-\paragraph{非相対論的散乱（本章）と相対論的 Haag--Ruelle 散乱（後の \chref{ch:77} \S\ref{sec:77-7}）の対照表.}
-量子力学の散乱理論と相対論的場の量子論の散乱理論は，漸近極限により散乱行列 $S$ を構成する発想を共有する一方で，粒子数非保存と Haag の定理（後の \chref{ch:76} 定理~\ref{thm:76-haag}）により構造が大きく異なる：
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
-\hline
-比較項目 & 非相対論的散乱（本章） & 相対論的 Haag--Ruelle 散乱（後の \chref{ch:77} \S\ref{sec:77-7}） \\
-\hline
-自由比較動力学 $H_0$ の有無 & 固定粒子数空間 $L^2(\R^3)$ 上で自由 Hamiltonian $H_0=-\Delta$ と $H=H_0+V$ を同一空間上で比較する（\S\ref{sec:60-1}）． & 粒子数が保存せず，Haag の定理（後の \chref{ch:76} 定理~\ref{thm:76-haag}）により自由場と相互作用場を結ぶ相互作用描像が存在しないため，$H_0$ による直接比較は使えない． \\
-漸近状態と波動作用素の構成 & M\o ller 波動作用素 $\Omega_\pm=\operatorname*{s-lim}_{t\to\pm\infty}e^{\ii tH}e^{-\ii tH_0}$（定義~\ref{def:60-wave-operator}）；長距離ポテンシャルでは修正波動作用素 $\Omega_\pm^D$（\S\ref{sec:60-5}）． & 質量殻 $H_m^+$ 近傍の試験関数による時間依存生成作用素 $\phi_t(f)$ の積の極限 $\lim_{t\to\pm\infty}\phi_t(f_1)\cdots\phi_t(f_n)\Omega$ から等長写像 $W^{\mathrm{out/in}}$ を構成（\chref{ch:77} 定理~\ref{thm:77-haag-ruelle}）． \\
-スペクトル・質量ギャップの役割 & 正のエネルギー帯 $(0,\infty)$ への局所化と RAGE の定理（\S\ref{sec:60-3}）で散乱状態の空間散逸を扱う． & 孤立した 1 粒子質量殻 $H_m^+$ を切り出す質量ギャップ仮定が不可欠であり，質量 $0$ の粒子（QED の光子など）には直接適用できない． \\
-S 行列と漸近完全性 & $S=\Omega_+^*\Omega_-$（定義~\ref{def:60-scattering-operator}）．短距離では Enss の定理（定理~\ref{thm:60-enss}）により漸近完全性 $\operatorname{Ran}\Omega_\pm=\Hil_{\mathrm c}(H)$ と $S$ のユニタリ性が成立． & $S=W^{\mathrm{out}*}W^{\mathrm{in}}$ は Poincaré 共変（\chref{ch:77} 定理~\ref{thm:77-haag-ruelle}）だが，漸近完全性は一般には仮定せず未解決であり，LSZ 公式（\chref{ch:77} \S\ref{sec:77-7} 注意）に基盤を与える． \\
-\hline
-\end{tabular}
-\end{center}
-
 \begin{remark}[注意と反例]\label{rem:60-counter}
-\begin{enumerate}
-\item \emph{Coulomb ポテンシャルでは通常の波動作用素は存在しない}（\S\ref{sec:60-5}）．
-\item \emph{Cook の判定法は十分条件である.} $\Omega_\pm$ が存在しても $\int\norm{Ve^{-\ii tH_0}\phi}\dd t$ が発散する例がある（振動するポテンシャル）．
-\item \emph{波動作用素の存在は漸近完全性を意味しない.} 一般の $V$ について $\operatorname{Ran}\Omega_+\ne\operatorname{Ran}\Omega_-$ となりうる（Pearson の反例；\RLabel{引用}\cite{Q01}）．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Cook の判定法は十分条件である.}
+\[
+G(x)\defeq(1+|x|^2)^{-3/2}\sin|x|^2,\qquad V\defeq\Delta G
+\]
+とすると，$V$ は $|x|\to\infty$ で $-4|x|^{-1}\sin|x|^2$ のように振る舞い，命題~\ref{prop:60-coulomb-cook} と同様に $\int^\infty\norm{Ve^{-\ii tH_0}\phi_0}\dd t=\infty$ である．一方 $H(1+G)-(1+G)H_0=VG-2\nabla G\cdot\nabla$ の係数は $O(|x|^{-2})$ で $L^2$ に属するので，分散評価と Cook の判定法の証明から $e^{\ii tH}(1+G)e^{-\ii tH_0}$ は強収束し，$Ge^{-\ii tH_0}\to0$（強収束）なので $\Omega_\pm$ も存在する．
+\item \emph{波動作用素の存在は漸近完全性を意味しない.} 原点の近くで激しく振動する特異な $V$ では，$\Omega_\pm$ が存在しても $S$ がユニタリにならない，すなわち $\operatorname{Ran}\Omega_+\ne\operatorname{Ran}\Omega_-$ となることがある（\RLabel{引用}Pearson 1975）．
 \end{enumerate}
 \end{remark}
 
@@ -35,76 +22,90 @@ S 行列と漸近完全性 & $S=\Omega_+^*\Omega_-$（定義~\ref{def:60-scatter
 $V=0$ のとき $\Omega_\pm=\mathbf 1$，$S=\mathbf 1$ であることを確かめ，$V\ne0$ が有界で台がコンパクトなとき $S\ne\mathbf 1$ となりうることを，Born 近似の観点から説明せよ．
 \end{exercise}
 \begin{solution}
-$W(t)=\mathbf 1$ から明らか．$V\ne0$ ならば Born 近似の散乱振幅 $-\frac1{4\pi}\hat V$（の定数倍）は一般に $0$ でなく，弱い結合 $\lambda V$ では $S=\mathbf 1+\lambda S_1+O(\lambda^2)$ で $S_1\ne0$．厳密には $\frac{\dd}{\dd\lambda}S|_{\lambda=0}=-\ii\int_{-\infty}^\infty e^{\ii tH_0}Ve^{-\ii tH_0}\dd t$（弱い意味で）を計算する．
+$V=0$ ならば $W(t)=\mathbf 1$ なので明らかである．$V$ が有界で台がコンパクトならば $V\in L^1\cap L^2$ であり，命題~\ref{prop:60-born-rutherford}(1) により，$\lambda V$ の散乱作用素 $S(\lambda)$ の $\lambda=0$ での微分係数は，$V$ の Fourier 変換の $q=\sqrt E(\omega-\omega')$ での値に比例する積分核をもつ．$V\ne0$ ならば，この核は恒等的には $0$ でない（$E,\omega,\omega'$ を動かすと $q$ は $\R^3$ 全体を動く）．よって $\lambda\ne0$ が十分小さければ $S(\lambda)\ne\mathbf 1$ である．
 \end{solution}
 
 \begin{exercise}\label{ex:60-end-intertwining}
 $\Omega_\pm$ が存在するとき，任意の有界 Borel 関数 $g$ について $g(H)\Omega_\pm=\Omega_\pm g(H_0)$ を示せ．
 \end{exercise}
 \begin{solution}
-命題~\ref{prop:60-properties} (2) から $e^{-\ii sH}\Omega_\pm=\Omega_\pm e^{-\ii sH_0}$．$g$ が Schwartz 関数ならば $g(A)=(2\pi)^{-1/2}\int\check g(s)e^{-\ii sA}\dd s$（適切な規約で）から従う．一般の有界 Borel 関数には，一様有界な各点収束列に対して両辺がスペクトル測度に関する優収束定理（有界収束定理）で保たれることと単調族定理から拡張される．
+命題~\ref{prop:60-properties} (2) から $e^{-\ii sH}\Omega_\pm=\Omega_\pm e^{-\ii sH_0}$ である．$g$ が Schwartz 関数ならば $g(A)=(2\pi)^{-1/2}\int\check g(s)e^{-\ii sA}\dd s$ から従う．$g_n\to g$ が一様有界な各点収束ならば $g_n(H),g_n(H_0)$ は強収束するので，単調族定理により，等式は一般の有界 Borel 関数に拡張される．
 \end{solution}
 
 \begin{exercise}\label{ex:60-end-cook-power}
-定理~\ref{thm:60-cook}（Cook の判定法）の次元依存性を確かめよ．
-\begin{enumerate}
-\item $3$ 次元 $L^2(\R^3)$ 上で実数値有界ポテンシャル $V$ が $\abs{V(x)}\le C(1+\abs{x})^{-\alpha}$（$\alpha>1$）を満たすとき，$\alpha\in(1,\frac32)$ と $\alpha\ge\frac32$ のそれぞれについて定理~\ref{thm:60-existence} の Gauss 関数 $\phi_0(x)=e^{-\abs{x}^2/2}$ に対する $\norm{Ve^{-\ii tH_0}\phi_0}_{L^2(\R^3)}$ の $|t|\to\infty$ 評価を与え，波動作用素 $\Omega_\pm$ が存在することを確かめよ．
-\item 一方 $1$ 次元 $L^2(\R)$ 上でコンパクト台ポテンシャル $V(x)=\mathbf 1_{[-1,1]}(x)$ と 1 次元 Gauss 関数 $\phi_0(x)=e^{-x^2/2}$ をとると，$\norm{Ve^{-\ii tH_0}\phi_0}_{L^2(\R)}\ge c\abs{t}^{-1/2}$（$\abs{t}\ge 1$，$c>0$）となり，$\phi_0$ に対しては $\int_1^\infty\norm{Ve^{-\ii tH_0}\phi_0}\dd t=\infty$ となることを示せ．また $1$ 次元で Cook の判定法を $\alpha>1$ に適用するには $\mathcal D=\{\phi\in\mathcal S(\R)\st 0\notin\supp\hat\phi\}$ をとればよい理由（原点付近の波束振幅の非定常位相による急速減衰）を説明せよ．
+定理~\ref{thm:60-cook}（Cook の判定法）は $L^2(\R)$ でも同じ証明で成り立つ．$V(x)=\mathbf 1_{[-1,1]}(x)$ と $\phi_0(x)=e^{-x^2/2}$ について，$\norm{Ve^{-\ii tH_0}\phi_0}\ge c\abs{t}^{-1/2}$（$\abs{t}\ge 1$，$c>0$）となり，$\int_1^\infty\norm{Ve^{-\ii tH_0}\phi_0}\dd t=\infty$ であることを示せ．また，$\abs{V(x)}\le C(1+\abs{x})^{-\alpha}$（$\alpha>1$）を満たす有界な $V$ について，$\mathcal D=\{\phi\in\mathcal S(\R)\st 0\notin\supp\hat\phi\}$ をとれば $1$ 次元でも Cook の判定法が使えることを示せ．
+\end{exercise}
+\begin{solution}
+$1$ 次元の自由伝播では $\abs{(e^{-\ii tH_0}\phi_0)(x)}=\sigma_t^{-1/2}e^{-x^2/(2\sigma_t^2)}$ である．$\abs{t}\ge 1$ では $\sigma_t\le\sqrt 5\abs{t}$ で，$x\in[-1,1]$ 上で $e^{-x^2/\sigma_t^2}\ge e^{-1/5}$ なので
+\[
+\norm{Ve^{-\ii tH_0}\phi_0}_{L^2(\R)}^2=\sigma_t^{-1}\int_{-1}^1 e^{-x^2/\sigma_t^2}\dd x\ge \frac{2e^{-1/5}}{\sqrt 5\,\abs{t}}
+\]
+となる（波数 $0$ の近くの遅い成分が原点の近くに残るためである）．一方，$\mathcal D$ は $L^2(\R)$ で稠密である．$\phi\in\mathcal D$ について $v\defeq\inf\{\abs\xi\st\xi\in\supp\hat\phi\}>0$ とおく．$(e^{-\ii tH_0}\phi)(x)=(2\pi)^{-1/2}\int_{\R}e^{\ii(x\xi-t\xi^2)}\hat\phi(\xi)\dd\xi$ で，$|x|\le v\abs{t}$ ならば位相の停留点 $\xi=x/(2t)$ は $\supp\hat\phi$ から $v/2$ 以上離れているので，部分積分により任意の $N$ で $\sup_{|x|\le v|t|}\abs{(e^{-\ii tH_0}\phi)(x)}=O(\abs{t}^{-N})$ となる．$|x|>v|t|$ では $\abs{V(x)}=O(\abs{t}^{-\alpha})$ なので，合わせて $\norm{Ve^{-\ii tH_0}\phi}=O(\abs{t}^{-\alpha})$ となり，可積分である．
+\end{solution}
+
+\begin{exercise}\label{ex:60-end-np-scattering}
+中性子と陽子の低エネルギー散乱を，相対座標の $s$ 波だけを考え，例~\ref{ex:60-square-well-s-wave} の井戸（$a=2.1\,\mathrm{fm}$）で調べる．換算質量を $m$ とすると，この例の単位でのエネルギー $1\,\mathrm{fm}^{-2}$ は $\hbar^2/2m\approx41.5\,\mathrm{MeV\,fm^2}$ から $41.5\,\mathrm{MeV}$ にあたる．
+\begin{enumerate}[label=(\arabic*)]
+\item スピン三重項には束縛状態（重陽子，束縛エネルギー $2.22\,\mathrm{MeV}$）がただ一つある．これから井戸の深さ $V_0$ と散乱長 $a_{\mathrm s}$ を定め，低エネルギーの断面積 $4\pi a_{\mathrm s}^2$ を求めよ．
+\item スピンをそろえない実験で測った低エネルギーの断面積は約 $20.5\,\mathrm b$（$1\,\mathrm b=100\,\mathrm{fm}^2$）である．三重項は確率 $\frac34$，一重項は確率 $\frac14$ で現れる．一重項の散乱長の大きさを求めよ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) 定理~\ref{thm:60-existence} と同様に $\sigma_t=(1+4t^2)^{1/2}$ として $x=\sigma_t y$ と置換すると $\norm{Ve^{-\ii tH_0}\phi_0}_2^2=\int_{\R^3}\abs{V(\sigma_t y)}^2 e^{-\abs{y}^2}\dd y$．$\alpha\in(1,\frac32)$ のときは $2\alpha<3$ ゆえ $|y|^{-2\alpha}e^{-|y|^2}\in L^1(\R^3)$ であり，$\abs{V(\sigma_t y)}\le C(\sigma_t\abs{y})^{-\alpha}$ より $\norm{Ve^{-\ii tH_0}\phi_0}_2=O(\abs{t}^{-\alpha})\in L^1(\{\abs{t}\ge 1\})$ を得る．$\alpha\ge\frac32$ のときは $\alpha'\in(1,\frac32)$ を選べば $\abs{V(x)}\le C(1+\abs{x})^{-\alpha}\le C(1+\abs{x})^{-\alpha'}$ が成り立つため直ちに $\alpha\in(1,\frac32)$ の場合へ帰着する（あるいは $\alpha>\frac32$ なら $V\in L^2(\R^3)$ と分散評価 $\norm{e^{-\ii tH_0}\phi_0}_\infty=O(\abs{t}^{-3/2})$ から直ちに $O(\abs{t}^{-3/2})$ を得る）．平行移動した $\phi_a$ でも同様ゆえ Cook の判定法により $\Omega_\pm$ が存在する．
-(2) $n=1$ の自由伝播では $\abs{(e^{-\ii tH_0}\phi_0)(x)}=\sigma_t^{-1/2}e^{-x^2/(2\sigma_t^2)}$ ゆえ，$\abs{t}\ge 1$ で $\sigma_t\le\sqrt 5\abs{t}$ かつ $x\in[-1,1]$ 上で $e^{-x^2/\sigma_t^2}\ge e^{-1/5}$ より
-\[
-\norm{Ve^{-\ii tH_0}\phi_0}_{L^2(\R)}^2=\sigma_t^{-1}\int_{-1}^1 e^{-x^2/\sigma_t^2}\dd x\ge \frac{2e^{-1/5}}{\sqrt 5\,\abs{t}},
-\]
-すなわち $\norm{Ve^{-\ii tH_0}\phi_0}_{L^2(\R)}\ge c\abs{t}^{-1/2}\notin L^1(1,\infty)$ となる（波数 $k=0$ 付近の零速度成分が原点に留まるため）．これに対し $\mathcal D=\{\phi\in\mathcal S(\R)\st 0\notin\supp\hat\phi\}$ は $L^2(\R)$ で稠密であり，$v\defeq\inf\abs{\supp\hat\phi}>0$ をとると $(e^{-\ii tH_0}\phi)(x)=(2\pi)^{-1/2}\int_{\R}e^{\ii(x\xi-t\xi^2)}\hat\phi(\xi)\dd\xi$ において $|x|\le v\abs{t}$ では位相の停留点 $\xi=x/(2t)$ が $\supp\hat\phi$ の外にあるため部分積分で任意の $N$ に対し $\sup_{|x|\le v|t|}\abs{(e^{-\ii tH_0}\phi)(x)}=O(\abs{t}^{-N})$ となり，$|x|>v|t|$ からは $\abs{V(x)}=O(\abs{t}^{-\alpha})$ により $\norm{Ve^{-\ii tH_0}\phi}_2=O(\abs{t}^{-\alpha})\in L^1$ が得られる．
+(1) 束縛エネルギーは $\kappa^2=2.22/41.5\,\mathrm{fm}^{-2}$，すなわち $\kappa\approx0.231\,\mathrm{fm}^{-1}$ である．束縛状態の $u$ は $r<a$ で $\sin q_{\mathrm b}r$，$r>a$ で $e^{-\kappa r}$ に比例するので（$q_{\mathrm b}^2=V_0-\kappa^2$），$q_{\mathrm b}\cot q_{\mathrm b}a=-\kappa$ である．ただ一つの束縛状態なので $\frac\pi2<q_{\mathrm b}a<\pi$ の解をとると $q_{\mathrm b}a\approx1.83$ で，$V_0\approx0.813\,\mathrm{fm}^{-2}$（約 $34\,\mathrm{MeV}$），$q_0a=\sqrt{V_0}\,a\approx1.89$ となる．よって $a_{\mathrm s}=a\bigl(1-\frac{\tan q_0a}{q_0a}\bigr)\approx5.4\,\mathrm{fm}$，$4\pi a_{\mathrm s}^2\approx3.7\,\mathrm b$ である．
+
+(2) 一重項の断面積を $\sigma'$ とすると，$\frac34\cdot3.7\,\mathrm b+\frac14\sigma'=20.5\,\mathrm b$ から $\sigma'\approx71\,\mathrm b$，散乱長の大きさは $\sqrt{\sigma'/4\pi}\approx24\,\mathrm{fm}$ である．三重項だけでは測定値を説明できないことから，核力がスピンによることがわかる．実際の一重項の散乱長は負で，束縛状態が現れる（$q_0a=\frac\pi2$）直前の深さの井戸にあたる．
 \end{solution}
 
 \begin{exercise}\label{ex:60-end-1d-delta-waveop}
-命題~\ref{prop:60-double-delta-resonance} の 1 次元 2 重 $\delta$ 障壁 $V(x)=\alpha\bigl(\delta(x)+\delta(x-a)\bigr)$（$\alpha>0$，$a>0$）について次を確かめよ．
-\begin{enumerate}
-\item $\theta_1\defeq\arctan\frac{2k}{\alpha}\in(0,\frac{\pi}{2})$ とおくとき，単一障壁の振幅が $t_1(k)=-\ii\sin\theta_1\,e^{\ii\theta_1}$，$r_1(k)=-\cos\theta_1\,e^{\ii\theta_1}$ と書けること，および 2 重障壁の透過振幅 $t_2(k)$ と反射振幅 $r_2(k)$ が $\Phi(k)\defeq ka+\theta_1$ を用いて
+命題~\ref{prop:60-double-delta-resonance} の 1 次元二重 $\delta$ 障壁 $V(x)=\alpha\bigl(\delta(x)+\delta(x-a)\bigr)$（$\alpha>0$，$a>0$）について次を確かめよ．
+\begin{enumerate}[label=(\arabic*)]
+\item $\theta_1\defeq\arctan\frac{2k}{\alpha}\in(0,\frac{\pi}{2})$ とおくとき，単一障壁の振幅が $t_1(k)=-\ii\sin\theta_1\,e^{\ii\theta_1}$，$r_1(k)=-\cos\theta_1\,e^{\ii\theta_1}$ と書けること，および二重障壁の透過振幅 $t_2(k)$ と反射振幅 $r_2(k)$ が $\Phi(k)\defeq ka+\theta_1$ を用いて
 \[
 t_2(k)=\frac{-\sin^2\theta_1\,e^{2\ii\theta_1}}{1-\cos^2\theta_1\,e^{2\ii\Phi(k)}},\qquad
 r_2(k)=-\cos\theta_1\,e^{\ii\theta_1}\,\frac{1-e^{2\ii\Phi(k)}}{1-\cos^2\theta_1\,e^{2\ii\Phi(k)}}
 \]
-と表され，任意の $k>0$ で確率保存則 $\abs{t_2(k)}^2+\abs{r_2(k)}^2=1$ を満たすことを直接計算せよ．
-\item 強い障壁 $\alpha a\gg 1$ において，第 $n$ 共鳴波数 $k_{\mathrm{res},n}$（$\Phi(k_{\mathrm{res},n})=n\pi$）の近傍 $k=k_{\mathrm{res},n}+\delta k$ での透過係数 $\abs{t_2(k)}^2$ を展開し，半値全幅 $\Gamma_k\approx\frac{4(n\pi/a)^2}{\alpha^2 a}$ をもつ Breit--Wigner 型ローレンツ関数 $\frac{(\Gamma_k/2)^2}{(\delta k)^2+(\Gamma_k/2)^2}$ に漸近することを確かめよ（命題~\ref{prop:60-double-delta-resonance}(3) の共鳴極 $k_n$ の虚部と $-\Gamma_k/2$ が一致することを確認せよ）．
+と表され，任意の $k>0$ で確率保存則 $\abs{t_2(k)}^2+\abs{r_2(k)}^2=1$ を満たすことを示せ．
+\item 強い障壁 $\alpha a\gg 1$ において，第 $n$ 共鳴波数 $k_{\mathrm{res},n}$（$\Phi(k_{\mathrm{res},n})=n\pi$）の近く $k=k_{\mathrm{res},n}+\delta k$ での透過係数は，半値全幅 $\Gamma_k\approx\frac{4(n\pi/a)^2}{\alpha^2 a}$ の Lorentz 関数
+\[
+\frac{(\Gamma_k/2)^2}{(\delta k)^2+(\Gamma_k/2)^2}
+\]
+で近似され，$-\Gamma_k/2$ は共鳴極 $k_n$ の虚部の主要項に等しいことを確かめよ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-(1) $1-\frac{2\ii k}{\alpha}=1-\ii\tan\theta_1=\frac{e^{-\ii\theta_1}}{\cos\theta_1}$ ゆえ $r_1=\frac{-1}{1-2\ii k/\alpha}=-\cos\theta_1\,e^{\ii\theta_1}$，$t_1=1+r_1=\frac{-2\ii k/\alpha}{1-2\ii k/\alpha}=-\ii\sin\theta_1\,e^{\ii\theta_1}$ である．また $t_1^2-r_1^2=(t_1-r_1)(t_1+r_1)=1\cdot(-\cos\theta_1-\ii\sin\theta_1)e^{\ii\theta_1}=-e^{2\ii\theta_1}$．命題~\ref{prop:60-double-delta-resonance} の証明より $1+r_2=\frac{1+r_1 e^{2\ii ka}}{t_1}t_2$ であり，$t_2=\frac{t_1^2}{1-r_1^2 e^{2\ii ka}}$ を代入して $r_1=t_1-1$ を用いると
+(1) 命題~\ref{prop:60-double-delta-resonance}(2) の証明で見たとおり $r_1=-\cos\theta_1\,e^{\ii\theta_1}$ で，$t_1=\frac{2\ii k}{\alpha}r_1=\ii\tan\theta_1\,r_1=-\ii\sin\theta_1\,e^{\ii\theta_1}$ である．また $t_1^2-r_1^2=(t_1-r_1)(t_1+r_1)=1\cdot(-\cos\theta_1-\ii\sin\theta_1)e^{\ii\theta_1}=-e^{2\ii\theta_1}$ となる．命題~\ref{prop:60-double-delta-resonance} の証明より
 \[
-r_2=\frac{(1+r_1 e^{2\ii ka})t_1-(1-r_1^2 e^{2\ii ka})}{1-r_1^2 e^{2\ii ka}}=\frac{r_1+r_1(t_1^2-r_1^2)e^{2\ii ka}}{1-r_1^2 e^{2\ii ka}}=-\cos\theta_1\,e^{\ii\theta_1}\,\frac{1-e^{2\ii(ka+\theta_1)}}{1-\cos^2\theta_1\,e^{2\ii(ka+\theta_1)}}
+1+r_2=\frac{1+r_1 e^{2\ii ka}}{t_1}t_2,\qquad t_2=\frac{t_1^2}{1-r_1^2 e^{2\ii ka}}
 \]
-が得られる．共通分母の絶対値 2 乗は $\abs{1-\cos^2\theta_1\,e^{2\ii\Phi}}^2=(1-\cos^2\theta_1)^2+4\cos^2\theta_1\sin^2\Phi=\sin^4\theta_1+4\cos^2\theta_1\sin^2\Phi$ であり，分子の 2 乗和は $\abs{t_2}^2$ の分子 $\sin^4\theta_1$ と $\abs{r_2}^2$ の分子 $\cos^2\theta_1\abs{1-e^{2\ii\Phi}}^2=4\cos^2\theta_1\sin^2\Phi$ の和となって分母に正確に一致するため，$\abs{t_2(k)}^2+\abs{r_2(k)}^2=1$ が成り立つ．
-(2) $\Phi(k_{\mathrm{res},n}+\delta k)=n\pi+\Phi'(k_{\mathrm{res},n})\delta k+O(\delta k^2)$ において，$\alpha a\gg 1$ では $k_{\mathrm{res},n}\approx\frac{n\pi}{a}$，$\Phi'(k)=a+\frac{2/\alpha}{1+(2k/\alpha)^2}\approx a$，$\sin\theta_1\approx\frac{2k_{\mathrm{res},n}}{\alpha}\ll 1$，$\cos\theta_1\approx 1$ である．よって $\sin^2\Phi\approx a^2(\delta k)^2$ となり，
+であり，第 2 式を第 1 式に代入して $r_1=t_1-1$ を用いると
+\begin{align*}
+r_2&=\frac{(1+r_1 e^{2\ii ka})t_1-(1-r_1^2 e^{2\ii ka})}{1-r_1^2 e^{2\ii ka}}=\frac{r_1+r_1(t_1^2-r_1^2)e^{2\ii ka}}{1-r_1^2 e^{2\ii ka}}\\
+&=-\cos\theta_1\,e^{\ii\theta_1}\,\frac{1-e^{2\ii\Phi}}{1-\cos^2\theta_1\,e^{2\ii\Phi}}
+\end{align*}
+が得られる．分母の絶対値の 2 乗は $\sin^4\theta_1+4\cos^2\theta_1\sin^2\Phi$，分子の絶対値の 2 乗は $\sin^4\theta_1$ と $\cos^2\theta_1\abs{1-e^{2\ii\Phi}}^2=4\cos^2\theta_1\sin^2\Phi$ なので，$\abs{t_2(k)}^2+\abs{r_2(k)}^2=1$ である．
+
+(2) $\Phi(k_{\mathrm{res},n}+\delta k)=n\pi+\Phi'(k_{\mathrm{res},n})\delta k+O(\delta k^2)$ と展開する．$\alpha a\gg 1$ では $k_{\mathrm{res},n}\approx\frac{n\pi}{a}$，$\Phi'(k)=a+\frac{2/\alpha}{1+(2k/\alpha)^2}\approx a$，$\sin\theta_1\approx\frac{2k_{\mathrm{res},n}}{\alpha}\ll 1$，$\cos\theta_1\approx 1$ である．よって $\sin^2\Phi\approx a^2(\delta k)^2$ となり，
 \[
-\abs{t_2(k)}^2=\frac{\sin^4\theta_1}{\sin^4\theta_1+4\cos^2\theta_1\sin^2\Phi}\approx\frac{(\Gamma_k/2)^2}{(\delta k)^2+(\Gamma_k/2)^2},\qquad \frac{\Gamma_k}{2}\defeq\frac{\sin^2\theta_1}{2a}\approx\frac{2(n\pi/a)^2}{\alpha^2 a}
+\abs{t_2(k)}^2=\frac{\sin^4\theta_1}{\sin^4\theta_1+4\cos^2\theta_1\sin^2\Phi}\approx\frac{(\Gamma_k/2)^2}{(\delta k)^2+(\Gamma_k/2)^2},\quad \frac{\Gamma_k}{2}\defeq\frac{\sin^2\theta_1}{2a}\approx\frac{2(n\pi/a)^2}{\alpha^2 a}
 \]
-となる．これは命題~\ref{prop:60-double-delta-resonance}(3) の共鳴極 $k_n$ の虚部 $-\operatorname{Im}k_n=\frac{2(n\pi/a)^2}{\alpha^2 a}$ と正確に一致する．
+となる．これは命題~\ref{prop:60-double-delta-resonance}(3) の共鳴極について $-\operatorname{Im}k_n$ の主要項に等しい．
 \end{solution}
 
 \begin{exercise}\label{ex:60-end-ac-counter}
-波動作用素と漸近完全性（\S\ref{sec:60-2}, \S\ref{sec:60-5}）における仮定の必要性を次で確かめよ．
-\begin{enumerate}
-\item 波動作用素 $\Omega_\pm$ が存在しても漸近完全性（あるいは $\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$）が破れる場合，散乱作用素 $S=\Omega_+^*\Omega_-$ はユニタリはおろか等長作用素にもならないことを示せ：すなわち $\operatorname{Ran}\Omega_-\not\subset\operatorname{Ran}\Omega_+$ ならば，ある単位ベクトル $\phi_-\in\Hil$ について $\norm{S\phi_-}<1$ となることを証明せよ（命題~\ref{prop:60-S-properties}(2) の逆の精密化）．
-\item Coulomb ポテンシャル $V(x)=\kappa/|x|$（$\kappa\ne 0$，$L^2(\R^3)$）のように短距離条件 $|V(x)|\le C(1+|x|)^{-1-\varepsilon}$（$\varepsilon>0$）を $\varepsilon=0$ に緩めると，Cook の判定法が使えない（命題~\ref{prop:60-coulomb-cook}）だけでなく通常の波動作用素 $\Omega_+$ 自体が存在しないことを，定理~\ref{thm:60-dollard}（Dollard の修正波動作用素 $\Omega_+^D$ の存在と $\operatorname{Ran}\Omega_+^D=\Hil_{\mathrm c}(H)$）から背理法で証明せよ．
-\end{enumerate}
+$\Omega_\pm$ が存在し，$\operatorname{Ran}\Omega_-\not\subset\operatorname{Ran}\Omega_+$ であるとする．このとき，ある単位ベクトル $\phi_-\in\Hil$ について $\norm{S\phi_-}<1$ となり，散乱作用素 $S$ は等長でないことを示せ（命題~\ref{prop:60-S-properties}(2) の逆の精密化）．また，$1-\norm{S\phi_-}^2$ の物理的な意味を述べよ．
 \end{exercise}
 \begin{solution}
-(1) $\operatorname{Ran}\Omega_-\not\subset\operatorname{Ran}\Omega_+$ なので，$\Omega_-\phi_-\notin\operatorname{Ran}\Omega_+$ となる単位ベクトル $\phi_-\in\Hil$ が存在する．$P_+\defeq\Omega_+\Omega_+^*$ は閉部分空間 $\operatorname{Ran}\Omega_+$（命題~\ref{prop:60-properties}(1)）への直交射影であり，$\Omega_+$ は等長なので $\norm{S\phi_-}^2=\norm{\Omega_+\Omega_+^*\Omega_-\phi_-}^2=\norm{P_+\Omega_-\phi_-}^2=\norm{\Omega_-\phi_-}^2-\norm{(1-P_+)\Omega_-\phi_-}^2=1-\norm{(1-P_+)\Omega_-\phi_-}^2<1$ となる（$\Omega_-\phi_-\notin\operatorname{Ran}\Omega_+$ ゆえ $(1-P_+)\Omega_-\phi_-\ne 0$）．よって $S$ は等長でない．
-(2) $\Omega_+=\operatorname*{s-lim}_{t\to+\infty}e^{\ii tH}e^{-\ii tH_0}$ が存在すると仮定する．命題~\ref{prop:60-properties}(1), (3) より $\Omega_+$ は等長で $\operatorname{Ran}\Omega_+\subset\Hil_{\mathrm{ac}}(H)\subset\Hil_{\mathrm c}(H)$ である．一方，定理~\ref{thm:60-dollard} より $\Omega_+^D=\operatorname*{s-lim}_{t\to+\infty}e^{\ii tH}U_D(t)$ が存在し $\operatorname{Ran}\Omega_+^D=\Hil_{\mathrm c}(H)$ を満たす．任意の $\psi,\phi\in L^2(\R^3)$（ただし $\hat\psi,\hat\phi\in C_c^\infty(\R^3\setminus\{0\})$）に対し，
+$\Omega_-\phi_-\notin\operatorname{Ran}\Omega_+$ となる単位ベクトル $\phi_-$ をとる．$P_+\defeq\Omega_+\Omega_+^*$ は閉部分空間 $\operatorname{Ran}\Omega_+$（命題~\ref{prop:60-properties}(1)）への直交射影であり，$\Omega_+$ は等長なので
 \[
-\ip{\Omega_+\psi}{\Omega_+^D\phi}=\lim_{t\to+\infty}\ip{e^{\ii tH}e^{-\ii tH_0}\psi}{e^{\ii tH}U_D(t)\phi}=\lim_{t\to+\infty}\int_{\R^3}\overline{\hat\psi(\xi)}\exp\Bigl(-\ii\frac{\kappa}{2\abs{\xi}}\log(4t\abs{\xi}^2)\Bigr)\hat\phi(\xi)\,\dd\xi
+\norm{S\phi_-}^2=\norm{\Omega_+\Omega_+^*\Omega_-\phi_-}^2=\norm{P_+\Omega_-\phi_-}^2=1-\norm{(1-P_+)\Omega_-\phi_-}^2<1 .
 \]
-が成り立つ．極座標 $\xi=r\omega$ において $u\defeq\frac{\kappa}{2r}\in\R\setminus\{0\}$ と変数変換すると，右辺の積分は $\hat\psi,\hat\phi\in C_c^\infty(\R^3\setminus\{0\})$ に対するある滑らかなコンパクト台関数 $G\in C_c^\infty(\R\setminus\{0\})$ を用いて $\int_\R e^{-\ii u\log t}G(u)\,\dd u$ と書ける．$t\to+\infty$ で $\log t\to+\infty$ ゆえ Riemann--Lebesgue の補題によりこの積分は $0$ に収束する．$\{\phi\st\hat\phi\in C_c^\infty(\R^3\setminus\{0\})\}$ の稠密性から $\operatorname{Ran}\Omega_+\perp\operatorname{Ran}\Omega_+^D=\Hil_{\mathrm c}(H)$ が従い，$\operatorname{Ran}\Omega_+\subset\Hil_{\mathrm c}(H)$ と合わせて $\operatorname{Ran}\Omega_+=\{0\}$ を得るが，これは $\Omega_+$ が等長であることに矛盾する．
+$1-\norm{S\phi_-}^2$ は，遠い過去に自由に入射した粒子が，遠い未来に自由粒子として出てこない確率である．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{Q01}（主）：波動作用素，Cook の判定法，Enss の方法，S 行列，Dollard の修正波動作用素．自由伝播の評価は \RLabel{引用}．
-\item \cite{Q13}, \cite{F19}：補足．
+\item \cite{Q01}（主）：波動作用素と Cook の判定法（12.1 節），Perry の評価（12.2 節），Enss の定理（12.3 節）．
+\item \cite{Q13}：波動作用素と完全性の歴史（13 節），$N$ 体系の漸近完全性（14 節），定常散乱理論（15 節）．
+\item 原論文：J. Dollard, \emph{J. Math.\ Phys.}\ \textbf{5} (1964) 729--738（修正波動作用素）；N. Levinson, \emph{Danske Vid.\ Selsk.\ Mat.-Fys.\ Medd.}\ \textbf{25}, no.~9 (1949)（束縛状態の数と位相のずれ）；D. B. Pearson, \emph{Comm.\ Math.\ Phys.}\ \textbf{40} (1975) 125--146（漸近完全性の反例）．
 \item 併読を勧める標準的な教科書：\cite{B01}, \cite{B17}, \cite{B36}, \cite{B57}．
 \end{itemize}

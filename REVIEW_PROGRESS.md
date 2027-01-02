@@ -3720,3 +3720,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Lieb--Simon 1977，Teller 1962，Lieb 1979，Dyson 1967，Conlon--Lieb--Yau 1988，Spohn--Teufel 2001 の本文は未確認（書誌と要旨だけ）．市販書 B23 も未確認
 - **次セッション開始地点**: `ch60` の Agent 2 から開始
+
+### Batch 184: `ch60/s00.tex`〜`s06.tex`・`s99.tex`（散乱理論．Gemini の後の再校閲（著者の指示））【ch60 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch60`）
+- **Open Issues (ch60)**: 0 件（API で実測確認済み）
+- **Base Commit**: 0fe8930（`review/claude-ch59` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch60_scattering_theory.tex`)**: 略解込み（21 ページ）・略解なし（20 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 4 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 14 行；`s01`: 58 行，labels 5；`s02`: 70 行，labels 6；`s03`: 136 行，labels 7；`s04`: 264 行，labels 10；`s05`: 50 行，labels 3；`s06`: 112 行，labels 4；`s99`: 111 行，labels 7）．新設ラベル：`prop:60-coulomb-cook`，`ex:60-end-np-scattering`
+- **主な修正**: `lem:60-propagation`：典拠の Q01 にない形だった → 補題 12.5 の形に直して証明し，`thm:60-enss` を引用に頼らない証明にした／S 行列の分解，Dollard の波動作用素（存在・等長・通常の $\Omega_\pm$ の非存在）：Q01 にない引用 → 証明．多チャネルと定常解は Q13，残りは原論文／`ch60/s00`：Cook の積分の発散から $\Omega_\pm$ の非存在は出ない／`thm:60-partial-wave`：$\delta_l$ は $\pi$ の整数倍を除いて決まる／`ex:60-square-well-s-wave`：零点では $d$ 波も $O((ka)^3)$．対象はアルゴン・クリプトン・キセノン／`prop:60-double-delta-resonance`(3)：剰余の次元，陰関数定理で証明し直した／`ex:60-end-np-scattering` を追加（中性子・陽子の散乱），`ex:60-end-cook-power` を短縮／図 4 点：井戸の断面積の曲線，共鳴の極の位置，軌道の折れ
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: `ch77/s07` の，削った対照表への参照を消した．Dereziński--Gérard，Pearson 1975，Levinson 1949，Dollard 1964 の本文は未確認
+- **次セッション開始地点**: `ch60b`（Batch 185）へ
