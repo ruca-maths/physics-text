@@ -2,14 +2,13 @@
 
 \begin{physics}
 \textbf{対称性の自発的破れ.}
-外場 $0$ の Ising 模型の Hamiltonian はスピン反転 $\sigma\mapsto-\sigma$ について対称であるが，低温では対称でない Gibbs 測度 $\mu^\pm$ が現れる（定理~\ref{thm:51-peierls}）．これが\textbf{対称性の自発的破れ}の最も簡単な厳密な例であり，場の量子論の真空の縮退（\chref{ch:74}）や Higgs 機構の統計力学的な類比である．有限距離（あるいは十分速く減衰する短距離）の相互作用をもつ連続対称な系（$O(N)$ 模型，$N\ge2$）では，2 次元で自発的破れが起こらない（Mermin--Wagner の定理，\RLabel{引用}\cite{T06}）．
+外場 $0$ の Ising 模型の Hamiltonian はスピン反転 $\sigma\mapsto-\sigma$ について対称だが，低温では対称でない Gibbs 測度 $\mu^\pm$ が現れる（定理~\ref{thm:51-peierls}）．これが\textbf{対称性の自発的破れ}の最も簡単な厳密な例である．場の量子論での対応物は \chref{ch:74} で扱う．
 \end{physics}
 
 \begin{remark}[注意と反例]\label{rem:51-counter}
-\begin{enumerate}
-\item \emph{FKG 格子条件は反強磁性では成り立たない.} $J_{xy}<0$ では命題~\ref{prop:51-ising-fkg} の寄与が負になる．
-\item \emph{Griffiths 不等式は外場の符号に依存する.} 負の外場があると GKS I（$\langle\sigma_A\rangle\ge0$）は一般に破れる．
-\item \emph{Peierls の議論は 1 次元では失敗する}（\S\ref{sec:51-2} の注意）．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{反強磁性では FKG 格子条件も相関不等式も成り立たない.} $J_{xy}<0$ では命題~\ref{prop:51-ising-fkg} の寄与が負になる．たとえば 2 サイトの模型 $\mu(\sigma)\propto e^{-\beta\sigma_1\sigma_2}$（$\beta>0$）では，$\langle\sigma_1\sigma_2\rangle=-\tanh\beta<0=\langle\sigma_1\rangle\langle\sigma_2\rangle$ なので，FKG 不等式も GKS II も破れる．
+\item \emph{Griffiths 不等式は外場の符号に依存する.} 負の外場があると GKS I は一般に破れる．たとえば 1 サイトの模型 $\mu(\sigma_1)\propto e^{-\sigma_1}$ では $\langle\sigma_1\rangle=-\tanh1<0$．
 \end{enumerate}
 \end{remark}
 
@@ -19,74 +18,93 @@
 $d=2$, $J=1$ で Peierls の議論が $\mu_n^+(\sigma_0)\ge\frac12$ を与えるのは，$\sum_{\ell\ge4}\ell3^{\ell-1}e^{-2\beta\ell}\le\frac14$ のときである．$x\defeq3e^{-2\beta}$ とおいてこの和を $x$ の関数として閉じた形で表し，十分条件となる $\beta$ の値を一つ求めよ．
 \end{exercise}
 \begin{solution}
-$\sum_{\ell\ge1}\ell x^{\ell}=\frac{x}{(1-x)^2}$ なので，$\sum_{\ell\ge4}\ell3^{\ell-1}e^{-2\beta\ell}=\frac13\sum_{\ell\ge4}\ell x^\ell=\frac13\bigl(\frac x{(1-x)^2}-x-2x^2-3x^3\bigr)$．$x=0.3$（$\beta=\frac12\log10\approx1.15$）で $\frac13(0.6122-0.3-0.18-0.081)\approx0.017\le\frac14$．
+$\sum_{\ell\ge1}\ell x^{\ell}=\frac{x}{(1-x)^2}$ なので，$\sum_{\ell\ge4}\ell3^{\ell-1}e^{-2\beta\ell}=\frac13\sum_{\ell\ge4}\ell x^\ell=\frac13\bigl(\frac x{(1-x)^2}-x-2x^2-3x^3\bigr)$．$x=0.3$（$\beta=\frac12\log10\approx1.15$）で $\frac13(0.6122-0.3-0.18-0.081)\approx0.017$ となり，$\frac14$ 以下である．
 \end{solution}
 
 \begin{exercise}\label{ex:51-end-fk-two-points}
-2 頂点 1 辺のグラフで，Edwards--Sokal 結合の周辺分布を直接計算し，系~\ref{cor:51-fk-correlation} を確かめよ．
+$G=(V,E)$ が木（閉路のない連結グラフ）のとき，ランダムクラスター測度 $\phi_{p,q}$ のもとで，各辺は独立に確率 $\frac p{p+(1-p)q}$ で開くことを示せ．これと系~\ref{cor:51-fk-correlation} から，$q$ 状態 Potts 模型の相関が，$x$ と $y$ を結ぶ道の辺の数 $r$ によって
+\[
+\pi(\sigma_x=\sigma_y)-\frac1q=\Bigl(1-\frac1q\Bigr)\Bigl(\frac{e^\beta-1}{e^\beta+q-1}\Bigr)^r
+\]
+となることを導き，$q=2$ の場合を定理~\ref{thm:51-1d-ising}(2) と比べよ．
 \end{exercise}
 \begin{solution}
-$\phi(\omega_e=1)=\frac{pq}{pq+(1-p)q^2}=\frac p{p+(1-p)q}$．Potts：$\pi(\sigma_x=\sigma_y)=\frac{qe^\beta}{qe^\beta+q(q-1)}=\frac{e^\beta}{e^\beta+q-1}$．$p=1-e^{-\beta}$ を代入すると $\frac{e^\beta}{e^\beta+q-1}-\frac1q=\frac{q-1}q\cdot\frac{e^\beta-1}{e^\beta+q-1}=(1-\frac1q)\frac p{p+(1-p)q}$．
+閉路がないので，辺を一つ開くたびに連結成分は一つ減り，$k(\omega)=|V|-o(\omega)$．よって $\phi_{p,q}(\omega)\propto(p/q)^{o(\omega)}(1-p)^{|E|-o(\omega)}$ は辺ごとの積で，開く確率は $\frac{p/q}{p/q+1-p}=\frac p{p+(1-p)q}$．$x\leftrightarrow y$ は，$x$ と $y$ を結ぶただ一つの道の $r$ 本の辺がすべて開くことなので，$p=1-e^{-\beta}$ を代入すればよい．$q=2$ では括弧内が $\tanh\frac\beta2=\tanh\beta_{\mathrm I}$ となり，$\langle\sigma_x\sigma_y\rangle=(\tanh\beta_{\mathrm I})^r$ は 1 次元 Ising 鎖の相関（$J=1$）と一致する．
 \end{solution}
 
 \begin{exercise}\label{ex:51-end-counter-fkg}
-強磁性の仮定（$J_{xy}\ge0$）や正の外場の仮定を落とすと，FKG 格子条件や Griffiths 不等式（定理~\ref{thm:51-fkg}，命題~\ref{prop:51-ising-fkg}，定理~\ref{thm:51-griffiths}）が成り立たないこと（注意~\ref{rem:51-counter}(1)--(2)）を次の反例で示せ．
-\begin{enumerate}
-\item $2$ サイト $\Lambda=\{1,2\}$ 上の反強磁性 Ising 模型（$J_{12}=-1<0$, $h=0$, $\beta>0$），すなわち $\mu(\sigma)\propto e^{-\beta\sigma_1\sigma_2}$ について，$\sigma=(+1,-1)$, $\tau=(-1,+1)$ に対して FKG 格子条件（定義~\ref{def:51-fkg-condition}）が破れることを示し，増加関数 $f(\sigma)=\sigma_1$, $g(\sigma)=\sigma_2$ に対して $\mu(fg)-\mu(f)\mu(g)=\langle\sigma_1\sigma_2\rangle-\langle\sigma_1\rangle\langle\sigma_2\rangle=-\tanh\beta<0$ となり FKG 不等式・GKS II がともに破れることを計算せよ．
-\item $1$ サイト $\Lambda=\{1\}$ 上に負の外場 $h_1=-1$ を与えた模型 $\mu(\sigma_1)\propto e^{-\sigma_1}$ で $\langle\sigma_1\rangle=-\tanh 1<0$ となり GKS I が破れることを確かめよ．
+外場 $0$ の 1 次元 Ising 鎖（定義~\ref{def:51-transfer-matrix}；$N\ge4$ は偶数）で $K\defeq\beta J>0$ とおき，偶数番目のスピンだけについて和をとって粗視化する．
+\begin{enumerate}[label=(\arabic*)]
+\item 残る $N/2$ 個のスピンの分布は，$\tanh K'=\tanh^2K$ で定まる $K'$ をもつ Ising 鎖であることを示せ．
+\item 相関長が $\xi(K')=\frac12\xi(K)$ を満たすこと，この変換を繰り返すと $K$ は $0$ に近づくことを示せ．また，$K$ が大きいとき $K'\approx K-\frac12\log2$ であることから，$\xi$ の発散の速さを見積もれ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item $\sigma=(+1,-1)$ と $\tau=(-1,+1)$ に対し $\sigma\vee\tau=(+1,+1)$, $\sigma\wedge\tau=(-1,-1)$ であり，$Z=2(e^\beta+e^{-\beta})$ とおくと $\mu(\sigma)=\mu(\tau)=\frac{e^\beta}{Z}$, $\mu(\sigma\vee\tau)=\mu(\sigma\wedge\tau)=\frac{e^{-\beta}}{Z}$ となる．ゆえに $\beta>0$ のとき $\mu(\sigma\vee\tau)\mu(\sigma\wedge\tau)=\frac{e^{-2\beta}}{Z^2}<\frac{e^{2\beta}}{Z^2}=\mu(\sigma)\mu(\tau)$ となり，FKG 格子条件が破れる．また反転対称性 $\sigma\mapsto-\sigma$ から $\langle\sigma_1\rangle=\langle\sigma_2\rangle=0$ である一方，$\langle\sigma_1\sigma_2\rangle=\frac{2e^{-\beta}-2e^\beta}{2(e^\beta+e^{-\beta})}=-\tanh\beta<0$ となり，増加関数 $f(\sigma)=\sigma_1$, $g(\sigma)=\sigma_2$ について $\mu(fg)<\mu(f)\mu(g)$ となる．
-\item $1$ サイトの分配関数は $Z=e^{-1}+e^1$ であり，$\langle\sigma_1\rangle=\frac{e^{-1}-e^1}{e^{-1}+e^1}=-\tanh 1<0$ となる．定理~\ref{thm:51-griffiths} がすべての $B\subset\Lambda$ で $J_B\ge0$ を要求するのはこのためである．
+\begin{enumerate}[label=(\arabic*)]
+\item 両隣が $s,s'$ であるスピンについての和 $2\cosh K(s+s')$ は，$s=s'$ のとき $2\cosh2K$，$s\ne s'$ のとき $2$ である．よって $e^{2K'}=\cosh2K$ とすれば，これは $e^{K'ss'}$ の定数倍で，$\tanh K'=\frac{\cosh2K-1}{\cosh2K+1}=\tanh^2K$．
+\item 定理~\ref{thm:51-1d-ising}(2) の $\xi^{-1}=-\log\tanh K$ は 2 倍になる．$0<\tanh K<1$ なので，2 乗を繰り返せば $0$ に近づく．すなわち，正の温度では，大きく粗視化するとスピンは独立に見える．$K$ が大きいとき $e^{2K'}=\cosh2K\approx\frac12e^{2K}$ なので，$K$ は約 $\frac{2K}{\log2}$ 回の粗視化で $1$ 程度まで下がる．1 回ごとに $\xi$ は半分になるから，$\xi$ は $2^{2K/\log2}=e^{2K}$ の程度である（例~\ref{ex:51-1d-ising-explicit} の $\frac12e^{2K}$ と合う）．\qedhere
 \end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:51-end-kramers-wannier-duality}
-\S\ref{sec:51-5} の注意で概観した Kramers--Wannier の双対性（高温展開と低温展開の対応）を，連結な有限平面グラフ $G=(V,E)$（とくに $2$ 次元正方格子箱 $\Lambda_n=[-n,n]^2\cap\Z^2$）上の $J=1$, $h=0$ の Ising 模型で厳密に証明せよ．
-\begin{enumerate}
+\S\ref{sec:51-5} で述べた Kramers--Wannier の双対性を，連結な有限平面グラフ $G=(V,E)$ 上の $J=1$, $h=0$ の Ising 模型について証明せよ．
+\begin{enumerate}[label=(\arabic*)]
 \item 恒等式 $e^{\beta\sigma_x\sigma_y}=\cosh\beta\,(1+\sigma_x\sigma_y\tanh\beta)$ を用いて，自由境界条件の分配関数が
 \[
-Z_G^{\mathrm{free}}(\beta)\defeq\sum_{\sigma\in\{\pm1\}^V}\exp\Bigl(\beta\sum_{\{x,y\}\in E}\sigma_x\sigma_y\Bigr)=2^{|V|}(\cosh\beta)^{|E|}\sum_{\substack{F\subset E\\ F\text{ は各頂点で偶次数}}}(\tanh\beta)^{|F|}
+\begin{aligned}
+Z_G^{\mathrm{free}}(\beta)&\defeq\sum_{\sigma\in\{\pm1\}^V}\exp\Bigl(\beta\sum_{\{x,y\}\in E}\sigma_x\sigma_y\Bigr)\\
+&=2^{|V|}(\cosh\beta)^{|E|}\sum_{\substack{F\subset E\\ F\text{ は各頂点で偶次数}}}(\tanh\beta)^{|F|}
+\end{aligned}
 \]
 と展開されることを示せ（高温展開）．
-\item $G$ の平面双対グラフ $G^*$ の頂点集合を $F_{\mathrm{faces}}$（非有界な外部面 $\infty\in F_{\mathrm{faces}}$ を含む面の全体）とし，外部面を $\tau_\infty=+1$ に固定した双対スピン配位 $\tau\in\{\pm1\}^{F_{\mathrm{faces}}\setminus\{\infty\}}$ に対する $+$ 境界条件の分配関数を $Z_{G^*}^+(\beta^*)\defeq\sum_{\tau:\tau_\infty=+1}\exp\bigl(\beta^*\sum_{e\in E}\tau_{f_1(e)}\tau_{f_2(e)}\bigr)$ とおく（$f_1(e),f_2(e)$ は辺 $e$ が隔てる $2$ つの面）．$\tau$ に対する不一致辺集合 $D(\tau)\defeq\{e\in E\st\tau_{f_1(e)}\tau_{f_2(e)}=-1\}$ が各頂点偶次数の部分辺集合全体 $F\subset E$ と $1$ 対 $1$ に対応することを用い，双対逆温度 $\tanh\beta=e^{-2\beta^*}$（命題~\ref{prop:51-self-dual}）のもとで厳密等式
+\item $G$ の面（非有界な外部面 $\infty$ を含む）ごとにスピン $\tau_f\in\{\pm1\}$ を置き，$\tau_\infty=+1$ に固定した $+$ 境界条件の分配関数を $Z_{G^*}^+(\beta^*)\defeq\sum_{\tau:\tau_\infty=+1}\exp\bigl(\beta^*\sum_{e\in E}\tau_{f_1(e)}\tau_{f_2(e)}\bigr)$ とおく（$f_1(e),f_2(e)$ は辺 $e$ の両側の面；$G^*$ は $G$ の平面双対グラフ）．辺の集合 $D(\tau)\defeq\{e\in E\st\tau_{f_1(e)}\tau_{f_2(e)}=-1\}$ が，各頂点で偶次数の $F\subset E$ と $1$ 対 $1$ に対応することを示し，$\tanh\beta=e^{-2\beta^*}$（命題~\ref{prop:51-self-dual}）のとき
 \[
 Z_G^{\mathrm{free}}(\beta)=2^{|V|}(\cosh\beta)^{|E|}e^{-\beta^*|E|}Z_{G^*}^+(\beta^*)
 \]
-を導け．さらに $\Lambda_n=[-n,n]^2\cap\Z^2$ で $|V|=(2n+1)^2$, $|E|=2\cdot 2n(2n+1)$ を代入して熱力学的極限 $n\to\infty$ をとり，圧力 $p(\beta)\defeq\lim_{n\to\infty}\frac{1}{|\Lambda_n|}\log Z_{\Lambda_n}^{\mathrm{free}}(\beta)$ が双対関係式 $p(\beta)=\log\sinh(2\beta)+p(\beta^*)$ を満たすことを確かめよ．
+となることを導け．さらに $G=\Lambda_n=[-n,n]^2\cap\Z^2$ として $n\to\infty$ とし，圧力が $p(\beta)=\log\sinh(2\beta)+p(\beta^*)$ を満たすことを示せ．
 \end{enumerate}
 \end{exercise}
 \begin{solution}
-\begin{enumerate}
-\item $\sigma_x\sigma_y\in\{\pm1\}$ より $e^{\beta\sigma_x\sigma_y}=\cosh\beta+\sigma_x\sigma_y\sinh\beta=\cosh\beta\,(1+\sigma_x\sigma_y\tanh\beta)$ である．辺 $e=\{x,y\}\in E$ についての積を展開すると
+\begin{enumerate}[label=(\arabic*)]
+\item 辺 $e=\{x,y\}\in E$ についての積を展開すると
 \[
 Z_G^{\mathrm{free}}(\beta)=(\cosh\beta)^{|E|}\sum_{F\subset E}(\tanh\beta)^{|F|}\sum_{\sigma\in\{\pm1\}^V}\prod_{x\in V}\sigma_x^{\deg_F(x)}
 \]
-を得る（$\deg_F(x)$ は $F$ における頂点 $x$ の次数）．内側の和は $\prod_{x\in V}\sum_{\sigma_x\in\{\pm1\}}\sigma_x^{\deg_F(x)}$ と因数分解され，各因子は $\deg_F(x)$ が偶数のとき $2$，奇数のとき $0$ であるから，すべての $x\in V$ で $\deg_F(x)$ が偶数となる $F$ のみが残り $2^{|V|}$ を与える．
-\item 任意の $\tau$（$\tau_\infty=+1$）について，$G$ の各頂点 $v\in V$ の周りを一周するときに面を隔てる辺の符号変化の回数は必ず偶数なので，$\deg_{D(\tau)}(v)$ は偶数である．逆に各頂点で偶次数の $F\subset E$ が与えられると，各面 $f\in F_{\mathrm{faces}}$ に対し $\infty$ から $f$ へ（頂点を通らない）双対経路をとって $F$ の辺を横切る回数の偶奇（$\pm1$）で $\tau_f$ を定義すると，$F$ が閉じた輪郭（各頂点偶次数）であることから偶奇は経路の選び方によらず（任意の閉路内部の $F$ 頂点の次数和が偶数であるから），$D(\tau)=F$ かつ $\tau_\infty=+1$ となる $\tau$ が一意に定まる（$\tau\mapsto D(\tau)$ は全単射）．各配置 $\tau$ のエネルギー寄与は $\sum_{e\in E}\tau_{f_1(e)}\tau_{f_2(e)}=|E|-2|D(\tau)|$ なので，
+を得る（$\deg_F(x)$ は $F$ における頂点 $x$ の次数）．内側の和は頂点ごとの和の積で，$\deg_F(x)$ が偶数なら $2$，奇数なら $0$ なので，すべての次数が偶数である $F$ だけが残って $2^{|V|}$ を与える．
+\item $\tau_\infty=+1$ とする．頂点 $v\in V$ の周りを一周するとき $\tau$ の符号が変わる回数は偶数なので，$\deg_{D(\tau)}(v)$ は偶数である．逆に，各頂点で偶次数の $F\subset E$ が与えられたとき，面 $f$ について，外部面 $\infty$ から $f$ へ頂点を通らずに進む道が $F$ の辺を横切る回数の偶奇で $\tau_f=\pm1$ を定める．頂点を通らない閉曲線が $F$ の辺を横切る回数は，囲まれる頂点の $F$ での次数の和と偶奇が等しいので偶数であり，$\tau_f$ は道の選び方によらない．これが $D(\tau)=F$，$\tau_\infty=+1$ を満たす唯一の $\tau$ なので，$\tau\mapsto D(\tau)$ は全単射である．
+各配置 $\tau$ のエネルギー寄与は $\sum_{e\in E}\tau_{f_1(e)}\tau_{f_2(e)}=|E|-2|D(\tau)|$ なので，
 \[
 Z_{G^*}^+(\beta^*)=e^{\beta^*|E|}\sum_{\tau:\tau_\infty=+1}e^{-2\beta^*|D(\tau)|}=e^{\beta^*|E|}\sum_{\substack{F\subset E\\ F\text{ は各頂点で偶次数}}}e^{-2\beta^*|F|}.
 \]
-$\tanh\beta=e^{-2\beta^*}$ を (1) の展開に代入すれば $Z_G^{\mathrm{free}}(\beta)=2^{|V|}(\cosh\beta)^{|E|}e^{-\beta^*|E|}Z_{G^*}^+(\beta^*)$ を得る．$G=\Lambda_n$ では双対グラフの内部面全体が $(2n)^2$ 頂点の正方格子であり，境界と外部面との結合が境界条件に吸収されるため（境界項は $O(n)=o(|\Lambda_n|)$；\chref{ch:50} 補題~\ref{lem:50-boundary}・定理~\ref{thm:50-free-energy}），$|E|/|\Lambda_n|\to 2$ と $\frac{1}{|\Lambda_n|}\log Z_{\Lambda_n^*}^+(\beta^*)\to p(\beta^*)$ を用いて極限をとると
+$\tanh\beta=e^{-2\beta^*}$ を (1) の展開に代入し，この式と比べれば求める等式を得る．
+
+$G=\Lambda_n$ では，$Z_{G^*}^+$ は $(2n)^2$ 個の内部面がなす正方格子の箱 $\Lambda_n^*$ 上の $+$ 境界条件の分配関数 $Z_{\Lambda_n^*}^+$ である．圧力は境界条件によらず（\chref{ch:50} 定理~\ref{thm:50-free-energy}），$|E|=4n(2n+1)$ から $|E|/|\Lambda_n|\to2$ なので，極限をとると
 \[
-p(\beta)=\log 2+2\log\cosh\beta-2\beta^*+p(\beta^*)=\log(2\cosh^2\beta\cdot\tanh\beta)+p(\beta^*)=\log\sinh(2\beta)+p(\beta^*)
+\begin{aligned}
+p(\beta)&=\log 2+2\log\cosh\beta-2\beta^*+p(\beta^*)\\
+&=\log(2\cosh^2\beta\tanh\beta)+p(\beta^*)=\log\sinh(2\beta)+p(\beta^*)
+\end{aligned}
 \]
-を得る（とくに自己双対点 $\beta=\beta^*=\beta_{\mathrm{sd}}$ では $\sinh(2\beta_{\mathrm{sd}})=1$ より $\log\sinh(2\beta_{\mathrm{sd}})=0$ となる）．
+を得る．\qedhere
 \end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{ex:51-s8-ir-div}
-$I_d(\delta)\defeq\int_{[-\pi,\pi]^d}\frac{1}{|k|^2+\delta}\frac{\dd^d k}{(2\pi)^d}$（$\delta>0$）の $\delta\downarrow 0$ における漸近挙動を $d=1,2,3$ で比較し，定理~\ref{thm:51-mermin-wagner} の $d\le 2$ での破れと $d\ge 3$ での長距離秩序の可能性（赤外発散の有無）を対比せよ．
+$I_d(\delta)\defeq\int_{[-\pi,\pi]^d}\frac{1}{|k|^2+\delta}\frac{\dd^d k}{(2\pi)^d}$（$\delta>0$）の $\delta\downarrow 0$ における漸近挙動を $d=1,2,3$ で比較し，定理~\ref{thm:51-mermin-wagner} の証明が $d\ge3$ では働かないことを説明せよ．
 \end{exercise}
 \begin{solution}
-$d=1$：$I_1(\delta)=\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\dd k}{k^2+\delta}=\frac{1}{\pi\sqrt\delta}\arctan\frac{\pi}{\sqrt\delta}\sim\frac{1}{2\sqrt\delta}\to+\infty$．$d=2$：極座標積分（内部円板 $|k|\le\pi$ での下界と正方形での上界）から $I_2(\delta)=\frac{1}{4\pi}\log\frac{\pi^2+\delta}{\delta}+O(1)\sim\frac{1}{4\pi}\log\frac{1}{\delta}\to+\infty$．これに対し $d=3$ では $I_3(0)=\int_{[-\pi,\pi]^3}|k|^{-2}\frac{\dd^3 k}{(2\pi)^3}<\infty$（$0$ 付近で $r^2\cdot r^{-2}\,\dd r=\dd r$ が可積分）と有限値にとどまるため，Bogoliubov 不等式は $d=3$ での強磁性転移を排除せず，実際に $d\ge 3$ の古典 XY・Heisenberg 模型では低温で $m(\beta,0^+)>0$ となる．
+$d=1$：$I_1(\delta)=\frac{1}{2\pi}\int_{-\pi}^\pi\frac{\dd k}{k^2+\delta}=\frac{1}{\pi\sqrt\delta}\arctan\frac{\pi}{\sqrt\delta}\sim\frac{1}{2\sqrt\delta}\to+\infty$．
+
+$d=2$：円板 $|k|\le\pi$ 上の積分を極座標で計算し，残りの部分は有界なので，$I_2(\delta)=\frac{1}{4\pi}\log\frac{\pi^2+\delta}{\delta}+O(1)\sim\frac{1}{4\pi}\log\frac{1}{\delta}\to+\infty$．
+
+$d=3$：$I_3(0)=\int_{[-\pi,\pi]^3}|k|^{-2}\frac{\dd^3 k}{(2\pi)^3}<\infty$（$0$ 付近で $r^2\cdot r^{-2}\,\dd r=\dd r$ が可積分；$d\ge4$ も同様）．
+
+$d\ge3$ では，$|t|\le\pi$ で $1-\cos t=2\sin^2\frac t2\ge\frac{2t^2}{\pi^2}$ なので，証明の最後の積分は $\frac{\pi^2}{4J}I_d(0)$ 以下にとどまり，矛盾は生じない．実際，$d\ge 3$ の古典 XY・Heisenberg 模型は低温で自発磁化をもつ（Fröhlich--Simon--Spencer 1976；\RLabel{引用}\cite{T06} \S 1.1.2）．
 \end{solution}
 
 \RefsUsed
 \begin{itemize}
-\item \cite{T06}（主）：Ising 模型の厳密理論，ランダムクラスター模型の FKG 性，鋭い相転移，2 次元の臨界温度と自発磁化，臨界指数，Mermin--Wagner（\RLabel{引用}）．
-\item \cite{F18}：4 次元での Gauss 性，臨界指数，繰り込み群の厳密な結果（\RLabel{引用}）．\cite{T03}：大偏差原理による平均場模型の解析（\S\ref{sec:51-7} の補足）．\cite{T13}：補足．
+\item \cite{T06}（主）：Mermin--Wagner の定理と BKT 転移（\S 1.1.2），ランダムクラスター模型（\S 1.2--1.3），鋭い相転移と 2 次元の臨界温度（\S 2.3--2.4），相転移の連続性（第 4 章），2 次元の臨界点（第 6 章）（\RLabel{引用}）．
+\item \cite{F18}：4 次元での Gauss 性，$d\ge4$ の臨界指数（\RLabel{引用}）．\cite{T13} 第 5 章：平均場近似，2 次元の臨界指数，Kramers--Wannier の双対性，Landau 理論．\cite{T03}：平均場模型への大偏差原理の応用（例 V.2--V.3；\S\ref{sec:51-7} の補足）．\cite{G01} \S 7.4.3：Coleman の定理（\RLabel{引用}）．
 \item 併読を勧める標準的な教科書：\cite{B21}, \cite{B22}, \cite{B48}, \cite{B65}．
 \end{itemize}

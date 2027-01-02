@@ -1,6 +1,6 @@
-\section{空間次元と連続対称性の破れ：Mermin--Wagner 定理と BKT 転移}\label{sec:51-8}
+\section{空間次元と連続対称性の破れ：Mermin--Wagner の定理と BKT 転移}\label{sec:51-8}
 
-\S\ref{sec:51-2} の Peierls の定理により，離散 $\Z_2$ 対称性をもつ Ising 模型は $d=2$ 次元以上で自発的対称性の破れ（強磁性相転移）を示す．これに対しスピンが連続円周 $S^1$（あるいは球面 $S^2$）の値をとる連続対称性模型（XY 模型・Heisenberg 模型）では，長波長 Goldstone 揺らぎの赤外発散のために $d\le 2$ 次元で有限温度の自発磁化が厳密に禁止される（\textbf{Mermin--Wagner の定理}）．さらに $d=2$ 次元 XY 模型では通常の長距離秩序がないにもかかわらず渦対の解離による特異なトポロジカル転移（\textbf{BKT 転移}）が起こる．
+離散的な $\Z_2$ 対称性をもつ Ising 模型は，$d\ge2$ で自発磁化をもつ（定理~\ref{thm:51-peierls}）．これに対し，スピンが円周 $S^1$ や球面 $S^2$ に値をとる，連続対称性をもつ模型（XY 模型・Heisenberg 模型）では，$d\le2$ のとき正の温度で自発磁化が現れない（\textbf{Mermin--Wagner の定理}）．それでも $d=2$ の XY 模型では，渦対の解離による別種の転移（\textbf{BKT 転移}）が起こる．
 
 \subsection{Mermin--Wagner の定理（Bogoliubov 不等式による証明）}
 
@@ -8,115 +8,125 @@ $d$ 次元周期トーラス $\Lambda\defeq(\Z/L\Z)^d$ の各サイト $x\in\Lam
 \[
 H_\Lambda(\theta)\defeq -J\sum_{\{x,y\}\in E(\Lambda)}\cos(\theta_x-\theta_y)-h\sum_{x\in\Lambda}\cos\theta_x\qquad(J>0,\ h>0)
 \]
-を考える（和は $\Lambda$ の最近接無向辺全体 $E(\Lambda)$ について $1$ 度ずつとる）．$h=0$ で $H_\Lambda$ は大域 $\SO(2)$ 回転対称性 $\theta_x\mapsto\theta_x+\alpha$（$\forall x$）をもつ．
+を考える（$E(\Lambda)$ は最近接の無向辺の全体）．$h=0$ で $H_\Lambda$ は大域的な $\SO(2)$ 対称性 $\theta_x\mapsto\theta_x+\alpha$（$\forall x$）をもつ．
 
 \begin{theorem}[Mermin--Wagner の定理：古典 XY 模型]\label{thm:51-mermin-wagner}
 \index{Mermin--Wagnerのていり@Mermin--Wagner の定理}%
-任意の逆温度 $\beta>0$ および外場 $h>0$ に対し，有限体積期待磁化を $m_\Lambda(\beta,h)\defeq\langle\cos\theta_0\rangle_{\Lambda,\beta,h}$ とおき，熱力学的極限の上極限を $m(\beta,h)\defeq\limsup_{L\to\infty}m_\Lambda(\beta,h)$ とおく．空間次元が $d=1$ または $d=2$ ならば，任意の有限温度（$\beta>0$）で自発磁化は存在しない：
+$\beta>0$，$h>0$ に対し $m_\Lambda(\beta,h)\defeq\langle\cos\theta_0\rangle_{\Lambda,\beta,h}$，$m(\beta,h)\defeq\limsup_{L\to\infty}m_\Lambda(\beta,h)$ とおく．$d\le2$ ならば自発磁化は存在しない：
 \[
 \lim_{h\downarrow 0}m(\beta,h)=0\qquad(\forall\beta>0,\ d\in\{1,2\}).
 \]
-（$\mathrm{O}(N)$ スピン模型・量子 Heisenberg 模型への一般化も同様に成り立つ；Mermin--Wagner 1966, Hohenberg 1967, \RLabel{引用}\cite{T06}．）
+（古典 $\mathrm{O}(N)$ 模型（$N\ge2$；\RLabel{引用}\cite{T06} \S 1.1.2）や量子 Heisenberg 模型（Mermin--Wagner 1966）でも同様のことが成り立つ．Hohenberg 1967 は，同じ方法で，$d\le2$，正の温度での超流動・超伝導の長距離秩序を否定した．）
 \end{theorem}
 \begin{proof}
-$m_\Lambda(\beta,h)>0$（$h>0$）に注意する：実際，$\theta_x\mapsto\theta_x+\pi$ の一斉平行移動は $\cos(\theta_x-\theta_y)$ を不変に保ち $\sum_x\cos\theta_x$ の符号を反転するため，並進不変性を用いて平均をとれば
-\begin{align*}
-m_\Lambda(\beta,h)
-&=\frac{1}{Z_\Lambda}\int_{\{\sum\cos\theta_x>0\}}\Bigl(\frac{1}{|\Lambda|}\sum_{x\in\Lambda}\cos\theta_x\Bigr)\cdot 2\sinh\Bigl(\beta h\sum_{x\in\Lambda}\cos\theta_x\Bigr) \\
-&\qquad\times\exp\Bigl(\beta J\sum_{\{x,y\}}\cos(\theta_x-\theta_y)\Bigr)\dd\theta>0
-\end{align*}
-となる．双対格子を $\Lambda^*\defeq\bigl(\frac{2\pi}{L}\Z\bigr)^d\cap(-\pi,\pi]^d$ とし，各波数 $k\in\Lambda^*$ に対して複素微分演算子 $D_k\defeq\sum_{x\in\Lambda}\ee^{\ii k\cdot x}\frac{\partial}{\partial\theta_x}$ と確率変数 $A_k\defeq\sum_{y\in\Lambda}\ee^{-\ii k\cdot y}\sin\theta_y$ を定める．Gibbs 測度 $\dd\mu_\Lambda=Z_\Lambda^{-1}\ee^{-\beta H_\Lambda}\dd\theta$ 上で周期境界（$(-\pi,\pi]$ での積分の境界項消滅）により部分積分すると，
+まず $m_\Lambda(\beta,h)>0$ である．$M\defeq\sum_{x\in\Lambda}\cos\theta_x$ とおくと，全角度を $\pi$ ずらす変換は $\cos(\theta_x-\theta_y)$ を保ち $M$ の符号を変えるので，並進不変性と合わせて
+\[
+m_\Lambda(\beta,h)=\frac{1}{|\Lambda|Z_\Lambda}\int_{\{M>0\}}2M\sinh(\beta hM)\exp\Bigl(\beta J\sum_{\{x,y\}\in E(\Lambda)}\cos(\theta_x-\theta_y)\Bigr)\dd\theta>0 .
+\]
+双対格子を $\Lambda^*\defeq\bigl(\frac{2\pi}{L}\Z\bigr)^d\cap(-\pi,\pi]^d$ とし，各波数 $k\in\Lambda^*$ に対して複素微分演算子 $D_k\defeq\sum_{x\in\Lambda}e^{\ii k\cdot x}\frac{\partial}{\partial\theta_x}$ と確率変数 $A_k\defeq\sum_{y\in\Lambda}e^{-\ii k\cdot y}\sin\theta_y$ を定める．Gibbs 測度 $\dd\mu_\Lambda=Z_\Lambda^{-1}e^{-\beta H_\Lambda}\dd\theta$ について部分積分すると，被積分関数は各 $\theta_x$ の周期関数なので境界項が消え，
 \[
 \langle D_k A_k\rangle=\beta\langle A_k\,D_k H_\Lambda\rangle
 \]
-が成り立つ．ここで $D_k A_k=\sum_{x\in\Lambda}\cos\theta_x$ ゆえ左辺は $|\Lambda|m_\Lambda(\beta,h)$ に等しい．右辺に Cauchy--Schwarz 不等式を適用すると
+が成り立つ．$D_k A_k=M$ なので左辺は $|\Lambda|m_\Lambda(\beta,h)$ である．右辺に Cauchy--Schwarz の不等式を適用して
 \[
 |\Lambda|^2 m_\Lambda(\beta,h)^2\le \beta^2\langle |A_k|^2\rangle\,\langle |D_k H_\Lambda|^2\rangle
 \]
 （古典版の \textbf{Bogoliubov 不等式}\index{Bogoliubovふとうしき@Bogoliubov 不等式}）を得る．
 
-次に $\langle |D_k H_\Lambda|^2\rangle$ を計算する．$H_\Lambda$ が実数値ゆえ $\overline{D_k H_\Lambda}=D_{-k}H_\Lambda$ であり，再び部分積分を行うと $\langle |D_k H_\Lambda|^2\rangle=\langle (D_{-k}H_\Lambda)(D_k H_\Lambda)\rangle=\beta^{-1}\langle D_{-k}D_k H_\Lambda\rangle$ である．各辺 $\{u,v\}$ に $D_{-k}D_k$ を作用させると $|1-\ee^{\ii k\cdot(v-u)}|^2\cos(\theta_u-\theta_v)=2(1-\cos(k\cdot(v-u)))\cos(\theta_u-\theta_v)\le 2(1-\cos(k\cdot(v-u)))$ となり，外場項は $h\sum_{x\in\Lambda}\cos\theta_x$ を与えるため，各サイトから出る $d$ 方向の辺を数えて
+次に $\langle |D_k H_\Lambda|^2\rangle$ を計算する．$\overline{D_k H_\Lambda}=D_{-k}H_\Lambda$ なので，再び部分積分すると
 \[
-\langle |D_k H_\Lambda|^2\rangle=\beta^{-1}\langle D_{-k}D_k H_\Lambda\rangle\le \frac{|\Lambda|}{\beta}\Bigl(2J\sum_{\alpha=1}^d(1-\cos k_\alpha)+h\,m_\Lambda(\beta,h)\Bigr)
+\langle |D_k H_\Lambda|^2\rangle=\langle (D_{-k}H_\Lambda)(D_k H_\Lambda)\rangle=\beta^{-1}\langle D_{-k}D_k H_\Lambda\rangle
 \]
-を得る（右辺の括弧内は $h>0,m_\Lambda>0$ よりすべての $k\in\Lambda^*$ で正である）．よって上式に代入して
+である．各辺 $\{u,v\}$ の項 $-\cos(\theta_u-\theta_v)$ に $D_{-k}D_k$ を作用させると
+\[
+|1-e^{\ii k\cdot(v-u)}|^2\cos(\theta_u-\theta_v)\le 2\bigl(1-\cos(k\cdot(v-u))\bigr)
+\]
+となり，外場の項は $hM$ を与える．辺は各方向に $|\Lambda|$ 本ずつあるので（$L\ge3$ とする）
+\[
+\langle |D_k H_\Lambda|^2\rangle\le \frac{|\Lambda|}{\beta}\Bigl(2J\sum_{\alpha=1}^d(1-\cos k_\alpha)+h\,m_\Lambda(\beta,h)\Bigr)
+\]
+を得る．$h\,m_\Lambda>0$ より右辺の括弧内は正なので，Bogoliubov 不等式に代入して
 \[
 \langle |A_k|^2\rangle\ge\frac{|\Lambda|m_\Lambda(\beta,h)^2}{\beta\bigl(2J\sum_{\alpha=1}^d(1-\cos k_\alpha)+h\,m_\Lambda(\beta,h)\bigr)}
 \]
-が得られる．これをすべての $k\in\Lambda^*$ にわたって足し合わせると，直交関係 $\sum_{k\in\Lambda^*}\ee^{\ii k\cdot(y-y')}=|\Lambda|\delta_{y,y'}$ から $\sum_{k\in\Lambda^*}\langle |A_k|^2\rangle=|\Lambda|\sum_{y\in\Lambda}\langle\sin^2\theta_y\rangle\le |\Lambda|^2$ となるため，
+となる．直交関係 $\sum_{k\in\Lambda^*}e^{\ii k\cdot(y-y')}=|\Lambda|\delta_{y,y'}$ から $\sum_{k\in\Lambda^*}\langle |A_k|^2\rangle=|\Lambda|\sum_{y\in\Lambda}\langle\sin^2\theta_y\rangle\le |\Lambda|^2$ なので，
 \[
 1\ge\frac{1}{|\Lambda|^2}\sum_{k\in\Lambda^*}\langle|A_k|^2\rangle\ge\frac{m_\Lambda(\beta,h)^2}{\beta}\cdot\frac{1}{|\Lambda|}\sum_{k\in\Lambda^*}\frac{1}{2J\sum_{\alpha=1}^d(1-\cos k_\alpha)+h\,m_\Lambda(\beta,h)}
 \]
 を得る．
 
-ある $\beta>0$ で $m_+\defeq\limsup_{h\downarrow 0}m(\beta,h)>0$ と仮定して矛盾を導く．$h_j\downarrow 0$ かつ $m(\beta,h_j)\to m_+>0$ なる点列を選び，各 $j$ に対し $m_{\Lambda_{L_n}}(\beta,h_j)\to m(\beta,h_j)>0$ なる部分列 $L_n\to\infty$ で Riemann 和の極限をとれば（分母が $h_j m(\beta,h_j)>0$ で一様に下から抑えられるため収束する），
+$m_+\defeq\limsup_{h\downarrow 0}m(\beta,h)>0$ と仮定して矛盾を導く．$h_j\downarrow 0$ かつ $m(\beta,h_j)\to m_+$ となる列を選び，各 $j$ について $m_\Lambda(\beta,h_j)\to m(\beta,h_j)>0$ となる部分列に沿って $L\to\infty$ とする．$L$ が大きければ分母は $\frac12h_jm(\beta,h_j)>0$ 以上なので，和の中の関数は，$m_\Lambda$ を $m$ に替えたものに $k$ について一様に収束する．よって Riemann 和は積分に収束し，
 \[
 1\ge\frac{m(\beta,h_j)^2}{\beta}\int_{[-\pi,\pi]^d}\frac{1}{2J\sum_{\alpha=1}^d(1-\cos k_\alpha)+h_j\,m(\beta,h_j)}\frac{\dd^d k}{(2\pi)^d}
 \]
-が成り立つ．$1-\cos k_\alpha=2\sin^2(k_\alpha/2)\le\frac{1}{2}k_\alpha^2$ より積分内の分母は $J|k|^2+h_j m(\beta,h_j)$ で上から抑えられる．$d=1$ または $d=2$ では $\int_{[-\pi,\pi]^d}|k|^{-2}\dd^d k=+\infty$（赤外発散）であるから，単調収束定理により $j\to\infty$（$h_j\downarrow 0$）で右辺は $+\infty$ に発散し，$1\ge+\infty$ となって矛盾する．ゆえに $\lim_{h\downarrow 0}m(\beta,h)=0$ である．
+が成り立つ．$1-\cos k_\alpha\le\frac{1}{2}k_\alpha^2$ より，分母は $J|k|^2+h_j m(\beta,h_j)$ 以下であり，$j\to\infty$ で $J|k|^2+h_jm(\beta,h_j)\to J|k|^2$ である．$d\le2$ では $\int_{[-\pi,\pi]^d}|k|^{-2}\dd^d k=+\infty$（赤外発散）なので，Fatou の補題により右辺は $j\to\infty$ で $+\infty$ に発散し，矛盾する．ゆえに $\lim_{h\downarrow 0}m(\beta,h)=0$．
 \end{proof}
 
-\subsection{Coleman の定理・BKT トポロジカル相転移との対比}
+\subsection{Coleman の定理と BKT 転移}
 
-\begin{remark}[1+1 次元量子場の Coleman の定理と 2 次元 XY 模型の BKT 転移]\label{rem:51-coleman-bkt}
+\begin{remark}\label{rem:51-coleman-bkt}
 \index{Colemanのていり@Coleman の定理}\index{BKTてんい@BKT 転移}%
-\begin{enumerate}
-\item \emph{Coleman の定理（\chref{ch:74} との接続）.} $d$ 次元空間の古典統計力学において長波長ゆらぎの伝播子 $|k|^{-2}$ の積分で $\int|k|^{-2}\dd^d k$ が $d\le 2$ で赤外発散するのと同様に，$1+1$ 次元（時空 $2$ 次元）の相対論的場の量子論でも零質量スカラー場の $2$ 点関数は対数発散し，連続内部対称性の自発的破れ（Goldstone ボソン）は不可能である（\textbf{Coleman の定理}；\RLabel{引用}\cite{F19}，\chref{ch:74} \S\ref{sec:74-4} 注意~\ref{rem:74-coleman-mw}）．
-\item \emph{BKT（Berezinskii--Kosterlitz--Thouless）転移.} 定理~\ref{thm:51-mermin-wagner} は $d=2$ XY 模型で非零の自発磁化（$m>0$）を禁止するが，実は低温では秩序を保つ特異な相転移が存在する．格子定数 $a$ の $2$ 次元平面上で循環数 $\oint\nabla\theta\cdot\dd\mathbf l=2\pi q$（$q=\pm 1$）の\textbf{渦}（vortex）配位を考えると，$|\nabla\theta|\simeq 1/r$ より単一渦のエネルギーは $E_{\mathrm v}\simeq\frac{J}{2}\int_a^R \frac{2\pi r\,\dd r}{r^2}=\pi J\log\frac{R}{a}$ と系サイズ $R$ に対数発散する一方，渦中心の位置選択のエントロピーも $S_{\mathrm v}\simeq k_{\mathrm B}\log(R/a)^2=2k_{\mathrm B}\log\frac{R}{a}$ と同じ対数則に従う．自由エネルギー $F_{\mathrm v}=E_{\mathrm v}-T S_{\mathrm v}\simeq(\pi J-2k_{\mathrm B}T)\log\frac{R}{a}$ の符号反転から転移温度 $k_{\mathrm B}T_{\mathrm{BKT}}\approx\frac{\pi J}{2}$ が予言される：低温 $T<T_{\mathrm{BKT}}$ では渦・反渦が対に束縛されてスピン相関がべき減衰 $\langle\cos(\theta_0-\theta_x)\rangle\sim|x|^{-\eta(T)}$（準長距離秩序）を示し，高温 $T>T_{\mathrm{BKT}}$ では渦対が解離して指数減衰へ転じる（Kosterlitz--Thouless 転移；相関のべき減衰の厳密証明は Fröhlich--Spencer 1981，\RLabel{引用}\cite{T06}）．
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Coleman の定理.} 同じ赤外発散により，$1+1$ 次元の相対論的場の量子論でも，連続な内部対称性は自発的に破れない（Coleman 1973；\RLabel{引用}\cite{G01} \S 7.4.3；\chref{ch:74} 注意~\ref{rem:74-coleman-mw}）．
+\item \emph{BKT（Berezinskii--Kosterlitz--Thouless）転移.} 定理~\ref{thm:51-mermin-wagner} は $d=2$ の XY 模型の自発磁化を禁じるが，相関の減衰の仕方が温度によって変わることは禁じない．格子定数 $a$ の平面上で，循環が $\oint\nabla\theta\cdot\dd\mathbf l=2\pi q$（$q=\pm 1$）の\textbf{渦}（vortex）の配位を考える（図~\ref{fig:51-bkt-vortex}）．$|\nabla\theta|\simeq 1/r$ なので，単一の渦のエネルギーは系の大きさ $R$ とともに $E_{\mathrm v}\simeq\frac{J}{2}\int_a^R \frac{2\pi r\,\dd r}{r^2}=\pi J\log\frac{R}{a}$ と対数的に増える．渦の中心の置き方によるエントロピーも $S_{\mathrm v}\simeq k_{\mathrm B}\log(R/a)^2=2k_{\mathrm B}\log\frac{R}{a}$ と対数的なので，自由エネルギー $F_{\mathrm v}=E_{\mathrm v}-T S_{\mathrm v}\simeq(\pi J-2k_{\mathrm B}T)\log\frac{R}{a}$ の符号が変わる温度として $k_{\mathrm B}T_{\mathrm{BKT}}\approx\frac{\pi J}{2}$ と見積もられる（\LHeur）．
+
+$T<T_{\mathrm{BKT}}$ では渦と反渦が対に束縛されて，相関はべき減衰 $\langle\cos(\theta_0-\theta_x)\rangle\sim|x|^{-\eta(T)}$（準長距離秩序）を示し，$T>T_{\mathrm{BKT}}$ では渦対が解離して指数減衰に変わる（低温でのべき減衰の厳密な証明は Fröhlich--Spencer 1981；\RLabel{引用}\cite{T06} \S 1.1.2）．
 \end{enumerate}
 \end{remark}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=stealth,scale=0.85]
-  % Left: q=+1 vortex
+  % (a) 渦：偏角 phi の点でのスピンの向きは phi+90 度
   \begin{scope}
     \foreach \ang in {0,45,...,315}{
-      \draw[->,blue!75!black,thick] (\ang:0.85) -- ++(\ang+90:0.42);
+      \draw[->,blue!75!black,thick] ($(\ang:0.95)+(\ang+90:-0.24)$) -- ($(\ang:0.95)+(\ang+90:0.24)$);
     }
     \fill[blue!75!black] (0,0) circle (2.2pt);
-    \node[font=\footnotesize] at (0,-1.45) {(a) 渦 ($q=+1$)};
+    \node[font=\footnotesize] at (0,-1.65) {(a) 渦（$q=+1$）};
   \end{scope}
-  % Middle: q=-1 antivortex
-  \begin{scope}[shift={(3.4,0)}]
+  % (b) 反渦：偏角 phi の点でのスピンの向きは -phi
+  \begin{scope}[shift={(3.6,0)}]
     \foreach \ang in {0,45,...,315}{
-      \draw[->,red!75!black,thick] (\ang:0.85) -- ++(-\ang:0.42);
+      \draw[->,red!75!black,thick] ($(\ang:0.95)+(-\ang:-0.24)$) -- ($(\ang:0.95)+(-\ang:0.24)$);
     }
-    \fill[red!75!black] (0,0) circle (2.2pt);
-    \node[font=\footnotesize] at (0,-1.45) {(b) 反渦 ($q=-1$)};
+    \draw[red!75!black,thick,fill=white] (0,0) circle (2.2pt);
+    \node[font=\footnotesize] at (0,-1.65) {(b) 反渦（$q=-1$）};
   \end{scope}
-  % Right: BKT bound pair vs unbinding
-  \begin{scope}[shift={(7.6,0)}]
-    \draw[rounded corners,fill=blue!5] (-1.95,0.22) rectangle (1.95,1.45);
-    \fill[blue!75!black] (-0.5,0.68) circle (2.5pt) node[left,font=\scriptsize]{$+$};
-    \fill[red!75!black] (0.5,0.68) circle (2.5pt) node[right,font=\scriptsize]{$-$};
-    \draw[dashed] (-0.5,0.68) -- (0.5,0.68);
-    \node[font=\scriptsize] at (0,1.20) {$T<T_{\mathrm{BKT}}$（束縛対）};
-    \draw[rounded corners,fill=red!5] (-1.95,-1.13) rectangle (1.95,0.10);
-    \fill[blue!75!black] (-1.0,-0.62) circle (2.5pt) node[left,font=\scriptsize]{$+$};
-    \fill[red!75!black] (1.0,-0.80) circle (2.5pt) node[right,font=\scriptsize]{$-$};
-    \node[font=\scriptsize] at (0,-0.15) {$T>T_{\mathrm{BKT}}$（渦対解離）};
-    \node[font=\footnotesize] at (0,-1.45) {(c) BKT 転移};
+  % (c), (d) 渦（塗った丸）と反渦（白抜きの丸）の分布
+  \begin{scope}[shift={(7.0,0)}]
+    \draw (-1.05,-1.15) rectangle (1.25,1.15);
+    \foreach \x/\y/\a in {-0.60/0.62/20,0.55/0.70/-70,-0.45/-0.55/100,0.62/-0.50/-20}{
+      \draw[gray,thin] (\x,\y) -- ++(\a:0.34);
+      \fill[blue!75!black] (\x,\y) circle (2.4pt);
+      \draw[red!75!black,thick,fill=white] ($(\x,\y)+(\a:0.34)$) circle (2.2pt);
+    }
+    \node[font=\footnotesize] at (0.1,-1.65) {(c) $T<T_{\mathrm{BKT}}$};
+  \end{scope}
+  \begin{scope}[shift={(10.2,0)}]
+    \draw (-1.05,-1.15) rectangle (1.25,1.15);
+    \foreach \x/\y in {-0.70/0.75,0.85/0.10,-0.10/-0.15,0.35/-0.85}{\fill[blue!75!black] (\x,\y) circle (2.4pt);}
+    \foreach \x/\y in {0.25/0.80,-0.75/-0.05,-0.50/-0.80,0.95/-0.65}{\draw[red!75!black,thick,fill=white] (\x,\y) circle (2.2pt);}
+    \node[font=\footnotesize] at (0.1,-1.65) {(d) $T>T_{\mathrm{BKT}}$};
   \end{scope}
 \end{tikzpicture}
-\caption{2 次元 XY 模型における渦 ($q=+1$)・反渦 ($q=-1$) のスピン配位と BKT トポロジカル転移（注意~\ref{rem:51-coleman-bkt}）による渦対の解離．}
+\caption{2 次元 XY 模型の渦と反渦．(a), (b) は中心のまわりのスピンの向き．(c), (d) は渦（塗った丸）と反渦（白抜きの丸）の位置の模式図で，低温では対に束縛され，高温では離れて散らばる．}
 \label{fig:51-bkt-vortex}
 \end{figure}
 
-\paragraph{統計力学の相転移（本章）と場の量子論の自発的対称性の破れ（\chref{ch:74}）の統一対照表.}
-本章の古典統計スピン系における極値 Gibbs 測度の非一意性と，第 7 部 \chref{ch:74} における無限自由度量子系の真空縮退（自発的対称性の破れ）は，Wick 回転（\chref{ch:78}）を通じた「$d$ 次元時空の量子場 $\leftrightarrow$ $d$ 次元 Euclid 空間の古典統計力学」の対応の下で本質的に同一の数理構造をもつ：
+\paragraph{場の量子論での対称性の自発的破れ（\chref{ch:74}）との対照.}
+本章の Gibbs 測度の非一意性と \chref{ch:74} の真空の縮退は，「$d$ 次元時空の量子場 $\leftrightarrow$ $d$ 次元 Euclid 空間の古典統計力学」の対応（\chref{ch:78}）のもとで，次のように並行する．
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
 \hline
-構造要素 & 古典統計力学（本章 \chref{ch:51}） & 量子論・場の理論（第 7 部 \chref{ch:74}） \\
+構造要素 & 古典統計力学（本章） & 量子論・場の理論（\chref{ch:74}） \\
 \hline
-有限系での非破れ & 有限体積 Gibbs 測度は一意・対称（$\langle\sigma_0\rangle_{\mathrm{PBC}}=0$） & 有限自由度の非縮退基底状態は対称（\chref{ch:74} 定理~\ref{thm:74-finite}） \\
-無限系での多相／縮退 & 境界条件による極値 Gibbs 測度 $\mu^\pm$ の非一意性（\S\ref{sec:51-2}） & 互いに素な（非同値な）GNS 真空状態 $\omega_\pm$（\chref{ch:74} 定理~\ref{thm:74-disjoint}） \\
+有限系では破れない & 有限体積 Gibbs 測度は一意で，周期境界条件では対称（$\langle\sigma_0\rangle=0$） & 有限自由度の非縮退基底状態は対称（\chref{ch:74} 定理~\ref{thm:74-finite}） \\
+無限系での多相／縮退 & 境界条件による異なる Gibbs 測度 $\mu^\pm$（定理~\ref{thm:51-peierls}） & 互いに素な（非同値な）GNS 真空状態 $\omega_\pm$（\chref{ch:74} 定理~\ref{thm:74-disjoint}） \\
 秩序変数と自由エネルギー & 自発磁化 $m=\langle\sigma_0\rangle$；Landau 展開 $f(m)$（\S\ref{sec:51-7}） & 真空期待値 $\langle\Omega|\phi(0)|\Omega\rangle$；有効ポテンシャル $V_{\mathrm{eff}}(\phi)$ \\
-連続対称性と長波長揺らぎ & スピン波揺らぎ $|k|^{-2}$；Mermin--Wagner 定理（$d\le 2$，定理~\ref{thm:51-mermin-wagner}） & 質量ゼロの Goldstone ボソン（\chref{ch:74} 定理~\ref{thm:74-goldstone}）；Coleman 定理（$1+1$D，\chref{ch:74} 注意~\ref{rem:74-coleman-mw}） \\
-局所ゲージ理論 & $\Z_2$ 格子ゲージの面積則／周長則 & 局所対称性の不破（Elitzur の \chref{ch:74} 定理~\ref{thm:74-elitzur}）とゲージ不変 Higgs 機構 \\
+連続対称性と長波長のゆらぎ & スピン波のゆらぎ $|k|^{-2}$；Mermin--Wagner の定理（$d\le 2$，定理~\ref{thm:51-mermin-wagner}） & 質量ゼロの Goldstone ボソン（\chref{ch:74} 定理~\ref{thm:74-goldstone}）；Coleman の定理（$1+1$ 次元，\chref{ch:74} 注意~\ref{rem:74-coleman-mw}） \\
 \hline
 \end{tabular}
 \end{center}

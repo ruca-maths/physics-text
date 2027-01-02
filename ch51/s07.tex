@@ -1,10 +1,10 @@
 \section{Landau 理論と繰り込み群との対照}\label{sec:51-7}
 
-有限次元格子上の Ising 模型の臨界現象では揺らぎが本質的な役割を果たすが，全スピン対が等しく相互作用する完全グラフ上の模型（平均場模型）では揺らぎが大偏差原理によって完全に制御され，\chref{ch:49} の定理のみから Landau 型の自由エネルギーと平均場臨界指数を厳密に導出できる．
+すべてのスピン対が等しく相互作用する模型（平均場模型）では，\chref{ch:49} の大偏差原理だけから自由エネルギーと臨界指数が厳密に求まる．本節ではこれを，有限次元格子についての現象論である Landau 理論，およびゆらぎを取り入れる繰り込み群と対照する．
 
 \begin{definition}[Curie--Weiss 模型]\label{def:51-curie-weiss}
 \index{Curie-Weissもけい@Curie--Weiss 模型}\index{へいきんばもけい@平均場模型}\index{へいきんじか@平均磁化}%
-$N\in\N$（$N\ge1$），$\Omega_N\defeq\{-1,1\}^N$ とし，一様事前測度 $P_N(\{\sigma\})\defeq2^{-N}$ と\textbf{平均磁化} $m_N(\sigma)\defeq\frac1N\sum_{i=1}^N\sigma_i\in[-1,1]$ を定める．結合定数 $J>0$，一様外場 $h\in\R$，逆温度 $\beta>0$ に対し，Hamiltonian
+$N\in\N$（$N\ge1$），$\Omega_N\defeq\{-1,1\}^N$ とし，一様な確率測度 $P_N(\{\sigma\})\defeq2^{-N}$ と\textbf{平均磁化} $m_N(\sigma)\defeq\frac1N\sum_{i=1}^N\sigma_i\in[-1,1]$ を定める．結合定数 $J>0$，一様外場 $h\in\R$，逆温度 $\beta>0$ に対し，Hamiltonian
 \[
 H_N(\sigma)\defeq-\frac{J}{2N}\sum_{i,j=1}^N\sigma_i\sigma_j-h\sum_{i=1}^N\sigma_i=-N\Bigl(\frac J2 m_N(\sigma)^2+h\,m_N(\sigma)\Bigr)
 \]
@@ -12,7 +12,7 @@ H_N(\sigma)\defeq-\frac{J}{2N}\sum_{i,j=1}^N\sigma_i\sigma_j-h\sum_{i=1}^N\sigma
 \[
 \mu_{N,\beta,h}(\{\sigma\})\defeq\frac{1}{Z_N(\beta,h)}e^{-\beta H_N(\sigma)}P_N(\{\sigma\}),\qquad Z_N(\beta,h)\defeq\int_{\Omega_N}e^{-\beta H_N(\sigma)}\,\dd P_N(\sigma)
 \]
-を \textbf{Curie--Weiss 模型}（\textbf{平均場模型}）という．
+を \textbf{Curie--Weiss 模型}（\textbf{平均場模型}）という（$Z_N$ は $P_N$ で規格化してあるので，配置についての単純な和の $2^{-N}$ 倍である）．
 \end{definition}
 
 \begin{theorem}[Curie--Weiss 模型の厳密解と平均場臨界指数]\label{thm:51-curie-weiss}
@@ -21,26 +21,26 @@ $I(m)\defeq\frac{1+m}2\log(1+m)+\frac{1-m}2\log(1-m)$（$|m|\le1$；$0\log0\defe
 \[
 f_{\beta,h}(m)\defeq-\frac J2 m^2-hm+\beta^{-1}I(m)
 \]
-で定める．このとき次が成り立つ．
-\begin{enumerate}
+で定める（図~\ref{fig:51-curie-weiss-landau}）．このとき次が成り立つ．
+\begin{enumerate}[label=(\arabic*)]
 \item \emph{自由エネルギー密度と LDP．} 極限が存在して
 \[
 -\beta^{-1}\lim_{N\to\infty}\frac1N\log Z_N(\beta,h)=\inf_{m\in[-1,1]}f_{\beta,h}(m)
 \]
 が成り立ち，$\mu_{N,\beta,h}$ のもとで $m_N$ の分布は良いレート関数
 \[
-I_{\beta,h}(m)\defeq\beta\Bigl(f_{\beta,h}(m)-\inf_{u\in[-1,1]}f_{\beta,h}(u)\Bigr)\quad(|m|\le1),\qquad I_{\beta,h}(m)\defeq+\infty\quad(|m|>1)
+I_{\beta,h}(m)\defeq\beta\Bigl(f_{\beta,h}(m)-\inf_{u\in[-1,1]}f_{\beta,h}(u)\Bigr)\qquad(|m|\le1)
 \]
-をもつ大偏差原理（LDP）を満たす．特に $\mathcal M(\beta,h)\defeq\{m\in[-1,1]\st f_{\beta,h}(m)=\min_{u\in[-1,1]}f_{\beta,h}(u)\}$ の任意の開近傍 $U$ に対し，$\mu_{N,\beta,h}(m_N\notin U)$ は $N\to\infty$ で指数的に $0$ に収束する．
+（$|m|>1$ では $+\infty$）をもつ大偏差原理（LDP）を満たす．とくに $\mathcal M(\beta,h)\defeq\{m\in[-1,1]\st f_{\beta,h}(m)=\min_{u\in[-1,1]}f_{\beta,h}(u)\}$ の任意の開近傍 $U$ に対し，$\mu_{N,\beta,h}(m_N\notin U)$ は $N\to\infty$ で指数的に $0$ に収束する．
 \item \emph{自発磁化方程式と相転移．} $\beta_c\defeq J^{-1}$ とおく．$f_{\beta,h}$ の大域的最小点はすべて $(-1,1)$ に属し，自己無撞着方程式
 \[
 m=\tanh\bigl(\beta(Jm+h)\bigr)
 \]
 を満たす．さらに：
 \begin{itemize}
-\item $h=0$ かつ $\beta\le\beta_c$ ならば $\mathcal M(\beta,0)=\{0\}$ であり，$m_N\to0$（$\mu_{N,\beta,0}$ について指数的確率収束）．
+\item $h=0$ かつ $\beta\le\beta_c$ ならば $\mathcal M(\beta,0)=\{0\}$ であり，$m_N$ は $\mu_{N,\beta,0}$ のもとで $0$ に指数的に確率収束する．
 \item $h=0$ かつ $\beta>\beta_c$ ならば $\mathcal M(\beta,0)=\{\pm m^*(\beta)\}$ である．ここで $m^*(\beta)\in(0,1)$ は $m=\tanh(\beta Jm)$ の唯一の正の解であり，$\beta$ について狭義単調増加である．
-\item $h>0$（任意）および任意の $\beta>0$ ならば，$\mathcal M(\beta,h)=\{m(\beta,h)\}$ は一点集合で $m(\beta,h)\in(0,1)$ であり，$\lim_{N\to\infty}\mathbb E_{\mu_{N,\beta,h}}[m_N]=m(\beta,h)$（$h<0$ では $m(\beta,h)=-m(\beta,-h)$）．特に $\lim_{h\downarrow0}m(\beta,h)=m^*(\beta)$（$\beta>\beta_c$），$0$（$\beta\le\beta_c$）．
+\item $h>0$ ならば（$\beta>0$ は任意），$\mathcal M(\beta,h)=\{m(\beta,h)\}$ は一点集合で $m(\beta,h)\in(0,1)$ であり，$\lim_{N\to\infty}\mathbb E_{\mu_{N,\beta,h}}[m_N]=m(\beta,h)$（$h<0$ では $m(\beta,h)=-m(\beta,-h)$）．とくに $\lim_{h\downarrow0}m(\beta,h)$ は，$\beta>\beta_c$ で $m^*(\beta)$，$\beta\le\beta_c$ で $0$ である．
 \end{itemize}
 \item \emph{Landau 展開と平均場臨界指数．} $T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}=J$ とおくと，$m\to0$ で
 \[
@@ -58,69 +58,129 @@ m(\beta_c,h)=\Bigl(\frac{3h}{J}\Bigr)^{1/3}\bigl(1+o(1)\bigr)\quad(h\downarrow0)
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) $P_N$ のもとで $\sigma_1,\dots,\sigma_N$ は確率 $\frac12$ ずつで $\pm1$ をとる独立同分布確率変数であり，対数モーメント母関数は $\Lambda(\lambda)=\log\cosh\lambda<\infty$（$\lambda\in\R$）である．したがって Cramér の定理（\chref{ch:49} 定理~\ref{thm:49-cramer}；\chref{ch:49} 例~\ref{ex:49-spins} も参照）により，$m_N$ の $P_N$ のもとでの分布 $\nu_N\defeq P_N\circ m_N^{-1}$ は良いレート関数 $I$ をもつ LDP を満たす．$\varphi\colon\R\to\R$ を $[-1,1]$ 上で $\varphi(m)=\beta(\frac J2 m^2+hm)$ に一致する有界連続関数（例えば $\varphi(m)\defeq\beta\bigl(\frac J2\min(m^2,1)+h\max(-1,\min(m,1))\bigr)$）とすれば，$\supp(\nu_N)\subset[-1,1]$ かつ $|m|>1$ で $I(m)=+\infty$ なので，
+(1) $P_N$ のもとで $\sigma_1,\dots,\sigma_N$ は確率 $\frac12$ ずつで $\pm1$ をとる独立同分布確率変数であり，対数モーメント母関数は $\Lambda(\lambda)=\log\cosh\lambda<\infty$（$\lambda\in\R$）である．したがって Cramér の定理（\chref{ch:49} 定理~\ref{thm:49-cramer}；\chref{ch:49} 例~\ref{ex:49-spins} も参照）により，$m_N$ の $P_N$ のもとでの分布 $\nu_N\defeq P_N\circ m_N^{-1}$ は良いレート関数 $I$ をもつ LDP を満たす．$\varphi\colon\R\to\R$ を $[-1,1]$ 上で $\varphi(m)=\beta(\frac J2 m^2+hm)$ に一致する有界連続関数（$|m|>1$ では端点の値で延長する）とすれば，$\supp(\nu_N)\subset[-1,1]$ かつ $|m|>1$ で $I(m)=+\infty$ なので，
 \begin{align*}
 Z_N(\beta,h)&=\int_\R e^{N\varphi(m)}\,\dd\nu_N(m),\\
 \sup_{m\in\R}\bigl(\varphi(m)-I(m)\bigr)&=\sup_{m\in[-1,1]}\Bigl(\beta\Bigl(\frac J2 m^2+hm\Bigr)-I(m)\Bigr)=-\beta\inf_{m\in[-1,1]}f_{\beta,h}(m).
 \end{align*}
 よって Varadhan の補題（\chref{ch:49} 定理~\ref{thm:49-varadhan}）から自由エネルギー密度の変分公式が得られ，傾けた測度の LDP（\chref{ch:49} 系~\ref{cor:49-tilted-ldp}）から $\mu_{N,\beta,h}\circ m_N^{-1}$ のレート関数 $I_{\beta,h}$ が得られる．$\mathcal M(\beta,h)=\{m\in[-1,1]\st I_{\beta,h}(m)=0\}$ であり，$F\defeq[-1,1]\setminus U$ はコンパクトで $F$ 上 $I_{\beta,h}>0$ なので，$I_{\beta,h}$ の連続性から $\inf_F I_{\beta,h}>0$．LDP の上界より $\limsup_{N\to\infty}\frac1N\log\mu_{N,\beta,h}(m_N\notin U)\le-\inf_F I_{\beta,h}<0$．
 
-(2) $(-1,1)$ 上で $I'(m)=\frac12\log\frac{1+m}{1-m}=\operatorname{artanh}m$，$I''(m)=\frac1{1-m^2}\ge1$ であり，$m\to\pm1$ で $I'(m)\to\pm\infty$ なので，$f_{\beta,h}$ は端点 $\pm1$ で最小値をとれず，最小点は $(-1,1)$ に含まれて $f_{\beta,h}'(m)=0$ を満たす．すなわち $\operatorname{artanh}m=\beta(Jm+h)$，同値に $m=\tanh(\beta(Jm+h))$．
+(2) $(-1,1)$ 上で $I'(m)=\frac12\log\frac{1+m}{1-m}=\operatorname{artanh}m$ であり，$m\to\pm1$ で $I'(m)\to\pm\infty$ なので，$f_{\beta,h}$ は端点 $\pm1$ で最小値をとれず，最小点は $(-1,1)$ に含まれて $f_{\beta,h}'(m)=0$ を満たす．$\psi(m)\defeq\operatorname{artanh}m-\beta Jm$（$m\in(-1,1)$）とおくと $\beta f_{\beta,h}'(m)=\psi(m)-\beta h$ なので，この条件は $\psi(m)=\beta h$，すなわち $m=\tanh(\beta(Jm+h))$ と同値である．$\psi$ は奇関数で，$\psi'(m)=\frac1{1-m^2}-\beta J$，$\lim_{m\uparrow1}\psi(m)=+\infty$ である．
 \begin{itemize}
-\item $h=0$ かつ $\beta\le J^{-1}$ のとき：$m\in(-1,1)\setminus\{0\}$ で $f_{\beta,0}''(m)=-J+\frac1{\beta(1-m^2)}>-J+\beta^{-1}\ge0$ なので $f_{\beta,0}$ は $[-1,1]$ 上狭義凸であり，$f_{\beta,0}'(0)=0$ より $\mathcal M(\beta,0)=\{0\}$．
-\item $h=0$ かつ $\beta>J^{-1}$ のとき：$f_{\beta,0}$ は偶関数で $f_{\beta,0}''(0)=\beta^{-1}-J<0$．$\psi(m)\defeq\operatorname{artanh}m-\beta Jm$（$m\in[0,1)$）は $\psi(0)=0$，$\psi'(m)=\frac1{1-m^2}-\beta J$ を満たす．$m_0\defeq\sqrt{1-(\beta J)^{-1}}\in(0,1)$ とおけば，$\psi$ は $[0,m_0]$ で狭義単調減少，$[m_0,1)$ で狭義単調増加して $\lim_{m\uparrow1}\psi(m)=+\infty$ となる．よって $\psi(m)=0$ は $(0,1)$ に唯一の解 $m^*(\beta)$ をもち，$f_{\beta,0}$ は $(0,m^*(\beta))$ で狭義単調減少，$(m^*(\beta),1)$ で狭義単調増加となる．偶性から $\mathcal M(\beta,0)=\{\pm m^*(\beta)\}$．また $\beta_c<\beta_1<\beta_2$ のとき $\operatorname{artanh}m^*(\beta_1)-\beta_2Jm^*(\beta_1)=-(\beta_2-\beta_1)Jm^*(\beta_1)<0$ となるので，$\psi$ の符号から $m^*(\beta_1)<m^*(\beta_2)$（狭義単調増加）である．
-\item $h>0$ のとき：$m\in(0,1]$ について $f_{\beta,h}(-m)=f_{\beta,0}(m)+hm>f_{\beta,0}(m)-hm=f_{\beta,h}(m)$ であり，また $f_{\beta,h}'(0)=-h<0$ なので最小点は $(0,1)$ にのみ現れる．$[0,1)$ 上で $\psi_h(m)\defeq\psi(m)-\beta h$ は $\psi_h(0)=-\beta h<0$，$\lim_{m\uparrow1}\psi_h(m)=+\infty$ であり，$\psi_h'(m)=\psi'(m)$ は高々 1 回しか符号を変えない（$-$ から $+$ へ）ため，$\psi_h(m)=0$ は $(0,1)$ に唯一の解 $m(\beta,h)$ をもち，$\mathcal M(\beta,h)=\{m(\beta,h)\}$．$|m_N|\le1$ と (1) の集中評価から，$\forall\epsilon>0$ に対し $|\mathbb E_{\mu_{N,\beta,h}}[m_N]-m(\beta,h)|\le\epsilon+2\mu_{N,\beta,h}(|m_N-m(\beta,h)|\ge\epsilon)\to\epsilon$ なので期待値も $m(\beta,h)$ に収束する．$h<0$ の場合は対称性 $\sigma\mapsto-\sigma$ による．$h\downarrow0$ で $m(\beta,h)$ は単調減少して下界 $0$ をもち，極限 $m_+\ge0$ は $\psi(m_+)=0$（$\beta>\beta_c$ のときは $m(\beta,h)>m^*(\beta)$ より $m_+\ge m^*(\beta)>0$）を満たすので，$\beta>\beta_c$ で $m^*(\beta)$，$\beta\le\beta_c$ で $0$ に収束する．
+\item $h=0$ かつ $\beta\le J^{-1}$ のとき：$m\ne0$ で $\psi'(m)>1-\beta J\ge0$ なので $\psi$ は狭義単調増加で，$\psi=0$ の解は $0$ だけである．よって $\mathcal M(\beta,0)=\{0\}$．
+\item $h=0$ かつ $\beta>J^{-1}$ のとき：$m_0\defeq\sqrt{1-(\beta J)^{-1}}\in(0,1)$ とおけば，$\psi$ は $[0,m_0]$ で狭義単調減少，$[m_0,1)$ で狭義単調増加である．$\psi(0)=0$ なので，$\psi=0$ は $(0,1)$ に唯一の解 $m^*(\beta)$ をもち，$(0,m^*(\beta))$ で $\psi<0$，$(m^*(\beta),1)$ で $\psi>0$ となる．$f_{\beta,0}$ は偶関数なので $\mathcal M(\beta,0)=\{\pm m^*(\beta)\}$．また $\beta_c<\beta_1<\beta_2$ のとき $\operatorname{artanh}m^*(\beta_1)-\beta_2Jm^*(\beta_1)=-(\beta_2-\beta_1)Jm^*(\beta_1)<0$ なので，$\beta=\beta_2$ の $\psi$ の符号から $m^*(\beta_1)<m^*(\beta_2)$ である．
+\item $h>0$ のとき：$m\in(0,1]$ について $f_{\beta,h}(-m)-f_{\beta,h}(m)=2hm>0$ であり，$f_{\beta,h}'(0)=-h<0$ なので，最小点は $(0,1)$ にある．上の二つの場合から，$(0,1)$ で $\psi>0$ となる範囲は $(m_+,1)$（$\beta>\beta_c$ では $m_+=m^*(\beta)$，$\beta\le\beta_c$ では $m_+=0$）で，$\psi$ はそこで狭義単調増加で $0$ から $+\infty$ まで動く．よって $\psi(m)=\beta h$ は $(0,1)$ に唯一の解 $m(\beta,h)$ をもち，$\mathcal M(\beta,h)=\{m(\beta,h)\}$，$\lim_{h\downarrow0}m(\beta,h)=m_+$ である．$|m_N|\le1$ と (1) から，任意の $\epsilon>0$ について
+\[
+\bigl|\mathbb E_{\mu_{N,\beta,h}}[m_N]-m(\beta,h)\bigr|\le\epsilon+2\mu_{N,\beta,h}\bigl(|m_N-m(\beta,h)|\ge\epsilon\bigr)\longrightarrow\epsilon
+\]
+なので，期待値も $m(\beta,h)$ に収束する．$h<0$ の場合は対称性 $\sigma\mapsto-\sigma$ による．
 \end{itemize}
 
 (3) $\operatorname{artanh}m=\sum_{k=0}^\infty\frac{m^{2k+1}}{2k+1}=m+\frac{m^3}3+O(m^5)$（$m\to0$）を項別積分して $I(m)=\frac{m^2}2+\frac{m^4}{12}+O(m^6)$ を得る．これを $f_{\beta,0}(m)$ に代入し $\beta=T^{-1}$，$J=T_c$ を用いれば Landau 展開を得る．
 \begin{itemize}
-\item $\hat\beta=\frac12$：$\beta\downarrow\beta_c$ で $m^*(\beta)\downarrow m_+>0$ と仮定すると $\operatorname{artanh}m_+\le\beta_c Jm_+=m_+$ となり矛盾する（$m>0$ で $\operatorname{artanh}m>m$）から $m^*(\beta)\to0$．よって $\operatorname{artanh}m^*(\beta)=\beta J m^*(\beta)$ を展開すると $1+\frac{m^*(\beta)^2}3+O(m^*(\beta)^4)=\beta J=1+J(\beta-\beta_c)$ となり，$m^*(\beta)=\sqrt{3J}(\beta-\beta_c)^{1/2}(1+o(1))$．
-\item $\gamma=1$：$\beta<\beta_c$ のとき $F(\beta,h,m)\defeq m-\tanh(\beta(Jm+h))$ は $C^\infty$ であり，$F(\beta,0,0)=0$ かつ $\partial_m F(\beta,0,0)=1-\beta J>0$．陰関数定理より $h\mapsto m(\beta,h)$（$h\to0$ で $m(\beta,h)\to0$ かつ各 $h$ で解は一意なので陰関数の枝と一致する）は $h=0$ の近傍で $C^1$ であり，$\partial_h m(\beta,0)=-\partial_h F/\partial_m F\big|_{h=m=0}=\frac{\beta}{1-\beta J}=\frac{\beta\beta_c}{\beta_c-\beta}$．
-\item $\delta=3$：$\beta=\beta_c=J^{-1}$ のとき $m(\beta_c,h)\to0$（$h\downarrow0$）かつ $\operatorname{artanh}m(\beta_c,h)=m(\beta_c,h)+\frac{h}{J}$．展開して $\frac13 m(\beta_c,h)^3\bigl(1+O(m(\beta_c,h)^2)\bigr)=\frac{h}{J}$ を得るので，$m(\beta_c,h)=(3h/J)^{1/3}(1+o(1))$．\qedhere
+\item $\hat\beta=\frac12$：$m^*(\beta)$ は $\beta\downarrow\beta_c$ で単調減少し，極限 $m_+$ は $\operatorname{artanh}m_+=\beta_cJm_+=m_+$ を満たす．$m>0$ では $\operatorname{artanh}m>m$ なので $m_+=0$ である．よって $\operatorname{artanh}m^*(\beta)=\beta J m^*(\beta)$ を展開すると $1+\frac{m^*(\beta)^2}3+O(m^*(\beta)^4)=\beta J=1+J(\beta-\beta_c)$ となり，$m^*(\beta)=\sqrt{3J}(\beta-\beta_c)^{1/2}(1+o(1))$．
+\item $\gamma=1$：$\beta<\beta_c$ のとき $\psi$ は $(-1,1)$ から $\R$ への狭義単調増加な $C^\infty$ 全単射で $\psi'>0$ であり，すべての $h\in\R$ で $m(\beta,h)=\psi^{-1}(\beta h)$（$m(\beta,0)=0$）となる．よって $\partial_hm(\beta,0)=\frac{\beta}{\psi'(0)}=\frac{\beta}{1-\beta J}=\frac{\beta\beta_c}{\beta_c-\beta}$．
+\item $\delta=3$：$\beta=\beta_c=J^{-1}$ のとき，(2) から $m(\beta_c,h)\to0$（$h\downarrow0$）であり，$\operatorname{artanh}m(\beta_c,h)=m(\beta_c,h)+\frac{h}{J}$ を展開して $\frac13 m(\beta_c,h)^3\bigl(1+O(m(\beta_c,h)^2)\bigr)=\frac{h}{J}$．よって $m(\beta_c,h)=(3h/J)^{1/3}(1+o(1))$．\qedhere
 \end{itemize}
 \end{proof}
+
+\begin{example}[Hubbard--Stratonovich 変換による計算]\label{ex:51-curie-weiss-explicit}
+$J=1$ とする．自由エネルギーは，大偏差原理を使わずに $1$ 変数の積分からも求まる．Gauss 積分
+\[
+e^{\frac{\beta N}{2}m_N^2}=\sqrt{\frac{\beta N}{2\pi}}\int_\R e^{-\frac{\beta N}{2}x^2+\beta N x m_N}\,\dd x
+\]
+を $Z_N$ の定義に代入し，$P_N$ についての平均を先にとると
+\[
+Z_N(\beta,h)=\sqrt{\frac{\beta N}{2\pi}}\int_\R e^{-N\phi_{\beta,h}(x)}\,\dd x,\qquad\phi_{\beta,h}(x)\defeq\frac{\beta}{2}x^2-\log\cosh\bigl(\beta(x+h)\bigr)
+\]
+となる．$N\to\infty$ では $\phi_{\beta,h}$ の最小点が主要な寄与を与え，$\phi_{\beta,h}'(x)=0$ は自己無撞着方程式 $x=\tanh\bigl(\beta(x+h)\bigr)$ である．たとえば $\beta=1.1$，$h=0$ では $x\approx\pm0.503$ が最小点である．
+\end{example}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=stealth,scale=0.9]
-  % Left: Landau double-well free energy
-  \begin{scope}
-    \draw[->] (-2.1,0) -- (2.1,0) node[right,font=\small]{$m$};
-    \draw[->] (0,-0.8) -- (0,2.2) node[above,font=\small]{$f_{\beta,0}(m)$};
-    \draw[thick,blue!75!black,dashed,domain=-1.45:1.45,samples=50]
-      plot (\x,{0.65*\x*\x+0.12*\x*\x*\x*\x+0.4});
-    \draw[thick,teal!75!black,domain=-1.5:1.5,samples=50]
-      plot (\x,{0.25*\x*\x*\x*\x+0.1});
-    \draw[very thick,red!75!black,domain=-1.55:1.55,samples=60]
-      plot (\x,{-0.6*\x*\x+0.32*\x*\x*\x*\x-0.1});
-    \node[blue!75!black,font=\scriptsize,right] at (1.45,2.15) {$\beta<\beta_c$};
-    \node[teal!75!black,font=\scriptsize,right] at (1.50,1.30) {$\beta=\beta_c$};
-    \node[red!75!black,font=\scriptsize,right] at (1.55,0.36) {$\beta>\beta_c$};
-    \node[font=\footnotesize] at (0,-1.1) {(a) Landau 型自由エネルギー};
+  % J=1, T=1.3, 1, 0.75．T=0.75 で m*=0.7755, f(m*)=-0.0442
+  % (a) f(m)=-m^2/2+T I(m)（縦は 1 単位 5.5cm）
+  \begin{scope}[x=1.9cm,y=5.5cm]
+    \draw[->] (-1.2,0) -- (1.25,0) node[right,font=\small]{$m$};
+    \draw[->] (0,-0.09) -- (0,0.45) node[above,font=\small]{$f_{\beta,0}(m)$};
+    \draw[thick,blue!75!black,dashed,domain=-0.999:0.999,samples=81]
+      plot (\x,{-0.5*\x*\x+0.65*((1+\x)*ln(1+\x)+(1-\x)*ln(1-\x))});
+    \draw[thick,teal!75!black,domain=-0.999:0.999,samples=81]
+      plot (\x,{-0.5*\x*\x+0.5*((1+\x)*ln(1+\x)+(1-\x)*ln(1-\x))});
+    \draw[very thick,red!75!black,domain=-0.999:0.999,samples=81]
+      plot (\x,{-0.5*\x*\x+0.375*((1+\x)*ln(1+\x)+(1-\x)*ln(1-\x))});
+    \foreach \s/\l in {-1/{-m^*},1/{+m^*}}{
+      \fill[red!75!black] (\s*0.7755,-0.0442) circle (2.0pt);
+      \node[red!75!black,below,font=\scriptsize] at (\s*0.7755,-0.052) {$\l$};
+    }
+    \node[blue!75!black,font=\scriptsize,right] at (1.02,0.395) {$\beta<\beta_c$};
+    \node[teal!75!black,font=\scriptsize,right] at (1.02,0.195) {$\beta=\beta_c$};
+    \node[red!75!black,font=\scriptsize,right] at (1.02,0.055) {$\beta>\beta_c$};
   \end{scope}
-  % Right: Self-consistent equation m = tanh(beta J m)
-  \begin{scope}[shift={(5.5,0.7)}]
-    \draw[->] (-1.8,0) -- (1.8,0) node[right,font=\small]{$m$};
-    \draw[->] (0,-1.45) -- (0,1.45) node[above,font=\small]{$y$};
-    \draw[thick,gray] (-1.35,-1.35) -- (1.35,1.35) node[right,font=\scriptsize]{$y=m$};
-    \draw[thick,blue!75!black,dashed,domain=-1.5:1.5,samples=50]
-      plot (\x,{(exp(0.6*\x)-exp(-0.6*\x))/(exp(0.6*\x)+exp(-0.6*\x))});
-    \draw[very thick,red!75!black,domain=-1.5:1.5,samples=60]
-      plot (\x,{(exp(1.8*\x)-exp(-1.8*\x))/(exp(1.8*\x)+exp(-1.8*\x))});
-    \fill[red!75!black] (0.935,0.935) circle (2.2pt) node[above left,font=\scriptsize]{$+m^*$};
-    \fill[red!75!black] (-0.935,-0.935) circle (2.2pt) node[below right,font=\scriptsize]{$-m^*$};
-    \node[font=\footnotesize] at (0,-1.8) {(b) $m=\tanh(\beta J m)$ の交点};
+  \node[font=\footnotesize] at (0,-1.55) {(a) Landau 型自由エネルギー};
+  % (b) y=m と y=tanh(beta J m)
+  \begin{scope}[shift={(7.3,0.95)},x=1.75cm,y=1.75cm]
+    \draw[->] (-1.25,0) -- (1.3,0) node[right,font=\small]{$m$};
+    \draw[->] (0,-1.05) -- (0,1.1) node[above,font=\small]{$y$};
+    \draw[gray] (-1.02,-1.02) -- (1.02,1.02) node[right,font=\scriptsize]{$y=m$};
+    \draw[thick,blue!75!black,dashed,domain=-1.15:1.15,samples=61]
+      plot (\x,{tanh(\x/1.3)});
+    \draw[very thick,red!75!black,domain=-1.15:1.15,samples=61]
+      plot (\x,{tanh(\x/0.75)});
+    \foreach \s/\l in {-1/{-m^*},1/{+m^*}}{
+      \draw[thin,dotted] (\s*0.7755,\s*0.7755) -- (\s*0.7755,0);
+      \fill[red!75!black] (\s*0.7755,\s*0.7755) circle (2.0pt);
+    }
+    \node[red!75!black,below,font=\scriptsize] at (0.7755,0) {$+m^*$};
+    \node[red!75!black,above,font=\scriptsize] at (-0.7755,0) {$-m^*$};
   \end{scope}
+  \node[font=\footnotesize] at (7.3,-1.55) {(b) $y=m$ と $y=\tanh(\beta Jm)$};
 \end{tikzpicture}
-\caption{Curie--Weiss 模型（定理~\ref{thm:51-curie-weiss}）における Landau 型自由エネルギーの二重井戸転移（左）と自己無撞着方程式 $m=\tanh(\beta Jm)$ のピッチフォーク分岐（右）．}
+\caption{Curie--Weiss 模型（$J=1$，$h=0$）．破線は $T=1.3$，太線は $T=0.75$，(a) の細線は $T=T_c=1$．$\beta>\beta_c$ では (a) の最小点が $\pm m^*$ の二つに分かれ，これは (b) の交点の $m$ 座標である．}
 \label{fig:51-curie-weiss-landau}
 \end{figure}
 
 \begin{heuristic}[Landau 理論]
+有限次元格子 $\Z^d$ 上の短距離相互作用の模型についても，自由エネルギーが秩序変数 $m$ の解析関数で，臨界点の近くで $f(m)=\frac a2(T-T_c)m^2+bm^4$（$a,b>0$，$T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}$）と書けると仮定するのが現象論的な \textbf{Landau 理論}である．$T<T_c$ での正の最小点から $m^*\propto(T_c-T)^{1/2}$，すなわち $\hat\beta=\frac12$ を得る．この仮定は空間的なゆらぎを無視している．
+\end{heuristic}
+
+Landau 理論に秩序変数の空間変化を取り入れるには，$m$ を場 $\phi(x)$ に替えて勾配の項を加える．高温側（$T>T_c$，外場 $0$）では，$2$ 次の項だけ残す近似で相関関数が求まる．
+
+\begin{proposition}[Ornstein--Zernike 理論と Yukawa 型減衰]\label{prop:51-ornstein-zernike}
+\index{Ornstein--Zernikeりろん@Ornstein--Zernike 理論}%
+$c>0$，$r=a(T-T_c)>0$ とし，$F[\phi]\defeq\int_{\R^d}\bigl(\frac{c}{2}|\nabla\phi|^2+\frac{r}{2}\phi^2\bigr)\dd^d x$ とおく．形式的に $e^{-\beta F[\phi]}$ を密度とする Gauss 測度，すなわち共分散作用素が $\beta^{-1}(-c\Delta+r)^{-1}$ の Gauss 測度（\chref{ch:13} 系~\ref{cor:13-minlos}）の $2$ 点相関関数を $G(x-y)=\langle\phi(x)\phi(y)\rangle$ とし，$\xi\defeq\sqrt{c/r}$ とおく．
+\begin{enumerate}[label=(\arabic*)]
+\item 構造因子 $S(k)\defeq\int_{\R^d}e^{-\ii k\cdot x}G(x)\,\dd^d x$ は Lorentz 型
+\[
+S(k)=\frac{1}{\beta c\,(|k|^2+\xi^{-2})}
+\]
+である．とくに $\xi\propto(T-T_c)^{-1/2}$（$\nu=\frac12$）であり，磁化率は $\chi=\beta S(0)=\frac{1}{r}\propto(T-T_c)^{-1}$（$\gamma=1$）となる．
+\item $d=3$ では \textbf{Yukawa 型減衰}
+\[
+G(x)=\frac{1}{4\pi\beta c}\frac{e^{-|x|/\xi}}{|x|}
+\]
+を示し，臨界点（$\xi\to\infty$）ではべき減衰 $G(x)\propto|x|^{-1}=|x|^{-(d-2+\eta)}$（$\eta=0$）となる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item $(-c\Delta+r)G=\beta^{-1}\delta_0$ を Fourier 変換すると $(c|k|^2+r)S(k)=\beta^{-1}$ である．
+\item $u(x)\defeq\frac{e^{-|x|/\xi}}{4\pi|x|}$，$w(x)\defeq u(x)-\frac1{4\pi|x|}$ とおく．直接計算により，$x\ne0$ では $\Delta w=\Delta u=\xi^{-2}u$ であり，$w$ と $\nabla w$ は原点の近くで有界なので，原点を囲む小球面での境界項は消えて，この等式は超関数としても成り立つ．$-\Delta\frac1{4\pi|x|}=\delta_0$（\chref{ch:13} 定理~\ref{thm:13-laplace}）と合わせて $(-\Delta+\xi^{-2})u=\delta_0$．Fourier 変換すれば (1) と同じ式になるので $G=\frac{1}{\beta c}u$．\qedhere
+\end{enumerate}
+\end{proof}
+
+$u$ は質量 $\xi^{-1}$ の Euclid 自由場の共分散 $(-\Delta+\xi^{-2})^{-1}$ の核であり（\chref{ch:78}），相関長の逆数が質量ギャップにあたる．
+
+\begin{heuristic}[Ginzburg の判定条件]
 \index{じょうぶりんかいじげん@上部臨界次元}%
-定理~\ref{thm:51-curie-weiss} の Curie--Weiss 模型では，すべてのスピン対が $1/N$ の重みで結合しているため空間構造がなく，平均磁化 $m_N$ の揺らぎが抑えられて Landau 型自由エネルギーが厳密に導かれた．これに対し，有限次元格子 $\Z^d$ 上の短距離相互作用模型について，自由エネルギーを秩序変数 $m$ の関数 $f(m)=a(T-T_c)m^2+bm^4$（$a,b>0$，$T\defeq\beta^{-1}$，$T_c\defeq\beta_c^{-1}$）として展開し，$T<T_c$ における正の最小点として $m^*\propto(T_c-T)^{1/2}$ を得る（$\hat\beta=\frac12$）のが現象論的な \textbf{Landau 理論}である．これは自由エネルギーが $m$ について解析的であるという仮定に基づき，空間的揺らぎを無視している．$d\ge4$ では揺らぎが重要でなく Landau 理論（平均場理論）の指数が正しい（定理~\ref{thm:51-known-exponents}(2)）が，$d=2,3$ では正しくない（$d=2$ で $\hat\beta=\frac18$）．Landau 理論が成り立つ次元の下限 $d=4$ を\textbf{上部臨界次元}という（Ginzburg の判定条件）．
+Landau 理論がゆらぎを無視してよいのは，大きさ $\xi$ の領域でのゆらぎの 2 乗 $G\sim\xi^{2-d}$ が $(m^*)^2\propto|T-T_c|\propto\xi^{-2}$ に比べて小さいときである．両者の比は $\xi^{4-d}$ なので，臨界点の近くで，$d>4$ ではゆらぎは無視でき，$d<4$ では無視できない．境目の $d=4$ を\textbf{上部臨界次元}という．実際，$d\ge4$ では平均場の指数が正しく（定理~\ref{thm:51-known-exponents}(2)），$d=2$ では正しくない（$\hat\beta=\frac18$）．
 \end{heuristic}
 
 \begin{heuristic}[繰り込み群と $\epsilon$ 展開]
-Wilson の繰り込み群は，短距離の自由度を積分して粗視化する変換の固定点として臨界点を理解し，臨界指数を固定点での線形化の固有値から計算する．$d=4-\epsilon$ での展開（$\epsilon$ 展開）は，例えば $\eta=\frac{\epsilon^2}{54}+O(\epsilon^3)$ を与え，$\epsilon=1$ とおくと 3 次元の値のよい近似を与える．しかし $\epsilon$ 展開は漸近級数で収束せず，固定点の存在や普遍性（臨界指数が模型の詳細によらないこと）の一般的な証明はない．本書ではこれを発見的議論として位置づける．繰り込み群の数学的に厳密な実現は，階層模型や，$d\ge4$ の弱結合の場合（Brydges, Slade らの繰り込み群による $d=4$ の $\varphi^4$ 模型の対数補正の計算）などに限られる（\RLabel{引用}\cite{F18}）．
+Wilson の繰り込み群は，短距離の自由度を積分して粗視化する変換の固定点として臨界点を理解し，臨界指数を固定点での線形化の固有値から計算する（1 次元 Ising 模型での粗視化は演習~\ref{ex:51-end-counter-fkg}）．$d=4-\epsilon$ での展開（$\epsilon$ 展開）は，Ising 模型について
+\[
+\nu=\frac12+\frac{\epsilon}{12}+\frac{7\epsilon^2}{162}+O(\epsilon^3),\qquad\eta=\frac{\epsilon^2}{54}+O(\epsilon^3)
+\]
+を与える．$\epsilon=1$ とおくと $\nu\approx0.627$ で，3 次元の数値 $0.6300$ に近い（$\eta\approx0.019$ はこの次数では $0.0363$ の半分ほどである）．しかし $\epsilon$ 展開は収束しない漸近級数とみられ，固定点の存在や普遍性（臨界指数が模型の詳細によらないこと）の一般的な証明はない．繰り込み群による厳密な結果は，$d=4$ の弱結合の $\varphi^4$ 模型（Gawędzki--Kupiainen，Bauerschmidt--Brydges--Slade ら）などに限られる（\RLabel{引用}\cite{F18} \S 1.2）．
 \end{heuristic}

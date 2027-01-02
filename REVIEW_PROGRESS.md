@@ -3510,3 +3510,24 @@
 - **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
 - **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: B20〜B22，B63 の内容と，Dobrushin（1973）の本文は未確認（書誌だけ確認）
 - **次セッション開始地点**: `ch51`（Batch 173）へ
+
+### Batch 173・174: `ch51/s00.tex`〜`s08.tex`・`s99.tex`（相転移の厳密理論．Gemini の後の再校閲（著者の指示））【ch51 完了】
+- **実行者**: Claude（ブランチ `review/claude-ch51`）
+- **Open Issues (ch51)**: 0 件（API で実測確認済み）
+- **Base Commit**: 8ac65c8（`review/claude-ch50` の上に積んでいる）
+- [x] Agent 2（構成・記述品質）
+- [x] Agent 3（不足内容の確認・補完）
+- [x] Agent 1 (Full)（厳密性監査・誤り検証）
+- [x] Agent 7（証明の行間埋め）
+- [x] Agent 6（具体例・反例作成）
+- [x] Agent 4（図の探索・TikZ 作成）
+- [x] Agent 5（構造化・箇条書き整形）
+- [x] Agent 8（日本語推敲）
+- [x] Agent 1 (Diff-Check)（推敲後サニティチェック＆裏取り）
+- **Build & Static Verification (`ch51_phase_transitions_ising.tex`)**: 略解込み（25 ページ）・略解なし（24 ページ）の両方で `lualatex` ビルド `exit 0`（エラー 0 件，`Overfull \hbox` 0 件，未定義 `\ref` 0 件），略解込みの全ページと章の図 5 点を画像で確認．`STATIC_CHECK_OK`（`s00`: 13 行；`s01`: 151 行，labels 11；`s02`: 78 行，labels 6；`s03`: 83 行，labels 5；`s04`: 47 行，labels 4；`s05`: 59 行，labels 4；`s06`: 64 行，labels 5；`s07`: 186 行，labels 6；`s08`: 132 行，labels 4；`s99`: 110 行，labels 6）．新設ラベル：`lem:51-perron-frobenius`，`prop:51-plus-minus`
+- **主な修正**: `cor:51-perron-frobenius`：相関の評価は定数が落ち，相転移の不在も示していなかった → 一意性と圧力の解析性を証明／`def:51-contour`：閉曲線の分け方／FK 表現と $+$ 境界条件の注意／`thm:51-sharp`(2)：T06 の定理 2.12 が言うのは 1 次の下界／$\chi$ と $\xi$ の発散の含意／$\epsilon$ 展開の $\eta$ と $\nu$ の取り違え／`thm:51-mermin-wagner`：極限の交換に Fatou の補題．Hohenberg の結果の説明／`prop:51-ornstein-zernike` の証明／`prop:51-self-dual` の後の注意／Coleman の定理の典拠 F19 → G01 §7.4.3，F18 の内容，FK 界面は $\mathrm{SLE}_{16/3}$／$\pm$ 境界条件の極限と一意性，相関長の存在，$\delta=15$：後の章が使うのに書かれていなかった → 追加／`ex:51-curie-weiss-explicit` と Ornstein--Zernike の命題を `ch51/s07` へ／`ex:51-end-fk-two-points`，`ex:51-end-counter-fkg` を差し替え／図 5 点：自発磁化と Landau 型自由エネルギーの曲線を式から描き直した
+- **エスカレーション / 差し戻し**: 0 件（Agent 1 Diff-Check: `STATUS: PASS`）
+- **クローズ提案リスト（`VERIFIED_RESOLVED`）**: 該当なし（Open Issue 0 件）
+- **保留メモ（`PARTIAL` / `NEEDS_HUMAN` / `NOT_RESOLVED`）**: 該当なし
+- **横断メモ・新規起票提案（`NEW_ISSUE_PROPOSAL`）**: Yang（1952），Duminil-Copin--Tassion（2016）は書誌だけ確認．B21, B22, B48, B65 の内容は未確認．`ex:51-end-counter-fkg` はラベル名と内容が合わない（他章からの参照はない）．`ch74/s00` は本章の表を「統一対照表」と呼ぶ
+- **次セッション開始地点**: `ch53` の Agent 2 から開始
